@@ -101,7 +101,7 @@ export const Navbar = ({
             variant="ghost"
             size="icon"
             onClick={() => onChangeActiveTool("select")}
-            className={cn(activeTool === "select" && "bg-gray-100")}
+            className={cn(activeTool === "select" && "bg-secondary")}
           >
             <MousePointerClick className="size-4" />
           </Button>
@@ -154,8 +154,11 @@ export const Navbar = ({
         <div className="ml-auto flex items-center gap-x-4">
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="ghost">
-                Export
+              <Button
+                size="sm"
+                className="grad-magia text-white hover:brightness-105 shadow-[0_4px_14px_hsl(var(--primary)/0.3)]"
+              >
+                Esporta
                 <Download className="size-4 ml-4" />
               </Button>
             </DropdownMenuTrigger>

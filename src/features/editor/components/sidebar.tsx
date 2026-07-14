@@ -23,7 +23,7 @@ export const Sidebar = ({
   onChangeActiveTool,
 }: SidebarProps) => {
   return (
-    <aside className="bg-white flex flex-col w-[100px] h-full border-r overflow-y-auto">
+    <aside className="bg-[#1A1533] flex flex-col w-[92px] h-full overflow-y-auto">
       <ul className="flex flex-col">
         <SidebarItem
           icon={LayoutTemplate}
@@ -58,6 +58,7 @@ export const Sidebar = ({
         <SidebarItem
           icon={Sparkles}
           label="AI"
+          magic
           isActive={activeTool === "ai"}
           onClick={() => onChangeActiveTool("ai")}
         />

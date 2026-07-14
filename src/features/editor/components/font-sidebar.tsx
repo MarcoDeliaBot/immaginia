@@ -47,7 +47,7 @@ export const FontSidebar = ({
               size="lg"
               className={cn(
                 "w-full h-16 justify-start text-left",
-                value === font && "border-2 border-blue-500",
+                value === font && "border-2 border-primary",
               )}
               style={{
                 fontFamily: font,
