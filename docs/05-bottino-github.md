@@ -51,3 +51,17 @@ Il [pack](https://education.github.com/pack) regala agli studenti crediti veri (
 | Piano Education gratuito | Discussioni GitHub | 1 (facile, alto ritorno) |
 | Candidatura Student Pack + programmi startup | Education pack | 3 / al lancio |
 | App-ponte dentro il marketplace Canva | Apps SDK | 3+ |
+
+## Aggiornamento 14/07 — OpenCut: la base VIDEO ufficiale
+
+Segnalato da Marco: [opencut-app/opencut](https://github.com/opencut-app/opencut) — verificato:
+
+- **Licenza MIT** ✅ (usabile per prodotto commerciale)
+- **50.500 ★**, attivissimo (v0.3.0, aprile 2026, ~1.560 commit)
+- **Stack identico al nostro**: Next.js + TypeScript (+ Rust/WGSL per il rendering pesante)
+- Editor video **web** (gira anche a localhost:3000, come noi), desktop e mobile
+- Posizionamento: alternativa open a **CapCut** ("le funzioni base di CapCut sono ora a pagamento")
+
+**Decisione:** OpenCut diventa la base video di Immaginia. Sostituisce il piano "WebCodecs + ffmpeg.wasm da zero" (doc 02, §4-bis riga Video). Essendo lo stesso stack, l'integrazione futura è naturale: o come modulo/route dedicata, o traducendone i pezzi chiave.
+
+**Quando:** resta **Tappa 3** (post-1.0). Non si tocca ora — la disciplina della roadmap è ciò che tiene vivo il progetto (vedi pre-mortem, doc 06, causa di morte #1: "morta di larghezza"). Ma la ricerca è chiusa: alla Tappa 3 si parte da qui.

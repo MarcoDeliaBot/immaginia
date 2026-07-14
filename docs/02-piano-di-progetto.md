@@ -77,7 +77,7 @@ Riferita al menu "Crea un progetto" di Canva (luglio 2026), voce per voce. La co
 | Presentazioni | Progetti multi-pagina + modalità presentazione full-screen | MVP/Tappa 2 | ~zero | ✅ |
 | Social (post, storie) | Cuore dell'editor Fabric.js + preset dimensioni | **MVP** | ~zero | ✅ illimitato |
 | Editor di foto | Strato raster (porting miniPaint: livelli, gomma magica, curve...) | **MVP→Tappa 2** | ~zero (gira nel browser dell'utente) | ✅ base free, tool pro a pagamento |
-| Video | WebCodecs + ffmpeg.wasm; rendering server per export lunghi | Tappa 3 | centesimi/minuto di export | ⚠️ quota |
+| Video | **Integrare OpenCut (MIT, 50k★, stesso stack Next.js)** — vedi doc 05 | Tappa 3 | centesimi/minuto di export | ⚠️ quota |
 | Stampe (print-on-demand) | Partnership API: Printful / Gelato / Printify (stampano in EU) | Tappa 3, quando c'è traffico | costo fisico + margine nostro | 💰 si paga il prodotto |
 | Canva Docs | Editor documenti — base open: BlockNote/Plate (MIT) | post-1.0, prodotto separato | ~zero | ✅ se/quando esiste |
 | Lavagne online | Base open: tldraw / Excalidraw (MIT) | post-1.0, prodotto separato | ~zero | ✅ se/quando esiste |
