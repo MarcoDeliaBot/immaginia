@@ -7,7 +7,7 @@ const font = Fraunces({ weight: ["500"], style: ["italic"], subsets: ["latin"] }
 
 export const Logo = () => {
   return (
-    <Link href="/">
+    <Link href="/dashboard">
       <div className="flex items-center gap-x-2 hover:opacity-75 transition">
         <span
           aria-hidden

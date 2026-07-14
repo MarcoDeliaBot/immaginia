@@ -50,7 +50,7 @@ export const SidebarRoutes = () => {
         </>
       )}
       <ul className="flex flex-col gap-y-1 px-3">
-        <SidebarItem href="/" icon={Home} label="Home" isActive={pathname === "/"} />
+        <SidebarItem href="/dashboard" icon={Home} label="Home" isActive={pathname === "/dashboard"} />
       </ul>
       <div className="px-3">
         <Separator />

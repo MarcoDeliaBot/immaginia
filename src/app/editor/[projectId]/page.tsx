@@ -39,7 +39,7 @@ const EditorProjectIdPage = ({
           Failed to fetch project
         </p>
         <Button asChild variant="secondary">
-          <Link href="/">
+          <Link href="/dashboard">
             Back to Home
           </Link>
         </Button>
