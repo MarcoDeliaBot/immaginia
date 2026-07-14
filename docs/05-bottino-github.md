@@ -65,3 +65,15 @@ Segnalato da Marco: [opencut-app/opencut](https://github.com/opencut-app/opencut
 **Decisione:** OpenCut diventa la base video di Immaginia. Sostituisce il piano "WebCodecs + ffmpeg.wasm da zero" (doc 02, §4-bis riga Video). Essendo lo stesso stack, l'integrazione futura è naturale: o come modulo/route dedicata, o traducendone i pezzi chiave.
 
 **Quando:** resta **Tappa 3** (post-1.0). Non si tocca ora — la disciplina della roadmap è ciò che tiene vivo il progetto (vedi pre-mortem, doc 06, causa di morte #1: "morta di larghezza"). Ma la ricerca è chiusa: alla Tappa 3 si parte da qui.
+
+## Aggiornamento 14/07 — Strumento QR (multi-stile, l'utente sceglie)
+
+Decisione: Immaginia avrà uno **strumento QR con selettore di stili** — chi crea il QR sceglie il look (come i template). Non un QR fisso.
+
+**Motore (tecnologia, scelta da noi):**
+- **qr-code-styling** ([kozakdenys](https://github.com/kozakdenys/qr-code-styling), MIT, 2.9k★) — base principale. Punti tondi/quadri, gradienti, logo al centro, sfondi. Gira nel browser (SVG/canvas), si integra con Fabric.js. 8 stili campione già validati nella palette Immaginia.
+- **react-qrbtf** ([CPunisher](https://github.com/CPunisher/react-qrbtf), **MIT**) — aggiunge gli stili artistici parametrici di QRBTF. Legalmente usabile.
+
+**⚠️ Trappola licenza — NON usare il codice di latentcat/qrbtf** (app completa dietro qrbtf.com): è **GPL-3.0**, renderebbe GPL tutto il nostro prodotto. Solo ispirazione, come GIMP. La parte "AI QR" la replicheremo per conto nostro via Replicate/ControlNet in Tappa 3.
+
+**Piano:** strumento QR nella sidebar editor → URL/testo, scelta tra ≥8 stili (qr-code-styling) + stili QRBTF (react-qrbtf), colori/logo personalizzabili, QR come oggetto sul canvas. Quick win di Tappa 1.
