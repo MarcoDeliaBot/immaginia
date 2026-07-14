@@ -86,3 +86,9 @@ Strategia AI a costo zero per il lancio, verificata:
 - **Replicate** → in panchina: opzione per qualità/volumi maggiori quando ci sono utenti paganti (pay-per-use, richiede carta).
 
 Onestà sui limiti: i free tier sono rate-limited (ok per lancio/test a basso volume). Si scala pagando solo quando servono i volumi. **Per andare online: 0€, nessuna carta.**
+
+## Regola vincolante — OpenRouter SOLO modelli gratuiti
+Richiesta esplicita di Marco (14/07): usare **esclusivamente** modelli OpenRouter `:free`.
+- Nessuna carta sul conto OpenRouter → addebito impossibile per costruzione.
+- Il codice, quando cablato, userà solo model id con suffisso `:free` (es. `meta-llama/llama-3.3-70b-instruct:free`, `deepseek/deepseek-r1:free`, `google/gemini-2.0-flash-exp:free`).
+- Flag `OPENROUTER_FREE_ONLY=true` come promemoria/guardia in configurazione.
