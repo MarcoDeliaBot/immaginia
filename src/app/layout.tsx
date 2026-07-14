@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, Fraunces } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -12,11 +12,21 @@ import { Providers } from "@/components/providers";
 
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["italic", "normal"],
+  variable: "--font-serif",
+});
 
 export const metadata: Metadata = {
-  title: "The Canvas",
-  description: "Build Something Great!",
+  title: "Immaginia — La magia delle immagini",
+  description:
+    "Tutto quello che Canva ti fa pagare. Gratis. Editor grafico + fotoritocco professionale + AI, fatto in Italia.",
 };
 
 export default async function RootLayout({
@@ -28,8 +38,10 @@ export default async function RootLayout({
 
   return (
     <SessionProvider session={session}>
-      <html lang="en">
-        <body className={inter.className}>
+      <html lang="it">
+        <body
+          className={`${inter.variable} ${spaceGrotesk.variable} ${fraunces.variable} ${inter.className}`}
+        >
           <Providers>
             <Toaster />
             <Modals />
