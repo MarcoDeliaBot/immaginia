@@ -77,3 +77,12 @@ Decisione: Immaginia avrà uno **strumento QR con selettore di stili** — chi c
 **⚠️ Trappola licenza — NON usare il codice di latentcat/qrbtf** (app completa dietro qrbtf.com): è **GPL-3.0**, renderebbe GPL tutto il nostro prodotto. Solo ispirazione, come GIMP. La parte "AI QR" la replicheremo per conto nostro via Replicate/ControlNet in Tappa 3.
 
 **Piano:** strumento QR nella sidebar editor → URL/testo, scelta tra ≥8 stili (qr-code-styling) + stili QRBTF (react-qrbtf), colori/logo personalizzabili, QR come oggetto sul canvas. Quick win di Tappa 1.
+
+## Aggiornamento 14/07 — Provider AI: gratis per partire (HF + OpenRouter)
+
+Strategia AI a costo zero per il lancio, verificata:
+- **Hugging Face** → AI delle **immagini**: rimozione sfondo (rembg/BiRefNet), generazione (FLUX), upscaling, inpainting. Free tier rate-limited, $0.
+- **OpenRouter** → AI del **testo/LLM**: caption, titoli, "testo→layout", chat-to-design. 28+ modelli `:free` (DeepSeek R1, Llama 3.3, Gemini Flash), **API key senza carta**, 50 req/giorno (1.000 dopo top-up una tantum di 10$), 20 req/min.
+- **Replicate** → in panchina: opzione per qualità/volumi maggiori quando ci sono utenti paganti (pay-per-use, richiede carta).
+
+Onestà sui limiti: i free tier sono rate-limited (ok per lancio/test a basso volume). Si scala pagando solo quando servono i volumi. **Per andare online: 0€, nessuna carta.**
