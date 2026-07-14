@@ -1,0 +1,92 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immaginia · Cantiere — stato dei lavori</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A1533;--magia:#7C3AED;--fucsia:#C026D3;--scintilla:#FFB13D;
+  --carta:#FAF8F5;--surface:#fff;--surface2:#F5F2FB;--muted:#6E6A85;--faint:#9A96AE;
+  --border:#ECE7F3;--grad:linear-gradient(120deg,#7C3AED,#C026D3);
+  --ok:#0E9F6E;--ok-bg:#E6F7F0;--wip:#B26A00;--wip-bg:#FFF3DF;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--carta);color:var(--ink);font-family:Inter,sans-serif;line-height:1.6;padding:32px 20px 60px}
+.wrap{max-width:860px;margin:auto}
+h1,h2,h3,.dsp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.wm{font-family:Fraunces,serif;font-style:italic;font-size:30px}
+.wm .i{color:var(--magia)}
+.spark{display:inline-block;width:20px;height:20px;border-radius:6px;transform:rotate(45deg);background:var(--grad);vertical-align:-3px;margin-right:8px}
+.mono{font-family:'JetBrains Mono',monospace}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.updated{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+.sub{color:var(--muted);margin-bottom:26px}
+/* progress bar */
+.bar-wrap{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 24px;box-shadow:0 2px 10px rgba(26,21,51,.05);margin-bottom:28px}
+.bar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.bar-top .big{font-family:'Space Grotesk';font-weight:700;font-size:26px}
+.bar-top .big b{color:var(--magia)}
+.track{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.fill{height:100%;width:43%;background:var(--grad);border-radius:99px}
+.tappa{font-size:13px;color:var(--muted);margin-top:12px}
+/* steps */
+.step{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:0 1px 4px rgba(26,21,51,.04)}
+.step .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:15px;background:var(--surface2);color:var(--faint)}
+.step.done .n{background:var(--grad);color:#fff}
+.step.wip .n{background:var(--scintilla);color:#3a2500}
+.step .body{flex:1}
+.step .body .t{font-family:'Space Grotesk';font-weight:600;font-size:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.step .body .d{font-size:14px;color:var(--muted);margin-top:3px}
+.badge{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+.b-ok{color:var(--ok);background:var(--ok-bg)}
+.b-wip{color:var(--wip);background:var(--wip-bg)}
+.b-todo{color:var(--faint);background:var(--surface2)}
+.b-you{color:var(--fucsia);background:#FBE9FB}
+.commits{background:var(--ink);color:#C9C4DD;border-radius:16px;padding:22px 24px;margin-top:28px}
+.commits h3{color:#fff;font-size:15px;margin-bottom:14px}
+.commits .c{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);display:flex;gap:12px}
+.commits .c:last-child{border:0}
+.commits .h{color:var(--scintilla)}
+.foot{margin-top:26px;font-size:13px;color:var(--faint);text-align:center}
+.next{background:var(--surface2);border:1px dashed var(--border);border-radius:14px;padding:16px 20px;margin-top:24px;font-size:14px}
+.next b{font-family:'Space Grotesk'}
+</style></head><body><div class="wrap">
+
+<header>
+  <span class="wm"><span class="spark"></span>immag<span class="i">i</span>nia</span>
+  <span class="updated">CANTIERE · agg. 14 lug 2026 · 15:00</span>
+</header>
+<p class="sub">Stato dei lavori: dal mockup all'app vera. Questa finestra si aggiorna a ogni punto completato.</p>
+
+<div class="bar-wrap">
+  <div class="bar-top"><span class="dsp" style="color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em">Avanzamento build</span><span class="big"><b>3</b> / 7</span></div>
+  <div class="track"><div class="fill"></div></div>
+  <div class="tappa">Tappa 0 — Fondamenta · dominio ✓ · nome ✓ · design v2 ✓ · repo GitHub ✓ · build offline ✓</div>
+</div>
+
+<div class="step done"><div class="n">1</div><div class="body"><div class="t">Fondamenta del brand nel codice <span class="badge b-ok">FATTO</span></div><div class="d">Palette, font e wordmark Immaginia dentro il tema dell'app (tema chiaro + scuro). Rebranding completo, metadata in italiano.</div></div></div>
+
+<div class="step done"><div class="n">2</div><div class="body"><div class="t">Landing reale in Next.js <span class="badge b-ok">FATTO</span></div><div class="d">La landing v2 è una route Next vera su <span class="mono">/</span>; la dashboard è passata a <span class="mono">/dashboard</span>. Innesti (i-viola, tag vs-Canva, ribbon) applicati.</div></div></div>
+
+<div class="step done"><div class="n">3</div><div class="body"><div class="t">Design system condiviso <span class="badge b-ok">FATTO</span></div><div class="d">Componenti React condivisi (Spark, Wordmark, Pill, BrandButton) + font self-hosted (niente più Google Fonts). Build offline verificato.</div></div></div>
+
+<div class="step"><div class="n">4</div><div class="body"><div class="t">Vestire l'editor Fabric.js <span class="badge b-todo">DA FARE</span></div><div class="d">Applicare il look v2 all'editor esistente: barra, sidebar strumenti, pannello proprietà.</div></div></div>
+
+<div class="step"><div class="n">5</div><div class="body"><div class="t">Quick action "rimuovi sfondo" <span class="badge b-todo">DA FARE</span></div><div class="d">La pagina SEO a singola azione — il motore di acquisizione utenti a costo zero.</div></div></div>
+
+<div class="step"><div class="n">6</div><div class="body"><div class="t">Infrastruttura: account esterni <span class="badge b-you">SERVI TU</span></div><div class="d">Neon (DB), Replicate (AI), UploadThing (storage), OAuth. Gratuiti all'inizio. Te li farò aprire quando serve.</div></div></div>
+
+<div class="step"><div class="n">7</div><div class="body"><div class="t">Girare end-to-end + deploy online <span class="badge b-todo">DA FARE</span></div><div class="d">App completa online a un indirizzo vero (Vercel/Cloudflare).</div></div></div>
+
+<div class="next"><b>▶ Prossimo:</b> punto 4 — vestire l'editor Fabric.js col look v2 (barra, sidebar strumenti, pannello proprietà).</div>
+
+<div class="commits">
+  <h3>Ultimi commit sul repository (MarcoDeliaBot/immaginia)</h3>
+  <div class="c"><span class="h">nuovo</span><span>Punto 3: design system condiviso + font self-hosted</span></div>
+  <div class="c"><span class="h">0134322</span><span>Punto 2: landing reale su / + dashboard su /dashboard</span></div>
+  <div class="c"><span class="h">d99b54d</span><span>Punto 1: rebranding + tema Immaginia</span></div>
+  <div class="c"><span class="h">8b636a9</span><span>Design v2: fusione Open Design + innesti Claude</span></div>
+  <div class="c"><span class="h">8d35886</span><span>Nascita di Immaginia: fondazione + documenti</span></div>
+</div>
+
+<p class="foot">immaginia.com · repository privato · 5 commit · 3 punti su 7 completati</p>
+</div></body></html>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Fraunces } from "next/font/google";
 import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -10,18 +9,8 @@ import { Modals } from "@/components/modals";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 
+import "./fonts.css";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display",
-});
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  style: ["italic", "normal"],
-  variable: "--font-serif",
-});
 
 export const metadata: Metadata = {
   title: "Immaginia — La magia delle immagini",
@@ -39,9 +28,7 @@ export default async function RootLayout({
   return (
     <SessionProvider session={session}>
       <html lang="it">
-        <body
-          className={`${inter.variable} ${spaceGrotesk.variable} ${fraunces.variable} ${inter.className}`}
-        >
+        <body>
           <Providers>
             <Toaster />
             <Modals />

@@ -2,6 +2,8 @@
 
 *Fase 2 di 3 · Canva-like + funzioni GIMP/Photoshop + AI · web-first, freemium, futuro mobile*
 
+> **📌 STATO AGGIORNATO (14/07/2026):** progetto avviato. Nome **Immaginia**, dominio immaginia.com registrato, repository GitHub privato attivo, design v2 fuso. Costruzione in corso — **3/7 punti di build completati** (rebranding+tema, landing reale, design system+font self-hosted). Il diario dettagliato è in `docs/08-log-costruzione.md`.
+
 ## 1. Visione e posizionamento
 
 Un editor grafico web, pubblico, bello quanto Canva e potente quanto GIMP, con un'AI realmente utile integrata nel flusso di lavoro. Gratuito per l'uso quotidiano, a pagamento per le funzioni professionali e l'AI illimitata.
