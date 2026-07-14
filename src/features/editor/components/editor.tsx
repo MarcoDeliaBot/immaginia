@@ -33,9 +33,10 @@ import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 
 interface EditorProps {
   initialData: ResponseType["data"];
+  demo?: boolean;
 };
 
-export const Editor = ({ initialData }: EditorProps) => {
+export const Editor = ({ initialData, demo }: EditorProps) => {
   const { mutate } = useUpdateProject(initialData.id);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps

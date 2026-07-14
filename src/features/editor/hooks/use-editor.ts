@@ -734,11 +734,11 @@ export const useEditor = ({
       fabric.Object.prototype.set({
         cornerColor: "#FFF",
         cornerStyle: "circle",
-        borderColor: "#3b82f6",
+        borderColor: "#7C3AED",
         borderScaleFactor: 1.5,
         transparentCorners: false,
         borderOpacityWhenMoving: 1,
-        cornerStrokeColor: "#3b82f6",
+        cornerStrokeColor: "#7C3AED",
       });
 
       const initialWorkspace = new fabric.Rect({
