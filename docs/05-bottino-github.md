@@ -92,3 +92,9 @@ Richiesta esplicita di Marco (14/07): usare **esclusivamente** modelli OpenRoute
 - Nessuna carta sul conto OpenRouter → addebito impossibile per costruzione.
 - Il codice, quando cablato, userà solo model id con suffisso `:free` (es. `meta-llama/llama-3.3-70b-instruct:free`, `deepseek/deepseek-r1:free`, `google/gemini-2.0-flash-exp:free`).
 - Flag `OPENROUTER_FREE_ONLY=true` come promemoria/guardia in configurazione.
+
+## Modelli OpenRouter free scelti (14/07)
+Marco: "usa questi" (lista free su OpenRouter — tutti TEXT; Image 0 → immagini restano su Hugging Face).
+- **Preferiti**: Google Gemma 4 31B `:free`, NVIDIA Nemotron 3 Ultra `:free` (1M contesto), buoni per l'italiano.
+- **Fallback automatico** su altri `:free` (Hy3, Poolside Laguna, Gemma 4 26B…) se uno è rate-limited/down; la lista free cambia ogni mese, quindi il codice ordina per preferenza e ripiega.
+- Vincolo assoluto: solo id con suffisso `:free`, nessuna carta sul conto → addebito impossibile.
