@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Immaginia · Editor</title>
+<link rel="stylesheet" href="css/immaginia.css" />
+<style>
+  /* ══ editor chrome tokens — tema chiaro (default) + scuro ══ */
+  .app {
+    --e-bg:     #EEEBF6;
+    --e-panel:  #FFFFFF;
+    --e-border: #E7E2F0;
+    --e-hair:   #F0EDF7;
+    --e-text:   #1A1533;
+    --e-muted:  #6E6A85;
+    --e-hover:  #F5F2FB;
+    --e-active: var(--magia-soft);
+  }
+  .app[data-theme="dark"] {
+    --e-bg:     #100D1C;
+    --e-panel:  #1B1730;
+    --e-border: #2C2745;
+    --e-hair:   #251F3B;
+    --e-text:   #EEEAF7;
+    --e-muted:  #A29CC0;
+    --e-hover:  #251F3B;
+    --e-active: color-mix(in oklab, var(--magia) 26%, transparent);
+  }
+
+  html, body { height: 100%; overflow: hidden; }
+  body { background: var(--e-bg); }
+  .app {
+    height: 100vh; display: grid; grid-template-rows: 52px 1fr;
+    background: var(--e-bg); color: var(--e-text);
+  }
+
+  /* ── top bar ─────────────────────────────────────────────────── */
+  .etop {
+    display: flex; align-items: center; gap: 14px; padding: 0 14px;
+    background: var(--e-panel); border-bottom: 1px solid var(--e-border); z-index: 20;
+  }
+  .etop .wordmark { font-size: 20px; color: var(--e-text); }
+  .etop-sep { width: 1px; height: 24px; background: var(--e-border); }
+  .proj-name {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px;
+    font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--e-text);
+    background: transparent; border: 1px solid transparent;
+  }
+  .proj-name:hover { background: var(--e-hover); }
+  .proj-name input { font: inherit; color: inherit; background: none; border: none; outline: none; width: 148px; }
+  .proj-name .saved { font-family: var(--font-mono); font-size: 10.5px; color: var(--e-muted); }
+  .tool-group { display: flex; align-items: center; gap: 2px; }
+  .ibtn {
+    width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+    color: var(--e-muted); transition: background .12s, color .12s;
+  }
+  .ibtn:hover { background: var(--e-hover); color: var(--e-text); }
+  .ibtn svg { width: 18px; height: 18px; }
+  .ibtn.disabled { opacity: .38; pointer-events: none; }
+  .etop-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .avatars { display: flex; }
+  .avatars span { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--e-panel); display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #fff; margin-left: -7px; font-family: var(--font-display); }
+
+  /* ── main columns ────────────────────────────────────────────── */
+  .emain { display: grid; grid-template-columns: 64px auto 1fr 288px; min-height: 0; }
+  .app.panel-collapsed .emain { grid-template-columns: 64px 0 1fr 288px; }
+
+  /* rail */
+  .erail { background: var(--e-panel); border-right: 1px solid var(--e-border); display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 4px; }
+  .rail-btn {
+    width: 48px; height: 52px; border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    color: var(--e-muted); font-family: var(--font-display); font-size: 10px; font-weight: 500; transition: background .12s, color .12s; position: relative;
+  }
+  .rail-btn svg { width: 21px; height: 21px; }
+  .rail-btn:hover { background: var(--e-hover); color: var(--e-text); }
+  .rail-btn.on { color: var(--magia); background: var(--e-active); }
+  .rail-btn.ai { color: var(--magia); }
+  .rail-btn.ai::after { content:''; position: absolute; top: 9px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--scintilla); }
+  .rail-spacer { flex: 1; }
+
+  /* flyout panel */
+  .epanel { background: var(--e-panel); border-right: 1px solid var(--e-border); width: 268px; overflow-y: auto; overflow-x: hidden; }
+  .app.panel-collapsed .epanel { width: 0; border: none; }
+  .epanel-inner { padding: 18px 16px; }
+  .panel-view { display: none; }
+  .panel-view.on { display: block; }
+  .panel-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .panel-h h2 { font-family: var(--font-display); font-size: 16px; font-weight: 600; }
+  .search { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--e-border); border-radius: 9px; margin-bottom: 16px; color: var(--e-muted); }
+  .search svg { width: 15px; height: 15px; }
+  .search input { border: none; outline: none; background: none; font: inherit; font-size: 13.5px; color: var(--e-text); width: 100%; }
+  .pan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pan-tpl { border-radius: 9px; aspect-ratio: 4/5; padding: 11px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; cursor: pointer; box-shadow: var(--shadow-1); transition: transform .14s; }
+  .pan-tpl:hover { transform: translateY(-2px); }
+  .pan-tpl .k { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+  .pan-tpl .t { font-family: var(--font-display); font-weight: 700; font-size: 15px; line-height: 1.05; letter-spacing: -.02em; }
+  .txt-preset { padding: 13px 14px; border: 1px solid var(--e-border); border-radius: 10px; margin-bottom: 10px; cursor: pointer; transition: border-color .14s, background .14s; color: var(--e-text); }
+  .txt-preset:hover { border-color: var(--magia); background: var(--e-hover); }
+  .txt-preset.h { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+  .txt-preset.s { font-family: var(--font-display); font-weight: 500; font-size: 15px; }
+  .txt-preset.b { font-size: 13px; color: var(--e-muted); }
+  .shape-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .shape-cell { aspect-ratio: 1; border: 1px solid var(--e-border); border-radius: 10px; display: grid; place-items: center; cursor: pointer; color: var(--e-text); transition: border-color .14s, background .14s; }
+  .shape-cell:hover { border-color: var(--magia); background: var(--e-hover); }
+  .shape-cell svg { width: 30px; height: 30px; }
+  .up-zone { border: 1.5px dashed var(--e-border); border-radius: 12px; padding: 26px 16px; text-align: center; color: var(--e-muted); cursor: pointer; transition: border-color .14s, background .14s; }
+  .up-zone:hover { border-color: var(--magia); background: var(--e-hover); }
+  .up-zone svg { width: 26px; height: 26px; margin: 0 auto 10px; color: var(--magia); }
+  .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .photo-grid .ph { aspect-ratio: 1; border-radius: 8px; cursor: pointer; }
+
+  /* AI panel */
+  .ai-hero { border-radius: 14px; padding: 16px; background: var(--grad-magia); color: #fff; margin-bottom: 16px; }
+  .ai-hero h3 { font-family: var(--font-display); font-weight: 700; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .ai-hero p { margin: 6px 0 0; font-size: 12.5px; color: rgba(255,255,255,.86); }
+  .ai-act { display: flex; align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--e-border); border-radius: 11px; margin-bottom: 10px; cursor: pointer; transition: border-color .14s, background .14s; color: var(--e-text); }
+  .ai-act:hover { border-color: var(--magia); background: var(--e-hover); }
+  .ai-act .ic { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--magia-soft); color: var(--magia); flex: none; }
+  .ai-act .ic svg { width: 18px; height: 18px; }
+  .ai-act .tx b { font-family: var(--font-display); font-size: 13.5px; font-weight: 600; display: block; }
+  .ai-act .tx span { font-size: 11.5px; color: var(--e-muted); }
+
+  /* ── canvas stage ───────────────────────────────────────────── */
+  .estage { position: relative; overflow: hidden; display: grid; place-items: center;
+    background:
+      radial-gradient(120% 90% at 50% 0%, var(--e-hover), transparent 60%),
+      var(--e-bg); }
+  .estage-scroll { position: absolute; inset: 0; display: grid; place-items: center; }
+  .page-wrap { transition: transform .18s ease; }
+  .page {
+    width: 380px; aspect-ratio: 4/5; background: #fff; border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(26,21,51,.22); position: relative; overflow: hidden;
+    background: linear-gradient(158deg,#241056 0%, #6D28C9 55%, #A21CAF 100%);
+  }
+  .obj { position: absolute; cursor: pointer; }
+  .obj[data-type="text"] { color: #fff; font-family: var(--font-display); line-height: 1.02; }
+  .obj.sel { outline: 1.5px solid var(--magia); outline-offset: 2px; }
+  .obj.sel .handle { display: block; }
+  .handle { display: none; position: absolute; width: 10px; height: 10px; background: #fff; border: 1.5px solid var(--magia); border-radius: 2px; }
+  .handle.tl { top: -5px; left: -5px; cursor: nwse-resize; }
+  .handle.tr { top: -5px; right: -5px; cursor: nesw-resize; }
+  .handle.bl { bottom: -5px; left: -5px; cursor: nesw-resize; }
+  .handle.br { bottom: -5px; right: -5px; cursor: nwse-resize; }
+
+  /* obiettivi specifici sulla pagina */
+  #o-kick { top: 40px; left: 34px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #FFD9A8; }
+  #o-title { top: 66px; left: 32px; font-weight: 700; font-size: 52px; letter-spacing: -.03em; }
+  #o-sub { top: 214px; left: 34px; width: 190px; font-weight: 500; font-size: 15px; color: rgba(255,255,255,.9); line-height: 1.35; }
+  #o-badge { bottom: 34px; left: 34px; background: var(--scintilla); color: #5A2A00; font-weight: 700; font-size: 13px; padding: 9px 15px; border-radius: 22px; }
+  #o-cup { top: 150px; right: 26px; width: 128px; height: 128px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6E9, #E9B77A 70%); box-shadow: inset -8px -10px 18px rgba(90,42,0,.35); }
+
+  /* toolbar sopra la selezione */
+  .float-tool {
+    position: absolute; display: none; z-index: 12; background: var(--e-panel); border: 1px solid var(--e-border);
+    border-radius: 10px; box-shadow: var(--shadow-2); padding: 5px; gap: 2px; align-items: center;
+  }
+  .float-tool.on { display: flex; }
+  .float-tool .ibtn { width: 30px; height: 30px; color: var(--e-muted); }
+  .float-tool .ibtn:hover { background: var(--e-hover); color: var(--e-text); }
+  .float-tool .ibtn svg { width: 15px; height: 15px; }
+
+  /* zoom bar */
+  .zoombar {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 14;
+    display: flex; align-items: center; gap: 4px; background: var(--e-panel); border: 1px solid var(--e-border);
+    border-radius: 11px; box-shadow: var(--shadow-1); padding: 5px 6px;
+  }
+  .zoombar .ibtn { width: 30px; height: 30px; }
+  .zoom-val { font-family: var(--font-mono); font-size: 12.5px; min-width: 46px; text-align: center; color: var(--e-text); }
+  .page-label {
+    position: absolute; top: 14px; left: 14px; z-index: 14; font-family: var(--font-mono);
+    font-size: 11px; color: var(--e-muted); background: var(--e-panel); border: 1px solid var(--e-border);
+    border-radius: 7px; padding: 5px 9px;
+  }
+
+  /* ── properties panel ───────────────────────────────────────── */
+  .eprops { background: var(--e-panel); border-left: 1px solid var(--e-border); overflow-y: auto; }
+  .props-inner { padding: 18px 16px; }
+  .props-empty { text-align: center; color: var(--e-muted); padding: 40px 12px; }
+  .props-empty svg { width: 34px; height: 34px; margin: 0 auto 14px; color: var(--e-border); }
+  .props-empty p { font-size: 13px; margin: 0; }
+  .prop-tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--magia); background: var(--magia-soft); padding: 5px 10px; border-radius: 20px; margin-bottom: 16px; }
+  .prop-block { border-top: 1px solid var(--e-hair); padding: 15px 0; }
+  .prop-block:first-of-type { border-top: none; padding-top: 0; }
+  .prop-block h4 { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--e-muted); margin: 0 0 11px; font-weight: 500; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mini-field { display: flex; align-items: center; gap: 6px; border: 1px solid var(--e-border); border-radius: 8px; padding: 7px 10px; }
+  .mini-field label { font-family: var(--font-mono); font-size: 11px; color: var(--e-muted); }
+  .mini-field input { border: none; outline: none; background: none; font: inherit; font-size: 13px; width: 100%; color: var(--e-text); font-variant-numeric: tabular-nums; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw { width: 28px; height: 28px; border-radius: 7px; cursor: pointer; border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .sw.on { border-color: var(--e-text); }
+  .range { width: 100%; accent-color: var(--magia); }
+  .prop-ai { margin-top: 4px; }
+  .prop-ai .ai-act { padding: 10px; }
+  .seg { display: flex; background: var(--e-hover); border-radius: 9px; padding: 3px; gap: 3px; }
+  .seg button { flex: 1; padding: 7px; border-radius: 7px; font-family: var(--font-display); font-size: 12.5px; font-weight: 500; color: var(--e-muted); }
+  .seg button.on { background: var(--e-panel); color: var(--e-text); box-shadow: var(--shadow-1); }
+
+  /* layers */
+  .layer { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 9px; cursor: pointer; color: var(--e-text); }
+  .layer:hover { background: var(--e-hover); }
+  .layer.on { background: var(--e-active); color: var(--magia); }
+  .layer .lic { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; background: var(--e-hover); flex: none; }
+  .layer.on .lic { background: var(--magia-soft); }
+  .layer .lic svg { width: 14px; height: 14px; }
+  .layer span { font-size: 13px; font-family: var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ── AI overlay (micro-magia dosata) ────────────────────────── */
+  .ai-overlay { position: absolute; inset: 0; z-index: 30; display: none; place-items: center; background: color-mix(in oklab, var(--ink) 30%, transparent); backdrop-filter: blur(2px); }
+  .ai-overlay.on { display: grid; }
+  .ai-card { background: var(--e-panel); border: 1px solid var(--e-border); border-radius: 16px; box-shadow: var(--shadow-2); padding: 26px 30px; text-align: center; min-width: 240px; }
+  .ai-card .big-spark { width: 42px; height: 42px; margin: 0 auto 14px; color: var(--magia); }
+  .ai-card .big-spark svg { width: 100%; height: 100%; animation: sparkleSpin 1s linear infinite; }
+  @keyframes sparkleSpin { to { transform: rotate(360deg) scale(1.05); } }
+  .ai-card b { font-family: var(--font-display); font-size: 15px; display: block; color: var(--e-text); }
+  .ai-bar { height: 5px; border-radius: 3px; background: var(--e-hover); margin-top: 14px; overflow: hidden; }
+  .ai-bar i { display: block; height: 100%; width: 0; background: var(--grad-magia); animation: aiFill 1.5s ease forwards; }
+  @keyframes aiFill { to { width: 100%; } }
+
+  /* particelle scintilla */
+  .sparkle-fx { position: absolute; z-index: 40; pointer-events: none; color: var(--magia); }
+  .sparkle-fx svg { width: 100%; height: 100%; animation: fxPop .7s ease forwards; }
+  @keyframes fxPop { 0% { transform: scale(0) rotate(0); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(1.6) rotate(40deg); opacity: 0; } }
+
+  /* toast */
+  .toast-wrap { position: fixed; bottom: 22px; right: 22px; z-index: 60; display: flex; flex-direction: column; gap: 10px; }
+  .toast { display: flex; align-items: center; gap: 10px; background: var(--e-panel); border: 1px solid var(--e-border); border-radius: 11px; box-shadow: var(--shadow-2); padding: 11px 15px; font-size: 13.5px; color: var(--e-text); animation: toastIn .25s ease; }
+  .toast .spark { width: 16px; height: 16px; color: var(--magia); }
+  @keyframes toastIn { from { transform: translateY(8px); opacity: 0; } }
+
+  /* fallback su schermi stretti */
+  .small-warn { display: none; }
+  @media (max-width: 1080px) {
+    .emain { grid-template-columns: 56px 0 1fr 0; }
+    .eprops, .app.panel-collapsed .epanel { display: none; }
+    .small-warn { display: flex; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app" data-theme="light" data-od-id="editor-app">
+
+  <!-- ══ TOP BAR ══ -->
+  <header class="etop" data-od-id="editor-topbar">
+    <a href="index.html" class="wordmark" aria-label="Home Immaginia">
+      <span class="spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span>
+    </a>
+    <span class="etop-sep"></span>
+    <div class="proj-name" data-od-id="project-name">
+      <input value="Caffè Aurora — Promo" aria-label="Nome progetto" />
+      <span class="saved">salvato</span>
+    </div>
+    <span class="etop-sep"></span>
+    <div class="tool-group">
+      <button class="ibtn" id="undo" title="Annulla (Ctrl+Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/></svg></button>
+      <button class="ibtn disabled" id="redo" title="Ripeti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h1"/></svg></button>
+    </div>
+    <div class="etop-right">
+      <button class="ibtn" id="themeBtn" title="Tema chiaro/scuro"><svg id="themeIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <div class="avatars"><span style="background:#7C3AED;">M</span><span style="background:#FFB13D;color:#5A2A00;">G</span></div>
+      <button class="btn btn-ghost btn-sm" style="box-shadow:none;">Condividi</button>
+      <button class="btn btn-magia btn-sm" id="exportBtn"><span class="spark" style="width:14px;height:14px;color:#fff;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> Esporta</button>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <div class="emain">
+
+    <!-- RAIL -->
+    <nav class="erail" data-od-id="editor-rail">
+      <button class="rail-btn on" data-panel="template"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Template</button>
+      <button class="rail-btn" data-panel="text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6V5h16v1M12 5v14M9 19h6"/></svg>Testo</button>
+      <button class="rail-btn" data-panel="photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5-4 4 3 3-2 4 3"/></svg>Foto</button>
+      <button class="rail-btn" data-panel="shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="4.5"/><rect x="13" y="12" width="8" height="8" rx="1.5"/></svg>Forme</button>
+      <button class="rail-btn" data-panel="layers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Livelli</button>
+      <button class="rail-btn ai" data-panel="ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1c.5 5.5 5 10 10.5 10.5C17 12 12.5 16.5 12 22c-.5-5.5-5-10-10.5-10.5C7 11 11.5 6.5 12 1Z"/></svg>AI</button>
+      <span class="rail-spacer"></span>
+      <button class="rail-btn" data-panel="uploads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 20h16"/></svg>Carica</button>
+    </nav>
+
+    <!-- FLYOUT PANEL -->
+    <aside class="epanel" data-od-id="editor-panel">
+      <div class="epanel-inner">
+
+        <!-- Template -->
+        <section class="panel-view on" id="pv-template">
+          <div class="panel-h"><h2>Template</h2><span class="meta">4.128</span></div>
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input placeholder="Cerca template…" /></div>
+          <div class="pan-grid">
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#7C3AED,#C026D3);"><span class="k">Post</span><span class="t">Nuovo arrivo</span></div>
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#12103A,#3B2A7A);"><span class="k">Storia</span><span class="t">-30% oggi</span></div>
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#FF7A59,#FFB13D);color:#3a1a00;"><span class="k" style="opacity:.7;">Menù</span><span class="t">Del giorno</span></div>
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#0E7A5F,#2BC48A);"><span class="k">Volantino</span><span class="t">Apertura</span></div>
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#241056,#7C3AED);"><span class="k">Slide</span><span class="t">Pitch 2026</span></div>
+            <div class="pan-tpl" style="background:linear-gradient(155deg,#B02A6B,#FF6FA5);"><span class="k">Copertina</span><span class="t">Podcast</span></div>
+          </div>
+        </section>
+
+        <!-- Testo -->
+        <section class="panel-view" id="pv-text">
+          <div class="panel-h"><h2>Testo</h2></div>
+          <button class="btn btn-magia btn-block btn-sm" style="margin-bottom:16px;" data-add="text">+ Aggiungi casella di testo</button>
+          <div class="txt-preset h" data-add="text">Aggiungi un titolo</div>
+          <div class="txt-preset s" data-add="text">Aggiungi un sottotitolo</div>
+          <div class="txt-preset b" data-add="text">Aggiungi un corpo di testo</div>
+          <h4 style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--e-muted);margin:20px 0 10px;">Combinazioni font</h4>
+          <div class="txt-preset" style="text-align:center;"><span style="font-family:var(--font-serif);font-style:italic;font-size:19px;">Dolce</span> <span style="font-family:var(--font-display);font-weight:700;">VITA</span></div>
+        </section>
+
+        <!-- Foto -->
+        <section class="panel-view" id="pv-photos">
+          <div class="panel-h"><h2>Foto</h2></div>
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input placeholder="Cerca foto libere…" /></div>
+          <div class="photo-grid">
+            <div class="ph" style="background:linear-gradient(150deg,#6D28C9,#A21CAF);"></div>
+            <div class="ph" style="background:linear-gradient(150deg,#E9B77A,#B4671E);"></div>
+            <div class="ph" style="background:linear-gradient(150deg,#0E7A5F,#2BC48A);"></div>
+            <div class="ph" style="background:linear-gradient(150deg,#1B3A6B,#4C86D6);"></div>
+            <div class="ph" style="background:linear-gradient(150deg,#B02A6B,#FF6FA5);"></div>
+            <div class="ph" style="background:linear-gradient(150deg,#3a2a1a,#8a6a3a);"></div>
+          </div>
+        </section>
+
+        <!-- Forme -->
+        <section class="panel-view" id="pv-shapes">
+          <div class="panel-h"><h2>Forme</h2></div>
+          <div class="shape-grid">
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg></div>
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 22 20H2Z"/></svg></div>
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="18" height="6" rx="3"/></svg></div>
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6 7 .5-5.3 4.6 1.7 6.9-6.1-3.7-6.1 3.7 1.7-6.9L2 8.5 9 8Z"/></svg></div>
+            <div class="shape-cell" data-add="shape"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+          </div>
+        </section>
+
+        <!-- Livelli -->
+        <section class="panel-view" id="pv-layers">
+          <div class="panel-h"><h2>Livelli</h2></div>
+          <div id="layerList"></div>
+        </section>
+
+        <!-- AI -->
+        <section class="panel-view" id="pv-ai">
+          <div class="ai-hero">
+            <h3><span class="spark spark-anim" style="width:18px;height:18px;color:#fff;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> Magia AI</h3>
+            <p>Un gesto, una scintilla. La parte noiosa la facciamo noi.</p>
+          </div>
+          <div class="ai-act" data-ai="Sfondo rimosso">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3h18v18H3z" opacity=".3"/><path d="M8 8h8v8H8z"/></svg></span>
+            <span class="tx"><b>Rimuovi sfondo</b><span>Scontorna il soggetto in 1 s</span></span>
+          </div>
+          <div class="ai-act" data-ai="Immagine espansa">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3H5a2 2 0 0 0-2 2v4m18 0V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4m6 0h4a2 2 0 0 0 2-2v-4"/></svg></span>
+            <span class="tx"><b>Espandi immagine</b><span>Da verticale a orizzontale</span></span>
+          </div>
+          <div class="ai-act" data-ai="Testo generato">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg></span>
+            <span class="tx"><b>Scrivi il testo</b><span>Titoli e caption in italiano</span></span>
+          </div>
+          <div class="ai-act" data-ai="Oggetto rimosso">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 21 6-6m3-3 3-3m-3 3-2-2m2 2 5 5M14 4l6 6"/></svg></span>
+            <span class="tx"><b>Gomma magica</b><span>Rimuovi elementi indesiderati</span></span>
+          </div>
+        </section>
+
+        <!-- Carica -->
+        <section class="panel-view" id="pv-uploads">
+          <div class="panel-h"><h2>Carica</h2></div>
+          <div class="up-zone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 20h16"/></svg>Trascina qui immagini<br><span class="meta">o incolla · Ctrl+V</span></div>
+          <p class="meta" style="margin-top:14px;">JPG, PNG, SVG, HEIC · fino a 40 MB</p>
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- STAGE -->
+    <div class="estage" id="stage" data-od-id="editor-canvas">
+      <span class="page-label">Post Instagram · 1080 × 1350 px</span>
+      <div class="estage-scroll">
+        <div class="page-wrap" id="pageWrap">
+          <div class="page" id="page">
+            <div class="obj" data-type="text" id="o-kick">SOLO OGGI</div>
+            <div class="obj" data-type="text" id="o-title">Il caffè<br>è offerto.</div>
+            <div class="obj" data-type="text" id="o-sub">Ogni martedì, dalle 8 alle 10, il primo espresso è nostro.</div>
+            <div class="obj" data-type="shape" id="o-cup"><span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span></div>
+            <div class="obj" data-type="shape" id="o-badge">Caffè Aurora · Trastevere<span class="handle tl"></span><span class="handle tr"></span><span class="handle bl"></span><span class="handle br"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- floating selection toolbar -->
+      <div class="float-tool" id="floatTool">
+        <button class="ibtn" title="Duplica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg></button>
+        <button class="ibtn" title="Colore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9" r="1.5" fill="currentColor"/><circle cx="15" cy="9" r="1.5" fill="currentColor"/></svg></button>
+        <span class="etop-sep" style="height:18px;"></span>
+        <button class="ibtn" id="ftDelete" title="Elimina"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+
+      <!-- zoom -->
+      <div class="zoombar" data-od-id="zoom">
+        <button class="ibtn" id="zOut" title="Riduci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+        <span class="zoom-val num" id="zVal">100%</span>
+        <button class="ibtn" id="zIn" title="Ingrandisci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <span class="etop-sep" style="height:18px;"></span>
+        <button class="ibtn" id="zFit" title="Adatta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3"/></svg></button>
+      </div>
+
+      <!-- AI overlay -->
+      <div class="ai-overlay" id="aiOverlay">
+        <div class="ai-card">
+          <div class="big-spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></div>
+          <b id="aiLabel">La magia è al lavoro…</b>
+          <div class="ai-bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROPERTIES -->
+    <aside class="eprops" data-od-id="editor-properties">
+      <div class="props-inner">
+        <div class="props-empty" id="propsEmpty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3Z"/></svg>
+          <p>Seleziona un elemento<br>per modificarlo</p>
+        </div>
+        <div id="propsBody" style="display:none;">
+          <span class="prop-tag" id="propType">Testo</span>
+
+          <div class="prop-block" id="blkText">
+            <h4>Contenuto</h4>
+            <div class="seg" style="margin-bottom:12px;">
+              <button class="on">Aa</button><button>B</button><button><i>I</i></button><button>≡</button>
+            </div>
+            <div class="mini-field"><label>Font</label><input value="Space Grotesk" /></div>
+          </div>
+
+          <div class="prop-block">
+            <h4>Posizione &amp; dimensione</h4>
+            <div class="field-row" style="margin-bottom:8px;">
+              <div class="mini-field"><label>X</label><input id="pX" value="32" /></div>
+              <div class="mini-field"><label>Y</label><input id="pY" value="66" /></div>
+            </div>
+            <div class="field-row">
+              <div class="mini-field"><label>L</label><input id="pW" value="316" /></div>
+              <div class="mini-field"><label>A</label><input id="pH" value="120" /></div>
+            </div>
+          </div>
+
+          <div class="prop-block">
+            <h4>Colore</h4>
+            <div class="swatches" id="swatches">
+              <span class="sw on" style="background:#FFFFFF;"></span>
+              <span class="sw" style="background:#1A1533;"></span>
+              <span class="sw" style="background:#7C3AED;"></span>
+              <span class="sw" style="background:#FFB13D;"></span>
+              <span class="sw" style="background:#C026D3;"></span>
+              <span class="sw" style="background:#2BC48A;"></span>
+            </div>
+          </div>
+
+          <div class="prop-block">
+            <h4>Opacità</h4>
+            <input type="range" class="range" min="0" max="100" value="100" id="pOpacity" />
+          </div>
+
+          <div class="prop-block prop-ai">
+            <h4>Azioni AI</h4>
+            <div class="ai-act" data-ai="Sfondo rimosso" style="padding:10px;">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 8h8v8H8z"/></svg></span>
+              <span class="tx"><b>Rimuovi sfondo</b><span>Su questo elemento</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="toast-wrap" id="toasts"></div>
+</div>
+
+<script>
+(function(){
+  var app = document.getElementById('app');
+  var SPARK = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg>';
+
+  /* ── restore theme ── */
+  try { var t = localStorage.getItem('imm-theme'); if (t) app.dataset.theme = t; } catch(e){}
+  syncThemeIcon();
+
+  /* ── rail → panel switching ── */
+  var rail = document.querySelectorAll('.rail-btn');
+  var views = document.querySelectorAll('.panel-view');
+  rail.forEach(function(b){
+    b.addEventListener('click', function(){
+      rail.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var id = b.dataset.panel;
+      views.forEach(function(v){ v.classList.toggle('on', v.id === 'pv-'+id); });
+      app.classList.remove('panel-collapsed');
+      if (id === 'layers') renderLayers();
+    });
+  });
+
+  /* ── selection ── */
+  var page = document.getElementById('page');
+  var objs = page.querySelectorAll('.obj');
+  var propsEmpty = document.getElementById('propsEmpty');
+  var propsBody = document.getElementById('propsBody');
+  var propType = document.getElementById('propType');
+  var blkText = document.getElementById('blkText');
+  var floatTool = document.getElementById('floatTool');
+  var current = null;
+
+  function labelFor(o){
+    if (o.id === 'o-title') return 'Titolo';
+    if (o.id === 'o-kick') return 'Occhiello';
+    if (o.id === 'o-sub') return 'Sottotitolo';
+    if (o.id === 'o-badge') return 'Badge';
+    if (o.id === 'o-cup') return 'Forma · Tazza';
+    return o.dataset.type === 'text' ? 'Testo' : 'Forma';
+  }
+
+  function select(o){
+    if (current) current.classList.remove('sel');
+    current = o;
+    if (!o){ propsEmpty.style.display='block'; propsBody.style.display='none'; floatTool.classList.remove('on'); return; }
+    o.classList.add('sel');
+    propsEmpty.style.display='none'; propsBody.style.display='block';
+    propType.textContent = labelFor(o);
+    blkText.style.display = o.dataset.type === 'text' ? 'block' : 'none';
+    var r = o.getBoundingClientRect();
+    document.getElementById('pW').value = Math.round(r.width);
+    document.getElementById('pH').value = Math.round(r.height);
+    positionFloatTool(o);
+    highlightLayer(o.id);
+  }
+
+  function positionFloatTool(o){
+    var sr = document.getElementById('stage').getBoundingClientRect();
+    var r = o.getBoundingClientRect();
+    floatTool.style.left = (r.left - sr.left) + 'px';
+    floatTool.style.top = (r.top - sr.top - 44) + 'px';
+    floatTool.classList.add('on');
+  }
+
+  objs.forEach(function(o){
+    o.addEventListener('click', function(e){ e.stopPropagation(); select(o); });
+  });
+  document.getElementById('stage').addEventListener('click', function(){ select(null); });
+
+  document.getElementById('ftDelete').addEventListener('click', function(){
+    if(current){ current.style.display='none'; toast('Elemento eliminato'); select(null); }
+  });
+
+  /* ── swatches → change fill/text color ── */
+  document.getElementById('swatches').addEventListener('click', function(e){
+    var sw = e.target.closest('.sw'); if(!sw || !current) return;
+    this.querySelectorAll('.sw').forEach(function(s){s.classList.remove('on');});
+    sw.classList.add('on');
+    var col = sw.style.background;
+    if (current.dataset.type === 'text') current.style.color = col;
+    else current.style.background = col;
+  });
+
+  /* ── opacity ── */
+  document.getElementById('pOpacity').addEventListener('input', function(){
+    if(current) current.style.opacity = this.value/100;
+  });
+
+  /* ── zoom ── */
+  var zoom = 100, pageWrap = document.getElementById('pageWrap'), zVal = document.getElementById('zVal');
+  function applyZoom(){ pageWrap.style.transform = 'scale('+(zoom/100)+')'; zVal.textContent = zoom+'%'; if(current) positionFloatTool(current); }
+  document.getElementById('zIn').onclick = function(){ zoom = Math.min(200, zoom+10); applyZoom(); };
+  document.getElementById('zOut').onclick = function(){ zoom = Math.max(30, zoom-10); applyZoom(); };
+  document.getElementById('zFit').onclick = function(){ zoom = 100; applyZoom(); toast('Adattato allo schermo'); };
+
+  /* ── layers panel ── */
+  var layerIcons = {
+    'o-title':'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+    'o-kick':'<path d="M4 7V5h16v2M12 5v14M9 19h6"/>',
+    'o-sub':'<path d="M4 6h16M4 12h16M4 18h10"/>',
+    'o-badge':'<rect x="4" y="8" width="16" height="8" rx="4"/>',
+    'o-cup':'<circle cx="12" cy="12" r="8"/>'
+  };
+  function renderLayers(){
+    var list = document.getElementById('layerList'); list.innerHTML='';
+    var arr = Array.prototype.slice.call(objs).reverse();
+    arr.forEach(function(o){
+      if(o.style.display==='none') return;
+      var d = document.createElement('div');
+      d.className = 'layer' + (current===o?' on':'');
+      d.innerHTML = '<span class="lic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">'+(layerIcons[o.id]||'')+'</svg></span><span>'+labelFor(o)+'</span>';
+      d.onclick = function(){ select(o); renderLayers(); };
+      list.appendChild(d);
+    });
+  }
+  function highlightLayer(id){
+    var lyr = document.getElementById('pv-layers');
+    if(lyr.classList.contains('on')) renderLayers();
+  }
+
+  /* ── AI actions (micro-magia) ── */
+  var overlay = document.getElementById('aiOverlay'), aiLabel = document.getElementById('aiLabel');
+  function runAI(label){
+    aiLabel.textContent = 'La magia è al lavoro…';
+    overlay.classList.add('on');
+    burstSparkles();
+    setTimeout(function(){
+      overlay.classList.remove('on');
+      toast(label);
+    }, 1600);
+  }
+  document.body.addEventListener('click', function(e){
+    var a = e.target.closest('[data-ai]'); if(!a) return;
+    runAI(a.dataset.ai);
+  });
+
+  /* add element handlers */
+  document.body.addEventListener('click', function(e){
+    var a = e.target.closest('[data-add]'); if(!a) return;
+    toast(a.dataset.add === 'text' ? 'Casella di testo aggiunta' : 'Forma aggiunta');
+  });
+
+  function burstSparkles(){
+    var stage = document.getElementById('stage');
+    var r = page.getBoundingClientRect(); var sr = stage.getBoundingClientRect();
+    for(var i=0;i<7;i++){
+      (function(i){
+        var s = document.createElement('span');
+        s.className='sparkle-fx';
+        var sz = 12+Math.random()*22;
+        s.style.width=sz+'px'; s.style.height=sz+'px';
+        s.style.left = (r.left-sr.left + Math.random()*r.width) + 'px';
+        s.style.top = (r.top-sr.top + Math.random()*r.height) + 'px';
+        s.style.animationDelay = (i*60)+'ms';
+        s.innerHTML = SPARK;
+        stage.appendChild(s);
+        setTimeout(function(){ s.remove(); }, 800+i*60);
+      })(i);
+    }
+  }
+
+  /* ── export ── */
+  document.getElementById('exportBtn').addEventListener('click', function(){
+    aiLabel.textContent='Preparo il PNG trasparente…';
+    overlay.classList.add('on');
+    setTimeout(function(){ overlay.classList.remove('on'); toast('Esportato · Caffè-Aurora.png'); }, 1200);
+  });
+
+  /* ── undo/redo ── */
+  var redo = document.getElementById('redo');
+  document.getElementById('undo').addEventListener('click', function(){ toast('Annullato'); redo.classList.remove('disabled'); });
+  redo.addEventListener('click', function(){ toast('Ripristinato'); });
+
+  /* ── theme ── */
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    app.dataset.theme = app.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('imm-theme', app.dataset.theme); } catch(e){}
+    syncThemeIcon();
+  });
+  function syncThemeIcon(){
+    var d = app.dataset.theme === 'dark';
+    document.getElementById('themeIco').innerHTML = d
+      ? '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>'
+      : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  }
+
+  /* ── keyboard ── */
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape') select(null);
+    if((e.key==='Delete'||e.key==='Backspace') && current && document.activeElement.tagName!=='INPUT'){ e.preventDefault(); current.style.display='none'; select(null); toast('Elemento eliminato'); }
+  });
+
+  /* ── toast ── */
+  function toast(msg){
+    var w = document.getElementById('toasts');
+    var t = document.createElement('div'); t.className='toast';
+    t.innerHTML = '<span class="spark">'+SPARK+'</span>'+msg;
+    w.appendChild(t);
+    setTimeout(function(){ t.style.transition='opacity .3s'; t.style.opacity='0'; setTimeout(function(){t.remove();},300); }, 2200);
+  }
+
+  /* select the title by default so the properties panel isn't empty on load */
+  select(document.getElementById('o-title'));
+})();
+</script>
+</body>
+</html>

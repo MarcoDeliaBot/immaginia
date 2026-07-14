@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rimuovi lo sfondo da un'immagine — gratis e senza filigrana · Immaginia</title>
+<meta name="description" content="Carica una foto e rimuovi lo sfondo in un secondo. Scarica il PNG trasparente gratis, senza registrazione e senza filigrana. Poi continua a modificare in Immaginia." />
+<link rel="stylesheet" href="css/immaginia.css" />
+<style>
+  .qa-nav { position: sticky; top: 0; z-index: 30; background: color-mix(in oklab, var(--carta) 84%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+  .qa-nav .inner { height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .qa-nav .crumb { font-family: var(--font-mono); font-size: 12px; color: var(--faint); margin-left: 12px; }
+
+  .qa-hero { text-align: center; padding-block: clamp(40px,6vw,68px) 30px; position: relative; overflow: hidden; }
+  .qa-hero::before { content:''; position:absolute; inset:-30% 20% auto 20%; height:70%; background: radial-gradient(50% 60% at 50% 0,var(--magia-softer),transparent 70%); }
+  .qa-hero > * { position: relative; z-index:1; }
+  .qa-hero h1 { max-width: 16ch; margin: 16px auto 16px; }
+  .qa-hero h1 .em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--magia); }
+  .qa-hero .lead { margin: 0 auto; }
+  .qa-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+
+  /* ── drop / result stage ── */
+  .qa-stage { max-width: 900px; margin: 8px auto 0; padding-inline: var(--gutter); }
+  .dropzone {
+    border: 2px dashed var(--border-2); border-radius: 22px; background: var(--surface);
+    box-shadow: var(--shadow-1); padding: clamp(36px,6vw,64px) 24px; text-align: center;
+    transition: border-color .16s, background .16s, transform .16s; cursor: pointer;
+  }
+  .dropzone:hover, .dropzone.drag { border-color: var(--magia); background: var(--magia-softer); transform: translateY(-2px); }
+  .dz-ic { width: 62px; height: 62px; margin: 0 auto 20px; border-radius: 18px; display: grid; place-items: center; background: var(--grad-magia); color: #fff; box-shadow: var(--shadow-magia); }
+  .dz-ic svg { width: 28px; height: 28px; }
+  .dropzone h2 { font-size: 26px; margin-bottom: 8px; }
+  .dropzone p { color: var(--muted); margin: 0 0 22px; }
+  .dz-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .dz-foot { margin-top: 20px; font-family: var(--font-mono); font-size: 11.5px; color: var(--faint); letter-spacing: .02em; }
+  .samples { margin-top: 26px; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .samples span { font-size: 12.5px; color: var(--muted); }
+  .sample { width: 46px; height: 46px; border-radius: 10px; cursor: pointer; box-shadow: var(--shadow-1); border: 2px solid transparent; transition: border-color .14s, transform .14s; }
+  .sample:hover { border-color: var(--magia); transform: translateY(-2px); }
+
+  /* ── processing ── */
+  .processing { display: none; text-align: center; padding: 60px 20px; }
+  .processing.on { display: block; }
+  .proc-spark { width: 52px; height: 52px; margin: 0 auto 18px; color: var(--magia); }
+  .proc-spark svg { width: 100%; height: 100%; animation: pspin 1s linear infinite; }
+  @keyframes pspin { to { transform: rotate(360deg); } }
+  .proc-bar { max-width: 300px; height: 6px; border-radius: 3px; background: var(--border); margin: 16px auto 0; overflow: hidden; }
+  .proc-bar i { display:block; height:100%; width:0; background: var(--grad-magia); animation: pfill 1.6s ease forwards; }
+  @keyframes pfill { to { width: 100%; } }
+
+  /* ── result (before/after) ── */
+  .result { display: none; }
+  .result.on { display: block; }
+  .compare {
+    position: relative; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-2);
+    aspect-ratio: 3/2; user-select: none; border: 1px solid var(--border);
+    background: repeating-conic-gradient(#EDE9F4 0% 25%, #fff 0% 50%) 50%/26px 26px;
+  }
+  .cmp-layer { position: absolute; inset: 0; }
+  .scene { background: linear-gradient(135deg,#4C5C8A 0%, #8A6A9A 50%, #C08A6A 100%); }
+  .scene::after { content:''; position:absolute; inset:0; background:
+      radial-gradient(30% 40% at 20% 30%, rgba(255,255,255,.25), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(255,255,255,.05) 0 20px, transparent 20px 42px); }
+  /* soggetto: busto stilizzato */
+  .subject { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 42%; height: 92%; }
+  .subject .head { position: absolute; left: 50%; top: 4%; transform: translateX(-50%); width: 46%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #F0C9A0, #C98A5A 78%); }
+  .subject .body { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; height: 62%; border-radius: 46% 46% 0 0 / 62% 62% 0 0; background: linear-gradient(160deg,#7C3AED,#4C1D95); }
+  .subject .collar { position: absolute; left: 50%; bottom: 46%; transform: translateX(-50%); width: 30%; height: 10%; background: #FFB13D; border-radius: 0 0 40% 40%; }
+  .cmp-after { clip-path: inset(0 0 0 50%); }
+  .cmp-before { clip-path: inset(0 50% 0 0); }
+  .cmp-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(26,21,51,.15); z-index: 5; cursor: ew-resize; }
+  .cmp-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; box-shadow: var(--shadow-2); display: grid; place-items: center; color: var(--magia); }
+  .cmp-knob svg { width: 20px; height: 20px; }
+  .cmp-tag { position: absolute; top: 14px; z-index: 6; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 5px 11px; border-radius: 20px; background: rgba(26,21,51,.7); color: #fff; }
+  .cmp-tag.l { left: 14px; } .cmp-tag.r { right: 14px; background: var(--magia); }
+
+  .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  .result-meta { text-align: center; margin-top: 14px; }
+
+  /* ── steps ── */
+  .qa-sec { padding-block: clamp(52px,7vw,84px); }
+  .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+  .step { text-align: center; }
+  .step .n { font-family: var(--font-display); font-weight: 700; font-size: 15px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 14px; background: var(--magia-soft); color: var(--magia); }
+  .step h3 { margin-bottom: 6px; }
+  .step p { color: var(--muted); font-size: 14.5px; max-width: 30ch; margin: 0 auto; }
+
+  /* ── faq (SEO) ── */
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { border-top: 1px solid var(--border); padding: 18px 0; }
+  .faq details[open] summary .plus { transform: rotate(45deg); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq .plus { flex: none; width: 22px; height: 22px; color: var(--magia); transition: transform .2s; }
+  .faq p { color: var(--muted); margin: 12px 0 0; font-size: 15px; }
+
+  @media (max-width: 780px){ .steps { grid-template-columns: 1fr; } .subject { width: 60%; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="qa-nav" data-od-id="qa-nav">
+  <div class="container inner">
+    <div class="row" style="gap:0;">
+      <a href="index.html" class="wordmark"><span class="spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> <span class="wm-word">immag<span class="i-viola">i</span>nia</span></a>
+      <span class="crumb">/ rimuovi-sfondo</span>
+    </div>
+    <a href="editor.html" class="btn btn-ghost btn-sm">Apri l'editor</a>
+  </div>
+</header>
+
+<main id="content">
+
+  <!-- HERO -->
+  <section class="qa-hero container" data-od-id="qa-hero">
+    <span class="pill pill-magia" style="margin-inline:auto;"><span class="spark" style="width:13px;height:13px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> Rimozione sfondo AI</span>
+    <h1>Rimuovi lo sfondo da un'immagine. <span class="em">Gratis.</span></h1>
+    <p class="lead">Carica una foto, l'AI scontorna il soggetto in un secondo. Scarichi il PNG trasparente subito — nessuna registrazione, nessuna filigrana.</p>
+    <div class="qa-badges">
+      <span class="pill">100% gratis</span>
+      <span class="pill">Senza filigrana</span>
+      <span class="pill">Bordi puliti · capelli e pelo</span>
+    </div>
+  </section>
+
+  <!-- STAGE -->
+  <section class="qa-stage" data-od-id="qa-stage">
+
+    <!-- dropzone -->
+    <div class="dropzone" id="dropzone" data-od-id="dropzone">
+      <div class="dz-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></svg></div>
+      <h2>Trascina qui la tua immagine</h2>
+      <p>oppure incolla con Ctrl+V · JPG, PNG, HEIC fino a 40 MB</p>
+      <div class="dz-cta">
+        <button class="btn btn-magia btn-lg" id="uploadBtn">Carica un'immagine</button>
+      </div>
+      <div class="samples">
+        <span>Nessuna foto a portata? Prova con:</span>
+        <span class="sample" data-sample style="background:linear-gradient(150deg,#4C5C8A,#C08A6A);"></span>
+        <span class="sample" data-sample style="background:linear-gradient(150deg,#0E7A5F,#2BC48A);"></span>
+        <span class="sample" data-sample style="background:linear-gradient(150deg,#B02A6B,#FF6FA5);"></span>
+      </div>
+      <div class="dz-foot">Le tue immagini restano private e vengono cancellate dopo un'ora.</div>
+    </div>
+
+    <!-- processing -->
+    <div class="processing" id="processing">
+      <div class="proc-spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></div>
+      <h2 style="font-size:22px;">La magia è al lavoro…</h2>
+      <p class="meta" style="margin-top:6px;">Sto scontornando il soggetto</p>
+      <div class="proc-bar"><i></i></div>
+    </div>
+
+    <!-- result -->
+    <div class="result" id="result" data-od-id="qa-result">
+      <div class="compare" id="compare">
+        <span class="cmp-tag l">Prima</span>
+        <span class="cmp-tag r">Dopo</span>
+        <div class="cmp-layer cmp-before" id="cmpBefore">
+          <div class="cmp-layer scene"></div>
+          <div class="subject"><div class="body"></div><div class="collar"></div><div class="head"></div></div>
+        </div>
+        <div class="cmp-layer cmp-after" id="cmpAfter">
+          <div class="subject"><div class="body"></div><div class="collar"></div><div class="head"></div></div>
+        </div>
+        <div class="cmp-handle" id="cmpHandle"><span class="cmp-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg></span></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-magia btn-lg" id="dlBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="width:18px;height:18px;"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg> Scarica PNG trasparente</button>
+        <a href="editor.html" class="btn btn-ghost btn-lg btn-arrow" data-od-id="qa-continue">Continua a modificare in Immaginia</a>
+      </div>
+      <p class="result-meta meta">Trascina la maniglia per confrontare · <button id="resetBtn" style="color:var(--magia);font-family:var(--font-mono);font-size:12px;">Prova un'altra immagine</button></p>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="qa-sec container" data-od-id="qa-steps">
+    <div class="steps">
+      <div class="step"><span class="n num">1</span><h3>Carica</h3><p>Trascini o incolli qualsiasi foto. Persone, prodotti, animali, loghi.</p></div>
+      <div class="step"><span class="n num">2</span><h3>La magia scontorna</h3><p>L'AI riconosce il soggetto e taglia lo sfondo con bordi netti, capelli inclusi.</p></div>
+      <div class="step"><span class="n num">3</span><h3>Scarica o continua</h3><p>PNG trasparente gratis, oppure apri l'editor per cambiare sfondo e formato.</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ (SEO) -->
+  <section class="qa-sec container" data-od-id="qa-faq" style="border-top:1px solid var(--border);">
+    <div style="text-align:center;max-width:40ch;margin:0 auto 40px;">
+      <span class="eyebrow" style="justify-content:center;">Domande frequenti</span>
+      <h2 style="margin-top:12px;">Tutto quello che chiedono su Google.</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>Rimuovere lo sfondo è davvero gratis?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Sì. Carichi, scontorni e scarichi il PNG trasparente senza pagare e senza registrarti. Nessuna filigrana sul risultato.</p></details>
+      <details><summary>Che qualità hanno i bordi?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>L'AI gestisce dettagli difficili come capelli, pelo e trasparenze. Nell'editor puoi rifinire il bordo a mano con il pennello di ripristino.</p></details>
+      <details><summary>Posso cambiare lo sfondo dopo averlo tolto?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Certo. Premi “Continua a modificare in Immaginia” e metti il soggetto su un colore, una foto o una scena generata con AI.</p></details>
+      <details><summary>Le mie immagini sono al sicuro?<span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span></summary><p>Le foto restano private e vengono eliminate automaticamente dopo un'ora. Non le usiamo per addestrare i nostri modelli.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="qa-sec container" data-od-id="qa-cta">
+    <div style="background:var(--ink);border-radius:24px;padding:clamp(40px,6vw,64px);text-align:center;color:#fff;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:auto -10% -70% 40%;width:55%;height:130%;background:radial-gradient(circle,color-mix(in oklab,var(--magia) 55%,transparent),transparent 68%);"></div>
+      <div style="position:relative;">
+        <h2 style="color:#fff;">Serviva solo togliere lo sfondo?<br>Puoi fare molto di più.</h2>
+        <p class="lead" style="color:#C9C0E4;margin:14px auto 28px;">Cambia formato, aggiungi testo, genera una scena. Sempre gratis.</p>
+        <a href="editor.html" class="btn btn-magia btn-lg">Continua a modificare in Immaginia</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pagefoot" data-od-id="footer" style="padding-block:44px;">
+  <div class="container row-between" style="flex-wrap:wrap;gap:14px;">
+    <a href="index.html" class="wordmark wordmark--light"><span class="spark" style="color:var(--scintilla);"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> <span class="wm-word">immag<span class="i-viola">i</span>nia</span></a>
+    <span class="meta" style="color:#8B84A8;">immaginia.com/rimuovi-sfondo · gratis, sempre</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var processing = document.getElementById('processing');
+  var result = document.getElementById('result');
+
+  function toResult(){
+    dropzone.style.display = 'none';
+    processing.classList.add('on');
+    setTimeout(function(){
+      processing.classList.remove('on');
+      result.classList.add('on');
+      setHandle(50);
+    }, 1700);
+  }
+  function reset(){
+    result.classList.remove('on');
+    dropzone.style.display = 'block';
+  }
+
+  document.getElementById('uploadBtn').addEventListener('click', toResult);
+  dropzone.addEventListener('click', function(e){ if(e.target.closest('[data-sample]')) return; toResult(); });
+  document.querySelectorAll('[data-sample]').forEach(function(s){ s.addEventListener('click', function(e){ e.stopPropagation(); toResult(); }); });
+  document.getElementById('resetBtn').addEventListener('click', reset);
+
+  /* drag&drop visual */
+  ['dragenter','dragover'].forEach(function(ev){ dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); if(ev==='drop') toResult(); }); });
+
+  /* paste */
+  document.addEventListener('paste', function(){ if(dropzone.style.display!=='none') toResult(); });
+
+  /* download feedback */
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var b = this; var t = b.innerHTML;
+    b.innerHTML = '✓ Scaricato · immagine.png';
+    setTimeout(function(){ b.innerHTML = t; }, 1800);
+  });
+
+  /* before/after slider */
+  var compare = document.getElementById('compare');
+  var handle = document.getElementById('cmpHandle');
+  var before = document.getElementById('cmpBefore');
+  var after = document.getElementById('cmpAfter');
+  function setHandle(pct){
+    pct = Math.max(2, Math.min(98, pct));
+    handle.style.left = pct + '%';
+    before.style.clipPath = 'inset(0 ' + (100-pct) + '% 0 0)';
+    after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+  }
+  var dragging = false;
+  function moveTo(clientX){
+    var r = compare.getBoundingClientRect();
+    setHandle(((clientX - r.left) / r.width) * 100);
+  }
+  handle.addEventListener('mousedown', function(e){ dragging = true; e.preventDefault(); });
+  compare.addEventListener('mousedown', function(e){ dragging = true; moveTo(e.clientX); });
+  window.addEventListener('mousemove', function(e){ if(dragging) moveTo(e.clientX); });
+  window.addEventListener('mouseup', function(){ dragging = false; });
+  compare.addEventListener('touchstart', function(e){ moveTo(e.touches[0].clientX); }, {passive:true});
+  compare.addEventListener('touchmove', function(e){ moveTo(e.touches[0].clientX); }, {passive:true});
+})();
+</script>
+</body>
+</html>

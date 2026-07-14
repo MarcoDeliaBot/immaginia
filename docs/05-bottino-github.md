@@ -1,0 +1,53 @@
+# Il bottino GitHub — Analisi degli 8 link e nuove scoperte
+
+*Documento 5 · 14/07/2026 · Verifica dei link segnalati da Marco + ciò che ne è emerso*
+
+## Le due pepite d'oro (le scoperte più importanti dall'inizio del progetto)
+
+Dal topic `design-editor` sono emersi due progetti che erano sfuggiti a TUTTE le analisi precedenti (mia e quelle esterne):
+
+### vue-fabric-editor — 7.900 ★, MIT, attivamente mantenuto
+Il più grande editor grafico open source basato su Fabric.js in circolazione. Ha già risolto problemi che noi avremmo affrontato tra mesi: **importazione PSD** (i file di Photoshop!), architettura a **plugin**, gradienti, font personalizzati, ritaglio, righelli e guide, gestione livelli, undo/redo, QR code, export PNG/SVG/JSON. È in Vue e noi siamo su React, quindi non si forka — ma la logica Fabric.js è identica al 90%: si **traducono i moduli**, uno per uno, a partire dal parser PSD e dal sistema plugin. La sua architettura a plugin è anche il modello per il nostro futuro marketplace di estensioni.
+
+### yft-design — 1.600 ★, MIT, attivo
+Vue3 + Fabric.js, interfaccia bellissima (il riferimento estetico open source che cercavamo), import/export **PDF, PSD e SVG**, filtri, ritaglio, multi-selezione, scorciatoie da tastiera. Stessa strategia: miniera di tecniche, non fork.
+
+**Impatto sulla roadmap:** l'import PSD/PDF passa da "sogno lontano" a "fattibile in Tappa 2 traducendo codice MIT esistente". Nessun clone di Canva open ce l'ha: sarebbe un differenziatore enorme (chi migra da Photoshop porta con sé i suoi file).
+
+Menzioni: **suika** (966★, editor stile Figma su canvas puro — riferimento per l'architettura di rendering), **Webster** (107★, stack Konva+NestJS — riferimento backend).
+
+## I due starter kit ufficiali di Canva — il progetto della loro casa
+
+- [canva-apps-sdk-starter-kit](https://github.com/canva-sdks/canva-apps-sdk-starter-kit) (288★) e [canva-connect-api-starter-kit](https://github.com/canva-sdks/canva-connect-api-starter-kit) (218★, **MIT**, con specifiche **OpenAPI** complete).
+
+Non servono a clonare Canva — servono a costruire app SOPRA Canva. Ma il furto intelligente è triplo:
+1. **La specifica OpenAPI del Connect API è il progetto architetturale, gratis, di come si disegna l'API pubblica di un design tool maturo**: autenticazione, gestione asset, brand template, lettura/scrittura dei design. Quando faremo l'API di Immaginia (Tappa 3), si parte copiando questa struttura, non da un foglio bianco.
+2. **L'Apps SDK mostra il contratto plugin↔editor** (elementi, font, overlay di editing): il modello per il nostro sistema di estensioni, insieme all'architettura plugin di vue-fabric-editor.
+3. **Canale strategico**: un giorno Immaginia può pubblicare una propria app dentro il marketplace di Canva (es. "importa in Immaginia") — pescare utenti direttamente in casa loro, legalmente.
+
+## Le due discussioni GitHub — un buco di mercato confermato
+
+Le discussioni [#54112](https://github.com/orgs/community/discussions/54112) e [#28136](https://github.com/orgs/community/discussions/28136) documentano che **Canva Pro è stato RIMOSSO dal GitHub Student Developer Pack**: studenti delusi, accessi revocati prima del previsto, supporto che rimbalza le colpe tra GitHub e Canva. Il furto qui è strategico: **c'è una massa di studenti nel mondo che vuole un design tool pro gratuito e non ce l'ha più.**
+
+Azioni per Immaginia: (1) **piano Education gratuito** (Pro gratis con email universitaria — costo quasi zero per noi, fedeltà altissima: gli studenti di oggi sono i professionisti di domani); (2) quando il prodotto sarà maturo, **candidarsi al Student Developer Pack** — il canale di acquisizione che Canva ha abbandonato.
+
+## GitHub Education Pack — bonus operativo
+
+Il [pack](https://education.github.com/pack) regala agli studenti crediti veri (domini Namecheap, hosting DigitalOcean/Heroku, ecc.). Se hai titolo per accedervi (iscrizione a un corso di studi), sono centinaia di euro di infrastruttura gratis per Immaginia. Altrimenti esiste **GitHub for Startups** e i programmi startup di DigitalOcean/Vercel/Cloudflare — da candidarsi al momento del lancio.
+
+## ⚠️ Le trappole — da cui NON rubare
+
+- **Topic `canva-pro`**: analizzati i 20 repository — 16 sono spam: account craccati, "Canva Pro gratis a vita", installer sospetti ("Canva-Pro-Desktop-Installer" e simili sono i classici vettori di **malware**). Non scaricare MAI nulla da lì, nemmeno per curiosità. Niente di utile al progetto.
+- **Topic `canva` (filtro CSS)**: quasi solo landing page clonate ed esercizi HTML/CSS — nulla di sostanzioso oltre a ciò che avevamo già catalogato.
+
+## Aggiornamenti alla roadmap derivanti da questo documento
+
+| Novità | Fonte | Tappa |
+|---|---|---|
+| Import PSD (traduzione moduli MIT da vue-fabric-editor) | vue-fabric-editor | 2 |
+| Import PDF/SVG come progetti modificabili | yft-design | 2 |
+| Architettura a plugin dell'editor | vue-fabric-editor + Apps SDK | 2–3 |
+| API pubblica modellata su spec OpenAPI collaudata | Connect API kit | 3 |
+| Piano Education gratuito | Discussioni GitHub | 1 (facile, alto ritorno) |
+| Candidatura Student Pack + programmi startup | Education pack | 3 / al lancio |
+| App-ponte dentro il marketplace Canva | Apps SDK | 3+ |
