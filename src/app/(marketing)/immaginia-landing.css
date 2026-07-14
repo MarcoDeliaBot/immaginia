@@ -330,3 +330,5 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .tag-vs .no { color:#C81E5B; background:#FDE8F0; text-decoration:line-through; }
 .tag-vs .si { color:#0E9F6E; background:#E6F7F0; }
 .plan.pro .pro-badge { background: var(--scintilla); color: var(--ink); font-weight:600; }
+
+.wordmark .wm-word{ display:inline; }
