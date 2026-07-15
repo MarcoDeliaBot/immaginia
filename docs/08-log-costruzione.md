@@ -16,8 +16,8 @@ Registro dei punti di build completati. Ogni punto = un commit (o più) sul repo
 | 3 | Design system condiviso (componenti + font self-hosted) | ✅ | *(questo commit)* |
 | 4 | Vestire l'editor Fabric.js (look v2) | ✅ | *(questo commit)* |
 | 5 | Quick action "rimuovi sfondo" | ✅ | *(questo commit)* |
-| 6 | Infrastruttura: account esterni (serve Marco) | ⏳ da fare | — |
-| 7 | Girare end-to-end + deploy online | ⏳ da fare | — |
+| 6 | Infrastruttura: account esterni | 🔄 in corso | Neon+tabelle ✓, UploadThing ✓, OpenRouter ✓ |
+| 7 | Deploy online (Vercel) | 🔄 in corso | deploy avviato, mancano le env |
 
 ## Dettaglio
 
@@ -38,3 +38,20 @@ Registro dei punti di build completati. Ogni punto = un commit (o più) sul repo
 
 ## Verifica di questo blocco
 `bun run build` → **✓ Compiled successfully**, route generate: `/`, `/dashboard`, `/editor/[projectId]`, `/sign-in`, `/sign-up`, API. Type-check pulito.
+
+
+## Punto 6 — Infrastruttura (in corso, 14/07)
+FATTI:
+- **Neon** (database Postgres, Frankfurt) + **7 tabelle create** via SQL Editor ✓
+- **UploadThing** (upload immagini) ✓
+- **OpenRouter** (AI testo, solo modelli `:free`) ✓
+- **AUTH_SECRET** generato ✓
+
+DA FARE:
+- Token **Hugging Face** (AI immagini) — opzionale, dopo
+- **OAuth Google/GitHub** — dopo il deploy (serve l'URL per la callback)
+
+## Punto 7 — Deploy (in corso, 14/07)
+- Progetto importato su **Vercel** (Hobby, gratis), preset Next.js, repo MarcoDeliaBot/immaginia.
+- ⚠️ **Deploy avviato SENZA le variabili d'ambiente.** Prossima azione: Vercel → Settings → Environment Variables → incollare il blocco chiavi → **Redeploy**.
+- Poi: impostare NEXT_PUBLIC_APP_URL sull'indirizzo Vercel, e collegare l'AI gratuita (HF + OpenRouter) nel codice.
