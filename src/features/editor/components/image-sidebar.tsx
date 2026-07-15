@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AlertTriangle, Loader, Search, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -12,10 +12,20 @@ import { cn } from "@/lib/utils";
 import { client } from "@/lib/hono";
 import { UploadButton } from "@/lib/uploadthing";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 // Attribuzione richiesta dalle linee guida Unsplash
 const UTM = "?utm_source=immaginia&utm_medium=referral";
+
+// Il minimo che serve alla UI, comune a Unsplash (random/ricerca) e riserva
+type StockImage = {
+  id: string;
+  urls: { small?: string; regular: string; thumb?: string };
+  alt_description?: string | null;
+  links: { html: string; download_location?: string };
+  user: { name: string; links?: { html: string } };
+};
 
 interface ImageSidebarProps {
   editor: Editor | undefined;
@@ -27,7 +37,32 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
-  const { data, isLoading, isError, isFetching } = useGetImages(query);
+  const {
+    data,
+    isLoading,
+    isError,
+    isFetching,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useGetImages(query);
+
+  // Unisce tutte le pagine caricate ed elimina i doppioni (le infornate
+  // casuali possono ripetere qualche foto)
+  const images = useMemo(() => {
+    const flat = (data?.pages ?? []).flatMap((page): StockImage[] => page.data);
+    const seen = new Set<string>();
+    return flat.filter((image) => {
+      if (seen.has(image.id)) return false;
+      seen.add(image.id);
+      return true;
+    });
+  }, [data]);
+
+  // Totale risultati della ricerca (solo quando Unsplash lo comunica)
+  const firstPage = data?.pages[0];
+  const total =
+    query && firstPage && "total" in firstPage ? firstPage.total : null;
 
   const onSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -96,7 +131,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
           <p className="text-muted-foreground text-xs">Immagini non disponibili</p>
         </div>
       )}
-      {!isLoading && !isError && data && data.length === 0 && (
+      {!isLoading && !isError && images.length === 0 && (
         <div className="flex flex-col gap-y-2 items-center justify-center flex-1 px-6 text-center">
           <p className="text-muted-foreground text-xs">
             Nessuna foto per «{query}». Prova con un&apos;altra parola.
@@ -105,47 +140,65 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       )}
       <ScrollArea>
         <div className="p-4">
+          {total !== null && total > 0 && (
+            <p className="text-xs text-muted-foreground pb-3">
+              {new Intl.NumberFormat("it-IT").format(total)} foto per «{query}»
+            </p>
+          )}
           <div
             className={cn(
               "grid grid-cols-2 gap-4 transition-opacity",
-              isFetching && "opacity-60"
+              isFetching && !isFetchingNextPage && "opacity-60"
             )}
           >
-            {data &&
-              data.map((image) => {
-                return (
-                  <button
-                    onClick={() => {
-                      editor?.addImage(image.urls.regular);
-                      // Linee guida Unsplash: registra l'uso della foto
-                      const dl = image.links?.download_location;
-                      if (dl) {
-                        client.api.images.track
-                          .$get({ query: { url: dl } })
-                          .catch(() => {});
-                      }
-                    }}
-                    key={image.id}
-                    className="relative w-full h-[100px] group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border"
+            {images.map((image) => {
+              return (
+                <button
+                  onClick={() => {
+                    editor?.addImage(image.urls.regular);
+                    // Linee guida Unsplash: registra l'uso della foto
+                    const dl = image.links?.download_location;
+                    if (dl) {
+                      client.api.images.track
+                        .$get({ query: { url: dl } })
+                        .catch(() => {});
+                    }
+                  }}
+                  key={image.id}
+                  className="relative w-full h-[100px] group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border"
+                >
+                  <img
+                    src={image?.urls?.small || image?.urls?.thumb}
+                    alt={image.alt_description || "Immagine"}
+                    className="object-cover w-full h-full"
+                    loading="lazy"
+                  />
+                  <Link
+                    target="_blank"
+                    href={`${image.user?.links?.html || image.links.html}${UTM}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[10px] truncate text-white hover:underline p-1 bg-black/50 text-left"
                   >
-                    <img
-                      src={image?.urls?.small || image?.urls?.thumb}
-                      alt={image.alt_description || "Immagine"}
-                      className="object-cover w-full h-full"
-                      loading="lazy"
-                    />
-                    <Link
-                      target="_blank"
-                      href={`${image.user?.links?.html || image.links.html}${UTM}`}
-                      onClick={(e) => e.stopPropagation()}
-                      className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[10px] truncate text-white hover:underline p-1 bg-black/50 text-left"
-                    >
-                      {image.user.name}
-                    </Link>
-                  </button>
-                );
-              })}
+                    {image.user.name}
+                  </Link>
+                </button>
+              );
+            })}
           </div>
+          {hasNextPage && images.length > 0 && (
+            <Button
+              onClick={() => fetchNextPage()}
+              disabled={isFetchingNextPage}
+              variant="outline"
+              className="w-full mt-4"
+            >
+              {isFetchingNextPage ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                "Carica altre foto"
+              )}
+            </Button>
+          )}
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

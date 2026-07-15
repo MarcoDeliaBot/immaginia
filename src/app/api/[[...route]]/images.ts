@@ -39,7 +39,8 @@ const senzaPremium = <T,>(photos: T[]): T[] =>
   );
 
 const app = new Hono()
-  .get("/", verifyAuth(), async (c) => {
+  // "batch" serve solo al client per chiedere un'altra infornata di foto casuali
+  .get("/", verifyAuth(), zValidator("query", z.object({ batch: z.string().optional() })), async (c) => {
     if (!hasRealKey()) {
       return c.json({ data: FALLBACK_IMAGES });
     }
@@ -61,31 +62,47 @@ const app = new Hono()
       return c.json({ data: FALLBACK_IMAGES });
     }
   })
-  // Ricerca libera: alimenta la barra di ricerca del pannello Immagini.
+  // Ricerca libera con paginazione: alimenta la barra di ricerca del pannello.
+  // L'API Unsplash serve al massimo 30 foto per pagina (e 50 pagine).
   .get(
     "/search",
     verifyAuth(),
-    zValidator("query", z.object({ q: z.string().min(1).max(100) })),
+    zValidator(
+      "query",
+      z.object({
+        q: z.string().min(1).max(100),
+        page: z.string().optional(),
+      }),
+    ),
     async (c) => {
-      const { q } = c.req.valid("query");
+      const { q, page: rawPage } = c.req.valid("query");
+      const page = Math.max(1, Math.min(50, parseInt(rawPage ?? "1", 10) || 1));
 
       if (!hasRealKey()) {
-        return c.json({ data: FALLBACK_IMAGES });
+        return c.json({ data: FALLBACK_IMAGES, total: null, nextPage: null });
       }
 
       try {
         const result = await unsplash.search.getPhotos({
           query: q,
-          perPage: 40,
+          page,
+          perPage: 30,
         });
 
         if (result.errors || !result.response) {
-          return c.json({ data: FALLBACK_IMAGES });
+          return c.json({ data: FALLBACK_IMAGES, total: null, nextPage: null });
         }
 
-        return c.json({ data: senzaPremium(result.response.results) });
+        const { results, total, total_pages } = result.response;
+        const maxPage = Math.min(total_pages, 50);
+
+        return c.json({
+          data: senzaPremium(results),
+          total,
+          nextPage: page < maxPage ? page + 1 : null,
+        });
       } catch {
-        return c.json({ data: FALLBACK_IMAGES });
+        return c.json({ data: FALLBACK_IMAGES, total: null, nextPage: null });
       }
     },
   )
