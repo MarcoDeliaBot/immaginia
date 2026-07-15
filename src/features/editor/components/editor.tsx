@@ -31,6 +31,7 @@ import { TemplateSidebar } from "@/features/editor/components/template-sidebar";
 import { RemoveBgSidebar } from "@/features/editor/components/remove-bg-sidebar";
 import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-sidebar";
 import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
+import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 
 interface EditorProps {
@@ -214,6 +215,10 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           </div>
           <Footer editor={editor} />
         </main>
+        <PropertiesPanel
+          editor={editor}
+          onChangeActiveTool={onChangeActiveTool}
+        />
       </div>
     </div>
   );
