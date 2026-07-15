@@ -154,68 +154,6 @@ const app = new Hono()
       return c.json({ data: text ?? "" });
     },
   )
-  // SONDA TEMPORANEA (rimossa dopo): quali modelli OpenRouter :free rispondono
-  .get("/or-test", async (c) => {
-    if (c.req.query("key") !== "verifica-or-2026") {
-      return c.json({ error: "forbidden" }, 403);
-    }
-    const key = process.env.OPENROUTER_API_KEY;
-    if (!key) return c.text("NO KEY");
-
-    const lines: string[] = [];
-
-    // 1) Lista LIVE dei modelli :free (testo semplice, così WebFetch non altera)
-    try {
-      const listRes = await fetch("https://openrouter.ai/api/v1/models", {
-        headers: { Authorization: `Bearer ${key}` },
-      });
-      const list = await listRes.json();
-      const live: string[] = (list?.data ?? [])
-        .map((m: { id?: string }) => m.id)
-        .filter(
-          (id: unknown): id is string =>
-            typeof id === "string" && id.endsWith(":free"),
-        );
-      lines.push("LIVE_FREE_COUNT=" + live.length);
-      lines.push("LIVE=" + live.slice(0, 18).join(" | "));
-    } catch {
-      lines.push("LIVE=fail");
-    }
-
-    lines.push("--- test della nostra lista ---");
-    // 2) Testa la nostra lista curata
-    for (const model of OPENROUTER_FREE_MODELS) {
-      try {
-        const res = await fetch(
-          "https://openrouter.ai/api/v1/chat/completions",
-          {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${key}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              model,
-              messages: [{ role: "user", content: "Scrivi 'ciao' in italiano." }],
-              max_tokens: 20,
-            }),
-          },
-        );
-        if (res.ok) {
-          const j = await res.json();
-          const content: string =
-            j?.choices?.[0]?.message?.content?.slice(0, 30) ?? "(vuoto)";
-          lines.push(model + " => OK: " + content.replace(/\n/g, " "));
-        } else {
-          lines.push(model + " => HTTP " + res.status);
-        }
-      } catch {
-        lines.push(model + " => fetch-fail");
-      }
-    }
-
-    return c.text(lines.join("\n"));
-  })
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
   // il modello LaMa (tecnica: repo MIT D-Ogi/WatermarkRemover-AI) ricostruisce
