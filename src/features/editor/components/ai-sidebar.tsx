@@ -98,7 +98,7 @@ export const AiSidebar = ({
 
   const onWrite = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!guard()) return;
+    // "Scrivi il testo" è GRATIS (niente paywall)
     write.mutate(
       { prompt: txtPrompt },
       {

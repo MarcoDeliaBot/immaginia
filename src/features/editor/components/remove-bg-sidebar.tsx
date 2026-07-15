@@ -1,7 +1,5 @@
 import Image from "next/image";
-import { AlertTriangle } from "lucide-react";
-
-import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { AlertTriangle, Loader } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -19,12 +17,12 @@ interface RemoveBgSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
 
+// GRATIS (scelta di prodotto: battere Canva, che lo fa pagare)
 export const RemoveBgSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
 }: RemoveBgSidebarProps) => {
-  const { shouldBlock, triggerPaywall } = usePaywall();
   const mutation = useRemoveBg();
 
   const selectedObject = editor?.selectedObjects[0];
@@ -37,11 +35,6 @@ export const RemoveBgSidebar = ({
   };
 
   const onClick = () => {
-    if (shouldBlock) {
-      triggerPaywall();
-      return;
-    }
-
     mutation.mutate({
       image: imageSrc,
     }, {
@@ -59,14 +52,14 @@ export const RemoveBgSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Background removal"
-        description="Remove background from image using AI"
+        title="Rimuovi sfondo"
+        description="Scontorna il soggetto con l'AI · gratis"
       />
       {!imageSrc && (
-        <div className="flex flex-col gap-y-4 items-center justify-center flex-1">
-          <AlertTriangle className="size-4 text-muted-foreground" />
+        <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
+          <AlertTriangle className="size-5 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">
-            Feature not available for this object
+            Seleziona prima un&apos;immagine sul foglio, poi torna qui.
           </p>
         </div>
       )}
@@ -80,16 +73,20 @@ export const RemoveBgSidebar = ({
               <Image
                 src={imageSrc}
                 fill
-                alt="Image"
+                alt="Immagine"
                 className="object-cover"
               />
             </div>
             <Button
               disabled={mutation.isPending}
               onClick={onClick}
-              className="w-full"
+              className="w-full grad-magia text-white hover:brightness-105"
             >
-              Remove background
+              {mutation.isPending ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                "Rimuovi sfondo"
+              )}
             </Button>
           </div>
         </ScrollArea>
