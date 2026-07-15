@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { jsPDF } from "jspdf";
 import { useCallback, useState, useMemo, useRef } from "react";
 
 import { 
@@ -99,6 +100,25 @@ const buildEditor = ({
     autoZoom();
   };
 
+  const savePdf = () => {
+    const options = generateSaveOptions();
+
+    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+    const dataUrl = canvas.toDataURL(options);
+
+    const w = Number(options.width);
+    const h = Number(options.height);
+    const pdf = new jsPDF({
+      orientation: w >= h ? "landscape" : "portrait",
+      unit: "px",
+      format: [w, h],
+    });
+    pdf.addImage(dataUrl, "PNG", 0, 0, w, h);
+    pdf.save("immaginia.pdf");
+
+    autoZoom();
+  };
+
   const saveJson = async () => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
 
@@ -143,6 +163,7 @@ const buildEditor = ({
     savePng,
     saveJpg,
     saveSvg,
+    savePdf,
     saveJson,
     loadJson,
     canUndo,

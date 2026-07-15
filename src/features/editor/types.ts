@@ -210,6 +210,7 @@ export interface Editor {
   savePng: () => void;
   saveJpg: () => void;
   saveSvg: () => void;
+  savePdf: () => void;
   saveJson: () => void;
   loadJson: (json: string) => void;
   onUndo: () => void;

@@ -226,6 +226,18 @@ export const Navbar = ({
                 <div>
                   <p>JPG</p>
                   <p className="text-xs text-muted-foreground">
+                    Perfetto per foto e social
+                  </p>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="flex items-center gap-x-2"
+                onClick={() => editor?.savePdf()}
+              >
+                <CiFileOn className="size-8" />
+                <div>
+                  <p>PDF</p>
+                  <p className="text-xs text-muted-foreground">
                     Perfetto per la stampa
                   </p>
                 </div>
