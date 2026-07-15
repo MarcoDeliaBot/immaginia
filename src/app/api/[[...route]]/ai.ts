@@ -10,10 +10,12 @@ const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 // Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
 // La route prova in ordine finché uno risponde (auto-fallback).
 const OPENROUTER_FREE_MODELS = [
-  "google/gemma-2-9b-it:free",
   "meta-llama/llama-3.3-70b-instruct:free",
-  "mistralai/mistral-7b-instruct:free",
-  "qwen/qwen-2.5-7b-instruct:free",
+  "deepseek/deepseek-chat-v3-0324:free",
+  "google/gemini-2.0-flash-exp:free",
+  "qwen/qwen3-8b:free",
+  "mistralai/mistral-small-3.2-24b-instruct:free",
+  "meta-llama/llama-3.1-8b-instruct:free",
 ];
 
 async function openrouterChat(
@@ -157,29 +159,31 @@ const app = new Hono()
       return c.json({ error: "forbidden" }, 403);
     }
     const key = process.env.OPENROUTER_API_KEY;
-    if (!key) return c.json({ keyPresent: false });
+    if (!key) return c.text("NO KEY");
 
-    // 1) Lista LIVE dei modelli :free attualmente disponibili
-    let free: string[] = [];
+    const lines: string[] = [];
+
+    // 1) Lista LIVE dei modelli :free (testo semplice, così WebFetch non altera)
     try {
       const listRes = await fetch("https://openrouter.ai/api/v1/models", {
         headers: { Authorization: `Bearer ${key}` },
       });
       const list = await listRes.json();
-      free = (list?.data ?? [])
+      const live: string[] = (list?.data ?? [])
         .map((m: { id?: string }) => m.id)
         .filter(
           (id: unknown): id is string =>
             typeof id === "string" && id.endsWith(":free"),
         );
+      lines.push("LIVE_FREE_COUNT=" + live.length);
+      lines.push("LIVE=" + live.slice(0, 18).join(" | "));
     } catch {
-      return c.json({ keyPresent: true, error: "list-fail" });
+      lines.push("LIVE=fail");
     }
 
-    // 2) Trova il primo :free che risponde davvero (max 8 tentativi per il timeout)
-    let working: string | null = null;
-    let sample: string | null = null;
-    for (const model of free.slice(0, 8)) {
+    lines.push("--- test della nostra lista ---");
+    // 2) Testa la nostra lista curata
+    for (const model of OPENROUTER_FREE_MODELS) {
       try {
         const res = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
@@ -198,26 +202,18 @@ const app = new Hono()
         );
         if (res.ok) {
           const j = await res.json();
-          const content: string | undefined =
-            j?.choices?.[0]?.message?.content;
-          if (content && content.trim()) {
-            working = model;
-            sample = content.trim().slice(0, 60);
-            break;
-          }
+          const content: string =
+            j?.choices?.[0]?.message?.content?.slice(0, 30) ?? "(vuoto)";
+          lines.push(model + " => OK: " + content.replace(/\n/g, " "));
+        } else {
+          lines.push(model + " => HTTP " + res.status);
         }
       } catch {
-        // prova il prossimo
+        lines.push(model + " => fetch-fail");
       }
     }
 
-    return c.json({
-      keyPresent: true,
-      freeCount: free.length,
-      free: free.slice(0, 30),
-      working,
-      sample,
-    });
+    return c.text(lines.join("\n"));
   })
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
