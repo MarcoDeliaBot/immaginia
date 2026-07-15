@@ -30,6 +30,7 @@ import { AiSidebar } from "@/features/editor/components/ai-sidebar";
 import { TemplateSidebar } from "@/features/editor/components/template-sidebar";
 import { RemoveBgSidebar } from "@/features/editor/components/remove-bg-sidebar";
 import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-sidebar";
+import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 
 interface EditorProps {
@@ -182,6 +183,11 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           onChangeActiveTool={onChangeActiveTool}
         />
         <MagicEraserSidebar
+          editor={editor}
+          activeTool={activeTool}
+          onChangeActiveTool={onChangeActiveTool}
+        />
+        <LayersSidebar
           editor={editor}
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}

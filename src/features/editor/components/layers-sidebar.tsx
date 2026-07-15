@@ -1,0 +1,180 @@
+import { fabric } from "fabric";
+import { useState } from "react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  ImageIcon,
+  Square,
+  Type,
+} from "lucide-react";
+
+import { ActiveTool, Editor } from "@/features/editor/types";
+import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
+import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+
+import { cn } from "@/lib/utils";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+interface LayersSidebarProps {
+  editor: Editor | undefined;
+  activeTool: ActiveTool;
+  onChangeActiveTool: (tool: ActiveTool) => void;
+}
+
+const isText = (t?: string) =>
+  t === "textbox" || t === "i-text" || t === "text";
+
+const labelFor = (o: fabric.Object): string => {
+  if (isText(o.type)) {
+    // @ts-ignore — i testi hanno .text
+    const t: string = o.text ?? "";
+    return t.trim() ? t.trim().slice(0, 26) : "Testo";
+  }
+  if (o.type === "image") return "Immagine";
+  return "Forma";
+};
+
+const iconFor = (o: fabric.Object) => {
+  if (isText(o.type)) return Type;
+  if (o.type === "image") return ImageIcon;
+  return Square;
+};
+
+export const LayersSidebar = ({
+  editor,
+  activeTool,
+  onChangeActiveTool,
+}: LayersSidebarProps) => {
+  const [, setTick] = useState(0);
+  const refresh = () => setTick((t) => t + 1);
+
+  const canvas = editor?.canvas;
+  // Dall'alto verso il basso (l'ultimo aggiunto in cima), escluso il foglio
+  const objects = canvas
+    ? canvas.getObjects().filter((o) => o.name !== "clip").reverse()
+    : [];
+  const active = canvas?.getActiveObject();
+
+  const select = (o: fabric.Object) => {
+    canvas?.setActiveObject(o);
+    canvas?.renderAll();
+    refresh();
+  };
+
+  const moveUp = (o: fabric.Object) => {
+    canvas?.setActiveObject(o);
+    editor?.bringForward();
+    refresh();
+  };
+
+  const moveDown = (o: fabric.Object) => {
+    canvas?.setActiveObject(o);
+    editor?.sendBackwards();
+    refresh();
+  };
+
+  const toggleVisible = (o: fabric.Object) => {
+    o.set({ visible: !o.visible });
+    canvas?.renderAll();
+    refresh();
+  };
+
+  const onClose = () => onChangeActiveTool("select");
+
+  return (
+    <aside
+      className={cn(
+        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        activeTool === "layers" ? "visible" : "hidden",
+      )}
+    >
+      <ToolSidebarHeader
+        title="Livelli"
+        description="Ordina, seleziona e nascondi gli elementi"
+      />
+      {objects.length === 0 && (
+        <div className="flex flex-col gap-y-3 items-center justify-center flex-1 px-6 text-center">
+          <p className="text-muted-foreground text-xs">
+            Il foglio è vuoto. Aggiungi testo, forme o immagini e i livelli
+            compariranno qui.
+          </p>
+        </div>
+      )}
+      <ScrollArea>
+        <div className="p-3 space-y-1">
+          {objects.map((o, i) => {
+            const Icon = iconFor(o);
+            const isActive = o === active;
+            return (
+              <div
+                key={i}
+                onClick={() => select(o)}
+                className={cn(
+                  "group flex items-center gap-2 rounded-lg px-2 py-2 cursor-pointer transition",
+                  isActive ? "bg-primary/10" : "hover:bg-muted",
+                )}
+              >
+                <span
+                  className={cn(
+                    "grid place-items-center size-7 rounded-md shrink-0",
+                    isActive ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground",
+                  )}
+                >
+                  <Icon className="size-3.5" />
+                </span>
+                <span
+                  className={cn(
+                    "flex-1 text-[13px] truncate",
+                    isActive && "text-primary font-medium",
+                    !o.visible && "opacity-40 line-through",
+                  )}
+                >
+                  {labelFor(o)}
+                </span>
+                <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      moveUp(o);
+                    }}
+                    className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
+                    aria-label="Porta avanti"
+                  >
+                    <ChevronUp className="size-3.5" />
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      moveDown(o);
+                    }}
+                    className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
+                    aria-label="Porta indietro"
+                  >
+                    <ChevronDown className="size-3.5" />
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleVisible(o);
+                    }}
+                    className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
+                    aria-label="Mostra/nascondi"
+                  >
+                    {o.visible ? (
+                      <Eye className="size-3.5" />
+                    ) : (
+                      <EyeOff className="size-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </ScrollArea>
+      <ToolSidebarClose onClick={onClose} />
+    </aside>
+  );
+};

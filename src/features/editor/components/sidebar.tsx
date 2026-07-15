@@ -1,8 +1,9 @@
 "use client";
 
-import { 
+import {
   LayoutTemplate,
   ImageIcon,
+  Layers,
   Pencil,
   Settings,
   Shapes,
@@ -54,6 +55,12 @@ export const Sidebar = ({
           label="Disegna"
           isActive={activeTool === "draw"}
           onClick={() => onChangeActiveTool("draw")}
+        />
+        <SidebarItem
+          icon={Layers}
+          label="Livelli"
+          isActive={activeTool === "layers"}
+          onClick={() => onChangeActiveTool("layers")}
         />
         <SidebarItem
           icon={Sparkles}
