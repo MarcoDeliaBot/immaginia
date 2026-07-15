@@ -37,6 +37,7 @@ export const TemplateCard = ({
       style={{ aspectRatio: `${width}/${height}` }}
       className="relative rounded-xl h-full w-full overflow-hidden border">
         <Image
+          unoptimized
           fill
           src={imageSrc}
           alt={title}

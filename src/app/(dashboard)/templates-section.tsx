@@ -64,7 +64,7 @@ export const TemplatesSection = () => {
         <div className="flex flex-col gap-y-4 items-center justify-center h-32">
           <TriangleAlert className="size-6 text-muted-foreground" />
           <p>
-            Failed to load templates
+            Impossibile caricare i modelli
           </p>
         </div>
       </div>

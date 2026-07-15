@@ -87,16 +87,16 @@ export const Navbar = ({
             >
               <CiFileOn className="size-8" />
               <div>
-                <p>Open</p>
+                <p>Apri</p>
                 <p className="text-xs text-muted-foreground">
-                  Open a JSON file
+                  Apri un file JSON
                 </p>
               </div>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-2" />
-        <Hint label="Select" side="bottom" sideOffset={10}>
+        <Hint label="Seleziona" side="bottom" sideOffset={10}>
           <Button
             variant="ghost"
             size="icon"
@@ -106,7 +106,7 @@ export const Navbar = ({
             <MousePointerClick className="size-4" />
           </Button>
         </Hint>
-        <Hint label="Undo" side="bottom" sideOffset={10}>
+        <Hint label="Annulla" side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canUndo()}
             variant="ghost"
@@ -116,7 +116,7 @@ export const Navbar = ({
             <Undo2 className="size-4" />
           </Button>
         </Hint>
-        <Hint label="Redo" side="bottom" sideOffset={10}>
+        <Hint label="Ripeti" side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canRedo()}
             variant="ghost"
@@ -131,7 +131,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <Loader className="size-4 animate-spin text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Saving...
+              Salvataggio…
             </div>
           </div>
         )}
@@ -139,7 +139,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <BsCloudSlash className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Failed to save
+              Salvataggio non riuscito
             </div>
           </div>
         )}
@@ -147,7 +147,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <BsCloudCheck className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Saved
+              Salvato
             </div>
           </div>
         )}
@@ -171,7 +171,7 @@ export const Navbar = ({
                 <div>
                   <p>JSON</p>
                   <p className="text-xs text-muted-foreground">
-                    Save for later editing
+                    Per modificarlo in seguito
                   </p>
                 </div>
               </DropdownMenuItem>
@@ -183,7 +183,7 @@ export const Navbar = ({
                 <div>
                   <p>PNG</p>
                   <p className="text-xs text-muted-foreground">
-                    Best for sharing on the web
+                    Perfetto per il web e i social
                   </p>
                 </div>
               </DropdownMenuItem>
@@ -195,7 +195,7 @@ export const Navbar = ({
                 <div>
                   <p>JPG</p>
                   <p className="text-xs text-muted-foreground">
-                    Best for printing
+                    Perfetto per la stampa
                   </p>
                 </div>
               </DropdownMenuItem>
@@ -207,7 +207,7 @@ export const Navbar = ({
                 <div>
                   <p>SVG</p>
                   <p className="text-xs text-muted-foreground">
-                    Best for editing in vector software
+                    Per software vettoriali
                   </p>
                 </div>
               </DropdownMenuItem>

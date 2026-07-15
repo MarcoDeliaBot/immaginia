@@ -40,7 +40,7 @@ export const Banner = () => {
       <div className="flex flex-col gap-y-2">
         <h1 className="text-xl md:text-3xl font-semibold">Dai vita alle tue idee con Immaginia</h1>
         <p className="text-xs md:text-sm mb-2">
-          Turn inspiration into design in no time. Simply upload an image and let AI do the rest.
+          Trasforma l’ispirazione in grafica in un attimo: parti da un modello o da una tela bianca.
         </p>
         <Button
           disabled={mutation.isPending}
