@@ -7,6 +7,54 @@ import { replicate } from "@/lib/replicate";
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
+// Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
+// La route prova in ordine finché uno risponde (auto-fallback).
+const OPENROUTER_FREE_MODELS = [
+  "google/gemma-2-9b-it:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
+  "mistralai/mistral-7b-instruct:free",
+  "qwen/qwen-2.5-7b-instruct:free",
+];
+
+async function openrouterChat(
+  prompt: string,
+  system: string,
+): Promise<string | null> {
+  const key = process.env.OPENROUTER_API_KEY;
+  if (!key) return null;
+
+  for (const model of OPENROUTER_FREE_MODELS) {
+    try {
+      const res = await fetch(
+        "https://openrouter.ai/api/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${key}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: "system", content: system },
+              { role: "user", content: prompt },
+            ],
+            max_tokens: 500,
+          }),
+        },
+      );
+      if (!res.ok) continue;
+      const json = await res.json();
+      const content: string | undefined =
+        json?.choices?.[0]?.message?.content;
+      if (content && content.trim()) return content.trim();
+    } catch {
+      // prova il modello successivo
+    }
+  }
+  return null;
+}
+
 const app = new Hono()
   .post(
     "/remove-bg",
@@ -77,6 +125,72 @@ const app = new Hono()
       }
     },
   )
+  .post(
+    "/write-text",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        prompt: z.string().min(1),
+        kind: z.string().optional(),
+      }),
+    ),
+    async (c) => {
+      const { prompt, kind } = c.req.valid("json");
+
+      const system =
+        "Sei un copywriter italiano esperto di grafica e social. " +
+        "Rispondi SOLO con il testo richiesto, in italiano, conciso e " +
+        "d'impatto, senza virgolette né spiegazioni.";
+      const userPrompt =
+        kind === "rewrite"
+          ? `Riscrivi e migliora questo testo, in italiano: "${prompt}"`
+          : `Scrivi un testo breve e accattivante per: ${prompt}`;
+
+      const text = await openrouterChat(userPrompt, system);
+      return c.json({ data: text ?? "" });
+    },
+  )
+  // SONDA TEMPORANEA (rimossa dopo): quali modelli OpenRouter :free rispondono
+  .get("/or-test", async (c) => {
+    if (c.req.query("key") !== "verifica-or-2026") {
+      return c.json({ error: "forbidden" }, 403);
+    }
+    const key = process.env.OPENROUTER_API_KEY;
+    if (!key) return c.json({ keyPresent: false });
+
+    const models: Record<string, unknown>[] = [];
+    for (const model of OPENROUTER_FREE_MODELS) {
+      const r: Record<string, unknown> = { model };
+      try {
+        const res = await fetch(
+          "https://openrouter.ai/api/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${key}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              model,
+              messages: [{ role: "user", content: "Scrivi 'ciao' in italiano." }],
+              max_tokens: 20,
+            }),
+          },
+        );
+        r.status = res.status;
+        if (!res.ok) r.body = (await res.text()).slice(0, 160);
+        else {
+          const j = await res.json();
+          r.sample = j?.choices?.[0]?.message?.content?.slice(0, 60);
+        }
+      } catch {
+        r.error = "fetch-fail";
+      }
+      models.push(r);
+    }
+    return c.json({ keyPresent: true, models });
+  })
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
   // il modello LaMa (tecnica: repo MIT D-Ogi/WatermarkRemover-AI) ricostruisce
