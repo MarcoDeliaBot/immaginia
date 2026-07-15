@@ -96,3 +96,20 @@ Verifica richiesta esplicitamente: "se anche una manca nel piano, aggiungila". E
 **AGGIUNTE NUOVE (richieste 15/07):**
 - **Incolla da Canva → Immaginia**: incollare (Ctrl+V) un elemento/screenshot copiato da Canva come immagine sul canvas — Tappa 1 (facile).
 - **Importa file esportati da Canva** (SVG/PPTX/PDF) come progetti modificabili — Tappa 2, stesso cantiere dell'import PSD (vue-fabric-editor/yft-design MIT). *L'import 1:1 del progetto Canva nativo non è possibile (formato chiuso), ma export+import copre il 90% dei casi.*
+
+## Ricerca repo 16/07 — PDF, OCR, Coding (dottrina applicata)
+
+Marco ha proposto una batteria di repo. Studiate una per una (licenza + fattibilità sul nostro stack web). Regola: **MIT/Apache = usabile; GPL/AGPL/NC = solo ispirazione, mai codice.**
+
+| Repo | ⭐ | Licenza | Verdetto | Stack | Dove nel piano |
+|---|---|---|---|---|---|
+| **diegomura/react-pdf** | 16,6k | **MIT** ✅ | USABILE | JS browser/Node, 0 GPU | **Esporta PDF** (#25) |
+| **Hopding/pdf-lib** *(agg. mia)* | 8,4k | **MIT** ✅ | USABILE | JS browser/Node | Esporta/modifica PDF (#25, #27) |
+| **mozilla/pdf.js** *(agg. mia)* | 53,4k | **Apache-2.0** ✅ | USABILE | JS browser | **Anteprima/import PDF** (#28, #21) |
+| **Stirling-Tools/Stirling-PDF** | 78,8k | **MIT** (core) ✅ | USABILE (server Java) | Docker/JVM — non si incorpora | Ispirazione 50+ tool + microservizio opz. (#27) |
+| **naptha/tesseract.js** *(agg. mia)* | 38,1k | **Apache-2.0** ✅ | USABILE | 100% browser WASM, 0 server | **OCR** MVP (#26) |
+| **PaddlePaddle/PaddleOCR** | 80k | **Apache-2.0** ✅ | USABILE | Python (o API/HF Space) | OCR avanzato — upgrade (#26) |
+| **nexu-io/open-design** | 74,8k | **Apache-2.0** ✅ | USABILE | TS/Next.js (grosso, Electron) | Coding (#14) + Siti (#15) |
+| **PDFMathTranslate** | 35,6k | **AGPL-3.0** ⛔ | SOLO ISPIRAZIONE | Python + API | Parcheggiata → traduzione via OpenRouter (#29) |
+
+**Sintesi tecnica.** Il trio JS **react-pdf + pdf-lib + pdf.js** (tutti MIT/Apache, tutti nel browser) apre l'intera capacità "PDF" **senza una riga di infrastruttura nuova**: crea, modifica, visualizza. **tesseract.js** dà l'OCR nel browser a costo zero. Tutto coerente col nostro modello gratis/web-first. L'unico "no" è **PDFMathTranslate** (AGPL + Python + di nicchia): la traduzione la facciamo a modo nostro con OpenRouter :free. Nuovi task: **#25 Esporta PDF, #26 OCR, #27 Suite strumenti PDF, #28 Import PDF, #29 Traduci**; aggiornati #14 (coding) e #15 (siti) con nexu-io/open-design.
