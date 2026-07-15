@@ -66,6 +66,7 @@ export const selectionDependentTools = [
   "filter",
   "opacity",
   "remove-bg",
+  "magic-eraser",
   "stroke-color",
   "stroke-width",
 ];
@@ -107,6 +108,7 @@ export type ActiveTool =
   | "settings"
   | "ai"
   | "remove-bg"
+  | "magic-eraser"
   | "templates";
 
 export const FILL_COLOR = "rgba(0,0,0,1)";

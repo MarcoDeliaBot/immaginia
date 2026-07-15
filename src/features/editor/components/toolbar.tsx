@@ -18,6 +18,7 @@ import {
   AlignRight,
   Trash,
   SquareSplitHorizontal,
+  Wand2,
   Copy
 } from "lucide-react";
 
@@ -374,7 +375,7 @@ export const Toolbar = ({
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Remove background" side="bottom" sideOffset={5}>
+          <Hint label="Rimuovi sfondo" side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("remove-bg")}
               size="icon"
@@ -384,6 +385,24 @@ export const Toolbar = ({
               )}
             >
               <SquareSplitHorizontal className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      )}
+      {isImage && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label="Gomma Magica · Pro" side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => onChangeActiveTool("magic-eraser")}
+              size="icon"
+              variant="ghost"
+              className={cn(
+                "relative",
+                activeTool === "magic-eraser" && "bg-gray-100"
+              )}
+            >
+              <Wand2 className="size-4" />
+              <span className="absolute top-1 right-1 size-1.5 rounded-full grad-magia" />
             </Button>
           </Hint>
         </div>

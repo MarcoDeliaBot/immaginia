@@ -53,10 +53,66 @@ const app = new Hono()
       };
       
       const output = await replicate.run("stability-ai/stable-diffusion-3", { input });
-      
+
       const res = output as Array<string>;
 
       return c.json({ data: res[0] });
+    },
+  )
+  // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
+  // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
+  // il modello LaMa (tecnica: repo MIT D-Ogi/WatermarkRemover-AI) ricostruisce
+  // i pixel sotto la maschera. Inferenza su un HF Space gratuito.
+  //
+  // Finché non è configurato il token Hugging Face, risponde "not-configured"
+  // (senza errori): il pannello mostra un messaggio amichevole. Stesso schema
+  // della galleria di riserva Unsplash — la chiave accende la funzione.
+  .post(
+    "/magic-eraser",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        image: z.string(), // URL dell'immagine sorgente
+        mask: z.string(),  // PNG (data URL): bianco = area da rimuovere
+      }),
+    ),
+    async (c) => {
+      const { image, mask } = c.req.valid("json");
+
+      const token =
+        process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
+      const endpoint = process.env.HF_INPAINT_URL;
+
+      if (!token || !endpoint) {
+        return c.json({ status: "not-configured" as const });
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ image, mask }),
+        });
+
+        if (!res.ok) {
+          return c.json({ status: "error" as const });
+        }
+
+        const json = (await res.json()) as { image?: string; data?: string };
+        const result = json.image ?? json.data;
+
+        if (!result) {
+          return c.json({ status: "error" as const });
+        }
+
+        return c.json({ data: result });
+      } catch {
+        return c.json({ status: "error" as const });
+      }
     },
   );
 
