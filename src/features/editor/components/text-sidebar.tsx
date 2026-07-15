@@ -32,52 +32,52 @@ export const TextSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Text"
-        description="Add text to your canvas"
+        title="Testo"
+        description="Aggiungi testo al tuo foglio"
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
           <Button
-            className="w-full"
-            onClick={() => editor?.addText("Textbox")}
+            className="w-full grad-magia text-white hover:brightness-105"
+            onClick={() => editor?.addText("Casella di testo")}
           >
-            Add a textbox
+            + Aggiungi casella di testo
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Heading", {
+            onClick={() => editor?.addText("Titolo", {
               fontSize: 80,
               fontWeight: 700,
             })}
           >
             <span className="text-3xl font-bold">
-              Add a heading
+              Aggiungi un titolo
             </span>
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Subheading", {
+            onClick={() => editor?.addText("Sottotitolo", {
               fontSize: 44,
               fontWeight: 600,
             })}
           >
             <span className="text-xl font-semibold">
-              Add a subheading
+              Aggiungi un sottotitolo
             </span>
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Paragraph", {
+            onClick={() => editor?.addText("Corpo del testo", {
               fontSize: 32,
             })}
           >
-            Paragraph
+            Aggiungi un corpo di testo
           </Button>
         </div>
       </ScrollArea>

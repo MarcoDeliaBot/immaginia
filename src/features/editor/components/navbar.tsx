@@ -4,14 +4,17 @@ import { CiFileOn } from "react-icons/ci";
 import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
-import { 
-  ChevronDown, 
-  Download, 
-  Loader, 
-  MousePointerClick, 
-  Redo2, 
+import {
+  ChevronDown,
+  Download,
+  Loader,
+  MousePointerClick,
+  Redo2,
+  Share2,
   Undo2
 } from "lucide-react";
+
+import { toast } from "sonner";
 
 import { UserButton } from "@/features/auth/components/user-button";
 
@@ -151,7 +154,18 @@ export const Navbar = ({
             </div>
           </div>
         )}
-        <div className="ml-auto flex items-center gap-x-4">
+        <div className="ml-auto flex items-center gap-x-3">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              navigator.clipboard?.writeText(window.location.href);
+              toast.success("Link del progetto copiato ✓");
+            }}
+          >
+            <Share2 className="size-4 mr-2" />
+            Condividi
+          </Button>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button
