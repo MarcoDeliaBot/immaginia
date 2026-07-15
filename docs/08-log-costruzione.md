@@ -63,9 +63,9 @@ Registrazione email/password funzionante end-to-end (browser → API → Neon �
 ## TAPPA 1 — UX Sprint (aperta, 15/07)
 Feedback Marco: "esperienza utente pessima, manca tutto". Backlog in ordine:
 1. ✅ Pagine accesso in italiano + toast brand + email info@ (commit 50854c9)
-2. Nav landing consapevole della sessione ("Accedi" → "Vai alla dashboard" se loggato)
-3. Dashboard non vuota: template seed nel DB + testi italiani completi
-4. Editor: menu Esporta/File/toolbar in italiano, redirect post-login pulito
+2. ✅ Nav landing session-aware + redirect post-login → /dashboard (commit 2b36047)
+3. 🔄 Template: 6 modelli Fabric.js generati e VERIFICATI nell'editor (fix: textbox richiede styles:{}) — seed SQL consegnato a Marco per Neon
+4. ✅ Editor+dashboard in italiano (menu, hint, sezioni, banner) (commit 2b36047)
 5. AI collegata: Hugging Face (immagini) + OpenRouter (testo :free)
 6. OAuth Google/GitHub (ora che l'URL c'è: https://immaginia.vercel.app)
 7. Dominio immaginia.com su Vercel (DNS da Serverplan)
