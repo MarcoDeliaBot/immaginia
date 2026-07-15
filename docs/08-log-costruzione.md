@@ -67,7 +67,8 @@ Feedback Marco: "esperienza utente pessima, manca tutto". Backlog in ordine:
 3. ✅ Template: 6 modelli Fabric.js VERIFICATI e LIVE nel DB (fix: textbox richiede styles:{}; seed via rotta one-shot; miniature in proporzioni reali) (commit 556bf3b + 00ff90b)
 4. ✅ Editor+dashboard in italiano (menu, hint, sezioni, banner) (commit 2b36047)
 5. ✅ **Foto vere (Unsplash) LIVE** — chiave attiva su Vercel (recuperato l'account Unsplash di Marco del 2019: la registrazione falliva con "email già presente" → risolto via login + reset password). Pannello Immagini completo: barra di RICERCA con paginazione («Carica altre foto», 30/pagina = tetto API), contatore risultati it-IT, crediti fotografo con utm, tracking uso foto (requisito produzione: 1.000 req/h), filtro anti-watermark Unsplash+ (commit 6333e21 + 9615eda). Collaudo di Marco: ricerca «pizza» → foto vere ✓. App Unsplash: `immaginia` (Demo, 50 req/h; upgrade a produzione quando avremo gli screenshot).
-6. AI collegata: Hugging Face (immagini) + OpenRouter (testo :free) — Marco ha collegato il connettore HF a Claude (account `marcodelia`); manca il token `hf_...` per l'app
+6. 🔄 AI collegata: Hugging Face (immagini) + OpenRouter (testo :free) — Marco ha collegato il connettore HF a Claude (account `marcodelia`); manca il token `hf_...` per l'app. **Primo pezzo costruito: Gomma Magica** (vedi sotto).
+   - ✅ **Gomma Magica (rimozione oggetti/watermark propri) — SOLO PRO** (commit e954809). Strumento `magic-eraser` nell'editor: pennello-maschera sull'immagine, l'AI (LaMa inpainting) ricostruisce lo sfondo. Gated dietro il paywall come "rimuovi sfondo". Backend `/api/ai/magic-eraser` pronto per HF Space, con fallback grazioso "non configurato" finché manca il token. Tecnica presa dalla repo **MIT** D-Ogi/WatermarkRemover-AI (Florence-2 + LaMa) — la repo zuruoke (CC BY-NC) è stata **scartata** perché vieta l'uso commerciale. Verificato a video su /demo (pannello apre, maschera dipinge, badge PRO). *Inferenza reale = si accende col token HF.*
 7. OAuth Google/GitHub (ora che l'URL c'è: https://immaginia.vercel.app)
 8. Dominio immaginia.com su Vercel (DNS da Serverplan)
 
@@ -88,7 +89,7 @@ Verifica richiesta esplicitamente: "se anche una manca nel piano, aggiungila". E
 | Stampa | ✅ | Printful/Gelato API — Tappa 3 | no |
 | Personalizzazione dimensioni | ✅ | **GIÀ NELL'EDITOR** (pannello Impostazioni: larghezza×altezza+sfondo) | ✓ |
 | Montaggio video "vivo" | ✅ | = riga Video, OpenCut — Tappa 3 | no |
-| Livelli magici (suite AI stile Canva) | ✅ (ora esplicitato) | HF+OpenRouter: sfondo, genera, espandi, scrivi — Tappa 1→2 | no (chiavi pronte) |
+| Livelli magici (suite AI stile Canva) | ✅ (ora esplicitato) | HF+OpenRouter: sfondo, genera, espandi, scrivi — Tappa 1→2 | **Gomma Magica costruita (solo Pro)**; resto col token HF |
 | Presentazioni | ✅ | multi-pagina + modalità presenta — Tappa 2 | no |
 | Caricare immagini | ✅ | **GIÀ NELL'EDITOR** (pannello Immagini: upload + stock) | ✓ (fix galleria riserva oggi) |
 
