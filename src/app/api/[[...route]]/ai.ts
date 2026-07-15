@@ -9,13 +9,14 @@ const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
 // Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
 // La route prova in ordine finché uno risponde (auto-fallback).
+// Slug verificati LIVE su OpenRouter (sonda or-test, 15/07/2026).
 const OPENROUTER_FREE_MODELS = [
+  "google/gemma-4-31b-it:free",
+  "nvidia/nemotron-3-super-120b-a12b:free",
+  "qwen/qwen3-next-80b-a3b-instruct:free",
+  "openai/gpt-oss-20b:free",
+  "google/gemma-4-26b-a4b-it:free",
   "meta-llama/llama-3.3-70b-instruct:free",
-  "deepseek/deepseek-chat-v3-0324:free",
-  "google/gemini-2.0-flash-exp:free",
-  "qwen/qwen3-8b:free",
-  "mistralai/mistral-small-3.2-24b-instruct:free",
-  "meta-llama/llama-3.1-8b-instruct:free",
 ];
 
 async function openrouterChat(
