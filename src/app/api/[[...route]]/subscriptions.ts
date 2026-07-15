@@ -7,7 +7,7 @@ import { checkIsActive } from "@/features/subscriptions/lib";
 
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
-import { subscriptions } from "@/db/schema";
+import { subscriptions, users } from "@/db/schema";
 
 const app = new Hono()
   .post("/billing", verifyAuth(), async (c) => {
@@ -53,7 +53,15 @@ const app = new Hono()
       .split(",")
       .map((e) => e.trim().toLowerCase())
       .filter(Boolean);
-    const email = auth.token.email?.toLowerCase();
+    let email = auth.token.email?.toLowerCase();
+    // Se il token non porta l'email, la leggo dal DB tramite l'id utente
+    if (!email && auth.token.id) {
+      const [u] = await db
+        .select({ email: users.email })
+        .from(users)
+        .where(eq(users.id, auth.token.id));
+      email = u?.email?.toLowerCase();
+    }
 
     if (email && ownerEmails.includes(email)) {
       return c.json({ data: { active: true } });
@@ -71,6 +79,15 @@ const app = new Hono()
         ...subscription,
         active,
       },
+    });
+  })
+  // DIAGNOSTICA TEMPORANEA (rimossa dopo): id/email della sessione corrente
+  .get("/whoami", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    return c.json({
+      id: auth.token?.id ?? null,
+      email: auth.token?.email ?? null,
+      name: auth.token?.name ?? null,
     });
   })
   .post("/checkout", verifyAuth(), async (c) => {
