@@ -159,9 +159,27 @@ const app = new Hono()
     const key = process.env.OPENROUTER_API_KEY;
     if (!key) return c.json({ keyPresent: false });
 
-    const models: Record<string, unknown>[] = [];
-    for (const model of OPENROUTER_FREE_MODELS) {
-      const r: Record<string, unknown> = { model };
+    // 1) Lista LIVE dei modelli :free attualmente disponibili
+    let free: string[] = [];
+    try {
+      const listRes = await fetch("https://openrouter.ai/api/v1/models", {
+        headers: { Authorization: `Bearer ${key}` },
+      });
+      const list = await listRes.json();
+      free = (list?.data ?? [])
+        .map((m: { id?: string }) => m.id)
+        .filter(
+          (id: unknown): id is string =>
+            typeof id === "string" && id.endsWith(":free"),
+        );
+    } catch {
+      return c.json({ keyPresent: true, error: "list-fail" });
+    }
+
+    // 2) Trova il primo :free che risponde davvero (max 8 tentativi per il timeout)
+    let working: string | null = null;
+    let sample: string | null = null;
+    for (const model of free.slice(0, 8)) {
       try {
         const res = await fetch(
           "https://openrouter.ai/api/v1/chat/completions",
@@ -178,18 +196,28 @@ const app = new Hono()
             }),
           },
         );
-        r.status = res.status;
-        if (!res.ok) r.body = (await res.text()).slice(0, 160);
-        else {
+        if (res.ok) {
           const j = await res.json();
-          r.sample = j?.choices?.[0]?.message?.content?.slice(0, 60);
+          const content: string | undefined =
+            j?.choices?.[0]?.message?.content;
+          if (content && content.trim()) {
+            working = model;
+            sample = content.trim().slice(0, 60);
+            break;
+          }
         }
       } catch {
-        r.error = "fetch-fail";
+        // prova il prossimo
       }
-      models.push(r);
     }
-    return c.json({ keyPresent: true, models });
+
+    return c.json({
+      keyPresent: true,
+      freeCount: free.length,
+      free: free.slice(0, 30),
+      working,
+      sample,
+    });
   })
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
