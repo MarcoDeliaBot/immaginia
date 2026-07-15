@@ -69,3 +69,28 @@ Feedback Marco: "esperienza utente pessima, manca tutto". Backlog in ordine:
 5. AI collegata: Hugging Face (immagini) + OpenRouter (testo :free)
 6. OAuth Google/GitHub (ora che l'URL c'è: https://immaginia.vercel.app)
 7. Dominio immaginia.com su Vercel (DNS da Serverplan)
+
+## Checklist di Marco (15/07) — le 14 funzioni, una per una
+
+Verifica richiesta esplicitamente: "se anche una manca nel piano, aggiungila". Esito:
+
+| Funzione richiesta | Nel piano? | Dove/Quando | Oggi c'è già? |
+|---|---|---|---|
+| Video (montaggio) | ✅ | OpenCut (MIT 50k★) — Tappa 3 | no |
+| Sviluppo immagini (fotoritocco GIMP) | ✅ | porting miniPaint — Tappa 1→2 | filtri base ✓ |
+| Template / Modelli | ✅ | fabbrica template — **ORA** | 6 seed pronti (SQL da lanciare) |
+| Generazione QR code | ✅ | qr-code-styling + react-qrbtf — Tappa 1 | no |
+| Documenti (Docs) | ✅ | BlockNote/Plate — post-1.0 | no |
+| Coding (mini-app AI) | ✅ | LLM via OpenRouter — post-1.0 | no |
+| Siti web | ✅ | export HTML — Tappa 3 | no |
+| Social (post/storie) | ✅ | cuore editor — **MVP** | ✓ (editor+formati) |
+| Stampa | ✅ | Printful/Gelato API — Tappa 3 | no |
+| Personalizzazione dimensioni | ✅ | **GIÀ NELL'EDITOR** (pannello Impostazioni: larghezza×altezza+sfondo) | ✓ |
+| Montaggio video "vivo" | ✅ | = riga Video, OpenCut — Tappa 3 | no |
+| Livelli magici (suite AI stile Canva) | ✅ (ora esplicitato) | HF+OpenRouter: sfondo, genera, espandi, scrivi — Tappa 1→2 | no (chiavi pronte) |
+| Presentazioni | ✅ | multi-pagina + modalità presenta — Tappa 2 | no |
+| Caricare immagini | ✅ | **GIÀ NELL'EDITOR** (pannello Immagini: upload + stock) | ✓ (fix galleria riserva oggi) |
+
+**AGGIUNTE NUOVE (richieste 15/07):**
+- **Incolla da Canva → Immaginia**: incollare (Ctrl+V) un elemento/screenshot copiato da Canva come immagine sul canvas — Tappa 1 (facile).
+- **Importa file esportati da Canva** (SVG/PPTX/PDF) come progetti modificabili — Tappa 2, stesso cantiere dell'import PSD (vue-fabric-editor/yft-design MIT). *L'import 1:1 del progetto Canva nativo non è possibile (formato chiuso), ma export+import copre il 90% dei casi.*
