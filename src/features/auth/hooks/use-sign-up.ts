@@ -17,13 +17,13 @@ export const useSignUp = () => {
       const response = await client.api.users.$post({ json });
 
       if (!response.ok) {
-        throw new Error("Something went wrong");
+        throw new Error("Registrazione non riuscita");
       }
 
       return await response.json();
     },
     onSuccess: () => {
-      toast.success("User created");
+      toast.success("Benvenuto in Immaginia! ✨");
     }
   });
 

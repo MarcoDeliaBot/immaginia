@@ -27,31 +27,31 @@ export const Sidebar = ({
       <ul className="flex flex-col">
         <SidebarItem
           icon={LayoutTemplate}
-          label="Design"
+          label="Template"
           isActive={activeTool === "templates"}
           onClick={() => onChangeActiveTool("templates")}
         />
         <SidebarItem
           icon={ImageIcon}
-          label="Image"
+          label="Immagini"
           isActive={activeTool === "images"}
           onClick={() => onChangeActiveTool("images")}
         />
         <SidebarItem
           icon={Type}
-          label="Text"
+          label="Testo"
           isActive={activeTool === "text"}
           onClick={() => onChangeActiveTool("text")}
         />
         <SidebarItem
           icon={Shapes}
-          label="Shapes"
+          label="Forme"
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
         />
         <SidebarItem
           icon={Pencil}
-          label="Draw"
+          label="Disegna"
           isActive={activeTool === "draw"}
           onClick={() => onChangeActiveTool("draw")}
         />
@@ -64,7 +64,7 @@ export const Sidebar = ({
         />
         <SidebarItem
           icon={Settings}
-          label="Settings"
+          label="Impostazioni"
           isActive={activeTool === "settings"}
           onClick={() => onChangeActiveTool("settings")}
         />

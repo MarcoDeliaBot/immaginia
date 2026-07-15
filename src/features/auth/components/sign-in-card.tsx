@@ -48,13 +48,13 @@ export const SignInCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Login to continue</CardTitle>
-        <CardDescription>Use your email or another service to continue</CardDescription>
+        <CardTitle>Accedi per continuare</CardTitle>
+        <CardDescription>Entra con la tua email — o con un altro servizio</CardDescription>
       </CardHeader>
       {!!error && (
         <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
           <TriangleAlert className="size-4" />
-          <p>Invalid email or password</p>
+          <p>Email o password non validi</p>
         </div>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
@@ -79,7 +79,7 @@ export const SignInCard = () => {
             {loadingLogin ? (
               <Loader2 className="mr-2 size-5 top-2.5 left-2.5 animate-spin" />
             ) : (
-              "Continue"
+              "Accedi"
             )}
           </Button>
         </form>
@@ -97,7 +97,7 @@ export const SignInCard = () => {
             ) : (
               <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continue with Google
+            Continua con Google
           </Button>
           <Button
             onClick={() => onProviderSignIn("github")}
@@ -111,13 +111,13 @@ export const SignInCard = () => {
             ) : (
               <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continue with Github
+            Continua con GitHub
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Don&apos;t have an account?{" "}
+          Non hai un account?{" "}
           <Link href="/sign-up" onClick={() => setLoading(true)}>
-            <span className="text-sky-700 hover:underline">Sign up</span>
+            <span className="text-primary hover:underline">Registrati</span>
           </Link>
         </p>
       </CardContent>

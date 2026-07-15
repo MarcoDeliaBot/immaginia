@@ -58,13 +58,13 @@ export const SignUpCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Create an account</CardTitle>
-        <CardDescription>Use your email or another service to continue</CardDescription>
+        <CardTitle>Crea il tuo account</CardTitle>
+        <CardDescription>Bastano nome, email e password — gratis, senza carta</CardDescription>
       </CardHeader>
       {!!mutation.error && (
         <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
           <TriangleAlert className="size-4" />
-          <p>Something went wrong</p>
+          <p>Qualcosa è andato storto — riprova</p>
         </div>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
@@ -73,7 +73,7 @@ export const SignUpCard = () => {
             disabled={mutation.isPending || loading}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Full name"
+            placeholder="Nome"
             type="text"
             required
           />
@@ -104,7 +104,7 @@ export const SignUpCard = () => {
             {mutation.isPending ? (
               <Loader2 className="mr-2 size-5 top-2.5 left-2.5 animate-spin" />
             ) : (
-              "Continue"
+              "Crea account gratis"
             )}
           </Button>
         </form>
@@ -122,7 +122,7 @@ export const SignUpCard = () => {
             ) : (
               <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continue with Google
+            Continua con Google
           </Button>
           <Button
             disabled={mutation.isPending || loading}
@@ -136,13 +136,13 @@ export const SignUpCard = () => {
             ) : (
               <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continue with Github
+            Continua con GitHub
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Already have an account?{" "}
+          Hai già un account?{" "}
           <Link href="/sign-in" onClick={() => setLoading(true)}>
-            <span className="text-sky-700 hover:underline">Sign in</span>
+            <span className="text-primary hover:underline">Accedi</span>
           </Link>
         </p>
       </CardContent>
