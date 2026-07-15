@@ -31,6 +31,7 @@ import { TemplateSidebar } from "@/features/editor/components/template-sidebar";
 import { RemoveBgSidebar } from "@/features/editor/components/remove-bg-sidebar";
 import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-sidebar";
 import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
+import { QrSidebar } from "@/features/editor/components/qr-sidebar";
 import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 
@@ -189,6 +190,11 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           onChangeActiveTool={onChangeActiveTool}
         />
         <LayersSidebar
+          editor={editor}
+          activeTool={activeTool}
+          onChangeActiveTool={onChangeActiveTool}
+        />
+        <QrSidebar
           editor={editor}
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}

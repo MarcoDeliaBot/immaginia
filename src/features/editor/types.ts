@@ -110,6 +110,7 @@ export type ActiveTool =
   | "remove-bg"
   | "magic-eraser"
   | "layers"
+  | "qr"
   | "templates";
 
 export const FILL_COLOR = "rgba(0,0,0,1)";

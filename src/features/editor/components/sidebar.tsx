@@ -5,6 +5,7 @@ import {
   ImageIcon,
   Layers,
   Pencil,
+  QrCode,
   Settings,
   Shapes,
   Sparkles,
@@ -61,6 +62,12 @@ export const Sidebar = ({
           label="Livelli"
           isActive={activeTool === "layers"}
           onClick={() => onChangeActiveTool("layers")}
+        />
+        <SidebarItem
+          icon={QrCode}
+          label="QR"
+          isActive={activeTool === "qr"}
+          onClick={() => onChangeActiveTool("qr")}
         />
         <SidebarItem
           icon={Sparkles}
