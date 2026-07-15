@@ -44,6 +44,21 @@ const app = new Hono()
       return c.json({ error: "Unauthorized" }, 401);
     }
 
+    // Allowlist proprietario / early-adopter: accesso Pro senza passare da Stripe
+    // (serve per testare le funzioni Pro e per i primi utenti omaggio).
+    // Configurabile con OWNER_EMAILS="a@x.com,b@y.com"; default = email di Marco.
+    const ownerEmails = (
+      process.env.OWNER_EMAILS ?? "marco.delia@gmail.com,info@immaginia.com"
+    )
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const email = auth.token.email?.toLowerCase();
+
+    if (email && ownerEmails.includes(email)) {
+      return c.json({ data: { active: true } });
+    }
+
     const [subscription] = await db
       .select()
       .from(subscriptions)

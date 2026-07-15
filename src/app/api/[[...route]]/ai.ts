@@ -5,55 +5,9 @@ import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
 
+const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
+
 const app = new Hono()
-  // SONDA TEMPORANEA (rimossa dopo la verifica): controlla che il token HF
-  // funzioni da Vercel e quali endpoint/modelli siano gratuiti. Guardata da chiave.
-  .get("/hf-test", async (c) => {
-    if (c.req.query("key") !== "verifica-hf-2026") {
-      return c.json({ error: "forbidden" }, 403);
-    }
-    const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
-    if (!token) return c.json({ tokenPresent: false });
-
-    const out: Record<string, unknown> = { tokenPresent: true };
-
-    try {
-      const w = await fetch("https://huggingface.co/api/whoami-v2", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      out.whoami = w.ok ? ((await w.json())?.name ?? "ok") : `err ${w.status}`;
-    } catch {
-      out.whoami = "fetch-fail";
-    }
-
-    // Prova di generazione immagine con FLUX.1-schnell (Apache-2.0, commerciale OK)
-    for (const base of [
-      "https://router.huggingface.co/hf-inference/models",
-      "https://api-inference.huggingface.co/models",
-    ]) {
-      const r: Record<string, unknown> = { base };
-      try {
-        const res = await fetch(`${base}/black-forest-labs/FLUX.1-schnell`, {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${token}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ inputs: "un gatto rosso, minimal" }),
-        });
-        r.status = res.status;
-        r.type = res.headers.get("content-type");
-        if (!res.ok) r.body = (await res.text()).slice(0, 240);
-        else r.bytes = (await res.arrayBuffer()).byteLength;
-      } catch {
-        r.error = "fetch-fail";
-      }
-      (out.flux ??= []) as unknown[];
-      (out.flux as unknown[]).push(r);
-    }
-
-    return c.json(out);
-  })
   .post(
     "/remove-bg",
     verifyAuth(),
@@ -66,15 +20,16 @@ const app = new Hono()
     async (c) => {
       const { image } = c.req.valid("json");
 
-      const input = {
-        image: image
-      };
-    
-      const output: unknown = await replicate.run("cjwbw/rembg:fb8af171cfa1616ddcf1242c093f9c46bcada5ad4cf6f2fbe8b81b330ec5c003", { input });
-
-      const res = output as string;
-
-      return c.json({ data: res });
+      // TODO: migrare a Hugging Face (in corso). Per ora protetto da crash.
+      try {
+        if (!process.env.REPLICATE_API_TOKEN) {
+          return c.json({ data: "" });
+        }
+        const output: unknown = await replicate.run("cjwbw/rembg:fb8af171cfa1616ddcf1242c093f9c46bcada5ad4cf6f2fbe8b81b330ec5c003", { input: { image } });
+        return c.json({ data: output as string });
+      } catch {
+        return c.json({ data: "" });
+      }
     },
   )
   .post(
@@ -89,22 +44,37 @@ const app = new Hono()
     async (c) => {
       const { prompt } = c.req.valid("json");
 
-      const input = {
-        cfg: 3.5,
-        steps: 28,
-        prompt: prompt,
-        aspect_ratio: "3:2",
-        output_format: "webp",
-        output_quality: 90,
-        negative_prompt: "",
-        prompt_strength: 0.85
-      };
-      
-      const output = await replicate.run("stability-ai/stable-diffusion-3", { input });
+      const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
+      if (!token) {
+        return c.json({ data: "" });
+      }
 
-      const res = output as Array<string>;
+      try {
+        // FLUX.1-schnell (Apache-2.0, uso commerciale OK) via Inference gratuita HF
+        const res = await fetch(
+          `${HF_ROUTER}/black-forest-labs/FLUX.1-schnell`,
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+              Accept: "image/png",
+            },
+            body: JSON.stringify({ inputs: prompt }),
+          },
+        );
 
-      return c.json({ data: res[0] });
+        if (!res.ok) {
+          return c.json({ data: "" });
+        }
+
+        const buf = await res.arrayBuffer();
+        const type = res.headers.get("content-type") || "image/jpeg";
+        const b64 = Buffer.from(buf).toString("base64");
+        return c.json({ data: `data:${type};base64,${b64}` });
+      } catch {
+        return c.json({ data: "" });
+      }
     },
   )
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.

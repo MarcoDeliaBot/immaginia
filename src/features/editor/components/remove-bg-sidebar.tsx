@@ -46,7 +46,7 @@ export const RemoveBgSidebar = ({
       image: imageSrc,
     }, {
       onSuccess: ({ data }) => {
-        editor?.addImage(data);
+        if (data) editor?.addImage(data);
       },
     });
   };

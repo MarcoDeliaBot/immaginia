@@ -41,7 +41,7 @@ export const AiSidebar = ({
 
     mutation.mutate({ prompt: value }, {
       onSuccess: ({ data }) => {
-        editor?.addImage(data);
+        if (data) editor?.addImage(data);
       }
     });
   };
@@ -59,26 +59,29 @@ export const AiSidebar = ({
     >
       <ToolSidebarHeader
         title="AI"
-        description="Generate an image using AI"
+        description="Genera un'immagine dal testo con l'AI"
       />
       <ScrollArea>
         <form onSubmit={onSubmit} className="p-4 space-y-6">
           <Textarea
             disabled={mutation.isPending}
-            placeholder="An astronaut riding a horse on mars, hd, dramatic lighting"
+            placeholder="Un astronauta a cavallo su Marte, luce drammatica, alta qualità"
             cols={30}
-            rows={10}
+            rows={8}
             required
             minLength={3}
             value={value}
             onChange={(e) => setValue(e.target.value)}
           />
+          <p className="text-[11px] text-muted-foreground -mt-2">
+            Scrivi in italiano o in inglese. La generazione richiede qualche secondo.
+          </p>
           <Button
             disabled={mutation.isPending}
             type="submit"
-            className="w-full"
+            className="w-full grad-magia text-white hover:brightness-105"
           >
-            Generate
+            {mutation.isPending ? "Genero…" : "Genera immagine"}
           </Button>
         </form>
       </ScrollArea>
