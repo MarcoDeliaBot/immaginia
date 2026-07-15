@@ -1,6 +1,15 @@
 import { IoTriangle } from "react-icons/io5";
 import { FaDiamond } from "react-icons/fa6";
-import { FaCircle, FaSquare, FaSquareFull } from "react-icons/fa";
+import { BsHexagonFill, BsPentagonFill } from "react-icons/bs";
+import {
+  FaCircle,
+  FaSquare,
+  FaSquareFull,
+  FaStar,
+  FaHeart,
+  FaArrowRight,
+  FaMinus,
+} from "react-icons/fa";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
@@ -33,8 +42,8 @@ export const ShapeSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Shapes"
-        description="Add shapes to your canvas"
+        title="Forme"
+        description="Aggiungi forme al tuo foglio"
       />
       <ScrollArea>
         <div className="grid grid-cols-3 gap-4 p-4">
@@ -62,6 +71,30 @@ export const ShapeSidebar = ({
           <ShapeTool
             onClick={() => editor?.addDiamond()}
             icon={FaDiamond}
+          />
+          <ShapeTool
+            onClick={() => editor?.addStar()}
+            icon={FaStar}
+          />
+          <ShapeTool
+            onClick={() => editor?.addPentagon()}
+            icon={BsPentagonFill}
+          />
+          <ShapeTool
+            onClick={() => editor?.addHexagon()}
+            icon={BsHexagonFill}
+          />
+          <ShapeTool
+            onClick={() => editor?.addArrow()}
+            icon={FaArrowRight}
+          />
+          <ShapeTool
+            onClick={() => editor?.addLine()}
+            icon={FaMinus}
+          />
+          <ShapeTool
+            onClick={() => editor?.addHeart()}
+            icon={FaHeart}
           />
         </div>
       </ScrollArea>

@@ -534,6 +534,125 @@ const buildEditor = ({
       );
       addToCanvas(object);
     },
+    addStar: () => {
+      const spikes = 5;
+      const outer = 175;
+      const inner = 75;
+      const points = [];
+      for (let i = 0; i < spikes * 2; i++) {
+        const radius = i % 2 === 0 ? outer : inner;
+        const angle = (Math.PI / spikes) * i - Math.PI / 2;
+        points.push({
+          x: outer + radius * Math.cos(angle),
+          y: outer + radius * Math.sin(angle),
+        });
+      }
+
+      const object = new fabric.Polygon(points, {
+        left: 100,
+        top: 100,
+        fill: fillColor,
+        stroke: strokeColor,
+        strokeWidth: strokeWidth,
+        strokeDashArray: strokeDashArray,
+      });
+
+      addToCanvas(object);
+    },
+    addPentagon: () => {
+      const radius = 175;
+      const points = [];
+      for (let i = 0; i < 5; i++) {
+        const angle = ((2 * Math.PI) / 5) * i - Math.PI / 2;
+        points.push({
+          x: radius + radius * Math.cos(angle),
+          y: radius + radius * Math.sin(angle),
+        });
+      }
+
+      const object = new fabric.Polygon(points, {
+        left: 100,
+        top: 100,
+        fill: fillColor,
+        stroke: strokeColor,
+        strokeWidth: strokeWidth,
+        strokeDashArray: strokeDashArray,
+      });
+
+      addToCanvas(object);
+    },
+    addHexagon: () => {
+      const radius = 175;
+      const points = [];
+      for (let i = 0; i < 6; i++) {
+        const angle = ((2 * Math.PI) / 6) * i - Math.PI / 2;
+        points.push({
+          x: radius + radius * Math.cos(angle),
+          y: radius + radius * Math.sin(angle),
+        });
+      }
+
+      const object = new fabric.Polygon(points, {
+        left: 100,
+        top: 100,
+        fill: fillColor,
+        stroke: strokeColor,
+        strokeWidth: strokeWidth,
+        strokeDashArray: strokeDashArray,
+      });
+
+      addToCanvas(object);
+    },
+    addArrow: () => {
+      const w = 400;
+      const h = 220;
+      const points = [
+        { x: 0, y: h * 0.3 },
+        { x: w * 0.6, y: h * 0.3 },
+        { x: w * 0.6, y: 0 },
+        { x: w, y: h * 0.5 },
+        { x: w * 0.6, y: h },
+        { x: w * 0.6, y: h * 0.7 },
+        { x: 0, y: h * 0.7 },
+      ];
+
+      const object = new fabric.Polygon(points, {
+        left: 100,
+        top: 100,
+        fill: fillColor,
+        stroke: strokeColor,
+        strokeWidth: strokeWidth,
+        strokeDashArray: strokeDashArray,
+      });
+
+      addToCanvas(object);
+    },
+    addLine: () => {
+      const object = new fabric.Line([0, 0, 400, 0], {
+        left: 100,
+        top: 100,
+        stroke: strokeColor,
+        strokeWidth: Math.max(strokeWidth, 6),
+        strokeDashArray: strokeDashArray,
+      });
+
+      addToCanvas(object);
+    },
+    addHeart: () => {
+      const object = new fabric.Path(
+        "M 100 45 C 100 45 90 0 45 0 C 0 0 0 50 0 50 C 0 85 45 115 100 150 C 155 115 200 85 200 50 C 200 50 200 0 155 0 C 110 0 100 45 100 45 Z",
+        {
+          left: 100,
+          top: 100,
+          fill: fillColor,
+          stroke: strokeColor,
+          strokeWidth: strokeWidth,
+          strokeDashArray: strokeDashArray,
+        }
+      );
+
+      addToCanvas(object);
+    },
     canvas,
     getActiveFontWeight: () => {
       const selectedObject = selectedObjects[0];

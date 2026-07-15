@@ -257,6 +257,12 @@ export interface Editor {
   addTriangle: () => void;
   addInverseTriangle: () => void;
   addDiamond: () => void;
+  addStar: () => void;
+  addPentagon: () => void;
+  addHexagon: () => void;
+  addArrow: () => void;
+  addLine: () => void;
+  addHeart: () => void;
   canvas: fabric.Canvas;
   getActiveFillColor: () => string;
   getActiveStrokeColor: () => string;
