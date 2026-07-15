@@ -65,8 +65,8 @@ export const TemplateSidebar = ({
     >
       <ConfirmDialog />
       <ToolSidebarHeader
-        title="Templates"
-        description="Choose from a variety of templates to get started"
+        title="Modelli"
+        description="Parti da un modello pronto e personalizzalo"
       />
       {isLoading && (
         <div className="flex items-center justify-center flex-1">
