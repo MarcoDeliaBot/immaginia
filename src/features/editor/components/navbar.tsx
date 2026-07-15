@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CiFileOn } from "react-icons/ci";
 import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 import { useFilePicker } from "use-file-picker";
@@ -37,6 +38,8 @@ interface NavbarProps {
   editor: Editor | undefined;
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
+  defaultName?: string;
+  onRename?: (name: string) => void;
 };
 
 export const Navbar = ({
@@ -44,7 +47,10 @@ export const Navbar = ({
   editor,
   activeTool,
   onChangeActiveTool,
+  defaultName,
+  onRename,
 }: NavbarProps) => {
+  const [name, setName] = useState(defaultName ?? "Progetto senza titolo");
   const data = useMutationState({
     filters: {
       mutationKey: ["project", { id }],
@@ -73,8 +79,19 @@ export const Navbar = ({
   });
 
   return (
-    <nav className="w-full flex items-center p-4 h-[68px] gap-x-8 border-b lg:pl-[34px]">
+    <nav className="w-full flex items-center p-4 h-[68px] gap-x-4 border-b lg:pl-[34px]">
       <Logo />
+      <input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        onBlur={() => onRename?.(name)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+        }}
+        aria-label="Nome del progetto"
+        placeholder="Nome del progetto"
+        className="shrink-0 w-[190px] text-sm font-medium bg-transparent rounded-md px-2 py-1.5 outline-none border border-transparent hover:border-border focus:border-primary/40 transition"
+      />
       <div className="w-full flex items-center gap-x-1 h-full">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>

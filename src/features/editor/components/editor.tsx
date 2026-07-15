@@ -111,6 +111,10 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         editor={editor}
         activeTool={activeTool}
         onChangeActiveTool={onChangeActiveTool}
+        defaultName={initialData.name}
+        onRename={(name) => {
+          if (!demo && name.trim()) mutate({ name: name.trim() });
+        }}
       />
       <div className="absolute h-[calc(100%-68px)] w-full top-[68px] flex">
         <Sidebar
