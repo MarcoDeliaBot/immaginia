@@ -4,7 +4,7 @@
 
 Registro dei punti di build completati. Ogni punto = un commit (o più) sul repository `MarcoDeliaBot/immaginia`.
 
-## Stato: 5 / 7 punti di build completati
+## Stato: 7 / 7 — TAPPA 0 COMPLETATA · Immaginia è ONLINE 🎉
 
 | # | Punto | Stato | Commit |
 |---|---|---|---|
@@ -16,8 +16,8 @@ Registro dei punti di build completati. Ogni punto = un commit (o più) sul repo
 | 3 | Design system condiviso (componenti + font self-hosted) | ✅ | *(questo commit)* |
 | 4 | Vestire l'editor Fabric.js (look v2) | ✅ | *(questo commit)* |
 | 5 | Quick action "rimuovi sfondo" | ✅ | *(questo commit)* |
-| 6 | Infrastruttura: account esterni | 🔄 in corso | Neon+tabelle ✓, UploadThing ✓, OpenRouter ✓ |
-| 7 | Deploy online (Vercel) | 🔄 in corso | deploy avviato, mancano le env |
+| 6 | Infrastruttura: account esterni | ✅ (core) | Neon+tabelle, UploadThing, OpenRouter · restano HF+OAuth |
+| 7 | Deploy online (Vercel) | ✅ | **https://immaginia.vercel.app** — registrazione/login FUNZIONANTI |
 
 ## Dettaglio
 
@@ -51,7 +51,21 @@ DA FARE:
 - Token **Hugging Face** (AI immagini) — opzionale, dopo
 - **OAuth Google/GitHub** — dopo il deploy (serve l'URL per la callback)
 
-## Punto 7 — Deploy (in corso, 14/07)
+## Punto 7 — Deploy COMPLETATO (15/07)
 - Progetto importato su **Vercel** (Hobby, gratis), preset Next.js, repo MarcoDeliaBot/immaginia.
 - ⚠️ **Deploy avviato SENZA le variabili d'ambiente.** Prossima azione: Vercel → Settings → Environment Variables → incollare il blocco chiavi → **Redeploy**.
 - Poi: impostare NEXT_PUBLIC_APP_URL sull'indirizzo Vercel, e collegare l'AI gratuita (HF + OpenRouter) nel codice.
+
+
+## Milestone 15/07 — PRIMO UTENTE REGISTRATO
+Registrazione email/password funzionante end-to-end (browser → API → Neon → sessione). Fix decisivi: `AUTH_SECRET` da process.env; client API su `window.location.origin` (NEXT_PUBLIC_APP_URL mancava). Email ufficiale: **info@immaginia.com**.
+
+## TAPPA 1 — UX Sprint (aperta, 15/07)
+Feedback Marco: "esperienza utente pessima, manca tutto". Backlog in ordine:
+1. ✅ Pagine accesso in italiano + toast brand + email info@ (commit 50854c9)
+2. Nav landing consapevole della sessione ("Accedi" → "Vai alla dashboard" se loggato)
+3. Dashboard non vuota: template seed nel DB + testi italiani completi
+4. Editor: menu Esporta/File/toolbar in italiano, redirect post-login pulito
+5. AI collegata: Hugging Face (immagini) + OpenRouter (testo :free)
+6. OAuth Google/GitHub (ora che l'URL c'è: https://immaginia.vercel.app)
+7. Dominio immaginia.com su Vercel (DNS da Serverplan)
