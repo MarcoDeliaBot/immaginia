@@ -23,7 +23,7 @@ export const Sidebar = ({
   onChangeActiveTool,
 }: SidebarProps) => {
   return (
-    <aside className="bg-[#1A1533] flex flex-col w-[92px] h-full overflow-y-auto">
+    <aside className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto">
       <ul className="flex flex-col">
         <SidebarItem
           icon={LayoutTemplate}

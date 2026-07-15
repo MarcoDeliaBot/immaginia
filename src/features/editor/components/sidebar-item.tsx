@@ -22,8 +22,8 @@ export const SidebarItem = ({
       onClick={onClick}
       className={cn(
         "w-full aspect-video p-3 py-4 flex flex-col items-center justify-center rounded-none gap-y-2 transition",
-        "text-white/55 hover:text-white hover:bg-white/[0.06]",
-        isActive && "bg-primary/25 text-white",
+        "text-muted-foreground hover:text-foreground hover:bg-muted",
+        isActive && "bg-primary/10 text-primary",
       )}
     >
       <span
