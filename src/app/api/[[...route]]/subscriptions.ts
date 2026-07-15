@@ -48,7 +48,8 @@ const app = new Hono()
     // (serve per testare le funzioni Pro e per i primi utenti omaggio).
     // Configurabile con OWNER_EMAILS="a@x.com,b@y.com"; default = email di Marco.
     const ownerEmails = (
-      process.env.OWNER_EMAILS ?? "marco.delia@gmail.com,info@immaginia.com"
+      process.env.OWNER_EMAILS ??
+      "marco.roma@gmail.com,marco.delia@gmail.com,info@immaginia.com"
     )
       .split(",")
       .map((e) => e.trim().toLowerCase())
@@ -79,15 +80,6 @@ const app = new Hono()
         ...subscription,
         active,
       },
-    });
-  })
-  // DIAGNOSTICA TEMPORANEA (rimossa dopo): id/email della sessione corrente
-  .get("/whoami", verifyAuth(), async (c) => {
-    const auth = c.get("authUser");
-    return c.json({
-      id: auth.token?.id ?? null,
-      email: auth.token?.email ?? null,
-      name: auth.token?.name ?? null,
     });
   })
   .post("/checkout", verifyAuth(), async (c) => {
