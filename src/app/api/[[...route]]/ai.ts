@@ -6,6 +6,54 @@ import { zValidator } from "@hono/zod-validator";
 import { replicate } from "@/lib/replicate";
 
 const app = new Hono()
+  // SONDA TEMPORANEA (rimossa dopo la verifica): controlla che il token HF
+  // funzioni da Vercel e quali endpoint/modelli siano gratuiti. Guardata da chiave.
+  .get("/hf-test", async (c) => {
+    if (c.req.query("key") !== "verifica-hf-2026") {
+      return c.json({ error: "forbidden" }, 403);
+    }
+    const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
+    if (!token) return c.json({ tokenPresent: false });
+
+    const out: Record<string, unknown> = { tokenPresent: true };
+
+    try {
+      const w = await fetch("https://huggingface.co/api/whoami-v2", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      out.whoami = w.ok ? ((await w.json())?.name ?? "ok") : `err ${w.status}`;
+    } catch {
+      out.whoami = "fetch-fail";
+    }
+
+    // Prova di generazione immagine con FLUX.1-schnell (Apache-2.0, commerciale OK)
+    for (const base of [
+      "https://router.huggingface.co/hf-inference/models",
+      "https://api-inference.huggingface.co/models",
+    ]) {
+      const r: Record<string, unknown> = { base };
+      try {
+        const res = await fetch(`${base}/black-forest-labs/FLUX.1-schnell`, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ inputs: "un gatto rosso, minimal" }),
+        });
+        r.status = res.status;
+        r.type = res.headers.get("content-type");
+        if (!res.ok) r.body = (await res.text()).slice(0, 240);
+        else r.bytes = (await res.arrayBuffer()).byteLength;
+      } catch {
+        r.error = "fetch-fail";
+      }
+      (out.flux ??= []) as unknown[];
+      (out.flux as unknown[]).push(r);
+    }
+
+    return c.json(out);
+  })
   .post(
     "/remove-bg",
     verifyAuth(),
