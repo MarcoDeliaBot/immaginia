@@ -55,10 +55,8 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       copy();
     }
 
-    if (isCtrlKey && event.key === "v") {
-      event.preventDefault();
-      paste();
-    }
+    // Ctrl+V: gestito dall'evento "paste" nativo (vedi editor.tsx) così
+    // funziona anche con immagini/testo copiati FUORI da Immaginia.
 
     if (isCtrlKey && event.key === "s") {
       event.preventDefault();

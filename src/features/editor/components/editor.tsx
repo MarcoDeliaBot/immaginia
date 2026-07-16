@@ -36,6 +36,7 @@ import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 import { Rulers } from "@/features/editor/components/rulers";
+import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 
 interface EditorProps {
   initialData: ResponseType["data"];
@@ -89,6 +90,59 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     
     setActiveTool(tool);
   }, [activeTool, editor]);
+
+  // ── Incolla di SISTEMA (Ctrl+V come Canva): immagini e testo copiati
+  // ovunque finiscono sul foglio; il marcatore riconosce le copie interne.
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if (!editor) return;
+      const target = e.target as HTMLElement | null;
+      // non intrometterti mentre si scrive (input, textarea, testo in modifica)
+      if (
+        target &&
+        (["INPUT", "TEXTAREA"].includes(target.tagName) ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const dt = e.clipboardData;
+      if (!dt) return;
+
+      // 1) immagine copiata (screenshot, "copia immagine" dal web, file)
+      const items = Array.from(dt.items ?? []);
+      const imgItem = items.find((i) => i.type.startsWith("image/"));
+      const file =
+        imgItem?.getAsFile() ??
+        Array.from(dt.files ?? []).find((f) => f.type.startsWith("image/"));
+      if (file) {
+        e.preventDefault();
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            editor.addImage(reader.result);
+          }
+        };
+        reader.readAsDataURL(file);
+        return;
+      }
+
+      const text = dt.getData("text/plain");
+      // 2) copia INTERNA (elemento dell'editor)
+      if (text === INTERNAL_CLIP_MARKER) {
+        e.preventDefault();
+        editor.onPaste();
+        return;
+      }
+      // 3) testo copiato da fuori → casella di testo
+      if (text && text.trim()) {
+        e.preventDefault();
+        editor.addText(text.trim().slice(0, 2000), { fontSize: 40, width: 480 });
+      }
+    };
+
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, [editor]);
 
   const canvasRef = useRef(null);
   const containerRef = useRef<HTMLDivElement>(null);

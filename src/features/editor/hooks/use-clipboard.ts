@@ -5,6 +5,11 @@ interface UseClipboardProps {
   canvas: fabric.Canvas | null;
 };
 
+// Marcatore scritto nella clipboard di SISTEMA quando copi dentro l'editor:
+// così Ctrl+V sa se incollare l'elemento interno o il contenuto esterno
+// (immagine/testo copiati da altre app). Stessa strategia di Canva.
+export const INTERNAL_CLIP_MARKER = "__immaginia_clip__";
+
 export const useClipboard = ({
   canvas
 }: UseClipboardProps) => {
@@ -13,6 +18,8 @@ export const useClipboard = ({
   const copy = useCallback(() => {
     canvas?.getActiveObject()?.clone((cloned: any) => {
       clipboard.current = cloned;
+      // segna la clipboard di sistema: "l'ultima copia è interna"
+      navigator.clipboard?.writeText(INTERNAL_CLIP_MARKER).catch(() => {});
     });
   }, [canvas]);
   
