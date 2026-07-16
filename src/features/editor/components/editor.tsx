@@ -33,6 +33,7 @@ import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-si
 import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
 import { QrSidebar } from "@/features/editor/components/qr-sidebar";
 import { PropertiesPanel } from "@/features/editor/components/properties-panel";
+import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 
 interface EditorProps {
@@ -216,8 +217,9 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             onChangeActiveTool={onChangeActiveTool}
             key={JSON.stringify(editor?.canvas.getActiveObject())}
           />
-          <div className="flex-1 h-[calc(100%-124px)] bg-muted" ref={containerRef}>
+          <div className="flex-1 h-[calc(100%-124px)] bg-muted relative" ref={containerRef}>
             <canvas ref={canvasRef} />
+            <FloatingToolbar editor={editor} />
           </div>
           <Footer editor={editor} />
         </main>
