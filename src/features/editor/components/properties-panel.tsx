@@ -377,6 +377,19 @@ export const PropertiesPanel = ({
 
           <AlignSection editor={editor} />
 
+          {/* ── Collage (#73): 2-4 foto selezionate → griglia automatica ── */}
+          {(editor?.selectedObjects.length ?? 0) >= 2 &&
+            editor?.selectedObjects.every((o) => o.type === "image") && (
+              <Button
+                variant="outline"
+                className="w-full justify-center gap-2"
+                onClick={() => editor?.makeCollage()}
+              >
+                <SquareSplitHorizontal className="size-4 text-primary" />
+                Crea collage ({Math.min(editor.selectedObjects.length, 4)} foto)
+              </Button>
+            )}
+
           <div className="space-y-3">
             <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
               Rotazione

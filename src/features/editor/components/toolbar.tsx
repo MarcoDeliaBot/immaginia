@@ -506,10 +506,7 @@ export const Toolbar = ({
       <div className="flex items-center h-full justify-center">
         <Hint label="Duplicate" side="bottom" sideOffset={5}>
           <Button
-            onClick={() => {
-              editor?.onCopy();
-              editor?.onPaste();
-            }}
+            onClick={() => editor?.duplicate()}
             size="icon"
             variant="ghost"
           >

@@ -104,6 +104,9 @@ export const ShapeSidebar = ({
     editor?.addSvg(svg);
   };
 
+  // Tabelle (#73)
+  const [tRows, setTRows] = useState(3);
+  const [tCols, setTCols] = useState(3);
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState("Gen: 40\nFeb: 65\nMar: 52\nApr: 80");
@@ -243,6 +246,40 @@ export const ShapeSidebar = ({
             Una riga per voce (&quot;Gen: 40&quot;). Il grafico arriva come gruppo di
             forme: Ctrl+Shift+G per separarlo e modificare ogni pezzo.
           </p>
+        </div>
+
+        {/* ── Tabelle (#73) ── */}
+        <div className="px-4 pt-2 pb-4 space-y-2 border-t">
+          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
+            Tabella
+          </p>
+          <div className="flex items-center gap-2">
+            <input
+              type="number"
+              min={1}
+              max={12}
+              value={tRows}
+              onChange={(e) => setTRows(parseInt(e.target.value, 10) || 3)}
+              className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
+            />
+            <span className="text-xs text-muted-foreground">righe ×</span>
+            <input
+              type="number"
+              min={1}
+              max={8}
+              value={tCols}
+              onChange={(e) => setTCols(parseInt(e.target.value, 10) || 3)}
+              className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
+            />
+            <span className="text-xs text-muted-foreground">colonne</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => editor?.addTable(tRows, tCols)}
+            className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
+          >
+            Aggiungi tabella
+          </button>
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

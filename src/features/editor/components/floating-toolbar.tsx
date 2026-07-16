@@ -116,10 +116,7 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
         <>
           <Hint label="Duplica" side="top" sideOffset={4}>
             <button
-              onClick={() => {
-                editor?.onCopy();
-                editor?.onPaste();
-              }}
+              onClick={() => editor?.duplicate()}
               className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
             >
               <Copy className="size-3.5" />

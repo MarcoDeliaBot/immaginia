@@ -317,6 +317,10 @@ export interface Editor {
   ) => void;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
+  // Tabelle + collage (#73)
+  addTable: (rows: number, cols: number) => void;
+  makeCollage: () => void;
+  duplicate: () => void;
   // Tipografia avanzata (#58)
   changeCharSpacing: (value: number) => void;
   getActiveCharSpacing: () => number;
