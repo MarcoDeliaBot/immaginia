@@ -41,7 +41,11 @@ export const JSON_KEYS = [
   "effectBaseFill",
   "curve",
   "label",
-  "frameName"
+  "frameName",
+  // Cornici porta-immagine (#76)
+  "isFrame",
+  "frameId",
+  "frameImageSrc"
 ];
 
 export const filters = [
@@ -145,6 +149,7 @@ export type ActiveTool =
   | "stickers"
   | "text"
   | "images"
+  | "frames"
   | "draw"
   | "fill"
   | "stroke-color"
@@ -411,6 +416,22 @@ export interface Editor {
   addArrow: () => void;
   addLine: () => void;
   addHeart: () => void;
+  // Catalogo forme e linee (#75)
+  addCatalogShape: (id: string) => void;
+  addStyledLine: (styleId: string) => void;
+  // Cornici porta-immagine (#76)
+  addPictureFrame: (frameId: string) => void;
+  getActiveFrame: () => fabric.Object | null;
+  fillFrameWithImage: (url: string) => boolean;
+  clearFrameImage: () => void;
+  // Preset di testo stilizzati (#77)
+  addTextPreset: (presetId: string) => void;
+  // QR con cornice grafica (#78)
+  addQrComposition: (opts: {
+    qrDataUrl: string;
+    style: "card" | "badge";
+    label: string;
+  }) => void;
   canvas: fabric.Canvas;
   getActiveFillColor: () => string;
   getActiveStrokeColor: () => string;

@@ -78,6 +78,14 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
     onChangeActiveTool("select");
   };
 
+  // Cornice selezionata sul foglio? Il click su una foto la riempie (#76)
+  const hasActiveFrame = !!editor?.getActiveFrame();
+
+  const placeImage = (url: string) => {
+    if (hasActiveFrame && editor?.fillFrameWithImage(url)) return;
+    editor?.addImage(url);
+  };
+
   return (
     <aside
       className={cn(
@@ -116,9 +124,18 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
           }}
           endpoint="imageUploader"
           onClientUploadComplete={(res) => {
-            editor?.addImage(res[0].url);
+            placeImage(res[0].url);
           }}
         />
+        {hasActiveFrame && (
+          <p
+            data-testid="frame-hint"
+            className="text-[11px] rounded-md border border-primary/40 bg-primary/5 text-primary px-2.5 py-1.5"
+          >
+            Cornice selezionata: la prossima foto su cui clicchi riempirà la
+            sagoma.
+          </p>
+        )}
       </div>
       {isLoading && (
         <div className="flex items-center justify-center flex-1">
@@ -155,7 +172,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
               return (
                 <button
                   onClick={() => {
-                    editor?.addImage(image.urls.regular);
+                    placeImage(image.urls.regular);
                     // Linee guida Unsplash: registra l'uso della foto
                     const dl = image.links?.download_location;
                     if (dl) {

@@ -65,6 +65,13 @@ import { useState } from "react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { parseChartData, ChartType } from "@/features/editor/utils/charts";
+import {
+  SHAPE_CATALOG,
+  LINE_CATALOG,
+  LineStyle,
+  LineMarker,
+  toSvgPoints,
+} from "@/features/editor/utils/shapes";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
@@ -88,6 +95,116 @@ const ICONS = [
   FaUmbrella, FaCoffee, FaPizzaSlice, FaIceCream, FaCar, FaPlane,
   FaHome, FaPaw, FaDumbbell, FaCut, FaWrench, FaPaintBrush,
 ];
+
+// ── Anteprime SVG dal catalogo (#75): stessa geometria dell'oggetto fabric ──
+const CatalogShapePreview = ({ id }: { id: string }) => {
+  const def = SHAPE_CATALOG.find((s) => s.id === id);
+  if (!def) return null;
+  return (
+    <svg
+      viewBox={`-8 -8 ${def.w + 16} ${def.h + 16}`}
+      className="h-full w-full"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      {def.points ? (
+        <polygon points={toSvgPoints(def.points)} fill="currentColor" />
+      ) : (
+        <path d={def.path} fill="currentColor" />
+      )}
+    </svg>
+  );
+};
+
+// Anteprima di uno stile linea: replica in miniatura linea + terminali
+const LinePreview = ({ def }: { def: LineStyle }) => {
+  const LEN = 420;
+  const SW = 12;
+  const s = 30;
+  const marker = (type: LineMarker, at: "start" | "end") => {
+    const dir = at === "end" ? 1 : -1;
+    const x = at === "end" ? LEN : 0;
+    switch (type) {
+      case "arrow":
+        return (
+          <path
+            d={`M ${x - dir * s} ${-s * 0.62} L ${x} 0 L ${x - dir * s} ${s * 0.62}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={SW}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        );
+      case "bar":
+        return (
+          <line
+            x1={x}
+            y1={-s * 0.55}
+            x2={x}
+            y2={s * 0.55}
+            stroke="currentColor"
+            strokeWidth={SW}
+          />
+        );
+      case "circle":
+      case "circle-outline":
+        return (
+          <circle
+            cx={x}
+            cy={0}
+            r={s * 0.42}
+            fill={type === "circle" ? "currentColor" : "white"}
+            stroke="currentColor"
+            strokeWidth={type === "circle" ? 0 : SW - 3}
+          />
+        );
+      case "square":
+      case "square-outline":
+        return (
+          <rect
+            x={x - s * 0.4}
+            y={-s * 0.4}
+            width={s * 0.8}
+            height={s * 0.8}
+            fill={type === "square" ? "currentColor" : "white"}
+            stroke="currentColor"
+            strokeWidth={type === "square" ? 0 : SW - 3}
+          />
+        );
+      case "diamond":
+      case "diamond-outline": {
+        const half = s * 0.58;
+        return (
+          <polygon
+            points={`${x},${-half} ${x + half},0 ${x},${half} ${x - half},0`}
+            fill={type === "diamond" ? "currentColor" : "white"}
+            stroke="currentColor"
+            strokeWidth={type === "diamond" ? 0 : SW - 3}
+          />
+        );
+      }
+      default:
+        return null;
+    }
+  };
+  const startInset = def.start === "none" || def.start === "bar" ? 0 : s * 0.5;
+  const endInset = def.end === "none" || def.end === "bar" ? 0 : s * 0.5;
+  return (
+    <svg viewBox={`-22 -30 ${LEN + 44} 60`} className="w-full h-6">
+      <line
+        x1={startInset}
+        y1={0}
+        x2={LEN - endInset}
+        y2={0}
+        stroke="currentColor"
+        strokeWidth={SW}
+        strokeDasharray={def.dash ? def.dash.map((d) => d * 2).join(",") : undefined}
+      />
+      {marker(def.start, "start")}
+      {marker(def.end, "end")}
+    </svg>
+  );
+};
 
 export const ShapeSidebar = ({
   editor,
@@ -179,6 +296,38 @@ export const ShapeSidebar = ({
             onClick={() => editor?.addHeart()}
             icon={FaHeart}
           />
+          {/* ── Forme dal catalogo esteso (#75) ── */}
+          {SHAPE_CATALOG.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => editor?.addCatalogShape(s.id)}
+              className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+              aria-label={s.id}
+              data-testid={`shape-${s.id}`}
+            >
+              <CatalogShapePreview id={s.id} />
+            </button>
+          ))}
+        </div>
+
+        {/* ── Linee e frecce (#75) ── */}
+        <div className="px-4 pt-2 pb-1">
+          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            Linee e frecce
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 p-4 pt-2">
+          {LINE_CATALOG.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => editor?.addStyledLine(l.id)}
+              className="border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] flex items-center"
+              aria-label={l.id}
+              data-testid={`line-${l.id}`}
+            >
+              <LinePreview def={l} />
+            </button>
+          ))}
         </div>
 
         {/* ── Libreria icone (#63) ── */}

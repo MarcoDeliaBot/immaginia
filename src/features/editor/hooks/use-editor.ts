@@ -47,6 +47,16 @@ import {
   serializePages,
 } from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
+import {
+  SHAPE_CATALOG,
+  LINE_CATALOG,
+  LineMarker,
+} from "@/features/editor/utils/shapes";
+import {
+  getFrameDef,
+  FRAME_PLACEHOLDER_FILL,
+} from "@/features/editor/utils/frame-shapes";
+import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
@@ -1606,6 +1616,346 @@ const buildEditor = ({
       );
 
       addToCanvas(object);
+    },
+    // ── Catalogo forme esteso (#75, parità LidoJS) ────────────────────────
+    addCatalogShape: (id: string) => {
+      const def = SHAPE_CATALOG.find((s) => s.id === id);
+      if (!def) return;
+      const common = {
+        left: 100,
+        top: 100,
+        fill: fillColor,
+        stroke: strokeColor,
+        strokeWidth: strokeWidth,
+        strokeDashArray: strokeDashArray,
+      };
+      const object = def.points
+        ? new fabric.Polygon(
+            def.points.map(([x, y]) => ({ x, y })),
+            common,
+          )
+        : new fabric.Path(def.path!, common);
+      addToCanvas(object);
+    },
+    // ── Linee e frecce con terminali (#75) ────────────────────────────────
+    addStyledLine: (styleId: string) => {
+      const def =
+        LINE_CATALOG.find((l) => l.id === styleId) ?? LINE_CATALOG[0];
+      const LEN = 420;
+      const SW = 7;
+      const color = strokeColor;
+
+      // Costruisce il marcatore a un'estremità; `inset` = quanto la linea
+      // si ritira per non sbucare dal marcatore.
+      const mk = (
+        type: LineMarker,
+        at: "start" | "end",
+      ): { obj?: fabric.Object; inset: number } => {
+        const s = 27;
+        const dir = at === "end" ? 1 : -1;
+        const x = at === "end" ? LEN : 0;
+        switch (type) {
+          case "arrow":
+            return {
+              obj: new fabric.Path(
+                `M ${x - dir * s} ${-s * 0.62} L ${x} 0 L ${x - dir * s} ${s * 0.62}`,
+                {
+                  fill: "",
+                  stroke: color,
+                  strokeWidth: SW,
+                  strokeLineCap: "round",
+                  strokeLineJoin: "round",
+                },
+              ),
+              inset: SW / 2,
+            };
+          case "bar":
+            return {
+              obj: new fabric.Line([x, -s * 0.55, x, s * 0.55], {
+                stroke: color,
+                strokeWidth: SW,
+              }),
+              inset: 0,
+            };
+          case "circle":
+          case "circle-outline": {
+            const r = s * 0.42;
+            const outline = type === "circle-outline";
+            return {
+              obj: new fabric.Circle({
+                left: x - r - (outline ? (SW - 2) / 2 : 0),
+                top: -r - (outline ? (SW - 2) / 2 : 0),
+                radius: r,
+                fill: outline ? "#ffffff" : color,
+                stroke: outline ? color : undefined,
+                strokeWidth: outline ? SW - 2 : 0,
+              }),
+              inset: r,
+            };
+          }
+          case "square":
+          case "square-outline": {
+            const side = s * 0.8;
+            const outline = type === "square-outline";
+            return {
+              obj: new fabric.Rect({
+                left: x - side / 2,
+                top: -side / 2,
+                width: side,
+                height: side,
+                fill: outline ? "#ffffff" : color,
+                stroke: outline ? color : undefined,
+                strokeWidth: outline ? SW - 2 : 0,
+              }),
+              inset: side / 2,
+            };
+          }
+          case "diamond":
+          case "diamond-outline": {
+            const half = s * 0.58;
+            const outline = type === "diamond-outline";
+            return {
+              obj: new fabric.Polygon(
+                [
+                  { x: x, y: -half },
+                  { x: x + half, y: 0 },
+                  { x: x, y: half },
+                  { x: x - half, y: 0 },
+                ],
+                {
+                  fill: outline ? "#ffffff" : color,
+                  stroke: outline ? color : undefined,
+                  strokeWidth: outline ? SW - 2 : 0,
+                },
+              ),
+              inset: half,
+            };
+          }
+          default:
+            return { inset: 0 };
+        }
+      };
+
+      const start = mk(def.start, "start");
+      const end = mk(def.end, "end");
+      const line = new fabric.Line(
+        [start.inset, 0, LEN - end.inset, 0],
+        {
+          stroke: color,
+          strokeWidth: SW,
+          ...(def.dash ? { strokeDashArray: def.dash } : {}),
+          strokeLineCap: def.dash && def.dash[0] <= 6 ? "round" : "butt",
+        },
+      );
+      const parts = [line, start.obj, end.obj].filter(
+        Boolean,
+      ) as fabric.Object[];
+      const group = new fabric.Group(parts, { name: "styled-line" });
+      group.set({ left: 120, top: 120 });
+      addToCanvas(group);
+    },
+    // ── Cornici porta-immagine (#76, parità LidoJS) ───────────────────────
+    addPictureFrame: (frameId: string) => {
+      const def = getFrameDef(frameId);
+      if (!def) return;
+      const object = new fabric.Path(def.path, {
+        left: 150,
+        top: 150,
+        fill: FRAME_PLACEHOLDER_FILL,
+        strokeWidth: 0,
+      });
+      // dimensione comoda: ~45% del lato corto del foglio
+      const ws = getWorkspace();
+      const target =
+        Math.min(ws?.width ?? 900, ws?.height ?? 1200) * 0.45;
+      const s = target / Math.max(def.w, def.h);
+      object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (object as any).isFrame = true;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (object as any).frameId = frameId;
+      addToCanvas(object);
+    },
+    getActiveFrame: () => {
+      const o = canvas.getActiveObject();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return o && (o as any).isFrame ? o : null;
+    },
+    fillFrameWithImage: (url: string) => {
+      const frame = canvas.getActiveObject();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if (!frame || !(frame as any).isFrame) return false;
+      fabric.util.loadImage(
+        url,
+        (img: HTMLImageElement | null) => {
+          if (!img || !img.width) return;
+          // cover-fit nello spazio locale del path (pattern + trasformazione)
+          const pw = frame.width ?? 1;
+          const ph = frame.height ?? 1;
+          const scale = Math.max(pw / img.width, ph / img.height);
+          const pattern = new fabric.Pattern({
+            source: img,
+            repeat: "no-repeat",
+            patternTransform: [
+              scale,
+              0,
+              0,
+              scale,
+              (pw - img.width * scale) / 2,
+              (ph - img.height * scale) / 2,
+            ],
+          });
+          frame.set({ fill: pattern as unknown as string, dirty: true });
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          (frame as any).frameImageSrc = url;
+          canvas.requestRenderAll();
+          save();
+        },
+        null,
+        "anonymous",
+      );
+      return true;
+    },
+    clearFrameImage: () => {
+      const frame = canvas.getActiveObject();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      if (!frame || !(frame as any).isFrame) return;
+      frame.set({ fill: FRAME_PLACEHOLDER_FILL, dirty: true });
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (frame as any).frameImageSrc = undefined;
+      canvas.requestRenderAll();
+      save();
+    },
+    // ── Preset di testo stilizzati (#77) ──────────────────────────────────
+    addTextPreset: (presetId: string) => {
+      const preset = TEXT_PRESETS.find((p) => p.id === presetId);
+      if (!preset) return;
+      const object = new fabric.Textbox(preset.text, {
+        ...TEXT_OPTIONS,
+        width: Math.min(
+          720,
+          Math.max(380, preset.text.length * preset.fontSize * 0.62),
+        ),
+        fontFamily: preset.fontFamily,
+        fontWeight: preset.fontWeight ?? 400,
+        fontStyle: preset.fontStyle ?? "normal",
+        fontSize: preset.fontSize,
+        fill: preset.fill,
+        textAlign: "center",
+        ...(preset.stroke
+          ? {
+              stroke: preset.stroke,
+              strokeWidth: preset.strokeWidth ?? 2,
+              paintFirst: preset.paintFirst ?? "fill",
+            }
+          : {}),
+        ...(preset.charSpacing ? { charSpacing: preset.charSpacing } : {}),
+        ...(preset.shadow
+          ? { shadow: new fabric.Shadow(preset.shadow) }
+          : {}),
+      });
+      addToCanvas(object);
+    },
+    // ── QR con cornice grafica (#78, parità LidoJS) ───────────────────────
+    addQrComposition: (opts: {
+      qrDataUrl: string;
+      style: "card" | "badge";
+      label: string;
+    }) => {
+      fabric.Image.fromURL(
+        opts.qrDataUrl,
+        (qrImg) => {
+          const parts: fabric.Object[] = [];
+          const label = (opts.label || "SCAN ME").toUpperCase();
+          if (opts.style === "card") {
+            // carta nera arrotondata, riquadro bianco col QR, etichetta sotto
+            const W = 480;
+            const H = 600;
+            const B = 18;
+            parts.push(
+              new fabric.Rect({
+                left: 0,
+                top: 0,
+                width: W,
+                height: H,
+                rx: 36,
+                ry: 36,
+                fill: "#0B0B0F",
+              }),
+            );
+            parts.push(
+              new fabric.Rect({
+                left: B,
+                top: B,
+                width: W - B * 2,
+                height: W - B * 2,
+                rx: 24,
+                ry: 24,
+                fill: "#ffffff",
+              }),
+            );
+            qrImg.scaleToWidth(W - B * 2 - 24);
+            qrImg.set({ left: B + 12, top: B + 12 });
+            parts.push(qrImg);
+            parts.push(
+              new fabric.Textbox(label, {
+                left: 0,
+                top: W + 34,
+                width: W,
+                fontSize: 62,
+                fontFamily: "Montserrat",
+                fontWeight: 900,
+                fill: "#ffffff",
+                textAlign: "center",
+                editable: true,
+              }),
+            );
+          } else {
+            // badge nero: QR chiaro su fondo scuro + freccina + etichetta
+            const W = 480;
+            const H = 640;
+            parts.push(
+              new fabric.Rect({
+                left: 0,
+                top: 0,
+                width: W,
+                height: H,
+                rx: 40,
+                ry: 40,
+                fill: "#0B0B0F",
+              }),
+            );
+            qrImg.scaleToWidth(W - 72);
+            qrImg.set({ left: 36, top: 36 });
+            parts.push(qrImg);
+            parts.push(
+              new fabric.Triangle({
+                left: W / 2 - 17,
+                top: H - 122,
+                width: 34,
+                height: 20,
+                fill: "#ffffff",
+              }),
+            );
+            parts.push(
+              new fabric.Textbox(label, {
+                left: 0,
+                top: H - 94,
+                width: W,
+                fontSize: 54,
+                fontFamily: "Montserrat",
+                fontWeight: 900,
+                fill: "#ffffff",
+                textAlign: "center",
+              }),
+            );
+          }
+          const group = new fabric.Group(parts, { name: "qr-code" });
+          group.scaleToWidth(430);
+          addToCanvas(group);
+        },
+        { crossOrigin: "anonymous" },
+      );
     },
     canvas,
     getActiveFontWeight: () => {

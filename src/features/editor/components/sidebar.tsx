@@ -2,6 +2,7 @@
 
 import {
   LayoutTemplate,
+  Frame,
   ImageIcon,
   Layers,
   Pencil,
@@ -51,6 +52,12 @@ export const Sidebar = ({
           label="Forme"
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
+        />
+        <SidebarItem
+          icon={Frame}
+          label="Cornici"
+          isActive={activeTool === "frames"}
+          onClick={() => onChangeActiveTool("frames")}
         />
         <SidebarItem
           icon={Sticker}

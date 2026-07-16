@@ -1,7 +1,8 @@
-import { 
-  ActiveTool, 
-  Editor, 
+import {
+  ActiveTool,
+  Editor,
 } from "@/features/editor/types";
+import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
@@ -79,6 +80,30 @@ export const TextSidebar = ({
           >
             Aggiungi un corpo di testo
           </Button>
+        </div>
+
+        {/* ── Stili pronti (#77, parità LidoJS) ── */}
+        <div className="px-4 pt-4 pb-1">
+          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            Stili pronti
+          </p>
+          <p className="text-[11px] text-muted-foreground mt-0.5">
+            Un click e il testo arriva già vestito: poi lo riscrivi tu.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-2 p-4 pt-2 pb-8">
+          {TEXT_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => editor?.addTextPreset(p.id)}
+              data-testid={`text-preset-${p.id}`}
+              className="min-h-[72px] border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition grid place-items-center overflow-hidden"
+            >
+              <span style={p.previewCss} className="whitespace-nowrap leading-none">
+                {p.text}
+              </span>
+            </button>
+          ))}
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

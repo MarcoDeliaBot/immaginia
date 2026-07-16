@@ -26,6 +26,7 @@ import { OpacitySidebar } from "@/features/editor/components/opacity-sidebar";
 import { TextSidebar } from "@/features/editor/components/text-sidebar";
 import { FontSidebar } from "@/features/editor/components/font-sidebar";
 import { ImageSidebar } from "@/features/editor/components/image-sidebar";
+import { FrameSidebar } from "@/features/editor/components/frame-sidebar";
 import { FilterSidebar } from "@/features/editor/components/filter-sidebar";
 import { DrawSidebar } from "@/features/editor/components/draw-sidebar";
 import { AiSidebar } from "@/features/editor/components/ai-sidebar";
@@ -146,6 +147,15 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     return () => window.removeEventListener("paste", onPaste);
   }, [editor]);
 
+  // Hook di test (solo sviluppo): espone l'editor agli script Playwright.
+  // In produzione NODE_ENV è inlined a "production" → ramo morto, eliminato.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "development" && editor) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).__ed = editor;
+    }
+  }, [editor]);
+
   const canvasRef = useRef(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -223,6 +233,11 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           onChangeActiveTool={onChangeActiveTool}
         />
         <ImageSidebar
+          editor={editor}
+          activeTool={activeTool}
+          onChangeActiveTool={onChangeActiveTool}
+        />
+        <FrameSidebar
           editor={editor}
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}

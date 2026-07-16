@@ -25,3 +25,10 @@
 @import "@fontsource/bebas-neue/400.css";
 @import "@fontsource/caveat/600.css";
 @import "@fontsource/abril-fatface/400.css";
+
+/* #77 — pesi extra per i preset di testo stilizzati */
+@import "@fontsource/montserrat/800.css";
+@import "@fontsource/montserrat/900.css";
+@import "@fontsource/oswald/700.css";
+@import "@fontsource/playfair-display/700-italic.css";
+@import "@fontsource/poppins/800.css";
