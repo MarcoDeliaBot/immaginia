@@ -1,0 +1,57 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Invio email via Resend (REST, senza SDK). Free tier: 100 email/giorno.
+// Config: RESEND_API_KEY su Vercel · EMAIL_FROM opzionale
+// (default: onboarding@resend.dev — per la produzione va verificato il
+// dominio immaginia.com su Resend e usato es. "Immaginia <info@immaginia.com>").
+// ─────────────────────────────────────────────────────────────────────────────
+
+export async function sendResetEmail(
+  to: string,
+  link: string,
+): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+
+  const from = process.env.EMAIL_FROM ?? "Immaginia <onboarding@resend.dev>";
+
+  const html = `
+  <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#1A1533">
+    <div style="font-size:22px;font-weight:800;margin-bottom:6px">
+      <span style="color:#7C3AED">imm</span>aginia
+    </div>
+    <h2 style="font-size:19px;margin:18px 0 8px">Reimposta la tua password</h2>
+    <p style="font-size:14px;line-height:1.6;color:#453F5C">
+      Abbiamo ricevuto una richiesta di reimpostazione della password per questo
+      indirizzo. Clicca il pulsante qui sotto entro <b>30 minuti</b>:
+    </p>
+    <p style="margin:26px 0">
+      <a href="${link}"
+         style="background:#7C3AED;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;display:inline-block">
+        Scegli una nuova password
+      </a>
+    </p>
+    <p style="font-size:12px;color:#6B6580;line-height:1.6">
+      Se non hai richiesto tu il cambio, ignora questa email: la tua password
+      resterà quella di sempre. Il link funziona una volta sola.
+    </p>
+  </div>`;
+
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        subject: "Reimposta la tua password — Immaginia",
+        html,
+      }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}

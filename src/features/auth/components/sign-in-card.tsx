@@ -75,6 +75,13 @@ export const SignInCard = () => {
             disabled={loading || loadingLogin}
             required
           />
+          <div className="flex justify-end -mt-0.5">
+            <Link href="/forgot-password">
+              <span className="text-xs text-primary hover:underline">
+                Password dimenticata?
+              </span>
+            </Link>
+          </div>
           <Button className="w-full" type="submit" size="lg" disabled={loading}>
             {loadingLogin ? (
               <Loader2 className="mr-2 size-5 top-2.5 left-2.5 animate-spin" />
