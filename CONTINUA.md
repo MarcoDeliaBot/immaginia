@@ -59,6 +59,9 @@ punto-per-punto vs Canva: 70 fatte · 15 parziali · 50 mancanti.
   prompt di auto-interrogazione, workflow n8n esportabile (.json).
 - **#69 Sticker/illustrazioni** (unDraw/openclipart, verificare licenze).
 - **#35 Multi-pagina** (grosso: array di stati JSON + navigazione pagine).
+- **#76 LIVELLI MAGICI** (Marco, 16/7): immagine piatta → livelli
+  modificabili. V1: tesseract box→textbox + patch sfondo semplice;
+  V2: SlimSAM (Xenova, in-browser) + inpainting condiviso col #23.
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
   HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser).
 - **#67 Echo/Glitch testo** (servono ombre multiple: override render).
