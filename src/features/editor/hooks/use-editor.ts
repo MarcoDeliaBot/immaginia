@@ -23,9 +23,10 @@ import {
   DEFAULT_ADJUST,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
-import { 
-  createFilter, 
-  downloadFile, 
+import {
+  createFilter,
+  downloadFile,
+  sanitizeFilename,
   isTextType,
   transformText
 } from "@/features/editor/utils";
@@ -171,13 +172,14 @@ const buildEditor = ({
   guidesLockedRef,
   cropRef,
 }: BuildEditorProps): Editor => {
-  const generateSaveOptions = () => {
+  const generateSaveOptions = (multiplier = 1) => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
 
     return {
       name: "Image",
       format: "png",
       quality: 1,
+      multiplier,
       width,
       height,
       left,
@@ -198,19 +200,19 @@ const buildEditor = ({
     }
   };
 
-  const savePng = () => {
+  const savePng = (filename?: string) => {
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
-    downloadFile(dataUrl, "png");
+    downloadFile(dataUrl, "png", filename);
     autoZoom();
   };
 
   // SVG VETTORIALE VERO (#65) — prima scaricava un PNG rinominato .svg.
   // Gratis da noi, Canva lo tiene nel piano Pro.
-  const saveSvg = () => {
+  const saveSvg = (filename?: string) => {
     const ws = getWorkspace() as fabric.Rect;
 
     const svg = withGuidesHidden(() =>
@@ -227,11 +229,11 @@ const buildEditor = ({
     );
 
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    downloadFile(dataUrl, "svg");
+    downloadFile(dataUrl, "svg", filename);
   };
 
   // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
-  const savePngTransparent = () => {
+  const savePngTransparent = (filename?: string) => {
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
@@ -244,22 +246,28 @@ const buildEditor = ({
 
     ws?.set({ fill: prevFill, shadow: prevShadow as fabric.Shadow });
     canvas.renderAll();
-    downloadFile(dataUrl, "png");
+    // suffisso distintivo: altrimenti ha lo stesso nome del PNG normale e,
+    // scaricandoli entrambi, il browser li confonde con un "(1)" finale
+    downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`);
     autoZoom();
   };
 
-  const saveJpg = () => {
+  const saveJpg = (filename?: string) => {
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
-    downloadFile(dataUrl, "jpg");
+    downloadFile(dataUrl, "jpg", filename);
     autoZoom();
   };
 
-  const savePdf = () => {
-    const options = generateSaveOptions();
+  // PDF (#28/#65): variante "standard" = risoluzione schermo, leggera, per
+  // documenti/email. Variante "stampa" = stessa cosa ma a moltiplicatore ×3,
+  // nitida anche su carta — differenza reale, non solo estetica nel menu.
+  const savePdf = (filename?: string, variant: "standard" | "stampa" = "standard") => {
+    const multiplier = variant === "stampa" ? 3 : 1;
+    const options = generateSaveOptions(multiplier);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
@@ -272,19 +280,21 @@ const buildEditor = ({
       format: [w, h],
     });
     pdf.addImage(dataUrl, "PNG", 0, 0, w, h);
-    pdf.save("immaginia.pdf");
+
+    const base = sanitizeFilename(filename);
+    pdf.save(`${variant === "stampa" ? `${base}-stampa` : base}.pdf`);
 
     autoZoom();
   };
 
-  const saveJson = async () => {
+  const saveJson = async (filename?: string) => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
 
     await transformText(dataUrl.objects);
     const fileString = `data:text/json;charset=utf-8,${encodeURIComponent(
       JSON.stringify(dataUrl, null, "\t"),
     )}`;
-    downloadFile(fileString, "json");
+    downloadFile(fileString, "json", filename);
   };
 
   const loadJson = (json: string) => {

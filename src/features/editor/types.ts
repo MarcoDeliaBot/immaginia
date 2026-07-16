@@ -267,11 +267,12 @@ export type AlignDirection =
   | "bottom";
 
 export interface Editor {
-  savePng: () => void;
-  saveJpg: () => void;
-  saveSvg: () => void;
-  savePdf: () => void;
-  saveJson: () => void;
+  savePng: (filename?: string) => void;
+  saveJpg: (filename?: string) => void;
+  saveSvg: (filename?: string) => void;
+  // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
+  savePdf: (filename?: string, variant?: "standard" | "stampa") => void;
+  saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)
   getGrid: () => GridState;
@@ -309,7 +310,7 @@ export interface Editor {
   setTextCurve: (amount: number) => void;
   getTextCurve: () => number;
   // Export extra (#65)
-  savePngTransparent: () => void;
+  savePngTransparent: (filename?: string) => void;
   // Grafici (#62) + Cornici (#61)
   addChart: (
     type: import("@/features/editor/utils/charts").ChartType,

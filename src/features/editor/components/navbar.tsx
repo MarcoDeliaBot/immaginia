@@ -1,19 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { CiFileOn } from "react-icons/ci";
-import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
 import {
   ChevronDown,
   Download,
+  FileImage,
+  FileJson,
+  FileText,
   Loader,
   MousePointerClick,
+  PenTool,
+  Printer,
   Redo2,
   Share2,
   Undo2
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 
 import { toast } from "sonner";
 
@@ -31,6 +36,7 @@ import {
   DropdownMenuItem,
   DropdownMenuContent,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 
 interface NavbarProps {
@@ -41,6 +47,103 @@ interface NavbarProps {
   defaultName?: string;
   onRename?: (name: string) => void;
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Righe ricche per i menu File/Esporta (come Canva): icona propria per ogni
+// formato + a cosa serve, non un'iconcina generica ripetuta 8 volte. Dove
+// Canva è Pro e noi no, un piccolo badge verde lo dice chiaro.
+// ─────────────────────────────────────────────────────────────────────────────
+
+type BadgeTone = "recommended" | "free";
+
+const BADGE_STYLES: Record<BadgeTone, string> = {
+  recommended: "bg-primary text-white",
+  free: "bg-emerald-500 text-white",
+};
+
+// motivo classico "a scacchiera" per indicare la trasparenza — lo stesso
+// linguaggio visivo di Photoshop/Figma/Canva, il più riconoscibile che c'è
+const CHECKERED_BG: React.CSSProperties = {
+  backgroundColor: "#ffffff",
+  backgroundImage:
+    "linear-gradient(45deg, #d1d5db 25%, transparent 25%), " +
+    "linear-gradient(-45deg, #d1d5db 25%, transparent 25%), " +
+    "linear-gradient(45deg, transparent 75%, #d1d5db 75%), " +
+    "linear-gradient(-45deg, transparent 75%, #d1d5db 75%)",
+  backgroundSize: "10px 10px",
+  backgroundPosition: "0 0, 0 5px, 5px -5px, -5px 0px",
+};
+
+const IconBadge = ({
+  icon: Icon,
+  bg,
+  fg,
+  checkered,
+}: {
+  icon: LucideIcon;
+  bg: string;
+  fg: string;
+  checkered?: boolean;
+}) => (
+  <div
+    className={cn(
+      "shrink-0 size-9 rounded-lg flex items-center justify-center border border-black/[0.04]",
+      !checkered && bg,
+    )}
+    style={checkered ? CHECKERED_BG : undefined}
+  >
+    <Icon className={cn("size-[18px]", fg)} strokeWidth={2} />
+  </div>
+);
+
+interface MenuRowProps {
+  icon: LucideIcon;
+  bg: string;
+  fg: string;
+  checkered?: boolean;
+  title: string;
+  description: string;
+  badge?: { label: string; tone: BadgeTone };
+  onClick: () => void;
+}
+
+const MenuRow = ({
+  icon,
+  bg,
+  fg,
+  checkered,
+  title,
+  description,
+  badge,
+  onClick,
+}: MenuRowProps) => (
+  <DropdownMenuItem
+    onClick={onClick}
+    className="flex items-start gap-x-3 py-2.5 px-2.5 cursor-pointer"
+  >
+    <IconBadge icon={icon} bg={bg} fg={fg} checkered={checkered} />
+    <div className="min-w-0">
+      <div className="flex items-center gap-x-1.5">
+        <p className="text-[13px] font-semibold leading-none text-foreground">
+          {title}
+        </p>
+        {badge && (
+          <span
+            className={cn(
+              "text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-[2px] rounded-full leading-none",
+              BADGE_STYLES[badge.tone],
+            )}
+          >
+            {badge.label}
+          </span>
+        )}
+      </div>
+      <p className="text-[11.5px] text-muted-foreground mt-1 leading-snug">
+        {description}
+      </p>
+    </div>
+  </DropdownMenuItem>
+);
 
 export const Navbar = ({
   id,
@@ -126,31 +229,23 @@ export const Navbar = ({
               <ChevronDown className="size-4 ml-2" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="min-w-60">
-            <DropdownMenuItem
+          <DropdownMenuContent align="start" className="min-w-72 p-1.5">
+            <MenuRow
+              icon={FileJson}
+              bg="bg-slate-100"
+              fg="text-slate-600"
+              title="Apri"
+              description="Riprendi un progetto salvato in precedenza (.json)"
               onClick={() => openFilePicker()}
-              className="flex items-center gap-x-2"
-            >
-              <CiFileOn className="size-8" />
-              <div>
-                <p>Apri</p>
-                <p className="text-xs text-muted-foreground">
-                  Apri un file JSON
-                </p>
-              </div>
-            </DropdownMenuItem>
-            <DropdownMenuItem
+            />
+            <MenuRow
+              icon={FileText}
+              bg="bg-rose-100"
+              fg="text-rose-600"
+              title="Apri PDF"
+              description="La prima pagina diventa un'immagine sul foglio"
               onClick={() => openPdfPicker()}
-              className="flex items-center gap-x-2"
-            >
-              <CiFileOn className="size-8" />
-              <div>
-                <p>Apri PDF</p>
-                <p className="text-xs text-muted-foreground">
-                  La prima pagina diventa un&apos;immagine sul foglio
-                </p>
-              </div>
-            </DropdownMenuItem>
+            />
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-2" />
@@ -185,7 +280,7 @@ export const Navbar = ({
           </Button>
         </Hint>
         <Separator orientation="vertical" className="mx-2" />
-        {isPending && ( 
+        {isPending && (
           <div className="flex items-center gap-x-2">
             <Loader className="size-4 animate-spin text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
@@ -193,7 +288,7 @@ export const Navbar = ({
             </div>
           </div>
         )}
-        {!isPending && isError && ( 
+        {!isPending && isError && (
           <div className="flex items-center gap-x-2">
             <BsCloudSlash className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
@@ -201,7 +296,7 @@ export const Navbar = ({
             </div>
           </div>
         )}
-        {!isPending && !isError && ( 
+        {!isPending && !isError && (
           <div className="flex items-center gap-x-2">
             <BsCloudCheck className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
@@ -231,79 +326,69 @@ export const Navbar = ({
                 <Download className="size-4 ml-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-60">
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.saveJson()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>JSON</p>
-                  <p className="text-xs text-muted-foreground">
-                    Per modificarlo in seguito
-                  </p>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.savePng()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>PNG</p>
-                  <p className="text-xs text-muted-foreground">
-                    Perfetto per il web e i social
-                  </p>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.savePngTransparent()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>PNG trasparente</p>
-                  <p className="text-xs text-muted-foreground">
-                    Senza sfondo — su Canva è Pro, qui gratis
-                  </p>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.saveJpg()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>JPG</p>
-                  <p className="text-xs text-muted-foreground">
-                    Perfetto per foto e social
-                  </p>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.savePdf()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>PDF</p>
-                  <p className="text-xs text-muted-foreground">
-                    Perfetto per la stampa
-                  </p>
-                </div>
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="flex items-center gap-x-2"
-                onClick={() => editor?.saveSvg()}
-              >
-                <CiFileOn className="size-8" />
-                <div>
-                  <p>SVG</p>
-                  <p className="text-xs text-muted-foreground">
-                    Per software vettoriali
-                  </p>
-                </div>
-              </DropdownMenuItem>
+            <DropdownMenuContent align="end" className="min-w-[21rem] p-1.5">
+              <MenuRow
+                icon={FileImage}
+                bg="bg-blue-100"
+                fg="text-blue-600"
+                title="PNG"
+                badge={{ label: "Consigliato", tone: "recommended" }}
+                description="Ideale per il web, i social e le condivisioni"
+                onClick={() => editor?.savePng(name)}
+              />
+              <MenuRow
+                icon={FileImage}
+                checkered
+                fg="text-slate-700"
+                bg=""
+                title="PNG trasparente"
+                badge={{ label: "Gratis qui", tone: "free" }}
+                description="Senza sfondo, pronta da sovrapporre — su Canva è Pro"
+                onClick={() => editor?.savePngTransparent(name)}
+              />
+              <MenuRow
+                icon={FileImage}
+                bg="bg-amber-100"
+                fg="text-amber-600"
+                title="JPG"
+                description="File più leggero, ideale per le foto"
+                onClick={() => editor?.saveJpg(name)}
+              />
+              <DropdownMenuSeparator className="my-1" />
+              <MenuRow
+                icon={FileText}
+                bg="bg-rose-100"
+                fg="text-rose-600"
+                title="PDF standard"
+                description="Ideale per documenti e per le e-mail"
+                onClick={() => editor?.savePdf(name, "standard")}
+              />
+              <MenuRow
+                icon={Printer}
+                bg="bg-rose-100"
+                fg="text-rose-600"
+                title="Stampa PDF"
+                description="Alta risoluzione (×3), pronta per la stampa"
+                onClick={() => editor?.savePdf(name, "stampa")}
+              />
+              <MenuRow
+                icon={PenTool}
+                bg="bg-violet-100"
+                fg="text-violet-600"
+                title="SVG"
+                badge={{ label: "Gratis qui", tone: "free" }}
+                description="Vettoriale puro, per web design e animazioni — su Canva è Pro"
+                onClick={() => editor?.saveSvg(name)}
+              />
+              <DropdownMenuSeparator className="my-1" />
+              <MenuRow
+                icon={FileJson}
+                bg="bg-slate-100"
+                fg="text-slate-600"
+                title="JSON"
+                description="Il progetto completo, per continuare a modificarlo qui"
+                onClick={() => editor?.saveJson(name)}
+              />
             </DropdownMenuContent>
           </DropdownMenu>
           <UserButton />

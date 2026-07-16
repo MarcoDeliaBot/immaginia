@@ -14,11 +14,58 @@ export function transformText(objects: any) {
   });
 };
 
-export function downloadFile(file: string, type: string) {
+// Il nome del file scaricato è quello del progetto (come fa Canva), non un
+// ID a caso: un dettaglio piccolo ma è quello che si vede per primo dopo
+// il download. Se il nome è vuoto o il progetto non ha un nome, si torna
+// a un ID univoco così il file ha comunque un nome valido.
+export function sanitizeFilename(name: string | undefined | null): string {
+  const cleaned = (name ?? "").replace(/[\\/:*?"<>|]/g, "").trim();
+  return cleaned || uuid();
+};
+
+// I data: URI per lo scarico hanno un difetto noto dei browser: con nomi
+// file non-ASCII (accenti italiani compresi: "Società", "Città"…) Chrome a
+// volte ignora il download attribute e salva un generico "download" senza
+// estensione. Un url oggetto da Blob è molto più affidabile — stesso
+// principio dietro FileSaver.js — quindi si converte il data: URI in Blob
+// prima di scaricare, con il vecchio comportamento come rete di sicurezza.
+const dataUrlToBlob = (dataUrl: string): Blob => {
+  const commaIndex = dataUrl.indexOf(",");
+  const header = dataUrl.slice(0, commaIndex);
+  const body = dataUrl.slice(commaIndex + 1);
+  const mime = header.match(/data:([^;]+)/)?.[1] ?? "application/octet-stream";
+
+  if (header.includes("base64")) {
+    const binary = atob(body);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+  return new Blob([decodeURIComponent(body)], { type: mime });
+};
+
+export function downloadFile(file: string, type: string, filename?: string) {
+  const name = `${sanitizeFilename(filename)}.${type}`;
   const anchorElement = document.createElement("a");
 
+  if (file.startsWith("data:")) {
+    try {
+      const url = URL.createObjectURL(dataUrlToBlob(file));
+      anchorElement.href = url;
+      anchorElement.download = name;
+      document.body.appendChild(anchorElement);
+      anchorElement.click();
+      anchorElement.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      return;
+    } catch {
+      // se qualcosa va storto nella conversione, si torna al data: URI
+      // diretto — meglio un nome file un po' meno affidabile che nessun file
+    }
+  }
+
   anchorElement.href = file;
-  anchorElement.download = `${uuid()}.${type}`;
+  anchorElement.download = name;
   document.body.appendChild(anchorElement);
   anchorElement.click();
   anchorElement.remove();

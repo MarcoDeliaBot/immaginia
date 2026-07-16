@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 16 luglio 2026 (sera). Questo file È la memoria del progetto.
+> Aggiornato: 16 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 
 ## Cos'è
@@ -94,7 +94,57 @@ colorare/ombreggiare le copie extra bisogna impostare le proprietà
 NATIVE del canvas (`ctx.shadowColor/Blur/OffsetX/OffsetY`) subito prima
 di richiamare la `_render` originale.
 
+## Fatto (16/7/2026) — #77 Esportazione ridisegnata in stile Canva (richiesta diretta di Marco)
+Marco ha mandato uno screenshot del menu "Tipo di file" di Canva facendo
+notare che è più bello del nostro: ogni formato ha un'icona propria e una
+descrizione di cosa serve, non un'iconcina generica ripetuta. Richiesta
+esplicita: "i dettagli fanno la differenza… il nostro deve essere tutto non
+bello, ma bellissimo." Menu File ed Esporta rifatti da zero in navbar.tsx:
+1. Componenti `IconBadge`/`MenuRow` riusabili: ogni riga ha un badge colorato
+   con icona propria (lucide-react) + titolo + descrizione a una riga. PNG
+   trasparente usa uno sfondo a scacchiera (stesso linguaggio visivo di
+   Photoshop/Figma/Canva per indicare la trasparenza) invece di un colore
+   pieno. Badge "Consigliato" su PNG, "Gratis qui" su PNG trasparente e SVG
+   (dove Canva li mette dietro al Pro). Separatori tra i gruppi affini
+   (immagine / documento / progetto), come nello screenshot di Marco.
+2. **Novità vera, non solo estetica**: "Stampa PDF" ad alta risoluzione
+   (`multiplier=3` invece di 1 su tutte le pagine). Verificato che non è un
+   placeholder: il PDF stampa pesa esattamente 9.00× il PDF standard
+   (52.491.511 byte vs 5.835.508) — corretto, l'area scala col quadrato del
+   moltiplicatore lineare (3² = 9).
+3. **Nome del file scaricato = nome del progetto** (sanitizzato, non più un
+   UUID a caso), con suffissi per evitare collisioni tra formati vicini:
+   `-stampa` sul PDF alta risoluzione, `-trasparente` sul PNG trasparente
+   (prima scaricavano entrambi con lo stesso nome del PNG normale).
+   `generateSaveOptions`/le sei `save*` ora accettano un `filename?`
+   opzionale (utils.ts → `sanitizeFilename`).
+4. Download più robusto: i data: URI vengono convertiti in Blob +
+   `URL.createObjectURL` prima dello scarico (stesso principio di
+   FileSaver.js) invece di legare il download al data: URI grezzo.
+5. **Limite onestamente segnalato**: nomi progetto con accenti italiani
+   ("Società", "Città") fanno sì che `download.suggestedFilename()` in
+   Playwright/Chromium headless riporti un generico "download" invece del
+   nome giusto — il file scarica comunque byte-per-byte corretto (verificato
+   via `download.path()`), è solo il NOME suggerito che sbaglia in
+   automazione. Instrumentato `anchorElement.download` appena prima del
+   click: la proprietà DOM è impostata giusta, quindi è quasi certamente un
+   limite dello strato di automazione headless e non un bug reale del
+   browser — ma non verificabile con certezza al 100% dal sandbox (nessun
+   modo di provare un browser vero non automatizzato). Da confermare sul
+   sito live, non bloccante: i nomi senza accenti (la maggioranza) scaricano
+   alla perfezione.
+Deciso di NON aggiungere pulsanti Video/GIF/PPTX (presenti nello screenshot
+Canva) perché non li facciamo ancora: meglio un menu onesto con 7 formati
+veri che uno con bottoni che non funzionano.
+Verificato: build pulita, catena di 7 export di fila con playwright (PNG →
+PDF standard → Stampa PDF → SVG → JSON → PNG trasparente → JPG), nessun
+crash, nomi file tutti corretti, screenshot finali dei due menu confrontati
+con lo screenshot di Canva mandato da Marco.
+
 ## Prossimi task (in ordine consigliato)
+- **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
+  download — vedi #77 sopra, sospetto limite del solo automation testing ma
+  da confermare con un browser vero.
 - **#28 Apri PDF sul foglio** — CODICE FATTO (File → Apri PDF, input nativo,
   src/lib/pdf-import.ts con pdf.js da CDN). DA VALIDARE SUL SITO LIVE: nel
   sandbox il browser non raggiunge jsdelivr (stesso limite di OCR/upscale,
