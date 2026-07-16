@@ -42,6 +42,8 @@ const isText = (t?: string) =>
 const typeLabel = (t?: string) => {
   if (isText(t)) return "Testo";
   if (t === "image") return "Immagine";
+  if (t === "group") return "Gruppo";
+  if (t === "activeSelection") return "Selezione";
   return "Forma";
 };
 
@@ -123,7 +125,26 @@ export const PropertiesPanel = ({
         </div>
       )}
 
-      {selected && (
+      {selected && !!(selected as any).locked && (
+        <div className="p-4 space-y-4">
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+            🔒 {typeLabel(selected.type)} bloccato
+          </span>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Questo elemento è bloccato: non si sposta, non si scala, non si
+            ruota e non si elimina. Sbloccalo per modificarlo.
+          </p>
+          <Button
+            variant="outline"
+            className="w-full justify-center gap-2"
+            onClick={() => editor?.toggleLock()}
+          >
+            Sblocca elemento
+          </Button>
+        </div>
+      )}
+
+      {selected && !(selected as any).locked && (
         <div className="p-4 space-y-5">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             {typeLabel(selected.type)}

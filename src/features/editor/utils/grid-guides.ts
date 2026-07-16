@@ -1,5 +1,7 @@
 import { fabric } from "fabric";
 
+import { applyLockProps } from "@/features/editor/utils/lock";
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Griglia, guide e "calamita" (snap) — motore condiviso da #55 e #56.
 //
@@ -370,6 +372,8 @@ export const initGridGuides = (
     const t = e.target;
     if (!t) return;
     if (isGuide(t)) applyGuideProps(t);
+    // ri-applica il blocco dopo load JSON / undo / redo / paste
+    if ((t as any).locked) applyLockProps(t, true);
     if (!raiseQueued) {
       raiseQueued = true;
       queueMicrotask(raiseGuides);

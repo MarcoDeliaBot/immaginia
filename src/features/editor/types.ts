@@ -14,7 +14,8 @@ export const JSON_KEYS = [
   "linkData",
   "editable",
   "extensionType",
-  "extension"
+  "extension",
+  "locked"
 ];
 
 export const filters = [
@@ -244,6 +245,13 @@ export interface Editor {
   // Allinea & distribuisci (#56)
   alignObjects: (dir: AlignDirection) => void;
   distributeObjects: (axis: "h" | "v") => void;
+  // Raggruppa / separa + Blocca (#60)
+  groupSelection: () => void;
+  ungroupSelection: () => void;
+  canGroup: () => boolean;
+  canUngroup: () => boolean;
+  toggleLock: () => void;
+  isSelectionLocked: () => boolean;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

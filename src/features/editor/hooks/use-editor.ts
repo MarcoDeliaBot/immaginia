@@ -33,6 +33,7 @@ import {
   isGuide,
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
+import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -304,6 +305,55 @@ const buildEditor = ({
     },
   };
 
+  // ── Raggruppa / separa + Blocca (#60) ────────────────────────────────────
+  const groupSelection = () => {
+    const objs = canvas
+      .getActiveObjects()
+      .filter((o) => !isGuide(o) && o.name !== "clip" && !isLocked(o));
+    if (objs.length < 2) return;
+
+    canvas.discardActiveObject();
+    const sel = new fabric.ActiveSelection(objs, { canvas });
+    canvas.setActiveObject(sel);
+    const group = sel.toGroup();
+    group.set({ name: "group" });
+    // toGroup() imposta _activeObject direttamente senza emettere eventi:
+    // notifichiamo noi la UI (pannelli, toolbar) del nuovo stato
+    canvas.fire("selection:created", { selected: [group] });
+    canvas.requestRenderAll();
+    save();
+  };
+
+  const ungroupSelection = () => {
+    const active = canvas.getActiveObject();
+    if (!active || active.type !== "group" || isLocked(active)) return;
+    const sel = (active as fabric.Group).toActiveSelection();
+    canvas.fire("selection:created", { selected: sel.getObjects() });
+    canvas.requestRenderAll();
+    save();
+  };
+
+  const toggleLock = () => {
+    const objs = canvas
+      .getActiveObjects()
+      .filter((o) => !isGuide(o) && o.name !== "clip");
+    if (!objs.length) return;
+
+    // se non tutti sono bloccati → blocca tutti; altrimenti sblocca
+    const next = !objs.every((o) => isLocked(o));
+    objs.forEach((o) => applyLockProps(o, next));
+
+    // rinfresca la selezione così toolbar e pannelli si aggiornano subito
+    canvas.discardActiveObject();
+    if (objs.length === 1) {
+      canvas.setActiveObject(objs[0]);
+    } else if (!next) {
+      canvas.setActiveObject(new fabric.ActiveSelection(objs, { canvas }));
+    }
+    canvas.requestRenderAll();
+    save();
+  };
+
   // ── Allinea & distribuisci (#56) ─────────────────────────────────────────
   const alignObjects = (
     dir: "left" | "centerH" | "right" | "top" | "middleV" | "bottom",
@@ -417,6 +467,21 @@ const buildEditor = ({
     ...gridGuides,
     alignObjects,
     distributeObjects,
+    groupSelection,
+    ungroupSelection,
+    toggleLock,
+    canGroup: () =>
+      canvas
+        .getActiveObjects()
+        .filter((o) => !isGuide(o) && !isLocked(o)).length > 1,
+    canUngroup: () => {
+      const a = canvas.getActiveObject();
+      return !!a && a.type === "group" && !isLocked(a);
+    },
+    isSelectionLocked: () => {
+      const objs = canvas.getActiveObjects();
+      return objs.length > 0 && objs.every((o) => isLocked(o));
+    },
     zoomIn: () => {
       let zoomRatio = canvas.getZoom();
       zoomRatio += 0.05;
@@ -493,7 +558,11 @@ const buildEditor = ({
       );
     },
     delete: () => {
-      canvas.getActiveObjects().forEach((object) => canvas.remove(object));
+      // gli elementi bloccati non si eliminano (prima sbloccali)
+      canvas
+        .getActiveObjects()
+        .filter((object) => !isLocked(object))
+        .forEach((object) => canvas.remove(object));
       canvas.discardActiveObject();
       canvas.renderAll();
     },

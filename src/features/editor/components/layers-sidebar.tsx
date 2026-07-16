@@ -5,7 +5,10 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
+  Group,
   ImageIcon,
+  Lock,
+  LockOpen,
   Square,
   Type,
 } from "lucide-react";
@@ -33,12 +36,14 @@ const labelFor = (o: fabric.Object): string => {
     return t.trim() ? t.trim().slice(0, 26) : "Testo";
   }
   if (o.type === "image") return "Immagine";
+  if (o.type === "group") return "Gruppo";
   return "Forma";
 };
 
 const iconFor = (o: fabric.Object) => {
   if (isText(o.type)) return Type;
   if (o.type === "image") return ImageIcon;
+  if (o.type === "group") return Group;
   return Square;
 };
 
@@ -81,6 +86,12 @@ export const LayersSidebar = ({
     refresh();
   };
 
+  const toggleLockRow = (o: fabric.Object) => {
+    canvas?.setActiveObject(o);
+    editor?.toggleLock();
+    refresh();
+  };
+
   const onClose = () => onChangeActiveTool("select");
 
   return (
@@ -107,6 +118,7 @@ export const LayersSidebar = ({
           {objects.map((o, i) => {
             const Icon = iconFor(o);
             const isActive = o === active;
+            const locked = !!(o as any).locked;
             return (
               <div
                 key={i}
@@ -133,7 +145,24 @@ export const LayersSidebar = ({
                 >
                   {labelFor(o)}
                 </span>
+                {locked && (
+                  <Lock className="size-3 text-primary shrink-0" />
+                )}
                 <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleLockRow(o);
+                    }}
+                    className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
+                    aria-label={locked ? "Sblocca" : "Blocca"}
+                  >
+                    {locked ? (
+                      <Lock className="size-3.5" />
+                    ) : (
+                      <LockOpen className="size-3.5" />
+                    )}
+                  </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();

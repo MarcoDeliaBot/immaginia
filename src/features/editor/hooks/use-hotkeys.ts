@@ -10,6 +10,8 @@ interface UseHotkeysProps {
   paste: () => void;
 }
 
+const isLocked = (o: fabric.Object) => !!(o as any).locked;
+
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
   useEvent("keydown", (event) => {
     const isCtrlKey = event.ctrlKey || event.metaKey;
@@ -18,16 +20,24 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
 
     if (isInput) return;
 
+    const deleteSelected = () => {
+      if (!canvas) return;
+      // gli elementi bloccati non si eliminano
+      canvas
+        .getActiveObjects()
+        .filter((o) => !isLocked(o))
+        .forEach((o) => canvas.remove(o));
+      canvas.discardActiveObject();
+      canvas.renderAll();
+    };
+
     // delete key
     if (event.keyCode === 46) {
-      canvas?.getActiveObjects().forEach((Object) => canvas?.remove(Object));
-      canvas?.discardActiveObject();
-      canvas?.renderAll();
+      deleteSelected();
     }
 
     if (isBackspace) {
-      canvas?.remove(...canvas.getActiveObjects());
-      canvas?.discardActiveObject();
+      deleteSelected();
     }
 
     if (isCtrlKey && event.key === "z") {
@@ -55,11 +65,49 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       save(true);
     }
 
+    // Ctrl+G = raggruppa · Ctrl+Shift+G = separa
+    if (isCtrlKey && event.key.toLowerCase() === "g") {
+      event.preventDefault();
+      if (!canvas) return;
+
+      if (event.shiftKey) {
+        const active = canvas.getActiveObject();
+        if (active?.type === "group" && !isLocked(active)) {
+          const sel = (active as fabric.Group).toActiveSelection();
+          canvas.fire("selection:created", { selected: sel.getObjects() });
+          canvas.renderAll();
+          save();
+        }
+      } else {
+        const objs = canvas
+          .getActiveObjects()
+          .filter((o) => o.name !== "guide" && o.name !== "clip" && !isLocked(o));
+        if (objs.length > 1) {
+          canvas.discardActiveObject();
+          const sel = new fabric.ActiveSelection(objs, { canvas });
+          canvas.setActiveObject(sel);
+          const group = sel.toGroup();
+          group.set({ name: "group" });
+          canvas.fire("selection:created", { selected: [group] });
+          canvas.renderAll();
+          save();
+        }
+      }
+    }
+
     if (isCtrlKey && event.key === "a") {
       event.preventDefault();
       canvas?.discardActiveObject();
 
-      const allObjects = canvas?.getObjects().filter((object) => object.selectable);
+      // seleziona tutto tranne foglio, guide ed elementi bloccati
+      const allObjects = canvas
+        ?.getObjects()
+        .filter(
+          (object) =>
+            object.selectable &&
+            object.name !== "guide" &&
+            !isLocked(object),
+        );
 
       canvas?.setActiveObject(new fabric.ActiveSelection(allObjects, { canvas }));
       canvas?.renderAll();

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Copy, Trash2 } from "lucide-react";
+import { Copy, Lock, LockOpen, Trash2 } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,12 @@ interface FloatingToolbarProps {
 
 // Mini-barra che compare sopra l'elemento selezionato (come nella mockup)
 export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
-  type Pos = { left: number; top: number; placement: "above" | "below" };
+  type Pos = {
+    left: number;
+    top: number;
+    placement: "above" | "below";
+    locked: boolean;
+  };
   const [pos, setPos] = useState<Pos | null>(null);
   const last = useRef<Pos | null>(null);
   const canvas = editor?.canvas;
@@ -34,6 +39,10 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
       const r = obj.getBoundingRect();
       const left = r.left + r.width / 2;
 
+      const objs = canvas.getActiveObjects();
+      const locked =
+        objs.length > 0 && objs.every((o) => !!(o as any).locked);
+
       // Sopra la maniglia di rotazione se c'è spazio, altrimenti sotto l'oggetto
       let top: number;
       let placement: "above" | "below";
@@ -45,13 +54,14 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
         placement = "below";
       }
 
-      const next: Pos = { left, top, placement };
+      const next: Pos = { left, top, placement, locked };
       // aggiorna solo se cambia davvero (evita render inutili)
       if (
         !last.current ||
         Math.abs(last.current.left - next.left) > 0.5 ||
         Math.abs(last.current.top - next.top) > 0.5 ||
-        last.current.placement !== next.placement
+        last.current.placement !== next.placement ||
+        last.current.locked !== next.locked
       ) {
         last.current = next;
         setPos(next);
@@ -93,25 +103,46 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
         pos.placement === "above" && "-translate-y-full",
       )}
     >
-      <Hint label="Duplica" side="top" sideOffset={4}>
-        <button
-          onClick={() => {
-            editor?.onCopy();
-            editor?.onPaste();
-          }}
-          className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
-        >
-          <Copy className="size-3.5" />
-        </button>
-      </Hint>
-      <Hint label="Elimina" side="top" sideOffset={4}>
-        <button
-          onClick={() => editor?.delete()}
-          className="size-7 grid place-items-center rounded-md text-destructive/80 hover:text-destructive hover:bg-destructive/10 transition"
-        >
-          <Trash2 className="size-3.5" />
-        </button>
-      </Hint>
+      {pos.locked ? (
+        <Hint label="Sblocca" side="top" sideOffset={4}>
+          <button
+            onClick={() => editor?.toggleLock()}
+            className="size-7 grid place-items-center rounded-md bg-primary/10 text-primary hover:bg-primary/20 transition"
+          >
+            <Lock className="size-3.5" />
+          </button>
+        </Hint>
+      ) : (
+        <>
+          <Hint label="Duplica" side="top" sideOffset={4}>
+            <button
+              onClick={() => {
+                editor?.onCopy();
+                editor?.onPaste();
+              }}
+              className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+            >
+              <Copy className="size-3.5" />
+            </button>
+          </Hint>
+          <Hint label="Blocca" side="top" sideOffset={4}>
+            <button
+              onClick={() => editor?.toggleLock()}
+              className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+            >
+              <LockOpen className="size-3.5" />
+            </button>
+          </Hint>
+          <Hint label="Elimina" side="top" sideOffset={4}>
+            <button
+              onClick={() => editor?.delete()}
+              className="size-7 grid place-items-center rounded-md text-destructive/80 hover:text-destructive hover:bg-destructive/10 transition"
+            >
+              <Trash2 className="size-3.5" />
+            </button>
+          </Hint>
+        </>
+      )}
     </div>
   );
 };

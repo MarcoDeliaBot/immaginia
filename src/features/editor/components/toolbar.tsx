@@ -9,17 +9,21 @@ import {
 import { TbColorFilter } from "react-icons/tb";
 import { BsBorderWidth } from "react-icons/bs";
 import { RxTransparencyGrid } from "react-icons/rx";
-import { 
-  ArrowUp, 
-  ArrowDown, 
-  ChevronDown, 
-  AlignLeft, 
-  AlignCenter, 
+import {
+  ArrowUp,
+  ArrowDown,
+  ChevronDown,
+  AlignLeft,
+  AlignCenter,
   AlignRight,
   Trash,
   SquareSplitHorizontal,
   Wand2,
-  Copy
+  Copy,
+  Group,
+  Ungroup,
+  Lock,
+  LockOpen
 } from "lucide-react";
 
 import { isTextType } from "@/features/editor/utils";
@@ -158,6 +162,27 @@ export const Toolbar = ({
   if (editor?.selectedObjects.length === 0) {
     return (
       <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2" />
+    );
+  }
+
+  // Elemento bloccato: si mostra SOLO il lucchetto (stile Canva)
+  if (editor?.isSelectionLocked()) {
+    return (
+      <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2">
+        <Hint label="Sblocca" side="bottom" sideOffset={5}>
+          <Button
+            onClick={() => editor?.toggleLock()}
+            size="icon"
+            variant="ghost"
+            className="bg-primary/10 text-primary"
+          >
+            <Lock className="size-4" />
+          </Button>
+        </Hint>
+        <span className="text-xs text-muted-foreground">
+          Elemento bloccato — clicca il lucchetto per sbloccarlo
+        </span>
+      </div>
     );
   }
 
@@ -407,6 +432,43 @@ export const Toolbar = ({
           </Hint>
         </div>
       )}
+      {editor?.canGroup() && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label="Raggruppa (Ctrl+G)" side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => editor?.groupSelection()}
+              size="icon"
+              variant="ghost"
+            >
+              <Group className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      )}
+      {editor?.canUngroup() && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label="Separa (Ctrl+Shift+G)" side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => editor?.ungroupSelection()}
+              size="icon"
+              variant="ghost"
+            >
+              <Ungroup className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      )}
+      <div className="flex items-center h-full justify-center">
+        <Hint label="Blocca" side="bottom" sideOffset={5}>
+          <Button
+            onClick={() => editor?.toggleLock()}
+            size="icon"
+            variant="ghost"
+          >
+            <LockOpen className="size-4" />
+          </Button>
+        </Hint>
+      </div>
       <div className="flex items-center h-full justify-center">
         <Hint label="Bring forward" side="bottom" sideOffset={5}>
           <Button
