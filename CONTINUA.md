@@ -405,10 +405,78 @@ bug reale piuttosto grave.
 Build di produzione pulita (`bun run build`, nessun errore/warning nuovo)
 e typecheck pulito su tutti e 3 i file insieme prima del commit.
 
+## Fatto (16/7/2026) — #35 Multi-pagina
+Terza delle tre iniziative scelte da Marco. La più grossa delle tre:
+progetti con più pagine (fogli) come Canva, ognuna col proprio contenuto,
+storico undo/redo separato e miniatura di anteprima.
+
+**Architettura zero-migrazione** (decisione deliberata): niente nuova
+colonna DB, niente migrazione live. La colonna `project.json` esistente
+(prima uno snapshot grezzo del canvas fabric) ora contiene una busta
+versionata `{v:2, activePageId, pages:[{id,name,json}]}`. Il parsing in
+`normalizeProjectJson()` è retrocompatibile al 100%: JSON grezzo vecchio
+stile, stringa vuota, JSON malformato o versione sconosciuta vengono
+tutti trattati come una pagina singola implicita — ogni progetto e
+template esistente continua a funzionare senza toccare il database.
+
+File nuovi/modificati:
+- `utils/pages.ts` (nuovo): normalizzazione busta, serializzazione,
+  creazione workspace (estratta da use-editor.ts per riuso), rendering
+  miniatura offscreen via `fabric.StaticCanvas` (stessa tecnica di
+  crop/scala già usata per l'export PNG).
+- `page-strip.tsx` (nuovo): striscia di navigazione sotto il foglio,
+  stile Canva — miniature con evidenziazione pagina attiva, badge
+  numero, menu a tendina (rinomina/duplica/sposta/elimina, minimo 1
+  pagina sempre garantito), rinomina con doppio clic, contatore
+  "Pagina X di Y", limite 30 pagine/progetto con toast di avviso.
+- `use-editor.ts`: nuovi metodi `switchPage/addPage/deletePage/
+  duplicatePage/renamePage/movePage`; storico undo/redo separato per
+  pagina via cache Map che salva/ripristina lo stack ad ogni cambio.
+- `use-history.ts`: esposto `historyIndex` (prima solo interno) per
+  poterlo salvare/ripristinare dall'esterno.
+
+**Due bug reali trovati e corretti durante i test** (non ipotetici,
+riprodotti e verificati con script diagnostici Playwright):
+1. `canvas.clear()`/`loadFromJSON()` scatenano eventi
+   `object:added`/`object:removed` SINCRONI durante il cambio pagina,
+   intercettati dall'autosave esistente — la pagina appena lasciata
+   veniva sovrascritta con contenuto vuoto/parziale prima che il
+   cambio pagina finisse. Corretto con un flag `pageTransitionRef` che
+   l'autosave rispetta, sospendendo il salvataggio durante la
+   transizione.
+2. Lo storico undo/redo per-pagina veniva salvato come *riferimento*
+   all'array (`stack: canvasHistory.current`) invece che come copia —
+   le mutazioni successive (stessa cascata di eventi del bug #1)
+   corrompevano retroattivamente lo stack "congelato" della pagina
+   lasciata. Corretto con una copia esplicita (`[...canvasHistory.current]`).
+
+**Verifica**: 15 asserzioni su un test unitario standalone per
+`normalizeProjectJson` (poi cancellato); 20/20 asserzioni Playwright
+end-to-end (isolamento contenuto tra pagine, aggiunta/switch, undo
+per-pagina che sopravvive a un giro andata-ritorno tra pagine,
+rinomina, duplica con contenuto clonato correttamente, sposta,
+elimina con minimo 1 pagina sempre garantito, limite 30 pagine,
+nessun errore console nuovo); `tsc --noEmit` pulito; `bun run build`
+pulito; smoke test finale in **modalità produzione** (non solo dev)
+con screenshot di conferma visiva.
+
+**Limite onesto**: il salvataggio/ricaricamento reale su database non è
+verificabile fino in fondo in sandbox, perché `/demo` usa un progetto
+fittizio non autenticato dove le chiamate PATCH rispondono 401 (stesso
+limite già documentato per altre feature). La logica di
+serializzazione/normalizzazione però è stata testata a fondo in
+isolamento (15 asserzioni unitarie) e il comportamento in-memory è
+stato verificato in modo esaustivo via Playwright — il rischio residuo
+è quindi basso, ma vale la pena un giro di conferma sul sito live
+(crea 2-3 pagine, ricarica il browser, verifica che siano ancora lì).
+
 ## Prossimi task (in ordine consigliato)
-- **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
-  download — vedi #77 sopra, sospetto limite del solo automation testing ma
-  da confermare con un browser vero.
+- **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
+  progetto vero (non /demo), ricarica il browser, conferma che il
+  salvataggio/caricamento da database funzioni end-to-end (vedi limite
+  sopra). Stesso giro anche per nomi progetto con accenti (es.
+  "Società") nel download — vedi #77 sopra, sospetto limite del solo
+  automation testing ma da confermare con un browser vero.
 - **#28 Apri PDF sul foglio** — CODICE FATTO (File → Apri PDF, input nativo,
   src/lib/pdf-import.ts con pdf.js da CDN). DA VALIDARE SUL SITO LIVE: nel
   sandbox il browser non raggiunge jsdelivr (stesso limite di OCR/upscale,
@@ -425,7 +493,6 @@ e typecheck pulito su tutti e 3 i file insieme prima del commit.
   (endpoint da creare, protetto da chiave). n8n self-hosted = gratis;
   serve Marco per l'hosting (docker). Pezzi solo-AI: endpoint ingest,
   prompt di auto-interrogazione, workflow n8n esportabile (.json).
-- **#35 Multi-pagina** (grosso: array di stati JSON + navigazione pagine).
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
   HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser). Condivide
   base con #76 V2.
