@@ -16,7 +16,9 @@ export type TextEffect =
   | "neon"
   | "splice"
   | "sfondo"
-  | "gradiente";
+  | "gradiente"
+  | "eco"
+  | "glitch";
 
 export const TEXT_EFFECTS: { value: TextEffect; label: string }[] = [
   { value: "none", label: "Nessuno" },
@@ -27,7 +29,91 @@ export const TEXT_EFFECTS: { value: TextEffect; label: string }[] = [
   { value: "splice", label: "Splice" },
   { value: "sfondo", label: "Sfondo" },
   { value: "gradiente", label: "Gradiente" },
+  { value: "eco", label: "Eco" },
+  { value: "glitch", label: "Glitch" },
 ];
+
+// ── Eco / Glitch (#67): Fabric ha UNA sola shadow per oggetto, non basta per
+// ripetizioni multiple. Qui si sovrascrive `_render` sul PROTOTIPO di
+// Textbox una volta sola (stesso principio della maniglia di rotazione qui
+// sopra): ogni istanza continua a disegnarsi da sola, ma se ha
+// `textEffect` "eco"/"glitch" disegna prima le copie sfalsate e poi
+// l'originale nitido sopra. Attivo per QUALSIASI Textbox, anche dopo un
+// caricamento da JSON, perché legge `textEffect` (già serializzato) invece
+// di dipendere da un hook per-istanza che si perderebbe al reload.
+let __textFxReady = false;
+function setupTextFxRender() {
+  if (__textFxReady || typeof window === "undefined") return;
+  __textFxReady = true;
+
+  const proto = fabric.Textbox.prototype as any;
+  const orig = proto._render as (ctx: CanvasRenderingContext2D) => void;
+  if (typeof orig !== "function") return;
+
+  proto._render = function (this: fabric.Textbox, ctx: CanvasRenderingContext2D) {
+    const effect = (this as any).textEffect as TextEffect | undefined;
+    const fontSize = this.fontSize ?? 32;
+    const baseAlpha = ctx.globalAlpha;
+
+    if (effect === "eco") {
+      const steps = 4;
+      const dx = fontSize * 0.085;
+      const dy = fontSize * 0.085;
+      for (let i = steps; i >= 1; i--) {
+        ctx.save();
+        ctx.globalAlpha = baseAlpha * 0.14;
+        ctx.translate(dx * i, dy * i);
+        orig.call(this, ctx);
+        ctx.restore();
+      }
+      orig.call(this, ctx);
+      return;
+    }
+
+    if (effect === "glitch") {
+      // ombra colorata disegnata a mano sul contesto (ctx.shadowColor/…)
+      // invece di passare da `this.shadow`: Fabric legge `this.shadow` UNA
+      // volta nel wrapper esterno `render()`, PRIMA di arrivare qui dentro,
+      // quindi assegnarlo a runtime dentro `_render` arriva troppo tardi e
+      // non produce nessun effetto visibile. Impostare le proprietà native
+      // del canvas invece funziona sempre, indipendentemente da quando
+      // Fabric stesso guarda `this.shadow`.
+      const off = Math.max(3, fontSize * 0.065);
+
+      ctx.save();
+      ctx.globalAlpha = baseAlpha;
+      ctx.shadowColor = "#FF2D6B";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = -off;
+      ctx.shadowOffsetY = off * 0.3;
+      orig.call(this, ctx);
+      ctx.restore();
+
+      ctx.save();
+      ctx.globalAlpha = baseAlpha;
+      ctx.shadowColor = "#26E0FF";
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = off;
+      ctx.shadowOffsetY = -off * 0.3;
+      orig.call(this, ctx);
+      ctx.restore();
+
+      return;
+    }
+
+    orig.call(this, ctx);
+  };
+}
+setupTextFxRender();
+
+// gli effetti eco/glitch disegnano copie sfalsate FUORI dal riquadro che
+// Fabric usa per la cache offscreen: senza disattivarla verrebbero tagliate.
+// Stessa necessità della curva qui sotto — le due condizioni si combinano.
+const needsUncachedRender = (o: fabric.Object): boolean => {
+  const effect = (o as any).textEffect as TextEffect | undefined;
+  const curve = (o as any).curve as number | undefined;
+  return effect === "eco" || effect === "glitch" || !!curve;
+};
 
 const baseFill = (o: fabric.Object): string => {
   const saved = (o as any).effectBaseFill;
@@ -124,11 +210,18 @@ export const applyTextEffect = (o: fabric.Object, effect: TextEffect) => {
         }) as unknown as string,
       });
       break;
+    case "eco":
+    case "glitch":
+      // il disegno vero e proprio (copie sfalsate) lo fa _render, patchato
+      // una volta sola sul prototipo in setupTextFxRender(); qui basta aver
+      // salvato textEffect e aver azzerato shadow/stroke/fill sopra.
+      break;
     case "none":
     default:
       break;
   }
 
+  t.set({ objectCaching: !needsUncachedRender(t) });
   t.dirty = true;
 };
 
@@ -144,7 +237,7 @@ export const applyCurve = (o: fabric.Object, amount: number) => {
 
   if (!amount) {
     t.set({ path: undefined } as any);
-    t.set({ objectCaching: true });
+    t.set({ objectCaching: !needsUncachedRender(t) });
     t.dirty = true;
     return;
   }

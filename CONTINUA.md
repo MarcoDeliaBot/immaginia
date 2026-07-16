@@ -75,6 +75,25 @@ NON testabile in sandbox (rete bloccata) — verificato però tutto il resto
 crash) con playwright iniettando risultati OCR finti, che è dove stava il
 vero rischio dopo il bug del gradient di questa sessione.
 
+## Fatto (16/7/2026 sera) — #67 Effetti testo Eco + Glitch
+Aggiunti agli 8 effetti testo esistenti (#57): **Eco** (scie diagonali
+sfumate, stile Canva) e **Glitch** (sdoppiamento cromatico rosso/ciano,
+stile aberrazione cromatica). Fabric.js supporta UNA sola shadow per
+oggetto: la soluzione è sovrascrivere `_render` sul PROTOTIPO di
+`fabric.Textbox` una volta sola (stesso trucco già usato per la maniglia
+di rotazione), leggendo la prop custom `textEffect` (già serializzata) ad
+ogni disegno — funziona anche dopo undo/redo o un caricamento da JSON,
+verificato. Cache disattivata (`objectCaching:false`) per questi due
+effetti (e quando è attiva la curva), altrimenti Fabric ritaglierebbe le
+copie sfalsate al bordo della cache offscreen.
+ATTENZIONE per chi tocca ancora questo file: la mutazione al volo di
+`this.fill`/`this.shadow` DENTRO `_render` NON funziona (Fabric legge
+`this.shadow` una volta nel wrapper esterno `render()`, PRIMA di arrivare
+a `_render`) — bug trovato e risolto durante l'implementazione. Per
+colorare/ombreggiare le copie extra bisogna impostare le proprietà
+NATIVE del canvas (`ctx.shadowColor/Blur/OffsetX/OffsetY`) subito prima
+di richiamare la `_render` originale.
+
 ## Prossimi task (in ordine consigliato)
 - **#28 Apri PDF sul foglio** — CODICE FATTO (File → Apri PDF, input nativo,
   src/lib/pdf-import.ts con pdf.js da CDN). DA VALIDARE SUL SITO LIVE: nel
@@ -97,7 +116,6 @@ vero rischio dopo il bug del gradient di questa sessione.
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
   HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser). Condivide
   base con #76 V2.
-- **#67 Echo/Glitch testo** (servono ombre multiple: override render).
 - **#39-42 Business** (cartelle/team/pipeline: servono migrazioni DB —
   pattern collaudato: rotta one-shot con chiave → deploy → chiamata → rimozione).
 - **#53 cronologia versioni** (tabella snapshots) · **#36 tema scuro** ·
