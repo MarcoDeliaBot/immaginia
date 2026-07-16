@@ -3,7 +3,7 @@ import { Hono } from "hono";
 import { eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 
-import { checkIsActive } from "@/features/subscriptions/lib";
+import { checkIsActive, DAY_IN_MS } from "@/features/subscriptions/lib";
 
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
@@ -218,10 +218,25 @@ const app = new Hono()
       if (event.type === "customer.subscription.deleted") {
         const subscription = event.data.object as Stripe.Subscription;
 
+        // FIX (verifica indipendente 16/7): checkIsActive() decide l'accesso
+        // SOLO guardando currentPeriodEnd + 1 giorno di grazia (mai
+        // "status") — impostare qui solo status:"canceled" non revoca nulla
+        // in pratica. Su una cancellazione IMMEDIATA (non "a fine periodo",
+        // quella la gestisce già customer.subscription.updated lasciando
+        // currentPeriodEnd invariato fino alla scadenza pagata) Stripe non
+        // tocca current_period_end, quindi senza questo l'utente avrebbe
+        // tenuto Pro fino al rinnovo mai arrivato — settimane, non "per
+        // sempre" ma comunque un buco reale. Portiamo currentPeriodEnd
+        // indietro di ALMENO un giorno di grazia (non basta "ora": il
+        // giorno di grazia lo riporterebbe comunque attivo) così il
+        // controllo a data già esistente nega l'accesso da subito, senza
+        // insegnare a checkIsActive() un secondo criterio (status) da
+        // tenere sincronizzato ovunque.
         await db
           .update(subscriptions)
           .set({
             status: "canceled",
+            currentPeriodEnd: new Date(Date.now() - DAY_IN_MS - 1_000),
             updatedAt: new Date(),
           })
           .where(eq(subscriptions.subscriptionId, subscription.id));

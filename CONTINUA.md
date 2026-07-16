@@ -350,7 +350,11 @@ il repo è pubblico).
    codice attuale su quasi tutto — confermato che Immaginia è già più
    avanti. Il loro fallback Unsplash→picsum è meno robusto del nostro
    (src/lib/unsplash.ts), lasciato invariato.
-4. **Davronov-Alimardon/canva-clone**: MIT. La loro doc Stripe
+4. **Davronov-Alimardon/canva-clone**: Apache-2.0 (corretto 16/7 sera —
+   una riverifica indipendente ha trovato che l'avevo trascritto come MIT;
+   Apache-2.0 resta permissiva e riusabile, cambia solo l'obbligo di
+   mantenere l'attribuzione/NOTICE, nessun impatto sulla raccomandazione).
+   La loro doc Stripe
    (docs/README/06-STRIPE-SETUP.md) elenca 4 eventi webhook richiesti ma
    il codice ne gestiva solo 2 — stesso tipo di bug (anche se meno grave)
    di quello poi trovato e corretto nel nostro subscriptions.ts (vedi
@@ -469,6 +473,63 @@ isolamento (15 asserzioni unitarie) e il comportamento in-memory è
 stato verificato in modo esaustivo via Playwright — il rischio residuo
 è quindi basso, ma vale la pena un giro di conferma sul sito live
 (crea 2-3 pagine, ricarica il browser, verifica che siano ancora lì).
+
+## Fatto (16/7/2026 sera) — Verifica indipendente su richiesta di Marco: 2 bug reali trovati e corretti
+Marco ha chiesto esplicitamente di riverificare il lavoro appena fatto
+(batch QR/Stripe/OAuth + Multi-pagina) invece di darlo per buono. Rifatto
+un giro con un secondo paio d'occhi (agente indipendente, senza il
+contesto/bias di chi ha scritto il codice) mirato apposta a cercare
+problemi, non a confermare — più una riverifica diretta dei 4 repo
+segnalati di nuovo da Marco. Ha trovato **due bug reali**, entrambi ora
+corretti e verificati:
+
+1. **Webhook Stripe — la cancellazione non revocava davvero l'accesso.**
+   Il fix del 16/7 pomeriggio (subscriptionId vs id) era corretto, ma
+   `checkIsActive()` (src/features/subscriptions/lib.ts) decide l'accesso
+   SOLO guardando `currentPeriodEnd + 1 giorno di grazia` — non guarda mai
+   `status`. Il gestore `customer.subscription.deleted` impostava solo
+   `status: "canceled"`, quindi su una cancellazione IMMEDIATA (Stripe non
+   tocca `current_period_end` in quel caso) l'utente restava Pro fino al
+   rinnovo mai arrivato — settimane di accesso non pagato. Corretto
+   riportando `currentPeriodEnd` indietro di oltre il giorno di grazia
+   (`Date.now() - DAY_IN_MS - 1000`, con `DAY_IN_MS` ora esportato da
+   lib.ts) così il controllo a data già esistente nega l'accesso da
+   subito, senza insegnare un secondo criterio a `checkIsActive()`.
+   Verificato con uno script standalone temporaneo (4 asserzioni: bug
+   riprodotto prima del fix, fix conferma l'accesso negato, provata la
+   necessità della sottrazione del giorno di grazia — "ora" da solo non
+   basterebbe, nessuna regressione su un abbonamento genuinamente attivo)
+   — poi cancellato, verificato pulito con `git status`.
+2. **Multi-pagina — corruzione dati su doppio clic veloce tra pagine.**
+   `switchPage()` si proteggeva solo da un secondo clic sulla STESSA
+   pagina (`id === activePageIdRef.current`), ma `activePageIdRef.current`
+   si aggiorna solo dentro `finish()`, che è asincrono quando la pagina di
+   destinazione contiene immagini (`loadFromJSON` aspetta il caricamento).
+   Un clic verso una pagina B seguito a ruota da un clic verso una pagina
+   C — prima che la transizione verso B finisca — passava la guardia una
+   seconda volta, catturava come "uscente" un canvas a metà transizione e
+   ci scriveva sopra il contenuto vero della pagina di partenza, con due
+   `loadFromJSON` concorrenti che finivano in ordine non deterministico.
+   Corretto aggiungendo `if (pageTransitionRef.current) return;` in testa
+   a `switchPage` — riusa uno stato già esistente (il flag è già `true`
+   per tutta la durata della transizione), quindi un clic durante quella
+   finestra viene semplicemente ignorato, zero perdita dati. **Riprodotto
+   e confermato con un test Playwright dedicato**: disabilitata
+   temporaneamente la guardia → il test fallisce davvero (pagina 1
+   svuotata, pagina 3 mostra il contenuto della pagina 2) → riattivata la
+   guardia → 4/4 test superati. Suite di regressione completa (20
+   asserzioni) rieseguita dopo entrambe le correzioni: nessuna rottura.
+3. **Riverifica dei 4 repo segnalati di nuovo da Marco** (lidojs,
+   MuhammadUsman, sanidhyy, Davronov): stessa analisi di prima, confermata
+   di nuovo — **lidojs/canva-clone non ha ancora nessun file LICENSE**,
+   quindi resta legalmente non riutilizzabile (nessun codice da "rubare"
+   da lì, oltre al fatto che il vero motore editor sembra vivere fuori dal
+   repo pubblico). Unica correzione: Davronov-Alimardon è Apache-2.0, non
+   MIT come trascritto la prima volta (vedi sopra) — resta comunque
+   permissivo e riusabile, cambia solo l'obbligo di attribuzione.
+
+`tsc --noEmit` e `bun run build` puliti dopo entrambe le correzioni
+(stesso unico warning preesistente e non correlato su image-sidebar.tsx).
 
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un

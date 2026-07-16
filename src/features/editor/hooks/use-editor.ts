@@ -352,6 +352,18 @@ const buildEditor = ({
   };
 
   const switchPage = (id: string) => {
+    // FIX (verifica indipendente 16/7): senza questa guardia, un doppio clic
+    // veloce su due pagine diverse mentre la prima transizione è ancora in
+    // volo (loadFromJSON è asincrono quando la pagina di destinazione ha
+    // immagini) faceva ripartire una SECONDA switchPage prima che
+    // activePageIdRef.current fosse aggiornato dalla prima — la seconda
+    // chiamata catturava come "uscente" un canvas a metà transizione
+    // (vuoto/parziale) e lo scriveva sopra il contenuto vero della pagina
+    // di partenza, con due loadFromJSON concorrenti sullo stesso canvas che
+    // finivano in ordine non deterministico. pageTransitionRef è già true
+    // per l'intera durata della transizione: basta ignorare i clic che
+    // arrivano durante quella finestra.
+    if (pageTransitionRef.current) return;
     if (id === activePageIdRef.current) return;
     const target = pagesRef.current.find((p) => p.id === id);
     if (!target) return;
