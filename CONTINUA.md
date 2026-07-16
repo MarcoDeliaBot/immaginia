@@ -50,6 +50,13 @@ punto-per-punto vs Canva: 70 fatte · 15 parziali · 50 mancanti.
   sandbox il browser non raggiunge jsdelivr (stesso limite di OCR/upscale,
   che in produzione funzionano). Se il toast resta su "Apro il PDF…" c'è
   da controllare la console del browser.
+- **#74 FABBRICA TEMPLATE AUTONOMA via n8n** (visione di Marco, 16/7):
+  Google Trends → LLM si auto-interroga sulle esigenze clienti → naviga
+  siti design per ispirazione (MAI file protetti) → prompt auto-costruiti
+  → Magic Design genera migliaia di template → POST /api/templates/ingest
+  (endpoint da creare, protetto da chiave). n8n self-hosted = gratis;
+  serve Marco per l'hosting (docker). Pezzi solo-AI: endpoint ingest,
+  prompt di auto-interrogazione, workflow n8n esportabile (.json).
 - **#69 Sticker/illustrazioni** (unDraw/openclipart, verificare licenze).
 - **#35 Multi-pagina** (grosso: array di stati JSON + navigazione pagine).
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
