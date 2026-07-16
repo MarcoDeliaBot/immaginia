@@ -328,6 +328,83 @@ stessi, già in produzione, di remove-bg-sidebar.tsx), nessuna regressione
 su Duplica/Blocca/Elimina, clamping ai bordi confermato. Screenshot di
 ogni stato controllati a occhio uno per uno prima del commit.
 
+## Fatto (16/7/2026) — Analisi 4 repo concorrenti (richiesta diretta di Marco)
+Marco ha segnalato 4 repo GitHub da analizzare per "rubare" idee/codice:
+lidojs/canva-clone, MuhammadUsman-DevOps/react-editor, sanidhyy/canva-clone,
+Davronov-Alimardon/canva-clone. Prima di riusare qualunque riga: licenza
+verificata dal sorgente primario di ognuno (stessa regola già applicata a
+unDraw — "nessuna licenza dichiarata" = tutti i diritti riservati anche se
+il repo è pubblico).
+1. **lidojs/canva-clone**: nessun file LICENSE nel repo pubblico → NIENTE è
+   riutilizzabile legalmente. E comunque la parte interessante (il vero
+   motore editor) vive in pacchetti npm privati, non nel repo pubblico:
+   "rubare da qui" non è possibile nella pratica oltre che nel diritto.
+2. **MuhammadUsman-DevOps/react-editor** (fork di Layerhub/Scenify): MIT →
+   riusabile. Idee concrete portate a casa: il pattern
+   `IDesign{scenes: IScene[]}` con `canvas.toJSON()/loadFromJSON()` per
+   pagina + `fabric.StaticCanvas` offscreen per le miniature è la base
+   scelta per **#35 Multi-pagina** (sotto); modalità presentazione
+   (pre-render scene in immagini statiche + react-responsive-carousel,
+   MIT) buona pista per #20.
+3. **sanidhyy/canva-clone**: MIT, ma qualitativamente sotto il nostro
+   codice attuale su quasi tutto — confermato che Immaginia è già più
+   avanti. Il loro fallback Unsplash→picsum è meno robusto del nostro
+   (src/lib/unsplash.ts), lasciato invariato.
+4. **Davronov-Alimardon/canva-clone**: MIT. La loro doc Stripe
+   (docs/README/06-STRIPE-SETUP.md) elenca 4 eventi webhook richiesti ma
+   il codice ne gestiva solo 2 — stesso tipo di bug (anche se meno grave)
+   di quello poi trovato e corretto nel nostro subscriptions.ts (vedi
+   sotto).
+Nessun codice copiato alla lettera — nessuno dei repo MIT aveva codice
+abbastanza migliore del nostro da giustificarlo. Il valore è stato tutto
+nei pattern architetturali e nei bug scoperti per analogia.
+
+## Fatto (16/7/2026) — QR con logo, fix critico webhook Stripe, verifica OAuth
+Le tre iniziative scelte da Marco dopo l'analisi dei 4 repo (Multi-pagina,
+Stripe+OAuth, piccole vittorie veloci). Prima ricognizione: Stripe e OAuth
+erano GIÀ implementati per intero nel codice (checkout, billing portal,
+webhook, provider Google/GitHub, UI di sign-in) — niente da costruire da
+zero, quindi verifica riga per riga invece di riscrivere, e trovato un
+bug reale piuttosto grave.
+1. **QR code: logo al centro** (piccola vittoria vera, feature nuova):
+   qr-sidebar.tsx, upload opzionale di un'immagine che va al centro del QR
+   (`qr-code-styling` supporta `image` nativamente).
+   `errorCorrectionLevel: "H"` + `hideBackgroundDots` per restare
+   scannerizzabile anche con l'area centrale coperta. Verificato con
+   Playwright (hook di debug temporaneo su editor.tsx, rimosso subito
+   dopo e confermato pulito con `git diff`): upload mostra l'anteprima,
+   generazione con logo aggiunge un'immagine distinta al foglio (QR
+   visibilmente diverso, buco al centro dove va il logo, screenshot
+   controllati a occhio), rimozione logo torna allo stato senza logo,
+   nessuna regressione su stile/contenuto.
+2. **Fix critico webhook Stripe** (bug vero, non ipotetico):
+   `invoice.payment_succeeded` filtrava `WHERE subscriptions.id =
+   subscription.id` — confrontava l'id Stripe ("sub_...") con la nostra
+   chiave primaria interna (UUID), tipi diversi, la WHERE non trovava mai
+   la riga. L'UPDATE era quindi un no-op silenzioso ad OGNI rinnovo:
+   `currentPeriodEnd` restava congelato al valore del primo checkout, e
+   un abbonato che paga regolarmente avrebbe perso l'accesso Pro al mese
+   successivo (`checkIsActive()` calcola l'accesso proprio da
+   currentPeriodEnd + 1 giorno di grazia). Corretto in
+   `subscriptions.subscriptionId`. Aggiunti anche i gestori — prima
+   completamente assenti — di `customer.subscription.updated` e
+   `customer.subscription.deleted`, senza i quali una cancellazione dal
+   Billing Portal avrebbe lasciato l'accesso Pro per sempre. Verificato
+   offline (niente DB live né chiavi Stripe reali in sandbox) con uno
+   script standalone temporaneo che genera firme Stripe valide per tutti
+   e 4 gli eventi e confronta l'SQL prodotto (`.toSQL()`) dalla query
+   corretta contro quella col bug — poi cancellato, verificato pulito con
+   `git status` prima del commit. Da validare una volta sole quando Marco
+   collega chiavi Stripe reali (vedi sotto).
+3. **OAuth Google/GitHub**: verificato che è già tutto pronto al 100%
+   (provider condizionali in auth.config.ts, bottoni "Continua con
+   Google/GitHub" già cablati in sign-in-card.tsx) — zero lavoro di
+   codice necessario, serve solo che Marco crei le credenziali reali
+   (Google Cloud Console + GitHub Developer Settings). Corretto anche un
+   refuso innocuo (`pasword` → `password`) trovato passando di lì.
+Build di produzione pulita (`bun run build`, nessun errore/warning nuovo)
+e typecheck pulito su tutti e 3 i file insieme prima del commit.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
   download — vedi #77 sopra, sospetto limite del solo automation testing ma
@@ -360,9 +437,12 @@ ogni stato controllati a occhio uno per uno prima del commit.
 ## Servono le mani di MARCO (non fare da soli)
 - `RESEND_API_KEY` su Vercel → attiva le email di recupero password
   (resend.com gratuito; poi verificare dominio per info@immaginia.com).
-- **#51 Stripe**: chiavi + webhook (paywall già pronto con allowlist owner in
-  subscriptions.ts).
-- **#52 OAuth Google/GitHub + dominio immaginia.com** (console Google, DNS).
+- **#51 Stripe**: chiavi + webhook (paywall pronto, allowlist owner in
+  subscriptions.ts; 16/7 corretto un bug che avrebbe fatto perdere
+  l'accesso Pro ai paganti regolari dopo il primo mese — vedi sopra).
+- **#52 OAuth Google/GitHub + dominio immaginia.com**: codice 100% pronto
+  (verificato 16/7), serve solo creare le credenziali reali (console
+  Google, GitHub Developer Settings, DNS).
 
 ## Credenziali/ambiente
 Env su Vercel: DATABASE_URL, NEXTAUTH_*, HF_TOKEN, OPENROUTER_API_KEY,
