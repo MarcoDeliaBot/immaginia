@@ -259,6 +259,75 @@ e fix separati per ciascuno:
    certamente dal ridimensionamento (punto 2), dove non scattava NULLA:
    risolto insieme al punto 2.
 
+## Fatto (16/7/2026) — Barra contestuale arricchita stile Canva (richiesta diretta di Marco)
+Marco ha mandato uno screenshot della barra contestuale di Canva su
+un'immagine selezionata (Modifica/Rimuovi sfondo/Cancella/Gira/Trasparenza/
+Animazione/Posizione/Ritaglio tutti lì, vicino all'oggetto) e scritto:
+"questa è una cosa molto intelligente che dovremmo adottare anche noi". La
+nostra barra (floating-toolbar.tsx) esisteva già con la stessa idea
+architetturale (pillola bianca che segue la selezione) ma con solo 3 azioni
+(Duplica/Blocca/Elimina). Inventario di quanto già esisteva altrove
+nell'app (properties-panel.tsx, toolbar.tsx) PRIMA di scrivere una riga:
+Specchia/Ritaglia/Opacità/Ordine erano già tutte funzioni vere
+dell'editor, solo mai esposte vicino all'oggetto. Nessuna nuova logica di
+business: solo un secondo punto d'accesso, riusando gli stessi metodi.
+1. **Nuove azioni sulla barra** (solo per immagini, dove ha senso):
+   Filtri (apre il pannello filtri esistente), Rimuovi sfondo (azione
+   diretta one-click con spinner, stessa `removeBackground()` di
+   remove-bg-sidebar.tsx — nessun pannello di mezzo), Ritaglia
+   (`editor.startCrop()`). Per immagini+forme (non testo, stessa regola già
+   in properties-panel.tsx): Specchia, popover con Orizzontale/Verticale.
+   Per ogni tipo di oggetto: Opacità (popover con slider) e Posizione
+   (popover con Porta avanti/indietro). Durante il ritaglio la barra
+   CAMBIA: sparisce tutto il resto, restano solo "Applica ritaglio"/
+   Annulla, rispecchiando lo stesso stato che già esiste nel pannello a
+   destra. Terminologia e icone riusate identiche a quelle già in uso
+   nell'app (es. "Specchia" non "Gira", `FlipHorizontal2`/`Crop` di
+   lucide-react) — coerenza interna prioritaria sul copiare alla lettera
+   le etichette di Canva. "Modifica" e "Animazione" di Canva NON hanno un
+   corrispettivo onesto da offrire ora (noi non abbiamo un editor foto
+   avanzato separato né un motore di animazioni/timeline) — omesse
+   deliberatamente invece di legarle a qualcosa che non fanno davvero.
+   QR code trattati come immagini normali ovunque (stessa scelta già fatta
+   nel resto dell'app, es. properties-panel.tsx: un QR è tecnicamente un
+   `fabric.Image` come un altro, senza marcatore — introdurne uno solo per
+   questa barra sarebbe stato incoerente col resto).
+2. **Bug di z-index scoperto DAL test, non dalla lettura del codice**: la
+   barra (`z-20` originale) e i suoi popover finivano SOTTO footer/toolbar
+   interni (`z-[49]`) ogni volta che l'oggetto selezionato era vicino al
+   bordo superiore/inferiore del canvas — preesistente ma innocuo con soli
+   3 pulsanti senza popup, diventato bloccante ora che aprire un popover
+   (Specchia) lo spinge oltre il footer, che allora intercetta i click
+   (verificato con playwright: `locator.click` va in timeout, log mostra
+   "footer intercepts pointer events"). Fix in due parti: (a) barra e
+   popover a `z-[50]`/`z-[51]` — stesso livello di Dialog/Tooltip/
+   DropdownMenu (`z-50` in src/components/ui/*), che restano comunque
+   sopra perché montati via portal DOPO nel DOM a parità di z-index,
+   quindi nessun rischio che la barra copra un dialog aperto; (b) i
+   popover ora si aprono SEMPRE verso l'oggetto (in giù se la barra è
+   sopra, in su se la barra è sotto) invece che sempre in giù, così anche
+   a schermo piccolo restano dentro l'area visibile.
+3. **Clamping orizzontale**: con più azioni la barra è più larga di prima
+   — aggiunto un blocco ai bordi del canvas (misura `offsetWidth` della
+   barra e `clientWidth` del container via `offsetParent`, così non serve
+   una prop in più) perché non esca mai a metà quando l'oggetto è vicino
+   al bordo sinistro/destro del foglio. Verificato spostando un'immagine
+   quasi tutta fuori dal foglio a sinistra: la barra resta ancorata al
+   bordo del canvas, mai tagliata.
+4. Aggiunto `aria-label` a ogni pulsante della barra (prima solo tooltip
+   visivo) — oltre a rendere i test automatici affidabili, migliora
+   l'accessibilità per chi naviga con screen reader.
+Verificato con playwright, 24/24 controlli passati: set di azioni corretto
+per immagine/testo/forma, Specchia cambia davvero `flipX`, Opacità cambia
+davvero il valore sull'oggetto (con le frecce sullo slider, non solo un
+click), Ritaglio entra/esce dalla modalità corretta, Posizione cambia
+davvero l'ordine z, Rimuovi sfondo parte senza crash (il download del
+modello da CDN non è raggiungibile in sandbox, stesso limite noto di
+OCR/upscale/PDF — il pulsante e la gestione errori sono comunque gli
+stessi, già in produzione, di remove-bg-sidebar.tsx), nessuna regressione
+su Duplica/Blocca/Elimina, clamping ai bordi confermato. Screenshot di
+ogni stato controllati a occhio uno per uno prima del commit.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
   download — vedi #77 sopra, sospetto limite del solo automation testing ma
@@ -279,7 +348,6 @@ e fix separati per ciascuno:
   (endpoint da creare, protetto da chiave). n8n self-hosted = gratis;
   serve Marco per l'hosting (docker). Pezzi solo-AI: endpoint ingest,
   prompt di auto-interrogazione, workflow n8n esportabile (.json).
-- **#69 Sticker/illustrazioni** (unDraw/openclipart, verificare licenze).
 - **#35 Multi-pagina** (grosso: array di stati JSON + navigazione pagine).
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
   HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser). Condivide

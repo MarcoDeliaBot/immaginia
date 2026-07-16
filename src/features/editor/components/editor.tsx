@@ -281,7 +281,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           <div className="flex-1 h-[calc(100%-124px)] bg-muted relative" ref={containerRef}>
             <canvas ref={canvasRef} />
             <Rulers editor={editor} />
-            <FloatingToolbar editor={editor} />
+            <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
           </div>
           <Footer editor={editor} />
         </main>

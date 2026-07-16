@@ -1,16 +1,87 @@
-import { useEffect, useRef, useState } from "react";
-import { Copy, Lock, LockOpen, Trash2 } from "lucide-react";
+"use client";
 
-import { Editor } from "@/features/editor/types";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Copy,
+  Crop,
+  FlipHorizontal2,
+  FlipVertical2,
+  Layers,
+  Loader,
+  Lock,
+  LockOpen,
+  SquareSplitHorizontal,
+  Trash2,
+  X,
+} from "lucide-react";
+import { TbColorFilter } from "react-icons/tb";
+import { RxTransparencyGrid } from "react-icons/rx";
+
+import { ActiveTool, Editor } from "@/features/editor/types";
+import { isTextType } from "@/features/editor/utils";
+import { removeBackground } from "@/lib/remove-bg";
 import { cn } from "@/lib/utils";
 import { Hint } from "@/components/hint";
+import { Slider } from "@/components/ui/slider";
 
 interface FloatingToolbarProps {
   editor: Editor | undefined;
+  onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-// Mini-barra che compare sopra l'elemento selezionato (come nella mockup)
-export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
+type PopoverKind = "flip" | "opacity" | "position" | null;
+
+// Pulsante icona tondo: stesso stile per tutte le azioni della barra,
+// vecchie e nuove, così il set arricchito resta visivamente coerente.
+const Btn = ({
+  label,
+  onClick,
+  children,
+  disabled,
+  active,
+  danger,
+}: {
+  label: string;
+  onClick: () => void;
+  children: React.ReactNode;
+  disabled?: boolean;
+  active?: boolean;
+  danger?: boolean;
+}) => (
+  <Hint label={label} side="top" sideOffset={4}>
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      disabled={disabled}
+      className={cn(
+        "size-7 grid place-items-center rounded-md transition disabled:opacity-50 disabled:pointer-events-none",
+        danger
+          ? "text-destructive/80 hover:text-destructive hover:bg-destructive/10"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted",
+        active && "bg-muted text-foreground",
+      )}
+    >
+      {children}
+    </button>
+  </Hint>
+);
+
+// Mini-barra che compare sopra (o sotto) l'elemento selezionato — come nello
+// screenshot di Canva condiviso da Marco il 16/7: "il rimuovi sfondo è
+// direttamente sull'immagine selezionata [...] questa è una cosa molto
+// intelligente che dovremmo adottare anche noi". Le azioni più usate
+// (filtri, rimozione sfondo, specchia, opacità, ritaglio, ordine) vivono
+// qui accanto all'oggetto invece che solo nella toolbar in alto o nel
+// pannello a destra — tutte riusano gli stessi metodi dell'editor già
+// esposti altrove (properties-panel.tsx, remove-bg-sidebar.tsx), quindi
+// nessuna nuova logica di business: solo un secondo punto d'accesso, più
+// vicino a dove serve.
+export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarProps) => {
   type Pos = {
     left: number;
     top: number;
@@ -19,7 +90,14 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
   };
   const [pos, setPos] = useState<Pos | null>(null);
   const last = useRef<Pos | null>(null);
+  const selectedRef = useRef<unknown>(null);
   const canvas = editor?.canvas;
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const [cropping, setCropping] = useState(false);
+  const [openPopover, setOpenPopover] = useState<PopoverKind>(null);
+  const [bgLoading, setBgLoading] = useState(false);
+  const [opacity, setOpacity] = useState(1);
 
   useEffect(() => {
     if (!canvas) return;
@@ -34,10 +112,23 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
           last.current = null;
           setPos(null);
         }
+        if (selectedRef.current !== null) {
+          selectedRef.current = null;
+          setOpenPopover(null);
+        }
         return;
       }
+
+      // Cambio di oggetto selezionato: chiudi un eventuale popover rimasto
+      // aperto (altrimenti resterebbe visibile uno slider legato all'oggetto
+      // precedente, non a quello appena selezionato).
+      if (selectedRef.current !== obj) {
+        selectedRef.current = obj;
+        setOpenPopover(null);
+      }
+
       const r = obj.getBoundingRect();
-      const left = r.left + r.width / 2;
+      let left = r.left + r.width / 2;
 
       const objs = canvas.getActiveObjects();
       const locked =
@@ -52,6 +143,19 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
       } else {
         top = r.top + r.height + 12;
         placement = "below";
+      }
+
+      // Con più azioni la barra è più larga che in passato: la blocchiamo
+      // dentro i bordi del riquadro del canvas (l'offsetParent posizionato
+      // più vicino, cioè il container di editor.tsx) così non esce mai a
+      // metà quando l'oggetto è vicino al bordo sinistro/destro del foglio.
+      const container = rootRef.current?.offsetParent as HTMLElement | null;
+      const barW = rootRef.current?.offsetWidth ?? 0;
+      if (container && barW > 0) {
+        const half = barW / 2;
+        const min = half + 4;
+        const max = container.clientWidth - half - 4;
+        if (max > min) left = Math.min(Math.max(left, min), max);
       }
 
       const next: Pos = { left, top, placement, locked };
@@ -70,7 +174,14 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
 
     const clear = () => {
       last.current = null;
+      selectedRef.current = null;
       setPos(null);
+      setOpenPopover(null);
+    };
+
+    const onCropChanged = () => {
+      setCropping(!!editor?.isCropping());
+      update();
     };
 
     canvas.on("selection:created", update);
@@ -80,6 +191,8 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
     canvas.on("object:scaling", update);
     canvas.on("object:rotating", update);
     canvas.on("after:render", update);
+    (canvas as any).on("crop:changed", onCropChanged);
+    setCropping(!!editor?.isCropping());
     update();
 
     return () => {
@@ -90,54 +203,249 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
       canvas.off("object:scaling", update);
       canvas.off("object:rotating", update);
       canvas.off("after:render", update);
+      (canvas as any).off("crop:changed", onCropChanged);
     };
-  }, [canvas]);
+  }, [canvas, editor]);
+
+  // Chiude un popover aperto (Specchia/Opacità/Posizione) cliccando fuori
+  // dalla barra oppure con Esc.
+  useEffect(() => {
+    if (!openPopover) return;
+    const onDown = (e: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpenPopover(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenPopover(null);
+    };
+    window.addEventListener("mousedown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [openPopover]);
 
   if (!pos) return null;
 
+  const selectedObject = canvas?.getActiveObject();
+  const selectedType = selectedObject?.type;
+  const isImage = selectedType === "image";
+  // "Specchia" ha senso per immagini e forme, non per il testo — stessa
+  // regola già applicata in properties-panel.tsx.
+  const isText = isTextType(selectedType);
+
+  // I popover (Specchia/Opacità/Posizione) si aprono sempre VERSO l'oggetto,
+  // mai verso il bordo del canvas: se la barra sta sopra l'oggetto il
+  // popover scende, se sta sotto risale. Altrimenti quando la barra finisce
+  // "below" vicino al fondo del foglio, un popover che continuasse verso il
+  // basso finirebbe sotto il footer/toolbar (z-[49]) o fuori dallo schermo.
+  const popSide =
+    pos.placement === "above"
+      ? "top-full mt-1"
+      : "bottom-full mb-1";
+
+  const togglePopover = (kind: PopoverKind) => {
+    if (kind === "opacity") setOpacity(editor?.getActiveOpacity() ?? 1);
+    setOpenPopover((v) => (v === kind ? null : kind));
+  };
+
+  const onRemoveBg = async () => {
+    if (bgLoading) return;
+    // @ts-ignore — stessa estrazione usata in remove-bg-sidebar.tsx
+    const imageSrc = selectedObject?._originalElement?.currentSrc;
+    if (!imageSrc) return;
+    setBgLoading(true);
+    try {
+      const result = await removeBackground(imageSrc);
+      editor?.addImage(result);
+    } catch {
+      toast.error(
+        "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",
+      );
+    } finally {
+      setBgLoading(false);
+    }
+  };
+
   return (
     <div
+      ref={rootRef}
+      data-testid="floating-toolbar"
       style={{ left: pos.left, top: pos.top }}
       className={cn(
-        "absolute z-20 -translate-x-1/2 flex items-center gap-0.5 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1",
+        // z-[50]: come Dialog/Tooltip/DropdownMenu (vedi src/components/ui),
+        // così la barra vince sempre su footer/toolbar/sidebar dell'editor
+        // (z-[40]..z-[49]) — quegli overlay restano comunque sopra perché
+        // montati via portal dopo di lei nel DOM, a parità di z-index.
+        "absolute z-[50] -translate-x-1/2 flex items-center gap-0.5 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1",
         pos.placement === "above" && "-translate-y-full",
       )}
     >
       {pos.locked ? (
-        <Hint label="Sblocca" side="top" sideOffset={4}>
-          <button
-            onClick={() => editor?.toggleLock()}
-            className="size-7 grid place-items-center rounded-md bg-primary/10 text-primary hover:bg-primary/20 transition"
-          >
-            <Lock className="size-3.5" />
-          </button>
-        </Hint>
+        <Btn label="Sblocca" onClick={() => editor?.toggleLock()} active>
+          <Lock className="size-3.5" />
+        </Btn>
+      ) : cropping ? (
+        <>
+          <Hint label="Applica ritaglio" side="top" sideOffset={4}>
+            <button
+              type="button"
+              aria-label="Applica ritaglio"
+              onClick={() => editor?.applyCrop()}
+              className="h-7 px-2.5 flex items-center gap-1 rounded-md bg-primary text-white text-xs font-medium hover:brightness-110 transition"
+            >
+              <Check className="size-3.5" />
+              Applica
+            </button>
+          </Hint>
+          <Btn label="Annulla ritaglio" onClick={() => editor?.cancelCrop()}>
+            <X className="size-3.5" />
+          </Btn>
+        </>
       ) : (
         <>
-          <Hint label="Duplica" side="top" sideOffset={4}>
-            <button
-              onClick={() => editor?.duplicate()}
-              className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+          {isImage && (
+            <Btn label="Filtri" onClick={() => onChangeActiveTool("filter")}>
+              <TbColorFilter className="size-3.5" />
+            </Btn>
+          )}
+          {isImage && (
+            <Btn
+              label="Rimuovi sfondo"
+              onClick={onRemoveBg}
+              disabled={bgLoading}
             >
-              <Copy className="size-3.5" />
-            </button>
-          </Hint>
-          <Hint label="Blocca" side="top" sideOffset={4}>
-            <button
-              onClick={() => editor?.toggleLock()}
-              className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+              {bgLoading ? (
+                <Loader className="size-3.5 animate-spin" />
+              ) : (
+                <SquareSplitHorizontal className="size-3.5" />
+              )}
+            </Btn>
+          )}
+
+          {!isText && (
+            <div className="relative">
+              <Btn
+                label="Specchia"
+                onClick={() => togglePopover("flip")}
+                active={openPopover === "flip"}
+              >
+                <FlipHorizontal2 className="size-3.5" />
+              </Btn>
+              {openPopover === "flip" && (
+                <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex gap-0.5 z-[51]", popSide)}>
+                  <Hint label="Specchia in orizzontale" side="bottom" sideOffset={4}>
+                    <button
+                      type="button"
+                      aria-label="Specchia in orizzontale"
+                      onClick={() => {
+                        editor?.flipHorizontal();
+                        setOpenPopover(null);
+                      }}
+                      className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                    >
+                      <FlipHorizontal2 className="size-3.5" />
+                    </button>
+                  </Hint>
+                  <Hint label="Specchia in verticale" side="bottom" sideOffset={4}>
+                    <button
+                      type="button"
+                      aria-label="Specchia in verticale"
+                      onClick={() => {
+                        editor?.flipVertical();
+                        setOpenPopover(null);
+                      }}
+                      className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                    >
+                      <FlipVertical2 className="size-3.5" />
+                    </button>
+                  </Hint>
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="relative">
+            <Btn
+              label="Opacità"
+              onClick={() => togglePopover("opacity")}
+              active={openPopover === "opacity"}
             >
-              <LockOpen className="size-3.5" />
-            </button>
-          </Hint>
-          <Hint label="Elimina" side="top" sideOffset={4}>
-            <button
-              onClick={() => editor?.delete()}
-              className="size-7 grid place-items-center rounded-md text-destructive/80 hover:text-destructive hover:bg-destructive/10 transition"
+              <RxTransparencyGrid className="size-3.5" />
+            </Btn>
+            {openPopover === "opacity" && (
+              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-36 z-[51]", popSide)}>
+                <Slider
+                  value={[opacity]}
+                  onValueChange={(v) => {
+                    setOpacity(v[0]);
+                    editor?.changeOpacity(v[0]);
+                  }}
+                  max={1}
+                  min={0}
+                  step={0.01}
+                />
+              </div>
+            )}
+          </div>
+
+          {isImage && (
+            <Btn label="Ritaglia l'immagine" onClick={() => editor?.startCrop()}>
+              <Crop className="size-3.5" />
+            </Btn>
+          )}
+
+          <div className="relative">
+            <Btn
+              label="Posizione"
+              onClick={() => togglePopover("position")}
+              active={openPopover === "position"}
             >
-              <Trash2 className="size-3.5" />
-            </button>
-          </Hint>
+              <Layers className="size-3.5" />
+            </Btn>
+            {openPopover === "position" && (
+              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
+                <button
+                  type="button"
+                  aria-label="Porta avanti"
+                  onClick={() => {
+                    editor?.bringForward();
+                    setOpenPopover(null);
+                  }}
+                  className="h-7 px-2 flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                >
+                  <ArrowUp className="size-3.5" />
+                  Porta avanti
+                </button>
+                <button
+                  type="button"
+                  aria-label="Porta indietro"
+                  onClick={() => {
+                    editor?.sendBackwards();
+                    setOpenPopover(null);
+                  }}
+                  className="h-7 px-2 flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                >
+                  <ArrowDown className="size-3.5" />
+                  Porta indietro
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="w-px h-5 bg-border mx-0.5" />
+
+          <Btn label="Duplica" onClick={() => editor?.duplicate()}>
+            <Copy className="size-3.5" />
+          </Btn>
+          <Btn label="Blocca" onClick={() => editor?.toggleLock()}>
+            <LockOpen className="size-3.5" />
+          </Btn>
+          <Btn label="Elimina" onClick={() => editor?.delete()} danger>
+            <Trash2 className="size-3.5" />
+          </Btn>
         </>
       )}
     </div>
