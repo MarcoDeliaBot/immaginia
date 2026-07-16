@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Copy, Trash2 } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
+import { cn } from "@/lib/utils";
 import { Hint } from "@/components/hint";
 
 interface FloatingToolbarProps {
@@ -10,12 +11,16 @@ interface FloatingToolbarProps {
 
 // Mini-barra che compare sopra l'elemento selezionato (come nella mockup)
 export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
-  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
-  const last = useRef<{ left: number; top: number } | null>(null);
+  type Pos = { left: number; top: number; placement: "above" | "below" };
+  const [pos, setPos] = useState<Pos | null>(null);
+  const last = useRef<Pos | null>(null);
   const canvas = editor?.canvas;
 
   useEffect(() => {
     if (!canvas) return;
+
+    const ROT = 48; // spazio della maniglia di rotazione sopra l'oggetto
+    const TB = 46; // altezza stimata della barra
 
     const update = () => {
       const obj = canvas.getActiveObject();
@@ -27,12 +32,26 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
         return;
       }
       const r = obj.getBoundingRect();
-      const next = { left: r.left + r.width / 2, top: r.top };
+      const left = r.left + r.width / 2;
+
+      // Sopra la maniglia di rotazione se c'è spazio, altrimenti sotto l'oggetto
+      let top: number;
+      let placement: "above" | "below";
+      if (r.top - ROT - TB > 0) {
+        top = r.top - ROT;
+        placement = "above";
+      } else {
+        top = r.top + r.height + 12;
+        placement = "below";
+      }
+
+      const next: Pos = { left, top, placement };
       // aggiorna solo se cambia davvero (evita render inutili)
       if (
         !last.current ||
         Math.abs(last.current.left - next.left) > 0.5 ||
-        Math.abs(last.current.top - next.top) > 0.5
+        Math.abs(last.current.top - next.top) > 0.5 ||
+        last.current.placement !== next.placement
       ) {
         last.current = next;
         setPos(next);
@@ -68,8 +87,11 @@ export const FloatingToolbar = ({ editor }: FloatingToolbarProps) => {
 
   return (
     <div
-      style={{ left: pos.left, top: Math.max(pos.top - 12, 8) }}
-      className="absolute z-20 -translate-x-1/2 -translate-y-full flex items-center gap-0.5 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1"
+      style={{ left: pos.left, top: pos.top }}
+      className={cn(
+        "absolute z-20 -translate-x-1/2 flex items-center gap-0.5 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1",
+        pos.placement === "above" && "-translate-y-full",
+      )}
     >
       <Hint label="Duplica" side="top" sideOffset={4}>
         <button
