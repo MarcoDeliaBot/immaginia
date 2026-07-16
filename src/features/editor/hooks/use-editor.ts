@@ -38,6 +38,14 @@ import {
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
 import { buildChart, ChartData, ChartType } from "@/features/editor/utils/charts";
+import {
+  PageState,
+  MAX_PAGES,
+  newPageId,
+  createWorkspace,
+  normalizeProjectJson,
+  serializePages,
+} from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
@@ -171,6 +179,13 @@ const buildEditor = ({
   rulersRef,
   guidesLockedRef,
   cropRef,
+  pagesRef,
+  activePageIdRef,
+  pageHistoryCacheRef,
+  pageTransitionRef,
+  canvasHistory,
+  historyIndex,
+  setHistoryIndex,
 }: BuildEditorProps): Editor => {
   const generateSaveOptions = (multiplier = 1) => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
@@ -325,6 +340,75 @@ const buildEditor = ({
     center(object);
     canvas.add(object);
     canvas.setActiveObject(object);
+  };
+
+  // ── Multi-pagina (#35) ────────────────────────────────────────────────
+  // Estratta come funzione (non un metodo dell'oggetto Editor restituito
+  // sotto) perché deve poter essere richiamata da addPage/deletePage/
+  // duplicatePage — stesso motivo per cui getWorkspace/addToCanvas sopra
+  // sono funzioni "libere" e non metodi.
+  const firePagesChanged = () => {
+    canvas.fire("pages:changed" as any);
+  };
+
+  const switchPage = (id: string) => {
+    if (id === activePageIdRef.current) return;
+    const target = pagesRef.current.find((p) => p.id === id);
+    if (!target) return;
+
+    const ws = getWorkspace() as fabric.Rect | undefined;
+    const w = ws?.width ?? 0;
+    const h = ws?.height ?? 0;
+
+    // 1) fissa lo stato della pagina che si sta lasciando (il canvas sta
+    // per essere svuotato: se non lo salviamo ORA nell'array, si perde)
+    const outgoingId = activePageIdRef.current;
+    const outgoingJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    pagesRef.current = pagesRef.current.map((p) =>
+      p.id === outgoingId ? { ...p, json: outgoingJson } : p,
+    );
+    // COPIA, non riferimento: canvasHistory.current continuerà a essere
+    // mutato in place da save() (anche dai push "spuri" scatenati da
+    // clear()/loadFromJSON qui sotto, vedi pageTransitionRef) — se qui
+    // salvassimo solo il riferimento, quei push contaminerebbero
+    // retroattivamente lo storico che stiamo "congelando" per outgoingId.
+    pageHistoryCacheRef.current.set(outgoingId, {
+      stack: [...canvasHistory.current],
+      index: historyIndex,
+    });
+
+    const finish = () => {
+      // fine della transizione: da qui in poi i salvataggi tornano normali
+      pageTransitionRef.current = false;
+      canvas.renderAll();
+      const cached = pageHistoryCacheRef.current.get(id);
+      if (cached) {
+        canvasHistory.current = cached.stack;
+        setHistoryIndex(cached.index);
+      } else {
+        const seed = JSON.stringify(canvas.toJSON(JSON_KEYS));
+        canvasHistory.current = [seed];
+        setHistoryIndex(0);
+      }
+      activePageIdRef.current = id;
+      save(true); // persiste l'intero array pagine, non tocca l'undo
+      firePagesChanged();
+    };
+
+    // 2) carica la pagina di destinazione (o un foglio bianco se è vuota —
+    // stessa convenzione di un progetto nuovo, vedi init()). clear() e
+    // loadFromJSON/createWorkspace scatenano object:added/object:removed
+    // "spuri" (useCanvasEvents li ascolta per l'autosave): pageTransitionRef
+    // li sospende finché finish() non ripristina activePageIdRef.
+    pageTransitionRef.current = true;
+    canvas.discardActiveObject();
+    canvas.clear();
+    if (target.json) {
+      canvas.loadFromJSON(JSON.parse(target.json), finish);
+    } else {
+      createWorkspace(canvas, w, h);
+      finish();
+    }
   };
 
   // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
@@ -970,6 +1054,90 @@ const buildEditor = ({
       canvas.requestRenderAll();
       save();
     },
+    // ── Multi-pagina (#35) ────────────────────────────────────────────────
+    // Il canvas fabric resta SEMPRE quello di una sola pagina alla volta
+    // (stessa architettura di sempre) — switchPage (sopra, funzione libera)
+    // gestisce lo scambio del contenuto e la persistenza dell'intero array
+    // di pagine. Nessuna nuova colonna DB: pagesRef viene serializzato nello
+    // stesso campo `json` di sempre (vedi wrappedSaveCallback in
+    // use-editor.ts).
+    getPages: () => pagesRef.current,
+    getActivePageId: () => activePageIdRef.current,
+    switchPage,
+    addPage: () => {
+      if (pagesRef.current.length >= MAX_PAGES) return false;
+      const id = newPageId();
+      pagesRef.current = [
+        ...pagesRef.current,
+        { id, name: `Pagina ${pagesRef.current.length + 1}`, json: "" },
+      ];
+      switchPage(id);
+      return true;
+    },
+    deletePage: (id: string) => {
+      if (pagesRef.current.length <= 1) return; // mai restare senza pagine
+      const idx = pagesRef.current.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+
+      const wasActive = id === activePageIdRef.current;
+      const remaining = pagesRef.current.filter((p) => p.id !== id);
+      pageHistoryCacheRef.current.delete(id);
+      pagesRef.current = remaining;
+
+      if (!wasActive) {
+        save(true);
+        firePagesChanged();
+        return;
+      }
+
+      // era la pagina attiva: passa a quella successiva (o alla precedente
+      // se era l'ultima della striscia)
+      const nextIdx = Math.min(idx, remaining.length - 1);
+      switchPage(remaining[nextIdx].id);
+    },
+    duplicatePage: (id: string) => {
+      if (pagesRef.current.length >= MAX_PAGES) return false;
+      const idx = pagesRef.current.findIndex((p) => p.id === id);
+      if (idx === -1) return false;
+      const source = pagesRef.current[idx];
+
+      // se sto duplicando la pagina ATTIVA, pagesRef potrebbe non avere
+      // ancora l'ultimissima modifica (si aggiorna solo su switch/save) —
+      // in quel caso leggo lo stato vero dal canvas live.
+      const json =
+        id === activePageIdRef.current
+          ? JSON.stringify(canvas.toJSON(JSON_KEYS))
+          : source.json;
+
+      const next = [...pagesRef.current];
+      const newPage = { id: newPageId(), name: `${source.name} (copia)`, json };
+      next.splice(idx + 1, 0, newPage);
+      pagesRef.current = next;
+      switchPage(newPage.id);
+      return true;
+    },
+    renamePage: (id: string, name: string) => {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      pagesRef.current = pagesRef.current.map((p) =>
+        p.id === id ? { ...p, name: trimmed } : p,
+      );
+      save(true);
+      firePagesChanged();
+    },
+    movePage: (id: string, direction: "left" | "right") => {
+      const idx = pagesRef.current.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      const targetIdx = direction === "left" ? idx - 1 : idx + 1;
+      if (targetIdx < 0 || targetIdx >= pagesRef.current.length) return;
+
+      const next = [...pagesRef.current];
+      const [moved] = next.splice(idx, 1);
+      next.splice(targetIdx, 0, moved);
+      pagesRef.current = next;
+      save(true);
+      firePagesChanged();
+    },
     addImage: (value: string) => {
       fabric.Image.fromURL(
         value,
@@ -1511,7 +1679,29 @@ export const useEditor = ({
   clearSelectionCallback,
   saveCallback,
 }: EditorHookProps) => {
-  const initialState = useRef(defaultState);
+  // Multi-pagina (#35): normalizza SEMPRE il json del progetto (vecchio
+  // formato a canvas singolo o nuovo formato a busta multi-pagina) in un
+  // array di pagine + quale sia quella attiva. Nessuna migrazione DB: la
+  // retrocompatibilità vive qui, in lettura (vedi utils/pages.ts).
+  const initialPages = useRef(normalizeProjectJson(defaultState)).current;
+  const pagesRef = useRef<PageState[]>(initialPages.pages);
+  const activePageIdRef = useRef<string>(initialPages.activePageId);
+  const pageHistoryCacheRef = useRef<
+    Map<string, { stack: string[]; index: number }>
+  >(new Map());
+  // canvas.clear()/loadFromJSON durante uno switchPage scatenano gli stessi
+  // eventi object:added/object:removed dell'editing normale (useCanvasEvents
+  // li ascolta e chiama save() automaticamente) — ma a quel punto
+  // activePageIdRef punta ANCORA alla pagina che si sta lasciando, quindi
+  // questi salvataggi spuri finirebbero per sovrascrivere lo snapshot appena
+  // catturato con uno stato "a metà transizione". Questo flag sospende
+  // wrappedSaveCallback per tutta la durata dello scambio.
+  const pageTransitionRef = useRef(false);
+
+  const initialState = useRef(
+    initialPages.pages.find((p) => p.id === initialPages.activePageId)
+      ?.json ?? "",
+  );
   const initialWidth = useRef(defaultWidth);
   const initialHeight = useRef(defaultHeight);
 
@@ -1534,17 +1724,39 @@ export const useEditor = ({
 
   useWindowEvents();
 
-  const { 
-    save, 
-    canRedo, 
-    canUndo, 
-    undo, 
+  // Multi-pagina (#35): useHistory continua a salvare SOLO il canvas
+  // attivo (non sa nulla di pagine) — qui intercettiamo il suo output e lo
+  // avvolgiamo nella busta {v:2, pages, activePageId} prima di mandarlo al
+  // vero saveCallback (il PATCH debounced verso l'API). pagesRef/
+  // activePageIdRef sono ref: sempre letti "freschi", niente stale closure.
+  const wrappedSaveCallback = useCallback(
+    (values: { json: string; height: number; width: number }) => {
+      if (pageTransitionRef.current) return; // vedi commento su pageTransitionRef
+      pagesRef.current = pagesRef.current.map((p) =>
+        p.id === activePageIdRef.current ? { ...p, json: values.json } : p,
+      );
+      saveCallback?.({
+        json: serializePages(pagesRef.current, activePageIdRef.current),
+        height: values.height,
+        width: values.width,
+      });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [saveCallback],
+  );
+
+  const {
+    save,
+    canRedo,
+    canUndo,
+    undo,
     redo,
     canvasHistory,
+    historyIndex,
     setHistoryIndex,
-  } = useHistory({ 
+  } = useHistory({
     canvas,
-    saveCallback
+    saveCallback: wrappedSaveCallback,
   });
 
   const { copy, paste } = useClipboard({ canvas });
@@ -1606,11 +1818,18 @@ export const useEditor = ({
         rulersRef,
         guidesLockedRef,
         cropRef,
+        pagesRef,
+        activePageIdRef,
+        pageHistoryCacheRef,
+        pageTransitionRef,
+        canvasHistory,
+        historyIndex,
+        setHistoryIndex,
       });
     }
 
     return undefined;
-  }, 
+  },
   [
     canRedo,
     canUndo,
@@ -1627,6 +1846,9 @@ export const useEditor = ({
     selectedObjects,
     strokeDashArray,
     fontFamily,
+    historyIndex,
+    canvasHistory,
+    setHistoryIndex,
   ]);
 
   const init = useCallback(
@@ -1647,25 +1869,14 @@ export const useEditor = ({
         cornerStrokeColor: "#7C3AED",
       });
 
-      const initialWorkspace = new fabric.Rect({
-        width: initialWidth.current,
-        height: initialHeight.current,
-        name: "clip",
-        fill: "white",
-        selectable: false,
-        hasControls: false,
-        shadow: new fabric.Shadow({
-          color: "rgba(0,0,0,0.8)",
-          blur: 5,
-        }),
-      });
-
       initialCanvas.setWidth(initialContainer.offsetWidth);
       initialCanvas.setHeight(initialContainer.offsetHeight);
 
-      initialCanvas.add(initialWorkspace);
-      initialCanvas.centerObject(initialWorkspace);
-      initialCanvas.clipPath = initialWorkspace;
+      createWorkspace(
+        initialCanvas,
+        initialWidth.current ?? 900,
+        initialHeight.current ?? 1200,
+      );
 
       // Motore griglia + guide + calamita (#55-#56)
       initGridGuides(initialCanvas, {

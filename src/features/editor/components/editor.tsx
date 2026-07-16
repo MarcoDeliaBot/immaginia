@@ -13,6 +13,7 @@ import {
 } from "@/features/editor/types";
 import { Navbar } from "@/features/editor/components/navbar";
 import { Footer } from "@/features/editor/components/footer";
+import { PageStrip } from "@/features/editor/components/page-strip";
 import { useEditor } from "@/features/editor/hooks/use-editor";
 import { Sidebar } from "@/features/editor/components/sidebar";
 import { Toolbar } from "@/features/editor/components/toolbar";
@@ -278,11 +279,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             onChangeActiveTool={onChangeActiveTool}
             key={JSON.stringify(editor?.canvas.getActiveObject())}
           />
-          <div className="flex-1 h-[calc(100%-124px)] bg-muted relative" ref={containerRef}>
+          <div className="flex-1 h-[calc(100%-204px)] bg-muted relative" ref={containerRef}>
             <canvas ref={canvasRef} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
           </div>
+          <PageStrip editor={editor} />
           <Footer editor={editor} />
         </main>
         <PropertiesPanel

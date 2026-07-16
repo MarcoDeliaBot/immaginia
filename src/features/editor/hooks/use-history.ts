@@ -85,12 +85,13 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     }
   }, [canvas, historyIndex, canRedo]);
 
-  return { 
+  return {
     save,
     canUndo,
     canRedo,
     undo,
     redo,
+    historyIndex,
     setHistoryIndex,
     canvasHistory,
   };

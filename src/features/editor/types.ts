@@ -257,6 +257,16 @@ export type BuildEditorProps = {
   rulersRef: React.MutableRefObject<boolean>;
   guidesLockedRef: React.MutableRefObject<boolean>;
   cropRef: React.MutableRefObject<import("@/features/editor/utils/crop").CropController | null>;
+  // Multi-pagina (#35)
+  pagesRef: React.MutableRefObject<import("@/features/editor/utils/pages").PageState[]>;
+  activePageIdRef: React.MutableRefObject<string>;
+  pageHistoryCacheRef: React.MutableRefObject<
+    Map<string, { stack: string[]; index: number }>
+  >;
+  pageTransitionRef: React.MutableRefObject<boolean>;
+  canvasHistory: React.MutableRefObject<string[]>;
+  historyIndex: number;
+  setHistoryIndex: React.Dispatch<React.SetStateAction<number>>;
 };
 
 export type AlignDirection =
@@ -339,6 +349,16 @@ export interface Editor {
   addVignette: () => void;
   // Ridimensiona magico (#47)
   changeSizeMagic: (value: { width: number; height: number }) => void;
+  // Multi-pagina (#35): niente nuova colonna DB, il campo json esistente
+  // ora può contenere una busta {v:2, pages:[...]} — vedi utils/pages.ts
+  getPages: () => import("@/features/editor/utils/pages").PageState[];
+  getActivePageId: () => string;
+  switchPage: (id: string) => void;
+  addPage: () => boolean; // false = limite MAX_PAGES raggiunto
+  deletePage: (id: string) => void;
+  duplicatePage: (id: string) => boolean; // false = limite raggiunto
+  renamePage: (id: string, name: string) => void;
+  movePage: (id: string, direction: "left" | "right") => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

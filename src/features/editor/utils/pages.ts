@@ -1,0 +1,202 @@
+import { fabric } from "fabric";
+
+import { JSON_KEYS } from "@/features/editor/types";
+
+export interface PageState {
+  id: string;
+  name: string;
+  // JSON serializzato di canvas.toJSON(JSON_KEYS) per QUESTA pagina.
+  // "" = pagina vuota (nessun contenuto salvato ancora) — stessa
+  // convenzione già usata per i progetti nuovi (vedi banner.tsx).
+  json: string;
+}
+
+interface ProjectPagesEnvelope {
+  v: 2;
+  activePageId: string;
+  pages: PageState[];
+}
+
+export const newPageId = () =>
+  typeof crypto !== "undefined" && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `p_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+
+const newId = newPageId;
+
+// Limite di sicurezza: evita JSON enormi e strisce pagina ingestibili.
+// Nessun piano Pro dietro, solo un tetto ragionevole (Canva free ne mette
+// uno anche più basso su alcuni progetti).
+export const MAX_PAGES = 30;
+
+/**
+ * MULTI-PAGINA (#35) — NESSUNA migrazione del database. Il campo esistente
+ * `project.json` (text, NOT NULL) continua a essere l'UNICA fonte: qui lo
+ * leggiamo e lo normalizziamo SEMPRE nella forma multi-pagina, qualunque
+ * sia il formato con cui è stato salvato:
+ *   1. ""  → progetto nuovo/mai salvato (banner.tsx crea sempre json:"") →
+ *      1 pagina vuota.
+ *   2. JSON grezzo di un canvas fabric (TUTTI i progetti creati prima del
+ *      16/7, formato pre-esistente: {version, objects, ...}) → avvolto
+ *      com'è come pagina singola "Pagina 1". Zero rischio di perdita dati:
+ *      la stringa originale non viene toccata, solo incapsulata.
+ *   3. Busta {v:2, activePageId, pages:[...]} (nuovo formato multi-pagina)
+ *      → usata così com'è.
+ * La retrocompatibilità vive SOLO qui, in lettura — mai un batch/migrazione
+ * da eseguire sul DB di produzione.
+ */
+export function normalizeProjectJson(raw: string | undefined): {
+  pages: PageState[];
+  activePageId: string;
+} {
+  const soloPage = (json: string) => {
+    const id = newId();
+    return { pages: [{ id, name: "Pagina 1", json }], activePageId: id };
+  };
+
+  if (!raw || !raw.trim()) {
+    return soloPage("");
+  }
+
+  let parsed: any;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    // stringa non-JSON valida: non far esplodere l'editor, trattala come vuota
+    return soloPage("");
+  }
+
+  if (
+    parsed &&
+    typeof parsed === "object" &&
+    parsed.v === 2 &&
+    Array.isArray(parsed.pages) &&
+    parsed.pages.length > 0
+  ) {
+    const pages: PageState[] = parsed.pages.map((p: any, i: number) => ({
+      id: typeof p?.id === "string" && p.id ? p.id : newId(),
+      name: typeof p?.name === "string" && p.name ? p.name : `Pagina ${i + 1}`,
+      json: typeof p?.json === "string" ? p.json : "",
+    }));
+    const activePageId = pages.some((p) => p.id === parsed.activePageId)
+      ? parsed.activePageId
+      : pages[0].id;
+    return { pages, activePageId };
+  }
+
+  // Formato vecchio (pre 16/7): canvas grezzo, non una busta {pages:[...]}
+  return soloPage(raw);
+}
+
+export function serializePages(pages: PageState[], activePageId: string): string {
+  const envelope: ProjectPagesEnvelope = { v: 2, activePageId, pages };
+  return JSON.stringify(envelope);
+}
+
+/**
+ * Ricostruisce il rettangolo "clip" (il foglio bianco con ombra) esattamente
+ * come use-editor.ts fa al primo montaggio — estratto qui per essere riusato
+ * anche per creare pagine vuote e per le miniature offscreen, senza
+ * duplicare la stessa logica in tre posti diversi.
+ */
+export function createWorkspace(
+  canvas: fabric.StaticCanvas,
+  width: number,
+  height: number,
+) {
+  const workspace = new fabric.Rect({
+    width,
+    height,
+    name: "clip",
+    fill: "white",
+    selectable: false,
+    hasControls: false,
+    shadow: new fabric.Shadow({
+      color: "rgba(0,0,0,0.8)",
+      blur: 5,
+    }),
+  });
+
+  canvas.add(workspace);
+  canvas.centerObject(workspace);
+  (canvas as fabric.Canvas).clipPath = workspace;
+
+  return workspace;
+}
+
+/**
+ * Miniatura (data URL PNG) di UNA pagina a partire dal suo JSON, con un
+ * fabric.StaticCanvas offscreen (mai montato nel DOM, mai visibile) —
+ * pattern trovato nell'analisi di muhammadusman/react-editor (16/7).
+ * Stessa tecnica di ritaglio/scala già in uso in generateSaveOptions/
+ * savePng (crop via left/top/width/height + multiplier), solo applicata a
+ * un canvas offscreen invece che a quello live.
+ */
+export function renderPageThumbnail(
+  json: string,
+  projectWidth: number,
+  projectHeight: number,
+  maxDim = 200,
+): Promise<string> {
+  return new Promise((resolve) => {
+    let staticCanvas: fabric.StaticCanvas;
+    try {
+      staticCanvas = new fabric.StaticCanvas(document.createElement("canvas"));
+    } catch {
+      resolve("");
+      return;
+    }
+
+    const finish = (ws?: {
+      left?: number;
+      top?: number;
+      width?: number;
+      height?: number;
+    }) => {
+      const width = ws?.width || projectWidth;
+      const height = ws?.height || projectHeight;
+      const multiplier = Math.min(maxDim / width, maxDim / height, 1);
+
+      try {
+        const url = staticCanvas.toDataURL({
+          format: "png",
+          quality: 0.7,
+          multiplier,
+          width,
+          height,
+          left: ws?.left ?? 0,
+          top: ws?.top ?? 0,
+        } as any);
+        resolve(url);
+      } catch {
+        resolve("");
+      } finally {
+        staticCanvas.dispose();
+      }
+    };
+
+    if (!json) {
+      const ws = createWorkspace(staticCanvas, projectWidth, projectHeight);
+      staticCanvas.renderAll();
+      finish(ws);
+      return;
+    }
+
+    try {
+      const data = JSON.parse(json);
+      staticCanvas.loadFromJSON(data, () => {
+        staticCanvas.renderAll();
+        const ws = staticCanvas
+          .getObjects()
+          .find((o: any) => o.name === "clip") as fabric.Rect | undefined;
+        finish(ws);
+      });
+    } catch {
+      finish();
+    }
+  });
+}
+
+// Riesportato per comodità: chi crea/duplica pagine serializza sempre con
+// le stesse chiavi custom usate dal resto dell'editor (undo/redo incluso).
+export { JSON_KEYS };
