@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Loader } from "lucide-react";
+import { useRef, useState } from "react";
+import { ImagePlus, Loader, X } from "lucide-react";
 import type { DotType } from "qr-code-styling";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -32,6 +32,17 @@ export const QrSidebar = ({
   const [content, setContent] = useState("https://immaginia.com");
   const [style, setStyle] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [logo, setLogo] = useState<string | null>(null);
+  const logoInputRef = useRef<HTMLInputElement>(null);
+
+  const onPickLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // permette di ricaricare lo stesso file una seconda volta
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => setLogo(reader.result as string);
+    reader.readAsDataURL(file);
+  };
 
   const onGenerate = async () => {
     setLoading(true);
@@ -47,6 +58,14 @@ export const QrSidebar = ({
         dotsOptions: { color: s.color, type: s.type },
         cornersSquareOptions: { color: s.color },
         backgroundOptions: { color: "#ffffff" },
+        // Con un logo sopra serve la correzione d'errore più alta ("H", ~30%
+        // dei moduli recuperabili): senza, coprire il centro col logo può
+        // rendere il codice illeggibile agli scanner.
+        ...(logo && {
+          image: logo,
+          qrOptions: { errorCorrectionLevel: "H" as const },
+          imageOptions: { hideBackgroundDots: true, imageSize: 0.35, margin: 6 },
+        }),
       });
       const blob = await qr.getRawData("png");
       if (blob) {
@@ -107,6 +126,49 @@ export const QrSidebar = ({
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-xs text-muted-foreground">
+              Logo al centro (opzionale)
+            </label>
+            <input
+              ref={logoInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={onPickLogo}
+            />
+            {logo ? (
+              <div className="flex items-center gap-3 rounded-lg border p-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={logo}
+                  alt="Logo"
+                  className="size-10 rounded object-contain bg-muted"
+                />
+                <span className="text-xs text-muted-foreground flex-1">
+                  Il logo apparirà al centro del QR
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLogo(null)}
+                  aria-label="Rimuovi logo"
+                  className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition"
+                >
+                  <X className="size-3.5" />
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => logoInputRef.current?.click()}
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-primary transition"
+              >
+                <ImagePlus className="size-4" />
+                Carica un&apos;immagine
+              </button>
+            )}
           </div>
 
           <Button
