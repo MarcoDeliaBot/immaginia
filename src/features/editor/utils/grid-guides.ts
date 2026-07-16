@@ -382,6 +382,158 @@ export const initGridGuides = (
     if (bestY && (bestY as any).draw) active.h = [(bestY as any).pos];
   };
 
+  // Ridimensionamento (maniglie d'angolo/lato): Fabric emette object:scaling
+  // ma initGridGuides non lo ascoltava — nessun ancoraggio scattava mai
+  // durante un resize (segnalato da Marco, 16/7). Stessa lista di bersagli
+  // di onMoving (bordi/centro del foglio, bordi/centro degli altri
+  // oggetti, guide, griglia), ma applicata al BORDO che si sta muovendo
+  // (dedotto da transform.corner) invece che all'intero oggetto: la
+  // dimensione cambia (scaleX/scaleY), l'angolo opposto resta fermo,
+  // esattamente come fa Fabric stesso durante un trascinamento normale.
+  //
+  // LIMITE NOTO: solo oggetti non ruotati (o quasi). Con rotazione,
+  // scaleX/scaleY agiscono lungo gli assi LOCALI dell'oggetto, non lungo
+  // schermo/X-Y — applicare un delta calcolato in spazio assoluto
+  // deformerebbe l'oggetto invece di limitarsi a non agganciarlo. Meglio
+  // nessuno snap che uno che storce la forma.
+  const onScaling = (e: fabric.IEvent) => {
+    active.v = [];
+    active.h = [];
+
+    const t = e.target;
+    const ws = opts.getWorkspace();
+    if (!t || !ws || isGuide(t)) return;
+
+    const ev = e.e as MouseEvent | undefined;
+    if (ev && (ev.ctrlKey || ev.metaKey)) return;
+
+    const angle = ((t.angle ?? 0) % 360 + 360) % 360;
+    if (angle > 0.5 && angle < 359.5) return; // oggetto ruotato: niente snap, vedi nota sopra
+
+    const corner = (e as any).transform?.corner ?? "";
+    const movesLeft = corner === "tl" || corner === "bl" || corner === "ml";
+    const movesRight = corner === "tr" || corner === "br" || corner === "mr";
+    const movesTop = corner === "tl" || corner === "tr" || corner === "mt";
+    const movesBottom = corner === "bl" || corner === "br" || corner === "mb";
+    if (!movesLeft && !movesRight && !movesTop && !movesBottom) return;
+
+    const zoom = canvas.getZoom() || 1;
+    const thr = SNAP_PX / zoom;
+
+    t.setCoords();
+    const br = t.getBoundingRect(true, true);
+    const wr = wsRect(ws);
+    const smart = opts.getSmart();
+
+    const vT: SnapTarget[] = [];
+    const hT: SnapTarget[] = [];
+
+    if (smart) {
+      vT.push(
+        { pos: wr.left, draw: true },
+        { pos: wr.left + wr.width / 2, draw: true },
+        { pos: wr.left + wr.width, draw: true },
+      );
+      hT.push(
+        { pos: wr.top, draw: true },
+        { pos: wr.top + wr.height / 2, draw: true },
+        { pos: wr.top + wr.height, draw: true },
+      );
+
+      canvas.getObjects().forEach((o) => {
+        if (o === t || o === ws || isGuide(o) || !o.visible) return;
+        const r = o.getBoundingRect(true, true);
+        vT.push(
+          { pos: r.left, draw: true },
+          { pos: r.left + r.width / 2, draw: true },
+          { pos: r.left + r.width, draw: true },
+        );
+        hT.push(
+          { pos: r.top, draw: true },
+          { pos: r.top + r.height / 2, draw: true },
+          { pos: r.top + r.height, draw: true },
+        );
+      });
+    }
+
+    canvas.getObjects().forEach((o) => {
+      if (!isGuide(o) || !o.visible) return;
+      const c = o.getCenterPoint();
+      if (guideOrientation(o) === "v") vT.push({ pos: c.x, draw: true });
+      else hT.push({ pos: c.y, draw: true });
+    });
+
+    const g = opts.getGrid();
+    if (g.snap && g.mode !== "off") {
+      if (g.mode === "squares") {
+        const step = Math.max(8, g.size || 50);
+        const snapNear = (v: number, origin: number) =>
+          origin + Math.round((v - origin) / step) * step;
+        if (movesLeft) vT.push({ pos: snapNear(br.left, wr.left), draw: false });
+        if (movesRight) vT.push({ pos: snapNear(br.left + br.width, wr.left), draw: false });
+        if (movesTop) hT.push({ pos: snapNear(br.top, wr.top), draw: false });
+        if (movesBottom) hT.push({ pos: snapNear(br.top + br.height, wr.top), draw: false });
+      } else {
+        const { xs, ys } = gridLines(g, wr);
+        xs.forEach((x) => vT.push({ pos: x, draw: false }));
+        ys.forEach((y) => hT.push({ pos: y, draw: false }));
+      }
+    }
+
+    type Best = { d: number; pos: number; draw: boolean } | null;
+    const closest = (targets: SnapTarget[], from: number): Best => {
+      let best: Best = null;
+      targets.forEach((tg) => {
+        const d = tg.pos - from;
+        if (Math.abs(d) <= thr && (!best || Math.abs(d) < Math.abs(best.d))) {
+          best = { d, pos: tg.pos, draw: tg.draw };
+        }
+      });
+      return best;
+    };
+
+    const bestLeft = movesLeft ? closest(vT, br.left) : null;
+    const bestRight = movesRight ? closest(vT, br.left + br.width) : null;
+    const bestTop = movesTop ? closest(hT, br.top) : null;
+    const bestBottom = movesBottom ? closest(hT, br.top + br.height) : null;
+
+    // Applica lo scatto su un asse: il bordo mobile si allinea al
+    // bersaglio, quello opposto (l'angolo di ancoraggio di Fabric) resta
+    // fermo — la dimensione cambia di conseguenza, e con lei scaleX/Y.
+    const applyAxis = (
+      best: Best,
+      edgeIsStart: boolean,
+      sizeProp: "width" | "height",
+      scaleProp: "scaleX" | "scaleY",
+      posProp: "left" | "top",
+    ) => {
+      if (!best) return;
+      const curSize = (br as any)[sizeProp];
+      if (!(curSize > 0)) return;
+      const delta = edgeIsStart ? -best.d : best.d;
+      const newSize = curSize + delta;
+      if (newSize <= 2) return; // guardia: mai schiacciare a ~0 o negativo
+      const factor = newSize / curSize;
+      const curScale = (t as any)[scaleProp] || 1;
+      t.set({ [scaleProp]: curScale * factor } as any);
+      if (edgeIsStart) {
+        t.set({ [posProp]: ((t as any)[posProp] ?? 0) + best.d } as any);
+      }
+    };
+
+    if (movesLeft) applyAxis(bestLeft, true, "width", "scaleX", "left");
+    else if (movesRight) applyAxis(bestRight, false, "width", "scaleX", "left");
+    if (movesTop) applyAxis(bestTop, true, "height", "scaleY", "top");
+    else if (movesBottom) applyAxis(bestBottom, false, "height", "scaleY", "top");
+
+    if (movesLeft || movesRight || movesTop || movesBottom) t.setCoords();
+
+    if (movesLeft && bestLeft && (bestLeft as any).draw) active.v = [(bestLeft as any).pos];
+    else if (movesRight && bestRight && (bestRight as any).draw) active.v = [(bestRight as any).pos];
+    if (movesTop && bestTop && (bestTop as any).draw) active.h = [(bestTop as any).pos];
+    else if (movesBottom && bestBottom && (bestBottom as any).draw) active.h = [(bestBottom as any).pos];
+  };
+
   const onMouseUp = () => {
     if (active.v.length || active.h.length || rot.active) {
       active.v = [];
@@ -444,6 +596,7 @@ export const initGridGuides = (
   canvas.on("before:render", clearTop);
   canvas.on("after:render", drawOverlay);
   canvas.on("object:moving", onMoving);
+  canvas.on("object:scaling", onScaling);
   canvas.on("object:rotating", onRotating);
   canvas.on("mouse:up", onMouseUp);
   canvas.on("object:added", onAdded);
@@ -452,6 +605,7 @@ export const initGridGuides = (
     canvas.off("before:render", clearTop);
     canvas.off("after:render", drawOverlay);
     canvas.off("object:moving", onMoving);
+    canvas.off("object:scaling", onScaling);
     canvas.off("object:rotating", onRotating);
     canvas.off("mouse:up", onMouseUp);
     canvas.off("object:added", onAdded);

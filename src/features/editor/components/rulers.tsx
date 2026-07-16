@@ -67,9 +67,20 @@ export const Rulers = ({ editor }: RulersProps) => {
       const wpx = h.clientWidth;
       const ctx = setup(h, wpx, THICK);
 
+      // Il canvas del righello orizzontale è spostato di THICK px a destra
+      // rispetto al canvas Fabric vero (per lasciare spazio al righello
+      // verticale + all'angolo, vedi style dei due <canvas> più sotto), ma
+      // `vpt` è relativo all'origine del canvas Fabric — va sottratto
+      // OFFSET per riportare le coordinate nello spazio pixel del righello.
+      // Bug segnalato da Marco (16/7): lo "zero" appariva 22px più a destra
+      // del vero bordo sinistro del foglio. Confermato misurando i
+      // getBoundingClientRect() reali dei due canvas: differiscono di
+      // esattamente THICK px.
+      const OFFSET = THICK;
+
       // banda sull'estensione del foglio
-      const sx0 = wsL * zoom + vpt[4];
-      const sx1 = (wsL + wsW) * zoom + vpt[4];
+      const sx0 = wsL * zoom + vpt[4] - OFFSET;
+      const sx1 = (wsL + wsW) * zoom + vpt[4] - OFFSET;
       ctx.fillStyle = "#F1EDFA";
       ctx.fillRect(sx0, 0, sx1 - sx0, THICK);
 
@@ -79,12 +90,12 @@ export const Rulers = ({ editor }: RulersProps) => {
       ctx.textBaseline = "top";
 
       const startCoord =
-        Math.floor(((0 - vpt[4]) / zoom - wsL) / minor) * minor;
-      const endCoord = (wpx - vpt[4]) / zoom - wsL;
+        Math.floor(((0 - vpt[4] + OFFSET) / zoom - wsL) / minor) * minor;
+      const endCoord = (wpx - vpt[4] + OFFSET) / zoom - wsL;
 
       ctx.beginPath();
       for (let c = startCoord; c <= endCoord; c += minor) {
-        const sx = (c + wsL) * zoom + vpt[4];
+        const sx = (c + wsL) * zoom + vpt[4] - OFFSET;
         const isMajor = Math.round(c / minor) % 5 === 0;
         ctx.moveTo(sx, isMajor ? 8 : 15);
         ctx.lineTo(sx, THICK);
@@ -104,8 +115,14 @@ export const Rulers = ({ editor }: RulersProps) => {
       const hpx = v.clientHeight;
       const ctx = setup(v, THICK, hpx);
 
-      const sy0 = wsT * zoom + vpt[5];
-      const sy1 = (wsT + wsH) * zoom + vpt[5];
+      // Stesso ragionamento del righello orizzontale ma sull'asse Y: il
+      // canvas del righello verticale è spostato di THICK px verso il
+      // basso (style top:THICK, per lasciare spazio al righello
+      // orizzontale + all'angolo).
+      const OFFSET = THICK;
+
+      const sy0 = wsT * zoom + vpt[5] - OFFSET;
+      const sy1 = (wsT + wsH) * zoom + vpt[5] - OFFSET;
       ctx.fillStyle = "#F1EDFA";
       ctx.fillRect(0, sy0, THICK, sy1 - sy0);
 
@@ -114,12 +131,12 @@ export const Rulers = ({ editor }: RulersProps) => {
       ctx.font = "9px Inter, system-ui, sans-serif";
 
       const startCoord =
-        Math.floor(((0 - vpt[5]) / zoom - wsT) / minor) * minor;
-      const endCoord = (hpx - vpt[5]) / zoom - wsT;
+        Math.floor(((0 - vpt[5] + OFFSET) / zoom - wsT) / minor) * minor;
+      const endCoord = (hpx - vpt[5] + OFFSET) / zoom - wsT;
 
       ctx.beginPath();
       for (let c = startCoord; c <= endCoord; c += minor) {
-        const sy = (c + wsT) * zoom + vpt[5];
+        const sy = (c + wsT) * zoom + vpt[5] - OFFSET;
         const isMajor = Math.round(c / minor) % 5 === 0;
         ctx.moveTo(isMajor ? 8 : 15, sy);
         ctx.lineTo(THICK, sy);
@@ -180,12 +197,15 @@ export const Rulers = ({ editor }: RulersProps) => {
   if (!visible) return null;
 
   // clic sul righello in alto → guida VERTICALE in quella X
+  // NB: rect è il bounding box del canvas del RIGHELLO, che è spostato di
+  // THICK px rispetto al canvas Fabric vero — va sommato THICK prima di
+  // togliere il pan (vpt[4]), stessa correzione applicata in draw().
   const onClickH = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = editor?.canvas;
     const vpt = canvas?.viewportTransform;
     if (!canvas || !vpt) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left - vpt[4]) / (vpt[0] || 1);
+    const x = (e.clientX - rect.left + THICK - vpt[4]) / (vpt[0] || 1);
     editor?.addGuide("v", x);
   };
 
@@ -195,25 +215,33 @@ export const Rulers = ({ editor }: RulersProps) => {
     const vpt = canvas?.viewportTransform;
     if (!canvas || !vpt) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const y = (e.clientY - rect.top - vpt[5]) / (vpt[3] || 1);
+    const y = (e.clientY - rect.top + THICK - vpt[5]) / (vpt[3] || 1);
     editor?.addGuide("h", y);
   };
 
+  // THICK guida sia il disegno (sopra) sia il posizionamento CSS qui sotto:
+  // un'unica fonte di verità, per non poter più disallineare i due lati
+  // come successo con l'offset a valori Tailwind fissi (bug 16/7).
   return (
     <>
       <canvas
         ref={hRef}
         onMouseDown={onClickH}
         title="Clic per aggiungere una guida verticale"
-        className="absolute top-0 left-[22px] right-0 h-[22px] w-[calc(100%-22px)] z-[45] cursor-crosshair select-none"
+        style={{ left: THICK, height: THICK, width: `calc(100% - ${THICK}px)` }}
+        className="absolute top-0 right-0 z-[45] cursor-crosshair select-none"
       />
       <canvas
         ref={vRef}
         onMouseDown={onClickV}
         title="Clic per aggiungere una guida orizzontale"
-        className="absolute top-[22px] left-0 bottom-0 w-[22px] h-[calc(100%-22px)] z-[45] cursor-crosshair select-none"
+        style={{ top: THICK, width: THICK, height: `calc(100% - ${THICK}px)` }}
+        className="absolute left-0 bottom-0 z-[45] cursor-crosshair select-none"
       />
-      <div className="absolute top-0 left-0 size-[22px] bg-white/95 border-b border-r border-[#E7E2F3] z-[46]" />
+      <div
+        style={{ width: THICK, height: THICK }}
+        className="absolute top-0 left-0 bg-white/95 border-b border-r border-[#E7E2F3] z-[46]"
+      />
     </>
   );
 };

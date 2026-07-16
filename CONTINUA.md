@@ -206,6 +206,59 @@ al foglio come gruppo modificabile (colore/opacità/specchia funzionano),
 nessun crash, nessun errore in console oltre ai soliti 401 di /demo senza
 login (attesi, non collegati alla feature).
 
+## Fatto (16/7/2026) — fix ancoraggi: offset righello + snap nel ridimensionamento
+Marco ha segnalato 4 problemi in un colpo solo, con screenshot dell'editor
+live: (1) lo zero del righello non parte dall'angolo del foglio, (2) nessun
+ancoraggio quando si ridimensiona un'immagine, (3) mancano gli ancoraggi
+centrali (foglio e oggetti), (4) "correggi tutti gli ancoraggi". Diagnosi
+e fix separati per ciascuno:
+
+1. **Offset di 22px sul righello** (src/features/editor/components/rulers.tsx).
+   Causa: il canvas del righello orizzontale è posizionato via CSS 22px
+   (=THICK) più a destra del canvas Fabric vero (per lasciare spazio al
+   righello verticale + all'angolo); quello verticale è 22px più in basso.
+   La matematica di disegno usava `vpt` (relativo all'origine del canvas
+   Fabric) SENZA compensare questo offset — il risultato: banda/tacche/zero
+   disegnati 22px oltre il vero bordo del foglio. Confermato misurando
+   `getBoundingClientRect()` reale dei due canvas (differenza esatta di
+   22px) e poi verificato al centesimo di pixel leggendo `vpt`/`ws.left`
+   veri via un hook di debug temporaneo (rimosso prima del commit):
+   differenza post-fix = 0.000px su entrambi gli assi. Approfittando del
+   giro, il valore THICK ora pilota anche lo style dei due `<canvas>`
+   (prima era duplicato a mano nelle classi Tailwind `left-[22px]` /
+   `top-[22px]`) — un'unica fonte di verità, per non poter più
+   disallineare i due lati in futuro.
+2. **Zero snap durante il ridimensionamento** (src/features/editor/utils/grid-guides.ts).
+   Causa: `initGridGuides` ascoltava solo `object:moving` e
+   `object:rotating` — mai `object:scaling`. Aggiunto `onScaling`, stessa
+   lista di bersagli di `onMoving` (bordi/centro del foglio, bordi/centro
+   degli altri oggetti — forme, testi, QR, immagini, tutti trattati allo
+   stesso modo perché il motore lavora su `getBoundingRect()` — guide,
+   griglia), ma applicata al bordo che si muove davvero (dedotto da
+   `transform.corner`: maniglie laterali muovono un solo asse, gli angoli
+   entrambi) invece che all'intero oggetto. LIMITE VOLUTO: oggetti ruotati
+   >0.5° non agganciano (scaleX/Y agiscono lungo gli assi locali
+   dell'oggetto quando è ruotato, non lungo schermo — agganciare comunque
+   avrebbe distorto la forma; meglio nessuno snap che uno che deforma).
+   Verificato con drag reale del mouse (non solo lettura del codice):
+   maniglia laterale (mr) trascinata a 3px dal bordo del foglio → scatto
+   ESATTO (distanza 0.000, non solo "vicino"); angolo + Shift (scala
+   libera) → scatto esatto su ENTRAMBI gli assi contemporaneamente
+   (distanza <3e-13, rumore di virgola mobile); angolo SENZA Shift (scala
+   proporzionale forzata da Fabric) → non forza uno scatto quando i due
+   bersagli sono geometricamente incompatibili con l'aspect ratio bloccato
+   (comportamento corretto, non un bug); oggetto ruotato 30° ridimensionato
+   → nessuna distorsione (skewX/Y restano 0, angolo invariato), conferma
+   che la protezione anti-rotazione funziona. Verificato anche visivamente:
+   le linee magenta appaiono sui bordi del foglio esattamente come durante
+   lo spostamento.
+3. **Ancoraggi centrali**: già presenti nel motore esistente per lo
+   spostamento (centro-foglio e centro-oggetto erano già nella lista
+   bersagli di `onMoving`) — verificato con drag reale che funzionavano
+   già prima di questo fix. La sensazione di "mancano" veniva quasi
+   certamente dal ridimensionamento (punto 2), dove non scattava NULLA:
+   risolto insieme al punto 2.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
   download — vedi #77 sopra, sospetto limite del solo automation testing ma
