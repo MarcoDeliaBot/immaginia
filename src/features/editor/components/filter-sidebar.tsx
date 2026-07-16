@@ -33,8 +33,8 @@ export const FilterSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Filters"
-        description="Apply a filter to selected image"
+        title="Filtri"
+        description="Preset e vignetta per le tue foto"
       />
       <ScrollArea>
         <div className="p-4 space-y-1 border-b">
@@ -49,6 +49,19 @@ export const FilterSidebar = ({
               {filter}
             </Button>
           ))}
+        </div>
+        <div className="p-4">
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => editor?.addVignette()}
+          >
+            ＋ Vignetta sul foglio
+          </Button>
+          <p className="text-[11px] text-muted-foreground mt-2">
+            Aggiunge un livello di vignettatura sopra tutto: regola
+            l&apos;opacità o eliminalo quando vuoi.
+          </p>
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

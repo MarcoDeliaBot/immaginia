@@ -125,7 +125,8 @@ const rebuildImageFilters = (image: fabric.Image) => {
   const filters: fabric.IBaseFilter[] = [];
   if (name && name !== "none") {
     const preset = createFilter(name);
-    if (preset) filters.push(preset);
+    if (Array.isArray(preset)) filters.push(...preset);
+    else if (preset) filters.push(preset);
   }
 
   const F = fabric.Image.filters as any;
@@ -664,6 +665,113 @@ const buildEditor = ({
     },
     getTextCurve: () => readCurve(selectedObjects[0]),
     savePngTransparent,
+    // ── Tipografia avanzata (#58) ──
+    changeCharSpacing: (value: number) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (isTextType(o.type)) (o as fabric.Textbox).set({ charSpacing: value });
+      });
+      canvas.requestRenderAll();
+    },
+    getActiveCharSpacing: () => {
+      const o = selectedObjects[0] as fabric.Textbox | undefined;
+      return o && isTextType(o.type) ? o.charSpacing ?? 0 : 0;
+    },
+    changeLineHeight: (value: number) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (isTextType(o.type)) (o as fabric.Textbox).set({ lineHeight: value });
+      });
+      canvas.requestRenderAll();
+    },
+    getActiveLineHeight: () => {
+      const o = selectedObjects[0] as fabric.Textbox | undefined;
+      return o && isTextType(o.type) ? o.lineHeight ?? 1.16 : 1.16;
+    },
+    toggleUppercase: () => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (!isTextType(o.type)) return;
+        const t = o as fabric.Textbox;
+        const cur = t.text ?? "";
+        t.set({ text: cur === cur.toUpperCase() ? cur.toLowerCase() : cur.toUpperCase() });
+      });
+      canvas.requestRenderAll();
+      save();
+    },
+    updateSelectedText: (value: string) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (isTextType(o.type)) (o as fabric.Textbox).set({ text: value });
+      });
+      canvas.requestRenderAll();
+      save();
+    },
+    // ── Elementi SVG (#63) ──
+    addSvg: (svg: string) => {
+      fabric.loadSVGFromString(svg, (objects, options) => {
+        if (!objects?.length) return;
+        const obj = fabric.util.groupSVGElements(objects, options);
+        obj.scaleToWidth(140);
+        addToCanvas(obj);
+      });
+    },
+    // ── Vignetta (#66): overlay a gradiente radiale sul foglio ──
+    addVignette: () => {
+      const ws = getWorkspace();
+      if (!ws) return;
+      const w = ws.width ?? 0;
+      const h = ws.height ?? 0;
+      const rect = new fabric.Rect({
+        left: ws.left ?? 0,
+        top: ws.top ?? 0,
+        width: w,
+        height: h,
+        name: "vignette",
+        fill: new fabric.Gradient({
+          type: "radial",
+          gradientUnits: "pixels",
+          coords: {
+            x1: w / 2, y1: h / 2, r1: Math.min(w, h) * 0.35,
+            x2: w / 2, y2: h / 2, r2: Math.max(w, h) * 0.78,
+          },
+          colorStops: [
+            { offset: 0, color: "rgba(0,0,0,0)" },
+            { offset: 1, color: "rgba(0,0,0,0.55)" },
+          ],
+        }) as unknown as string,
+      });
+      canvas.add(rect);
+      canvas.setActiveObject(rect);
+      canvas.requestRenderAll();
+    },
+    // ── Ridimensiona magico (#47): adatta anche gli elementi ──
+    changeSizeMagic: (value: { width: number; height: number }) => {
+      const ws = getWorkspace();
+      if (!ws) return;
+      const old = {
+        w: ws.width ?? 1,
+        h: ws.height ?? 1,
+        l: ws.left ?? 0,
+        t: ws.top ?? 0,
+      };
+      const sx = value.width / old.w;
+      const sy = value.height / old.h;
+      const s = Math.min(sx, sy); // gli elementi scalano uniformi, mai deformati
+
+      ws.set({ width: value.width, height: value.height });
+
+      canvas.getObjects().forEach((o) => {
+        if (o === ws || isGuide(o)) return;
+        o.set({
+          left: old.l + ((o.left ?? 0) - old.l) * sx,
+          top: old.t + ((o.top ?? 0) - old.t) * sy,
+          scaleX: (o.scaleX ?? 1) * s,
+          scaleY: (o.scaleY ?? 1) * s,
+        });
+        o.setCoords();
+      });
+
+      autoZoom();
+      canvas.requestRenderAll();
+      save();
+    },
     addImage: (value: string) => {
       fabric.Image.fromURL(
         value,
@@ -873,7 +981,15 @@ const buildEditor = ({
     changeFillColor: (value: string) => {
       setFillColor(value);
       canvas.getActiveObjects().forEach((object) => {
-        object.set({ fill: value });
+        // i gruppi (es. icone SVG) vanno colorati figlio per figlio
+        if (object.type === "group") {
+          (object as fabric.Group).forEachObject((child) =>
+            child.set({ fill: value }),
+          );
+          object.dirty = true;
+        } else {
+          object.set({ fill: value });
+        }
       });
       canvas.renderAll();
     },
@@ -1149,8 +1265,9 @@ const buildEditor = ({
 
       const value = selectedObject.get("fill") || fillColor;
 
-      // Currently, gradients & patterns are not supported
-      return value as string;
+      // Gradienti e pattern sono OGGETTI: i pannelli si aspettano una
+      // stringa (.toLowerCase, swatch attivi…) — mai farli trapelare.
+      return typeof value === "string" ? value : fillColor;
     },
     getActiveStrokeColor: () => {
       const selectedObject = selectedObjects[0];

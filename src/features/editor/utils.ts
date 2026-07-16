@@ -134,6 +134,28 @@ export const createFilter = (value: string) => {
         saturation: 0.7,
       });
       break;
+    // Duotone (#66): bianco/nero + tinta colore — palette Immaginia
+    case "duotone-viola":
+      // @ts-ignore
+      return [
+        new fabric.Image.filters.Grayscale(),
+        // @ts-ignore
+        new fabric.Image.filters.BlendColor({ color: "#7C3AED", mode: "tint", alpha: 0.75 }),
+      ];
+    case "duotone-fucsia":
+      // @ts-ignore
+      return [
+        new fabric.Image.filters.Grayscale(),
+        // @ts-ignore
+        new fabric.Image.filters.BlendColor({ color: "#C026D3", mode: "tint", alpha: 0.75 }),
+      ];
+    case "duotone-oro":
+      // @ts-ignore
+      return [
+        new fabric.Image.filters.Grayscale(),
+        // @ts-ignore
+        new fabric.Image.filters.BlendColor({ color: "#FFB13D", mode: "tint", alpha: 0.8 }),
+      ];
     default:
       effect = null;
       return;

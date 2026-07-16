@@ -19,6 +19,11 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { useGenerateImage } from "@/features/ai/api/use-generate-image";
 import { useWriteText } from "@/features/ai/api/use-write-text";
+import { useMagicDesign } from "@/features/ai/api/use-magic-design";
+import {
+  buildMagicDesign,
+  sanitizeSpec,
+} from "@/features/editor/utils/magic-design";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -31,7 +36,7 @@ interface AiSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-type Mode = "menu" | "genera" | "scrivi";
+type Mode = "menu" | "genera" | "scrivi" | "magic";
 
 const Action = ({
   icon: Icon,
@@ -68,10 +73,32 @@ export const AiSidebar = ({
   const { shouldBlock, triggerPaywall } = usePaywall();
   const generate = useGenerateImage();
   const write = useWriteText();
+  const magic = useMagicDesign();
 
   const [mode, setMode] = useState<Mode>("menu");
   const [imgPrompt, setImgPrompt] = useState("");
   const [txtPrompt, setTxtPrompt] = useState("");
+  const [magicPrompt, setMagicPrompt] = useState("");
+
+  // Magic Design (#43): l'AI progetta, il fallback locale garantisce
+  const applyMagic = (raw: unknown) => {
+    if (!editor) return;
+    const spec = sanitizeSpec(raw, magicPrompt);
+    buildMagicDesign(editor, spec);
+    toast.success("Progetto creato! Ogni pezzo è un livello modificabile ✨");
+    onChangeActiveTool("select");
+  };
+
+  const onMagic = (e: React.FormEvent) => {
+    e.preventDefault();
+    magic.mutate(
+      { prompt: magicPrompt },
+      {
+        onSuccess: (res) => applyMagic((res as any)?.data ?? null),
+        onError: () => applyMagic(null),
+      },
+    );
+  };
 
   const guard = () => {
     if (shouldBlock) {
@@ -141,6 +168,12 @@ export const AiSidebar = ({
             </div>
 
             <Action
+              icon={Sparkles}
+              title="Magic Design (beta)"
+              subtitle="Un progetto intero da una frase"
+              onClick={() => setMode("magic")}
+            />
+            <Action
               icon={ImagePlus}
               title="Genera immagine"
               subtitle="Dal testo, in pochi secondi"
@@ -170,6 +203,43 @@ export const AiSidebar = ({
               subtitle="Da verticale a orizzontale"
               onClick={() => toast("Espandi immagine: in arrivo ✨")}
             />
+          </div>
+        )}
+
+        {mode === "magic" && (
+          <div className="p-4 space-y-3">
+            <button
+              onClick={() => setMode("menu")}
+              className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground"
+            >
+              <ChevronLeft className="size-3" /> Magia AI
+            </button>
+            <form onSubmit={onMagic} className="space-y-3">
+              <Textarea
+                disabled={magic.isPending}
+                placeholder={'Es: "un post per un idraulico a Roma" oppure "promo -20% gelateria"'}
+                rows={5}
+                required
+                minLength={3}
+                value={magicPrompt}
+                onChange={(e) => setMagicPrompt(e.target.value)}
+              />
+              <p className="text-[11px] text-muted-foreground -mt-1">
+                L&apos;AI sceglie palette, titolo, sottotitolo e pulsante — e
+                li costruisce come livelli veri, tutti modificabili.
+              </p>
+              <Button
+                disabled={magic.isPending}
+                type="submit"
+                className="w-full grad-magia text-white hover:brightness-105"
+              >
+                {magic.isPending ? (
+                  <Loader className="size-4 animate-spin" />
+                ) : (
+                  "Crea il progetto ✨"
+                )}
+              </Button>
+            </form>
           </div>
         )}
 

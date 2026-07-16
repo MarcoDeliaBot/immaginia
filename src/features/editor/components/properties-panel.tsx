@@ -24,6 +24,8 @@ import {
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import { useWriteText } from "@/features/ai/api/use-write-text";
+import { useTranslateText } from "@/features/ai/api/use-translate-text";
 import { Hint } from "@/components/hint";
 
 import { cn } from "@/lib/utils";
@@ -79,6 +81,17 @@ export const PropertiesPanel = ({
   // upscale AI (#64)
   const [upscaling, setUpscaling] = useState(false);
   const [upMsg, setUpMsg] = useState("");
+  // tipografia (#58)
+  const [charSpacing, setCharSpacing] = useState(0);
+  const [lineHeight, setLineHeight] = useState(116);
+  // AI testo (#34, #29)
+  const rewrite = useWriteText();
+  const translate = useTranslateText();
+  const [lang, setLang] = useState("inglese");
+  const [aiMsg, setAiMsg] = useState("");
+  // OCR (#26)
+  const [ocrBusy, setOcrBusy] = useState(false);
+  const [ocrMsg, setOcrMsg] = useState("");
   // ritaglio (#59)
   const [, setCropTick] = useState(0);
 
@@ -105,7 +118,11 @@ export const PropertiesPanel = ({
     if (isText(selected.type) && editor) {
       setEffect(editor.getTextEffect());
       setCurve(editor.getTextCurve());
+      setCharSpacing(Math.round(editor.getActiveCharSpacing() / 10));
+      setLineHeight(Math.round(editor.getActiveLineHeight() * 100));
+      setAiMsg("");
     }
+    setOcrMsg("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
@@ -205,6 +222,72 @@ export const PropertiesPanel = ({
       setUpMsg("Non ci sono riuscito: riprova tra poco.");
     }
     setUpscaling(false);
+  };
+
+  const selectedText = () => {
+    const o = editor?.canvas.getActiveObject() as any;
+    return o && isText(o.type) ? (o.text as string) ?? "" : "";
+  };
+
+  const onRewrite = () => {
+    const text = selectedText();
+    if (!text.trim() || rewrite.isPending) return;
+    setAiMsg("Riscrivo…");
+    rewrite.mutate(
+      { prompt: text, kind: "rewrite" },
+      {
+        onSuccess: (res: any) => {
+          const out = res?.data;
+          if (out) { editor?.updateSelectedText(out); setAiMsg("Riscritto ✨"); }
+          else setAiMsg("Non ci sono riuscito, riprova.");
+        },
+        onError: () => setAiMsg("Serve l'accesso: funziona sul sito live."),
+      },
+    );
+  };
+
+  const onTranslate = () => {
+    const text = selectedText();
+    if (!text.trim() || translate.isPending) return;
+    setAiMsg("Traduco…");
+    translate.mutate(
+      { text, target: lang },
+      {
+        onSuccess: (res: any) => {
+          const out = res?.data;
+          if (out) { editor?.updateSelectedText(out); setAiMsg("Tradotto ✨"); }
+          else setAiMsg("Non ci sono riuscito, riprova.");
+        },
+        onError: () => setAiMsg("Serve l'accesso: funziona sul sito live."),
+      },
+    );
+  };
+
+  const onOcr = async () => {
+    const obj = editor?.canvas.getActiveObject() as any;
+    if (!obj || obj.type !== "image" || ocrBusy) return;
+    setOcrBusy(true);
+    setOcrMsg("Scarico il motore OCR (solo la prima volta)…");
+    try {
+      const OCR_CDN =
+        "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js";
+      // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
+      const T: any = await import(/* webpackIgnore: true */ OCR_CDN);
+      const worker = await T.createWorker(["ita", "eng"]);
+      setOcrMsg("Leggo il testo nell'immagine…");
+      const { data } = await worker.recognize(obj.getSrc());
+      await worker.terminate();
+      const text = (data?.text ?? "").trim();
+      if (text) {
+        editor?.addText(text, { fontSize: 36, width: 480 });
+        setOcrMsg("Testo estratto e aggiunto al foglio ✓");
+      } else {
+        setOcrMsg("Non ho trovato testo leggibile nell'immagine.");
+      }
+    } catch {
+      setOcrMsg("Non ci sono riuscito: riprova tra poco.");
+    }
+    setOcrBusy(false);
   };
 
   const currentColor = editor?.getActiveFillColor?.() ?? "#000000";
@@ -448,6 +531,102 @@ export const PropertiesPanel = ({
             </div>
           )}
 
+          {/* ── Tipografia avanzata (#58) ── */}
+          {isText(selected.type) && (
+            <div className="space-y-3">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Tipografia
+              </h4>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">Spaziatura lettere</span>
+                  <span className="text-[11px] text-muted-foreground tabular-nums">{charSpacing}</span>
+                </div>
+                <Slider
+                  value={[charSpacing]}
+                  min={-20}
+                  max={80}
+                  step={1}
+                  onValueChange={(v) => {
+                    setCharSpacing(v[0]);
+                    editor?.changeCharSpacing(v[0] * 10);
+                  }}
+                  onValueCommit={commit}
+                />
+              </div>
+              <div className="space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">Interlinea</span>
+                  <span className="text-[11px] text-muted-foreground tabular-nums">{(lineHeight / 100).toFixed(2)}</span>
+                </div>
+                <Slider
+                  value={[lineHeight]}
+                  min={60}
+                  max={250}
+                  step={2}
+                  onValueChange={(v) => {
+                    setLineHeight(v[0]);
+                    editor?.changeLineHeight(v[0] / 100);
+                  }}
+                  onValueCommit={commit}
+                />
+              </div>
+              <Button
+                variant="outline"
+                className="w-full justify-start gap-2 font-mono"
+                onClick={() => editor?.toggleUppercase()}
+              >
+                AA
+                <span className="font-sans font-normal text-xs text-muted-foreground">
+                  MAIUSCOLO / minuscolo
+                </span>
+              </Button>
+            </div>
+          )}
+
+          {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
+          {isText(selected.type) && (
+            <div className="space-y-2">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Azioni AI
+              </h4>
+              <Button
+                variant="outline"
+                className="w-full justify-start gap-2"
+                disabled={rewrite.isPending}
+                onClick={onRewrite}
+              >
+                <Sparkles className="size-4 text-primary" />
+                {rewrite.isPending ? "Riscrivo…" : "Riscrivi e migliora"}
+              </Button>
+              <div className="flex gap-1.5">
+                <select
+                  value={lang}
+                  onChange={(e) => setLang(e.target.value)}
+                  className="h-9 rounded-md border bg-transparent px-2 text-xs flex-1"
+                >
+                  <option value="inglese">Inglese</option>
+                  <option value="spagnolo">Spagnolo</option>
+                  <option value="francese">Francese</option>
+                  <option value="tedesco">Tedesco</option>
+                  <option value="portoghese">Portoghese</option>
+                  <option value="italiano">Italiano</option>
+                </select>
+                <Button
+                  variant="outline"
+                  className="gap-1.5"
+                  disabled={translate.isPending}
+                  onClick={onTranslate}
+                >
+                  {translate.isPending ? "…" : "Traduci"}
+                </Button>
+              </div>
+              {aiMsg && (
+                <p className="text-[11px] text-muted-foreground leading-snug">{aiMsg}</p>
+              )}
+            </div>
+          )}
+
           {selected.type === "image" && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
@@ -472,6 +651,18 @@ export const PropertiesPanel = ({
               </Button>
               {upMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">{upMsg}</p>
+              )}
+              <Button
+                variant="outline"
+                className="w-full justify-start gap-2"
+                disabled={ocrBusy}
+                onClick={onOcr}
+              >
+                <SquareSplitHorizontal className="size-4 text-primary rotate-90" />
+                {ocrBusy ? "Leggo…" : "Estrai testo (OCR)"}
+              </Button>
+              {ocrMsg && (
+                <p className="text-[11px] text-muted-foreground leading-snug">{ocrMsg}</p>
               )}
             </div>
           )}

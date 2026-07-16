@@ -75,6 +75,7 @@ export const SettingsSidebar = ({
   const [width, setWidth] = useState(initialWidth);
   const [height, setHeight] = useState(initialHeight);
   const [background, setBackground] = useState(initialBackground);
+  const [magic, setMagic] = useState(true); // #47: adatta anche gli elementi
 
   // stato griglia/guide letto dal motore, ri-sincronizzato sull'evento
   const [, setTick] = useState(0);
@@ -115,10 +116,13 @@ export const SettingsSidebar = ({
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    editor?.changeSize({
+    const value = {
       width: parseInt(width, 10),
       height: parseInt(height, 10),
-    });
+    };
+    // Ridimensiona magico (#47): scala e riposiziona anche gli elementi
+    if (magic) editor?.changeSizeMagic(value);
+    else editor?.changeSize(value);
   }
 
   const onClose = () => {
@@ -160,8 +164,11 @@ export const SettingsSidebar = ({
               onChange={(e) => changeWidth(e.target.value)}
             />
           </div>
+          <Toggle on={magic} onClick={() => setMagic(!magic)} icon={Magnet}>
+            Magico: adatta anche gli elementi
+          </Toggle>
           <Button type="submit" className="w-full">
-            Ridimensiona
+            {magic ? "Ridimensiona (magico)" : "Ridimensiona"}
           </Button>
         </form>
 

@@ -66,6 +66,9 @@ export const filters = [
   "resize",
   "saturation",
   "gamma",
+  "duotone-viola",
+  "duotone-fucsia",
+  "duotone-oro",
 ];
 
 export const fonts = [
@@ -84,6 +87,18 @@ export const fonts = [
   "Bookman",
   "Comic Sans MS",
   "Impact",
+  "Space Grotesk",
+  "Fraunces",
+  "Inter",
+  "Poppins",
+  "Montserrat",
+  "Playfair Display",
+  "Oswald",
+  "Lobster",
+  "Pacifico",
+  "Bebas Neue",
+  "Caveat",
+  "Abril Fatface",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",
@@ -293,6 +308,18 @@ export interface Editor {
   getTextCurve: () => number;
   // Export extra (#65)
   savePngTransparent: () => void;
+  // Tipografia avanzata (#58)
+  changeCharSpacing: (value: number) => void;
+  getActiveCharSpacing: () => number;
+  changeLineHeight: (value: number) => void;
+  getActiveLineHeight: () => number;
+  toggleUppercase: () => void;
+  updateSelectedText: (value: string) => void;
+  // Elementi (#63) + vignetta (#66)
+  addSvg: (svg: string) => void;
+  addVignette: () => void;
+  // Ridimensiona magico (#47)
+  changeSizeMagic: (value: { width: number; height: number }) => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

@@ -154,6 +154,65 @@ const app = new Hono()
       return c.json({ data: text ?? "" });
     },
   )
+  // Traduci (#29): testo → lingua scelta, via OpenRouter :free
+  .post(
+    "/translate",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        text: z.string().min(1),
+        target: z.string().min(2), // es. "inglese", "spagnolo"
+      }),
+    ),
+    async (c) => {
+      const { text, target } = c.req.valid("json");
+
+      const system =
+        "Sei un traduttore professionista. Rispondi SOLO con la " +
+        "traduzione richiesta, senza virgolette né note.";
+      const out = await openrouterChat(
+        `Traduci in ${target} il seguente testo:\n\n${text}`,
+        system,
+      );
+      return c.json({ data: out ?? "" });
+    },
+  )
+  // Magic Design v1 (#43): una frase → specifica JSON del progetto.
+  // Il client costruisce il design con i livelli; se l'AI non risponde,
+  // usa un fallback deterministico locale (il design nasce comunque).
+  .post(
+    "/magic-design",
+    verifyAuth(),
+    zValidator("json", z.object({ prompt: z.string().min(2) })),
+    async (c) => {
+      const { prompt } = c.req.valid("json");
+
+      const system =
+        "Sei un art director esperto di social media. Rispondi SOLO con un " +
+        "oggetto JSON valido, senza markdown né spiegazioni.";
+      const user =
+        `Progetta un post social per: "${prompt}". ` +
+        `Rispondi con JSON con ESATTAMENTE queste chiavi: ` +
+        `headline (max 5 parole, italiano, d'impatto), ` +
+        `subhead (max 12 parole, italiano), ` +
+        `cta (max 3 parole, italiano), ` +
+        `palette (oggetto con bg, primary, accent, text: colori esadecimali armoniosi e leggibili su bg), ` +
+        `style (uno tra "bold","elegant","playful"), ` +
+        `imagePrompt (descrizione in inglese per un'immagine di sfondo, max 15 parole).`;
+
+      const raw = await openrouterChat(user, system);
+      try {
+        const start = raw?.indexOf("{") ?? -1;
+        const end = raw?.lastIndexOf("}") ?? -1;
+        if (start < 0 || end <= start) throw new Error("no json");
+        const spec = JSON.parse(raw!.slice(start, end + 1));
+        return c.json({ data: spec });
+      } catch {
+        return c.json({ data: null });
+      }
+    },
+  )
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
   // il modello LaMa (tecnica: repo MIT D-Ogi/WatermarkRemover-AI) ricostruisce
