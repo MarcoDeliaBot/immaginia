@@ -44,6 +44,7 @@ export const PropertiesPanel = ({
   const [w, setW] = useState("0");
   const [h, setH] = useState("0");
   const [opacity, setOpacity] = useState(100);
+  const [angle, setAngle] = useState("0");
 
   useEffect(() => {
     if (!selected) return;
@@ -52,7 +53,24 @@ export const PropertiesPanel = ({
     setW(String(Math.round(selected.getScaledWidth())));
     setH(String(Math.round(selected.getScaledHeight())));
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
+    setAngle(String(Math.round(selected.angle ?? 0)));
   }, [selected]);
+
+  // Aggiorna il grado in tempo reale mentre ruoti
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const onRotate = () => {
+      const o = canvas.getActiveObject();
+      if (o) setAngle(String(Math.round(o.angle ?? 0)));
+    };
+    canvas.on("object:rotating", onRotate);
+    canvas.on("object:modified", onRotate);
+    return () => {
+      canvas.off("object:rotating", onRotate);
+      canvas.off("object:modified", onRotate);
+    };
+  }, [editor]);
 
   const render = () => {
     selected?.setCoords();
@@ -71,6 +89,12 @@ export const PropertiesPanel = ({
     const nh = Number(h);
     if (nw > 0 && selected.width) selected.set({ scaleX: nw / selected.width });
     if (nh > 0 && selected.height) selected.set({ scaleY: nh / selected.height });
+    render();
+  };
+
+  const applyAngle = () => {
+    if (!selected) return;
+    selected.rotate((((Number(angle) || 0) % 360) + 360) % 360);
     render();
   };
 
@@ -102,6 +126,23 @@ export const PropertiesPanel = ({
               <Field label="Y" value={y} onChange={setY} onCommit={applyPos} />
               <Field label="L" value={w} onChange={setW} onCommit={applySize} />
               <Field label="A" value={h} onChange={setH} onCommit={applySize} />
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              Rotazione
+            </h4>
+            <div className="grid grid-cols-2 gap-2 items-center">
+              <Field
+                label="°"
+                value={angle}
+                onChange={setAngle}
+                onCommit={applyAngle}
+              />
+              <span className="text-[11px] text-muted-foreground px-1">
+                Scatti ogni 15°
+              </span>
             </div>
           </div>
 

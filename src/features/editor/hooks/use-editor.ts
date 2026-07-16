@@ -34,6 +34,68 @@ import { useCanvasEvents } from "@/features/editor/hooks/use-canvas-events";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useLoadState } from "@/features/editor/hooks/use-load-state";
 
+// ── Rotazione intuitiva: icona a freccine sulla maniglia + scatti "stop and go"
+// ogni 15° (così si ferma a 45°, 90°, ecc.). Eseguito una volta sola.
+let __rotationReady = false;
+function setupRotationControl() {
+  if (__rotationReady || typeof window === "undefined") return;
+  __rotationReady = true;
+
+  (fabric.Object.prototype as any).snapAngle = 15;
+  (fabric.Object.prototype as any).snapThreshold = 8;
+
+  const mtr = (fabric.Object.prototype.controls as any)?.mtr;
+  if (!mtr) return;
+
+  mtr.render = function (
+    ctx: CanvasRenderingContext2D,
+    left: number,
+    top: number,
+  ) {
+    ctx.save();
+    ctx.translate(left, top);
+
+    // pastiglia bianca
+    ctx.beginPath();
+    ctx.arc(0, 0, 11, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "rgba(26,21,51,0.22)";
+    ctx.shadowBlur = 4;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#E7E2F0";
+    ctx.stroke();
+
+    // freccia circolare (icona di rotazione)
+    ctx.strokeStyle = "#7C3AED";
+    ctx.fillStyle = "#7C3AED";
+    ctx.lineWidth = 1.7;
+    ctx.lineCap = "round";
+    const end = Math.PI * 1.95;
+    ctx.beginPath();
+    ctx.arc(0, 0, 5, Math.PI * 0.55, end);
+    ctx.stroke();
+
+    // punta della freccia (tangente alla fine dell'arco)
+    const ex = Math.cos(end) * 5;
+    const ey = Math.sin(end) * 5;
+    ctx.save();
+    ctx.translate(ex, ey);
+    ctx.rotate(end + Math.PI / 2);
+    ctx.beginPath();
+    ctx.moveTo(0, -3.2);
+    ctx.lineTo(3, 2);
+    ctx.lineTo(-3, 2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.restore();
+  };
+}
+setupRotationControl();
+
 const buildEditor = ({
   save,
   undo,
