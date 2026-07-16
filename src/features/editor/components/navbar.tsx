@@ -64,6 +64,32 @@ export const Navbar = ({
   const isError = currentStatus === "error";
   const isPending = currentStatus === "pending";
 
+  // Apri PDF (#28): input nativo (niente librerie), prima pagina sul foglio
+  const openPdfPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".pdf,application/pdf";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      const t = toast.loading("Apro il PDF…");
+      try {
+        const { pdfFirstPageToDataUrl } = await import("@/lib/pdf-import");
+        const { dataUrl, pages } = await pdfFirstPageToDataUrl(file);
+        editor?.addImage(dataUrl);
+        toast.success(
+          pages > 1
+            ? `Pagina 1 di ${pages} aggiunta al foglio`
+            : "PDF aggiunto al foglio",
+          { id: t },
+        );
+      } catch {
+        toast.error("Non sono riuscito ad aprire questo PDF", { id: t });
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -110,6 +136,18 @@ export const Navbar = ({
                 <p>Apri</p>
                 <p className="text-xs text-muted-foreground">
                   Apri un file JSON
+                </p>
+              </div>
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => openPdfPicker()}
+              className="flex items-center gap-x-2"
+            >
+              <CiFileOn className="size-8" />
+              <div>
+                <p>Apri PDF</p>
+                <p className="text-xs text-muted-foreground">
+                  La prima pagina diventa un&apos;immagine sul foglio
                 </p>
               </div>
             </DropdownMenuItem>
