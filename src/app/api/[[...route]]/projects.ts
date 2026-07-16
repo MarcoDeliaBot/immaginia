@@ -5,36 +5,9 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
-import { projects, projectsInsertSchema, users } from "@/db/schema";
-import templatesSeed from "@/data/templates-seed.json";
+import { projects, projectsInsertSchema } from "@/db/schema";
 
 const app = new Hono()
-  // SEED ONE-SHOT (rimosso dopo l'uso): carica i template originali della fabbrica
-  .get("/seed-templates", async (c) => {
-    if (c.req.query("key") !== "seed-tpl-2026") {
-      return c.json({ error: "forbidden" }, 403);
-    }
-    const [firstUser] = await db.select().from(users).limit(1);
-    if (!firstUser) return c.json({ error: "no-user" });
-    const now = new Date();
-    const rows = (templatesSeed as Array<{
-      name: string; json: string; width: number; height: number;
-      thumbnailUrl: string; isPro: boolean;
-    }>).map((t) => ({
-      name: t.name,
-      userId: firstUser.id,
-      json: t.json,
-      width: t.width,
-      height: t.height,
-      thumbnailUrl: t.thumbnailUrl,
-      isTemplate: true,
-      isPro: t.isPro,
-      createdAt: now,
-      updatedAt: now,
-    }));
-    await db.insert(projects).values(rows);
-    return c.json({ seeded: rows.length });
-  })
   .get(
     "/templates",
     verifyAuth(),
