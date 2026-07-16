@@ -9,6 +9,7 @@ import {
   Settings,
   Shapes,
   Sparkles,
+  Sticker,
   Type,
 } from "lucide-react";
 
@@ -50,6 +51,12 @@ export const Sidebar = ({
           label="Forme"
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
+        />
+        <SidebarItem
+          icon={Sticker}
+          label="Sticker"
+          isActive={activeTool === "stickers"}
+          onClick={() => onChangeActiveTool("stickers")}
         />
         <SidebarItem
           icon={Pencil}

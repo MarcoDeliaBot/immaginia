@@ -165,6 +165,47 @@ screenshot di Marco, dove appariva tagliata in alto): screenshot puliti
 già fatti in questa sessione per #77 confermano che è integra — il taglio
 era solo nella cattura dello screenshot di Marco, non un bug nostro.
 
+## Fatto (16/7/2026) — #69 Sticker/illustrazioni
+Nuovo pannello "Sticker" (icona propria nella barra a sinistra, tra Forme
+e Disegna): 101 illustrazioni vettoriali multicolore, ricercabili in
+italiano ("natale", "gatto", "computer"…) e filtrabili per 9 categorie.
+1. **Licenza verificata sulla fonte primaria PRIMA di includerle** (regola
+   #2): clonato il repository ufficiale di Vijay Verma
+   (github.com/realvjy/illlustrations, illlustrations.co) e letto il file
+   di licenza direttamente — MIT, "free for both personal and commercial
+   use". Scartata invece unDraw nonostante sia la prima idea (e la prima
+   suggerita nel task originale): la sua licenza vieta esplicitamente di
+   "distribute the assets in packs or otherwise", troppo ambiguo per un
+   editor che lascia scaricare/esportare quello che ci metti sopra — non
+   valeva il rischio. Nota di provenienza completa in
+   `public/stickers/LICENSE.md`.
+2. Dati (src/features/editor/data/stickers.ts): tutti i 101 file mappati a
+   mano a etichetta italiana + categoria + parole chiave — non i nomi
+   originali inglesi tipo "day22-owl". Verificato via script che ogni voce
+   del file dati corrisponde esattamente a un file su disco (101=101,
+   zero mancanti, zero orfani, zero duplicati).
+3. UI (sticker-sidebar.tsx): stesso pattern della libreria Icone (#63) ma
+   con ricerca + filtri categoria dato il volume (101 vs 48). Le SVG
+   restano file statici in public/stickers/ (leggeri, cache del browser
+   sulle miniature `<img>`), il markup viene letto (`fetch` + `.text()`)
+   solo al click per passarlo a `editor.addSvg` — stesso motore già usato
+   dalle icone, nessun codice nuovo nel motore dell'editor.
+4. **Limite onestamente da segnalare**: queste illustrazioni sono "scene"
+   complete con un rettangolo di sfondo colorato incluso nell'SVG stesso
+   (fa parte dell'opera originale, non è un difetto — es. il gufo ha uno
+   sfondo notte), quindi NON sono sticker trasparenti in senso stretto
+   come le Icone (#63). Chi vuole isolare solo il soggetto può separare il
+   gruppo (Ctrl+Shift+G, funzione già esistente) e cancellare lo sfondo a
+   mano. Vanno bene così per badge/card decorative su volantini e post,
+   meno per sovrapposizioni trasparenti pure.
+Verificato con playwright: pannello si apre, ricerca "natale" → 7
+risultati esatti (santa, renna, pupazzo di neve, pallina, campanella,
+regalo, buon natale), filtro categoria "Animali" → 7 esatti (gufo, pesce
+abisso, piranha, balena, cane, gatto, lumaca), click aggiunge lo sticker
+al foglio come gruppo modificabile (colore/opacità/specchia funzionano),
+nessun crash, nessun errore in console oltre ai soliti 401 di /demo senza
+login (attesi, non collegati alla feature).
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
   download — vedi #77 sopra, sospetto limite del solo automation testing ma
