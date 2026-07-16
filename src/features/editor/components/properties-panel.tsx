@@ -60,6 +60,13 @@ const typeLabel = (t?: string) => {
   return "Forma";
 };
 
+// nome personalizzato (rinominato nei Livelli) oppure etichetta per tipo
+const displayLabel = (o?: any) => {
+  const custom = o?.label;
+  if (typeof custom === "string" && custom.trim()) return custom.slice(0, 28);
+  return typeLabel(o?.type);
+};
+
 export const PropertiesPanel = ({
   editor,
   onChangeActiveTool,
@@ -330,7 +337,7 @@ export const PropertiesPanel = ({
       {!cropping && selected && !!(selected as any).locked && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-            🔒 {typeLabel(selected.type)} bloccato
+            🔒 {displayLabel(selected)} bloccato
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Questo elemento è bloccato: non si sposta, non si scala, non si
@@ -349,7 +356,7 @@ export const PropertiesPanel = ({
       {!cropping && selected && !(selected as any).locked && (
         <div className="p-4 space-y-5">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-            {typeLabel(selected.type)}
+            {displayLabel(selected)}
           </span>
 
           <div className="space-y-3">
@@ -378,7 +385,7 @@ export const PropertiesPanel = ({
                 onCommit={applyAngle}
               />
               <span className="text-[11px] text-muted-foreground px-1">
-                Scatti ogni 15°
+                Scatti 15° · <b>Shift</b> = mano libera
               </span>
             </div>
           </div>

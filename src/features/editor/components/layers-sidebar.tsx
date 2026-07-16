@@ -9,6 +9,7 @@ import {
   ImageIcon,
   Lock,
   LockOpen,
+  Pencil,
   Square,
   Type,
 } from "lucide-react";
@@ -30,6 +31,10 @@ const isText = (t?: string) =>
   t === "textbox" || t === "i-text" || t === "text";
 
 const labelFor = (o: fabric.Object): string => {
+  // nome personalizzato dell'utente (doppio clic per rinominare)
+  const custom = (o as any).label;
+  if (typeof custom === "string" && custom.trim()) return custom.slice(0, 40);
+
   if (isText(o.type)) {
     // @ts-ignore — i testi hanno .text
     const t: string = o.text ?? "";
@@ -55,7 +60,26 @@ export const LayersSidebar = ({
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
 
+  // rinomina livello (doppio clic sul nome)
+  const [editing, setEditing] = useState<fabric.Object | null>(null);
+  const [editValue, setEditValue] = useState("");
+
   const canvas = editor?.canvas;
+
+  const startRename = (o: fabric.Object) => {
+    setEditing(o);
+    setEditValue(labelFor(o));
+  };
+
+  const commitRename = () => {
+    if (!editing) return;
+    const v = editValue.trim();
+    (editing as any).label = v || undefined;
+    setEditing(null);
+    // persiste il nome nel progetto (label è in JSON_KEYS)
+    canvas?.fire("object:modified", {});
+    refresh();
+  };
   // Dall'alto verso il basso (l'ultimo aggiunto in cima), esclusi foglio e guide
   const objects = canvas
     ? canvas.getObjects().filter((o) => o.name !== "clip" && o.name !== "guide").reverse()
@@ -136,19 +160,51 @@ export const LayersSidebar = ({
                 >
                   <Icon className="size-3.5" />
                 </span>
-                <span
-                  className={cn(
-                    "flex-1 text-[13px] truncate",
-                    isActive && "text-primary font-medium",
-                    !o.visible && "opacity-40 line-through",
-                  )}
-                >
-                  {labelFor(o)}
-                </span>
+                {editing === o ? (
+                  <input
+                    autoFocus
+                    value={editValue}
+                    onChange={(e) => setEditValue(e.target.value)}
+                    onClick={(e) => e.stopPropagation()}
+                    onBlur={commitRename}
+                    onKeyDown={(e) => {
+                      e.stopPropagation();
+                      if (e.key === "Enter") commitRename();
+                      if (e.key === "Escape") setEditing(null);
+                    }}
+                    maxLength={40}
+                    className="flex-1 text-[13px] bg-white border border-primary/50 rounded px-1.5 py-0.5 outline-none min-w-0"
+                  />
+                ) : (
+                  <span
+                    onDoubleClick={(e) => {
+                      e.stopPropagation();
+                      startRename(o);
+                    }}
+                    title="Doppio clic per rinominare"
+                    className={cn(
+                      "flex-1 text-[13px] truncate",
+                      isActive && "text-primary font-medium",
+                      !o.visible && "opacity-40 line-through",
+                    )}
+                  >
+                    {labelFor(o)}
+                  </span>
+                )}
                 {locked && (
                   <Lock className="size-3 text-primary shrink-0" />
                 )}
                 <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      startRename(o);
+                    }}
+                    className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
+                    aria-label="Rinomina livello"
+                  >
+                    <Pencil className="size-3.5" />
+                  </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation();

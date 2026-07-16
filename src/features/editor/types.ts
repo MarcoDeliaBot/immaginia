@@ -39,7 +39,8 @@ export const JSON_KEYS = [
   "adjust",
   "textEffect",
   "effectBaseFill",
-  "curve"
+  "curve",
+  "label"
 ];
 
 export const filters = [

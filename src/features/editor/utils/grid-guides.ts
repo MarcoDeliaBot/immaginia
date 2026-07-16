@@ -146,6 +146,8 @@ export const initGridGuides = (
 ) => {
   const active: { v: number[]; h: number[] } = { v: [], h: [] };
   let raiseQueued = false;
+  // badge coi gradi durante la rotazione (Shift = mano libera)
+  const rot = { active: false, angle: 0, x: 0, y: 0 };
 
   const clearTop = () => {
     if (canvas.isDrawingMode) return;
@@ -210,6 +212,34 @@ export const initGridGuides = (
         strokeLines(ys, false, false);
       }
       ctx.restore();
+    }
+
+    // — badge dei gradi mentre ruoti ("42°"), vicino al cursore
+    if (rot.active) {
+      const label = `${rot.angle}°`;
+      const fs = 12 / zoom;
+      ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+      const tw = ctx.measureText(label).width;
+      const padX = 7 / zoom;
+      const bh = 20 / zoom;
+      const bx = rot.x + 16 / zoom;
+      const by = rot.y - 30 / zoom;
+      const bw = tw + padX * 2;
+      const r = 6 / zoom;
+
+      ctx.beginPath();
+      ctx.moveTo(bx + r, by);
+      ctx.arcTo(bx + bw, by, bx + bw, by + bh, r);
+      ctx.arcTo(bx + bw, by + bh, bx, by + bh, r);
+      ctx.arcTo(bx, by + bh, bx, by, r);
+      ctx.arcTo(bx, by, bx + bw, by, r);
+      ctx.closePath();
+      ctx.fillStyle = "rgba(26,21,51,0.92)";
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textBaseline = "middle";
+      ctx.fillText(label, bx + padX, by + bh / 2);
     }
 
     // — linee magenta della calamita (guide intelligenti)
@@ -353,10 +383,33 @@ export const initGridGuides = (
   };
 
   const onMouseUp = () => {
-    if (active.v.length || active.h.length) {
+    if (active.v.length || active.h.length || rot.active) {
       active.v = [];
       active.h = [];
+      rot.active = false;
       canvas.requestRenderAll();
+    }
+  };
+
+  // Rotazione: scatti ogni 15° di default, Shift premuto = mano libera.
+  // snapAngle viene letto da Fabric a ogni movimento: aggiornarlo qui
+  // lo rende dinamico. Il badge mostra i gradi correnti vicino al cursore.
+  const onRotating = (e: fabric.IEvent) => {
+    const t = e.target;
+    if (!t) return;
+    const me = e.e as MouseEvent | undefined;
+    (t as any).snapAngle = me?.shiftKey ? 0 : 15;
+
+    rot.active = true;
+    rot.angle = Math.round(t.angle ?? 0);
+    const p = (e as any).pointer;
+    if (p) {
+      rot.x = p.x;
+      rot.y = p.y;
+    } else {
+      const c = t.getCenterPoint();
+      rot.x = c.x;
+      rot.y = c.y;
     }
   };
 
@@ -391,6 +444,7 @@ export const initGridGuides = (
   canvas.on("before:render", clearTop);
   canvas.on("after:render", drawOverlay);
   canvas.on("object:moving", onMoving);
+  canvas.on("object:rotating", onRotating);
   canvas.on("mouse:up", onMouseUp);
   canvas.on("object:added", onAdded);
 
@@ -398,6 +452,7 @@ export const initGridGuides = (
     canvas.off("before:render", clearTop);
     canvas.off("after:render", drawOverlay);
     canvas.off("object:moving", onMoving);
+    canvas.off("object:rotating", onRotating);
     canvas.off("mouse:up", onMouseUp);
     canvas.off("object:added", onAdded);
   };
