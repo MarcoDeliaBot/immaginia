@@ -19,6 +19,8 @@ import {
   FONT_WEIGHT,
   FONT_SIZE,
   JSON_KEYS,
+  ImageAdjust,
+  DEFAULT_ADJUST,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import { 
@@ -34,6 +36,14 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
+import {
+  applyTextEffect,
+  applyCurve,
+  getTextEffect as readTextEffect,
+  getCurve as readCurve,
+  TextEffect,
+} from "@/features/editor/utils/text-effects";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -103,6 +113,32 @@ function setupRotationControl() {
 }
 setupRotationControl();
 
+// Ricostruisce la catena filtri di un'immagine: preset + regolazioni live.
+// Persistenza gratis: Fabric serializza `filters` da solo nel JSON.
+const rebuildImageFilters = (image: fabric.Image) => {
+  const name = (image as any).filterName as string | undefined;
+  const adj: ImageAdjust = {
+    ...DEFAULT_ADJUST,
+    ...(((image as any).adjust as ImageAdjust) ?? {}),
+  };
+
+  const filters: fabric.IBaseFilter[] = [];
+  if (name && name !== "none") {
+    const preset = createFilter(name);
+    if (preset) filters.push(preset);
+  }
+
+  const F = fabric.Image.filters as any;
+  if (adj.brightness) filters.push(new F.Brightness({ brightness: adj.brightness }));
+  if (adj.contrast) filters.push(new F.Contrast({ contrast: adj.contrast }));
+  if (adj.saturation) filters.push(new F.Saturation({ saturation: adj.saturation }));
+  if (adj.hue) filters.push(new F.HueRotation({ rotation: adj.hue }));
+  if (adj.blur) filters.push(new F.Blur({ blur: adj.blur }));
+
+  image.filters = filters as any;
+  image.applyFilters();
+};
+
 const buildEditor = ({
   save,
   undo,
@@ -128,6 +164,7 @@ const buildEditor = ({
   smartRef,
   rulersRef,
   guidesLockedRef,
+  cropRef,
 }: BuildEditorProps): Editor => {
   const generateSaveOptions = () => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
@@ -166,13 +203,43 @@ const buildEditor = ({
     autoZoom();
   };
 
+  // SVG VETTORIALE VERO (#65) — prima scaricava un PNG rinominato .svg.
+  // Gratis da noi, Canva lo tiene nel piano Pro.
   const saveSvg = () => {
+    const ws = getWorkspace() as fabric.Rect;
+
+    const svg = withGuidesHidden(() =>
+      (canvas as any).toSVG({
+        width: `${ws.width ?? 0}`,
+        height: `${ws.height ?? 0}`,
+        viewBox: {
+          x: ws.left ?? 0,
+          y: ws.top ?? 0,
+          width: ws.width ?? 0,
+          height: ws.height ?? 0,
+        },
+      }),
+    );
+
+    const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    downloadFile(dataUrl, "svg");
+  };
+
+  // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
+  const savePngTransparent = () => {
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+    const ws = getWorkspace();
+    const prevFill = ws?.fill;
+    const prevShadow = ws?.shadow;
+    ws?.set({ fill: "", shadow: undefined });
+
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
-    downloadFile(dataUrl, "svg");
+    ws?.set({ fill: prevFill, shadow: prevShadow as fabric.Shadow });
+    canvas.renderAll();
+    downloadFile(dataUrl, "png");
     autoZoom();
   };
 
@@ -531,16 +598,72 @@ const buildEditor = ({
       const objects = canvas.getActiveObjects();
       objects.forEach((object) => {
         if (object.type === "image") {
-          const imageObject = object as fabric.Image;
-
-          const effect = createFilter(value);
-
-          imageObject.filters = effect ? [effect] : [];
-          imageObject.applyFilters();
-          canvas.renderAll();
+          (object as any).filterName = value;
+          rebuildImageFilters(object as fabric.Image);
         }
       });
+      canvas.renderAll();
     },
+    changeImageAdjust: (patch: Partial<ImageAdjust>) => {
+      canvas.getActiveObjects().forEach((object) => {
+        if (object.type === "image") {
+          const current = {
+            ...DEFAULT_ADJUST,
+            ...((object as any).adjust ?? {}),
+          };
+          (object as any).adjust = { ...current, ...patch };
+          rebuildImageFilters(object as fabric.Image);
+        }
+      });
+      canvas.renderAll();
+    },
+    getImageAdjust: (): ImageAdjust => {
+      const o = selectedObjects[0];
+      return { ...DEFAULT_ADJUST, ...(((o as any)?.adjust as ImageAdjust) ?? {}) };
+    },
+    flipHorizontal: () => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (!isGuide(o) && !isLocked(o)) o.set("flipX", !o.flipX);
+      });
+      canvas.renderAll();
+      save();
+    },
+    flipVertical: () => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (!isGuide(o) && !isLocked(o)) o.set("flipY", !o.flipY);
+      });
+      canvas.renderAll();
+      save();
+    },
+    startCrop: () => {
+      if (cropRef.current) return;
+      const obj = canvas.getActiveObject();
+      if (!obj || obj.type !== "image" || isLocked(obj)) return;
+      cropRef.current = beginCrop(canvas, obj as fabric.Image, () => {
+        cropRef.current = null;
+        canvas.fire("crop:changed" as any);
+      });
+      canvas.fire("crop:changed" as any);
+    },
+    applyCrop: () => cropRef.current?.apply(),
+    cancelCrop: () => cropRef.current?.cancel(),
+    isCropping: () => !!cropRef.current,
+    setTextEffect: (effect: TextEffect) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (isTextType(o.type) && !isLocked(o)) applyTextEffect(o, effect);
+      });
+      canvas.requestRenderAll();
+      save();
+    },
+    getTextEffect: () => readTextEffect(selectedObjects[0]),
+    setTextCurve: (amount: number) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (isTextType(o.type) && !isLocked(o)) applyCurve(o, amount);
+      });
+      canvas.requestRenderAll();
+    },
+    getTextCurve: () => readCurve(selectedObjects[0]),
+    savePngTransparent,
     addImage: (value: string) => {
       fabric.Image.fromURL(
         value,
@@ -1092,6 +1215,7 @@ export const useEditor = ({
   const smartRef = useRef(true);
   const rulersRef = useRef(true);
   const guidesLockedRef = useRef(false);
+  const cropRef = useRef<CropController | null>(null);
 
   useWindowEvents();
 
@@ -1166,6 +1290,7 @@ export const useEditor = ({
         smartRef,
         rulersRef,
         guidesLockedRef,
+        cropRef,
       });
     }
 

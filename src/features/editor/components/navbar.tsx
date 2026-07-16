@@ -220,6 +220,18 @@ export const Navbar = ({
               </DropdownMenuItem>
               <DropdownMenuItem
                 className="flex items-center gap-x-2"
+                onClick={() => editor?.savePngTransparent()}
+              >
+                <CiFileOn className="size-8" />
+                <div>
+                  <p>PNG trasparente</p>
+                  <p className="text-xs text-muted-foreground">
+                    Senza sfondo — su Canva è Pro, qui gratis
+                  </p>
+                </div>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className="flex items-center gap-x-2"
                 onClick={() => editor?.saveJpg()}
               >
                 <CiFileOn className="size-8" />

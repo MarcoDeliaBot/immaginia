@@ -3,8 +3,27 @@ import { ITextboxOptions } from "fabric/fabric-impl";
 import * as material from "material-colors";
 
 import type { GridState } from "@/features/editor/utils/grid-guides";
+import type { TextEffect } from "@/features/editor/utils/text-effects";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
+export type { TextEffect } from "@/features/editor/utils/text-effects";
+
+// Regolazioni foto live (#59) — pannello "Ritocco"
+export interface ImageAdjust {
+  brightness: number;
+  contrast: number;
+  saturation: number;
+  hue: number;
+  blur: number;
+}
+
+export const DEFAULT_ADJUST: ImageAdjust = {
+  brightness: 0,
+  contrast: 0,
+  saturation: 0,
+  hue: 0,
+  blur: 0,
+};
 
 export const JSON_KEYS = [
   "name",
@@ -15,7 +34,12 @@ export const JSON_KEYS = [
   "editable",
   "extensionType",
   "extension",
-  "locked"
+  "locked",
+  "filterName",
+  "adjust",
+  "textEffect",
+  "effectBaseFill",
+  "curve"
 ];
 
 export const filters = [
@@ -214,6 +238,7 @@ export type BuildEditorProps = {
   smartRef: React.MutableRefObject<boolean>;
   rulersRef: React.MutableRefObject<boolean>;
   guidesLockedRef: React.MutableRefObject<boolean>;
+  cropRef: React.MutableRefObject<import("@/features/editor/utils/crop").CropController | null>;
 };
 
 export type AlignDirection =
@@ -252,6 +277,22 @@ export interface Editor {
   canUngroup: () => boolean;
   toggleLock: () => void;
   isSelectionLocked: () => boolean;
+  // Ritocco foto (#59)
+  changeImageAdjust: (patch: Partial<ImageAdjust>) => void;
+  getImageAdjust: () => ImageAdjust;
+  flipHorizontal: () => void;
+  flipVertical: () => void;
+  startCrop: () => void;
+  applyCrop: () => void;
+  cancelCrop: () => void;
+  isCropping: () => boolean;
+  // Effetti testo (#57)
+  setTextEffect: (effect: TextEffect) => void;
+  getTextEffect: () => TextEffect;
+  setTextCurve: (amount: number) => void;
+  getTextCurve: () => number;
+  // Export extra (#65)
+  savePngTransparent: () => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

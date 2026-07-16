@@ -1,6 +1,7 @@
 import { fabric } from "fabric";
 
 import { applyLockProps } from "@/features/editor/utils/lock";
+import { applyCurve } from "@/features/editor/utils/text-effects";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Griglia, guide e "calamita" (snap) — motore condiviso da #55 e #56.
@@ -374,6 +375,13 @@ export const initGridGuides = (
     if (isGuide(t)) applyGuideProps(t);
     // ri-applica il blocco dopo load JSON / undo / redo / paste
     if ((t as any).locked) applyLockProps(t, true);
+    // ri-applica la curva del testo (il path non sempre sopravvive al JSON)
+    if (
+      (t as any).curve &&
+      (t.type === "textbox" || t.type === "text" || t.type === "i-text")
+    ) {
+      applyCurve(t, Number((t as any).curve) || 0);
+    }
     if (!raiseQueued) {
       raiseQueued = true;
       queueMicrotask(raiseGuides);

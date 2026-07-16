@@ -8,11 +8,22 @@ import {
   AlignStartHorizontal,
   AlignStartVertical,
   AlignVerticalDistributeCenter,
+  Crop,
+  FlipHorizontal2,
+  FlipVertical2,
   MousePointer2,
+  Sparkles,
   SquareSplitHorizontal,
 } from "lucide-react";
 
-import { ActiveTool, AlignDirection, Editor } from "@/features/editor/types";
+import {
+  ActiveTool,
+  AlignDirection,
+  Editor,
+  TextEffect,
+} from "@/features/editor/types";
+import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
+import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
 import { Hint } from "@/components/hint";
 
 import { cn } from "@/lib/utils";
@@ -60,6 +71,17 @@ export const PropertiesPanel = ({
   const [opacity, setOpacity] = useState(100);
   const [angle, setAngle] = useState("0");
 
+  // ritocco foto (#59): valori slider -100..100 (mappati sui filtri Fabric)
+  const [adj, setAdj] = useState({ b: 0, c: 0, s: 0, h: 0, bl: 0 });
+  // effetti testo (#57)
+  const [effect, setEffect] = useState<TextEffect>("none");
+  const [curve, setCurve] = useState(0);
+  // upscale AI (#64)
+  const [upscaling, setUpscaling] = useState(false);
+  const [upMsg, setUpMsg] = useState("");
+  // ritaglio (#59)
+  const [, setCropTick] = useState(0);
+
   useEffect(() => {
     if (!selected) return;
     setX(String(Math.round(selected.left ?? 0)));
@@ -68,7 +90,35 @@ export const PropertiesPanel = ({
     setH(String(Math.round(selected.getScaledHeight())));
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
     setAngle(String(Math.round(selected.angle ?? 0)));
+    setUpMsg("");
+
+    if (selected.type === "image" && editor) {
+      const a = editor.getImageAdjust();
+      setAdj({
+        b: Math.round(a.brightness * 250),
+        c: Math.round(a.contrast * 200),
+        s: Math.round(a.saturation * 100),
+        h: Math.round((a.hue / (Math.PI / 2)) * 100),
+        bl: Math.round(a.blur * 200),
+      });
+    }
+    if (isText(selected.type) && editor) {
+      setEffect(editor.getTextEffect());
+      setCurve(editor.getTextCurve());
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
+
+  // il pannello cambia faccia quando parte/finisce il ritaglio
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const bump = () => setCropTick((t) => t + 1);
+    (canvas as any).on("crop:changed", bump);
+    return () => {
+      (canvas as any).off("crop:changed", bump);
+    };
+  }, [editor]);
 
   // Aggiorna il grado in tempo reale mentre ruoti
   useEffect(() => {
@@ -112,11 +162,80 @@ export const PropertiesPanel = ({
     render();
   };
 
+  // salva in cronologia a fine gesto (slider rilasciato)
+  const commit = () => {
+    editor?.canvas.fire("object:modified", {});
+  };
+
+  const changeAdj = (key: keyof typeof adj, v: number) => {
+    setAdj((a) => ({ ...a, [key]: v }));
+    if (!editor) return;
+    if (key === "b") editor.changeImageAdjust({ brightness: v / 250 });
+    if (key === "c") editor.changeImageAdjust({ contrast: v / 200 });
+    if (key === "s") editor.changeImageAdjust({ saturation: v / 100 });
+    if (key === "h") editor.changeImageAdjust({ hue: (v / 100) * (Math.PI / 2) });
+    if (key === "bl") editor.changeImageAdjust({ blur: v / 200 });
+  };
+
+  const onUpscale = async () => {
+    const obj = editor?.canvas.getActiveObject();
+    if (!obj || obj.type !== "image" || upscaling) return;
+    const img = obj as any;
+    const el = img._originalElement || img._element;
+    const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
+    if (side > MAX_SIDE) {
+      setUpMsg(`L'immagine è già molto grande (max ${MAX_SIDE}px di lato).`);
+      return;
+    }
+    setUpscaling(true);
+    try {
+      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg);
+      await new Promise<void>((resolve) => {
+        img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
+      });
+      img.set({
+        scaleX: (img.scaleX ?? 1) / 2,
+        scaleY: (img.scaleY ?? 1) / 2,
+      });
+      img.setCoords();
+      editor?.canvas.requestRenderAll();
+      commit();
+      setUpMsg("Fatto! Risoluzione raddoppiata (2×).");
+    } catch {
+      setUpMsg("Non ci sono riuscito: riprova tra poco.");
+    }
+    setUpscaling(false);
+  };
+
   const currentColor = editor?.getActiveFillColor?.() ?? "#000000";
+  const cropping = editor?.isCropping() ?? false;
 
   return (
     <aside className="hidden lg:flex flex-col w-[300px] shrink-0 bg-white border-l overflow-y-auto">
-      {!selected && (
+      {cropping && (
+        <div className="p-4 space-y-4">
+          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+            <Crop className="size-3.5" /> Ritaglio
+          </span>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            Sposta e ridimensiona il riquadro viola sull&apos;area da tenere.
+            <br />
+            <b>Invio</b> = applica · <b>Esc</b> = annulla.
+          </p>
+          <Button className="w-full" onClick={() => editor?.applyCrop()}>
+            Applica ritaglio
+          </Button>
+          <Button
+            variant="outline"
+            className="w-full"
+            onClick={() => editor?.cancelCrop()}
+          >
+            Annulla
+          </Button>
+        </div>
+      )}
+
+      {!cropping && !selected && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-8 text-center">
           <MousePointer2 className="size-7 text-muted-foreground/40" />
           <p className="text-muted-foreground text-xs">
@@ -125,7 +244,7 @@ export const PropertiesPanel = ({
         </div>
       )}
 
-      {selected && !!(selected as any).locked && (
+      {!cropping && selected && !!(selected as any).locked && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             🔒 {typeLabel(selected.type)} bloccato
@@ -144,7 +263,7 @@ export const PropertiesPanel = ({
         </div>
       )}
 
-      {selected && !(selected as any).locked && (
+      {!cropping && selected && !(selected as any).locked && (
         <div className="p-4 space-y-5">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             {typeLabel(selected.type)}
@@ -221,6 +340,114 @@ export const PropertiesPanel = ({
             />
           </div>
 
+          {/* ── Specchia (immagini e forme) ── */}
+          {!isText(selected.type) && (
+            <div className="space-y-2">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Specchia
+              </h4>
+              <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
+                <Hint label="Specchia in orizzontale" side="top" sideOffset={6}>
+                  <button
+                    type="button"
+                    onClick={() => editor?.flipHorizontal()}
+                    className="flex items-center justify-center rounded-md border h-8 hover:border-primary/60 hover:bg-primary/5 transition"
+                  >
+                    <FlipHorizontal2 className="size-4 text-[#453F5C]" />
+                  </button>
+                </Hint>
+                <Hint label="Specchia in verticale" side="top" sideOffset={6}>
+                  <button
+                    type="button"
+                    onClick={() => editor?.flipVertical()}
+                    className="flex items-center justify-center rounded-md border h-8 hover:border-primary/60 hover:bg-primary/5 transition"
+                  >
+                    <FlipVertical2 className="size-4 text-[#453F5C]" />
+                  </button>
+                </Hint>
+                {selected.type === "image" && (
+                  <Hint label="Ritaglia l'immagine" side="top" sideOffset={6}>
+                    <button
+                      type="button"
+                      onClick={() => editor?.startCrop()}
+                      className="flex items-center justify-center gap-1 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
+                    >
+                      <Crop className="size-4" />
+                      Ritaglia
+                    </button>
+                  </Hint>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* ── Ritocco foto: regolazioni live (#59) ── */}
+          {selected.type === "image" && (
+            <div className="space-y-3">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Ritocco
+              </h4>
+              <AdjSlider label="Luminosità" value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
+              <AdjSlider label="Contrasto" value={adj.c} onChange={(v) => changeAdj("c", v)} onCommit={commit} />
+              <AdjSlider label="Saturazione" value={adj.s} onChange={(v) => changeAdj("s", v)} onCommit={commit} />
+              <AdjSlider label="Tinta" value={adj.h} onChange={(v) => changeAdj("h", v)} onCommit={commit} />
+              <AdjSlider label="Sfocatura" value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
+              <button
+                type="button"
+                className="text-[11px] text-primary hover:underline"
+                onClick={() => onChangeActiveTool("filter")}
+              >
+                Filtri preset (23) →
+              </button>
+            </div>
+          )}
+
+          {/* ── Effetti testo (#57) ── */}
+          {isText(selected.type) && (
+            <div className="space-y-3">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Effetti
+              </h4>
+              <div className="grid grid-cols-4 gap-1">
+                {TEXT_EFFECTS.map((e) => (
+                  <button
+                    key={e.value}
+                    type="button"
+                    onClick={() => {
+                      setEffect(e.value);
+                      editor?.setTextEffect(e.value);
+                    }}
+                    className={cn(
+                      "text-[10px] rounded-md border px-1 py-1.5 transition leading-tight",
+                      effect === e.value
+                        ? "border-primary bg-primary text-white"
+                        : "hover:border-primary/50",
+                    )}
+                  >
+                    {e.label}
+                  </button>
+                ))}
+              </div>
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] text-muted-foreground">Curva</span>
+                  <span className="text-[11px] text-muted-foreground tabular-nums">{curve}</span>
+                </div>
+                <Slider
+                  value={[curve]}
+                  min={-100}
+                  max={100}
+                  step={1}
+                  onValueChange={(v) => {
+                    setCurve(v[0]);
+                    editor?.setTextCurve(v[0]);
+                  }}
+                  onValueCommit={commit}
+                />
+              </div>
+            </div>
+          )}
+
           {selected.type === "image" && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
@@ -234,6 +461,18 @@ export const PropertiesPanel = ({
                 <SquareSplitHorizontal className="size-4 text-primary" />
                 Rimuovi sfondo
               </Button>
+              <Button
+                variant="outline"
+                className="w-full justify-start gap-2"
+                disabled={upscaling}
+                onClick={onUpscale}
+              >
+                <Sparkles className="size-4 text-primary" />
+                {upscaling ? "Migliorando…" : "Migliora qualità 2× (AI)"}
+              </Button>
+              {upMsg && (
+                <p className="text-[11px] text-muted-foreground leading-snug">{upMsg}</p>
+              )}
             </div>
           )}
         </div>
@@ -241,6 +480,35 @@ export const PropertiesPanel = ({
     </aside>
   );
 };
+
+const AdjSlider = ({
+  label,
+  value,
+  onChange,
+  onCommit,
+  min = -100,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  onCommit: () => void;
+  min?: number;
+}) => (
+  <div className="space-y-1">
+    <div className="flex items-center justify-between">
+      <span className="text-[11px] text-muted-foreground">{label}</span>
+      <span className="text-[11px] text-muted-foreground tabular-nums">{value}</span>
+    </div>
+    <Slider
+      value={[value]}
+      min={min}
+      max={100}
+      step={1}
+      onValueChange={(v) => onChange(v[0])}
+      onValueCommit={onCommit}
+    />
+  </div>
+);
 
 const ALIGN_ACTIONS: {
   dir: AlignDirection;
