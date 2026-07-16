@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { InferResponseType } from "hono";
 
 import { client } from "@/lib/hono";
+import { t } from "@/lib/i18n";
 
 type ResponseType = InferResponseType<typeof client.api.subscriptions.checkout["$post"], 200>;
 
@@ -24,7 +25,7 @@ export const useCheckout = () => {
       window.location.href = data;
     },
     onError: () => {
-      toast.error("Failed to create session");
+      toast.error(t("toast.sessionFailed"));
     },
   });
 

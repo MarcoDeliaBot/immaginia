@@ -8,12 +8,15 @@ import { FcGoogle } from "react-icons/fc";
 import { Loader2, TriangleAlert } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
 
 export const SignInCard = () => {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [loadingGithub, setLoadingGithub] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
@@ -48,13 +51,13 @@ export const SignInCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Accedi per continuare</CardTitle>
-        <CardDescription>Entra con la tua email — o con un altro servizio</CardDescription>
+        <CardTitle>{t("auth.signin.title")}</CardTitle>
+        <CardDescription>{t("auth.signin.desc")}</CardDescription>
       </CardHeader>
       {!!error && (
         <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
           <TriangleAlert className="size-4" />
-          <p>Email o password non validi</p>
+          <p>{t("auth.error.invalid")}</p>
         </div>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
@@ -62,7 +65,7 @@ export const SignInCard = () => {
           <Input
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
+            placeholder={t("auth.email")}
             type="email"
             disabled={loading || loadingLogin}
             required
@@ -70,7 +73,7 @@ export const SignInCard = () => {
           <Input
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
+            placeholder={t("auth.password")}
             type="password"
             disabled={loading || loadingLogin}
             required
@@ -78,7 +81,7 @@ export const SignInCard = () => {
           <div className="flex justify-end -mt-0.5">
             <Link href="/forgot-password">
               <span className="text-xs text-primary hover:underline">
-                Password dimenticata?
+                {t("auth.forgot")}
               </span>
             </Link>
           </div>
@@ -86,7 +89,7 @@ export const SignInCard = () => {
             {loadingLogin ? (
               <Loader2 className="mr-2 size-5 top-2.5 left-2.5 animate-spin" />
             ) : (
-              "Accedi"
+              t("auth.signin")
             )}
           </Button>
         </form>
@@ -104,7 +107,7 @@ export const SignInCard = () => {
             ) : (
               <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continua con Google
+            {t("auth.continueWith", { provider: "Google" })}
           </Button>
           <Button
             onClick={() => onProviderSignIn("github")}
@@ -118,13 +121,13 @@ export const SignInCard = () => {
             ) : (
               <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continua con GitHub
+            {t("auth.continueWith", { provider: "GitHub" })}
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Non hai un account?{" "}
+          {t("auth.noAccount")}{" "}
           <Link href="/sign-up" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">Registrati</span>
+            <span className="text-primary hover:underline">{t("auth.signup")}</span>
           </Link>
         </p>
       </CardContent>

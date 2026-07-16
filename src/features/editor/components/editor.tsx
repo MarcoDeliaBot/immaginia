@@ -151,7 +151,6 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   // In produzione NODE_ENV è inlined a "production" → ramo morto, eliminato.
   useEffect(() => {
     if (process.env.NODE_ENV === "development" && editor) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__ed = editor;
     }
   }, [editor]);

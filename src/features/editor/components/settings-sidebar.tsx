@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
 import {
   Check,
@@ -15,6 +17,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -26,14 +29,6 @@ interface SettingsSidebarProps {
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
-
-const GRID_MODES: { value: GridMode; label: string }[] = [
-  { value: "off", label: "Off" },
-  { value: "3x3", label: "3×3" },
-  { value: "cols6", label: "6 col" },
-  { value: "cols12", label: "12 col" },
-  { value: "squares", label: "Quadretti" },
-];
 
 const Toggle = ({
   on,
@@ -66,6 +61,7 @@ export const SettingsSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: SettingsSidebarProps) => {
+  const { t, lang, setLang } = useI18n();
   const workspace = editor?.getWorkspace();
 
   const initialWidth = useMemo(() => `${workspace?.width ?? 0}`, [workspace]);
@@ -94,7 +90,7 @@ export const SettingsSidebar = ({
   useEffect(() => {
     const canvas = editor?.canvas;
     if (!canvas) return;
-    const bump = () => setTick((t) => t + 1);
+    const bump = () => setTick((n) => n + 1);
     (canvas as any).on("gridguides:changed", bump);
     return () => {
       (canvas as any).off("gridguides:changed", bump);
@@ -105,6 +101,15 @@ export const SettingsSidebar = ({
   const smart = editor?.getSmartGuides() ?? true;
   const rulers = editor?.getRulersVisible() ?? true;
   const locked = editor?.getGuidesLocked() ?? false;
+
+  // etichette modalità griglia: solo "squares" è testo da tradurre, le altre sono tecniche
+  const GRID_MODES: { value: GridMode; label: string }[] = [
+    { value: "off", label: "Off" },
+    { value: "3x3", label: "3×3" },
+    { value: "cols6", label: "6 col" },
+    { value: "cols12", label: "12 col" },
+    { value: "squares", label: t("settings.grid.squares") },
+  ];
 
   const changeWidth = (value: string) => setWidth(value);
   const changeHeight = (value: string) => setHeight(value);
@@ -137,17 +142,17 @@ export const SettingsSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Foglio"
-        description="Dimensioni, sfondo, griglia e guide"
+        title={t("settings.title")}
+        description={t("settings.desc")}
       />
       <ScrollArea>
         <form className="space-y-4 p-4" onSubmit={onSubmit}>
           <div className="space-y-2">
             <Label>
-              Altezza
+              {t("settings.height")}
             </Label>
             <Input
-              placeholder="Altezza"
+              placeholder={t("settings.height")}
               value={height}
               type="number"
               onChange={(e) => changeHeight(e.target.value)}
@@ -155,20 +160,20 @@ export const SettingsSidebar = ({
           </div>
           <div className="space-y-2">
             <Label>
-              Larghezza
+              {t("settings.width")}
             </Label>
             <Input
-              placeholder="Larghezza"
+              placeholder={t("settings.width")}
               value={width}
               type="number"
               onChange={(e) => changeWidth(e.target.value)}
             />
           </div>
           <Toggle on={magic} onClick={() => setMagic(!magic)} icon={Magnet}>
-            Magico: adatta anche gli elementi
+            {t("settings.magicResize")}: {t("settings.magicResize.desc")}
           </Toggle>
           <Button type="submit" className="w-full">
-            {magic ? "Ridimensiona (magico)" : "Ridimensiona"}
+            {magic ? t("settings.magicResize") : t("settings.resize")}
           </Button>
         </form>
 
@@ -178,7 +183,7 @@ export const SettingsSidebar = ({
         <div className="p-4 space-y-3">
           <Label className="flex items-center gap-2">
             <Grid3x3 className="size-4 text-primary" />
-            Griglia (retina)
+            {t("footer.grid")}
           </Label>
           <div className="grid grid-cols-5 gap-1">
             {GRID_MODES.map((m) => (
@@ -200,7 +205,7 @@ export const SettingsSidebar = ({
           {grid.mode === "squares" && (
             <div className="flex items-center gap-2">
               <Label className="text-xs text-muted-foreground shrink-0">
-                Lato quadretti
+                {t("settings.grid.squareSize")}
               </Label>
               <Input
                 type="number"
@@ -219,7 +224,7 @@ export const SettingsSidebar = ({
             onClick={() => editor?.setGrid({ snap: !grid.snap })}
             icon={Magnet}
           >
-            Aggancia alla griglia
+            {t("settings.grid.snap")}
           </Toggle>
         </div>
 
@@ -227,21 +232,21 @@ export const SettingsSidebar = ({
 
         {/* ── Guide (#55) ── */}
         <div className="p-4 space-y-3">
-          <Label>Guide</Label>
+          <Label>{t("footer.guides")}</Label>
           <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
               variant="outline"
               onClick={() => editor?.addGuide("v")}
             >
-              ＋ Verticale
+              {t("settings.guides.addV")}
             </Button>
             <Button
               type="button"
               variant="outline"
               onClick={() => editor?.addGuide("h")}
             >
-              ＋ Orizzontale
+              {t("settings.guides.addH")}
             </Button>
           </div>
           <Toggle
@@ -249,7 +254,7 @@ export const SettingsSidebar = ({
             onClick={() => editor?.setGuidesLocked(!locked)}
             icon={locked ? Lock : LockOpen}
           >
-            Blocca guide
+            {t("settings.guides.lock")}
           </Toggle>
           <Button
             type="button"
@@ -258,12 +263,10 @@ export const SettingsSidebar = ({
             className="w-full justify-start gap-2 font-normal text-destructive hover:text-destructive"
           >
             <Trash2 className="size-4" />
-            Pulisci tutte le guide
+            {t("settings.guides.clear")}
           </Button>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            Suggerimento: clicca sui <b>righelli</b> per aggiungere una guida
-            in quel punto, poi trascinala. Gli elementi si agganciano alle
-            guide da soli.
+            {t("settings.guides.hint")}
           </p>
         </div>
 
@@ -271,35 +274,72 @@ export const SettingsSidebar = ({
 
         {/* ── Aiuti visivi ── */}
         <div className="p-4 space-y-3">
-          <Label>Aiuti</Label>
+          <Label>{t("settings.helpers")}</Label>
           <Toggle
             on={smart}
             onClick={() => editor?.setSmartGuides(!smart)}
             icon={Magnet}
           >
-            Guide intelligenti (calamita)
+            {t("settings.smartGuides")}
           </Toggle>
           <Toggle
             on={rulers}
             onClick={() => editor?.setRulersVisible(!rulers)}
             icon={Ruler}
           >
-            Righelli
+            {t("footer.rulers")}
           </Toggle>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
-            Tieni premuto <b>Ctrl</b> (o ⌘) mentre trascini per sospendere
-            momentaneamente la calamita.
+            {t("settings.snap.hint")}
           </p>
         </div>
 
         <Separator />
 
         <div className="p-4">
-          <Label className="mb-2 block">Colore di sfondo</Label>
+          <Label className="mb-2 block">{t("settings.background")}</Label>
           <ColorPicker
             value={background as string} // We dont support gradients or patterns
             onChange={changeBackground}
           />
+        </div>
+
+        {/* ── Lingua interfaccia ── */}
+        <div className="p-4 space-y-2 border-t">
+          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            {t("settings.language")}
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            {t("settings.language.desc")}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              data-testid="lang-en"
+              onClick={() => setLang("en")}
+              className={cn(
+                "text-sm rounded-lg border px-3 py-2 transition",
+                lang === "en"
+                  ? "border-primary bg-primary/5 text-primary font-medium"
+                  : "hover:border-primary/40",
+              )}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              data-testid="lang-it"
+              onClick={() => setLang("it")}
+              className={cn(
+                "text-sm rounded-lg border px-3 py-2 transition",
+                lang === "it"
+                  ? "border-primary bg-primary/5 text-primary font-medium"
+                  : "hover:border-primary/40",
+              )}
+            >
+              Italiano
+            </button>
+          </div>
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

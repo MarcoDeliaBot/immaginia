@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 
 import { useFailModal } from "@/features/subscriptions/store/use-fail-modal";
 
+import { useI18n } from "@/lib/i18n";
+
 import {
   Dialog,
   DialogTitle,
@@ -16,6 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 export const FailModal = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const { isOpen, onClose } = useFailModal();
 
@@ -35,10 +38,10 @@ export const FailModal = () => {
             height={36}
           />
           <DialogTitle className="text-center">
-            Something went wrong
+            {t("pro.canceled")}
           </DialogTitle>
           <DialogDescription className="text-center">
-            We could not process your payment
+            {t("pro.canceled.desc")}
           </DialogDescription>
         </DialogHeader>
         <DialogFooter className="pt-2 mt-4 gap-y-2">
@@ -46,7 +49,7 @@ export const FailModal = () => {
             className="w-full"
             onClick={handleClose}
           >
-            Continue
+            {t("common.continue")}
           </Button>
         </DialogFooter>
       </DialogContent>

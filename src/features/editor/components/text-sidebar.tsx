@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ActiveTool,
   Editor,
@@ -7,6 +9,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 
@@ -21,6 +24,8 @@ export const TextSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: TextSidebarProps) => {
+  const { t } = useI18n();
+
   const onClose = () => {
     onChangeActiveTool("select");
   };
@@ -33,62 +38,62 @@ export const TextSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Testo"
-        description="Aggiungi testo al tuo foglio"
+        title={t("text.title")}
+        description={t("text.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
           <Button
             className="w-full grad-magia text-white hover:brightness-105"
-            onClick={() => editor?.addText("Casella di testo")}
+            onClick={() => editor?.addText(t("text.textbox"))}
           >
-            + Aggiungi casella di testo
+            {t("text.addTextbox")}
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Titolo", {
+            onClick={() => editor?.addText(t("text.heading"), {
               fontSize: 80,
               fontWeight: 700,
             })}
           >
             <span className="text-3xl font-bold">
-              Aggiungi un titolo
+              {t("text.addHeading")}
             </span>
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Sottotitolo", {
+            onClick={() => editor?.addText(t("text.subheading"), {
               fontSize: 44,
               fontWeight: 600,
             })}
           >
             <span className="text-xl font-semibold">
-              Aggiungi un sottotitolo
+              {t("text.addSubheading")}
             </span>
           </Button>
           <Button
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText("Corpo del testo", {
+            onClick={() => editor?.addText(t("text.body"), {
               fontSize: 32,
             })}
           >
-            Aggiungi un corpo di testo
+            {t("text.addBody")}
           </Button>
         </div>
 
         {/* ── Stili pronti (#77, parità LidoJS) ── */}
         <div className="px-4 pt-4 pb-1">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            Stili pronti
+            {t("text.styles")}
           </p>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Un click e il testo arriva già vestito: poi lo riscrivi tu.
+            {t("text.styles.desc")}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 p-4 pt-2 pb-8">

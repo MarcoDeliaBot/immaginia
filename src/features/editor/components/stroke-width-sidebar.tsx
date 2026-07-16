@@ -1,13 +1,16 @@
-import { 
-  ActiveTool, 
-  Editor, 
-  STROKE_DASH_ARRAY, 
+"use client";
+
+import {
+  ActiveTool,
+  Editor,
+  STROKE_DASH_ARRAY,
   STROKE_WIDTH
 } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -24,6 +27,7 @@ export const StrokeWidthSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: StrokeWidthSidebarProps) => {
+  const { t } = useI18n();
   const widthValue = editor?.getActiveStrokeWidth() || STROKE_WIDTH;
   const typeValue = editor?.getActiveStrokeDashArray() || STROKE_DASH_ARRAY;
 
@@ -47,13 +51,13 @@ export const StrokeWidthSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Stroke options"
-        description="Modify the stroke of your element"
+        title={t("strokeWidth.title")}
+        description={t("strokeWidth.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
           <Label className="text-sm">
-            Stroke width
+            {t("strokeWidth.width")}
           </Label>
           <Slider
             value={[widthValue]}
@@ -62,7 +66,7 @@ export const StrokeWidthSidebar = ({
         </div>
         <div className="p-4 space-y-4 border-b">
           <Label className="text-sm">
-            Stroke type
+            {t("strokeWidth.style")}
           </Label>
           <Button
             onClick={() => onChangeStrokeType([])}

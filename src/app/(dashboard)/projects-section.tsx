@@ -17,6 +17,8 @@ import { useGetProjects } from "@/features/projects/api/use-get-projects";
 import { useDeleteProject } from "@/features/projects/api/use-delete-project";
 import { useDuplicateProject } from "@/features/projects/api/use-duplicate-project";
 
+import { useI18n } from "@/lib/i18n";
+
 import {
   DropdownMenuContent,
   DropdownMenu,
@@ -33,9 +35,10 @@ import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/hooks/use-confirm";
 
 export const ProjectsSection = () => {
+  const { t } = useI18n();
   const [ConfirmDialog, confirm] = useConfirm(
-    "Sei sicuro?",
-    "Stai per eliminare questo progetto.",
+    t("dash.delete.confirm"),
+    t("dash.delete.desc"),
   );
   const duplicateMutation = useDuplicateProject();
   const removeMutation = useDeleteProject();
@@ -65,7 +68,7 @@ export const ProjectsSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          Progetti recenti
+          {t("dash.recent")}
         </h3>
         <div className="flex flex-col gap-y-4 items-center justify-center h-32">
           <Loader className="size-6 animate-spin text-muted-foreground" />
@@ -78,12 +81,12 @@ export const ProjectsSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          Progetti recenti
+          {t("dash.recent")}
         </h3>
         <div className="flex flex-col gap-y-4 items-center justify-center h-32">
           <AlertTriangle className="size-6 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
-            Impossibile caricare i progetti
+            {t("dash.loadFailed")}
           </p>
         </div>
       </div>
@@ -97,12 +100,12 @@ export const ProjectsSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          Progetti recenti
+          {t("dash.recent")}
         </h3>
         <div className="flex flex-col gap-y-4 items-center justify-center h-32">
           <Search className="size-6 text-muted-foreground" />
           <p className="text-muted-foreground text-sm">
-            Ancora nessun progetto — creane uno!
+            {t("dash.empty")}
           </p>
         </div>
       </div>
@@ -113,7 +116,7 @@ export const ProjectsSection = () => {
     <div className="space-y-4"> 
       <ConfirmDialog />
       <h3 className="font-semibold text-lg">
-        Progetti recenti
+        {t("dash.recent")}
       </h3>
       <Table>
         <TableBody>
@@ -160,7 +163,7 @@ export const ProjectsSection = () => {
                           onClick={() => onCopy(project.id)}
                         >
                           <CopyIcon className="size-4 mr-2" />
-                          Make a copy
+                          {t("dash.copy")}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           className="h-10 cursor-pointer"
@@ -168,7 +171,7 @@ export const ProjectsSection = () => {
                           onClick={() => onDelete(project.id)}
                         >
                           <Trash className="size-4 mr-2" />
-                          Elimina
+                          {t("dash.delete")}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -186,7 +189,7 @@ export const ProjectsSection = () => {
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
           >
-            Carica altri
+            {t("dash.loadMore")}
           </Button>
         </div>
       )}

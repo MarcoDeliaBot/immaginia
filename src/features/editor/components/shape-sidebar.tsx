@@ -1,3 +1,5 @@
+"use client";
+
 import { IoTriangle } from "react-icons/io5";
 import { FaDiamond } from "react-icons/fa6";
 import { BsHexagonFill, BsPentagonFill } from "react-icons/bs";
@@ -77,6 +79,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface ShapeSidebarProps {
@@ -211,6 +214,8 @@ export const ShapeSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: ShapeSidebarProps) => {
+  const { t } = useI18n();
+
   const onClose = () => {
     onChangeActiveTool("select");
   };
@@ -226,7 +231,7 @@ export const ShapeSidebar = ({
   const [tCols, setTCols] = useState(3);
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
-  const [chartText, setChartText] = useState("Gen: 40\nFeb: 65\nMar: 52\nApr: 80");
+  const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
 
   const addChart = () => {
     const data = parseChartData(chartText);
@@ -242,8 +247,8 @@ export const ShapeSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Forme"
-        description="Aggiungi forme al tuo foglio"
+        title={t("shapes.title")}
+        description={t("shapes.desc")}
       />
       <ScrollArea>
         <div className="grid grid-cols-3 gap-4 p-4">
@@ -313,7 +318,7 @@ export const ShapeSidebar = ({
         {/* ── Linee e frecce (#75) ── */}
         <div className="px-4 pt-2 pb-1">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            Linee e frecce
+            {t("shapes.lines")}
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 p-4 pt-2">
@@ -333,10 +338,10 @@ export const ShapeSidebar = ({
         {/* ── Libreria icone (#63) ── */}
         <div className="px-4 pt-2 pb-1">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            Icone
+            {t("shapes.icons")}
           </p>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Vettoriali: cambiale colore dal pannello a destra.
+            {t("shapes.icons.desc")}
           </p>
         </div>
         <div className="grid grid-cols-6 gap-2 p-4 pt-2">
@@ -354,13 +359,13 @@ export const ShapeSidebar = ({
         {/* ── Grafici (#62): forme vere, separabili e colorabili ── */}
         <div className="px-4 pt-2 pb-4 space-y-2 border-t">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
-            Grafici
+            {t("shapes.charts")}
           </p>
           <div className="grid grid-cols-3 gap-1">
             {([
-              ["bar", "Barre"],
-              ["pie", "Torta"],
-              ["line", "Linee"],
+              ["bar", t("shapes.charts.bar")],
+              ["pie", t("shapes.charts.pie")],
+              ["line", t("shapes.charts.line")],
             ] as [ChartType, string][]).map(([v, l]) => (
               <button
                 key={v}
@@ -382,25 +387,24 @@ export const ShapeSidebar = ({
             onChange={(e) => setChartText(e.target.value)}
             rows={4}
             className="w-full text-[12.5px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
-            placeholder={"Etichetta: valore\nGen: 40"}
+            placeholder={t("shapes.charts.placeholder")}
           />
           <button
             type="button"
             onClick={addChart}
             className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
           >
-            Aggiungi grafico
+            {t("shapes.charts.add")}
           </button>
           <p className="text-[10.5px] text-muted-foreground">
-            Una riga per voce (&quot;Gen: 40&quot;). Il grafico arriva come gruppo di
-            forme: Ctrl+Shift+G per separarlo e modificare ogni pezzo.
+            {t("shapes.charts.hint")}
           </p>
         </div>
 
         {/* ── Tabelle (#73) ── */}
         <div className="px-4 pt-2 pb-4 space-y-2 border-t">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
-            Tabella
+            {t("shapes.table")}
           </p>
           <div className="flex items-center gap-2">
             <input
@@ -411,7 +415,7 @@ export const ShapeSidebar = ({
               onChange={(e) => setTRows(parseInt(e.target.value, 10) || 3)}
               className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
             />
-            <span className="text-xs text-muted-foreground">righe ×</span>
+            <span className="text-xs text-muted-foreground">{t("shapes.table.rows")}</span>
             <input
               type="number"
               min={1}
@@ -420,14 +424,14 @@ export const ShapeSidebar = ({
               onChange={(e) => setTCols(parseInt(e.target.value, 10) || 3)}
               className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
             />
-            <span className="text-xs text-muted-foreground">colonne</span>
+            <span className="text-xs text-muted-foreground">{t("shapes.table.cols")}</span>
           </div>
           <button
             type="button"
             onClick={() => editor?.addTable(tRows, tCols)}
             className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
           >
-            Aggiungi tabella
+            {t("shapes.table.add")}
           </button>
         </div>
       </ScrollArea>

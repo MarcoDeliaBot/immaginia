@@ -17,8 +17,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
+import { useI18n } from "@/lib/i18n";
 
 export const UserButton = () => {
+  const { t } = useI18n();
   const { shouldBlock, triggerPaywall, isLoading } = usePaywall();
   const mutation = useBilling();
   const session = useSession();
@@ -67,12 +69,12 @@ export const UserButton = () => {
           className="h-10"
         >
           <CreditCard className="size-4 mr-2" />
-          Billing
+          {t("dash.billing")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem className="h-10" onClick={() => signOut()}>
           <LogOut className="size-4 mr-2" />
-          Log out
+          {t("dash.logout")}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

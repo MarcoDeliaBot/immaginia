@@ -1,9 +1,12 @@
+"use client";
+
 import { ActiveTool, Editor, FILL_COLOR } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface FillColorSidebarProps {
@@ -17,6 +20,7 @@ export const FillColorSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: FillColorSidebarProps) => {
+  const { t } = useI18n();
   const value = editor?.getActiveFillColor() || FILL_COLOR;
 
   const onClose = () => {
@@ -35,8 +39,8 @@ export const FillColorSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Fill color"
-        description="Add fill color to your element"
+        title={t("fill.title")}
+        description={t("fill.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-6">

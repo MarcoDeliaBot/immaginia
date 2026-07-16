@@ -1,12 +1,15 @@
-import { 
-  ActiveTool, 
+"use client";
+
+import {
+  ActiveTool,
   Editor,
-  fonts, 
+  fonts,
 } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 
@@ -21,6 +24,7 @@ export const FontSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: FontSidebarProps) => {
+  const { t } = useI18n();
   const value = editor?.getActiveFontFamily();
 
   const onClose = () => {
@@ -35,8 +39,8 @@ export const FontSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Font"
-        description="Change the text font"
+        title={t("font.title")}
+        description={t("font.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-1 border-b">

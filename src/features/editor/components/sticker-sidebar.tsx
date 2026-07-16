@@ -13,6 +13,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -35,6 +36,7 @@ export const StickerSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: StickerSidebarProps) => {
+  const { t } = useI18n();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<StickerCategory | "tutti">("tutti");
   const [addingFile, setAddingFile] = useState<string | null>(null);
@@ -81,8 +83,8 @@ export const StickerSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Sticker"
-        description="101 illustrazioni pronte da mettere sul foglio"
+        title={t("stickers.title")}
+        description={t("stickers.desc")}
       />
       <div className="px-4 pt-4 space-y-3">
         <div className="relative">
@@ -90,14 +92,14 @@ export const StickerSidebar = ({
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cerca (es. natale, gatto, computer…)"
+            placeholder={t("stickers.search.placeholder")}
             className="pl-8 pr-8 h-9 text-sm"
           />
           {search && (
             <button
               onClick={() => setSearch("")}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label="Cancella ricerca"
+              aria-label={t("images.search.clear")}
             >
               <X className="size-3.5" />
             </button>
@@ -116,7 +118,7 @@ export const StickerSidebar = ({
                   : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
               )}
             >
-              {c.label}
+              {t(`stickers.cat.${c.value}` as Parameters<typeof t>[0])}
             </button>
           ))}
         </div>
@@ -125,7 +127,7 @@ export const StickerSidebar = ({
         {filtered.length === 0 ? (
           <div className="px-4 py-10 text-center">
             <p className="text-sm text-muted-foreground">
-              Nessuno sticker trovato per &quot;{search}&quot;.
+              {t("stickers.none", { query: search })}
             </p>
           </div>
         ) : (
@@ -155,8 +157,7 @@ export const StickerSidebar = ({
           </div>
         )}
         <p className="px-4 pb-4 text-[10.5px] text-muted-foreground">
-          {filtered.length} sticker{filtered.length === 1 ? "" : "s"} · illustrazioni
-          vettoriali, si possono ridimensionare senza perdere qualità.
+          {t("stickers.count", { count: filtered.length })}
         </p>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

@@ -5,6 +5,8 @@ import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { KeyRound, Loader2, TriangleAlert } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,6 +18,7 @@ import {
 } from "@/components/ui/card";
 
 export const ResetPasswordCard = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const token = params.get("token") ?? "";
@@ -31,11 +34,11 @@ export const ResetPasswordCard = () => {
     setError("");
 
     if (password !== confirm) {
-      setError("Le due password non coincidono.");
+      setError(t("auth.reset.mismatch"));
       return;
     }
     if (password.length < 3) {
-      setError("La password è troppo corta (minimo 3 caratteri).");
+      setError(t("auth.reset.tooShort"));
       return;
     }
 
@@ -50,12 +53,10 @@ export const ResetPasswordCard = () => {
         setDone(true);
         setTimeout(() => router.push("/sign-in"), 2200);
       } else {
-        setError(
-          "Link non valido o scaduto. Richiedi un nuovo link di reset.",
-        );
+        setError(t("auth.reset.invalidLink"));
       }
     } catch {
-      setError("Qualcosa è andato storto, riprova tra poco.");
+      setError(t("auth.error.generic"));
     }
     setLoading(false);
   };
@@ -64,15 +65,13 @@ export const ResetPasswordCard = () => {
     return (
       <Card className="w-full h-full p-8">
         <CardHeader className="px-0 pt-0">
-          <CardTitle>Link non valido</CardTitle>
-          <CardDescription>
-            Questo link di reset è incompleto o scaduto.
-          </CardDescription>
+          <CardTitle>{t("auth.reset.invalidTitle")}</CardTitle>
+          <CardDescription>{t("auth.reset.invalidDesc")}</CardDescription>
         </CardHeader>
         <CardContent className="px-0 pb-0">
           <Link href="/forgot-password">
             <Button className="w-full" size="lg">
-              Richiedi un nuovo link
+              {t("auth.reset.requestNew")}
             </Button>
           </Link>
         </CardContent>
@@ -83,16 +82,14 @@ export const ResetPasswordCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Scegli la nuova password</CardTitle>
-        <CardDescription>
-          Un attimo e sei di nuovo dentro.
-        </CardDescription>
+        <CardTitle>{t("auth.reset.title")}</CardTitle>
+        <CardDescription>{t("auth.reset.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 px-0 pb-0">
         {done && (
           <div className="bg-emerald-500/10 p-3 rounded-md flex items-center gap-x-2 text-sm text-emerald-700">
             <KeyRound className="size-4" />
-            <p>Password aggiornata! Ti porto all&apos;accesso…</p>
+            <p>{t("auth.reset.done")}</p>
           </div>
         )}
         {!!error && (
@@ -107,7 +104,7 @@ export const ResetPasswordCard = () => {
             <Input
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Nuova password"
+              placeholder={t("auth.reset.newPassword")}
               type="password"
               disabled={loading}
               required
@@ -115,7 +112,7 @@ export const ResetPasswordCard = () => {
             <Input
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
-              placeholder="Ripeti la nuova password"
+              placeholder={t("auth.reset.confirmPassword")}
               type="password"
               disabled={loading}
               required
@@ -124,7 +121,7 @@ export const ResetPasswordCard = () => {
               {loading ? (
                 <Loader2 className="mr-2 size-5 animate-spin" />
               ) : (
-                "Salva la nuova password"
+                t("auth.reset.submit")
               )}
             </Button>
           </form>

@@ -1,5 +1,7 @@
-import { 
-  ActiveTool, 
+"use client";
+
+import {
+  ActiveTool,
   Editor,
   filters,
 } from "@/features/editor/types";
@@ -7,6 +9,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 
@@ -21,6 +24,8 @@ export const FilterSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: FilterSidebarProps) => {
+  const { t } = useI18n();
+
   const onClose = () => {
     onChangeActiveTool("select");
   };
@@ -33,8 +38,8 @@ export const FilterSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Filtri"
-        description="Preset e vignetta per le tue foto"
+        title={t("filters.title")}
+        description={t("filters.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-1 border-b">
@@ -56,11 +61,10 @@ export const FilterSidebar = ({
             className="w-full"
             onClick={() => editor?.addVignette()}
           >
-            ＋ Vignetta sul foglio
+            {t("filters.vignette.add")}
           </Button>
           <p className="text-[11px] text-muted-foreground mt-2">
-            Aggiunge un livello di vignettatura sopra tutto: regola
-            l&apos;opacità o eliminalo quando vuoi.
+            {t("filters.vignette.hint")}
           </p>
         </div>
       </ScrollArea>

@@ -9,12 +9,15 @@ import { Loader2, TriangleAlert } from "lucide-react";
 
 import { useSignUp } from "@/features/auth/hooks/use-sign-up";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Card, CardTitle, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
 
 export const SignUpCard = () => {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const [loadingGithub, setLoadingGithub] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
@@ -58,13 +61,13 @@ export const SignUpCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Crea il tuo account</CardTitle>
-        <CardDescription>Bastano nome, email e password — gratis, senza carta</CardDescription>
+        <CardTitle>{t("auth.signup.title")}</CardTitle>
+        <CardDescription>{t("auth.signup.desc")}</CardDescription>
       </CardHeader>
       {!!mutation.error && (
         <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
           <TriangleAlert className="size-4" />
-          <p>Qualcosa è andato storto — riprova</p>
+          <p>{t("auth.error.generic")}</p>
         </div>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
@@ -73,7 +76,7 @@ export const SignUpCard = () => {
             disabled={mutation.isPending || loading}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Nome"
+            placeholder={t("auth.name")}
             type="text"
             required
           />
@@ -81,7 +84,7 @@ export const SignUpCard = () => {
             disabled={mutation.isPending || loading}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="Email"
+            placeholder={t("auth.email")}
             type="email"
             required
           />
@@ -89,7 +92,7 @@ export const SignUpCard = () => {
             disabled={mutation.isPending || loading}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            placeholder="Password"
+            placeholder={t("auth.password")}
             type="password"
             required
             minLength={3}
@@ -104,7 +107,7 @@ export const SignUpCard = () => {
             {mutation.isPending ? (
               <Loader2 className="mr-2 size-5 top-2.5 left-2.5 animate-spin" />
             ) : (
-              "Crea account gratis"
+              t("auth.signup")
             )}
           </Button>
         </form>
@@ -122,7 +125,7 @@ export const SignUpCard = () => {
             ) : (
               <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continua con Google
+            {t("auth.continueWith", { provider: "Google" })}
           </Button>
           <Button
             disabled={mutation.isPending || loading}
@@ -136,13 +139,13 @@ export const SignUpCard = () => {
             ) : (
               <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
             )}
-            Continua con GitHub
+            {t("auth.continueWith", { provider: "GitHub" })}
           </Button>
         </div>
         <p className="text-xs text-muted-foreground">
-          Hai già un account?{" "}
+          {t("auth.haveAccount")}{" "}
           <Link href="/sign-in" onClick={() => setLoading(true)}>
-            <span className="text-primary hover:underline">Accedi</span>
+            <span className="text-primary hover:underline">{t("auth.signin")}</span>
           </Link>
         </p>
       </CardContent>

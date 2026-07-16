@@ -36,6 +36,7 @@ import {
 } from "@/features/editor/types";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 
@@ -50,6 +51,7 @@ export const Toolbar = ({
   activeTool,
   onChangeActiveTool,
 }: ToolbarProps) => {
+  const { t } = useI18n();
   const initialFillColor = editor?.getActiveFillColor();
   const initialStrokeColor = editor?.getActiveStrokeColor();
   const initialFontFamily = editor?.getActiveFontFamily();
@@ -169,7 +171,7 @@ export const Toolbar = ({
   if (editor?.isSelectionLocked()) {
     return (
       <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2">
-        <Hint label="Sblocca" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.unlock")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.toggleLock()}
             size="icon"
@@ -180,7 +182,7 @@ export const Toolbar = ({
           </Button>
         </Hint>
         <span className="text-xs text-muted-foreground">
-          Elemento bloccato — clicca il lucchetto per sbloccarlo
+          {t("toolbar.lockedInfo")}
         </span>
       </div>
     );
@@ -190,7 +192,7 @@ export const Toolbar = ({
     <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2">
       {!isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Color" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.fill")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("fill")}
               size="icon"
@@ -209,7 +211,7 @@ export const Toolbar = ({
       )}
       {!isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Stroke color" side="bottom" sideOffset={5}>
+          <Hint label={t("strokeColor.title")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("stroke-color")}
               size="icon"
@@ -228,7 +230,7 @@ export const Toolbar = ({
       )}
       {!isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Stroke width" side="bottom" sideOffset={5}>
+          <Hint label={t("strokeWidth.title")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("stroke-width")}
               size="icon"
@@ -244,7 +246,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Font" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.font")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("font")}
               size="icon"
@@ -264,7 +266,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Bold" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.bold")} side="bottom" sideOffset={5}>
             <Button
               onClick={toggleBold}
               size="icon"
@@ -280,7 +282,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Italic" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.italic")} side="bottom" sideOffset={5}>
             <Button
               onClick={toggleItalic}
               size="icon"
@@ -296,7 +298,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Underline" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.underline")} side="bottom" sideOffset={5}>
             <Button
               onClick={toggleUnderline}
               size="icon"
@@ -312,7 +314,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Strike" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.strike")} side="bottom" sideOffset={5}>
             <Button
               onClick={toggleLinethrough}
               size="icon"
@@ -328,7 +330,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Align left" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.alignLeft")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeTextAlign("left")}
               size="icon"
@@ -344,7 +346,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Align center" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.alignCenter")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeTextAlign("center")}
               size="icon"
@@ -360,7 +362,7 @@ export const Toolbar = ({
       )}
       {isText && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Align right" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.alignRight")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeTextAlign("right")}
               size="icon"
@@ -384,7 +386,7 @@ export const Toolbar = ({
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Filters" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.filters")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("filter")}
               size="icon"
@@ -400,7 +402,7 @@ export const Toolbar = ({
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Rimuovi sfondo" side="bottom" sideOffset={5}>
+          <Hint label={t("toolbar.removeBg")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("remove-bg")}
               size="icon"
@@ -416,7 +418,7 @@ export const Toolbar = ({
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Gomma Magica · Pro" side="bottom" sideOffset={5}>
+          <Hint label={`${t("magicEraser.title")} · Pro`} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("magic-eraser")}
               size="icon"
@@ -434,7 +436,7 @@ export const Toolbar = ({
       )}
       {editor?.canGroup() && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Raggruppa (Ctrl+G)" side="bottom" sideOffset={5}>
+          <Hint label={`${t("toolbar.group")} (Ctrl+G)`} side="bottom" sideOffset={5}>
             <Button
               onClick={() => editor?.groupSelection()}
               size="icon"
@@ -447,7 +449,7 @@ export const Toolbar = ({
       )}
       {editor?.canUngroup() && (
         <div className="flex items-center h-full justify-center">
-          <Hint label="Separa (Ctrl+Shift+G)" side="bottom" sideOffset={5}>
+          <Hint label={`${t("toolbar.ungroup")} (Ctrl+Shift+G)`} side="bottom" sideOffset={5}>
             <Button
               onClick={() => editor?.ungroupSelection()}
               size="icon"
@@ -459,7 +461,7 @@ export const Toolbar = ({
         </div>
       )}
       <div className="flex items-center h-full justify-center">
-        <Hint label="Blocca" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.lock")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.toggleLock()}
             size="icon"
@@ -470,7 +472,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label="Bring forward" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.bringForward")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.bringForward()}
             size="icon"
@@ -481,7 +483,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label="Send backwards" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.sendBackwards")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.sendBackwards()}
             size="icon"
@@ -492,7 +494,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label="Opacity" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.opacity")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => onChangeActiveTool("opacity")}
             size="icon"
@@ -504,7 +506,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label="Duplicate" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.duplicate")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.duplicate()}
             size="icon"
@@ -515,7 +517,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label="Delete" side="bottom" sideOffset={5}>
+        <Hint label={t("toolbar.delete")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.delete()}
             size="icon"

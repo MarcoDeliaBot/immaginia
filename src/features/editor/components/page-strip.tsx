@@ -13,6 +13,7 @@ import { Editor } from "@/features/editor/types";
 import { MAX_PAGES, renderPageThumbnail } from "@/features/editor/utils/pages";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +32,7 @@ interface PageStripProps {
 // Footer/LayersSidebar, si limita a "ritoccare" un contatore ogni volta che
 // il motore emette "pages:changed" e rilegge tutto fresco da editor.
 export const PageStrip = ({ editor }: PageStripProps) => {
+  const { t } = useI18n();
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
 
@@ -95,12 +97,12 @@ export const PageStrip = ({ editor }: PageStripProps) => {
 
   const onAdd = () => {
     const ok = editor.addPage();
-    if (!ok) toast.error(`Massimo ${MAX_PAGES} pagine per progetto`);
+    if (!ok) toast.error(t("pages.max", { max: MAX_PAGES }));
   };
 
   const onDuplicate = (id: string) => {
     const ok = editor.duplicatePage(id);
-    if (!ok) toast.error(`Massimo ${MAX_PAGES} pagine per progetto`);
+    if (!ok) toast.error(t("pages.max", { max: MAX_PAGES }));
   };
 
   const aspect = wsWidth && wsHeight ? `${wsWidth} / ${wsHeight}` : "4 / 5";
@@ -166,7 +168,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
               ) : (
                 <span
                   onDoubleClick={() => startRename(p.id, p.name)}
-                  title="Doppio clic per rinominare"
+                  title={t("layers.renameHint")}
                   data-testid="page-name-label"
                   className="mt-1 text-[10px] text-muted-foreground truncate max-w-full"
                 >
@@ -178,7 +180,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    aria-label={`Opzioni pagina ${i + 1}`}
+                    aria-label={t("pages.options", { n: i + 1 })}
                     className="absolute -top-1.5 -right-1.5 size-5 rounded-full bg-white border shadow-sm grid place-items-center opacity-0 group-hover:opacity-100 transition text-muted-foreground hover:text-primary"
                   >
                     <MoreVertical className="size-3" />
@@ -186,28 +188,28 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-48">
                   <DropdownMenuItem onClick={() => startRename(p.id, p.name)}>
-                    Rinomina
+                    {t("pages.rename")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabled={pages.length >= MAX_PAGES}
                     onClick={() => onDuplicate(p.id)}
                   >
                     <Copy className="size-4 mr-2" />
-                    Duplica pagina
+                    {t("pages.duplicate")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabled={i === 0}
                     onClick={() => editor.movePage(p.id, "left")}
                   >
                     <ChevronLeft className="size-4 mr-2" />
-                    Sposta a sinistra
+                    {t("pages.moveLeft")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabled={i === pages.length - 1}
                     onClick={() => editor.movePage(p.id, "right")}
                   >
                     <ChevronRight className="size-4 mr-2" />
-                    Sposta a destra
+                    {t("pages.moveRight")}
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     disabled={pages.length <= 1}
@@ -215,7 +217,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                     className="text-destructive focus:text-destructive"
                   >
                     <Trash2 className="size-4 mr-2" />
-                    Elimina pagina
+                    {t("pages.delete")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -224,12 +226,12 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         })}
       </div>
 
-      <Hint label="Aggiungi pagina" side="top" sideOffset={10}>
+      <Hint label={t("pages.add")} side="top" sideOffset={10}>
         <Button
           onClick={onAdd}
           size="icon"
           variant="ghost"
-          aria-label="Aggiungi pagina"
+          aria-label={t("pages.add")}
           className="shrink-0 size-9 rounded-md border border-dashed"
         >
           <Plus className="size-4" />
@@ -237,7 +239,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
       </Hint>
 
       <span className="text-xs text-muted-foreground shrink-0 ml-1">
-        Pagina {(pages.findIndex((p) => p.id === activeId) ?? 0) + 1} di {pages.length}
+        {t("pages.page")} {(pages.findIndex((p) => p.id === activeId) ?? 0) + 1} {t("pages.of")} {pages.length}
       </span>
     </div>
   );

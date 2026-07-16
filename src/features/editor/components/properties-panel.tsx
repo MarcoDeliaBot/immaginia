@@ -32,6 +32,7 @@ import { useTranslateText } from "@/features/ai/api/use-translate-text";
 import { Hint } from "@/components/hint";
 
 import { cn } from "@/lib/utils";
+import { t, useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -55,12 +56,24 @@ const SWATCHES = [
 const isText = (t?: string) =>
   t === "textbox" || t === "i-text" || t === "text";
 
-const typeLabel = (t?: string) => {
-  if (isText(t)) return "Testo";
-  if (t === "image") return "Immagine";
-  if (t === "group") return "Gruppo";
-  if (t === "activeSelection") return "Selezione";
-  return "Forma";
+const typeLabel = (type?: string) => {
+  if (isText(type)) return t("layers.type.text");
+  if (type === "image") return t("layers.type.image");
+  if (type === "group") return t("layers.type.group");
+  if (type === "activeSelection") return t("layers.type.selection");
+  return t("layers.type.shape");
+};
+
+// Cornici mascheranti: i label italiani di FRAMES (utils/frames.ts) non si
+// usano in UI — ogni value è mappato alla sua chiave i18n, tradotta al render.
+const FRAME_LABEL_KEYS: Record<FrameName, TranslationKey> = {
+  none: "frames.mask.none",
+  cerchio: "frames.mask.circle",
+  arrotondata: "frames.mask.rounded",
+  rombo: "frames.mask.diamond",
+  esagono: "frames.mask.hexagon",
+  stella: "frames.mask.star",
+  cuore: "frames.mask.heart",
 };
 
 // nome personalizzato (rinominato nei Livelli) oppure etichetta per tipo
@@ -74,6 +87,7 @@ export const PropertiesPanel = ({
   editor,
   onChangeActiveTool,
 }: PropertiesPanelProps) => {
+  const { t } = useI18n();
   const selected = editor?.selectedObjects[0];
 
   const [x, setX] = useState("0");
@@ -218,7 +232,7 @@ export const PropertiesPanel = ({
     const el = img._originalElement || img._element;
     const side = Math.max(el?.naturalWidth ?? 0, el?.naturalHeight ?? 0);
     if (side > MAX_SIDE) {
-      setUpMsg(`L'immagine è già molto grande (max ${MAX_SIDE}px di lato).`);
+      setUpMsg(t("props.upscale.tooLarge", { max: MAX_SIDE }));
       return;
     }
     setUpscaling(true);
@@ -234,9 +248,9 @@ export const PropertiesPanel = ({
       img.setCoords();
       editor?.canvas.requestRenderAll();
       commit();
-      setUpMsg("Fatto! Risoluzione raddoppiata (2×).");
+      setUpMsg(t("props.upscale.done"));
     } catch {
-      setUpMsg("Non ci sono riuscito: riprova tra poco.");
+      setUpMsg(t("props.ai.failedRetryLater"));
     }
     setUpscaling(false);
   };
@@ -249,16 +263,16 @@ export const PropertiesPanel = ({
   const onRewrite = () => {
     const text = selectedText();
     if (!text.trim() || rewrite.isPending) return;
-    setAiMsg("Riscrivo…");
+    setAiMsg(t("props.ai.rewriting"));
     rewrite.mutate(
       { prompt: text, kind: "rewrite" },
       {
         onSuccess: (res: any) => {
           const out = res?.data;
-          if (out) { editor?.updateSelectedText(out); setAiMsg("Riscritto ✨"); }
-          else setAiMsg("Non ci sono riuscito, riprova.");
+          if (out) { editor?.updateSelectedText(out); setAiMsg(t("props.ai.rewritten")); }
+          else setAiMsg(t("props.ai.failed"));
         },
-        onError: () => setAiMsg("Serve l'accesso: funziona sul sito live."),
+        onError: () => setAiMsg(t("props.ai.authRequired")),
       },
     );
   };
@@ -266,16 +280,16 @@ export const PropertiesPanel = ({
   const onTranslate = () => {
     const text = selectedText();
     if (!text.trim() || translate.isPending) return;
-    setAiMsg("Traduco…");
+    setAiMsg(t("props.ai.translating"));
     translate.mutate(
       { text, target: lang },
       {
         onSuccess: (res: any) => {
           const out = res?.data;
-          if (out) { editor?.updateSelectedText(out); setAiMsg("Tradotto ✨"); }
-          else setAiMsg("Non ci sono riuscito, riprova.");
+          if (out) { editor?.updateSelectedText(out); setAiMsg(t("props.ai.translated")); }
+          else setAiMsg(t("props.ai.failed"));
         },
-        onError: () => setAiMsg("Serve l'accesso: funziona sul sito live."),
+        onError: () => setAiMsg(t("props.ai.authRequired")),
       },
     );
   };
@@ -284,25 +298,25 @@ export const PropertiesPanel = ({
     const obj = editor?.canvas.getActiveObject() as any;
     if (!obj || obj.type !== "image" || ocrBusy) return;
     setOcrBusy(true);
-    setOcrMsg("Scarico il motore OCR (solo la prima volta)…");
+    setOcrMsg(t("props.ocr.downloading"));
     try {
       const OCR_CDN =
         "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js";
       // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
       const T: any = await import(/* webpackIgnore: true */ OCR_CDN);
       const worker = await T.createWorker(["ita", "eng"]);
-      setOcrMsg("Leggo il testo nell'immagine…");
+      setOcrMsg(t("props.ocr.reading"));
       const { data } = await worker.recognize(obj.getSrc());
       await worker.terminate();
       const text = (data?.text ?? "").trim();
       if (text) {
         editor?.addText(text, { fontSize: 36, width: 480 });
-        setOcrMsg("Testo estratto e aggiunto al foglio ✓");
+        setOcrMsg(t("props.ocr.done"));
       } else {
-        setOcrMsg("Non ho trovato testo leggibile nell'immagine.");
+        setOcrMsg(t("props.ocr.empty"));
       }
     } catch {
-      setOcrMsg("Non ci sono riuscito: riprova tra poco.");
+      setOcrMsg(t("props.ai.failedRetryLater"));
     }
     setOcrBusy(false);
   };
@@ -322,24 +336,22 @@ export const PropertiesPanel = ({
       Math.round(obj.width ?? 0) !== Math.round(naturalW) ||
       Math.round(obj.height ?? 0) !== Math.round(naturalH);
     if (cropped) {
-      setLmMsg("Funziona solo su immagini intere: rimuovi il ritaglio e riprova.");
+      setLmMsg(t("props.magicLayers.cropped"));
       return;
     }
 
     setLmBusy(true);
-    setLmMsg("Cerco le scritte nell'immagine…");
+    setLmMsg(t("props.magicLayers.searching"));
     try {
       const result = await decomposeFlatImage(obj.getSrc(), setLmMsg);
       if (!result) {
-        setLmMsg("Non ho trovato testo da separare in questa immagine.");
+        setLmMsg(t("props.magicLayers.empty"));
       } else {
         editor?.applyMagicLayers(result);
-        setLmMsg(
-          `Fatto! ${result.blocks.length} ${result.blocks.length === 1 ? "scritta separata" : "scritte separate"} in livelli ✓`,
-        );
+        setLmMsg(t("props.magicLayers.done", { count: result.blocks.length }));
       }
     } catch {
-      setLmMsg("Non ci sono riuscito: riprova tra poco.");
+      setLmMsg(t("props.ai.failedRetryLater"));
     }
     setLmBusy(false);
   };
@@ -352,22 +364,22 @@ export const PropertiesPanel = ({
       {cropping && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-            <Crop className="size-3.5" /> Ritaglio
+            <Crop className="size-3.5" /> {t("toolbar.crop")}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Sposta e ridimensiona il riquadro viola sull&apos;area da tenere.
+            {t("props.crop.help")}
             <br />
-            <b>Invio</b> = applica · <b>Esc</b> = annulla.
+            {t("props.crop.keys")}
           </p>
           <Button className="w-full" onClick={() => editor?.applyCrop()}>
-            Applica ritaglio
+            {t("toolbar.applyCrop")}
           </Button>
           <Button
             variant="outline"
             className="w-full"
             onClick={() => editor?.cancelCrop()}
           >
-            Annulla
+            {t("common.cancel")}
           </Button>
         </div>
       )}
@@ -376,7 +388,7 @@ export const PropertiesPanel = ({
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-8 text-center">
           <MousePointer2 className="size-7 text-muted-foreground/40" />
           <p className="text-muted-foreground text-xs">
-            Seleziona un elemento sul foglio per modificarlo qui.
+            {t("props.empty")}
           </p>
         </div>
       )}
@@ -384,18 +396,17 @@ export const PropertiesPanel = ({
       {!cropping && selected && !!(selected as any).locked && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-            🔒 {displayLabel(selected)} bloccato
+            🔒 {t("props.locked.badge", { label: displayLabel(selected) })}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
-            Questo elemento è bloccato: non si sposta, non si scala, non si
-            ruota e non si elimina. Sbloccalo per modificarlo.
+            {t("props.locked.desc")}
           </p>
           <Button
             variant="outline"
             className="w-full justify-center gap-2"
             onClick={() => editor?.toggleLock()}
           >
-            Sblocca elemento
+            {t("toolbar.unlock")}
           </Button>
         </div>
       )}
@@ -408,13 +419,13 @@ export const PropertiesPanel = ({
 
           <div className="space-y-3">
             <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-              Posizione &amp; dimensione
+              {t("props.position")} &amp; {t("props.size")}
             </h4>
             <div className="grid grid-cols-2 gap-2">
               <Field label="X" value={x} onChange={setX} onCommit={applyPos} />
               <Field label="Y" value={y} onChange={setY} onCommit={applyPos} />
-              <Field label="L" value={w} onChange={setW} onCommit={applySize} />
-              <Field label="A" value={h} onChange={setH} onCommit={applySize} />
+              <Field label={t("props.width.short")} value={w} onChange={setW} onCommit={applySize} />
+              <Field label={t("props.height.short")} value={h} onChange={setH} onCommit={applySize} />
             </div>
           </div>
 
@@ -429,13 +440,13 @@ export const PropertiesPanel = ({
                 onClick={() => editor?.makeCollage()}
               >
                 <SquareSplitHorizontal className="size-4 text-primary" />
-                Crea collage ({Math.min(editor.selectedObjects.length, 4)} foto)
+                {t("props.collage", { count: Math.min(editor.selectedObjects.length, 4) })}
               </Button>
             )}
 
           <div className="space-y-3">
             <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-              Rotazione
+              {t("props.rotation")}
             </h4>
             <div className="grid grid-cols-2 gap-2 items-center">
               <Field
@@ -445,14 +456,14 @@ export const PropertiesPanel = ({
                 onCommit={applyAngle}
               />
               <span className="text-[11px] text-muted-foreground px-1">
-                Scatti 15° · <b>Shift</b> = mano libera
+                {t("props.rotation.hint")}
               </span>
             </div>
           </div>
 
           <div className="space-y-3">
             <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-              Colore
+              {t("fill.title")}
             </h4>
             <div className="flex flex-wrap gap-2">
               {SWATCHES.map((c) => (
@@ -474,7 +485,7 @@ export const PropertiesPanel = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Opacità
+                {t("toolbar.opacity")}
               </h4>
               <span className="text-xs text-muted-foreground">{opacity}%</span>
             </div>
@@ -494,10 +505,10 @@ export const PropertiesPanel = ({
           {!isText(selected.type) && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Specchia
+                {t("props.flip")}
               </h4>
               <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
-                <Hint label="Specchia in orizzontale" side="top" sideOffset={6}>
+                <Hint label={t("props.flipH")} side="top" sideOffset={6}>
                   <button
                     type="button"
                     onClick={() => editor?.flipHorizontal()}
@@ -506,7 +517,7 @@ export const PropertiesPanel = ({
                     <FlipHorizontal2 className="size-4 text-[#453F5C]" />
                   </button>
                 </Hint>
-                <Hint label="Specchia in verticale" side="top" sideOffset={6}>
+                <Hint label={t("props.flipV")} side="top" sideOffset={6}>
                   <button
                     type="button"
                     onClick={() => editor?.flipVertical()}
@@ -516,14 +527,14 @@ export const PropertiesPanel = ({
                   </button>
                 </Hint>
                 {selected.type === "image" && (
-                  <Hint label="Ritaglia l'immagine" side="top" sideOffset={6}>
+                  <Hint label={t("toolbar.crop")} side="top" sideOffset={6}>
                     <button
                       type="button"
                       onClick={() => editor?.startCrop()}
                       className="flex items-center justify-center gap-1 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
                     >
                       <Crop className="size-4" />
-                      Ritaglia
+                      {t("toolbar.crop")}
                     </button>
                   </Hint>
                 )}
@@ -535,19 +546,19 @@ export const PropertiesPanel = ({
           {selected.type === "image" && (
             <div className="space-y-3">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Ritocco
+                {t("filters.adjust")}
               </h4>
-              <AdjSlider label="Luminosità" value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
-              <AdjSlider label="Contrasto" value={adj.c} onChange={(v) => changeAdj("c", v)} onCommit={commit} />
-              <AdjSlider label="Saturazione" value={adj.s} onChange={(v) => changeAdj("s", v)} onCommit={commit} />
-              <AdjSlider label="Tinta" value={adj.h} onChange={(v) => changeAdj("h", v)} onCommit={commit} />
-              <AdjSlider label="Sfocatura" value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
+              <AdjSlider label={t("filters.brightness")} value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
+              <AdjSlider label={t("filters.contrast")} value={adj.c} onChange={(v) => changeAdj("c", v)} onCommit={commit} />
+              <AdjSlider label={t("filters.saturation")} value={adj.s} onChange={(v) => changeAdj("s", v)} onCommit={commit} />
+              <AdjSlider label={t("filters.hue")} value={adj.h} onChange={(v) => changeAdj("h", v)} onCommit={commit} />
+              <AdjSlider label={t("filters.blur")} value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
               <button
                 type="button"
                 className="text-[11px] text-primary hover:underline"
                 onClick={() => onChangeActiveTool("filter")}
               >
-                Filtri preset (23) →
+                {t("props.presetFilters")}
               </button>
             </div>
           )}
@@ -556,7 +567,7 @@ export const PropertiesPanel = ({
           {selected.type === "image" && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Cornice
+                {t("props.frame")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
                 {FRAMES.map((f) => (
@@ -574,7 +585,7 @@ export const PropertiesPanel = ({
                         : "hover:border-primary/50",
                     )}
                   >
-                    {f.label}
+                    {t(FRAME_LABEL_KEYS[f.value])}
                   </button>
                 ))}
               </div>
@@ -585,7 +596,7 @@ export const PropertiesPanel = ({
           {isText(selected.type) && (
             <div className="space-y-3">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Effetti
+                {t("props.effects")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
                 {TEXT_EFFECTS.map((e) => (
@@ -603,13 +614,13 @@ export const PropertiesPanel = ({
                         : "hover:border-primary/50",
                     )}
                   >
-                    {e.label}
+                    {["lift","neon","splice","glitch"].includes(e.value) ? e.label : t(`effects.${e.value}` as Parameters<typeof t>[0])}
                   </button>
                 ))}
               </div>
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">Curva</span>
+                  <span className="text-[11px] text-muted-foreground">{t("props.curve")}</span>
                   <span className="text-[11px] text-muted-foreground tabular-nums">{curve}</span>
                 </div>
                 <Slider
@@ -631,11 +642,11 @@ export const PropertiesPanel = ({
           {isText(selected.type) && (
             <div className="space-y-3">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Tipografia
+                {t("props.typography")}
               </h4>
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">Spaziatura lettere</span>
+                  <span className="text-[11px] text-muted-foreground">{t("props.letterSpacing")}</span>
                   <span className="text-[11px] text-muted-foreground tabular-nums">{charSpacing}</span>
                 </div>
                 <Slider
@@ -652,7 +663,7 @@ export const PropertiesPanel = ({
               </div>
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">Interlinea</span>
+                  <span className="text-[11px] text-muted-foreground">{t("props.lineHeight")}</span>
                   <span className="text-[11px] text-muted-foreground tabular-nums">{(lineHeight / 100).toFixed(2)}</span>
                 </div>
                 <Slider
@@ -674,7 +685,7 @@ export const PropertiesPanel = ({
               >
                 AA
                 <span className="font-sans font-normal text-xs text-muted-foreground">
-                  MAIUSCOLO / minuscolo
+                  {t("toolbar.uppercase")}
                 </span>
               </Button>
             </div>
@@ -684,7 +695,7 @@ export const PropertiesPanel = ({
           {isText(selected.type) && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Azioni AI
+                {t("props.aiActions")}
               </h4>
               <Button
                 variant="outline"
@@ -693,7 +704,7 @@ export const PropertiesPanel = ({
                 onClick={onRewrite}
               >
                 <Sparkles className="size-4 text-primary" />
-                {rewrite.isPending ? "Riscrivo…" : "Riscrivi e migliora"}
+                {rewrite.isPending ? t("props.ai.rewriting") : t("props.ai.rewrite")}
               </Button>
               <div className="flex gap-1.5">
                 <select
@@ -701,12 +712,12 @@ export const PropertiesPanel = ({
                   onChange={(e) => setLang(e.target.value)}
                   className="h-9 rounded-md border bg-transparent px-2 text-xs flex-1"
                 >
-                  <option value="inglese">Inglese</option>
-                  <option value="spagnolo">Spagnolo</option>
-                  <option value="francese">Francese</option>
-                  <option value="tedesco">Tedesco</option>
-                  <option value="portoghese">Portoghese</option>
-                  <option value="italiano">Italiano</option>
+                  <option value="inglese">{t("props.ai.lang.en")}</option>
+                  <option value="spagnolo">{t("props.ai.lang.es")}</option>
+                  <option value="francese">{t("props.ai.lang.fr")}</option>
+                  <option value="tedesco">{t("props.ai.lang.de")}</option>
+                  <option value="portoghese">{t("props.ai.lang.pt")}</option>
+                  <option value="italiano">{t("props.ai.lang.it")}</option>
                 </select>
                 <Button
                   variant="outline"
@@ -714,7 +725,7 @@ export const PropertiesPanel = ({
                   disabled={translate.isPending}
                   onClick={onTranslate}
                 >
-                  {translate.isPending ? "…" : "Traduci"}
+                  {translate.isPending ? "…" : t("props.ai.translate")}
                 </Button>
               </div>
               {aiMsg && (
@@ -726,7 +737,7 @@ export const PropertiesPanel = ({
           {selected.type === "image" && (
             <div className="space-y-2">
               <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                Azioni AI
+                {t("props.aiActions")}
               </h4>
               <Button
                 variant="outline"
@@ -734,7 +745,7 @@ export const PropertiesPanel = ({
                 onClick={() => onChangeActiveTool("remove-bg")}
               >
                 <SquareSplitHorizontal className="size-4 text-primary" />
-                Rimuovi sfondo
+                {t("removeBg.action")}
               </Button>
               <Button
                 variant="outline"
@@ -743,7 +754,7 @@ export const PropertiesPanel = ({
                 onClick={onUpscale}
               >
                 <Sparkles className="size-4 text-primary" />
-                {upscaling ? "Migliorando…" : "Migliora qualità 2× (AI)"}
+                {upscaling ? t("props.upscale.enhancing") : t("props.upscale.action")}
               </Button>
               {upMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">{upMsg}</p>
@@ -755,7 +766,7 @@ export const PropertiesPanel = ({
                 onClick={onOcr}
               >
                 <SquareSplitHorizontal className="size-4 text-primary rotate-90" />
-                {ocrBusy ? "Leggo…" : "Estrai testo (OCR)"}
+                {ocrBusy ? t("props.ocr.busy") : t("props.ocr.action")}
               </Button>
               {ocrMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">{ocrMsg}</p>
@@ -767,15 +778,14 @@ export const PropertiesPanel = ({
                 onClick={onMagicLayers}
               >
                 <Layers className="size-4 text-primary" />
-                {lmBusy ? "Smonto in livelli…" : "Livelli Magici"}
+                {lmBusy ? t("props.magicLayers.busy") : t("props.magicLayers.action")}
               </Button>
               {lmMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">{lmMsg}</p>
               )}
               {!lmMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">
-                  Trasforma un&apos;immagine piatta in livelli: il testo diventa
-                  modificabile e lo sfondo sotto viene ricostruito.
+                  {t("props.magicLayers.desc")}
                 </p>
               )}
             </div>
@@ -817,29 +827,30 @@ const AdjSlider = ({
 
 const ALIGN_ACTIONS: {
   dir: AlignDirection;
-  label: string;
+  labelKey: TranslationKey;
   icon: React.ElementType;
 }[] = [
-  { dir: "left", label: "Allinea a sinistra", icon: AlignStartVertical },
-  { dir: "centerH", label: "Centra in orizzontale", icon: AlignCenterVertical },
-  { dir: "right", label: "Allinea a destra", icon: AlignEndVertical },
-  { dir: "top", label: "Allinea in alto", icon: AlignStartHorizontal },
-  { dir: "middleV", label: "Centra in verticale", icon: AlignCenterHorizontal },
-  { dir: "bottom", label: "Allinea in basso", icon: AlignEndHorizontal },
+  { dir: "left", labelKey: "toolbar.alignLeft", icon: AlignStartVertical },
+  { dir: "centerH", labelKey: "toolbar.alignCenter", icon: AlignCenterVertical },
+  { dir: "right", labelKey: "toolbar.alignRight", icon: AlignEndVertical },
+  { dir: "top", labelKey: "props.alignTop", icon: AlignStartHorizontal },
+  { dir: "middleV", labelKey: "props.centerV", icon: AlignCenterHorizontal },
+  { dir: "bottom", labelKey: "props.alignBottom", icon: AlignEndHorizontal },
 ];
 
 const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
+  const { t } = useI18n();
   const count = editor?.selectedObjects.length ?? 0;
   const canDistribute = count >= 3;
 
   return (
     <div className="space-y-3">
       <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-        Allinea
+        {t("props.align")}
       </h4>
       <div className="grid grid-cols-6 gap-1">
-        {ALIGN_ACTIONS.map(({ dir, label, icon: Icon }) => (
-          <Hint key={dir} label={label} side="top" sideOffset={6}>
+        {ALIGN_ACTIONS.map(({ dir, labelKey, icon: Icon }) => (
+          <Hint key={dir} label={t(labelKey)} side="top" sideOffset={6}>
             <button
               type="button"
               onClick={() => editor?.alignObjects(dir)}
@@ -852,7 +863,7 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
       </div>
       <div className="grid grid-cols-2 gap-1.5">
         <Hint
-          label={canDistribute ? "Spazia uniformemente in orizzontale" : "Seleziona almeno 3 elementi"}
+          label={canDistribute ? t("props.distributeH") : t("props.distribute.needThree")}
           side="top"
           sideOffset={6}
         >
@@ -863,11 +874,11 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
             className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
           >
             <AlignHorizontalDistributeCenter className="size-4" />
-            Orizz.
+            {t("props.distributeH.short")}
           </button>
         </Hint>
         <Hint
-          label={canDistribute ? "Spazia uniformemente in verticale" : "Seleziona almeno 3 elementi"}
+          label={canDistribute ? t("props.distributeV") : t("props.distribute.needThree")}
           side="top"
           sideOffset={6}
         >
@@ -878,14 +889,14 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
             className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
           >
             <AlignVerticalDistributeCenter className="size-4" />
-            Vert.
+            {t("props.distributeV.short")}
           </button>
         </Hint>
       </div>
       <p className="text-[10.5px] text-muted-foreground">
         {count <= 1
-          ? "1 elemento: allinea rispetto al foglio."
-          : `${count} elementi: allinea tra loro.`}
+          ? t("props.align.one")
+          : t("props.align.many", { count })}
       </p>
     </div>
   );

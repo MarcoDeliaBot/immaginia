@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -34,28 +35,31 @@ export const useConfirm = (
     handleClose();
   };
 
-  const ConfirmationDialog = () => (
-    <Dialog open={promise !== null}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>
-            {title}
-          </DialogTitle>
-          <DialogDescription>
-            {message}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogFooter className="pt-2">
-          <Button onClick={handleCancel} variant="outline">
-            Cancel
-          </Button>
-          <Button onClick={handleConfirm}>
-            Confirm
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
+  const ConfirmationDialog = () => {
+    const { t } = useI18n();
+    return (
+      <Dialog open={promise !== null}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {title}
+            </DialogTitle>
+            <DialogDescription>
+              {message}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="pt-2">
+            <Button onClick={handleCancel} variant="outline">
+              {t("common.cancel")}
+            </Button>
+            <Button onClick={handleConfirm}>
+              {t("common.confirm")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    );
+  };
 
   return [ConfirmationDialog, confirm];
 };

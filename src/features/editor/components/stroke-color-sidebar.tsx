@@ -1,9 +1,12 @@
+"use client";
+
 import { ActiveTool, Editor, STROKE_COLOR } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface StrokeColorSidebarProps {
@@ -17,6 +20,7 @@ export const StrokeColorSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: StrokeColorSidebarProps) => {
+  const { t } = useI18n();
   const value = editor?.getActiveStrokeColor() || STROKE_COLOR;
 
   const onClose = () => {
@@ -35,8 +39,8 @@ export const StrokeColorSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Stroke color"
-        description="Add stroke color to your element"
+        title={t("strokeColor.title")}
+        description={t("strokeColor.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-6">

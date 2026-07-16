@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, useState } from "react";
 import { ImagePlus, Loader, X } from "lucide-react";
 import type { DotType } from "qr-code-styling";
@@ -7,6 +9,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -17,20 +20,20 @@ interface QrSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-const STYLES: { label: string; type: DotType; color: string }[] = [
-  { label: "Classico", type: "square", color: "#1A1533" },
-  { label: "Punti", type: "dots", color: "#7C3AED" },
-  { label: "Arrotondato", type: "extra-rounded", color: "#C026D3" },
-  { label: "Elegante", type: "classy-rounded", color: "#1A1533" },
+const STYLES: { labelKey: TranslationKey; type: DotType; color: string }[] = [
+  { labelKey: "qr.style.classic", type: "square", color: "#1A1533" },
+  { labelKey: "qr.style.dots", type: "dots", color: "#7C3AED" },
+  { labelKey: "qr.style.rounded", type: "extra-rounded", color: "#C026D3" },
+  { labelKey: "qr.style.classy", type: "classy-rounded", color: "#1A1533" },
 ];
 
 // Cornici grafiche attorno al QR (#78, parità LidoJS)
 type QrFrame = "none" | "card" | "badge";
 
-const FRAME_OPTIONS: { value: QrFrame; label: string }[] = [
-  { value: "none", label: "Solo QR" },
-  { value: "card", label: "Carta + etichetta" },
-  { value: "badge", label: "Badge scuro" },
+const FRAME_OPTIONS: { value: QrFrame; labelKey: TranslationKey }[] = [
+  { value: "none", labelKey: "qr.frame.none" },
+  { value: "card", labelKey: "qr.frame.card" },
+  { value: "badge", labelKey: "qr.frame.badge" },
 ];
 
 // Mini-anteprime disegnate in CSS/SVG per i 3 layout
@@ -77,6 +80,7 @@ export const QrSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: QrSidebarProps) => {
+  const { t } = useI18n();
   const [content, setContent] = useState("https://immaginia.com");
   const [style, setStyle] = useState(0);
   const [frame, setFrame] = useState<QrFrame>("none");
@@ -151,14 +155,14 @@ export const QrSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="QR code"
-        description="Crea un QR e aggiungilo al foglio"
+        title={t("qr.title")}
+        description={t("qr.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-5">
           <div className="space-y-2">
             <label className="text-xs text-muted-foreground">
-              Link o testo
+              {t("qr.content")}
             </label>
             <Input
               value={content}
@@ -168,11 +172,11 @@ export const QrSidebar = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs text-muted-foreground">Stile</label>
+            <label className="text-xs text-muted-foreground">{t("qr.style")}</label>
             <div className="grid grid-cols-2 gap-2">
               {STYLES.map((s, i) => (
                 <button
-                  key={s.label}
+                  key={s.labelKey}
                   onClick={() => setStyle(i)}
                   className={cn(
                     "text-sm rounded-lg border px-3 py-2 transition text-left",
@@ -185,14 +189,14 @@ export const QrSidebar = ({
                     className="inline-block size-2.5 rounded-sm mr-2 align-middle"
                     style={{ background: s.color }}
                   />
-                  {s.label}
+                  {t(s.labelKey)}
                 </button>
               ))}
             </div>
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs text-muted-foreground">Cornice</label>
+            <label className="text-xs text-muted-foreground">{t("qr.frame")}</label>
             <div className="grid grid-cols-3 gap-2">
               {FRAME_OPTIONS.map((f) => (
                 <button
@@ -208,7 +212,7 @@ export const QrSidebar = ({
                 >
                   <QrFramePreview value={f.value} />
                   <span className="block text-[10.5px] mt-1 text-center text-muted-foreground">
-                    {f.label}
+                    {t(f.labelKey)}
                   </span>
                 </button>
               ))}
@@ -219,14 +223,14 @@ export const QrSidebar = ({
                 onChange={(e) => setLabel(e.target.value)}
                 placeholder="SCAN ME"
                 maxLength={16}
-                aria-label="Etichetta della cornice"
+                aria-label={t("qr.frame.label")}
               />
             )}
           </div>
 
           <div className="space-y-2">
             <label className="text-xs text-muted-foreground">
-              Logo al centro (opzionale)
+              {t("qr.logo")}
             </label>
             <input
               ref={logoInputRef}
@@ -244,12 +248,12 @@ export const QrSidebar = ({
                   className="size-10 rounded object-contain bg-muted"
                 />
                 <span className="text-xs text-muted-foreground flex-1">
-                  Il logo apparirà al centro del QR
+                  {t("qr.logo.hint")}
                 </span>
                 <button
                   type="button"
                   onClick={() => setLogo(null)}
-                  aria-label="Rimuovi logo"
+                  aria-label={t("qr.logo.remove")}
                   className="size-7 grid place-items-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition"
                 >
                   <X className="size-3.5" />
@@ -262,7 +266,7 @@ export const QrSidebar = ({
                 className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-3 text-xs text-muted-foreground hover:border-primary/40 hover:text-primary transition"
               >
                 <ImagePlus className="size-4" />
-                Carica un&apos;immagine
+                {t("qr.logo.upload")}
               </button>
             )}
           </div>
@@ -275,7 +279,7 @@ export const QrSidebar = ({
             {loading ? (
               <Loader className="size-4 animate-spin" />
             ) : (
-              "Aggiungi il QR al foglio"
+              t("qr.add")
             )}
           </Button>
         </div>

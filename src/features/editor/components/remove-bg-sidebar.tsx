@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { toast } from "sonner";
 import { useState } from "react";
@@ -8,6 +10,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -24,6 +27,7 @@ export const RemoveBgSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: RemoveBgSidebarProps) => {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
 
   const selectedObject = editor?.selectedObjects[0];
@@ -42,9 +46,7 @@ export const RemoveBgSidebar = ({
       const result = await removeBackground(imageSrc);
       editor?.addImage(result);
     } catch {
-      toast.error(
-        "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",
-      );
+      toast.error(t("removeBg.error"));
     } finally {
       setLoading(false);
     }
@@ -58,14 +60,14 @@ export const RemoveBgSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Rimuovi sfondo"
-        description="Scontorna il soggetto con l'AI · gratis"
+        title={t("removeBg.title")}
+        description={t("removeBg.desc")}
       />
       {!imageSrc && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
           <AlertTriangle className="size-5 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">
-            Seleziona prima un&apos;immagine sul foglio, poi torna qui.
+            {t("removeBg.selectImage")}
           </p>
         </div>
       )}
@@ -81,7 +83,7 @@ export const RemoveBgSidebar = ({
               <Image
                 src={imageSrc}
                 fill
-                alt="Immagine"
+                alt={t("common.image")}
                 className="object-cover"
               />
             </div>
@@ -93,13 +95,11 @@ export const RemoveBgSidebar = ({
               {loading ? (
                 <Loader className="size-4 animate-spin" />
               ) : (
-                "Rimuovi sfondo"
+                t("removeBg.action")
               )}
             </Button>
             <p className="text-[11px] leading-snug text-muted-foreground">
-              Tutto avviene nel tuo browser: la prima volta scarica il modello
-              (pochi secondi), poi è istantaneo. Le tue immagini non lasciano il
-              dispositivo.
+              {t("removeBg.local.hint")}
             </p>
           </div>
         </ScrollArea>

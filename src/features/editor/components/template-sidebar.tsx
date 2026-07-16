@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import { AlertTriangle, Loader, Crown } from "lucide-react";
 
@@ -13,6 +15,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ResponseType, useGetTemplates } from "@/features/projects/api/use-get-templates";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useConfirm } from "@/hooks/use-confirm";
 
@@ -27,11 +30,12 @@ export const TemplateSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: TemplateSidebarProps) => {
+  const { t } = useI18n();
   const { shouldBlock, triggerPaywall } = usePaywall();
 
   const [ConfirmDialog, confirm] = useConfirm(
-    "Are you sure?",
-    "You are about to replace the current project with this template."
+    t("common.areYouSure"),
+    t("templates.replaceWarning")
   )
 
   const { data, isLoading, isError } = useGetTemplates({
@@ -65,8 +69,8 @@ export const TemplateSidebar = ({
     >
       <ConfirmDialog />
       <ToolSidebarHeader
-        title="Modelli"
-        description="Parti da un modello pronto e personalizzalo"
+        title={t("templates.title")}
+        description={t("templates.desc")}
       />
       {isLoading && (
         <div className="flex items-center justify-center flex-1">
@@ -77,7 +81,7 @@ export const TemplateSidebar = ({
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1">
           <AlertTriangle className="size-4 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">
-            Failed to fetch templates
+            {t("templates.loadError")}
           </p>
         </div>
       )}

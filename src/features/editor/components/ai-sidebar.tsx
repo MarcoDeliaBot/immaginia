@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -26,6 +28,7 @@ import {
 } from "@/features/editor/utils/magic-design";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -70,6 +73,7 @@ export const AiSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: AiSidebarProps) => {
+  const { t } = useI18n();
   const { shouldBlock, triggerPaywall } = usePaywall();
   const generate = useGenerateImage();
   const write = useWriteText();
@@ -85,7 +89,7 @@ export const AiSidebar = ({
     if (!editor) return;
     const spec = sanitizeSpec(raw, magicPrompt);
     buildMagicDesign(editor, spec);
-    toast.success("Progetto creato! Ogni pezzo è un livello modificabile ✨");
+    toast.success(t("ai.magic.success"));
     onChangeActiveTool("select");
   };
 
@@ -116,9 +120,9 @@ export const AiSidebar = ({
       {
         onSuccess: ({ data }) => {
           if (data) editor?.addImage(data);
-          else toast.error("Generazione non riuscita, riprova");
+          else toast.error(t("ai.error"));
         },
-        onError: () => toast.error("Generazione non riuscita, riprova"),
+        onError: () => toast.error(t("ai.error")),
       },
     );
   };
@@ -132,12 +136,12 @@ export const AiSidebar = ({
         onSuccess: ({ data }) => {
           if (data) {
             editor?.addText(data, { fontSize: 40 });
-            toast.success("Testo aggiunto al foglio ✨");
+            toast.success(t("ai.write.success"));
           } else {
-            toast.error("Non sono riuscito a scrivere, riprova");
+            toast.error(t("ai.write.error"));
           }
         },
-        onError: () => toast.error("Non sono riuscito a scrivere, riprova"),
+        onError: () => toast.error(t("ai.write.error")),
       },
     );
   };
@@ -152,56 +156,56 @@ export const AiSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Magia AI"
-        description="Un gesto, una scintilla. La parte noiosa la facciamo noi."
+        title={t("ai.hub.title")}
+        description={t("ai.hub.desc")}
       />
       <ScrollArea>
         {mode === "menu" && (
           <div className="p-4 space-y-3">
             <div className="grad-magia text-white rounded-xl p-4">
               <div className="flex items-center gap-2 font-semibold">
-                <Sparkles className="size-4" /> Magia AI
+                <Sparkles className="size-4" /> {t("ai.hub.title")}
               </div>
               <p className="text-xs text-white/85 mt-1">
-                Scegli una magia: la parte noiosa la facciamo noi.
+                {t("ai.hub.pick")}
               </p>
             </div>
 
             <Action
               icon={Sparkles}
               title="Magic Design (beta)"
-              subtitle="Un progetto intero da una frase"
+              subtitle={t("ai.magicDesign.subtitle")}
               onClick={() => setMode("magic")}
             />
             <Action
               icon={ImagePlus}
-              title="Genera immagine"
-              subtitle="Dal testo, in pochi secondi"
+              title={t("ai.generate")}
+              subtitle={t("ai.generate.subtitle")}
               onClick={() => setMode("genera")}
             />
             <Action
               icon={Type}
-              title="Scrivi il testo"
-              subtitle="Titoli e caption in italiano"
+              title={t("ai.write.title")}
+              subtitle={t("ai.write.subtitle")}
               onClick={() => setMode("scrivi")}
             />
             <Action
               icon={SquareSplitHorizontal}
-              title="Rimuovi sfondo"
-              subtitle="Scontorna il soggetto"
+              title={t("removeBg.action")}
+              subtitle={t("removeBg.desc")}
               onClick={() => onChangeActiveTool("remove-bg")}
             />
             <Action
               icon={Wand2}
-              title="Gomma magica"
-              subtitle="Rimuovi elementi indesiderati"
+              title={t("magicEraser.title")}
+              subtitle={t("magicEraser.desc")}
               onClick={() => onChangeActiveTool("magic-eraser")}
             />
             <Action
               icon={Expand}
-              title="Espandi immagine"
-              subtitle="Da verticale a orizzontale"
-              onClick={() => toast("Espandi immagine: in arrivo ✨")}
+              title={t("ai.expand.title")}
+              subtitle={t("ai.expand.subtitle")}
+              onClick={() => toast(t("ai.expand.comingSoon"))}
             />
           </div>
         )}
@@ -212,12 +216,12 @@ export const AiSidebar = ({
               onClick={() => setMode("menu")}
               className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground"
             >
-              <ChevronLeft className="size-3" /> Magia AI
+              <ChevronLeft className="size-3" /> {t("common.back")}
             </button>
             <form onSubmit={onMagic} className="space-y-3">
               <Textarea
                 disabled={magic.isPending}
-                placeholder={'Es: "un post per un idraulico a Roma" oppure "promo -20% gelateria"'}
+                placeholder={t("ai.magic.placeholder")}
                 rows={5}
                 required
                 minLength={3}
@@ -225,8 +229,7 @@ export const AiSidebar = ({
                 onChange={(e) => setMagicPrompt(e.target.value)}
               />
               <p className="text-[11px] text-muted-foreground -mt-1">
-                L&apos;AI sceglie palette, titolo, sottotitolo e pulsante — e
-                li costruisce come livelli veri, tutti modificabili.
+                {t("ai.magic.hint")}
               </p>
               <Button
                 disabled={magic.isPending}
@@ -236,7 +239,7 @@ export const AiSidebar = ({
                 {magic.isPending ? (
                   <Loader className="size-4 animate-spin" />
                 ) : (
-                  "Crea il progetto ✨"
+                  t("ai.magic.cta")
                 )}
               </Button>
             </form>
@@ -249,12 +252,12 @@ export const AiSidebar = ({
               onClick={() => setMode("menu")}
               className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground"
             >
-              <ChevronLeft className="size-3" /> Magia AI
+              <ChevronLeft className="size-3" /> {t("common.back")}
             </button>
             <form onSubmit={onGenerate} className="space-y-3">
               <Textarea
                 disabled={generate.isPending}
-                placeholder="Un astronauta a cavallo su Marte, luce drammatica, alta qualità"
+                placeholder={t("ai.placeholder")}
                 rows={7}
                 required
                 minLength={3}
@@ -262,7 +265,7 @@ export const AiSidebar = ({
                 onChange={(e) => setImgPrompt(e.target.value)}
               />
               <p className="text-[11px] text-muted-foreground -mt-1">
-                Scrivi in italiano o in inglese. Richiede qualche secondo.
+                {t("ai.generate.hint")}
               </p>
               <Button
                 disabled={generate.isPending}
@@ -272,7 +275,7 @@ export const AiSidebar = ({
                 {generate.isPending ? (
                   <Loader className="size-4 animate-spin" />
                 ) : (
-                  "Genera immagine"
+                  t("ai.generate")
                 )}
               </Button>
             </form>
@@ -285,12 +288,12 @@ export const AiSidebar = ({
               onClick={() => setMode("menu")}
               className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground"
             >
-              <ChevronLeft className="size-3" /> Magia AI
+              <ChevronLeft className="size-3" /> {t("common.back")}
             </button>
             <form onSubmit={onWrite} className="space-y-3">
               <Textarea
                 disabled={write.isPending}
-                placeholder="Es: post per una gelateria artigianale, tono allegro"
+                placeholder={t("ai.write.placeholder")}
                 rows={5}
                 required
                 minLength={3}
@@ -298,7 +301,7 @@ export const AiSidebar = ({
                 onChange={(e) => setTxtPrompt(e.target.value)}
               />
               <p className="text-[11px] text-muted-foreground -mt-1">
-                Descrivi cosa ti serve: creo un titolo/caption in italiano.
+                {t("ai.write.hint")}
               </p>
               <Button
                 disabled={write.isPending}
@@ -308,7 +311,7 @@ export const AiSidebar = ({
                 {write.isPending ? (
                   <Loader className="size-4 animate-spin" />
                 ) : (
-                  "Scrivi il testo"
+                  t("ai.write.title")
                 )}
               </Button>
             </form>

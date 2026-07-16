@@ -23,7 +23,7 @@ export const useGetImages = (searchQuery?: string) => {
           });
 
       if (!response.ok) {
-        throw new Error("Impossibile caricare le immagini");
+        throw new Error("Failed to load images");
       }
 
       return await response.json();

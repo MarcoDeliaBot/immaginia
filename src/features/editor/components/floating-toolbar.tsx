@@ -25,6 +25,7 @@ import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Slider } from "@/components/ui/slider";
 
@@ -82,6 +83,7 @@ const Btn = ({
 // nessuna nuova logica di business: solo un secondo punto d'accesso, più
 // vicino a dove serve.
 export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarProps) => {
+  const { t } = useI18n();
   type Pos = {
     left: number;
     top: number;
@@ -261,9 +263,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
       const result = await removeBackground(imageSrc);
       editor?.addImage(result);
     } catch {
-      toast.error(
-        "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",
-      );
+      toast.error(t("removeBg.error"));
     } finally {
       setBgLoading(false);
     }
@@ -284,36 +284,36 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
       )}
     >
       {pos.locked ? (
-        <Btn label="Sblocca" onClick={() => editor?.toggleLock()} active>
+        <Btn label={t("toolbar.unlock")} onClick={() => editor?.toggleLock()} active>
           <Lock className="size-3.5" />
         </Btn>
       ) : cropping ? (
         <>
-          <Hint label="Applica ritaglio" side="top" sideOffset={4}>
+          <Hint label={t("toolbar.applyCrop")} side="top" sideOffset={4}>
             <button
               type="button"
-              aria-label="Applica ritaglio"
+              aria-label={t("toolbar.applyCrop")}
               onClick={() => editor?.applyCrop()}
               className="h-7 px-2.5 flex items-center gap-1 rounded-md bg-primary text-white text-xs font-medium hover:brightness-110 transition"
             >
               <Check className="size-3.5" />
-              Applica
+              {t("common.apply")}
             </button>
           </Hint>
-          <Btn label="Annulla ritaglio" onClick={() => editor?.cancelCrop()}>
+          <Btn label={t("toolbar.cancelCrop")} onClick={() => editor?.cancelCrop()}>
             <X className="size-3.5" />
           </Btn>
         </>
       ) : (
         <>
           {isImage && (
-            <Btn label="Filtri" onClick={() => onChangeActiveTool("filter")}>
+            <Btn label={t("toolbar.filters")} onClick={() => onChangeActiveTool("filter")}>
               <TbColorFilter className="size-3.5" />
             </Btn>
           )}
           {isImage && (
             <Btn
-              label="Rimuovi sfondo"
+              label={t("toolbar.removeBg")}
               onClick={onRemoveBg}
               disabled={bgLoading}
             >
@@ -328,7 +328,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           {!isText && (
             <div className="relative">
               <Btn
-                label="Specchia"
+                label={t("props.flip")}
                 onClick={() => togglePopover("flip")}
                 active={openPopover === "flip"}
               >
@@ -336,10 +336,10 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               </Btn>
               {openPopover === "flip" && (
                 <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex gap-0.5 z-[51]", popSide)}>
-                  <Hint label="Specchia in orizzontale" side="bottom" sideOffset={4}>
+                  <Hint label={t("props.flipH")} side="bottom" sideOffset={4}>
                     <button
                       type="button"
-                      aria-label="Specchia in orizzontale"
+                      aria-label={t("props.flipH")}
                       onClick={() => {
                         editor?.flipHorizontal();
                         setOpenPopover(null);
@@ -349,10 +349,10 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                       <FlipHorizontal2 className="size-3.5" />
                     </button>
                   </Hint>
-                  <Hint label="Specchia in verticale" side="bottom" sideOffset={4}>
+                  <Hint label={t("props.flipV")} side="bottom" sideOffset={4}>
                     <button
                       type="button"
-                      aria-label="Specchia in verticale"
+                      aria-label={t("props.flipV")}
                       onClick={() => {
                         editor?.flipVertical();
                         setOpenPopover(null);
@@ -369,7 +369,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
 
           <div className="relative">
             <Btn
-              label="Opacità"
+              label={t("toolbar.opacity")}
               onClick={() => togglePopover("opacity")}
               active={openPopover === "opacity"}
             >
@@ -392,14 +392,14 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           </div>
 
           {isImage && (
-            <Btn label="Ritaglia l'immagine" onClick={() => editor?.startCrop()}>
+            <Btn label={t("toolbar.crop")} onClick={() => editor?.startCrop()}>
               <Crop className="size-3.5" />
             </Btn>
           )}
 
           <div className="relative">
             <Btn
-              label="Posizione"
+              label={t("props.arrange")}
               onClick={() => togglePopover("position")}
               active={openPopover === "position"}
             >
@@ -409,7 +409,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
                 <button
                   type="button"
-                  aria-label="Porta avanti"
+                  aria-label={t("toolbar.bringForward")}
                   onClick={() => {
                     editor?.bringForward();
                     setOpenPopover(null);
@@ -417,11 +417,11 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                   className="h-7 px-2 flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition"
                 >
                   <ArrowUp className="size-3.5" />
-                  Porta avanti
+                  {t("toolbar.bringForward")}
                 </button>
                 <button
                   type="button"
-                  aria-label="Porta indietro"
+                  aria-label={t("toolbar.sendBackwards")}
                   onClick={() => {
                     editor?.sendBackwards();
                     setOpenPopover(null);
@@ -429,7 +429,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                   className="h-7 px-2 flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition"
                 >
                   <ArrowDown className="size-3.5" />
-                  Porta indietro
+                  {t("toolbar.sendBackwards")}
                 </button>
               </div>
             )}
@@ -437,13 +437,13 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
 
           <div className="w-px h-5 bg-border mx-0.5" />
 
-          <Btn label="Duplica" onClick={() => editor?.duplicate()}>
+          <Btn label={t("toolbar.duplicate")} onClick={() => editor?.duplicate()}>
             <Copy className="size-3.5" />
           </Btn>
-          <Btn label="Blocca" onClick={() => editor?.toggleLock()}>
+          <Btn label={t("toolbar.lock")} onClick={() => editor?.toggleLock()}>
             <LockOpen className="size-3.5" />
           </Btn>
-          <Btn label="Elimina" onClick={() => editor?.delete()} danger>
+          <Btn label={t("toolbar.delete")} onClick={() => editor?.delete()} danger>
             <Trash2 className="size-3.5" />
           </Btn>
         </>

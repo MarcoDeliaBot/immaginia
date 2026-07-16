@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { Loader2, MailCheck, TriangleAlert } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +19,7 @@ import {
 type State = "idle" | "loading" | "sent" | "not-configured" | "error";
 
 export const ForgotPasswordCard = () => {
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<State>("idle");
 
@@ -41,35 +44,26 @@ export const ForgotPasswordCard = () => {
   return (
     <Card className="w-full h-full p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>Password dimenticata?</CardTitle>
-        <CardDescription>
-          Succede a tutti. Scrivi la tua email: ti mandiamo un link sicuro per
-          sceglierne una nuova.
-        </CardDescription>
+        <CardTitle>{t("auth.forgot")}</CardTitle>
+        <CardDescription>{t("auth.forgot.desc")}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 px-0 pb-0">
         {state === "sent" && (
           <div className="bg-emerald-500/10 p-3 rounded-md flex items-start gap-x-2 text-sm text-emerald-700">
             <MailCheck className="size-4 mt-0.5 shrink-0" />
-            <p>
-              Se l&apos;email è registrata, il link di reset è in viaggio.
-              Controlla la posta (anche lo spam): vale <b>30 minuti</b>.
-            </p>
+            <p>{t("auth.forgot.sent")}</p>
           </div>
         )}
         {state === "not-configured" && (
           <div className="bg-amber-500/10 p-3 rounded-md flex items-start gap-x-2 text-sm text-amber-700">
             <TriangleAlert className="size-4 mt-0.5 shrink-0" />
-            <p>
-              L&apos;invio email sarà attivo a brevissimo. Nel frattempo
-              scrivici a <b>info@immaginia.com</b> e ti aiutiamo noi.
-            </p>
+            <p>{t("auth.forgot.notConfigured")}</p>
           </div>
         )}
         {state === "error" && (
           <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive">
             <TriangleAlert className="size-4" />
-            <p>Qualcosa è andato storto, riprova tra poco.</p>
+            <p>{t("auth.error.generic")}</p>
           </div>
         )}
 
@@ -78,7 +72,7 @@ export const ForgotPasswordCard = () => {
             <Input
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="La tua email"
+              placeholder={t("auth.email")}
               type="email"
               disabled={state === "loading"}
               required
@@ -92,16 +86,16 @@ export const ForgotPasswordCard = () => {
               {state === "loading" ? (
                 <Loader2 className="mr-2 size-5 animate-spin" />
               ) : (
-                "Inviami il link di reset"
+                t("auth.forgot.submit")
               )}
             </Button>
           </form>
         )}
 
         <p className="text-xs text-muted-foreground">
-          Te la ricordi di nuovo?{" "}
+          {t("auth.forgot.remembered")}{" "}
           <Link href="/sign-in">
-            <span className="text-primary hover:underline">Torna all&apos;accesso</span>
+            <span className="text-primary hover:underline">{t("auth.backToSignin")}</span>
           </Link>
         </p>
       </CardContent>

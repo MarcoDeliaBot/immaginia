@@ -1,3 +1,5 @@
+"use client";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AlertTriangle, Loader, Sparkles, Wand2 } from "lucide-react";
 
@@ -10,6 +12,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { useMagicEraser } from "@/features/ai/api/use-magic-eraser";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -29,6 +32,7 @@ export const MagicEraserSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: MagicEraserSidebarProps) => {
+  const { t } = useI18n();
   const { shouldBlock, triggerPaywall } = usePaywall();
   const mutation = useMagicEraser();
 
@@ -196,15 +200,15 @@ export const MagicEraserSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Gomma Magica"
-        description="Dipingi ciò che vuoi togliere: l'AI ricostruisce lo sfondo"
+        title={t("magicEraser.title")}
+        description={t("magicEraser.desc")}
       />
 
       {!imageSrc && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
           <AlertTriangle className="size-5 text-muted-foreground" />
           <p className="text-muted-foreground text-xs">
-            Seleziona prima un&apos;immagine sul foglio, poi torna qui.
+            {t("removeBg.selectImage")}
           </p>
         </div>
       )}
@@ -217,7 +221,7 @@ export const MagicEraserSidebar = ({
                 PRO
               </span>
               <span className="text-xs text-muted-foreground">
-                Rimuovi oggetti, difetti o il tuo watermark
+                {t("magicEraser.tagline")}
               </span>
             </div>
 
@@ -231,7 +235,7 @@ export const MagicEraserSidebar = ({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imageSrc}
-                  alt="Immagine"
+                  alt={t("common.image")}
                   className="block select-none pointer-events-none max-w-[320px] max-h-[380px]"
                   draggable={false}
                 />
@@ -254,7 +258,7 @@ export const MagicEraserSidebar = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs text-muted-foreground">
-                  Dimensione pennello
+                  {t("magicEraser.brush")}
                 </label>
                 <span className="text-xs text-muted-foreground">{brush}px</span>
               </div>
@@ -271,8 +275,7 @@ export const MagicEraserSidebar = ({
               <div className="flex items-start gap-2 rounded-md bg-[hsl(var(--scintilla)/0.12)] p-3">
                 <Sparkles className="size-4 mt-0.5 text-[hsl(var(--primary))]" />
                 <p className="text-xs text-muted-foreground">
-                  La Gomma Magica si accende appena colleghiamo l&apos;AI
-                  (token Hugging Face). Sto arrivando! 🪄
+                  {t("magicEraser.notConfigured")}
                 </p>
               </div>
             )}
@@ -280,7 +283,7 @@ export const MagicEraserSidebar = ({
               <div className="flex items-start gap-2 rounded-md bg-destructive/10 p-3">
                 <AlertTriangle className="size-4 mt-0.5 text-destructive" />
                 <p className="text-xs text-muted-foreground">
-                  Qualcosa è andato storto. Riprova tra poco.
+                  {t("toast.genericError")}
                 </p>
               </div>
             )}
@@ -292,7 +295,7 @@ export const MagicEraserSidebar = ({
                 disabled={!hasMask || mutation.isPending}
                 className="flex-1"
               >
-                Pulisci
+                {t("magicEraser.reset")}
               </Button>
               <Button
                 onClick={onErase}
@@ -304,15 +307,14 @@ export const MagicEraserSidebar = ({
                 ) : (
                   <>
                     <Wand2 className="size-4 mr-2" />
-                    Cancella
+                    {t("magicEraser.erase")}
                   </>
                 )}
               </Button>
             </div>
 
             <p className="text-[11px] leading-snug text-muted-foreground">
-              Usala sulle <b>tue</b> immagini (o su foto che hai il diritto di
-              modificare). Non è pensata per togliere i marchi altrui.
+              {t("magicEraser.legal")}
             </p>
           </div>
         </ScrollArea>

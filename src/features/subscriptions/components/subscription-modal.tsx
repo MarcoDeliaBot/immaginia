@@ -6,6 +6,8 @@ import { CheckCircle2 } from "lucide-react";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { useSubscriptionModal } from "@/features/subscriptions/store/use-subscription-modal";
 
+import { useI18n } from "@/lib/i18n";
+
 import {
   Dialog,
   DialogTitle,
@@ -18,6 +20,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 
 export const SubscriptionModal = () => {
+  const { t } = useI18n();
   const mutation = useCheckout();
   const { isOpen, onClose } = useSubscriptionModal();
 
@@ -32,10 +35,10 @@ export const SubscriptionModal = () => {
             height={36}
           />
           <DialogTitle className="text-center">
-            Passa a Immaginia Pro
+            {t("pro.title")}
           </DialogTitle>
           <DialogDescription className="text-center">
-            Sblocca tutta la magia e crea senza limiti
+            {t("pro.desc")}
           </DialogDescription>
         </DialogHeader>
         <Separator />
@@ -43,25 +46,31 @@ export const SubscriptionModal = () => {
           <li className="flex items-center">
             <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
             <p className="text-sm text-muted-foreground">
-              Progetti illimitati
+              {t("pro.feature.projects")}
             </p>
           </li>
           <li className="flex items-center">
             <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
             <p className="text-sm text-muted-foreground">
-              Template illimitati
+              {t("pro.feature.templates")}
             </p>
           </li>
           <li className="flex items-center">
             <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
             <p className="text-sm text-muted-foreground">
-              Genera immagini con l&apos;AI
+              {t("pro.feature.ai")}
             </p>
           </li>
           <li className="flex items-center">
             <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
             <p className="text-sm text-muted-foreground">
-              Rimuovi sfondo e Gomma Magica (AI)
+              {t("pro.feature.bg")}
+            </p>
+          </li>
+          <li className="flex items-center">
+            <CheckCircle2 className="size-5 mr-2 fill-[#7C3AED] text-white" />
+            <p className="text-sm text-muted-foreground">
+              {t("pro.feature.export")}
             </p>
           </li>
         </ul>
@@ -71,7 +80,7 @@ export const SubscriptionModal = () => {
             onClick={() => mutation.mutate()}
             disabled={mutation.isPending}
           >
-            Passa a Pro
+            {t("pro.cta")}
           </Button>
         </DialogFooter>
       </DialogContent>

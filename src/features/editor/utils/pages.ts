@@ -1,4 +1,5 @@
 import { fabric } from "fabric";
+import { t } from "@/lib/i18n";
 
 import { JSON_KEYS } from "@/features/editor/types";
 
@@ -51,7 +52,7 @@ export function normalizeProjectJson(raw: string | undefined): {
 } {
   const soloPage = (json: string) => {
     const id = newId();
-    return { pages: [{ id, name: "Pagina 1", json }], activePageId: id };
+    return { pages: [{ id, name: `${t("pages.page")} 1`, json }], activePageId: id };
   };
 
   if (!raw || !raw.trim()) {
@@ -75,7 +76,7 @@ export function normalizeProjectJson(raw: string | undefined): {
   ) {
     const pages: PageState[] = parsed.pages.map((p: any, i: number) => ({
       id: typeof p?.id === "string" && p.id ? p.id : newId(),
-      name: typeof p?.name === "string" && p.name ? p.name : `Pagina ${i + 1}`,
+      name: typeof p?.name === "string" && p.name ? p.name : `${t("pages.page")} ${i + 1}`,
       json: typeof p?.json === "string" ? p.json : "",
     }));
     const activePageId = pages.some((p) => p.id === parsed.activePageId)

@@ -3,6 +3,7 @@ import { InferRequestType, InferResponseType } from "hono";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { client } from "@/lib/hono";
+import { t } from "@/lib/i18n";
 
 type ResponseType = InferResponseType<typeof client.api.projects[":id"]["$patch"], 200>;
 type RequestType = InferRequestType<typeof client.api.projects[":id"]["$patch"]>["json"];
@@ -33,7 +34,7 @@ export const useUpdateProject = (id: string) => {
       queryClient.invalidateQueries({ queryKey: ["project", { id }] });
     },
     onError: () => {
-      toast.error("Failed to update project");
+      toast.error(t("toast.saveFailed"));
     }
   });
 

@@ -4,6 +4,7 @@ import { Grid3x3, Magnet, Minimize, Ruler, ZoomIn, ZoomOut } from "lucide-react"
 import { Editor } from "@/features/editor/types";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 
@@ -12,6 +13,7 @@ interface FooterProps {
 };
 
 export const Footer = ({ editor }: FooterProps) => {
+  const { t } = useI18n();
   // ri-legge lo stato del motore quando cambia (evento gridguides:changed)
   const [, setTick] = useState(0);
 
@@ -36,7 +38,7 @@ export const Footer = ({ editor }: FooterProps) => {
 
   return (
     <footer className="h-[52px] border-t bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-1 shrink-0 px-4 flex-row-reverse">
-      <Hint label="Reset" side="top" sideOffset={10}>
+      <Hint label={t("footer.zoomFit")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.autoZoom()}
           size="icon"
@@ -46,7 +48,7 @@ export const Footer = ({ editor }: FooterProps) => {
           <Minimize className="size-4" />
         </Button>
       </Hint>
-      <Hint label="Zoom in" side="top" sideOffset={10}>
+      <Hint label={t("footer.zoomIn")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.zoomIn()}
           size="icon"
@@ -56,7 +58,7 @@ export const Footer = ({ editor }: FooterProps) => {
           <ZoomIn className="size-4" />
         </Button>
       </Hint>
-      <Hint label="Zoom out" side="top" sideOffset={10}>
+      <Hint label={t("footer.zoomOut")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.zoomOut()}
           size="icon"
@@ -69,7 +71,7 @@ export const Footer = ({ editor }: FooterProps) => {
 
       <div className="w-px h-6 bg-border mx-1" />
 
-      <Hint label={rulers ? "Nascondi righelli" : "Mostra righelli"} side="top" sideOffset={10}>
+      <Hint label={t("footer.rulers")} side="top" sideOffset={10}>
         <Button
           onClick={() => editor?.setRulersVisible(!rulers)}
           size="icon"
@@ -79,7 +81,7 @@ export const Footer = ({ editor }: FooterProps) => {
           <Ruler className="size-4" />
         </Button>
       </Hint>
-      <Hint label={gridOn ? "Nascondi griglia" : "Mostra griglia (retina)"} side="top" sideOffset={10}>
+      <Hint label={t("footer.grid")} side="top" sideOffset={10}>
         <Button
           onClick={toggleGrid}
           size="icon"
@@ -90,7 +92,7 @@ export const Footer = ({ editor }: FooterProps) => {
         </Button>
       </Hint>
       <Hint
-        label={smart ? "Calamita attiva (Ctrl per sospendere)" : "Calamita spenta"}
+        label={t("footer.guides")}
         side="top"
         sideOffset={10}
       >

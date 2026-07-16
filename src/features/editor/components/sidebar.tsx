@@ -17,6 +17,8 @@ import {
 import { ActiveTool } from "@/features/editor/types";
 import { SidebarItem } from "@/features/editor/components/sidebar-item";
 
+import { useI18n } from "@/lib/i18n";
+
 interface SidebarProps {
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
@@ -26,73 +28,75 @@ export const Sidebar = ({
   activeTool,
   onChangeActiveTool,
 }: SidebarProps) => {
+  const { t } = useI18n();
+
   return (
     <aside className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto">
       <ul className="flex flex-col">
         <SidebarItem
           icon={LayoutTemplate}
-          label="Template"
+          label={t("rail.templates")}
           isActive={activeTool === "templates"}
           onClick={() => onChangeActiveTool("templates")}
         />
         <SidebarItem
           icon={ImageIcon}
-          label="Immagini"
+          label={t("rail.images")}
           isActive={activeTool === "images"}
           onClick={() => onChangeActiveTool("images")}
         />
         <SidebarItem
           icon={Type}
-          label="Testo"
+          label={t("rail.text")}
           isActive={activeTool === "text"}
           onClick={() => onChangeActiveTool("text")}
         />
         <SidebarItem
           icon={Shapes}
-          label="Forme"
+          label={t("rail.shapes")}
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
         />
         <SidebarItem
           icon={Frame}
-          label="Cornici"
+          label={t("rail.frames")}
           isActive={activeTool === "frames"}
           onClick={() => onChangeActiveTool("frames")}
         />
         <SidebarItem
           icon={Sticker}
-          label="Sticker"
+          label={t("rail.stickers")}
           isActive={activeTool === "stickers"}
           onClick={() => onChangeActiveTool("stickers")}
         />
         <SidebarItem
           icon={Pencil}
-          label="Disegna"
+          label={t("rail.draw")}
           isActive={activeTool === "draw"}
           onClick={() => onChangeActiveTool("draw")}
         />
         <SidebarItem
           icon={Layers}
-          label="Livelli"
+          label={t("rail.layers")}
           isActive={activeTool === "layers"}
           onClick={() => onChangeActiveTool("layers")}
         />
         <SidebarItem
           icon={QrCode}
-          label="QR"
+          label={t("rail.qr")}
           isActive={activeTool === "qr"}
           onClick={() => onChangeActiveTool("qr")}
         />
         <SidebarItem
           icon={Sparkles}
-          label="AI"
+          label={t("rail.ai")}
           magic
           isActive={activeTool === "ai"}
           onClick={() => onChangeActiveTool("ai")}
         />
         <SidebarItem
           icon={Settings}
-          label="Impostazioni"
+          label={t("rail.settings")}
           isActive={activeTool === "settings"}
           onClick={() => onChangeActiveTool("settings")}
         />

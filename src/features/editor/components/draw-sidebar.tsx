@@ -1,7 +1,9 @@
-import { 
-  ActiveTool, 
-  Editor, 
-  STROKE_COLOR, 
+"use client";
+
+import {
+  ActiveTool,
+  Editor,
+  STROKE_COLOR,
   STROKE_WIDTH
 } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -9,6 +11,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -24,6 +27,7 @@ export const DrawSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: DrawSidebarProps) => {
+  const { t } = useI18n();
   const colorValue = editor?.getActiveStrokeColor() || STROKE_COLOR;
   const widthValue = editor?.getActiveStrokeWidth() || STROKE_WIDTH;
 
@@ -48,13 +52,13 @@ export const DrawSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Drawing mode"
-        description="Modify brush settings"
+        title={t("draw.title")}
+        description={t("draw.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-6 border-b">
           <Label className="text-sm">
-            Brush width
+            {t("draw.size")}
           </Label>
           <Slider
             value={[widthValue]}

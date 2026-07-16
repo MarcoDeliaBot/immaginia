@@ -8,9 +8,12 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { ResponseType, useGetTemplates } from "@/features/projects/api/use-get-templates";
 import { useCreateProject } from "@/features/projects/api/use-create-project";
 
+import { useI18n } from "@/lib/i18n";
+
 import { TemplateCard } from "./template-card";
 
 export const TemplatesSection = () => {
+  const { t } = useI18n();
   const { shouldBlock, triggerPaywall } = usePaywall();
   const router = useRouter();
   const mutation = useCreateProject();
@@ -29,7 +32,7 @@ export const TemplatesSection = () => {
 
     mutation.mutate(
       {
-        name: `${template.name} project`,
+        name: t("dash.templateProjectName", { name: template.name }),
         json: template.json,
         width: template.width,
         height: template.height,
@@ -46,7 +49,7 @@ export const TemplatesSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          Start from a template
+          {t("dash.templates")}
         </h3>
         <div className="flex items-center justify-center h-32">
           <Loader className="size-6 text-muted-foreground animate-spin" />
@@ -59,12 +62,12 @@ export const TemplatesSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          Start from a template
+          {t("dash.templates")}
         </h3>
         <div className="flex flex-col gap-y-4 items-center justify-center h-32">
           <TriangleAlert className="size-6 text-muted-foreground" />
           <p>
-            Impossibile caricare i modelli
+            {t("dash.templatesLoadFailed")}
           </p>
         </div>
       </div>
@@ -78,7 +81,7 @@ export const TemplatesSection = () => {
   return (
     <div>
       <h3 className="font-semibold text-lg">
-        Start from a template
+        {t("dash.templates")}
       </h3>
       <div className="grid grid-cols-2 md:grid-cols-4 mt-4 gap-4">
         {data?.map((template) => (

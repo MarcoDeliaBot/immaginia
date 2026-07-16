@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Loader, Search, X } from "lucide-react";
@@ -9,6 +11,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { useGetImages } from "@/features/images/api/use-get-images";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { client } from "@/lib/hono";
 import { UploadButton } from "@/lib/uploadthing";
 import { Input } from "@/components/ui/input";
@@ -34,6 +37,7 @@ interface ImageSidebarProps {
 }
 
 export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSidebarProps) => {
+  const { t, lang } = useI18n();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -93,21 +97,21 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
         activeTool === "images" ? "visible" : "hidden"
       )}
     >
-      <ToolSidebarHeader title="Immagini" description="Cerca foto gratuite o carica le tue" />
+      <ToolSidebarHeader title={t("images.title")} description={t("images.desc")} />
       <div className="p-4 border-b space-y-3">
         <form onSubmit={onSearch} className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
           <Input
             value={term}
             onChange={(e) => setTerm(e.target.value)}
-            placeholder="Cerca foto (mare, cibo, sfondi…)"
+            placeholder={t("images.search.placeholder")}
             className="pl-9 pr-9"
           />
           {term && (
             <button
               type="button"
               onClick={onClear}
-              aria-label="Cancella ricerca"
+              aria-label={t("images.search.clear")}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
             >
               <X className="size-4" />
@@ -120,7 +124,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             allowedContent: "hidden",
           }}
           content={{
-            button: "Carica un'immagine",
+            button: t("images.upload"),
           }}
           endpoint="imageUploader"
           onClientUploadComplete={(res) => {
@@ -132,8 +136,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             data-testid="frame-hint"
             className="text-[11px] rounded-md border border-primary/40 bg-primary/5 text-primary px-2.5 py-1.5"
           >
-            Cornice selezionata: la prossima foto su cui clicchi riempirà la
-            sagoma.
+            {t("images.frameHint")}
           </p>
         )}
       </div>
@@ -145,13 +148,13 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
       {isError && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1">
           <AlertTriangle className="size-4 text-muted-foreground" />
-          <p className="text-muted-foreground text-xs">Immagini non disponibili</p>
+          <p className="text-muted-foreground text-xs">{t("images.unavailable")}</p>
         </div>
       )}
       {!isLoading && !isError && images.length === 0 && (
         <div className="flex flex-col gap-y-2 items-center justify-center flex-1 px-6 text-center">
           <p className="text-muted-foreground text-xs">
-            Nessuna foto per «{query}». Prova con un&apos;altra parola.
+            {t("images.none", { query })}
           </p>
         </div>
       )}
@@ -159,7 +162,10 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
         <div className="p-4">
           {total !== null && total > 0 && (
             <p className="text-xs text-muted-foreground pb-3">
-              {new Intl.NumberFormat("it-IT").format(total)} foto per «{query}»
+              {t("images.results", {
+                count: new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-US").format(total),
+                query,
+              })}
             </p>
           )}
           <div
@@ -186,7 +192,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
                 >
                   <img
                     src={image?.urls?.small || image?.urls?.thumb}
-                    alt={image.alt_description || "Immagine"}
+                    alt={image.alt_description || t("images.alt")}
                     className="object-cover w-full h-full"
                     loading="lazy"
                   />
@@ -212,7 +218,7 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
               {isFetchingNextPage ? (
                 <Loader className="size-4 animate-spin" />
               ) : (
-                "Carica altre foto"
+                t("images.loadMore")
               )}
             </Button>
           )}

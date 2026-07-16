@@ -5,10 +5,13 @@ import { ArrowRight, Loader2, Sparkles } from "lucide-react";
 
 import { useCreateProject } from "@/features/projects/api/use-create-project";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 export const Banner = () => {
+  const { t } = useI18n();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const mutation = useCreateProject();
@@ -17,7 +20,7 @@ export const Banner = () => {
     setLoading(true);
     mutation.mutate(
       {
-        name: "Untitled project",
+        name: t("dash.untitled"),
         json: "",
         width: 900,
         height: 1200,
@@ -38,9 +41,9 @@ export const Banner = () => {
         </div>
       </div>
       <div className="flex flex-col gap-y-2">
-        <h1 className="text-xl md:text-3xl font-semibold">Dai vita alle tue idee con Immaginia</h1>
+        <h1 className="text-xl md:text-3xl font-semibold">{t("dash.banner.title")}</h1>
         <p className="text-xs md:text-sm mb-2">
-          Trasforma l’ispirazione in grafica in un attimo: parti da un modello o da una tela bianca.
+          {t("dash.banner.desc")}
         </p>
         <Button
           disabled={mutation.isPending}
@@ -48,7 +51,7 @@ export const Banner = () => {
           variant="secondary"
           className="w-[160px]"
         >
-          Inizia a creare
+          {t("dash.newProject")}
           {loading ? (
             <Loader2 className="size-4 ml-2 animate-spin" />
           ) : (

@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { InferRequestType, InferResponseType } from "hono";
 
 import { client } from "@/lib/hono";
+import { t } from "@/lib/i18n";
 
 type ResponseType = InferResponseType<typeof client.api.users["$post"]>;
 type RequestType = InferRequestType<typeof client.api.users["$post"]>["json"];
@@ -17,13 +18,13 @@ export const useSignUp = () => {
       const response = await client.api.users.$post({ json });
 
       if (!response.ok) {
-        throw new Error("Registrazione non riuscita");
+        throw new Error("Sign up failed");
       }
 
       return await response.json();
     },
     onSuccess: () => {
-      toast.success("Benvenuto in Immaginia! ✨");
+      toast.success(t("auth.welcome"));
     }
   });
 

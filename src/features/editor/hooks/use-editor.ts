@@ -60,6 +60,7 @@ import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import type { MagicLayersResult } from "@/lib/magic-layers";
+import { t } from "@/lib/i18n";
 import {
   applyTextEffect,
   applyCurve,
@@ -1091,7 +1092,7 @@ const buildEditor = ({
       const id = newPageId();
       pagesRef.current = [
         ...pagesRef.current,
-        { id, name: `Pagina ${pagesRef.current.length + 1}`, json: "" },
+        { id, name: `${t("pages.page")} ${pagesRef.current.length + 1}`, json: "" },
       ];
       switchPage(id);
       return true;
@@ -1132,7 +1133,7 @@ const buildEditor = ({
           : source.json;
 
       const next = [...pagesRef.current];
-      const newPage = { id: newPageId(), name: `${source.name} (copia)`, json };
+      const newPage = { id: newPageId(), name: `${source.name} ${t("pages.copySuffix")}`, json };
       next.splice(idx + 1, 0, newPage);
       pagesRef.current = next;
       switchPage(newPage.id);
@@ -1770,20 +1771,16 @@ const buildEditor = ({
         Math.min(ws?.width ?? 900, ws?.height ?? 1200) * 0.45;
       const s = target / Math.max(def.w, def.h);
       object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (object as any).isFrame = true;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (object as any).frameId = frameId;
       addToCanvas(object);
     },
     getActiveFrame: () => {
       const o = canvas.getActiveObject();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return o && (o as any).isFrame ? o : null;
     },
     fillFrameWithImage: (url: string) => {
       const frame = canvas.getActiveObject();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if (!frame || !(frame as any).isFrame) return false;
       fabric.util.loadImage(
         url,
@@ -1806,7 +1803,6 @@ const buildEditor = ({
             ],
           });
           frame.set({ fill: pattern as unknown as string, dirty: true });
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           (frame as any).frameImageSrc = url;
           canvas.requestRenderAll();
           save();
@@ -1818,10 +1814,8 @@ const buildEditor = ({
     },
     clearFrameImage: () => {
       const frame = canvas.getActiveObject();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       if (!frame || !(frame as any).isFrame) return;
       frame.set({ fill: FRAME_PLACEHOLDER_FILL, dirty: true });
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (frame as any).frameImageSrc = undefined;
       canvas.requestRenderAll();
       save();

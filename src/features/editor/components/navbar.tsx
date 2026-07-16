@@ -28,6 +28,7 @@ import { ActiveTool, Editor } from "@/features/editor/types";
 import { Logo } from "@/features/editor/components/logo";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -153,7 +154,8 @@ export const Navbar = ({
   defaultName,
   onRename,
 }: NavbarProps) => {
-  const [name, setName] = useState(defaultName ?? "Progetto senza titolo");
+  const { t } = useI18n();
+  const [name, setName] = useState(defaultName ?? t("dash.untitled"));
   const data = useMutationState({
     filters: {
       mutationKey: ["project", { id }],
@@ -175,19 +177,19 @@ export const Navbar = ({
     input.onchange = async () => {
       const file = input.files?.[0];
       if (!file) return;
-      const t = toast.loading("Apro il PDF…");
+      const toastId = toast.loading(t("navbar.openPdf.loading"));
       try {
         const { pdfFirstPageToDataUrl } = await import("@/lib/pdf-import");
         const { dataUrl, pages } = await pdfFirstPageToDataUrl(file);
         editor?.addImage(dataUrl);
         toast.success(
           pages > 1
-            ? `Pagina 1 di ${pages} aggiunta al foglio`
-            : "PDF aggiunto al foglio",
-          { id: t },
+            ? t("navbar.openPdf.pageAdded", { pages })
+            : t("navbar.openPdf.added"),
+          { id: toastId },
         );
       } catch {
-        toast.error("Non sono riuscito ad aprire questo PDF", { id: t });
+        toast.error(t("navbar.openPdf.error"), { id: toastId });
       }
     };
     input.click();
@@ -217,15 +219,15 @@ export const Navbar = ({
         onKeyDown={(e) => {
           if (e.key === "Enter") (e.target as HTMLInputElement).blur();
         }}
-        aria-label="Nome del progetto"
-        placeholder="Nome del progetto"
+        aria-label={t("navbar.rename.placeholder")}
+        placeholder={t("navbar.rename.placeholder")}
         className="shrink-0 w-[190px] text-sm font-medium bg-transparent rounded-md px-2 py-1.5 outline-none border border-transparent hover:border-border focus:border-primary/40 transition"
       />
       <div className="w-full flex items-center gap-x-1 h-full">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost">
-              File
+              {t("navbar.file")}
               <ChevronDown className="size-4 ml-2" />
             </Button>
           </DropdownMenuTrigger>
@@ -234,22 +236,22 @@ export const Navbar = ({
               icon={FileJson}
               bg="bg-slate-100"
               fg="text-slate-600"
-              title="Apri"
-              description="Riprendi un progetto salvato in precedenza (.json)"
+              title={t("navbar.open")}
+              description={t("navbar.open.desc")}
               onClick={() => openFilePicker()}
             />
             <MenuRow
               icon={FileText}
               bg="bg-rose-100"
               fg="text-rose-600"
-              title="Apri PDF"
-              description="La prima pagina diventa un'immagine sul foglio"
+              title={t("navbar.openPdf")}
+              description={t("navbar.openPdf.desc")}
               onClick={() => openPdfPicker()}
             />
           </DropdownMenuContent>
         </DropdownMenu>
         <Separator orientation="vertical" className="mx-2" />
-        <Hint label="Seleziona" side="bottom" sideOffset={10}>
+        <Hint label={t("navbar.select")} side="bottom" sideOffset={10}>
           <Button
             variant="ghost"
             size="icon"
@@ -259,7 +261,7 @@ export const Navbar = ({
             <MousePointerClick className="size-4" />
           </Button>
         </Hint>
-        <Hint label="Annulla" side="bottom" sideOffset={10}>
+        <Hint label={t("navbar.undo")} side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canUndo()}
             variant="ghost"
@@ -269,7 +271,7 @@ export const Navbar = ({
             <Undo2 className="size-4" />
           </Button>
         </Hint>
-        <Hint label="Ripeti" side="bottom" sideOffset={10}>
+        <Hint label={t("navbar.redo")} side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canRedo()}
             variant="ghost"
@@ -284,7 +286,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <Loader className="size-4 animate-spin text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Salvataggio…
+              {t("navbar.saving")}
             </div>
           </div>
         )}
@@ -292,7 +294,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <BsCloudSlash className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Salvataggio non riuscito
+              {t("navbar.saveFailed")}
             </div>
           </div>
         )}
@@ -300,7 +302,7 @@ export const Navbar = ({
           <div className="flex items-center gap-x-2">
             <BsCloudCheck className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
-              Salvato
+              {t("navbar.saved")}
             </div>
           </div>
         )}
@@ -310,11 +312,11 @@ export const Navbar = ({
             variant="outline"
             onClick={() => {
               navigator.clipboard?.writeText(window.location.href);
-              toast.success("Link del progetto copiato ✓");
+              toast.success(t("share.copied"));
             }}
           >
             <Share2 className="size-4 mr-2" />
-            Condividi
+            {t("navbar.share")}
           </Button>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
@@ -322,7 +324,7 @@ export const Navbar = ({
                 size="sm"
                 className="grad-magia text-white hover:brightness-105 shadow-[0_4px_14px_hsl(var(--primary)/0.3)]"
               >
-                Esporta
+                {t("navbar.export")}
                 <Download className="size-4 ml-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -331,9 +333,9 @@ export const Navbar = ({
                 icon={FileImage}
                 bg="bg-blue-100"
                 fg="text-blue-600"
-                title="PNG"
-                badge={{ label: "Consigliato", tone: "recommended" }}
-                description="Ideale per il web, i social e le condivisioni"
+                title={t("navbar.download.png")}
+                badge={{ label: t("navbar.download.recommended"), tone: "recommended" }}
+                description={t("navbar.download.png.desc")}
                 onClick={() => editor?.savePng(name)}
               />
               <MenuRow
@@ -341,17 +343,17 @@ export const Navbar = ({
                 checkered
                 fg="text-slate-700"
                 bg=""
-                title="PNG trasparente"
-                badge={{ label: "Gratis qui", tone: "free" }}
-                description="Senza sfondo, pronta da sovrapporre — su Canva è Pro"
+                title={t("navbar.download.pngTransparent")}
+                badge={{ label: t("navbar.download.freeHere"), tone: "free" }}
+                description={t("navbar.download.pngTransparent.desc")}
                 onClick={() => editor?.savePngTransparent(name)}
               />
               <MenuRow
                 icon={FileImage}
                 bg="bg-amber-100"
                 fg="text-amber-600"
-                title="JPG"
-                description="File più leggero, ideale per le foto"
+                title={t("navbar.download.jpg")}
+                description={t("navbar.download.jpg.desc")}
                 onClick={() => editor?.saveJpg(name)}
               />
               <DropdownMenuSeparator className="my-1" />
@@ -359,25 +361,25 @@ export const Navbar = ({
                 icon={FileText}
                 bg="bg-rose-100"
                 fg="text-rose-600"
-                title="PDF standard"
-                description="Ideale per documenti e per le e-mail"
+                title={t("navbar.download.pdf")}
+                description={t("navbar.download.pdf.desc")}
                 onClick={() => editor?.savePdf(name, "standard")}
               />
               <MenuRow
                 icon={Printer}
                 bg="bg-rose-100"
                 fg="text-rose-600"
-                title="Stampa PDF"
-                description="Alta risoluzione (×3), pronta per la stampa"
+                title={t("navbar.download.pdfPrint")}
+                description={t("navbar.download.pdfPrint.desc")}
                 onClick={() => editor?.savePdf(name, "stampa")}
               />
               <MenuRow
                 icon={PenTool}
                 bg="bg-violet-100"
                 fg="text-violet-600"
-                title="SVG"
-                badge={{ label: "Gratis qui", tone: "free" }}
-                description="Vettoriale puro, per web design e animazioni — su Canva è Pro"
+                title={t("navbar.download.svg")}
+                badge={{ label: t("navbar.download.freeHere"), tone: "free" }}
+                description={t("navbar.download.svg.desc")}
                 onClick={() => editor?.saveSvg(name)}
               />
               <DropdownMenuSeparator className="my-1" />
@@ -385,8 +387,8 @@ export const Navbar = ({
                 icon={FileJson}
                 bg="bg-slate-100"
                 fg="text-slate-600"
-                title="JSON"
-                description="Il progetto completo, per continuare a modificarlo qui"
+                title={t("navbar.download.json")}
+                description={t("navbar.download.json.desc")}
                 onClick={() => editor?.saveJson(name)}
               />
             </DropdownMenuContent>

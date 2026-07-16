@@ -19,6 +19,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { t, useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface LayersSidebarProps {
@@ -37,12 +38,12 @@ const labelFor = (o: fabric.Object): string => {
 
   if (isText(o.type)) {
     // @ts-ignore — i testi hanno .text
-    const t: string = o.text ?? "";
-    return t.trim() ? t.trim().slice(0, 26) : "Testo";
+    const txt: string = o.text ?? "";
+    return txt.trim() ? txt.trim().slice(0, 26) : t("layers.type.text");
   }
-  if (o.type === "image") return "Immagine";
-  if (o.type === "group") return "Gruppo";
-  return "Forma";
+  if (o.type === "image") return t("layers.type.image");
+  if (o.type === "group") return t("layers.type.group");
+  return t("layers.type.shape");
 };
 
 const iconFor = (o: fabric.Object) => {
@@ -57,6 +58,7 @@ export const LayersSidebar = ({
   activeTool,
   onChangeActiveTool,
 }: LayersSidebarProps) => {
+  const { t } = useI18n();
   const [, setTick] = useState(0);
   const refresh = () => setTick((t) => t + 1);
 
@@ -126,14 +128,13 @@ export const LayersSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Livelli"
-        description="Ordina, seleziona e nascondi gli elementi"
+        title={t("layers.title")}
+        description={t("layers.desc")}
       />
       {objects.length === 0 && (
         <div className="flex flex-col gap-y-3 items-center justify-center flex-1 px-6 text-center">
           <p className="text-muted-foreground text-xs">
-            Il foglio è vuoto. Aggiungi testo, forme o immagini e i livelli
-            compariranno qui.
+            {t("layers.empty")}
           </p>
         </div>
       )}
@@ -181,7 +182,7 @@ export const LayersSidebar = ({
                       e.stopPropagation();
                       startRename(o);
                     }}
-                    title="Doppio clic per rinominare"
+                    title={t("layers.renameHint")}
                     className={cn(
                       "flex-1 text-[13px] truncate",
                       isActive && "text-primary font-medium",
@@ -201,7 +202,7 @@ export const LayersSidebar = ({
                       startRename(o);
                     }}
                     className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
-                    aria-label="Rinomina livello"
+                    aria-label={t("layers.rename")}
                   >
                     <Pencil className="size-3.5" />
                   </button>
@@ -211,7 +212,7 @@ export const LayersSidebar = ({
                       toggleLockRow(o);
                     }}
                     className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
-                    aria-label={locked ? "Sblocca" : "Blocca"}
+                    aria-label={locked ? t("layers.unlock") : t("layers.lock")}
                   >
                     {locked ? (
                       <Lock className="size-3.5" />
@@ -225,7 +226,7 @@ export const LayersSidebar = ({
                       moveUp(o);
                     }}
                     className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
-                    aria-label="Porta avanti"
+                    aria-label={t("layers.up")}
                   >
                     <ChevronUp className="size-3.5" />
                   </button>
@@ -235,7 +236,7 @@ export const LayersSidebar = ({
                       moveDown(o);
                     }}
                     className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
-                    aria-label="Porta indietro"
+                    aria-label={t("layers.down")}
                   >
                     <ChevronDown className="size-3.5" />
                   </button>
@@ -245,7 +246,7 @@ export const LayersSidebar = ({
                       toggleVisible(o);
                     }}
                     className="size-6 grid place-items-center rounded text-muted-foreground hover:text-foreground hover:bg-background"
-                    aria-label="Mostra/nascondi"
+                    aria-label={o.visible ? t("layers.hide") : t("layers.show")}
                   >
                     {o.visible ? (
                       <Eye className="size-3.5" />

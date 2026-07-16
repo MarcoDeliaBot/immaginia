@@ -3,6 +3,7 @@ import { InferRequestType, InferResponseType } from "hono";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { client } from "@/lib/hono";
+import { t } from "@/lib/i18n";
 
 type ResponseType = InferResponseType<typeof client.api.projects[":id"]["$delete"], 200>;
 type RequestType = InferRequestType<typeof client.api.projects[":id"]["$delete"]>["param"];
@@ -31,7 +32,7 @@ export const useDeleteProject = () => {
       queryClient.invalidateQueries({ queryKey: ["project", { id: data.id }] });
     },
     onError: () => {
-      toast.error("Failed to delete project");
+      toast.error(t("toast.projectDeleteFailed"));
     }
   });
 

@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { Crown } from "lucide-react";
 
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 interface TemplateCardProps {
@@ -24,6 +27,8 @@ export const TemplateCard = ({
   width,
   isPro
 }: TemplateCardProps) => {
+  const { t } = useI18n();
+
   return (
     <button
       onClick={onClick}
@@ -50,7 +55,7 @@ export const TemplateCard = ({
         )}
         <div className="opacity-0 group-hover:opacity-100 transition absolute inset-0 bg-black/50 flex items-center justify-center rounded-xl backdrop-filter backdrop-blur-sm">
           <p className="text-white font-medium">
-            Open in editor
+            {t("dash.openInEditor")}
           </p>
         </div>
       </div>

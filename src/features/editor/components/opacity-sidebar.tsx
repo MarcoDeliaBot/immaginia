@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
 
 import { 
@@ -8,6 +10,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 import { Slider } from "@/components/ui/slider";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -22,6 +25,7 @@ export const OpacitySidebar = ({
   activeTool,
   onChangeActiveTool,
 }: OpacitySidebarProps) => {
+  const { t } = useI18n();
   const initialValue = editor?.getActiveOpacity() || 1;
   const selectedObject = useMemo(() => editor?.selectedObjects[0], [editor?.selectedObjects]);
 
@@ -50,8 +54,8 @@ export const OpacitySidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Opacity"
-        description="Change the opacity of the selected object"
+        title={t("opacity.title")}
+        description={t("opacity.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">

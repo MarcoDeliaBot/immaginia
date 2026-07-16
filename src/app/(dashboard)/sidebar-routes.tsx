@@ -7,12 +7,15 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 
+import { useI18n } from "@/lib/i18n";
+
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 import { SidebarItem } from "./sidebar-item";
 
 export const SidebarRoutes = () => {
+  const { t } = useI18n();
   const mutation = useCheckout();
   const billingMutation = useBilling();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
@@ -41,7 +44,7 @@ export const SidebarRoutes = () => {
               size="lg"
             >
               <Crown className="mr-2 size-4 fill-yellow-500 text-yellow-500" />
-              Passa a Pro
+              {t("dash.upgrade")}
             </Button>
           </div>
           <div className="px-3">
@@ -50,17 +53,17 @@ export const SidebarRoutes = () => {
         </>
       )}
       <ul className="flex flex-col gap-y-1 px-3">
-        <SidebarItem href="/dashboard" icon={Home} label="Home" isActive={pathname === "/dashboard"} />
+        <SidebarItem href="/dashboard" icon={Home} label={t("dash.home")} isActive={pathname === "/dashboard"} />
       </ul>
       <div className="px-3">
         <Separator />
       </div>
       <ul className="flex flex-col gap-y-1 px-3">
-        <SidebarItem href={pathname} icon={CreditCard} label="Abbonamento" onClick={onClick} />
+        <SidebarItem href={pathname} icon={CreditCard} label={t("dash.billing")} onClick={onClick} />
         <SidebarItem
           href="mailto:support@example.com"
           icon={MessageCircleQuestion}
-          label="Assistenza"
+          label={t("dash.support")}
         />
       </ul>
     </div>
