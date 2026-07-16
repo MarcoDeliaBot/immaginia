@@ -1,13 +1,14 @@
 import Image from "next/image";
+import { toast } from "sonner";
+import { useState } from "react";
 import { AlertTriangle, Loader } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
-import { useRemoveBg } from "@/features/ai/api/use-remove-bg";
-
 import { cn } from "@/lib/utils";
+import { removeBackground } from "@/lib/remove-bg";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -17,13 +18,13 @@ interface RemoveBgSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
 
-// GRATIS (scelta di prodotto: battere Canva, che lo fa pagare)
+// GRATIS: lo scontorno gira NEL BROWSER (MODNet, Apache-2.0). Niente server/chiavi.
 export const RemoveBgSidebar = ({
   editor,
   activeTool,
   onChangeActiveTool,
 }: RemoveBgSidebarProps) => {
-  const mutation = useRemoveBg();
+  const [loading, setLoading] = useState(false);
 
   const selectedObject = editor?.selectedObjects[0];
 
@@ -34,14 +35,19 @@ export const RemoveBgSidebar = ({
     onChangeActiveTool("select");
   };
 
-  const onClick = () => {
-    mutation.mutate({
-      image: imageSrc,
-    }, {
-      onSuccess: ({ data }) => {
-        if (data) editor?.addImage(data);
-      },
-    });
+  const onClick = async () => {
+    if (!imageSrc) return;
+    setLoading(true);
+    try {
+      const result = await removeBackground(imageSrc);
+      editor?.addImage(result);
+    } catch {
+      toast.error(
+        "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -66,10 +72,12 @@ export const RemoveBgSidebar = ({
       {imageSrc && (
         <ScrollArea>
           <div className="p-4 space-y-4">
-            <div className={cn(
-              "relative aspect-square rounded-md overflow-hidden transition bg-muted",
-              mutation.isPending && "opacity-50",
-            )}>
+            <div
+              className={cn(
+                "relative aspect-square rounded-md overflow-hidden transition bg-muted",
+                loading && "opacity-50",
+              )}
+            >
               <Image
                 src={imageSrc}
                 fill
@@ -78,16 +86,21 @@ export const RemoveBgSidebar = ({
               />
             </div>
             <Button
-              disabled={mutation.isPending}
+              disabled={loading}
               onClick={onClick}
               className="w-full grad-magia text-white hover:brightness-105"
             >
-              {mutation.isPending ? (
+              {loading ? (
                 <Loader className="size-4 animate-spin" />
               ) : (
                 "Rimuovi sfondo"
               )}
             </Button>
+            <p className="text-[11px] leading-snug text-muted-foreground">
+              Tutto avviene nel tuo browser: la prima volta scarica il modello
+              (pochi secondi), poi è istantaneo. Le tue immagini non lasciano il
+              dispositivo.
+            </p>
           </div>
         </ScrollArea>
       )}
