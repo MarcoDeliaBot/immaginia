@@ -133,16 +133,16 @@ const app = new Hono()
         return c.json({ error: "Invalid signature" }, 400);
       }
 
-      const session = event.data.object as Stripe.Checkout.Session;
-
       if (event.type === "checkout.session.completed") {
-        const subscription = await stripe.subscriptions.retrieve(
-          session.subscription as string,
-        );
+        const session = event.data.object as Stripe.Checkout.Session;
 
         if (!session?.metadata?.userId) {
           return c.json({ error: "Invalid session" }, 400);
         }
+
+        const subscription = await stripe.subscriptions.retrieve(
+          session.subscription as string,
+        );
 
         await db
           .insert(subscriptions)
@@ -160,14 +160,24 @@ const app = new Hono()
           });
       }
 
+      // BUG CORRETTO (16/7): filtrava su subscriptions.id (chiave primaria
+      // interna, un UUID nostro) invece di subscriptions.subscriptionId
+      // (l'id "sub_..." che arriva da Stripe) — la WHERE non trovava MAI la
+      // riga, quindi l'UPDATE era un no-op silenzioso. Risultato pratico:
+      // dopo il primo pagamento andato a buon fine (l'INSERT iniziale in
+      // checkout.session.completed), currentPeriodEnd non si aggiornava PIÙ
+      // ad ogni rinnovo — un abbonato che paga regolarmente avrebbe perso
+      // l'accesso Pro al mese successivo nonostante il pagamento riuscito.
       if (event.type === "invoice.payment_succeeded") {
-        const subscription = await stripe.subscriptions.retrieve(
-          session.subscription as string,
-        );
-
-        if (!session?.metadata?.userId) {
-          return c.json({ error: "Invalid session" }, 400);
+        const invoice = event.data.object as Stripe.Invoice;
+        if (!invoice.subscription) {
+          // fattura non legata a un abbonamento (es. addebito una tantum): niente da sincronizzare
+          return c.json(null, 200);
         }
+
+        const subscription = await stripe.subscriptions.retrieve(
+          invoice.subscription as string,
+        );
 
         await db
           .update(subscriptions)
@@ -178,7 +188,43 @@ const app = new Hono()
             ),
             updatedAt: new Date(),
           })
-          .where(eq(subscriptions.id, subscription.id))
+          .where(eq(subscriptions.subscriptionId, subscription.id));
+      }
+
+      // NUOVI (16/7): senza questi due eventi, il nostro DB non veniva MAI
+      // informato quando Stripe cambia stato dell'abbonamento al di fuori di
+      // un pagamento riuscito — in pratica un utente che cancella
+      // dal Billing Portal (o un pagamento che fallisce in modo definitivo)
+      // avrebbe mantenuto l'accesso Pro per sempre, perché currentPeriodEnd
+      // restava fermo all'ultimo rinnovo pagato.
+      if (event.type === "customer.subscription.updated") {
+        const subscription = event.data.object as Stripe.Subscription;
+
+        await db
+          .update(subscriptions)
+          .set({
+            status: subscription.status,
+            priceId:
+              (subscription.items.data[0]?.price.product as string) ??
+              undefined,
+            currentPeriodEnd: new Date(
+              subscription.current_period_end * 1000,
+            ),
+            updatedAt: new Date(),
+          })
+          .where(eq(subscriptions.subscriptionId, subscription.id));
+      }
+
+      if (event.type === "customer.subscription.deleted") {
+        const subscription = event.data.object as Stripe.Subscription;
+
+        await db
+          .update(subscriptions)
+          .set({
+            status: "canceled",
+            updatedAt: new Date(),
+          })
+          .where(eq(subscriptions.subscriptionId, subscription.id));
       }
 
       return c.json(null, 200);
