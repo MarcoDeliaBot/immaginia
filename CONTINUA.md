@@ -141,6 +141,30 @@ PDF standard → Stampa PDF → SVG → JSON → PNG trasparente → JPG), nessu
 crash, nomi file tutti corretti, screenshot finali dei due menu confrontati
 con lo screenshot di Canva mandato da Marco.
 
+## Fatto (16/7/2026) — fix bug righello verticale (segnalato da Marco)
+Marco ha mandato uno screenshot dell'editor live: "non si vede bene la
+colonna del righello". Diagnosi in rulers.tsx (righello verticale, testo
+ruotato -90° per leggersi dal basso verso l'alto, stile Photoshop):
+`ctx.textBaseline = "bottom"` prima della rotazione fa crescere il glifo
+verso Y locale negativa, che dopo `rotate(-Math.PI/2)` si mappa su
+**X-schermo negativa** — cioè FUORI dal canvas del righello (che parte da
+x=0, largo solo 22px). Il numero non era "poco visibile", era quasi tutto
+disegnato fuori dall'area visibile, ne restava solo un filo di pixel.
+Confermato col calcolo della matrice di trasformazione (stesso principio
+usato per Livelli Magici: `screen = origin + R(θ)·local`) prima ancora di
+guardare uno screenshot. Fix: `textBaseline = "top"` (il glifo cresce verso
+Y locale positiva → X-schermo positiva, dentro ai 22px) — stesso baseline
+già usato correttamente nel righello orizzontale, che infatti non aveva
+questo bug. Approfittando del giro, anche il colore del testo (`#8B85A0`
+su sfondo quasi bianco, contrasto ~3.5:1) è stato scurito a `#5B5470`
+(contrasto ~6.4:1, supera WCAG AA) su ENTRAMBI i righelli per leggibilità.
+Verificato con screenshot ritagliato e ingrandito (2× device scale) sulla
+colonna: numeri -100…500 tutti nitidi e ben allineati alle tacche.
+Controllato anche che la navbar non avesse problemi (temuto guardando lo
+screenshot di Marco, dove appariva tagliata in alto): screenshot puliti
+già fatti in questa sessione per #77 confermano che è integra — il taglio
+era solo nella cattura dello screenshot di Marco, non un bug nostro.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: nomi progetto con accenti (es. "Società") nel
   download — vedi #77 sopra, sospetto limite del solo automation testing ma

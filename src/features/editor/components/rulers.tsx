@@ -74,7 +74,7 @@ export const Rulers = ({ editor }: RulersProps) => {
       ctx.fillRect(sx0, 0, sx1 - sx0, THICK);
 
       ctx.strokeStyle = "#D9D3EA";
-      ctx.fillStyle = "#8B85A0";
+      ctx.fillStyle = "#5B5470";
       ctx.font = "9px Inter, system-ui, sans-serif";
       ctx.textBaseline = "top";
 
@@ -110,7 +110,7 @@ export const Rulers = ({ editor }: RulersProps) => {
       ctx.fillRect(0, sy0, THICK, sy1 - sy0);
 
       ctx.strokeStyle = "#D9D3EA";
-      ctx.fillStyle = "#8B85A0";
+      ctx.fillStyle = "#5B5470";
       ctx.font = "9px Inter, system-ui, sans-serif";
 
       const startCoord =
@@ -127,7 +127,15 @@ export const Rulers = ({ editor }: RulersProps) => {
           ctx.save();
           ctx.translate(4, sy + 3);
           ctx.rotate(-Math.PI / 2);
-          ctx.textBaseline = "bottom";
+          // ATTENZIONE: qui serve "top", non "bottom". Dopo rotate(-90°) un
+          // local-y negativo (baseline "bottom" fa crescere il testo verso
+          // ly negativo) si mappa su screen-x NEGATIVO cioè fuori dal
+          // canvas (che parte da x=0) — il numero risultava quasi del
+          // tutto invisibile, tagliato a sinistra del righello. Con "top"
+          // il testo cresce verso ly positivo → screen-x positivo, dentro
+          // ai 22px del righello. Bug segnalato da Marco (16/7), verificato
+          // col calcolo della matrice di trasformazione prima del fix.
+          ctx.textBaseline = "top";
           ctx.textAlign = "right";
           ctx.fillText(String(Math.round(c)), 0, 0);
           ctx.restore();
