@@ -1,0 +1,392 @@
+import { fabric } from "fabric";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Griglia, guide e "calamita" (snap) — motore condiviso da #55 e #56.
+//
+// · La griglia/retina è disegnata su contextTop (overlay): mai esportata,
+//   mai salvata nel JSON, sempre nitida a ogni zoom.
+// · Le guide sono fabric.Line con name:"guide": si trascinano, si salvano
+//   nel progetto e vengono nascoste automaticamente negli export.
+// · Lo snap avvicina i bordi/centri dell'oggetto a: altri oggetti, bordi e
+//   centro del foglio, guide, e (se attiva) alla griglia. Ctrl/Cmd = disattiva.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export type GridMode = "off" | "3x3" | "cols6" | "cols12" | "squares";
+
+export interface GridState {
+  mode: GridMode;
+  size: number; // lato dei quadretti in px (solo mode "squares")
+  snap: boolean; // aggancia alla griglia
+}
+
+const SNAP_PX = 6; // soglia calamita in pixel a schermo
+const GUIDE_COLOR = "#C026D3";
+const SMART_COLOR = "#C026D3";
+const GRID_COLOR = "rgba(124,58,237,0.18)";
+const GRID_COLOR_MAJOR = "rgba(124,58,237,0.34)";
+
+export const isGuide = (o?: fabric.Object | null): boolean =>
+  !!o && o.name === "guide";
+
+export const guideOrientation = (o: fabric.Object): "h" | "v" => {
+  const line = o as fabric.Line;
+  const dx = Math.abs((line.x2 ?? 0) - (line.x1 ?? 0));
+  const dy = Math.abs((line.y2 ?? 0) - (line.y1 ?? 0));
+  return dx >= dy ? "h" : "v";
+};
+
+/** Ri-applica le proprietà "da guida" (dopo load JSON, paste, undo/redo). */
+export const applyGuideProps = (o: fabric.Object, locked = false) => {
+  const orient = guideOrientation(o);
+  o.set({
+    stroke: GUIDE_COLOR,
+    strokeWidth: 1,
+    strokeUniform: true,
+    strokeDashArray: [6, 4],
+    hasControls: false,
+    hasBorders: false,
+    padding: 8,
+    objectCaching: false,
+    selectable: !locked,
+    evented: !locked,
+    excludeFromExport: false,
+    lockRotation: true,
+    lockScalingX: true,
+    lockScalingY: true,
+    lockMovementX: orient === "h", // guida orizzontale: si muove solo su Y
+    lockMovementY: orient === "v", // guida verticale: si muove solo su X
+    hoverCursor: orient === "h" ? "ns-resize" : "ew-resize",
+    moveCursor: orient === "h" ? "ns-resize" : "ew-resize",
+  });
+};
+
+const OVERHANG = 4000; // le guide sforano il foglio, così si vedono sempre
+
+export const makeGuide = (
+  orientation: "h" | "v",
+  pos: number,
+  ws: fabric.Object,
+  locked = false,
+): fabric.Line => {
+  const left = ws.left ?? 0;
+  const top = ws.top ?? 0;
+  const w = ws.width ?? 0;
+  const h = ws.height ?? 0;
+
+  const coords: [number, number, number, number] =
+    orientation === "v"
+      ? [pos, top - OVERHANG, pos, top + h + OVERHANG]
+      : [left - OVERHANG, pos, left + w + OVERHANG, pos];
+
+  const line = new fabric.Line(coords, { name: "guide" });
+  applyGuideProps(line, locked);
+  return line;
+};
+
+// ── Geometria di supporto ────────────────────────────────────────────────────
+
+interface Rect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+const wsRect = (ws: fabric.Object): Rect => ({
+  left: ws.left ?? 0,
+  top: ws.top ?? 0,
+  width: (ws.width ?? 0) * (ws.scaleX ?? 1),
+  height: (ws.height ?? 0) * (ws.scaleY ?? 1),
+});
+
+/** Posizioni (in coordinate foglio) delle linee di griglia per un modo. */
+export const gridLines = (
+  g: GridState,
+  ws: Rect,
+): { xs: number[]; ys: number[]; majorEvery: number } => {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  let majorEvery = 0;
+
+  if (g.mode === "3x3") {
+    xs.push(ws.left + ws.width / 3, ws.left + (2 * ws.width) / 3);
+    ys.push(ws.top + ws.height / 3, ws.top + (2 * ws.height) / 3);
+  } else if (g.mode === "cols6" || g.mode === "cols12") {
+    const n = g.mode === "cols6" ? 6 : 12;
+    for (let i = 1; i < n; i++) xs.push(ws.left + (i * ws.width) / n);
+  } else if (g.mode === "squares") {
+    const step = Math.max(8, g.size || 50);
+    for (let x = ws.left + step; x < ws.left + ws.width - 0.5; x += step) xs.push(x);
+    for (let y = ws.top + step; y < ws.top + ws.height - 0.5; y += step) ys.push(y);
+    majorEvery = 4; // una linea più marcata ogni 4 quadretti
+  }
+
+  return { xs, ys, majorEvery };
+};
+
+// ── Motore: overlay + snap ──────────────────────────────────────────────────
+
+export interface GridGuidesOptions {
+  getGrid: () => GridState;
+  getSmart: () => boolean;
+  getWorkspace: () => fabric.Object | undefined;
+}
+
+interface SnapTarget {
+  pos: number;
+  draw: boolean; // true → mostra la linea magenta di feedback
+}
+
+export const initGridGuides = (
+  canvas: fabric.Canvas,
+  opts: GridGuidesOptions,
+) => {
+  const active: { v: number[]; h: number[] } = { v: [], h: [] };
+  let raiseQueued = false;
+
+  const clearTop = () => {
+    if (canvas.isDrawingMode) return;
+    // Durante toDataURL/export Fabric azzera contextTop: guardia obbligatoria.
+    const ctx = canvas.getSelectionContext();
+    if (!ctx) return;
+    canvas.clearContext(ctx);
+  };
+
+  const drawOverlay = () => {
+    if (canvas.isDrawingMode) return;
+    const ctx = canvas.getSelectionContext();
+    const vpt = canvas.viewportTransform;
+    const ws = opts.getWorkspace();
+    if (!ctx || !vpt || !ws) return;
+
+    const zoom = vpt[0] || 1;
+    const wr = wsRect(ws);
+
+    ctx.save();
+    ctx.transform(vpt[0], vpt[1], vpt[2], vpt[3], vpt[4], vpt[5]);
+
+    // — griglia / retina (clippata al foglio)
+    const g = opts.getGrid();
+    if (g.mode !== "off") {
+      const { xs, ys, majorEvery } = gridLines(g, wr);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(wr.left, wr.top, wr.width, wr.height);
+      ctx.clip();
+      ctx.lineWidth = 1 / zoom;
+
+      const strokeLines = (
+        coords: number[],
+        vertical: boolean,
+        major: boolean,
+      ) => {
+        ctx.strokeStyle = major ? GRID_COLOR_MAJOR : GRID_COLOR;
+        ctx.beginPath();
+        coords.forEach((c) => {
+          if (vertical) {
+            ctx.moveTo(c, wr.top);
+            ctx.lineTo(c, wr.top + wr.height);
+          } else {
+            ctx.moveTo(wr.left, c);
+            ctx.lineTo(wr.left + wr.width, c);
+          }
+        });
+        ctx.stroke();
+      };
+
+      if (majorEvery > 0) {
+        const isMajor = (c: number, origin: number, step: number) =>
+          Math.round((c - origin) / step) % majorEvery === 0;
+        const step = Math.max(8, g.size || 50);
+        strokeLines(xs.filter((x) => !isMajor(x, wr.left, step)), true, false);
+        strokeLines(xs.filter((x) => isMajor(x, wr.left, step)), true, true);
+        strokeLines(ys.filter((y) => !isMajor(y, wr.top, step)), false, false);
+        strokeLines(ys.filter((y) => isMajor(y, wr.top, step)), false, true);
+      } else {
+        strokeLines(xs, true, false);
+        strokeLines(ys, false, false);
+      }
+      ctx.restore();
+    }
+
+    // — linee magenta della calamita (guide intelligenti)
+    if (active.v.length || active.h.length) {
+      ctx.strokeStyle = SMART_COLOR;
+      ctx.lineWidth = 1 / zoom;
+      ctx.setLineDash([5 / zoom, 4 / zoom]);
+      const pad = 40 / zoom;
+      ctx.beginPath();
+      active.v.forEach((x) => {
+        ctx.moveTo(x, wr.top - pad);
+        ctx.lineTo(x, wr.top + wr.height + pad);
+      });
+      active.h.forEach((y) => {
+        ctx.moveTo(wr.left - pad, y);
+        ctx.lineTo(wr.left + wr.width + pad, y);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.restore();
+  };
+
+  const onMoving = (e: fabric.IEvent) => {
+    active.v = [];
+    active.h = [];
+
+    const t = e.target;
+    const ws = opts.getWorkspace();
+    if (!t || !ws || isGuide(t)) return;
+
+    // Ctrl/Cmd premuto → calamita momentaneamente spenta
+    const ev = e.e as MouseEvent | undefined;
+    if (ev && (ev.ctrlKey || ev.metaKey)) return;
+
+    const zoom = canvas.getZoom() || 1;
+    const thr = SNAP_PX / zoom;
+
+    t.setCoords();
+    const br = t.getBoundingRect(true, true);
+    const candX = [br.left, br.left + br.width / 2, br.left + br.width];
+    const candY = [br.top, br.top + br.height / 2, br.top + br.height];
+
+    const vT: SnapTarget[] = [];
+    const hT: SnapTarget[] = [];
+    const wr = wsRect(ws);
+    const smart = opts.getSmart();
+
+    if (smart) {
+      // bordi + centro del foglio
+      vT.push(
+        { pos: wr.left, draw: true },
+        { pos: wr.left + wr.width / 2, draw: true },
+        { pos: wr.left + wr.width, draw: true },
+      );
+      hT.push(
+        { pos: wr.top, draw: true },
+        { pos: wr.top + wr.height / 2, draw: true },
+        { pos: wr.top + wr.height, draw: true },
+      );
+
+      // bordi + centri degli altri oggetti
+      const members =
+        t.type === "activeSelection"
+          ? new Set((t as fabric.ActiveSelection).getObjects())
+          : null;
+
+      canvas.getObjects().forEach((o) => {
+        if (o === t || o === ws || isGuide(o) || !o.visible) return;
+        if (members && members.has(o)) return;
+        const r = o.getBoundingRect(true, true);
+        vT.push(
+          { pos: r.left, draw: true },
+          { pos: r.left + r.width / 2, draw: true },
+          { pos: r.left + r.width, draw: true },
+        );
+        hT.push(
+          { pos: r.top, draw: true },
+          { pos: r.top + r.height / 2, draw: true },
+          { pos: r.top + r.height, draw: true },
+        );
+      });
+    }
+
+    // le guide manuali attirano sempre
+    canvas.getObjects().forEach((o) => {
+      if (!isGuide(o) || !o.visible) return;
+      const c = o.getCenterPoint();
+      if (guideOrientation(o) === "v") vT.push({ pos: c.x, draw: true });
+      else hT.push({ pos: c.y, draw: true });
+    });
+
+    // griglia (snap silenzioso, senza linea magenta)
+    const g = opts.getGrid();
+    if (g.snap && g.mode !== "off") {
+      if (g.mode === "squares") {
+        const step = Math.max(8, g.size || 50);
+        candX.forEach((c) => {
+          const near = wr.left + Math.round((c - wr.left) / step) * step;
+          vT.push({ pos: near, draw: false });
+        });
+        candY.forEach((c) => {
+          const near = wr.top + Math.round((c - wr.top) / step) * step;
+          hT.push({ pos: near, draw: false });
+        });
+      } else {
+        const { xs, ys } = gridLines(g, wr);
+        xs.forEach((x) => vT.push({ pos: x, draw: false }));
+        ys.forEach((y) => hT.push({ pos: y, draw: false }));
+      }
+    }
+
+    // scegli lo scatto migliore per asse
+    let bestX: { d: number; pos: number; draw: boolean } | null = null;
+    let bestY: { d: number; pos: number; draw: boolean } | null = null;
+
+    candX.forEach((c) => {
+      vT.forEach((tg) => {
+        const d = tg.pos - c;
+        if (Math.abs(d) <= thr && (!bestX || Math.abs(d) < Math.abs(bestX.d))) {
+          bestX = { d, pos: tg.pos, draw: tg.draw };
+        }
+      });
+    });
+    candY.forEach((c) => {
+      hT.forEach((tg) => {
+        const d = tg.pos - c;
+        if (Math.abs(d) <= thr && (!bestY || Math.abs(d) < Math.abs(bestY.d))) {
+          bestY = { d, pos: tg.pos, draw: tg.draw };
+        }
+      });
+    });
+
+    if (bestX) t.set({ left: (t.left ?? 0) + (bestX as any).d });
+    if (bestY) t.set({ top: (t.top ?? 0) + (bestY as any).d });
+    if (bestX || bestY) t.setCoords();
+
+    if (bestX && (bestX as any).draw) active.v = [(bestX as any).pos];
+    if (bestY && (bestY as any).draw) active.h = [(bestY as any).pos];
+  };
+
+  const onMouseUp = () => {
+    if (active.v.length || active.h.length) {
+      active.v = [];
+      active.h = [];
+      canvas.requestRenderAll();
+    }
+  };
+
+  // le guide restano sopra a tutto + ri-normalizzate dopo ogni load/paste
+  const raiseGuides = () => {
+    raiseQueued = false;
+    const gs = canvas.getObjects().filter(isGuide);
+    if (!gs.length) return;
+    gs.forEach((g) => canvas.bringToFront(g));
+    canvas.requestRenderAll();
+  };
+
+  const onAdded = (e: fabric.IEvent) => {
+    const t = e.target;
+    if (!t) return;
+    if (isGuide(t)) applyGuideProps(t);
+    if (!raiseQueued) {
+      raiseQueued = true;
+      queueMicrotask(raiseGuides);
+    }
+  };
+
+  canvas.on("before:render", clearTop);
+  canvas.on("after:render", drawOverlay);
+  canvas.on("object:moving", onMoving);
+  canvas.on("mouse:up", onMouseUp);
+  canvas.on("object:added", onAdded);
+
+  return () => {
+    canvas.off("before:render", clearTop);
+    canvas.off("after:render", drawOverlay);
+    canvas.off("object:moving", onMoving);
+    canvas.off("mouse:up", onMouseUp);
+    canvas.off("object:added", onAdded);
+  };
+};

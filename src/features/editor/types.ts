@@ -2,6 +2,10 @@ import { fabric } from "fabric";
 import { ITextboxOptions } from "fabric/fabric-impl";
 import * as material from "material-colors";
 
+import type { GridState } from "@/features/editor/utils/grid-guides";
+
+export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
+
 export const JSON_KEYS = [
   "name",
   "gradientAngle",
@@ -205,7 +209,19 @@ export type BuildEditorProps = {
   setStrokeColor: (value: string) => void;
   setStrokeWidth: (value: number) => void;
   setFontFamily: (value: string) => void;
+  gridRef: React.MutableRefObject<GridState>;
+  smartRef: React.MutableRefObject<boolean>;
+  rulersRef: React.MutableRefObject<boolean>;
+  guidesLockedRef: React.MutableRefObject<boolean>;
 };
+
+export type AlignDirection =
+  | "left"
+  | "centerH"
+  | "right"
+  | "top"
+  | "middleV"
+  | "bottom";
 
 export interface Editor {
   savePng: () => void;
@@ -214,6 +230,20 @@ export interface Editor {
   savePdf: () => void;
   saveJson: () => void;
   loadJson: (json: string) => void;
+  // Griglia, guide, righelli (#55)
+  getGrid: () => GridState;
+  setGrid: (patch: Partial<GridState>) => void;
+  getSmartGuides: () => boolean;
+  setSmartGuides: (on: boolean) => void;
+  getRulersVisible: () => boolean;
+  setRulersVisible: (on: boolean) => void;
+  getGuidesLocked: () => boolean;
+  setGuidesLocked: (locked: boolean) => void;
+  addGuide: (orientation: "h" | "v", pos?: number) => void;
+  clearGuides: () => void;
+  // Allinea & distribuisci (#56)
+  alignObjects: (dir: AlignDirection) => void;
+  distributeObjects: (axis: "h" | "v") => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

@@ -1,7 +1,19 @@
 import { useEffect, useState } from "react";
-import { MousePointer2, SquareSplitHorizontal } from "lucide-react";
+import {
+  AlignCenterHorizontal,
+  AlignCenterVertical,
+  AlignEndHorizontal,
+  AlignEndVertical,
+  AlignHorizontalDistributeCenter,
+  AlignStartHorizontal,
+  AlignStartVertical,
+  AlignVerticalDistributeCenter,
+  MousePointer2,
+  SquareSplitHorizontal,
+} from "lucide-react";
 
-import { ActiveTool, Editor } from "@/features/editor/types";
+import { ActiveTool, AlignDirection, Editor } from "@/features/editor/types";
+import { Hint } from "@/components/hint";
 
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
@@ -129,6 +141,8 @@ export const PropertiesPanel = ({
             </div>
           </div>
 
+          <AlignSection editor={editor} />
+
           <div className="space-y-3">
             <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
               Rotazione
@@ -204,6 +218,82 @@ export const PropertiesPanel = ({
         </div>
       )}
     </aside>
+  );
+};
+
+const ALIGN_ACTIONS: {
+  dir: AlignDirection;
+  label: string;
+  icon: React.ElementType;
+}[] = [
+  { dir: "left", label: "Allinea a sinistra", icon: AlignStartVertical },
+  { dir: "centerH", label: "Centra in orizzontale", icon: AlignCenterVertical },
+  { dir: "right", label: "Allinea a destra", icon: AlignEndVertical },
+  { dir: "top", label: "Allinea in alto", icon: AlignStartHorizontal },
+  { dir: "middleV", label: "Centra in verticale", icon: AlignCenterHorizontal },
+  { dir: "bottom", label: "Allinea in basso", icon: AlignEndHorizontal },
+];
+
+const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
+  const count = editor?.selectedObjects.length ?? 0;
+  const canDistribute = count >= 3;
+
+  return (
+    <div className="space-y-3">
+      <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+        Allinea
+      </h4>
+      <div className="grid grid-cols-6 gap-1">
+        {ALIGN_ACTIONS.map(({ dir, label, icon: Icon }) => (
+          <Hint key={dir} label={label} side="top" sideOffset={6}>
+            <button
+              type="button"
+              onClick={() => editor?.alignObjects(dir)}
+              className="flex items-center justify-center rounded-md border h-8 hover:border-primary/60 hover:bg-primary/5 transition"
+            >
+              <Icon className="size-4 text-[#453F5C]" />
+            </button>
+          </Hint>
+        ))}
+      </div>
+      <div className="grid grid-cols-2 gap-1.5">
+        <Hint
+          label={canDistribute ? "Spazia uniformemente in orizzontale" : "Seleziona almeno 3 elementi"}
+          side="top"
+          sideOffset={6}
+        >
+          <button
+            type="button"
+            disabled={!canDistribute}
+            onClick={() => editor?.distributeObjects("h")}
+            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+          >
+            <AlignHorizontalDistributeCenter className="size-4" />
+            Orizz.
+          </button>
+        </Hint>
+        <Hint
+          label={canDistribute ? "Spazia uniformemente in verticale" : "Seleziona almeno 3 elementi"}
+          side="top"
+          sideOffset={6}
+        >
+          <button
+            type="button"
+            disabled={!canDistribute}
+            onClick={() => editor?.distributeObjects("v")}
+            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+          >
+            <AlignVerticalDistributeCenter className="size-4" />
+            Vert.
+          </button>
+        </Hint>
+      </div>
+      <p className="text-[10.5px] text-muted-foreground">
+        {count <= 1
+          ? "1 elemento: allinea rispetto al foglio."
+          : `${count} elementi: allinea tra loro.`}
+      </p>
+    </div>
   );
 };
 

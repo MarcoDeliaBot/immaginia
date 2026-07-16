@@ -51,9 +51,9 @@ export const LayersSidebar = ({
   const refresh = () => setTick((t) => t + 1);
 
   const canvas = editor?.canvas;
-  // Dall'alto verso il basso (l'ultimo aggiunto in cima), escluso il foglio
+  // Dall'alto verso il basso (l'ultimo aggiunto in cima), esclusi foglio e guide
   const objects = canvas
-    ? canvas.getObjects().filter((o) => o.name !== "clip").reverse()
+    ? canvas.getObjects().filter((o) => o.name !== "clip" && o.name !== "guide").reverse()
     : [];
   const active = canvas?.getActiveObject();
 

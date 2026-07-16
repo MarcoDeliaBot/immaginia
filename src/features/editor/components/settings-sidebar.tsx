@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
+import {
+  Check,
+  Grid3x3,
+  Lock,
+  LockOpen,
+  Magnet,
+  Ruler,
+  Trash2,
+} from "lucide-react";
 
-import { ActiveTool, Editor } from "@/features/editor/types";
+import { ActiveTool, Editor, GridMode } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
@@ -9,6 +18,7 @@ import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface SettingsSidebarProps {
@@ -16,6 +26,40 @@ interface SettingsSidebarProps {
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
+
+const GRID_MODES: { value: GridMode; label: string }[] = [
+  { value: "off", label: "Off" },
+  { value: "3x3", label: "3×3" },
+  { value: "cols6", label: "6 col" },
+  { value: "cols12", label: "12 col" },
+  { value: "squares", label: "Quadretti" },
+];
+
+const Toggle = ({
+  on,
+  onClick,
+  children,
+  icon: Icon,
+}: {
+  on: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+  icon: React.ElementType;
+}) => (
+  <Button
+    type="button"
+    variant="outline"
+    onClick={onClick}
+    className={cn(
+      "w-full justify-start gap-2 font-normal",
+      on && "border-primary/60 bg-primary/5 text-primary",
+    )}
+  >
+    <Icon className="size-4" />
+    <span className="flex-1 text-left">{children}</span>
+    {on && <Check className="size-4" />}
+  </Button>
+);
 
 export const SettingsSidebar = ({
   editor,
@@ -32,16 +76,34 @@ export const SettingsSidebar = ({
   const [height, setHeight] = useState(initialHeight);
   const [background, setBackground] = useState(initialBackground);
 
+  // stato griglia/guide letto dal motore, ri-sincronizzato sull'evento
+  const [, setTick] = useState(0);
+
   useEffect(() => {
     setWidth(initialWidth);
     setHeight(initialHeight);
     setBackground(initialBackground);
-  }, 
+  },
   [
     initialWidth,
     initialHeight,
     initialBackground
   ]);
+
+  useEffect(() => {
+    const canvas = editor?.canvas;
+    if (!canvas) return;
+    const bump = () => setTick((t) => t + 1);
+    (canvas as any).on("gridguides:changed", bump);
+    return () => {
+      (canvas as any).off("gridguides:changed", bump);
+    };
+  }, [editor]);
+
+  const grid = editor?.getGrid() ?? { mode: "off" as GridMode, size: 50, snap: true };
+  const smart = editor?.getSmartGuides() ?? true;
+  const rulers = editor?.getRulersVisible() ?? true;
+  const locked = editor?.getGuidesLocked() ?? false;
 
   const changeWidth = (value: string) => setWidth(value);
   const changeHeight = (value: string) => setHeight(value);
@@ -71,17 +133,17 @@ export const SettingsSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title="Settings"
-        description="Change the look of your workspace"
+        title="Foglio"
+        description="Dimensioni, sfondo, griglia e guide"
       />
       <ScrollArea>
         <form className="space-y-4 p-4" onSubmit={onSubmit}>
           <div className="space-y-2">
             <Label>
-              Height
+              Altezza
             </Label>
             <Input
-              placeholder="Height"
+              placeholder="Altezza"
               value={height}
               type="number"
               onChange={(e) => changeHeight(e.target.value)}
@@ -89,20 +151,144 @@ export const SettingsSidebar = ({
           </div>
           <div className="space-y-2">
             <Label>
-              Width
+              Larghezza
             </Label>
             <Input
-              placeholder="Width"
+              placeholder="Larghezza"
               value={width}
               type="number"
               onChange={(e) => changeWidth(e.target.value)}
             />
           </div>
           <Button type="submit" className="w-full">
-            Resize
+            Ridimensiona
           </Button>
         </form>
+
+        <Separator />
+
+        {/* ── Griglia / retina (#55) ── */}
+        <div className="p-4 space-y-3">
+          <Label className="flex items-center gap-2">
+            <Grid3x3 className="size-4 text-primary" />
+            Griglia (retina)
+          </Label>
+          <div className="grid grid-cols-5 gap-1">
+            {GRID_MODES.map((m) => (
+              <button
+                key={m.value}
+                type="button"
+                onClick={() => editor?.setGrid({ mode: m.value })}
+                className={cn(
+                  "text-[11px] rounded-md border px-1 py-1.5 transition",
+                  grid.mode === m.value
+                    ? "border-primary bg-primary text-white"
+                    : "hover:border-primary/50",
+                )}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+          {grid.mode === "squares" && (
+            <div className="flex items-center gap-2">
+              <Label className="text-xs text-muted-foreground shrink-0">
+                Lato quadretti
+              </Label>
+              <Input
+                type="number"
+                min={8}
+                value={grid.size}
+                onChange={(e) =>
+                  editor?.setGrid({ size: parseInt(e.target.value, 10) || 50 })
+                }
+                className="h-8"
+              />
+              <span className="text-xs text-muted-foreground">px</span>
+            </div>
+          )}
+          <Toggle
+            on={grid.snap}
+            onClick={() => editor?.setGrid({ snap: !grid.snap })}
+            icon={Magnet}
+          >
+            Aggancia alla griglia
+          </Toggle>
+        </div>
+
+        <Separator />
+
+        {/* ── Guide (#55) ── */}
+        <div className="p-4 space-y-3">
+          <Label>Guide</Label>
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => editor?.addGuide("v")}
+            >
+              ＋ Verticale
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => editor?.addGuide("h")}
+            >
+              ＋ Orizzontale
+            </Button>
+          </div>
+          <Toggle
+            on={locked}
+            onClick={() => editor?.setGuidesLocked(!locked)}
+            icon={locked ? Lock : LockOpen}
+          >
+            Blocca guide
+          </Toggle>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => editor?.clearGuides()}
+            className="w-full justify-start gap-2 font-normal text-destructive hover:text-destructive"
+          >
+            <Trash2 className="size-4" />
+            Pulisci tutte le guide
+          </Button>
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            Suggerimento: clicca sui <b>righelli</b> per aggiungere una guida
+            in quel punto, poi trascinala. Gli elementi si agganciano alle
+            guide da soli.
+          </p>
+        </div>
+
+        <Separator />
+
+        {/* ── Aiuti visivi ── */}
+        <div className="p-4 space-y-3">
+          <Label>Aiuti</Label>
+          <Toggle
+            on={smart}
+            onClick={() => editor?.setSmartGuides(!smart)}
+            icon={Magnet}
+          >
+            Guide intelligenti (calamita)
+          </Toggle>
+          <Toggle
+            on={rulers}
+            onClick={() => editor?.setRulersVisible(!rulers)}
+            icon={Ruler}
+          >
+            Righelli
+          </Toggle>
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
+            Tieni premuto <b>Ctrl</b> (o ⌘) mentre trascini per sospendere
+            momentaneamente la calamita.
+          </p>
+        </div>
+
+        <Separator />
+
         <div className="p-4">
+          <Label className="mb-2 block">Colore di sfondo</Label>
           <ColorPicker
             value={background as string} // We dont support gradients or patterns
             onChange={changeBackground}

@@ -27,6 +27,12 @@ import {
   isTextType,
   transformText
 } from "@/features/editor/utils";
+import {
+  GridState,
+  initGridGuides,
+  isGuide,
+  makeGuide,
+} from "@/features/editor/utils/grid-guides";
 import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
@@ -117,6 +123,10 @@ const buildEditor = ({
   selectedObjects,
   strokeDashArray,
   setStrokeDashArray,
+  gridRef,
+  smartRef,
+  rulersRef,
+  guidesLockedRef,
 }: BuildEditorProps): Editor => {
   const generateSaveOptions = () => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
@@ -132,11 +142,24 @@ const buildEditor = ({
     };
   };
 
+  // Le guide non devono MAI finire negli export (PNG/JPG/SVG/PDF)
+  const withGuidesHidden = <T,>(fn: () => T): T => {
+    const guides = canvas.getObjects().filter(isGuide);
+    guides.forEach((g) => g.set({ visible: false }));
+    canvas.renderAll();
+    try {
+      return fn();
+    } finally {
+      guides.forEach((g) => g.set({ visible: true }));
+      canvas.renderAll();
+    }
+  };
+
   const savePng = () => {
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = canvas.toDataURL(options);
+    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "png");
     autoZoom();
@@ -146,7 +169,7 @@ const buildEditor = ({
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = canvas.toDataURL(options);
+    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "svg");
     autoZoom();
@@ -156,7 +179,7 @@ const buildEditor = ({
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = canvas.toDataURL(options);
+    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "jpg");
     autoZoom();
@@ -166,7 +189,7 @@ const buildEditor = ({
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = canvas.toDataURL(options);
+    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     const w = Number(options.width);
     const h = Number(options.height);
@@ -221,6 +244,165 @@ const buildEditor = ({
     canvas.setActiveObject(object);
   };
 
+  // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
+  const fireGridChanged = () => {
+    // notifica UI (footer, settings, righelli) che lo stato è cambiato
+    canvas.fire("gridguides:changed" as any);
+    canvas.requestRenderAll();
+  };
+
+  const gridGuides = {
+    getGrid: () => gridRef.current,
+    setGrid: (patch: Partial<GridState>) => {
+      gridRef.current = { ...gridRef.current, ...patch };
+      fireGridChanged();
+    },
+    getSmartGuides: () => smartRef.current,
+    setSmartGuides: (on: boolean) => {
+      smartRef.current = on;
+      fireGridChanged();
+    },
+    getRulersVisible: () => rulersRef.current,
+    setRulersVisible: (on: boolean) => {
+      rulersRef.current = on;
+      fireGridChanged();
+    },
+    getGuidesLocked: () => guidesLockedRef.current,
+    setGuidesLocked: (locked: boolean) => {
+      guidesLockedRef.current = locked;
+      canvas
+        .getObjects()
+        .filter(isGuide)
+        .forEach((g) => g.set({ selectable: !locked, evented: !locked }));
+      if (locked) canvas.discardActiveObject();
+      fireGridChanged();
+    },
+    addGuide: (orientation: "h" | "v", pos?: number) => {
+      const ws = getWorkspace();
+      if (!ws) return;
+      const fallback =
+        orientation === "v"
+          ? (ws.left ?? 0) + (ws.width ?? 0) / 2
+          : (ws.top ?? 0) + (ws.height ?? 0) / 2;
+      const guide = makeGuide(
+        orientation,
+        pos ?? fallback,
+        ws,
+        guidesLockedRef.current,
+      );
+      canvas.add(guide);
+      if (!guidesLockedRef.current) canvas.setActiveObject(guide);
+      canvas.requestRenderAll();
+    },
+    clearGuides: () => {
+      const gs = canvas.getObjects().filter(isGuide);
+      if (!gs.length) return;
+      gs.forEach((g) => canvas.remove(g));
+      canvas.discardActiveObject();
+      canvas.requestRenderAll();
+      save();
+    },
+  };
+
+  // ── Allinea & distribuisci (#56) ─────────────────────────────────────────
+  const alignObjects = (
+    dir: "left" | "centerH" | "right" | "top" | "middleV" | "bottom",
+  ) => {
+    const objs = canvas.getActiveObjects().filter((o) => !isGuide(o));
+    if (!objs.length) return;
+    const ws = getWorkspace();
+    if (!ws) return;
+
+    canvas.discardActiveObject();
+
+    const items = objs.map((o) => ({
+      o,
+      r: o.getBoundingRect(true, true),
+    }));
+
+    // 1 elemento → rispetto al foglio · più elementi → tra loro
+    let ref: { left: number; top: number; width: number; height: number };
+    if (items.length === 1) {
+      ref = {
+        left: ws.left ?? 0,
+        top: ws.top ?? 0,
+        width: ws.width ?? 0,
+        height: ws.height ?? 0,
+      };
+    } else {
+      const l = Math.min(...items.map(({ r }) => r.left));
+      const t = Math.min(...items.map(({ r }) => r.top));
+      const rgt = Math.max(...items.map(({ r }) => r.left + r.width));
+      const btm = Math.max(...items.map(({ r }) => r.top + r.height));
+      ref = { left: l, top: t, width: rgt - l, height: btm - t };
+    }
+
+    items.forEach(({ o, r }) => {
+      let dx = 0;
+      let dy = 0;
+      switch (dir) {
+        case "left": dx = ref.left - r.left; break;
+        case "centerH": dx = ref.left + ref.width / 2 - (r.left + r.width / 2); break;
+        case "right": dx = ref.left + ref.width - (r.left + r.width); break;
+        case "top": dy = ref.top - r.top; break;
+        case "middleV": dy = ref.top + ref.height / 2 - (r.top + r.height / 2); break;
+        case "bottom": dy = ref.top + ref.height - (r.top + r.height); break;
+      }
+      o.set({ left: (o.left ?? 0) + dx, top: (o.top ?? 0) + dy });
+      o.setCoords();
+    });
+
+    if (objs.length === 1) {
+      canvas.setActiveObject(objs[0]);
+    } else {
+      const sel = new fabric.ActiveSelection(objs, { canvas });
+      canvas.setActiveObject(sel);
+    }
+    canvas.requestRenderAll();
+    save();
+  };
+
+  const distributeObjects = (axis: "h" | "v") => {
+    const objs = canvas.getActiveObjects().filter((o) => !isGuide(o));
+    if (objs.length < 3) return;
+
+    canvas.discardActiveObject();
+
+    const items = objs
+      .map((o) => ({ o, r: o.getBoundingRect(true, true) }))
+      .sort((a, b) => (axis === "h" ? a.r.left - b.r.left : a.r.top - b.r.top));
+
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (axis === "h") {
+      const span = last.r.left + last.r.width - first.r.left;
+      const total = items.reduce((s, { r }) => s + r.width, 0);
+      const gap = (span - total) / (items.length - 1);
+      let cursor = first.r.left + first.r.width + gap;
+      items.slice(1, -1).forEach(({ o, r }) => {
+        o.set({ left: (o.left ?? 0) + (cursor - r.left) });
+        o.setCoords();
+        cursor += r.width + gap;
+      });
+    } else {
+      const span = last.r.top + last.r.height - first.r.top;
+      const total = items.reduce((s, { r }) => s + r.height, 0);
+      const gap = (span - total) / (items.length - 1);
+      let cursor = first.r.top + first.r.height + gap;
+      items.slice(1, -1).forEach(({ o, r }) => {
+        o.set({ top: (o.top ?? 0) + (cursor - r.top) });
+        o.setCoords();
+        cursor += r.height + gap;
+      });
+    }
+
+    const sel = new fabric.ActiveSelection(objs, { canvas });
+    canvas.setActiveObject(sel);
+    canvas.requestRenderAll();
+    save();
+  };
+
   return {
     savePng,
     saveJpg,
@@ -232,6 +414,9 @@ const buildEditor = ({
     canRedo,
     autoZoom,
     getWorkspace,
+    ...gridGuides,
+    alignObjects,
+    distributeObjects,
     zoomIn: () => {
       let zoomRatio = canvas.getZoom();
       zoomRatio += 0.05;
@@ -833,6 +1018,12 @@ export const useEditor = ({
   const [strokeWidth, setStrokeWidth] = useState(STROKE_WIDTH);
   const [strokeDashArray, setStrokeDashArray] = useState<number[]>(STROKE_DASH_ARRAY);
 
+  // Stato griglia/guide/righelli (#55-#56) — refs: letti dal motore a ogni render
+  const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true });
+  const smartRef = useRef(true);
+  const rulersRef = useRef(true);
+  const guidesLockedRef = useRef(false);
+
   useWindowEvents();
 
   const { 
@@ -902,6 +1093,10 @@ export const useEditor = ({
         setStrokeDashArray,
         fontFamily,
         setFontFamily,
+        gridRef,
+        smartRef,
+        rulersRef,
+        guidesLockedRef,
       });
     }
 
@@ -962,6 +1157,14 @@ export const useEditor = ({
       initialCanvas.add(initialWorkspace);
       initialCanvas.centerObject(initialWorkspace);
       initialCanvas.clipPath = initialWorkspace;
+
+      // Motore griglia + guide + calamita (#55-#56)
+      initGridGuides(initialCanvas, {
+        getGrid: () => gridRef.current,
+        getSmart: () => smartRef.current,
+        getWorkspace: () =>
+          initialCanvas.getObjects().find((o) => o.name === "clip"),
+      });
 
       setCanvas(initialCanvas);
       setContainer(initialContainer);

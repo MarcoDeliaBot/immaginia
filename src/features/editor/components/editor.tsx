@@ -35,6 +35,7 @@ import { QrSidebar } from "@/features/editor/components/qr-sidebar";
 import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
+import { Rulers } from "@/features/editor/components/rulers";
 
 interface EditorProps {
   initialData: ResponseType["data"];
@@ -219,6 +220,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           />
           <div className="flex-1 h-[calc(100%-124px)] bg-muted relative" ref={containerRef}>
             <canvas ref={canvasRef} />
+            <Rulers editor={editor} />
             <FloatingToolbar editor={editor} />
           </div>
           <Footer editor={editor} />
