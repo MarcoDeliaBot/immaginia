@@ -23,6 +23,7 @@ import {
   TextEffect,
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
+import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
@@ -99,6 +100,8 @@ export const PropertiesPanel = ({
   // OCR (#26)
   const [ocrBusy, setOcrBusy] = useState(false);
   const [ocrMsg, setOcrMsg] = useState("");
+  // Cornici (#61)
+  const [frame, setFrame] = useState<FrameName>("none");
   // ritaglio (#59)
   const [, setCropTick] = useState(0);
 
@@ -113,6 +116,7 @@ export const PropertiesPanel = ({
     setUpMsg("");
 
     if (selected.type === "image" && editor) {
+      setFrame(editor.getImageFrame());
       const a = editor.getImageAdjust();
       setAdj({
         b: Math.round(a.brightness * 250),
@@ -489,6 +493,35 @@ export const PropertiesPanel = ({
               >
                 Filtri preset (23) →
               </button>
+            </div>
+          )}
+
+          {/* ── Cornice mascherante (#61) ── */}
+          {selected.type === "image" && (
+            <div className="space-y-2">
+              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                Cornice
+              </h4>
+              <div className="grid grid-cols-4 gap-1">
+                {FRAMES.map((f) => (
+                  <button
+                    key={f.value}
+                    type="button"
+                    onClick={() => {
+                      setFrame(f.value);
+                      editor?.setImageFrame(f.value);
+                    }}
+                    className={cn(
+                      "text-[10px] rounded-md border px-1 py-1.5 transition leading-tight",
+                      frame === f.value
+                        ? "border-primary bg-primary text-white"
+                        : "hover:border-primary/50",
+                    )}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 

@@ -36,6 +36,8 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
+import { buildChart, ChartData, ChartType } from "@/features/editor/utils/charts";
+import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
 import {
   applyTextEffect,
@@ -665,6 +667,26 @@ const buildEditor = ({
     },
     getTextCurve: () => readCurve(selectedObjects[0]),
     savePngTransparent,
+    // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
+    addChart: (type: ChartType, data: ChartData) => {
+      const group = buildChart(type, data);
+      if (!group) return;
+      const ws = getWorkspace();
+      const target = Math.min(ws?.width ?? 800, ws?.height ?? 800) * 0.7;
+      group.scaleToWidth(target);
+      addToCanvas(group);
+    },
+    // ── Cornici mascheranti (#61) ──
+    setImageFrame: (name: FrameName) => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (o.type === "image" && !isLocked(o)) {
+          applyFrame(o as fabric.Image, name);
+        }
+      });
+      canvas.requestRenderAll();
+      save();
+    },
+    getImageFrame: () => getFrameName(selectedObjects[0]),
     // ── Tipografia avanzata (#58) ──
     changeCharSpacing: (value: number) => {
       canvas.getActiveObjects().forEach((o) => {

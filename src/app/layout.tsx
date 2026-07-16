@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   title: "Immaginia — La magia delle immagini",
   description:
     "Tutto quello che Canva ti fa pagare. Gratis. Editor grafico + fotoritocco professionale + AI, fatto in Italia.",
+  // PWA (#49): installabile su desktop e telefono
+  manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon-192.png", apple: "/icon-192.png" },
+};
+
+export const viewport = {
+  themeColor: "#7C3AED",
 };
 
 export default async function RootLayout({

@@ -61,7 +61,10 @@ import {
   FaPaintBrush,
 } from "react-icons/fa";
 
+import { useState } from "react";
+
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { parseChartData, ChartType } from "@/features/editor/utils/charts";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
@@ -99,6 +102,16 @@ export const ShapeSidebar = ({
   const addIcon = (Icon: React.ElementType) => {
     const svg = renderToStaticMarkup(<Icon color="#1A1533" size={140} />);
     editor?.addSvg(svg);
+  };
+
+  // Grafici (#62)
+  const [chartType, setChartType] = useState<ChartType>("bar");
+  const [chartText, setChartText] = useState("Gen: 40\nFeb: 65\nMar: 52\nApr: 80");
+
+  const addChart = () => {
+    const data = parseChartData(chartText);
+    if (!data.values.length) return;
+    editor?.addChart(chartType, data);
   };
 
   return (
@@ -184,6 +197,52 @@ export const ShapeSidebar = ({
               <Icon className="h-full w-full" />
             </button>
           ))}
+        </div>
+
+        {/* ── Grafici (#62): forme vere, separabili e colorabili ── */}
+        <div className="px-4 pt-2 pb-4 space-y-2 border-t">
+          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
+            Grafici
+          </p>
+          <div className="grid grid-cols-3 gap-1">
+            {([
+              ["bar", "Barre"],
+              ["pie", "Torta"],
+              ["line", "Linee"],
+            ] as [ChartType, string][]).map(([v, l]) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => setChartType(v)}
+                className={
+                  "text-[11px] rounded-md border px-1 py-1.5 transition " +
+                  (chartType === v
+                    ? "border-primary bg-primary text-white"
+                    : "hover:border-primary/50")
+                }
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+          <textarea
+            value={chartText}
+            onChange={(e) => setChartText(e.target.value)}
+            rows={4}
+            className="w-full text-[12.5px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
+            placeholder={"Etichetta: valore\nGen: 40"}
+          />
+          <button
+            type="button"
+            onClick={addChart}
+            className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
+          >
+            Aggiungi grafico
+          </button>
+          <p className="text-[10.5px] text-muted-foreground">
+            Una riga per voce (&quot;Gen: 40&quot;). Il grafico arriva come gruppo di
+            forme: Ctrl+Shift+G per separarlo e modificare ogni pezzo.
+          </p>
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

@@ -40,7 +40,8 @@ export const JSON_KEYS = [
   "textEffect",
   "effectBaseFill",
   "curve",
-  "label"
+  "label",
+  "frameName"
 ];
 
 export const filters = [
@@ -309,6 +310,13 @@ export interface Editor {
   getTextCurve: () => number;
   // Export extra (#65)
   savePngTransparent: () => void;
+  // Grafici (#62) + Cornici (#61)
+  addChart: (
+    type: import("@/features/editor/utils/charts").ChartType,
+    data: import("@/features/editor/utils/charts").ChartData,
+  ) => void;
+  setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
+  getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
   // Tipografia avanzata (#58)
   changeCharSpacing: (value: number) => void;
   getActiveCharSpacing: () => number;
