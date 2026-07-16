@@ -1,0 +1,154 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immaginia · Roadmap completa</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1533;--magia:#7C3AED;--fucsia:#C026D3;--scintilla:#FFB13D;--carta:#FAF8F5;--surface2:#F5F2FB;--muted:#6E6A85;--faint:#9A96AE;--border:#ECE7F3;--grad:linear-gradient(120deg,#7C3AED,#C026D3);--ok:#0E9F6E;--ok-bg:#E6F7F0;--wip:#B26A00;--wip-bg:#FFF3DF;--free:#0E7A5F;--free-bg:#E4F5EE;--pro:#7C3AED;--pro-bg:#F1E9FE}
+*{box-sizing:border-box;margin:0}
+body{background:var(--carta);color:var(--ink);font-family:Inter,sans-serif;line-height:1.5;padding:30px 18px 70px}
+.wrap{max-width:940px;margin:auto}
+h1,h2,h3,.dsp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.wm{font-family:Fraunces,serif;font-style:italic;font-size:30px}.wm .i{color:var(--magia)}
+.spark{display:inline-block;width:20px;height:20px;border-radius:6px;transform:rotate(45deg);background:var(--grad);vertical-align:-3px;margin-right:8px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:6px}
+.updated{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--faint)}
+.sub{color:var(--muted);margin-bottom:8px;font-size:15px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:14px 0 26px;font-family:'JetBrains Mono'}
+.legend b{color:var(--ink)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.d-ok{background:var(--ok)}.d-wip{background:var(--scintilla)}.d-todo{background:var(--border);border:1px solid var(--faint)}
+.phase{position:relative;padding-left:34px;margin-bottom:14px}
+.phase:before{content:"";position:absolute;left:12px;top:8px;bottom:-14px;width:2px;background:var(--border)}
+.phase:last-child:before{display:none}
+.pnode{position:absolute;left:5px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--border);border:3px solid var(--carta);box-shadow:0 0 0 2px var(--border)}
+.phase.done .pnode{background:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.phase.wip .pnode{background:var(--scintilla);box-shadow:0 0 0 2px var(--scintilla)}
+.phase.star .pnode{background:var(--magia);box-shadow:0 0 0 2px var(--magia)}
+.pcard{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(26,21,51,.05)}
+.phase.star .pcard{border-color:#D9C7FA;background:linear-gradient(180deg,#FCFAFF,#fff)}
+.ph-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.ph-h h2{font-size:18px}
+.ph-h .st{font-family:'JetBrains Mono';font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px}
+.st.ok{color:var(--ok);background:var(--ok-bg)}.st.wip{color:var(--wip);background:var(--wip-bg)}.st.todo{color:var(--faint);background:var(--surface2)}
+.ph-sub{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:flex-start;gap:9px;padding:3.5px 0;font-size:13.5px}
+li .ic{flex:none;margin-top:2px;font-size:12px;width:14px}
+li.ok .ic{color:var(--ok)}li.wip .ic{color:var(--wip)}li.todo .ic{color:var(--faint)}
+li.todo{color:#514d66}
+.tag{font-family:'JetBrains Mono';font-size:9.5px;font-weight:500;padding:1px 6px;border-radius:20px;margin-left:6px;vertical-align:1px}
+.tag.free{background:var(--free-bg);color:var(--free)}.tag.pro{background:var(--pro-bg);color:var(--pro)}
+.hero-note{background:var(--ink);color:#Eee;border-radius:14px;padding:16px 20px;margin:12px 0 2px}
+.hero-note b{color:#fff}.hero-note .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.foot{margin-top:26px;font-size:12px;color:var(--faint);text-align:center;line-height:1.7}
+.foot a{color:var(--magia)}
+.mini{font-size:11.5px;color:var(--faint);margin-top:8px}
+</style></head><body><div class="wrap">
+<header><span class="wm"><span class="spark"></span>immag<span class="i">i</span>nia</span><span class="updated">ROADMAP COMPLETA · 16 lug 2026 (sera) · 70+ commit · copertura Canva 26% → 52% in un giorno</span></header>
+<p class="sub">Tutto quello che abbiamo discusso, dalla prima ricerca al sorpasso di Canva. Ogni voce è un task tracciato.</p>
+<div class="legend"><span><span class="dot d-ok"></span> <b>Fatto</b></span><span><span class="dot d-wip"></span> <b>In corso</b></span><span><span class="dot d-todo"></span> <b>Da fare</b></span><span><span class="tag free">FREE</span> gratis</span><span><span class="tag pro">PRO</span> a pagamento</span></div>
+
+<!-- TAPPA 0 -->
+<div class="phase done"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 0 — Fondamenta</h2><span class="st ok">COMPLETATA</span></div>
+  <div class="ph-sub">Dalla ricerca all'app online.</div>
+  <ul>
+    <li class="ok"><span class="ic">✓</span> Studio competitor: Canva, Adobe Express, Visme, Vista Create, Snappa, Piktochart, Figma, Polotno</li>
+    <li class="ok"><span class="ic">✓</span> Ricerca repo open source (miniPaint, vue-fabric-editor, OpenCut, GrapesJS…) + dottrina licenze (MIT/Apache sì, GPL/NC no)</li>
+    <li class="ok"><span class="ic">✓</span> Nome <b>Immaginia</b> + dominio immaginia.com + design v2 (fusione Open Design)</li>
+    <li class="ok"><span class="ic">✓</span> Repo privato + landing + pagina SEO "rimuovi sfondo" + design system (font self-hosted)</li>
+    <li class="ok"><span class="ic">✓</span> Editor base Fabric.js + infrastruttura (Neon, UploadThing, OpenRouter, Hugging Face)</li>
+    <li class="ok"><span class="ic">✓</span> Deploy Vercel + primo utente registrato</li>
+  </ul>
+</div></div>
+
+<!-- TAPPA 1 -->
+<div class="phase done"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 1 — UX + prima AI + editor come mockup</h2><span class="st ok">COMPLETATA</span></div>
+  <div class="ph-sub">App bella, italiana, con la prima magia e l'editor del design.</div>
+  <ul>
+    <li class="ok"><span class="ic">✓</span> Tutto in italiano (accesso, editor, dashboard) + nav intelligente</li>
+    <li class="ok"><span class="ic">✓</span> <b>28 template live</b> (22 nuovi originali dalla fabbrica) · Foto Unsplash (ricerca + carica altre) <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> 12 forme · pannello Testo con preset (titolo/sottotitolo/corpo)</li>
+    <li class="ok"><span class="ic">✓</span> Editor → mockup: barra chiara, <b>Livelli</b>, <b>Proprietà</b> a destra, <b>barra fluttuante</b>, nome progetto</li>
+    <li class="ok"><span class="ic">✓</span> QR code multi-stile <span class="tag free">FREE</span> · Esporta PDF <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> Pannello Magia AI a schede</li>
+    <li class="ok"><span class="ic">✓</span> Genera immagini con l'AI (FLUX) <span class="tag pro">PRO</span></li>
+    <li class="ok"><span class="ic">✓</span> Scrivi il testo con l'AI (OpenRouter) <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>Rimuovi sfondo</b> — motore in-browser LIVE (MODNet, gratis, uso commerciale) <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> Condividi (copia link) + accesso Pro proprietario + modale Pro IT</li>
+    <li class="wip"><span class="ic">◐</span> Gomma magica — UI pronta, motore inpainting da cablare (unica coda → Tappa 3) <span class="tag pro">PRO</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>16/7</b>: rinomina livelli (doppio clic) · rotazione libera con <b>Shift</b> + badge gradi · recupero password completo</li>
+    <li class="ok"><span class="ic">✓</span> <b>22 template subito</b> per i tuoi test (fabbrica) · rotazione elementi con scatti + grado</li>
+  </ul>
+</div></div>
+
+<!-- TAPPA 2 -->
+<div class="phase"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 2 — Editor professionale + strumenti (le 14 funzioni)</h2><span class="st wip">IN CORSO · ~70%</span></div>
+  <div class="ph-sub">Completare gli strumenti che hai chiesto uno per uno.</div>
+  <ul>
+    <li class="ok"><span class="ic">✓</span> <b>16/7 — Controllo del foglio</b>: retine/griglia (3×3, colonne, quadretti) · righelli con clic-per-guida · guide trascinabili · <b>calamita</b> con linee magenta · allinea/distribuisci · raggruppa/separa · <b>blocca</b> elemento <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>16/7 — Fotoritocco</b>: slider Regola (luminosità/contrasto/saturazione/tinta/sfocatura) · <b>ritaglia</b> interattivo · specchia · duotone · vignetta · <b>upscale 2× AI</b> in-browser <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>16/7 — Testo</b>: 8 effetti (ombra, neon, contorno, gradiente…) + <b>curva</b> · spaziatura/interlinea/AA · 12 nuove famiglie font · riscrivi ✨ <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>16/7 — Elementi</b>: 48 icone vettoriali colorabili · <b>cornici</b> (cerchio, cuore, stella…) · <b>grafici</b> barre/torta/linee · <b>tabelle</b> · <b>collage automatico</b> 2-4 foto <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>16/7 — Export</b>: <b>SVG vettoriale VERO</b> + <b>PNG trasparente</b> — gratis dove Canva li fa pagare <span class="tag free">FREE</span></li>
+    <li class="todo"><span class="ic">○</span> Tema scuro (toggle sole/luna) + progetti <b>multi-pagina</b> (Pagina 1 di N)</li>
+    <li class="todo"><span class="ic">○</span> Fotoritocco avanzato stile GIMP: livelli maschera, pennelli pro (base miniPaint)</li>
+    <li class="todo"><span class="ic">○</span> <b>Presentazioni</b> (multi-pagina + modalità presenta, reveal.js)</li>
+    <li class="todo"><span class="ic">○</span> <b>Import da Canva</b>: incolla Ctrl+V + file esportati (SVG/PPTX/PDF)</li>
+    <li class="wip"><span class="ic">◐</span> <b>Apri PDF sul foglio</b> fatto 16/7 (da validare live) · resta la Suite PDF (unisci/dividi/comprimi)</li>
+    <li class="ok"><span class="ic">✓</span> <b>OCR</b> estrai testo (16/7, in-browser ita+eng) <span class="tag free">FREE</span> + <b>Traduci</b> in 6 lingue (16/7) <span class="tag free">FREE</span></li>
+    <li class="ok"><span class="ic">✓</span> <b>Ridimensiona magico</b> (16/7): cambio formato che adatta anche gli elementi — <span class="tag free">FREE</span>, da Canva è Pro</li>
+  </ul>
+</div></div>
+
+<!-- TAPPA 3 — MAGIC STUDIO (star) -->
+<div class="phase star"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 3 — Magic Studio (il sorpasso di Canva)</h2><span class="st wip">IN CORSO · v1 VIVA</span></div>
+  <div class="ph-sub">L'AI che fa il lavoro noioso. Qui vinciamo.</div>
+  <div class="hero-note">✨ <b class="g">Magic Design — la fabbrica template AI</b><br>Tu scrivi <i>"fammi un post per un idraulico"</i> o <i>"post quadrato per la campagna Coca Cola"</i> e l'AI costruisce un progetto <b>completo e modificabile a livelli</b>: sfondo/immagini (FLUX o Gemini "nano banana"), testi (OpenRouter), badge e CTA, colori e font del brand, in un layout già pronto. È anche il motore per generare <b>migliaia</b> di template in automatico.</div>
+  <ul style="margin-top:12px">
+    <li class="ok"><span class="ic">✓</span> ✨ <b>Magic Design v1 — VIVA dal 16/7</b>: una frase → progetto a livelli (palette, titolo, sottotitolo, CTA, forme, 3 stili) con fallback senza AI. Prossimo: immagine di sfondo integrata, varianti, template in serie <span class="tag free">FREE</span></li>
+    <li class="todo"><span class="ic">○</span> 🎨 <b>Brand Kit + Brand Voice</b> — logo, colori, font, tono salvati <span class="tag pro">PRO</span></li>
+    <li class="todo"><span class="ic">○</span> 🪄 <b>Magic Edit / Grab</b> — sposta/sostituisci parti di foto con un prompt</li>
+    <li class="todo"><span class="ic">○</span> 🖼️ <b>Espandi immagine</b> (outpainting) <span class="tag pro">PRO</span></li>
+    <li class="todo"><span class="ic">○</span> 📦 <b>Bulk Create</b> — da CSV a 100 grafiche <span class="tag pro">PRO</span></li>
+    <li class="wip"><span class="ic">◐</span> 🔁 <b>Magic Switch</b> — resize magico ✓ e traduci ✓ (16/7) · resta la conversione tra tipi di progetto</li>
+    <li class="wip"><span class="ic">◐</span> 📊 <b>Data storytelling</b> — grafici vettoriali fatti (16/7) · resta la generazione automatica dai dati/CSV</li>
+  </ul>
+</div></div>
+
+<!-- TAPPA 4 — Business -->
+<div class="phase"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 4 — Business / Team</h2><span class="st todo">DA FARE</span></div>
+  <div class="ph-sub">Da strumento a piattaforma per team e agenzie (le tue idee).</div>
+  <ul>
+    <li class="todo"><span class="ic">○</span> <b>Organizza</b> progetti: cartelle, categorie, preferiti, archivio</li>
+    <li class="todo"><span class="ic">○</span> <b>Team/gruppi</b>: crea team, invita membri, ruoli</li>
+    <li class="todo"><span class="ic">○</span> <b>Condivisione</b>: coi membri del team + esterni autorizzati via email <span class="tag pro">PRO</span></li>
+    <li class="todo"><span class="ic">○</span> 📋 <b>Pipeline stile Trello</b>: kanban (Bozza→Lavorazione→Revisione→Controllo testi→Approvato) <span class="tag pro">PRO</span></li>
+    <li class="todo"><span class="ic">○</span> Collaborazione in tempo reale (avatar, presenza)</li>
+    <li class="todo"><span class="ic">○</span> 🕘 <b>Log delle modifiche / cronologia versioni</b> (chi ha cambiato cosa e quando · ripristino) <span class="tag pro">PRO</span></li>
+  </ul>
+</div></div>
+
+<!-- TAPPA 5 — Grandi aree + lancio -->
+<div class="phase"><span class="pnode"></span><div class="pcard">
+  <div class="ph-h"><h2>Tappa 5 — Grandi aree + lancio</h2><span class="st todo">DA FARE</span></div>
+  <div class="ph-sub">Le funzioni oltre l'immagine e il lancio vero.</div>
+  <ul>
+    <li class="todo"><span class="ic">○</span> 🎬 <b>Video</b> (montaggio + montaggio "vivo", base OpenCut) · 🌐 <b>Siti web</b> (GrapesJS + export HTML)</li>
+    <li class="todo"><span class="ic">○</span> 📄 <b>Documenti</b> (Docs) · 💻 <b>Coding</b> / mini-app AI · 🗓️ Social scheduling</li>
+    <li class="wip"><span class="ic">◐</span> 🖨️ <b>Stampa</b> print-on-demand (da fare) · 📱 <b>App mobile</b>: PWA installabile ✓ 16/7 · Capacitor per gli store dopo</li>
+    <li class="todo"><span class="ic">○</span> 💳 <b>Stripe</b> (abbonamenti reali: Pro €9,90/mese · €79/anno · early adopter €4,90 a vita primi 500)</li>
+    <li class="todo"><span class="ic">○</span> Login Google/GitHub · dominio immaginia.com · email info@immaginia.com</li>
+  </ul>
+</div></div>
+
+<p class="foot">
+immaginia.com · <a href="https://immaginia.vercel.app">immaginia.vercel.app</a> · <b>135 funzioni mappate vs Canva (70 ✓ · 15 ◐ · 50 ○)</b> · repository privato · 70+ commit<br>
+Prossimi passi: <b>sticker/illustrazioni</b> · <b>multi-pagina</b> · <b>motore Gomma magica</b> · area <b>Business</b> (cartelle/team/pipeline). Servono le mani di Marco per: Resend (email), Stripe, OAuth+dominio. Memoria del progetto: <b>CONTINUA.md</b> nel repo · mappa dettagliata: <b>immaginia-audit-canva.html</b>.
+<div class="mini">Nota: le funzioni "livelli magici" richieste sono distribuite tra Tappa 1 (fatte: genera immagini, scrivi testo, rimuovi sfondo) e Tappa 3 (Magic Design, edit, espandi). Le 14 funzioni originali sono tutte mappate: video, GIMP, template, QR ✓, documenti, coding, siti, social ✓, stampa, dimensioni ✓, montaggio vivo, livelli magici, presentazioni, import Canva.</div>
+</p>
+</div></body></html>

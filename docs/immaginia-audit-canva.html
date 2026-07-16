@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immaginia · Audit Canva → Resoconto Gap</title>
+<style>
+  :root{
+    --ink:#1A1533; --magia:#7C3AED; --fucsia:#C026D3; --scint:#FFB13D;
+    --verde:#2BC48A; --ambra:#F59E0B; --rosso:#EF4444; --blu:#3B82F6;
+    --nebbia:#F6F4FB; --bordo:#E7E2F3; --grigio:#6B6580;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink); background:var(--nebbia); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 90px}
+
+  /* HERO */
+  header.hero{
+    background:linear-gradient(135deg,var(--ink) 0%,#241B4D 45%,var(--magia) 120%);
+    color:#fff;padding:52px 0 46px;position:relative;overflow:hidden;
+  }
+  header.hero::after{
+    content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;
+    background:radial-gradient(circle,rgba(255,177,61,.35),transparent 70%);
+  }
+  .hero .wrap{padding-bottom:0;position:relative;z-index:2}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.5px;font-size:1.5rem}
+  .brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--scint),var(--fucsia))}
+  h1{font-size:2.5rem;font-weight:800;letter-spacing:-1.2px;margin:20px 0 8px;line-height:1.08}
+  h1 span{background:linear-gradient(90deg,var(--scint),#FFD98A);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:1.06rem;opacity:.9;max-width:760px}
+  .meta{margin-top:18px;font-size:.82rem;opacity:.72;display:flex;gap:18px;flex-wrap:wrap}
+
+  /* METHOD NOTE */
+  .method{
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;padding:16px 18px;margin-top:24px;font-size:.92rem;max-width:820px;
+    backdrop-filter:blur(4px);
+  }
+  .method b{color:var(--scint)}
+
+  /* SCORECARD */
+  .score{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px 0 8px;position:relative;z-index:5}
+  .card{background:#fff;border:1px solid var(--bordo);border-radius:16px;padding:18px 18px 16px;box-shadow:0 10px 30px -18px rgba(26,21,51,.4)}
+  .card .n{font-size:2.1rem;font-weight:800;letter-spacing:-1px;line-height:1}
+  .card .l{font-size:.78rem;color:var(--grigio);margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .card.ok .n{color:var(--verde)} .card.part .n{color:var(--ambra)}
+  .card.no .n{color:var(--rosso)} .card.tot .n{color:var(--magia)}
+  .bar{height:12px;border-radius:8px;background:var(--bordo);overflow:hidden;display:flex;margin:22px 0 4px}
+  .bar i{display:block;height:100%}
+  .bar .b-ok{background:var(--verde)} .bar .b-part{background:var(--ambra)} .bar .b-no{background:#EBE6F5}
+  .barleg{font-size:.8rem;color:var(--grigio);display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .barleg span{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* SECTIONS */
+  section{margin-top:40px}
+  h2{font-size:1.42rem;font-weight:800;letter-spacing:-.6px;margin-bottom:4px;display:flex;align-items:center;gap:11px}
+  h2 .ix{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--magia),var(--fucsia));color:#fff;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+  .lead{color:var(--grigio);font-size:.95rem;margin:2px 0 16px}
+  .flag{display:inline-block;background:var(--scint);color:var(--ink);font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;vertical-align:middle;margin-left:6px}
+
+  /* TABLES */
+  table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--bordo);border-radius:14px;overflow:hidden;font-size:.9rem}
+  thead th{background:#F1EDFA;text-align:left;padding:11px 14px;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;color:#5B5470;font-weight:700}
+  tbody td{padding:10px 14px;border-top:1px solid var(--bordo);vertical-align:top}
+  tbody tr:hover{background:#FAF8FE}
+  td.feat{font-weight:600;width:36%}
+  td.canva{width:11%;color:var(--grigio);font-size:.84rem}
+  td.stat{width:15%;white-space:nowrap}
+  td.note{color:var(--grigio);font-size:.85rem}
+  .badge{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:20px}
+  .b-ok{background:rgba(43,196,138,.14);color:#0E8A5F} .b-ok::before{content:"✓"}
+  .b-part{background:rgba(245,158,11,.16);color:#B4740A} .b-part::before{content:"◐"}
+  .b-no{background:rgba(239,68,68,.13);color:#C43333} .b-no::before{content:"○"}
+  .tid{display:inline-block;background:#EEE9F9;color:var(--magia);font-size:.72rem;font-weight:700;padding:1px 7px;border-radius:6px;font-family:ui-monospace,monospace}
+  .win{color:var(--verde);font-weight:700}
+
+  /* PLANS */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .plan{background:#fff;border:1px solid var(--bordo);border-radius:16px;padding:18px}
+  .plan h3{font-size:1.05rem;margin-bottom:4px}
+  .plan .price{font-size:.8rem;color:var(--grigio);margin-bottom:12px}
+  .plan ul{list-style:none;font-size:.85rem}
+  .plan li{padding:5px 0 5px 22px;position:relative;color:#453F5C}
+  .plan li::before{content:"•";position:absolute;left:6px;color:var(--magia);font-weight:800}
+  .plan.us{border:2px solid var(--magia);box-shadow:0 12px 30px -18px rgba(124,58,237,.5)}
+  .plan.us h3{color:var(--magia)}
+
+  /* CALLOUT */
+  .callout{background:linear-gradient(120deg,rgba(124,58,237,.07),rgba(192,38,211,.06));border:1px solid var(--bordo);border-left:4px solid var(--magia);border-radius:12px;padding:16px 18px;font-size:.92rem;margin-top:14px}
+  .callout b{color:var(--magia)}
+
+  /* ROADMAP */
+  ol.road{list-style:none;counter-reset:r}
+  ol.road li{counter-increment:r;background:#fff;border:1px solid var(--bordo);border-radius:12px;padding:14px 16px 14px 58px;position:relative;margin-bottom:10px;font-size:.94rem}
+  ol.road li::before{content:counter(r);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--magia),var(--fucsia));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  ol.road li b{display:block;margin-bottom:1px}
+  ol.road li .why{color:var(--grigio);font-size:.85rem}
+  .tier{font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;margin-left:6px}
+  .t-now{background:rgba(43,196,138,.16);color:#0E8A5F}
+  .t-next{background:rgba(59,130,246,.14);color:#2563C9}
+  .t-vision{background:rgba(192,38,211,.13);color:#A21CAF}
+
+  footer.foot{margin-top:44px;background:var(--ink);color:#fff;border-radius:18px;padding:26px 28px}
+  footer.foot h3{color:var(--scint);font-size:1.05rem;margin-bottom:8px}
+  footer.foot p{opacity:.85;font-size:.9rem;max-width:820px}
+  .legend-inline{font-size:.82rem;color:var(--grigio);margin:10px 0 0;display:flex;gap:16px;flex-wrap:wrap}
+  @media(max-width:820px){.score,.plans{grid-template-columns:1fr 1fr}h1{font-size:2rem}td.feat{width:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>Immaginia</div>
+    <h1>Audit completo di Canva<br><span>→ resoconto del divario</span></h1>
+    <p class="sub">Controllo approfondito di <b>ogni</b> funzione di Canva (compresa Canva AI 2.0 del 2026), messa a confronto punto per punto con quello che Immaginia ha già, ha a metà, o non ha ancora. Fonte primaria: il servizio ufficiale di assistenza Canva + verifica diretta sul nostro codice.</p>
+    <div class="method">
+      Marco, avevi ragione: stavo andando avanti a costruire senza una mappa. <b>Ho fermato la costruzione</b> e fatto la ricognizione che mi hai chiesto. Ogni buco trovato è diventato un task numerato (nulla è perso: <b>ho aperto 9 nuovi task, #57→#65</b>, oltre a quelli già a registro). Questo documento è la nostra <b>unica mappa di verità</b> da qui in avanti.
+    </div>
+    <div class="meta">
+      <span>📅 16 luglio 2026</span><span>🎯 135 funzioni mappate · 11 categorie</span><span>🔓 vincolo: solo modelli e codice FREE / MIT · Apache</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- SCORECARD -->
+  <div class="score">
+    <div class="card ok"><div class="n">70</div><div class="l">Fatto ✓</div></div>
+    <div class="card part"><div class="n">15</div><div class="l">Parziale ◐</div></div>
+    <div class="card no"><div class="n">50</div><div class="l">Manca ○</div></div>
+    <div class="card tot"><div class="n">135</div><div class="l">Funzioni Canva</div></div>
+  </div>
+  <div class="bar">
+    <i class="b-ok" style="width:51.9%"></i><i class="b-part" style="width:11.1%"></i><i class="b-no" style="width:37%"></i>
+  </div>
+  <div class="barleg">
+    <span><i class="swatch" style="background:var(--verde)"></i>52% coperto pieno</span>
+    <span><i class="swatch" style="background:var(--ambra)"></i>~10% avviato</span>
+    <span><i class="swatch" style="background:#EBE6F5"></i>37% da fare</span>
+  </div>
+  <div class="callout">
+    <b>Lettura onesta del risultato.</b> In un giorno la copertura è passata <b>dal 26% al 52%</b>: il cuore dell'editor è a <b>23 strumenti su 24</b> (resta solo margini di stampa), il reparto testo ha effetti e tipografia, le foto hanno ritocco/ritaglio/duotone/vignetta, e la <b>Magic Design v1 è viva</b> — da una frase nasce un progetto a livelli. Su più punti <b>battiamo Canva sul prezzo del valore</b>: rimozione sfondo, SVG, PNG trasparente, Magic Resize e upscale AI — da noi <span class="win">GRATIS</span>, da loro Pro. Restano 50 funzioni mancanti, ognuna con il suo task. Niente più pezzi persi.
+  </div>
+
+  <!-- A -->
+  <section>
+    <h2><span class="ix">A</span>Tipi di progetto & formati</h2>
+    <p class="lead">Cosa si può creare. Qui Canva è larghissima; noi copriamo bene il social, il resto è roadmap.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Post social (1080² e 1080×1350)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Nel core, con i 22 template</td></tr>
+      <tr><td class="feat">Storie / Reel (1080×1920)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Formato verticale attivo</td></tr>
+      <tr><td class="feat">Formato personalizzato</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">settings-sidebar (larghezza×altezza)</td></tr>
+      <tr><td class="feat">Logo</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">Fattibile a mano, manca il wizard dedicato</td></tr>
+      <tr><td class="feat">Presentazioni</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#20</span> Tappa 2</td></tr>
+      <tr><td class="feat">Documenti (stile Docs)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#13</span> post-1.0</td></tr>
+      <tr><td class="feat">Lavagna (whiteboard)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Non a roadmap — da valutare</td></tr>
+      <tr><td class="feat">Video</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span> Tappa 3</td></tr>
+      <tr><td class="feat">Siti web</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#15</span> Tappa 3</td></tr>
+      <tr><td class="feat">Stampa (poster, flyer, biglietti, brochure)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#17</span> print-on-demand</td></tr>
+      <tr><td class="feat">Fogli / Sheets (novità 2026)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Nuovo in Canva AI 2.0</td></tr>
+      <tr><td class="feat">Multi-pagina (Pagina 1 di N)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#35</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- B -->
+  <section>
+    <h2><span class="ix">B</span>Editor: tela, posizione, allineamenti, griglia, guide <span class="flag">Zona segnalata da Marco</span></h2>
+    <p class="lead">Il "controllo" fine del foglio. <b style="color:var(--verde)">Aggiornamento 16 luglio:</b> retine/griglia, righelli, guide, allineamenti, raggruppa/separa e blocca — costruiti e verificati, il buco che avevi segnalato è chiuso. Restano solo ritaglia/specchia (#59) e margini di stampa (#17).</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Seleziona / sposta / multi-selezione</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Fabric.js</td></tr>
+      <tr><td class="feat">Ridimensiona + blocca proporzioni</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Maniglie angolari</td></tr>
+      <tr><td class="feat">Ruota (rotellina + gradi + scatti)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Icona a freccette, scatti 15°, campo gradi</td></tr>
+      <tr><td class="feat">Copia / incolla / duplica</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">use-clipboard + tasto Duplica</td></tr>
+      <tr><td class="feat">Annulla / Ripeti (undo / redo)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">use-history</td></tr>
+      <tr><td class="feat">Ordina livelli (avanti / dietro)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">layers-sidebar</td></tr>
+      <tr><td class="feat">Pannello Livelli</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Con occhio visibilità</td></tr>
+      <tr><td class="feat">Opacità</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">opacity-sidebar</td></tr>
+      <tr><td class="feat">Colore riempimento / bordo / spessore</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">fill / stroke sidebars</td></tr>
+      <tr><td class="feat">Sfondo pagina</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">settings-sidebar</td></tr>
+      <tr><td class="feat">Scorciatoie tastiera</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">use-hotkeys</td></tr>
+      <tr><td class="feat">Zoom</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">footer</td></tr>
+      <tr><td class="feat">Righelli</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · origine sul foglio, tacche adattive; clic = guida</td></tr>
+      <tr><td class="feat">Guide (colonne 12/6, griglia 3×3, custom)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · trascinabili, blocca/pulisci, salvate col progetto</td></tr>
+      <tr><td class="feat">Griglia / retina + aggancio (snap)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 3×3, 6/12 colonne, quadretti; mai negli export</td></tr>
+      <tr><td class="feat">Guide intelligenti (snap tra oggetti)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · calamita su foglio/oggetti/guide, Ctrl sospende</td></tr>
+      <tr><td class="feat">Allinea (sx / centro / dx / alto / mezzo / basso)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · pannello Allinea nella colonna destra</td></tr>
+      <tr><td class="feat">Distribuisci / spazia uniformemente + Tidy up</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · Orizz./Vert. con 3+ elementi</td></tr>
+      <tr><td class="feat">Allinea alla pagina</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 1 elemento selezionato = allinea al foglio</td></tr>
+      <tr><td class="feat">Margini & abbondanza (bleed) per stampa</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#55</span>/<span class="tid">#17</span></td></tr>
+      <tr><td class="feat">Raggruppa / separa</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · Ctrl+G / Ctrl+Shift+G + bottoni in toolbar</td></tr>
+      <tr><td class="feat">Blocca / sblocca</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · niente sposta/scala/ruota/elimina; lucchetto anche nei Livelli</td></tr>
+      <tr><td class="feat">Ritaglia (crop)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · riquadro interattivo, Invio/Esc, non distruttivo</td></tr>
+      <tr><td class="feat">Specchia (flip orizzontale / verticale)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · pannello Specchia (anche per le forme)</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- C -->
+  <section>
+    <h2><span class="ix">C</span>Testo & tipografia</h2>
+    <p class="lead">Il testo base c'è; manca tutto il reparto "effetti" (ombra, neon, curva) e la tipografia fine, che è ciò che fa sembrare un progetto professionale.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Font, dimensione, colore</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">10 font di sistema</td></tr>
+      <tr><td class="feat">Grassetto / corsivo / sottolineato / barrato</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">toolbar testo</td></tr>
+      <tr><td class="feat">Allineamento testo</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">sx / centro / dx / giustificato</td></tr>
+      <tr><td class="feat">Magic Write (scrivi con AI)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">"Scrivi il testo" via OpenRouter :free</td></tr>
+      <tr><td class="feat">Riscrivi / riassumi con AI</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · "Riscrivi e migliora" nel pannello</td></tr>
+      <tr><td class="feat">Spaziatura lettere</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · slider live</td></tr>
+      <tr><td class="feat">Interlinea</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · slider live</td></tr>
+      <tr><td class="feat">Elenchi puntati / numerati</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#70</span></td></tr>
+      <tr><td class="feat">MAIUSCOLO / minuscolo</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · toggle AA</td></tr>
+      <tr><td class="feat">Upload font + Google Fonts</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">16/7 · +12 famiglie self-hosted · upload → <span class="tid">#70</span></td></tr>
+      <tr><td class="feat">Kerning / legature / apice / pedice</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#58</span> avanzato</td></tr>
+      <tr><td class="feat">Effetto Ombra</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · pannello Effetti</td></tr>
+      <tr><td class="feat">Effetto Contorno / Hollow</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7</td></tr>
+      <tr><td class="feat">Effetto Neon (glow)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · bagliore fucsia</td></tr>
+      <tr><td class="feat">Effetti Lift / Splice / Echo / Glitch</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">16/7 · Lift+Splice+Sfondo fatti · Echo/Glitch → <span class="tid">#67</span></td></tr>
+      <tr><td class="feat">Testo curvo (Curve / Bend)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · slider Curva −100..100</td></tr>
+      <tr><td class="feat">Testo in gradiente</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · viola→fucsia→oro</td></tr>
+      <tr><td class="feat">TypeCraft (piega / deforma / stira)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Avanzato, dopo <span class="tid">#57</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- D -->
+  <section>
+    <h2><span class="ix">D</span>Elementi & asset</h2>
+    <p class="lead">Le forme ci sono; manca la grande libreria (icone, sticker, illustrazioni) e gli elementi "smart" (frame, griglie foto, grafici, tabelle). Sul QR siamo persino avanti a Canva.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Forme geometriche (10 tipi)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">rett, cerchio, tri, rombo, stella, penta, esa, freccia, linea, cuore</td></tr>
+      <tr><td class="feat">Linee / frecce</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Base; mancano quelle decorative</td></tr>
+      <tr><td class="feat">Foto stock</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Unsplash reali (ricerca + crediti)</td></tr>
+      <tr><td class="feat">QR code</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note"><span class="win">Multi-stile: più ricco di Canva</span></td></tr>
+      <tr><td class="feat">Icone</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 48 icone vettoriali colorabili (Forme)</td></tr>
+      <tr><td class="feat">Sticker / adesivi</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#69</span></td></tr>
+      <tr><td class="feat">Illustrazioni</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#69</span> (unDraw, licenza libera)</td></tr>
+      <tr><td class="feat">Frame (cornici mascheranti)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 6 cornici (cerchio, cuore, stella…) via clipPath</td></tr>
+      <tr><td class="feat">Griglie foto (photo grids / collage)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · collage automatico 2-4 foto (cover + clip)</td></tr>
+      <tr><td class="feat">Grafici (barre / torta / linee)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · vettoriali nativi, gruppi separabili — zero librerie</td></tr>
+      <tr><td class="feat">Tabelle</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · righe×colonne, gruppo separabile</td></tr>
+      <tr><td class="feat">Video / audio come elementi</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- E -->
+  <section>
+    <h2><span class="ix">E</span>Foto: ritocco & regolazioni</h2>
+    <p class="lead">Sorpresa buona: abbiamo già <b>23 filtri</b> e il disegno a mano libera. Mancano gli slider "Regola" dal vivo, ritaglia/specchia e gli effetti creativi. E sul togli-sfondo <b>siamo gratis</b> mentre Canva lo mette a pagamento.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Filtri preset</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">23 filtri (polaroid, vintage, kodachrome, sepia…)</td></tr>
+      <tr><td class="feat">Sfoca (blur)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Filtro blur di Fabric</td></tr>
+      <tr><td class="feat">Disegno a mano libera / pennello</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">draw-sidebar</td></tr>
+      <tr><td class="feat">Rimuovi sfondo</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note"><span class="win">GRATIS da noi — MODNet in-browser</span></td></tr>
+      <tr><td class="feat">Regola: luminosità / contrasto / saturazione (slider)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 5 slider live nel pannello Ritocco</td></tr>
+      <tr><td class="feat">Temperatura / tinta / vibranza</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">16/7 · tinta = slider · vibranza = filtro · manca temperatura</td></tr>
+      <tr><td class="feat">Modifica colori dell'immagine</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">removecolor / blendcolor tra i filtri</td></tr>
+      <tr><td class="feat">Ritaglia (crop)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · vedi sezione B</td></tr>
+      <tr><td class="feat">Specchia (flip)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7</td></tr>
+      <tr><td class="feat">Vignetta</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · livello overlay regolabile</td></tr>
+      <tr><td class="feat">Duotone</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 3 preset viola/fucsia/oro</td></tr>
+      <tr><td class="feat">Auto Focus (sfoca sfondo)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Dopo rimozione sfondo</td></tr>
+      <tr><td class="feat">Ombre / glow su foto</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Collegato a <span class="tid">#57</span></td></tr>
+      <tr><td class="feat">Face Retouch (ritocco viso)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#68</span> (GFPGAN via HF Space)</td></tr>
+      <tr><td class="feat">Upscale (aumenta risoluzione)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · "Migliora qualità 2×" — Swin2SR in-browser, gratis</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- F -->
+  <section>
+    <h2><span class="ix">F</span>Video & audio</h2>
+    <p class="lead">Reparto interamente da costruire — è Tappa 3, ma va a registro perché Canva ci punta molto.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Montaggio video (taglia / dividi / velocità)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span></td></tr>
+      <tr><td class="feat">Transizioni</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span></td></tr>
+      <tr><td class="feat">Traccia audio / musica</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span></td></tr>
+      <tr><td class="feat">Genera audio con AI (musica / voce / effetti)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Modelli free TTS/musicgen da valutare</td></tr>
+      <tr><td class="feat">Animazioni elementi / pagina</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Da valutare (CSS/Lottie)</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- G -->
+  <section>
+    <h2><span class="ix">G</span>Magic Studio / AI — Canva AI 2.0 (2026)</h2>
+    <p class="lead">Il fronte più caldo e in più rapido movimento. Canva nel 2026 ha allargato tantissimo (Canva Code, AI for Sheets, Background Generator…). Noi abbiamo 3 pezzi vivi e la grande visione — Magic Design — ancora da fare.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Magic Media — testo → immagine</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">FLUX.1-schnell via Hugging Face</td></tr>
+      <tr><td class="feat">Magic Write — genera testo</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">OpenRouter :free</td></tr>
+      <tr><td class="feat">Dream Lab — genera immagini</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Coperto dal nostro generatore</td></tr>
+      <tr><td class="feat">Magic Eraser — rimuovi oggetto</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note"><span class="tid">#23</span> UI "Gomma Magica" c'è, motore LaMa da innestare</td></tr>
+      <tr><td class="feat">Magic Expand — espandi immagine</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">UI presente, motore da fare</td></tr>
+      <tr><td class="feat">Magic Design — progetto intero da una frase</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">16/7 · <b>v1 VIVA</b>: palette+titoli+CTA come livelli, 3 stili, fallback senza AI · visione completa → <span class="tid">#43</span></td></tr>
+      <tr><td class="feat">Magic Media — testo → video</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Dopo il video base</td></tr>
+      <tr><td class="feat">Magic Edit — inpainting con prompt</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#45</span></td></tr>
+      <tr><td class="feat">Magic Grab — isola / sposta oggetto</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#45</span> (SAM segment, Apache)</td></tr>
+      <tr><td class="feat">Magic Morph — cambia stile elemento</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">img2img via FLUX/SD free</td></tr>
+      <tr><td class="feat">Magic Switch — riusa in tutti i formati</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#47</span></td></tr>
+      <tr><td class="feat">Magic Resize</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · "Ridimensiona magico" — <span class="win">gratis</span>, da Canva è Pro</td></tr>
+      <tr><td class="feat">Magic Animate</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Dopo animazioni base</td></tr>
+      <tr><td class="feat">Background Generator / Magic BG</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Sfondi generati con AI (FLUX)</td></tr>
+      <tr><td class="feat">Genera forme con AI</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Prompt → SVG</td></tr>
+      <tr><td class="feat">Style Match / Copia stile</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Estrai palette/font da un elemento</td></tr>
+      <tr><td class="feat">Grab Text (OCR)</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · "Estrai testo" in-browser (ita+eng)</td></tr>
+      <tr><td class="feat">Traduci</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · 6 lingue dal pannello testo</td></tr>
+      <tr><td class="feat">Canva Code — elementi interattivi</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#14</span> coding/mini-app AI</td></tr>
+      <tr><td class="feat">Canva AI for Sheets</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Nuovo 2026</td></tr>
+      <tr><td class="feat">Brand Intelligence (design on-brand con AI)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#44</span></td></tr>
+      <tr><td class="feat">Research / Connectors / Schedule AI</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Avanzato, fine roadmap</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- H -->
+  <section>
+    <h2><span class="ix">H</span>Brand & coerenza</h2>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Brand Kit (logo / colori / font)</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#44</span></td></tr>
+      <tr><td class="feat">Brand Voice (tono di scrittura)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#44</span></td></tr>
+      <tr><td class="feat">Template di brand</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note"><span class="tid">#44</span> abbiamo i template, non il "kit"</td></tr>
+      <tr><td class="feat">Brand controls (blocco elementi brand)</td><td class="canva">✓ <b>(Teams)</b></td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Business</td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- I -->
+  <section>
+    <h2><span class="ix">I</span>Collaborazione & team</h2>
+    <p class="lead">Tutta l'area Business, già mappata nei task #39-42. È il nostro piano "Team" futuro.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Condivisione progetto</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note"><span class="tid">#31</span> pulsante c'è · <span class="tid">#41</span> logica</td></tr>
+      <tr><td class="feat">Commenti</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Business</td></tr>
+      <tr><td class="feat">Modifica in tempo reale</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Business (avanzato)</td></tr>
+      <tr><td class="feat">Team / gruppi + inviti</td><td class="canva">✓ <b>(Teams)</b></td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#40</span></td></tr>
+      <tr><td class="feat">Flussi di approvazione</td><td class="canva">✓ <b>(Teams)</b></td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#42</span> pipeline Trello</td></tr>
+      <tr><td class="feat">Cartelle / organizzazione</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#39</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- J -->
+  <section>
+    <h2><span class="ix">J</span>Pubblicazione & export</h2>
+    <p class="lead">PNG/JPG/PDF fatti. Il salto è SVG + PNG trasparente (Canva li tiene Pro: possibile nostra leva) e i formati animati.</p>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Export PNG / JPG</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Nativo</td></tr>
+      <tr><td class="feat">Export PDF</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note"><span class="tid">#25</span> jsPDF</td></tr>
+      <tr><td class="feat">Export SVG</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · <span class="win">vettoriale VERO, GRATIS</span> — prima era un PNG travestito, corretto</td></tr>
+      <tr><td class="feat">PNG trasparente</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">16/7 · nel menu Esporta, <span class="win">gratis</span></td></tr>
+      <tr><td class="feat">Export GIF / MP4</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#9</span></td></tr>
+      <tr><td class="feat">Modalità presentazione</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#20</span></td></tr>
+      <tr><td class="feat">Pubblica sito web</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#15</span></td></tr>
+      <tr><td class="feat">Content Planner (programma post)</td><td class="canva">✓ <b>(Pro)</b></td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note">Business</td></tr>
+      <tr><td class="feat">Stampa (print-on-demand)</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#17</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- K -->
+  <section>
+    <h2><span class="ix">K</span>Organizzazione & account</h2>
+    <table><thead><tr><th>Funzione Canva</th><th>Canva</th><th>Immaginia</th><th>Note & task</th></tr></thead><tbody>
+      <tr><td class="feat">Salva progetti nel cloud</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">Drizzle + Neon Postgres</td></tr>
+      <tr><td class="feat">Duplica progetto</td><td class="canva">✓</td><td class="stat"><span class="badge b-ok">Fatto</span></td><td class="note">API /duplicate</td></tr>
+      <tr><td class="feat">Libreria template</td><td class="canva">✓ (250k+)</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note"><span class="tid">#11</span> 22 nostri · scala con <span class="tid">#43</span></td></tr>
+      <tr><td class="feat">Cronologia versioni / log modifiche</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">undo/redo sì · timeline versioni <span class="tid">#53</span></td></tr>
+      <tr><td class="feat">Pagamenti / abbonamenti</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">paywall attivo · Stripe reale <span class="tid">#51</span></td></tr>
+      <tr><td class="feat">Login OAuth (Google / GitHub)</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note"><span class="tid">#52</span></td></tr>
+      <tr><td class="feat">Cartelle</td><td class="canva">✓</td><td class="stat"><span class="badge b-no">Manca</span></td><td class="note"><span class="tid">#39</span></td></tr>
+      <tr><td class="feat">App mobile</td><td class="canva">✓</td><td class="stat"><span class="badge b-part">Parziale</span></td><td class="note">16/7 · PWA installabile (manifest+icone) · Capacitor → <span class="tid">#49</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- PLANS -->
+  <section>
+    <h2><span class="ix">$</span>Come Canva divide i piani (e la nostra contromossa)</h2>
+    <p class="lead">Canva mette dietro il paywall proprio gli strumenti che noi possiamo dare gratis grazie ai modelli free. Qui sta la nostra strategia d'attacco.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Canva Free</h3>
+        <div class="price">0 € — utente singolo</div>
+        <ul>
+          <li>250.000+ template</li><li>5 GB storage</li><li>Foto stock limitate</li>
+          <li>❌ niente Brand Kit</li><li>❌ <b>niente rimozione sfondo</b></li>
+          <li>❌ niente Magic Resize</li><li>Export PNG / JPG / PDF</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Canva Pro</h3>
+        <div class="price">~13 $/mese — utente singolo</div>
+        <ul>
+          <li>610.000+ template</li><li>100 GB storage</li><li>100M+ foto/video</li>
+          <li>Fino a 100 Brand Kit</li><li>✅ Rimozione sfondo</li>
+          <li>✅ Magic Resize · SVG · PNG trasparente</li><li>AI illimitata (a crediti)</li>
+        </ul>
+      </div>
+      <div class="plan us">
+        <h3>Immaginia — la nostra mossa</h3>
+        <div class="price">Free generoso + Pro 4,90 €/mese a vita (primi 500)</div>
+        <ul>
+          <li><span class="win">Rimozione sfondo GRATIS</span> (loro Pro)</li>
+          <li><span class="win">Scrivi testo AI GRATIS</span></li>
+          <li><span class="win">SVG + PNG trasparente</span> (loro Pro) — <span class="tid">#65</span></li>
+          <li>Genera immagini AI incluse</li>
+          <li>Pro: motori AI pesanti, upscale, bulk, brand kit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <b>La tesi competitiva:</b> non possiamo battere Canva sui numeri (250k template, 100M foto) al lancio. Possiamo batterla sul <b>prezzo del valore AI</b>: ciò che loro fanno pagare (togli-sfondo, SVG, scrivi testo), noi lo diamo gratis perché giriamo su modelli e codice <b>free/MIT/Apache</b>. È esattamente la mossa che avevi proposto tu.
+    </div>
+  </section>
+
+  <!-- REPOS -->
+  <section>
+    <h2><span class="ix">⚙</span>Repo open source: dove "rubare" codice (legalmente) e dove solo ispirarsi</h2>
+    <p class="lead">Regola d'oro — Arsenio Lupin del codice: <b>MIT / Apache / BSD = codice riutilizzabile</b>. <b>GPL / AGPL / chiuso = solo idee, mai codice.</b></p>
+    <table><thead><tr><th>Repo</th><th>Licenza</th><th>Cosa ci dà</th><th>Uso</th></tr></thead><tbody>
+      <tr><td class="feat">Fabric.js</td><td class="canva">MIT</td><td class="note">Motore canvas (selezione, oggetti, filtri, SVG)</td><td class="stat"><span class="badge b-ok">Già il cuore</span></td></tr>
+      <tr><td class="feat">transformers.js (Xenova)</td><td class="canva">Apache-2.0</td><td class="note">Modelli AI in-browser (MODNet, SAM…)</td><td class="stat"><span class="badge b-ok">Già usato</span></td></tr>
+      <tr><td class="feat">qr-code-styling</td><td class="canva">MIT</td><td class="note">QR stilizzati</td><td class="stat"><span class="badge b-ok">Già usato</span></td></tr>
+      <tr><td class="feat">react-pdf / pdf-lib / jsPDF</td><td class="canva">MIT</td><td class="note">Export PDF</td><td class="stat"><span class="badge b-ok">Già usato</span></td></tr>
+      <tr><td class="feat">miniPaint</td><td class="canva">MIT</td><td class="note">Editor raster: 20+ regolazioni a slider, livelli, effetti</td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">BitMappery</td><td class="canva">MIT</td><td class="note">Editor immagini browser: maschere, pennelli, livelli (TS/Vue)</td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">Chart.js</td><td class="canva">MIT</td><td class="note">Grafici → per <span class="tid">#62</span></td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">tesseract.js</td><td class="canva">Apache-2.0</td><td class="note">OCR in browser → <span class="tid">#26</span></td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">PaddleOCR</td><td class="canva">Apache-2.0</td><td class="note">OCR SOTA → <span class="tid">#26</span> avanzato</td><td class="stat"><span class="badge b-ok">Codice/modello</span></td></tr>
+      <tr><td class="feat">LaMa (inpainting)</td><td class="canva">Apache-2.0</td><td class="note">Rimuovi oggetti → motore <span class="tid">#23</span> Gomma Magica</td><td class="stat"><span class="badge b-ok">Codice/modello</span></td></tr>
+      <tr><td class="feat">Real-ESRGAN</td><td class="canva">BSD-3</td><td class="note">Upscale immagini → <span class="tid">#64</span></td><td class="stat"><span class="badge b-ok">Modello</span></td></tr>
+      <tr><td class="feat">pdf.js</td><td class="canva">Apache-2.0</td><td class="note">Import/anteprima PDF → <span class="tid">#28</span></td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">Lucide / Iconify</td><td class="canva">ISC / MIT</td><td class="note">Migliaia di icone → <span class="tid">#63</span></td><td class="stat"><span class="badge b-ok">Codice/asset</span></td></tr>
+      <tr><td class="feat">unDraw</td><td class="canva">Libera</td><td class="note">Illustrazioni → <span class="tid">#63</span></td><td class="stat"><span class="badge b-ok">Asset</span></td></tr>
+      <tr><td class="feat">open-design (nexu-io)</td><td class="canva">Apache-2.0</td><td class="note">Strumento design → idee + codice</td><td class="stat"><span class="badge b-ok">Ruba codice</span></td></tr>
+      <tr><td class="feat">Graphite</td><td class="canva">Apache-2.0</td><td class="note">Editor node-based vettoriale/raster (Rust)</td><td class="stat"><span class="badge b-part">Ispirazione arch.</span></td></tr>
+      <tr><td class="feat">GFPGAN / CodeFormer</td><td class="canva">Apache / *</td><td class="note">Ritocco viso → <span class="tid">#64</span></td><td class="stat"><span class="badge b-part">Verifica licenza</span></td></tr>
+      <tr><td class="feat">Stirling-PDF</td><td class="canva">da verificare</td><td class="note">Suite PDF → <span class="tid">#27</span></td><td class="stat"><span class="badge b-part">Verifica licenza</span></td></tr>
+      <tr><td class="feat">Photopea</td><td class="canva">Chiuso</td><td class="note">Editor completo stile Photoshop</td><td class="stat"><span class="badge b-no">Solo idee</span></td></tr>
+      <tr><td class="feat">Krita / GIMP / Darktable</td><td class="canva">GPL</td><td class="note">Pittura, fotoritocco, RAW</td><td class="stat"><span class="badge b-no">Solo idee</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <!-- ROADMAP -->
+  <section>
+    <h2><span class="ix">→</span>Cosa costruire adesso — un punto per volta</h2>
+    <p class="lead">Ordine consigliato: prima ciò che hai chiesto tu e che dà più impatto sul "controllo" dell'editor, poi le leve competitive, poi la grande visione AI.</p>
+    <ol class="road">
+      <li style="opacity:.72"><b>Retine / griglia + righelli + guide <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato: griglia 3×3/colonne/quadretti, righelli con clic-per-guida, guide trascinabili. <span class="tid">#55</span></span></li>
+      <li style="opacity:.72"><b>Allineamenti intelligenti + allinea/distribuisci <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato: calamita con linee magenta + pannello Allinea e Spazia uniformemente. <span class="tid">#56</span></span></li>
+      <li style="opacity:.72"><b>Raggruppa/separa + Blocca <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato: Ctrl+G/Ctrl+Shift+G, blocco stile Canva anti sposta/scala/elimina, lucchetto nei Livelli. <span class="tid">#60</span></span></li>
+      <li style="opacity:.72"><b>Ritocco foto: slider "Regola" + Ritaglia + Specchia <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato: 5 slider live, specchia H/V, ritaglio interattivo non distruttivo. <span class="tid">#59</span></span></li>
+      <li style="opacity:.72"><b>Effetti testo (ombra, contorno, neon, curva, gradiente) <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato: 8 effetti + slider Curva. Echo/Glitch/TypeCraft → <span class="tid">#67</span></span></li>
+      <li><b>Tipografia avanzata + più font <span class="tier t-next">Poi</span></b><span class="why">Spaziatura, interlinea, elenchi, upload font, Google Fonts. <span class="tid">#58</span></span></li>
+      <li style="opacity:.72"><b>Export SVG + PNG trasparente <span class="tier t-now">Fatto ✓ 16/7</span></b><span class="why">Consegnato GRATIS (decisione di Marco). SVG ora è vettoriale vero. <span class="tid">#65</span></span></li>
+      <li><b>Libreria elementi (icone, sticker, illustrazioni) + Frame/griglie foto <span class="tier t-vision">Visione</span></b><span class="why">Riempie il "manca di tutto" negli Elementi. <span class="tid">#63</span> <span class="tid">#61</span></span></li>
+      <li><b>Magic Design — la "nano banana" <span class="tier t-vision">Visione</span></b><span class="why">"Fammi un post per un idraulico" → progetto intero con livelli, testi, immagini. <span class="tid">#43</span> — il grande salto AI.</span></li>
+      <li><b>OCR, Traduci, Gomma Magica (motore), Brand Kit <span class="tier t-vision">Visione</span></b><span class="why"><span class="tid">#26</span> <span class="tid">#29</span> <span class="tid">#23</span> <span class="tid">#44</span></span></li>
+      <li><b>Lancio: Stripe + OAuth + dominio + email info@ <span class="tier t-vision">Lancio</span></b><span class="why"><span class="tid">#51</span> <span class="tid">#52</span> — quando il prodotto regge il confronto.</span></li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <h3>Il patto: niente più pezzi persi</h3>
+    <p>Questo resoconto è la mappa. Ogni funzione mancante ha un numero di task (dal <b>#8</b> al <b>#65</b>): finché non è ✓, resta a registro. Da qui procediamo <b>un punto per volta</b>, aggiornando questa mappa a ogni passo. <b style="color:#2BC48A">Mattoni posati il 16/7:</b> #55+#56 (griglia/righelli/guide/calamita/allinea), #60 (raggruppa+blocca), #59 (ritocco foto), #57 (effetti testo), #64 (upscale AI), #65 (SVG vero + PNG trasparente, gratis) — <b>24 righe passate a ✓ in un giorno</b>. Prossimi consigliati: <b>#58 tipografia avanzata</b> (spaziatura, interlinea, Google Fonts) e <b>#63 libreria elementi</b> (icone, sticker, illustrazioni).</p>
+    <p class="legend-inline" style="color:#B9B3D0;margin-top:14px">
+      <span><span class="swatch" style="background:var(--verde)"></span>✓ Fatto — 70</span>
+      <span><span class="swatch" style="background:var(--ambra)"></span>◐ Parziale — 15</span>
+      <span><span class="swatch" style="background:#EF4444"></span>○ Manca — 50</span>
+      <span>Fonte: assistenza ufficiale Canva + verifica codice Immaginia · agg. 16 lug 2026</span>
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
