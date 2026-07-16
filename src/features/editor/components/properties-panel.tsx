@@ -11,6 +11,7 @@ import {
   Crop,
   FlipHorizontal2,
   FlipVertical2,
+  Layers,
   MousePointer2,
   Sparkles,
   SquareSplitHorizontal,
@@ -25,6 +26,7 @@ import {
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
 import { Hint } from "@/components/hint";
@@ -100,6 +102,9 @@ export const PropertiesPanel = ({
   // OCR (#26)
   const [ocrBusy, setOcrBusy] = useState(false);
   const [ocrMsg, setOcrMsg] = useState("");
+  // Livelli Magici (#76)
+  const [lmBusy, setLmBusy] = useState(false);
+  const [lmMsg, setLmMsg] = useState("");
   // Cornici (#61)
   const [frame, setFrame] = useState<FrameName>("none");
   // ritaglio (#59)
@@ -134,6 +139,7 @@ export const PropertiesPanel = ({
       setAiMsg("");
     }
     setOcrMsg("");
+    setLmMsg("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
 
@@ -299,6 +305,43 @@ export const PropertiesPanel = ({
       setOcrMsg("Non ci sono riuscito: riprova tra poco.");
     }
     setOcrBusy(false);
+  };
+
+  const onMagicLayers = async () => {
+    const obj = editor?.canvas.getActiveObject() as any;
+    if (!obj || obj.type !== "image" || lmBusy) return;
+
+    // funziona solo su immagini intere: se è ritagliata i pixel-sorgente
+    // dell'OCR non corrisponderebbero più alle coordinate sul foglio
+    const el = obj._originalElement || obj._element;
+    const naturalW = el?.naturalWidth ?? obj.width ?? 0;
+    const naturalH = el?.naturalHeight ?? obj.height ?? 0;
+    const cropped =
+      (obj.cropX ?? 0) !== 0 ||
+      (obj.cropY ?? 0) !== 0 ||
+      Math.round(obj.width ?? 0) !== Math.round(naturalW) ||
+      Math.round(obj.height ?? 0) !== Math.round(naturalH);
+    if (cropped) {
+      setLmMsg("Funziona solo su immagini intere: rimuovi il ritaglio e riprova.");
+      return;
+    }
+
+    setLmBusy(true);
+    setLmMsg("Cerco le scritte nell'immagine…");
+    try {
+      const result = await decomposeFlatImage(obj.getSrc(), setLmMsg);
+      if (!result) {
+        setLmMsg("Non ho trovato testo da separare in questa immagine.");
+      } else {
+        editor?.applyMagicLayers(result);
+        setLmMsg(
+          `Fatto! ${result.blocks.length} ${result.blocks.length === 1 ? "scritta separata" : "scritte separate"} in livelli ✓`,
+        );
+      }
+    } catch {
+      setLmMsg("Non ci sono riuscito: riprova tra poco.");
+    }
+    setLmBusy(false);
   };
 
   const currentColor = editor?.getActiveFillColor?.() ?? "#000000";
@@ -716,6 +759,24 @@ export const PropertiesPanel = ({
               </Button>
               {ocrMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">{ocrMsg}</p>
+              )}
+              <Button
+                variant="outline"
+                className="w-full justify-start gap-2"
+                disabled={lmBusy}
+                onClick={onMagicLayers}
+              >
+                <Layers className="size-4 text-primary" />
+                {lmBusy ? "Smonto in livelli…" : "Livelli Magici"}
+              </Button>
+              {lmMsg && (
+                <p className="text-[11px] text-muted-foreground leading-snug">{lmMsg}</p>
+              )}
+              {!lmMsg && (
+                <p className="text-[11px] text-muted-foreground leading-snug">
+                  Trasforma un&apos;immagine piatta in livelli: il testo diventa
+                  modificabile e lo sfondo sotto viene ricostruito.
+                </p>
               )}
             </div>
           )}

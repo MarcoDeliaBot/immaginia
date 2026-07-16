@@ -321,6 +321,10 @@ export interface Editor {
   addTable: (rows: number, cols: number) => void;
   makeCollage: () => void;
   duplicate: () => void;
+  // Livelli Magici (#76): smonta un'immagine piatta in livelli editabili
+  applyMagicLayers: (
+    result: import("@/lib/magic-layers").MagicLayersResult,
+  ) => void;
   // Tipografia avanzata (#58)
   changeCharSpacing: (value: number) => void;
   getActiveCharSpacing: () => number;

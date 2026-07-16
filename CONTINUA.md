@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 16 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 16 luglio 2026 (sera). Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 
 ## Cos'è
@@ -44,12 +44,47 @@ fix gradient crash (getActiveFillColor), fix contextTop null in export.
 Il file `immaginia-audit-canva.html` (consegnato a Marco in chat) è la mappa
 punto-per-punto vs Canva: 70 fatte · 15 parziali · 50 mancanti.
 
+## Fatto (16/7/2026 sera) — #76 Livelli Magici V1
+**Livelli Magici (#76) V1 è LIVE**: pulsante "Livelli Magici" nel pannello
+Azioni AI (sotto OCR), per immagini intere non ritagliate. Pipeline:
+1. OCR (tesseract.js CDN, stesso motore del #26) trova i blocchi di testo
+   con bounding box in pixel-sorgente — src/lib/magic-layers.ts.
+2. Il colore del testo viene stimato separando i pixel "estremi" (scuri o
+   chiari) rispetto alla media di luminanza del box.
+3. Lo sfondo sotto ogni scritta viene ricostruito con un riempimento per
+   diffusione: seme = interpolazione bilineare dei 4 angoli appena fuori dal
+   buco (gestisce bene le sfumature), poi 64 iterazioni di diffusione
+   Gauss-Seidel rifiniscono la continuità col bordo reale. Verificato con
+   test pixel-per-pixel: lo sfondo ricostruito combacia con la sfumatura
+   vera (distanza RGB 0-6 su un range di 765). Niente rete neurale, gratis,
+   istantaneo.
+4. use-editor.ts → `applyMagicLayers`: sostituisce l'immagine con lo sfondo
+   pulito e aggiunge una Textbox VERA per ogni scritta, posizionata con la
+   matrice di trasformazione reale dell'immagine (`calcTransformMatrix` +
+   `transformPoint`, stesso principio di crop.ts) — funziona anche se
+   l'immagine è ruotata o scalata in modo non uniforme (verificato con
+   playwright: errore di posizione 0.00px caso semplice, angolo testo
+   24.999...° su rotazione di 25° impostata). I livelli nascono già
+   rinominati (#72): "Sfondo (ricostruito)" + il testo di ogni blocco.
+Limiti noti V1 (accettati, coerenti col piano): funziona solo su immagini
+NON ritagliate (guardia esplicita, messaggio chiaro se ritagliata); niente
+separazione di OGGETTI veri (foto/loghi dentro il post) — quello è la V2
+con SlimSAM. L'OCR stesso richiede il CDN jsdelivr: come OCR/upscale/PDF,
+NON testabile in sandbox (rete bloccata) — verificato però tutto il resto
+(matematica di trasformazione, riempimento diffusivo, wiring UI, nessun
+crash) con playwright iniettando risultati OCR finti, che è dove stava il
+vero rischio dopo il bug del gradient di questa sessione.
+
 ## Prossimi task (in ordine consigliato)
 - **#28 Apri PDF sul foglio** — CODICE FATTO (File → Apri PDF, input nativo,
   src/lib/pdf-import.ts con pdf.js da CDN). DA VALIDARE SUL SITO LIVE: nel
   sandbox il browser non raggiunge jsdelivr (stesso limite di OCR/upscale,
   che in produzione funzionano). Se il toast resta su "Apro il PDF…" c'è
   da controllare la console del browser.
+- **#76 LIVELLI MAGICI V2**: separazione dei singoli OGGETTI con SlimSAM
+  (Xenova, in-browser) + motore di inpainting condiviso col #23 (invece
+  della diffusione semplice, per buchi grandi lasciati da un oggetto
+  rimosso, non solo strisce di testo).
 - **#74 FABBRICA TEMPLATE AUTONOMA via n8n** (visione di Marco, 16/7):
   Google Trends → LLM si auto-interroga sulle esigenze clienti → naviga
   siti design per ispirazione (MAI file protetti) → prompt auto-costruiti
@@ -59,11 +94,9 @@ punto-per-punto vs Canva: 70 fatte · 15 parziali · 50 mancanti.
   prompt di auto-interrogazione, workflow n8n esportabile (.json).
 - **#69 Sticker/illustrazioni** (unDraw/openclipart, verificare licenze).
 - **#35 Multi-pagina** (grosso: array di stati JSON + navigazione pagine).
-- **#76 LIVELLI MAGICI** (Marco, 16/7): immagine piatta → livelli
-  modificabili. V1: tesseract box→textbox + patch sfondo semplice;
-  V2: SlimSAM (Xenova, in-browser) + inpainting condiviso col #23.
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
-  HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser).
+  HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser). Condivide
+  base con #76 V2.
 - **#67 Echo/Glitch testo** (servono ombre multiple: override render).
 - **#39-42 Business** (cartelle/team/pipeline: servono migrazioni DB —
   pattern collaudato: rotta one-shot con chiave → deploy → chiamata → rimozione).

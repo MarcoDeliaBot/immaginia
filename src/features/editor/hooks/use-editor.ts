@@ -40,6 +40,7 @@ import { buildChart, ChartData, ChartType } from "@/features/editor/utils/charts
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
+import type { MagicLayersResult } from "@/lib/magic-layers";
 import {
   applyTextEffect,
   applyCurve,
@@ -688,6 +689,64 @@ const buildEditor = ({
       save();
     },
     getImageFrame: () => getFrameName(selectedObjects[0]),
+    // ── Livelli Magici (#76): smonta un'immagine piatta in livelli editabili ──
+    // lo sfondo "pulito" (ricostruito per diffusione) resta l'immagine
+    // originale, sopra vengono aggiunte le scritte trovate come testo VERO,
+    // modificabile e posizionato/ruotato esattamente come nell'originale.
+    applyMagicLayers: (result: MagicLayersResult) => {
+      const obj = canvas.getActiveObject();
+      if (!obj || obj.type !== "image" || isLocked(obj)) return;
+      const img = obj as fabric.Image;
+
+      const nw = result.naturalWidth || (img.width ?? 1);
+      const nh = result.naturalHeight || (img.height ?? 1);
+
+      img.setSrc(
+        result.backgroundDataUrl,
+        () => {
+          (img as any).label = "Sfondo (ricostruito)";
+          img.setCoords();
+
+          // stessa matrice di trasformazione dell'immagine (posizione, scala,
+          // rotazione, specchiatura): i box OCR erano in pixel-sorgente,
+          // qui diventano coordinate reali sul foglio
+          const matrix = img.calcTransformMatrix();
+          const toCanvas = (x: number, y: number) =>
+            fabric.util.transformPoint(
+              new fabric.Point(x - nw / 2, y - nh / 2),
+              matrix,
+            );
+
+          result.blocks.forEach((b, i) => {
+            const tl = toCanvas(b.x, b.y);
+            const tr = toCanvas(b.x + b.w, b.y);
+            const bl = toCanvas(b.x, b.y + b.h);
+            const width = Math.max(20, Math.hypot(tr.x - tl.x, tr.y - tl.y));
+            const height = Math.max(8, Math.hypot(bl.x - tl.x, bl.y - tl.y));
+            const angle = (Math.atan2(tr.y - tl.y, tr.x - tl.x) * 180) / Math.PI;
+
+            const tb = new fabric.Textbox(b.text, {
+              left: tl.x,
+              top: tl.y,
+              width,
+              angle,
+              fontSize: Math.max(8, Math.round(height * 0.74)),
+              fontFamily: FONT_FAMILY,
+              fill: b.color,
+              // @ts-ignore — richiesto dal loader JSON
+              styles: {},
+            } as any);
+            (tb as any).label = b.text.slice(0, 24) || `Testo ${i + 1}`;
+            canvas.add(tb);
+          });
+
+          canvas.requestRenderAll();
+          canvas.fire("object:modified", {});
+          save();
+        },
+        { crossOrigin: "anonymous" },
+      );
+    },
     // Duplica AFFIDABILE: clone diretto (niente race copia→incolla)
     duplicate: () => {
       const obj = canvas.getActiveObject();

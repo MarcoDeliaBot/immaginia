@@ -1,0 +1,274 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Livelli Magici (#76) V1 — un'immagine piatta (es. un post fatto da ChatGPT)
+// viene smontata in livelli: il testo diventa una casella modificabile (stesso
+// motore OCR del #26, tesseract.js da CDN) e lo sfondo sotto ogni scritta viene
+// ricostruito con un riempimento per diffusione (i pixel vicini "invadono" il
+// buco: un principio simile alla Gomma Magica, ma senza rete neurale). Tutto
+// gira nel browser, gratis, nessuna chiave API richiesta.
+//
+// V2 (in arrivo, vedi CONTINUA.md #76): separazione dei singoli OGGETTI con
+// SlimSAM in-browser + motore di inpainting condiviso col #23 Gomma Magica.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const OCR_CDN =
+  "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js";
+
+let libPromise: Promise<any> | null = null;
+
+export interface MagicLayerBlock {
+  text: string;
+  /** pixel-sorgente (spazio naturale dell'immagine, origine in alto a sx) */
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: string;
+}
+
+export interface MagicLayersResult {
+  backgroundDataUrl: string;
+  naturalWidth: number;
+  naturalHeight: number;
+  blocks: MagicLayerBlock[];
+}
+
+function loadImageEl(src: string): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("immagine non caricabile"));
+    img.src = src;
+  });
+}
+
+/** Colore medio del testo dentro al box, separato dal colore di sfondo. */
+function estimateTextColor(
+  ctx: CanvasRenderingContext2D,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+): string {
+  if (bw <= 0 || bh <= 0) return "#111111";
+  const { data } = ctx.getImageData(bx, by, bw, bh);
+  const n = bw * bh;
+  const lum = new Float32Array(n);
+  let sumL = 0;
+  for (let i = 0; i < n; i++) {
+    const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
+    const l = 0.299 * r + 0.587 * g + 0.114 * b;
+    lum[i] = l;
+    sumL += l;
+  }
+  const meanL = sumL / n;
+
+  // il testo è l'estremo (scuro o chiaro) più marcato rispetto alla media:
+  // su uno sfondo pieno i pixel del testo sono in minoranza nel riquadro
+  let dr = 0, dg = 0, db = 0, dn = 0;
+  let lr = 0, lg = 0, lb = 0, ln = 0;
+  for (let i = 0; i < n; i++) {
+    const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2];
+    if (lum[i] < meanL - 18) { dr += r; dg += g; db += b; dn++; }
+    else if (lum[i] > meanL + 18) { lr += r; lg += g; lb += b; ln++; }
+  }
+
+  let pick: [number, number, number];
+  if (dn > 0 && (ln === 0 || dn <= ln)) pick = [dr / dn, dg / dn, db / dn];
+  else if (ln > 0) pick = [lr / ln, lg / ln, lb / ln];
+  else pick = meanL > 128 ? [20, 20, 20] : [245, 245, 245];
+
+  const [r, g, b] = pick.map((v) => Math.max(0, Math.min(255, Math.round(v))));
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+/**
+ * Riempimento per diffusione (Gauss-Seidel) del rettangolo [rx,ry,rw,rh]:
+ * i pixel del bordo "invadono" il buco fino a riempirlo in modo morbido.
+ * Niente reti neurali, ma è gratis, istantaneo e funziona bene su sfondi
+ * piatti o sfumati — il caso tipico dei post social generati da un'AI.
+ */
+function diffusionFill(
+  ctx: CanvasRenderingContext2D,
+  cw: number,
+  ch: number,
+  rx: number,
+  ry: number,
+  rw: number,
+  rh: number,
+  iterations = 64,
+) {
+  const pad = Math.ceil(Math.max(rw, rh) * 0.5 + 14);
+  const cx0 = Math.max(0, Math.floor(rx - pad));
+  const cy0 = Math.max(0, Math.floor(ry - pad));
+  const cx1 = Math.min(cw, Math.ceil(rx + rw + pad));
+  const cy1 = Math.min(ch, Math.ceil(ry + rh + pad));
+  const CW = cx1 - cx0;
+  const CH = cy1 - cy0;
+  if (CW <= 1 || CH <= 1) return;
+
+  const imgData = ctx.getImageData(cx0, cy0, CW, CH);
+  const data = imgData.data;
+  const idx = (x: number, y: number) => (y * CW + x) * 4;
+
+  const hx0 = Math.max(0, Math.min(CW - 1, Math.round(rx - cx0)));
+  const hy0 = Math.max(0, Math.min(CH - 1, Math.round(ry - cy0)));
+  const hx1 = Math.max(hx0 + 1, Math.min(CW, Math.round(rx + rw - cx0)));
+  const hy1 = Math.max(hy0 + 1, Math.min(CH, Math.round(ry + rh - cy0)));
+
+  const sampleAround = (cx: number, cy: number): [number, number, number] => {
+    const r = 3;
+    let sr = 0, sg = 0, sb = 0, sn = 0;
+    for (let y = Math.max(0, cy - r); y < Math.min(CH, cy + r + 1); y++) {
+      for (let x = Math.max(0, cx - r); x < Math.min(CW, cx + r + 1); x++) {
+        const i = idx(x, y);
+        sr += data[i]; sg += data[i + 1]; sb += data[i + 2]; sn++;
+      }
+    }
+    return sn > 0 ? [sr / sn, sg / sn, sb / sn] : [255, 255, 255];
+  };
+
+  // seme iniziale: interpolazione bilineare dei QUATTRO angoli appena fuori
+  // dal buco. Molto meglio di una media piatta sugli sfondi a sfumatura
+  // (il caso tipico dei post social generati da un'AI) — la diffusione che
+  // segue serve solo a rifinire la continuità sul bordo reale.
+  const cTL = sampleAround(hx0 - 2, hy0 - 2);
+  const cTR = sampleAround(hx1 + 1, hy0 - 2);
+  const cBL = sampleAround(hx0 - 2, hy1 + 1);
+  const cBR = sampleAround(hx1 + 1, hy1 + 1);
+  const hw = Math.max(1, hx1 - hx0);
+  const hh = Math.max(1, hy1 - hy0);
+
+  for (let y = hy0; y < hy1; y++) {
+    const v = (y - hy0 + 0.5) / hh;
+    for (let x = hx0; x < hx1; x++) {
+      const u = (x - hx0 + 0.5) / hw;
+      const i = idx(x, y);
+      for (let c = 0; c < 3; c++) {
+        const top = cTL[c] * (1 - u) + cTR[c] * u;
+        const bot = cBL[c] * (1 - u) + cBR[c] * u;
+        data[i + c] = top * (1 - v) + bot * v;
+      }
+      data[i + 3] = 255;
+    }
+  }
+
+  // diffusione Gauss-Seidel: ogni pixel del buco = media dei 4 vicini;
+  // alterna il verso di scansione per una convergenza più uniforme
+  for (let it = 0; it < iterations; it++) {
+    const fwd = it % 2 === 0;
+    for (let row = 0; row < hy1 - hy0; row++) {
+      const y = fwd ? hy0 + row : hy1 - 1 - row;
+      for (let col = 0; col < hx1 - hx0; col++) {
+        const x = fwd ? hx0 + col : hx1 - 1 - col;
+        const i = idx(x, y);
+        const iL = idx(Math.max(x - 1, 0), y);
+        const iR = idx(Math.min(x + 1, CW - 1), y);
+        const iU = idx(x, Math.max(y - 1, 0));
+        const iD = idx(x, Math.min(y + 1, CH - 1));
+        data[i] = (data[iL] + data[iR] + data[iU] + data[iD]) / 4;
+        data[i + 1] = (data[iL + 1] + data[iR + 1] + data[iU + 1] + data[iD + 1]) / 4;
+        data[i + 2] = (data[iL + 2] + data[iR + 2] + data[iU + 2] + data[iD + 2]) / 4;
+      }
+    }
+  }
+
+  ctx.putImageData(imgData, cx0, cy0);
+}
+
+/**
+ * Analizza un'immagine piatta: trova le scritte (OCR), stima il loro colore e
+ * restituisce uno sfondo "pulito" (senza testo) più la lista dei blocchi di
+ * testo con la loro posizione in pixel-sorgente. Torna null se non trova
+ * testo leggibile nell'immagine.
+ */
+export async function decomposeFlatImage(
+  src: string,
+  onStatus?: (msg: string) => void,
+): Promise<MagicLayersResult | null> {
+  onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
+  // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
+  libPromise ??= import(/* webpackIgnore: true */ OCR_CDN);
+  const T: any = await libPromise;
+  const worker = await T.createWorker(["ita", "eng"]);
+
+  onStatus?.("Cerco le scritte nell'immagine…");
+  let data: any;
+  try {
+    const res = await worker.recognize(src, {}, { blocks: true, text: true });
+    data = res?.data;
+  } finally {
+    await worker.terminate();
+  }
+
+  const fromFlat = (arr: any) => (Array.isArray(arr) && arr.length ? arr : null);
+  const fromBlocks = () => {
+    const out: any[] = [];
+    for (const block of data?.blocks ?? []) {
+      for (const para of block?.paragraphs ?? []) out.push(para);
+    }
+    return out;
+  };
+  const raw: any[] =
+    fromFlat(data?.paragraphs) ||
+    fromFlat(data?.lines) ||
+    fromFlat(data?.words) ||
+    fromBlocks();
+
+  const rawBlocks = raw
+    .map((b) => ({
+      text: (b?.text ?? "").trim(),
+      x: b?.bbox?.x0 ?? 0,
+      y: b?.bbox?.y0 ?? 0,
+      w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
+      h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
+      conf: b?.confidence ?? 100,
+    }))
+    .filter((b) => b.text && b.w > 4 && b.h > 4 && b.conf > 30);
+
+  if (!rawBlocks.length) return null;
+
+  onStatus?.("Ricostruisco lo sfondo sotto al testo…");
+  const imgEl = await loadImageEl(src);
+  const nw = imgEl.naturalWidth || imgEl.width;
+  const nh = imgEl.naturalHeight || imgEl.height;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = nw;
+  canvas.height = nh;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return null;
+  ctx.drawImage(imgEl, 0, 0, nw, nh);
+
+  // box leggermente allargati: prendono anche ombre e codine delle lettere
+  const padded = rawBlocks.map((b) => {
+    const padX = b.w * 0.06;
+    const padY = b.h * 0.18;
+    const x = Math.max(0, Math.round(b.x - padX));
+    const y = Math.max(0, Math.round(b.y - padY));
+    const w = Math.min(nw - x, Math.round(b.w + padX * 2));
+    const h = Math.min(nh - y, Math.round(b.h + padY * 2));
+    return { ...b, x, y, w, h };
+  });
+
+  // il colore va stimato PRIMA di toccare i pixel dello sfondo
+  const blocks: MagicLayerBlock[] = padded.map((b) => ({
+    text: b.text,
+    x: b.x,
+    y: b.y,
+    w: b.w,
+    h: b.h,
+    color: estimateTextColor(ctx, b.x, b.y, b.w, b.h),
+  }));
+
+  // rammenda lo sfondo dall'alto in basso: buchi più prevedibili
+  const order = [...padded].sort((a, b) => a.y - b.y);
+  order.forEach((b) => diffusionFill(ctx, nw, nh, b.x, b.y, b.w, b.h));
+
+  return {
+    backgroundDataUrl: canvas.toDataURL("image/png"),
+    naturalWidth: nw,
+    naturalHeight: nh,
+    blocks,
+  };
+}
