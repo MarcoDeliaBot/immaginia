@@ -9,6 +9,7 @@ import { Loader2, TriangleAlert } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { useI18n } from "@/lib/i18n";
+import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,7 @@ import { Card, CardTitle, CardHeader, CardContent, CardDescription } from "@/com
 
 export const SignInCard = () => {
   const { t } = useI18n();
+  const oauth = useOAuthProviders();
   const [loading, setLoading] = useState(false);
   const [loadingGithub, setLoadingGithub] = useState(false);
   const [loadingGoogle, setLoadingGoogle] = useState(false);
@@ -93,37 +95,47 @@ export const SignInCard = () => {
             )}
           </Button>
         </form>
-        <Separator />
-        <div className="flex flex-col gap-y-2.5">
-          <Button
-            onClick={() => onProviderSignIn("google")}
-            size="lg"
-            variant="outline"
-            className="w-full relative"
-            disabled={loading}
-          >
-            {loadingGoogle ? (
-              <Loader2 className="mr-2 size-5 top-2.5 left-2.5 absolute animate-spin" />
-            ) : (
-              <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
-            )}
-            {t("auth.continueWith", { provider: "Google" })}
-          </Button>
-          <Button
-            onClick={() => onProviderSignIn("github")}
-            size="lg"
-            variant="outline"
-            disabled={loading}
-            className="w-full relative"
-          >
-            {loadingGithub ? (
-              <Loader2 className="mr-2 size-5 top-2.5 left-2.5 absolute animate-spin" />
-            ) : (
-              <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
-            )}
-            {t("auth.continueWith", { provider: "GitHub" })}
-          </Button>
-        </div>
+        {/* Bottoni social solo se il provider è davvero configurato (#52):
+            niente pulsante morto che manderebbe in errore. */}
+        {oauth.any && (
+          <>
+            <Separator />
+            <div className="flex flex-col gap-y-2.5">
+              {oauth.google && (
+                <Button
+                  onClick={() => onProviderSignIn("google")}
+                  size="lg"
+                  variant="outline"
+                  className="w-full relative"
+                  disabled={loading}
+                >
+                  {loadingGoogle ? (
+                    <Loader2 className="mr-2 size-5 top-2.5 left-2.5 absolute animate-spin" />
+                  ) : (
+                    <FcGoogle className="mr-2 size-5 top-2.5 left-2.5 absolute" />
+                  )}
+                  {t("auth.continueWith", { provider: "Google" })}
+                </Button>
+              )}
+              {oauth.github && (
+                <Button
+                  onClick={() => onProviderSignIn("github")}
+                  size="lg"
+                  variant="outline"
+                  disabled={loading}
+                  className="w-full relative"
+                >
+                  {loadingGithub ? (
+                    <Loader2 className="mr-2 size-5 top-2.5 left-2.5 absolute animate-spin" />
+                  ) : (
+                    <FaGithub className="mr-2 size-5 top-2.5 left-2.5 absolute" />
+                  )}
+                  {t("auth.continueWith", { provider: "GitHub" })}
+                </Button>
+              )}
+            </div>
+          </>
+        )}
         <p className="text-xs text-muted-foreground">
           {t("auth.noAccount")}{" "}
           <Link href="/sign-up" onClick={() => setLoading(true)}>
