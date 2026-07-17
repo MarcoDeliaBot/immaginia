@@ -80,6 +80,11 @@ Area Business (team/cartelle), cronologia versioni, tema scuro, video.
 
 ## ⬜ DA FARE (ordine consigliato)
 
+0. 🔑 **Accessi con Google e GitHub** — *il primo della lista, sblocca M2.*
+   Il codice è già live e i bottoni compaiono da soli appena le chiavi sono
+   su Vercel. Le chiavi può crearle **solo Marco** (app OAuth legate ai suoi
+   account): guida passo-passo `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md`, ~10 min.
+   Appena fatto, Claude verifica il flusso completo end-to-end.
 1. **Elements decorativi** — libreria di decori vettoriali nostri: blob, onde,
    coriandoli, badge, splash, angoli (stile Kanva ma originali). *Piccolo, tutto AI.*
 2. **#20-V2 Presentazioni** — export PowerPoint (.pptx) vero, più layout di
