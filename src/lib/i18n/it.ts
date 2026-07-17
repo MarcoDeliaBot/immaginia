@@ -396,6 +396,12 @@ export const it: Record<TranslationKey, string> = {
   "ai.write.hint": "Descrivi cosa ti serve: scrivo io il titolo o la caption.",
   "ai.write.success": "Testo aggiunto al foglio ✨",
   "ai.write.error": "Non sono riuscito a scrivere, riprova",
+  "ai.deck.title": "Presentazione AI",
+  "ai.deck.subtitle": "Un deck di slide da un argomento",
+  "ai.deck.placeholder": "Es: «onboarding di un nuovo assunto» oppure «il nostro piano marketing Q3»",
+  "ai.deck.hint": "L'AI scrive l'outline e lo costruisce come slide 16:9 vere — una pagina modificabile ciascuna.",
+  "ai.deck.cta": "Crea il deck ✨",
+  "ai.deck.success": "Deck pronto — {n} slide modificabili ✨",
 
   // ── Rimozione sfondo / Gomma magica (extra) ──
   "removeBg.error": "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",

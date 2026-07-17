@@ -7,6 +7,7 @@ import {
   Expand,
   ImagePlus,
   Loader,
+  Presentation,
   Sparkles,
   SquareSplitHorizontal,
   Type,
@@ -22,10 +23,12 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { useGenerateImage } from "@/features/ai/api/use-generate-image";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useMagicDesign } from "@/features/ai/api/use-magic-design";
+import { useGenerateDeck } from "@/features/ai/api/use-generate-deck";
 import {
   buildMagicDesign,
   sanitizeSpec,
 } from "@/features/editor/utils/magic-design";
+import { buildDeck, sanitizeDeck } from "@/features/editor/utils/deck";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -39,7 +42,7 @@ interface AiSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-type Mode = "menu" | "genera" | "scrivi" | "magic";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione";
 
 const Action = ({
   icon: Icon,
@@ -78,11 +81,13 @@ export const AiSidebar = ({
   const generate = useGenerateImage();
   const write = useWriteText();
   const magic = useMagicDesign();
+  const deck = useGenerateDeck();
 
   const [mode, setMode] = useState<Mode>("menu");
   const [imgPrompt, setImgPrompt] = useState("");
   const [txtPrompt, setTxtPrompt] = useState("");
   const [magicPrompt, setMagicPrompt] = useState("");
+  const [deckPrompt, setDeckPrompt] = useState("");
 
   // Magic Design (#43): l'AI progetta, il fallback locale garantisce
   const applyMagic = (raw: unknown) => {
@@ -100,6 +105,26 @@ export const AiSidebar = ({
       {
         onSuccess: (res) => applyMagic((res as any)?.data ?? null),
         onError: () => applyMagic(null),
+      },
+    );
+  };
+
+  // Presentazioni (#20): l'AI fa l'outline, il fallback locale garantisce
+  const applyDeck = (raw: unknown) => {
+    if (!editor) return;
+    const spec = sanitizeDeck(raw, deckPrompt);
+    buildDeck(editor, spec);
+    toast.success(t("ai.deck.success", { n: spec.slides.length }));
+    onChangeActiveTool("select");
+  };
+
+  const onDeck = (e: React.FormEvent) => {
+    e.preventDefault();
+    deck.mutate(
+      { prompt: deckPrompt },
+      {
+        onSuccess: (res) => applyDeck((res as any)?.data ?? null),
+        onError: () => applyDeck(null),
       },
     );
   };
@@ -178,6 +203,12 @@ export const AiSidebar = ({
               onClick={() => setMode("magic")}
             />
             <Action
+              icon={Presentation}
+              title={t("ai.deck.title")}
+              subtitle={t("ai.deck.subtitle")}
+              onClick={() => setMode("presentazione")}
+            />
+            <Action
               icon={ImagePlus}
               title={t("ai.generate")}
               subtitle={t("ai.generate.subtitle")}
@@ -240,6 +271,44 @@ export const AiSidebar = ({
                   <Loader className="size-4 animate-spin" />
                 ) : (
                   t("ai.magic.cta")
+                )}
+              </Button>
+            </form>
+          </div>
+        )}
+
+        {mode === "presentazione" && (
+          <div className="p-4 space-y-3">
+            <button
+              onClick={() => setMode("menu")}
+              className="text-xs text-muted-foreground flex items-center gap-1 hover:text-foreground"
+            >
+              <ChevronLeft className="size-3" /> {t("common.back")}
+            </button>
+            <form onSubmit={onDeck} className="space-y-3">
+              <Textarea
+                disabled={deck.isPending}
+                placeholder={t("ai.deck.placeholder")}
+                rows={5}
+                required
+                minLength={3}
+                value={deckPrompt}
+                onChange={(e) => setDeckPrompt(e.target.value)}
+                data-testid="deck-prompt"
+              />
+              <p className="text-[11px] text-muted-foreground -mt-1">
+                {t("ai.deck.hint")}
+              </p>
+              <Button
+                disabled={deck.isPending}
+                type="submit"
+                data-testid="deck-generate"
+                className="w-full grad-magia text-white hover:brightness-105"
+              >
+                {deck.isPending ? (
+                  <Loader className="size-4 animate-spin" />
+                ) : (
+                  t("ai.deck.cta")
                 )}
               </Button>
             </form>

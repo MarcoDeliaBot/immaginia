@@ -395,6 +395,12 @@ export const en = {
   "ai.write.hint": "Describe what you need: I'll write a title or caption for you.",
   "ai.write.success": "Text added to the page ✨",
   "ai.write.error": "Couldn't write the text, try again",
+  "ai.deck.title": "AI presentation",
+  "ai.deck.subtitle": "A whole slide deck from a topic",
+  "ai.deck.placeholder": "E.g. “onboarding for a new hire” or “our Q3 marketing plan”",
+  "ai.deck.hint": "The AI writes an outline and builds it as real 16:9 slides — one editable page each.",
+  "ai.deck.cta": "Create the deck ✨",
+  "ai.deck.success": "Deck ready — {n} editable slides ✨",
 
   // ── Remove BG / Magic eraser (extra) ──
   "removeBg.error": "Couldn't remove the background. Try another image.",

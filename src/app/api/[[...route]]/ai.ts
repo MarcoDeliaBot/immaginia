@@ -213,6 +213,44 @@ const app = new Hono()
       }
     },
   )
+  // Presentazioni AI (#20): un argomento → outline JSON del deck (slide).
+  // Il client costruisce le slide come pagine vere; se l'AI non risponde,
+  // usa un fallback deterministico locale (il deck nasce comunque).
+  .post(
+    "/deck-outline",
+    verifyAuth(),
+    zValidator("json", z.object({ prompt: z.string().min(2) })),
+    async (c) => {
+      const { prompt } = c.req.valid("json");
+
+      const system =
+        "Sei un esperto di presentazioni. Rispondi SOLO con un oggetto JSON " +
+        "valido, senza markdown né spiegazioni.";
+      const user =
+        `Crea l'outline di una presentazione (5-7 slide) su: "${prompt}". ` +
+        `Rispondi con JSON con ESATTAMENTE queste chiavi: ` +
+        `title (titolo breve, italiano), subtitle (una riga, italiano), ` +
+        `style (uno tra "corporate","vibrant","editorial"), ` +
+        `palette (oggetto con bg, surface, primary, accent, text, muted: ` +
+        `colori esadecimali armoniosi, text leggibile su bg), ` +
+        `slides (array di 5-7 oggetti). Ogni slide ha: ` +
+        `type (uno tra "title","content","section","closing"; la prima è "title", ` +
+        `l'ultima "closing"), heading (breve), subheading (opzionale, breve), ` +
+        `bullets (array di 2-4 stringhe brevi, SOLO per type "content"). ` +
+        `Scrivi tutto in italiano.`;
+
+      const raw = await openrouterChat(user, system);
+      try {
+        const start = raw?.indexOf("{") ?? -1;
+        const end = raw?.lastIndexOf("}") ?? -1;
+        if (start < 0 || end <= start) throw new Error("no json");
+        const spec = JSON.parse(raw!.slice(start, end + 1));
+        return c.json({ data: spec });
+      } catch {
+        return c.json({ data: null });
+      }
+    },
+  )
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.
   // L'utente dipinge una maschera (bianco = da cancellare) sull'immagine;
   // il modello LaMa (tecnica: repo MIT D-Ogi/WatermarkRemover-AI) ricostruisce
