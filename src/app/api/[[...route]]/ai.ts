@@ -227,17 +227,20 @@ const app = new Hono()
         "Sei un esperto di presentazioni. Rispondi SOLO con un oggetto JSON " +
         "valido, senza markdown né spiegazioni.";
       const user =
-        `Crea l'outline di una presentazione (5-7 slide) su: "${prompt}". ` +
+        `Crea l'outline di una presentazione (6-9 slide) su: "${prompt}". ` +
         `Rispondi con JSON con ESATTAMENTE queste chiavi: ` +
-        `title (titolo breve, italiano), subtitle (una riga, italiano), ` +
+        `title (titolo breve), subtitle (una riga), ` +
         `style (uno tra "corporate","vibrant","editorial"), ` +
         `palette (oggetto con bg, surface, primary, accent, text, muted: ` +
         `colori esadecimali armoniosi, text leggibile su bg), ` +
-        `slides (array di 5-7 oggetti). Ogni slide ha: ` +
-        `type (uno tra "title","content","section","closing"; la prima è "title", ` +
-        `l'ultima "closing"), heading (breve), subheading (opzionale, breve), ` +
-        `bullets (array di 2-4 stringhe brevi, SOLO per type "content"). ` +
-        `Scrivi tutto in italiano.`;
+        `slides (array di 6-9 oggetti). Ogni slide ha: ` +
+        `type (uno tra "title","content","two-col","stats","quote","section","closing"; ` +
+        `la prima è "title", l'ultima "closing"; usa una "stats" e/o una "quote" ` +
+        `quando l'argomento lo merita), heading (breve), ` +
+        `subheading (opzionale, breve; per "quote" è l'autore), ` +
+        `bullets (per "content" 2-4 stringhe brevi; per "two-col" 4-8; per ` +
+        `"stats" 2-4 stringhe in formato "valore|etichetta", es. "75%|clienti soddisfatti"). ` +
+        `Scrivi i testi nella STESSA LINGUA del prompt dell'utente.`;
 
       const raw = await openrouterChat(user, system);
       try {

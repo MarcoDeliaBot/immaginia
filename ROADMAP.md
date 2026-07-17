@@ -45,9 +45,17 @@ Area Business (team/cartelle), cronologia versioni, tema scuro, video.
 - #43 Magic Design v1 (frase → post completo, con fallback offline)
 - #76-V1 Livelli Magici (testo separato dall'immagine + sfondo ricostruito)
 - #20 **Presentazioni AI V1** (argomento → deck di slide 16:9 modificabili)
+- #20-V2 **Presentazioni V2** (17/7): export **PowerPoint vero (.pptx)** con
+  testo modificabile (PptxGenJS MIT) · 3 nuovi layout (numeri in evidenza,
+  due colonne, citazione) · **modalità presentatore** a schermo intero
+  (tasto "Presenta" in barra) · copertina AI sulla slide titolo (si accende
+  in produzione con le chiavi AI; in demo copertina decorativa)
 
 ### Contenuti
 - #79 **10 template built-in** (6 originali + 4 da Davronov, Apache-2.0)
+- **Elements decorativi** (17/7): 29 decori vettoriali ORIGINALI in 6
+  categorie (blob, onde, coriandoli, badge/nastri, schizzi, angoli),
+  pannello "Decor" dedicato — generati matematicamente, zero licenze altrui
 - 26 famiglie font self-hosted (incl. 7 editoriali OFL aggiunti il 17/7)
 - Libreria sticker con categorie
 
@@ -85,10 +93,9 @@ Area Business (team/cartelle), cronologia versioni, tema scuro, video.
    su Vercel. Le chiavi può crearle **solo Marco** (app OAuth legate ai suoi
    account): guida passo-passo `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md`, ~10 min.
    Appena fatto, Claude verifica il flusso completo end-to-end.
-1. **Elements decorativi** — libreria di decori vettoriali nostri: blob, onde,
-   coriandoli, badge, splash, angoli (stile Kanva ma originali). *Piccolo, tutto AI.*
-2. **#20-V2 Presentazioni** — export PowerPoint (.pptx) vero, più layout di
-   slide, immagine AI in copertina, modalità presentatore a schermo intero. *Medio.*
+1. ~~**Elements decorativi**~~ → ✅ FATTO (17/7, vedi sopra)
+2. ~~**#20-V2 Presentazioni**~~ → ✅ FATTO (17/7, vedi sopra; la copertina
+   AI è da validare in produzione, in sandbox mancano le chiavi)
 3. **#23 Gomma Magica (motore vero)** — inpainting per rimuovere oggetti e
    watermark propri (MI-GAN onnx ~30MB MIT, in-browser). *Medio.*
 4. **#76-V2 Livelli Magici** — separare anche gli OGGETTI (non solo il testo)

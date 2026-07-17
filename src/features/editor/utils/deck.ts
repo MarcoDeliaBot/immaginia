@@ -11,7 +11,20 @@ import { Editor } from "@/features/editor/types";
 // in demo) fallbackDeck genera comunque un deck deterministico decente.
 // ─────────────────────────────────────────────────────────────────────────
 
-export type SlideType = "title" | "content" | "section" | "closing";
+// V2: aggiunti "two-col" (elenco su due colonne), "quote" (citazione
+// grande), "stats" (numeri in evidenza, bullets in formato "valore|etichetta")
+export type SlideType =
+  | "title"
+  | "content"
+  | "section"
+  | "closing"
+  | "two-col"
+  | "quote"
+  | "stats";
+
+export const SLIDE_TYPES: SlideType[] = [
+  "title", "content", "section", "closing", "two-col", "quote", "stats",
+];
 
 export interface DeckSlide {
   type: SlideType;
@@ -73,12 +86,20 @@ export const fallbackDeck = (prompt: string): DeckSpec => {
       ],
     },
     {
-      type: "content",
+      type: "stats",
+      heading: "I numeri che contano",
+      bullets: ["3×|più veloce del metodo classico", "87%|di risultati già al primo uso", "0€|di costi per iniziare"],
+    },
+    {
+      type: "two-col",
       heading: "Punti chiave",
       bullets: [
         "Primo aspetto fondamentale",
         "Secondo aspetto da considerare",
         "Terzo elemento distintivo",
+        "Un vantaggio concreto",
+        "Un rischio da evitare",
+        "Il prossimo passo",
       ],
     },
     {
@@ -94,6 +115,11 @@ export const fallbackDeck = (prompt: string): DeckSpec => {
         "Risparmio di tempo",
         "Risultati misurabili",
       ],
+    },
+    {
+      type: "quote",
+      heading: "La semplicità è la sofisticazione suprema",
+      subheading: "Leonardo da Vinci",
     },
     {
       type: "closing",
@@ -117,7 +143,7 @@ export const sanitizeDeck = (raw: any, prompt: string): DeckSpec => {
   const slides: DeckSlide[] = slidesRaw
     .slice(0, 12)
     .map((s: any, i: number): DeckSlide => {
-      const type: SlideType = ["title", "content", "section", "closing"].includes(s?.type)
+      const type: SlideType = SLIDE_TYPES.includes(s?.type)
         ? s.type
         : i === 0
           ? "title"
@@ -169,6 +195,7 @@ const buildSlide = (
   spec: DeckSpec,
   index: number,
   total: number,
+  cover?: fabric.Image,
 ) => {
   const canvas = editor.canvas;
   const ws = editor.getWorkspace();
@@ -201,8 +228,41 @@ const buildSlide = (
   }
 
   if (slide.type === "title") {
+    // Copertina AI (V2): se c'è un'immagine generata, va nel cerchio grande
+    // a destra (ritagliata con clipPath circolare); altrimenti il cerchio
+    // decorativo pieno di sempre. La palla accent resta in basso a sinistra.
+    if (cover) {
+      const R = W * 0.3;
+      const cx = L + W * 0.78;
+      const cy = T + H * 0.42;
+      const iw = cover.width ?? 1;
+      const ih = cover.height ?? 1;
+      const scale = Math.max((R * 2) / iw, (R * 2) / ih);
+      cover.set({
+        left: cx - (iw * scale) / 2,
+        top: cy - (ih * scale) / 2,
+        scaleX: scale,
+        scaleY: scale,
+        clipPath: new fabric.Circle({
+          radius: R,
+          left: cx - R,
+          top: cy - R,
+          absolutePositioned: true,
+        }),
+      });
+      objs.push(
+        cover,
+        new fabric.Circle({
+          left: cx - R - 8, top: cy - R - 8, radius: R + 8,
+          fill: "", stroke: p.accent, strokeWidth: 5, opacity: 0.9,
+        }),
+      );
+    } else {
+      objs.push(
+        new fabric.Circle({ left: L + W * 0.66, top: T - H * 0.22, radius: W * 0.34, fill: p.primary, opacity: 0.9 }),
+      );
+    }
     objs.push(
-      new fabric.Circle({ left: L + W * 0.66, top: T - H * 0.22, radius: W * 0.34, fill: p.primary, opacity: 0.9 }),
       new fabric.Circle({ left: L - W * 0.16, top: T + H * 0.66, radius: W * 0.2, fill: p.accent, opacity: 0.85 }),
     );
     const titleTb = tb(slide.heading, {
@@ -251,6 +311,91 @@ const buildSlide = (
           fontSize: Math.round(W * 0.03), fill: p.muted,
         }),
       );
+  } else if (slide.type === "quote") {
+    // citazione grande centrata + virgolette decorative + autore
+    objs.push(
+      tb("“", {
+        left: L + W * 0.08, top: T + H * 0.1, width: W * 0.2,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.14), fill: p.accent,
+      }),
+    );
+    const quoteTb = tb(`${slide.heading}`, {
+      left: L + W * 0.14, top: T + H * 0.34, width: W * 0.72,
+      fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.045),
+      fill: p.text, textAlign: "center",
+    });
+    objs.push(quoteTb);
+    if (slide.subheading)
+      objs.push(
+        tb(`— ${slide.subheading}`, {
+          left: L + W * 0.14, top: (quoteTb.top ?? 0) + quoteTb.getScaledHeight() + H * 0.05,
+          width: W * 0.72, fontSize: Math.round(W * 0.024), fill: p.muted, textAlign: "center",
+        }),
+      );
+  } else if (slide.type === "stats") {
+    // numeri in evidenza: bullets "valore|etichetta" → colonne con card
+    objs.push(
+      new fabric.Rect({ left: L + W * 0.06, top: T + H * 0.12, width: W * 0.06, height: 10, fill: p.accent }),
+      tb(slide.heading, {
+        left: L + W * 0.06, top: T + H * 0.16, width: W * 0.88,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.044), fill: p.text,
+      }),
+    );
+    const stats = (slide.bullets ?? []).slice(0, 4).map((b) => {
+      const [value, ...rest] = b.split("|");
+      return { value: value.trim(), label: rest.join("|").trim() };
+    });
+    const n = Math.max(1, stats.length);
+    const cardW = (W * 0.88 - (n - 1) * W * 0.03) / n;
+    stats.forEach((s, i) => {
+      const x = L + W * 0.06 + i * (cardW + W * 0.03);
+      objs.push(
+        new fabric.Rect({
+          left: x, top: T + H * 0.36, width: cardW, height: H * 0.4,
+          rx: 18, ry: 18, fill: p.surface,
+        }),
+        tb(s.value, {
+          left: x + cardW * 0.08, top: T + H * 0.42, width: cardW * 0.84,
+          fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.055),
+          fill: p.accent, textAlign: "center",
+        }),
+        tb(s.label || " ", {
+          left: x + cardW * 0.08, top: T + H * 0.58, width: cardW * 0.84,
+          fontSize: Math.round(W * 0.02), fill: p.text, textAlign: "center",
+        }),
+      );
+    });
+  } else if (slide.type === "two-col") {
+    // elenco su due colonne
+    objs.push(
+      new fabric.Rect({ left: L + W * 0.06, top: T + H * 0.12, width: W * 0.06, height: 10, fill: p.accent }),
+      tb(slide.heading, {
+        left: L + W * 0.06, top: T + H * 0.16, width: W * 0.88,
+        fontFamily: f.head, fontWeight: 700, fontSize: Math.round(W * 0.044), fill: p.text,
+      }),
+    );
+    const bullets = (slide.bullets ?? []).slice(0, 8);
+    const half = Math.ceil(bullets.length / 2);
+    const cols = [bullets.slice(0, half), bullets.slice(half)];
+    const startY = T + H * 0.34;
+    const gap = H * 0.13;
+    cols.forEach((col, c) => {
+      const colX = L + W * (c === 0 ? 0.07 : 0.53);
+      col.forEach((b, i) => {
+        const y = startY + i * gap;
+        objs.push(
+          new fabric.Circle({ left: colX, top: y + H * 0.012, radius: W * 0.008, fill: p.accent }),
+          tb(b, {
+            left: colX + W * 0.03, top: y, width: W * 0.36,
+            fontSize: Math.round(W * 0.024), fill: p.text,
+          }),
+        );
+      });
+    });
+    // divisore centrale sottile
+    objs.push(
+      new fabric.Rect({ left: L + W * 0.5, top: T + H * 0.34, width: 2, height: H * 0.44, fill: p.muted, opacity: 0.35 }),
+    );
   } else {
     // content: titolo + elenco puntato
     objs.push(
@@ -297,7 +442,11 @@ const buildSlide = (
  * ogni slide serializza la slide appena costruita e apre una pagina bianca
  * pronta per la successiva, tutto in modo deterministico.
  */
-export const buildDeck = (editor: Editor, spec: DeckSpec) => {
+export const buildDeck = (
+  editor: Editor,
+  spec: DeckSpec,
+  cover?: fabric.Image,
+) => {
   const canvas = editor.canvas;
 
   // 1) formato 16:9
@@ -324,7 +473,7 @@ export const buildDeck = (editor: Editor, spec: DeckSpec) => {
   canvas.discardActiveObject();
 
   const total = spec.slides.length;
-  buildSlide(editor, spec.slides[0], spec, 0, total);
+  buildSlide(editor, spec.slides[0], spec, 0, total, cover);
 
   // 3) una pagina nuova per ogni slide successiva
   for (let i = 1; i < total; i++) {

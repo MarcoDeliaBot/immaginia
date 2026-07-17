@@ -298,6 +298,7 @@ export interface Editor {
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => void;
   savePptx: (filename?: string) => Promise<void>;
+  getPresentationImages: () => Promise<string[]>;
   saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)

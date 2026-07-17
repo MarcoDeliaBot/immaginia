@@ -10,6 +10,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { fabric } from "fabric";
 
+import { loadStaticPage } from "@/features/editor/utils/page-render";
+
 interface PageInput {
   /** JSON fabric serializzato della pagina ("" = pagina mai visitata → vuota) */
   json: string;
@@ -38,25 +40,6 @@ const toPptxColor = (fill: unknown): string | null => {
   return null;
 };
 
-const loadStatic = (json: string, fallbackW: number, fallbackH: number) =>
-  new Promise<{ sc: fabric.StaticCanvas; ws: fabric.Object | null }>(
-    (resolve) => {
-      const sc = new fabric.StaticCanvas(null as any, {
-        width: fallbackW,
-        height: fallbackH,
-      });
-      if (!json) {
-        resolve({ sc, ws: null });
-        return;
-      }
-      sc.loadFromJSON(JSON.parse(json), () => {
-        const ws =
-          sc.getObjects().find((o) => o.name === "clip") ?? null;
-        resolve({ sc, ws });
-      });
-    },
-  );
-
 /** Un textbox di primo livello è "estraibile" come testo PowerPoint vero? */
 const isEditableText = (o: fabric.Object): boolean => {
   if (o.type !== "textbox") return false;
@@ -81,7 +64,7 @@ export async function exportPagesToPptx(opts: {
   let layoutH = 1080;
   const loaded: { sc: fabric.StaticCanvas; ws: fabric.Object | null }[] = [];
   for (const page of opts.pages) {
-    const item = await loadStatic(page.json, layoutW, layoutH);
+    const item = await loadStaticPage(page.json, layoutW, layoutH);
     if (item.ws && loaded.every((l) => !l.ws)) {
       layoutW = item.ws.getScaledWidth();
       layoutH = item.ws.getScaledHeight();

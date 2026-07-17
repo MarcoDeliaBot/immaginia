@@ -17,6 +17,7 @@ import {
   Presentation,
   Printer,
   Redo2,
+  Play,
   Share2,
   Undo2
 } from "lucide-react";
@@ -30,6 +31,7 @@ import { useCreateProject } from "@/features/projects/api/use-create-project";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { Logo } from "@/features/editor/components/logo";
+import { PresenterMode } from "@/features/editor/components/presenter-mode";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -162,6 +164,24 @@ export const Navbar = ({
   const router = useRouter();
   const createProject = useCreateProject();
   const [name, setName] = useState(defaultName ?? t("dash.untitled"));
+  // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
+  const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
+
+  const onPresent = async () => {
+    if (!editor) return;
+    const toastId = toast.loading(t("navbar.present.loading"));
+    try {
+      const images = await editor.getPresentationImages();
+      toast.dismiss(toastId);
+      if (!images.length) {
+        toast.error(t("navbar.present.empty"));
+        return;
+      }
+      setPresenterImages(images);
+    } catch {
+      toast.error(t("navbar.present.empty"), { id: toastId });
+    }
+  };
 
   // Nuovo progetto (richiesta di Marco 17/7: "il tasto NUOVO dove sta?"):
   // stessa logica del banner della dashboard. In /demo non c'è un account
@@ -364,6 +384,17 @@ export const Navbar = ({
           </div>
         )}
         <div className="ml-auto flex items-center gap-x-3">
+          <Hint label={t("navbar.present.desc")} side="bottom" sideOffset={10}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={onPresent}
+              data-testid="navbar-present"
+            >
+              <Play className="size-4 mr-2" />
+              {t("navbar.present")}
+            </Button>
+          </Hint>
           <Button
             size="sm"
             variant="outline"
@@ -467,6 +498,12 @@ export const Navbar = ({
           <UserButton />
         </div>
       </div>
+      {presenterImages && (
+        <PresenterMode
+          images={presenterImages}
+          onClose={() => setPresenterImages(null)}
+        />
+      )}
     </nav>
   );
 };

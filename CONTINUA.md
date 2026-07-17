@@ -726,6 +726,40 @@ centrato e slide dei deck disallineate. Diagnosi e fix definitivi:
 Regression completa post-fix: nuove feature 13/13, deck 7/7, multipagina
 20/20, align 5/5. Build di produzione ok.
 
+## Fatto (17/7/2026, quarta sessione) — Decori + Presentazioni V2
+Marco ha scelto l'ordine roadmap: 1) Elements decorativi, 2) Presentazioni V2.
+1. **Elements decorativi**: src/features/editor/utils/decor.ts — 29 decori
+   in 6 categorie (blob, onde, coriandoli, badge/nastri, schizzi, angoli)
+   GENERATI matematicamente (mulberry32 seed fissi → catalogo deterministico;
+   Catmull-Rom per blob/schizzi, sinusoidi per onde, scatter per coriandoli).
+   Pannello "Decor" nel rail (icona Waves), anteprime SVG dalla stessa
+   geometria, addDecorElement nel hook. 1 path = ricolorabile; multi-path =
+   gruppo (pieghe scure fisse rgba per il nastro). Test 10/10.
+2. **Presentazioni V2**:
+   - Export PPTX VERO: utils/pptx-export.ts con PptxGenJS 4 (MIT). Strategia
+     sfondo-raster + textbox di primo livello ri-emessi come testo PowerPoint
+     modificabile (posizione/font/colore/bold/align/interlinea). Testi
+     ruotati/con effetti/gradiente restano raster (scelta). GOTCHA: pptxgenjs
+     importa "node:fs" → shim webpack in next.config.mjs
+     (NormalModuleReplacementPlugin toglie lo schema node: + fallback fs:false).
+     Verificato con unzip + LibreOffice→PDF: 8 slide, 1 img + 2-8 testi l'una.
+   - Nuovi layout deck: "stats" (bullets "valore|etichetta" → card con numeri
+     accent), "two-col" (elenco su 2 colonne + divisore), "quote" (virgolette
+     accent + citazione centrata + autore). Fallback demo ora 8 slide.
+     Endpoint /deck-outline aggiornato (6-9 slide, nuovi type, lingua = quella
+     del prompt utente, NON più forzata a italiano).
+   - Modalità presentatore: components/presenter-mode.tsx (overlay z-100,
+     fullscreen best-effort, ←/→/spazio/click/Esc) + tasto "Presenta" (Play)
+     in navbar. Le slide arrivano da editor.getPresentationImages() che usa
+     utils/page-render.ts (loadStaticPage/renderPageToPng, condiviso col PPTX).
+   - Copertina AI: ai-sidebar fetchCover → immagine FLUX clippata in cerchio
+     sulla slide titolo (timeout 30s; in demo/senza chiavi si salta senza
+     errori → cerchio decorativo). DA VALIDARE IN PRODUZIONE (sandbox senza
+     chiavi AI).
+   Test: deck_v2 10/10, deck 7/7 (aggiornato a 8 pagine), pptx 4/4, decor
+   10/10. Build ok. NOTA test: i vecchi test con "6 pagine" deck sono stati
+   aggiornati a 8.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
   progetto vero (non /demo), ricarica il browser, conferma che il

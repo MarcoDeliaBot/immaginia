@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { fabric } from "fabric";
 import { toast } from "sonner";
 import {
   ChevronLeft,
@@ -109,11 +110,37 @@ export const AiSidebar = ({
     );
   };
 
-  // Presentazioni (#20): l'AI fa l'outline, il fallback locale garantisce
-  const applyDeck = (raw: unknown) => {
+  // Presentazioni (#20): l'AI fa l'outline, il fallback locale garantisce.
+  // V2: prova anche a generare la COPERTINA (immagine AI nel cerchio della
+  // slide titolo). Best-effort con timeout: in demo o senza chiavi si va
+  // avanti con la copertina decorativa classica, senza errori.
+  const fetchCover = (title: string): Promise<fabric.Image | undefined> => {
+    const request = generate
+      .mutateAsync({
+        prompt: `Abstract minimal presentation cover artwork about: ${title}. No text, no letters, elegant shapes, high quality`,
+      })
+      .then(
+        ({ data }: any) =>
+          new Promise<fabric.Image | undefined>((resolve) => {
+            if (!data) return resolve(undefined);
+            fabric.Image.fromURL(
+              data,
+              (img) => resolve(img.width ? img : undefined),
+              { crossOrigin: "anonymous" },
+            );
+          }),
+      );
+    const timeout = new Promise<undefined>((resolve) =>
+      setTimeout(() => resolve(undefined), 30000),
+    );
+    return Promise.race([request, timeout]).catch(() => undefined);
+  };
+
+  const applyDeck = async (raw: unknown) => {
     if (!editor) return;
     const spec = sanitizeDeck(raw, deckPrompt);
-    buildDeck(editor, spec);
+    const cover = await fetchCover(spec.title);
+    buildDeck(editor, spec, cover);
     toast.success(t("ai.deck.success", { n: spec.slides.length }));
     onChangeActiveTool("select");
   };

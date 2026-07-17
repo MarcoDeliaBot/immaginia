@@ -332,6 +332,23 @@ const buildEditor = ({
     });
   };
 
+  // Modalità presentatore (V2): tutte le pagine come PNG per lo schermo
+  // intero. La pagina attiva viene serializzata al volo (come savePptx).
+  const getPresentationImages = async (): Promise<string[]> => {
+    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pages = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
+    );
+    const { renderPageToPng } = await import(
+      "@/features/editor/utils/page-render"
+    );
+    const out: string[] = [];
+    for (const p of pages) {
+      out.push(await renderPageToPng(p.json, { multiplier: 1 }));
+    }
+    return out.filter(Boolean);
+  };
+
   const saveJson = async (filename?: string) => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
 
@@ -676,6 +693,7 @@ const buildEditor = ({
     saveSvg,
     savePdf,
     savePptx,
+    getPresentationImages,
     saveJson,
     loadJson,
     canUndo,
