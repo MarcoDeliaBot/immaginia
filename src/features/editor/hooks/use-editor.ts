@@ -315,6 +315,23 @@ const buildEditor = ({
     autoZoom();
   };
 
+  // Presentazioni V2: export PowerPoint vero (tutte le pagine, testo
+  // modificabile). Il grosso vive in utils/pptx-export.ts (dynamic import:
+  // pptxgenjs pesa ~400KB e non deve gonfiare il bundle dell'editor).
+  const savePptx = async (filename?: string) => {
+    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pages = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
+    );
+    const { exportPagesToPptx } = await import(
+      "@/features/editor/utils/pptx-export"
+    );
+    await exportPagesToPptx({
+      pages: pages.map((p) => ({ json: p.json })),
+      fileName: `${sanitizeFilename(filename)}.pptx`,
+    });
+  };
+
   const saveJson = async (filename?: string) => {
     const dataUrl = canvas.toJSON(JSON_KEYS);
 
@@ -658,6 +675,7 @@ const buildEditor = ({
     saveJpg,
     saveSvg,
     savePdf,
+    savePptx,
     saveJson,
     loadJson,
     canUndo,

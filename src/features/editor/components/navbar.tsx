@@ -14,6 +14,7 @@ import {
   Loader,
   MousePointerClick,
   PenTool,
+  Presentation,
   Printer,
   Redo2,
   Share2,
@@ -428,6 +429,20 @@ export const Navbar = ({
                 title={t("navbar.download.pdfPrint")}
                 description={t("navbar.download.pdfPrint.desc")}
                 onClick={() => editor?.savePdf(name, "stampa")}
+              />
+              <MenuRow
+                icon={Presentation}
+                bg="bg-orange-100"
+                fg="text-orange-600"
+                title={t("navbar.download.pptx")}
+                description={t("navbar.download.pptx.desc")}
+                onClick={() => {
+                  const toastId = toast.loading(t("navbar.download.pptx.loading"));
+                  editor
+                    ?.savePptx(name)
+                    .then(() => toast.success(t("navbar.download.pptx.done"), { id: toastId }))
+                    .catch(() => toast.error(t("navbar.download.pptx.error"), { id: toastId }));
+                }}
               />
               <MenuRow
                 icon={PenTool}
