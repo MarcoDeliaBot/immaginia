@@ -14,7 +14,13 @@ const ScrollArea = React.forwardRef<
     className={cn("relative overflow-hidden", className)}
     {...props}
   >
-    <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit]">
+    {/* Il child interno di Radix è display:table + min-width:100%: con
+        contenuti a min-content largo (testi non spezzabili, input, bottoni
+        whitespace-nowrap) la "tabella" si allarga OLTRE il viewport e tutto
+        il contenuto viene tagliato (bug sidebar segnalato da Marco, 17/7).
+        Forzarlo a block/min-w-0 vincola il contenuto allo spazio visivo
+        assegnato. Nessuna ScrollArea orizzontale nell'app (verificato). */}
+    <ScrollAreaPrimitive.Viewport className="h-full w-full rounded-[inherit] [&>div]:!block [&>div]:!min-w-0">
       {children}
     </ScrollAreaPrimitive.Viewport>
     <ScrollBar />

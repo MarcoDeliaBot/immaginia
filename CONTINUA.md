@@ -622,6 +622,20 @@ multipagina ora forza lang=it via initScript) · tsc pulito · next lint
 pulito (rimossi disable-comment orfani; resta solo il warning
 preesistente no-img-element) · bun run build ok.
 
+**Fix post-release 2 (screenshot di Marco): contenuto sidebar fuori
+misura.** Il viewport della ScrollArea Radix/shadcn ha un child interno
+`display:table; min-width:100%`: basta UN discendente con min-content
+largo (es. Button shadcn = whitespace-nowrap con etichetta lunga, input
+con larghezza intrinseca) e la "tabella" si allarga oltre i 360px → tutto
+il contenuto tagliato. Doppio fix: (1) sistemico in
+components/ui/scroll-area.tsx → viewport child forzato a
+`[&>div]:!block [&>div]:!min-w-0` (nessuna ScrollArea orizzontale
+nell'app, verificato); (2) i Toggle di settings-sidebar ora
+`whitespace-normal h-auto` così le etichette lunghe vanno a capo.
+Verifica strumentale: 0 elementi sbordanti su TUTTE le 11 sidebar a
+viewport 530px e 1280px. REGOLA: mai testi lunghi dentro Button shadcn
+senza whitespace-normal.
+
 **Fix post-release (screenshot di Marco): lingua mista nei nomi pagina.**
 UI inglese ma miniatura "Pagina 1": il nome default era SALVATO
 localizzato nel JSON. Ora i nomi automatici non si salvano ("" nei dati),

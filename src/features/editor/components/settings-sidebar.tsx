@@ -46,13 +46,17 @@ const Toggle = ({
     variant="outline"
     onClick={onClick}
     className={cn(
-      "w-full justify-start gap-2 font-normal",
+      // whitespace-normal + h-auto: le etichette lunghe vanno a capo invece
+      // di dettare la larghezza minima del pulsante (il whitespace-nowrap
+      // di default del Button gonfiava il contenuto della sidebar oltre i
+      // 360px — bug "box fuori misura" segnalato da Marco, 17/7)
+      "w-full justify-start gap-2 font-normal whitespace-normal h-auto min-h-10 py-2 text-left",
       on && "border-primary/60 bg-primary/5 text-primary",
     )}
   >
-    <Icon className="size-4" />
-    <span className="flex-1 text-left">{children}</span>
-    {on && <Check className="size-4" />}
+    <Icon className="size-4 shrink-0" />
+    <span className="flex-1 text-left min-w-0">{children}</span>
+    {on && <Check className="size-4 shrink-0" />}
   </Button>
 );
 
