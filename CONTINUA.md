@@ -1,7 +1,10 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 16 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 17 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
+> NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
+> Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
+> aggiunte in en.ts + it.ts, MAI hardcoded.
 
 ## Cos'è
 **Immaginia** (immaginia.vercel.app → futuro immaginia.com): editor grafico web
@@ -530,6 +533,94 @@ corretti e verificati:
 
 `tsc --noEmit` e `bun run build` puliti dopo entrambe le correzioni
 (stesso unico warning preesistente e non correlato su image-sidebar.tsx).
+
+## Fatto (17/7/2026) — Sprint "parità LidoJS" + INGLESE NATIVO (richiesta diretta di Marco)
+Marco ha confrontato demo.lidojs.com col nostro editor ("Cavolo quanto mi
+hai deluso"): frame porta-immagine assenti, shape library povera, testi
+stilizzati assenti, QR senza cornici, template poco professionali. Più:
+"il progetto doveva essere in inglese, nativo, con switch lingua". Fatto
+TUTTO in questa sessione:
+
+1. **Analisi demo.lidojs.com** (richiesta esplicita "a quali immagini si
+   collega"): il frontend open-source carica TUTTO il catalogo da un
+   backend privato (`axios.defaults.baseURL = process.env.API_ENDPOINT`,
+   endpoint /images /frames /graphics /templates /texts — l'endpoint è
+   "cotto" nel bundle deployato e il dominio api.lidojs.com nemmeno
+   risolve: catalogo NON scaricabile). Foto = **Unsplash** con
+   attribuzione (username/@unsplash + utm_source=lidojs nel codice) — LO
+   STESSO che usiamo noi. Font = S3 pubblico lidojs-fonts + Google Fonts
+   API. Nel repo restano però: le 3 composizioni QR (SVG embedded
+   base64), il catalogo tipi-shape, la struttura dati frame
+   ({img, clipPath, w, h}) e i 3 preset testo base — usati come specifica,
+   geometrie riscritte da zero (il repo resta senza LICENSE).
+2. **#75 Shape + Linee**: catalogo esteso in utils/shapes.ts (frecce 4
+   direzioni, cartello-freccia, chevron, croce, parallelogrammi/trapezi
+   ×2, esagono orizz., ettagono, ottagono, triangolo retto, semicerchio,
+   fumetto) + 14 stili "Linee e frecce" (piena/tratteggiata/puntinata ×
+   terminali freccia/barra/cerchio/quadrato/rombo pieni e outline) come
+   gruppi fabric. Anteprime SVG generate dalla STESSA geometria
+   dell'oggetto (una sola fonte di verità).
+3. **#76 Cornici porta-immagine** (sidebar "Cornici", icona Frame): 8
+   sagome (cerchio, arrotondato, blob, pennellata, arco, stella, cuore,
+   esagono) + **lettere A-Z e cifre 0-9** (path estratti da Montserrat
+   900 con opentype.js: scripts/gen-frame-letters.mjs →
+   data/frame-letters.json). Click = placeholder grigio sul foglio;
+   riempimento immagine "cover" via fabric.Pattern + patternTransform
+   (fillFrameWithImage) da: pulsante nella sidebar Cornici, o click su
+   una foto della sidebar Immagini con cornice selezionata (hint visivo).
+   "Svuota cornice" per tornare al placeholder. Serializzazione
+   VERIFICATA round-trip (pattern + trasformazione + sorgente
+   sopravvivono a save/load; nuove chiavi isFrame/frameId/frameImageSrc
+   in JSON_KEYS). NON confondere con le "cornici mascheranti" (#61,
+   utils/frames.ts, clipPath su immagine esistente): coesistono.
+4. **#77 Preset testo** ("Stili pronti" nella sidebar Testo): 10 stili
+   one-click (outline giallo/rosa, ombra dura verde/retro, neon glow,
+   sticker con paintFirst:stroke, script, elegante spaziato) con
+   anteprime CSS fedeli. Font extra caricati: Montserrat 800/900,
+   Oswald 700, Playfair 700-italic, Poppins 800.
+5. **#78 QR con cornici**: opzione "Cornice" nella sidebar QR — Solo QR /
+   Carta+etichetta (carta nera, riquadro bianco, label) / Badge scuro
+   (QR in negativo bianco-su-nero + freccina + label). Composizioni come
+   gruppi fabric via addQrComposition; etichetta personalizzabile.
+6. **INGLESE NATIVO + switch lingua (i18n completo)**: motore
+   zero-dipendenze in src/lib/i18n (en.ts ~580 chiavi = fonte di verità,
+   it.ts speculare, tipo TranslationKey garantisce la parità). t()
+   globale per toast/utils, useI18n() per componenti
+   (useSyncExternalStore, hydration-safe: primo render sempre EN come il
+   server). Persistenza localStorage `immaginia.lang`; primo accesso =
+   auto-detect browser (it→it, altro→en). **Selettore in
+   Impostazioni** (English/Italiano, data-testid lang-en/lang-it).
+   Migrato TUTTO: 35+ componenti editor, dashboard, auth, modali
+   abbonamento, toast API, use-confirm, categorie sticker, effetti
+   testo, nomi pagina default ("Page 1"/"Pagina 1"), html lang=en,
+   metadata inglesi. Fatto con 5 subagent su file disgiunti + chiavi
+   aggiunte centralmente (protocollo anti-conflitto sui dizionari).
+   Le landing marketing (\_landing.html, \_rs.html) restano italiane di
+   proposito (SEO su route italiane; tradurle romperebbe i replace
+   session-aware — deciso e documentato).
+7. **#79 Template built-in professionali**: 6 design curati costruiti
+   NELL'editor reale via Playwright (font precaricati con
+   document.fonts.load) e salvati come fabric JSON nel repo
+   (data/templates/*.json + thumbnails PNG reali in public/templates/):
+   Mega Sale 1080², Summer Fest poster, Coffee menu 1080×1350, Grow
+   Business 1200×628, Modern Living A4 (usa la cornice ad arco #76 come
+   porta-foto!), Quote post. Sidebar Template = built-in SEMPRE
+   disponibili (anche in demo/offline) + template remoti dal DB in coda
+   (loader/errore solo come nota). Nota: il DB Neon NON è raggiungibile
+   dalla sandbox (host fuori allowlist) — per questo la scelta built-in;
+   il builder è riutilizzabile: /tmp/build_templates.js (rigenerarlo al
+   bisogno, va rilanciato con dev server attivo).
+8. **Hook di test**: window.__ed + window.__fabric esposti SOLO in
+   development (ramo morto in produzione) — servono a tutti i test
+   Playwright e al builder template.
+
+**Verifiche**: test nuove feature 13/13 · i18n 7/7 (default EN, switch
+istantaneo, persistenza, ritorno EN, auto-detect it-IT, zero errori
+hydration) · template 3/3 · regressione multi-pagina 20/20 e race
+switchPage 4/4 (aggiornati i selettori dei test alla UI inglese; il test
+multipagina ora forza lang=it via initScript) · tsc pulito · next lint
+pulito (rimossi disable-comment orfani; resta solo il warning
+preesistente no-img-element) · bun run build ok.
 
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un

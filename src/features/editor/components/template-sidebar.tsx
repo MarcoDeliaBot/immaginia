@@ -13,6 +13,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { ResponseType, useGetTemplates } from "@/features/projects/api/use-get-templates";
+import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -43,11 +44,23 @@ export const TemplateSidebar = ({
     page: "1",
   });
 
+  // Built-in prima (sempre disponibili, anche in demo/offline), poi quelli
+  // remoti dal DB — senza doppioni per id.
+  const templates = [
+    ...BUILTIN_TEMPLATES,
+    ...(data ?? []).filter(
+      (remote) => !BUILTIN_TEMPLATES.some((b) => b.id === remote.id),
+    ),
+  ];
+
   const onClose = () => {
     onChangeActiveTool("select");
   };
 
-  const onClick = async (template: ResponseType["data"][0]) => {
+  const onClick = async (template: {
+    isPro: boolean | null;
+    json: string;
+  }) => {
     if (template.isPro && shouldBlock) {
       triggerPaywall();
       return;
@@ -72,23 +85,11 @@ export const TemplateSidebar = ({
         title={t("templates.title")}
         description={t("templates.desc")}
       />
-      {isLoading && (
-        <div className="flex items-center justify-center flex-1">
-          <Loader className="size-4 text-muted-foreground animate-spin" />
-        </div>
-      )}
-      {isError && (
-        <div className="flex flex-col gap-y-4 items-center justify-center flex-1">
-          <AlertTriangle className="size-4 text-muted-foreground" />
-          <p className="text-muted-foreground text-xs">
-            {t("templates.loadError")}
-          </p>
-        </div>
-      )}
+      {/* I built-in ci sono sempre: loader/errore solo come nota in coda */}
       <ScrollArea>
         <div className="p-4">
           <div className="grid grid-cols-2 gap-4">
-            {data && data.map((template) => {
+            {templates.map((template) => {
               return (
                 <button
                   style={{ 
@@ -118,6 +119,19 @@ export const TemplateSidebar = ({
               )
             })}
           </div>
+          {isLoading && (
+            <div className="flex items-center justify-center py-4">
+              <Loader className="size-4 text-muted-foreground animate-spin" />
+            </div>
+          )}
+          {isError && (
+            <div className="flex items-center justify-center gap-x-2 py-4">
+              <AlertTriangle className="size-3.5 text-muted-foreground" />
+              <p className="text-muted-foreground text-xs">
+                {t("templates.loadError")}
+              </p>
+            </div>
+          )}
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

@@ -147,11 +147,13 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     return () => window.removeEventListener("paste", onPaste);
   }, [editor]);
 
-  // Hook di test (solo sviluppo): espone l'editor agli script Playwright.
-  // In produzione NODE_ENV è inlined a "production" → ramo morto, eliminato.
+  // Hook di test (solo sviluppo): espone editor e fabric agli script
+  // Playwright (anche il builder dei template built-in). In produzione
+  // NODE_ENV è inlined a "production" → ramo morto, eliminato.
   useEffect(() => {
     if (process.env.NODE_ENV === "development" && editor) {
       (window as any).__ed = editor;
+      (window as any).__fabric = fabric;
     }
   }, [editor]);
 
