@@ -671,12 +671,18 @@ Sessione dopo le lamentele di Marco su OAuth e template.
    DM Serif Text, Bodoni Moda, Arbutus Slab, Copse, Platypi, Scope One,
    Monomakh. Verificati caricati+renderizzati in fabric.
 
-REPO NUOVE segnalate da Marco (17/7) — licenze verificate, DA FARE:
-- **#119 presenton** (github.com/presenton/presenton, Apache-2.0): generatore
-  presentazioni AI. Stack DIVERSO dal nostro (Next+FastAPI Python+Electron):
-  non è copia-incolla, è architettura da studiare per la roadmap #20
-  "presentazioni". Realisticamente portabile: logica layout slide, prompt,
-  export PPTX. Build grosso, multi-sessione.
+REPO NUOVE segnalate da Marco (17/7) — licenze verificate:
+- **#119 presenton → PRESENTAZIONI AI FATTE** (17/7): non portato il loro
+  stack Python, ricostruito nel NOSTRO motore. src/features/editor/utils/
+  deck.ts: argomento → deck di slide 1920×1080 come pagine multi-pagina
+  vere e modificabili. 4 tipi slide (title/content/section/closing),
+  palette+font per stile. Endpoint /deck-outline (OpenRouter :free) +
+  fallback locale deterministico (funziona in demo). Voce "Presentazione
+  AI" nell'hub AI. Test 7/7. TRUCCO CHIAVE riusabile: buildDeck sfrutta che
+  switchPage verso pagina VUOTA è SINCRONO (ramo createWorkspace) per
+  costruire N pagine in modo deterministico senza race. Prossimi passi
+  possibili V2: export PPTX vero (ora esporti come PDF multi-pagina già
+  esistente), più layout, immagini AI per slide.
 - **#120 Avnac-Studio** (github.com/striker561/Avnac-Studio, MIT, branch
   studio): design canvas React+Fabric.js (stesso motore nostro!) desktop
   Wails/Go. Clonato in repos/avnac. Da ispezionare per feature portabili
