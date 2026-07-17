@@ -10,7 +10,11 @@ import {
 } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
-import { MAX_PAGES, renderPageThumbnail } from "@/features/editor/utils/pages";
+import {
+  MAX_PAGES,
+  pageDisplayName,
+  renderPageThumbnail,
+} from "@/features/editor/utils/pages";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -112,6 +116,9 @@ export const PageStrip = ({ editor }: PageStripProps) => {
       <div className="flex items-end gap-x-2 py-2">
         {pages.map((p, i) => {
           const isActive = p.id === activeId;
+          // nome automatico → etichetta nella lingua corrente, in base
+          // alla posizione (fix lingua mista "Pagina 1" con UI inglese)
+          const displayName = pageDisplayName(p.name, i);
           return (
             <div key={p.id} className="group relative shrink-0 flex flex-col items-center">
               <button
@@ -136,7 +143,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={thumbs[p.id]}
-                    alt={p.name}
+                    alt={displayName}
                     className="w-full h-full object-contain bg-[repeating-conic-gradient(#f3f4f6_0%_25%,white_0%_50%)] bg-[length:8px_8px]"
                   />
                 ) : (
@@ -167,12 +174,12 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 />
               ) : (
                 <span
-                  onDoubleClick={() => startRename(p.id, p.name)}
+                  onDoubleClick={() => startRename(p.id, displayName)}
                   title={t("layers.renameHint")}
                   data-testid="page-name-label"
                   className="mt-1 text-[10px] text-muted-foreground truncate max-w-full"
                 >
-                  {p.name}
+                  {displayName}
                 </span>
               )}
 
@@ -187,7 +194,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start" className="w-48">
-                  <DropdownMenuItem onClick={() => startRename(p.id, p.name)}>
+                  <DropdownMenuItem onClick={() => startRename(p.id, displayName)}>
                     {t("pages.rename")}
                   </DropdownMenuItem>
                   <DropdownMenuItem

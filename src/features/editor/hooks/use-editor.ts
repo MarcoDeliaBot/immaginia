@@ -45,6 +45,7 @@ import {
   createWorkspace,
   normalizeProjectJson,
   serializePages,
+  isAutoPageName,
 } from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
 import {
@@ -1092,7 +1093,9 @@ const buildEditor = ({
       const id = newPageId();
       pagesRef.current = [
         ...pagesRef.current,
-        { id, name: `${t("pages.page")} ${pagesRef.current.length + 1}`, json: "" },
+        // name "" = automatico: etichetta localizzata calcolata al render
+        // (pageDisplayName) — mai stringhe localizzate nel JSON salvato
+        { id, name: "", json: "" },
       ];
       switchPage(id);
       return true;
@@ -1133,15 +1136,24 @@ const buildEditor = ({
           : source.json;
 
       const next = [...pagesRef.current];
-      const newPage = { id: newPageId(), name: `${source.name} ${t("pages.copySuffix")}`, json };
+      // la copia di una pagina con nome automatico resta automatica
+      // (l'etichetta segue la posizione); solo i nomi custom prendono
+      // il suffisso "(copy)"/"(copia)"
+      const newPage = {
+        id: newPageId(),
+        name: isAutoPageName(source.name)
+          ? ""
+          : `${source.name} ${t("pages.copySuffix")}`,
+        json,
+      };
       next.splice(idx + 1, 0, newPage);
       pagesRef.current = next;
       switchPage(newPage.id);
       return true;
     },
     renamePage: (id: string, name: string) => {
+      // stringa vuota = torna al nome automatico (etichetta localizzata)
       const trimmed = name.trim();
-      if (!trimmed) return;
       pagesRef.current = pagesRef.current.map((p) =>
         p.id === id ? { ...p, name: trimmed } : p,
       );

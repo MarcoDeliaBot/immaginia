@@ -30,6 +30,24 @@ const newId = newPageId;
 // uno anche più basso su alcuni progetti).
 export const MAX_PAGES = 30;
 
+// ── Nomi pagina automatici e localizzati (fix lingua mista, 17/7) ────────
+// Un nome è "automatico" se è vuoto O se combacia col vecchio default
+// salvato nei progetti esistenti ("Pagina 3", "Page 3"): in quel caso la
+// UI mostra l'etichetta nella lingua CORRENTE, calcolata dalla posizione.
+// Un nome scritto dall'utente (qualsiasi altra stringa) resta intoccato.
+// Effetto collaterale voluto: se un utente rinomina una pagina proprio
+// "Page 2", torna un'etichetta automatica — comportamento auto-sanante.
+export const isAutoPageName = (name: string | null | undefined): boolean =>
+  !name || !name.trim() || /^(pagina|page)\s*\d*$/i.test(name.trim());
+
+/** Nome da MOSTRARE per una pagina: quello custom, o l'etichetta
+ *  localizzata "Page N"/"Pagina N" in base alla posizione corrente. */
+export const pageDisplayName = (
+  name: string | null | undefined,
+  index: number,
+): string =>
+  isAutoPageName(name) ? `${t("pages.page")} ${index + 1}` : (name as string).trim();
+
 /**
  * MULTI-PAGINA (#35) — NESSUNA migrazione del database. Il campo esistente
  * `project.json` (text, NOT NULL) continua a essere l'UNICA fonte: qui lo
@@ -52,7 +70,11 @@ export function normalizeProjectJson(raw: string | undefined): {
 } {
   const soloPage = (json: string) => {
     const id = newId();
-    return { pages: [{ id, name: `${t("pages.page")} 1`, json }], activePageId: id };
+    // name vuoto = nome AUTOMATICO: l'etichetta localizzata ("Page 1" /
+    // "Pagina 1") viene calcolata al render da pageDisplayName, così il
+    // cambio lingua si riflette subito e nessuna stringa localizzata
+    // finisce baked nel JSON salvato.
+    return { pages: [{ id, name: "", json }], activePageId: id };
   };
 
   if (!raw || !raw.trim()) {
@@ -74,9 +96,11 @@ export function normalizeProjectJson(raw: string | undefined): {
     Array.isArray(parsed.pages) &&
     parsed.pages.length > 0
   ) {
-    const pages: PageState[] = parsed.pages.map((p: any, i: number) => ({
+    const pages: PageState[] = parsed.pages.map((p: any) => ({
       id: typeof p?.id === "string" && p.id ? p.id : newId(),
-      name: typeof p?.name === "string" && p.name ? p.name : `${t("pages.page")} ${i + 1}`,
+      // il nome salvato si conserva tale e quale; se manca resta ""
+      // (= automatico, localizzato al render da pageDisplayName)
+      name: typeof p?.name === "string" ? p.name : "",
       json: typeof p?.json === "string" ? p.json : "",
     }));
     const activePageId = pages.some((p) => p.id === parsed.activePageId)
