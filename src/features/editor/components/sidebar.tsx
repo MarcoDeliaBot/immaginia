@@ -12,6 +12,7 @@ import {
   Sparkles,
   Sticker,
   Type,
+  Waves,
 } from "lucide-react";
 
 import { ActiveTool } from "@/features/editor/types";
@@ -56,6 +57,12 @@ export const Sidebar = ({
           label={t("rail.shapes")}
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
+        />
+        <SidebarItem
+          icon={Waves}
+          label={t("rail.decor")}
+          isActive={activeTool === "decor"}
+          onClick={() => onChangeActiveTool("decor")}
         />
         <SidebarItem
           icon={Frame}

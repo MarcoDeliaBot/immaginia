@@ -154,6 +154,7 @@ export const colors = [
 export type ActiveTool =
   | "select"
   | "shapes"
+  | "decor"
   | "stickers"
   | "text"
   | "images"
@@ -427,6 +428,8 @@ export interface Editor {
   // Catalogo forme e linee (#75)
   addCatalogShape: (id: string) => void;
   addStyledLine: (styleId: string) => void;
+  // Elements decorativi (blob, onde, coriandoli, badge, splash, angoli)
+  addDecorElement: (id: string) => void;
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;

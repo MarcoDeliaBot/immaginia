@@ -8,6 +8,7 @@ export const en = {
   "rail.images": "Images",
   "rail.text": "Text",
   "rail.shapes": "Shapes",
+  "rail.decor": "Decor",
   "rail.frames": "Frames",
   "rail.stickers": "Stickers",
   "rail.draw": "Draw",
@@ -97,6 +98,16 @@ export const en = {
   // ── Frames sidebar ──
   "frames.title": "Frames",
   "frames.desc": "Shapes to fill with your photos",
+
+  // ── Decor sidebar ──
+  "decor.title": "Decor",
+  "decor.desc": "Blobs, waves, confetti, badges and more",
+  "decor.cat.blobs": "Blobs",
+  "decor.cat.waves": "Waves",
+  "decor.cat.confetti": "Confetti",
+  "decor.cat.badges": "Badges & ribbons",
+  "decor.cat.splash": "Splashes",
+  "decor.cat.corners": "Corners",
   "frames.fill": "Fill the selected frame with a photo",
   "frames.select": "Select a frame on the page to fill it",
   "frames.clear": "Empty the frame",

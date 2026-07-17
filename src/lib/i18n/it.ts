@@ -9,6 +9,7 @@ export const it: Record<TranslationKey, string> = {
   "rail.images": "Immagini",
   "rail.text": "Testo",
   "rail.shapes": "Forme",
+  "rail.decor": "Decori",
   "rail.frames": "Cornici",
   "rail.stickers": "Sticker",
   "rail.draw": "Disegna",
@@ -98,6 +99,16 @@ export const it: Record<TranslationKey, string> = {
   // ── Sidebar Cornici ──
   "frames.title": "Cornici",
   "frames.desc": "Sagome da riempire con le tue foto",
+
+  // ── Sidebar Decori ──
+  "decor.title": "Decori",
+  "decor.desc": "Blob, onde, coriandoli, badge e altro",
+  "decor.cat.blobs": "Blob",
+  "decor.cat.waves": "Onde",
+  "decor.cat.confetti": "Coriandoli",
+  "decor.cat.badges": "Badge e nastri",
+  "decor.cat.splash": "Schizzi",
+  "decor.cat.corners": "Angoli",
   "frames.fill": "Riempi la cornice selezionata con una foto",
   "frames.select": "Seleziona una cornice sul foglio per riempirla",
   "frames.clear": "Svuota cornice",

@@ -53,6 +53,7 @@ import {
   LINE_CATALOG,
   LineMarker,
 } from "@/features/editor/utils/shapes";
+import { DECOR_CATALOG } from "@/features/editor/utils/decor";
 import {
   getFrameDef,
   FRAME_PLACEHOLDER_FILL,
@@ -1657,6 +1658,28 @@ const buildEditor = ({
             common,
           )
         : new fabric.Path(def.path!, common);
+      addToCanvas(object);
+    },
+    // ── Elements decorativi (blob, onde, coriandoli, badge, splash, angoli):
+    // geometrie generate da noi in decor.ts — un path = oggetto singolo
+    // ricolorabile; più path = gruppo (i pezzi con fill proprio, tipo le
+    // pieghe scure dei nastri, restano fissi) ──────────────────────────────
+    addDecorElement: (id: string) => {
+      const def = DECOR_CATALOG.find((d) => d.id === id);
+      if (!def) return;
+      const parts = def.paths.map(
+        (p) =>
+          new fabric.Path(p.d, {
+            fill: p.fill ?? def.defaultFill,
+          }),
+      );
+      let object: fabric.Object;
+      if (parts.length === 1) {
+        parts[0].set({ name: "decor" });
+        object = parts[0];
+      } else {
+        object = new fabric.Group(parts, { name: "decor" });
+      }
       addToCanvas(object);
     },
     // ── Linee e frecce con terminali (#75) ────────────────────────────────
