@@ -32,3 +32,17 @@
 @import "@fontsource/oswald/700.css";
 @import "@fontsource/playfair-display/700-italic.css";
 @import "@fontsource/poppins/800.css";
+
+/* #80 — famiglie editoriali/display (font open OFL, stessi che usa Kanva;
+   presi dalla loro fonte legale su fontsource, non dalla repo) */
+@import "@fontsource/dm-serif-text/400.css";
+@import "@fontsource/dm-serif-text/400-italic.css";
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/700.css";
+@import "@fontsource/bodoni-moda/900.css";
+@import "@fontsource/arbutus-slab/400.css";
+@import "@fontsource/copse/400.css";
+@import "@fontsource/platypi/400.css";
+@import "@fontsource/platypi/700.css";
+@import "@fontsource/scope-one/400.css";
+@import "@fontsource/monomakh/400.css";
