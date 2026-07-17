@@ -11,6 +11,14 @@ import growBusiness from "./templates/grow-business.json";
 import modernLiving from "./templates/modern-living.json";
 import summerFest from "./templates/summer-fest.json";
 import quotePost from "./templates/quote-post.json";
+// I 4 seguenti derivano da Davronov-Alimardon/canva-clone (Apache-2.0,
+// vedi THIRD-PARTY-NOTICES.md). Adattamenti: l'immagine di car-sale
+// (hostata sull'account UploadThing dell'autore, non affidabile) è stata
+// sostituita con una nostra cornice porta-foto full-page.
+import dvCarSale from "./templates/davronov-car-sale.json";
+import dvComingSoon from "./templates/davronov-coming-soon.json";
+import dvFlashSale from "./templates/davronov-flash-sale.json";
+import dvTravel from "./templates/davronov-travel.json";
 
 export type BuiltinTemplate = {
   id: string;
@@ -78,5 +86,41 @@ export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
     height: 1080,
     isPro: false,
     thumbnailUrl: "/templates/quote-post.png",
+  },
+  {
+    id: "builtin-dv-flash-sale",
+    name: "Flash Sale — poster",
+    json: asJson(dvFlashSale),
+    width: 900,
+    height: 1200,
+    isPro: false,
+    thumbnailUrl: "/templates/davronov-flash-sale.png",
+  },
+  {
+    id: "builtin-dv-car-sale",
+    name: "Car Sale — poster",
+    json: asJson(dvCarSale),
+    width: 900,
+    height: 1200,
+    isPro: false,
+    thumbnailUrl: "/templates/davronov-car-sale.png",
+  },
+  {
+    id: "builtin-dv-travel",
+    name: "Travel — poster",
+    json: asJson(dvTravel),
+    width: 900,
+    height: 1200,
+    isPro: false,
+    thumbnailUrl: "/templates/davronov-travel.png",
+  },
+  {
+    id: "builtin-dv-coming-soon",
+    name: "Coming Soon — poster",
+    json: asJson(dvComingSoon),
+    width: 900,
+    height: 1200,
+    isPro: false,
+    thumbnailUrl: "/templates/davronov-coming-soon.png",
   },
 ];
