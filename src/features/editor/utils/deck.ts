@@ -303,6 +303,19 @@ export const buildDeck = (editor: Editor, spec: DeckSpec) => {
   // 1) formato 16:9
   editor.changeSize({ width: DECK_W, height: DECK_H });
 
+  // 1b) FIX allineamento slide (Marco 17/7): changeSize ridimensiona il
+  // workspace ESISTENTE senza ricentrarlo, quindi la slide 1 resta
+  // all'origine del vecchio formato; le slide successive nascono invece
+  // da createWorkspace che le CENTRA (canvas.centerObject). Origini diverse
+  // = slide 2..N sembrano spostate rispetto alla 1. Ricentriamo la slide 1
+  // ESATTAMENTE come farà createWorkspace, così tutte le pagine condividono
+  // la stessa origine.
+  const ws0 = editor.getWorkspace() as fabric.Rect | undefined;
+  if (ws0) {
+    canvas.centerObject(ws0);
+    ws0.setCoords();
+  }
+
   // 2) svuota la pagina corrente → diventa la slide 1
   canvas
     .getObjects()
