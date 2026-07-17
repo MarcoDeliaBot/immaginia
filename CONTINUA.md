@@ -648,6 +648,46 @@ vuoto = torna automatico. REGOLA per il futuro: MAI salvare stringhe
 localizzate nei dati progetto — localizzare solo al render. Test
 dedicati 10/10 + regressioni 20/20 e 4/4.
 
+## Fatto (17/7/2026) — Davronov templates, login social intelligente, font Kanva
+Sessione dopo le lamentele di Marco su OAuth e template.
+1. **4 template da Davronov-Alimardon/canva-clone (Apache-2.0)**: Flash
+   Sale, Car Sale, Travel, Coming Soon (900x1200), convertiti in built-in
+   (data/templates/davronov-*.json), ora 10 template totali. Car Sale:
+   l'immagine di sfondo era su un bucket UploadThing privato dell'autore →
+   sostituita con nostra cornice porta-foto (#76). THIRD-PARTY-NOTICES.md
+   con attribuzione Apache §4. Anteprime renderizzate nel nostro editor.
+2. **Login Google/GitHub — diagnosi definitiva**: il nostro codice OAuth è
+   GIÀ identico a quello di Davronov/cloni funzionanti. NON manca codice:
+   mancano le CHIAVI OAuth reali (nel .env sono "placeholder"). Solo Marco
+   può crearle (app OAuth legate al suo account Google/GitHub). Guida
+   completa in docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md con redirect URI ESATTI
+   (.../api/auth/callback/google|github) e nomi env. Miglioria shippata:
+   use-oauth-providers.ts interroga /api/auth/providers → i bottoni social
+   compaiono SOLO se il provider è configurato (niente bottone morto), si
+   accendono da soli quando Marco aggiunge le chiavi su Vercel (zero
+   deploy). Verificato: con env=placeholder i bottoni sono nascosti.
+3. **7 font editoriali OFL "di Kanva"**: Kanva non ha licenza (no copia),
+   ma i suoi font sono Google Fonts SIL OFL → presi da fontsource (legale):
+   DM Serif Text, Bodoni Moda, Arbutus Slab, Copse, Platypi, Scope One,
+   Monomakh. Verificati caricati+renderizzati in fabric.
+
+REPO NUOVE segnalate da Marco (17/7) — licenze verificate, DA FARE:
+- **#119 presenton** (github.com/presenton/presenton, Apache-2.0): generatore
+  presentazioni AI. Stack DIVERSO dal nostro (Next+FastAPI Python+Electron):
+  non è copia-incolla, è architettura da studiare per la roadmap #20
+  "presentazioni". Realisticamente portabile: logica layout slide, prompt,
+  export PPTX. Build grosso, multi-sessione.
+- **#120 Avnac-Studio** (github.com/striker561/Avnac-Studio, MIT, branch
+  studio): design canvas React+Fabric.js (stesso motore nostro!) desktop
+  Wails/Go. Clonato in repos/avnac. Da ispezionare per feature portabili
+  (proxy media, Unsplash, tool canvas). Codice MIT riusabile con
+  attribuzione.
+- **Kanva** (github.com/Ajinkya51572Jadhav/Kanva): NESSUNA licenza → come
+  lidojs, solo ispirazione. Clonato in repos/kanva. Font già presi (via
+  OFL). I "banner" sono PNG raster senza provenienza (NON usabili) +
+  composizioni Konva (rect+text) = come i nostri template. "Elements" da
+  ricreare nostri se servono. Regola: mai i loro asset raster.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
   progetto vero (non /demo), ricarica il browser, conferma che il
