@@ -622,6 +622,18 @@ multipagina ora forza lang=it via initScript) · tsc pulito · next lint
 pulito (rimossi disable-comment orfani; resta solo il warning
 preesistente no-img-element) · bun run build ok.
 
+**Fix post-release (screenshot di Marco): lingua mista nei nomi pagina.**
+UI inglese ma miniatura "Pagina 1": il nome default era SALVATO
+localizzato nel JSON. Ora i nomi automatici non si salvano ("" nei dati),
+l'etichetta si calcola al render (pages.ts → isAutoPageName +
+pageDisplayName, regex /^(pagina|page)\s*\d*$/i) in base a posizione e
+lingua corrente. Retrocompatibile coi progetti esistenti ("Pagina N"
+salvato = riconosciuto automatico) senza toccare il DB; nomi custom
+intoccati; duplica: auto resta auto, custom prende "(copy)"; rinomina a
+vuoto = torna automatico. REGOLA per il futuro: MAI salvare stringhe
+localizzate nei dati progetto — localizzare solo al render. Test
+dedicati 10/10 + regressioni 20/20 e 4/4.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
   progetto vero (non /demo), ricarica il browser, conferma che il
