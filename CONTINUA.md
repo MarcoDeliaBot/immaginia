@@ -723,7 +723,13 @@ REPO NUOVE segnalate da Marco (17/7) — licenze verificate:
 - **#39-42 Business** (cartelle/team/pipeline: servono migrazioni DB —
   pattern collaudato: rotta one-shot con chiave → deploy → chiamata → rimozione).
 - **#53 cronologia versioni** (tabella snapshots) · **#36 tema scuro** ·
-  **#20 presentazioni** · **#9 video** (Tappa 3).
+  **#9 video** (Tappa 3).
+- **#20 presentazioni V2**: export PPTX vero (ora si esporta come PDF
+  multi-pagina già esistente), più layout di slide, immagine AI di
+  copertina, "modalità presentatore". La V1 è FATTA (17/7).
+- **Elements decorativi (stile Kanva)**: libreria di decori vettoriali
+  nostri (blob, onde, coriandoli, badge, splash) — i loro asset raster non
+  sono usabili (no licenza), da ricreare generici.
 
 ## Servono le mani di MARCO (non fare da soli)
 - `RESEND_API_KEY` su Vercel → attiva le email di recupero password
