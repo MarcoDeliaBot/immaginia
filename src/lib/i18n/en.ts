@@ -435,6 +435,7 @@ export const en = {
   "navbar.openPdf.pageAdded": "Page 1 of {pages} added to the canvas",
   "navbar.openPdf.added": "PDF added to the canvas",
   "navbar.openPdf.error": "Could not open this PDF",
+  "navbar.new.desc": "A blank page in a fresh project",
   "navbar.open.desc": "Resume a previously saved project (.json)",
   "navbar.openPdf": "Open PDF",
   "navbar.openPdf.desc": "The first page becomes an image on the canvas",

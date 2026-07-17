@@ -416,6 +416,15 @@ const buildEditor = ({
       }
       activePageIdRef.current = id;
       save(true); // persiste l'intero array pagine, non tocca l'undo
+      // FIX definitivo allineamento pagine (Marco 17/7, secondo giro): la
+      // vista deve RI-CENTRARSI sul workspace della pagina appena aperta.
+      // Senza questo, se le pagine hanno origini diverse salvate nei dati
+      // (tutti i deck/progetti creati prima del fix di buildDeck), il
+      // viewport resta puntato sull'origine della pagina precedente e la
+      // nuova pagina appare spostata — e ogni nuovo elemento (es. frecce),
+      // centrato sul VERO workspace, sembra atterrare fuori posto.
+      // autoZoom cura anche i progetti vecchi, senza toccare i dati.
+      autoZoom();
       firePagesChanged();
     };
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
 import {
@@ -8,6 +9,7 @@ import {
   Download,
   FileImage,
   FileJson,
+  FilePlus2,
   FileText,
   Loader,
   MousePointerClick,
@@ -23,6 +25,7 @@ import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 import { toast } from "sonner";
 
 import { UserButton } from "@/features/auth/components/user-button";
+import { useCreateProject } from "@/features/projects/api/use-create-project";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { Logo } from "@/features/editor/components/logo";
@@ -155,7 +158,36 @@ export const Navbar = ({
   onRename,
 }: NavbarProps) => {
   const { t } = useI18n();
+  const router = useRouter();
+  const createProject = useCreateProject();
   const [name, setName] = useState(defaultName ?? t("dash.untitled"));
+
+  // Nuovo progetto (richiesta di Marco 17/7: "il tasto NUOVO dove sta?"):
+  // stessa logica del banner della dashboard. In /demo non c'è un account
+  // → si passa dalla registrazione (il demo non salva comunque nulla).
+  const onNewProject = () => {
+    if (id === "demo") {
+      router.push("/sign-up");
+      return;
+    }
+    createProject.mutate(
+      {
+        name: t("dash.untitled"),
+        json: "",
+        width: 900,
+        height: 1200,
+      },
+      {
+        onSuccess: ({ data }) => {
+          router.push(`/editor/${data.id}`);
+        },
+        onError: () => {
+          toast.error(t("toast.projectCreateFailed"));
+        },
+      },
+    );
+  };
+
   const data = useMutationState({
     filters: {
       mutationKey: ["project", { id }],
@@ -232,6 +264,15 @@ export const Navbar = ({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="min-w-72 p-1.5">
+            <MenuRow
+              icon={FilePlus2}
+              bg="bg-primary/10"
+              fg="text-primary"
+              title={t("navbar.new")}
+              description={t("navbar.new.desc")}
+              onClick={onNewProject}
+            />
+            <DropdownMenuSeparator />
             <MenuRow
               icon={FileJson}
               bg="bg-slate-100"

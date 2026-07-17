@@ -436,6 +436,7 @@ export const it: Record<TranslationKey, string> = {
   "navbar.openPdf.pageAdded": "Pagina 1 di {pages} aggiunta al foglio",
   "navbar.openPdf.added": "PDF aggiunto al foglio",
   "navbar.openPdf.error": "Non sono riuscito ad aprire questo PDF",
+  "navbar.new.desc": "Un foglio bianco in un progetto nuovo",
   "navbar.open.desc": "Riprendi un progetto salvato in precedenza (.json)",
   "navbar.openPdf": "Apri PDF",
   "navbar.openPdf.desc": "La prima pagina diventa un'immagine sul foglio",
