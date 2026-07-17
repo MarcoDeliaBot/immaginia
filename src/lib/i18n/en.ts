@@ -33,6 +33,7 @@ export const en = {
   // ── Navbar ──
   "navbar.file": "File",
   "navbar.new": "New project",
+  "navbar.newShort": "New",
   "navbar.open": "Open",
   "navbar.saved": "Saved",
   "navbar.saveFailed": "Save failed",

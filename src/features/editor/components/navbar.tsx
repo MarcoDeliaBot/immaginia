@@ -291,6 +291,21 @@ export const Navbar = ({
             />
           </DropdownMenuContent>
         </DropdownMenu>
+        {/* Tasto NUOVO sempre visibile (Marco, 17/7: non lo trovava nel
+            menu File → deve stare in bella vista, come su Canva) */}
+        <Hint label={t("navbar.new.desc")} side="bottom" sideOffset={10}>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-x-1.5 border-primary/40 text-primary hover:bg-primary/10 hover:text-primary"
+            onClick={onNewProject}
+            disabled={createProject.isPending}
+            data-testid="navbar-new"
+          >
+            <FilePlus2 className="size-4" />
+            {t("navbar.newShort")}
+          </Button>
+        </Hint>
         <Separator orientation="vertical" className="mx-2" />
         <Hint label={t("navbar.select")} side="bottom" sideOffset={10}>
           <Button
