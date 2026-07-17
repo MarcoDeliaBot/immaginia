@@ -1692,11 +1692,18 @@ const buildEditor = ({
               inset: SW / 2,
             };
           case "bar":
+            // Path, NON fabric.Line: Line piazza il tratto sfalsato di
+            // strokeWidth/2 rispetto ai Path (bug segnalato da Marco:
+            // "il tratto non va al centro della freccia", misurato 3,5px)
             return {
-              obj: new fabric.Line([x, -s * 0.55, x, s * 0.55], {
-                stroke: color,
-                strokeWidth: SW,
-              }),
+              obj: new fabric.Path(
+                `M ${x} ${-s * 0.55} L ${x} ${s * 0.55}`,
+                {
+                  fill: "",
+                  stroke: color,
+                  strokeWidth: SW,
+                },
+              ),
               inset: 0,
             };
           case "circle":
@@ -1719,10 +1726,14 @@ const buildEditor = ({
           case "square-outline": {
             const side = s * 0.8;
             const outline = type === "square-outline";
+            // per i Rect fabric tratta left/top come angolo del bbox CON
+            // stroke: senza questa compensazione il quadrato outline
+            // finiva (SW-2)/2 px più in basso del tratto (misurato 2,5px)
+            const so = outline ? (SW - 2) / 2 : 0;
             return {
               obj: new fabric.Rect({
-                left: x - side / 2,
-                top: -side / 2,
+                left: x - side / 2 - so,
+                top: -side / 2 - so,
                 width: side,
                 height: side,
                 fill: outline ? "#ffffff" : color,
@@ -1760,9 +1771,15 @@ const buildEditor = ({
 
       const start = mk(def.start, "start");
       const end = mk(def.end, "end");
-      const line = new fabric.Line(
-        [start.inset, 0, LEN - end.inset, 0],
+      // TRATTO come fabric.Path, NON fabric.Line: Line calcola il proprio
+      // top senza compensare lo strokeWidth, quindi nel gruppo il tratto
+      // finiva strokeWidth/2 (3,5px) più in basso del centro delle punte
+      // — il difetto segnalato tre volte da Marco, misurato al pixel.
+      // Path usa la stessa convenzione dei marcatori: tutto centrato su y=0.
+      const line = new fabric.Path(
+        `M ${start.inset} 0 L ${LEN - end.inset} 0`,
         {
+          fill: "",
           stroke: color,
           strokeWidth: SW,
           ...(def.dash ? { strokeDashArray: def.dash } : {}),

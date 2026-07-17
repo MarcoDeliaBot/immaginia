@@ -30,7 +30,13 @@ Verifica locale: `bun run build` → `bun run start -p 3000` → playwright
 (executablePath /opt/pw-browsers/chromium-*/chrome-linux/chrome) su /demo.
 GOTCHA: textbox JSON richiede `"styles":{}` · `name` interno riservato
 (clip/guide/group/table/chart/vignette) — i nomi utente vanno in `label` ·
-pkill del server: usare pattern `next[-]server` (altrimenti uccide se stesso).
+pkill del server: usare pattern `next[-]server` (altrimenti uccide se stesso) ·
+**MAI fabric.Line dentro gruppi stilizzati**: Line non compensa strokeWidth
+nel top → dentro un Group il tratto finisce SW/2 px più in basso dei fratelli
+Path/Polygon (bug frecce, 3 segnalazioni di Marco). Usare fabric.Path
+(`M x1 0 L x2 0`, fill:"" + stroke). E i Rect/Circle con stroke e left/top
+espliciti: fabric tratta left/top come angolo del bbox CON stroke →
+compensare con -(SW-2)/2. Verifica al pixel: /tmp/measure_arrow_pixels.js.
 
 ## Fatto (16/7/2026) — copertura Canva dal 26% al 52%
 Griglia/retine + righelli + guide (#55) · calamita e allinea/distribuisci (#56)
@@ -693,6 +699,32 @@ REPO NUOVE segnalate da Marco (17/7) — licenze verificate:
   OFL). I "banner" sono PNG raster senza provenienza (NON usabili) +
   composizioni Konva (rect+text) = come i nostri template. "Elements" da
   ricreare nostri se servono. Regola: mai i loro asset raster.
+
+## Fatto (17/7/2026, terza sessione) — fix allineamento definitivi + ROADMAP
+Marco ha segnalato TRE volte (con rabbia crescente) frecce col tratto non
+centrato e slide dei deck disallineate. Diagnosi e fix definitivi:
+1. **Slide deck disallineate**: `changeSize` ridimensiona il workspace senza
+   ricentrarlo (a differenza di `createWorkspace`) → origini miste tra slide.
+   Fix doppio: buildDeck centra il workspace dopo changeSize + `autoZoom()`
+   dentro il finish() di switchPage → OGNI cambio pagina ricentra la vista,
+   il che GUARISCE anche i progetti vecchi con origini sballate baked nei
+   dati (niente migrazione). Test: /tmp/test_align_fix2.js 5/5, spread 0px.
+2. **Tratto freccia non centrato sulle punte** (la vera terza segnalazione):
+   fabric.Line ha un bias di strokeWidth/2 (misurato: 3.50px con SW=7).
+   Fix: shaft e marker "bar" → fabric.Path; marker square-outline →
+   compensazione stroke -(SW-2)/2. Misura al pixel PRIMA/DOPO con
+   /tmp/measure_arrow_pixels.js (toDataURL multiplier 2 + scansione colonne
+   pngjs): 3.50px → 0.00px su 11 stili, 0.25px (subpixel) sui 2 circle.
+   14/14 OK. Vedi GOTCHA in Stack. NOTA: le frecce GIÀ salvate in progetti
+   vecchi restano storte (il difetto è baked nel JSON del gruppo) —
+   cancellarle e riaggiungerle.
+3. **Tasto "New project"** nel menu File (Marco: "Ma il tasto NUOVO dove
+   cazzo sta?"): prima voce, crea progetto 900×1200 e naviga; in /demo
+   porta a /sign-up.
+4. **ROADMAP.md** creata (milestone M1-M4 + tutto il fatto/da fare +
+   tabella "mani di Marco"). Tenerla AGGIORNATA a ogni sessione.
+Regression completa post-fix: nuove feature 13/13, deck 7/7, multipagina
+20/20, align 5/5. Build di produzione ok.
 
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
