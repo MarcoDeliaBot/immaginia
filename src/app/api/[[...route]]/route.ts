@@ -27,6 +27,54 @@ const app = new Hono().basePath("/api");
 
 app.use("*", initAuthConfig(getAuthConfig));
 
+// ── ROTTA DIAGNOSTICA USA-E-GETTA (pattern one-shot: commit A → ispezione →
+// rimozione in commit B). Protetta da chiave. Restituisce SOLO metadati
+// (lunghezze, istogramma tipi), MAI il contenuto del progetto.
+app.get("/debug-project", async (c) => {
+  if (c.req.query("key") !== "imm-dbg-x91kf3q7w2") return c.json({ e: "no" }, 404);
+  const id = c.req.query("id");
+  if (!id) return c.json({ e: "id?" }, 400);
+  const { db } = await import("@/db/drizzle");
+  const { projects: projectsTable } = await import("@/db/schema");
+  const { eq } = await import("drizzle-orm");
+  const rows = await db.select().from(projectsTable).where(eq(projectsTable.id, id));
+  const p: any = rows[0];
+  if (!p) return c.json({ e: "not-found" }, 404);
+  let parsed: any = null; let parseError: string | null = null;
+  try { parsed = JSON.parse(p.json); } catch (err: any) { parseError = String(err?.message || err); }
+  const summarize = (fj: any) => {
+    const objs = Array.isArray(fj?.objects) ? fj.objects : [];
+    const hist: Record<string, number> = {};
+    let maxSrc = 0, clip = 0, pat = 0, grad = 0;
+    const odd: string[] = [];
+    for (const o of objs) {
+      hist[o?.type ?? "?"] = (hist[o?.type ?? "?"] || 0) + 1;
+      if (typeof o?.src === "string" && o.src.length > maxSrc) maxSrc = o.src.length;
+      if (o?.clipPath) clip++;
+      if (o?.fill && typeof o.fill === "object") {
+        if (o.fill.type === "pattern" || o.fill.source) pat++;
+        else grad++;
+      }
+      if (o?.type === "group" && Array.isArray(o.objects))
+        o.objects.forEach((ch: any) => {
+          const k = "g:" + (ch?.type ?? "?");
+          hist[k] = (hist[k] || 0) + 1;
+        });
+      if (!o?.type) odd.push(JSON.stringify(Object.keys(o || {})).slice(0, 120));
+    }
+    return { n: objs.length, hist, maxSrc, clip, pat, grad, odd: odd.slice(0, 3), v: fj?.version };
+  };
+  const pages = parsed
+    ? (Array.isArray(parsed?.pages) ? parsed.pages.map(summarize) : [summarize(parsed)])
+    : null;
+  return c.json({
+    id: p.id, w: p.width, h: p.height,
+    jsonLen: (p.json || "").length, thumbLen: (p.thumbnailUrl || "").length,
+    envelope: parsed ? Object.keys(parsed).slice(0, 12) : null,
+    parseError, pages,
+  });
+});
+
 const routes = app
   .route("/ai", ai)
   .route("/users", users)
