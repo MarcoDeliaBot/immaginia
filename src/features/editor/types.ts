@@ -301,6 +301,10 @@ export interface Editor {
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
+  startShapeCrop: () => boolean;
+  applyShapeCrop: () => void;
+  cancelShapeCrop: () => void;
+  removeShapeCrop: () => void;
   saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)

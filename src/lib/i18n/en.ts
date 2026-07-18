@@ -56,6 +56,9 @@ export const en = {
   "ctx.sendBackwards": "Send backward",
   "ctx.lock": "Lock / Unlock",
   "ctx.setAsBackground": "Set image as background",
+  "ctx.crop": "Crop shape",
+  "ctx.crop.hint": "Adjust the rectangle, then press Enter to crop (Esc to cancel)",
+  "ctx.cropRemove": "Remove crop",
 
   "navbar.present": "Present",
   "navbar.present.desc": "Full-screen slideshow of your pages",

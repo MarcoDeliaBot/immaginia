@@ -1021,3 +1021,15 @@ SINCRONO (+300KB sull'editor, 755kB!). Fix: alias lucide
 async (verificato in app-build-manifest). REGOLA: mai import statici da
 react-icons/tb — solo il dynamic import della libreria.
 Test 4/4 + re-check post-swap. RESTA delle 5 richieste: crop shape.
+
+## Fatto (18/7, diciassettesima) — RITAGLIO SHAPE (richiesta 1: TUTTE E 5 FATTE)
+Tasto destro su una forma → "Ritaglia forma": overlay tratteggiato viola
+regolabile (lockRotation), INVIO applica, ESC annulla. Il clipPath è in
+COORDINATE OGGETTO (invertTransform di calcTransformMatrix + transformPoint
+→ origine centro) quindi il ritaglio SEGUE la forma quando la sposti/scali.
+"Rimuovi ritaglio" nel menu quando clipPath presente. Overlay
+excludeFromExport, stato su canvas.__shapeCrop. Serializza nativo.
+Test 7/7 + menu contestuale 8/8. LE 5 RICHIESTE DI MARCO (18/7) SONO
+TUTTE CONSEGNATE: crop ✓ gradienti ✓ ricerca ✓ DB shape ✓ livelli ✓.
+Prossimi: selezione multipla, pagina Modelli, menu destro V2 (copia stile,
+applica colori, allinea, link, alt), poi Fase 3/4.

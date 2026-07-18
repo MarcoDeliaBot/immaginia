@@ -57,6 +57,9 @@ export const it: Record<TranslationKey, string> = {
   "ctx.sendBackwards": "Porta indietro",
   "ctx.lock": "Blocca / Sblocca",
   "ctx.setAsBackground": "Imposta immagine come sfondo",
+  "ctx.crop": "Ritaglia forma",
+  "ctx.crop.hint": "Regola il rettangolo, poi premi Invio per ritagliare (Esc per annullare)",
+  "ctx.cropRemove": "Rimuovi ritaglio",
 
   "navbar.present": "Presenta",
   "navbar.present.desc": "Le tue pagine a schermo intero",

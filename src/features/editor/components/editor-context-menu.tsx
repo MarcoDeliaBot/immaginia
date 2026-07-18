@@ -4,11 +4,13 @@
 // V1: azioni esistenti cablate + "Imposta immagine come sfondo".
 // V2 (prossima): Copia/Incolla stile, Applica colori, Link, Alt text.
 import { useEffect, useRef } from "react";
+import { toast } from "sonner";
 import {
   ArrowDown,
   ArrowUp,
   Clipboard,
   Copy,
+  Crop,
   ImageIcon,
   Lock,
   Trash,
@@ -120,6 +122,26 @@ export const EditorContextMenu = ({
           <Row icon={ArrowDown} label={t("ctx.sendBackwards")} onClick={() => editor?.sendBackwards()} />
           <Sep />
           <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
+          {!targetIsImage && (
+            <>
+              <Row
+                icon={Crop}
+                label={t("ctx.crop")}
+                testid="ctx-crop"
+                onClick={() => {
+                  if (editor?.startShapeCrop()) toast(t("ctx.crop.hint"));
+                }}
+              />
+              {editor?.canvas.getActiveObject()?.clipPath && (
+                <Row
+                  icon={Crop}
+                  label={t("ctx.cropRemove")}
+                  testid="ctx-crop-remove"
+                  onClick={() => editor?.removeShapeCrop()}
+                />
+              )}
+            </>
+          )}
           {targetIsImage && (
             <>
               <Sep />
