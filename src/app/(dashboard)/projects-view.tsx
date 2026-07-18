@@ -23,7 +23,7 @@ import {
   X,
 } from "lucide-react";
 
-import { useI18n } from "@/lib/i18n";
+import { useI18n, TranslationKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,8 +53,24 @@ export interface ProjectItem {
   thumbnailUrl?: string | null;
   archived?: boolean | null;
   folderId?: string | null;
+  /** Dettagli-card alla Canva (calcolati dal chiamante, zero DB) */
+  pagesCount?: number;
+  folderName?: string | null;
   updatedAt: string | Date;
 }
+
+/** Tipo dedotto dal formato (badge sulla card) — meglio di Canva: automatico */
+export const projectKind = (w: number, h: number): TranslationKey | null => {
+  if (!w || !h) return null;
+  const r = w / h;
+  if (w === 794 && h === 1123) return "dash.preset.a4";
+  if (Math.abs(r - 1) < 0.02) return "dash.preset.post";
+  if (Math.abs(r - 9 / 16) < 0.03) return "dash.preset.story";
+  if (Math.abs(r - 16 / 9) < 0.03) return "dash.preset.presentation";
+  if (Math.abs(r - 1200 / 628) < 0.05) return "dash.preset.card";
+  if (Math.abs(r - 3 / 4) < 0.03) return "dash.preset.poster";
+  return null;
+};
 
 export interface FolderItem {
   id: string;
@@ -443,11 +459,29 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
                 <Menu p={p} />
               </div>
-              <div className="p-3 space-y-0.5">
+              <div className="p-3 space-y-1">
                 <NameBlock p={p} />
                 <p className="text-xs text-muted-foreground">
                   {p.width} × {p.height} px · {when(p.updatedAt)}
                 </p>
+                {/* dettagli alla Canva: tipo, pagine, cartella */}
+                <div className="flex items-center gap-1.5 flex-wrap" data-testid="card-meta">
+                  {projectKind(p.width, p.height) && (
+                    <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-medium">
+                      {t(projectKind(p.width, p.height)!)}
+                    </span>
+                  )}
+                  {(p.pagesCount ?? 1) > 1 && (
+                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium" data-testid="pages-badge">
+                      {t("dash.card.pages", { n: p.pagesCount! })}
+                    </span>
+                  )}
+                  {p.folderName && (
+                    <span className="inline-flex items-center gap-0.5 text-[10px] text-muted-foreground">
+                      <FolderIcon className="size-3" /> {p.folderName}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           ))}

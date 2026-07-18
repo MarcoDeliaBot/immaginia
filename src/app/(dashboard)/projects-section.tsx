@@ -76,9 +76,27 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
 
   const all = (data?.pages ?? []).flatMap((page) => page.data);
   const q = search.trim().toLowerCase();
+  const folderName = new Map(
+    (foldersQuery.data?.data ?? []).map((f) => [f.id, f.name]),
+  );
+  const enriched = all.map((p) => {
+    // numero pagine dal JSON (envelope multi-pagina v2) — zero campi DB
+    let pagesCount = 1;
+    try {
+      const parsed = JSON.parse((p as any).json || "{}");
+      if (Array.isArray(parsed?.pages)) pagesCount = Math.max(1, parsed.pages.length);
+    } catch {
+      /* json vuoto o legacy → 1 pagina */
+    }
+    return {
+      ...p,
+      pagesCount,
+      folderName: p.folderId ? folderName.get(p.folderId) ?? null : null,
+    };
+  });
   const items = q
-    ? all.filter((p) => p.name.toLowerCase().includes(q))
-    : all;
+    ? enriched.filter((p) => p.name.toLowerCase().includes(q))
+    : enriched;
 
   return (
     <div className="space-y-4">

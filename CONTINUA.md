@@ -877,3 +877,13 @@ UNSPLASH_ACCESS_KEY, UPLOADTHING_*, OWNER_EMAILS. In locale .env parziale
 - **#9 VIDEO: fonte principale = OpenCut (github.com/OpenCut-app/OpenCut)**,
   licenza MIT VERIFICATA 17/7 → codice riusabile con attribuzione. Stack
   identico al nostro (Next.js+TS+Bun), elaborazione locale. In ROADMAP.
+
+## Fatto (17/7, ottava sessione) — card alla Canva (dettagli)
+Card progetti con: badge TIPO dedotto dal formato (projectKind in
+projects-view: quadrato→Post, 9:16→Story, 16:9→Presentation, 794×1123→A4,
+3:4→Locandina, 1200×628→Cover), badge "N pagine" (contate dal JSON
+envelope v2 in projects-section, zero campi DB), nome cartella sulla card.
+Test 4/4 + regressioni 5/5 e 11/11. PROSSIMO (in ordine): menu destro V2
+(copia/incolla stile, applica colori, allinea, link, alt), cestino+star
+(servono colonne deletedAt/starred → rotta one-shot come da pattern),
+selezione multipla, pagina Modelli navigabile.

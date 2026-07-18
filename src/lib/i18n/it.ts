@@ -601,6 +601,7 @@ export const it: Record<TranslationKey, string> = {
   "dash.folder.delete.confirm": "Eliminare questa cartella?",
   "dash.folder.delete.desc": "I progetti al suo interno restano e tornano in Tutti i progetti.",
   "dash.empty.folder": "Questa cartella è vuota",
+  "dash.card.pages": "{n} pagine",
   "dash.empty.title": "Ancora nessun progetto",
   "dash.empty.desc": "Scegli un formato qui sopra o parti da un template: il tuo primo progetto è a un clic.",
   "dash.empty.search": "Nessun progetto corrisponde alla ricerca",

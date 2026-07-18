@@ -600,6 +600,7 @@ export const en = {
   "dash.folder.delete.confirm": "Delete this folder?",
   "dash.folder.delete.desc": "Projects inside it are kept and go back to All projects.",
   "dash.empty.folder": "This folder is empty",
+  "dash.card.pages": "{n} pages",
   "dash.empty.title": "No projects yet",
   "dash.empty.desc": "Pick a format above or start from a template: your first project is one click away.",
   "dash.empty.search": "Nothing matches your search",
