@@ -1056,3 +1056,12 @@ NOTA: anonimo dal sandbox = 403 (ZeroGPU vuole auth) → NON testabile qui
 senza token; DA VALIDARE SUL LIVE. Se anche lo Space desse quota-finita,
 opzioni: aspettare reset mensile crediti, o Marco valuta HF PRO (~9$/mese,
 20x crediti) — sua scelta, non nostra spesa di default.
+
+## Fatto (18/7, ventesima) — SELEZIONE MULTIPLA dashboard (Fase 2)
+Bottone "Seleziona" nei controlli → modalità selezione: clic sulle card
+= spunta (ring viola + badge ✓), barra bulk sotto i chip con azioni per
+tab: Attivi = Stella/Archivia/Sposta in cartella(menu)/Cestino ·
+Archiviati = Ripristina · Cestino = Ripristina. Tutto DENTRO
+projects-view (bulk() itera i callback per-id esistenti: parent e dev
+preview INVARIATI). Test 5/5 + cartelle 5/5. DELLA FASE 2 RESTA SOLO:
+pagina Modelli navigabile. Poi menu V2 code minori e Fase 3.

@@ -625,6 +625,8 @@ export const en = {
   "dash.folder.delete.desc": "Projects inside it are kept and go back to All projects.",
   "dash.empty.folder": "This folder is empty",
   "dash.card.pages": "{n} pages",
+  "dash.select": "Select",
+  "dash.select.count": "{n} selected",
   "dash.star.filter": "Starred",
   "dash.star.toggle": "Star / Unstar",
   "dash.empty.starred": "No starred projects yet — hover a card and hit the star",

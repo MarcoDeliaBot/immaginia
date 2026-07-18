@@ -18,6 +18,7 @@ import {
   List,
   MoreHorizontal,
   Pencil,
+  CheckSquare,
   Sparkles,
   Star,
   Trash,
@@ -156,6 +157,24 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
   const [renameFolder, setRenameFolder] = useState<{ id: string; name: string } | null>(null);
+  // Selezione multipla (Fase 2): modalità + set di id selezionati
+  const [selecting, setSelecting] = useState(false);
+  const [sel, setSel] = useState<Set<string>>(new Set());
+  const toggleSel = (id: string) =>
+    setSel((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const exitSelect = () => {
+    setSelecting(false);
+    setSel(new Set());
+  };
+  const bulk = (fn: (id: string) => void) => {
+    sel.forEach(fn);
+    setSel(new Set());
+  };
 
   const commitRenameFolder = () => {
     if (!renameFolder) return;
@@ -368,6 +387,21 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           <option value="name">{t("dash.sort.name")}</option>
           <option value="oldest">{t("dash.sort.oldest")}</option>
         </select>
+        {/* selezione multipla */}
+        <button
+          type="button"
+          data-testid="select-toggle"
+          onClick={() => (selecting ? exitSelect() : setSelecting(true))}
+          className={cn(
+            "h-8 px-2.5 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 transition",
+            selecting
+              ? "bg-primary/10 border-primary/40 text-primary"
+              : "bg-white text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <CheckSquare className="size-3.5" />
+          {t("dash.select")}
+        </button>
         {/* griglia/lista */}
         <div className="flex rounded-md border overflow-hidden">
           {(
@@ -505,6 +539,65 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </DialogContent>
       </Dialog>
 
+      {/* barra azioni in blocco */}
+      {selecting && sel.size > 0 && (
+        <div
+          data-testid="bulk-bar"
+          className="flex items-center gap-2 flex-wrap rounded-xl border bg-white shadow-sm px-3 py-2"
+        >
+          <span className="text-sm font-medium mr-1">
+            {t("dash.select.count", { n: sel.size })}
+          </span>
+          {props.tab === "active" && (
+            <>
+              <Button size="sm" variant="outline" data-testid="bulk-star"
+                onClick={() => bulk((id) => props.onToggleStar(id, true))}>
+                <Star className="size-3.5 mr-1.5" /> {t("dash.star.filter")}
+              </Button>
+              <Button size="sm" variant="outline" data-testid="bulk-archive"
+                onClick={() => bulk((id) => props.onArchive(id, true))}>
+                <Archive className="size-3.5 mr-1.5" /> {t("dash.action.archive")}
+              </Button>
+              <DropdownMenu modal={false}>
+                <DropdownMenuTrigger asChild>
+                  <Button size="sm" variant="outline" data-testid="bulk-move">
+                    <FolderInput className="size-3.5 mr-1.5" /> {t("dash.action.moveToFolder")}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  {props.folders.map((f) => (
+                    <DropdownMenuItem key={f.id}
+                      onClick={() => bulk((id) => props.onMoveToFolder(id, f.id))}>
+                      <FolderIcon className="size-4 mr-2" /> {f.name}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button size="sm" variant="outline" data-testid="bulk-trash"
+                className="text-destructive hover:text-destructive"
+                onClick={() => bulk((id) => props.onDelete(id))}>
+                <Trash className="size-3.5 mr-1.5" /> {t("dash.action.trash")}
+              </Button>
+            </>
+          )}
+          {props.tab === "archived" && (
+            <Button size="sm" variant="outline" data-testid="bulk-restore"
+              onClick={() => bulk((id) => props.onArchive(id, false))}>
+              <ArchiveRestore className="size-3.5 mr-1.5" /> {t("dash.action.restore")}
+            </Button>
+          )}
+          {props.tab === "trash" && (
+            <Button size="sm" variant="outline" data-testid="bulk-restore"
+              onClick={() => bulk((id) => props.onRestore(id))}>
+              <ArchiveRestore className="size-3.5 mr-1.5" /> {t("dash.action.restore")}
+            </Button>
+          )}
+          <Button size="sm" variant="ghost" className="ml-auto" onClick={exitSelect}>
+            {t("common.cancel")}
+          </Button>
+        </div>
+      )}
+
       {/* dialog rinomina cartella */}
       <Dialog open={!!renameFolder} onOpenChange={(o) => !o && setRenameFolder(null)}>
         <DialogContent className="max-w-sm">
@@ -583,9 +676,25 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               key={p.id}
               role="button"
               data-testid="project-card"
-              onClick={() => props.onOpen(p.id)}
-              className="group rounded-xl border bg-white overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-primary/30 relative"
+              onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
+              className={cn(
+                "group rounded-xl border bg-white overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-primary/30 relative",
+                selecting && sel.has(p.id) && "ring-2 ring-primary border-primary/50",
+              )}
             >
+              {selecting && (
+                <span
+                  data-testid={sel.has(p.id) ? "card-checked" : "card-unchecked"}
+                  className={cn(
+                    "absolute top-2 left-2 z-10 size-6 rounded-full border-2 flex items-center justify-center bg-white shadow-sm",
+                    sel.has(p.id)
+                      ? "border-primary bg-primary text-white"
+                      : "border-slate-300 text-transparent",
+                  )}
+                >
+                  ✓
+                </span>
+              )}
               <Thumb p={p} />
               <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
                 <Menu p={p} />

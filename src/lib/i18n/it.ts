@@ -626,6 +626,8 @@ export const it: Record<TranslationKey, string> = {
   "dash.folder.delete.desc": "I progetti al suo interno restano e tornano in Tutti i progetti.",
   "dash.empty.folder": "Questa cartella è vuota",
   "dash.card.pages": "{n} pagine",
+  "dash.select": "Seleziona",
+  "dash.select.count": "{n} selezionati",
   "dash.star.filter": "Preferiti",
   "dash.star.toggle": "Aggiungi/Togli dai preferiti",
   "dash.empty.starred": "Nessun preferito — passa su una card e premi la stella",
