@@ -2138,6 +2138,48 @@ const buildEditor = ({
       const o = canvas.getActiveObject();
       return o && (o as any).isFrame ? o : null;
     },
+    // IMMAGINE DENTRO QUALSIASI SHAPE (richiesta Marco 18/7): stesso motore
+    // pattern cover-fit delle cornici (#76), ma per ogni forma. Il colore
+    // precedente si conserva in __prevFill per il ripristino.
+    fillShapeWithImage: (url: string) => {
+      const o = canvas.getActiveObject();
+      if (!o || o.type === "image" || o.name === "clip") return false;
+      fabric.util.loadImage(
+        url,
+        (img: HTMLImageElement | null) => {
+          if (!img || !img.width) return;
+          const pw = o.width ?? 1;
+          const ph = o.height ?? 1;
+          const scale = Math.max(pw / img.width, ph / img.height);
+          const pattern = new fabric.Pattern({
+            source: img,
+            repeat: "no-repeat",
+            patternTransform: [
+              scale, 0, 0, scale,
+              (pw - img.width * scale) / 2,
+              (ph - img.height * scale) / 2,
+            ],
+          });
+          if (typeof o.fill === "string") (o as any).__prevFill = o.fill;
+          o.set({ fill: pattern as unknown as string, dirty: true });
+          canvas.requestRenderAll();
+          save();
+        },
+        null,
+        "anonymous",
+      );
+      return true;
+    },
+    clearShapeImageFill: () => {
+      const o = canvas.getActiveObject();
+      if (!o || !o.fill || typeof o.fill === "string") return;
+      o.set({
+        fill: ((o as any).__prevFill as string) || fillColor,
+        dirty: true,
+      });
+      canvas.requestRenderAll();
+      save();
+    },
     fillFrameWithImage: (url: string) => {
       const frame = canvas.getActiveObject();
       if (!frame || !(frame as any).isFrame) return false;

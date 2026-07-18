@@ -1117,3 +1117,11 @@ se non entra sotto si APRE VERSO L'ALTO (flip), poi clamp al viewport,
 e comunque max-h-[100vh-16px] + overflow-y-auto (scorre se più alto
 dello schermo). Test: schermo 700px, clic destro in fondo → menu
 interamente visibile (top 8, bottom 468). Menu regression 8/8.
+
+## Fatto (18/7, venticinquesima) — IMMAGINE DENTRO QUALSIASI SHAPE (Marco)
+fillShapeWithImage(url) / clearShapeImageFill in use-editor: stesso
+pattern cover-fit delle cornici #76 (fabric.Pattern + patternTransform,
+serializza nativo) ma su QUALSIASI forma; il colore precedente si
+conserva in __prevFill e torna alla rimozione. Menu destro: "Riempi con
+immagine…" (file picker nativo) + "Rimuovi immagine di riempimento"
+quando il fill è un pattern. Test 5/5 + menu 8/8 + feature 13/13.

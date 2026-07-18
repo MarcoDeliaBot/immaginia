@@ -24,6 +24,7 @@ import {
   PaintbrushVertical,
   Trash,
   Ungroup,
+  X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -216,6 +217,35 @@ export const EditorContextMenu = ({
           <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
           {!targetIsImage && (
             <>
+              <Row
+                icon={ImageIcon}
+                label={t("ctx.fillImage")}
+                testid="ctx-fill-image"
+                onClick={() => {
+                  const input = document.createElement("input");
+                  input.type = "file";
+                  input.accept = "image/*";
+                  input.onchange = () => {
+                    const file = input.files?.[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = () =>
+                      editor?.fillShapeWithImage(reader.result as string);
+                    reader.readAsDataURL(file);
+                  };
+                  input.click();
+                }}
+              />
+              {editor?.canvas.getActiveObject()?.fill &&
+                typeof editor.canvas.getActiveObject()!.fill !== "string" &&
+                (editor.canvas.getActiveObject()!.fill as any)?.source && (
+                  <Row
+                    icon={X}
+                    label={t("ctx.fillImage.remove")}
+                    testid="ctx-fill-image-remove"
+                    onClick={() => editor?.clearShapeImageFill()}
+                  />
+                )}
               <Row
                 icon={Crop}
                 label={t("ctx.crop")}

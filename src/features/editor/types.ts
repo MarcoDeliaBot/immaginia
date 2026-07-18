@@ -445,6 +445,8 @@ export interface Editor {
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;
   fillFrameWithImage: (url: string) => boolean;
+  fillShapeWithImage: (url: string) => boolean;
+  clearShapeImageFill: () => void;
   clearFrameImage: () => void;
   // Preset di testo stilizzati (#77)
   addTextPreset: (presetId: string) => void;

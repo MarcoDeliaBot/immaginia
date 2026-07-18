@@ -63,6 +63,8 @@ export const it: Record<TranslationKey, string> = {
   "ctx.copyStyle.done": "Stile copiato — seleziona qualcosa e usa Incolla stile",
   "ctx.pasteStyle": "Incolla stile",
   "ctx.align": "Allinea alla pagina",
+  "ctx.fillImage": "Riempi con immagine…",
+  "ctx.fillImage.remove": "Rimuovi immagine di riempimento",
   "ctx.crop": "Ritaglia forma",
   "ctx.crop.hint": "Regola il rettangolo, poi premi Invio per ritagliare (Esc per annullare)",
   "ctx.cropRemove": "Rimuovi ritaglio",

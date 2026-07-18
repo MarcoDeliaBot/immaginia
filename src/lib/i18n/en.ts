@@ -62,6 +62,8 @@ export const en = {
   "ctx.copyStyle.done": "Style copied — select something and use Paste style",
   "ctx.pasteStyle": "Paste style",
   "ctx.align": "Align to page",
+  "ctx.fillImage": "Fill with image…",
+  "ctx.fillImage.remove": "Remove image fill",
   "ctx.crop": "Crop shape",
   "ctx.crop.hint": "Adjust the rectangle, then press Enter to crop (Esc to cancel)",
   "ctx.cropRemove": "Remove crop",
