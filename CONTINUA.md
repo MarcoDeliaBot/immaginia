@@ -1441,3 +1441,30 @@ qualità del modello di chat non c'entra nulla col loro funzionamento.
    per lingua fatto bene.
 Test 11/11 (grab pixel-proof completo + switch 2 giri). Build ok 466kB.
 Hook dev: window.__inpaint (probe motore senza UI).
+
+## Fatto (18/7, trentasettesima) — STILE IMMAGINE (ShadowImageView nostrano) + guida DNS
+1. **Stile immagine** (ispirato a yingLanNull/ShadowImageView, Apache-2.0
+   → idee riusabili, non codice Android): nuova sezione nel pannello destro
+   quando è selezionata un'immagine (testid img-style, testi grandi):
+   - **Angoli arrotondati** (slider 0-50%): clipPath Rect con rx/ry in
+     spazio-oggetto → segue scala/rotazione e SI SERIALIZZA nativamente.
+     Usa lo stesso slot clipPath delle cornici #61 (alternativi).
+   - **Ombra**: 4 preset (Nessuna/Morbida/Colorata/Intensa) + slider
+     Sfocatura(0-60)/Distanza(0-40) + color picker. La "Colorata" prende
+     il COLORE DOMINANTE dell'immagine (media 10×10px, alpha esclusa) —
+     è la firma di ShadowImageView. fabric.Shadow si serializza da solo.
+   - Metodi use-editor: setImageRound/getImageRound, setImageShadow/
+     getImageShadow, getImageDominantColor. AdjSlider ora accetta `max`.
+   Test 12/12 (clipPath rx + serializzazione, ombra colorata=rosso dal
+   dominante, morbida, custom blu via setter nativo, serializzazione,
+   rimozione). Build ok (editor 467kB).
+2. **Guida DNS immaginia.com** (docs/DNS-immaginia-com.md, consegnata a
+   Marco): la domanda era "cosa metto nei DNS?". Risposta: NON cambiare i
+   nameserver (romperebbe la posta Plesk) e NON toccare gli MX; aggiungere
+   in Plesk solo A `@`→76.76.21.21 e CNAME `www`→(valore SPECIFICO del
+   progetto che mostra Vercel, non più cname.vercel-dns.com). Dopo il
+   verde: io aggiorno NEXTAUTH_URL, redirect OAuth, EMAIL_FROM.
+3. **PaddleOCR in roadmap** (richiesta Marco): registrato come OCR V2
+   (Apache-2.0) — modelli PP-OCRv4 convertiti in ONNX + onnxruntime-web,
+   più accurato di tesseract ma più pesante; da valutare come motore
+   opzionale "alta precisione" affiancato a quello attuale.

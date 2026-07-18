@@ -1136,6 +1136,98 @@ const buildEditor = ({
       save();
     },
     getImageFrame: () => getFrameName(selectedObjects[0]),
+    // ── Stile immagine (18/7, ispirato a ShadowImageView, Apache-2.0):
+    // angoli arrotondati (clipPath in spazio-oggetto, si serializza da solo)
+    // e OMBRA — morbida, intensa o COLORATA col colore dominante
+    // dell'immagine (la firma del repo di riferimento). NOTA: gli angoli
+    // usano lo stesso slot clipPath delle cornici #61: sono alternativi.
+    setImageRound: (pct: number) => {
+      const o = canvas.getActiveObject() as any;
+      if (!o || o.type !== "image" || isLocked(o)) return;
+      if (!pct || pct <= 0) {
+        o.clipPath = undefined;
+        o.__roundPct = 0;
+      } else {
+        const w = o.width ?? 0;
+        const h = o.height ?? 0;
+        const r = (Math.min(w, h) * Math.min(pct, 50)) / 100;
+        o.clipPath = new fabric.Rect({
+          left: -w / 2,
+          top: -h / 2,
+          width: w,
+          height: h,
+          rx: r,
+          ry: r,
+        });
+        o.__roundPct = pct;
+      }
+      o.dirty = true;
+      canvas.requestRenderAll();
+      save();
+    },
+    getImageRound: () => {
+      const o = canvas.getActiveObject() as any;
+      if (!o || o.type !== "image") return 0;
+      if (typeof o.__roundPct === "number") return o.__roundPct;
+      const rx = o.clipPath?.rx ?? 0;
+      const base = Math.min(o.width ?? 1, o.height ?? 1) || 1;
+      return rx ? Math.round((rx / base) * 100) : 0;
+    },
+    setImageShadow: (
+      opts: { color: string; blur: number; offsetY: number } | null,
+    ) => {
+      const o = canvas.getActiveObject() as any;
+      if (!o || o.type !== "image" || isLocked(o)) return;
+      o.set(
+        "shadow",
+        opts
+          ? new fabric.Shadow({
+              color: opts.color,
+              blur: opts.blur,
+              offsetX: 0,
+              offsetY: opts.offsetY,
+            })
+          : null,
+      );
+      canvas.requestRenderAll();
+      save();
+    },
+    getImageShadow: () => {
+      const o = canvas.getActiveObject() as any;
+      const s: any = o?.shadow;
+      return s
+        ? { color: String(s.color ?? ""), blur: s.blur ?? 0, offsetY: s.offsetY ?? 0 }
+        : null;
+    },
+    // colore dominante dell'immagine (media dei pixel, alpha esclusa) —
+    // per l'ombra "colorata" alla ShadowImageView
+    getImageDominantColor: () => {
+      const o = canvas.getActiveObject() as any;
+      const el = o?._originalElement || o?._element;
+      if (!el) return "rgba(0, 0, 0, 0.45)";
+      try {
+        const cv = document.createElement("canvas");
+        cv.width = 10;
+        cv.height = 10;
+        const cx = cv.getContext("2d");
+        if (!cx) return "rgba(0, 0, 0, 0.45)";
+        cx.drawImage(el, 0, 0, 10, 10);
+        const d = cx.getImageData(0, 0, 10, 10).data;
+        let r = 0, g = 0, b = 0, n = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] > 40) {
+            r += d[i];
+            g += d[i + 1];
+            b += d[i + 2];
+            n++;
+          }
+        }
+        if (!n) return "rgba(0, 0, 0, 0.45)";
+        return `rgba(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)}, 0.55)`;
+      } catch {
+        return "rgba(0, 0, 0, 0.45)";
+      }
+    },
     // ── Livelli Magici (#76): smonta un'immagine piatta in livelli editabili ──
     // lo sfondo "pulito" (ricostruito per diffusione) resta l'immagine
     // originale, sopra vengono aggiunte le scritte trovate come testo VERO,

@@ -354,6 +354,13 @@ export interface Editor {
   ) => void;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
+  setImageRound: (pct: number) => void;
+  getImageRound: () => number;
+  setImageShadow: (
+    opts: { color: string; blur: number; offsetY: number } | null,
+  ) => void;
+  getImageShadow: () => { color: string; blur: number; offsetY: number } | null;
+  getImageDominantColor: () => string;
   // Tabelle + collage (#73)
   addTable: (rows: number, cols: number) => void;
   makeCollage: () => void;

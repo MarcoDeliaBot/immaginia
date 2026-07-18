@@ -72,6 +72,13 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 - **Animate semplice**: export GIF/MP4 delle transizioni tra pagine
 - **Grafici da CSV** (≈ Magic Charts base, sopra i grafici #62)
 - Copertina AI dei deck: 🔶 da validare in produzione (in sandbox mancano le chiavi)
+- ✅ **Stile immagine** (18/7, ispirato a ShadowImageView Apache-2.0):
+  angoli arrotondati + ombra morbida/COLORATA (dal colore dominante)/intensa,
+  con blur/distanza/colore personalizzabili. Serializzato nativamente.
+- ⬜ **OCR V2 "alta precisione" — PaddleOCR** (Apache-2.0, richiesta Marco
+  18/7): modelli PP-OCRv4 → ONNX + onnxruntime-web nel browser. Più preciso
+  di tesseract (specie su foto/scene), più pesante: motore opzionale
+  affiancato a quello attuale (che resta il default leggero e offline).
 
 ### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → ⬜ pianificata
 Il motore i18n è già pronto (dizionari tipizzati en/it + switch in
