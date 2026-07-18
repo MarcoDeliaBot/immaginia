@@ -1042,3 +1042,17 @@ Menu destro: righe "Copia stile"/"Incolla stile" + blocco "Allinea alla
 pagina" con 6 bottoni (alignObjects già esistente #56). Test 3/3 + menu
 8/8. DEL MENU V2 RESTANO: Applica colori alle pagine, Link, Alt text,
 Informazioni. POI: selezione multipla dashboard, pagina Modelli navigabile.
+
+## Fatto (18/7, diciannovesima) — Generatore immagini: ripiego GRATUITO
+Il toast col mio fix ha rivelato la causa vera (screenshot Marco):
+"You have depleted your monthly included credits" → crediti Inference
+Providers del token HF ESAURITI (non è un bug). Regola "solo AI gratuite"
+→ aggiunto fallback: fluxViaSpace() in ai.ts — Space ufficiale
+black-forest-labs-flux-1-schnell.hf.space via API Gradio
+(/gradio_api/call/infer POST → event_id → SSE → url file → base64),
+autenticato col token (quota ZeroGPU gratuita, SEPARATA dai crediti).
+Catena: InferenceClient → Space → errore vero nel toast.
+NOTA: anonimo dal sandbox = 403 (ZeroGPU vuole auth) → NON testabile qui
+senza token; DA VALIDARE SUL LIVE. Se anche lo Space desse quota-finita,
+opzioni: aspettare reset mensile crediti, o Marco valuta HF PRO (~9$/mese,
+20x crediti) — sua scelta, non nostra spesa di default.

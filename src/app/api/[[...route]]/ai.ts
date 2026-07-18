@@ -7,6 +7,56 @@ import { replicate } from "@/lib/replicate";
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
+// Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
+// infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
+async function fluxViaSpace(
+  prompt: string,
+  token: string,
+): Promise<string | null> {
+  const base = "https://black-forest-labs-flux-1-schnell.hf.space";
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+  const call = await fetch(`${base}/gradio_api/call/infer`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({ data: [prompt, 0, true, 1024, 1024, 4] }),
+  });
+  if (!call.ok) return null;
+  const { event_id: eventId } = (await call.json()) as { event_id?: string };
+  if (!eventId) return null;
+  const stream = await fetch(`${base}/gradio_api/call/infer/${eventId}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!stream.ok) return null;
+  const text = await stream.text();
+  // SSE: l'ultimo "data:" contiene [ {url|path,...}, seed ]
+  const dataLines = text
+    .split("\n")
+    .filter((l) => l.startsWith("data:"))
+    .map((l) => l.slice(5).trim());
+  for (let i = dataLines.length - 1; i >= 0; i--) {
+    try {
+      const parsed = JSON.parse(dataLines[i]);
+      const file = Array.isArray(parsed) ? parsed[0] : null;
+      const url: string | undefined =
+        file?.url ?? (file?.path ? `${base}/gradio_api/file=${file.path}` : undefined);
+      if (!url) continue;
+      const img = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!img.ok) continue;
+      const buf = Buffer.from(await img.arrayBuffer());
+      const type = img.headers.get("content-type") || "image/webp";
+      return `data:${type};base64,${buf.toString("base64")}`;
+    } catch {
+      /* riga non-JSON: continua */
+    }
+  }
+  return null;
+}
+
 // Modelli di testo GRATUITI su OpenRouter (solo :free, come richiesto).
 // La route prova in ordine finché uno risponde (auto-fallback).
 // Slug verificati LIVE su OpenRouter (sonda or-test, 15/07/2026).
@@ -120,8 +170,15 @@ const app = new Hono()
         const type = blob.type || "image/png";
         return c.json({ data: `data:${type};base64,${buf.toString("base64")}` });
       } catch (e) {
-        // il messaggio vero aiuta a distinguere: permessi token / quota /
-        // modello — la UI lo mostra nel toast
+        // RIPIEGO GRATUITO (18/7, crediti Inference esauriti sul token):
+        // Space ufficiale FLUX.1-schnell via API Gradio — quota ZeroGPU
+        // gratuita dell'account, SEPARATA dai crediti Inference Providers.
+        try {
+          const data = await fluxViaSpace(prompt, token);
+          if (data) return c.json({ data });
+        } catch {
+          /* si riporta l'errore originale sotto */
+        }
         const msg = e instanceof Error ? e.message.slice(0, 200) : "unknown";
         return c.json({ data: "", error: msg });
       }
