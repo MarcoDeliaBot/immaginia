@@ -173,3 +173,12 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 ## Business (promemoria)
 Free generoso · Pro 9,90€/mese · early adopter 4,90€ a vita (primi 500) ·
 email info@immaginia.com · owner allowlist attiva per testare il Pro.
+
+---
+
+## M6 — Suite estesa (definita il 17/7 su richiesta di Marco)
+**#9 Video completo** (fonte OpenCut MIT) · **Immaginia Code** (≈ Canva
+Code: widget e mini-app generati da prompt; fonte open-design Apache-2.0)
+· fotoritocco PRO (maschere di livello, pennelli, timeline — fonti MIT:
+miniPaint, BitMappery) · **OCR V2** (PaddleOCR Apache-2.0) · collaborazione
+in tempo reale. Fonti verificate in CONTINUA → "Bottino di ricerca".

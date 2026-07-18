@@ -887,3 +887,29 @@ Test 4/4 + regressioni 5/5 e 11/11. PROSSIMO (in ordine): menu destro V2
 (copia/incolla stile, applica colori, allinea, link, alt), cestino+star
 (servono colonne deletedAt/starred → rotta one-shot come da pattern),
 selezione multipla, pagina Modelli navigabile.
+
+## Bottino di ricerca di Marco (17/7 sera) — LICENZE VERIFICATE, appuntato TUTTO
+- **miniPaint** (viliusle/miniPaint) — **MIT ✓** editor foto JS client-side:
+  rubare strumenti fotoritocco, filtri, selezioni avanzate (Fase 4).
+- **BitMappery** (igorski/bitmappery) — **MIT ✓** editor non-distruttivo
+  TS/Vue: rubare MASCHERE di livello, timeline animazioni, pennelli
+  custom, filtri WASM (Fase 4/M6). È Vue → portare i concetti nel nostro React.
+- **open-design** (nexu-io) — **Apache-2.0 ✓** "agenti che generano design
+  (prototipi, dashboard, deck, video)": oro per la fabbrica template #74 e
+  per "Immaginia Code" (M6).
+- **Graphite** (GraphiteEditor) — Apache-2.0 (riverificare all'uso): editor
+  procedurale nodi, Rust/WASM → solo idee per ora.
+- **Photopea** — CHIUSO (gratis ma proprietario) → SOLO ispirazione UX del
+  fotoritocco, MAI codice.
+- **PaddleOCR** — Apache-2.0: upgrade dell'OCR. NOTA: l'OCR #26 È GIÀ FATTO
+  e live (tesseract.js); PaddleOCR = qualità superiore via HF Space
+  gratuito o porting onnx (Fase 4, "OCR V2").
+- **"Parte coding" (Canva Code)**: registrata come "Immaginia Code" in M6
+  (widget/mini-app da prompt dentro il progetto; fonte: open-design).
+- presenton e Kanva: GIÀ SACCHEGGIATI (Presentazioni AI #20; font OFL +
+  decori originali). Non richiedere.
+
+## Modalità autonoma (17/7 → 22/7, Marco assente 5 giorni)
+Scheduled task ogni 8 ore: nuova sessione → leggere CONTINUA+ROADMAP →
+eseguire il prossimo task in ordine (Fase 2→3→4→5/M6) con test+build+push
+→ aggiornare i file memoria. M2 resta bloccata: SOLO Marco (chiavi/DNS).
