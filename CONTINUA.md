@@ -1150,3 +1150,15 @@ La modalità pan restava VIVA se non premevi Invio → ogni drag successivo
    (niente listener fantasma). end() idempotente.
 Test 5/5: nuova shape → modalità morta, rettangolo libero, pattern della
 stella fermo, lock rilasciato, clic-fuori chiude.
+
+## Fatto (18/7, ventottesima) — Paste multi-riga intelligente + VERITÀ su Canva
+Marco ha incollato un PROGETTO INTERO da Canva → arrivava un blob di testo
+(Canva non espone il layout negli appunti: formato proprietario, SOLO
+text/plain + a volte bitmap — NESSUNO può ricostruirlo, non è un nostro
+limite). Migliorie:
+1. Paste multi-riga (3-14 righe): OGNI riga → textbox SEPARATO impilato
+   (prima riga 54px, resto 34px) → ricomponibile. Riga singola invariata.
+2. VIE GIUSTE per migrare da Canva (dette a Marco): (a) selezione →
+   "Scarica la selezione" PNG → incolla da noi (arriva nitida);
+   (b) progetto intero → Scarica PDF → File → Apri PDF (#28).
+Test 4/4. Build ok.

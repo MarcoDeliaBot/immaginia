@@ -167,10 +167,36 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         editor.onPaste();
         return;
       }
-      // 3) testo copiato da fuori → casella di testo
+      // 3) testo copiato da fuori → casella di testo. MULTI-RIGA (es. un
+      // progetto Canva copiato: arriva solo il testo, senza layout): ogni
+      // riga diventa un TEXTBOX SEPARATO impilato, ricomponibile — molto
+      // meglio di un blocco unico (segnalazione Marco 18/7).
       if (text && text.trim()) {
         e.preventDefault();
-        editor.addText(text.trim().slice(0, 2000), { fontSize: 40, width: 480 });
+        const lines = text
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (lines.length >= 3 && lines.length <= 14) {
+          const ws = editor.getWorkspace();
+          const baseTop = (ws?.top ?? 0) + 80;
+          const baseLeft = (ws?.left ?? 0) + 60;
+          lines.forEach((ln, i) => {
+            editor.addText(ln.slice(0, 200), {
+              fontSize: i === 0 ? 54 : 34,
+              width: 560,
+            });
+            const o = editor.canvas.getActiveObject();
+            if (o) {
+              o.set({ top: baseTop + i * 78, left: baseLeft });
+              o.setCoords();
+            }
+          });
+          editor.canvas.discardActiveObject();
+          editor.canvas.requestRenderAll();
+        } else {
+          editor.addText(text.trim().slice(0, 2000), { fontSize: 40, width: 480 });
+        }
       }
     };
 
