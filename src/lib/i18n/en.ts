@@ -63,6 +63,8 @@ export const en = {
   "ctx.pasteStyle": "Paste style",
   "ctx.align": "Align to page",
   "ctx.fillImage": "Fill with image…",
+  "ctx.fillImage.move": "Move image inside shape",
+  "ctx.fillImage.move.hint": "Drag to reposition the image, then press Enter",
   "ctx.fillImage.remove": "Remove image fill",
   "ctx.crop": "Crop shape",
   "ctx.crop.hint": "Adjust the rectangle, then press Enter to crop (Esc to cancel)",

@@ -447,6 +447,8 @@ export interface Editor {
   fillFrameWithImage: (url: string) => boolean;
   fillShapeWithImage: (url: string) => boolean;
   clearShapeImageFill: () => void;
+  startImageShift: () => boolean;
+  endImageShift: () => void;
   clearFrameImage: () => void;
   // Preset di testo stilizzati (#77)
   addTextPreset: (presetId: string) => void;

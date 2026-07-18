@@ -2170,6 +2170,65 @@ const buildEditor = ({
       );
       return true;
     },
+    // SPOSTA L'IMMAGINE DENTRO LA FORMA (richiesta Marco 18/7): modalità
+    // pan — trascini e l'immagine scorre nella sagoma (clampata: mai buchi),
+    // Invio/Esc conferma. Durante il pan la forma è bloccata sul posto.
+    startImageShift: () => {
+      const anyC = canvas as any;
+      if (anyC.__patShift) return false;
+      const o = canvas.getActiveObject() as any;
+      const f = o?.fill;
+      if (!o || !f || typeof f === "string" || !f.source) return false;
+      const src = f.source as HTMLImageElement;
+      const scale = f.patternTransform?.[0] ?? 1;
+      o.lockMovementX = true;
+      o.lockMovementY = true;
+      const state: any = { o, dragging: false, last: { x: 0, y: 0 } };
+      state.onDown = (ev: fabric.IEvent) => {
+        state.dragging = true;
+        state.last = canvas.getPointer(ev.e as MouseEvent);
+      };
+      state.onMove = (ev: fabric.IEvent) => {
+        if (!state.dragging) return;
+        const p = canvas.getPointer(ev.e as MouseEvent);
+        const dx = (p.x - state.last.x) / (o.scaleX || 1);
+        const dy = (p.y - state.last.y) / (o.scaleY || 1);
+        state.last = p;
+        const t = f.patternTransform;
+        const minX = (o.width ?? 0) - src.width * scale;
+        const minY = (o.height ?? 0) - src.height * scale;
+        t[4] = Math.min(0, Math.max(minX, t[4] + dx));
+        t[5] = Math.min(0, Math.max(minY, t[5] + dy));
+        o.dirty = true;
+        canvas.requestRenderAll();
+      };
+      state.onUp = () => {
+        state.dragging = false;
+      };
+      state.end = () => {
+        canvas.off("mouse:down", state.onDown);
+        canvas.off("mouse:move", state.onMove);
+        canvas.off("mouse:up", state.onUp);
+        window.removeEventListener("keydown", state.onKey);
+        o.lockMovementX = false;
+        o.lockMovementY = false;
+        anyC.__patShift = null;
+        canvas.requestRenderAll();
+        save();
+      };
+      state.onKey = (e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === "Escape") state.end();
+      };
+      canvas.on("mouse:down", state.onDown);
+      canvas.on("mouse:move", state.onMove);
+      canvas.on("mouse:up", state.onUp);
+      window.addEventListener("keydown", state.onKey);
+      anyC.__patShift = state;
+      return true;
+    },
+    endImageShift: () => {
+      (canvas as any).__patShift?.end();
+    },
     clearShapeImageFill: () => {
       const o = canvas.getActiveObject();
       if (!o || !o.fill || typeof o.fill === "string") return;

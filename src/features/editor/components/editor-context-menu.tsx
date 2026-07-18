@@ -20,6 +20,7 @@ import {
   Group,
   ImageIcon,
   Lock,
+  Move,
   Paintbrush,
   PaintbrushVertical,
   Trash,
@@ -89,15 +90,15 @@ export const EditorContextMenu = ({
       type="button"
       data-testid={testid}
       onClick={() => run(onClick)}
-      className="w-full flex items-center gap-2.5 px-3 h-9 text-sm rounded-md hover:bg-slate-100 transition text-left"
+      className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-slate-100 transition text-left"
     >
-      <Icon className="size-4 text-slate-500" />
-      <span className="flex-1">{label}</span>
-      {kbd && <span className="text-[11px] text-muted-foreground">{kbd}</span>}
+      <Icon className="size-[18px] text-slate-600 shrink-0" />
+      <span className="flex-1 truncate">{label}</span>
+      {kbd && <span className="text-xs text-muted-foreground">{kbd}</span>}
     </button>
   );
 
-  const Sep = () => <div className="my-1 h-px bg-slate-100" />;
+  const Sep = () => <div className="my-1.5 h-px bg-slate-100" />;
 
   // POSIZIONAMENTO INTELLIGENTE (UX, richiesta Marco 18/7): misura il menu
   // reale e, se sotto non c'è spazio, si APRE VERSO L'ALTO; se comunque non
@@ -122,7 +123,7 @@ export const EditorContextMenu = ({
     <div
       ref={ref}
       data-testid="canvas-context-menu"
-      className="fixed z-[90] w-[248px] rounded-xl border bg-white shadow-xl p-1.5 max-h-[calc(100vh-16px)] overflow-y-auto overscroll-contain"
+      className="fixed z-[90] w-[292px] rounded-2xl border bg-white shadow-xl p-2 max-h-[calc(100vh-16px)] overflow-y-auto overscroll-contain"
       style={style}
       onContextMenu={(e) => e.preventDefault()}
     >
@@ -157,10 +158,10 @@ export const EditorContextMenu = ({
             onClick={() => editor?.pasteStyle()}
           />
           {/* Allinea alla pagina: 6 direzioni compatte */}
-          <div className="px-3 pt-1 pb-0.5 text-[11px] text-muted-foreground">
+          <div className="px-3.5 pt-1.5 pb-1 text-xs text-muted-foreground">
             {t("ctx.align")}
           </div>
-          <div className="flex gap-1 px-2 pb-1">
+          <div className="flex gap-1.5 px-3 pb-1.5">
             {(
               [
                 ["left", AlignStartVertical],
@@ -177,9 +178,9 @@ export const EditorContextMenu = ({
                 aria-label={dir}
                 data-testid={`ctx-align-${dir}`}
                 onClick={() => run(() => editor?.alignObjects(dir as any))}
-                className="size-8 rounded-md border flex items-center justify-center text-slate-500 hover:border-primary/50 hover:text-primary transition"
+                className="size-10 rounded-lg border flex items-center justify-center text-slate-600 hover:border-primary/50 hover:text-primary transition"
               >
-                <Icon className="size-4" />
+                <Icon className="size-[18px]" />
               </button>
             ))}
           </div>
@@ -239,12 +240,22 @@ export const EditorContextMenu = ({
               {editor?.canvas.getActiveObject()?.fill &&
                 typeof editor.canvas.getActiveObject()!.fill !== "string" &&
                 (editor.canvas.getActiveObject()!.fill as any)?.source && (
-                  <Row
-                    icon={X}
-                    label={t("ctx.fillImage.remove")}
-                    testid="ctx-fill-image-remove"
-                    onClick={() => editor?.clearShapeImageFill()}
-                  />
+                  <>
+                    <Row
+                      icon={Move}
+                      label={t("ctx.fillImage.move")}
+                      testid="ctx-fill-image-move"
+                      onClick={() => {
+                        if (editor?.startImageShift()) toast(t("ctx.fillImage.move.hint"));
+                      }}
+                    />
+                    <Row
+                      icon={X}
+                      label={t("ctx.fillImage.remove")}
+                      testid="ctx-fill-image-remove"
+                      onClick={() => editor?.clearShapeImageFill()}
+                    />
+                  </>
                 )}
               <Row
                 icon={Crop}

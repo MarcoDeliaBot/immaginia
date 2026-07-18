@@ -148,6 +148,18 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         return;
       }
 
+      // 1b) HTML negli appunti (Canva & co.: alcuni elementi arrivano solo
+      // come text/html con dentro un <img>): estrai il src e aggiungilo
+      const html = dt.getData("text/html");
+      if (html) {
+        const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (m && m[1] && !m[1].startsWith("blob:")) {
+          e.preventDefault();
+          editor.addImage(m[1]);
+          return;
+        }
+      }
+
       const text = dt.getData("text/plain");
       // 2) copia INTERNA (elemento dell'editor)
       if (text === INTERNAL_CLIP_MARKER) {

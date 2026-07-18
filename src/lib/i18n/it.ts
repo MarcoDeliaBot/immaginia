@@ -64,6 +64,8 @@ export const it: Record<TranslationKey, string> = {
   "ctx.pasteStyle": "Incolla stile",
   "ctx.align": "Allinea alla pagina",
   "ctx.fillImage": "Riempi con immagine…",
+  "ctx.fillImage.move": "Sposta immagine nella forma",
+  "ctx.fillImage.move.hint": "Trascina per riposizionare l'immagine, poi premi Invio",
   "ctx.fillImage.remove": "Rimuovi immagine di riempimento",
   "ctx.crop": "Ritaglia forma",
   "ctx.crop.hint": "Regola il rettangolo, poi premi Invio per ritagliare (Esc per annullare)",

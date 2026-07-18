@@ -1125,3 +1125,19 @@ serializza nativo) ma su QUALSIASI forma; il colore precedente si
 conserva in __prevFill e torna alla rimozione. Menu destro: "Riempi con
 immagine…" (file picker nativo) + "Rimuovi immagine di riempimento"
 quando il fill è un pattern. Test 5/5 + menu 8/8 + feature 13/13.
+
+## Fatto (18/7, ventiseiesima) — Pan immagine nella shape + paste da Canva + menu XL
+1. **Sposta immagine nella forma**: startImageShift/endImageShift — modalità
+   pan (drag muove patternTransform tx/ty, CLAMP anti-buchi, forma bloccata
+   con lockMovement, Invio/Esc esce). Voce menu "Sposta immagine nella
+   forma" quando il fill è pattern. Stato su canvas.__patShift.
+2. **Paste da Canva/esterno**: c'era GIÀ un listener paste in editor.tsx
+   (immagine/interno/testo) — il mio doppione creava DUE immagini a
+   incollata: RIMOSSO il duplicato. AGGIUNTO al listener originale il
+   fallback text/html → estrae <img src> (non blob:) e lo aggiunge: è
+   il formato con cui Canva mette gli elementi negli appunti. LIMITE
+   ONESTO: da Canva arrivano come IMMAGINE (bitmap), non come oggetti
+   modificabili — il loro formato interno è proprietario.
+3. **Menu destro formato Canva** (screenshot Marco "guarda come sono
+   grandi"): 292px, righe h-11 (44px), testo 15px, icone 18px, radius 2xl.
+   Test: 3/3 paste + 5/5 pan + metrics 292/44/15px + menu 8/8.
