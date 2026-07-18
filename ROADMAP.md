@@ -55,8 +55,11 @@ disegnati (scena per contesto + CTA) · ✅ tooltip con scorciatoie tastiera
 Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 ⬜ coach mark sulle magie · micro-transizioni: già diffuse (150-200ms)
 
-### Fase 4 — Parità Magic Studio (le magie) → ⬜
-- **#23 Gomma Magica vera** (≈ Magic Eraser): MI-GAN onnx MIT in-browser
+### Fase 4 — Parità Magic Studio (le magie) → 🟡 AVVIATA (18/7)
+- ✅ **#23 Gomma Magica vera V1** (≈ Magic Eraser): pennello + inpainting
+  per DIFFUSIONE locale (src/lib/inpaint.ts) — gratis, privata, sul posto.
+  V2: MI-GAN onnx MIT per texture complesse (modello da procurare: runtime
+  HF sul live o commit manuale — non scaricabile dalla sandbox)
 - **#76-V2 Livelli Magici** (≈ Magic Grab): SlimSAM + inpainting condiviso
 - **Magic Switch nostrano**: resize magico + traduzione in un gesto (#47+#29)
 - **Animate semplice**: export GIF/MP4 delle transizioni tra pagine
@@ -205,7 +208,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 |---|---|---|---|
 | Chiavi OAuth Google + GitHub | Console Google / GitHub → env Vercel | Login social attivo (M2) | `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md` — 10 min |
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
-| `RESEND_API_KEY` | resend.com (gratis) → env Vercel | Email recupero password | codice già pronto |
+| ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
 | ~~Comprare immaginia.com~~ → ✅ **GIÀ PRESO da Marco**. Resta: **collegarlo** | Vercel → Settings → Domains → aggiungi immaginia.com → imposta dal registrar i DNS che Vercel indica → aggiorna `NEXTAUTH_URL=https://immaginia.com` | Brand definitivo (M2). Il dominio oggi risponde con certificato self-signed = non ancora puntato a Vercel | 5 min quando vuoi; poi aggiorno io i redirect OAuth nella guida |
 | Hosting n8n (docker) | un VPS qualsiasi | Fabbrica template #74 (M4) | quando vorrai |
 

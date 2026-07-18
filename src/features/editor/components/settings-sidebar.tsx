@@ -3,11 +3,15 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Check,
+  Frame,
   Grid3x3,
   Lock,
   LockOpen,
   Magnet,
+  PanelLeft,
+  QrCode,
   Ruler,
+  Sticker,
   Trash2,
 } from "lucide-react";
 
@@ -15,6 +19,7 @@ import { ActiveTool, Editor, GridMode } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
+import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -66,6 +71,8 @@ export const SettingsSidebar = ({
   onChangeActiveTool,
 }: SettingsSidebarProps) => {
   const { t, lang, setLang } = useI18n();
+  // Barra laterale personalizzabile (Marco 18/7)
+  const { prefs: railPrefs, setPref: setRailPref } = useRailPrefs();
   const workspace = editor?.getWorkspace();
 
   const initialWidth = useMemo(() => `${workspace?.width ?? 0}`, [workspace]);
@@ -180,6 +187,42 @@ export const SettingsSidebar = ({
             {magic ? t("settings.magicResize") : t("settings.resize")}
           </Button>
         </form>
+
+        <Separator />
+
+        {/* ── Barra laterale personalizzabile (Marco 18/7): Adesivi,
+            Cornici e QR di default vivono dentro ELEMENTI — qui si
+            riaccendono come voci separate se le vuoi a portata di mano ── */}
+        <div className="p-4 space-y-3" data-testid="settings-rail">
+          <Label className="flex items-center gap-2">
+            <PanelLeft className="size-4 text-primary" />
+            {t("settings.rail")}
+          </Label>
+          <p className="text-[12.5px] text-muted-foreground leading-snug">
+            {t("settings.rail.desc")}
+          </p>
+          <Toggle
+            on={railPrefs.stickers}
+            onClick={() => setRailPref("stickers", !railPrefs.stickers)}
+            icon={Sticker}
+          >
+            {t("rail.stickers")}
+          </Toggle>
+          <Toggle
+            on={railPrefs.frames}
+            onClick={() => setRailPref("frames", !railPrefs.frames)}
+            icon={Frame}
+          >
+            {t("rail.frames")}
+          </Toggle>
+          <Toggle
+            on={railPrefs.qr}
+            onClick={() => setRailPref("qr", !railPrefs.qr)}
+            icon={QrCode}
+          >
+            {t("rail.qr")}
+          </Toggle>
+        </div>
 
         <Separator />
 

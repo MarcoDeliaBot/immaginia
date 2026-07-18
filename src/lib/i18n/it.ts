@@ -93,6 +93,8 @@ export const it: Record<TranslationKey, string> = {
   "elements.cat.stickers": "Adesivi",
   "elements.cat.frames": "Cornici",
   "elements.frames.desc": "Metti una foto dentro qualsiasi forma, lettera o numero",
+  "settings.rail": "Voci della barra laterale",
+  "settings.rail.desc": "Adesivi, Cornici e QR ora vivono dentro Elementi. Riaccendili qui se li vuoi come pulsanti separati.",
   "video.title": "Studio Video",
   "video.backToDashboard": "Torna alla dashboard",
   "video.h1": "Taglia un video in pochi secondi",
@@ -501,7 +503,8 @@ export const it: Record<TranslationKey, string> = {
   // ── Rimozione sfondo / Gomma magica (extra) ──
   "removeBg.error": "Non sono riuscito a rimuovere lo sfondo. Riprova con un'altra immagine.",
   "removeBg.local.hint": "Tutto avviene nel tuo browser: la prima volta scarica il modello (pochi secondi), poi è istantaneo. Le tue immagini non lasciano il dispositivo.",
-  "magicEraser.tagline": "Rimuovi oggetti, difetti o il tuo watermark",
+  "magicEraser.tagline": "Gratis e privata: tutto avviene nel tuo browser",
+  "magicEraser.freeBadge": "GRATIS",
   "magicEraser.notConfigured": "La Gomma Magica si accende appena colleghiamo l'AI (token Hugging Face). Sto arrivando! 🪄",
   "magicEraser.legal": "Usala sulle tue immagini (o su foto che hai il diritto di modificare). Non è pensata per togliere i marchi altrui.",
 

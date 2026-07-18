@@ -92,6 +92,8 @@ export const en = {
   "elements.cat.stickers": "Stickers",
   "elements.cat.frames": "Frames",
   "elements.frames.desc": "Drop a photo inside any shape, letter or number",
+  "settings.rail": "Sidebar items",
+  "settings.rail.desc": "Stickers, Frames and QR now live inside Elements. Switch them on here if you want them back as separate buttons.",
   "video.title": "Video Studio",
   "video.backToDashboard": "Back to dashboard",
   "video.h1": "Cut a video in seconds",
@@ -500,7 +502,8 @@ export const en = {
   // ── Remove BG / Magic eraser (extra) ──
   "removeBg.error": "Couldn't remove the background. Try another image.",
   "removeBg.local.hint": "Everything happens in your browser: the first run downloads the model (a few seconds), then it's instant. Your images never leave your device.",
-  "magicEraser.tagline": "Remove objects, flaws or your watermark",
+  "magicEraser.tagline": "Free & private: everything happens in your browser",
+  "magicEraser.freeBadge": "FREE",
   "magicEraser.notConfigured": "The Magic Eraser switches on as soon as we hook up the AI (Hugging Face token). Coming soon! 🪄",
   "magicEraser.legal": "Use it on your images (or photos you have the right to edit). It is not meant for removing other people's marks.",
 

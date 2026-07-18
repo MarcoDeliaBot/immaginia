@@ -1373,3 +1373,41 @@ coi NOMI file non basta (nomi hashati): guardare il PESO della route.
 Test 6/6 polish (empty 🔍, tooltip Ctrl+Z, 'bootstrap' 5 hit = pack Bs
 caricato, 'alarm' 27 hit multi-pack, icona→foglio) + regressione Elementi
 12/12 OK. Build ok.
+
+## Fatto (18/7, trentacinquesima) — GOMMA MAGICA VERA + barra personalizzabile + QR in Elementi + SMTP di casa
+1. **#23 GOMMA MAGICA VERA (Fase 4)** — da guscio con API esterna mai
+   configurata (paywall PRO) a strumento LOCALE funzionante:
+   - nuovo src/lib/inpaint.ts: inpainting per diffusione su MASCHERA
+     ARBITRARIA (seme per interpolazione riga-per-riga dai bordi sani +
+     Gauss-Seidel 96 iterazioni alternate, bbox+padding). Generalizza il
+     motore dei Livelli Magici dai rettangoli ai tratti liberi del
+     pennello. Gratis, istantaneo, 100% privato (zero upload).
+   - sidebar ricablata: via useMagicEraser/paywall/badge PRO (ora badge
+     GRATIS), l'immagine viene sostituita SUL POSTO con setSrc (posizione/
+     scala intatte) + object:modified → autosave. Tooltip "· Pro" rimosso.
+   - V2 registrata: MI-GAN onnx (MIT) per texture complesse, stessa firma
+     — NOTA: il modello non è scaricabile dalla sandbox (niente
+     curl/python per URL; npm/pip ok ma il modello non è pacchettizzato):
+     servirà o runtime-fetch da HF sul live o commit del file da Marco.
+   - TEST PIXEL: intruso rosso su sfumatura → pennellato → centro
+     ricostruito rgb(228,234,254) ≈ sfumatura, angoli intatti. 
+   - GOTCHA: nel nostro lucide `Wand2` renderizza classe
+     `lucide-wand-sparkles` (alias) — i selettori nei test devono usarla.
+2. **Barra laterale personalizzabile (richiesta Marco)**: hook
+   use-rail-prefs (localStorage imm-rail-prefs + evento custom).
+   DEFAULT: Adesivi, Cornici e QR NASCOSTI dalla barra (vivono dentro
+   ELEMENTI). Impostazioni → sezione "Voci della barra laterale"
+   (testid settings-rail) con 3 toggle per riaccenderli.
+3. **QR dentro Elementi**: card "QR" in Sfoglia le categorie
+   (cat-card-qr) → apre il pannello QR completo. Alla domanda di Marco
+   ("è sbagliato spostarlo?"): no — il QR è un elemento da foglio, Canva
+   fa lo stesso; la barra resta pulita.
+4. **Email: SMTP DI CASA** (Marco: "il mail server lo abbiamo in casa →
+   a che serve RESEND?"): send-email.ts riscritto SMTP-first con
+   nodemailer (SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS/EMAIL_FROM su
+   Vercel; 465=SSL, 587=STARTTLS; consigliati SPF+DKIM sul dominio).
+   Resend resta solo come fallback se mai configurato. RESEND_API_KEY
+   NON più necessaria — aggiornare la tabella "mani di Marco".
+Test 9/9. Build ok (editor 465kB). NOTA CHIARIMENTO per Marco: OCR e
+Livelli Magici NON usano un LLM — è tesseract locale nel browser; la
+qualità del modello di chat non c'entra nulla col loro funzionamento.

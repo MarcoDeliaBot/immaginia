@@ -1,15 +1,16 @@
 "use client";
 
+// GOMMA MAGICA VERA (18/7, Fase 4 #23): pennelli l'intruso → l'area viene
+// ricostruita IN LOCALE dal motore di diffusione (src/lib/inpaint.ts) e
+// l'immagine è sostituita SUL POSTO (posizione/scala intatte). Niente API,
+// niente chiavi, niente paywall: gratis e 100% privata — il vecchio flusso
+// passava da un servizio esterno mai configurato.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, Loader, Sparkles, Wand2 } from "lucide-react";
-
-import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { AlertTriangle, Loader, Wand2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
-
-import { useMagicEraser } from "@/features/ai/api/use-magic-eraser";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -33,8 +34,7 @@ export const MagicEraserSidebar = ({
   onChangeActiveTool,
 }: MagicEraserSidebarProps) => {
   const { t } = useI18n();
-  const { shouldBlock, triggerPaywall } = usePaywall();
-  const mutation = useMagicEraser();
+  const [working, setWorking] = useState(false);
 
   const selectedObject = editor?.selectedObjects[0];
   // @ts-ignore — Fabric conserva l'elemento <img> originale
@@ -47,7 +47,7 @@ export const MagicEraserSidebar = ({
   const [brush, setBrush] = useState(28);
   const [ready, setReady] = useState(false);
   const [hasMask, setHasMask] = useState(false);
-  const [notice, setNotice] = useState<null | "not-configured" | "error">(null);
+  const [notice, setNotice] = useState<null | "error">(null);
 
   // Dimensiona il canvas-maschera sull'immagine quando lo strumento è attivo
   useEffect(() => {
@@ -132,62 +132,39 @@ export const MagicEraserSidebar = ({
     setNotice(null);
   }, []);
 
-  // Deriva la maschera B/N dai tratti dipinti (alpha > 0 → bianco).
-  // Il canvas contiene SOLO i miei tratti (mai l'immagine esterna): niente
-  // problemi di CORS in export.
-  const buildMask = (): string | null => {
-    const canvas = canvasRef.current;
-    if (!canvas) return null;
-    const ctx = canvas.getContext("2d")!;
-    const { width, height } = canvas;
-    const src = ctx.getImageData(0, 0, width, height);
-
-    const mask = document.createElement("canvas");
-    mask.width = width;
-    mask.height = height;
-    const mctx = mask.getContext("2d")!;
-    mctx.fillStyle = "#000";
-    mctx.fillRect(0, 0, width, height);
-    const out = mctx.getImageData(0, 0, width, height);
-    for (let i = 0; i < src.data.length; i += 4) {
-      if (src.data[i + 3] > 10) {
-        out.data[i] = 255;
-        out.data[i + 1] = 255;
-        out.data[i + 2] = 255;
-        out.data[i + 3] = 255;
-      }
-    }
-    mctx.putImageData(out, 0, 0);
-    return mask.toDataURL("image/png");
-  };
-
-  const onErase = () => {
-    if (shouldBlock) {
-      triggerPaywall();
-      return;
-    }
-    if (!imageSrc || !hasMask) return;
-    const mask = buildMask();
-    if (!mask) return;
-
+  // CANCELLA IN LOCALE: motore di diffusione (chunk lazy) sui pixel GIÀ
+  // decodificati; il risultato sostituisce l'immagine SUL POSTO, così
+  // posizione/scala/ritagli restano identici. Autosave via object:modified.
+  const onErase = async () => {
+    const obj: any = selectedObject;
+    if (!obj || !hasMask || working || !canvasRef.current) return;
+    setWorking(true);
     setNotice(null);
-    mutation.mutate(
-      { image: imageSrc, mask },
-      {
-        onSuccess: (res) => {
-          if ("data" in res && res.data) {
-            editor?.addImage(res.data);
-            clearMask();
-            onChangeActiveTool("select");
-          } else if ("status" in res && res.status === "not-configured") {
-            setNotice("not-configured");
-          } else {
-            setNotice("error");
-          }
-        },
-        onError: () => setNotice("error"),
-      },
-    );
+    try {
+      const { inpaintMasked } = await import("@/lib/inpaint");
+      const el = obj._originalElement || obj._element;
+      // respiro al browser: prima disegna lo stato "working", poi calcola
+      await new Promise((r) => setTimeout(r, 30));
+      const out = inpaintMasked(el, canvasRef.current);
+      await new Promise<void>((resolve, reject) => {
+        try {
+          obj.setSrc(
+            out,
+            () => resolve(),
+            { crossOrigin: "anonymous" },
+          );
+        } catch (e) {
+          reject(e);
+        }
+      });
+      obj.setCoords();
+      editor?.canvas.requestRenderAll();
+      editor?.canvas.fire("object:modified", { target: obj });
+      clearMask();
+    } catch {
+      setNotice("error");
+    }
+    setWorking(false);
   };
 
   const onClose = () => onChangeActiveTool("select");
@@ -207,7 +184,7 @@ export const MagicEraserSidebar = ({
       {!imageSrc && (
         <div className="flex flex-col gap-y-4 items-center justify-center flex-1 px-6 text-center">
           <AlertTriangle className="size-5 text-muted-foreground" />
-          <p className="text-muted-foreground text-xs">
+          <p className="text-muted-foreground text-[13.5px]">
             {t("removeBg.selectImage")}
           </p>
         </div>
@@ -217,10 +194,10 @@ export const MagicEraserSidebar = ({
         <ScrollArea>
           <div className="p-4 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="grad-magia text-white text-[10px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
-                PRO
+              <span className="bg-emerald-500 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+                {t("magicEraser.freeBadge")}
               </span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-[13px] text-muted-foreground">
                 {t("magicEraser.tagline")}
               </span>
             </div>
@@ -229,7 +206,7 @@ export const MagicEraserSidebar = ({
               <div
                 className={cn(
                   "relative rounded-md overflow-hidden bg-muted border transition",
-                  mutation.isPending && "opacity-50",
+                  working && "opacity-50",
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,6 +218,7 @@ export const MagicEraserSidebar = ({
                 />
                 <canvas
                   ref={canvasRef}
+                  data-testid="eraser-canvas"
                   onPointerDown={onPointerDown}
                   onPointerMove={onPointerMove}
                   onPointerUp={stop}
@@ -257,10 +235,10 @@ export const MagicEraserSidebar = ({
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs text-muted-foreground">
+                <label className="text-[13px] text-muted-foreground">
                   {t("magicEraser.brush")}
                 </label>
-                <span className="text-xs text-muted-foreground">{brush}px</span>
+                <span className="text-[13px] text-muted-foreground">{brush}px</span>
               </div>
               <Slider
                 value={[brush]}
@@ -271,18 +249,10 @@ export const MagicEraserSidebar = ({
               />
             </div>
 
-            {notice === "not-configured" && (
-              <div className="flex items-start gap-2 rounded-md bg-[hsl(var(--scintilla)/0.12)] p-3">
-                <Sparkles className="size-4 mt-0.5 text-[hsl(var(--primary))]" />
-                <p className="text-xs text-muted-foreground">
-                  {t("magicEraser.notConfigured")}
-                </p>
-              </div>
-            )}
             {notice === "error" && (
               <div className="flex items-start gap-2 rounded-md bg-destructive/10 p-3">
                 <AlertTriangle className="size-4 mt-0.5 text-destructive" />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   {t("toast.genericError")}
                 </p>
               </div>
@@ -292,17 +262,19 @@ export const MagicEraserSidebar = ({
               <Button
                 variant="outline"
                 onClick={clearMask}
-                disabled={!hasMask || mutation.isPending}
+                disabled={!hasMask || working}
+                data-testid="eraser-reset"
                 className="flex-1"
               >
                 {t("magicEraser.reset")}
               </Button>
               <Button
                 onClick={onErase}
-                disabled={!hasMask || mutation.isPending}
+                disabled={!hasMask || working}
+                data-testid="eraser-apply"
                 className="flex-1 grad-magia text-white hover:brightness-105"
               >
-                {mutation.isPending ? (
+                {working ? (
                   <Loader className="size-4 animate-spin" />
                 ) : (
                   <>
@@ -313,7 +285,7 @@ export const MagicEraserSidebar = ({
               </Button>
             </div>
 
-            <p className="text-[11px] leading-snug text-muted-foreground">
+            <p className="text-[12.5px] leading-snug text-muted-foreground">
               {t("magicEraser.legal")}
             </p>
           </div>

@@ -1,18 +1,66 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Invio email via Resend (REST, senza SDK). Free tier: 100 email/giorno.
-// Config: RESEND_API_KEY su Vercel · EMAIL_FROM opzionale
-// (default: onboarding@resend.dev — per la produzione va verificato il
-// dominio immaginia.com su Resend e usato es. "Immaginia <info@immaginia.com>").
+// Invio email transazionali — SMTP DI CASA come prima scelta (Marco 18/7:
+// "il mail server lo abbiamo in casa" → RESEND non serve più).
+// Config su Vercel: SMTP_HOST · SMTP_PORT (465 = SSL, 587 = STARTTLS) ·
+// SMTP_USER · SMTP_PASS · EMAIL_FROM (es. "Immaginia <info@immaginia.com>").
+// Consiglio deliverability: record SPF e DKIM sul dominio immaginia.com.
+// Fallback: se SMTP non è configurato e c'è RESEND_API_KEY, passa da Resend.
 // ─────────────────────────────────────────────────────────────────────────────
+
+async function sendViaSmtp(
+  to: string,
+  from: string,
+  subject: string,
+  html: string,
+): Promise<boolean> {
+  const host = process.env.SMTP_HOST;
+  if (!host) return false;
+  try {
+    const nodemailer = await import("nodemailer");
+    const port = Number(process.env.SMTP_PORT || 465);
+    const transporter = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465,
+      auth: process.env.SMTP_USER
+        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+        : undefined,
+    });
+    await transporter.sendMail({ from, to, subject, html });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function sendViaResend(
+  to: string,
+  from: string,
+  subject: string,
+  html: string,
+): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ from, to, subject, html }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
 
 export async function sendResetEmail(
   to: string,
   link: string,
 ): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return false;
-
-  const from = process.env.EMAIL_FROM ?? "Immaginia <onboarding@resend.dev>";
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
 
   const html = `
   <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#1A1533">
@@ -36,22 +84,10 @@ export async function sendResetEmail(
     </p>
   </div>`;
 
-  try {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to,
-        subject: "Reimposta la tua password — Immaginia",
-        html,
-      }),
-    });
-    return r.ok;
-  } catch {
-    return false;
-  }
+  const subject = "Reimposta la tua password — Immaginia";
+  // SMTP di casa prima; Resend solo come rete di sicurezza
+  return (
+    (await sendViaSmtp(to, from, subject, html)) ||
+    (await sendViaResend(to, from, subject, html))
+  );
 }

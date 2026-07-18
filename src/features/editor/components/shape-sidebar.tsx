@@ -78,6 +78,7 @@ import {
   Pentagon,
   Frame,
   MoveRight,
+  QrCode,
   Shapes,
   Sparkles,
   Star,
@@ -683,6 +684,21 @@ export const ShapeSidebar = ({
                   </span>
                 </button>
               ))}
+              {/* QR dentro Elementi (Marco 18/7): apre il pannello QR
+                  completo — la voce in barra è ora opzionale */}
+              <button
+                type="button"
+                data-testid="cat-card-qr"
+                onClick={() => onChangeActiveTool("qr")}
+                className="group flex flex-col items-center gap-1.5"
+              >
+                <span className="w-full aspect-square max-w-[84px] rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md">
+                  <QrCode className="size-8" />
+                </span>
+                <span className="text-[13px] font-medium text-slate-700 leading-tight">
+                  {t("rail.qr")}
+                </span>
+              </button>
             </div>
           </div>
         )}

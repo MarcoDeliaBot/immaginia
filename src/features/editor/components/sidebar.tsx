@@ -16,6 +16,7 @@ import {
 
 import { ActiveTool } from "@/features/editor/types";
 import { SidebarItem } from "@/features/editor/components/sidebar-item";
+import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
 
 import { useI18n } from "@/lib/i18n";
 
@@ -29,6 +30,9 @@ export const Sidebar = ({
   onChangeActiveTool,
 }: SidebarProps) => {
   const { t } = useI18n();
+  // Voci opzionali (Marco 18/7): default nascoste — vivono dentro ELEMENTI;
+  // si riaccendono da Impostazioni → Barra laterale.
+  const { prefs } = useRailPrefs();
 
   return (
     <aside className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto">
@@ -57,18 +61,22 @@ export const Sidebar = ({
           isActive={activeTool === "shapes"}
           onClick={() => onChangeActiveTool("shapes")}
         />
-        <SidebarItem
-          icon={Frame}
-          label={t("rail.frames")}
-          isActive={activeTool === "frames"}
-          onClick={() => onChangeActiveTool("frames")}
-        />
-        <SidebarItem
-          icon={Sticker}
-          label={t("rail.stickers")}
-          isActive={activeTool === "stickers"}
-          onClick={() => onChangeActiveTool("stickers")}
-        />
+        {prefs.frames && (
+          <SidebarItem
+            icon={Frame}
+            label={t("rail.frames")}
+            isActive={activeTool === "frames"}
+            onClick={() => onChangeActiveTool("frames")}
+          />
+        )}
+        {prefs.stickers && (
+          <SidebarItem
+            icon={Sticker}
+            label={t("rail.stickers")}
+            isActive={activeTool === "stickers"}
+            onClick={() => onChangeActiveTool("stickers")}
+          />
+        )}
         <SidebarItem
           icon={Pencil}
           label={t("rail.draw")}
@@ -81,12 +89,14 @@ export const Sidebar = ({
           isActive={activeTool === "layers"}
           onClick={() => onChangeActiveTool("layers")}
         />
-        <SidebarItem
-          icon={QrCode}
-          label={t("rail.qr")}
-          isActive={activeTool === "qr"}
-          onClick={() => onChangeActiveTool("qr")}
-        />
+        {prefs.qr && (
+          <SidebarItem
+            icon={QrCode}
+            label={t("rail.qr")}
+            isActive={activeTool === "qr"}
+            onClick={() => onChangeActiveTool("qr")}
+          />
+        )}
         <SidebarItem
           icon={Sparkles}
           label={t("rail.ai")}

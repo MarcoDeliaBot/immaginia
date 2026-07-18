@@ -419,7 +419,7 @@ export const Toolbar = ({
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
-          <Hint label={`${t("magicEraser.title")} · Pro`} side="bottom" sideOffset={5}>
+          <Hint label={t("magicEraser.title")} side="bottom" sideOffset={5}>
             <Button
               onClick={() => onChangeActiveTool("magic-eraser")}
               size="icon"
