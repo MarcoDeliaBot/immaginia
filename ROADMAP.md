@@ -48,10 +48,12 @@ Area Business, cronologia versioni, tema scuro, video.
 5. *Meglio di Canva*: filtro automatico per formato (Post/Story/Presentazioni)
    senza taggare nulla a mano
 
-### Fase 3 — Polish UX dell'editor → ⬜
-Skeleton loader ovunque · empty state disegnati · tooltip con scorciatoie
-tastiera · onboarding 30 secondi al primo accesso · coach mark sulle magie ·
-micro-transizioni (150-200ms) coerenti
+### Fase 3 — Polish UX dell'editor → 🟡 QUASI FATTA (18/7)
+✅ Skeleton di rotta (editor + dashboard, sagoma completa) · ✅ empty state
+disegnati (scena per contesto + CTA) · ✅ tooltip con scorciatoie tastiera
+(Ctrl+Z/Y, Ctrl+C+V, Canc) · ✅ libreria icone ×3 (Tabler+Bootstrap+
+Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
+⬜ coach mark sulle magie · micro-transizioni: già diffuse (150-200ms)
 
 ### Fase 4 — Parità Magic Studio (le magie) → ⬜
 - **#23 Gomma Magica vera** (≈ Magic Eraser): MI-GAN onnx MIT in-browser

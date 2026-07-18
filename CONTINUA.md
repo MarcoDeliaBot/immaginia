@@ -1344,3 +1344,32 @@ GOTCHA TS: target es5 → niente \p{L} nei regex (classe Latin-1 esplicita)
 · nspell senza tipi → src/types/nspell.d.ts.
 Follow-up registrati: toggle on/off in Impostazioni · "Ignora parola"
 (dizionario utente in localStorage) · lingue extra.
+
+## Fatto (18/7, trentaquattresima) — FASE 3 POLISH + libreria icone 10.000+
+Richiesta Marco: "procedi con Fase 3 polish + pack icone extra".
+1. **Skeleton di rotta**: src/app/editor/[projectId]/loading.tsx (sagoma
+   completa navbar+rail+canvas+pannello, solo CSS) e (dashboard)/dashboard/
+   loading.tsx (hero+filtri+griglia pulse) — mai più schermo bianco.
+2. **Empty state DISEGNATI** (projects-view): scena per contesto (🔍 ricerca
+   / ⭐ preferiti / 📂 cartella / 📦 archivio / 🗑️ cestino / 🎨+✨ nessun
+   progetto), testi 16px/13.5px, descrizioni dedicate (ricerca, cestino
+   "30 giorni") e CTA "Crea il tuo primo progetto" (scroll all'hero).
+   testid dash-empty / dash-empty-cta.
+3. **Tooltip con scorciatoie**: Annulla · Ctrl+Z, Ripeti · Ctrl+Y,
+   Duplica · Ctrl+C, Ctrl+V, Elimina · Canc (Hint esistenti, label estese).
+   NOTA: i bottoni disabled non mostrano tooltip (radix) — nei test va
+   prima abilitato l'undo creando un oggetto.
+4. **Libreria icone ×3**: Tabler + BOOTSTRAP + MATERIAL (~10.000+ icone
+   MIT) via Promise.all di import() — chunk separati, cap 48 risultati.
+   Etichetta "Libreria (10.000+ icone)".
+🚨 **REGRESSIONE PRESA IN TEMPO**: editor 465→752kB! Causa: react-icons/bs
+importato STATICAMENTE (BsCloudCheck/BsPentagonFill/BsBorderWidth) e ora
+anche DINAMICAMENTE → webpack fonde il modulo INTERO nel bundle sync.
+REGOLA ESTESA: un pacchetto caricato con import() NON deve avere NESSUN
+import statico altrove (vale per react-icons/tb, bs, md). Bonifica:
+Bs→lucide (Cloud/CloudOff in navbar, Pentagon/Hexagon in Elementi,
+AlignJustify in toolbar) → editor di nuovo 464kB. Il check sul manifest
+coi NOMI file non basta (nomi hashati): guardare il PESO della route.
+Test 6/6 polish (empty 🔍, tooltip Ctrl+Z, 'bootstrap' 5 hit = pack Bs
+caricato, 'alarm' 27 hit multi-pack, icona→foglio) + regressione Elementi
+12/12 OK. Build ok.

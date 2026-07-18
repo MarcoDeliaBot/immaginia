@@ -6,6 +6,8 @@ import { useFilePicker } from "use-file-picker";
 import { useMutationState } from "@tanstack/react-query";
 import {
   ChevronDown,
+  Cloud,
+  CloudOff,
   Download,
   FileImage,
   FileJson,
@@ -23,7 +25,6 @@ import {
   Upload
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
 
 import { toast } from "sonner";
 
@@ -409,7 +410,7 @@ export const Navbar = ({
             <MousePointerClick className="size-4" />
           </Button>
         </Hint>
-        <Hint label={t("navbar.undo")} side="bottom" sideOffset={10}>
+        <Hint label={`${t("navbar.undo")} · Ctrl+Z`} side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canUndo()}
             variant="ghost"
@@ -419,7 +420,7 @@ export const Navbar = ({
             <Undo2 className="size-4" />
           </Button>
         </Hint>
-        <Hint label={t("navbar.redo")} side="bottom" sideOffset={10}>
+        <Hint label={`${t("navbar.redo")} · Ctrl+Y`} side="bottom" sideOffset={10}>
           <Button
             disabled={!editor?.canRedo()}
             variant="ghost"
@@ -440,7 +441,7 @@ export const Navbar = ({
         )}
         {!isPending && isError && (
           <div className="flex items-center gap-x-2">
-            <BsCloudSlash className="size-[20px] text-muted-foreground" />
+            <CloudOff className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
               {t("navbar.saveFailed")}
             </div>
@@ -448,7 +449,7 @@ export const Navbar = ({
         )}
         {!isPending && !isError && (
           <div className="flex items-center gap-x-2">
-            <BsCloudCheck className="size-[20px] text-muted-foreground" />
+            <Cloud className="size-[20px] text-muted-foreground" />
             <div className="text-xs text-muted-foreground">
               {t("navbar.saved")}
             </div>

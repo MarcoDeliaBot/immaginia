@@ -7,7 +7,6 @@ import {
   FaUnderline
 } from "react-icons/fa";
 import { SlidersHorizontal as TbColorFilter } from "lucide-react";
-import { BsBorderWidth } from "react-icons/bs";
 import { RxTransparencyGrid } from "react-icons/rx";
 import {
   ArrowUp,
@@ -37,6 +36,7 @@ import {
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { AlignJustify } from "lucide-react";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 
@@ -240,7 +240,7 @@ export const Toolbar = ({
                 activeTool === "stroke-width" && "bg-gray-100"
               )}
             >
-              <BsBorderWidth className="size-4" />
+              <AlignJustify className="size-4" />
             </Button>
           </Hint>
         </div>
@@ -507,7 +507,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label={t("toolbar.duplicate")} side="bottom" sideOffset={5}>
+        <Hint label={`${t("toolbar.duplicate")} · Ctrl+C, Ctrl+V`} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.duplicate()}
             size="icon"
@@ -518,7 +518,7 @@ export const Toolbar = ({
         </Hint>
       </div>
       <div className="flex items-center h-full justify-center">
-        <Hint label={t("toolbar.delete")} side="bottom" sideOffset={5}>
+        <Hint label={`${t("toolbar.delete")} · Canc`} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.delete()}
             size="icon"

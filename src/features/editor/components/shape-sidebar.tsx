@@ -12,7 +12,6 @@
 
 import { IoTriangle } from "react-icons/io5";
 import { FaDiamond } from "react-icons/fa6";
-import { BsHexagonFill, BsPentagonFill } from "react-icons/bs";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   FaCircle,
@@ -75,6 +74,8 @@ import {
 import {
   BarChart3,
   ChevronLeft,
+  Hexagon,
+  Pentagon,
   Frame,
   MoveRight,
   Shapes,
@@ -355,8 +356,8 @@ export const ShapeSidebar = ({
     "triangle-down": { icon: IoTriangle as any, cls: "rotate-180", add: () => editor?.addInverseTriangle() },
     diamond: { icon: FaDiamond as any, add: () => editor?.addDiamond() },
     star: { icon: FaStar, add: () => editor?.addStar() },
-    pentagon: { icon: BsPentagonFill as any, add: () => editor?.addPentagon() },
-    hexagon: { icon: BsHexagonFill as any, add: () => editor?.addHexagon() },
+    pentagon: { icon: Pentagon as any, add: () => editor?.addPentagon() },
+    hexagon: { icon: Hexagon as any, add: () => editor?.addHexagon() },
     arrow: { icon: FaArrowRight, add: () => editor?.addArrow() },
     line: { icon: FaMinus, add: () => editor?.addLine() },
     heart: { icon: FaHeart, add: () => editor?.addHeart() },
@@ -390,25 +391,36 @@ export const ShapeSidebar = ({
     } catch {}
   };
 
-  // DB di shape: l'intera libreria Tabler (~4.600 icone, MIT) via
-  // react-icons, caricata SOLO alla prima ricerca (chunk separato).
+  // DB di shape: TRE librerie complete via react-icons (tutte MIT) —
+  // Tabler (~4.600) + Bootstrap (~2.000) + Material (~4.300) ≈ 10.000+
+  // icone, caricate SOLO alla prima ricerca (chunk separati: il bundle
+  // dell'editor resta magro). Richiesta Marco 18/7: "pack icone extra".
   const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
   useEffect(() => {
     if (qq.length < 2 || iconLib) return;
     let alive = true;
-    import("react-icons/tb").then((mod) => {
-      if (!alive) return;
-      const entries = Object.entries(mod)
-        .filter(([k, v]) => k.startsWith("Tb") && typeof v === "function")
+    const collect = (mod: any, prefix: string) =>
+      Object.entries(mod)
+        .filter(([k, v]) => k.startsWith(prefix) && typeof v === "function")
         .map(([k, v]) => {
           const label = k
-            .slice(2)
+            .slice(prefix.length)
             .replace(/([A-Z0-9])/g, " $1")
             .trim()
             .toLowerCase();
           return [label, v as IconType] as [string, IconType];
         });
-      setIconLib(entries);
+    Promise.all([
+      import("react-icons/tb"),
+      import("react-icons/bs"),
+      import("react-icons/md"),
+    ]).then(([tb, bs, md]) => {
+      if (!alive) return;
+      setIconLib([
+        ...collect(tb, "Tb"),
+        ...collect(bs, "Bs"),
+        ...collect(md, "Md"),
+      ]);
     });
     return () => {
       alive = false;

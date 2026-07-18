@@ -641,13 +641,33 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </div>
       )}
 
-      {/* vuoto */}
+      {/* VUOTO DISEGNATO (Fase 3): una scena per ogni contesto + azione */}
       {!props.loading && props.items.length === 0 && (
-        <div className="flex flex-col gap-y-3 items-center justify-center py-16 text-center">
-          <div className="size-14 rounded-2xl grad-magia flex items-center justify-center shadow-md">
-            <FileIcon className="size-6 text-white" />
+        <div
+          className="flex flex-col gap-y-4 items-center justify-center py-16 text-center"
+          data-testid="dash-empty"
+        >
+          <div className="relative">
+            <div className="size-24 rounded-3xl bg-gradient-to-br from-violet-100 via-fuchsia-50 to-sky-100 flex items-center justify-center shadow-sm rotate-3">
+              <span className="text-5xl -rotate-3">
+                {props.searchActive
+                  ? "🔍"
+                  : props.starFilter
+                    ? "⭐"
+                    : props.activeFolder
+                      ? "📂"
+                      : props.tab === "archived"
+                        ? "📦"
+                        : props.tab === "trash"
+                          ? "🗑️"
+                          : "🎨"}
+              </span>
+            </div>
+            {!props.searchActive && props.tab === "active" && !props.starFilter && !props.activeFolder && (
+              <span className="absolute -right-3 -top-2 text-2xl animate-bounce">✨</span>
+            )}
           </div>
-          <p className="text-sm font-medium">
+          <p className="text-[16px] font-semibold text-slate-800">
             {props.searchActive
               ? t("dash.empty.search")
               : props.starFilter
@@ -660,10 +680,24 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                       ? t("dash.empty.trash")
                       : t("dash.empty.title")}
           </p>
-          {!props.searchActive && props.tab === "active" && (
-            <p className="text-xs text-muted-foreground max-w-[300px]">
-              {t("dash.empty.desc")}
-            </p>
+          <p className="text-[13.5px] text-muted-foreground max-w-[340px] leading-relaxed">
+            {props.searchActive
+              ? t("dash.empty.search.desc")
+              : props.tab === "trash"
+                ? t("dash.empty.trash.desc")
+                : props.tab === "active" && !props.starFilter && !props.activeFolder
+                  ? t("dash.empty.desc")
+                  : ""}
+          </p>
+          {!props.searchActive && props.tab === "active" && !props.starFilter && !props.activeFolder && (
+            <button
+              type="button"
+              data-testid="dash-empty-cta"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium shadow-md hover:shadow-lg hover:brightness-105 transition"
+            >
+              {t("dash.empty.cta")}
+            </button>
           )}
         </div>
       )}
