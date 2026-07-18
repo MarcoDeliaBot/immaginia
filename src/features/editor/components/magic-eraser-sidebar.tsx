@@ -6,7 +6,8 @@
 // niente chiavi, niente paywall: gratis e 100% privata — il vecchio flusso
 // passava da un servizio esterno mai configurato.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, Loader, Wand2 } from "lucide-react";
+import { fabric } from "fabric";
+import { AlertTriangle, Layers, Loader, Wand2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -167,6 +168,69 @@ export const MagicEraserSidebar = ({
     setWorking(false);
   };
 
+  // MAGIC GRAB (#76-V2): stessi tratti del pennello, destino opposto —
+  // l'oggetto pennellato DIVENTA UN LIVELLO (la selezione cresce da sola
+  // lungo i colori simili) e il buco si richiude con la diffusione.
+  const onGrab = async () => {
+    const obj: any = selectedObject;
+    if (!obj || !hasMask || working || !canvasRef.current || !editor) return;
+    setWorking(true);
+    setNotice(null);
+    try {
+      const { grabMasked } = await import("@/lib/inpaint");
+      const el = obj._originalElement || obj._element;
+      await new Promise((r) => setTimeout(r, 30));
+      const res = grabMasked(el, canvasRef.current);
+      if (!res) throw new Error("selezione vuota");
+      const nw = el.naturalWidth || el.width;
+      const nh = el.naturalHeight || el.height;
+      // 1) l'originale col buco ricostruito
+      await new Promise<void>((resolve, reject) => {
+        try {
+          obj.setSrc(res.filledDataUrl, () => resolve(), {
+            crossOrigin: "anonymous",
+          });
+        } catch (e) {
+          reject(e);
+        }
+      });
+      // 2) il ritaglio come NUOVO livello, alla stessa posizione visiva
+      //    (angolo e scala dell'originale rispettati)
+      const m = obj.calcTransformMatrix();
+      const corner = fabric.util.transformPoint(
+        new fabric.Point(res.bbox.x - nw / 2, res.bbox.y - nh / 2),
+        m,
+      );
+      fabric.Image.fromURL(
+        res.cutoutDataUrl,
+        (img: any) => {
+          img.set({
+            left: corner.x,
+            top: corner.y,
+            originX: "left",
+            originY: "top",
+            angle: obj.angle ?? 0,
+            scaleX: obj.scaleX ?? 1,
+            scaleY: obj.scaleY ?? 1,
+          });
+          const canvas = editor.canvas;
+          canvas.add(img);
+          canvas.setActiveObject(img);
+          obj.setCoords();
+          img.setCoords();
+          canvas.requestRenderAll();
+          canvas.fire("object:modified", { target: img });
+        },
+        { crossOrigin: "anonymous" },
+      );
+      clearMask();
+      onChangeActiveTool("select");
+    } catch {
+      setNotice("error");
+    }
+    setWorking(false);
+  };
+
   const onClose = () => onChangeActiveTool("select");
 
   return (
@@ -284,6 +348,21 @@ export const MagicEraserSidebar = ({
                 )}
               </Button>
             </div>
+
+            {/* MAGIC GRAB: stessi tratti, l'oggetto diventa un livello */}
+            <Button
+              variant="outline"
+              onClick={onGrab}
+              disabled={!hasMask || working}
+              data-testid="eraser-grab"
+              className="w-full justify-center gap-2 border-primary/40 text-primary hover:bg-primary/5 hover:text-primary h-11"
+            >
+              <Layers className="size-4" />
+              {t("magicEraser.extract")}
+            </Button>
+            <p className="text-[12.5px] leading-snug text-muted-foreground">
+              {t("magicEraser.extract.hint")}
+            </p>
 
             <p className="text-[12.5px] leading-snug text-muted-foreground">
               {t("magicEraser.legal")}

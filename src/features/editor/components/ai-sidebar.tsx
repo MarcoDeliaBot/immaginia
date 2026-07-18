@@ -11,6 +11,7 @@ import {
   Loader,
   Presentation,
   Sparkles,
+  Shuffle,
   SquareSplitHorizontal,
   Type,
   Wand2,
@@ -44,7 +45,7 @@ interface AiSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione";
+type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch";
 
 const Action = ({
   icon: Icon,
@@ -90,6 +91,70 @@ export const AiSidebar = ({
   const [txtPrompt, setTxtPrompt] = useState("");
   const [magicPrompt, setMagicPrompt] = useState("");
   const [deckPrompt, setDeckPrompt] = useState("");
+
+  // ── MAGIC SWITCH (#47+#29, Fase 4): nuovo formato + nuova lingua in un
+  // gesto — resize magico della pagina corrente e poi ogni testo tradotto
+  // (OpenRouter :free). Se la traduzione non è disponibile, il formato
+  // resta comunque cambiato: mai un gesto a vuoto.
+  const SWITCH_PRESETS = [
+    { k: "post", w: 1080, h: 1080 },
+    { k: "story", w: 1080, h: 1920 },
+    { k: "presentation", w: 1920, h: 1080 },
+    { k: "a4", w: 794, h: 1123 },
+    { k: "poster", w: 900, h: 1200 },
+    { k: "card", w: 1200, h: 628 },
+  ] as const;
+  const [swPreset, setSwPreset] = useState<(typeof SWITCH_PRESETS)[number] | null>(null);
+  const [swLang, setSwLang] = useState("");
+  const [swBusy, setSwBusy] = useState(false);
+
+  const runMagicSwitch = async () => {
+    if (!editor || !swPreset || swBusy) return;
+    setSwBusy(true);
+    try {
+      editor.changeSizeMagic({ width: swPreset.w, height: swPreset.h });
+      toast.success(t("ai.switch.resized"));
+      if (swLang) {
+        const texts = editor.canvas
+          .getObjects()
+          .filter(
+            (o: any) =>
+              (o.type === "textbox" || o.type === "i-text" || o.type === "text") &&
+              typeof o.text === "string" &&
+              o.name !== "clip" &&
+              !o.excludeFromExport,
+          ) as any[];
+        let okCount = 0;
+        let failed = false;
+        for (const o of texts) {
+          try {
+            const r = await fetch("/api/ai/translate", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ text: o.text, target: swLang }),
+            });
+            if (!r.ok) { failed = true; break; }
+            const j = await r.json();
+            const out = String(j?.data ?? "").trim();
+            if (out) { o.set("text", out); okCount++; }
+          } catch {
+            failed = true;
+            break;
+          }
+        }
+        editor.canvas.requestRenderAll();
+        if (okCount) editor.canvas.fire("object:modified", {} as any);
+        if (!texts.length) toast(t("ai.switch.noTexts"));
+        else if (failed && !okCount) toast.error(t("ai.switch.translateFailed"));
+        else if (failed) toast(t("ai.switch.partial", { n: okCount }));
+        else if (okCount) toast.success(t("ai.switch.translated", { n: okCount }));
+      }
+      setMode("menu");
+    } catch {
+      toast.error(t("toast.genericError"));
+    }
+    setSwBusy(false);
+  };
 
   // Magic Design (#43): l'AI progetta, il fallback locale garantisce
   const applyMagic = (raw: unknown) => {
@@ -234,6 +299,12 @@ export const AiSidebar = ({
               onClick={() => setMode("magic")}
             />
             <Action
+              icon={Shuffle}
+              title={t("ai.switch.title")}
+              subtitle={t("ai.switch.subtitle")}
+              onClick={() => setMode("switch")}
+            />
+            <Action
               icon={Presentation}
               title={t("ai.deck.title")}
               subtitle={t("ai.deck.subtitle")}
@@ -283,6 +354,79 @@ export const AiSidebar = ({
               subtitle={t("ai.expand.subtitle")}
               onClick={() => toast(t("ai.expand.comingSoon"))}
             />
+          </div>
+        )}
+
+        {mode === "switch" && (
+          <div className="p-4 space-y-4" data-testid="magic-switch-panel">
+            <button
+              onClick={() => setMode("menu")}
+              className="flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground transition"
+            >
+              <ChevronLeft className="size-4" /> {t("common.back")}
+            </button>
+            <p className="text-[14.5px] font-semibold text-slate-800">
+              {t("ai.switch.title")}
+            </p>
+            <p className="text-[13px] text-muted-foreground leading-snug">
+              {t("ai.switch.subtitle")}
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              {SWITCH_PRESETS.map((p) => (
+                <button
+                  key={p.k}
+                  type="button"
+                  data-testid={`msw-${p.k}`}
+                  onClick={() => setSwPreset(p)}
+                  className={cn(
+                    "rounded-xl border px-1 py-2.5 text-center transition",
+                    swPreset?.k === p.k
+                      ? "border-primary bg-primary/5 text-primary"
+                      : "hover:border-primary/50",
+                  )}
+                >
+                  <span className="block text-[12.5px] font-medium">
+                    {t(("dash.preset." + p.k) as any)}
+                  </span>
+                  <span className="block text-[11px] text-muted-foreground">
+                    {p.w}×{p.h}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-[13px] text-muted-foreground">
+                {t("ai.switch.lang")}
+              </label>
+              <select
+                value={swLang}
+                onChange={(e) => setSwLang(e.target.value)}
+                data-testid="msw-lang"
+                className="w-full h-10 rounded-xl border px-3 text-[14px] bg-white outline-none focus:border-primary/50"
+              >
+                <option value="">{t("ai.switch.none")}</option>
+                <option value="italiano">Italiano</option>
+                <option value="inglese">English</option>
+                <option value="spagnolo">Español</option>
+                <option value="francese">Français</option>
+                <option value="tedesco">Deutsch</option>
+              </select>
+            </div>
+            <Button
+              className="w-full grad-magia text-white hover:brightness-105 h-11 text-[14px]"
+              disabled={!swPreset || swBusy}
+              data-testid="magic-switch-apply"
+              onClick={runMagicSwitch}
+            >
+              {swBusy ? (
+                <Loader className="size-4 animate-spin" />
+              ) : (
+                <>
+                  <Shuffle className="size-4 mr-2" />
+                  {t("ai.switch.apply")}
+                </>
+              )}
+            </Button>
           </div>
         )}
 

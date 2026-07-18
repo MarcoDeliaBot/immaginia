@@ -60,11 +60,28 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   per DIFFUSIONE locale (src/lib/inpaint.ts) — gratis, privata, sul posto.
   V2: MI-GAN onnx MIT per texture complesse (modello da procurare: runtime
   HF sul live o commit manuale — non scaricabile dalla sandbox)
+- ✅ **#76-V2 LIVELLI MAGICI / MAGIC GRAB** (18/7): "Estrai come livello"
+  nel pannello Gomma — scarabocchi l'oggetto, la selezione cresce da sola
+  (àncora al colore dominante), l'oggetto diventa livello mobile e il buco
+  si richiude. V3: SlimSAM quando avremo il modello.
+- ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
+  gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
+  🔶 traduzione da validare sul live (in sandbox niente chiavi)
 - **#76-V2 Livelli Magici** (≈ Magic Grab): SlimSAM + inpainting condiviso
 - **Magic Switch nostrano**: resize magico + traduzione in un gesto (#47+#29)
 - **Animate semplice**: export GIF/MP4 delle transizioni tra pagine
 - **Grafici da CSV** (≈ Magic Charts base, sopra i grafici #62)
 - Copertina AI dei deck: 🔶 da validare in produzione (in sandbox mancano le chiavi)
+
+### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → ⬜ pianificata
+Il motore i18n è già pronto (dizionari tipizzati en/it + switch in
+Impostazioni): si aggiunge una lingua = un file specchio di en.ts.
+Ordine di lavoro, EUROPA PRIMA: 1) Spagnolo 2) Francese 3) Tedesco
+4) Portoghese 5) Olandese 6) Polacco 7) Rumeno 8) Greco 9) Svedese
+10) Ceco — poi extra-UE (arabo RTL richiede anche layout). In più:
+rilevamento automatico della lingua del browser al primo accesso.
+Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
+alla cieca.
 
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53

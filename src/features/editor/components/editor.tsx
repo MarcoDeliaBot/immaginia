@@ -264,6 +264,10 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
       import("@/lib/ocr-engine")
         .then((m) => ((window as any).__ocr = m.ocrRecognize))
         .catch(() => {});
+      // hook di test inpaint/grab (Gomma Magica e Magic Grab)
+      import("@/lib/inpaint")
+        .then((m) => ((window as any).__inpaint = m))
+        .catch(() => {});
     }
   }, [editor]);
 

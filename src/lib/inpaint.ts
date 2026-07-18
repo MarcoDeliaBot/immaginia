@@ -129,3 +129,191 @@ export function inpaintMasked(
   ctx.putImageData(img, x0, y0);
   return cv.toDataURL("image/png");
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MAGIC GRAB (#76-V2, 18/7): "Estrai oggetto" — i tratti del pennello
+// diventano una selezione che CRESCE lungo i colori simili (region-grow
+// alla bacchetta magica: uno scarabocchio basta), poi l'oggetto viene
+// ritagliato come nuovo livello TRASPARENTE e il buco nell'originale è
+// ricostruito con la stessa diffusione della Gomma. Zero reti neurali,
+// zero upload. (La via SlimSAM resta la V3 quando avremo il modello.)
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface GrabResult {
+  /** PNG trasparente del solo oggetto, grande quanto la sua bbox */
+  cutoutDataUrl: string;
+  /** immagine originale con il buco ricostruito */
+  filledDataUrl: string;
+  /** bbox dell'oggetto in pixel-sorgente (spazio naturale dell'immagine) */
+  bbox: { x: number; y: number; w: number; h: number };
+}
+
+export function grabMasked(
+  imgEl: HTMLImageElement | HTMLCanvasElement,
+  maskEl: HTMLCanvasElement,
+  colorTolerance = 26,
+): GrabResult | null {
+  const nw =
+    (imgEl as HTMLImageElement).naturalWidth || (imgEl as HTMLCanvasElement).width;
+  const nh =
+    (imgEl as HTMLImageElement).naturalHeight || (imgEl as HTMLCanvasElement).height;
+  if (!nw || !nh) throw new Error("immagine non ancora decodificata");
+
+  // pixel dell'immagine
+  const icv = document.createElement("canvas");
+  icv.width = nw;
+  icv.height = nh;
+  const ictx = icv.getContext("2d")!;
+  ictx.drawImage(imgEl, 0, 0, nw, nh);
+  const idata = ictx.getImageData(0, 0, nw, nh).data;
+
+  // maschera del pennello scalata al naturale
+  const mcv = document.createElement("canvas");
+  mcv.width = nw;
+  mcv.height = nh;
+  const mctx = mcv.getContext("2d")!;
+  mctx.drawImage(maskEl, 0, 0, nw, nh);
+  const mdata = mctx.getImageData(0, 0, nw, nh).data;
+
+  const N = nw * nh;
+  const sel = new Uint8Array(N); // 1 = selezionato
+  const queue: number[] = [];
+  let seedCount = 0;
+  let mr = 0, mg = 0, mb = 0;
+  for (let i = 0; i < N; i++) {
+    if (mdata[i * 4 + 3] > 10) {
+      sel[i] = 1;
+      queue.push(i);
+      seedCount++;
+      mr += idata[i * 4];
+      mg += idata[i * 4 + 1];
+      mb += idata[i * 4 + 2];
+    }
+  }
+  if (!seedCount) return null;
+  mr /= seedCount; mg /= seedCount; mb /= seedCount;
+
+  // MEDIA ROBUSTA (trimmata): le code del pennello che sbordano sullo
+  // sfondo inquinano la media semplice (bug trovato al probe: àncora a
+  // metà tra rosso e sfondo → crescita ZERO). Tre giri di trimming a
+  // soglia decrescente agganciano il colore DOMINANTE dei tratti.
+  for (const thr of [90, 60, 45]) {
+    const thr2 = thr * thr;
+    let sr = 0, sg = 0, sb = 0, sn = 0;
+    for (let qi = 0; qi < seedCount; qi++) {
+      const i = queue[qi] * 4;
+      const dr = idata[i] - mr;
+      const dg = idata[i + 1] - mg;
+      const db = idata[i + 2] - mb;
+      if (dr * dr + dg * dg + db * db <= thr2) {
+        sr += idata[i];
+        sg += idata[i + 1];
+        sb += idata[i + 2];
+        sn++;
+      }
+    }
+    if (sn > 0) {
+      mr = sr / sn;
+      mg = sg / sn;
+      mb = sb / sn;
+    }
+  }
+
+  // CRESCITA ANCORATA: BFS verso i vicini il cui colore resta vicino alla
+  // MEDIA dei tratti pennellati. L'àncora globale è fondamentale: il
+  // confronto col solo pixel di provenienza "cammina" sulle sfumature
+  // dolci dello sfondo un passettino alla volta e dilaga (bug trovato al
+  // primo test pixel: mezzo sfondo selezionato). Con l'àncora, l'oggetto
+  // uniforme si completa e lo sfondo — lontano dal colore dei tratti —
+  // resta fuori.
+  const tol = Math.max(colorTolerance, 40);
+  const tol2 = tol * tol;
+  const maxGrow = Math.min(N, seedCount * 10 + 8000); // guinzaglio extra
+  let grown = 0;
+  let head = 0;
+  while (head < queue.length && grown < maxGrow) {
+    const i = queue[head++];
+    const x = i % nw;
+    const y = (i / nw) | 0;
+    const neigh = [
+      x > 0 ? i - 1 : -1,
+      x < nw - 1 ? i + 1 : -1,
+      y > 0 ? i - nw : -1,
+      y < nh - 1 ? i + nw : -1,
+    ];
+    for (const j of neigh) {
+      if (j < 0 || sel[j]) continue;
+      const dr = idata[j * 4] - mr;
+      const dg = idata[j * 4 + 1] - mg;
+      const db = idata[j * 4 + 2] - mb;
+      if (dr * dr + dg * dg + db * db <= tol2) {
+        sel[j] = 1;
+        queue.push(j);
+        grown++;
+      }
+    }
+  }
+
+  // bbox della selezione
+  let x0 = nw, y0 = nh, x1 = -1, y1 = -1;
+  for (let y = 0; y < nh; y++) {
+    for (let x = 0; x < nw; x++) {
+      if (sel[y * nw + x]) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  if (x1 < 0) return null;
+  const pad = 2;
+  x0 = Math.max(0, x0 - pad);
+  y0 = Math.max(0, y0 - pad);
+  x1 = Math.min(nw - 1, x1 + pad);
+  y1 = Math.min(nh - 1, y1 + pad);
+  const bw = x1 - x0 + 1;
+  const bh = y1 - y0 + 1;
+
+  // RITAGLIO trasparente (bordo ammorbidito guardando i vicini)
+  const ccv = document.createElement("canvas");
+  ccv.width = bw;
+  ccv.height = bh;
+  const cctx = ccv.getContext("2d")!;
+  cctx.drawImage(icv, x0, y0, bw, bh, 0, 0, bw, bh);
+  const cut = cctx.getImageData(0, 0, bw, bh);
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      const gi = (y + y0) * nw + (x + x0);
+      const ci = (y * bw + x) * 4;
+      if (!sel[gi]) {
+        // fuori selezione: trasparente, ma con mezzo passo di feather
+        const near =
+          (x > 0 && sel[gi - 1]) ||
+          (x < bw - 1 && sel[gi + 1]) ||
+          (y > 0 && sel[gi - nw]) ||
+          (y < bh - 1 && sel[gi + nw]);
+        cut.data[ci + 3] = near ? 90 : 0;
+      }
+    }
+  }
+  cctx.putImageData(cut, 0, 0);
+
+  // BUCO ricostruito: la selezione cresciuta diventa la maschera della Gomma
+  const holeMask = document.createElement("canvas");
+  holeMask.width = nw;
+  holeMask.height = nh;
+  const hctx = holeMask.getContext("2d")!;
+  const himg = hctx.createImageData(nw, nh);
+  for (let i = 0; i < N; i++) {
+    if (sel[i]) himg.data[i * 4 + 3] = 255;
+  }
+  hctx.putImageData(himg, 0, 0);
+  const filledDataUrl = inpaintMasked(imgEl, holeMask);
+
+  return {
+    cutoutDataUrl: ccv.toDataURL("image/png"),
+    filledDataUrl,
+    bbox: { x: x0, y: y0, w: bw, h: bh },
+  };
+}

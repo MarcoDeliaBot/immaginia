@@ -1411,3 +1411,33 @@ caricato, 'alarm' 27 hit multi-pack, icona→foglio) + regressione Elementi
 Test 9/9. Build ok (editor 465kB). NOTA CHIARIMENTO per Marco: OCR e
 Livelli Magici NON usano un LLM — è tesseract locale nel browser; la
 qualità del modello di chat non c'entra nulla col loro funzionamento.
+
+## Fatto (18/7, trentaseiesima) — LIVELLI MAGICI V2 (MAGIC GRAB) + MAGIC SWITCH (Fase 4)
+1. **MAGIC GRAB (#76-V2)** — "Estrai come livello" nel pannello Gomma
+   Magica (stessi tratti del pennello, magia opposta):
+   - inpaint.ts: grabMasked() = crescita ANCORATA della selezione
+     (BFS verso i colori vicini alla media dei tratti) + ritaglio
+     trasparente con feather + buco richiuso con la diffusione.
+   - DUE BUG DI CRESCITA trovati coi probe pixel: (a) confronto col
+     pixel di provenienza → "cammina" sulle sfumature dolci e DILAGA
+     (570×400!) → serve l'ÀNCORA globale; (b) media semplice dei semi
+     inquinata dalle code del pennello che sbordano sullo sfondo (21% bg
+     → àncora a metà → crescita ZERO) → MEDIA TRIMMATA (3 giri a soglia
+     90/60/45 → aggancia il colore dominante). Con entrambi: scarabocchio
+     su metà cerchio → cerchio intero estratto (146×114), sfondo escluso.
+   - Posizionamento del ritaglio via transformPoint della bbox (angolo e
+     scala dell'originale rispettati); nuovo livello selezionato e pronto
+     da spostare; originale sostituito sul posto col buco ricostruito.
+   - V3 registrata: SlimSAM onnx quando avremo il modello.
+2. **MAGIC SWITCH (#47+#29)** — nel hub AI: nuovo formato + nuova lingua
+   in un gesto. 6 preset formato + lingua facoltativa (IT/EN/ES/FR/DE);
+   changeSizeMagic subito, poi ogni testo → /api/ai/translate
+   (OpenRouter :free). Degradazione elegante: formato SEMPRE applicato;
+   toast dedicati (tradotti n, parziale, non disponibile, nessun testo).
+   In sandbox l'API è 401 → validato il percorso di errore; traduzione
+   vera da provare sul live.
+3. ROADMAP: sezione LINGUE UI (richiesta Marco): motore pronto, ordine
+   europeo ES→FR→DE→PT→NL→PL→RO→EL→SV→CS + autodetect browser; un batch
+   per lingua fatto bene.
+Test 11/11 (grab pixel-proof completo + switch 2 giri). Build ok 466kB.
+Hook dev: window.__inpaint (probe motore senza UI).
