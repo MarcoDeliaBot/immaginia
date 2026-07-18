@@ -1468,3 +1468,20 @@ Hook dev: window.__inpaint (probe motore senza UI).
    (Apache-2.0) — modelli PP-OCRv4 convertiti in ONNX + onnxruntime-web,
    più accurato di tesseract ma più pesante; da valutare come motore
    opzionale "alta precisione" affiancato a quello attuale.
+
+## Nota (18/7) — Analisi Upscayl + timm (richiesta Marco), verdetti licenze
+- **Upscayl** (upscayl/upscayl): CODICE **AGPL-3.0** → solo ispirazione
+  (regola #2). È un'app desktop Electron con Real-ESRGAN via ncnn/Vulkan
+  (GPU nativa, non browser). MA il modello **Real-ESRGAN è BSD-3-Clause**
+  (verificato su HF: Comfy-Org/Real-ESRGAN_repackaged, Acly, mlx-community)
+  ed esiste in ONNX/TF.js (JoPmt/Real_Esrgan_x2_Onnx_Tflite_Tfjs) → percorso
+  browser reale. In ROADMAP come UPSCALE V2 (migliore su foto del nostro
+  Swin2SR #64). COLLEGATO: #64 carica ancora transformers.js da CDN jsdelivr
+  → self-hostare (fragilità come OCR) — follow-up urgente registrato.
+- **timm** (huggingface/pytorch-image-models): **Apache-2.0** ma libreria
+  Python/PyTorch server-side per classificazione (100+ architetture). NON
+  gira in browser/serverless → fuori runtime, nulla da rubare ora. Se
+  servisse classificazione/tagging: inference ospitata su HF (stessi modelli
+  già lì), non embedding di timm. Registrato come mattone futuro lato-server.
+- Onestà > entusiasmo finto: a Marco ho detto chiaro cosa si può e cosa no,
+  senza fingere di "rubare" codice inutilizzabile.

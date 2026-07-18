@@ -79,6 +79,27 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   18/7): modelli PP-OCRv4 → ONNX + onnxruntime-web nel browser. Più preciso
   di tesseract (specie su foto/scene), più pesante: motore opzionale
   affiancato a quello attuale (che resta il default leggero e offline).
+- ⬜ **UPSCALE V2 — Real-ESRGAN** (ispirazione Upscayl, richiesta Marco 18/7):
+  ⚠️ il CODICE di Upscayl è **AGPL-3.0** → SOLO ispirazione (regola #2, mai
+  copiato). Ma il MODELLO **Real-ESRGAN è BSD-3-Clause** (riusabile) ed
+  esiste già in **ONNX/TF.js** (es. HF `JoPmt/Real_Esrgan_x2_Onnx_Tflite_Tfjs`,
+  `Acly/Real-ESRGAN-GGUF` BSD) → gira nel browser. Migliore su FOTO reali
+  rispetto al nostro Swin2SR attuale (#64). Piano: nuovo motore Real-ESRGAN
+  come opzione "qualità foto", self-hostato.
+  🔴 **FOLLOW-UP COLLEGATO E URGENTE**: l'upscale attuale (#64, src/lib/
+  upscale.ts) carica ancora transformers.js da **CDN jsdelivr** — ESATTAMENTE
+  la fragilità che ha rotto OCR/generatore immagini. Self-hostare
+  transformers.js + modello (come già fatto per tesseract e ffmpeg) PRIMA di
+  aggiungere Real-ESRGAN. Da testare sul live (in sandbox il CDN è irraggiungibile).
+- 📋 **ANALISI timm (huggingface/pytorch-image-models)** — richiesta Marco
+  18/7: licenza **Apache-2.0** (in teoria riusabile), MA è una libreria
+  **Python/PyTorch server-side** per classificazione immagini (ResNet, ViT,
+  EfficientNet…). NON gira nel browser né su Vercel serverless: fuori dal
+  nostro runtime, niente da "rubare" direttamente. Se un giorno servisse
+  classificare/taggare immagini o feature-extraction (es. auto-categorizzare
+  i progetti, ricerca visiva), la via realistica è l'**inference ospitata su
+  HF** (gli stessi modelli timm sono già lì) — non embeddare timm. Registrato
+  come possibile mattone FUTURO lato-server, non ora.
 
 ### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → ⬜ pianificata
 Il motore i18n è già pronto (dizionari tipizzati en/it + switch in
