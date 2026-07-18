@@ -300,10 +300,20 @@ export const PropertiesPanel = ({
     setOcrBusy(true);
     setOcrMsg(t("props.ocr.downloading"));
     try {
-      const { getOcrWorker } = await import("@/lib/ocr-engine");
+      const { getOcrWorker, rasterizeElement } = await import(
+        "@/lib/ocr-engine"
+      );
       const worker = await getOcrWorker();
       setOcrMsg(t("props.ocr.reading"));
-      const { data } = await worker.recognize(obj.getSrc());
+      // "Se la vedi, la legge": pixel presi dall'elemento GIÀ decodificato
+      // nell'editor (niente rete, niente CORS). Fallback: URL originale.
+      let src: string;
+      try {
+        src = rasterizeElement(obj._originalElement || obj._element);
+      } catch {
+        src = obj.getSrc();
+      }
+      const { data } = await worker.recognize(src);
       const text = (data?.text ?? "").trim();
       if (text) {
         editor?.addText(text, { fontSize: 36, width: 480 });
@@ -311,8 +321,14 @@ export const PropertiesPanel = ({
       } else {
         setOcrMsg(t("props.ocr.empty"));
       }
-    } catch {
-      setOcrMsg(t("props.ai.failedRetryLater"));
+    } catch (err) {
+      // l'errore VERO in chiaro (stessa lezione dei Livelli Magici)
+      const detail = err instanceof Error ? err.message.slice(0, 160) : "";
+      setOcrMsg(
+        detail
+          ? `${t("props.ai.failedRetryLater")} — ${detail}`
+          : t("props.ai.failedRetryLater"),
+      );
     }
     setOcrBusy(false);
   };
@@ -339,7 +355,8 @@ export const PropertiesPanel = ({
     setLmBusy(true);
     setLmMsg(t("props.magicLayers.searching"));
     try {
-      const result = await decomposeFlatImage(obj.getSrc(), setLmMsg);
+      // passa anche l'elemento GIÀ decodificato: zero rete, zero CORS
+      const result = await decomposeFlatImage(obj.getSrc(), setLmMsg, el);
       if (!result) {
         setLmMsg(t("props.magicLayers.empty"));
       } else {
@@ -779,31 +796,33 @@ export const PropertiesPanel = ({
                 {upscaling ? t("props.upscale.enhancing") : t("props.upscale.action")}
               </Button>
               {upMsg && (
-                <p className="text-[11px] text-muted-foreground leading-snug">{upMsg}</p>
+                <p className="text-[13px] text-muted-foreground leading-snug">{upMsg}</p>
               )}
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2"
                 disabled={ocrBusy}
                 onClick={onOcr}
+                data-testid="ocr-action"
               >
                 <SquareSplitHorizontal className="size-4 text-primary rotate-90" />
                 {ocrBusy ? t("props.ocr.busy") : t("props.ocr.action")}
               </Button>
               {ocrMsg && (
-                <p className="text-[11px] text-muted-foreground leading-snug">{ocrMsg}</p>
+                <p className="text-[13px] text-muted-foreground leading-snug" data-testid="ocr-msg">{ocrMsg}</p>
               )}
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2"
                 disabled={lmBusy}
                 onClick={onMagicLayers}
+                data-testid="magic-layers-action"
               >
                 <Layers className="size-4 text-primary" />
                 {lmBusy ? t("props.magicLayers.busy") : t("props.magicLayers.action")}
               </Button>
               {lmMsg && (
-                <p className="text-[11px] text-muted-foreground leading-snug">{lmMsg}</p>
+                <p className="text-[13px] text-muted-foreground leading-snug" data-testid="lm-msg">{lmMsg}</p>
               )}
               {!lmMsg && (
                 <p className="text-[11px] text-muted-foreground leading-snug">

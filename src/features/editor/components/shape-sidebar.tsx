@@ -1,5 +1,15 @@
 "use client";
 
+// ─────────────────────────────────────────────────────────────────────────────
+// ELEMENTI V2 (18/7, richiesta Marco con screenshot Canva): il pannello si
+// chiama "Elementi" e raggruppa TUTTO come Canva — in ordine: ricerca,
+// "Usati di recente" (localStorage), "Consigliati per te", e le categorie
+// a card (Forme, Frecce e linee, Icone, Decori, Adesivi, Cornici, Grafici,
+// Tabelle) con navigazione dentro/indietro. REGOLA PERMANENTE (Marco:
+// "fai più grande le scritte, non te lo far ripetere"): titoli sezione
+// ≥14px semibold, etichette ≥13px — mai più micro-testo mono-uppercase.
+// ─────────────────────────────────────────────────────────────────────────────
+
 import { IoTriangle } from "react-icons/io5";
 import { FaDiamond } from "react-icons/fa6";
 import { BsHexagonFill, BsPentagonFill } from "react-icons/bs";
@@ -62,6 +72,17 @@ import {
   FaWrench,
   FaPaintBrush,
 } from "react-icons/fa";
+import {
+  BarChart3,
+  ChevronLeft,
+  Frame,
+  MoveRight,
+  Shapes,
+  Sparkles,
+  Star,
+  Sticker,
+  Table,
+} from "lucide-react";
 
 import { useEffect, useState } from "react";
 import type { IconType } from "react-icons";
@@ -77,15 +98,19 @@ import {
 } from "@/features/editor/utils/shapes";
 import {
   DECOR_CATALOG,
-  DECOR_CATEGORIES,
   DecorDef,
 } from "@/features/editor/utils/decor";
+import { STICKERS } from "@/features/editor/data/stickers";
+import {
+  FRAME_CATALOG,
+  FRAME_PLACEHOLDER_FILL,
+} from "@/features/editor/utils/frame-shapes";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, TranslationKey } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface ShapeSidebarProps {
@@ -117,6 +142,19 @@ const ICON_LABELS = [
   "home casa house", "paw zampa pet animali", "dumbbell palestra gym fitness", "scissors forbici cut taglio", "wrench chiave tool attrezzi", "brush pennello paint arte",
 ];
 
+// ── "Usati di recente": memoria locale del browser (max 10) ─────────────────
+type RecentKind = "basic" | "shape" | "line" | "icon" | "decor" | "sticker";
+type RecentItem = { k: RecentKind; id: string };
+const RECENT_KEY = "imm-recent-elements";
+const loadRecents = (): RecentItem[] => {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+  } catch {
+    return [];
+  }
+};
+
 // Anteprima decoro (stessa geometria dell'oggetto fabric)
 const DecorPrev = ({ def }: { def: DecorDef }) => (
   <svg
@@ -145,6 +183,21 @@ const CatalogShapePreview = ({ id }: { id: string }) => {
       ) : (
         <path d={def.path} fill="currentColor" />
       )}
+    </svg>
+  );
+};
+
+// Anteprima cornice porta-foto (#76)
+const FramePrev = ({ id }: { id: string }) => {
+  const f = FRAME_CATALOG.find((x) => x.id === id);
+  if (!f) return null;
+  return (
+    <svg
+      viewBox={`-6 -6 ${f.w + 12} ${f.h + 12}`}
+      className="h-full w-full"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <path d={f.path} fill={FRAME_PLACEHOLDER_FILL} />
     </svg>
   );
 };
@@ -240,6 +293,22 @@ const LinePreview = ({ def }: { def: LineStyle }) => {
   );
 };
 
+// Titolo di sezione — GRANDE (regola permanente di Marco)
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-[14.5px] font-semibold text-slate-800">{children}</p>
+);
+
+type ElemView =
+  | null
+  | "shapes"
+  | "lines"
+  | "icons"
+  | "decor"
+  | "stickers"
+  | "frames"
+  | "charts"
+  | "tables";
+
 export const ShapeSidebar = ({
   editor,
   activeTool,
@@ -260,28 +329,69 @@ export const ShapeSidebar = ({
   // Tabelle (#73)
   const [tRows, setTRows] = useState(3);
   const [tCols, setTCols] = useState(3);
-  // Ricerca nelle shape (richiesta Marco 18/7)
+  // Ricerca (richiesta Marco 18/7)
   const [q, setQ] = useState("");
   const qq = q.trim().toLowerCase();
-  // CATEGORIE navigabili (richiesta Marco 18/7: "dentro elementi metti le
-  // categorie") — chip bar stile Canva: "Tutte" mostra ogni sezione,
-  // una categoria mostra solo la sua.
-  type ElemCat = "all" | "shapes" | "lines" | "icons" | "decor" | "charts" | "tables";
-  const [cat, setCat] = useState<ElemCat>("all");
-  const CATS: [ElemCat, string][] = [
-    ["all", t("shapes.cat.all")],
-    ["shapes", t("shapes.cat.shapes")],
-    ["lines", t("shapes.cat.lines")],
-    ["icons", t("shapes.cat.icons")],
-    ["decor", t("shapes.cat.decor")],
-    ["charts", t("shapes.cat.charts")],
-    ["tables", t("shapes.cat.tables")],
-  ];
-  const show = (c: Exclude<ElemCat, "all">) => cat === "all" || cat === c;
+  // Vista categoria (null = home con card, stile Canva)
+  const [view, setView] = useState<ElemView>(null);
+  // Usati di recente
+  const [recents, setRecents] = useState<RecentItem[]>(loadRecents);
+  const rec = (k: RecentKind, id: string) => {
+    setRecents((prev) => {
+      const next = [{ k, id }, ...prev.filter((r) => !(r.k === k && r.id === id))].slice(0, 10);
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
 
-  // DB di shape (richiesta 4 di Marco): l'intera libreria Tabler (~4.600
-  // icone, MIT) via react-icons, caricata SOLO alla prima ricerca (chunk
-  // separato: il bundle dell'editor resta magro).
+  // Azioni base (riusate da home/consigliati/categorie/recenti)
+  const BASIC: Record<string, { icon: IconType; cls?: string; add: () => void }> = {
+    circle: { icon: FaCircle, add: () => editor?.addCircle() },
+    "soft-rect": { icon: FaSquare, add: () => editor?.addSoftRectangle() },
+    rect: { icon: FaSquareFull, add: () => editor?.addRectangle() },
+    triangle: { icon: IoTriangle as any, add: () => editor?.addTriangle() },
+    "triangle-down": { icon: IoTriangle as any, cls: "rotate-180", add: () => editor?.addInverseTriangle() },
+    diamond: { icon: FaDiamond as any, add: () => editor?.addDiamond() },
+    star: { icon: FaStar, add: () => editor?.addStar() },
+    pentagon: { icon: BsPentagonFill as any, add: () => editor?.addPentagon() },
+    hexagon: { icon: BsHexagonFill as any, add: () => editor?.addHexagon() },
+    arrow: { icon: FaArrowRight, add: () => editor?.addArrow() },
+    line: { icon: FaMinus, add: () => editor?.addLine() },
+    heart: { icon: FaHeart, add: () => editor?.addHeart() },
+  };
+  const addBasic = (id: string) => {
+    BASIC[id]?.add();
+    rec("basic", id);
+  };
+  const addShape = (id: string) => {
+    editor?.addCatalogShape(id);
+    rec("shape", id);
+  };
+  const addLine = (id: string) => {
+    editor?.addStyledLine(id as any);
+    rec("line", id);
+  };
+  const addIconAt = (i: number) => {
+    addIcon(ICONS[i]);
+    rec("icon", String(i));
+  };
+  const addDecor = (id: string) => {
+    editor?.addDecorElement(id);
+    rec("decor", id);
+  };
+  const addSticker = async (file: string) => {
+    try {
+      const res = await fetch(`/stickers/${file}`);
+      const svg = await res.text();
+      editor?.addSvg(svg);
+      rec("sticker", file);
+    } catch {}
+  };
+
+  // DB di shape: l'intera libreria Tabler (~4.600 icone, MIT) via
+  // react-icons, caricata SOLO alla prima ricerca (chunk separato).
   const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
   useEffect(() => {
     if (qq.length < 2 || iconLib) return;
@@ -291,7 +401,6 @@ export const ShapeSidebar = ({
       const entries = Object.entries(mod)
         .filter(([k, v]) => k.startsWith("Tb") && typeof v === "function")
         .map(([k, v]) => {
-          // TbRocketOff → "rocket off"
           const label = k
             .slice(2)
             .replace(/([A-Z0-9])/g, " $1")
@@ -323,7 +432,6 @@ export const ShapeSidebar = ({
   const iconMatches = ICONS.map((Icon, i) => ({ Icon, i })).filter(
     ({ i }) => !qq || ICON_LABELS[i].includes(qq),
   );
-  // Decori dentro Shapes (richiesta Marco 18/7) — ricercabili per id+categoria
   const decorWords: Record<string, string> = {
     blobs: "blob macchia",
     waves: "wave onda onde",
@@ -339,6 +447,12 @@ export const ShapeSidebar = ({
       decorWords[d.category].includes(qq) ||
       "decor decori decoration".includes(qq),
   );
+  const stickerMatches = STICKERS.filter(
+    (s) =>
+      !qq ||
+      s.label.toLowerCase().includes(qq) ||
+      s.keywords.some((k) => k.toLowerCase().includes(qq)),
+  );
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
@@ -347,6 +461,82 @@ export const ShapeSidebar = ({
     const data = parseChartData(chartText);
     if (!data.values.length) return;
     editor?.addChart(chartType, data);
+  };
+
+  // Card categorie (home) — colori pastello alla Canva
+  const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
+    { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
+    { k: "lines", label: "shapes.cat.lines", icon: MoveRight, tile: "bg-sky-100 text-sky-700" },
+    { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
+    { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
+    { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700" },
+    { k: "frames", label: "elements.cat.frames", icon: Frame, tile: "bg-indigo-100 text-indigo-700" },
+    { k: "charts", label: "shapes.cat.charts", icon: BarChart3, tile: "bg-violet-100 text-violet-700" },
+    { k: "tables", label: "shapes.cat.tables", icon: Table, tile: "bg-rose-100 text-rose-700" },
+  ];
+
+  const home = !qq && view === null;
+  const showSection = (c: Exclude<ElemView, null>) =>
+    qq ? true : view === c;
+
+  // Render di un elemento "usato di recente"
+  const RecentTile = ({ r }: { r: RecentItem }) => {
+    const cls =
+      "aspect-square border rounded-xl p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] shrink-0 w-[68px]";
+    if (r.k === "basic" && BASIC[r.id]) {
+      const B = BASIC[r.id];
+      const I = B.icon as any;
+      return (
+        <button className={cls} onClick={() => addBasic(r.id)} aria-label={r.id}>
+          <I className={cn("h-full w-full", B.cls)} />
+        </button>
+      );
+    }
+    if (r.k === "shape")
+      return (
+        <button className={cls} onClick={() => addShape(r.id)} aria-label={r.id}>
+          <CatalogShapePreview id={r.id} />
+        </button>
+      );
+    if (r.k === "line") {
+      const def = LINE_CATALOG.find((l) => l.id === r.id);
+      if (!def) return null;
+      return (
+        <button
+          className={cn(cls, "flex items-center")}
+          onClick={() => addLine(r.id)}
+          aria-label={r.id}
+        >
+          <LinePreview def={def} />
+        </button>
+      );
+    }
+    if (r.k === "icon") {
+      const I = ICONS[parseInt(r.id, 10)];
+      if (!I) return null;
+      return (
+        <button className={cls} onClick={() => addIconAt(parseInt(r.id, 10))}>
+          <I className="h-full w-full" />
+        </button>
+      );
+    }
+    if (r.k === "decor") {
+      const def = DECOR_CATALOG.find((d) => d.id === r.id);
+      if (!def) return null;
+      return (
+        <button className={cls} onClick={() => addDecor(r.id)} aria-label={r.id}>
+          <DecorPrev def={def} />
+        </button>
+      );
+    }
+    if (r.k === "sticker")
+      return (
+        <button className={cls} onClick={() => addSticker(r.id)} aria-label={r.id}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/stickers/${r.id}`} alt="" className="h-full w-full object-contain" />
+        </button>
+      );
+    return null;
   };
 
   return (
@@ -366,154 +556,215 @@ export const ShapeSidebar = ({
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("shapes.search")}
           data-testid="shapes-search"
-          className="w-full h-9 rounded-md border px-3 text-sm outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
+          className="w-full h-10 rounded-xl border px-3.5 text-[14px] outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
         />
       </div>
-      {/* ── Categorie (Marco 18/7): chip bar navigabile come Canva ── */}
-      <div
-        className="flex gap-1.5 px-4 pt-2.5 pb-1 overflow-x-auto shrink-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        data-testid="shapes-cats"
-      >
-        {CATS.map(([key, label]) => (
+
+      {/* Barra categoria aperta: indietro + titolo GRANDE */}
+      {!qq && view !== null && (
+        <div className="flex items-center gap-1.5 px-3 pt-3">
           <button
-            key={key}
             type="button"
-            data-testid={`cat-${key}`}
-            onClick={() => setCat(key)}
-            className={cn(
-              "shrink-0 rounded-full border px-3 h-8 text-[12.5px] font-medium transition",
-              cat === key
-                ? "bg-primary border-primary text-white"
-                : "text-slate-600 hover:border-primary/50 hover:text-primary",
-            )}
+            data-testid="elements-back"
+            onClick={() => setView(null)}
+            className="size-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 transition"
+            aria-label={t("elements.back")}
           >
-            {label}
+            <ChevronLeft className="size-5" />
           </button>
-        ))}
-      </div>
-      <ScrollArea>
-        {show("shapes") && (
-        <div className="grid grid-cols-3 gap-4 p-4">
-          {!qq && (<>
-          <ShapeTool
-            onClick={() => editor?.addCircle()}
-            icon={FaCircle}
-          />
-          <ShapeTool
-            onClick={() => editor?.addSoftRectangle()}
-            icon={FaSquare}
-          />
-          <ShapeTool
-            onClick={() => editor?.addRectangle()}
-            icon={FaSquareFull}
-          />
-          <ShapeTool
-            onClick={() => editor?.addTriangle()}
-            icon={IoTriangle}
-          />
-          <ShapeTool
-            onClick={() => editor?.addInverseTriangle()}
-            icon={IoTriangle}
-            iconClassName="rotate-180"
-          />
-          <ShapeTool
-            onClick={() => editor?.addDiamond()}
-            icon={FaDiamond}
-          />
-          <ShapeTool
-            onClick={() => editor?.addStar()}
-            icon={FaStar}
-          />
-          <ShapeTool
-            onClick={() => editor?.addPentagon()}
-            icon={BsPentagonFill}
-          />
-          <ShapeTool
-            onClick={() => editor?.addHexagon()}
-            icon={BsHexagonFill}
-          />
-          <ShapeTool
-            onClick={() => editor?.addArrow()}
-            icon={FaArrowRight}
-          />
-          <ShapeTool
-            onClick={() => editor?.addLine()}
-            icon={FaMinus}
-          />
-          <ShapeTool
-            onClick={() => editor?.addHeart()}
-            icon={FaHeart}
-          />
-          </>)}
-          {/* ── Forme dal catalogo esteso (#75) ── */}
-          {shapeMatches.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => editor?.addCatalogShape(s.id)}
-              className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-              aria-label={s.id}
-              data-testid={`shape-${s.id}`}
-            >
-              <CatalogShapePreview id={s.id} />
-            </button>
-          ))}
+          <p className="text-[16px] font-semibold text-slate-800">
+            {t(CATS.find((c) => c.k === view)!.label)}
+          </p>
         </div>
+      )}
+
+      <ScrollArea>
+        {/* ── HOME: recenti → consigliati → categorie (come Canva) ── */}
+        {home && (
+          <div data-testid="elements-home">
+            {recents.length > 0 && (
+              <>
+                <div className="px-4 pt-4 pb-2">
+                  <SectionTitle>{t("elements.recent")}</SectionTitle>
+                </div>
+                <div
+                  className="flex gap-2 px-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                  data-testid="elements-recent"
+                >
+                  {recents.map((r) => (
+                    <RecentTile key={`${r.k}-${r.id}`} r={r} />
+                  ))}
+                </div>
+              </>
+            )}
+
+            <div className="px-4 pt-4 pb-2">
+              <SectionTitle>{t("elements.suggested")}</SectionTitle>
+            </div>
+            <div
+              className="flex gap-2 px-4 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              data-testid="elements-suggested"
+            >
+              {(["circle", "soft-rect", "star", "arrow", "heart"] as const).map(
+                (id) => {
+                  const B = BASIC[id];
+                  const I = B.icon as any;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => addBasic(id)}
+                      aria-label={id}
+                      className="aspect-square border rounded-xl p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] shrink-0 w-[68px]"
+                    >
+                      <I className={cn("h-full w-full", B.cls)} />
+                    </button>
+                  );
+                },
+              )}
+              {DECOR_CATALOG.filter((d) => d.category === "badges")
+                .slice(0, 2)
+                .map((def) => (
+                  <button
+                    key={def.id}
+                    onClick={() => addDecor(def.id)}
+                    aria-label={def.id}
+                    className="aspect-square border rounded-xl p-2 hover:border-primary/60 hover:bg-primary/5 transition shrink-0 w-[68px]"
+                  >
+                    <DecorPrev def={def} />
+                  </button>
+                ))}
+              {STICKERS.slice(0, 2).map((s) => (
+                <button
+                  key={s.file}
+                  onClick={() => addSticker(s.file)}
+                  aria-label={s.label}
+                  className="aspect-square border rounded-xl p-1.5 hover:border-primary/60 hover:bg-primary/5 transition shrink-0 w-[68px]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/stickers/${s.file}`} alt="" className="h-full w-full object-contain" />
+                </button>
+              ))}
+            </div>
+
+            <div className="px-4 pt-5 pb-2">
+              <SectionTitle>{t("elements.browse")}</SectionTitle>
+            </div>
+            <div className="grid grid-cols-3 gap-x-3 gap-y-4 px-4 pb-6" data-testid="elements-cats">
+              {CATS.map((c) => (
+                <button
+                  key={c.k}
+                  type="button"
+                  data-testid={`cat-card-${c.k}`}
+                  onClick={() => setView(c.k)}
+                  className="group flex flex-col items-center gap-1.5"
+                >
+                  <span
+                    className={cn(
+                      "w-full aspect-square max-w-[84px] rounded-2xl flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-105 group-hover:shadow-md",
+                      c.tile,
+                    )}
+                  >
+                    <c.icon className="size-8" />
+                  </span>
+                  <span className="text-[13px] font-medium text-slate-700 leading-tight">
+                    {t(c.label)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         )}
 
-        {/* ── Linee e frecce (#75) ── */}
-        {show("lines") && (<>
-        <div className="px-4 pt-2 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            {t("shapes.lines")}
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-2 p-4 pt-2">
-          {lineMatches.map((l) => (
-            <button
-              key={l.id}
-              onClick={() => editor?.addStyledLine(l.id)}
-              className="border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] flex items-center"
-              aria-label={l.id}
-              data-testid={`line-${l.id}`}
-            >
-              <LinePreview def={l} />
-            </button>
-          ))}
-        </div>
-        </>)}
+        {/* ── FORME ── */}
+        {showSection("shapes") && (
+          <>
+            {qq !== "" && shapeMatches.length > 0 && (
+              <div className="px-4 pt-3 pb-1">
+                <SectionTitle>{t("shapes.cat.shapes")}</SectionTitle>
+              </div>
+            )}
+            <div className="grid grid-cols-3 gap-4 p-4">
+              {!qq &&
+                Object.entries(BASIC).map(([id, B]) => {
+                  const I = B.icon as any;
+                  return (
+                    <ShapeTool
+                      key={id}
+                      onClick={() => addBasic(id)}
+                      icon={I}
+                      iconClassName={B.cls}
+                    />
+                  );
+                })}
+              {shapeMatches.map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => addShape(s.id)}
+                  className="aspect-square border rounded-md p-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                  aria-label={s.id}
+                  data-testid={`shape-${s.id}`}
+                >
+                  <CatalogShapePreview id={s.id} />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
-        {/* ── Libreria icone (#63) ── */}
-        {show("icons") && (<>
-        <div className="px-4 pt-2 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-            {t("shapes.icons")}
-          </p>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
-            {t("shapes.icons.desc")}
-          </p>
-        </div>
-        <div className="grid grid-cols-6 gap-2 p-4 pt-2">
-          {iconMatches.map(({ Icon, i }) => (
-            <button
-              key={i}
-              data-testid={`icon-${i}`}
-              onClick={() => addIcon(Icon)}
-              className="aspect-square border rounded-md p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
-            >
-              <Icon className="h-full w-full" />
-            </button>
-          ))}
-        </div>
-        </>)}
+        {/* ── LINEE E FRECCE ── */}
+        {showSection("lines") && lineMatches.length > 0 && (
+          <>
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.lines")}</SectionTitle>
+            </div>
+            <div className="grid grid-cols-2 gap-2 p-4 pt-2">
+              {lineMatches.map((l) => (
+                <button
+                  key={l.id}
+                  onClick={() => addLine(l.id)}
+                  className="border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C] flex items-center"
+                  aria-label={l.id}
+                  data-testid={`line-${l.id}`}
+                >
+                  <LinePreview def={l} />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* ── ICONE ── */}
+        {showSection("icons") && iconMatches.length > 0 && (
+          <>
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.icons")}</SectionTitle>
+              {!qq && (
+                <p className="text-[12.5px] text-muted-foreground mt-0.5">
+                  {t("shapes.icons.desc")}
+                </p>
+              )}
+            </div>
+            <div className="grid grid-cols-6 gap-2 p-4 pt-2">
+              {iconMatches.map(({ Icon, i }) => (
+                <button
+                  key={i}
+                  data-testid={`icon-${i}`}
+                  onClick={() => addIconAt(i)}
+                  className="aspect-square border rounded-md p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                >
+                  <Icon className="h-full w-full" />
+                </button>
+              ))}
+            </div>
+          </>
+        )}
 
         {/* ── LIBRERIA (Tabler ~4.600 icone MIT): appare cercando ── */}
-        {show("icons") && qq.length >= 2 && (
+        {qq.length >= 2 && (
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
-              <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                {t("shapes.library")}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <SectionTitle>{t("shapes.library")}</SectionTitle>
+              <p className="text-[12.5px] text-muted-foreground mt-0.5">
                 {iconLib
                   ? t("shapes.library.count", { n: libMatches.length })
                   : t("shapes.library.loading")}
@@ -535,16 +786,16 @@ export const ShapeSidebar = ({
           </div>
         )}
 
-        {/* ── Decori (fusi qui su richiesta di Marco, 18/7) ── */}
-        {show("decor") && decorMatches.length > 0 && (
+        {/* ── DECORI ── */}
+        {showSection("decor") && decorMatches.length > 0 && (
           <div data-testid="decor-section">
-            <div className="px-4 pt-2 pb-1">
-              <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
-                {t("decor.title")}
-              </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
-                {t("decor.desc")}
-              </p>
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.decor")}</SectionTitle>
+              {!qq && (
+                <p className="text-[12.5px] text-muted-foreground mt-0.5">
+                  {t("decor.desc")}
+                </p>
+              )}
             </div>
             <div className="grid grid-cols-3 gap-2 p-4 pt-2">
               {decorMatches.map((def) => (
@@ -553,7 +804,7 @@ export const ShapeSidebar = ({
                   type="button"
                   aria-label={def.id}
                   data-decor-id={def.id}
-                  onClick={() => editor?.addDecorElement(def.id)}
+                  onClick={() => addDecor(def.id)}
                   className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2"
                 >
                   <DecorPrev def={def} />
@@ -563,87 +814,154 @@ export const ShapeSidebar = ({
           </div>
         )}
 
-        {/* ── Grafici (#62): forme vere, separabili e colorabili ── */}
-        {show("charts") && (
-        <div className="px-4 pt-2 pb-4 space-y-2 border-t">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
-            {t("shapes.charts")}
-          </p>
-          <div className="grid grid-cols-3 gap-1">
-            {([
-              ["bar", t("shapes.charts.bar")],
-              ["pie", t("shapes.charts.pie")],
-              ["line", t("shapes.charts.line")],
-            ] as [ChartType, string][]).map(([v, l]) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setChartType(v)}
-                className={
-                  "text-[11px] rounded-md border px-1 py-1.5 transition " +
-                  (chartType === v
-                    ? "border-primary bg-primary text-white"
-                    : "hover:border-primary/50")
-                }
-              >
-                {l}
-              </button>
-            ))}
+        {/* ── ADESIVI (101 illustrazioni MIT, #69) ── */}
+        {showSection("stickers") && stickerMatches.length > 0 && (
+          <div data-testid="stickers-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("elements.cat.stickers")}</SectionTitle>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
+              {(qq ? stickerMatches.slice(0, 24) : stickerMatches).map((s) => (
+                <button
+                  key={s.file}
+                  type="button"
+                  aria-label={s.label}
+                  title={s.label}
+                  onClick={() => addSticker(s.file)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-1.5"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/stickers/${s.file}`}
+                    alt={s.label}
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
-          <textarea
-            value={chartText}
-            onChange={(e) => setChartText(e.target.value)}
-            rows={4}
-            className="w-full text-[12.5px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
-            placeholder={t("shapes.charts.placeholder")}
-          />
-          <button
-            type="button"
-            onClick={addChart}
-            className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
-          >
-            {t("shapes.charts.add")}
-          </button>
-          <p className="text-[10.5px] text-muted-foreground">
-            {t("shapes.charts.hint")}
-          </p>
-        </div>
         )}
 
-        {/* ── Tabelle (#73) ── */}
-        {show("tables") && (
-        <div className="px-4 pt-2 pb-4 space-y-2 border-t">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
-            {t("shapes.table")}
-          </p>
-          <div className="flex items-center gap-2">
-            <input
-              type="number"
-              min={1}
-              max={12}
-              value={tRows}
-              onChange={(e) => setTRows(parseInt(e.target.value, 10) || 3)}
-              className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
-            />
-            <span className="text-xs text-muted-foreground">{t("shapes.table.rows")}</span>
-            <input
-              type="number"
-              min={1}
-              max={8}
-              value={tCols}
-              onChange={(e) => setTCols(parseInt(e.target.value, 10) || 3)}
-              className="w-16 text-sm border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
-            />
-            <span className="text-xs text-muted-foreground">{t("shapes.table.cols")}</span>
+        {/* ── CORNICI porta-foto (#76) ── */}
+        {showSection("frames") && !qq && (
+          <div data-testid="frames-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("elements.cat.frames")}</SectionTitle>
+              <p className="text-[12.5px] text-muted-foreground mt-0.5">
+                {t("elements.frames.desc")}
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
+              {FRAME_CATALOG.filter(
+                (f) => !f.id.startsWith("letter-") && !f.id.startsWith("digit-"),
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-label={f.id}
+                  onClick={() => editor?.addPictureFrame(f.id)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2"
+                >
+                  <FramePrev id={f.id} />
+                </button>
+              ))}
+            </div>
+            <div className="grid grid-cols-6 gap-1.5 px-4 pb-4">
+              {FRAME_CATALOG.filter(
+                (f) => f.id.startsWith("letter-") || f.id.startsWith("digit-"),
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-label={f.id}
+                  onClick={() => editor?.addPictureFrame(f.id)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-1"
+                >
+                  <FramePrev id={f.id} />
+                </button>
+              ))}
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => editor?.addTable(tRows, tCols)}
-            className="w-full rounded-md bg-primary text-white text-sm py-2 hover:brightness-105 transition"
-          >
-            {t("shapes.table.add")}
-          </button>
-        </div>
+        )}
+
+        {/* ── GRAFICI (#62) ── */}
+        {showSection("charts") && !qq && (
+          <div className="px-4 pt-3 pb-4 space-y-2.5">
+            <SectionTitle>{t("shapes.cat.charts")}</SectionTitle>
+            <div className="grid grid-cols-3 gap-1">
+              {([
+                ["bar", t("shapes.charts.bar")],
+                ["pie", t("shapes.charts.pie")],
+                ["line", t("shapes.charts.line")],
+              ] as [ChartType, string][]).map(([v, l]) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setChartType(v)}
+                  className={
+                    "text-[13px] rounded-md border px-1 py-2 transition " +
+                    (chartType === v
+                      ? "border-primary bg-primary text-white"
+                      : "hover:border-primary/50")
+                  }
+                >
+                  {l}
+                </button>
+              ))}
+            </div>
+            <textarea
+              value={chartText}
+              onChange={(e) => setChartText(e.target.value)}
+              rows={4}
+              className="w-full text-[13px] border rounded-md p-2 font-mono outline-none focus:border-primary/60"
+              placeholder={t("shapes.charts.placeholder")}
+            />
+            <button
+              type="button"
+              onClick={addChart}
+              className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
+            >
+              {t("shapes.charts.add")}
+            </button>
+            <p className="text-[12px] text-muted-foreground">
+              {t("shapes.charts.hint")}
+            </p>
+          </div>
+        )}
+
+        {/* ── TABELLE (#73) ── */}
+        {showSection("tables") && !qq && (
+          <div className="px-4 pt-3 pb-4 space-y-2.5">
+            <SectionTitle>{t("shapes.cat.tables")}</SectionTitle>
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                min={1}
+                max={12}
+                value={tRows}
+                onChange={(e) => setTRows(parseInt(e.target.value, 10) || 3)}
+                className="w-16 text-[14px] border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
+              />
+              <span className="text-[13px] text-muted-foreground">{t("shapes.table.rows")}</span>
+              <input
+                type="number"
+                min={1}
+                max={8}
+                value={tCols}
+                onChange={(e) => setTCols(parseInt(e.target.value, 10) || 3)}
+                className="w-16 text-[14px] border rounded-md p-1.5 text-center outline-none focus:border-primary/60"
+              />
+              <span className="text-[13px] text-muted-foreground">{t("shapes.table.cols")}</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => editor?.addTable(tRows, tCols)}
+              className="w-full rounded-md bg-primary text-white text-[14px] py-2.5 hover:brightness-105 transition"
+            >
+              {t("shapes.table.add")}
+            </button>
+          </div>
         )}
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

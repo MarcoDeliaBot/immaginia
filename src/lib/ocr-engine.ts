@@ -32,3 +32,31 @@ export async function ocrRecognize(imageSrc: string): Promise<any> {
   const { data } = await worker.recognize(imageSrc);
   return data;
 }
+
+/**
+ * "SE LA VEDI, LA LEGGI" (18/7, segnalazione live di Marco): l'OCR non deve
+ * MAI ri-scaricare l'immagine dalla rete (CORS, URL scaduti, offline…).
+ * Questa funzione rasterizza l'elemento <img> GIÀ DECODIFICATO che fabric
+ * tiene in memoria (caricato con crossOrigin anonymous → canvas pulito) e
+ * restituisce un data URL locale pronto per il worker. Se il canvas è
+ * "tainted" (immagine caricata senza CORS da progetti vecchi) l'errore
+ * esplode con un messaggio chiaro e chi chiama può ripiegare sull'URL.
+ */
+export function rasterizeElement(
+  el: HTMLImageElement | HTMLCanvasElement,
+  maxSide = 2400,
+): string {
+  const w =
+    (el as HTMLImageElement).naturalWidth || (el as HTMLCanvasElement).width;
+  const h =
+    (el as HTMLImageElement).naturalHeight || (el as HTMLCanvasElement).height;
+  if (!w || !h) throw new Error("immagine non ancora decodificata");
+  const scale = Math.min(1, maxSide / Math.max(w, h));
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w * scale));
+  cv.height = Math.max(1, Math.round(h * scale));
+  const ctx = cv.getContext("2d");
+  if (!ctx) throw new Error("canvas 2d non disponibile");
+  ctx.drawImage(el, 0, 0, cv.width, cv.height);
+  return cv.toDataURL("image/png");
+}

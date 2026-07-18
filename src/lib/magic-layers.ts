@@ -10,7 +10,7 @@
 // SlimSAM in-browser + motore di inpainting condiviso col #23 Gomma Magica.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { getOcrWorker } from "@/lib/ocr-engine";
+import { getOcrWorker, rasterizeElement } from "@/lib/ocr-engine";
 
 export interface MagicLayerBlock {
   text: string;
@@ -182,14 +182,30 @@ function diffusionFill(
 export async function decomposeFlatImage(
   src: string,
   onStatus?: (msg: string) => void,
+  // "Se la vedi, la legge" (18/7): elemento GIÀ decodificato dall'editor —
+  // se c'è, niente ri-scaricamento dalla rete (CORS/URL scaduti eliminati)
+  element?: HTMLImageElement,
 ): Promise<MagicLayersResult | null> {
   onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
   const worker = await getOcrWorker();
 
   onStatus?.("Cerco le scritte nell'immagine…");
+  let ocrInput = src;
+  if (element && (element.naturalWidth || 0) > 0) {
+    try {
+      // ATTENZIONE: niente downscale qui — le coordinate dei blocchi OCR
+      // devono combaciare 1:1 con lo sfondo ricostruito a taglia naturale
+      ocrInput = rasterizeElement(
+        element,
+        Math.max(element.naturalWidth, element.naturalHeight),
+      );
+    } catch {
+      /* canvas tainted (progetti vecchi senza CORS) → si tenta con l'URL */
+    }
+  }
   let data: any;
   try {
-    const res = await worker.recognize(src, {}, { blocks: true, text: true });
+    const res = await worker.recognize(ocrInput, {}, { blocks: true, text: true });
     data = res?.data;
   } finally {
     /* worker riusato tra le chiamate: niente terminate */
@@ -223,7 +239,10 @@ export async function decomposeFlatImage(
   if (!rawBlocks.length) return null;
 
   onStatus?.("Ricostruisco lo sfondo sotto al testo…");
-  const imgEl = await loadImageEl(src);
+  const imgEl =
+    element && (element.naturalWidth || 0) > 0
+      ? element
+      : await loadImageEl(src);
   const nw = imgEl.naturalWidth || imgEl.width;
   const nh = imgEl.naturalHeight || imgEl.height;
 

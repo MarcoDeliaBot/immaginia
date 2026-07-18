@@ -21,6 +21,12 @@ Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
 4. Marco decide grafica/prodotto; la tecnologia la decide chi sviluppa.
 5. Rispondere in italiano. Business: Free generoso + Pro 9,90€/mese
    (early adopter 4,90€ a vita, primi 500). Email: info@immaginia.com.
+6. **TESTI UI GRANDI** (Marco 18/7: "fai più grande le scritte, non te lo
+   far ripetere ogni volta"): titoli sezione ≥14px semibold, etichette e
+   messaggi ≥13px, righe menu 15px — MAI micro-testo mono-uppercase 10px.
+7. **"Se la vedi, la legge"**: OCR/AI locali lavorano sui pixel GIÀ
+   decodificati nell'editor (rasterizeElement), mai ri-scaricando dalla
+   rete (CORS/URL scaduti). Zero CDN, zero fetch esterni.
 
 ## Stack
 Next.js 14.2.4 (App Router) + React 18 + TS · Fabric.js 5.3 · Hono API ·
@@ -1272,3 +1278,34 @@ Marco: "Dove sta la roadmap? / la parte Video (OpenCut)? / il coding
    porting selettivo (piano in ROADMAP: Code, Siti, HyperFrames).
 Test 10/10 (trim 2→5s su webm 6s = 0.10MB, audio.ogg, frame.png, chip
 bar + filtri categoria + ritorno a Tutte). Build ok.
+
+## Fatto (18/7, trentaduesima) — ELEMENTI V2 stile Canva + OCR/Magic Layers "se la vedi, la legge"
+Marco (screenshot Canva): pannello rinominato ELEMENTI con dentro TUTTO
+a gruppi; ordine ricerca → usati di recente → consigliati → categorie;
+scritte più grandi (ora regola vincolante #6). Poi di nuovo "OCR non
+funziona / Magic layer non funziona" (screenshot live: messaggio generico
+VECCHIO senza dettaglio → la sua scheda esegue chunk pre-deploy; il
+dettaglio errore c'è dal commit cf1ce30 → serve Ctrl+Shift+R).
+1. **Elementi V2** (shape-sidebar riscritta): home = Usati di recente
+   (localStorage imm-recent-elements, max 10, tile con anteprima vera) +
+   Consigliati per te (5 forme base + 2 badge + 2 adesivi) + 8 card
+   categoria colorate (Forme, Linee e frecce, Icone, Decori, ADESIVI,
+   CORNICI, Grafici, Tabelle) con vista dentro/Indietro. Adesivi (101 MIT)
+   e Cornici ora vivono ANCHE dentro Elementi (rail dedicate intatte).
+   Ricerca trasversale: ora include pure gli adesivi. rail.shapes +
+   shapes.title → "Elementi"/"Elements". Titoli 14.5px semibold,
+   etichette 13px (regola #6 applicata).
+2. **OCR + Magic Layers a prova di CORS** (causa live probabile per
+   immagini remote utfs.io): nuova rasterizeElement() in ocr-engine —
+   i pixel arrivano dall'elemento <img> GIÀ decodificato da fabric
+   (caricato crossOrigin anonymous), MAI più fetch di rete dal worker.
+   decomposeFlatImage accetta l'elemento (rasterizzato a taglia naturale:
+   le coordinate blocchi devono combaciare 1:1 con lo sfondo); fallback
+   URL se canvas tainted. Catch OCR ora mostra l'errore VERO come i
+   Livelli Magici. testid ocr-action/magic-layers-action/ocr-msg/lm-msg.
+3. E2E VERO dai BOTTONI (prima volta): immagine con scritte → click
+   "Extract text (OCR)" → casella "BUONGIORNO ROMA VIA VENETO 108" ✓;
+   click "Magic Layers" → 1 blocco in livello modificabile + sfondo
+   ricostruito ✓. Tutto OFFLINE. Test 12/12, build ok.
+NOTA per Marco se dopo Ctrl+Shift+R fallisse ANCORA: ora il messaggio
+include il dettaglio vero dopo il trattino — farselo mandare.
