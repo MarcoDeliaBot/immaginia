@@ -69,7 +69,11 @@ export default function DashboardPreview() {
 
   const q = search.trim().toLowerCase();
   const shown = items
-    .filter((p) => !!p.archived === (tab === "archived"))
+    .filter((p) =>
+      tab === "trash"
+        ? !!(p as any).deletedAt
+        : !(p as any).deletedAt && !!p.archived === (tab === "archived"),
+    )
     .filter((p) => !activeFolder || p.folderId === activeFolder)
     .filter((p) => !starFilter || !!p.starred)
     .filter((p) => !q || p.name.toLowerCase().includes(q))
@@ -102,7 +106,22 @@ export default function DashboardPreview() {
               ...prev,
             ]);
         }}
-        onDelete={(id) => setItems((prev) => prev.filter((p) => p.id !== id))}
+        onDelete={(id) =>
+          tab === "trash"
+            ? setItems((prev) => prev.filter((p) => p.id !== id))
+            : setItems((prev) =>
+                prev.map((p) =>
+                  p.id === id ? ({ ...p, deletedAt: new Date() } as any) : p,
+                ),
+              )
+        }
+        onRestore={(id) =>
+          setItems((prev) =>
+            prev.map((p) =>
+              p.id === id ? ({ ...p, deletedAt: null } as any) : p,
+            ),
+          )
+        }
         onRename={(id, name) =>
           setItems((prev) => prev.map((p) => (p.id === id ? { ...p, name } : p)))
         }

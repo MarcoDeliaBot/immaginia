@@ -923,3 +923,13 @@ nella riga filtri (ambra), stella al hover sulle card (sempre visibile se
 attiva), param starred=1 nella lista, patch {starred}. Test 4/4 + 5/5 +
 11/11. PROSSIMO: cestino (deletedAt c'è GIÀ), poi selezione multipla,
 filtro formato, pagina Modelli, menu destro V2.
+
+## Fatto (18/7, decima sessione) — CESTINO (Fase 2b completata sul grosso)
+Soft-delete live: "Elimina" nei tab normali = sposta nel cestino
+(POST /:id/trash, deletedAt=now, toast, NIENTE conferma perché reversibile);
+tab "Cestino" (terzo tab) con Ripristina (POST /:id/restore) ed "Elimina
+per sempre" (DELETE con conferma). Lista: trash=1 → deletedAt NOT NULL;
+liste normali escludono i cestinati (isNull). Test 6/6 + cartelle 5/5.
+RESTANO della Fase 2: selezione multipla, filtro formato automatico,
+pagina Modelli navigabile. Poi menu destro V2 → Fase 3 → Fase 4.
+NOTA: svuotamento automatico cestino dopo 30gg = task futuro (cron/rotta).

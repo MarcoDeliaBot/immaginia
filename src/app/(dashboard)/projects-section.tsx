@@ -15,6 +15,11 @@ import {
   useCreateFolder,
   useDeleteFolder,
 } from "@/features/projects/api/use-folders";
+import {
+  useTrashProject,
+  useRestoreProject,
+} from "@/features/projects/api/use-trash";
+import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -61,9 +66,22 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
       archived: tab === "archived",
       folder,
       starred: starFilter,
+      trash: tab === "trash",
     });
 
+  const trashMutation = useTrashProject();
+  const restoreMutation = useRestoreProject();
+
+  // Nei tab normali "elimina" = cestino (recuperabile); nel Cestino =
+  // eliminazione DEFINITIVA con conferma.
   const onDelete = async (id: string) => {
+    if (tab !== "trash") {
+      trashMutation.mutate(
+        { id },
+        { onSuccess: () => toast.success(t("dash.toast.trashed")) },
+      );
+      return;
+    }
     const ok = await confirm();
     if (ok) removeMutation.mutate({ id });
   };
@@ -139,6 +157,12 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         starFilter={starFilter}
         onStarFilterChange={setStarFilter}
         onToggleStar={(id, starred) => patchMutation.mutate({ id, starred })}
+        onRestore={(id) =>
+          restoreMutation.mutate(
+            { id },
+            { onSuccess: () => toast.success(t("dash.toast.restored")) },
+          )
+        }
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">

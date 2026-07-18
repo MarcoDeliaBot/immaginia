@@ -81,7 +81,7 @@ export interface FolderItem {
 
 export type ViewMode = "grid" | "list";
 export type SortMode = "recent" | "oldest" | "name";
-export type TabMode = "active" | "archived";
+export type TabMode = "active" | "archived" | "trash";
 
 interface ProjectsViewProps {
   items: ProjectItem[];
@@ -109,6 +109,8 @@ interface ProjectsViewProps {
   starFilter: boolean;
   onStarFilterChange: (v: boolean) => void;
   onToggleStar: (id: string, starred: boolean) => void;
+  // Cestino (Fase 2b)
+  onRestore: (id: string) => void;
 }
 
 const Thumb = ({ p }: { p: ProjectItem }) => {
@@ -188,6 +190,21 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+        {props.tab === "trash" ? (
+          <>
+            <DropdownMenuItem onClick={() => props.onRestore(p.id)} data-testid="trash-restore">
+              <ArchiveRestore className="size-4 mr-2" /> {t("dash.action.restore")}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              onClick={() => props.onDelete(p.id)}
+            >
+              <Trash className="size-4 mr-2" /> {t("dash.action.deleteForever")}
+            </DropdownMenuItem>
+          </>
+        ) : (
+          <>
         <DropdownMenuItem onClick={() => startRename(p)}>
           <Pencil className="size-4 mr-2" /> {t("dash.action.rename")}
         </DropdownMenuItem>
@@ -235,9 +252,12 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         <DropdownMenuItem
           className="text-destructive focus:text-destructive"
           onClick={() => props.onDelete(p.id)}
+          data-testid="move-to-trash"
         >
-          <Trash className="size-4 mr-2" /> {t("dash.action.delete")}
+          <Trash className="size-4 mr-2" /> {t("dash.action.trash")}
         </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -275,7 +295,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         <h3 className="font-semibold text-lg mr-auto">{t("dash.recent")}</h3>
         {/* tab attivi/archiviati */}
         <div className="flex rounded-full border p-0.5 bg-slate-50">
-          {(["active", "archived"] as TabMode[]).map((tab) => (
+          {(["active", "archived", "trash"] as TabMode[]).map((tab) => (
             <button
               key={tab}
               type="button"
@@ -288,7 +308,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              {tab === "active" ? t("dash.tab.active") : t("dash.tab.archived")}
+              {tab === "active"
+                ? t("dash.tab.active")
+                : tab === "archived"
+                  ? t("dash.tab.archived")
+                  : t("dash.tab.trash")}
             </button>
           ))}
         </div>
@@ -456,7 +480,9 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   ? t("dash.empty.folder")
                   : props.tab === "archived"
                     ? t("dash.empty.archived")
-                    : t("dash.empty.title")}
+                    : props.tab === "trash"
+                      ? t("dash.empty.trash")
+                      : t("dash.empty.title")}
           </p>
           {!props.searchActive && props.tab === "active" && (
             <p className="text-xs text-muted-foreground max-w-[300px]">

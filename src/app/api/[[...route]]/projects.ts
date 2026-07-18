@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Hono } from "hono";
-import { eq, and, desc, asc } from "drizzle-orm";
+import { eq, and, desc, asc, isNull, isNotNull } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
@@ -35,6 +35,42 @@ const app = new Hono()
       return c.json({ data });
     },
   )
+  // Cestino (Fase 2b): sposta nel cestino / ripristina (soft-delete)
+  .post(
+    "/:id/trash",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string() })),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id } = c.req.valid("param");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      const data = await db
+        .update(projects)
+        .set({ deletedAt: new Date() })
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .returning();
+      if (!data.length) return c.json({ error: "Not found" }, 404);
+      return c.json({ data: { id } });
+    },
+  )
+  .post(
+    "/:id/restore",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string() })),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id } = c.req.valid("param");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      const data = await db
+        .update(projects)
+        .set({ deletedAt: null })
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .returning();
+      if (!data.length) return c.json({ error: "Not found" }, 404);
+      return c.json({ data: { id } });
+    },
+  )
+  // eliminazione DEFINITIVA (dal cestino)
   .delete(
     "/:id",
     verifyAuth(),
@@ -121,13 +157,14 @@ const app = new Hono()
         archived: z.enum(["0", "1"]).optional(),
         // Fase 2: filtro per cartella (id cartella; assente = tutti)
         folder: z.string().optional(),
-        // Fase 2b: solo preferiti
+        // Fase 2b: solo preferiti · cestino
         starred: z.enum(["0", "1"]).optional(),
+        trash: z.enum(["0", "1"]).optional(),
       }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { page, limit, sort, archived, folder, starred } =
+      const { page, limit, sort, archived, folder, starred, trash } =
         c.req.valid("query");
 
       if (!auth.token?.id) {
@@ -147,7 +184,12 @@ const app = new Hono()
         .where(
           and(
             eq(projects.userId, auth.token.id),
-            eq(projects.archived, archived === "1"),
+            ...(trash === "1"
+              ? [isNotNull(projects.deletedAt)]
+              : [
+                  isNull(projects.deletedAt),
+                  eq(projects.archived, archived === "1"),
+                ]),
             ...(folder ? [eq(projects.folderId, folder)] : []),
             ...(starred === "1" ? [eq(projects.starred, true)] : []),
           ),
