@@ -1033,3 +1033,12 @@ Test 7/7 + menu contestuale 8/8. LE 5 RICHIESTE DI MARCO (18/7) SONO
 TUTTE CONSEGNATE: crop ✓ gradienti ✓ ricerca ✓ DB shape ✓ livelli ✓.
 Prossimi: selezione multipla, pagina Modelli, menu destro V2 (copia stile,
 applica colori, allinea, link, alt), poi Fase 3/4.
+
+## Fatto (18/7, diciottesima) — Menu destro V2: Copia/Incolla stile + Allinea
+copyStyle/pasteStyle in use-editor (clipboard su window.__immStyleClipboard):
+fill anche GRADIENTE (round-trip via toObject→new fabric.Gradient), stroke,
+strokeWidth, dash, opacity + tipografia completa (solo verso testi).
+Menu destro: righe "Copia stile"/"Incolla stile" + blocco "Allinea alla
+pagina" con 6 bottoni (alignObjects già esistente #56). Test 3/3 + menu
+8/8. DEL MENU V2 RESTANO: Applica colori alle pagine, Link, Alt text,
+Informazioni. POI: selezione multipla dashboard, pagina Modelli navigabile.

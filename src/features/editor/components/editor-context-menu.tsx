@@ -6,6 +6,12 @@
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import {
+  AlignCenterHorizontal,
+  AlignCenterVertical,
+  AlignEndHorizontal,
+  AlignEndVertical,
+  AlignStartHorizontal,
+  AlignStartVertical,
   ArrowDown,
   ArrowUp,
   Clipboard,
@@ -13,6 +19,8 @@ import {
   Crop,
   ImageIcon,
   Lock,
+  Paintbrush,
+  PaintbrushVertical,
   Trash,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -117,6 +125,48 @@ export const EditorContextMenu = ({
             }}
           />
           <Row icon={Trash} label={t("ctx.delete")} kbd="Canc" onClick={() => editor?.delete()} />
+          <Sep />
+          <Row
+            icon={Paintbrush}
+            label={t("ctx.copyStyle")}
+            testid="ctx-copy-style"
+            onClick={() => {
+              if (editor?.copyStyle()) toast(t("ctx.copyStyle.done"));
+            }}
+          />
+          <Row
+            icon={PaintbrushVertical}
+            label={t("ctx.pasteStyle")}
+            testid="ctx-paste-style"
+            onClick={() => editor?.pasteStyle()}
+          />
+          {/* Allinea alla pagina: 6 direzioni compatte */}
+          <div className="px-3 pt-1 pb-0.5 text-[11px] text-muted-foreground">
+            {t("ctx.align")}
+          </div>
+          <div className="flex gap-1 px-2 pb-1">
+            {(
+              [
+                ["left", AlignStartVertical],
+                ["centerH", AlignCenterVertical],
+                ["right", AlignEndVertical],
+                ["top", AlignStartHorizontal],
+                ["centerV", AlignCenterHorizontal],
+                ["bottom", AlignEndHorizontal],
+              ] as [string, LucideIcon][]
+            ).map(([dir, Icon]) => (
+              <button
+                key={dir}
+                type="button"
+                aria-label={dir}
+                data-testid={`ctx-align-${dir}`}
+                onClick={() => run(() => editor?.alignObjects(dir as any))}
+                className="size-8 rounded-md border flex items-center justify-center text-slate-500 hover:border-primary/50 hover:text-primary transition"
+              >
+                <Icon className="size-4" />
+              </button>
+            ))}
+          </div>
           <Sep />
           <Row icon={ArrowUp} label={t("ctx.bringForward")} onClick={() => editor?.bringForward()} />
           <Row icon={ArrowDown} label={t("ctx.sendBackwards")} onClick={() => editor?.sendBackwards()} />

@@ -332,6 +332,71 @@ const buildEditor = ({
     });
   };
 
+  // COPIA/INCOLLA STILE (menu destro V2): pennello formato. Copia aspetto
+  // (fill anche gradiente, bordo, opacità, tipografia) e lo applica alla
+  // selezione. Clipboard sullo window (sopravvive ai re-render).
+  const copyStyle = () => {
+    const o = canvas.getActiveObject();
+    if (!o) return false;
+    const style: any = {
+      fill:
+        o.fill && typeof o.fill === "object"
+          ? { __grad: (o.fill as fabric.Gradient).toObject() }
+          : o.fill,
+      stroke: o.stroke,
+      strokeWidth: o.strokeWidth,
+      strokeDashArray: o.strokeDashArray,
+      opacity: o.opacity,
+    };
+    if (o.type === "textbox" || o.type === "text") {
+      const t = o as fabric.Textbox;
+      Object.assign(style, {
+        fontFamily: t.fontFamily,
+        fontSize: t.fontSize,
+        fontWeight: t.fontWeight,
+        fontStyle: t.fontStyle,
+        underline: t.underline,
+        linethrough: t.linethrough,
+        textAlign: t.textAlign,
+        lineHeight: t.lineHeight,
+        charSpacing: t.charSpacing,
+      });
+    }
+    (window as any).__immStyleClipboard = style;
+    return true;
+  };
+
+  const pasteStyle = () => {
+    const style = (window as any).__immStyleClipboard;
+    const objs = canvas.getActiveObjects();
+    if (!style || !objs.length) return false;
+    objs.forEach((o) => {
+      const { fill, ...rest } = style;
+      const textProps = [
+        "fontFamily", "fontSize", "fontWeight", "fontStyle",
+        "underline", "linethrough", "textAlign", "lineHeight", "charSpacing",
+      ];
+      const isText = o.type === "textbox" || o.type === "text";
+      const apply: any = {};
+      for (const [k, v] of Object.entries(rest)) {
+        if (v === undefined) continue;
+        if (textProps.includes(k) && !isText) continue;
+        apply[k] = v;
+      }
+      if (fill !== undefined && fill !== null) {
+        apply.fill =
+          typeof fill === "object" && fill.__grad
+            ? new fabric.Gradient(fill.__grad)
+            : fill;
+      }
+      o.set(apply);
+      o.dirty = true;
+    });
+    canvas.requestRenderAll();
+    save();
+    return true;
+  };
+
   // RITAGLIO SHAPE (richiesta 1 di Marco, 18/7): rettangolo di ritaglio
   // regolabile sopra la forma; Invio conferma (clipPath in coordinate
   // OGGETTO → il ritaglio segue la forma quando la sposti/scali), Esc
@@ -868,6 +933,8 @@ const buildEditor = ({
     getThumbnail,
     setImageAsBackground,
     applyGradientFill,
+    copyStyle,
+    pasteStyle,
     startShapeCrop,
     applyShapeCrop,
     cancelShapeCrop,

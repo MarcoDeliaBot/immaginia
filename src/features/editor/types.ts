@@ -301,6 +301,8 @@ export interface Editor {
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
+  copyStyle: () => boolean;
+  pasteStyle: () => boolean;
   startShapeCrop: () => boolean;
   applyShapeCrop: () => void;
   cancelShapeCrop: () => void;
