@@ -10,6 +10,7 @@ import { Hero } from "@/app/(dashboard)/hero";
 import {
   ProjectsView,
   ProjectItem,
+  FolderItem,
   ViewMode,
   SortMode,
   TabMode,
@@ -59,10 +60,16 @@ export default function DashboardPreview() {
   const [sort, setSort] = useState<SortMode>("recent");
   const [tab, setTab] = useState<TabMode>("active");
   const [items, setItems] = useState(FAKE);
+  const [folders, setFolders] = useState<FolderItem[]>([
+    { id: "f1", name: "Clienti" },
+    { id: "f2", name: "Social" },
+  ]);
+  const [activeFolder, setActiveFolder] = useState<string | null>(null);
 
   const q = search.trim().toLowerCase();
   const shown = items
     .filter((p) => !!p.archived === (tab === "archived"))
+    .filter((p) => !activeFolder || p.folderId === activeFolder)
     .filter((p) => !q || p.name.toLowerCase().includes(q))
     .sort((a, b) =>
       sort === "name"
@@ -100,6 +107,24 @@ export default function DashboardPreview() {
         onArchive={(id, archived) =>
           setItems((prev) =>
             prev.map((p) => (p.id === id ? { ...p, archived } : p)),
+          )
+        }
+        folders={folders}
+        activeFolder={activeFolder}
+        onFolderChange={setActiveFolder}
+        onCreateFolder={(name) =>
+          setFolders((prev) => [...prev, { id: `f${prev.length + 1}-new`, name }])
+        }
+        onDeleteFolder={(id) => {
+          setFolders((prev) => prev.filter((f) => f.id !== id));
+          setItems((prev) =>
+            prev.map((p) => (p.folderId === id ? { ...p, folderId: null } : p)),
+          );
+          setActiveFolder((cur) => (cur === id ? null : cur));
+        }}
+        onMoveToFolder={(projectId, folderId) =>
+          setItems((prev) =>
+            prev.map((p) => (p.id === projectId ? { ...p, folderId } : p)),
           )
         }
       />

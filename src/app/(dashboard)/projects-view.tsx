@@ -11,12 +11,16 @@ import {
   ArchiveRestore,
   CopyIcon,
   FileIcon,
+  Folder as FolderIcon,
+  FolderInput,
+  FolderPlus,
   LayoutGrid,
   List,
   MoreHorizontal,
   Pencil,
   Sparkles,
   Trash,
+  X,
 } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
@@ -28,8 +32,18 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export interface ProjectItem {
   id: string;
@@ -38,7 +52,13 @@ export interface ProjectItem {
   height: number;
   thumbnailUrl?: string | null;
   archived?: boolean | null;
+  folderId?: string | null;
   updatedAt: string | Date;
+}
+
+export interface FolderItem {
+  id: string;
+  name: string;
 }
 
 export type ViewMode = "grid" | "list";
@@ -60,6 +80,13 @@ interface ProjectsViewProps {
   onDelete: (id: string) => void;
   onRename: (id: string, name: string) => void;
   onArchive: (id: string, archived: boolean) => void;
+  // Cartelle (Fase 2)
+  folders: FolderItem[];
+  activeFolder: string | null;
+  onFolderChange: (id: string | null) => void;
+  onCreateFolder: (name: string) => void;
+  onDeleteFolder: (id: string) => void;
+  onMoveToFolder: (projectId: string, folderId: string | null) => void;
 }
 
 const Thumb = ({ p }: { p: ProjectItem }) => {
@@ -98,6 +125,15 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   const { t, lang } = useI18n();
   const [renaming, setRenaming] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
+  const [newFolderOpen, setNewFolderOpen] = useState(false);
+  const [newFolderName, setNewFolderName] = useState("");
+
+  const commitNewFolder = () => {
+    const name = newFolderName.trim();
+    setNewFolderOpen(false);
+    setNewFolderName("");
+    if (name) props.onCreateFolder(name);
+  };
 
   const when = (d: string | Date) =>
     formatDistanceToNow(new Date(d), {
@@ -147,6 +183,32 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             </>
           )}
         </DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger data-testid="move-to-folder">
+            <FolderInput className="size-4 mr-2" /> {t("dash.action.moveToFolder")}
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            {p.folderId && (
+              <DropdownMenuItem onClick={() => props.onMoveToFolder(p.id, null)}>
+                <X className="size-4 mr-2" /> {t("dash.folder.none")}
+              </DropdownMenuItem>
+            )}
+            {props.folders
+              .filter((f) => f.id !== p.folderId)
+              .map((f) => (
+                <DropdownMenuItem
+                  key={f.id}
+                  onClick={() => props.onMoveToFolder(p.id, f.id)}
+                >
+                  <FolderIcon className="size-4 mr-2" /> {f.name}
+                </DropdownMenuItem>
+              ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => setNewFolderOpen(true)}>
+              <FolderPlus className="size-4 mr-2" /> {t("dash.folder.new")}
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="text-destructive focus:text-destructive"
@@ -246,6 +308,88 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </div>
       </div>
 
+      {/* cartelle: chips filtro (Fase 2) */}
+      <div className="flex items-center gap-2 flex-wrap" data-testid="folder-chips">
+        <button
+          type="button"
+          onClick={() => props.onFolderChange(null)}
+          className={cn(
+            "px-3 h-7 rounded-full text-xs font-medium border transition",
+            props.activeFolder === null
+              ? "bg-primary/10 border-primary/30 text-primary"
+              : "bg-white text-muted-foreground hover:text-foreground",
+          )}
+        >
+          {t("dash.folder.all")}
+        </button>
+        {props.folders.map((f) => (
+          <span key={f.id} className="inline-flex">
+            <button
+              type="button"
+              data-testid={`folder-chip-${f.name}`}
+              onClick={() => props.onFolderChange(f.id)}
+              className={cn(
+                "pl-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5",
+                props.activeFolder === f.id
+                  ? "bg-primary/10 border-primary/30 text-primary pr-1.5"
+                  : "bg-white text-muted-foreground hover:text-foreground pr-2.5",
+              )}
+            >
+              <FolderIcon className="size-3.5" />
+              {f.name}
+              {props.activeFolder === f.id && (
+                <span
+                  role="button"
+                  aria-label={t("dash.folder.delete")}
+                  className="rounded-full hover:bg-primary/15 p-0.5"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    props.onDeleteFolder(f.id);
+                  }}
+                >
+                  <Trash className="size-3" />
+                </span>
+              )}
+            </button>
+          </span>
+        ))}
+        <button
+          type="button"
+          data-testid="folder-new"
+          onClick={() => setNewFolderOpen(true)}
+          className="px-2.5 h-7 rounded-full text-xs font-medium border border-dashed text-muted-foreground hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1"
+        >
+          <FolderPlus className="size-3.5" /> {t("dash.folder.new")}
+        </button>
+      </div>
+
+      {/* dialog nuova cartella */}
+      <Dialog open={newFolderOpen} onOpenChange={setNewFolderOpen}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t("dash.folder.new")}</DialogTitle>
+          </DialogHeader>
+          <Input
+            autoFocus
+            value={newFolderName}
+            onChange={(e) => setNewFolderName(e.target.value)}
+            placeholder={t("dash.folder.placeholder")}
+            data-testid="folder-name-input"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") commitNewFolder();
+            }}
+          />
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setNewFolderOpen(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button onClick={commitNewFolder} data-testid="folder-create">
+              {t("dash.folder.create")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {/* skeleton */}
       {props.loading && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -270,9 +414,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           <p className="text-sm font-medium">
             {props.searchActive
               ? t("dash.empty.search")
-              : props.tab === "archived"
-                ? t("dash.empty.archived")
-                : t("dash.empty.title")}
+              : props.activeFolder
+                ? t("dash.empty.folder")
+                : props.tab === "archived"
+                  ? t("dash.empty.archived")
+                  : t("dash.empty.title")}
           </p>
           {!props.searchActive && props.tab === "active" && (
             <p className="text-xs text-muted-foreground max-w-[300px]">

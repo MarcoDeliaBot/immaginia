@@ -788,6 +788,22 @@ Ha chiesto: STUDIARE Canva a fondo PRIMA di scrivere codice.
    - NOTA: ricerca client-side sulle pagine caricate (V1); server-side in
      Fase 2 se serve.
 
+## Fatto (17/7/2026, sesta sessione) — ROADMAP v2 + Cartelle (Fase 2.1)
+1. **ROADMAP.md riscritta** sull'analisi Canva: milestone M1-M5 + il
+   percorso in 5 fasi come spina dorsale. Marco ha detto "VAI" sulla Fase 2.
+2. **Cartelle progetti** end-to-end (ZERO migrazioni: tabella folder e
+   projects.folderId già in prod dalla Fase 1):
+   - API /api/folders (GET/POST/PATCH/DELETE; la DELETE ri-azzera il
+     folderId dei progetti → niente orfani) + param folder nella lista.
+   - use-folders.ts (get/create/delete) · patch project accetta folderId.
+   - UI in projects-view: riga chips (Tutti + cartelle + "+ Nuova"),
+     filtro al clic, cestino sulla chip ATTIVA (con conferma dedicata),
+     dialog nuova cartella, submenu card "Sposta in cartella"
+     (DropdownMenuSub), empty state per cartella vuota. i18n EN/IT.
+   - Test: /tmp/test_folders.js 5/5 ×2 + dashboard 11/11. Build ok.
+   Resto Fase 2 (da fare): cestino soft-delete, star, selezione multipla,
+   filtro automatico per formato.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
   progetto vero (non /demo), ricarica il browser, conferma che il

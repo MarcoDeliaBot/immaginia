@@ -6,6 +6,7 @@ import ai from "./ai";
 import users from "./users";
 import images from "./images";
 import projects from "./projects";
+import folders from "./folders";
 import subscriptions from "./subscriptions";
 
 import authConfig from "@/auth.config";
@@ -29,6 +30,7 @@ const routes = app
   .route("/users", users)
   .route("/images", images)
   .route("/projects", projects)
+  .route("/folders", folders)
   .route("/subscriptions", subscriptions);
 
 export const GET = handle(app);

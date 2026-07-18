@@ -10,6 +10,11 @@ import { useGetProjects, ProjectsSort } from "@/features/projects/api/use-get-pr
 import { useDeleteProject } from "@/features/projects/api/use-delete-project";
 import { useDuplicateProject } from "@/features/projects/api/use-duplicate-project";
 import { usePatchProject } from "@/features/projects/api/use-patch-project";
+import {
+  useGetFolders,
+  useCreateFolder,
+  useDeleteFolder,
+} from "@/features/projects/api/use-folders";
 
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -32,17 +37,25 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
     t("dash.delete.confirm"),
     t("dash.delete.desc"),
   );
+  const [ConfirmFolderDialog, confirmFolder] = useConfirm(
+    t("dash.folder.delete.confirm"),
+    t("dash.folder.delete.desc"),
+  );
 
   const [sort, setSort] = useState<ProjectsSort>("recent");
   const [tab, setTab] = useState<TabMode>("active");
   const [view, setView] = useState<ViewMode>("grid");
+  const [folder, setFolder] = useState<string | null>(null);
 
   const duplicateMutation = useDuplicateProject();
   const removeMutation = useDeleteProject();
   const patchMutation = usePatchProject();
+  const foldersQuery = useGetFolders();
+  const createFolder = useCreateFolder();
+  const deleteFolder = useDeleteFolder();
 
   const { data, status, fetchNextPage, isFetchingNextPage, hasNextPage } =
-    useGetProjects({ sort, archived: tab === "archived" });
+    useGetProjects({ sort, archived: tab === "archived", folder });
 
   const onDelete = async (id: string) => {
     const ok = await confirm();
@@ -70,6 +83,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   return (
     <div className="space-y-4">
       <ConfirmDialog />
+      <ConfirmFolderDialog />
       <ProjectsView
         items={items}
         loading={status === "pending"}
@@ -85,6 +99,19 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         onDelete={onDelete}
         onRename={(id, name) => patchMutation.mutate({ id, name })}
         onArchive={(id, archived) => patchMutation.mutate({ id, archived })}
+        folders={foldersQuery.data?.data ?? []}
+        activeFolder={folder}
+        onFolderChange={setFolder}
+        onCreateFolder={(name) => createFolder.mutate({ name })}
+        onDeleteFolder={async (id) => {
+          const ok = await confirmFolder();
+          if (!ok) return;
+          if (folder === id) setFolder(null);
+          deleteFolder.mutate({ id });
+        }}
+        onMoveToFolder={(projectId, folderId) =>
+          patchMutation.mutate({ id: projectId, folderId })
+        }
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">
