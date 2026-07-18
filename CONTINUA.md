@@ -867,3 +867,13 @@ UNSPLASH_ACCESS_KEY, UPLOADTHING_*, OWNER_EMAILS. In locale .env parziale
    Sul vuoto: solo Incolla. Esc/click-fuori chiude. Test 8/8.
    V2 da fare (in inventario): Copia/Incolla stile, Applica colori alle
    pagine, Allinea alla pagina nel menu, Link, Alt text, Informazioni.
+
+## Correzioni memoria (17/7, da Marco)
+- **immaginia.com È GIÀ COMPRATO da Marco** (verificato: il dominio risponde
+  ma con certificato self-signed → NON ancora puntato a Vercel). Resta solo
+  il collegamento: Vercel Domains + DNS dal registrar + NEXTAUTH_URL. Poi
+  aggiornare redirect OAuth e dominio email Resend. NON chiedergli più di
+  comprarlo.
+- **#9 VIDEO: fonte principale = OpenCut (github.com/OpenCut-app/OpenCut)**,
+  licenza MIT VERIFICATA 17/7 → codice riusabile con attribuzione. Stack
+  identico al nostro (Next.js+TS+Bun), elaborazione locale. In ROADMAP.

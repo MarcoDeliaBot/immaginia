@@ -64,7 +64,15 @@ micro-transizioni (150-200ms) coerenti
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53
 cronologia versioni · #36 tema scuro · Content-Planner-lite · Bulk Create
-da CSV · #74 fabbrica template n8n (🔑 hosting) · #9 video (per ultimo)
+da CSV · #74 fabbrica template n8n (🔑 hosting) ·
+**#9 VIDEO (Tappa 3)** — fonte principale: **OpenCut**
+(github.com/OpenCut-app/OpenCut, **MIT verificata 17/7** → codice
+riusabile; stack Next.js+TS+Bun come il nostro, elaborazione locale
+privacy-first con Rust/WASM). Piano: prima le basi nel NOSTRO editor
+(timeline, taglio, testo su video, export via ffmpeg.wasm), rubando da
+OpenCut pattern e componenti compatibili. Evitare Remotion (licenza non
+libera). · PWA completa (offline/installabile, oggi #49 parziale) ·
+collaborazione in tempo reale (valutare dopo l'Area Business)
 **Fuori focus deliberato**: Docs, Sheets, Whiteboard, Siti, Code — l'editor
 visivo resta il re.
 
@@ -157,7 +165,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi OAuth Google + GitHub | Console Google / GitHub → env Vercel | Login social attivo (M2) | `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md` — 10 min |
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | `RESEND_API_KEY` | resend.com (gratis) → env Vercel | Email recupero password | codice già pronto |
-| Dominio immaginia.com | registrar + DNS Vercel | Brand definitivo (M2) | — |
+| ~~Comprare immaginia.com~~ → ✅ **GIÀ PRESO da Marco**. Resta: **collegarlo** | Vercel → Settings → Domains → aggiungi immaginia.com → imposta dal registrar i DNS che Vercel indica → aggiorna `NEXTAUTH_URL=https://immaginia.com` | Brand definitivo (M2). Il dominio oggi risponde con certificato self-signed = non ancora puntato a Vercel | 5 min quando vuoi; poi aggiorno io i redirect OAuth nella guida |
 | Hosting n8n (docker) | un VPS qualsiasi | Fabbrica template #74 (M4) | quando vorrai |
 
 ---
