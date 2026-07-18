@@ -300,6 +300,7 @@ export interface Editor {
   savePptx: (filename?: string) => Promise<void>;
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
+  setImageAsBackground: () => boolean;
   saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)

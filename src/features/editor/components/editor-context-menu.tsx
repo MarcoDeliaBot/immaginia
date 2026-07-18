@@ -1,0 +1,140 @@
+"use client";
+
+// Menu tasto destro sul canvas (Fase 3 — richiesta di Marco 17/7).
+// V1: azioni esistenti cablate + "Imposta immagine come sfondo".
+// V2 (prossima): Copia/Incolla stile, Applica colori, Link, Alt text.
+import { useEffect, useRef } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Clipboard,
+  Copy,
+  ImageIcon,
+  Lock,
+  Trash,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+import { Editor } from "@/features/editor/types";
+import { useI18n } from "@/lib/i18n";
+
+interface EditorContextMenuProps {
+  editor: Editor | undefined;
+  x: number;
+  y: number;
+  /** true se il clic destro era su un oggetto (già selezionato dal chiamante) */
+  hasTarget: boolean;
+  targetIsImage: boolean;
+  onClose: () => void;
+}
+
+export const EditorContextMenu = ({
+  editor,
+  x,
+  y,
+  hasTarget,
+  targetIsImage,
+  onClose,
+}: EditorContextMenuProps) => {
+  const { t } = useI18n();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const away = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) onClose();
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("mousedown", away);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("mousedown", away);
+      window.removeEventListener("keydown", key);
+    };
+  }, [onClose]);
+
+  const run = (fn: () => void) => {
+    fn();
+    onClose();
+  };
+
+  const Row = ({
+    icon: Icon,
+    label,
+    kbd,
+    onClick,
+    testid,
+  }: {
+    icon: LucideIcon;
+    label: string;
+    kbd?: string;
+    onClick: () => void;
+    testid?: string;
+  }) => (
+    <button
+      type="button"
+      data-testid={testid}
+      onClick={() => run(onClick)}
+      className="w-full flex items-center gap-2.5 px-3 h-9 text-sm rounded-md hover:bg-slate-100 transition text-left"
+    >
+      <Icon className="size-4 text-slate-500" />
+      <span className="flex-1">{label}</span>
+      {kbd && <span className="text-[11px] text-muted-foreground">{kbd}</span>}
+    </button>
+  );
+
+  const Sep = () => <div className="my-1 h-px bg-slate-100" />;
+
+  // il menu non deve uscire dallo schermo
+  const style: React.CSSProperties = {
+    left: Math.min(x, (typeof window !== "undefined" ? window.innerWidth : 2000) - 260),
+    top: Math.min(y, (typeof window !== "undefined" ? window.innerHeight : 1200) - 360),
+  };
+
+  return (
+    <div
+      ref={ref}
+      data-testid="canvas-context-menu"
+      className="fixed z-[90] w-[248px] rounded-xl border bg-white shadow-xl p-1.5"
+      style={style}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      {hasTarget ? (
+        <>
+          <Row icon={Copy} label={t("ctx.copy")} kbd="Ctrl+C" onClick={() => editor?.onCopy()} />
+          <Row icon={Clipboard} label={t("ctx.paste")} kbd="Ctrl+V" onClick={() => editor?.onPaste()} />
+          <Row
+            icon={Copy}
+            label={t("ctx.duplicate")}
+            kbd="Ctrl+D"
+            testid="ctx-duplicate"
+            onClick={() => {
+              editor?.onCopy();
+              editor?.onPaste();
+            }}
+          />
+          <Row icon={Trash} label={t("ctx.delete")} kbd="Canc" onClick={() => editor?.delete()} />
+          <Sep />
+          <Row icon={ArrowUp} label={t("ctx.bringForward")} onClick={() => editor?.bringForward()} />
+          <Row icon={ArrowDown} label={t("ctx.sendBackwards")} onClick={() => editor?.sendBackwards()} />
+          <Sep />
+          <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
+          {targetIsImage && (
+            <>
+              <Sep />
+              <Row
+                icon={ImageIcon}
+                label={t("ctx.setAsBackground")}
+                testid="ctx-set-bg"
+                onClick={() => editor?.setImageAsBackground()}
+              />
+            </>
+          )}
+        </>
+      ) : (
+        <Row icon={Clipboard} label={t("ctx.paste")} kbd="Ctrl+V" onClick={() => editor?.onPaste()} />
+      )}
+    </div>
+  );
+};

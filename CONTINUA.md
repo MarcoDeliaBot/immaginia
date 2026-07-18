@@ -855,3 +855,15 @@ Ha chiesto: STUDIARE Canva a fondo PRIMA di scrivere codice.
 Env su Vercel: DATABASE_URL, NEXTAUTH_*, HF_TOKEN, OPENROUTER_API_KEY,
 UNSPLASH_ACCESS_KEY, UPLOADTHING_*, OWNER_EMAILS. In locale .env parziale
 (no chiavi AI → le rotte AI si provano in produzione da loggati).
+
+## Fatto (17/7/2026, settima sessione) — Inventario mancanti + menu tasto destro V1
+1. ROADMAP: sezione "INVENTARIO COMPLETO — COSA MANCA" (riconciliazione di
+   audit + analisi + richieste chat; pezzi persi marcati 🔴 RECUPERATO).
+2. Menu tasto destro sul canvas (Fase 3, V1): editor-context-menu.tsx +
+   onContextMenu in editor.tsx (findTarget → setActiveObject → menu fixed).
+   Voci: Copia/Incolla/Duplica/Elimina, Porta avanti/indietro, Blocca,
+   e per le immagini "Imposta immagine come sfondo"
+   (setImageAsBackground in use-editor: cover-fit + moveTo(wsIndex+1)).
+   Sul vuoto: solo Incolla. Esc/click-fuori chiude. Test 8/8.
+   V2 da fare (in inventario): Copia/Incolla stile, Applica colori alle
+   pagine, Allinea alla pagina nel menu, Link, Alt text, Informazioni.

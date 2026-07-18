@@ -47,6 +47,16 @@ export const en = {
   "navbar.download.png.desc": "Best for sharing on the web",
   "navbar.download.jpg": "JPG image",
   "navbar.download.jpg.desc": "Best for printing",
+  // ── Canvas context menu ──
+  "ctx.copy": "Copy",
+  "ctx.paste": "Paste",
+  "ctx.duplicate": "Duplicate",
+  "ctx.delete": "Delete",
+  "ctx.bringForward": "Bring forward",
+  "ctx.sendBackwards": "Send backward",
+  "ctx.lock": "Lock / Unlock",
+  "ctx.setAsBackground": "Set image as background",
+
   "navbar.present": "Present",
   "navbar.present.desc": "Full-screen slideshow of your pages",
   "navbar.present.loading": "Preparing the slideshow…",

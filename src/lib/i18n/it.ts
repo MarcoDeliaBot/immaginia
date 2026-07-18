@@ -48,6 +48,16 @@ export const it: Record<TranslationKey, string> = {
   "navbar.download.png.desc": "Ideale per condividere sul web",
   "navbar.download.jpg": "Immagine JPG",
   "navbar.download.jpg.desc": "Ideale per la stampa",
+  // ── Menu tasto destro ──
+  "ctx.copy": "Copia",
+  "ctx.paste": "Incolla",
+  "ctx.duplicate": "Duplica",
+  "ctx.delete": "Elimina",
+  "ctx.bringForward": "Porta avanti",
+  "ctx.sendBackwards": "Porta indietro",
+  "ctx.lock": "Blocca / Sblocca",
+  "ctx.setAsBackground": "Imposta immagine come sfondo",
+
   "navbar.present": "Presenta",
   "navbar.present.desc": "Le tue pagine a schermo intero",
   "navbar.present.loading": "Preparo la presentazione…",

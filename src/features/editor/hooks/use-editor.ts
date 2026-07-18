@@ -332,6 +332,35 @@ const buildEditor = ({
     });
   };
 
+  // Menu tasto destro (Fase 3): l'immagine selezionata copre tutta la
+  // pagina e finisce dietro a tutto (subito sopra il workspace).
+  const setImageAsBackground = () => {
+    const obj = canvas.getActiveObject();
+    if (!obj || obj.type !== "image") return false;
+    const ws = getWorkspace() as fabric.Rect | undefined;
+    if (!ws) return false;
+    const wsW = ws.width ?? 0;
+    const wsH = ws.height ?? 0;
+    const iw = (obj.width ?? 1) * 1;
+    const ih = (obj.height ?? 1) * 1;
+    const scale = Math.max(wsW / iw, wsH / ih);
+    obj.set({
+      left: (ws.left ?? 0) + wsW / 2 - (iw * scale) / 2,
+      top: (ws.top ?? 0) + wsH / 2 - (ih * scale) / 2,
+      scaleX: scale,
+      scaleY: scale,
+      angle: 0,
+    });
+    obj.setCoords();
+    // subito sopra il workspace, sotto tutto il resto
+    const wsIndex = canvas.getObjects().indexOf(ws);
+    obj.moveTo(wsIndex + 1);
+    canvas.discardActiveObject();
+    canvas.requestRenderAll();
+    save();
+    return true;
+  };
+
   // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
   // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
   // (~400px, sfondo bianco) per non appesantire il DB.
@@ -718,6 +747,7 @@ const buildEditor = ({
     savePptx,
     getPresentationImages,
     getThumbnail,
+    setImageAsBackground,
     saveJson,
     loadJson,
     canUndo,

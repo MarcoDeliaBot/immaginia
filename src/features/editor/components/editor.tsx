@@ -40,6 +40,7 @@ import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 import { Rulers } from "@/features/editor/components/rulers";
+import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
 
 interface EditorProps {
@@ -74,6 +75,13 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   ), [mutate]);
 
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
+  // Menu tasto destro (Fase 3)
+  const [ctxMenu, setCtxMenu] = useState<{
+    x: number;
+    y: number;
+    hasTarget: boolean;
+    targetIsImage: boolean;
+  } | null>(null);
 
   const onClearSelection = useCallback(() => {
     if (selectionDependentTools.includes(activeTool)) {
@@ -312,11 +320,45 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             onChangeActiveTool={onChangeActiveTool}
             key={JSON.stringify(editor?.canvas.getActiveObject())}
           />
-          <div className="flex-1 h-[calc(100%-204px)] bg-muted relative" ref={containerRef}>
+          <div
+            className="flex-1 h-[calc(100%-204px)] bg-muted relative"
+            ref={containerRef}
+            onContextMenu={(e) => {
+              // Menu tasto destro (Fase 3): trova l'oggetto sotto il cursore
+              // e apri il NOSTRO menu al posto di quello del browser.
+              e.preventDefault();
+              const c = editor?.canvas;
+              if (!c) return;
+              const target = c.findTarget(e.nativeEvent as any, false);
+              const real = target && target.name !== "clip" && !(target as any).isGuide
+                ? target
+                : undefined;
+              if (real) {
+                c.setActiveObject(real);
+                c.requestRenderAll();
+              }
+              setCtxMenu({
+                x: e.clientX,
+                y: e.clientY,
+                hasTarget: !!real,
+                targetIsImage: real?.type === "image",
+              });
+            }}
+          >
             <canvas ref={canvasRef} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
           </div>
+          {ctxMenu && (
+            <EditorContextMenu
+              editor={editor}
+              x={ctxMenu.x}
+              y={ctxMenu.y}
+              hasTarget={ctxMenu.hasTarget}
+              targetIsImage={ctxMenu.targetIsImage}
+              onClose={() => setCtxMenu(null)}
+            />
+          )}
           <PageStrip editor={editor} />
           <Footer editor={editor} />
         </main>
