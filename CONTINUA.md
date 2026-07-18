@@ -1214,3 +1214,38 @@ build-time, non ci serve runtime), oh-vue-icons MIT (i pack icone li
 abbiamo già via react-icons → follow-up: aggiungere set Bs/Fa/Md alla
 libreria lazy come i Tabler), svg-tweak SENZA licenza (solo ispirazione),
 lvgl#8426 = lezione tecnica sugli archi SVG (coperta dal nostro test).
+
+## Fatto (18/7, trentesima) — EMERGENZA "Application error" + progetto avvelenato RISANATO
+Marco: screenshot pagina bianca "Application error: a client-side
+exception" sul progetto 3f0a07bd. INDAGINE (rotta diagnostica one-shot,
+pattern collaudato): nel DB il progetto aveva **width=0, height=0** e
+json envelope con UNA pagina VUOTA (senza workspace "clip").
+CAUSA RADICE (use-history.ts): `workspace?.width || 0` — se al momento
+di un autosave il foglio non è sul canvas (stato transitorio/anomalo),
+partiva un PATCH con 0×0 e canvas svuotato → DB avvelenato → al load
+`findScaleToFit(undefined)` → eccezione → editor morto per sempre.
+DIFESA SU 4 LIVELLI (tutti testati, 5/5):
+1. use-history: senza workspace valido il PATCH NON parte (paracadute) —
+   blocca sia le dimensioni 0×0 sia la sovrascrittura col canvas vuoto;
+2. use-auto-resize: guardie PRIMA di findScaleToFit (workspace mancante/
+   0×0, scale non finita) — l'editor non muore mai per lo zoom;
+3. ensureWorkspace() in utils/pages: ricrea il foglio se il json caricato
+   non ce l'ha — usato da load iniziale, Apri JSON, cambio pagina
+   (auto-riparazione anche dei progetti già rotti);
+4. API projects: PATCH ignora width/height <10; POST normalizza a 900×1200.
++ Progetto di Marco RISANATO nel DB via ?fix=1 (era 0×0 → 900×1200);
+  il CONTENUTO però era già stato sovrascritto dal salvataggio velenoso
+  (irrecuperabile — il paste gigante non era mai stato salvato per il
+  limite 4.5MB, e questo bug ha poi svuotato anche lo stato precedente).
++ Barriere d'errore globali: src/app/error.tsx + global-error.tsx —
+  mai più pagina bianca inglese; ChunkLoadError (scheda vecchia dopo un
+  deploy) → auto-ricarica 1 volta/30s; altrimenti pagina di cortesia
+  IT/EN con Ricarica/Dashboard + digest.
++ Rotta diagnostica RIMOSSA (one-shot completato, commit B).
+LEZIONE TEST: mai page.route con fulfill sulle GET di /demo (destabilizza
+il mount e produce falsi crash) — intercettare SOLO i PATCH.
+NOTA: Marco ha mandato anche lo screenshot di un fallimento CI su
+MarcoDeliaBot/knowledge-os ("agente di prova / pipistrello", 2 annotazioni)
+— repo PRIVATO fuori dallo scope GitHub di questa sessione (403, nessun
+add_repo disponibile): serve una sessione aperta su quel repo o il log
+incollato da Marco.
