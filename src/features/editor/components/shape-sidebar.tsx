@@ -99,6 +99,18 @@ const ICONS = [
   FaHome, FaPaw, FaDumbbell, FaCut, FaWrench, FaPaintBrush,
 ];
 
+// Etichette ricercabili (stesso ordine di ICONS) — EN+IT
+const ICON_LABELS = [
+  "instagram social", "facebook social", "twitter x social", "youtube video social", "whatsapp chat social", "linkedin social",
+  "bolt lightning fulmine", "fire fuoco flame", "gift regalo present", "tag etichetta prezzo", "cart carrello shop", "bag borsa shopping",
+  "store negozio shop", "percent sconto sale", "crown corona king", "gem diamante diamond", "trophy trofeo coppa cup", "medal medaglia",
+  "thumbs like pollice", "smile sorriso face", "camera foto photo", "music musica note", "play video start", "map pin posizione place",
+  "phone telefono call", "envelope mail email lettera", "globe mondo world web", "calendar calendario date", "clock orologio time", "check spunta ok done",
+  "quote citazione virgolette", "idea lampadina bulb light", "leaf foglia nature eco", "sun sole summer", "moon luna night", "cloud nuvola sky",
+  "umbrella ombrello rain", "coffee caffè cup tazza", "pizza food cibo", "ice cream gelato", "car auto macchina", "plane aereo travel viaggio",
+  "home casa house", "paw zampa pet animali", "dumbbell palestra gym fitness", "scissors forbici cut taglio", "wrench chiave tool attrezzi", "brush pennello paint arte",
+];
+
 // ── Anteprime SVG dal catalogo (#75): stessa geometria dell'oggetto fabric ──
 const CatalogShapePreview = ({ id }: { id: string }) => {
   const def = SHAPE_CATALOG.find((s) => s.id === id);
@@ -229,6 +241,23 @@ export const ShapeSidebar = ({
   // Tabelle (#73)
   const [tRows, setTRows] = useState(3);
   const [tCols, setTCols] = useState(3);
+  // Ricerca nelle shape (richiesta Marco 18/7)
+  const [q, setQ] = useState("");
+  const qq = q.trim().toLowerCase();
+  const shapeMatches = SHAPE_CATALOG.filter(
+    (s) => !qq || s.id.replace(/-/g, " ").includes(qq),
+  );
+  const lineMatches = LINE_CATALOG.filter(
+    (l) =>
+      !qq ||
+      l.id.replace(/-/g, " ").includes(qq) ||
+      ["linea", "linee", "line", "lines", "freccia", "frecce"].some((w) =>
+        w.startsWith(qq),
+      ),
+  );
+  const iconMatches = ICONS.map((Icon, i) => ({ Icon, i })).filter(
+    ({ i }) => !qq || ICON_LABELS[i].includes(qq),
+  );
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
@@ -250,8 +279,18 @@ export const ShapeSidebar = ({
         title={t("shapes.title")}
         description={t("shapes.desc")}
       />
+      <div className="px-4 pt-3">
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={t("shapes.search")}
+          data-testid="shapes-search"
+          className="w-full h-9 rounded-md border px-3 text-sm outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
+        />
+      </div>
       <ScrollArea>
         <div className="grid grid-cols-3 gap-4 p-4">
+          {!qq && (<>
           <ShapeTool
             onClick={() => editor?.addCircle()}
             icon={FaCircle}
@@ -301,8 +340,9 @@ export const ShapeSidebar = ({
             onClick={() => editor?.addHeart()}
             icon={FaHeart}
           />
+          </>)}
           {/* ── Forme dal catalogo esteso (#75) ── */}
-          {SHAPE_CATALOG.map((s) => (
+          {shapeMatches.map((s) => (
             <button
               key={s.id}
               onClick={() => editor?.addCatalogShape(s.id)}
@@ -322,7 +362,7 @@ export const ShapeSidebar = ({
           </p>
         </div>
         <div className="grid grid-cols-2 gap-2 p-4 pt-2">
-          {LINE_CATALOG.map((l) => (
+          {lineMatches.map((l) => (
             <button
               key={l.id}
               onClick={() => editor?.addStyledLine(l.id)}
@@ -345,9 +385,10 @@ export const ShapeSidebar = ({
           </p>
         </div>
         <div className="grid grid-cols-6 gap-2 p-4 pt-2">
-          {ICONS.map((Icon, i) => (
+          {iconMatches.map(({ Icon, i }) => (
             <button
               key={i}
+              data-testid={`icon-${i}`}
               onClick={() => addIcon(Icon)}
               className="aspect-square border rounded-md p-2.5 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
             >

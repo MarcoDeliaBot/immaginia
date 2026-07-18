@@ -961,3 +961,12 @@ Il trigger ogni-8-ore resta come backstop (trig_01WL1Ko2W9pzXMgg4WYTmZpH).
    subito dopo i gradienti.
 5. **Livelli: spostamento manuale** → FATTO 18/7 frecce ↑↓ (vedi sotto).
    V2: drag & drop vero.
+
+## Fatto (18/7, dodicesima) — Ricerca nelle shape (richiesta 3 di Marco)
+Campo ricerca in cima al pannello Shapes: filtra catalogo (per id),
+linee (id + parole "linea/freccia"), 48 icone (ICON_LABELS EN+IT nello
+stesso ordine di ICONS). Durante la ricerca le forme base si nascondono.
+Test 5/5 + raffinamento filtro linee 2/2 + regressione 13/13.
+NOTA richiesta 5: le frecce ↑↓ nei Livelli ESISTONO GIÀ (righe 226-236
+layers-sidebar) — detto a Marco. RESTANO delle 5 richieste: (1) crop
+shapes, (2) GRADIENTI (prossimo grosso), (4) DB shape da react-icons.

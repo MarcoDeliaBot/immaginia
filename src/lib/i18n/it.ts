@@ -102,6 +102,7 @@ export const it: Record<TranslationKey, string> = {
   // ── Sidebar Forme ──
   "shapes.title": "Forme",
   "shapes.desc": "Aggiungi forme al tuo foglio",
+  "shapes.search": "Cerca forme, linee, icone…",
   "shapes.lines": "Linee e frecce",
   "shapes.icons": "Icone",
   "shapes.icons.desc": "Vettoriali: cambiale colore dal pannello a destra.",

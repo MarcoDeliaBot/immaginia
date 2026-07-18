@@ -101,6 +101,7 @@ export const en = {
   // ── Shape sidebar ──
   "shapes.title": "Shapes",
   "shapes.desc": "Add shapes to your page",
+  "shapes.search": "Search shapes, lines, icons…",
   "shapes.lines": "Lines & arrows",
   "shapes.icons": "Icons",
   "shapes.icons.desc": "Vector icons: recolor them from the right panel.",
