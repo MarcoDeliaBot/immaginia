@@ -39,10 +39,19 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     const workspace = canvas
       .getObjects()
       .find((object) => object.name === "clip");
-    const height = workspace?.height || 0;
-    const width = workspace?.width || 0;
+    // PARACADUTE (18/7, bug trovato sul progetto rotto di Marco): se in
+    // questo istante il workspace non c'è (canvas svuotato, transizione,
+    // stato anomalo), il vecchio codice salvava width=0/height=0 + json
+    // quasi vuoto nel DB → al load successivo divisione per zero nello
+    // zoom → "Application error" e contenuto SOVRASCRITTO. Uno stato senza
+    // workspace non è un documento: storia locale sì, PATCH mai.
+    if (!workspace || !workspace.width || !workspace.height) return;
 
-    saveCallback?.({ json, height, width });
+    saveCallback?.({
+      json,
+      height: workspace.height,
+      width: workspace.width,
+    });
   }, 
   [
     canvas,

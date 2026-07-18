@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { useEffect, useRef } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
+import { ensureWorkspace } from "@/features/editor/utils/pages";
 
 interface UseLoadStateProps {
   autoZoom: () => void;
@@ -9,6 +10,10 @@ interface UseLoadStateProps {
   initialState: React.MutableRefObject<string | undefined>;
   canvasHistory: React.MutableRefObject<string[]>;
   setHistoryIndex: React.Dispatch<React.SetStateAction<number>>;
+  // Dimensioni di riserva per AUTO-RIPARARE un progetto avvelenato
+  // (json senza workspace "clip" — vedi bug 18/7): mai più editor morto.
+  fallbackWidth?: number;
+  fallbackHeight?: number;
 };
 
 export const useLoadState = ({
@@ -17,14 +22,42 @@ export const useLoadState = ({
   initialState,
   canvasHistory,
   setHistoryIndex,
+  fallbackWidth,
+  fallbackHeight,
 }: UseLoadStateProps) => {
   const initialized = useRef(false);
 
   useEffect(() => {
     if (!initialized.current && initialState?.current && canvas) {
-      const data = JSON.parse(initialState.current);
+      let data: any = null;
+      try {
+        data = JSON.parse(initialState.current);
+      } catch {
+        data = null; // json corrotto → si riparte dal foglio già creato
+      }
+
+      if (!data) {
+        canvasHistory.current = [
+          JSON.stringify(canvas.toJSON(JSON_KEYS)),
+        ];
+        setHistoryIndex(0);
+        autoZoom();
+        initialized.current = true;
+        return;
+      }
 
       canvas.loadFromJSON(data, () => {
+        // AUTO-RIPARAZIONE (18/7): se il json salvato non contiene il
+        // foglio (progetto salvato in uno stato anomalo → prima crashava
+        // con pagina bianca), lo ricreiamo con dimensioni sane e si
+        // continua a lavorare.
+        ensureWorkspace(
+          canvas,
+          fallbackWidth || 900,
+          fallbackHeight || 1200,
+        );
+        canvas.renderAll();
+
         const currentState = JSON.stringify(
           canvas.toJSON(JSON_KEYS),
         );
@@ -35,7 +68,7 @@ export const useLoadState = ({
       });
       initialized.current = true;
     }
-  }, 
+  },
   [
     canvas,
     autoZoom,

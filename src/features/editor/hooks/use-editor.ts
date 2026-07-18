@@ -43,6 +43,7 @@ import {
   MAX_PAGES,
   newPageId,
   createWorkspace,
+  ensureWorkspace,
   normalizeProjectJson,
   serializePages,
   isAutoPageName,
@@ -631,6 +632,7 @@ const buildEditor = ({
     const data = JSON.parse(json);
 
     canvas.loadFromJSON(data, () => {
+      ensureWorkspace(canvas); // paracadute json senza foglio (18/7)
       autoZoom();
     });
   };
@@ -740,7 +742,10 @@ const buildEditor = ({
     canvas.discardActiveObject();
     canvas.clear();
     if (target.json) {
-      canvas.loadFromJSON(JSON.parse(target.json), finish);
+      canvas.loadFromJSON(JSON.parse(target.json), () => {
+        ensureWorkspace(canvas, w, h); // paracadute pagina avvelenata (18/7)
+        finish();
+      });
     } else {
       createWorkspace(canvas, w, h);
       finish();
@@ -2657,6 +2662,8 @@ export const useEditor = ({
     initialState,
     canvasHistory,
     setHistoryIndex,
+    fallbackWidth: initialWidth.current || 900,
+    fallbackHeight: initialHeight.current || 1200,
   });
 
   const editor = useMemo(() => {
@@ -2741,10 +2748,12 @@ export const useEditor = ({
       initialCanvas.setWidth(initialContainer.offsetWidth);
       initialCanvas.setHeight(initialContainer.offsetHeight);
 
+      // `|| 900` e NON `?? 900`: un progetto avvelenato nel DB può avere
+      // width/height = 0 (bug 18/7) e 0 non è nullish → col ?? passava.
       createWorkspace(
         initialCanvas,
-        initialWidth.current ?? 900,
-        initialHeight.current ?? 1200,
+        initialWidth.current || 900,
+        initialHeight.current || 1200,
       );
 
       // Motore griglia + guide + calamita (#55-#56)

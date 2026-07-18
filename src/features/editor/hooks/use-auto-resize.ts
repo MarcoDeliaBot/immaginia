@@ -23,18 +23,27 @@ export const useAutoResize = ({ canvas, container }: UseAutoResizeProps) => {
       .getObjects()
       .find((object) => object.name === "clip");
 
+    // PARACADUTE (18/7): il vecchio codice chiamava findScaleToFit anche
+    // con workspace assente o 0×0 (progetto avvelenato nel DB) → eccezione
+    // o zoom Infinity → pagina bianca "Application error". Senza un
+    // workspace valido, niente zoom: meglio un canvas non zoomato che
+    // un editor morto.
+    if (!localWorkspace || !localWorkspace.width || !localWorkspace.height) {
+      return;
+    }
+
     // @ts-ignore
     const scale = fabric.util.findScaleToFit(localWorkspace, {
       width: width,
       height: height,
     });
 
+    if (!isFinite(scale) || scale <= 0) return;
+
     const zoom = zoomRatio * scale;
 
     canvas.setViewportTransform(fabric.iMatrix.concat());
     canvas.zoomToPoint(new fabric.Point(center.left, center.top), zoom);
-
-    if (!localWorkspace) return;
 
     const workspaceCenter = localWorkspace.getCenterPoint();
     const viewportTransform = canvas.viewportTransform;

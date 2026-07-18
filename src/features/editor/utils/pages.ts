@@ -150,6 +150,27 @@ export function createWorkspace(
 }
 
 /**
+ * PARACADUTE (18/7): garantisce che sul canvas esista un workspace "clip"
+ * con dimensioni sane. Un json avvelenato (salvato senza foglio o con
+ * foglio 0×0 — vedi progetto rotto di Marco) prima uccideva l'editor con
+ * la pagina bianca "Application error"; ora il foglio viene ricreato e si
+ * continua a lavorare. Usato da: caricamento iniziale, Apri JSON,
+ * cambio pagina.
+ */
+export function ensureWorkspace(
+  canvas: fabric.StaticCanvas,
+  width = 900,
+  height = 1200,
+) {
+  const ws = (canvas.getObjects() as fabric.Object[]).find(
+    (o) => o.name === "clip",
+  ) as fabric.Rect | undefined;
+  if (ws && ws.width && ws.height) return ws;
+  if (ws) canvas.remove(ws);
+  return createWorkspace(canvas, width, height);
+}
+
+/**
  * Miniatura (data URL PNG) di UNA pagina a partire dal suo JSON, con un
  * fabric.StaticCanvas offscreen (mai montato nel DOM, mai visibile) —
  * pattern trovato nell'analisi di muhammadusman/react-editor (16/7).

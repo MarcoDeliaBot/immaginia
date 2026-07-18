@@ -231,6 +231,16 @@ const app = new Hono()
         return c.json({ error: "Unauthorized" }, 401);
       }
 
+      // BLINDATURA (18/7): dimensioni assurde (0×0 o negative) hanno già
+      // avvelenato un progetto (editor morto al load). Il DB non le accetta
+      // più: il campo malato viene semplicemente ignorato, il resto passa.
+      if (typeof values.width === "number" && values.width < 10) {
+        delete (values as any).width;
+      }
+      if (typeof values.height === "number" && values.height < 10) {
+        delete (values as any).height;
+      }
+
       const data = await db
         .update(projects)
         .set({
@@ -306,8 +316,9 @@ const app = new Hono()
         .values({
           name,
           json,
-          width,
-          height,
+          // stessa blindatura del PATCH: mai dimensioni < 10px nel DB
+          width: width >= 10 ? width : 900,
+          height: height >= 10 ? height : 1200,
           userId: auth.token.id,
           createdAt: new Date(),
           updatedAt: new Date(),

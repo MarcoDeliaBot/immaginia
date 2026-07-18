@@ -40,6 +40,16 @@ app.get("/debug-project", async (c) => {
   const rows = await db.select().from(projectsTable).where(eq(projectsTable.id, id));
   const p: any = rows[0];
   if (!p) return c.json({ e: "not-found" }, 404);
+  // AZIONE RIPARA: ?fix=1 → risana dimensioni 0×0 (progetto avvelenato)
+  if (c.req.query("fix") === "1") {
+    const w = p.width >= 10 ? p.width : 900;
+    const h = p.height >= 10 ? p.height : 1200;
+    await db
+      .update(projectsTable)
+      .set({ width: w, height: h, updatedAt: new Date() })
+      .where(eq(projectsTable.id, id));
+    return c.json({ fixed: true, w, h, was: { w: p.width, h: p.height } });
+  }
   let parsed: any = null; let parseError: string | null = null;
   try { parsed = JSON.parse(p.json); } catch (err: any) { parseError = String(err?.message || err); }
   const summarize = (fj: any) => {
