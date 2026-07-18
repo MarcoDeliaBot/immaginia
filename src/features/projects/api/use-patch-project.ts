@@ -9,6 +9,7 @@ interface PatchInput {
   name?: string;
   archived?: boolean;
   folderId?: string | null;
+  starred?: boolean;
 }
 
 export const usePatchProject = () => {

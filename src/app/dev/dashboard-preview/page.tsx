@@ -65,11 +65,13 @@ export default function DashboardPreview() {
     { id: "f2", name: "Social" },
   ]);
   const [activeFolder, setActiveFolder] = useState<string | null>(null);
+  const [starFilter, setStarFilter] = useState(false);
 
   const q = search.trim().toLowerCase();
   const shown = items
     .filter((p) => !!p.archived === (tab === "archived"))
     .filter((p) => !activeFolder || p.folderId === activeFolder)
+    .filter((p) => !starFilter || !!p.starred)
     .filter((p) => !q || p.name.toLowerCase().includes(q))
     .sort((a, b) =>
       sort === "name"
@@ -125,6 +127,13 @@ export default function DashboardPreview() {
         onMoveToFolder={(projectId, folderId) =>
           setItems((prev) =>
             prev.map((p) => (p.id === projectId ? { ...p, folderId } : p)),
+          )
+        }
+        starFilter={starFilter}
+        onStarFilterChange={setStarFilter}
+        onToggleStar={(id, starred) =>
+          setItems((prev) =>
+            prev.map((p) => (p.id === id ? { ...p, starred } : p)),
           )
         }
       />

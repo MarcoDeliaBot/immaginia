@@ -111,6 +111,8 @@ export const projects = pgTable("project", {
   // Dashboard V2 (Fase 1-2 del percorso in docs/ANALISI-CANVA-2026.md)
   archived: boolean("archived").notNull().default(false),
   folderId: text("folderId"),
+  starred: boolean("starred").notNull().default(false),
+  deletedAt: timestamp("deletedAt", { mode: "date" }),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull(),
 });

@@ -11,15 +11,22 @@ interface Options {
   sort?: ProjectsSort;
   archived?: boolean;
   folder?: string | null;
+  starred?: boolean;
   limit?: number;
 }
 
 export const useGetProjects = (opts: Options = {}) => {
-  const { sort = "recent", archived = false, folder = null, limit = 20 } = opts;
+  const {
+    sort = "recent",
+    archived = false,
+    folder = null,
+    starred = false,
+    limit = 20,
+  } = opts;
   const query = useInfiniteQuery<ResponseType, Error>({
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage,
-    queryKey: ["projects", { sort, archived, folder }],
+    queryKey: ["projects", { sort, archived, folder, starred }],
     queryFn: async ({ pageParam }) => {
       const response = await client.api.projects.$get({
         query: {
@@ -28,6 +35,7 @@ export const useGetProjects = (opts: Options = {}) => {
           sort,
           archived: archived ? "1" : "0",
           ...(folder ? { folder } : {}),
+          ...(starred ? { starred: "1" as const } : {}),
         },
       });
 

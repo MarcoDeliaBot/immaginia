@@ -19,6 +19,7 @@ import {
   MoreHorizontal,
   Pencil,
   Sparkles,
+  Star,
   Trash,
   X,
 } from "lucide-react";
@@ -56,6 +57,7 @@ export interface ProjectItem {
   /** Dettagli-card alla Canva (calcolati dal chiamante, zero DB) */
   pagesCount?: number;
   folderName?: string | null;
+  starred?: boolean | null;
   updatedAt: string | Date;
 }
 
@@ -103,6 +105,10 @@ interface ProjectsViewProps {
   onCreateFolder: (name: string) => void;
   onDeleteFolder: (id: string) => void;
   onMoveToFolder: (projectId: string, folderId: string | null) => void;
+  // Preferiti (Fase 2b)
+  starFilter: boolean;
+  onStarFilterChange: (v: boolean) => void;
+  onToggleStar: (id: string, starred: boolean) => void;
 }
 
 const Thumb = ({ p }: { p: ProjectItem }) => {
@@ -324,8 +330,22 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </div>
       </div>
 
-      {/* cartelle: chips filtro (Fase 2) */}
+      {/* cartelle: chips filtro (Fase 2) + Preferiti (2b) */}
       <div className="flex items-center gap-2 flex-wrap" data-testid="folder-chips">
+        <button
+          type="button"
+          data-testid="star-filter"
+          onClick={() => props.onStarFilterChange(!props.starFilter)}
+          className={cn(
+            "px-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1",
+            props.starFilter
+              ? "bg-amber-50 border-amber-300 text-amber-600"
+              : "bg-white text-muted-foreground hover:text-foreground",
+          )}
+        >
+          <Star className={cn("size-3.5", props.starFilter && "fill-amber-400 text-amber-400")} />
+          {t("dash.star.filter")}
+        </button>
         <button
           type="button"
           onClick={() => props.onFolderChange(null)}
@@ -430,11 +450,13 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           <p className="text-sm font-medium">
             {props.searchActive
               ? t("dash.empty.search")
-              : props.activeFolder
-                ? t("dash.empty.folder")
-                : props.tab === "archived"
-                  ? t("dash.empty.archived")
-                  : t("dash.empty.title")}
+              : props.starFilter
+                ? t("dash.empty.starred")
+                : props.activeFolder
+                  ? t("dash.empty.folder")
+                  : props.tab === "archived"
+                    ? t("dash.empty.archived")
+                    : t("dash.empty.title")}
           </p>
           {!props.searchActive && props.tab === "active" && (
             <p className="text-xs text-muted-foreground max-w-[300px]">
@@ -459,6 +481,29 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
                 <Menu p={p} />
               </div>
+              {/* stella preferiti: sempre visibile se attiva, al hover se no */}
+              <button
+                type="button"
+                aria-label={t("dash.star.toggle")}
+                data-testid="star-toggle"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  props.onToggleStar(p.id, !p.starred);
+                }}
+                className={cn(
+                  "absolute top-2 left-2 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
+                  p.starred
+                    ? "opacity-100"
+                    : "opacity-0 group-hover:opacity-100",
+                )}
+              >
+                <Star
+                  className={cn(
+                    "size-4",
+                    p.starred ? "fill-amber-400 text-amber-400" : "text-slate-400",
+                  )}
+                />
+              </button>
               <div className="p-3 space-y-1">
                 <NameBlock p={p} />
                 <p className="text-xs text-muted-foreground">

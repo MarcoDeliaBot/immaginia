@@ -913,3 +913,13 @@ selezione multipla, pagina Modelli navigabile.
 Scheduled task ogni 8 ore: nuova sessione → leggere CONTINUA+ROADMAP →
 eseguire il prossimo task in ordine (Fase 2→3→4→5/M6) con test+build+push
 → aggiornare i file memoria. M2 resta bloccata: SOLO Marco (chiavi/DNS).
+
+## Fatto (18/7, nona sessione) — Preferiti (Fase 2b) + colonna cestino pronta
+Migrazione one-shot ESEGUITA in prod (18/7, rotta rimossa): project.starred
+(bool default false) + project.deletedAt (timestamp NULL — pronta per il
+CESTINO, prossimo task: soft-delete al posto della DELETE, tab/vista
+Cestino con ripristino, svuota dopo 30gg). Preferiti live: chip "Preferiti"
+nella riga filtri (ambra), stella al hover sulle card (sempre visibile se
+attiva), param starred=1 nella lista, patch {starred}. Test 4/4 + 5/5 +
+11/11. PROSSIMO: cestino (deletedAt c'è GIÀ), poi selezione multipla,
+filtro formato, pagina Modelli, menu destro V2.

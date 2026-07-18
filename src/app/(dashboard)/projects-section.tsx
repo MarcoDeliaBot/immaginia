@@ -46,6 +46,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const [tab, setTab] = useState<TabMode>("active");
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);
+  const [starFilter, setStarFilter] = useState(false);
 
   const duplicateMutation = useDuplicateProject();
   const removeMutation = useDeleteProject();
@@ -55,7 +56,12 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const deleteFolder = useDeleteFolder();
 
   const { data, status, fetchNextPage, isFetchingNextPage, hasNextPage } =
-    useGetProjects({ sort, archived: tab === "archived", folder });
+    useGetProjects({
+      sort,
+      archived: tab === "archived",
+      folder,
+      starred: starFilter,
+    });
 
   const onDelete = async (id: string) => {
     const ok = await confirm();
@@ -130,6 +136,9 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         onMoveToFolder={(projectId, folderId) =>
           patchMutation.mutate({ id: projectId, folderId })
         }
+        starFilter={starFilter}
+        onStarFilterChange={setStarFilter}
+        onToggleStar={(id, starred) => patchMutation.mutate({ id, starred })}
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">

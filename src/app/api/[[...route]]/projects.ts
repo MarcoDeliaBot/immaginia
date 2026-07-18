@@ -121,11 +121,14 @@ const app = new Hono()
         archived: z.enum(["0", "1"]).optional(),
         // Fase 2: filtro per cartella (id cartella; assente = tutti)
         folder: z.string().optional(),
+        // Fase 2b: solo preferiti
+        starred: z.enum(["0", "1"]).optional(),
       }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { page, limit, sort, archived, folder } = c.req.valid("query");
+      const { page, limit, sort, archived, folder, starred } =
+        c.req.valid("query");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -146,6 +149,7 @@ const app = new Hono()
             eq(projects.userId, auth.token.id),
             eq(projects.archived, archived === "1"),
             ...(folder ? [eq(projects.folderId, folder)] : []),
+            ...(starred === "1" ? [eq(projects.starred, true)] : []),
           ),
         )
         .limit(limit)
