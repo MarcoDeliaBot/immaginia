@@ -678,16 +678,36 @@ export const PropertiesPanel = ({
                   onValueCommit={commit}
                 />
               </div>
-              <Button
-                variant="outline"
-                className="w-full justify-start gap-2 font-mono"
-                onClick={() => editor?.toggleUppercase()}
-              >
-                AA
-                <span className="font-sans font-normal text-xs text-muted-foreground">
-                  {t("toolbar.uppercase")}
-                </span>
-              </Button>
+              {/* AA / aa / Aa (aa e Aa: richiesta Marco 18/7) */}
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  className="flex-1 font-mono"
+                  title={t("toolbar.uppercase")}
+                  data-testid="case-upper"
+                  onClick={() => editor?.toggleUppercase()}
+                >
+                  AA
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1 font-mono"
+                  title={t("toolbar.lowercase")}
+                  data-testid="case-lower"
+                  onClick={() => editor?.changeTextCase("lower")}
+                >
+                  aa
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1 font-mono"
+                  title={t("toolbar.titlecase")}
+                  data-testid="case-title"
+                  onClick={() => editor?.changeTextCase("title")}
+                >
+                  Aa
+                </Button>
+              </div>
             </div>
           )}
 

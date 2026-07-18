@@ -1293,6 +1293,23 @@ const buildEditor = ({
       canvas.requestRenderAll();
       save();
     },
+    // aa / Aa accanto ad AA (richiesta Marco 18/7)
+    changeTextCase: (mode: "lower" | "title") => {
+      canvas.getActiveObjects().forEach((o) => {
+        if (!isTextType(o.type)) return;
+        const t = o as fabric.Textbox;
+        const cur = t.text ?? "";
+        const next =
+          mode === "lower"
+            ? cur.toLowerCase()
+            : cur
+                .toLowerCase()
+                .replace(/(^|\s)(\S)/g, (_m, a: string, b: string) => a + b.toUpperCase());
+        t.set({ text: next });
+      });
+      canvas.requestRenderAll();
+      save();
+    },
     updateSelectedText: (value: string) => {
       canvas.getActiveObjects().forEach((o) => {
         if (isTextType(o.type)) (o as fabric.Textbox).set({ text: value });

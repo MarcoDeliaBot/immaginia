@@ -1082,3 +1082,30 @@ Test 4/4. Build ok.
 2. Menu destro: "Raggruppa" (Ctrl+G) quando la selezione è multipla,
    "Separa gruppo" quando è un gruppo (esclusi styled-line). Usa
    groupSelection/ungroupSelection esistenti (#60). Test 5/5 + menu 8/8.
+
+## Fatto (18/7, ventitreesima) — aa / Aa accanto ad AA (richiesta Marco)
+Riga di 3 bottoni nel pannello Testo (properties-panel, sezione tipografia):
+AA maiuscolo (toggleUppercase esistente) · aa minuscolo · Aa Iniziali
+Maiuscole (changeTextCase("lower"|"title") in use-editor; title = ogni
+parola). Test 4/4. Build ok.
+
+## DA FARE PRIORITARIO (richiesta Marco 18/7) — CONTROLLO ORTOGRAFICO
+"Dovrebbe segnalare l'errore ortografico" (es. "ocn" → "con").
+PIANO TECNICO (prossima sessione, ~mezza giornata fatta bene):
+- Dizionari: nspell (MIT) + dictionary-it e dictionary-en (Hunspell,
+  licenze libere) caricati LAZY come la libreria Tabler (import dinamico,
+  chunk separato ~1-2MB, cache in memoria).
+- Rilevazione: alla modifica testo (evento text:changed + uscita editing)
+  tokenizza parole (regex unicode \p{L}+), controlla nella lingua della UI
+  (+ fallback altra lingua: bilingue IT/EN).
+- Segnalazione: per-char styles di fabric Textbox → underline rosso sulle
+  parole errate ({underline:true, fill? no: underlineColor non esiste →
+  usare textDecoration underline + colore? fabric 5: styles {underline:true}
+  è monocolore col testo → alternativa: DISEGNARE la sottolineatura
+  ondulata in after:render sopra i bounding box delle parole errate
+  (getSelectionStartFromPointer/measureLine per coordinate) — più fedele
+  stile Canva/Word e non tocca gli styles).
+- UI: toggle "Controllo ortografia" in Impostazioni (default ON) +
+  suggerimenti nel menu destro sulla parola (nspell.suggest, top 3).
+- Test: parola errata → segno rosso; correzione → segno sparisce;
+  suggerimento dal menu destro sostituisce la parola.

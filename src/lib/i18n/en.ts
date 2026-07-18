@@ -313,6 +313,8 @@ export const en = {
   "toolbar.alignCenter": "Align center",
   "toolbar.alignRight": "Align right",
   "toolbar.uppercase": "UPPERCASE",
+  "toolbar.lowercase": "lowercase",
+  "toolbar.titlecase": "Capitalize Words",
   "toolbar.opacity": "Opacity",
   "toolbar.bringForward": "Bring forward",
   "toolbar.sendBackwards": "Send backward",

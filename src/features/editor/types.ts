@@ -367,6 +367,7 @@ export interface Editor {
   changeLineHeight: (value: number) => void;
   getActiveLineHeight: () => number;
   toggleUppercase: () => void;
+  changeTextCase: (mode: "lower" | "title") => void;
   updateSelectedText: (value: string) => void;
   // Elementi (#63) + vignetta (#66)
   addSvg: (svg: string) => void;

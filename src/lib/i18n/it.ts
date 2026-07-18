@@ -314,6 +314,8 @@ export const it: Record<TranslationKey, string> = {
   "toolbar.alignCenter": "Allinea al centro",
   "toolbar.alignRight": "Allinea a destra",
   "toolbar.uppercase": "MAIUSCOLO",
+  "toolbar.lowercase": "minuscolo",
+  "toolbar.titlecase": "Iniziali Maiuscole",
   "toolbar.opacity": "Opacità",
   "toolbar.bringForward": "Porta avanti",
   "toolbar.sendBackwards": "Porta indietro",
