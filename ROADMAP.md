@@ -104,10 +104,11 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 ### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → 🟡 IN CORSO
 Motore i18n pronto (dizionari tipizzati, autodetect browser su
 navigator.languages). Una lingua = un file specchio tipizzato di en.ts.
-✅ Inglese ✅ Italiano ✅ **Spagnolo** ✅ **Francese** (18/7, 663 chiavi
-ciascuna, switch con bandiere in Impostazioni).
-⬜ Prossime (ordine): Tedesco, Portoghese, Olandese, Polacco, Rumeno,
-Greco, Svedese, Ceco — poi extra-UE (arabo: serve anche layout RTL).
+✅ Inglese ✅ Italiano ✅ Spagnolo ✅ Francese ✅ **Tedesco** ✅ **Portoghese**
+✅ **Olandese** ✅ **Polacco** (18/7, 663 chiavi ciascuna, switch con
+bandiere in Impostazioni, autodetect browser). **8 lingue live.**
+⬜ Prossime (ordine): Rumeno, Greco, Svedese, Ceco — poi extra-UE
+(arabo: serve anche layout RTL).
 Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
 alla cieca.
 

@@ -366,6 +366,10 @@ export const SettingsSidebar = ({
                 ["it", "Italiano", "🇮🇹"],
                 ["es", "Español", "🇪🇸"],
                 ["fr", "Français", "🇫🇷"],
+                ["de", "Deutsch", "🇩🇪"],
+                ["pt", "Português", "🇵🇹"],
+                ["nl", "Nederlands", "🇳🇱"],
+                ["pl", "Polski", "🇵🇱"],
               ] as const
             ).map(([code, label, flag]) => (
               <button

@@ -15,14 +15,20 @@ import { en, type TranslationKey } from "./en";
 import { it } from "./it";
 import { es } from "./es";
 import { fr } from "./fr";
+import { de } from "./de";
+import { pt } from "./pt";
+import { nl } from "./nl";
+import { pl } from "./pl";
 
 // Lingue UI (18/7, richiesta Marco: partenza dalle europee).
-export type Lang = "en" | "it" | "es" | "fr";
+export type Lang = "en" | "it" | "es" | "fr" | "de" | "pt" | "nl" | "pl";
 export type { TranslationKey };
 
 const STORAGE_KEY = "immaginia.lang";
-const DICTS: Record<Lang, Record<TranslationKey, string>> = { en, it, es, fr };
-const SUPPORTED: Lang[] = ["en", "it", "es", "fr"];
+const DICTS: Record<Lang, Record<TranslationKey, string>> = {
+  en, it, es, fr, de, pt, nl, pl,
+};
+const SUPPORTED: Lang[] = ["en", "it", "es", "fr", "de", "pt", "nl", "pl"];
 
 const detectInitial = (): Lang => {
   if (typeof window === "undefined") return "en"; // SSR: neutro

@@ -1503,3 +1503,20 @@ Richiesta Marco: "parti con le prime lingue europee (spagnolo + francese)".
   Build ok (editor 467kB — i dizionari sono nel bundle condiviso, leggeri).
 Prossime lingue in ordine roadmap: DE, PT, NL, PL, RO, EL, SV, CS — stesso
 pattern (un file specchio a lingua). Nota: per l'arabo servirà anche RTL.
+
+## Fatto (18/7, trentanovesima) — LINGUE UI: +Tedesco +Portoghese +Olandese +Polacco
+Marco: "vai — tedesco + portoghese + olandese + polacco".
+- Creati de.ts / pt.ts / nl.ts / pl.ts: specchi tipizzati di en.ts, 663
+  chiavi ciascuno (tsc pulito, 19 segnaposto per lingua). Tradotti da
+  madrelingua (4 subagent paralleli + verifica): terminologia grafica
+  standard per lingua (Ebene/camada/laag/warstwa=livello, ecc.), plurali
+  polacchi gestiti col count in coda dove serve, pt-PT neutro (leggibile
+  anche in Brasile).
+- index.ts: Lang ora 8 valori; DICTS + SUPPORTED estesi; autodetect già
+  su navigator.languages copre tutte.
+- Switch Impostazioni: 8 lingue con bandiere 🇬🇧🇮🇹🇪🇸🇫🇷🇩🇪🇵🇹🇳🇱🇵🇱 (griglia 2×4).
+- Test 9/9: switch DE/PT/NL/PL + autodetect de-DE/pt-PT/nl-NL/pl-PL.
+  Barre: DE Vorlagen/Bilder/Text/Elemente…, PT Modelos/Imagens…, NL
+  Sjablonen/Afbeeldingen…, PL Szablony/Obrazy…. Build ok (editor 467kB).
+IMMAGINIA ORA È A 8 LINGUE. Prossime in roadmap: Rumeno, Greco, Svedese,
+Ceco — poi extra-UE (arabo: serve layout RTL). Stesso pattern collaudato.
