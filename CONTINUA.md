@@ -1109,3 +1109,11 @@ PIANO TECNICO (prossima sessione, ~mezza giornata fatta bene):
   suggerimenti nel menu destro sulla parola (nspell.suggest, top 3).
 - Test: parola errata → segno rosso; correzione → segno sparisce;
   suggerimento dal menu destro sostituisce la parola.
+
+## Fatto (18/7, ventiquattresima) — Menu destro: posizionamento intelligente (UX!)
+Marco (screenshot): il menu in basso finiva TAGLIATO fuori schermo.
+Fix in editor-context-menu: useLayoutEffect misura il menu VERO →
+se non entra sotto si APRE VERSO L'ALTO (flip), poi clamp al viewport,
+e comunque max-h-[100vh-16px] + overflow-y-auto (scorre se più alto
+dello schermo). Test: schermo 700px, clic destro in fondo → menu
+interamente visibile (top 8, bottom 468). Menu regression 8/8.

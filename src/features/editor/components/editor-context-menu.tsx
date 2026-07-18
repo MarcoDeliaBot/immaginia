@@ -3,7 +3,7 @@
 // Menu tasto destro sul canvas (Fase 3 — richiesta di Marco 17/7).
 // V1: azioni esistenti cablate + "Imposta immagine come sfondo".
 // V2 (prossima): Copia/Incolla stile, Applica colori, Link, Alt text.
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   AlignCenterHorizontal,
@@ -98,17 +98,30 @@ export const EditorContextMenu = ({
 
   const Sep = () => <div className="my-1 h-px bg-slate-100" />;
 
-  // il menu non deve uscire dallo schermo
-  const style: React.CSSProperties = {
-    left: Math.min(x, (typeof window !== "undefined" ? window.innerWidth : 2000) - 260),
-    top: Math.min(y, (typeof window !== "undefined" ? window.innerHeight : 1200) - 360),
-  };
+  // POSIZIONAMENTO INTELLIGENTE (UX, richiesta Marco 18/7): misura il menu
+  // reale e, se sotto non c'è spazio, si APRE VERSO L'ALTO; se comunque non
+  // entra, si aggancia al bordo e SCORRE (max-height + overflow).
+  const [pos, setPos] = useState<{ left: number; top: number }>({ left: x, top: y });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    let left = x;
+    let top = y;
+    if (left + r.width > vw - 8) left = Math.max(8, vw - r.width - 8);
+    if (top + r.height > vh - 8) top = Math.max(8, y - r.height); // flip in su
+    if (top + r.height > vh - 8) top = Math.max(8, vh - r.height - 8); // clamp
+    setPos({ left, top });
+  }, [x, y, hasTarget, targetIsImage]);
+  const style: React.CSSProperties = pos;
 
   return (
     <div
       ref={ref}
       data-testid="canvas-context-menu"
-      className="fixed z-[90] w-[248px] rounded-xl border bg-white shadow-xl p-1.5"
+      className="fixed z-[90] w-[248px] rounded-xl border bg-white shadow-xl p-1.5 max-h-[calc(100vh-16px)] overflow-y-auto overscroll-contain"
       style={style}
       onContextMenu={(e) => e.preventDefault()}
     >
