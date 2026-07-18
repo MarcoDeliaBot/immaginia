@@ -56,6 +56,8 @@ export const en = {
   "ctx.sendBackwards": "Send backward",
   "ctx.lock": "Lock / Unlock",
   "ctx.setAsBackground": "Set image as background",
+  "ctx.group": "Group",
+  "ctx.ungroup": "Ungroup",
   "ctx.copyStyle": "Copy style",
   "ctx.copyStyle.done": "Style copied — select something and use Paste style",
   "ctx.pasteStyle": "Paste style",

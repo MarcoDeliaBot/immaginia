@@ -327,7 +327,14 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
               const real = target && target.name !== "clip" && !(target as any).isGuide
                 ? target
                 : undefined;
-              if (real) {
+              // NON sciogliere la selezione multipla se il clic destro è su
+              // uno dei suoi membri (serve per "Raggruppa" dal menu)
+              const act = c.getActiveObject() as any;
+              const isMulti =
+                act && (act.type === "activeSelection" || act.type === "activeselection");
+              const insideMulti =
+                isMulti && real && (act.contains?.(real) || act === real);
+              if (real && !insideMulti) {
                 c.setActiveObject(real);
                 c.requestRenderAll();
               }

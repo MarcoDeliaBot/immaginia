@@ -57,6 +57,8 @@ export const it: Record<TranslationKey, string> = {
   "ctx.sendBackwards": "Porta indietro",
   "ctx.lock": "Blocca / Sblocca",
   "ctx.setAsBackground": "Imposta immagine come sfondo",
+  "ctx.group": "Raggruppa",
+  "ctx.ungroup": "Separa gruppo",
   "ctx.copyStyle": "Copia stile",
   "ctx.copyStyle.done": "Stile copiato — seleziona qualcosa e usa Incolla stile",
   "ctx.pasteStyle": "Incolla stile",

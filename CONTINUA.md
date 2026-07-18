@@ -1074,3 +1074,11 @@ matematica funziona simmetrica in su e in giù), feedback visivo (riga
 trascinata opaca, target con ring viola), object:modified per lo storico
 → UNDO ripristina l'ordine (testato). Frecce ↑↓ restano come alternativa.
 Test 4/4. Build ok.
+
+## Fatto (18/7, ventiduesima) — RAGGRUPPA dal tasto destro (IMPORTANTE di Marco)
+1. FIX: il tasto destro su un membro di una selezione multipla la
+   SCIOGLIEVA (setActiveObject del singolo) → ora se il target è dentro
+   l'activeSelection la selezione resta viva.
+2. Menu destro: "Raggruppa" (Ctrl+G) quando la selezione è multipla,
+   "Separa gruppo" quando è un gruppo (esclusi styled-line). Usa
+   groupSelection/ungroupSelection esistenti (#60). Test 5/5 + menu 8/8.

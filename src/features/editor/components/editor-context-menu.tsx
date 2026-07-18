@@ -17,11 +17,13 @@ import {
   Clipboard,
   Copy,
   Crop,
+  Group,
   ImageIcon,
   Lock,
   Paintbrush,
   PaintbrushVertical,
   Trash,
+  Ungroup,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -171,6 +173,33 @@ export const EditorContextMenu = ({
           <Row icon={ArrowUp} label={t("ctx.bringForward")} onClick={() => editor?.bringForward()} />
           <Row icon={ArrowDown} label={t("ctx.sendBackwards")} onClick={() => editor?.sendBackwards()} />
           <Sep />
+          {(() => {
+            const act = editor?.canvas.getActiveObject() as any;
+            const isMulti =
+              act && (act.type === "activeSelection" || act.type === "activeselection");
+            const isGroup = act?.type === "group" && act?.name !== "styled-line";
+            return (
+              <>
+                {isMulti && (
+                  <Row
+                    icon={Group}
+                    label={t("ctx.group")}
+                    kbd="Ctrl+G"
+                    testid="ctx-group"
+                    onClick={() => editor?.groupSelection()}
+                  />
+                )}
+                {isGroup && (
+                  <Row
+                    icon={Ungroup}
+                    label={t("ctx.ungroup")}
+                    testid="ctx-ungroup"
+                    onClick={() => editor?.ungroupSelection()}
+                  />
+                )}
+              </>
+            );
+          })()}
           <Row icon={Lock} label={t("ctx.lock")} onClick={() => editor?.toggleLock()} />
           {!targetIsImage && (
             <>
