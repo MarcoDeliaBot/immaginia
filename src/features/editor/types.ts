@@ -154,7 +154,6 @@ export const colors = [
 export type ActiveTool =
   | "select"
   | "shapes"
-  | "decor"
   | "stickers"
   | "text"
   | "images"

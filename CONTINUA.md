@@ -988,3 +988,11 @@ shapes, (2) GRADIENTI (prossimo grosso), (4) DB shape da react-icons.
    useRenameFolder). GOTCHA test: la chip attiva ora ha DUE role=button
    (matita+cestino) → nei test usare [aria-label="Delete folder"].
    Test 4/4 + cartelle 5/5. Build ok.
+
+## Fatto (18/7, quattordicesima) — Decori FUSI dentro Shapes (richiesta Marco)
+Rail "Decor" rimosso; i 29 decori sono una sezione del pannello Shapes
+(data-testid="decor-section", flat grid, ricerca integrata con parole
+IT/EN per categoria: onda/wave, coriandoli, nastro/badge, schizzo, angolo).
+decor-sidebar.tsx ELIMINATO; "decor" tolto da ActiveTool. Il vecchio
+/tmp/test_decor.js è superato dal nuovo test inline (6/6) — se serve
+rifarlo, aprire Shapes, non più il rail Decor. Test 6/6. Build ok.

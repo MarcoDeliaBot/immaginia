@@ -74,6 +74,11 @@ import {
   LineMarker,
   toSvgPoints,
 } from "@/features/editor/utils/shapes";
+import {
+  DECOR_CATALOG,
+  DECOR_CATEGORIES,
+  DecorDef,
+} from "@/features/editor/utils/decor";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
@@ -110,6 +115,19 @@ const ICON_LABELS = [
   "umbrella ombrello rain", "coffee caffè cup tazza", "pizza food cibo", "ice cream gelato", "car auto macchina", "plane aereo travel viaggio",
   "home casa house", "paw zampa pet animali", "dumbbell palestra gym fitness", "scissors forbici cut taglio", "wrench chiave tool attrezzi", "brush pennello paint arte",
 ];
+
+// Anteprima decoro (stessa geometria dell'oggetto fabric)
+const DecorPrev = ({ def }: { def: DecorDef }) => (
+  <svg
+    viewBox={`-6 -6 ${def.w + 12} ${def.h + 12}`}
+    className="h-full w-full"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    {def.paths.map((p, i) => (
+      <path key={i} d={p.d} fill={p.fill ?? def.defaultFill} />
+    ))}
+  </svg>
+);
 
 // ── Anteprime SVG dal catalogo (#75): stessa geometria dell'oggetto fabric ──
 const CatalogShapePreview = ({ id }: { id: string }) => {
@@ -258,6 +276,22 @@ export const ShapeSidebar = ({
   const iconMatches = ICONS.map((Icon, i) => ({ Icon, i })).filter(
     ({ i }) => !qq || ICON_LABELS[i].includes(qq),
   );
+  // Decori dentro Shapes (richiesta Marco 18/7) — ricercabili per id+categoria
+  const decorWords: Record<string, string> = {
+    blobs: "blob macchia",
+    waves: "wave onda onde",
+    confetti: "confetti coriandoli festa party",
+    badges: "badge nastro ribbon sigillo seal scudo shield burst stella",
+    splash: "splash schizzo schizzi",
+    corners: "corner angolo angoli",
+  };
+  const decorMatches = DECOR_CATALOG.filter(
+    (d) =>
+      !qq ||
+      d.id.replace(/-/g, " ").includes(qq) ||
+      decorWords[d.category].includes(qq) ||
+      "decor decori decoration".includes(qq),
+  );
   // Grafici (#62)
   const [chartType, setChartType] = useState<ChartType>("bar");
   const [chartText, setChartText] = useState(() => t("shapes.charts.sample"));
@@ -396,6 +430,34 @@ export const ShapeSidebar = ({
             </button>
           ))}
         </div>
+
+        {/* ── Decori (fusi qui su richiesta di Marco, 18/7) ── */}
+        {decorMatches.length > 0 && (
+          <div data-testid="decor-section">
+            <div className="px-4 pt-2 pb-1">
+              <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                {t("decor.title")}
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {t("decor.desc")}
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
+              {decorMatches.map((def) => (
+                <button
+                  key={def.id}
+                  type="button"
+                  aria-label={def.id}
+                  data-decor-id={def.id}
+                  onClick={() => editor?.addDecorElement(def.id)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2"
+                >
+                  <DecorPrev def={def} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ── Grafici (#62): forme vere, separabili e colorabili ── */}
         <div className="px-4 pt-2 pb-4 space-y-2 border-t">
