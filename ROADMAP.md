@@ -102,11 +102,16 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 ### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → 🟡 IN CORSO
 Motore i18n pronto (dizionari tipizzati, autodetect browser su
 navigator.languages). Una lingua = un file specchio tipizzato di en.ts.
-✅ Inglese ✅ Italiano ✅ Spagnolo ✅ Francese ✅ **Tedesco** ✅ **Portoghese**
-✅ **Olandese** ✅ **Polacco** (18/7, 663 chiavi ciascuna, switch con
-bandiere in Impostazioni, autodetect browser). **8 lingue live.**
-⬜ Prossime (ordine): Rumeno, Greco, Svedese, Ceco — poi extra-UE
-(arabo: serve anche layout RTL).
+**22 LINGUE LIVE** (18/7): EN IT ES FR DE PT NL PL + Rumeno, Greco,
+Svedese, Ceco, Albanese, Finlandese, Russo, Bielorusso, Ucraino, Ungherese,
+Bulgaro, Catalano, Basco, Danese. 663 chiavi ciascuna, switch con bandiere,
+autodetect browser.
+⚠️ FOLLOW-UP: lazy-load dizionari PRIMA di aggiungerne altre (First Load
+cresce lineare; tenere solo `en` sync, resto via import dinamico).
+⬜ Europee ancora mancanti: **Norvegese** (assente notevole), Croato,
+Slovacco, Sloveno, Lituano, Lettone, Estone, Islandese, Irlandese, Maltese,
+Serbo, Bosniaco, Macedone, + regionali (Galiziano, Gallese, Lussemburghese)
++ Turco. Poi extra-UE (arabo/ebraico: serve layout RTL).
 Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
 alla cieca.
 

@@ -22,7 +22,7 @@ import { ColorPicker } from "@/features/editor/components/color-picker";
 import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
 
 import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, LANGUAGES } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -360,18 +360,7 @@ export const SettingsSidebar = ({
             {t("settings.language.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
-            {(
-              [
-                ["en", "English", "🇬🇧"],
-                ["it", "Italiano", "🇮🇹"],
-                ["es", "Español", "🇪🇸"],
-                ["fr", "Français", "🇫🇷"],
-                ["de", "Deutsch", "🇩🇪"],
-                ["pt", "Português", "🇵🇹"],
-                ["nl", "Nederlands", "🇳🇱"],
-                ["pl", "Polski", "🇵🇱"],
-              ] as const
-            ).map(([code, label, flag]) => (
+            {LANGUAGES.map(({ code, label, flag }) => (
               <button
                 key={code}
                 type="button"

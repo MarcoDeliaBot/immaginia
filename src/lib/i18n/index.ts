@@ -19,16 +19,66 @@ import { de } from "./de";
 import { pt } from "./pt";
 import { nl } from "./nl";
 import { pl } from "./pl";
+import { ro } from "./ro";
+import { el } from "./el";
+import { sv } from "./sv";
+import { cs } from "./cs";
+import { sq } from "./sq";
+import { fi } from "./fi";
+import { ru } from "./ru";
+import { be } from "./be";
+import { uk } from "./uk";
+import { hu } from "./hu";
+import { bg } from "./bg";
+import { ca } from "./ca";
+import { eu } from "./eu";
+import { da } from "./da";
 
-// Lingue UI (18/7, richiesta Marco: partenza dalle europee).
-export type Lang = "en" | "it" | "es" | "fr" | "de" | "pt" | "nl" | "pl";
+// Lingue UI (18/7, richiesta Marco: copertura europea). 22 lingue.
+export type Lang =
+  | "en" | "it" | "es" | "fr" | "de" | "pt" | "nl" | "pl"
+  | "ro" | "el" | "sv" | "cs" | "sq" | "fi" | "ru" | "be"
+  | "uk" | "hu" | "bg" | "ca" | "eu" | "da";
 export type { TranslationKey };
 
 const STORAGE_KEY = "immaginia.lang";
 const DICTS: Record<Lang, Record<TranslationKey, string>> = {
   en, it, es, fr, de, pt, nl, pl,
+  ro, el, sv, cs, sq, fi, ru, be,
+  uk, hu, bg, ca, eu, da,
 };
-const SUPPORTED: Lang[] = ["en", "it", "es", "fr", "de", "pt", "nl", "pl"];
+const SUPPORTED: Lang[] = [
+  "en", "it", "es", "fr", "de", "pt", "nl", "pl",
+  "ro", "el", "sv", "cs", "sq", "fi", "ru", "be",
+  "uk", "hu", "bg", "ca", "eu", "da",
+];
+
+// Elenco per lo switch (endonimo + bandiera). ca/eu non hanno una bandiera
+// emoji ufficiale (lingue regionali) → globo, l'etichetta le identifica.
+export const LANGUAGES: { code: Lang; label: string; flag: string }[] = [
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "it", label: "Italiano", flag: "🇮🇹" },
+  { code: "es", label: "Español", flag: "🇪🇸" },
+  { code: "fr", label: "Français", flag: "🇫🇷" },
+  { code: "de", label: "Deutsch", flag: "🇩🇪" },
+  { code: "pt", label: "Português", flag: "🇵🇹" },
+  { code: "nl", label: "Nederlands", flag: "🇳🇱" },
+  { code: "pl", label: "Polski", flag: "🇵🇱" },
+  { code: "ro", label: "Română", flag: "🇷🇴" },
+  { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
+  { code: "sv", label: "Svenska", flag: "🇸🇪" },
+  { code: "cs", label: "Čeština", flag: "🇨🇿" },
+  { code: "sq", label: "Shqip", flag: "🇦🇱" },
+  { code: "fi", label: "Suomi", flag: "🇫🇮" },
+  { code: "ru", label: "Русский", flag: "🇷🇺" },
+  { code: "be", label: "Беларуская", flag: "🇧🇾" },
+  { code: "uk", label: "Українська", flag: "🇺🇦" },
+  { code: "hu", label: "Magyar", flag: "🇭🇺" },
+  { code: "bg", label: "Български", flag: "🇧🇬" },
+  { code: "ca", label: "Català", flag: "🌐" },
+  { code: "eu", label: "Euskara", flag: "🌐" },
+  { code: "da", label: "Dansk", flag: "🇩🇰" },
+];
 
 const detectInitial = (): Lang => {
   if (typeof window === "undefined") return "en"; // SSR: neutro

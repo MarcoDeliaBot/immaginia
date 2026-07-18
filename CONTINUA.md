@@ -1541,3 +1541,30 @@ NEXTAUTH_URL=https://www.immaginia.com su Vercel (buona pratica, ma
 trustHost già copre); quando attiverà OAuth Google/GitHub, i redirect
 useranno www.immaginia.com (guida docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md).
 Tabella "mani di Marco" e milestone M2 aggiornate (dominio ✅).
+
+## Fatto (18/7, quarantunesima) — LINGUE UI: +14 (22 TOTALI)
+Marco: "vai — rumeno, greco, svedese, ceco, albanese, finlandese, russo,
+bielorusso, ucraino, ungherese, bulgaro, catalano, basco, danese".
+- Creati 14 file specchio (ro el sv cs sq fi ru be uk hu bg ca eu da),
+  663 chiavi ciascuno (tsc pulito, tutte a 663), tradotti da madrelingua
+  (14 subagent in 2 ondate + verifica): cirillico corretto per ru/be/uk/bg
+  (ortografie distinte, non russo per be/uk), plurali slavi col count in
+  coda, greco/albanese/ungherese/finlandese/baltici a posto. ca/eu
+  distinti (catalano vero, non spagnolo).
+- index.ts: Lang a 22 valori; nuovo export LANGUAGES (endonimo+bandiera,
+  🌐 per ca/eu che non hanno bandiera emoji); DICTS/SUPPORTED estesi;
+  autodetect già copre tutte via navigator.languages.
+- settings-sidebar: switch ora legge LANGUAGES (una sola fonte, niente
+  array duplicato) → griglia 2 colonne, 22 voci.
+- Test 9/9: 22 lingue nello switch, campioni el/ru/uk/ca/da/sq/fi tutti
+  corretti, autodetect ru-RU. Build ok.
+⚠️ FOLLOW-UP REGISTRATO (bundle): i 22 dizionari sono importati STATICI →
+First Load editor salita a ~849kB (gzip molto meno, ma cresce lineare).
+Con altre lingue in arrivo, PRIMA fare il LAZY-LOAD dei dizionari:
+tenere solo `en` (fallback sync per t()) nel bundle, caricare la lingua
+attiva via import() dinamico allo start/switch. Refactor mirato del
+motore i18n (attenzione al path sync di t() e all'hydration).
+LINGUE EUROPEE ANCORA MANCANTI (detto a Marco): Norvegese (grande
+assente!), Croato, Slovacco, Sloveno, Lituano, Lettone, Estone, Islandese,
+Irlandese, Maltese, Serbo, Bosniaco, Macedone, + regionali Galiziano/
+Gallese/Lussemburghese, + Turco (transcontinentale).
