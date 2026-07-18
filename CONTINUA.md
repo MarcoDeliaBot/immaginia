@@ -1162,3 +1162,12 @@ limite). Migliorie:
    "Scarica la selezione" PNG → incolla da noi (arriva nitida);
    (b) progetto intero → Scarica PDF → File → Apri PDF (#28).
 Test 4/4. Build ok.
+
+## Nota (18/7) — Livelli Magici: dove sono + cartello nel hub AI
+Marco: "ti avevo ordinato i livelli magici, dove sono?" → V1 ESISTE dal
+16/7: bottone "Livelli Magici" nel PANNELLO DI DESTRA quando è selezionata
+un'IMMAGINE intera (properties-panel ~801, onMagicLayers: OCR → testi in
+livelli modificabili + sfondo ricostruito). Discoverability scarsa →
+aggiunta voce-cartello nel hub AI (con toast guida se manca l'immagine).
+Ricordare: dipende da CDN (tesseract) → funziona sul LIVE, non in sandbox.
+V2 (oggetti, SlimSAM) = Fase 4. Test 3/3.

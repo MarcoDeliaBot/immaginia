@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   Expand,
   ImagePlus,
+  Layers,
   Loader,
   Presentation,
   Sparkles,
@@ -249,6 +250,20 @@ export const AiSidebar = ({
               title={t("ai.write.title")}
               subtitle={t("ai.write.subtitle")}
               onClick={() => setMode("scrivi")}
+            />
+            <Action
+              icon={Layers}
+              title={t("ai.magicLayers")}
+              subtitle={t("ai.magicLayers.subtitle")}
+              onClick={() => {
+                const o = editor?.canvas.getActiveObject();
+                if (o?.type === "image") {
+                  onChangeActiveTool("select");
+                  toast(t("ai.magicLayers.go"));
+                } else {
+                  toast(t("ai.magicLayers.pick"));
+                }
+              }}
             />
             <Action
               icon={SquareSplitHorizontal}
