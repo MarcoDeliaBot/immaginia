@@ -1485,3 +1485,21 @@ Hook dev: window.__inpaint (probe motore senza UI).
   già lì), non embedding di timm. Registrato come mattone futuro lato-server.
 - Onestà > entusiasmo finto: a Marco ho detto chiaro cosa si può e cosa no,
   senza fingere di "rubare" codice inutilizzabile.
+
+## Fatto (18/7, trentottesima) — LINGUE UI: SPAGNOLO + FRANCESE (partenza europea)
+Richiesta Marco: "parti con le prime lingue europee (spagnolo + francese)".
+- Creati src/lib/i18n/es.ts e fr.ts: specchi TIPIZZATI di en.ts, 663 chiavi
+  ciascuno IDENTICHE (il tipo Record<TranslationKey,string> garantisce zero
+  chiavi mancanti — tsc pulito). Tradotti con cura da madrelingua (delega a
+  2 subagent paralleli, poi verifica): termini grafici standard
+  (capa/calque, sombra/ombre, degradado/dégradé, plantilla/modèle…),
+  segnaposto {n}/{max}/{pages} preservati (19 per lingua, combaciano).
+- Motore index.ts: Lang ora "en"|"it"|"es"|"fr"; DICTS esteso; AUTODETECT
+  migliorato — scorre navigator.languages e adotta la prima lingua nostra
+  che il browser preferisce (prima solo it/en).
+- Switch in Impostazioni: griglia 2×2 con bandiere 🇬🇧🇮🇹🇪🇸🇫🇷 (testi grandi).
+- Test 6/6: switch ES (Elementos/Texto/Plantillas), FR (Éléments/Texte/
+  Modèles), persistenza dopo reload, autodetect browser es-ES e fr-FR.
+  Build ok (editor 467kB — i dizionari sono nel bundle condiviso, leggeri).
+Prossime lingue in ordine roadmap: DE, PT, NL, PL, RO, EL, SV, CS — stesso
+pattern (un file specchio a lingua). Nota: per l'arabo servirà anche RTL.

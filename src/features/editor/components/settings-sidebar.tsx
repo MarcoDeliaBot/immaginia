@@ -351,41 +351,39 @@ export const SettingsSidebar = ({
           />
         </div>
 
-        {/* ── Lingua interfaccia ── */}
+        {/* ── Lingua interfaccia (18/7: + Spagnolo e Francese) ── */}
         <div className="p-4 space-y-2 border-t">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-[13px] font-semibold text-slate-800">
             {t("settings.language")}
           </p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-[12.5px] text-muted-foreground">
             {t("settings.language.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              data-testid="lang-en"
-              onClick={() => setLang("en")}
-              className={cn(
-                "text-sm rounded-lg border px-3 py-2 transition",
-                lang === "en"
-                  ? "border-primary bg-primary/5 text-primary font-medium"
-                  : "hover:border-primary/40",
-              )}
-            >
-              English
-            </button>
-            <button
-              type="button"
-              data-testid="lang-it"
-              onClick={() => setLang("it")}
-              className={cn(
-                "text-sm rounded-lg border px-3 py-2 transition",
-                lang === "it"
-                  ? "border-primary bg-primary/5 text-primary font-medium"
-                  : "hover:border-primary/40",
-              )}
-            >
-              Italiano
-            </button>
+            {(
+              [
+                ["en", "English", "🇬🇧"],
+                ["it", "Italiano", "🇮🇹"],
+                ["es", "Español", "🇪🇸"],
+                ["fr", "Français", "🇫🇷"],
+              ] as const
+            ).map(([code, label, flag]) => (
+              <button
+                key={code}
+                type="button"
+                data-testid={`lang-${code}`}
+                onClick={() => setLang(code)}
+                className={cn(
+                  "flex items-center gap-2 text-[14px] rounded-lg border px-3 py-2 transition text-left",
+                  lang === code
+                    ? "border-primary bg-primary/5 text-primary font-medium"
+                    : "hover:border-primary/40",
+                )}
+              >
+                <span aria-hidden>{flag}</span>
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </ScrollArea>

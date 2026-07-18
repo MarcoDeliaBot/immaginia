@@ -101,13 +101,13 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   HF** (gli stessi modelli timm sono già lì) — non embeddare timm. Registrato
   come possibile mattone FUTURO lato-server, non ora.
 
-### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → ⬜ pianificata
-Il motore i18n è già pronto (dizionari tipizzati en/it + switch in
-Impostazioni): si aggiunge una lingua = un file specchio di en.ts.
-Ordine di lavoro, EUROPA PRIMA: 1) Spagnolo 2) Francese 3) Tedesco
-4) Portoghese 5) Olandese 6) Polacco 7) Rumeno 8) Greco 9) Svedese
-10) Ceco — poi extra-UE (arabo RTL richiede anche layout). In più:
-rilevamento automatico della lingua del browser al primo accesso.
+### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → 🟡 IN CORSO
+Motore i18n pronto (dizionari tipizzati, autodetect browser su
+navigator.languages). Una lingua = un file specchio tipizzato di en.ts.
+✅ Inglese ✅ Italiano ✅ **Spagnolo** ✅ **Francese** (18/7, 663 chiavi
+ciascuna, switch con bandiere in Impostazioni).
+⬜ Prossime (ordine): Tedesco, Portoghese, Olandese, Polacco, Rumeno,
+Greco, Svedese, Ceco — poi extra-UE (arabo: serve anche layout RTL).
 Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
 alla cieca.
 

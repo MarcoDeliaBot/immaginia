@@ -13,22 +13,35 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { en, type TranslationKey } from "./en";
 import { it } from "./it";
+import { es } from "./es";
+import { fr } from "./fr";
 
-export type Lang = "en" | "it";
+// Lingue UI (18/7, richiesta Marco: partenza dalle europee).
+export type Lang = "en" | "it" | "es" | "fr";
 export type { TranslationKey };
 
 const STORAGE_KEY = "immaginia.lang";
-const DICTS: Record<Lang, Record<TranslationKey, string>> = { en, it };
+const DICTS: Record<Lang, Record<TranslationKey, string>> = { en, it, es, fr };
+const SUPPORTED: Lang[] = ["en", "it", "es", "fr"];
 
 const detectInitial = (): Lang => {
   if (typeof window === "undefined") return "en"; // SSR: neutro
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "it") return saved;
+    if (saved && (SUPPORTED as string[]).includes(saved)) return saved as Lang;
   } catch {
     /* storage inaccessibile */
   }
-  return navigator.language?.toLowerCase().startsWith("it") ? "it" : "en";
+  // autodetect: prima corrispondenza tra le lingue del browser e le nostre
+  const prefs =
+    typeof navigator !== "undefined"
+      ? [navigator.language, ...(navigator.languages ?? [])]
+      : [];
+  for (const p of prefs) {
+    const code = p?.toLowerCase().slice(0, 2);
+    if (code && (SUPPORTED as string[]).includes(code)) return code as Lang;
+  }
+  return "en";
 };
 
 let currentLang: Lang = detectInitial();
