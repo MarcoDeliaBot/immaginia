@@ -1171,3 +1171,46 @@ livelli modificabili + sfondo ricostruito). Discoverability scarsa →
 aggiunta voce-cartello nel hub AI (con toast guida se manca l'immagine).
 Ricordare: dipende da CDN (tesseract) → funziona sul LIVE, non in sandbox.
 V2 (oggetti, SlimSAM) = Fase 4. Test 3/3.
+
+## Fatto (18/7, ventinovesima) — OCR SENZA CDN + "Apri SVG come livelli" + tasto IMPORTA + anti-"Save failed"
+Batch d'emergenza su 4 segnalazioni di Marco (Magic Layers "non funziona",
+"anche OCR non funziona", "trova la soluzione per copiare i livelli da
+canva", screenshot "Failed to save the project" + "ricordati che possiamo
+esportare i pdf e gli svg" + "Ci vuole il tasto import").
+1. **OCR AUTOSUFFICIENTE, ZERO CDN** (causa radice dei fallimenti: import
+   della libreria da jsdelivr + core da CDN → fragile/bloccato):
+   - tesseract.js ora è dipendenza npm (v7), chunk LAZY del bundle
+     (verificato: NON nel bundle sync dell'editor, rimasto 462kB);
+   - worker + core WASM self-hostati in public/tesseract/ (44MB);
+   - dizionari ita+eng self-hostati in public/tesseract/lang/ (4.5MB,
+     variante best_int dai pacchetti ufficiali @tesseract.js-data/*);
+   - nuovo src/lib/ocr-engine.ts: getOcrWorker() singleton RIUSATO tra
+     chiamate (niente terminate → seconda OCR molto più veloce), retry
+     possibile se il boot fallisce, errori ESPLICITI fino al toast.
+   - magic-layers.ts e properties-panel (OCR #26) usano il motore comune.
+   - PROVA REGINA in sandbox (che NON ha internet verso CDN): OCR di
+     "CIAO MONDO 2026" riuscito OFFLINE in 8.9s. Ora funziona OVUNQUE.
+2. **"Apri SVG (come livelli)"** — importSvgAsLayers() in use-editor
+   (fabric.loadSVGFromString → ogni elemento = oggetto separato,
+   riposizionati sul foglio). È LA via per portare dentro i progetti
+   Canva conservando i livelli: Canva → Condividi → Scarica → SVG →
+   da noi Importa → "Apri SVG (come livelli)". Testato anche un path
+   con ARCHI (trappola segnalata nell'issue LVGL#8426: fabric li regge).
+3. **Tasto IMPORTA sempre visibile** in navbar accanto a "Nuovo"
+   (richiesta Marco 18/7): menu con SVG-come-livelli / PDF / JSON.
+   Le stesse voci restano anche nel menu File. data-testid navbar-import.
+4. **Anti-"Save failed"**: le immagini incollate come data:URL giganti
+   sforavano il limite ~4.5MB del body su Vercel → salvataggio rotto.
+   Ora shrinkDataUrl() in editor.tsx: max lato 1600px, PNG resta PNG
+   (trasparenza), JPEG 0.85 se ancora >2MB. Test: 9.71MB → 1.98MB.
+   Workaround per progetti GIÀ rotti: cancellare l'immagine gigante
+   incollata (o reincollarla dopo questo deploy). Fix definitivo futuro:
+   upload su storage (UploadThing/R2) invece di data:URL nel JSON.
+Test playwright 11/11 (SVG 4 livelli separati e posizioni distinte, SVG
+invalido→0 senza crash, shrink 1600px, piccola intoccata, OCR offline,
+tasto Importa + voci menu). Build ok (editor 462kB, tesseract lazy).
+Ricerca licenze sui 4 link di Marco: unplugin-svg-transformer MIT (idea:
+build-time, non ci serve runtime), oh-vue-icons MIT (i pack icone li
+abbiamo già via react-icons → follow-up: aggiungere set Bs/Fa/Md alla
+libreria lazy come i Tabler), svg-tweak SENZA licenza (solo ispirazione),
+lvgl#8426 = lezione tecnica sugli archi SVG (coperta dal nostro test).

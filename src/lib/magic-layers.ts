@@ -10,10 +10,7 @@
 // SlimSAM in-browser + motore di inpainting condiviso col #23 Gomma Magica.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const OCR_CDN =
-  "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js";
-
-let libPromise: Promise<any> | null = null;
+import { getOcrWorker } from "@/lib/ocr-engine";
 
 export interface MagicLayerBlock {
   text: string;
@@ -187,10 +184,7 @@ export async function decomposeFlatImage(
   onStatus?: (msg: string) => void,
 ): Promise<MagicLayersResult | null> {
   onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
-  // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
-  libPromise ??= import(/* webpackIgnore: true */ OCR_CDN);
-  const T: any = await libPromise;
-  const worker = await T.createWorker(["ita", "eng"]);
+  const worker = await getOcrWorker();
 
   onStatus?.("Cerco le scritte nell'immagine…");
   let data: any;
@@ -198,7 +192,7 @@ export async function decomposeFlatImage(
     const res = await worker.recognize(src, {}, { blocks: true, text: true });
     data = res?.data;
   } finally {
-    await worker.terminate();
+    /* worker riusato tra le chiamate: niente terminate */
   }
 
   const fromFlat = (arr: any) => (Array.isArray(arr) && arr.length ? arr : null);

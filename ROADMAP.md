@@ -103,8 +103,16 @@ PRONTO · condivisione link · export PNG/JPG/SVG/PDF/**PPTX**/JSON · PWA
 base (#49) · login social intelligente (si accende con le chiavi)
 
 ### Da validare sul live (limiti del sandbox)
-🔶 #28 Apri PDF · 🔶 OCR/Upscale/Livelli Magici (CDN) · 🔶 copertina AI deck
-· 🔶 multi-pagina end-to-end su progetto vero (crea → ricarica → verifica)
+🔶 #28 Apri PDF · 🔶 copertina AI deck · 🔶 generatore immagini (fallback
+Space ZeroGPU) · 🔶 multi-pagina end-to-end su progetto vero
+✅ 18/7: OCR e Livelli Magici NON dipendono più da CDN (tesseract npm +
+worker/core/dizionari ita-eng self-hostati) — OCR provato OFFLINE in
+sandbox. · ✅ "Apri SVG (come livelli)" = migrazione progetti Canva coi
+livelli veri (Canva → Scarica SVG) · ✅ tasto IMPORTA in navbar ·
+✅ anti-"Save failed": incolla ridimensionato a 1600px max (fix definitivo
+futuro: immagini su storage invece di data:URL nel JSON — M5)
+Follow-up registrati: più pack icone (Bs/Fa/Md via react-icons, stessa
+lazy-lib dei Tabler) · self-host già completo, nessun CDN residuo OCR.
 
 ---
 

@@ -19,7 +19,8 @@ import {
   Redo2,
   Play,
   Share2,
-  Undo2
+  Undo2,
+  Upload
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { BsCloudCheck, BsCloudSlash } from "react-icons/bs";
@@ -248,6 +249,27 @@ export const Navbar = ({
     input.click();
   };
 
+  // Import SVG come LIVELLI separati (la via maestra per portare dentro i
+  // progetti Canva: là "Scarica → SVG", qui ogni elemento torna modificabile)
+  const openSvgPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".svg,image/svg+xml";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file || !editor) return;
+      try {
+        const text = await file.text();
+        const n = await editor.importSvgAsLayers(text);
+        if (n > 0) toast.success(t("navbar.openSvg.done", { n }));
+        else toast.error(t("navbar.openSvg.error"));
+      } catch {
+        toast.error(t("navbar.openSvg.error"));
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -310,6 +332,14 @@ export const Navbar = ({
               description={t("navbar.openPdf.desc")}
               onClick={() => openPdfPicker()}
             />
+            <MenuRow
+              icon={PenTool}
+              bg="bg-violet-100"
+              fg="text-violet-600"
+              title={t("navbar.openSvg")}
+              description={t("navbar.openSvg.desc")}
+              onClick={() => openSvgPicker()}
+            />
           </DropdownMenuContent>
         </DropdownMenu>
         {/* Tasto NUOVO sempre visibile (Marco, 17/7: non lo trovava nel
@@ -327,6 +357,47 @@ export const Navbar = ({
             {t("navbar.newShort")}
           </Button>
         </Hint>
+        {/* Tasto IMPORTA sempre visibile (Marco, 18/7: "Ci vuole il tasto
+            import") — SVG come livelli, PDF, JSON senza passare dal menu File */}
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger asChild>
+            <Button
+              size="sm"
+              variant="ghost"
+              className="gap-x-1.5"
+              data-testid="navbar-import"
+            >
+              <Upload className="size-4" />
+              {t("navbar.import")}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="min-w-72 p-1.5">
+            <MenuRow
+              icon={PenTool}
+              bg="bg-violet-100"
+              fg="text-violet-600"
+              title={t("navbar.openSvg")}
+              description={t("navbar.openSvg.desc")}
+              onClick={() => openSvgPicker()}
+            />
+            <MenuRow
+              icon={FileText}
+              bg="bg-rose-100"
+              fg="text-rose-600"
+              title={t("navbar.openPdf")}
+              description={t("navbar.openPdf.desc")}
+              onClick={() => openPdfPicker()}
+            />
+            <MenuRow
+              icon={FileJson}
+              bg="bg-slate-100"
+              fg="text-slate-600"
+              title={t("navbar.open")}
+              description={t("navbar.open.desc")}
+              onClick={() => openFilePicker()}
+            />
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Separator orientation="vertical" className="mx-2" />
         <Hint label={t("navbar.select")} side="bottom" sideOffset={10}>
           <Button

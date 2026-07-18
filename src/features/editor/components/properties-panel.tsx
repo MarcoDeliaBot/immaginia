@@ -300,14 +300,10 @@ export const PropertiesPanel = ({
     setOcrBusy(true);
     setOcrMsg(t("props.ocr.downloading"));
     try {
-      const OCR_CDN =
-        "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js";
-      // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
-      const T: any = await import(/* webpackIgnore: true */ OCR_CDN);
-      const worker = await T.createWorker(["ita", "eng"]);
+      const { getOcrWorker } = await import("@/lib/ocr-engine");
+      const worker = await getOcrWorker();
       setOcrMsg(t("props.ocr.reading"));
       const { data } = await worker.recognize(obj.getSrc());
-      await worker.terminate();
       const text = (data?.text ?? "").trim();
       if (text) {
         editor?.addText(text, { fontSize: 36, width: 480 });
@@ -350,8 +346,14 @@ export const PropertiesPanel = ({
         editor?.applyMagicLayers(result);
         setLmMsg(t("props.magicLayers.done", { count: result.blocks.length }));
       }
-    } catch {
-      setLmMsg(t("props.ai.failedRetryLater"));
+    } catch (err) {
+      // l'errore VERO in chiaro (stessa lezione del generatore immagini)
+      const detail = err instanceof Error ? err.message.slice(0, 160) : "";
+      setLmMsg(
+        detail
+          ? `${t("props.ai.failedRetryLater")} — ${detail}`
+          : t("props.ai.failedRetryLater"),
+      );
     }
     setLmBusy(false);
   };

@@ -47,6 +47,40 @@ interface EditorProps {
   demo?: boolean;
 };
 
+// ── ANTI-"Save failed" (18/7): le immagini incollate come data: URL giganti
+// (screenshot 4K, bitmap da Canva) gonfiano il JSON del progetto oltre il
+// limite di ~4.5MB del body su Vercel → il salvataggio fallisce. Qui le
+// ridimensioniamo a max 1600px di lato e le ricomprimiamo PRIMA di metterle
+// sul foglio. PNG resta PNG (trasparenza salva); se anche ridotto supera i
+// ~2MB passa a JPEG 0.85 — meglio perdere la trasparenza che il progetto.
+const PASTE_MAX_SIDE = 1600;
+const shrinkDataUrl = (src: string): Promise<string> =>
+  new Promise((resolve) => {
+    if (!src.startsWith("data:image/")) return resolve(src);
+    const img = new Image();
+    img.onload = () => {
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      const scale = Math.min(1, PASTE_MAX_SIDE / Math.max(w, h, 1));
+      // piccola e già leggera → non toccarla
+      if (scale === 1 && src.length < 1_500_000) return resolve(src);
+      const cv = document.createElement("canvas");
+      cv.width = Math.max(1, Math.round(w * scale));
+      cv.height = Math.max(1, Math.round(h * scale));
+      const ctx = cv.getContext("2d");
+      if (!ctx) return resolve(src);
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      const isPng = src.startsWith("data:image/png");
+      let out = isPng
+        ? cv.toDataURL("image/png")
+        : cv.toDataURL("image/jpeg", 0.85);
+      if (out.length > 2_000_000) out = cv.toDataURL("image/jpeg", 0.85);
+      resolve(out.length < src.length ? out : src);
+    };
+    img.onerror = () => resolve(src);
+    img.src = src;
+  });
+
 export const Editor = ({ initialData, demo }: EditorProps) => {
   const { mutate } = useUpdateProject(initialData.id);
 
@@ -141,7 +175,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         const reader = new FileReader();
         reader.onload = () => {
           if (typeof reader.result === "string") {
-            editor.addImage(reader.result);
+            shrinkDataUrl(reader.result).then((s) => editor.addImage(s));
           }
         };
         reader.readAsDataURL(file);
@@ -155,7 +189,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
         if (m && m[1] && !m[1].startsWith("blob:")) {
           e.preventDefault();
-          editor.addImage(m[1]);
+          const src = m[1];
+          if (src.startsWith("data:image/")) {
+            shrinkDataUrl(src).then((s) => editor.addImage(s));
+          } else {
+            editor.addImage(src);
+          }
           return;
         }
       }
@@ -211,6 +250,11 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     if (process.env.NODE_ENV === "development" && editor) {
       (window as any).__ed = editor;
       (window as any).__fabric = fabric;
+      (window as any).__shrink = shrinkDataUrl;
+      // hook di test OCR (motore self-hostato, verificabile offline)
+      import("@/lib/ocr-engine")
+        .then((m) => ((window as any).__ocr = m.ocrRecognize))
+        .catch(() => {});
     }
   }, [editor]);
 

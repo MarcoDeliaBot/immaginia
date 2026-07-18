@@ -332,6 +332,38 @@ const buildEditor = ({
     });
   };
 
+  // IMPORTA SVG COME LIVELLI (richiesta Marco 18/7: "copiare i livelli da
+  // Canva"): Canva → Scarica come SVG → qui ogni elemento diventa un
+  // oggetto VERO e separato (fabric ha il parser nativo).
+  const importSvgAsLayers = (svgText: string): Promise<number> =>
+    new Promise((resolve) => {
+      fabric.loadSVGFromString(svgText, (objects) => {
+        const objs = (objects || []).filter(Boolean);
+        if (!objs.length) return resolve(0);
+        const ws = getWorkspace();
+        const baseLeft = (ws?.left ?? 0) + 40;
+        const baseTop = (ws?.top ?? 0) + 40;
+        // bbox complessivo per riposizionare il gruppo sul foglio
+        let minX = Infinity, minY = Infinity;
+        objs.forEach((o) => {
+          minX = Math.min(minX, o.left ?? 0);
+          minY = Math.min(minY, o.top ?? 0);
+        });
+        objs.forEach((o) => {
+          o.set({
+            left: (o.left ?? 0) - minX + baseLeft,
+            top: (o.top ?? 0) - minY + baseTop,
+          });
+          o.setCoords();
+          canvas.add(o);
+        });
+        canvas.discardActiveObject();
+        canvas.requestRenderAll();
+        save();
+        resolve(objs.length);
+      });
+    });
+
   // COPIA/INCOLLA STILE (menu destro V2): pennello formato. Copia aspetto
   // (fill anche gradiente, bordo, opacità, tipografia) e lo applica alla
   // selezione. Clipboard sullo window (sopravvive ai re-render).
@@ -933,6 +965,7 @@ const buildEditor = ({
     getThumbnail,
     setImageAsBackground,
     applyGradientFill,
+    importSvgAsLayers,
     copyStyle,
     pasteStyle,
     startShapeCrop,
