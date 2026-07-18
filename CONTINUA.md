@@ -1249,3 +1249,26 @@ MarcoDeliaBot/knowledge-os ("agente di prova / pipistrello", 2 annotazioni)
 — repo PRIVATO fuori dallo scope GitHub di questa sessione (403, nessun
 add_repo disponibile): serve una sessione aperta su quel repo o il log
 incollato da Marco.
+
+## Fatto (18/7, trentunesima) — STUDIO VIDEO V1 + categorie Elementi + risposte "dove sta X?"
+Marco: "Dove sta la roadmap? / la parte Video (OpenCut)? / il coding
+(open-design)? / il sito web? / Dentro elementi metti le categorie".
+1. ROADMAP.md consegnata come file in chat (vive nel repo, sempre lì).
+2. **STUDIO VIDEO V1 — COSTRUITO E LIVE** (/video, pubblica + card
+   "Video" nella hero dashboard): taglio -c copy (istantaneo, zero
+   perdita), estrazione audio (m4a per mp4/mov, ogg per webm/mkv —
+   l'output segue SEMPRE il contenitore dell'input), cattura fotogramma
+   PNG. ffmpeg.wasm self-hostato in /public/ffmpeg (31MB, zero CDN).
+   GOTCHA RISOLTO: il worker bundlato da webpack trasforma import(coreURL)
+   in require → "Cannot find module" → load() con classWorkerURL che
+   punta a /ffmpeg/worker.js NATIVO (worker.js+const.js+errors.js copiati
+   da @ffmpeg/ffmpeg/dist/esm accanto al core). Elaborazione 100% locale
+   (privacy = punto di forza vs Canva). V2 = timeline OpenCut (MIT).
+   GOTCHA TEST: chromium headless NON decodifica H.264/AAC → test con
+   webm VP8/Vorbis. ESLint: mai chiamare "useX" una funzione normale.
+3. **Categorie negli Elementi**: chip bar Tutte/Forme/Linee/Icone/
+   Decori/Grafici/Tabelle (stato cat + show(), sezioni condizionali).
+4. open-design VERIFICATO: **Apache 2.0 ✓** ma app Electron+Express →
+   porting selettivo (piano in ROADMAP: Code, Siti, HyperFrames).
+Test 10/10 (trim 2→5s su webm 6s = 0.10MB, audio.ogg, frame.png, chip
+bar + filtri categoria + ritorno a Tutte). Build ok.

@@ -14,6 +14,8 @@
   "dependencies": {
     "@auth/core": "^0.34.1",
     "@auth/drizzle-adapter": "^1.4.1",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
     "@fontsource/abril-fatface": "^5.2.7",
     "@fontsource/arbutus-slab": "^5.2.8",
     "@fontsource/bebas-neue": "^5.2.7",
@@ -86,6 +88,7 @@
     "zustand": "^4.5.4"
   },
   "devDependencies": {
+    "@ffmpeg/core": "^0.12.10",
     "@tesseract.js-data/eng": "^1.0.0",
     "@tesseract.js-data/ita": "^1.0.0",
     "@types/bcryptjs": "^2.4.6",

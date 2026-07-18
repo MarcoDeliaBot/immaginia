@@ -263,6 +263,21 @@ export const ShapeSidebar = ({
   // Ricerca nelle shape (richiesta Marco 18/7)
   const [q, setQ] = useState("");
   const qq = q.trim().toLowerCase();
+  // CATEGORIE navigabili (richiesta Marco 18/7: "dentro elementi metti le
+  // categorie") — chip bar stile Canva: "Tutte" mostra ogni sezione,
+  // una categoria mostra solo la sua.
+  type ElemCat = "all" | "shapes" | "lines" | "icons" | "decor" | "charts" | "tables";
+  const [cat, setCat] = useState<ElemCat>("all");
+  const CATS: [ElemCat, string][] = [
+    ["all", t("shapes.cat.all")],
+    ["shapes", t("shapes.cat.shapes")],
+    ["lines", t("shapes.cat.lines")],
+    ["icons", t("shapes.cat.icons")],
+    ["decor", t("shapes.cat.decor")],
+    ["charts", t("shapes.cat.charts")],
+    ["tables", t("shapes.cat.tables")],
+  ];
+  const show = (c: Exclude<ElemCat, "all">) => cat === "all" || cat === c;
 
   // DB di shape (richiesta 4 di Marco): l'intera libreria Tabler (~4.600
   // icone, MIT) via react-icons, caricata SOLO alla prima ricerca (chunk
@@ -354,7 +369,30 @@ export const ShapeSidebar = ({
           className="w-full h-9 rounded-md border px-3 text-sm outline-none focus:border-primary/50 bg-slate-50 focus:bg-white transition"
         />
       </div>
+      {/* ── Categorie (Marco 18/7): chip bar navigabile come Canva ── */}
+      <div
+        className="flex gap-1.5 px-4 pt-2.5 pb-1 overflow-x-auto shrink-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        data-testid="shapes-cats"
+      >
+        {CATS.map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            data-testid={`cat-${key}`}
+            onClick={() => setCat(key)}
+            className={cn(
+              "shrink-0 rounded-full border px-3 h-8 text-[12.5px] font-medium transition",
+              cat === key
+                ? "bg-primary border-primary text-white"
+                : "text-slate-600 hover:border-primary/50 hover:text-primary",
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <ScrollArea>
+        {show("shapes") && (
         <div className="grid grid-cols-3 gap-4 p-4">
           {!qq && (<>
           <ShapeTool
@@ -420,8 +458,10 @@ export const ShapeSidebar = ({
             </button>
           ))}
         </div>
+        )}
 
         {/* ── Linee e frecce (#75) ── */}
+        {show("lines") && (<>
         <div className="px-4 pt-2 pb-1">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("shapes.lines")}
@@ -440,8 +480,10 @@ export const ShapeSidebar = ({
             </button>
           ))}
         </div>
+        </>)}
 
         {/* ── Libreria icone (#63) ── */}
+        {show("icons") && (<>
         <div className="px-4 pt-2 pb-1">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("shapes.icons")}
@@ -462,9 +504,10 @@ export const ShapeSidebar = ({
             </button>
           ))}
         </div>
+        </>)}
 
         {/* ── LIBRERIA (Tabler ~4.600 icone MIT): appare cercando ── */}
-        {qq.length >= 2 && (
+        {show("icons") && qq.length >= 2 && (
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
               <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
@@ -493,7 +536,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── Decori (fusi qui su richiesta di Marco, 18/7) ── */}
-        {decorMatches.length > 0 && (
+        {show("decor") && decorMatches.length > 0 && (
           <div data-testid="decor-section">
             <div className="px-4 pt-2 pb-1">
               <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
@@ -521,6 +564,7 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── Grafici (#62): forme vere, separabili e colorabili ── */}
+        {show("charts") && (
         <div className="px-4 pt-2 pb-4 space-y-2 border-t">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
             {t("shapes.charts")}
@@ -564,8 +608,10 @@ export const ShapeSidebar = ({
             {t("shapes.charts.hint")}
           </p>
         </div>
+        )}
 
         {/* ── Tabelle (#73) ── */}
+        {show("tables") && (
         <div className="px-4 pt-2 pb-4 space-y-2 border-t">
           <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground pt-3">
             {t("shapes.table")}
@@ -598,6 +644,7 @@ export const ShapeSidebar = ({
             {t("shapes.table.add")}
           </button>
         </div>
+        )}
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

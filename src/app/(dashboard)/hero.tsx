@@ -5,6 +5,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  Clapperboard,
   FileText,
   Instagram,
   Loader2,
@@ -99,6 +100,20 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
               </span>
             </button>
           ))}
+          {/* Studio Video V1 (Marco 18/7: "dove sta la parte Video?") */}
+          <button
+            type="button"
+            onClick={() => router.push("/video")}
+            data-testid="dash-preset-video"
+            className="group flex flex-col items-center gap-1.5 w-[76px]"
+          >
+            <span className="size-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:shadow-md bg-white/95">
+              <Clapperboard className="size-5" />
+            </span>
+            <span className="text-[11px] leading-tight text-white/90 font-medium">
+              {t("dash.preset.video")}
+            </span>
+          </button>
         </div>
       </div>
     </div>
