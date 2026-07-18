@@ -1065,3 +1065,12 @@ Archiviati = Ripristina · Cestino = Ripristina. Tutto DENTRO
 projects-view (bulk() itera i callback per-id esistenti: parent e dev
 preview INVARIATI). Test 5/5 + cartelle 5/5. DELLA FASE 2 RESTA SOLO:
 pagina Modelli navigabile. Poi menu V2 code minori e Fase 3.
+
+## Fatto (18/7, ventunesima) — LIVELLI: trascinamento drag & drop (Marco aveva ragione)
+Marco aveva chiesto il TRASCINAMENTO, non solo le frecce. Fatto con HTML5
+DnD nativo in layers-sidebar: righe draggable, drop su una riga = il
+livello prende il suo posto (canvas.moveTo sull'indice del target — la
+matematica funziona simmetrica in su e in giù), feedback visivo (riga
+trascinata opaca, target con ring viola), object:modified per lo storico
+→ UNDO ripristina l'ordine (testato). Frecce ↑↓ restano come alternativa.
+Test 4/4. Build ok.

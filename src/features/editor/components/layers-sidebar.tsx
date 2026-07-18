@@ -88,6 +88,25 @@ export const LayersSidebar = ({
     : [];
   const active = canvas?.getActiveObject();
 
+  // TRASCINAMENTO livelli (richiesta Marco 18/7): drag & drop nativo.
+  // Drop su una riga = il livello prende il posto di quella riga.
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+  const [overIdx, setOverIdx] = useState<number | null>(null);
+  const onDropRow = (from: number, to: number) => {
+    setDragIdx(null);
+    setOverIdx(null);
+    if (!canvas || from === to) return;
+    const dragged = objects[from];
+    const target = objects[to];
+    if (!dragged || !target) return;
+    const tIdx = canvas.getObjects().indexOf(target);
+    canvas.moveTo(dragged, tIdx);
+    canvas.setActiveObject(dragged);
+    canvas.requestRenderAll();
+    canvas.fire("object:modified", {}); // persiste ordine nello storico/progetto
+    refresh();
+  };
+
   const select = (o: fabric.Object) => {
     canvas?.setActiveObject(o);
     canvas?.renderAll();
@@ -148,9 +167,32 @@ export const LayersSidebar = ({
               <div
                 key={i}
                 onClick={() => select(o)}
+                draggable
+                data-testid="layer-row"
+                onDragStart={(e) => {
+                  setDragIdx(i);
+                  e.dataTransfer.effectAllowed = "move";
+                }}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  if (overIdx !== i) setOverIdx(i);
+                }}
+                onDragLeave={() => overIdx === i && setOverIdx(null)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  if (dragIdx !== null) onDropRow(dragIdx, i);
+                }}
+                onDragEnd={() => {
+                  setDragIdx(null);
+                  setOverIdx(null);
+                }}
                 className={cn(
-                  "group flex items-center gap-2 rounded-lg px-2 py-2 cursor-pointer transition",
+                  "group flex items-center gap-2 rounded-lg px-2 py-2 cursor-grab active:cursor-grabbing transition",
                   isActive ? "bg-primary/10" : "hover:bg-muted",
+                  dragIdx === i && "opacity-50",
+                  overIdx === i && dragIdx !== null && dragIdx !== i &&
+                    "ring-2 ring-primary/50 ring-inset",
                 )}
               >
                 <span
