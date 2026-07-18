@@ -34,8 +34,21 @@ const app = new Hono()
       }
 
       const token = createResetToken(email, user.password);
+      // Base URL del link di reset (18/7: Immaginia vive su immaginia.com).
+      // Priorità: env esplicita → ORIGINE REALE della richiesta (host header,
+      // quindi sempre il dominio da cui l'utente ha chiesto il reset, che sia
+      // www.immaginia.com o l'anteprima Vercel) → dominio di produzione.
+      const reqOrigin = (() => {
+        try {
+          return new URL(c.req.url).origin;
+        } catch {
+          return "";
+        }
+      })();
       const base =
-        process.env.NEXTAUTH_URL ?? "https://immaginia.vercel.app";
+        process.env.NEXTAUTH_URL ||
+        (reqOrigin && !reqOrigin.includes("localhost") ? reqOrigin : "") ||
+        "https://www.immaginia.com";
       const link = `${base}/reset-password?token=${encodeURIComponent(token)}`;
 
       const sent = await sendResetEmail(email, link);

@@ -1520,3 +1520,24 @@ Marco: "vai — tedesco + portoghese + olandese + polacco".
   Sjablonen/Afbeeldingen…, PL Szablony/Obrazy…. Build ok (editor 467kB).
 IMMAGINIA ORA È A 8 LINGUE. Prossime in roadmap: Rumeno, Greco, Svedese,
 Ceco — poi extra-UE (arabo: serve layout RTL). Stesso pattern collaudato.
+
+## Fatto (18/7, quarantesima) — 🎉 IMMAGINIA VIVE SU www.immaginia.com
+Marco: "registra che Immaginia ora vive su www.immaginia.com". VERIFICATO
+live (title "Immaginia · Tutto quello che Canva ti fa pagare. Gratis."). I
+DNS su Plesk hanno funzionato (guida docs/DNS-immaginia-com.md). Aggiornato
+il CODICE perché tutto punti al dominio vero:
+1. users.ts (link reset password): base URL ora domain-aware — priorità
+   env NEXTAUTH_URL → ORIGINE REALE della richiesta (host header, sempre il
+   dominio da cui l'utente ha chiesto il reset) → fallback
+   https://www.immaginia.com (prima ripiegava su immaginia.vercel.app).
+2. layout.tsx: aggiunto metadataBase (https://www.immaginia.com o
+   NEXT_PUBLIC_APP_URL), canonical "/", OpenGraph + Twitter card → anteprime
+   social e SEO corretti quando si condivide il sito.
+3. auth.ts ha già trustHost:true → login/sessioni funzionano sul nuovo
+   dominio SENZA hardcodare nulla (NextAuth usa l'Host header). Quindi il
+   login email/password gira già su www.immaginia.com.
+RESTA a Marco (facoltativo/quando attiva le chiavi): settare
+NEXTAUTH_URL=https://www.immaginia.com su Vercel (buona pratica, ma
+trustHost già copre); quando attiverà OAuth Google/GitHub, i redirect
+useranno www.immaginia.com (guida docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md).
+Tabella "mani di Marco" e milestone M2 aggiornate (dominio ✅).

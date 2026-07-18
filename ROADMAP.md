@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — riscritta sull'analisi Canva (v2)
 
-> Aggiornata: 17 luglio 2026 · Prodotto: immaginia.vercel.app (futuro immaginia.com)
+> Aggiornata: 18 luglio 2026 · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -15,8 +15,8 @@
 Editor completo, multi-pagina, template, cornici, forme, decori, font,
 testi, QR, i18n, presentazioni AI con PPTX vero e modalità presentatore.
 
-**M2 — Prodotto vendibile** → 🔑 *bloccata SOLO dalle chiavi (task di Marco)*
-Login Google/GitHub + Stripe + email + dominio immaginia.com.
+**M2 — Prodotto vendibile** → 🔑 *quasi: manca solo l'attivazione chiavi*
+Login Google/GitHub + Stripe + email + ~~dominio~~ ✅ **www.immaginia.com LIVE (18/7)**.
 
 **M3 — Esperienza utente da prodotto vero** → 🟡 *in corso (il percorso in 5 fasi)*
 Fase 1 ✅ · Fase 2 in corso · Fasi 3-4 a seguire.
@@ -67,8 +67,6 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 - ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
   gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
   🔶 traduzione da validare sul live (in sandbox niente chiavi)
-- **#76-V2 Livelli Magici** (≈ Magic Grab): SlimSAM + inpainting condiviso
-- **Magic Switch nostrano**: resize magico + traduzione in un gesto (#47+#29)
 - **Animate semplice**: export GIF/MP4 delle transizioni tra pagine
 - **Grafici da CSV** (≈ Magic Charts base, sopra i grafici #62)
 - Copertina AI dei deck: 🔶 da validare in produzione (in sandbox mancano le chiavi)
@@ -255,7 +253,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi OAuth Google + GitHub | Console Google / GitHub → env Vercel | Login social attivo (M2) | `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md` — 10 min |
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
-| ~~Comprare immaginia.com~~ → ✅ **GIÀ PRESO da Marco**. Resta: **collegarlo** | Vercel → Settings → Domains → aggiungi immaginia.com → imposta dal registrar i DNS che Vercel indica → aggiorna `NEXTAUTH_URL=https://immaginia.com` | Brand definitivo (M2). Il dominio oggi risponde con certificato self-signed = non ancora puntato a Vercel | 5 min quando vuoi; poi aggiorno io i redirect OAuth nella guida |
+| ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `NEXTAUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
 | Hosting n8n (docker) | un VPS qualsiasi | Fabbrica template #74 (M4) | quando vorrai |
 
 ---
