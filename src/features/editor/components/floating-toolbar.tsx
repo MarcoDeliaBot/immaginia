@@ -18,7 +18,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { TbColorFilter } from "react-icons/tb";
+import { SlidersHorizontal as TbColorFilter } from "lucide-react";
 import { RxTransparencyGrid } from "react-icons/rx";
 
 import { ActiveTool, Editor } from "@/features/editor/types";

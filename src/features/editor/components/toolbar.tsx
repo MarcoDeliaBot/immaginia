@@ -6,7 +6,7 @@ import {
   FaStrikethrough, 
   FaUnderline
 } from "react-icons/fa";
-import { TbColorFilter } from "react-icons/tb";
+import { SlidersHorizontal as TbColorFilter } from "lucide-react";
 import { BsBorderWidth } from "react-icons/bs";
 import { RxTransparencyGrid } from "react-icons/rx";
 import {

@@ -1008,3 +1008,16 @@ riporta a fill stringa. data-testid: gradient-section/-preset-N/-angle/
 NOTA PPTX: testi con gradiente vengono rasterizzati (già gestito da
 isEditableText). RESTANO delle 5 richieste: DB shape react-icons, crop
 shape. Poi: selezione multipla, pagina Modelli, menu destro V2.
+
+## Fatto (18/7, sedicesima) — DB DI SHAPE: libreria Tabler (richiesta 4)
+Cercando nel pannello Shapes (≥2 lettere) appare la sezione "Libreria":
+~4.600 icone Tabler (MIT) via import("react-icons/tb") DINAMICO — chunk
+async da 2.7MB caricato solo alla prima ricerca, max 48 risultati, click
+= icona sul foglio (flusso addIcon esistente).
+GOTCHA BUNDLE IMPORTANTE: toolbar e floating-toolbar importavano
+STATICAMENTE TbColorFilter da react-icons/tb → il chunk Tabler finiva
+SINCRONO (+300KB sull'editor, 755kB!). Fix: alias lucide
+(SlidersHorizontal as TbColorFilter) → editor tornato a 458kB e Tabler
+async (verificato in app-build-manifest). REGOLA: mai import statici da
+react-icons/tb — solo il dynamic import della libreria.
+Test 4/4 + re-check post-swap. RESTA delle 5 richieste: crop shape.

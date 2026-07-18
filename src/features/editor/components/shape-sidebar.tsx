@@ -63,7 +63,8 @@ import {
   FaPaintBrush,
 } from "react-icons/fa";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { IconType } from "react-icons";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { parseChartData, ChartType } from "@/features/editor/utils/charts";
@@ -262,6 +263,37 @@ export const ShapeSidebar = ({
   // Ricerca nelle shape (richiesta Marco 18/7)
   const [q, setQ] = useState("");
   const qq = q.trim().toLowerCase();
+
+  // DB di shape (richiesta 4 di Marco): l'intera libreria Tabler (~4.600
+  // icone, MIT) via react-icons, caricata SOLO alla prima ricerca (chunk
+  // separato: il bundle dell'editor resta magro).
+  const [iconLib, setIconLib] = useState<[string, IconType][] | null>(null);
+  useEffect(() => {
+    if (qq.length < 2 || iconLib) return;
+    let alive = true;
+    import("react-icons/tb").then((mod) => {
+      if (!alive) return;
+      const entries = Object.entries(mod)
+        .filter(([k, v]) => k.startsWith("Tb") && typeof v === "function")
+        .map(([k, v]) => {
+          // TbRocketOff → "rocket off"
+          const label = k
+            .slice(2)
+            .replace(/([A-Z0-9])/g, " $1")
+            .trim()
+            .toLowerCase();
+          return [label, v as IconType] as [string, IconType];
+        });
+      setIconLib(entries);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [qq, iconLib]);
+  const libMatches =
+    qq.length >= 2 && iconLib
+      ? iconLib.filter(([label]) => label.includes(qq)).slice(0, 48)
+      : [];
   const shapeMatches = SHAPE_CATALOG.filter(
     (s) => !qq || s.id.replace(/-/g, " ").includes(qq),
   );
@@ -430,6 +462,35 @@ export const ShapeSidebar = ({
             </button>
           ))}
         </div>
+
+        {/* ── LIBRERIA (Tabler ~4.600 icone MIT): appare cercando ── */}
+        {qq.length >= 2 && (
+          <div data-testid="library-section">
+            <div className="px-4 pt-2 pb-1">
+              <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+                {t("shapes.library")}
+              </p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">
+                {iconLib
+                  ? t("shapes.library.count", { n: libMatches.length })
+                  : t("shapes.library.loading")}
+              </p>
+            </div>
+            <div className="grid grid-cols-6 gap-2 p-4 pt-2">
+              {libMatches.map(([label, Icon]) => (
+                <button
+                  key={label}
+                  title={label}
+                  data-testid="lib-icon"
+                  onClick={() => addIcon(Icon)}
+                  className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
+                >
+                  <Icon className="h-full w-full" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* ── Decori (fusi qui su richiesta di Marco, 18/7) ── */}
         {decorMatches.length > 0 && (
