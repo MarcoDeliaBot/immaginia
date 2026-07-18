@@ -605,6 +605,8 @@ export const en = {
   "dash.folder.create": "Create",
   "dash.folder.placeholder": "Folder name",
   "dash.folder.delete": "Delete folder",
+  "dash.folder.rename": "Rename folder",
+  "dash.folder.save": "Save",
   "dash.folder.delete.confirm": "Delete this folder?",
   "dash.folder.delete.desc": "Projects inside it are kept and go back to All projects.",
   "dash.empty.folder": "This folder is empty",

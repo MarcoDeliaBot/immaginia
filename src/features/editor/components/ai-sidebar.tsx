@@ -170,9 +170,12 @@ export const AiSidebar = ({
     generate.mutate(
       { prompt: imgPrompt },
       {
-        onSuccess: ({ data }) => {
-          if (data) editor?.addImage(data);
-          else toast.error(t("ai.error"));
+        onSuccess: (res: any) => {
+          if (res?.data) editor?.addImage(res.data);
+          else
+            toast.error(
+              res?.error ? `${t("ai.error")} — ${res.error}` : t("ai.error"),
+            );
         },
         onError: () => toast.error(t("ai.error")),
       },

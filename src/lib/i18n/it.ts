@@ -606,6 +606,8 @@ export const it: Record<TranslationKey, string> = {
   "dash.folder.create": "Crea",
   "dash.folder.placeholder": "Nome della cartella",
   "dash.folder.delete": "Elimina cartella",
+  "dash.folder.rename": "Rinomina cartella",
+  "dash.folder.save": "Salva",
   "dash.folder.delete.confirm": "Eliminare questa cartella?",
   "dash.folder.delete.desc": "I progetti al suo interno restano e tornano in Tutti i progetti.",
   "dash.empty.folder": "Questa cartella è vuota",

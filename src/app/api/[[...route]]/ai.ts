@@ -101,30 +101,29 @@ const app = new Hono()
       }
 
       try {
-        // FLUX.1-schnell (Apache-2.0, uso commerciale OK) via Inference gratuita HF
-        const res = await fetch(
-          `${HF_ROUTER}/black-forest-labs/FLUX.1-schnell`,
+        // FIX 18/7 (segnalazione Marco "Generation failed"): FLUX.1-schnell
+        // NON è più sul provider interno hf-inference (verificato: ora è
+        // gated e servito solo da nscale/fal-ai/together/replicate). Il
+        // client ufficiale con provider "auto" instrada sul primo provider
+        // attivo usando i crediti inferenza inclusi nell'account HF.
+        const { InferenceClient } = await import("@huggingface/inference");
+        const client = new InferenceClient(token);
+        const blob = (await client.textToImage(
           {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              "Content-Type": "application/json",
-              Accept: "image/png",
-            },
-            body: JSON.stringify({ inputs: prompt }),
+            model: "black-forest-labs/FLUX.1-schnell",
+            inputs: prompt,
+            parameters: { num_inference_steps: 4 },
           },
-        );
-
-        if (!res.ok) {
-          return c.json({ data: "" });
-        }
-
-        const buf = await res.arrayBuffer();
-        const type = res.headers.get("content-type") || "image/jpeg";
-        const b64 = Buffer.from(buf).toString("base64");
-        return c.json({ data: `data:${type};base64,${b64}` });
-      } catch {
-        return c.json({ data: "" });
+          { outputType: "blob" },
+        )) as Blob;
+        const buf = Buffer.from(await blob.arrayBuffer());
+        const type = blob.type || "image/png";
+        return c.json({ data: `data:${type};base64,${buf.toString("base64")}` });
+      } catch (e) {
+        // il messaggio vero aiuta a distinguere: permessi token / quota /
+        // modello — la UI lo mostra nel toast
+        const msg = e instanceof Error ? e.message.slice(0, 200) : "unknown";
+        return c.json({ data: "", error: msg });
       }
     },
   )

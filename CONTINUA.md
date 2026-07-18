@@ -970,3 +970,21 @@ Test 5/5 + raffinamento filtro linee 2/2 + regressione 13/13.
 NOTA richiesta 5: le frecce ↑↓ nei Livelli ESISTONO GIÀ (righe 226-236
 layers-sidebar) — detto a Marco. RESTANO delle 5 richieste: (1) crop
 shapes, (2) GRADIENTI (prossimo grosso), (4) DB shape da react-icons.
+
+## Fatto (18/7, tredicesima) — FIX generatore immagini + rinomina ovunque
+1. **FIX "Generation failed" (segnalato da Marco col sito live)**: FLUX.1-
+   schnell NON è più su hf-inference (verificato via HF MCP: modello ora
+   gated, provider live = nscale/fal-ai/together/replicate/wavespeed).
+   Endpoint riscritto con @huggingface/inference (InferenceClient,
+   provider "auto", steps 4) + maxDuration=60 sulla route + l'errore VERO
+   arriva nel toast ("ai.error — <msg>"). SE FALLISCE ANCORA sul live:
+   quasi certamente il token HF di Marco non ha il permesso "Inference
+   Providers" (hf.co/settings/tokens → spuntare) o niente crediti — dirgli
+   di controllare lì. Il messaggio nel toast ora lo dice.
+2. **Rinomina progetti CLICCANDO SUL NOME** dalla card/lista (input inline,
+   Invio salva, Esc annulla) — richiesta Marco.
+3. **Rinomina cartella**: matita sulla chip attiva → dialog → PATCH
+   /api/folders/:id (rotta già esistente, ora con UI + hook
+   useRenameFolder). GOTCHA test: la chip attiva ora ha DUE role=button
+   (matita+cestino) → nei test usare [aria-label="Delete folder"].
+   Test 4/4 + cartelle 5/5. Build ok.

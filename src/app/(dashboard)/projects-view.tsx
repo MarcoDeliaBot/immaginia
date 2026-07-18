@@ -103,6 +103,7 @@ interface ProjectsViewProps {
   activeFolder: string | null;
   onFolderChange: (id: string | null) => void;
   onCreateFolder: (name: string) => void;
+  onRenameFolder: (id: string, name: string) => void;
   onDeleteFolder: (id: string) => void;
   onMoveToFolder: (projectId: string, folderId: string | null) => void;
   // Preferiti (Fase 2b)
@@ -154,6 +155,14 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   const [draft, setDraft] = useState("");
   const [newFolderOpen, setNewFolderOpen] = useState(false);
   const [newFolderName, setNewFolderName] = useState("");
+  const [renameFolder, setRenameFolder] = useState<{ id: string; name: string } | null>(null);
+
+  const commitRenameFolder = () => {
+    if (!renameFolder) return;
+    const name = renameFolder.name.trim();
+    setRenameFolder(null);
+    if (name) props.onRenameFolder(renameFolder.id, name);
+  };
 
   const commitNewFolder = () => {
     const name = newFolderName.trim();
@@ -280,12 +289,18 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         className="h-7 text-sm"
       />
     ) : (
+      // clic sul NOME = rinomina al volo (richiesta Marco 18/7)
       <p
         className={cn(
-          "text-sm font-medium truncate",
+          "text-sm font-medium truncate cursor-text hover:underline decoration-dotted underline-offset-2",
           center && "text-center",
         )}
-        title={p.name}
+        title={t("dash.action.rename")}
+        data-testid="project-name"
+        onClick={(e) => {
+          e.stopPropagation();
+          startRename(p);
+        }}
       >
         {p.name}
       </p>
@@ -424,17 +439,31 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <FolderIcon className="size-3.5" />
               {f.name}
               {props.activeFolder === f.id && (
-                <span
-                  role="button"
-                  aria-label={t("dash.folder.delete")}
-                  className="rounded-full hover:bg-primary/15 p-0.5"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    props.onDeleteFolder(f.id);
-                  }}
-                >
-                  <Trash className="size-3" />
-                </span>
+                <>
+                  <span
+                    role="button"
+                    aria-label={t("dash.folder.rename")}
+                    data-testid="folder-rename"
+                    className="rounded-full hover:bg-primary/15 p-0.5"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setRenameFolder({ id: f.id, name: f.name });
+                    }}
+                  >
+                    <Pencil className="size-3" />
+                  </span>
+                  <span
+                    role="button"
+                    aria-label={t("dash.folder.delete")}
+                    className="rounded-full hover:bg-primary/15 p-0.5"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      props.onDeleteFolder(f.id);
+                    }}
+                  >
+                    <Trash className="size-3" />
+                  </span>
+                </>
               )}
             </button>
           </span>
@@ -471,6 +500,34 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             </Button>
             <Button onClick={commitNewFolder} data-testid="folder-create">
               {t("dash.folder.create")}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* dialog rinomina cartella */}
+      <Dialog open={!!renameFolder} onOpenChange={(o) => !o && setRenameFolder(null)}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle>{t("dash.folder.rename")}</DialogTitle>
+          </DialogHeader>
+          <Input
+            autoFocus
+            value={renameFolder?.name ?? ""}
+            onChange={(e) =>
+              setRenameFolder((cur) => (cur ? { ...cur, name: e.target.value } : cur))
+            }
+            data-testid="folder-rename-input"
+            onKeyDown={(e) => {
+              if (e.key === "Enter") commitRenameFolder();
+            }}
+          />
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setRenameFolder(null)}>
+              {t("common.cancel")}
+            </Button>
+            <Button onClick={commitRenameFolder} data-testid="folder-rename-save">
+              {t("dash.folder.save")}
             </Button>
           </DialogFooter>
         </DialogContent>

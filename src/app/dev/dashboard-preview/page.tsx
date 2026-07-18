@@ -141,6 +141,11 @@ export default function DashboardPreview() {
         onCreateFolder={(name) =>
           setFolders((prev) => [...prev, { id: `f${prev.length + 1}-new`, name }])
         }
+        onRenameFolder={(id, name) =>
+          setFolders((prev) =>
+            prev.map((f) => (f.id === id ? { ...f, name } : f)),
+          )
+        }
         onDeleteFolder={(id) => {
           setFolders((prev) => prev.filter((f) => f.id !== id));
           setItems((prev) =>

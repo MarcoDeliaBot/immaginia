@@ -13,6 +13,7 @@ import { usePatchProject } from "@/features/projects/api/use-patch-project";
 import {
   useGetFolders,
   useCreateFolder,
+  useRenameFolder,
   useDeleteFolder,
 } from "@/features/projects/api/use-folders";
 import {
@@ -60,6 +61,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const patchMutation = usePatchProject();
   const foldersQuery = useGetFolders();
   const createFolder = useCreateFolder();
+  const renameFolder = useRenameFolder();
   const deleteFolder = useDeleteFolder();
 
   const { data, status, fetchNextPage, isFetchingNextPage, hasNextPage } =
@@ -150,6 +152,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         activeFolder={folder}
         onFolderChange={setFolder}
         onCreateFolder={(name) => createFolder.mutate({ name })}
+        onRenameFolder={(id, name) => renameFolder.mutate({ id, name })}
         onDeleteFolder={async (id) => {
           const ok = await confirmFolder();
           if (!ok) return;

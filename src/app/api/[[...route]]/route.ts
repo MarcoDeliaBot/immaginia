@@ -13,6 +13,8 @@ import authConfig from "@/auth.config";
 
 // Revert to "edge" if planning on running on the edge
 export const runtime = "nodejs";
+// Generazione immagini/deck può superare i 10s di default su Vercel
+export const maxDuration = 60;
 
 function getAuthConfig(c: Context): AuthConfig {
   return {

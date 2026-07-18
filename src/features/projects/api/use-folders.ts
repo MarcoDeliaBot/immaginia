@@ -32,6 +32,21 @@ export const useCreateFolder = () => {
   });
 };
 
+export const useRenameFolder = () => {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, name }: { id: string; name: string }) => {
+      const response = await client.api.folders[":id"].$patch({
+        param: { id },
+        json: { name },
+      });
+      if (!response.ok) throw new Error("Failed to rename folder");
+      return response.json();
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["folders"] }),
+  });
+};
+
 export const useDeleteFolder = () => {
   const qc = useQueryClient();
   return useMutation({
