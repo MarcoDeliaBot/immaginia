@@ -2185,9 +2185,20 @@ const buildEditor = ({
       o.lockMovementY = true;
       const state: any = { o, dragging: false, last: { x: 0, y: 0 } };
       state.onDown = (ev: fabric.IEvent) => {
+        // FIX (Marco 18/7 "sembrano collegati"): il pan vale SOLO se premi
+        // sulla forma in modalità; un clic su qualsiasi altra cosa CHIUDE
+        // la modalità e lascia proseguire l'interazione normale.
+        const tgt = canvas.findTarget(ev.e as MouseEvent, false);
+        if (tgt !== o) {
+          state.end();
+          return;
+        }
         state.dragging = true;
         state.last = canvas.getPointer(ev.e as MouseEvent);
       };
+      // la modalità muore da sola anche se cambia la selezione o si
+      // aggiunge un nuovo oggetto (niente listener fantasma)
+      state.onAuto = () => state.end();
       state.onMove = (ev: fabric.IEvent) => {
         if (!state.dragging) return;
         const p = canvas.getPointer(ev.e as MouseEvent);
@@ -2206,9 +2217,14 @@ const buildEditor = ({
         state.dragging = false;
       };
       state.end = () => {
+        if (!anyC.__patShift) return; // idempotente
         canvas.off("mouse:down", state.onDown);
         canvas.off("mouse:move", state.onMove);
         canvas.off("mouse:up", state.onUp);
+        canvas.off("selection:updated", state.onAuto);
+        canvas.off("selection:cleared", state.onAuto);
+        canvas.off("object:added", state.onAuto);
+        canvas.off("object:removed", state.onAuto);
         window.removeEventListener("keydown", state.onKey);
         o.lockMovementX = false;
         o.lockMovementY = false;
@@ -2222,6 +2238,10 @@ const buildEditor = ({
       canvas.on("mouse:down", state.onDown);
       canvas.on("mouse:move", state.onMove);
       canvas.on("mouse:up", state.onUp);
+      canvas.on("selection:updated", state.onAuto);
+      canvas.on("selection:cleared", state.onAuto);
+      canvas.on("object:added", state.onAuto);
+      canvas.on("object:removed", state.onAuto);
       window.addEventListener("keydown", state.onKey);
       anyC.__patShift = state;
       return true;

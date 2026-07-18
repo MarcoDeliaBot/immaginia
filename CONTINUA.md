@@ -1141,3 +1141,12 @@ quando il fill è un pattern. Test 5/5 + menu 8/8 + feature 13/13.
 3. **Menu destro formato Canva** (screenshot Marco "guarda come sono
    grandi"): 292px, righe h-11 (44px), testo 15px, icone 18px, radius 2xl.
    Test: 3/3 paste + 5/5 pan + metrics 292/44/15px + menu 8/8.
+
+## Fatto (18/7, ventisettesima) — FIX "shapes collegati" (bug segnalato da Marco)
+La modalità pan restava VIVA se non premevi Invio → ogni drag successivo
+(anche su forme nuove) muoveva ancora l'immagine della prima. Fix:
+1. onDown panna SOLO se premi sulla forma in modalità; clic altrove = end().
+2. Auto-chiusura su selection:updated/cleared e object:added/removed
+   (niente listener fantasma). end() idempotente.
+Test 5/5: nuova shape → modalità morta, rettangolo libero, pattern della
+stella fermo, lock rilasciato, clic-fuori chiude.
