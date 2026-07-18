@@ -300,6 +300,7 @@ export interface Editor {
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;
+  applyGradientFill: (colors: string[], angleDeg: number) => void;
   saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)

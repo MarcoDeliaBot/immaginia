@@ -197,6 +197,7 @@ export const Toolbar = ({
               onClick={() => onChangeActiveTool("fill")}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-fill"
               className={cn(
                 activeTool === "fill" && "bg-gray-100"
               )}

@@ -332,6 +332,38 @@ const buildEditor = ({
     });
   };
 
+  // GRADIENTI (richiesta Marco 18/7): riempimento sfumato per testi, forme
+  // e simboli. Lineare a N colori, angolo in gradi; coords in percentuale
+  // così la sfumatura segue l'oggetto a qualsiasi dimensione. fabric la
+  // serializza nativamente nel JSON (round-trip gratis).
+  const applyGradientFill = (colors: string[], angleDeg: number) => {
+    const objs = canvas.getActiveObjects();
+    if (!objs.length || colors.length < 2) return;
+    const rad = ((angleDeg % 360) * Math.PI) / 180;
+    // direzione: centro 0.5,0.5, semiasse lungo l'angolo
+    const dx = Math.cos(rad) / 2;
+    const dy = Math.sin(rad) / 2;
+    const coords = {
+      x1: 0.5 - dx, y1: 0.5 - dy,
+      x2: 0.5 + dx, y2: 0.5 + dy,
+    };
+    const stops = colors.map((color, i) => ({
+      offset: colors.length === 1 ? 0 : i / (colors.length - 1),
+      color,
+    }));
+    objs.forEach((o) => {
+      const g = new fabric.Gradient({
+        type: "linear",
+        gradientUnits: "percentage",
+        coords,
+        colorStops: stops,
+      });
+      o.set({ fill: g });
+    });
+    canvas.requestRenderAll();
+    save();
+  };
+
   // Menu tasto destro (Fase 3): l'immagine selezionata copre tutta la
   // pagina e finisce dietro a tutto (subito sopra il workspace).
   const setImageAsBackground = () => {
@@ -748,6 +780,7 @@ const buildEditor = ({
     getPresentationImages,
     getThumbnail,
     setImageAsBackground,
+    applyGradientFill,
     saveJson,
     loadJson,
     canUndo,

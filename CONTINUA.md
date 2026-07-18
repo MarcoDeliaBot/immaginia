@@ -996,3 +996,15 @@ IT/EN per categoria: onda/wave, coriandoli, nastro/badge, schizzo, angolo).
 decor-sidebar.tsx ELIMINATO; "decor" tolto da ActiveTool. Il vecchio
 /tmp/test_decor.js è superato dal nuovo test inline (6/6) — se serve
 rifarlo, aprire Shapes, non più il rail Decor. Test 6/6. Build ok.
+
+## Fatto (18/7, quindicesima) — GRADIENTI (richiesta 2 di Marco)
+applyGradientFill(colors[], angleDeg) in use-editor: fabric.Gradient
+lineare, gradientUnits "percentage" (coords da angolo attorno a 0.5,0.5)
+→ vale per testi/forme/simboli e si serializza nativa nel JSON.
+UI nel pannello Colore (fill-color-sidebar): 12 preset, 2 colori custom,
+slider angolo (step 15°), bottone Applica; tinta unita dal picker sopra
+riporta a fill stringa. data-testid: gradient-section/-preset-N/-angle/
+-apply; toolbar-fill sul chip colore. Test 6/6 + regressione 13/13.
+NOTA PPTX: testi con gradiente vengono rasterizzati (già gestito da
+isEditableText). RESTANO delle 5 richieste: DB shape react-icons, crop
+shape. Poi: selezione multipla, pagina Modelli, menu destro V2.
