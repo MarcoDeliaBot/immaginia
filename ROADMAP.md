@@ -100,6 +100,56 @@ base (#49) · login social intelligente (si accende con le chiavi)
 
 ---
 
+## 📋 INVENTARIO COMPLETO — COSA MANCA (riconciliazione del 17/7, richiesta di Marco)
+
+*Confronto incrociato: audit Canva punto-per-punto (`docs/immaginia-audit-canva.html`),
+analisi 2026 (`docs/ANALISI-CANVA-2026.md`), e TUTTE le richieste di Marco in
+chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
+
+### Editor (→ Fase 3)
+- 🔴 RECUPERATO **Menu tasto destro completo** (richiesta di Marco 17/7):
+  Copia/Incolla/Duplica/Elimina con scorciatoie · Livello · Allinea alla
+  pagina · Raggruppa/Blocca · **Copia/Incolla stile** · **Imposta immagine
+  come sfondo** · **Applica colori alle pagine** · Informazioni · tasto
+  destro sul foglio vuoto (Incolla, sfondo)
+- 🔴 RECUPERATO **Testo alternativo** (accessibilità) e **Link su elemento**
+  (c'è linkData nel formato, manca la UI)
+- Scorciatoie tastiera complete + pannello "?" che le mostra
+- Skeleton/empty state/onboarding 30s/coach mark (già in Fase 3)
+
+### Dashboard e contenuti (→ Fase 2)
+- Cestino con ripristino · Star/preferiti · selezione multipla (già tracciati)
+- 🔴 RECUPERATO **Card alla Canva**: badge formato/tipo, indicatore
+  multi-pagina ("1 di 9"), cartella visibile sulla card
+- 🔴 RECUPERATO **Filtro per tipo/formato** sulla lista (Post/Story/
+  Presentazioni/Stampa — automatico, meglio di Canva)
+- 🔴 RECUPERATO **Pagina Modelli navigabile**: categorie + ricerca dei
+  template (oggi sono solo una striscia in dashboard)
+
+### Magie AI (→ Fase 4)
+- #23 Gomma Magica · #76-V2 Livelli Magici · Magic Switch nostrano ·
+  Animate GIF/MP4 · Grafici da CSV (già tracciati)
+- 🔴 RECUPERATO **Magic Edit nostrano** (modifica immagine via testo,
+  img2img FLUX) e **Magic Expand** (estendi i bordi dell'immagine)
+- 🔴 RECUPERATO **Canva AI conversazionale** → nostro "Parla con Immaginia"
+  (chat che crea/modifica il progetto). Grande, dopo le magie base.
+
+### Piattaforma (→ Fase 5)
+- Area Business · cronologia · tema scuro · Content-Planner-lite · Bulk
+  Create (già tracciati)
+- 🔴 RECUPERATO **Brand Kit** (colori/font/loghi del marchio, dall'audit:
+  "❌ niente Brand Kit") — mattone anche per la fabbrica template #74
+- 🔴 RECUPERATO **Più sorgenti immagini gratuite** (oggi solo Unsplash:
+  aggiungere Pexels/Pixabay — 🔑 chiavi gratuite di Marco)
+- 🔴 RECUPERATO **Avnac-Studio da ispezionare** (MIT, clonato in
+  repos/avnac — feature portabili: proxy media, tool canvas)
+
+### Fuori scope deliberato (deciso, non perso)
+Docs · Sheets · Whiteboard · Siti web · Canva Code · Commenta/Crea
+componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
+
+---
+
 ## 🔑 SERVONO LE MANI DI MARCO (io non posso: account personali)
 
 | Cosa | Dove | Effetto | Guida |
