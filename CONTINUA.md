@@ -933,3 +933,12 @@ liste normali escludono i cestinati (isNull). Test 6/6 + cartelle 5/5.
 RESTANO della Fase 2: selezione multipla, filtro formato automatico,
 pagina Modelli navigabile. Poi menu destro V2 → Fase 3 → Fase 4.
 NOTA: svuotamento automatico cestino dopo 30gg = task futuro (cron/rotta).
+
+## Fatto (18/7, undicesima) — Filtro per tipo automatico (Fase 2b)
+Select "Tutti i tipi / Post / Storia / Presentazione / A4 / Locandina /
+Copertina" accanto all'ordinamento: filtra col projectKind dedotto dal
+formato (client-side sulle pagine caricate, come la ricerca). Canva NON
+ce l'ha automatico. Test 4/4 + cartelle 5/5. DELLA FASE 2 RESTANO:
+selezione multipla con azioni in blocco, pagina Modelli navigabile.
+Poi: menu destro V2 → Fase 3 → Fase 4 (Gomma Magica MI-GAN).
+Il trigger ogni-8-ore resta come backstop (trig_01WL1Ko2W9pzXMgg4WYTmZpH).

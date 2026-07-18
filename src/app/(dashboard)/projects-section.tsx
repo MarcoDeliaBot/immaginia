@@ -29,6 +29,7 @@ import {
   ProjectsView,
   ViewMode,
   TabMode,
+  projectKind,
 } from "./projects-view";
 
 interface ProjectsSectionProps {
@@ -52,6 +53,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);
   const [starFilter, setStarFilter] = useState(false);
+  const [kindFilter, setKindFilter] = useState<string | null>(null);
 
   const duplicateMutation = useDuplicateProject();
   const removeMutation = useDeleteProject();
@@ -118,9 +120,12 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
       folderName: p.folderId ? folderName.get(p.folderId) ?? null : null,
     };
   });
-  const items = q
-    ? enriched.filter((p) => p.name.toLowerCase().includes(q))
+  const byKind = kindFilter
+    ? enriched.filter((p) => projectKind(p.width, p.height) === kindFilter)
     : enriched;
+  const items = q
+    ? byKind.filter((p) => p.name.toLowerCase().includes(q))
+    : byKind;
 
   return (
     <div className="space-y-4">
@@ -163,6 +168,8 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
             { onSuccess: () => toast.success(t("dash.toast.restored")) },
           )
         }
+        kindFilter={kindFilter}
+        onKindFilterChange={setKindFilter}
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">

@@ -588,6 +588,7 @@ export const en = {
   "dash.empty.trash": "Trash is empty",
   "dash.toast.trashed": "Moved to trash",
   "dash.toast.restored": "Project restored",
+  "dash.kind.all": "All types",
   "dash.sort.recent": "Last edited",
   "dash.sort.name": "Name A–Z",
   "dash.sort.oldest": "Oldest",

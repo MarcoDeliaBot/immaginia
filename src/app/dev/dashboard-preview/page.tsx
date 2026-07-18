@@ -14,6 +14,7 @@ import {
   ViewMode,
   SortMode,
   TabMode,
+  projectKind,
 } from "@/app/(dashboard)/projects-view";
 
 // mini-anteprime SVG inline (data URL) per simulare le thumbnail vere
@@ -66,6 +67,7 @@ export default function DashboardPreview() {
   ]);
   const [activeFolder, setActiveFolder] = useState<string | null>(null);
   const [starFilter, setStarFilter] = useState(false);
+  const [kindFilter, setKindFilter] = useState<string | null>(null);
 
   const q = search.trim().toLowerCase();
   const shown = items
@@ -76,6 +78,7 @@ export default function DashboardPreview() {
     )
     .filter((p) => !activeFolder || p.folderId === activeFolder)
     .filter((p) => !starFilter || !!p.starred)
+    .filter((p) => !kindFilter || projectKind(p.width, p.height) === kindFilter)
     .filter((p) => !q || p.name.toLowerCase().includes(q))
     .sort((a, b) =>
       sort === "name"
@@ -122,6 +125,8 @@ export default function DashboardPreview() {
             ),
           )
         }
+        kindFilter={kindFilter}
+        onKindFilterChange={setKindFilter}
         onRename={(id, name) =>
           setItems((prev) => prev.map((p) => (p.id === id ? { ...p, name } : p)))
         }

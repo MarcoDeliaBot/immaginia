@@ -589,6 +589,7 @@ export const it: Record<TranslationKey, string> = {
   "dash.empty.trash": "Il cestino è vuoto",
   "dash.toast.trashed": "Spostato nel cestino",
   "dash.toast.restored": "Progetto ripristinato",
+  "dash.kind.all": "Tutti i tipi",
   "dash.sort.recent": "Ultima modifica",
   "dash.sort.name": "Nome A–Z",
   "dash.sort.oldest": "Meno recenti",

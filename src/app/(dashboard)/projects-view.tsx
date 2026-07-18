@@ -111,6 +111,9 @@ interface ProjectsViewProps {
   onToggleStar: (id: string, starred: boolean) => void;
   // Cestino (Fase 2b)
   onRestore: (id: string) => void;
+  // Filtro per tipo/formato — automatico, meglio di Canva (Fase 2b)
+  kindFilter: string | null;
+  onKindFilterChange: (k: string | null) => void;
 }
 
 const Thumb = ({ p }: { p: ProjectItem }) => {
@@ -316,6 +319,29 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             </button>
           ))}
         </div>
+        {/* filtro per tipo (dedotto dal formato) */}
+        <select
+          value={props.kindFilter ?? ""}
+          onChange={(e) => props.onKindFilterChange(e.target.value || null)}
+          data-testid="dash-kind"
+          className="h-8 rounded-md border bg-white px-2 text-xs font-medium text-muted-foreground outline-none hover:text-foreground"
+        >
+          <option value="">{t("dash.kind.all")}</option>
+          {(
+            [
+              "dash.preset.post",
+              "dash.preset.story",
+              "dash.preset.presentation",
+              "dash.preset.a4",
+              "dash.preset.poster",
+              "dash.preset.card",
+            ] as TranslationKey[]
+          ).map((k) => (
+            <option key={k} value={k}>
+              {t(k)}
+            </option>
+          ))}
+        </select>
         {/* ordinamento */}
         <select
           value={props.sort}
