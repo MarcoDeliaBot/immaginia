@@ -66,6 +66,7 @@ export const en = {
   "ctx.fillImage.move": "Move image inside shape",
   "ctx.fillImage.move.hint": "Drag to reposition the image, then press Enter",
   "ctx.fillImage.remove": "Remove image fill",
+  "ctx.spell": "Spelling",
   "ctx.crop": "Crop shape",
   "ctx.crop.hint": "Adjust the rectangle, then press Enter to crop (Esc to cancel)",
   "ctx.cropRemove": "Remove crop",

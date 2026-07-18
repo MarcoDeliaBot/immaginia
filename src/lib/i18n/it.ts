@@ -67,6 +67,7 @@ export const it: Record<TranslationKey, string> = {
   "ctx.fillImage.move": "Sposta immagine nella forma",
   "ctx.fillImage.move.hint": "Trascina per riposizionare l'immagine, poi premi Invio",
   "ctx.fillImage.remove": "Rimuovi immagine di riempimento",
+  "ctx.spell": "Ortografia",
   "ctx.crop": "Ritaglia forma",
   "ctx.crop.hint": "Regola il rettangolo, poi premi Invio per ritagliare (Esc per annullare)",
   "ctx.cropRemove": "Rimuovi ritaglio",

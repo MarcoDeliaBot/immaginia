@@ -31,6 +31,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { useI18n } from "@/lib/i18n";
+import { getSpellFixes, applySpellFix } from "@/lib/spell-engine";
 
 interface EditorContextMenuProps {
   editor: Editor | undefined;
@@ -119,6 +120,11 @@ export const EditorContextMenu = ({
   }, [x, y, hasTarget, targetIsImage]);
   const style: React.CSSProperties = pos;
 
+  // Correzioni ortografiche per l'oggetto selezionato (motore già caricato
+  // dal canvas: qui si legge in sincrono, se non è pronto la sezione manca)
+  const spellTarget = editor?.canvas?.getActiveObject?.() as any;
+  const spellFixes = hasTarget && spellTarget ? getSpellFixes(spellTarget, 3) : [];
+
   return (
     <div
       ref={ref}
@@ -129,6 +135,37 @@ export const EditorContextMenu = ({
     >
       {hasTarget ? (
         <>
+          {spellFixes.length > 0 && (
+            <>
+              <div className="px-3.5 pt-1.5 pb-1 text-[13px] font-medium text-rose-600">
+                {t("ctx.spell")}
+              </div>
+              {spellFixes.map((f) => (
+                <button
+                  key={`${f.start}-${f.word}`}
+                  type="button"
+                  data-testid="ctx-spell-fix"
+                  onClick={() =>
+                    run(() => {
+                      if (editor?.canvas && spellTarget) {
+                        applySpellFix(editor.canvas, spellTarget, f);
+                      }
+                    })
+                  }
+                  className="w-full flex items-center gap-3 px-3.5 h-11 text-[15px] rounded-lg hover:bg-rose-50 transition text-left"
+                >
+                  <span className="line-through decoration-rose-400 text-slate-400 shrink-0">
+                    {f.word}
+                  </span>
+                  <span className="text-slate-400">→</span>
+                  <span className="font-medium text-slate-800 truncate">
+                    {f.suggestion}
+                  </span>
+                </button>
+              ))}
+              <Sep />
+            </>
+          )}
           <Row icon={Copy} label={t("ctx.copy")} kbd="Ctrl+C" onClick={() => editor?.onCopy()} />
           <Row icon={Clipboard} label={t("ctx.paste")} kbd="Ctrl+V" onClick={() => editor?.onPaste()} />
           <Row

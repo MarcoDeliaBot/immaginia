@@ -1309,3 +1309,38 @@ dettaglio errore c'è dal commit cf1ce30 → serve Ctrl+Shift+R).
    ricostruito ✓. Tutto OFFLINE. Test 12/12, build ok.
 NOTA per Marco se dopo Ctrl+Shift+R fallisse ANCORA: ora il messaggio
 include il dettaglio vero dopo il trattino — farselo mandare.
+
+## Fatto (18/7, trentatreesima) — CONTROLLO ORTOGRAFICO (la priorità dichiarata) ✅
+«Dovrebbe segnalare l'errore ortografico» ("ocn"→"con") — CONSEGNATO:
+1. **Motore** (src/lib/spell-engine.ts, chunk lazy — editor 465kB, nspell
+   NON nel bundle sync): bilingue IT/EN, dizionari SELF-HOSTATI in
+   /public/dict (pattern zero-CDN). COLPO DI SCENA LICENZE: dictionary-it
+   è GPL-3.0 → SCARTATO (regola #2). Italiano = an-array-of-italian-words
+   (MIT, 123.620 parole ORDINATE PER FREQUENZA) in una Map parola→rango;
+   inglese = Hunspell vero via nspell (MIT) + dictionary-en (MIT+BSD).
+   LICENSE.md di provenienza in public/dict.
+2. **Suggerimenti fatti in casa** (niente hunspell IT): varianti a
+   distanza-di-modifica 1 (cancellazioni/scambi/sostituzioni/inserzioni
+   con alfabeto accentato) filtrate sulla Map + punteggio: stessa
+   iniziale >> frequenza (il rango nella lista!) >> lunghezza vicina.
+   Così "Qusto"→"Questo" (batte Quito), "helo"→"hello" (batte elo),
+   "ocn"→"con".
+3. **Onda rossa stile Canva/Word**: disegnata in after:render sopra i
+   char-bounds (mapping offset→riga visiva via get2DCursorLocation,
+   grapheme-safe; parole a capo: segnata la prima riga). GOTCHA RISOLTO
+   (probe pixel): spessore/ampiezza vanno DIVISI per la scala schermo
+   (zoom×scala oggetto), altrimenti a zoom 0.4 l'onda è sub-pixel →
+   invisibile. Ora costante su schermo a ogni zoom.
+4. **Correzioni nel menu destro**: sezione "Ortografia" (righe rosa
+   "parola → suggerimento", max 3, testid ctx-spell-fix) → clic =
+   sostituzione con offset precisi + rescan + object:modified (autosave).
+5. Scansione: al load, su text:changed/object:added/object:modified
+   (debounce 350ms); salta sigle MAIUSCOLE ≤6, parole con cifre, <2
+   lettere; max 60 segnalazioni per oggetto.
+Test 10/10 (refusi IT trovati, frase pulita zero flag, EN helo/wrld,
+PIXEL ROSSI verificati sul canvas, menu con "Qusto → Questo", clic
+sostituisce, capitalizzazione conservata). tsc/build ok.
+GOTCHA TS: target es5 → niente \p{L} nei regex (classe Latin-1 esplicita)
+· nspell senza tipi → src/types/nspell.d.ts.
+Follow-up registrati: toggle on/off in Impostazioni · "Ignora parola"
+(dizionario utente in localStorage) · lingue extra.

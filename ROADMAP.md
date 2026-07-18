@@ -134,6 +134,13 @@ web** = pubblicazione di un progetto multi-pagina come sito (dominio
 immaginia.com già pronto); (c) idea HyperFrames (HTML→MP4) per motion
 graphics nello Studio Video V2. Ordine M6: Video V2 → Code → Siti.
 
+### ✍️ CONTROLLO ORTOGRAFICO ✅ (18/7 — era la priorità dichiarata)
+Bilingue IT/EN self-hostato (IT: 123k parole MIT per frequenza + motore
+suggerimenti in casa; EN: Hunspell/nspell MIT — il dizionario IT GPL è
+stato scartato per la regola licenze). Onda rossa stile Canva sotto i
+refusi (spessore costante a ogni zoom) + correzioni a un clic nel menu
+destro ("Qusto → Questo"). Follow-up: toggle in Impostazioni, "Ignora".
+
 ### 🧩 ELEMENTI — categorie ✅ (18/7)
 Chip bar navigabile (Tutte/Forme/Linee e frecce/Icone/Decori/Grafici/
 Tabelle) in cima alla sidebar Elementi, stile Canva.

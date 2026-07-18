@@ -243,6 +243,15 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     return () => window.removeEventListener("paste", onPaste);
   }, [editor]);
 
+  // Controllo ortografico (18/7, priorità Marco): motore lazy in chunk
+  // separato, dizionari self-hostati. Onde rosse + correzioni nel menu.
+  useEffect(() => {
+    if (!editor?.canvas) return;
+    import("@/lib/spell-engine")
+      .then((m) => m.attachSpellcheck(editor.canvas))
+      .catch(() => {});
+  }, [editor?.canvas]);
+
   // Hook di test (solo sviluppo): espone editor e fabric agli script
   // Playwright (anche il builder dei template built-in). In produzione
   // NODE_ENV è inlined a "production" → ramo morto, eliminato.
