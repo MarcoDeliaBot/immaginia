@@ -942,3 +942,22 @@ ce l'ha automatico. Test 4/4 + cartelle 5/5. DELLA FASE 2 RESTANO:
 selezione multipla con azioni in blocco, pagina Modelli navigabile.
 Poi: menu destro V2 → Fase 3 → Fase 4 (Gomma Magica MI-GAN).
 Il trigger ogni-8-ore resta come backstop (trig_01WL1Ko2W9pzXMgg4WYTmZpH).
+
+## Richieste di Marco (18/7) — APPUNTATE SUBITO, in ordine suo
+1. **Ritaglio shapes + immagini**: il crop IMMAGINI esiste già (utils/crop
+   CropController, #59). DA FARE: crop/maschera anche per le SHAPE
+   (clipPath rettangolare regolabile) e verificare che il crop immagini
+   sia raggiungibile/ovvio in toolbar. → Fase 3.
+2. **GRADIENTI per tutto** (testi, shape, simboli): pannello nel
+   fill-color sidebar — 12+ preset a 2 colori + colori custom + angolo,
+   via fabric.Gradient (attenzione al vecchio fix getActiveFillColor).
+   Serializzazione nativa fabric. → PROSSIMO GROSSO, Fase 3.
+3. **Ricerca nelle shape** → FATTA 18/7 (vedi sotto).
+4. **DB di shape gratuito**: usare react-icons GIÀ INSTALLATO come
+   database (migliaia di icone MIT: Tabler tb/, Bootstrap bs/, Feather
+   fi/, Heroicons hi2/, Lucide lu/ — SOLO set MIT/Apache, NO Game Icons
+   CC-BY senza attribuzione). Libreria ricercabile nel pannello Shapes,
+   render col flusso esistente renderToStaticMarkup→addSvgShape. → Fase 3,
+   subito dopo i gradienti.
+5. **Livelli: spostamento manuale** → FATTO 18/7 frecce ↑↓ (vedi sotto).
+   V2: drag & drop vero.
