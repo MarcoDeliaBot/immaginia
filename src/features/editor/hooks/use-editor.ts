@@ -332,6 +332,29 @@ const buildEditor = ({
     });
   };
 
+  // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
+  // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
+  // (~400px, sfondo bianco) per non appesantire il DB.
+  const getThumbnail = async (): Promise<string> => {
+    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
+    const pages = pagesRef.current.map((p) =>
+      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
+    );
+    const first = pages[0];
+    if (!first?.json) return "";
+    const { renderPageToPng } = await import(
+      "@/features/editor/utils/page-render"
+    );
+    const ws = getWorkspace();
+    const w = ws?.width ?? 900;
+    return renderPageToPng(first.json, {
+      multiplier: Math.min(1, 420 / w),
+      format: "jpeg",
+      quality: 0.78,
+      background: "#ffffff",
+    });
+  };
+
   // Modalità presentatore (V2): tutte le pagine come PNG per lo schermo
   // intero. La pagina attiva viene serializzata al volo (come savePptx).
   const getPresentationImages = async (): Promise<string[]> => {
@@ -694,6 +717,7 @@ const buildEditor = ({
     savePdf,
     savePptx,
     getPresentationImages,
+    getThumbnail,
     saveJson,
     loadJson,
     canUndo,

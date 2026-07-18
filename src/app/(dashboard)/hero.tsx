@@ -1,0 +1,106 @@
+"use client";
+
+// Dashboard V2 — hero stile "Che cosa vuoi creare oggi?" (Fase 1 del
+// percorso ANALISI-CANVA-2026): domanda, ricerca, scorciatoie formato.
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import {
+  FileText,
+  Instagram,
+  Loader2,
+  Presentation,
+  RectangleVertical,
+  Search,
+  Smartphone,
+  StickyNote,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+
+import { useCreateProject } from "@/features/projects/api/use-create-project";
+import { useI18n, TranslationKey } from "@/lib/i18n";
+import { Input } from "@/components/ui/input";
+
+interface HeroProps {
+  search: string;
+  onSearch: (value: string) => void;
+}
+
+interface Preset {
+  key: TranslationKey;
+  icon: LucideIcon;
+  w: number;
+  h: number;
+  color: string;
+}
+
+const PRESETS: Preset[] = [
+  { key: "dash.preset.post", icon: Instagram, w: 1080, h: 1080, color: "bg-pink-100 text-pink-600" },
+  { key: "dash.preset.story", icon: Smartphone, w: 1080, h: 1920, color: "bg-violet-100 text-violet-600" },
+  { key: "dash.preset.presentation", icon: Presentation, w: 1920, h: 1080, color: "bg-amber-100 text-amber-600" },
+  { key: "dash.preset.a4", icon: FileText, w: 794, h: 1123, color: "bg-sky-100 text-sky-600" },
+  { key: "dash.preset.poster", icon: RectangleVertical, w: 900, h: 1200, color: "bg-emerald-100 text-emerald-600" },
+  { key: "dash.preset.card", icon: StickyNote, w: 1200, h: 628, color: "bg-rose-100 text-rose-600" },
+];
+
+export const Hero = ({ search, onSearch }: HeroProps) => {
+  const { t } = useI18n();
+  const router = useRouter();
+  const mutation = useCreateProject();
+  const [creating, setCreating] = useState<string | null>(null);
+
+  const create = (preset: Preset) => {
+    if (mutation.isPending) return;
+    setCreating(preset.key);
+    mutation.mutate(
+      { name: t("dash.untitled"), json: "", width: preset.w, height: preset.h },
+      {
+        onSuccess: ({ data }) => router.push(`/editor/${data.id}`),
+        onError: () => setCreating(null),
+      },
+    );
+  };
+
+  return (
+    <div className="rounded-2xl overflow-hidden grad-magia relative">
+      <div className="px-6 pt-10 pb-8 md:pt-14 md:pb-10 flex flex-col items-center text-center">
+        <h1 className="text-2xl md:text-4xl font-bold text-white drop-shadow-sm">
+          {t("dash.hero.title")}
+        </h1>
+        <div className="mt-6 w-full max-w-xl relative">
+          <Search className="size-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={search}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder={t("dash.hero.search")}
+            className="pl-10 h-11 rounded-full bg-white shadow-md border-0 focus-visible:ring-2 focus-visible:ring-white/70"
+            data-testid="dash-search"
+          />
+        </div>
+        {/* scorciatoie formato: un clic = editor già del formato giusto */}
+        <div className="mt-7 flex flex-wrap justify-center gap-4 md:gap-6" data-testid="dash-presets">
+          {PRESETS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              onClick={() => create(p)}
+              className="group flex flex-col items-center gap-1.5 w-[76px]"
+            >
+              <span
+                className={`size-12 rounded-2xl ${p.color} flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:shadow-md bg-white/95`}
+              >
+                {creating === p.key ? (
+                  <Loader2 className="size-5 animate-spin" />
+                ) : (
+                  <p.icon className="size-5" />
+                )}
+              </span>
+              <span className="text-[11px] leading-tight text-white/90 font-medium">
+                {t(p.key)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};

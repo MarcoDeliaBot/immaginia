@@ -116,23 +116,38 @@ const app = new Hono()
       z.object({
         page: z.coerce.number(),
         limit: z.coerce.number(),
+        // Dashboard V2: ordinamento + archivio
+        sort: z.enum(["recent", "oldest", "name"]).optional(),
+        archived: z.enum(["0", "1"]).optional(),
       }),
     ),
     async (c) => {
       const auth = c.get("authUser");
-      const { page, limit } = c.req.valid("query");
+      const { page, limit, sort, archived } = c.req.valid("query");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
       }
 
+      const order =
+        sort === "name"
+          ? asc(projects.name)
+          : sort === "oldest"
+            ? asc(projects.updatedAt)
+            : desc(projects.updatedAt);
+
       const data = await db
         .select()
         .from(projects)
-        .where(eq(projects.userId, auth.token.id))
+        .where(
+          and(
+            eq(projects.userId, auth.token.id),
+            eq(projects.archived, archived === "1"),
+          ),
+        )
         .limit(limit)
         .offset((page - 1) * limit)
-        .orderBy(desc(projects.updatedAt))
+        .orderBy(order)
 
       return c.json({
         data,

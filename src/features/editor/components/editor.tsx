@@ -50,15 +50,25 @@ interface EditorProps {
 export const Editor = ({ initialData, demo }: EditorProps) => {
   const { mutate } = useUpdateProject(initialData.id);
 
+  // Dashboard V2: a ogni salvataggio va anche l'ANTEPRIMA (pagina 1) del
+  // progetto. editorRef evita la closure stantia dentro il debounce.
+  const editorRef = useRef<any>(undefined);
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSave = useCallback(
     debounce(
-      (values: { 
+      async (values: {
         json: string,
         height: number,
         width: number,
       }) => {
-        mutate(values);
+        const thumbnailUrl = await editorRef.current
+          ?.getThumbnail?.()
+          .catch(() => "");
+        mutate({
+          ...values,
+          ...(thumbnailUrl ? { thumbnailUrl } : {}),
+        });
     },
     500
   ), [mutate]);
@@ -78,6 +88,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     clearSelectionCallback: onClearSelection,
     saveCallback: debouncedSave,
   });
+  editorRef.current = editor;
 
   const onChangeActiveTool = useCallback((tool: ActiveTool) => {
     if (tool === "draw") {

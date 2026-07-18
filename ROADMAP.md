@@ -37,7 +37,12 @@ Area Business (team/cartelle), cronologia versioni, tema scuro, video.
 - #76 **Cornici porta-foto** (8 sagome + lettere A-Z + cifre 0-9)
 - #77 **Preset di testo** (10 stili pronti) + menu Esporta ridisegnato stile Canva
 - #78 **QR stilizzati** (4 stili punti + cornici "SCAN ME" carta/badge, logo al centro)
-- Tasto **Nuovo progetto** nel menu File (17/7)
+- Tasto **Nuovo progetto** nel menu File + in barra (17/7)
+- **Dashboard V2** (17/7, Fase 1 di `docs/ANALISI-CANVA-2026.md`):
+  **anteprime vere** dei progetti (generate a ogni salvataggio), hero
+  "Che cosa vuoi creare oggi?" con ricerca + 6 scorciatoie formato,
+  griglia/lista, ordinamento (recenti/A-Z/vecchi), **Archivia/Ripristina**,
+  rinomina e duplica dalla card. Prossima: cartelle (Fase 2, DB già pronto)
 
 ### AI (tutte gratuite: HF FLUX + OpenRouter :free)
 - Generazione immagini AI · Scrivi il testo · Riscrivi e migliora · #29 Traduci

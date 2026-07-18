@@ -25,10 +25,18 @@ export const loadStaticPage = (
     },
   );
 
-/** PNG (dataURL) della pagina ritagliata sul workspace. "" se pagina vuota. */
+/** Immagine (dataURL) della pagina ritagliata sul workspace. "" se vuota. */
 export const renderPageToPng = async (
   json: string,
-  opts: { multiplier?: number; fallbackW?: number; fallbackH?: number } = {},
+  opts: {
+    multiplier?: number;
+    fallbackW?: number;
+    fallbackH?: number;
+    format?: "png" | "jpeg";
+    quality?: number;
+    /** Sfondo dietro alle zone trasparenti (per i JPEG: obbligatorio). */
+    background?: string;
+  } = {},
 ): Promise<string> => {
   const { sc, ws } = await loadStaticPage(
     json,
@@ -39,12 +47,17 @@ export const renderPageToPng = async (
     sc.dispose();
     return "";
   }
+  if (opts.background) {
+    sc.setBackgroundColor(opts.background, () => {});
+    sc.renderAll();
+  }
   const dataUrl = sc.toDataURL({
     left: ws.left ?? 0,
     top: ws.top ?? 0,
     width: ws.getScaledWidth(),
     height: ws.getScaledHeight(),
-    format: "png",
+    format: opts.format ?? "png",
+    quality: opts.quality ?? 1,
     multiplier: opts.multiplier ?? 1,
   });
   sc.dispose();

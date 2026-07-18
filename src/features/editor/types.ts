@@ -299,6 +299,7 @@ export interface Editor {
   savePdf: (filename?: string, variant?: "standard" | "stampa") => void;
   savePptx: (filename?: string) => Promise<void>;
   getPresentationImages: () => Promise<string[]>;
+  getThumbnail: () => Promise<string>;
   saveJson: (filename?: string) => void;
   loadJson: (json: string) => void;
   // Griglia, guide, righelli (#55)

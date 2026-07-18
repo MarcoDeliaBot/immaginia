@@ -108,8 +108,21 @@ export const projects = pgTable("project", {
   thumbnailUrl: text("thumbnailUrl"),
   isTemplate: boolean("isTemplate"),
   isPro: boolean("isPro"),
+  // Dashboard V2 (Fase 1-2 del percorso in docs/ANALISI-CANVA-2026.md)
+  archived: boolean("archived").notNull().default(false),
+  folderId: text("folderId"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull(),
+});
+
+// Cartelle progetti (Fase 2; la tabella nasce già con la migrazione Fase 1)
+export const folders = pgTable("folder", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  name: text("name").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
 export const projectsRelations = relations(projects, ({ one }) => ({

@@ -760,6 +760,34 @@ Marco ha scelto l'ordine roadmap: 1) Elements decorativi, 2) Presentazioni V2.
    10/10. Build ok. NOTA test: i vecchi test con "6 pagine" deck sono stati
    aggiornati a 8.
 
+## Fatto (17/7/2026, quinta sessione) — ANALISI CANVA + Dashboard V2
+Marco (arrabbiato, con ragione): dashboard senza anteprime ("non so che
+cos'è un 900×1200 di 8 ore fa"), senza ordinamento/gruppi/archivio, brutta.
+Ha chiesto: STUDIARE Canva a fondo PRIMA di scrivere codice.
+1. **docs/ANALISI-CANVA-2026.md**: studio completo (home, organizzazione
+   progetti, suite 2026, princìpi grafici) + PERCORSO IN 5 FASI. Tenerlo
+   come bussola UX. Fase 1 fatta; prossime: cartelle/cestino/star (Fase 2),
+   polish editor (3), parità Magic Studio (4), piattaforma (5).
+2. **Dashboard V2 (Fase 1)**:
+   - Anteprime: editor.getThumbnail() (pagina 1, JPEG ~420px bianco) inviata
+     nel debouncedSave → project.thumbnailUrl (colonna GIÀ esistente, zero
+     migrazione). I progetti vecchi si "accendono" al primo salvataggio.
+   - Migrazione one-shot ESEGUITA in produzione (17/7, rotta poi rimossa):
+     project.archived (bool default false), project.folderId, tabella
+     folder — la Fase 2 NON avrà bisogno di migrazioni.
+   - API lista: sort=recent|oldest|name + archived=0|1.
+   - UI: hero.tsx (grad-magia, ricerca, 6 preset formato che creano il
+     progetto col formato giusto), projects-view.tsx (PURA, testabile:
+     card con anteprima, hover menu ⋯ Rinomina/Duplica/Archivia/Elimina,
+     rinomina inline, griglia/lista, tab Attivi/Archiviati, skeleton,
+     empty state), projects-section.tsx (cablaggio), dashboard-client.tsx.
+   - TEST senza DB: /dev/dashboard-preview (NODE_ENV=development, 404 in
+     prod) con dati finti → Playwright 11/11 stabile ×2 + regressione
+     editor 13/13 + decori 10/10. GOTCHA test: 'text=Archive' matcha anche
+     il tab "Archived" → usare [role="menuitem"].
+   - NOTA: ricerca client-side sulle pagine caricate (V1); server-side in
+     Fase 2 se serve.
+
 ## Prossimi task (in ordine consigliato)
 - **Verifica sul sito live**: multi-pagina — crea qualche pagina in un
   progetto vero (non /demo), ricarica il browser, conferma che il

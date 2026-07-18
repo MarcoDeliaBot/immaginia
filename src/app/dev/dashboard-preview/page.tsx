@@ -1,0 +1,108 @@
+"use client";
+
+// SOLO SVILUPPO: anteprima della Dashboard V2 con dati finti, per testare
+// UI/UX in sandbox dove il database Neon non è raggiungibile.
+// In produzione risponde 404.
+import { notFound } from "next/navigation";
+import { useState } from "react";
+
+import { Hero } from "@/app/(dashboard)/hero";
+import {
+  ProjectsView,
+  ProjectItem,
+  ViewMode,
+  SortMode,
+  TabMode,
+} from "@/app/(dashboard)/projects-view";
+
+// mini-anteprime SVG inline (data URL) per simulare le thumbnail vere
+const svgThumb = (bg: string, fg: string, label: string, w = 300, h = 400) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${bg}"/><circle cx="${w * 0.72}" cy="${h * 0.24}" r="${w * 0.3}" fill="${fg}" opacity="0.85"/><rect x="${w * 0.08}" y="${h * 0.55}" width="${w * 0.6}" height="${h * 0.07}" rx="6" fill="#ffffff"/><rect x="${w * 0.08}" y="${h * 0.67}" width="${w * 0.42}" height="${h * 0.05}" rx="5" fill="#ffffff" opacity="0.7"/><text x="${w * 0.08}" y="${h * 0.3}" font-family="sans-serif" font-weight="bold" font-size="${h * 0.09}" fill="#fff">${label}</text></svg>`,
+  )}`;
+
+const NOW = Date.now();
+const mk = (
+  id: string,
+  name: string,
+  w: number,
+  h: number,
+  hoursAgo: number,
+  thumb: string | null,
+  archived = false,
+): ProjectItem => ({
+  id,
+  name,
+  width: w,
+  height: h,
+  thumbnailUrl: thumb,
+  archived,
+  updatedAt: new Date(NOW - hoursAgo * 3600_000),
+});
+
+const FAKE: ProjectItem[] = [
+  mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")),
+  mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)),
+  mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)),
+  mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)),
+  mk("5", "Progetto senza titolo", 900, 1200, 30, null),
+  mk("6", "Menu ristorante", 794, 1123, 50, svgThumb("#7F1D1D", "#FCA5A5", "MENU")),
+  mk("7", "Biglietto auguri", 1200, 628, 90, null),
+  mk("8", "Vecchio volantino", 900, 1200, 200, svgThumb("#1E3A5F", "#93C5FD", "OLD"), true),
+];
+
+export default function DashboardPreview() {
+  if (process.env.NODE_ENV !== "development") notFound();
+
+  const [search, setSearch] = useState("");
+  const [view, setView] = useState<ViewMode>("grid");
+  const [sort, setSort] = useState<SortMode>("recent");
+  const [tab, setTab] = useState<TabMode>("active");
+  const [items, setItems] = useState(FAKE);
+
+  const q = search.trim().toLowerCase();
+  const shown = items
+    .filter((p) => !!p.archived === (tab === "archived"))
+    .filter((p) => !q || p.name.toLowerCase().includes(q))
+    .sort((a, b) =>
+      sort === "name"
+        ? a.name.localeCompare(b.name)
+        : sort === "oldest"
+          ? +new Date(a.updatedAt) - +new Date(b.updatedAt)
+          : +new Date(b.updatedAt) - +new Date(a.updatedAt),
+    );
+
+  return (
+    <div className="flex flex-col space-y-8 max-w-screen-xl mx-auto p-6 pb-10 bg-muted min-h-screen">
+      <Hero search={search} onSearch={setSearch} />
+      <ProjectsView
+        items={shown}
+        view={view}
+        onViewChange={setView}
+        sort={sort}
+        onSortChange={setSort}
+        tab={tab}
+        onTabChange={setTab}
+        searchActive={!!q}
+        onOpen={() => {}}
+        onDuplicate={(id) => {
+          const src = items.find((p) => p.id === id);
+          if (src)
+            setItems((prev) => [
+              { ...src, id: `${id}-copy`, name: `${src.name} (copy)` },
+              ...prev,
+            ]);
+        }}
+        onDelete={(id) => setItems((prev) => prev.filter((p) => p.id !== id))}
+        onRename={(id, name) =>
+          setItems((prev) => prev.map((p) => (p.id === id ? { ...p, name } : p)))
+        }
+        onArchive={(id, archived) =>
+          setItems((prev) =>
+            prev.map((p) => (p.id === id ? { ...p, archived } : p)),
+          )
+        }
+      />
+    </div>
+  );
+}

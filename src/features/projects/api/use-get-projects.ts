@@ -5,16 +5,27 @@ import { client } from "@/lib/hono";
 
 export type ResponseType = InferResponseType<typeof client.api.projects["$get"], 200>;
 
-export const useGetProjects = () => {
+export type ProjectsSort = "recent" | "oldest" | "name";
+
+interface Options {
+  sort?: ProjectsSort;
+  archived?: boolean;
+  limit?: number;
+}
+
+export const useGetProjects = (opts: Options = {}) => {
+  const { sort = "recent", archived = false, limit = 20 } = opts;
   const query = useInfiniteQuery<ResponseType, Error>({
     initialPageParam: 1,
     getNextPageParam: (lastPage) => lastPage.nextPage,
-    queryKey: ["projects"],
+    queryKey: ["projects", { sort, archived }],
     queryFn: async ({ pageParam }) => {
       const response = await client.api.projects.$get({
         query: {
           page: (pageParam as number).toString(),
-          limit: "5",
+          limit: limit.toString(),
+          sort,
+          archived: archived ? "1" : "0",
         },
       });
 
