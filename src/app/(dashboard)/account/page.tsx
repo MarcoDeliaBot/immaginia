@@ -15,6 +15,7 @@ import { toast } from "sonner";
 import {
   Camera,
   Check,
+  ChevronDown,
   CreditCard,
   Crown,
   Globe,
@@ -124,6 +125,9 @@ const AccountPage = () => {
   const initialHandle = useRef("");
   const [handleState, setHandleState] =
     useState<"idle" | "checking" | "ok" | "taken" | "format" | "reserved">("idle");
+  // lingua: menu a tendina (Marco 19/7) invece della griglia
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
 
   // prefill dal server (tutti i campi veri dal DB, non dal token)
   useEffect(() => {
@@ -248,7 +252,19 @@ const AccountPage = () => {
     return a;
   })();
 
+  // chiudi il menu lingua al click fuori
+  useEffect(() => {
+    if (!langOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (langRef.current && !langRef.current.contains(e.target as Node))
+        setLangOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    return () => document.removeEventListener("mousedown", onDown);
+  }, [langOpen]);
+
   const initial = (firstName || email || "?").charAt(0).toUpperCase();
+  const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
   return (
     <div className="mx-auto max-w-3xl space-y-8">
@@ -621,28 +637,49 @@ const AccountPage = () => {
           <Globe className="size-5 text-primary" />
           {t("account.language")}
         </h2>
-        <div
-          data-testid="account-langs"
-          className="grid grid-cols-2 gap-2 sm:grid-cols-3"
-        >
-          {LANGUAGES.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              data-testid={`account-lang-${l.code}`}
-              onClick={() => setLang(l.code)}
-              className={cn(
-                "flex items-center gap-2.5 rounded-xl border px-3 h-11 text-[14px] text-left transition",
-                lang === l.code
-                  ? "border-primary bg-primary/5 font-medium text-primary"
-                  : "hover:bg-slate-50",
-              )}
+        {/* menu a tendina (Marco 19/7): mostra la lingua corrente, si apre
+            in una lista scrollabile con bandiere */}
+        <div ref={langRef} data-testid="account-langs" className="relative max-w-sm">
+          <button
+            type="button"
+            data-testid="lang-dropdown"
+            onClick={() => setLangOpen((o) => !o)}
+            className="flex w-full items-center gap-2.5 rounded-xl border bg-white px-3 h-11 text-[15px] transition hover:border-primary/50"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={currentLang.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+            <span className="flex-1 text-left font-medium">{currentLang.label}</span>
+            <ChevronDown className={cn("size-4 text-muted-foreground transition", langOpen && "rotate-180")} />
+          </button>
+          {langOpen && (
+            <div
+              data-testid="lang-menu"
+              className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[320px] overflow-y-auto rounded-xl border bg-white p-1.5 shadow-xl"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
-              <span className="truncate">{l.label}</span>
-            </button>
-          ))}
+              {LANGUAGES.map((l) => (
+                <button
+                  key={l.code}
+                  type="button"
+                  data-testid={`account-lang-${l.code}`}
+                  onClick={() => {
+                    setLang(l.code);
+                    setLangOpen(false);
+                  }}
+                  className={cn(
+                    "flex w-full items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
+                    lang === l.code
+                      ? "bg-primary/5 font-medium text-primary"
+                      : "hover:bg-slate-100",
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={l.flagSrc} alt="" className="h-4 w-6 shrink-0 rounded-sm object-cover" />
+                  <span className="flex-1 truncate">{l.label}</span>
+                  {lang === l.code && <Check className="size-4 text-primary" />}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

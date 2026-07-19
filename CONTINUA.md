@@ -2625,3 +2625,14 @@ DECISIONE registrata: gating social <14 NON applicato ora (il social non
 c'è); la data si salva, l'avviso informa. Il blocco vero arriverà con S1.
 PROSSIMO: verifica email (emailVerified da attivare, serve SMTP 🔑) prima
 del social; poi Fase S1 (profili pubblici + /esplora).
+
+## Fatto (19/7, settantaquattresima) — Lingua in /account: menu a tendina
+Marco: "In account la lingua devi mettere in un menu a tendina."
+La sezione Lingua era una GRIGLIA di 32 bottoni → ora è un DROPDOWN
+(stesso pattern dell'editor): bottone con bandiera+lingua corrente+chevron;
+al click lista scrollabile (max-h 320, z-50) con le 32 lingue (bandiera SVG
++ nome + spunta sull'attiva); scelta → setLang + chiude; click-fuori chiude
+(mousedown listener su ref). Testid: lang-dropdown, lang-menu, account-lang-
+<code> (mantenuto → test esistenti ok). Zero nuove chiavi i18n.
+Test 8/8: chiuso a riposo, mostra lingua corrente, aperto=32 con bandiere,
+scelta IT cambia+chiude, click-fuori chiude. Screenshot ok. Build+deploy.
