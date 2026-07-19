@@ -110,5 +110,36 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       canvas?.setActiveObject(new fabric.ActiveSelection(allObjects, { canvas }));
       canvas?.renderAll();
     }
+
+    // Ctrl+D = duplica (identico al menu tasto destro)
+    if (isCtrlKey && event.key.toLowerCase() === "d") {
+      event.preventDefault();
+      copy();
+      paste();
+    }
+
+    // ── Ordine dei livelli — standard condiviso Canva/Figma/Photoshop ──
+    // Ctrl+]  porta avanti · Ctrl+[  porta indietro
+    // Ctrl+Alt+]  primo piano · Ctrl+Alt+[  secondo piano
+    // (uso event.code così funziona anche su layout non-US, dove Alt può
+    //  cambiare il carattere prodotto dal tasto).
+    const isBracketRight =
+      event.code === "BracketRight" || event.key === "]";
+    const isBracketLeft = event.code === "BracketLeft" || event.key === "[";
+    if (isCtrlKey && (isBracketRight || isBracketLeft) && canvas) {
+      event.preventDefault();
+      const clip = canvas.getObjects().find((o) => o.name === "clip");
+      const objs = canvas.getActiveObjects();
+      objs.forEach((o) => {
+        if (isBracketRight) {
+          event.altKey ? canvas.bringToFront(o) : canvas.bringForward(o);
+        } else {
+          event.altKey ? canvas.sendToBack(o) : canvas.sendBackwards(o);
+        }
+      });
+      clip?.sendToBack(); // il foglio resta sempre in fondo
+      canvas.renderAll();
+      if (objs.length) save();
+    }
   });
 };

@@ -152,9 +152,61 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     if (tool === activeTool) {
       return setActiveTool("select");
     }
-    
+
     setActiveTool(tool);
   }, [activeTool, editor]);
+
+  // ── Scorciatoie da tastiera per strumenti/pannelli (Marco 19/7) ──────────
+  // Le combinazioni con Ctrl (annulla, copia, ordine livelli…) vivono in
+  // use-hotkeys. Qui stanno i tasti "strumento" a lettera singola stile
+  // Canva/Photoshop, con le stesse difese: mai mentre si digita in un campo
+  // o si edita un testo sul foglio. Alt+1 apre i Livelli (come nel menu destro).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey) return; // le combo Ctrl le gestisce use-hotkeys
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (["INPUT", "TEXTAREA"].includes(target.tagName) ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      // non intromettersi mentre si scrive dentro un testo del foglio
+      const active = editor?.canvas?.getActiveObject() as any;
+      if (active?.isEditing) return;
+
+      // Alt+1 → pannello Livelli
+      if (e.altKey && e.key === "1") {
+        e.preventDefault();
+        onChangeActiveTool("layers");
+        return;
+      }
+      if (e.altKey) return; // altre combinazioni Alt: non nostre
+
+      switch (e.key.toLowerCase()) {
+        case "v": // strumento selezione (sposta)
+          onChangeActiveTool("select");
+          break;
+        case "t": // testo
+          onChangeActiveTool("text");
+          break;
+        case "r": // rettangolo
+          editor?.addRectangle();
+          break;
+        case "c": // cerchio
+          editor?.addCircle();
+          break;
+        case "l": // linea
+          editor?.addLine();
+          break;
+        default:
+          return;
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [editor, onChangeActiveTool]);
 
   // ── Incolla di SISTEMA (Ctrl+V come Canva): immagini e testo copiati
   // ovunque finiscono sul foglio; il marcatore riconosce le copie interne.
@@ -474,6 +526,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
               hasTarget={ctxMenu.hasTarget}
               targetIsImage={ctxMenu.targetIsImage}
               onClose={() => setCtxMenu(null)}
+              onShowLayers={() => onChangeActiveTool("layers")}
             />
           )}
           <PageStrip editor={editor} />

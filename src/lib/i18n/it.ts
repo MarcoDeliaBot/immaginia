@@ -938,4 +938,10 @@ export const it: Record<TranslationKey, string> = {
   "account.website": "Sito web",
   "account.links": "Link social (fino a 3)",
   "account.birthInvalid": "Data di nascita non valida.",
+  "ctx.bringToFront": "Porta in primo piano",
+  "ctx.sendToBack": "Porta in secondo piano",
+  "ctx.showLayers": "Mostra livelli",
+  "props.border": "Bordo",
+  "props.border.color": "Colore bordo",
+  "props.border.width": "Spessore",
 };

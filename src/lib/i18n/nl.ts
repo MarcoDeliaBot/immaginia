@@ -938,4 +938,10 @@ export const nl: Record<TranslationKey, string> = {
   "account.website": "Website",
   "account.links": "Sociale links (max. 3)",
   "account.birthInvalid": "Ongeldige geboortedatum.",
+  "ctx.bringToFront": "Naar voren halen",
+  "ctx.sendToBack": "Naar achteren sturen",
+  "ctx.showLayers": "Lagen tonen",
+  "props.border": "Rand",
+  "props.border.color": "Randkleur",
+  "props.border.width": "Dikte",
 };

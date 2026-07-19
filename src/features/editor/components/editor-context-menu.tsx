@@ -13,12 +13,15 @@ import {
   AlignStartHorizontal,
   AlignStartVertical,
   ArrowDown,
+  ArrowDownToLine,
   ArrowUp,
+  ArrowUpToLine,
   Clipboard,
   Copy,
   Crop,
   Group,
   ImageIcon,
+  Layers,
   Lock,
   Move,
   Paintbrush,
@@ -42,6 +45,8 @@ interface EditorContextMenuProps {
   hasTarget: boolean;
   targetIsImage: boolean;
   onClose: () => void;
+  /** apre il pannello Livelli (Marco 19/7: "Mostra livelli" come Canva) */
+  onShowLayers?: () => void;
 }
 
 export const EditorContextMenu = ({
@@ -51,6 +56,7 @@ export const EditorContextMenu = ({
   hasTarget,
   targetIsImage,
   onClose,
+  onShowLayers,
 }: EditorContextMenuProps) => {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
@@ -223,8 +229,44 @@ export const EditorContextMenu = ({
             ))}
           </div>
           <Sep />
-          <Row icon={ArrowUp} label={t("ctx.bringForward")} onClick={() => editor?.bringForward()} />
-          <Row icon={ArrowDown} label={t("ctx.sendBackwards")} onClick={() => editor?.sendBackwards()} />
+          {/* Ordine livelli — 4 azioni + scorciatoie come Canva (Marco 19/7) */}
+          <Row
+            icon={ArrowUpToLine}
+            label={t("ctx.bringToFront")}
+            kbd="Ctrl+Alt+]"
+            testid="ctx-bring-front"
+            onClick={() => editor?.bringToFront()}
+          />
+          <Row
+            icon={ArrowUp}
+            label={t("ctx.bringForward")}
+            kbd="Ctrl+]"
+            testid="ctx-bring-forward"
+            onClick={() => editor?.bringForward()}
+          />
+          <Row
+            icon={ArrowDown}
+            label={t("ctx.sendBackwards")}
+            kbd="Ctrl+["
+            testid="ctx-send-backward"
+            onClick={() => editor?.sendBackwards()}
+          />
+          <Row
+            icon={ArrowDownToLine}
+            label={t("ctx.sendToBack")}
+            kbd="Ctrl+Alt+["
+            testid="ctx-send-back"
+            onClick={() => editor?.sendToBack()}
+          />
+          {onShowLayers && (
+            <Row
+              icon={Layers}
+              label={t("ctx.showLayers")}
+              kbd="Alt+1"
+              testid="ctx-show-layers"
+              onClick={() => onShowLayers()}
+            />
+          )}
           <Sep />
           {(() => {
             const act = editor?.canvas.getActiveObject() as any;

@@ -938,4 +938,10 @@ export const fi: Record<TranslationKey, string> = {
   "account.website": "Verkkosivu",
   "account.links": "Sosiaaliset linkit (enintään 3)",
   "account.birthInvalid": "Virheellinen syntymäaika.",
+  "ctx.bringToFront": "Tuo eteen",
+  "ctx.sendToBack": "Vie taakse",
+  "ctx.showLayers": "Näytä tasot",
+  "props.border": "Reuna",
+  "props.border.color": "Reunan väri",
+  "props.border.width": "Paksuus",
 };

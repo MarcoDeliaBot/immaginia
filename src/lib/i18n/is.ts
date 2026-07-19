@@ -938,4 +938,10 @@ export const is: Record<TranslationKey, string> = {
   "account.website": "Vefsíða",
   "account.links": "Samfélagstenglar (allt að 3)",
   "account.birthInvalid": "Ógildur fæðingardagur.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

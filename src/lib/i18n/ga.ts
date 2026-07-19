@@ -938,4 +938,10 @@ export const ga: Record<TranslationKey, string> = {
   "account.website": "Suíomh gréasáin",
   "account.links": "Naisc shóisialta (suas le 3)",
   "account.birthInvalid": "Dáta breithe neamhbhailí.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

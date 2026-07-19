@@ -938,4 +938,10 @@ export const sl: Record<TranslationKey, string> = {
   "account.website": "Spletno mesto",
   "account.links": "Družabne povezave (do 3)",
   "account.birthInvalid": "Neveljaven datum rojstva.",
+  "ctx.bringToFront": "Premakni naprej",
+  "ctx.sendToBack": "Premakni nazaj",
+  "ctx.showLayers": "Pokaži plasti",
+  "props.border": "Obroba",
+  "props.border.color": "Barva obrobe",
+  "props.border.width": "Debelina",
 };

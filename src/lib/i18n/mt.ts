@@ -938,4 +938,10 @@ export const mt: Record<TranslationKey, string> = {
   "account.website": "Websajt",
   "account.links": "Links soċjali (sa 3)",
   "account.birthInvalid": "Data tat-twelid mhux valida.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

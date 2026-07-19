@@ -938,4 +938,10 @@ export const da: Record<TranslationKey, string> = {
   "account.website": "Websted",
   "account.links": "Sociale links (op til 3)",
   "account.birthInvalid": "Ugyldig fødselsdato.",
+  "ctx.bringToFront": "Flyt forrest",
+  "ctx.sendToBack": "Flyt bagerst",
+  "ctx.showLayers": "Vis lag",
+  "props.border": "Kant",
+  "props.border.color": "Kantfarve",
+  "props.border.width": "Tykkelse",
 };

@@ -938,4 +938,10 @@ export const ro: Record<TranslationKey, string> = {
   "account.website": "Site web",
   "account.links": "Linkuri sociale (până la 3)",
   "account.birthInvalid": "Dată de naștere invalidă.",
+  "ctx.bringToFront": "Adu în față",
+  "ctx.sendToBack": "Trimite în spate",
+  "ctx.showLayers": "Arată straturile",
+  "props.border": "Contur",
+  "props.border.color": "Culoare contur",
+  "props.border.width": "Grosime",
 };

@@ -630,6 +630,13 @@ export const PropertiesPanel = ({
             </div>
           </div>
 
+          {/* ── Bordo (contorno): colore + spessore — forme e linee, mai
+              testo o immagini (Marco 19/7). Le forme nascono SENZA bordo:
+              qui se ne aggiunge uno a piacere ── */}
+          {!isText(selected.type) && selected.type !== "image" && (
+            <BorderSection editor={editor} selected={selected} />
+          )}
+
           <div className="space-y-2">
             <SliderField
               label={t("toolbar.opacity")}
@@ -1065,6 +1072,124 @@ export const PropertiesPanel = ({
         </div>
       )}
     </aside>
+  );
+};
+
+// ── BORDO delle forme (Marco 19/7): le forme nascono senza contorno; qui
+// se ne aggiunge uno con spessore (0 = nessun bordo) e colore. Legge lo
+// stato REALE dell'oggetto selezionato (getActiveStrokeWidth/Color). Per il
+// testo il "bordo" non si applica: la sezione non viene mostrata. ───────────
+const BORDER_SWATCHES = [
+  "#1A1533",
+  "#FFFFFF",
+  "#7C3AED",
+  "#FFB13D",
+  "#EF4444",
+  "#2BC48A",
+  "#3B82F6",
+  "#94A3B8",
+];
+
+const BorderSection = ({
+  editor,
+  selected,
+}: {
+  editor: Editor | undefined;
+  selected: any;
+}) => {
+  const { t } = useI18n();
+  const [width, setWidth] = useState(0);
+  const [color, setColor] = useState("#1A1533");
+  const [pickerOpen, setPickerOpen] = useState(false);
+
+  useEffect(() => {
+    setWidth(Math.round(editor?.getActiveStrokeWidth?.() ?? 0));
+    const c = editor?.getActiveStrokeColor?.();
+    setColor(c && c !== "rgba(0,0,0,0)" ? c : "#1A1533");
+    setPickerOpen(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  const commit = () => editor?.canvas.fire("object:modified", {});
+
+  const applyWidth = (v: number) => {
+    setWidth(v);
+    editor?.changeStrokeWidth(v);
+  };
+  const applyColor = (c: string) => {
+    setColor(c);
+    editor?.changeStrokeColor(c);
+    // dare un bordo un colore ma spessore 0 non si vedrebbe: se è 0, alzalo
+    if ((editor?.getActiveStrokeWidth?.() ?? 0) === 0) applyWidth(4);
+  };
+
+  return (
+    <div className="space-y-3" data-testid="border-section">
+      <h4 className="text-[13px] font-semibold text-slate-700">
+        {t("props.border")}
+      </h4>
+      <SliderField
+        label={t("props.border.width")}
+        value={width}
+        min={0}
+        max={40}
+        suffix="px"
+        testid="border-width"
+        onChange={applyWidth}
+        onCommit={commit}
+      />
+      {width > 0 && (
+        <div className="space-y-2">
+          <button
+            type="button"
+            data-testid="border-color-current"
+            onClick={() => setPickerOpen((o) => !o)}
+            className="flex w-full items-center gap-2.5 rounded-lg border p-2 text-left transition hover:border-primary/50"
+          >
+            <span
+              className="size-9 shrink-0 rounded-md ring-1 ring-inset ring-black/10"
+              style={{ background: color }}
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[13px] font-medium text-slate-700">
+                {t("props.border.color")}
+              </span>
+              <span className="block truncate text-[12px] text-muted-foreground">
+                {color}
+              </span>
+            </span>
+            <ChevronDown
+              className={cn(
+                "size-4 shrink-0 text-muted-foreground transition",
+                pickerOpen && "rotate-180",
+              )}
+            />
+          </button>
+
+          {pickerOpen && (
+            <div data-testid="border-picker">
+              <ColorPicker value={color} onChange={applyColor} />
+            </div>
+          )}
+
+          <div className="flex flex-wrap gap-2">
+            {BORDER_SWATCHES.map((c) => (
+              <button
+                key={c}
+                onClick={() => applyColor(c)}
+                aria-label={c}
+                data-testid={`border-swatch-${c}`}
+                style={{ background: c }}
+                className={cn(
+                  "size-7 rounded-md ring-1 ring-inset ring-black/10 transition hover:scale-110",
+                  color.toLowerCase() === c.toLowerCase() && "ring-2 ring-primary",
+                )}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

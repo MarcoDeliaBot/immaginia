@@ -938,4 +938,10 @@ export const lt: Record<TranslationKey, string> = {
   "account.website": "Svetainė",
   "account.links": "Socialinės nuorodos (iki 3)",
   "account.birthInvalid": "Neteisinga gimimo data.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

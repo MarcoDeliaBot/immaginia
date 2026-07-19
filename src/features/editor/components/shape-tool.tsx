@@ -7,16 +7,22 @@ interface ShapeToolProps {
   onClick: () => void;
   icon: LucideIcon | IconType;
   iconClassName?: string;
+  testid?: string;
+  label?: string;
 };
 
 export const ShapeTool = ({
   onClick,
   icon: Icon,
-  iconClassName
+  iconClassName,
+  testid,
+  label,
 }: ShapeToolProps) => {
   return (
     <button
       onClick={onClick}
+      data-testid={testid}
+      aria-label={label}
       className="aspect-square border rounded-md p-5"
     >
       <Icon className={cn("h-full w-full", iconClassName)} />

@@ -938,4 +938,10 @@ export const bg: Record<TranslationKey, string> = {
   "account.website": "Уебсайт",
   "account.links": "Социални връзки (до 3)",
   "account.birthInvalid": "Невалидна дата на раждане.",
+  "ctx.bringToFront": "Изнеси отпред",
+  "ctx.sendToBack": "Изпрати назад",
+  "ctx.showLayers": "Покажи слоеве",
+  "props.border": "Контур",
+  "props.border.color": "Цвят на контура",
+  "props.border.width": "Дебелина",
 };

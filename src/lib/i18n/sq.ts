@@ -935,4 +935,10 @@ export const sq: Record<TranslationKey, string> = {
   "account.website": "Faqja web",
   "account.links": "Lidhje sociale (deri në 3)",
   "account.birthInvalid": "Datë lindjeje e pavlefshme.",
+  "ctx.bringToFront": "Sill përpara",
+  "ctx.sendToBack": "Dërgo prapa",
+  "ctx.showLayers": "Shfaq shtresat",
+  "props.border": "Kufi",
+  "props.border.color": "Ngjyra e kufirit",
+  "props.border.width": "Trashësia",
 };

@@ -937,6 +937,12 @@ export const en = {
   "account.website": "Website",
   "account.links": "Social links (up to 3)",
   "account.birthInvalid": "Invalid date of birth.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -938,4 +938,10 @@ export const hr: Record<TranslationKey, string> = {
   "account.website": "Web stranica",
   "account.links": "Društvene poveznice (do 3)",
   "account.birthInvalid": "Nevažeći datum rođenja.",
+  "ctx.bringToFront": "Dovedi naprijed",
+  "ctx.sendToBack": "Pošalji natrag",
+  "ctx.showLayers": "Prikaži slojeve",
+  "props.border": "Obrub",
+  "props.border.color": "Boja obruba",
+  "props.border.width": "Debljina",
 };

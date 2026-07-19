@@ -935,4 +935,10 @@ export const ru: Record<TranslationKey, string> = {
   "account.website": "Сайт",
   "account.links": "Ссылки на соцсети (до 3)",
   "account.birthInvalid": "Неверная дата рождения.",
+  "ctx.bringToFront": "На передний план",
+  "ctx.sendToBack": "На задний план",
+  "ctx.showLayers": "Показать слои",
+  "props.border": "Граница",
+  "props.border.color": "Цвет границы",
+  "props.border.width": "Толщина",
 };

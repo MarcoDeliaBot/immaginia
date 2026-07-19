@@ -938,4 +938,10 @@ export const eu: Record<TranslationKey, string> = {
   "account.website": "Webgunea",
   "account.links": "Sare-estekak (gehienez 3)",
   "account.birthInvalid": "Jaiotze-data baliogabea.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

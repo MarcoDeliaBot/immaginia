@@ -938,4 +938,10 @@ export const hu: Record<TranslationKey, string> = {
   "account.website": "Weboldal",
   "account.links": "Közösségi linkek (max. 3)",
   "account.birthInvalid": "Érvénytelen születési dátum.",
+  "ctx.bringToFront": "Előrehozás",
+  "ctx.sendToBack": "Hátraküldés",
+  "ctx.showLayers": "Rétegek megjelenítése",
+  "props.border": "Szegély",
+  "props.border.color": "Szegély színe",
+  "props.border.width": "Vastagság",
 };

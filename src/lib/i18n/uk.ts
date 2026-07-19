@@ -938,4 +938,10 @@ export const uk: Record<TranslationKey, string> = {
   "account.website": "Сайт",
   "account.links": "Посилання на соцмережі (до 3)",
   "account.birthInvalid": "Невірна дата народження.",
+  "ctx.bringToFront": "На передній план",
+  "ctx.sendToBack": "На задній план",
+  "ctx.showLayers": "Показати шари",
+  "props.border": "Межа",
+  "props.border.color": "Колір межі",
+  "props.border.width": "Товщина",
 };

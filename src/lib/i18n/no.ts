@@ -938,4 +938,10 @@ export const no: Record<TranslationKey, string> = {
   "account.website": "Nettsted",
   "account.links": "Sosiale lenker (opptil 3)",
   "account.birthInvalid": "Ugyldig fødselsdato.",
+  "ctx.bringToFront": "Flytt fremst",
+  "ctx.sendToBack": "Flytt bakerst",
+  "ctx.showLayers": "Vis lag",
+  "props.border": "Kant",
+  "props.border.color": "Kantfarge",
+  "props.border.width": "Tykkelse",
 };

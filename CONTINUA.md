@@ -2636,3 +2636,63 @@ al click lista scrollabile (max-h 320, z-50) con le 32 lingue (bandiera SVG
 <code> (mantenuto → test esistenti ok). Zero nuove chiavi i18n.
 Test 8/8: chiuso a riposo, mostra lingua corrente, aperto=32 con bandiere,
 scelta IT cambia+chiude, click-fuori chiude. Screenshot ok. Build+deploy.
+
+## Fatto (19/7, settantacinquesima) — 3 lavori editor + 2 risposte (batch 5 punti di Marco)
+Marco (3 screenshot: ricerca "squa", menu Canva, sottomenu ordine livelli):
+"parti col social, ma prima sistema questa 3 lavori e 2 domande serie."
+
+**1. Ricerca forme base (shape-sidebar.tsx).** Cercando "square/quadrato"
+non compariva il quadrato: la ricerca filtrava SOLO catalogo/icone/decori,
+mai le 12 forme BASE (che si vedevano solo a riposo). Aggiunta mappa
+BASIC_KEYWORDS IT+EN (quadrato/square, cerchio/circle, rombo/diamond,
+stella/star, triangolo, pentagono, esagono, freccia, linea, cuore/heart…)
++ `basicMatches`. In ricerca ora la sezione Forme mostra le base che
+combaciano; testid `basic-<id>` (ShapeTool ora inoltra testid+aria-label).
+
+**2. Bordo forme (use-editor.ts + properties-panel.tsx + types.ts).** Due
+problemi: (a) le forme nascevano con bordo NERO 2px di default → cambiando
+il riempimento restava il contorno nero; (b) nel pannello mancava il
+controllo bordo. Fix: le 13 forme piene ora nascono `strokeWidth: 0`
+(niente bordo); LINEE e frecce restano intatte (addLine usa Math.max(sw,6),
+styled-line/arrow hanno il loro tratto). getActiveStrokeWidth corretto
+(0 è valido → niente `|| strokeWidth`, altrimenti "nessun bordo" veniva
+scambiato per il default). Nuova sezione **Bordo** nel pannello: spessore
+0–40 px digitabile + (se >0) colore con ColorPicker e 8 campioni. Non
+compare su testo/immagini. La costante STROKE_WIDTH resta 2 (serve al
+pennello Disegna).
+
+**3. Menu ordine livelli stile Canva (editor-context-menu.tsx +
+use-editor.ts + types.ts).** C'erano solo "avanti/indietro". Aggiunti
+`bringToFront`/`sendToBack` all'editor (il foglio resta SEMPRE in fondo:
+getWorkspace().sendToBack() dopo). Menu ora con 4 voci + scorciatoia
+mostrata: Primo piano `Ctrl+Alt+]`, Avanti `Ctrl+]`, Indietro `Ctrl+[`,
+Secondo piano `Ctrl+Alt+[`, + **Mostra livelli** `Alt+1` (nuovo prop
+onShowLayers → onChangeActiveTool("layers")).
+
+**4. Scorciatoie tastiera (use-hotkeys.ts + editor.tsx).** In use-hotkeys
+(ha il canvas): ordine livelli Ctrl+]/[ e +Alt per primo/secondo piano
+(match su event.code BracketRight/Left → robusto anche su layout non-US) +
+Ctrl+D duplica. In editor.tsx un listener leggero per i tasti-strumento a
+lettera (V=seleziona, T=testo, R=rettangolo, C=cerchio, L=linea) e Alt+1
+livelli, con le difese: mai mentre si digita in un campo o si edita un
+testo sul foglio (isEditing), mai con Ctrl/Meta (quelle le fa use-hotkeys).
+RISPOSTA a "sono uno standard?": NO, non esiste UNO standard universale.
+Photoshop/Adobe è lo standard DE FACTO professionale; Canva/Figma usano un
+sottoinsieme più semplice. Le UNICHE davvero universali (già nostre):
+Ctrl+C/V/X/Z/Y, Canc, Ctrl+A, Ctrl+G. Sull'ORDINE livelli invece c'è
+consenso pieno Canva+Figma+Photoshop: **Ctrl+] / Ctrl+[** (+Alt per gli
+estremi) — quelli abbiamo scelto perché sono davvero uno standard condiviso.
+
+**5. RISPOSTA — condividere lo sviluppo con ChatGPT** (doc
+docs/CONDIVIDERE-CON-CHATGPT.md). Il repo è PUBBLICO
+(github.com/MarcoDeliaBot/immaginia) → lettura libera, nessun permesso da
+concedere. MAI condividere i segreti (.env: DATABASE_URL, NEXTAUTH_SECRET,
+HF/OpenRouter/Resend key). Prompt-tipo + permessi nel doc.
+
+i18n: +6 chiavi × 32 lingue (ctx.bringToFront/sendToBack/showLayers,
+props.border/.color/.width) — 827 chiavi per file, tutte allineate.
+Verifica: tsc 0 errori · Playwright 22/22 (bordo, menu 4 voci+scorciatoie,
+Ctrl+[ sposta indietro, Alt+1 apre livelli, ricerca square/quadrato/cerchio/
+circle/rombo/stella/cuore) · build 17/17 · screenshot 5punti-final.png.
+PROSSIMO: **parti col social** (Fase S1: profili pubblici /u/<handle> +
+/esplora), richiesta esplicita di Marco dopo questo batch.

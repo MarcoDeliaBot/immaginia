@@ -935,4 +935,10 @@ export const fr: Record<TranslationKey, string> = {
   "account.website": "Site web",
   "account.links": "Liens sociaux (jusqu'à 3)",
   "account.birthInvalid": "Date de naissance invalide.",
+  "ctx.bringToFront": "Mettre au premier plan",
+  "ctx.sendToBack": "Mettre à l'arrière-plan",
+  "ctx.showLayers": "Afficher les calques",
+  "props.border": "Bordure",
+  "props.border.color": "Couleur de bordure",
+  "props.border.width": "Épaisseur",
 };

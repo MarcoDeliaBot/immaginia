@@ -15,6 +15,14 @@
 l'attivazione delle chiavi (M2), l'organizzazione dashboard (Fase 2), le magie
 AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
+> **Ultimo batch (19/7, 3 lavori editor):** ✅ ricerca forme base
+> (square/quadrato/cerchio…), ✅ forme SENZA bordo nero di default + sezione
+> **Bordo** (spessore+colore) nel pannello, ✅ menu ordine livelli stile
+> Canva (4 voci + Mostra livelli) con scorciatoie Ctrl+]/[ +Alt e Ctrl+D.
+> **PROSSIMO passo esplicito di Marco: "parti col social"** → Fase S1
+> (profili pubblici /u/&lt;handle&gt; + /esplora), dettagli qui sotto in
+> "⭐ IMMAGINIA SOCIAL".
+
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
   ma manca la UI (crea/rinomina/sposta in cartella/filtro), il cestino con
@@ -58,8 +66,10 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
 - **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
   pagina Modelli navigabile con categorie e ricerca.
-- **Editor mancante**: testo alternativo + link su elemento (UI), pannello "?"
-  con tutte le scorciatoie.
+- **Editor mancante**: testo alternativo + link su elemento (UI). Le
+  **scorciatoie** ci sono (ordine livelli Ctrl+]/[ +Alt, Ctrl+D duplica,
+  V/T/R/C/L strumenti, Alt+1 livelli) e sono mostrate nel menu tasto destro;
+  resta un pannello "?" che le elenchi tutte in un colpo.
 - **Fase 5 · Piattaforma**: Area Business, cronologia versioni, tema scuro,
   Brand Kit (colori/font/loghi), Content-Planner-lite, Bulk Create da CSV,
   fabbrica template n8n, PWA completa, collaborazione in tempo reale.

@@ -938,4 +938,10 @@ export const cs: Record<TranslationKey, string> = {
   "account.website": "Web",
   "account.links": "Odkazy na sítě (až 3)",
   "account.birthInvalid": "Neplatné datum narození.",
+  "ctx.bringToFront": "Přenést do popředí",
+  "ctx.sendToBack": "Přenést do pozadí",
+  "ctx.showLayers": "Zobrazit vrstvy",
+  "props.border": "Okraj",
+  "props.border.color": "Barva okraje",
+  "props.border.width": "Tloušťka",
 };

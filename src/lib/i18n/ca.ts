@@ -938,4 +938,10 @@ export const ca: Record<TranslationKey, string> = {
   "account.website": "Lloc web",
   "account.links": "Enllaços socials (fins a 3)",
   "account.birthInvalid": "Data de naixement no vàlida.",
+  "ctx.bringToFront": "Porta al davant",
+  "ctx.sendToBack": "Envia al fons",
+  "ctx.showLayers": "Mostra les capes",
+  "props.border": "Vora",
+  "props.border.color": "Color de la vora",
+  "props.border.width": "Gruix",
 };

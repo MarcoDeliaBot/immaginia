@@ -938,4 +938,10 @@ export const be: Record<TranslationKey, string> = {
   "account.website": "Сайт",
   "account.links": "Спасылкі на сацсеткі (да 3)",
   "account.birthInvalid": "Няправільная дата нараджэння.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

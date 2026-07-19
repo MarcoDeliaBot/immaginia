@@ -1941,6 +1941,23 @@ const buildEditor = ({
       const workspace = getWorkspace();
       workspace?.sendToBack();
     },
+    // Primo/secondo piano assoluti (Canva: Ctrl+Alt+] / Ctrl+Alt+[).
+    // Il foglio (workspace) resta SEMPRE dietro tutto.
+    bringToFront: () => {
+      canvas.getActiveObjects().forEach((object) => {
+        canvas.bringToFront(object);
+      });
+      canvas.renderAll();
+      getWorkspace()?.sendToBack();
+    },
+    sendToBack: () => {
+      canvas.getActiveObjects().forEach((object) => {
+        canvas.sendToBack(object);
+      });
+      canvas.renderAll();
+      // il foglio torna in fondo → l'oggetto resta appena sopra il foglio
+      getWorkspace()?.sendToBack();
+    },
     changeFontFamily: (value: string) => {
       setFontFamily(value);
       canvas.getActiveObjects().forEach((object) => {
@@ -2001,7 +2018,7 @@ const buildEditor = ({
         ...CIRCLE_OPTIONS,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2014,7 +2031,7 @@ const buildEditor = ({
         ry: 50,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2025,7 +2042,7 @@ const buildEditor = ({
         ...RECTANGLE_OPTIONS,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2036,7 +2053,7 @@ const buildEditor = ({
         ...TRIANGLE_OPTIONS,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2056,7 +2073,7 @@ const buildEditor = ({
           ...TRIANGLE_OPTIONS,
           fill: fillColor,
           stroke: strokeColor,
-          strokeWidth: strokeWidth,
+          strokeWidth: 0,
           strokeDashArray: strokeDashArray,
         }
       );
@@ -2078,7 +2095,7 @@ const buildEditor = ({
           ...DIAMOND_OPTIONS,
           fill: fillColor,
           stroke: strokeColor,
-          strokeWidth: strokeWidth,
+          strokeWidth: 0,
           strokeDashArray: strokeDashArray,
         }
       );
@@ -2103,7 +2120,7 @@ const buildEditor = ({
         top: 100,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2125,7 +2142,7 @@ const buildEditor = ({
         top: 100,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2147,7 +2164,7 @@ const buildEditor = ({
         top: 100,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2171,7 +2188,7 @@ const buildEditor = ({
         top: 100,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       });
 
@@ -2196,7 +2213,7 @@ const buildEditor = ({
           top: 100,
           fill: fillColor,
           stroke: strokeColor,
-          strokeWidth: strokeWidth,
+          strokeWidth: 0,
           strokeDashArray: strokeDashArray,
         }
       );
@@ -2212,7 +2229,7 @@ const buildEditor = ({
         top: 100,
         fill: fillColor,
         stroke: strokeColor,
-        strokeWidth: strokeWidth,
+        strokeWidth: 0,
         strokeDashArray: strokeDashArray,
       };
       const object = def.points
@@ -2974,9 +2991,11 @@ const buildEditor = ({
         return strokeWidth;
       }
 
-      const value = selectedObject.get("strokeWidth") || strokeWidth;
+      // ATTENZIONE: 0 è un valore VALIDO (forma senza bordo) → niente `||`,
+      // altrimenti "nessun bordo" verrebbe scambiato per il default.
+      const value = selectedObject.get("strokeWidth");
 
-      return value;
+      return typeof value === "number" ? value : strokeWidth;
     },
     getActiveStrokeDashArray: () => {
       const selectedObject = selectedObjects[0];

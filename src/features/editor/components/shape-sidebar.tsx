@@ -383,6 +383,32 @@ export const ShapeSidebar = ({
     BASIC[id]?.add();
     rec("basic", id);
   };
+  // Parole chiave IT+EN delle forme BASE — così cercando "quadrato" o
+  // "square" compare il quadrato, "cerchio"/"circle" il cerchio, ecc.
+  // (Marco 19/7: la ricerca prima ignorava le forme base). Ogni voce
+  // elenca i sinonimi nelle due lingue.
+  const BASIC_KEYWORDS: Record<string, string> = {
+    circle: "circle cerchio tondo rotondo cerchi palla pallino",
+    "soft-rect":
+      "square quadrato arrotondato rounded rectangle rettangolo riquadro box smussato",
+    rect: "square quadrato rettangolo rectangle riquadro box quadro",
+    triangle: "triangle triangolo",
+    "triangle-down":
+      "triangle triangolo down rovesciato inverso capovolto giu inverted",
+    diamond: "diamond rombo diamante rhombus losanga",
+    star: "star stella asterisco",
+    pentagon: "pentagon pentagono",
+    hexagon: "hexagon esagono",
+    arrow: "arrow freccia direzione",
+    line: "line linea riga tratto",
+    heart: "heart cuore amore love",
+  };
+  const basicMatches = Object.keys(BASIC).filter(
+    (id) =>
+      !qq ||
+      id.replace(/-/g, " ").includes(qq) ||
+      (BASIC_KEYWORDS[id]?.includes(qq) ?? false),
+  );
   const addShape = (id: string) => {
     editor?.addCatalogShape(id);
     rec("shape", id);
@@ -740,26 +766,30 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── FORME ── */}
-        {showSection("shapes") && (
+        {showSection("shapes") &&
+          (!qq || basicMatches.length > 0 || shapeMatches.length > 0) && (
           <>
-            {qq !== "" && shapeMatches.length > 0 && (
+            {qq !== "" && (basicMatches.length > 0 || shapeMatches.length > 0) && (
               <div className="px-4 pt-3 pb-1">
                 <SectionTitle>{t("shapes.cat.shapes")}</SectionTitle>
               </div>
             )}
             <div className="grid grid-cols-3 gap-4 p-4">
-              {!qq &&
-                Object.entries(BASIC).map(([id, B]) => {
-                  const I = B.icon as any;
-                  return (
-                    <ShapeTool
-                      key={id}
-                      onClick={() => addBasic(id)}
-                      icon={I}
-                      iconClassName={B.cls}
-                    />
-                  );
-                })}
+              {/* forme base: tutte a riposo, solo quelle che combaciano in ricerca */}
+              {(qq ? basicMatches : Object.keys(BASIC)).map((id) => {
+                const B = BASIC[id];
+                const I = B.icon as any;
+                return (
+                  <ShapeTool
+                    key={id}
+                    onClick={() => addBasic(id)}
+                    icon={I}
+                    iconClassName={B.cls}
+                    testid={`basic-${id}`}
+                    label={id}
+                  />
+                );
+              })}
               {shapeMatches.map((s) => (
                 <button
                   key={s.id}

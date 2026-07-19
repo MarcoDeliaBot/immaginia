@@ -938,4 +938,10 @@ export const lv: Record<TranslationKey, string> = {
   "account.website": "Vietne",
   "account.links": "Sociālās saites (līdz 3)",
   "account.birthInvalid": "Nederīgs dzimšanas datums.",
+  "ctx.bringToFront": "Bring to front",
+  "ctx.sendToBack": "Send to back",
+  "ctx.showLayers": "Show layers",
+  "props.border": "Border",
+  "props.border.color": "Border color",
+  "props.border.width": "Thickness",
 };

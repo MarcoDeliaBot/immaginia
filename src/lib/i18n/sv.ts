@@ -938,4 +938,10 @@ export const sv: Record<TranslationKey, string> = {
   "account.website": "Webbplats",
   "account.links": "Sociala länkar (upp till 3)",
   "account.birthInvalid": "Ogiltigt födelsedatum.",
+  "ctx.bringToFront": "Flytta längst fram",
+  "ctx.sendToBack": "Flytta längst bak",
+  "ctx.showLayers": "Visa lager",
+  "props.border": "Kantlinje",
+  "props.border.color": "Kantfärg",
+  "props.border.width": "Tjocklek",
 };

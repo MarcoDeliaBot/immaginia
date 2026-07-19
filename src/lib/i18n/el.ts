@@ -938,4 +938,10 @@ export const el: Record<TranslationKey, string> = {
   "account.website": "Ιστότοπος",
   "account.links": "Σύνδεσμοι κοινωνικών (έως 3)",
   "account.birthInvalid": "Μη έγκυρη ημερομηνία γέννησης.",
+  "ctx.bringToFront": "Μεταφορά μπροστά",
+  "ctx.sendToBack": "Μεταφορά πίσω",
+  "ctx.showLayers": "Εμφάνιση επιπέδων",
+  "props.border": "Περίγραμμα",
+  "props.border.color": "Χρώμα περιγράμματος",
+  "props.border.width": "Πάχος",
 };
