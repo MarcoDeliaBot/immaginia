@@ -845,4 +845,8 @@ export const ru: Record<TranslationKey, string> = {
   "video.imgDur": "Длительность",
   "video.from": "С",
   "video.to": "До",
+  "fill.solid": "Сплошной цвет",
+  "fill.image": "Заливка изображением",
+  "fill.none": "Без заливки",
+  "fill.tapToChange": "Нажмите, чтобы изменить",
 };

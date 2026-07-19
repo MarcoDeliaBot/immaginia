@@ -848,4 +848,8 @@ export const it: Record<TranslationKey, string> = {
   "video.imgDur": "Durata",
   "video.from": "Da",
   "video.to": "A",
+  "fill.solid": "Tinta unita",
+  "fill.image": "Riempimento immagine",
+  "fill.none": "Nessun riempimento",
+  "fill.tapToChange": "Tocca per cambiare",
 };

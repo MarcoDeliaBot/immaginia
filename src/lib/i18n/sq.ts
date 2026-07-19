@@ -845,4 +845,8 @@ export const sq: Record<TranslationKey, string> = {
   "video.imgDur": "Kohëzgjatja",
   "video.from": "Nga",
   "video.to": "Deri",
+  "fill.solid": "Ngjyrë e plotë",
+  "fill.image": "Mbushje me imazh",
+  "fill.none": "Pa mbushje",
+  "fill.tapToChange": "Prek për të ndryshuar",
 };

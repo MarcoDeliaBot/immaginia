@@ -848,4 +848,8 @@ export const ca: Record<TranslationKey, string> = {
   "video.imgDur": "Durada",
   "video.from": "De",
   "video.to": "A",
+  "fill.solid": "Color sòlid",
+  "fill.image": "Emplenat d'imatge",
+  "fill.none": "Sense emplenat",
+  "fill.tapToChange": "Toca per canviar",
 };

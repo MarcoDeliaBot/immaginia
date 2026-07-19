@@ -848,4 +848,8 @@ export const fi: Record<TranslationKey, string> = {
   "video.imgDur": "Kesto",
   "video.from": "Alkaen",
   "video.to": "Asti",
+  "fill.solid": "Yhtenäinen väri",
+  "fill.image": "Kuvatäyttö",
+  "fill.none": "Ei täyttöä",
+  "fill.tapToChange": "Napauta muuttaaksesi",
 };

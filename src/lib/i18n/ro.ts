@@ -848,4 +848,8 @@ export const ro: Record<TranslationKey, string> = {
   "video.imgDur": "Durată",
   "video.from": "De la",
   "video.to": "Până la",
+  "fill.solid": "Culoare uniformă",
+  "fill.image": "Umplere cu imagine",
+  "fill.none": "Fără umplere",
+  "fill.tapToChange": "Atinge pentru a schimba",
 };

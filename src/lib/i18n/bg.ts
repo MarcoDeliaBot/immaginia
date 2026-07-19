@@ -848,4 +848,8 @@ export const bg: Record<TranslationKey, string> = {
   "video.imgDur": "Продължителност",
   "video.from": "От",
   "video.to": "До",
+  "fill.solid": "Плътен цвят",
+  "fill.image": "Запълване с изображение",
+  "fill.none": "Без запълване",
+  "fill.tapToChange": "Докосни за промяна",
 };

@@ -848,4 +848,8 @@ export const hu: Record<TranslationKey, string> = {
   "video.imgDur": "Időtartam",
   "video.from": "Ettől",
   "video.to": "Eddig",
+  "fill.solid": "Egyszínű",
+  "fill.image": "Képkitöltés",
+  "fill.none": "Nincs kitöltés",
+  "fill.tapToChange": "Koppints a módosításhoz",
 };

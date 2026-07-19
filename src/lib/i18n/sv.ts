@@ -848,4 +848,8 @@ export const sv: Record<TranslationKey, string> = {
   "video.imgDur": "Längd",
   "video.from": "Från",
   "video.to": "Till",
+  "fill.solid": "Enfärgad",
+  "fill.image": "Bildfyllning",
+  "fill.none": "Ingen fyllning",
+  "fill.tapToChange": "Tryck för att ändra",
 };

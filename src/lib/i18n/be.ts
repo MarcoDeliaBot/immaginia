@@ -848,4 +848,8 @@ export const be: Record<TranslationKey, string> = {
   "video.imgDur": "Працягласць",
   "video.from": "З",
   "video.to": "Да",
+  "fill.solid": "Суцэльны колер",
+  "fill.image": "Заліўка выявай",
+  "fill.none": "Без заліўкі",
+  "fill.tapToChange": "Націсніце, каб змяніць",
 };

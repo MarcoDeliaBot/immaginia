@@ -8,6 +8,7 @@ import {
   AlignStartHorizontal,
   AlignStartVertical,
   AlignVerticalDistributeCenter,
+  ChevronDown,
   Crop,
   FlipHorizontal2,
   FlipVertical2,
@@ -36,6 +37,7 @@ import { t, useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
+import { ColorPicker } from "@/features/editor/components/color-picker";
 
 interface PropertiesPanelProps {
   editor: Editor | undefined;
@@ -166,6 +168,9 @@ export const PropertiesPanel = ({
   const [frame, setFrame] = useState<FrameName>("none");
   // ritaglio (#59)
   const [, setCropTick] = useState(0);
+  // color picker del riempimento (Marco 19/7) + refresh dello stato fill
+  const [fillPickerOpen, setFillPickerOpen] = useState(false);
+  const [, setFillTick] = useState(0);
 
   useEffect(() => {
     if (!selected) return;
@@ -175,6 +180,7 @@ export const PropertiesPanel = ({
     setH(String(Math.round(selected.getScaledHeight())));
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
     setAngle(String(Math.round(selected.angle ?? 0)));
+    setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
 
     if (editor && ["rect", "polygon", "triangle"].includes(selected.type ?? "")) {
@@ -433,6 +439,13 @@ export const PropertiesPanel = ({
   };
 
   const currentColor = editor?.getActiveFillColor?.() ?? "#000000";
+  const fillDisplay =
+    editor?.getActiveFillDisplay?.() ??
+    ({ kind: "solid", css: currentColor, solid: currentColor } as const);
+  const applyFill = (c: string) => {
+    editor?.changeFillColor(c);
+    setFillTick((n) => n + 1); // il fill vive nel canvas → forzo il refresh
+  };
   const cropping = editor?.isCropping() ?? false;
 
   return (
@@ -537,20 +550,78 @@ export const PropertiesPanel = ({
             </div>
           </div>
 
-          <div className="space-y-3">
+          {/* ── Colore riempimento: rispecchia lo stato REALE (tinta unita,
+              GRADIENTE o immagine) + color picker per qualsiasi tinta —
+              Marco 19/7 ── */}
+          <div className="space-y-3" data-testid="fill-section">
             <h4 className="text-[13px] font-semibold text-slate-700">
               {t("fill.title")}
             </h4>
+            {/* riempimento ATTUALE */}
+            <button
+              type="button"
+              data-testid="fill-current"
+              data-kind={fillDisplay.kind}
+              onClick={() => setFillPickerOpen((o) => !o)}
+              className="flex w-full items-center gap-2.5 rounded-lg border p-2 text-left transition hover:border-primary/50"
+            >
+              <span
+                className="size-9 shrink-0 rounded-md ring-1 ring-inset ring-black/10"
+                style={
+                  fillDisplay.kind === "pattern"
+                    ? {
+                        backgroundImage:
+                          "linear-gradient(45deg,#ccc 25%,transparent 25%),linear-gradient(-45deg,#ccc 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ccc 75%),linear-gradient(-45deg,transparent 75%,#ccc 75%)",
+                        backgroundSize: "10px 10px",
+                        backgroundPosition: "0 0,0 5px,5px -5px,-5px 0",
+                      }
+                    : { background: fillDisplay.css }
+                }
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-medium text-slate-700">
+                  {fillDisplay.kind === "gradient"
+                    ? t("fill.gradient")
+                    : fillDisplay.kind === "pattern"
+                    ? t("fill.image")
+                    : fillDisplay.kind === "none"
+                    ? t("fill.none")
+                    : t("fill.solid")}
+                </span>
+                <span className="block truncate text-[12px] text-muted-foreground">
+                  {fillDisplay.solid ?? t("fill.tapToChange")}
+                </span>
+              </span>
+              <ChevronDown
+                className={cn(
+                  "size-4 shrink-0 text-muted-foreground transition",
+                  fillPickerOpen && "rotate-180",
+                )}
+              />
+            </button>
+
+            {/* color picker completo (qualsiasi colore, con opacità) */}
+            {fillPickerOpen && (
+              <div data-testid="fill-picker">
+                <ColorPicker
+                  value={fillDisplay.solid ?? currentColor}
+                  onChange={(c) => applyFill(c)}
+                />
+              </div>
+            )}
+
+            {/* campioni rapidi: lo swatch attivo è evidenziato */}
             <div className="flex flex-wrap gap-2">
               {SWATCHES.map((c) => (
                 <button
                   key={c}
-                  onClick={() => editor?.changeFillColor(c)}
+                  onClick={() => applyFill(c)}
                   aria-label={c}
+                  data-testid={`fill-swatch-${c}`}
                   style={{ background: c }}
                   className={cn(
                     "size-7 rounded-md ring-1 ring-inset ring-black/10 transition hover:scale-110",
-                    currentColor?.toLowerCase() === c.toLowerCase() &&
+                    fillDisplay.solid?.toLowerCase() === c.toLowerCase() &&
                       "ring-2 ring-primary",
                   )}
                 />

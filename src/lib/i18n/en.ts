@@ -847,6 +847,10 @@ export const en = {
   "video.imgDur": "Duration",
   "video.from": "From",
   "video.to": "To",
+  "fill.solid": "Solid color",
+  "fill.image": "Image fill",
+  "fill.none": "No fill",
+  "fill.tapToChange": "Tap to change",
 } as const;
 
 export type TranslationKey = keyof typeof en;

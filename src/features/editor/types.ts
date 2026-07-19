@@ -486,6 +486,11 @@ export interface Editor {
   }) => void;
   canvas: fabric.Canvas;
   getActiveFillColor: () => string;
+  getActiveFillDisplay: () => {
+    kind: "solid" | "gradient" | "pattern" | "none";
+    css: string;
+    solid: string | null;
+  };
   getActiveStrokeColor: () => string;
   getActiveStrokeWidth: () => number;
   getActiveStrokeDashArray: () => number[];

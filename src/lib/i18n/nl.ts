@@ -848,4 +848,8 @@ export const nl: Record<TranslationKey, string> = {
   "video.imgDur": "Duur",
   "video.from": "Van",
   "video.to": "Tot",
+  "fill.solid": "Effen kleur",
+  "fill.image": "Afbeeldingsvulling",
+  "fill.none": "Geen vulling",
+  "fill.tapToChange": "Tik om te wijzigen",
 };

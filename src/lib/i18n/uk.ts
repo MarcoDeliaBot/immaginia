@@ -848,4 +848,8 @@ export const uk: Record<TranslationKey, string> = {
   "video.imgDur": "Тривалість",
   "video.from": "Від",
   "video.to": "До",
+  "fill.solid": "Суцільний колір",
+  "fill.image": "Заливка зображенням",
+  "fill.none": "Без заливки",
+  "fill.tapToChange": "Торкніться, щоб змінити",
 };

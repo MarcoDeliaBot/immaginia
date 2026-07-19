@@ -2891,6 +2891,36 @@ const buildEditor = ({
       // stringa (.toLowerCase, swatch attivi…) — mai farli trapelare.
       return typeof value === "string" ? value : fillColor;
     },
+    // ── Riempimento REALE dell'oggetto per il pannello proprietà (Marco
+    // 19/7: "si devono aprire le opzioni di come è ATTUALMENTE composto").
+    // Distingue tinta unita / gradiente / immagine e ne dà l'anteprima CSS
+    // così il pannello rispecchia davvero l'oggetto invece di ripiegare
+    // sul colore di default. ────────────────────────────────────────────
+    getActiveFillDisplay: () => {
+      const o = selectedObjects[0] as any;
+      if (!o) return { kind: "none" as const, css: "transparent", solid: null };
+      const f = o.get("fill");
+      if (!f) return { kind: "none" as const, css: "transparent", solid: null };
+      if (typeof f === "string")
+        return { kind: "solid" as const, css: f, solid: f };
+      // gradiente fabric → CSS per l'anteprima
+      if (f.colorStops) {
+        const stops = [...f.colorStops]
+          .sort((a: any, b: any) => a.offset - b.offset)
+          .map((s: any) => `${s.color} ${Math.round(s.offset * 100)}%`)
+          .join(", ");
+        if (f.type === "radial")
+          return { kind: "gradient" as const, css: `radial-gradient(circle, ${stops})`, solid: null };
+        const c = f.coords || {};
+        const dx = (c.x2 ?? 1) - (c.x1 ?? 0);
+        const dy = (c.y2 ?? 0) - (c.y1 ?? 0);
+        const ang = Math.round((Math.atan2(dy, dx) * 180) / Math.PI + 90);
+        return { kind: "gradient" as const, css: `linear-gradient(${ang}deg, ${stops})`, solid: null };
+      }
+      // pattern immagine (immagine dentro la forma)
+      if (f.source) return { kind: "pattern" as const, css: "", solid: null };
+      return { kind: "solid" as const, css: fillColor, solid: fillColor };
+    },
     getActiveStrokeColor: () => {
       const selectedObject = selectedObjects[0];
 

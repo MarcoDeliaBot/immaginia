@@ -848,4 +848,8 @@ export const da: Record<TranslationKey, string> = {
   "video.imgDur": "Varighed",
   "video.from": "Fra",
   "video.to": "Til",
+  "fill.solid": "Ensfarvet",
+  "fill.image": "Billedudfyldning",
+  "fill.none": "Ingen udfyldning",
+  "fill.tapToChange": "Tryk for at ændre",
 };

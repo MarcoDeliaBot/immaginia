@@ -848,4 +848,8 @@ export const el: Record<TranslationKey, string> = {
   "video.imgDur": "Διάρκεια",
   "video.from": "Από",
   "video.to": "Έως",
+  "fill.solid": "Συμπαγές χρώμα",
+  "fill.image": "Γέμισμα με εικόνα",
+  "fill.none": "Χωρίς γέμισμα",
+  "fill.tapToChange": "Πατήστε για αλλαγή",
 };

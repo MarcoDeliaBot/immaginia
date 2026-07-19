@@ -848,4 +848,8 @@ export const eu: Record<TranslationKey, string> = {
   "video.imgDur": "Iraupena",
   "video.from": "Nondik",
   "video.to": "Noraino",
+  "fill.solid": "Kolore soila",
+  "fill.image": "Irudi-betegarria",
+  "fill.none": "Betegarririk ez",
+  "fill.tapToChange": "Sakatu aldatzeko",
 };

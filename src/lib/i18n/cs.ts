@@ -848,4 +848,8 @@ export const cs: Record<TranslationKey, string> = {
   "video.imgDur": "Délka",
   "video.from": "Od",
   "video.to": "Do",
+  "fill.solid": "Jednolitá barva",
+  "fill.image": "Výplň obrázkem",
+  "fill.none": "Bez výplně",
+  "fill.tapToChange": "Klepnutím změníte",
 };
