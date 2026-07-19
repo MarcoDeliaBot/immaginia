@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Loader2, MessageSquareHeart, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -27,7 +28,13 @@ export const FeedbackDialog = ({
   const [email, setEmail] = useState("");
   const [sending, setSending] = useState(false);
 
-  if (!open) return null;
+  // Il dialog era montato nella sidebar della dashboard, che è
+  // `position: fixed` → crea uno STACKING CONTEXT proprio. Essendo la
+  // sidebar prima nel DOM del contenuto principale, tutto ciò che le sta
+  // dentro (dialog incluso) veniva dipinto SOTTO l'hero e le card: lo
+  // z-[95] valeva solo dentro la sidebar, non globalmente. Il PORTAL su
+  // document.body tira il dialog fuori da quel contesto → copre tutto.
+  if (!open || typeof document === "undefined") return null;
 
   const send = async () => {
     if (message.trim().length < 3 || sending) return;
@@ -54,11 +61,11 @@ export const FeedbackDialog = ({
     }
   };
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/45 p-4">
       <div
         data-testid="feedback-dialog"
-        className="w-full max-w-[480px] rounded-2xl bg-white p-5 shadow-2xl"
+        className="w-full max-w-[480px] max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl"
       >
         <div className="flex items-start justify-between gap-3">
           <h3 className="flex items-center gap-2 text-[18px] font-semibold text-slate-800">
@@ -106,6 +113,7 @@ export const FeedbackDialog = ({
           </Button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 };

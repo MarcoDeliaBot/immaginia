@@ -2158,3 +2158,33 @@ Lezione test: locator generico has-text("M").last() prendeva un bottone
 fuori navbar → "nav button".last().
 IN PROD: migrate v3 da chiamare, poi Marco fa LOGOUT+LOGIN? No — il ruolo
 è letto dal DB a ogni /me, niente da rifare: basta ricaricare la pagina.
+
+## Fatto (19/7, cinquantanovesima) — FIX feedback dialog invisibile in dashboard
+Marco (screenshot dashboard): "Non si vede il 'send feedback', fixalo".
+Il dialog appariva mozzato: textarea ed email visibili ma titolo coperto
+dall'hero e pulsante Invia coperto dalle card. Nell'EDITOR invece
+funzionava (stesso componente).
+CAUSA (stacking context, non z-index sbagliato): il FeedbackDialog è
+montato dentro SidebarRoutes → dentro <aside position:fixed w-300>. Un
+elemento `position:fixed` crea SEMPRE un proprio stacking context. La
+sidebar sta PRIMA nel DOM del <div> con Navbar+<main> (hero+card), entrambi
+z-index auto → l'ordine DOM vince → il main dipinge SOPRA la sidebar. Il
+dialog `fixed inset-0 z-[95]` era intrappolato nello stacking context
+della sidebar: lo z-95 valeva solo lì dentro, non globalmente → hero e
+card lo coprivano. Nell'editor il mount (navbar) non ha questo antenato
+fixed che lo schiaccia.
+FIX (feedback-dialog.tsx): `createPortal(…, document.body)` → il dialog
+esce dallo stacking context della sidebar e si àncora al body (contesto
+root) → z-[95] efficace su tutto. Aggiunto anche max-h-[90vh] overflow-y-
+auto per schermi bassi. Guard SSR: `typeof document === "undefined"`.
+Test 7/7: (A) su /demo il dialog reale è figlio diretto di body (portal
+attivo), Send visibile+abilitato dopo aver scritto, elementFromPoint sul
+Send = il Send (niente sopra), dentro il viewport. (B) MECCANISMO replicato
+in DOM puro (aside fixed prima + main dopo): PRIMA del fix elementFromPoint
+sul pulsante = "hero" (coperto, bug confermato), col portal su body =
+"bad-btn" (in cima, fix confermato). Lezione test: il Button shadcn disabled
+ha pointer-events:none → l'hit test va sotto; scrivere il messaggio prima.
+Screenshot editor: dialog "Invia feedback" centrato, pulsante Invia viola
+ben visibile. NB per il futuro: qualsiasi overlay custom `fixed inset-0`
+montato dentro la sidebar dashboard va in portal (i Radix Dialog lo fanno
+già da soli).
