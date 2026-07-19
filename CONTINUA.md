@@ -2224,3 +2224,34 @@ demo il suggerimento, rotta ?projectId risponde con le azioni del progetto.
 NB rendering righe log: stesso pattern di activity-section (già in prod);
 il gate demo impedisce di testarlo su /demo → Marco lo vede sui suoi
 progetti reali. Screenshot: barretta Note·Cronologia + post-it sul foglio.
+
+## Registrato (19/7, sessantunesima) — BUG import SVG: immagini embedded perse
+Marco: "Import SVG non funziona bene. Metti il fix nella roadmap e in
+continua che dobbiamo perfezionarla. Nota importante: NON importa le
+immagini che sono dentro l'SVG!" → REGISTRATO (non fixato ora, come
+richiesto), ma con diagnosi CONFERMATA da test, così quando lo affrontiamo
+sappiamo dove mettere le mani.
+DOVE: importSvgAsLayers in use-editor.ts (~riga 361) → fabric.loadSVGFromString.
+Forme e testi diventano livelli veri; le <image> raster embedded si perdono.
+DIAGNOSI (test diag-svg.mjs, fabric 5.3.0-browser): importato un SVG con
+un'immagine base64 sia come `href` sia come `xlink:href`:
+  • xlink:href (SVG 1.1, Illustrator/Inkscape/Canva classico) → immagine
+    importata CON pixel reali (imgHasElement=true). FUNZIONA.
+  • href (SVG 2, formato moderno) → oggetto image creato ma SENZA pixel
+    (_element vuoto, imgHasElement=false). IMMAGINE PERSA.
+  → fabric 5.3.0 riconosce solo `xlink:href`, non il `href` moderno.
+CONCAUSE PROBABILI (non ancora testate): immagini con URL ESTERNI (CORS/
+rete → falliscono in silenzio → oggetto vuoto aggiunto) e timing async del
+callback (risolve prima del load immagini).
+PIANO FIX (quando Marco dà l'ok):
+  1. Pre-normalizzare l'SVG: DOMParser, per ogni <image> copiare href↔
+     xlink:href (mettere entrambi) prima di passarlo a fabric → riconosce
+     sempre l'attributo. Fix più semplice e ad alto impatto.
+  2. Pre-inline immagini esterne: fetch dell'URL → dataURL base64 nel testo
+     SVG prima del parsing (quando CORS lo permette).
+  3. Attendere il load reale delle immagini prima di add+save (no oggetti
+     vuoti); eventualmente fabric.Image.fromURL manuale per gli <image>.
+  4. Se un'immagine non carica: avvisare l'utente (toast) invece di
+     perderla muta.
+Nessun codice toccato in questa sessione (solo diagnosi + memoria, su
+richiesta esplicita di Marco). Test riproducibile: diag-svg.mjs.

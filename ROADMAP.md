@@ -236,10 +236,27 @@ base (#49) · login social intelligente (si accende con le chiavi)
 Space ZeroGPU) · 🔶 multi-pagina end-to-end su progetto vero
 ✅ 18/7: OCR e Livelli Magici NON dipendono più da CDN (tesseract npm +
 worker/core/dizionari ita-eng self-hostati) — OCR provato OFFLINE in
-sandbox. · ✅ "Apri SVG (come livelli)" = migrazione progetti Canva coi
+sandbox. · 🔶 "Apri SVG (come livelli)" = migrazione progetti Canva coi
 livelli veri (Canva → Scarica SVG) · ✅ tasto IMPORTA in navbar ·
 ✅ anti-"Save failed": incolla ridimensionato a 1600px max (fix definitivo
 futuro: immagini su storage invece di data:URL nel JSON — M5)
+
+🐛 **IMPORT SVG DA PERFEZIONARE (Marco 19/7) — le IMMAGINI dentro l'SVG
+non vengono importate.** L'import (importSvgAsLayers, use-editor.ts) usa
+`fabric.loadSVGFromString`: le forme/testi diventano livelli veri, ma le
+immagini raster embedded (`<image>`) si perdono. CAUSA CONFERMATA con test
+diagnostico (fabric 5.3.0): fabric legge SOLO il vecchio attributo
+`xlink:href` (SVG 1.1) → con `href` (SVG 2, formato moderno usato da molti
+export) crea l'oggetto immagine ma NON carica i pixel (_element vuoto) →
+immagine invisibile/persa. CONCAUSE PROBABILI (da verificare): immagini
+con URL ESTERNI (CORS/rete falliscono in silenzio) e timing async (il
+callback può risolversi prima del load). PIANO FIX: (1) pre-normalizzare
+l'SVG href↔xlink:href prima del parsing (via DOMParser o regex) così fabric
+riconosce sempre l'attributo; (2) pre-inline le immagini esterne come
+base64 (fetch→dataURL) quando il CORS lo permette; (3) attendere davvero il
+load delle immagini prima di add+save (evitare oggetti vuoti); (4) se
+un'immagine proprio non carica, avvisare l'utente invece di perderla muta.
+Test diagnostico: /home/claude/progetto-canva/diag-svg.mjs.
 Follow-up registrati: più pack icone (Bs/Fa/Md via react-icons, stessa
 lazy-lib dei Tabler) · self-host già completo, nessun CDN residuo OCR.
 
