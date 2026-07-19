@@ -116,7 +116,7 @@ export const hu: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Távolság",
   "props.imgStyle.shadow.color": "Árnyék színe",
   "settings.rail": "Oldalsáv elemei",
-  "settings.rail.desc": "A Matricák, Keretek és QR mostantól az Elemek között találhatók. Itt kapcsolhatod be őket, ha külön gombként szeretnéd visszakapni.",
+  "settings.rail.desc": "Válaszd ki, mely gombok jelenjenek meg a sávban — a Beállítások mindig látható marad. A Matricák, Keretek és QR az Elemek között is megtalálhatók.",
   "video.title": "Videóstúdió",
   "video.backToDashboard": "Vissza a vezérlőpultra",
   "video.h1": "Vágj videót másodpercek alatt",

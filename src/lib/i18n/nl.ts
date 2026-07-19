@@ -116,7 +116,7 @@ export const nl: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Afstand",
   "props.imgStyle.shadow.color": "Schaduwkleur",
   "settings.rail": "Zijbalkitems",
-  "settings.rail.desc": "Stickers, Kaders en QR bevinden zich nu in Elementen. Zet ze hier aan als je ze terug wilt als aparte knoppen.",
+  "settings.rail.desc": "Kies welke knoppen in de balk staan — Instellingen blijft altijd zichtbaar. Stickers, Kaders en QR zitten ook in Elementen.",
   "video.title": "Videostudio",
   "video.backToDashboard": "Terug naar dashboard",
   "video.h1": "Knip een video in enkele seconden",

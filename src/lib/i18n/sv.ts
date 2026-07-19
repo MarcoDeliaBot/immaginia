@@ -116,7 +116,7 @@ export const sv: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Avstånd",
   "props.imgStyle.shadow.color": "Skuggfärg",
   "settings.rail": "Objekt i sidofältet",
-  "settings.rail.desc": "Klistermärken, Ramar och QR finns nu inuti Element. Slå på dem här om du vill ha tillbaka dem som separata knappar.",
+  "settings.rail.desc": "Välj vilka knappar som visas i sidofältet — Inställningar är alltid synligt. Klistermärken, Ramar och QR finns även i Element.",
   "video.title": "Videostudio",
   "video.backToDashboard": "Tillbaka till panelen",
   "video.h1": "Klipp en video på några sekunder",

@@ -116,7 +116,7 @@ export const pl: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Odległość",
   "props.imgStyle.shadow.color": "Kolor cienia",
   "settings.rail": "Elementy paska bocznego",
-  "settings.rail.desc": "Naklejki, Ramki i QR znajdują się teraz w sekcji Elementy. Włącz je tutaj, jeśli chcesz mieć je z powrotem jako osobne przyciski.",
+  "settings.rail.desc": "Wybierz, które przyciski widać na pasku — Ustawienia są zawsze widoczne. Naklejki, Ramki i QR znajdziesz też w Elementach.",
   "video.title": "Studio wideo",
   "video.backToDashboard": "Powrót do panelu",
   "video.h1": "Przytnij wideo w kilka sekund",

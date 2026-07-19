@@ -116,7 +116,7 @@ export const cs: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Vzdálenost",
   "props.imgStyle.shadow.color": "Barva stínu",
   "settings.rail": "Položky postranního panelu",
-  "settings.rail.desc": "Samolepky, Rámečky a QR nyní najdete v Prvcích. Zapněte je zde, pokud je chcete zpět jako samostatná tlačítka.",
+  "settings.rail.desc": "Zvolte, která tlačítka se zobrazí v panelu — Nastavení zůstává vždy viditelné. Samolepky, Rámečky a QR najdete i v Prvcích.",
   "video.title": "Video studio",
   "video.backToDashboard": "Zpět na nástěnku",
   "video.h1": "Sestříhejte video za pár sekund",

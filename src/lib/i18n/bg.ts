@@ -116,7 +116,7 @@ export const bg: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Разстояние",
   "props.imgStyle.shadow.color": "Цвят на сянката",
   "settings.rail": "Елементи на страничната лента",
-  "settings.rail.desc": "Стикерите, Рамките и QR вече са в Елементи. Включете ги оттук, ако искате да се върнат като отделни бутони.",
+  "settings.rail.desc": "Изберете кои бутони да се виждат в лентата — Настройките остават винаги видими. Стикерите, Рамките и QR са и в Елементи.",
   "video.title": "Видео студио",
   "video.backToDashboard": "Обратно към таблото",
   "video.h1": "Изрежете видео за секунди",

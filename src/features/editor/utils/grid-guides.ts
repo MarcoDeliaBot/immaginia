@@ -140,6 +140,33 @@ interface SnapTarget {
   draw: boolean; // true → mostra la linea magenta di feedback
 }
 
+// ── Distanze numeriche stile Canva (#153, Marco 19/7) ───────────────────────
+// Mentre trascini un elemento, verso il vicino più prossimo di ogni lato
+// (sopra/sotto se c'è sovrapposizione orizzontale, sx/dx se verticale) si
+// disegna una linea di misura con le tacche e un badge magenta col numero
+// dei pixel. Se su un lato non c'è nessun oggetto, il "vicino" è il bordo
+// del foglio (così vedi sempre i margini). Quando le due distanze di un
+// asse si pareggiano, scatta la calamita di EQUIDISTANZA e i badge
+// diventano viola: sei esattamente al centro tra sopra e sotto.
+
+interface Neighbor {
+  gap: number; // distanza in px del foglio
+  edge: number; // coordinata del bordo del vicino (y per sopra/sotto, x per sx/dx)
+  s: number; // inizio dell'overlap sull'asse trasversale
+  e: number; // fine dell'overlap
+}
+
+interface Measure {
+  axis: "v" | "h"; // v = misura verticale (gap sopra/sotto)
+  at: number; // coordinata fissa: x per "v", y per "h" (centro overlap)
+  from: number;
+  to: number;
+  gap: number;
+  eq: boolean; // true = equidistanza raggiunta (badge viola)
+}
+
+const MIN_OVERLAP = 4; // px minimi di sovrapposizione per considerare "in colonna/riga"
+
 export const initGridGuides = (
   canvas: fabric.Canvas,
   opts: GridGuidesOptions,
@@ -148,6 +175,87 @@ export const initGridGuides = (
   let raiseQueued = false;
   // badge coi gradi durante la rotazione (Shift = mano libera)
   const rot = { active: false, angle: 0, x: 0, y: 0 };
+  // misure di distanza correnti (#153) — riferimento vivo esposto per i test
+  const meas: Measure[] = [];
+  (canvas as any).__measures = meas;
+
+  /** Vicino più prossimo per ciascun lato del target (fallback: bordi foglio). */
+  const findNeighbors = (t: fabric.Object, ws: fabric.Object) => {
+    t.setCoords();
+    const br = t.getBoundingRect(true, true);
+    const brR = br.left + br.width;
+    const brB = br.top + br.height;
+    const wr = wsRect(ws);
+    const members =
+      t.type === "activeSelection"
+        ? new Set((t as fabric.ActiveSelection).getObjects())
+        : null;
+
+    let above: Neighbor | null = null;
+    let below: Neighbor | null = null;
+    let side1: Neighbor | null = null; // sinistra
+    let side2: Neighbor | null = null; // destra
+
+    canvas.getObjects().forEach((o) => {
+      if (o === t || o === ws || isGuide(o) || !o.visible) return;
+      if (members && members.has(o)) return;
+      const r = o.getBoundingRect(true, true);
+      const rR = r.left + r.width;
+      const rB = r.top + r.height;
+
+      const xs = Math.max(br.left, r.left);
+      const xe = Math.min(brR, rR);
+      if (xe - xs >= MIN_OVERLAP) {
+        if (rB <= br.top + 0.5) {
+          const gap = br.top - rB;
+          if (!above || gap < (above as Neighbor).gap)
+            above = { gap, edge: rB, s: xs, e: xe };
+        }
+        if (r.top >= brB - 0.5) {
+          const gap = r.top - brB;
+          if (!below || gap < (below as Neighbor).gap)
+            below = { gap, edge: r.top, s: xs, e: xe };
+        }
+      }
+
+      const ys = Math.max(br.top, r.top);
+      const ye = Math.min(brB, rB);
+      if (ye - ys >= MIN_OVERLAP) {
+        if (rR <= br.left + 0.5) {
+          const gap = br.left - rR;
+          if (!side1 || gap < (side1 as Neighbor).gap)
+            side1 = { gap, edge: rR, s: ys, e: ye };
+        }
+        if (r.left >= brR - 0.5) {
+          const gap = r.left - brR;
+          if (!side2 || gap < (side2 as Neighbor).gap)
+            side2 = { gap, edge: r.left, s: ys, e: ye };
+        }
+      }
+    });
+
+    // lato senza oggetti → il vicino è il margine del foglio
+    if (!above && br.top - wr.top > 0.5)
+      above = { gap: br.top - wr.top, edge: wr.top, s: br.left, e: brR };
+    if (!below && wr.top + wr.height - brB > 0.5)
+      below = {
+        gap: wr.top + wr.height - brB,
+        edge: wr.top + wr.height,
+        s: br.left,
+        e: brR,
+      };
+    if (!side1 && br.left - wr.left > 0.5)
+      side1 = { gap: br.left - wr.left, edge: wr.left, s: br.top, e: brB };
+    if (!side2 && wr.left + wr.width - brR > 0.5)
+      side2 = {
+        gap: wr.left + wr.width - brR,
+        edge: wr.left + wr.width,
+        s: br.top,
+        e: brB,
+      };
+
+    return { br, brR, brB, above, below, side1, side2 };
+  };
 
   const clearTop = () => {
     if (canvas.isDrawingMode) return;
@@ -259,6 +367,70 @@ export const initGridGuides = (
       });
       ctx.stroke();
       ctx.setLineDash([]);
+    }
+
+    // — misure di distanza (#153): linea con tacche + badge numerico.
+    //   Magenta come Canva; viola quando l'equidistanza è raggiunta.
+    if (meas.length) {
+      const fs = 11 / zoom;
+      const tick = 4 / zoom;
+      ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 1 / zoom;
+
+      meas.forEach((m) => {
+        const len = Math.abs(m.to - m.from);
+        if (len < 0.5) return;
+
+        ctx.strokeStyle = m.eq ? "#7C3AED" : SMART_COLOR;
+        ctx.beginPath();
+        if (m.axis === "v") {
+          ctx.moveTo(m.at, m.from);
+          ctx.lineTo(m.at, m.to);
+          ctx.moveTo(m.at - tick, m.from);
+          ctx.lineTo(m.at + tick, m.from);
+          ctx.moveTo(m.at - tick, m.to);
+          ctx.lineTo(m.at + tick, m.to);
+        } else {
+          ctx.moveTo(m.from, m.at);
+          ctx.lineTo(m.to, m.at);
+          ctx.moveTo(m.from, m.at - tick);
+          ctx.lineTo(m.from, m.at + tick);
+          ctx.moveTo(m.to, m.at - tick);
+          ctx.lineTo(m.to, m.at + tick);
+        }
+        ctx.stroke();
+
+        // badge centrato sulla linea; se il gap è più corto del badge,
+        // spostato di lato per non coprire la misura
+        const label = String(Math.round(m.gap));
+        const tw = ctx.measureText(label).width;
+        const padX = 5 / zoom;
+        const bh = 16 / zoom;
+        const bw = tw + padX * 2;
+        const mid = (m.from + m.to) / 2;
+        let bx: number;
+        let by: number;
+        if (m.axis === "v") {
+          bx = len > bh * 1.6 ? m.at - bw / 2 : m.at + 7 / zoom;
+          by = mid - bh / 2;
+        } else {
+          bx = mid - bw / 2;
+          by = len > bw * 1.3 ? m.at - bh / 2 : m.at + 7 / zoom;
+        }
+        const r = 4 / zoom;
+        ctx.beginPath();
+        ctx.moveTo(bx + r, by);
+        ctx.arcTo(bx + bw, by, bx + bw, by + bh, r);
+        ctx.arcTo(bx + bw, by + bh, bx, by + bh, r);
+        ctx.arcTo(bx, by + bh, bx, by, r);
+        ctx.arcTo(bx, by, bx + bw, by, r);
+        ctx.closePath();
+        ctx.fillStyle = m.eq ? "#7C3AED" : SMART_COLOR;
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(label, bx + padX, by + bh / 2);
+      });
     }
 
     ctx.restore();
@@ -380,6 +552,83 @@ export const initGridGuides = (
 
     if (bestX && (bestX as any).draw) active.v = [(bestX as any).pos];
     if (bestY && (bestY as any).draw) active.h = [(bestY as any).pos];
+
+    // ── Distanze numeriche + calamita di equidistanza (#153) ──
+    meas.length = 0;
+    let nb = findNeighbors(t, ws);
+
+    // pareggia sopra/sotto (solo se lo snap assiale non è già scattato:
+    // l'allineamento a un bordo/centro vince sull'equidistanza)
+    if (!bestY && nb.above && nb.below) {
+      const dy = ((nb.below as Neighbor).gap - (nb.above as Neighbor).gap) / 2;
+      if (Math.abs(dy) > 0.01 && Math.abs(dy) <= thr) {
+        t.set({ top: (t.top ?? 0) + dy });
+        t.setCoords();
+        nb = findNeighbors(t, ws);
+      }
+    }
+    if (!bestX && nb.side1 && nb.side2) {
+      const dx = ((nb.side2 as Neighbor).gap - (nb.side1 as Neighbor).gap) / 2;
+      if (Math.abs(dx) > 0.01 && Math.abs(dx) <= thr) {
+        t.set({ left: (t.left ?? 0) + dx });
+        t.setCoords();
+        nb = findNeighbors(t, ws);
+      }
+    }
+
+    const eqV =
+      !!nb.above &&
+      !!nb.below &&
+      Math.abs((nb.above as Neighbor).gap - (nb.below as Neighbor).gap) < 0.75;
+    const eqH =
+      !!nb.side1 &&
+      !!nb.side2 &&
+      Math.abs((nb.side1 as Neighbor).gap - (nb.side2 as Neighbor).gap) < 0.75;
+
+    if (nb.above && (nb.above as Neighbor).gap > 0.5) {
+      const n = nb.above as Neighbor;
+      meas.push({
+        axis: "v",
+        at: (n.s + n.e) / 2,
+        from: n.edge,
+        to: nb.br.top,
+        gap: n.gap,
+        eq: eqV,
+      });
+    }
+    if (nb.below && (nb.below as Neighbor).gap > 0.5) {
+      const n = nb.below as Neighbor;
+      meas.push({
+        axis: "v",
+        at: (n.s + n.e) / 2,
+        from: nb.brB,
+        to: n.edge,
+        gap: n.gap,
+        eq: eqV,
+      });
+    }
+    if (nb.side1 && (nb.side1 as Neighbor).gap > 0.5) {
+      const n = nb.side1 as Neighbor;
+      meas.push({
+        axis: "h",
+        at: (n.s + n.e) / 2,
+        from: n.edge,
+        to: nb.br.left,
+        gap: n.gap,
+        eq: eqH,
+      });
+    }
+    if (nb.side2 && (nb.side2 as Neighbor).gap > 0.5) {
+      const n = nb.side2 as Neighbor;
+      meas.push({
+        axis: "h",
+        at: (n.s + n.e) / 2,
+        from: nb.brR,
+        to: n.edge,
+        gap: n.gap,
+        eq: eqH,
+      });
+    }
   };
 
   // Ridimensionamento (maniglie d'angolo/lato): Fabric emette object:scaling
@@ -399,6 +648,7 @@ export const initGridGuides = (
   const onScaling = (e: fabric.IEvent) => {
     active.v = [];
     active.h = [];
+    meas.length = 0; // le misure valgono solo durante lo spostamento
 
     const t = e.target;
     const ws = opts.getWorkspace();
@@ -535,9 +785,10 @@ export const initGridGuides = (
   };
 
   const onMouseUp = () => {
-    if (active.v.length || active.h.length || rot.active) {
+    if (active.v.length || active.h.length || rot.active || meas.length) {
       active.v = [];
       active.h = [];
+      meas.length = 0;
       rot.active = false;
       canvas.requestRenderAll();
     }

@@ -113,7 +113,7 @@ export const ru: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Расстояние",
   "props.imgStyle.shadow.color": "Цвет тени",
   "settings.rail": "Элементы боковой панели",
-  "settings.rail.desc": "Стикеры, Рамки и QR теперь находятся в разделе «Элементы». Включите их здесь, если хотите вернуть отдельные кнопки.",
+  "settings.rail.desc": "Выберите, какие кнопки видны на панели — Настройки всегда остаются видимыми. Стикеры, Рамки и QR есть и внутри «Элементов».",
   "video.title": "Видеостудия",
   "video.backToDashboard": "Вернуться на панель",
   "video.h1": "Обрежьте видео за секунды",

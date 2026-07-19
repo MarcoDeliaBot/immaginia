@@ -113,7 +113,7 @@ export const fr: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distance",
   "props.imgStyle.shadow.color": "Couleur de l'ombre",
   "settings.rail": "Éléments de la barre latérale",
-  "settings.rail.desc": "Les Autocollants, Cadres et QR se trouvent désormais dans Éléments. Réactivez-les ici si vous les voulez comme boutons séparés.",
+  "settings.rail.desc": "Choisissez les boutons affichés dans la barre — Réglages reste toujours visible. Autocollants, Cadres et QR se trouvent aussi dans Éléments.",
   "video.title": "Studio Vidéo",
   "video.backToDashboard": "Retour au tableau de bord",
   "video.h1": "Découpez une vidéo en quelques secondes",

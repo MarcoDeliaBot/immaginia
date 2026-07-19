@@ -116,7 +116,7 @@ export const ro: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distanță",
   "props.imgStyle.shadow.color": "Culoarea umbrei",
   "settings.rail": "Elemente din bara laterală",
-  "settings.rail.desc": "Autocolantele, Ramele și QR se află acum în Elemente. Activează-le aici dacă le vrei înapoi ca butoane separate.",
+  "settings.rail.desc": "Alege ce butoane apar în bară — Setările rămân mereu vizibile. Autocolantele, Ramele și QR se află și în Elemente.",
   "video.title": "Studio video",
   "video.backToDashboard": "Înapoi la panou",
   "video.h1": "Taie un videoclip în câteva secunde",

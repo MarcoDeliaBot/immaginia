@@ -116,7 +116,7 @@ export const ca: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distància",
   "props.imgStyle.shadow.color": "Color de l'ombra",
   "settings.rail": "Elements de la barra lateral",
-  "settings.rail.desc": "Els adhesius, els marcs i el QR ara viuen dins d'Elements. Activa'ls aquí si els vols recuperar com a botons separats.",
+  "settings.rail.desc": "Tria quins botons es mostren a la barra — la Configuració sempre queda visible. Els adhesius, els marcs i el QR també viuen dins d'Elements.",
   "video.title": "Estudi de vídeo",
   "video.backToDashboard": "Tornar al tauler",
   "video.h1": "Talla un vídeo en segons",

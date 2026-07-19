@@ -6,14 +6,21 @@ import {
   ChevronDown,
   Frame,
   Grid3x3,
+  ImageIcon,
+  Layers,
+  LayoutTemplate,
   Lock,
   LockOpen,
   Magnet,
   PanelLeft,
+  Pencil,
   QrCode,
   Ruler,
+  Shapes,
+  Sparkles,
   Sticker,
   Trash2,
+  Type,
 } from "lucide-react";
 
 import { ActiveTool, Editor, GridMode } from "@/features/editor/types";
@@ -21,7 +28,11 @@ import type { Lang } from "@/lib/i18n";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
-import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
+import {
+  RAIL_KEYS,
+  RailKey,
+  useRailPrefs,
+} from "@/features/editor/hooks/use-rail-prefs";
 
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
@@ -42,16 +53,19 @@ const Toggle = ({
   onClick,
   children,
   icon: Icon,
+  testId,
 }: {
   on: boolean;
   onClick: () => void;
   children: React.ReactNode;
   icon: React.ElementType;
+  testId?: string;
 }) => (
   <Button
     type="button"
     variant="outline"
     onClick={onClick}
+    data-testid={testId}
     className={cn(
       // whitespace-normal + h-auto: le etichette lunghe vanno a capo invece
       // di dettare la larghezza minima del pulsante (il whitespace-nowrap
@@ -66,6 +80,34 @@ const Toggle = ({
     {on && <Check className="size-4 shrink-0" />}
   </Button>
 );
+
+// Icone ed etichette dei toggle "Barra laterale" — stesso ordine della barra.
+// Le etichette riusano le chiavi rail.* già tradotte in tutte le 22 lingue.
+const RAIL_ICONS: Record<RailKey, React.ElementType> = {
+  templates: LayoutTemplate,
+  images: ImageIcon,
+  text: Type,
+  shapes: Shapes,
+  frames: Frame,
+  stickers: Sticker,
+  draw: Pencil,
+  layers: Layers,
+  qr: QrCode,
+  ai: Sparkles,
+};
+
+const RAIL_LABEL_KEYS = {
+  templates: "rail.templates",
+  images: "rail.images",
+  text: "rail.text",
+  shapes: "rail.shapes",
+  frames: "rail.frames",
+  stickers: "rail.stickers",
+  draw: "rail.draw",
+  layers: "rail.layers",
+  qr: "rail.qr",
+  ai: "rail.ai",
+} as const;
 
 export const SettingsSidebar = ({
   editor,
@@ -192,9 +234,9 @@ export const SettingsSidebar = ({
 
         <Separator />
 
-        {/* ── Barra laterale personalizzabile (Marco 18/7): Adesivi,
-            Cornici e QR di default vivono dentro ELEMENTI — qui si
-            riaccendono come voci separate se le vuoi a portata di mano ── */}
+        {/* ── Barra laterale personalizzabile (Marco 18/7 + 19/7): TUTTE
+            le voci si accendono/spengono da qui. Solo Impostazioni è
+            fissa — è la via di rientro se nascondi tutto il resto ── */}
         <div className="p-4 space-y-3" data-testid="settings-rail">
           <Label className="flex items-center gap-2">
             <PanelLeft className="size-4 text-primary" />
@@ -203,27 +245,19 @@ export const SettingsSidebar = ({
           <p className="text-[12.5px] text-muted-foreground leading-snug">
             {t("settings.rail.desc")}
           </p>
-          <Toggle
-            on={railPrefs.stickers}
-            onClick={() => setRailPref("stickers", !railPrefs.stickers)}
-            icon={Sticker}
-          >
-            {t("rail.stickers")}
-          </Toggle>
-          <Toggle
-            on={railPrefs.frames}
-            onClick={() => setRailPref("frames", !railPrefs.frames)}
-            icon={Frame}
-          >
-            {t("rail.frames")}
-          </Toggle>
-          <Toggle
-            on={railPrefs.qr}
-            onClick={() => setRailPref("qr", !railPrefs.qr)}
-            icon={QrCode}
-          >
-            {t("rail.qr")}
-          </Toggle>
+          <div className="grid grid-cols-2 gap-2">
+            {RAIL_KEYS.map((key) => (
+              <Toggle
+                key={key}
+                on={railPrefs[key]}
+                onClick={() => setRailPref(key, !railPrefs[key])}
+                icon={RAIL_ICONS[key]}
+                testId={`rail-toggle-${key}`}
+              >
+                {t(RAIL_LABEL_KEYS[key])}
+              </Toggle>
+            ))}
+          </div>
         </div>
 
         <Separator />

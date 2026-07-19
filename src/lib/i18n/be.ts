@@ -116,7 +116,7 @@ export const be: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Адлегласць",
   "props.imgStyle.shadow.color": "Колер ценю",
   "settings.rail": "Элементы бакавой панэлі",
-  "settings.rail.desc": "Налепкі, Рамкі і QR цяпер знаходзяцца ўнутры Элементаў. Уключыце іх тут, калі хочаце вярнуць як асобныя кнопкі.",
+  "settings.rail.desc": "Абярыце, якія кнопкі бачныя на панэлі — Налады заўсёды застаюцца бачнымі. Налепкі, Рамкі і QR ёсць і ўнутры Элементаў.",
   "video.title": "Відэастудыя",
   "video.backToDashboard": "Назад да панэлі кіравання",
   "video.h1": "Абрэжце відэа за секунды",

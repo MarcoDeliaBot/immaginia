@@ -113,7 +113,7 @@ export const sq: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Largësia",
   "props.imgStyle.shadow.color": "Ngjyra e hijes",
   "settings.rail": "Elementet e shiritit anësor",
-  "settings.rail.desc": "Ngjitëset, Kornizat dhe QR-ja tani ndodhen brenda Elementeve. Aktivizoji këtu nëse i do sërish si butona të veçantë.",
+  "settings.rail.desc": "Zgjidh cilët butona shfaqen në shirit — Cilësimet mbeten gjithmonë të dukshme. Ngjitëset, Kornizat dhe QR-ja gjenden edhe brenda Elementeve.",
   "video.title": "Studio Video",
   "video.backToDashboard": "Kthehu te paneli",
   "video.h1": "Prit një video në sekonda",

@@ -116,7 +116,7 @@ export const uk: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Відстань",
   "props.imgStyle.shadow.color": "Колір тіні",
   "settings.rail": "Елементи бічної панелі",
-  "settings.rail.desc": "Наліпки, Рамки та QR тепер містяться в розділі «Елементи». Увімкніть їх тут, якщо хочете повернути як окремі кнопки.",
+  "settings.rail.desc": "Виберіть, які кнопки видно на панелі — Налаштування завжди залишаються видимими. Наліпки, Рамки та QR є й у розділі «Елементи».",
   "video.title": "Відеостудія",
   "video.backToDashboard": "Повернутися на панель",
   "video.h1": "Обріжте відео за секунди",

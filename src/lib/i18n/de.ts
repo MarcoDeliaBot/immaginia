@@ -116,7 +116,7 @@ export const de: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Abstand",
   "props.imgStyle.shadow.color": "Schattenfarbe",
   "settings.rail": "Seitenleisten-Elemente",
-  "settings.rail.desc": "Sticker, Rahmen und QR befinden sich jetzt unter Elemente. Aktiviere sie hier, wenn du sie wieder als separate Schaltflächen möchtest.",
+  "settings.rail.desc": "Wähle, welche Schaltflächen in der Leiste erscheinen — Einstellungen bleibt immer sichtbar. Sticker, Rahmen und QR gibt es auch unter Elemente.",
   "video.title": "Video-Studio",
   "video.backToDashboard": "Zurück zum Dashboard",
   "video.h1": "Schneide ein Video in Sekunden",

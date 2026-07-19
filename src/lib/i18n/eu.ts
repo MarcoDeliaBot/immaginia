@@ -116,7 +116,7 @@ export const eu: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distantzia",
   "props.imgStyle.shadow.color": "Itzalaren kolorea",
   "settings.rail": "Alboko barrako elementuak",
-  "settings.rail.desc": "Eranskailuak, Markoak eta QR orain Elementuen barruan daude. Piztu hemen berriro botoi bereizi gisa nahi badituzu.",
+  "settings.rail.desc": "Aukeratu zein botoi erakutsi barran — Ezarpenak beti ikusgai daude. Eranskailuak, Markoak eta QR Elementuen barruan ere badaude.",
   "video.title": "Bideo Estudioa",
   "video.backToDashboard": "Itzuli panelera",
   "video.h1": "Moztu bideo bat segundotan",

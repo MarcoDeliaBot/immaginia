@@ -116,7 +116,7 @@ export const it: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distanza",
   "props.imgStyle.shadow.color": "Colore ombra",
   "settings.rail": "Voci della barra laterale",
-  "settings.rail.desc": "Adesivi, Cornici e QR ora vivono dentro Elementi. Riaccendili qui se li vuoi come pulsanti separati.",
+  "settings.rail.desc": "Scegli quali pulsanti mostrare nella barra — Impostazioni resta sempre visibile. Adesivi, Cornici e QR vivono anche dentro Elementi.",
   "video.title": "Studio Video",
   "video.backToDashboard": "Torna alla dashboard",
   "video.h1": "Taglia un video in pochi secondi",

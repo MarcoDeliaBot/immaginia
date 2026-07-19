@@ -116,7 +116,7 @@ export const fi: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Etäisyys",
   "props.imgStyle.shadow.color": "Varjon väri",
   "settings.rail": "Sivupalkin kohteet",
-  "settings.rail.desc": "Tarrat, Kehykset ja QR ovat nyt Elementtien sisällä. Ota ne käyttöön tästä, jos haluat ne takaisin erillisiksi painikkeiksi.",
+  "settings.rail.desc": "Valitse, mitkä painikkeet näkyvät palkissa — Asetukset pysyy aina näkyvissä. Tarrat, Kehykset ja QR löytyvät myös Elementeistä.",
   "video.title": "Videostudio",
   "video.backToDashboard": "Takaisin työpöydälle",
   "video.h1": "Leikkaa video sekunneissa",

@@ -115,7 +115,7 @@ export const en = {
   "props.imgStyle.shadow.dist": "Distance",
   "props.imgStyle.shadow.color": "Shadow color",
   "settings.rail": "Sidebar items",
-  "settings.rail.desc": "Stickers, Frames and QR now live inside Elements. Switch them on here if you want them back as separate buttons.",
+  "settings.rail.desc": "Choose which buttons appear in the sidebar — Settings always stays visible. Stickers, Frames and QR also live inside Elements.",
   "video.title": "Video Studio",
   "video.backToDashboard": "Back to dashboard",
   "video.h1": "Cut a video in seconds",

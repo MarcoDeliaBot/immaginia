@@ -116,7 +116,7 @@ export const da: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Afstand",
   "props.imgStyle.shadow.color": "Skyggefarve",
   "settings.rail": "Elementer i sidebjælken",
-  "settings.rail.desc": "Klistermærker, Rammer og QR bor nu inde i Elementer. Slå dem til her, hvis du vil have dem tilbage som separate knapper.",
+  "settings.rail.desc": "Vælg hvilke knapper der vises i bjælken — Indstillinger er altid synlig. Klistermærker, Rammer og QR findes også i Elementer.",
   "video.title": "Videostudie",
   "video.backToDashboard": "Tilbage til oversigten",
   "video.h1": "Klip en video på få sekunder",

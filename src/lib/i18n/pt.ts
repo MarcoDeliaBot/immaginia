@@ -116,7 +116,7 @@ export const pt: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distância",
   "props.imgStyle.shadow.color": "Cor da sombra",
   "settings.rail": "Itens da barra lateral",
-  "settings.rail.desc": "Os Autocolantes, as Molduras e o QR vivem agora dentro de Elementos. Ative-os aqui se os quiser de volta como botões separados.",
+  "settings.rail.desc": "Escolha que botões aparecem na barra — as Definições ficam sempre visíveis. Autocolantes, Molduras e QR também vivem dentro de Elementos.",
   "video.title": "Estúdio de Vídeo",
   "video.backToDashboard": "Voltar ao painel",
   "video.h1": "Corte um vídeo em segundos",

@@ -1,25 +1,60 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PERSONALIZZAZIONE BARRA LATERALE (18/7, richiesta Marco): l'utente sceglie
-// in Impostazioni quali voci vedere nella barra. DI DEFAULT Adesivi, Cornici
-// e QR sono NASCOSTI (vivono già dentro ELEMENTI: griglie native + card QR),
-// così la barra resta pulita. Preferenze in localStorage, sincronizzate tra
-// i componenti con un evento custom (niente context/prop-drilling).
+// PERSONALIZZAZIONE BARRA LATERALE (18/7 + 19/7, richieste Marco): l'utente
+// sceglie in Impostazioni quali voci vedere nella barra — TUTTE le voci sono
+// attivabili/disattivabili, non solo Adesivi/Cornici/QR ("nella sidebar items
+// metti anche gli altri elementi da poter rendere visibili", 19/7).
+// · Default VISIBILI: Modelli, Immagini, Testo, Elementi, Disegna, Livelli, AI.
+// · Default NASCOSTI: Adesivi, Cornici, QR (vivono già dentro ELEMENTI).
+// · IMPOSTAZIONI non è spegnibile: è la via di rientro — senza, chi nasconde
+//   tutto resterebbe chiuso fuori per sempre.
+// Preferenze in localStorage, sincronizzate tra i componenti con un evento
+// custom (niente context/prop-drilling).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from "react";
 
-export type RailKey = "stickers" | "frames" | "qr";
+export type RailKey =
+  | "templates"
+  | "images"
+  | "text"
+  | "shapes"
+  | "frames"
+  | "stickers"
+  | "draw"
+  | "layers"
+  | "qr"
+  | "ai";
 
 const STORAGE_KEY = "imm-rail-prefs";
 const EVENT = "imm-rail-prefs-changed";
 
-// default: nascosti (dentro Elementi ci sono già)
+// Ordine = ordine delle voci nella barra (usato anche dai toggle in Impostazioni)
+export const RAIL_KEYS: RailKey[] = [
+  "templates",
+  "images",
+  "text",
+  "shapes",
+  "frames",
+  "stickers",
+  "draw",
+  "layers",
+  "qr",
+  "ai",
+];
+
 const DEFAULTS: Record<RailKey, boolean> = {
-  stickers: false,
-  frames: false,
-  qr: false,
+  templates: true,
+  images: true,
+  text: true,
+  shapes: true,
+  frames: false, // dentro Elementi
+  stickers: false, // dentro Elementi
+  draw: true,
+  layers: true,
+  qr: false, // dentro Elementi
+  ai: true,
 };
 
 export function readRailPrefs(): Record<RailKey, boolean> {

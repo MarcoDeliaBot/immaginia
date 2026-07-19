@@ -116,7 +116,7 @@ export const es: Record<TranslationKey, string> = {
   "props.imgStyle.shadow.dist": "Distancia",
   "props.imgStyle.shadow.color": "Color de la sombra",
   "settings.rail": "Elementos de la barra lateral",
-  "settings.rail.desc": "Pegatinas, Marcos y QR ahora viven dentro de Elementos. Actívalos aquí si los quieres de nuevo como botones separados.",
+  "settings.rail.desc": "Elige qué botones mostrar en la barra — Ajustes permanece siempre visible. Pegatinas, Marcos y QR también viven dentro de Elementos.",
   "video.title": "Estudio de vídeo",
   "video.backToDashboard": "Volver al panel",
   "video.h1": "Corta un vídeo en segundos",

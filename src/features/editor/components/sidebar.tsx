@@ -30,37 +30,45 @@ export const Sidebar = ({
   onChangeActiveTool,
 }: SidebarProps) => {
   const { t } = useI18n();
-  // Voci opzionali (Marco 18/7): default nascoste — vivono dentro ELEMENTI;
-  // si riaccendono da Impostazioni → Barra laterale.
+  // TUTTE le voci sono personalizzabili da Impostazioni → Barra laterale
+  // (Marco 19/7). Solo Impostazioni è fissa: è la via di rientro.
   const { prefs } = useRailPrefs();
 
   return (
     <aside className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto">
       <ul className="flex flex-col">
-        <SidebarItem
-          icon={LayoutTemplate}
-          label={t("rail.templates")}
-          isActive={activeTool === "templates"}
-          onClick={() => onChangeActiveTool("templates")}
-        />
-        <SidebarItem
-          icon={ImageIcon}
-          label={t("rail.images")}
-          isActive={activeTool === "images"}
-          onClick={() => onChangeActiveTool("images")}
-        />
-        <SidebarItem
-          icon={Type}
-          label={t("rail.text")}
-          isActive={activeTool === "text"}
-          onClick={() => onChangeActiveTool("text")}
-        />
-        <SidebarItem
-          icon={Shapes}
-          label={t("rail.shapes")}
-          isActive={activeTool === "shapes"}
-          onClick={() => onChangeActiveTool("shapes")}
-        />
+        {prefs.templates && (
+          <SidebarItem
+            icon={LayoutTemplate}
+            label={t("rail.templates")}
+            isActive={activeTool === "templates"}
+            onClick={() => onChangeActiveTool("templates")}
+          />
+        )}
+        {prefs.images && (
+          <SidebarItem
+            icon={ImageIcon}
+            label={t("rail.images")}
+            isActive={activeTool === "images"}
+            onClick={() => onChangeActiveTool("images")}
+          />
+        )}
+        {prefs.text && (
+          <SidebarItem
+            icon={Type}
+            label={t("rail.text")}
+            isActive={activeTool === "text"}
+            onClick={() => onChangeActiveTool("text")}
+          />
+        )}
+        {prefs.shapes && (
+          <SidebarItem
+            icon={Shapes}
+            label={t("rail.shapes")}
+            isActive={activeTool === "shapes"}
+            onClick={() => onChangeActiveTool("shapes")}
+          />
+        )}
         {prefs.frames && (
           <SidebarItem
             icon={Frame}
@@ -77,18 +85,22 @@ export const Sidebar = ({
             onClick={() => onChangeActiveTool("stickers")}
           />
         )}
-        <SidebarItem
-          icon={Pencil}
-          label={t("rail.draw")}
-          isActive={activeTool === "draw"}
-          onClick={() => onChangeActiveTool("draw")}
-        />
-        <SidebarItem
-          icon={Layers}
-          label={t("rail.layers")}
-          isActive={activeTool === "layers"}
-          onClick={() => onChangeActiveTool("layers")}
-        />
+        {prefs.draw && (
+          <SidebarItem
+            icon={Pencil}
+            label={t("rail.draw")}
+            isActive={activeTool === "draw"}
+            onClick={() => onChangeActiveTool("draw")}
+          />
+        )}
+        {prefs.layers && (
+          <SidebarItem
+            icon={Layers}
+            label={t("rail.layers")}
+            isActive={activeTool === "layers"}
+            onClick={() => onChangeActiveTool("layers")}
+          />
+        )}
         {prefs.qr && (
           <SidebarItem
             icon={QrCode}
@@ -97,13 +109,15 @@ export const Sidebar = ({
             onClick={() => onChangeActiveTool("qr")}
           />
         )}
-        <SidebarItem
-          icon={Sparkles}
-          label={t("rail.ai")}
-          magic
-          isActive={activeTool === "ai"}
-          onClick={() => onChangeActiveTool("ai")}
-        />
+        {prefs.ai && (
+          <SidebarItem
+            icon={Sparkles}
+            label={t("rail.ai")}
+            magic
+            isActive={activeTool === "ai"}
+            onClick={() => onChangeActiveTool("ai")}
+          />
+        )}
         <SidebarItem
           icon={Settings}
           label={t("rail.settings")}
