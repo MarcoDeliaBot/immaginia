@@ -1662,3 +1662,47 @@ pixel-check magenta+viola sull'overlay via getImageData del contextTop,
 misure sparite al rilascio, gap asimmetrici 38/128 ok). Screenshot visivi
 verificati (badge leggibili, linee con tacche). Build ok (editor 656kB,
 +2kB). Commit 2bbb26e.
+
+## Fatto (19/7, quarantacinquesima) — BATCH Marco: frecce, input manuali, misura guide, bandiere SVG, Video in dashboard
+Batch da 8 richieste (3 screenshot: frecce premium Canva, pannello destro,
+guide coi righelli). 5 in codice + 3 risposte:
+1. **23 FRECCE ORIGINALI** (shape "poverissime"): utils/arrows.ts — pattern
+   decor.ts ma tutto parametrico: block(w,h,shaft,headLen), doublePts,
+   chevronN (subpath multipli in un solo path!), anglePts+mirrorY, rotPoly
+   (diagonali ±45° con ricalcolo bbox), arcArrow (corona circolare +
+   punta TANGENTE alla fine dell'arco: convenzione SVG y-down → a1>a0 =
+   orario, sweep interno invertito), dashed (segmenti+punta un path),
+   notched, pennant, ribbon, cross 4 bracci ruotati. Un path = un oggetto
+   fabric ricolorabile (name "decor"). addArrowElement in use-editor +
+   categoria negli Elementi (card arancione, sezione griglia 3 col,
+   ricerca via ARROW_KEYWORDS multilingua, recenti kind "arrowel").
+   w/h dei def servono SOLO al viewBox anteprima (fabric ricalcola da sé).
+2. **INPUT MANUALI OVUNQUE**: SliderField estratto in components/
+   slider-field.tsx (onCommit ora opzionale, prop suffix "%"/"px");
+   AdjSlider = wrapper → 8 regolazioni digitabili gratis; convertiti anche
+   opacity pannello (0-100%), opacity-sidebar (interna 0-1 → esposta
+   0-100), popover opacity floating-toolbar (w-36→w-48), stroke-width,
+   draw pennello, gomma magica pennello. Slider "nudi" rimasti: zero.
+3. **MISURA SULLE GUIDE**: grid-guides — refactor del badge rotazione in
+   drawPill(label,x,y,fill) riusato dal nuovo guideBadge (attivato in
+   onMoving quando isGuide(t): label = px dal bordo foglio come i
+   righelli, posizione vicino al cursore via e.pointer). Esposto
+   __guideBadge per i test; spento su mouse:up.
+4. **BANDIERE SVG (fix Windows)**: le emoji bandiera su Windows appaiono
+   come sigle → 22 SVG da flag-icons (MIT, installato/copiato/rimosso,
+   LICENSE.txt inclusa) in /public/flags; LANGUAGES ora ha flagSrc;
+   FlagImg (22×16.5 arrotondata ring nera 10%) nel bottone e nel menu.
+   Catalano/basco: bandiere VERE (es-ct senyera, es-pv ikurriña) al posto
+   del globo. Campo flag emoji tenuto come fallback testuale.
+5. **STUDIO VIDEO IN DASHBOARD**: voce sidebar "Studio Video" (icona
+   Clapperboard, i18n dash.video 22 lingue) → /video. Era la risposta a
+   "dove sta il video?": era LIVE ma senza porta d'ingresso. Fix anche
+   support: mailto info@immaginia.com (era support@example.com!).
+6. i18n: shapes.cat.arrows + dash.video in 22 lingue (script Python,
+   inserimento dopo chiave-ancora, zero byte sporchi).
+RISPOSTE date (roadmap): la roadmap vive in ROADMAP.md nel repo (+copia
+consegnata in chat); Video V2 timeline = prima voce M6 dopo Fase 4;
+Immaginia Code e Siti web (open-design Apache 2.0) = dopo Video V2,
+ordine M6 Video→Code→Siti, registrato con "QUANDO" esplicito in ROADMAP.
+Test 16/16 + screenshot (frecce professionali, menu bandiere pulito).
+Build 658kB (+2). Commit b163bf2.
