@@ -206,6 +206,19 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
 - NOTA: OpenPencil è early-stage ("usable today, rough edges") → tenerlo
   d'occhio come ispirazione, mai come dipendenza.
 
+### 🛠️ hallmark (Nutlope) — SKILL anti-AI-slop (19/7, analizzato)
+MIT, 12.3k★, luglio 2026. NON un editor: SKILL per agenti (Claude Code/
+Cursor/Codex) che genera UI non-"AI-slop" (22 temi, 65 gate, verbi build/
+audit/redesign/study→design.md). Install: `npx skills add nutlope/hallmark`.
+Rilevanza Immaginia (2 usi):
+- ⬜ **[strumento] Installarlo come skill di sviluppo** per rifinire UI di
+  Immaginia (landing/sito/dashboard) — ROI alto, costo ~zero. Con GIUDIZIO:
+  l'editor resta funzionale/Canva-like, non "artistico".
+- ⬜ **[ispirazione] Magic Design / Stili**: rubare temi+validation-gate+
+  design-DNA. Parziale: hallmark è UI-web, noi graphic-design (trasferisce
+  tipografia/palette/gerarchia, non le macrostrutture web).
+Dettaglio in CONTINUA 65ª.
+
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner

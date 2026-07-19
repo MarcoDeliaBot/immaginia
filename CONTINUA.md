@@ -2359,3 +2359,35 @@ algoritmi, non dipendere dal loro pacchetto.
 Nessun codice toccato: solo ROADMAP + CONTINUA (richiesta di Marco).
 Prossimo passo naturale: Marco dice "parti con l'import PSD" → si comincia
 dalla P1.
+
+## Analisi registrata (19/7, sessantacinquesima) — nutlope/hallmark
+Marco: "Studia e dimmi cosa ne pensi" su github.com/nutlope/hallmark.
+VERIFICATO: MIT ✓, 12.3k★, luglio 2026 (recentissimo, virale). ⚠️ NON è un
+editor né una libreria: è una **SKILL "anti-AI-slop"** per agenti (Claude
+Code, Cursor, Codex) — un rule-set che spinge l'AI a generare UI che NON
+sembra sfornata dall'AI. 4 verbi: default (build UI), audit, redesign,
+study (estrae "design DNA" da un riferimento → file design.md portabile).
+22 temi, 65 slop-test gate + self-critique. Stack CSS/HTML/JS (= regole +
+esempi, non un'app). Install: `npx skills add nutlope/hallmark` →
+~/.claude/skills/hallmark/ (SKILL.md + references/).
+RILEVANZA PER IMMAGINIA — due usi distinti:
+1. **STRUMENTO DI SVILUPPO (forte, immediato)**: io costruisco la UI di
+   Immaginia; hallmark alza la qualità estetica di ciò che genero.
+   Installarlo come skill e usarlo per rifinire landing/sito/dashboard →
+   meno "generico da AI". Costo ~zero. ⚠️ CAVEAT: l'EDITOR deve restare
+   funzionale e FAMILIARE (Canva-like), non "editoriale/artistico": usare
+   con giudizio (ottimo per vetrina/marketing e per dettagli spacing/
+   tipografia/gerarchia; NON stravolgere la dashboard di lavoro).
+2. **ISPIRAZIONE PARZIALE per Magic Design / pannello Stili**: i concetti
+   (temi multipli, macrostrutture variate, validation-gate anti-pattern,
+   design-DNA extraction) sono rubabili per generare template meno templati.
+   ⚠️ MA hallmark è tarato su UI WEB (HTML/CSS, hero/nav/card), non su
+   graphic design (poster/social su canvas) → trasferiscono tipografia,
+   palette, gerarchia; NON le macrostrutture web. Ispirazione, non trapianto.
+NON è codice-prodotto per gli utenti finali.
+MIO PARERE (in attesa di Marco): l'uso #1 è la mossa a ROI più alto e
+immediato — installarlo come skill di sviluppo e usarlo con giudizio sulle
+pagine-vetrina. L'uso #2 = nota d'ispirazione futura per Magic Design.
+Nota meta: è una skill per far sì che il lavoro degli AGENTI non sembri
+AI-generated — esattamente ciò che serve a me mentre costruisco Immaginia.
+Nessun codice toccato: solo studio + memoria.
