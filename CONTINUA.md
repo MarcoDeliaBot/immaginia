@@ -1935,3 +1935,30 @@ FATTO:
   Entrambi restano NON scaricabili in questa sandbox (modelli HF); il
   download/porting va fatto quando si attacca la Fase 4 vera.
 Nessun codice toccato in questa sessione (solo gestione + memoria).
+
+## Fatto (19/7, cinquantatreesima) — Pannello proprietà rispecchia il fill REALE
+Marco (screenshot barra con gradiente viola→magenta): "quando evidenzio un
+oggetto si devono aprire le opzioni di come è ATTUALMENTE composto". La
+sezione "Colore riempimento" mostrava solo 8 swatch fissi: per un gradiente
+non evidenziava nulla e il gradiente era INVISIBILE (getActiveFillColor
+ritorna il default per i fill non-stringa → oggetti gradient/pattern).
+FIX (properties-panel + use-editor):
+- Nuovo getActiveFillDisplay() → { kind: solid|gradient|pattern|none,
+  css, solid }. Gradiente: ricostruisce linear/radial-gradient CSS dai
+  colorStops ordinati + angolo da atan2(coords) +90°. Pattern: kind
+  "pattern". Solido: la stringa vera.
+- Sezione fill riscritta: CAMPIONE GRANDE del riempimento attuale
+  (background = css reale; scacchiera per i pattern) con etichetta tipo
+  (fill.solid/gradient/image/none) → toggle del ColorPicker completo
+  (ChromePicker react-color, qualsiasi tinta+alpha) inline sotto. Swatch
+  rapidi sotto, l'attivo evidenziato confrontando fillDisplay.solid.
+- applyFill(c) = changeFillColor + setFillTick(bump) → il campione si
+  aggiorna in tempo reale senza cambio selezione. setFillPickerOpen(false)
+  nell'useEffect[selected] → picker richiuso al cambio oggetto.
+- i18n: fill.solid/image/none/tapToChange × 22 (fill.gradient ESISTEVA
+  già → rimosso il duplicato che avevo aggiunto, tsc TS1117).
+Testid per i test: fill-section, fill-current[data-kind], fill-picker,
+fill-swatch-<hex>. Test 12/12 (solido evidenziato, gradiente ora visibile
+kind=gradient con anteprima linear-gradient, custom #123456 col colore
+vero, picker apre+applica live, pattern immagine). Build editor 665kB.
+Commit 4e038ab.
