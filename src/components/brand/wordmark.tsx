@@ -30,7 +30,7 @@ export const Wordmark = ({ href, light, className, sparkClassName, beta }: Props
       {beta && (
         <span
           className={cn(
-            "not-italic font-sans font-semibold uppercase tracking-wide text-[9px] leading-none px-1.5 py-0.5 rounded-full self-start mt-0.5",
+            "not-italic font-sans font-semibold uppercase tracking-wide text-[13px] leading-none px-1.5 py-0.5 rounded-full self-start mt-0.5",
             light ? "bg-white/25 text-white" : "bg-primary/10 text-primary",
           )}
           style={{ fontFamily: "system-ui, sans-serif" }}

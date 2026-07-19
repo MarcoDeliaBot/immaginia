@@ -8,6 +8,9 @@ import images from "./images";
 import projects from "./projects";
 import folders from "./folders";
 import subscriptions from "./subscriptions";
+import feedbackRoute from "./feedback";
+import activity from "./activity";
+import admin from "./admin";
 
 import authConfig from "@/auth.config";
 
@@ -33,7 +36,10 @@ const routes = app
   .route("/images", images)
   .route("/projects", projects)
   .route("/folders", folders)
-  .route("/subscriptions", subscriptions);
+  .route("/subscriptions", subscriptions)
+  .route("/feedback", feedbackRoute)
+  .route("/activity", activity)
+  .route("/admin", admin);
 
 export const GET = handle(app);
 export const POST = handle(app);

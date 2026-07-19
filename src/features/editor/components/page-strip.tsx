@@ -7,6 +7,7 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
+  ZoomIn,
 } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
@@ -43,9 +44,54 @@ export const PageStrip = ({ editor }: PageStripProps) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
   const [thumbs, setThumbs] = useState<Record<string, string>>({});
-  // riordino col trascinamento (Marco 19/7)
+  // riordino col trascinamento (Marco 19/7; fix 19/7 sera: l'inserimento
+  // dipende dalla POSIZIONE — metà sinistra di una pagina = prima,
+  // metà destra = dopo — e il drop vale OVUNQUE nella striscia)
   const [dragId, setDragId] = useState<string | null>(null);
-  const [overIndex, setOverIndex] = useState<number | null>(null);
+  const [insertAt, setInsertAt] = useState<number | null>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  // taglia delle anteprime (Marco 19/7: "devo vederle meglio"): 3 misure
+  // cicliche, memorizzata. Default = media (80px), il doppio di prima.
+  const THUMB_SIZES = [48, 80, 116];
+  const [sizeIdx, setSizeIdx] = useState(() => {
+    if (typeof window === "undefined") return 1;
+    const n = parseInt(localStorage.getItem("imm-page-thumb-size") || "1", 10);
+    return n >= 0 && n < 3 ? n : 1;
+  });
+  const thumbH = THUMB_SIZES[sizeIdx];
+  const cycleSize = () => {
+    const next = (sizeIdx + 1) % THUMB_SIZES.length;
+    setSizeIdx(next);
+    try {
+      localStorage.setItem("imm-page-thumb-size", String(next));
+    } catch {}
+  };
+
+  // indice di inserimento dalla posizione X del mouse: conta quante
+  // miniature hanno il centro alla sinistra del puntatore
+  const computeInsert = (clientX: number) => {
+    const nodes = stripRef.current?.querySelectorAll('[data-testid="page-thumb"]');
+    if (!nodes) return 0;
+    let idx = 0;
+    nodes.forEach((n) => {
+      const r = (n as HTMLElement).getBoundingClientRect();
+      if (clientX > r.x + r.width / 2) idx++;
+    });
+    return idx;
+  };
+
+  // l'indice arriva RICALCOLATO dall'evento drop (non dallo stato React:
+  // in un drop immediato lo stato del dragover non è ancora committato)
+  const onStripDrop = (at: number) => {
+    if (dragId) {
+      const from = pages.findIndex((p) => p.id === dragId);
+      // togliendo la sorgente, gli indici a destra scalano di 1
+      const to = from < at ? at - 1 : at;
+      if (to !== from && from !== -1) editor?.movePageTo(dragId, to);
+    }
+    setDragId(null);
+    setInsertAt(null);
+  };
 
   const canvas = editor?.canvas;
   const requestId = useRef(0);
@@ -115,60 +161,62 @@ export const PageStrip = ({ editor }: PageStripProps) => {
   const aspect = wsWidth && wsHeight ? `${wsWidth} / ${wsHeight}` : "4 / 5";
 
   return (
-    <div className="h-20 border-t bg-white w-full flex items-center gap-x-3 px-4 shrink-0 overflow-x-auto z-[41]">
-      <div className="flex items-end gap-x-2 py-2">
+    <div
+      className="min-h-20 border-t bg-white w-full flex items-center gap-x-3 px-4 shrink-0 overflow-x-auto z-[41]"
+      onDragOver={(e) => {
+        if (!dragId) return;
+        e.preventDefault();
+        setInsertAt(computeInsert(e.clientX));
+      }}
+      onDrop={(e) => {
+        e.preventDefault();
+        onStripDrop(computeInsert(e.clientX));
+      }}
+    >
+      <div ref={stripRef} className="flex items-end py-2">
         {pages.map((p, i) => {
           const isActive = p.id === activeId;
           // nome automatico → etichetta nella lingua corrente, in base
           // alla posizione (fix lingua mista "Pagina 1" con UI inglese)
           const displayName = pageDisplayName(p.name, i);
           return (
-            <div
-              key={p.id}
-              className={cn(
-                "group relative shrink-0 flex flex-col items-center rounded-md transition",
-                // indicatore della destinazione durante il trascinamento
-                overIndex === i && dragId && dragId !== p.id &&
-                  "ring-2 ring-primary/70 ring-offset-2",
-                dragId === p.id && "opacity-40",
-              )}
-              onDragOver={(e) => {
-                if (!dragId) return;
-                e.preventDefault();
-                setOverIndex(i);
-              }}
-              onDrop={(e) => {
-                e.preventDefault();
-                if (dragId && dragId !== p.id) editor.movePageTo(dragId, i);
-                setDragId(null);
-                setOverIndex(null);
-              }}
-            >
+            <div key={p.id} className="flex items-end shrink-0">
+              {/* barra di inserimento PRIMA di questa pagina */}
+              <div
+                className={cn(
+                  "mx-0.5 w-1 rounded-full self-stretch transition-colors",
+                  dragId && insertAt === i ? "bg-primary" : "bg-transparent",
+                )}
+              />
+              <div
+                className={cn(
+                  "group relative shrink-0 flex flex-col items-center rounded-md transition",
+                  dragId === p.id && "opacity-40",
+                )}
+              >
               <button
                 type="button"
                 draggable
                 onDragStart={(e) => {
                   setDragId(p.id);
-                  e.dataTransfer.effectAllowed = "move";
                   try {
+                    e.dataTransfer.effectAllowed = "move";
                     e.dataTransfer.setData("text/plain", p.id);
                   } catch {}
                 }}
                 onDragEnd={() => {
                   setDragId(null);
-                  setOverIndex(null);
+                  setInsertAt(null);
                 }}
                 onClick={() => editor.switchPage(p.id)}
                 data-testid="page-thumb"
                 data-page-id={p.id}
                 data-active={isActive}
-                style={{ aspectRatio: aspect }}
+                style={{ aspectRatio: aspect, height: thumbH }}
                 className={cn(
-                  // h-12 FISSA (non h-full): dentro un flex-col, h-full
-                  // schiaccerebbe l'etichetta sotto a 0px di altezza —
-                  // scoperto da un test Playwright che trovava lo span del
-                  // nome con boundingBox height:0.
-                  "h-12 rounded-md border-2 bg-white overflow-hidden relative transition shrink-0 cursor-grab active:cursor-grabbing",
+                  // altezza FISSA via style (non h-full): dentro un
+                  // flex-col, h-full schiaccerebbe l'etichetta sotto.
+                  "rounded-md border-2 bg-white overflow-hidden relative transition shrink-0 cursor-grab active:cursor-grabbing",
                   isActive
                     ? "border-primary shadow-[0_0_0_2px_hsl(var(--primary)/0.25)]"
                     : "border-transparent hover:border-primary/40",
@@ -186,7 +234,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 )}
                 <span
                   className={cn(
-                    "absolute bottom-0 left-0 right-0 text-[9px] leading-tight text-center py-0.5 truncate px-1",
+                    "absolute bottom-0 left-0 right-0 text-[13px] leading-tight text-center py-0.5 truncate px-1",
                     isActive ? "bg-primary text-white" : "bg-black/40 text-white opacity-0 group-hover:opacity-100",
                   )}
                 >
@@ -205,14 +253,14 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                     if (e.key === "Escape") setEditingId(null);
                   }}
                   maxLength={40}
-                  className="mt-1 w-full text-[10px] text-center bg-white border border-primary/50 rounded px-1 py-0.5 outline-none"
+                  className="mt-1 w-full text-[13.5px] text-center bg-white border border-primary/50 rounded px-1 py-0.5 outline-none"
                 />
               ) : (
                 <span
                   onDoubleClick={() => startRename(p.id, displayName)}
                   title={t("layers.renameHint")}
                   data-testid="page-name-label"
-                  className="mt-1 text-[10px] text-muted-foreground truncate max-w-full"
+                  className="mt-1 text-[13.5px] text-muted-foreground truncate max-w-full"
                 >
                   {displayName}
                 </span>
@@ -263,9 +311,17 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+              </div>
             </div>
           );
         })}
+        {/* barra di inserimento DOPO l'ultima pagina */}
+        <div
+          className={cn(
+            "mx-0.5 w-1 rounded-full self-stretch transition-colors",
+            dragId && insertAt === pages.length ? "bg-primary" : "bg-transparent",
+          )}
+        />
       </div>
 
       <Hint label={t("pages.add")} side="top" sideOffset={10}>
@@ -280,7 +336,20 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         </Button>
       </Hint>
 
-      <span className="text-xs text-muted-foreground shrink-0 ml-1">
+      <Hint label={t("pages.thumbSize")} side="top" sideOffset={10}>
+        <Button
+          onClick={cycleSize}
+          size="icon"
+          variant="ghost"
+          aria-label={t("pages.thumbSize")}
+          data-testid="thumb-size-btn"
+          className="shrink-0 size-9 rounded-md border"
+        >
+          <ZoomIn className="size-4" />
+        </Button>
+      </Hint>
+
+      <span className="text-sm text-muted-foreground shrink-0 ml-1">
         {t("pages.page")} {(pages.findIndex((p) => p.id === activeId) ?? 0) + 1} {t("pages.of")} {pages.length}
       </span>
     </div>

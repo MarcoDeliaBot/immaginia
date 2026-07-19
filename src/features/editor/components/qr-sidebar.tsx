@@ -211,7 +211,7 @@ export const QrSidebar = ({
                   )}
                 >
                   <QrFramePreview value={f.value} />
-                  <span className="block text-[10.5px] mt-1 text-center text-muted-foreground">
+                  <span className="block text-[13.5px] mt-1 text-center text-muted-foreground">
                     {t(f.labelKey)}
                   </span>
                 </button>

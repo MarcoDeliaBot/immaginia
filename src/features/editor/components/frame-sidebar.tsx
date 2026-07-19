@@ -115,14 +115,14 @@ export const FrameSidebar = ({
               {t("frames.clear")}
             </button>
           )}
-          <p className="text-[10.5px] text-muted-foreground">
+          <p className="text-[13.5px] text-muted-foreground">
             {t("frames.hint")}
           </p>
         </div>
 
         {/* Forme base */}
         <div className="px-4 pt-3 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.shapes")}
           </p>
         </div>
@@ -142,7 +142,7 @@ export const FrameSidebar = ({
 
         {/* Lettere A-Z */}
         <div className="px-4 pt-1 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.letters")}
           </p>
         </div>
@@ -162,7 +162,7 @@ export const FrameSidebar = ({
 
         {/* Cifre 0-9 */}
         <div className="px-4 pt-1 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("frames.numbers")}
           </p>
         </div>

@@ -116,3 +116,9 @@ body {
 /* wordmark: la "i" viola di immag·i·nia */
 .wm { font-family: var(--font-serif, 'Fraunces', Georgia, serif); font-style: italic; letter-spacing: -0.01em; }
 .wm .i-viola { color: hsl(262 83% 58%); }
+
+/* Leggibilità (Marco 19/7): base tipografica più grande in tutto il sito —
+   tutte le classi in rem (text-sm, text-base, ...) scalano da qui. */
+html {
+  font-size: 17px;
+}

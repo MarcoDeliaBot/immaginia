@@ -258,7 +258,7 @@ export const MagicEraserSidebar = ({
         <ScrollArea>
           <div className="p-4 space-y-4">
             <div className="flex items-center gap-2">
-              <span className="bg-emerald-500 text-white text-[11px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
+              <span className="bg-emerald-500 text-white text-[13px] font-semibold px-2 py-0.5 rounded-full tracking-wide">
                 {t("magicEraser.freeBadge")}
               </span>
               <span className="text-[13px] text-muted-foreground">
@@ -357,11 +357,11 @@ export const MagicEraserSidebar = ({
               <Layers className="size-4" />
               {t("magicEraser.extract")}
             </Button>
-            <p className="text-[12.5px] leading-snug text-muted-foreground">
+            <p className="text-[13.5px] leading-snug text-muted-foreground">
               {t("magicEraser.extract.hint")}
             </p>
 
-            <p className="text-[12.5px] leading-snug text-muted-foreground">
+            <p className="text-[13.5px] leading-snug text-muted-foreground">
               {t("magicEraser.legal")}
             </p>
           </div>

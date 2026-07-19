@@ -815,6 +815,22 @@ export const en = {
   "styles.fonts": "Font combinations",
   "styles.inUse": "Colors in use",
   "styles.hint": "The palette recolors what's on the page by brightness; big texts get the display font.",
+  "pages.thumbSize": "Thumbnail size",
+  "ctx.addNote": "Add note",
+  "note.placeholder": "Note…",
+  "feedback.title": "Send feedback",
+  "feedback.desc": "Ideas, problems, wishes: we read everything.",
+  "feedback.placeholder": "Tell us what you'd improve or what didn't work…",
+  "feedback.email": "Your email (optional, for a reply)",
+  "feedback.send": "Send",
+  "feedback.sent": "Thank you! Feedback received.",
+  "feedback.error": "Couldn't send right now — try again in a moment.",
+  "activity.title": "Recent activity",
+  "activity.create": "Project created",
+  "activity.rename": "Project renamed",
+  "activity.duplicate": "Project duplicated",
+  "activity.delete": "Project deleted",
+  "activity.other": "Action",
 } as const;
 
 export type TranslationKey = keyof typeof en;

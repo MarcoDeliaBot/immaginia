@@ -112,7 +112,7 @@ export const StickerSidebar = ({
               type="button"
               onClick={() => setCategory(c.value)}
               className={cn(
-                "text-[11px] rounded-full border px-2.5 py-1 transition",
+                "text-[13px] rounded-full border px-2.5 py-1 transition",
                 category === c.value
                   ? "border-primary bg-primary text-white"
                   : "text-muted-foreground hover:border-primary/50 hover:text-foreground",
@@ -156,7 +156,7 @@ export const StickerSidebar = ({
             ))}
           </div>
         )}
-        <p className="px-4 pb-4 text-[10.5px] text-muted-foreground">
+        <p className="px-4 pb-4 text-[13.5px] text-muted-foreground">
           {t("stickers.count", { count: filtered.length })}
         </p>
       </ScrollArea>

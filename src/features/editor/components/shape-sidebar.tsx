@@ -828,7 +828,7 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.icons")}</SectionTitle>
               {!qq && (
-                <p className="text-[12.5px] text-muted-foreground mt-0.5">
+                <p className="text-[13.5px] text-muted-foreground mt-0.5">
                   {t("shapes.icons.desc")}
                 </p>
               )}
@@ -853,7 +853,7 @@ export const ShapeSidebar = ({
           <div data-testid="library-section">
             <div className="px-4 pt-2 pb-1">
               <SectionTitle>{t("shapes.library")}</SectionTitle>
-              <p className="text-[12.5px] text-muted-foreground mt-0.5">
+              <p className="text-[13.5px] text-muted-foreground mt-0.5">
                 {iconLib
                   ? t("shapes.library.count", { n: libMatches.length })
                   : t("shapes.library.loading")}
@@ -881,7 +881,7 @@ export const ShapeSidebar = ({
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("shapes.cat.decor")}</SectionTitle>
               {!qq && (
-                <p className="text-[12.5px] text-muted-foreground mt-0.5">
+                <p className="text-[13.5px] text-muted-foreground mt-0.5">
                   {t("decor.desc")}
                 </p>
               )}
@@ -937,7 +937,7 @@ export const ShapeSidebar = ({
           <div data-testid="frames-section">
             <div className="px-4 pt-3 pb-1">
               <SectionTitle>{t("elements.cat.frames")}</SectionTitle>
-              <p className="text-[12.5px] text-muted-foreground mt-0.5">
+              <p className="text-[13.5px] text-muted-foreground mt-0.5">
                 {t("elements.frames.desc")}
               </p>
             </div>
@@ -1013,7 +1013,7 @@ export const ShapeSidebar = ({
             >
               {t("shapes.charts.add")}
             </button>
-            <p className="text-[12px] text-muted-foreground">
+            <p className="text-[13.5px] text-muted-foreground">
               {t("shapes.charts.hint")}
             </p>
           </div>

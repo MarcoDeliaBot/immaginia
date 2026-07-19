@@ -189,7 +189,7 @@ export const TemplateSidebar = ({
                     </div>
                   )}
                   <div
-                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[10px] truncate text-white p-1 bg-black/50 text-left"
+                    className="opacity-0 group-hover:opacity-100 absolute left-0 bottom-0 w-full text-[13.5px] truncate text-white p-1 bg-black/50 text-left"
                   >
                     {template.name}
                   </div>

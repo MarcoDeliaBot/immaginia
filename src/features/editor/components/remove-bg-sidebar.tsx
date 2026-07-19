@@ -98,7 +98,7 @@ export const RemoveBgSidebar = ({
                 t("removeBg.action")
               )}
             </Button>
-            <p className="text-[11px] leading-snug text-muted-foreground">
+            <p className="text-[13px] leading-snug text-muted-foreground">
               {t("removeBg.local.hint")}
             </p>
           </div>

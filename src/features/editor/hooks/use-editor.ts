@@ -219,15 +219,17 @@ const buildEditor = ({
     };
   };
 
-  // Le guide non devono MAI finire negli export (PNG/JPG/SVG/PDF)
+  // Guide e NOTE post-it non devono MAI finire negli export (PNG/JPG/SVG/PDF)
   const withGuidesHidden = <T,>(fn: () => T): T => {
-    const guides = canvas.getObjects().filter(isGuide);
-    guides.forEach((g) => g.set({ visible: false }));
+    const hidden = canvas
+      .getObjects()
+      .filter((o) => isGuide(o) || (o as any).name === "note");
+    hidden.forEach((g) => g.set({ visible: false }));
     canvas.renderAll();
     try {
       return fn();
     } finally {
-      guides.forEach((g) => g.set({ visible: true }));
+      hidden.forEach((g) => g.set({ visible: true }));
       canvas.renderAll();
     }
   };
@@ -1713,6 +1715,35 @@ const buildEditor = ({
       });
 
       addToCanvas(object);
+    },
+    // ── NOTA post-it (richiesta Marco 18-19/7): appunto giallo sul foglio,
+    // NON compare negli export (nascosto da withGuidesHidden come le guide).
+    // Si salva nel progetto come qualsiasi oggetto — zero tabelle. ────────
+    addNote: (text: string, at?: { x: number; y: number }) => {
+      const note = new fabric.Textbox(text, {
+        width: 260,
+        fontSize: 26,
+        fontFamily: "Caveat",
+        fill: "#78350F",
+        backgroundColor: "#FEF3C7",
+        textAlign: "left",
+        name: "note",
+        shadow: new fabric.Shadow({
+          color: "rgba(180, 130, 20, 0.35)",
+          blur: 10,
+          offsetX: 2,
+          offsetY: 4,
+        }),
+        ...(at ? { left: at.x, top: at.y } : {}),
+      });
+      if (at) {
+        canvas.add(note);
+        canvas.setActiveObject(note);
+        canvas.requestRenderAll();
+        save();
+      } else {
+        addToCanvas(note);
+      }
     },
     getActiveOpacity: () => {
       const selectedObject = selectedObjects[0];

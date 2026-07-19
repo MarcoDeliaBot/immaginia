@@ -141,7 +141,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
           }}
         >
           <Sparkles className="size-6" />
-          <span className="text-[10px] font-medium">
+          <span className="text-[13.5px] font-medium">
             {p.width} × {p.height}
           </span>
         </div>
@@ -764,17 +764,17 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 {/* dettagli alla Canva: tipo, pagine, cartella */}
                 <div className="flex items-center gap-1.5 flex-wrap" data-testid="card-meta">
                   {projectKind(p.width, p.height) && (
-                    <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[10px] font-medium">
+                    <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[13.5px] font-medium">
                       {t(projectKind(p.width, p.height)!)}
                     </span>
                   )}
                   {(p.pagesCount ?? 1) > 1 && (
-                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-medium" data-testid="pages-badge">
+                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[13.5px] font-medium" data-testid="pages-badge">
                       {t("dash.card.pages", { n: p.pagesCount! })}
                     </span>
                   )}
                   {p.folderName && (
-                    <span className="inline-flex items-center gap-0.5 text-[10px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-0.5 text-[13.5px] text-muted-foreground">
                       <FolderIcon className="size-3" /> {p.folderName}
                     </span>
                   )}

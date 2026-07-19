@@ -152,7 +152,7 @@ export default function VideoStudioPage() {
         </Link>
         <span className="text-sm text-slate-500">
           {t("video.title")}{" "}
-          <span className="ml-1 text-[10px] font-semibold uppercase bg-violet-100 text-violet-700 rounded-full px-2 py-0.5">
+          <span className="ml-1 text-[13.5px] font-semibold uppercase bg-violet-100 text-violet-700 rounded-full px-2 py-0.5">
             beta
           </span>
         </span>
@@ -221,7 +221,7 @@ export default function VideoStudioPage() {
                       <button
                         type="button"
                         onClick={() => setFromPlayhead(key)}
-                        className="text-[11px] text-violet-700 hover:underline underline-offset-2"
+                        className="text-[13px] text-violet-700 hover:underline underline-offset-2"
                       >
                         {t("video.useCurrent")}
                       </button>

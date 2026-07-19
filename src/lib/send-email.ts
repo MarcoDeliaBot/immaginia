@@ -56,6 +56,22 @@ async function sendViaResend(
   }
 }
 
+// Invio generico (feedback & co.): SMTP di casa prima, Resend di riserva
+export async function sendEmail(opts: {
+  to: string;
+  subject: string;
+  text: string;
+}): Promise<boolean> {
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const html = `<pre style="font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.6;color:#1A1533;white-space:pre-wrap">${opts.text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")}</pre>`;
+  return (
+    (await sendViaSmtp(opts.to, from, opts.subject, html)) ||
+    (await sendViaResend(opts.to, from, opts.subject, html))
+  );
+}
+
 export async function sendResetEmail(
   to: string,
   link: string,

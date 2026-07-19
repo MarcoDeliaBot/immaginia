@@ -23,6 +23,7 @@ import {
   Move,
   Paintbrush,
   PaintbrushVertical,
+  StickyNote,
   Trash,
   Ungroup,
   X,
@@ -336,7 +337,31 @@ export const EditorContextMenu = ({
           )}
         </>
       ) : (
-        <Row icon={Clipboard} label={t("ctx.paste")} kbd="Ctrl+V" onClick={() => editor?.onPaste()} />
+        <>
+          <Row icon={Clipboard} label={t("ctx.paste")} kbd="Ctrl+V" onClick={() => editor?.onPaste()} />
+          {/* NOTA post-it al punto del click (Marco 18-19/7): appunto sul
+              foglio che NON finisce mai negli export */}
+          <Row
+            icon={StickyNote}
+            label={t("ctx.addNote")}
+            testid="ctx-add-note"
+            onClick={() => {
+              const c = editor?.canvas as any;
+              let at: { x: number; y: number } | undefined;
+              if (c) {
+                const rect = c.upperCanvasEl.getBoundingClientRect();
+                const vt = c.viewportTransform;
+                if (vt) {
+                  at = {
+                    x: (x - rect.left - vt[4]) / vt[0],
+                    y: (y - rect.top - vt[5]) / vt[3],
+                  };
+                }
+              }
+              editor?.addNote(t("note.placeholder"), at);
+            }}
+          />
+        </>
       )}
     </div>
   );

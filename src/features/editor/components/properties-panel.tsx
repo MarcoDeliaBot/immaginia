@@ -439,7 +439,7 @@ export const PropertiesPanel = ({
     <aside className="hidden lg:flex flex-col w-[300px] shrink-0 bg-white border-l overflow-y-auto">
       {cropping && (
         <div className="p-4 space-y-4">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             <Crop className="size-3.5" /> {t("toolbar.crop")}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -471,7 +471,7 @@ export const PropertiesPanel = ({
 
       {!cropping && selected && !!(selected as any).locked && (
         <div className="p-4 space-y-4">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             🔒 {t("props.locked.badge", { label: displayLabel(selected) })}
           </span>
           <p className="text-xs text-muted-foreground leading-relaxed">
@@ -489,7 +489,7 @@ export const PropertiesPanel = ({
 
       {!cropping && selected && !(selected as any).locked && (
         <div className="p-4 space-y-5">
-          <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">
             {displayLabel(selected)}
           </span>
 
@@ -603,7 +603,7 @@ export const PropertiesPanel = ({
                     <button
                       type="button"
                       onClick={() => editor?.startCrop()}
-                      className="flex items-center justify-center gap-1 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
+                      className="flex items-center justify-center gap-1 rounded-md border h-8 text-[13px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition"
                     >
                       <Crop className="size-4" />
                       {t("toolbar.crop")}
@@ -646,7 +646,7 @@ export const PropertiesPanel = ({
               <AdjSlider label={t("filters.blur")} value={adj.bl} min={0} onChange={(v) => changeAdj("bl", v)} onCommit={commit} />
               <button
                 type="button"
-                className="text-[11px] text-primary hover:underline"
+                className="text-[13px] text-primary hover:underline"
                 onClick={() => onChangeActiveTool("filter")}
               >
                 {t("props.presetFilters")}
@@ -670,7 +670,7 @@ export const PropertiesPanel = ({
                       editor?.setImageFrame(f.value);
                     }}
                     className={cn(
-                      "text-[10px] rounded-md border px-1 py-1.5 transition leading-tight",
+                      "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
                       frame === f.value
                         ? "border-primary bg-primary text-white"
                         : "hover:border-primary/50",
@@ -720,7 +720,7 @@ export const PropertiesPanel = ({
                       data-testid={`img-shadow-${mode}`}
                       onClick={() => applyImgShadow(mode)}
                       className={cn(
-                        "text-[12px] rounded-md border px-1 py-2 transition leading-tight",
+                        "text-[13.5px] rounded-md border px-1 py-2 transition leading-tight",
                         imgShadowMode === mode
                           ? "border-primary bg-primary text-white"
                           : "hover:border-primary/50",
@@ -793,7 +793,7 @@ export const PropertiesPanel = ({
                       editor?.setTextEffect(e.value);
                     }}
                     className={cn(
-                      "text-[10px] rounded-md border px-1 py-1.5 transition leading-tight",
+                      "text-[13.5px] rounded-md border px-1 py-1.5 transition leading-tight",
                       effect === e.value
                         ? "border-primary bg-primary text-white"
                         : "hover:border-primary/50",
@@ -1068,7 +1068,7 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
             type="button"
             disabled={!canDistribute}
             onClick={() => editor?.distributeObjects("h")}
-            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[13px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
           >
             <AlignHorizontalDistributeCenter className="size-4" />
             {t("props.distributeH.short")}
@@ -1083,14 +1083,14 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
             type="button"
             disabled={!canDistribute}
             onClick={() => editor?.distributeObjects("v")}
-            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[11px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
+            className="flex items-center justify-center gap-1.5 rounded-md border h-8 text-[13px] text-[#453F5C] hover:border-primary/60 hover:bg-primary/5 transition disabled:opacity-40 disabled:hover:border-inherit disabled:hover:bg-transparent"
           >
             <AlignVerticalDistributeCenter className="size-4" />
             {t("props.distributeV.short")}
           </button>
         </Hint>
       </div>
-      <p className="text-[10.5px] text-muted-foreground">
+      <p className="text-[13.5px] text-muted-foreground">
         {count <= 1
           ? t("props.align.one")
           : t("props.align.many", { count })}
@@ -1111,7 +1111,7 @@ const Field = ({
   onCommit: () => void;
 }) => (
   <div className="flex items-center gap-1.5 border rounded-md px-2.5 py-1.5">
-    <span className="text-[11px] font-mono text-muted-foreground">{label}</span>
+    <span className="text-[13px] font-mono text-muted-foreground">{label}</span>
     <input
       value={value}
       onChange={(e) => onChange(e.target.value)}

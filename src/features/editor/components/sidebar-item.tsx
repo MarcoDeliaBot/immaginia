@@ -35,7 +35,7 @@ export const SidebarItem = ({
       >
         <Icon className={cn("size-5 stroke-2 shrink-0", magic && "size-4")} />
       </span>
-      <span className="text-[11px] leading-none">{label}</span>
+      <span className="text-[13px] leading-none">{label}</span>
     </button>
   );
 };

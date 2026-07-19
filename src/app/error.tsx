@@ -73,7 +73,7 @@ export default function AppError({
           Riprova senza ricaricare
         </button>
         {error?.digest ? (
-          <p className="text-[11px] text-slate-300 font-mono">
+          <p className="text-[13px] text-slate-300 font-mono">
             codice: {error.digest}
           </p>
         ) : null}

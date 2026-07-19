@@ -1,7 +1,10 @@
 "use client";
 
-import { Clapperboard, CreditCard, Crown, Home, MessageCircleQuestion } from "lucide-react";
+import { useState } from "react";
+import { Clapperboard, CreditCard, Crown, Home, MessageCircleQuestion, MessageSquareHeart } from "lucide-react";
 import { usePathname } from "next/navigation";
+
+import { FeedbackDialog } from "@/components/feedback-dialog";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
@@ -19,6 +22,7 @@ export const SidebarRoutes = () => {
   const mutation = useCheckout();
   const billingMutation = useBilling();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
 
@@ -63,12 +67,20 @@ export const SidebarRoutes = () => {
       </div>
       <ul className="flex flex-col gap-y-1 px-3">
         <SidebarItem href={pathname} icon={CreditCard} label={t("dash.billing")} onClick={onClick} />
+        {/* Feedback online (Marco 18-19/7) */}
+        <SidebarItem
+          href={pathname}
+          icon={MessageSquareHeart}
+          label={t("feedback.title")}
+          onClick={() => setFeedbackOpen(true)}
+        />
         <SidebarItem
           href="mailto:info@immaginia.com"
           icon={MessageCircleQuestion}
           label={t("dash.support")}
         />
       </ul>
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
     </div>
   );
 };

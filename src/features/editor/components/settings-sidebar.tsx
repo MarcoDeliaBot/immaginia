@@ -245,7 +245,7 @@ export const SettingsSidebar = ({
             <PanelLeft className="size-4 text-primary" />
             {t("settings.rail")}
           </Label>
-          <p className="text-[12.5px] text-muted-foreground leading-snug">
+          <p className="text-[13.5px] text-muted-foreground leading-snug">
             {t("settings.rail.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -278,7 +278,7 @@ export const SettingsSidebar = ({
                 type="button"
                 onClick={() => editor?.setGrid({ mode: m.value })}
                 className={cn(
-                  "text-[11px] rounded-md border px-1 py-1.5 transition",
+                  "text-[13px] rounded-md border px-1 py-1.5 transition",
                   grid.mode === m.value
                     ? "border-primary bg-primary text-white"
                     : "hover:border-primary/50",
@@ -351,7 +351,7 @@ export const SettingsSidebar = ({
             <Trash2 className="size-4" />
             {t("settings.guides.clear")}
           </Button>
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
+          <p className="text-[13px] text-muted-foreground leading-relaxed">
             {t("settings.guides.hint")}
           </p>
         </div>
@@ -375,7 +375,7 @@ export const SettingsSidebar = ({
           >
             {t("footer.rulers")}
           </Toggle>
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
+          <p className="text-[13px] text-muted-foreground leading-relaxed">
             {t("settings.snap.hint")}
           </p>
         </div>
@@ -396,7 +396,7 @@ export const SettingsSidebar = ({
           <p className="text-[13px] font-semibold text-slate-800">
             {t("settings.language")}
           </p>
-          <p className="text-[12.5px] text-muted-foreground">
+          <p className="text-[13.5px] text-muted-foreground">
             {t("settings.language.desc")}
           </p>
           <LanguageDropdown lang={lang} setLang={setLang} />

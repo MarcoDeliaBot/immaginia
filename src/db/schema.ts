@@ -153,3 +153,27 @@ export const subscriptions = pgTable("subscription", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull(),
 });
+
+// ── Feedback dal prodotto (Marco 18-19/7): suggerimenti e segnalazioni ──
+export const feedback = pgTable("feedback", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId"),
+  email: text("email"),
+  message: text("message").notNull(),
+  page: text("page"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
+// ── Log attività: chi fa cosa, con orario (Marco 18-19/7) ──
+export const activityLog = pgTable("activity_log", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  action: text("action").notNull(),
+  targetId: text("targetId"),
+  meta: text("meta"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});

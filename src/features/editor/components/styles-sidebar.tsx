@@ -255,7 +255,7 @@ export const StylesSidebar = ({
               </button>
             ))}
           </div>
-          <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
+          <p className="mt-2 flex items-center gap-1.5 text-[13.5px] text-muted-foreground">
             <PaletteIcon className="size-3.5" />
             {t("styles.hint")}
           </p>

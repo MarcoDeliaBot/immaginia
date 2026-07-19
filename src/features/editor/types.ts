@@ -434,6 +434,8 @@ export interface Editor {
   getActiveFontFamily: () => string;
   changeFontFamily: (value: string) => void;
   addText: (value: string, options?: ITextboxOptions) => void;
+  // Nota post-it: sul foglio ma mai negli export (Marco 19/7)
+  addNote: (text: string, at?: { x: number; y: number }) => void;
   getActiveOpacity: () => number;
   changeOpacity: (value: number) => void;
   bringForward: () => void;

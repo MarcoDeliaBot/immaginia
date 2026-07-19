@@ -6,6 +6,7 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { projects, projectsInsertSchema } from "@/db/schema";
+import { logActivity } from "@/lib/activity";
 
 const app = new Hono()
   .get(
@@ -97,6 +98,7 @@ const app = new Hono()
         return c.json({ error: "Not found" }, 404);
       }
 
+      logActivity(auth.token.id, "project.delete", id, data[0]?.name ?? undefined);
       return c.json({ data: { id } });
     },
   )
@@ -141,6 +143,7 @@ const app = new Hono()
         })
         .returning();
 
+      logActivity(auth.token.id, "project.duplicate", duplicateData[0]?.id, project.name);
       return c.json({ data: duplicateData[0] });
     },
   )
@@ -259,6 +262,11 @@ const app = new Hono()
         return c.json({ error: "Unauthorized" }, 401);
       }
 
+      // rename ESPLICITO (name senza json): l'autosave manda sempre il
+      // json — così il log non si intasa di salvataggi automatici
+      if (typeof values.name === "string" && values.json === undefined) {
+        logActivity(auth.token.id, "project.rename", id, values.name);
+      }
       return c.json({ data: data[0] });
     },
   )
@@ -329,6 +337,7 @@ const app = new Hono()
         return c.json({ error: "Something went wrong" }, 400);
       }
 
+      logActivity(auth.token.id, "project.create", data[0].id, name);
       return c.json({ data: data[0] });
     },
   );

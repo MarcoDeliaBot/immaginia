@@ -95,7 +95,7 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
                   <p.icon className="size-5" />
                 )}
               </span>
-              <span className="text-[11px] leading-tight text-white/90 font-medium">
+              <span className="text-[13px] leading-tight text-white/90 font-medium">
                 {t(p.key)}
               </span>
             </button>
@@ -110,7 +110,7 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
             <span className="size-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:shadow-md bg-white/95">
               <Clapperboard className="size-5" />
             </span>
-            <span className="text-[11px] leading-tight text-white/90 font-medium">
+            <span className="text-[13px] leading-tight text-white/90 font-medium">
               {t("dash.preset.video")}
             </span>
           </button>

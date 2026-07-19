@@ -385,10 +385,10 @@ export const AiSidebar = ({
                       : "hover:border-primary/50",
                   )}
                 >
-                  <span className="block text-[12.5px] font-medium">
+                  <span className="block text-[13.5px] font-medium">
                     {t(("dash.preset." + p.k) as any)}
                   </span>
-                  <span className="block text-[11px] text-muted-foreground">
+                  <span className="block text-[13px] text-muted-foreground">
                     {p.w}×{p.h}
                   </span>
                 </button>
@@ -448,7 +448,7 @@ export const AiSidebar = ({
                 value={magicPrompt}
                 onChange={(e) => setMagicPrompt(e.target.value)}
               />
-              <p className="text-[11px] text-muted-foreground -mt-1">
+              <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.magic.hint")}
               </p>
               <Button
@@ -485,7 +485,7 @@ export const AiSidebar = ({
                 onChange={(e) => setDeckPrompt(e.target.value)}
                 data-testid="deck-prompt"
               />
-              <p className="text-[11px] text-muted-foreground -mt-1">
+              <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.deck.hint")}
               </p>
               <Button
@@ -522,7 +522,7 @@ export const AiSidebar = ({
                 value={imgPrompt}
                 onChange={(e) => setImgPrompt(e.target.value)}
               />
-              <p className="text-[11px] text-muted-foreground -mt-1">
+              <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.generate.hint")}
               </p>
               <Button
@@ -558,7 +558,7 @@ export const AiSidebar = ({
                 value={txtPrompt}
                 onChange={(e) => setTxtPrompt(e.target.value)}
               />
-              <p className="text-[11px] text-muted-foreground -mt-1">
+              <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.write.hint")}
               </p>
               <Button

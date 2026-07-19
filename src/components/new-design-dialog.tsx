@@ -186,7 +186,7 @@ export const NewDesignDialog = ({
                 <span className="text-[13px] font-medium leading-tight text-slate-700">
                   {t(f.key)}
                 </span>
-                <span className="text-[12px] tabular-nums text-muted-foreground">
+                <span className="text-[13.5px] tabular-nums text-muted-foreground">
                   {f.w} × {f.h} px
                 </span>
               </button>

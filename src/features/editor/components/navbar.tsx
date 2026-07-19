@@ -14,6 +14,7 @@ import {
   FilePlus2,
   FileText,
   Loader,
+  MessageSquareHeart,
   MousePointerClick,
   PenTool,
   Presentation,
@@ -40,6 +41,7 @@ import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { NewDesignDialog } from "@/components/new-design-dialog";
+import { FeedbackDialog } from "@/components/feedback-dialog";
 import { Separator } from "@/components/ui/separator";
 import {
   DropdownMenu,
@@ -140,7 +142,7 @@ const MenuRow = ({
         {badge && (
           <span
             className={cn(
-              "text-[9.5px] font-bold uppercase tracking-wide px-1.5 py-[2px] rounded-full leading-none",
+              "text-[11px] font-bold uppercase tracking-wide px-1.5 py-[2px] rounded-full leading-none",
               BADGE_STYLES[badge.tone],
             )}
           >
@@ -148,7 +150,7 @@ const MenuRow = ({
           </span>
         )}
       </div>
-      <p className="text-[11.5px] text-muted-foreground mt-1 leading-snug">
+      <p className="text-[13px] text-muted-foreground mt-1 leading-snug">
         {description}
       </p>
     </div>
@@ -191,6 +193,7 @@ export const Navbar = ({
   // subito un 900×1200. In /demo il dialog si vede (invoglia!), ma la
   // creazione vera passa dalla registrazione.
   const [newDesignOpen, setNewDesignOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const onNewProject = () => setNewDesignOpen(true);
   const createWithSize = (width: number, height: number) => {
     if (id === "demo") {
@@ -298,6 +301,7 @@ export const Navbar = ({
         onClose={() => setNewDesignOpen(false)}
         onCreate={createWithSize}
       />
+      <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       <Logo />
       <input
         value={name}
@@ -351,6 +355,16 @@ export const Navbar = ({
               title={t("navbar.openSvg")}
               description={t("navbar.openSvg.desc")}
               onClick={() => openSvgPicker()}
+            />
+            <DropdownMenuSeparator />
+            {/* Feedback online (Marco 18-19/7) */}
+            <MenuRow
+              icon={MessageSquareHeart}
+              bg="bg-pink-100"
+              fg="text-pink-600"
+              title={t("feedback.title")}
+              description={t("feedback.desc")}
+              onClick={() => setFeedbackOpen(true)}
             />
           </DropdownMenuContent>
         </DropdownMenu>

@@ -63,7 +63,7 @@ export const FilterSidebar = ({
           >
             {t("filters.vignette.add")}
           </Button>
-          <p className="text-[11px] text-muted-foreground mt-2">
+          <p className="text-[13px] text-muted-foreground mt-2">
             {t("filters.vignette.hint")}
           </p>
         </div>

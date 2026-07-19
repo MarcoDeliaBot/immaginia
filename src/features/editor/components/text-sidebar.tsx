@@ -89,10 +89,10 @@ export const TextSidebar = ({
 
         {/* ── Stili pronti (#77, parità LidoJS) ── */}
         <div className="px-4 pt-4 pb-1">
-          <p className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+          <p className="text-[13.5px] font-mono uppercase tracking-wider text-muted-foreground">
             {t("text.styles")}
           </p>
-          <p className="text-[11px] text-muted-foreground mt-0.5">
+          <p className="text-[13px] text-muted-foreground mt-0.5">
             {t("text.styles.desc")}
           </p>
         </div>
