@@ -2593,3 +2593,35 @@ col riferimento allo studio. Nessun codice toccato (solo studio+memoria).
 PROSSIMO PASSO NATURALE: Marco dice "implementa la Tranche 1" → migrate
 v6 + campi in /account (handle con check unicità, bio, nascita con blocco
 <14, gender, email pubblica opt-in, paese, link).
+
+## Fatto (19/7, settantatreesima) — TRANCHE 1 profilo social (LIVE)
+Marco: "implementa la Tranche 1". Dallo studio (docs/STUDIO-PROFILO-SOCIAL):
+tutti i campi identità che servono PRIMA della Fase S1 del social.
+- **migrate v6**: 8 colonne su user (handle, bio, birthdate=date, gender,
+  publicEmail, country, website, links=JSON) + INDICE UNIQUE PARZIALE
+  `lower(handle) WHERE handle IS NOT NULL` (case-insensitive, i NULL non
+  bloccano). Tutte raw, fuori dallo schema drizzle (login mai a rischio).
+- **API /api/users/me**: GET esteso (una SELECT raw con tutti i campi,
+  birthdate via to_char, links JSON.parse); PATCH esteso con SET DINAMICO
+  (sql.join dei soli campi presenti, valori parametrizzati). Validazioni:
+  handle formato /^[a-z0-9_]{3,30}$/ + lista RESERVED (admin/api/u/... anti
+  conflitto rotte) + UNICITÀ (409 handle-taken); birthdate non futura/anno
+  ok; gender enum; publicEmail email; country /^[A-Z]{2}$/; website
+  normalizzato (https:// auto); links max 3 puliti→JSON. + **GET
+  /handle-available** per il check live.
+- **/account UI**: (privati, sezione Profilo) data di nascita con AVVISO
+  "almeno 14 anni" se età<14 + gender + nota lucchetto "restano privati";
+  (nuova sezione **Profilo pubblico**) @handle con CHECK DISPONIBILITÀ LIVE
+  (debounce 450ms, ✓ verde/✗ rosso + anteprima immaginia.com/u/handle),
+  bio (300 char + contatore), email pubblica con AVVISO opt-in, paese
+  (select con nomi da Intl.DisplayNames localizzati, zero traduzioni),
+  sito + 3 link social. Salvataggio manda tutto + session.update().
+- i18n: 26 chiavi × 32.
+Test 23/23: tutti i campi presenti, paese "Italia" localizzato, handle
+'marco' preso→"Già in uso", 'ab'→formato, 'marco_delia'→disponibile,
+salvataggio con payload completo (handle/nascita/gender/bio/email/paese/
+sito/link), avviso <14. Screenshot ok. migrate v6 in prod: vedi sotto.
+DECISIONE registrata: gating social <14 NON applicato ora (il social non
+c'è); la data si salva, l'avviso informa. Il blocco vero arriverà con S1.
+PROSSIMO: verifica email (emailVerified da attivare, serve SMTP 🔑) prima
+del social; poi Fase S1 (profili pubblici + /esplora).

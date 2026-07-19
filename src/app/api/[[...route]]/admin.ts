@@ -104,6 +104,30 @@ const app = new Hono()
         ALTER TABLE "user"
         ADD COLUMN IF NOT EXISTS "usage" text
       `);
+      // v6 (19/7): campi profilo social — Tranche 1 (studio in
+      // docs/STUDIO-PROFILO-SOCIAL.md). Tutte raw, fuori dallo schema drizzle.
+      for (const col of [
+        "handle",
+        "bio",
+        "gender",
+        '"publicEmail"',
+        "country",
+        "website",
+        "links",
+      ]) {
+        await db.execute(
+          sql.raw(`ALTER TABLE "user" ADD COLUMN IF NOT EXISTS ${col} text`),
+        );
+      }
+      await db.execute(sql`
+        ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "birthdate" date
+      `);
+      // @handle UNICO e case-insensitive; indice PARZIALE così i NULL non
+      // contano (chi non ha ancora scelto l'handle non blocca gli altri)
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "user_handle_unique"
+        ON "user" (lower("handle")) WHERE "handle" IS NOT NULL
+      `);
       // v4 (19/7): note di progetto (taccuino richieste cliente)
       await db.execute(sql`
         CREATE TABLE IF NOT EXISTS "project_note" (
@@ -128,6 +152,7 @@ const app = new Hono()
           "user.role+seed",
           "project_note",
           "user.usage",
+          "user.profile-v6",
         ],
       });
     } catch (e) {

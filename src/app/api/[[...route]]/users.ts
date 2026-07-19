@@ -139,12 +139,30 @@ const app = new Hono()
 
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PROFILO (Marco 19/7): GET/PATCH /api/users/me — nome, "per cosa usi
-// Immaginia" (colonna usage, migrate v5, FUORI dallo schema drizzle come
-// role/createdAt: si legge/scrive solo via SQL raw così il login non
-// dipende mai da colonne nuove) e avatar (dataURL ridimensionato client-side
-// a 256px, ~20-40KB nel campo image).
+// PROFILO (Marco 19/7): GET/PATCH /api/users/me + GET /handle-available.
+// Base (name/image su schema) + campi via SQL raw (usage v5, e Tranche 1
+// social v6: handle, bio, birthdate, gender, publicEmail, country, website,
+// links). Pattern solito: i campi raw stanno FUORI dallo schema drizzle così
+// il login non dipende mai da colonne nuove. Studio: docs/STUDIO-PROFILO-SOCIAL.
 // ─────────────────────────────────────────────────────────────────────────────
+
+// @handle: 3-30, minuscole/numeri/underscore. È l'URL del profilo (/u/handle).
+const HANDLE_RE = /^[a-z0-9_]{3,30}$/;
+// riservati: non devono confliggere con le rotte né spacciarsi per il sistema
+const RESERVED = new Set([
+  "admin", "api", "account", "dashboard", "editor", "demo", "video", "u",
+  "esplora", "explore", "settings", "login", "signin", "sign-in", "signup",
+  "sign-up", "help", "support", "about", "terms", "privacy", "home", "new",
+  "me", "user", "users", "immaginia", "www", "mail", "root", "null", "undefined",
+  "pricing", "billing", "checkout", "profile", "feed", "notifications",
+]);
+
+const normUrl = (u: string): string => {
+  const s = u.trim();
+  if (!s) return "";
+  return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+};
+
 const meApp = new Hono()
   .get("/me", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
@@ -156,16 +174,42 @@ const meApp = new Hono()
         .from(users)
         .where(eq(users.id, id));
       if (!rows.length) return c.json({ error: "not found" }, 404);
-      let usage: string | null = null;
+      // campi raw (v5 + v6): una SELECT, tutto null se non ancora migrato
+      let extra: Record<string, unknown> = {};
       try {
-        const r: any = await db.execute(
-          sql`SELECT "usage" FROM "user" WHERE "id" = ${id} LIMIT 1`,
-        );
-        usage = ((r?.rows ?? r ?? []) as any[])[0]?.usage ?? null;
-      } catch {} // colonna non ancora migrata
-      return c.json({ data: { ...rows[0], usage } });
+        const r: any = await db.execute(sql`
+          SELECT "usage", "handle", "bio",
+                 to_char("birthdate", 'YYYY-MM-DD') AS "birthdate",
+                 "gender", "publicEmail", "country", "website", "links"
+          FROM "user" WHERE "id" = ${id} LIMIT 1
+        `);
+        extra = ((r?.rows ?? r ?? []) as any[])[0] ?? {};
+      } catch {} // colonne non ancora migrate
+      let links: string[] = [];
+      try {
+        links = extra.links ? JSON.parse(extra.links as string) : [];
+      } catch {}
+      return c.json({ data: { ...rows[0], ...extra, links } });
     } catch {
       return c.json({ error: "unavailable" }, 503);
+    }
+  })
+  // disponibilità @handle (per il feedback live nel form)
+  .get("/handle-available", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    const id = auth.token?.id;
+    const h = (c.req.query("handle") ?? "").toLowerCase().trim();
+    if (!HANDLE_RE.test(h)) return c.json({ available: false, reason: "format" });
+    if (RESERVED.has(h)) return c.json({ available: false, reason: "reserved" });
+    try {
+      const r: any = await db.execute(
+        sql`SELECT "id" FROM "user" WHERE lower("handle") = ${h} LIMIT 1`,
+      );
+      const rows = (r?.rows ?? r ?? []) as any[];
+      const taken = rows.length > 0 && rows[0].id !== id;
+      return c.json({ available: !taken, reason: taken ? "taken" : "ok" });
+    } catch {
+      return c.json({ available: true, reason: "ok" }); // non migrata: non bloccare
     }
   })
   .patch(
@@ -178,33 +222,88 @@ const meApp = new Hono()
         usage: z
           .enum(["small-business", "student", "teacher", "big-company", "nonprofit", "personal", ""])
           .optional(),
-        // avatar: SOLO data-URL jpeg/png/webp, max ~120KB (256px bastano)
         image: z
           .string()
           .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/)
           .max(160_000)
           .optional()
           .or(z.literal("")),
+        // ── Tranche 1 social (v6) ──
+        handle: z.string().max(30).optional().or(z.literal("")),
+        bio: z.string().max(300).optional().or(z.literal("")),
+        birthdate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal("")),
+        gender: z.enum(["female", "male", "nonbinary", "other", ""]).optional(),
+        publicEmail: z.string().email().max(200).optional().or(z.literal("")),
+        country: z.string().regex(/^[A-Z]{2}$/).optional().or(z.literal("")),
+        website: z.string().max(200).optional().or(z.literal("")),
+        links: z.array(z.string().max(200)).max(3).optional(),
       }),
     ),
     async (c) => {
       const auth = c.get("authUser");
       const id = auth.token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
-      const { name, usage, image } = c.req.valid("json");
-      try {
-        const patch: Record<string, unknown> = {};
-        if (name !== undefined) patch.name = name.trim();
-        if (image !== undefined) patch.image = image || null;
-        if (Object.keys(patch).length) {
-          await db.update(users).set(patch).where(eq(users.id, id));
+      const v = c.req.valid("json");
+
+      // handle: formato + riservati + UNICITÀ (case-insensitive) prima di salvare
+      let handleNorm: string | null | undefined;
+      if (v.handle !== undefined) {
+        const h = v.handle.toLowerCase().trim();
+        if (h === "") {
+          handleNorm = null;
+        } else {
+          if (!HANDLE_RE.test(h)) return c.json({ error: "handle-format" }, 400);
+          if (RESERVED.has(h)) return c.json({ error: "handle-reserved" }, 400);
+          try {
+            const r: any = await db.execute(
+              sql`SELECT "id" FROM "user" WHERE lower("handle") = ${h} LIMIT 1`,
+            );
+            const rows = (r?.rows ?? r ?? []) as any[];
+            if (rows.length && rows[0].id !== id)
+              return c.json({ error: "handle-taken" }, 409);
+          } catch {}
+          handleNorm = h;
         }
-        if (usage !== undefined) {
+      }
+
+      // birthdate: non futura, anno plausibile (gating <14 arriverà col social)
+      if (v.birthdate) {
+        const d = new Date(v.birthdate + "T00:00:00Z");
+        const y = d.getUTCFullYear();
+        if (Number.isNaN(d.getTime()) || d.getTime() > Date.now() || y < 1900)
+          return c.json({ error: "birthdate-invalid" }, 400);
+      }
+
+      try {
+        // campi su schema (drizzle)
+        const patch: Record<string, unknown> = {};
+        if (v.name !== undefined) patch.name = v.name.trim();
+        if (v.image !== undefined) patch.image = v.image || null;
+        if (Object.keys(patch).length)
+          await db.update(users).set(patch).where(eq(users.id, id));
+
+        // campi raw: SET dinamico coi soli campi presenti (valori parametrizzati)
+        const sets: any[] = [];
+        if (v.usage !== undefined) sets.push(sql`"usage" = ${v.usage || null}`);
+        if (handleNorm !== undefined) sets.push(sql`"handle" = ${handleNorm}`);
+        if (v.bio !== undefined) sets.push(sql`"bio" = ${v.bio.trim() || null}`);
+        if (v.birthdate !== undefined) sets.push(sql`"birthdate" = ${v.birthdate || null}`);
+        if (v.gender !== undefined) sets.push(sql`"gender" = ${v.gender || null}`);
+        if (v.publicEmail !== undefined) sets.push(sql`"publicEmail" = ${v.publicEmail || null}`);
+        if (v.country !== undefined) sets.push(sql`"country" = ${v.country || null}`);
+        if (v.website !== undefined) sets.push(sql`"website" = ${normUrl(v.website) || null}`);
+        if (v.links !== undefined) {
+          const clean = v.links.map(normUrl).filter(Boolean).slice(0, 3);
+          sets.push(sql`"links" = ${clean.length ? JSON.stringify(clean) : null}`);
+        }
+        if (sets.length) {
           try {
             await db.execute(
-              sql`UPDATE "user" SET "usage" = ${usage || null} WHERE "id" = ${id}`,
+              sql`UPDATE "user" SET ${sql.join(sets, sql`, `)} WHERE "id" = ${id}`,
             );
-          } catch {} // colonna non ancora migrata: il resto salva comunque
+          } catch {
+            // colonne non migrate: name/image sono comunque salvati sopra
+          }
         }
         return c.json({ ok: true });
       } catch {

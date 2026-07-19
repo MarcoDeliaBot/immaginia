@@ -14,9 +14,11 @@ import { useSession, signOut } from "next-auth/react";
 import { toast } from "sonner";
 import {
   Camera,
+  Check,
   CreditCard,
   Crown,
   Globe,
+  Globe2,
   Loader2,
   LogOut,
   UserCog,
@@ -37,6 +39,32 @@ const USAGE_OPTIONS: { value: string; labelKey: TranslationKey }[] = [
   { value: "nonprofit", labelKey: "account.usage.nonprofit" },
   { value: "personal", labelKey: "account.usage.personal" },
 ];
+
+// Gender (Tranche 1): facoltativo, privato. "" = preferisco non dirlo (default)
+const GENDER_OPTIONS: { value: string; labelKey: TranslationKey }[] = [
+  { value: "female", labelKey: "account.gender.female" },
+  { value: "male", labelKey: "account.gender.male" },
+  { value: "nonbinary", labelKey: "account.gender.nonbinary" },
+  { value: "other", labelKey: "account.gender.other" },
+];
+
+// Paesi: codici ISO; il NOME arriva localizzato da Intl.DisplayNames (zero
+// traduzioni da mantenere). Lista ampia con focus Europa (siamo EU-centrici).
+const COUNTRY_CODES = [
+  "IT", "ES", "FR", "DE", "GB", "PT", "NL", "BE", "CH", "AT", "IE", "PL",
+  "CZ", "SK", "HU", "RO", "BG", "GR", "HR", "SI", "RS", "SE", "NO", "DK",
+  "FI", "IS", "EE", "LV", "LT", "LU", "MT", "CY", "UA", "BY", "RU", "TR",
+  "AL", "MK", "BA", "ME", "US", "CA", "MX", "BR", "AR", "CL", "CO", "AU",
+  "NZ", "JP", "CN", "IN", "KR", "ID", "PH", "VN", "TH", "AE", "SA", "IL",
+  "EG", "MA", "ZA", "NG", "KE",
+];
+const countryName = (code: string, lang: string): string => {
+  try {
+    return new Intl.DisplayNames([lang], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+};
 
 // resize client-side: l'avatar entra nel DB come dataURL piccolo (~20-40KB)
 const resizeAvatar = (file: File): Promise<string> =>
@@ -84,7 +112,20 @@ const AccountPage = () => {
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // prefill dal server (name/image/usage veri dal DB, non dal token)
+  // ── Tranche 1 social (studio 19/7) ──
+  const [birthdate, setBirthdate] = useState("");
+  const [gender, setGender] = useState("");
+  const [handle, setHandle] = useState("");
+  const [bio, setBio] = useState("");
+  const [publicEmail, setPublicEmail] = useState("");
+  const [country, setCountry] = useState("");
+  const [website, setWebsite] = useState("");
+  const [links, setLinks] = useState<string[]>(["", "", ""]);
+  const initialHandle = useRef("");
+  const [handleState, setHandleState] =
+    useState<"idle" | "checking" | "ok" | "taken" | "format" | "reserved">("idle");
+
+  // prefill dal server (tutti i campi veri dal DB, non dal token)
   useEffect(() => {
     (async () => {
       try {
@@ -97,11 +138,45 @@ const AccountPage = () => {
           setLastName(sp === -1 ? "" : full.slice(sp + 1));
           setUsage(data?.usage ?? "");
           setAvatar(data?.image ?? "");
+          setBirthdate(data?.birthdate ?? "");
+          setGender(data?.gender ?? "");
+          setHandle(data?.handle ?? "");
+          initialHandle.current = data?.handle ?? "";
+          setBio(data?.bio ?? "");
+          setPublicEmail(data?.publicEmail ?? "");
+          setCountry(data?.country ?? "");
+          setWebsite(data?.website ?? "");
+          const l = Array.isArray(data?.links) ? data.links : [];
+          setLinks([l[0] ?? "", l[1] ?? "", l[2] ?? ""]);
         }
       } catch {}
       setLoaded(true);
     })();
   }, []);
+
+  // check disponibilità @handle (debounced) mentre l'utente scrive
+  useEffect(() => {
+    const h = handle.toLowerCase().trim();
+    if (!h || h === initialHandle.current) {
+      setHandleState("idle");
+      return;
+    }
+    if (!/^[a-z0-9_]{3,30}$/.test(h)) {
+      setHandleState("format");
+      return;
+    }
+    setHandleState("checking");
+    const timer = setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/users/handle-available?handle=${encodeURIComponent(h)}`);
+        const j = await r.json();
+        setHandleState(j.available ? "ok" : j.reason === "reserved" ? "reserved" : "taken");
+      } catch {
+        setHandleState("idle");
+      }
+    }, 450);
+    return () => clearTimeout(timer);
+  }, [handle]);
 
   const onPickAvatar = async (f: File | undefined) => {
     if (!f) return;
@@ -116,10 +191,24 @@ const AccountPage = () => {
 
   const saveProfile = async () => {
     if (saving) return;
+    // handle non valido/preso → blocca con messaggio chiaro
+    if (handleState === "taken") return toast.error(t("account.handleTaken"));
+    if (handleState === "format") return toast.error(t("account.handleFormat"));
+    if (handleState === "reserved") return toast.error(t("account.handleReserved"));
     setSaving(true);
     try {
       const name = `${firstName.trim()} ${lastName.trim()}`.trim();
-      const body: Record<string, string> = { usage };
+      const body: Record<string, unknown> = {
+        usage,
+        birthdate,
+        gender,
+        handle: handle.toLowerCase().trim(),
+        bio,
+        publicEmail,
+        country,
+        website,
+        links: links.map((l) => l.trim()).filter(Boolean),
+      };
       if (name) body.name = name;
       if (avatarChanged) body.image = avatar;
       const r = await fetch("/api/users/me", {
@@ -127,7 +216,14 @@ const AccountPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      if (!r.ok) throw new Error("save failed");
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        if (j.error === "handle-taken") return toast.error(t("account.handleTaken"));
+        if (j.error === "birthdate-invalid") return toast.error(t("account.birthInvalid"));
+        throw new Error("save failed");
+      }
+      initialHandle.current = handle.toLowerCase().trim();
+      setHandleState("idle");
       // rinfresca la sessione → navbar aggiornata senza re-login
       try {
         await session.update();
@@ -140,6 +236,17 @@ const AccountPage = () => {
       setSaving(false);
     }
   };
+
+  // età calcolata dalla data di nascita (per l'avviso 14+)
+  const age = (() => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdate)) return null;
+    const b = new Date(birthdate + "T00:00:00Z");
+    const now = new Date();
+    let a = now.getUTCFullYear() - b.getUTCFullYear();
+    const m = now.getUTCMonth() - b.getUTCMonth();
+    if (m < 0 || (m === 0 && now.getUTCDate() < b.getUTCDate())) a--;
+    return a;
+  })();
 
   const initial = (firstName || email || "?").charAt(0).toUpperCase();
 
@@ -233,6 +340,49 @@ const AccountPage = () => {
               </select>
             </div>
 
+            {/* dati PRIVATI: data di nascita + gender (Tranche 1) */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                  {t("account.birthdate")}
+                </label>
+                <input
+                  type="date"
+                  data-testid="profile-birthdate"
+                  value={birthdate}
+                  max={new Date().toISOString().slice(0, 10)}
+                  onChange={(e) => setBirthdate(e.target.value)}
+                  className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                />
+                {age !== null && age < 14 && (
+                  <p className="mt-1 text-[12px] leading-snug text-amber-600">
+                    {t("account.birthMin")}
+                  </p>
+                )}
+              </div>
+              <div>
+                <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                  {t("account.genderTitle")}
+                </label>
+                <select
+                  data-testid="profile-gender"
+                  value={gender}
+                  onChange={(e) => setGender(e.target.value)}
+                  className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                >
+                  <option value="">{t("account.gender.none")}</option>
+                  {GENDER_OPTIONS.map((o) => (
+                    <option key={o.value} value={o.value}>
+                      {t(o.labelKey)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <p className="text-[12px] leading-snug text-muted-foreground">
+              🔒 {t("account.privateNote")}
+            </p>
+
             <p className="truncate text-[14px] text-muted-foreground">{email}</p>
 
             <div className="flex justify-end">
@@ -247,6 +397,179 @@ const AccountPage = () => {
                 {t("account.save")}
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Profilo PUBBLICO (Tranche 1 social, Marco 19/7) ── */}
+      <section className="rounded-2xl border bg-white p-6">
+        <div className="mb-1 flex items-center gap-2">
+          <Globe2 className="size-5 text-primary" />
+          <h2 className="text-[18px] font-semibold text-slate-800">
+            {t("account.publicTitle")}
+          </h2>
+        </div>
+        <p className="mb-4 text-[13px] leading-snug text-muted-foreground">
+          {t("account.publicNote")}
+        </p>
+
+        <div className="space-y-4">
+          {/* @handle con check disponibilità live */}
+          <div>
+            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              {t("account.handle")}
+            </label>
+            <div
+              className={cn(
+                "flex items-center rounded-xl border bg-white pl-3 pr-2 h-11 focus-within:border-primary/50",
+                handleState === "ok" && "border-green-400",
+                (handleState === "taken" || handleState === "format" || handleState === "reserved") &&
+                  "border-red-400",
+              )}
+            >
+              <span className="text-[15px] text-slate-400">@</span>
+              <input
+                data-testid="profile-handle"
+                value={handle}
+                onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ""))}
+                maxLength={30}
+                placeholder="tuonome"
+                className="min-w-0 flex-1 bg-transparent px-1 text-[15px] outline-none"
+              />
+              {handleState === "checking" && <Loader2 className="size-4 animate-spin text-slate-400" />}
+              {handleState === "ok" && <Check className="size-4 text-green-500" />}
+              {(handleState === "taken" || handleState === "reserved" || handleState === "format") && (
+                <span className="text-[16px] text-red-500">✕</span>
+              )}
+            </div>
+            <p
+              data-testid="handle-status"
+              className={cn(
+                "mt-1 text-[12px] leading-snug",
+                handleState === "ok" ? "text-green-600" : "text-muted-foreground",
+                (handleState === "taken" || handleState === "format" || handleState === "reserved") &&
+                  "text-red-600",
+              )}
+            >
+              {handleState === "ok"
+                ? t("account.handleOk")
+                : handleState === "taken"
+                ? t("account.handleTaken")
+                : handleState === "reserved"
+                ? t("account.handleReserved")
+                : handleState === "format"
+                ? t("account.handleFormat")
+                : t("account.handleHint", { url: `immaginia.com/u/${handle || "tuonome"}` })}
+            </p>
+          </div>
+
+          {/* bio */}
+          <div>
+            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              {t("account.bio")}
+            </label>
+            <textarea
+              data-testid="profile-bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              rows={3}
+              maxLength={300}
+              placeholder={t("account.bioPlaceholder")}
+              className="w-full resize-y rounded-xl border p-3 text-[15px] outline-none focus:border-primary/50"
+            />
+            <p className="mt-0.5 text-right text-[12px] text-muted-foreground">{bio.length}/300</p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {/* email pubblica (opt-in) */}
+            <div>
+              <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                {t("account.publicEmail")}
+              </label>
+              <input
+                type="email"
+                data-testid="profile-public-email"
+                value={publicEmail}
+                onChange={(e) => setPublicEmail(e.target.value)}
+                maxLength={200}
+                placeholder={t("account.publicEmailPlaceholder")}
+                className="w-full rounded-xl border px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+              />
+              <p className="mt-1 text-[12px] leading-snug text-amber-600">
+                {t("account.publicEmailWarn")}
+              </p>
+            </div>
+            {/* paese */}
+            <div>
+              <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                {t("account.country")}
+              </label>
+              <select
+                data-testid="profile-country"
+                value={country}
+                onChange={(e) => setCountry(e.target.value)}
+                className="w-full rounded-xl border bg-white px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+              >
+                <option value="">{t("account.gender.none")}</option>
+                {COUNTRY_CODES.map((code) => ({ code, name: countryName(code, lang) }))
+                  .sort((a, b) => a.name.localeCompare(b.name, lang))
+                  .map(({ code, name }) => (
+                    <option key={code} value={code}>
+                      {name}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          </div>
+
+          {/* sito + link social */}
+          <div>
+            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              {t("account.website")}
+            </label>
+            <input
+              data-testid="profile-website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              maxLength={200}
+              placeholder="https://…"
+              className="w-full rounded-xl border px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+            />
+          </div>
+          <div>
+            <label className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              {t("account.links")}
+            </label>
+            <div className="space-y-2">
+              {[0, 1, 2].map((i) => (
+                <input
+                  key={i}
+                  data-testid={`profile-link-${i}`}
+                  value={links[i]}
+                  onChange={(e) =>
+                    setLinks((arr) => arr.map((v, j) => (j === i ? e.target.value : v)))
+                  }
+                  maxLength={200}
+                  placeholder={
+                    ["https://instagram.com/…", "https://tiktok.com/@…", "https://behance.net/…"][i]
+                  }
+                  className="w-full rounded-xl border px-3 h-11 text-[15px] outline-none focus:border-primary/50"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="button"
+              data-testid="public-save"
+              disabled={saving || !loaded}
+              onClick={() => void saveProfile()}
+              className="flex items-center gap-2 rounded-xl bg-primary px-4 h-11 text-[15px] font-semibold text-white disabled:opacity-50"
+            >
+              {saving && <Loader2 className="size-4 animate-spin" />}
+              {t("account.save")}
+            </button>
           </div>
         </div>
       </section>
