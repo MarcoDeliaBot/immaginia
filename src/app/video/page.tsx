@@ -1,61 +1,323 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// STUDIO VIDEO V1 (18/7) — primo mattone della parte Video della roadmap
-// (M6, ispirazione OpenCut MIT). Taglio video, estrazione audio e cattura
-// fotogrammi DIRETTAMENTE NEL BROWSER con ffmpeg.wasm SELF-HOSTATO
-// (/public/ffmpeg, zero CDN — stesso pattern dell'OCR): il file non viene
-// MAI caricato su un server. Il taglio usa "-c copy" (nessuna ricodifica:
-// istantaneo e senza perdita di qualità, tagli allineati ai keyframe).
-// V2 (timeline multi-traccia, transizioni, testi sul video) = porting
-// OpenCut, registrato in ROADMAP.
+// STUDIO VIDEO V2 — TIMELINE (Marco 19/7: "non è affatto uguale a CapCut…
+// e devo poter mettere delle immagini"). Rotta verso CapCut/OpenCut:
+// · TIMELINE multi-clip: VIDEO e IMMAGINI mescolati in sequenza
+// · immagini con durata regolabile, video con taglio per-clip (da…a)
+// · riordino, rimozione, anteprima con playhead e scrubber
+// · EXPORT MP4 UNICO: ogni clip viene resa uniforme (scale+pad alla
+//   risoluzione scelta, 30fps, H.264 + audio AAC — i video muti ricevono
+//   una traccia silenziosa) e poi concatenata. Tutto NEL BROWSER con
+//   ffmpeg.wasm self-hostato: nessun file lascia il computer.
+// Prossime tappe (ROADMAP): sottotitoli, transizioni, musica, filtri.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import {
+  ArrowLeft,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Clapperboard,
+  Download,
+  FileAudio,
+  ImagePlus,
+  Loader2,
+  Pause,
+  Play,
+  Plus,
+  Trash2,
+} from "lucide-react";
+
 import { useI18n } from "@/lib/i18n";
+import { Wordmark } from "@/components/brand/wordmark";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
 
 type FF = any;
 
-const fmt = (s: number) => {
-  if (!isFinite(s) || s < 0) s = 0;
-  const m = Math.floor(s / 60);
-  const sec = (s - m * 60).toFixed(1).padStart(4, "0");
-  return `${m}:${sec}`;
-};
+interface Clip {
+  id: string;
+  kind: "video" | "image";
+  file: File;
+  url: string;
+  mediaDur: number; // durata sorgente (video)
+  start: number; // trim-in (video)
+  end: number; // trim-out (video)
+  imgDur: number; // durata immagine
+  thumb: string | null;
+}
+
+const uid = () => "c" + Math.random().toString(36).slice(2, 9);
+const clipDur = (c: Clip) =>
+  c.kind === "image" ? c.imgDur : Math.max(0.1, c.end - c.start);
+
+const RES: { id: string; w: number; h: number; label: string }[] = [
+  { id: "landscape", w: 1280, h: 720, label: "720p · 16:9" },
+  { id: "fullhd", w: 1920, h: 1080, label: "1080p · 16:9" },
+  { id: "vertical", w: 1080, h: 1920, label: "1080×1920 · 9:16" },
+  { id: "square", w: 1080, h: 1080, label: "1080×1080 · 1:1" },
+];
 
 export default function VideoStudioPage() {
   const { t } = useI18n();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const ffRef = useRef<FF | null>(null);
-
-  const [file, setFile] = useState<File | null>(null);
-  const [url, setUrl] = useState<string>("");
-  const [dur, setDur] = useState(0);
-  const [start, setStart] = useState(0);
-  const [end, setEnd] = useState(0);
+  const [clips, setClips] = useState<Clip[]>([]);
+  const [selId, setSelId] = useState<string | null>(null);
+  const [resId, setResId] = useState("landscape");
+  const [playing, setPlaying] = useState(false);
+  const [curTime, setCurTime] = useState(0);
   const [busy, setBusy] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [out, setOut] = useState<{ name: string; url: string; size: number } | null>(null);
 
-  const onFile = (f: File | undefined | null) => {
-    if (!f) return;
-    setFile(f);
-    setOut(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const ffRef = useRef<FF | null>(null);
+  const rafRef = useRef<number>(0);
+  const lastTsRef = useRef<number>(0);
+  const curRef = useRef(0);
+  const playingRef = useRef(false);
+  const clipsRef = useRef<Clip[]>([]);
+  const mediaRef = useRef<Map<string, HTMLVideoElement | HTMLImageElement>>(new Map());
+  clipsRef.current = clips;
+
+  const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
+  const res = RES.find((r) => r.id === resId) ?? RES[0];
+  const sel = clips.find((c) => c.id === selId) ?? null;
+
+  // ── media element per clip (video nascosti / immagini precaricate) ──
+  const getMedia = (c: Clip): HTMLVideoElement | HTMLImageElement => {
+    let el = mediaRef.current.get(c.id);
+    if (el) return el;
+    if (c.kind === "video") {
+      const v = document.createElement("video");
+      v.src = c.url;
+      v.muted = false;
+      v.preload = "auto";
+      v.playsInline = true;
+      el = v;
+    } else {
+      const img = new Image();
+      img.src = c.url;
+      el = img;
+    }
+    mediaRef.current.set(c.id, el);
+    return el;
+  };
+
+  // tempo globale → clip attiva + tempo locale
+  const locate = (time: number): { clip: Clip; local: number } | null => {
+    let acc = 0;
+    for (const c of clipsRef.current) {
+      const d = clipDur(c);
+      if (time < acc + d || c === clipsRef.current[clipsRef.current.length - 1]) {
+        return { clip: c, local: Math.min(Math.max(0, time - acc), d) };
+      }
+      acc += d;
+    }
+    return null;
+  };
+
+  const drawFrame = (time: number) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const at = locate(time);
+    if (!at) return;
+    const el = getMedia(at.clip);
+    const draw = (w: number, h: number) => {
+      if (!w || !h) return;
+      const s = Math.min(canvas.width / w, canvas.height / h);
+      const dw = w * s;
+      const dh = h * s;
+      ctx.drawImage(el as any, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+    };
+    if (at.clip.kind === "image") {
+      const img = el as HTMLImageElement;
+      if (img.complete) draw(img.naturalWidth, img.naturalHeight);
+      else img.onload = () => draw(img.naturalWidth, img.naturalHeight);
+    } else {
+      const v = el as HTMLVideoElement;
+      const want = at.clip.start + at.local;
+      if (!playingRef.current && Math.abs(v.currentTime - want) > 0.08) {
+        v.currentTime = want;
+        v.onseeked = () => {
+          draw(v.videoWidth, v.videoHeight);
+          v.onseeked = null;
+        };
+      }
+      draw(v.videoWidth, v.videoHeight);
+    }
+  };
+
+  // ── motore di riproduzione (rAF) ──
+  const tick = (ts: number) => {
+    if (!playingRef.current) return;
+    const dt = lastTsRef.current ? (ts - lastTsRef.current) / 1000 : 0;
+    lastTsRef.current = ts;
+    let next = curRef.current + dt;
+    const total = clipsRef.current.reduce((s, c) => s + clipDur(c), 0);
+    if (next >= total) {
+      next = total;
+      stop(true);
+    }
+    const before = locate(curRef.current);
+    const after = locate(next);
+    // cambio clip: pausa il video precedente, avvia il successivo
+    if (before && after && before.clip.id !== after.clip.id) {
+      const prev = mediaRef.current.get(before.clip.id);
+      if (prev instanceof HTMLVideoElement) prev.pause();
+      if (after.clip.kind === "video") {
+        const v = getMedia(after.clip) as HTMLVideoElement;
+        v.currentTime = after.clip.start;
+        v.play().catch(() => {});
+      }
+    }
+    curRef.current = next;
+    setCurTime(next);
+    // per i video in play il tempo vero è quello dell'elemento
+    if (after && after.clip.kind === "video" && playingRef.current) {
+      const v = getMedia(after.clip) as HTMLVideoElement;
+      if (v.currentTime > after.clip.end) {
+        curRef.current = Math.min(total, curRef.current + 0.001);
+      }
+    }
+    drawFrame(curRef.current);
+    if (playingRef.current) rafRef.current = requestAnimationFrame(tick);
+  };
+
+  const play = () => {
+    if (!clipsRef.current.length) return;
+    if (curRef.current >= totalDur - 0.02) curRef.current = 0;
+    playingRef.current = true;
+    setPlaying(true);
+    lastTsRef.current = 0;
+    const at = locate(curRef.current);
+    if (at?.clip.kind === "video") {
+      const v = getMedia(at.clip) as HTMLVideoElement;
+      v.currentTime = at.clip.start + at.local;
+      v.play().catch(() => {});
+    }
+    rafRef.current = requestAnimationFrame(tick);
+  };
+
+  const stop = (ended = false) => {
+    playingRef.current = false;
+    setPlaying(false);
+    cancelAnimationFrame(rafRef.current);
+    mediaRef.current.forEach((el) => {
+      if (el instanceof HTMLVideoElement) el.pause();
+    });
+    if (ended) setCurTime(curRef.current);
+  };
+
+  const seek = (time: number) => {
+    stop();
+    curRef.current = Math.max(0, Math.min(totalDur, time));
+    setCurTime(curRef.current);
+    drawFrame(curRef.current);
+  };
+
+  useEffect(() => {
+    drawFrame(curRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [clips, resId]);
+
+  useEffect(() => () => stop(), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // ── aggiunta file (video e immagini, anche multipli) ──
+  const addFiles = async (files: FileList | File[] | null) => {
+    if (!files) return;
     setError(null);
-    const u = URL.createObjectURL(f);
-    setUrl(u);
+    for (const f of Array.from(files)) {
+      const isImage = f.type.startsWith("image/");
+      const isVideo = f.type.startsWith("video/");
+      if (!isImage && !isVideo) continue;
+      const url = URL.createObjectURL(f);
+      const clip: Clip = {
+        id: uid(),
+        kind: isImage ? "image" : "video",
+        file: f,
+        url,
+        mediaDur: 0,
+        start: 0,
+        end: 0,
+        imgDur: 3,
+        thumb: null,
+      };
+      if (isVideo) {
+        await new Promise<void>((resolve) => {
+          const v = document.createElement("video");
+          v.preload = "metadata";
+          v.src = url;
+          v.onloadedmetadata = () => {
+            clip.mediaDur = v.duration || 0;
+            clip.end = v.duration || 0;
+            // miniatura dal primo frame (se il codec è decodificabile)
+            v.currentTime = Math.min(0.1, (v.duration || 0) / 2);
+            v.onseeked = () => {
+              try {
+                const cv = document.createElement("canvas");
+                cv.width = 120;
+                cv.height = Math.max(1, Math.round((120 * v.videoHeight) / (v.videoWidth || 1)));
+                cv.getContext("2d")?.drawImage(v, 0, 0, cv.width, cv.height);
+                clip.thumb = cv.toDataURL("image/jpeg", 0.6);
+              } catch {}
+              resolve();
+            };
+            v.onerror = () => resolve();
+            setTimeout(() => resolve(), 1500); // codec non decodificabile: avanti
+          };
+          v.onerror = () => resolve();
+        });
+      } else {
+        await new Promise<void>((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const cv = document.createElement("canvas");
+            cv.width = 120;
+            cv.height = Math.max(1, Math.round((120 * img.naturalHeight) / (img.naturalWidth || 1)));
+            cv.getContext("2d")?.drawImage(img, 0, 0, cv.width, cv.height);
+            clip.thumb = cv.toDataURL("image/jpeg", 0.7);
+            resolve();
+          };
+          img.onerror = () => resolve();
+          img.src = url;
+        });
+      }
+      setClips((prev) => [...prev, clip]);
+      setSelId(clip.id);
+    }
   };
 
-  const onMeta = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    setDur(v.duration || 0);
-    setStart(0);
-    setEnd(v.duration || 0);
+  const updateClip = (id: string, patch: Partial<Clip>) => {
+    setClips((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
+  };
+  const removeClip = (id: string) => {
+    setClips((prev) => prev.filter((c) => c.id !== id));
+    mediaRef.current.delete(id);
+    if (selId === id) setSelId(null);
+    seek(0);
+  };
+  const moveClip = (id: string, dir: -1 | 1) => {
+    setClips((prev) => {
+      const i = prev.findIndex((c) => c.id === id);
+      const j = i + dir;
+      if (i === -1 || j < 0 || j >= prev.length) return prev;
+      const next = [...prev];
+      const [m] = next.splice(i, 1);
+      next.splice(j, 0, m);
+      return next;
+    });
   };
 
+  // ── ffmpeg ──
   const getFF = async (): Promise<FF> => {
     if (ffRef.current) return ffRef.current;
     const { FFmpeg } = await import("@ffmpeg/ffmpeg");
@@ -63,10 +325,6 @@ export default function VideoStudioPage() {
     ff.on("progress", ({ progress: p }: any) => {
       setProgress(Math.max(0, Math.min(100, Math.round((p || 0) * 100))));
     });
-    // classWorkerURL: worker NATIVO servito da /public (fuori da webpack —
-    // il worker bundlato trasforma import(coreURL) in require e muore con
-    // "Cannot find module"). worker.js+const.js+errors.js copiati in
-    // public/ffmpeg accanto al core: gli import ESM relativi si risolvono.
     await ff.load({
       classWorkerURL: `${window.location.origin}/ffmpeg/worker.js`,
       coreURL: `${window.location.origin}/ffmpeg/ffmpeg-core.js`,
@@ -76,21 +334,118 @@ export default function VideoStudioPage() {
     return ff;
   };
 
-  const run = async (label: string, args: string[], outName: string, mime: string) => {
-    if (!file) return;
-    setBusy(label);
+  const segExists = async (ff: FF, name: string) => {
+    try {
+      const d = await ff.readFile(name);
+      return (d as Uint8Array).length > 0;
+    } catch {
+      return false;
+    }
+  };
+
+  // ── EXPORT MP4 UNICO (concat con ricodifica uniforme) ──
+  const exportMovie = async () => {
+    if (!clips.length || busy) return;
+    stop();
+    setBusy(t("video.exporting"));
     setProgress(0);
     setError(null);
     setOut(null);
     try {
       const ff = await getFF();
       const { fetchFile } = await import("@ffmpeg/util");
-      const inName = "in" + (file.name.match(/\.\w+$/)?.[0] ?? ".mp4");
-      await ff.writeFile(inName, await fetchFile(file));
-      const full = args.map((a) => (a === "__IN__" ? inName : a));
-      await ff.exec(full);
+      const W = res.w;
+      const H = res.h;
+      const vf = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,format=yuv420p`;
+      const names: string[] = [];
+
+      for (let i = 0; i < clips.length; i++) {
+        const c = clips[i];
+        setBusy(`${t("video.clipOf", { n: i + 1, tot: clips.length })}`);
+        setProgress(0);
+        const ext = c.file.name.match(/\.\w+$/)?.[0] ?? (c.kind === "image" ? ".png" : ".mp4");
+        const inName = `in${i}${ext}`;
+        const seg = `seg${i}.mp4`;
+        await ff.writeFile(inName, await fetchFile(c.file));
+
+        if (c.kind === "image") {
+          await ff.exec([
+            "-loop", "1", "-t", String(c.imgDur), "-i", inName,
+            "-f", "lavfi", "-t", String(c.imgDur), "-i", "anullsrc=r=44100:cl=stereo",
+            "-vf", vf,
+            "-c:v", "libx264", "-preset", "ultrafast",
+            "-c:a", "aac", "-ar", "44100", "-ac", "2",
+            "-shortest", seg,
+          ]);
+        } else {
+          const dur = clipDur(c);
+          // 1° tentativo: con l'audio della sorgente
+          try {
+            await ff.exec([
+              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
+              "-vf", vf, "-r", "30",
+              "-c:v", "libx264", "-preset", "ultrafast",
+              "-c:a", "aac", "-ar", "44100", "-ac", "2",
+              seg,
+            ]);
+          } catch {}
+          if (!(await segExists(ff, seg))) {
+            // video muto → traccia silenziosa
+            await ff.exec([
+              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
+              "-f", "lavfi", "-t", String(dur), "-i", "anullsrc=r=44100:cl=stereo",
+              "-map", "0:v", "-map", "1:a",
+              "-vf", vf, "-r", "30",
+              "-c:v", "libx264", "-preset", "ultrafast",
+              "-c:a", "aac", "-ar", "44100", "-ac", "2",
+              "-shortest", seg,
+            ]);
+          }
+        }
+        if (!(await segExists(ff, seg))) {
+          throw new Error(`clip ${i + 1}: conversione fallita`);
+        }
+        await ff.deleteFile(inName).catch(() => {});
+        names.push(seg);
+      }
+
+      setBusy(t("video.joining"));
+      setProgress(0);
+      const listTxt = names.map((n) => `file '${n}'`).join("\n");
+      await ff.writeFile("list.txt", new TextEncoder().encode(listTxt));
+      await ff.exec(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "movie.mp4"]);
+      const data = await ff.readFile("movie.mp4");
+      const blob = new Blob([data], { type: "video/mp4" });
+      if (!blob.size) throw new Error("output vuoto / empty output");
+      setOut({ name: "movie.mp4", url: URL.createObjectURL(blob), size: blob.size });
+      for (const n of names) await ff.deleteFile(n).catch(() => {});
+      await ff.deleteFile("list.txt").catch(() => {});
+      await ff.deleteFile("movie.mp4").catch(() => {});
+    } catch (e: any) {
+      setError(String(e?.message || e));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  // estrai audio dalla clip video selezionata (V1 conservata, per-clip)
+  const extractAudio = async () => {
+    if (!sel || sel.kind !== "video" || busy) return;
+    setBusy(t("video.audio"));
+    setProgress(0);
+    setError(null);
+    setOut(null);
+    try {
+      const ff = await getFF();
+      const { fetchFile } = await import("@ffmpeg/util");
+      const ext = (sel.file.name.match(/\.(\w+)$/)?.[1] || "mp4").toLowerCase();
+      const isMp4 = ["mp4", "mov", "m4v"].includes(ext);
+      const outName = isMp4 ? "audio.m4a" : "audio.ogg";
+      const inName = `a.${ext}`;
+      await ff.writeFile(inName, await fetchFile(sel.file));
+      await ff.exec(["-i", inName, "-vn", "-acodec", "copy", outName]);
       const data = await ff.readFile(outName);
-      const blob = new Blob([data], { type: mime });
+      const blob = new Blob([data], { type: isMp4 ? "audio/mp4" : "audio/ogg" });
       if (!blob.size) throw new Error("output vuoto / empty output");
       setOut({ name: outName, url: URL.createObjectURL(blob), size: blob.size });
       await ff.deleteFile(inName).catch(() => {});
@@ -102,219 +457,321 @@ export default function VideoStudioPage() {
     }
   };
 
-  // L'output segue SEMPRE il contenitore dell'input (-c copy non transcodifica:
-  // vp8 dentro un .mp4 sarebbe invalido). mp4/mov → .m4a per l'audio (AAC),
-  // webm/mkv → .ogg (Opus/Vorbis).
-  const ext = (file?.name.match(/\.(\w+)$/)?.[1] || "mp4").toLowerCase();
-  const vMime = file?.type || "video/mp4";
-  const isMp4Family = ["mp4", "mov", "m4v"].includes(ext);
-
-  const doTrim = () =>
-    run(
-      t("video.export"),
-      ["-ss", String(start), "-to", String(end), "-i", "__IN__", "-c", "copy", `trim.${ext}`],
-      `trim.${ext}`,
-      vMime,
-    );
-
-  const doAudio = () =>
-    run(
-      t("video.audio"),
-      ["-i", "__IN__", "-vn", "-acodec", "copy", isMp4Family ? "audio.m4a" : "audio.ogg"],
-      isMp4Family ? "audio.m4a" : "audio.ogg",
-      isMp4Family ? "audio/mp4" : "audio/ogg",
-    );
-
-  const doFrame = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    const cv = document.createElement("canvas");
-    cv.width = v.videoWidth;
-    cv.height = v.videoHeight;
-    cv.getContext("2d")?.drawImage(v, 0, 0);
-    cv.toBlob((b) => {
-      if (!b) return;
-      setOut({ name: "frame.png", url: URL.createObjectURL(b), size: b.size });
-    }, "image/png");
+  // fotogramma dall'anteprima corrente
+  const snapFrame = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    drawFrame(curRef.current);
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "frame.png";
+    a.click();
   };
 
-  const setFromPlayhead = (which: "start" | "end") => {
-    const tcur = videoRef.current?.currentTime ?? 0;
-    if (which === "start") setStart(Math.min(tcur, end - 0.1));
-    else setEnd(Math.max(tcur, start + 0.1));
+  const fmtT = (s: number) => {
+    const m = Math.floor(s / 60);
+    const ss = (s - m * 60).toFixed(1);
+    return `${m}:${ss.padStart(4, "0")}`;
   };
+
+  const canvasAspect = `${res.w} / ${res.h}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-white to-sky-50">
-      <header className="h-16 border-b bg-white/70 backdrop-blur flex items-center px-6 gap-4">
-        <Link href="/" className="font-bold text-xl tracking-tight text-violet-700">
-          Immaginia
-        </Link>
-        <span className="text-sm text-slate-500">
-          {t("video.title")}{" "}
-          <span className="ml-1 text-[13.5px] font-semibold uppercase bg-violet-100 text-violet-700 rounded-full px-2 py-0.5">
-            beta
-          </span>
-        </span>
-        <div className="ml-auto">
+    <div className="min-h-screen bg-[#F6F4FF]">
+      {/* header */}
+      <div className="bg-white border-b">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+          <div className="flex items-center gap-3">
+            <Wordmark beta />
+            <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[13px] font-semibold text-primary">
+              {t("video.title")}
+            </span>
+          </div>
           <Link
             href="/dashboard"
-            className="text-sm text-violet-700 hover:underline underline-offset-2"
+            className="flex items-center gap-1.5 text-[14px] text-slate-600 hover:text-primary"
           >
+            <ArrowLeft className="size-4" />
             {t("video.backToDashboard")}
           </Link>
         </div>
-      </header>
+      </div>
 
-      <main className="max-w-3xl mx-auto px-6 py-10">
+      <main className="mx-auto max-w-6xl px-4 py-8">
         <h1 className="text-3xl font-semibold text-slate-800">{t("video.h1")}</h1>
-        <p className="text-slate-500 mt-2 text-[15px]">{t("video.sub")}</p>
+        <p className="mt-2 text-[15px] text-slate-500">{t("video.sub2")}</p>
 
-        {!url && (
-          <label
-            data-testid="video-drop"
-            className="mt-8 flex flex-col items-center justify-center gap-3 border-2 border-dashed border-violet-300 rounded-3xl bg-white/60 py-16 cursor-pointer hover:border-violet-500 hover:bg-violet-50/50 transition"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              onFile(e.dataTransfer.files?.[0]);
-            }}
-          >
-            <div className="text-5xl">🎬</div>
-            <p className="text-slate-700 font-medium">{t("video.drop")}</p>
-            <p className="text-xs text-slate-400">{t("video.privacy")}</p>
-            <input
-              type="file"
-              accept="video/*"
-              className="hidden"
-              data-testid="video-input"
-              onChange={(e) => onFile(e.target.files?.[0])}
-            />
-          </label>
-        )}
-
-        {url && (
-          <div className="mt-8 space-y-5">
-            <video
-              ref={videoRef}
-              src={url}
-              controls
-              crossOrigin="anonymous"
-              onLoadedMetadata={onMeta}
-              className="w-full rounded-2xl border bg-black shadow-sm"
-              data-testid="video-player"
-            />
-
-            {/* Taglio */}
-            <div className="bg-white rounded-2xl border p-5 space-y-4">
-              <p className="font-medium text-slate-700">{t("video.trim")}</p>
-              <div className="grid grid-cols-2 gap-4">
-                {([
-                  ["start", start, setStart] as const,
-                  ["end", end, setEnd] as const,
-                ]).map(([key, val, setter]) => (
-                  <div key={key} className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs uppercase tracking-wide text-slate-400">
-                        {t(`video.${key}`)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setFromPlayhead(key)}
-                        className="text-[13px] text-violet-700 hover:underline underline-offset-2"
-                      >
-                        {t("video.useCurrent")}
-                      </button>
-                    </div>
-                    <input
-                      type="range"
-                      min={0}
-                      max={dur || 0}
-                      step={0.1}
-                      value={val}
-                      data-testid={`video-${key}`}
-                      onChange={(e) => setter(parseFloat(e.target.value))}
-                      className="w-full accent-violet-600"
-                    />
-                    <p className="text-sm font-mono text-slate-600">{fmt(val)}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-slate-400">
-                {t("video.selection", {
-                  n: fmt(Math.max(0, end - start)),
-                })}
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  disabled={!!busy || end - start <= 0}
-                  onClick={doTrim}
-                  data-testid="video-export"
-                  className="h-11 px-5 rounded-xl bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 disabled:opacity-50 transition"
-                >
-                  {busy ? `${busy}… ${progress}%` : t("video.export")}
-                </button>
-                <button
-                  type="button"
-                  disabled={!!busy}
-                  onClick={doAudio}
-                  data-testid="video-audio"
-                  className="h-11 px-5 rounded-xl border border-violet-200 bg-white text-sm font-medium text-violet-700 hover:bg-violet-50 disabled:opacity-50 transition"
-                >
-                  {t("video.audio")}
-                </button>
-                <button
-                  type="button"
-                  disabled={!!busy}
-                  onClick={doFrame}
-                  data-testid="video-frame"
-                  className="h-11 px-5 rounded-xl border border-violet-200 bg-white text-sm font-medium text-violet-700 hover:bg-violet-50 disabled:opacity-50 transition"
-                >
-                  {t("video.frame")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFile(null);
-                    setUrl("");
-                    setOut(null);
-                  }}
-                  className="h-11 px-5 rounded-xl text-sm text-slate-500 hover:text-slate-700 transition"
-                >
-                  {t("video.another")}
-                </button>
-              </div>
-              {error && (
-                <p className="text-sm text-rose-600" data-testid="video-error">
-                  {t("video.error")} — {error}
-                </p>
-              )}
-              {out && (
-                <div
-                  className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3"
-                  data-testid="video-out"
-                >
-                  <p className="text-sm text-emerald-800">
-                    {t("video.ready")}{" "}
-                    <span className="font-mono">
-                      {out.name} · {(out.size / 1e6).toFixed(2)}MB
-                    </span>
-                  </p>
-                  <a
-                    href={out.url}
-                    download={out.name}
-                    className="text-sm font-medium text-emerald-700 underline underline-offset-2"
-                  >
-                    {t("video.download")}
-                  </a>
+        {/* ── ANTEPRIMA ── */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div>
+            <div
+              className="relative w-full overflow-hidden rounded-2xl bg-black shadow-lg"
+              style={{ aspectRatio: canvasAspect, maxHeight: 480 }}
+            >
+              <canvas
+                ref={canvasRef}
+                width={res.w}
+                height={res.h}
+                data-testid="video-canvas"
+                className="h-full w-full object-contain"
+              />
+              {!clips.length && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
+                  <Clapperboard className="size-10" />
+                  <p className="text-[14px]">{t("video.empty")}</p>
                 </div>
               )}
             </div>
 
-            <p className="text-xs text-slate-400">{t("video.note")}</p>
+            {/* controlli */}
+            <div className="mt-3 flex items-center gap-3">
+              <Button
+                size="icon"
+                variant="outline"
+                data-testid="video-play"
+                disabled={!clips.length}
+                onClick={() => (playing ? stop() : play())}
+              >
+                {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
+              </Button>
+              <input
+                type="range"
+                min={0}
+                max={Math.max(0.1, totalDur)}
+                step={0.05}
+                value={Math.min(curTime, totalDur)}
+                data-testid="video-scrub"
+                onChange={(e) => seek(parseFloat(e.target.value))}
+                className="flex-1 accent-[#7C3AED]"
+              />
+              <span className="w-28 text-right text-[13.5px] tabular-nums text-slate-600">
+                {fmtT(curTime)} / {fmtT(totalDur)}
+              </span>
+              <Button size="icon" variant="outline" title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
+                <Camera className="size-4" />
+              </Button>
+            </div>
           </div>
-        )}
+
+          {/* ── pannello clip selezionata + export ── */}
+          <div className="space-y-4">
+            <div className="rounded-2xl border bg-white p-4">
+              <p className="text-[14px] font-semibold text-slate-700">
+                {t("video.res")}
+              </p>
+              <div className="mt-2 grid grid-cols-2 gap-1.5">
+                {RES.map((r) => (
+                  <button
+                    key={r.id}
+                    type="button"
+                    onClick={() => setResId(r.id)}
+                    className={cn(
+                      "rounded-lg border px-2 py-1.5 text-[13px] transition",
+                      resId === r.id
+                        ? "border-primary bg-primary text-white"
+                        : "text-slate-600 hover:border-primary/50",
+                    )}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+              <Button
+                className="mt-3 w-full"
+                data-testid="video-export"
+                disabled={!clips.length || !!busy}
+                onClick={exportMovie}
+              >
+                {busy ? (
+                  <>
+                    <Loader2 className="mr-2 size-4 animate-spin" />
+                    {busy}… {progress}%
+                  </>
+                ) : (
+                  <>
+                    <Download className="mr-2 size-4" />
+                    {t("video.exportMp4")}
+                  </>
+                )}
+              </Button>
+              <p className="mt-2 text-[12.5px] text-slate-400">{t("video.privacy")}</p>
+              {error && (
+                <p className="mt-2 break-all text-[13px] text-rose-600">{error}</p>
+              )}
+              {out && (
+                <a
+                  href={out.url}
+                  download={out.name}
+                  data-testid="video-out"
+                  className="mt-3 flex items-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[14px] font-medium text-emerald-700"
+                >
+                  <Download className="size-4" />
+                  {out.name} · {(out.size / 1024 / 1024).toFixed(2)} MB
+                </a>
+              )}
+            </div>
+
+            {sel && (
+              <div className="rounded-2xl border bg-white p-4" data-testid="clip-panel">
+                <p className="text-[14px] font-semibold text-slate-700">
+                  {sel.kind === "image" ? t("video.image") : t("video.clip")} ·{" "}
+                  {sel.file.name.slice(0, 26)}
+                </p>
+                {sel.kind === "image" ? (
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
+                    <Input
+                      type="number"
+                      min={0.5}
+                      max={60}
+                      step={0.5}
+                      value={sel.imgDur}
+                      data-testid="clip-imgdur"
+                      onChange={(e) =>
+                        updateClip(sel.id, {
+                          imgDur: Math.max(0.5, Math.min(60, parseFloat(e.target.value) || 3)),
+                        })
+                      }
+                      className="w-24 text-[14px]"
+                    />
+                    <span className="text-[13.5px] text-slate-500">s</span>
+                  </div>
+                ) : (
+                  <div className="mt-2 space-y-2">
+                    <div className="flex items-center gap-2">
+                      <span className="w-8 text-[13.5px] text-slate-600">{t("video.from")}</span>
+                      <Input
+                        type="number"
+                        min={0}
+                        max={sel.end}
+                        step={0.1}
+                        value={sel.start}
+                        data-testid="clip-start"
+                        onChange={(e) =>
+                          updateClip(sel.id, {
+                            start: Math.max(0, Math.min(sel.end - 0.1, parseFloat(e.target.value) || 0)),
+                          })
+                        }
+                        className="w-24 text-[14px]"
+                      />
+                      <span className="w-8 text-[13.5px] text-slate-600">{t("video.to")}</span>
+                      <Input
+                        type="number"
+                        min={sel.start}
+                        max={sel.mediaDur}
+                        step={0.1}
+                        value={sel.end}
+                        data-testid="clip-end"
+                        onChange={(e) =>
+                          updateClip(sel.id, {
+                            end: Math.max(sel.start + 0.1, Math.min(sel.mediaDur, parseFloat(e.target.value) || sel.mediaDur)),
+                          })
+                        }
+                        className="w-24 text-[14px]"
+                      />
+                      <span className="text-[13.5px] text-slate-500">s</span>
+                    </div>
+                    <Button size="sm" variant="outline" onClick={extractAudio} disabled={!!busy}>
+                      <FileAudio className="mr-1.5 size-4" />
+                      {t("video.audio")}
+                    </Button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* ── TIMELINE ── */}
+        <div className="mt-6 rounded-2xl border bg-white p-4">
+          <div className="flex items-center justify-between">
+            <p className="text-[15px] font-semibold text-slate-700">{t("video.timeline")}</p>
+            <span className="text-[13.5px] tabular-nums text-slate-500">
+              {t("video.total")}: {fmtT(totalDur)}
+            </span>
+          </div>
+          <div className="mt-3 flex items-stretch gap-2 overflow-x-auto pb-2" data-testid="video-timeline">
+            {clips.map((c, i) => (
+              <div
+                key={c.id}
+                className={cn(
+                  "group relative shrink-0 cursor-pointer rounded-xl border-2 bg-slate-50 p-1.5 transition",
+                  selId === c.id ? "border-primary" : "border-transparent hover:border-primary/40",
+                )}
+                data-testid="video-clip"
+                data-kind={c.kind}
+                onClick={() => setSelId(c.id)}
+              >
+                <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">
+                  {c.thumb ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={c.thumb} alt="" className="h-full w-full object-cover" />
+                  ) : c.kind === "image" ? (
+                    <ImagePlus className="size-6 text-slate-400" />
+                  ) : (
+                    <Clapperboard className="size-6 text-slate-400" />
+                  )}
+                </div>
+                <div className="mt-1 flex items-center justify-between px-0.5">
+                  <span className="text-[12px] font-medium text-slate-500">
+                    {i + 1} · {c.kind === "image" ? "IMG" : "VID"}
+                  </span>
+                  <span className="text-[12px] tabular-nums text-slate-500">
+                    {clipDur(c).toFixed(1)}s
+                  </span>
+                </div>
+                {/* azioni rapide */}
+                <div className="absolute -top-2 right-1 hidden gap-1 group-hover:flex">
+                  <button
+                    type="button"
+                    title={t("pages.moveLeft")}
+                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    onClick={(e) => { e.stopPropagation(); moveClip(c.id, -1); }}
+                  >
+                    <ChevronLeft className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title={t("pages.moveRight")}
+                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    onClick={(e) => { e.stopPropagation(); moveClip(c.id, 1); }}
+                  >
+                    <ChevronRight className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title={t("pages.delete")}
+                    className="grid size-6 place-items-center rounded-full border bg-white text-rose-500 shadow-sm hover:bg-rose-50"
+                    data-testid="clip-remove"
+                    onClick={(e) => { e.stopPropagation(); removeClip(c.id); }}
+                  >
+                    <Trash2 className="size-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+
+            {/* aggiungi */}
+            <label
+              className="flex h-[92px] w-28 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed text-slate-400 transition hover:border-primary/60 hover:text-primary"
+              data-testid="video-add"
+            >
+              <Plus className="size-6" />
+              <span className="px-1 text-center text-[12px] leading-tight">{t("video.addMedia")}</span>
+              <input
+                type="file"
+                accept="video/*,image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => {
+                  addFiles(e.target.files);
+                  e.currentTarget.value = "";
+                }}
+              />
+            </label>
+          </div>
+          <p className="mt-1 text-[12.5px] text-slate-400">{t("video.addHint")}</p>
+        </div>
       </main>
     </div>
   );

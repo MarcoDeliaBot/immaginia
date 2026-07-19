@@ -221,10 +221,25 @@ perdita), estrazione audio (m4a/ogg secondo il contenitore), cattura
 fotogramma PNG. Motore ffmpeg.wasm SELF-HOSTATO in /public/ffmpeg (zero
 CDN; worker nativo via classWorkerURL fuori da webpack). 100% locale nel
 browser: il video non viene MAI caricato — punto di forza vs Canva.
-**V2 (da OpenCut, MIT — repo registrato)**: timeline multi-traccia,
-split/join, transizioni, testi sul video, export con ricodifica.
-QUANDO: subito dopo la chiusura di Fase 4 (PaddleOCR/Real-ESRGAN) — è la
-prima voce dell'ordine M6 (Video V2 → Code → Siti).
+**V2 TIMELINE — BASE FATTA (19/7, feedback Marco "non è come CapCut")**:
+timeline multi-clip con VIDEO e IMMAGINI mescolati (immagini con durata
+regolabile, video con taglio per-clip), riordino, anteprima con playhead
+e scrubber, 4 formati d'uscita (16:9 720/1080p, 9:16, 1:1), EXPORT MP4
+UNICO (ogni clip uniformata: scale+pad, 30fps, H.264+AAC, tracce
+silenziose per i video muti, poi concat). Fotogramma e estrazione audio
+conservati. Tutto nel browser, zero upload.
+**🎯 OBIETTIVO DICHIARATO (Marco): livello CAPCUT** — plugin, sottotitoli
+ecc. Tabella di marcia V2.1+ (in ordine):
+1. ⬜ SOTTOTITOLI: editor testi con tempi + burn-in nell'export (overlay
+   PNG renderizzati da canvas → filtro overlay; niente drawtext/font
+   server). Poi auto-sottotitoli con Whisper wasm (self-host, da valutare
+   peso ~40MB).
+2. ⬜ TRANSIZIONI tra clip (xfade: dissolvenza, slide, wipe).
+3. ⬜ MUSICA di sottofondo (traccia audio con volume + amix).
+4. ⬜ FILTRI per clip (luminosità/contrasto/saturazione via eq, LUT).
+5. ⬜ SPLIT clip al playhead + duplicazione.
+6. ⬜ Testo/titoli animati sul video (da HyperFrames/OpenCut, MIT).
+QUANDO: V2.1 = prossimi giri video, intercalati con le altre richieste.
 
 ### 💻 IMMAGINIA CODE + 🌐 SITO WEB (open-design — VERIFICATO 18/7)
 nexu-io/open-design = **Apache 2.0 ✓ (codice riusabile)**, molto attivo
