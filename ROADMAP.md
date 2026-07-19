@@ -1,11 +1,77 @@
 # ROADMAP Immaginia — riscritta sull'analisi Canva (v2)
 
-> Aggiornata: 18 luglio 2026 · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **19 luglio 2026** (con cruscotto stato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
 > vere ovunque, mai icone generiche).
-> Legenda: ✅ fatto e live · 🔶 fatto, da validare sul live · ⬜ da fare · 🔑 serve Marco
+> Legenda: ✅ fatto e live · 🔶 fatto, da validare sul live · 🟡 da finire (iniziato) · ⬜ da fare · 🔑 serve Marco
+
+---
+
+## 📊 CRUSCOTTO STATO (19/7) — dove siamo, a colpo d'occhio
+
+**In una riga:** editor completo e **LIVE** su www.immaginia.com. Da chiudere:
+l'attivazione delle chiavi (M2), l'organizzazione dashboard (Fase 2), le magie
+AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
+
+### 🟡 DA FINIRE — iniziato, manca il completamento
+- **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
+  ma manca la UI (crea/rinomina/sposta in cartella/filtro), il cestino con
+  ripristino, i preferiti/star, la selezione multipla con azioni in blocco.
+- **Fase 3 · Polish editor**: fatti skeleton, empty-state, tooltip scorciatoie,
+  librerie icone. Restano: onboarding di 30s al primo accesso, coach-mark
+  sulle magie.
+- **Fase 4 · Magie AI**: *Effetti immagine V2* — fatti 4 (posterize, retino,
+  puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
+  Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
+  (in sandbox mancano le chiavi): Magic Switch traduzione, copertina AI dei
+  deck, generatore immagini, Apri PDF, multi-pagina end-to-end.
+- **Studio Video V2 → CapCut**: base timeline fatta; restano sottotitoli,
+  transizioni, musica di sottofondo, filtri per clip, split al playhead,
+  titoli animati.
+- **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
+  regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
+  (serve il layout RTL).
+- **Import SVG** 🐛: forme e testi entrano come livelli, ma le IMMAGINI dentro
+  l'SVG si perdono. Diagnosi fatta, fix pianificato (href↔xlink).
+- **/admin**: fatto; restano grafico azioni-per-giorno, feedback "letti",
+  risposta via email dal pannello (dopo SMTP).
+
+### ⬜ NON ANCORA FATTO — da iniziare
+- **Piano feature-mining (accettato)**: [P1] **Import PSD**, [P2] barcode,
+  [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
+  [P3] confronto snapping/guide, [P3] modello a plugin.
+- **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
+  nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
+- **Pannelli VistaCreate**: Stili (palette+font a un clic), Sfondi dedicato,
+  Home con ricerca dei formati.
+- **AI Assistente "Come funziona"**: aiutante che scrive, parla (Web Speech)
+  e mostra GIF dimostrative.
+- **Altre magie AI**: Animate GIF/MP4 delle transizioni, Grafici da CSV,
+  Magic Edit (img2img), Magic Expand (estendi bordi), "Parla con Immaginia"
+  (chat che crea/modifica il progetto), Gomma Magica V2 (MI-GAN), Livelli
+  Magici V3 (SlimSAM), OCR V2 (PaddleOCR), Upscale V2 (Real-ESRGAN)
+  🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
+- **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
+  pagina Modelli navigabile con categorie e ricerca.
+- **Editor mancante**: testo alternativo + link su elemento (UI), pannello "?"
+  con tutte le scorciatoie.
+- **Fase 5 · Piattaforma**: Area Business, cronologia versioni, tema scuro,
+  Brand Kit (colori/font/loghi), Content-Planner-lite, Bulk Create da CSV,
+  fabbrica template n8n, PWA completa, collaborazione in tempo reale.
+- **M6 · Suite estesa**: Immaginia Code (mini-app da prompt), Siti web
+  (pubblica un progetto), fotoritocco PRO (maschere/pennelli).
+- **Sorgenti immagini**: aggiungere Pexels/Pixabay (🔑 chiavi gratuite Marco).
+
+### 🔑 DIPENDE DA TE — io non posso (account personali)
+- Chiavi **OAuth** Google + GitHub → login social attivo.
+- Chiavi **Stripe** + webhook → pagamenti del Pro.
+- **SMTP** di casa → email (recupero password + feedback via mail).
+- Hosting **n8n** (un VPS) → fabbrica template, quando vorrai.
+- ✅ già fatto: dominio **www.immaginia.com**.
+
+*(Dettaglio completo di ogni voce nelle sezioni sotto.)*
 
 ---
 
@@ -233,15 +299,27 @@ Rilevanza Immaginia:
 graphic-design. vs hallmark: più maturo + CLI; si completano (audit vs
 generazione). Se uno solo → impeccable. Dettaglio in CONTINUA 67ª.
 
-### 📊 archify (tt-a1i) — skill diagrammi (19/7, analizzato, BASSA rilevanza)
-MIT, ~18★ (nicchia), v2.4.0. Claude Skill che genera DIAGRAMMI (architecture/
-workflow/sequence/dataflow/lifecycle) da testo → HTML/SVG. Fork di
-architecture-diagram-generator. FUORI DOMINIO per noi (diagrammi tecnici vs
-graphic design). Non miniera, non strumento. UNICO spunto utile (per
-Immaginia, non per archify): ⬜ **"diagrammi/flowchart da AI"** come feature
-Canva-like, ma implementata coi NOSTRI oggetti Fabric (abbiamo già 23 frecce
-+ forme + connettori) — l'idea sì, il codice no. Se mai servisse un motore
-esterno: Mermaid/Excalidraw (più maturi). Dettaglio in CONTINUA 68ª.
+### 🔷 DIAGRAMMI / FLOWCHART — FEATURE DA FARE (Marco 19/7: "il popolo li richiede")
+Correzione di rotta (Marco): i diagrammi NON sono uno spunto minore, sono
+una feature RICHIESTA dagli utenti e di parità-Canva (Canva ha diagrammi +
+whiteboard). Da pianificare sul serio. Approcci valutati (decisione con Marco):
+- ✅ **STRADA CONSIGLIATA — oggetti Fabric NOSTRI**: abbiamo già 23 frecce +
+  forme + testo + **connettori**. Un "diagramma" diventa nodi (forme+testo)
+  collegati da connettori → EDITABILE sul foglio come tutto il resto,
+  esportabile in PNG/SVG/PDF/PPTX, coerente con l'editor. Due modalità:
+  (a) **manuale**: trascini nodi, si agganciano con connettori intelligenti
+  (auto-routing, restano attaccati quando sposti); (b) **da AI**: descrivi
+  a parole → OpenRouter :free struttura nodi/archi → li disegniamo e
+  posizioniamo noi (layout automatico). Base già presente, serve il
+  "connettore che segue i nodi" + un layout engine semplice.
+- **Complemento**: Mermaid (MIT) per chi scrive la sintassi testuale →
+  render SVG → import come livelli (veloce ma meno editabile).
+- **Stile lavagna**: Excalidraw (MIT) per il look disegnato-a-mano.
+- ❌ archify NON adatto: è architecture-software-specific e produce HTML
+  standalone (motore diverso dal nostro canvas).
+SOTTO-DECISIONE per Marco: partire dai **connettori intelligenti manuali**
+(mattone riusabile) e poi aggiungere il **diagramma-da-AI** sopra? Priorità:
+MEDIA-ALTA (richiesta utenti). Dettaglio analisi archify in CONTINUA 68ª.
 
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per

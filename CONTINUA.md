@@ -2472,3 +2472,26 @@ per archify in sé): "diagrammi/flowchart da descrizione AI" come feature
 Immaginia, implementata coi NOSTRI oggetti Fabric. Se mai servisse un
 motore diagrammi esterno, guardare piuttosto Mermaid o Excalidraw (MIT,
 molto più maturi). Nessun codice toccato: solo studio + memoria.
+
+## Fatto (19/7, sessantanovesima) — Diagrammi elevati + CRUSCOTTO stato in roadmap
+Marco: "i diagrammi li dovremo usare o trovare alternative, il popolo li
+richiede, pensaci. Ora dammi la roadmap aggiornata: evidenzia cosa è da
+finire e cosa non è stato fatto."
+1. **DIAGRAMMI** promossi da "spunto minore" (nota archify) a FEATURE
+   pianificata in ROADMAP (sezione "🔷 DIAGRAMMI / FLOWCHART"). Strada
+   consigliata: oggetti Fabric NOSTRI (connettori intelligenti auto-routing
+   + diagramma-da-AI con OpenRouter :free → nodi/archi → forme collegate,
+   editabili sul foglio). Complementi: Mermaid (import SVG), Excalidraw
+   (stile lavagna). archify scartato (motore HTML standalone). Sotto-
+   decisione aperta per Marco: partire dai connettori manuali o dal
+   diagramma-da-AI.
+2. **CRUSCOTTO STATO** aggiunto in CIMA a ROADMAP.md (dopo la legenda,
+   prima delle Milestone): tre blocchi — 🟡 DA FINIRE (Fase 2 dashboard,
+   Fase 3 onboarding/coach, Fase 4 effetti V2 restanti + da-validare, Video
+   V2→CapCut, lingue non-UE+RTL, import SVG immagini, /admin extra),
+   ⬜ NON FATTO (feature-mining P1-P3, diagrammi, pannelli VistaCreate, AI
+   assistente, magie AI mancanti, dashboard/editor mancanti, Fase 5, M6,
+   sorgenti immagini), 🔑 DIPENDE DA MARCO (OAuth, Stripe, SMTP, n8n).
+   Legenda estesa con 🟡 "da finire (iniziato)". Data → 19 luglio.
+Consegnata la ROADMAP.md aggiornata a Marco (SendUserFile).
+Nessun codice toccato: solo roadmap + memoria.
