@@ -19,11 +19,14 @@ import { en, type TranslationKey } from "./en";
 
 type Dict = Record<TranslationKey, string>;
 
-// Lingue UI (18/7, richiesta Marco: copertura europea). 22 lingue.
+// Lingue UI (18-19/7, richiesta Marco: copertura europea). 32 lingue:
+// TUTTE le 24 lingue ufficiali dell'UE + EEA (Norvegese, Islandese) +
+// vicini europei (Russo, Bielorusso, Ucraino, Albanese, Basco, Catalano).
 export type Lang =
   | "en" | "it" | "es" | "fr" | "de" | "pt" | "nl" | "pl"
   | "ro" | "el" | "sv" | "cs" | "sq" | "fi" | "ru" | "be"
-  | "uk" | "hu" | "bg" | "ca" | "eu" | "da";
+  | "uk" | "hu" | "bg" | "ca" | "eu" | "da"
+  | "hr" | "et" | "ga" | "lv" | "lt" | "mt" | "sk" | "sl" | "no" | "is";
 export type { TranslationKey };
 
 const STORAGE_KEY = "immaginia.lang";
@@ -52,6 +55,16 @@ const LOADERS: Record<Exclude<Lang, "en">, () => Promise<Dict>> = {
   ca: () => import("./ca").then((m) => m.ca),
   eu: () => import("./eu").then((m) => m.eu),
   da: () => import("./da").then((m) => m.da),
+  hr: () => import("./hr").then((m) => m.hr),
+  et: () => import("./et").then((m) => m.et),
+  ga: () => import("./ga").then((m) => m.ga),
+  lv: () => import("./lv").then((m) => m.lv),
+  lt: () => import("./lt").then((m) => m.lt),
+  mt: () => import("./mt").then((m) => m.mt),
+  sk: () => import("./sk").then((m) => m.sk),
+  sl: () => import("./sl").then((m) => m.sl),
+  no: () => import("./no").then((m) => m.no),
+  is: () => import("./is").then((m) => m.is),
 };
 
 const SUPPORTED: Lang[] = ["en", ...(Object.keys(LOADERS) as Exclude<Lang, "en">[])];
@@ -84,6 +97,16 @@ export const LANGUAGES: { code: Lang; label: string; flag: string; flagSrc: stri
   { code: "ca", label: "Català", flag: "🌐", flagSrc: "/flags/es-ct.svg" },
   { code: "eu", label: "Euskara", flag: "🌐", flagSrc: "/flags/es-pv.svg" },
   { code: "da", label: "Dansk", flag: "🇩🇰", flagSrc: "/flags/dk.svg" },
+  { code: "hr", label: "Hrvatski", flag: "🇭🇷", flagSrc: "/flags/hr.svg" },
+  { code: "et", label: "Eesti", flag: "🇪🇪", flagSrc: "/flags/ee.svg" },
+  { code: "ga", label: "Gaeilge", flag: "🇮🇪", flagSrc: "/flags/ie.svg" },
+  { code: "lv", label: "Latviešu", flag: "🇱🇻", flagSrc: "/flags/lv.svg" },
+  { code: "lt", label: "Lietuvių", flag: "🇱🇹", flagSrc: "/flags/lt.svg" },
+  { code: "mt", label: "Malti", flag: "🇲🇹", flagSrc: "/flags/mt.svg" },
+  { code: "sk", label: "Slovenčina", flag: "🇸🇰", flagSrc: "/flags/sk.svg" },
+  { code: "sl", label: "Slovenščina", flag: "🇸🇮", flagSrc: "/flags/si.svg" },
+  { code: "no", label: "Norsk", flag: "🇳🇴", flagSrc: "/flags/no.svg" },
+  { code: "is", label: "Íslenska", flag: "🇮🇸", flagSrc: "/flags/is.svg" },
 ];
 
 const detectInitial = (): Lang => {
@@ -100,7 +123,9 @@ const detectInitial = (): Lang => {
       ? [navigator.language, ...(navigator.languages ?? [])]
       : [];
   for (const p of prefs) {
-    const code = p?.toLowerCase().slice(0, 2);
+    let code = p?.toLowerCase().slice(0, 2);
+    // alias: i browser danno spesso nb/nn per il norvegese → nostro codice "no"
+    if (code === "nb" || code === "nn") code = "no";
     if (code && (SUPPORTED as string[]).includes(code)) return code as Lang;
   }
   return "en";

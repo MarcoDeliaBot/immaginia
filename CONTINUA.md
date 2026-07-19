@@ -2016,3 +2016,36 @@ quantizzati livelli=2), regressione Brightness+ImmPosterize convivono.
 non le chiavi corte del pannello (b 0..100). Screenshot verificato a occhio
 (glitch con scanline visibili sul foglio). Build ok. Prossimi fx: Cross
 Cut, Linocut, Outliner, Liquid, Shifter (ROADMAP).
+
+## Fatto (19/7, cinquantacinquesima) — +10 LINGUE EUROPEE (tutta l'UE + EEA)
+Marco: "prossimo giro dalla roadmap: le lingue europee mancanti". Da 22 a
+**32 lingue**. Aggiunte: Croato (hr), Estone (et), Irlandese (ga), Lettone
+(lv), Lituano (lt), Maltese (mt), Slovacco (sk), Sloveno (sl), Norvegese
+(no), Islandese (is). Con queste sono coperte TUTTE le 24 lingue ufficiali
+UE + i due EEA principali (Norvegia, Islanda).
+STRATEGIA — un subagente "madrelingua" per lingua (10 in parallelo): a
+ognuno en.ts (fonte, 756 chiavi) + it.ts (riferimento tono), compito =
+produrre il file specchio xx.ts con TUTTE le 756 chiavi nello stesso ordine,
+tradotte in modo idiomatico (non a macchina), placeholder {..} e sigle
+tecniche invariati, "Immaginia" mai tradotto. Tutti e 10 → 756 chiavi esatte
+(script di confronto set-chiavi vs en: 0 mancanti/extra/duplicate, ordine
+identico). tsc --noEmit EXIT 0 = garanzia forte (Record<TranslationKey>
+impone di avere TUTTE e SOLE le 756 chiavi, altrimenti errore).
+BANDIERE: le 22 esistenti venivano da flag-icons (MIT). Prese le 10 nuove
+ufficiali con `npm pack flag-icons` (niente CDN, niente dipendenza aggiunta
+al package.json) → copiate hr/ee/ie/lv/lt/mt/sk/si/no/is.svg in
+public/flags. Nota codici: la lingua usa ISO 639-1 ma la bandiera il paese
+(et→ee, ga→ie, sl→si, no→no).
+index.ts: type Lang esteso, 10 LOADERS (import dinamico = chunk lazy
+separati, First Load NON cresce), 10 LANGUAGES (endonimo giusto: Hrvatski,
+Eesti, Gaeilge, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Norsk,
+Íslenska + emoji + flagSrc), e alias autodetect nb/nn→"no" (i browser danno
+nb-NO per il norvegese, il nostro codice è "no").
+Test Playwright 15/15: 32 voci nel selettore, 10 nuove presenti con bandiera
+servita (200 image/svg+xml — nota: le SVG flag-icons hanno solo viewBox,
+quindi naturalWidth=0 anche per le 22 vecchie → criterio giusto = status
+200+complete, non naturalWidth), endonimi giusti, cambio lingua con
+lazy-load reale del chunk e UI tradotta verificata su 3 lingue (no→
+Innstillinger, is→Stillingar, hr→Postavke) + persistenza localStorage.
+Screenshot: editor INTERAMENTE in croato. Build ok (chunk per-lingua).
+Prossime lingue (ROADMAP): Serbo, Bosniaco, Macedone, Turco, regionali.

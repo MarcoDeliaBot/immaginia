@@ -115,19 +115,23 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 ### 🌍 LINGUE DELL'INTERFACCIA (richiesta Marco 18/7) → 🟡 IN CORSO
 Motore i18n pronto (dizionari tipizzati, autodetect browser su
 navigator.languages). Una lingua = un file specchio tipizzato di en.ts.
-**22 LINGUE LIVE** (18/7): EN IT ES FR DE PT NL PL + Rumeno, Greco,
-Svedese, Ceco, Albanese, Finlandese, Russo, Bielorusso, Ucraino, Ungherese,
-Bulgaro, Catalano, Basco, Danese. 663 chiavi ciascuna, switch con bandiere,
-autodetect browser.
-✅ **LAZY-LOAD FATTO (18/7)**: solo `en` nel bundle, le altre 21 lingue
-sono chunk separati caricati on-demand → First Load editor 849→654kB e NON
-cresce più aggiungendo lingue. Si può salire a 30-40 lingue senza peso.
-⬜ Europee ancora mancanti: **Norvegese** (assente notevole), Croato,
-Slovacco, Sloveno, Lituano, Lettone, Estone, Islandese, Irlandese, Maltese,
-Serbo, Bosniaco, Macedone, + regionali (Galiziano, Gallese, Lussemburghese)
-+ Turco. Poi extra-UE (arabo/ebraico: serve layout RTL).
-Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
-alla cieca.
+**32 LINGUE LIVE** (18-19/7). Base 22 (18/7): EN IT ES FR DE PT NL PL +
+Rumeno, Greco, Svedese, Ceco, Albanese, Finlandese, Russo, Bielorusso,
+Ucraino, Ungherese, Bulgaro, Catalano, Basco, Danese.
+✅ **+10 EUROPEE (19/7, batch)**: Croato, Estone, Irlandese, Lettone,
+Lituano, Maltese, Slovacco, Sloveno, Norvegese, Islandese. Con questo
+sono coperte **TUTTE le 24 lingue ufficiali UE** + EEA (Norvegia,
+Islanda). 756 chiavi ciascuna, tradotte con cura (un subagente madrelingua
+per lingua, non a macchina alla cieca), bandiere SVG ufficiali self-host
+(flag-icons MIT), autodetect browser con alias nb/nn→no per il norvegese.
+Verifica: tsc (il tipo Record<TranslationKey> garantisce le 756 chiavi) +
+test Playwright 15/15 (selettore, lazy-load, UI tradotta, screenshot HR).
+✅ **LAZY-LOAD (18/7)**: solo `en` nel bundle, ogni altra lingua è un chunk
+separato on-demand → First Load NON cresce aggiungendo lingue (le 10 nuove
+non pesano sul bundle iniziale).
+⬜ Ancora mancanti (non-UE): Serbo, Bosniaco, Macedone, Montenegrino,
++ regionali (Galiziano, Gallese, Lussemburghese) + Turco. Poi extra-UE
+(arabo/ebraico: serve layout RTL). Un batch per lingua, fatte bene.
 
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
