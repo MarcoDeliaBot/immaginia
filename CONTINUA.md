@@ -2391,3 +2391,22 @@ pagine-vetrina. L'uso #2 = nota d'ispirazione futura per Magic Design.
 Nota meta: è una skill per far sì che il lavoro degli AGENTI non sembri
 AI-generated — esattamente ciò che serve a me mentre costruisco Immaginia.
 Nessun codice toccato: solo studio + memoria.
+
+## Fatto (19/7, sessantaseiesima) — hallmark INSTALLATA come skill
+Marco: "sì fallo se non lo hai ancora fatto" (installare hallmark).
+INSTALLATA in DUE posti:
+1. ~/.claude/skills/hallmark (ambiente corrente) → attiva da subito.
+2. **NEL REPO: .claude/skills/hallmark** (SKILL.md 67KB + references/ 28
+   file + LICENSE MIT, ~960KB) → VERSIONATA. ⚠️ Il motivo: la sandbox è
+   EFFIMERA — l'installazione in home sparisce tra le sessioni; nel repo
+   invece ogni sessione futura che clona/apre il progetto se la ritrova.
+   PROMEMORIA per le sessioni future: se ~/.claude/skills/hallmark manca,
+   `cp -r .claude/skills/hallmark ~/.claude/skills/` e via.
+La skill (v1.1.0): regole anti-AI-slop per UI — insiste sulla VARIETÀ
+STRUTTURALE (non solo visiva), 22 temi, slop-test, verbi build/audit/
+redesign/study. references/: typography, color, layout-and-space,
+anti-patterns, macrostructures, motion, microinteractions, genres, themes…
+Fuori dalla build Next (niente src/public) → zero impatto sul sito.
+USO CONCORDATO (65ª): con GIUDIZIO — per landing/sito/pagine vetrina e
+per rifiniture tipografia/gerarchia; l'EDITOR resta Canva-like familiare.
+Quando Marco dice "usa hallmark" su un lavoro UI, leggo SKILL.md e applico.
