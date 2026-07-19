@@ -78,7 +78,6 @@ import {
   Hexagon,
   Pentagon,
   Frame,
-  MoveRight,
   QrCode,
   Shapes,
   Sparkles,
@@ -320,7 +319,6 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 type ElemView =
   | null
   | "shapes"
-  | "arrows"
   | "lines"
   | "icons"
   | "decor"
@@ -507,8 +505,8 @@ export const ShapeSidebar = ({
   // Card categorie (home) — colori pastello alla Canva
   const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
     { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
-    { k: "arrows", label: "shapes.cat.arrows", icon: ArrowBigRight, tile: "bg-orange-100 text-orange-700" },
-    { k: "lines", label: "shapes.cat.lines", icon: MoveRight, tile: "bg-sky-100 text-sky-700" },
+    // Frecce UNITE dentro "Linee e frecce" (Marco 19/7): una card sola
+    { k: "lines", label: "shapes.cat.lines", icon: ArrowBigRight, tile: "bg-sky-100 text-sky-700" },
     { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
     { k: "stickers", label: "elements.cat.stickers", icon: Sticker, tile: "bg-emerald-100 text-emerald-700" },
@@ -777,6 +775,31 @@ export const ShapeSidebar = ({
           </>
         )}
 
+        {/* ── FRECCE (23 vettoriali originali) — UNITE a "Linee e frecce"
+            su richiesta Marco 19/7: una sola categoria, prima le frecce
+            piene, sotto le linee coi terminali ── */}
+        {(qq ? arrowMatches.length > 0 : view === "lines") && (
+          <div data-testid="arrows-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.arrows")}</SectionTitle>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
+              {arrowMatches.map((def) => (
+                <button
+                  key={def.id}
+                  type="button"
+                  aria-label={def.id}
+                  data-arrow-id={def.id}
+                  onClick={() => addArrowEl(def.id)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2.5 text-[#1A1533] flex items-center"
+                >
+                  <ArrowPrev def={def} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* ── LINEE E FRECCE ── */}
         {showSection("lines") && lineMatches.length > 0 && (
           <>
@@ -846,29 +869,6 @@ export const ShapeSidebar = ({
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
                   <Icon className="h-full w-full" />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* ── FRECCE (Marco 19/7: 23 frecce vettoriali originali) ── */}
-        {showSection("arrows") && arrowMatches.length > 0 && (
-          <div data-testid="arrows-section">
-            <div className="px-4 pt-3 pb-1">
-              <SectionTitle>{t("shapes.cat.arrows")}</SectionTitle>
-            </div>
-            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
-              {arrowMatches.map((def) => (
-                <button
-                  key={def.id}
-                  type="button"
-                  aria-label={def.id}
-                  data-arrow-id={def.id}
-                  onClick={() => addArrowEl(def.id)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2.5 text-[#1A1533] flex items-center"
-                >
-                  <ArrowPrev def={def} />
                 </button>
               ))}
             </div>

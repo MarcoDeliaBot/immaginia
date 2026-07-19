@@ -401,6 +401,7 @@ export interface Editor {
   duplicatePage: (id: string) => boolean; // false = limite raggiunto
   renamePage: (id: string, name: string) => void;
   movePage: (id: string, direction: "left" | "right") => void;
+  movePageTo: (id: string, toIndex: number) => void;
   onUndo: () => void;
   onRedo: () => void;
   canUndo: () => boolean;

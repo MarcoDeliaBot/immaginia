@@ -43,6 +43,9 @@ export const PageStrip = ({ editor }: PageStripProps) => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
   const [thumbs, setThumbs] = useState<Record<string, string>>({});
+  // riordino col trascinamento (Marco 19/7)
+  const [dragId, setDragId] = useState<string | null>(null);
+  const [overIndex, setOverIndex] = useState<number | null>(null);
 
   const canvas = editor?.canvas;
   const requestId = useRef(0);
@@ -120,9 +123,41 @@ export const PageStrip = ({ editor }: PageStripProps) => {
           // alla posizione (fix lingua mista "Pagina 1" con UI inglese)
           const displayName = pageDisplayName(p.name, i);
           return (
-            <div key={p.id} className="group relative shrink-0 flex flex-col items-center">
+            <div
+              key={p.id}
+              className={cn(
+                "group relative shrink-0 flex flex-col items-center rounded-md transition",
+                // indicatore della destinazione durante il trascinamento
+                overIndex === i && dragId && dragId !== p.id &&
+                  "ring-2 ring-primary/70 ring-offset-2",
+                dragId === p.id && "opacity-40",
+              )}
+              onDragOver={(e) => {
+                if (!dragId) return;
+                e.preventDefault();
+                setOverIndex(i);
+              }}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (dragId && dragId !== p.id) editor.movePageTo(dragId, i);
+                setDragId(null);
+                setOverIndex(null);
+              }}
+            >
               <button
                 type="button"
+                draggable
+                onDragStart={(e) => {
+                  setDragId(p.id);
+                  e.dataTransfer.effectAllowed = "move";
+                  try {
+                    e.dataTransfer.setData("text/plain", p.id);
+                  } catch {}
+                }}
+                onDragEnd={() => {
+                  setDragId(null);
+                  setOverIndex(null);
+                }}
                 onClick={() => editor.switchPage(p.id)}
                 data-testid="page-thumb"
                 data-page-id={p.id}
@@ -133,7 +168,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   // schiaccerebbe l'etichetta sotto a 0px di altezza —
                   // scoperto da un test Playwright che trovava lo span del
                   // nome con boundingBox height:0.
-                  "h-12 rounded-md border-2 bg-white overflow-hidden relative transition shrink-0",
+                  "h-12 rounded-md border-2 bg-white overflow-hidden relative transition shrink-0 cursor-grab active:cursor-grabbing",
                   isActive
                     ? "border-primary shadow-[0_0_0_2px_hsl(var(--primary)/0.25)]"
                     : "border-transparent hover:border-primary/40",

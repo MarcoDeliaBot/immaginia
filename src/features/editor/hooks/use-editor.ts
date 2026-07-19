@@ -1665,6 +1665,21 @@ const buildEditor = ({
       save(true);
       firePagesChanged();
     },
+    // Riordino col TRASCINAMENTO (Marco 19/7): porta la pagina a un
+    // indice preciso (drag & drop delle miniature nella striscia)
+    movePageTo: (id: string, toIndex: number) => {
+      const idx = pagesRef.current.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      const bounded = Math.max(0, Math.min(pagesRef.current.length - 1, toIndex));
+      if (bounded === idx) return;
+
+      const next = [...pagesRef.current];
+      const [moved] = next.splice(idx, 1);
+      next.splice(bounded, 0, moved);
+      pagesRef.current = next;
+      save(true);
+      firePagesChanged();
+    },
     addImage: (value: string) => {
       fabric.Image.fromURL(
         value,
