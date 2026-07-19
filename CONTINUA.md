@@ -1977,3 +1977,42 @@ fill-swatch-<hex>. Test 12/12 (solido evidenziato, gradiente ora visibile
 kind=gradient con anteprima linear-gradient, custom #123456 col colore
 vero, picker apre+applica live, pattern immagine). Build editor 665kB.
 Commit 4e038ab.
+
+## Fatto (19/7, cinquantaquattresima) — EFFETTI IMMAGINE V2, prima infornata
+Marco: "Parti con gli Effetti immagine V2 ricreati da noi — direi 3-4 per
+iniziare (posterize, halftone, dot pattern, glitch) con le anteprime dal
+vivo". Ispirazione IMG.LY (VIETATO il codice) → 4 algoritmi scritti DA ZERO.
+- **fx-core.ts** (NUOVO): funzioni PURE su ImageData, amount 1..10.
+  Posterize = quantizzazione canali (11-a livelli). Halftone = retino da
+  stampa, punti neri su bianco in griglia RUOTATA 45° (u/v con SQRT1_2),
+  luminanza campionata al centro cella. Dot = puntini COLORATI su bianco
+  (r cresce col buio, mai zero). Glitch TV = separazione RGB + fasce fuori
+  registro + scanline, PRNG a SEME FISSO → deterministico (al load rende
+  identico). cellFor() scala col lato corto/420 → l'anteprima 112px rende
+  come la foto grande. Stesse funzioni per filtro E anteprime.
+- **fx-filters.ts** (NUOVO): classi fabric ImmPosterize/ImmHalftone/
+  ImmDotPattern/ImmGlitch via createClass(BaseFilter) con solo applyTo2d
+  (try/catch), toObject/fromObject registrate → i filters serializzati si
+  riagganciano da soli. ⚠️ Richiedono backend 2D: in use-editor init ora
+  `fabric.filterBackend = new Canvas2dFilterBackend()` (in WebGL un filtro
+  senza shader è un NO-OP silenzioso — trappola scoperta leggendo fabric).
+- **use-editor**: rebuildImageFilters mette il fx IN CODA (lavora sul
+  risultato di preset+regolazioni); setImageFx/getImageFx; prop custom
+  `fx` {type, amount} in JSON_KEYS → persistenza doppia (prop + filters).
+- **properties-panel**: FxSection = griglia 5 card (none+4) con ANTEPRIME
+  LIVE generate da _originalElement (ImageData → FX_APPLY → dataURL jpeg;
+  try/catch per immagini tainted), attivo con ring, SliderField Intensità
+  1..10 digitabile (testid fx-amount). Montata tra Regolazioni e Cornice.
+- i18n: 7 chiavi (props.fx, fx.none/posterize/halftone/dot/glitch/amount)
+  × 22 lingue via script (verificato PRIMA che non esistessero: zero
+  duplicati stavolta).
+Test 19/19: 5 anteprime tutte DIVERSE (confronto dataURL INTERO — i primi
+400 char di jpeg coincidono, falso negativo corretto), posterize 226→5
+livelli R, halftone 100% B/N, dot 68.9% bianco, glitch deterministico
+(riapplicato = dataURL identico), intensità digitata 9, PERSISTENZA
+toJSON+loadJson (fx presente, ImmPosterize in catena, pixel ancora
+quantizzati livelli=2), regressione Brightness+ImmPosterize convivono.
+⚠️ Lezione test: changeImageAdjust vuole chiavi fabric (brightness -1..1),
+non le chiavi corte del pannello (b 0..100). Screenshot verificato a occhio
+(glitch con scanline visibili sul foglio). Build ok. Prossimi fx: Cross
+Cut, Linocut, Outliner, Liquid, Shifter (ROADMAP).

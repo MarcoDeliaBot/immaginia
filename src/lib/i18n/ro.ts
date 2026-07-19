@@ -852,4 +852,13 @@ export const ro: Record<TranslationKey, string> = {
   "fill.image": "Umplere cu imagine",
   "fill.none": "Fără umplere",
   "fill.tapToChange": "Atinge pentru a schimba",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efecte",
+  "fx.none": "Niciunul",
+  "fx.posterize": "Posterizare",
+  "fx.halftone": "Raster",
+  "fx.dot": "Puncte",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensitate",
 };

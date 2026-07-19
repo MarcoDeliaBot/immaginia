@@ -852,4 +852,13 @@ export const pl: Record<TranslationKey, string> = {
   "fill.image": "Wypełnienie obrazem",
   "fill.none": "Bez wypełnienia",
   "fill.tapToChange": "Dotknij, aby zmienić",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efekty",
+  "fx.none": "Brak",
+  "fx.posterize": "Posteryzacja",
+  "fx.halftone": "Raster",
+  "fx.dot": "Kropki",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensywność",
 };

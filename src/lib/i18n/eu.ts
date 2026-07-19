@@ -852,4 +852,13 @@ export const eu: Record<TranslationKey, string> = {
   "fill.image": "Irudi-betegarria",
   "fill.none": "Betegarririk ez",
   "fill.tapToChange": "Sakatu aldatzeko",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efektuak",
+  "fx.none": "Bat ere ez",
+  "fx.posterize": "Posterizatu",
+  "fx.halftone": "Tramatua",
+  "fx.dot": "Puntuak",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intentsitatea",
 };

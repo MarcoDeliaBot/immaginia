@@ -53,7 +53,9 @@ export const JSON_KEYS = [
   // Angoli arrotondati delle forme (Marco 19/7)
   "shapeRoundPct",
   "rx",
-  "ry"
+  "ry",
+  // Effetti immagine V2 (Marco 19/7)
+  "fx"
 ];
 
 export const filters = [
@@ -466,6 +468,15 @@ export interface Editor {
   // Angoli arrotondati delle forme (Marco 19/7)
   setShapeRound: (pct: number) => void;
   getShapeRound: () => number;
+  // Effetti immagine V2 (Marco 19/7)
+  setImageFx: (
+    type: import("@/features/editor/utils/fx-core").FxType,
+    amount: number,
+  ) => void;
+  getImageFx: () => {
+    type: import("@/features/editor/utils/fx-core").FxType;
+    amount: number;
+  };
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;

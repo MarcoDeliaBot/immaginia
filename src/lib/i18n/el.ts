@@ -852,4 +852,13 @@ export const el: Record<TranslationKey, string> = {
   "fill.image": "Γέμισμα με εικόνα",
   "fill.none": "Χωρίς γέμισμα",
   "fill.tapToChange": "Πατήστε για αλλαγή",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Εφέ",
+  "fx.none": "Κανένα",
+  "fx.posterize": "Αφισοποίηση",
+  "fx.halftone": "Ράστερ",
+  "fx.dot": "Κουκκίδες",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Ένταση",
 };

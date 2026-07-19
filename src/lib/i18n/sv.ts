@@ -852,4 +852,13 @@ export const sv: Record<TranslationKey, string> = {
   "fill.image": "Bildfyllning",
   "fill.none": "Ingen fyllning",
   "fill.tapToChange": "Tryck för att ändra",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Effekter",
+  "fx.none": "Ingen",
+  "fx.posterize": "Posterisering",
+  "fx.halftone": "Raster",
+  "fx.dot": "Prickar",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensitet",
 };

@@ -852,4 +852,13 @@ export const uk: Record<TranslationKey, string> = {
   "fill.image": "Заливка зображенням",
   "fill.none": "Без заливки",
   "fill.tapToChange": "Торкніться, щоб змінити",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Ефекти",
+  "fx.none": "Немає",
+  "fx.posterize": "Постеризація",
+  "fx.halftone": "Растр",
+  "fx.dot": "Крапки",
+  "fx.glitch": "Глітч ТБ",
+  "fx.amount": "Інтенсивність",
 };

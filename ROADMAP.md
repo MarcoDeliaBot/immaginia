@@ -73,14 +73,17 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 - ✅ **Stile immagine** (18/7, ispirato a ShadowImageView Apache-2.0):
   angoli arrotondati + ombra morbida/COLORATA (dal colore dominante)/intensa,
   con blur/distanza/colore personalizzabili. Serializzato nativamente.
-- ⬜ **EFFETTI IMMAGINE V2** (ispirazione IMG.LY CE.SDK — 19/7, Marco). ⚠️ Il
+- 🔶 **EFFETTI IMMAGINE V2** (ispirazione IMG.LY CE.SDK — 19/7, Marco). ⚠️ Il
   loro SDK è PROPRIETARIO a pagamento + demo AGPL → SOLO ispirazione, MAI
   codice/dipendenza (dettagli in CONTINUA → Bottino). Ma gli effetti sono
-  algoritmi liberi: RICREARLI da zero con canvas/WebGL nostro. Lista da
-  fare (con anteprime LIVE sulla miniatura reale, come loro): Posterize,
-  Halftone, Dot Pattern, Cross Cut, Linocut, Outliner (contorni), TV Glitch,
-  Pixelize (già abbiamo pixelate fabric), Liquid, Shifter. Affianca i
-  filtri esistenti (#66 duotone/vignetta) nel pannello. Anche: "Show in
+  algoritmi liberi: RICREARLI da zero con canvas/WebGL nostro.
+  ✅ PRIMA INFORNATA (19/7): **Posterize, Halftone (retino 45°), Dot
+  Pattern, TV Glitch** — algoritmi nostri in fx-core.ts, filtri fabric
+  custom, ANTEPRIME LIVE dalla miniatura reale nel pannello proprietà,
+  intensità 1..10 digitabile, persistenza JSON (prop `fx`), convivono
+  con regolazioni e preset. Glitch deterministico (stesso frame al load).
+  ⬜ Restano: Cross Cut, Linocut, Outliner (contorni), Liquid, Shifter,
+  Pixelize dedicato (già abbiamo pixelate fabric). Anche: "Show in
   Export" come toggle per pagina/elemento (base: excludeFromExport già usato
   per guide/note).
 - ⬜ **OCR V2 "alta precisione" — PaddleOCR** (Apache-2.0, richiesta Marco

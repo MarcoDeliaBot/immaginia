@@ -852,4 +852,13 @@ export const nl: Record<TranslationKey, string> = {
   "fill.image": "Afbeeldingsvulling",
   "fill.none": "Geen vulling",
   "fill.tapToChange": "Tik om te wijzigen",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Effecten",
+  "fx.none": "Geen",
+  "fx.posterize": "Posteriseren",
+  "fx.halftone": "Raster",
+  "fx.dot": "Stippen",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensiteit",
 };

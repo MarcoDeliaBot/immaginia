@@ -852,4 +852,13 @@ export const hu: Record<TranslationKey, string> = {
   "fill.image": "Képkitöltés",
   "fill.none": "Nincs kitöltés",
   "fill.tapToChange": "Koppints a módosításhoz",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Effektek",
+  "fx.none": "Nincs",
+  "fx.posterize": "Poszterizálás",
+  "fx.halftone": "Raszter",
+  "fx.dot": "Pöttyök",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intenzitás",
 };

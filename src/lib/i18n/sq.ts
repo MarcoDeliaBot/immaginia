@@ -849,4 +849,13 @@ export const sq: Record<TranslationKey, string> = {
   "fill.image": "Mbushje me imazh",
   "fill.none": "Pa mbushje",
   "fill.tapToChange": "Prek për të ndryshuar",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efekte",
+  "fx.none": "Asnjë",
+  "fx.posterize": "Posterizim",
+  "fx.halftone": "Rastër",
+  "fx.dot": "Pika",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensitet",
 };

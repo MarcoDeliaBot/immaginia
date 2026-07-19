@@ -852,4 +852,13 @@ export const bg: Record<TranslationKey, string> = {
   "fill.image": "Запълване с изображение",
   "fill.none": "Без запълване",
   "fill.tapToChange": "Докосни за промяна",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Ефекти",
+  "fx.none": "Няма",
+  "fx.posterize": "Постеризация",
+  "fx.halftone": "Растер",
+  "fx.dot": "Точки",
+  "fx.glitch": "Глич ТВ",
+  "fx.amount": "Интензивност",
 };

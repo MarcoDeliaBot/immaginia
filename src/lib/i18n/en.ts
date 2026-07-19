@@ -851,6 +851,15 @@ export const en = {
   "fill.image": "Image fill",
   "fill.none": "No fill",
   "fill.tapToChange": "Tap to change",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Effects",
+  "fx.none": "None",
+  "fx.posterize": "Posterize",
+  "fx.halftone": "Halftone",
+  "fx.dot": "Dots",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensity",
 } as const;
 
 export type TranslationKey = keyof typeof en;

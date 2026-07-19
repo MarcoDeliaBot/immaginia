@@ -852,4 +852,13 @@ export const fi: Record<TranslationKey, string> = {
   "fill.image": "Kuvatäyttö",
   "fill.none": "Ei täyttöä",
   "fill.tapToChange": "Napauta muuttaaksesi",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Tehosteet",
+  "fx.none": "Ei mitään",
+  "fx.posterize": "Posterointi",
+  "fx.halftone": "Rasteri",
+  "fx.dot": "Pisteet",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Voimakkuus",
 };

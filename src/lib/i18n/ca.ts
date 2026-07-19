@@ -852,4 +852,13 @@ export const ca: Record<TranslationKey, string> = {
   "fill.image": "Emplenat d'imatge",
   "fill.none": "Sense emplenat",
   "fill.tapToChange": "Toca per canviar",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efectes",
+  "fx.none": "Cap",
+  "fx.posterize": "Posteritzar",
+  "fx.halftone": "Trama",
+  "fx.dot": "Punts",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensitat",
 };

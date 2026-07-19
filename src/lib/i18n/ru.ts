@@ -849,4 +849,13 @@ export const ru: Record<TranslationKey, string> = {
   "fill.image": "Заливка изображением",
   "fill.none": "Без заливки",
   "fill.tapToChange": "Нажмите, чтобы изменить",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Эффекты",
+  "fx.none": "Нет",
+  "fx.posterize": "Постеризация",
+  "fx.halftone": "Растр",
+  "fx.dot": "Точки",
+  "fx.glitch": "Глитч ТВ",
+  "fx.amount": "Интенсивность",
 };

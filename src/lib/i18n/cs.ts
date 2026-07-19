@@ -852,4 +852,13 @@ export const cs: Record<TranslationKey, string> = {
   "fill.image": "Výplň obrázkem",
   "fill.none": "Bez výplně",
   "fill.tapToChange": "Klepnutím změníte",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Efekty",
+  "fx.none": "Žádný",
+  "fx.posterize": "Posterizace",
+  "fx.halftone": "Rastr",
+  "fx.dot": "Tečky",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intenzita",
 };

@@ -58,6 +58,8 @@ import { DECOR_CATALOG } from "@/features/editor/utils/decor";
 import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
 import { roundedPolygonPath } from "@/features/editor/utils/round-corners";
 import { initShapeText } from "@/features/editor/utils/shape-text";
+import { makeFxFilter } from "@/features/editor/utils/fx-filters";
+import { FxType } from "@/features/editor/utils/fx-core";
 import {
   getFrameDef,
   FRAME_PLACEHOLDER_FILL,
@@ -165,6 +167,14 @@ const rebuildImageFilters = (image: fabric.Image) => {
   if (adj.saturation) filters.push(new F.Saturation({ saturation: adj.saturation }));
   if (adj.hue) filters.push(new F.HueRotation({ rotation: adj.hue }));
   if (adj.blur) filters.push(new F.Blur({ blur: adj.blur }));
+
+  // Effetti V2 (posterize/halftone/dot/glitch, Marco 19/7): in coda alla
+  // catena, così lavorano sul risultato di preset+regolazioni
+  const fx = (image as any).fx as { type?: string; amount?: number } | undefined;
+  if (fx?.type && fx.type !== "none") {
+    const fxFilter = makeFxFilter(fx.type as any, fx.amount ?? 5);
+    if (fxFilter) filters.push(fxFilter);
+  }
 
   image.filters = filters as any;
   image.applyFilters();
@@ -1077,6 +1087,23 @@ const buildEditor = ({
     getImageAdjust: (): ImageAdjust => {
       const o = selectedObjects[0];
       return { ...DEFAULT_ADJUST, ...(((o as any)?.adjust as ImageAdjust) ?? {}) };
+    },
+    // ── Effetti V2 (Marco 19/7): un effetto artistico alla volta, con
+    // intensità 1..10. Persistenza via prop custom `fx` (in JSON_KEYS) +
+    // rebuildImageFilters — convive con preset e regolazioni. ────────────
+    setImageFx: (type: FxType, amount: number) => {
+      const o = canvas.getActiveObject() as any;
+      if (!o || o.type !== "image" || isLocked(o)) return;
+      o.fx = type === "none" ? undefined : { type, amount: Math.max(1, Math.min(10, Math.round(amount || 5))) };
+      rebuildImageFilters(o as fabric.Image);
+      canvas.requestRenderAll();
+      save();
+    },
+    getImageFx: (): { type: FxType; amount: number } => {
+      const o = canvas.getActiveObject() as any;
+      const fx = o?.fx;
+      if (!fx?.type || fx.type === "none") return { type: "none", amount: 5 };
+      return { type: fx.type as FxType, amount: fx.amount ?? 5 };
     },
     flipHorizontal: () => {
       canvas.getActiveObjects().forEach((o) => {
@@ -3156,6 +3183,14 @@ export const useEditor = ({
         borderOpacityWhenMoving: 1,
         cornerStrokeColor: "#7C3AED",
       });
+
+      // Backend filtri in 2D (CPU): gli Effetti V2 hanno solo applyTo2d —
+      // col backend WebGL un filtro senza shader diventa un NO-OP muto.
+      // I filtri fabric usati dalle regolazioni hanno tutti il percorso 2d,
+      // quindi il comportamento resta identico (solo CPU invece di GPU).
+      try {
+        (fabric as any).filterBackend = new (fabric as any).Canvas2dFilterBackend();
+      } catch {}
 
       initialCanvas.setWidth(initialContainer.offsetWidth);
       initialCanvas.setHeight(initialContainer.offsetHeight);

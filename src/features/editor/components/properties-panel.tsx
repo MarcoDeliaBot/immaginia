@@ -38,6 +38,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
 import { ColorPicker } from "@/features/editor/components/color-picker";
+import { FX_APPLY, FxType } from "@/features/editor/utils/fx-core";
 
 interface PropertiesPanelProps {
   editor: Editor | undefined;
@@ -725,6 +726,12 @@ export const PropertiesPanel = ({
             </div>
           )}
 
+          {/* ── Effetti immagine V2 (Marco 19/7): posterize, retino,
+              puntini, glitch — con anteprime dal vivo ── */}
+          {selected.type === "image" && (
+            <FxSection editor={editor} selected={selected} />
+          )}
+
           {/* ── Cornice mascherante (#61) ── */}
           {selected.type === "image" && (
             <div className="space-y-2">
@@ -1058,6 +1065,119 @@ export const PropertiesPanel = ({
         </div>
       )}
     </aside>
+  );
+};
+
+// ── EFFETTI V2 (Marco 19/7, ispirazione IMG.LY — algoritmi NOSTRI):
+// griglia di card con ANTEPRIMA LIVE dell'effetto applicato alla miniatura
+// dell'immagine selezionata (stesse funzioni pixel del filtro vero → resa
+// identica). Un effetto alla volta + intensità 1..10 digitabile. ───────────
+const FX_ITEMS: { id: FxType; labelKey: TranslationKey }[] = [
+  { id: "none", labelKey: "fx.none" },
+  { id: "posterize", labelKey: "fx.posterize" },
+  { id: "halftone", labelKey: "fx.halftone" },
+  { id: "dot", labelKey: "fx.dot" },
+  { id: "glitch", labelKey: "fx.glitch" },
+];
+
+const FxSection = ({
+  editor,
+  selected,
+}: {
+  editor: Editor | undefined;
+  selected: any;
+}) => {
+  const { t } = useI18n();
+  const [thumbs, setThumbs] = useState<Record<string, string> | null>(null);
+  const [cur, setCur] = useState<{ type: FxType; amount: number }>({
+    type: "none",
+    amount: 5,
+  });
+
+  useEffect(() => {
+    setCur(editor?.getImageFx() ?? { type: "none", amount: 5 });
+    // anteprime live dall'elemento ORIGINALE (pre-filtri)
+    try {
+      const el = selected?._originalElement || selected?._element;
+      if (!el) {
+        setThumbs(null);
+        return;
+      }
+      const W = 112;
+      const natW = el.naturalWidth || el.width || 1;
+      const natH = el.naturalHeight || el.height || 1;
+      const H = Math.max(24, Math.round((W * natH) / natW));
+      const cv = document.createElement("canvas");
+      cv.width = W;
+      cv.height = H;
+      const ctx = cv.getContext("2d");
+      if (!ctx) {
+        setThumbs(null);
+        return;
+      }
+      ctx.drawImage(el, 0, 0, W, H);
+      const base = ctx.getImageData(0, 0, W, H);
+      const out: Record<string, string> = { none: cv.toDataURL("image/jpeg", 0.72) };
+      (Object.keys(FX_APPLY) as (keyof typeof FX_APPLY)[]).forEach((k) => {
+        const d = new ImageData(new Uint8ClampedArray(base.data), W, H);
+        FX_APPLY[k](d, 5);
+        const c2 = document.createElement("canvas");
+        c2.width = W;
+        c2.height = H;
+        c2.getContext("2d")!.putImageData(d, 0, 0);
+        out[k] = c2.toDataURL("image/jpeg", 0.72);
+      });
+      setThumbs(out);
+    } catch {
+      setThumbs(null); // immagine cross-origin senza CORS: solo etichette
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selected]);
+
+  const apply = (type: FxType, amount?: number) => {
+    const a = amount ?? cur.amount;
+    editor?.setImageFx(type, a);
+    setCur({ type, amount: a });
+  };
+
+  return (
+    <div className="space-y-3" data-testid="fx-section">
+      <h4 className="text-[13px] font-semibold text-slate-800">{t("props.fx")}</h4>
+      <div className="grid grid-cols-3 gap-1.5">
+        {FX_ITEMS.map((it) => (
+          <button
+            key={it.id}
+            type="button"
+            data-fx={it.id}
+            onClick={() => apply(it.id)}
+            className={cn(
+              "overflow-hidden rounded-lg border text-left transition hover:border-primary/60",
+              cur.type === it.id && "ring-2 ring-primary border-primary",
+            )}
+          >
+            {thumbs?.[it.id] ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={thumbs[it.id]} alt="" className="h-14 w-full object-cover" />
+            ) : (
+              <div className="h-14 w-full bg-slate-100" />
+            )}
+            <span className="block truncate px-1.5 py-1 text-[12px] font-medium text-slate-600">
+              {t(it.labelKey)}
+            </span>
+          </button>
+        ))}
+      </div>
+      {cur.type !== "none" && (
+        <SliderField
+          label={t("fx.amount")}
+          value={cur.amount}
+          min={1}
+          max={10}
+          testid="fx-amount"
+          onChange={(v) => apply(cur.type, v)}
+        />
+      )}
+    </div>
   );
 };
 

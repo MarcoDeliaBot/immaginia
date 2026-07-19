@@ -852,4 +852,13 @@ export const da: Record<TranslationKey, string> = {
   "fill.image": "Billedudfyldning",
   "fill.none": "Ingen udfyldning",
   "fill.tapToChange": "Tryk for at ændre",
+
+  // Effetti immagine V2 (posterize, retino, puntini, glitch)
+  "props.fx": "Effekter",
+  "fx.none": "Ingen",
+  "fx.posterize": "Posterisering",
+  "fx.halftone": "Raster",
+  "fx.dot": "Prikker",
+  "fx.glitch": "Glitch TV",
+  "fx.amount": "Intensitet",
 };
