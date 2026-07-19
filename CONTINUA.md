@@ -1861,3 +1861,34 @@ Test 7/7. Build 661kB. Commit 4f90f21.
    CREATE TABLE IF NOT EXISTS × 2 + indice. Da chiamare via WebFetch
    DOPO il deploy (il DB Neon è raggiungibile da Vercel, non da sandbox).
 Test 13/13. Build 663kB. Commit f7d5bf7.
+
+## Fatto (19/7, cinquantunesima) — STUDIO VIDEO V2: timeline con immagini+video
+Feedback Marco: "non è affatto uguale a CapCut… devo poter mettere delle
+immagini. Obiettivo finale: professionale come CapCut, con plugin,
+sottotitoli ecc." → riscrittura completa di src/app/video/page.tsx.
+COSTRUITO:
+- Clip {kind: video|image, start/end (trim video), imgDur, thumb}.
+- Timeline orizzontale: miniature (video: frame a 0.1s con timeout 1.5s
+  per codec non decodificabili in headless; immagini: resize canvas),
+  riordino ◀▶ on-hover, rimozione, selezione → pannello (durata immagine
+  digitabile 0.5-60s; Da/A digitabili per i video; estrai audio).
+- MOTORE ANTEPRIMA (rAF): locate(time) → {clip, local}; immagini
+  drawImage per la durata, video con elementi <video> nascosti per-clip
+  (play dal punto di trim, pausa al cambio clip), scrubber seek con
+  drawFrame singolo (seek+onseeked), cattura fotogramma dal canvas.
+- EXPORT MP4: per ogni clip un segmento uniforme:
+  · immagine: -loop 1 -t N + anullsrc stereo + vf scale/pad/fps30/yuv420p
+    + x264 ultrafast + aac -shortest
+  · video: 1° tentativo con audio sorgente (-c:a aac); se il segmento
+    non esiste (video muto → exec fallisce) retry con anullsrc mappata.
+  · poi concat demuxer -c copy → movie.mp4. Progress per-clip.
+- 4 formati out: 1280×720, 1920×1080, 1080×1920 (9:16!), 1080×1080.
+- PROVATO IN HEADLESS: l'ENCODING x264 wasm funziona anche dove il
+  DECODE H.264 manca (è software) → il test esporta un MP4 vero da 2
+  PNG e ne valida header ftyp + size. Il playback engine testato coi
+  pixel del canvas (rosso→blu al passaggio di clip, riordino verificato).
+- ROADMAP: north star CAPCUT + marcia V2.1 (sottotitoli burn-in con
+  overlay PNG da canvas — MAI drawtext/font nel wasm; Whisper wasm da
+  valutare ~40MB; transizioni xfade; musica amix; filtri eq; split;
+  titoli animati da OpenCut MIT).
+Test 10/10. Build: /video 124kB. Commit ceb50cd.
