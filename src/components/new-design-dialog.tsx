@@ -1,0 +1,254 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// "CREA UN NUOVO DESIGN" (idea VistaCreate, Marco 19/7): dialog con i formati
+// predefiniti divisi per categoria — Social, Stampa, Web & presentazioni,
+// Business — con le dimensioni in px giuste per ogni piattaforma, più il
+// FORMATO PERSONALIZZATO con lucchetto proporzioni. Usato dal bottone "Nuovo"
+// della dashboard e dal menu File → Nuovo dell'editor.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useMemo, useState } from "react";
+import { Link2, Link2Off, Loader2, X } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useI18n, TranslationKey } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+type Cat = "social" | "print" | "web" | "business";
+
+interface Fmt {
+  key: TranslationKey;
+  w: number;
+  h: number;
+  cat: Cat;
+}
+
+const FORMATS: Fmt[] = [
+  // ── Social ──
+  { key: "np.f.igpost", w: 1080, h: 1080, cat: "social" },
+  { key: "np.f.igvert", w: 1080, h: 1350, cat: "social" },
+  { key: "np.f.igstory", w: 1080, h: 1920, cat: "social" },
+  { key: "np.f.fbpost", w: 1200, h: 630, cat: "social" },
+  { key: "np.f.fbcover", w: 820, h: 312, cat: "social" },
+  { key: "np.f.ytthumb", w: 1280, h: 720, cat: "social" },
+  { key: "np.f.ytbanner", w: 2560, h: 1440, cat: "social" },
+  { key: "np.f.xpost", w: 1600, h: 900, cat: "social" },
+  { key: "np.f.lipost", w: 1200, h: 627, cat: "social" },
+  { key: "np.f.pin", w: 1000, h: 1500, cat: "social" },
+  { key: "np.f.tiktok", w: 1080, h: 1920, cat: "social" },
+  { key: "np.f.wastatus", w: 1080, h: 1920, cat: "social" },
+  // ── Stampa ──
+  { key: "np.f.bizcard", w: 1050, h: 600, cat: "print" },
+  { key: "np.f.flyer", w: 1748, h: 2480, cat: "print" },
+  { key: "np.f.a4", w: 2480, h: 3508, cat: "print" },
+  { key: "np.f.poster", w: 2000, h: 2828, cat: "print" },
+  { key: "np.f.invite", w: 1200, h: 1800, cat: "print" },
+  { key: "np.f.cert", w: 2000, h: 1414, cat: "print" },
+  // ── Web & presentazioni ──
+  { key: "np.f.pres169", w: 1920, h: 1080, cat: "web" },
+  { key: "np.f.pres43", w: 1600, h: 1200, cat: "web" },
+  { key: "np.f.blogbanner", w: 1200, h: 600, cat: "web" },
+  { key: "np.f.emailheader", w: 1200, h: 400, cat: "web" },
+  { key: "np.f.ebook", w: 1600, h: 2560, cat: "web" },
+  { key: "np.f.podcast", w: 3000, h: 3000, cat: "web" },
+  // ── Business ──
+  { key: "np.f.logo", w: 500, h: 500, cat: "business" },
+  { key: "np.f.cv", w: 2480, h: 3508, cat: "business" },
+  { key: "np.f.moodboard", w: 1920, h: 1080, cat: "business" },
+  { key: "np.f.mindmap", w: 2000, h: 1500, cat: "business" },
+];
+
+const CATS: { k: Cat; label: TranslationKey }[] = [
+  { k: "social", label: "np.cat.social" },
+  { k: "print", label: "np.cat.print" },
+  { k: "web", label: "np.cat.web" },
+  { k: "business", label: "np.cat.business" },
+];
+
+const MIN_SIDE = 40;
+const MAX_SIDE = 5000;
+
+interface NewDesignDialogProps {
+  open: boolean;
+  creating: boolean;
+  onClose: () => void;
+  onCreate: (width: number, height: number) => void;
+}
+
+export const NewDesignDialog = ({
+  open,
+  creating,
+  onClose,
+  onCreate,
+}: NewDesignDialogProps) => {
+  const { t } = useI18n();
+  const [cat, setCat] = useState<Cat>("social");
+  // formato personalizzato
+  const [cw, setCw] = useState("1080");
+  const [ch, setCh] = useState("1080");
+  const [locked, setLocked] = useState(true);
+  const ratio = useMemo(() => {
+    const w = parseInt(cw, 10);
+    const h = parseInt(ch, 10);
+    return w > 0 && h > 0 ? w / h : 1;
+  }, [cw, ch]);
+
+  if (!open) return null;
+
+  const list = FORMATS.filter((f) => f.cat === cat);
+
+  const changeW = (v: string) => {
+    setCw(v);
+    const n = parseInt(v, 10);
+    if (locked && n > 0) setCh(String(Math.round(n / ratio)));
+  };
+  const changeH = (v: string) => {
+    setCh(v);
+    const n = parseInt(v, 10);
+    if (locked && n > 0) setCw(String(Math.round(n * ratio)));
+  };
+
+  const clamp = (n: number) => Math.max(MIN_SIDE, Math.min(MAX_SIDE, n));
+  const customOk =
+    parseInt(cw, 10) >= MIN_SIDE && parseInt(ch, 10) >= MIN_SIDE;
+  const createCustom = () => {
+    const w = clamp(parseInt(cw, 10) || 0);
+    const h = clamp(parseInt(ch, 10) || 0);
+    if (w >= MIN_SIDE && h >= MIN_SIDE) onCreate(w, h);
+  };
+
+  return (
+    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-black/45 p-4">
+      <div
+        data-testid="newdesign-dialog"
+        className="flex max-h-[86vh] w-full max-w-[680px] flex-col rounded-2xl bg-white shadow-2xl"
+      >
+        {/* header */}
+        <div className="flex items-start justify-between gap-3 p-5 pb-3">
+          <h3 className="text-[18px] font-semibold text-slate-800">
+            {t("np.title")}
+          </h3>
+          <button
+            type="button"
+            aria-label="close"
+            onClick={onClose}
+            className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+
+        {/* tab categorie */}
+        <div className="flex flex-wrap gap-1.5 px-5">
+          {CATS.map((c) => (
+            <button
+              key={c.k}
+              type="button"
+              data-testid={`np-cat-${c.k}`}
+              onClick={() => setCat(c.k)}
+              className={cn(
+                "rounded-full border px-3 py-1.5 text-[13px] font-medium transition",
+                cat === c.k
+                  ? "border-primary bg-primary text-white"
+                  : "text-slate-600 hover:border-primary/50",
+              )}
+            >
+              {t(c.label)}
+            </button>
+          ))}
+        </div>
+
+        {/* griglia formati */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-5 pt-4">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {list.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                data-format={f.key}
+                disabled={creating}
+                onClick={() => onCreate(f.w, f.h)}
+                className="group flex flex-col items-center gap-2 rounded-xl border p-3 transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-60"
+              >
+                <div className="flex h-16 items-center justify-center">
+                  <div
+                    className="rounded-[4px] border-2 border-slate-300 bg-slate-50 transition group-hover:border-primary/70"
+                    style={{
+                      aspectRatio: `${f.w} / ${f.h}`,
+                      ...(f.w >= f.h
+                        ? { width: 58 }
+                        : { height: 58 }),
+                    }}
+                  />
+                </div>
+                <span className="text-[13px] font-medium leading-tight text-slate-700">
+                  {t(f.key)}
+                </span>
+                <span className="text-[12px] tabular-nums text-muted-foreground">
+                  {f.w} × {f.h} px
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* formato personalizzato */}
+          <div className="mt-5 rounded-xl border p-4">
+            <p className="text-[14px] font-semibold text-slate-700">
+              {t("np.custom")}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Input
+                type="number"
+                data-testid="np-custom-w"
+                value={cw}
+                min={MIN_SIDE}
+                max={MAX_SIDE}
+                onChange={(e) => changeW(e.target.value)}
+                placeholder={t("settings.width")}
+                className="w-28 text-[14px]"
+              />
+              <button
+                type="button"
+                data-testid="np-custom-lock"
+                aria-pressed={locked}
+                onClick={() => setLocked((l) => !l)}
+                title={t("np.lockRatio")}
+                className={cn(
+                  "rounded-md border p-2 transition",
+                  locked
+                    ? "border-primary/60 bg-primary/5 text-primary"
+                    : "text-slate-500 hover:border-primary/40",
+                )}
+              >
+                {locked ? <Link2 className="size-4" /> : <Link2Off className="size-4" />}
+              </button>
+              <Input
+                type="number"
+                data-testid="np-custom-h"
+                value={ch}
+                min={MIN_SIDE}
+                max={MAX_SIDE}
+                onChange={(e) => changeH(e.target.value)}
+                placeholder={t("settings.height")}
+                className="w-28 text-[14px]"
+              />
+              <span className="text-[13px] text-muted-foreground">px</span>
+              <Button
+                type="button"
+                data-testid="np-custom-create"
+                disabled={!customOk || creating}
+                onClick={createCustom}
+                className="ml-auto"
+              >
+                {creating && <Loader2 className="mr-2 size-4 animate-spin" />}
+                {t("np.create")}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

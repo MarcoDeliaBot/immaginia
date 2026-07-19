@@ -116,6 +116,24 @@ Serbo, Bosniaco, Macedone, + regionali (Galiziano, Gallese, Lussemburghese)
 Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
 alla cieca.
 
+### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
+Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
+categoria + formato personalizzato con lucchetto proporzioni (banner
+dashboard + File→Nuovo dell'editor); template → scelta "Sostituisci /
+Aggiungi come nuova pagina" con memoria della scelta (sfrutta il nostro
+multi-pagina). Il menu destro con scorciatoie visibili c'era già.
+- ⬜ **Pannello STILI** (il più bello dei loro): "Stile del progetto"
+  (palette estratta dagli oggetti sul foglio), palette di colori pronte
+  applicabili a un click, combinazioni di font curate (display+body),
+  "stili pronti" = palette+font insieme. Base: abbiamo già 26 famiglie
+  font e i colori per-oggetto — serve l'euristica "applica palette".
+- ⬜ **Pannello SFONDI dedicato**: tab Foto (le nostre /api/images) /
+  Colori (palette + picker), "sfondi recenti", foto "di tendenza";
+  "usa come sfondo" = immagine a cover dietro a tutto (o fill colore).
+- ⬜ Home dashboard con RICERCA dei formati ("Crea qualsiasi design").
+- 📋 Osservati e già nostri: badge gradi rotazione ✓, stato salvataggio
+  in navbar ✓, zoom % in basso ✓, "Pagine · N" ✓.
+
 ### 🆕 RICHIESTE MARCO (18/7) — registrate, da fare
 - ⬜ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
   idee/segnalazioni dal prodotto (bottone "Suggerisci" → form → salva su DB

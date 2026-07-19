@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { AlertTriangle, Loader, Crown } from "lucide-react";
+import { useState } from "react";
+import { AlertTriangle, Loader, Crown, X } from "lucide-react";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
-import { 
-  ActiveTool, 
+import {
+  ActiveTool,
   Editor,
 } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -18,7 +19,7 @@ import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useConfirm } from "@/hooks/use-confirm";
+import { Button } from "@/components/ui/button";
 
 interface TemplateSidebarProps {
   editor: Editor | undefined;
@@ -34,10 +35,33 @@ export const TemplateSidebar = ({
   const { t } = useI18n();
   const { shouldBlock, triggerPaywall } = usePaywall();
 
-  const [ConfirmDialog, confirm] = useConfirm(
-    t("common.areYouSure"),
-    t("templates.replaceWarning")
-  )
+  // Dialog a 3 vie (idea VistaCreate, Marco 19/7): il template può
+  // SOSTITUIRE la pagina attuale oppure entrare come NUOVA PAGINA del
+  // progetto (multi-pagina #35). "Non mostrare più" ricorda la scelta.
+  const CHOICE_KEY = "imm-template-choice";
+  const [pendingJson, setPendingJson] = useState<string | null>(null);
+  const [remember, setRemember] = useState(false);
+
+  const applyReplace = (json: string) => {
+    editor?.loadJson(json);
+  };
+  const applyAsPage = (json: string) => {
+    if (!editor?.addPage()) return; // limite pagine raggiunto
+    // addPage naviga già alla pagina nuova (vuota); piccolo respiro per
+    // lasciar finire il load asincrono di fabric prima di riempirla
+    setTimeout(() => editor?.loadJson(json), 200);
+  };
+  const choose = (mode: "replace" | "page") => {
+    if (!pendingJson) return;
+    if (remember) {
+      try {
+        localStorage.setItem(CHOICE_KEY, mode);
+      } catch {}
+    }
+    if (mode === "replace") applyReplace(pendingJson);
+    else applyAsPage(pendingJson);
+    setPendingJson(null);
+  };
 
   const { data, isLoading, isError } = useGetTemplates({
     limit: "20",
@@ -57,7 +81,7 @@ export const TemplateSidebar = ({
     onChangeActiveTool("select");
   };
 
-  const onClick = async (template: {
+  const onClick = (template: {
     isPro: boolean | null;
     json: string;
   }) => {
@@ -65,12 +89,14 @@ export const TemplateSidebar = ({
       triggerPaywall();
       return;
     }
-
-    const ok = await confirm();
-
-    if (ok) {
-      editor?.loadJson(template.json);
-    }
+    // scelta memorizzata → applica senza chiedere
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(CHOICE_KEY);
+    } catch {}
+    if (saved === "replace") return applyReplace(template.json);
+    if (saved === "page") return applyAsPage(template.json);
+    setPendingJson(template.json);
   };
 
   return (
@@ -80,7 +106,59 @@ export const TemplateSidebar = ({
         activeTool === "templates" ? "visible" : "hidden",
       )}
     >
-      <ConfirmDialog />
+      {/* Dialog Sostituisci / Aggiungi come pagina (stile VistaCreate) */}
+      {pendingJson && (
+        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 p-4">
+          <div
+            data-testid="tpl-dialog"
+            className="w-full max-w-[440px] rounded-2xl bg-white p-5 shadow-2xl"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="text-[17px] font-semibold text-slate-800">
+                {t("templates.dialog.title")}
+              </h3>
+              <button
+                type="button"
+                aria-label="close"
+                onClick={() => setPendingJson(null)}
+                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+            <p className="mt-1.5 text-[13.5px] leading-snug text-muted-foreground">
+              {t("templates.dialog.desc")}
+            </p>
+            <label className="mt-3 flex items-center gap-2 text-[13px] text-slate-600 select-none">
+              <input
+                type="checkbox"
+                data-testid="tpl-remember"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+                className="size-4 accent-[#7C3AED]"
+              />
+              {t("common.dontShowAgain")}
+            </label>
+            <div className="mt-4 flex justify-end gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                data-testid="tpl-add-page"
+                onClick={() => choose("page")}
+              >
+                {t("templates.addAsPage")}
+              </Button>
+              <Button
+                type="button"
+                data-testid="tpl-replace"
+                onClick={() => choose("replace")}
+              >
+                {t("templates.replace")}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
       <ToolSidebarHeader
         title={t("templates.title")}
         description={t("templates.desc")}

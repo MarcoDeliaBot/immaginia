@@ -39,6 +39,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
+import { NewDesignDialog } from "@/components/new-design-dialog";
 import { Separator } from "@/components/ui/separator";
 import {
   DropdownMenu,
@@ -185,10 +186,13 @@ export const Navbar = ({
     }
   };
 
-  // Nuovo progetto (richiesta di Marco 17/7: "il tasto NUOVO dove sta?"):
-  // stessa logica del banner della dashboard. In /demo non c'è un account
-  // → si passa dalla registrazione (il demo non salva comunque nulla).
-  const onNewProject = () => {
+  // Nuovo progetto (richiesta di Marco 17/7: "il tasto NUOVO dove sta?").
+  // Dal 19/7 apre la SCELTA DEL FORMATO (idea VistaCreate) invece di creare
+  // subito un 900×1200. In /demo il dialog si vede (invoglia!), ma la
+  // creazione vera passa dalla registrazione.
+  const [newDesignOpen, setNewDesignOpen] = useState(false);
+  const onNewProject = () => setNewDesignOpen(true);
+  const createWithSize = (width: number, height: number) => {
     if (id === "demo") {
       router.push("/sign-up");
       return;
@@ -197,11 +201,12 @@ export const Navbar = ({
       {
         name: t("dash.untitled"),
         json: "",
-        width: 900,
-        height: 1200,
+        width,
+        height,
       },
       {
         onSuccess: ({ data }) => {
+          setNewDesignOpen(false);
           router.push(`/editor/${data.id}`);
         },
         onError: () => {
@@ -287,6 +292,12 @@ export const Navbar = ({
 
   return (
     <nav className="w-full flex items-center p-4 h-[68px] gap-x-4 border-b lg:pl-[34px]">
+      <NewDesignDialog
+        open={newDesignOpen}
+        creating={createProject.isPending}
+        onClose={() => setNewDesignOpen(false)}
+        onCreate={createWithSize}
+      />
       <Logo />
       <input
         value={name}
