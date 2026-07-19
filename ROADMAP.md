@@ -233,6 +233,16 @@ Rilevanza Immaginia:
 graphic-design. vs hallmark: più maturo + CLI; si completano (audit vs
 generazione). Se uno solo → impeccable. Dettaglio in CONTINUA 67ª.
 
+### 📊 archify (tt-a1i) — skill diagrammi (19/7, analizzato, BASSA rilevanza)
+MIT, ~18★ (nicchia), v2.4.0. Claude Skill che genera DIAGRAMMI (architecture/
+workflow/sequence/dataflow/lifecycle) da testo → HTML/SVG. Fork di
+architecture-diagram-generator. FUORI DOMINIO per noi (diagrammi tecnici vs
+graphic design). Non miniera, non strumento. UNICO spunto utile (per
+Immaginia, non per archify): ⬜ **"diagrammi/flowchart da AI"** come feature
+Canva-like, ma implementata coi NOSTRI oggetti Fabric (abbiamo già 23 frecce
++ forme + connettori) — l'idea sì, il codice no. Se mai servisse un motore
+esterno: Mermaid/Excalidraw (più maturi). Dettaglio in CONTINUA 68ª.
+
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner

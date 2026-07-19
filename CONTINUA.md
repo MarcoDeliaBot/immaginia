@@ -2445,3 +2445,30 @@ MIO PARERE (in attesa Marco): se tenerne UNO oggi → impeccable (maturità +
 CLI + Apache). Ma si COMPLETANO: impeccable = audit/linting, hallmark =
 generazione con varietà. Vale l'installazione, soprattutto per la CLI.
 Nessun codice toccato: solo studio + memoria.
+
+## Analisi registrata (19/7, sessantottesima) — tt-a1i/archify
+Marco: "Studia e dimmi cosa ne pensi" su github.com/tt-a1i/archify.
+VERIFICATO: MIT ✓, ~18★ su GitHub (nicchia; un aggregatore SEO dice "3K" ma
+il dato GitHub è 18), v2.4.0. È una **Claude Skill** (come hallmark/
+impeccable per categoria) ma per uno scopo diverso: genera DIAGRAMMI da
+testo (architecture, workflow, sequence, data-flow, lifecycle) → output
+HTML/SVG single-file, temi dark/light, export PNG/JPEG/WebP(4×)/SVG,
+copy-to-clipboard, scorciatoie. Fork di "architecture-diagram-generator".
+RILEVANZA IMMAGINIA: BASSA — il meno utile dei 5 repo studiati (19/7).
+- FUORI DOMINIO: Immaginia = graphic design Canva-like (poster/social),
+  archify = diagrammi TECNICI di software. Utente diverso.
+- L'unico angolo IN-TEMA: Canva ha i diagrammi/whiteboard, quindi un giorno
+  "DIAGRAMMI DA AI" potrebbe essere una feature legittima di Immaginia
+  (parità Canva). MA: (a) archify è architecture-SOFTWARE-specific, non i
+  flowchart generici che vuole un utente Canva; (b) produce HTML/SVG
+  STANDALONE, non oggetti sul canvas Fabric — motore diverso. Noi lo
+  faremmo MEGLIO generando oggetti Fabric NATIVI (abbiamo già 23 frecce +
+  forme + testo + connettori): l'IDEA è rubabile, il CODICE no.
+- Come strumento meta (documentare l'architettura di Immaginia): io genero
+  già Mermaid/SVG nativamente → valore incrementale ~zero.
+MIO PARERE ONESTO: carino e con export curati, ma per NOI non sposta l'ago.
+Non lo installerei né lo tratterei da miniera. SPUNTO per la roadmap (non
+per archify in sé): "diagrammi/flowchart da descrizione AI" come feature
+Immaginia, implementata coi NOSTRI oggetti Fabric. Se mai servisse un
+motore diagrammi esterno, guardare piuttosto Mermaid o Excalidraw (MIT,
+molto più maturi). Nessun codice toccato: solo studio + memoria.
