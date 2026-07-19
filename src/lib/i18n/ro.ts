@@ -866,4 +866,14 @@ export const ro: Record<TranslationKey, string> = {
   "activity.exportFmt": "Design exportat ({fmt})",
   "activity.template": "Șablon aplicat",
   "dash.adminPanel": "Panou de control",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Note",
+  "dock.history": "Istoric",
+  "dock.historyTitle": "Istoricul proiectului",
+  "dock.empty": "Încă nicio acțiune în acest proiect.",
+  "dock.loading": "Se încarcă…",
+  "dock.demoHint": "Istoricul apare la proiectele salvate. Deschide unul dintre proiectele tale.",
+  "dock.noteHint": "Adaugă o notiță pe pagină",
+  "note.example": "Nota mea — dublu clic pentru a scrie",
 };

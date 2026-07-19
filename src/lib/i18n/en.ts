@@ -865,6 +865,16 @@ export const en = {
   "activity.exportFmt": "Design exported ({fmt})",
   "activity.template": "Template applied",
   "dash.adminPanel": "Control panel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Notes",
+  "dock.history": "History",
+  "dock.historyTitle": "Project history",
+  "dock.empty": "No actions on this project yet.",
+  "dock.loading": "Loading…",
+  "dock.demoHint": "History appears on saved projects. Try opening one of your projects.",
+  "dock.noteHint": "Add a sticky note to the page",
+  "note.example": "My note — double-click to write",
 } as const;
 
 export type TranslationKey = keyof typeof en;

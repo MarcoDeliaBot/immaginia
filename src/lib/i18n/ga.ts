@@ -866,4 +866,14 @@ export const ga: Record<TranslationKey, string> = {
   "activity.exportFmt": "Dearadh easpórtáilte ({fmt})",
   "activity.template": "Teimpléad curtha i bhfeidhm",
   "dash.adminPanel": "Painéal rialúcháin",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Nótaí",
+  "dock.history": "Stair",
+  "dock.historyTitle": "Stair an tionscadail",
+  "dock.empty": "Níl aon ghníomh ar an tionscadal seo fós.",
+  "dock.loading": "Á lódáil…",
+  "dock.demoHint": "Taispeántar an stair ar thionscadail shábháilte. Oscail ceann de do thionscadail.",
+  "dock.noteHint": "Cuir nóta greamaitheach leis an leathanach",
+  "note.example": "Mo nóta — déchliceáil chun scríobh",
 };

@@ -863,4 +863,14 @@ export const sq: Record<TranslationKey, string> = {
   "activity.exportFmt": "Dizajni u eksportua ({fmt})",
   "activity.template": "Shablloni u aplikua",
   "dash.adminPanel": "Paneli i kontrollit",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Shënime",
+  "dock.history": "Historiku",
+  "dock.historyTitle": "Historiku i projektit",
+  "dock.empty": "Ende asnjë veprim në këtë projekt.",
+  "dock.loading": "Po ngarkohet…",
+  "dock.demoHint": "Historiku shfaqet te projektet e ruajtura. Hap një nga projektet e tua.",
+  "dock.noteHint": "Shto një shënim ngjitës në faqe",
+  "note.example": "Shënimi im — klik dyfish për të shkruar",
 };

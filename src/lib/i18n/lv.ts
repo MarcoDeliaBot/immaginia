@@ -866,4 +866,14 @@ export const lv: Record<TranslationKey, string> = {
   "activity.exportFmt": "Dizains eksportēts ({fmt})",
   "activity.template": "Veidne lietota",
   "dash.adminPanel": "Vadības panelis",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Piezīmes",
+  "dock.history": "Vēsture",
+  "dock.historyTitle": "Projekta vēsture",
+  "dock.empty": "Šajā projektā vēl nav darbību.",
+  "dock.loading": "Ielādē…",
+  "dock.demoHint": "Vēsture parādās saglabātajos projektos. Atver kādu no saviem projektiem.",
+  "dock.noteHint": "Pievieno lapai līmlapiņu",
+  "note.example": "Mana piezīme — veic dubultklikšķi, lai rakstītu",
 };

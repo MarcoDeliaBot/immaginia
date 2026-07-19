@@ -866,4 +866,14 @@ export const mt: Record<TranslationKey, string> = {
   "activity.exportFmt": "Disinn esportat ({fmt})",
   "activity.template": "Mudell applikat",
   "dash.adminPanel": "Pannell tal-kontroll",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Noti",
+  "dock.history": "Kronoloġija",
+  "dock.historyTitle": "Kronoloġija tal-proġett",
+  "dock.empty": "Għad m'hemm l-ebda azzjoni f'dan il-proġett.",
+  "dock.loading": "Qed jitgħabba…",
+  "dock.demoHint": "Il-kronoloġija tidher fil-proġetti salvati. Iftaħ wieħed mill-proġetti tiegħek.",
+  "dock.noteHint": "Żid nota tal-paġna",
+  "note.example": "In-nota tiegħi — klikkja darbtejn biex tikteb",
 };

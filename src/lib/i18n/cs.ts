@@ -866,4 +866,14 @@ export const cs: Record<TranslationKey, string> = {
   "activity.exportFmt": "Návrh exportován ({fmt})",
   "activity.template": "Šablona použita",
   "dash.adminPanel": "Ovládací panel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Poznámky",
+  "dock.history": "Historie",
+  "dock.historyTitle": "Historie projektu",
+  "dock.empty": "Zatím žádné akce v tomto projektu.",
+  "dock.loading": "Načítání…",
+  "dock.demoHint": "Historie se zobrazuje u uložených projektů. Otevři některý ze svých projektů.",
+  "dock.noteHint": "Přidat lepicí lístek na stránku",
+  "note.example": "Moje poznámka — dvojklikem začni psát",
 };

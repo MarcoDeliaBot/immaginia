@@ -866,4 +866,14 @@ export const is: Record<TranslationKey, string> = {
   "activity.exportFmt": "Hönnun flutt út ({fmt})",
   "activity.template": "Sniðmát notað",
   "dash.adminPanel": "Stjórnborð",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Minnispunktar",
+  "dock.history": "Ferill",
+  "dock.historyTitle": "Ferill verkefnis",
+  "dock.empty": "Engar aðgerðir í þessu verkefni enn.",
+  "dock.loading": "Hleð…",
+  "dock.demoHint": "Ferillinn birtist í vistuðum verkefnum. Opnaðu eitt af verkefnunum þínum.",
+  "dock.noteHint": "Bættu límmiða við síðuna",
+  "note.example": "Minn miði — tvísmelltu til að skrifa",
 };

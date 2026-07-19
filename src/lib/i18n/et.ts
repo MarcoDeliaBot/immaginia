@@ -866,4 +866,14 @@ export const et: Record<TranslationKey, string> = {
   "activity.exportFmt": "Kujundus eksporditud ({fmt})",
   "activity.template": "Mall rakendatud",
   "dash.adminPanel": "Juhtpaneel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Märkmed",
+  "dock.history": "Ajalugu",
+  "dock.historyTitle": "Projekti ajalugu",
+  "dock.empty": "Selles projektis pole veel toiminguid.",
+  "dock.loading": "Laadimine…",
+  "dock.demoHint": "Ajalugu kuvatakse salvestatud projektidel. Ava mõni oma projekt.",
+  "dock.noteHint": "Lisa lehele kleepmärge",
+  "note.example": "Minu märge — topeltklõps kirjutamiseks",
 };

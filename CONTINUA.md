@@ -2188,3 +2188,39 @@ Screenshot editor: dialog "Invia feedback" centrato, pulsante Invia viola
 ben visibile. NB per il futuro: qualsiasi overlay custom `fixed inset-0`
 montato dentro la sidebar dashboard va in portal (i Radix Dialog lo fanno
 già da soli).
+
+## Fatto (19/7, sessantesima) — DOCK del progetto: Note + Cronologia in basso a sx
+Marco (screenshot con "Note"/"Timer" in basso): "Aggiungi a singolo progetto
+il log visibile in basso a sinistra. Aggiungi le NOTE esempio". Confermato
+via AskUserQuestion: (1) log = azioni sul progetto, pannello a scomparsa;
+(2) note = pulsante che appiccica un post-it d'esempio.
+- **project-dock.tsx** (NUOVO): barretta bianca arrotondata in basso a sx
+  dell'area canvas (absolute bottom-4 left-4 z-40, dentro il container
+  relative del canvas), stile screenshot: [Note · Cronologia].
+  • Note → editor.addNote(t("note.example")) → post-it giallo #FEF3C7
+    font Caveat al centro del foglio (le note esistevano SOLO nel menu
+    tasto-destro: ora hanno una porta visibile). Escluse dagli export
+    (name="note" già gestito da withGuidesHidden), salvate nel progetto
+    (name in JSON_KEYS).
+  • Cronologia → pannello a scomparsa verso l'alto: GET /api/activity?
+    projectId=<id>, righe con data/ora + etichetta azione tradotta
+    (riusa ACTION_KEYS + activity.exportFmt). In demo mostra dock.demoHint
+    (nessun progetto reale, fetch disabilitato).
+- **activity-client.ts**: PROGETTO ATTIVO. `setActiveProject(id)` chiamato
+  dall'editor all'apertura (null in demo, cleanup allo smontaggio).
+  logClientActivity usa `targetId ?? activeProjectId` → OGNI azione client
+  (export/template) eredita il projectId senza toccare ogni call site.
+  Così il log del progetto le raccoglie tutte, insieme alle azioni server
+  (create/rename/duplicate/delete già con targetId=projectId).
+- **activity.ts GET**: +?projectId → and(userId, targetId) (le azioni di
+  QUEL progetto). Senza il parametro: le ultime 50 dell'utente (dashboard).
+- editor.tsx: useEffect setActiveProject; <ProjectDock> montato nel
+  container canvas; stato logOpen.
+- i18n: 8 chiavi (dock.notes/history/historyTitle/empty/loading/demoHint/
+  noteHint + note.example) × 32 lingue.
+Test 13/13: dock in basso a sx (x=114,y=742), Note aggiunge post-it giallo
+textbox con testo esempio, pannello cronologia apre/chiude con titolo, in
+demo il suggerimento, rotta ?projectId risponde con le azioni del progetto.
+NB rendering righe log: stesso pattern di activity-section (già in prod);
+il gate demo impedisce di testarlo su /demo → Marco lo vede sui suoi
+progetti reali. Screenshot: barretta Note·Cronologia + post-it sul foglio.

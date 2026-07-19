@@ -866,4 +866,14 @@ export const lt: Record<TranslationKey, string> = {
   "activity.exportFmt": "Dizainas eksportuotas ({fmt})",
   "activity.template": "Šablonas pritaikytas",
   "dash.adminPanel": "Valdymo skydas",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Užrašai",
+  "dock.history": "Istorija",
+  "dock.historyTitle": "Projekto istorija",
+  "dock.empty": "Šiame projekte veiksmų dar nėra.",
+  "dock.loading": "Įkeliama…",
+  "dock.demoHint": "Istorija rodoma įrašytuose projektuose. Atverk vieną iš savo projektų.",
+  "dock.noteHint": "Pridėk lipnų lapelį prie puslapio",
+  "note.example": "Mano užrašas — dukart spustelėk, kad rašytum",
 };

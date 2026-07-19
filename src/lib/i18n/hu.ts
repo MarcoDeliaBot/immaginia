@@ -866,4 +866,14 @@ export const hu: Record<TranslationKey, string> = {
   "activity.exportFmt": "Terv exportálva ({fmt})",
   "activity.template": "Sablon alkalmazva",
   "dash.adminPanel": "Vezérlőpult",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Jegyzetek",
+  "dock.history": "Előzmények",
+  "dock.historyTitle": "Projekt előzményei",
+  "dock.empty": "Még nincs művelet ebben a projektben.",
+  "dock.loading": "Betöltés…",
+  "dock.demoHint": "Az előzmények a mentett projekteknél jelennek meg. Nyisd meg valamelyik projektedet.",
+  "dock.noteHint": "Öntapadós jegyzet hozzáadása az oldalhoz",
+  "note.example": "Jegyzetem — dupla kattintás az íráshoz",
 };

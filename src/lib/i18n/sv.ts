@@ -866,4 +866,14 @@ export const sv: Record<TranslationKey, string> = {
   "activity.exportFmt": "Design exporterad ({fmt})",
   "activity.template": "Mall tillämpad",
   "dash.adminPanel": "Kontrollpanel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Anteckningar",
+  "dock.history": "Historik",
+  "dock.historyTitle": "Projekthistorik",
+  "dock.empty": "Inga åtgärder i det här projektet än.",
+  "dock.loading": "Laddar…",
+  "dock.demoHint": "Historik visas för sparade projekt. Öppna ett av dina projekt.",
+  "dock.noteHint": "Lägg till en klisterlapp på sidan",
+  "note.example": "Min anteckning — dubbelklicka för att skriva",
 };

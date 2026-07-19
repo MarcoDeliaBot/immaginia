@@ -866,4 +866,14 @@ export const da: Record<TranslationKey, string> = {
   "activity.exportFmt": "Design eksporteret ({fmt})",
   "activity.template": "Skabelon anvendt",
   "dash.adminPanel": "Kontrolpanel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Noter",
+  "dock.history": "Historik",
+  "dock.historyTitle": "Projekthistorik",
+  "dock.empty": "Endnu ingen handlinger i dette projekt.",
+  "dock.loading": "Indlæser…",
+  "dock.demoHint": "Historik vises på gemte projekter. Åbn et af dine projekter.",
+  "dock.noteHint": "Tilføj en note til siden",
+  "note.example": "Min note — dobbeltklik for at skrive",
 };

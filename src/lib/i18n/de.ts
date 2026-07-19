@@ -866,4 +866,14 @@ export const de: Record<TranslationKey, string> = {
   "activity.exportFmt": "Design exportiert ({fmt})",
   "activity.template": "Vorlage angewendet",
   "dash.adminPanel": "Kontrollzentrum",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Notizen",
+  "dock.history": "Verlauf",
+  "dock.historyTitle": "Projektverlauf",
+  "dock.empty": "Noch keine Aktionen in diesem Projekt.",
+  "dock.loading": "Wird geladen…",
+  "dock.demoHint": "Der Verlauf erscheint bei gespeicherten Projekten. Öffne eines deiner Projekte.",
+  "dock.noteHint": "Haftnotiz zur Seite hinzufügen",
+  "note.example": "Meine Notiz — Doppelklick zum Schreiben",
 };

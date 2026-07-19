@@ -866,4 +866,14 @@ export const es: Record<TranslationKey, string> = {
   "activity.exportFmt": "Diseño exportado ({fmt})",
   "activity.template": "Plantilla aplicada",
   "dash.adminPanel": "Panel de control",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Notas",
+  "dock.history": "Historial",
+  "dock.historyTitle": "Historial del proyecto",
+  "dock.empty": "Aún no hay acciones en este proyecto.",
+  "dock.loading": "Cargando…",
+  "dock.demoHint": "El historial aparece en los proyectos guardados. Abre uno de tus proyectos.",
+  "dock.noteHint": "Añade una nota adhesiva a la página",
+  "note.example": "Mi nota — doble clic para escribir",
 };

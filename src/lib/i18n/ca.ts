@@ -866,4 +866,14 @@ export const ca: Record<TranslationKey, string> = {
   "activity.exportFmt": "Disseny exportat ({fmt})",
   "activity.template": "Plantilla aplicada",
   "dash.adminPanel": "Tauler de control",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Notes",
+  "dock.history": "Historial",
+  "dock.historyTitle": "Historial del projecte",
+  "dock.empty": "Encara no hi ha accions en aquest projecte.",
+  "dock.loading": "Carregant…",
+  "dock.demoHint": "L'historial apareix als projectes desats. Obre un dels teus projectes.",
+  "dock.noteHint": "Afegeix una nota adhesiva a la pàgina",
+  "note.example": "La meva nota — doble clic per escriure",
 };

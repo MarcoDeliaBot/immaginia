@@ -866,4 +866,14 @@ export const el: Record<TranslationKey, string> = {
   "activity.exportFmt": "Το σχέδιο εξήχθη ({fmt})",
   "activity.template": "Εφαρμόστηκε πρότυπο",
   "dash.adminPanel": "Πίνακας ελέγχου",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Σημειώσεις",
+  "dock.history": "Ιστορικό",
+  "dock.historyTitle": "Ιστορικό έργου",
+  "dock.empty": "Καμία ενέργεια σε αυτό το έργο ακόμη.",
+  "dock.loading": "Φόρτωση…",
+  "dock.demoHint": "Το ιστορικό εμφανίζεται στα αποθηκευμένα έργα. Άνοιξε ένα από τα έργα σου.",
+  "dock.noteHint": "Πρόσθεσε ένα αυτοκόλλητο σημείωμα στη σελίδα",
+  "note.example": "Η σημείωσή μου — διπλό κλικ για γραφή",
 };

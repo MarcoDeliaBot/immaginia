@@ -866,4 +866,14 @@ export const sl: Record<TranslationKey, string> = {
   "activity.exportFmt": "Oblikovanje izvoženo ({fmt})",
   "activity.template": "Predloga uporabljena",
   "dash.adminPanel": "Nadzorna plošča",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Opombe",
+  "dock.history": "Zgodovina",
+  "dock.historyTitle": "Zgodovina projekta",
+  "dock.empty": "V tem projektu še ni dejanj.",
+  "dock.loading": "Nalaganje…",
+  "dock.demoHint": "Zgodovina se prikaže pri shranjenih projektih. Odpri enega od svojih projektov.",
+  "dock.noteHint": "Dodaj lepljivo opombo na stran",
+  "note.example": "Moja opomba — dvojni klik za pisanje",
 };

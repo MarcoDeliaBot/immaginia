@@ -866,4 +866,14 @@ export const eu: Record<TranslationKey, string> = {
   "activity.exportFmt": "Diseinua esportatu da ({fmt})",
   "activity.template": "Txantiloia aplikatu da",
   "dash.adminPanel": "Kontrol-panela",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Oharrak",
+  "dock.history": "Historia",
+  "dock.historyTitle": "Proiektuaren historia",
+  "dock.empty": "Oraindik ez dago ekintzarik proiektu honetan.",
+  "dock.loading": "Kargatzen…",
+  "dock.demoHint": "Historia gordetako proiektuetan agertzen da. Ireki zure proiektuetako bat.",
+  "dock.noteHint": "Gehitu ohar itsaskor bat orrialdean",
+  "note.example": "Nire oharra — klik bikoitza idazteko",
 };

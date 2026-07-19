@@ -866,4 +866,14 @@ export const bg: Record<TranslationKey, string> = {
   "activity.exportFmt": "Дизайнът е експортиран ({fmt})",
   "activity.template": "Шаблонът е приложен",
   "dash.adminPanel": "Контролен панел",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Бележки",
+  "dock.history": "История",
+  "dock.historyTitle": "История на проекта",
+  "dock.empty": "Все още няма действия по този проект.",
+  "dock.loading": "Зареждане…",
+  "dock.demoHint": "Историята се показва при запазените проекти. Отвори някой от проектите си.",
+  "dock.noteHint": "Добави лепящо се листче към страницата",
+  "note.example": "Моята бележка — двойно щракване за писане",
 };

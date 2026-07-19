@@ -866,4 +866,14 @@ export const uk: Record<TranslationKey, string> = {
   "activity.exportFmt": "Дизайн експортовано ({fmt})",
   "activity.template": "Шаблон застосовано",
   "dash.adminPanel": "Панель керування",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Нотатки",
+  "dock.history": "Історія",
+  "dock.historyTitle": "Історія проєкту",
+  "dock.empty": "У цьому проєкті ще немає дій.",
+  "dock.loading": "Завантаження…",
+  "dock.demoHint": "Історія з'являється в збережених проєктах. Відкрийте один зі своїх проєктів.",
+  "dock.noteHint": "Додати наліпку на сторінку",
+  "note.example": "Моя нотатка — подвійний клік, щоб писати",
 };

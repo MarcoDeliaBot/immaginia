@@ -866,4 +866,14 @@ export const hr: Record<TranslationKey, string> = {
   "activity.exportFmt": "Dizajn izvezen ({fmt})",
   "activity.template": "Predložak primijenjen",
   "dash.adminPanel": "Upravljačka ploča",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Bilješke",
+  "dock.history": "Povijest",
+  "dock.historyTitle": "Povijest projekta",
+  "dock.empty": "Još nema radnji na ovom projektu.",
+  "dock.loading": "Učitavanje…",
+  "dock.demoHint": "Povijest se prikazuje na spremljenim projektima. Otvori jedan od svojih projekata.",
+  "dock.noteHint": "Dodaj ljepljivu bilješku na stranicu",
+  "note.example": "Moja bilješka — dvoklik za pisanje",
 };

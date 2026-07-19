@@ -863,4 +863,14 @@ export const ru: Record<TranslationKey, string> = {
   "activity.exportFmt": "Дизайн экспортирован ({fmt})",
   "activity.template": "Шаблон применён",
   "dash.adminPanel": "Панель управления",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Заметки",
+  "dock.history": "История",
+  "dock.historyTitle": "История проекта",
+  "dock.empty": "В этом проекте пока нет действий.",
+  "dock.loading": "Загрузка…",
+  "dock.demoHint": "История появляется в сохранённых проектах. Откройте один из своих проектов.",
+  "dock.noteHint": "Добавить стикер на страницу",
+  "note.example": "Моя заметка — двойной клик для ввода",
 };

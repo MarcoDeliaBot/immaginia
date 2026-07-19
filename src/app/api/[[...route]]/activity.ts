@@ -9,7 +9,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
@@ -33,11 +33,21 @@ const app = new Hono()
   .get("/", verifyAuth(), async (c) => {
     const auth = c.get("authUser");
     if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    // ?projectId=X → solo le azioni di quel progetto (targetId), per il
+    // pannello "cronologia" in basso a sinistra nell'editor. Senza il
+    // parametro: le ultime 50 azioni dell'utente (dashboard).
+    const projectId = c.req.query("projectId");
     try {
+      const where = projectId
+        ? and(
+            eq(activityLog.userId, auth.token.id),
+            eq(activityLog.targetId, projectId),
+          )
+        : eq(activityLog.userId, auth.token.id);
       const data = await db
         .select()
         .from(activityLog)
-        .where(eq(activityLog.userId, auth.token.id))
+        .where(where)
         .orderBy(desc(activityLog.createdAt))
         .limit(50);
       return c.json({ data });

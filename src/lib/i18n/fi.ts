@@ -866,4 +866,14 @@ export const fi: Record<TranslationKey, string> = {
   "activity.exportFmt": "Malli viety ({fmt})",
   "activity.template": "Mallipohja otettu käyttöön",
   "dash.adminPanel": "Hallintapaneeli",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Muistiinpanot",
+  "dock.history": "Historia",
+  "dock.historyTitle": "Projektin historia",
+  "dock.empty": "Ei vielä toimintoja tässä projektissa.",
+  "dock.loading": "Ladataan…",
+  "dock.demoHint": "Historia näkyy tallennetuissa projekteissa. Avaa jokin projekteistasi.",
+  "dock.noteHint": "Lisää muistilappu sivulle",
+  "note.example": "Muistiinpanoni — kaksoisnapsauta kirjoittaaksesi",
 };

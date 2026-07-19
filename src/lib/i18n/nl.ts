@@ -866,4 +866,14 @@ export const nl: Record<TranslationKey, string> = {
   "activity.exportFmt": "Ontwerp geëxporteerd ({fmt})",
   "activity.template": "Sjabloon toegepast",
   "dash.adminPanel": "Beheerpaneel",
+
+  // Dock del progetto: Note + Cronologia (19/7)
+  "dock.notes": "Notities",
+  "dock.history": "Geschiedenis",
+  "dock.historyTitle": "Projectgeschiedenis",
+  "dock.empty": "Nog geen acties in dit project.",
+  "dock.loading": "Laden…",
+  "dock.demoHint": "De geschiedenis verschijnt bij opgeslagen projecten. Open een van je projecten.",
+  "dock.noteHint": "Voeg een plaknotitie toe aan de pagina",
+  "note.example": "Mijn notitie — dubbelklik om te schrijven",
 };
