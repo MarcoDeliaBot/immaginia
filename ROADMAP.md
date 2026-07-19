@@ -148,20 +148,63 @@ senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
 "letti"; risposta diretta via email dal pannello (dopo SMTP).
 
-### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil (19/7) — analizzati
-Due repo MIT studiati e verificati su GitHub (analisi in CONTINUA 63ª):
-- **vue-fabric-editor** (7.9k★, Vue+**Fabric.js = nostro motore**): miniera
-  IMMEDIATA, algoritmi portabili quasi diretti (Fabric è JS, non Vue).
-  ⬜ Da prendere: **PSD import** (noi solo SVG — grande per migrare da
-  Photoshop), **barcode** (noi solo QR), **watermark**, confronto pattern
-  snapping/guide/history, modello a plugin.
-- **OpenPencil** (~6.7k★, Vue+**Skia/WASM**, clone di FIGMA non Canva,
-  early-stage): motore incompatibile → NO rewrite. ⬜ Rubare il CONCETTO:
-  **command layer serializzabile + MCP server** → Immaginia pilotabile
-  dagli agenti AI (differenziante). Noi siamo già a metà strada
-  (Editor-object + JSON_KEYS + logActivity).
-DECISIONE a Marco: restare Canva-like su Fabric, cherry-pick le feature
-mancanti, e valutare il command-layer/MCP come direzione strategica.
+### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil — PIANO ACCETTATO (19/7)
+Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
+63ª). Marco ha ACCETTATO i suggerimenti → questo è il piano ufficiale.
+
+**★ DECISIONE STRATEGICA (Marco 19/7, definitiva):**
+1. **Restare su Fabric.js** — NESSUN rewrite del motore di rendering.
+2. **Immaginia resta CANVA-like** (grafica social/marketing/foto, utenti
+   non-designer), NON diventa Figma-like. È una scelta di prodotto, non
+   tecnica: OpenPencil è "altro", non "meglio".
+3. **Cherry-pick** le feature mancanti da vue-fabric-editor (stesso motore
+   → algoritmi portabili quasi diretti: Fabric è JS puro, solo il guscio
+   è Vue).
+4. **Command-layer + MCP** = direzione strategica futura (da OpenPencil,
+   come CONCETTO, non come codice).
+5. Licenze: entrambi MIT (codice riusabile, regola #2 rispettata). ⚠️ MA
+   prima di ogni port verificare le DIPENDENZE TRANSITIVE (una feature MIT
+   può appoggiarsi a una lib con licenza diversa).
+
+**⬜ DA vue-fabric-editor (miniera immediata, in ordine di priorità):**
+- ⬜ **[P1] IMPORT PSD** — il prossimo passo ad alto impatto. Apre la porta
+  a chi migra da Photoshop (noi importiamo solo SVG). Come: guardare come
+  lo fa vue-fabric-editor, portare l'algoritmo parse-PSD → livelli →
+  oggetti fabric (immagini/testi/forme come layer veri, come già facciamo
+  per SVG in importSvgAsLayers). Librerie tipiche: `ag-psd` (MIT) o
+  `psd.js` (MIT) — VERIFICARE licenza esatta prima di aggiungerle. Self-
+  host, nessun CDN. Test: PSD reale multi-layer → ogni layer un oggetto.
+- ⬜ **[P2] CODICI A BARRE (barcode)** — abbiamo il QR (rail.qr), manca il
+  barcode (EAN-13, Code128, UPC…). Libreria: `jsbarcode` (MIT). Affianca
+  il generatore QR nello stesso pannello.
+- ⬜ **[P2] WATERMARK** — filigrana (testo o logo, ripetuta, opacità/
+  angolo regolabili) sul design e/o solo nell'export. Utile per bozze
+  cliente e branding. Sfrutta il pattern excludeFromExport già nostro.
+- ⬜ **[P3] Confronto SNAPPING / GUIDE / HISTORY** — mettere i loro accanto
+  ai nostri e rubare i miglioramenti puntuali (non riscrivere: abbiamo già
+  guide con distanze numeriche + snapping magnetico).
+- ⬜ **[P3] Modello a PLUGIN** — riferimento architetturale per organizzare
+  le feature come plugin registrabili man mano che l'editor cresce.
+- NOTA: il repo è maturo ma RALLENTATO nel 2025-26 (release archiviate,
+  stanno rifacendo il core) → prendere gli ALGORITMI, non dipenderci come
+  libreria npm.
+
+**⬜ DA OpenPencil (faro strategico — CONCETTO, non codice):**
+- ⬜ **[P2-strategico] COMMAND LAYER serializzabile** — formalizzare i
+  metodi dell'Editor-object in COMANDI serializzabili (addRect, setFill,
+  align, …) che siano CONTEMPORANEAMENTE: (a) la history undo/redo (per
+  comandi invece che per snapshot JSON), (b) l'API per l'AI. Siamo GIÀ a
+  metà strada: Editor-object con metodi puliti + JSON_KEYS (serializzazione)
+  + logActivity. Evoluzione SOPRA Fabric, zero rewrite.
+- ⬜ **[P2-strategico] MCP SERVER di Immaginia** — esporre i comandi via
+  MCP → gli agenti (Claude, Cursor…) pilotano Immaginia. IL DIFFERENZIANTE:
+  "non Canva con l'AI incollata sopra, ma un documento grafico manipolabile
+  dagli agenti". Da fare DOPO il command-layer (ne è la naturale estensione).
+- ❌ **NON adottare**: il motore Skia/CanvasKit-WASM (= rewrite totale del
+  rendering), il posizionamento Figma (apertura .fig, design-to-code JSX/
+  Tailwind, auto-layout/griglie CSS). Fuori dal nostro prodotto.
+- NOTA: OpenPencil è early-stage ("usable today, rough edges") → tenerlo
+  d'occhio come ispirazione, mai come dipendenza.
 
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per

@@ -2324,3 +2324,38 @@ un "command layer" sopra Fabric (noi abbiamo già Editor-object + JSON_KEYS
 + logActivity = a metà strada) + un MCP server → Immaginia pilotabile dagli
 agenti. Quello sì sarebbe il differenziante ("non solo Canva con AI, ma
 documento manipolabile da agenti"). Nessun codice toccato: solo studio.
+
+## Deciso (19/7, sessantaquattresima) — Marco ACCETTA il piano feature-mining
+Marco: "Accetto i tuoi suggerimenti. Inserisci tutto dentro continua.md e
+dentro la roadmap. Non voglio che dimentichi nulla." → Il piano dell'analisi
+63ª diventa UFFICIALE. Dettaglio completo e in ordine di priorità è in
+ROADMAP.md, sezione "FEATURE-MINING vue-fabric-editor + OpenPencil — PIANO
+ACCETTATO". Sintesi operativa qui perché nulla vada perso:
+
+DECISIONE FERMA:
+- Restare su Fabric.js, NESSUN rewrite del motore.
+- Immaginia resta CANVA-like (non Figma-like). Scelta di prodotto.
+- Cherry-pick da vue-fabric-editor (stesso motore → port quasi diretto).
+- Command-layer + MCP = direzione strategica (da OpenPencil, come concetto).
+- Entrambi MIT ok, ma VERIFICARE sempre le dipendenze transitive prima del port.
+
+CODA DI LAVORO (quando Marco dà il "vai" su ognuno):
+- **[P1] Import PSD** ← IL PROSSIMO consigliato. Parse PSD → layer → oggetti
+  fabric (come importSvgAsLayers). Lib candidate: ag-psd / psd.js (MIT da
+  confermare), self-host. Test: PSD multi-layer reale.
+- **[P2] Barcode** (jsbarcode MIT) accanto al QR.
+- **[P2] Watermark** (testo/logo ripetuto, opacità/angolo, opz. solo export;
+  sfrutta excludeFromExport).
+- **[P2-strat] Command layer** serializzabile (history-per-comandi + API AI;
+  siamo già a metà: Editor-object + JSON_KEYS + logActivity).
+- **[P2-strat] MCP server** di Immaginia (agenti pilotano l'editor) — dopo
+  il command layer.
+- **[P3] Confronto snapping/guide/history** con i loro; **[P3] modello a
+  plugin** come riferimento architetturale.
+
+NON FARE: motore Skia/CanvasKit (rewrite), features Figma (.fig, design-to-
+code, auto-layout). vue-fabric-editor rallentato 2025-26 → prendere gli
+algoritmi, non dipendere dal loro pacchetto.
+Nessun codice toccato: solo ROADMAP + CONTINUA (richiesta di Marco).
+Prossimo passo naturale: Marco dice "parti con l'import PSD" → si comincia
+dalla P1.
