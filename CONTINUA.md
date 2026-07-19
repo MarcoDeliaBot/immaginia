@@ -1706,3 +1706,34 @@ Immaginia Code e Siti web (open-design Apache 2.0) = dopo Video V2,
 ordine M6 Video→Code→Siti, registrato con "QUANDO" esplicito in ROADMAP.
 Test 16/16 + screenshot (frecce professionali, menu bandiere pulito).
 Build 658kB (+2). Commit b163bf2.
+
+## Fatto (19/7, quarantaseiesima) — Feature-mining VISTACREATE (create.vista.com)
+Marco ha portato 9 screenshot di VistaCreate: "rubare idee e impostazione
+grafica". Analisi → 2 feature costruite subito + resto in ROADMAP:
+1. **Dialog "Crea un nuovo design"** (components/new-design-dialog.tsx,
+   condiviso): 28 formati in 4 tab (Social 12 / Stampa 6 / Web 6 /
+   Business 4) con anteprima proporzioni (aspect-ratio CSS) + misure px;
+   FORMATO PERSONALIZZATO con lucchetto proporzioni (ratio memorizzato
+   dall'ultimo valore valido, W→H e H→W). Collegato a: banner dashboard
+   ("Nuovo") e navbar editor (File→Nuovo). In /demo il dialog si VEDE
+   (vetrina), la creazione manda a /sign-up. Clamp 40..5000 px.
+2. **Template → dialog a 3 vie** (template-sidebar): Sostituisci /
+   AGGIUNGI COME NUOVA PAGINA / X + "Non mostrare più" (localStorage
+   imm-template-choice: replace|page → applica diretto). L'aggiunta come
+   pagina usa editor.addPage() (naviga già alla nuova) + loadJson con
+   respiro di 200ms per il load asincrono di fabric. Via il vecchio
+   useConfirm sì/no.
+3. i18n: 41 chiavi × 22 lingue via script Python con COMPOSIZIONE
+   brand-parola: PRE_H (de nl sv da fi → "Instagram-Post"), PRE_S (en hu
+   eu → "Instagram Post"), POST (romanze+slave+el+sq → "Post Instagram");
+   parole-tipo tradotte per lingua (storia, copertina, miniatura,
+   biglietto da visita…), inserimento prima della chiusura del dict
+   ("} as const;" per en, "};" per i mirror).
+LEZIONE TEST: il click via evaluate (b.click() nativo) sulla voce rail
+NON sempre attiva React (già visto per selezione oggetti) — usare SEMPRE
+il click reale di Playwright (locator.click) per la navigazione UI.
+In ROADMAP → "Feature-mining VistaCreate": pannello STILI (palette pronte
++ combinazioni font + stile del progetto), pannello SFONDI (foto/colori),
+ricerca formati in home. Già nostri: badge gradi, stato salvataggio,
+zoom %, contapagine.
+Test 13/13. Build ok. Commit 4a1d1e1.
