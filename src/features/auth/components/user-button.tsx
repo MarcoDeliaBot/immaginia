@@ -1,7 +1,8 @@
 "use client";
 
 import { useSession, signOut } from "next-auth/react";
-import { CreditCard, Crown, Loader, LogOut } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { CreditCard, Crown, Loader, LogOut, ShieldCheck } from "lucide-react";
 
 import { 
   Avatar, 
@@ -24,6 +25,20 @@ export const UserButton = () => {
   const { shouldBlock, triggerPaywall, isLoading } = usePaywall();
   const mutation = useBilling();
   const session = useSession();
+
+  // ruolo (19/7): la voce "Pannello di controllo" appare solo ad
+  // admin/superuser. {role:null} per tutti gli altri — mai un errore.
+  const { data: me } = useQuery<{ role: string | null }>({
+    queryKey: ["admin-me"],
+    queryFn: async () => {
+      const r = await fetch("/api/admin/me");
+      if (!r.ok) return { role: null };
+      return r.json();
+    },
+    staleTime: 5 * 60_000,
+    enabled: session.status === "authenticated",
+  });
+  const isAdmin = me?.role === "admin" || me?.role === "superuser";
 
   const onClick = () => {
     if (shouldBlock) {
@@ -63,6 +78,21 @@ export const UserButton = () => {
         </Avatar>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
+        {isAdmin && (
+          <>
+            <DropdownMenuItem
+              className="h-10"
+              data-testid="menu-admin-panel"
+              onClick={() => {
+                window.location.href = "/admin";
+              }}
+            >
+              <ShieldCheck className="size-4 mr-2 text-primary" />
+              {t("dash.adminPanel")}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <DropdownMenuItem
           disabled={mutation.isPending}
           onClick={onClick}

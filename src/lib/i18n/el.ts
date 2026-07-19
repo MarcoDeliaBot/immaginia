@@ -865,4 +865,5 @@ export const el: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Το σχέδιο εξήχθη ({fmt})",
   "activity.template": "Εφαρμόστηκε πρότυπο",
+  "dash.adminPanel": "Πίνακας ελέγχου",
 };

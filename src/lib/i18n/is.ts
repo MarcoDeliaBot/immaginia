@@ -865,4 +865,5 @@ export const is: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Hönnun flutt út ({fmt})",
   "activity.template": "Sniðmát notað",
+  "dash.adminPanel": "Stjórnborð",
 };

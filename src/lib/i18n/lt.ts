@@ -865,4 +865,5 @@ export const lt: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Dizainas eksportuotas ({fmt})",
   "activity.template": "Šablonas pritaikytas",
+  "dash.adminPanel": "Valdymo skydas",
 };

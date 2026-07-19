@@ -865,4 +865,5 @@ export const eu: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Diseinua esportatu da ({fmt})",
   "activity.template": "Txantiloia aplikatu da",
+  "dash.adminPanel": "Kontrol-panela",
 };

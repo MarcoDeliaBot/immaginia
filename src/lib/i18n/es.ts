@@ -865,4 +865,5 @@ export const es: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Diseño exportado ({fmt})",
   "activity.template": "Plantilla aplicada",
+  "dash.adminPanel": "Panel de control",
 };

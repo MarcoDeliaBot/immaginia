@@ -1,21 +1,59 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// ROTTE ADMIN (19/7) — protette da chiave (?key=imm-setup-2026), pensate per
-// Marco: il DB Neon è raggiungibile da Vercel, non dalla sandbox di sviluppo.
-// - GET /migrate  → crea le tabelle feedback/activity_log (idempotente)
-// - GET /stats    → contatori: utenti, progetti, feedback, azioni loggate
-// - GET /feedback → ultimi 200 feedback (il canale email resta spento finché
-//                   Marco non configura SMTP_*: senza questa rotta i feedback
-//                   sarebbero INVISIBILI pur essendo salvati nel DB)
-// - GET /activity → ultime 200 azioni di TUTTI gli utenti (log globale)
-// La pagina /admin del sito consuma queste rotte.
+// ROTTE ADMIN (19/7) — due modi per entrare, equivalenti:
+//   1. la CHIAVE (?key=imm-setup-2026) — passe-partout di emergenza;
+//   2. la SESSIONE di un utente con ruolo "admin" o "superuser" (19/7,
+//      richiesta Marco: "sono super user, fammi entrare da user").
+// Ruoli (colonna "role" su user, creata dalla migrate v3, FUORI dallo
+// schema drizzle — il login non deve mai dipendere da una colonna nuova):
+//   user (default) · admin (vede il pannello) · superuser (vede il
+//   pannello E cambia i ruoli). Il superuser si assegna SOLO dalla
+//   migrate (seed: marco.delia@gmail.com) — mai via API: nessuno può
+//   degradare o impersonare il capo, nemmeno un altro admin.
+// - GET  /migrate  → tabelle + colonne + seed superuser (idempotente)
+// - GET  /me       → ruolo dell'utente loggato (per il menu utente)
+// - GET  /stats | /feedback | /activity | /analytics → letture (allow)
+// - POST /set-role → cambia user↔admin (solo chiave o superuser)
 // ─────────────────────────────────────────────────────────────────────────────
+import { z } from "zod";
 import { Hono } from "hono";
 import { desc, sql } from "drizzle-orm";
+import { getAuthUser } from "@hono/auth-js";
+import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { activityLog, feedback, projects, users } from "@/db/schema";
 
 const ADMIN_KEY = "imm-setup-2026";
+const SUPERUSER_EMAIL = "marco.delia@gmail.com";
+
+// ruolo dell'utente in sessione (null se non loggato / colonna assente)
+const roleOf = async (c: any): Promise<string | null> => {
+  try {
+    const auth = await getAuthUser(c);
+    const id = (auth as any)?.token?.id;
+    if (!id) return null;
+    const r: any = await db.execute(
+      sql`SELECT "role" FROM "user" WHERE "id" = ${id} LIMIT 1`,
+    );
+    const rows = (r?.rows ?? r ?? []) as any[];
+    return rows[0]?.role ?? null;
+  } catch {
+    return null;
+  }
+};
+
+// può LEGGERE il pannello: chiave, admin o superuser
+const allow = async (c: any): Promise<boolean> => {
+  if (c.req.query("key") === ADMIN_KEY) return true;
+  const role = await roleOf(c);
+  return role === "admin" || role === "superuser";
+};
+
+// può CAMBIARE i ruoli: chiave o superuser (un admin semplice no)
+const allowSuper = async (c: any): Promise<boolean> => {
+  if (c.req.query("key") === ADMIN_KEY) return true;
+  return (await roleOf(c)) === "superuser";
+};
 
 const app = new Hono()
   .get("/migrate", async (c) => {
@@ -47,30 +85,36 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "activity_user_idx"
         ON "activity_log" ("userId", "createdAt")
       `);
-      // v2 (19/7, analitica): data d'iscrizione degli utenti. Le righe già
-      // esistenti ricevono now() (data della migrazione — approssimazione
-      // dichiarata); le nuove iscrizioni avranno la data vera dal DEFAULT.
-      // NB: la colonna NON è nello schema drizzle (il login non deve mai
-      // dipendere da una colonna che potrebbe non esserci): la legge solo
-      // l'analitica, via SQL raw con fallback.
+      // v2: data d'iscrizione (le righe esistenti prendono now())
       await db.execute(sql`
         ALTER TABLE "user"
         ADD COLUMN IF NOT EXISTS "createdAt" timestamp DEFAULT now()
       `);
+      // v3 (19/7): ruoli + seed del superuser (idempotente)
+      await db.execute(sql`
+        ALTER TABLE "user"
+        ADD COLUMN IF NOT EXISTS "role" text NOT NULL DEFAULT 'user'
+      `);
+      await db.execute(sql`
+        UPDATE "user" SET "role" = 'superuser'
+        WHERE "email" = ${SUPERUSER_EMAIL}
+      `);
       return c.json({
         ok: true,
-        tables: ["feedback", "activity_log", "user.createdAt"],
+        tables: ["feedback", "activity_log", "user.createdAt", "user.role+seed"],
       });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
   })
+  // ruolo dell'utente loggato — la usa il menu utente per decidere se
+  // mostrare "Pannello di controllo". Mai 401: {role:null} se anonimo.
+  .get("/me", async (c) => {
+    const role = await roleOf(c);
+    return c.json({ role });
+  })
   .get("/stats", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
-    // ogni count è indipendente e best-effort: se una tabella manca il suo
-    // contatore è null, gli altri arrivano lo stesso
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const one = async (q: Promise<{ n: number }[]>) => {
       try {
         const r = await q;
@@ -94,9 +138,7 @@ const app = new Hono()
     });
   })
   .get("/feedback", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
       const data = await db
         .select()
@@ -109,9 +151,7 @@ const app = new Hono()
     }
   })
   .get("/activity", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
       const data = await db
         .select()
@@ -123,16 +163,11 @@ const app = new Hono()
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
     }
   })
-  // ── ANALITICA (19/7, richiesta Marco: "cliccando sui numeri vedo
-  // l'analitica"). Una rotta, 4 sezioni. Tutto SQL raw con try/catch
-  // indipendenti: se una colonna/tabella manca, quel blocco torna vuoto
-  // e il resto arriva lo stesso. Solo letture e aggregazioni. ───────────
+  // ── ANALITICA (19/7): una rotta, 4 sezioni. SQL raw, try/catch per
+  // blocco: se una colonna/tabella manca torna vuoto, il resto arriva. ──
   .get("/analytics", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
-      return c.json({ error: "Unauthorized" }, 401);
-    }
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const section = c.req.query("section") ?? "";
-    // helper: query raw → righe, o [] se fallisce (colonna/tabella assente)
     const rows = async (q: any): Promise<any[]> => {
       try {
         const r: any = await db.execute(q);
@@ -147,10 +182,11 @@ const app = new Hono()
         rows(sql`
           SELECT u."id", u."name", u."email",
                  to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+                 COALESCE(u."role", 'user') AS "role",
                  count(p."id")::int AS "projects"
           FROM "user" u
           LEFT JOIN "project" p ON p."userId" = u."id"
-          GROUP BY u."id", u."name", u."email", u."createdAt"
+          GROUP BY u."id", u."name", u."email", u."createdAt", u."role"
           ORDER BY "projects" DESC, u."email" ASC
           LIMIT 200
         `),
@@ -162,11 +198,12 @@ const app = new Hono()
           GROUP BY 1 ORDER BY 1
         `),
       ]);
-      // fallback senza colonna createdAt (migrate v2 non ancora applicata)
+      // fallback pre-migrazione (senza createdAt/role)
       const listSafe = list.length
         ? list
         : await rows(sql`
             SELECT u."id", u."name", u."email", NULL AS "createdAt",
+                   'user' AS "role",
                    count(p."id")::int AS "projects"
             FROM "user" u
             LEFT JOIN "project" p ON p."userId" = u."id"
@@ -259,6 +296,41 @@ const app = new Hono()
     }
 
     return c.json({ error: "unknown section" }, 400);
-  });
+  })
+  // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
+  // API (né degradabile né assegnabile): vive solo nel seed della migrate.
+  .post(
+    "/set-role",
+    zValidator(
+      "json",
+      z.object({
+        userId: z.string().min(1).max(100),
+        role: z.enum(["user", "admin"]),
+      }),
+    ),
+    async (c) => {
+      if (!(await allowSuper(c))) {
+        return c.json({ error: "Unauthorized" }, 401);
+      }
+      const { userId, role } = c.req.valid("json");
+      try {
+        // mai toccare un superuser
+        const cur: any = await db.execute(
+          sql`SELECT "role" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+        );
+        const curRows = (cur?.rows ?? cur ?? []) as any[];
+        if (!curRows.length) return c.json({ error: "not found" }, 404);
+        if (curRows[0]?.role === "superuser") {
+          return c.json({ error: "superuser is untouchable" }, 403);
+        }
+        await db.execute(
+          sql`UPDATE "user" SET "role" = ${role} WHERE "id" = ${userId}`,
+        );
+        return c.json({ ok: true, userId, role });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  );
 
 export default app;

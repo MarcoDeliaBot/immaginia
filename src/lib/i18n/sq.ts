@@ -862,4 +862,5 @@ export const sq: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Dizajni u eksportua ({fmt})",
   "activity.template": "Shablloni u aplikua",
+  "dash.adminPanel": "Paneli i kontrollit",
 };

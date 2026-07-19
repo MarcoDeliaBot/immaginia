@@ -865,4 +865,5 @@ export const ga: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Dearadh easpórtáilte ({fmt})",
   "activity.template": "Teimpléad curtha i bhfeidhm",
+  "dash.adminPanel": "Painéal rialúcháin",
 };

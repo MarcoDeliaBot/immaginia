@@ -865,4 +865,5 @@ export const bg: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Дизайнът е експортиран ({fmt})",
   "activity.template": "Шаблонът е приложен",
+  "dash.adminPanel": "Контролен панел",
 };

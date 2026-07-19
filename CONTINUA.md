@@ -2123,3 +2123,38 @@ volta, nomi formato, totale 30gg calcolato, ripartizioni, toggle chiusura,
 CACHE (riaprire non rifà la fetch; una chiamata per sezione in tutto).
 IN PROD dopo deploy: chiamare /api/admin/migrate (colonna nuova) e provare
 /analytics?section=projects col DB vero.
+
+## Fatto (19/7, cinquantottesima) — RUOLI: Marco superuser, /admin da sessione, cambio ruoli
+Marco (screenshot menu utente): "io marco.delia@gmail.com sono super user,
+mettimi la possibilità di entrare nella pagina admin da user, dammi la
+possibilità di cambiare il ruolo degli user da admin".
+- **Ruoli**: colonna "role" su user (migrate v3: ALTER + DEFAULT 'user' +
+  seed UPDATE marco.delia@gmail.com='superuser', idempotente). Come
+  createdAt: FUORI dallo schema drizzle (login mai a rischio nel gap
+  deploy→migrate), letta solo via SQL raw. Gerarchia: user < admin (vede
+  il pannello) < superuser (vede + CAMBIA i ruoli). Il superuser è
+  INTOCCABILE via API: né degradabile né assegnabile (solo seed migrate)
+  → nessuno può spodestare Marco, nemmeno un altro admin.
+- **admin.ts**: guard unificato allow() = chiave OPPURE sessione con
+  ruolo admin/superuser (getAuthUser di @hono/auth-js — initAuthConfig è
+  già su "*"); allowSuper() per set-role. GET /me → {role} senza mai 401
+  (la usa il menu). POST /set-role (zod user|admin, 403 su superuser,
+  404 se non esiste). Analytics users: +COALESCE(role) e fallback.
+- **/admin**: all'apertura prova PRIMA la sessione (GET /me → se admin/
+  superuser entra da solo, "Un attimo…" durante il check), poi la chiave
+  salvata, altrimenti form (con messaggio "questo account non è
+  amministratore" se loggato ma semplice user). canEditRoles = chiave ||
+  superuser → select user/admin per riga nella tabella utenti (badge
+  SUPER ambra per i superuser), POST + aggiornamento tabella in loco.
+- **Menu utente** (user-button.tsx): voce "Pannello di controllo" con
+  ShieldCheck PRIMA di Billing, solo se /me → admin/superuser (react-query
+  staleTime 5min, enabled solo se autenticato). i18n dash.adminPanel ×32.
+Test 13/13: superuser entra senza chiave e senza form, badge SUPER senza
+select, cambio ruolo POST {userId,role} + tabella aggiornata, utente
+normale → form con chiave-passepartout che può tutto, admin semplice entra
+ma ruoli in sola lettura, voce menu presente e naviga su /admin (testata
+su /demo con sessione mockata — la dashboard "/" è protetta server-side).
+Lezione test: locator generico has-text("M").last() prendeva un bottone
+fuori navbar → "nav button".last().
+IN PROD: migrate v3 da chiamare, poi Marco fa LOGOUT+LOGIN? No — il ruolo
+è letto dal DB a ogni /me, niente da rifare: basta ricaricare la pagina.

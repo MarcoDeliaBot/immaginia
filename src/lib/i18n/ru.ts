@@ -862,4 +862,5 @@ export const ru: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Дизайн экспортирован ({fmt})",
   "activity.template": "Шаблон применён",
+  "dash.adminPanel": "Панель управления",
 };

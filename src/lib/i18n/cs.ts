@@ -865,4 +865,5 @@ export const cs: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Návrh exportován ({fmt})",
   "activity.template": "Šablona použita",
+  "dash.adminPanel": "Ovládací panel",
 };

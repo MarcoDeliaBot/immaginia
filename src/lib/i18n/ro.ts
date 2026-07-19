@@ -865,4 +865,5 @@ export const ro: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Design exportat ({fmt})",
   "activity.template": "Șablon aplicat",
+  "dash.adminPanel": "Panou de control",
 };

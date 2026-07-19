@@ -865,4 +865,5 @@ export const fi: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Malli viety ({fmt})",
   "activity.template": "Mallipohja otettu käyttöön",
+  "dash.adminPanel": "Hallintapaneeli",
 };

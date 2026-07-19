@@ -864,6 +864,7 @@ export const en = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Design exported ({fmt})",
   "activity.template": "Template applied",
+  "dash.adminPanel": "Control panel",
 } as const;
 
 export type TranslationKey = keyof typeof en;

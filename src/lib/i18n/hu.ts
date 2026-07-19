@@ -865,4 +865,5 @@ export const hu: Record<TranslationKey, string> = {
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Terv exportálva ({fmt})",
   "activity.template": "Sablon alkalmazva",
+  "dash.adminPanel": "Vezérlőpult",
 };

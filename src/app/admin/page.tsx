@@ -69,7 +69,7 @@ interface DayPoint {
   n: number;
 }
 interface UsersDetail {
-  list: { id: string; name: string | null; email: string; createdAt: string | null; projects: number }[];
+  list: { id: string; name: string | null; email: string; createdAt: string | null; role: string; projects: number }[];
   perDay: DayPoint[];
 }
 interface ProjectsDetail {
@@ -176,7 +176,10 @@ const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
 };
 
 const AdminPage = () => {
-  const [key, setKey] = useState("");
+  const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
+  const [authed, setAuthed] = useState(false);
+  const [myRole, setMyRole] = useState<string | null>(null);
+  const [checking, setChecking] = useState(true); // primo giro: sessione/chiave
   const [input, setInput] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -215,23 +218,29 @@ const AdminPage = () => {
     [openSection, detail],
   );
 
-  const load = useCallback(async (k: string) => {
+  // k = chiave admin, oppure "" per provare con la SESSIONE (utente con
+  // ruolo admin/superuser: le fetch same-origin portano i cookie da sole).
+  // silent = tentativo automatico all'apertura: se fallisce niente errore.
+  const load = useCallback(async (k: string, silent = false) => {
     setLoading(true);
     setError("");
     try {
-      const q = `?key=${encodeURIComponent(k)}`;
+      const q = k ? `?key=${encodeURIComponent(k)}` : "";
       const [rs, rf, ra] = await Promise.all([
         fetch(`/api/admin/stats${q}`),
         fetch(`/api/admin/feedback${q}`),
         fetch(`/api/admin/activity${q}`),
       ]);
       if (rs.status === 401) {
-        setError("Chiave sbagliata.");
-        setKey("");
-        try {
-          localStorage.removeItem(KEY_STORAGE);
-        } catch {}
-        return;
+        if (!silent) setError(k ? "Chiave sbagliata." : "Questo account non è amministratore.");
+        setAuthed(false);
+        if (k) {
+          setKey("");
+          try {
+            localStorage.removeItem(KEY_STORAGE);
+          } catch {}
+        }
+        return false;
       }
       const js = await rs.json();
       const jf = await rf.json();
@@ -241,25 +250,83 @@ const AdminPage = () => {
       setActs(ja.data ?? []);
       setDetail({}); // Aggiorna = anche l'analitica si ricarica al prossimo click
       setKey(k);
-      try {
-        localStorage.setItem(KEY_STORAGE, k);
-      } catch {}
+      setAuthed(true);
+      if (k) {
+        try {
+          localStorage.setItem(KEY_STORAGE, k);
+        } catch {}
+      }
+      return true;
     } catch {
-      setError("Errore di rete: riprova tra un attimo.");
+      if (!silent) setError("Errore di rete: riprova tra un attimo.");
+      return false;
     } finally {
       setLoading(false);
     }
   }, []);
 
-  // chiave memorizzata → dentro senza richiederla
+  // all'apertura: prima la SESSIONE (superuser/admin loggato entra senza
+  // chiave), poi l'eventuale chiave memorizzata, altrimenti il form
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY_STORAGE);
-      if (saved) void load(saved);
-    } catch {}
+    (async () => {
+      try {
+        const me = await fetch("/api/admin/me").then((r) => r.json()).catch(() => null);
+        setMyRole(me?.role ?? null);
+        if (me?.role === "admin" || me?.role === "superuser") {
+          if (await load("", true)) {
+            setChecking(false);
+            return;
+          }
+        }
+        const saved = localStorage.getItem(KEY_STORAGE);
+        if (saved) await load(saved, true);
+      } catch {}
+      setChecking(false);
+    })();
   }, [load]);
 
-  if (!key) {
+  // posso cambiare i ruoli? con la chiave sempre; da sessione solo superuser
+  const canEditRoles = Boolean(key) || myRole === "superuser";
+
+  const changeRole = useCallback(
+    async (userId: string, role: "user" | "admin") => {
+      const q = key ? `?key=${encodeURIComponent(key)}` : "";
+      try {
+        const r = await fetch(`/api/admin/set-role${q}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId, role }),
+        });
+        if (!r.ok) return false;
+        // aggiorna la tabella in loco, senza rifare la fetch
+        setDetail((d) => {
+          const u = d.users as UsersDetail | undefined;
+          if (!u) return d;
+          return {
+            ...d,
+            users: {
+              ...u,
+              list: u.list.map((x) => (x.id === userId ? { ...x, role } : x)),
+            },
+          };
+        });
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [key],
+  );
+
+  if (checking) {
+    return (
+      <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+        <p className="text-[16px] text-muted-foreground">Un attimo…</p>
+      </main>
+    );
+  }
+
+  if (!authed) {
     return (
       <main className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <form
@@ -334,6 +401,7 @@ const AdminPage = () => {
               type="button"
               onClick={() => {
                 setKey("");
+                setAuthed(false);
                 try {
                   localStorage.removeItem(KEY_STORAGE);
                 } catch {}
@@ -408,6 +476,7 @@ const AdminPage = () => {
                               <tr className="border-b text-left text-[13px] text-muted-foreground">
                                 <th className="py-2 pr-4 font-medium">Nome</th>
                                 <th className="py-2 pr-4 font-medium">Email</th>
+                                <th className="py-2 pr-4 font-medium">Ruolo</th>
                                 <th className="py-2 pr-4 font-medium">Progetti</th>
                                 <th className="py-2 font-medium">Iscritto il</th>
                               </tr>
@@ -417,6 +486,30 @@ const AdminPage = () => {
                                 <tr key={u.id} className="border-b last:border-0">
                                   <td className="py-2 pr-4 text-slate-800">{u.name ?? "—"}</td>
                                   <td className="py-2 pr-4 font-medium text-slate-900">{u.email}</td>
+                                  <td className="py-2 pr-4">
+                                    {u.role === "superuser" ? (
+                                      <span
+                                        data-testid={`role-super-${u.id}`}
+                                        className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[12px] font-semibold text-amber-800"
+                                      >
+                                        SUPER
+                                      </span>
+                                    ) : canEditRoles ? (
+                                      <select
+                                        data-testid={`role-select-${u.id}`}
+                                        value={u.role}
+                                        onChange={(e) =>
+                                          void changeRole(u.id, e.target.value as "user" | "admin")
+                                        }
+                                        className="rounded-lg border px-2 py-1 text-[13px] outline-none focus:border-primary/50"
+                                      >
+                                        <option value="user">user</option>
+                                        <option value="admin">admin</option>
+                                      </select>
+                                    ) : (
+                                      <span className="text-[13px] text-muted-foreground">{u.role}</span>
+                                    )}
+                                  </td>
                                   <td className="py-2 pr-4 tabular-nums">{u.projects}</td>
                                   <td className="py-2 tabular-nums text-muted-foreground">
                                     {u.createdAt ? fmtDate(u.createdAt) : "—"}
