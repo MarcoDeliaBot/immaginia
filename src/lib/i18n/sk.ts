@@ -876,4 +876,12 @@ export const sk: Record<TranslationKey, string> = {
   "dock.demoHint": "História sa zobrazuje pri uložených projektoch. Otvor niektorý zo svojich projektov.",
   "dock.noteHint": "Pridaj na stránku lepiaci lístok",
   "note.example": "Moja poznámka — dvojklikom začni písať",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Poznámky projektu",
+  "dock.notesPlaceholder": "Napíš poznámku… napr. \"klient to chce štvorcové\"",
+  "dock.notesAdd": "Pridať",
+  "dock.notesEmpty": "Zatiaľ žiadne poznámky. Zapisuj sem požiadavky klienta: \"chce to štvorcové\", \"zmeniť pozadie\"…",
+  "dock.notesDemoHint": "Poznámky sa ukladajú pri skutočných projektoch. Otvor niektorý zo svojich projektov.",
+  "dock.stickyAdd": "Lepiaci lístok na stránke",
 };

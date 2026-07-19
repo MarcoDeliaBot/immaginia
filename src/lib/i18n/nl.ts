@@ -876,4 +876,12 @@ export const nl: Record<TranslationKey, string> = {
   "dock.demoHint": "De geschiedenis verschijnt bij opgeslagen projecten. Open een van je projecten.",
   "dock.noteHint": "Voeg een plaknotitie toe aan de pagina",
   "note.example": "Mijn notitie — dubbelklik om te schrijven",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projectnotities",
+  "dock.notesPlaceholder": "Schrijf een notitie… bv. \"klant wil het vierkant\"",
+  "dock.notesAdd": "Toevoegen",
+  "dock.notesEmpty": "Nog geen notities. Noteer hier klantwensen: \"wil het vierkant\", \"andere achtergrondafbeelding\"…",
+  "dock.notesDemoHint": "Notities worden opgeslagen bij echte projecten. Open een van je projecten.",
+  "dock.stickyAdd": "Plaknotitie op de pagina",
 };

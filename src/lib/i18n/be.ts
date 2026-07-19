@@ -876,4 +876,12 @@ export const be: Record<TranslationKey, string> = {
   "dock.demoHint": "Гісторыя з'яўляецца ў захаваных праектах. Адкрыйце адзін са сваіх праектаў.",
   "dock.noteHint": "Дадаць наклейку на старонку",
   "note.example": "Мая нататка — двайны клік, каб пісаць",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Нататкі праекта",
+  "dock.notesPlaceholder": "Напішыце нататку… напр. \"кліент хоча квадрат\"",
+  "dock.notesAdd": "Дадаць",
+  "dock.notesEmpty": "Нататак пакуль няма. Запісвайце тут пажаданні кліента: \"хоча квадрат\", \"змяніць фон\"…",
+  "dock.notesDemoHint": "Нататкі захоўваюцца ў сапраўдных праектах. Адкрыйце адзін са сваіх праектаў.",
+  "dock.stickyAdd": "Наклейка на старонцы",
 };

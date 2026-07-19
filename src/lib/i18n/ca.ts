@@ -876,4 +876,12 @@ export const ca: Record<TranslationKey, string> = {
   "dock.demoHint": "L'historial apareix als projectes desats. Obre un dels teus projectes.",
   "dock.noteHint": "Afegeix una nota adhesiva a la pàgina",
   "note.example": "La meva nota — doble clic per escriure",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Notes del projecte",
+  "dock.notesPlaceholder": "Escriu una nota… ex. \"el client el vol quadrat\"",
+  "dock.notesAdd": "Afegeix",
+  "dock.notesEmpty": "Encara no hi ha notes. Apunta aquí les peticions del client: \"el vol quadrat\", \"canviar la imatge de fons\"…",
+  "dock.notesDemoHint": "Les notes es desen als projectes reals. Obre un dels teus projectes.",
+  "dock.stickyAdd": "Nota adhesiva a la pàgina",
 };

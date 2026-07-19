@@ -876,4 +876,12 @@ export const it: Record<TranslationKey, string> = {
   "dock.demoHint": "La cronologia appare sui progetti salvati. Prova ad aprire un tuo progetto.",
   "dock.noteHint": "Aggiungi una nota adesiva al foglio",
   "note.example": "La mia nota — doppio clic per scrivere",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Note del progetto",
+  "dock.notesPlaceholder": "Scrivi una nota… es. \"il cliente lo vuole quadrato\"",
+  "dock.notesAdd": "Aggiungi",
+  "dock.notesEmpty": "Ancora nessuna nota. Segna qui le richieste del cliente: \"lo vuole quadrato\", \"cambiare l'immagine di sfondo\"…",
+  "dock.notesDemoHint": "Le note si salvano sui progetti veri. Apri un tuo progetto.",
+  "dock.stickyAdd": "Post-it sul foglio",
 };

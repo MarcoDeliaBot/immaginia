@@ -873,4 +873,12 @@ export const ru: Record<TranslationKey, string> = {
   "dock.demoHint": "История появляется в сохранённых проектах. Откройте один из своих проектов.",
   "dock.noteHint": "Добавить стикер на страницу",
   "note.example": "Моя заметка — двойной клик для ввода",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Заметки проекта",
+  "dock.notesPlaceholder": "Напишите заметку… напр. \"клиент хочет квадрат\"",
+  "dock.notesAdd": "Добавить",
+  "dock.notesEmpty": "Заметок пока нет. Записывайте сюда пожелания клиента: \"хочет квадрат\", \"сменить фон\"…",
+  "dock.notesDemoHint": "Заметки сохраняются в настоящих проектах. Откройте один из своих проектов.",
+  "dock.stickyAdd": "Стикер на странице",
 };

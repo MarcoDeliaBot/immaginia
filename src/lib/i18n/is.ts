@@ -876,4 +876,12 @@ export const is: Record<TranslationKey, string> = {
   "dock.demoHint": "Ferillinn birtist í vistuðum verkefnum. Opnaðu eitt af verkefnunum þínum.",
   "dock.noteHint": "Bættu límmiða við síðuna",
   "note.example": "Minn miði — tvísmelltu til að skrifa",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Minnispunktar verkefnis",
+  "dock.notesPlaceholder": "Skrifaðu minnispunkt… t.d. \"viðskiptavinurinn vill hafa það ferningslaga\"",
+  "dock.notesAdd": "Bæta við",
+  "dock.notesEmpty": "Engir minnispunktar enn. Skráðu hér óskir viðskiptavinarins: \"vill hafa það ferningslaga\", \"skipta um bakgrunnsmynd\"…",
+  "dock.notesDemoHint": "Minnispunktar vistast á alvöru verkefnum. Opnaðu eitt af verkefnunum þínum.",
+  "dock.stickyAdd": "Límmiði á síðuna",
 };

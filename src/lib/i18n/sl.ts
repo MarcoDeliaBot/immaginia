@@ -876,4 +876,12 @@ export const sl: Record<TranslationKey, string> = {
   "dock.demoHint": "Zgodovina se prikaže pri shranjenih projektih. Odpri enega od svojih projektov.",
   "dock.noteHint": "Dodaj lepljivo opombo na stran",
   "note.example": "Moja opomba — dvojni klik za pisanje",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Opombe projekta",
+  "dock.notesPlaceholder": "Napiši opombo… npr. \"stranka želi kvadratno\"",
+  "dock.notesAdd": "Dodaj",
+  "dock.notesEmpty": "Opomb še ni. Zapisuj sem želje stranke: \"želi kvadratno\", \"zamenjati ozadje\"…",
+  "dock.notesDemoHint": "Opombe se shranjujejo pri pravih projektih. Odpri enega od svojih projektov.",
+  "dock.stickyAdd": "Lepljiva opomba na strani",
 };

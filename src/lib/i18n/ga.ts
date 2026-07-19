@@ -876,4 +876,12 @@ export const ga: Record<TranslationKey, string> = {
   "dock.demoHint": "Taispeántar an stair ar thionscadail shábháilte. Oscail ceann de do thionscadail.",
   "dock.noteHint": "Cuir nóta greamaitheach leis an leathanach",
   "note.example": "Mo nóta — déchliceáil chun scríobh",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Nótaí an tionscadail",
+  "dock.notesPlaceholder": "Scríobh nóta… m.sh. \"tá sé de dhíth ar an gcliant cearnógach\"",
+  "dock.notesAdd": "Cuir leis",
+  "dock.notesEmpty": "Níl aon nóta fós. Breac síos iarratais an chliaint anseo: \"cearnógach atá uaidh\", \"athraigh íomhá an chúlra\"…",
+  "dock.notesDemoHint": "Sábháiltear nótaí ar fhíorthionscadail. Oscail ceann de do thionscadail.",
+  "dock.stickyAdd": "Nóta greamaitheach ar an leathanach",
 };

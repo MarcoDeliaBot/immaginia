@@ -177,3 +177,19 @@ export const activityLog = pgTable("activity_log", {
   meta: text("meta"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
+
+// ── Note di progetto (Marco 19/7): il taccuino delle richieste del
+// cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
+// non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.
+// Tabella creata dalla migrate admin (IF NOT EXISTS); qui nello schema è
+// sicura perché è NUOVA (nessuna SELECT esistente da rompere).
+export const projectNotes = pgTable("project_note", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull(),
+  userId: text("userId").notNull(),
+  text: text("text").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+});

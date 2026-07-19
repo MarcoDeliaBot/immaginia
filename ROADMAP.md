@@ -140,7 +140,9 @@ migrate): contatori utenti/progetti/feedback/azioni + ultimi 200 feedback
 ✅ Log attività COMPLETO: oltre alle 4 azioni progetto, ora anche export
 (png/png-trasparente/jpg/svg/pdf/pptx/json) e template.use, loggati dal
 client via POST /api/activity (whitelist, fire-and-forget). In dashboard
-con etichette tradotte ×32.
+con etichette tradotte ×32. Dal 19/7 anche NEL PROGETTO: dock in basso a
+sx con Cronologia (?projectId) e NOTE-TACCUINO (tabella project_note,
+CRUD /api/notes): le richieste del cliente scritte a lato, col badge.
 ✅ Feedback: leggibili da /admin (prima erano solo nel DB, invisibili
 senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come

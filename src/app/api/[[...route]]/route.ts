@@ -11,6 +11,7 @@ import subscriptions from "./subscriptions";
 import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
+import notes from "./notes";
 
 import authConfig from "@/auth.config";
 
@@ -39,7 +40,8 @@ const routes = app
   .route("/subscriptions", subscriptions)
   .route("/feedback", feedbackRoute)
   .route("/activity", activity)
-  .route("/admin", admin);
+  .route("/admin", admin)
+  .route("/notes", notes);
 
 export const GET = handle(app);
 export const POST = handle(app);

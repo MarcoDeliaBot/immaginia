@@ -876,4 +876,12 @@ export const mt: Record<TranslationKey, string> = {
   "dock.demoHint": "Il-kronoloġija tidher fil-proġetti salvati. Iftaħ wieħed mill-proġetti tiegħek.",
   "dock.noteHint": "Żid nota tal-paġna",
   "note.example": "In-nota tiegħi — klikkja darbtejn biex tikteb",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Noti tal-proġett",
+  "dock.notesPlaceholder": "Ikteb nota… eż. \"il-klijent iridu kwadru\"",
+  "dock.notesAdd": "Żid",
+  "dock.notesEmpty": "Għad m'hemm l-ebda nota. Niżżel hawn it-talbiet tal-klijent: \"iridu kwadru\", \"ibdel l-isfond\"…",
+  "dock.notesDemoHint": "In-noti jiġu salvati fil-proġetti veri. Iftaħ wieħed mill-proġetti tiegħek.",
+  "dock.stickyAdd": "Nota mal-paġna",
 };

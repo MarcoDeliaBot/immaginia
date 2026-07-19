@@ -111,8 +111,6 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   ), [mutate]);
 
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
-  // Dock del progetto (Marco 19/7): pannello cronologia aperto/chiuso
-  const [logOpen, setLogOpen] = useState(false);
   // Menu tasto destro (Fase 3)
   const [ctxMenu, setCtxMenu] = useState<{
     x: number;
@@ -460,13 +458,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             <canvas ref={canvasRef} />
             <Rulers editor={editor} />
             <FloatingToolbar editor={editor} onChangeActiveTool={onChangeActiveTool} />
-            {/* Dock del progetto (Marco 19/7): Note + Cronologia in basso a sx */}
+            {/* Dock del progetto (Marco 19/7): Note (taccuino cliente) +
+                Cronologia in basso a sx — stato pannelli interno al dock */}
             <ProjectDock
               editor={editor}
               projectId={initialData.id}
               demo={demo}
-              open={logOpen}
-              onToggle={setLogOpen}
             />
           </div>
           {ctxMenu && (

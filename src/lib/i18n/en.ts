@@ -875,6 +875,14 @@ export const en = {
   "dock.demoHint": "History appears on saved projects. Try opening one of your projects.",
   "dock.noteHint": "Add a sticky note to the page",
   "note.example": "My note — double-click to write",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Project notes",
+  "dock.notesPlaceholder": "Write a note… e.g. \"client wants it square\"",
+  "dock.notesAdd": "Add",
+  "dock.notesEmpty": "No notes yet. Jot down client requests here: \"wants it square\", \"change the background image\"…",
+  "dock.notesDemoHint": "Notes are saved on real projects. Open one of your projects.",
+  "dock.stickyAdd": "Sticky note on the page",
 } as const;
 
 export type TranslationKey = keyof typeof en;

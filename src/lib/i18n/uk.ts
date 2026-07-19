@@ -876,4 +876,12 @@ export const uk: Record<TranslationKey, string> = {
   "dock.demoHint": "Історія з'являється в збережених проєктах. Відкрийте один зі своїх проєктів.",
   "dock.noteHint": "Додати наліпку на сторінку",
   "note.example": "Моя нотатка — подвійний клік, щоб писати",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Нотатки проєкту",
+  "dock.notesPlaceholder": "Напишіть нотатку… напр. \"клієнт хоче квадрат\"",
+  "dock.notesAdd": "Додати",
+  "dock.notesEmpty": "Нотаток ще немає. Записуйте сюди побажання клієнта: \"хоче квадрат\", \"змінити тло\"…",
+  "dock.notesDemoHint": "Нотатки зберігаються в справжніх проєктах. Відкрийте один зі своїх проєктів.",
+  "dock.stickyAdd": "Наліпка на сторінці",
 };

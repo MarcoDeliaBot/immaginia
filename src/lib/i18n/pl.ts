@@ -876,4 +876,12 @@ export const pl: Record<TranslationKey, string> = {
   "dock.demoHint": "Historia pojawia się w zapisanych projektach. Otwórz jeden ze swoich projektów.",
   "dock.noteHint": "Dodaj karteczkę do strony",
   "note.example": "Moja notatka — kliknij dwukrotnie, aby pisać",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Notatki projektu",
+  "dock.notesPlaceholder": "Napisz notatkę… np. \"klient chce kwadrat\"",
+  "dock.notesAdd": "Dodaj",
+  "dock.notesEmpty": "Brak notatek. Zapisuj tu prośby klienta: \"chce kwadrat\", \"zmienić tło\"…",
+  "dock.notesDemoHint": "Notatki zapisują się w prawdziwych projektach. Otwórz jeden ze swoich projektów.",
+  "dock.stickyAdd": "Karteczka na stronie",
 };

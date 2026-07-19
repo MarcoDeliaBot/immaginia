@@ -876,4 +876,12 @@ export const lv: Record<TranslationKey, string> = {
   "dock.demoHint": "Vēsture parādās saglabātajos projektos. Atver kādu no saviem projektiem.",
   "dock.noteHint": "Pievieno lapai līmlapiņu",
   "note.example": "Mana piezīme — veic dubultklikšķi, lai rakstītu",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projekta piezīmes",
+  "dock.notesPlaceholder": "Uzraksti piezīmi… piem. \"klients vēlas kvadrātveida\"",
+  "dock.notesAdd": "Pievienot",
+  "dock.notesEmpty": "Piezīmju vēl nav. Pieraksti šeit klienta vēlmes: \"vēlas kvadrātveida\", \"nomainīt fona attēlu\"…",
+  "dock.notesDemoHint": "Piezīmes saglabājas īstos projektos. Atver kādu no saviem projektiem.",
+  "dock.stickyAdd": "Līmlapiņa lapā",
 };

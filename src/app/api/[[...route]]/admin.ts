@@ -99,9 +99,30 @@ const app = new Hono()
         UPDATE "user" SET "role" = 'superuser'
         WHERE "email" = ${SUPERUSER_EMAIL}
       `);
+      // v4 (19/7): note di progetto (taccuino richieste cliente)
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "project_note" (
+          "id" text PRIMARY KEY,
+          "projectId" text NOT NULL,
+          "userId" text NOT NULL,
+          "text" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now(),
+          "updatedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "project_note_idx"
+        ON "project_note" ("userId", "projectId", "createdAt")
+      `);
       return c.json({
         ok: true,
-        tables: ["feedback", "activity_log", "user.createdAt", "user.role+seed"],
+        tables: [
+          "feedback",
+          "activity_log",
+          "user.createdAt",
+          "user.role+seed",
+          "project_note",
+        ],
       });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);

@@ -2255,3 +2255,39 @@ PIANO FIX (quando Marco dà l'ok):
      perderla muta.
 Nessun codice toccato in questa sessione (solo diagnosi + memoria, su
 richiesta esplicita di Marco). Test riproducibile: diag-svg.mjs.
+
+## Fatto (19/7, sessantaduesima) — NOTE = TACCUINO del progetto (chiarimento Marco)
+Marco: "Aspetta, le note servono per scrivere informazioni importanti
+ESTERNE. Es: il cliente ha detto che vuole vederlo quadrato / il cliente
+vuole vedere un'altra immagine di sfondo". → Il pulsante Note del dock ora
+apre un PANNELLO TACCUINO (non più il post-it diretto): elenco di note
+testuali con data, salvate nel DB, esterne al design (mai sul foglio, mai
+negli export). Il post-it resta come azione secondaria (icona ambra nel
+header del pannello).
+- **DB**: tabella project_note (id, projectId, userId, text, createdAt,
+  updatedAt) — migrate v4 (IF NOT EXISTS + indice) E nello schema drizzle
+  (tabella NUOVA = zero rischio per query esistenti; nel gap deploy→migrate
+  GET risponde [] via try/catch, POST 503 pulito).
+- **Rotte /api/notes** (montate in route.ts): GET ?projectId (le TUE note
+  di quel progetto, max 100, desc), POST {projectId, text ≤2000},
+  PATCH /:id {text}, DELETE /:id. Privacy: ogni query filtra userId →
+  nessuno legge/tocca note altrui (anche senza check ownership progetto).
+- **project-dock.tsx** riscritto: stato interno panel "notes"|"log"|null
+  (un pannello alla volta; editor.tsx non passa più open/onToggle).
+  Pannello Note: textarea (Ctrl+Enter invia) + Aggiungi, elenco su fondo
+  ambra con data, matita→edit inline con salva/annulla, cestino, empty
+  state CON GLI ESEMPI DI MARCO ("lo vuole quadrato", "cambiare l'immagine
+  di sfondo"), badge conteggio ambra sul pulsante (query attiva anche a
+  pannello chiuso), demo→hint. react-query mutations + invalidate.
+- i18n: 6 chiavi (dock.notesTitle/notesPlaceholder/notesAdd/notesEmpty/
+  notesDemoHint/stickyAdd) × 32.
+Test 17/17 — SCOPERTA CHIAVE per i test futuri: /editor/[projectId] è una
+pagina CLIENT (useGetProject) senza protezione server → si può montare
+l'EDITOR VERO con page.route che mocka GET /api/projects/:id (+ session,
+subscriptions, activity) e testare la UI reale in modalità non-demo!
+Così il CRUD è stato esercitato sul componente vero: POST col projectId,
+badge=1, seconda nota, PATCH inline (id+testo), DELETE mirato, empty con
+esempio. In demo: hint, niente textarea, post-it secondario ok, un
+pannello alla volta. Screenshot: pannello con nota "quadrato E con logo
+grande" + data + badge.
+DOPO IL DEPLOY: migrate v4 (crea project_note) + verifica 401 su GET.

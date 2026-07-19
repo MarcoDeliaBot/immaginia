@@ -876,4 +876,12 @@ export const hr: Record<TranslationKey, string> = {
   "dock.demoHint": "Povijest se prikazuje na spremljenim projektima. Otvori jedan od svojih projekata.",
   "dock.noteHint": "Dodaj ljepljivu bilješku na stranicu",
   "note.example": "Moja bilješka — dvoklik za pisanje",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Bilješke projekta",
+  "dock.notesPlaceholder": "Napiši bilješku… npr. \"klijent želi kvadratno\"",
+  "dock.notesAdd": "Dodaj",
+  "dock.notesEmpty": "Još nema bilješki. Zapisuj ovdje klijentove zahtjeve: \"želi kvadratno\", \"promijeniti pozadinu\"…",
+  "dock.notesDemoHint": "Bilješke se spremaju na pravim projektima. Otvori jedan od svojih projekata.",
+  "dock.stickyAdd": "Ljepljiva bilješka na stranici",
 };

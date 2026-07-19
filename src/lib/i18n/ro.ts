@@ -876,4 +876,12 @@ export const ro: Record<TranslationKey, string> = {
   "dock.demoHint": "Istoricul apare la proiectele salvate. Deschide unul dintre proiectele tale.",
   "dock.noteHint": "Adaugă o notiță pe pagină",
   "note.example": "Nota mea — dublu clic pentru a scrie",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Notițele proiectului",
+  "dock.notesPlaceholder": "Scrie o notiță… ex. \"clientul îl vrea pătrat\"",
+  "dock.notesAdd": "Adaugă",
+  "dock.notesEmpty": "Încă nicio notiță. Notează aici cerințele clientului: \"îl vrea pătrat\", \"altă imagine de fundal\"…",
+  "dock.notesDemoHint": "Notițele se salvează la proiectele reale. Deschide unul dintre proiectele tale.",
+  "dock.stickyAdd": "Notiță pe pagină",
 };

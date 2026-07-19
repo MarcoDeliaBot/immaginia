@@ -873,4 +873,12 @@ export const fr: Record<TranslationKey, string> = {
   "dock.demoHint": "L'historique apparaît sur les projets enregistrés. Ouvre un de tes projets.",
   "dock.noteHint": "Ajoute un pense-bête à la page",
   "note.example": "Ma note — double-clic pour écrire",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Notes du projet",
+  "dock.notesPlaceholder": "Écris une note… ex. \"le client le veut carré\"",
+  "dock.notesAdd": "Ajouter",
+  "dock.notesEmpty": "Aucune note pour l'instant. Note ici les demandes du client : \"le veut carré\", \"changer l'image de fond\"…",
+  "dock.notesDemoHint": "Les notes s'enregistrent sur les vrais projets. Ouvre un de tes projets.",
+  "dock.stickyAdd": "Pense-bête sur la page",
 };

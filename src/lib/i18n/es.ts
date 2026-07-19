@@ -876,4 +876,12 @@ export const es: Record<TranslationKey, string> = {
   "dock.demoHint": "El historial aparece en los proyectos guardados. Abre uno de tus proyectos.",
   "dock.noteHint": "Añade una nota adhesiva a la página",
   "note.example": "Mi nota — doble clic para escribir",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Notas del proyecto",
+  "dock.notesPlaceholder": "Escribe una nota… ej. \"el cliente lo quiere cuadrado\"",
+  "dock.notesAdd": "Añadir",
+  "dock.notesEmpty": "Aún no hay notas. Apunta aquí las peticiones del cliente: \"lo quiere cuadrado\", \"cambiar la imagen de fondo\"…",
+  "dock.notesDemoHint": "Las notas se guardan en proyectos reales. Abre uno de tus proyectos.",
+  "dock.stickyAdd": "Nota adhesiva en la página",
 };

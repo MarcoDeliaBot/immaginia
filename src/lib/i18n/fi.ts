@@ -876,4 +876,12 @@ export const fi: Record<TranslationKey, string> = {
   "dock.demoHint": "Historia näkyy tallennetuissa projekteissa. Avaa jokin projekteistasi.",
   "dock.noteHint": "Lisää muistilappu sivulle",
   "note.example": "Muistiinpanoni — kaksoisnapsauta kirjoittaaksesi",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projektin muistiinpanot",
+  "dock.notesPlaceholder": "Kirjoita muistiinpano… esim. \"asiakas haluaa sen neliönä\"",
+  "dock.notesAdd": "Lisää",
+  "dock.notesEmpty": "Ei vielä muistiinpanoja. Kirjaa tähän asiakkaan toiveet: \"haluaa sen neliönä\", \"vaihda taustakuva\"…",
+  "dock.notesDemoHint": "Muistiinpanot tallentuvat oikeisiin projekteihin. Avaa jokin projekteistasi.",
+  "dock.stickyAdd": "Muistilappu sivulle",
 };

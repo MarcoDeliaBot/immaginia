@@ -876,4 +876,12 @@ export const eu: Record<TranslationKey, string> = {
   "dock.demoHint": "Historia gordetako proiektuetan agertzen da. Ireki zure proiektuetako bat.",
   "dock.noteHint": "Gehitu ohar itsaskor bat orrialdean",
   "note.example": "Nire oharra — klik bikoitza idazteko",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Proiektuaren oharrak",
+  "dock.notesPlaceholder": "Idatzi ohar bat… adib. \"bezeroak karratua nahi du\"",
+  "dock.notesAdd": "Gehitu",
+  "dock.notesEmpty": "Oraindik ez dago oharrik. Idatzi hemen bezeroaren eskaerak: \"karratua nahi du\", \"atzeko irudia aldatu\"…",
+  "dock.notesDemoHint": "Oharrak benetako proiektuetan gordetzen dira. Ireki zure proiektuetako bat.",
+  "dock.stickyAdd": "Ohar itsaskorra orrialdean",
 };

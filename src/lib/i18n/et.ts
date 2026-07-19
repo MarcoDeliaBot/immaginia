@@ -876,4 +876,12 @@ export const et: Record<TranslationKey, string> = {
   "dock.demoHint": "Ajalugu kuvatakse salvestatud projektidel. Ava mõni oma projekt.",
   "dock.noteHint": "Lisa lehele kleepmärge",
   "note.example": "Minu märge — topeltklõps kirjutamiseks",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projekti märkmed",
+  "dock.notesPlaceholder": "Kirjuta märge… nt \"klient soovib ruudukujulist\"",
+  "dock.notesAdd": "Lisa",
+  "dock.notesEmpty": "Märkmeid veel pole. Pane siia kirja kliendi soovid: \"soovib ruudukujulist\", \"vaheta taustapilt\"…",
+  "dock.notesDemoHint": "Märkmed salvestatakse päris projektidel. Ava mõni oma projekt.",
+  "dock.stickyAdd": "Kleepmärge lehel",
 };

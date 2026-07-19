@@ -876,4 +876,12 @@ export const de: Record<TranslationKey, string> = {
   "dock.demoHint": "Der Verlauf erscheint bei gespeicherten Projekten. Öffne eines deiner Projekte.",
   "dock.noteHint": "Haftnotiz zur Seite hinzufügen",
   "note.example": "Meine Notiz — Doppelklick zum Schreiben",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projektnotizen",
+  "dock.notesPlaceholder": "Notiz schreiben… z. B. \"Kunde will es quadratisch\"",
+  "dock.notesAdd": "Hinzufügen",
+  "dock.notesEmpty": "Noch keine Notizen. Halte hier Kundenwünsche fest: \"will es quadratisch\", \"anderes Hintergrundbild\"…",
+  "dock.notesDemoHint": "Notizen werden bei echten Projekten gespeichert. Öffne eines deiner Projekte.",
+  "dock.stickyAdd": "Haftnotiz auf der Seite",
 };

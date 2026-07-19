@@ -876,4 +876,12 @@ export const hu: Record<TranslationKey, string> = {
   "dock.demoHint": "Az előzmények a mentett projekteknél jelennek meg. Nyisd meg valamelyik projektedet.",
   "dock.noteHint": "Öntapadós jegyzet hozzáadása az oldalhoz",
   "note.example": "Jegyzetem — dupla kattintás az íráshoz",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projektjegyzetek",
+  "dock.notesPlaceholder": "Írj jegyzetet… pl. \"az ügyfél négyzetesre kéri\"",
+  "dock.notesAdd": "Hozzáadás",
+  "dock.notesEmpty": "Még nincs jegyzet. Írd ide az ügyfél kéréseit: \"négyzetesre kéri\", \"másik háttérkép\"…",
+  "dock.notesDemoHint": "A jegyzetek a valódi projekteknél mentődnek. Nyisd meg valamelyik projektedet.",
+  "dock.stickyAdd": "Öntapadós jegyzet az oldalon",
 };

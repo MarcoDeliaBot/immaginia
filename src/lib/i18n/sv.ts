@@ -876,4 +876,12 @@ export const sv: Record<TranslationKey, string> = {
   "dock.demoHint": "Historik visas för sparade projekt. Öppna ett av dina projekt.",
   "dock.noteHint": "Lägg till en klisterlapp på sidan",
   "note.example": "Min anteckning — dubbelklicka för att skriva",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projektanteckningar",
+  "dock.notesPlaceholder": "Skriv en anteckning… t.ex. \"kunden vill ha den kvadratisk\"",
+  "dock.notesAdd": "Lägg till",
+  "dock.notesEmpty": "Inga anteckningar än. Anteckna kundens önskemål här: \"vill ha den kvadratisk\", \"byt bakgrundsbild\"…",
+  "dock.notesDemoHint": "Anteckningar sparas på riktiga projekt. Öppna ett av dina projekt.",
+  "dock.stickyAdd": "Klisterlapp på sidan",
 };

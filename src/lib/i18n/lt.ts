@@ -876,4 +876,12 @@ export const lt: Record<TranslationKey, string> = {
   "dock.demoHint": "Istorija rodoma įrašytuose projektuose. Atverk vieną iš savo projektų.",
   "dock.noteHint": "Pridėk lipnų lapelį prie puslapio",
   "note.example": "Mano užrašas — dukart spustelėk, kad rašytum",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Projekto užrašai",
+  "dock.notesPlaceholder": "Parašyk užrašą… pvz. \"klientas nori kvadratinio\"",
+  "dock.notesAdd": "Pridėti",
+  "dock.notesEmpty": "Užrašų dar nėra. Užsirašyk čia kliento pageidavimus: \"nori kvadratinio\", \"pakeisti foną\"…",
+  "dock.notesDemoHint": "Užrašai išsaugomi tikruose projektuose. Atverk vieną iš savo projektų.",
+  "dock.stickyAdd": "Lipnus lapelis puslapyje",
 };

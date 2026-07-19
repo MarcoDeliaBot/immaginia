@@ -876,4 +876,12 @@ export const no: Record<TranslationKey, string> = {
   "dock.demoHint": "Historikk vises på lagrede prosjekter. Åpne ett av prosjektene dine.",
   "dock.noteHint": "Legg til en huskelapp på siden",
   "note.example": "Mitt notat — dobbeltklikk for å skrive",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Prosjektnotater",
+  "dock.notesPlaceholder": "Skriv et notat… f.eks. \"kunden vil ha den kvadratisk\"",
+  "dock.notesAdd": "Legg til",
+  "dock.notesEmpty": "Ingen notater ennå. Noter kundens ønsker her: \"vil ha den kvadratisk\", \"bytt bakgrunnsbilde\"…",
+  "dock.notesDemoHint": "Notater lagres på ekte prosjekter. Åpne ett av prosjektene dine.",
+  "dock.stickyAdd": "Huskelapp på siden",
 };

@@ -1,21 +1,31 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// DOCK DEL PROGETTO (Marco 19/7: "aggiungi al singolo progetto il log
-// visibile in basso a sinistra + le NOTE"). Barretta in basso a sinistra
-// nell'editor con due strumenti:
-//  • Note   → appiccica un post-it giallo d'esempio sul foglio (le note
-//             esistevano solo nel menu tasto-destro: ora hanno una porta
-//             visibile). Escluse dagli export, salvate nel progetto.
-//  • Log    → pannello a scomparsa con la CRONOLOGIA di questo progetto
-//             (creato, rinominato, template applicato, esportato…), letta
-//             da GET /api/activity?projectId=… con data e ora.
-// In demo la cronologia è vuota (nessun progetto reale) ma il post-it
-// funziona lo stesso, così la feature è dimostrabile.
+// DOCK DEL PROGETTO (Marco 19/7). Barretta in basso a sinistra con:
+//  • Note  → TACCUINO del progetto (chiarimento Marco: "le note servono per
+//            scrivere informazioni importanti ESTERNE — es: il cliente ha
+//            detto che vuole vederlo quadrato, vuole un'altra immagine di
+//            sfondo"). Elenco di note con data salvate nel DB (project_note),
+//            CRUD completo, mai sul foglio né negli export. Il post-it sul
+//            foglio resta come azione secondaria dentro il pannello.
+//  • Cronologia → azioni di QUESTO progetto (GET /api/activity?projectId).
+// Un pannello alla volta; in demo entrambe mostrano il suggerimento (nessun
+// progetto reale), ma il post-it funziona comunque.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useQuery } from "@tanstack/react-query";
-import { History, StickyNote, X } from "lucide-react";
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  Check,
+  History,
+  Loader2,
+  NotebookPen,
+  Pencil,
+  Plus,
+  StickyNote,
+  Trash2,
+  X,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n, TranslationKey } from "@/lib/i18n";
@@ -28,6 +38,13 @@ interface ActivityRow {
   meta: string | null;
   createdAt: string;
 }
+interface NoteRow {
+  id: string;
+  projectId: string;
+  text: string;
+  createdAt: string;
+  updatedAt: string;
+}
 
 const ACTION_KEYS: Record<string, TranslationKey> = {
   "project.create": "activity.create",
@@ -37,22 +54,81 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "template.use": "activity.template",
 };
 
+type Panel = "notes" | "log" | null;
+
 export const ProjectDock = ({
   editor,
   projectId,
   demo,
-  open,
-  onToggle,
 }: {
   editor: Editor | undefined;
   projectId: string;
   demo?: boolean;
-  open: boolean;
-  onToggle: (v: boolean) => void;
 }) => {
   const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const [panel, setPanel] = useState<Panel>(null);
+  const [draft, setDraft] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingText, setEditingText] = useState("");
 
-  const { data, isLoading, refetch } = useQuery<ActivityRow[]>({
+  // ── NOTE del progetto ──
+  const notesQuery = useQuery<NoteRow[]>({
+    queryKey: ["project-notes", projectId],
+    queryFn: async () => {
+      const r = await fetch(`/api/notes?projectId=${encodeURIComponent(projectId)}`);
+      if (!r.ok) return [];
+      const j = await r.json();
+      return j.data ?? [];
+    },
+    enabled: !demo, // il badge conta anche a pannello chiuso
+    staleTime: 30_000,
+  });
+  const notes = notesQuery.data ?? [];
+
+  const addNote = useMutation({
+    mutationFn: async (text: string) => {
+      const r = await fetch("/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ projectId, text }),
+      });
+      if (!r.ok) throw new Error("add failed");
+      return (await r.json()).data as NoteRow;
+    },
+    onSuccess: () => {
+      setDraft("");
+      void qc.invalidateQueries({ queryKey: ["project-notes", projectId] });
+    },
+  });
+
+  const updateNote = useMutation({
+    mutationFn: async ({ id, text }: { id: string; text: string }) => {
+      const r = await fetch(`/api/notes/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (!r.ok) throw new Error("update failed");
+      return (await r.json()).data as NoteRow;
+    },
+    onSuccess: () => {
+      setEditingId(null);
+      void qc.invalidateQueries({ queryKey: ["project-notes", projectId] });
+    },
+  });
+
+  const deleteNote = useMutation({
+    mutationFn: async (id: string) => {
+      const r = await fetch(`/api/notes/${id}`, { method: "DELETE" });
+      if (!r.ok) throw new Error("delete failed");
+    },
+    onSuccess: () =>
+      void qc.invalidateQueries({ queryKey: ["project-notes", projectId] }),
+  });
+
+  // ── CRONOLOGIA del progetto ──
+  const logQuery = useQuery<ActivityRow[]>({
     queryKey: ["project-activity", projectId],
     queryFn: async () => {
       const r = await fetch(`/api/activity?projectId=${encodeURIComponent(projectId)}`);
@@ -60,11 +136,10 @@ export const ProjectDock = ({
       const j = await r.json();
       return j.data ?? [];
     },
-    enabled: open && !demo, // demo non ha progetto reale
+    enabled: panel === "log" && !demo,
     staleTime: 15_000,
   });
-
-  const rows = data ?? [];
+  const rows = logQuery.data ?? [];
 
   const fmt = (iso: string) => {
     try {
@@ -85,14 +160,176 @@ export const ProjectDock = ({
     return t(ACTION_KEYS[action] ?? ("activity.other" as TranslationKey));
   };
 
-  const addExampleNote = () => {
-    editor?.addNote(t("note.example"));
+  const toggle = (p: Exclude<Panel, null>) =>
+    setPanel((cur) => (cur === p ? null : p));
+
+  const submitDraft = () => {
+    const text = draft.trim();
+    if (!text || addNote.isPending) return;
+    addNote.mutate(text);
   };
 
   return (
     <div className="absolute bottom-4 left-4 z-40 flex flex-col items-start gap-2">
-      {/* pannello cronologia (si apre verso l'alto) */}
-      {open && (
+      {/* ── pannello NOTE ── */}
+      {panel === "notes" && (
+        <div
+          data-testid="notes-panel"
+          className="w-[340px] max-h-[52vh] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
+        >
+          <div className="mb-2 flex items-center justify-between">
+            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
+              <NotebookPen className="size-4 text-primary" />
+              {t("dock.notesTitle")}
+            </h4>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                data-testid="notes-sticky"
+                title={t("dock.stickyAdd")}
+                onClick={() => editor?.addNote(t("note.example"))}
+                className="rounded-md p-1.5 text-amber-500 hover:bg-amber-50"
+              >
+                <StickyNote className="size-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="close"
+                onClick={() => setPanel(null)}
+                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          </div>
+
+          {demo ? (
+            <p className="px-1 py-3 text-[13px] leading-snug text-muted-foreground">
+              {t("dock.notesDemoHint")}
+            </p>
+          ) : (
+            <>
+              {/* nuova nota */}
+              <div className="mb-2">
+                <textarea
+                  data-testid="notes-input"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) submitDraft();
+                  }}
+                  placeholder={t("dock.notesPlaceholder")}
+                  rows={2}
+                  maxLength={2000}
+                  className="w-full resize-y rounded-xl border p-2.5 text-[13.5px] outline-none focus:border-primary/50"
+                />
+                <div className="mt-1.5 flex justify-end">
+                  <button
+                    type="button"
+                    data-testid="notes-add"
+                    disabled={!draft.trim() || addNote.isPending}
+                    onClick={submitDraft}
+                    className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-[13px] font-medium text-white disabled:opacity-50"
+                  >
+                    {addNote.isPending ? (
+                      <Loader2 className="size-3.5 animate-spin" />
+                    ) : (
+                      <Plus className="size-3.5" />
+                    )}
+                    {t("dock.notesAdd")}
+                  </button>
+                </div>
+              </div>
+
+              {notes.length === 0 ? (
+                <p
+                  data-testid="notes-empty"
+                  className="px-1 pb-2 text-[13px] leading-snug text-muted-foreground"
+                >
+                  {t("dock.notesEmpty")}
+                </p>
+              ) : (
+                <ul className="space-y-1.5" data-testid="notes-list">
+                  {notes.map((n) => (
+                    <li
+                      key={n.id}
+                      className="group rounded-xl border bg-amber-50/50 px-3 py-2"
+                    >
+                      {editingId === n.id ? (
+                        <div>
+                          <textarea
+                            data-testid={`note-edit-${n.id}`}
+                            value={editingText}
+                            onChange={(e) => setEditingText(e.target.value)}
+                            rows={2}
+                            maxLength={2000}
+                            className="w-full resize-y rounded-lg border p-2 text-[13.5px] outline-none focus:border-primary/50"
+                          />
+                          <div className="mt-1 flex justify-end gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setEditingId(null)}
+                              className="rounded-md p-1.5 text-slate-500 hover:bg-slate-100"
+                            >
+                              <X className="size-4" />
+                            </button>
+                            <button
+                              type="button"
+                              data-testid={`note-save-${n.id}`}
+                              disabled={!editingText.trim() || updateNote.isPending}
+                              onClick={() =>
+                                updateNote.mutate({ id: n.id, text: editingText.trim() })
+                              }
+                              className="rounded-md p-1.5 text-primary hover:bg-primary/10 disabled:opacity-50"
+                            >
+                              <Check className="size-4" />
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="whitespace-pre-wrap text-[13.5px] leading-snug text-slate-800">
+                            {n.text}
+                          </p>
+                          <div className="mt-1 flex items-center justify-between">
+                            <span className="tabular-nums text-[11.5px] text-muted-foreground">
+                              {fmt(n.createdAt)}
+                            </span>
+                            <span className="flex gap-0.5 opacity-0 transition group-hover:opacity-100">
+                              <button
+                                type="button"
+                                data-testid={`note-editbtn-${n.id}`}
+                                onClick={() => {
+                                  setEditingId(n.id);
+                                  setEditingText(n.text);
+                                }}
+                                className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
+                              >
+                                <Pencil className="size-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                data-testid={`note-del-${n.id}`}
+                                onClick={() => deleteNote.mutate(n.id)}
+                                className="rounded-md p-1 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                              >
+                                <Trash2 className="size-3.5" />
+                              </button>
+                            </span>
+                          </div>
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ── pannello CRONOLOGIA ── */}
+      {panel === "log" && (
         <div
           data-testid="project-log"
           className="w-[320px] max-h-[46vh] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
@@ -105,7 +342,7 @@ export const ProjectDock = ({
             <button
               type="button"
               aria-label="close"
-              onClick={() => onToggle(false)}
+              onClick={() => setPanel(null)}
               className="rounded-md p-1 text-slate-500 hover:bg-slate-100"
             >
               <X className="size-4" />
@@ -115,7 +352,7 @@ export const ProjectDock = ({
             <p className="px-1 py-3 text-[13px] leading-snug text-muted-foreground">
               {t("dock.demoHint")}
             </p>
-          ) : isLoading ? (
+          ) : logQuery.isLoading ? (
             <p className="px-1 py-3 text-[13px] text-muted-foreground">{t("dock.loading")}</p>
           ) : rows.length === 0 ? (
             <p className="px-1 py-3 text-[13px] leading-snug text-muted-foreground">
@@ -144,30 +381,39 @@ export const ProjectDock = ({
         </div>
       )}
 
-      {/* barretta strumenti (stile screenshot: Note · Cronologia) */}
+      {/* ── barretta strumenti ── */}
       <div className="flex items-center gap-1 rounded-full border bg-white p-1 shadow-lg">
         <button
           type="button"
           data-testid="dock-note"
-          onClick={addExampleNote}
-          className="flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium text-slate-700 transition hover:bg-amber-50 hover:text-amber-700"
-          title={t("dock.noteHint")}
+          onClick={() => toggle("notes")}
+          className={cn(
+            "relative flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
+            panel === "notes"
+              ? "bg-amber-100 text-amber-800"
+              : "text-slate-700 hover:bg-amber-50 hover:text-amber-700",
+          )}
+          title={t("dock.notesTitle")}
         >
-          <StickyNote className="size-[18px]" />
+          <NotebookPen className="size-[18px]" />
           {t("dock.notes")}
+          {!demo && notes.length > 0 && (
+            <span
+              data-testid="notes-badge"
+              className="ml-0.5 rounded-full bg-amber-500 px-1.5 text-[11px] font-bold leading-[18px] text-white"
+            >
+              {notes.length}
+            </span>
+          )}
         </button>
         <div className="h-6 w-px bg-slate-200" />
         <button
           type="button"
           data-testid="dock-history"
-          onClick={() => {
-            const next = !open;
-            onToggle(next);
-            if (next && !demo) void refetch();
-          }}
+          onClick={() => toggle("log")}
           className={cn(
             "flex items-center gap-2 rounded-full px-3 py-2 text-[14px] font-medium transition",
-            open
+            panel === "log"
               ? "bg-primary/10 text-primary"
               : "text-slate-700 hover:bg-slate-100",
           )}

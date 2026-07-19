@@ -873,4 +873,12 @@ export const sq: Record<TranslationKey, string> = {
   "dock.demoHint": "Historiku shfaqet te projektet e ruajtura. Hap një nga projektet e tua.",
   "dock.noteHint": "Shto një shënim ngjitës në faqe",
   "note.example": "Shënimi im — klik dyfish për të shkruar",
+
+  // Note di progetto: taccuino richieste cliente (19/7)
+  "dock.notesTitle": "Shënimet e projektit",
+  "dock.notesPlaceholder": "Shkruaj një shënim… p.sh. \"klienti e do katror\"",
+  "dock.notesAdd": "Shto",
+  "dock.notesEmpty": "Ende asnjë shënim. Shëno këtu kërkesat e klientit: \"e do katror\", \"ndrysho sfondin\"…",
+  "dock.notesDemoHint": "Shënimet ruhen te projektet e vërteta. Hap një nga projektet e tua.",
+  "dock.stickyAdd": "Shënim ngjitës në faqe",
 };
