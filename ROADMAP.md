@@ -276,6 +276,16 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
 **Costi: zero extra** (Neon + Vercel + thumbnail già esistenti).
 **Prerequisito fatto (19/7):** profilo con nome/cognome, avatar, "per cosa
 usi Immaginia" — il mattone identità di S1.
+**⬜ STUDIO CAMPI PROFILO (19/7, richiesta Marco — fatto: vedi
+`docs/STUDIO-PROFILO-SOCIAL.md`):** prima di S1 serve la TRANCHE 1 —
+username/@handle (l'URL del profilo!), bio, data di nascita (età minima
+14, MAI pubblica di default), gender (facoltativo+privato, default
+"preferisco non dirlo"), email PUBBLICA di contatto (separata dal login,
+opt-in), paese, sito+link social. Tranche 2: cover profilo (disegnabile
+in Immaginia!), professione, interruttori privacy, ATTIVARE la verifica
+email (emailVerified esiste ma non usato — anti-bot, serve SMTP 🔑).
+TELEFONO: rimandato con motivo (nessuna fase lo richiede; per la 2FA
+futura meglio TOTP che SMS). Migrate v6 pianificata nello studio.
 
 ### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil — PIANO ACCETTATO (19/7)
 Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA

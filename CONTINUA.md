@@ -2566,3 +2566,30 @@ con Marco, seed della galleria, core editor prima di tutto) e costi zero.
 Cruscotto NON-FATTO aggiornato con la voce social. Il profilo di oggi
 (avatar+nome+usage) è il MATTONE IDENTITÀ di S1.
 DOPO IL DEPLOY: migrate v5 (colonna usage) — FATTO in prod? vedi sotto.
+
+## Fatto (19/7, settantaduesima) — STUDIO campi profilo per il Social
+Marco: "manca il gender e l'età, il telefono e l'email pubblica. Fai uno
+studio di cosa manca o lo hai già fatto?" → NON era ancora stato fatto (il
+piano social copriva le funzioni, non l'anagrafica). FATTO ORA:
+**docs/STUDIO-PROFILO-SOCIAL.md** (permanente nel repo). Metodo: inventario
+attuale → confronto FB/Instagram/Pinterest/Behance → gap con verdetti.
+SCOPERTA: emailVerified ESISTE nello schema NextAuth ma NON è mai stato
+attivato → da accendere prima del social (anti-bot; serve SMTP di Marco).
+VERDETTI CHIAVE (risposte dirette alle 4 proposte di Marco):
+- ETÀ → SÌ come data di nascita per COMPLIANCE (14+ Italia consenso
+  digitale), MAI pubblica di default.
+- GENDER → SÌ ma FACOLTATIVO e PRIVATO di default ("preferisco non dirlo"
+  default; i social di design non lo mostrano mai).
+- EMAIL PUBBLICA → SÌ, campo SEPARATO dal login, OPT-IN con avviso.
+- TELEFONO → NON ORA (nessuna fase S1-S4 lo usa; GDPR-minimizzazione;
+  per la 2FA futura meglio TOTP gratuito che SMS). Rivalutare solo per
+  business/marketplace.
++ CAMPI CHE MARCO NON AVEVA CITATO MA SERVONO PRIMA DI TUTTI:
+  **username/@handle** (è l'URL del profilo pubblico /u/marco — il più
+  importante), bio, paese, sito+link social; Tranche 2: cover profilo
+  (disegnabile con Immaginia stessa!), professione, interruttori privacy.
+Piano colonne migrate v6 nello studio. ROADMAP sezione social aggiornata
+col riferimento allo studio. Nessun codice toccato (solo studio+memoria).
+PROSSIMO PASSO NATURALE: Marco dice "implementa la Tranche 1" → migrate
+v6 + campi in /account (handle con check unicità, bio, nascita con blocco
+<14, gender, email pubblica opt-in, paese, link).
