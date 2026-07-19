@@ -73,6 +73,16 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
 - ✅ **Stile immagine** (18/7, ispirato a ShadowImageView Apache-2.0):
   angoli arrotondati + ombra morbida/COLORATA (dal colore dominante)/intensa,
   con blur/distanza/colore personalizzabili. Serializzato nativamente.
+- ⬜ **EFFETTI IMMAGINE V2** (ispirazione IMG.LY CE.SDK — 19/7, Marco). ⚠️ Il
+  loro SDK è PROPRIETARIO a pagamento + demo AGPL → SOLO ispirazione, MAI
+  codice/dipendenza (dettagli in CONTINUA → Bottino). Ma gli effetti sono
+  algoritmi liberi: RICREARLI da zero con canvas/WebGL nostro. Lista da
+  fare (con anteprime LIVE sulla miniatura reale, come loro): Posterize,
+  Halftone, Dot Pattern, Cross Cut, Linocut, Outliner (contorni), TV Glitch,
+  Pixelize (già abbiamo pixelate fabric), Liquid, Shifter. Affianca i
+  filtri esistenti (#66 duotone/vignetta) nel pannello. Anche: "Show in
+  Export" come toggle per pagina/elemento (base: excludeFromExport già usato
+  per guide/note).
 - ⬜ **OCR V2 "alta precisione" — PaddleOCR** (Apache-2.0, richiesta Marco
   18/7): modelli PP-OCRv4 → ONNX + onnxruntime-web nel browser. Più preciso
   di tesseract (specie su foto/scene), più pesante: motore opzionale

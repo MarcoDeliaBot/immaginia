@@ -907,6 +907,21 @@ selezione multipla, pagina Modelli navigabile.
   procedurale nodi, Rust/WASM → solo idee per ora.
 - **Photopea** — CHIUSO (gratis ma proprietario) → SOLO ispirazione UX del
   fotoritocco, MAI codice.
+- **IMG.LY CE.SDK** (imgly/canva-clone-react-cesdk) — ⛔ VIETATO, verificato
+  19/7. DOPPIO blocco: (1) il repo demo è **AGPL-3.0** → per regola #1 SOLO
+  ispirazione, mai codice (come Upscayl); (2) il MOTORE vero `@cesdk/cesdk-js`
+  è **PROPRIETARIO e A PAGAMENTO** (licenza commerciale per MAU, sorgente
+  chiuso). Costruirci sopra = ogni utente costa + tutto Immaginia dovrebbe
+  aprirsi AGPL → contro la missione "gratis". NON usare, NON installare
+  @cesdk. COSA SI PRENDE (legittimo): (a) ispirazione UX — struttura pannello
+  Adjustments/Filter/Effect/Blur con "Select →", pannello Grid (Show/Snap/
+  Width/Height/Color — noi abbiamo già griglia squares), "Show in Export"
+  toggle per pagina/elemento (noi: excludeFromExport per guide/note, da
+  esporre come switch), anteprime effetti LIVE sulla miniatura reale;
+  (b) gli EFFETTI in sé sono algoritmi NOTI e liberi (nessuno possiede
+  "posterize"): Posterize, Halftone, Dot Pattern, Pixelize, Cross Cut,
+  Linocut, Outliner, TV Glitch, Liquid, Shifter → RICREABILI da zero con
+  canvas 2D/WebGL nostro. Va in ROADMAP come "Effetti immagine V2".
 - **PaddleOCR** — Apache-2.0: upgrade dell'OCR. NOTA: l'OCR #26 È GIÀ FATTO
   e live (tesseract.js); PaddleOCR = qualità superiore via HF Space
   gratuito o porting onnx (Fase 4, "OCR V2").
