@@ -1819,3 +1819,45 @@ Marco: feedback online, NOTE, LOG attività (serve DB/API — turno dedicato).
    icona ArrowBigRight. Condizione sezione: qq ? matches : view==="lines".
    ElemView senza "arrows". Ricerca invariata.
 Test 7/7. Build 661kB. Commit 4f90f21.
+
+## Fatto (19/7, cinquantesima) — Drag pagine posizionale, leggibilità 50+, FEEDBACK+NOTE+LOG
+1. **DRAG PAGINE RIFATTO** (segnalazione Marco "non funziona se non vai
+   perfettamente tra le due pagine"): dragover/drop sul CONTENITORE
+   della striscia; computeInsert(clientX) conta le miniature col centro
+   a sinistra del mouse → metà sx = prima, metà dx = dopo; barre di
+   inserimento (w-1) tra le pagine + dopo l'ultima, viola quando attive.
+   ⚠️ LEZIONE GROSSA: il DROP deve RICALCOLARE l'indice dall'evento
+   (computeInsert(e.clientX)) — in un drop nello stesso tick del
+   dragover lo stato React (insertAt) NON è ancora committato → il
+   vecchio codice non muoveva nulla. Stato = solo feedback visivo.
+   ⚠️ TEST: DragEvent constructor IGNORA clientX in Chromium headless →
+   dispatchare MouseEvent("dragover"/"drop") (React ascolta il nome).
+2. **ANTEPRIME**: default 80px (raddoppiate), bottone lente cicla
+   48/80/116 (localStorage imm-page-thumb-size), etichette 12px.
+3. **LEGGIBILITÀ GLOBALE**: html{font-size:17px} in globals.css (scala
+   tutto ciò che è in rem) + bonifica 85 classi micro-px in 25 file
+   (9→11, 9.5→11, 10→12, 10.5→12.5, 11→13, 12/12.5→13.5). Il test
+   "zero testi <11px nelle barre" esclude i testi DENTRO svg (mockup
+   grafici tipo SCAN ME del QR).
+4. **FEEDBACK ONLINE** (da registrata a FATTA): tabella feedback +
+   POST /api/feedback (DB best-effort + email SMTP-first a
+   info@immaginia.com — sendEmail generico aggiunto a send-email.ts;
+   503 solo se ENTRAMBI i canali falliscono) + FeedbackDialog
+   (components/) da File→menu editor e sidebar dashboard.
+   ⚠️ L'edit della MenuRow era finito nel menu IMPORT (pattern
+   "navbar.open" duplicato nei due dropdown!) → spostato nel menu FILE.
+   Verificare SEMPRE in quale dropdown si atterra.
+5. **NOTE POST-IT** (zero DB): editor.addNote(text, at?) — Textbox
+   giallo #FEF3C7, font Caveat, shadow ambrata, name "note";
+   withGuidesHidden ora nasconde guide+note in TUTTI gli export (PNG/
+   JPG/SVG/PDF/presentazione) ma la nota resta sul foglio e nel JSON.
+   Menu destro sul vuoto → "Aggiungi nota" al punto del click (inversa
+   viewport). Test: pixel-check sull'export = bianco dove sta la nota.
+6. **LOG ATTIVITÀ**: tabella activity_log + logActivity() best-effort
+   (lib/activity.ts, MAI blocca l'azione) in create/rename(name senza
+   json!)/duplicate/delete di projects.ts + GET /api/activity (50 righe)
+   + ActivitySection collassabile in dashboard (orario locale).
+7. **MIGRAZIONE VIA ROTTA**: GET /api/admin/migrate?key=imm-setup-2026 —
+   CREATE TABLE IF NOT EXISTS × 2 + indice. Da chiamare via WebFetch
+   DOPO il deploy (il DB Neon è raggiungibile da Vercel, non da sandbox).
+Test 13/13. Build 663kB. Commit f7d5bf7.
