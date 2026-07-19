@@ -28,6 +28,19 @@ const ACTION_KEYS: Record<string, TranslationKey> = {
   "project.rename": "activity.rename",
   "project.duplicate": "activity.duplicate",
   "project.delete": "activity.delete",
+  "template.use": "activity.template",
+};
+
+// "export.png" → "Design esportato (PNG)": una sola chiave i18n col
+// formato come parametro, invece di una chiave per formato
+const actionLabel = (
+  t: ReturnType<typeof useI18n>["t"],
+  action: string,
+): string => {
+  if (action.startsWith("export.")) {
+    return t("activity.exportFmt", { fmt: action.slice(7).toUpperCase() });
+  }
+  return t(ACTION_KEYS[action] ?? ("activity.other" as TranslationKey));
 };
 
 export const ActivitySection = () => {
@@ -83,7 +96,7 @@ export const ActivitySection = () => {
                 {fmt(r.createdAt)}
               </span>
               <span className="text-[14px] text-slate-700">
-                {t(ACTION_KEYS[r.action] ?? ("activity.other" as TranslationKey))}
+                {actionLabel(t, r.action)}
                 {r.meta ? (
                   <span className="font-medium text-slate-900"> · {r.meta}</span>
                 ) : null}

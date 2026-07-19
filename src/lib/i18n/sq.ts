@@ -858,4 +858,8 @@ export const sq: Record<TranslationKey, string> = {
   "fx.dot": "Pika",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensitet",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Dizajni u eksportua ({fmt})",
+  "activity.template": "Shablloni u aplikua",
 };

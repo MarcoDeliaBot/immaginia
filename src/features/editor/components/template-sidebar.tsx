@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import { logClientActivity } from "@/lib/activity-client";
 
 interface TemplateSidebarProps {
   editor: Editor | undefined;
@@ -44,12 +45,14 @@ export const TemplateSidebar = ({
 
   const applyReplace = (json: string) => {
     editor?.loadJson(json);
+    logClientActivity("template.use", undefined, "replace");
   };
   const applyAsPage = (json: string) => {
     if (!editor?.addPage()) return; // limite pagine raggiunto
     // addPage naviga già alla pagina nuova (vuota); piccolo respiro per
     // lasciar finire il load asincrono di fabric prima di riempirla
     setTimeout(() => editor?.loadJson(json), 200);
+    logClientActivity("template.use", undefined, "page");
   };
   const choose = (mode: "replace" | "page") => {
     if (!pendingJson) return;

@@ -861,4 +861,8 @@ export const nl: Record<TranslationKey, string> = {
   "fx.dot": "Stippen",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensiteit",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Ontwerp geëxporteerd ({fmt})",
+  "activity.template": "Sjabloon toegepast",
 };

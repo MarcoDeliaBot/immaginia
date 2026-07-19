@@ -2049,3 +2049,47 @@ lazy-load reale del chunk e UI tradotta verificata su 3 lingue (no→
 Innstillinger, is→Stillingar, hr→Postavke) + persistenza localStorage.
 Screenshot: editor INTERAMENTE in croato. Build ok (chunk per-lingua).
 Prossime lingue (ROADMAP): Serbo, Bosniaco, Macedone, Turco, regionali.
+
+## Fatto (19/7, cinquantaseiesima) — TURNO DATABASE: /admin, feedback visibili, log completo
+Marco: "vai per feedback online + NOTE + log attività (il turno col
+database)". La base c'era (feedback POST, activity GET, note post-it,
+tabelle create in prod). Le LACUNE vere trovate e chiuse:
+1. **I feedback erano INVISIBILI**: salvati nel DB ma senza rotta di
+   lettura, e l'email a info@immaginia.com resta spenta finché Marco non
+   configura SMTP_* (mani sue). → admin.ts esteso: GET /api/admin/stats
+   (count utenti/progetti/feedback/azioni, ognuno best-effort), GET
+   /feedback (ultimi 200), GET /activity (log globale) — tutte protette
+   dalla stessa chiave della migrate (?key=imm-setup-2026, nessuna env
+   nuova).
+2. **PANNELLO /admin** (nuova pagina, non linkata da nessuna parte):
+   form chiave (password, salvata in localStorage imm.adminKey), poi 4
+   contatori grandi + Ultimi feedback (data/email/utente/pagina/messaggio)
+   + Attività recente globale. In italiano puro: stanza privata di Marco,
+   non fa parte del sito multilingua. Middleware: nessun authorized
+   callback → la pagina passa senza login, la protezione è la chiave
+   sulle API.
+3. **LOG ATTIVITÀ COMPLETO**: prima solo 4 azioni server (project.*).
+   Ora anche gli eventi che nascono nel BROWSER: POST /api/activity
+   (verifyAuth + zod, whitelist CLIENT_ACTIONS: export.png/
+   png-transparent/jpg/svg/pdf/pptx/json + template.use) + helper
+   lib/activity-client.ts (fetch fire-and-forget, keepalive, catch muto:
+   un export non deve MAI fallire per colpa del log; in /demo anonimo
+   il server risponde 401 e amen). Agganci DENTRO le saveXxx di
+   use-editor (7 formati, un punto solo per formato — non nei menu) e
+   in template-sidebar (applyReplace→meta "replace", applyAsPage→"page").
+   Dashboard: actionLabel() con UNA chiave param ("activity.exportFmt"
+   con {fmt}) invece di 7 chiavi; +activity.template. i18n ×32 lingue.
+4. **NOTE**: già a posto (name:"note" è in JSON_KEYS → persistono nel
+   JSON progetto su DB; escluse dagli export via withGuidesHidden).
+   Verificato con test, non toccato.
+FALSO ALLARME UTILE: temevo che gli insert fallissero in silenzio (tabelle
+SQL con id text PRIMARY KEY senza DEFAULT + catch vuoto) — invece lo
+schema drizzle ha $defaultFn(crypto.randomUUID) → id generato lato app.
+Test 17/17 con page.route (DB simulato: il contratto delle API): /admin
+(chiave sbagliata→errore, giusta→contatori+liste, reload→ricordata),
+feedback dal menu File (payload message/email/page verificato, dialog
+chiuso), export png+json → POST catturata con action giusta,
+template.use con meta "page", nota sopravvive a toJSON+loadJson.
+DOPO IL DEPLOY verificare in prod (DB vero): WebFetch
+/api/admin/stats?key=imm-setup-2026 → numeri REALI per Marco.
+Per Marco: il pannello è su www.immaginia.com/admin, chiave imm-setup-2026.

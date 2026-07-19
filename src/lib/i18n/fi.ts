@@ -861,4 +861,8 @@ export const fi: Record<TranslationKey, string> = {
   "fx.dot": "Pisteet",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Voimakkuus",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Malli viety ({fmt})",
+  "activity.template": "Mallipohja otettu käyttöön",
 };

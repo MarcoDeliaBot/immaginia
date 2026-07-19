@@ -861,4 +861,8 @@ export const sv: Record<TranslationKey, string> = {
   "fx.dot": "Prickar",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensitet",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Design exporterad ({fmt})",
+  "activity.template": "Mall tillämpad",
 };

@@ -861,4 +861,8 @@ export const el: Record<TranslationKey, string> = {
   "fx.dot": "Κουκκίδες",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Ένταση",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Το σχέδιο εξήχθη ({fmt})",
+  "activity.template": "Εφαρμόστηκε πρότυπο",
 };

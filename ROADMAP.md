@@ -133,6 +133,19 @@ non pesano sul bundle iniziale).
 + regionali (Galiziano, Gallese, Lussemburghese) + Turco. Poi extra-UE
 (arabo/ebraico: serve layout RTL). Un batch per lingua, fatte bene.
 
+### 🗄️ TURNO DATABASE (19/7) — FATTO
+✅ Pannello **/admin** per Marco (chiave imm-setup-2026, la stessa della
+migrate): contatori utenti/progetti/feedback/azioni + ultimi 200 feedback
++ log attività globale. Le rotte: GET /api/admin/stats|feedback|activity.
+✅ Log attività COMPLETO: oltre alle 4 azioni progetto, ora anche export
+(png/png-trasparente/jpg/svg/pdf/pptx/json) e template.use, loggati dal
+client via POST /api/activity (whitelist, fire-and-forget). In dashboard
+con etichette tradotte ×32.
+✅ Feedback: leggibili da /admin (prima erano solo nel DB, invisibili
+senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
+⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
+"letti"; risposta diretta via email dal pannello (dopo SMTP).
+
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner

@@ -82,6 +82,7 @@ import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
 import { useCanvasEvents } from "@/features/editor/hooks/use-canvas-events";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useLoadState } from "@/features/editor/hooks/use-load-state";
+import { logClientActivity } from "@/lib/activity-client";
 
 // ── Rotazione intuitiva: icona a freccine sulla maniglia + scatti "stop and go"
 // ogni 15° (così si ferma a 45°, 90°, ecc.). Eseguito una volta sola.
@@ -251,6 +252,7 @@ const buildEditor = ({
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "png", filename);
+    logClientActivity("export.png");
     autoZoom();
   };
 
@@ -274,6 +276,7 @@ const buildEditor = ({
 
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     downloadFile(dataUrl, "svg", filename);
+    logClientActivity("export.svg");
   };
 
   // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
@@ -293,6 +296,7 @@ const buildEditor = ({
     // suffisso distintivo: altrimenti ha lo stesso nome del PNG normale e,
     // scaricandoli entrambi, il browser li confonde con un "(1)" finale
     downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`);
+    logClientActivity("export.png-transparent");
     autoZoom();
   };
 
@@ -303,6 +307,7 @@ const buildEditor = ({
     const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "jpg", filename);
+    logClientActivity("export.jpg");
     autoZoom();
   };
 
@@ -327,6 +332,7 @@ const buildEditor = ({
 
     const base = sanitizeFilename(filename);
     pdf.save(`${variant === "stampa" ? `${base}-stampa` : base}.pdf`);
+    logClientActivity("export.pdf", undefined, variant);
 
     autoZoom();
   };
@@ -346,6 +352,7 @@ const buildEditor = ({
       pages: pages.map((p) => ({ json: p.json })),
       fileName: `${sanitizeFilename(filename)}.pptx`,
     });
+    logClientActivity("export.pptx");
   };
 
   // IMPORTA SVG COME LIVELLI (richiesta Marco 18/7: "copiare i livelli da
@@ -641,6 +648,7 @@ const buildEditor = ({
       JSON.stringify(dataUrl, null, "\t"),
     )}`;
     downloadFile(fileString, "json", filename);
+    logClientActivity("export.json");
   };
 
   const loadJson = (json: string) => {

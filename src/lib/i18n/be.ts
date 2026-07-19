@@ -861,4 +861,8 @@ export const be: Record<TranslationKey, string> = {
   "fx.dot": "Кропкі",
   "fx.glitch": "Глітч ТБ",
   "fx.amount": "Інтэнсіўнасць",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Дызайн экспартаваны ({fmt})",
+  "activity.template": "Шаблон ужыты",
 };

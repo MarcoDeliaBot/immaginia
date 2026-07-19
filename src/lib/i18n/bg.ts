@@ -861,4 +861,8 @@ export const bg: Record<TranslationKey, string> = {
   "fx.dot": "Точки",
   "fx.glitch": "Глич ТВ",
   "fx.amount": "Интензивност",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Дизайнът е експортиран ({fmt})",
+  "activity.template": "Шаблонът е приложен",
 };

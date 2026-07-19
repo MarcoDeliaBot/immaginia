@@ -860,6 +860,10 @@ export const en = {
   "fx.dot": "Dots",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensity",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Design exported ({fmt})",
+  "activity.template": "Template applied",
 } as const;
 
 export type TranslationKey = keyof typeof en;

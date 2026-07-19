@@ -861,4 +861,8 @@ export const hr: Record<TranslationKey, string> = {
   "fx.dot": "Točkice",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intenzitet",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Dizajn izvezen ({fmt})",
+  "activity.template": "Predložak primijenjen",
 };

@@ -861,4 +861,8 @@ export const lv: Record<TranslationKey, string> = {
   "fx.dot": "Punkti",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensitāte",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Dizains eksportēts ({fmt})",
+  "activity.template": "Veidne lietota",
 };

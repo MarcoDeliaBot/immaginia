@@ -861,4 +861,8 @@ export const ga: Record<TranslationKey, string> = {
   "fx.dot": "Poncanna",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Déine",
+
+  // Log attività: export e template (19/7)
+  "activity.exportFmt": "Dearadh easpórtáilte ({fmt})",
+  "activity.template": "Teimpléad curtha i bhfeidhm",
 };
