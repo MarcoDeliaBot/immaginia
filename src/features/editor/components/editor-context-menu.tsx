@@ -274,9 +274,19 @@ export const EditorContextMenu = ({
                   input.click();
                 }}
               />
-              {editor?.canvas.getActiveObject()?.fill &&
-                typeof editor.canvas.getActiveObject()!.fill !== "string" &&
-                (editor.canvas.getActiveObject()!.fill as any)?.source && (
+              {(() => {
+                // c'è un'immagine dentro? Vale per la forma singola (fill
+                // pattern) E per il GRUPPO (pattern sui figli — Marco 19/7)
+                const ao = editor?.canvas.getActiveObject() as any;
+                const isPat = (f: any) =>
+                  f && typeof f !== "string" && f.source;
+                const has =
+                  !!ao &&
+                  (isPat(ao.fill) ||
+                    (ao.type === "group" &&
+                      (ao._objects || []).some((ch: any) => isPat(ch.fill))));
+                if (!has) return null;
+                return (
                   <>
                     <Row
                       icon={Move}
@@ -293,7 +303,8 @@ export const EditorContextMenu = ({
                       onClick={() => editor?.clearShapeImageFill()}
                     />
                   </>
-                )}
+                );
+              })()}
               <Row
                 icon={Crop}
                 label={t("ctx.crop")}
