@@ -1737,3 +1737,33 @@ In ROADMAP → "Feature-mining VistaCreate": pannello STILI (palette pronte
 ricerca formati in home. Già nostri: badge gradi, stato salvataggio,
 zoom %, contapagine.
 Test 13/13. Build ok. Commit 4a1d1e1.
+
+## Fatto (19/7, quarantasettesima) — Immagine dentro il GRUPPO (collage)
+Richiesta Marco: "quando raggruppo elementi devo poter inserire
+l'immagine nel gruppo costruito". La voce di menu c'era ma sul gruppo
+era MUTA: fabric.Group non disegna geometria propria → set fill sul
+gruppo non renderizza nulla.
+SOLUZIONE — pattern coordinati stile collage:
+- fillShapeWithImage ramo group: cover sul bounding (gw×gh, spazio non
+  scalato), base centrata; per ogni figlio non-image:
+  patternTransform = [s/sx, 0, 0, s/sy, (baseTx−offX)/sx, (baseTy−offY)/sy]
+  con offX = child.left + gw/2 (figli relativi al CENTRO del gruppo,
+  pattern ancorato al top-left del box del figlio). Figlio scalato →
+  divisione per sx/sy compensa. Figlio ruotato: la fetta ruota con lui
+  (limite noto, raro). __prevFill sui figli per il ripristino.
+- startImageShift RISCRITTO su astrazione unica: targets[] + base
+  {s, tx, ty} nello spazio contenitore, RICOSTRUITA dal primo pattern
+  (s = t0[0]·sx0, tx = t0[4]·sx0 + offX0) → zero stato extra da
+  serializzare, sopravvive a save/reload. La shape singola è il caso
+  con offset 0/scala 1 → comportamento IDENTICO a prima (regressione
+  coperta). clampBase su [gw − imgW·s, 0]; applyAll() proietta su tutti.
+- zoomShapeImage ora usa state.base/clampBase/applyAll → un solo codice
+  per forma e gruppo. clearShapeImageFill ramo group (tutti i figli).
+- Context menu: condizione "ha immagine dentro" estesa al gruppo
+  (pattern nei FIGLI, non sul gruppo).
+Test 13/13 (test_groupimg.js): base identica sui figli (−35 == −35),
+prova VISIVA gradiente rosso→blu che attraversa il gruppo (pixel
+campionati dal lowerCanvas ×devicePixelRatio), pan reale col mouse
++35/+35, zoom coerente, clear → colori originali, regressione singola.
+Screenshot collage (cerchio=cielo, stella=colline, rettangolo=sole).
+Build 658kB. Commit a07f893.
