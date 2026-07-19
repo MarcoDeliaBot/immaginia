@@ -219,6 +219,20 @@ Rilevanza Immaginia (2 usi):
   tipografia/palette/gerarchia, non le macrostrutture web).
 Dettaglio in CONTINUA 65ª.
 
+### 🛠️ impeccable (Paul Bakaus) — SKILL anti-AI-slop + CLI (19/7, analizzato)
+Apache 2.0, **47.7k★**, v3.9.1 MATURO. Stessa famiglia di hallmark ma con
+MOTORE DETERMINISTICO: **CLI `npx impeccable detect --json`** (41 detector,
+no API key, CI-able) + 23 comandi + PRODUCT.md/DESIGN.md. Costruisce sulla
+frontend-design skill di Anthropic.
+Rilevanza Immaginia:
+- ⬜ **[strumento]** la CLI = audit di design OGGETTIVO per pagine vetrina/
+  dashboard (più actionable di hallmark). Vale l'installazione.
+- ⬜ **[ispirazione]** i 41 detector → futuro QC design in Magic Design.
+⚠️ CAVEAT: bolla "purple gradients"/"Inter" come slop, ma il nostro primary
+#7C3AED viola è BRAND → consigliere, non giudice. E resta UI-web, non
+graphic-design. vs hallmark: più maturo + CLI; si completano (audit vs
+generazione). Se uno solo → impeccable. Dettaglio in CONTINUA 67ª.
+
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner

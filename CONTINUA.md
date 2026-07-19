@@ -2410,3 +2410,38 @@ Fuori dalla build Next (niente src/public) → zero impatto sul sito.
 USO CONCORDATO (65ª): con GIUDIZIO — per landing/sito/pagine vetrina e
 per rifiniture tipografia/gerarchia; l'EDITOR resta Canva-like familiare.
 Quando Marco dice "usa hallmark" su un lavoro UI, leggo SKILL.md e applico.
+
+## Analisi registrata (19/7, sessantasettesima) — pbakaus/impeccable
+Marco: "Studia e dimmi cosa ne pensi" su github.com/pbakaus/impeccable
+(Paul Bakaus, ex-Google, figura frontend di peso; c'è pure un pezzo a16z).
+VERIFICATO: **Apache 2.0** ✓, **47.7k★** (4× hallmark!), v3.9.1, 895 commit,
+36 contributori → MATURO, production-ready. Stessa CATEGORIA di hallmark
+(design skill anti-AI-slop per agenti: Claude Code/Cursor/Copilot/Gemini/
+Codex…) MA con un pezzo in più decisivo: un **MOTORE DETERMINISTICO**.
+- **CLI senza API key**: `npx impeccable detect src/` (dir/HTML/URL) +
+  `--fast --json` → **linter di design che sputa JSON**, ripetibile, CI-able.
+  41 detector deterministici: side-tab borders, PURPLE GRADIENTS, bounce
+  easing, dark glows (slop) + line length, cramped padding, small touch
+  targets, skipped headings, "Inter for everything", gray-on-color.
+- 23 comandi /impeccable (craft, audit, polish, critique, animate, typeset,
+  layout, colorize, live…). Genera PRODUCT.md/DESIGN.md. Costruisce sulla
+  frontend-design skill di Anthropic. Install CC: `/plugin marketplace add
+  pbakaus/impeccable` o `cp -r dist/claude-code/.claude your-project/`.
+IMPECCABLE vs HALLMARK (appena installata): stessa idea, ma impeccable è
+più MATURO (47.7k vs 12.3k, v3.9.1 vs no-release), Apache vs MIT, e ha la
+CLI DETERMINISTICA che hallmark non ha. hallmark è più leggero/varietà-
+strutturale. SOVRAPPOSTI → rischio rumore/conflitto se attivi insieme.
+CAVEAT CONCRETO E ONESTO: impeccable bolla "purple gradients" e "Inter for
+everything" come slop — ma il nostro primary è **#7C3AED viola "magia"**
+(brand!). → usarlo come CONSIGLIERE, non giudice: il viola è IDENTITÀ, non
+slop. E resta tarato su UI WEB, non graphic-design (poster/social).
+RILEVANZA IMMAGINIA — due usi (come hallmark ma più forte il #1):
+1. **Strumento sviluppo**: la CLI = audit di design OGGETTIVO su pagine
+   vetrina/dashboard. Più actionable di hallmark (deterministico, JSON, CI).
+2. **Ispirazione**: i 41 detector = spunti per un futuro "controllo qualità
+   design" dentro Magic Design (contrasto/tipografia/spacing). Apache 2.0
+   permette di ispirarsi/riusare.
+MIO PARERE (in attesa Marco): se tenerne UNO oggi → impeccable (maturità +
+CLI + Apache). Ma si COMPLETANO: impeccable = audit/linting, hallmark =
+generazione con varietà. Vale l'installazione, soprattutto per la CLI.
+Nessun codice toccato: solo studio + memoria.
