@@ -34,8 +34,8 @@ import { Hint } from "@/components/hint";
 import { cn } from "@/lib/utils";
 import { t, useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
-import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
+import { SliderField } from "@/features/editor/components/slider-field";
 
 interface PropertiesPanelProps {
   editor: Editor | undefined;
@@ -554,20 +554,16 @@ export const PropertiesPanel = ({
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h4 className="text-[13px] font-semibold text-slate-700">
-                {t("toolbar.opacity")}
-              </h4>
-              <span className="text-xs text-muted-foreground">{opacity}%</span>
-            </div>
-            <Slider
-              value={[opacity]}
+            <SliderField
+              label={t("toolbar.opacity")}
+              value={opacity}
               min={0}
               max={100}
-              step={1}
-              onValueChange={(v) => {
-                setOpacity(v[0]);
-                editor?.changeOpacity(v[0] / 100);
+              suffix="%"
+              testid="opacity-input"
+              onChange={(v) => {
+                setOpacity(v);
+                editor?.changeOpacity(v / 100);
               }}
             />
           </div>
@@ -970,74 +966,10 @@ export const PropertiesPanel = ({
   );
 };
 
-// ── Campo con SLIDER + INPUT NUMERICO editabile (Marco 18/7: "poter
-// impostare manualmente i vari parametri"). Il testo si può digitare a mano
-// (stato locale mentre si scrive, così "1." e "1.16" non vengono spezzati),
-// resta clampato tra min e max, e lo slider e l'input restano sincronizzati.
-const SliderField = ({
-  label,
-  value,
-  min,
-  max,
-  step = 1,
-  decimals = 0,
-  onChange,
-  onCommit,
-  testid,
-}: {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  step?: number;
-  decimals?: number;
-  onChange: (v: number) => void;
-  onCommit: () => void;
-  testid?: string;
-}) => {
-  const [editing, setEditing] = useState<string | null>(null);
-  const fmt = (v: number) => (decimals ? v.toFixed(decimals) : String(Math.round(v)));
-  const shown = editing ?? fmt(value);
-  const apply = (raw: string) => {
-    setEditing(raw);
-    const n = Number(raw.replace(",", "."));
-    if (raw.trim() !== "" && !Number.isNaN(n)) {
-      onChange(Math.max(min, Math.min(max, n)));
-    }
-  };
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] text-muted-foreground">{label}</span>
-        <input
-          type="text"
-          inputMode="decimal"
-          data-testid={testid}
-          value={shown}
-          onFocus={() => setEditing(fmt(value))}
-          onChange={(e) => apply(e.target.value)}
-          onBlur={() => {
-            setEditing(null);
-            onCommit();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-          }}
-          className="w-16 text-right text-[13px] tabular-nums rounded-md border px-2 py-1 outline-none focus:border-primary/50"
-        />
-      </div>
-      <Slider
-        value={[value]}
-        min={min}
-        max={max}
-        step={step}
-        onValueChange={(v) => onChange(v[0])}
-        onValueCommit={onCommit}
-      />
-    </div>
-  );
-};
-
+// SliderField (slider + input digitabile) ora vive in slider-field.tsx ed è
+// condiviso da tutto il programma. AdjSlider = SliderField con default
+// -100..100: OGNI regolazione (luminosità, contrasto, ombra, angoli…) si può
+// anche DIGITARE a mano (Marco 19/7: "tutti i dati di aggiustamento").
 const AdjSlider = ({
   label,
   value,
@@ -1045,6 +977,7 @@ const AdjSlider = ({
   onCommit,
   min = -100,
   max = 100,
+  testid,
 }: {
   label: string;
   value: number;
@@ -1052,21 +985,17 @@ const AdjSlider = ({
   onCommit: () => void;
   min?: number;
   max?: number;
+  testid?: string;
 }) => (
-  <div className="space-y-1">
-    <div className="flex items-center justify-between">
-      <span className="text-[13px] text-muted-foreground">{label}</span>
-      <span className="text-[13px] text-muted-foreground tabular-nums">{value}</span>
-    </div>
-    <Slider
-      value={[value]}
-      min={min}
-      max={max}
-      step={1}
-      onValueChange={(v) => onChange(v[0])}
-      onValueCommit={onCommit}
-    />
-  </div>
+  <SliderField
+    label={label}
+    value={value}
+    min={min}
+    max={max}
+    onChange={onChange}
+    onCommit={onCommit}
+    testid={testid}
+  />
 );
 
 const ALIGN_ACTIONS: {

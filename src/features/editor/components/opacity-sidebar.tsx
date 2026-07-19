@@ -11,7 +11,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
-import { Slider } from "@/components/ui/slider";
+import { SliderField } from "@/features/editor/components/slider-field";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface OpacitySidebarProps {
@@ -59,12 +59,14 @@ export const OpacitySidebar = ({
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
-          <Slider
-            value={[opacity]}
-            onValueChange={(values) => onChange(values[0])}
-            max={1}
+          {/* percentuale 0-100 digitabile (Marco 19/7), applicata come 0-1 */}
+          <SliderField
+            label={t("opacity.title")}
+            value={Math.round(opacity * 100)}
             min={0}
-            step={0.01}
+            max={100}
+            suffix="%"
+            onChange={(v) => onChange(v / 100)}
           />
         </div>
       </ScrollArea>

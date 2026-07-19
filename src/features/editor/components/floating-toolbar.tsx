@@ -27,7 +27,7 @@ import { removeBackground } from "@/lib/remove-bg";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
-import { Slider } from "@/components/ui/slider";
+import { SliderField } from "@/features/editor/components/slider-field";
 
 interface FloatingToolbarProps {
   editor: Editor | undefined;
@@ -376,16 +376,18 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               <RxTransparencyGrid className="size-3.5" />
             </Btn>
             {openPopover === "opacity" && (
-              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-36 z-[51]", popSide)}>
-                <Slider
-                  value={[opacity]}
-                  onValueChange={(v) => {
-                    setOpacity(v[0]);
-                    editor?.changeOpacity(v[0]);
-                  }}
-                  max={1}
+              <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-48 z-[51]", popSide)}>
+                {/* percentuale digitabile anche qui (Marco 19/7) */}
+                <SliderField
+                  label={t("toolbar.opacity")}
+                  value={Math.round(opacity * 100)}
                   min={0}
-                  step={0.01}
+                  max={100}
+                  suffix="%"
+                  onChange={(v) => {
+                    setOpacity(v / 100);
+                    editor?.changeOpacity(v / 100);
+                  }}
                 />
               </div>
             )}

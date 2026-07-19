@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Crown, Home, MessageCircleQuestion } from "lucide-react";
+import { Clapperboard, CreditCard, Crown, Home, MessageCircleQuestion } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
@@ -54,6 +54,9 @@ export const SidebarRoutes = () => {
       )}
       <ul className="flex flex-col gap-y-1 px-3">
         <SidebarItem href="/dashboard" icon={Home} label={t("dash.home")} isActive={pathname === "/dashboard"} />
+        {/* Studio Video V1 (Marco 19/7: "dove sta la parte di Video?" —
+            era live su /video ma senza porta d'ingresso visibile) */}
+        <SidebarItem href="/video" icon={Clapperboard} label={t("dash.video")} isActive={pathname === "/video"} />
       </ul>
       <div className="px-3">
         <Separator />
@@ -61,7 +64,7 @@ export const SidebarRoutes = () => {
       <ul className="flex flex-col gap-y-1 px-3">
         <SidebarItem href={pathname} icon={CreditCard} label={t("dash.billing")} onClick={onClick} />
         <SidebarItem
-          href="mailto:support@example.com"
+          href="mailto:info@immaginia.com"
           icon={MessageCircleQuestion}
           label={t("dash.support")}
         />

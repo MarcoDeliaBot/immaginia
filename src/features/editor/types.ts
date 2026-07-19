@@ -449,6 +449,8 @@ export interface Editor {
   addStyledLine: (styleId: string) => void;
   // Elements decorativi (blob, onde, coriandoli, badge, splash, angoli)
   addDecorElement: (id: string) => void;
+  // Frecce vettoriali originali (Marco 19/7)
+  addArrowElement: (id: string) => void;
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;

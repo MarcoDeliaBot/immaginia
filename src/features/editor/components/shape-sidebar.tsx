@@ -72,6 +72,7 @@ import {
   FaPaintBrush,
 } from "react-icons/fa";
 import {
+  ArrowBigRight,
   BarChart3,
   ChevronLeft,
   Hexagon,
@@ -102,6 +103,11 @@ import {
   DECOR_CATALOG,
   DecorDef,
 } from "@/features/editor/utils/decor";
+import {
+  ARROW_CATALOG,
+  ARROW_KEYWORDS,
+  ArrowDef,
+} from "@/features/editor/utils/arrows";
 import { STICKERS } from "@/features/editor/data/stickers";
 import {
   FRAME_CATALOG,
@@ -145,7 +151,7 @@ const ICON_LABELS = [
 ];
 
 // ── "Usati di recente": memoria locale del browser (max 10) ─────────────────
-type RecentKind = "basic" | "shape" | "line" | "icon" | "decor" | "sticker";
+type RecentKind = "basic" | "shape" | "line" | "icon" | "decor" | "sticker" | "arrowel";
 type RecentItem = { k: RecentKind; id: string };
 const RECENT_KEY = "imm-recent-elements";
 const loadRecents = (): RecentItem[] => {
@@ -167,6 +173,17 @@ const DecorPrev = ({ def }: { def: DecorDef }) => (
     {def.paths.map((p, i) => (
       <path key={i} d={p.d} fill={p.fill ?? def.defaultFill} />
     ))}
+  </svg>
+);
+
+// Anteprima freccia (Marco 19/7) — currentColor: eredita il colore del testo
+const ArrowPrev = ({ def }: { def: ArrowDef }) => (
+  <svg
+    viewBox={`-6 -6 ${def.w + 12} ${def.h + 12}`}
+    className="h-full w-full"
+    preserveAspectRatio="xMidYMid meet"
+  >
+    <path d={def.d} fill="currentColor" />
   </svg>
 );
 
@@ -303,6 +320,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 type ElemView =
   | null
   | "shapes"
+  | "arrows"
   | "lines"
   | "icons"
   | "decor"
@@ -383,6 +401,10 @@ export const ShapeSidebar = ({
     editor?.addDecorElement(id);
     rec("decor", id);
   };
+  const addArrowEl = (id: string) => {
+    editor?.addArrowElement(id);
+    rec("arrowel", id);
+  };
   const addSticker = async (file: string) => {
     try {
       const res = await fetch(`/stickers/${file}`);
@@ -460,6 +482,12 @@ export const ShapeSidebar = ({
       decorWords[d.category].includes(qq) ||
       "decor decori decoration".includes(qq),
   );
+  const arrowMatches = ARROW_CATALOG.filter(
+    (a) =>
+      !qq ||
+      a.id.replace(/-/g, " ").includes(qq) ||
+      ARROW_KEYWORDS.includes(qq),
+  );
   const stickerMatches = STICKERS.filter(
     (s) =>
       !qq ||
@@ -479,6 +507,7 @@ export const ShapeSidebar = ({
   // Card categorie (home) — colori pastello alla Canva
   const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
     { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
+    { k: "arrows", label: "shapes.cat.arrows", icon: ArrowBigRight, tile: "bg-orange-100 text-orange-700" },
     { k: "lines", label: "shapes.cat.lines", icon: MoveRight, tile: "bg-sky-100 text-sky-700" },
     { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
     { k: "decor", label: "shapes.cat.decor", icon: Sparkles, tile: "bg-fuchsia-100 text-fuchsia-700" },
@@ -539,6 +568,15 @@ export const ShapeSidebar = ({
       return (
         <button className={cls} onClick={() => addDecor(r.id)} aria-label={r.id}>
           <DecorPrev def={def} />
+        </button>
+      );
+    }
+    if (r.k === "arrowel") {
+      const def = ARROW_CATALOG.find((a) => a.id === r.id);
+      if (!def) return null;
+      return (
+        <button className={cls} onClick={() => addArrowEl(r.id)} aria-label={r.id}>
+          <ArrowPrev def={def} />
         </button>
       );
     }
@@ -808,6 +846,29 @@ export const ShapeSidebar = ({
                   className="aspect-square border rounded-md p-2 hover:border-primary/60 hover:bg-primary/5 transition text-[#453F5C]"
                 >
                   <Icon className="h-full w-full" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── FRECCE (Marco 19/7: 23 frecce vettoriali originali) ── */}
+        {showSection("arrows") && arrowMatches.length > 0 && (
+          <div data-testid="arrows-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.arrows")}</SectionTitle>
+            </div>
+            <div className="grid grid-cols-3 gap-2 p-4 pt-2">
+              {arrowMatches.map((def) => (
+                <button
+                  key={def.id}
+                  type="button"
+                  aria-label={def.id}
+                  data-arrow-id={def.id}
+                  onClick={() => addArrowEl(def.id)}
+                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2.5 text-[#1A1533] flex items-center"
+                >
+                  <ArrowPrev def={def} />
                 </button>
               ))}
             </div>

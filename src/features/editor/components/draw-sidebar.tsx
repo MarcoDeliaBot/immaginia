@@ -12,8 +12,7 @@ import { ColorPicker } from "@/features/editor/components/color-picker";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
-import { Label } from "@/components/ui/label";
-import { Slider } from "@/components/ui/slider";
+import { SliderField } from "@/features/editor/components/slider-field";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface DrawSidebarProps {
@@ -57,12 +56,13 @@ export const DrawSidebar = ({
       />
       <ScrollArea>
         <div className="p-4 space-y-6 border-b">
-          <Label className="text-sm">
-            {t("draw.size")}
-          </Label>
-          <Slider
-            value={[widthValue]}
-            onValueChange={(values) => onWidthChange(values[0])}
+          {/* digitabile a mano (Marco 19/7) */}
+          <SliderField
+            label={t("draw.size")}
+            value={widthValue}
+            min={1}
+            max={100}
+            onChange={onWidthChange}
           />
         </div>
         <div className="p-4 space-y-6">

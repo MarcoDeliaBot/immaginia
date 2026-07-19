@@ -55,6 +55,7 @@ import {
   LineMarker,
 } from "@/features/editor/utils/shapes";
 import { DECOR_CATALOG } from "@/features/editor/utils/decor";
+import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
 import {
   getFrameDef,
   FRAME_PLACEHOLDER_FILL,
@@ -2108,6 +2109,17 @@ const buildEditor = ({
       } else {
         object = new fabric.Group(parts, { name: "decor" });
       }
+      addToCanvas(object);
+    },
+    // ── Frecce vettoriali originali (Marco 19/7): un path = un oggetto,
+    // ricolorabile come qualsiasi forma ─────────────────────────────────────
+    addArrowElement: (id: string) => {
+      const def = ARROW_CATALOG.find((a) => a.id === id);
+      if (!def) return;
+      const object = new fabric.Path(def.d, {
+        fill: ARROW_FILL,
+        name: "decor",
+      });
       addToCanvas(object);
     },
     // ── Linee e frecce con terminali (#75) ────────────────────────────────

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
+import { SliderField } from "@/features/editor/components/slider-field";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface StrokeWidthSidebarProps {
@@ -56,12 +56,13 @@ export const StrokeWidthSidebar = ({
       />
       <ScrollArea>
         <div className="p-4 space-y-4 border-b">
-          <Label className="text-sm">
-            {t("strokeWidth.width")}
-          </Label>
-          <Slider
-            value={[widthValue]}
-            onValueChange={(values) => onChangeStrokeWidth(values[0])}
+          {/* digitabile a mano (Marco 19/7) */}
+          <SliderField
+            label={t("strokeWidth.width")}
+            value={widthValue}
+            min={0}
+            max={100}
+            onChange={onChangeStrokeWidth}
           />
         </div>
         <div className="p-4 space-y-4 border-b">

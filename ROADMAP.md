@@ -196,14 +196,17 @@ Follow-up registrati: più pack icone (Bs/Fa/Md via react-icons, stessa
 lazy-lib dei Tabler) · self-host già completo, nessun CDN residuo OCR.
 
 ### 🎬 STUDIO VIDEO — V1 LIVE (18/7, risposta a "dove sta la parte Video?")
-**/video** (pubblica, anche card "Video" nella dashboard): taglio senza
-ricodifica (-c copy, istantaneo e senza perdita), estrazione audio
-(m4a/ogg secondo il contenitore), cattura fotogramma PNG. Motore
-ffmpeg.wasm SELF-HOSTATO in /public/ffmpeg (zero CDN, pattern OCR; worker
-nativo via classWorkerURL fuori da webpack). 100% locale nel browser: il
-video non viene MAI caricato — punto di forza vs Canva.
+**www.immaginia.com/video** — dal 19/7 con voce "Studio Video" nella
+SIDEBAR della dashboard (prima era live ma senza porta d'ingresso: Marco
+non la trovava). Taglio senza ricodifica (-c copy, istantaneo e senza
+perdita), estrazione audio (m4a/ogg secondo il contenitore), cattura
+fotogramma PNG. Motore ffmpeg.wasm SELF-HOSTATO in /public/ffmpeg (zero
+CDN; worker nativo via classWorkerURL fuori da webpack). 100% locale nel
+browser: il video non viene MAI caricato — punto di forza vs Canva.
 **V2 (da OpenCut, MIT — repo registrato)**: timeline multi-traccia,
 split/join, transizioni, testi sul video, export con ricodifica.
+QUANDO: subito dopo la chiusura di Fase 4 (PaddleOCR/Real-ESRGAN) — è la
+prima voce dell'ordine M6 (Video V2 → Code → Siti).
 
 ### 💻 IMMAGINIA CODE + 🌐 SITO WEB (open-design — VERIFICATO 18/7)
 nexu-io/open-design = **Apache 2.0 ✓ (codice riusabile)**, molto attivo
@@ -214,6 +217,10 @@ AI (OpenRouter :free) + editor codice con anteprima live; (b) **Siti
 web** = pubblicazione di un progetto multi-pagina come sito (dominio
 immaginia.com già pronto); (c) idea HyperFrames (HTML→MP4) per motion
 graphics nello Studio Video V2. Ordine M6: Video V2 → Code → Siti.
+QUANDO (chiesto da Marco 19/7): dopo Video V2. Prima vengono le richieste
+già registrate (feedback online, NOTE, log attività, AI assistente) e la
+chiusura di Fase 4 — poi M6 nell'ordine sopra. Non è dimenticato: è in
+coda con posto assegnato.
 
 ### ✍️ CONTROLLO ORTOGRAFICO ✅ (18/7 — era la priorità dichiarata)
 Bilingue IT/EN self-hostato (IT: 123k parole MIT per frequenza + motore

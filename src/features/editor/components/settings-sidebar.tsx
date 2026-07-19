@@ -442,7 +442,7 @@ const LanguageDropdown = ({
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center gap-2 rounded-xl border px-3 h-11 text-[14px] hover:border-primary/50 transition"
       >
-        <span aria-hidden className="text-[17px]">{current.flag}</span>
+        <FlagImg src={current.flagSrc} />
         <span className="flex-1 text-left font-medium">{current.label}</span>
         <ChevronDown
           className={cn("size-4 text-muted-foreground transition", open && "rotate-180")}
@@ -453,7 +453,7 @@ const LanguageDropdown = ({
           data-testid="lang-menu"
           className="absolute z-50 left-0 right-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-xl border bg-white shadow-xl p-1.5"
         >
-          {LANGUAGES.map(({ code, label, flag }) => (
+          {LANGUAGES.map(({ code, label, flagSrc }) => (
             <button
               key={code}
               type="button"
@@ -469,7 +469,7 @@ const LanguageDropdown = ({
                   : "hover:bg-slate-100",
               )}
             >
-              <span aria-hidden className="text-[17px]">{flag}</span>
+              <FlagImg src={flagSrc} />
               <span className="flex-1">{label}</span>
               {lang === code && <Check className="size-4 text-primary" />}
             </button>
@@ -479,3 +479,18 @@ const LanguageDropdown = ({
     </div>
   );
 };
+
+// Bandierina SVG self-host (le emoji bandiera su Windows NON si vedono —
+// Marco 19/7). 4:3, angoli arrotondati, bordo leggero per le bandiere
+// con fondo chiaro/bianco.
+const FlagImg = ({ src }: { src: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    src={src}
+    alt=""
+    aria-hidden
+    className="w-[22px] h-[16.5px] rounded-[3px] object-cover ring-1 ring-black/10 shrink-0"
+    loading="lazy"
+    draggable={false}
+  />
+);

@@ -16,7 +16,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
+import { SliderField } from "@/features/editor/components/slider-field";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface MagicEraserSidebarProps {
@@ -298,18 +298,15 @@ export const MagicEraserSidebar = ({
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-[13px] text-muted-foreground">
-                  {t("magicEraser.brush")}
-                </label>
-                <span className="text-[13px] text-muted-foreground">{brush}px</span>
-              </div>
-              <Slider
-                value={[brush]}
+              {/* digitabile a mano (Marco 19/7) */}
+              <SliderField
+                label={t("magicEraser.brush")}
+                value={brush}
                 min={8}
                 max={80}
                 step={2}
-                onValueChange={(v) => setBrush(v[0])}
+                suffix="px"
+                onChange={setBrush}
               />
             </div>
 

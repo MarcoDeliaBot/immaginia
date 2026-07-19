@@ -56,31 +56,34 @@ const LOADERS: Record<Exclude<Lang, "en">, () => Promise<Dict>> = {
 
 const SUPPORTED: Lang[] = ["en", ...(Object.keys(LOADERS) as Exclude<Lang, "en">[])];
 
-// Elenco per lo switch (endonimo + bandiera). ca/eu non hanno una bandiera
-// emoji ufficiale (lingue regionali) → globo, l'etichetta le identifica.
-export const LANGUAGES: { code: Lang; label: string; flag: string }[] = [
-  { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "it", label: "Italiano", flag: "🇮🇹" },
-  { code: "es", label: "Español", flag: "🇪🇸" },
-  { code: "fr", label: "Français", flag: "🇫🇷" },
-  { code: "de", label: "Deutsch", flag: "🇩🇪" },
-  { code: "pt", label: "Português", flag: "🇵🇹" },
-  { code: "nl", label: "Nederlands", flag: "🇳🇱" },
-  { code: "pl", label: "Polski", flag: "🇵🇱" },
-  { code: "ro", label: "Română", flag: "🇷🇴" },
-  { code: "el", label: "Ελληνικά", flag: "🇬🇷" },
-  { code: "sv", label: "Svenska", flag: "🇸🇪" },
-  { code: "cs", label: "Čeština", flag: "🇨🇿" },
-  { code: "sq", label: "Shqip", flag: "🇦🇱" },
-  { code: "fi", label: "Suomi", flag: "🇫🇮" },
-  { code: "ru", label: "Русский", flag: "🇷🇺" },
-  { code: "be", label: "Беларуская", flag: "🇧🇾" },
-  { code: "uk", label: "Українська", flag: "🇺🇦" },
-  { code: "hu", label: "Magyar", flag: "🇭🇺" },
-  { code: "bg", label: "Български", flag: "🇧🇬" },
-  { code: "ca", label: "Català", flag: "🌐" },
-  { code: "eu", label: "Euskara", flag: "🌐" },
-  { code: "da", label: "Dansk", flag: "🇩🇰" },
+// Elenco per lo switch (endonimo + bandiera).
+// flagSrc: bandierine SVG self-host in /public/flags (da flag-icons, MIT) —
+// le emoji bandiera su WINDOWS non si vedono (appaiono le sigle "IT" "FR"),
+// segnalato da Marco 19/7. L'emoji resta come fallback testuale.
+// ca/eu usano le bandiere regionali vere (senyera e ikurriña: es-ct, es-pv).
+export const LANGUAGES: { code: Lang; label: string; flag: string; flagSrc: string }[] = [
+  { code: "en", label: "English", flag: "🇬🇧", flagSrc: "/flags/gb.svg" },
+  { code: "it", label: "Italiano", flag: "🇮🇹", flagSrc: "/flags/it.svg" },
+  { code: "es", label: "Español", flag: "🇪🇸", flagSrc: "/flags/es.svg" },
+  { code: "fr", label: "Français", flag: "🇫🇷", flagSrc: "/flags/fr.svg" },
+  { code: "de", label: "Deutsch", flag: "🇩🇪", flagSrc: "/flags/de.svg" },
+  { code: "pt", label: "Português", flag: "🇵🇹", flagSrc: "/flags/pt.svg" },
+  { code: "nl", label: "Nederlands", flag: "🇳🇱", flagSrc: "/flags/nl.svg" },
+  { code: "pl", label: "Polski", flag: "🇵🇱", flagSrc: "/flags/pl.svg" },
+  { code: "ro", label: "Română", flag: "🇷🇴", flagSrc: "/flags/ro.svg" },
+  { code: "el", label: "Ελληνικά", flag: "🇬🇷", flagSrc: "/flags/gr.svg" },
+  { code: "sv", label: "Svenska", flag: "🇸🇪", flagSrc: "/flags/se.svg" },
+  { code: "cs", label: "Čeština", flag: "🇨🇿", flagSrc: "/flags/cz.svg" },
+  { code: "sq", label: "Shqip", flag: "🇦🇱", flagSrc: "/flags/al.svg" },
+  { code: "fi", label: "Suomi", flag: "🇫🇮", flagSrc: "/flags/fi.svg" },
+  { code: "ru", label: "Русский", flag: "🇷🇺", flagSrc: "/flags/ru.svg" },
+  { code: "be", label: "Беларуская", flag: "🇧🇾", flagSrc: "/flags/by.svg" },
+  { code: "uk", label: "Українська", flag: "🇺🇦", flagSrc: "/flags/ua.svg" },
+  { code: "hu", label: "Magyar", flag: "🇭🇺", flagSrc: "/flags/hu.svg" },
+  { code: "bg", label: "Български", flag: "🇧🇬", flagSrc: "/flags/bg.svg" },
+  { code: "ca", label: "Català", flag: "🌐", flagSrc: "/flags/es-ct.svg" },
+  { code: "eu", label: "Euskara", flag: "🌐", flagSrc: "/flags/es-pv.svg" },
+  { code: "da", label: "Dansk", flag: "🇩🇰", flagSrc: "/flags/dk.svg" },
 ];
 
 const detectInitial = (): Lang => {

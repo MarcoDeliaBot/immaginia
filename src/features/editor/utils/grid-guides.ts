@@ -178,6 +178,10 @@ export const initGridGuides = (
   // misure di distanza correnti (#153) — riferimento vivo esposto per i test
   const meas: Measure[] = [];
   (canvas as any).__measures = meas;
+  // badge con la POSIZIONE della guida mentre la trascini (Marco 19/7):
+  // coordinate del foglio, come i righelli (0 = bordo alto/sinistro).
+  const guideBadge = { active: false, x: 0, y: 0, label: "" };
+  (canvas as any).__guideBadge = guideBadge;
 
   /** Vicino più prossimo per ciascun lato del target (fallback: bordi foglio). */
   const findNeighbors = (t: fabric.Object, ws: fabric.Object) => {
@@ -322,16 +326,15 @@ export const initGridGuides = (
       ctx.restore();
     }
 
-    // — badge dei gradi mentre ruoti ("42°"), vicino al cursore
-    if (rot.active) {
-      const label = `${rot.angle}°`;
+    // — pillola con testo vicino al cursore (badge gradi e badge guida)
+    const drawPill = (label: string, px: number, py: number, fill: string) => {
       const fs = 12 / zoom;
       ctx.font = `600 ${fs}px Inter, system-ui, sans-serif`;
       const tw = ctx.measureText(label).width;
       const padX = 7 / zoom;
       const bh = 20 / zoom;
-      const bx = rot.x + 16 / zoom;
-      const by = rot.y - 30 / zoom;
+      const bx = px + 16 / zoom;
+      const by = py - 30 / zoom;
       const bw = tw + padX * 2;
       const r = 6 / zoom;
 
@@ -342,12 +345,20 @@ export const initGridGuides = (
       ctx.arcTo(bx, by + bh, bx, by, r);
       ctx.arcTo(bx, by, bx + bw, by, r);
       ctx.closePath();
-      ctx.fillStyle = "rgba(26,21,51,0.92)";
+      ctx.fillStyle = fill;
       ctx.fill();
 
       ctx.fillStyle = "#FFFFFF";
       ctx.textBaseline = "middle";
       ctx.fillText(label, bx + padX, by + bh / 2);
+    };
+
+    // — badge dei gradi mentre ruoti ("42°"), vicino al cursore
+    if (rot.active) drawPill(`${rot.angle}°`, rot.x, rot.y, "rgba(26,21,51,0.92)");
+
+    // — badge con la posizione della guida mentre la trascini (Marco 19/7)
+    if (guideBadge.active) {
+      drawPill(guideBadge.label, guideBadge.x, guideBadge.y, SMART_COLOR);
     }
 
     // — linee magenta della calamita (guide intelligenti)
@@ -442,7 +453,26 @@ export const initGridGuides = (
 
     const t = e.target;
     const ws = opts.getWorkspace();
-    if (!t || !ws || isGuide(t)) return;
+    if (!t || !ws) return;
+
+    // Trascini una GUIDA → mostra la sua posizione numerica (px del foglio,
+    // 0 al bordo come sui righelli), vicino al cursore. Richiesta Marco 19/7.
+    if (isGuide(t)) {
+      const wr = wsRect(ws);
+      const c = t.getCenterPoint();
+      const p = (e as any).pointer;
+      if (guideOrientation(t) === "v") {
+        guideBadge.label = String(Math.round(c.x - wr.left));
+        guideBadge.x = c.x;
+        guideBadge.y = p ? p.y : wr.top + 40;
+      } else {
+        guideBadge.label = String(Math.round(c.y - wr.top));
+        guideBadge.x = p ? p.x : wr.left + 40;
+        guideBadge.y = c.y;
+      }
+      guideBadge.active = true;
+      return;
+    }
 
     // Ctrl/Cmd premuto → calamita momentaneamente spenta
     const ev = e.e as MouseEvent | undefined;
@@ -785,11 +815,18 @@ export const initGridGuides = (
   };
 
   const onMouseUp = () => {
-    if (active.v.length || active.h.length || rot.active || meas.length) {
+    if (
+      active.v.length ||
+      active.h.length ||
+      rot.active ||
+      meas.length ||
+      guideBadge.active
+    ) {
       active.v = [];
       active.h = [];
       meas.length = 0;
       rot.active = false;
+      guideBadge.active = false;
       canvas.requestRenderAll();
     }
   };
