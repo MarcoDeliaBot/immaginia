@@ -148,6 +148,21 @@ senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
 "letti"; risposta diretta via email dal pannello (dopo SMTP).
 
+### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil (19/7) — analizzati
+Due repo MIT studiati e verificati su GitHub (analisi in CONTINUA 63ª):
+- **vue-fabric-editor** (7.9k★, Vue+**Fabric.js = nostro motore**): miniera
+  IMMEDIATA, algoritmi portabili quasi diretti (Fabric è JS, non Vue).
+  ⬜ Da prendere: **PSD import** (noi solo SVG — grande per migrare da
+  Photoshop), **barcode** (noi solo QR), **watermark**, confronto pattern
+  snapping/guide/history, modello a plugin.
+- **OpenPencil** (~6.7k★, Vue+**Skia/WASM**, clone di FIGMA non Canva,
+  early-stage): motore incompatibile → NO rewrite. ⬜ Rubare il CONCETTO:
+  **command layer serializzabile + MCP server** → Immaginia pilotabile
+  dagli agenti AI (differenziante). Noi siamo già a metà strada
+  (Editor-object + JSON_KEYS + logActivity).
+DECISIONE a Marco: restare Canva-like su Fabric, cherry-pick le feature
+mancanti, e valutare il command-layer/MCP come direzione strategica.
+
 ### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner

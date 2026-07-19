@@ -2291,3 +2291,36 @@ esempio. In demo: hint, niente textarea, post-it secondario ok, un
 pannello alla volta. Screenshot: pannello con nota "quadrato E con logo
 grande" + data + badge.
 DOPO IL DEPLOY: migrate v4 (crea project_note) + verifica 401 su GET.
+
+## Analisi registrata (19/7, sessantatreesima) — vue-fabric-editor + OpenPencil
+Marco: "Studia e dimmi cosa ne pensi" su 2 repo (candidati "miniera").
+VERIFICATO su GitHub (non a memoria):
+- **vue-fabric-editor** (ikuaitu): MIT ✓, 7.9k★, 764 commit, Vue 3 + TS +
+  **Fabric.js** (STESSO NOSTRO MOTORE). Funzioni: PSD/JSON import, PNG/SVG/
+  JSON export, livelli, gradienti, undo/redo, guide/righelli, QR/barcode,
+  watermark, filtri, i18n, architettura a PLUGIN. Maturità: maturo ma
+  RALLENTATO 2025-26 (release archiviate, "no-plugin-core", vue2 dismesso).
+  → PUNTO CHIAVE: gli algoritmi girano sull'API Fabric (JS puro), quindi
+  sono portabili QUASI diretti in React — solo il wrapping è Vue. Miniera
+  IMMEDIATA. Da prendere: PSD import (noi abbiamo solo SVG!), barcode (noi
+  solo QR), watermark, pattern snapping/guide/history da confrontare, il
+  modello a plugin per organizzare le feature.
+- **OpenPencil** (open-pencil/open-pencil): MIT ✓, ~6.6-6.9k★, Vue 3 +
+  **Skia/CanvasKit WASM** (NON Fabric) + Yoga + Yjs/WebRTC + Tauri + MCP.
+  ⚠️ È un clone di **FIGMA** (apre .fig, design-to-code JSX/Tailwind,
+  auto-layout, UI/UX per designer/dev), NON di Canva. Stato dichiarato:
+  "Active development, usable today, rough edges" = early-stage, non
+  production. → Adottare il suo motore = REWRITE totale (via Fabric): NO.
+  Ma l'IDEA ARCHITETTURALE è oro: command layer SERIALIZZABILE + MCP server
+  → l'AI invoca operazioni strutturate invece di toccare lo stato UI.
+CORREZIONI a Marco: (1) OpenPencil non è "l'alternativa ai cloni React" —
+è anch'esso VUE; nessuno dei due dà codice React diretto, il valore è
+pattern+algoritmi. (2) Canva-like (noi) vs Figma-like (OpenPencil) sono
+prodotti DIVERSI con utenti diversi: non è "più moderno", è "altro".
+MIO PARERE (in attesa decisione Marco): tenere Fabric, NON riscrivere.
+Prendere da vue-fabric-editor le feature-mancanti (PSD, barcode, watermark)
+— alto ROI, stesso motore. Da OpenPencil rubare il CONCETTO: formalizzare
+un "command layer" sopra Fabric (noi abbiamo già Editor-object + JSON_KEYS
++ logActivity = a metà strada) + un MCP server → Immaginia pilotabile dagli
+agenti. Quello sì sarebbe il differenziante ("non solo Canva con AI, ma
+documento manipolabile da agenti"). Nessun codice toccato: solo studio.
