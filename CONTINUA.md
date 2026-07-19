@@ -2093,3 +2093,33 @@ template.use con meta "page", nota sopravvive a toJSON+loadJson.
 DOPO IL DEPLOY verificare in prod (DB vero): WebFetch
 /api/admin/stats?key=imm-setup-2026 → numeri REALI per Marco.
 Per Marco: il pannello è su www.immaginia.com/admin, chiave imm-setup-2026.
+
+## Fatto (19/7, cinquantasettesima) — ANALITICA nel pannello /admin
+Marco (screenshot pannello): "Cliccando sui numeri permettermi di vedere
+l'analitica di questi numeri" — confermato con email visibili.
+- **admin.ts → GET /analytics?section=users|projects|feedback|activity**
+  (stessa chiave). TUTTO SQL RAW con try/catch indipendenti per blocco:
+  se una colonna/tabella manca torna [] e il resto arriva. Sezioni:
+  users = lista con email + progetti a testa (LEFT JOIN count) + iscrizioni
+  per giorno 30gg; projects = per giorno + formati (group width/height) +
+  top creatori + ultimi 15; feedback = per giorno + per pagina;
+  activity = per azione + per giorno + utenti più attivi (JOIN email).
+- **migrate v2**: ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "createdAt"
+  timestamp DEFAULT now(). ⚠️ SCELTA DI SICUREZZA: la colonna NON entra
+  nello schema drizzle — se ci fosse, nel gap deploy→migrate ogni SELECT
+  su user (=LOGIN) chiederebbe una colonna inesistente e il login si
+  romperebbe. La legge solo l'analitica via SQL raw con fallback (query
+  senza createdAt se la prima fallisce). I 2 utenti esistenti prendono
+  come data la migrazione (approssimazione dichiarata in UI).
+- **/admin**: le 4 card ora sono BOTTONI (ring quando aperte, chevron):
+  click → sezione analitica sotto (una alla volta, secondo click chiude,
+  risposta in cache finché non premi Aggiorna). Grafici NOSTRI zero
+  dipendenze: DayBars (30 giorni SEMPRE completi — riempio i buchi del
+  GROUP BY con zeri, tooltip per barra, totale+max nel piede) e HBars
+  (barre orizzontali proporzionali). Formati con nome umano (mappa
+  1080x1080→"Post quadrato" ecc, sconosciuti→"W × H").
+Test 16/16: email in tabella, fallback "—" senza data, una sezione alla
+volta, nomi formato, totale 30gg calcolato, ripartizioni, toggle chiusura,
+CACHE (riaprire non rifà la fetch; una chiamata per sezione in tutto).
+IN PROD dopo deploy: chiamare /api/admin/migrate (colonna nuova) e provare
+/analytics?section=projects col DB vero.

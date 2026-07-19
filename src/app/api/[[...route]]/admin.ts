@@ -47,7 +47,20 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "activity_user_idx"
         ON "activity_log" ("userId", "createdAt")
       `);
-      return c.json({ ok: true, tables: ["feedback", "activity_log"] });
+      // v2 (19/7, analitica): data d'iscrizione degli utenti. Le righe già
+      // esistenti ricevono now() (data della migrazione — approssimazione
+      // dichiarata); le nuove iscrizioni avranno la data vera dal DEFAULT.
+      // NB: la colonna NON è nello schema drizzle (il login non deve mai
+      // dipendere da una colonna che potrebbe non esserci): la legge solo
+      // l'analitica, via SQL raw con fallback.
+      await db.execute(sql`
+        ALTER TABLE "user"
+        ADD COLUMN IF NOT EXISTS "createdAt" timestamp DEFAULT now()
+      `);
+      return c.json({
+        ok: true,
+        tables: ["feedback", "activity_log", "user.createdAt"],
+      });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
@@ -109,6 +122,143 @@ const app = new Hono()
     } catch (e) {
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
     }
+  })
+  // ── ANALITICA (19/7, richiesta Marco: "cliccando sui numeri vedo
+  // l'analitica"). Una rotta, 4 sezioni. Tutto SQL raw con try/catch
+  // indipendenti: se una colonna/tabella manca, quel blocco torna vuoto
+  // e il resto arriva lo stesso. Solo letture e aggregazioni. ───────────
+  .get("/analytics", async (c) => {
+    if (c.req.query("key") !== ADMIN_KEY) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    const section = c.req.query("section") ?? "";
+    // helper: query raw → righe, o [] se fallisce (colonna/tabella assente)
+    const rows = async (q: any): Promise<any[]> => {
+      try {
+        const r: any = await db.execute(q);
+        return (r?.rows ?? r ?? []) as any[];
+      } catch {
+        return [];
+      }
+    };
+
+    if (section === "users") {
+      const [list, perDay] = await Promise.all([
+        rows(sql`
+          SELECT u."id", u."name", u."email",
+                 to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+                 count(p."id")::int AS "projects"
+          FROM "user" u
+          LEFT JOIN "project" p ON p."userId" = u."id"
+          GROUP BY u."id", u."name", u."email", u."createdAt"
+          ORDER BY "projects" DESC, u."email" ASC
+          LIMIT 200
+        `),
+        rows(sql`
+          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
+                 count(*)::int AS "n"
+          FROM "user"
+          WHERE "createdAt" > now() - interval '30 days'
+          GROUP BY 1 ORDER BY 1
+        `),
+      ]);
+      // fallback senza colonna createdAt (migrate v2 non ancora applicata)
+      const listSafe = list.length
+        ? list
+        : await rows(sql`
+            SELECT u."id", u."name", u."email", NULL AS "createdAt",
+                   count(p."id")::int AS "projects"
+            FROM "user" u
+            LEFT JOIN "project" p ON p."userId" = u."id"
+            GROUP BY u."id", u."name", u."email"
+            ORDER BY "projects" DESC
+            LIMIT 200
+          `);
+      return c.json({ ok: true, list: listSafe, perDay });
+    }
+
+    if (section === "projects") {
+      const [perDay, formats, topUsers, latest] = await Promise.all([
+        rows(sql`
+          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
+                 count(*)::int AS "n"
+          FROM "project"
+          WHERE "createdAt" > now() - interval '30 days'
+          GROUP BY 1 ORDER BY 1
+        `),
+        rows(sql`
+          SELECT "width", "height", count(*)::int AS "n"
+          FROM "project"
+          GROUP BY "width", "height"
+          ORDER BY "n" DESC
+          LIMIT 10
+        `),
+        rows(sql`
+          SELECT COALESCE(u."email", p."userId") AS "who", count(*)::int AS "n"
+          FROM "project" p
+          LEFT JOIN "user" u ON u."id" = p."userId"
+          GROUP BY 1 ORDER BY "n" DESC
+          LIMIT 10
+        `),
+        rows(sql`
+          SELECT p."name", p."width", p."height",
+                 to_char(p."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+                 COALESCE(u."email", p."userId") AS "who"
+          FROM "project" p
+          LEFT JOIN "user" u ON u."id" = p."userId"
+          ORDER BY p."createdAt" DESC
+          LIMIT 15
+        `),
+      ]);
+      return c.json({ ok: true, perDay, formats, topUsers, latest });
+    }
+
+    if (section === "feedback") {
+      const [perDay, perPage] = await Promise.all([
+        rows(sql`
+          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
+                 count(*)::int AS "n"
+          FROM "feedback"
+          WHERE "createdAt" > now() - interval '30 days'
+          GROUP BY 1 ORDER BY 1
+        `),
+        rows(sql`
+          SELECT COALESCE("page", '—') AS "page", count(*)::int AS "n"
+          FROM "feedback"
+          GROUP BY 1 ORDER BY "n" DESC
+          LIMIT 10
+        `),
+      ]);
+      return c.json({ ok: true, perDay, perPage });
+    }
+
+    if (section === "activity") {
+      const [perAction, perDay, topUsers] = await Promise.all([
+        rows(sql`
+          SELECT "action", count(*)::int AS "n"
+          FROM "activity_log"
+          GROUP BY "action" ORDER BY "n" DESC
+          LIMIT 20
+        `),
+        rows(sql`
+          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
+                 count(*)::int AS "n"
+          FROM "activity_log"
+          WHERE "createdAt" > now() - interval '30 days'
+          GROUP BY 1 ORDER BY 1
+        `),
+        rows(sql`
+          SELECT COALESCE(u."email", a."userId") AS "who", count(*)::int AS "n"
+          FROM "activity_log" a
+          LEFT JOIN "user" u ON u."id" = a."userId"
+          GROUP BY 1 ORDER BY "n" DESC
+          LIMIT 10
+        `),
+      ]);
+      return c.json({ ok: true, perAction, perDay, topUsers });
+    }
+
+    return c.json({ error: "unknown section" }, 400);
   });
 
 export default app;

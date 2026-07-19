@@ -14,6 +14,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Activity,
   BarChart3,
+  ChevronDown,
   FolderKanban,
   KeyRound,
   LogOut,
@@ -61,6 +62,119 @@ const fmtDate = (iso: string) => {
   }
 };
 
+// ── ANALITICA (19/7): tipi delle risposte /api/admin/analytics ──
+type Section = "users" | "projects" | "feedback" | "activity";
+interface DayPoint {
+  day: string;
+  n: number;
+}
+interface UsersDetail {
+  list: { id: string; name: string | null; email: string; createdAt: string | null; projects: number }[];
+  perDay: DayPoint[];
+}
+interface ProjectsDetail {
+  perDay: DayPoint[];
+  formats: { width: number; height: number; n: number }[];
+  topUsers: { who: string; n: number }[];
+  latest: { name: string; width: number; height: number; createdAt: string; who: string }[];
+}
+interface FeedbackDetail {
+  perDay: DayPoint[];
+  perPage: { page: string; n: number }[];
+}
+interface ActivityDetail {
+  perAction: { action: string; n: number }[];
+  perDay: DayPoint[];
+  topUsers: { who: string; n: number }[];
+}
+
+// nome umano dei formati più comuni (dal dialog "Nuovo design")
+const FORMAT_NAMES: Record<string, string> = {
+  "1080x1080": "Post quadrato",
+  "1080x1920": "Story / Reel",
+  "1920x1080": "Presentazione 16:9",
+  "1280x720": "Video HD",
+  "1200x630": "Link / Post FB",
+  "851x315": "Copertina FB",
+  "1500x500": "Copertina X",
+  "1128x191": "Copertina LinkedIn",
+  "794x1123": "A4 verticale",
+  "1123x794": "A4 orizzontale",
+  "900x1200": "Poster 3:4",
+  "1600x900": "Schermo 16:9",
+  "1080x1350": "Post verticale",
+};
+const formatName = (w: number, h: number) =>
+  FORMAT_NAMES[`${w}x${h}`] ?? `${w} × ${h}`;
+
+// ── Grafico a barre per giorno (30gg), zero dipendenze: solo div ──
+const DayBars = ({ data, color = "bg-primary" }: { data: DayPoint[]; color?: string }) => {
+  // riempi i giorni mancanti degli ultimi 30 (i GROUP BY saltano i vuoti)
+  const map = new Map(data.map((d) => [d.day, d.n]));
+  const days: DayPoint[] = [];
+  const today = new Date();
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    days.push({ day: key, n: map.get(key) ?? 0 });
+  }
+  const max = Math.max(1, ...days.map((d) => d.n));
+  const tot = days.reduce((s, d) => s + d.n, 0);
+  return (
+    <div>
+      <div className="flex items-end gap-[3px] h-24" data-testid="day-bars">
+        {days.map((d) => (
+          <div
+            key={d.day}
+            title={`${d.day.split("-").reverse().join("/")}: ${d.n}`}
+            className="flex-1 flex flex-col justify-end h-full"
+          >
+            <div
+              className={`${color} rounded-t-sm w-full transition-all`}
+              style={{
+                height: `${(d.n / max) * 100}%`,
+                minHeight: d.n > 0 ? "4px" : "1px",
+                opacity: d.n > 0 ? 1 : 0.15,
+              }}
+            />
+          </div>
+        ))}
+      </div>
+      <div className="mt-1.5 flex justify-between text-[12px] text-muted-foreground">
+        <span>30 giorni fa</span>
+        <span className="font-medium text-slate-700">{tot} negli ultimi 30 giorni · max {max}/giorno</span>
+        <span>oggi</span>
+      </div>
+    </div>
+  );
+};
+
+// ── Barre orizzontali per ripartizioni (azioni, formati, pagine…) ──
+const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
+  const max = Math.max(1, ...items.map((i) => i.n));
+  return (
+    <ul className="space-y-1.5">
+      {items.map((i) => (
+        <li key={i.label} className="flex items-center gap-2">
+          <span className="w-44 shrink-0 truncate text-[14px] text-slate-700" title={i.label}>
+            {i.label}
+          </span>
+          <div className="flex-1 h-5 rounded bg-slate-100 overflow-hidden">
+            <div
+              className="h-full rounded bg-primary/70"
+              style={{ width: `${Math.max(2, (i.n / max) * 100)}%` }}
+            />
+          </div>
+          <span className="w-10 shrink-0 text-right tabular-nums text-[14px] font-medium text-slate-800">
+            {i.n}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
 const AdminPage = () => {
   const [key, setKey] = useState("");
   const [input, setInput] = useState("");
@@ -69,6 +183,37 @@ const AdminPage = () => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [rows, setRows] = useState<FeedbackRow[]>([]);
   const [acts, setActs] = useState<ActivityRow[]>([]);
+  // analitica al click sulle card (19/7)
+  const [openSection, setOpenSection] = useState<Section | null>(null);
+  const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
+  const [detailLoading, setDetailLoading] = useState(false);
+
+  const toggleSection = useCallback(
+    async (s: Section, k: string) => {
+      if (openSection === s) {
+        setOpenSection(null); // secondo click: richiudi
+        return;
+      }
+      setOpenSection(s);
+      if (!detail[s]) {
+        setDetailLoading(true);
+        try {
+          const r = await fetch(
+            `/api/admin/analytics?section=${s}&key=${encodeURIComponent(k)}`,
+          );
+          if (r.ok) {
+            const j = await r.json();
+            setDetail((d) => ({ ...d, [s]: j }));
+          }
+        } catch {
+          /* rete: la sezione mostrerà "nessun dato" */
+        } finally {
+          setDetailLoading(false);
+        }
+      }
+    },
+    [openSection, detail],
+  );
 
   const load = useCallback(async (k: string) => {
     setLoading(true);
@@ -94,6 +239,7 @@ const AdminPage = () => {
       setStats(js);
       setRows(jf.data ?? []);
       setActs(ja.data ?? []);
+      setDetail({}); // Aggiorna = anche l'analitica si ricarica al prossimo click
       setKey(k);
       try {
         localStorage.setItem(KEY_STORAGE, k);
@@ -159,11 +305,11 @@ const AdminPage = () => {
     );
   }
 
-  const CARDS: { label: string; value: number | null; icon: any }[] = [
-    { label: "Utenti registrati", value: stats?.users ?? null, icon: Users },
-    { label: "Progetti", value: stats?.projects ?? null, icon: FolderKanban },
-    { label: "Feedback", value: stats?.feedback ?? null, icon: MessageSquareText },
-    { label: "Azioni loggate", value: stats?.activity ?? null, icon: BarChart3 },
+  const CARDS: { id: Section; label: string; value: number | null; icon: any }[] = [
+    { id: "users", label: "Utenti registrati", value: stats?.users ?? null, icon: Users },
+    { id: "projects", label: "Progetti", value: stats?.projects ?? null, icon: FolderKanban },
+    { id: "feedback", label: "Feedback", value: stats?.feedback ?? null, icon: MessageSquareText },
+    { id: "activity", label: "Azioni loggate", value: stats?.activity ?? null, icon: BarChart3 },
   ];
 
   return (
@@ -200,21 +346,183 @@ const AdminPage = () => {
           </div>
         </header>
 
-        {/* contatori */}
+        {/* contatori — CLICCABILI: aprono l'analitica (19/7) */}
         <section
           data-testid="admin-stats"
           className="grid grid-cols-2 md:grid-cols-4 gap-3"
         >
-          {CARDS.map(({ label, value, icon: Icon }) => (
-            <div key={label} className="rounded-2xl border bg-white p-5">
-              <Icon className="size-6 text-primary" />
+          {CARDS.map(({ id, label, value, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              data-testid={`stat-${id}`}
+              onClick={() => void toggleSection(id, key)}
+              className={`rounded-2xl border bg-white p-5 text-left transition hover:border-primary/60 hover:shadow-sm ${
+                openSection === id ? "border-primary ring-2 ring-primary/30" : ""
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <Icon className="size-6 text-primary" />
+                <ChevronDown
+                  className={`size-4 text-muted-foreground transition ${openSection === id ? "rotate-180" : ""}`}
+                />
+              </div>
               <p className="mt-3 text-[30px] font-bold tabular-nums text-slate-900">
                 {value === null ? "—" : value}
               </p>
               <p className="text-[14px] text-muted-foreground">{label}</p>
-            </div>
+            </button>
           ))}
         </section>
+
+        {/* dettaglio analitico della card scelta */}
+        {openSection && (
+          <section
+            data-testid={`detail-${openSection}`}
+            className="rounded-2xl border bg-white p-6 space-y-6"
+          >
+            {detailLoading && !detail[openSection] ? (
+              <p className="text-[15px] text-muted-foreground">Carico i dati…</p>
+            ) : (
+              <>
+                {openSection === "users" && (() => {
+                  const d = detail.users as UsersDetail | undefined;
+                  if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  return (
+                    <>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Iscrizioni per giorno</h3>
+                        {d.perDay.length ? (
+                          <DayBars data={d.perDay} />
+                        ) : (
+                          <p className="text-[14px] text-muted-foreground">
+                            Le date d&apos;iscrizione partono da oggi (colonna nuova): i grafici si riempiranno con le prossime registrazioni.
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Tutti gli utenti ({d.list.length})</h3>
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-[14px]" data-testid="users-table">
+                            <thead>
+                              <tr className="border-b text-left text-[13px] text-muted-foreground">
+                                <th className="py-2 pr-4 font-medium">Nome</th>
+                                <th className="py-2 pr-4 font-medium">Email</th>
+                                <th className="py-2 pr-4 font-medium">Progetti</th>
+                                <th className="py-2 font-medium">Iscritto il</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {d.list.map((u) => (
+                                <tr key={u.id} className="border-b last:border-0">
+                                  <td className="py-2 pr-4 text-slate-800">{u.name ?? "—"}</td>
+                                  <td className="py-2 pr-4 font-medium text-slate-900">{u.email}</td>
+                                  <td className="py-2 pr-4 tabular-nums">{u.projects}</td>
+                                  <td className="py-2 tabular-nums text-muted-foreground">
+                                    {u.createdAt ? fmtDate(u.createdAt) : "—"}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                {openSection === "projects" && (() => {
+                  const d = detail.projects as ProjectsDetail | undefined;
+                  if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  return (
+                    <>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Progetti creati per giorno</h3>
+                        <DayBars data={d.perDay} />
+                      </div>
+                      <div className="grid gap-6 md:grid-cols-2">
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Formati più usati</h3>
+                          <HBars items={d.formats.map((f) => ({ label: formatName(f.width, f.height), n: f.n }))} />
+                        </div>
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Chi crea di più</h3>
+                          <HBars items={d.topUsers.map((u) => ({ label: u.who, n: u.n }))} />
+                        </div>
+                      </div>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Ultimi progetti</h3>
+                        <ul className="space-y-1.5">
+                          {d.latest.map((p, i) => (
+                            <li key={i} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg border px-3 py-2 text-[14px]">
+                              <span className="tabular-nums text-[13px] text-muted-foreground">{fmtDate(p.createdAt)}</span>
+                              <span className="font-medium text-slate-900">{p.name}</span>
+                              <span className="text-muted-foreground">{formatName(p.width, p.height)}</span>
+                              <span className="text-[13px] text-muted-foreground">{p.who}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                {openSection === "feedback" && (() => {
+                  const d = detail.feedback as FeedbackDetail | undefined;
+                  if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  return (
+                    <>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Feedback per giorno</h3>
+                        <DayBars data={d.perDay} />
+                      </div>
+                      {d.perPage.length > 0 && (
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Da quale pagina scrivono</h3>
+                          <HBars items={d.perPage.map((p) => ({ label: p.page, n: p.n }))} />
+                        </div>
+                      )}
+                      <p className="text-[14px] text-muted-foreground">
+                        I messaggi completi sono qui sotto, in &quot;Ultimi feedback&quot;.
+                      </p>
+                    </>
+                  );
+                })()}
+
+                {openSection === "activity" && (() => {
+                  const d = detail.activity as ActivityDetail | undefined;
+                  if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  return (
+                    <>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Azioni per giorno</h3>
+                        <DayBars data={d.perDay} />
+                      </div>
+                      <div className="grid gap-6 md:grid-cols-2">
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Che cosa fanno</h3>
+                          {d.perAction.length ? (
+                            <HBars items={d.perAction.map((a) => ({ label: a.action, n: a.n }))} />
+                          ) : (
+                            <p className="text-[14px] text-muted-foreground">Ancora nessuna azione registrata.</p>
+                          )}
+                        </div>
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Utenti più attivi</h3>
+                          {d.topUsers.length ? (
+                            <HBars items={d.topUsers.map((u) => ({ label: u.who, n: u.n }))} />
+                          ) : (
+                            <p className="text-[14px] text-muted-foreground">—</p>
+                          )}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+              </>
+            )}
+          </section>
+        )}
 
         {/* feedback */}
         <section className="space-y-3">
