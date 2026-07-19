@@ -1801,3 +1801,21 @@ Tre consegne (2 richieste nuove con screenshot + il "prossimo giro"):
    "Colori in uso" con swatch. ActiveTool + mount in editor.tsx.
 Test 16/16. Build 661kB (+3). Commit c2379e6. PROSSIMO GIRO dichiarato a
 Marco: feedback online, NOTE, LOG attività (serve DB/API — turno dedicato).
+
+## Fatto (19/7, quarantanovesima) — Pagine trascinabili + frecce unite
+1. **RIORDINO PAGINE COL DRAG** (page-strip): miniature draggable HTML5 —
+   dragstart sul bottone (setData + stato dragId), dragover/drop sul
+   CONTENITORE di ogni pagina (preventDefault + ring viola di
+   destinazione, sorgente opacity-40, cursor grab/grabbing).
+   editor.movePageTo(id, toIndex) nuovo (splice + save(true) +
+   firePagesChanged), movePage sinistra/destra del menu resta.
+   LEZIONE TEST: simulare il drag HTML5 con dispatchEvent SINCRONO non
+   funziona con React (lo stato dragId non è ancora committato al
+   momento del dragover) → dispatch in DUE page.evaluate separati con
+   200ms in mezzo.
+2. **FRECCE UNITE** (richiesta "puoi unire gli arrows?"): via la card
+   Arrows dalla home Elementi; le 23 frecce stanno DENTRO la vista
+   "Linee e frecce" (sezione Frecce sopra, Linee sotto), card unica con
+   icona ArrowBigRight. Condizione sezione: qq ? matches : view==="lines".
+   ElemView senza "arrows". Ricerca invariata.
+Test 7/7. Build 661kB. Commit 4f90f21.
