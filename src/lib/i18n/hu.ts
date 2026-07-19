@@ -809,4 +809,11 @@ export const hu: Record<TranslationKey, string> = {
   "templates.addAsPage": "Hozzáadás új oldalként",
   "templates.replace": "Csere",
   "common.dontShowAgain": "Ne mutasd többé",
+  "rail.styles": "Stílusok",
+  "styles.title": "Stílusok",
+  "styles.desc": "Változtasd meg az egész megjelenést egy kattintással",
+  "styles.palettes": "Színpaletták",
+  "styles.fonts": "Betűtípus-párok",
+  "styles.inUse": "Használt színek",
+  "styles.hint": "A paletta fényesség szerint színezi át az oldalt; a nagy szövegek a display betűtípust kapják.",
 };

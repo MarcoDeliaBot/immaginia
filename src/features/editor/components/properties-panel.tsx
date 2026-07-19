@@ -101,6 +101,7 @@ export const PropertiesPanel = ({
   const [adj, setAdj] = useState({ b: 0, c: 0, s: 0, h: 0, bl: 0 });
   // stile immagine (18/7, ispirato a ShadowImageView): angoli + ombra
   const [imgRound, setImgRound] = useState(0);
+  const [shapeRound, setShapeRound] = useState(0);
   const [imgShadowMode, setImgShadowMode] = useState<
     "none" | "soft" | "auto" | "strong"
   >("none");
@@ -175,6 +176,10 @@ export const PropertiesPanel = ({
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
     setAngle(String(Math.round(selected.angle ?? 0)));
     setUpMsg("");
+
+    if (editor && ["rect", "polygon", "triangle"].includes(selected.type ?? "")) {
+      setShapeRound(editor.getShapeRound());
+    }
 
     if (selected.type === "image" && editor) {
       setFrame(editor.getImageFrame());
@@ -606,6 +611,25 @@ export const PropertiesPanel = ({
                   </Hint>
                 )}
               </div>
+            </div>
+          )}
+
+          {/* ── Angoli arrotondati delle FORME (Marco 19/7): rettangoli,
+              triangoli e poligoni si smussano con lo slider ── */}
+          {["rect", "polygon", "triangle"].includes(selected.type ?? "") && (
+            <div className="space-y-3" data-testid="shape-round">
+              <AdjSlider
+                label={t("props.imgStyle.round")}
+                value={shapeRound}
+                min={0}
+                max={100}
+                testid="shape-round-input"
+                onChange={(v) => {
+                  setShapeRound(v);
+                  editor?.setShapeRound(v);
+                }}
+                onCommit={() => editor?.setShapeRound(shapeRound)}
+              />
             </div>
           )}
 

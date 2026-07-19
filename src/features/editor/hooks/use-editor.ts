@@ -56,6 +56,8 @@ import {
 } from "@/features/editor/utils/shapes";
 import { DECOR_CATALOG } from "@/features/editor/utils/decor";
 import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
+import { roundedPolygonPath } from "@/features/editor/utils/round-corners";
+import { initShapeText } from "@/features/editor/utils/shape-text";
 import {
   getFrameDef,
   FRAME_PLACEHOLDER_FILL,
@@ -1173,6 +1175,57 @@ const buildEditor = ({
       const rx = o.clipPath?.rx ?? 0;
       const base = Math.min(o.width ?? 1, o.height ?? 1) || 1;
       return rx ? Math.round((rx / base) * 100) : 0;
+    },
+    // ── ANGOLI ARROTONDATI delle FORME (Marco 19/7): rettangoli via
+    // rx/ry nativi; triangoli e poligoni (stella, rombo, penta/esagono…)
+    // via clipPath coi vertici smussati (curve quadratiche) ──────────────
+    setShapeRound: (pct: number) => {
+      const o = canvas.getActiveObject() as any;
+      if (!o || isLocked(o)) return;
+      const p = Math.max(0, Math.min(100, Math.round(pct)));
+      const w = o.width ?? 0;
+      const h = o.height ?? 0;
+
+      if (o.type === "rect") {
+        const r = (Math.min(w, h) / 2) * (p / 100);
+        o.set({ rx: r, ry: r });
+      } else if (o.type === "triangle" || o.type === "polygon") {
+        if (p <= 0) {
+          o.clipPath = undefined;
+        } else {
+          const pts: { x: number; y: number }[] =
+            o.type === "triangle"
+              ? [
+                  { x: w / 2, y: 0 },
+                  { x: w, y: h },
+                  { x: 0, y: h },
+                ]
+              : (o.points || []).map((pt: any) => ({
+                  x: pt.x - (o.pathOffset?.x ?? 0) + w / 2,
+                  y: pt.y - (o.pathOffset?.y ?? 0) + h / 2,
+                }));
+          if (pts.length < 3) return;
+          const r = (Math.min(w, h) / 2) * (p / 100);
+          // clipPath nello spazio oggetto centrato: con origin center e
+          // left/top 0 il centro del path combacia col centro della forma
+          o.clipPath = new fabric.Path(roundedPolygonPath(pts, r), {
+            originX: "center",
+            originY: "center",
+            left: 0,
+            top: 0,
+          });
+        }
+      } else {
+        return; // altre forme (path liberi): non supportato
+      }
+      o.shapeRoundPct = p;
+      o.dirty = true;
+      canvas.requestRenderAll();
+      save();
+    },
+    getShapeRound: () => {
+      const o = canvas.getActiveObject() as any;
+      return typeof o?.shapeRoundPct === "number" ? o.shapeRoundPct : 0;
     },
     setImageShadow: (
       opts: { color: string; blur: number; offsetY: number } | null,
@@ -3046,6 +3099,9 @@ export const useEditor = ({
         getWorkspace: () =>
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });
+
+      // Testo dentro le forme col doppio click (Marco 19/7)
+      initShapeText(initialCanvas);
 
       setCanvas(initialCanvas);
       setContainer(initialContainer);

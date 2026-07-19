@@ -806,4 +806,11 @@ export const ru: Record<TranslationKey, string> = {
   "templates.addAsPage": "Добавить новой страницей",
   "templates.replace": "Заменить",
   "common.dontShowAgain": "Больше не показывать",
+  "rail.styles": "Стили",
+  "styles.title": "Стили",
+  "styles.desc": "Меняйте весь облик одним кликом",
+  "styles.palettes": "Цветовые палитры",
+  "styles.fonts": "Сочетания шрифтов",
+  "styles.inUse": "Используемые цвета",
+  "styles.hint": "Палитра перекрашивает страницу по яркости; крупные тексты получают display-шрифт.",
 };

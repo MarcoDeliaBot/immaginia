@@ -806,4 +806,11 @@ export const fr: Record<TranslationKey, string> = {
   "templates.addAsPage": "Ajouter comme nouvelle page",
   "templates.replace": "Remplacer",
   "common.dontShowAgain": "Ne plus afficher",
+  "rail.styles": "Styles",
+  "styles.title": "Styles",
+  "styles.desc": "Changez tout le look en un clic",
+  "styles.palettes": "Palettes de couleurs",
+  "styles.fonts": "Combinaisons de polices",
+  "styles.inUse": "Couleurs utilisées",
+  "styles.hint": "La palette recolore la page selon la luminosité ; les grands textes prennent la police display.",
 };

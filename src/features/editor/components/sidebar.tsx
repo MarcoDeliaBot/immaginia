@@ -5,6 +5,7 @@ import {
   Frame,
   ImageIcon,
   Layers,
+  Palette,
   Pencil,
   QrCode,
   Settings,
@@ -67,6 +68,14 @@ export const Sidebar = ({
             label={t("rail.shapes")}
             isActive={activeTool === "shapes"}
             onClick={() => onChangeActiveTool("shapes")}
+          />
+        )}
+        {prefs.styles && (
+          <SidebarItem
+            icon={Palette}
+            label={t("rail.styles")}
+            isActive={activeTool === "styles"}
+            onClick={() => onChangeActiveTool("styles")}
           />
         )}
         {prefs.frames && (

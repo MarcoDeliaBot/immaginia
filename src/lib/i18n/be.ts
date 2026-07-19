@@ -809,4 +809,11 @@ export const be: Record<TranslationKey, string> = {
   "templates.addAsPage": "Дадаць новай старонкай",
   "templates.replace": "Замяніць",
   "common.dontShowAgain": "Больш не паказваць",
+  "rail.styles": "Стылі",
+  "styles.title": "Стылі",
+  "styles.desc": "Мяняйце ўвесь выгляд адным клікам",
+  "styles.palettes": "Каляровыя палітры",
+  "styles.fonts": "Спалучэнні шрыфтоў",
+  "styles.inUse": "Выкарыстаныя колеры",
+  "styles.hint": "Палітра перафарбоўвае старонку па яркасці; буйныя тэксты атрымліваюць display-шрыфт.",
 };

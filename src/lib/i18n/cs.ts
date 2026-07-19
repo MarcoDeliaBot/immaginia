@@ -809,4 +809,11 @@ export const cs: Record<TranslationKey, string> = {
   "templates.addAsPage": "Přidat jako novou stránku",
   "templates.replace": "Nahradit",
   "common.dontShowAgain": "Znovu nezobrazovat",
+  "rail.styles": "Styly",
+  "styles.title": "Styly",
+  "styles.desc": "Změňte celkový vzhled jedním kliknutím",
+  "styles.palettes": "Barevné palety",
+  "styles.fonts": "Kombinace písem",
+  "styles.inUse": "Použité barvy",
+  "styles.hint": "Paleta přebarví stránku podle jasu; velké texty dostanou display písmo.",
 };

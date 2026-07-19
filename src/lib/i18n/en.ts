@@ -808,6 +808,13 @@ export const en = {
   "templates.addAsPage": "Add as new page",
   "templates.replace": "Replace",
   "common.dontShowAgain": "Don't show again",
+  "rail.styles": "Styles",
+  "styles.title": "Styles",
+  "styles.desc": "Change the whole look with one click",
+  "styles.palettes": "Color palettes",
+  "styles.fonts": "Font combinations",
+  "styles.inUse": "Colors in use",
+  "styles.hint": "The palette recolors what's on the page by brightness; big texts get the display font.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

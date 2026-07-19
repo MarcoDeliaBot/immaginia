@@ -806,4 +806,11 @@ export const sq: Record<TranslationKey, string> = {
   "templates.addAsPage": "Shto si faqe të re",
   "templates.replace": "Zëvendëso",
   "common.dontShowAgain": "Mos e shfaq më",
+  "rail.styles": "Stile",
+  "styles.title": "Stile",
+  "styles.desc": "Ndrysho gjithë pamjen me një klikim",
+  "styles.palettes": "Paleta ngjyrash",
+  "styles.fonts": "Kombinime fontesh",
+  "styles.inUse": "Ngjyrat në përdorim",
+  "styles.hint": "Paleta ringjyros faqen sipas ndriçimit; tekstet e mëdha marrin fontin display.",
 };

@@ -809,4 +809,11 @@ export const eu: Record<TranslationKey, string> = {
   "templates.addAsPage": "Gehitu orri berri gisa",
   "templates.replace": "Ordezkatu",
   "common.dontShowAgain": "Ez erakutsi berriro",
+  "rail.styles": "Estiloak",
+  "styles.title": "Estiloak",
+  "styles.desc": "Aldatu itxura osoa klik batez",
+  "styles.palettes": "Kolore-paletak",
+  "styles.fonts": "Letra-tipo konbinazioak",
+  "styles.inUse": "Erabilitako koloreak",
+  "styles.hint": "Paletak orria argitasunaren arabera birmargotzen du; testu handiek display letra-tipoa jasotzen dute.",
 };

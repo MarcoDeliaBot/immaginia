@@ -20,6 +20,7 @@ export type RailKey =
   | "images"
   | "text"
   | "shapes"
+  | "styles"
   | "frames"
   | "stickers"
   | "draw"
@@ -36,6 +37,7 @@ export const RAIL_KEYS: RailKey[] = [
   "images",
   "text",
   "shapes",
+  "styles",
   "frames",
   "stickers",
   "draw",
@@ -49,6 +51,7 @@ const DEFAULTS: Record<RailKey, boolean> = {
   images: true,
   text: true,
   shapes: true,
+  styles: true, // pannello Stili (19/7, idea VistaCreate)
   frames: false, // dentro Elementi
   stickers: false, // dentro Elementi
   draw: true,

@@ -809,4 +809,11 @@ export const el: Record<TranslationKey, string> = {
   "templates.addAsPage": "Προσθήκη ως νέα σελίδα",
   "templates.replace": "Αντικατάσταση",
   "common.dontShowAgain": "Να μην εμφανιστεί ξανά",
+  "rail.styles": "Στυλ",
+  "styles.title": "Στυλ",
+  "styles.desc": "Αλλάξτε όλη την εμφάνιση με ένα κλικ",
+  "styles.palettes": "Παλέτες χρωμάτων",
+  "styles.fonts": "Συνδυασμοί γραμματοσειρών",
+  "styles.inUse": "Χρώματα σε χρήση",
+  "styles.hint": "Η παλέτα ξαναχρωματίζει τη σελίδα κατά φωτεινότητα· τα μεγάλα κείμενα παίρνουν τη display γραμματοσειρά.",
 };

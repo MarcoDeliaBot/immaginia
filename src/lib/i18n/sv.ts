@@ -809,4 +809,11 @@ export const sv: Record<TranslationKey, string> = {
   "templates.addAsPage": "Lägg till som ny sida",
   "templates.replace": "Ersätt",
   "common.dontShowAgain": "Visa inte igen",
+  "rail.styles": "Stilar",
+  "styles.title": "Stilar",
+  "styles.desc": "Ändra hela utseendet med ett klick",
+  "styles.palettes": "Färgpaletter",
+  "styles.fonts": "Typsnittskombinationer",
+  "styles.inUse": "Använda färger",
+  "styles.hint": "Paletten färgar om sidan efter ljushet; stora texter får displaytypsnittet.",
 };

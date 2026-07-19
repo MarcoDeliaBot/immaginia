@@ -809,4 +809,11 @@ export const ca: Record<TranslationKey, string> = {
   "templates.addAsPage": "Afegeix com a pàgina nova",
   "templates.replace": "Substitueix",
   "common.dontShowAgain": "No ho tornis a mostrar",
+  "rail.styles": "Estils",
+  "styles.title": "Estils",
+  "styles.desc": "Canvia tot l'aspecte amb un clic",
+  "styles.palettes": "Paletes de colors",
+  "styles.fonts": "Combinacions de tipografies",
+  "styles.inUse": "Colors en ús",
+  "styles.hint": "La paleta recoloreja la pàgina per lluminositat; els textos grans reben la tipografia display.",
 };

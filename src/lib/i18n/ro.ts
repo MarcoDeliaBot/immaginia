@@ -809,4 +809,11 @@ export const ro: Record<TranslationKey, string> = {
   "templates.addAsPage": "Adaugă ca pagină nouă",
   "templates.replace": "Înlocuiește",
   "common.dontShowAgain": "Nu mai afișa",
+  "rail.styles": "Stiluri",
+  "styles.title": "Stiluri",
+  "styles.desc": "Schimbă întregul aspect cu un clic",
+  "styles.palettes": "Palete de culori",
+  "styles.fonts": "Combinații de fonturi",
+  "styles.inUse": "Culori folosite",
+  "styles.hint": "Paleta recolorează pagina după luminozitate; textele mari primesc fontul display.",
 };

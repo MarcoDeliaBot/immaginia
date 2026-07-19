@@ -809,4 +809,11 @@ export const fi: Record<TranslationKey, string> = {
   "templates.addAsPage": "Lisää uutena sivuna",
   "templates.replace": "Korvaa",
   "common.dontShowAgain": "Älä näytä uudelleen",
+  "rail.styles": "Tyylit",
+  "styles.title": "Tyylit",
+  "styles.desc": "Vaihda koko ilme yhdellä klikkauksella",
+  "styles.palettes": "Väripaletit",
+  "styles.fonts": "Fonttiyhdistelmät",
+  "styles.inUse": "Käytössä olevat värit",
+  "styles.hint": "Paletti värittää sivun kirkkauden mukaan; isot tekstit saavat display-fontin.",
 };

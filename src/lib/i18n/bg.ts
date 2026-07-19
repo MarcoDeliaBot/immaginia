@@ -809,4 +809,11 @@ export const bg: Record<TranslationKey, string> = {
   "templates.addAsPage": "Добави като нова страница",
   "templates.replace": "Замени",
   "common.dontShowAgain": "Не показвай повече",
+  "rail.styles": "Стилове",
+  "styles.title": "Стилове",
+  "styles.desc": "Сменете целия облик с един клик",
+  "styles.palettes": "Цветови палитри",
+  "styles.fonts": "Комбинации от шрифтове",
+  "styles.inUse": "Използвани цветове",
+  "styles.hint": "Палитрата преоцветява страницата по яркост; големите текстове получават display шрифта.",
 };

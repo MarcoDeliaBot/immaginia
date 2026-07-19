@@ -809,4 +809,11 @@ export const nl: Record<TranslationKey, string> = {
   "templates.addAsPage": "Toevoegen als nieuwe pagina",
   "templates.replace": "Vervangen",
   "common.dontShowAgain": "Niet meer tonen",
+  "rail.styles": "Stijlen",
+  "styles.title": "Stijlen",
+  "styles.desc": "Verander de hele look met één klik",
+  "styles.palettes": "Kleurenpaletten",
+  "styles.fonts": "Lettertypecombinaties",
+  "styles.inUse": "Gebruikte kleuren",
+  "styles.hint": "Het palet herkleurt de pagina op helderheid; grote teksten krijgen het display-lettertype.",
 };

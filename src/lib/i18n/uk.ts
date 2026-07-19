@@ -809,4 +809,11 @@ export const uk: Record<TranslationKey, string> = {
   "templates.addAsPage": "Додати новою сторінкою",
   "templates.replace": "Замінити",
   "common.dontShowAgain": "Більше не показувати",
+  "rail.styles": "Стилі",
+  "styles.title": "Стилі",
+  "styles.desc": "Змінюйте весь вигляд одним кліком",
+  "styles.palettes": "Колірні палітри",
+  "styles.fonts": "Поєднання шрифтів",
+  "styles.inUse": "Використані кольори",
+  "styles.hint": "Палітра перефарбовує сторінку за яскравістю; великі тексти отримують display-шрифт.",
 };

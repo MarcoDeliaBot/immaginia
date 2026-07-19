@@ -45,7 +45,15 @@ export const JSON_KEYS = [
   // Cornici porta-immagine (#76)
   "isFrame",
   "frameId",
-  "frameImageSrc"
+  "frameImageSrc",
+  // Testo dentro le forme (Marco 19/7)
+  "labelAnchor",
+  "attachedTo",
+  "labelOffset",
+  // Angoli arrotondati delle forme (Marco 19/7)
+  "shapeRoundPct",
+  "rx",
+  "ry"
 ];
 
 export const filters = [
@@ -171,6 +179,7 @@ export type ActiveTool =
   | "magic-eraser"
   | "layers"
   | "qr"
+  | "styles"
   | "templates";
 
 export const FILL_COLOR = "rgba(0,0,0,1)";
@@ -451,6 +460,9 @@ export interface Editor {
   addDecorElement: (id: string) => void;
   // Frecce vettoriali originali (Marco 19/7)
   addArrowElement: (id: string) => void;
+  // Angoli arrotondati delle forme (Marco 19/7)
+  setShapeRound: (pct: number) => void;
+  getShapeRound: () => number;
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;
