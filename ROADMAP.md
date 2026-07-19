@@ -158,7 +158,11 @@ visivo resta il re.
 ## ✅ FATTO (in produzione) — sintesi
 
 ### Editor e strumenti
-Griglia/righelli/guide (#55) · calamita e allinea (#56) · raggruppa/blocca
+Griglia/righelli/guide (#55) · calamita e allinea (#56) · **guide di
+distanza numeriche stile Canva + calamita di equidistanza** (19/7: badge
+coi px verso i vicini/margini, viola quando sei al centro esatto) ·
+**barra laterale tutta personalizzabile** (19/7: 10 voci on/off da
+Impostazioni, che resta fissa come via di rientro) · raggruppa/blocca
 (#60) · ritocco foto (#59) · 8 effetti testo + curva (#57) · tipografia
 avanzata + 26 famiglie font (#58) · 48 icone (#63) · duotone/vignetta (#66)
 · resize magico (#47) · grafici (#62) · tabelle/collage (#73) · cornici

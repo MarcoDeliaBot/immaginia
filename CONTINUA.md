@@ -1622,3 +1622,43 @@ REGISTRATI in ROADMAP (nuovo blocco "Richieste Marco"): feedback online,
 AI assistente "come funziona" (scrive+parla+GIF), NOTE, LOG attività.
 CHIARITO l'"app": è la PWA (web-app installabile), non nativa iOS/Android.
 Test 11/11. Build ok (editor 468kB). tsc pulito.
+
+## Fatto (19/7, quarantaquattresima) — Barra TUTTA personalizzabile + guide di distanza stile Canva
+Due richieste di Marco (con screenshot Canva dei badge magenta "0,645"):
+1. **Barra laterale: tutte le voci attivabili/disattivabili.**
+   use-rail-prefs esteso: RailKey ora copre le 10 voci (templates, images,
+   text, shapes, frames, stickers, draw, layers, qr, ai) + export RAIL_KEYS
+   nell'ordine della barra. Default: 7 visibili, Adesivi/Cornici/QR nascosti
+   (come prima). IMPOSTAZIONI NON è spegnibile: è la via di rientro (senza,
+   chi nasconde tutto resta chiuso fuori). settings-sidebar: griglia 2
+   colonne di Toggle generati da RAIL_KEYS (icone RAIL_ICONS, etichette =
+   chiavi rail.* GIÀ tradotte in 22 lingue → zero chiavi nuove), testid
+   rail-toggle-<key>. settings.rail.desc riscritta in TUTTE le 22 lingue
+   (via script Python, riga singola per file — nessun byte sporco).
+2. **Guide di distanza numeriche (grid-guides.ts, motore #55-#56).**
+   Durante object:moving: findNeighbors() trova il vicino più prossimo per
+   LATO (sopra/sotto se overlap orizzontale ≥4px, sx/dx se verticale);
+   senza vicini su un lato fa fede il MARGINE del foglio (così le distanze
+   dai bordi si vedono sempre). Per ogni vicino: linea di misura con
+   tacche + badge arrotondato col numero (px interi), disegnati in
+   drawOverlay su contextTop (stessa matrice vt, dimensioni /zoom).
+   EQUIDISTANZA: se |gapA−gapB|/2 ≤ soglia snap (6px schermo) l'elemento
+   scatta al centro esatto e i badge diventano VIOLA (#7C3AED) — "punto
+   centrale tra sopra e sotto" chiesto da Marco; magenta (#C026D3) quando
+   asimmetrici, come Canva. Lo snap di ALLINEAMENTO (bestX/bestY) ha
+   priorità: equidistanza applicata solo se l'asse non è già scattato.
+   Misure azzerate su mouse:up/scaling; esposte come canvas.__measures
+   (riferimento vivo) per i test.
+INSIDIA RISOLTA NEI TEST: i gap vanno verificati sui getBoundingRect REALI
+dei vicini (lo stroke di default di addRectangle è 2 → il bounding sborda
+di 1px per lato): il primo assert calcolava i bordi "teorici" senza stroke
+e accusava il motore di un errore di 2px che non esisteva. La spia
+`canvas.on("object:moving")` registrata DOPO il motore fotografa lo stato
+post-handler: strumento buono per distinguere "il motore non aggiusta" da
+"il test misura male".
+Test 15/15 (toggle on/off con verifica barra, niente toggle per Settings,
+drag reale col mouse: 2 misure V + 2 H, equidistanza 83/83 con eq=true,
+pixel-check magenta+viola sull'overlay via getImageData del contextTop,
+misure sparite al rilascio, gap asimmetrici 38/128 ok). Screenshot visivi
+verificati (badge leggibili, linee con tacche). Build ok (editor 656kB,
++2kB). Commit 2bbb26e.
