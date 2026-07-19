@@ -1,38 +1,23 @@
 "use client";
 
-// ── Immaginia i18n — motore minimale, zero dipendenze ────────────────────
-// Inglese nativo (en.ts è la fonte di verità), italiano completo.
-// - t(key) globale per il codice NON-React (toast nei hook API, utils);
-// - useI18n() per i componenti: re-render al cambio lingua e t() legato
-//   allo snapshot corrente (sicuro per l'hydration: il primo render usa
-//   sempre "en" come il server, poi React riallinea da solo);
+// ── Immaginia i18n — motore minimale, ZERO dipendenze, LAZY (18/7) ───────
+// Inglese nativo (en.ts è la fonte di verità E il fallback sincrono, l'unico
+// dizionario nel bundle iniziale). Le altre 21 lingue sono CHUNK SEPARATI,
+// caricati con import() dinamico SOLO quando servono → First Load leggero
+// anche con decine di lingue (prima erano tutte statiche nel bundle).
+// - t(key): globale per il codice NON-React (toast nei hook API, utils);
+//   finché il dizionario attivo non è caricato ripiega su en (fugace).
+// - useI18n(): re-render al cambio lingua E quando il dizionario finisce di
+//   caricarsi (l'hydration parte sempre da "en" come il server, poi React
+//   riallinea da solo → nessun mismatch).
 // - preferenza persistita in localStorage; al primo accesso si adotta la
-//   lingua del browser (it → it, altrimenti en).
+//   lingua del browser (navigator.languages).
 
 import { useCallback, useSyncExternalStore } from "react";
 
 import { en, type TranslationKey } from "./en";
-import { it } from "./it";
-import { es } from "./es";
-import { fr } from "./fr";
-import { de } from "./de";
-import { pt } from "./pt";
-import { nl } from "./nl";
-import { pl } from "./pl";
-import { ro } from "./ro";
-import { el } from "./el";
-import { sv } from "./sv";
-import { cs } from "./cs";
-import { sq } from "./sq";
-import { fi } from "./fi";
-import { ru } from "./ru";
-import { be } from "./be";
-import { uk } from "./uk";
-import { hu } from "./hu";
-import { bg } from "./bg";
-import { ca } from "./ca";
-import { eu } from "./eu";
-import { da } from "./da";
+
+type Dict = Record<TranslationKey, string>;
 
 // Lingue UI (18/7, richiesta Marco: copertura europea). 22 lingue.
 export type Lang =
@@ -42,16 +27,34 @@ export type Lang =
 export type { TranslationKey };
 
 const STORAGE_KEY = "immaginia.lang";
-const DICTS: Record<Lang, Record<TranslationKey, string>> = {
-  en, it, es, fr, de, pt, nl, pl,
-  ro, el, sv, cs, sq, fi, ru, be,
-  uk, hu, bg, ca, eu, da,
+
+// Caricatori pigri: ogni import() dinamico è un chunk a sé (webpack code-split).
+// `en` NON è qui: è già nel bundle come fallback sincrono.
+const LOADERS: Record<Exclude<Lang, "en">, () => Promise<Dict>> = {
+  it: () => import("./it").then((m) => m.it),
+  es: () => import("./es").then((m) => m.es),
+  fr: () => import("./fr").then((m) => m.fr),
+  de: () => import("./de").then((m) => m.de),
+  pt: () => import("./pt").then((m) => m.pt),
+  nl: () => import("./nl").then((m) => m.nl),
+  pl: () => import("./pl").then((m) => m.pl),
+  ro: () => import("./ro").then((m) => m.ro),
+  el: () => import("./el").then((m) => m.el),
+  sv: () => import("./sv").then((m) => m.sv),
+  cs: () => import("./cs").then((m) => m.cs),
+  sq: () => import("./sq").then((m) => m.sq),
+  fi: () => import("./fi").then((m) => m.fi),
+  ru: () => import("./ru").then((m) => m.ru),
+  be: () => import("./be").then((m) => m.be),
+  uk: () => import("./uk").then((m) => m.uk),
+  hu: () => import("./hu").then((m) => m.hu),
+  bg: () => import("./bg").then((m) => m.bg),
+  ca: () => import("./ca").then((m) => m.ca),
+  eu: () => import("./eu").then((m) => m.eu),
+  da: () => import("./da").then((m) => m.da),
 };
-const SUPPORTED: Lang[] = [
-  "en", "it", "es", "fr", "de", "pt", "nl", "pl",
-  "ro", "el", "sv", "cs", "sq", "fi", "ru", "be",
-  "uk", "hu", "bg", "ca", "eu", "da",
-];
+
+const SUPPORTED: Lang[] = ["en", ...(Object.keys(LOADERS) as Exclude<Lang, "en">[])];
 
 // Elenco per lo switch (endonimo + bandiera). ca/eu non hanno una bandiera
 // emoji ufficiale (lingue regionali) → globo, l'etichetta le identifica.
@@ -100,15 +103,54 @@ const detectInitial = (): Lang => {
   return "en";
 };
 
-let currentLang: Lang = detectInitial();
+// Cache dei dizionari CARICATI: parte con il solo `en` (sempre disponibile).
+const loaded: Partial<Record<Lang, Dict>> = { en };
+const loadingNow = new Set<Lang>();
+let currentLang: Lang = "en"; // vero valore assegnato al primo giro client
 const listeners = new Set<() => void>();
+
+// Versione dello store: incrementa a OGNI cambiamento (lingua o dizionario
+// caricato). Indispensabile perché useSyncExternalStore ri-renderizzi anche
+// quando la LINGUA non cambia ma il suo dizionario è appena arrivato — con
+// il solo `currentLang` nello snapshot React salterebbe il re-render.
+let version = 0;
+const bump = () => {
+  version++;
+  listeners.forEach((fn) => fn());
+};
+
+/** Carica (una volta) il dizionario di `lang`; a fine caricamento notifica i
+ *  componenti così ri-renderizzano nella lingua giusta. `en` è già pronto. */
+const ensureLoaded = (lang: Lang): void => {
+  if (lang === "en" || loaded[lang] || loadingNow.has(lang)) return;
+  loadingNow.add(lang);
+  LOADERS[lang as Exclude<Lang, "en">]()
+    .then((dict) => {
+      loaded[lang] = dict;
+    })
+    .catch(() => {
+      /* rete/chunk non disponibile: resta il fallback en */
+    })
+    .finally(() => {
+      loadingNow.delete(lang);
+      bump();
+    });
+};
+
+// Init lato client: adotta la lingua salvata/del browser e precarica il suo
+// dizionario. Sul server resta "en" (detectInitial → "en" senza window).
+if (typeof window !== "undefined") {
+  currentLang = detectInitial();
+  ensureLoaded(currentLang);
+}
 
 const translate = (
   lang: Lang,
   key: TranslationKey,
   params?: Record<string, string | number>,
 ): string => {
-  let out: string = DICTS[lang][key] ?? en[key] ?? key;
+  const dict = loaded[lang] ?? en; // fallback sincrono finché non è caricato
+  let out: string = dict[key] ?? en[key] ?? key;
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       out = out.replaceAll(`{${k}}`, String(v));
@@ -127,7 +169,10 @@ export const setLang = (lang: Lang) => {
   } catch {
     /* storage pieno/bloccato: vale comunque per la sessione */
   }
-  listeners.forEach((fn) => fn());
+  // aggiorna subito lo stato (evidenzia la scelta), poi carica il dizionario
+  // se non c'è ancora — a fine caricamento un secondo bump porta i testi.
+  bump();
+  ensureLoaded(lang);
 };
 
 /** Per codice non-React (toast, utils): usa la lingua corrente. */
@@ -141,17 +186,27 @@ const subscribe = (fn: () => void) => {
   return () => listeners.delete(fn);
 };
 
-/** Hook per i componenti: si aggiorna al cambio lingua. */
+/** Hook per i componenti: si aggiorna al cambio lingua E a dizionario pronto.
+ *  Lo snapshot codifica "linguaversione": il campo lingua tiene sicura
+ *  l'hydration (il server dà sempre "en0", React riallinea da solo),
+ *  la versione forza il re-render quando il dizionario finisce di caricarsi. */
 export const useI18n = () => {
-  const lang = useSyncExternalStore(
+  // NB: concatenazione con ":" (NIENTE template literal): una versione
+  // precedente aveva per sbaglio un BYTE NULL come separatore nei template
+  // -> SWC lo emetteva come \0 ottale -> "octal escape in template string"
+  // -> build rotto. Con la concatenazione e i due-punti il problema sparisce.
+  const snap = useSyncExternalStore(
     subscribe,
-    () => currentLang,
-    () => "en" as Lang, // snapshot SSR/hydration stabile
+    () => currentLang + ":" + version,
+    () => "en:0",
   );
+  const lang = snap.slice(0, snap.indexOf(":")) as Lang;
   const tBound = useCallback(
     (key: TranslationKey, params?: Record<string, string | number>) =>
       translate(lang, key, params),
-    [lang],
+    // snap cambia sia al cambio lingua sia a dizionario caricato
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [snap],
   );
   return { lang, setLang, t: tBound };
 };

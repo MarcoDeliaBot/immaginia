@@ -106,8 +106,9 @@ navigator.languages). Una lingua = un file specchio tipizzato di en.ts.
 Svedese, Ceco, Albanese, Finlandese, Russo, Bielorusso, Ucraino, Ungherese,
 Bulgaro, Catalano, Basco, Danese. 663 chiavi ciascuna, switch con bandiere,
 autodetect browser.
-⚠️ FOLLOW-UP: lazy-load dizionari PRIMA di aggiungerne altre (First Load
-cresce lineare; tenere solo `en` sync, resto via import dinamico).
+✅ **LAZY-LOAD FATTO (18/7)**: solo `en` nel bundle, le altre 21 lingue
+sono chunk separati caricati on-demand → First Load editor 849→654kB e NON
+cresce più aggiungendo lingue. Si può salire a 30-40 lingue senza peso.
 ⬜ Europee ancora mancanti: **Norvegese** (assente notevole), Croato,
 Slovacco, Sloveno, Lituano, Lettone, Estone, Islandese, Irlandese, Maltese,
 Serbo, Bosniaco, Macedone, + regionali (Galiziano, Gallese, Lussemburghese)

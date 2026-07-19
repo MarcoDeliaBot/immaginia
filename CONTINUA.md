@@ -1568,3 +1568,31 @@ LINGUE EUROPEE ANCORA MANCANTI (detto a Marco): Norvegese (grande
 assente!), Croato, Slovacco, Sloveno, Lituano, Lettone, Estone, Islandese,
 Irlandese, Maltese, Serbo, Bosniaco, Macedone, + regionali Galiziano/
 Gallese/Lussemburghese, + Turco (transcontinentale).
+
+## Fatto (18/7, quarantaduesima) — i18n LAZY: solo la lingua attiva nel bundle
+Richiesta Marco: caricare solo la lingua attiva invece di tutte.
+- Riscritto src/lib/i18n/index.ts: SOLO `en` resta importato staticamente
+  (fallback sincrono per t(), serve già per il tipo). Le altre 21 lingue
+  sono LOADERS con import() dinamico → 21 chunk separati (webpack
+  code-split), caricati on-demand a init (lingua rilevata) e al cambio.
+- Cache `loaded` (parte con {en}); ensureLoaded() carica una volta e a fine
+  load fa bump(). translate() ripiega su en finché il dizionario non è
+  pronto (fugace lampo in inglese al primissimo accesso per chi non è
+  en/lingua-salvata — accettabile, standard per i18n lazy).
+- FIX HYDRATION + RE-RENDER: useSyncExternalStore con snapshot
+  `currentLang + ":" + version`; il campo lingua tiene sicura l'hydration
+  (server = "en:0"), la VERSION forza il re-render quando un dizionario
+  finisce di caricarsi (senza, React saltava il re-render perché la lingua
+  non cambiava → testo restava in inglese; bug preso col test).
+- 🐛 BUG SUBDOLO RISOLTO: la prima stesura aveva per sbaglio un BYTE NULL
+  (\x00) come separatore nei template snapshot → SWC lo minificava in \0
+  ottale → "Octal escape sequences are not allowed in template strings" →
+  BUILD ROTTO (collecting page data /_not-found). Trovato ispezionando il
+  chunk server + i byte del sorgente. Fix: concatenazione con ":" (niente
+  template literal) + bonifica di ogni NULL. LEZIONE: mai usare template
+  literal per gli snapshot qui; il ":" è al sicuro.
+RISULTATO: First Load editor 849kB → 654kB (~195kB in meno) e NON cresce
+più aggiungendo lingue (ognuna è un chunk a sé, scaricato solo se scelta).
+Test 6/6 (default en, switch ES/RU con load async via polling, ritorno
+istantaneo da cache, autodetect fr-FR, persistenza). Ora si può arrivare a
+30-40 lingue senza appesantire nessuno.
