@@ -883,6 +883,17 @@ export const en = {
   "dock.notesEmpty": "No notes yet. Jot down client requests here: \"wants it square\", \"change the background image\"…",
   "dock.notesDemoHint": "Notes are saved on real projects. Open one of your projects.",
   "dock.stickyAdd": "Sticky note on the page",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Account settings",
+  "account.profile": "Profile",
+  "account.subscription": "Subscription",
+  "account.language": "Language",
+  "account.planFree": "Free plan",
+  "account.planPro": "Pro plan",
+  "account.manageBilling": "Manage subscription",
+  "account.freeDesc": "You're on the free plan. Upgrade to Pro to unlock everything.",
+  "account.proDesc": "You're a Pro member. Thank you!",
 } as const;
 
 export type TranslationKey = keyof typeof en;

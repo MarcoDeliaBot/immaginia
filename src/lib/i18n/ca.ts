@@ -884,4 +884,15 @@ export const ca: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Encara no hi ha notes. Apunta aquí les peticions del client: \"el vol quadrat\", \"canviar la imatge de fons\"…",
   "dock.notesDemoHint": "Les notes es desen als projectes reals. Obre un dels teus projectes.",
   "dock.stickyAdd": "Nota adhesiva a la pàgina",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Configuració del compte",
+  "account.profile": "Perfil",
+  "account.subscription": "Subscripció",
+  "account.language": "Idioma",
+  "account.planFree": "Pla gratuït",
+  "account.planPro": "Pla Pro",
+  "account.manageBilling": "Gestiona la subscripció",
+  "account.freeDesc": "Tens el pla gratuït. Passa a Pro per desbloquejar-ho tot.",
+  "account.proDesc": "Ets membre Pro. Gràcies!",
 };

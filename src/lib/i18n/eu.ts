@@ -884,4 +884,15 @@ export const eu: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Oraindik ez dago oharrik. Idatzi hemen bezeroaren eskaerak: \"karratua nahi du\", \"atzeko irudia aldatu\"…",
   "dock.notesDemoHint": "Oharrak benetako proiektuetan gordetzen dira. Ireki zure proiektuetako bat.",
   "dock.stickyAdd": "Ohar itsaskorra orrialdean",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Kontuaren ezarpenak",
+  "account.profile": "Profila",
+  "account.subscription": "Harpidetza",
+  "account.language": "Hizkuntza",
+  "account.planFree": "Doako plana",
+  "account.planPro": "Pro plana",
+  "account.manageBilling": "Kudeatu harpidetza",
+  "account.freeDesc": "Doako planean zaude. Igo Pro-ra dena desblokeatzeko.",
+  "account.proDesc": "Pro kidea zara. Eskerrik asko!",
 };

@@ -2495,3 +2495,32 @@ finire e cosa non è stato fatto."
    Legenda estesa con 🟡 "da finire (iniziato)". Data → 19 luglio.
 Consegnata la ROADMAP.md aggiornata a Marco (SendUserFile).
 Nessun codice toccato: solo roadmap + memoria.
+
+## Fatto (19/7, settantesima) — Sidebar dashboard rifatta + pagina /account
+Marco (4 richieste sulla sidebar dashboard): togli billing; rimpicciolisci
+e mostra solo icone; feedback+support in basso; aggiungi impostazioni account.
+- **sidebar.tsx**: da w-[300px] a **w-[76px]**, border-r, logo = solo Spark
+  (il wordmark non ci sta). layout.tsx: lg:pl-[300px] → **lg:pl-[76px]**.
+- **sidebar-item.tsx** riscritto SOLO ICONE: quadrato 44px con icona
+  centrata (size-5) + TOOLTIP a comparsa a destra (opacity-0→group-hover,
+  bg slate-900) + title/aria-label per accessibilità. Prop `accent` per la
+  corona gialla.
+- **sidebar-routes.tsx** riorganizzato: BILLING TOLTO (resta nel menu avatar
+  e ora in /account). Ordine alto: [corona Passa a Pro se free] · Home ·
+  Video · **Impostazioni account** (UserCog → /account). Feedback + Support
+  spinti IN BASSO con `mt-auto`. Rimosso useBilling (non più usato).
+- **NUOVA pagina /account** (dentro (dashboard), eredita la sidebar):
+  Profilo (avatar/nome/email da useSession), Abbonamento (= il billing
+  traslocato: "Gestisci abbonamento" se Pro via useBilling, "Passa a Pro"
+  se free via useCheckout), Lingua (griglia 32 bandiere, setLang live),
+  Logout. Testi grandi (regola leggibilità).
+- i18n: 9 chiavi (dash.account + account.profile/subscription/language/
+  planFree/planPro/manageBilling/freeDesc/proDesc) × 32.
+Test Playwright 17/17 — SCOPERTA: /dashboard NON è protetta server-side
+(middleware auth senza authorized callback → passa) quindi si TESTA con
+sessione mockata! Sidebar 76px, solo icone (label in tooltip opacity-0),
+Billing assente, feedback/support in basso (y 238 vs 835), voce account →
+/account, main affiancato a 76px. /account: profilo con email, Passa a Pro,
+32 lingue, logout, cambio lingua live IT. Screenshot verificati.
+Lezione test: /account è rotta NUOVA → prima compilazione dev lenta,
+scaldare con curl prima del goto (ERR_ABORTED se navighi durante il build).

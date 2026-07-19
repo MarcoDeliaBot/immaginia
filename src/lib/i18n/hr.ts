@@ -884,4 +884,15 @@ export const hr: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Još nema bilješki. Zapisuj ovdje klijentove zahtjeve: \"želi kvadratno\", \"promijeniti pozadinu\"…",
   "dock.notesDemoHint": "Bilješke se spremaju na pravim projektima. Otvori jedan od svojih projekata.",
   "dock.stickyAdd": "Ljepljiva bilješka na stranici",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Postavke računa",
+  "account.profile": "Profil",
+  "account.subscription": "Pretplata",
+  "account.language": "Jezik",
+  "account.planFree": "Besplatni plan",
+  "account.planPro": "Pro plan",
+  "account.manageBilling": "Upravljaj pretplatom",
+  "account.freeDesc": "Na besplatnom si planu. Prijeđi na Pro da otključaš sve.",
+  "account.proDesc": "Pro si član. Hvala!",
 };

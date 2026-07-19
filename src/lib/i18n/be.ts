@@ -884,4 +884,15 @@ export const be: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Нататак пакуль няма. Запісвайце тут пажаданні кліента: \"хоча квадрат\", \"змяніць фон\"…",
   "dock.notesDemoHint": "Нататкі захоўваюцца ў сапраўдных праектах. Адкрыйце адзін са сваіх праектаў.",
   "dock.stickyAdd": "Наклейка на старонцы",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Налады акаўнта",
+  "account.profile": "Профіль",
+  "account.subscription": "Падпіска",
+  "account.language": "Мова",
+  "account.planFree": "Бясплатны план",
+  "account.planPro": "План Pro",
+  "account.manageBilling": "Кіраваць падпіскай",
+  "account.freeDesc": "У вас бясплатны план. Перайдзіце на Pro, каб адкрыць усё.",
+  "account.proDesc": "Вы ўдзельнік Pro. Дзякуй!",
 };

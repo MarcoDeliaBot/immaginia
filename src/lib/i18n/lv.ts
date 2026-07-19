@@ -884,4 +884,15 @@ export const lv: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Piezīmju vēl nav. Pieraksti šeit klienta vēlmes: \"vēlas kvadrātveida\", \"nomainīt fona attēlu\"…",
   "dock.notesDemoHint": "Piezīmes saglabājas īstos projektos. Atver kādu no saviem projektiem.",
   "dock.stickyAdd": "Līmlapiņa lapā",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Konta iestatījumi",
+  "account.profile": "Profils",
+  "account.subscription": "Abonements",
+  "account.language": "Valoda",
+  "account.planFree": "Bezmaksas plāns",
+  "account.planPro": "Pro plāns",
+  "account.manageBilling": "Pārvaldīt abonementu",
+  "account.freeDesc": "Tev ir bezmaksas plāns. Pārej uz Pro, lai atbloķētu visu.",
+  "account.proDesc": "Tu esi Pro dalībnieks. Paldies!",
 };

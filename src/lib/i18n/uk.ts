@@ -884,4 +884,15 @@ export const uk: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Нотаток ще немає. Записуйте сюди побажання клієнта: \"хоче квадрат\", \"змінити тло\"…",
   "dock.notesDemoHint": "Нотатки зберігаються в справжніх проєктах. Відкрийте один зі своїх проєктів.",
   "dock.stickyAdd": "Наліпка на сторінці",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Налаштування акаунта",
+  "account.profile": "Профіль",
+  "account.subscription": "Підписка",
+  "account.language": "Мова",
+  "account.planFree": "Безкоштовний план",
+  "account.planPro": "План Pro",
+  "account.manageBilling": "Керувати підпискою",
+  "account.freeDesc": "У вас безкоштовний план. Перейдіть на Pro, щоб відкрити все.",
+  "account.proDesc": "Ви учасник Pro. Дякуємо!",
 };

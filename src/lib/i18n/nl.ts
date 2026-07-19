@@ -884,4 +884,15 @@ export const nl: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Nog geen notities. Noteer hier klantwensen: \"wil het vierkant\", \"andere achtergrondafbeelding\"…",
   "dock.notesDemoHint": "Notities worden opgeslagen bij echte projecten. Open een van je projecten.",
   "dock.stickyAdd": "Plaknotitie op de pagina",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Accountinstellingen",
+  "account.profile": "Profiel",
+  "account.subscription": "Abonnement",
+  "account.language": "Taal",
+  "account.planFree": "Gratis abonnement",
+  "account.planPro": "Pro-abonnement",
+  "account.manageBilling": "Abonnement beheren",
+  "account.freeDesc": "Je gebruikt het gratis abonnement. Word Pro om alles te ontgrendelen.",
+  "account.proDesc": "Je bent Pro-lid. Bedankt!",
 };

@@ -884,4 +884,15 @@ export const ga: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Níl aon nóta fós. Breac síos iarratais an chliaint anseo: \"cearnógach atá uaidh\", \"athraigh íomhá an chúlra\"…",
   "dock.notesDemoHint": "Sábháiltear nótaí ar fhíorthionscadail. Oscail ceann de do thionscadail.",
   "dock.stickyAdd": "Nóta greamaitheach ar an leathanach",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Socruithe cuntais",
+  "account.profile": "Próifíl",
+  "account.subscription": "Síntiús",
+  "account.language": "Teanga",
+  "account.planFree": "Plean saor in aisce",
+  "account.planPro": "Plean Pro",
+  "account.manageBilling": "Bainistigh síntiús",
+  "account.freeDesc": "Tá tú ar an bplean saor in aisce. Uasghrádaigh go Pro chun gach rud a dhíghlasáil.",
+  "account.proDesc": "Is ball Pro thú. Go raibh maith agat!",
 };

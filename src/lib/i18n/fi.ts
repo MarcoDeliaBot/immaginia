@@ -884,4 +884,15 @@ export const fi: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Ei vielä muistiinpanoja. Kirjaa tähän asiakkaan toiveet: \"haluaa sen neliönä\", \"vaihda taustakuva\"…",
   "dock.notesDemoHint": "Muistiinpanot tallentuvat oikeisiin projekteihin. Avaa jokin projekteistasi.",
   "dock.stickyAdd": "Muistilappu sivulle",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Tilin asetukset",
+  "account.profile": "Profiili",
+  "account.subscription": "Tilaus",
+  "account.language": "Kieli",
+  "account.planFree": "Ilmainen paketti",
+  "account.planPro": "Pro-paketti",
+  "account.manageBilling": "Hallitse tilausta",
+  "account.freeDesc": "Sinulla on ilmainen paketti. Siirry Pro-pakettiin avataksesi kaiken.",
+  "account.proDesc": "Olet Pro-jäsen. Kiitos!",
 };

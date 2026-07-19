@@ -884,4 +884,15 @@ export const sl: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Opomb še ni. Zapisuj sem želje stranke: \"želi kvadratno\", \"zamenjati ozadje\"…",
   "dock.notesDemoHint": "Opombe se shranjujejo pri pravih projektih. Odpri enega od svojih projektov.",
   "dock.stickyAdd": "Lepljiva opomba na strani",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Nastavitve računa",
+  "account.profile": "Profil",
+  "account.subscription": "Naročnina",
+  "account.language": "Jezik",
+  "account.planFree": "Brezplačni paket",
+  "account.planPro": "Paket Pro",
+  "account.manageBilling": "Upravljaj naročnino",
+  "account.freeDesc": "Uporabljaš brezplačni paket. Preklopi na Pro, da odkleneš vse.",
+  "account.proDesc": "Si član Pro. Hvala!",
 };

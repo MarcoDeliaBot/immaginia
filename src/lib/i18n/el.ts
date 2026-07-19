@@ -884,4 +884,15 @@ export const el: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Καμία σημείωση ακόμη. Σημείωνε εδώ τα αιτήματα του πελάτη: \"το θέλει τετράγωνο\", \"άλλη εικόνα φόντου\"…",
   "dock.notesDemoHint": "Οι σημειώσεις αποθηκεύονται στα πραγματικά έργα. Άνοιξε ένα από τα έργα σου.",
   "dock.stickyAdd": "Αυτοκόλλητο στη σελίδα",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Ρυθμίσεις λογαριασμού",
+  "account.profile": "Προφίλ",
+  "account.subscription": "Συνδρομή",
+  "account.language": "Γλώσσα",
+  "account.planFree": "Δωρεάν πλάνο",
+  "account.planPro": "Πλάνο Pro",
+  "account.manageBilling": "Διαχείριση συνδρομής",
+  "account.freeDesc": "Έχεις το δωρεάν πλάνο. Αναβάθμισε σε Pro για να τα ξεκλειδώσεις όλα.",
+  "account.proDesc": "Είσαι μέλος Pro. Ευχαριστούμε!",
 };

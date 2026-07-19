@@ -884,4 +884,15 @@ export const lt: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Užrašų dar nėra. Užsirašyk čia kliento pageidavimus: \"nori kvadratinio\", \"pakeisti foną\"…",
   "dock.notesDemoHint": "Užrašai išsaugomi tikruose projektuose. Atverk vieną iš savo projektų.",
   "dock.stickyAdd": "Lipnus lapelis puslapyje",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Paskyros nustatymai",
+  "account.profile": "Profilis",
+  "account.subscription": "Prenumerata",
+  "account.language": "Kalba",
+  "account.planFree": "Nemokamas planas",
+  "account.planPro": "Pro planas",
+  "account.manageBilling": "Tvarkyti prenumeratą",
+  "account.freeDesc": "Naudojiesi nemokamu planu. Pereik prie Pro, kad atrakintum viską.",
+  "account.proDesc": "Esi Pro narys. Ačiū!",
 };

@@ -881,4 +881,15 @@ export const sq: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Ende asnjë shënim. Shëno këtu kërkesat e klientit: \"e do katror\", \"ndrysho sfondin\"…",
   "dock.notesDemoHint": "Shënimet ruhen te projektet e vërteta. Hap një nga projektet e tua.",
   "dock.stickyAdd": "Shënim ngjitës në faqe",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Cilësimet e llogarisë",
+  "account.profile": "Profili",
+  "account.subscription": "Abonimi",
+  "account.language": "Gjuha",
+  "account.planFree": "Plani falas",
+  "account.planPro": "Plani Pro",
+  "account.manageBilling": "Menaxho abonimin",
+  "account.freeDesc": "Je në planin falas. Kalo në Pro për të zhbllokuar gjithçka.",
+  "account.proDesc": "Je anëtar Pro. Faleminderit!",
 };

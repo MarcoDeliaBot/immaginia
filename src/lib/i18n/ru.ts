@@ -881,4 +881,15 @@ export const ru: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Заметок пока нет. Записывайте сюда пожелания клиента: \"хочет квадрат\", \"сменить фон\"…",
   "dock.notesDemoHint": "Заметки сохраняются в настоящих проектах. Откройте один из своих проектов.",
   "dock.stickyAdd": "Стикер на странице",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Настройки аккаунта",
+  "account.profile": "Профиль",
+  "account.subscription": "Подписка",
+  "account.language": "Язык",
+  "account.planFree": "Бесплатный план",
+  "account.planPro": "План Pro",
+  "account.manageBilling": "Управление подпиской",
+  "account.freeDesc": "У вас бесплатный план. Перейдите на Pro, чтобы открыть всё.",
+  "account.proDesc": "Вы участник Pro. Спасибо!",
 };

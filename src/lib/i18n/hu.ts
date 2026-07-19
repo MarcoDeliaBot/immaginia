@@ -884,4 +884,15 @@ export const hu: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Még nincs jegyzet. Írd ide az ügyfél kéréseit: \"négyzetesre kéri\", \"másik háttérkép\"…",
   "dock.notesDemoHint": "A jegyzetek a valódi projekteknél mentődnek. Nyisd meg valamelyik projektedet.",
   "dock.stickyAdd": "Öntapadós jegyzet az oldalon",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Fiókbeállítások",
+  "account.profile": "Profil",
+  "account.subscription": "Előfizetés",
+  "account.language": "Nyelv",
+  "account.planFree": "Ingyenes csomag",
+  "account.planPro": "Pro csomag",
+  "account.manageBilling": "Előfizetés kezelése",
+  "account.freeDesc": "Ingyenes csomagot használsz. Válts Pro-ra, hogy mindent feloldj.",
+  "account.proDesc": "Pro tag vagy. Köszönjük!",
 };

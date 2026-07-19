@@ -884,4 +884,15 @@ export const et: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Märkmeid veel pole. Pane siia kirja kliendi soovid: \"soovib ruudukujulist\", \"vaheta taustapilt\"…",
   "dock.notesDemoHint": "Märkmed salvestatakse päris projektidel. Ava mõni oma projekt.",
   "dock.stickyAdd": "Kleepmärge lehel",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Konto seaded",
+  "account.profile": "Profiil",
+  "account.subscription": "Tellimus",
+  "account.language": "Keel",
+  "account.planFree": "Tasuta pakett",
+  "account.planPro": "Pro pakett",
+  "account.manageBilling": "Halda tellimust",
+  "account.freeDesc": "Kasutad tasuta paketti. Mine üle Pro-le, et kõik avada.",
+  "account.proDesc": "Oled Pro liige. Aitäh!",
 };

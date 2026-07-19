@@ -884,4 +884,15 @@ export const ro: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Încă nicio notiță. Notează aici cerințele clientului: \"îl vrea pătrat\", \"altă imagine de fundal\"…",
   "dock.notesDemoHint": "Notițele se salvează la proiectele reale. Deschide unul dintre proiectele tale.",
   "dock.stickyAdd": "Notiță pe pagină",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Setări cont",
+  "account.profile": "Profil",
+  "account.subscription": "Abonament",
+  "account.language": "Limbă",
+  "account.planFree": "Plan gratuit",
+  "account.planPro": "Plan Pro",
+  "account.manageBilling": "Gestionează abonamentul",
+  "account.freeDesc": "Ești pe planul gratuit. Treci la Pro pentru a debloca tot.",
+  "account.proDesc": "Ești membru Pro. Mulțumim!",
 };

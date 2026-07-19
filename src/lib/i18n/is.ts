@@ -884,4 +884,15 @@ export const is: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Engir minnispunktar enn. Skráðu hér óskir viðskiptavinarins: \"vill hafa það ferningslaga\", \"skipta um bakgrunnsmynd\"…",
   "dock.notesDemoHint": "Minnispunktar vistast á alvöru verkefnum. Opnaðu eitt af verkefnunum þínum.",
   "dock.stickyAdd": "Límmiði á síðuna",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Reikningsstillingar",
+  "account.profile": "Notandasnið",
+  "account.subscription": "Áskrift",
+  "account.language": "Tungumál",
+  "account.planFree": "Ókeypis áskrift",
+  "account.planPro": "Pro áskrift",
+  "account.manageBilling": "Stjórna áskrift",
+  "account.freeDesc": "Þú ert með ókeypis áskrift. Uppfærðu í Pro til að opna allt.",
+  "account.proDesc": "Þú ert Pro meðlimur. Takk!",
 };

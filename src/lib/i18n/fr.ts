@@ -881,4 +881,15 @@ export const fr: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Aucune note pour l'instant. Note ici les demandes du client : \"le veut carré\", \"changer l'image de fond\"…",
   "dock.notesDemoHint": "Les notes s'enregistrent sur les vrais projets. Ouvre un de tes projets.",
   "dock.stickyAdd": "Pense-bête sur la page",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Paramètres du compte",
+  "account.profile": "Profil",
+  "account.subscription": "Abonnement",
+  "account.language": "Langue",
+  "account.planFree": "Forfait gratuit",
+  "account.planPro": "Forfait Pro",
+  "account.manageBilling": "Gérer l'abonnement",
+  "account.freeDesc": "Tu es sur le forfait gratuit. Passe à Pro pour tout débloquer.",
+  "account.proDesc": "Tu es membre Pro. Merci !",
 };

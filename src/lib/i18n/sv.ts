@@ -884,4 +884,15 @@ export const sv: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Inga anteckningar än. Anteckna kundens önskemål här: \"vill ha den kvadratisk\", \"byt bakgrundsbild\"…",
   "dock.notesDemoHint": "Anteckningar sparas på riktiga projekt. Öppna ett av dina projekt.",
   "dock.stickyAdd": "Klisterlapp på sidan",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Kontoinställningar",
+  "account.profile": "Profil",
+  "account.subscription": "Prenumeration",
+  "account.language": "Språk",
+  "account.planFree": "Gratisplan",
+  "account.planPro": "Pro-plan",
+  "account.manageBilling": "Hantera prenumeration",
+  "account.freeDesc": "Du har gratisplanen. Uppgradera till Pro för att låsa upp allt.",
+  "account.proDesc": "Du är Pro-medlem. Tack!",
 };

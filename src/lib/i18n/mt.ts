@@ -884,4 +884,15 @@ export const mt: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Għad m'hemm l-ebda nota. Niżżel hawn it-talbiet tal-klijent: \"iridu kwadru\", \"ibdel l-isfond\"…",
   "dock.notesDemoHint": "In-noti jiġu salvati fil-proġetti veri. Iftaħ wieħed mill-proġetti tiegħek.",
   "dock.stickyAdd": "Nota mal-paġna",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Settings tal-kont",
+  "account.profile": "Profil",
+  "account.subscription": "Abbonament",
+  "account.language": "Lingwa",
+  "account.planFree": "Pjan bla ħlas",
+  "account.planPro": "Pjan Pro",
+  "account.manageBilling": "Immaniġġja l-abbonament",
+  "account.freeDesc": "Qed tuża l-pjan bla ħlas. Aġġorna għal Pro biex tiżblokka kollox.",
+  "account.proDesc": "Int membru Pro. Grazzi!",
 };

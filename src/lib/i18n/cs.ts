@@ -884,4 +884,15 @@ export const cs: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Zatím žádné poznámky. Zapisuj sem požadavky klienta: \"chce to čtvercové\", \"změnit pozadí\"…",
   "dock.notesDemoHint": "Poznámky se ukládají u skutečných projektů. Otevři některý ze svých projektů.",
   "dock.stickyAdd": "Lepicí lístek na stránce",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Nastavení účtu",
+  "account.profile": "Profil",
+  "account.subscription": "Předplatné",
+  "account.language": "Jazyk",
+  "account.planFree": "Bezplatný plán",
+  "account.planPro": "Plán Pro",
+  "account.manageBilling": "Spravovat předplatné",
+  "account.freeDesc": "Máte bezplatný plán. Přejděte na Pro a odemkněte vše.",
+  "account.proDesc": "Jste člen Pro. Děkujeme!",
 };

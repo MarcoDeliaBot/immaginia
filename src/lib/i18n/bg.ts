@@ -884,4 +884,15 @@ export const bg: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Още няма бележки. Записвай тук исканията на клиента: \"иска го квадратно\", \"смяна на фона\"…",
   "dock.notesDemoHint": "Бележките се запазват в истинските проекти. Отвори някой от проектите си.",
   "dock.stickyAdd": "Лепящо листче на страницата",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Настройки на акаунта",
+  "account.profile": "Профил",
+  "account.subscription": "Абонамент",
+  "account.language": "Език",
+  "account.planFree": "Безплатен план",
+  "account.planPro": "План Pro",
+  "account.manageBilling": "Управление на абонамента",
+  "account.freeDesc": "Използвате безплатния план. Преминете към Pro, за да отключите всичко.",
+  "account.proDesc": "Вие сте Pro член. Благодарим!",
 };

@@ -884,4 +884,15 @@ export const it: Record<TranslationKey, string> = {
   "dock.notesEmpty": "Ancora nessuna nota. Segna qui le richieste del cliente: \"lo vuole quadrato\", \"cambiare l'immagine di sfondo\"…",
   "dock.notesDemoHint": "Le note si salvano sui progetti veri. Apri un tuo progetto.",
   "dock.stickyAdd": "Post-it sul foglio",
+
+  // Impostazioni account (Marco 19/7)
+  "dash.account": "Impostazioni account",
+  "account.profile": "Profilo",
+  "account.subscription": "Abbonamento",
+  "account.language": "Lingua",
+  "account.planFree": "Piano Gratuito",
+  "account.planPro": "Piano Pro",
+  "account.manageBilling": "Gestisci abbonamento",
+  "account.freeDesc": "Stai usando Immaginia gratis. Passa a Pro per sbloccare tutto.",
+  "account.proDesc": "Sei un membro Pro. Grazie!",
 };
