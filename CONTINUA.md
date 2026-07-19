@@ -915,10 +915,24 @@ selezione multipla, pagina Modelli navigabile.
 - presenton e Kanva: GIÀ SACCHEGGIATI (Presentazioni AI #20; font OFL +
   decori originali). Non richiedere.
 
-## Modalità autonoma (17/7 → 22/7, Marco assente 5 giorni)
-Scheduled task ogni 8 ore: nuova sessione → leggere CONTINUA+ROADMAP →
-eseguire il prossimo task in ordine (Fase 2→3→4→5/M6) con test+build+push
-→ aggiornare i file memoria. M2 resta bloccata: SOLO Marco (chiavi/DNS).
+## Modalità autonoma — ⛔ SCHEDULED TASK RIMOSSO (19/7)
+Lo scheduled task "ogni 8 ore" (trig_01WL1Ko2W9pzXMgg4WYTmZpH, cron
+`38 */8 * * *`) è stato CANCELLATO il 19/7: FALLIVA a ogni esecuzione.
+CAUSA (diagnosi confermata): creato con environment_id segnaposto e
+`persistent_session_id: null` → ogni run ripartiva in una sandbox cloud
+NUOVA e VUOTA, senza /root/progetto-canva/immaginia e senza accesso
+GitHub abilitato → "GitHub access to this repository is not enabled for
+this session". Le 3 run (18/7 16:38, 19/7 00:38, 19/7 08:38) sono tutte
+fallite allo stesso modo. Il SITO era sempre online: il difetto era solo
+del task, non del deploy.
+COME RICREARLO BENE (quando Marco vorrà il presidio autonomo): NON creare
+il task da una sandbox effimera. Opzioni: (a) crearlo DA DENTRO la
+sessione Cowork dove il repo vive (così ogni fire riatterra nella stessa
+sessione persistente con repo+CONTINUA+ROADMAP); (b) crearlo da una
+sessione con IL REPO GITHUB COLLEGATO e mettere come primo passo del
+prompt `git clone` + lettura CONTINUA.md (la memoria vive nel repo);
+(c) task LOCALE sull'app desktop, dove i file ci sono sempre.
+Regola di sempre: M2 resta bloccata: SOLO Marco (chiavi/DNS).
 
 ## Fatto (18/7, nona sessione) — Preferiti (Fase 2b) + colonna cestino pronta
 Migrazione one-shot ESEGUITA in prod (18/7, rotta rimossa): project.starred
@@ -1892,3 +1906,32 @@ COSTRUITO:
   valutare ~40MB; transizioni xfade; musica amix; filtri eq; split;
   titoli animati da OpenCut MIT).
 Test 10/10. Build: /video 124kB. Commit ceb50cd.
+
+## Fatto (19/7, cinquantiduesima) — Pulizia cron + bottino Fase 4 VERIFICATO
+Marco (rientrato): "Cancella i cron per ora e sistema i problemi." Una
+sessione cron era ripartita in sandbox vuota e aveva mandato un rapporto
+di BLOCCO TOTALE (repo assente, GitHub non abilitato).
+FATTO:
+- Cancellato il trigger trig_01WL1Ko2W9pzXMgg4WYTmZpH (unico schedulato;
+  list_triggers ora {data:[]}). Nessun cron LOCALE (CronList vuoto).
+  Dettagli e come ricrearlo bene → sezione "Modalità autonoma" sopra.
+- BOTTINO FASE 4 verificato ORA su Hugging Face (era nel rapporto cron,
+  lo consolido con numeri corretti):
+  · **SlimSAM** (Livelli Magici V2 #76, segmentazione oggetti client-side):
+    licenza **apache-2.0 ✓** (verificata su model card). Due varianti,
+    entrambe transformers/AutoModelForMaskGeneration, task mask-generation,
+    architettura sam:
+      – Zigeng/SlimSAM-uniform-77 → **9.7M params** (il più LEGGERO e
+        popolare: 725K download) ← candidato ideale per il browser.
+      – Zigeng/SlimSAM-uniform-50 → 28M params.
+    NB: il rapporto cron diceva "5.7M" per il 50 — ERRATO, sono 28M; il
+    più piccolo è il 77 a 9.7M. Runtime: onnxruntime-web / transformers.js.
+  · **MI-GAN** (Gomma Magica #23, inpainting): repo GitHub
+    Picsart-AI-Research/MI-GAN = **MIT ✓** (da rapporto cron; è su GitHub,
+    non verificabile col tool HF). Pesi 256/512 (Places2/FFHQ). Esiste
+    una pipeline ONNX di MI-GAN-512-Places2 su HF con pre/post-processing
+    incorporati → adatta a onnxruntime-web senza backend. ID esatto ONNX
+    DA LOCALIZZARE alla prossima ricerca prima di scaricare.
+  Entrambi restano NON scaricabili in questa sandbox (modelli HF); il
+  download/porting va fatto quando si attacca la Fase 4 vera.
+Nessun codice toccato in questa sessione (solo gestione + memoria).
