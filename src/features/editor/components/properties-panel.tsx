@@ -489,7 +489,7 @@ export const PropertiesPanel = ({
           </span>
 
           <div className="space-y-3">
-            <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-[13px] font-semibold text-slate-700">
               {t("props.position")} &amp; {t("props.size")}
             </h4>
             <div className="grid grid-cols-2 gap-2">
@@ -516,7 +516,7 @@ export const PropertiesPanel = ({
             )}
 
           <div className="space-y-3">
-            <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-[13px] font-semibold text-slate-700">
               {t("props.rotation")}
             </h4>
             <div className="grid grid-cols-2 gap-2 items-center">
@@ -526,14 +526,14 @@ export const PropertiesPanel = ({
                 onChange={setAngle}
                 onCommit={applyAngle}
               />
-              <span className="text-[11px] text-muted-foreground px-1">
+              <span className="text-[13px] text-muted-foreground px-1">
                 {t("props.rotation.hint")}
               </span>
             </div>
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-[13px] font-semibold text-slate-700">
               {t("fill.title")}
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -555,7 +555,7 @@ export const PropertiesPanel = ({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("toolbar.opacity")}
               </h4>
               <span className="text-xs text-muted-foreground">{opacity}%</span>
@@ -575,7 +575,7 @@ export const PropertiesPanel = ({
           {/* ── Specchia (immagini e forme) ── */}
           {!isText(selected.type) && (
             <div className="space-y-2">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.flip")}
               </h4>
               <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
@@ -616,7 +616,7 @@ export const PropertiesPanel = ({
           {/* ── Ritocco foto: regolazioni live (#59) ── */}
           {selected.type === "image" && (
             <div className="space-y-3">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("filters.adjust")}
               </h4>
               <AdjSlider label={t("filters.brightness")} value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
@@ -637,7 +637,7 @@ export const PropertiesPanel = ({
           {/* ── Cornice mascherante (#61) ── */}
           {selected.type === "image" && (
             <div className="space-y-2">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.frame")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
@@ -760,7 +760,7 @@ export const PropertiesPanel = ({
           {/* ── Effetti testo (#57) ── */}
           {isText(selected.type) && (
             <div className="space-y-3">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.effects")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
@@ -783,66 +783,53 @@ export const PropertiesPanel = ({
                   </button>
                 ))}
               </div>
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">{t("props.curve")}</span>
-                  <span className="text-[11px] text-muted-foreground tabular-nums">{curve}</span>
-                </div>
-                <Slider
-                  value={[curve]}
-                  min={-100}
-                  max={100}
-                  step={1}
-                  onValueChange={(v) => {
-                    setCurve(v[0]);
-                    editor?.setTextCurve(v[0]);
-                  }}
-                  onValueCommit={commit}
-                />
-              </div>
+              <SliderField
+                label={t("props.curve")}
+                value={curve}
+                min={-100}
+                max={100}
+                testid="curve-input"
+                onChange={(v) => {
+                  setCurve(v);
+                  editor?.setTextCurve(v);
+                }}
+                onCommit={commit}
+              />
             </div>
           )}
 
           {/* ── Tipografia avanzata (#58) ── */}
           {isText(selected.type) && (
             <div className="space-y-3">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.typography")}
               </h4>
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">{t("props.letterSpacing")}</span>
-                  <span className="text-[11px] text-muted-foreground tabular-nums">{charSpacing}</span>
-                </div>
-                <Slider
-                  value={[charSpacing]}
-                  min={-20}
-                  max={80}
-                  step={1}
-                  onValueChange={(v) => {
-                    setCharSpacing(v[0]);
-                    editor?.changeCharSpacing(v[0] * 10);
-                  }}
-                  onValueCommit={commit}
-                />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] text-muted-foreground">{t("props.lineHeight")}</span>
-                  <span className="text-[11px] text-muted-foreground tabular-nums">{(lineHeight / 100).toFixed(2)}</span>
-                </div>
-                <Slider
-                  value={[lineHeight]}
-                  min={60}
-                  max={250}
-                  step={2}
-                  onValueChange={(v) => {
-                    setLineHeight(v[0]);
-                    editor?.changeLineHeight(v[0] / 100);
-                  }}
-                  onValueCommit={commit}
-                />
-              </div>
+              <SliderField
+                label={t("props.letterSpacing")}
+                value={charSpacing}
+                min={-20}
+                max={80}
+                testid="spacing-input"
+                onChange={(v) => {
+                  setCharSpacing(v);
+                  editor?.changeCharSpacing(v * 10);
+                }}
+                onCommit={commit}
+              />
+              <SliderField
+                label={t("props.lineHeight")}
+                value={lineHeight / 100}
+                min={0.6}
+                max={2.5}
+                step={0.05}
+                decimals={2}
+                testid="lineheight-input"
+                onChange={(v) => {
+                  setLineHeight(Math.round(v * 100));
+                  editor?.changeLineHeight(v);
+                }}
+                onCommit={commit}
+              />
               {/* AA / aa / Aa (aa e Aa: richiesta Marco 18/7) */}
               <div className="flex gap-2">
                 <Button
@@ -879,7 +866,7 @@ export const PropertiesPanel = ({
           {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
           {isText(selected.type) && (
             <div className="space-y-2">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.aiActions")}
               </h4>
               <Button
@@ -914,14 +901,14 @@ export const PropertiesPanel = ({
                 </Button>
               </div>
               {aiMsg && (
-                <p className="text-[11px] text-muted-foreground leading-snug">{aiMsg}</p>
+                <p className="text-[13px] text-muted-foreground leading-snug">{aiMsg}</p>
               )}
             </div>
           )}
 
           {selected.type === "image" && (
             <div className="space-y-2">
-              <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold text-slate-700">
                 {t("props.aiActions")}
               </h4>
               <Button
@@ -971,7 +958,7 @@ export const PropertiesPanel = ({
                 <p className="text-[13px] text-muted-foreground leading-snug" data-testid="lm-msg">{lmMsg}</p>
               )}
               {!lmMsg && (
-                <p className="text-[11px] text-muted-foreground leading-snug">
+                <p className="text-[13px] text-muted-foreground leading-snug">
                   {t("props.magicLayers.desc")}
                 </p>
               )}
@@ -980,6 +967,74 @@ export const PropertiesPanel = ({
         </div>
       )}
     </aside>
+  );
+};
+
+// ── Campo con SLIDER + INPUT NUMERICO editabile (Marco 18/7: "poter
+// impostare manualmente i vari parametri"). Il testo si può digitare a mano
+// (stato locale mentre si scrive, così "1." e "1.16" non vengono spezzati),
+// resta clampato tra min e max, e lo slider e l'input restano sincronizzati.
+const SliderField = ({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  decimals = 0,
+  onChange,
+  onCommit,
+  testid,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  decimals?: number;
+  onChange: (v: number) => void;
+  onCommit: () => void;
+  testid?: string;
+}) => {
+  const [editing, setEditing] = useState<string | null>(null);
+  const fmt = (v: number) => (decimals ? v.toFixed(decimals) : String(Math.round(v)));
+  const shown = editing ?? fmt(value);
+  const apply = (raw: string) => {
+    setEditing(raw);
+    const n = Number(raw.replace(",", "."));
+    if (raw.trim() !== "" && !Number.isNaN(n)) {
+      onChange(Math.max(min, Math.min(max, n)));
+    }
+  };
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[13px] text-muted-foreground">{label}</span>
+        <input
+          type="text"
+          inputMode="decimal"
+          data-testid={testid}
+          value={shown}
+          onFocus={() => setEditing(fmt(value))}
+          onChange={(e) => apply(e.target.value)}
+          onBlur={() => {
+            setEditing(null);
+            onCommit();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+          }}
+          className="w-16 text-right text-[13px] tabular-nums rounded-md border px-2 py-1 outline-none focus:border-primary/50"
+        />
+      </div>
+      <Slider
+        value={[value]}
+        min={min}
+        max={max}
+        step={step}
+        onValueChange={(v) => onChange(v[0])}
+        onValueCommit={onCommit}
+      />
+    </div>
   );
 };
 
@@ -1000,8 +1055,8 @@ const AdjSlider = ({
 }) => (
   <div className="space-y-1">
     <div className="flex items-center justify-between">
-      <span className="text-[11px] text-muted-foreground">{label}</span>
-      <span className="text-[11px] text-muted-foreground tabular-nums">{value}</span>
+      <span className="text-[13px] text-muted-foreground">{label}</span>
+      <span className="text-[13px] text-muted-foreground tabular-nums">{value}</span>
     </div>
     <Slider
       value={[value]}
@@ -1034,7 +1089,7 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
 
   return (
     <div className="space-y-3">
-      <h4 className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">
+      <h4 className="text-[13px] font-semibold text-slate-700">
         {t("props.align")}
       </h4>
       <div className="grid grid-cols-6 gap-1">

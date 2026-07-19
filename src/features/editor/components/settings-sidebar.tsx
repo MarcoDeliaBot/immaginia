@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
+  ChevronDown,
   Frame,
   Grid3x3,
   Lock,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { ActiveTool, Editor, GridMode } from "@/features/editor/types";
+import type { Lang } from "@/lib/i18n";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
@@ -351,7 +353,8 @@ export const SettingsSidebar = ({
           />
         </div>
 
-        {/* ── Lingua interfaccia (18/7: + Spagnolo e Francese) ── */}
+        {/* ── Lingua interfaccia — TENDINA con bandiere (Marco 18/7:
+            22 bottoni erano disordinati) ── */}
         <div className="p-4 space-y-2 border-t">
           <p className="text-[13px] font-semibold text-slate-800">
             {t("settings.language")}
@@ -359,28 +362,86 @@ export const SettingsSidebar = ({
           <p className="text-[12.5px] text-muted-foreground">
             {t("settings.language.desc")}
           </p>
-          <div className="grid grid-cols-2 gap-2">
-            {LANGUAGES.map(({ code, label, flag }) => (
-              <button
-                key={code}
-                type="button"
-                data-testid={`lang-${code}`}
-                onClick={() => setLang(code)}
-                className={cn(
-                  "flex items-center gap-2 text-[14px] rounded-lg border px-3 py-2 transition text-left",
-                  lang === code
-                    ? "border-primary bg-primary/5 text-primary font-medium"
-                    : "hover:border-primary/40",
-                )}
-              >
-                <span aria-hidden>{flag}</span>
-                {label}
-              </button>
-            ))}
-          </div>
+          <LanguageDropdown lang={lang} setLang={setLang} />
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>
+  );
+};
+
+// ── Tendina lingua con bandiere (Marco 18/7): un solo controllo pulito al
+// posto dei 22 bottoni. Bottone = lingua attuale; si apre un pannello
+// scorrevole con tutte, la scelta si evidenzia con la spunta. ─────────────
+const LanguageDropdown = ({
+  lang,
+  setLang,
+}: {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+}) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: MouseEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("mousedown", away);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("mousedown", away);
+      window.removeEventListener("keydown", key);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        data-testid="lang-dropdown"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center gap-2 rounded-xl border px-3 h-11 text-[14px] hover:border-primary/50 transition"
+      >
+        <span aria-hidden className="text-[17px]">{current.flag}</span>
+        <span className="flex-1 text-left font-medium">{current.label}</span>
+        <ChevronDown
+          className={cn("size-4 text-muted-foreground transition", open && "rotate-180")}
+        />
+      </button>
+      {open && (
+        <div
+          data-testid="lang-menu"
+          className="absolute z-50 left-0 right-0 bottom-full mb-2 max-h-[320px] overflow-y-auto rounded-xl border bg-white shadow-xl p-1.5"
+        >
+          {LANGUAGES.map(({ code, label, flag }) => (
+            <button
+              key={code}
+              type="button"
+              data-testid={`lang-${code}`}
+              onClick={() => {
+                setLang(code);
+                setOpen(false);
+              }}
+              className={cn(
+                "w-full flex items-center gap-2.5 rounded-lg px-2.5 h-10 text-[14px] text-left transition",
+                lang === code
+                  ? "bg-primary/5 text-primary font-medium"
+                  : "hover:bg-slate-100",
+              )}
+            >
+              <span aria-hidden className="text-[17px]">{flag}</span>
+              <span className="flex-1">{label}</span>
+              {lang === code && <Check className="size-4 text-primary" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 };

@@ -64,7 +64,7 @@ export const en = {
   "ctx.align": "Align to page",
   "ctx.fillImage": "Fill with image…",
   "ctx.fillImage.move": "Move image inside shape",
-  "ctx.fillImage.move.hint": "Drag to reposition the image, then press Enter",
+  "ctx.fillImage.move.hint": "Drag to move · scroll to zoom in/out · Enter to confirm",
   "ctx.fillImage.remove": "Remove image fill",
   "ctx.spell": "Spelling",
   "ctx.crop": "Crop shape",

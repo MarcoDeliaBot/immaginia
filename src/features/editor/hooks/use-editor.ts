@@ -2310,7 +2310,21 @@ const buildEditor = ({
       const f = o?.fill;
       if (!o || !f || typeof f === "string" || !f.source) return false;
       const src = f.source as HTMLImageElement;
-      const scale = f.patternTransform?.[0] ?? 1;
+      const t = f.patternTransform as number[];
+      const pw = () => o.width ?? 0;
+      const ph = () => o.height ?? 0;
+      // scala minima = "cover" (l'immagine copre sempre la forma, mai buchi)
+      const coverScale = Math.max(pw() / src.width, ph() / src.height);
+      // RI-CLAMPA posizione tenendo conto della scala CORRENTE (t[0]):
+      // così a immagine ingrandita si può spostare in OGNI direzione
+      // (su/giù, diagonali), non più solo a sinistra/destra (bug Marco 18/7).
+      const clamp = () => {
+        const sc = t[0];
+        const minX = pw() - src.width * sc;
+        const minY = ph() - src.height * sc;
+        t[4] = Math.min(0, Math.max(minX, t[4]));
+        t[5] = Math.min(0, Math.max(minY, t[5]));
+      };
       o.lockMovementX = true;
       o.lockMovementY = true;
       const state: any = { o, dragging: false, last: { x: 0, y: 0 } };
@@ -2335,11 +2349,33 @@ const buildEditor = ({
         const dx = (p.x - state.last.x) / (o.scaleX || 1);
         const dy = (p.y - state.last.y) / (o.scaleY || 1);
         state.last = p;
-        const t = f.patternTransform;
-        const minX = (o.width ?? 0) - src.width * scale;
-        const minY = (o.height ?? 0) - src.height * scale;
-        t[4] = Math.min(0, Math.max(minX, t[4] + dx));
-        t[5] = Math.min(0, Math.max(minY, t[5] + dy));
+        t[4] += dx;
+        t[5] += dy;
+        clamp();
+        o.dirty = true;
+        canvas.requestRenderAll();
+      };
+      // ZOOM con la ROTELLA (Marco 18/7: "deve essere ingrandita e
+      // rimpicciolita"): scala intorno al CENTRO della forma e ri-clampa.
+      state.onWheel = (ev: fabric.IEvent) => {
+        const we = ev.e as WheelEvent;
+        const tgt = canvas.findTarget(we, false);
+        if (tgt !== o) return; // zoom solo sopra la forma in modalità
+        we.preventDefault();
+        we.stopPropagation();
+        const cx = pw() / 2;
+        const cy = ph() / 2;
+        const old = t[0];
+        const factor = we.deltaY < 0 ? 1.08 : 1 / 1.08;
+        let next = old * factor;
+        next = Math.max(coverScale, Math.min(next, coverScale * 8));
+        if (next === old) return;
+        // mantieni fermo il punto immagine sotto il centro della forma
+        t[4] = cx - ((cx - t[4]) / old) * next;
+        t[5] = cy - ((cy - t[5]) / old) * next;
+        t[0] = next;
+        t[3] = next;
+        clamp();
         o.dirty = true;
         canvas.requestRenderAll();
       };
@@ -2351,6 +2387,7 @@ const buildEditor = ({
         canvas.off("mouse:down", state.onDown);
         canvas.off("mouse:move", state.onMove);
         canvas.off("mouse:up", state.onUp);
+        canvas.off("mouse:wheel", state.onWheel);
         canvas.off("selection:updated", state.onAuto);
         canvas.off("selection:cleared", state.onAuto);
         canvas.off("object:added", state.onAuto);
@@ -2368,6 +2405,7 @@ const buildEditor = ({
       canvas.on("mouse:down", state.onDown);
       canvas.on("mouse:move", state.onMove);
       canvas.on("mouse:up", state.onUp);
+      canvas.on("mouse:wheel", state.onWheel);
       canvas.on("selection:updated", state.onAuto);
       canvas.on("selection:cleared", state.onAuto);
       canvas.on("object:added", state.onAuto);
@@ -2375,6 +2413,36 @@ const buildEditor = ({
       window.addEventListener("keydown", state.onKey);
       anyC.__patShift = state;
       return true;
+    },
+    // zoom dell'immagine nella forma via pulsanti (+/−), come alternativa
+    // alla rotella (accessibilità/touch). factor >1 ingrandisce.
+    zoomShapeImage: (factor: number) => {
+      const anyC = canvas as any;
+      const state = anyC.__patShift;
+      if (!state) return;
+      const o = state.o;
+      const f = o.fill;
+      if (!f || typeof f === "string" || !f.source) return;
+      const src = f.source as HTMLImageElement;
+      const t = f.patternTransform as number[];
+      const pw = o.width ?? 0;
+      const ph = o.height ?? 0;
+      const coverScale = Math.max(pw / src.width, ph / src.height);
+      const cx = pw / 2;
+      const cy = ph / 2;
+      const old = t[0];
+      let next = Math.max(coverScale, Math.min(old * factor, coverScale * 8));
+      if (next === old) return;
+      t[4] = cx - ((cx - t[4]) / old) * next;
+      t[5] = cy - ((cy - t[5]) / old) * next;
+      t[0] = next;
+      t[3] = next;
+      const minX = pw - src.width * next;
+      const minY = ph - src.height * next;
+      t[4] = Math.min(0, Math.max(minX, t[4]));
+      t[5] = Math.min(0, Math.max(minY, t[5]));
+      o.dirty = true;
+      canvas.requestRenderAll();
     },
     endImageShift: () => {
       (canvas as any).__patShift?.end();

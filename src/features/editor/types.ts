@@ -456,6 +456,7 @@ export interface Editor {
   fillShapeWithImage: (url: string) => boolean;
   clearShapeImageFill: () => void;
   startImageShift: () => boolean;
+  zoomShapeImage: (factor: number) => void;
   endImageShift: () => void;
   clearFrameImage: () => void;
   // Preset di testo stilizzati (#77)

@@ -8,10 +8,12 @@ type Props = {
   light?: boolean;
   className?: string;
   sparkClassName?: string;
+  /** Badge BETA piccolo accanto al nome (richiesta Marco 18/7). */
+  beta?: boolean;
 };
 
 /** Wordmark ufficiale: immag·i·nia (Fraunces italico, "i" viola). */
-export const Wordmark = ({ href, light, className, sparkClassName }: Props) => {
+export const Wordmark = ({ href, light, className, sparkClassName, beta }: Props) => {
   const content = (
     <span
       className={cn(
@@ -25,6 +27,17 @@ export const Wordmark = ({ href, light, className, sparkClassName }: Props) => {
       <span>
         immag<span className="text-primary">i</span>nia
       </span>
+      {beta && (
+        <span
+          className={cn(
+            "not-italic font-sans font-semibold uppercase tracking-wide text-[9px] leading-none px-1.5 py-0.5 rounded-full self-start mt-0.5",
+            light ? "bg-white/25 text-white" : "bg-primary/10 text-primary",
+          )}
+          style={{ fontFamily: "system-ui, sans-serif" }}
+        >
+          beta
+        </span>
+      )}
     </span>
   );
   return href ? (

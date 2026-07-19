@@ -116,6 +116,28 @@ Serbo, Bosniaco, Macedone, + regionali (Galiziano, Gallese, Lussemburghese)
 Un batch per lingua (~800 chiavi), fatte bene, non tradotte a macchina
 alla cieca.
 
+### 🆕 RICHIESTE MARCO (18/7) — registrate, da fare
+- ⬜ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
+  idee/segnalazioni dal prodotto (bottone "Suggerisci" → form → salva su DB
+  o invia via il nostro SMTP a info@immaginia.com). Semplice e nostro.
+- ⬜ **AI ASSISTENTE "Come funziona"**: un aiutante che risponde alle
+  domande e spiega il programma o un singolo componente quando interrogato
+  — SCRIVE, PARLA (Web Speech API, gratis nel browser) e MOSTRA GIF
+  animate dimostrative. Base: OpenRouter :free per le risposte + una libreria
+  di GIF/clip brevi per-funzione + sintesi vocale del browser. Bel
+  differenziatore, va progettato bene (indice delle funzioni + coach mark).
+- ⬜ **NOTE**: possibilità di aggiungere note (al progetto e/o come elemento
+  nota sul foglio, tipo post-it). Decidere: note private del progetto
+  (pannello laterale) vs. note-oggetto sul canvas. Probabile: entrambe.
+- ⬜ **LOG ATTIVITÀ**: tracciare chi-fa-cosa con orario (creazione, modifica,
+  rinomina, elimina, export…). Tabella `activity_log` (userId, action,
+  targetId, meta, createdAt). Utile per cronologia, audit e futura
+  collaborazione. Mostrabile come timeline nel progetto.
+- 📝 CHIARIMENTO "app": in roadmap c'è la **PWA** (web-app installabile su
+  desktop e telefono, offline) — NON un'app nativa iOS/Android separata.
+  La PWA copre il 90%% dei casi gratis; se un domani vuoi la presenza sugli
+  store, si valuta un wrapper (Capacitor) sopra la stessa base. Registrato.
+
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53
 cronologia versioni · #36 tema scuro · Content-Planner-lite · Bulk Create

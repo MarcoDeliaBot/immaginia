@@ -1596,3 +1596,29 @@ più aggiungendo lingue (ognuna è un chunk a sé, scaricato solo se scelta).
 Test 6/6 (default en, switch ES/RU con load async via polling, ritorno
 istantaneo da cache, autodetect fr-FR, persistenza). Ora si può arrivare a
 30-40 lingue senza appesantire nessuno.
+
+## Fatto (18/7, quarantatreesima) — BATCH UX Marco: dropdown lingue, input manuali, BETA, bug immagine, testi grandi
+Lista di Marco (screenshot pannelli), 5 fatti + 4 registrati:
+1. **Tendina lingua con bandiere** (settings-sidebar): via i 22 bottoni
+   sparsi → un solo controllo LanguageDropdown (bottone = lingua attuale,
+   apre pannello scorrevole con spunta, si chiude alla scelta/Esc/click-fuori).
+2. **Input numerici MANUALI** (SliderField riutilizzabile in
+   properties-panel): curved text, letter spacing, line height ora si
+   DIGITANO (stato locale mentre scrivi, virgola→punto, clamp min/max) oltre
+   allo slider. testid curve-input/spacing-input/lineheight-input.
+3. **BETA** accanto al logo (Wordmark prop `beta`, badge piccolo; attivo
+   nell'editor via Logo).
+6. **BUG immagine dentro shape RISOLTO**: prima si muoveva solo a sx/dx
+   (cover-fit: un asse era esattamente pieno → clamp bloccava l'altro) e non
+   si poteva ingrandire. Ora: ZOOM con la rotella (mouse:wheel, scala
+   intorno al centro, min = cover, max = 8×) + metodo zoomShapeImage(factor)
+   per pulsanti/touch; clamp ricalcolato sulla scala CORRENTE → a immagine
+   ingrandita si sposta in OGNI direzione (su/giù/diagonali). Hint aggiornato
+   (rotella per zoom) in it/en. Test: scala 1.0→1.56, minY 0→-168 (verticale
+   sbloccato), minX -950.
+7. **Testi pannello destro ingranditi**: 11 intestazioni mono-mini →
+   13px semibold, etichette 11px → 13px (regola #6).
+REGISTRATI in ROADMAP (nuovo blocco "Richieste Marco"): feedback online,
+AI assistente "come funziona" (scrive+parla+GIF), NOTE, LOG attività.
+CHIARITO l'"app": è la PWA (web-app installabile), non nativa iOS/Android.
+Test 11/11. Build ok (editor 468kB). tsc pulito.
