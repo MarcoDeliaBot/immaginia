@@ -1767,3 +1767,37 @@ campionati dal lowerCanvas ×devicePixelRatio), pan reale col mouse
 +35/+35, zoom coerente, clear → colori originali, regressione singola.
 Screenshot collage (cerchio=cielo, stella=colline, rettangolo=sole).
 Build 658kB. Commit a07f893.
+
+## Fatto (19/7, quarantottesima) — Testo nelle forme + angoli arrotondati + pannello STILI
+Tre consegne (2 richieste nuove con screenshot + il "prossimo giro"):
+1. **TESTO DENTRO LE FORME** (utils/shape-text.ts): doppio click su una
+   forma → Textbox agganciato. Meccanica: labelAnchor (id univoco sulla
+   forma) ↔ attachedTo (sulla label), labelOffset nello SPAZIO della
+   forma (ruotato con l'angolo, scalato con scaleX/Y) → la label segue
+   moving/scaling/rotating (syncLabel) e ricorda dove l'hai trascinata
+   (onModified ricalcola l'offset con rotazione inversa). Colore auto a
+   contrasto (luminanza < 140 → bianco). Vuota all'uscita → autodistrutta
+   (text:editing:exited). Rimozione forma → rimozione label. Persistenza:
+   labelAnchor/attachedTo/labelOffset in JSON_KEYS.
+   INSIDIA TEST: la label sta SOPRA il centro della forma → un drag al
+   centro trascina LEI (by design); per muovere la forma afferrarla in
+   una fascia libera (test: 12% dall'alto).
+2. **ANGOLI ARROTONDATI FORME**: setShapeRound/getShapeRound — rect: rx/ry
+   nativi (p% di min(w,h)/2); triangle/polygon: clipPath fabric.Path da
+   roundedPolygonPath (utils/round-corners.ts: per ogni vertice i due
+   lati si accorciano di r — clampato a metà lato — e il vertice diventa
+   controllo di una Q). Il clip con origin center + left/top 0 combacia
+   col centro oggetto (stessa convenzione di setImageRound). Slider
+   "Angoli" (riusa la chiave props.imgStyle.round — zero i18n nuove) per
+   rect/polygon/triangle, testid shape-round-input. shapeRoundPct+rx+ry
+   in JSON_KEYS.
+3. **PANNELLO STILI** (styles-sidebar.tsx, voce rail "styles" default ON,
+   toggle incluso automaticamente): 14 PALETTE curate — applicazione con
+   MAPPA PER LUMINANZA: sfondo → colore più chiaro; i fill # in uso
+   (ordinati per luminanza) → i restanti per rango; i TESTI con contrasto
+   < 60 dallo sfondo nuovo → forzati al colore più scuro. 10 COPPIE FONT
+   (display+corpo dai nostri 26): testi ≥ 80% del fontSize max → display.
+   Trigger history: canvas.fire("object:modified") dopo l'applicazione.
+   "Colori in uso" con swatch. ActiveTool + mount in editor.tsx.
+Test 16/16. Build 661kB (+3). Commit c2379e6. PROSSIMO GIRO dichiarato a
+Marco: feedback online, NOTE, LOG attività (serve DB/API — turno dedicato).
