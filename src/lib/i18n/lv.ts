@@ -895,4 +895,19 @@ export const lv: Record<TranslationKey, string> = {
   "account.manageBilling": "Pārvaldīt abonementu",
   "account.freeDesc": "Tev ir bezmaksas plāns. Pārej uz Pro, lai atbloķētu visu.",
   "account.proDesc": "Tu esi Pro dalībnieks. Paldies!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Vārds",
+  "account.lastName": "Uzvārds",
+  "account.usageTitle": "Kam tu izmanto Immaginia?",
+  "account.usage.small": "Mazs uzņēmums",
+  "account.usage.student": "Students",
+  "account.usage.teacher": "Skolotājs",
+  "account.usage.big": "Liels uzņēmums",
+  "account.usage.nonprofit": "Bezpeļņas organizācija",
+  "account.usage.personal": "Personiskai lietošanai",
+  "account.usage.none": "Labāk neteikšu",
+  "account.save": "Saglabāt izmaiņas",
+  "account.saved": "Profils saglabāts!",
+  "account.changePhoto": "Mainīt foto",
 };

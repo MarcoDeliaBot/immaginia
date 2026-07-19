@@ -2524,3 +2524,45 @@ Billing assente, feedback/support in basso (y 238 vs 835), voce account →
 32 lingue, logout, cambio lingua live IT. Screenshot verificati.
 Lezione test: /account è rotta NUOVA → prima compilazione dev lenta,
 scaldare con curl prima del goto (ERR_ABORTED se navighi durante il build).
+
+## Fatto (19/7, settantunesima) — PROFILO account completo + PIANO SOCIAL approvato
+Marco: (1) nella dashboard aggiungere info account: nome e cognome, "per
+cosa utilizzi" (foto opzioni Canva), foto avatar; (2) IDEA SOCIAL tipo
+FB/Pinterest da sviluppare in roadmap come IMPORTANTE. Ha chiesto la
+differenza Pinterest/FB (spiegata: contenuti-vs-persone, segui-vs-amicizia)
+e ha scelto il MODELLO IBRIDO: segui libero + amicizia con accettazione
+(base per futuri messaggi privati).
+PROFILO (LIVE):
+- **API /api/users/me**: GET (name/email/image + usage via SQL raw con
+  fallback) e PATCH (name, usage enum 6 valori, image = dataURL jpeg/png/
+  webp max 160KB validato con regex). Colonna "usage" da migrate v5 —
+  FUORI dallo schema drizzle (pattern role/createdAt: il login mai a
+  rischio).
+- **auth.config.ts**: jwt callback con `trigger === "update"` → rilegge
+  name/image dal DB → token.name/picture; session callback propaga → dopo
+  il salvataggio la pagina chiama session.update() e NAVBAR AGGIORNATA
+  SENZA RE-LOGIN. Modifica additiva, login intatto.
+- **/account UI**: avatar 96px cliccabile (input file nascosto, resize
+  client 256×256 con CROP QUADRATO CENTRALE → dataURL jpeg 0.85 ~2-40KB,
+  overlay camera on hover), campi Nome/Cognome (prefill da GET /me con
+  split sul primo spazio; salvati concatenati in user.name), select "Per
+  cosa usi Immaginia?" con le 6 OPZIONI DELLO SCREENSHOT CANVA (small-
+  business/student/teacher/big-company/nonprofit/personal + "preferisco
+  non dirlo"), Salva → PATCH + update() + toast.
+- **/admin**: colonna "Uso" nella tabella utenti (usage nella SELECT
+  analytics + USAGE_LABELS) → Marco vede CHI sono i suoi utenti.
+- i18n: 13 chiavi × 32.
+Test 11/11: prefill "Marco Delia"→campi separati, 7 opzioni select, upload
+avatar → anteprima dataURL jpeg, PATCH con name="Marco D'Elia" + usage +
+image sotto limite, toast. Screenshot ok.
+SOCIAL: sezione "⭐ IMMAGINIA SOCIAL — IMPORTANTE" scritta in ROADMAP con
+la visione di Marco, il modello ibrido scelto, il perché è una buona idea,
+le 4 FASI dettagliate (S1 profili+pubblica+/esplora con snapshot
+public_design; S2 like+segui+amicizia pending/accepted+feed; S3 commenti+
+report+"USA COME MODELLO" col contatore; S4 notifiche+hashtag+raccolte+
+classifica+messaggi privati poi), le regole non negoziabili (privato di
+default, moderazione prima dell'apertura, licenza contenuti da scrivere
+con Marco, seed della galleria, core editor prima di tutto) e costi zero.
+Cruscotto NON-FATTO aggiornato con la voce social. Il profilo di oggi
+(avatar+nome+usage) è il MATTONE IDENTITÀ di S1.
+DOPO IL DEPLOY: migrate v5 (colonna usage) — FATTO in prod? vedi sotto.

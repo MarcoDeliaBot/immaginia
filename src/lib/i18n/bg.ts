@@ -895,4 +895,19 @@ export const bg: Record<TranslationKey, string> = {
   "account.manageBilling": "Управление на абонамента",
   "account.freeDesc": "Използвате безплатния план. Преминете към Pro, за да отключите всичко.",
   "account.proDesc": "Вие сте Pro член. Благодарим!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Име",
+  "account.lastName": "Фамилия",
+  "account.usageTitle": "За какво използваш Immaginia?",
+  "account.usage.small": "Малък бизнес",
+  "account.usage.student": "Студент",
+  "account.usage.teacher": "Учител",
+  "account.usage.big": "Голяма компания",
+  "account.usage.nonprofit": "Нестопанска организация",
+  "account.usage.personal": "Лична употреба",
+  "account.usage.none": "Предпочитам да не казвам",
+  "account.save": "Запази промените",
+  "account.saved": "Профилът е запазен!",
+  "account.changePhoto": "Смени снимката",
 };

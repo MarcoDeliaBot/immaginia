@@ -895,4 +895,19 @@ export const is: Record<TranslationKey, string> = {
   "account.manageBilling": "Stjórna áskrift",
   "account.freeDesc": "Þú ert með ókeypis áskrift. Uppfærðu í Pro til að opna allt.",
   "account.proDesc": "Þú ert Pro meðlimur. Takk!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Fornafn",
+  "account.lastName": "Eftirnafn",
+  "account.usageTitle": "Í hvað notar þú Immaginia?",
+  "account.usage.small": "Lítið fyrirtæki",
+  "account.usage.student": "Nemandi",
+  "account.usage.teacher": "Kennari",
+  "account.usage.big": "Stórt fyrirtæki",
+  "account.usage.nonprofit": "Félagasamtök eða góðgerðarstarf",
+  "account.usage.personal": "Einkanot",
+  "account.usage.none": "Vil ekki gefa upp",
+  "account.save": "Vista breytingar",
+  "account.saved": "Notandasnið vistað!",
+  "account.changePhoto": "Skipta um mynd",
 };

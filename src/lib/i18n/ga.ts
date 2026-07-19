@@ -895,4 +895,19 @@ export const ga: Record<TranslationKey, string> = {
   "account.manageBilling": "Bainistigh síntiús",
   "account.freeDesc": "Tá tú ar an bplean saor in aisce. Uasghrádaigh go Pro chun gach rud a dhíghlasáil.",
   "account.proDesc": "Is ball Pro thú. Go raibh maith agat!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Ainm",
+  "account.lastName": "Sloinne",
+  "account.usageTitle": "Cad chuige a n-úsáideann tú Immaginia?",
+  "account.usage.small": "Gnólacht beag",
+  "account.usage.student": "Mac léinn",
+  "account.usage.teacher": "Múinteoir",
+  "account.usage.big": "Comhlacht mór",
+  "account.usage.nonprofit": "Eagraíocht neamhbhrabúis",
+  "account.usage.personal": "Úsáid phearsanta",
+  "account.usage.none": "B'fhearr liom gan a rá",
+  "account.save": "Sábháil athruithe",
+  "account.saved": "Próifíl sábháilte!",
+  "account.changePhoto": "Athraigh an grianghraf",
 };

@@ -895,4 +895,19 @@ export const lt: Record<TranslationKey, string> = {
   "account.manageBilling": "Tvarkyti prenumeratą",
   "account.freeDesc": "Naudojiesi nemokamu planu. Pereik prie Pro, kad atrakintum viską.",
   "account.proDesc": "Esi Pro narys. Ačiū!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Vardas",
+  "account.lastName": "Pavardė",
+  "account.usageTitle": "Kam naudoji Immaginia?",
+  "account.usage.small": "Smulkus verslas",
+  "account.usage.student": "Studentas",
+  "account.usage.teacher": "Mokytojas",
+  "account.usage.big": "Didelė įmonė",
+  "account.usage.nonprofit": "Ne pelno organizacija",
+  "account.usage.personal": "Asmeniniam naudojimui",
+  "account.usage.none": "Nenoriu sakyti",
+  "account.save": "Išsaugoti pakeitimus",
+  "account.saved": "Profilis išsaugotas!",
+  "account.changePhoto": "Pakeisti nuotrauką",
 };

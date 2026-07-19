@@ -895,4 +895,19 @@ export const it: Record<TranslationKey, string> = {
   "account.manageBilling": "Gestisci abbonamento",
   "account.freeDesc": "Stai usando Immaginia gratis. Passa a Pro per sbloccare tutto.",
   "account.proDesc": "Sei un membro Pro. Grazie!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Nome",
+  "account.lastName": "Cognome",
+  "account.usageTitle": "Per cosa usi Immaginia?",
+  "account.usage.small": "Piccola azienda",
+  "account.usage.student": "Studente/Studentessa",
+  "account.usage.teacher": "Insegnante",
+  "account.usage.big": "Grande azienda",
+  "account.usage.nonprofit": "Organizzazione no-profit o benefica",
+  "account.usage.personal": "Uso privato",
+  "account.usage.none": "Preferisco non dirlo",
+  "account.save": "Salva modifiche",
+  "account.saved": "Profilo salvato!",
+  "account.changePhoto": "Cambia foto",
 };

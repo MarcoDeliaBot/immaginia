@@ -895,4 +895,19 @@ export const nl: Record<TranslationKey, string> = {
   "account.manageBilling": "Abonnement beheren",
   "account.freeDesc": "Je gebruikt het gratis abonnement. Word Pro om alles te ontgrendelen.",
   "account.proDesc": "Je bent Pro-lid. Bedankt!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Voornaam",
+  "account.lastName": "Achternaam",
+  "account.usageTitle": "Waarvoor gebruik je Immaginia?",
+  "account.usage.small": "Klein bedrijf",
+  "account.usage.student": "Student",
+  "account.usage.teacher": "Docent",
+  "account.usage.big": "Groot bedrijf",
+  "account.usage.nonprofit": "Non-profit of goed doel",
+  "account.usage.personal": "Persoonlijk gebruik",
+  "account.usage.none": "Zeg ik liever niet",
+  "account.save": "Wijzigingen opslaan",
+  "account.saved": "Profiel opgeslagen!",
+  "account.changePhoto": "Foto wijzigen",
 };

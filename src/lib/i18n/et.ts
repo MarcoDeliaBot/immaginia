@@ -895,4 +895,19 @@ export const et: Record<TranslationKey, string> = {
   "account.manageBilling": "Halda tellimust",
   "account.freeDesc": "Kasutad tasuta paketti. Mine üle Pro-le, et kõik avada.",
   "account.proDesc": "Oled Pro liige. Aitäh!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Eesnimi",
+  "account.lastName": "Perekonnanimi",
+  "account.usageTitle": "Milleks Immaginiat kasutad?",
+  "account.usage.small": "Väikeettevõte",
+  "account.usage.student": "Tudeng",
+  "account.usage.teacher": "Õpetaja",
+  "account.usage.big": "Suurettevõte",
+  "account.usage.nonprofit": "Mittetulundusühing",
+  "account.usage.personal": "Isiklik kasutus",
+  "account.usage.none": "Eelistan mitte öelda",
+  "account.save": "Salvesta muudatused",
+  "account.saved": "Profiil salvestatud!",
+  "account.changePhoto": "Vaheta fotot",
 };

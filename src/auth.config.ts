@@ -87,12 +87,32 @@ export default {
       if (token.id) {
         session.user.id = token.id;
       }
+      // nome/avatar sempre dal token (che si rinfresca su update())
+      if (token.name !== undefined) session.user.name = token.name as string | null;
+      if (token.picture !== undefined) session.user.image = token.picture as string | null;
 
       return session;
     },
-    jwt({ token, user }) {
+    async jwt({ token, user, trigger }) {
       if (user) {
         token.id = user.id;  
+      }
+      // Profilo (19/7): dopo un salvataggio la pagina /account chiama
+      // update() → qui rileggiamo nome/avatar dal DB così la sessione
+      // (e l'avatar in navbar) si aggiornano SENZA rifare il login.
+      if (trigger === "update" && token.id) {
+        try {
+          const rows = await db
+            .select({ name: users.name, image: users.image })
+            .from(users)
+            .where(eq(users.id, token.id));
+          if (rows[0]) {
+            token.name = rows[0].name;
+            token.picture = rows[0].image;
+          }
+        } catch {
+          // DB momentaneamente giù: la sessione resta con i valori vecchi
+        }
       }
 
       return token;

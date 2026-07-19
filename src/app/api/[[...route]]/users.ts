@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { Hono } from "hono";
 import bcrypt from "bcryptjs";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -135,5 +136,83 @@ const app = new Hono()
       return c.json(null, 200);
     },
   );
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PROFILO (Marco 19/7): GET/PATCH /api/users/me — nome, "per cosa usi
+// Immaginia" (colonna usage, migrate v5, FUORI dallo schema drizzle come
+// role/createdAt: si legge/scrive solo via SQL raw così il login non
+// dipende mai da colonne nuove) e avatar (dataURL ridimensionato client-side
+// a 256px, ~20-40KB nel campo image).
+// ─────────────────────────────────────────────────────────────────────────────
+const meApp = new Hono()
+  .get("/me", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    const id = auth.token?.id;
+    if (!id) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const rows = await db
+        .select({ name: users.name, email: users.email, image: users.image })
+        .from(users)
+        .where(eq(users.id, id));
+      if (!rows.length) return c.json({ error: "not found" }, 404);
+      let usage: string | null = null;
+      try {
+        const r: any = await db.execute(
+          sql`SELECT "usage" FROM "user" WHERE "id" = ${id} LIMIT 1`,
+        );
+        usage = ((r?.rows ?? r ?? []) as any[])[0]?.usage ?? null;
+      } catch {} // colonna non ancora migrata
+      return c.json({ data: { ...rows[0], usage } });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  })
+  .patch(
+    "/me",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        name: z.string().min(1).max(120).optional(),
+        usage: z
+          .enum(["small-business", "student", "teacher", "big-company", "nonprofit", "personal", ""])
+          .optional(),
+        // avatar: SOLO data-URL jpeg/png/webp, max ~120KB (256px bastano)
+        image: z
+          .string()
+          .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/)
+          .max(160_000)
+          .optional()
+          .or(z.literal("")),
+      }),
+    ),
+    async (c) => {
+      const auth = c.get("authUser");
+      const id = auth.token?.id;
+      if (!id) return c.json({ error: "Unauthorized" }, 401);
+      const { name, usage, image } = c.req.valid("json");
+      try {
+        const patch: Record<string, unknown> = {};
+        if (name !== undefined) patch.name = name.trim();
+        if (image !== undefined) patch.image = image || null;
+        if (Object.keys(patch).length) {
+          await db.update(users).set(patch).where(eq(users.id, id));
+        }
+        if (usage !== undefined) {
+          try {
+            await db.execute(
+              sql`UPDATE "user" SET "usage" = ${usage || null} WHERE "id" = ${id}`,
+            );
+          } catch {} // colonna non ancora migrata: il resto salva comunque
+        }
+        return c.json({ ok: true });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+
+app.route("/", meApp);
 
 export default app;

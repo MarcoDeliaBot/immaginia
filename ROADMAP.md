@@ -42,6 +42,9 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **Piano feature-mining (accettato)**: [P1] **Import PSD**, [P2] barcode,
   [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
+- **⭐ IMMAGINIA SOCIAL (IMPORTANTE)**: profili pubblici, pubblica progetto,
+  Esplora, mi piace, segui + amicizia (ibrido), commenti, "usa come modello",
+  notifiche — piano in 4 fasi approvato (19/7).
 - **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
   nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
 - **Pannelli VistaCreate**: Stili (palette+font a un clic), Sfondi dedicato,
@@ -213,6 +216,66 @@ CRUD /api/notes): le richieste del cliente scritte a lato, col badge.
 senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
 "letti"; risposta diretta via email dal pannello (dopo SMTP).
+
+### ⭐ IMMAGINIA SOCIAL — IMPORTANTE (idea Marco 19/7, piano approvato)
+**La visione (parole di Marco):** "una specie di social tipo FB o Pinterest:
+uno può rendere pubblico il progetto e pubblicarlo, un altro può chiedere
+amicizia e seguire, mettere mi piace, commenti etc."
+**Modello scelto da Marco: IBRIDO** — SEGUIRE libero per tutti (senza
+accettazione, alla Pinterest/Instagram: zero attrito, adatto ai contenuti
+visivi) + AMICIZIA con accettazione per i rapporti stretti (base per i
+futuri MESSAGGI PRIVATI). Mi piace e commenti ci sono comunque.
+**Perché è una buona idea (parere approvato):** l'editor con una community
+diventa un POSTO, non solo uno strumento; ogni design pubblico è una vetrina
+SEO che porta utenti; il "USA COME MODELLO" trasforma la community in una
+FABBRICA DI TEMPLATE che si alimenta da sola (meccanismo template/loadJson
+GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
+
+**LE 4 FASI (in ordine di costruzione):**
+- ⬜ **S1 — Profili pubblici & pubblicazione**
+  · username/slug unico (@marco) con pagina profilo PUBBLICA: avatar
+    (fatto 19/7!), nome, bio, griglia dei design pubblicati
+  · bottone "PUBBLICA" sul progetto → crea uno SNAPSHOT pubblico
+    (anteprima già pronta: thumbnailUrl!, titolo, autore, data) — il
+    progetto vero resta privato e modificabile; ripubblichi quando vuoi
+  · pagina **/esplora**: griglia stile Pinterest (masonry) dei design
+    pubblici — recenti e popolari; è anche la vetrina SEO del prodotto
+  · tabelle: public_design (snapshot), profilo esteso su user (bio, slug)
+- ⬜ **S2 — Interazioni**
+  · MI PIACE (cuore + contatore; tabella design_like)
+  · SEGUI senza accettazione (tabella follow) + contatori follower/seguiti
+  · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
+    accepted) — il pezzo "alla FB" dell'ibrido
+  · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)
+- ⬜ **S3 — Commenti & USA COME MODELLO (il moltiplicatore)**
+  · commenti sotto il design pubblico (tabella design_comment) con
+    segnalazione (report) e cancellazione (autore/admin)
+  · **"USA COME MODELLO"**: chi guarda un design pubblico lo apre come
+    base nel PROPRIO editor (un click; riusa loadJson/template). Contatore
+    "usato N volte" = gamification per chi pubblica
+  · coda segnalazioni nel pannello /admin (già pronto a ospitarla)
+- ⬜ **S4 — Notifiche & community**
+  · notifiche in-app (ti ha seguito / mi piace / commento / richiesta
+    amicizia accettata) — campanella in navbar
+  · hashtag/categorie + ricerca dei design pubblici
+  · raccolte/board personali (salva i design altrui, alla Pinterest)
+  · classifica settimanale ("i più amati della settimana")
+  · DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
+
+**Regole non negoziabili:**
+  · PRIVACY: tutto nasce PRIVATO; pubblico SOLO con gesto esplicito;
+    "ritira dalla pubblicazione" sempre disponibile
+  · MODERAZIONE: report su design e commenti + revisione in /admin;
+    possibilità di oscurare (admin) — prima di aprire al mondo
+  · LICENZA CONTENUTI: chi pubblica accetta che il design sia usabile
+    come modello dagli altri (da scrivere chiaro nei termini — con Marco)
+  · SEED: all'apertura la galleria non deve sembrare vuota — seminarla
+    coi nostri template + i design di Marco
+  · Il CORE resta l'editor: il social si costruisce a fasi, senza
+    fermare le altre feature
+**Costi: zero extra** (Neon + Vercel + thumbnail già esistenti).
+**Prerequisito fatto (19/7):** profilo con nome/cognome, avatar, "per cosa
+usi Immaginia" — il mattone identità di S1.
 
 ### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil — PIANO ACCETTATO (19/7)
 Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA

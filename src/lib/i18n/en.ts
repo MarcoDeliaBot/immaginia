@@ -894,6 +894,21 @@ export const en = {
   "account.manageBilling": "Manage subscription",
   "account.freeDesc": "You're on the free plan. Upgrade to Pro to unlock everything.",
   "account.proDesc": "You're a Pro member. Thank you!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "First name",
+  "account.lastName": "Last name",
+  "account.usageTitle": "What do you use Immaginia for?",
+  "account.usage.small": "Small business",
+  "account.usage.student": "Student",
+  "account.usage.teacher": "Teacher",
+  "account.usage.big": "Large company",
+  "account.usage.nonprofit": "Non-profit or charity",
+  "account.usage.personal": "Personal use",
+  "account.usage.none": "Prefer not to say",
+  "account.save": "Save changes",
+  "account.saved": "Profile saved!",
+  "account.changePhoto": "Change photo",
 } as const;
 
 export type TranslationKey = keyof typeof en;

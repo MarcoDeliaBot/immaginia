@@ -895,4 +895,19 @@ export const hu: Record<TranslationKey, string> = {
   "account.manageBilling": "Előfizetés kezelése",
   "account.freeDesc": "Ingyenes csomagot használsz. Válts Pro-ra, hogy mindent feloldj.",
   "account.proDesc": "Pro tag vagy. Köszönjük!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Keresztnév",
+  "account.lastName": "Vezetéknév",
+  "account.usageTitle": "Mire használod az Immaginiát?",
+  "account.usage.small": "Kisvállalkozás",
+  "account.usage.student": "Diák",
+  "account.usage.teacher": "Tanár",
+  "account.usage.big": "Nagyvállalat",
+  "account.usage.nonprofit": "Nonprofit szervezet",
+  "account.usage.personal": "Személyes használat",
+  "account.usage.none": "Inkább nem mondom meg",
+  "account.save": "Módosítások mentése",
+  "account.saved": "Profil mentve!",
+  "account.changePhoto": "Fotó cseréje",
 };

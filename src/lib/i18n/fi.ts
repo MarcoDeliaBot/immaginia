@@ -895,4 +895,19 @@ export const fi: Record<TranslationKey, string> = {
   "account.manageBilling": "Hallitse tilausta",
   "account.freeDesc": "Sinulla on ilmainen paketti. Siirry Pro-pakettiin avataksesi kaiken.",
   "account.proDesc": "Olet Pro-jäsen. Kiitos!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Etunimi",
+  "account.lastName": "Sukunimi",
+  "account.usageTitle": "Mihin käytät Immaginiaa?",
+  "account.usage.small": "Pienyritys",
+  "account.usage.student": "Opiskelija",
+  "account.usage.teacher": "Opettaja",
+  "account.usage.big": "Suuryritys",
+  "account.usage.nonprofit": "Voittoa tavoittelematon järjestö",
+  "account.usage.personal": "Henkilökohtainen käyttö",
+  "account.usage.none": "En halua kertoa",
+  "account.save": "Tallenna muutokset",
+  "account.saved": "Profiili tallennettu!",
+  "account.changePhoto": "Vaihda kuva",
 };

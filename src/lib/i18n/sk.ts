@@ -895,4 +895,19 @@ export const sk: Record<TranslationKey, string> = {
   "account.manageBilling": "Spravovať predplatné",
   "account.freeDesc": "Máte bezplatný plán. Prejdite na Pro a odomknite všetko.",
   "account.proDesc": "Ste člen Pro. Ďakujeme!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Meno",
+  "account.lastName": "Priezvisko",
+  "account.usageTitle": "Na čo používaš Immaginiu?",
+  "account.usage.small": "Malá firma",
+  "account.usage.student": "Študent/ka",
+  "account.usage.teacher": "Učiteľ/ka",
+  "account.usage.big": "Veľká firma",
+  "account.usage.nonprofit": "Nezisková organizácia",
+  "account.usage.personal": "Osobné použitie",
+  "account.usage.none": "Radšej nepoviem",
+  "account.save": "Uložiť zmeny",
+  "account.saved": "Profil uložený!",
+  "account.changePhoto": "Zmeniť fotku",
 };

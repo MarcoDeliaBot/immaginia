@@ -892,4 +892,19 @@ export const sq: Record<TranslationKey, string> = {
   "account.manageBilling": "Menaxho abonimin",
   "account.freeDesc": "Je në planin falas. Kalo në Pro për të zhbllokuar gjithçka.",
   "account.proDesc": "Je anëtar Pro. Faleminderit!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Emri",
+  "account.lastName": "Mbiemri",
+  "account.usageTitle": "Për çfarë e përdor Immaginia-n?",
+  "account.usage.small": "Biznes i vogël",
+  "account.usage.student": "Student/e",
+  "account.usage.teacher": "Mësues/e",
+  "account.usage.big": "Kompani e madhe",
+  "account.usage.nonprofit": "Organizatë jofitimprurëse",
+  "account.usage.personal": "Përdorim personal",
+  "account.usage.none": "Preferoj të mos e them",
+  "account.save": "Ruaj ndryshimet",
+  "account.saved": "Profili u ruajt!",
+  "account.changePhoto": "Ndrysho foton",
 };

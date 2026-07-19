@@ -892,4 +892,19 @@ export const ru: Record<TranslationKey, string> = {
   "account.manageBilling": "Управление подпиской",
   "account.freeDesc": "У вас бесплатный план. Перейдите на Pro, чтобы открыть всё.",
   "account.proDesc": "Вы участник Pro. Спасибо!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Имя",
+  "account.lastName": "Фамилия",
+  "account.usageTitle": "Для чего вы используете Immaginia?",
+  "account.usage.small": "Малый бизнес",
+  "account.usage.student": "Студент",
+  "account.usage.teacher": "Преподаватель",
+  "account.usage.big": "Крупная компания",
+  "account.usage.nonprofit": "Некоммерческая организация",
+  "account.usage.personal": "Личное использование",
+  "account.usage.none": "Предпочитаю не говорить",
+  "account.save": "Сохранить изменения",
+  "account.saved": "Профиль сохранён!",
+  "account.changePhoto": "Сменить фото",
 };

@@ -895,4 +895,19 @@ export const ca: Record<TranslationKey, string> = {
   "account.manageBilling": "Gestiona la subscripció",
   "account.freeDesc": "Tens el pla gratuït. Passa a Pro per desbloquejar-ho tot.",
   "account.proDesc": "Ets membre Pro. Gràcies!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Nom",
+  "account.lastName": "Cognoms",
+  "account.usageTitle": "Per a què fas servir Immaginia?",
+  "account.usage.small": "Petita empresa",
+  "account.usage.student": "Estudiant",
+  "account.usage.teacher": "Docent",
+  "account.usage.big": "Gran empresa",
+  "account.usage.nonprofit": "ONG o entitat benèfica",
+  "account.usage.personal": "Ús personal",
+  "account.usage.none": "Prefereixo no dir-ho",
+  "account.save": "Desa els canvis",
+  "account.saved": "Perfil desat!",
+  "account.changePhoto": "Canvia la foto",
 };

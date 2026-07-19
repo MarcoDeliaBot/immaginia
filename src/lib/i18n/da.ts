@@ -895,4 +895,19 @@ export const da: Record<TranslationKey, string> = {
   "account.manageBilling": "Administrer abonnement",
   "account.freeDesc": "Du er på gratisabonnementet. Skift til Pro for at låse alt op.",
   "account.proDesc": "Du er Pro-medlem. Tak!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Fornavn",
+  "account.lastName": "Efternavn",
+  "account.usageTitle": "Hvad bruger du Immaginia til?",
+  "account.usage.small": "Lille virksomhed",
+  "account.usage.student": "Studerende",
+  "account.usage.teacher": "Underviser",
+  "account.usage.big": "Stor virksomhed",
+  "account.usage.nonprofit": "Nonprofit eller velgørenhed",
+  "account.usage.personal": "Privat brug",
+  "account.usage.none": "Ønsker ikke at oplyse",
+  "account.save": "Gem ændringer",
+  "account.saved": "Profil gemt!",
+  "account.changePhoto": "Skift foto",
 };

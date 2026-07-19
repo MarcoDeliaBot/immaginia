@@ -895,4 +895,19 @@ export const ro: Record<TranslationKey, string> = {
   "account.manageBilling": "Gestionează abonamentul",
   "account.freeDesc": "Ești pe planul gratuit. Treci la Pro pentru a debloca tot.",
   "account.proDesc": "Ești membru Pro. Mulțumim!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Prenume",
+  "account.lastName": "Nume",
+  "account.usageTitle": "Pentru ce folosești Immaginia?",
+  "account.usage.small": "Afacere mică",
+  "account.usage.student": "Student/ă",
+  "account.usage.teacher": "Profesor/oară",
+  "account.usage.big": "Companie mare",
+  "account.usage.nonprofit": "Organizație non-profit",
+  "account.usage.personal": "Uz personal",
+  "account.usage.none": "Prefer să nu spun",
+  "account.save": "Salvează modificările",
+  "account.saved": "Profil salvat!",
+  "account.changePhoto": "Schimbă fotografia",
 };

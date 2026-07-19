@@ -895,4 +895,19 @@ export const eu: Record<TranslationKey, string> = {
   "account.manageBilling": "Kudeatu harpidetza",
   "account.freeDesc": "Doako planean zaude. Igo Pro-ra dena desblokeatzeko.",
   "account.proDesc": "Pro kidea zara. Eskerrik asko!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Izena",
+  "account.lastName": "Abizena",
+  "account.usageTitle": "Zertarako erabiltzen duzu Immaginia?",
+  "account.usage.small": "Enpresa txikia",
+  "account.usage.student": "Ikaslea",
+  "account.usage.teacher": "Irakaslea",
+  "account.usage.big": "Enpresa handia",
+  "account.usage.nonprofit": "Irabazi-asmorik gabeko erakundea",
+  "account.usage.personal": "Erabilera pertsonala",
+  "account.usage.none": "Nahiago dut ez esan",
+  "account.save": "Gorde aldaketak",
+  "account.saved": "Profila gordeta!",
+  "account.changePhoto": "Aldatu argazkia",
 };

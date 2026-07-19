@@ -99,6 +99,11 @@ const app = new Hono()
         UPDATE "user" SET "role" = 'superuser'
         WHERE "email" = ${SUPERUSER_EMAIL}
       `);
+      // v5 (19/7): "per cosa usi Immaginia" (profilo account)
+      await db.execute(sql`
+        ALTER TABLE "user"
+        ADD COLUMN IF NOT EXISTS "usage" text
+      `);
       // v4 (19/7): note di progetto (taccuino richieste cliente)
       await db.execute(sql`
         CREATE TABLE IF NOT EXISTS "project_note" (
@@ -122,6 +127,7 @@ const app = new Hono()
           "user.createdAt",
           "user.role+seed",
           "project_note",
+          "user.usage",
         ],
       });
     } catch (e) {
@@ -204,10 +210,11 @@ const app = new Hono()
           SELECT u."id", u."name", u."email",
                  to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
                  COALESCE(u."role", 'user') AS "role",
+                 u."usage" AS "usage",
                  count(p."id")::int AS "projects"
           FROM "user" u
           LEFT JOIN "project" p ON p."userId" = u."id"
-          GROUP BY u."id", u."name", u."email", u."createdAt", u."role"
+          GROUP BY u."id", u."name", u."email", u."createdAt", u."role", u."usage"
           ORDER BY "projects" DESC, u."email" ASC
           LIMIT 200
         `),

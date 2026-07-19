@@ -895,4 +895,19 @@ export const el: Record<TranslationKey, string> = {
   "account.manageBilling": "Διαχείριση συνδρομής",
   "account.freeDesc": "Έχεις το δωρεάν πλάνο. Αναβάθμισε σε Pro για να τα ξεκλειδώσεις όλα.",
   "account.proDesc": "Είσαι μέλος Pro. Ευχαριστούμε!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Όνομα",
+  "account.lastName": "Επώνυμο",
+  "account.usageTitle": "Για ποιον σκοπό χρησιμοποιείς το Immaginia;",
+  "account.usage.small": "Μικρή επιχείρηση",
+  "account.usage.student": "Φοιτητής/τρια",
+  "account.usage.teacher": "Εκπαιδευτικός",
+  "account.usage.big": "Μεγάλη εταιρεία",
+  "account.usage.nonprofit": "Μη κερδοσκοπικός οργανισμός",
+  "account.usage.personal": "Προσωπική χρήση",
+  "account.usage.none": "Προτιμώ να μην πω",
+  "account.save": "Αποθήκευση αλλαγών",
+  "account.saved": "Το προφίλ αποθηκεύτηκε!",
+  "account.changePhoto": "Αλλαγή φωτογραφίας",
 };

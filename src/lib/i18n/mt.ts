@@ -895,4 +895,19 @@ export const mt: Record<TranslationKey, string> = {
   "account.manageBilling": "Immaniġġja l-abbonament",
   "account.freeDesc": "Qed tuża l-pjan bla ħlas. Aġġorna għal Pro biex tiżblokka kollox.",
   "account.proDesc": "Int membru Pro. Grazzi!",
+
+  // Profilo account: nome, uso, avatar (19/7)
+  "account.firstName": "Isem",
+  "account.lastName": "Kunjom",
+  "account.usageTitle": "Għalxiex tuża Immaginia?",
+  "account.usage.small": "Negozju żgħir",
+  "account.usage.student": "Student/a",
+  "account.usage.teacher": "Għalliem/a",
+  "account.usage.big": "Kumpanija kbira",
+  "account.usage.nonprofit": "Organizzazzjoni mingħajr skop ta' qligħ",
+  "account.usage.personal": "Użu personali",
+  "account.usage.none": "Nippreferi ma ngħidx",
+  "account.save": "Issejvja l-bidliet",
+  "account.saved": "Il-profil ġie salvat!",
+  "account.changePhoto": "Ibdel ir-ritratt",
 };

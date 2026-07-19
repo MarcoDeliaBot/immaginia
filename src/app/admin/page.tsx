@@ -69,7 +69,7 @@ interface DayPoint {
   n: number;
 }
 interface UsersDetail {
-  list: { id: string; name: string | null; email: string; createdAt: string | null; role: string; projects: number }[];
+  list: { id: string; name: string | null; email: string; createdAt: string | null; role: string; usage?: string | null; projects: number }[];
   perDay: DayPoint[];
 }
 interface ProjectsDetail {
@@ -87,6 +87,17 @@ interface ActivityDetail {
   perDay: DayPoint[];
   topUsers: { who: string; n: number }[];
 }
+
+
+// "per cosa usi Immaginia" → etichetta leggibile (pannello privato, IT)
+const USAGE_LABELS: Record<string, string> = {
+  "small-business": "Piccola azienda",
+  student: "Studente/ssa",
+  teacher: "Insegnante",
+  "big-company": "Grande azienda",
+  nonprofit: "No-profit",
+  personal: "Uso privato",
+};
 
 // nome umano dei formati più comuni (dal dialog "Nuovo design")
 const FORMAT_NAMES: Record<string, string> = {
@@ -477,6 +488,7 @@ const AdminPage = () => {
                                 <th className="py-2 pr-4 font-medium">Nome</th>
                                 <th className="py-2 pr-4 font-medium">Email</th>
                                 <th className="py-2 pr-4 font-medium">Ruolo</th>
+                                <th className="py-2 pr-4 font-medium">Uso</th>
                                 <th className="py-2 pr-4 font-medium">Progetti</th>
                                 <th className="py-2 font-medium">Iscritto il</th>
                               </tr>
@@ -509,6 +521,9 @@ const AdminPage = () => {
                                     ) : (
                                       <span className="text-[13px] text-muted-foreground">{u.role}</span>
                                     )}
+                                  </td>
+                                  <td className="py-2 pr-4 text-[13px] text-muted-foreground">
+                                    {u.usage ? (USAGE_LABELS[u.usage] ?? u.usage) : "—"}
                                   </td>
                                   <td className="py-2 pr-4 tabular-nums">{u.projects}</td>
                                   <td className="py-2 tabular-nums text-muted-foreground">
