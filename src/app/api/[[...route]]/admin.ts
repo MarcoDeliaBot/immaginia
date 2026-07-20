@@ -1,13 +1,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // ROTTE ADMIN (19/7) — due modi per entrare, equivalenti:
-//   1. la CHIAVE (?key=imm-setup-2026) — passe-partout di emergenza;
+//   1. la CHIAVE segreta ADMIN_SETUP_KEY nell'header X-Admin-Key;
 //   2. la SESSIONE di un utente con ruolo "admin" o "superuser" (19/7,
 //      richiesta Marco: "sono super user, fammi entrare da user").
 // Ruoli (colonna "role" su user, creata dalla migrate v3, FUORI dallo
 // schema drizzle — il login non deve mai dipendere da una colonna nuova):
 //   user (default) · admin (vede il pannello) · superuser (vede il
 //   pannello E cambia i ruoli). Il superuser si assegna SOLO dalla
-//   migrate (seed: marco.delia@gmail.com) — mai via API: nessuno può
+//   migrate (seed: SUPERUSER_EMAIL dall'ambiente) — mai via API: nessuno può
 //   degradare o impersonare il capo, nemmeno un altro admin.
 // - GET  /migrate  → tabelle + colonne + seed superuser (idempotente)
 // - GET  /me       → ruolo dell'utente loggato (per il menu utente)
@@ -23,8 +23,11 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { activityLog, feedback, projects, users } from "@/db/schema";
 
-const ADMIN_KEY = "imm-setup-2026";
-const SUPERUSER_EMAIL = "marco.delia@gmail.com";
+const hasSetupKey = (c: any): boolean => {
+  const expected = process.env.ADMIN_SETUP_KEY?.trim();
+  const provided = c.req.header("x-admin-key")?.trim();
+  return Boolean(expected && provided && provided === expected);
+};
 
 // ruolo dell'utente in sessione (null se non loggato / colonna assente)
 const roleOf = async (c: any): Promise<string | null> => {
@@ -44,20 +47,20 @@ const roleOf = async (c: any): Promise<string | null> => {
 
 // può LEGGERE il pannello: chiave, admin o superuser
 const allow = async (c: any): Promise<boolean> => {
-  if (c.req.query("key") === ADMIN_KEY) return true;
+  if (hasSetupKey(c)) return true;
   const role = await roleOf(c);
   return role === "admin" || role === "superuser";
 };
 
 // può CAMBIARE i ruoli: chiave o superuser (un admin semplice no)
 const allowSuper = async (c: any): Promise<boolean> => {
-  if (c.req.query("key") === ADMIN_KEY) return true;
+  if (hasSetupKey(c)) return true;
   return (await roleOf(c)) === "superuser";
 };
 
 const app = new Hono()
   .get("/migrate", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
+    if (!hasSetupKey(c)) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     try {
@@ -95,10 +98,13 @@ const app = new Hono()
         ALTER TABLE "user"
         ADD COLUMN IF NOT EXISTS "role" text NOT NULL DEFAULT 'user'
       `);
-      await db.execute(sql`
-        UPDATE "user" SET "role" = 'superuser'
-        WHERE "email" = ${SUPERUSER_EMAIL}
-      `);
+      const superuserEmail = process.env.SUPERUSER_EMAIL?.trim().toLowerCase();
+      if (superuserEmail) {
+        await db.execute(sql`
+          UPDATE "user" SET "role" = 'superuser'
+          WHERE lower("email") = ${superuserEmail}
+        `);
+      }
       // v5 (19/7): "per cosa usi Immaginia" (profilo account)
       await db.execute(sql`
         ALTER TABLE "user"
@@ -345,7 +351,7 @@ const app = new Hono()
   // ON CONFLICT aggiorna → rilanciabile senza duplicati. Import dinamico dei
   // template: non pesa sul cold-start delle altre rotte API.
   .get("/seed-gallery", async (c) => {
-    if (c.req.query("key") !== ADMIN_KEY) {
+    if (!hasSetupKey(c)) {
       return c.json({ error: "Unauthorized" }, 401);
     }
     try {

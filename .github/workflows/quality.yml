@@ -1,0 +1,38 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install --with-deps chromium
+      - name: Social S4 end-to-end
+        run: |
+          npm run start > /tmp/immaginia-next.log 2>&1 &
+          for attempt in {1..60}; do
+            if curl --fail --silent http://localhost:3000/gallery > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail http://localhost:3000/gallery > /dev/null
+          npm run test:e2e:social

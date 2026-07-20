@@ -31,6 +31,10 @@ const nextConfig = {
     ];
   },
   images: {
+    // Next 14 non riceve più patch per l'Image Optimizer. In beta serviamo le
+    // immagini remote direttamente: evitiamo cache disco senza limiti e la
+    // superficie SSRF dell'endpoint /_next/image finché passeremo a Next 15+.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",

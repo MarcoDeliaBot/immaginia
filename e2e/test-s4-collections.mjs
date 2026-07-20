@@ -20,7 +20,9 @@ console.log("— /d/<id>: salva nelle raccolte —");
   const added = [], removed = [], created = [];
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design }) }));
   await page.route("**/api/social/comments/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ comments: [] }) }));
-  await page.route("**/api/social/collections**", (r) => {
+  // Regex: copre sia /collections?designId=… sia le rotte annidate
+  // /collections/<id>/items. Il vecchio glob non attraversava sempre "/".
+  await page.route(/\/api\/social\/collections(?:[/?]|$)/, (r) => {
     const url = r.request().url();
     const m = r.request().method();
     if (m === "POST" && /\/items$/.test(url)) {
@@ -82,7 +84,7 @@ console.log("— /gallery: tab Salvati —");
   ];
   const deleted = [];
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [], nextPage: null }) }));
-  await page.route("**/api/social/collections**", (r) => {
+  await page.route(/\/api\/social\/collections(?:[/?]|$)/, (r) => {
     const url = r.request().url();
     const m = r.request().method();
     if (m === "GET" && /\/items\?/.test(url)) {

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AlertTriangle, Loader, Search, X } from "lucide-react";
 
@@ -190,11 +191,12 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
                   key={image.id}
                   className="relative w-full h-[100px] group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border"
                 >
-                  <img
-                    src={image?.urls?.small || image?.urls?.thumb}
+                  <Image
+                    src={image.urls.small ?? image.urls.thumb ?? image.urls.regular}
                     alt={image.alt_description || t("images.alt")}
-                    className="object-cover w-full h-full"
-                    loading="lazy"
+                    className="object-cover"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 160px"
                   />
                   <Link
                     target="_blank"

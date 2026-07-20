@@ -3275,3 +3275,58 @@ risoluzione dei problemi e per rispondere alle segnalazioni". Aggiunto:
 - Voce anche nella lista "NON ANCORA FATTO" + task #254 nelle cose da fare.
 Non ancora costruito: è una registrazione di piano (richiesta esplicita di Marco
 "aggiungi in roadmap"). Pronto a costruirlo quando dà l'ok.
+
+## Fatto (20/7, novantatreesima) — AUDIT RIPRESO: sicurezza, build e strategia beta/social
+Ripresa l'analisi dopo gli 8 commit che hanno chiuso Social S4. Rivalutazione:
+il social è un differenziatore di CORE e il suo ciclo di crescita è stato
+registrato in ROADMAP insieme alla decisione di mantenere la beta gratuita e
+aperta. Nessuna idea è stata cancellata. Aggiunto anche il piano separato di
+collaborazione professionale C1-C4: permessi privati, revisione/approvazione,
+versioni e solo infine multiplayer.
+
+Fix applicati durante l'audit:
+- SICUREZZA ADMIN: rimossa dal codice la chiave universale pubblica e rimossa
+  dalle URL; ora il passe-partout è `ADMIN_SETUP_KEY` nell'ambiente e viaggia
+  nell'header `X-Admin-Key`. `SUPERUSER_EMAIL` è configurabile, non hardcoded.
+- AUTH: configurazione Edge separata da adapter DB/bcrypt/Credentials Node;
+  il middleware non importa più bcrypt o Neon.
+- BUILD: Neon riceve una URL locale innocua soltanto quando DATABASE_URL manca
+  durante la compilazione; `next build` ora riesce senza collegarsi al DB.
+- DIPENDENZE: Next 14.2.4→14.2.35, Hono 4.4→4.12, Drizzle 0.31→0.45,
+  Auth.js aggiornato e deduplicato, Nodemailer aggiornato, UploadThing portato
+  alla release stabile non colpita dall'advisory, drizzle-kit/postcss aggiornati.
+  Audit produzione: da 30 vulnerabilità (2 critiche) a 2 (0 critiche); le 2
+  residue appartengono a Next 14/PostCSS interno e richiedono migrazione major.
+- IMAGE OPTIMIZER: disattivato su Next 14 per ridurre la superficie degli
+  advisory SSRF/cache; le immagini remote vengono servite direttamente.
+- QUALITÀ: aggiunti script typecheck/check/E2E Social e workflow GitHub Actions
+  per typecheck+lint+build su push/PR; Playwright è ora una dipendenza dichiarata.
+- BUG EDITOR: filtro Gamma non cade più per errore nel filtro Saturation;
+  rimosso uuidv4 obsoleto usando crypto.randomUUID; corretti i due warning lint.
+
+Verifica in corso: build pulita già confermata dopo auth/DB; seguono lint,
+typecheck, audit finale ed E2E Social sulla versione aggiornata.
+
+Completamento verifica/fix dello stesso turno:
+- BETA APERTA resa effettiva: `/subscriptions/current` considera attivo ogni
+  utente registrato finché `BETA_OPEN_ACCESS` non viene impostata a `false`.
+  Nessun pagamento necessario; Stripe e OWNER_EMAILS restano pronti per dopo.
+- Anti-spam minimo DB-backed: massimo 8 commenti/minuto e 20 messaggi/minuto
+  per utente, risposta 429 con retryAfter.
+- Lo schema Drizzle ora dichiara gli indici/unici già presenti in produzione
+  per like, follow, amicizie, commenti/report, notifiche, raccolte, messaggi e
+  note: meno divergenza fra codice e DB.
+- Il workflow Quality esegue anche i 5 E2E Social S4 con Chromium su ogni push/PR.
+- Corretto il glob Playwright delle raccolte che non intercettava le rotte
+  annidate con le versioni recenti.
+
+RISULTATO FINALE LOCALE: `npm run check` verde (typecheck, lint 0 warning,
+build produzione completa); E2E Social S4 **54/54**; audit produzione **2
+vulnerabilità, 0 critiche** (prima: 30, di cui 2 critiche). Le residue sono
+Next 14 + PostCSS interno e richiedono il futuro turno controllato Next 15+.
+
+Verifica deployment Preview: Vercel ha rilevato che Nodemailer 9 non soddisfa
+il peer opzionale `^7.0.7` ancora dichiarato da Auth.js 5 beta. Nodemailer 7 ha
+però advisory senza fix: resta quindi Nodemailer 9.0.3 e la sola eccezione è
+registrata in `.npmrc` (`legacy-peer-deps=true`), applicata in modo identico da
+sviluppo, GitHub Actions e Vercel. La CI usa comunque il comando pulito `npm ci`.

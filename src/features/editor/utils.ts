@@ -1,4 +1,3 @@
-import { uuid } from "uuidv4";
 import { fabric } from "fabric";
 import type { RGBColor } from "react-color";
 
@@ -20,7 +19,7 @@ export function transformText(objects: any) {
 // a un ID univoco così il file ha comunque un nome valido.
 export function sanitizeFilename(name: string | undefined | null): string {
   const cleaned = (name ?? "").replace(/[\\/:*?"<>|]/g, "").trim();
-  return cleaned || uuid();
+  return cleaned || crypto.randomUUID();
 };
 
 // I data: URI per lo scarico hanno un difetto noto dei browser: con nomi
@@ -176,6 +175,7 @@ export const createFilter = (value: string) => {
       effect = new fabric.Image.filters.Gamma({
         gamma: [1, 0.5, 2.1]
       });
+      break;
     case "saturation":
       effect = new fabric.Image.filters.Saturation({
         saturation: 0.7,
