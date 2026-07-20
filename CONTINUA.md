@@ -3262,3 +3262,16 @@ Migrate v14 (public_design.tags) in prod. e2e/ = 30 file.
 completa (categorie auto + ricerca libera + hashtag utente), e la pipetta
 funziona ovunque. Vedi in ROADMAP l'elenco onesto di cosa resta (backlog EDITOR,
 non social — è roba grossa, non briciole).
+
+## Registrato (20/7, novantaduesima) — SISTEMA DI TICKETING in roadmap
+Marco: "aggiungi in roadmap/cose da fare un sistema di ticketing per la
+risoluzione dei problemi e per rispondere alle segnalazioni". Aggiunto:
+- ROADMAP nuova sezione "🎫 SISTEMA DI TICKETING / SUPPORTO" (dopo TURNO
+  DATABASE) col design completo: tabelle ticket + ticket_message; ingressi da
+  feedback esistenti + comment_report + nuovo form "Contatta il supporto";
+  scheda "Ticket" in /admin (coda, thread, risposta, stato/priorità/assegna);
+  pagina utente "I miei ticket"; notifica campanella su risposta (tipo
+  support_reply); email quando SMTP. Riusa notifiche/ruoli/admin → costo basso.
+- Voce anche nella lista "NON ANCORA FATTO" + task #254 nelle cose da fare.
+Non ancora costruito: è una registrazione di piano (richiesta esplicita di Marco
+"aggiungi in roadmap"). Pronto a costruirlo quando dà l'ok.

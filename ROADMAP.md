@@ -55,6 +55,10 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **⭐ IMMAGINIA SOCIAL (IMPORTANTE)**: profili pubblici, pubblica progetto,
   Esplora, mi piace, segui + amicizia (ibrido), commenti, "usa come modello",
   notifiche — piano in 4 fasi approvato (19/7).
+- **🎫 SISTEMA DI TICKETING / SUPPORTO** (richiesta Marco 20/7): centro
+  assistenza per gestire e RISPONDERE a problemi e segnalazioni (tabelle
+  ticket + ticket_message, coda in /admin, "I miei ticket" utente, notifiche
+  su risposta). Dettaglio completo nella sezione "🎫 SISTEMA DI TICKETING".
 - **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
   nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
 - **Pannelli VistaCreate**: ✅ Stili (14 palette per-luminanza + combinazioni
@@ -239,6 +243,42 @@ CRUD /api/notes): le richieste del cliente scritte a lato, col badge.
 senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
 "letti"; risposta diretta via email dal pannello (dopo SMTP).
+
+### 🎫 SISTEMA DI TICKETING / SUPPORTO (richiesta Marco 20/7) — ⬜ DA FARE
+Un centro assistenza VERO per gestire e **rispondere** a problemi e segnalazioni,
+non solo leggerli. Si innesta su ciò che esiste già: tabella `feedback`, coda
+`comment_report`, notifiche (campanella), ruoli admin/superuser, pannello /admin.
+
+**Modello dati (nuova migrate):**
+- `ticket`: id, userId (chi apre; null se anonimo via email), email, subject,
+  category (bug | suggerimento | segnalazione | account | altro), status
+  (aperto | in_lavorazione | risolto | chiuso), priority (bassa | media | alta),
+  assigneeId (l'admin che lo prende), source (feedback | report | contatto),
+  refId (id collegato, es. commentId/designId), createdAt, updatedAt.
+- `ticket_message`: id, ticketId, authorId, fromAdmin (bool), text, createdAt
+  → il THREAD di conversazione utente ↔ supporto.
+
+**Ingressi — tutto diventa ticket:**
+- i `feedback` esistenti → ticket (categoria dedotta); la scheda "Ultimi
+  feedback" diventa la coda ticket;
+- le `comment_report` → ticket "segnalazione" con refId = commentId (dalla coda
+  moderazione si apre e si risponde);
+- nuovo form utente **"Contatta il supporto / Segnala un problema"**.
+
+**Lato admin** (/admin → nuova scheda **"Ticket"**): coda filtrabile per stato/
+priorità/categoria, apertura del ticket col thread, **risposta all'utente**,
+cambio stato/priorità, assegnazione, badge "aperti".
+
+**Lato utente** ("I miei ticket" / Supporto): vede i propri ticket e le risposte,
+può replicare. **Notifica in campanella** quando il supporto risponde (riusa
+`notification`, nuovo tipo "support_reply"). Email quando SMTP sarà configurato
+(dipende da te).
+
+**Perché ora:** le segnalazioni ARRIVANO già (feedback + report commenti) ma
+restano lettere morte — nessuno può rispondere né tracciare lo stato. Il
+ticketing chiude il cerchio del "prodotto per il mondo": per aprire al pubblico
+serve un canale di supporto vero. Riusa notifiche, ruoli e /admin → costo
+contenuto. Stimato: 1 migrate + ~5-6 endpoint + scheda admin + pagina utente.
 
 ### ⭐ IMMAGINIA SOCIAL — IMPORTANTE (idea Marco 19/7, piano approvato)
 **La visione (parole di Marco):** "una specie di social tipo FB o Pinterest:
