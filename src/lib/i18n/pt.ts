@@ -970,4 +970,12 @@ export const pt: Record<TranslationKey, string> = {
   "social.follows": "a seguir",
   "social.follow.login": "Inicia sessão para seguir",
   "social.follow.failed": "Não foi possível atualizar",
+  "help.button": "Como funciona",
+  "help.title": "Como funciona o Immaginia",
+  "help.subtitle": "Escolhe um tema ou pesquisa",
+  "help.search": "Procurar ajuda…",
+  "help.listen": "Ouvir",
+  "help.stop": "Parar",
+  "help.back": "Voltar",
+  "help.empty": "Sem resultados. Tenta outra palavra.",
 };

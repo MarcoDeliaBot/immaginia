@@ -970,4 +970,12 @@ export const bg: Record<TranslationKey, string> = {
   "social.follows": "following",
   "social.follow.login": "Sign in to follow",
   "social.follow.failed": "Couldn't update follow",
+  "help.button": "How it works",
+  "help.title": "How Immaginia works",
+  "help.subtitle": "Pick a topic or search",
+  "help.search": "Search help…",
+  "help.listen": "Listen",
+  "help.stop": "Stop",
+  "help.back": "Back",
+  "help.empty": "No results. Try another word.",
 };

@@ -1,0 +1,235 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ASSISTENTE "COME FUNZIONA" (Marco 20/7) — pulsante flottante in basso a destra
+// nell'editor. Apre un pannello che: SCRIVE i passi, li mostra con una DEMO
+// ANIMATA e li LEGGE ad alta voce (Web Speech, voce nella lingua dell'utente).
+// Ricerca per parole chiave. Contenuti in assist-content.ts (it+en).
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, Search, Sparkles, Volume2, Square, X } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+import {
+  HELP_TOPICS,
+  HelpTopic,
+  loc,
+  topicSpeech,
+} from "./assist-content";
+import { AssistDemo } from "./assist-demo";
+
+const speechOK = () =>
+  typeof window !== "undefined" && "speechSynthesis" in window;
+
+export const HelpAssistant = () => {
+  const { t, lang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const [topicId, setTopicId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const supported = useRef(false);
+
+  useEffect(() => {
+    supported.current = speechOK();
+    if (speechOK()) window.speechSynthesis.getVoices(); // scalda l'elenco voci
+  }, []);
+
+  // ferma la voce quando si chiude, si cambia argomento o si smonta
+  const stopSpeech = () => {
+    if (speechOK()) window.speechSynthesis.cancel();
+    setSpeakingId(null);
+  };
+  useEffect(() => stopSpeech, []);
+  useEffect(() => {
+    if (!open) stopSpeech();
+  }, [open]);
+
+  const pickVoice = (): SpeechSynthesisVoice | undefined => {
+    const voices = window.speechSynthesis.getVoices();
+    return (
+      voices.find((v) => v.lang?.toLowerCase().startsWith(lang)) ??
+      voices.find((v) => v.lang?.toLowerCase().startsWith("en"))
+    );
+  };
+
+  const speak = (topic: HelpTopic) => {
+    if (!speechOK()) return;
+    window.speechSynthesis.cancel();
+    if (speakingId === topic.id) {
+      setSpeakingId(null);
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(topicSpeech(topic, lang));
+    u.lang = lang === "en" ? "en-US" : lang;
+    const v = pickVoice();
+    if (v) u.voice = v;
+    u.rate = 1;
+    u.onend = () => setSpeakingId(null);
+    u.onerror = () => setSpeakingId(null);
+    setSpeakingId(topic.id);
+    window.speechSynthesis.speak(u);
+  };
+
+  const topic = useMemo(
+    () => HELP_TOPICS.find((x) => x.id === topicId) ?? null,
+    [topicId],
+  );
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return HELP_TOPICS;
+    return HELP_TOPICS.filter(
+      (x) =>
+        loc(x.title, lang).toLowerCase().includes(q) ||
+        x.keywords.toLowerCase().includes(q),
+    );
+  }, [query, lang]);
+
+  const back = () => {
+    stopSpeech();
+    setTopicId(null);
+  };
+
+  return (
+    <>
+      {/* pulsante flottante */}
+      <button
+        type="button"
+        data-testid="help-fab"
+        onClick={() => setOpen((o) => !o)}
+        className="fixed bottom-4 right-4 z-[45] h-12 pl-3.5 pr-4 rounded-full grad-magia text-white shadow-lg hover:brightness-105 transition flex items-center gap-2 text-[14px] font-medium"
+      >
+        <Sparkles className="size-5" />
+        {t("help.button")}
+      </button>
+
+      {open && (
+        <div
+          data-testid="help-panel"
+          className="fixed bottom-20 right-4 z-[46] w-[360px] max-w-[calc(100vw-2rem)] max-h-[74vh] rounded-2xl border bg-white shadow-2xl flex flex-col overflow-hidden"
+        >
+          {/* header */}
+          <div className="flex items-center gap-2 px-4 py-3 border-b bg-gradient-to-r from-violet-50 to-fuchsia-50">
+            {topic ? (
+              <button
+                type="button"
+                data-testid="help-back"
+                onClick={back}
+                className="size-8 -ml-1 rounded-full hover:bg-white/70 flex items-center justify-center text-slate-600"
+                aria-label={t("help.back")}
+              >
+                <ChevronLeft className="size-5" />
+              </button>
+            ) : (
+              <span className="size-8 rounded-full grad-magia text-white flex items-center justify-center">
+                <Sparkles className="size-4" />
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] font-semibold text-slate-800 leading-tight truncate">
+                {topic ? loc(topic.title, lang) : t("help.title")}
+              </p>
+              {!topic && (
+                <p className="text-[12.5px] text-muted-foreground leading-tight">
+                  {t("help.subtitle")}
+                </p>
+              )}
+            </div>
+            <button
+              type="button"
+              data-testid="help-close"
+              onClick={() => setOpen(false)}
+              className="size-8 rounded-full hover:bg-white/70 flex items-center justify-center text-slate-500"
+              aria-label={t("common.close")}
+            >
+              <X className="size-4" />
+            </button>
+          </div>
+
+          {/* corpo */}
+          {!topic ? (
+            <>
+              <div className="p-3 border-b">
+                <div className="flex items-center gap-2 rounded-xl border bg-slate-50 px-3 h-10 focus-within:bg-white focus-within:border-primary/40 transition">
+                  <Search className="size-4 text-muted-foreground shrink-0" />
+                  <input
+                    data-testid="help-search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={t("help.search")}
+                    className="w-full bg-transparent text-[14px] outline-none"
+                  />
+                </div>
+              </div>
+              <div className="overflow-y-auto p-2" data-testid="help-list">
+                {results.length === 0 ? (
+                  <p className="text-[13.5px] text-muted-foreground text-center py-8">
+                    {t("help.empty")}
+                  </p>
+                ) : (
+                  results.map((x) => (
+                    <button
+                      key={x.id}
+                      type="button"
+                      data-testid={`help-topic-${x.id}`}
+                      onClick={() => setTopicId(x.id)}
+                      className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-slate-50 transition"
+                    >
+                      <span className="size-9 shrink-0 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                        <x.icon className="size-[18px]" />
+                      </span>
+                      <span className="text-[14px] font-medium text-slate-700">
+                        {loc(x.title, lang)}
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          ) : (
+            <div className="overflow-y-auto p-4 space-y-4" data-testid="help-detail">
+              <AssistDemo scene={topic.scene} />
+              <ol className="space-y-2.5">
+                {topic.steps.map((s, i) => (
+                  <li key={i} className="flex gap-3">
+                    <span className="size-6 shrink-0 rounded-full bg-primary/10 text-primary text-[12.5px] font-semibold flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <span className="text-[14px] text-slate-700 leading-relaxed">
+                      {loc(s, lang)}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {supported.current && (
+                <button
+                  type="button"
+                  data-testid="help-listen"
+                  onClick={() => speak(topic)}
+                  className={cn(
+                    "w-full h-11 rounded-xl text-[14px] font-medium inline-flex items-center justify-center gap-2 transition",
+                    speakingId === topic.id
+                      ? "bg-primary/10 text-primary"
+                      : "grad-magia text-white hover:brightness-105",
+                  )}
+                >
+                  {speakingId === topic.id ? (
+                    <>
+                      <Square className="size-4" /> {t("help.stop")}
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 className="size-4" /> {t("help.listen")}
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+    </>
+  );
+};

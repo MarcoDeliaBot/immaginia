@@ -60,8 +60,10 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **Font**: ✅ 79 famiglie (42 Google in più il 20/7, self-hostate fontsource).
   Se un giorno servisse l'INTERO catalogo Google (centinaia), passare a
   caricamento lazy on-demand invece del bundle.
-- **AI Assistente "Come funziona"**: aiutante che scrive, parla (Web Speech)
-  e mostra GIF dimostrative.
+- ✅ **AI Assistente "Come funziona" (FATTO 20/7, LIVE)**: pulsante flottante
+  nell'editor → scrive i passi (11 argomenti), demo animate CSS/SVG, legge ad
+  alta voce (Web Speech) nella lingua utente, ricerca. Resta da estendere:
+  più argomenti, versione nella dashboard, Q&A libera via AI.
 - **Altre magie AI**: Animate GIF/MP4 delle transizioni, Grafici da CSV,
   Magic Edit (img2img), Magic Expand (estendi bordi), "Parla con Immaginia"
   (chat che crea/modifica il progetto), Gomma Magica V2 (MI-GAN), Livelli

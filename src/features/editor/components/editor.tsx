@@ -15,6 +15,7 @@ import { Navbar } from "@/features/editor/components/navbar";
 import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
 import { ProjectDock } from "@/features/editor/components/project-dock";
+import { HelpAssistant } from "@/features/editor/help/help-assistant";
 import { setActiveProject } from "@/lib/activity-client";
 import { useEditor } from "@/features/editor/hooks/use-editor";
 import { Sidebar } from "@/features/editor/components/sidebar";
@@ -517,6 +518,8 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
               projectId={initialData.id}
               demo={demo}
             />
+            {/* Assistente "come funziona" (Marco 20/7): scrive + parla + demo */}
+            <HelpAssistant />
           </div>
           {ctxMenu && (
             <EditorContextMenu

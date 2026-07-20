@@ -2830,3 +2830,22 @@ fonts-panel (rendono nel loro carattere). Build +~1min (42 pacchetti).
 Verifica: tsc 0 · Playwright 11/11 (follow) + font presenti nel picker · build ok
 (/u/[handle] 4.7kB, 79 font). Deploy + migrate v9.
 PROSSIMO: assistente AI "come funziona" (task #228), poi S2 amicizia + feed.
+
+## Fatto (20/7, ottantesima) — ASSISTENTE "COME FUNZIONA" (scrive + parla + demo)
+Marco (punto 3): l'aiutante AI "come funziona". Costruito da zero.
+
+Pulsante flottante "Come funziona" in basso a destra nell'editor (gemello del
+dock Note che sta a sinistra). Apre un pannello che: SCRIVE i passi (11
+argomenti: testo, forme, colori, immagine, rimuovi sfondo AI, font, livelli,
+template, esporta, pubblica, scorciatoie); mostra una DEMO ANIMATA per ognuno
+(micro-animazioni CSS/SVG — le "GIF" ma vettoriali, zero file); LEGGE ad alta
+voce (Web Speech, voce nella lingua utente, Ascolta/Ferma); RICERCA per parole.
+File: help/assist-content.ts (it+en, ripiego en), help/assist-demo.tsx (scene),
+help/help-assistant.tsx (FAB+pannello+voce), montato in editor.tsx. i18n +8
+chiavi help.* x32 (861/file).
+
+INFRA: dev server corrotto (404 su main-app.js → pagina bianca, NON il codice) →
+risolto con rm -rf .next e test sul server di PRODUZIONE (build+start), stabile.
+Playwright 9/9, tsc 0, build 18/18. Screenshot help-list/help-detail. Feature
+client (no DB, no migrate).
+PROSSIMO: S2 amicizia (richiesta→accetta) + feed Seguiti/Scopri.
