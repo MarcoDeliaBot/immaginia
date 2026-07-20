@@ -74,14 +74,18 @@ GitHub → *Settings* → *Developer settings* → *OAuth Apps* → **New OAuth 
 
 ---
 
-## 4) 📄 Pagine legali (prerequisito per Google)
+## 4) 📄 Pagine legali (prerequisito per Google) — ✅ FATTE (20/7)
 
 Google **non approva** lo schermo di consenso senza un URL Privacy Policy (e in
-pratica serve anche Termini). Oggi queste pagine **non esistono** ancora
-(`/privacy`, `/termini`). Sono un lavoro **lato codice che posso fare io** (bozza
-su misura per Immaginia: account utente, design salvati, AI nel browser, niente
-vendita di dati) da rivedere insieme. Dimmi “fai le pagine legali” e le costruisco
-(pagine + link nel footer + traduzioni in 32 lingue).
+pratica serve anche Termini). Ora ci sono ed è **live**:
+- `https://www.immaginia.com/privacy`
+- `https://www.immaginia.com/termini`
+
+Testo grande e leggibile, autoritativo in italiano + versione inglese, link nel
+footer e consenso sul sign-up. ⚠️ Sono una **bozza solida da far rivedere a un
+legale** e da completare con i dati del Titolare (nel footer c’è ancora il
+segnaposto `P.IVA IT0000000000`). Usa direttamente questi due URL nello schermo
+di consenso Google (§2).
 
 ---
 
