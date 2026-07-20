@@ -28,6 +28,9 @@ export interface PublicDesign {
   authorImage?: string | null;
   /** Classifica S4: mi piace ricevuti negli ultimi 7 giorni */
   weekLikes?: number | null;
+  /** Hashtag S4 (dettaglio): tag dell'autore + se è il mio design */
+  tags?: string[] | null;
+  mine?: boolean;
 }
 
 const rankMedal = (rank: number): string =>

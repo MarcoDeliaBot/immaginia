@@ -1958,6 +1958,53 @@ const buildEditor = ({
       // il foglio torna in fondo → l'oggetto resta appena sopra il foglio
       getWorkspace()?.sendToBack();
     },
+    // PIPETTA — fallback per i browser SENZA EyeDropper nativa (Safari/Firefox):
+    // il prossimo clic sul foglio campiona il colore del PIXEL sotto il cursore
+    // (legge il canvas già renderizzato). Esc annulla. Non seleziona oggetti.
+    pickColorFromCanvas: () => {
+      return new Promise<string | null>((resolve) => {
+        const el: HTMLCanvasElement =
+          (canvas as any).lowerCanvasEl ?? (canvas.getElement() as HTMLCanvasElement);
+        const prevCursor = canvas.defaultCursor;
+        const prevSkip = canvas.skipTargetFind;
+        canvas.defaultCursor = "crosshair";
+        canvas.setCursor("crosshair");
+        canvas.skipTargetFind = true; // il clic non seleziona/sposta oggetti
+        const cleanup = () => {
+          canvas.defaultCursor = prevCursor;
+          canvas.skipTargetFind = prevSkip;
+          canvas.setCursor(prevCursor || "default");
+          canvas.off("mouse:down", onDown);
+          window.removeEventListener("keydown", onKey);
+        };
+        const onDown = (opt: any) => {
+          const e: MouseEvent = opt.e;
+          let hex: string | null = null;
+          try {
+            const rect = el.getBoundingClientRect();
+            const sx = el.width / rect.width;
+            const sy = el.height / rect.height;
+            const x = Math.round(Math.max(0, Math.min(el.width - 1, (e.clientX - rect.left) * sx)));
+            const y = Math.round(Math.max(0, Math.min(el.height - 1, (e.clientY - rect.top) * sy)));
+            const d = el.getContext("2d")!.getImageData(x, y, 1, 1).data;
+            const to2 = (n: number) => n.toString(16).padStart(2, "0");
+            hex = `#${to2(d[0])}${to2(d[1])}${to2(d[2])}`;
+          } catch {
+            hex = null; // canvas "tainted" (immagine cross-origin) → niente colore
+          }
+          cleanup();
+          resolve(hex);
+        };
+        const onKey = (e: KeyboardEvent) => {
+          if (e.key === "Escape") {
+            cleanup();
+            resolve(null);
+          }
+        };
+        canvas.on("mouse:down", onDown);
+        window.addEventListener("keydown", onKey);
+      });
+    },
     changeFontFamily: (value: string) => {
       setFontFamily(value);
       canvas.getActiveObjects().forEach((object) => {

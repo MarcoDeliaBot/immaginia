@@ -459,6 +459,8 @@ export interface Editor {
   sendBackwards: () => void;
   bringToFront: () => void;
   sendToBack: () => void;
+  /** Pipetta fallback (Safari/Firefox): campiona un colore dal foglio */
+  pickColorFromCanvas: () => Promise<string | null>;
   changeStrokeWidth: (value: number) => void;
   changeFillColor: (value: string) => void;
   changeStrokeColor: (value: string) => void;

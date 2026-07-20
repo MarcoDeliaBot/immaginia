@@ -11,7 +11,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Bookmark, Heart, Loader2, Plus, Sparkles, Wand2, Copy } from "lucide-react";
+import { Bookmark, Heart, Loader2, Plus, Sparkles, Wand2, Copy, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -26,6 +26,7 @@ import {
   addToCollection,
   removeFromCollection,
 } from "@/features/social/collections";
+import { cleanTag, saveTags } from "@/features/social/tags";
 
 export function DesignDetailClient({
   params,
@@ -37,6 +38,9 @@ export function DesignDetailClient({
   const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
   const [design, setDesign] = useState<PublicDesign | null>(null);
   const [using, setUsing] = useState(false);
+  // S4 — hashtag (l'autore li modifica dal proprio dettaglio)
+  const [tags, setTags] = useState<string[]>([]);
+  const [tagInput, setTagInput] = useState("");
   // S4 — Salva nelle raccolte (alla Pinterest)
   const [saveOpen, setSaveOpen] = useState(false);
   const [cols, setCols] = useState<Collection[]>([]);
@@ -119,6 +123,7 @@ export function DesignDetailClient({
         const json = await res.json();
         if (!json?.design) return setState("notfound");
         setDesign(json.design);
+        setTags(Array.isArray(json.design.tags) ? json.design.tags : []);
         setState("ok");
       } catch {
         if (alive) setState("notfound");
@@ -145,6 +150,36 @@ export function DesignDetailClient({
       toast.error(e?.status === 401 ? t("social.like.login") : t("social.like.failed"));
     }
   }, [design, t]);
+
+  // hashtag: aggiungi/rimuovi (solo l'autore) → salva sul server, ottimistico
+  const persistTags = useCallback(
+    async (next: string[], prev: string[]) => {
+      setTags(next);
+      try {
+        const saved = await saveTags(params.id, next);
+        setTags(saved);
+      } catch (e: any) {
+        setTags(prev);
+        toast.error(e?.status === 401 ? t("social.save.login") : t("social.save.failed"));
+      }
+    },
+    [params.id, t],
+  );
+
+  const addTag = useCallback(
+    (raw: string) => {
+      const tg = cleanTag(raw);
+      setTagInput("");
+      if (!tg || tags.includes(tg) || tags.length >= 10) return;
+      void persistTags([...tags, tg], tags);
+    },
+    [tags, persistTags],
+  );
+
+  const removeTag = useCallback(
+    (tg: string) => void persistTags(tags.filter((x) => x !== tg), tags),
+    [tags, persistTags],
+  );
 
   const onUse = useCallback(async () => {
     if (!design || using) return;
@@ -234,6 +269,49 @@ export function DesignDetailClient({
                     {design.authorName ?? `@${design.authorHandle}`}
                   </span>
                 </Link>
+              )}
+
+              {/* HASHTAG (S4): chip cliccabili → ricerca; l'autore li modifica */}
+              {(tags.length > 0 || design.mine) && (
+                <div className="space-y-2" data-testid="tags-section">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {tags.map((tg) => (
+                      <span key={tg} data-testid="tag-chip" className="inline-flex items-center rounded-full bg-primary/10 text-primary text-[12.5px] font-medium h-7 pl-2.5 pr-1 gap-0.5">
+                        <Link href={`/gallery?tag=${encodeURIComponent(tg)}`} className="hover:underline">
+                          #{tg}
+                        </Link>
+                        {design.mine && (
+                          <button
+                            type="button"
+                            data-testid={`tag-remove-${tg}`}
+                            onClick={() => removeTag(tg)}
+                            aria-label={`x ${tg}`}
+                            className="size-5 rounded-full grid place-items-center hover:bg-primary/20 transition"
+                          >
+                            <X className="size-3" />
+                          </button>
+                        )}
+                      </span>
+                    ))}
+                    {tags.length === 0 && !design.mine && null}
+                  </div>
+                  {design.mine && tags.length < 10 && (
+                    <input
+                      data-testid="tag-input"
+                      value={tagInput}
+                      onChange={(e) => setTagInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === ",") {
+                          e.preventDefault();
+                          addTag(tagInput);
+                        }
+                      }}
+                      onBlur={() => tagInput.trim() && addTag(tagInput)}
+                      placeholder={t("tags.add")}
+                      className="h-8 w-full max-w-xs px-3 rounded-lg border text-[13.5px] outline-none focus:border-primary/50 transition"
+                    />
+                  )}
+                </div>
               )}
 
               <div className="flex items-center gap-5 text-[14px] text-muted-foreground">

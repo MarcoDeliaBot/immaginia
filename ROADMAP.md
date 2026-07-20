@@ -74,12 +74,11 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
 - **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
   pagina Modelli navigabile con categorie e ricerca.
-- **🎨 PIPETTA / contagocce (Marco 20/7) — ✅ FATTA (20/7)**: bottone pipetta nel
-  ColorPicker (fill/bordo/testo). Usa `window.EyeDropper` nativa (Chromium):
-  preleva un colore da QUALSIASI punto dello schermo, canvas incluso. Mostrata
-  solo dove supportata (feature-detect; su Safari/Firefox sparisce). LIVE.
-  · ⬜ FUTURO (opzionale): fallback "pesca dal canvas" (campiona il pixel) per
-    Safari/Firefox, dove EyeDropper non c'è — così funziona proprio ovunque.
+- **🎨 PIPETTA / contagocce (Marco 20/7) — ✅ COMPLETA (20/7)**: bottone pipetta
+  nel ColorPicker (fill/bordo/testo/draw/sfondo). Usa `window.EyeDropper` nativa
+  (Chromium: preleva da tutto lo schermo); dove manca (Safari/Firefox) usa il
+  **fallback "pesca dal canvas"** (editor.pickColorFromCanvas: campiona il pixel
+  dal foglio). Funziona su OGNI browser. LIVE.
 - **Editor mancante**: testo alternativo + link su elemento (UI). Le
   **scorciatoie** ci sono (ordine livelli Ctrl+]/[ +Alt, Ctrl+D duplica,
   V/T/R/C/L strumenti, Alt+1 livelli) e sono mostrate nel menu tasto destro;
@@ -292,9 +291,9 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ notifiche in-app (ti ha seguito / mi piace / commento / richiesta +
     accettazione amicizia) — **campanella in navbar** (tabella notification,
     migrate v12) — LIVE
-  · ✅ **ricerca + categorie** in /gallery: barra di ricerca (titolo/autore) +
-    chip per formato (Post/Storia/Locandina/…, dedotti da width×height, zero
-    migrate). Hashtag SCRITTI dall'utente al publish = rifinitura futura ⬜
+  · ✅ **ricerca + categorie + HASHTAG** in /gallery: ricerca libera (titolo/
+    autore/tag) + chip per formato + hashtag scritti dall'autore (colonna tags,
+    migrate v14): editor tag sul proprio /d/<id>, chip cliccabili → /gallery?tag=
   · ✅ **raccolte** alla Pinterest (collection + collection_item, migrate v13):
     bottone Salva su /d/<id> con pannello raccolte + tab "Salvati" in /gallery
   · ✅ **classifica settimanale** ("i più amati degli ultimi 7 giorni") — tab

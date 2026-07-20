@@ -607,6 +607,7 @@ export const PropertiesPanel = ({
                 <ColorPicker
                   value={fillDisplay.solid ?? currentColor}
                   onChange={(c) => applyFill(c)}
+                  onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
                 />
               </div>
             )}
@@ -1168,7 +1169,7 @@ const BorderSection = ({
 
           {pickerOpen && (
             <div data-testid="border-picker">
-              <ColorPicker value={color} onChange={applyColor} />
+              <ColorPicker value={color} onChange={applyColor} onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined} />
             </div>
           )}
 

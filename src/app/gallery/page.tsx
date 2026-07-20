@@ -40,31 +40,49 @@ export default function GalleryPage() {
   const [nextPage, setNextPage] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [needLogin, setNeedLogin] = useState(false);
-  // S4 — ricerca (con debounce) + categoria, attive nel tab Esplora
+  // S4 — ricerca (con debounce) + categoria + hashtag, attive nel tab Esplora
   const [qInput, setQInput] = useState("");
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<string | null>(null);
+  const [tag, setTag] = useState<string | null>(null);
 
   useEffect(() => {
     const tm = setTimeout(() => setQ(qInput.trim()), 350);
     return () => clearTimeout(tm);
   }, [qInput]);
 
-  const urlFor = (tb: Tab, p: number, qv: string, kv: string | null) => {
+  // all'apertura: raccoglie ?tag= e ?q= dall'URL (es. clic su un hashtag)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const tg = sp.get("tag");
+    const qq = sp.get("q");
+    if (tg) {
+      setTag(tg);
+      setTab("esplora");
+    }
+    if (qq) {
+      setQInput(qq);
+      setTab("esplora");
+    }
+  }, []);
+
+  const urlFor = (tb: Tab, p: number, qv: string, kv: string | null, tv: string | null) => {
     if (tb === "seguiti") return `/api/social/feed/following?page=${p}&limit=24`;
     if (tb === "classifica") return `/api/social/leaderboard?page=${p}&limit=24`;
     const extra =
       (tb === "esplora" && qv ? `&q=${encodeURIComponent(qv)}` : "") +
-      (tb === "esplora" && kv ? `&kind=${kv}` : "");
+      (tb === "esplora" && kv ? `&kind=${kv}` : "") +
+      (tb === "esplora" && tv ? `&tag=${encodeURIComponent(tv)}` : "");
     return `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24${extra}`;
   };
 
   const load = useCallback(
-    async (tb: Tab, p: number, qv: string, kv: string | null) => {
+    async (tb: Tab, p: number, qv: string, kv: string | null, tv: string | null) => {
       setLoading(true);
       if (p === 1) setNeedLogin(false);
       try {
-        const res = await fetch(urlFor(tb, p, qv, kv));
+        const res = await fetch(urlFor(tb, p, qv, kv, tv));
         if (res.status === 401) {
           setNeedLogin(true);
           setDesigns([]);
@@ -92,8 +110,8 @@ export default function GalleryPage() {
     }
     setDesigns([]);
     setNextPage(null);
-    load(tab, 1, q, kind);
-  }, [tab, q, kind, load]);
+    load(tab, 1, q, kind, tag);
+  }, [tab, q, kind, tag, load]);
 
   const onToggleLike = useCallback(
     async (projectId: string, currentlyLiked: boolean) => {
@@ -198,6 +216,22 @@ export default function GalleryPage() {
                 </button>
               )}
             </div>
+            {tag && (
+              <div className="flex items-center gap-2">
+                <span data-testid="tag-filter" className="inline-flex items-center gap-1 h-9 pl-3 pr-1.5 rounded-full grad-magia text-white text-[13.5px] font-medium">
+                  #{tag}
+                  <button
+                    type="button"
+                    data-testid="tag-filter-clear"
+                    onClick={() => setTag(null)}
+                    aria-label="x"
+                    className="size-6 rounded-full grid place-items-center hover:bg-white/20 transition"
+                  >
+                    <X className="size-3.5" />
+                  </button>
+                </span>
+              </div>
+            )}
             <div className="flex items-center gap-2 flex-wrap" data-testid="gallery-cats">
               {CATS.map((cat) => (
                 <button
@@ -283,7 +317,7 @@ export default function GalleryPage() {
                   type="button"
                   data-testid="feed-more"
                   disabled={loading}
-                  onClick={() => load(tab, nextPage, q, kind)}
+                  onClick={() => load(tab, nextPage, q, kind, tag)}
                   className="h-10 px-6 rounded-xl border bg-white text-[14px] font-medium text-slate-700 hover:border-primary/40 transition inline-flex items-center gap-2 disabled:opacity-60"
                 >
                   {loading && <Loader2 className="size-4 animate-spin" />}

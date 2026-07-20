@@ -69,6 +69,7 @@ export const DrawSidebar = ({
           <ColorPicker
             value={colorValue}
             onChange={onColorChange}
+            onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
           />
         </div>
       </ScrollArea>

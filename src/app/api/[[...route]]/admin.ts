@@ -308,6 +308,10 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "message_sender_idx"
         ON "message" ("senderId", "createdAt")
       `);
+      // v14 (20/7): SOCIAL S4 — hashtag scritti dall'autore sui design pubblici.
+      await db.execute(sql`
+        ALTER TABLE "public_design" ADD COLUMN IF NOT EXISTS "tags" text
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -328,6 +332,7 @@ const app = new Hono()
           "collection",
           "collection_item",
           "message",
+          "public_design.tags",
         ],
       });
     } catch (e) {

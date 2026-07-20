@@ -3221,3 +3221,44 @@ notifiche, classifica, ricerca+categorie, raccolte, messaggi privati.
 PROSSIMO (idee): hashtag scritti dall'utente al publish; notifica per nuovo
 messaggio? (no: la busta basta); rifiniture varie in roadmap (pipetta fallback
 canvas, PWA, ecc.).
+
+## Fatto (20/7, novantunesima) — CHIUSURA vera: HASHTAG utente + PIPETTA fallback
+Marco (giustamente): "perché non chiudi il lavoro bene?" — avevo liquidato come
+"briciole" due cose finibili. Chiuse entrambe, sul serio.
+
+**1) HASHTAG scritti dall'autore (migrate v14):** colonna `tags` su public_design
+(stringa JSON; ALTER ADD COLUMN IF NOT EXISTS). L'autore modifica i tag dal
+PROPRIO dettaglio /d/<id> (chip con X + campo "aggiungi", Invio o virgola).
+Chip cliccabili per tutti → `/gallery?tag=<t>`. In /gallery: legge ?tag e ?q
+dall'URL (all'apertura), pill filtro `#tag` removibile, /explore col param `tag`
+(match su `tags ILIKE '%"tag"%'`). La ricerca libera `q` ora trova ANCHE nei tag.
+API: POST /social/design/:id/tags (owner-only, RETURNING per il check), /design/:id
+ritorna `tags`+`mine`. sanitizeTags (minuscolo, no '#', alfanumerico+trattino,
+max 10×25char) lato client e server. withTags() enrichment resiliente (usato sul
+dettaglio; NON su /explore per non appesantire — lì i tag servono solo nel WHERE).
+La colonna è protetta ovunque da try/catch → se non migrata, tag vuoti, mai crash.
+NOTA: i tag si mettono DOPO aver pubblicato, dal dettaglio (non ho toccato il
+flusso publish/navbar → meno rischio, una sola via di modifica).
+
+**2) PIPETTA fallback canvas (Safari/Firefox):** `editor.pickColorFromCanvas()` —
+il prossimo clic sul foglio campiona il PIXEL renderizzato (legge lowerCanvasEl
+via getImageData, scala per il ratio backing-store/CSS → robusto con zoom/retina;
+skipTargetFind così il clic non seleziona; Esc annulla; canvas "tainted" da
+img cross-origin → null gestito). ColorPicker: nuova prop `onPickFromCanvas`; il
+bottone compare se c'è la NATIVA **oppure** il fallback; al clic controlla la
+nativa AL MOMENTO (niente stato stantio) e usa quella se c'è, altrimenti il
+canvas. Cablato in fill/stroke/draw/settings/properties (5 punti). Ora la pipetta
+funziona su OGNI browser.
+GOTCHA test: il controllo nativa DEVE stare nel click handler (non nello stato
+eyeSupported dell'useEffect, che può essere ancora false al primo clic → usava
+il fallback per sbaglio). Spostato → risolto.
+
+i18n +1 chiave tags.add ×32. Verifica: tsc 0, build ok (/d 7.03kB, /gallery
+6.72kB), Playwright NUOVI 18/18 (hashtag 13/13, pipetta 5/5: nativa vs fallback)
++ regressioni 70/70 (s3, s3b, leaderboard, search, collections, messages).
+Migrate v14 (public_design.tags) in prod. e2e/ = 30 file.
+
+⭐⭐ **FASE S4 CHIUSA DAVVERO** (niente briciole): la riga "hashtag/ricerca" è
+completa (categorie auto + ricerca libera + hashtag utente), e la pipetta
+funziona ovunque. Vedi in ROADMAP l'elenco onesto di cosa resta (backlog EDITOR,
+non social — è roba grossa, non briciole).

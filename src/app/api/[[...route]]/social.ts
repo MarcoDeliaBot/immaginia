@@ -66,6 +66,47 @@ const lightThumbs = (rows: any[]): any[] =>
       : r,
   );
 
+// ── HASHTAG (S4): normalizza i tag scritti dall'utente. Minuscolo, senza '#',
+// solo lettere/numeri/trattino, max 25 char, max 10 tag, senza doppioni/vuoti.
+const sanitizeTags = (input: unknown): string[] => {
+  const arr = Array.isArray(input) ? input : [];
+  const out: string[] = [];
+  for (const raw of arr) {
+    const t = String(raw ?? "")
+      .toLowerCase()
+      .replace(/^#+/, "")
+      .replace(/[^a-z0-9à-ÿ-]/gi, "")
+      .slice(0, 25);
+    if (t && !out.includes(t)) out.push(t);
+    if (out.length >= 10) break;
+  }
+  return out;
+};
+
+// arricchisce i design con `tags: string[]` leggendo la colonna in una query a
+// parte e RESILIENTE (colonna assente / non migrata → tags vuoti, mai crash).
+const withTags = async (rows: any[]): Promise<any[]> => {
+  if (!rows.length) return rows;
+  try {
+    const ids = rows.map((r) => r.id);
+    const r: any = await db.execute(sql`
+      SELECT "id", "tags" FROM "public_design"
+      WHERE "id" IN (${sql.join(ids.map((x) => sql`${x}`), sql`, `)})
+    `);
+    const map = new Map<string, string[]>();
+    for (const row of rowsOf(r)) {
+      let tags: string[] = [];
+      try {
+        tags = row.tags ? JSON.parse(row.tags) : [];
+      } catch {}
+      map.set(row.id, Array.isArray(tags) ? tags : []);
+    }
+    return rows.map((d) => ({ ...d, tags: map.get(d.id) ?? [] }));
+  } catch {
+    return rows.map((d) => ({ ...d, tags: [] }));
+  }
+};
+
 // ── RICERCA (S4): condizione SQL per la CATEGORIA/formato, dedotta da
 // larghezza×altezza (stessa logica di projectKind lato client). Zero migrate.
 const kindCond = (kind: string) => {
@@ -250,15 +291,16 @@ const app = new Hono()
         limit: z.coerce.number().min(1).max(60).default(24),
         // recent = Esplora (novità) · popular = Scopri (più amati)
         sort: z.enum(["recent", "popular"]).default("recent"),
-        // S4: ricerca libera su titolo/autore + filtro categoria (formato)
+        // S4: ricerca libera su titolo/autore/tag + filtro categoria + tag
         q: z.string().trim().max(80).optional(),
         kind: z
           .enum(["post", "story", "poster", "presentation", "card", "a4"])
           .optional(),
+        tag: z.string().trim().max(30).optional(),
       }),
     ),
     async (c) => {
-      const { page, limit, sort, q, kind } = c.req.valid("query");
+      const { page, limit, sort, q, kind, tag } = c.req.valid("query");
       const order =
         sort === "popular"
           ? sql`pd."likeCount" DESC, pd."publishedAt" DESC`
@@ -266,9 +308,14 @@ const app = new Hono()
       const conds = [];
       if (q) {
         const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
+        // la ricerca libera trova anche nei tag (pd."tags" è JSON string)
         conds.push(
-          sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like})`,
+          sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like} OR pd."tags" ILIKE ${like})`,
         );
+      }
+      if (tag) {
+        const clean = sanitizeTags([tag])[0];
+        if (clean) conds.push(sql`pd."tags" ILIKE ${`%"${clean}"%`}`);
       }
       if (kind) conds.push(kindCond(kind));
       const where = conds.length
@@ -746,6 +793,7 @@ app.get(
       const r: any = await db.execute(sql`
         SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
                pd."width", pd."height", pd."likeCount", pd."useCount",
+               pd."userId" AS "ownerId",
                u."name" AS "authorName", u."image" AS "authorImage",
                u."handle" AS "authorHandle"
         FROM "public_design" pd
@@ -754,10 +802,37 @@ app.get(
       `);
       const row = rowsOf(r)[0];
       if (!row) return c.json({ error: "not-found" }, 404);
-      const [design] = lightThumbs(
-        await markLiked([row], await optionalUserId(c)),
-      );
+      const meId = await optionalUserId(c);
+      const [enriched] = lightThumbs(await withTags(await markLiked([row], meId)));
+      const { ownerId, ...rest } = enriched;
+      const design = { ...rest, mine: !!meId && meId === ownerId };
       return c.json({ design });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── HASHTAG: l'AUTORE modifica i tag del proprio design pubblico (S4) ──
+app.post(
+  "/design/:id/tags",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string() })),
+  zValidator("json", z.object({ tags: z.array(z.string()).max(20) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id } = c.req.valid("param");
+    const tags = sanitizeTags(c.req.valid("json").tags);
+    try {
+      const r: any = await db.execute(sql`
+        UPDATE "public_design" SET "tags" = ${JSON.stringify(tags)}
+        WHERE "id" = ${id} AND "userId" = ${me}
+        RETURNING "id"
+      `);
+      // niente riga = non è tuo (o non esiste)
+      if (rowsOf(r).length === 0) return c.json({ error: "not-found" }, 404);
+      return c.json({ ok: true, tags });
     } catch {
       return c.json({ error: "unavailable" }, 503);
     }

@@ -1048,4 +1048,5 @@ export const es: Record<TranslationKey, string> = {
   "messages.notFriends": "Solo podéis escribiros siendo amigos. ¡Envía primero la solicitud de amistad!",
   "messages.login": "Inicia sesión para usar los mensajes",
   "messages.select": "Elige una conversación para empezar",
+  "tags.add": "Añadir una etiqueta…",
 };

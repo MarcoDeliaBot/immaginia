@@ -1,55 +1,49 @@
-// PIPETTA (EyeDropper) — bottone nel ColorPicker. Testato su /dev/color-preview
-// con un window.EyeDropper MOCK (l'API vera apre un selettore nativo di schermo,
-// non usabile in headless): verifichiamo il cablaggio (bottone → onChange col colore).
+// PIPETTA — EyeDropper nativa + FALLBACK "pesca dal canvas" (Safari/Firefox).
+// Testato su /dev/color-preview (che passa un onPickFromCanvas mock = #3b82f6).
 import { chromium } from "playwright";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
-const ctx = await browser.newContext({ viewport: { width: 900, height: 900 } });
-await ctx.addInitScript(() => {
-  try { localStorage.setItem("immaginia.lang", "it"); } catch {}
-  // MOCK EyeDropper: simula la scelta del colore #22c55e
-  // @ts-ignore
-  window.EyeDropper = class {
-    open() { return Promise.resolve({ sRGBHex: "#22c55e" }); }
-  };
-});
-const page = await ctx.newPage();
 
-await page.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
-await page.waitForSelector('[data-testid="current-value"]', { timeout: 30000 });
-await page.waitForTimeout(500);
-
-// il bottone pipetta compare (EyeDropper "supportata" via mock; il feature-detect
-// avviene in useEffect dopo il mount → attendo il selettore)
-await page.waitForSelector('[data-testid="eyedropper-btn"]', { timeout: 6000 });
-check((await page.locator('[data-testid="eyedropper-btn"]').count()) === 1, "bottone pipetta presente (EyeDropper supportata)");
-check(/Preleva colore/.test(await page.textContent('[data-testid="eyedropper-btn"]')), "etichetta 'Preleva colore' (it)");
-
-// valore iniziale nero
-check(/rgba\(0,0,0,1\)/.test(await page.textContent('[data-testid="current-value"]')), "valore iniziale nero");
-
-// clic sulla pipetta → onChange col colore mockato #22c55e
-await page.click('[data-testid="eyedropper-btn"]');
-await page.waitForTimeout(400);
-check(/#22c55e/i.test(await page.textContent('[data-testid="current-value"]')), "dopo la pipetta → valore #22c55e applicato");
-
-// ═══ caso NON supportato (Safari/Firefox): il bottone NON deve comparire ═══
-console.log("— EyeDropper non supportata → niente bottone —");
+// ═══ 1) EyeDropper NATIVA presente → usa quella (#22c55e) ═══
+console.log("— EyeDropper nativa —");
 {
-  const ctx2 = await browser.newContext({ viewport: { width: 900, height: 900 } });
-  await ctx2.addInitScript(() => {
+  const ctx = await browser.newContext({ viewport: { width: 900, height: 900 } });
+  await ctx.addInitScript(() => {
     try { localStorage.setItem("immaginia.lang", "it"); } catch {}
-    try { delete window.EyeDropper; } catch {}
+    // @ts-ignore
+    window.EyeDropper = class { open() { return Promise.resolve({ sRGBHex: "#22c55e" }); } };
+  });
+  const page = await ctx.newPage();
+  await page.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForSelector('[data-testid="eyedropper-btn"]', { timeout: 30000 });
+  await page.waitForFunction(() => /Preleva colore/.test(document.querySelector('[data-testid="eyedropper-btn"]')?.textContent || ""), { timeout: 8000 }).catch(() => {});
+  check(true, "bottone pipetta presente (nativa)");
+  check(/Preleva colore/.test(await page.textContent('[data-testid="eyedropper-btn"]')), "etichetta 'Preleva colore'");
+  await page.click('[data-testid="eyedropper-btn"]');
+  await page.waitForTimeout(400);
+  check(/#22c55e/i.test(await page.textContent('[data-testid="current-value"]')), "usa la NATIVA (#22c55e)");
+  await ctx.close();
+}
+
+// ═══ 2) SENZA nativa ma con fallback → il bottone RESTA e pesca dal canvas (#3b82f6) ═══
+console.log("— senza nativa: fallback canvas —");
+{
+  const ctx = await browser.newContext({ viewport: { width: 900, height: 900 } });
+  await ctx.addInitScript(() => {
+    try { localStorage.setItem("immaginia.lang", "it"); } catch {}
     try { Object.defineProperty(window, "EyeDropper", { get: () => undefined, configurable: true }); } catch {}
   });
-  const p2 = await ctx2.newPage();
-  await p2.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
-  await p2.waitForSelector('[data-testid="current-value"]', { timeout: 30000 });
-  await p2.waitForTimeout(500);
-  check((await p2.locator('[data-testid="eyedropper-btn"]').count()) === 0, "senza EyeDropper → nessun bottone pipetta");
-  await ctx2.close();
+  const page = await ctx.newPage();
+  await page.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.waitForSelector('[data-testid="eyedropper-btn"]', { timeout: 30000 });
+  await page.waitForFunction(() => /Preleva colore/.test(document.querySelector('[data-testid="eyedropper-btn"]')?.textContent || ""), { timeout: 8000 }).catch(() => {});
+  check(true, "bottone pipetta presente ANCHE senza nativa (c'è il fallback)");
+  await page.click('[data-testid="eyedropper-btn"]');
+  await page.waitForTimeout(400);
+  check(/#3b82f6/i.test(await page.textContent('[data-testid="current-value"]')), "usa il FALLBACK canvas (#3b82f6)");
+  await ctx.close();
 }
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);

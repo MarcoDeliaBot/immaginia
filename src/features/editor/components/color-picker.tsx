@@ -9,28 +9,42 @@ import { useI18n } from "@/lib/i18n";
 interface ColorPickerProps {
   value: string;
   onChange: (value: string) => void;
+  /** Fallback pipetta "pesca dal canvas" per i browser senza EyeDropper nativa */
+  onPickFromCanvas?: () => Promise<string | null>;
 };
 
 export const ColorPicker = ({
   value,
   onChange,
+  onPickFromCanvas,
 }: ColorPickerProps) => {
   const { t } = useI18n();
-  // PIPETTA (richiesta Marco): l'EyeDropper API preleva un colore da QUALSIASI
-  // punto dello schermo (canvas incluso). È nativa di Chromium (Chrome/Edge):
-  // mostriamo il bottone SOLO dove è supportata (feature-detect dopo il mount,
-  // così nessun mismatch di idratazione). Dove manca (Safari/Firefox) sparisce.
+  // PIPETTA: l'EyeDropper API nativa (Chromium) preleva un colore da QUALSIASI
+  // punto dello schermo. Feature-detect dopo il mount (niente mismatch di
+  // idratazione). Dove manca (Safari/Firefox) usiamo il FALLBACK "pesca dal
+  // canvas" (onPickFromCanvas) se il chiamante lo fornisce. Il bottone compare
+  // se c'è ALMENO una delle due strade.
   const [eyeSupported, setEyeSupported] = useState(false);
   useEffect(() => {
     setEyeSupported(typeof window !== "undefined" && "EyeDropper" in window);
   }, []);
+  const canEyedrop = eyeSupported || !!onPickFromCanvas;
 
   const pickWithEyedropper = async () => {
     try {
-      const EyeDropperCtor = (window as any).EyeDropper;
-      if (!EyeDropperCtor) return;
-      const result = await new EyeDropperCtor().open();
-      if (result?.sRGBHex) onChange(result.sRGBHex);
+      // controllo la nativa AL CLIC (client-only, niente stato stantio): se c'è
+      // uso quella (preleva da tutto lo schermo), altrimenti il fallback canvas.
+      const EyeDropperCtor =
+        typeof window !== "undefined" ? (window as any).EyeDropper : undefined;
+      if (EyeDropperCtor) {
+        const result = await new EyeDropperCtor().open();
+        if (result?.sRGBHex) onChange(result.sRGBHex);
+        return;
+      }
+      if (onPickFromCanvas) {
+        const hex = await onPickFromCanvas();
+        if (hex) onChange(hex);
+      }
     } catch {
       /* annullato con Esc: nessun cambiamento, nessun errore */
     }
@@ -38,7 +52,7 @@ export const ColorPicker = ({
 
   return (
     <div className="w-full space-y-4">
-      {eyeSupported && (
+      {canEyedrop && (
         <button
           type="button"
           data-testid="eyedropper-btn"

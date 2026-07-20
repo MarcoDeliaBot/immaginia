@@ -197,6 +197,9 @@ export const publicDesigns = pgTable("public_design", {
   height: integer("height").notNull(),
   likeCount: integer("likeCount").notNull().default(0),
   useCount: integer("useCount").notNull().default(0),
+  // Fase S4 (rifinitura 20/7): HASHTAG scritti dall'autore, come stringa JSON
+  // di tag (es. ["concerto","estate"]). Colonna aggiunta dalla migrate v14.
+  tags: text("tags"),
   publishedAt: timestamp("publishedAt", { mode: "date" }).notNull().defaultNow(),
 });
 

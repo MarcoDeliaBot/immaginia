@@ -1048,4 +1048,5 @@ export const nl: Record<TranslationKey, string> = {
   "messages.notFriends": "Jullie kunnen elkaar alleen als vrienden schrijven. Stuur eerst een vriendschapsverzoek!",
   "messages.login": "Log in voor berichten",
   "messages.select": "Kies een gesprek om te beginnen",
+  "tags.add": "Tag toevoegen…",
 };

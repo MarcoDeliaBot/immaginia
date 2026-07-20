@@ -1048,4 +1048,5 @@ export const sk: Record<TranslationKey, string> = {
   "messages.notFriends": "You can only message each other as friends. Send a friend request first!",
   "messages.login": "Sign in to use messages",
   "messages.select": "Pick a conversation to start chatting",
+  "tags.add": "Add a tag…",
 };

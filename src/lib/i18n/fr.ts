@@ -1045,4 +1045,5 @@ export const fr: Record<TranslationKey, string> = {
   "messages.notFriends": "Vous ne pouvez vous écrire qu'entre amis. Envoyez d'abord une demande d'ami !",
   "messages.login": "Connectez-vous pour les messages",
   "messages.select": "Choisissez une conversation pour commencer",
+  "tags.add": "Ajouter un tag…",
 };

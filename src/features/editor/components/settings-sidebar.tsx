@@ -387,6 +387,7 @@ export const SettingsSidebar = ({
           <ColorPicker
             value={background as string} // We dont support gradients or patterns
             onChange={changeBackground}
+            onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
           />
         </div>
 

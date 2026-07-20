@@ -1048,4 +1048,5 @@ export const pt: Record<TranslationKey, string> = {
   "messages.notFriends": "Vocês só podem conversar sendo amigos. Envie primeiro um pedido de amizade!",
   "messages.login": "Entre para usar as mensagens",
   "messages.select": "Escolha uma conversa para começar",
+  "tags.add": "Adicionar uma tag…",
 };

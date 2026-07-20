@@ -20,7 +20,12 @@ export default function ColorPreview() {
         >
           {value}
         </div>
-        <ColorPicker value={value} onChange={setValue} />
+        {/* onPickFromCanvas mock (#3b82f6) = fallback "pesca dal canvas" */}
+        <ColorPicker
+          value={value}
+          onChange={setValue}
+          onPickFromCanvas={async () => "#3b82f6"}
+        />
       </div>
     </div>
   );
