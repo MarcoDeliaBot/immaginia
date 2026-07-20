@@ -1010,4 +1010,12 @@ export const nl: Record<TranslationKey, string> = {
   "social.comment.report": "Rapporteren",
   "social.comment.reported": "Gerapporteerd — bedankt, we kijken ernaar",
   "social.comment.failed": "Kan je reactie niet plaatsen",
+  "notif.title": "Meldingen",
+  "notif.empty": "Nog geen meldingen",
+  "notif.someone": "Iemand",
+  "notif.follow": "{name} volgt je nu",
+  "notif.like": "{name} vindt «{title}» leuk",
+  "notif.comment": "{name} reageerde op «{title}»",
+  "notif.friend_request": "{name} heeft je een vriendschapsverzoek gestuurd",
+  "notif.friend_accept": "{name} heeft je vriendschapsverzoek geaccepteerd",
 };

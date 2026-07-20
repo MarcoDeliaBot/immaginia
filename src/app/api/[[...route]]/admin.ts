@@ -248,6 +248,23 @@ const app = new Hono()
         CREATE UNIQUE INDEX IF NOT EXISTS "comment_report_unique"
         ON "comment_report" ("commentId", "userId")
       `);
+      // v12 (20/7): SOCIAL S4 — notifiche (la campanella).
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "notification" (
+          "id" text PRIMARY KEY,
+          "userId" text NOT NULL,
+          "type" text NOT NULL,
+          "actorId" text,
+          "targetId" text,
+          "meta" text,
+          "read" boolean NOT NULL DEFAULT false,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "notification_idx"
+        ON "notification" ("userId", "createdAt")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -264,6 +281,7 @@ const app = new Hono()
           "friendship",
           "design_comment",
           "comment_report",
+          "notification",
         ],
       });
     } catch (e) {

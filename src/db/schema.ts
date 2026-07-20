@@ -263,6 +263,26 @@ export const commentReports = pgTable("comment_report", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S4 (20/7): NOTIFICHE (la campanella). Una riga =
+// una cosa successa a TE (userId = destinatario): qualcuno ti segue, mette mi
+// piace, commenta, ti chiede/accetta l'amicizia. actorId = chi l'ha fatta,
+// targetId = dove porta il click (designId per like/commento; per follow/amici
+// si usa l'handle dell'actor via JOIN), meta = extra (titolo/testo). read =
+// già vista. Tabella NUOVA → sicura nello schema drizzle. Le notifiche si
+// inseriscono "fire-and-forget": se falliscono NON rompono l'azione vera.
+export const notifications = pgTable("notification", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  type: text("type").notNull(), // follow | like | comment | friend_request | friend_accept
+  actorId: text("actorId"),
+  targetId: text("targetId"),
+  meta: text("meta"),
+  read: boolean("read").notNull().default(false),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.

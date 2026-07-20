@@ -1010,4 +1010,12 @@ export const es: Record<TranslationKey, string> = {
   "social.comment.report": "Denunciar",
   "social.comment.reported": "Denunciado: gracias, lo revisaremos",
   "social.comment.failed": "No se pudo publicar tu comentario",
+  "notif.title": "Notificaciones",
+  "notif.empty": "Aún no hay notificaciones",
+  "notif.someone": "Alguien",
+  "notif.follow": "{name} empezó a seguirte",
+  "notif.like": "A {name} le gusta «{title}»",
+  "notif.comment": "{name} comentó en «{title}»",
+  "notif.friend_request": "{name} te envió una solicitud de amistad",
+  "notif.friend_accept": "{name} aceptó tu solicitud de amistad",
 };

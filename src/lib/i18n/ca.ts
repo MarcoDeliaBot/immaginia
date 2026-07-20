@@ -1010,4 +1010,12 @@ export const ca: Record<TranslationKey, string> = {
   "social.comment.report": "Report",
   "social.comment.reported": "Reported — thanks, we'll take a look",
   "social.comment.failed": "Couldn't post your comment",
+  "notif.title": "Notifications",
+  "notif.empty": "No notifications yet",
+  "notif.someone": "Someone",
+  "notif.follow": "{name} started following you",
+  "notif.like": "{name} liked «{title}»",
+  "notif.comment": "{name} commented on «{title}»",
+  "notif.friend_request": "{name} sent you a friend request",
+  "notif.friend_accept": "{name} accepted your friend request",
 };

@@ -2962,3 +2962,48 @@ PROSSIMO: S4 (notifiche campanella, hashtag/ricerca, raccolte, classifica,
 messaggi privati sulla base amicizia) — oppure rifiniture S1 (badge "Pubblico"
 sulle card dashboard, OpenGraph SSR per le pagine pubbliche). Roadmap: la PIPETTA
 editor resta da fare (segnalata da Marco).
+
+## Fatto (20/7, ottantacinquesima) — S4 (1° pezzo): NOTIFICHE (la campanella)
+Marco: "Procedi con la fase 4, poi rifiniture S1 e la pipetta". Parto dalla
+CAMPANELLA: è il tessuto connettivo che dà vita a tutto il social già costruito.
+
+**DB (migrate v12):** tabella `notification` (id, userId = DESTINATARIO, type,
+actorId = chi ha agito, targetId = dove porta il click, meta = extra tipo titolo/
+testo, read, createdAt; indice su userId,createdAt). Tabella NUOVA → sicura nello
+schema drizzle. tables[] finisce ora con …,"comment_report","notification".
+
+**Emissione "fire-and-forget":** helper `notify()` in social.ts — MAI a se stessi,
+e ogni errore è INGOIATO: se la tabella non è migrata o il DB tossisce, l'azione
+vera (like/segui/commento/amicizia) NON si rompe mai. Agganciata a 4 punti:
+- like (POST /like) → notifica all'autore del design (tipo "like", link /d/<id>)
+- segui (POST /follow) → notifica al seguito (tipo "follow", link /u/<actor>)
+- commento (POST /comments) → notifica all'autore (tipo "comment", meta = estratto)
+- amicizia: richiesta E accettazione → notifica alla controparte
+Helper `publicDesignOwner(by, value)` risolve autore+designId+titolo dal projectId
+(like) o dall'id public_design (commento).
+
+**API lettura (login, resilienti):** GET /social/notifications (lista con dati
+dell'actor via JOIN + unread), GET /social/notifications/count (badge leggero),
+POST /social/notifications/read (segna tutte lette).
+
+**UI:** `NotificationBell` in features/social/ montata nella navbar /dashboard
+(sopra la /dashboard che è protetta da login). Badge rosso col numero non letto
+(poll leggero ogni 60s); al clic apre un pannello con l'elenco (avatar dell'actor
++ icona per tipo + testo localizzato + tempo relativo), segna tutto letto (badge
+via), chiudi cliccando fuori/Esc; ogni riga porta al design o al profilo. Helper
+client features/social/notifications.ts (fetch/count/read/link/timeAgo).
+i18n +8 chiavi notif.* (con {name}/{title}) in tutti i 32 file (7 lingue proprie).
+
+**TEST — nota importante:** la /dashboard è protetta da protectServer() e il DB
+Neon non è raggiungibile in sandbox → impossibile testare la campanella IN SITU.
+Creata rotta-arnese `/dev/notif-preview` (client, `notFound()` in produzione come
+la già esistente /dev/dashboard-preview) che monta solo la campanella. Test sul
+server DEV (non prod: le rotte /dev sono 404 in prod) con endpoint notifiche
+mockati.
+
+Verifica: tsc 0, build ok, Playwright 12/12 (badge=3, pannello 4 voci, testi
+localizzati per tutti e 4 i tipi, segna-letto→badge via, click→/d/<id>, stato
+vuoto). Migrate v12 in produzione (tables contiene "notification").
+PROSSIMO (come da sequenza di Marco): rifiniture S1 (badge "Pubblico" sulle card
+dashboard, OpenGraph SSR per /d e /u), poi la PIPETTA editor. Restano gli altri
+pezzi S4 (hashtag/ricerca, raccolte, classifica, messaggi privati).

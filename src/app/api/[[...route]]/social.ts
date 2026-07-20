@@ -56,6 +56,56 @@ const markLiked = async (
   }
 };
 
+// ── NOTIFICHE (S4): inserisce una notifica per il DESTINATARIO. "Fire and
+// forget": mai a se stessi, e ogni errore è ingoiato — se la tabella non è
+// migrata o il DB tossisce, l'azione vera (like/segui/commento) NON si rompe.
+const notify = async (opts: {
+  userId: string | null | undefined; // destinatario
+  type: "follow" | "like" | "comment" | "friend_request" | "friend_accept";
+  actorId: string;
+  targetId?: string | null;
+  meta?: string | null;
+}): Promise<void> => {
+  try {
+    if (!opts.userId || opts.userId === opts.actorId) return; // mai a se stessi
+    await db.execute(sql`
+      INSERT INTO "notification" ("id", "userId", "type", "actorId", "targetId", "meta")
+      VALUES (${crypto.randomUUID()}, ${opts.userId}, ${opts.type},
+              ${opts.actorId}, ${opts.targetId ?? null}, ${opts.meta ?? null})
+    `);
+  } catch {
+    /* la campanella non deve MAI far fallire l'azione */
+  }
+};
+
+// il proprietario di un design pubblico, dato il projectId (per il like) o
+// l'id del public_design (per il commento). Ritorna { userId, designId, title }
+// o null. Resiliente.
+const publicDesignOwner = async (
+  by: "projectId" | "id",
+  value: string,
+): Promise<{ userId: string; designId: string; title: string } | null> => {
+  try {
+    const r: any =
+      by === "projectId"
+        ? await db.execute(sql`
+            SELECT "id", "userId", "title" FROM "public_design"
+            WHERE "projectId" = ${value} LIMIT 1`)
+        : await db.execute(sql`
+            SELECT "id", "userId", "title" FROM "public_design"
+            WHERE "id" = ${value} LIMIT 1`);
+    const row = rowsOf(r)[0];
+    if (!row) return null;
+    return {
+      userId: String(row.userId),
+      designId: String(row.id),
+      title: String(row.title ?? ""),
+    };
+  } catch {
+    return null;
+  }
+};
+
 // conteggi follower/seguiti + stato "lo seguo?" / "sono io?". Resiliente:
 // se la tabella follow non è migrata, zeri e false (il profilo resta intero).
 const followStats = async (
@@ -379,6 +429,15 @@ const app = new Hono()
           ON CONFLICT ("userId", "projectId") DO NOTHING
         `);
         const likeCount = await recount(projectId);
+        const owner = await publicDesignOwner("projectId", projectId);
+        if (owner)
+          await notify({
+            userId: owner.userId,
+            type: "like",
+            actorId: id,
+            targetId: owner.designId,
+            meta: owner.title,
+          });
         return c.json({ ok: true, liked: true, likeCount });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -434,6 +493,7 @@ app.post(
         ON CONFLICT ("followerId", "followingId") DO NOTHING
       `);
       logActivity(me, "user.follow", target, handle);
+      await notify({ userId: target, type: "follow", actorId: me });
       return c.json({
         ok: true,
         following: true,
@@ -501,6 +561,7 @@ app.post(
             WHERE "id" = ${row.id}
           `);
           logActivity(me, "friend.accept", target, handle);
+          await notify({ userId: target, type: "friend_accept", actorId: me });
           return c.json({ ok: true, friendStatus: "friends" });
         }
         return c.json({ ok: true, friendStatus: "pending_out" });
@@ -510,6 +571,7 @@ app.post(
         VALUES (${crypto.randomUUID()}, ${me}, ${target}, 'pending')
       `);
       logActivity(me, "friend.request", target, handle);
+      await notify({ userId: target, type: "friend_request", actorId: me });
       return c.json({ ok: true, friendStatus: "pending_out" });
     } catch {
       return c.json({ error: "unavailable" }, 503);
@@ -680,6 +742,15 @@ app.post(
       `);
       const comment = { ...(rowsOf(r)[0] ?? {}), mine: true };
       logActivity(me, "comment.add", designId, text.slice(0, 60));
+      const owner = await publicDesignOwner("id", designId);
+      if (owner)
+        await notify({
+          userId: owner.userId,
+          type: "comment",
+          actorId: me,
+          targetId: owner.designId,
+          meta: text.slice(0, 80),
+        });
       return c.json({ ok: true, comment });
     } catch {
       return c.json({ error: "unavailable" }, 503);
@@ -742,5 +813,59 @@ async function recount(projectId: string): Promise<number> {
   `);
   return n;
 }
+
+// ── NOTIFICHE (S4): la campanella. Lista (con dati dell'actor), conteggio
+// non lette (badge), e "segna tutte lette". Tutte richiedono il login;
+// resilienti (se la tabella non è migrata tornano vuoto, mai crash).
+app.get("/notifications", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  try {
+    const r: any = await db.execute(sql`
+      SELECT n."id", n."type", n."targetId", n."meta", n."read",
+             to_char(n."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+             u."name" AS "actorName", u."handle" AS "actorHandle",
+             u."image" AS "actorImage"
+      FROM "notification" n
+      LEFT JOIN "user" u ON u."id" = n."actorId"
+      WHERE n."userId" = ${me}
+      ORDER BY n."createdAt" DESC
+      LIMIT 50
+    `);
+    const notifications = rowsOf(r).map((x) => ({ ...x, read: !!x.read }));
+    const unread = notifications.filter((x) => !x.read).length;
+    return c.json({ notifications, unread });
+  } catch {
+    return c.json({ notifications: [], unread: 0 });
+  }
+});
+
+app.get("/notifications/count", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ unread: 0 });
+  try {
+    const r: any = await db.execute(sql`
+      SELECT COUNT(*)::int AS "n" FROM "notification"
+      WHERE "userId" = ${me} AND "read" = false
+    `);
+    return c.json({ unread: Number(rowsOf(r)[0]?.n ?? 0) });
+  } catch {
+    return c.json({ unread: 0 });
+  }
+});
+
+app.post("/notifications/read", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  try {
+    await db.execute(sql`
+      UPDATE "notification" SET "read" = true
+      WHERE "userId" = ${me} AND "read" = false
+    `);
+    return c.json({ ok: true });
+  } catch {
+    return c.json({ error: "unavailable" }, 503);
+  }
+});
 
 export default app;

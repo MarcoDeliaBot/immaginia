@@ -1,0 +1,236 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SOCIAL S4 — la CAMPANELLA in navbar. Mostra un pallino col numero di notifiche
+// non lette; al clic apre un pannello con l'elenco (chi ha fatto cosa, quando) e
+// segna tutto come letto (il badge sparisce). Ogni riga è cliccabile e porta al
+// design o al profilo di chi ha agito. Poll leggero ogni 60s per il conteggio.
+// Vive nell'area /dashboard (utente loggato): da sloggato resta muta (0).
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Bell, Heart, MessageCircle, UserPlus, Users, Check } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+import {
+  Notification,
+  NotifType,
+  fetchNotifications,
+  fetchUnreadCount,
+  markAllRead,
+  notifLink,
+  timeAgo,
+} from "@/features/social/notifications";
+
+const ICON: Record<NotifType, typeof Bell> = {
+  follow: UserPlus,
+  like: Heart,
+  comment: MessageCircle,
+  friend_request: Users,
+  friend_accept: Check,
+};
+const ICON_COLOR: Record<NotifType, string> = {
+  follow: "text-sky-500",
+  like: "text-red-500",
+  comment: "text-violet-500",
+  friend_request: "text-amber-500",
+  friend_accept: "text-emerald-500",
+};
+
+export const NotificationBell = () => {
+  const { t, lang } = useI18n();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [unread, setUnread] = useState(0);
+  const [items, setItems] = useState<Notification[]>([]);
+  const [loading, setLoading] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+
+  // conteggio al montaggio + poll leggero ogni 60s
+  useEffect(() => {
+    let alive = true;
+    const tick = async () => {
+      const n = await fetchUnreadCount();
+      if (alive) setUnread(n);
+    };
+    tick();
+    const iv = setInterval(tick, 60000);
+    return () => {
+      alive = false;
+      clearInterval(iv);
+    };
+  }, []);
+
+  // chiudi cliccando fuori o con Esc
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (wrap.current && !wrap.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const toggle = useCallback(async () => {
+    const next = !open;
+    setOpen(next);
+    if (next) {
+      setLoading(true);
+      const { notifications, unread: u } = await fetchNotifications();
+      setItems(notifications);
+      setLoading(false);
+      // aprendo il pannello, tutto diventa "letto"
+      if (u > 0) {
+        setUnread(0);
+        void markAllRead();
+      }
+    }
+  }, [open]);
+
+  const label = useCallback(
+    (n: Notification): string => {
+      const name =
+        n.actorName ?? (n.actorHandle ? `@${n.actorHandle}` : t("notif.someone"));
+      const title = n.meta ?? "";
+      switch (n.type) {
+        case "follow":
+          return t("notif.follow", { name });
+        case "like":
+          return t("notif.like", { name, title });
+        case "comment":
+          return t("notif.comment", { name, title });
+        case "friend_request":
+          return t("notif.friend_request", { name });
+        case "friend_accept":
+          return t("notif.friend_accept", { name });
+        default:
+          return name;
+      }
+    },
+    [t],
+  );
+
+  const openItem = useCallback(
+    (n: Notification) => {
+      setOpen(false);
+      router.push(notifLink(n));
+    },
+    [router],
+  );
+
+  return (
+    <div className="relative" ref={wrap}>
+      <button
+        type="button"
+        data-testid="notif-bell"
+        onClick={toggle}
+        aria-label={t("notif.title")}
+        className="relative size-10 rounded-full grid place-items-center text-slate-600 hover:bg-slate-100 transition"
+      >
+        <Bell className="size-5" />
+        {unread > 0 && (
+          <span
+            data-testid="notif-badge"
+            className="absolute -top-0.5 -right-0.5 min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold grid place-items-center tabular-nums ring-2 ring-white"
+          >
+            {unread > 9 ? "9+" : unread}
+          </span>
+        )}
+      </button>
+
+      {open && (
+        <div
+          data-testid="notif-panel"
+          className="absolute right-0 mt-2 w-[360px] max-w-[92vw] rounded-2xl border bg-white shadow-xl overflow-hidden z-50"
+        >
+          <div className="px-4 py-3 border-b flex items-center gap-2">
+            <Bell className="size-4 text-primary" />
+            <span className="text-[15px] font-semibold text-slate-900">
+              {t("notif.title")}
+            </span>
+          </div>
+
+          <div className="max-h-[420px] overflow-auto">
+            {loading ? (
+              <div className="py-10 text-center text-[14px] text-muted-foreground">
+                …
+              </div>
+            ) : items.length === 0 ? (
+              <p
+                data-testid="notif-empty"
+                className="py-10 px-4 text-center text-[14px] text-muted-foreground"
+              >
+                {t("notif.empty")}
+              </p>
+            ) : (
+              <ul>
+                {items.map((n) => {
+                  const Icon = ICON[n.type] ?? Bell;
+                  return (
+                    <li key={n.id}>
+                      <button
+                        type="button"
+                        data-testid="notif-item"
+                        data-read={n.read ? "1" : "0"}
+                        onClick={() => openItem(n)}
+                        className={cn(
+                          "w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-slate-50 transition border-b last:border-b-0",
+                          !n.read && "bg-primary/5",
+                        )}
+                      >
+                        <span className="relative shrink-0">
+                          {n.actorImage ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={n.actorImage}
+                              alt=""
+                              className="size-9 rounded-full object-cover"
+                            />
+                          ) : (
+                            <span className="size-9 rounded-full bg-primary/15 text-primary text-[14px] font-semibold grid place-items-center">
+                              {(n.actorName ?? n.actorHandle ?? "?")
+                                .slice(0, 1)
+                                .toUpperCase()}
+                            </span>
+                          )}
+                          <span
+                            className={cn(
+                              "absolute -bottom-0.5 -right-0.5 size-4 rounded-full bg-white grid place-items-center",
+                              ICON_COLOR[n.type],
+                            )}
+                          >
+                            <Icon className="size-3" />
+                          </span>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-[14px] text-slate-800 leading-snug">
+                            {label(n)}
+                          </span>
+                          <span className="block text-[12px] text-muted-foreground mt-0.5">
+                            {timeAgo(n.createdAt, lang)}
+                          </span>
+                        </span>
+                        {!n.read && (
+                          <span className="mt-1 size-2 rounded-full bg-primary shrink-0" />
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

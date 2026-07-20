@@ -1007,4 +1007,12 @@ export const fr: Record<TranslationKey, string> = {
   "social.comment.report": "Signaler",
   "social.comment.reported": "Signalé — merci, nous allons y jeter un œil",
   "social.comment.failed": "Impossible de publier votre commentaire",
+  "notif.title": "Notifications",
+  "notif.empty": "Aucune notification pour l'instant",
+  "notif.someone": "Quelqu'un",
+  "notif.follow": "{name} s'est abonné à vous",
+  "notif.like": "{name} a aimé «{title}»",
+  "notif.comment": "{name} a commenté «{title}»",
+  "notif.friend_request": "{name} vous a envoyé une demande d'ami",
+  "notif.friend_accept": "{name} a accepté votre demande d'ami",
 };

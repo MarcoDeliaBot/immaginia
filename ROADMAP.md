@@ -17,12 +17,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
-> **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 LIVE** — profili `/u/<handle>`,
-> galleria `/gallery`, Pubblica, mi piace, segui, amicizia, feed
-> (Seguiti/Scopri), "Usa come modello" + pagina `/d/<id>`, commenti +
-> segnalazioni + coda moderazione /admin. **PROSSIMO: Fase S4** (notifiche
-> campanella, hashtag/ricerca, raccolte, classifica, messaggi privati) —
-> dettagli in "⭐ IMMAGINIA SOCIAL".
+> **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 + 🟡 S4 avviata** — profili
+> `/u/<handle>`, galleria `/gallery`, Pubblica, mi piace, segui, amicizia,
+> feed, "Usa come modello" + `/d/<id>`, commenti + moderazione, e ora la
+> **campanella notifiche** (S4, tabella notification). **PROSSIMO in S4:**
+> hashtag/ricerca, raccolte, classifica, messaggi privati — poi rifiniture
+> S1 e pipetta editor. Dettagli in "⭐ IMMAGINIA SOCIAL".
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
@@ -287,13 +287,14 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ commenti sotto il design pubblico (tabella design_comment, migrate v11)
     con segnalazione (comment_report) e cancellazione (autore/admin) — LIVE
   · ✅ coda "Commenti segnalati" nel pannello /admin (Rimuovi / Ignora) — LIVE
-- ⬜ **S4 — Notifiche & community**
-  · notifiche in-app (ti ha seguito / mi piace / commento / richiesta
-    amicizia accettata) — campanella in navbar
-  · hashtag/categorie + ricerca dei design pubblici
-  · raccolte/board personali (salva i design altrui, alla Pinterest)
-  · classifica settimanale ("i più amati della settimana")
-  · DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
+- 🟡 **S4 — Notifiche & community** ← IN CORSO
+  · ✅ notifiche in-app (ti ha seguito / mi piace / commento / richiesta +
+    accettazione amicizia) — **campanella in navbar** (tabella notification,
+    migrate v12) — LIVE
+  · ⬜ hashtag/categorie + ricerca dei design pubblici
+  · ⬜ raccolte/board personali (salva i design altrui, alla Pinterest)
+  · ⬜ classifica settimanale ("i più amati della settimana")
+  · ⬜ DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
 
 **Regole non negoziabili:**
   · PRIVACY: tutto nasce PRIVATO; pubblico SOLO con gesto esplicito;
