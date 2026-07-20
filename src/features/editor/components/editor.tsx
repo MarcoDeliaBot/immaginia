@@ -314,11 +314,15 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
       .catch(() => {});
   }, [editor?.canvas]);
 
-  // Hook di test (solo sviluppo): espone editor e fabric agli script
-  // Playwright (anche il builder dei template built-in). In produzione
-  // NODE_ENV è inlined a "production" → ramo morto, eliminato.
+  // Hook di test: disponibile in sviluppo e nel build isolato di GitHub
+  // Actions. Vercel non imposta NEXT_PUBLIC_E2E, quindi nel prodotto il ramo
+  // resta morto e l'editor non viene esposto su window.
   useEffect(() => {
-    if (process.env.NODE_ENV === "development" && editor) {
+    if (
+      (process.env.NODE_ENV === "development" ||
+        process.env.NEXT_PUBLIC_E2E === "true") &&
+      editor
+    ) {
       (window as any).__ed = editor;
       (window as any).__fabric = fabric;
       (window as any).__shrink = shrinkDataUrl;

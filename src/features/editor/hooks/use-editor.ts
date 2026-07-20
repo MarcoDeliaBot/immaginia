@@ -146,6 +146,55 @@ function setupRotationControl() {
 }
 setupRotationControl();
 
+// Le linee con terminali sono gruppi composti da un tratto (stroke),
+// eventuali punte/barre (stroke) e marcatori pieni (fill). Per l'utente sono
+// però un solo elemento cromatico: il comando Colore deve aggiornarli tutti,
+// senza riempire i marcatori outline che devono restare bianchi.
+const isStyledLine = (object: fabric.Object): object is fabric.Group =>
+  object.type === "group" && object.name === "styled-line";
+
+const recolorStyledLine = (group: fabric.Group, value: string) => {
+  group.forEachObject((child) => {
+    const stroke = child.get("stroke");
+    const fill = child.get("fill");
+    const hasStroke =
+      typeof stroke === "string" &&
+      stroke.trim() !== "" &&
+      stroke !== "transparent";
+
+    if (hasStroke) {
+      child.set({ stroke: value });
+    } else if (
+      typeof fill === "string" &&
+      fill.trim() !== "" &&
+      fill !== "transparent"
+    ) {
+      // Cerchi/quadrati/rombi pieni non hanno stroke: cambia il loro fill.
+      child.set({ fill: value });
+    }
+    child.dirty = true;
+  });
+
+  // Il fill del Group non viene disegnato da Fabric, ma conserva il colore
+  // corrente per picker, toolbar e serializzazione del progetto.
+  group.set({ fill: value });
+  group.dirty = true;
+};
+
+const getStyledLineColor = (group: fabric.Group): string | null => {
+  for (const child of group.getObjects()) {
+    const stroke = child.get("stroke");
+    if (typeof stroke === "string" && stroke.trim() && stroke !== "transparent") {
+      return stroke;
+    }
+    const fill = child.get("fill");
+    if (typeof fill === "string" && fill.trim() && fill !== "transparent") {
+      return fill;
+    }
+  }
+  return null;
+};
+
 // Ricostruisce la catena filtri di un'immagine: preset + regolazioni live.
 // Persistenza gratis: Fabric serializza `filters` da solo nel JSON.
 const rebuildImageFilters = (image: fabric.Image) => {
@@ -2019,6 +2068,10 @@ const buildEditor = ({
     changeFillColor: (value: string) => {
       setFillColor(value);
       canvas.getActiveObjects().forEach((object) => {
+        if (isStyledLine(object)) {
+          recolorStyledLine(object, value);
+          return;
+        }
         // i gruppi (es. icone SVG) vanno colorati figlio per figlio
         if (object.type === "group") {
           (object as fabric.Group).forEachObject((child) =>
@@ -2034,6 +2087,10 @@ const buildEditor = ({
     changeStrokeColor: (value: string) => {
       setStrokeColor(value);
       canvas.getActiveObjects().forEach((object) => {
+        if (isStyledLine(object)) {
+          recolorStyledLine(object, value);
+          return;
+        }
         // Text types don't have stroke
         if (isTextType(object.type)) {
           object.set({ fill: value });
@@ -2450,7 +2507,11 @@ const buildEditor = ({
       const parts = [line, start.obj, end.obj].filter(
         Boolean,
       ) as fabric.Object[];
-      const group = new fabric.Group(parts, { name: "styled-line" });
+      const group = new fabric.Group(parts, {
+        name: "styled-line",
+        // metadato cromatico usato da toolbar/picker; il Group non lo rende
+        fill: color,
+      });
       group.set({ left: 120, top: 120 });
       addToCanvas(group);
     },
@@ -2984,6 +3045,10 @@ const buildEditor = ({
         return fillColor;
       }
 
+      if (isStyledLine(selectedObject)) {
+        return getStyledLineColor(selectedObject) ?? fillColor;
+      }
+
       const value = selectedObject.get("fill") || fillColor;
 
       // Gradienti e pattern sono OGGETTI: i pannelli si aspettano una
@@ -3025,6 +3090,10 @@ const buildEditor = ({
 
       if (!selectedObject) {
         return strokeColor;
+      }
+
+      if (isStyledLine(selectedObject)) {
+        return getStyledLineColor(selectedObject) ?? strokeColor;
       }
 
       const value = selectedObject.get("stroke") || strokeColor;

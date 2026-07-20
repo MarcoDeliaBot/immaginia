@@ -3330,3 +3330,17 @@ il peer opzionale `^7.0.7` ancora dichiarato da Auth.js 5 beta. Nodemailer 7 ha
 però advisory senza fix: resta quindi Nodemailer 9.0.3 e la sola eccezione è
 registrata in `.npmrc` (`legacy-peer-deps=true`), applicata in modo identico da
 sviluppo, GitHub Actions e Vercel. La CI usa comunque il comando pulito `npm ci`.
+
+## Fatto (20/7, novantaquattresima) — FIX COLORE LINEE COMPOSTE
+Bug segnalato da Marco con screenshot: cambiando da nero ad arancione una linea
+con due terminali, diventavano arancioni soltanto parti delle punte mentre il
+tratto centrale restava nero. Causa: l'elemento è un Group Fabric composto da
+parti che usano `stroke` e parti che usano `fill`; il pannello Colore aggiornava
+solo il fill dei figli. Ora `styled-line` è trattato come un unico elemento
+cromatico: tratto, punte, barre e marcatori pieni cambiano insieme, mentre i
+marcatori outline conservano correttamente l'interno bianco. Anche picker e
+serializzazione mantengono il colore reale. Aggiunto E2E dedicato alla CI:
+doppia freccia, terminali pieni e terminali outline, **7/7 verifiche**.
+Durante la verifica sul build ottimizzato Ã¨ stato corretto anche il menu utente:
+se una sessione parziale non contiene il nome, usa email o `?` senza mandare in
+errore l'intero editor.
