@@ -1782,6 +1782,53 @@ const buildEditor = ({
         },
       );
     },
+    // ── LIVELLI MAGICI (auto): l'immagine attiva viene sostituita da DUE
+    // livelli alla SUA stessa posizione/scala/rotazione — "Sfondo" (sotto,
+    // ricostruito senza il soggetto) e "Soggetto" (sopra, scontornato). I due
+    // hanno le stesse dimensioni naturali dell'originale → si sovrappongono
+    // esatti. Da quel momento si spostano/modificano separatamente. ──────────
+    replaceWithLayers: (backgroundUrl: string, subjectUrl: string) => {
+      const original = canvas.getActiveObject() as fabric.Image | undefined;
+      if (!original || original.type !== "image") return;
+      const geom = {
+        left: original.left,
+        top: original.top,
+        scaleX: original.scaleX,
+        scaleY: original.scaleY,
+        angle: original.angle,
+        flipX: original.flipX,
+        flipY: original.flipY,
+        originX: original.originX,
+        originY: original.originY,
+      };
+      const index = canvas.getObjects().indexOf(original);
+      const opts = { crossOrigin: "anonymous" as const };
+      fabric.Image.fromURL(
+        backgroundUrl,
+        (bg) => {
+          bg.set(geom as any);
+          fabric.Image.fromURL(
+            subjectUrl,
+            (subj) => {
+              subj.set(geom as any);
+              canvas.remove(original);
+              canvas.add(bg);
+              canvas.add(subj);
+              // rimetti la coppia dov'era l'originale (sopra il foglio)
+              if (index >= 0) {
+                canvas.moveTo(bg, index);
+                canvas.moveTo(subj, index + 1);
+              }
+              canvas.setActiveObject(subj);
+              canvas.renderAll();
+              save();
+            },
+            opts,
+          );
+        },
+        opts,
+      );
+    },
     delete: () => {
       // gli elementi bloccati non si eliminano (prima sbloccali)
       canvas

@@ -17,6 +17,7 @@ import {
   AlignRight,
   Trash,
   SquareSplitHorizontal,
+  Layers,
   Wand2,
   Copy,
   Group,
@@ -414,6 +415,21 @@ export const Toolbar = ({
               )}
             >
               <SquareSplitHorizontal className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      )}
+      {isImage && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label={t("magicLayers.title")} side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => onChangeActiveTool("magic-layers")}
+              size="icon"
+              variant="ghost"
+              data-testid="toolbar-magic-layers"
+              className={cn(activeTool === "magic-layers" && "bg-gray-100")}
+            >
+              <Layers className="size-4" />
             </Button>
           </Hint>
         </div>

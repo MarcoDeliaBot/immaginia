@@ -24,6 +24,13 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 > e **messaggi privati tra amici** (/messages + busta in navbar). Rifiniture
 > S1 fatte (badge Pubblico, OpenGraph, perf thumbs) + pipetta editor.
 > Dettagli in "⭐ IMMAGINIA SOCIAL".
+>
+> **EDITOR (20/7): ✅ LIVELLI MAGICI** — il "wow" dell'editor: un clic scompone
+> l'immagine in **Soggetto** scontornato + **Sfondo** ricostruito, due livelli
+> separati e modificabili singolarmente. Tutto **gratis e nel browser** (MODNet
+> per lo scontorno + Gomma Magica per lo sfondo, nessuna chiave). Pulsante in
+> toolbar con l'immagine selezionata + pannello con avanzamento. E2E dedicato
+> in CI, **10/10 verifiche**.
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
@@ -160,6 +167,17 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   nel pannello Gomma — scarabocchi l'oggetto, la selezione cresce da sola
   (àncora al colore dominante), l'oggetto diventa livello mobile e il buco
   si richiude. V3: SlimSAM quando avremo il modello.
+- ✅ **#76 LIVELLI MAGICI (auto, un clic)** (20/7): il "wow" dell'editor.
+  Un clic sull'immagine attiva la scompone in DUE livelli separati e
+  modificabili — **Soggetto** scontornato (sopra) + **Sfondo** ricostruito
+  senza il soggetto (sotto) — alla stessa posizione/scala/rotazione. Motori
+  già nostri e gratis: MODNet (`removeBackground`) per il soggetto + Gomma
+  Magica (`inpaintMasked`) per lo sfondo; se l'inpaint non basta, l'originale
+  fa da sfondo (mai vicolo cieco). `editor.replaceWithLayers`, pulsante in
+  toolbar + pannello con avanzamento, 9 chiavi i18n × 32 lingue. E2E dedicato
+  in CI (verifica diretta di `replaceWithLayers`, MODNet gira via CDN):
+  **10/10**. Differisce da #76-V2 (Magic Grab a pennello): qui è automatico
+  e produce soggetto E sfondo insieme.
 - ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
   gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
   🔶 traduzione da validare sul live (in sandbox niente chiavi)

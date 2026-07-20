@@ -3344,3 +3344,35 @@ doppia freccia, terminali pieni e terminali outline, **7/7 verifiche**.
 Durante la verifica sul build ottimizzato Ã¨ stato corretto anche il menu utente:
 se una sessione parziale non contiene il nome, usa email o `?` senza mandare in
 errore l'intero editor.
+
+## Fatto (20/7, novantacinquesima) — LIVELLI MAGICI (il "wow" dell'editor)
+Un clic e l'immagine si scompone in DUE livelli separati, modificabili
+singolarmente: **Soggetto** (scontornato) sopra, **Sfondo** (ricostruito senza
+il soggetto) sotto. I due nascono con la stessa posizione, scala e rotazione
+dell'originale: si sovrappongono esatti, poi l'utente li sposta/modifica come
+vuole (spostare il soggetto, sfocare lo sfondo, cambiare colore, ecc.).
+
+Come funziona, tutto **gratis e nel browser** (nessuna chiave, nessun server):
+- Scontorno del soggetto con **MODNet** (transformers.js) — la stessa `removeBackground`
+  già usata da "Rimuovi sfondo".
+- Sfondo ricostruito con la **Gomma Magica** (`inpaintMasked`, diffusione locale):
+  dalla maschera del soggetto si "riempie" l'area lasciata scoperta. Se la
+  ricostruzione fallisce, si usa l'originale come sfondo — la scomposizione
+  riesce comunque, mai un vicolo cieco.
+
+Aggiunti: `editor.replaceWithLayers(sfondo, soggetto)` (sostituisce l'immagine
+attiva con la coppia di livelli, preservandone la geometria e mettendo il
+Soggetto sopra e selezionato), il pulsante in toolbar (icona Livelli, appare
+con un'immagine selezionata) e il pannello `magic-layers-sidebar` con stati di
+avanzamento ("Separo il soggetto…", "Ricostruisco lo sfondo…"). 9 chiavi i18n
+× 32 lingue.
+
+Test: E2E dedicato (`test:e2e:magic-layers`, aggiunto alla CI Quality). Poiché
+MODNet gira via CDN (bloccata in CI/sandbox), il test verifica DIRETTAMENTE il
+cuore dell'operazione — `replaceWithLayers` via `window.__ed` con sfondo+soggetto
+finti — e il bottone/pannello in toolbar: **10/10 verifiche**.
+
+RISULTATO: `npm run check` verde (typecheck, lint **0 warning**, build
+produzione completa). Suite E2E completa contro il **server di produzione**
+(come la CI): editor **10/10 + 7/7**, Social S4 **8+9+11+13+13** — **nessuna
+regressione**. Da spedire su main → deploy Vercel automatico.

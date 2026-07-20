@@ -193,6 +193,7 @@ export type ActiveTool =
   | "settings"
   | "ai"
   | "remove-bg"
+  | "magic-layers"
   | "magic-eraser"
   | "layers"
   | "qr"
@@ -435,6 +436,8 @@ export interface Editor {
   onPaste: () => void;
   changeImageFilter: (value: string) => void;
   addImage: (value: string) => void;
+  /** Livelli Magici: sostituisce l'immagine attiva con Sfondo + Soggetto */
+  replaceWithLayers: (backgroundUrl: string, subjectUrl: string) => void;
   delete: () => void;
   changeFontSize: (value: number) => void;
   getActiveFontSize: () => number;
