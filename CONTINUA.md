@@ -3131,8 +3131,23 @@ GET vengono messi in cache statica di default**; il nostro [[...route]] non
 dichiarava di essere dinamico, quindi Vercel serviva risposte vecchie (pre-S2).
 Non si notava perché i test usano API mockate e la galleria ha pochi design.
 FIX: `export const dynamic = "force-dynamic"` in src/app/api/[[...route]]/route.ts
-→ tutte le rotte API sempre fresche (giusto: sono dati DB/sessione). Migrate
-restava fresco perché lo interrogo sempre con &v=N diverso. Verificato dopo il
-deploy: /explore e /leaderboard ora includono authorHandle/liked/weekLikes.
+→ tutte le rotte API sempre fresche (giusto: sono dati DB/sessione).
+
+⚠️ STATO VERIFICA PROD (NON ancora confermato — da riprendere): dopo aver pushato
+il fix (41e5eec) + un marker `generatedAt` nella risposta /leaderboard (d2e92b0),
+in ~13 min il deploy NON risultava attivo: su immaginia.vercel.app il marker
+`generatedAt` è ASSENTE e /explore, /leaderboard servono ANCORA la forma vecchia
+(niente authorHandle/liked/weekLikes), MENTRE /api/admin/migrate è fresco (v12,
+"notification" presente). Contraddizione: stesso [[...route]], migrate fresco ma
+i GET /social serviti da una CACHE stantia (Full Route Cache prerenderata) che
+non si invalida. I miei commit 5030348/41e5eec/d2e92b0 sembrano NON essere il
+deploy live (auto-deploy Vercel in coda/bloccato o build fallita — non
+verificabile dal sandbox, serve la dashboard).
+DA FARE (Marco o prossima sessione): 1) Vercel → Deployments: controllare che
+l'ultimo commit (d2e92b0) sia "Ready/Production"; se è in coda/errore, è quella
+la causa. 2) "Redeploy" con **Clear build cache**. 3) Verificare che
+https://immaginia.vercel.app/api/social/leaderboard contenga "weekLikes" e
+"generatedAt". Il CODICE è corretto e testato in locale (Playwright 9/9); manca
+solo la conferma in produzione, legata al deploy/cache.
 PROSSIMO in S4: hashtag/ricerca dei design, raccolte alla Pinterest, messaggi
 privati (sopra l'amicizia).
