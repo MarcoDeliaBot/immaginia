@@ -1,0 +1,50 @@
+# Test end-to-end (Playwright)
+
+Suite di test E2E scritti durante lo sviluppo in Cowork. Ogni file è
+autonomo (`node e2e/test-<nome>.mjs`), lancia Chromium con Playwright e
+verifica un pezzo di prodotto. La maggior parte **mocka le API** con
+`page.route(...)`, così girano senza toccare il database vero.
+
+## Setup (una volta)
+
+```bash
+npm install -D playwright        # o: npm i -D playwright
+npx playwright install chromium  # scarica il browser
+```
+
+Il percorso del browser è portabile: di default usano il Chromium di
+Playwright. Per forzare un binario specifico (es. nel sandbox Cowork):
+
+```bash
+export CHROMIUM_PATH=/opt/pw-browsers/chromium   # opzionale
+```
+
+## Come si eseguono
+
+1. Avvia l'app su `http://localhost:3000` in un terminale:
+   ```bash
+   npm run build && npm run start     # server di PRODUZIONE (più stabile)
+   #   oppure, per i test che usano le rotte /dev/*:
+   npm run dev                        # server di SVILUPPO (NODE_ENV=development)
+   ```
+2. In un altro terminale, lancia il test che ti interessa:
+   ```bash
+   node e2e/test-s4-notif.mjs
+   node e2e/test-s3b.mjs
+   # ... ecc.
+   ```
+
+Un test stampa `✅`/`❌` per ogni controllo e `RISULTATO: N ok, M falliti`;
+esce con codice ≠ 0 se qualcosa fallisce.
+
+## Note importanti
+
+- **Rotte-arnese `/dev/*`** (es. `test-s4-notif` → `/dev/notif-preview`,
+  `test-s1-badge` → `/dev/dashboard-preview`, `test-eyedropper` →
+  `/dev/color-preview`): rendono SOLO col server `npm run dev`
+  (`NODE_ENV=development`); in produzione quelle pagine sono 404 apposta.
+- I test che colpiscono pagine pubbliche reali (`/d/<id>`, `/gallery`,
+  `/u/<handle>`) girano bene anche sul server di produzione locale.
+- Sono nati in un sandbox dove il DB Neon non era raggiungibile: per questo
+  mockano le API. In locale, con un vero `.env`, puoi anche testare contro
+  dati veri, ma valuta di usare un branch di sviluppo del DB su Neon.

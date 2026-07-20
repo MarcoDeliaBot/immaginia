@@ -1,0 +1,92 @@
+# Immaginia — memoria di progetto (CLAUDE.md)
+
+> Questo file lo legge Claude Code a ogni avvio. È il "bigliettino" del progetto.
+> Per la storia COMPLETA e aggiornata leggi sempre **`CONTINUA.md`** (diario) e
+> **`ROADMAP.md`** (fatto / da fare) PRIMA di toccare qualsiasi cosa.
+
+## Regole di lavoro (permanenti, non negoziabili)
+1. **Rispondi in italiano.**
+2. **Un task alla volta, con verifica.** Prima di dire "fatto": `npx tsc --noEmit`
+   pulito → `npm run build` ok → test Playwright pertinente verde. Niente è
+   finito senza verifica.
+3. **Mai arrendersi, non lasciare nulla di intentato**: cura ogni dettaglio.
+4. **UX prima di tutto** e **testi UI GRANDI e leggibili** (titoli ≥14px, righe
+   ≥13–15px; mai micro-testo). "Se la vedi, la legge."
+5. **Aggiorna `CONTINUA.md` (nuova voce datata) + `ROADMAP.md` a OGNI blocco.**
+6. **Deploy**: push su `main` → Vercel fa il deploy automatico. Il remoto è la
+   fonte di verità.
+7. **Solo strumenti/AI gratuiti.** Licenze: MIT/Apache/BSD = codice riusabile;
+   GPL/AGPL/CC-NC = solo ispirazione, mai copiare codice.
+
+## Cos'è
+**Immaginia** (www.immaginia.com) — un "Canva gratuito": editor grafico web
+facile + strumenti pro + AI integrata, con un layer **social** (profili pubblici,
+galleria, pubblica/usa-come-modello, like, segui, amicizia, commenti, notifiche).
+Proprietario: Marco (superuser: `marco.delia@gmail.com`).
+
+## Stack
+Next.js 14.2.4 (App Router) · React 18 · TypeScript · Fabric.js 5.3 ·
+**Hono** per l'API (`src/app/api/[[...route]]/route.ts` monta i moduli:
+`social.ts`, `admin.ts`, …) · **Drizzle + Neon Postgres** · NextAuth v5 ·
+font self-hosted `@fontsource/*` · Tailwind/shadcn. Nato con `bun` (ma `npm` va).
+
+## Comandi
+```bash
+npm install                 # dipendenze (o bun install)
+cp .env.example .env        # poi riempi i segreti (vedi sotto)
+npm run dev                 # sviluppo su http://localhost:3000
+npm run build && npm run start   # build+server di produzione (più stabile)
+npx tsc --noEmit            # typecheck
+```
+`.env`: i valori veri (DATABASE_URL Neon, AUTH_SECRET, OAuth Google/GitHub,
+UploadThing, Replicate, Stripe, ecc.) stanno su **Vercel → Settings →
+Environment Variables**, non su GitHub.
+
+## Pattern chiave (impararli evita errori)
+- **Migrazioni DB idempotenti via endpoint**: `GET /api/admin/migrate?key=imm-setup-2026`
+  esegue `CREATE TABLE IF NOT EXISTS` / `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`
+  e torna `{ok, tables:[...]}`. Per un nuovo schema: (a) aggiungi la tabella in
+  `src/db/schema.ts` — le tabelle **nuove** sono sicure; le **colonne su tabelle
+  esistenti** (es. `user`) vanno tenute FUORI dallo schema drizzle, così il login
+  non dipende mai da una colonna appena aggiunta; (b) aggiungi un blocco `vN` nel
+  migrate + il nome nell'array `tables`; (c) dopo il deploy, chiama l'endpoint per
+  applicarla in produzione e verifica che `tables` contenga il nuovo nome.
+- **i18n (32 lingue)**: file in `src/lib/i18n/`; **`en.ts` è la fonte**
+  (`TranslationKey = keyof typeof en`). **Ogni chiave deve esistere in TUTTI i 32
+  file o `tsc` si rompe.** Aggiungi le nuove chiavi con uno script che le inserisce
+  prima dell'ancora finale (`} as const;` per en, `};` per gli altri): testo proprio
+  per it/en/es/fr/de/pt/nl, fallback EN per gli altri 25. `t(key, {param})` sostituisce
+  `{param}`.
+- **Client ↔ API Hono**: le rotte aggiunte con `app.get(...)`/`app.post(...)`
+  (statement singoli, non in catena) **non entrano nel tipo RPC** del client Hono →
+  dal client chiamale con `fetch("/api/...")` grezzo, non `client.api...`.
+- **Pagine pubbliche + OpenGraph**: `/d/[id]` e `/u/[handle]` = **wrapper server**
+  (`generateMetadata` + `export const dynamic = "force-dynamic"`) che rende un
+  **figlio client** (`*-client.tsx`). Le route `*/og-image` servono l'immagine vera
+  (i crawler social non scaricano i `data:` URL).
+- **Rotte-arnese `/dev/*`**: pagine di anteprima isolate per testare (rendono solo
+  con `NODE_ENV=development`; in produzione fanno `notFound()`).
+
+## Gotcha (dal diario — già pagati una volta)
+- **ESLint rules-of-hooks**: una funzione chiamata `useX` è trattata come hook;
+  chiamarla in un callback rompe il build. Rinominala (es. `createFromDesign`).
+- **Fabric**: nel JSON i Textbox vogliono `"styles": {}`; il campo `name` interno è
+  riservato (clip/guide/group/table/chart/vignette) → i nomi utente vanno in `label`.
+  Mai `fabric.Line` dentro gruppi stilizzati (non compensa lo `strokeWidth`).
+- **Menu Radix + Playwright**: le voci di `DropdownMenuItem` spesso non si attivano
+  coi click sintetici (chiudono il menu senza selezionare). Testa la logica a monte
+  o usa `.focus()` + `Enter`.
+- **i18n async**: il dizionario si carica dopo il mount → nei test attendi il testo
+  localizzato (waitForSelector/waitForFunction) prima di asserire.
+
+## Test
+Suite Playwright in **`e2e/`** (vedi `e2e/README.md`). Autonomi: avvia l'app su
+:3000, poi `node e2e/test-<nome>.mjs`. Mockano le API con `page.route`.
+
+## Nota ambiente (importante)
+Il progetto è stato sviluppato in **Cowork (sandbox cloud)** dove il DB Neon e la
+rete esterna erano **bloccati** → per questo molti test mockano le API e alcune
+verifiche (migrate, OG con dati veri) giravano **solo in produzione**. **Sul tuo
+computer, con un `.env` vero, queste limitazioni NON valgono**: raggiungi Neon e
+Internet normalmente. Consiglio: per non toccare i dati di produzione, crea un
+**branch di sviluppo del database su Neon** e usa quella `DATABASE_URL` in locale.

@@ -1,0 +1,188 @@
+// Turno DB (#177-180): pannello /admin, feedback online, log attività
+// (export + template), note persistenti. DB simulato con page.route
+// (Neon è irraggiungibile dalla sandbox — i mock verificano il CONTRATTO).
+import { chromium } from "playwright";
+
+const ok = [];
+const ko = [];
+const pass = (m) => { ok.push(m); console.log("  ✅", m); };
+const fail = (m) => { ko.push(m); console.log("  ❌", m); };
+const check = (cond, m) => (cond ? pass(m) : fail(m));
+
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
+
+// ════ A) PANNELLO /admin ════
+console.log("— A) pannello /admin —");
+{
+  const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+  const GOOD = "imm-setup-2026";
+  await page.route("**/api/admin/**", (route) => {
+    const url = new URL(route.request().url());
+    const keyOk = url.searchParams.get("key") === GOOD;
+    if (!keyOk) return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) });
+    if (url.pathname.endsWith("/stats"))
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, users: 7, projects: 42, feedback: 2, activity: 31 }) });
+    if (url.pathname.endsWith("/feedback"))
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [
+        { id: "f1", userId: "u123456789", email: "tizio@example.com", message: "Bellissimo, ma vorrei più font!", page: "/demo", createdAt: "2026-07-19T10:00:00Z" },
+        { id: "f2", userId: null, email: null, message: "Il glitch è fantastico", page: "/editor/abc", createdAt: "2026-07-19T09:30:00Z" },
+      ] }) });
+    if (url.pathname.endsWith("/activity"))
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [
+        { id: "a1", userId: "u123456789", action: "export.png", targetId: null, meta: null, createdAt: "2026-07-19T10:05:00Z" },
+        { id: "a2", userId: "u987654321", action: "project.create", targetId: "p1", meta: "Nuovo design", createdAt: "2026-07-19T09:00:00Z" },
+      ] }) });
+    return route.continue();
+  });
+
+  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-testid="admin-login"]', { timeout: 20000 });
+  pass("form d'ingresso visibile");
+
+  // chiave sbagliata
+  await page.fill('[data-testid="admin-key"]', "chiave-sbagliata");
+  await page.click('[data-testid="admin-enter"]');
+  await page.waitForSelector('[data-testid="admin-error"]', { timeout: 8000 });
+  check((await page.textContent('[data-testid="admin-error"]'))?.includes("Chiave sbagliata"), "chiave errata → messaggio d'errore");
+
+  // chiave giusta
+  await page.fill('[data-testid="admin-key"]', GOOD);
+  await page.click('[data-testid="admin-enter"]');
+  await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 8000 });
+  const statsTxt = await page.textContent('[data-testid="admin-stats"]');
+  check(statsTxt.includes("7") && statsTxt.includes("42") && statsTxt.includes("31"), "contatori renderizzati (7 utenti, 42 progetti, 31 azioni)");
+  const fbTxt = await page.textContent('[data-testid="admin-feedback-list"]');
+  check(fbTxt.includes("più font") && fbTxt.includes("tizio@example.com"), "lista feedback con messaggio ed email");
+  const actTxt = await page.textContent('[data-testid="admin-activity-list"]');
+  check(actTxt.includes("export.png") && actTxt.includes("project.create"), "attività globale con azioni");
+
+  // la chiave resta: reload → dentro senza form
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 10000 });
+  pass("chiave ricordata: al reload entra da solo");
+  await page.close();
+}
+
+// ════ B+C+D+E) EDITOR /demo: feedback, log export, template, note ════
+console.log("— B) feedback online dal menu File —");
+const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
+await page.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "en");
+    localStorage.setItem("imm-template-choice", "page"); // niente dialog scelta
+  } catch {}
+});
+
+let feedbackPayload = null;
+const activityPayloads = [];
+await page.route("**/api/feedback", async (route) => {
+  feedbackPayload = route.request().postDataJSON();
+  return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, stored: true, mailed: false }) });
+});
+await page.route("**/api/activity", async (route) => {
+  if (route.request().method() === "POST") {
+    activityPayloads.push(route.request().postDataJSON());
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) });
+  }
+  return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [] }) });
+});
+await page.route("**/api/projects/templates**", (route) =>
+  route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [
+    { id: "t1", name: "Template di prova", json: JSON.stringify({ version: "5.3.0", objects: [] }), width: 900, height: 1200, thumbnailUrl: null, isPro: false, isTemplate: true, userId: "sys", createdAt: "2026-07-01", updatedAt: "2026-07-01" },
+  ], nextPage: null }) }),
+);
+page.on("download", () => {}); // gli export scaricano davvero: ignora
+
+await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
+await page.waitForTimeout(1000);
+
+// apri File → Send feedback
+await page.locator('button:text-is("File")').first().click();
+await page.waitForTimeout(400);
+await page.locator('text="Send feedback"').first().click();
+await page.waitForSelector('[data-testid="feedback-dialog"]', { timeout: 8000 });
+pass("dialog feedback aperto dal menu File");
+await page.fill('[data-testid="feedback-message"]', "Test end-to-end del giro database!");
+await page.fill('[data-testid="feedback-email"]', "marco@test.it");
+await page.click('[data-testid="feedback-send"]');
+await page.waitForTimeout(1200);
+check(feedbackPayload?.message === "Test end-to-end del giro database!", "POST /api/feedback col messaggio giusto");
+check(feedbackPayload?.email === "marco@test.it", "email inclusa nel payload");
+check(typeof feedbackPayload?.page === "string" && feedbackPayload.page.includes("demo"), `pagina di provenienza nel payload (${feedbackPayload?.page})`);
+check(await page.locator('[data-testid="feedback-dialog"]').isHidden().catch(() => true), "dialog chiuso dopo l'invio");
+
+console.log("— C) log attività: export —");
+await page.evaluate(() => window.__ed.savePng("test-log"));
+await page.waitForTimeout(900);
+await page.evaluate(() => window.__ed.saveJson("test-log"));
+await page.waitForTimeout(900);
+const actions = activityPayloads.map((p) => p?.action);
+check(actions.includes("export.png"), `export PNG loggato (${JSON.stringify(actions)})`);
+check(actions.includes("export.json"), "export JSON loggato");
+
+console.log("— D) log attività: uso template —");
+await page.locator('button:has(span:text-is("Templates"))').first().click();
+await page.waitForTimeout(1500);
+const card = page.locator('text="Template di prova"').first();
+if (await card.isVisible().catch(() => false)) {
+  await card.click();
+  await page.waitForTimeout(1500);
+  const acts2 = activityPayloads.map((p) => p?.action);
+  check(acts2.includes("template.use"), `template.use loggato (${JSON.stringify(acts2)})`);
+  const tpl = activityPayloads.find((p) => p?.action === "template.use");
+  check(tpl?.meta === "page", `meta della scelta ("page")`);
+} else {
+  // fallback: clicca la prima card della sidebar template
+  const anyCard = page.locator('[class*="template"] img, aside img').first();
+  if (await anyCard.isVisible().catch(() => false)) {
+    await anyCard.click();
+    await page.waitForTimeout(1500);
+    check(activityPayloads.some((p) => p?.action === "template.use"), "template.use loggato (card generica)");
+  } else {
+    fail("card template non trovata nella sidebar");
+  }
+}
+
+console.log("— E) note post-it: persistenza save/load —");
+const noteRoundtrip = await page.evaluate(async () => {
+  const ed = window.__ed;
+  const c = ed.canvas;
+  ed.addNote("Promemoria: comprare il pane", { x: 300, y: 300 });
+  await new Promise((r) => setTimeout(r, 300));
+  const KEYS = ["name", "gradientAngle", "selectable", "hasControls", "linkData", "editable", "extensionType", "extension", "locked", "filterName", "adjust", "textEffect", "effectBaseFill", "curve", "label", "frameName", "isFrame", "frameId", "frameImageSrc", "labelAnchor", "attachedTo", "labelOffset", "rx", "ry", "fx"];
+  const json = c.toJSON(KEYS);
+  const before = json.objects.filter((o) => o.name === "note").length;
+  ed.loadJson(JSON.stringify(json));
+  await new Promise((r) => setTimeout(r, 2000));
+  const after = c.getObjects().filter((o) => o.name === "note").length;
+  const noteObj = c.getObjects().find((o) => o.name === "note");
+  return { before, after, text: noteObj?.text ?? "" };
+});
+check(noteRoundtrip.before === 1, "nota nel JSON salvato (name=note serializzato)");
+check(noteRoundtrip.after === 1 && noteRoundtrip.text.includes("pane"), `nota SOPRAVVIVE al load ("${noteRoundtrip.text}")`);
+
+// screenshot admin per Marco
+const shot = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+await shot.route("**/api/admin/**", (route) => {
+  const url = new URL(route.request().url());
+  if (url.pathname.endsWith("/stats")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, users: 7, projects: 42, feedback: 2, activity: 31 }) });
+  if (url.pathname.endsWith("/feedback")) return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [
+    { id: "f1", userId: "u123456789", email: "tizio@example.com", message: "Bellissimo, ma vorrei più font!", page: "/demo", createdAt: "2026-07-19T10:00:00Z" },
+    { id: "f2", userId: null, email: null, message: "Il glitch è fantastico", page: "/editor/abc", createdAt: "2026-07-19T09:30:00Z" },
+  ] }) });
+  return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [
+    { id: "a1", userId: "u123456789", action: "export.png", targetId: null, meta: null, createdAt: "2026-07-19T10:05:00Z" },
+    { id: "a2", userId: "u987654321", action: "template.use", targetId: null, meta: "page", createdAt: "2026-07-19T09:50:00Z" },
+    { id: "a3", userId: "u987654321", action: "project.create", targetId: "p1", meta: "Nuovo design", createdAt: "2026-07-19T09:00:00Z" },
+  ] }) });
+});
+await shot.addInitScript(() => { try { localStorage.setItem("immaginia.adminKey", "imm-setup-2026"); } catch {} });
+await shot.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+await shot.waitForSelector('[data-testid="admin-stats"]', { timeout: 10000 });
+await shot.waitForTimeout(500);
+await shot.screenshot({ path: "/root/progetto-canva/admin-final.png", fullPage: true });
+
+console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
+if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }
+await browser.close();
