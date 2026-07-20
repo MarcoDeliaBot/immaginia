@@ -302,6 +302,10 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link
     condivisi: titolo, autore, immagine) — LIVE
   · ⬜ (idea) campanella già fatta in S4; notifiche push/email = più avanti
+  · ⬜ **PERF liste social (scoperta 20/7)**: /explore, /leaderboard e /feed
+    portano i thumbnail come base64 INLINE → risposte da megabyte per 24 card.
+    Servirli via URL (la route /d/<id>/og-image c'è già) = pagine galleria molto
+    più veloci. Piccolo, alto valore.
 
 **Regole non negoziabili:**
   · PRIVACY: tutto nasce PRIVATO; pubblico SOLO con gesto esplicito;

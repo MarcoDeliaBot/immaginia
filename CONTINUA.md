@@ -3133,21 +3133,28 @@ Non si notava perché i test usano API mockate e la galleria ha pochi design.
 FIX: `export const dynamic = "force-dynamic"` in src/app/api/[[...route]]/route.ts
 → tutte le rotte API sempre fresche (giusto: sono dati DB/sessione).
 
-⚠️ STATO VERIFICA PROD (NON ancora confermato — da riprendere): dopo aver pushato
-il fix (41e5eec) + un marker `generatedAt` nella risposta /leaderboard (d2e92b0),
-in ~13 min il deploy NON risultava attivo: su immaginia.vercel.app il marker
-`generatedAt` è ASSENTE e /explore, /leaderboard servono ANCORA la forma vecchia
-(niente authorHandle/liked/weekLikes), MENTRE /api/admin/migrate è fresco (v12,
-"notification" presente). Contraddizione: stesso [[...route]], migrate fresco ma
-i GET /social serviti da una CACHE stantia (Full Route Cache prerenderata) che
-non si invalida. I miei commit 5030348/41e5eec/d2e92b0 sembrano NON essere il
-deploy live (auto-deploy Vercel in coda/bloccato o build fallita — non
-verificabile dal sandbox, serve la dashboard).
-DA FARE (Marco o prossima sessione): 1) Vercel → Deployments: controllare che
-l'ultimo commit (d2e92b0) sia "Ready/Production"; se è in coda/errore, è quella
-la causa. 2) "Redeploy" con **Clear build cache**. 3) Verificare che
-https://immaginia.vercel.app/api/social/leaderboard contenga "weekLikes" e
-"generatedAt". Il CODICE è corretto e testato in locale (Playwright 9/9); manca
-solo la conferma in produzione, legata al deploy/cache.
+✅ RISOLTO (20/7, con gli screenshot di Marco): era un FALSO ALLARME mio, non un
+bug di produzione. Il deploy era SEMPRE andato live regolarmente. La diagnosi
+"campi mancanti / cache stantia" era un ARTEFATTO dello strumento di verifica:
+le risposte di /explore e /leaderboard pesano MEGABYTE (thumbnail base64 inline)
+e WebFetch TRONCA il corpo prima di analizzarlo → i campi dopo il primo
+thumbnailUrl gigante (authorHandle, liked, weekLikes) e quelli a fine JSON
+(generatedAt) risultavano "assenti" anche se c'erano. LEZIONE PERMANENTE per la
+verifica in prod: MAI cercare campi in risposte con base64 inline; usare una
+sonda LEGGERA (es. ?page=99 → data:[] vuota, JSON minuscolo) e/o mettere i
+marker A INIZIO risposta.
+Prove definitive: (1) screenshot di Marco: /api/social/leaderboard risponde coi
+dati in prod (l'endpoint esiste SOLO nel codice di oggi → deploy live);
+(2) sonda leggera ?page=99: {"data":[],"nextPage":null,"generatedAt":...} col
+marker presente e DIVERSO a ogni chiamata (…418415 → …426630) → risposta
+dinamica e fresca, niente cache. (3) Il deployment "Ready Stale / 1d ago /
+2bbb26e" che Marco vedeva in dashboard era un deployment VECCHIO e superato
+("Stale" = non più attivo), non quello corrente.
+Il fix force-dynamic RESTA (best practice giusta per API su DB/sessione, zero
+costi). CLASSIFICA CONFERMATA LIVE end-to-end. 🎉
+SCOPERTA COLLATERALE UTILE (in roadmap): le liste social servono i thumbnail
+come base64 INLINE nel JSON → risposte da megabyte per 24 card. Ottimizzazione
+futura piccola/alto valore: servirli via URL (la route /d/<id>/og-image esiste
+già) e alleggerire /explore//leaderboard//feed.
 PROSSIMO in S4: hashtag/ricerca dei design, raccolte alla Pinterest, messaggi
 privati (sopra l'amicizia).
