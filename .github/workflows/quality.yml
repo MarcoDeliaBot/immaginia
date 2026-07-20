@@ -16,6 +16,9 @@ jobs:
   static-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      # Abilita window.__ed soltanto nel build E2E della CI, mai su Vercel.
+      NEXT_PUBLIC_E2E: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,3 +39,4 @@ jobs:
           done
           curl --fail http://localhost:3000/gallery > /dev/null
           npm run test:e2e:social
+          npm run test:e2e:editor-color
