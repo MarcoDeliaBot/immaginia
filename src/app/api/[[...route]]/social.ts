@@ -628,6 +628,108 @@ app.post(
   },
 );
 
+// ── COMMENTI: elenco (pubblico) ──
+app.get(
+  "/comments/:designId",
+  zValidator("param", z.object({ designId: z.string() })),
+  async (c) => {
+    const { designId } = c.req.valid("param");
+    const meId = await optionalUserId(c);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT c."id", c."text", to_char(c."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+               c."userId", u."name" AS "authorName", u."handle" AS "authorHandle",
+               u."image" AS "authorImage"
+        FROM "design_comment" c
+        LEFT JOIN "user" u ON u."id" = c."userId"
+        WHERE c."designId" = ${designId}
+        ORDER BY c."createdAt" DESC LIMIT 100
+      `);
+      const comments = rowsOf(r).map((x) => ({ ...x, mine: !!meId && x.userId === meId }));
+      return c.json({ comments });
+    } catch {
+      return c.json({ comments: [] });
+    }
+  },
+);
+
+// ── COMMENTI: aggiungi (login) ──
+app.post(
+  "/comments/:designId",
+  verifyAuth(),
+  zValidator("param", z.object({ designId: z.string() })),
+  zValidator("json", z.object({ text: z.string().trim().min(1).max(500) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { designId } = c.req.valid("param");
+    const text = c.req.valid("json").text.trim();
+    try {
+      const id = crypto.randomUUID();
+      await db.execute(sql`
+        INSERT INTO "design_comment" ("id", "designId", "userId", "text")
+        VALUES (${id}, ${designId}, ${me}, ${text})
+      `);
+      const r: any = await db.execute(sql`
+        SELECT c."id", c."text", to_char(c."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+               c."userId", u."name" AS "authorName", u."handle" AS "authorHandle",
+               u."image" AS "authorImage"
+        FROM "design_comment" c
+        LEFT JOIN "user" u ON u."id" = c."userId"
+        WHERE c."id" = ${id}
+      `);
+      const comment = { ...(rowsOf(r)[0] ?? {}), mine: true };
+      logActivity(me, "comment.add", designId, text.slice(0, 60));
+      return c.json({ ok: true, comment });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── COMMENTI: elimina (solo l'AUTORE dal design; l'admin modera da /admin) ──
+app.delete(
+  "/comment/:commentId",
+  verifyAuth(),
+  zValidator("param", z.object({ commentId: z.string() })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { commentId } = c.req.valid("param");
+    try {
+      await db.execute(sql`
+        DELETE FROM "design_comment" WHERE "id" = ${commentId} AND "userId" = ${me}
+      `);
+      await db.execute(sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`);
+      return c.json({ ok: true });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── COMMENTI: segnala (login) → alimenta la coda /admin ──
+app.post(
+  "/comment/:commentId/report",
+  verifyAuth(),
+  zValidator("param", z.object({ commentId: z.string() })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { commentId } = c.req.valid("param");
+    try {
+      await db.execute(sql`
+        INSERT INTO "comment_report" ("id", "commentId", "userId")
+        VALUES (${crypto.randomUUID()}, ${commentId}, ${me})
+        ON CONFLICT ("commentId", "userId") DO NOTHING
+      `);
+      return c.json({ ok: true, reported: true });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
 // ricalcola il conteggio VERO dei like e lo scrive su public_design (niente
 // deriva: il numero mostrato è sempre COUNT(*) reale). Ritorna il nuovo totale.
 async function recount(projectId: string): Promise<number> {

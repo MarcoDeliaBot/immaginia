@@ -14,12 +14,15 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Activity,
   BarChart3,
+  Check,
   ChevronDown,
   FolderKanban,
   KeyRound,
   LogOut,
   MessageSquareText,
   RefreshCw,
+  ShieldAlert,
+  Trash2,
   Users,
 } from "lucide-react";
 
@@ -46,6 +49,19 @@ interface ActivityRow {
   targetId: string | null;
   meta: string | null;
   createdAt: string;
+}
+// ── MODERAZIONE (20/7): un commento segnalato in coda ──
+interface ReportRow {
+  id: string; // = id del commento
+  text: string;
+  designId: string;
+  createdAt: string;
+  userId: string;
+  authorName: string | null;
+  authorHandle: string | null;
+  designTitle: string | null;
+  reportCount: number;
+  lastReportAt: string;
 }
 
 const fmtDate = (iso: string) => {
@@ -197,6 +213,7 @@ const AdminPage = () => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [rows, setRows] = useState<FeedbackRow[]>([]);
   const [acts, setActs] = useState<ActivityRow[]>([]);
+  const [reports, setReports] = useState<ReportRow[]>([]);
   // analitica al click sulle card (19/7)
   const [openSection, setOpenSection] = useState<Section | null>(null);
   const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
@@ -237,10 +254,11 @@ const AdminPage = () => {
     setError("");
     try {
       const q = k ? `?key=${encodeURIComponent(k)}` : "";
-      const [rs, rf, ra] = await Promise.all([
+      const [rs, rf, ra, rr] = await Promise.all([
         fetch(`/api/admin/stats${q}`),
         fetch(`/api/admin/feedback${q}`),
         fetch(`/api/admin/activity${q}`),
+        fetch(`/api/admin/reports${q}`),
       ]);
       if (rs.status === 401) {
         if (!silent) setError(k ? "Chiave sbagliata." : "Questo account non è amministratore.");
@@ -256,9 +274,11 @@ const AdminPage = () => {
       const js = await rs.json();
       const jf = await rf.json();
       const ja = await ra.json();
+      const jr = await rr.json().catch(() => ({ data: [] }));
       setStats(js);
       setRows(jf.data ?? []);
       setActs(ja.data ?? []);
+      setReports(jr.data ?? []);
       setDetail({}); // Aggiorna = anche l'analitica si ricarica al prossimo click
       setKey(k);
       setAuthed(true);
@@ -327,6 +347,27 @@ const AdminPage = () => {
       }
     },
     [key],
+  );
+
+  // modera un commento segnalato: "delete" lo cancella, "dismiss" archivia la
+  // segnalazione (falso allarme). In entrambi i casi sparisce dalla coda.
+  const resolveReport = useCallback(
+    async (commentId: string, action: "delete" | "dismiss") => {
+      const q = key ? `?key=${encodeURIComponent(key)}&` : "?";
+      // ottimistico: via dalla coda subito
+      const prev = reports;
+      setReports((rs) => rs.filter((r) => r.id !== commentId));
+      try {
+        const r = await fetch(
+          `/api/admin/reports/${encodeURIComponent(commentId)}/resolve${q}action=${action}`,
+          { method: "POST" },
+        );
+        if (!r.ok) throw new Error("failed");
+      } catch {
+        setReports(prev); // ripristina se fallisce
+      }
+    },
+    [key, reports],
   );
 
   if (checking) {
@@ -631,6 +672,74 @@ const AdminPage = () => {
             )}
           </section>
         )}
+
+        {/* coda moderazione: commenti segnalati (Fase S3) */}
+        <section className="space-y-3">
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+            <ShieldAlert className="size-5 text-amber-600" />
+            Commenti segnalati
+            {reports.length > 0 && (
+              <span className="ml-1 inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-amber-100 text-amber-800 text-[13px] font-semibold tabular-nums">
+                {reports.length}
+              </span>
+            )}
+          </h2>
+          {reports.length === 0 ? (
+            <p data-testid="admin-no-reports" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+              Nessun commento segnalato. Quando qualcuno segnala un commento
+              nella galleria, lo trovi qui per decidere se rimuoverlo.
+            </p>
+          ) : (
+            <ul data-testid="admin-reports-list" className="space-y-2">
+              {reports.map((r) => (
+                <li
+                  key={r.id}
+                  data-testid="admin-report-item"
+                  className="rounded-xl border border-amber-200 bg-amber-50/40 p-4"
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
+                      <ShieldAlert className="size-3.5" />
+                      {r.reportCount} {r.reportCount === 1 ? "segnalazione" : "segnalazioni"}
+                    </span>
+                    <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
+                    {r.authorHandle ? (
+                      <a href={`/u/${r.authorHandle}`} target="_blank" rel="noreferrer" className="font-medium text-slate-700 hover:text-primary">
+                        {r.authorName ?? `@${r.authorHandle}`}
+                      </a>
+                    ) : (
+                      <span>utente {r.userId.slice(0, 8)}…</span>
+                    )}
+                    <a href={`/d/${r.designId}`} target="_blank" rel="noreferrer" className="hover:text-primary">
+                      su &laquo;{r.designTitle ?? "design"}&raquo;
+                    </a>
+                  </div>
+                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
+                    {r.text}
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-testid="report-delete"
+                      onClick={() => resolveReport(r.id, "delete")}
+                      className="h-9 px-3.5 rounded-lg bg-red-600 text-white text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-red-700 transition"
+                    >
+                      <Trash2 className="size-4" /> Rimuovi commento
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="report-dismiss"
+                      onClick={() => resolveReport(r.id, "dismiss")}
+                      className="h-9 px-3.5 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-slate-300 transition"
+                    >
+                      <Check className="size-4" /> Ignora (falso allarme)
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         {/* feedback */}
         <section className="space-y-3">

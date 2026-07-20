@@ -2920,3 +2920,45 @@ Verifica: tsc 0, build ok (/d/[id] 3.5kB), Playwright 10/10 (dettaglio, like,
 usa-come-modello→editor, 401→sign-in, card→/d, 404). Screenshot social-usemodel.
 Deploy (no migrate).
 PROSSIMO S3: COMMENTI (design_comment) sotto il design + report/moderazione in /admin.
+
+## Fatto (20/7, ottantaquattresima) — S3 (2° pezzo): COMMENTI + SEGNALA + coda moderazione
+Marco: "Procedi". Chiudo S3 col dialogo della community: i COMMENTI sotto ogni
+design pubblico, con SEGNALAZIONE e coda di moderazione per l'admin.
+
+**DB (migrate v11):** due tabelle nuove — `design_comment` (id, designId =
+id del public_design, userId, text, createdAt; indice su designId,createdAt) e
+`comment_report` (id, commentId, userId, createdAt; indice UNICO commentId+userId
+così un utente non segnala due volte). Tabelle NUOVE → sicure nello schema
+drizzle (nessuna SELECT esistente da rompere). tables[] finisce ora con
+…,"friendship","design_comment","comment_report".
+
+**API social (features pubbliche):**
+- GET  /social/comments/:designId  (pubblico) — lista con `mine` per l'utente
+- POST /social/comments/:designId  (login) — testo 1–500 char, ritorna il commento
+- DELETE /social/comment/:commentId (login) — SOLO l'autore; pulisce anche i report
+- POST /social/comment/:commentId/report (login) — INSERT ON CONFLICT DO NOTHING
+Tutte resilienti (503 se DB giù, mai crash). Helper features/social/comments.ts.
+
+**API admin (moderazione, guardate da allow(c)):**
+- GET  /admin/reports — coda: JOIN report×commento×autore×design, GROUP BY,
+  reportCount = quante segnalazioni, ordinata per gravità (reportCount DESC).
+- POST /admin/reports/:commentId/resolve?action=delete|dismiss — "delete"
+  cancella commento+report, "dismiss" archivia solo i report (falso allarme).
+
+**UI:** sezione commenti sotto /d/<id> (features/social/comments-section.tsx):
+lista con avatar+@handle+tempo relativo, form (Cmd/Ctrl+Invio invia), OTTIMISTICA
+(il commento appare subito, si riconcilia col server); Elimina se è mio, Segnala
+se è altrui; 401 → toast + /sign-in. In /admin nuova sezione "Commenti segnalati"
+(coda con badge conteggio, bottoni Rimuovi/Ignora, ottimistica) — resta in
+italiano perché /admin è la stanza privata di Marco. i18n +10 chiavi
+social.comment*/comments.title in tutti i 32 file (it/en/es/fr/de/pt/nl proprie,
+EN fallback per gli altri 25).
+
+Verifica: tsc 0, build ok (/d/[id] 5.42kB, /admin 7.12kB), Playwright 19/19
+(commenti: lista/aggiungi/elimina-mio/segnala-altrui/vuoto/401→sign-in; coda
+admin: mostra/conteggio/delete/dismiss/svuotata). Migrate v11 in produzione.
+FASE S3 COMPLETA (usa-come-modello + commenti + moderazione).
+PROSSIMO: S4 (notifiche campanella, hashtag/ricerca, raccolte, classifica,
+messaggi privati sulla base amicizia) — oppure rifiniture S1 (badge "Pubblico"
+sulle card dashboard, OpenGraph SSR per le pagine pubbliche). Roadmap: la PIPETTA
+editor resta da fare (segnalata da Marco).

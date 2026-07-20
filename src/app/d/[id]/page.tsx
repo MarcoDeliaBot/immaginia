@@ -18,6 +18,7 @@ import { useI18n } from "@/lib/i18n";
 import { PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { createFromDesign } from "@/features/social/use-template";
+import { CommentsSection } from "@/features/social/comments-section";
 
 export default function DesignDetailPage({
   params,
@@ -121,6 +122,7 @@ export default function DesignDetailPage({
         )}
 
         {state === "ok" && design && (
+          <>
           <div className="grid md:grid-cols-2 gap-8 items-start">
             {/* anteprima grande */}
             <div className="rounded-2xl border bg-white overflow-hidden shadow-sm">
@@ -191,6 +193,10 @@ export default function DesignDetailPage({
               </p>
             </div>
           </div>
+
+          {/* commenti (Fase S3) */}
+          <CommentsSection designId={design.id} />
+          </>
         )}
       </main>
     </div>

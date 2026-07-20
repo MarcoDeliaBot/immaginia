@@ -240,6 +240,29 @@ export const friendships = pgTable("friendship", {
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S3 (20/7): COMMENTI sotto un design pubblico +
+// SEGNALAZIONI. design_comment = un commento (designId = id del public_design).
+// comment_report = una segnalazione (utente × commento, UNICA) → alimenta la
+// coda di moderazione in /admin. Cancellazione: autore (dal design) o admin.
+export const designComments = pgTable("design_comment", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  designId: text("designId").notNull(),
+  userId: text("userId").notNull(),
+  text: text("text").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const commentReports = pgTable("comment_report", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  commentId: text("commentId").notNull(),
+  userId: text("userId").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.

@@ -222,6 +222,32 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "friendship_addressee_idx"
         ON "friendship" ("addresseeId", "status")
       `);
+      // v11 (20/7): SOCIAL S3 — commenti + segnalazioni.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "design_comment" (
+          "id" text PRIMARY KEY,
+          "designId" text NOT NULL,
+          "userId" text NOT NULL,
+          "text" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "design_comment_idx"
+        ON "design_comment" ("designId", "createdAt")
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "comment_report" (
+          "id" text PRIMARY KEY,
+          "commentId" text NOT NULL,
+          "userId" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "comment_report_unique"
+        ON "comment_report" ("commentId", "userId")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -236,6 +262,8 @@ const app = new Hono()
           "design_like",
           "follow",
           "friendship",
+          "design_comment",
+          "comment_report",
         ],
       });
     } catch (e) {
@@ -473,6 +501,61 @@ const app = new Hono()
 
     return c.json({ error: "unknown section" }, 400);
   })
+  // ── MODERAZIONE COMMENTI (20/7, Fase S3): coda dei commenti SEGNALATI.
+  // Un commento appare qui appena riceve ≥1 segnalazione (comment_report).
+  // reportCount = quante persone l'hanno segnalato. L'admin decide:
+  //   • "delete"  → cancella il commento e le sue segnalazioni;
+  //   • "dismiss" → tiene il commento, azzera le segnalazioni (falso allarme).
+  // Resiliente: se le tabelle non sono migrate torna lista vuota, mai 500.
+  .get("/reports", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT c."id", c."text", c."designId",
+               to_char(c."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+               c."userId",
+               u."name" AS "authorName", u."handle" AS "authorHandle",
+               d."title" AS "designTitle",
+               count(r."id")::int AS "reportCount",
+               to_char(max(r."createdAt"), 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "lastReportAt"
+        FROM "comment_report" r
+        JOIN "design_comment" c ON c."id" = r."commentId"
+        LEFT JOIN "user" u ON u."id" = c."userId"
+        LEFT JOIN "public_design" d ON d."id" = c."designId"
+        GROUP BY c."id", c."text", c."designId", c."createdAt", c."userId",
+                 u."name", u."handle", d."title"
+        ORDER BY "reportCount" DESC, "lastReportAt" DESC
+        LIMIT 200
+      `);
+      const data = (r?.rows ?? r ?? []) as any[];
+      return c.json({ ok: true, data });
+    } catch (e) {
+      return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
+    }
+  })
+  .post(
+    "/reports/:commentId/resolve",
+    zValidator("param", z.object({ commentId: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { commentId } = c.req.valid("param");
+      const action = c.req.query("action") === "delete" ? "delete" : "dismiss";
+      try {
+        // in entrambi i casi le segnalazioni vengono chiuse
+        await db.execute(
+          sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`,
+        );
+        if (action === "delete") {
+          await db.execute(
+            sql`DELETE FROM "design_comment" WHERE "id" = ${commentId}`,
+          );
+        }
+        return c.json({ ok: true, action });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
   // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
   // API (né degradabile né assegnabile): vive solo nel seed della migrate.
   .post(

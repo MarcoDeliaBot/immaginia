@@ -17,9 +17,11 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
-> **SOCIAL avviato (20/7): ✅ Fase S1 LIVE** — profili pubblici
-> `/u/<handle>`, galleria `/gallery`, bottone "Pubblica" + API/tabella
-> public_design. **PROSSIMO: Fase S2** (mi piace, segui, amicizia, feed) —
+> **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 LIVE** — profili `/u/<handle>`,
+> galleria `/gallery`, Pubblica, mi piace, segui, amicizia, feed
+> (Seguiti/Scopri), "Usa come modello" + pagina `/d/<id>`, commenti +
+> segnalazioni + coda moderazione /admin. **PROSSIMO: Fase S4** (notifiche
+> campanella, hashtag/ricerca, raccolte, classifica, messaggi privati) —
 > dettagli in "⭐ IMMAGINIA SOCIAL".
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
@@ -279,12 +281,12 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
   · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)
-- 🟡 **S3 — Commenti & USA COME MODELLO (il moltiplicatore)** ← IN CORSO
+- ✅ **S3 — Commenti & USA COME MODELLO (il moltiplicatore)** — COMPLETA (20/7)
   · ✅ **"USA COME MODELLO"** + pagina design **/d/<id>** (anteprima grande,
     autore, like, "usato N volte", card cliccabili) — LIVE
-  · ⬜ commenti sotto il design pubblico (tabella design_comment) con
-    segnalazione (report) e cancellazione (autore/admin) ← PROSSIMO
-  · ⬜ coda segnalazioni nel pannello /admin (già pronto a ospitarla)
+  · ✅ commenti sotto il design pubblico (tabella design_comment, migrate v11)
+    con segnalazione (comment_report) e cancellazione (autore/admin) — LIVE
+  · ✅ coda "Commenti segnalati" nel pannello /admin (Rimuovi / Ignora) — LIVE
 - ⬜ **S4 — Notifiche & community**
   · notifiche in-app (ti ha seguito / mi piace / commento / richiesta
     amicizia accettata) — campanella in navbar

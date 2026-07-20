@@ -999,6 +999,16 @@ export const en = {
   "social.use.failed": "Couldn't open the template",
   "social.usedTimes": "used {n} times",
   "social.design.notFound": "Design not found",
+  "social.comments.title": "Comments",
+  "social.comment.placeholder": "Add a comment…",
+  "social.comment.send": "Post",
+  "social.comment.empty": "No comments yet — be the first!",
+  "social.comment.login": "Sign in to comment",
+  "social.comment.delete": "Delete",
+  "social.comment.deleted": "Comment deleted",
+  "social.comment.report": "Report",
+  "social.comment.reported": "Reported — thanks, we'll take a look",
+  "social.comment.failed": "Couldn't post your comment",
 } as const;
 
 export type TranslationKey = keyof typeof en;
