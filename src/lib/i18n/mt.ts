@@ -1019,4 +1019,5 @@ export const mt: Record<TranslationKey, string> = {
   "notif.friend_request": "{name} sent you a friend request",
   "notif.friend_accept": "{name} accepted your friend request",
   "dash.public": "Public",
+  "editor.eyedropper": "Pick a color",
 };

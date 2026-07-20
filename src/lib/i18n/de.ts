@@ -1019,4 +1019,5 @@ export const de: Record<TranslationKey, string> = {
   "notif.friend_request": "{name} hat dir eine Freundschaftsanfrage gesendet",
   "notif.friend_accept": "{name} hat deine Freundschaftsanfrage angenommen",
   "dash.public": "Öffentlich",
+  "editor.eyedropper": "Farbe übernehmen",
 };

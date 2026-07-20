@@ -73,12 +73,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
 - **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
   pagina Modelli navigabile con categorie e ricerca.
-- **🎨 PIPETTA / contagocce (segnalato da Marco 20/7 — MANCA)**: strumento per
-  prelevare un colore dal foglio o da un'immagine e applicarlo. Due strade:
-  (a) `window.EyeDropper` nativa — un click, ma solo Chromium; (b) modalità
-  "pesca dal canvas": clic sul foglio → campiona il pixel sotto il cursore →
-  applica al riempimento/bordo/testo (funziona ovunque, è la migliore). Va nel
-  ColorPicker (bottone pipetta) accanto al selettore. Piccolo, alto valore.
+- **🎨 PIPETTA / contagocce (Marco 20/7) — ✅ FATTA (20/7)**: bottone pipetta nel
+  ColorPicker (fill/bordo/testo). Usa `window.EyeDropper` nativa (Chromium):
+  preleva un colore da QUALSIASI punto dello schermo, canvas incluso. Mostrata
+  solo dove supportata (feature-detect; su Safari/Firefox sparisce). LIVE.
+  · ⬜ FUTURO (opzionale): fallback "pesca dal canvas" (campiona il pixel) per
+    Safari/Firefox, dove EyeDropper non c'è — così funziona proprio ovunque.
 - **Editor mancante**: testo alternativo + link su elemento (UI). Le
   **scorciatoie** ci sono (ordine livelli Ctrl+]/[ +Alt, Ctrl+D duplica,
   V/T/R/C/L strumenti, Alt+1 livelli) e sono mostrate nel menu tasto destro;

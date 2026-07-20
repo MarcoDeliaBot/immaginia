@@ -3073,3 +3073,29 @@ punta og:image a queste route (URL relativo → assoluto via metadataBase). Veri
 locale: le route falliscono pulite (500 in 0.02–0.27s, nessun hang) col DB
 irraggiungibile in sandbox; in prod servono i byte veri.
 PROSSIMO: la PIPETTA editor (eyedropper) — l'ultima cosa della sequenza di Marco.
+
+## Fatto (20/7, ottantottesima) — PIPETTA editor (EyeDropper) — chiude la sequenza
+Ultima richiesta della sequenza di Marco ("poi la pipetta"). Nel ColorPicker
+(usato da riempimento/bordo/testo) c'è ora un bottone PIPETTA: preleva un colore
+da QUALSIASI punto dello schermo — il canvas, un'immagine, altro — e lo applica.
+
+Come: usa `window.EyeDropper` NATIVA (Chromium: Chrome/Edge) — `new EyeDropper().
+open()` → `sRGBHex` → onChange. Zero dipendenze. Feature-detect in useEffect (per
+non rompere l'idratazione): il bottone compare SOLO dove l'API esiste; su Safari/
+Firefox sparisce elegantemente (niente bottone morto). Annullo con Esc = nessun
+cambiamento (catch silenzioso). i18n +1 chiave editor.eyedropper (7 lingue) in 32
+file. Rotta-arnese /dev/color-preview (404 in prod) per il test.
+
+Verifica: tsc 0, build ok, Playwright 5/5 su /dev/color-preview con EyeDropper
+MOCK (l'API vera apre un selettore nativo, non headless): bottone presente +
+etichetta it + valore iniziale + clic→colore applicato (#22c55e) + SENZA
+EyeDropper il bottone non compare. NESSUNA migrate.
+FUTURO opzionale (in roadmap): fallback "pesca dal canvas" (campiona il pixel)
+per Safari/Firefox dove EyeDropper non c'è.
+
+── SEQUENZA DI MARCO COMPLETATA ──
+"Procedi con la fase 4, poi rifiniture S1 e la pipetta":
+✅ S4 avviata (campanella notifiche, LIVE) · ✅ rifiniture S1 (badge Pubblico +
+OpenGraph SSR con immagini vere, LIVE) · ✅ pipetta (EyeDropper, LIVE).
+PROSSIMO possibile: resto di S4 (hashtag/ricerca, raccolte alla Pinterest,
+classifica settimanale, messaggi privati sulla base amicizia).

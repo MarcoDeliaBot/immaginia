@@ -1018,6 +1018,7 @@ export const en = {
   "notif.friend_request": "{name} sent you a friend request",
   "notif.friend_accept": "{name} accepted your friend request",
   "dash.public": "Public",
+  "editor.eyedropper": "Pick a color",
 } as const;
 
 export type TranslationKey = keyof typeof en;

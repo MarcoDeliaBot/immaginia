@@ -1019,4 +1019,5 @@ export const nl: Record<TranslationKey, string> = {
   "notif.friend_request": "{name} heeft je een vriendschapsverzoek gestuurd",
   "notif.friend_accept": "{name} heeft je vriendschapsverzoek geaccepteerd",
   "dash.public": "Openbaar",
+  "editor.eyedropper": "Kleur kiezen",
 };

@@ -1019,4 +1019,5 @@ export const es: Record<TranslationKey, string> = {
   "notif.friend_request": "{name} te envió una solicitud de amistad",
   "notif.friend_accept": "{name} aceptó tu solicitud de amistad",
   "dash.public": "Público",
+  "editor.eyedropper": "Seleccionar color",
 };

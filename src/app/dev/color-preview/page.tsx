@@ -1,0 +1,27 @@
+"use client";
+
+// SOLO SVILUPPO: anteprima isolata del ColorPicker con la PIPETTA (EyeDropper),
+// per testarne il cablaggio in sandbox. In produzione risponde 404.
+import { notFound } from "next/navigation";
+import { useState } from "react";
+
+import { ColorPicker } from "@/features/editor/components/color-picker";
+
+export default function ColorPreview() {
+  if (process.env.NODE_ENV !== "development") notFound();
+  const [value, setValue] = useState("rgba(0,0,0,1)");
+  return (
+    <div className="min-h-screen bg-slate-50 p-8">
+      <div className="max-w-xs mx-auto space-y-4">
+        <div
+          data-testid="current-value"
+          className="h-10 rounded-lg border grid place-items-center text-[13px] font-mono"
+          style={{ background: value, color: "#fff", mixBlendMode: "difference" }}
+        >
+          {value}
+        </div>
+        <ColorPicker value={value} onChange={setValue} />
+      </div>
+    </div>
+  );
+}
