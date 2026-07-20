@@ -283,6 +283,41 @@ export const notifications = pgTable("notification", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S4 (20/7): RACCOLTE alla Pinterest. Una raccolta
+// (board) è PERSONALE e privata: l'utente ci salva i design pubblici altrui.
+// collection_item = un design dentro una raccolta (coppia UNICA via indice).
+export const collections = pgTable("collection", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  name: text("name").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const collectionItems = pgTable("collection_item", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  collectionId: text("collectionId").notNull(),
+  designId: text("designId").notNull(), // id del public_design
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
+// ── IMMAGINIA SOCIAL — Fase S4 (20/7): MESSAGGI PRIVATI, SOLO tra AMICI
+// (friendship accepted — il controllo vive nell'API). read = letto dal
+// destinatario (per il badge non letti). Tabella NUOVA → sicura nello schema.
+export const messages = pgTable("message", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  senderId: text("senderId").notNull(),
+  recipientId: text("recipientId").notNull(),
+  text: text("text").notNull(),
+  read: boolean("read").notNull().default(false),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.

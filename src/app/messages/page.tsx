@@ -1,0 +1,324 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SOCIAL S4 — /messages: MESSAGGI PRIVATI, solo tra AMICI (l'amicizia S2 è la
+// base). Colonna conversazioni + chat con composer. Pagina client PUBBLICA
+// (niente protectServer): da sloggato l'API risponde 401 → invito ad accedere
+// (stesso pattern del tab Seguiti — e così è testabile con le API mockate).
+// Si arriva qui dal bottone "Messaggio" sul profilo di un amico (?to=handle)
+// o dall'icona busta nella navbar della dashboard.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+import { timeAgo } from "@/features/social/notifications";
+import {
+  Thread,
+  ChatMessage,
+  ThreadView,
+  fetchThreads,
+  fetchThread,
+  sendMessageRequest,
+} from "@/features/social/messages";
+
+function MessagesInner() {
+  const { t, lang } = useI18n();
+  const router = useRouter();
+  const search = useSearchParams();
+  const to = search.get("to");
+
+  const [threads, setThreads] = useState<Thread[]>([]);
+  const [sel, setSel] = useState<string | null>(null);
+  const [view, setView] = useState<ThreadView | null>(null);
+  const [needLogin, setNeedLogin] = useState(false);
+  const [loadingThreads, setLoadingThreads] = useState(true);
+  const [loadingThread, setLoadingThread] = useState(false);
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const bottom = useRef<HTMLDivElement>(null);
+  const seq = useRef(0);
+
+  const loadThreads = useCallback(async (silent = false) => {
+    if (!silent) setLoadingThreads(true);
+    try {
+      setThreads(await fetchThreads());
+    } catch (e: any) {
+      if (e?.status === 401) setNeedLogin(true);
+    } finally {
+      setLoadingThreads(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadThreads();
+  }, [loadThreads]);
+
+  useEffect(() => {
+    if (to) setSel(to.toLowerCase());
+  }, [to]);
+
+  const loadThread = useCallback(
+    async (handle: string, silent = false) => {
+      if (!silent) setLoadingThread(true);
+      try {
+        const v = await fetchThread(handle);
+        setView(v);
+        // aprendo la chat i non-letti si azzerano → aggiorna la colonna
+        setThreads((cur) =>
+          cur.map((th) => (th.handle === handle ? { ...th, unread: 0 } : th)),
+        );
+      } catch (e: any) {
+        if (e?.status === 401) setNeedLogin(true);
+        else setView({ messages: [], friend: false, other: null });
+      } finally {
+        setLoadingThread(false);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!sel) return;
+    setView(null);
+    loadThread(sel);
+    const iv = setInterval(() => loadThread(sel, true), 20000);
+    return () => clearInterval(iv);
+  }, [sel, loadThread]);
+
+  // scorri sempre all'ultimo messaggio
+  useEffect(() => {
+    bottom.current?.scrollIntoView({ block: "end" });
+  }, [view?.messages?.length]);
+
+  const onSend = useCallback(async () => {
+    const body = text.trim();
+    if (!body || sending || !sel) return;
+    setSending(true);
+    const tempId = `temp-${seq.current++}`;
+    const optimistic: ChatMessage = {
+      id: tempId,
+      text: body,
+      mine: true,
+      createdAt: new Date().toISOString(),
+    };
+    setView((v) => (v ? { ...v, messages: [...v.messages, optimistic] } : v));
+    setText("");
+    try {
+      const saved = await sendMessageRequest(sel, body);
+      setView((v) =>
+        v
+          ? { ...v, messages: v.messages.map((m) => (m.id === tempId ? saved : m)) }
+          : v,
+      );
+      loadThreads(true);
+    } catch (e: any) {
+      setView((v) =>
+        v ? { ...v, messages: v.messages.filter((m) => m.id !== tempId) } : v,
+      );
+      setText(body);
+      if (e?.status === 401) {
+        toast.error(t("messages.login"));
+        router.push("/sign-in");
+      } else if (e?.status === 403) {
+        setView((v) => (v ? { ...v, friend: false } : v));
+      } else {
+        toast.error(t("social.save.failed"));
+      }
+    } finally {
+      setSending(false);
+    }
+  }, [text, sending, sel, loadThreads, router, t]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between w-full">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
+            <Sparkles className="size-5 text-primary" />
+            immaginia
+          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+              {t("social.explore.title")}
+            </Link>
+            <Link href="/dashboard" className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+              {t("social.openApp")}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 py-6 w-full flex-1 flex flex-col">
+        <h1 className="text-[22px] font-bold text-slate-900 flex items-center gap-2 mb-4">
+          <Mail className="size-5 text-primary" />
+          {t("messages.title")}
+        </h1>
+
+        {needLogin ? (
+          <div data-testid="msg-needlogin" className="flex flex-col items-center justify-center py-20 text-center gap-3">
+            <div className="size-20 rounded-3xl bg-gradient-to-br from-violet-100 to-fuchsia-100 grid place-items-center text-4xl">🔒</div>
+            <p className="text-[17px] font-semibold text-slate-800">{t("messages.login")}</p>
+            <Link href="/sign-in" className="mt-2 h-11 px-6 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+              {t("gallery.signin")}
+            </Link>
+          </div>
+        ) : (
+          <div className="flex-1 grid md:grid-cols-[300px_1fr] border rounded-2xl bg-white overflow-hidden min-h-[520px]">
+            {/* conversazioni */}
+            <aside className="border-r overflow-auto" data-testid="msg-threads">
+              {loadingThreads ? (
+                <div className="flex items-center justify-center py-16 text-muted-foreground">
+                  <Loader2 className="size-5 animate-spin" />
+                </div>
+              ) : threads.length === 0 ? (
+                <div data-testid="msgs-empty" className="p-5 text-center space-y-2 pt-14">
+                  <p className="text-[15px] font-semibold text-slate-700">{t("messages.empty")}</p>
+                  <p className="text-[13.5px] text-muted-foreground">{t("messages.emptyDesc")}</p>
+                </div>
+              ) : (
+                threads.map((th) => (
+                  <button
+                    key={th.handle}
+                    type="button"
+                    data-testid="thread-item"
+                    onClick={() => setSel(th.handle)}
+                    className={cn(
+                      "w-full px-4 py-3 flex items-center gap-3 text-left border-b last:border-b-0 hover:bg-slate-50 transition",
+                      sel === th.handle && "bg-primary/5",
+                    )}
+                  >
+                    {th.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={th.image} alt="" className="size-10 rounded-full object-cover shrink-0" />
+                    ) : (
+                      <span className="size-10 rounded-full bg-primary/15 text-primary text-[15px] font-semibold grid place-items-center shrink-0">
+                        {(th.name ?? th.handle).slice(0, 1).toUpperCase()}
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[14.5px] font-semibold text-slate-800 truncate">
+                        {th.name ?? `@${th.handle}`}
+                      </span>
+                      <span className="block text-[13px] text-muted-foreground truncate">
+                        {th.lastText}
+                      </span>
+                    </span>
+                    <span className="shrink-0 flex flex-col items-end gap-1">
+                      <span className="text-[11.5px] text-muted-foreground">{timeAgo(th.lastAt, lang)}</span>
+                      {th.unread > 0 && (
+                        <span data-testid="thread-unread" className="min-w-5 h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold grid place-items-center tabular-nums">
+                          {th.unread > 9 ? "9+" : th.unread}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                ))
+              )}
+            </aside>
+
+            {/* chat */}
+            <section className="flex flex-col min-h-0">
+              {!sel ? (
+                <div className="flex-1 grid place-items-center text-[14.5px] text-muted-foreground p-6 text-center">
+                  {t("messages.select")}
+                </div>
+              ) : loadingThread && !view ? (
+                <div className="flex-1 grid place-items-center text-muted-foreground">
+                  <Loader2 className="size-5 animate-spin" />
+                </div>
+              ) : (
+                <>
+                  <div className="h-14 px-4 border-b flex items-center gap-2 shrink-0">
+                    <span className="text-[15px] font-semibold text-slate-800" data-testid="chat-title">
+                      {view?.other?.name ?? `@${sel}`}
+                    </span>
+                    {view?.other?.handle && (
+                      <Link href={`/u/${view.other.handle}`} className="text-[13px] text-muted-foreground hover:text-primary transition">
+                        @{view.other.handle}
+                      </Link>
+                    )}
+                  </div>
+
+                  <div className="flex-1 overflow-auto p-4 space-y-2.5" data-testid="msg-list">
+                    {view?.friend === false ? (
+                      <div data-testid="msg-notfriends" className="mx-auto max-w-sm mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center space-y-2">
+                        <Lock className="size-5 text-amber-600 mx-auto" />
+                        <p className="text-[14px] text-amber-800 font-medium">{t("messages.notFriends")}</p>
+                      </div>
+                    ) : (
+                      (view?.messages ?? []).map((m) => (
+                        <div
+                          key={m.id}
+                          data-testid="msg-item"
+                          data-mine={m.mine ? "1" : "0"}
+                          className={cn(
+                            "max-w-[75%] rounded-2xl px-3.5 py-2 text-[14.5px] leading-snug whitespace-pre-wrap break-words",
+                            m.mine
+                              ? "ml-auto grad-magia text-white rounded-br-md"
+                              : "bg-slate-100 text-slate-800 rounded-bl-md",
+                          )}
+                        >
+                          {m.text}
+                        </div>
+                      ))
+                    )}
+                    <div ref={bottom} />
+                  </div>
+
+                  <div className="p-3 border-t flex items-end gap-2 shrink-0">
+                    <textarea
+                      data-testid="msg-text"
+                      value={text}
+                      disabled={view?.friend === false}
+                      onChange={(e) => setText(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && !e.shiftKey) {
+                          e.preventDefault();
+                          onSend();
+                        }
+                      }}
+                      placeholder={t("messages.placeholder")}
+                      rows={1}
+                      maxLength={1000}
+                      className="flex-1 resize-none rounded-xl border bg-white px-3.5 py-2.5 text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50"
+                    />
+                    <button
+                      type="button"
+                      data-testid="msg-send"
+                      disabled={sending || !text.trim() || view?.friend === false}
+                      onClick={onSend}
+                      className="h-11 px-4 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
+                    >
+                      {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
+                      {t("messages.send")}
+                    </button>
+                  </div>
+                </>
+              )}
+            </section>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default function MessagesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen grid place-items-center text-muted-foreground">
+          <Loader2 className="size-6 animate-spin" />
+        </div>
+      }
+    >
+      <MessagesInner />
+    </Suspense>
+  );
+}

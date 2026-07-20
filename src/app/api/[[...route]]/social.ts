@@ -56,6 +56,52 @@ const markLiked = async (
   }
 };
 
+// ── PERF (S4): nelle LISTE i thumbnail NON viaggiano come base64 inline
+// (megabyte per 24 card!) ma come URL alla route /d/<id>/og-image, che serve i
+// byte veri con cache lunga. I null restano null (il client mostra il segnaposto).
+const lightThumbs = (rows: any[]): any[] =>
+  rows.map((r) =>
+    r?.thumbnailUrl && String(r.thumbnailUrl).startsWith("data:")
+      ? { ...r, thumbnailUrl: `/d/${r.id}/og-image` }
+      : r,
+  );
+
+// ── RICERCA (S4): condizione SQL per la CATEGORIA/formato, dedotta da
+// larghezza×altezza (stessa logica di projectKind lato client). Zero migrate.
+const kindCond = (kind: string) => {
+  const ratio = sql`(pd."width"::float / NULLIF(pd."height", 0)::float)`;
+  switch (kind) {
+    case "a4":
+      return sql`(pd."width" = 794 AND pd."height" = 1123)`;
+    case "post":
+      return sql`abs(${ratio} - 1) < 0.02`;
+    case "story":
+      return sql`abs(${ratio} - 0.5625) < 0.03`;
+    case "presentation":
+      return sql`abs(${ratio} - 1.7778) < 0.03`;
+    case "card":
+      return sql`abs(${ratio} - 1.9108) < 0.05`;
+    default: // poster
+      return sql`abs(${ratio} - 0.75) < 0.03`;
+  }
+};
+
+// ── MESSAGGI (S4): due utenti sono AMICI (friendship accepted)? Resiliente.
+const areFriends = async (a: string, b: string): Promise<boolean> => {
+  try {
+    const r: any = await db.execute(sql`
+      SELECT 1 FROM "friendship"
+      WHERE "status" = 'accepted'
+        AND (("requesterId" = ${a} AND "addresseeId" = ${b})
+          OR ("requesterId" = ${b} AND "addresseeId" = ${a}))
+      LIMIT 1
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
 // ── NOTIFICHE (S4): inserisce una notifica per il DESTINATARIO. "Fire and
 // forget": mai a se stessi, e ogni errore è ingoiato — se la tabella non è
 // migrata o il DB tossisce, l'azione vera (like/segui/commento) NON si rompe.
@@ -194,7 +240,7 @@ const friendInfo = async (
 };
 
 const app = new Hono()
-  // ── Galleria pubblica (Esplora) ──
+  // ── Galleria pubblica (Esplora) — con RICERCA (q) e CATEGORIE (kind, S4) ──
   .get(
     "/explore",
     zValidator(
@@ -204,14 +250,30 @@ const app = new Hono()
         limit: z.coerce.number().min(1).max(60).default(24),
         // recent = Esplora (novità) · popular = Scopri (più amati)
         sort: z.enum(["recent", "popular"]).default("recent"),
+        // S4: ricerca libera su titolo/autore + filtro categoria (formato)
+        q: z.string().trim().max(80).optional(),
+        kind: z
+          .enum(["post", "story", "poster", "presentation", "card", "a4"])
+          .optional(),
       }),
     ),
     async (c) => {
-      const { page, limit, sort } = c.req.valid("query");
+      const { page, limit, sort, q, kind } = c.req.valid("query");
       const order =
         sort === "popular"
           ? sql`pd."likeCount" DESC, pd."publishedAt" DESC`
           : sql`pd."publishedAt" DESC`;
+      const conds = [];
+      if (q) {
+        const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
+        conds.push(
+          sql`(pd."title" ILIKE ${like} OR u."name" ILIKE ${like} OR u."handle" ILIKE ${like})`,
+        );
+      }
+      if (kind) conds.push(kindCond(kind));
+      const where = conds.length
+        ? sql`WHERE ${sql.join(conds, sql` AND `)}`
+        : sql``;
       try {
         const r: any = await db.execute(sql`
           SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
@@ -220,10 +282,13 @@ const app = new Hono()
                  u."handle" AS "authorHandle"
           FROM "public_design" pd
           LEFT JOIN "user" u ON u."id" = pd."userId"
+          ${where}
           ORDER BY ${order}
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = await markLiked(rowsOf(r), await optionalUserId(c));
+        const data = lightThumbs(
+          await markLiked(rowsOf(r), await optionalUserId(c)),
+        );
         return c.json({
           data,
           nextPage: data.length === limit ? page + 1 : null,
@@ -268,7 +333,9 @@ const app = new Hono()
           ORDER BY "weekLikes" DESC, pd."likeCount" DESC, pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = await markLiked(rowsOf(r), await optionalUserId(c));
+        const data = lightThumbs(
+          await markLiked(rowsOf(r), await optionalUserId(c)),
+        );
         // generatedAt: quando è stata calcolata la classifica (utile in UI) e
         // insieme prova che la risposta è DINAMICA (cambia a ogni chiamata).
         return c.json({
@@ -309,7 +376,7 @@ const app = new Hono()
           ORDER BY pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = await markLiked(rowsOf(r), me);
+        const data = lightThumbs(await markLiked(rowsOf(r), me));
         return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
       } catch {
         return c.json({ data: [], nextPage: null });
@@ -345,7 +412,7 @@ const app = new Hono()
         `);
 
         const meId = await optionalUserId(c);
-        const designs = await markLiked(rowsOf(dr), meId);
+        const designs = lightThumbs(await markLiked(rowsOf(dr), meId));
         const follow = await followStats(user.id, meId);
         const friend = await friendInfo(user.id, meId);
         return c.json({
@@ -687,7 +754,9 @@ app.get(
       `);
       const row = rowsOf(r)[0];
       if (!row) return c.json({ error: "not-found" }, 404);
-      const [design] = await markLiked([row], await optionalUserId(c));
+      const [design] = lightThumbs(
+        await markLiked([row], await optionalUserId(c)),
+      );
       return c.json({ design });
     } catch {
       return c.json({ error: "unavailable" }, 503);
@@ -930,5 +999,302 @@ app.post("/notifications/read", verifyAuth(), async (c) => {
     return c.json({ error: "unavailable" }, 503);
   }
 });
+
+// ── RACCOLTE (S4, alla Pinterest): board PERSONALI dove salvare i design
+// pubblici altrui. Tutte con login; resilienti (tabella assente → vuoto).
+// proprietario di una raccolta?
+const ownCollection = async (id: string, me: string): Promise<boolean> => {
+  try {
+    const r: any = await db.execute(sql`
+      SELECT 1 FROM "collection" WHERE "id" = ${id} AND "userId" = ${me} LIMIT 1
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
+app.get("/collections", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  const designId = c.req.query("designId") ?? "";
+  try {
+    const r: any = await db.execute(sql`
+      SELECT col."id", col."name",
+             count(i."id")::int AS "itemCount",
+             COALESCE(bool_or(i."designId" = ${designId}), false) AS "has"
+      FROM "collection" col
+      LEFT JOIN "collection_item" i ON i."collectionId" = col."id"
+      WHERE col."userId" = ${me}
+      GROUP BY col."id", col."name", col."createdAt"
+      ORDER BY col."createdAt" ASC
+    `);
+    const collections = rowsOf(r).map((x) => ({ ...x, has: !!x.has }));
+    return c.json({ collections });
+  } catch {
+    return c.json({ collections: [] });
+  }
+});
+
+app.post(
+  "/collections",
+  verifyAuth(),
+  zValidator("json", z.object({ name: z.string().trim().min(1).max(60) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { name } = c.req.valid("json");
+    try {
+      const id = crypto.randomUUID();
+      await db.execute(sql`
+        INSERT INTO "collection" ("id", "userId", "name")
+        VALUES (${id}, ${me}, ${name})
+      `);
+      return c.json({ ok: true, collection: { id, name, itemCount: 0, has: false } });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.delete(
+  "/collections/:id",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string() })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id } = c.req.valid("param");
+    if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
+    try {
+      await db.execute(sql`DELETE FROM "collection_item" WHERE "collectionId" = ${id}`);
+      await db.execute(sql`DELETE FROM "collection" WHERE "id" = ${id}`);
+      return c.json({ ok: true });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.get(
+  "/collections/:id/items",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string() })),
+  zValidator(
+    "query",
+    z.object({
+      page: z.coerce.number().min(1).default(1),
+      limit: z.coerce.number().min(1).max(60).default(24),
+    }),
+  ),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id } = c.req.valid("param");
+    const { page, limit } = c.req.valid("query");
+    if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
+               pd."width", pd."height", pd."likeCount",
+               u."name" AS "authorName", u."image" AS "authorImage",
+               u."handle" AS "authorHandle"
+        FROM "collection_item" ci
+        JOIN "public_design" pd ON pd."id" = ci."designId"
+        LEFT JOIN "user" u ON u."id" = pd."userId"
+        WHERE ci."collectionId" = ${id}
+        ORDER BY ci."createdAt" DESC
+        LIMIT ${limit} OFFSET ${(page - 1) * limit}
+      `);
+      const data = lightThumbs(await markLiked(rowsOf(r), me));
+      return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
+    } catch {
+      return c.json({ data: [], nextPage: null });
+    }
+  },
+);
+
+app.post(
+  "/collections/:id/items",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string() })),
+  zValidator("json", z.object({ designId: z.string().min(1) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id } = c.req.valid("param");
+    const { designId } = c.req.valid("json");
+    if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
+    try {
+      await db.execute(sql`
+        INSERT INTO "collection_item" ("id", "collectionId", "designId")
+        VALUES (${crypto.randomUUID()}, ${id}, ${designId})
+        ON CONFLICT ("collectionId", "designId") DO NOTHING
+      `);
+      return c.json({ ok: true, saved: true });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.delete(
+  "/collections/:id/items/:designId",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string(), designId: z.string() })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id, designId } = c.req.valid("param");
+    if (!(await ownCollection(id, me))) return c.json({ error: "not-found" }, 404);
+    try {
+      await db.execute(sql`
+        DELETE FROM "collection_item"
+        WHERE "collectionId" = ${id} AND "designId" = ${designId}
+      `);
+      return c.json({ ok: true, saved: false });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── MESSAGGI PRIVATI (S4): SOLO tra AMICI (friendship accepted). Login
+// obbligatorio; chi non è amico riceve friend:false (GET) o 403 (POST).
+app.get("/messages/threads", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  try {
+    const r: any = await db.execute(sql`
+      SELECT m."id", m."text", m."read", m."senderId", m."recipientId",
+             to_char(m."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+             su."name" AS "senderName", su."handle" AS "senderHandle", su."image" AS "senderImage",
+             ru."name" AS "recipName", ru."handle" AS "recipHandle", ru."image" AS "recipImage"
+      FROM "message" m
+      LEFT JOIN "user" su ON su."id" = m."senderId"
+      LEFT JOIN "user" ru ON ru."id" = m."recipientId"
+      WHERE m."senderId" = ${me} OR m."recipientId" = ${me}
+      ORDER BY m."createdAt" DESC
+      LIMIT 500
+    `);
+    // riduzione in JS: una conversazione per interlocutore, ultimo messaggio
+    // in testa + conteggio non letti (destinatario = io)
+    const seen = new Map<string, any>();
+    const threads: any[] = [];
+    for (const m of rowsOf(r)) {
+      const mine = m.senderId === me;
+      const handle = mine ? m.recipHandle : m.senderHandle;
+      if (!handle) continue;
+      let t = seen.get(handle);
+      if (!t) {
+        t = {
+          handle,
+          name: mine ? m.recipName : m.senderName,
+          image: mine ? m.recipImage : m.senderImage,
+          lastText: m.text,
+          lastAt: m.createdAt,
+          unread: 0,
+        };
+        seen.set(handle, t);
+        threads.push(t);
+      }
+      if (!mine && !m.read) t.unread += 1;
+    }
+    return c.json({ threads });
+  } catch {
+    return c.json({ threads: [] });
+  }
+});
+
+app.get("/messages/unread-count", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ unread: 0 });
+  try {
+    const r: any = await db.execute(sql`
+      SELECT COUNT(*)::int AS "n" FROM "message"
+      WHERE "recipientId" = ${me} AND "read" = false
+    `);
+    return c.json({ unread: Number(rowsOf(r)[0]?.n ?? 0) });
+  } catch {
+    return c.json({ unread: 0 });
+  }
+});
+
+app.get(
+  "/messages/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    try {
+      const ur: any = await db.execute(sql`
+        SELECT "name", "handle", "image" FROM "user" WHERE "id" = ${target} LIMIT 1
+      `);
+      const other = rowsOf(ur)[0] ?? null;
+      const friend = await areFriends(me, target);
+      if (!friend) return c.json({ messages: [], friend: false, other });
+      const r: any = await db.execute(sql`
+        SELECT "id", "text", "senderId",
+               to_char("createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt"
+        FROM "message"
+        WHERE ("senderId" = ${me} AND "recipientId" = ${target})
+           OR ("senderId" = ${target} AND "recipientId" = ${me})
+        ORDER BY "createdAt" ASC
+        LIMIT 200
+      `);
+      // aprendo la conversazione, i suoi messaggi diventano LETTI
+      await db.execute(sql`
+        UPDATE "message" SET "read" = true
+        WHERE "senderId" = ${target} AND "recipientId" = ${me} AND "read" = false
+      `);
+      const messages = rowsOf(r).map((m) => ({
+        id: m.id,
+        text: m.text,
+        mine: m.senderId === me,
+        createdAt: m.createdAt,
+      }));
+      return c.json({ messages, friend: true, other });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.post(
+  "/messages/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  zValidator("json", z.object({ text: z.string().trim().min(1).max(1000) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    if (target === me) return c.json({ error: "self" }, 400);
+    if (!(await areFriends(me, target))) {
+      return c.json({ error: "not-friends" }, 403);
+    }
+    const text = c.req.valid("json").text.trim();
+    try {
+      const id = crypto.randomUUID();
+      await db.execute(sql`
+        INSERT INTO "message" ("id", "senderId", "recipientId", "text")
+        VALUES (${id}, ${me}, ${target}, ${text})
+      `);
+      logActivity(me, "message.send", target, handle);
+      return c.json({
+        ok: true,
+        message: { id, text, mine: true, createdAt: new Date().toISOString() },
+      });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
 
 export default app;

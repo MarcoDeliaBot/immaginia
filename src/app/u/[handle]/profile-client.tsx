@@ -10,6 +10,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck, Users, Clock, Check, X as XIcon } from "lucide-react";
+// (Mail riusata anche per il bottone Messaggio S4)
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -392,6 +393,16 @@ export function ProfileClient({
                     )}
                   </button>
                   <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />
+                  {/* S4 — messaggi privati: solo tra amici */}
+                  {profile.friendStatus === "friends" && (
+                    <Link
+                      href={`/messages?to=${profile.handle}`}
+                      data-testid="msg-btn"
+                      className="h-10 px-4 rounded-full border bg-white text-[14px] font-medium text-slate-700 inline-flex items-center gap-2 hover:border-primary/50 hover:text-primary transition"
+                    >
+                      <Mail className="size-4" /> {t("social.message")}
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

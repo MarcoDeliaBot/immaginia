@@ -3158,3 +3158,66 @@ futura piccola/alto valore: servirli via URL (la route /d/<id>/og-image esiste
 già) e alleggerire /explore//leaderboard//feed.
 PROSSIMO in S4: hashtag/ricerca dei design, raccolte alla Pinterest, messaggi
 privati (sopra l'amicizia).
+
+## Fatto (20/7, novantesima) — S4 COMPLETA: ricerca+categorie, RACCOLTE, MESSAGGI (+perf)
+Marco: "fai tutto porta a conclusione la fase s4". Fatto: gli ultimi 3 mattoni
+in un colpo solo + l'ottimizzazione perf scoperta durante la classifica. Una
+sola migrate (v13).
+
+**1) RICERCA + CATEGORIE in /gallery (tab Esplora):** barra di ricerca con
+debounce 350ms (cerca in titolo, nome e @handle dell'autore — ILIKE con escape
+di %_) + chip categorie per FORMATO (Tutti/Post/Storia/Locandina/Presentazione/
+Biglietto/A4), dedotte da width×height in SQL (stessa logica di projectKind) →
+ZERO migrate. /explore ora accetta `q` e `kind` componibili con sort/page.
+NOTA: la voce roadmap "hashtag/categorie+ricerca" è coperta con categorie
+automatiche + ricerca; gli hashtag scritti DALL'UTENTE (tag al publish) restano
+come rifinitura futura (serve UI publish + colonna tags).
+
+**2) RACCOLTE alla Pinterest (migrate v13):** tabelle `collection` (board
+personale) e `collection_item` (designId in raccolta, coppia UNICA). API:
+GET/POST/DELETE /social/collections, GET/POST/DELETE items (tutte owner-only,
+login). Su /d/<id> bottone **Salva** (segnalibro acceso se già in ≥1 raccolta)
+con pannello: le tue raccolte con conteggi (clic = aggiungi/togli, ottimistico)
++ "Nuova raccolta…" (crea e salva subito). In /gallery nuovo tab **Salvati**:
+chip per raccolta + griglia della raccolta attiva + cestino (confirm) per
+eliminarla. Da sloggato: 401 → invito ad accedere.
+
+**3) MESSAGGI PRIVATI, solo tra AMICI (migrate v13):** tabella `message`
+(senderId, recipientId, text, read). API: /social/messages/threads (riduzione
+in JS: una conversazione per interlocutore + non letti), /messages/unread-count,
+GET /messages/:handle (segna letti all'apertura; se NON amici → friend:false),
+POST /messages/:handle (403 not-friends se non amici — il gate è
+`areFriends()` su friendship accepted). Pagina **/messages** (client PUBBLICA
+senza protectServer, come il tab Seguiti: 401 → accedi → TESTABILE con mock):
+colonna conversazioni (avatar, ultimo msg, badge non letti) + chat a bolle
+(mie a destra col gradiente) + composer (Invio spedisce, Shift+Invio a capo),
+ottimistica, poll 20s. `?to=<handle>` apre la chat diretta. Bottone
+**Messaggio** sul profilo di un AMICO (/u/<handle>, solo friendStatus=friends).
+Icona BUSTA in navbar dashboard con badge non letti (poll 60s, come campanella).
+NOTA UI: /messages è fuori dal gruppo (dashboard) apposta — pagina standalone
+con header tipo /gallery.
+
+**4) PERF liste social (dalla scoperta dell'89ª):** helper `lightThumbs()` —
+nelle LISTE (explore, leaderboard, feed, profilo, raccolte, dettaglio) i
+thumbnail base64 diventano URL `/d/<id>/og-image` (byte veri, cache 1 giorno).
+Risposte da MEGABYTE → pochi KB. Bonus: ora le verifiche in prod via sonda
+funzionano (niente più body giganti).
+
+i18n: +24 chiavi (gallery.saved*, gallery.cat.all, gallery.search.placeholder,
+collections.delete, social.save*, social.message, messages.*) ×32 file, 7
+lingue proprie. Riusate dash.preset.* per le etichette categorie.
+
+Verifica: tsc 0, build ok (/gallery 6.56kB, /d 6.45kB, /messages 4.87kB NUOVA).
+Playwright NUOVI 32/32: search 8/8 (q+kind componibili, clear, solo su
+Esplora), collections 11/11 (salva/togli/crea/tab Salvati/elimina/401),
+messages 13/13 (thread, badge, chat, invio con Invio, ?to=, non-amici
+composer disabilitato, 401, bottone profilo). REGRESSIONI 62/62: leaderboard
+9/9, s3 10/10, s3b 19/19, follow 11/11, friend 13/13. Migrate v13 in prod.
+Test in e2e/ (30 file totali).
+
+⭐ **FASE S4 COMPLETA** — il social di Immaginia ora ha: profili, galleria,
+pubblica, like, segui, amicizia, feed, usa-come-modello, commenti+moderazione,
+notifiche, classifica, ricerca+categorie, raccolte, messaggi privati.
+PROSSIMO (idee): hashtag scritti dall'utente al publish; notifica per nuovo
+messaggio? (no: la busta basta); rifiniture varie in roadmap (pipetta fallback
+canvas, PWA, ecc.).

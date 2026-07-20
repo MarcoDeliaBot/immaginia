@@ -12,14 +12,26 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Compass, Flame, Loader2, Sparkles, Trophy, Users } from "lucide-react";
+import { Bookmark, Compass, Flame, Loader2, Search, Sparkles, Trophy, Users, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
+import { SavedView } from "@/features/social/saved-view";
 
-type Tab = "esplora" | "seguiti" | "scopri" | "classifica";
+type Tab = "esplora" | "seguiti" | "scopri" | "classifica" | "salvati";
+
+// categorie = formato del foglio (stessa logica di projectKind, zero migrate)
+const CATS = [
+  { id: null, key: "gallery.cat.all" },
+  { id: "post", key: "dash.preset.post" },
+  { id: "story", key: "dash.preset.story" },
+  { id: "poster", key: "dash.preset.poster" },
+  { id: "presentation", key: "dash.preset.presentation" },
+  { id: "card", key: "dash.preset.card" },
+  { id: "a4", key: "dash.preset.a4" },
+] as const;
 
 export default function GalleryPage() {
   const { t } = useI18n();
@@ -28,41 +40,60 @@ export default function GalleryPage() {
   const [nextPage, setNextPage] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [needLogin, setNeedLogin] = useState(false);
+  // S4 — ricerca (con debounce) + categoria, attive nel tab Esplora
+  const [qInput, setQInput] = useState("");
+  const [q, setQ] = useState("");
+  const [kind, setKind] = useState<string | null>(null);
 
-  const urlFor = (tb: Tab, p: number) => {
+  useEffect(() => {
+    const tm = setTimeout(() => setQ(qInput.trim()), 350);
+    return () => clearTimeout(tm);
+  }, [qInput]);
+
+  const urlFor = (tb: Tab, p: number, qv: string, kv: string | null) => {
     if (tb === "seguiti") return `/api/social/feed/following?page=${p}&limit=24`;
     if (tb === "classifica") return `/api/social/leaderboard?page=${p}&limit=24`;
-    return `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24`;
+    const extra =
+      (tb === "esplora" && qv ? `&q=${encodeURIComponent(qv)}` : "") +
+      (tb === "esplora" && kv ? `&kind=${kv}` : "");
+    return `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24${extra}`;
   };
 
-  const load = useCallback(async (tb: Tab, p: number) => {
-    setLoading(true);
-    if (p === 1) setNeedLogin(false);
-    try {
-      const res = await fetch(urlFor(tb, p));
-      if (res.status === 401) {
-        setNeedLogin(true);
-        setDesigns([]);
+  const load = useCallback(
+    async (tb: Tab, p: number, qv: string, kv: string | null) => {
+      setLoading(true);
+      if (p === 1) setNeedLogin(false);
+      try {
+        const res = await fetch(urlFor(tb, p, qv, kv));
+        if (res.status === 401) {
+          setNeedLogin(true);
+          setDesigns([]);
+          setNextPage(null);
+          return;
+        }
+        const json = await res.json();
+        const data: PublicDesign[] = json?.data ?? [];
+        setDesigns((cur) => (p === 1 ? data : [...cur, ...data]));
+        setNextPage(json?.nextPage ?? null);
+      } catch {
         setNextPage(null);
-        return;
+      } finally {
+        setLoading(false);
       }
-      const json = await res.json();
-      const data: PublicDesign[] = json?.data ?? [];
-      setDesigns((cur) => (p === 1 ? data : [...cur, ...data]));
-      setNextPage(json?.nextPage ?? null);
-    } catch {
-      setNextPage(null);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
+    },
+    [],
+  );
 
-  // cambio tab → azzera e ricarica
+  // cambio tab / ricerca / categoria → azzera e ricarica (Salvati fa da sé)
   useEffect(() => {
+    if (tab === "salvati") {
+      setLoading(false);
+      return;
+    }
     setDesigns([]);
     setNextPage(null);
-    load(tab, 1);
-  }, [tab, load]);
+    load(tab, 1, q, kind);
+  }, [tab, q, kind, load]);
 
   const onToggleLike = useCallback(
     async (projectId: string, currentlyLiked: boolean) => {
@@ -97,6 +128,7 @@ export default function GalleryPage() {
     { id: "classifica", icon: Trophy, label: t("gallery.leaderboard"), subtitle: t("gallery.leaderboard.subtitle") },
     { id: "seguiti", icon: Users, label: t("gallery.following"), subtitle: t("gallery.following.subtitle") },
     { id: "scopri", icon: Flame, label: t("gallery.discover"), subtitle: t("gallery.discover.subtitle") },
+    { id: "salvati", icon: Bookmark, label: t("gallery.saved"), subtitle: t("gallery.saved.subtitle") },
   ];
   const current = TABS.find((x) => x.id === tab)!;
 
@@ -139,11 +171,57 @@ export default function GalleryPage() {
             </button>
           ))}
         </div>
-        <p className="text-[14.5px] text-muted-foreground mb-6 ml-1">
+        <p className="text-[14.5px] text-muted-foreground mb-4 ml-1">
           {current.subtitle}
         </p>
 
-        {loading && designs.length === 0 ? (
+        {/* S4 — ricerca + categorie (solo su Esplora) */}
+        {tab === "esplora" && (
+          <div className="mb-6 space-y-3">
+            <div className="relative max-w-md">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+              <input
+                data-testid="gallery-search"
+                value={qInput}
+                onChange={(e) => setQInput(e.target.value)}
+                placeholder={t("gallery.search.placeholder")}
+                className="w-full h-11 pl-10 pr-10 rounded-xl border bg-white text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition"
+              />
+              {qInput && (
+                <button
+                  type="button"
+                  data-testid="gallery-search-clear"
+                  onClick={() => setQInput("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 size-6 rounded-full grid place-items-center text-muted-foreground hover:bg-slate-100 transition"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+            <div className="flex items-center gap-2 flex-wrap" data-testid="gallery-cats">
+              {CATS.map((cat) => (
+                <button
+                  key={cat.id ?? "all"}
+                  type="button"
+                  data-testid={`cat-${cat.id ?? "all"}`}
+                  onClick={() => setKind(cat.id)}
+                  className={cn(
+                    "h-9 px-3.5 rounded-full text-[13.5px] font-medium border transition",
+                    kind === cat.id
+                      ? "grad-magia text-white border-transparent shadow-sm"
+                      : "bg-white text-slate-600 hover:border-primary/40",
+                  )}
+                >
+                  {t(cat.key)}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === "salvati" ? (
+          <SavedView />
+        ) : loading && designs.length === 0 ? (
           <div className="flex items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="size-6 animate-spin" />
           </div>
@@ -205,7 +283,7 @@ export default function GalleryPage() {
                   type="button"
                   data-testid="feed-more"
                   disabled={loading}
-                  onClick={() => load(tab, nextPage)}
+                  onClick={() => load(tab, nextPage, q, kind)}
                   className="h-10 px-6 rounded-xl border bg-white text-[14px] font-medium text-slate-700 hover:border-primary/40 transition inline-flex items-center gap-2 disabled:opacity-60"
                 >
                   {loading && <Loader2 className="size-4 animate-spin" />}

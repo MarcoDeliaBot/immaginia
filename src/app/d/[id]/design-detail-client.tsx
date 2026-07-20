@@ -11,7 +11,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Heart, Loader2, Sparkles, Wand2, Copy } from "lucide-react";
+import { Bookmark, Heart, Loader2, Plus, Sparkles, Wand2, Copy } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -19,6 +19,13 @@ import { PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { createFromDesign } from "@/features/social/use-template";
 import { CommentsSection } from "@/features/social/comments-section";
+import {
+  Collection,
+  fetchCollections,
+  createCollection,
+  addToCollection,
+  removeFromCollection,
+} from "@/features/social/collections";
 
 export function DesignDetailClient({
   params,
@@ -30,6 +37,77 @@ export function DesignDetailClient({
   const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
   const [design, setDesign] = useState<PublicDesign | null>(null);
   const [using, setUsing] = useState(false);
+  // S4 — Salva nelle raccolte (alla Pinterest)
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [cols, setCols] = useState<Collection[]>([]);
+  const [newName, setNewName] = useState("");
+  const [savingNew, setSavingNew] = useState(false);
+  const saved = cols.some((x) => x.has);
+
+  const loadCols = useCallback(async () => {
+    try {
+      setCols(await fetchCollections(params.id));
+    } catch {
+      /* sloggato: nessun segnalibro acceso, il click inviterà ad accedere */
+    }
+  }, [params.id]);
+
+  useEffect(() => {
+    loadCols();
+  }, [loadCols]);
+
+  const onToggleSave = useCallback(
+    async (col: Collection) => {
+      // ottimistico
+      setCols((cur) =>
+        cur.map((x) =>
+          x.id === col.id
+            ? { ...x, has: !col.has, itemCount: Math.max(0, x.itemCount + (col.has ? -1 : 1)) }
+            : x,
+        ),
+      );
+      try {
+        if (col.has) {
+          await removeFromCollection(col.id, params.id);
+          toast.success(t("social.removed.toast", { name: col.name }));
+        } else {
+          await addToCollection(col.id, params.id);
+          toast.success(t("social.saved.toast", { name: col.name }));
+        }
+      } catch (e: any) {
+        setCols((cur) => cur.map((x) => (x.id === col.id ? col : x)));
+        if (e?.status === 401) {
+          toast.error(t("social.save.login"));
+          router.push("/sign-in");
+        } else {
+          toast.error(t("social.save.failed"));
+        }
+      }
+    },
+    [params.id, router, t],
+  );
+
+  const onCreateAndSave = useCallback(async () => {
+    const name = newName.trim();
+    if (!name || savingNew) return;
+    setSavingNew(true);
+    try {
+      const col = await createCollection(name);
+      await addToCollection(col.id, params.id);
+      setNewName("");
+      toast.success(t("social.saved.toast", { name }));
+      await loadCols();
+    } catch (e: any) {
+      if (e?.status === 401) {
+        toast.error(t("social.save.login"));
+        router.push("/sign-in");
+      } else {
+        toast.error(t("social.save.failed"));
+      }
+    } finally {
+      setSavingNew(false);
+    }
+  }, [newName, savingNew, params.id, loadCols, router, t]);
 
   useEffect(() => {
     let alive = true;
@@ -191,6 +269,61 @@ export function DesignDetailClient({
               <p className="text-[13px] text-muted-foreground -mt-2">
                 {t("social.use.desc")}
               </p>
+
+              {/* S4 — Salva nelle raccolte */}
+              <button
+                type="button"
+                data-testid="save-btn"
+                data-saved={saved ? "1" : "0"}
+                onClick={() => setSaveOpen((v) => !v)}
+                className="w-full h-11 rounded-xl border bg-white text-[14.5px] font-medium inline-flex items-center justify-center gap-2 text-slate-700 hover:border-primary/50 hover:bg-slate-50 transition"
+              >
+                <Bookmark className={cn("size-4", saved && "fill-primary text-primary")} />
+                {t("social.save")}
+              </button>
+              {saveOpen && (
+                <div data-testid="save-panel" className="rounded-xl border bg-white p-3 space-y-1.5">
+                  <p className="text-[13px] font-semibold text-slate-700 px-1 pb-1">
+                    {t("social.save.title")}
+                  </p>
+                  {cols.map((col) => (
+                    <button
+                      key={col.id}
+                      type="button"
+                      data-testid={`save-col-${col.id}`}
+                      onClick={() => onToggleSave(col)}
+                      className="w-full h-10 px-3 rounded-lg text-left text-[14px] inline-flex items-center gap-2 hover:bg-slate-50 transition"
+                    >
+                      <Bookmark className={cn("size-4 shrink-0", col.has ? "fill-primary text-primary" : "text-muted-foreground")} />
+                      <span className="flex-1 truncate">{col.name}</span>
+                      <span className="text-[12px] text-muted-foreground tabular-nums">{col.itemCount}</span>
+                    </button>
+                  ))}
+                  <div className="flex items-center gap-2 pt-1.5">
+                    <input
+                      data-testid="save-new-input"
+                      value={newName}
+                      onChange={(e) => setNewName(e.target.value)}
+                      placeholder={t("social.save.new")}
+                      maxLength={60}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") onCreateAndSave();
+                      }}
+                      className="flex-1 h-10 px-3 rounded-lg border text-[14px] outline-none focus:border-primary/50 transition"
+                    />
+                    <button
+                      type="button"
+                      data-testid="save-create"
+                      disabled={savingNew || !newName.trim()}
+                      onClick={onCreateAndSave}
+                      className="h-10 px-3.5 rounded-lg grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1 hover:brightness-105 transition disabled:opacity-50"
+                    >
+                      {savingNew ? <Loader2 className="size-4 animate-spin" /> : <Plus className="size-4" />}
+                      {t("social.save.create")}
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 

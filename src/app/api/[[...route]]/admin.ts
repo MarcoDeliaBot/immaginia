@@ -265,6 +265,49 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "notification_idx"
         ON "notification" ("userId", "createdAt")
       `);
+      // v13 (20/7): SOCIAL S4 — raccolte (alla Pinterest) + messaggi privati.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "collection" (
+          "id" text PRIMARY KEY,
+          "userId" text NOT NULL,
+          "name" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "collection_user_idx"
+        ON "collection" ("userId")
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "collection_item" (
+          "id" text PRIMARY KEY,
+          "collectionId" text NOT NULL,
+          "designId" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "collection_item_unique"
+        ON "collection_item" ("collectionId", "designId")
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "message" (
+          "id" text PRIMARY KEY,
+          "senderId" text NOT NULL,
+          "recipientId" text NOT NULL,
+          "text" text NOT NULL,
+          "read" boolean NOT NULL DEFAULT false,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "message_recipient_idx"
+        ON "message" ("recipientId", "createdAt")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "message_sender_idx"
+        ON "message" ("senderId", "createdAt")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -282,6 +325,9 @@ const app = new Hono()
           "design_comment",
           "comment_report",
           "notification",
+          "collection",
+          "collection_item",
+          "message",
         ],
       });
     } catch (e) {

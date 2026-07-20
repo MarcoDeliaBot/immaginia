@@ -17,12 +17,13 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
-> **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 + 🟡 S4 avviata** — profili
-> `/u/<handle>`, galleria `/gallery`, Pubblica, mi piace, segui, amicizia,
-> feed, "Usa come modello" + `/d/<id>`, commenti + moderazione, e ora la
-> **campanella notifiche** (S4, tabella notification). **PROSSIMO in S4:**
-> hashtag/ricerca, raccolte, classifica, messaggi privati — poi rifiniture
-> S1 e pipetta editor. Dettagli in "⭐ IMMAGINIA SOCIAL".
+> **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 + ✅ S4 — TUTTE COMPLETE!** — profili
+> `/u/<handle>`, galleria `/gallery` (ricerca + categorie + classifica +
+> Salvati), Pubblica, like, segui, amicizia, feed, "Usa come modello",
+> commenti + moderazione, campanella notifiche, **raccolte alla Pinterest**
+> e **messaggi privati tra amici** (/messages + busta in navbar). Rifiniture
+> S1 fatte (badge Pubblico, OpenGraph, perf thumbs) + pipetta editor.
+> Dettagli in "⭐ IMMAGINIA SOCIAL".
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
@@ -287,25 +288,30 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ commenti sotto il design pubblico (tabella design_comment, migrate v11)
     con segnalazione (comment_report) e cancellazione (autore/admin) — LIVE
   · ✅ coda "Commenti segnalati" nel pannello /admin (Rimuovi / Ignora) — LIVE
-- 🟡 **S4 — Notifiche & community** ← IN CORSO
+- ✅ **S4 — Notifiche & community** — COMPLETA (20/7)
   · ✅ notifiche in-app (ti ha seguito / mi piace / commento / richiesta +
     accettazione amicizia) — **campanella in navbar** (tabella notification,
     migrate v12) — LIVE
-  · ⬜ hashtag/categorie + ricerca dei design pubblici
-  · ⬜ raccolte/board personali (salva i design altrui, alla Pinterest)
+  · ✅ **ricerca + categorie** in /gallery: barra di ricerca (titolo/autore) +
+    chip per formato (Post/Storia/Locandina/…, dedotti da width×height, zero
+    migrate). Hashtag SCRITTI dall'utente al publish = rifinitura futura ⬜
+  · ✅ **raccolte** alla Pinterest (collection + collection_item, migrate v13):
+    bottone Salva su /d/<id> con pannello raccolte + tab "Salvati" in /gallery
   · ✅ **classifica settimanale** ("i più amati degli ultimi 7 giorni") — tab
     Classifica in /gallery, medaglie 🥇🥈🥉 + chip 🔥, endpoint /leaderboard — LIVE
-  · ⬜ DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
+  · ✅ **messaggi privati tra AMICI** (message, migrate v13): pagina /messages
+    (conversazioni + chat), bottone Messaggio sul profilo amico, busta con
+    badge non letti in navbar. Gate: solo friendship accepted (403 altrimenti)
 - 🟡 **Rifiniture S1** (richieste da Marco dopo S4)
   · ✅ badge "Pubblico" sulle card dashboard + menu contestuale coerente
     (Pubblica/Ritira) — endpoint /my-published — LIVE
   · ✅ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link
     condivisi: titolo, autore, immagine) — LIVE
   · ⬜ (idea) campanella già fatta in S4; notifiche push/email = più avanti
-  · ⬜ **PERF liste social (scoperta 20/7)**: /explore, /leaderboard e /feed
-    portano i thumbnail come base64 INLINE → risposte da megabyte per 24 card.
-    Servirli via URL (la route /d/<id>/og-image c'è già) = pagine galleria molto
-    più veloci. Piccolo, alto valore.
+  · ✅ **PERF liste social (scoperta e FATTA 20/7)**: helper lightThumbs — in
+    tutte le liste (explore/leaderboard/feed/profilo/raccolte/dettaglio) i
+    thumbnail base64 sono diventati URL /d/<id>/og-image con cache 1 giorno.
+    Risposte da megabyte → pochi KB. Galleria molto più veloce. — LIVE
 
 **Regole non negoziabili:**
   · PRIVACY: tutto nasce PRIVATO; pubblico SOLO con gesto esplicito;
