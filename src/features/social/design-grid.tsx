@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import Link from "next/link";
-import { Heart, Sparkles } from "lucide-react";
+import { Flame, Heart, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -26,24 +26,56 @@ export interface PublicDesign {
   authorName?: string | null;
   authorHandle?: string | null;
   authorImage?: string | null;
+  /** Classifica S4: mi piace ricevuti negli ultimi 7 giorni */
+  weekLikes?: number | null;
 }
+
+const rankMedal = (rank: number): string =>
+  rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
 
 const DesignCard = ({
   d,
   showAuthor,
   onToggleLike,
+  rank,
 }: {
   d: PublicDesign;
   showAuthor?: boolean;
   onToggleLike?: (projectId: string, liked: boolean) => void;
+  /** posizione in classifica (1-based); presente solo nella tab Classifica */
+  rank?: number;
 }) => {
   const { t } = useI18n();
   const ratio = d.width && d.height ? d.width / d.height : 3 / 4;
+  const weekLikes = d.weekLikes ?? 0;
   return (
     <div
       data-testid="public-design"
-      className="mb-4 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+      className="relative mb-4 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow"
     >
+      {rank !== undefined && (
+        <span
+          data-testid="rank-badge"
+          className={cn(
+            "absolute top-2 left-2 z-10 inline-flex items-center justify-center min-w-8 h-8 px-2 rounded-full text-[15px] font-bold shadow-sm",
+            rank <= 3
+              ? "bg-white/95 backdrop-blur"
+              : "bg-slate-900/80 text-white text-[13px] tabular-nums backdrop-blur",
+          )}
+          title={t("gallery.leaderboard.rank", { n: rank })}
+        >
+          {rankMedal(rank)}
+        </span>
+      )}
+      {rank !== undefined && weekLikes > 0 && (
+        <span
+          data-testid="week-likes"
+          className="absolute top-2 right-2 z-10 inline-flex items-center gap-1 h-7 px-2 rounded-full bg-red-500/95 text-white text-[12.5px] font-semibold shadow-sm backdrop-blur"
+          title={t("gallery.leaderboard.week", { n: weekLikes })}
+        >
+          <Flame className="size-3.5" /> {weekLikes}
+        </span>
+      )}
       <Link
         href={`/d/${d.id}`}
         data-testid="design-open"
@@ -143,22 +175,26 @@ export const DesignGrid = ({
   designs,
   showAuthor,
   onToggleLike,
+  ranked,
 }: {
   designs: PublicDesign[];
   showAuthor?: boolean;
   onToggleLike?: (projectId: string, liked: boolean) => void;
+  /** Classifica: mostra il numero di posizione su ogni card (ordine array) */
+  ranked?: boolean;
 }) => {
   return (
     <div
       data-testid="design-grid"
       className="columns-2 sm:columns-3 lg:columns-4 gap-4 [column-fill:_balance]"
     >
-      {designs.map((d) => (
+      {designs.map((d, i) => (
         <DesignCard
           key={d.id}
           d={d}
           showAuthor={showAuthor}
           onToggleLike={onToggleLike}
+          rank={ranked ? i + 1 : undefined}
         />
       ))}
     </div>

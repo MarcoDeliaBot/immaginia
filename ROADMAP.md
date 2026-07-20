@@ -293,7 +293,8 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
     migrate v12) — LIVE
   · ⬜ hashtag/categorie + ricerca dei design pubblici
   · ⬜ raccolte/board personali (salva i design altrui, alla Pinterest)
-  · ⬜ classifica settimanale ("i più amati della settimana")
+  · ✅ **classifica settimanale** ("i più amati degli ultimi 7 giorni") — tab
+    Classifica in /gallery, medaglie 🥇🥈🥉 + chip 🔥, endpoint /leaderboard — LIVE
   · ⬜ DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
 - 🟡 **Rifiniture S1** (richieste da Marco dopo S4)
   · ✅ badge "Pubblico" sulle card dashboard + menu contestuale coerente

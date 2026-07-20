@@ -1020,4 +1020,8 @@ export const nl: Record<TranslationKey, string> = {
   "notif.friend_accept": "{name} heeft je vriendschapsverzoek geaccepteerd",
   "dash.public": "Openbaar",
   "editor.eyedropper": "Kleur kiezen",
+  "gallery.leaderboard": "Ranglijst",
+  "gallery.leaderboard.subtitle": "De meest geliefde ontwerpen van de afgelopen 7 dagen",
+  "gallery.leaderboard.week": "{n} likes deze week",
+  "gallery.leaderboard.rank": "Positie {n}",
 };

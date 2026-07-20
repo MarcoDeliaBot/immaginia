@@ -234,6 +234,47 @@ const app = new Hono()
       }
     },
   )
+  // ── CLASSIFICA settimanale (S4): i design più amati negli ultimi 7 giorni.
+  // Ordina per like RICEVUTI nell'ultima settimana (COUNT su design_like con
+  // createdAt recente), poi per like totali e recency. `weekLikes` = quanti
+  // mi piace ha preso questa settimana. Non si svuota mai (mostra comunque i
+  // top), i "caldi" salgono. Pubblico; resiliente (tabella mancante → vuoto).
+  .get(
+    "/leaderboard",
+    zValidator(
+      "query",
+      z.object({
+        page: z.coerce.number().min(1).default(1),
+        limit: z.coerce.number().min(1).max(60).default(24),
+      }),
+    ),
+    async (c) => {
+      const { page, limit } = c.req.valid("query");
+      try {
+        const r: any = await db.execute(sql`
+          SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
+                 pd."width", pd."height", pd."likeCount",
+                 u."name" AS "authorName", u."image" AS "authorImage",
+                 u."handle" AS "authorHandle",
+                 COUNT(dl."id")::int AS "weekLikes"
+          FROM "public_design" pd
+          LEFT JOIN "user" u ON u."id" = pd."userId"
+          LEFT JOIN "design_like" dl
+            ON dl."projectId" = pd."projectId"
+           AND dl."createdAt" > now() - interval '7 days'
+          GROUP BY pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
+                   pd."width", pd."height", pd."likeCount",
+                   u."name", u."image", u."handle"
+          ORDER BY "weekLikes" DESC, pd."likeCount" DESC, pd."publishedAt" DESC
+          LIMIT ${limit} OFFSET ${(page - 1) * limit}
+        `);
+        const data = await markLiked(rowsOf(r), await optionalUserId(c));
+        return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
+      } catch {
+        return c.json({ data: [], nextPage: null });
+      }
+    },
+  )
   // ── Feed "Seguiti": i design pubblicati da chi seguo (login) ──
   .get(
     "/feed/following",

@@ -12,14 +12,14 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Compass, Flame, Loader2, Sparkles, Users } from "lucide-react";
+import { Compass, Flame, Loader2, Sparkles, Trophy, Users } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 
-type Tab = "esplora" | "seguiti" | "scopri";
+type Tab = "esplora" | "seguiti" | "scopri" | "classifica";
 
 export default function GalleryPage() {
   const { t } = useI18n();
@@ -29,10 +29,11 @@ export default function GalleryPage() {
   const [loading, setLoading] = useState(true);
   const [needLogin, setNeedLogin] = useState(false);
 
-  const urlFor = (tb: Tab, p: number) =>
-    tb === "seguiti"
-      ? `/api/social/feed/following?page=${p}&limit=24`
-      : `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24`;
+  const urlFor = (tb: Tab, p: number) => {
+    if (tb === "seguiti") return `/api/social/feed/following?page=${p}&limit=24`;
+    if (tb === "classifica") return `/api/social/leaderboard?page=${p}&limit=24`;
+    return `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24`;
+  };
 
   const load = useCallback(async (tb: Tab, p: number) => {
     setLoading(true);
@@ -93,6 +94,7 @@ export default function GalleryPage() {
 
   const TABS: { id: Tab; icon: typeof Compass; label: string; subtitle: string }[] = [
     { id: "esplora", icon: Compass, label: t("social.explore.title"), subtitle: t("social.explore.subtitle") },
+    { id: "classifica", icon: Trophy, label: t("gallery.leaderboard"), subtitle: t("gallery.leaderboard.subtitle") },
     { id: "seguiti", icon: Users, label: t("gallery.following"), subtitle: t("gallery.following.subtitle") },
     { id: "scopri", icon: Flame, label: t("gallery.discover"), subtitle: t("gallery.discover.subtitle") },
   ];
@@ -196,7 +198,7 @@ export default function GalleryPage() {
           </div>
         ) : (
           <>
-            <DesignGrid designs={designs} showAuthor onToggleLike={onToggleLike} />
+            <DesignGrid designs={designs} showAuthor onToggleLike={onToggleLike} ranked={tab === "classifica"} />
             {nextPage && (
               <div className="flex justify-center pt-6">
                 <button

@@ -1020,4 +1020,8 @@ export const no: Record<TranslationKey, string> = {
   "notif.friend_accept": "{name} accepted your friend request",
   "dash.public": "Public",
   "editor.eyedropper": "Pick a color",
+  "gallery.leaderboard": "Leaderboard",
+  "gallery.leaderboard.subtitle": "The most-loved designs of the last 7 days",
+  "gallery.leaderboard.week": "{n} likes this week",
+  "gallery.leaderboard.rank": "Rank {n}",
 };

@@ -3099,3 +3099,30 @@ per Safari/Firefox dove EyeDropper non c'è.
 OpenGraph SSR con immagini vere, LIVE) · ✅ pipetta (EyeDropper, LIVE).
 PROSSIMO possibile: resto di S4 (hashtag/ricerca, raccolte alla Pinterest,
 classifica settimanale, messaggi privati sulla base amicizia).
+
+## Fatto (20/7, ottantanovesima) — S4 (2° pezzo): CLASSIFICA settimanale
+Marco: "porta avanti la Fase S4" (dallo spazio Cowork). Scelto il mattone più
+sensato: la CLASSIFICA settimanale — riusa tutto (galleria, griglia, like con
+createdAt), è in sinergia con le notifiche (ricevi like → sali), e NON serve
+migrate.
+
+Nuovo tab **"Classifica"** in /gallery (accanto a Esplora/Seguiti/Scopri): mostra
+i design ordinati per **mi piace ricevuti negli ultimi 7 giorni**. I primi 3 hanno
+la medaglia 🥇🥈🥉 (gli altri #N), e ogni card "calda" ha un chip **🔥 N** coi like
+della settimana. Non si svuota mai: se pochi like recenti, in coda restano i più
+amati di sempre; i caldi salgono in cima.
+
+API: GET /api/social/leaderboard (pubblico) — COUNT su design_like con
+`createdAt > now() - interval '7 days'`, GROUP BY design, ORDER BY weekLikes DESC,
+likeCount DESC, publishedAt DESC; campo `weekLikes` in risposta; markLiked come
+/explore; resiliente. UI: design-grid.tsx guadagna `weekLikes` in PublicDesign +
+prop `ranked` (passa il rank 1-based) + badge posizione e chip 🔥 nella card;
+gallery.tsx tab classifica + urlFor. i18n +4 chiavi gallery.leaderboard* (con {n})
+in tutti i 32 file. NESSUNA migrate (design_like.createdAt esiste da v8).
+
+Verifica: tsc 0, build ok (/gallery 4.71kB), Playwright 9/9 (tab, 4 design,
+sottotitolo it, 4 badge posizione, oro alla #1, 3 chip 🔥 dove weekLikes>0, la #1
+mostra 15, la card a 0 niente chip ma ha il badge). Da verificare in prod:
+l'endpoint /leaderboard risponde JSON dopo il deploy.
+PROSSIMO in S4: hashtag/ricerca dei design, raccolte alla Pinterest, messaggi
+privati (sopra l'amicizia).
