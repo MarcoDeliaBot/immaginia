@@ -2741,3 +2741,28 @@ paese localizzato/email, 404, bottone Pubblica che invia il POST) · build
 social-profilo. Deploy + migrate v7 in produzione.
 PROSSIMO social: **S2 — interazioni** (mi piace, segui libero, amicizia con
 accettazione, feed Seguiti/Scopri).
+
+## Fatto (20/7, settantasettesima) — SOCIAL S1b: Pubblica dall'editor + SEED galleria
+Due comodità richieste da Marco dopo S1.
+
+**1. Pubblica dentro l'editor.** Il bottone "Condividi" (navbar) era un semplice
+copia-link → ora è un menu a tendina: "Copia link" + (se non è /demo)
+"Pubblica nel profilo" e "Ritira dalla pubblicazione". Stessi hook della
+dashboard (use-publish-design). Così pubblichi mentre lavori, senza tornare
+in dashboard. In /demo le voci Pubblica sono nascoste (nessun progetto vero).
+Nuova chiave i18n navbar.copyLink ×32 (844/file).
+
+**2. Galleria seminata.** Nuova rotta admin GET /api/admin/seed-gallery?key=…
+(idempotente, ON CONFLICT): crea l'account UFFICIALE @immaginia
+(id immaginia-official; "immaginia" è riservato via API) e inserisce un
+public_design per ognuno dei 10 template built-in (import dinamico di
+builtin-templates → non pesa sul cold-start). Così /esplora e /u/immaginia
+non sono più vuoti al primo accesso. Le thumbnail sono i PNG in
+public/templates/ (percorsi relativi, serviti dal dominio).
+
+NOTA sandbox: il DB Neon NON è raggiungibile da qui (egress allowlist) → seed
+e scritture si verificano solo in produzione (via www.immaginia.com dopo il
+deploy), non in locale. Le pagine si testano coi mock.
+Verifica: tsc 0 · Playwright 6/6 (menu Condividi con Pubblica/Ritira che invia
+il POST; demo senza Pubblica) · build ok · screenshot social-navbar-share.
+Deploy + seed-gallery in produzione.

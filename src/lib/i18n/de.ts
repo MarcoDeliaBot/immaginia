@@ -960,4 +960,5 @@ export const de: Record<TranslationKey, string> = {
   "social.publish.noHandle": "Wähle zuerst dein @handle in den Kontoeinstellungen.",
   "social.publish.failed": "Veröffentlichung fehlgeschlagen.",
   "social.unpublish.done": "Aus der Veröffentlichung entfernt.",
+  "navbar.copyLink": "Link kopieren",
 };

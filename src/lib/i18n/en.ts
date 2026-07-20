@@ -959,6 +959,7 @@ export const en = {
   "social.publish.noHandle": "First choose your @handle in Account settings.",
   "social.publish.failed": "Publishing failed.",
   "social.unpublish.done": "Removed from publication.",
+  "navbar.copyLink": "Copy link",
 } as const;
 
 export type TranslationKey = keyof typeof en;

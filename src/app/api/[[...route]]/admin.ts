@@ -184,6 +184,46 @@ const app = new Hono()
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
   })
+  // ── SEED GALLERIA (20/7): semina /esplora coi nostri template built-in così
+  // non è mai vuota (piano Social S1). Attribuiti a un account UFFICIALE
+  // @immaginia (creato qui; "immaginia" è riservato via API). Idempotente:
+  // ON CONFLICT aggiorna → rilanciabile senza duplicati. Import dinamico dei
+  // template: non pesa sul cold-start delle altre rotte API.
+  .get("/seed-gallery", async (c) => {
+    if (c.req.query("key") !== ADMIN_KEY) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    try {
+      const { BUILTIN_TEMPLATES } = await import(
+        "@/features/editor/data/builtin-templates"
+      );
+      await db.execute(sql`
+        INSERT INTO "user" ("id", "name", "email", "handle")
+        VALUES ('immaginia-official', 'Immaginia', 'gallery@immaginia.com', 'immaginia')
+        ON CONFLICT ("id") DO UPDATE SET "name" = 'Immaginia', "handle" = 'immaginia'
+      `);
+      let seeded = 0;
+      for (const tpl of BUILTIN_TEMPLATES) {
+        await db.execute(sql`
+          INSERT INTO "public_design"
+            ("id", "projectId", "userId", "title", "thumbnailUrl", "json", "width", "height", "publishedAt")
+          VALUES
+            (${"pd-seed-" + tpl.id}, ${"seed-" + tpl.id}, 'immaginia-official',
+             ${tpl.name}, ${tpl.thumbnailUrl}, ${tpl.json}, ${tpl.width}, ${tpl.height}, now())
+          ON CONFLICT ("projectId") DO UPDATE SET
+            "title" = EXCLUDED."title",
+            "thumbnailUrl" = EXCLUDED."thumbnailUrl",
+            "json" = EXCLUDED."json",
+            "width" = EXCLUDED."width",
+            "height" = EXCLUDED."height"
+        `);
+        seeded++;
+      }
+      return c.json({ ok: true, seeded, author: "immaginia" });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 300) }, 500);
+    }
+  })
   // ruolo dell'utente loggato — la usa il menu utente per decidere se
   // mostrare "Pannello di controllo". Mai 401: {role:null} se anonimo.
   .get("/me", async (c) => {

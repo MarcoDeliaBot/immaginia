@@ -960,4 +960,5 @@ export const nl: Record<TranslationKey, string> = {
   "social.publish.noHandle": "Kies eerst je @handle in Accountinstellingen.",
   "social.publish.failed": "Publiceren mislukt.",
   "social.unpublish.done": "Uit publicatie verwijderd.",
+  "navbar.copyLink": "Link kopiëren",
 };

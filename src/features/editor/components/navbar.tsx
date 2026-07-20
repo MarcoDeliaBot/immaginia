@@ -9,10 +9,13 @@ import {
   Cloud,
   CloudOff,
   Download,
+  EyeOff,
   FileImage,
   FileJson,
   FilePlus2,
   FileText,
+  Globe,
+  Link2,
   Loader,
   MessageSquareHeart,
   MousePointerClick,
@@ -31,6 +34,10 @@ import { toast } from "sonner";
 
 import { UserButton } from "@/features/auth/components/user-button";
 import { useCreateProject } from "@/features/projects/api/use-create-project";
+import {
+  usePublishDesign,
+  useUnpublishDesign,
+} from "@/features/projects/api/use-publish-design";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { Logo } from "@/features/editor/components/logo";
@@ -168,6 +175,9 @@ export const Navbar = ({
   const { t } = useI18n();
   const router = useRouter();
   const createProject = useCreateProject();
+  // Social S1: pubblica/ritira il progetto corrente dallo stesso menu Condividi
+  const publishDesign = usePublishDesign();
+  const unpublishDesign = useUnpublishDesign();
   const [name, setName] = useState(defaultName ?? t("dash.untitled"));
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
@@ -492,17 +502,43 @@ export const Navbar = ({
               {t("navbar.present")}
             </Button>
           </Hint>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={() => {
-              navigator.clipboard?.writeText(window.location.href);
-              toast.success(t("share.copied"));
-            }}
-          >
-            <Share2 className="size-4 mr-2" />
-            {t("navbar.share")}
-          </Button>
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger asChild>
+              <Button size="sm" variant="outline" data-testid="navbar-share">
+                <Share2 className="size-4 mr-2" />
+                {t("navbar.share")}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[15rem]">
+              <DropdownMenuItem
+                data-testid="share-copy-link"
+                onClick={() => {
+                  navigator.clipboard?.writeText(window.location.href);
+                  toast.success(t("share.copied"));
+                }}
+              >
+                <Link2 className="size-4 mr-2" /> {t("navbar.copyLink")}
+              </DropdownMenuItem>
+              {/* In /demo non c'è un progetto vero da pubblicare */}
+              {id !== "demo" && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    data-testid="navbar-publish"
+                    onClick={() => publishDesign.mutate(id)}
+                  >
+                    <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    data-testid="navbar-unpublish"
+                    onClick={() => unpublishDesign.mutate(id)}
+                  >
+                    <EyeOff className="size-4 mr-2" /> {t("social.unpublish")}
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button

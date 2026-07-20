@@ -960,4 +960,5 @@ export const it: Record<TranslationKey, string> = {
   "social.publish.noHandle": "Prima scegli il tuo @handle in Impostazioni account.",
   "social.publish.failed": "Pubblicazione non riuscita.",
   "social.unpublish.done": "Ritirato dalla pubblicazione.",
+  "navbar.copyLink": "Copia link",
 };
