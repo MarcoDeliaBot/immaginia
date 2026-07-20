@@ -113,6 +113,16 @@ export const SignUpCard = () => {
             )}
           </Button>
         </form>
+        <p className="text-[11px] leading-snug text-muted-foreground">
+          {t("auth.consent")}{" "}
+          <Link href="/termini" className="text-primary hover:underline">
+            {t("footer.terms")}
+          </Link>
+          {" · "}
+          <Link href="/privacy" className="text-primary hover:underline">
+            {t("footer.privacy")}
+          </Link>
+        </p>
         {/* Bottoni social solo se il provider è davvero configurato (#52) */}
         {oauth.any && (
           <>

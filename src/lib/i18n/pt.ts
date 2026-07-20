@@ -1058,4 +1058,7 @@ export const pt: Record<TranslationKey, string> = {
   "magicLayers.error": "Não foi possível dividir a imagem, tente de novo",
   "magicLayers.step.subject": "Separando o sujeito…",
   "magicLayers.step.background": "Reconstruindo o fundo…",
+  "auth.consent": "Ao registares-te aceitas os nossos",
+  "footer.terms": "Termos",
+  "footer.privacy": "Privacidade",
 };

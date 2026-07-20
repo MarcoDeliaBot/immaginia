@@ -1055,4 +1055,7 @@ export const fr: Record<TranslationKey, string> = {
   "magicLayers.error": "Impossible de décomposer l'image, réessaie",
   "magicLayers.step.subject": "Séparation du sujet…",
   "magicLayers.step.background": "Reconstruction du fond…",
+  "auth.consent": "En vous inscrivant, vous acceptez nos",
+  "footer.terms": "Conditions",
+  "footer.privacy": "Confidentialité",
 };

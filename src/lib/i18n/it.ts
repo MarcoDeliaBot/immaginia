@@ -1058,4 +1058,7 @@ export const it: Record<TranslationKey, string> = {
   "magicLayers.error": "Non è stato possibile scomporre l'immagine, riprova",
   "magicLayers.step.subject": "Separo il soggetto…",
   "magicLayers.step.background": "Ricostruisco lo sfondo…",
+  "auth.consent": "Registrandoti accetti i nostri",
+  "footer.terms": "Termini",
+  "footer.privacy": "Privacy",
 };

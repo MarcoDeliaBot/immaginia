@@ -1058,4 +1058,7 @@ export const nl: Record<TranslationKey, string> = {
   "magicLayers.error": "Kan de afbeelding niet splitsen, probeer opnieuw",
   "magicLayers.step.subject": "Onderwerp scheiden…",
   "magicLayers.step.background": "Achtergrond herstellen…",
+  "auth.consent": "Door je te registreren accepteer je onze",
+  "footer.terms": "Voorwaarden",
+  "footer.privacy": "Privacy",
 };

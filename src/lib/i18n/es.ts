@@ -1058,4 +1058,7 @@ export const es: Record<TranslationKey, string> = {
   "magicLayers.error": "No se pudo dividir la imagen, inténtalo de nuevo",
   "magicLayers.step.subject": "Separando el sujeto…",
   "magicLayers.step.background": "Reconstruyendo el fondo…",
+  "auth.consent": "Al registrarte aceptas nuestros",
+  "footer.terms": "Términos",
+  "footer.privacy": "Privacidad",
 };

@@ -1058,4 +1058,7 @@ export const de: Record<TranslationKey, string> = {
   "magicLayers.error": "Bild konnte nicht zerlegt werden, versuch es erneut",
   "magicLayers.step.subject": "Motiv wird getrennt…",
   "magicLayers.step.background": "Hintergrund wird rekonstruiert…",
+  "auth.consent": "Mit der Registrierung akzeptierst du unsere",
+  "footer.terms": "Nutzungsbedingungen",
+  "footer.privacy": "Datenschutz",
 };

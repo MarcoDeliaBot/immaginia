@@ -31,6 +31,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 > per lo scontorno + Gomma Magica per lo sfondo, nessuna chiave). Pulsante in
 > toolbar con l'immagine selezionata + pannello con avanzamento. E2E dedicato
 > in CI, **10/10 verifiche**.
+>
+> **LANCIO (20/7): ✅ pagine legali /privacy + /termini** (IT autoritativo + EN),
+> link nel footer e consenso sul sign-up — prerequisito per l'OAuth Google.
+> Bozza da far validare a un legale + dati Titolare. Il resto del Lancio
+> (chiavi OAuth Google/GitHub, SMTP) è pronto lato codice: step esatti in
+> **`LANCIO.md`**. Registrazione email+password + beta aperta = già pubblica.
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,

@@ -3376,3 +3376,29 @@ RISULTATO: `npm run check` verde (typecheck, lint **0 warning**, build
 produzione completa). Suite E2E completa contro il **server di produzione**
 (come la CI): editor **10/10 + 7/7**, Social S4 **8+9+11+13+13** — **nessuna
 regressione**. Da spedire su main → deploy Vercel automatico.
+
+## Fatto (20/7, novantaseiesima) — PAGINE LEGALI (prerequisito Lancio)
+Per aprire Immaginia al pubblico con login Google servono le pagine legali
+(Google non approva lo schermo di consenso senza URL Privacy). Create:
+- **/privacy** e **/termini**: testo GRANDE e leggibile, corpo AUTORITATIVO in
+  italiano + versione inglese per il pubblico internazionale (le altre lingue
+  vedono l'inglese: tradurre testi legali in 32 lingue sarebbe impreciso e
+  rischioso). Contenuti VERI su misura di Immaginia: account (password solo
+  come hash), design salvati, **AI che gira nel browser (immagini mai inviate
+  ai nostri server)**, niente vendita di dati, cookie solo tecnici, Vercel
+  Analytics anonimo, diritti GDPR, contatto info@immaginia.com.
+- Link nel **footer della landing** (colonna "Legale" + riga in fondo) e riga
+  di **consenso sul sign-up** ("Registrandoti accetti i nostri Termini · Privacy").
+- 3 chiavi i18n (auth.consent, footer.terms, footer.privacy) × 32 lingue.
+- E2E dedicato (`test-legal.mjs`, agganciato alla CI dentro test:e2e:social):
+  /privacy e /termini rispondono 200, titoli IT/EN corretti, link incrociati e
+  navigazione, consenso sul sign-up, link nel footer — tutte le verifiche ✓.
+
+⚠️ Sono una **bozza solida ma da far rivedere a un legale** prima del lancio
+ufficiale, e da completare con i dati del Titolare (denominazione/P.IVA: nel
+footer c'è ancora il segnaposto `P.IVA IT0000000000`).
+
+RISULTATO: `npm run check` verde (typecheck, lint 0 warning, build); intera
+suite E2E di produzione verde — Social **8+9+11+13+13 + legali**, editor
+**7/7 + 10/10** — nessuna regressione. Con queste pagine, l'URL Privacy per la
+verifica OAuth di Google è pronto (vedi LANCIO.md §4).

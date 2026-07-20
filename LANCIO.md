@@ -1,0 +1,140 @@
+# 🚀 Blocco Lancio — aprire Immaginia al pubblico
+
+> Verificato sul codice il 20/7. TL;DR: **il codice è già pronto.** Le persone
+> possono **già** registrarsi con email+password e, grazie a `BETA_OPEN_ACCESS`,
+> ricevono **tutto gratis** (nessun paywall). Login Google/GitHub è **scritto e
+> pronto**: si accende da solo appena metti le chiavi su Vercel, **senza nessun
+> deploy di codice**. Quello che manca è tutto e solo dalla tua parte (account e
+> chiavi) — qui sotto gli step esatti, zero indovinelli.
+
+---
+
+## 1) Cosa è GIÀ pronto (niente da fare)
+
+- **Registrazione email + password**: funziona (hash bcrypt cost 12). Le persone
+  possono iscriversi e accedere subito.
+- **Beta aperta = tutti Pro, gratis**: `/subscriptions/current` considera attivo
+  ogni utente registrato finché `BETA_OPEN_ACCESS` non è `false`. Stripe resta
+  pronto ma **spento** (nessun pagamento richiesto per lanciare).
+- **Bottoni Google/GitHub “intelligenti”**: la pagina di accesso mostra i bottoni
+  social **solo se il provider è davvero configurato** (interroga
+  `/api/auth/providers`). Finché non metti le chiavi, si vede solo email+password
+  — **nessun bottone morto**. Appena aggiungi le chiavi su Vercel, i bottoni
+  **compaiono da soli**.
+- **Recupero password / email**: il motore c’è (`send-email.ts`, SMTP di casa con
+  fallback Resend). Si attiva mettendo le variabili SMTP (vedi §5).
+
+---
+
+## 2) 🔑 OAuth Google (accesso “Continua con Google”)
+
+**a. Schermata consenso OAuth** (Google Cloud Console → *API e servizi* →
+*Schermata consenso OAuth*):
+- Tipo utente: **Esterno**.
+- Nome app: **Immaginia** · Email di supporto: la tua · Logo (facoltativo).
+- **Domini autorizzati**: `immaginia.com`.
+- **Privacy Policy URL**: `https://www.immaginia.com/privacy`  ⟵ *serve la pagina (§4)*
+- **Termini di servizio URL**: `https://www.immaginia.com/termini`  ⟵ *serve la pagina (§4)*
+- In “Pubblicazione”: in stato **Testing** puoi far entrare fino a 100 utenti di
+  test; per il pubblico vero premi **Pubblica app** (Google può mostrare un
+  avviso “app non verificata” finché non completi la verifica — accettabile per
+  un lancio soft; la verifica piena arriva dopo).
+
+**b. Credenziali** (Google Cloud Console → *Credenziali* → *Crea credenziali* →
+*ID client OAuth* → tipo **Applicazione web**):
+- **Origini JavaScript autorizzate**: `https://www.immaginia.com`
+- **URI di reindirizzamento autorizzati** (ESATTO):
+  `https://www.immaginia.com/api/auth/callback/google`
+  - (se usi anche il dominio Vercel: aggiungi
+    `https://immaginia.vercel.app/api/auth/callback/google`)
+- Copia **ID client** e **Client secret**.
+
+**c. Su Vercel** (vedi §6): imposta
+- `AUTH_GOOGLE_ID` = ID client
+- `AUTH_GOOGLE_SECRET` = Client secret
+
+---
+
+## 3) 🔑 OAuth GitHub (accesso “Continua con GitHub”)
+
+GitHub → *Settings* → *Developer settings* → *OAuth Apps* → **New OAuth App**:
+- **Application name**: Immaginia
+- **Homepage URL**: `https://www.immaginia.com`
+- **Authorization callback URL** (ESATTO):
+  `https://www.immaginia.com/api/auth/callback/github`
+- Genera un **Client secret**, copia **Client ID** + secret.
+
+**Su Vercel**:
+- `AUTH_GITHUB_ID` = Client ID
+- `AUTH_GITHUB_SECRET` = Client secret
+
+> Puoi accendere anche uno solo dei due provider: i bottoni compaiono in modo
+> indipendente. GitHub è il più veloce da configurare (nessuna schermata di
+> consenso da verificare).
+
+---
+
+## 4) 📄 Pagine legali (prerequisito per Google)
+
+Google **non approva** lo schermo di consenso senza un URL Privacy Policy (e in
+pratica serve anche Termini). Oggi queste pagine **non esistono** ancora
+(`/privacy`, `/termini`). Sono un lavoro **lato codice che posso fare io** (bozza
+su misura per Immaginia: account utente, design salvati, AI nel browser, niente
+vendita di dati) da rivedere insieme. Dimmi “fai le pagine legali” e le costruisco
+(pagine + link nel footer + traduzioni in 32 lingue).
+
+---
+
+## 5) ✉️ Email transazionali (facoltativo ma consigliato)
+
+Servono per “Password dimenticata” e per ricevere i feedback su
+`info@immaginia.com`. Senza, l’app funziona ma quelle email non partono.
+Variabili su Vercel (`send-email.ts`):
+- `SMTP_HOST`, `SMTP_PORT` (465 = SSL, 587 = STARTTLS), `SMTP_USER`, `SMTP_PASS`
+- `EMAIL_FROM` (es. `Immaginia <info@immaginia.com>`)
+- In alternativa, solo `RESEND_API_KEY` (fallback Resend).
+
+---
+
+## 6) ⚙️ Vercel — dove mettere le variabili
+
+Progetto → **Settings** → **Environment Variables** → aggiungi (ambiente
+**Production**, meglio anche **Preview**):
+
+| Variabile | Valore | Note |
+|---|---|---|
+| `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | da §2 | login Google |
+| `AUTH_GITHUB_ID` / `AUTH_GITHUB_SECRET` | da §3 | login GitHub |
+| `AUTH_SECRET` | (già impostata) | firma le sessioni — **non toccare** |
+| `AUTH_URL` | `https://www.immaginia.com` | consigliata, per callback certi |
+| `BETA_OPEN_ACCESS` | `true` | tutti Pro gratis (già così) |
+| `SMTP_*` / `EMAIL_FROM` | da §5 | facoltativo |
+
+Poi **Redeploy** dall’ultimo deployment (le variabili si applicano al riavvio;
+**nessuna modifica di codice** necessaria). ⚠️ Non impostare mai `NEXT_PUBLIC_E2E`
+su Vercel (è solo per i test della CI).
+
+---
+
+## 7) ✅ Verifica dopo l’attivazione
+
+1. Apri `https://www.immaginia.com/sign-in` → devono comparire i bottoni
+   “Continua con Google/GitHub”.
+2. Prova un login Google e uno GitHub → deve reindirizzare a `/dashboard`.
+3. Crea un account email+password nuovo → verifica l’accesso e l’editor.
+4. (Se SMTP attivo) prova “Password dimenticata” → arriva l’email.
+
+---
+
+## 8) Stripe / pagamenti → RIMANDATO
+
+In beta aperta non serve. Il codice Stripe resta pronto: quando vorrai chiudere
+la beta, basterà `BETA_OPEN_ACCESS=false` + le chiavi Stripe, senza riscrivere
+nulla.
+
+---
+
+### In sintesi
+Il **lancio email+password è già possibile oggi**. Per il lancio “completo” con
+login social servono: le **chiavi OAuth** (tue, §2–3), le **pagine legali** (le
+faccio io, §4) e, opzionale, l’**SMTP** (§5). Dimmi da dove partire.

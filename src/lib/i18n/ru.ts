@@ -1055,4 +1055,7 @@ export const ru: Record<TranslationKey, string> = {
   "magicLayers.error": "Couldn't split the image, try again",
   "magicLayers.step.subject": "Separating the subject…",
   "magicLayers.step.background": "Rebuilding the background…",
+  "auth.consent": "By signing up you accept our",
+  "footer.terms": "Terms",
+  "footer.privacy": "Privacy",
 };

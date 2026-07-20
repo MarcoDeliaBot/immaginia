@@ -1057,6 +1057,9 @@ export const en = {
   "magicLayers.error": "Couldn't split the image, try again",
   "magicLayers.step.subject": "Separating the subject…",
   "magicLayers.step.background": "Rebuilding the background…",
+  "auth.consent": "By signing up you accept our",
+  "footer.terms": "Terms",
+  "footer.privacy": "Privacy",
 } as const;
 
 export type TranslationKey = keyof typeof en;
