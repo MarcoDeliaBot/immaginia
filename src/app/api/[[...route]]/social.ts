@@ -56,6 +56,55 @@ const markLiked = async (
   }
 };
 
+// conteggi follower/seguiti + stato "lo seguo?" / "sono io?". Resiliente:
+// se la tabella follow non è migrata, zeri e false (il profilo resta intero).
+const followStats = async (
+  profileUserId: string,
+  meId: string | null,
+): Promise<{
+  followerCount: number;
+  followingCount: number;
+  isFollowing: boolean;
+  isSelf: boolean;
+}> => {
+  const base = {
+    followerCount: 0,
+    followingCount: 0,
+    isFollowing: false,
+    isSelf: !!meId && meId === profileUserId,
+  };
+  try {
+    const r: any = await db.execute(sql`
+      SELECT
+        (SELECT COUNT(*)::int FROM "follow" WHERE "followingId" = ${profileUserId}) AS "followers",
+        (SELECT COUNT(*)::int FROM "follow" WHERE "followerId" = ${profileUserId}) AS "following",
+        (SELECT COUNT(*)::int FROM "follow"
+           WHERE "followerId" = ${meId} AND "followingId" = ${profileUserId}) AS "mine"
+    `);
+    const row = rowsOf(r)[0] ?? {};
+    return {
+      followerCount: Number(row.followers ?? 0),
+      followingCount: Number(row.following ?? 0),
+      isFollowing: Number(row.mine ?? 0) > 0,
+      isSelf: base.isSelf,
+    };
+  } catch {
+    return base;
+  }
+};
+
+// risolve un @handle nell'id utente (per i bottoni follow che usano l'handle)
+const userIdByHandle = async (handle: string): Promise<string | null> => {
+  try {
+    const r: any = await db.execute(
+      sql`SELECT "id" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1`,
+    );
+    return rowsOf(r)[0]?.id ?? null;
+  } catch {
+    return null;
+  }
+};
+
 const app = new Hono()
   // ── Galleria pubblica (Esplora) ──
   .get(
@@ -119,7 +168,9 @@ const app = new Hono()
           ORDER BY "publishedAt" DESC LIMIT 60
         `);
 
-        const designs = await markLiked(rowsOf(dr), await optionalUserId(c));
+        const meId = await optionalUserId(c);
+        const designs = await markLiked(rowsOf(dr), meId);
+        const follow = await followStats(user.id, meId);
         return c.json({
           profile: {
             name: user.name,
@@ -130,6 +181,7 @@ const app = new Hono()
             website: user.website,
             publicEmail: user.publicEmail,
             links,
+            ...follow,
           },
           designs,
         });
@@ -273,6 +325,70 @@ const app = new Hono()
       }
     },
   );
+
+// numero follower ATTUALE di un utente (COUNT vero)
+async function followerCountOf(userId: string): Promise<number> {
+  const r: any = await db.execute(sql`
+    SELECT COUNT(*)::int AS "n" FROM "follow" WHERE "followingId" = ${userId}
+  `);
+  return Number(rowsOf(r)[0]?.n ?? 0);
+}
+
+// ── SEGUI (login): segui l'utente con questo @handle ──
+app.post(
+  "/follow/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    if (target === me) return c.json({ error: "self" }, 400);
+    try {
+      await db.execute(sql`
+        INSERT INTO "follow" ("id", "followerId", "followingId")
+        VALUES (${crypto.randomUUID()}, ${me}, ${target})
+        ON CONFLICT ("followerId", "followingId") DO NOTHING
+      `);
+      logActivity(me, "user.follow", target, handle);
+      return c.json({
+        ok: true,
+        following: true,
+        followerCount: await followerCountOf(target),
+      });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── SMETTI DI SEGUIRE (login) ──
+app.delete(
+  "/follow/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    try {
+      await db.execute(sql`
+        DELETE FROM "follow" WHERE "followerId" = ${me} AND "followingId" = ${target}
+      `);
+      return c.json({
+        ok: true,
+        following: false,
+        followerCount: await followerCountOf(target),
+      });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
 
 // ricalcola il conteggio VERO dei like e lo scrive su public_design (niente
 // deriva: il numero mostrato è sempre COUNT(*) reale). Ritorna il nuovo totale.

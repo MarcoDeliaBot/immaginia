@@ -964,4 +964,10 @@ export const nl: Record<TranslationKey, string> = {
   "social.like": "Vind ik leuk",
   "social.like.login": "Log in om te liken",
   "social.like.failed": "Je like kon niet worden opgeslagen",
+  "social.follow": "Volgen",
+  "social.following": "Volgend",
+  "social.followers": "volgers",
+  "social.follows": "volgend",
+  "social.follow.login": "Log in om te volgen",
+  "social.follow.failed": "Actie mislukt",
 };

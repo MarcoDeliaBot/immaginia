@@ -2795,3 +2795,38 @@ conteggio, revert su 401). tsc 0, build ok (/gallery 3.5kB). Screenshot
 social-likes. Deploy + migrate v8.
 PROSSIMO S2: **SEGUI** (tabella follow, contatori, bottone su /u/<handle>),
 poi amicizia e feed.
+
+## Fatto (20/7, settantanovesima) — S2 SEGUI + 42 font in più; risposte Stili/Assistente
+Marco: 4 punti — segui, tante font, e "se non fatti" l'assistente AI e il pannello Stili.
+
+**SEGUI (S2, alla Instagram, libero).** Tabella `follow` (followerId, followingId,
+coppia UNICA) + migrate v9. API social: POST/DELETE /follow/:handle (login;
+non puoi seguirti; risolve handle→id). Il profilo /u/<handle> ora restituisce
+followerCount, followingCount, isFollowing, isSelf (conteggi COUNT veri,
+resilienti). UI profilo: contatori "N follower · N seguiti" + bottone
+**Segui / Segui già** (grad viola → outline), nascosto sul PROPRIO profilo,
+ottimista, 401→"Accedi per seguire". Helper features/social/follow.ts.
+i18n +6 chiavi (853/file). Playwright 11/11.
+
+**42 FONT GOOGLE IN PIÙ (self-hostate, fontsource).** Da 37 a **79 famiglie**:
+sans (Roboto, Open Sans, Lato, Raleway, Nunito, Work Sans, Rubik, Manrope,
+DM Sans, Quicksand, Josefin Sans, Kanit, Barlow, Outfit, Plus Jakarta Sans),
+serif (Merriweather, Lora, PT Serif, Cormorant/EB Garamond, Libre Baskerville,
+Crimson Text, Noto Serif), display (Anton, Righteous, Alfa Slab One, Fredoka,
+Archivo Black, Staatliches), scrittura (Dancing Script, Great Vibes, Satisfy,
+Sacramento, Permanent Marker, Amatic SC, Indie Flower, Shadows Into Light,
+Courgette), mono (Roboto Mono, JetBrains Mono, Source Code Pro, Space Mono).
+Install @fontsource, @import in fonts.css (400 sempre + 700 dove esiste,
+verificato per non rompere il build), nomi nell'array `fonts` (types.ts).
+Restano self-hostate (nessuna dipendenza Google, come da regola). Screenshot
+fonts-panel (rendono nel loro carattere). Build +~1min (42 pacchetti).
+
+**RISPOSTE ai 2 "se non fatto":**
+- Pannello **STILI: GIÀ FATTO** (styles-sidebar.tsx): 14 palette (applicate per
+  luminanza) + combinazioni di font titolo/corpo. → avvisato Marco.
+- Assistente AI "come funziona" (scrive+parla+GIF): **NON fatto** → task #228,
+  prossimo lavoro dedicato (è grosso: Web Speech + GIF + walkthrough).
+
+Verifica: tsc 0 · Playwright 11/11 (follow) + font presenti nel picker · build ok
+(/u/[handle] 4.7kB, 79 font). Deploy + migrate v9.
+PROSSIMO: assistente AI "come funziona" (task #228), poi S2 amicizia + feed.

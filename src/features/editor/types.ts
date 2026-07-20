@@ -123,6 +123,21 @@ export const fonts = [
   "Platypi",
   "Scope One",
   "Monomakh",
+  // #F1 (20/7, Marco): 42 famiglie Google free in più, self-hostate (fontsource).
+  // Sans
+  "Roboto", "Open Sans", "Lato", "Raleway", "Nunito", "Work Sans", "Rubik",
+  "Manrope", "DM Sans", "Quicksand", "Josefin Sans", "Kanit", "Barlow",
+  "Outfit", "Plus Jakarta Sans",
+  // Serif
+  "Merriweather", "Lora", "PT Serif", "Cormorant Garamond", "EB Garamond",
+  "Libre Baskerville", "Crimson Text", "Noto Serif",
+  // Display / grassetti d'impatto
+  "Anton", "Righteous", "Alfa Slab One", "Fredoka", "Archivo Black", "Staatliches",
+  // Corsivo / scrittura a mano
+  "Dancing Script", "Great Vibes", "Satisfy", "Sacramento", "Permanent Marker",
+  "Amatic SC", "Indie Flower", "Shadows Into Light", "Courgette",
+  // Monospazio
+  "Roboto Mono", "JetBrains Mono", "Source Code Pro", "Space Mono",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",

@@ -54,8 +54,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   notifiche — piano in 4 fasi approvato (19/7).
 - **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
   nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
-- **Pannelli VistaCreate**: Stili (palette+font a un clic), Sfondi dedicato,
+- **Pannelli VistaCreate**: ✅ Stili (14 palette per-luminanza + combinazioni
+  font titolo/corpo — GIÀ FATTO, styles-sidebar.tsx). Restano: Sfondi dedicato,
   Home con ricerca dei formati.
+- **Font**: ✅ 79 famiglie (42 Google in più il 20/7, self-hostate fontsource).
+  Se un giorno servisse l'INTERO catalogo Google (centinaia), passare a
+  caricamento lazy on-demand invece del bundle.
 - **AI Assistente "Come funziona"**: aiutante che scrive, parla (Web Speech)
   e mostra GIF dimostrative.
 - **Altre magie AI**: Animate GIF/MP4 delle transizioni, Grafici da CSV,
@@ -257,7 +261,10 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
 - 🟡 **S2 — Interazioni** ← IN CORSO
   · ✅ MI PIACE (cuore interattivo + contatore; tabella design_like, migrate v8;
     like ottimista, 401→accedi) — LIVE
-  · ⬜ SEGUI senza accettazione (tabella follow) + contatori follower/seguiti ← PROSSIMO
+  · ✅ SEGUI senza accettazione (tabella follow, migrate v9) + contatori
+    follower/seguiti + bottone Segui/Segui già su /u/<handle> — LIVE
+  · ⬜ AMICIZIA con richiesta→accetta (pending/accepted) ← PROSSIMO in S2
+  · ⬜ feed "Seguiti" + feed "Scopri"
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
   · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)

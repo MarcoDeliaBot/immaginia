@@ -184,6 +184,25 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "design_like_project_idx"
         ON "design_like" ("projectId")
       `);
+      // v9 (20/7): SOCIAL S2 — "segui" (follower → following, coppia UNICA).
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "follow" (
+          "id" text PRIMARY KEY,
+          "followerId" text NOT NULL,
+          "followingId" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "follow_unique"
+        ON "follow" ("followerId", "followingId")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "follow_following_idx" ON "follow" ("followingId")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "follow_follower_idx" ON "follow" ("followerId")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -196,6 +215,7 @@ const app = new Hono()
           "user.profile-v6",
           "public_design",
           "design_like",
+          "follow",
         ],
       });
     } catch (e) {

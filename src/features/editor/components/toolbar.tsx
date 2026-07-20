@@ -252,6 +252,7 @@ export const Toolbar = ({
               onClick={() => onChangeActiveTool("font")}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-font"
               className={cn(
                 "w-auto px-2 text-sm",
                 activeTool === "font" && "bg-gray-100"

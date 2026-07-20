@@ -963,6 +963,12 @@ export const en = {
   "social.like": "Like",
   "social.like.login": "Sign in to like",
   "social.like.failed": "Couldn't save your like",
+  "social.follow": "Follow",
+  "social.following": "Following",
+  "social.followers": "followers",
+  "social.follows": "following",
+  "social.follow.login": "Sign in to follow",
+  "social.follow.failed": "Couldn't update follow",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -9,11 +9,13 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Globe, Link2, Loader2, Mail, MapPin, Sparkles } from "lucide-react";
+import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
+import { toggleFollowRequest } from "@/features/social/follow";
 
 interface Profile {
   name?: string | null;
@@ -24,6 +26,10 @@ interface Profile {
   website?: string | null;
   publicEmail?: string | null;
   links?: string[];
+  followerCount?: number;
+  followingCount?: number;
+  isFollowing?: boolean;
+  isSelf?: boolean;
 }
 
 const countryName = (code?: string | null, lang?: string) => {
@@ -113,6 +119,40 @@ export default function ProfilePage({
     [t],
   );
 
+  // segui / smetti di seguire — ottimista, con revert su errore
+  const onToggleFollow = useCallback(async () => {
+    if (!profile) return;
+    const was = !!profile.isFollowing;
+    setProfile((p) =>
+      p
+        ? {
+            ...p,
+            isFollowing: !was,
+            followerCount: Math.max(0, (p.followerCount ?? 0) + (was ? -1 : 1)),
+          }
+        : p,
+    );
+    try {
+      const res = await toggleFollowRequest(profile.handle, was);
+      setProfile((p) =>
+        p ? { ...p, isFollowing: res.following, followerCount: res.followerCount } : p,
+      );
+    } catch (e: any) {
+      setProfile((p) =>
+        p
+          ? {
+              ...p,
+              isFollowing: was,
+              followerCount: Math.max(0, (p.followerCount ?? 0) + (was ? 1 : -1)),
+            }
+          : p,
+      );
+      toast.error(
+        e?.status === 401 ? t("social.follow.login") : t("social.follow.failed"),
+      );
+    }
+  }, [profile, t]);
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
@@ -193,6 +233,16 @@ export default function ProfilePage({
                 <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
                   @{profile.handle}
                 </p>
+                <div className="flex items-center gap-4 text-[13.5px] text-slate-600">
+                  <span data-testid="follower-count">
+                    <b className="text-slate-900">{profile.followerCount ?? 0}</b>{" "}
+                    {t("social.followers")}
+                  </span>
+                  <span>
+                    <b className="text-slate-900">{profile.followingCount ?? 0}</b>{" "}
+                    {t("social.follows")}
+                  </span>
+                </div>
                 {profile.bio && (
                   <p className="text-[14.5px] text-slate-600 leading-relaxed max-w-[540px]">
                     {profile.bio}
@@ -235,6 +285,31 @@ export default function ProfilePage({
                   ))}
                 </div>
               </div>
+              {/* Segui (nascosto sul proprio profilo) — Marco S2 */}
+              {!profile.isSelf && (
+                <button
+                  type="button"
+                  data-testid="follow-btn"
+                  data-following={profile.isFollowing ? "1" : "0"}
+                  onClick={onToggleFollow}
+                  className={cn(
+                    "sm:ml-auto sm:self-start h-10 px-5 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition shrink-0",
+                    profile.isFollowing
+                      ? "border bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
+                      : "grad-magia text-white hover:brightness-105 shadow-sm",
+                  )}
+                >
+                  {profile.isFollowing ? (
+                    <>
+                      <UserCheck className="size-4" /> {t("social.following")}
+                    </>
+                  ) : (
+                    <>
+                      <UserPlus className="size-4" /> {t("social.follow")}
+                    </>
+                  )}
+                </button>
+              )}
             </div>
 
             {/* design pubblicati */}

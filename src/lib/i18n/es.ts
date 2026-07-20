@@ -964,4 +964,10 @@ export const es: Record<TranslationKey, string> = {
   "social.like": "Me gusta",
   "social.like.login": "Inicia sesión para dar me gusta",
   "social.like.failed": "No se pudo guardar tu me gusta",
+  "social.follow": "Seguir",
+  "social.following": "Siguiendo",
+  "social.followers": "seguidores",
+  "social.follows": "siguiendo",
+  "social.follow.login": "Inicia sesión para seguir",
+  "social.follow.failed": "No se pudo actualizar",
 };

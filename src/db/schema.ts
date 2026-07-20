@@ -213,6 +213,18 @@ export const designLikes = pgTable("design_like", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S2 (20/7): "segui" alla Instagram (libero, senza
+// accettazione). Una riga = follower segue following; UNICO sulla coppia.
+// I contatori si calcolano col COUNT vero (nessuna colonna denormalizzata).
+export const follows = pgTable("follow", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  followerId: text("followerId").notNull(),
+  followingId: text("followingId").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.
