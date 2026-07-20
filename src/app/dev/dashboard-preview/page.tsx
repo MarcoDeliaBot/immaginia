@@ -165,6 +165,14 @@ export default function DashboardPreview() {
             prev.map((p) => (p.id === id ? { ...p, starred } : p)),
           )
         }
+        // Social S1: nell'anteprima chiamiamo davvero l'endpoint (intercettabile
+        // dai test) così il cablaggio del bottone è verificabile end-to-end
+        onPublish={(id) => {
+          fetch(`/api/social/publish/${id}`, { method: "POST" }).catch(() => {});
+        }}
+        onUnpublish={(id) => {
+          fetch(`/api/social/publish/${id}`, { method: "DELETE" }).catch(() => {});
+        }}
       />
     </div>
   );

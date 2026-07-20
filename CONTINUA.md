@@ -2696,3 +2696,48 @@ Ctrl+[ sposta indietro, Alt+1 apre livelli, ricerca square/quadrato/cerchio/
 circle/rombo/stella/cuore) · build 17/17 · screenshot 5punti-final.png.
 PROSSIMO: **parti col social** (Fase S1: profili pubblici /u/<handle> +
 /esplora), richiesta esplicita di Marco dopo questo batch.
+
+## Fatto (20/7, settantaseiesima) — SOCIAL Fase S1: profili pubblici + /esplora + Pubblica
+"parti col social" (Marco). Prima infornata del social: la VETRINA.
+
+**Dati.** Nuova tabella `public_design` (schema.ts + migrate v7): SNAPSHOT
+pubblico di un progetto (id, projectId UNICO, userId, title, thumbnailUrl,
+json, width, height, likeCount/useCount a 0 per S2/S3, publishedAt) + due
+indici (recenti, per-autore). Il progetto vero resta PRIVATO: "Pubblica" fa
+un upsert dello snapshot (ripubblichi per aggiornare la vetrina). Tabella
+NUOVA → sicura nello schema drizzle. Migrate risponde ora anche "public_design".
+
+**API** (nuovo modulo `social.ts`, montato su /api/social):
+- GET /explore (pubblico, paginato, recenti) — join autore per nome/@handle/avatar
+- GET /profile/:handle (pubblico) — profilo + suoi design. Mostra SOLO campi
+  pubblici (mai nascita/gender). Letture in SQL raw (handle/bio sono colonne v6).
+- GET /status/:projectId (auth) — è pubblicato?
+- POST /publish/:projectId (auth, deve possederlo; serve @handle → altrimenti
+  errore "no-handle") — upsert ON CONFLICT(projectId)
+- DELETE /publish/:projectId (auth) — ritira
+Tutte resilienti: se la tabella non è migrata tornano vuoto, mai 500.
+
+**Pagine pubbliche** (nessun login):
+- `/esplora` — griglia masonry stile Pinterest (columns CSS), card con
+  anteprima+titolo+autore(chip→profilo)+cuore. Stato vuoto disegnato,
+  "carica altri". Vetrina SEO.
+- `/u/<handle>` — profilo: avatar, nome, @handle, bio, paese (localizzato
+  Intl.DisplayNames), sito/email pubblica/link cliccabili + griglia design.
+  Stati: caricamento, 404 "profilo non trovato", vuoto.
+Componente condiviso `features/social/design-grid.tsx` (DesignGrid + card).
+
+**Pubblica dalla dashboard.** ProjectsView: nuovi prop opzionali onPublish/
+onUnpublish → voci "Pubblica nel profilo" (Globe) e "Ritira" (EyeOff) nel
+menu card. Hook use-publish-design.ts (usePublishDesign/useUnpublishDesign):
+"no-handle" → toast "scegli prima l'@handle in Impostazioni account". Wire in
+projects-section. Anteprima dev (/dev/dashboard-preview) chiama davvero
+l'endpoint → bottone testabile end-to-end senza auth.
+
+i18n: +16 chiavi social × 32 lingue (843/ file). Tradotte bene EN+IT+ES+FR+
+DE+PT+NL; le altre 25 usano il fallback inglese del runtime (da rifinire).
+Verifica: tsc 0 · Playwright 12/12 (esplora con dati+vuota, profilo con
+paese localizzato/email, 404, bottone Pubblica che invia il POST) · build
+19/19 (nuove /esplora 3kB, /u/[handle] 3.7kB) · screenshot social-esplora /
+social-profilo. Deploy + migrate v7 in produzione.
+PROSSIMO social: **S2 — interazioni** (mi piace, segui libero, amicizia con
+accettazione, feed Seguiti/Scopri).

@@ -12,6 +12,7 @@ import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
 import notes from "./notes";
+import social from "./social";
 
 import authConfig from "@/auth.config";
 
@@ -41,7 +42,8 @@ const routes = app
   .route("/feedback", feedbackRoute)
   .route("/activity", activity)
   .route("/admin", admin)
-  .route("/notes", notes);
+  .route("/notes", notes)
+  .route("/social", social);
 
 export const GET = handle(app);
 export const POST = handle(app);

@@ -20,6 +20,10 @@ import {
   useTrashProject,
   useRestoreProject,
 } from "@/features/projects/api/use-trash";
+import {
+  usePublishDesign,
+  useUnpublishDesign,
+} from "@/features/projects/api/use-publish-design";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
@@ -75,6 +79,8 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
 
   const trashMutation = useTrashProject();
   const restoreMutation = useRestoreProject();
+  const publishMutation = usePublishDesign();
+  const unpublishMutation = useUnpublishDesign();
 
   // Nei tab normali "elimina" = cestino (recuperabile); nel Cestino =
   // eliminazione DEFINITIVA con conferma.
@@ -173,6 +179,8 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         }
         kindFilter={kindFilter}
         onKindFilterChange={setKindFilter}
+        onPublish={(id) => publishMutation.mutate(id)}
+        onUnpublish={(id) => unpublishMutation.mutate(id)}
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">

@@ -943,6 +943,22 @@ export const en = {
   "props.border": "Border",
   "props.border.color": "Border color",
   "props.border.width": "Thickness",
+  "social.openApp": "Open Immaginia",
+  "social.explore.title": "Explore",
+  "social.explore.subtitle": "Public designs from the community",
+  "social.explore.empty": "No public designs yet",
+  "social.explore.emptyDesc": "Publish your first one from the dashboard and it'll appear here.",
+  "social.loadMore": "Load more",
+  "social.profile.designs": "Public designs",
+  "social.profile.empty": "No public designs yet",
+  "social.profile.notFound": "Profile not found",
+  "social.profile.notFoundDesc": "This @handle doesn't exist (yet).",
+  "social.publish": "Publish to profile",
+  "social.unpublish": "Unpublish",
+  "social.publish.done": "Published! See it on your profile.",
+  "social.publish.noHandle": "First choose your @handle in Account settings.",
+  "social.publish.failed": "Publishing failed.",
+  "social.unpublish.done": "Removed from publication.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

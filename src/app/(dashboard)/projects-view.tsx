@@ -10,10 +10,12 @@ import {
   Archive,
   ArchiveRestore,
   CopyIcon,
+  EyeOff,
   FileIcon,
   Folder as FolderIcon,
   FolderInput,
   FolderPlus,
+  Globe,
   LayoutGrid,
   List,
   MoreHorizontal,
@@ -113,6 +115,9 @@ interface ProjectsViewProps {
   onToggleStar: (id: string, starred: boolean) => void;
   // Cestino (Fase 2b)
   onRestore: (id: string) => void;
+  // Social S1: pubblica / ritira lo snapshot pubblico del progetto
+  onPublish?: (id: string) => void;
+  onUnpublish?: (id: string) => void;
   // Filtro per tipo/formato — automatico, meglio di Canva (Fase 2b)
   kindFilter: string | null;
   onKindFilterChange: (k: string | null) => void;
@@ -279,6 +284,27 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
+        {(props.onPublish || props.onUnpublish) && (
+          <>
+            <DropdownMenuSeparator />
+            {props.onPublish && (
+              <DropdownMenuItem
+                onClick={() => props.onPublish!(p.id)}
+                data-testid="publish-design"
+              >
+                <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
+              </DropdownMenuItem>
+            )}
+            {props.onUnpublish && (
+              <DropdownMenuItem
+                onClick={() => props.onUnpublish!(p.id)}
+                data-testid="unpublish-design"
+              >
+                <EyeOff className="size-4 mr-2" /> {t("social.unpublish")}
+              </DropdownMenuItem>
+            )}
+          </>
+        )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
           className="text-destructive focus:text-destructive"

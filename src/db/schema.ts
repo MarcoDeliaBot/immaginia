@@ -178,6 +178,28 @@ export const activityLog = pgTable("activity_log", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S1 (20/7): SNAPSHOT pubblico di un progetto.
+// "Pubblica" congela titolo/anteprima/json in questa tabella; il progetto
+// vero resta PRIVATO e modificabile (ripubblichi quando vuoi). Un solo
+// snapshot per progetto (projectId UNICO → upsert). I contatori like/uso
+// nascono a 0: pronti per S2/S3 senza altra migrazione. Tabella NUOVA →
+// sicura nello schema drizzle (nessuna SELECT esistente da rompere).
+export const publicDesigns = pgTable("public_design", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull().unique(),
+  userId: text("userId").notNull(),
+  title: text("title").notNull(),
+  thumbnailUrl: text("thumbnailUrl"),
+  json: text("json").notNull(),
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  likeCount: integer("likeCount").notNull().default(0),
+  useCount: integer("useCount").notNull().default(0),
+  publishedAt: timestamp("publishedAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.

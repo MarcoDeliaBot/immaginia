@@ -1,0 +1,120 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SOCIAL S1 — griglia masonry (stile Pinterest) dei design pubblici, condivisa
+// da /esplora e dal profilo /u/<handle>. Card con anteprima vera, titolo,
+// autore (chip cliccabile → profilo) e cuore/contatore (S2 accenderà il like).
+// Testi grandi e leggibili (regola permanente di Marco).
+// ─────────────────────────────────────────────────────────────────────────────
+
+import Link from "next/link";
+import { Heart, Sparkles } from "lucide-react";
+
+import { useI18n } from "@/lib/i18n";
+
+export interface PublicDesign {
+  id: string;
+  projectId: string;
+  title: string;
+  thumbnailUrl?: string | null;
+  width: number;
+  height: number;
+  likeCount?: number | null;
+  authorName?: string | null;
+  authorHandle?: string | null;
+  authorImage?: string | null;
+}
+
+const DesignCard = ({
+  d,
+  showAuthor,
+}: {
+  d: PublicDesign;
+  showAuthor?: boolean;
+}) => {
+  const { t } = useI18n();
+  const ratio = d.width && d.height ? d.width / d.height : 3 / 4;
+  return (
+    <div
+      data-testid="public-design"
+      className="mb-4 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+    >
+      <div className="w-full bg-slate-50 flex items-center justify-center overflow-hidden">
+        {d.thumbnailUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={d.thumbnailUrl}
+            alt={d.title}
+            loading="lazy"
+            className="w-full object-cover"
+            style={{ aspectRatio: `${ratio}` }}
+          />
+        ) : (
+          <div
+            className="w-full bg-gradient-to-br from-violet-50 to-fuchsia-50 flex flex-col items-center justify-center gap-1 text-violet-300"
+            style={{ aspectRatio: `${ratio}` }}
+          >
+            <Sparkles className="size-6" />
+            <span className="text-[13px] font-medium">
+              {d.width} × {d.height}
+            </span>
+          </div>
+        )}
+      </div>
+      <div className="p-3 space-y-2">
+        <p className="text-[14px] font-medium text-slate-800 truncate" title={d.title}>
+          {d.title}
+        </p>
+        <div className="flex items-center justify-between gap-2">
+          {showAuthor && d.authorHandle ? (
+            <Link
+              href={`/u/${d.authorHandle}`}
+              data-testid="design-author"
+              className="flex items-center gap-2 min-w-0 group"
+            >
+              {d.authorImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={d.authorImage}
+                  alt=""
+                  className="size-6 rounded-full object-cover shrink-0"
+                />
+              ) : (
+                <span className="size-6 rounded-full bg-primary/15 text-primary text-[11px] font-semibold grid place-items-center shrink-0">
+                  {(d.authorName ?? d.authorHandle ?? "?").slice(0, 1).toUpperCase()}
+                </span>
+              )}
+              <span className="text-[13px] text-muted-foreground truncate group-hover:text-primary transition">
+                @{d.authorHandle}
+              </span>
+            </Link>
+          ) : (
+            <span />
+          )}
+          <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground shrink-0">
+            <Heart className="size-3.5" /> {d.likeCount ?? 0}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const DesignGrid = ({
+  designs,
+  showAuthor,
+}: {
+  designs: PublicDesign[];
+  showAuthor?: boolean;
+}) => {
+  return (
+    <div
+      data-testid="design-grid"
+      className="columns-2 sm:columns-3 lg:columns-4 gap-4 [column-fill:_balance]"
+    >
+      {designs.map((d) => (
+        <DesignCard key={d.id} d={d} showAuthor={showAuthor} />
+      ))}
+    </div>
+  );
+};

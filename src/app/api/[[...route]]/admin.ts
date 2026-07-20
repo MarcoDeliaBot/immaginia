@@ -143,6 +143,30 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "project_note_idx"
         ON "project_note" ("userId", "projectId", "createdAt")
       `);
+      // v7 (20/7): IMMAGINIA SOCIAL S1 — snapshot pubblici dei progetti.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "public_design" (
+          "id" text PRIMARY KEY,
+          "projectId" text NOT NULL UNIQUE,
+          "userId" text NOT NULL,
+          "title" text NOT NULL,
+          "thumbnailUrl" text,
+          "json" text NOT NULL,
+          "width" integer NOT NULL,
+          "height" integer NOT NULL,
+          "likeCount" integer NOT NULL DEFAULT 0,
+          "useCount" integer NOT NULL DEFAULT 0,
+          "publishedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "public_design_recent_idx"
+        ON "public_design" ("publishedAt")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "public_design_user_idx"
+        ON "public_design" ("userId", "publishedAt")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -153,6 +177,7 @@ const app = new Hono()
           "project_note",
           "user.usage",
           "user.profile-v6",
+          "public_design",
         ],
       });
     } catch (e) {

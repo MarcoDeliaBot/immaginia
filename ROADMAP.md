@@ -15,13 +15,12 @@
 l'attivazione delle chiavi (M2), l'organizzazione dashboard (Fase 2), le magie
 AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
-> **Ultimo batch (19/7, 3 lavori editor):** ✅ ricerca forme base
-> (square/quadrato/cerchio…), ✅ forme SENZA bordo nero di default + sezione
-> **Bordo** (spessore+colore) nel pannello, ✅ menu ordine livelli stile
-> Canva (4 voci + Mostra livelli) con scorciatoie Ctrl+]/[ +Alt e Ctrl+D.
-> **PROSSIMO passo esplicito di Marco: "parti col social"** → Fase S1
-> (profili pubblici /u/&lt;handle&gt; + /esplora), dettagli qui sotto in
-> "⭐ IMMAGINIA SOCIAL".
+> **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
+> sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
+> **SOCIAL avviato (20/7): ✅ Fase S1 LIVE** — profili pubblici
+> `/u/<handle>`, galleria `/esplora`, bottone "Pubblica" + API/tabella
+> public_design. **PROSSIMO: Fase S2** (mi piace, segui, amicizia, feed) —
+> dettagli in "⭐ IMMAGINIA SOCIAL".
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
@@ -242,16 +241,20 @@ FABBRICA DI TEMPLATE che si alimenta da sola (meccanismo template/loadJson
 GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
 
 **LE 4 FASI (in ordine di costruzione):**
-- ⬜ **S1 — Profili pubblici & pubblicazione**
-  · username/slug unico (@marco) con pagina profilo PUBBLICA: avatar
-    (fatto 19/7!), nome, bio, griglia dei design pubblicati
-  · bottone "PUBBLICA" sul progetto → crea uno SNAPSHOT pubblico
-    (anteprima già pronta: thumbnailUrl!, titolo, autore, data) — il
-    progetto vero resta privato e modificabile; ripubblichi quando vuoi
-  · pagina **/esplora**: griglia stile Pinterest (masonry) dei design
-    pubblici — recenti e popolari; è anche la vetrina SEO del prodotto
-  · tabelle: public_design (snapshot), profilo esteso su user (bio, slug)
-- ⬜ **S2 — Interazioni**
+- ✅ **S1 — Profili pubblici & pubblicazione (FATTO 20/7, LIVE)**
+  · ✅ pagina profilo PUBBLICA `/u/<handle>`: avatar, nome, @handle, bio,
+    paese/sito/email pubblica/link + griglia dei design pubblicati
+  · ✅ bottone "PUBBLICA nel profilo" nel menu card della dashboard → SNAPSHOT
+    pubblico (tabella public_design; upsert, il progetto resta privato) +
+    "Ritira dalla pubblicazione". Serve prima l'@handle.
+  · ✅ pagina **/esplora**: griglia masonry stile Pinterest dei design
+    pubblici (recenti) — vetrina SEO
+  · ✅ API /api/social (explore/profile/publish/unpublish/status), migrate v7
+  · ⬜ rifiniture S1: ordinamento "popolari" in /esplora, pagina design
+    singolo /d/<id> (SEO + "usa come modello" arriva in S3), SEED galleria,
+    badge "Pubblico" sulla card + stato via /status, traduzioni social nelle
+    lingue minori (ora fallback EN), meta/OpenGraph SSR delle pagine pubbliche
+- ⬜ **S2 — Interazioni** ← PROSSIMO
   · MI PIACE (cuore + contatore; tabella design_like)
   · SEGUI senza accettazione (tabella follow) + contatori follower/seguiti
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
