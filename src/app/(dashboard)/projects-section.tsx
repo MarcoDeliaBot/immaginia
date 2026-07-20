@@ -24,6 +24,7 @@ import {
   usePublishDesign,
   useUnpublishDesign,
 } from "@/features/projects/api/use-publish-design";
+import { useMyPublished } from "@/features/projects/api/use-my-published";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
@@ -81,6 +82,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const restoreMutation = useRestoreProject();
   const publishMutation = usePublishDesign();
   const unpublishMutation = useUnpublishDesign();
+  const publishedQuery = useMyPublished();
 
   // Nei tab normali "elimina" = cestino (recuperabile); nel Cestino =
   // eliminazione DEFINITIVA con conferma.
@@ -113,6 +115,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const folderName = new Map(
     (foldersQuery.data?.data ?? []).map((f) => [f.id, f.name]),
   );
+  const publishedSet = publishedQuery.data ?? new Set<string>();
   const enriched = all.map((p) => {
     // numero pagine dal JSON (envelope multi-pagina v2) — zero campi DB
     let pagesCount = 1;
@@ -126,6 +129,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
       ...p,
       pagesCount,
       folderName: p.folderId ? folderName.get(p.folderId) ?? null : null,
+      isPublic: publishedSet.has(p.id),
     };
   });
   const byKind = kindFilter
@@ -179,8 +183,16 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         }
         kindFilter={kindFilter}
         onKindFilterChange={setKindFilter}
-        onPublish={(id) => publishMutation.mutate(id)}
-        onUnpublish={(id) => unpublishMutation.mutate(id)}
+        onPublish={(id) =>
+          publishMutation.mutate(id, {
+            onSuccess: () => publishedQuery.refetch(),
+          })
+        }
+        onUnpublish={(id) =>
+          unpublishMutation.mutate(id, {
+            onSuccess: () => publishedQuery.refetch(),
+          })
+        }
       />
       {hasNextPage && !q && (
         <div className="w-full flex items-center justify-center pt-2">

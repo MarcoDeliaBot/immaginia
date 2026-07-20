@@ -814,6 +814,22 @@ async function recount(projectId: string): Promise<number> {
   return n;
 }
 
+// ── S1 rifinitura: quali MIEI progetti sono pubblicati (per il badge
+// "Pubblico" sulle card della dashboard). Ritorna la lista dei projectId.
+// Login; resiliente (tabella assente → lista vuota, niente badge).
+app.get("/my-published", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ projectIds: [] });
+  try {
+    const r: any = await db.execute(sql`
+      SELECT "projectId" FROM "public_design" WHERE "userId" = ${me}
+    `);
+    return c.json({ projectIds: rowsOf(r).map((x) => x.projectId) });
+  } catch {
+    return c.json({ projectIds: [] });
+  }
+});
+
 // ── NOTIFICHE (S4): la campanella. Lista (con dati dell'actor), conteggio
 // non lette (badge), e "segna tutte lette". Tutte richiedono il login;
 // resilienti (se la tabella non è migrata tornano vuoto, mai crash).

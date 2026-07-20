@@ -43,7 +43,7 @@ const mk = (
 });
 
 const FAKE: ProjectItem[] = [
-  { ...mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")), folderId: null, folderName: null },
+  { ...mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")), folderId: null, folderName: null, isPublic: true },
   { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, folderName: "Lavoro" },
   mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)),
   mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)),

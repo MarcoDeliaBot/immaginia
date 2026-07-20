@@ -61,6 +61,8 @@ export interface ProjectItem {
   pagesCount?: number;
   folderName?: string | null;
   starred?: boolean | null;
+  /** Social S1: il progetto ha uno snapshot pubblico attivo (badge "Pubblico") */
+  isPublic?: boolean;
   updatedAt: string | Date;
 }
 
@@ -124,9 +126,19 @@ interface ProjectsViewProps {
 }
 
 const Thumb = ({ p }: { p: ProjectItem }) => {
+  const { t } = useI18n();
   const ratio = p.width && p.height ? p.width / p.height : 3 / 4;
   return (
     <div className="w-full aspect-[4/3] bg-slate-50 rounded-t-xl flex items-center justify-center overflow-hidden relative">
+      {p.isPublic && (
+        <span
+          data-testid="public-badge"
+          className="absolute top-2 left-2 z-10 inline-flex items-center gap-1 h-6 px-2 rounded-full bg-emerald-500/95 text-white text-[11.5px] font-semibold shadow-sm backdrop-blur"
+        >
+          <Globe className="size-3" />
+          {t("dash.public")}
+        </span>
+      )}
       {p.thumbnailUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -287,7 +299,8 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         {(props.onPublish || props.onUnpublish) && (
           <>
             <DropdownMenuSeparator />
-            {props.onPublish && (
+            {/* mostra SOLO l'azione pertinente in base allo stato pubblico */}
+            {!p.isPublic && props.onPublish && (
               <DropdownMenuItem
                 onClick={() => props.onPublish!(p.id)}
                 data-testid="publish-design"
@@ -295,7 +308,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <Globe className="size-4 mr-2 text-primary" /> {t("social.publish")}
               </DropdownMenuItem>
             )}
-            {props.onUnpublish && (
+            {p.isPublic && props.onUnpublish && (
               <DropdownMenuItem
                 onClick={() => props.onUnpublish!(p.id)}
                 data-testid="unpublish-design"

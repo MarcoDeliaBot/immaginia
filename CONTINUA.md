@@ -3007,3 +3007,30 @@ vuoto). Migrate v12 in produzione (tables contiene "notification").
 PROSSIMO (come da sequenza di Marco): rifiniture S1 (badge "Pubblico" sulle card
 dashboard, OpenGraph SSR per /d e /u), poi la PIPETTA editor. Restano gli altri
 pezzi S4 (hashtag/ricerca, raccolte, classifica, messaggi privati).
+
+## Fatto (20/7, ottantaseiesima) — Rifinitura S1: badge "Pubblico" sulle card
+Marco: "poi rifiniture S1". Primo pezzo: sulle card della dashboard si vede a
+colpo d'occhio QUALI progetti sono pubblicati (badge verde "Pubblico" in alto a
+sinistra sull'anteprima). E il menu contestuale ora mostra SOLO l'azione giusta:
+"Pubblica" se privato, "Ritira" se già pubblico (prima mostrava entrambe).
+
+Come: nuovo endpoint GET /api/social/my-published (login, resiliente) → i
+projectId che l'utente ha pubblicato. Hook use-my-published (react-query, fetch
+grezzo perché le rotte /social nuove non sono nel tipo RPC Hono). In
+projects-section ogni progetto prende `isPublic = publishedSet.has(id)`; pubblica/
+ritira fanno refetch così il badge si aggiorna subito. ProjectItem +campo isPublic;
+badge (data-testid public-badge) nel Thumb; menu condizionato su p.isPublic.
+i18n +1 chiave dash.public ("Pubblico"/"Public", 7 lingue proprie) in 32 file.
+NESSUNA migrate (legge public_design esistente).
+
+Verifica: tsc 0, build ok, Playwright 7/7 sull'anteprima /dev/dashboard-preview
+(badge su pubblicato, assente su privato, menu mostra Ritira per pubblico e
+Pubblica per privato, e viceversa nascosti). NOTA test: l'attivazione di una
+voce di menu Radix via Playwright è inaffidabile (chiude senza selezionare) →
+il toggle reattivo post-clic non è nel test; i 7 controlli coprono la mia logica
+(badge + menu condizionale), il percorso reattivo vero usa react-query refetch.
+GOTCHA imparato: la /dev/dashboard-preview aveva GIÀ onPublish/onUnpublish
+(chiamano l'endpoint vero) → avevo aggiunto un duplicato = build error
+"No duplicate props"; rimosso il mio, tenuto l'originale.
+PROSSIMO: OpenGraph SSR per /d e /u (anteprime ricche dei link condivisi), poi
+la PIPETTA editor.

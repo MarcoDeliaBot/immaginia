@@ -1018,4 +1018,5 @@ export const pt: Record<TranslationKey, string> = {
   "notif.comment": "{name} comentou em «{title}»",
   "notif.friend_request": "{name} enviou um pedido de amizade",
   "notif.friend_accept": "{name} aceitou o seu pedido de amizade",
+  "dash.public": "Público",
 };

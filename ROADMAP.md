@@ -295,6 +295,11 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ⬜ raccolte/board personali (salva i design altrui, alla Pinterest)
   · ⬜ classifica settimanale ("i più amati della settimana")
   · ⬜ DOPO, quando servirà: messaggi privati tra amici (sopra l'amicizia S2)
+- 🟡 **Rifiniture S1** (richieste da Marco dopo S4)
+  · ✅ badge "Pubblico" sulle card dashboard + menu contestuale coerente
+    (Pubblica/Ritira) — endpoint /my-published — LIVE
+  · ⬜ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link) ← PROSSIMO
+  · ⬜ (idea) campanella già fatta in S4; notifiche push/email = più avanti
 
 **Regole non negoziabili:**
   · PRIVACY: tutto nasce PRIVATO; pubblico SOLO con gesto esplicito;

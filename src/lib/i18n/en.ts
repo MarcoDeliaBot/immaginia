@@ -1017,6 +1017,7 @@ export const en = {
   "notif.comment": "{name} commented on «{title}»",
   "notif.friend_request": "{name} sent you a friend request",
   "notif.friend_accept": "{name} accepted your friend request",
+  "dash.public": "Public",
 } as const;
 
 export type TranslationKey = keyof typeof en;
