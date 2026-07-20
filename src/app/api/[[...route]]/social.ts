@@ -105,6 +105,44 @@ const userIdByHandle = async (handle: string): Promise<string | null> => {
   }
 };
 
+// stato amicizia visto da meId verso profileUserId + numero di amici.
+// friendStatus: none | pending_out (io ho chiesto) | pending_in (lui ha
+// chiesto a me → posso accettare) | friends. Resiliente (tabella non migrata).
+const friendInfo = async (
+  profileUserId: string,
+  meId: string | null,
+): Promise<{ friendStatus: string; friendCount: number }> => {
+  const base = { friendStatus: "none", friendCount: 0 };
+  try {
+    const cr: any = await db.execute(sql`
+      SELECT COUNT(*)::int AS "n" FROM "friendship"
+      WHERE ("requesterId" = ${profileUserId} OR "addresseeId" = ${profileUserId})
+        AND "status" = 'accepted'
+    `);
+    base.friendCount = Number(rowsOf(cr)[0]?.n ?? 0);
+    if (meId && meId !== profileUserId) {
+      const rr: any = await db.execute(sql`
+        SELECT "requesterId", "status" FROM "friendship"
+        WHERE ("requesterId" = ${meId} AND "addresseeId" = ${profileUserId})
+           OR ("requesterId" = ${profileUserId} AND "addresseeId" = ${meId})
+        LIMIT 1
+      `);
+      const row = rowsOf(rr)[0];
+      if (row) {
+        base.friendStatus =
+          row.status === "accepted"
+            ? "friends"
+            : row.requesterId === meId
+            ? "pending_out"
+            : "pending_in";
+      }
+    }
+    return base;
+  } catch {
+    return base;
+  }
+};
+
 const app = new Hono()
   // ── Galleria pubblica (Esplora) ──
   .get(
@@ -171,6 +209,7 @@ const app = new Hono()
         const meId = await optionalUserId(c);
         const designs = await markLiked(rowsOf(dr), meId);
         const follow = await followStats(user.id, meId);
+        const friend = await friendInfo(user.id, meId);
         return c.json({
           profile: {
             name: user.name,
@@ -182,6 +221,7 @@ const app = new Hono()
             publicEmail: user.publicEmail,
             links,
             ...follow,
+            ...friend,
           },
           designs,
         });
@@ -389,6 +429,95 @@ app.delete(
     }
   },
 );
+
+// ── AMICIZIA: invia richiesta / ACCETTA (se lui ha già chiesto a me) ──
+app.post(
+  "/friend/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    if (target === me) return c.json({ error: "self" }, 400);
+    try {
+      const rr: any = await db.execute(sql`
+        SELECT "id", "requesterId", "status" FROM "friendship"
+        WHERE ("requesterId" = ${me} AND "addresseeId" = ${target})
+           OR ("requesterId" = ${target} AND "addresseeId" = ${me})
+        LIMIT 1
+      `);
+      const row = rowsOf(rr)[0];
+      if (row) {
+        if (row.status === "accepted")
+          return c.json({ ok: true, friendStatus: "friends" });
+        if (row.requesterId === target) {
+          // lui aveva chiesto a me → ACCETTO
+          await db.execute(sql`
+            UPDATE "friendship" SET "status" = 'accepted', "updatedAt" = now()
+            WHERE "id" = ${row.id}
+          `);
+          logActivity(me, "friend.accept", target, handle);
+          return c.json({ ok: true, friendStatus: "friends" });
+        }
+        return c.json({ ok: true, friendStatus: "pending_out" });
+      }
+      await db.execute(sql`
+        INSERT INTO "friendship" ("id", "requesterId", "addresseeId", "status")
+        VALUES (${crypto.randomUUID()}, ${me}, ${target}, 'pending')
+      `);
+      logActivity(me, "friend.request", target, handle);
+      return c.json({ ok: true, friendStatus: "pending_out" });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── AMICIZIA: annulla richiesta / RIFIUTA / rimuovi amico (tutto = via) ──
+app.delete(
+  "/friend/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    try {
+      await db.execute(sql`
+        DELETE FROM "friendship"
+        WHERE ("requesterId" = ${me} AND "addresseeId" = ${target})
+           OR ("requesterId" = ${target} AND "addresseeId" = ${me})
+      `);
+      return c.json({ ok: true, friendStatus: "none" });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── AMICIZIA: le richieste in ARRIVO (per il proprio profilo) ──
+app.get("/friend/requests", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  try {
+    const r: any = await db.execute(sql`
+      SELECT f."id", u."name" AS "name", u."handle" AS "handle", u."image" AS "image"
+      FROM "friendship" f
+      LEFT JOIN "user" u ON u."id" = f."requesterId"
+      WHERE f."addresseeId" = ${me} AND f."status" = 'pending'
+      ORDER BY f."createdAt" DESC
+      LIMIT 50
+    `);
+    return c.json({ requests: rowsOf(r) });
+  } catch {
+    return c.json({ requests: [] });
+  }
+});
 
 // ricalcola il conteggio VERO dei like e lo scrive su public_design (niente
 // deriva: il numero mostrato è sempre COUNT(*) reale). Ritorna il nuovo totale.

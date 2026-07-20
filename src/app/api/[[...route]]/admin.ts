@@ -203,6 +203,25 @@ const app = new Hono()
       await db.execute(sql`
         CREATE INDEX IF NOT EXISTS "follow_follower_idx" ON "follow" ("followerId")
       `);
+      // v10 (20/7): SOCIAL S2 — amicizia (richiesta→accetta).
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "friendship" (
+          "id" text PRIMARY KEY,
+          "requesterId" text NOT NULL,
+          "addresseeId" text NOT NULL,
+          "status" text NOT NULL DEFAULT 'pending',
+          "createdAt" timestamp NOT NULL DEFAULT now(),
+          "updatedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "friendship_pair"
+        ON "friendship" ("requesterId", "addresseeId")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "friendship_addressee_idx"
+        ON "friendship" ("addresseeId", "status")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -216,6 +235,7 @@ const app = new Hono()
           "public_design",
           "design_like",
           "follow",
+          "friendship",
         ],
       });
     } catch (e) {

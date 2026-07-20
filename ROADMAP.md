@@ -265,8 +265,9 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
     like ottimista, 401→accedi) — LIVE
   · ✅ SEGUI senza accettazione (tabella follow, migrate v9) + contatori
     follower/seguiti + bottone Segui/Segui già su /u/<handle> — LIVE
-  · ⬜ AMICIZIA con richiesta→accetta (pending/accepted) ← PROSSIMO in S2
-  · ⬜ feed "Seguiti" + feed "Scopri"
+  · ✅ AMICIZIA con richiesta→accetta (tabella friendship, migrate v10; bottone
+    4 stati + inbox richieste sul proprio profilo) — LIVE
+  · ⬜ feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari) ← ULTIMO di S2
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
   · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)

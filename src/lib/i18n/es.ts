@@ -978,4 +978,12 @@ export const es: Record<TranslationKey, string> = {
   "help.stop": "Detener",
   "help.back": "Atrás",
   "help.empty": "Sin resultados. Prueba otra palabra.",
+  "social.friend.add": "Añadir",
+  "social.friend.pending": "Solicitud enviada",
+  "social.friend.accept": "Aceptar",
+  "social.friend.friends": "Amigos",
+  "social.friends": "amigos",
+  "social.friend.requests": "Solicitudes de amistad",
+  "social.friend.reject": "Rechazar",
+  "social.friend.login": "Inicia sesión para añadir amigos",
 };

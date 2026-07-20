@@ -2849,3 +2849,27 @@ risolto con rm -rf .next e test sul server di PRODUZIONE (build+start), stabile.
 Playwright 9/9, tsc 0, build 18/18. Screenshot help-list/help-detail. Feature
 client (no DB, no migrate).
 PROSSIMO: S2 amicizia (richiesta→accetta) + feed Seguiti/Scopri.
+
+## Fatto (20/7, ottantunesima) — S2 AMICIZIA (richiesta → accetta, alla Facebook)
+Marco: "procedi con l'amicizia" — il pezzo con accettazione (base per i futuri DM).
+
+Tabella `friendship` (requesterId, addresseeId, status pending|accepted, coppia
+UNICA) + migrate v10. API social:
+- POST /friend/:handle → invia richiesta, MA se l'altro aveva già chiesto a me
+  la ACCETTA (diventa accepted). Idempotente.
+- DELETE /friend/:handle → annulla richiesta / rifiuta / rimuovi amico (tutto = via).
+- GET /friend/requests → richieste in ARRIVO (join sul richiedente), per l'inbox.
+- Profilo /u/<handle> ora ritorna friendStatus (none|pending_out|pending_in|
+  friends) + friendCount (COUNT accepted, resiliente).
+UI profilo (accanto a Segui → modello IBRIDO segui+amicizia):
+- contatore "N amici"; **FriendButton a 4 stati**: Aggiungi → Richiesta inviata →
+  (se in arrivo) Accetta → Amici; ottimista, 401→"Accedi per aggiungere amici".
+- sul PROPRIO profilo (isSelf): sezione **"Richieste di amicizia (N)"** con
+  Accetta/Rifiuta per ognuna (spariscono dalla lista al click).
+i18n +8 chiavi social.friend.* (869/file). Helper features/social/friend.ts.
+
+INFRA: continuo a testare sul server di PRODUZIONE (build+start) perché il DB
+Neon non è raggiungibile da qui e il dev era instabile. Playwright 13/13
+(invia, accetta, rimuovi, inbox accetta+rimozione), tsc 0, build ok. Screenshot
+social-friend / social-friend-inbox. Deploy + migrate v10.
+PROSSIMO (chiude S2): feed "Seguiti" (novità di chi segui) + "Scopri" (popolari).

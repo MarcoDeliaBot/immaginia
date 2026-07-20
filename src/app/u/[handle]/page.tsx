@@ -9,13 +9,14 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck } from "lucide-react";
+import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck, Users, Clock, Check, X as XIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { toggleFollowRequest } from "@/features/social/follow";
+import { friendAction, fetchFriendRequests, FriendRequest } from "@/features/social/friend";
 
 interface Profile {
   name?: string | null;
@@ -30,6 +31,8 @@ interface Profile {
   followingCount?: number;
   isFollowing?: boolean;
   isSelf?: boolean;
+  friendStatus?: string; // none | pending_out | pending_in | friends
+  friendCount?: number;
 }
 
 const countryName = (code?: string | null, lang?: string) => {
@@ -51,6 +54,40 @@ const hostOf = (url: string) => {
   }
 };
 
+// bottone amicizia a 4 stati (none / pending_out / pending_in / friends)
+const FriendButton = ({
+  status,
+  onClick,
+}: {
+  status: string;
+  onClick: () => void;
+}) => {
+  const { t } = useI18n();
+  const conf =
+    status === "friends"
+      ? { Icon: UserCheck, label: t("social.friend.friends"), cls: "border bg-white text-emerald-700 hover:border-red-300 hover:text-red-600" }
+      : status === "pending_out"
+      ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-slate-50 text-slate-500 hover:text-red-600 hover:border-red-300" }
+      : status === "pending_in"
+      ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-white hover:brightness-105 shadow-sm" }
+      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-white text-slate-700 hover:border-primary/40 hover:text-primary" };
+  const { Icon } = conf;
+  return (
+    <button
+      type="button"
+      data-testid="friend-btn"
+      data-fstatus={status}
+      onClick={onClick}
+      className={cn(
+        "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
+        conf.cls,
+      )}
+    >
+      <Icon className="size-4" /> {conf.label}
+    </button>
+  );
+};
+
 export default function ProfilePage({
   params,
 }: {
@@ -60,6 +97,7 @@ export default function ProfilePage({
   const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [designs, setDesigns] = useState<PublicDesign[]>([]);
+  const [requests, setRequests] = useState<FriendRequest[]>([]);
 
   useEffect(() => {
     let alive = true;
@@ -81,6 +119,10 @@ export default function ProfilePage({
         setProfile(json.profile);
         setDesigns(json.designs ?? []);
         setState("ok");
+        // sul PROPRIO profilo carico le richieste di amicizia in arrivo
+        if (json.profile.isSelf) {
+          fetchFriendRequests().then((r) => alive && setRequests(r));
+        }
       } catch {
         if (alive) setState("notfound");
       }
@@ -152,6 +194,41 @@ export default function ProfilePage({
       );
     }
   }, [profile, t]);
+
+  // amicizia: dal bottone del profilo. POST = aggiungi/accetta, DELETE = via.
+  const onFriend = useCallback(async () => {
+    if (!profile) return;
+    const status = profile.friendStatus ?? "none";
+    const method: "POST" | "DELETE" = status === "none" ? "POST" : status === "pending_in" ? "POST" : "DELETE";
+    // POST accetta anche quando pending_in; DELETE annulla/rimuove
+    const optimistic =
+      status === "none" ? "pending_out" : status === "pending_in" ? "friends" : "none";
+    const prev = status;
+    setProfile((p) => (p ? { ...p, friendStatus: optimistic } : p));
+    try {
+      const res = await friendAction(profile.handle, method);
+      setProfile((p) => (p ? { ...p, friendStatus: res.friendStatus } : p));
+    } catch (e: any) {
+      setProfile((p) => (p ? { ...p, friendStatus: prev } : p));
+      toast.error(
+        e?.status === 401 ? t("social.friend.login") : t("social.follow.failed"),
+      );
+    }
+  }, [profile, t]);
+
+  // rispondi a una richiesta in arrivo (dalla lista sul proprio profilo)
+  const respondRequest = useCallback(
+    async (handle: string, accept: boolean) => {
+      setRequests((rs) => rs.filter((r) => r.handle !== handle));
+      try {
+        await friendAction(handle, accept ? "POST" : "DELETE");
+        if (accept) toast.success(t("social.friend.friends"));
+      } catch {
+        toast.error(t("social.follow.failed"));
+      }
+    },
+    [t],
+  );
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -242,6 +319,10 @@ export default function ProfilePage({
                     <b className="text-slate-900">{profile.followingCount ?? 0}</b>{" "}
                     {t("social.follows")}
                   </span>
+                  <span data-testid="friend-count">
+                    <b className="text-slate-900">{profile.friendCount ?? 0}</b>{" "}
+                    {t("social.friends")}
+                  </span>
                 </div>
                 {profile.bio && (
                   <p className="text-[14.5px] text-slate-600 leading-relaxed max-w-[540px]">
@@ -285,32 +366,82 @@ export default function ProfilePage({
                   ))}
                 </div>
               </div>
-              {/* Segui (nascosto sul proprio profilo) — Marco S2 */}
+              {/* Segui + Amicizia (ibrido) — nascosti sul proprio profilo */}
               {!profile.isSelf && (
-                <button
-                  type="button"
-                  data-testid="follow-btn"
-                  data-following={profile.isFollowing ? "1" : "0"}
-                  onClick={onToggleFollow}
-                  className={cn(
-                    "sm:ml-auto sm:self-start h-10 px-5 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition shrink-0",
-                    profile.isFollowing
-                      ? "border bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
-                      : "grad-magia text-white hover:brightness-105 shadow-sm",
-                  )}
-                >
-                  {profile.isFollowing ? (
-                    <>
-                      <UserCheck className="size-4" /> {t("social.following")}
-                    </>
-                  ) : (
-                    <>
-                      <UserPlus className="size-4" /> {t("social.follow")}
-                    </>
-                  )}
-                </button>
+                <div className="sm:ml-auto sm:self-start flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    data-testid="follow-btn"
+                    data-following={profile.isFollowing ? "1" : "0"}
+                    onClick={onToggleFollow}
+                    className={cn(
+                      "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
+                      profile.isFollowing
+                        ? "border bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
+                        : "grad-magia text-white hover:brightness-105 shadow-sm",
+                    )}
+                  >
+                    {profile.isFollowing ? (
+                      <>
+                        <UserCheck className="size-4" /> {t("social.following")}
+                      </>
+                    ) : (
+                      <>
+                        <UserPlus className="size-4" /> {t("social.follow")}
+                      </>
+                    )}
+                  </button>
+                  <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />
+                </div>
               )}
             </div>
+
+            {/* richieste di amicizia in arrivo (solo sul proprio profilo) */}
+            {profile.isSelf && requests.length > 0 && (
+              <div className="mb-8 rounded-2xl border bg-white p-4" data-testid="friend-requests">
+                <h2 className="text-[15px] font-semibold text-slate-800 mb-3">
+                  {t("social.friend.requests")} ({requests.length})
+                </h2>
+                <div className="space-y-2">
+                  {requests.map((r) => (
+                    <div key={r.id} className="flex items-center gap-3">
+                      {r.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={r.image} alt="" className="size-9 rounded-full object-cover shrink-0" />
+                      ) : (
+                        <span className="size-9 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center shrink-0">
+                          {(r.name ?? r.handle ?? "?").slice(0, 1).toUpperCase()}
+                        </span>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        {r.name && <p className="text-[14px] font-medium text-slate-800 truncate">{r.name}</p>}
+                        {r.handle && (
+                          <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-primary truncate">
+                            @{r.handle}
+                          </Link>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        data-testid={`req-accept-${r.handle}`}
+                        onClick={() => r.handle && respondRequest(r.handle, true)}
+                        className="h-9 px-3.5 rounded-full grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1.5 hover:brightness-105"
+                      >
+                        <Check className="size-4" /> {t("social.friend.accept")}
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`req-reject-${r.handle}`}
+                        onClick={() => r.handle && respondRequest(r.handle, false)}
+                        className="h-9 px-3 rounded-full border text-slate-500 text-[13.5px] hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
+                      >
+                        <XIcon className="size-4" /> {t("social.friend.reject")}
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* design pubblicati */}
             <h2 className="text-[16px] font-semibold text-slate-800 mb-4">

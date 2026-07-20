@@ -978,4 +978,12 @@ export const nl: Record<TranslationKey, string> = {
   "help.stop": "Stop",
   "help.back": "Terug",
   "help.empty": "Geen resultaten. Probeer een ander woord.",
+  "social.friend.add": "Toevoegen",
+  "social.friend.pending": "Verzoek verzonden",
+  "social.friend.accept": "Accepteren",
+  "social.friend.friends": "Vrienden",
+  "social.friends": "vrienden",
+  "social.friend.requests": "Vriendschapsverzoeken",
+  "social.friend.reject": "Weigeren",
+  "social.friend.login": "Log in om vrienden toe te voegen",
 };

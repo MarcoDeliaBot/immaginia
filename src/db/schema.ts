@@ -225,6 +225,21 @@ export const follows = pgTable("follow", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S2 (20/7): AMICIZIA (alla Facebook, con
+// accettazione). Chi invia = requester, chi riceve = addressee; stato
+// "pending" → "accepted". Una sola relazione per coppia (controllo nelle 2
+// direzioni lato API). È la base per i futuri messaggi privati.
+export const friendships = pgTable("friendship", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  requesterId: text("requesterId").notNull(),
+  addresseeId: text("addresseeId").notNull(),
+  status: text("status").notNull().default("pending"), // pending | accepted
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.
