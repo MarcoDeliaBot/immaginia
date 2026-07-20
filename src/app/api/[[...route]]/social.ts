@@ -269,9 +269,15 @@ const app = new Hono()
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
         const data = await markLiked(rowsOf(r), await optionalUserId(c));
-        return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
+        // generatedAt: quando è stata calcolata la classifica (utile in UI) e
+        // insieme prova che la risposta è DINAMICA (cambia a ogni chiamata).
+        return c.json({
+          data,
+          nextPage: data.length === limit ? page + 1 : null,
+          generatedAt: Date.now(),
+        });
       } catch {
-        return c.json({ data: [], nextPage: null });
+        return c.json({ data: [], nextPage: null, generatedAt: Date.now() });
       }
     },
   )
