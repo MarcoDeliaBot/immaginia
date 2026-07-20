@@ -986,4 +986,12 @@ export const nl: Record<TranslationKey, string> = {
   "social.friend.requests": "Vriendschapsverzoeken",
   "social.friend.reject": "Weigeren",
   "social.friend.login": "Log in om vrienden toe te voegen",
+  "gallery.following": "Volgend",
+  "gallery.discover": "Ontdekken",
+  "gallery.following.subtitle": "Het nieuwste van wie je volgt",
+  "gallery.discover.subtitle": "De meest geliefde ontwerpen van de community",
+  "gallery.following.login": "Log in om ontwerpen te zien van wie je volgt",
+  "gallery.following.empty": "Je volgt nog niemand",
+  "gallery.following.emptyDesc": "Volg een paar makers en hun nieuwe ontwerpen verschijnen hier.",
+  "gallery.signin": "Inloggen",
 };

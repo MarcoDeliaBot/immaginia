@@ -983,4 +983,12 @@ export const fr: Record<TranslationKey, string> = {
   "social.friend.requests": "Demandes d'ami",
   "social.friend.reject": "Refuser",
   "social.friend.login": "Connecte-toi pour ajouter des amis",
+  "gallery.following": "Abonnements",
+  "gallery.discover": "Découvrir",
+  "gallery.following.subtitle": "Les nouveautés de vos abonnements",
+  "gallery.discover.subtitle": "Les créations les plus aimées de la communauté",
+  "gallery.following.login": "Connecte-toi pour voir les créations de tes abonnements",
+  "gallery.following.empty": "Tu ne suis encore personne",
+  "gallery.following.emptyDesc": "Suis quelques créateurs et leurs nouvelles créations apparaîtront ici.",
+  "gallery.signin": "Se connecter",
 };

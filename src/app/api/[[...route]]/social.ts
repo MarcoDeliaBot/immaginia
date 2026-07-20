@@ -152,10 +152,16 @@ const app = new Hono()
       z.object({
         page: z.coerce.number().min(1).default(1),
         limit: z.coerce.number().min(1).max(60).default(24),
+        // recent = Esplora (novità) · popular = Scopri (più amati)
+        sort: z.enum(["recent", "popular"]).default("recent"),
       }),
     ),
     async (c) => {
-      const { page, limit } = c.req.valid("query");
+      const { page, limit, sort } = c.req.valid("query");
+      const order =
+        sort === "popular"
+          ? sql`pd."likeCount" DESC, pd."publishedAt" DESC`
+          : sql`pd."publishedAt" DESC`;
       try {
         const r: any = await db.execute(sql`
           SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
@@ -164,7 +170,7 @@ const app = new Hono()
                  u."handle" AS "authorHandle"
           FROM "public_design" pd
           LEFT JOIN "user" u ON u."id" = pd."userId"
-          ORDER BY pd."publishedAt" DESC
+          ORDER BY ${order}
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
         const data = await markLiked(rowsOf(r), await optionalUserId(c));
@@ -174,6 +180,41 @@ const app = new Hono()
         });
       } catch {
         // tabella non ancora migrata: galleria vuota, niente errore
+        return c.json({ data: [], nextPage: null });
+      }
+    },
+  )
+  // ── Feed "Seguiti": i design pubblicati da chi seguo (login) ──
+  .get(
+    "/feed/following",
+    verifyAuth(),
+    zValidator(
+      "query",
+      z.object({
+        page: z.coerce.number().min(1).default(1),
+        limit: z.coerce.number().min(1).max(60).default(24),
+      }),
+    ),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { page, limit } = c.req.valid("query");
+      try {
+        const r: any = await db.execute(sql`
+          SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
+                 pd."width", pd."height", pd."likeCount",
+                 u."name" AS "authorName", u."image" AS "authorImage",
+                 u."handle" AS "authorHandle"
+          FROM "public_design" pd
+          JOIN "follow" f
+            ON f."followingId" = pd."userId" AND f."followerId" = ${me}
+          LEFT JOIN "user" u ON u."id" = pd."userId"
+          ORDER BY pd."publishedAt" DESC
+          LIMIT ${limit} OFFSET ${(page - 1) * limit}
+        `);
+        const data = await markLiked(rowsOf(r), me);
+        return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
+      } catch {
         return c.json({ data: [], nextPage: null });
       }
     },

@@ -986,4 +986,12 @@ export const de: Record<TranslationKey, string> = {
   "social.friend.requests": "Freundschaftsanfragen",
   "social.friend.reject": "Ablehnen",
   "social.friend.login": "Melde dich an, um Freunde hinzuzufügen",
+  "gallery.following": "Gefolgt",
+  "gallery.discover": "Entdecken",
+  "gallery.following.subtitle": "Neues von Profilen, denen du folgst",
+  "gallery.discover.subtitle": "Die beliebtesten Designs der Community",
+  "gallery.following.login": "Melde dich an, um Designs von Profilen zu sehen, denen du folgst",
+  "gallery.following.empty": "Du folgst noch niemandem",
+  "gallery.following.emptyDesc": "Folge einigen Kreativen und ihre neuen Designs erscheinen hier.",
+  "gallery.signin": "Anmelden",
 };

@@ -986,4 +986,12 @@ export const ca: Record<TranslationKey, string> = {
   "social.friend.requests": "Friend requests",
   "social.friend.reject": "Decline",
   "social.friend.login": "Sign in to add friends",
+  "gallery.following": "Following",
+  "gallery.discover": "Discover",
+  "gallery.following.subtitle": "The latest from people you follow",
+  "gallery.discover.subtitle": "The community's most-loved designs",
+  "gallery.following.login": "Sign in to see designs from people you follow",
+  "gallery.following.empty": "You're not following anyone yet",
+  "gallery.following.emptyDesc": "Follow some creators and their new designs will show up here.",
+  "gallery.signin": "Sign in",
 };

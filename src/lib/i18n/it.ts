@@ -986,4 +986,12 @@ export const it: Record<TranslationKey, string> = {
   "social.friend.requests": "Richieste di amicizia",
   "social.friend.reject": "Rifiuta",
   "social.friend.login": "Accedi per aggiungere amici",
+  "gallery.following": "Seguiti",
+  "gallery.discover": "Scopri",
+  "gallery.following.subtitle": "Le novità di chi segui",
+  "gallery.discover.subtitle": "I design più amati dalla community",
+  "gallery.following.login": "Accedi per vedere i design di chi segui",
+  "gallery.following.empty": "Non segui ancora nessuno",
+  "gallery.following.emptyDesc": "Segui qualche creatore: i suoi nuovi design compariranno qui.",
+  "gallery.signin": "Accedi",
 };

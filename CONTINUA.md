@@ -2873,3 +2873,26 @@ Neon non è raggiungibile da qui e il dev era instabile. Playwright 13/13
 (invia, accetta, rimuovi, inbox accetta+rimozione), tsc 0, build ok. Screenshot
 social-friend / social-friend-inbox. Deploy + migrate v10.
 PROSSIMO (chiude S2): feed "Seguiti" (novità di chi segui) + "Scopri" (popolari).
+
+## Fatto (20/7, ottantiduesima) — S2 FEED (Seguiti + Scopri): FASE S2 COMPLETA
+Marco: "prosegui con S2" → l'ultimo pezzo, i feed. Con questo S2 è CHIUSA.
+
+La galleria /gallery ora è a TRE TAB:
+- **Esplora** — i design più recenti (pubblico) → /explore?sort=recent (default)
+- **Seguiti** — le novità di CHI SEGUI (login) → nuovo GET /feed/following
+  (JOIN public_design × follow su followerId=me); da sloggato l'API dà 401 →
+  schermata "Accedi"; loggato ma senza follow → "Non segui ancora nessuno".
+- **Scopri** — i più AMATI (pubblico) → /explore?sort=popular (ORDER BY likeCount)
+/explore esteso col parametro sort=recent|popular (ORDER BY come frammento sql).
+NESSUNA migrate: i feed leggono tabelle già esistenti (public_design, follow).
+i18n +8 chiavi gallery.* (877/file).
+
+Verifica: tsc 0, build ok, Playwright 7/7 (3 tab, sort recent/popular giusti,
+Seguiti 401→accedi, con-design, vuoto). Screenshot social-feeds. Deploy (no migrate).
+
+═══════════════════════════════════════════════════════════════════════════
+FASE S2 — INTERAZIONI: ✅ COMPLETA (mi piace v8 · segui v9 · amicizia v10 · feed).
+Il social ora ha: profili pubblici, galleria, pubblica, like, segui, amicizia
+(richiesta→accetta), feed Seguiti/Scopri, assistente "come funziona", 79 font.
+PROSSIMO: Fase S3 (commenti + "USA COME MODELLO" + coda report in /admin), oppure
+le rifiniture S1 (design singolo /d/<id>, badge Pubblico, OpenGraph). Chiedere a Marco.
