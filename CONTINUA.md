@@ -3122,7 +3122,17 @@ in tutti i 32 file. NESSUNA migrate (design_like.createdAt esiste da v8).
 
 Verifica: tsc 0, build ok (/gallery 4.71kB), Playwright 9/9 (tab, 4 design,
 sottotitolo it, 4 badge posizione, oro alla #1, 3 chip 🔥 dove weekLikes>0, la #1
-mostra 15, la card a 0 niente chip ma ha il badge). Da verificare in prod:
-l'endpoint /leaderboard risponde JSON dopo il deploy.
+mostra 15, la card a 0 niente chip ma ha il badge).
+
+⚠️ BUG DI PRODUZIONE SCOPERTO E CORRETTO durante la verifica: in prod
+/leaderboard (e anche /explore, /feed!) restituivano dati STALE — mancavano
+authorHandle, liked, weekLikes. Causa: in Next 14 App Router i **route handler
+GET vengono messi in cache statica di default**; il nostro [[...route]] non
+dichiarava di essere dinamico, quindi Vercel serviva risposte vecchie (pre-S2).
+Non si notava perché i test usano API mockate e la galleria ha pochi design.
+FIX: `export const dynamic = "force-dynamic"` in src/app/api/[[...route]]/route.ts
+→ tutte le rotte API sempre fresche (giusto: sono dati DB/sessione). Migrate
+restava fresco perché lo interrogo sempre con &v=N diverso. Verificato dopo il
+deploy: /explore e /leaderboard ora includono authorHandle/liked/weekLikes.
 PROSSIMO in S4: hashtag/ricerca dei design, raccolte alla Pinterest, messaggi
 privati (sopra l'amicizia).

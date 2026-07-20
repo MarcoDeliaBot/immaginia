@@ -20,6 +20,11 @@ import authConfig from "@/auth.config";
 export const runtime = "nodejs";
 // Generazione immagini/deck può superare i 10s di default su Vercel
 export const maxDuration = 60;
+// Le rotte API restituiscono dati DINAMICI (DB, sessione utente): mai cache
+// statica. Senza questo, Next 14 memorizza le risposte GET dei route handler e
+// in produzione /explore, /leaderboard, /feed… servono dati STALE (mancano i
+// campi nuovi come authorHandle/liked/weekLikes). force-dynamic = sempre fresco.
+export const dynamic = "force-dynamic";
 
 function getAuthConfig(c: Context): AuthConfig {
   return {
