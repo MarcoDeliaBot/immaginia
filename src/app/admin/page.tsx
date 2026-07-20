@@ -28,6 +28,11 @@ import {
 
 const KEY_STORAGE = "immaginia.adminKey";
 
+const adminHeaders = (key: string, json = false): HeadersInit => ({
+  ...(json ? { "Content-Type": "application/json" } : {}),
+  ...(key ? { "X-Admin-Key": key } : {}),
+});
+
 interface Stats {
   users: number | null;
   projects: number | null;
@@ -229,9 +234,9 @@ const AdminPage = () => {
       if (!detail[s]) {
         setDetailLoading(true);
         try {
-          const r = await fetch(
-            `/api/admin/analytics?section=${s}&key=${encodeURIComponent(k)}`,
-          );
+          const r = await fetch(`/api/admin/analytics?section=${s}`, {
+            headers: adminHeaders(k),
+          });
           if (r.ok) {
             const j = await r.json();
             setDetail((d) => ({ ...d, [s]: j }));
@@ -253,12 +258,11 @@ const AdminPage = () => {
     setLoading(true);
     setError("");
     try {
-      const q = k ? `?key=${encodeURIComponent(k)}` : "";
       const [rs, rf, ra, rr] = await Promise.all([
-        fetch(`/api/admin/stats${q}`),
-        fetch(`/api/admin/feedback${q}`),
-        fetch(`/api/admin/activity${q}`),
-        fetch(`/api/admin/reports${q}`),
+        fetch("/api/admin/stats", { headers: adminHeaders(k) }),
+        fetch("/api/admin/feedback", { headers: adminHeaders(k) }),
+        fetch("/api/admin/activity", { headers: adminHeaders(k) }),
+        fetch("/api/admin/reports", { headers: adminHeaders(k) }),
       ]);
       if (rs.status === 401) {
         if (!silent) setError(k ? "Chiave sbagliata." : "Questo account non è amministratore.");
@@ -321,11 +325,10 @@ const AdminPage = () => {
 
   const changeRole = useCallback(
     async (userId: string, role: "user" | "admin") => {
-      const q = key ? `?key=${encodeURIComponent(key)}` : "";
       try {
-        const r = await fetch(`/api/admin/set-role${q}`, {
+        const r = await fetch("/api/admin/set-role", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: adminHeaders(key, true),
           body: JSON.stringify({ userId, role }),
         });
         if (!r.ok) return false;
@@ -353,14 +356,13 @@ const AdminPage = () => {
   // segnalazione (falso allarme). In entrambi i casi sparisce dalla coda.
   const resolveReport = useCallback(
     async (commentId: string, action: "delete" | "dismiss") => {
-      const q = key ? `?key=${encodeURIComponent(key)}&` : "?";
       // ottimistico: via dalla coda subito
       const prev = reports;
       setReports((rs) => rs.filter((r) => r.id !== commentId));
       try {
         const r = await fetch(
-          `/api/admin/reports/${encodeURIComponent(commentId)}/resolve${q}action=${action}`,
-          { method: "POST" },
+          `/api/admin/reports/${encodeURIComponent(commentId)}/resolve?action=${action}`,
+          { method: "POST", headers: adminHeaders(key) },
         );
         if (!r.ok) throw new Error("failed");
       } catch {

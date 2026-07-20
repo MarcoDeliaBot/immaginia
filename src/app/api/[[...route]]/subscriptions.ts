@@ -44,13 +44,15 @@ const app = new Hono()
       return c.json({ error: "Unauthorized" }, 401);
     }
 
-    // Allowlist proprietario / early-adopter: accesso Pro senza passare da Stripe
-    // (serve per testare le funzioni Pro e per i primi utenti omaggio).
-    // Configurabile con OWNER_EMAILS="a@x.com,b@y.com"; default = email di Marco.
-    const ownerEmails = (
-      process.env.OWNER_EMAILS ??
-      "marco.roma@gmail.com,marco.delia@gmail.com,info@immaginia.com"
-    )
+    // Beta aperta (decisione Marco 20/7): tutti gli utenti registrati possono
+    // provare ogni funzione e far emergere bug. Per chiuderla in futuro basta
+    // BETA_OPEN_ACCESS=false, senza modificare il codice o perdere Stripe.
+    if (process.env.BETA_OPEN_ACCESS !== "false") {
+      return c.json({ data: { active: true, beta: true } });
+    }
+
+    // Eventuale allowlist proprietario / early-adopter, solo da ambiente.
+    const ownerEmails = (process.env.OWNER_EMAILS ?? "")
       .split(",")
       .map((e) => e.trim().toLowerCase())
       .filter(Boolean);

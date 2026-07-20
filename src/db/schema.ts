@@ -7,6 +7,8 @@ import {
   text,
   primaryKey,
   integer,
+  index,
+  uniqueIndex,
 } from "drizzle-orm/pg-core"
 import type { AdapterAccountType } from "next-auth/adapters"
  
@@ -214,7 +216,10 @@ export const designLikes = pgTable("design_like", {
   userId: text("userId").notNull(),
   projectId: text("projectId").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("design_like_unique").on(table.userId, table.projectId),
+  index("design_like_project_idx").on(table.projectId),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S2 (20/7): "segui" alla Instagram (libero, senza
 // accettazione). Una riga = follower segue following; UNICO sulla coppia.
@@ -226,7 +231,11 @@ export const follows = pgTable("follow", {
   followerId: text("followerId").notNull(),
   followingId: text("followingId").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("follow_unique").on(table.followerId, table.followingId),
+  index("follow_following_idx").on(table.followingId),
+  index("follow_follower_idx").on(table.followerId),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S2 (20/7): AMICIZIA (alla Facebook, con
 // accettazione). Chi invia = requester, chi riceve = addressee; stato
@@ -241,7 +250,10 @@ export const friendships = pgTable("friendship", {
   status: text("status").notNull().default("pending"), // pending | accepted
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("friendship_pair").on(table.requesterId, table.addresseeId),
+  index("friendship_addressee_idx").on(table.addresseeId, table.status),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S3 (20/7): COMMENTI sotto un design pubblico +
 // SEGNALAZIONI. design_comment = un commento (designId = id del public_design).
@@ -255,7 +267,9 @@ export const designComments = pgTable("design_comment", {
   userId: text("userId").notNull(),
   text: text("text").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  index("design_comment_idx").on(table.designId, table.createdAt),
+]);
 
 export const commentReports = pgTable("comment_report", {
   id: text("id")
@@ -264,7 +278,9 @@ export const commentReports = pgTable("comment_report", {
   commentId: text("commentId").notNull(),
   userId: text("userId").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("comment_report_unique").on(table.commentId, table.userId),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S4 (20/7): NOTIFICHE (la campanella). Una riga =
 // una cosa successa a TE (userId = destinatario): qualcuno ti segue, mette mi
@@ -284,7 +300,9 @@ export const notifications = pgTable("notification", {
   meta: text("meta"),
   read: boolean("read").notNull().default(false),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  index("notification_idx").on(table.userId, table.createdAt),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S4 (20/7): RACCOLTE alla Pinterest. Una raccolta
 // (board) è PERSONALE e privata: l'utente ci salva i design pubblici altrui.
@@ -296,7 +314,9 @@ export const collections = pgTable("collection", {
   userId: text("userId").notNull(),
   name: text("name").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  index("collection_user_idx").on(table.userId),
+]);
 
 export const collectionItems = pgTable("collection_item", {
   id: text("id")
@@ -305,7 +325,9 @@ export const collectionItems = pgTable("collection_item", {
   collectionId: text("collectionId").notNull(),
   designId: text("designId").notNull(), // id del public_design
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  uniqueIndex("collection_item_unique").on(table.collectionId, table.designId),
+]);
 
 // ── IMMAGINIA SOCIAL — Fase S4 (20/7): MESSAGGI PRIVATI, SOLO tra AMICI
 // (friendship accepted — il controllo vive nell'API). read = letto dal
@@ -319,7 +341,10 @@ export const messages = pgTable("message", {
   text: text("text").notNull(),
   read: boolean("read").notNull().default(false),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  index("message_recipient_idx").on(table.recipientId, table.createdAt),
+  index("message_sender_idx").on(table.senderId, table.createdAt),
+]);
 
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
@@ -335,4 +360,6 @@ export const projectNotes = pgTable("project_note", {
   text: text("text").notNull(),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
-});
+}, (table) => [
+  index("project_note_idx").on(table.userId, table.projectId, table.createdAt),
+]);

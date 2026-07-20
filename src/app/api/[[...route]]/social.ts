@@ -918,6 +918,14 @@ app.post(
     const { designId } = c.req.valid("param");
     const text = c.req.valid("json").text.trim();
     try {
+      const recent: any = await db.execute(sql`
+        SELECT count(*)::int AS n FROM "design_comment"
+        WHERE "userId" = ${me}
+          AND "createdAt" > now() - interval '1 minute'
+      `);
+      if (Number(rowsOf(recent)[0]?.n ?? 0) >= 8) {
+        return c.json({ error: "rate-limit", retryAfter: 60 }, 429);
+      }
       const id = crypto.randomUUID();
       await db.execute(sql`
         INSERT INTO "design_comment" ("id", "designId", "userId", "text")
@@ -1356,6 +1364,14 @@ app.post(
     }
     const text = c.req.valid("json").text.trim();
     try {
+      const recent: any = await db.execute(sql`
+        SELECT count(*)::int AS n FROM "message"
+        WHERE "senderId" = ${me}
+          AND "createdAt" > now() - interval '1 minute'
+      `);
+      if (Number(rowsOf(recent)[0]?.n ?? 0) >= 20) {
+        return c.json({ error: "rate-limit", retryAfter: 60 }, 429);
+      }
       const id = crypto.randomUUID();
       await db.execute(sql`
         INSERT INTO "message" ("id", "senderId", "recipientId", "text")

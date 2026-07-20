@@ -230,8 +230,8 @@ non pesano sul bundle iniziale).
 (arabo/ebraico: serve layout RTL). Un batch per lingua, fatte bene.
 
 ### 🗄️ TURNO DATABASE (19/7) — FATTO
-✅ Pannello **/admin** per Marco (chiave imm-setup-2026, la stessa della
-migrate): contatori utenti/progetti/feedback/azioni + ultimi 200 feedback
+✅ Pannello **/admin** per Marco (sessione superuser oppure chiave segreta
+`ADMIN_SETUP_KEY` nell'ambiente): contatori utenti/progetti/feedback/azioni + ultimi 200 feedback
 + log attività globale. Le rotte: GET /api/admin/stats|feedback|activity.
 ✅ Log attività COMPLETO: oltre alle 4 azioni progetto, ora anche export
 (png/png-trasparente/jpg/svg/pdf/pptx/json) e template.use, loggati dal
@@ -376,6 +376,62 @@ in Immaginia!), professione, interruttori privacy, ATTIVARE la verifica
 email (emailVerified esiste ma non usato — anti-bot, serve SMTP 🔑).
 TELEFONO: rimandato con motivo (nessuna fase lo richiede; per la 2FA
 futura meglio TOTP che SMS). Migrate v6 pianificata nello studio.
+
+### 🧭 STRATEGIA BETA APERTA + CRESCITA SOCIAL (Marco 20/7) — DECISIONE
+**Immaginia resta gratuita e accessibile a tutti durante la beta.** In questa
+fase l'obiettivo non è monetizzare né fare pubblicità: è far usare davvero il
+prodotto, trovare bug, osservare i percorsi reali e costruire una community.
+La stabilizzazione NON cancella o congela le nuove idee: introduce una corsia
+qualità continua, mentre tutte le idee restano registrate e vengono sviluppate
+in ordine di impatto/rischio.
+
+**Il vantaggio social è parte del CORE, non un'aggiunta laterale.** Il ciclo di
+crescita da verificare è: CREA → PUBBLICA → CONDIVIDI (OpenGraph/SEO) → un altro
+utente scopre → USA COME MODELLO → si registra/crea → RIPUBBLICA. Follow, like,
+raccolte, classifica, commenti e amicizie devono aumentare ritorno e fiducia,
+non diventare vanity metrics o spam.
+
+**Misure beta minime (prima dei ricavi):** activation (primo design esportato o
+pubblicato), tempo al primo risultato, percentuale pubblicata, uso-come-modello,
+ritorno D1/D7/D30, errori di salvataggio/export, crash editor, segnalazioni per
+100 contenuti, tempo di risposta ticket. Dati aggregati e minimizzati.
+
+**Guardrail necessari perché il social aiuti davvero la crescita:** verifica
+email, rate limit/anti-spam, blocca e silenzia utenti, report anche sui design e
+profili (non solo commenti), controllo privacy/minori, licenza di remix chiara,
+feed con qualità/diversità e non solo popolarità, strumenti admin e ticketing.
+
+**Azioni di crescita senza pubblicità:** profili e design indicizzabili, link
+ricchi, inviti personali, badge beta discreto, onboarding che porta al primo
+design, challenge settimanali, raccolte curate, creator della settimana,
+template remixabili con attribuzione e richiesta feedback dentro il prodotto.
+
+### 🤝 COLLABORAZIONE PROFESSIONALE — DISTINTA DAL SOCIAL, DA COSTRUIRE
+**Chiarimento inventario:** oggi sono presenti commenti sui design PUBBLICI,
+amicizie, messaggi privati, note di progetto e activity log. Questo è un social
+completo, ma NON equivale ancora alla collaborazione privata su un progetto:
+mancano accessi per progetto, ruoli, commenti ancorati al canvas, approvazione,
+versioni condivise e co-editing.
+
+**C1 — Condivisione privata e ruoli (priorità alta):** invito via link/email;
+ruoli proprietario/editor/commentatore/sola lettura; revoca accesso; link con
+scadenza; progetto sempre privato per default; audit degli accessi.
+
+**C2 — Revisione e approvazione:** commenti appuntati a pagina/elemento/coordinate,
+thread e menzioni, risolvi/riapri, stato bozza → in revisione → modifiche richieste
+→ approvato, approvazione cliente anche da link senza editor completo.
+
+**C3 — Versioni professionali:** snapshot nominati e automatici, autore/orario,
+anteprima e ripristino, confronto visuale, activity log leggibile, protezione da
+sovrascrittura e recupero autosave/crash.
+
+**C4 — Tempo reale (dopo C1-C3):** presenza, cursori, selezioni, editing
+concorrente e risoluzione conflitti. Non partire dal multiplayer: prima permessi,
+commenti e versioni, che danno valore professionale anche in asincrono.
+
+**Definizione di fatto:** un freelance deve poter inviare un progetto privato a
+un cliente, ricevere osservazioni sul punto esatto, consegnare una revisione e
+ottenere approvazione senza pubblicare il design e senza perdere una versione.
 
 ### 🔍 FEATURE-MINING vue-fabric-editor + OpenPencil — PIANO ACCETTATO (19/7)
 Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA

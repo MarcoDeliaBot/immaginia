@@ -75,5 +75,7 @@ export const useLoadState = ({
     initialState, // no need, this is a ref
     canvasHistory, // no need, this is a ref
     setHistoryIndex, // no need, this is a dispatch
+    fallbackWidth,
+    fallbackHeight,
   ]);
 };
