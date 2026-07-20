@@ -958,4 +958,7 @@ export const fr: Record<TranslationKey, string> = {
   "social.publish.failed": "Échec de la publication.",
   "social.unpublish.done": "Retiré de la publication.",
   "navbar.copyLink": "Copier le lien",
+  "social.like": "J'aime",
+  "social.like.login": "Connecte-toi pour aimer",
+  "social.like.failed": "Impossible d'enregistrer ton j'aime",
 };

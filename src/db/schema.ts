@@ -200,6 +200,19 @@ export const publicDesigns = pgTable("public_design", {
   publishedAt: timestamp("publishedAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// ── IMMAGINIA SOCIAL — Fase S2 (20/7): "mi piace" su un design pubblico.
+// Una riga per (utente, progetto); UNICO così un like non si conta due volte.
+// Il conteggio vive denormalizzato su public_design.likeCount, ricalcolato
+// dal vero a ogni toggle (niente deriva). Tabella NUOVA → sicura in schema.
+export const designLikes = pgTable("design_like", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  projectId: text("projectId").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+});
+
 // ── Note di progetto (Marco 19/7): il taccuino delle richieste del
 // cliente ("lo vuole quadrato", "cambiare lo sfondo"). ESTERNE al design:
 // non stanno sul foglio, non vanno negli export, sopravvivono coi progetti.

@@ -961,4 +961,7 @@ export const hr: Record<TranslationKey, string> = {
   "social.publish.failed": "Publishing failed.",
   "social.unpublish.done": "Removed from publication.",
   "navbar.copyLink": "Copy link",
+  "social.like": "Like",
+  "social.like.login": "Sign in to like",
+  "social.like.failed": "Couldn't save your like",
 };

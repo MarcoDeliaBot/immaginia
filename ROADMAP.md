@@ -18,7 +18,7 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
 > **SOCIAL avviato (20/7): ✅ Fase S1 LIVE** — profili pubblici
-> `/u/<handle>`, galleria `/esplora`, bottone "Pubblica" + API/tabella
+> `/u/<handle>`, galleria `/gallery`, bottone "Pubblica" + API/tabella
 > public_design. **PROSSIMO: Fase S2** (mi piace, segui, amicizia, feed) —
 > dettagli in "⭐ IMMAGINIA SOCIAL".
 
@@ -247,16 +247,17 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ bottone "PUBBLICA nel profilo" nel menu card della dashboard → SNAPSHOT
     pubblico (tabella public_design; upsert, il progetto resta privato) +
     "Ritira dalla pubblicazione". Serve prima l'@handle.
-  · ✅ pagina **/esplora**: griglia masonry stile Pinterest dei design
+  · ✅ pagina **/gallery**: griglia masonry stile Pinterest dei design
     pubblici (recenti) — vetrina SEO
   · ✅ API /api/social (explore/profile/publish/unpublish/status), migrate v7
-  · ⬜ rifiniture S1: ordinamento "popolari" in /esplora, pagina design
+  · ⬜ rifiniture S1: ordinamento "popolari" in /gallery, pagina design
     singolo /d/<id> (SEO + "usa come modello" arriva in S3), SEED galleria,
     badge "Pubblico" sulla card + stato via /status, traduzioni social nelle
     lingue minori (ora fallback EN), meta/OpenGraph SSR delle pagine pubbliche
-- ⬜ **S2 — Interazioni** ← PROSSIMO
-  · MI PIACE (cuore + contatore; tabella design_like)
-  · SEGUI senza accettazione (tabella follow) + contatori follower/seguiti
+- 🟡 **S2 — Interazioni** ← IN CORSO
+  · ✅ MI PIACE (cuore interattivo + contatore; tabella design_like, migrate v8;
+    like ottimista, 401→accedi) — LIVE
+  · ⬜ SEGUI senza accettazione (tabella follow) + contatori follower/seguiti ← PROSSIMO
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
   · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)

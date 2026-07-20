@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
-import { verifyAuth } from "@hono/auth-js";
+import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -20,6 +20,41 @@ import { logActivity } from "@/lib/activity";
 // ─────────────────────────────────────────────────────────────────────────────
 
 const rowsOf = (r: any): any[] => (r?.rows ?? r ?? []) as any[];
+
+// utente in sessione SENZA bloccare (le pagine social sono pubbliche): serve
+// solo per sapere quali design ha già "mi piace" l'utente corrente.
+const optionalUserId = async (c: any): Promise<string | null> => {
+  try {
+    const auth = await getAuthUser(c);
+    return (auth as any)?.token?.id ?? null;
+  } catch {
+    return null;
+  }
+};
+
+// segna `liked:true` sui design che l'utente ha già apprezzato. Query a parte
+// e resiliente: se design_like non è ancora migrata, semplicemente niente cuori
+// accesi (le card restano visibili lo stesso).
+const markLiked = async (
+  designs: any[],
+  userId: string | null,
+): Promise<any[]> => {
+  if (!userId || !designs.length) {
+    return designs.map((d) => ({ ...d, liked: false }));
+  }
+  try {
+    const ids = designs.map((d) => d.projectId);
+    const r: any = await db.execute(sql`
+      SELECT "projectId" FROM "design_like"
+      WHERE "userId" = ${userId}
+        AND "projectId" IN (${sql.join(ids.map((x) => sql`${x}`), sql`, `)})
+    `);
+    const liked = new Set(rowsOf(r).map((x) => x.projectId));
+    return designs.map((d) => ({ ...d, liked: liked.has(d.projectId) }));
+  } catch {
+    return designs.map((d) => ({ ...d, liked: false }));
+  }
+};
 
 const app = new Hono()
   // ── Galleria pubblica (Esplora) ──
@@ -45,7 +80,7 @@ const app = new Hono()
           ORDER BY pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = rowsOf(r);
+        const data = await markLiked(rowsOf(r), await optionalUserId(c));
         return c.json({
           data,
           nextPage: data.length === limit ? page + 1 : null,
@@ -84,6 +119,7 @@ const app = new Hono()
           ORDER BY "publishedAt" DESC LIMIT 60
         `);
 
+        const designs = await markLiked(rowsOf(dr), await optionalUserId(c));
         return c.json({
           profile: {
             name: user.name,
@@ -95,7 +131,7 @@ const app = new Hono()
             publicEmail: user.publicEmail,
             links,
           },
-          designs: rowsOf(dr),
+          designs,
         });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -193,6 +229,62 @@ const app = new Hono()
       logActivity(id, "design.unpublish", projectId);
       return c.json({ ok: true, published: false });
     },
+  )
+  // ── MI PIACE: aggiungi (login) ──
+  .post(
+    "/like/:projectId",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string() })),
+    async (c) => {
+      const id = c.get("authUser").token?.id;
+      if (!id) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      try {
+        await db.execute(sql`
+          INSERT INTO "design_like" ("id", "userId", "projectId")
+          VALUES (${crypto.randomUUID()}, ${id}, ${projectId})
+          ON CONFLICT ("userId", "projectId") DO NOTHING
+        `);
+        const likeCount = await recount(projectId);
+        return c.json({ ok: true, liked: true, likeCount });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // ── MI PIACE: togli (login) ──
+  .delete(
+    "/like/:projectId",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string() })),
+    async (c) => {
+      const id = c.get("authUser").token?.id;
+      if (!id) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      try {
+        await db.execute(sql`
+          DELETE FROM "design_like"
+          WHERE "userId" = ${id} AND "projectId" = ${projectId}
+        `);
+        const likeCount = await recount(projectId);
+        return c.json({ ok: true, liked: false, likeCount });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
   );
+
+// ricalcola il conteggio VERO dei like e lo scrive su public_design (niente
+// deriva: il numero mostrato è sempre COUNT(*) reale). Ritorna il nuovo totale.
+async function recount(projectId: string): Promise<number> {
+  const r: any = await db.execute(sql`
+    SELECT COUNT(*)::int AS "n" FROM "design_like" WHERE "projectId" = ${projectId}
+  `);
+  const n = Number(rowsOf(r)[0]?.n ?? 0);
+  await db.execute(sql`
+    UPDATE "public_design" SET "likeCount" = ${n} WHERE "projectId" = ${projectId}
+  `);
+  return n;
+}
 
 export default app;

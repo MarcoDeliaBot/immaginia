@@ -167,6 +167,23 @@ const app = new Hono()
         CREATE INDEX IF NOT EXISTS "public_design_user_idx"
         ON "public_design" ("userId", "publishedAt")
       `);
+      // v8 (20/7): SOCIAL S2 — "mi piace" (un like per utente+progetto).
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "design_like" (
+          "id" text PRIMARY KEY,
+          "userId" text NOT NULL,
+          "projectId" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "design_like_unique"
+        ON "design_like" ("userId", "projectId")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "design_like_project_idx"
+        ON "design_like" ("projectId")
+      `);
       return c.json({
         ok: true,
         tables: [
@@ -178,6 +195,7 @@ const app = new Hono()
           "user.usage",
           "user.profile-v6",
           "public_design",
+          "design_like",
         ],
       });
     } catch (e) {

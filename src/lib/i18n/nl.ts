@@ -961,4 +961,7 @@ export const nl: Record<TranslationKey, string> = {
   "social.publish.failed": "Publiceren mislukt.",
   "social.unpublish.done": "Uit publicatie verwijderd.",
   "navbar.copyLink": "Link kopiëren",
+  "social.like": "Vind ik leuk",
+  "social.like.login": "Log in om te liken",
+  "social.like.failed": "Je like kon niet worden opgeslagen",
 };

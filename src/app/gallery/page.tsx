@@ -1,19 +1,23 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// SOCIAL S1 — /esplora: galleria pubblica (stile Pinterest) dei design
+// SOCIAL S1 — /gallery: galleria pubblica (stile Pinterest) dei design
 // pubblicati dalla community. Pagina PUBBLICA (nessun login). È anche la
-// vetrina SEO del prodotto. Carica da /api/social/explore, paginato.
+// vetrina SEO del prodotto. Slug neutro/inglese (prodotto mondiale, Marco
+// 20/7); l'etichetta resta tradotta ("Esplora"/"Explore"). Il vecchio
+// /esplora è reindirizzato qui (next.config). Carica da /api/social/explore.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Compass, Loader2, Sparkles } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
+import { toggleLikeRequest } from "@/features/social/like";
 
-export default function EsploraPage() {
+export default function GalleryPage() {
   const { t } = useI18n();
   const [designs, setDesigns] = useState<PublicDesign[]>([]);
   const [page, setPage] = useState(1);
@@ -39,6 +43,37 @@ export default function EsploraPage() {
   useEffect(() => {
     load(1);
   }, [load]);
+
+  // mi piace: aggiornamento OTTIMISTA, poi riconciliato col conteggio vero
+  const onToggleLike = useCallback(
+    async (projectId: string, currentlyLiked: boolean) => {
+      const bump = (liked: boolean, exact?: number) =>
+        setDesigns((cur) =>
+          cur.map((d) =>
+            d.projectId === projectId
+              ? {
+                  ...d,
+                  liked,
+                  likeCount:
+                    exact ??
+                    Math.max(0, (d.likeCount ?? 0) + (liked ? 1 : -1)),
+                }
+              : d,
+          ),
+        );
+      bump(!currentlyLiked); // ottimista
+      try {
+        const res = await toggleLikeRequest(projectId, currentlyLiked);
+        bump(res.liked, res.likeCount);
+      } catch (e: any) {
+        bump(currentlyLiked); // revert
+        toast.error(
+          e?.status === 401 ? t("social.like.login") : t("social.like.failed"),
+        );
+      }
+    },
+    [t],
+  );
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -99,7 +134,7 @@ export default function EsploraPage() {
           </div>
         ) : (
           <>
-            <DesignGrid designs={designs} showAuthor />
+            <DesignGrid designs={designs} showAuthor onToggleLike={onToggleLike} />
             {nextPage && (
               <div className="flex justify-center pt-6">
                 <button

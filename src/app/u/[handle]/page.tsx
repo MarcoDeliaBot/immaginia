@@ -6,12 +6,14 @@
 // Mostra SOLO i campi pensati per essere pubblici (mai data di nascita/gender).
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { Globe, Link2, Loader2, Mail, MapPin, Sparkles } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
+import { toggleLikeRequest } from "@/features/social/like";
 
 interface Profile {
   name?: string | null;
@@ -82,6 +84,35 @@ export default function ProfilePage({
     };
   }, [params.handle]);
 
+  const onToggleLike = useCallback(
+    async (projectId: string, currentlyLiked: boolean) => {
+      const bump = (liked: boolean, exact?: number) =>
+        setDesigns((cur) =>
+          cur.map((d) =>
+            d.projectId === projectId
+              ? {
+                  ...d,
+                  liked,
+                  likeCount:
+                    exact ?? Math.max(0, (d.likeCount ?? 0) + (liked ? 1 : -1)),
+                }
+              : d,
+          ),
+        );
+      bump(!currentlyLiked);
+      try {
+        const res = await toggleLikeRequest(projectId, currentlyLiked);
+        bump(res.liked, res.likeCount);
+      } catch (e: any) {
+        bump(currentlyLiked);
+        toast.error(
+          e?.status === 401 ? t("social.like.login") : t("social.like.failed"),
+        );
+      }
+    },
+    [t],
+  );
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
@@ -91,7 +122,7 @@ export default function ProfilePage({
             immaginia
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/esplora" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
               {t("social.explore.title")}
             </Link>
             <Link
@@ -126,7 +157,7 @@ export default function ProfilePage({
               {t("social.profile.notFoundDesc")}
             </p>
             <Link
-              href="/esplora"
+              href="/gallery"
               className="mt-2 h-10 px-5 rounded-xl border bg-white text-[14px] font-medium hover:border-primary/40 transition"
             >
               {t("social.explore.title")}
@@ -223,7 +254,7 @@ export default function ProfilePage({
                 </p>
               </div>
             ) : (
-              <DesignGrid designs={designs} />
+              <DesignGrid designs={designs} onToggleLike={onToggleLike} />
             )}
           </>
         )}

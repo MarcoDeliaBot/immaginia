@@ -2766,3 +2766,32 @@ deploy), non in locale. Le pagine si testano coi mock.
 Verifica: tsc 0 · Playwright 6/6 (menu Condividi con Pubblica/Ritira che invia
 il POST; demo senza Pubblica) · build ok · screenshot social-navbar-share.
 Deploy + seed-gallery in produzione.
+
+## Fatto (20/7, settantottesima) — SOCIAL S2 (1° pezzo): MI PIACE + slug /gallery
+Marco: "procedi con Fase S2" → primo mattone delle interazioni, il "mi piace".
+E: "il prodotto è per il mondo, /esplora non va come slug" → rinomino.
+
+**Mi piace.** Nuova tabella `design_like` (id, userId, projectId, UNICO su
+userId+projectId) + migrate v8. API social: POST/DELETE /like/:projectId
+(login); il conteggio vive su public_design.likeCount ma è RICALCOLATO col
+COUNT vero a ogni toggle (funzione recount → zero deriva). explore e profile
+ora arricchiscono ogni design con `liked` per l'utente in sessione (auth
+OPZIONALE via getAuthUser, query a parte e resiliente: se design_like non è
+migrata, niente cuori accesi ma le card restano). Cuore interattivo nel
+design-grid: pieno rosso se piaciuto, click = toggle OTTIMISTA (UI subito,
+poi riconciliata col conteggio del server); da sloggato l'API dà 401 →
+revert + toast "Accedi per mettere mi piace". Helper features/social/like.ts.
+i18n +3 chiavi (social.like/.login/.failed) ×32 (847/file).
+
+**Slug /gallery.** La galleria era /esplora (italiano) → rinominata **/gallery**
+(neutro/inglese, prodotto mondiale). L'ETICHETTA resta tradotta
+("Esplora"/"Explore" via i18n): cambia solo l'URL. `git mv esplora→gallery`,
+link aggiornati, "gallery" aggiunto ai riservati, e REDIRECT 308
+/esplora→/gallery in next.config (i link già dati a Marco restano validi).
+
+NOTA: DB Neon irraggiungibile da qui → il like scrive solo in produzione;
+testato con mock (Playwright 8/8: like/unlike col POST/DELETE giusto,
+conteggio, revert su 401). tsc 0, build ok (/gallery 3.5kB). Screenshot
+social-likes. Deploy + migrate v8.
+PROSSIMO S2: **SEGUI** (tabella follow, contatori, bottone su /u/<handle>),
+poi amicizia e feed.

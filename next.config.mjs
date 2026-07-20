@@ -22,6 +22,14 @@ const nextConfig = {
     }
     return config;
   },
+  // Slug della galleria pubblica: /gallery (neutro/inglese, prodotto mondiale —
+  // Marco 20/7). Reindirizzo il vecchio /esplora così i link già condivisi
+  // continuano a funzionare.
+  async redirects() {
+    return [
+      { source: "/esplora", destination: "/gallery", permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

@@ -151,7 +151,7 @@ const HANDLE_RE = /^[a-z0-9_]{3,30}$/;
 // riservati: non devono confliggere con le rotte né spacciarsi per il sistema
 const RESERVED = new Set([
   "admin", "api", "account", "dashboard", "editor", "demo", "video", "u",
-  "esplora", "explore", "settings", "login", "signin", "sign-in", "signup",
+  "esplora", "explore", "gallery", "settings", "login", "signin", "sign-in", "signup",
   "sign-up", "help", "support", "about", "terms", "privacy", "home", "new",
   "me", "user", "users", "immaginia", "www", "mail", "root", "null", "undefined",
   "pricing", "billing", "checkout", "profile", "feed", "notifications",

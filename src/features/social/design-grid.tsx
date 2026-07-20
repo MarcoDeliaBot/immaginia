@@ -2,7 +2,7 @@
 
 // ─────────────────────────────────────────────────────────────────────────────
 // SOCIAL S1 — griglia masonry (stile Pinterest) dei design pubblici, condivisa
-// da /esplora e dal profilo /u/<handle>. Card con anteprima vera, titolo,
+// da /gallery e dal profilo /u/<handle>. Card con anteprima vera, titolo,
 // autore (chip cliccabile → profilo) e cuore/contatore (S2 accenderà il like).
 // Testi grandi e leggibili (regola permanente di Marco).
 // ─────────────────────────────────────────────────────────────────────────────
@@ -10,6 +10,7 @@
 import Link from "next/link";
 import { Heart, Sparkles } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 
 export interface PublicDesign {
@@ -20,6 +21,7 @@ export interface PublicDesign {
   width: number;
   height: number;
   likeCount?: number | null;
+  liked?: boolean;
   authorName?: string | null;
   authorHandle?: string | null;
   authorImage?: string | null;
@@ -28,9 +30,11 @@ export interface PublicDesign {
 const DesignCard = ({
   d,
   showAuthor,
+  onToggleLike,
 }: {
   d: PublicDesign;
   showAuthor?: boolean;
+  onToggleLike?: (projectId: string, liked: boolean) => void;
 }) => {
   const { t } = useI18n();
   const ratio = d.width && d.height ? d.width / d.height : 3 / 4;
@@ -91,9 +95,37 @@ const DesignCard = ({
           ) : (
             <span />
           )}
-          <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground shrink-0">
-            <Heart className="size-3.5" /> {d.likeCount ?? 0}
-          </span>
+          {onToggleLike ? (
+            <button
+              type="button"
+              data-testid="like-btn"
+              data-liked={d.liked ? "1" : "0"}
+              onClick={() => onToggleLike(d.projectId, !!d.liked)}
+              className="inline-flex items-center gap-1 text-[13px] shrink-0 rounded-full px-1.5 py-0.5 -mr-1 hover:bg-red-50 transition group/like"
+              aria-label={t("social.like")}
+            >
+              <Heart
+                className={cn(
+                  "size-4 transition",
+                  d.liked
+                    ? "fill-red-500 text-red-500"
+                    : "text-muted-foreground group-hover/like:text-red-400",
+                )}
+              />
+              <span
+                className={cn(
+                  "tabular-nums",
+                  d.liked ? "text-red-500 font-medium" : "text-muted-foreground",
+                )}
+              >
+                {d.likeCount ?? 0}
+              </span>
+            </button>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-[13px] text-muted-foreground shrink-0">
+              <Heart className="size-3.5" /> {d.likeCount ?? 0}
+            </span>
+          )}
         </div>
       </div>
     </div>
@@ -103,9 +135,11 @@ const DesignCard = ({
 export const DesignGrid = ({
   designs,
   showAuthor,
+  onToggleLike,
 }: {
   designs: PublicDesign[];
   showAuthor?: boolean;
+  onToggleLike?: (projectId: string, liked: boolean) => void;
 }) => {
   return (
     <div
@@ -113,7 +147,12 @@ export const DesignGrid = ({
       className="columns-2 sm:columns-3 lg:columns-4 gap-4 [column-fill:_balance]"
     >
       {designs.map((d) => (
-        <DesignCard key={d.id} d={d} showAuthor={showAuthor} />
+        <DesignCard
+          key={d.id}
+          d={d}
+          showAuthor={showAuthor}
+          onToggleLike={onToggleLike}
+        />
       ))}
     </div>
   );
