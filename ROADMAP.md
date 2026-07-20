@@ -298,7 +298,8 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
 - 🟡 **Rifiniture S1** (richieste da Marco dopo S4)
   · ✅ badge "Pubblico" sulle card dashboard + menu contestuale coerente
     (Pubblica/Ritira) — endpoint /my-published — LIVE
-  · ⬜ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link) ← PROSSIMO
+  · ✅ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link
+    condivisi: titolo, autore, immagine) — LIVE
   · ⬜ (idea) campanella già fatta in S4; notifiche push/email = più avanti
 
 **Regole non negoziabili:**

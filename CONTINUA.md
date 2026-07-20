@@ -3034,3 +3034,31 @@ GOTCHA imparato: la /dev/dashboard-preview aveva GIÀ onPublish/onUnpublish
 "No duplicate props"; rimosso il mio, tenuto l'originale.
 PROSSIMO: OpenGraph SSR per /d e /u (anteprime ricche dei link condivisi), poi
 la PIPETTA editor.
+
+## Fatto (20/7, ottantasettesima) — Rifinitura S1: OpenGraph SSR per /d e /u
+Secondo pezzo delle rifiniture S1: quando qualcuno incolla il link a un design
+(/d/<id>) o a un profilo (/u/<handle>) su WhatsApp/Telegram/Facebook/X, ora vede
+l'ANTEPRIMA ricca — titolo, autore/nome, descrizione e IMMAGINE (thumbnail del
+design / avatar del profilo) — invece del link nudo. Amplifica tutto il social.
+
+Come (pattern Next App Router): le due pagine erano "use client" → non potevano
+esporre generateMetadata (che è server-only). Le ho spezzate in:
+  • page.tsx = WRAPPER server con `generateMetadata` + `export const dynamic =
+    "force-dynamic"`, che rende il figlio client;
+  • design-detail-client.tsx / profile-client.tsx = il componente client di prima
+    (rinominato, invariato) con tutta l'interazione.
+generateMetadata interroga il DB LATO SERVER (query raw su public_design / user) e
+costruisce openGraph + twitter (card summary_large_image col thumbnail). RESILIENTE:
+try/catch → se il DB non risponde (o in sandbox) torna metadata di default, la
+pagina NON si rompe. Verificato in locale: /d/anytest risponde 200 in 0.26s con
+<title>Design · Immaginia</title> (ramo di default, DB irraggiungibile in sandbox).
+
+Le anteprime RICCHE si vedranno solo in produzione (DB raggiungibile). Testi OG
+in inglese (i crawler non mandano la lingua; l'app è EN-nativa).
+
+Verifica: tsc 0, build ok (/d e /u restano ƒ dynamic, bundle client invariato
+5.4/5.6kB), NESSUNA regressione — Playwright test-s3 10/10, test-s3b 19/19,
+test-follow 11/11, test-friend 13/13 (le pagine client rendono identiche dentro
+il nuovo wrapper). NESSUNA migrate. Da verificare in prod: i meta OG su un design
+reale (@immaginia) col tool WebFetch dopo il deploy.
+PROSSIMO: la PIPETTA editor (eyedropper) — l'ultima cosa della sequenza di Marco.

@@ -1,0 +1,204 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SOCIAL S3 — /d/<id>: dettaglio di un design pubblico. Anteprima GRANDE,
+// autore, "mi piace", contatore "usato N volte" e il bottone chiave del social:
+// "USA COME MODELLO" (apre il design come base nel TUO editor). Pagina pubblica
+// (vetrina SEO / link condivisibile). Il "usa come modello" richiede login.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Heart, Loader2, Sparkles, Wand2, Copy } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+import { PublicDesign } from "@/features/social/design-grid";
+import { toggleLikeRequest } from "@/features/social/like";
+import { createFromDesign } from "@/features/social/use-template";
+import { CommentsSection } from "@/features/social/comments-section";
+
+export function DesignDetailClient({
+  params,
+}: {
+  params: { id: string };
+}) {
+  const { t } = useI18n();
+  const router = useRouter();
+  const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
+  const [design, setDesign] = useState<PublicDesign | null>(null);
+  const [using, setUsing] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const res = await fetch(`/api/social/design/${encodeURIComponent(params.id)}`);
+        if (!alive) return;
+        if (res.status === 404) return setState("notfound");
+        const json = await res.json();
+        if (!json?.design) return setState("notfound");
+        setDesign(json.design);
+        setState("ok");
+      } catch {
+        if (alive) setState("notfound");
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [params.id]);
+
+  const onLike = useCallback(async () => {
+    if (!design) return;
+    const was = !!design.liked;
+    setDesign((d) =>
+      d ? { ...d, liked: !was, likeCount: Math.max(0, (d.likeCount ?? 0) + (was ? -1 : 1)) } : d,
+    );
+    try {
+      const res = await toggleLikeRequest(design.projectId, was);
+      setDesign((d) => (d ? { ...d, liked: res.liked, likeCount: res.likeCount } : d));
+    } catch (e: any) {
+      setDesign((d) =>
+        d ? { ...d, liked: was, likeCount: Math.max(0, (d.likeCount ?? 0) + (was ? 1 : -1)) } : d,
+      );
+      toast.error(e?.status === 401 ? t("social.like.login") : t("social.like.failed"));
+    }
+  }, [design, t]);
+
+  const onUse = useCallback(async () => {
+    if (!design || using) return;
+    setUsing(true);
+    try {
+      const res = await createFromDesign(design.id);
+      router.push(`/editor/${res.projectId}`);
+    } catch (e: any) {
+      setUsing(false);
+      if (e?.status === 401) {
+        toast.error(t("social.use.login"));
+        router.push("/sign-in");
+      } else {
+        toast.error(t("social.use.failed"));
+      }
+    }
+  }, [design, using, router, t]);
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
+        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
+            <Sparkles className="size-5 text-primary" />
+            immaginia
+          </Link>
+          <div className="flex items-center gap-3">
+            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+              {t("social.explore.title")}
+            </Link>
+            <Link href="/dashboard" className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+              {t("social.openApp")}
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-4 py-8">
+        {state === "loading" && (
+          <div className="flex items-center justify-center py-24 text-muted-foreground">
+            <Loader2 className="size-6 animate-spin" />
+          </div>
+        )}
+
+        {state === "notfound" && (
+          <div data-testid="design-notfound" className="flex flex-col items-center justify-center py-24 text-center gap-3">
+            <div className="size-20 rounded-3xl bg-slate-100 grid place-items-center text-4xl">🔍</div>
+            <p className="text-[17px] font-semibold text-slate-800">{t("social.design.notFound")}</p>
+            <Link href="/gallery" className="mt-2 h-10 px-5 rounded-xl border bg-white text-[14px] font-medium hover:border-primary/40 transition">
+              {t("social.explore.title")}
+            </Link>
+          </div>
+        )}
+
+        {state === "ok" && design && (
+          <>
+          <div className="grid md:grid-cols-2 gap-8 items-start">
+            {/* anteprima grande */}
+            <div className="rounded-2xl border bg-white overflow-hidden shadow-sm">
+              {design.thumbnailUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={design.thumbnailUrl} alt={design.title} className="w-full object-contain" style={{ aspectRatio: `${design.width}/${design.height}` }} />
+              ) : (
+                <div className="w-full bg-gradient-to-br from-violet-50 to-fuchsia-50 flex items-center justify-center text-violet-300" style={{ aspectRatio: `${design.width}/${design.height}` }}>
+                  <Sparkles className="size-10" />
+                </div>
+              )}
+            </div>
+
+            {/* info + azioni */}
+            <div className="space-y-5 md:pt-2">
+              <h1 className="text-[24px] font-bold text-slate-900 leading-tight" data-testid="design-title">
+                {design.title}
+              </h1>
+
+              {design.authorHandle && (
+                <Link href={`/u/${design.authorHandle}`} className="inline-flex items-center gap-2 group">
+                  {design.authorImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={design.authorImage} alt="" className="size-8 rounded-full object-cover" />
+                  ) : (
+                    <span className="size-8 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center">
+                      {(design.authorName ?? design.authorHandle).slice(0, 1).toUpperCase()}
+                    </span>
+                  )}
+                  <span className="text-[14px] text-slate-600 group-hover:text-primary transition">
+                    {design.authorName ?? `@${design.authorHandle}`}
+                  </span>
+                </Link>
+              )}
+
+              <div className="flex items-center gap-5 text-[14px] text-muted-foreground">
+                <button
+                  type="button"
+                  data-testid="detail-like"
+                  data-liked={design.liked ? "1" : "0"}
+                  onClick={onLike}
+                  className="inline-flex items-center gap-1.5 hover:text-red-500 transition"
+                >
+                  <Heart className={cn("size-5", design.liked && "fill-red-500 text-red-500")} />
+                  <span className={cn("tabular-nums", design.liked && "text-red-500 font-medium")}>
+                    {design.likeCount ?? 0}
+                  </span>
+                </button>
+                <span className="inline-flex items-center gap-1.5" data-testid="use-count">
+                  <Copy className="size-4" /> {t("social.usedTimes", { n: design.useCount ?? 0 })}
+                </span>
+                <span className="text-slate-400">{design.width} × {design.height}</span>
+              </div>
+
+              {/* IL bottone del social: usa come modello */}
+              <button
+                type="button"
+                data-testid="use-template"
+                disabled={using}
+                onClick={onUse}
+                className="w-full h-12 rounded-xl grad-magia text-white text-[15px] font-semibold inline-flex items-center justify-center gap-2 hover:brightness-105 shadow-sm transition disabled:opacity-70"
+              >
+                {using ? <Loader2 className="size-5 animate-spin" /> : <Wand2 className="size-5" />}
+                {t("social.use")}
+              </button>
+              <p className="text-[13px] text-muted-foreground -mt-2">
+                {t("social.use.desc")}
+              </p>
+            </div>
+          </div>
+
+          {/* commenti (Fase S3) */}
+          <CommentsSection designId={design.id} />
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

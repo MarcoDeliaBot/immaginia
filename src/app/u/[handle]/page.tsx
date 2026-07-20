@@ -1,470 +1,63 @@
-"use client";
-
 // ─────────────────────────────────────────────────────────────────────────────
-// SOCIAL S1 — /u/<handle>: profilo PUBBLICO (nessun login). Avatar, nome,
-// @handle, bio, paese, sito e link social + griglia dei design pubblicati.
-// Mostra SOLO i campi pensati per essere pubblici (mai data di nascita/gender).
+// SOCIAL S1 — /u/<handle>: WRAPPER server. Il profilo interattivo vive nel
+// client (profile-client). Qui la METADATA per le ANTEPRIME dei link condivisi:
+// chi incolla il link a un profilo vede nome, @handle, bio e avatar. Query lato
+// server RESILIENTE: DB muto → metadata di default, la pagina non si rompe.
 // ─────────────────────────────────────────────────────────────────────────────
+import type { Metadata } from "next";
+import { sql } from "drizzle-orm";
 
-import { useEffect, useState, useCallback } from "react";
-import Link from "next/link";
-import { toast } from "sonner";
-import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck, Users, Clock, Check, X as XIcon } from "lucide-react";
+import { db } from "@/db/drizzle";
+import { ProfileClient } from "./profile-client";
 
-import { cn } from "@/lib/utils";
-import { useI18n } from "@/lib/i18n";
-import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
-import { toggleLikeRequest } from "@/features/social/like";
-import { toggleFollowRequest } from "@/features/social/follow";
-import { friendAction, fetchFriendRequests, FriendRequest } from "@/features/social/friend";
+export const dynamic = "force-dynamic";
 
-interface Profile {
-  name?: string | null;
-  image?: string | null;
-  handle: string;
-  bio?: string | null;
-  country?: string | null;
-  website?: string | null;
-  publicEmail?: string | null;
-  links?: string[];
-  followerCount?: number;
-  followingCount?: number;
-  isFollowing?: boolean;
-  isSelf?: boolean;
-  friendStatus?: string; // none | pending_out | pending_in | friends
-  friendCount?: number;
-}
-
-const countryName = (code?: string | null, lang?: string) => {
-  if (!code) return null;
-  try {
-    return (
-      new Intl.DisplayNames([lang || "en"], { type: "region" }).of(code) ?? code
-    );
-  } catch {
-    return code;
-  }
-};
-
-const hostOf = (url: string) => {
-  try {
-    return new URL(url).host.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-};
-
-// bottone amicizia a 4 stati (none / pending_out / pending_in / friends)
-const FriendButton = ({
-  status,
-  onClick,
+export async function generateMetadata({
+  params,
 }: {
-  status: string;
-  onClick: () => void;
-}) => {
-  const { t } = useI18n();
-  const conf =
-    status === "friends"
-      ? { Icon: UserCheck, label: t("social.friend.friends"), cls: "border bg-white text-emerald-700 hover:border-red-300 hover:text-red-600" }
-      : status === "pending_out"
-      ? { Icon: Clock, label: t("social.friend.pending"), cls: "border bg-slate-50 text-slate-500 hover:text-red-600 hover:border-red-300" }
-      : status === "pending_in"
-      ? { Icon: Check, label: t("social.friend.accept"), cls: "grad-magia text-white hover:brightness-105 shadow-sm" }
-      : { Icon: Users, label: t("social.friend.add"), cls: "border bg-white text-slate-700 hover:border-primary/40 hover:text-primary" };
-  const { Icon } = conf;
-  return (
-    <button
-      type="button"
-      data-testid="friend-btn"
-      data-fstatus={status}
-      onClick={onClick}
-      className={cn(
-        "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
-        conf.cls,
-      )}
-    >
-      <Icon className="size-4" /> {conf.label}
-    </button>
-  );
-};
+  params: { handle: string };
+}): Promise<Metadata> {
+  const handle = params.handle.toLowerCase();
+  try {
+    const r: any = await db.execute(sql`
+      SELECT "name", "image", "handle", "bio"
+      FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
+    `);
+    const row = ((r?.rows ?? r ?? []) as any[])[0];
+    if (!row) {
+      return { title: `@${params.handle} · Immaginia` };
+    }
+    const name = row.name ?? `@${row.handle ?? params.handle}`;
+    const title = `${name} (@${row.handle ?? params.handle}) · Immaginia`;
+    const description = row.bio
+      ? String(row.bio)
+      : `${name}'s designs on Immaginia. Follow to see their new creations.`;
+    const images = row.image ? [{ url: String(row.image) }] : undefined;
+    return {
+      title,
+      description,
+      openGraph: {
+        title,
+        description,
+        type: "profile",
+        images,
+      },
+      twitter: {
+        card: images ? "summary" : "summary",
+        title,
+        description,
+        images: images?.map((i) => i.url),
+      },
+    };
+  } catch {
+    return { title: `@${params.handle} · Immaginia` };
+  }
+}
 
 export default function ProfilePage({
   params,
 }: {
   params: { handle: string };
 }) {
-  const { t, lang } = useI18n();
-  const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
-  const [profile, setProfile] = useState<Profile | null>(null);
-  const [designs, setDesigns] = useState<PublicDesign[]>([]);
-  const [requests, setRequests] = useState<FriendRequest[]>([]);
-
-  useEffect(() => {
-    let alive = true;
-    (async () => {
-      try {
-        const res = await fetch(
-          `/api/social/profile/${encodeURIComponent(params.handle)}`,
-        );
-        if (!alive) return;
-        if (res.status === 404) {
-          setState("notfound");
-          return;
-        }
-        const json = await res.json();
-        if (!json?.profile) {
-          setState("notfound");
-          return;
-        }
-        setProfile(json.profile);
-        setDesigns(json.designs ?? []);
-        setState("ok");
-        // sul PROPRIO profilo carico le richieste di amicizia in arrivo
-        if (json.profile.isSelf) {
-          fetchFriendRequests().then((r) => alive && setRequests(r));
-        }
-      } catch {
-        if (alive) setState("notfound");
-      }
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [params.handle]);
-
-  const onToggleLike = useCallback(
-    async (projectId: string, currentlyLiked: boolean) => {
-      const bump = (liked: boolean, exact?: number) =>
-        setDesigns((cur) =>
-          cur.map((d) =>
-            d.projectId === projectId
-              ? {
-                  ...d,
-                  liked,
-                  likeCount:
-                    exact ?? Math.max(0, (d.likeCount ?? 0) + (liked ? 1 : -1)),
-                }
-              : d,
-          ),
-        );
-      bump(!currentlyLiked);
-      try {
-        const res = await toggleLikeRequest(projectId, currentlyLiked);
-        bump(res.liked, res.likeCount);
-      } catch (e: any) {
-        bump(currentlyLiked);
-        toast.error(
-          e?.status === 401 ? t("social.like.login") : t("social.like.failed"),
-        );
-      }
-    },
-    [t],
-  );
-
-  // segui / smetti di seguire — ottimista, con revert su errore
-  const onToggleFollow = useCallback(async () => {
-    if (!profile) return;
-    const was = !!profile.isFollowing;
-    setProfile((p) =>
-      p
-        ? {
-            ...p,
-            isFollowing: !was,
-            followerCount: Math.max(0, (p.followerCount ?? 0) + (was ? -1 : 1)),
-          }
-        : p,
-    );
-    try {
-      const res = await toggleFollowRequest(profile.handle, was);
-      setProfile((p) =>
-        p ? { ...p, isFollowing: res.following, followerCount: res.followerCount } : p,
-      );
-    } catch (e: any) {
-      setProfile((p) =>
-        p
-          ? {
-              ...p,
-              isFollowing: was,
-              followerCount: Math.max(0, (p.followerCount ?? 0) + (was ? 1 : -1)),
-            }
-          : p,
-      );
-      toast.error(
-        e?.status === 401 ? t("social.follow.login") : t("social.follow.failed"),
-      );
-    }
-  }, [profile, t]);
-
-  // amicizia: dal bottone del profilo. POST = aggiungi/accetta, DELETE = via.
-  const onFriend = useCallback(async () => {
-    if (!profile) return;
-    const status = profile.friendStatus ?? "none";
-    const method: "POST" | "DELETE" = status === "none" ? "POST" : status === "pending_in" ? "POST" : "DELETE";
-    // POST accetta anche quando pending_in; DELETE annulla/rimuove
-    const optimistic =
-      status === "none" ? "pending_out" : status === "pending_in" ? "friends" : "none";
-    const prev = status;
-    setProfile((p) => (p ? { ...p, friendStatus: optimistic } : p));
-    try {
-      const res = await friendAction(profile.handle, method);
-      setProfile((p) => (p ? { ...p, friendStatus: res.friendStatus } : p));
-    } catch (e: any) {
-      setProfile((p) => (p ? { ...p, friendStatus: prev } : p));
-      toast.error(
-        e?.status === 401 ? t("social.friend.login") : t("social.follow.failed"),
-      );
-    }
-  }, [profile, t]);
-
-  // rispondi a una richiesta in arrivo (dalla lista sul proprio profilo)
-  const respondRequest = useCallback(
-    async (handle: string, accept: boolean) => {
-      setRequests((rs) => rs.filter((r) => r.handle !== handle));
-      try {
-        await friendAction(handle, accept ? "POST" : "DELETE");
-        if (accept) toast.success(t("social.friend.friends"));
-      } catch {
-        toast.error(t("social.follow.failed"));
-      }
-    },
-    [t],
-  );
-
-  return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
-            <Sparkles className="size-5 text-primary" />
-            immaginia
-          </Link>
-          <div className="flex items-center gap-3">
-            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
-              {t("social.explore.title")}
-            </Link>
-            <Link
-              href="/dashboard"
-              className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
-            >
-              {t("social.openApp")}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-5xl mx-auto px-4 py-8">
-        {state === "loading" && (
-          <div className="flex items-center justify-center py-24 text-muted-foreground">
-            <Loader2 className="size-6 animate-spin" />
-          </div>
-        )}
-
-        {state === "notfound" && (
-          <div
-            data-testid="profile-notfound"
-            className="flex flex-col items-center justify-center py-24 text-center gap-3"
-          >
-            <div className="size-20 rounded-3xl bg-slate-100 grid place-items-center text-4xl">
-              🔍
-            </div>
-            <p className="text-[17px] font-semibold text-slate-800">
-              {t("social.profile.notFound")}
-            </p>
-            <p className="text-[14px] text-muted-foreground">
-              {t("social.profile.notFoundDesc")}
-            </p>
-            <Link
-              href="/gallery"
-              className="mt-2 h-10 px-5 rounded-xl border bg-white text-[14px] font-medium hover:border-primary/40 transition"
-            >
-              {t("social.explore.title")}
-            </Link>
-          </div>
-        )}
-
-        {state === "ok" && profile && (
-          <>
-            {/* intestazione profilo */}
-            <div
-              data-testid="profile-header"
-              className="flex flex-col sm:flex-row sm:items-center gap-5 mb-8"
-            >
-              {profile.image ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={profile.image}
-                  alt={profile.name ?? profile.handle}
-                  className="size-24 rounded-full object-cover ring-4 ring-white shadow-md shrink-0"
-                />
-              ) : (
-                <span className="size-24 rounded-full bg-primary/15 text-primary text-3xl font-bold grid place-items-center ring-4 ring-white shadow-md shrink-0">
-                  {(profile.name ?? profile.handle).slice(0, 1).toUpperCase()}
-                </span>
-              )}
-              <div className="min-w-0 space-y-1.5">
-                {profile.name && (
-                  <h1 className="text-[24px] font-bold text-slate-900 leading-tight">
-                    {profile.name}
-                  </h1>
-                )}
-                <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
-                  @{profile.handle}
-                </p>
-                <div className="flex items-center gap-4 text-[13.5px] text-slate-600">
-                  <span data-testid="follower-count">
-                    <b className="text-slate-900">{profile.followerCount ?? 0}</b>{" "}
-                    {t("social.followers")}
-                  </span>
-                  <span>
-                    <b className="text-slate-900">{profile.followingCount ?? 0}</b>{" "}
-                    {t("social.follows")}
-                  </span>
-                  <span data-testid="friend-count">
-                    <b className="text-slate-900">{profile.friendCount ?? 0}</b>{" "}
-                    {t("social.friends")}
-                  </span>
-                </div>
-                {profile.bio && (
-                  <p className="text-[14.5px] text-slate-600 leading-relaxed max-w-[540px]">
-                    {profile.bio}
-                  </p>
-                )}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-[13.5px] text-muted-foreground">
-                  {profile.country && (
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="size-3.5" /> {countryName(profile.country, lang)}
-                    </span>
-                  )}
-                  {profile.website && (
-                    <a
-                      href={profile.website}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
-                    >
-                      <Globe className="size-3.5" /> {hostOf(profile.website)}
-                    </a>
-                  )}
-                  {profile.publicEmail && (
-                    <a
-                      href={`mailto:${profile.publicEmail}`}
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
-                    >
-                      <Mail className="size-3.5" /> {profile.publicEmail}
-                    </a>
-                  )}
-                  {(profile.links ?? []).map((l) => (
-                    <a
-                      key={l}
-                      href={l}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="inline-flex items-center gap-1 hover:text-primary transition"
-                    >
-                      <Link2 className="size-3.5" /> {hostOf(l)}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              {/* Segui + Amicizia (ibrido) — nascosti sul proprio profilo */}
-              {!profile.isSelf && (
-                <div className="sm:ml-auto sm:self-start flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    data-testid="follow-btn"
-                    data-following={profile.isFollowing ? "1" : "0"}
-                    onClick={onToggleFollow}
-                    className={cn(
-                      "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
-                      profile.isFollowing
-                        ? "border bg-white text-slate-700 hover:border-red-300 hover:text-red-600"
-                        : "grad-magia text-white hover:brightness-105 shadow-sm",
-                    )}
-                  >
-                    {profile.isFollowing ? (
-                      <>
-                        <UserCheck className="size-4" /> {t("social.following")}
-                      </>
-                    ) : (
-                      <>
-                        <UserPlus className="size-4" /> {t("social.follow")}
-                      </>
-                    )}
-                  </button>
-                  <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />
-                </div>
-              )}
-            </div>
-
-            {/* richieste di amicizia in arrivo (solo sul proprio profilo) */}
-            {profile.isSelf && requests.length > 0 && (
-              <div className="mb-8 rounded-2xl border bg-white p-4" data-testid="friend-requests">
-                <h2 className="text-[15px] font-semibold text-slate-800 mb-3">
-                  {t("social.friend.requests")} ({requests.length})
-                </h2>
-                <div className="space-y-2">
-                  {requests.map((r) => (
-                    <div key={r.id} className="flex items-center gap-3">
-                      {r.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={r.image} alt="" className="size-9 rounded-full object-cover shrink-0" />
-                      ) : (
-                        <span className="size-9 rounded-full bg-primary/15 text-primary text-[13px] font-semibold grid place-items-center shrink-0">
-                          {(r.name ?? r.handle ?? "?").slice(0, 1).toUpperCase()}
-                        </span>
-                      )}
-                      <div className="min-w-0 flex-1">
-                        {r.name && <p className="text-[14px] font-medium text-slate-800 truncate">{r.name}</p>}
-                        {r.handle && (
-                          <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-primary truncate">
-                            @{r.handle}
-                          </Link>
-                        )}
-                      </div>
-                      <button
-                        type="button"
-                        data-testid={`req-accept-${r.handle}`}
-                        onClick={() => r.handle && respondRequest(r.handle, true)}
-                        className="h-9 px-3.5 rounded-full grad-magia text-white text-[13.5px] font-medium inline-flex items-center gap-1.5 hover:brightness-105"
-                      >
-                        <Check className="size-4" /> {t("social.friend.accept")}
-                      </button>
-                      <button
-                        type="button"
-                        data-testid={`req-reject-${r.handle}`}
-                        onClick={() => r.handle && respondRequest(r.handle, false)}
-                        className="h-9 px-3 rounded-full border text-slate-500 text-[13.5px] hover:text-red-600 hover:border-red-300 inline-flex items-center gap-1.5"
-                      >
-                        <XIcon className="size-4" /> {t("social.friend.reject")}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* design pubblicati */}
-            <h2 className="text-[16px] font-semibold text-slate-800 mb-4">
-              {t("social.profile.designs")}
-            </h2>
-            {designs.length === 0 ? (
-              <div
-                data-testid="profile-empty"
-                className="flex flex-col items-center justify-center py-16 text-center gap-2 text-muted-foreground"
-              >
-                <div className="size-16 rounded-2xl bg-slate-100 grid place-items-center text-3xl">
-                  🖼️
-                </div>
-                <p className="text-[15px] font-medium text-slate-700">
-                  {t("social.profile.empty")}
-                </p>
-              </div>
-            ) : (
-              <DesignGrid designs={designs} onToggleLike={onToggleLike} />
-            )}
-          </>
-        )}
-      </main>
-    </div>
-  );
+  return <ProfileClient params={params} />;
 }
