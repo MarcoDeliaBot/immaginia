@@ -3059,6 +3059,17 @@ in inglese (i crawler non mandano la lingua; l'app è EN-nativa).
 Verifica: tsc 0, build ok (/d e /u restano ƒ dynamic, bundle client invariato
 5.4/5.6kB), NESSUNA regressione — Playwright test-s3 10/10, test-s3b 19/19,
 test-follow 11/11, test-friend 13/13 (le pagine client rendono identiche dentro
-il nuovo wrapper). NESSUNA migrate. Da verificare in prod: i meta OG su un design
-reale (@immaginia) col tool WebFetch dopo il deploy.
+il nuovo wrapper). NESSUNA migrate.
+VERIFICATO IN PROD (WebFetch su /d/<id> reale): og:title "Untitled project ·
+Marco D'Elia · Immaginia", og:description, og:type article, twitter:card
+summary_large_image — la query server VERA gira (titolo+autore dal DB). ✅
+
+IMPORTANTE — og:image servita come URL http, non data URL: i thumbnail sono
+salvati come data: URL nel DB, e i crawler social (WhatsApp/FB/X) NON scaricano
+i data: URL → l'immagine non comparirebbe. Aggiunte due ROUTE che servono
+l'immagine coi byte veri: GET /d/<id>/og-image (thumbnail) e /u/<handle>/og-image
+(avatar): decodificano il data URL (o redirect se è già http). generateMetadata
+punta og:image a queste route (URL relativo → assoluto via metadataBase). Verifica
+locale: le route falliscono pulite (500 in 0.02–0.27s, nessun hang) col DB
+irraggiungibile in sandbox; in prod servono i byte veri.
 PROSSIMO: la PIPETTA editor (eyedropper) — l'ultima cosa della sequenza di Marco.

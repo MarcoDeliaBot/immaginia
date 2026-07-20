@@ -32,7 +32,11 @@ export async function generateMetadata({
     const description = row.bio
       ? String(row.bio)
       : `${name}'s designs on Immaginia. Follow to see their new creations.`;
-    const images = row.image ? [{ url: String(row.image) }] : undefined;
+    // og:image = URL http servito dalla route (no data URL per i crawler);
+    // relativo → assoluto via metadataBase del layout radice.
+    const images = row.image
+      ? [{ url: `/u/${params.handle.toLowerCase()}/og-image` }]
+      : undefined;
     return {
       title,
       description,

@@ -36,7 +36,11 @@ export async function generateMetadata({
     const description = author
       ? `${row.title}, by ${author}. Open it on Immaginia and use it as a free template.`
       : `${row.title} on Immaginia. Use it as a free template.`;
-    const images = row.thumbnailUrl ? [{ url: String(row.thumbnailUrl) }] : undefined;
+    // og:image = URL http servito dalla route (i crawler NON accettano data URL);
+    // relativo → risolto in assoluto dal metadataBase del layout radice.
+    const images = row.thumbnailUrl
+      ? [{ url: `/d/${params.id}/og-image`, width: 1200, height: 900 }]
+      : undefined;
     return {
       title,
       description,
