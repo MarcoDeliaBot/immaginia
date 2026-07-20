@@ -991,4 +991,10 @@ export const fr: Record<TranslationKey, string> = {
   "gallery.following.empty": "Tu ne suis encore personne",
   "gallery.following.emptyDesc": "Suis quelques créateurs et leurs nouvelles créations apparaîtront ici.",
   "gallery.signin": "Se connecter",
+  "social.use": "Utiliser comme modèle",
+  "social.use.desc": "S'ouvre comme un nouveau projet dans ton éditeur, prêt à modifier.",
+  "social.use.login": "Connecte-toi pour utiliser ce modèle",
+  "social.use.failed": "Impossible d'ouvrir le modèle",
+  "social.usedTimes": "utilisé {n} fois",
+  "social.design.notFound": "Création introuvable",
 };

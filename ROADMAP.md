@@ -71,6 +71,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
 - **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
   pagina Modelli navigabile con categorie e ricerca.
+- **🎨 PIPETTA / contagocce (segnalato da Marco 20/7 — MANCA)**: strumento per
+  prelevare un colore dal foglio o da un'immagine e applicarlo. Due strade:
+  (a) `window.EyeDropper` nativa — un click, ma solo Chromium; (b) modalità
+  "pesca dal canvas": clic sul foglio → campiona il pixel sotto il cursore →
+  applica al riempimento/bordo/testo (funziona ovunque, è la migliore). Va nel
+  ColorPicker (bottone pipetta) accanto al selettore. Piccolo, alto valore.
 - **Editor mancante**: testo alternativo + link su elemento (UI). Le
   **scorciatoie** ci sono (ordine livelli Ctrl+]/[ +Alt, Ctrl+D duplica,
   V/T/R/C/L strumenti, Alt+1 livelli) e sono mostrate nel menu tasto destro;
@@ -273,13 +279,12 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
   · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)
-- ⬜ **S3 — Commenti & USA COME MODELLO (il moltiplicatore)**
-  · commenti sotto il design pubblico (tabella design_comment) con
-    segnalazione (report) e cancellazione (autore/admin)
-  · **"USA COME MODELLO"**: chi guarda un design pubblico lo apre come
-    base nel PROPRIO editor (un click; riusa loadJson/template). Contatore
-    "usato N volte" = gamification per chi pubblica
-  · coda segnalazioni nel pannello /admin (già pronto a ospitarla)
+- 🟡 **S3 — Commenti & USA COME MODELLO (il moltiplicatore)** ← IN CORSO
+  · ✅ **"USA COME MODELLO"** + pagina design **/d/<id>** (anteprima grande,
+    autore, like, "usato N volte", card cliccabili) — LIVE
+  · ⬜ commenti sotto il design pubblico (tabella design_comment) con
+    segnalazione (report) e cancellazione (autore/admin) ← PROSSIMO
+  · ⬜ coda segnalazioni nel pannello /admin (già pronto a ospitarla)
 - ⬜ **S4 — Notifiche & community**
   · notifiche in-app (ti ha seguito / mi piace / commento / richiesta
     amicizia accettata) — campanella in navbar

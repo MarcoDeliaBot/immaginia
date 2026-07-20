@@ -994,4 +994,10 @@ export const de: Record<TranslationKey, string> = {
   "gallery.following.empty": "Du folgst noch niemandem",
   "gallery.following.emptyDesc": "Folge einigen Kreativen und ihre neuen Designs erscheinen hier.",
   "gallery.signin": "Anmelden",
+  "social.use": "Als Vorlage verwenden",
+  "social.use.desc": "Öffnet sich als neues Projekt in deinem Editor, bereit zum Bearbeiten.",
+  "social.use.login": "Melde dich an, um diese Vorlage zu nutzen",
+  "social.use.failed": "Vorlage konnte nicht geöffnet werden",
+  "social.usedTimes": "{n}× verwendet",
+  "social.design.notFound": "Design nicht gefunden",
 };

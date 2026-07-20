@@ -994,4 +994,10 @@ export const es: Record<TranslationKey, string> = {
   "gallery.following.empty": "Aún no sigues a nadie",
   "gallery.following.emptyDesc": "Sigue a algunos creadores y sus nuevos diseños aparecerán aquí.",
   "gallery.signin": "Iniciar sesión",
+  "social.use": "Usar como plantilla",
+  "social.use.desc": "Se abre como un nuevo proyecto en tu editor, listo para editar.",
+  "social.use.login": "Inicia sesión para usar esta plantilla",
+  "social.use.failed": "No se pudo abrir la plantilla",
+  "social.usedTimes": "usado {n} veces",
+  "social.design.notFound": "Diseño no encontrado",
 };

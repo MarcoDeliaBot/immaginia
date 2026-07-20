@@ -994,4 +994,10 @@ export const nl: Record<TranslationKey, string> = {
   "gallery.following.empty": "Je volgt nog niemand",
   "gallery.following.emptyDesc": "Volg een paar makers en hun nieuwe ontwerpen verschijnen hier.",
   "gallery.signin": "Inloggen",
+  "social.use": "Als sjabloon gebruiken",
+  "social.use.desc": "Opent als een nieuw project in je editor, klaar om te bewerken.",
+  "social.use.login": "Log in om dit sjabloon te gebruiken",
+  "social.use.failed": "Kon het sjabloon niet openen",
+  "social.usedTimes": "{n} keer gebruikt",
+  "social.design.notFound": "Ontwerp niet gevonden",
 };

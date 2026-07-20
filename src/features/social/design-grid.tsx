@@ -22,6 +22,7 @@ export interface PublicDesign {
   height: number;
   likeCount?: number | null;
   liked?: boolean;
+  useCount?: number | null;
   authorName?: string | null;
   authorHandle?: string | null;
   authorImage?: string | null;
@@ -43,7 +44,11 @@ const DesignCard = ({
       data-testid="public-design"
       className="mb-4 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow"
     >
-      <div className="w-full bg-slate-50 flex items-center justify-center overflow-hidden">
+      <Link
+        href={`/d/${d.id}`}
+        data-testid="design-open"
+        className="block w-full bg-slate-50 flex items-center justify-center overflow-hidden"
+      >
         {d.thumbnailUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -64,11 +69,13 @@ const DesignCard = ({
             </span>
           </div>
         )}
-      </div>
+      </Link>
       <div className="p-3 space-y-2">
-        <p className="text-[14px] font-medium text-slate-800 truncate" title={d.title}>
-          {d.title}
-        </p>
+        <Link href={`/d/${d.id}`}>
+          <p className="text-[14px] font-medium text-slate-800 truncate hover:text-primary transition" title={d.title}>
+            {d.title}
+          </p>
+        </Link>
         <div className="flex items-center justify-between gap-2">
           {showAuthor && d.authorHandle ? (
             <Link

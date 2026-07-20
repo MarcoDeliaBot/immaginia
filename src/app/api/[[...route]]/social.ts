@@ -560,6 +560,74 @@ app.get("/friend/requests", verifyAuth(), async (c) => {
   }
 });
 
+// ── DESIGN singolo — dettaglio pubblico (/d/<id>): anteprima grande + SEO ──
+app.get(
+  "/design/:id",
+  zValidator("param", z.object({ id: z.string() })),
+  async (c) => {
+    const { id } = c.req.valid("param");
+    try {
+      const r: any = await db.execute(sql`
+        SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
+               pd."width", pd."height", pd."likeCount", pd."useCount",
+               u."name" AS "authorName", u."image" AS "authorImage",
+               u."handle" AS "authorHandle"
+        FROM "public_design" pd
+        LEFT JOIN "user" u ON u."id" = pd."userId"
+        WHERE pd."id" = ${id} LIMIT 1
+      `);
+      const row = rowsOf(r)[0];
+      if (!row) return c.json({ error: "not-found" }, 404);
+      const [design] = await markLiked([row], await optionalUserId(c));
+      return c.json({ design });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// ── USA COME MODELLO (login): crea un progetto dallo snapshot e conta l'uso ──
+app.post(
+  "/use/:id",
+  verifyAuth(),
+  zValidator("param", z.object({ id: z.string() })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const { id } = c.req.valid("param");
+    try {
+      const r: any = await db.execute(sql`
+        SELECT "title", "json", "width", "height"
+        FROM "public_design" WHERE "id" = ${id} LIMIT 1
+      `);
+      const d = rowsOf(r)[0];
+      if (!d) return c.json({ error: "not-found" }, 404);
+      const inserted = await db
+        .insert(projects)
+        .values({
+          name: String(d.title ?? "Design"),
+          userId: me,
+          json: String(d.json ?? "{}"),
+          width: Number(d.width) || 900,
+          height: Number(d.height) || 1200,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        })
+        .returning({ id: projects.id });
+      const projectId = inserted[0]?.id;
+      if (!projectId) return c.json({ error: "unavailable" }, 503);
+      // contatore "usato N volte" (gamification per chi pubblica)
+      await db.execute(
+        sql`UPDATE "public_design" SET "useCount" = "useCount" + 1 WHERE "id" = ${id}`,
+      );
+      logActivity(me, "design.use", id, String(d.title ?? ""));
+      return c.json({ ok: true, projectId });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
 // ricalcola il conteggio VERO dei like e lo scrive su public_design (niente
 // deriva: il numero mostrato è sempre COUNT(*) reale). Ritorna il nuovo totale.
 async function recount(projectId: string): Promise<number> {

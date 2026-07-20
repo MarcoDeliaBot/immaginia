@@ -2896,3 +2896,27 @@ Il social ora ha: profili pubblici, galleria, pubblica, like, segui, amicizia
 (richiesta→accetta), feed Seguiti/Scopri, assistente "come funziona", 79 font.
 PROSSIMO: Fase S3 (commenti + "USA COME MODELLO" + coda report in /admin), oppure
 le rifiniture S1 (design singolo /d/<id>, badge Pubblico, OpenGraph). Chiedere a Marco.
+
+## Fatto (20/7, ottantatreesima) — S3 (1° pezzo): "USA COME MODELLO" + pagina /d/<id>
+Marco: "Fase S3". Parto dal MOLTIPLICATORE (quello che fa girare la community).
+
+**Pagina design /d/<id>** (pubblica, vetrina SEO / link condivisibile):
+anteprima GRANDE, autore (chip → profilo), "mi piace", contatore "usato N volte",
+dimensioni, e il bottone chiave **"Usa come modello"**. Stati: caricamento,
+404, ok. Le card di galleria e profilo ora sono CLICCABILI → aprono /d/<id>
+(anteprima+titolo linkati; chip autore e cuore restano fuori dal link).
+
+**"Usa come modello"** (il cuore di S3): POST /api/social/use/:id (login) →
+crea un PROGETTO tuo dallo snapshot (json/dimensioni), incrementa
+public_design.useCount, ritorna il projectId → il client apre /editor/<id>.
+Da sloggato 401 → toast + /sign-in. NESSUNA migrate: la colonna useCount
+esisteva già dallo schema S1.
+API in più: GET /social/design/:id (dettaglio con liked+useCount).
+Helper features/social/use-template.ts (funzione createFromDesign — NON
+"useAsTemplate", altrimenti ESLint rules-of-hooks la scambia per un hook e
+rompe il build; imparato). i18n +6 chiavi social.use*/design.notFound (883/file).
+
+Verifica: tsc 0, build ok (/d/[id] 3.5kB), Playwright 10/10 (dettaglio, like,
+usa-come-modello→editor, 401→sign-in, card→/d, 404). Screenshot social-usemodel.
+Deploy (no migrate).
+PROSSIMO S3: COMMENTI (design_comment) sotto il design + report/moderazione in /admin.

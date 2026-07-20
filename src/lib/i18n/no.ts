@@ -994,4 +994,10 @@ export const no: Record<TranslationKey, string> = {
   "gallery.following.empty": "You're not following anyone yet",
   "gallery.following.emptyDesc": "Follow some creators and their new designs will show up here.",
   "gallery.signin": "Sign in",
+  "social.use": "Use as template",
+  "social.use.desc": "Opens as a new project in your editor, ready to edit.",
+  "social.use.login": "Sign in to use this template",
+  "social.use.failed": "Couldn't open the template",
+  "social.usedTimes": "used {n} times",
+  "social.design.notFound": "Design not found",
 };
