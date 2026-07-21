@@ -229,10 +229,15 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   Pixelize dedicato (già abbiamo pixelate fabric). Anche: "Show in
   Export" come toggle per pagina/elemento (base: excludeFromExport già usato
   per guide/note).
-- ⬜ **OCR V2 "alta precisione" — PaddleOCR** (Apache-2.0, richiesta Marco
-  18/7): modelli PP-OCRv4 → ONNX + onnxruntime-web nel browser. Più preciso
-  di tesseract (specie su foto/scene), più pesante: motore opzionale
-  affiancato a quello attuale (che resta il default leggero e offline).
+- ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
+  estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
+  SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su
+  onnxruntime-web nostro. Motore PRIMARIO dei Livelli Magici e di "Testo in
+  livelli"; tesseract resta la riserva automatica. Sul poster replica: 4/4
+  scritte incl. "studio creativo" e il titolo sovrapposto alla persona
+  (tesseract: 2; in origine: 0). Colore via Otsu. Limiti noti: lettere
+  tagliate da cornici ai bordi del box; colore incerto su testo a cavallo di
+  fondi opposti.
 - ⬜ **UPSCALE V2 — Real-ESRGAN** (ispirazione Upscayl, richiesta Marco 18/7):
   ⚠️ il CODICE di Upscayl è **AGPL-3.0** → SOLO ispirazione (regola #2, mai
   copiato). Ma il MODELLO **Real-ESRGAN è BSD-3-Clause** (riusabile) ed
