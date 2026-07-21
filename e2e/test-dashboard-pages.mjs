@@ -61,6 +61,17 @@ check(
     "1,2,3,4,5,6,7,8",
   "le miniature conservano l'ordine delle pagine",
 );
+// Slideshow automatico (Marco 21/7): NON è più la griglia — una sola pagina
+// è pienamente visibile alla volta (le altre in dissolvenza a opacità 0).
+const fullyVisible = await preview
+  .locator('[data-testid="page-preview-item"]')
+  .evaluateAll((items) =>
+    items.filter((el) => getComputedStyle(el).opacity === "1").length,
+  );
+check(
+  fullyVisible <= 1,
+  `slideshow: una sola pagina visibile alla volta, non la griglia (viste=${fullyVisible})`,
+);
 
 // Su touch il chip numerico fissa/sblocca l'overlay: un'alternativa esplicita
 // al long-press, accessibile anche da tastiera.

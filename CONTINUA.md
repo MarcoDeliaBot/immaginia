@@ -4410,3 +4410,17 @@ di avvio, non per un'asserzione. Su server fresco gli ultimi onboarding
 E2E verdi. La CI remota del blocco Watermark precedente è verde
 (`29851529314`). Prossimo P2 preservato: server MCP autenticato sul command
 layer, senza esporre l'editor direttamente.
+
+## Anteprima multi-pagina → SLIDESHOW automatico al focus (Marco 21/7)
+Marco: "il sistema di presentazione multi-pagina fa schifo, voglio uno slide
+automatico on focus". Riscritto `src/app/(dashboard)/project-page-preview.tsx`:
+prima era una GRIGLIA/pila di mini-card, ora è uno **slideshow** — al hover/
+focus parte da solo, mostra UNA pagina intera alla volta, avanza ogni **1,2s**
+(`SLIDE_MS`), cicla in loop con crossfade; al mouse-out torna alla copertina;
+il chip "N" fissa/apre su touch. Indicatore a **pallini** + numero pagina.
+Tecnica: tutte le miniature restano nel DOM impilate (crossfade per opacità) →
+i controlli esistenti restano validi. Verificato: slideshow cicla (0→1→3, una
+sola pagina visibile), typecheck verde, `test-dashboard-pages` **12/12** (aggiunto
+il controllo "una sola pagina visibile alla volta, non la griglia"). Screenshot
+di persona OK. Riusa `renderPageThumbnail` (già esistente), nessuna dipendenza
+nuova, nessuna chiave i18n nuova.
