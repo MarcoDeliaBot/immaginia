@@ -3945,3 +3945,29 @@ Secondo blocco dell'audit autonomo, sempre senza cancellare funzioni o idee.
   Livelli Magici 38/38 e poster reale 10/10;
 - npm run check: typecheck, ESLint e build Next 15 verdi. Unico warning:
   import.meta interno a Transformers.js, noto e non bloccante.
+
+## Fatto (21/7, centodecima) — FORME V2.1 RIDISEGNATE (#280)
+Ripresa la bocciatura estetica senza cancellare nessuna delle 18 forme.
+
+- sostituito il poligono da 144 vertici delle rosette con path Bézier chiusi,
+  molto più leggeri e con bordo esterno pulito;
+- ridisegnati a vista trifoglio e quadrifoglio fino a ottenere petali leggibili
+  anche in miniatura; badge smerlato più regolare;
+- stella a quattro punte resa una scintilla curva; stelle 6/8, sigillo e burst
+  ritarati; il burst è intenzionalmente irregolare per distinguerlo dal sole;
+- sole ricostruito con disco e 16 raggi separati ma in un unico oggetto Fabric;
+- anello e cornice quadrata hanno margini e spessori coerenti, la cornice ha
+  angoli arrotondati; nuvola, goccia, luna, fulmine, scudo, ovale e quarto di
+  cerchio ridisegnati forma per forma;
+- nessuna copia proprietaria e nessuna dipendenza/licenza aggiunta.
+
+**Gate qualità aggiunto:** `test-shapes` dispone automaticamente tutto il set
+su una griglia 6×3 e salva `immaginia-shapes-v2.png`. La tavola è stata aperta
+e controllata a dimensione reale; due iterazioni iniziali di trifoglio e
+quadrifoglio sono state scartate proprio grazie al controllo visivo. Test
+funzionale 5/5, typecheck ed ESLint verdi. Task #280 chiuso.
+
+**Manutenzione CI collegata:** `actions/checkout` v4 e `actions/setup-node` v4
+venivano eseguite forzatamente con un runtime Node 20 deprecato. Aggiornate alle
+versioni ufficiali Node 24 (`checkout@v5`, `setup-node@v6`); il progetto resta
+testato su Node 20, cambia soltanto il runtime interno delle action.

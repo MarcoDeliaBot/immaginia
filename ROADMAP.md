@@ -11,17 +11,14 @@
 
 ## 🔴 DA SISTEMARE SUBITO (bug/qualità segnalati da Marco)
 
-- **🔴 FORME V2 — DA RIFARE (21/7)**: le 18 forme parametriche aggiunte
-  (star-4/6/8, seal, burst, sun, rosette-3/4, badge-scallop, ring,
-  square-ring, cloud, drop, crescent, bolt, shield, oval, quarter-circle)
-  **fanno schifo** (giudizio di Marco, corretto): proporzioni e curve
-  sgraziate, lontane dalla qualità IMG.LY/Canva. NON basta la matematica: le
-  rosette a 144 lati e le geometrie approssimate danno forme legnose. Da
-  RIFARE con curve Bézier morbide vere, proporzioni tarate a occhio forma per
-  forma, e/o importando set SVG **reali** con licenza MIT/Apache invece di
-  generarle. Vive in `src/features/editor/utils/shapes.ts` (SHAPE_CATALOG,
-  blocco "LIBRERIA FORME V2"). Test `test-shapes` verifica solo che entrino/si
-  colorino, NON l'estetica. → task #280.
+- **✅ FORME V2.1 — RIDISEGNATE E VERIFICATE (21/7)**: chiuso il difetto
+  estetico delle 18 forme (#280). Eliminate le rosette-poligono a 144 lati;
+  trifoglio, quadrifoglio e badge ora sono path Bézier leggeri, mentre stelle,
+  burst, sole, anelli, nuvola, goccia, luna, fulmine, scudo, ovale e quarto di
+  cerchio hanno proporzioni riviste singolarmente. `test-shapes` continua a
+  verificare inserimento/ricolorazione e genera anche una tavola completa
+  6×3, ispezionata visivamente prima del commit. Nessuna risorsa proprietaria
+  o nuova dipendenza.
 
 ## 📊 CRUSCOTTO STATO (19/7) — dove siamo, a colpo d'occhio
 

@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import path from "node:path";
 
 // LIBRERIA FORME V2 (21/7): le nuove forme parametriche entrano sul foglio,
 // sono ricolorabili come qualsiasi forma, e la ricerca capisce l'italiano.
@@ -62,6 +63,37 @@ const hasBolt = await pg.evaluate(() =>
   Array.from(document.querySelectorAll("aside svg polygon")).length > 0,
 );
 check(hasBolt, "ricerca 'fulmine' → la saetta compare tra i risultati");
+
+// 4) gate visivo ripetibile: dispone l'intero set su una griglia e salva una
+// tavola unica. Il test strutturale resta deterministico; la tavola permette
+// anche il controllo estetico umano senza ricostruire la scena a mano.
+await pg.evaluate((count) => {
+  const ed = window.__ed;
+  const objects = ed.canvas.getObjects().slice(-count);
+  objects.forEach((object, index) => {
+    const column = index % 6;
+    const row = Math.floor(index / 6);
+    const extent = Math.max(object.width || 400, object.height || 400);
+    const scale = 145 / extent;
+    object.set({
+      left: 90 + column * 180,
+      top: 165 + row * 330,
+      originX: "center",
+      originY: "center",
+      scaleX: scale,
+      scaleY: scale,
+    });
+    object.setCoords();
+  });
+  ed.canvas.discardActiveObject();
+  ed.canvas.requestRenderAll();
+}, NEW_IDS.length);
+const previewPath = path.join(
+  process.env.TEMP || process.env.TMP || "/tmp",
+  "immaginia-shapes-v2.png",
+);
+await pg.locator(".canvas-container").first().screenshot({ path: previewPath });
+console.log(`  · tavola controllo visivo: ${previewPath}`);
 
 await browser.close();
 
