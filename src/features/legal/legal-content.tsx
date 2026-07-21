@@ -30,7 +30,7 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "1. Titolare del trattamento",
           p: [
-            "Il Titolare del trattamento è Immaginia, contattabile all’indirizzo info@immaginia.com. I dati identificativi completi del Titolare (denominazione e P.IVA) sono riportati nel fondo del sito.",
+            "Il Titolare del trattamento è Web Agency S.r.l.s., che gestisce il servizio “Immaginia”, con sede legale in Via Roberto Lepetit 19, 00155 Roma (RM) — P.IVA e Codice Fiscale 16018121000. Contatti: info@immaginia.com · tel. 06 62279677.",
           ],
         },
         {
@@ -116,7 +116,7 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "1. Data Controller",
           p: [
-            "The data controller is Immaginia, reachable at info@immaginia.com. The controller’s full identifying details (legal name and VAT number) are shown in the site footer.",
+            "The data controller is Web Agency S.r.l.s., which operates the “Immaginia” service, with registered office at Via Roberto Lepetit 19, 00155 Rome (RM), Italy — VAT and Tax Code 16018121000. Contact: info@immaginia.com · phone +39 06 62279677.",
           ],
         },
         {
@@ -269,8 +269,11 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "12. Contatti",
-          p: ["Per qualsiasi domanda: info@immaginia.com."],
+          h: "12. Contatti e dati societari",
+          p: [
+            "Per qualsiasi domanda: info@immaginia.com · tel. 06 62279677.",
+            "Dati societari: Web Agency S.r.l.s. — sede legale Via Roberto Lepetit 19, 00155 Roma (RM) — P.IVA e Codice Fiscale 16018121000 — Codice Destinatario (SDI) M5UXCR1.",
+          ],
         },
       ],
     },
@@ -348,8 +351,11 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
           ],
         },
         {
-          h: "12. Contact",
-          p: ["Any questions: info@immaginia.com."],
+          h: "12. Contact and company details",
+          p: [
+            "Any questions: info@immaginia.com · phone +39 06 62279677.",
+            "Company details: Web Agency S.r.l.s. — registered office Via Roberto Lepetit 19, 00155 Rome (RM), Italy — VAT and Tax Code 16018121000 — Recipient Code (SDI) M5UXCR1.",
+          ],
         },
       ],
     },

@@ -4323,3 +4323,15 @@ watermark, command-layer o le altre idee dalla roadmap.
 **Verifica dedicata:** barcode **13/13**; gate editor completo **186/186**;
 typecheck, ESLint e audit runtime (0 vulnerabilità) verdi. Il prossimo P2
 preservato è Watermark; dopo vengono command-layer e MCP.
+
+## Dati societari pubblicati (21/7)
+Marco ha fornito i dati legali della società da pubblicare. Inseriti (typecheck+
+build verdi, verificati sul reso HTML di /privacy, /termini e footer):
+- **Web Agency S.r.l.s.** — sede legale **Via Roberto Lepetit 19, 00155 Roma (RM)**
+  — **P.IVA e C.F. 16018121000** — Cod. Destinatario (SDI) **M5UXCR1** —
+  tel. **06 62279677** — info@immaginia.com.
+Dove: `legal-content.tsx` §1 Titolare (privacy, IT+EN) con identità completa
+(non più "nel fondo del sito"); §12 Termini "Contatti e dati societari" (IT+EN)
+con anche SDI; footer landing `_landing.html` (rimosso il segnaposto
+`P.IVA IT0000000000`, ora ragione sociale+sede+P.IVA+tel). Da far validare a un
+legale prima del lancio, come da nota nel file.
