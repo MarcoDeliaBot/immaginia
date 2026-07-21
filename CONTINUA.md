@@ -3733,3 +3733,31 @@ proprietà) eredita il V2 gratis (stesso decomposeFlatImage).
 Nota business (Marco): tutto GRATIS per tutti; per i Pro valutare modelli
 commerciali → lista costi/opzioni da preparare (task #278). Prossimo blocco
 concordato: LIBRERIA FORME da repo MIT/Apache (task #279).
+
+## Fatto (21/7, centosettesima) — LIBRERIA FORME V2 + runner CI parallelo
+**Forme (ordine di Marco, screenshot IMG.LY)**: prima una ricognizione GitHub
+onesta — l'ecosistema MIT offre ICONE (Tabler ~6.000, Heroicons…, che la
+ricerca di Immaginia carica GIÀ: ~10.000 icone MIT on-demand), NON set di
+forme piene da editor: quelle di IMG.LY/Canva sono proprietarie. Quindi
+GENERATORI PARAMETRICI nostri (matematica, ricolorabili, zero licenze):
+`starPts` (stelle a N punte) e `rosettePts` (lobi morbidi r(θ)=R·(1−a+a·cos kθ)).
+**18 forme nuove** nel catalogo: star-4/6/8, sigillo zigzag (24 punte), burst,
+sole a raggi, trifoglio, quadrifoglio, badge smerlato, anello, cornice
+quadrata (ring), nuvola, goccia, mezzaluna, fulmine, scudo, ovale, quarto di
+cerchio — stessa architettura `SHAPE_CATALOG` (anteprima e oggetto fabric da
+un'unica definizione). **Ricerca con parole ITALIANE**: campo `keywords`
+(it+en) su nuove E vecchie forme ("fulmine", "sigillo", "nuvola"…), filtro
+sidebar aggiornato. Verificate A OCCHIO (screenshot pannello: rese pulite,
+stile IMG.LY) + e2e `test-shapes` 5/5 (18 forme entrano, vettoriali,
+ricolorabili, ricerca it).
+
+**CI ancora rossa (❌ su c2161d9 nello screenshot repo di Marco)**: chiesto a
+Marco il log del job (Actions → run rossa → static-checks → ultime righe +
+durata). SOSPETTO FORTE: `timeout-minutes: 15` nel workflow — le suite ora
+contengono inferenze reali (OCR Paddle, MODNet) e sforano il budget. Non
+posso toccare i workflow (token senza scope): il runner e2e ora va in
+PARALLELO a coppie quando CI=true (contesti indipendenti, stesso server),
+retry seriale dei falliti; in locale resta seriale. Se il log conferma il
+timeout, la riga `timeout-minutes: 15 → 30` la cambia Marco.
+
+Suite locale completa verde (editor 7+38+9+3+11+4+10+5, Social+legali).

@@ -478,7 +478,10 @@ export const ShapeSidebar = ({
       ? iconLib.filter(([label]) => label.includes(qq)).slice(0, 48)
       : [];
   const shapeMatches = SHAPE_CATALOG.filter(
-    (s) => !qq || s.id.replace(/-/g, " ").includes(qq),
+    (s) =>
+      !qq ||
+      s.id.replace(/-/g, " ").includes(qq) ||
+      (s.keywords ?? []).some((k) => k.includes(qq)),
   );
   const lineMatches = LINE_CATALOG.filter(
     (l) =>
