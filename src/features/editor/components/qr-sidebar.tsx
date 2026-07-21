@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ImagePlus, Loader, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Barcode, ImagePlus, Loader, QrCode, X } from "lucide-react";
 import type { DotType } from "qr-code-styling";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -35,6 +35,27 @@ const FRAME_OPTIONS: { value: QrFrame; labelKey: TranslationKey }[] = [
   { value: "card", labelKey: "qr.frame.card" },
   { value: "badge", labelKey: "qr.frame.badge" },
 ];
+
+type CodeMode = "qr" | "barcode";
+type BarcodeFormat = "CODE128" | "EAN13" | "EAN8" | "UPC" | "CODE39" | "ITF14";
+
+const BARCODE_FORMATS: { value: BarcodeFormat; label: string }[] = [
+  { value: "CODE128", label: "Code 128" },
+  { value: "EAN13", label: "EAN-13" },
+  { value: "EAN8", label: "EAN-8" },
+  { value: "UPC", label: "UPC-A" },
+  { value: "CODE39", label: "Code 39" },
+  { value: "ITF14", label: "ITF-14" },
+];
+
+const BARCODE_EXAMPLES: Record<BarcodeFormat, string> = {
+  CODE128: "IMMAGINIA-2026",
+  EAN13: "5901234123457",
+  EAN8: "96385074",
+  UPC: "012345678905",
+  CODE39: "IMMAGINIA",
+  ITF14: "10012345000017",
+};
 
 // Mini-anteprime disegnate in CSS/SVG per i 3 layout
 const QrFramePreview = ({ value }: { value: QrFrame }) => {
@@ -81,13 +102,58 @@ export const QrSidebar = ({
   onChangeActiveTool,
 }: QrSidebarProps) => {
   const { t } = useI18n();
+  const [mode, setMode] = useState<CodeMode>("qr");
   const [content, setContent] = useState("https://immaginia.com");
   const [style, setStyle] = useState(0);
   const [frame, setFrame] = useState<QrFrame>("none");
   const [label, setLabel] = useState("SCAN ME");
   const [loading, setLoading] = useState(false);
   const [logo, setLogo] = useState<string | null>(null);
+  const [barcodeValue, setBarcodeValue] = useState(BARCODE_EXAMPLES.CODE128);
+  const [barcodeFormat, setBarcodeFormat] = useState<BarcodeFormat>("CODE128");
+  const [barcodeColor, setBarcodeColor] = useState("#1a1533");
+  const [barcodeText, setBarcodeText] = useState(true);
+  const [barcodeError, setBarcodeError] = useState(false);
   const logoInputRef = useRef<HTMLInputElement>(null);
+  const barcodePreviewRef = useRef<SVGSVGElement>(null);
+
+  useEffect(() => {
+    if (mode !== "barcode" || !barcodePreviewRef.current) return;
+    let cancelled = false;
+    const svg = barcodePreviewRef.current;
+    svg.replaceChildren();
+    void import("jsbarcode")
+      .then(({ default: JsBarcode }) => {
+        if (cancelled || !barcodePreviewRef.current) return;
+        let valid = true;
+        try {
+          JsBarcode(svg, barcodeValue.trim(), {
+            format: barcodeFormat,
+            width: 2,
+            height: 64,
+            margin: 8,
+            lineColor: barcodeColor,
+            background: "#ffffff",
+            displayValue: barcodeText,
+            font: "Arial",
+            fontSize: 14,
+            textMargin: 4,
+            valid: (isValid) => {
+              valid = isValid;
+            },
+          });
+        } catch {
+          valid = false;
+        }
+        if (!cancelled) setBarcodeError(!valid || !svg.childNodes.length);
+      })
+      .catch(() => {
+        if (!cancelled) setBarcodeError(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, barcodeValue, barcodeFormat, barcodeColor, barcodeText]);
 
   const onPickLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -145,6 +211,58 @@ export const QrSidebar = ({
     }
   };
 
+  const chooseBarcodeFormat = (format: BarcodeFormat) => {
+    setBarcodeFormat(format);
+    setBarcodeValue(BARCODE_EXAMPLES[format]);
+    setBarcodeError(false);
+  };
+
+  const onGenerateBarcode = async () => {
+    const value = barcodeValue.trim();
+    if (!value) {
+      setBarcodeError(true);
+      return;
+    }
+    setLoading(true);
+    setBarcodeError(false);
+    try {
+      // SVG vettoriale: resta nitido in stampa e, una volta importato in
+      // Fabric, ogni barra e il testo sono oggetti vettoriali ricolorabili.
+      const barcodeLibrary = await import("jsbarcode");
+      const JsBarcode = barcodeLibrary.default;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      let valid = true;
+      JsBarcode(svg, value, {
+        format: barcodeFormat,
+        width: 3,
+        height: 120,
+        margin: 14,
+        lineColor: barcodeColor,
+        background: "#ffffff",
+        displayValue: barcodeText,
+        font: "Arial",
+        fontSize: 24,
+        textMargin: 8,
+        valid: (isValid) => {
+          valid = isValid;
+        },
+      });
+      if (!valid || !svg.childNodes.length) {
+        setBarcodeError(true);
+        return;
+      }
+      const markup = new XMLSerializer().serializeToString(svg);
+      editor?.addSvg(markup, {
+        width: 360,
+        label: `Barcode ${barcodeFormat}`,
+      });
+    } catch {
+      setBarcodeError(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const onClose = () => onChangeActiveTool("select");
 
   return (
@@ -155,11 +273,50 @@ export const QrSidebar = ({
       )}
     >
       <ToolSidebarHeader
-        title={t("qr.title")}
-        description={t("qr.desc")}
+        title={mode === "qr" ? t("qr.title") : t("barcode.title")}
+        description={mode === "qr" ? t("qr.desc") : t("barcode.desc")}
       />
       <ScrollArea>
         <div className="p-4 space-y-5">
+          <div
+            role="tablist"
+            aria-label={t("barcode.mode")}
+            className="grid grid-cols-2 rounded-xl bg-muted p-1"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "qr"}
+              data-testid="code-mode-qr"
+              onClick={() => setMode("qr")}
+              className={cn(
+                "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
+                mode === "qr" ? "bg-white text-primary shadow-sm" : "text-muted-foreground",
+              )}
+            >
+              <QrCode className="size-4" />
+              {t("qr.title")}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={mode === "barcode"}
+              data-testid="code-mode-barcode"
+              onClick={() => setMode("barcode")}
+              className={cn(
+                "flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-[13px] font-medium transition",
+                mode === "barcode"
+                  ? "bg-white text-primary shadow-sm"
+                  : "text-muted-foreground",
+              )}
+            >
+              <Barcode className="size-4" />
+              {t("barcode.title")}
+            </button>
+          </div>
+
+          {mode === "qr" ? (
+            <div key="qr" className="space-y-5">
           <div className="space-y-2">
             <label className="text-xs text-muted-foreground">
               {t("qr.content")}
@@ -282,6 +439,107 @@ export const QrSidebar = ({
               t("qr.add")
             )}
           </Button>
+            </div>
+          ) : (
+            <div key="barcode" className="space-y-5">
+              <div className="space-y-2">
+                <label
+                  htmlFor="barcode-content"
+                  className="text-[13px] font-medium text-foreground"
+                >
+                  {t("barcode.content")}
+                </label>
+                <Input
+                  id="barcode-content"
+                  data-testid="barcode-content"
+                  value={barcodeValue}
+                  maxLength={80}
+                  aria-invalid={barcodeError}
+                  onChange={(event) => setBarcodeValue(event.target.value)}
+                />
+                <p className="text-[13px] leading-relaxed text-muted-foreground">
+                  {t("barcode.hint")}
+                </p>
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-[13px] font-medium text-foreground">
+                  {t("barcode.format")}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {BARCODE_FORMATS.map((format) => (
+                    <button
+                      key={format.value}
+                      type="button"
+                      data-testid={`barcode-format-${format.value}`}
+                      onClick={() => chooseBarcodeFormat(format.value)}
+                      className={cn(
+                        "rounded-lg border px-3 py-2.5 text-left text-[13px] font-medium transition",
+                        barcodeFormat === format.value
+                          ? "border-primary bg-primary/5 text-primary"
+                          : "hover:border-primary/40",
+                      )}
+                    >
+                      {format.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-[13px] font-medium text-foreground">
+                  {t("barcode.preview")}
+                </div>
+                <div className="min-h-28 overflow-hidden rounded-xl border bg-white p-3 grid place-items-center">
+                  <svg
+                    ref={barcodePreviewRef}
+                    data-testid="barcode-preview"
+                    className="max-h-28 max-w-full"
+                    aria-label={t("barcode.preview")}
+                  />
+                </div>
+                {barcodeError && (
+                  <p role="alert" className="text-[13px] text-destructive">
+                    {t("barcode.invalid")}
+                  </p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border p-3">
+                <label htmlFor="barcode-color" className="text-[13px] font-medium">
+                  {t("barcode.color")}
+                </label>
+                <input
+                  id="barcode-color"
+                  data-testid="barcode-color"
+                  type="color"
+                  value={barcodeColor}
+                  onChange={(event) => setBarcodeColor(event.target.value)}
+                  className="h-9 w-12 cursor-pointer rounded border bg-white p-1"
+                />
+                <label htmlFor="barcode-text" className="text-[13px] font-medium">
+                  {t("barcode.showText")}
+                </label>
+                <input
+                  id="barcode-text"
+                  data-testid="barcode-show-text"
+                  type="checkbox"
+                  checked={barcodeText}
+                  onChange={(event) => setBarcodeText(event.target.checked)}
+                  className="size-4 accent-primary"
+                />
+              </div>
+
+              <Button
+                data-testid="barcode-add"
+                onClick={onGenerateBarcode}
+                disabled={loading || barcodeError}
+                className="w-full grad-magia text-white hover:brightness-105"
+              >
+                {loading ? <Loader className="size-4 animate-spin" /> : t("barcode.add")}
+              </Button>
+            </div>
+          )}
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

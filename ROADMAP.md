@@ -89,7 +89,7 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   risposta via email dal pannello (dopo SMTP).
 
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
-- **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, [P2] barcode,
+- **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
   [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
@@ -262,7 +262,7 @@ micro-transizioni: già diffuse (150-200ms)
   e persistente; l'elemento resta sul canvas e nel JSON ma viene escluso da
   PNG/JPG/SVG/PDF/PPTX. Il controllo vale per immagini, testi e forme. Test
   permanente `test-fx` **35/35**, ora incluso nel gate editor/CI; gate editor
-  complessivo **173 verifiche** (incluso import PSD 19/19).
+  complessivo **186 verifiche** (import PSD 19/19 + barcode 13/13).
 - ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
   estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
   SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su
@@ -568,9 +568,12 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
   256 MB); PSD RGB/grayscale/bitmap a 8 bit, PSB/16 bit esclusi con messaggio
   esplicito. UI completa in 32 lingue. Test reale generato con tre livelli,
   gruppo e livello nascosto: `test-psd-import` **19/19**.
-- ⬜ **[P2] CODICI A BARRE (barcode)** — abbiamo il QR (rail.qr), manca il
-  barcode (EAN-13, Code128, UPC…). Libreria: `jsbarcode` (MIT). Affianca
-  il generatore QR nello stesso pannello.
+- ✅ **[P2] CODICI A BARRE (21/7)** — affiancati al QR nello stesso pannello,
+  con tab accessibili, anteprima reale, colore e valore opzionale. Sei formati:
+  Code 128, EAN-13, EAN-8, UPC-A, Code 39 e ITF-14; gli input non validi sono
+  bloccati prima dell'inserimento. Output SVG vettoriale ricolorabile, non
+  raster, persistente nel progetto. `jsbarcode` 3.12.3 verificato MIT, locale
+  e lazy. UI in 32 lingue; `test-barcode` **13/13**.
 - ⬜ **[P2] WATERMARK** — filigrana (testo o logo, ripetuta, opacità/
   angolo regolabili) sul design e/o solo nell'export. Utile per bozze
   cliente e branding. Sfrutta il pattern excludeFromExport già nostro.

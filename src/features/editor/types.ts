@@ -412,7 +412,10 @@ export interface Editor {
   changeTextCase: (mode: "lower" | "title") => void;
   updateSelectedText: (value: string) => void;
   // Elementi (#63) + vignetta (#66)
-  addSvg: (svg: string) => void;
+  addSvg: (
+    svg: string,
+    options?: { width?: number; label?: string },
+  ) => void;
   addVignette: () => void;
   // Ridimensiona magico (#47)
   changeSizeMagic: (value: { width: number; height: number }) => void;

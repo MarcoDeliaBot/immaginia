@@ -289,6 +289,17 @@ export const en = {
   "qr.logo.remove": "Remove logo",
   "qr.logo.upload": "Upload an image",
   "qr.add": "Add the QR to the page",
+  "barcode.mode": "Code type",
+  "barcode.title": "Barcode",
+  "barcode.desc": "Create a print-ready vector barcode",
+  "barcode.content": "Code or product number",
+  "barcode.hint": "EAN and UPC need the correct number of digits and a valid check digit.",
+  "barcode.format": "Format",
+  "barcode.preview": "Live preview",
+  "barcode.invalid": "This value is not valid for the selected format.",
+  "barcode.color": "Bar color",
+  "barcode.showText": "Show the value",
+  "barcode.add": "Add barcode to the page",
 
   // ── AI sidebar ──
   "ai.title": "AI image",

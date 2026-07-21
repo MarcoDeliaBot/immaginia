@@ -290,6 +290,17 @@ export const it: Record<TranslationKey, string> = {
   "qr.logo.remove": "Rimuovi logo",
   "qr.logo.upload": "Carica un'immagine",
   "qr.add": "Aggiungi il QR al foglio",
+  "barcode.mode": "Tipo di codice",
+  "barcode.title": "Codice a barre",
+  "barcode.desc": "Crea un codice a barre vettoriale pronto per la stampa",
+  "barcode.content": "Codice o numero prodotto",
+  "barcode.hint": "EAN e UPC richiedono il numero corretto di cifre e una cifra di controllo valida.",
+  "barcode.format": "Formato",
+  "barcode.preview": "Anteprima dal vivo",
+  "barcode.invalid": "Il valore non è valido per il formato selezionato.",
+  "barcode.color": "Colore delle barre",
+  "barcode.showText": "Mostra il valore",
+  "barcode.add": "Aggiungi il codice a barre al foglio",
 
   // ── Sidebar AI ──
   "ai.title": "Immagine AI",

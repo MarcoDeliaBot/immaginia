@@ -1676,11 +1676,12 @@ const buildEditor = ({
       save();
     },
     // ── Elementi SVG (#63) ──
-    addSvg: (svg: string) => {
+    addSvg: (svg: string, svgOptions?: { width?: number; label?: string }) => {
       fabric.loadSVGFromString(svg, (objects, options) => {
         if (!objects?.length) return;
         const obj = fabric.util.groupSVGElements(objects, options);
-        obj.scaleToWidth(140);
+        obj.scaleToWidth(svgOptions?.width ?? 140);
+        if (svgOptions?.label) (obj as any).label = svgOptions.label;
         addToCanvas(obj);
       });
     },

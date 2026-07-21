@@ -68,6 +68,7 @@ export const Sidebar = ({
         )}
         {prefs.shapes && (
           <SidebarItem
+            testId="sidebar-shapes"
             icon={Shapes}
             label={t("rail.shapes")}
             isActive={activeTool === "shapes"}

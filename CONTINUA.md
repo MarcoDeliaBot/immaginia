@@ -4283,7 +4283,7 @@ Completato il P1 del feature-mining senza cancellare o rinviare il backlog P2/P3
 
 **Verifica:** import PSD **19/19**; gate editor completo **173/173**;
 typecheck, ESLint, build normale e build E2E verdi; audit runtime **0
-vulnerabilità**. Il prossimo elemento preservato del piano è P2 barcode.
+vulnerabilità**. Il P2 barcode viene completato nel blocco seguente.
 
 ## Leaderboard AI → revisione scelta Pro (21/7)
 Marco ha portato le classifiche a voti reali (arena.ai + Design Arena).
@@ -4298,3 +4298,28 @@ Deduzioni recepite in `docs/COSTI-MODELLI-AI-PRO.md` §6:
   hardcodare un modello, costruire uno **strato AI agnostico** e agganciare il
   #1 del mese (cambio fornitore = una riga). Caveat: i "Preliminary" con pochi
   voti sono instabili; le arene misurano gradimento, non costo.
+
+## Fatto (21/7, centoventitreesima) — BARCODE VETTORIALI NEL PANNELLO QR
+Completato anche il P2 immediatamente successivo al PSD, senza togliere
+watermark, command-layer o le altre idee dalla roadmap.
+
+- il pannello QR ora ha due tab accessibili, **QR code** e **Codice a barre**;
+  il rail non si allarga e la funzione resta anche dentro Elementi;
+- sei standard utili a prodotti, logistica ed eventi: Code 128, EAN-13, EAN-8,
+  UPC-A, Code 39 e ITF-14. Cambiare formato propone un esempio valido;
+- anteprima dal vivo vera, colore delle barre e valore leggibile opzionale;
+  EAN/UPC con lunghezza o cifra di controllo errata vengono bloccati con un
+  messaggio locale, prima di creare oggetti corrotti;
+- output **SVG vettoriale**, non PNG: barre e testo restano nitidi in stampa,
+  ricolorabili e persistenti nel JSON. Il livello nasce rinominato col formato;
+- `jsbarcode` 3.12.3 verificato MIT, registrato nei third-party notices,
+  importato lazy e usato interamente nel browser, senza CDN o upload;
+- testi completi in 32 lingue. La verifica visiva ha scoperto e chiuso un
+  warning React causato dal riuso dell'input logo QR come input colore;
+- `test-barcode` prova anteprima, sei formati esposti, EAN non valido, SVG
+  senza immagini raster, colore, testo on/off, formati multipli, JSON,
+  undo, riapertura e assenza di richieste esterne.
+
+**Verifica dedicata:** barcode **13/13**; gate editor completo **186/186**;
+typecheck, ESLint e audit runtime (0 vulnerabilità) verdi. Il prossimo P2
+preservato è Watermark; dopo vengono command-layer e MCP.

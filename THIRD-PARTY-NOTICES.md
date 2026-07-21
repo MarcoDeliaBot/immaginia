@@ -35,3 +35,16 @@ Immaginia non incorpora codice da vue-fabric-editor: quel progetto ha fornito
 soltanto l'idea di prodotto. Il parser `ag-psd` viene usato tramite la sua API
 pubblica; validazione di sicurezza, conversione in oggetti Fabric, UX e test
 sono implementazioni originali di Immaginia.
+
+## JsBarcode 3.12.3 (MIT)
+
+Il generatore locale di codici a barre vettoriali usa `jsbarcode`, caricato
+nel browser soltanto quando viene aperta la scheda Barcode.
+
+- Repository: https://github.com/lindell/JsBarcode
+- Copyright: Johan Lindell e contributori
+- Licenza: MIT — il testo integrale è incluso in
+  `node_modules/jsbarcode/MIT-LICENSE.txt`
+
+La libreria non effettua chiamate di rete: Immaginia genera un elemento SVG
+nel browser e lo converte in oggetti Fabric modificabili.

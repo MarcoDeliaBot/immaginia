@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface SidebarItemProps {
+  testId?: string;
   icon: LucideIcon;
   label: string;
   isActive?: boolean;
@@ -11,6 +12,7 @@ interface SidebarItemProps {
 }
 
 export const SidebarItem = ({
+  testId,
   icon: Icon,
   label,
   isActive,
@@ -19,6 +21,7 @@ export const SidebarItem = ({
 }: SidebarItemProps) => {
   return (
     <button
+      data-testid={testId}
       onClick={onClick}
       className={cn(
         "w-full aspect-video p-3 py-4 flex flex-col items-center justify-center rounded-none gap-y-2 transition",

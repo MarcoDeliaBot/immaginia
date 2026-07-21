@@ -53,8 +53,8 @@ esce con codice ≠ 0 se qualcosa fallisce.
 
 - `npm run test:e2e:social`: social, supporto, collaborazione, sicurezza e
   recupero errori (**139 verifiche**).
-- `npm run test:e2e:editor-color`: editor completo (**173 verifiche**), inclusi
-  Livelli Magici 46/46, Effetti immagine V2 35/35 e import PSD 19/19.
+- `npm run test:e2e:editor-color`: editor completo (**186 verifiche**), inclusi
+  Livelli Magici 46/46, Effetti V2 35/35, import PSD 19/19 e barcode 13/13.
 - `npm run check`: typecheck, ESLint, blindatura privilegi template 5/5 e build
   di produzione. `NEXT_PUBLIC_E2E=true` abilita le sole route-arnese nel build
   della CI; il deploy normale continua a rispondere 404.
