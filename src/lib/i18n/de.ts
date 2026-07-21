@@ -1257,4 +1257,6 @@ export const de: Record<TranslationKey, string> = {
   "video.musicVolume": "Musiklautstärke",
   "video.musicRemove": "Musik entfernen",
   "video.addingMusic": "Musik wird hinzugefügt",
+  "video.muteClip": "Stumm",
+  "video.muteClipTip": "Originalton dieses Clips stummschalten",
 };

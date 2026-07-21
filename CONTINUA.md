@@ -28,6 +28,10 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   volume, rimozione. Anteprima con `<audio>` sincronizzato a play/stop/seek; in
   export mix con l'audio del montaggio via ffmpeg `amix` (fallback: senza musica
   se il mix fallisce). Test esteso a 17/17.
+- ✅ **A4 · MUTO per clip video** — toggle nel pannello clip: silenzia l'audio
+  originale della clip (si abbina alla musica di sottofondo). Anteprima
+  (`video.muted`) + export (usa la traccia silenziosa per le clip mutate).
+  `data-muted` sulla clip. Test esteso a 19/19.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

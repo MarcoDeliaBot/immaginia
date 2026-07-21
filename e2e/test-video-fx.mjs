@@ -139,6 +139,29 @@ try {
   await pg.locator('[data-testid="music-remove"]').click();
   await pg.waitForSelector('[data-testid="music-add"]', { timeout: 8_000 });
   check((await pg.locator('[data-testid="music-name"]').count()) === 0, "si può rimuovere la musica");
+
+  // 11) MUTO per clip video: carica un file video (il tipo basta per la UI)
+  await pg.setInputFiles('[data-testid="video-add"] input[type=file]', {
+    name: "clip.mp4",
+    mimeType: "video/mp4",
+    buffer: Buffer.from([0, 0, 0, 0]),
+  });
+  await pg.waitForFunction(
+    () => !!document.querySelector('[data-testid="video-clip"][data-kind="video"]'),
+    undefined,
+    { timeout: 10_000 },
+  );
+  const vClip = pg.locator('[data-testid="video-clip"][data-kind="video"]').first();
+  await vClip.click();
+  await pg.waitForSelector('[data-testid="clip-mute"]', { timeout: 8_000 });
+  check((await vClip.getAttribute("data-muted")) === "0", "una clip video nasce non mutata");
+  await pg.locator('[data-testid="clip-mute"]').click();
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"][data-kind="video"]')?.getAttribute("data-muted") === "1",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "il toggle Muto silenzia l'audio della clip video");
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

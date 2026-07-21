@@ -1257,4 +1257,6 @@ export const no: Record<TranslationKey, string> = {
   "video.musicVolume": "Music volume",
   "video.musicRemove": "Remove music",
   "video.addingMusic": "Adding music",
+  "video.muteClip": "Lyd av",
+  "video.muteClipTip": "Mute this clip's original audio",
 };

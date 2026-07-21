@@ -1257,4 +1257,6 @@ export const nl: Record<TranslationKey, string> = {
   "video.musicVolume": "Muziekvolume",
   "video.musicRemove": "Muziek verwijderen",
   "video.addingMusic": "Muziek toevoegen",
+  "video.muteClip": "Dempen",
+  "video.muteClipTip": "Originele audio van deze clip dempen",
 };

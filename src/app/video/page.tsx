@@ -30,6 +30,8 @@ import {
   Plus,
   Scissors,
   Trash2,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -51,6 +53,7 @@ interface Clip {
   imgDur: number; // durata immagine
   thumb: string | null;
   filter: string; // filtro colore per-clip (id in FILTERS)
+  muted: boolean; // silenzia l'audio originale della clip (video)
 }
 
 // ── FILTRI COLORE per-clip (stile CapCut) ──
@@ -218,6 +221,7 @@ export default function VideoStudioPage() {
       if (after.clip.kind === "video") {
         const v = getMedia(after.clip) as HTMLVideoElement;
         v.currentTime = after.clip.start;
+        v.muted = after.clip.muted;
         v.play().catch(() => {});
       }
     }
@@ -244,6 +248,7 @@ export default function VideoStudioPage() {
     if (at?.clip.kind === "video") {
       const v = getMedia(at.clip) as HTMLVideoElement;
       v.currentTime = at.clip.start + at.local;
+      v.muted = at.clip.muted;
       v.play().catch(() => {});
     }
     const m = musicRef.current;
@@ -308,6 +313,7 @@ export default function VideoStudioPage() {
         imgDur: 3,
         thumb: null,
         filter: "none",
+        muted: false,
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
@@ -503,16 +509,18 @@ export default function VideoStudioPage() {
               "-shortest", seg,
             ]).catch(() => {});
           } else {
-            // 1° tentativo: con l'audio della sorgente
-            await ff.exec([
-              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
-              "-vf", vfStr, "-r", "30",
-              "-c:v", "libx264", "-preset", "ultrafast",
-              "-c:a", "aac", "-ar", "44100", "-ac", "2",
-              seg,
-            ]).catch(() => {});
+            // 1° tentativo: con l'audio della sorgente (saltato se la clip è mutata)
+            if (!c.muted) {
+              await ff.exec([
+                "-ss", String(c.start), "-to", String(c.end), "-i", inName,
+                "-vf", vfStr, "-r", "30",
+                "-c:v", "libx264", "-preset", "ultrafast",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2",
+                seg,
+              ]).catch(() => {});
+            }
             if (!(await segExists(ff, seg))) {
-              // video muto → traccia silenziosa
+              // clip mutata o audio non decodificabile → traccia silenziosa
               await ff.exec([
                 "-ss", String(c.start), "-to", String(c.end), "-i", inName,
                 "-f", "lavfi", "-t", String(dur), "-i", "anullsrc=r=44100:cl=stereo",
@@ -912,10 +920,28 @@ export default function VideoStudioPage() {
                       />
                       <span className="text-[13.5px] text-slate-500">s</span>
                     </div>
-                    <Button size="sm" variant="outline" onClick={extractAudio} disabled={!!busy}>
-                      <FileAudio className="mr-1.5 size-4" />
-                      {t("video.audio")}
-                    </Button>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button size="sm" variant="outline" onClick={extractAudio} disabled={!!busy}>
+                        <FileAudio className="mr-1.5 size-4" />
+                        {t("video.audio")}
+                      </Button>
+                      <button
+                        type="button"
+                        data-testid="clip-mute"
+                        aria-pressed={sel.muted}
+                        onClick={() => updateClip(sel.id, { muted: !sel.muted })}
+                        title={t("video.muteClipTip")}
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition",
+                          sel.muted
+                            ? "border-primary bg-primary text-white"
+                            : "text-slate-600 hover:border-primary/50",
+                        )}
+                      >
+                        {sel.muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+                        {t("video.muteClip")}
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -942,6 +968,7 @@ export default function VideoStudioPage() {
                 data-testid="video-clip"
                 data-kind={c.kind}
                 data-filter={c.filter}
+                data-muted={c.muted ? "1" : "0"}
                 onClick={() => setSelId(c.id)}
               >
                 <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">

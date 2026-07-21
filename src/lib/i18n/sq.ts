@@ -1254,4 +1254,6 @@ export const sq: Record<TranslationKey, string> = {
   "video.musicVolume": "Music volume",
   "video.musicRemove": "Remove music",
   "video.addingMusic": "Adding music",
+  "video.muteClip": "Pa zë",
+  "video.muteClipTip": "Mute this clip's original audio",
 };

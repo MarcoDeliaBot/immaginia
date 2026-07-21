@@ -1256,6 +1256,8 @@ export const en = {
   "video.musicVolume": "Music volume",
   "video.musicRemove": "Remove music",
   "video.addingMusic": "Adding music",
+  "video.muteClip": "Mute",
+  "video.muteClipTip": "Mute this clip's original audio",
 } as const;
 
 export type TranslationKey = keyof typeof en;

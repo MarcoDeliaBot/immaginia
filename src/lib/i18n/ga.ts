@@ -1257,4 +1257,6 @@ export const ga: Record<TranslationKey, string> = {
   "video.musicVolume": "Music volume",
   "video.musicRemove": "Remove music",
   "video.addingMusic": "Adding music",
+  "video.muteClip": "Balbhaigh",
+  "video.muteClipTip": "Mute this clip's original audio",
 };

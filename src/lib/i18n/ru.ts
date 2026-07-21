@@ -1254,4 +1254,6 @@ export const ru: Record<TranslationKey, string> = {
   "video.musicVolume": "Music volume",
   "video.musicRemove": "Remove music",
   "video.addingMusic": "Adding music",
+  "video.muteClip": "Без звука",
+  "video.muteClipTip": "Mute this clip's original audio",
 };
