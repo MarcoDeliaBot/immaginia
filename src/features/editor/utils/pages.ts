@@ -185,11 +185,26 @@ export function renderPageThumbnail(
   maxDim = 200,
 ): Promise<string> {
   return new Promise((resolve) => {
-    let staticCanvas: fabric.StaticCanvas;
+    let staticCanvas: fabric.StaticCanvas | null = null;
+    let settled = false;
+    const done = (url: string) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      try {
+        staticCanvas?.dispose();
+      } catch {
+        // il canvas potrebbe essere già stato smontato dal timeout
+      }
+      resolve(url);
+    };
+    // Immagini remote irraggiungibili non devono lasciare una card in attesa
+    // per sempre. La pagina fallita resta un placeholder; le altre proseguono.
+    const timeout = setTimeout(() => done(""), 4_000);
     try {
       staticCanvas = new fabric.StaticCanvas(document.createElement("canvas"));
     } catch {
-      resolve("");
+      done("");
       return;
     }
 
@@ -213,11 +228,9 @@ export function renderPageThumbnail(
           left: ws?.left ?? 0,
           top: ws?.top ?? 0,
         } as any);
-        resolve(url);
+        done(url);
       } catch {
-        resolve("");
-      } finally {
-        staticCanvas.dispose();
+        done("");
       }
     };
 
@@ -231,6 +244,7 @@ export function renderPageThumbnail(
     try {
       const data = JSON.parse(json);
       staticCanvas.loadFromJSON(data, () => {
+        if (!staticCanvas || settled) return;
         staticCanvas.renderAll();
         const ws = staticCanvas
           .getObjects()

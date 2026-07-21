@@ -24,6 +24,64 @@ const svgThumb = (bg: string, fg: string, label: string, w = 300, h = 400) =>
   )}`;
 
 const NOW = Date.now();
+
+const fabricPage = (background: string, accent: string, index: number) =>
+  JSON.stringify({
+    version: "5.3.0",
+    objects: [
+      {
+        type: "rect",
+        version: "5.3.0",
+        originX: "left",
+        originY: "top",
+        left: 0,
+        top: 0,
+        width: 1920,
+        height: 1080,
+        fill: background,
+        name: "clip",
+        selectable: false,
+      },
+      {
+        type: "rect",
+        version: "5.3.0",
+        originX: "left",
+        originY: "top",
+        left: 150 + index * 25,
+        top: 160,
+        width: 820,
+        height: 260,
+        rx: 36,
+        ry: 36,
+        fill: accent,
+      },
+      {
+        type: "circle",
+        version: "5.3.0",
+        originX: "center",
+        originY: "center",
+        left: 1450,
+        top: 590,
+        radius: 260 - index * 8,
+        fill: accent,
+        opacity: 0.72,
+      },
+    ],
+  });
+
+const deckJson = JSON.stringify({
+  v: 2,
+  activePageId: "deck-1",
+  pages: Array.from({ length: 8 }, (_, index) => ({
+    id: `deck-${index + 1}`,
+    name: `Page ${index + 1}`,
+    json: fabricPage(
+      ["#10162f", "#312e81", "#164e63", "#064e3b"][index % 4],
+      ["#7c3aed", "#ec4899", "#22d3ee", "#f59e0b"][index % 4],
+      index,
+    ),
+  })),
+});
 const mk = (
   id: string,
   name: string,
@@ -44,7 +102,7 @@ const mk = (
 
 const FAKE: ProjectItem[] = [
   { ...mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")), folderId: null, folderName: null, isPublic: true },
-  { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, folderName: "Lavoro" },
+  { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, json: deckJson, folderName: "Lavoro" },
   mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)),
   mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)),
   mk("5", "Progetto senza titolo", 900, 1200, 30, null),
@@ -54,7 +112,12 @@ const FAKE: ProjectItem[] = [
 ];
 
 export default function DashboardPreview() {
-  if (process.env.NODE_ENV !== "development") notFound();
+  if (
+    process.env.NODE_ENV !== "development" &&
+    process.env.NEXT_PUBLIC_E2E !== "true"
+  ) {
+    notFound();
+  }
 
   const [search, setSearch] = useState("");
   const [view, setView] = useState<ViewMode>("grid");

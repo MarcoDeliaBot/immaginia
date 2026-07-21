@@ -3971,3 +3971,30 @@ funzionale 5/5, typecheck ed ESLint verdi. Task #280 chiuso.
 venivano eseguite forzatamente con un runtime Node 20 deprecato. Aggiornate alle
 versioni ufficiali Node 24 (`checkout@v5`, `setup-node@v6`); il progetto resta
 testato su Node 20, cambia soltanto il runtime interno delle action.
+
+## Fatto (21/7, centoundicesima) — ANTEPRIME MULTI-PAGINA DASHBOARD (#281)
+Implementata la richiesta di Marco registrata nell'ultimo batch remoto.
+
+- i progetti con più pagine mostrano un chip numerico direttamente sulla
+  miniatura; hover/focus apre un overlay elegante 2×N, scorrevole, con tutte le
+  pagine nell'ordine corretto e numero visibile;
+- su touch il chip apre/fissa l'overlay e un secondo tap lo richiude;
+- rendering **on-hover** dal JSON già nel progetto: nessuna migrazione, colonna
+  o duplicazione di storage. Fabric viene importato in un chunk dinamico solo
+  al primo uso, quindi la dashboard iniziale cresce di circa 1 KB, non del peso
+  dell'editor;
+- rendering in batch da 3 per non bloccare il browser, limite 30 pagine, mini
+  PNG da 120 px; cache LRU di 12 progetti invalidata quando cambia
+  `updatedAt`/JSON;
+- `renderPageThumbnail` ora ha un timeout di 4 secondi: una risorsa remota rotta
+  lascia il placeholder della singola pagina, senza appendere tutta la card;
+- la pagina preview E2E resta 404 sul deploy normale ed è esposta in produzione
+  soltanto nel build CI con `NEXT_PUBLIC_E2E=true`.
+
+**Verifica:** nuovo `test-dashboard-pages` 6/6 (otto miniature Fabric reali,
+ordine, hover, apertura/chiusura touch) con screenshot
+`immaginia-dashboard-pages.png`; suite social/supporto aggiornata 98/98,
+typecheck, ESLint e build Next 15 verdi. Anche il blocco forme/CI precedente è
+verde sul runner GitHub
+[29835114280](https://github.com/MarcoDeliaBot/immaginia/actions/runs/29835114280),
+con `checkout@v5` e `setup-node@v6` e senza il precedente avviso Node 20.

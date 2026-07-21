@@ -49,12 +49,16 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import { ProjectPagePreview } from "./project-page-preview";
+
 export interface ProjectItem {
   id: string;
   name: string;
   width: number;
   height: number;
   thumbnailUrl?: string | null;
+  /** JSON canvas/envelope usato solo on-demand per le anteprime multi-pagina. */
+  json?: string | null;
   archived?: boolean | null;
   folderId?: string | null;
   /** Dettagli-card alla Canva (calcolati dal chiamante, zero DB) */
@@ -163,6 +167,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
           </span>
         </div>
       )}
+      <ProjectPagePreview project={p} />
     </div>
   );
 };
