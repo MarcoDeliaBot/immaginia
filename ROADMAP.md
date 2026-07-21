@@ -65,10 +65,9 @@ l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
   cestino recuperabile, preferiti, badge/cartella/pagine, filtro formato e
   selezione multipla in griglia **e lista**. Regressione dedicata 15/15. La
   pagina Modelli avanzata resta un prodotto separato, non un debito Fase 2.
-- **Fase 3 · Polish editor**: fatti skeleton, empty-state, tooltip scorciatoie,
-  librerie icone, coach-mark di Livelli Magici e **onboarding guidato di 30s al
-  primo accesso** (riapribile da Come funziona). Restano i coach-mark mirati
-  per le altre magie prioritarie.
+- **✅ Fase 3 · Polish editor chiusa (21/7)**: skeleton, empty-state, tooltip
+  scorciatoie, librerie icone, **onboarding guidato di 30s** e scoperta
+  progressiva non invasiva di Livelli Magici, Rimuovi sfondo e Gomma Magica.
 - **Fase 4 · Magie AI**: *Effetti immagine V2* — fatti 4 (posterize, retino,
   puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
   Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
@@ -190,14 +189,14 @@ Area Business, cronologia versioni, tema scuro, video.
 **Gate permanente:** `test-dashboard-organization` 15/15 copre l'intero
 flusso; `test-dashboard-pages` copre anteprime multipagina e template admin.
 
-### Fase 3 — Polish UX dell'editor → 🟡 QUASI FATTA (18/7)
+### Fase 3 — Polish UX dell'editor → ✅ FATTA (21/7)
 ✅ Skeleton di rotta (editor + dashboard, sagoma completa) · ✅ empty state
 disegnati (scena per contesto + CTA) · ✅ tooltip con scorciatoie tastiera
 (Ctrl+Z/Y, Ctrl+C+V, Canc) · ✅ libreria icone ×3 (Tabler+Bootstrap+
 Material, 10.000+ MIT, lazy) · ✅ coach-mark Livelli Magici · ✅ **onboarding
 30 secondi al primo accesso**, con 4 passi, evidenziazione dei comandi reali,
-persistenza e riapertura da Come funziona · ⬜ coach-mark per le altre magie
-prioritarie ·
+persistenza e riapertura da Come funziona · ✅ coach-mark progressivi per
+Livelli Magici, Rimuovi sfondo e Gomma Magica (uno per sessione) ·
 micro-transizioni: già diffuse (150-200ms)
 
 ### Fase 4 — Parità Magic Studio (le magie) → 🟡 AVVIATA (18/7)

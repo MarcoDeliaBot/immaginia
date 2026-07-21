@@ -24,8 +24,13 @@ const browser = await chromium.launch({
 
 // crea una pagina /demo pronta (editor su window.__ed), con i mock minimi.
 // Contesto nuovo = localStorage pulito (serve al test del coach-mark).
-const newEditorPage = async () => {
+const newEditorPage = async (seenCoachKeys = []) => {
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  if (seenCoachKeys.length) {
+    await ctx.addInitScript((keys) => {
+      for (const key of keys) localStorage.setItem(key, "1");
+    }, seenCoachKeys);
+  }
   const pg = await ctx.newPage();
   await pg.route("**/api/auth/session**", (r) =>
     r.fulfill({
@@ -391,6 +396,60 @@ check(
     }
   });
   check(seen === "1", "coach-mark: ricordato (non ricompare)");
+  await ctx.close();
+}
+
+// ══ 8b) COACH-MARK PROGRESSIVI: sfondo e gomma, uno per sessione ══
+for (const feature of [
+  {
+    id: "remove-bg",
+    button: "toolbar-remove-bg",
+    key: "immaginia.remove-bg.seen",
+    seen: ["immaginia.ml.seen"],
+    label: "Rimuovi sfondo",
+  },
+  {
+    id: "magic-eraser",
+    button: "toolbar-magic-eraser",
+    key: "immaginia.magic-eraser.seen",
+    seen: ["immaginia.ml.seen", "immaginia.remove-bg.seen"],
+    label: "Gomma Magica",
+  },
+]) {
+  const { ctx, pg } = await newEditorPage(feature.seen);
+  await pg.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 60;
+    canvas.height = 42;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#7C3AED";
+    context.fillRect(0, 0, 60, 42);
+    window.__ed.addImage(canvas.toDataURL("image/png"));
+    await new Promise((resolve) => setTimeout(resolve, 400));
+  });
+  let visible = true;
+  await pg
+    .waitForSelector(`[data-testid="${feature.button}"][data-coach="1"]`, {
+      timeout: 8_000,
+    })
+    .catch(() => {
+      visible = false;
+    });
+  check(visible, `coach-mark: ${feature.label} è la magia successiva da scoprire`);
+  check(
+    (await pg.locator('[data-testid="toolbar-feature-coach"]').getAttribute("data-feature")) === feature.id,
+    `coach-mark: il fumetto è ancorato a ${feature.label}`,
+  );
+  await pg.click(`[data-testid="${feature.button}"]`);
+  await pg.waitForSelector(`[data-testid="${feature.button}"][data-coach="0"]`);
+  check(
+    (await pg.locator('[data-testid="toolbar-feature-coach"]').count()) === 0,
+    `coach-mark: ${feature.label} sparisce dopo il primo uso`,
+  );
+  check(
+    (await pg.evaluate((key) => localStorage.getItem(key), feature.key)) === "1",
+    `coach-mark: ${feature.label} viene ricordata`,
+  );
   await ctx.close();
 }
 

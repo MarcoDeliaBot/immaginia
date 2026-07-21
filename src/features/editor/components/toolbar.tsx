@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { 
   FaBold, 
@@ -40,6 +40,12 @@ import { useI18n } from "@/lib/i18n";
 import { AlignJustify } from "lucide-react";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
+import {
+  firstUnseenImageCoach,
+  IMAGE_COACHES,
+  ImageCoachFeature,
+  ToolbarFeatureCoach,
+} from "@/features/editor/help/toolbar-feature-coach";
 
 interface ToolbarProps {
   editor: Editor | undefined;
@@ -81,25 +87,29 @@ export const Toolbar = ({
   const isText = isTextType(selectedObjectType);
   const isImage = selectedObjectType === "image";
 
-  // Coach-mark "scopri i Livelli Magici": alla prima immagine selezionata un
-  // puntino pulsa sul bottone; sparisce per sempre dopo il primo uso.
-  const [mlCoach, setMlCoach] = useState(false);
+  // Scoperta progressiva delle tre magie contestuali: una sola per sessione,
+  // nell'ordine più utile. Il primo coach mantiene la chiave storica usata dai
+  // browser esistenti e dai test.
+  const [imageCoach, setImageCoach] = useState<ImageCoachFeature | null>(null);
+  const magicLayersRef = useRef<HTMLButtonElement>(null);
+  const removeBgRef = useRef<HTMLButtonElement>(null);
+  const magicEraserRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    try {
-      if (!localStorage.getItem("immaginia.ml.seen")) setMlCoach(true);
-    } catch {
-      /* localStorage non disponibile: nessun coach-mark, nessun errore */
-    }
+    setImageCoach(firstUnseenImageCoach());
   }, []);
-  const dismissMlCoach = () => {
-    setMlCoach(false);
+  const dismissImageCoach = (feature: ImageCoachFeature) => {
+    if (imageCoach !== feature) return;
+    setImageCoach(null);
     try {
-      localStorage.setItem("immaginia.ml.seen", "1");
+      const storageKey = IMAGE_COACHES.find(({ id }) => id === feature)?.storageKey;
+      if (storageKey) localStorage.setItem(storageKey, "1");
     } catch {
       /* ignora */
     }
   };
-  const showMlCoach = isImage && mlCoach && activeTool !== "magic-layers";
+  const showMlCoach = isImage && imageCoach === "magic-layers" && activeTool !== "magic-layers";
+  const showRemoveBgCoach = isImage && imageCoach === "remove-bg" && activeTool !== "remove-bg";
+  const showMagicEraserCoach = isImage && imageCoach === "magic-eraser" && activeTool !== "magic-eraser";
 
   const onChangeFontSize = (value: number) => {
     if (!selectedObject) {
@@ -427,24 +437,44 @@ export const Toolbar = ({
         <div className="flex items-center h-full justify-center">
           <Hint label={t("toolbar.removeBg")} side="bottom" sideOffset={5}>
             <Button
-              onClick={() => onChangeActiveTool("remove-bg")}
+              ref={removeBgRef}
+              onClick={() => {
+                dismissImageCoach("remove-bg");
+                onChangeActiveTool("remove-bg");
+              }}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-remove-bg"
+              data-coach={showRemoveBgCoach ? "1" : "0"}
               className={cn(
+                "relative",
                 activeTool === "remove-bg" && "bg-gray-100"
               )}
             >
               <SquareSplitHorizontal className="size-4" />
+              {showRemoveBgCoach && (
+                <span className="absolute -right-0.5 -top-0.5 flex size-2.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-fuchsia-500 opacity-75" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-fuchsia-600" />
+                </span>
+              )}
             </Button>
           </Hint>
+          <ToolbarFeatureCoach
+            anchorRef={removeBgRef}
+            feature="remove-bg"
+            title={t("toolbar.removeBg")}
+            visible={showRemoveBgCoach}
+          />
         </div>
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
           <Hint label={t("magicLayers.title")} side="bottom" sideOffset={5}>
             <Button
+              ref={magicLayersRef}
               onClick={() => {
-                dismissMlCoach();
+                dismissImageCoach("magic-layers");
                 onChangeActiveTool("magic-layers");
               }}
               size="icon"
@@ -465,24 +495,48 @@ export const Toolbar = ({
               )}
             </Button>
           </Hint>
+          <ToolbarFeatureCoach
+            anchorRef={magicLayersRef}
+            feature="magic-layers"
+            title={t("magicLayers.title")}
+            visible={showMlCoach}
+          />
         </div>
       )}
       {isImage && (
         <div className="flex items-center h-full justify-center">
           <Hint label={t("magicEraser.title")} side="bottom" sideOffset={5}>
             <Button
-              onClick={() => onChangeActiveTool("magic-eraser")}
+              ref={magicEraserRef}
+              onClick={() => {
+                dismissImageCoach("magic-eraser");
+                onChangeActiveTool("magic-eraser");
+              }}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-magic-eraser"
+              data-coach={showMagicEraserCoach ? "1" : "0"}
               className={cn(
                 "relative",
                 activeTool === "magic-eraser" && "bg-gray-100"
               )}
             >
               <Wand2 className="size-4" />
-              <span className="absolute top-1 right-1 size-1.5 rounded-full grad-magia" />
+              <span className="absolute right-1 top-1 size-1.5 rounded-full grad-magia" />
+              {showMagicEraserCoach && (
+                <span className="absolute -right-0.5 -top-0.5 flex size-2.5">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-orange-500 opacity-75" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-orange-600" />
+                </span>
+              )}
             </Button>
           </Hint>
+          <ToolbarFeatureCoach
+            anchorRef={magicEraserRef}
+            feature="magic-eraser"
+            title={t("magicEraser.title")}
+            visible={showMagicEraserCoach}
+          />
         </div>
       )}
       {editor?.canGroup() && (

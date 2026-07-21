@@ -4145,3 +4145,24 @@ Rafforzate e messe finalmente sotto test le barriere d'errore introdotte il
 **Verifica:** recupero errori **10/10** (inclusi redazione email/URL/token e
 auto-riparazione chunk), typecheck, ESLint e build Next verdi. Il gate
 social/supporto sale da **127 a 137 verifiche**.
+
+## Fatto (21/7, centodiciottesima) — FASE 3 POLISH EDITOR CHIUSA
+Completato l'ultimo residuo esplicito della Fase 3: scoperta delle magie
+prioritarie, senza popup multipli né interruzioni del lavoro.
+
+- coach contestuale ancorato al comando reale quando viene selezionata
+  un'immagine: titolo già tradotto, indicatore pulsante e fumetto leggero;
+- percorso progressivo **Livelli Magici → Rimuovi sfondo → Gomma Magica**;
+  viene proposta una sola novità per sessione e soltanto nel contesto in cui è
+  utilizzabile;
+- il primo clic registra la scoperta in localStorage e il coach non ricompare;
+  mantenuta la chiave storica `immaginia.ml.seen`, quindi nessuna regressione
+  per chi aveva già usato Livelli Magici;
+- portale fuori dalla toolbar: il fumetto non viene tagliato dallo scroll
+  orizzontale e segue il pulsante su resize/scroll;
+- esteso `test-magic-layers` con 8 controlli su ordine, ancoraggio, scomparsa e
+  persistenza delle altre due magie.
+
+**Verifica:** Livelli Magici **46/46**; gate editor complessivo
+**119 verifiche**. Roadmap riconciliata: **Fase 3 ora è chiusa**, mentre tutte
+le idee Fase 4/5 restano intatte.
