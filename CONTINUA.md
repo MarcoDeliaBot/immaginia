@@ -3832,3 +3832,21 @@ Ripresa completa dopo l'audit autonomo, senza cancellare funzioni né backlog.
 
 Backlog, forme V2 bocciate e nuove idee restano registrati: questo blocco
 stabilizza il nucleo, non riduce la superficie del prodotto.
+
+## RICHIESTE MARCO (21/7) — batch registrato
+Marco ha mandato un blocco di richieste (dashboard, template, social, studi).
+Registrate una per una qui e in ROADMAP → "RICHIESTE MARCO (21/7)".
+
+### #281 — Anteprima multi-pagina al hover (dashboard) — ⬜ da fare
+Richiesta testuale: «quando c'è un progetto con più pagine, al passaggio del
+mouse elegantemente devo poter vedere tutte le anteprime».
+Stato oggi: la card mostra UN solo `thumbnailUrl` (JPEG della pagina attiva,
+salvato a ogni autosave — `use-editor.ts`). Il badge "N pagine" c'è già
+(`projects-view.tsx` → `pages-badge`, calcolato da `pagesCount`), ma le pagine
+oltre la prima non hanno anteprima. Le pagine stanno dentro `project.json` come
+envelope `{v:2, activePageId, pages:[{id,name,json}]}` (`utils/pages.ts`) →
+per l'anteprima di TUTTE serve un thumbnail per-pagina, che oggi non esiste.
+Piano (in ROADMAP): rendere le pagine on-hover a mini-canvas (zero storage,
+con cache) e/o generare mini-JPEG per-pagina al salvataggio; UX = striscia di
+mini-anteprime che scorre dolce al passaggio del mouse. NON ancora implementato
+(solo registrato, come chiesto).

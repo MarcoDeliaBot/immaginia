@@ -637,6 +637,25 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
 - 📋 Osservati e già nostri: badge gradi rotazione ✓, stato salvataggio
   in navbar ✓, zoom % in basso ✓, "Pagine · N" ✓.
 
+### 🆕 RICHIESTE MARCO (21/7) — registrate, da fare
+- ⬜ **ANTEPRIMA MULTI-PAGINA AL HOVER (dashboard)** → task #281. Quando una
+  card di progetto ha **più pagine**, al passaggio del mouse deve mostrare
+  **elegantemente TUTTE le anteprime** delle pagine (non solo la prima).
+  Oggi la card ha un solo `thumbnailUrl` (JPEG della pagina attiva, salvato a
+  ogni autosave in `use-editor.ts`); il badge "N pagine" c'è già
+  (`projects-view.tsx`, `data-testid="pages-badge"`) ma le altre pagine non
+  hanno anteprima. **Serve un thumbnail per-pagina.** Le pagine vivono dentro
+  `project.json` come envelope `{v:2, activePageId, pages:[{id,name,json}]}`
+  (`utils/pages.ts`). Due strade:
+  (a) **on-save** — rendere ogni pagina a un mini-JPEG al salvataggio e
+  memorizzarli (nuova colonna `pageThumbs` JSON o dentro l'envelope); anteprima
+  al hover istantanea, costo al salvataggio;
+  (b) **on-hover** — caricare il json e rendere le pagine a mini-canvas solo
+  per la card sotto il mouse (zero storage, costo solo al hover, con cache).
+  Preferibile (b) per lo storage + fallback (a) per la prima pagina già pronta.
+  UX: al hover, striscia orizzontale di mini-anteprime che scorre dolcemente
+  (o griglia 2×N in overlay), con numero pagina; su touch, tap-and-hold.
+
 ### 🆕 RICHIESTE MARCO (18/7) — registrate, da fare
 - ⬜ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
   idee/segnalazioni dal prodotto (bottone "Suggerisci" → form → salva su DB
