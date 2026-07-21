@@ -27,14 +27,17 @@ Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
 7. **"Se la vedi, la legge"**: OCR/AI locali lavorano sui pixel GIÀ
    decodificati nell'editor (rasterizeElement), mai ri-scaricando dalla
    rete (CORS/URL scaduti). Zero CDN, zero fetch esterni.
-8. **VIDEO = CLONE DI CAPCUT** (Marco 21/7, direttiva importante): il target è
-   l'**utente medio che vuole GIOCARE**, non il professionista. L'interfaccia
-   deve essere un **clone di CapCut — identica, non "simile"** (riferimenti:
-   CapCut + OpenCut per la UI). La **lentezza NON è una priorità** (è un tool web
-   gratuito, l'utente lo sa). La leva è la **quantità di effetti divertenti**
-   (sottotitoli, blur, micro-effetti a milioni) rubati da CapCut/OpenCut/MIT.
-   OpenCut NON come motore (immaturo); motore = WebAV(MIT)+WebCodecs+Mediabunny,
-   scelto perché libero, non per gli fps. Dettaglio: `docs/STUDIO-VIDEO-PRO.md`.
+8. **VIDEO = SEMPLICE SOPRA, UNA BESTIA SOTTO** (Marco 21/7, direttiva importante):
+   pubblico **AMPIO** — chi crea reel per i social, i **non-montatori** che vogliono
+   un prodotto **maturo e facile**, E ANCHE i **professionisti**. Li vogliamo tutti,
+   non solo il casual. L'**interfaccia dev'essere semplice come CapCut** (clone,
+   identica non "simile"; riferimenti CapCut + OpenCut per la UI), ma **sotto
+   dev'essere potente e maturo — "una bestia"**: facilità in superficie SENZA
+   sacrificare la potenza. Leva = tanti effetti (sottotitoli, blur, micro-effetti)
+   rubati da CapCut/OpenCut/MIT. Motore serio WebAV(MIT)+WebCodecs+Mediabunny — la
+   **maturità/potenza CONTA** (è una bestia); OpenCut resta riferimento UI, non
+   motore. Correzione: prima avevo scritto "non il professionista / la lentezza non
+   conta" → SBAGLIATO. Dettaglio: `docs/STUDIO-VIDEO-PRO.md`.
 
 ## Stack
 Next.js 15.5.20 (App Router) + React 18 + TS · Fabric.js 5.3 · Hono API ·

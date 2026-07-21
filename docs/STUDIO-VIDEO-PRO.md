@@ -16,17 +16,19 @@ Data: 21/07/2026 · Autore: sessione Immaginia · Stato: analisi indipendente
 > Correzione di rotta di Marco dopo aver letto lo studio. **Cambia l'obiettivo, non i fatti
 > tecnici** (che restano validi sotto). Questa è la direzione VINCOLANTE del prodotto video.
 
-1. **Il target NON è il professionista.** È **l'utente medio** che, «prima di lavorarci, ci
-   vuole *giocare*». CapCut è il più usato dalla gente comune **perché è facile**. Noi
-   puntiamo a quella persona, non al freelance.
+1. **Il pubblico è AMPIO — professionisti inclusi.** Non solo l'utente medio che «prima di
+   lavorarci ci vuole *giocare*»: vogliamo **tutti** — chi crea **reel per i social**, i
+   **non-montatori** che vogliono un prodotto **maturo e facile**, E ANCHE i **professionisti**.
+   CapCut è il più usato perché è facile; noi vogliamo quella facilità **senza escludere nessuno**.
 
 2. **L'interfaccia deve essere un CLONE di CapCut — identica, non "simile".** Questa è la
    cosa più importante da registrare. Non ci si ispira: si **clona** il layout, i gesti, la
    disposizione di CapCut (guardando anche OpenCut come clone già fatto in web/React).
 
-3. **La lentezza NON è una priorità.** Marco: «non mi interessa che sia lento… è un prodotto
-   sul web gratuito e chi lo usa lo sa». Quindi il criterio di scelta del motore **non è più
-   gli fps**: è «quale ci fa spedire più effetti in stile CapCut, il più in fretta».
+3. **Semplice sopra, "una bestia" sotto.** Marco: «l'interfaccia dev'essere semplice, ma sotto
+   dev'essere una bestia». Quindi: UX **facile** in superficie, motore **potente e maturo**
+   sotto. La lentezza estrema resta un difetto secondario (tool web gratuito), ma **potenza e
+   maturità NON si sacrificano** — è ciò che serve ai pro e ai non-montatori esigenti.
 
 4. **La leva è la QUANTITÀ di effetti divertenti**, rubati ovunque (CapCut, OpenCut, e
    qualunque progetto MIT): **sottotitoli automatici, blur, e i "milioni di micro-effetti"**
@@ -36,9 +38,10 @@ Data: 21/07/2026 · Autore: sessione Immaginia · Stato: analisi indipendente
 5. **OpenCut: d'accordo, NON come motore** (immaturo, in rewrite — vedi sotto). Ma la sua
    **UI/UX resta un riferimento** per il clone di CapCut, insieme a CapCut stesso.
 
-**Ribaltamento del verdetto** (vedi §6): la fondazione tecnica consigliata (WebCodecs +
-WebAV MIT) **rimane** — anche perché così gli effetti girano meglio, ma è un *bonus*, non il
-motivo. Il vero nord è: **clone di CapCut + valanga di effetti + facilità**, non la performance.
+**Sintesi** (vedi §6): la fondazione tecnica seria (WebCodecs + WebAV MIT + Mediabunny) è
+giusta **proprio perché "sotto dev'essere una bestia"** — potenza e maturità servono. Il vero
+nord: **interfaccia semplice stile CapCut + valanga di effetti + motore maturo e potente**,
+per un pubblico ampio (reel-maker, non-montatori e professionisti insieme).
 
 ---
 
