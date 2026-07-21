@@ -262,7 +262,8 @@ micro-transizioni: già diffuse (150-200ms)
   e persistente; l'elemento resta sul canvas e nel JSON ma viene escluso da
   PNG/JPG/SVG/PDF/PPTX. Il controllo vale per immagini, testi e forme. Test
   permanente `test-fx` **35/35**, ora incluso nel gate editor/CI; gate editor
-  complessivo **209 verifiche** (PSD 19/19 + barcode 13/13 + watermark 23/23).
+  complessivo **231 verifiche** (incl. PSD 19/19, barcode 13/13, watermark
+  23/23 e command layer 22/22).
 - ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
   estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
   SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su
@@ -590,13 +591,19 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
   stanno rifacendo il core) → prendere gli ALGORITMI, non dipenderci come
   libreria npm.
 
-**⬜ DA OpenPencil (faro strategico — CONCETTO, non codice):**
-- ⬜ **[P2-strategico] COMMAND LAYER serializzabile** — formalizzare i
-  metodi dell'Editor-object in COMANDI serializzabili (addRect, setFill,
-  align, …) che siano CONTEMPORANEAMENTE: (a) la history undo/redo (per
-  comandi invece che per snapshot JSON), (b) l'API per l'AI. Siamo GIÀ a
-  metà strada: Editor-object con metodi puliti + JSON_KEYS (serializzazione)
-  + logActivity. Evoluzione SOPRA Fabric, zero rewrite.
+**DA OpenPencil (faro strategico — CONCETTO, non codice):**
+- ✅ **[P2-strategico] COMMAND LAYER serializzabile — V1 (21/7)** — API
+  allowlist versionata sopra Fabric con 9 comandi: selezione, testo, forme,
+  proprietà, movimento, eliminazione, livelli, sfondo e resize documento.
+  Ogni oggetto ha un `objectId` stabile e retrocompatibile; batch max 50,
+  valori/target validati, oggetti strutturali o bloccati protetti, rollback
+  completo al primo errore, un solo undo/autosave e journal serializzabile
+  distinto per origine UI/AI/replay/MCP. `test-command-layer` **22/22**.
+  ⬜ **Fase V2 preservata:** portare progressivamente anche tutte le azioni UI
+  manuali nel journal a comandi e adottare history a comandi con checkpoint
+  snapshot periodici; la history snapshot affidabile resta il fallback finché
+  la migrazione non ha copertura equivalente. Evoluzione sopra Fabric, zero
+  rewrite. Specifica: `docs/COMMAND-LAYER.md`.
 - ⬜ **[P2-strategico] MCP SERVER di Immaginia** — esporre i comandi via
   MCP → gli agenti (Claude, Cursor…) pilotano Immaginia. IL DIFFERENZIANTE:
   "non Canva con l'AI incollata sopra, ma un documento grafico manipolabile

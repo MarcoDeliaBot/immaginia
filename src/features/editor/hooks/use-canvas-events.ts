@@ -1,6 +1,8 @@
 import { fabric } from "fabric";
 import { useEffect } from "react";
 
+import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
+
 interface UseCanvasEventsProps {
   save: () => void;
   canvas: fabric.Canvas | null;
@@ -40,27 +42,35 @@ export const useCanvasEvents = ({
         setSelectedObjects(canvas.getActiveObjects());
       };
 
-      canvas.on("object:added", () => save());
-      canvas.on("object:removed", () => save());
-      canvas.on("object:modified", () => save());
-      canvas.on("selection:created", sanitizeSelection);
-      canvas.on("selection:updated", sanitizeSelection);
-      canvas.on("selection:cleared", () => {
+      const onObjectAdded = (event: fabric.IEvent) => {
+        if (event.target) ensureAddedObjectId(canvas, event.target);
+        save();
+      };
+      const onObjectRemoved = () => save();
+      const onObjectModified = () => save();
+      const onSelectionCleared = () => {
         setSelectedObjects([]);
         clearSelectionCallback?.();
-      });
+      };
+
+      canvas.on("object:added", onObjectAdded);
+      canvas.on("object:removed", onObjectRemoved);
+      canvas.on("object:modified", onObjectModified);
+      canvas.on("selection:created", sanitizeSelection);
+      canvas.on("selection:updated", sanitizeSelection);
+      canvas.on("selection:cleared", onSelectionCleared);
+
+      return () => {
+        canvas.off("object:added", onObjectAdded);
+        canvas.off("object:removed", onObjectRemoved);
+        canvas.off("object:modified", onObjectModified);
+        canvas.off("selection:created", sanitizeSelection);
+        canvas.off("selection:updated", sanitizeSelection);
+        canvas.off("selection:cleared", onSelectionCleared);
+      };
     }
 
-    return () => {
-      if (canvas) {
-        canvas.off("object:added");
-        canvas.off("object:removed");
-        canvas.off("object:modified");
-        canvas.off("selection:created");
-        canvas.off("selection:updated");
-        canvas.off("selection:cleared");
-      }
-    };
+    return undefined;
   },
   [
     save,

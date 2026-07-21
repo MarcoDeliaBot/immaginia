@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { useCallback, useRef, useState } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
+import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 interface UseHistoryProps {
@@ -27,8 +28,12 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
   }, [historyIndex]);
 
   const save = useCallback((skip = false) => {
-    if (!canvas) return;
+    // Una transazione composita non deve produrre né passi di history né
+    // autosave/PATCH intermedi. Il chiamante riporta il flag a false e salva
+    // una sola volta lo stato conclusivo.
+    if (!canvas || skipSave.current) return;
 
+    ensureCanvasObjectIds(canvas);
     const currentState = canvas.toJSON(JSON_KEYS);
     const json = JSON.stringify(currentState);
 
@@ -70,13 +75,17 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
       );
 
       canvas?.loadFromJSON(previousState, () => {
+        ensureCanvasObjectIds(canvas);
         normalizeWatermarkStack(canvas);
         canvas.renderAll();
         setHistoryIndex(previousIndex);
         skipSave.current = false;
+        // L'undo non crea un nuovo punto nella history, ma il suo risultato
+        // deve comunque essere persistito sul server.
+        save(true);
       });
     }
-  }, [canUndo, canvas, historyIndex]);
+  }, [canUndo, canvas, historyIndex, save]);
 
   const redo = useCallback(() => {
     if (canRedo()) {
@@ -89,13 +98,15 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
       );
 
       canvas?.loadFromJSON(nextState, () => {
+        ensureCanvasObjectIds(canvas);
         normalizeWatermarkStack(canvas);
         canvas.renderAll();
         setHistoryIndex(nextIndex);
         skipSave.current = false;
+        save(true);
       });
     }
-  }, [canvas, historyIndex, canRedo]);
+  }, [canvas, historyIndex, canRedo, save]);
 
   return {
     save,

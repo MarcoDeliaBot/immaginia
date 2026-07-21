@@ -3,6 +3,13 @@ import { ITextboxOptions } from "fabric/fabric-impl";
 import * as material from "material-colors";
 
 import type { GridState } from "@/features/editor/utils/grid-guides";
+import type {
+  EditorCommand,
+  EditorCommandBatch,
+  EditorCommandReceipt,
+  EditorCommandResult,
+  EditorCommandSource,
+} from "@/features/editor/utils/editor-commands";
 import type { TextEffect } from "@/features/editor/utils/text-effects";
 
 export type { GridState, GridMode } from "@/features/editor/utils/grid-guides";
@@ -26,6 +33,9 @@ export const DEFAULT_ADJUST: ImageAdjust = {
 };
 
 export const JSON_KEYS = [
+  // Identità stabile per command layer, AI e futuro MCP. Viene assegnata
+  // automaticamente anche ai vecchi progetti al primo caricamento.
+  "objectId",
   "name",
   "gradientAngle",
   "selectable",
@@ -330,6 +340,7 @@ export type BuildEditorProps = {
   canvasHistory: React.MutableRefObject<string[]>;
   historyIndex: number;
   setHistoryIndex: React.Dispatch<React.SetStateAction<number>>;
+  commandJournalRef: React.MutableRefObject<EditorCommandReceipt[]>;
 };
 
 export type AlignDirection =
@@ -341,6 +352,13 @@ export type AlignDirection =
   | "bottom";
 
 export interface Editor {
+  /** Command layer V1: allowlist validata, serializzabile e atomica. */
+  executeCommand: (
+    command: EditorCommand,
+    source?: EditorCommandSource,
+  ) => Promise<EditorCommandResult>;
+  executeCommands: (batch: EditorCommandBatch) => Promise<EditorCommandResult>;
+  getCommandJournal: () => EditorCommandReceipt[];
   savePng: (filename?: string) => void;
   saveJpg: (filename?: string) => void;
   saveSvg: (filename?: string) => void;

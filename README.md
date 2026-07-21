@@ -11,7 +11,7 @@ Un unico strumento per tutto ciò che riguarda le immagini: template e design dr
 ## Cosa include
 
 - editor Fabric.js con template, livelli, PSD, barcode vettoriali, filigrane
-  creative volontarie, export e presentazioni;
+  creative volontarie, export, presentazioni e command layer serializzabile;
 - AI locale/self-hosted per scontorno, OCR Paddle e Livelli Magici;
 - community visuale con profili, feed, like, commenti, raccolte e messaggi;
 - supporto tracciabile con ticket e risposta utente ↔ team;

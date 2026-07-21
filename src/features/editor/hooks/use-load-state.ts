@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { useEffect, useRef } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
+import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
 import { ensureWorkspace } from "@/features/editor/utils/pages";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
@@ -38,6 +39,7 @@ export const useLoadState = ({
       }
 
       if (!data) {
+        ensureCanvasObjectIds(canvas);
         canvasHistory.current = [
           JSON.stringify(canvas.toJSON(JSON_KEYS)),
         ];
@@ -57,6 +59,7 @@ export const useLoadState = ({
           fallbackWidth || 900,
           fallbackHeight || 1200,
         );
+        ensureCanvasObjectIds(canvas);
         normalizeWatermarkStack(canvas);
         canvas.renderAll();
 

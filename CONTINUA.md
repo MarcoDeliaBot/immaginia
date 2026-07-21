@@ -4330,12 +4330,13 @@ Marco ha fornito i dati legali della società da pubblicare. Inseriti (typecheck
 build verdi, verificati sul reso HTML di /privacy, /termini e footer):
 - **Web Agency S.r.l.s.** — sede legale **Via Roberto Lepetit 19, 00155 Roma (RM)**
   — **P.IVA e C.F. 16018121000** — Cod. Destinatario (SDI) **M5UXCR1** —
-  tel. **06 62279677** — info@immaginia.com.
+  info@immaginia.com. Il telefono inizialmente comunicato era errato ed è
+  stato rimosso da sito e documenti legali nel commit successivo.
 Dove: `legal-content.tsx` §1 Titolare (privacy, IT+EN) con identità completa
 (non più "nel fondo del sito"); §12 Termini "Contatti e dati societari" (IT+EN)
 con anche SDI; footer landing `_landing.html` (rimosso il segnaposto
-`P.IVA IT0000000000`, ora ragione sociale+sede+P.IVA+tel). Da far validare a un
-legale prima del lancio, come da nota nel file.
+`P.IVA IT0000000000`, ora ragione sociale+P.IVA). Da far validare a un legale
+prima del lancio, come da nota nel file.
 
 ## Fatto (21/7, centoventiquattresima) — FILIGRANA CREATIVA, MAI IMPOSTA
 Completato il P2 Watermark come strumento professionale per bozze cliente e
@@ -4366,3 +4367,46 @@ aggiungere alcuna filigrana automatica.
 suite social/supporto/collaborazione **139/139**; typecheck, ESLint, guardia
 privilegi, build normale e build E2E verdi. Prossimo P2 preservato:
 command-layer serializzabile, prerequisito del server MCP.
+
+## Fatto (21/7, centoventicinquesima) — COMMAND LAYER SERIALIZZABILE V1
+
+Completata la fondazione strategica sopra Fabric, senza riscrivere il motore e
+senza eliminare la history snapshot affidabile.
+
+- aggiunto `objectId` a `JSON_KEYS`: ogni oggetto top-level, workspace incluso,
+  riceve un'identità persistente. I progetti vecchi vengono normalizzati al
+  load e i duplicati prodotti da clone/copia ricevono automaticamente un nuovo
+  id, quindi AI e futuro MCP non dipendono da selezione o indice di livello;
+- schema V1 strict e versionato con nove comandi allowlist: select, addText,
+  addShape (rettangolo/ellisse/triangolo/stella), set, move, delete, layer,
+  setBackground e resize. Nessun nome-metodo arbitrario, `eval` o JSON Fabric
+  libero; numeri, colori, proprietà, id e dimensioni sono limitati;
+- batch da 1 a massimo 50 comandi, con origine `ui`, `ai`, `replay` o `mcp`.
+  Al primo errore viene ricaricato lo snapshot iniziale, incluso ordine e
+  selezione; workspace, guide, oggetti bloccati e watermark solo-export sono
+  protetti. Un batch riuscito crea un solo undo e un solo autosave;
+- journal in memoria limitato a 200 ricevute e restituito in copia. Ogni
+  ricevuta contiene batch id, comandi normalizzati, origine, oggetti creati e
+  interessati. `source: mcp` è solo metadato: non apre endpoint e non aggira
+  auth/ownership; il confine per il futuro server è scritto in
+  `docs/COMMAND-LAYER.md`;
+- corretta la semantica delle operazioni composite: `skipSave` ora sopprime
+  davvero anche i PATCH intermedi, non solo i punti di history. Undo/redo
+  persistono esplicitamente lo stato finale senza creare un nuovo punto;
+  anche Importa JSON è ora un'unica transazione invece di un autosave per ogni
+  oggetto caricato;
+- preservata esplicitamente la **V2**: migrare progressivamente le azioni UI
+  manuali nel journal e poi adottare history a comandi con checkpoint snapshot.
+  La V1 è già l'API comune per AI/MCP, ma non viene dichiarata conclusa una
+  migrazione della history che non è ancora avvenuta.
+
+**Verifica dedicata:** command layer **22/22** (id, JSON, batch atomico,
+undo/redo, replay, save/load, proprietà, coordinate, selezione, documenti,
+rollback byte-per-byte, validazione, limite anti-abuso, protezioni e journal).
+Gate editor completo **231/231**: le prime 14 suite e 203 controlli verdi in
+sequenza; il server locale è poi rimasto bloccato per il timeout del processo
+di avvio, non per un'asserzione. Su server fresco gli ultimi onboarding
+**13/13** ed effetti **35/35** sono verdi. Typecheck, ESLint e build produzione
+E2E verdi. La CI remota del blocco Watermark precedente è verde
+(`29851529314`). Prossimo P2 preservato: server MCP autenticato sul command
+layer, senza esporre l'editor direttamente.

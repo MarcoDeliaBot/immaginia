@@ -84,6 +84,14 @@ import { useCanvasEvents } from "@/features/editor/hooks/use-canvas-events";
 import { useLoadState } from "@/features/editor/hooks/use-load-state";
 import { logClientActivity } from "@/lib/activity-client";
 import {
+  EditorCommand,
+  EditorCommandBatch,
+  EditorCommandReceipt,
+  EditorCommandSource,
+  executeEditorCommands,
+} from "@/features/editor/utils/editor-commands";
+import { ensureCanvasObjectIds } from "@/features/editor/utils/object-id";
+import {
   buildWatermark,
   normalizeWatermarkStack,
 } from "@/features/editor/utils/watermark";
@@ -268,6 +276,7 @@ const buildEditor = ({
   canvasHistory,
   historyIndex,
   setHistoryIndex,
+  commandJournalRef,
 }: BuildEditorProps): Editor => {
   const generateSaveOptions = (multiplier = 1) => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
@@ -783,10 +792,15 @@ const buildEditor = ({
 
   const loadJson = (json: string) => {
     const data = JSON.parse(json);
+    const previousSkip = skipSave.current;
+    skipSave.current = true;
 
     canvas.loadFromJSON(data, () => {
       ensureWorkspace(canvas); // paracadute json senza foglio (18/7)
+      ensureCanvasObjectIds(canvas);
       normalizeWatermarkStack(canvas);
+      skipSave.current = previousSkip;
+      save(); // import JSON = un solo passo di history/autosave
       autoZoom();
     });
   };
@@ -1115,7 +1129,40 @@ const buildEditor = ({
     save();
   };
 
+  const executeCommands = (batch: EditorCommandBatch) =>
+    executeEditorCommands(
+      { canvas, save, autoZoom, skipSave, journal: commandJournalRef },
+      batch,
+    ).then((result) => {
+      if (result.ok) {
+        logClientActivity(
+          "editor.commands",
+          undefined,
+          JSON.stringify({
+            batchId: result.batchId,
+            source: result.source,
+            count: result.commands.length,
+          }),
+        );
+      }
+      return result;
+    });
+
+  const executeCommand = (
+    command: EditorCommand,
+    source: EditorCommandSource = "ui",
+  ) =>
+    executeCommands({
+      version: 1,
+      source,
+      commands: [command],
+    });
+
   return {
+    executeCommand,
+    executeCommands,
+    getCommandJournal: () =>
+      JSON.parse(JSON.stringify(commandJournalRef.current)) as EditorCommandReceipt[],
     savePng,
     saveJpg,
     saveSvg,
@@ -3537,6 +3584,9 @@ export const useEditor = ({
   const rulersRef = useRef(true);
   const guidesLockedRef = useRef(false);
   const cropRef = useRef<CropController | null>(null);
+  // Journal V1 in memoria: sopravvive ai re-render del React editor e resta
+  // limitato. È la stessa sequenza serializzabile che useranno AI e MCP.
+  const commandJournalRef = useRef<EditorCommandReceipt[]>([]);
 
   // L'avviso di uscita ("modifiche non salvate") ora vive in editor.tsx,
   // accanto al debounce del salvataggio: solo lì si sa se c'è davvero
@@ -3647,6 +3697,7 @@ export const useEditor = ({
         canvasHistory,
         historyIndex,
         setHistoryIndex,
+        commandJournalRef,
       });
     }
 
@@ -3710,6 +3761,7 @@ export const useEditor = ({
         initialWidth.current || 900,
         initialHeight.current || 1200,
       );
+      ensureCanvasObjectIds(initialCanvas);
 
       // Motore griglia + guide + calamita (#55-#56)
       initGridGuides(initialCanvas, {
