@@ -1183,4 +1183,12 @@ export const el: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Άνοιγμα PSD (ως επίπεδα)",
+  "navbar.openPsd.desc": "Κάθε επίπεδο Photoshop γίνεται ξεχωριστό επεξεργάσιμο αντικείμενο",
+  "navbar.openPsd.loading": "Ανάγνωση επιπέδων PSD…",
+  "navbar.openPsd.done": "Εισήχθησαν {n} επίπεδα από το PSD",
+  "navbar.openPsd.partial": "Εισήχθησαν {n} επίπεδα· παραλείφθηκαν {skipped} μη υποστηριζόμενα επίπεδα",
+  "navbar.openPsd.limit": "Το PSD είναι πολύ μεγάλο ή σύνθετο (έως 50 MB, 8.192 px, 300 επίπεδα)",
+  "navbar.openPsd.unsupported": "Υποστηρίζονται μόνο PSD 8-bit RGB, κλίμακας γκρι ή bitmap",
+  "navbar.openPsd.error": "Δεν ήταν δυνατή η ανάγνωση αυτού του PSD",
 };

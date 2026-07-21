@@ -1183,4 +1183,12 @@ export const et: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Ava PSD (kihtidena)",
+  "navbar.openPsd.desc": "Iga Photoshopi kiht muutub eraldi muudetavaks objektiks",
+  "navbar.openPsd.loading": "PSD-kihtide lugemine…",
+  "navbar.openPsd.done": "PSD-st imporditi {n} kihti",
+  "navbar.openPsd.partial": "Imporditi {n} kihti; {skipped} toetamata kihti jäeti vahele",
+  "navbar.openPsd.limit": "PSD on liiga suur või keerukas (kuni 50 MB, 8192 px, 300 kihti)",
+  "navbar.openPsd.unsupported": "Toetatud on ainult 8-bitised RGB-, hallskaala- või raster-PSD-d",
+  "navbar.openPsd.error": "Seda PSD-d ei õnnestunud lugeda",
 };

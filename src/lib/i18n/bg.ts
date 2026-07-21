@@ -1183,4 +1183,12 @@ export const bg: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Отвори PSD (като слоеве)",
+  "navbar.openPsd.desc": "Всеки слой на Photoshop става отделен редактируем обект",
+  "navbar.openPsd.loading": "Прочитане на PSD слоевете…",
+  "navbar.openPsd.done": "Импортирани са {n} слоя от PSD",
+  "navbar.openPsd.partial": "Импортирани са {n} слоя; пропуснати са {skipped} неподдържани слоя",
+  "navbar.openPsd.limit": "PSD е твърде голям или сложен (до 50 MB, 8192 px, 300 слоя)",
+  "navbar.openPsd.unsupported": "Поддържат се само 8-битови RGB, сиви или bitmap PSD файлове",
+  "navbar.openPsd.error": "Този PSD не може да бъде прочетен",
 };

@@ -1183,4 +1183,12 @@ export const de: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "PSD öffnen (als Ebenen)",
+  "navbar.openPsd.desc": "Jede Photoshop-Ebene wird zu einem separaten bearbeitbaren Objekt",
+  "navbar.openPsd.loading": "PSD-Ebenen werden gelesen…",
+  "navbar.openPsd.done": "{n} Ebenen aus der PSD importiert",
+  "navbar.openPsd.partial": "{n} Ebenen importiert; {skipped} nicht unterstützte Ebenen wurden übersprungen",
+  "navbar.openPsd.limit": "PSD ist zu groß oder komplex (maximal 50 MB, 8.192 px, 300 Ebenen)",
+  "navbar.openPsd.unsupported": "Unterstützt werden nur 8-Bit-PSD in RGB, Graustufen oder Bitmap",
+  "navbar.openPsd.error": "Diese PSD konnte nicht gelesen werden",
 };

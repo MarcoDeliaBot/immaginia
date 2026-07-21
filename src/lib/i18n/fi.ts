@@ -1183,4 +1183,12 @@ export const fi: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Avaa PSD (tasoina)",
+  "navbar.openPsd.desc": "Jokaisesta Photoshop-tasosta tulee erillinen muokattava objekti",
+  "navbar.openPsd.loading": "Luetaan PSD-tasoja…",
+  "navbar.openPsd.done": "PSD-tiedostosta tuotiin {n} tasoa",
+  "navbar.openPsd.partial": "Tuotiin {n} tasoa; {skipped} tasoa, joita ei tueta, ohitettiin",
+  "navbar.openPsd.limit": "PSD on liian suuri tai monimutkainen (enintään 50 Mt, 8 192 px, 300 tasoa)",
+  "navbar.openPsd.unsupported": "Vain 8-bittisiä RGB-, harmaasävy- tai bittikartta-PSD-tiedostoja tuetaan",
+  "navbar.openPsd.error": "PSD-tiedostoa ei voitu lukea",
 };

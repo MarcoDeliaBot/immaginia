@@ -1183,4 +1183,12 @@ export const sl: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Odpri PSD (kot plasti)",
+  "navbar.openPsd.desc": "Vsaka plast Photoshop postane ločen predmet, ki ga je mogoče urejati",
+  "navbar.openPsd.loading": "Branje plasti PSD…",
+  "navbar.openPsd.done": "Iz PSD je bilo uvoženih {n} plasti",
+  "navbar.openPsd.partial": "Uvoženih je bilo {n} plasti; {skipped} nepodprtih plasti je bilo izpuščenih",
+  "navbar.openPsd.limit": "PSD je prevelik ali prezapleten (največ 50 MB, 8.192 px, 300 plasti)",
+  "navbar.openPsd.unsupported": "Podprti so samo 8-bitni PSD RGB, sivinski ali bitmap",
+  "navbar.openPsd.error": "Tega PSD ni bilo mogoče prebrati",
 };

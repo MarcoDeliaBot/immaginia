@@ -1183,4 +1183,12 @@ export const pl: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Otwórz PSD (jako warstwy)",
+  "navbar.openPsd.desc": "Każda warstwa Photoshopa staje się oddzielnym edytowalnym obiektem",
+  "navbar.openPsd.loading": "Odczytywanie warstw PSD…",
+  "navbar.openPsd.done": "Zaimportowano {n} warstw z PSD",
+  "navbar.openPsd.partial": "Zaimportowano {n} warstw; pominięto {skipped} nieobsługiwanych warstw",
+  "navbar.openPsd.limit": "PSD jest zbyt duży lub złożony (maks. 50 MB, 8192 px, 300 warstw)",
+  "navbar.openPsd.unsupported": "Obsługiwane są tylko 8-bitowe PSD RGB, w skali szarości lub bitmapowe",
+  "navbar.openPsd.error": "Nie udało się odczytać tego PSD",
 };

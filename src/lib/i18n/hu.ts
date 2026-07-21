@@ -1183,4 +1183,12 @@ export const hu: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "PSD megnyitása (rétegekként)",
+  "navbar.openPsd.desc": "Minden Photoshop-réteg külön szerkeszthető objektummá válik",
+  "navbar.openPsd.loading": "PSD-rétegek olvasása…",
+  "navbar.openPsd.done": "{n} réteg importálva a PSD-ből",
+  "navbar.openPsd.partial": "{n} réteg importálva; {skipped} nem támogatott réteg kihagyva",
+  "navbar.openPsd.limit": "A PSD túl nagy vagy összetett (legfeljebb 50 MB, 8192 px, 300 réteg)",
+  "navbar.openPsd.unsupported": "Csak 8 bites RGB, szürkeárnyalatos vagy bittérképes PSD támogatott",
+  "navbar.openPsd.error": "A PSD-t nem sikerült beolvasni",
 };

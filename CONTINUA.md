@@ -4,7 +4,7 @@
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
-> aggiunte in en.ts + it.ts, MAI hardcoded.
+> aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ## Cos'è
 **Immaginia** (immaginia.vercel.app → futuro immaginia.com): editor grafico web
@@ -4258,3 +4258,29 @@ landing page. Consegnati 3 documenti (solo doc/studio, nessun codice):
   gratis) in stile brand, con hero+CTA editor, griglia modelli, prosa SEO, FAQ,
   correlati, e box "dietro le quinte SEO" (title/meta/JSON-LD/sitemap).
   Verificato con screenshot. È il template della futura rotta `/modelli/[slug]`.
+
+## Fatto (21/7, centoventiduesima) — IMPORT PSD MULTILIVELLO PRIVACY-FIRST
+Completato il P1 del feature-mining senza cancellare o rinviare il backlog P2/P3.
+
+- aggiunto **Apri PSD (come livelli)** sia nel menu File sia nel comando
+  Importa sempre visibile; testi completi in tutte le 32 lingue;
+- `ag-psd` 31.0.2 verificato MIT e registrato nei third-party notices con le
+  dipendenze transitive; import dinamico, quindi nessun peso nel caricamento
+  iniziale, nessun CDN e nessun upload del file;
+- ogni livello bitmap diventa un'immagine Fabric separata. Restano ordine di
+  Photoshop, coordinate, percorso dei gruppi nel nome, livelli nascosti,
+  opacità anche dei gruppi e blend mode supportati dal canvas;
+- l'intero documento viene adattato e centrato sul foglio corrente senza
+  alterarne le proporzioni; tutti i livelli visibili vengono selezionati e un
+  solo Annulla/Ripeti rimuove o ripristina l'import completo;
+- sicurezza a due passaggi: prima struttura e canali compressi, poi decodifica
+  soltanto dopo i limiti. Massimi: file 50 MB, lato 8192 px, documento 40 Mpx,
+  300 nodi/livelli, 50 Mpx cumulativi e 256 MB di memoria decodificata. PSB,
+  16/32 bit e modalità colore non supportate vengono rifiutati chiaramente;
+- `test-psd-import` genera davvero un PSD con sfondo, gruppo semitrasparente in
+  Multiply e livello nascosto; lo carica dal file picker e verifica pixel,
+  ordine, geometria, JSON, privacy locale, undo/redo e preflight ostile.
+
+**Verifica:** import PSD **19/19**; gate editor completo **173/173**;
+typecheck, ESLint, build normale e build E2E verdi; audit runtime **0
+vulnerabilità**. Il prossimo elemento preservato del piano è P2 barcode.

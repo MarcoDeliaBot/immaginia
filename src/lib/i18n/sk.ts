@@ -1183,4 +1183,12 @@ export const sk: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Otvoriť PSD (ako vrstvy)",
+  "navbar.openPsd.desc": "Každá vrstva Photoshopu sa stane samostatným upraviteľným objektom",
+  "navbar.openPsd.loading": "Načítavajú sa vrstvy PSD…",
+  "navbar.openPsd.done": "Z PSD importovaných {n} vrstiev",
+  "navbar.openPsd.partial": "Importovaných {n} vrstiev; {skipped} nepodporovaných vrstiev bolo vynechaných",
+  "navbar.openPsd.limit": "PSD je príliš veľké alebo zložité (max. 50 MB, 8 192 px, 300 vrstiev)",
+  "navbar.openPsd.unsupported": "Podporované sú iba 8-bitové PSD RGB, v odtieňoch sivej alebo bitmapové",
+  "navbar.openPsd.error": "Tento PSD sa nepodarilo prečítať",
 };

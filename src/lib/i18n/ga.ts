@@ -1183,4 +1183,12 @@ export const ga: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Oscail PSD (mar shraitheanna)",
+  "navbar.openPsd.desc": "Déantar réad ar leith ineagarthóireachta de gach sraith Photoshop",
+  "navbar.openPsd.loading": "Sraitheanna PSD á léamh…",
+  "navbar.openPsd.done": "Iompórtáladh {n} sraith ón PSD",
+  "navbar.openPsd.partial": "Iompórtáladh {n} sraith; fágadh {skipped} sraith gan tacaíocht ar lár",
+  "navbar.openPsd.limit": "Tá an PSD rómhór nó róchasta (uasmhéid 50 MB, 8,192 px, 300 sraith)",
+  "navbar.openPsd.unsupported": "Ní thacaítear ach le PSD 8-giotán RGB, liathscála nó bitmap",
+  "navbar.openPsd.error": "Níorbh fhéidir an PSD sin a léamh",
 };

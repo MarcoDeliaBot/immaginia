@@ -1183,4 +1183,12 @@ export const lt: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Atidaryti PSD (kaip sluoksnius)",
+  "navbar.openPsd.desc": "Kiekvienas „Photoshop“ sluoksnis tampa atskiru redaguojamu objektu",
+  "navbar.openPsd.loading": "Skaitomi PSD sluoksniai…",
+  "navbar.openPsd.done": "Iš PSD importuota sluoksnių: {n}",
+  "navbar.openPsd.partial": "Importuota {n} sluoksnių; praleista nepalaikomų: {skipped}",
+  "navbar.openPsd.limit": "PSD per didelis arba sudėtingas (iki 50 MB, 8192 px, 300 sluoksnių)",
+  "navbar.openPsd.unsupported": "Palaikomi tik 8 bitų RGB, pilkio pustonių arba bitmap PSD",
+  "navbar.openPsd.error": "Nepavyko nuskaityti šio PSD",
 };

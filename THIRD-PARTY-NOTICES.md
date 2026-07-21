@@ -20,3 +20,18 @@ serviti nel bundle dell'applicazione senza ulteriori modifiche.
 Come richiesto dalla licenza, una copia integrale del testo Apache 2.0 è
 disponibile all'indirizzo sopra; questo avviso adempie all'obbligo di
 attribuzione e di indicazione delle modifiche (§4).
+
+## ag-psd 31.0.2 (MIT)
+
+L'importazione locale dei documenti Photoshop usa `ag-psd`, caricato nel
+browser soltanto quando viene scelto un file PSD.
+
+- Repository: https://github.com/Agamnentzar/ag-psd
+- Copyright: Agamnentzar e contributori
+- Licenza: MIT — il testo integrale è incluso in `node_modules/ag-psd/LICENSE`
+- Dipendenze runtime transitive: `base64-js` (MIT) e `pako` (MIT/Zlib)
+
+Immaginia non incorpora codice da vue-fabric-editor: quel progetto ha fornito
+soltanto l'idea di prodotto. Il parser `ag-psd` viene usato tramite la sua API
+pubblica; validazione di sicurezza, conversione in oggetti Fabric, UX e test
+sono implementazioni originali di Immaginia.

@@ -444,6 +444,68 @@ const buildEditor = ({
       });
     });
 
+  // IMPORTA PSD COME LIVELLI RASTER SEPARATI. Il parser pesante e caricato
+  // solo quando serve; posizione, ordine, opacita, visibilita, nome e i blend
+  // mode supportati dal browser restano distinti. L'intero import e un unico
+  // passo di undo, anche quando il PSD contiene centinaia di oggetti.
+  const importPsdAsLayers = async (buffer: ArrayBuffer) => {
+    const { parsePsdForCanvas } = await import(
+      "@/features/editor/utils/psd-import"
+    );
+    const parsed = await parsePsdForCanvas(buffer);
+    const workspace = getWorkspace() as fabric.Rect | undefined;
+    if (!workspace?.width || !workspace?.height) {
+      return { imported: 0, skipped: parsed.layers.length + parsed.skipped };
+    }
+
+    const scale = Math.min(
+      workspace.width / parsed.width,
+      workspace.height / parsed.height,
+    );
+    const baseLeft =
+      (workspace.left ?? 0) + (workspace.width - parsed.width * scale) / 2;
+    const baseTop =
+      (workspace.top ?? 0) + (workspace.height - parsed.height * scale) / 2;
+    const imported = parsed.layers.map((layer) => {
+      const image = new fabric.Image(layer.canvas, {
+        left: baseLeft + layer.left * scale,
+        top: baseTop + layer.top * scale,
+        originX: "left",
+        originY: "top",
+        scaleX: scale,
+        scaleY: scale,
+        opacity: layer.opacity,
+        visible: layer.visible,
+        globalCompositeOperation: layer.composite,
+      });
+      (image as any).label = layer.label;
+      return image;
+    });
+
+    const previousSkip = skipSave.current;
+    const previousTransition = pageTransitionRef.current;
+    skipSave.current = true;
+    pageTransitionRef.current = true;
+    try {
+      imported.forEach((image) => canvas.add(image));
+    } finally {
+      skipSave.current = previousSkip;
+      pageTransitionRef.current = previousTransition;
+    }
+
+    const selectable = imported.filter((image) => image.visible !== false);
+    canvas.discardActiveObject();
+    if (selectable.length > 1) {
+      canvas.setActiveObject(new fabric.ActiveSelection(selectable, { canvas }));
+    } else if (selectable.length === 1) {
+      canvas.setActiveObject(selectable[0]);
+    }
+    canvas.requestRenderAll();
+    save();
+    logClientActivity("import.psd", undefined, `${imported.length} layers`);
+    return { imported: imported.length, skipped: parsed.skipped };
+  };
+
   // COPIA/INCOLLA STILE (menu destro V2): pennello formato. Copia aspetto
   // (fill anche gradiente, bordo, opacità, tipografia) e lo applica alla
   // selezione. Clipboard sullo window (sopravvive ai re-render).
@@ -1051,6 +1113,7 @@ const buildEditor = ({
     setImageAsBackground,
     applyGradientFill,
     importSvgAsLayers,
+    importPsdAsLayers,
     copyStyle,
     pasteStyle,
     startShapeCrop,

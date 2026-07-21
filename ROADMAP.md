@@ -23,8 +23,8 @@
 ## 📊 CRUSCOTTO STATO (19/7) — dove siamo, a colpo d'occhio
 
 **In una riga:** editor completo e **LIVE** su www.immaginia.com. Da chiudere:
-l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
-4), lo Studio Video verso CapCut e la piattaforma (Fase 5). Dashboard Fase 2 ✅.
+l'attivazione delle chiavi (M2), le magie AI (Fase 4), lo Studio Video verso
+CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
@@ -89,7 +89,7 @@ l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
   risposta via email dal pannello (dopo SMTP).
 
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
-- **Piano feature-mining (accettato)**: [P1] **Import PSD**, [P2] barcode,
+- **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, [P2] barcode,
   [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
@@ -262,7 +262,7 @@ micro-transizioni: già diffuse (150-200ms)
   e persistente; l'elemento resta sul canvas e nel JSON ma viene escluso da
   PNG/JPG/SVG/PDF/PPTX. Il controllo vale per immagini, testi e forme. Test
   permanente `test-fx` **35/35**, ora incluso nel gate editor/CI; gate editor
-  complessivo **154 verifiche**.
+  complessivo **173 verifiche** (incluso import PSD 19/19).
 - ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
   estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
   SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su
@@ -559,13 +559,15 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
    può appoggiarsi a una lib con licenza diversa).
 
 **⬜ DA vue-fabric-editor (miniera immediata, in ordine di priorità):**
-- ⬜ **[P1] IMPORT PSD** — il prossimo passo ad alto impatto. Apre la porta
-  a chi migra da Photoshop (noi importiamo solo SVG). Come: guardare come
-  lo fa vue-fabric-editor, portare l'algoritmo parse-PSD → livelli →
-  oggetti fabric (immagini/testi/forme come layer veri, come già facciamo
-  per SVG in importSvgAsLayers). Librerie tipiche: `ag-psd` (MIT) o
-  `psd.js` (MIT) — VERIFICARE licenza esatta prima di aggiungerle. Self-
-  host, nessun CDN. Test: PSD reale multi-layer → ogni layer un oggetto.
+- ✅ **[P1] IMPORT PSD (21/7)** — completato con `ag-psd` 31.0.2 (MIT),
+  dipendenza locale caricata in un chunk lazy: nessun CDN e nessun upload.
+  Ogni livello raster diventa un oggetto Fabric distinto; conservati ordine,
+  coordinate, nomi/percorso gruppi, visibilità, opacità cumulata e blend mode
+  compatibili. Un import = un solo undo. Preflight a due passaggi contro file
+  ostili (50 MB, lato 8192 px, 40 Mpx documento, 300 nodi, tetto memoria
+  256 MB); PSD RGB/grayscale/bitmap a 8 bit, PSB/16 bit esclusi con messaggio
+  esplicito. UI completa in 32 lingue. Test reale generato con tre livelli,
+  gruppo e livello nascosto: `test-psd-import` **19/19**.
 - ⬜ **[P2] CODICI A BARRE (barcode)** — abbiamo il QR (rail.qr), manca il
   barcode (EAN-13, Code128, UPC…). Libreria: `jsbarcode` (MIT). Affianca
   il generatore QR nello stesso pannello.

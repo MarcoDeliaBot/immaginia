@@ -1183,4 +1183,12 @@ export const mt: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Iftaħ PSD (bħala saffi)",
+  "navbar.openPsd.desc": "Kull saff ta' Photoshop isir oġġett separat li jista' jiġi editjat",
+  "navbar.openPsd.loading": "Qed jinqraw is-saffi tal-PSD…",
+  "navbar.openPsd.done": "{n} saffi importati mill-PSD",
+  "navbar.openPsd.partial": "Ġew importati {n} saffi; inqabżu {skipped} saffi mhux appoġġjati",
+  "navbar.openPsd.limit": "Il-PSD huwa kbir jew kumpless wisq (massimu 50 MB, 8,192 px, 300 saff)",
+  "navbar.openPsd.unsupported": "Huma appoġġjati biss PSD RGB, grayscale jew bitmap ta' 8 bit",
+  "navbar.openPsd.error": "Ma stajtx naqra dak il-PSD",
 };

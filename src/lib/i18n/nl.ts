@@ -1183,4 +1183,12 @@ export const nl: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "PSD openen (als lagen)",
+  "navbar.openPsd.desc": "Elke Photoshop-laag wordt een afzonderlijk bewerkbaar object",
+  "navbar.openPsd.loading": "PSD-lagen lezen…",
+  "navbar.openPsd.done": "{n} lagen uit de PSD geïmporteerd",
+  "navbar.openPsd.partial": "{n} lagen geïmporteerd; {skipped} niet-ondersteunde lagen zijn overgeslagen",
+  "navbar.openPsd.limit": "PSD is te groot of complex (maximaal 50 MB, 8.192 px, 300 lagen)",
+  "navbar.openPsd.unsupported": "Alleen 8-bits RGB-, grijswaarden- of bitmap-PSD wordt ondersteund",
+  "navbar.openPsd.error": "Kon die PSD niet lezen",
 };

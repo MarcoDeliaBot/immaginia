@@ -1183,4 +1183,12 @@ export const sv: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Öppna PSD (som lager)",
+  "navbar.openPsd.desc": "Varje Photoshop-lager blir ett separat redigerbart objekt",
+  "navbar.openPsd.loading": "Läser PSD-lager…",
+  "navbar.openPsd.done": "{n} lager importerades från PSD-filen",
+  "navbar.openPsd.partial": "{n} lager importerades; {skipped} lager som inte stöds hoppades över",
+  "navbar.openPsd.limit": "PSD-filen är för stor eller komplex (högst 50 MB, 8 192 px, 300 lager)",
+  "navbar.openPsd.unsupported": "Endast 8-bitars PSD i RGB, gråskala eller bitmapp stöds",
+  "navbar.openPsd.error": "Kunde inte läsa den PSD-filen",
 };

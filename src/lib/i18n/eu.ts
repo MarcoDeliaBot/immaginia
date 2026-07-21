@@ -1183,4 +1183,12 @@ export const eu: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Ireki PSD (geruza gisa)",
+  "navbar.openPsd.desc": "Photoshopeko geruza bakoitza objektu bereizi eta editagarri bihurtzen da",
+  "navbar.openPsd.loading": "PSD geruzak irakurtzen…",
+  "navbar.openPsd.done": "{n} geruza inportatu dira PSDtik",
+  "navbar.openPsd.partial": "{n} geruza inportatu dira; onartzen ez diren {skipped} geruza baztertu dira",
+  "navbar.openPsd.limit": "PSD handiegia edo konplexuegia da (gehienez 50 MB, 8.192 px, 300 geruza)",
+  "navbar.openPsd.unsupported": "8 biteko RGB, gris-eskala edo bitmap PSDak bakarrik onartzen dira",
+  "navbar.openPsd.error": "Ezin izan da PSD hori irakurri",
 };

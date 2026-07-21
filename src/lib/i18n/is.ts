@@ -1183,4 +1183,12 @@ export const is: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Opna PSD (sem lög)",
+  "navbar.openPsd.desc": "Hvert Photoshop-lag verður að sjálfstæðum breytanlegum hlut",
+  "navbar.openPsd.loading": "Les PSD-lög…",
+  "navbar.openPsd.done": "{n} lög flutt inn úr PSD",
+  "navbar.openPsd.partial": "{n} lög flutt inn; {skipped} óstuddum lögum var sleppt",
+  "navbar.openPsd.limit": "PSD-skráin er of stór eða flókin (hámark 50 MB, 8.192 px, 300 lög)",
+  "navbar.openPsd.unsupported": "Aðeins 8-bita RGB-, grátóna- eða bitmap-PSD er stutt",
+  "navbar.openPsd.error": "Tókst ekki að lesa þetta PSD",
 };

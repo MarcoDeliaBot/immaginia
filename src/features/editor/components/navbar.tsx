@@ -16,6 +16,7 @@ import {
   FileText,
   Globe,
   Link2,
+  Layers3,
   Loader,
   MessageSquareHeart,
   MousePointerClick,
@@ -322,6 +323,54 @@ export const Navbar = ({
     input.click();
   };
 
+  // Import PSD multilivello: il file resta nel browser. Il parser viene
+  // scaricato solo al primo utilizzo e applica limiti rigidi prima di
+  // decodificare i bitmap dichiarati dal documento.
+  const openPsdPicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".psd,image/vnd.adobe.photoshop";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file || !editor) return;
+      const toastId = toast.loading(t("navbar.openPsd.loading"));
+      try {
+        // Stesso limite applicato nel parser: evita anche di caricare il chunk
+        // PSD per un file che sappiamo gia essere troppo grande.
+        if (file.size > 50 * 1024 * 1024) {
+          const error = new Error("file-too-large");
+          (error as any).code = "file-too-large";
+          throw error;
+        }
+        const result = await editor.importPsdAsLayers(await file.arrayBuffer());
+        if (result.skipped > 0) {
+          toast.success(
+            t("navbar.openPsd.partial", {
+              n: result.imported,
+              skipped: result.skipped,
+            }),
+            { id: toastId },
+          );
+        } else {
+          toast.success(t("navbar.openPsd.done", { n: result.imported }), {
+            id: toastId,
+          });
+        }
+      } catch (error) {
+        console.error("PSD import failed", error);
+        const code = (error as { code?: string })?.code;
+        const key =
+          code === "file-too-large" || code === "too-complex"
+            ? "navbar.openPsd.limit"
+            : code === "unsupported"
+              ? "navbar.openPsd.unsupported"
+              : "navbar.openPsd.error";
+        toast.error(t(key), { id: toastId });
+      }
+    };
+    input.click();
+  };
+
   const { openFilePicker } = useFilePicker({
     accept: ".json",
     onFilesSuccessfullySelected: ({ plainFiles }: any) => {
@@ -399,6 +448,14 @@ export const Navbar = ({
               description={t("navbar.openSvg.desc")}
               onClick={() => openSvgPicker()}
             />
+            <MenuRow
+              icon={Layers3}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("navbar.openPsd")}
+              description={t("navbar.openPsd.desc")}
+              onClick={() => openPsdPicker()}
+            />
             <DropdownMenuSeparator />
             {/* Feedback online (Marco 18-19/7) */}
             <MenuRow
@@ -448,6 +505,15 @@ export const Navbar = ({
               title={t("navbar.openSvg")}
               description={t("navbar.openSvg.desc")}
               onClick={() => openSvgPicker()}
+            />
+            <MenuRow
+              testId="navbar-import-psd"
+              icon={Layers3}
+              bg="bg-sky-100"
+              fg="text-sky-700"
+              title={t("navbar.openPsd")}
+              description={t("navbar.openPsd.desc")}
+              onClick={() => openPsdPicker()}
             />
             <MenuRow
               testId="navbar-import-pdf"

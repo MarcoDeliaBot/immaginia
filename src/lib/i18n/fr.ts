@@ -1180,4 +1180,12 @@ export const fr: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Ouvrir un PSD (comme calques)",
+  "navbar.openPsd.desc": "Chaque calque Photoshop devient un objet séparé et modifiable",
+  "navbar.openPsd.loading": "Lecture des calques du PSD…",
+  "navbar.openPsd.done": "{n} calques importés depuis le PSD",
+  "navbar.openPsd.partial": "{n} calques importés ; {skipped} calques non pris en charge ont été ignorés",
+  "navbar.openPsd.limit": "PSD trop volumineux ou complexe (maximum 50 Mo, 8 192 px, 300 calques)",
+  "navbar.openPsd.unsupported": "Seuls les PSD RVB, niveaux de gris ou bitmap 8 bits sont pris en charge",
+  "navbar.openPsd.error": "Impossible de lire ce PSD",
 };

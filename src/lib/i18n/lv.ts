@@ -1183,4 +1183,12 @@ export const lv: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Atvērt PSD (kā slāņus)",
+  "navbar.openPsd.desc": "Katrs Photoshop slānis kļūst par atsevišķu rediģējamu objektu",
+  "navbar.openPsd.loading": "PSD slāņu lasīšana…",
+  "navbar.openPsd.done": "No PSD importēti {n} slāņi",
+  "navbar.openPsd.partial": "Importēti {n} slāņi; izlaisti {skipped} neatbalstīti slāņi",
+  "navbar.openPsd.limit": "PSD ir pārāk liels vai sarežģīts (ne vairāk kā 50 MB, 8192 px, 300 slāņu)",
+  "navbar.openPsd.unsupported": "Tiek atbalstīti tikai 8 bitu RGB, pelēktoņu vai bitmap PSD",
+  "navbar.openPsd.error": "Neizdevās nolasīt šo PSD",
 };

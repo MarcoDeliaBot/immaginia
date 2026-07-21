@@ -332,6 +332,10 @@ export interface Editor {
   setImageAsBackground: () => boolean;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
   importSvgAsLayers: (svgText: string) => Promise<number>;
+  importPsdAsLayers: (buffer: ArrayBuffer) => Promise<{
+    imported: number;
+    skipped: number;
+  }>;
   copyStyle: () => boolean;
   pasteStyle: () => boolean;
   startShapeCrop: () => boolean;

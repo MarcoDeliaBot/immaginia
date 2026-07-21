@@ -1183,4 +1183,12 @@ export const pt: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Abrir PSD (como camadas)",
+  "navbar.openPsd.desc": "Cada camada do Photoshop torna-se um objeto separado e editável",
+  "navbar.openPsd.loading": "A ler as camadas do PSD…",
+  "navbar.openPsd.done": "{n} camadas importadas do PSD",
+  "navbar.openPsd.partial": "{n} camadas importadas; {skipped} camadas não suportadas foram ignoradas",
+  "navbar.openPsd.limit": "PSD demasiado grande ou complexo (máximo 50 MB, 8.192 px, 300 camadas)",
+  "navbar.openPsd.unsupported": "Apenas PSD RGB, tons de cinzento ou bitmap de 8 bits são suportados",
+  "navbar.openPsd.error": "Não foi possível ler esse PSD",
 };

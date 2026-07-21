@@ -1183,4 +1183,12 @@ export const uk: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Відкрити PSD (як шари)",
+  "navbar.openPsd.desc": "Кожен шар Photoshop стає окремим редагованим об'єктом",
+  "navbar.openPsd.loading": "Читання шарів PSD…",
+  "navbar.openPsd.done": "Імпортовано шарів із PSD: {n}",
+  "navbar.openPsd.partial": "Імпортовано {n} шарів; пропущено непідтримуваних: {skipped}",
+  "navbar.openPsd.limit": "PSD завеликий або складний (до 50 МБ, 8192 пікс., 300 шарів)",
+  "navbar.openPsd.unsupported": "Підтримуються лише 8-бітні PSD RGB, у відтінках сірого або Bitmap",
+  "navbar.openPsd.error": "Не вдалося прочитати цей PSD",
 };

@@ -1180,4 +1180,12 @@ export const sq: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Hap PSD (si shtresa)",
+  "navbar.openPsd.desc": "Çdo shtresë Photoshop bëhet objekt i veçantë dhe i redaktueshëm",
+  "navbar.openPsd.loading": "Po lexohen shtresat PSD…",
+  "navbar.openPsd.done": "{n} shtresa u importuan nga PSD-ja",
+  "navbar.openPsd.partial": "U importuan {n} shtresa; u anashkaluan {skipped} shtresa të pambështetura",
+  "navbar.openPsd.limit": "PSD-ja është shumë e madhe ose e ndërlikuar (maksimumi 50 MB, 8 192 px, 300 shtresa)",
+  "navbar.openPsd.unsupported": "Mbështeten vetëm PSD 8-bit RGB, gri ose bitmap",
+  "navbar.openPsd.error": "PSD-ja nuk mund të lexohej",
 };

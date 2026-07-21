@@ -1183,4 +1183,12 @@ export const ro: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Deschide PSD (ca straturi)",
+  "navbar.openPsd.desc": "Fiecare strat Photoshop devine un obiect separat și editabil",
+  "navbar.openPsd.loading": "Se citesc straturile PSD…",
+  "navbar.openPsd.done": "{n} straturi importate din PSD",
+  "navbar.openPsd.partial": "S-au importat {n} straturi; {skipped} straturi neacceptate au fost omise",
+  "navbar.openPsd.limit": "PSD prea mare sau complex (maximum 50 MB, 8.192 px, 300 de straturi)",
+  "navbar.openPsd.unsupported": "Sunt acceptate doar fișiere PSD RGB, tonuri de gri sau bitmap pe 8 biți",
+  "navbar.openPsd.error": "Nu s-a putut citi acel PSD",
 };

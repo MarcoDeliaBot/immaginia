@@ -1183,4 +1183,12 @@ export const hr: Record<TranslationKey, string> = {
   "collab.restored": "Version restored",
   "collab.error": "Collaboration data is temporarily unavailable.",
   "collab.manage": "Manage review and versions",
+  "navbar.openPsd": "Otvori PSD (kao slojeve)",
+  "navbar.openPsd.desc": "Svaki Photoshop sloj postaje zaseban objekt koji se može uređivati",
+  "navbar.openPsd.loading": "Čitanje PSD slojeva…",
+  "navbar.openPsd.done": "Iz PSD-a je uvezeno {n} slojeva",
+  "navbar.openPsd.partial": "Uvezeno je {n} slojeva; preskočeno je {skipped} nepodržanih slojeva",
+  "navbar.openPsd.limit": "PSD je prevelik ili presložen (najviše 50 MB, 8.192 px, 300 slojeva)",
+  "navbar.openPsd.unsupported": "Podržani su samo 8-bitni RGB, sivi ili bitmap PSD-ovi",
+  "navbar.openPsd.error": "Nije moguće pročitati taj PSD",
 };
