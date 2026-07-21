@@ -48,3 +48,13 @@ esce con codice ≠ 0 se qualcosa fallisce.
 - Sono nati in un sandbox dove il DB Neon non era raggiungibile: per questo
   mockano le API. In locale, con un vero `.env`, puoi anche testare contro
   dati veri, ma valuta di usare un branch di sviluppo del DB su Neon.
+
+## Gate permanenti
+
+- `npm run test:e2e:social`: social, supporto, collaborazione, sicurezza e
+  recupero errori (**139 verifiche**).
+- `npm run test:e2e:editor-color`: editor completo (**154 verifiche**), inclusi
+  Livelli Magici 46/46 ed Effetti immagine V2 35/35.
+- `npm run check`: typecheck, ESLint, blindatura privilegi template 5/5 e build
+  di produzione. `NEXT_PUBLIC_E2E=true` abilita le sole route-arnese nel build
+  della CI; il deploy normale continua a rispondere 404.

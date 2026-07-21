@@ -862,6 +862,14 @@ export const ru: Record<TranslationKey, string> = {
   "fx.dot": "Точки",
   "fx.glitch": "Глитч ТВ",
   "fx.amount": "Интенсивность",
+  "fx.crossCut": "Cross Cut",
+  "fx.linocut": "Linocut",
+  "fx.outliner": "Outliner",
+  "fx.liquid": "Liquid",
+  "fx.shifter": "Shifter",
+  "fx.pixelize": "Pixelize",
+  "fx.showInExport": "Show in export",
+  "fx.showInExportHelp": "Turn it off to keep editing this element without downloading it.",
 
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Дизайн экспортирован ({fmt})",

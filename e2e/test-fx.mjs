@@ -1,6 +1,7 @@
-// Test Effetti immagine V2 (#170): posterize / halftone / dot / glitch
-// con anteprime live, slider intensità, persistenza JSON, regressione adjust.
+// Test Effetti immagine V2 (#170): 10 effetti artistici + nessuno,
+// anteprime live, intensità, persistenza, regolazioni e visibilità export.
 import { chromium } from "playwright";
+import { readFile } from "node:fs/promises";
 
 const ok = [];
 const ko = [];
@@ -68,7 +69,7 @@ await page.waitForTimeout(700);
 check(await page.evaluate(() => (window).__ed.canvas.getActiveObject() === (window).__fxImg),
   "immagine selezionata col click reale");
 
-console.log("— 2) sezione Effetti con 5 anteprime live —");
+console.log("— 2) sezione Effetti con 11 anteprime live —");
 const sec = page.locator('[data-testid="fx-section"]');
 check(await sec.isVisible().catch(() => false), "fx-section visibile nel pannello");
 await page.waitForTimeout(500);
@@ -80,9 +81,9 @@ const thumbs = await page.evaluate(() => {
     len: b.querySelector("img")?.src?.length ?? 0,
   }));
 });
-check(thumbs.length === 5, `5 card effetto (trovate ${thumbs.length}: ${thumbs.map(t => t.fx).join(",")})`);
+check(thumbs.length === 11, `11 card effetto (trovate ${thumbs.length}: ${thumbs.map(t => t.fx).join(",")})`);
 check(thumbs.every((t) => t.len > 300), "tutte le anteprime hanno un dataURL reale");
-check(new Set(thumbs.map((t) => t.src)).size === 5, "le 5 anteprime sono tutte DIVERSE tra loro");
+check(new Set(thumbs.map((t) => t.src)).size === 11, "le 11 anteprime sono tutte DIVERSE tra loro");
 
 // helper: statistiche pixel dell'elemento filtrato dell'immagine attiva
 const pixelStats = () => page.evaluate(() => {
@@ -159,7 +160,32 @@ await page.waitForTimeout(500);
 const fx9 = await page.evaluate(() => (window).__ed.getImageFx());
 check(fx9.type === "glitch" && fx9.amount === 9, `intensità digitata: ${fx9.amount} (atteso 9)`);
 
-console.log("— 7) PERSISTENZA: toJSON + loadJson —");
+console.log("— 7) SECONDA INFORNATA: 6 nuovi effetti reali —");
+const newFxFrames = [];
+for (const type of ["cross-cut", "linocut", "outliner", "liquid", "shifter", "pixelize"]) {
+  await page.locator(`button[data-fx="${type}"]`).click();
+  await page.waitForTimeout(350);
+  const frame = await page.evaluate(() => {
+    const o = (window).__ed.canvas.getActiveObject();
+    const el = o._element;
+    const cv = document.createElement("canvas");
+    cv.width = el.width;
+    cv.height = el.height;
+    cv.getContext("2d").drawImage(el, 0, 0);
+    return { type: (window).__ed.getImageFx().type, data: cv.toDataURL() };
+  });
+  check(frame.type === type, `${type}: filtro applicato e leggibile dall'editor`);
+  newFxFrames.push(frame.data);
+}
+check(new Set(newFxFrames).size === 6, "i 6 nuovi effetti producono sei rese distinte");
+
+await page.locator('button[data-fx="outliner"]').click();
+await page.waitForTimeout(350);
+const outline = await pixelStats();
+check(outline.bwPct > 0.9 && outline.whitePct > 0.45,
+  `outliner produce contorni B/N leggibili (B/N ${(outline.bwPct * 100).toFixed(1)}%)`);
+
+console.log("— 8) PERSISTENZA: toJSON + loadJson —");
 await page.locator('button[data-fx="posterize"]').click();
 await page.waitForTimeout(500);
 const saved = await page.evaluate(() => {
@@ -197,18 +223,96 @@ check(reloaded.found && reloaded.fxType === "posterize", "dopo loadJson la prop 
 check(reloaded.hasFilter, "dopo loadJson il filtro ImmPosterize è nella catena");
 check(reloaded.rLevels <= 16, `dopo loadJson i pixel sono ANCORA posterizzati (livelli R: ${reloaded.rLevels})`);
 
-console.log("— 8) REGRESSIONE: fx + regolazioni convivono —");
-// riseleziono l'immagine ricaricata con click reale
-const pt2 = await page.evaluate(() => {
+console.log("— 9) MOSTRA NELL'EXPORT: persiste e cambia il file, non il canvas —");
+const selectReloadedImage = async () => {
+  const point = await page.evaluate(() => {
+    const c = (window).__ed.canvas;
+    const o = c.getObjects().find((x) => x.type === "image" && (x).fx);
+    const ctr = o.getCenterPoint();
+    const v = c.viewportTransform;
+    const rect = c.upperCanvasEl.getBoundingClientRect();
+    return { x: rect.left + ctr.x * v[0] + v[4], y: rect.top + ctr.y * v[3] + v[5] };
+  });
+  await page.mouse.click(point.x, point.y);
+  await page.waitForTimeout(450);
+};
+
+await selectReloadedImage();
+const exportSwitch = page.locator('[data-testid="fx-show-in-export"]');
+check(await exportSwitch.getAttribute("aria-checked") === "true", "gli elementi sono inclusi nell'export per default");
+await exportSwitch.click();
+await page.waitForTimeout(250);
+check((await page.evaluate(() => (window).__ed.getShowInExport())) === false,
+  "lo switch disattiva l'elemento soltanto per l'export");
+const hiddenJson = await page.evaluate(() => {
   const c = (window).__ed.canvas;
-  const o = c.getObjects().find((x) => x.type === "image" && (x).fx);
-  const ctr = o.getCenterPoint();
-  const v = c.viewportTransform;
-  const rect = c.upperCanvasEl.getBoundingClientRect();
-  return { x: rect.left + ctr.x * v[0] + v[4], y: rect.top + ctr.y * v[3] + v[5] };
+  const json = c.toJSON(["name", "fx", "showInExport"]);
+  const image = json.objects.find((o) => o.type === "image" && o.fx);
+  return { json: JSON.stringify(json), stored: image?.showInExport, visible: image?.visible !== false };
 });
-await page.mouse.click(pt2.x, pt2.y);
-await page.waitForTimeout(600);
+check(hiddenJson.stored === false && hiddenJson.visible, "la scelta persiste senza nascondere l'oggetto nell'editor");
+
+const exportStats = async (name) => {
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.evaluate((fileName) => (window).__ed.savePng(fileName), name),
+  ]);
+  const filePath = await download.path();
+  const png = await readFile(filePath);
+  return page.evaluate(async (base64) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${base64}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext("2d");
+    context.drawImage(image, 0, 0);
+    const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
+    let nonWhite = 0;
+    let samples = 0;
+    for (let i = 0; i < pixels.length; i += 64) {
+      if (pixels[i] < 245 || pixels[i + 1] < 245 || pixels[i + 2] < 245) nonWhite++;
+      samples++;
+    }
+    return {
+      center: [...context.getImageData(Math.floor(canvas.width / 2), Math.floor(canvas.height / 2), 1, 1).data],
+      nonWhitePct: nonWhite / samples,
+    };
+  }, png.toString("base64"));
+};
+
+const hiddenExport = await exportStats("fx-hidden");
+check(hiddenExport.nonWhitePct < 0.02,
+  `disattivato: il file mostra soltanto foglio e bordo (${(hiddenExport.nonWhitePct * 100).toFixed(2)}% non bianco)`);
+
+await page.evaluate((json) => (window).__ed.loadJson(json), hiddenJson.json);
+await page.waitForTimeout(1800);
+await selectReloadedImage();
+check((await page.evaluate(() => (window).__ed.getShowInExport())) === false,
+  "la scelta Mostra nell'export sopravvive al reload JSON");
+await page.locator('[data-testid="fx-show-in-export"]').click();
+await page.waitForTimeout(250);
+const visibleExport = await exportStats("fx-visible");
+check(visibleExport.nonWhitePct > 0.05 && visibleExport.nonWhitePct > hiddenExport.nonWhitePct * 5,
+  `riattivato: l'immagine torna nel file (${(visibleExport.nonWhitePct * 100).toFixed(1)}% non bianco)`);
+
+console.log("— 10) IL CONTROLLO VALE PER OGNI ELEMENTO —");
+await page.evaluate(() => (window).__ed.addRectangle());
+await page.waitForTimeout(350);
+check((await page.evaluate(() => (window).__ed.canvas.getActiveObject()?.type)) === "rect",
+  "una forma espone lo stesso controllo di esportazione");
+await page.locator('[data-testid="fx-show-in-export"]').click();
+check((await page.evaluate(() => (window).__ed.canvas.getActiveObject()?.showInExport)) === false,
+  "anche una forma può restare modificabile ma fuori dall'export");
+await page.evaluate(() => {
+  const canvas = (window).__ed.canvas;
+  canvas.remove(canvas.getActiveObject());
+  canvas.requestRenderAll();
+});
+await selectReloadedImage();
+
+console.log("— 11) REGRESSIONE: fx + regolazioni convivono —");
 await page.evaluate(() => (window).__ed.changeImageAdjust({ brightness: 0.16 }));
 await page.waitForTimeout(500);
 const combo = await page.evaluate(() => {
@@ -220,10 +324,12 @@ check(combo.types.some((t) => t.toLowerCase().includes("brightness")) && combo.t
   `brightness + fx nella stessa catena (${combo.types.join(", ")})`);
 check(combo.fx === "posterize", "fx sopravvive alla regolazione");
 
-// screenshot finale col pannello aperto sul glitch (più fotogenico)
+// Screenshot opzionale per ispezione manuale, mai scritto durante la CI.
 await page.locator('button[data-fx="glitch"]').click();
 await page.waitForTimeout(800);
-await page.screenshot({ path: "/root/progetto-canva/fx-final.png" });
+if (process.env.E2E_SCREENSHOT) {
+  await page.screenshot({ path: process.env.E2E_SCREENSHOT });
+}
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

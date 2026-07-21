@@ -43,6 +43,7 @@ const toPptxColor = (fill: unknown): string | null => {
 /** Un textbox di primo livello è "estraibile" come testo PowerPoint vero? */
 const isEditableText = (o: fabric.Object): boolean => {
   if (o.type !== "textbox") return false;
+  if ((o as any).showInExport === false) return false;
   const angle = ((o.angle ?? 0) % 360 + 360) % 360;
   if (angle > 0.5 && angle < 359.5) return false;
   if ((o as any).textEffect) return false;
@@ -89,7 +90,15 @@ export async function exportPagesToPptx(opts: {
     const wsH = ws.getScaledHeight();
 
     const texts = sc.getObjects().filter(isEditableText) as fabric.Textbox[];
-    texts.forEach((t) => t.set({ visible: false }));
+    const hiddenFromExport = sc.getObjects().filter(
+      (o) =>
+        (o as any).showInExport === false ||
+        (o as any).name === "note" ||
+        (o as any).name === "guide",
+    );
+    [...new Set<fabric.Object>([...texts, ...hiddenFromExport])].forEach((o) =>
+      o.set({ visible: false }),
+    );
     sc.renderAll();
     const bg = sc.toDataURL({
       left: wsLeft,

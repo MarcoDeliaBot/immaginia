@@ -55,7 +55,9 @@ export const JSON_KEYS = [
   "rx",
   "ry",
   // Effetti immagine V2 (Marco 19/7)
-  "fx"
+  "fx",
+  // L'oggetto resta modificabile ma può essere escluso dagli export finali.
+  "showInExport",
 ];
 
 export const filters = [
@@ -519,6 +521,8 @@ export interface Editor {
     type: import("@/features/editor/utils/fx-core").FxType;
     amount: number;
   };
+  setShowInExport: (visible: boolean) => void;
+  getShowInExport: () => boolean;
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;

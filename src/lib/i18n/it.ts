@@ -865,6 +865,14 @@ export const it: Record<TranslationKey, string> = {
   "fx.dot": "Puntini",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensità",
+  "fx.crossCut": "Incisione",
+  "fx.linocut": "Linoleografia",
+  "fx.outliner": "Contorni",
+  "fx.liquid": "Liquido",
+  "fx.shifter": "Spostamento",
+  "fx.pixelize": "Pixel",
+  "fx.showInExport": "Mostra nell'esportazione",
+  "fx.showInExportHelp": "Disattivalo per continuare a modificare l'elemento senza scaricarlo.",
 
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Design esportato ({fmt})",

@@ -68,9 +68,9 @@ l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
 - **✅ Fase 3 · Polish editor chiusa (21/7)**: skeleton, empty-state, tooltip
   scorciatoie, librerie icone, **onboarding guidato di 30s** e scoperta
   progressiva non invasiva di Livelli Magici, Rimuovi sfondo e Gomma Magica.
-- **Fase 4 · Magie AI**: *Effetti immagine V2* — fatti 4 (posterize, retino,
-  puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
-  Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
+- **Fase 4 · Magie AI**: **Effetti immagine V2 completati** — 10 effetti
+  originali (inclusi Cross Cut, Linocut, Outliner, Liquid, Shifter e Pixelize)
+  + controllo persistente "Mostra nell'export". *Da validare sul live*
   (in sandbox mancano le chiavi): Magic Switch traduzione, copertina AI dei
   deck, generatore immagini e multi-pagina end-to-end. ✅ Apri PDF ora è
   self-hosted e verificato con rendering reale a due pagine.
@@ -156,7 +156,7 @@ testi, QR, i18n, presentazioni AI con PPTX vero e modalità presentatore.
 Login Google/GitHub + Stripe + email + ~~dominio~~ ✅ **www.immaginia.com LIVE (18/7)**.
 
 **M3 — Esperienza utente da prodotto vero** → 🟡 *in corso (il percorso in 5 fasi)*
-Fasi 1-2 ✅ · Fasi 3-4 a seguire.
+Fasi 1-3 ✅ · Fase 4 in corso.
 
 **M4 — Vantaggio competitivo (le "magie" + fabbrica)** → ⬜
 Gomma Magica vera, Livelli Magici V2, fabbrica template n8n.
@@ -246,7 +246,7 @@ micro-transizioni: già diffuse (150-200ms)
 - ✅ **Stile immagine** (18/7, ispirato a ShadowImageView Apache-2.0):
   angoli arrotondati + ombra morbida/COLORATA (dal colore dominante)/intensa,
   con blur/distanza/colore personalizzabili. Serializzato nativamente.
-- 🔶 **EFFETTI IMMAGINE V2** (ispirazione IMG.LY CE.SDK — 19/7, Marco). ⚠️ Il
+- ✅ **EFFETTI IMMAGINE V2 COMPLETI** (21/7; ispirazione IMG.LY CE.SDK). ⚠️ Il
   loro SDK è PROPRIETARIO a pagamento + demo AGPL → SOLO ispirazione, MAI
   codice/dipendenza (dettagli in CONTINUA → Bottino). Ma gli effetti sono
   algoritmi liberi: RICREARLI da zero con canvas/WebGL nostro.
@@ -255,10 +255,14 @@ micro-transizioni: già diffuse (150-200ms)
   custom, ANTEPRIME LIVE dalla miniatura reale nel pannello proprietà,
   intensità 1..10 digitabile, persistenza JSON (prop `fx`), convivono
   con regolazioni e preset. Glitch deterministico (stesso frame al load).
-  ⬜ Restano: Cross Cut, Linocut, Outliner (contorni), Liquid, Shifter,
-  Pixelize dedicato (già abbiamo pixelate fabric). Anche: "Show in
-  Export" come toggle per pagina/elemento (base: excludeFromExport già usato
-  per guide/note).
+  ✅ SECONDA INFORNATA (21/7): **Cross Cut, Linocut, Outliner, Liquid,
+  Shifter e Pixelize dedicato**, tutti originali, deterministici e senza
+  dipendenze. Le 11 card (Nessuno + 10 effetti) usano la miniatura reale e
+  non troncano più i nomi lunghi. ✅ **Mostra nell'export**: switch accessibile
+  e persistente; l'elemento resta sul canvas e nel JSON ma viene escluso da
+  PNG/JPG/SVG/PDF/PPTX. Il controllo vale per immagini, testi e forme. Test
+  permanente `test-fx` **35/35**, ora incluso nel gate editor/CI; gate editor
+  complessivo **154 verifiche**.
 - ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
   estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
   SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su

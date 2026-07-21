@@ -4206,3 +4206,35 @@ marketplace template, print-on-demand, boost); feed coinvolgente col ranking
 via **SEO template** (motore di Canva). Prime leve incassabili SUBITO senza
 costruire il social: SEO template + Pro + print affiliato. Solo studio/doc,
 nessun codice toccato.
+
+## Fatto (21/7, centoventunesima) — EFFETTI IMMAGINE V2 CHIUSI
+Chiuso il residuo autonomo più netto della Fase 4, senza SDK proprietari,
+servizi esterni o nuove dipendenze.
+
+- aggiunti sei algoritmi originali su `ImageData`: **Cross Cut** (incisione
+  diagonale), **Linocut** (xilografia), **Outliner** (Sobel), **Liquid**
+  (distorsione fluida), **Shifter** (fasce a collage) e **Pixelize** con media
+  colore per cella; insieme alla prima infornata sono ora 10;
+- tutti passano dalla stessa funzione pura usata da filtro Fabric e anteprima:
+  la card mostra quindi la resa vera, non una miniatura decorativa;
+- Linocut/Outliner precomputano una sola mappa di luminanza e Liquid le onde
+  per riga/colonna: niente ricalcoli trigonometrici nel ciclo di ogni pixel;
+- registrate le sei classi filtro per load/undo e mantenuta la prop `fx` nel
+  JSON; convivono con preset e regolazioni fotografiche;
+- aggiunto **Mostra nell'esportazione**, tradotto in 32 lingue: se spento,
+  l'elemento resta visibile, selezionabile e salvato, ma viene nascosto durante
+  PNG, JPG, SVG, PDF e PPTX; lo stato `visible` precedente viene ripristinato
+  senza far riapparire oggetti già nascosti;
+- ispezione visiva: eliminate le etichette troncate nelle card, che ora possono
+  andare su due righe con testo leggibile;
+- `test-fx` riscritto ed entrato nel gate CI: 11 anteprime distinte, algoritmi,
+  intensità, determinismo, persistenza, convivenza regolazioni e lettura dei
+  pixel del PNG con oggetto escluso/riattivato; prova anche una forma per
+  garantire che il controllo non sia limitato alle immagini;
+- `test:patch-guard` è ora parte di `npm run check`: la blindatura privilegi
+  non può più rimanere un test manuale dimenticato.
+
+**Verifica:** Effetti V2 **35/35**; gate editor completo **154/154**; gate
+social/supporto/sicurezza **139/139**; typecheck, ESLint e build Next verdi.
+Fase 4 resta aperta per le altre magie registrate; nessuna idea successiva è
+stata rimossa.

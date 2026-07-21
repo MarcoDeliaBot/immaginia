@@ -865,6 +865,14 @@ export const nl: Record<TranslationKey, string> = {
   "fx.dot": "Stippen",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensiteit",
+  "fx.crossCut": "Kruisarcering",
+  "fx.linocut": "Linosnede",
+  "fx.outliner": "Contouren",
+  "fx.liquid": "Vloeibaar",
+  "fx.shifter": "Verschuiven",
+  "fx.pixelize": "Pixeleren",
+  "fx.showInExport": "Tonen in export",
+  "fx.showInExportHelp": "Schakel uit om het element te blijven bewerken zonder het te downloaden.",
 
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Ontwerp geëxporteerd ({fmt})",

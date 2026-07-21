@@ -99,6 +99,7 @@ export const PropertiesPanel = ({
   const [w, setW] = useState("0");
   const [h, setH] = useState("0");
   const [opacity, setOpacity] = useState(100);
+  const [showInExport, setShowInExport] = useState(true);
   const [angle, setAngle] = useState("0");
 
   // ritocco foto (#59): valori slider -100..100 (mappati sui filtri Fabric)
@@ -181,6 +182,7 @@ export const PropertiesPanel = ({
     setW(String(Math.round(selected.getScaledWidth())));
     setH(String(Math.round(selected.getScaledHeight())));
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
+    setShowInExport(editor?.getShowInExport() ?? true);
     setAngle(String(Math.round(selected.angle ?? 0)));
     setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
@@ -655,6 +657,44 @@ export const PropertiesPanel = ({
               }}
             />
           </div>
+
+          {/* Vale per qualunque elemento, non soltanto per le immagini: può
+              restare sul canvas come variante/guida senza finire nel file. */}
+          <button
+            type="button"
+            role="switch"
+            aria-checked={showInExport}
+            data-testid="fx-show-in-export"
+            onClick={() => {
+              const next = !showInExport;
+              setShowInExport(next);
+              editor?.setShowInExport(next);
+            }}
+            className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition hover:border-primary/50"
+          >
+            <span>
+              <span className="block text-[13px] font-semibold text-slate-700">
+                {t("fx.showInExport")}
+              </span>
+              <span className="mt-0.5 block text-[13px] leading-4 text-muted-foreground">
+                {t("fx.showInExportHelp")}
+              </span>
+            </span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+                showInExport ? "bg-primary" : "bg-slate-300",
+              )}
+            >
+              <span
+                className={cn(
+                  "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
+                  showInExport ? "translate-x-[22px]" : "translate-x-0.5",
+                )}
+              />
+            </span>
+          </button>
 
           {/* ── Specchia (immagini e forme) ── */}
           {!isText(selected.type) && (
@@ -1207,6 +1247,12 @@ const FX_ITEMS: { id: FxType; labelKey: TranslationKey }[] = [
   { id: "halftone", labelKey: "fx.halftone" },
   { id: "dot", labelKey: "fx.dot" },
   { id: "glitch", labelKey: "fx.glitch" },
+  { id: "cross-cut", labelKey: "fx.crossCut" },
+  { id: "linocut", labelKey: "fx.linocut" },
+  { id: "outliner", labelKey: "fx.outliner" },
+  { id: "liquid", labelKey: "fx.liquid" },
+  { id: "shifter", labelKey: "fx.shifter" },
+  { id: "pixelize", labelKey: "fx.pixelize" },
 ];
 
 const FxSection = ({
@@ -1290,7 +1336,7 @@ const FxSection = ({
             ) : (
               <div className="h-14 w-full bg-slate-100" />
             )}
-            <span className="block truncate px-1.5 py-1 text-[12px] font-medium text-slate-600">
+            <span className="flex min-h-9 items-center break-words px-1.5 py-1 text-[13px] font-medium leading-4 text-slate-600">
               {t(it.labelKey)}
             </span>
           </button>

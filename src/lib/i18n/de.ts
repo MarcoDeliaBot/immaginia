@@ -865,6 +865,14 @@ export const de: Record<TranslationKey, string> = {
   "fx.dot": "Punkte",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensität",
+  "fx.crossCut": "Kreuzschraffur",
+  "fx.linocut": "Linolschnitt",
+  "fx.outliner": "Konturen",
+  "fx.liquid": "Flüssig",
+  "fx.shifter": "Verschieben",
+  "fx.pixelize": "Verpixeln",
+  "fx.showInExport": "Im Export anzeigen",
+  "fx.showInExportHelp": "Deaktivieren, um das Element weiter zu bearbeiten, ohne es herunterzuladen.",
 
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Design exportiert ({fmt})",

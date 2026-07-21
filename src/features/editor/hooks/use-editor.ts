@@ -279,17 +279,25 @@ const buildEditor = ({
     };
   };
 
-  // Guide e NOTE post-it non devono MAI finire negli export (PNG/JPG/SVG/PDF)
-  const withGuidesHidden = <T,>(fn: () => T): T => {
+  // Guide, note e oggetti disattivati dall'utente non devono finire negli
+  // export. Lo stato `visible` originale viene sempre ripristinato: un oggetto
+  // già nascosto non può riapparire per effetto di un download.
+  const withExportObjectsHidden = <T,>(fn: () => T): T => {
     const hidden = canvas
       .getObjects()
-      .filter((o) => isGuide(o) || (o as any).name === "note");
-    hidden.forEach((g) => g.set({ visible: false }));
+      .filter(
+        (o) =>
+          isGuide(o) ||
+          (o as any).name === "note" ||
+          (o as any).showInExport === false,
+      )
+      .map((object) => ({ object, visible: object.visible }));
+    hidden.forEach(({ object }) => object.set({ visible: false }));
     canvas.renderAll();
     try {
       return fn();
     } finally {
-      hidden.forEach((g) => g.set({ visible: true }));
+      hidden.forEach(({ object, visible }) => object.set({ visible }));
       canvas.renderAll();
     }
   };
@@ -298,7 +306,7 @@ const buildEditor = ({
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "png", filename);
     logClientActivity("export.png");
@@ -310,7 +318,7 @@ const buildEditor = ({
   const saveSvg = (filename?: string) => {
     const ws = getWorkspace() as fabric.Rect;
 
-    const svg = withGuidesHidden(() =>
+    const svg = withExportObjectsHidden(() =>
       (canvas as any).toSVG({
         width: `${ws.width ?? 0}`,
         height: `${ws.height ?? 0}`,
@@ -338,7 +346,7 @@ const buildEditor = ({
     const prevShadow = ws?.shadow;
     ws?.set({ fill: "", shadow: undefined });
 
-    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
     ws?.set({ fill: prevFill, shadow: prevShadow as fabric.Shadow });
     canvas.renderAll();
@@ -353,7 +361,7 @@ const buildEditor = ({
     const options = generateSaveOptions();
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
     downloadFile(dataUrl, "jpg", filename);
     logClientActivity("export.jpg");
@@ -368,7 +376,7 @@ const buildEditor = ({
     const options = generateSaveOptions(multiplier);
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withGuidesHidden(() => canvas.toDataURL(options));
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
 
     const w = Number(options.width);
     const h = Number(options.height);
@@ -1161,6 +1169,23 @@ const buildEditor = ({
       const fx = o?.fx;
       if (!fx?.type || fx.type === "none") return { type: "none", amount: 5 };
       return { type: fx.type as FxType, amount: fx.amount ?? 5 };
+    },
+    setShowInExport: (visible: boolean) => {
+      const objects = canvas
+        .getActiveObjects()
+        .filter((o) => o.name !== "clip" && !isGuide(o) && !isLocked(o));
+      if (!objects.length) return;
+      // `undefined` mantiene snello il JSON dei progetti normali; solo la
+      // scelta negativa ha bisogno di essere serializzata.
+      objects.forEach((o: any) => {
+        o.showInExport = visible ? undefined : false;
+      });
+      canvas.requestRenderAll();
+      save();
+    },
+    getShowInExport: (): boolean => {
+      const objects = canvas.getActiveObjects() as any[];
+      return objects.every((o) => o.showInExport !== false);
     },
     flipHorizontal: () => {
       canvas.getActiveObjects().forEach((o) => {
@@ -2010,7 +2035,7 @@ const buildEditor = ({
       addToCanvas(object);
     },
     // ── NOTA post-it (richiesta Marco 18-19/7): appunto giallo sul foglio,
-    // NON compare negli export (nascosto da withGuidesHidden come le guide).
+    // NON compare negli export (nascosto da withExportObjectsHidden come le guide).
     // Si salva nel progetto come qualsiasi oggetto — zero tabelle. ────────
     addNote: (text: string, at?: { x: number; y: number }) => {
       const note = new fabric.Textbox(text, {

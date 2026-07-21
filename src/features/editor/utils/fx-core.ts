@@ -9,7 +9,18 @@
 // con l'immagine così l'anteprima piccola è fedele al risultato grande.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export type FxType = "none" | "posterize" | "halftone" | "dot" | "glitch";
+export type FxType =
+  | "none"
+  | "posterize"
+  | "halftone"
+  | "dot"
+  | "glitch"
+  | "cross-cut"
+  | "linocut"
+  | "outliner"
+  | "liquid"
+  | "shifter"
+  | "pixelize";
 
 const clampAmount = (a: number) => Math.max(1, Math.min(10, Math.round(a || 5)));
 
@@ -130,9 +141,225 @@ export const fxGlitch = (img: ImageData, amount: number) => {
   }
 };
 
+const makeLuminanceMap = (src: Uint8ClampedArray) => {
+  const map = new Uint8Array(src.length / 4);
+  for (let pixel = 0, i = 0; i < src.length; pixel++, i += 4) {
+    map[pixel] = 0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2];
+  }
+  return map;
+};
+
+/** Incisione diagonale: il numero di tratteggi cresce nelle aree scure. */
+export const fxCrossCut = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const cell = Math.max(4, Math.round(cellFor(img, 11 - A) * 0.9));
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4;
+      const ink =
+        1 - (0.2126 * src[i] + 0.7152 * src[i + 1] + 0.0722 * src[i + 2]) / 255;
+      const primary = (x + y) % cell;
+      const secondary = ((x - y) % cell + cell) % cell;
+      const width = 0.65 + ink * (0.8 + A * 0.16);
+      const marked =
+        primary < width || (ink > 0.42 && secondary < width * (ink - 0.2));
+      const tone = marked ? Math.round(22 + (1 - ink) * 42) : 248;
+      d[i] = d[i + 1] = d[i + 2] = tone;
+    }
+  }
+};
+
+/** Xilografia ad alto contrasto: masse scure più bordi incisi. */
+export const fxLinocut = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const lumMap = makeLuminanceMap(src);
+  const darkThreshold = 106 + A * 7;
+  const edgeThreshold = 155 - A * 9;
+  for (let y = 0; y < h; y++) {
+    const ym = Math.max(0, y - 1);
+    const yp = Math.min(h - 1, y + 1);
+    for (let x = 0; x < w; x++) {
+      const xm = Math.max(0, x - 1);
+      const xp = Math.min(w - 1, x + 1);
+      const gx =
+        lumMap[ym * w + xp] +
+        2 * lumMap[y * w + xp] +
+        lumMap[yp * w + xp] -
+        lumMap[ym * w + xm] -
+        2 * lumMap[y * w + xm] -
+        lumMap[yp * w + xm];
+      const gy =
+        lumMap[yp * w + xm] +
+        2 * lumMap[yp * w + x] +
+        lumMap[yp * w + xp] -
+        lumMap[ym * w + xm] -
+        2 * lumMap[ym * w + x] -
+        lumMap[ym * w + xp];
+      const edge = Math.abs(gx) + Math.abs(gy);
+      const lum = lumMap[y * w + x];
+      const carved = lum < darkThreshold || edge > edgeThreshold;
+      const i = (y * w + x) * 4;
+      if (carved) {
+        d[i] = 21;
+        d[i + 1] = 24;
+        d[i + 2] = 22;
+      } else {
+        d[i] = 247;
+        d[i + 1] = 239;
+        d[i + 2] = 216;
+      }
+    }
+  }
+};
+
+/** Disegno a contorni tramite Sobel, nero su carta bianca. */
+export const fxOutliner = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const lumMap = makeLuminanceMap(src);
+  const threshold = 225 - A * 17;
+  for (let y = 0; y < h; y++) {
+    const ym = Math.max(0, y - 1);
+    const yp = Math.min(h - 1, y + 1);
+    for (let x = 0; x < w; x++) {
+      const xm = Math.max(0, x - 1);
+      const xp = Math.min(w - 1, x + 1);
+      const gx =
+        lumMap[ym * w + xp] +
+        2 * lumMap[y * w + xp] +
+        lumMap[yp * w + xp] -
+        lumMap[ym * w + xm] -
+        2 * lumMap[y * w + xm] -
+        lumMap[yp * w + xm];
+      const gy =
+        lumMap[yp * w + xm] +
+        2 * lumMap[yp * w + x] +
+        lumMap[yp * w + xp] -
+        lumMap[ym * w + xm] -
+        2 * lumMap[ym * w + x] -
+        lumMap[ym * w + xp];
+      const edge = Math.sqrt(gx * gx + gy * gy);
+      const tone = edge > threshold ? 18 : 255;
+      const i = (y * w + x) * 4;
+      d[i] = d[i + 1] = d[i + 2] = tone;
+    }
+  }
+};
+
+/** Distorsione fluida deterministica, senza dipendenze né GPU. */
+export const fxLiquid = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const scale = Math.max(1, Math.min(w, h) / 360);
+  const amplitude = (2.5 + A * 1.7) * scale;
+  const waveX = Math.max(18, h / (2.2 + A * 0.15));
+  const waveY = Math.max(18, w / (2.7 + A * 0.12));
+  const xOffsets = new Int16Array(h);
+  const yOffsets = new Int16Array(w);
+  for (let y = 0; y < h; y++) {
+    xOffsets[y] = Math.round(Math.sin((y / waveX) * Math.PI * 2) * amplitude);
+  }
+  for (let x = 0; x < w; x++) {
+    yOffsets[x] = Math.round(Math.sin((x / waveY) * Math.PI * 2) * amplitude * 0.62);
+  }
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const sx = Math.max(
+        0,
+        Math.min(w - 1, x + xOffsets[y]),
+      );
+      const sy = Math.max(
+        0,
+        Math.min(h - 1, y + yOffsets[x]),
+      );
+      const from = (sy * w + sx) * 4;
+      const to = (y * w + x) * 4;
+      d[to] = src[from];
+      d[to + 1] = src[from + 1];
+      d[to + 2] = src[from + 2];
+      d[to + 3] = src[from + 3];
+    }
+  }
+};
+
+/** Fasce a collage spostate alternativamente, con bordo circolare. */
+export const fxShifter = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const src = new Uint8ClampedArray(d);
+  const band = Math.max(3, Math.round(h / (6 + A)));
+  const shift = Math.max(2, Math.round((w * (2 + A * 1.8)) / 100));
+  for (let y = 0; y < h; y++) {
+    const lane = Math.floor(y / band);
+    const offset = lane % 3 === 0 ? shift : lane % 3 === 1 ? -shift : 0;
+    for (let x = 0; x < w; x++) {
+      const sx = ((x + offset) % w + w) % w;
+      const from = (y * w + sx) * 4;
+      const to = (y * w + x) * 4;
+      d[to] = src[from];
+      d[to + 1] = src[from + 1];
+      d[to + 2] = src[from + 2];
+      d[to + 3] = src[from + 3];
+    }
+  }
+};
+
+/** Pixel art a blocchi: ogni cella usa il colore medio, non il primo pixel. */
+export const fxPixelize = (img: ImageData, amount: number) => {
+  const { width: w, height: h, data: d } = img;
+  const A = clampAmount(amount);
+  const cell = Math.max(2, Math.round((2 + A * 1.45) * Math.max(1, Math.min(w, h) / 420)));
+  for (let y0 = 0; y0 < h; y0 += cell) {
+    for (let x0 = 0; x0 < w; x0 += cell) {
+      const x1 = Math.min(w, x0 + cell);
+      const y1 = Math.min(h, y0 + cell);
+      let r = 0;
+      let g = 0;
+      let b = 0;
+      let a = 0;
+      let count = 0;
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const i = (y * w + x) * 4;
+          r += d[i];
+          g += d[i + 1];
+          b += d[i + 2];
+          a += d[i + 3];
+          count++;
+        }
+      }
+      r /= count;
+      g /= count;
+      b /= count;
+      a /= count;
+      for (let y = y0; y < y1; y++) {
+        for (let x = x0; x < x1; x++) {
+          const i = (y * w + x) * 4;
+          d[i] = r;
+          d[i + 1] = g;
+          d[i + 2] = b;
+          d[i + 3] = a;
+        }
+      }
+    }
+  }
+};
+
 export const FX_APPLY: Record<Exclude<FxType, "none">, (img: ImageData, amount: number) => void> = {
   posterize: fxPosterize,
   halftone: fxHalftone,
   dot: fxDotPattern,
   glitch: fxGlitch,
+  "cross-cut": fxCrossCut,
+  linocut: fxLinocut,
+  outliner: fxOutliner,
+  liquid: fxLiquid,
+  shifter: fxShifter,
+  pixelize: fxPixelize,
 };

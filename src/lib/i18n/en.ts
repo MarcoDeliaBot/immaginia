@@ -864,6 +864,14 @@ export const en = {
   "fx.dot": "Dots",
   "fx.glitch": "Glitch TV",
   "fx.amount": "Intensity",
+  "fx.crossCut": "Cross Cut",
+  "fx.linocut": "Linocut",
+  "fx.outliner": "Outliner",
+  "fx.liquid": "Liquid",
+  "fx.shifter": "Shifter",
+  "fx.pixelize": "Pixelize",
+  "fx.showInExport": "Show in export",
+  "fx.showInExportHelp": "Turn it off to keep editing this element without downloading it.",
 
   // Log attività: export e template (19/7)
   "activity.exportFmt": "Design exported ({fmt})",

@@ -18,6 +18,12 @@ export const FX_CLASS_NAME: Record<Exclude<FxType, "none">, string> = {
   halftone: "ImmHalftone",
   dot: "ImmDotPattern",
   glitch: "ImmGlitch",
+  "cross-cut": "ImmCrossCut",
+  linocut: "ImmLinocut",
+  outliner: "ImmOutliner",
+  liquid: "ImmLiquid",
+  shifter: "ImmShifter",
+  pixelize: "ImmPixelize",
 };
 
 const registerFx = (fxKey: Exclude<FxType, "none">) => {
@@ -47,6 +53,12 @@ registerFx("posterize");
 registerFx("halftone");
 registerFx("dot");
 registerFx("glitch");
+registerFx("cross-cut");
+registerFx("linocut");
+registerFx("outliner");
+registerFx("liquid");
+registerFx("shifter");
+registerFx("pixelize");
 
 /** Crea l'istanza del filtro per un tipo fx (null per "none"). */
 export const makeFxFilter = (type: FxType, amount: number) => {
