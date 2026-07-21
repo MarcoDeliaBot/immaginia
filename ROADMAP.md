@@ -111,9 +111,13 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   **utente medio che vuole giocare**, UI **clone di CapCut** (identica, non
   simile), leva = **valanga di effetti divertenti** (sottotitoli auto, blur,
   micro-effetti a milioni rubati da CapCut/OpenCut). Lentezza NON prioritaria.
-  Base timeline fatta; restano sottotitoli, transizioni, musica, filtri clip,
-  split al playhead, titoli animati + il parco-effetti. Piano onde 1-2-3 in
-  `docs/STUDIO-VIDEO-PRO.md` §7. Motore: WebAV(MIT)+WebCodecs, non OpenCut.
+  Base timeline fatta. ✅ **FATTI (notte 21→22/7):** filtri colore per-clip
+  (8, stile CapCut), split al playhead, musica di sottofondo (mix in export),
+  muto per clip, dissolvenza (fade in/out). Tutti con anteprima realtime + baking
+  ffmpeg + test e2e (`test-video-fx` 22/22). ⬜ **Restano:** sottotitoli auto
+  (Whisper), transizioni tra clip, titoli/testo su video, velocità/slow-mo, e il
+  resto del parco-effetti. Piano onde 1-2-3 in `docs/STUDIO-VIDEO-PRO.md` §7.
+  Motore attuale ffmpeg.wasm; migrazione a WebAV(MIT)+WebCodecs pianificata.
 - **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
   regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
   (serve il layout RTL).
