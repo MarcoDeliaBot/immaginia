@@ -4071,3 +4071,26 @@ un gate completo e la roadmap li dichiarava ancora mancanti.
 social/supporto/dashboard/landing **127/127**. Il commit landing
 `61edc02` è verde anche sulla CI remota
 [29837664920](https://github.com/MarcoDeliaBot/immaginia/actions/runs/29837664920).
+
+## Fatto (21/7, centoquindicesima) — IMPORT PDF SELF-HOSTED
+L'audit CDN ha smentito un vecchio allarme roadmap (upscale già self-hosted)
+e localizzato il residuo vero: `pdf-import.ts` dipendeva ancora da due URL
+jsDelivr e non aveva alcun test di rendering.
+
+- aggiunto `pdfjs-dist` 5.4.624, ramo attuale compatibile col Node 20 della CI,
+  licenza Apache-2.0; la libreria è un chunk lazy e non pesa sul caricamento
+  iniziale dell'editor;
+- worker minificato e licenza serviti da `/public/pdfjs`; script `postinstall`
+  li sincronizza automaticamente dalla stessa versione npm, evitando mismatch
+  futuri tra libreria e worker;
+- rimossi `webpackIgnore`, URL jsDelivr e dipendenza da rete/CDN; documento PDF
+  chiuso sempre in `finally`, anche se il rendering fallisce;
+- nuovo `test-pdf-import` costruisce un PDF reale di due pagine, lo carica dal
+  menu Importa, esige il worker locale integro, verifica PNG >1000 px, oggetto
+  Fabric e messaggio "Pagina 1 di 2", e fallisce se parte una richiesta CDN;
+- roadmap aggiornata: Apri PDF non è più "da validare sul live"; anche il
+  vecchio falso urgente sull'upscale è stato riconciliato senza eliminare il
+  progetto Upscale V2 Real-ESRGAN.
+
+**Verifica:** import PDF **8/8**, suite editor completa **96/96**, typecheck,
+ESLint e build Next 15 verdi; `npm audit --omit=dev` = **0 vulnerabilità**.

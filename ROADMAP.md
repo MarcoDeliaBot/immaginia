@@ -23,8 +23,8 @@
 ## 📊 CRUSCOTTO STATO (19/7) — dove siamo, a colpo d'occhio
 
 **In una riga:** editor completo e **LIVE** su www.immaginia.com. Da chiudere:
-l'attivazione delle chiavi (M2), l'organizzazione dashboard (Fase 2), le magie
-AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
+l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
+4), lo Studio Video verso CapCut e la piattaforma (Fase 5). Dashboard Fase 2 ✅.
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
@@ -69,7 +69,8 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
   Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
   (in sandbox mancano le chiavi): Magic Switch traduzione, copertina AI dei
-  deck, generatore immagini, Apri PDF, multi-pagina end-to-end.
+  deck, generatore immagini e multi-pagina end-to-end. ✅ Apri PDF ora è
+  self-hosted e verificato con rendering reale a due pagine.
 - **Studio Video V2 → CapCut**: base timeline fatta; restano sottotitoli,
   transizioni, musica di sottofondo, filtri per clip, split al playhead,
   titoli animati.
@@ -110,8 +111,8 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **Altre magie AI**: Animate GIF/MP4 delle transizioni, Grafici da CSV,
   Magic Edit (img2img), Magic Expand (estendi bordi), "Parla con Immaginia"
   (chat che crea/modifica il progetto), Gomma Magica V2 (MI-GAN), Livelli
-  Magici V3 (SlimSAM), OCR V2 (PaddleOCR), Upscale V2 (Real-ESRGAN)
-  🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
+  Magici V3 (SlimSAM), Upscale V2 (Real-ESRGAN). ✅ OCR V2 è già PaddleOCR;
+  ✅ upscale attuale, runtime AI e Apri PDF non dipendono più da CDN.
 - **Dashboard — estensione restante**: ✅ card con badge formato + "1 di N",
   cartella e filtro per tipo; ⬜ pagina Modelli navigabile con categorie e
   ricerca (la striscia template e la vetrina landing sono già reali/dinamiche).
@@ -274,8 +275,9 @@ micro-transizioni: già diffuse (150-200ms)
   — per Livelli Magici, Rimuovi sfondo E l'upscale (transformers-runtime.ts).
   Era la causa del bug live "Couldn't split the image" (l'import dal CDN
   jsdelivr). Solo i pesi modello arrivano dall'hub HF (cache browser). Errori
-  ora mostrati COL MOTIVO in tutti i chiamanti. Resta su CDN solo pdfjs
-  (pdf-import.ts): stesso trattamento quando si tocca "Apri PDF".
+  ora mostrati COL MOTIVO in tutti i chiamanti. ✅ **PDF.js self-hosted
+  (21/7):** libreria in chunk lazy npm, worker/versione sincronizzati in
+  `/public/pdfjs`; rendering reale della prima pagina verificato 8/8 senza CDN.
   ✅ **Secondo fix live (21/7)**: "The source image could not be decoded" —
   RawImage.fromURL ri-decodificava l'URL (createImageBitmap rifiuta es. SVG
   senza dimensioni). Ora regola "se la vedi, ce l'hai": pixel letti
@@ -760,7 +762,8 @@ PRONTO · condivisione link · export PNG/JPG/SVG/PDF/**PPTX**/JSON · PWA
 base (#49) · login social intelligente (si accende con le chiavi)
 
 ### Da validare sul live (limiti del sandbox)
-🔶 #28 Apri PDF · 🔶 copertina AI deck · 🔶 generatore immagini (fallback
+✅ #28 Apri PDF self-hosted e provato con PDF reale a due pagine ·
+🔶 copertina AI deck · 🔶 generatore immagini (fallback
 Space ZeroGPU) · 🔶 multi-pagina end-to-end su progetto vero
 ✅ 18/7: OCR e Livelli Magici NON dipendono più da CDN (tesseract npm +
 worker/core/dizionari ita-eng self-hostati) — OCR provato OFFLINE in
