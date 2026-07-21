@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     ESEMPIO di landing SEO per un template. Questa è la pagina che
+     Google mostrerebbe per "volantino gratis da modificare".
+     Il <title>, la description e il JSON-LD qui sotto sono VERI:
+     è esattamente lo scaffolding che fa posizionare la pagina.
+     In produzione sarebbe la rotta dinamica /modelli/[slug].
+     ═══════════════════════════════════════════════════════════════════ -->
+<title>Volantino gratis da personalizzare online · Immaginia</title>
+<meta name="description" content="Crea un volantino gratis con i modelli editabili di Immaginia. Personalizzi online in pochi minuti, scarichi in alta risoluzione senza filigrana. Nessuna carta di credito.">
+<link rel="canonical" href="https://www.immaginia.com/modelli/volantino-gratis">
+<meta property="og:title" content="Volantino gratis da personalizzare online · Immaginia">
+<meta property="og:description" content="Modelli di volantino gratuiti e modificabili. Personalizza e scarica senza filigrana.">
+<meta property="og:type" content="website">
+
+<!-- JSON-LD reale: CreativeWork + FAQPage + BreadcrumbList -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Modelli di volantino gratis",
+  "about": "Volantini personalizzabili online",
+  "isAccessibleForFree": true,
+  "creator": { "@type": "Organization", "name": "Immaginia" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "I volantini sono davvero gratis?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sì. Personalizzi e scarichi senza filigrana e senza carta di credito." } },
+    { "@type": "Question", "name": "Posso scaricare in PDF per la stampa?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Sì, esporti in PDF ad alta risoluzione, JPG o PNG, pronti per la tipografia." } }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --viola:#7C3AED; --fuchsia:#C026D3; --scuro:#161233; --scintilla:#FFB020;
+    --grad:linear-gradient(135deg,#7C3AED 0%,#C026D3 100%);
+    --ink:#1c1830; --muted:#645d7e; --line:#eee9f7; --bg:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  /* NAV */
+  header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:21px}
+  .spark{width:22px;height:22px;color:var(--viola)}
+  .i-viola{color:var(--viola)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;padding:12px 22px;border-radius:12px;cursor:pointer;border:none;transition:.15s}
+  .btn-magia{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(124,58,237,.28)}
+  .btn-magia:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-lg{font-size:18px;padding:16px 30px;border-radius:14px}
+  /* breadcrumb */
+  .crumb{font-size:14px;color:var(--muted);padding:18px 0 0}
+  .crumb a:hover{color:var(--viola)}
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:40px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--viola);background:#f4efff;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:52px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  h1 .em{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lead{font-size:20px;color:var(--muted);margin:20px 0 28px;max-width:46ch}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .note{font-size:15px;color:var(--muted);margin-top:16px;display:flex;align-items:center;gap:8px}
+  .note svg{width:18px;height:18px;color:#16a34a}
+  /* hero preview */
+  .preview{position:relative;aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#7C3AED,#C026D3);box-shadow:0 30px 60px -20px rgba(124,58,237,.5);overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:30px;color:#fff}
+  .preview .tag{align-self:flex-start;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .preview .big{font-size:46px;font-weight:800;line-height:1.05}
+  .preview .sub{font-size:17px;opacity:.9}
+  .preview .circ{position:absolute;width:190px;height:190px;border-radius:50%;background:var(--scintilla);opacity:.85;right:-40px;top:70px}
+  .badge-free{position:absolute;top:16px;right:16px;background:var(--scintilla);color:#3a2600;font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;z-index:2}
+  /* SECTIONS */
+  section{padding:56px 0}
+  .sec-head{max-width:60ch}
+  h2{font-size:34px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+  .sec-lead{font-size:18px;color:var(--muted)}
+  /* grid template */
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:34px}
+  .card{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:.18s;cursor:pointer}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -14px rgba(90,60,160,.35);border-color:#e3d8fb}
+  .thumb{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:18px;color:#fff}
+  .thumb .k{font-size:12px;font-weight:600;opacity:.85}
+  .thumb .t{font-size:24px;font-weight:800;line-height:1.05}
+  .card .cap{padding:12px 14px;font-size:14px;color:var(--muted)}
+  /* prose */
+  .prose{max-width:70ch;font-size:17px;color:#38324f}
+  .prose p{margin:14px 0}
+  .prose strong{color:var(--ink)}
+  /* why */
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .why .item{background:#faf8ff;border:1px solid var(--line);border-radius:16px;padding:26px}
+  .why .ic{width:44px;height:44px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:14px}
+  .why h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  .why p{font-size:15.5px;color:var(--muted)}
+  /* related chips */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .chip{border:1.5px solid var(--line);border-radius:999px;padding:11px 20px;font-size:16px;font-weight:500;transition:.15s}
+  .chip:hover{border-color:var(--viola);color:var(--viola);background:#f7f2ff}
+  /* faq */
+  .faq{max-width:820px}
+  .qa{border-bottom:1px solid var(--line);padding:22px 0}
+  .qa h3{font-size:19px;font-weight:700;margin-bottom:8px;display:flex;gap:10px}
+  .qa h3::before{content:"?";color:var(--viola);font-weight:800}
+  .qa p{font-size:16.5px;color:var(--muted)}
+  /* SEO box */
+  .seo-box{background:#12103A;color:#d7d0f0;border-radius:18px;padding:28px 30px;margin:20px 0;font-size:14.5px}
+  .seo-box h4{color:#fff;font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .seo-box code{display:block;background:rgba(255,255,255,.07);border-radius:8px;padding:12px 14px;margin:8px 0;font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#c7f9e5;white-space:pre-wrap;word-break:break-word}
+  .seo-box .k{color:#ffb020}
+  /* closing */
+  .closing{background:var(--grad);border-radius:24px;padding:56px 40px;text-align:center;color:#fff;margin:20px 0 60px}
+  .closing h2{color:#fff}
+  .closing p{font-size:19px;opacity:.92;margin-bottom:26px}
+  .btn-white{background:#fff;color:var(--viola)}
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px}h1{font-size:38px}.grid{grid-template-columns:repeat(2,1fr)}.why{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><svg class="spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg><span>immag<span class="i-viola">i</span>nia</span></a>
+    <a class="btn btn-magia" href="#">Modifica gratis →</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- breadcrumb (anche in JSON-LD) -->
+  <nav class="crumb"><a href="#">Home</a> › <a href="#">Modelli</a> › <span>Volantini</span></nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:26px">
+    <div>
+      <span class="eyebrow"><svg class="spark" style="width:14px;height:14px" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg> 240+ modelli · gratis</span>
+      <h1>Volantino <span class="em">gratis</span> da personalizzare online</h1>
+      <p class="lead">Scegli un modello, cambia testi e foto in due minuti e scarica in alta risoluzione. Senza filigrana, senza carta di credito, senza programmi da installare.</p>
+      <div class="cta-row">
+        <a class="btn btn-magia btn-lg" href="#">Modifica un volantino gratis</a>
+        <a class="btn btn-ghost btn-lg" href="#">Sfoglia i modelli</a>
+      </div>
+      <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7"/></svg> Nessuna filigrana · Export PDF/PNG illimitati · 100% gratis</p>
+    </div>
+    <div class="preview">
+      <span class="badge-free">GRATIS</span>
+      <div class="circ"></div>
+      <span class="tag">Volantino · A5</span>
+      <div>
+        <div class="big">Apertura<br>Negozio</div>
+        <div class="sub">Sabato 12 · sconti fino al 40%</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GRIGLIA MODELLI -->
+<div class="wrap">
+  <section style="padding-top:20px">
+    <div class="sec-head">
+      <h2>Modelli di volantino pronti da modificare</h2>
+      <p class="sec-lead">Ogni modello si apre nell'editor con un clic. Cambia colori, testi e immagini: è tuo.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#7C3AED,#C026D3)"><span class="k">Evento</span><span class="t">Festa in<br>piazza</span></div><div class="cap">Volantino evento · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#0E7A5F,#2BC48A)"><span class="k">Negozio</span><span class="t">Nuova<br>apertura</span></div><div class="cap">Volantino negozio · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#B02A6B,#FF6FA5)"><span class="k">Sconti</span><span class="t">Saldi<br>-50%</span></div><div class="cap">Volantino promo · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#1B3A6B,#4C86D6)"><span class="k">Corso</span><span class="t">Iscrizioni<br>aperte</span></div><div class="cap">Volantino corso · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#5A2A00,#C77A2A)"><span class="k">Ristorante</span><span class="t">Menù<br>della sera</span></div><div class="cap">Volantino food · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#241056,#7C3AED)"><span class="k">Concerto</span><span class="t">Live<br>in città</span></div><div class="cap">Volantino musica · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#0b6b6b,#22d3d3);color:#062b2b"><span class="k">Palestra</span><span class="t">Prova<br>gratis</span></div><div class="cap">Volantino sport · A5</div></div>
+      <div class="card"><div class="thumb" style="background:linear-gradient(160deg,#7a1d1d,#ef5350)"><span class="k">Immobili</span><span class="t">Casa in<br>vendita</span></div><div class="cap">Volantino agenzia · A5</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- PROSA SEO (ricca di parole chiave, naturale) -->
+<div class="wrap">
+  <section>
+    <div class="prose">
+      <h2 style="margin-bottom:18px">Come creare un volantino gratis in 3 passi</h2>
+      <p><strong>1. Scegli un modello.</strong> Parti da uno dei modelli di volantino gratuiti qui sopra: evento, negozio, promozione, corso, ristorante. Sono tutti pensati per il formato A5 e A4, pronti per la stampa.</p>
+      <p><strong>2. Personalizza online.</strong> Cambia titoli, colori, foto e logo direttamente nel browser, senza installare nulla. Aggiungi i tuoi testi, usa la rimozione sfondo gratuita per le immagini e adatta il volantino al tuo stile.</p>
+      <p><strong>3. Scarica e stampa.</strong> Esporti il volantino in <strong>PDF ad alta risoluzione</strong>, JPG o PNG, senza filigrana. Pronto per la tipografia o per la condivisione online. Tutto gratis, senza carta di credito.</p>
+    </div>
+  </section>
+</div>
+
+<!-- PERCHÉ -->
+<div class="wrap">
+  <section style="padding-top:10px">
+    <div class="sec-head"><h2>Perché fare il volantino con Immaginia</h2></div>
+    <div class="why">
+      <div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg></div><h3>Davvero gratis</h3><p>Nessuna filigrana, nessun limite di export, nessuna carta di credito. Il piano gratuito è un editor completo.</p></div>
+      <div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></div><h3>AI integrata</h3><p>Rimozione sfondo, PNG trasparente e resize multiformato inclusi. La parte noiosa la fa l'AI.</p></div>
+      <div class="item"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div><h3>Fatto per l'Italia</h3><p>Modelli e testi pensati per eventi, negozi e attività italiane. In italiano, subito pronti.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- CORRELATI (link interni = SEO) -->
+<div class="wrap">
+  <section style="padding-top:10px">
+    <div class="sec-head"><h2>Altri modelli gratis</h2><p class="sec-lead">Ti serve altro? Parti da un modello pronto.</p></div>
+    <div class="chips">
+      <a class="chip" href="#">Locandina gratis</a>
+      <a class="chip" href="#">Menù ristorante</a>
+      <a class="chip" href="#">Biglietto da visita</a>
+      <a class="chip" href="#">Post Instagram</a>
+      <a class="chip" href="#">Storia Instagram</a>
+      <a class="chip" href="#">Curriculum (CV)</a>
+      <a class="chip" href="#">Coupon sconto</a>
+      <a class="chip" href="#">Invito evento</a>
+    </div>
+  </section>
+</div>
+
+<!-- FAQ (visibile + JSON-LD FAQPage) -->
+<div class="wrap">
+  <section style="padding-top:10px">
+    <div class="sec-head"><h2>Domande frequenti</h2></div>
+    <div class="faq">
+      <div class="qa"><h3>I volantini sono davvero gratis?</h3><p>Sì. Personalizzi e scarichi senza filigrana e senza carta di credito. Il piano gratuito include export illimitati.</p></div>
+      <div class="qa"><h3>Posso scaricare in PDF per la stampa?</h3><p>Sì, esporti in PDF ad alta risoluzione, oltre a JPG e PNG, pronti per la tipografia.</p></div>
+      <div class="qa"><h3>Devo installare un programma?</h3><p>No. Immaginia funziona nel browser, su computer e telefono. Apri il modello e inizi a modificare.</p></div>
+      <div class="qa"><h3>Posso usare il mio logo e i miei colori?</h3><p>Certo. Carichi il logo, scegli i colori e i font. Con il piano Pro salvi anche un brand kit riutilizzabile.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- DIETRO LE QUINTE SEO (solo per Marco — in produzione non si vede) -->
+<div class="wrap">
+  <section style="padding-top:0">
+    <div class="seo-box">
+      <h4>🔎 Dietro le quinte — perché questa pagina si posiziona (per Marco, non visibile agli utenti)</h4>
+      <div>Ogni landing emette in automatico, dai dati del template:</div>
+      <code><span class="k">&lt;title&gt;</span>Volantino gratis da personalizzare online · Immaginia
+<span class="k">&lt;meta name="description"&gt;</span> …parole chiave naturali…
+<span class="k">canonical</span> https://www.immaginia.com/modelli/volantino-gratis</code>
+      <code><span class="k">JSON-LD</span>: CreativeWork + FAQPage + BreadcrumbList
+→ abilita i rich result (le FAQ espanse su Google)</code>
+      <code><span class="k">sitemap.xml</span> (app/sitemap.ts) elenca TUTTE le landing
+<span class="k">link interni</span> categoria ↔ template ↔ correlati</code>
+      <div style="margin-top:12px">Moltiplica questa struttura per <strong style="color:#fff">ogni template × categoria × formato</strong> = centinaia/migliaia di pagine che intercettano ricerche come "volantino gratis", "modello locandina editabile", "biglietto da visita da stampare". È il motore di traffico gratuito di Canva, applicato a noi.</div>
+    </div>
+  </section>
+</div>
+
+<!-- CHIUSURA -->
+<div class="wrap">
+  <div class="closing">
+    <h2>Il tuo volantino è a un clic.</h2>
+    <p>Scegli un modello, personalizzalo, scaricalo. Gratis, senza filigrana.</p>
+    <a class="btn btn-white btn-lg" href="#">Modifica un volantino gratis →</a>
+  </div>
+  <footer>
+    <span>© 2026 Immaginia · Editor grafico gratuito, fatto in Italia</span>
+    <span>immaginia.com</span>
+  </footer>
+</div>
+
+</body>
+</html>

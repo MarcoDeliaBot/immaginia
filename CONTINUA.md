@@ -4238,3 +4238,23 @@ servizi esterni o nuove dipendenze.
 social/supporto/sicurezza **139/139**; typecheck, ESLint e build Next verdi.
 Fase 4 resta aperta per le altre magie registrate; nessuna idea successiva è
 stata rimossa.
+
+## Piani operativi + costi AI Pro + esempio landing (21/7)
+Marco: trasforma le leve in piano operativo (tutte, partendo da SEO template),
+poi Gorse sul feed; prima la lista costi/modelli AI per il Pro; e un esempio di
+landing page. Consegnati 3 documenti (solo doc/studio, nessun codice):
+- **`docs/COSTI-MODELLI-AI-PRO.md`** (#278): prezzi 2026. Free resta $0
+  (self-host). Pro consigliato: **FLUX.2 pro $0.015** default, **Ideogram v3
+  $0.03** (testo nei poster), **Recraft v3 $0.04** (loghi), scontorno **PhotoRoom
+  $0.02**, upscale Replicate ~$0.01. Margine ~78% a 9,90€ con tetti d'uso equo.
+- **`docs/PIANO-OPERATIVO-MONETIZZAZIONE.md`**: 7 leve azionabili + aggancio
+  Gorse. Ordine per incassare presto: (1) SEO template landing dinamiche
+  `/modelli/[slug]` con sitemap+JSON-LD (Next nativo, zero lib), (2) spinta Pro
+  (Stripe già c'è), (3) print-on-demand affiliato (Gelato/Prodigi EU); poi
+  marketplace template, ads sul feed, gig (Medusa MIT + Stripe Connect), boost.
+  Gorse: consiglio **ranking in-DB pesato ORA** (remix>save>like+freschezza),
+  **Gorse dopo** quando i dati bastano.
+- **`docs/esempio-landing-seo.html`**: esempio reale renderizzato (volantino
+  gratis) in stile brand, con hero+CTA editor, griglia modelli, prosa SEO, FAQ,
+  correlati, e box "dietro le quinte SEO" (title/meta/JSON-LD/sitemap).
+  Verificato con screenshot. È il template della futura rotta `/modelli/[slug]`.
