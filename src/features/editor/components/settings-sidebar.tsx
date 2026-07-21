@@ -29,6 +29,7 @@ import type { Lang } from "@/lib/i18n";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
+import { WatermarkPanel } from "@/features/editor/components/watermark-panel";
 import {
   RAIL_KEYS,
   RailKey,
@@ -379,6 +380,10 @@ export const SettingsSidebar = ({
             {t("settings.snap.hint")}
           </p>
         </div>
+
+        <Separator />
+
+        <WatermarkPanel editor={editor} />
 
         <Separator />
 

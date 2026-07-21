@@ -4322,7 +4322,8 @@ watermark, command-layer o le altre idee dalla roadmap.
 
 **Verifica dedicata:** barcode **13/13**; gate editor completo **186/186**;
 typecheck, ESLint e audit runtime (0 vulnerabilità) verdi. Il prossimo P2
-preservato è Watermark; dopo vengono command-layer e MCP.
+preservato è Watermark, completato nel blocco seguente; dopo vengono
+command-layer e MCP.
 
 ## Dati societari pubblicati (21/7)
 Marco ha fornito i dati legali della società da pubblicare. Inseriti (typecheck+
@@ -4335,3 +4336,33 @@ Dove: `legal-content.tsx` §1 Titolare (privacy, IT+EN) con identità completa
 con anche SDI; footer landing `_landing.html` (rimosso il segnaposto
 `P.IVA IT0000000000`, ora ragione sociale+sede+P.IVA+tel). Da far validare a un
 legale prima del lancio, come da nota nel file.
+
+## Fatto (21/7, centoventiquattresima) — FILIGRANA CREATIVA, MAI IMPOSTA
+Completato il P2 Watermark come strumento professionale per bozze cliente e
+branding. Non cambia la promessa commerciale: la beta gratuita continua a non
+aggiungere alcuna filigrana automatica.
+
+- nuovo pannello nelle **Impostazioni**, senza aggiungere un'altra voce al rail:
+  testo o logo locale, singolo/ripetuto, colore, opacità, angolo, dimensione e
+  distanza tutti digitabili o regolabili;
+- modalità **Nel design**: normale livello visibile, selezionabile e
+  modificabile. Modalità **Solo esportazione**: il master resta pulito e il
+  livello compare soltanto in PNG, JPG, SVG, PDF e PPTX;
+- sostituzione atomica (una filigrana per pagina) e rimozione; un solo
+  Annulla/Ripeti gestisce l'intera composizione;
+- logo limitato a PNG/JPG/WebP ≤5 MB, letto sul dispositivo senza upload. Il
+  motivo ripetuto è una sola texture: nel test reale occupa 8,3 kB nel JSON e
+  incorpora l'immagine una volta, non decine;
+- copertura dei documenti molto grandi senza superare 96 oggetti testo; clip
+  al workspace e normalizzazione dello stack dopo apertura, cambio pagina,
+  undo/redo e rendering offscreen;
+- testi completi e non duplicati in tutte le 32 lingue. Verifica visiva: pannello
+  a 360 px senza overflow, stato attivo chiaro e canvas bianco in export-only;
+- `test-watermark` prova nessuna imposizione automatica, UI, testo, logo,
+  validazione, privacy, PNG/SVG reali, master pulito, persistenza pattern,
+  ordine livelli dopo la riapertura, JSON compatto, undo/redo e warning React.
+
+**Verifica dedicata:** filigrana **23/23**; gate editor completo **209/209**;
+suite social/supporto/collaborazione **139/139**; typecheck, ESLint, guardia
+privilegi, build normale e build E2E verdi. Prossimo P2 preservato:
+command-layer serializzabile, prerequisito del server MCP.

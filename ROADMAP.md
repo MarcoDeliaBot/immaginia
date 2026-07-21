@@ -90,7 +90,7 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
 - **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
-  [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
+  ✅ [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
   Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
@@ -262,7 +262,7 @@ micro-transizioni: già diffuse (150-200ms)
   e persistente; l'elemento resta sul canvas e nel JSON ma viene escluso da
   PNG/JPG/SVG/PDF/PPTX. Il controllo vale per immagini, testi e forme. Test
   permanente `test-fx` **35/35**, ora incluso nel gate editor/CI; gate editor
-  complessivo **186 verifiche** (import PSD 19/19 + barcode 13/13).
+  complessivo **209 verifiche** (PSD 19/19 + barcode 13/13 + watermark 23/23).
 - ✅ **OCR V2 — PaddleOCR PP-OCRv4** (21/7, ordine di Marco): modelli ONNX
   estratti dal wheel RapidOCR (Apache-2.0) + dizionario dai metadata, tutto
   SELF-HOSTED (det 4.7MB + rec 10.9MB in /public/models/rapidocr) su
@@ -574,9 +574,13 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
   bloccati prima dell'inserimento. Output SVG vettoriale ricolorabile, non
   raster, persistente nel progetto. `jsbarcode` 3.12.3 verificato MIT, locale
   e lazy. UI in 32 lingue; `test-barcode` **13/13**.
-- ⬜ **[P2] WATERMARK** — filigrana (testo o logo, ripetuta, opacità/
-  angolo regolabili) sul design e/o solo nell'export. Utile per bozze
-  cliente e branding. Sfrutta il pattern excludeFromExport già nostro.
+- ✅ **[P2] WATERMARK (21/7)** — filigrana creativa volontaria, mai imposta al
+  piano gratuito: testo o logo raster locale, singolo o ripetuto, colore,
+  opacità, angolo, dimensione e distanza regolabili. Modalità **Nel design**
+  (livello visibile/modificabile) o **Solo esportazione** (master pulito,
+  appare in PNG/JPG/SVG/PDF/PPTX). Il logo ripetuto usa una sola texture,
+  resta compatto nel JSON e accetta solo PNG/JPG/WebP ≤5 MB. UI in 32 lingue;
+  `test-watermark` **23/23**.
 - ⬜ **[P3] Confronto SNAPPING / GUIDE / HISTORY** — mettere i loro accanto
   ai nostri e rubare i miglioramenti puntuali (non riscrivere: abbiamo già
   guide con distanze numeriche + snapping magnetico).

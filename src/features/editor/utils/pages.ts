@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { t } from "@/lib/i18n";
 
 import { JSON_KEYS } from "@/features/editor/types";
+import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 export interface PageState {
   id: string;
@@ -245,6 +246,7 @@ export function renderPageThumbnail(
       const data = JSON.parse(json);
       staticCanvas.loadFromJSON(data, () => {
         if (!staticCanvas || settled) return;
+        normalizeWatermarkStack(staticCanvas);
         staticCanvas.renderAll();
         const ws = staticCanvas
           .getObjects()

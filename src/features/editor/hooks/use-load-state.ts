@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
 import { ensureWorkspace } from "@/features/editor/utils/pages";
+import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 interface UseLoadStateProps {
   autoZoom: () => void;
@@ -56,6 +57,7 @@ export const useLoadState = ({
           fallbackWidth || 900,
           fallbackHeight || 1200,
         );
+        normalizeWatermarkStack(canvas);
         canvas.renderAll();
 
         const currentState = JSON.stringify(

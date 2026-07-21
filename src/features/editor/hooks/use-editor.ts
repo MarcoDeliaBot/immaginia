@@ -21,6 +21,7 @@ import {
   JSON_KEYS,
   ImageAdjust,
   DEFAULT_ADJUST,
+  WatermarkConfig,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
@@ -82,6 +83,10 @@ import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
 import { useCanvasEvents } from "@/features/editor/hooks/use-canvas-events";
 import { useLoadState } from "@/features/editor/hooks/use-load-state";
 import { logClientActivity } from "@/lib/activity-client";
+import {
+  buildWatermark,
+  normalizeWatermarkStack,
+} from "@/features/editor/utils/watermark";
 
 // ── Rotazione intuitiva: icona a freccine sulla maniglia + scatti "stop and go"
 // ogni 15° (così si ferma a 45°, 90°, ecc.). Eseguito una volta sola.
@@ -280,24 +285,30 @@ const buildEditor = ({
   };
 
   // Guide, note e oggetti disattivati dall'utente non devono finire negli
-  // export. Lo stato `visible` originale viene sempre ripristinato: un oggetto
-  // già nascosto non può riapparire per effetto di un download.
+  // export. Le filigrane "solo export", al contrario, vengono rivelate per il
+  // tempo strettamente necessario. Ogni `visible` originale è poi ripristinato.
   const withExportObjectsHidden = <T,>(fn: () => T): T => {
-    const hidden = canvas
-      .getObjects()
-      .filter(
-        (o) =>
-          isGuide(o) ||
-          (o as any).name === "note" ||
-          (o as any).showInExport === false,
-      )
-      .map((object) => ({ object, visible: object.visible }));
-    hidden.forEach(({ object }) => object.set({ visible: false }));
+    const changed = canvas.getObjects().flatMap((object) => {
+      const custom = object as any;
+      const mustHide =
+        isGuide(object) ||
+        custom.name === "note" ||
+        custom.showInExport === false;
+      const target = mustHide
+        ? false
+        : custom.isWatermark && custom.watermarkMode === "export"
+          ? true
+          : object.visible;
+      return target !== object.visible
+        ? [{ object, visible: object.visible, target }]
+        : [];
+    });
+    changed.forEach(({ object, target }) => object.set({ visible: target }));
     canvas.renderAll();
     try {
       return fn();
     } finally {
-      hidden.forEach(({ object, visible }) => object.set({ visible }));
+      changed.forEach(({ object, visible }) => object.set({ visible }));
       canvas.renderAll();
     }
   };
@@ -775,6 +786,7 @@ const buildEditor = ({
 
     canvas.loadFromJSON(data, () => {
       ensureWorkspace(canvas); // paracadute json senza foglio (18/7)
+      normalizeWatermarkStack(canvas);
       autoZoom();
     });
   };
@@ -851,6 +863,7 @@ const buildEditor = ({
     const finish = () => {
       // fine della transizione: da qui in poi i salvataggi tornano normali
       pageTransitionRef.current = false;
+      normalizeWatermarkStack(canvas);
       canvas.renderAll();
       const cached = pageHistoryCacheRef.current.get(id);
       if (cached) {
@@ -1250,6 +1263,55 @@ const buildEditor = ({
       const objects = canvas.getActiveObjects() as any[];
       return objects.every((o) => o.showInExport !== false);
     },
+    setWatermark: async (config: WatermarkConfig): Promise<boolean> => {
+      const workspace = getWorkspace();
+      if (!workspace) return false;
+      let watermark: fabric.Object | null = null;
+      try {
+        watermark = await buildWatermark(config, workspace);
+      } catch {
+        return false;
+      }
+      if (!watermark) return false;
+
+      // Sostituzione atomica: un solo passo nella cronologia, anche se Fabric
+      // emette un evento per ogni rimozione e per il nuovo inserimento.
+      skipSave.current = true;
+      try {
+        canvas
+          .getObjects()
+          .filter((object) => (object as any).isWatermark)
+          .forEach((object) => canvas.remove(object));
+        canvas.add(watermark);
+        watermark.bringToFront();
+        if (config.mode === "design") canvas.setActiveObject(watermark);
+        else canvas.discardActiveObject();
+        canvas.requestRenderAll();
+      } finally {
+        skipSave.current = false;
+      }
+      save();
+      canvas.fire("watermark:changed" as any);
+      return true;
+    },
+    removeWatermark: () => {
+      const watermarks = canvas
+        .getObjects()
+        .filter((object) => (object as any).isWatermark);
+      if (!watermarks.length) return;
+      skipSave.current = true;
+      try {
+        watermarks.forEach((object) => canvas.remove(object));
+        canvas.discardActiveObject();
+        canvas.requestRenderAll();
+      } finally {
+        skipSave.current = false;
+      }
+      save();
+      canvas.fire("watermark:changed" as any);
+    },
+    hasWatermark: () =>
+      canvas.getObjects().some((object) => (object as any).isWatermark),
     flipHorizontal: () => {
       canvas.getActiveObjects().forEach((o) => {
         if (!isGuide(o) && !isLocked(o)) o.set("flipX", !o.flipX);

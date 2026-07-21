@@ -133,6 +133,7 @@ export const Sidebar = ({
           />
         )}
         <SidebarItem
+          testId="sidebar-settings"
           icon={Settings}
           label={t("rail.settings")}
           isActive={activeTool === "settings"}

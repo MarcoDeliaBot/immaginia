@@ -2,6 +2,7 @@
 // Usato da: export PPTX (sfondo raster) e Modalità Presentatore (slide a
 // schermo intero). Un solo posto per la logica StaticCanvas + crop workspace.
 import { fabric } from "fabric";
+import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 export const loadStaticPage = (
   json: string,
@@ -19,6 +20,7 @@ export const loadStaticPage = (
         return;
       }
       sc.loadFromJSON(JSON.parse(json), () => {
+        normalizeWatermarkStack(sc);
         const ws = sc.getObjects().find((o) => o.name === "clip") ?? null;
         resolve({ sc, ws });
       });

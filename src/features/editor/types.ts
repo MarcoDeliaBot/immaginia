@@ -58,7 +58,27 @@ export const JSON_KEYS = [
   "fx",
   // L'oggetto resta modificabile ma può essere escluso dagli export finali.
   "showInExport",
+  // Filigrana creativa volontaria: normale nel design oppure visibile soltanto
+  // durante l'export. Non è mai la filigrana commerciale del piano gratuito.
+  "isWatermark",
+  "watermarkMode",
+  "watermarkKind",
 ];
+
+export type WatermarkMode = "design" | "export";
+
+export interface WatermarkConfig {
+  kind: "text" | "logo";
+  text?: string;
+  logoDataUrl?: string;
+  mode: WatermarkMode;
+  repeat: boolean;
+  opacity: number;
+  angle: number;
+  size: number;
+  spacing: number;
+  color: string;
+}
 
 export const filters = [
   "none",
@@ -530,6 +550,10 @@ export interface Editor {
   };
   setShowInExport: (visible: boolean) => void;
   getShowInExport: () => boolean;
+  // Filigrana creativa per bozze cliente/branding (mai imposta dal piano).
+  setWatermark: (config: WatermarkConfig) => Promise<boolean>;
+  removeWatermark: () => void;
+  hasWatermark: () => boolean;
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;

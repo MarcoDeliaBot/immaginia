@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { useCallback, useRef, useState } from "react";
 
 import { JSON_KEYS } from "@/features/editor/types";
+import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
 
 interface UseHistoryProps {
   canvas: fabric.Canvas | null;
@@ -69,6 +70,7 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
       );
 
       canvas?.loadFromJSON(previousState, () => {
+        normalizeWatermarkStack(canvas);
         canvas.renderAll();
         setHistoryIndex(previousIndex);
         skipSave.current = false;
@@ -87,6 +89,7 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
       );
 
       canvas?.loadFromJSON(nextState, () => {
+        normalizeWatermarkStack(canvas);
         canvas.renderAll();
         setHistoryIndex(nextIndex);
         skipSave.current = false;

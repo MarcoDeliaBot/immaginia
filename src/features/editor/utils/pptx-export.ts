@@ -89,6 +89,19 @@ export async function exportPagesToPptx(opts: {
     const wsW = ws.getScaledWidth();
     const wsH = ws.getScaledHeight();
 
+    // Nel canvas di lavoro queste filigrane sono invisibili per mantenere il
+    // master pulito; nel file esportato devono invece essere renderizzate.
+    sc.getObjects().forEach((object) => {
+      const custom = object as any;
+      if (
+        custom.isWatermark &&
+        custom.watermarkMode === "export" &&
+        custom.showInExport !== false
+      ) {
+        object.set({ visible: true });
+      }
+    });
+
     const texts = sc.getObjects().filter(isEditableText) as fabric.Textbox[];
     const hiddenFromExport = sc.getObjects().filter(
       (o) =>
