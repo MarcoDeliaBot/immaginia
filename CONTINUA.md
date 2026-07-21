@@ -65,6 +65,31 @@ completa **260/260** verdi. Il limite prudenziale già documentato dello snap
 in ridimensionamento su oggetti ruotati resta intenzionale: evita deformazioni
 perché gli assi locali non coincidono con quelli del canvas.
 
+## Fatto (21/7/2026) — fondazione architettura plugin editor P3
+Chiuso il P3 con un modello **interno, dichiarativo e tipizzato**, senza eseguire
+codice remoto: `editor-plugin-manifest.ts` è ora la fonte unica per i 22 tool,
+21 pannelli, icone/etichette/default della rail, dipendenze dalla selezione e
+lifecycle canvas (oggi Disegna). `editor-tool-panels.tsx` registra i componenti
+React e conserva esplicitamente l’ordine DOM storico, perché tutti i pannelli
+restano montati per non perderne lo stato locale.
+
+Eliminate le liste duplicate da `editor.tsx`, `sidebar.tsx`, `types.ts`,
+`settings-sidebar.tsx` e `use-rail-prefs.ts`: aggiungere un tool interno richiede
+ora manifesto + componente, mentre TypeScript impedisce di dimenticare il
+mapping del pannello. Impostazioni resta non occultabile; le preferenze esistenti
+in localStorage sono compatibili. I pulsanti rail ora hanno `type="button"` e
+`aria-pressed`, senza nuove stringhe UI.
+
+Gate permanenti: `test-editor-plugin-contract` **10/10** in `npm run check` e
+`test-editor-plugins` **10/10** nella suite browser. Regressione editor completa
+**270/270** verde. Un futuro SDK/marketplace di terze parti NON è implicito in
+questa V1: resta in roadmap solo con sandbox, permessi espliciti e firma.
+
+Durante l’audit finale è uscito l’advisory su `@hono/node-server <2.0.5`
+(path traversal Windows). L’SDK MCP 1.29 dipende ancora da `^1.19.9`: applicato
+override testato a **2.0.11** invece del `npm audit fix --force` che avrebbe
+retrocesso l’SDK. Audit runtime 0; MCP contract 15/15 + protocollo 19/19 verdi.
+
 ## Fatto (16/7/2026) — copertura Canva dal 26% al 52%
 Griglia/retine + righelli + guide (#55) · calamita e allinea/distribuisci (#56)
 · raggruppa/blocca (#60) · ritocco foto: slider, crop flip-aware, specchia (#59)

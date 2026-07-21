@@ -1,0 +1,270 @@
+import {
+  Frame,
+  ImageIcon,
+  Layers,
+  LayoutTemplate,
+  Palette,
+  Pencil,
+  QrCode,
+  Settings,
+  Shapes,
+  Sparkles,
+  Sticker,
+  Type,
+  type LucideIcon,
+} from "lucide-react";
+
+export interface EditorRailPlugin {
+  key: string;
+  labelKey: string;
+  icon: LucideIcon;
+  defaultVisible: boolean;
+  configurable: boolean;
+  testId?: string;
+  magic?: boolean;
+}
+
+export interface EditorPluginDefinition {
+  id: string;
+  panel: boolean;
+  requiresSelection?: boolean;
+  canvasMode?: "draw";
+  rail?: EditorRailPlugin;
+}
+
+// Manifesto interno, dichiarativo e senza codice eseguibile di terze parti.
+// È la fonte unica per tipo ActiveTool, barra, preferenze, lifecycle leggero
+// e renderer dei pannelli. Nuovi strumenti entrano qui + nel mapping React.
+export const EDITOR_PLUGIN_MANIFEST = [
+  { id: "select", panel: false },
+  {
+    id: "templates",
+    panel: true,
+    rail: {
+      key: "templates",
+      labelKey: "rail.templates",
+      icon: LayoutTemplate,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "images",
+    panel: true,
+    rail: {
+      key: "images",
+      labelKey: "rail.images",
+      icon: ImageIcon,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "text",
+    panel: true,
+    rail: {
+      key: "text",
+      labelKey: "rail.text",
+      icon: Type,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "shapes",
+    panel: true,
+    rail: {
+      key: "shapes",
+      labelKey: "rail.shapes",
+      icon: Shapes,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-shapes",
+    },
+  },
+  {
+    id: "styles",
+    panel: true,
+    rail: {
+      key: "styles",
+      labelKey: "rail.styles",
+      icon: Palette,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "frames",
+    panel: true,
+    rail: {
+      key: "frames",
+      labelKey: "rail.frames",
+      icon: Frame,
+      defaultVisible: false,
+      configurable: true,
+    },
+  },
+  {
+    id: "stickers",
+    panel: true,
+    rail: {
+      key: "stickers",
+      labelKey: "rail.stickers",
+      icon: Sticker,
+      defaultVisible: false,
+      configurable: true,
+    },
+  },
+  {
+    id: "draw",
+    panel: true,
+    canvasMode: "draw",
+    rail: {
+      key: "draw",
+      labelKey: "rail.draw",
+      icon: Pencil,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "layers",
+    panel: true,
+    rail: {
+      key: "layers",
+      labelKey: "rail.layers",
+      icon: Layers,
+      defaultVisible: true,
+      configurable: true,
+    },
+  },
+  {
+    id: "qr",
+    panel: true,
+    rail: {
+      key: "qr",
+      labelKey: "rail.qr",
+      icon: QrCode,
+      defaultVisible: false,
+      configurable: true,
+    },
+  },
+  {
+    id: "ai",
+    panel: true,
+    rail: {
+      key: "ai",
+      labelKey: "rail.ai",
+      icon: Sparkles,
+      defaultVisible: true,
+      configurable: true,
+      magic: true,
+    },
+  },
+  {
+    id: "settings",
+    panel: true,
+    rail: {
+      key: "settings",
+      labelKey: "rail.settings",
+      icon: Settings,
+      defaultVisible: true,
+      configurable: false,
+      testId: "sidebar-settings",
+    },
+  },
+  { id: "fill", panel: true, requiresSelection: true },
+  { id: "stroke-color", panel: true, requiresSelection: true },
+  { id: "stroke-width", panel: true, requiresSelection: true },
+  { id: "font", panel: true, requiresSelection: true },
+  { id: "opacity", panel: true, requiresSelection: true },
+  { id: "filter", panel: true, requiresSelection: true },
+  { id: "remove-bg", panel: true, requiresSelection: true },
+  { id: "magic-layers", panel: true },
+  { id: "magic-eraser", panel: true, requiresSelection: true },
+] as const satisfies readonly EditorPluginDefinition[];
+
+export type EditorPluginId = (typeof EDITOR_PLUGIN_MANIFEST)[number]["id"];
+export type EditorPanelPluginId = Extract<
+  (typeof EDITOR_PLUGIN_MANIFEST)[number],
+  { panel: true }
+>["id"];
+
+// Ordine DOM storico: i pannelli restano tutti montati per conservarne lo
+// stato locale. È quindi parte del contratto di compatibilità (focus, overlay,
+// selettori E2E), distinto dall'ordine visivo della rail.
+export const EDITOR_PANEL_PLUGIN_IDS = [
+  "shapes",
+  "styles",
+  "stickers",
+  "fill",
+  "stroke-color",
+  "stroke-width",
+  "opacity",
+  "text",
+  "font",
+  "images",
+  "frames",
+  "templates",
+  "filter",
+  "ai",
+  "remove-bg",
+  "magic-layers",
+  "magic-eraser",
+  "layers",
+  "qr",
+  "draw",
+  "settings",
+] as const satisfies readonly EditorPanelPluginId[];
+
+export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(
+  (plugin): plugin is Extract<(typeof EDITOR_PLUGIN_MANIFEST)[number], { rail: object }> =>
+    "rail" in plugin,
+);
+
+export type RailKey = Extract<
+  (typeof EDITOR_RAIL_PLUGINS)[number],
+  { rail: { configurable: true } }
+>["rail"]["key"];
+
+export const EDITOR_CONFIGURABLE_RAIL_PLUGINS = EDITOR_RAIL_PLUGINS.filter(
+  (plugin): plugin is Extract<
+    (typeof EDITOR_RAIL_PLUGINS)[number],
+    { rail: { configurable: true } }
+  > => plugin.rail.configurable,
+);
+
+export const getEditorPlugin = (id: EditorPluginId) =>
+  EDITOR_PLUGIN_MANIFEST.find((plugin) => plugin.id === id) as
+    | (EditorPluginDefinition & { id: EditorPluginId })
+    | undefined;
+
+export const editorPluginRequiresSelection = (id: EditorPluginId) =>
+  getEditorPlugin(id)?.requiresSelection === true;
+
+export const validateEditorPluginManifest = (): string[] => {
+  const errors: string[] = [];
+  const definitions: readonly EditorPluginDefinition[] = EDITOR_PLUGIN_MANIFEST;
+  const ids = EDITOR_PLUGIN_MANIFEST.map(({ id }) => id);
+  const railKeys = EDITOR_RAIL_PLUGINS.map(({ rail }) => rail.key);
+  if (new Set(ids).size !== ids.length) errors.push("duplicate plugin id");
+  if (new Set(railKeys).size !== railKeys.length) errors.push("duplicate rail key");
+  const declaredPanels = definitions.filter(({ panel }) => panel).map(({ id }) => id);
+  if (
+    new Set(EDITOR_PANEL_PLUGIN_IDS).size !== EDITOR_PANEL_PLUGIN_IDS.length ||
+    declaredPanels.length !== EDITOR_PANEL_PLUGIN_IDS.length ||
+    declaredPanels.some((id) => !EDITOR_PANEL_PLUGIN_IDS.includes(id as EditorPanelPluginId))
+  ) {
+    errors.push("panel mount order does not cover the manifest");
+  }
+  if (definitions.filter(({ canvasMode }) => canvasMode === "draw").length > 1) {
+    errors.push("multiple draw canvas modes");
+  }
+  EDITOR_RAIL_PLUGINS.forEach((plugin) => {
+    if (!plugin.panel) errors.push(`rail plugin without panel: ${plugin.id}`);
+    if (!plugin.rail.labelKey.startsWith("rail.")) {
+      errors.push(`invalid rail label: ${plugin.id}`);
+    }
+  });
+  return errors;
+};

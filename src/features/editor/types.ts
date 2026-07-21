@@ -3,6 +3,7 @@ import { ITextboxOptions } from "fabric/fabric-impl";
 import * as material from "material-colors";
 
 import type { GridState } from "@/features/editor/utils/grid-guides";
+import type { EditorPluginId } from "@/features/editor/plugins/editor-plugin-manifest";
 import type {
   EditorCommand,
   EditorCommandBatch,
@@ -175,17 +176,6 @@ export const fonts = [
   "Lucida Console",
 ];
 
-export const selectionDependentTools = [
-  "fill",
-  "font",
-  "filter",
-  "opacity",
-  "remove-bg",
-  "magic-eraser",
-  "stroke-color",
-  "stroke-width",
-];
-
 export const colors = [
   material.red["500"],
   material.pink["500"],
@@ -208,29 +198,7 @@ export const colors = [
   "transparent",
 ];
 
-export type ActiveTool =
-  | "select"
-  | "shapes"
-  | "stickers"
-  | "text"
-  | "images"
-  | "frames"
-  | "draw"
-  | "fill"
-  | "stroke-color"
-  | "stroke-width"
-  | "font"
-  | "opacity"
-  | "filter"
-  | "settings"
-  | "ai"
-  | "remove-bg"
-  | "magic-layers"
-  | "magic-eraser"
-  | "layers"
-  | "qr"
-  | "styles"
-  | "templates";
+export type ActiveTool = EditorPluginId;
 
 export const FILL_COLOR = "rgba(0,0,0,1)";
 export const STROKE_COLOR = "rgba(0,0,0,1)";

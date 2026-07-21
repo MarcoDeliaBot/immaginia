@@ -4,24 +4,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   ChevronDown,
-  Frame,
   Grid3x3,
-  ImageIcon,
-  Layers,
-  LayoutTemplate,
   Lock,
   LockOpen,
   Magnet,
-  Palette,
   PanelLeft,
-  Pencil,
-  QrCode,
   Ruler,
-  Shapes,
-  Sparkles,
-  Sticker,
   Trash2,
-  Type,
 } from "lucide-react";
 
 import { ActiveTool, Editor, GridMode } from "@/features/editor/types";
@@ -30,11 +19,8 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import { WatermarkPanel } from "@/features/editor/components/watermark-panel";
-import {
-  RAIL_KEYS,
-  RailKey,
-  useRailPrefs,
-} from "@/features/editor/hooks/use-rail-prefs";
+import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
+import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/editor-plugin-manifest";
 
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
@@ -85,34 +71,6 @@ const Toggle = ({
 
 // Icone ed etichette dei toggle "Barra laterale" — stesso ordine della barra.
 // Le etichette riusano le chiavi rail.* già tradotte in tutte le 22 lingue.
-const RAIL_ICONS: Record<RailKey, React.ElementType> = {
-  templates: LayoutTemplate,
-  images: ImageIcon,
-  text: Type,
-  shapes: Shapes,
-  styles: Palette,
-  frames: Frame,
-  stickers: Sticker,
-  draw: Pencil,
-  layers: Layers,
-  qr: QrCode,
-  ai: Sparkles,
-};
-
-const RAIL_LABEL_KEYS = {
-  templates: "rail.templates",
-  images: "rail.images",
-  text: "rail.text",
-  shapes: "rail.shapes",
-  styles: "rail.styles",
-  frames: "rail.frames",
-  stickers: "rail.stickers",
-  draw: "rail.draw",
-  layers: "rail.layers",
-  qr: "rail.qr",
-  ai: "rail.ai",
-} as const;
-
 export const SettingsSidebar = ({
   editor,
   activeTool,
@@ -250,15 +208,15 @@ export const SettingsSidebar = ({
             {t("settings.rail.desc")}
           </p>
           <div className="grid grid-cols-2 gap-2">
-            {RAIL_KEYS.map((key) => (
+            {EDITOR_CONFIGURABLE_RAIL_PLUGINS.map(({ rail }) => (
               <Toggle
-                key={key}
-                on={railPrefs[key]}
-                onClick={() => setRailPref(key, !railPrefs[key])}
-                icon={RAIL_ICONS[key]}
-                testId={`rail-toggle-${key}`}
+                key={rail.key}
+                on={railPrefs[rail.key]}
+                onClick={() => setRailPref(rail.key, !railPrefs[rail.key])}
+                icon={rail.icon}
+                testId={`rail-toggle-${rail.key}`}
               >
-                {t(RAIL_LABEL_KEYS[key])}
+                {t(rail.labelKey)}
               </Toggle>
             ))}
           </div>

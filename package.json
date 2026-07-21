@@ -6,6 +6,7 @@
     "immaginia-mcp": "scripts/immaginia-mcp.mjs"
   },
   "overrides": {
+    "@hono/node-server": "2.0.11",
     "onnxruntime-node": "npm:empty-npm-package@1.0.0",
     "postcss": "8.5.20"
   },
@@ -17,12 +18,14 @@
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run test:patch-guard && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build",
+    "check": "npm run typecheck && npm run lint && npm run test:patch-guard && npm run test:plugin-contract && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build",
     "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
     "test:e2e:security": "node e2e/test-security.mjs",
     "test:patch-guard": "tsx e2e/test-patch-guard.ts",
-    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-history.mjs e2e/test-grid-guides.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-mcp-bridge.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs",
+    "test:plugin-contract": "tsx e2e/test-editor-plugin-contract.ts",
+    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-editor-plugins.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-history.mjs e2e/test-grid-guides.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-mcp-bridge.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs",
+    "test:e2e:editor-plugins": "node e2e/test-editor-plugins.mjs",
     "test:e2e:history": "node e2e/test-history.mjs",
     "test:e2e:grid-guides": "node e2e/test-grid-guides.mjs",
     "test:e2e:command-layer": "node e2e/test-command-layer.mjs",

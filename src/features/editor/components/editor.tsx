@@ -7,10 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ResponseType } from "@/features/projects/api/use-get-project";
 import { useUpdateProject } from "@/features/projects/api/use-update-project";
 
-import { 
-  ActiveTool, 
-  selectionDependentTools
-} from "@/features/editor/types";
+import { ActiveTool } from "@/features/editor/types";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useMcpCommandBridge } from "@/features/editor/hooks/use-mcp-command-bridge";
 import { Navbar } from "@/features/editor/components/navbar";
@@ -23,29 +20,13 @@ import { setActiveProject } from "@/lib/activity-client";
 import { useEditor } from "@/features/editor/hooks/use-editor";
 import { Sidebar } from "@/features/editor/components/sidebar";
 import { Toolbar } from "@/features/editor/components/toolbar";
-import { ShapeSidebar } from "@/features/editor/components/shape-sidebar";
-import { StylesSidebar } from "@/features/editor/components/styles-sidebar";
-import { StickerSidebar } from "@/features/editor/components/sticker-sidebar";
-import { FillColorSidebar } from "@/features/editor/components/fill-color-sidebar";
-import { StrokeColorSidebar } from "@/features/editor/components/stroke-color-sidebar";
-import { StrokeWidthSidebar } from "@/features/editor/components/stroke-width-sidebar";
-import { OpacitySidebar } from "@/features/editor/components/opacity-sidebar";
-import { TextSidebar } from "@/features/editor/components/text-sidebar";
-import { FontSidebar } from "@/features/editor/components/font-sidebar";
-import { ImageSidebar } from "@/features/editor/components/image-sidebar";
-import { FrameSidebar } from "@/features/editor/components/frame-sidebar";
-import { FilterSidebar } from "@/features/editor/components/filter-sidebar";
-import { DrawSidebar } from "@/features/editor/components/draw-sidebar";
-import { AiSidebar } from "@/features/editor/components/ai-sidebar";
-import { TemplateSidebar } from "@/features/editor/components/template-sidebar";
-import { RemoveBgSidebar } from "@/features/editor/components/remove-bg-sidebar";
-import { MagicLayersSidebar } from "@/features/editor/components/magic-layers-sidebar";
-import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-sidebar";
-import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
-import { QrSidebar } from "@/features/editor/components/qr-sidebar";
+import { EditorToolPanels } from "@/features/editor/plugins/editor-tool-panels";
+import {
+  editorPluginRequiresSelection,
+  getEditorPlugin,
+} from "@/features/editor/plugins/editor-plugin-manifest";
 import { PropertiesPanel } from "@/features/editor/components/properties-panel";
 import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
-import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
 import { Rulers } from "@/features/editor/components/rulers";
 import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
@@ -173,7 +154,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   }, [demo, initialData.id]);
 
   const onClearSelection = useCallback(() => {
-    if (selectionDependentTools.includes(activeTool)) {
+    if (editorPluginRequiresSelection(activeTool)) {
       setActiveTool("select");
     }
   }, [activeTool]);
@@ -194,11 +175,13 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   editorRef.current = editor;
 
   const onChangeActiveTool = useCallback((tool: ActiveTool) => {
-    if (tool === "draw") {
+    const nextPlugin = getEditorPlugin(tool);
+    const currentPlugin = getEditorPlugin(activeTool);
+    if (nextPlugin?.canvasMode === "draw") {
       editor?.enableDrawingMode();
     }
 
-    if (activeTool === "draw") {
+    if (currentPlugin?.canvasMode === "draw") {
       editor?.disableDrawingMode();
     }
 
@@ -440,107 +423,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}
         />
-        <ShapeSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <StylesSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <StickerSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <FillColorSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <StrokeColorSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <StrokeWidthSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <OpacitySidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <TextSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <FontSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <ImageSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <FrameSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <TemplateSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <FilterSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <AiSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <RemoveBgSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <MagicLayersSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <MagicEraserSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <LayersSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <QrSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <DrawSidebar
-          editor={editor}
-          activeTool={activeTool}
-          onChangeActiveTool={onChangeActiveTool}
-        />
-        <SettingsSidebar
+        <EditorToolPanels
           editor={editor}
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}

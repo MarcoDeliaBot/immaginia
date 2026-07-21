@@ -1,0 +1,76 @@
+import {
+  EDITOR_CONFIGURABLE_RAIL_PLUGINS,
+  EDITOR_PLUGIN_MANIFEST,
+  EDITOR_RAIL_PLUGINS,
+  editorPluginRequiresSelection,
+  getEditorPlugin,
+  validateEditorPluginManifest,
+  type EditorPluginId,
+} from "../src/features/editor/plugins/editor-plugin-manifest";
+
+const failures: string[] = [];
+let total = 0;
+const check = (condition: boolean, message: string) => {
+  total += 1;
+  console.log(condition ? "  OK" : "  FAIL", message);
+  if (!condition) failures.push(message);
+};
+
+check(
+  validateEditorPluginManifest().length === 0,
+  "il manifesto non contiene id, rail o lifecycle incoerenti",
+);
+check(EDITOR_PLUGIN_MANIFEST.length === 22, "tutti i 22 strumenti esistenti sono registrati");
+check(
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 21,
+  "ogni strumento tranne Seleziona possiede un pannello dichiarato",
+);
+check(
+  EDITOR_RAIL_PLUGINS.length === 12 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 11,
+  "la rail conserva 11 voci configurabili più Impostazioni sempre accessibile",
+);
+check(
+  getEditorPlugin("settings")?.rail?.configurable === false &&
+    getEditorPlugin("settings")?.rail?.testId === "sidebar-settings",
+  "Impostazioni resta fissa e mantiene il selettore E2E",
+);
+check(
+  getEditorPlugin("shapes")?.rail?.testId === "sidebar-shapes" &&
+    getEditorPlugin("ai")?.rail?.magic === true,
+  "metadati speciali di Elementi e AI restano nel manifesto",
+);
+
+const hiddenByDefault = EDITOR_CONFIGURABLE_RAIL_PLUGINS
+  .filter(({ rail }) => !rail.defaultVisible)
+  .map(({ rail }) => rail.key)
+  .sort();
+check(
+  hiddenByDefault.join(",") === "frames,qr,stickers",
+  "le preferenze iniziali della barra non cambiano",
+);
+
+const selectionTools = EDITOR_PLUGIN_MANIFEST
+  .filter(({ id }) => editorPluginRequiresSelection(id as EditorPluginId))
+  .map(({ id }) => id)
+  .sort();
+check(
+  selectionTools.join(",") ===
+    "fill,filter,font,magic-eraser,opacity,remove-bg,stroke-color,stroke-width",
+  "i pannelli dipendenti dalla selezione conservano la chiusura automatica",
+);
+check(
+  EDITOR_PLUGIN_MANIFEST.filter(({ id }) => getEditorPlugin(id)?.canvasMode === "draw")
+    .map(({ id }) => id)
+    .join(",") === "draw",
+  "solo Disegna controlla il drawing mode del canvas",
+);
+check(
+  EDITOR_RAIL_PLUGINS.every(({ id, panel, rail }) => panel && rail.key === id),
+  "ogni voce rail punta a un pannello omonimo realmente registrato",
+);
+
+console.log(`\nEditor plugin contract: ${total - failures.length}/${total} verifiche superate`);
+if (failures.length) {
+  console.error(failures.join("\n"));
+  process.exit(1);
+}

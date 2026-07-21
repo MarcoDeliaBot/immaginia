@@ -21,7 +21,9 @@ export const SidebarItem = ({
 }: SidebarItemProps) => {
   return (
     <button
+      type="button"
       data-testid={testId}
+      aria-pressed={isActive}
       onClick={onClick}
       className={cn(
         "w-full aspect-video p-3 py-4 flex flex-col items-center justify-center rounded-none gap-y-2 transition",

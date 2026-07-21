@@ -14,51 +14,27 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState } from "react";
+import {
+  EDITOR_CONFIGURABLE_RAIL_PLUGINS,
+  type RailKey,
+} from "@/features/editor/plugins/editor-plugin-manifest";
 
-export type RailKey =
-  | "templates"
-  | "images"
-  | "text"
-  | "shapes"
-  | "styles"
-  | "frames"
-  | "stickers"
-  | "draw"
-  | "layers"
-  | "qr"
-  | "ai";
+export type { RailKey } from "@/features/editor/plugins/editor-plugin-manifest";
 
 const STORAGE_KEY = "imm-rail-prefs";
 const EVENT = "imm-rail-prefs-changed";
 
 // Ordine = ordine delle voci nella barra (usato anche dai toggle in Impostazioni)
-export const RAIL_KEYS: RailKey[] = [
-  "templates",
-  "images",
-  "text",
-  "shapes",
-  "styles",
-  "frames",
-  "stickers",
-  "draw",
-  "layers",
-  "qr",
-  "ai",
-];
+export const RAIL_KEYS = EDITOR_CONFIGURABLE_RAIL_PLUGINS.map(
+  ({ rail }) => rail.key,
+);
 
-const DEFAULTS: Record<RailKey, boolean> = {
-  templates: true,
-  images: true,
-  text: true,
-  shapes: true,
-  styles: true, // pannello Stili (19/7, idea VistaCreate)
-  frames: false, // dentro Elementi
-  stickers: false, // dentro Elementi
-  draw: true,
-  layers: true,
-  qr: false, // dentro Elementi
-  ai: true,
-};
+const DEFAULTS = Object.fromEntries(
+  EDITOR_CONFIGURABLE_RAIL_PLUGINS.map(({ rail }) => [
+    rail.key,
+    rail.defaultVisible,
+  ]),
+) as Record<RailKey, boolean>;
 
 export function readRailPrefs(): Record<RailKey, boolean> {
   if (typeof window === "undefined") return { ...DEFAULTS };

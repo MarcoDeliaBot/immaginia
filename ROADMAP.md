@@ -62,6 +62,15 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 > il motore già avanzato di griglia, guide manuali, snap, bypass Ctrl e distanze;
 > corretto il blocco delle guide dopo JSON/Undo/cambio pagina. Gate dedicati
 > 10/10 + 12/12; regressione editor complessiva 260/260.
+> **ARCHITETTURA PLUGIN P3 (21/7): ✅ fondazione interna** — i 22 strumenti,
+> 21 pannelli, rail, default, icone, dipendenze dalla selezione e lifecycle
+> Disegna hanno ora un manifesto tipizzato unico + renderer centrale. Rimossi
+> elenchi duplicati da editor/sidebar/impostazioni; ordine DOM storico protetto
+> da contratto. Gate contratto 10/10 + UI 10/10; suite editor 270/270. Nessun
+> codice esterno viene eseguito: marketplace firmato/sandboxato resta estensione.
+> Audit conclusivo: override compatibile `@hono/node-server` 2.0.11 chiude il
+> path traversal Windows transitivo dell’SDK MCP; runtime **0 vulnerabilità**,
+> contratto MCP 15/15 e protocollo 19/19 invariati.
 > **RECUPERO ERRORI (21/7): ✅** boundary applicativo + ultima rete globale,
 > Riprova/dashboard e report volontario privacy-first verso il ticketing; test
 > dedicato 10/10. Nessun URL completo, stack, token o contenuto progetto inviato.
@@ -98,7 +107,8 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 - **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
   ✅ [P2] watermark, ✅ [P2] command-layer serializzabile, ✅ [P2] **MCP server
   locale autenticato**, ✅ [P3] **confronto snapping/guide + hardening history**,
-  [P3] modello a plugin.
+  ✅ [P3] **modello plugin interno tipizzato**. Estensione futura preservata:
+  SDK/marketplace per plugin terzi soltanto dopo sandbox, permessi e firma.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
   Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
   notifiche e messaggi sono completi. Restano S5-S9 e i guardrail elencati
