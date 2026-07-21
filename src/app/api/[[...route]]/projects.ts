@@ -15,8 +15,8 @@ const app = new Hono()
     zValidator(
       "query",
       z.object({
-        page: z.coerce.number(),
-        limit: z.coerce.number(),
+        page: z.coerce.number().int().min(1),
+        limit: z.coerce.number().int().min(1).max(100),
       }),
     ),
     async (c) => {
@@ -25,7 +25,7 @@ const app = new Hono()
       const data = await db
         .select()
         .from(projects)
-        .where(eq(projects.isTemplate, true))
+        .where(and(eq(projects.isTemplate, true), isNull(projects.deletedAt)))
         .limit(limit)
         .offset((page -1) * limit)
         .orderBy(

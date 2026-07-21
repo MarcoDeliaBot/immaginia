@@ -17,6 +17,7 @@ import {
   FolderPlus,
   Globe,
   LayoutGrid,
+  LayoutTemplate,
   List,
   MoreHorizontal,
   Pencil,
@@ -67,6 +68,8 @@ export interface ProjectItem {
   starred?: boolean | null;
   /** Social S1: il progetto ha uno snapshot pubblico attivo (badge "Pubblico") */
   isPublic?: boolean;
+  /** Pubblicazione come template dinamico, gestibile soltanto dagli admin. */
+  isTemplate?: boolean | null;
   updatedAt: string | Date;
 }
 
@@ -124,6 +127,8 @@ interface ProjectsViewProps {
   // Social S1: pubblica / ritira lo snapshot pubblico del progetto
   onPublish?: (id: string) => void;
   onUnpublish?: (id: string) => void;
+  canManageTemplates?: boolean;
+  onTemplateChange?: (id: string, enabled: boolean) => void;
   // Filtro per tipo/formato — automatico, meglio di Canva (Fase 2b)
   kindFilter: string | null;
   onKindFilterChange: (k: string | null) => void;
@@ -321,6 +326,20 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <EyeOff className="size-4 mr-2" /> {t("social.unpublish")}
               </DropdownMenuItem>
             )}
+          </>
+        )}
+        {props.canManageTemplates && props.onTemplateChange && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              data-testid={p.isTemplate ? "remove-template" : "make-template"}
+              onClick={() => props.onTemplateChange!(p.id, !p.isTemplate)}
+            >
+              <LayoutTemplate className="size-4 mr-2 text-primary" />
+              {p.isTemplate
+                ? t("dash.action.removeTemplate")
+                : t("dash.action.makeTemplate")}
+            </DropdownMenuItem>
           </>
         )}
         <DropdownMenuSeparator />
@@ -815,6 +834,15 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   {(p.pagesCount ?? 1) > 1 && (
                     <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[13.5px] font-medium" data-testid="pages-badge">
                       {t("dash.card.pages", { n: p.pagesCount! })}
+                    </span>
+                  )}
+                  {p.isTemplate && (
+                    <span
+                      data-testid="template-badge"
+                      className="inline-flex items-center gap-1 rounded bg-fuchsia-50 px-1.5 py-0.5 text-[13.5px] font-medium text-fuchsia-700"
+                    >
+                      <LayoutTemplate className="size-3" />
+                      {t("dash.template.badge")}
                     </span>
                   )}
                   {p.folderName && (

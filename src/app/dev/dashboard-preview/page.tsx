@@ -236,6 +236,17 @@ export default function DashboardPreview() {
         onUnpublish={(id) => {
           fetch(`/api/social/publish/${id}`, { method: "DELETE" }).catch(() => {});
         }}
+        canManageTemplates
+        onTemplateChange={(id, enabled) => {
+          fetch(`/api/admin/templates/${id}`, {
+            method: enabled ? "POST" : "DELETE",
+          }).catch(() => {});
+          setItems((prev) =>
+            prev.map((project) =>
+              project.id === id ? { ...project, isTemplate: enabled } : project,
+            ),
+          );
+        }}
       />
     </div>
   );

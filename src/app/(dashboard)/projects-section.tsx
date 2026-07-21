@@ -3,6 +3,7 @@
 // Dashboard V2 — cablaggio dati per ProjectsView (query, mutazioni, stato
 // di ricerca/ordinamento/tab/vista). La UI vive in projects-view.tsx.
 import React, { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
 
@@ -45,6 +46,7 @@ interface ProjectsSectionProps {
 export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const { t } = useI18n();
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [ConfirmDialog, confirm] = useConfirm(
     t("dash.delete.confirm"),
     t("dash.delete.desc"),
@@ -83,6 +85,41 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const publishMutation = usePublishDesign();
   const unpublishMutation = useUnpublishDesign();
   const publishedQuery = useMyPublished();
+  const adminQuery = useQuery<{ role: string | null }>({
+    queryKey: ["admin-me"],
+    queryFn: async () => {
+      const response = await fetch("/api/admin/me");
+      return response.ok ? response.json() : { role: null };
+    },
+    staleTime: 5 * 60_000,
+  });
+  const canManageTemplates =
+    adminQuery.data?.role === "admin" ||
+    adminQuery.data?.role === "superuser";
+  const templateMutation = useMutation({
+    mutationFn: async ({ id, enabled }: { id: string; enabled: boolean }) => {
+      const response = await fetch(`/api/admin/templates/${id}`, {
+        method: enabled ? "POST" : "DELETE",
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body?.error || "template-update-failed");
+      return { id, enabled };
+    },
+    onSuccess: ({ enabled }) => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      queryClient.invalidateQueries({ queryKey: ["templates"] });
+      toast.success(
+        t(enabled ? "dash.action.makeTemplate" : "dash.action.removeTemplate"),
+      );
+    },
+    onError: (error) => {
+      toast.error(
+        error instanceof Error && error.message === "missing-thumbnail"
+          ? t("dash.template.saveFirst")
+          : t("dash.loadFailed"),
+      );
+    },
+  });
 
   // Nei tab normali "elimina" = cestino (recuperabile); nel Cestino =
   // eliminazione DEFINITIVA con conferma.
@@ -192,6 +229,10 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
           unpublishMutation.mutate(id, {
             onSuccess: () => publishedQuery.refetch(),
           })
+        }
+        canManageTemplates={canManageTemplates}
+        onTemplateChange={(id, enabled) =>
+          templateMutation.mutate({ id, enabled })
         }
       />
       {hasNextPage && !q && (

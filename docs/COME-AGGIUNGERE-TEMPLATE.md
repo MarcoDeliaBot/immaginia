@@ -81,32 +81,32 @@ zero database. È così che sono fatti Mega Sale, Coffee Menu, i 4 Davronov, ecc
 > Davronov-Alimardon/canva-clone (Apache-2.0) — vedi `THIRD-PARTY-NOTICES.md`.
 > Qualsiasi template importato da fuori deve essere MIT/Apache/BSD o roba tua.
 
-### Strada 2 — Template dal DATABASE (dinamici) — manca il bottone
+### Strada 2 — Template dal DATABASE (dinamici) ✅
 
 Il motore c'è **già e funziona**: l'API `GET /api/projects/templates` legge
 tutte le righe `projects` con `isTemplate = true`, e sia la dashboard sia
 l'editor le mostrano. Il thumbnail è **quello che l'editor genera da solo a
 ogni salvataggio** (nessun lavoro extra).
 
-Il pezzo mancante: **oggi non esiste NESSUN modo dall'interfaccia per mettere
-`isTemplate = true`** (l'ho verificato: il campo viene solo letto, mai
-scritto). Per farlo ora servirebbe una `UPDATE` a mano sul database Neon:
-```sql
-UPDATE projects SET "isTemplate" = true WHERE id = '<id-del-progetto>';
-```
-Scomodo e da tecnico.
+Il bottone **"Rendi template" è ora disponibile** agli account `admin` e
+`superuser` nel menu ⋯ di ogni progetto. Usa gli endpoint protetti
+`POST /api/admin/templates/:projectId` e
+`DELETE /api/admin/templates/:projectId`; un utente normale riceve sempre 401.
 
-**➡️ Quello che consiglio (e posso costruire): il bottone "Rendi Template".**
-Un'azione admin (endpoint `POST /api/projects/:id/make-template`, protetto dal
-ruolo admin) + una voce nel menu della card di progetto: **"Rendi Template" /
-"Togli da Template"**. Da quel momento **tu, Marco, aggiungi un template così:**
+**Come aggiungi un template dinamico:**
+
 1. lo disegni nell'editor,
-2. clic destro sulla card → **"Rendi Template"**,
-3. compare all'istante in dashboard, nell'editor e (se vuoi) in galleria —
-   **dinamico, senza codice, senza deploy, con la miniatura già pronta.**
+2. lo salvi almeno una volta, così esiste la miniatura,
+3. dalla dashboard apri ⋯ sulla card → **"Rendi template"**,
+4. compare all'istante nella sezione template della dashboard e nell'editor —
+   **dinamico, senza codice, senza deploy, con la miniatura già pronta.** Per
+   inserirlo anche nella galleria social usa separatamente “Pubblica”.
 
-È la stessa logica con cui Canva fa gestire i template ai suoi admin. Dimmi
-"fai il bottone" e lo aggiungo (con test Playwright).
+La voce diventa **"Togli dai template"** per ritirarlo. Il progetto deve
+appartenere all'admin che esegue l'azione; la chiave operativa
+`ADMIN_SETUP_KEY` può agire su qualunque progetto. Se manca la miniatura l'API
+risponde 422 e la UI invita a salvare prima. In questa beta tutti i template
+sono gratuiti (`isPro=false`).
 
 ---
 
@@ -116,5 +116,5 @@ ruolo admin) + una voce nel menu della card di progetto: **"Rendi Template" /
   vera quando vuoi.
 - I template **reali** sono i **10 built-in** (nel repo) + quelli **dal DB**
   (dinamici) — visibili in dashboard ed editor.
-- Per aggiungerne uno **oggi**: Strada 1 (repo). Per aggiungerli **comodo e
-  dinamico domani**: fammi costruire il bottone **"Rendi Template"**.
+- Per aggiungerne uno **oggi**: usa il menu ⋯ → **"Rendi template"** (dinamico,
+  senza deploy), oppure la Strada 1 se deve essere built-in/offline.

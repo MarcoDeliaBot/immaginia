@@ -662,12 +662,13 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   `docs/COME-AGGIUNGERE-TEMPLATE.md`. Sintesi: i template su `immaginia.com/
   #template` (landing) sono **finti** (gradienti CSS statici, non dinamici);
   quelli **veri/dinamici** sono in dashboard (DB via `/api/projects/templates`)
-  e nell'editor (10 built-in + DB). Oggi si aggiungono solo via repo
-  (`BUILTIN_TEMPLATES`). **Opzione consigliata da costruire**: bottone admin
-  **"Rendi Template"** (`POST /api/projects/:id/make-template`) → Marco disegna
-  e con un clic pubblica un template dinamico, miniatura già pronta. Anche:
+  e nell'editor (10 built-in + DB). ✅ **Rendi Template costruito (21/7):** gli
+  admin/superuser possono pubblicare e ritirare un proprio progetto dal menu ⋯
+  della card; ownership, ruolo e miniatura sono validati lato server, tutti i
+  template restano gratis in beta. Endpoint `/api/admin/templates/:projectId`,
+  test E2E permanente. Resta da fare:
   rendere **vera** la sezione `#template` della landing (thumbnail reali dalla
-  galleria + claim "4.000+" onesto). *(attende ok di Marco)*
+  galleria + claim "4.000+" onesto).
 - 📚 **STUDIO MODELLO SOCIAL** → `docs/STUDIO-MODELLO-SOCIAL.md`. Verdetto:
   **non copiare un social, chiudere il "ciclo chiuso"** Crea→Pubblica→Scopri→
   Remixa→Assumi→Impara. Ossatura **Behance** (portfolio+hire, tool-native) +

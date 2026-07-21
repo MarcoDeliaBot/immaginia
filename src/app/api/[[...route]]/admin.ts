@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
-import { asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { getAuthUser } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
@@ -31,6 +31,7 @@ import {
 } from "@/db/schema";
 import { sendEmail } from "@/lib/send-email";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
+import { logActivity } from "@/lib/activity";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -544,6 +545,82 @@ const app = new Hono()
     const role = await roleOf(c);
     return c.json({ role });
   })
+  // Pubblicazione template dinamici: un admin trasforma un proprio progetto
+  // già salvato in modello senza SQL, file o deploy. La chiave setup conserva
+  // l'accesso operativo a qualunque progetto per emergenze/automazioni.
+  .post(
+    "/templates/:projectId",
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      const auth = await getAuthUser(c);
+      const userId = (auth as any)?.token?.id as string | undefined;
+      if (!userId && !hasSetupKey(c)) {
+        return c.json({ error: "Unauthorized" }, 401);
+      }
+      const found = await db
+        .select({
+          id: projects.id,
+          name: projects.name,
+          thumbnailUrl: projects.thumbnailUrl,
+        })
+        .from(projects)
+        .where(
+          and(
+            eq(projects.id, projectId),
+            ...(userId ? [eq(projects.userId, userId)] : []),
+          ),
+        )
+        .limit(1);
+      const project = found[0];
+      if (!project) return c.json({ error: "not-found" }, 404);
+      if (!project.thumbnailUrl?.trim()) {
+        return c.json({ error: "missing-thumbnail" }, 422);
+      }
+      const data = await db
+        .update(projects)
+        .set({ isTemplate: true, isPro: false, updatedAt: new Date() })
+        .where(eq(projects.id, projectId))
+        .returning({ id: projects.id, isTemplate: projects.isTemplate });
+      if (userId) {
+        await logActivity(userId, "template.publish", projectId, project.name);
+      }
+      return c.json({ data: data[0] });
+    },
+  )
+  .delete(
+    "/templates/:projectId",
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      const auth = await getAuthUser(c);
+      const userId = (auth as any)?.token?.id as string | undefined;
+      if (!userId && !hasSetupKey(c)) {
+        return c.json({ error: "Unauthorized" }, 401);
+      }
+      const data = await db
+        .update(projects)
+        .set({ isTemplate: false, isPro: false, updatedAt: new Date() })
+        .where(
+          and(
+            eq(projects.id, projectId),
+            ...(userId ? [eq(projects.userId, userId)] : []),
+          ),
+        )
+        .returning({
+          id: projects.id,
+          name: projects.name,
+          isTemplate: projects.isTemplate,
+        });
+      if (!data[0]) return c.json({ error: "not-found" }, 404);
+      if (userId) {
+        await logActivity(userId, "template.unpublish", projectId, data[0].name);
+      }
+      return c.json({ data: data[0] });
+    },
+  )
   .get("/stats", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const one = async (q: Promise<{ n: number }[]>) => {

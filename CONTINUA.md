@@ -3998,3 +3998,23 @@ typecheck, ESLint e build Next 15 verdi. Anche il blocco forme/CI precedente è
 verde sul runner GitHub
 [29835114280](https://github.com/MarcoDeliaBot/immaginia/actions/runs/29835114280),
 con `checkout@v5` e `setup-node@v6` e senza il precedente avviso Node 20.
+
+## Fatto (21/7, centododicesima) — RENDI TEMPLATE DINAMICO
+Chiuso il pezzo mancante descritto in `docs/COME-AGGIUNGERE-TEMPLATE.md`.
+
+- menu ⋯ della card: **Rendi template / Togli dai template**, visibile solo a
+  `admin` e `superuser`; badge Template immediato sulla card;
+- endpoint `POST|DELETE /api/admin/templates/:projectId`: controllo ruolo,
+  ownership del progetto e miniatura obbligatoria; la chiave setup conserva
+  l'accesso operativo globale, gli utenti normali ricevono 401;
+- pubblicazione forza `isPro=false`, coerente con la beta gratis per tutti;
+- invalidazione automatica di progetti e template: la nuova voce compare in
+  dashboard e pannello editor senza refresh manuale né deploy;
+- rimozione dal cestino esclusa dal feed template; paginazione validata
+  (pagina ≥1, limite 1–100); log attività template.publish/unpublish;
+- quattro nuove stringhe UI presenti in tutte le 32 lingue (italiano curato,
+  fallback inglese nelle altre).
+
+**Verifica:** typecheck, ESLint e build Next 15 verdi; test dashboard esteso a
+11/11: otto preview reali, touch, POST, badge, DELETE e rifiuto non-admin;
+suite social/supporto complessiva 103/103.

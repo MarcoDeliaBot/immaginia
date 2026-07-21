@@ -14,6 +14,15 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+const templateCalls = [];
+await page.route("**/api/admin/templates/*", async (route) => {
+  templateCalls.push(route.request().method());
+  await route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ data: { id: "3" } }),
+  });
+});
 await page.goto("http://localhost:3000/dev/dashboard-preview", {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
@@ -70,6 +79,36 @@ check(
   "un secondo tap richiude l'anteprima",
 );
 
+// Amministrazione template dinamici: il menu pubblica/ritira e aggiorna il
+// badge senza chiedere SQL o un deploy.
+const ordinaryCard = page.locator('[data-testid="project-card"]', {
+  hasText: "Post saldi estate",
+});
+await ordinaryCard.hover();
+await ordinaryCard.locator('button[aria-label="menu"]').click();
+await page.locator('[data-testid="make-template"]').click();
+await ordinaryCard.locator('[data-testid="template-badge"]').waitFor({
+  state: "visible",
+});
+check(templateCalls.at(-1) === "POST", "Rendi template usa l'endpoint admin POST");
+check(
+  (await ordinaryCard.locator('[data-testid="template-badge"]').count()) === 1,
+  "il progetto pubblicato mostra il badge Template",
+);
+await ordinaryCard.hover();
+await ordinaryCard.locator('button[aria-label="menu"]').click();
+await page.locator('[data-testid="remove-template"]').click();
+check(templateCalls.at(-1) === "DELETE", "Togli dai template usa DELETE");
+check(
+  (await ordinaryCard.locator('[data-testid="template-badge"]').count()) === 0,
+  "ritirando il template il badge scompare",
+);
+
+const unauthorized = await page.request.post(
+  "http://localhost:3000/api/admin/templates/not-mine",
+);
+check(unauthorized.status() === 401, "l'endpoint template rifiuta utenti non admin");
+
 const screenshotPath = path.join(
   process.env.TEMP || process.env.TMP || "/tmp",
   "immaginia-dashboard-pages.png",
@@ -83,5 +122,5 @@ if (failures.length) {
   process.exit(1);
 }
 console.log(
-  `Anteprime dashboard: ${total - failures.length}/${total} verifiche superate`,
+  `Dashboard multipagina e template: ${total - failures.length}/${total} verifiche superate`,
 );
