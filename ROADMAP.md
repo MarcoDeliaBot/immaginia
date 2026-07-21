@@ -7,9 +7,10 @@
 > vere ovunque, mai icone generiche).
 > **🎯 IDENTITÀ (Marco 21/7):** Immaginia = **studio creativo europeo, privacy-first,
 > con automazione, collaborazione semplice e AI davvero consapevole del canvas**. Non
-> solo dove crei: dove **impari, vieni scoperto, collabori, riusi correttamente** il
-> lavoro altrui e **dimostri come è nato** ciò che pubblichi. (Dettaglio pilastri in
-> CONTINUA → "Visione / Identità".)
+> solo dove crei: dove **impari, vieni scoperto, collabori e riusi liberamente ciò
+> che è pubblico**, trasformando il lavoro in reputazione e opportunità. Provenienza
+> e C2PA restano backstage facoltativo, non un messaggio morale né un vincolo al
+> remix. (Correzione Marco 22/7; dettaglio in CONTINUA → "Visione / Identità".)
 >
 > **LEGENDA STATI** (solo queste 5 icone indicano lo stato):
 > ✅ fatto e **live** · 🔶 fatto, da **validare** sul live · 🟡 **da finire** (iniziato) ·
@@ -171,14 +172,17 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   fabbrica template n8n, PWA completa, collaborazione in tempo reale.
 - **M6 · Suite estesa**: Immaginia Code (mini-app da prompt), Siti web
   (pubblica un progetto), fotoritocco PRO (maschere/pennelli).
-- **🎯 RIUSO CORRETTO (pilastro identità)**: "Usa come modello"/remix con
-  **attribuzione automatica** al creatore originale + **rispetto delle licenze**
-  del template (catena di credito). Etica anti-slop, molto europea. Base: già
-  esiste "Usa come modello" + i template hanno owner nel DB → aggiungere il credito.
-- **🎯 PROVENIENZA — "dimostra come è nato" (pilastro identità)**: credenziali di
-  contenuto sul pubblicato — quali AI usate, quali fonti, storia delle modifiche.
-  Riusa `activity_log` (già fatto) + cronologia versioni; opzione stile C2PA/Content
-  Credentials. Differenziatore forte vs Canva. Da fare.
+- **🎯 LIBERTÀ DI RIUSO (pilastro identità, correzione Marco 22/7)**: un
+  progetto privato resta privato; un progetto pubblicato è dichiaratamente
+  copiabile, modificabile e riutilizzabile. Proposta CC BY 4.0 (attribuzione/link
+  che alimenta la crescita) oppure CC0 se si vorrà nessuna condizione. Base già
+  presente: "Usa come modello" + owner; da aggiungere licenza sullo snapshot,
+  lineage e gestione corretta degli asset di terzi.
+- **⬜ PROVENIENZA FACOLTATIVA — backstage, non pilastro marketing**: log di AI,
+  fonti e modifiche per chi lo desidera, riusando `activity_log` e cronologia;
+  eventuale compatibilità futura C2PA/Content Credentials. Idea preservata, ma
+  non va sbandierata, non assegna superiorità morale e non limita copia/remix
+  dei contenuti pubblici.
 - **Sorgenti immagini**: aggiungere Pexels/Pixabay (🔑 chiavi gratuite Marco).
 
 ### 🔑 DIPENDE DA TE — io non posso (account personali)
@@ -556,6 +560,63 @@ risposta tracciata. Restano ⬜ verifica email, ⬜ controllo privacy/minori,
 ricchi, inviti personali, badge beta discreto, onboarding che porta al primo
 design, challenge settimanali, raccolte curate, creator della settimana,
 template remixabili con attribuzione e richiesta feedback dentro il prodotto.
+
+### 🎨 MUSA + IMMAGINIA QUEST — DECISIONE DI PRODOTTO (22/7, DA SVILUPPARE)
+
+Studio completo: `docs/STUDIO-MUSA-ALGORITMO-GAMIFICATION.md`. **MUSA** =
+**Motore di Unicità, Stile e Affinità**. L'obiettivo non è soltanto aumentare
+il tempo di scroll: è far restare e tornare persone che qui trovano bellezza,
+ispirazione, apprendimento, divertimento, critica costruttiva, reputazione e
+opportunità di lavoro. Metrica nord: **creazioni di valore per utente attivo
+settimanale**, con tempo creativo/produttivo e ritorno lungo.
+
+**Vantaggio difendibile:** Immaginia conosce il canvas strutturato (testi,
+oggetti, geometrie, palette, font, pagine e lineage dei remix), non soltanto i
+pixel e i like. Gorse resta il motore Apache-2.0 per candidati e affinità, ma
+NON è l'intero algoritmo: MUSA applica qualità, gusto personale, attrazione per
+impression, originalità/trasformazione, utilità, freschezza, opportunità ai
+creator nuovi, anti-frode e diversificazione della pagina.
+
+**Modalità previste:** Per te · Ispirami · Impara · Lavora · Sorridi · Seguiti.
+**Progressione:** quattro percorsi XP (Crea/Esplora/Contribuisci/Lavora), livelli
+Scintilla→Icona, traguardi personali/sociali/professionali, Sala dei trofei,
+missioni e attestati verificabili. Il sistema funziona anche per chi non ha
+ancora follower. Niente premio a duplicati/spam o quantità vuota.
+
+**Nuovi prodotti preservati:** Scelta MUSA a coppie per insegnare il gusto al
+motore; coach canvas privato; “Chiedo una critica” strutturato; Studio Sprint
+10/15/30 minuti con co-presenza senza webcam/chat obbligatoria; circoli creativi;
+catene di remix; profilo-portfolio vivo; matching futuro brief↔stile↔affidabilità.
+
+**Pubblico = remixabile:** direzione consigliata CC BY 4.0 per copia, modifica
+e uso commerciale con attribuzione/link utile alla crescita; CC0 se si vorrà
+eliminare anche l'attribuzione. MIT resta per software, non contenuti creativi.
+Prima dell'attivazione: validazione legale, conferma diritti, licenza registrata
+sullo snapshot, parentela “Usa come modello” e gestione asset di terzi. I
+Termini live oggi consentono solo la visualizzazione: NON cambiarli da soli.
+
+**Fasi, senza cancellare il resto della roadmap:**
+
+1. ⬜ **S5.0 strumenti di misura** — impression/posizione/versione algoritmo,
+   eventi significativi, “Mi ispira”/“Non mi interessa”, lineage e dashboard beta.
+2. ⬜ **S5.1 MUSA V0 in DB** — score per impression con smoothing, creator
+   emergenti, serendipità e re-ranking anti-ripetizione; A/B vs likeCount.
+3. ⬜ **S5.2 Quest V1** — ledger progressi, 30–40 traguardi, prossimo obiettivo,
+   Sala trofei, attestati e anti-farming.
+4. ⬜ **S5.3 Challenge/Studio Sprint** — missioni, divisioni settimanali e mostra.
+5. ⬜ **S5.4 Gorse** — candidati personalizzati + fallback DB; MUSA conserva la
+   decisione finale multi-obiettivo.
+6. ⬜ **S5.5 qualità/originalità canvas** — controlli tecnici, embedding/hash,
+   delta dei remix e coach privato; nessun voto pubblico universale di bellezza.
+7. ⬜ **S5.6 Scelta MUSA/curatori** — confronti volontari, motivazioni e
+   reputazione; dati proprietari per il gusto.
+8. ⬜ **S6/S7** — critica, portfolio, disponibilità, brief, matching e gig.
+9. ⬜ **S8 mobile/app** — MUSA+Quest+creazione rapida touch; PWA completa prima
+   di Capacitor/store.
+
+**Vincolo economico beta:** nessuna pubblicità ora. Ads e boost restano
+preservati per dopo; un contenuto promosso dovrà essere dichiarato e separato
+dal merito organico MUSA.
 
 ### 🤝 COLLABORAZIONE PROFESSIONALE — ✅ NUCLEO ASINCRONO COMPLETO (21/7)
 **Chiarimento inventario:** oggi sono presenti commenti sui design PUBBLICI,

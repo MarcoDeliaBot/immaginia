@@ -1,5 +1,12 @@
 # Piano operativo — tutte le leve di monetizzazione
 
+> **Aggiornamento 22/7/2026:** per feed, ranking, gamification, originalità,
+> critica e opportunità professionali fa fede
+> [`STUDIO-MUSA-ALGORITMO-GAMIFICATION.md`](./STUDIO-MUSA-ALGORITMO-GAMIFICATION.md).
+> Il DB-score descritto più avanti resta soltanto la baseline V0; Gorse produce
+> candidati personalizzati ma il ranking finale appartiene a MUSA. La beta
+> resta senza pubblicità finché il ciclo creativo non è misurato e affidabile.
+
 > Da Marco: trasforma le leve in un **piano operativo concreto**, non una ma
 > **tutte**. Si parte da **SEO template** (traffico gratis, incasso vicino),
 > poi **Gorse sul feed**. Qui ogni leva ha: *cosa*, *passi concreti*, *cosa

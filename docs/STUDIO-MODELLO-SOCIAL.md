@@ -1,5 +1,16 @@
 # Studio: modello social per Immaginia — **v2, monetizzazione-first**
 
+> **Aggiornamento v3 del 22/7/2026:** la progettazione autorevole del feed,
+> della gamification e del percorso professionale è ora in
+> [`STUDIO-MUSA-ALGORITMO-GAMIFICATION.md`](./STUDIO-MUSA-ALGORITMO-GAMIFICATION.md).
+> Questo studio v2 resta valido come ossatura economica, ma due scorciatoie
+> linguistiche sono superate: **Gorse non è da solo “l'algoritmo di TikTok”** e
+> il feed non è “una UI da mezza giornata”. Gorse fornisce personalizzazione e
+> candidati; **MUSA** aggiunge qualità del canvas, gusto, originalità/remix,
+> utilità, opportunità ai nuovi creator, anti-frode e re-ranking multi-obiettivo.
+> Durante la beta aperta non si attivano ads: prima vengono uso reale, qualità
+> del feed, progressione, moderazione e misurazione.
+
 > Revisione richiesta da Marco (21/7) dopo la v1. Obiezioni sue, tutte
 > corrette, che ribaltano l'impostazione:
 > 1. **Non escludere lo scroll/engagement**: se va gratis a tutti, un feed

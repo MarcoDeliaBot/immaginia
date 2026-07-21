@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 21 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 22 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
@@ -33,8 +33,8 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**
 > **Non è soltanto il posto dove crei: è dove impari, vieni scoperto, collabori,
-> riusi correttamente il lavoro degli altri e puoi dimostrare come è nato ciò che
-> pubblichi.**
+> riusi liberamente ciò che gli autori rendono pubblico e puoi trasformare il
+> tuo lavoro in reputazione, relazioni e opportunità.**
 
 Come si traduce in prodotto (pilastro → cosa abbiamo / cosa manca):
 - **Studio creativo europeo** → posizionamento UE, dati/hosting in Europa, alternativa
@@ -51,11 +51,15 @@ Come si traduce in prodotto (pilastro → cosa abbiamo / cosa manca):
   "Disegna il tuo CV".
 - **Vieni scoperto** → social: profili /u/, galleria, feed, pagine SEO dei template.
 - **Collabori** → team + kanban (sopra).
-- **⟵ NUOVO — Riuso corretto** → "Usa come modello"/remix CON attribuzione automatica +
-  rispetto delle licenze dei template (etica anti-slop). Da rafforzare.
-- **⟵ NUOVO — Provenienza ("come è nato")** → credenziali di contenuto sul pubblicato:
-  quali AI, quali fonti, storia delle modifiche (log attività + cronologia versioni,
-  stile C2PA). Nuova area, inserita in roadmap.
+- **⟵ NUOVO — Libertà di riuso** → un progetto privato resta privato; chi
+  pubblica sa chiaramente che "Usa come modello" permette copia, modifica e
+  riuso. Licenza proposta CC BY 4.0 (o CC0 se si elimina anche l'attribuzione),
+  lineage automatico utile alla crescita, non predica etica.
+- **⟵ BACKSTAGE FACOLTATIVO — Provenienza ("come è nato")** → log, AI/fonti e
+  cronologia possono servire a professionisti o utenti che li richiedono, anche
+  in futuro stile C2PA. **Non è un pilastro di marketing, non va sbandierato e
+  non limita il diritto di copiare/remixare un contenuto pubblico.** Correzione
+  esplicita di Marco 22/7; idea preservata come metadato tecnico opzionale.
 
 ## Regole vincolanti (NON negoziabili)
 1. **Solo AI gratuite**: immagini via Hugging Face router (FLUX.1-schnell),
@@ -4618,3 +4622,65 @@ bottone così il resto resta non invasivo). In `toolbar.tsx` i tre coach
 dismissImageCoach(feature)}` → chiude E ricorda (localStorage `*.seen=1`, non
 riappare). Verificato di persona: coach visibile → clic × → sparisce e la chiave
 è salvata. Typecheck verde. `data-testid="coach-dismiss"`.
+
+## Studio (22/7) — MUSA, Immaginia Quest e algoritmo “per gli amanti del bello”
+
+Marco ha precisato l'obiettivo: non rovinare né svuotare le persone, ma farle
+restare il più possibile perché Immaginia diventa un luogo importante per
+lavorare, studiare, creare, divertirsi, trovare ispirazione, ricevere critica,
+costruire reputazione e guadagnare. Il feed deve premiare bello, originale e
+ciò che attrae davvero, con ambizione superiore a TikTok nel dominio creativo.
+
+Creato lo studio autorevole
+`docs/STUDIO-MUSA-ALGORITMO-GAMIFICATION.md`. **MUSA** = Motore di Unicità,
+Stile e Affinità. Verdetto realistico: non si promette di battere subito TikTok
+sull'attenzione generica; possiamo costruire un motore migliore nel collegare
+gusto, qualità del canvas, ispirazione, creazione, reputazione e opportunità.
+Vantaggio esclusivo: Immaginia vede oggetti, testo, geometrie, colori, font,
+pagine e lineage dei remix, non solo pixel e reazioni.
+
+Decisioni registrate:
+
+- sei modalità: Per te, Ispirami, Impara, Lavora, Sorridi, Seguiti;
+- ranking multi-obiettivo V0: affinità 24%, qualità artistico-tecnica 18%,
+  attrazione significativa 16%, originalità/trasformazione 14%, utilità 12%,
+  freschezza 8%, opportunità equa 8%, poi penalità e re-ranking di pagina;
+- segnali forti = contatto/gig, remix, salvataggio, critica utile e share;
+  il like pesa ma non domina. Tutto normalizzato per impression con smoothing;
+- creator nuovi e contenuti sotto-esposti ricevono test controllati; follower
+  count non è merito diretto; diversità e serendipità sono vincoli di pagina;
+- remix libero: copia pigra/doppione demossa, trasformazione premiata. Hash,
+  embedding, grafo canvas e lineage distinguono i casi senza fingere di poter
+  certificare originalità assoluta;
+- Gorse resta valido per candidati/personalizzazione, ma non è “TikTok pronto”:
+  MUSA conserva qualità canvas, originalità, anti-frode, opportunità e decisione
+  finale. Aggiunta nota correttiva a `STUDIO-MODELLO-SOCIAL.md` e al piano ricavi;
+- Immaginia Quest: XP Crea/Esplora/Contribuisci/Lavora, livelli
+  Scintilla→Icona, traguardi personali/sociali/professionali, Sala trofei,
+  missioni, ricompense cosmetiche e attestati verificabili; niente XP per spam;
+- Scelta MUSA a coppie costruisce gusto e reputazione curatore; coach canvas
+  privato migliora il lavoro senza voto pubblico umiliante;
+- Studio Sprint, circoli creativi e catene di remix danno compagnia anche senza
+  amici, webcam o chat obbligatoria;
+- “Chiedo una critica” rende il feedback strutturato, utile e premiabile;
+- profilo-portfolio, disponibilità, brief e matching stile↔affidabilità portano
+  al marketplace/gig già preservato;
+- North Star: **creazioni di valore per utente attivo settimanale**; il tempo
+  conta insieme a apertura editor, completamento, remix, apprendimento, critica
+  e opportunità, mai da solo;
+- durante la beta nessuna pubblicità. Ads/boost restano futuri e separati dal
+  merito organico.
+
+Licenza contenuti: direzione consigliata **CC BY 4.0** per i design pubblici
+(copia, modifica e uso commerciale con attribuzione/link); CC0 se Marco vorrà
+nessuna condizione. MIT è per software, non la scelta naturale per opere.
+Richiesti prima dell'attivazione: validazione legale, consenso esplicito al
+pubblicare, dichiarazione diritti, licenza sullo snapshot, lineage e regole per
+asset di terzi. I Termini live oggi consentono solo visualizzazione e NON sono
+stati modificati automaticamente.
+
+Roadmap registrata senza cancellazioni: S5.0 instrumentazione/licenza → S5.1
+MUSA DB → S5.2 Quest → S5.3 challenge/Sprint → S5.4 Gorse → S5.5 qualità e
+originalità canvas → S5.6 Scelta MUSA → S6 portfolio/critica → S7 gig → S8
+mobile/PWA/app. In questo blocco **solo studio e documentazione, nessun codice
+prodotto o modifica dei Termini live**.
