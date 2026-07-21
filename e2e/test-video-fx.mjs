@@ -103,6 +103,23 @@ try {
   // 7) la canvas di anteprima esiste (il motore di preview è montato)
   check((await pg.locator('[data-testid="video-canvas"]').count()) === 1, "la canvas di anteprima è presente");
 
+  // 7b) DISSOLVENZA (fade in/out): il toggle attiva/disattiva il fade
+  check((await clip.getAttribute("data-fade")) === "0", "la clip nasce senza dissolvenza");
+  await pg.locator('[data-testid="clip-fade"]').click();
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"]')?.getAttribute("data-fade") === "1",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "il toggle attiva la dissolvenza");
+  await pg.locator('[data-testid="clip-fade"]').click();
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"]')?.getAttribute("data-fade") === "0",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "la dissolvenza si può disattivare");
+
   // 8) SPLIT al playhead: col cursore a metà (1.5s su 3s) la clip si divide in due
   check(await pg.locator('[data-testid="video-split"]').isDisabled(), "il pulsante Dividi è disattivo col cursore all'inizio");
   await pg.$eval('[data-testid="video-scrub"]', (el) => {

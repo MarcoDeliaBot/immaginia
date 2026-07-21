@@ -1259,4 +1259,6 @@ export const ga: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Balbhaigh",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Céimniú",
+  "video.fadeTip": "Fade in and out (to black)",
 };

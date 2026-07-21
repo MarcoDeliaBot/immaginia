@@ -1259,4 +1259,6 @@ export const lt: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Nutildyti",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Perėjimas",
+  "video.fadeTip": "Fade in and out (to black)",
 };

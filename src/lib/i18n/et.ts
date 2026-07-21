@@ -1259,4 +1259,6 @@ export const et: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Vaigista",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Sujuv",
+  "video.fadeTip": "Fade in and out (to black)",
 };

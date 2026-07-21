@@ -1259,4 +1259,6 @@ export const sk: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Stlmiť",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Prelínanie",
+  "video.fadeTip": "Fade in and out (to black)",
 };

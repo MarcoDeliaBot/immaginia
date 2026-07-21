@@ -1258,6 +1258,8 @@ export const en = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Mute",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Fade",
+  "video.fadeTip": "Fade in and out (to black)",
 } as const;
 
 export type TranslationKey = keyof typeof en;

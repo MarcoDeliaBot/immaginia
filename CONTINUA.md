@@ -32,6 +32,9 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   originale della clip (si abbina alla musica di sottofondo). Anteprima
   (`video.muted`) + export (usa la traccia silenziosa per le clip mutate).
   `data-muted` sulla clip. Test esteso a 19/19.
+- ✅ **A5 · DISSOLVENZA (fade in/out) per clip** — toggle: la clip entra/esce dal
+  nero (0.5s, max metà clip). Anteprima via `ctx.globalAlpha` in drawFrame + export
+  via ffmpeg `fade=in/out`. `data-fade` sulla clip. Test esteso a 22/22.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

@@ -1259,4 +1259,6 @@ export const fi: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Mykistä",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Häivytys",
+  "video.fadeTip": "Fade in and out (to black)",
 };

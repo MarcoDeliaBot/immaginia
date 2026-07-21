@@ -54,7 +54,9 @@ interface Clip {
   thumb: string | null;
   filter: string; // filtro colore per-clip (id in FILTERS)
   muted: boolean; // silenzia l'audio originale della clip (video)
+  fade: boolean; // dissolvenza in entrata/uscita (dal nero)
 }
+const FADE_DUR = 0.5; // durata dissolvenza (s), limitata a metà clip
 
 // ── FILTRI COLORE per-clip (stile CapCut) ──
 // css = anteprima in tempo reale via ctx.filter · ff = espressione ffmpeg -vf
@@ -173,14 +175,26 @@ export default function VideoStudioPage() {
     const at = locate(time);
     if (!at) return;
     const el = getMedia(at.clip);
+    // dissolvenza dal nero: alpha in entrata/uscita della clip
+    let fadeAlpha = 1;
+    if (at.clip.fade) {
+      const d = clipDur(at.clip);
+      const fd = Math.min(FADE_DUR, d / 2);
+      if (fd > 0) {
+        if (at.local < fd) fadeAlpha = Math.max(0, at.local / fd);
+        else if (at.local > d - fd) fadeAlpha = Math.max(0, (d - at.local) / fd);
+      }
+    }
     const draw = (w: number, h: number) => {
       if (!w || !h) return;
       const s = Math.min(canvas.width / w, canvas.height / h);
       const dw = w * s;
       const dh = h * s;
-      // filtro colore per-clip applicato al momento del disegno (anche async)
+      // filtro colore + dissolvenza applicati al momento del disegno (anche async)
       ctx.filter = cssFilter(at.clip.filter);
+      ctx.globalAlpha = fadeAlpha;
       ctx.drawImage(el as any, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      ctx.globalAlpha = 1;
       ctx.filter = "none";
     };
     if (at.clip.kind === "image") {
@@ -314,6 +328,7 @@ export default function VideoStudioPage() {
         thumb: null,
         filter: "none",
         muted: false,
+        fade: false,
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
@@ -481,8 +496,17 @@ export default function VideoStudioPage() {
       const vfTail = `fps=30,format=yuv420p`;
       const vfPlain = `${vfBase},${vfTail}`;
       const vfFor = (c: Clip) => {
+        const parts = [vfBase];
         const fx = FILTERS.find((f) => f.id === c.filter)?.ff;
-        return fx ? `${vfBase},${fx},${vfTail}` : vfPlain;
+        if (fx) parts.push(fx);
+        if (c.fade) {
+          const d = clipDur(c);
+          const fd = Math.min(FADE_DUR, d / 2);
+          parts.push(`fade=t=in:st=0:d=${fd.toFixed(2)}`);
+          parts.push(`fade=t=out:st=${Math.max(0, d - fd).toFixed(2)}:d=${fd.toFixed(2)}`);
+        }
+        parts.push(vfTail);
+        return parts.join(",");
       };
       const names: string[] = [];
 
@@ -866,6 +890,32 @@ export default function VideoStudioPage() {
                   </div>
                 </div>
 
+                {/* ── DISSOLVENZA (fade in/out) ── */}
+                <label className="mt-3 flex cursor-pointer items-center justify-between">
+                  <span className="text-[13px] font-medium text-slate-600" title={t("video.fadeTip")}>
+                    {t("video.fade")}
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={sel.fade}
+                    data-testid="clip-fade"
+                    title={t("video.fadeTip")}
+                    onClick={() => updateClip(sel.id, { fade: !sel.fade })}
+                    className={cn(
+                      "relative h-6 w-11 shrink-0 rounded-full transition",
+                      sel.fade ? "bg-primary" : "bg-slate-300",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+                        sel.fade ? "left-[22px]" : "left-0.5",
+                      )}
+                    />
+                  </button>
+                </label>
+
                 {sel.kind === "image" ? (
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
@@ -969,6 +1019,7 @@ export default function VideoStudioPage() {
                 data-kind={c.kind}
                 data-filter={c.filter}
                 data-muted={c.muted ? "1" : "0"}
+                data-fade={c.fade ? "1" : "0"}
                 onClick={() => setSelId(c.id)}
               >
                 <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">

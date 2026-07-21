@@ -1259,4 +1259,6 @@ export const el: Record<TranslationKey, string> = {
   "video.addingMusic": "Adding music",
   "video.muteClip": "Σίγαση",
   "video.muteClipTip": "Mute this clip's original audio",
+  "video.fade": "Ομαλή μετάβαση",
+  "video.fadeTip": "Fade in and out (to black)",
 };
