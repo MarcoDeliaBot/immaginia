@@ -27,6 +27,14 @@ Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
 7. **"Se la vedi, la legge"**: OCR/AI locali lavorano sui pixel GIÀ
    decodificati nell'editor (rasterizeElement), mai ri-scaricando dalla
    rete (CORS/URL scaduti). Zero CDN, zero fetch esterni.
+8. **VIDEO = CLONE DI CAPCUT** (Marco 21/7, direttiva importante): il target è
+   l'**utente medio che vuole GIOCARE**, non il professionista. L'interfaccia
+   deve essere un **clone di CapCut — identica, non "simile"** (riferimenti:
+   CapCut + OpenCut per la UI). La **lentezza NON è una priorità** (è un tool web
+   gratuito, l'utente lo sa). La leva è la **quantità di effetti divertenti**
+   (sottotitoli, blur, micro-effetti a milioni) rubati da CapCut/OpenCut/MIT.
+   OpenCut NON come motore (immaturo); motore = WebAV(MIT)+WebCodecs+Mediabunny,
+   scelto perché libero, non per gli fps. Dettaglio: `docs/STUDIO-VIDEO-PRO.md`.
 
 ## Stack
 Next.js 15.5.20 (App Router) + React 18 + TS · Fabric.js 5.3 · Hono API ·

@@ -101,9 +101,13 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   (in sandbox mancano le chiavi): Magic Switch traduzione, copertina AI dei
   deck, generatore immagini e multi-pagina end-to-end. ✅ Apri PDF ora è
   self-hosted e verificato con rendering reale a due pagine.
-- **Studio Video V2 → CapCut**: base timeline fatta; restano sottotitoli,
-  transizioni, musica di sottofondo, filtri per clip, split al playhead,
-  titoli animati.
+- **Studio Video V2 → CLONE DI CAPCUT** (direttiva Marco 21/7): target =
+  **utente medio che vuole giocare**, UI **clone di CapCut** (identica, non
+  simile), leva = **valanga di effetti divertenti** (sottotitoli auto, blur,
+  micro-effetti a milioni rubati da CapCut/OpenCut). Lentezza NON prioritaria.
+  Base timeline fatta; restano sottotitoli, transizioni, musica, filtri clip,
+  split al playhead, titoli animati + il parco-effetti. Piano onde 1-2-3 in
+  `docs/STUDIO-VIDEO-PRO.md` §7. Motore: WebAV(MIT)+WebCodecs, non OpenCut.
 - **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
   regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
   (serve il layout RTL).

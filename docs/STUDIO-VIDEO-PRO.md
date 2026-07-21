@@ -11,6 +11,37 @@ Data: 21/07/2026 · Autore: sessione Immaginia · Stato: analisi indipendente
 
 ---
 
+## ⭐ AGGIORNAMENTO STRATEGICO (Marco, 21/7) — leggere PRIMA di tutto
+
+> Correzione di rotta di Marco dopo aver letto lo studio. **Cambia l'obiettivo, non i fatti
+> tecnici** (che restano validi sotto). Questa è la direzione VINCOLANTE del prodotto video.
+
+1. **Il target NON è il professionista.** È **l'utente medio** che, «prima di lavorarci, ci
+   vuole *giocare*». CapCut è il più usato dalla gente comune **perché è facile**. Noi
+   puntiamo a quella persona, non al freelance.
+
+2. **L'interfaccia deve essere un CLONE di CapCut — identica, non "simile".** Questa è la
+   cosa più importante da registrare. Non ci si ispira: si **clona** il layout, i gesti, la
+   disposizione di CapCut (guardando anche OpenCut come clone già fatto in web/React).
+
+3. **La lentezza NON è una priorità.** Marco: «non mi interessa che sia lento… è un prodotto
+   sul web gratuito e chi lo usa lo sa». Quindi il criterio di scelta del motore **non è più
+   gli fps**: è «quale ci fa spedire più effetti in stile CapCut, il più in fretta».
+
+4. **La leva è la QUANTITÀ di effetti divertenti**, rubati ovunque (CapCut, OpenCut, e
+   qualunque progetto MIT): **sottotitoli automatici, blur, e i "milioni di micro-effetti"**
+   (glitch, zoom, shake, VHS, testo animato, transizioni, filtri, sticker…). È il parco-giochi
+   che porta l'utente medio. La gente è semplice: vuole giocare.
+
+5. **OpenCut: d'accordo, NON come motore** (immaturo, in rewrite — vedi sotto). Ma la sua
+   **UI/UX resta un riferimento** per il clone di CapCut, insieme a CapCut stesso.
+
+**Ribaltamento del verdetto** (vedi §6): la fondazione tecnica consigliata (WebCodecs +
+WebAV MIT) **rimane** — anche perché così gli effetti girano meglio, ma è un *bonus*, non il
+motivo. Il vero nord è: **clone di CapCut + valanga di effetti + facilità**, non la performance.
+
+---
+
 ## 0. Metodo — come ho evitato il "bias Dyson"
 
 La domanda non è «qual è il nome più famoso» (OpenCut), ma «qual è la **fondazione tecnica
@@ -166,11 +197,41 @@ ffmpeg.wasm solo come rete di sicurezza.**
 
 ---
 
-## 6. Verdetto in una riga
+## 6. Verdetto (aggiornato alla direzione di Marco)
 
-> OpenCut è il CapCut-clone **di moda**, non la fondazione **professionale**. La fondazione
-> professionale è **WebCodecs + WebAV (MIT) + Mediabunny**, con ffmpeg.wasm relegato a
-> fallback. Rubiamo l'interfaccia da OpenCut, il **motore** da WebAV.
+> **Obiettivo: un CLONE di CapCut per l'utente medio, pieno di effetti divertenti, facile.**
+> Non usiamo il *motore* di OpenCut (immaturo), ma **cloniamo l'UI di CapCut** (guardando anche
+> OpenCut, già clone in web). Sotto, motore **WebAV (MIT) su WebCodecs + Mediabunny** — scelto
+> perché libero e ci fa spedire più effetti, non per gli fps (la lentezza non è la priorità).
+> La misura del successo è **quanti effetti in stile CapCut** mettiamo e **quanto è facile
+> giocarci**, non i benchmark.
+
+---
+
+## 7. Piano pratico — il "parco-giochi" di effetti da rubare (per l'utente medio)
+
+L'ordine è pensato per il **divertimento immediato**, non per la parità-pro. Tutto rubabile da
+progetti MIT/permissivi + CapCut/OpenCut come riferimento UI.
+
+**Onda 1 — i must che la gente cerca subito:**
+- **Sottotitoli automatici** (speech-to-text): Whisper (MIT) — in-browser via transformers.js o
+  su nostro n8n; stile caption "karaoke" animato alla CapCut.
+- **Blur**: sfondo, volto/tracking, mosaico/pixel su una zona, blur in dissolvenza.
+- **Testo animato / titoli**: preset pop, typewriter, bounce, neon (CSS/canvas, zero costi).
+- **Transizioni**: dissolvenza, slide, zoom, glitch, whip-pan.
+
+**Onda 2 — i "milioni di micro-effetti" (il gioco):**
+- Filtri colore/LUT (vintage, VHS, cinematic, B/N), grana, vignetta.
+- Effetti movimento: zoom "Ken Burns", shake, RGB-split/glitch, specchio, velocità/slow-mo,
+  reverse, boomerang.
+- Sticker/emoji/GIF, cornici, meme-text, countdown, progress-bar.
+- Audio: musica di sottofondo, fade, beat-sync semplice, voci/pitch.
+
+**Onda 3 — rifiniture:** template video (rubano il traffico SEO come i template immagine),
+export verticale/social preimpostato, watermark opzionale "fatto con Immaginia".
+
+**UI:** layout **clone CapCut** — timeline multi-traccia in basso, anteprima al centro, libreria
+effetti/testi/audio a sinistra, proprietà a destra. Riferimenti: CapCut stesso + OpenCut (React).
 
 ---
 
