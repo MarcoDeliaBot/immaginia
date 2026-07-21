@@ -4424,3 +4424,51 @@ sola pagina visibile), typecheck verde, `test-dashboard-pages` **12/12** (aggiun
 il controllo "una sola pagina visibile alla volta, non la griglia"). Screenshot
 di persona OK. Riusa `renderPageThumbnail` (già esistente), nessuna dipendenza
 nuova, nessuna chiave i18n nuova.
+
+## Fatto (21/7, centoventiseiesima) — MCP LOCALE AUTENTICATO + BRIDGE EDITOR
+
+Completato il P2 strategico sopra il command layer V1. La scelta iniziale è
+deliberatamente privacy-first e compatibile con lo standard: trasporto MCP
+`stdio` sul computer dell'utente; il PAT applicativo autentica soltanto le
+richieste HTTPS verso Immaginia. L'endpoint remoto resta in backlog finché non
+avrà OAuth 2.1 completo e Streamable HTTP.
+
+- server `scripts/immaginia-mcp.mjs` basato sull'SDK TypeScript MCP stabile
+  1.29.0, avviabile con `npm run mcp`/bin `immaginia-mcp`; URL HTTPS obbligatorio
+  salvo localhost, timeout 20s, redirect negati e risposta massima 2 MB;
+- cinque tool strict: lista progetti, ispezione redatta, batch comandi, stato e
+  reference. Il server non scrive il token su stdout/stderr e forza sempre
+  `source: mcp`; l'API condivide lo stesso schema V1 dell'editor;
+- pannello **Account → Accesso MCP** in tutte le 32 lingue: nome, creazione,
+  copia una tantum, prefisso sicuro, scadenza e revoca con conferma. Massimo
+  cinque token attivi, scadenza 90 giorni, 256 bit casuali; il database conserva
+  soltanto SHA-256, mai il segreto grezzo;
+- nuove tabelle `api_token` e `project_command_queue`, migrazione Drizzle
+  `0005_messy_salo.sql` e bootstrap serverless idempotente. Scope
+  `projects:read`/`commands:write`, limiti 120/30 richieste al minuto e limite
+  pre-auth per IP contro brute force di token formalmente validi;
+- ownership tripla utente/progetto/token. Il token che ha accodato è l'unico
+  che può leggere lo stato; revocarlo annulla anche i lotti pending/claimed.
+  Body max 1 MB, risultati max 100 kB, coda max 30 minuti, claim stale dopo 2
+  minuti e massimo tre tentativi;
+- il server non modifica Fabric: l'editor web autenticato reclama fino a cinque
+  lotti, un solo tab possiede il claim, esegue `executeCommands()` e invia ACK
+  soltanto dopo la conferma reale dell'autosave. Fallimento o timeout restano
+  tracciabili, e il rollback atomico del command layer evita mezzi lavori;
+- il contesto AI contiene metadati, pagine e massimo 500 oggetti/pagina. Sono
+  esclusi JSON Fabric grezzo, immagini, URL/data/blob, background e id anomali;
+  pagine/oggetti dichiarano sempre conteggio e troncamento;
+- cache disabilitata sulle API sensibili, scope corrotti falliscono chiusi,
+  token e comandi scaduti/revocati non vengono riutilizzati; pulizia automatica
+  dopo 30 giorni per token inattivi e lotti terminali, senza crescita illimitata;
+- documentazione operativa e modello di sicurezza in `docs/MCP.md`; SDK MIT
+  registrato in `THIRD-PARTY-NOTICES.md`.
+
+**Verifica:** contratto token/privacy **15/15**; protocollo MCP reale via client
+SDK + API HTTP mock **19/19**; account browser **8/8**; bridge editor/canvas/
+PATCH/ACK **7/7**. `npm run check` verde: typecheck, ESLint, patch guard 5/5,
+test MCP e build Next E2E. Gate editor completo **238/238** e gate social,
+dashboard, supporto, collaborazione, legale e sicurezza **147/147**. Migrazione
+generata senza diff inattesi. La V2 non è
+cancellata: restano pacchetto CLI leggero pubblicabile, MCP remoto OAuth 2.1,
+più comandi e migrazione progressiva della history UI a command journal.

@@ -8,6 +8,8 @@ let collaborationReady = false;
 let collaborationPending: Promise<void> | null = null;
 let socialSafetyReady = false;
 let socialSafetyPending: Promise<void> | null = null;
+let mcpReady = false;
+let mcpPending: Promise<void> | null = null;
 
 // Le migrazioni SQL restano la fonte ufficiale. Questi bootstrap idempotenti
 // rendono però il rollout serverless autonomo: la prima richiesta autorizzata
@@ -123,5 +125,42 @@ export const ensureSocialSafetyTables = async (): Promise<void> => {
     await socialSafetyPending;
   } finally {
     socialSafetyPending = null;
+  }
+};
+
+export const ensureMcpTables = async (): Promise<void> => {
+  if (mcpReady) return;
+  if (mcpPending) return mcpPending;
+  mcpPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "api_token" (
+        "id" text PRIMARY KEY, "userId" text NOT NULL,
+        "name" text NOT NULL, "prefix" text NOT NULL,
+        "tokenHash" text NOT NULL UNIQUE, "scopes" text NOT NULL,
+        "expiresAt" timestamp NOT NULL, "lastUsedAt" timestamp,
+        "revokedAt" timestamp, "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "api_token_user_idx" ON "api_token" ("userId", "createdAt")`);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "api_token_hash_unique" ON "api_token" ("tokenHash")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_command_queue" (
+        "id" text PRIMARY KEY, "projectId" text NOT NULL,
+        "userId" text NOT NULL, "tokenId" text, "batch" text NOT NULL,
+        "status" text NOT NULL DEFAULT 'pending', "result" text,
+        "claimedBy" text, "attempts" integer NOT NULL DEFAULT 0,
+        "claimedAt" timestamp, "completedAt" timestamp,
+        "expiresAt" timestamp NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_command_pending_idx" ON "project_command_queue" ("userId", "projectId", "status", "createdAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_command_token_idx" ON "project_command_queue" ("tokenId", "createdAt")`);
+    mcpReady = true;
+  })();
+  try {
+    await mcpPending;
+  } finally {
+    mcpPending = null;
   }
 };

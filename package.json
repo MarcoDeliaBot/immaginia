@@ -2,6 +2,9 @@
   "name": "the-canvas",
   "version": "0.1.0",
   "private": true,
+  "bin": {
+    "immaginia-mcp": "scripts/immaginia-mcp.mjs"
+  },
   "overrides": {
     "onnxruntime-node": "npm:empty-npm-package@1.0.0",
     "postcss": "8.5.20"
@@ -12,14 +15,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
+    "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run test:patch-guard && npm run build",
-    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-landing-templates.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs",
+    "check": "npm run typecheck && npm run lint && npm run test:patch-guard && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build",
+    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
     "test:e2e:security": "node e2e/test-security.mjs",
     "test:patch-guard": "tsx e2e/test-patch-guard.ts",
-    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs",
+    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-mcp-bridge.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs",
     "test:e2e:command-layer": "node e2e/test-command-layer.mjs",
+    "test:e2e:mcp": "node e2e/test-mcp-server.mjs",
+    "test:mcp-contract": "tsx e2e/test-mcp-contract.ts",
     "test:e2e:save-guard": "node e2e/test-save-guard.mjs",
     "test:e2e:ai-engine": "node e2e/test-ai-engine.mjs",
     "test:e2e:magic-layers": "node e2e/test-magic-layers.mjs",
@@ -101,6 +107,7 @@
     "@hono/zod-validator": "^0.2.2",
     "@huggingface/inference": "^4.13.23",
     "@huggingface/transformers": "^4.2.0",
+    "@modelcontextprotocol/sdk": "1.29.0",
     "@neondatabase/serverless": "1.1.0",
     "@radix-ui/react-avatar": "^1.1.0",
     "@radix-ui/react-dialog": "^1.1.1",
@@ -124,9 +131,9 @@
     "fabric": "5.3.0-browser",
     "form-data": "4.0.6",
     "hono": "4.12.31",
+    "jsbarcode": "3.12.3",
     "jsdom": "24.1.3",
     "jspdf": "^4.2.1",
-    "jsbarcode": "3.12.3",
     "lodash.debounce": "^4.0.8",
     "lucide-react": "^0.399.0",
     "material-colors": "^1.2.6",
@@ -152,7 +159,7 @@
     "unsplash-js": "^7.0.19",
     "uploadthing": "6.12.0",
     "use-file-picker": "^2.1.2",
-    "zod": "^3.23.8",
+    "zod": "3.25.76",
     "zustand": "^4.5.4"
   },
   "devDependencies": {

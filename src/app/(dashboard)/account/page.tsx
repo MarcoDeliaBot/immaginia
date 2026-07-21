@@ -30,6 +30,7 @@ import { useI18n, LANGUAGES, TranslationKey } from "@/lib/i18n";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
+import { McpAccessPanel } from "./mcp-access-panel";
 
 // "Per cosa usi Immaginia?" — le 6 opzioni stile Canva (screenshot Marco)
 const USAGE_OPTIONS: { value: string; labelKey: TranslationKey }[] = [
@@ -630,6 +631,8 @@ const AccountPage = () => {
           )}
         </div>
       </section>
+
+      <McpAccessPanel />
 
       {/* ── Lingua ── */}
       <section className="rounded-2xl border bg-white p-6">

@@ -1,0 +1,528 @@
+import { Hono } from "hono";
+import { z } from "zod";
+import { verifyAuth } from "@hono/auth-js";
+import { zValidator } from "@hono/zod-validator";
+import { bodyLimit } from "hono/body-limit";
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lt,
+  or,
+  sql,
+} from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+import { ensureMcpTables } from "@/db/ensure-product-tables";
+import { apiTokens, projectCommandQueue, projects } from "@/db/schema";
+import { editorCommandBatchSchema } from "@/features/editor/utils/editor-command-schema";
+import {
+  API_TOKEN_SCOPES,
+  authenticateApiToken,
+  createApiTokenSecret,
+  parseApiTokenScopes,
+} from "@/lib/api-token";
+import { logActivity } from "@/lib/activity";
+import { summarizeProjectDocument } from "@/lib/project-command-summary";
+
+const idSchema = z.string().min(1).max(128);
+const clientIdSchema = z
+  .string()
+  .min(8)
+  .max(128)
+  .regex(/^[A-Za-z0-9._:-]+$/);
+
+const bearerError = async (
+  c: any,
+  scope: "projects:read" | "commands:write",
+) => {
+  const auth = await authenticateApiToken(c.req.raw.headers, scope);
+  if (auth.ok) return auth.identity;
+  if (auth.retryAfter) c.header("Retry-After", String(auth.retryAfter));
+  c.header("WWW-Authenticate", `Bearer realm="Immaginia MCP", error="${auth.error}"`);
+  return c.json({ error: auth.error }, auth.status);
+};
+
+const pruneMcpHistory = async (userId: string) => {
+  const retention = new Date(Date.now() - 30 * 24 * 60 * 60_000);
+  await Promise.all([
+    db
+      .delete(projectCommandQueue)
+      .where(
+        and(
+          eq(projectCommandQueue.userId, userId),
+          lt(projectCommandQueue.createdAt, retention),
+          inArray(projectCommandQueue.status, ["applied", "failed", "expired"]),
+        ),
+      ),
+    db
+      .delete(apiTokens)
+      .where(
+        and(
+          eq(apiTokens.userId, userId),
+          or(
+            lt(apiTokens.expiresAt, retention),
+            and(isNotNull(apiTokens.revokedAt), lt(apiTokens.revokedAt, retention)),
+          ),
+        ),
+      ),
+  ]);
+};
+
+const app = new Hono()
+  .use("*", async (c, next) => {
+    c.header("Cache-Control", "no-store, max-age=0");
+    c.header("Pragma", "no-cache");
+    c.header("X-Content-Type-Options", "nosniff");
+    await next();
+  })
+  .use(
+    "*",
+    bodyLimit({
+      maxSize: 1_000_000,
+      onError: (c) => c.json({ error: "request-too-large" }, 413),
+    }),
+  )
+  // Gestione PAT dalla sessione web. Il segreto grezzo torna soltanto nel POST.
+  .get("/tokens", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+    await ensureMcpTables();
+    await pruneMcpHistory(auth.token.id).catch(() => undefined);
+    const data = await db
+      .select({
+        id: apiTokens.id,
+        name: apiTokens.name,
+        prefix: apiTokens.prefix,
+        scopes: apiTokens.scopes,
+        expiresAt: apiTokens.expiresAt,
+        lastUsedAt: apiTokens.lastUsedAt,
+        createdAt: apiTokens.createdAt,
+      })
+      .from(apiTokens)
+      .where(and(eq(apiTokens.userId, auth.token.id), isNull(apiTokens.revokedAt)))
+      .orderBy(desc(apiTokens.createdAt));
+    return c.json({
+      data: data.map((token) => ({
+        ...token,
+        scopes: parseApiTokenScopes(token.scopes),
+      })),
+    });
+  })
+  .post(
+    "/tokens",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({ name: z.string().trim().min(1).max(80) }).strict(),
+    ),
+    async (c) => {
+      const auth = c.get("authUser");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      await ensureMcpTables();
+      const active = await db
+        .select({ id: apiTokens.id })
+        .from(apiTokens)
+        .where(
+          and(
+            eq(apiTokens.userId, auth.token.id),
+            isNull(apiTokens.revokedAt),
+            gt(apiTokens.expiresAt, new Date()),
+          ),
+        );
+      if (active.length >= 5) {
+        return c.json({ error: "token-limit" }, 409);
+      }
+
+      const secret = createApiTokenSecret();
+      const expiresAt = new Date(Date.now() + 90 * 24 * 60 * 60_000);
+      const inserted = await db
+        .insert(apiTokens)
+        .values({
+          userId: auth.token.id,
+          name: c.req.valid("json").name,
+          prefix: secret.prefix,
+          tokenHash: secret.tokenHash,
+          scopes: JSON.stringify(API_TOKEN_SCOPES),
+          expiresAt,
+          createdAt: new Date(),
+        })
+        .returning({ id: apiTokens.id });
+      logActivity(auth.token.id, "mcp.token.create", inserted[0]?.id);
+      return c.json({
+        data: {
+          id: inserted[0]?.id,
+          token: secret.token,
+          prefix: secret.prefix,
+          scopes: API_TOKEN_SCOPES,
+          expiresAt,
+        },
+      });
+    },
+  )
+  .delete(
+    "/tokens/:id",
+    verifyAuth(),
+    zValidator("param", z.object({ id: idSchema })),
+    async (c) => {
+      const auth = c.get("authUser");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      await ensureMcpTables();
+      const { id } = c.req.valid("param");
+      const now = new Date();
+      const revoked = await db
+        .update(apiTokens)
+        .set({ revokedAt: now })
+        .where(
+          and(
+            eq(apiTokens.id, id),
+            eq(apiTokens.userId, auth.token.id),
+            isNull(apiTokens.revokedAt),
+          ),
+        )
+        .returning({ id: apiTokens.id });
+      if (!revoked.length) return c.json({ error: "Not found" }, 404);
+      await db
+        .update(projectCommandQueue)
+        .set({
+          status: "failed",
+          result: JSON.stringify({
+            ok: false,
+            error: { code: "TOKEN_REVOKED", message: "API token revoked" },
+          }),
+          completedAt: now,
+        })
+        .where(
+          and(
+            eq(projectCommandQueue.tokenId, id),
+            eq(projectCommandQueue.userId, auth.token.id),
+            inArray(projectCommandQueue.status, ["pending", "claimed"]),
+          ),
+        );
+      logActivity(auth.token.id, "mcp.token.revoke", id);
+      return c.json({ data: { id } });
+    },
+  )
+
+  // API privata consumata dal server MCP stdio locale tramite PAT.
+  .get("/projects", async (c) => {
+    const identity = await bearerError(c, "projects:read");
+    if (identity instanceof Response) return identity;
+    const data = await db
+      .select({
+        id: projects.id,
+        name: projects.name,
+        width: projects.width,
+        height: projects.height,
+        updatedAt: projects.updatedAt,
+      })
+      .from(projects)
+      .where(
+        and(
+          eq(projects.userId, identity.userId),
+          isNull(projects.deletedAt),
+        ),
+      )
+      .orderBy(desc(projects.updatedAt))
+      .limit(100);
+    return c.json({ data });
+  })
+  .get(
+    "/projects/:id",
+    zValidator("param", z.object({ id: idSchema })),
+    async (c) => {
+      const identity = await bearerError(c, "projects:read");
+      if (identity instanceof Response) return identity;
+      const { id } = c.req.valid("param");
+      await db
+        .update(projectCommandQueue)
+        .set({
+          status: "expired",
+          result: JSON.stringify({
+            ok: false,
+            error: { code: "COMMAND_EXPIRED", message: "Command batch expired" },
+          }),
+          completedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(projectCommandQueue.id, id),
+            eq(projectCommandQueue.userId, identity.userId),
+            eq(projectCommandQueue.tokenId, identity.tokenId),
+            eq(projectCommandQueue.status, "pending"),
+            lt(projectCommandQueue.expiresAt, new Date()),
+          ),
+        );
+      const rows = await db
+        .select({
+          id: projects.id,
+          name: projects.name,
+          width: projects.width,
+          height: projects.height,
+          json: projects.json,
+          updatedAt: projects.updatedAt,
+        })
+        .from(projects)
+        .where(
+          and(
+            eq(projects.id, id),
+            eq(projects.userId, identity.userId),
+            isNull(projects.deletedAt),
+          ),
+        )
+        .limit(1);
+      const project = rows[0];
+      if (!project) return c.json({ error: "Not found" }, 404);
+      const { json, ...metadata } = project;
+      return c.json({
+        data: { ...metadata, document: summarizeProjectDocument(json) },
+      });
+    },
+  )
+  .post(
+    "/projects/:id/commands",
+    zValidator("param", z.object({ id: idSchema })),
+    zValidator("json", z.object({ batch: z.unknown() }).strict()),
+    async (c) => {
+      const identity = await bearerError(c, "commands:write");
+      if (identity instanceof Response) return identity;
+      const { id: projectId } = c.req.valid("param");
+      const raw = c.req.valid("json").batch;
+      const source =
+        raw && typeof raw === "object"
+          ? { ...(raw as Record<string, unknown>), source: "mcp" }
+          : raw;
+      const parsed = editorCommandBatchSchema.safeParse(source);
+      if (!parsed.success) {
+        return c.json(
+          {
+            error: "invalid-command-batch",
+            issues: parsed.error.issues.slice(0, 5).map((issue) => ({
+              path: issue.path.join("."),
+              message: issue.message,
+            })),
+          },
+          422,
+        );
+      }
+
+      const owned = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(
+          and(
+            eq(projects.id, projectId),
+            eq(projects.userId, identity.userId),
+            isNull(projects.deletedAt),
+          ),
+        )
+        .limit(1);
+      if (!owned.length) return c.json({ error: "Not found" }, 404);
+
+      const queued = await db
+        .insert(projectCommandQueue)
+        .values({
+          projectId,
+          userId: identity.userId,
+          tokenId: identity.tokenId,
+          batch: JSON.stringify(parsed.data),
+          status: "pending",
+          expiresAt: new Date(
+            Math.min(Date.now() + 30 * 60_000, identity.expiresAt.getTime()),
+          ),
+          createdAt: new Date(),
+        })
+        .returning({ id: projectCommandQueue.id, status: projectCommandQueue.status });
+      logActivity(identity.userId, "mcp.command.queue", projectId, queued[0]?.id);
+      return c.json({
+        data: {
+          ...queued[0],
+          projectId,
+          message: "Queued. Open the project in Immaginia within 30 minutes to apply it.",
+        },
+      });
+    },
+  )
+  .get(
+    "/commands/:id",
+    zValidator("param", z.object({ id: idSchema })),
+    async (c) => {
+      const identity = await bearerError(c, "projects:read");
+      if (identity instanceof Response) return identity;
+      const { id } = c.req.valid("param");
+      const rows = await db
+        .select({
+          id: projectCommandQueue.id,
+          projectId: projectCommandQueue.projectId,
+          status: projectCommandQueue.status,
+          result: projectCommandQueue.result,
+          attempts: projectCommandQueue.attempts,
+          expiresAt: projectCommandQueue.expiresAt,
+          createdAt: projectCommandQueue.createdAt,
+          completedAt: projectCommandQueue.completedAt,
+        })
+        .from(projectCommandQueue)
+        .where(
+          and(
+            eq(projectCommandQueue.id, id),
+            eq(projectCommandQueue.userId, identity.userId),
+            eq(projectCommandQueue.tokenId, identity.tokenId),
+          ),
+        )
+        .limit(1);
+      const command = rows[0];
+      if (!command) return c.json({ error: "Not found" }, 404);
+      return c.json({
+        data: {
+          ...command,
+          result: command.result ? JSON.parse(command.result) : null,
+        },
+      });
+    },
+  )
+
+  // Inbox usata soltanto dall'editor web con sessione Auth.js + ownership.
+  .post(
+    "/projects/:id/commands/claim",
+    verifyAuth(),
+    zValidator("param", z.object({ id: idSchema })),
+    zValidator("json", z.object({ clientId: clientIdSchema }).strict()),
+    async (c) => {
+      const auth = c.get("authUser");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      await ensureMcpTables();
+      const { id: projectId } = c.req.valid("param");
+      const { clientId } = c.req.valid("json");
+      const owned = await db
+        .select({ id: projects.id })
+        .from(projects)
+        .where(
+          and(eq(projects.id, projectId), eq(projects.userId, auth.token.id)),
+        )
+        .limit(1);
+      if (!owned.length) return c.json({ error: "Not found" }, 404);
+
+      const stale = new Date(Date.now() - 2 * 60_000);
+      await db
+        .update(projectCommandQueue)
+        .set({ status: "failed", result: JSON.stringify({ ok: false, error: { code: "CLAIM_TIMEOUT" } }), completedAt: new Date() })
+        .where(
+          and(
+            eq(projectCommandQueue.userId, auth.token.id),
+            eq(projectCommandQueue.projectId, projectId),
+            eq(projectCommandQueue.status, "claimed"),
+            lt(projectCommandQueue.claimedAt, stale),
+            gte(projectCommandQueue.attempts, 3),
+          ),
+        );
+      await db
+        .update(projectCommandQueue)
+        .set({ status: "pending", claimedBy: null, claimedAt: null })
+        .where(
+          and(
+            eq(projectCommandQueue.userId, auth.token.id),
+            eq(projectCommandQueue.projectId, projectId),
+            eq(projectCommandQueue.status, "claimed"),
+            lt(projectCommandQueue.claimedAt, stale),
+            lt(projectCommandQueue.attempts, 3),
+          ),
+        );
+
+      const pending = await db
+        .select({ id: projectCommandQueue.id })
+        .from(projectCommandQueue)
+        .where(
+          and(
+            eq(projectCommandQueue.userId, auth.token.id),
+            eq(projectCommandQueue.projectId, projectId),
+            inArray(projectCommandQueue.status, ["pending", "claimed"]),
+            gt(projectCommandQueue.expiresAt, new Date()),
+          ),
+        )
+        .orderBy(asc(projectCommandQueue.createdAt))
+        .limit(5);
+      if (!pending.length) return c.json({ data: [] });
+
+      const claimed = await db
+        .update(projectCommandQueue)
+        .set({
+          status: "claimed",
+          claimedBy: clientId,
+          claimedAt: new Date(),
+          attempts: sql`${projectCommandQueue.attempts} + 1`,
+        })
+        .where(
+          and(
+            inArray(projectCommandQueue.id, pending.map((item) => item.id)),
+            eq(projectCommandQueue.userId, auth.token.id),
+            eq(projectCommandQueue.status, "pending"),
+          ),
+        )
+        .returning({ id: projectCommandQueue.id, batch: projectCommandQueue.batch });
+      return c.json({
+        data: claimed.map((item) => ({ id: item.id, batch: JSON.parse(item.batch) })),
+      });
+    },
+  )
+  .post(
+    "/projects/:id/commands/:commandId/complete",
+    verifyAuth(),
+    zValidator(
+      "param",
+      z.object({ id: idSchema, commandId: idSchema }),
+    ),
+    zValidator(
+      "json",
+      z.object({ clientId: clientIdSchema, result: z.unknown() }).strict(),
+    ),
+    async (c) => {
+      const auth = c.get("authUser");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      await ensureMcpTables();
+      const { id: projectId, commandId } = c.req.valid("param");
+      const { clientId, result } = c.req.valid("json");
+      const serialized = JSON.stringify(result);
+      if (serialized === undefined) {
+        return c.json({ error: "invalid-result" }, 422);
+      }
+      if (serialized.length > 100_000) {
+        return c.json({ error: "result-too-large" }, 413);
+      }
+      const ok = Boolean(
+        result && typeof result === "object" && (result as any).ok === true,
+      );
+      const completed = await db
+        .update(projectCommandQueue)
+        .set({
+          status: ok ? "applied" : "failed",
+          result: serialized,
+          completedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(projectCommandQueue.id, commandId),
+            eq(projectCommandQueue.projectId, projectId),
+            eq(projectCommandQueue.userId, auth.token.id),
+            eq(projectCommandQueue.status, "claimed"),
+            eq(projectCommandQueue.claimedBy, clientId),
+          ),
+        )
+        .returning({ id: projectCommandQueue.id });
+      if (!completed.length) return c.json({ error: "claim-not-found" }, 409);
+      logActivity(
+        auth.token.id,
+        ok ? "mcp.command.applied" : "mcp.command.failed",
+        projectId,
+        commandId,
+      );
+      return c.json({ data: { id: commandId, status: ok ? "applied" : "failed" } });
+    },
+  );
+
+export default app;

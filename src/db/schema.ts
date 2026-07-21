@@ -484,3 +484,53 @@ export const projectNotes = pgTable("project_note", {
 }, (table) => [
   index("project_note_idx").on(table.userId, table.projectId, table.createdAt),
 ]);
+
+// ── MCP locale privacy-first (21/7): il token grezzo viene mostrato una sola
+// volta e NON entra mai nel DB; qui vive soltanto SHA-256 + prefisso leggibile.
+// Il trasporto MCP è stdio locale: il PAT autentica esclusivamente le chiamate
+// HTTPS dal bridge verso Immaginia, con scope minimi e scadenza obbligatoria.
+export const apiTokens = pgTable("api_token", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  name: text("name").notNull(),
+  prefix: text("prefix").notNull(),
+  tokenHash: text("tokenHash").notNull(),
+  scopes: text("scopes").notNull(),
+  expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  lastUsedAt: timestamp("lastUsedAt", { mode: "date" }),
+  revokedAt: timestamp("revokedAt", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("api_token_user_idx").on(table.userId, table.createdAt),
+  uniqueIndex("api_token_hash_unique").on(table.tokenHash),
+]);
+
+// L'MCP non manipola JSON Fabric nel server. Accoda lo stesso batch V1 che
+// l'editor aperto reclama ed esegue localmente tramite executeCommands().
+export const projectCommandQueue = pgTable("project_command_queue", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull(),
+  userId: text("userId").notNull(),
+  tokenId: text("tokenId"),
+  batch: text("batch").notNull(),
+  status: text("status").notNull().default("pending"),
+  result: text("result"),
+  claimedBy: text("claimedBy"),
+  attempts: integer("attempts").notNull().default(0),
+  claimedAt: timestamp("claimedAt", { mode: "date" }),
+  completedAt: timestamp("completedAt", { mode: "date" }),
+  expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("project_command_pending_idx").on(
+    table.userId,
+    table.projectId,
+    table.status,
+    table.createdAt,
+  ),
+  index("project_command_token_idx").on(table.tokenId, table.createdAt),
+]);

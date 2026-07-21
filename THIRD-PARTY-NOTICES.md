@@ -48,3 +48,17 @@ nel browser soltanto quando viene aperta la scheda Barcode.
 
 La libreria non effettua chiamate di rete: Immaginia genera un elemento SVG
 nel browser e lo converte in oggetti Fabric modificabili.
+
+## Model Context Protocol TypeScript SDK 1.29.0 (MIT)
+
+Il server MCP locale usa l’SDK TypeScript ufficiale del Model Context Protocol
+per il trasporto `stdio`, la negoziazione del protocollo e la validazione degli
+strumenti.
+
+- Repository: https://github.com/modelcontextprotocol/typescript-sdk
+- Copyright: Anthropic, PBC e contributori
+- Licenza: MIT — il testo integrale è incluso in
+  `node_modules/@modelcontextprotocol/sdk/LICENSE`
+
+Il PAT Immaginia non viene gestito dall’SDK: resta una credenziale applicativa
+locale usata dal bridge soltanto verso l’API HTTPS di Immaginia.

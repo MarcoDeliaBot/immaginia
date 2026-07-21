@@ -16,6 +16,7 @@ import social from "./social";
 import tickets from "./tickets";
 import collaboration from "./collaboration";
 import health from "./health";
+import mcp from "./mcp";
 
 import authConfig from "@/auth.config";
 
@@ -54,6 +55,7 @@ const routes = app
   .route("/social", social)
   .route("/tickets", tickets)
   .route("/collaboration", collaboration)
+  .route("/mcp", mcp)
   .route("/health", health);
 
 export const GET = handle(app);

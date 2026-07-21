@@ -90,7 +90,8 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
 - **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
-  ✅ [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
+  ✅ [P2] watermark, ✅ [P2] command-layer serializzabile, ✅ [P2] **MCP server
+  locale autenticato**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
   Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
@@ -604,10 +605,21 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
   snapshot periodici; la history snapshot affidabile resta il fallback finché
   la migrazione non ha copertura equivalente. Evoluzione sopra Fabric, zero
   rewrite. Specifica: `docs/COMMAND-LAYER.md`.
-- ⬜ **[P2-strategico] MCP SERVER di Immaginia** — esporre i comandi via
-  MCP → gli agenti (Claude, Cursor…) pilotano Immaginia. IL DIFFERENZIANTE:
+- ✅ **[P2-strategico] MCP SERVER locale autenticato V1 (21/7)** — cinque
+  strumenti MCP stdio: elenco progetti, ispezione canvas redatta, reference,
+  batch atomici e stato di persistenza. PAT da 256 bit mostrato una volta,
+  solo hash nel DB, scope minimi, scadenza 90 giorni, revoca e rate limit;
+  ownership su ogni query. Il browser reclama la coda con Auth.js, esegue il
+  command layer e risponde `applied` soltanto dopo l'autosave. Immagini/data URL
+  e JSON Fabric grezzo non entrano nel contesto AI. Test: contratto sicurezza
+  **15/15**, protocollo MCP **19/19**, account **8/8**, bridge editor **7/7**.
+  Specifica e setup: `docs/MCP.md`. IL DIFFERENZIANTE ora esiste in V1:
   "non Canva con l'AI incollata sopra, ma un documento grafico manipolabile
-  dagli agenti". Da fare DOPO il command-layer (ne è la naturale estensione).
+  dagli agenti".
+  ⬜ **Estensioni preservate:** pacchetto CLI leggero pubblicabile (l'attuale
+  server si esegue dal repository), OAuth 2.1 + Streamable HTTP per MCP remoto,
+  nuovi comandi e integrazione con il futuro "Parla con Immaginia". Nessun PAT
+  remoto verrà spacciato per OAuth.
 - ❌ **NON adottare**: il motore Skia/CanvasKit-WASM (= rewrite totale del
   rendering), il posizionamento Figma (apertura .fig, design-to-code JSX/
   Tailwind, auto-layout/griglie CSS). Fuori dal nostro prodotto.

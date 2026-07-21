@@ -12,6 +12,7 @@ import {
   selectionDependentTools
 } from "@/features/editor/types";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
+import { useMcpCommandBridge } from "@/features/editor/hooks/use-mcp-command-bridge";
 import { Navbar } from "@/features/editor/components/navbar";
 import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
@@ -140,6 +141,15 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     [debouncedSave],
   );
 
+  const waitForPersistence = useCallback(async () => {
+    const target = saveSeqRef.current;
+    const deadline = Date.now() + 15_000;
+    while (savedSeqRef.current < target && Date.now() < deadline) {
+      await new Promise((resolve) => window.setTimeout(resolve, 100));
+    }
+    return savedSeqRef.current >= target;
+  }, []);
+
   useWindowEvents({
     isDirty: () => saveSeqRef.current !== savedSeqRef.current,
     flush: () => {
@@ -174,6 +184,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     defaultHeight: initialData.height,
     clearSelectionCallback: onClearSelection,
     saveCallback: queueSave,
+  });
+  useMcpCommandBridge({
+    editor,
+    projectId: initialData.id,
+    enabled: !demo,
+    waitForPersistence,
   });
   editorRef.current = editor;
 
