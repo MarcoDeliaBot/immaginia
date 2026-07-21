@@ -102,7 +102,7 @@ const mk = (
 
 const FAKE: ProjectItem[] = [
   { ...mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")), folderId: null, folderName: null, isPublic: true },
-  { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, json: deckJson, folderName: "Lavoro" },
+  { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, json: deckJson, folderId: "f1", folderName: "Clienti" },
   mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)),
   mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)),
   mk("5", "Progetto senza titolo", 900, 1200, 30, null),
@@ -133,6 +133,7 @@ export default function DashboardPreview() {
   const [kindFilter, setKindFilter] = useState<string | null>(null);
 
   const q = search.trim().toLowerCase();
+  const folderNames = new Map(folders.map((folder) => [folder.id, folder.name]));
   const shown = items
     .filter((p) =>
       tab === "trash"
@@ -143,6 +144,10 @@ export default function DashboardPreview() {
     .filter((p) => !starFilter || !!p.starred)
     .filter((p) => !kindFilter || projectKind(p.width, p.height) === kindFilter)
     .filter((p) => !q || p.name.toLowerCase().includes(q))
+    .map((p) => ({
+      ...p,
+      folderName: p.folderId ? folderNames.get(p.folderId) ?? null : null,
+    }))
     .sort((a, b) =>
       sort === "name"
         ? a.name.localeCompare(b.name)

@@ -58,12 +58,13 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 > CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
-- **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
-  ma manca la UI (crea/rinomina/sposta in cartella/filtro), il cestino con
-  ripristino, i preferiti/star, la selezione multipla con azioni in blocco.
+- ✅ **Fase 2 · Organizzazione dashboard chiusa (21/7)**: cartelle complete,
+  cestino recuperabile, preferiti, badge/cartella/pagine, filtro formato e
+  selezione multipla in griglia **e lista**. Regressione dedicata 15/15. La
+  pagina Modelli avanzata resta un prodotto separato, non un debito Fase 2.
 - **Fase 3 · Polish editor**: fatti skeleton, empty-state, tooltip scorciatoie,
-  librerie icone. Restano: onboarding di 30s al primo accesso, coach-mark
-  sulle magie.
+  librerie icone e coach-mark di Livelli Magici. Restano: onboarding di 30s al
+  primo accesso e coach-mark per le altre magie prioritarie.
 - **Fase 4 · Magie AI**: *Effetti immagine V2* — fatti 4 (posterize, retino,
   puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
   Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
@@ -83,17 +84,17 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **/admin**: fatto; restano grafico azioni-per-giorno, feedback "letti",
   risposta via email dal pannello (dopo SMTP).
 
-### ⬜ NON ANCORA FATTO — da iniziare
+### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
 - **Piano feature-mining (accettato)**: [P1] **Import PSD**, [P2] barcode,
   [P2] watermark, [P2] command-layer serializzabile, [P2] **MCP server**,
   [P3] confronto snapping/guide, [P3] modello a plugin.
-- **⭐ IMMAGINIA SOCIAL (IMPORTANTE)**: profili pubblici, pubblica progetto,
-  Esplora, mi piace, segui + amicizia (ibrido), commenti, "usa come modello",
-  notifiche — piano in 4 fasi approvato (19/7).
-- **🎫 SISTEMA DI TICKETING / SUPPORTO** (richiesta Marco 20/7): centro
-  assistenza per gestire e RISPONDERE a problemi e segnalazioni (tabelle
-  ticket + ticket_message, coda in /admin, "I miei ticket" utente, notifiche
-  su risposta). Dettaglio completo nella sezione "🎫 SISTEMA DI TICKETING".
+- ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
+  Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
+  notifiche e messaggi sono completi. Restano S5-S9 e i guardrail elencati
+  nello studio del modello social.
+- ✅ **🎫 SISTEMA DI TICKETING / SUPPORTO V1** (richiesta Marco 20/7): centro
+  assistenza, thread, coda admin, risposta e notifiche completi. Restano le
+  estensioni email dipendenti da SMTP e gli SLA/report avanzati.
 - **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
   nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
 - **Pannelli VistaCreate**: ✅ Stili (14 palette per-luminanza + combinazioni
@@ -111,8 +112,9 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
   (chat che crea/modifica il progetto), Gomma Magica V2 (MI-GAN), Livelli
   Magici V3 (SlimSAM), OCR V2 (PaddleOCR), Upscale V2 (Real-ESRGAN)
   🔴 **+ fix urgente**: l'upscale attuale carica ancora da CDN → self-hostare.
-- **Dashboard mancante**: card con badge formato + "1 di N", filtro per tipo,
-  pagina Modelli navigabile con categorie e ricerca.
+- **Dashboard — estensione restante**: ✅ card con badge formato + "1 di N",
+  cartella e filtro per tipo; ⬜ pagina Modelli navigabile con categorie e
+  ricerca (la striscia template e la vetrina landing sono già reali/dinamiche).
 - **🎨 PIPETTA / contagocce (Marco 20/7) — ✅ COMPLETA (20/7)**: bottone pipetta
   nel ColorPicker (fill/bordo/testo/draw/sfondo). Usa `window.EyeDropper` nativa
   (Chromium: preleva da tutto lo schermo); dove manca (Safari/Firefox) usa il
@@ -150,7 +152,7 @@ testi, QR, i18n, presentazioni AI con PPTX vero e modalità presentatore.
 Login Google/GitHub + Stripe + email + ~~dominio~~ ✅ **www.immaginia.com LIVE (18/7)**.
 
 **M3 — Esperienza utente da prodotto vero** → 🟡 *in corso (il percorso in 5 fasi)*
-Fase 1 ✅ · Fase 2 in corso · Fasi 3-4 a seguire.
+Fasi 1-2 ✅ · Fasi 3-4 a seguire.
 
 **M4 — Vantaggio competitivo (le "magie" + fabbrica)** → ⬜
 Gomma Magica vera, Livelli Magici V2, fabbrica template n8n.
@@ -170,21 +172,26 @@ Area Business, cronologia versioni, tema scuro, video.
 - ✅ Ordinamento (recenti/A-Z/vecchi) · tab **Attivi/Archiviati** · griglia/lista
 - *Meglio di Canva*: rinomina inline in griglia; archivio a un clic
 
-### Fase 2 — Organizzazione completa → 🟡 IN CORSO
-1. **Cartelle/gruppi** (tabella `folder` GIÀ in produzione): crea, rinomina,
-   elimina, "sposta in cartella" dalla card, filtro per cartella. *(ora)*
-2. Cestino con ripristino (soft-delete) al posto dell'elimina secco
-3. Star/preferiti + vista dedicata
-4. Selezione multipla con azioni in blocco
-5. *Meglio di Canva*: filtro automatico per formato (Post/Story/Presentazioni)
-   senza taggare nulla a mano
+### Fase 2 — Organizzazione completa → ✅ FATTA (21/7)
+1. ✅ **Cartelle/gruppi**: crea, rinomina, elimina, sposta dalla card o in
+   blocco, filtro per cartella; eliminare una cartella non elimina i progetti.
+2. ✅ Cestino con ripristino (soft-delete) e cancellazione definitiva esplicita
+3. ✅ Star/preferiti + vista dedicata
+4. ✅ Selezione multipla con azioni in blocco, coerente in griglia e lista
+5. ✅ *Meglio di Canva*: filtro automatico per formato (Post/Story/
+   Presentazioni/Stampa), senza taggare nulla a mano
+6. ✅ Card con tipo, cartella e numero pagine; hover multipagina reale
+
+**Gate permanente:** `test-dashboard-organization` 15/15 copre l'intero
+flusso; `test-dashboard-pages` copre anteprime multipagina e template admin.
 
 ### Fase 3 — Polish UX dell'editor → 🟡 QUASI FATTA (18/7)
 ✅ Skeleton di rotta (editor + dashboard, sagoma completa) · ✅ empty state
 disegnati (scena per contesto + CTA) · ✅ tooltip con scorciatoie tastiera
 (Ctrl+Z/Y, Ctrl+C+V, Canc) · ✅ libreria icone ×3 (Tabler+Bootstrap+
-Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
-⬜ coach mark sulle magie · micro-transizioni: già diffuse (150-200ms)
+Material, 10.000+ MIT, lazy) · ✅ coach-mark Livelli Magici · ⬜ onboarding
+30 secondi al primo accesso · ⬜ coach-mark per le altre magie prioritarie ·
+micro-transizioni: già diffuse (150-200ms)
 
 ### Fase 4 — Parità Magic Studio (le magie) → 🟡 AVVIATA (18/7)
 - ✅ **#23 Gomma Magica vera V1** (≈ Magic Eraser): pennello + inpainting
@@ -391,7 +398,7 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
     singolo /d/<id> (SEO + "usa come modello" arriva in S3), SEED galleria,
     badge "Pubblico" sulla card + stato via /status, traduzioni social nelle
     lingue minori (ora fallback EN), meta/OpenGraph SSR delle pagine pubbliche
-- 🟡 **S2 — Interazioni** ← IN CORSO
+- ✅ **S2 — Interazioni** — COMPLETA (20/7)
   · ✅ MI PIACE (cuore interattivo + contatore; tabella design_like, migrate v8;
     like ottimista, 401→accedi) — LIVE
   · ✅ SEGUI senza accettazione (tabella follow, migrate v9) + contatori
@@ -400,10 +407,10 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
     4 stati + inbox richieste sul proprio profilo) — LIVE
   · ✅ feed "Seguiti" (novità di chi segui, /feed/following) + "Scopri"
     (popolari, /explore?sort=popular): galleria a 3 tab — LIVE
-  · ✅✅ **FASE S2 COMPLETA (20/7)**
-  · AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
+  · ✅ **FASE S2 COMPLETA (20/7)**
+  · ✅ AMICIZIA con richiesta→accetta (tabella friendship con stato pending/
     accepted) — il pezzo "alla FB" dell'ibrido
-  · feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)
+  · ✅ feed "Seguiti" (novità di chi segui) + feed "Scopri" (popolari/recenti)
 - ✅ **S3 — Commenti & USA COME MODELLO (il moltiplicatore)** — COMPLETA (20/7)
   · ✅ **"USA COME MODELLO"** + pagina design **/d/<id>** (anteprima grande,
     autore, like, "usato N volte", card cliccabili) — LIVE
@@ -424,7 +431,7 @@ GIÀ nostro); like/segui = ritorno e retention. Differenziante vs Canva.
   · ✅ **messaggi privati tra AMICI** (message, migrate v13): pagina /messages
     (conversazioni + chat), bottone Messaggio sul profilo amico, busta con
     badge non letti in navbar. Gate: solo friendship accepted (403 altrimenti)
-- 🟡 **Rifiniture S1** (richieste da Marco dopo S4)
+- ✅ **Rifiniture S1 principali** (richieste da Marco dopo S4)
   · ✅ badge "Pubblico" sulle card dashboard + menu contestuale coerente
     (Pubblica/Ritira) — endpoint /my-published — LIVE
   · ✅ OpenGraph SSR per /d/<id> e /u/<handle> (anteprime ricche dei link
@@ -490,14 +497,14 @@ ricchi, inviti personali, badge beta discreto, onboarding che porta al primo
 design, challenge settimanali, raccolte curate, creator della settimana,
 template remixabili con attribuzione e richiesta feedback dentro il prodotto.
 
-### 🤝 COLLABORAZIONE PROFESSIONALE — 🟡 NUCLEO ASINCRONO COMPLETO (21/7)
+### 🤝 COLLABORAZIONE PROFESSIONALE — ✅ NUCLEO ASINCRONO COMPLETO (21/7)
 **Chiarimento inventario:** oggi sono presenti commenti sui design PUBBLICI,
-amicizie, messaggi privati, note di progetto e activity log. Questo è un social
-completo, ma NON equivale ancora alla collaborazione privata su un progetto:
-mancano accessi per progetto, ruoli, commenti ancorati al canvas, approvazione,
-versioni condivise e co-editing.
+amicizie, messaggi privati, note di progetto e activity log. Il social completo
+è ora affiancato dal nucleo di collaborazione privata su un progetto, che
+include accessi per progetto, ruoli, commenti ancorati al canvas,
+approvazione e versioni condivise. Manca solo il co-editing in tempo reale C4.
 
-**🟡 C1 — Condivisione privata e ruoli:** link privati crittograficamente
+**✅ C1 — Condivisione privata e ruoli (nucleo):** link privati crittograficamente
 casuali (nel DB vive solo l'hash), ruoli sola lettura/commentatore/approvatore,
 scadenza 1-90 giorni e revoca; progetto sempre privato. Gestione proprietario
 in /collaboration/<projectId>. Restano nel backlog inviti email nominativi e
@@ -686,20 +693,19 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   società non un CV ma **Pagine/Badge verificati** (agganciati a gig+education).
   Ordine: B → A → C.
 
-### 🆕 RICHIESTE MARCO (18/7) — registrate, da fare
-- ⬜ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
+### 🆕 RICHIESTE MARCO (18/7) — registrate e preservate
+- ✅ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
   idee/segnalazioni dal prodotto (bottone "Suggerisci" → form → salva su DB
   o invia via il nostro SMTP a info@immaginia.com). Semplice e nostro.
-- ⬜ **AI ASSISTENTE "Come funziona"**: un aiutante che risponde alle
+- ✅ **AI ASSISTENTE "Come funziona"**: un aiutante che risponde alle
   domande e spiega il programma o un singolo componente quando interrogato
   — SCRIVE, PARLA (Web Speech API, gratis nel browser) e MOSTRA GIF
   animate dimostrative. Base: OpenRouter :free per le risposte + una libreria
   di GIF/clip brevi per-funzione + sintesi vocale del browser. Bel
   differenziatore, va progettato bene (indice delle funzioni + coach mark).
-- ⬜ **NOTE**: possibilità di aggiungere note (al progetto e/o come elemento
-  nota sul foglio, tipo post-it). Decidere: note private del progetto
-  (pannello laterale) vs. note-oggetto sul canvas. Probabile: entrambe.
-- ⬜ **LOG ATTIVITÀ**: tracciare chi-fa-cosa con orario (creazione, modifica,
+- ✅ **NOTE progetto**: pannello privato già completo. Resta preservata come
+  estensione l'idea originale della nota-oggetto sul canvas, tipo post-it.
+- ✅ **LOG ATTIVITÀ**: tracciare chi-fa-cosa con orario (creazione, modifica,
   rinomina, elimina, export…). Tabella `activity_log` (userId, action,
   targetId, meta, createdAt). Utile per cronologia, audit e futura
   collaborazione. Mostrabile come timeline nel progetto.
@@ -855,12 +861,12 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
 - Skeleton/empty state/onboarding 30s/coach mark (già in Fase 3)
 
 ### Dashboard e contenuti (→ Fase 2)
-- Cestino con ripristino · Star/preferiti · selezione multipla (già tracciati)
-- 🔴 RECUPERATO **Card alla Canva**: badge formato/tipo, indicatore
+- ✅ Cestino con ripristino · Star/preferiti · selezione multipla griglia/lista
+- ✅ **Card alla Canva**: badge formato/tipo, indicatore
   multi-pagina ("1 di 9"), cartella visibile sulla card
-- 🔴 RECUPERATO **Filtro per tipo/formato** sulla lista (Post/Story/
+- ✅ **Filtro per tipo/formato** sulla lista (Post/Story/
   Presentazioni/Stampa — automatico, meglio di Canva)
-- 🔴 RECUPERATO **Pagina Modelli navigabile**: categorie + ricerca dei
+- ⬜ **Pagina Modelli navigabile**: categorie + ricerca dei
   template (oggi sono solo una striscia in dashboard)
 
 ### Magie AI (→ Fase 4)

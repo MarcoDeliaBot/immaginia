@@ -4043,3 +4043,31 @@ realmente leggibili. Regressione completa dopo l'integrazione: suite
 social/supporto/dashboard/landing **112/112** e suite editor **88/88**, tutte
 verdi; `npm run check` interamente verde. Documentazione template riscritta sul
 comportamento attuale.
+
+## Fatto (21/7, centoquattordicesima) — FASE 2 DASHBOARD CHIUSA DAVVERO
+L'audit finale ha confrontato roadmap e implementazione: cartelle, cestino,
+preferiti, filtro formato e azioni multiple erano già presenti, ma non avevano
+un gate completo e la roadmap li dichiarava ancora mancanti.
+
+- corretto un difetto reale: in vista elenco la modalità selezione apriva il
+  progetto invece di selezionarlo; ora griglia e lista hanno lo stesso flusso,
+  stato visivo e barra azioni;
+- in modalità selezione menu e stella non si sovrappongono più al check;
+- cambiando tab, cartella, preferiti o formato si chiude la selezione; ricerca
+  e variazioni dei risultati eliminano gli ID non più visibili, evitando azioni
+  in blocco involontarie su card nascoste;
+- anteprima E2E dashboard resa fedele anche per `folderName` dopo gli
+  spostamenti; aggiunti selettori stabili, senza esporre rotte di test nel
+  normale build di produzione;
+- nuovo `test-dashboard-organization`: 15/15 su crea/rinomina cartella,
+  spostamento, filtro, preferiti, tipo automatico, cestino/ripristino,
+  archiviazione multipla e selezione in lista;
+- roadmap riconciliata senza cancellare idee: Fase 2 ora ✅, social S1-S4,
+  ticketing, richieste 18/7 e collaborazione asincrona non risultano più
+  falsamente "da fare"; pagina Modelli avanzata e tutte le estensioni restano
+  esplicitamente nel backlog.
+
+**Verifica:** typecheck, ESLint e build Next 15 verdi; regressione completa
+social/supporto/dashboard/landing **127/127**. Il commit landing
+`61edc02` è verde anche sulla CI remota
+[29837664920](https://github.com/MarcoDeliaBot/immaginia/actions/runs/29837664920).

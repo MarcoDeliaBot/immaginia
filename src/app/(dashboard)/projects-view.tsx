@@ -3,7 +3,7 @@
 // Dashboard V2 — vista progetti PURA (nessuna query dentro): card con
 // ANTEPRIMA vera, griglia/lista, ordinamento, tab Attivi/Archiviati,
 // rinomina inline, menu azioni al hover. Testabile in isolamento.
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 import { it as itLocale } from "date-fns/locale";
 import {
@@ -198,6 +198,15 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     setSelecting(false);
     setSel(new Set());
   };
+  // Se una ricerca o un filtro nasconde una card, non lasciare selezioni
+  // invisibili che potrebbero ricevere un'azione in blocco per errore.
+  useEffect(() => {
+    const visibleIds = new Set(props.items.map((project) => project.id));
+    setSel((current) => {
+      const next = new Set([...current].filter((id) => visibleIds.has(id)));
+      return next.size === current.size ? current : next;
+    });
+  }, [props.items]);
   const bulk = (fn: (id: string) => void) => {
     sel.forEach(fn);
     setSel(new Set());
@@ -357,7 +366,14 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   );
 
   const NameBlock = ({ p, center }: { p: ProjectItem; center?: boolean }) =>
-    renaming === p.id ? (
+    selecting ? (
+      <p
+        className={cn("text-sm font-medium truncate", center && "text-center")}
+        data-testid="project-name"
+      >
+        {p.name}
+      </p>
+    ) : renaming === p.id ? (
       <Input
         autoFocus
         value={draft}
@@ -400,7 +416,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               key={tab}
               type="button"
               data-testid={`tab-${tab}`}
-              onClick={() => props.onTabChange(tab)}
+              onClick={() => {
+                exitSelect();
+                props.onTabChange(tab);
+              }}
               className={cn(
                 "px-3 h-7 rounded-full text-xs font-medium transition",
                 props.tab === tab
@@ -419,7 +438,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         {/* filtro per tipo (dedotto dal formato) */}
         <select
           value={props.kindFilter ?? ""}
-          onChange={(e) => props.onKindFilterChange(e.target.value || null)}
+          onChange={(e) => {
+            exitSelect();
+            props.onKindFilterChange(e.target.value || null);
+          }}
           data-testid="dash-kind"
           className="h-8 rounded-md border bg-white px-2 text-xs font-medium text-muted-foreground outline-none hover:text-foreground"
         >
@@ -497,7 +519,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         <button
           type="button"
           data-testid="star-filter"
-          onClick={() => props.onStarFilterChange(!props.starFilter)}
+          onClick={() => {
+            exitSelect();
+            props.onStarFilterChange(!props.starFilter);
+          }}
           className={cn(
             "px-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1",
             props.starFilter
@@ -510,7 +535,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </button>
         <button
           type="button"
-          onClick={() => props.onFolderChange(null)}
+          data-testid="folder-all"
+          onClick={() => {
+            exitSelect();
+            props.onFolderChange(null);
+          }}
           className={cn(
             "px-3 h-7 rounded-full text-xs font-medium border transition",
             props.activeFolder === null
@@ -525,7 +554,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             <button
               type="button"
               data-testid={`folder-chip-${f.name}`}
-              onClick={() => props.onFolderChange(f.id)}
+              onClick={() => {
+                exitSelect();
+                props.onFolderChange(f.id);
+              }}
               className={cn(
                 "pl-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5",
                 props.activeFolder === f.id
@@ -793,7 +825,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 </span>
               )}
               <Thumb p={p} />
-              <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+              <div className={cn(
+                "absolute top-2 right-2 transition-opacity duration-150",
+                selecting ? "hidden" : "opacity-0 group-hover:opacity-100",
+              )}>
                 <Menu p={p} />
               </div>
               {/* stella preferiti: sempre visibile se attiva, al hover se no */}
@@ -807,9 +842,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 }}
                 className={cn(
                   "absolute top-2 left-2 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
-                  p.starred
-                    ? "opacity-100"
-                    : "opacity-0 group-hover:opacity-100",
+                  selecting
+                    ? "hidden"
+                    : p.starred
+                      ? "opacity-100"
+                      : "opacity-0 group-hover:opacity-100",
                 )}
               >
                 <Star
@@ -865,9 +902,25 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               key={p.id}
               role="button"
               data-testid="project-row"
-              onClick={() => props.onOpen(p.id)}
-              className="group flex items-center gap-4 px-4 py-2.5 cursor-pointer hover:bg-slate-50 transition"
+              onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
+              className={cn(
+                "group flex items-center gap-4 px-4 py-2.5 cursor-pointer hover:bg-slate-50 transition",
+                selecting && sel.has(p.id) && "bg-primary/5 ring-1 ring-inset ring-primary/40",
+              )}
             >
+              {selecting && (
+                <span
+                  data-testid={sel.has(p.id) ? "row-checked" : "row-unchecked"}
+                  className={cn(
+                    "size-6 shrink-0 rounded-full border-2 flex items-center justify-center bg-white",
+                    sel.has(p.id)
+                      ? "border-primary bg-primary text-white"
+                      : "border-slate-300 text-transparent",
+                  )}
+                >
+                  ✓
+                </span>
+              )}
               <div className="size-12 shrink-0 rounded-md border bg-slate-50 overflow-hidden flex items-center justify-center">
                 {p.thumbnailUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -890,7 +943,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               <p className="text-xs text-muted-foreground hidden sm:block">
                 {when(p.updatedAt)}
               </p>
-              <Menu p={p} />
+              {!selecting && <Menu p={p} />}
             </div>
           ))}
         </div>
