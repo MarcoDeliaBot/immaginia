@@ -539,7 +539,7 @@ check(
   await pg.waitForFunction(
     () => window.__ed.canvas.getObjects().some((o) => o.type === "textbox"),
     undefined,
-    { timeout: 180_000 },
+    { timeout: 300_000 }, // CI lenta: OCR 2 passate + MODNet locale + inpaint
   );
   await pg.waitForTimeout(600);
   const r = await pg.evaluate(() => {
@@ -609,6 +609,18 @@ check(
       nw,
       nh,
     );
+    // 4b) parole CORTISSIME dal rumore fotografico (il caso "Vi/SA/AL/TY/Li"
+    //     del poster reale): sotto conf 88 muoiono, sopra passano
+    const shortJunk = gate(
+      [
+        { text: "Vi", x: 340, y: 420, w: 34, h: 26, conf: 72 },
+        { text: "SA", x: 210, y: 1030, w: 30, h: 22, conf: 80 },
+        { text: "OK", x: 100, y: 100, w: 40, h: 24, conf: 93 },
+        { text: "ROMA", x: 200, y: 300, w: 120, h: 40, conf: 65 },
+      ],
+      nw,
+      nh,
+    );
     // 5) tanti blocchi "veri" che sommati coprono oltre metà immagine → tutto scartato
     const floodOut = gate(
       [
@@ -625,6 +637,7 @@ check(
       clean: clean.length,
       junkWords: junkWords.length,
       floodOut: floodOut.length,
+      shortJunk: shortJunk.map((b) => b.text),
     };
   });
   check(r.garbage === 0, "gate: il blocco spazzatura del poster è SCARTATO");
@@ -632,6 +645,10 @@ check(
   check(r.clean === 3, "gate: i blocchi puliti passano tutti e 3");
   check(r.junkWords === 0, "gate: parole finte (#, l:, j) scartate anche se piccole");
   check(r.floodOut === 0, "gate: OCR che 'vede testo ovunque' → nessuna estrazione");
+  check(
+    r.shortJunk.length === 2 && r.shortJunk.includes("OK") && r.shortJunk.includes("ROMA"),
+    `gate: 'Vi'/'SA' dal rumore muoiono, 'OK'(conf 93) e 'ROMA' passano (${JSON.stringify(r.shortJunk)})`,
+  );
   await ctx.close();
 }
 

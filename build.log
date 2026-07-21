@@ -13,7 +13,7 @@ Critical dependency: Accessing import.meta directly is unsupported (only propert
 Import trace for requested module:
 ./node_modules/@huggingface/transformers/dist/transformers.web.js
 ./src/lib/transformers-runtime.ts
-./src/features/editor/components/remove-bg-sidebar.tsx
+./src/features/editor/components/magic-layers-sidebar.tsx
 ./src/features/editor/components/editor.tsx
 ./src/app/demo/page.tsx
 
@@ -23,7 +23,7 @@ Critical dependency: Accessing import.meta directly is unsupported (only propert
 Import trace for requested module:
 ./node_modules/@huggingface/transformers/dist/transformers.web.js
 ./src/lib/transformers-runtime.ts
-./src/features/editor/components/remove-bg-sidebar.tsx
+./src/lib/remove-bg.ts
 ./src/features/editor/components/editor.tsx
 ./src/app/demo/page.tsx
 
@@ -96,7 +96,7 @@ Route (app)                              Size     First Load JS
 + First Load JS shared by all            89 kB
   ├ chunks/2117-525f82c6ef41b06e.js      31.9 kB
   ├ chunks/fd9d1056-20de0474cf3d4d3c.js  53.6 kB
-  └ other shared chunks (total)          3.49 kB
+  └ other shared chunks (total)          3.5 kB
 
 
 ƒ Middleware                             78.8 kB

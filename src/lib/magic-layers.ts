@@ -59,10 +59,11 @@ export function filterOcrBlocks(
   nw: number,
   nh: number,
 ): RawOcrBlock[] {
+  const alnumOf = (s: string) => s.replace(/[^A-Za-z0-9À-ÖØ-öø-ÿ]/g, "");
   const wordOk = (w: string) => {
     // lettere latine (con accenti) e cifre: l'OCR carica ita+eng, quindi il
     // testo vero è sempre in questo alfabeto
-    const alnum = w.replace(/[^A-Za-z0-9À-ÖØ-öø-ÿ]/g, "");
+    const alnum = alnumOf(w);
     return alnum.length >= 2 && alnum.length / Math.max(1, w.length) >= 0.6;
   };
   const textOk = (t: string) => {
@@ -74,6 +75,10 @@ export function filterOcrBlocks(
     (b) =>
       b.text.trim().length >= 2 &&
       b.conf >= 60 &&
+      // 5. testo CORTISSIMO (≤3 alfanumerici): sulle foto è quasi sempre
+      //    rumore promosso a parola ("Vi", "SA", "AL", "TY", "Li" sul poster
+      //    reale di Marco, 21/7) → serve confidenza ALTISSIMA per passare
+      (alnumOf(b.text.trim()).length > 3 || b.conf >= 88) &&
       b.w > 4 &&
       b.h > 4 &&
       b.w * b.h <= nw * nh * 0.5 &&

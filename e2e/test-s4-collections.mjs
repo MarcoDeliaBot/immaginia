@@ -102,7 +102,7 @@ console.log("— /gallery: tab Salvati —");
   await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tab-salvati"]', { timeout: 30000 });
   await page.click('[data-testid="tab-salvati"]');
-  await page.waitForSelector('[data-testid="saved-cols"]', { timeout: 15000 });
+  await page.waitForSelector('[data-testid="saved-cols"]', { timeout: 45000 });
   await page.waitForTimeout(500);
 
   check((await page.locator('[data-testid="col-chip"]').count()) === 2, "2 chip raccolta");

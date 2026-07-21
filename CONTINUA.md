@@ -3665,3 +3665,35 @@ config (prese via MCP HF); manca solo onnx/model_quantized.onnx (6.6MB,
 binario non trasferibile via MCP). Appena Marco lo carica in chat
 (https://huggingface.co/Xenova/modnet/resolve/main/onnx/model_quantized.onnx)
 lo scontorno diventa self-hostato E collaudabile qui con MODNet vero.
+
+## Fatto (21/7, centocinquesima) — MODNET SELF-HOSTED (modello da Marco) + CI
+**Marco ha caricato model_quantized.onnx (6.6MB, byte-identico all'originale
+HF)** → installato in public/models/Xenova/modnet/onnx/. Da ora:
+- lo scontorno è SELF-HOSTED anche in produzione (niente più download da
+  HF per gli utenti: modello dal nostro dominio, prima volta più veloce);
+- **l'inferenza REALE gira in sandbox e in CI**: prima verifica assoluta
+  dell'intera filiera (lib bundlata + WASM /ort + modello /models). Sul
+  cerchio-test MODNet risponde onestamente "nessun soggetto" (matte vuota,
+  copertura 0% — corretto: è un matting di ritratti); sul poster replica il
+  **flusso completo dal bottone riesce in 9.1s**: "Done! The image is now
+  4 editable layers" (Sfondo + Soggetto + 2 IMMAGINIA testo). Screenshot
+  poster-4 verificato a occhio.
+- test-ai-engine ora esige il modello self-hostato e misura la copertura
+  della matte; i casi d'errore bloccano hub E /models (deterministici).
+
+**Gate anti-rumore corto** (dal poster REALE di Marco: livelli spazzatura
+"Vi/SA/AL/TY/Li"): testo con ≤3 alfanumerici richiede conf ≥88. Unit test
+col caso esatto: Vi(72)/SA(80) muoiono, OK(93) e ROMA(65, 4 lettere) passano.
+
+**CI ROSSA (run #18, screenshot di Marco)**: riprodotta la sequenza esatta
+(npm ci pulito + check) → VERDE in locale → il crollo è nella fase e2e sui
+runner lenti (stessi flake visti in catena qui: collections/leaderboard,
+verdi da soli). Fix strutturale: **e2e/run.mjs** — ogni test della catena ha
+UN retry (un flake muore alla seconda corsa, un bug vero resta rosso);
+timeout dei punti fragili alzati (collections 15→45s, flusso OCR 180→300s).
+Gli script test:e2e:social e test:e2e:editor-color ora passano dal runner
+(il workflow non cambia: stessa riga npm run, non serve lo scope workflow).
+
+Suite locale completa VERDE: editor 7+38+9+3+11+4+8, Social+legali. Push →
+la CI #19 su questo commit è il banco di prova del fix (Marco: Actions →
+run più recente).

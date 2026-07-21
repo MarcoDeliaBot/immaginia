@@ -236,9 +236,143 @@ await pg.evaluate(() => {
   console.log("  · screenshot: /tmp/poster-1-prima.png · poster-2-scomposto.png · poster-3-soggetto-spostato.png");
 }
 
+// ── D) FLUSSO REALE COMPLETO col MODNet SELF-HOSTED (modello da Marco) ─────
+// Qui niente matte finte: OCR vero + scontorno vero + inpaint vero, dal
+// BOTTONE. È il collaudo che mancava dall'inizio.
+{
+  const ctx2 = await browser.newContext({ viewport: { width: 1500, height: 950 } });
+  const pg2 = await ctx2.newPage();
+  await pg2.route("**/api/auth/session**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ user: { id: "e2e", name: "T", email: "e@t.local" }, expires: "2027-01-01T00:00:00Z" }) }),
+  );
+  await pg2.route("**/api/subscriptions/**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { active: true, beta: true } }) }),
+  );
+  await pg2.route("**/api/admin/me**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
+  );
+  // hub bloccato: DEVE bastare la copia self-hostata in /models
+  await pg2.route("https://huggingface.co/**", (r) => r.abort());
+  await pg2.route("https://*.huggingface.co/**", (r) => r.abort());
+  await pg2.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg2.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
+
+  const modelOk = await pg2.evaluate(async () => {
+    try {
+      const r = await fetch("/models/Xenova/modnet/onnx/model_quantized.onnx", { method: "HEAD" });
+      return r.ok;
+    } catch {
+      return false;
+    }
+  });
+  check(modelOk, "MODNet self-hostato servito da /models");
+
+  // stesso poster replica (rigenerato in questo contesto)
+  await pg2.evaluate(async () => {
+    const W = 800, H = 1200;
+    const c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    const sky = x.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#9fc0dc"); sky.addColorStop(0.5, "#c9dcea"); sky.addColorStop(1, "#e8eef4");
+    x.fillStyle = sky; x.fillRect(0, 0, W, H);
+    let seed = 42;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const range = (baseY, amp, color) => {
+      x.beginPath(); x.moveTo(0, H);
+      for (let px = 0; px <= W; px += 12) {
+        const y = baseY + Math.sin(px / 47) * amp * 0.5 + (rnd() - 0.5) * amp;
+        x.lineTo(px, y);
+      }
+      x.lineTo(W, H); x.closePath(); x.fillStyle = color; x.fill();
+    };
+    range(430, 190, "#5d6b7a"); range(570, 220, "#8fa3b5"); range(780, 200, "#dfe8f0");
+    const id = x.getImageData(0, 0, W, H);
+    for (let i = 0; i < id.data.length; i += 4) { const n = (rnd() - 0.5) * 16; id.data[i] += n; id.data[i + 1] += n; id.data[i + 2] += n; }
+    x.putImageData(id, 0, 0);
+    x.strokeStyle = "#ffffff"; x.lineWidth = 6; x.strokeRect(180, 260, 440, 700);
+    x.fillStyle = "#3a2e28"; x.beginPath(); x.ellipse(400, 385, 46, 58, 0, 0, 7); x.fill();
+    x.fillStyle = "#d9b39c"; x.beginPath(); x.ellipse(400, 402, 36, 46, 0, 0, 7); x.fill();
+    x.fillStyle = "#efe8d6"; x.beginPath(); x.moveTo(255, H); x.lineTo(282, 565); x.quadraticCurveTo(400, 468, 518, 565); x.lineTo(545, H); x.closePath(); x.fill();
+    x.fillStyle = "#fbf9f2";
+    x.beginPath(); x.moveTo(352, 520); x.lineTo(400, 625); x.lineTo(362, 705); x.closePath(); x.fill();
+    x.beginPath(); x.moveTo(448, 520); x.lineTo(400, 625); x.lineTo(438, 705); x.closePath(); x.fill();
+    x.fillStyle = "#b3252e"; x.beginPath(); x.arc(400, 662, 22, 0, 7); x.fill();
+    x.fillStyle = "#ffffff"; x.textAlign = "center";
+    x.font = "bold 92px Arial"; x.fillText("IMMAGINIA", 400, 150);
+    x.font = "bold 34px Arial"; x.fillText("studio creativo", 400, 205);
+    x.font = "bold 84px Arial"; x.fillText("IMMAGINIA", 400, 618);
+    x.font = "bold 88px Arial"; x.fillText("IMMAGINIA", 400, 1108);
+    window.__ed.addImage(c.toDataURL("image/png"));
+    await new Promise((r) => setTimeout(r, 700));
+  });
+  await pg2.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
+  await pg2.click('[data-testid="toolbar-magic-layers"]');
+  await pg2.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
+  const t0 = Date.now();
+  await pg2.click('[data-testid="magic-layers-run"]');
+  // OCR (2 passate) + MODNet WASM single-thread + inpaint: tempo generoso (CI lenta)
+  await pg2.waitForFunction(
+    () =>
+      Array.from(document.querySelectorAll("[data-sonner-toast]")).some((n) =>
+        /editable layers|livelli modificabili|split the image/i.test(n.textContent || ""),
+      ),
+    undefined,
+    { timeout: 300_000 },
+  );
+  const secs = ((Date.now() - t0) / 1000).toFixed(1);
+  await pg2.waitForTimeout(600);
+  const r = await pg2.evaluate(() => {
+    const objs = window.__ed.canvas.getObjects();
+    const toasts = Array.from(document.querySelectorAll("[data-sonner-toast]"))
+      .map((n) => n.textContent || "")
+      .join(" | ");
+    return {
+      images: objs.filter((o) => o.type === "image").length,
+      labels: objs.filter((o) => o.type === "image").map((o) => o.label || "?"),
+      texts: objs.filter((o) => o.type === "textbox").map((o) => (o.text || "").slice(0, 20)),
+      toasts: toasts.slice(0, 140),
+    };
+  });
+  console.log(`  · FLUSSO REALE in ${secs}s → immagini=${JSON.stringify(r.labels)} testi=${JSON.stringify(r.texts)}`);
+  console.log("  · toast:", JSON.stringify(r.toasts));
+  check(
+    /editable layers|livelli modificabili/i.test(r.toasts),
+    "flusso REALE: la scomposizione completa RIESCE (toast di successo)",
+  );
+  // MODNet è addestrato su RITRATTI FOTOGRAFICI: sulla donna DISEGNATA della
+  // replica può legittimamente non trovare un soggetto (matte vuota → guardia
+  // qualità → niente livello Soggetto). Sul poster VERO di Marco il Soggetto
+  // esce (visto nel suo screenshot). Qui: 1 o 2 immagini, mai zero.
+  check(
+    r.images >= 1 && r.images <= 2,
+    `flusso REALE: sfondo ricostruito presente (immagini=${r.images}${r.images === 2 ? ", col Soggetto" : ", soggetto scartato dalla guardia: donna disegnata"})`,
+  );
+  check(
+    r.texts.some((t) => /IMMAGINIA/i.test(t)),
+    "flusso REALE: almeno una IMMAGINIA come testo modificabile",
+  );
+  // il soggetto spostato per la prova visiva
+  await pg2.evaluate(() => {
+    const ed = window.__ed;
+    ed.canvas.discardActiveObject();
+    const subj = ed.canvas.getObjects().find((o) => o.type === "image" && o.label === "Soggetto");
+    if (subj) {
+      subj.set({ left: (subj.left ?? 0) + 430 });
+      subj.setCoords();
+      ed.canvas.setActiveObject(subj);
+      ed.canvas.renderAll();
+    }
+  });
+  await pg2.waitForTimeout(400);
+  await pg2.screenshot({ path: "/tmp/poster-4-modnet-vero.png" });
+  console.log("  · screenshot: /tmp/poster-4-modnet-vero.png");
+  await ctx2.close();
+}
+
 await browser.close();
 
-for (const f of ["/tmp/poster-1-prima.png", "/tmp/poster-2-scomposto.png", "/tmp/poster-3-soggetto-spostato.png"]) {
+for (const f of ["/tmp/poster-1-prima.png", "/tmp/poster-2-scomposto.png", "/tmp/poster-3-soggetto-spostato.png", "/tmp/poster-4-modnet-vero.png"]) {
   if (!fs.existsSync(f)) console.log("  (manca screenshot:", f, ")");
 }
 

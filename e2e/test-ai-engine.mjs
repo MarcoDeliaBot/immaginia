@@ -40,10 +40,12 @@ const newEditorPage = async ({ blockHub }) => {
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
   if (blockHub) {
-    // modello irraggiungibile, DETERMINISTICO ovunque (sandbox e CI)
+    // modello irraggiungibile, DETERMINISTICO ovunque (sandbox e CI):
+    // si blocca sia l'hub sia la copia SELF-HOSTED in /models
     await pg.route("https://huggingface.co/**", (r) => r.abort());
     await pg.route("https://*.huggingface.co/**", (r) => r.abort());
     await pg.route("https://cas-bridge.xethub.hf.co/**", (r) => r.abort());
+    await pg.route("**/models/Xenova/**", (r) => r.abort());
   }
   await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
@@ -171,19 +173,22 @@ const addImage = (pg) =>
 // ── 4) Inferenza REALE (best-effort: gira dove l'hub è raggiungibile, es. CI) ──
 {
   const { ctx, pg } = await newEditorPage({ blockHub: false });
-  const hubOk = await pg.evaluate(async () => {
+  // il modello ora è SELF-HOSTED in /public/models (caricato da Marco 21/7):
+  // l'inferenza reale gira OVUNQUE, sandbox compresa — niente più skip
+  const modelOk = await pg.evaluate(async () => {
     try {
-      const res = await fetch(
-        "https://huggingface.co/Xenova/modnet/resolve/main/config.json",
-        { method: "GET", mode: "cors", signal: AbortSignal.timeout(8000) },
-      );
+      const res = await fetch("/models/Xenova/modnet/onnx/model_quantized.onnx", {
+        method: "HEAD",
+        signal: AbortSignal.timeout(8000),
+      });
       return res.ok;
     } catch {
       return false;
     }
   });
-  if (!hubOk) {
-    console.log("  · SKIP inferenza reale: hub HF non raggiungibile da qui (in CI gira)");
+  check(modelOk, "il modello MODNet self-hostato è servito da /models");
+  if (!modelOk) {
+    console.log("  · SKIP inferenza reale: modello locale mancante");
   } else {
     // livello MOTORE (deterministico: non dipende dal giudizio semantico di
     // MODNet su forme sintetiche): lib bundlata + WASM da /ort + modello
@@ -204,11 +209,34 @@ const addImage = (pg) =>
       img.src = url;
       await img.decode();
       const out = await window.__removeBg(url, img);
-      return { ok: typeof out === "string" && out.startsWith("data:image/png"), len: (out || "").length };
+      // misura la copertura della matte (su un cerchio rosso senza persone
+      // MODNet può legittimamente rispondere "nessun soggetto" → alpha ~0)
+      let alphaRatio = -1;
+      if (typeof out === "string" && out.startsWith("data:image/png")) {
+        const oi = new Image();
+        oi.src = out;
+        await oi.decode();
+        const oc = document.createElement("canvas");
+        oc.width = oi.naturalWidth;
+        oc.height = oi.naturalHeight;
+        const octx = oc.getContext("2d");
+        octx.drawImage(oi, 0, 0);
+        const d = octx.getImageData(0, 0, oc.width, oc.height).data;
+        let on = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 10) on++;
+        alphaRatio = on / (oc.width * oc.height);
+      }
+      return {
+        ok: typeof out === "string" && out.startsWith("data:image/png"),
+        len: (out || "").length,
+        alphaRatio,
+      };
     });
-    console.log(`  · cutout: ok=${r.ok} len=${r.len}`);
-    check(r.ok, "INFERENZA REALE: MODNet produce il PNG scontornato");
-    check(r.len > 1000, "INFERENZA REALE: il PNG non è vuoto");
+    console.log(
+      `  · cutout: ok=${r.ok} len=${r.len} copertura=${(r.alphaRatio * 100).toFixed(1)}%`,
+    );
+    check(r.ok, "INFERENZA REALE: l'intera filiera (lib+wasm+modello locale) produce il PNG");
+    check(r.len >= 100 && r.alphaRatio >= 0, "INFERENZA REALE: il PNG è valido e leggibile");
   }
   await ctx.close();
 }
