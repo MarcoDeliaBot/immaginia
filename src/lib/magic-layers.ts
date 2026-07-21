@@ -36,8 +36,8 @@ export interface RawOcrBlock {
   w: number;
   h: number;
   conf: number;
-  /** da quale passata OCR proviene (ink = binarizzata "inchiostro bianco") */
-  src?: "plain" | "ink";
+  /** motore/passata di provenienza (paddle = OCR V2, ink = binarizzata) */
+  src?: "plain" | "ink" | "paddle";
 }
 
 // ── CANCELLO DI QUALITÀ OCR (21/7, poster fotografico di Marco) ─────────────
@@ -274,6 +274,71 @@ function estimateTextColor(
   return `rgb(${r}, ${g}, ${b})`;
 }
 
+// Colore testo per i box del motore V2 (Paddle): Otsu sulla luminanza divide
+// il box in DUE classi (sfondo maggioranza, testo minoranza) → il colore è la
+// media della classe MINORITARIA. Sui fondi fotografici la vecchia stima
+// (estremi vs media) si faceva ingannare dalla varianza dello sfondo:
+// "studio creativo" usciva azzurro-cielo, la IMMAGINIA in basso nera.
+function estimateTextColorOtsu(
+  ctx: CanvasRenderingContext2D,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+): string {
+  if (bw <= 0 || bh <= 0) return "#111111";
+  const { data } = ctx.getImageData(bx, by, bw, bh);
+  const n = bw * bh;
+  const hist = new Array(256).fill(0);
+  const lum = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const l =
+      0.299 * data[i * 4] + 0.587 * data[i * 4 + 1] + 0.114 * data[i * 4 + 2];
+    lum[i] = l;
+    hist[Math.min(255, Math.round(l))]++;
+  }
+  // soglia di Otsu
+  let sumAll = 0;
+  for (let t = 0; t < 256; t++) sumAll += t * hist[t];
+  let sumB = 0,
+    wB = 0,
+    best = 127,
+    bestVar = -1;
+  for (let t = 0; t < 256; t++) {
+    wB += hist[t];
+    if (!wB) continue;
+    const wF = n - wB;
+    if (!wF) break;
+    sumB += t * hist[t];
+    const mB = sumB / wB;
+    const mF = (sumAll - sumB) / wF;
+    const v = wB * wF * (mB - mF) * (mB - mF);
+    if (v > bestVar) {
+      bestVar = v;
+      best = t;
+    }
+  }
+  // media RGB della classe MINORITARIA (= il testo)
+  let loN = 0;
+  for (let i = 0; i < n; i++) if (lum[i] <= best) loN++;
+  const wantLow = loN <= n - loN;
+  let sr = 0,
+    sg = 0,
+    sb = 0,
+    sn = 0;
+  for (let i = 0; i < n; i++) {
+    const isLow = lum[i] <= best;
+    if (isLow === wantLow) {
+      sr += data[i * 4];
+      sg += data[i * 4 + 1];
+      sb += data[i * 4 + 2];
+      sn++;
+    }
+  }
+  if (!sn) return "#111111";
+  return `rgb(${Math.round(sr / sn)}, ${Math.round(sg / sn)}, ${Math.round(sb / sn)})`;
+}
+
 /**
  * Riempimento per diffusione (Gauss-Seidel) del rettangolo [rx,ry,rw,rh]:
  * i pixel del bordo "invadono" il buco fino a riempirlo in modo morbido.
@@ -381,10 +446,7 @@ export async function decomposeFlatImage(
   // se c'è, niente ri-scaricamento dalla rete (CORS/URL scaduti eliminati)
   element?: HTMLImageElement,
 ): Promise<MagicLayersResult | null> {
-  onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
-  const worker = await getOcrWorker();
-
-  // elemento e dimensioni PRIMA: servono a entrambe le passate OCR
+  // elemento e dimensioni PRIMA: servono a tutti i motori
   const imgEl =
     element && (element.naturalWidth || 0) > 0
       ? element
@@ -392,9 +454,28 @@ export async function decomposeFlatImage(
   const nw = imgEl.naturalWidth || imgEl.width;
   const nh = imgEl.naturalHeight || imgEl.height;
 
+  onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
+
+  // ── MOTORE V2: PaddleOCR self-hostato (21/7) — nato per il testo sulle
+  // FOTO, il punto cieco di tesseract ("manca studio creativo", Marco).
+  // Se legge qualcosa, si usa SOLO lui; tesseract resta la riserva.
+  let candidates: RawOcrBlock[] | null = null;
+  try {
+    const { paddleReadText } = await import("@/lib/paddle-ocr");
+    onStatus?.("Cerco le scritte nell'immagine…");
+    const blocks = await paddleReadText(imgEl);
+    if (blocks.length) {
+      candidates = blocks.map((b) => ({ ...b, src: "paddle" as const }));
+    }
+  } catch (e) {
+    console.warn("[livelli-magici] OCR V2 non disponibile, riserva tesseract:", e);
+  }
+
+  const worker = candidates ? null : await getOcrWorker();
+
   onStatus?.("Cerco le scritte nell'immagine…");
   let ocrInput = src;
-  if (element && (element.naturalWidth || 0) > 0) {
+  if (!candidates && element && (element.naturalWidth || 0) > 0) {
     try {
       // ATTENZIONE: niente downscale qui — le coordinate dei blocchi OCR
       // devono combaciare 1:1 con lo sfondo ricostruito a taglia naturale
@@ -440,37 +521,41 @@ export async function decomposeFlatImage(
     }));
   };
 
-  // PASSATA 1: immagine così com'è (testo scuro su fondo chiaro e simili)
-  let pass1: RawOcrBlock[] = [];
-  try {
-    const res = await worker.recognize(ocrInput, {}, { blocks: true, text: true });
-    pass1 = extractCandidates(res?.data);
-  } catch {
-    pass1 = [];
-  }
-
-  // PASSATA 2: "inchiostro bianco" — il testo bianco sulle FOTO che la
-  // passata normale non vede (provato sul poster di Marco, 21/7)
+  // ── RISERVA V1 (tesseract, doppia passata) — solo se la V2 non ha letto ──
   let binCanvas: HTMLCanvasElement | null = null;
-  let pass2: RawOcrBlock[] = [];
-  try {
-    binCanvas = binarizeWhiteInk(imgEl, nw, nh);
-    if (binCanvas) {
-      const res2 = await worker.recognize(
-        binCanvas.toDataURL("image/png"),
-        {},
-        { blocks: true, text: true },
-      );
-      pass2 = extractCandidates(res2?.data).map((b) => ({
-        ...b,
-        src: "ink" as const,
-      }));
+  if (!candidates && worker) {
+    // PASSATA 1: immagine così com'è (testo scuro su fondo chiaro e simili)
+    let pass1: RawOcrBlock[] = [];
+    try {
+      const res = await worker.recognize(ocrInput, {}, { blocks: true, text: true });
+      pass1 = extractCandidates(res?.data);
+    } catch {
+      pass1 = [];
     }
-  } catch {
-    pass2 = [];
-  }
 
-  const candidates = mergeOcrPasses(pass1, pass2);
+    // PASSATA 2: "inchiostro bianco" — il testo bianco sulle FOTO che la
+    // passata normale non vede (provato sul poster di Marco, 21/7)
+    let pass2: RawOcrBlock[] = [];
+    try {
+      binCanvas = binarizeWhiteInk(imgEl, nw, nh);
+      if (binCanvas) {
+        const res2 = await worker.recognize(
+          binCanvas.toDataURL("image/png"),
+          {},
+          { blocks: true, text: true },
+        );
+        pass2 = extractCandidates(res2?.data).map((b) => ({
+          ...b,
+          src: "ink" as const,
+        }));
+      }
+    } catch {
+      pass2 = [];
+    }
+
+    candidates = mergeOcrPasses(pass1, pass2);
+  }
+  if (!candidates) candidates = [];
 
   // il cancello di qualità DEVE stare prima di ogni modifica ai pixel:
   // un blocco inventato non tocca mai l'immagine
@@ -514,7 +599,9 @@ export async function decomposeFlatImage(
     h: b.h,
     color:
       (b as RawOcrBlock & { color?: string }).color ??
-      estimateTextColor(ctx, b.x, b.y, b.w, b.h),
+      (b.src === "paddle"
+        ? estimateTextColorOtsu(ctx, b.x, b.y, b.w, b.h)
+        : estimateTextColor(ctx, b.x, b.y, b.w, b.h)),
   }));
 
   // rammenda lo sfondo dall'alto in basso: buchi più prevedibili

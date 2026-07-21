@@ -60,15 +60,9 @@ const nextConfig = {
         http: false,
         image_size: false,
       };
-      // transformers.js self-hostato (Livelli Magici / Rimuovi sfondo /
-      // Upscale): usiamo SOLO il backend WASM. Il bundle wasm-only di
-      // onnxruntime ha il loader inline e nessun import dinamico verso le
-      // varianti webgpu/asyncify (che webpack non saprebbe risolvere).
-      // I file .wasm sono serviti da /public/ort/ (env.wasmPaths).
-      config.resolve.alias = {
-        ...config.resolve.alias,
-        "onnxruntime-web$": "onnxruntime-web/dist/ort.wasm.bundle.min.mjs",
-      };
+      // (l'alias di onnxruntime-web vive nel blocco GLOBALE sopra, in forma
+      // ASSOLUTA: la forma relativa qui sovrascriveva quella giusta e veniva
+      // bloccata dal campo "exports" del pacchetto — scoperto con paddle-ocr)
     }
     return config;
   },

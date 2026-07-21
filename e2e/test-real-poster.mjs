@@ -119,6 +119,10 @@ await pg.evaluate(() => {
   // informativo, non bloccante: quante scritte trova DAVVERO tesseract qui
   const found = (r.blocks ?? []).map((b) => b.text.toUpperCase()).join(" ");
   console.log(`  · scritte estratte: ${r.blocks ? r.blocks.length : 0} → ${JSON.stringify(found.slice(0, 80))}`);
+  // asticella fissata da Marco (21/7): "manca studio creativo" → ora l'OCR V2
+  // (PaddleOCR self-hostato) DEVE leggerlo, insieme ad almeno 2 IMMAGINIA
+  check(/STUDIO CREATIVO/.test(found), "OCR V2: legge 'studio creativo' (il caso che mancava)");
+  check((found.match(/MMAGINIA/g) || []).length >= 2, "OCR V2: legge almeno 2 titoli IMMAGINIA");
 }
 
 // ── B) CATENA RICOSTRUZIONE SFONDO: la matte della donna → inpaint ─────────

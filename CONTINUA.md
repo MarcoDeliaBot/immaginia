@@ -3697,3 +3697,39 @@ Gli script test:e2e:social e test:e2e:editor-color ora passano dal runner
 Suite locale completa VERDE: editor 7+38+9+3+11+4+8, Social+legali. Push →
 la CI #19 su questo commit è il banco di prova del fix (Marco: Actions →
 run più recente).
+
+## Fatto (21/7, centoseiesima) — OCR V2: PADDLEOCR SELF-HOSTED (il salto vero)
+Ordine di Marco: "Procedi con l'upgrade dell'ocr - parti da PaddleOCR". FATTO
+e COLLAUDATO. Trucco d'approvvigionamento: il wheel pip `rapidocr-onnxruntime`
+(Apache-2.0) CONTIENE i modelli PP-OCRv4 in ONNX → estratti (det 4.7MB + rec
+10.9MB) + dizionario 6623 caratteri tirato fuori dai metadata protobuf del
+modello → tutto self-hostato in public/models/rapidocr/.
+
+- **src/lib/paddle-ocr.ts**: porting 1:1 del pipeline RapidOCR in TS —
+  BGR + mean/std 0.5, det min-side 736 (multipli di 32), DBNet postprocess
+  (componenti connesse + box_thresh 0.5 + unclip 1.6), rec 3×48×W con CTC
+  greedy decode; fusione parole→righe con spazi in ordine di lettura
+  ("studio" + "creativo" = "studio creativo"). Gira su onnxruntime-web GIÀ
+  self-hostato (/ort). Sessioni e dizionario cache-ati.
+- **magic-layers.ts**: Paddle è il motore PRIMARIO (lazy import); se non legge
+  nulla o fallisce → riserva tesseract dual-pass (immutata). Il worker
+  tesseract non si carica nemmeno quando Paddle riesce.
+- **Colore Otsu** per i box Paddle: due classi di luminanza, il testo è la
+  MINORITARIA — la vecchia stima usciva azzurro-cielo/nero sui fondi foto.
+- Fix collaterale in next.config: un alias RELITTO (forma relativa, bloccata
+  da "exports") sovrascriveva nel ramo client quello assoluto — emerso col
+  primo import diretto di onnxruntime-web.
+
+RISULTATO SUL POSTER REPLICA (asticella di Marco): **4/4 scritte in 3.6s** —
+"IMMAGINIA" (bianco ✓), "**studio creativo**" (bianco ✓ — IL caso che
+mancava), "MMAGINIA" centrale sovrapposta alla donna (perde la I per la
+cornice; colore grigio-azzurro: limite noto), "IMMAGINIA" basso (bianco ✓).
+Con tesseract erano 2, all'inizio 0. Flusso completo dal bottone: "5 editable
+layers" in 7.2s. Asticella nei test permanenti: 'studio creativo' e ≥2
+IMMAGINIA OBBLIGATORI (test-real-poster, 10/10). Suite completa verde
+(editor 7+38+9+3+11+4+10, Social+legali). "Testo in livelli" (pannello
+proprietà) eredita il V2 gratis (stesso decomposeFlatImage).
+
+Nota business (Marco): tutto GRATIS per tutti; per i Pro valutare modelli
+commerciali → lista costi/opzioni da preparare (task #278). Prossimo blocco
+concordato: LIBRERIA FORME da repo MIT/Apache (task #279).
