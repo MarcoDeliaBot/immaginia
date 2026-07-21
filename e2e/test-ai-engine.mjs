@@ -87,10 +87,18 @@ const addImage = (pg) =>
   await pg.click('[data-testid="toolbar-magic-layers"]');
   await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
   await pg.click('[data-testid="magic-layers-run"]');
-  // il toast d'errore deve arrivare (la lib bundlata si carica dal nostro
-  // dominio: il fallimento avviene DOPO, sul fetch del modello) e deve
-  // portare il dettaglio "— …" (errore vero in chiaro)
-  await pg.waitForSelector("[data-sonner-toast]", { timeout: 90_000 });
+  // il toast dei LIVELLI MAGICI deve arrivare (non un toast qualsiasi: il
+  // demo emette anche "Failed to save"). Prima gira l'OCR self-hostato
+  // (init decine di secondi), poi il soggetto fallisce (hub bloccato) →
+  // messaggio onesto col dettaglio "— …".
+  await pg.waitForFunction(
+    () =>
+      Array.from(document.querySelectorAll("[data-sonner-toast]")).some((n) =>
+        /split the image/i.test(n.textContent || ""),
+      ),
+    undefined,
+    { timeout: 180_000 },
+  );
   await pg.waitForTimeout(400);
   const toastText = await pg.evaluate(() =>
     Array.from(document.querySelectorAll("[data-sonner-toast]"))
@@ -134,29 +142,28 @@ const addImage = (pg) =>
   check(svgUrl.bitmapFails, "repro: createImageBitmap rifiuta l'SVG senza dimensioni");
   check(svgUrl.naturalWidth > 0, "repro: eppure l'<img> lo decodifica e lo mostra");
 
-  await pg.evaluate(async (url) => {
-    window.__ed.addImage(url);
-    await new Promise((r) => setTimeout(r, 600));
+  // guardia al livello del MOTORE (il flusso UI ora degrada con grazia e non
+  // mostra più l'errore grezzo): __removeBg con l'elemento già decodificato
+  // deve SUPERARE la decodifica e fallire DOPO, sul fetch del modello.
+  const engineErr = await pg.evaluate(async (url) => {
+    const img = new Image();
+    img.src = url;
+    await img.decode().catch(() => {});
+    try {
+      await window.__removeBg(url, img);
+      return "OK";
+    } catch (e) {
+      return e instanceof Error ? e.message : String(e);
+    }
   }, svgUrl.url);
-  await pg.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
-  await pg.click('[data-testid="toolbar-magic-layers"]');
-  await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
-  await pg.click('[data-testid="magic-layers-run"]');
-  await pg.waitForSelector("[data-sonner-toast]", { timeout: 90_000 });
-  await pg.waitForTimeout(400);
-  const toastText = await pg.evaluate(() =>
-    Array.from(document.querySelectorAll("[data-sonner-toast]"))
-      .map((n) => n.textContent || "")
-      .join(" | "),
-  );
-  console.log("  · toast:", JSON.stringify(toastText.slice(0, 160)));
+  console.log("  · errore motore:", JSON.stringify(String(engineErr).slice(0, 120)));
   check(
-    !/could not be decoded/i.test(toastText),
+    !/could not be decoded/i.test(String(engineErr)),
     "col fix la decodifica NON fallisce più (niente 'could not be decoded')",
   );
   check(
-    /Failed to fetch|fetch/i.test(toastText),
-    "…il flusso arriva fino al fetch del modello (hub bloccato)",
+    /fetch|network|load/i.test(String(engineErr)),
+    "…il motore arriva fino al fetch del modello (hub bloccato)",
   );
   await ctx.close();
 }
@@ -178,24 +185,30 @@ const addImage = (pg) =>
   if (!hubOk) {
     console.log("  · SKIP inferenza reale: hub HF non raggiungibile da qui (in CI gira)");
   } else {
-    await addImage(pg);
-    await pg.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
-    await pg.click('[data-testid="toolbar-magic-layers"]');
-    await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
-    await pg.click('[data-testid="magic-layers-run"]');
-    // modello ~7MB + inferenza WASM single-thread: tempo generoso
-    await pg.waitForFunction(
-      () => window.__ed.canvas.getObjects().filter((o) => o.type === "image").length === 2,
-      undefined,
-      { timeout: 240_000 },
-    );
-    const r = await pg.evaluate(() => {
-      const imgs = window.__ed.canvas.getObjects().filter((o) => o.type === "image");
-      const active = window.__ed.canvas.getActiveObject();
-      return { count: imgs.length, activeIsImage: active && active.type === "image" };
+    // livello MOTORE (deterministico: non dipende dal giudizio semantico di
+    // MODNet su forme sintetiche): lib bundlata + WASM da /ort + modello
+    // dall'hub + inferenza + composizione RGBA → deve tornare un PNG.
+    const r = await pg.evaluate(async () => {
+      const v = document.createElement("canvas");
+      v.width = 96;
+      v.height = 64;
+      const x = v.getContext("2d");
+      x.fillStyle = "#ffffff";
+      x.fillRect(0, 0, 96, 64);
+      x.fillStyle = "#DC2626";
+      x.beginPath();
+      x.arc(48, 32, 20, 0, Math.PI * 2);
+      x.fill();
+      const url = v.toDataURL("image/png");
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const out = await window.__removeBg(url, img);
+      return { ok: typeof out === "string" && out.startsWith("data:image/png"), len: (out || "").length };
     });
-    check(r.count === 2, "INFERENZA REALE: MODNet scompone in 2 livelli (soggetto+sfondo)");
-    check(r.activeIsImage, "INFERENZA REALE: il soggetto risulta selezionato");
+    console.log(`  · cutout: ok=${r.ok} len=${r.len}`);
+    check(r.ok, "INFERENZA REALE: MODNet produce il PNG scontornato");
+    check(r.len > 1000, "INFERENZA REALE: il PNG non è vuoto");
   }
   await ctx.close();
 }

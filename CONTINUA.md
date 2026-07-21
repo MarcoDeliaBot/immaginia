@@ -3521,3 +3521,44 @@ mostra (naturalWidth>0) → col fix il flusso SUPERA la decodifica e arriva al
 fetch del modello ("Failed to fetch" con hub bloccato), mai più "could not be
 decoded". Suite completa verde (editor 7+21+9+3+8, Social+legali), lint 0
 warning, build ok.
+
+## Fatto (21/7, centunesima) — LIVELLI MAGICI COMPLETI (alla Canva)
+Feedback di Marco con confronto schermate: sul suo poster (grafica composta:
+scritte + icone + foto) la nostra scomposizione soggetto/sfondo produceva due
+livelli identici sovrapposti ("è un disastro"), mentre Canva smonta TUTTO —
+ogni scritta modificabile, la foto, lo sfondo. Aveva ragione: per una grafica
+il valore sta nelle SCRITTE, non solo nel soggetto.
+
+La svolta: i motori c'erano GIÀ tutti, andavano solo orchestrati. Ora un clic
+su "Scomponi in livelli" fa TRE cose in sequenza:
+1. **SCRITTE → testo modificabile** (OCR tesseract self-hostato — lo stesso
+   di "Testo in livelli" — con posizione, dimensione e colore stimato);
+2. **SOGGETTO scontornato** (MODNet) — calcolato sull'immagine SENZA scritte,
+   così la scritta sovrapposta alla persona non resta incollata al soggetto;
+3. **SFONDO ricostruito** senza scritte né soggetto (diffusione + inpaint).
+
+Ingegneria della robustezza:
+- **Degradazione elegante**: ogni motore può fallire senza bloccare gli altri
+  (niente rete per i modelli? si consegnano comunque le scritte + lo sfondo —
+  verificato in e2e). Nessuna scritta E nessun soggetto → errore onesto.
+- **Guardia qualità sulla matte**: copertura <0.5% o >92% = soggetto scartato
+  (era il "doppione invisibile" del poster di Marco).
+- Nuovo `editor.replaceWithDecomposition`: transazione con UN solo undo,
+  geometria ereditata (ritaglio compreso — meglio di applyMagicLayers), testi
+  mappati con la matrice dell'originale, e alla fine TUTTI i livelli creati
+  selezionati (feedback visivo alla Canva). `replaceWithLayers` resta per
+  compatibilità.
+- Toast finale coi livelli contati: "Fatto! L'immagine ora è in N livelli
+  modificabili." 3 chiavi i18n nuove + hint/desc aggiornati × 32 lingue.
+- Hook di test `__removeBg` (la guardia del fix decode ora vive a livello
+  motore, il flusso UI degrada e non mostra più l'errore grezzo).
+
+Test: e2e Livelli Magici **32/32** — inclusi la composizione completa (sfondo+
+soggetto+scritte, selezione multipla, un solo undo) e il **flusso VERO offline**:
+immagine sintetica con "CIAO MONDO / IMMAGINIA" → OCR reale estrae le scritte
+come textbox, soggetto degradato (hub bloccato), toast "2 editable layers".
+Motore AI 8/8. Suite completa verde, lint 0 warning, build ok.
+
+LIMITE ONESTO (per il confronto con Canva): le ICONE/frecce non vengono ancora
+staccate come livelli separati (restano nello sfondo). Serve un detector di
+oggetti grafici (SlimSAM/connected-components) → è la V3 in roadmap.

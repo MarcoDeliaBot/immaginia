@@ -445,6 +445,19 @@ export interface Editor {
     subjectUrl: string,
     target?: fabric.Image,
   ) => void;
+  /** Livelli Magici COMPLETI (alla Canva): sostituisce l'immagine con Sfondo
+   *  ricostruito + Soggetto scontornato (opzionale) + le SCRITTE come caselle
+   *  di testo modificabili, e seleziona tutti i livelli creati. */
+  replaceWithDecomposition: (
+    payload: {
+      backgroundUrl: string;
+      subjectUrl?: string | null;
+      blocks: import("@/lib/magic-layers").MagicLayerBlock[];
+      naturalWidth: number;
+      naturalHeight: number;
+    },
+    target?: fabric.Image,
+  ) => void;
   delete: () => void;
   changeFontSize: (value: number) => void;
   getActiveFontSize: () => number;

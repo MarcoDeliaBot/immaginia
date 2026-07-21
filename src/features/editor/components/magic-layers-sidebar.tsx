@@ -14,6 +14,7 @@ import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { inpaintMasked } from "@/lib/inpaint";
+import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -25,6 +26,18 @@ interface MagicLayersSidebarProps {
 
 // dal ritaglio (PNG con alpha = soggetto) costruisce la MASCHERA per la Gomma:
 // dove il soggetto è opaco → area da ricostruire nello sfondo.
+// Quota dell'immagine coperta dal soggetto: una matte quasi vuota o quasi
+// totale è inservibile (nessun soggetto vero, o "soggetto = tutta l'immagine"
+// → doppione invisibile: il "disastro" del poster di Marco, 21/7).
+function maskCoverage(mask: HTMLCanvasElement): number {
+  const ctx = mask.getContext("2d")!;
+  const { data } = ctx.getImageData(0, 0, mask.width, mask.height);
+  let on = 0;
+  const total = mask.width * mask.height;
+  for (let i = 0; i < total; i++) if (data[i * 4 + 3] > 0) on++;
+  return total > 0 ? on / total : 0;
+}
+
 async function subjectMask(
   cutoutUrl: string,
   w: number,
@@ -61,7 +74,9 @@ export const MagicLayersSidebar = ({
 }: MagicLayersSidebarProps) => {
   const { t } = useI18n();
   const [loading, setLoading] = useState(false);
-  const [step, setStep] = useState<"subject" | "background" | null>(null);
+  const [step, setStep] = useState<"text" | "subject" | "background" | null>(
+    null,
+  );
 
   const selectedObject = editor?.selectedObjects[0];
   // @ts-ignore — elemento immagine già decodificato (regola "se la vedi…")
@@ -71,30 +86,78 @@ export const MagicLayersSidebar = ({
 
   const onClose = () => onChangeActiveTool("select");
 
+  // SCOMPOSIZIONE COMPLETA (alla Canva, 21/7): le SCRITTE diventano testo
+  // modificabile (OCR self-hostato), il SOGGETTO viene scontornato (MODNet)
+  // e lo SFONDO viene ricostruito senza scritte né soggetto. Ogni motore può
+  // fallire senza bloccare gli altri: si consegna tutto ciò che riesce.
   const onSplit = async () => {
-    // Catturiamo QUI il bersaglio (l'immagine selezionata ora): lo scontorno
-    // dura secondi e nel frattempo l'utente potrebbe selezionare altro. Così
-    // sostituiamo sempre l'immagine giusta, non quella attiva al termine.
+    // Catturiamo QUI il bersaglio (l'immagine selezionata ora): l'elaborazione
+    // dura secondi e nel frattempo l'utente potrebbe selezionare altro.
     const target = editor?.selectedObjects[0] as fabric.Image | undefined;
     if (!imageSrc || !originalEl || !editor || !target) return;
     setLoading(true);
     try {
-      setStep("subject");
-      // passa anche l'elemento GIÀ decodificato ("se la vedi, ce l'hai"):
-      // zero ri-fetch, zero "The source image could not be decoded"
-      const cutoutUrl = await removeBackground(imageSrc, originalEl);
-
-      // sfondo ricostruito (togliendo il soggetto). Se fallisce, si usa
-      // l'originale come sfondo: la scomposizione riesce comunque.
-      setStep("background");
-      let backgroundUrl = imageSrc;
+      // 1) SCRITTE → caselle di testo (motore self-hostato, gira offline)
+      setStep("text");
+      let textResult: MagicLayersResult | null = null;
       try {
-        const w = originalEl.naturalWidth || originalEl.width;
-        const h = originalEl.naturalHeight || originalEl.height;
-        const mask = await subjectMask(cutoutUrl, w, h);
-        backgroundUrl = inpaintMasked(originalEl, mask);
+        textResult = await decomposeFlatImage(imageSrc, undefined, originalEl);
       } catch {
-        backgroundUrl = imageSrc;
+        textResult = null;
+      }
+
+      // base per soggetto/sfondo: l'immagine SENZA scritte quando ci sono —
+      // così il soggetto non si porta dietro pezzi di testo (es. la scritta
+      // sovrapposta alla persona nel poster di Marco)
+      let baseEl: HTMLImageElement = originalEl;
+      let baseSrc = imageSrc;
+      if (textResult) {
+        try {
+          const el = new window.Image();
+          el.src = textResult.backgroundDataUrl;
+          await el.decode();
+          baseEl = el;
+          baseSrc = textResult.backgroundDataUrl;
+        } catch {
+          /* base = originale */
+        }
+      }
+
+      // 2) SOGGETTO scontornato (MODNet). Se il motore inciampa → senza.
+      setStep("subject");
+      let cutoutUrl: string | null = null;
+      try {
+        cutoutUrl = await removeBackground(baseSrc, baseEl);
+      } catch (err) {
+        console.error("[livelli-magici] soggetto:", err);
+        cutoutUrl = null;
+      }
+
+      // 3) SFONDO ricostruito senza il soggetto (con guardia qualità:
+      // una matte quasi vuota o quasi totale non è un soggetto vero)
+      setStep("background");
+      let backgroundUrl = baseSrc;
+      if (cutoutUrl) {
+        try {
+          const w = baseEl.naturalWidth || baseEl.width;
+          const h = baseEl.naturalHeight || baseEl.height;
+          const mask = await subjectMask(cutoutUrl, w, h);
+          const coverage = maskCoverage(mask);
+          if (coverage < 0.005 || coverage > 0.92) {
+            cutoutUrl = null;
+          } else {
+            backgroundUrl = inpaintMasked(baseEl, mask);
+          }
+        } catch {
+          /* sfondo = base senza scritte */
+        }
+      }
+
+      const nTexts = textResult?.blocks.length ?? 0;
+      if (!nTexts && !cutoutUrl) {
+        // nessuna scritta e nessun soggetto: onestà, niente finto successo
+        toast.error(t("magicLayers.error") + " — " + t("magicLayers.nothing"));
+        return;
       }
 
       // Se nel frattempo il bersaglio è stato eliminato, niente falso "Fatto".
@@ -103,8 +166,19 @@ export const MagicLayersSidebar = ({
         return;
       }
 
-      editor.replaceWithLayers(backgroundUrl, cutoutUrl, target);
-      toast.success(t("magicLayers.done"));
+      editor.replaceWithDecomposition(
+        {
+          backgroundUrl,
+          subjectUrl: cutoutUrl,
+          blocks: textResult?.blocks ?? [],
+          naturalWidth: originalEl.naturalWidth || originalEl.width,
+          naturalHeight: originalEl.naturalHeight || originalEl.height,
+        },
+        target,
+      );
+
+      const layerCount = 1 + (cutoutUrl ? 1 : 0) + nTexts;
+      toast.success(t("magicLayers.doneN", { n: layerCount }));
       onChangeActiveTool("select");
     } catch (err) {
       // l'errore VERO in chiaro (lezione del generatore immagini): dal live
@@ -157,7 +231,9 @@ export const MagicLayersSidebar = ({
                     <Loader className="size-4 animate-spin" />
                     {step === "background"
                       ? t("magicLayers.step.background")
-                      : t("magicLayers.step.subject")}
+                      : step === "subject"
+                        ? t("magicLayers.step.subject")
+                        : t("magicLayers.step.text")}
                   </div>
                 </div>
               )}

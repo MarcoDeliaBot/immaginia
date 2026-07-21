@@ -1855,6 +1855,143 @@ const buildEditor = ({
         opts,
       );
     },
+    // ── LIVELLI MAGICI COMPLETI (alla Canva, 21/7 dal feedback di Marco):
+    // l'immagine attiva diventa Sfondo ricostruito + Soggetto scontornato
+    // (opzionale) + ogni SCRITTA come casella di testo modificabile, tutti
+    // alla geometria dell'originale. UN solo passo di undo. Alla fine tutti
+    // i livelli creati risultano selezionati (feedback visivo immediato). ──
+    replaceWithDecomposition: (
+      payload: {
+        backgroundUrl: string;
+        subjectUrl?: string | null;
+        blocks: import("@/lib/magic-layers").MagicLayerBlock[];
+        naturalWidth: number;
+        naturalHeight: number;
+      },
+      target?: fabric.Image,
+    ) => {
+      const original = (target ??
+        (canvas.getActiveObject() as fabric.Image | undefined)) as
+        | fabric.Image
+        | undefined;
+      if (!original || original.type !== "image") return;
+      const index = canvas.getObjects().indexOf(original);
+      if (index < 0) return;
+      const geom = {
+        left: original.left,
+        top: original.top,
+        scaleX: original.scaleX,
+        scaleY: original.scaleY,
+        angle: original.angle,
+        flipX: original.flipX,
+        flipY: original.flipY,
+        originX: original.originX,
+        originY: original.originY,
+        width: original.width,
+        height: original.height,
+        cropX: (original as any).cropX ?? 0,
+        cropY: (original as any).cropY ?? 0,
+      };
+      // matrice del PRIMA: mappa i pixel-sorgente (spazio naturale, con
+      // eventuale ritaglio) in coordinate reali sul foglio — stessa tecnica
+      // di applyMagicLayers, qui col ritaglio gestito.
+      const cropX = geom.cropX;
+      const cropY = geom.cropY;
+      const cw = geom.width ?? payload.naturalWidth;
+      const chh = geom.height ?? payload.naturalHeight;
+      const matrix = original.calcTransformMatrix();
+      const toSheet = (x: number, y: number) =>
+        fabric.util.transformPoint(
+          new fabric.Point(x - cropX - cw / 2, y - cropY - chh / 2),
+          matrix,
+        );
+      const opts = { crossOrigin: "anonymous" as const };
+
+      const finish = (bg: fabric.Image, subj: fabric.Image | null) => {
+        // transazione: UN solo salvataggio → UN solo Ctrl+Z
+        const prevSkip = skipSave.current;
+        const prevTrans = pageTransitionRef.current;
+        skipSave.current = true;
+        pageTransitionRef.current = true;
+
+        canvas.remove(original);
+        const created: fabric.Object[] = [];
+        bg.set(geom as any);
+        (bg as any).label = "Sfondo (ricostruito)";
+        canvas.add(bg);
+        created.push(bg);
+        if (subj) {
+          subj.set(geom as any);
+          (subj as any).label = "Soggetto";
+          canvas.add(subj);
+          created.push(subj);
+        }
+        payload.blocks.forEach((b, i) => {
+          // fuori dalla finestra di ritaglio → non è visibile: salta
+          if (
+            b.x + b.w < cropX ||
+            b.y + b.h < cropY ||
+            b.x > cropX + cw ||
+            b.y > cropY + chh
+          )
+            return;
+          const tl = toSheet(b.x, b.y);
+          const tr = toSheet(b.x + b.w, b.y);
+          const bl = toSheet(b.x, b.y + b.h);
+          const width = Math.max(20, Math.hypot(tr.x - tl.x, tr.y - tl.y));
+          const height = Math.max(8, Math.hypot(bl.x - tl.x, bl.y - tl.y));
+          const angle = (Math.atan2(tr.y - tl.y, tr.x - tl.x) * 180) / Math.PI;
+          const tb = new fabric.Textbox(b.text, {
+            left: tl.x,
+            top: tl.y,
+            width,
+            angle,
+            fontSize: Math.max(8, Math.round(height * 0.74)),
+            fontFamily: FONT_FAMILY,
+            fill: b.color,
+            // @ts-ignore — richiesto dal loader JSON
+            styles: {},
+          } as any);
+          (tb as any).label = b.text.slice(0, 24) || `Testo ${i + 1}`;
+          canvas.add(tb);
+          created.push(tb);
+        });
+        // pila: sfondo e soggetto dov'era l'originale; i testi (aggiunti
+        // per ultimi) restano sopra
+        canvas.moveTo(bg, index);
+        if (subj) canvas.moveTo(subj, index + 1);
+
+        skipSave.current = prevSkip;
+        pageTransitionRef.current = prevTrans;
+
+        // feedback alla Canva: tutti i livelli creati selezionati insieme
+        canvas.discardActiveObject();
+        if (created.length > 1) {
+          const sel = new fabric.ActiveSelection(created, { canvas });
+          canvas.setActiveObject(sel);
+        } else if (created.length === 1) {
+          canvas.setActiveObject(created[0]);
+        }
+        canvas.renderAll();
+        save();
+      };
+
+      fabric.Image.fromURL(
+        payload.backgroundUrl,
+        (bg) => {
+          if (payload.subjectUrl) {
+            fabric.Image.fromURL(
+              payload.subjectUrl,
+              (subj) => finish(bg, subj),
+              opts,
+            );
+          } else {
+            finish(bg, null);
+          }
+        },
+        opts,
+      );
+    },
     delete: () => {
       // gli elementi bloccati non si eliminano (prima sbloccali)
       canvas

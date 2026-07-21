@@ -394,6 +394,184 @@ check(
   await ctx.close();
 }
 
+// ══ 9) SCOMPOSIZIONE COMPLETA (compose): sfondo + soggetto + SCRITTE ══
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.evaluate(async () => {
+    const make = (c, w = 64, h = 44) => {
+      const v = document.createElement("canvas");
+      v.width = w;
+      v.height = h;
+      const x = v.getContext("2d");
+      x.fillStyle = c;
+      x.fillRect(0, 0, w, h);
+      return v.toDataURL("image/png");
+    };
+    const ed = window.__ed;
+    ed.addImage(make("#EF4444"));
+    await new Promise((r) => setTimeout(r, 450));
+    const img = ed.canvas.getActiveObject();
+    window.__geomBefore = {
+      left: img.left,
+      top: img.top,
+      scaleX: img.scaleX,
+      scaleY: img.scaleY,
+    };
+    ed.replaceWithDecomposition(
+      {
+        backgroundUrl: make("#2563EB"),
+        subjectUrl: make("#22C55E"),
+        blocks: [
+          { text: "CIAO", x: 6, y: 6, w: 40, h: 14, color: "#ffffff" },
+          { text: "MONDO", x: 6, y: 26, w: 52, h: 14, color: "#F59E0B" },
+        ],
+        naturalWidth: 64,
+        naturalHeight: 44,
+      },
+      img,
+    );
+    await new Promise((r) => setTimeout(r, 500));
+  });
+  await pg.waitForFunction(
+    () =>
+      window.__ed.canvas.getObjects().filter((o) => o.type === "image").length === 2 &&
+      window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length === 2,
+    undefined,
+    { timeout: 15_000 },
+  );
+  const r = await pg.evaluate(() => {
+    const ed = window.__ed;
+    // prima la selezione (poi la scarichiamo: dentro una ActiveSelection
+    // fabric riporta le coordinate dei membri RELATIVE al gruppo)
+    const active = ed.canvas.getActiveObject();
+    const activeType = active?.type;
+    const activeCount =
+      active?.type === "activeSelection" ? active._objects.length : 1;
+    ed.canvas.discardActiveObject();
+    ed.canvas.renderAll();
+
+    const objs = ed.canvas.getObjects();
+    const imgs = objs.filter((o) => o.type === "image");
+    const texts = objs.filter((o) => o.type === "textbox");
+    const g = window.__geomBefore;
+    const near = (a, b) => Math.abs(a - b) <= 1;
+    // bbox dell'immagine sul foglio, per verificare che i testi cadano dentro
+    const bg = imgs[0];
+    const bgW = (bg.width ?? 64) * (bg.scaleX ?? 1);
+    const bgH = (bg.height ?? 44) * (bg.scaleY ?? 1);
+    const inBox = (o) =>
+      o.left >= g.left - 2 &&
+      o.left <= g.left + bgW + 2 &&
+      o.top >= g.top - 2 &&
+      o.top <= g.top + bgH + 2;
+    return {
+      images: imgs.length,
+      texts: texts.map((o) => o.text),
+      geomOk: imgs.every((o) => near(o.left, g.left) && near(o.top, g.top)),
+      textsInBox: texts.every(inBox),
+      activeType,
+      activeCount,
+      textsOnTop: objs.indexOf(texts[0]) > objs.indexOf(imgs[imgs.length - 1]),
+    };
+  });
+  check(r.images === 2, "compose: sfondo + soggetto presenti");
+  check(
+    r.texts.includes("CIAO") && r.texts.includes("MONDO"),
+    "compose: le scritte diventano caselle di TESTO modificabile",
+  );
+  check(r.geomOk, "compose: i livelli ereditano la geometria dell'originale");
+  check(r.textsInBox, "compose: le scritte cadono dentro l'area dell'immagine");
+  check(r.textsOnTop, "compose: le scritte stanno SOPRA i livelli immagine");
+  check(
+    r.activeType === "activeSelection" && r.activeCount === 4,
+    "compose: tutti e 4 i livelli creati risultano selezionati (feedback alla Canva)",
+  );
+  await pg.evaluate(() => window.__ed.onUndo());
+  await pg
+    .waitForFunction(
+      () =>
+        window.__ed.canvas.getObjects().filter((o) => o.type === "image").length === 1 &&
+        window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length === 0,
+      undefined,
+      { timeout: 8000 },
+    )
+    .catch(() => {});
+  const undone = await pg.evaluate(() => ({
+    images: window.__ed.canvas.getObjects().filter((o) => o.type === "image").length,
+    texts: window.__ed.canvas.getObjects().filter((o) => o.type === "textbox").length,
+  }));
+  check(
+    undone.images === 1 && undone.texts === 0,
+    "compose: UN SOLO annulla ripristina l'immagine unica",
+  );
+  await ctx.close();
+}
+
+// ══ 10) FLUSSO COMPLETO OFFLINE: OCR VERO estrae le scritte, soggetto
+//        degradato con grazia (hub modelli bloccato) — il caso del poster ══
+{
+  const { ctx, pg } = await newEditorPage();
+  // il modello di scontorno NON è raggiungibile: la scomposizione deve
+  // consegnare comunque scritte + sfondo (mai un vicolo cieco)
+  await pg.route("https://huggingface.co/**", (r) => r.abort());
+  await pg.route("https://*.huggingface.co/**", (r) => r.abort());
+  await pg.evaluate(async () => {
+    const v = document.createElement("canvas");
+    v.width = 480;
+    v.height = 320;
+    const x = v.getContext("2d");
+    x.fillStyle = "#0F172A";
+    x.fillRect(0, 0, 480, 320);
+    x.fillStyle = "#FFFFFF";
+    x.font = "bold 58px Arial";
+    x.fillText("CIAO MONDO", 36, 120);
+    x.fillStyle = "#F59E0B";
+    x.font = "bold 44px Arial";
+    x.fillText("IMMAGINIA", 36, 230);
+    window.__ed.addImage(v.toDataURL("image/png"));
+    await new Promise((r) => setTimeout(r, 500));
+  });
+  await pg.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
+  await pg.click('[data-testid="toolbar-magic-layers"]');
+  await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
+  await pg.click('[data-testid="magic-layers-run"]');
+  // OCR self-hostato: prima volta carica il worker (decine di secondi ok)
+  await pg.waitForFunction(
+    () => window.__ed.canvas.getObjects().some((o) => o.type === "textbox"),
+    undefined,
+    { timeout: 180_000 },
+  );
+  await pg.waitForTimeout(600);
+  const r = await pg.evaluate(() => {
+    const objs = window.__ed.canvas.getObjects();
+    const texts = objs
+      .filter((o) => o.type === "textbox")
+      .map((o) => (o.text || "").toUpperCase());
+    const toasts = Array.from(document.querySelectorAll("[data-sonner-toast]"))
+      .map((n) => n.textContent || "")
+      .join(" | ");
+    return {
+      nTexts: texts.length,
+      joined: texts.join(" "),
+      images: objs.filter((o) => o.type === "image").length,
+      toasts,
+    };
+  });
+  console.log(`  · OCR: ${r.nTexts} scritte → ${JSON.stringify(r.joined.slice(0, 60))}`);
+  console.log("  · toast:", JSON.stringify(r.toasts.slice(0, 120)));
+  check(r.nTexts >= 1, "flusso reale: l'OCR estrae almeno una scritta come TESTO");
+  check(
+    /CIAO|MONDO|IMMAGINIA/.test(r.joined),
+    "flusso reale: il testo estratto è quello scritto nell'immagine",
+  );
+  check(r.images >= 1, "flusso reale: lo sfondo ricostruito è sul foglio");
+  check(
+    /editable layers|livelli modificabili/i.test(r.toasts),
+    "flusso reale: toast di successo coi livelli contati (senza soggetto: degradazione ok)",
+  );
+  await ctx.close();
+}
+
 await browser.close();
 
 if (failures.length) {

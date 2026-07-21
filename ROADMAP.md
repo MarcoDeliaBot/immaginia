@@ -194,6 +194,15 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   l'oggetto sbagliato + errore onesto se sparisce), **undo in un solo passo**
   (soppressi gli autosave intermedi), **coach-mark** al primo uso. E2E salito a
   **21/21**.
+  ✅ **COMPLETI ALLA CANVA (21/7, dal confronto di Marco con Canva)**: un clic
+  ora fa TRE cose — **scritte → testo modificabile** (OCR self-hostato, con
+  colore e posizione), **soggetto scontornato** (MODNet sull'immagine senza
+  scritte) e **sfondo ricostruito** senza né scritte né soggetto. Degradazione
+  elegante (un motore che fallisce non blocca gli altri), guardia qualità
+  sulla matte (mai più il "doppione invisibile"), tutti i livelli creati
+  selezionati alla fine, un solo undo. E2E **32/32** incluso il flusso VERO
+  offline (OCR reale). ⬜ V3: staccare anche ICONE/frecce come livelli
+  (SlimSAM/connected-components) per la parità piena con Canva.
 - ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
   gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
   🔶 traduzione da validare sul live (in sandbox niente chiavi)

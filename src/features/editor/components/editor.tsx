@@ -335,6 +335,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
       import("@/lib/inpaint")
         .then((m) => ((window as any).__inpaint = m))
         .catch(() => {});
+      // hook di test scontorno (guardia di regressione del fix "could not be
+      // decoded": il flusso UI ora degrada con grazia e non mostra più
+      // l'errore grezzo del motore)
+      import("@/lib/remove-bg")
+        .then((m) => ((window as any).__removeBg = m.removeBackground))
+        .catch(() => {});
     }
   }, [editor]);
 
