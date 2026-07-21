@@ -5,6 +5,11 @@
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
 > vere ovunque, mai icone generiche).
+> **🎯 IDENTITÀ (Marco 21/7):** Immaginia = **studio creativo europeo, privacy-first,
+> con automazione, collaborazione semplice e AI davvero consapevole del canvas**. Non
+> solo dove crei: dove **impari, vieni scoperto, collabori, riusi correttamente** il
+> lavoro altrui e **dimostri come è nato** ciò che pubblichi. (Dettaglio pilastri in
+> CONTINUA → "Visione / Identità".)
 >
 > **LEGENDA STATI** (solo queste 5 icone indicano lo stato):
 > ✅ fatto e **live** · 🔶 fatto, da **validare** sul live · 🟡 **da finire** (iniziato) ·
@@ -166,6 +171,14 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   fabbrica template n8n, PWA completa, collaborazione in tempo reale.
 - **M6 · Suite estesa**: Immaginia Code (mini-app da prompt), Siti web
   (pubblica un progetto), fotoritocco PRO (maschere/pennelli).
+- **🎯 RIUSO CORRETTO (pilastro identità)**: "Usa come modello"/remix con
+  **attribuzione automatica** al creatore originale + **rispetto delle licenze**
+  del template (catena di credito). Etica anti-slop, molto europea. Base: già
+  esiste "Usa come modello" + i template hanno owner nel DB → aggiungere il credito.
+- **🎯 PROVENIENZA — "dimostra come è nato" (pilastro identità)**: credenziali di
+  contenuto sul pubblicato — quali AI usate, quali fonti, storia delle modifiche.
+  Riusa `activity_log` (già fatto) + cronologia versioni; opzione stile C2PA/Content
+  Credentials. Differenziatore forte vs Canva. Da fare.
 - **Sorgenti immagini**: aggiungere Pexels/Pixabay (🔑 chiavi gratuite Marco).
 
 ### 🔑 DIPENDE DA TE — io non posso (account personali)

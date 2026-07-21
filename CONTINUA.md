@@ -11,6 +11,34 @@
 gratuito. Canva per facilità + strumenti Photoshop/GIMP + AI integrata.
 Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
 
+## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
+> **Immaginia = studio creativo europeo, privacy-first, con automazione,
+> collaborazione semplice e AI realmente consapevole del canvas.**
+> **Non è soltanto il posto dove crei: è dove impari, vieni scoperto, collabori,
+> riusi correttamente il lavoro degli altri e puoi dimostrare come è nato ciò che
+> pubblichi.**
+
+Come si traduce in prodotto (pilastro → cosa abbiamo / cosa manca):
+- **Studio creativo europeo** → posizionamento UE, dati/hosting in Europa, alternativa
+  a Canva (US). Dati societari IT già pubblicati (/privacy, /termini).
+- **Privacy-first** → elaborazione in-browser (regola 7 "se la vedi, la legge"), niente
+  harvesting; pagine legali live.
+- **Automazione** → n8n NOSTRO (n8nprimosugoogle.com): fabbrica template, moderazione,
+  ticket, legale.
+- **Collaborazione semplice** → team + condivisione + kanban stile Trello, ma SEMPLICE
+  (non enterprise-complesso).
+- **AI consapevole del canvas** → "Parla con Immaginia" + AI che legge davvero i pixel del
+  canvas (rasterizeElement) + assistente "Come funziona" + layer AI-agnostico. ⟵ DA SPINGERE.
+- **Impari** → cuneo scuola/classi, assistente "Come funziona", template didattici +
+  "Disegna il tuo CV".
+- **Vieni scoperto** → social: profili /u/, galleria, feed, pagine SEO dei template.
+- **Collabori** → team + kanban (sopra).
+- **⟵ NUOVO — Riuso corretto** → "Usa come modello"/remix CON attribuzione automatica +
+  rispetto delle licenze dei template (etica anti-slop). Da rafforzare.
+- **⟵ NUOVO — Provenienza ("come è nato")** → credenziali di contenuto sul pubblicato:
+  quali AI, quali fonti, storia delle modifiche (log attività + cronologia versioni,
+  stile C2PA). Nuova area, inserita in roadmap.
+
 ## Regole vincolanti (NON negoziabili)
 1. **Solo AI gratuite**: immagini via Hugging Face router (FLUX.1-schnell),
    testo via OpenRouter modelli `:free`. Mai API a pagamento.
