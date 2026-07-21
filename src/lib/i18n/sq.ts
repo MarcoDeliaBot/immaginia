@@ -1258,4 +1258,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Zbehje",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Tekst",
+  "video.captionPh": "Shto një tekst…",
+  "video.capTop": "Lart",
+  "video.capCenter": "Qendër",
+  "video.capBottom": "Poshtë",
 };

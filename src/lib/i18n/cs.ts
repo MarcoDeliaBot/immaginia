@@ -1261,4 +1261,9 @@ export const cs: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Prolínání",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Text",
+  "video.captionPh": "Přidat text…",
+  "video.capTop": "Nahoře",
+  "video.capCenter": "Střed",
+  "video.capBottom": "Dole",
 };

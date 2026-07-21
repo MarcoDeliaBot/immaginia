@@ -1261,4 +1261,9 @@ export const et: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Sujuv",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Tekst",
+  "video.captionPh": "Lisa tekst…",
+  "video.capTop": "Üleval",
+  "video.capCenter": "Keskel",
+  "video.capBottom": "All",
 };

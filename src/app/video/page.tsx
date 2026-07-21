@@ -55,8 +55,81 @@ interface Clip {
   filter: string; // filtro colore per-clip (id in FILTERS)
   muted: boolean; // silenzia l'audio originale della clip (video)
   fade: boolean; // dissolvenza in entrata/uscita (dal nero)
+  caption: string; // testo/titolo sovrimpresso (vuoto = nessuno)
+  captionPos: CaptionPos; // posizione verticale del testo
 }
+type CaptionPos = "top" | "center" | "bottom";
 const FADE_DUR = 0.5; // durata dissolvenza (s), limitata a metà clip
+
+// disegna il testo/titolo (stile CapCut: bianco con bordo scuro, a capo automatico)
+// usato sia per l'anteprima sul canvas sia per generare il PNG del baking in export
+const drawCaption = (
+  ctx: CanvasRenderingContext2D,
+  W: number,
+  H: number,
+  text: string,
+  pos: CaptionPos,
+) => {
+  const t = text.trim();
+  if (!t) return;
+  const fontSize = Math.round(H / 16);
+  ctx.save();
+  ctx.font = `bold ${fontSize}px system-ui, "Segoe UI", Roboto, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = Math.max(2, fontSize / 6);
+  const maxW = W * 0.9;
+  const words = t.split(/\s+/);
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const test = cur ? cur + " " + w : w;
+    if (ctx.measureText(test).width > maxW && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur) lines.push(cur);
+  const lineH = fontSize * 1.25;
+  const totalH = lines.length * lineH;
+  let cy =
+    pos === "top"
+      ? H * 0.09 + lineH / 2
+      : pos === "center"
+        ? H / 2 - totalH / 2 + lineH / 2
+        : H * 0.93 - totalH + lineH / 2;
+  for (const ln of lines) {
+    ctx.strokeStyle = "rgba(0,0,0,0.85)";
+    ctx.strokeText(ln, W / 2, cy);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(ln, W / 2, cy);
+    cy += lineH;
+  }
+  ctx.restore();
+};
+
+// genera un PNG trasparente WxH col solo testo → per il baking in export via overlay
+// (così il testo si esporta anche senza font/freetype nel core ffmpeg.wasm)
+const captionPng = async (
+  W: number,
+  H: number,
+  text: string,
+  pos: CaptionPos,
+): Promise<Uint8Array | null> => {
+  if (typeof document === "undefined") return null;
+  const cv = document.createElement("canvas");
+  cv.width = W;
+  cv.height = H;
+  const ctx = cv.getContext("2d");
+  if (!ctx) return null;
+  drawCaption(ctx, W, H, text, pos);
+  const blob: Blob | null = await new Promise((r) => cv.toBlob((b) => r(b), "image/png"));
+  if (!blob) return null;
+  return new Uint8Array(await blob.arrayBuffer());
+};
 
 // ── FILTRI COLORE per-clip (stile CapCut) ──
 // css = anteprima in tempo reale via ctx.filter · ff = espressione ffmpeg -vf
@@ -196,6 +269,12 @@ export default function VideoStudioPage() {
       ctx.drawImage(el as any, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
       ctx.globalAlpha = 1;
       ctx.filter = "none";
+      // testo/titolo sovrimpresso (sopra il frame, dissolve con la clip)
+      if (at.clip.caption.trim()) {
+        ctx.globalAlpha = fadeAlpha;
+        drawCaption(ctx, canvas.width, canvas.height, at.clip.caption, at.clip.captionPos);
+        ctx.globalAlpha = 1;
+      }
     };
     if (at.clip.kind === "image") {
       const img = el as HTMLImageElement;
@@ -329,6 +408,8 @@ export default function VideoStudioPage() {
         filter: "none",
         muted: false,
         fade: false,
+        caption: "",
+        captionPos: "bottom",
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
@@ -565,8 +646,36 @@ export default function VideoStudioPage() {
         if (!ok) {
           throw new Error(`clip ${i + 1}: conversione fallita`);
         }
+
+        // TESTO/TITOLO: bruciato via overlay di un PNG (niente font nel core wasm)
+        let finalSeg = seg;
+        if (c.caption.trim()) {
+          try {
+            const png = await captionPng(res.w, res.h, c.caption, c.captionPos);
+            if (png) {
+              const capName = `cap${i}.png`;
+              const segC = `segc${i}.mp4`;
+              await ff.writeFile(capName, png);
+              await ff
+                .exec([
+                  "-i", seg, "-i", capName,
+                  "-filter_complex", "[0:v][1:v]overlay=0:0[v]",
+                  "-map", "[v]", "-map", "0:a?",
+                  "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "copy", "-shortest",
+                  segC,
+                ])
+                .catch(() => {});
+              await ff.deleteFile(capName).catch(() => {});
+              if (await segExists(ff, segC)) {
+                await ff.deleteFile(seg).catch(() => {});
+                finalSeg = segC;
+              }
+            }
+          } catch {}
+        }
+
         await ff.deleteFile(inName).catch(() => {});
-        names.push(seg);
+        names.push(finalSeg);
       }
 
       setBusy(t("video.joining"));
@@ -916,6 +1025,40 @@ export default function VideoStudioPage() {
                   </button>
                 </label>
 
+                {/* ── TESTO / TITOLO sovrimpresso ── */}
+                <div className="mt-3">
+                  <p className="text-[13px] font-medium text-slate-600">{t("video.caption")}</p>
+                  <Input
+                    type="text"
+                    value={sel.caption}
+                    data-testid="clip-caption"
+                    placeholder={t("video.captionPh")}
+                    onChange={(e) => updateClip(sel.id, { caption: e.target.value })}
+                    className="mt-1.5 text-[14px]"
+                  />
+                  {sel.caption.trim() && (
+                    <div className="mt-1.5 grid grid-cols-3 gap-1.5" data-testid="clip-caption-pos">
+                      {(["top", "center", "bottom"] as const).map((p) => (
+                        <button
+                          key={p}
+                          type="button"
+                          data-testid={`cap-${p}`}
+                          aria-pressed={sel.captionPos === p}
+                          onClick={() => updateClip(sel.id, { captionPos: p })}
+                          className={cn(
+                            "rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
+                            sel.captionPos === p
+                              ? "border-primary bg-primary text-white"
+                              : "text-slate-600 hover:border-primary/50",
+                          )}
+                        >
+                          {t(p === "top" ? "video.capTop" : p === "center" ? "video.capCenter" : "video.capBottom")}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 {sel.kind === "image" ? (
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
@@ -1020,6 +1163,7 @@ export default function VideoStudioPage() {
                 data-filter={c.filter}
                 data-muted={c.muted ? "1" : "0"}
                 data-fade={c.fade ? "1" : "0"}
+                data-caption={c.caption.trim() ? "1" : "0"}
                 onClick={() => setSelId(c.id)}
               >
                 <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">

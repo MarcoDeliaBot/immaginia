@@ -1261,4 +1261,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.muteClipTip": "Originele audio van deze clip dempen",
   "video.fade": "Overvloeien",
   "video.fadeTip": "In- en uitfaden (naar zwart)",
+  "video.caption": "Tekst",
+  "video.captionPh": "Tekst toevoegen…",
+  "video.capTop": "Boven",
+  "video.capCenter": "Midden",
+  "video.capBottom": "Onder",
 };

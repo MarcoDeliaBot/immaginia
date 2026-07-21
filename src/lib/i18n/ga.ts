@@ -1261,4 +1261,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Céimniú",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Téacs",
+  "video.captionPh": "Cuir téacs leis…",
+  "video.capTop": "Barr",
+  "video.capCenter": "Lár",
+  "video.capBottom": "Bun",
 };

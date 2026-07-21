@@ -1261,4 +1261,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Áttűnés",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Szöveg",
+  "video.captionPh": "Szöveg hozzáadása…",
+  "video.capTop": "Fent",
+  "video.capCenter": "Közép",
+  "video.capBottom": "Lent",
 };

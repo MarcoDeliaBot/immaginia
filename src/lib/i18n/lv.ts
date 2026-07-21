@@ -1261,4 +1261,9 @@ export const lv: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Pāreja",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Teksts",
+  "video.captionPh": "Pievienot tekstu…",
+  "video.capTop": "Augšā",
+  "video.capCenter": "Centrā",
+  "video.capBottom": "Apakšā",
 };

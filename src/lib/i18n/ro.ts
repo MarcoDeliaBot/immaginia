@@ -1261,4 +1261,9 @@ export const ro: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Estompare",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Text",
+  "video.captionPh": "Adaugă un text…",
+  "video.capTop": "Sus",
+  "video.capCenter": "Centru",
+  "video.capBottom": "Jos",
 };

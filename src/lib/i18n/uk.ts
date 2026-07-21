@@ -1261,4 +1261,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Згасання",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Текст",
+  "video.captionPh": "Додати текст…",
+  "video.capTop": "Зверху",
+  "video.capCenter": "Центр",
+  "video.capBottom": "Знизу",
 };

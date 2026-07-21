@@ -1258,4 +1258,9 @@ export const fr: Record<TranslationKey, string> = {
   "video.muteClipTip": "Couper le son d'origine de ce clip",
   "video.fade": "Fondu",
   "video.fadeTip": "Fondu d'entrée et de sortie (au noir)",
+  "video.caption": "Texte",
+  "video.captionPh": "Ajouter un texte…",
+  "video.capTop": "Haut",
+  "video.capCenter": "Centre",
+  "video.capBottom": "Bas",
 };

@@ -35,6 +35,11 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
 - ✅ **A5 · DISSOLVENZA (fade in/out) per clip** — toggle: la clip entra/esce dal
   nero (0.5s, max metà clip). Anteprima via `ctx.globalAlpha` in drawFrame + export
   via ffmpeg `fade=in/out`. `data-fade` sulla clip. Test esteso a 22/22.
+- ✅ **A6 · TESTO/TITOLI su clip** — campo testo + posizione (alto/centro/basso)
+  per clip. Anteprima su canvas (`drawCaption`, bianco con bordo, a capo auto).
+  **Export senza font nel core**: il testo è rasterizzato in un PNG trasparente
+  (`captionPng`) e sovrimpresso in ffmpeg con `overlay` (fallback: senza testo).
+  `data-caption` sulla clip. Test esteso a 26/26.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

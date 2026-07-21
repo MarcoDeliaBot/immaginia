@@ -1261,4 +1261,9 @@ export const bg: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Преливане",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Текст",
+  "video.captionPh": "Добави текст…",
+  "video.capTop": "Горе",
+  "video.capCenter": "Център",
+  "video.capBottom": "Долу",
 };

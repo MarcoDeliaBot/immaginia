@@ -120,6 +120,32 @@ try {
   );
   check(true, "la dissolvenza si può disattivare");
 
+  // 7c) TESTO/TITOLO sovrimpresso: scrivi un testo → la clip ha una didascalia
+  await pg.locator('[data-testid="clip-caption"]').fill("Ciao mondo");
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"]')?.getAttribute("data-caption") === "1",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "scrivendo un testo la clip riceve una didascalia");
+  await pg.waitForSelector('[data-testid="clip-caption-pos"]', { timeout: 8_000 });
+  check(
+    (await pg.locator('[data-testid="cap-bottom"]').getAttribute("aria-pressed")) === "true",
+    "la posizione predefinita del testo è 'basso'",
+  );
+  await pg.locator('[data-testid="cap-top"]').click();
+  check(
+    (await pg.locator('[data-testid="cap-top"]').getAttribute("aria-pressed")) === "true",
+    "si può spostare il testo in alto",
+  );
+  await pg.locator('[data-testid="clip-caption"]').fill("");
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"]')?.getAttribute("data-caption") === "0",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "il testo si può togliere");
+
   // 8) SPLIT al playhead: col cursore a metà (1.5s su 3s) la clip si divide in due
   check(await pg.locator('[data-testid="video-split"]').isDisabled(), "il pulsante Dividi è disattivo col cursore all'inizio");
   await pg.$eval('[data-testid="video-scrub"]', (el) => {

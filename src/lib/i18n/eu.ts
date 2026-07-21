@@ -1261,4 +1261,9 @@ export const eu: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Iraungitze",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Testua",
+  "video.captionPh": "Gehitu testua…",
+  "video.capTop": "Goian",
+  "video.capCenter": "Erdian",
+  "video.capBottom": "Behean",
 };

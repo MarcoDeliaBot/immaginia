@@ -1261,4 +1261,9 @@ export const pt: Record<TranslationKey, string> = {
   "video.muteClipTip": "Silenciar o áudio original deste clipe",
   "video.fade": "Fusão",
   "video.fadeTip": "Fusão de entrada e saída (para preto)",
+  "video.caption": "Texto",
+  "video.captionPh": "Adicionar um texto…",
+  "video.capTop": "Topo",
+  "video.capCenter": "Centro",
+  "video.capBottom": "Fundo",
 };

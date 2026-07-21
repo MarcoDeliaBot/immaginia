@@ -1261,4 +1261,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Prijelaz",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Tekst",
+  "video.captionPh": "Dodaj tekst…",
+  "video.capTop": "Gore",
+  "video.capCenter": "Sredina",
+  "video.capBottom": "Dolje",
 };

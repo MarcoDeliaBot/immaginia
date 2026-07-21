@@ -1261,4 +1261,9 @@ export const sl: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Prelivanje",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Besedilo",
+  "video.captionPh": "Dodaj besedilo…",
+  "video.capTop": "Zgoraj",
+  "video.capCenter": "Sredina",
+  "video.capBottom": "Spodaj",
 };

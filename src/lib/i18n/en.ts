@@ -1260,6 +1260,11 @@ export const en = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Fade",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Text",
+  "video.captionPh": "Add a caption…",
+  "video.capTop": "Top",
+  "video.capCenter": "Center",
+  "video.capBottom": "Bottom",
 } as const;
 
 export type TranslationKey = keyof typeof en;

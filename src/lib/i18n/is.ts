@@ -1261,4 +1261,9 @@ export const is: Record<TranslationKey, string> = {
   "video.muteClipTip": "Mute this clip's original audio",
   "video.fade": "Deyfing",
   "video.fadeTip": "Fade in and out (to black)",
+  "video.caption": "Texti",
+  "video.captionPh": "Bæta við texta…",
+  "video.capTop": "Efst",
+  "video.capCenter": "Miðja",
+  "video.capBottom": "Neðst",
 };

@@ -1261,4 +1261,9 @@ export const de: Record<TranslationKey, string> = {
   "video.muteClipTip": "Originalton dieses Clips stummschalten",
   "video.fade": "Überblendung",
   "video.fadeTip": "Ein- und Ausblenden (zu Schwarz)",
+  "video.caption": "Text",
+  "video.captionPh": "Text hinzufügen…",
+  "video.capTop": "Oben",
+  "video.capCenter": "Mitte",
+  "video.capBottom": "Unten",
 };
