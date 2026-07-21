@@ -1250,4 +1250,6 @@ export const sk: Record<TranslationKey, string> = {
   "video.fx.warm": "Teplý",
   "video.fx.cool": "Chladný",
   "video.fx.blur": "Rozostrenie",
+  "video.split": "Rozdeliť",
+  "video.splitTip": "Split the clip at the playhead",
 };

@@ -1247,4 +1247,6 @@ export const ru: Record<TranslationKey, string> = {
   "video.fx.warm": "Тёплый",
   "video.fx.cool": "Холодный",
   "video.fx.blur": "Размытие",
+  "video.split": "Разделить",
+  "video.splitTip": "Split the clip at the playhead",
 };

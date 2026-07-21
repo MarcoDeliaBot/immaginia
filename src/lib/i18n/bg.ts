@@ -1250,4 +1250,6 @@ export const bg: Record<TranslationKey, string> = {
   "video.fx.warm": "Топло",
   "video.fx.cool": "Студено",
   "video.fx.blur": "Замъгляване",
+  "video.split": "Раздели",
+  "video.splitTip": "Split the clip at the playhead",
 };

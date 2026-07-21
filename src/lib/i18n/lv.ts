@@ -1250,4 +1250,6 @@ export const lv: Record<TranslationKey, string> = {
   "video.fx.warm": "Silts",
   "video.fx.cool": "Vēss",
   "video.fx.blur": "Izpludināt",
+  "video.split": "Sadalīt",
+  "video.splitTip": "Split the clip at the playhead",
 };

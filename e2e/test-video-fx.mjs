@@ -81,6 +81,26 @@ try {
 
   // 7) la canvas di anteprima esiste (il motore di preview è montato)
   check((await pg.locator('[data-testid="video-canvas"]').count()) === 1, "la canvas di anteprima è presente");
+
+  // 8) SPLIT al playhead: col cursore a metà (1.5s su 3s) la clip si divide in due
+  check(await pg.locator('[data-testid="video-split"]').isDisabled(), "il pulsante Dividi è disattivo col cursore all'inizio");
+  await pg.$eval('[data-testid="video-scrub"]', (el) => {
+    const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    set.call(el, "1.5");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await pg.waitForTimeout(200);
+  check(!(await pg.locator('[data-testid="video-split"]').isDisabled()), "il pulsante Dividi è attivo col cursore a metà clip");
+  await pg.locator('[data-testid="video-split"]').click();
+  await pg.waitForFunction(
+    () => document.querySelectorAll('[data-testid="video-clip"]').length === 2,
+    undefined,
+    { timeout: 8_000 },
+  );
+  check((await pg.locator('[data-testid="video-clip"]').count()) === 2, "lo split crea due clip");
+  const durs = await pg.locator('[data-testid="video-clip"]').allInnerTexts();
+  check(durs.every((tx) => /1\.5s/.test(tx)), `le due metà durano ~1.5s ciascuna (${durs.map((d) => d.replace(/\s+/g, " ").trim()).join(" | ")})`);
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

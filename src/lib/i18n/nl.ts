@@ -1250,4 +1250,6 @@ export const nl: Record<TranslationKey, string> = {
   "video.fx.warm": "Warm",
   "video.fx.cool": "Koel",
   "video.fx.blur": "Vervaging",
+  "video.split": "Splitsen",
+  "video.splitTip": "Clip splitsen op de afspeelkop",
 };

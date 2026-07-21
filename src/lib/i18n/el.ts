@@ -1250,4 +1250,6 @@ export const el: Record<TranslationKey, string> = {
   "video.fx.warm": "Θερμό",
   "video.fx.cool": "Ψυχρό",
   "video.fx.blur": "Θόλωμα",
+  "video.split": "Διαίρεση",
+  "video.splitTip": "Split the clip at the playhead",
 };

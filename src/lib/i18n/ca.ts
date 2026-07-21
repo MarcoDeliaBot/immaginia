@@ -1250,4 +1250,6 @@ export const ca: Record<TranslationKey, string> = {
   "video.fx.warm": "Càlid",
   "video.fx.cool": "Fred",
   "video.fx.blur": "Difuminat",
+  "video.split": "Divideix",
+  "video.splitTip": "Split the clip at the playhead",
 };

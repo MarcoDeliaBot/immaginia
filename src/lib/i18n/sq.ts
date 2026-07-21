@@ -1247,4 +1247,6 @@ export const sq: Record<TranslationKey, string> = {
   "video.fx.warm": "Ngrohtë",
   "video.fx.cool": "Ftohtë",
   "video.fx.blur": "Turbullim",
+  "video.split": "Ndaj",
+  "video.splitTip": "Split the clip at the playhead",
 };

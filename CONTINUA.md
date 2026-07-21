@@ -21,6 +21,9 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   (se il filtro non è supportato dal core, ri-encoda senza). 9 chiavi i18n su tutti
   i 32 dizionari via nuovo script `scripts/i18n-add.mjs` (riutilizzabile). Test
   `e2e/test-video-fx.mjs` 9/9, aggiunto alla suite editor-color.
+- ✅ **A2 · SPLIT al playhead (stile CapCut)** — pulsante forbici nei controlli:
+  divide la clip corrente in due al cursore (immagini: imgDur; video: start/end),
+  guardia di 0.2s dai bordi, disattivo se non divisibile. Test esteso a 13/13.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

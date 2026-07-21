@@ -1250,4 +1250,6 @@ export const et: Record<TranslationKey, string> = {
   "video.fx.warm": "Soe",
   "video.fx.cool": "Jahe",
   "video.fx.blur": "Hägu",
+  "video.split": "Poolita",
+  "video.splitTip": "Split the clip at the playhead",
 };

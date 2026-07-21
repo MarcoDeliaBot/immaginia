@@ -1250,4 +1250,6 @@ export const de: Record<TranslationKey, string> = {
   "video.fx.warm": "Warm",
   "video.fx.cool": "Kühl",
   "video.fx.blur": "Unschärfe",
+  "video.split": "Teilen",
+  "video.splitTip": "Clip an der Position teilen",
 };

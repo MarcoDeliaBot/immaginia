@@ -1250,4 +1250,6 @@ export const ga: Record<TranslationKey, string> = {
   "video.fx.warm": "Te",
   "video.fx.cool": "Fionnuar",
   "video.fx.blur": "Doiléiriú",
+  "video.split": "Roinn",
+  "video.splitTip": "Split the clip at the playhead",
 };

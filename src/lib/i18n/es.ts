@@ -1250,4 +1250,6 @@ export const es: Record<TranslationKey, string> = {
   "video.fx.warm": "Cálido",
   "video.fx.cool": "Frío",
   "video.fx.blur": "Desenfoque",
+  "video.split": "Dividir",
+  "video.splitTip": "Divide el clip en el cursor",
 };

@@ -1250,4 +1250,6 @@ export const mt: Record<TranslationKey, string> = {
   "video.fx.warm": "Sħun",
   "video.fx.cool": "Frisk",
   "video.fx.blur": "Sfukatura",
+  "video.split": "Aqsam",
+  "video.splitTip": "Split the clip at the playhead",
 };

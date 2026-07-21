@@ -28,6 +28,7 @@ import {
   Pause,
   Play,
   Plus,
+  Scissors,
   Trash2,
 } from "lucide-react";
 
@@ -357,6 +358,42 @@ export default function VideoStudioPage() {
     });
   };
 
+  // ── SPLIT AL PLAYHEAD (stile CapCut): divide la clip corrente in due ──
+  const SPLIT_MIN = 0.2; // non dividere troppo vicino ai bordi
+  const splitInfo = (): { clip: Clip; local: number; idx: number } | null => {
+    const at = locate(curRef.current);
+    if (!at) return null;
+    const d = clipDur(at.clip);
+    if (at.local < SPLIT_MIN || at.local > d - SPLIT_MIN) return null;
+    const idx = clipsRef.current.findIndex((c) => c.id === at.clip.id);
+    if (idx === -1) return null;
+    return { clip: at.clip, local: at.local, idx };
+  };
+  const splitAtPlayhead = () => {
+    const info = splitInfo();
+    if (!info) return;
+    const { clip: c, local, idx } = info;
+    const left: Clip = { ...c };
+    const right: Clip = { ...c, id: uid() };
+    if (c.kind === "image") {
+      left.imgDur = local;
+      right.imgDur = c.imgDur - local;
+    } else {
+      left.end = c.start + local;
+      right.start = c.start + local;
+    }
+    setClips((prev) => {
+      const next = [...prev];
+      const at = next.findIndex((x) => x.id === c.id);
+      if (at === -1) return prev;
+      next.splice(at, 1, left, right);
+      return next;
+    });
+    setSelId(left.id);
+  };
+  // ricalcolato ad ogni render (curTime cambia lo stato → re-render)
+  const canSplit = clips.length > 0 && splitInfo() !== null;
+
   // ── ffmpeg ──
   const getFF = async (): Promise<FF> => {
     if (ffRef.current) return ffRef.current;
@@ -600,6 +637,16 @@ export default function VideoStudioPage() {
               <span className="w-28 text-right text-[13.5px] tabular-nums text-slate-600">
                 {fmtT(curTime)} / {fmtT(totalDur)}
               </span>
+              <Button
+                size="icon"
+                variant="outline"
+                title={t("video.splitTip")}
+                data-testid="video-split"
+                onClick={splitAtPlayhead}
+                disabled={!canSplit}
+              >
+                <Scissors className="size-4" />
+              </Button>
               <Button size="icon" variant="outline" title={t("video.frame")} onClick={snapFrame} disabled={!clips.length}>
                 <Camera className="size-4" />
               </Button>

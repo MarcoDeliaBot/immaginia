@@ -1249,6 +1249,8 @@ export const en = {
   "video.fx.warm": "Warm",
   "video.fx.cool": "Cool",
   "video.fx.blur": "Blur",
+  "video.split": "Split",
+  "video.splitTip": "Split the clip at the playhead",
 } as const;
 
 export type TranslationKey = keyof typeof en;
