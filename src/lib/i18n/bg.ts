@@ -1241,4 +1241,13 @@ export const bg: Record<TranslationKey, string> = {
   "watermark.active.design": "Активен воден знак: в дизайна.",
   "watermark.active.export": "Активен воден знак: само при експортиране.",
   "watermark.error": "Водният знак не можа да бъде създаден. Опитайте друго изображение или настройка.",
+  "video.filter": "Филтър",
+  "video.fx.none": "Оригинал",
+  "video.fx.bw": "Ч/Б",
+  "video.fx.sepia": "Сепия",
+  "video.fx.vintage": "Винтидж",
+  "video.fx.vivid": "Ярко",
+  "video.fx.warm": "Топло",
+  "video.fx.cool": "Студено",
+  "video.fx.blur": "Замъгляване",
 };

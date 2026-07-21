@@ -1241,4 +1241,13 @@ export const pl: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktywny znak wodny: w projekcie.",
   "watermark.active.export": "Aktywny znak wodny: tylko eksport.",
   "watermark.error": "Nie udało się utworzyć znaku wodnego. Spróbuj innego obrazu lub ustawienia.",
+  "video.filter": "Filtr",
+  "video.fx.none": "Oryginał",
+  "video.fx.bw": "Cz/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Żywy",
+  "video.fx.warm": "Ciepły",
+  "video.fx.cool": "Chłodny",
+  "video.fx.blur": "Rozmycie",
 };

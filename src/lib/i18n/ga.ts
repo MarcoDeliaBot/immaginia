@@ -1241,4 +1241,13 @@ export const ga: Record<TranslationKey, string> = {
   "watermark.active.design": "Comhartha uisce gníomhach: sa dearadh.",
   "watermark.active.export": "Comhartha uisce gníomhach: easpórtáil amháin.",
   "watermark.error": "Níorbh fhéidir an comhartha uisce a chruthú. Bain triail as íomhá nó socrú eile.",
+  "video.filter": "Scagaire",
+  "video.fx.none": "Bunaidh",
+  "video.fx.bw": "D/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Beoga",
+  "video.fx.warm": "Te",
+  "video.fx.cool": "Fionnuar",
+  "video.fx.blur": "Doiléiriú",
 };

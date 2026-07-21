@@ -1241,4 +1241,13 @@ export const hr: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktivan vodeni žig: u dizajnu.",
   "watermark.active.export": "Aktivan vodeni žig: samo pri izvozu.",
   "watermark.error": "Vodeni žig nije moguće izraditi. Pokušajte s drugom slikom ili postavkom.",
+  "video.filter": "Filtar",
+  "video.fx.none": "Izvorno",
+  "video.fx.bw": "C/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Živo",
+  "video.fx.warm": "Toplo",
+  "video.fx.cool": "Hladno",
+  "video.fx.blur": "Zamućenje",
 };

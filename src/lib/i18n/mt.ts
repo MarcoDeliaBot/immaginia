@@ -1241,4 +1241,13 @@ export const mt: Record<TranslationKey, string> = {
   "watermark.active.design": "Marka tal-ilma attiva: fid-disinn.",
   "watermark.active.export": "Marka tal-ilma attiva: fl-esportazzjoni biss.",
   "watermark.error": "Ma setgħetx tinħoloq il-marka tal-ilma. Ipprova immaġni jew issettjar ieħor.",
+  "video.filter": "Filtru",
+  "video.fx.none": "Oriġinali",
+  "video.fx.bw": "I/A",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Ħaj",
+  "video.fx.warm": "Sħun",
+  "video.fx.cool": "Frisk",
+  "video.fx.blur": "Sfukatura",
 };

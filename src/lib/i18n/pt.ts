@@ -1241,4 +1241,13 @@ export const pt: Record<TranslationKey, string> = {
   "watermark.active.design": "Marca d'água ativa: no design.",
   "watermark.active.export": "Marca d'água ativa: só na exportação.",
   "watermark.error": "Não foi possível criar a marca d'água. Tente outra imagem ou definição.",
+  "video.filter": "Filtro",
+  "video.fx.none": "Original",
+  "video.fx.bw": "P&B",
+  "video.fx.sepia": "Sépia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Vívido",
+  "video.fx.warm": "Quente",
+  "video.fx.cool": "Frio",
+  "video.fx.blur": "Desfoque",
 };

@@ -1241,4 +1241,13 @@ export const fi: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktiivinen vesileima: suunnitelmassa.",
   "watermark.active.export": "Aktiivinen vesileima: vain viennissä.",
   "watermark.error": "Vesileimaa ei voitu luoda. Kokeile toista kuvaa tai asetusta.",
+  "video.filter": "Suodatin",
+  "video.fx.none": "Alkuperäinen",
+  "video.fx.bw": "Mustavalko",
+  "video.fx.sepia": "Seepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Eloisa",
+  "video.fx.warm": "Lämmin",
+  "video.fx.cool": "Viileä",
+  "video.fx.blur": "Sumennus",
 };

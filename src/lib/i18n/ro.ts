@@ -1241,4 +1241,13 @@ export const ro: Record<TranslationKey, string> = {
   "watermark.active.design": "Filigran activ: în design.",
   "watermark.active.export": "Filigran activ: doar la export.",
   "watermark.error": "Filigranul nu a putut fi creat. Încearcă altă imagine sau setare.",
+  "video.filter": "Filtru",
+  "video.fx.none": "Original",
+  "video.fx.bw": "A/N",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Viu",
+  "video.fx.warm": "Cald",
+  "video.fx.cool": "Rece",
+  "video.fx.blur": "Neclar",
 };

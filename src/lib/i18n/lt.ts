@@ -1241,4 +1241,13 @@ export const lt: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktyvus vandens ženklas: dizaine.",
   "watermark.active.export": "Aktyvus vandens ženklas: tik eksportuojant.",
   "watermark.error": "Nepavyko sukurti vandens ženklo. Išbandykite kitą vaizdą ar nustatymą.",
+  "video.filter": "Filtras",
+  "video.fx.none": "Originalas",
+  "video.fx.bw": "N/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Ryškus",
+  "video.fx.warm": "Šiltas",
+  "video.fx.cool": "Vėsus",
+  "video.fx.blur": "Suliejimas",
 };

@@ -1241,4 +1241,13 @@ export const de: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktives Wasserzeichen: im Design.",
   "watermark.active.export": "Aktives Wasserzeichen: nur beim Export.",
   "watermark.error": "Das Wasserzeichen konnte nicht erstellt werden. Probiere ein anderes Bild oder eine andere Einstellung.",
+  "video.filter": "Filter",
+  "video.fx.none": "Original",
+  "video.fx.bw": "S/W",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Lebhaft",
+  "video.fx.warm": "Warm",
+  "video.fx.cool": "Kühl",
+  "video.fx.blur": "Unschärfe",
 };

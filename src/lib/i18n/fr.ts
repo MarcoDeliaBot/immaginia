@@ -1238,4 +1238,13 @@ export const fr: Record<TranslationKey, string> = {
   "watermark.active.design": "Filigrane actif : dans le design.",
   "watermark.active.export": "Filigrane actif : export uniquement.",
   "watermark.error": "Impossible de créer le filigrane. Essayez une autre image ou un autre réglage.",
+  "video.filter": "Filtre",
+  "video.fx.none": "Original",
+  "video.fx.bw": "N&B",
+  "video.fx.sepia": "Sépia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Vif",
+  "video.fx.warm": "Chaud",
+  "video.fx.cool": "Froid",
+  "video.fx.blur": "Flou",
 };

@@ -11,6 +11,17 @@
 gratuito. Canva per facilità + strumenti Photoshop/GIMP + AI integrata.
 Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
 
+## 🎬 Notte 21/7 → lavoro autonomo (A-G, ordine A→B→E→C→D→F, etica in standby)
+Marco è andato a dormire chiedendo di portare avanti da solo. Cronologia dei task
+chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
+- ✅ **A1 · FILTRI VIDEO per-clip (stile CapCut)** — `src/app/video/page.tsx`. Ogni
+  clip (video o immagine) ha un filtro colore: Originale, B/N, Seppia, Vintage,
+  Vivido, Caldo, Freddo, Sfocato. Anteprima in tempo reale (canvas `ctx.filter` +
+  CSS sulla miniatura), baking in export via ffmpeg `-vf` con **fallback automatico**
+  (se il filtro non è supportato dal core, ri-encoda senza). 9 chiavi i18n su tutti
+  i 32 dizionari via nuovo script `scripts/i18n-add.mjs` (riutilizzabile). Test
+  `e2e/test-video-fx.mjs` 9/9, aggiunto alla suite editor-color.
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

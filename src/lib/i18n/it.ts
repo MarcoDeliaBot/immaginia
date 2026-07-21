@@ -1241,4 +1241,13 @@ export const it: Record<TranslationKey, string> = {
   "watermark.active.design": "Filigrana attiva: nel design.",
   "watermark.active.export": "Filigrana attiva: solo esportazione.",
   "watermark.error": "Impossibile creare la filigrana. Prova un'altra immagine o impostazione.",
+  "video.filter": "Filtro",
+  "video.fx.none": "Originale",
+  "video.fx.bw": "B/N",
+  "video.fx.sepia": "Seppia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Vivido",
+  "video.fx.warm": "Caldo",
+  "video.fx.cool": "Freddo",
+  "video.fx.blur": "Sfocato",
 };

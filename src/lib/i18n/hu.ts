@@ -1241,4 +1241,13 @@ export const hu: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktív vízjel: a tervben.",
   "watermark.active.export": "Aktív vízjel: csak exportáláskor.",
   "watermark.error": "Nem sikerült létrehozni a vízjelet. Próbálj másik képet vagy beállítást.",
+  "video.filter": "Szűrő",
+  "video.fx.none": "Eredeti",
+  "video.fx.bw": "F/F",
+  "video.fx.sepia": "Szépia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Élénk",
+  "video.fx.warm": "Meleg",
+  "video.fx.cool": "Hűvös",
+  "video.fx.blur": "Elmosás",
 };

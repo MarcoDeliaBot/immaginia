@@ -1241,4 +1241,13 @@ export const lv: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktīva ūdenszīme: dizainā.",
   "watermark.active.export": "Aktīva ūdenszīme: tikai eksportā.",
   "watermark.error": "Neizdevās izveidot ūdenszīmi. Izmēģiniet citu attēlu vai iestatījumu.",
+  "video.filter": "Filtrs",
+  "video.fx.none": "Oriģināls",
+  "video.fx.bw": "M/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Spilgts",
+  "video.fx.warm": "Silts",
+  "video.fx.cool": "Vēss",
+  "video.fx.blur": "Izpludināt",
 };

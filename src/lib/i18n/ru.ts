@@ -1238,4 +1238,13 @@ export const ru: Record<TranslationKey, string> = {
   "watermark.active.design": "Активный водяной знак: в дизайне.",
   "watermark.active.export": "Активный водяной знак: только при экспорте.",
   "watermark.error": "Не удалось создать водяной знак. Попробуйте другое изображение или настройку.",
+  "video.filter": "Фильтр",
+  "video.fx.none": "Оригинал",
+  "video.fx.bw": "Ч/Б",
+  "video.fx.sepia": "Сепия",
+  "video.fx.vintage": "Винтаж",
+  "video.fx.vivid": "Яркий",
+  "video.fx.warm": "Тёплый",
+  "video.fx.cool": "Холодный",
+  "video.fx.blur": "Размытие",
 };

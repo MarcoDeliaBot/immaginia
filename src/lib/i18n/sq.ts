@@ -1238,4 +1238,13 @@ export const sq: Record<TranslationKey, string> = {
   "watermark.active.design": "Filigran aktiv: në dizajn.",
   "watermark.active.export": "Filigran aktiv: vetëm në eksport.",
   "watermark.error": "Filigrani nuk mund të krijohej. Provo një imazh ose cilësim tjetër.",
+  "video.filter": "Filtër",
+  "video.fx.none": "Origjinale",
+  "video.fx.bw": "B/Z",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Gjallë",
+  "video.fx.warm": "Ngrohtë",
+  "video.fx.cool": "Ftohtë",
+  "video.fx.blur": "Turbullim",
 };

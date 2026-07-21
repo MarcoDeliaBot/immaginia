@@ -1241,4 +1241,13 @@ export const is: Record<TranslationKey, string> = {
   "watermark.active.design": "Virkt vatnsmerki: í hönnuninni.",
   "watermark.active.export": "Virkt vatnsmerki: aðeins í útflutningi.",
   "watermark.error": "Ekki tókst að búa til vatnsmerkið. Prófaðu aðra mynd eða stillingu.",
+  "video.filter": "Sía",
+  "video.fx.none": "Upprunalegt",
+  "video.fx.bw": "S/H",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Líflegt",
+  "video.fx.warm": "Hlýtt",
+  "video.fx.cool": "Kalt",
+  "video.fx.blur": "Móða",
 };

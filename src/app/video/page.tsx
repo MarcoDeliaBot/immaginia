@@ -31,7 +31,7 @@ import {
   Trash2,
 } from "lucide-react";
 
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,7 +49,43 @@ interface Clip {
   end: number; // trim-out (video)
   imgDur: number; // durata immagine
   thumb: string | null;
+  filter: string; // filtro colore per-clip (id in FILTERS)
 }
+
+// ── FILTRI COLORE per-clip (stile CapCut) ──
+// css = anteprima in tempo reale via ctx.filter · ff = espressione ffmpeg -vf
+// per il baking in export (con fallback automatico se il filtro non è supportato).
+const FILTERS: { id: string; key: TranslationKey; css: string; ff: string }[] = [
+  { id: "none", key: "video.fx.none", css: "none", ff: "" },
+  { id: "bw", key: "video.fx.bw", css: "grayscale(1)", ff: "hue=s=0" },
+  {
+    id: "sepia",
+    key: "video.fx.sepia",
+    css: "sepia(0.85)",
+    ff: "colorchannelmixer=.393:.769:.189:0:.349:.686:.168:0:.272:.534:.131",
+  },
+  {
+    id: "vintage",
+    key: "video.fx.vintage",
+    css: "sepia(0.4) saturate(1.3) contrast(1.05)",
+    ff: "curves=preset=vintage",
+  },
+  { id: "vivid", key: "video.fx.vivid", css: "saturate(1.6) contrast(1.1)", ff: "eq=saturation=1.6:contrast=1.12" },
+  {
+    id: "warm",
+    key: "video.fx.warm",
+    css: "saturate(1.15) sepia(0.15) hue-rotate(-8deg)",
+    ff: "colorbalance=rm=0.12:bm=-0.10",
+  },
+  {
+    id: "cool",
+    key: "video.fx.cool",
+    css: "saturate(1.1) hue-rotate(12deg) brightness(1.03)",
+    ff: "colorbalance=rm=-0.10:bm=0.12",
+  },
+  { id: "blur", key: "video.fx.blur", css: "blur(3px)", ff: "boxblur=6:1" },
+];
+const cssFilter = (id: string) => FILTERS.find((f) => f.id === id)?.css ?? "none";
 
 const uid = () => "c" + Math.random().toString(36).slice(2, 9);
 const clipDur = (c: Clip) =>
@@ -136,7 +172,10 @@ export default function VideoStudioPage() {
       const s = Math.min(canvas.width / w, canvas.height / h);
       const dw = w * s;
       const dh = h * s;
+      // filtro colore per-clip applicato al momento del disegno (anche async)
+      ctx.filter = cssFilter(at.clip.filter);
       ctx.drawImage(el as any, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
+      ctx.filter = "none";
     };
     if (at.clip.kind === "image") {
       const img = el as HTMLImageElement;
@@ -250,6 +289,7 @@ export default function VideoStudioPage() {
         end: 0,
         imgDur: 3,
         thumb: null,
+        filter: "none",
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
@@ -356,7 +396,13 @@ export default function VideoStudioPage() {
       const { fetchFile } = await import("@ffmpeg/util");
       const W = res.w;
       const H = res.h;
-      const vf = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black,fps=30,format=yuv420p`;
+      const vfBase = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black`;
+      const vfTail = `fps=30,format=yuv420p`;
+      const vfPlain = `${vfBase},${vfTail}`;
+      const vfFor = (c: Clip) => {
+        const fx = FILTERS.find((f) => f.id === c.filter)?.ff;
+        return fx ? `${vfBase},${fx},${vfTail}` : vfPlain;
+      };
       const names: string[] = [];
 
       for (let i = 0; i < clips.length; i++) {
@@ -367,42 +413,49 @@ export default function VideoStudioPage() {
         const inName = `in${i}${ext}`;
         const seg = `seg${i}.mp4`;
         await ff.writeFile(inName, await fetchFile(c.file));
+        const dur = clipDur(c);
 
-        if (c.kind === "image") {
-          await ff.exec([
-            "-loop", "1", "-t", String(c.imgDur), "-i", inName,
-            "-f", "lavfi", "-t", String(c.imgDur), "-i", "anullsrc=r=44100:cl=stereo",
-            "-vf", vf,
-            "-c:v", "libx264", "-preset", "ultrafast",
-            "-c:a", "aac", "-ar", "44100", "-ac", "2",
-            "-shortest", seg,
-          ]);
-        } else {
-          const dur = clipDur(c);
-          // 1° tentativo: con l'audio della sorgente
-          try {
+        // encode con un dato filtro-video; true se il segmento è stato creato
+        const encode = async (vfStr: string): Promise<boolean> => {
+          await ff.deleteFile(seg).catch(() => {});
+          if (c.kind === "image") {
             await ff.exec([
-              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
-              "-vf", vf, "-r", "30",
-              "-c:v", "libx264", "-preset", "ultrafast",
-              "-c:a", "aac", "-ar", "44100", "-ac", "2",
-              seg,
-            ]);
-          } catch {}
-          if (!(await segExists(ff, seg))) {
-            // video muto → traccia silenziosa
-            await ff.exec([
-              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
-              "-f", "lavfi", "-t", String(dur), "-i", "anullsrc=r=44100:cl=stereo",
-              "-map", "0:v", "-map", "1:a",
-              "-vf", vf, "-r", "30",
+              "-loop", "1", "-t", String(c.imgDur), "-i", inName,
+              "-f", "lavfi", "-t", String(c.imgDur), "-i", "anullsrc=r=44100:cl=stereo",
+              "-vf", vfStr,
               "-c:v", "libx264", "-preset", "ultrafast",
               "-c:a", "aac", "-ar", "44100", "-ac", "2",
               "-shortest", seg,
-            ]);
+            ]).catch(() => {});
+          } else {
+            // 1° tentativo: con l'audio della sorgente
+            await ff.exec([
+              "-ss", String(c.start), "-to", String(c.end), "-i", inName,
+              "-vf", vfStr, "-r", "30",
+              "-c:v", "libx264", "-preset", "ultrafast",
+              "-c:a", "aac", "-ar", "44100", "-ac", "2",
+              seg,
+            ]).catch(() => {});
+            if (!(await segExists(ff, seg))) {
+              // video muto → traccia silenziosa
+              await ff.exec([
+                "-ss", String(c.start), "-to", String(c.end), "-i", inName,
+                "-f", "lavfi", "-t", String(dur), "-i", "anullsrc=r=44100:cl=stereo",
+                "-map", "0:v", "-map", "1:a",
+                "-vf", vfStr, "-r", "30",
+                "-c:v", "libx264", "-preset", "ultrafast",
+                "-c:a", "aac", "-ar", "44100", "-ac", "2",
+                "-shortest", seg,
+              ]).catch(() => {});
+            }
           }
-        }
-        if (!(await segExists(ff, seg))) {
+          return segExists(ff, seg);
+        };
+
+        // prima col filtro scelto; se fallisce (filtro non supportato) → senza
+        let ok = await encode(vfFor(c));
+        if (!ok && c.filter !== "none") ok = await encode(vfPlain);
+        if (!ok) {
           throw new Error(`clip ${i + 1}: conversione fallita`);
         }
         await ff.deleteFile(inName).catch(() => {});
@@ -617,6 +670,31 @@ export default function VideoStudioPage() {
                   {sel.kind === "image" ? t("video.image") : t("video.clip")} ·{" "}
                   {sel.file.name.slice(0, 26)}
                 </p>
+
+                {/* ── FILTRI COLORE (stile CapCut) ── */}
+                <div className="mt-3">
+                  <p className="text-[13px] font-medium text-slate-600">{t("video.filter")}</p>
+                  <div className="mt-1.5 grid grid-cols-4 gap-1.5" data-testid="clip-filters">
+                    {FILTERS.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        data-testid={`fx-${f.id}`}
+                        aria-pressed={sel.filter === f.id}
+                        onClick={() => updateClip(sel.id, { filter: f.id })}
+                        className={cn(
+                          "rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
+                          sel.filter === f.id
+                            ? "border-primary bg-primary text-white"
+                            : "text-slate-600 hover:border-primary/50",
+                        )}
+                      >
+                        {t(f.key)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 {sel.kind === "image" ? (
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
@@ -700,12 +778,18 @@ export default function VideoStudioPage() {
                 )}
                 data-testid="video-clip"
                 data-kind={c.kind}
+                data-filter={c.filter}
                 onClick={() => setSelId(c.id)}
               >
                 <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">
                   {c.thumb ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.thumb} alt="" className="h-full w-full object-cover" />
+                    <img
+                      src={c.thumb}
+                      alt=""
+                      className="h-full w-full object-cover"
+                      style={{ filter: cssFilter(c.filter) }}
+                    />
                   ) : c.kind === "image" ? (
                     <ImagePlus className="size-6 text-slate-400" />
                   ) : (

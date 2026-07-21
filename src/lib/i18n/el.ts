@@ -1241,4 +1241,13 @@ export const el: Record<TranslationKey, string> = {
   "watermark.active.design": "Ενεργό υδατογράφημα: στο σχέδιο.",
   "watermark.active.export": "Ενεργό υδατογράφημα: μόνο στην εξαγωγή.",
   "watermark.error": "Δεν ήταν δυνατή η δημιουργία του υδατογραφήματος. Δοκιμάστε άλλη εικόνα ή ρύθμιση.",
+  "video.filter": "Φίλτρο",
+  "video.fx.none": "Αρχικό",
+  "video.fx.bw": "Α/Μ",
+  "video.fx.sepia": "Σέπια",
+  "video.fx.vintage": "Βίντατζ",
+  "video.fx.vivid": "Ζωντανό",
+  "video.fx.warm": "Θερμό",
+  "video.fx.cool": "Ψυχρό",
+  "video.fx.blur": "Θόλωμα",
 };

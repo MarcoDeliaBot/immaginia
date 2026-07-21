@@ -1241,4 +1241,13 @@ export const nl: Record<TranslationKey, string> = {
   "watermark.active.design": "Actief watermerk: in het ontwerp.",
   "watermark.active.export": "Actief watermerk: alleen export.",
   "watermark.error": "Kan het watermerk niet maken. Probeer een andere afbeelding of instelling.",
+  "video.filter": "Filter",
+  "video.fx.none": "Origineel",
+  "video.fx.bw": "Z/W",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Levendig",
+  "video.fx.warm": "Warm",
+  "video.fx.cool": "Koel",
+  "video.fx.blur": "Vervaging",
 };

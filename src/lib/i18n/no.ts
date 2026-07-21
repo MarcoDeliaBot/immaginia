@@ -1241,4 +1241,13 @@ export const no: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktivt vannmerke: i designet.",
   "watermark.active.export": "Aktivt vannmerke: kun ved eksport.",
   "watermark.error": "Vannmerket kunne ikke opprettes. Prøv et annet bilde eller en annen innstilling.",
+  "video.filter": "Filter",
+  "video.fx.none": "Original",
+  "video.fx.bw": "S/H",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Livlig",
+  "video.fx.warm": "Varm",
+  "video.fx.cool": "Kjølig",
+  "video.fx.blur": "Uskarphet",
 };

@@ -1241,4 +1241,13 @@ export const et: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktiivne vesimärk: kujunduses.",
   "watermark.active.export": "Aktiivne vesimärk: ainult ekspordil.",
   "watermark.error": "Vesimärki ei saanud luua. Proovi teist pilti või seadistust.",
+  "video.filter": "Filter",
+  "video.fx.none": "Originaal",
+  "video.fx.bw": "M/V",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Erk",
+  "video.fx.warm": "Soe",
+  "video.fx.cool": "Jahe",
+  "video.fx.blur": "Hägu",
 };

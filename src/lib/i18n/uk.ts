@@ -1241,4 +1241,13 @@ export const uk: Record<TranslationKey, string> = {
   "watermark.active.design": "Активний водяний знак: у дизайні.",
   "watermark.active.export": "Активний водяний знак: лише під час експорту.",
   "watermark.error": "Не вдалося створити водяний знак. Спробуйте інше зображення або налаштування.",
+  "video.filter": "Фільтр",
+  "video.fx.none": "Оригінал",
+  "video.fx.bw": "Ч/Б",
+  "video.fx.sepia": "Сепія",
+  "video.fx.vintage": "Вінтаж",
+  "video.fx.vivid": "Яскравий",
+  "video.fx.warm": "Теплий",
+  "video.fx.cool": "Холодний",
+  "video.fx.blur": "Розмиття",
 };

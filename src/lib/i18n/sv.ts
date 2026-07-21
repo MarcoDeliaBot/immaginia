@@ -1241,4 +1241,13 @@ export const sv: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktiv vattenstämpel: i designen.",
   "watermark.active.export": "Aktiv vattenstämpel: endast export.",
   "watermark.error": "Det gick inte att skapa vattenstämpeln. Prova en annan bild eller inställning.",
+  "video.filter": "Filter",
+  "video.fx.none": "Original",
+  "video.fx.bw": "S/V",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Livfull",
+  "video.fx.warm": "Varm",
+  "video.fx.cool": "Sval",
+  "video.fx.blur": "Oskärpa",
 };

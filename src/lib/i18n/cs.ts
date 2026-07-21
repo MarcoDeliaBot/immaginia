@@ -1241,4 +1241,13 @@ export const cs: Record<TranslationKey, string> = {
   "watermark.active.design": "Aktivní vodoznak: v návrhu.",
   "watermark.active.export": "Aktivní vodoznak: pouze export.",
   "watermark.error": "Vodoznak se nepodařilo vytvořit. Zkuste jiný obrázek nebo nastavení.",
+  "video.filter": "Filtr",
+  "video.fx.none": "Originál",
+  "video.fx.bw": "Č/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Živý",
+  "video.fx.warm": "Teplý",
+  "video.fx.cool": "Chladný",
+  "video.fx.blur": "Rozostření",
 };

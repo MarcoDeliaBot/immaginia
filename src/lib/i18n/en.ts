@@ -1240,6 +1240,15 @@ export const en = {
   "watermark.active.design": "Active watermark: in the design.",
   "watermark.active.export": "Active watermark: export only.",
   "watermark.error": "Couldn't create the watermark. Try another image or setting.",
+  "video.filter": "Filter",
+  "video.fx.none": "Original",
+  "video.fx.bw": "B&W",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Vivid",
+  "video.fx.warm": "Warm",
+  "video.fx.cool": "Cool",
+  "video.fx.blur": "Blur",
 } as const;
 
 export type TranslationKey = keyof typeof en;

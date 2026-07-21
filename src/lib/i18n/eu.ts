@@ -1241,4 +1241,13 @@ export const eu: Record<TranslationKey, string> = {
   "watermark.active.design": "Ur-marka aktiboa: diseinuan.",
   "watermark.active.export": "Ur-marka aktiboa: esportazioan bakarrik.",
   "watermark.error": "Ezin izan da ur-marka sortu. Saiatu beste irudi edo ezarpen batekin.",
+  "video.filter": "Iragazkia",
+  "video.fx.none": "Jatorrizkoa",
+  "video.fx.bw": "Z/B",
+  "video.fx.sepia": "Sepia",
+  "video.fx.vintage": "Vintage",
+  "video.fx.vivid": "Bizia",
+  "video.fx.warm": "Beroa",
+  "video.fx.cool": "Hotza",
+  "video.fx.blur": "Lausotu",
 };

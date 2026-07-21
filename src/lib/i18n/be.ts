@@ -1241,4 +1241,13 @@ export const be: Record<TranslationKey, string> = {
   "watermark.active.design": "Актыўны вадзяны знак: у дызайне.",
   "watermark.active.export": "Актыўны вадзяны знак: толькі пры экспарце.",
   "watermark.error": "Не ўдалося стварыць вадзяны знак. Паспрабуйце іншую выяву або наладу.",
+  "video.filter": "Фільтр",
+  "video.fx.none": "Арыгінал",
+  "video.fx.bw": "Ч/Б",
+  "video.fx.sepia": "Сепія",
+  "video.fx.vintage": "Вінтаж",
+  "video.fx.vivid": "Яркі",
+  "video.fx.warm": "Цёплы",
+  "video.fx.cool": "Халодны",
+  "video.fx.blur": "Размыццё",
 };
