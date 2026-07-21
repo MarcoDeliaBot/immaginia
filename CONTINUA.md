@@ -4166,3 +4166,30 @@ prioritarie, senza popup multipli né interruzioni del lavoro.
 **Verifica:** Livelli Magici **46/46**; gate editor complessivo
 **119 verifiche**. Roadmap riconciliata: **Fase 3 ora è chiusa**, mentre tutte
 le idee Fase 4/5 restano intatte.
+
+## Fatto (21/7) — BLINDATURA PATCH sui privilegi template (sicurezza)
+Contesto: la feature "Rendi Template" (bottone admin, rotte
+`/api/admin/templates/:id`) è stata costruita in parallelo da un'altra sessione
+ed è già live — bene. Rivedendola ho trovato una **falla rimasta aperta**: la
+rotta generica `PATCH /api/projects/:id` accettava ancora `isTemplate`/`isPro`
+(erano nel `projectsInsertSchema.partial()` senza controllo ruolo). Cioè
+**qualunque utente** poteva promuovere un suo progetto a **template GLOBALE**
+(visibile a tutti in `GET /templates`) con una semplice PATCH — un vettore di
+spam/abuso, dato che i template caricano il JSON altrui.
+
+Fix (chirurgico, zero costo runtime): i due campi sono ora **omessi dallo
+schema del PATCH** → Zod li scarta a monte. Nessun controllo ruolo sull'hot
+path dell'autosave (che PATCHa a ogni modifica): i template si impostano SOLO
+dalle rotte admin dedicate (che usano `.set()` diretto, non lo schema PATCH).
+Scelta migliore del gate runtime che avevo prototipato (evita una query DB a
+ogni salvataggio).
+
+Verifica: `e2e/test-patch-guard.ts` (tsx, sullo schema REALE) **5/5** — scarta
+isTemplate/isPro, tiene name/starred/json; `test-security.mjs` +2 (le rotte
+`/api/admin/templates/:id` rispondono 401 all'anonimo); typecheck + build Next
+15 verdi. Script: `npm run test:patch-guard`.
+
+Nota reset: il mio ramo locale (implementazione parallela del bottone) è stato
+scartato perché ridondante con quello già in main; ho tenuto SOLO questa
+blindatura, che mancava. Le richieste 21/7 (bottone, vetrina `#template` reale,
+anteprime multipagina, forme V2) risultano già FATTE in main dall'altra sessione.

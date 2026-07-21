@@ -72,6 +72,15 @@ check(
   "il 429 comunica quando riprovare",
 );
 
+// Pubblicare/ritirare un template è un privilegio admin: le rotte non devono
+// mai rispondere a un anonimo (21/7). E un progetto template non deve poterlo
+// creare un utente qualsiasi dal PATCH generico → vedi la blindatura dello
+// schema in projects.ts (test dedicato: e2e/test-patch-guard.ts).
+const makeTemplateAnon = await fetch("http://localhost:3000/api/admin/templates/x", { method: "POST" });
+check(makeTemplateAnon.status === 401, "pubblicare un template richiede autenticazione");
+const removeTemplateAnon = await fetch("http://localhost:3000/api/admin/templates/x", { method: "DELETE" });
+check(removeTemplateAnon.status === 401, "ritirare un template richiede autenticazione");
+
 if (failures.length) {
   console.error(`Errori: ${failures.join("; ")}`);
   process.exit(1);

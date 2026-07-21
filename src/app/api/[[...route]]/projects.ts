@@ -267,6 +267,15 @@ const app = new Hono()
           userId: true,
           createdAt: true,
           updatedAt: true,
+          // BLINDATURA privilegi (21/7): isTemplate/isPro rendono un progetto
+          // un TEMPLATE GLOBALE (GET /templates lo mostra a tutti). NON devono
+          // passare dal PATCH generico (autosave, rinomina, cartelle, stella):
+          // altrimenti QUALSIASI utente potrebbe pubblicare i suoi progetti tra
+          // i template di tutti. Si impostano SOLO dalle rotte admin dedicate
+          // (POST/DELETE /api/admin/templates/:id, protette da ruolo). Zod
+          // scarta le chiavi omesse → nessun costo runtime sull'autosave.
+          isTemplate: true,
+          isPro: true,
         })
         .partial()
     ),
