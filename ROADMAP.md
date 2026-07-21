@@ -56,6 +56,9 @@ l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
 > password nuove ≥8, email case-insensitive + indice univoco, migrazione Drizzle
 > idempotente, CI Auth deterministica, runner E2E streaming con timeout. Fix OCR
 > CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
+> **RECUPERO ERRORI (21/7): ✅** boundary applicativo + ultima rete globale,
+> Riprova/dashboard e report volontario privacy-first verso il ticketing; test
+> dedicato 10/10. Nessun URL completo, stack, token o contenuto progetto inviato.
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - ✅ **Fase 2 · Organizzazione dashboard chiusa (21/7)**: cartelle complete,

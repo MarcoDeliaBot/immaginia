@@ -1,21 +1,22 @@
 "use client";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// BARRIERA D'ERRORE dell'app (18/7, dopo lo screenshot di Marco con la pagina
-// bianca "Application error"). Due compiti:
-// 1. CHUNK VECCHI (scheda aperta prima di un deploy → i vecchi file JS non
-//    esistono più): auto-ricarica UNA volta ogni 30s → si guarisce da sola.
-// 2. Qualsiasi altro errore: pagina di cortesia in italiano/inglese con
-//    "Ricarica" e "Torna alla dashboard" + codice errore per il supporto.
-// Testo statico bilingue di proposito: qui i provider (i18n) possono essere
-// proprio la cosa che si è rotta.
-// ─────────────────────────────────────────────────────────────────────────────
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { AlertTriangle, CheckCircle2, Home, Loader2, MessageSquareHeart, RotateCcw } from "lucide-react";
 
-import { useEffect } from "react";
+import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+
+const redactMessage = (message: string) =>
+  message
+    .slice(0, 500)
+    .replace(/https?:\/\/\S+/gi, "[url]")
+    .replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, "[email]")
+    .replace(/[A-Za-z0-9_-]{32,}/g, "[token]");
 
 const isStaleChunk = (error: unknown) => {
-  const s = `${(error as any)?.name ?? ""} ${(error as any)?.message ?? ""}`;
-  return /ChunkLoadError|Loading chunk|dynamically imported module|import\(\) failed|text\/html.*module/i.test(s);
+  const value = `${(error as Error)?.name ?? ""} ${(error as Error)?.message ?? ""}`;
+  return /ChunkLoadError|Loading chunk|dynamically imported module|import\(\) failed|text\/html.*module/i.test(value);
 };
 
 export default function AppError({
@@ -25,9 +26,15 @@ export default function AppError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const { t } = useI18n();
+  const [reporting, setReporting] = useState(false);
+  const [reported, setReported] = useState(false);
+
   useEffect(() => {
-    // eslint-disable-next-line no-console
     console.error("[Immaginia] errore catturato:", error);
+    // Una scheda rimasta aperta durante un deploy può puntare a chunk che non
+    // esistono più. Manteniamo l'auto-guarigione preesistente, con guardia per
+    // evitare loop di reload; per tutti gli altri errori resta la UI sotto.
     if (isStaleChunk(error)) {
       const last = Number(sessionStorage.getItem("imm-chunk-reload") || 0);
       if (Date.now() - last > 30_000) {
@@ -37,47 +44,96 @@ export default function AppError({
     }
   }, [error]);
 
+  const reference = useMemo(
+    () => error.digest?.slice(0, 24) || "client",
+    [error.digest],
+  );
+
+  const report = async () => {
+    if (reporting || reported) return;
+    setReporting(true);
+    try {
+      const firstPathSegment = window.location.pathname.split("/").filter(Boolean)[0];
+      const response = await fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: [
+            "[RECUPERO ERRORE APP]",
+            `Riferimento: ${reference}`,
+            `Area: /${firstPathSegment || "home"}`,
+            `Errore: ${redactMessage(error.message || "errore client")}`,
+          ].join("\n"),
+          page: `/${firstPathSegment || ""}`,
+        }),
+      });
+      if (!response.ok) throw new Error("report-failed");
+      setReported(true);
+    } catch {
+      setReported(false);
+    } finally {
+      setReporting(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-violet-50 via-white to-sky-50 p-6">
-      <div className="max-w-md w-full text-center space-y-5">
-        <div className="text-6xl">🎨</div>
-        <h1 className="text-2xl font-semibold text-slate-800">
-          Ops, qualcosa è andato storto
-        </h1>
-        <p className="text-slate-500 text-sm leading-relaxed">
-          Un pezzo dell&apos;editor non si è caricato. Di solito basta
-          ricaricare la pagina.
-          <br />
-          <span className="opacity-70">
-            Something broke on this page — a reload usually fixes it.
+    <main
+      data-testid="app-error-boundary"
+      className="grid min-h-screen place-items-center bg-gradient-to-br from-violet-50 via-white to-orange-50 p-5"
+    >
+      <section className="w-full max-w-xl overflow-hidden rounded-3xl border bg-white shadow-2xl">
+        <div className="bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-400 px-7 py-8 text-white">
+          <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-white/20">
+            <AlertTriangle className="size-6" />
           </span>
-        </p>
-        <div className="flex items-center justify-center gap-3">
-          <button
-            onClick={() => window.location.reload()}
-            className="px-5 h-11 rounded-xl bg-violet-600 text-white text-sm font-medium hover:bg-violet-700 transition"
-          >
-            Ricarica la pagina
-          </button>
-          <button
-            onClick={() => (window.location.href = "/dashboard")}
-            className="px-5 h-11 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition"
-          >
-            Torna alla dashboard
-          </button>
-        </div>
-        <button
-          onClick={() => reset()}
-          className="text-xs text-slate-400 underline underline-offset-2 hover:text-slate-600"
-        >
-          Riprova senza ricaricare
-        </button>
-        {error?.digest ? (
-          <p className="text-[13px] text-slate-300 font-mono">
-            codice: {error.digest}
+          <h1 className="text-2xl font-bold">{t("toast.genericError")}</h1>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-white/85">
+            {t("auth.error.generic")}
           </p>
-        ) : null}
-      </div>
-    </div>
+        </div>
+
+        <div className="space-y-5 p-7">
+          <p className="rounded-xl bg-slate-50 px-3 py-2 font-mono text-xs text-slate-500">
+            Immaginia · {reference}
+          </p>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Button data-testid="app-error-retry" onClick={reset} className="h-11 gap-2">
+              <RotateCcw className="size-4" />
+              {t("common.continue")}
+            </Button>
+            <Button data-testid="app-error-home" asChild variant="outline" className="h-11 gap-2">
+              <Link href="/dashboard">
+                <Home className="size-4" />
+                {t("dash.home")}
+              </Link>
+            </Button>
+          </div>
+
+          <div className="border-t pt-5">
+            <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
+              {t("feedback.desc")}
+            </p>
+            <Button
+              data-testid="app-error-report"
+              type="button"
+              variant="ghost"
+              disabled={reporting || reported}
+              onClick={() => void report()}
+              className="gap-2 text-primary hover:bg-primary/10 hover:text-primary"
+            >
+              {reporting ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : reported ? (
+                <CheckCircle2 className="size-4" />
+              ) : (
+                <MessageSquareHeart className="size-4" />
+              )}
+              {reported ? t("feedback.sent") : t("feedback.title")}
+            </Button>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

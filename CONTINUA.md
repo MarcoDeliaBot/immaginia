@@ -4122,3 +4122,26 @@ roadmap.
 **Verifica dedicata:** onboarding **13/13** (inclusi focus iniziale e ritorno
 accessibile), PDF self-hosted **10/10**, typecheck ed ESLint verdi. Il gate
 editor completo sale a **111 verifiche**.
+
+## Fatto (21/7, centodiciassettesima) — RECUPERO CRASH PRIVACY-FIRST
+Rafforzate e messe finalmente sotto test le barriere d'errore introdotte il
+18/7 dopo la pagina bianca segnalata da Marco.
+
+- schermata applicativa ridisegnata e resa operativa: riferimento
+  tecnico breve, **Riprova** senza reload forzato e ritorno alla dashboard;
+- la persona può inviare volontariamente l'errore al ticketing già esistente.
+  Il report riduce la pagina alla sola area principale e rimuove URL, email e
+  token; non invia stack, identità browser o contenuti del progetto;
+- `global-error` resta autosufficiente per il caso raro in cui a fallire sia il
+  layout radice: non dipende da sessione, provider o CSS;
+- conservata l'auto-guarigione preesistente dei chunk obsoleti dopo un deploy,
+  con guardia di 30 secondi contro i loop di ricarica;
+- route controllata `/dev/error-preview`, disponibile solo in sviluppo/build
+  E2E e 404 nel normale deploy, permette di riprodurre un crash senza sporcare
+  dati reali;
+- nuovo `test-error-recovery` copre schermata, dashboard, invio redatto,
+  assenza di dati sensibili e recupero completo.
+
+**Verifica:** recupero errori **10/10** (inclusi redazione email/URL/token e
+auto-riparazione chunk), typecheck, ESLint e build Next verdi. Il gate
+social/supporto sale da **127 a 137 verifiche**.

@@ -123,7 +123,10 @@ check(
   result.width > 1000 && result.height > 1000,
   "il rendering mantiene una risoluzione adatta all'editing",
 );
-check(/Pagina 1 di 2/.test(result.body), "il messaggio conserva il conteggio pagine");
+check(
+  /(?:Pagina 1 di|Page 1 of) 2/.test(result.body),
+  "il messaggio conserva il conteggio pagine in italiano o inglese",
+);
 check(
   requests.some((url) => url.includes("/pdfjs/pdf.worker.min.mjs")),
   "PDF.js usa il worker locale durante il rendering",
