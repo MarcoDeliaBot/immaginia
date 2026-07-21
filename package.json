@@ -14,7 +14,7 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "test:e2e:social": "node e2e/test-s4-search.mjs && node e2e/test-s4-leaderboard.mjs && node e2e/test-s4-collections.mjs && node e2e/test-s4-messages.mjs && node e2e/test-s4-hashtags.mjs && node e2e/test-legal.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
-    "test:e2e:editor-color": "node e2e/test-styled-line-color.mjs && node e2e/test-magic-layers.mjs && node e2e/test-editor-keys.mjs && node e2e/test-svg-import.mjs && node e2e/test-ai-engine.mjs && node e2e/test-save-guard.mjs",
+    "test:e2e:editor-color": "node e2e/test-styled-line-color.mjs && node e2e/test-magic-layers.mjs && node e2e/test-editor-keys.mjs && node e2e/test-svg-import.mjs && node e2e/test-ai-engine.mjs && node e2e/test-save-guard.mjs && node e2e/test-real-poster.mjs",
     "test:e2e:save-guard": "node e2e/test-save-guard.mjs",
     "test:e2e:ai-engine": "node e2e/test-ai-engine.mjs",
     "test:e2e:magic-layers": "node e2e/test-magic-layers.mjs",
@@ -22,7 +22,8 @@
     "test:e2e:svg-import": "node e2e/test-svg-import.mjs",
     "db:generate": "bunx drizzle-kit generate",
     "db:migrate": "bunx drizzle-kit migrate",
-    "db:studio": "bunx drizzle-kit studio"
+    "db:studio": "bunx drizzle-kit studio",
+    "test:e2e:real-poster": "node e2e/test-real-poster.mjs"
   },
   "dependencies": {
     "@auth/core": "0.41.2",

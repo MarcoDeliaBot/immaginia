@@ -27,9 +27,14 @@ export async function getOcrWorker(): Promise<any> {
 }
 
 /** Riconosce e NON termina il worker (riuso tra chiamate = molto più veloce). */
-export async function ocrRecognize(imageSrc: string): Promise<any> {
+export async function ocrRecognize(
+  imageSrc: string,
+  output?: Record<string, boolean>,
+): Promise<any> {
   const worker = await getOcrWorker();
-  const { data } = await worker.recognize(imageSrc);
+  const { data } = output
+    ? await worker.recognize(imageSrc, {}, output)
+    : await worker.recognize(imageSrc);
   return data;
 }
 

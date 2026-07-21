@@ -36,6 +36,8 @@ export interface RawOcrBlock {
   w: number;
   h: number;
   conf: number;
+  /** da quale passata OCR proviene (ink = binarizzata "inchiostro bianco") */
+  src?: "plain" | "ink";
 }
 
 // ── CANCELLO DI QUALITÀ OCR (21/7, poster fotografico di Marco) ─────────────
@@ -81,6 +83,140 @@ export function filterOcrBlocks(
   const totalArea = out.reduce((s, b) => s + b.w * b.h, 0);
   if (totalArea > nw * nh * 0.6) return [];
   return out;
+}
+
+// ── Passata "INCHIOSTRO BIANCO" (21/7, provata empiricamente sul poster di
+// Marco): tesseract è quasi cieco davanti al testo BIANCO su fotografia
+// (sul poster replica leggeva "i"; binarizzato leggeva "IMMAGINIA…IMMAGINIA").
+// Isoliamo i pixel quasi-bianchi e quasi-grigi → testo NERO su bianco, il
+// terreno di casa dell'OCR. Se l'"inchiostro" copre troppa immagine (foto
+// chiarissima, neve ovunque) la passata non è informativa → null.
+function binarizeWhiteInk(
+  imgEl: HTMLImageElement | HTMLCanvasElement,
+  nw: number,
+  nh: number,
+): HTMLCanvasElement | null {
+  const c = document.createElement("canvas");
+  c.width = nw;
+  c.height = nh;
+  const ctx = c.getContext("2d");
+  if (!ctx) return null;
+  ctx.drawImage(imgEl, 0, 0, nw, nh);
+  const img = ctx.getImageData(0, 0, nw, nh);
+  const d = img.data;
+  let ink = 0;
+  for (let i = 0; i < nw * nh; i++) {
+    const r = d[i * 4],
+      g = d[i * 4 + 1],
+      b = d[i * 4 + 2];
+    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+    const chroma = Math.max(r, g, b) - Math.min(r, g, b);
+    // 246: il testo bianco VERO sta a 250-255; le superfici chiare delle foto
+    // (neve, cieli pallidi) si fermano sotto anche col rumore — provato sul
+    // poster replica, dove a 238 il campo di neve diventava "inchiostro"
+    const isInk = lum >= 246 && chroma <= 14;
+    if (isInk) ink++;
+    const v = isInk ? 0 : 255;
+    d[i * 4] = v;
+    d[i * 4 + 1] = v;
+    d[i * 4 + 2] = v;
+    d[i * 4 + 3] = 255;
+  }
+  if (ink === 0 || ink / (nw * nh) > 0.35) return null;
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+// Per i blocchi della passata "inchiostro": stringe il box al perimetro VERO
+// delle lettere (i box di riga di tesseract portano code e simboli → buchi
+// d'inpaint più grandi del necessario e corpi testo gonfiati) e campiona il
+// colore reale del testo dai pixel-inchiostro (la vecchia stima su testo
+// bianco/neve sceglieva il GRIGIO SCURO delle ombre — visto sullo screenshot).
+function refineInkBlock(
+  b: RawOcrBlock,
+  binCanvas: HTMLCanvasElement,
+  origCtx: CanvasRenderingContext2D,
+  nw: number,
+  nh: number,
+): RawOcrBlock & { color?: string } {
+  const bx = Math.max(0, Math.floor(b.x));
+  const by = Math.max(0, Math.floor(b.y));
+  const bw = Math.min(nw - bx, Math.ceil(b.w));
+  const bh = Math.min(nh - by, Math.ceil(b.h));
+  if (bw <= 0 || bh <= 0) return b;
+  const bctx = binCanvas.getContext("2d")!;
+  const bin = bctx.getImageData(bx, by, bw, bh).data;
+  // Perimetro per DENSITÀ, non per singolo pixel: i granelli quasi-bianchi
+  // delle foto (neve!) contano come inchiostro sparso e gonfierebbero il box.
+  // Le lettere hanno decine di pixel per riga/colonna; i granelli 1-2.
+  const rows = new Array(bh).fill(0);
+  const cols = new Array(bw).fill(0);
+  for (let y = 0; y < bh; y++) {
+    for (let x = 0; x < bw; x++) {
+      if (bin[(y * bw + x) * 4] < 128) {
+        rows[y]++;
+        cols[x]++;
+      }
+    }
+  }
+  const rowMin = Math.max(4, Math.round(bw * 0.02));
+  const colMin = Math.max(2, Math.round(bh * 0.02));
+  let y0 = -1,
+    y1 = -1,
+    x0 = -1,
+    x1 = -1;
+  for (let y = 0; y < bh; y++) if (rows[y] >= rowMin) { y0 = y0 < 0 ? y : y0; y1 = y; }
+  for (let x = 0; x < bw; x++) if (cols[x] >= colMin) { x0 = x0 < 0 ? x : x0; x1 = x; }
+  if (x1 < 0 || y1 < 0) return b; // niente inchiostro denso: lascia com'è
+
+  // colore reale del testo: media dei pixel ORIGINALI nelle posizioni-inchiostro
+  const orig = origCtx.getImageData(bx, by, bw, bh).data;
+  let sr = 0,
+    sg = 0,
+    sb = 0,
+    sn = 0;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      const i = (y * bw + x) * 4;
+      if (bin[i] < 128) {
+        sr += orig[i];
+        sg += orig[i + 1];
+        sb += orig[i + 2];
+        sn++;
+      }
+    }
+  }
+  const color =
+    sn > 0
+      ? `rgb(${Math.round(sr / sn)}, ${Math.round(sg / sn)}, ${Math.round(sb / sn)})`
+      : undefined;
+
+  return {
+    ...b,
+    x: bx + x0,
+    y: by + y0,
+    w: x1 - x0 + 1,
+    h: y1 - y0 + 1,
+    color,
+  };
+}
+
+// Fusione dei blocchi delle due passate: se due box si sovrappongono per
+// oltre metà (del più piccolo), resta quello con confidenza maggiore.
+function mergeOcrPasses(a: RawOcrBlock[], b: RawOcrBlock[]): RawOcrBlock[] {
+  const all = [...a, ...b].sort((p, q) => q.conf - p.conf);
+  const kept: RawOcrBlock[] = [];
+  const overlap = (p: RawOcrBlock, q: RawOcrBlock) => {
+    const ix = Math.max(0, Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x));
+    const iy = Math.max(0, Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y));
+    const amin = Math.min(p.w * p.h, q.w * q.h);
+    return amin > 0 ? (ix * iy) / amin : 0;
+  };
+  for (const cand of all) {
+    if (kept.some((k) => overlap(k, cand) > 0.5)) continue;
+    kept.push(cand);
+  }
+  return kept;
 }
 
 function loadImageEl(src: string): Promise<HTMLImageElement> {
@@ -243,6 +379,14 @@ export async function decomposeFlatImage(
   onStatus?.("Carico il motore di lettura testo (solo la prima volta)…");
   const worker = await getOcrWorker();
 
+  // elemento e dimensioni PRIMA: servono a entrambe le passate OCR
+  const imgEl =
+    element && (element.naturalWidth || 0) > 0
+      ? element
+      : await loadImageEl(src);
+  const nw = imgEl.naturalWidth || imgEl.width;
+  const nh = imgEl.naturalHeight || imgEl.height;
+
   onStatus?.("Cerco le scritte nell'immagine…");
   let ocrInput = src;
   if (element && (element.naturalWidth || 0) > 0) {
@@ -257,43 +401,71 @@ export async function decomposeFlatImage(
       /* canvas tainted (progetti vecchi senza CORS) → si tenta con l'URL */
     }
   }
-  let data: any;
+
+  // Granularità: RIGHE + PAROLE, mai i paragrafi (21/7, diagnosi sul poster:
+  // tesseract fondeva le tre scritte in UN paragrafo grande quanto la pagina,
+  // conf 57 → il cancello lo uccideva e non restava nulla). La riga ha box e
+  // confidenza propri ("IMMAGINIA" conf 92); la parola recupera i titoli le
+  // cui righe sono sporcate da simboli ("| IMMAGINIA" conf 45, ma la parola
+  // IMMAGINIA da sola è pulita). I doppioni li risolve mergeOcrPasses.
+  const extractCandidates = (data: any): RawOcrBlock[] => {
+    const hier: any[] = [];
+    for (const block of data?.blocks ?? []) {
+      for (const para of block?.paragraphs ?? []) {
+        for (const line of para?.lines ?? []) {
+          hier.push(line);
+          for (const word of line?.words ?? []) hier.push(word);
+        }
+      }
+    }
+    const fromFlat = (arr: any) => (Array.isArray(arr) && arr.length ? arr : null);
+    const raw: any[] =
+      (hier.length ? hier : null) ||
+      fromFlat(data?.lines) ||
+      fromFlat(data?.words) ||
+      fromFlat(data?.paragraphs) ||
+      [];
+    return raw.map((b) => ({
+      text: (b?.text ?? "").trim(),
+      x: b?.bbox?.x0 ?? 0,
+      y: b?.bbox?.y0 ?? 0,
+      w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
+      h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
+      conf: b?.confidence ?? 100,
+    }));
+  };
+
+  // PASSATA 1: immagine così com'è (testo scuro su fondo chiaro e simili)
+  let pass1: RawOcrBlock[] = [];
   try {
     const res = await worker.recognize(ocrInput, {}, { blocks: true, text: true });
-    data = res?.data;
-  } finally {
-    /* worker riusato tra le chiamate: niente terminate */
+    pass1 = extractCandidates(res?.data);
+  } catch {
+    pass1 = [];
   }
 
-  const fromFlat = (arr: any) => (Array.isArray(arr) && arr.length ? arr : null);
-  const fromBlocks = () => {
-    const out: any[] = [];
-    for (const block of data?.blocks ?? []) {
-      for (const para of block?.paragraphs ?? []) out.push(para);
+  // PASSATA 2: "inchiostro bianco" — il testo bianco sulle FOTO che la
+  // passata normale non vede (provato sul poster di Marco, 21/7)
+  let binCanvas: HTMLCanvasElement | null = null;
+  let pass2: RawOcrBlock[] = [];
+  try {
+    binCanvas = binarizeWhiteInk(imgEl, nw, nh);
+    if (binCanvas) {
+      const res2 = await worker.recognize(
+        binCanvas.toDataURL("image/png"),
+        {},
+        { blocks: true, text: true },
+      );
+      pass2 = extractCandidates(res2?.data).map((b) => ({
+        ...b,
+        src: "ink" as const,
+      }));
     }
-    return out;
-  };
-  const raw: any[] =
-    fromFlat(data?.paragraphs) ||
-    fromFlat(data?.lines) ||
-    fromFlat(data?.words) ||
-    fromBlocks();
+  } catch {
+    pass2 = [];
+  }
 
-  const candidates: RawOcrBlock[] = raw.map((b) => ({
-    text: (b?.text ?? "").trim(),
-    x: b?.bbox?.x0 ?? 0,
-    y: b?.bbox?.y0 ?? 0,
-    w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
-    h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
-    conf: b?.confidence ?? 100,
-  }));
-
-  const imgEl =
-    element && (element.naturalWidth || 0) > 0
-      ? element
-      : await loadImageEl(src);
-  const nw = imgEl.naturalWidth || imgEl.width;
-  const nh = imgEl.naturalHeight || imgEl.height;
+  const candidates = mergeOcrPasses(pass1, pass2);
 
   // il cancello di qualità DEVE stare prima di ogni modifica ai pixel:
   // un blocco inventato non tocca mai l'immagine
@@ -309,8 +481,16 @@ export async function decomposeFlatImage(
   if (!ctx) return null;
   ctx.drawImage(imgEl, 0, 0, nw, nh);
 
+  // blocchi "inchiostro": box stretto al perimetro vero delle lettere +
+  // colore campionato dai pixel reali del testo (niente più grigi sbagliati)
+  const refined = rawBlocks.map((b) =>
+    b.src === "ink" && binCanvas
+      ? refineInkBlock(b, binCanvas, ctx, nw, nh)
+      : b,
+  );
+
   // box leggermente allargati: prendono anche ombre e codine delle lettere
-  const padded = rawBlocks.map((b) => {
+  const padded = refined.map((b) => {
     const padX = b.w * 0.06;
     const padY = b.h * 0.18;
     const x = Math.max(0, Math.round(b.x - padX));
@@ -327,7 +507,9 @@ export async function decomposeFlatImage(
     y: b.y,
     w: b.w,
     h: b.h,
-    color: estimateTextColor(ctx, b.x, b.y, b.w, b.h),
+    color:
+      (b as RawOcrBlock & { color?: string }).color ??
+      estimateTextColor(ctx, b.x, b.y, b.w, b.h),
   }));
 
   // rammenda lo sfondo dall'alto in basso: buchi più prevedibili

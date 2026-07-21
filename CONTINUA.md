@@ -3625,3 +3625,43 @@ Sul poster di Marco ora l'esito atteso: niente più distruzione; soggetto
 solo se lette con fiducia ≥60 (quelle sovrapposte alla persona probabilmente
 restano nell'immagine: onesto limite di tesseract sul testo stilizzato →
 la strada per la parità piena con Canva è l'OCR V2 PaddleOCR già in roadmap).
+
+## Fatto (21/7, centoquattresima) — "FAI LE PROVE PRIMA": collaudo in prima persona
+Marco, giustamente stanco dei giri a vuoto: "Devi fare le prove prima. Entra
+nel programma e fa le prove." METODO CAMBIATO: costruita una REPLICA
+fotografica del suo poster (montagne rumorose, donna in giacca, cornice,
+3 IMMAGINIA) ed eseguito il flusso VERO nell'editor via Playwright, con
+SCREENSHOT verificati a occhio prima di riferire qualsiasi cosa.
+Nuovo test permanente `test-real-poster` (in CI): motore testo reale,
+prova-inpaint coi pixel (sotto il soggetto lo sfondo DEVE cambiare),
+flusso completo col soggetto SPOSTATO per mostrare lo sfondo ricostruito.
+
+Cosa hanno rivelato le prove (3 bug reali, tutti risolti):
+1. **Tesseract fonde i titoli in UN paragrafo grande come la pagina** (conf
+   57 → il cancello lo uccideva → zero scritte). Fix: granularità RIGHE +
+   PAROLE (la riga "IMMAGINIA" da sola: conf 92; la parola recupera i titoli
+   con simboli intorno). Mai più paragrafi.
+2. **Il testo BIANCO sulle foto è invisibile all'OCR** (sull'originale
+   leggeva "i"). Fix: PASSATA "INCHIOSTRO BIANCO" — binarizzazione dei pixel
+   quasi-bianchi → testo nero su bianco → tesseract lo legge (provato:
+   "IMMAGINIA…IMMAGINIA" in 186ms). Fusione delle due passate per
+   sovrapposizione (vince la confidenza).
+3. **Colore e box sbagliati sui blocchi "inchiostro"**: la stima colore
+   sceglieva il GRIGIO delle ombre della neve (visto a occhio nello
+   screenshot) e i box portavano code di simboli. Fix: colore campionato dai
+   pixel-inchiostro REALI (→ bianco puro) e box stretto per DENSITÀ di
+   inchiostro (i granelli di neve non contano); soglia bianco alzata a 246
+   (a 238 il campo di neve diventava "inchiostro denso").
+
+RISULTATO VERIFICATO A OCCHIO (screenshot inviati a Marco): 2 IMMAGINIA
+estratte come testo BIANCO editabile al posto giusto, soggetto staccato,
+sfondo davvero ricostruito sotto (445ms). Suite completa verde (editor
+7+37+9+3+8+4+4, Social+legali). Limiti onesti: la scritta SOVRAPPOSTA alla
+persona e "studio creativo" (34px) non lette (→ OCR V2 PaddleOCR), cornice/
+icone → V3.
+
+PREDISPOSTO il modello LOCALE-PRIMA: public/models/Xenova/modnet/ con le
+config (prese via MCP HF); manca solo onnx/model_quantized.onnx (6.6MB,
+binario non trasferibile via MCP). Appena Marco lo carica in chat
+(https://huggingface.co/Xenova/modnet/resolve/main/onnx/model_quantized.onnx)
+lo scontorno diventa self-hostato E collaudabile qui con MODNet vero.

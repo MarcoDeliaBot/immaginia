@@ -15,7 +15,13 @@ let libPromise: Promise<typeof import("@huggingface/transformers")> | null =
 export function transformers() {
   if (!libPromise) {
     libPromise = import("@huggingface/transformers").then((m) => {
-      m.env.allowLocalModels = false;
+      // Modelli LOCALE-PRIMA (21/7): se i pesi sono self-hostati in
+      // /public/models (es. Xenova/modnet quantizzato, ~6.6MB) si usano
+      // quelli — zero dipendenze esterne, testabile ovunque; per i file
+      // mancanti si ripiega sull'hub HF come prima.
+      m.env.allowLocalModels = true;
+      m.env.localModelPath = "/models";
+      m.env.allowRemoteModels = true;
       // WASM dal nostro dominio (i file copiati in public/ort/ dalla stessa
       // versione di onnxruntime-web dichiarata da @huggingface/transformers).
       const onnx = (m.env.backends as any)?.onnx;

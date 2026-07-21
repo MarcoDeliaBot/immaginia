@@ -377,7 +377,12 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         .catch(() => {});
       // hook di test cancello qualità OCR (fix "poster spalmato" 21/7)
       import("@/lib/magic-layers")
-        .then((m) => ((window as any).__mlGate = m.filterOcrBlocks))
+        .then((m) => {
+          (window as any).__mlGate = m.filterOcrBlocks;
+          // motore testo completo (OCR+gate+sfondo): per le prove con
+          // immagini realistiche — "fai le prove prima" (Marco, 21/7)
+          (window as any).__decompose = m.decomposeFlatImage;
+        })
         .catch(() => {});
     }
   }, [editor]);
