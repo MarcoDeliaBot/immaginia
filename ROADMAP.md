@@ -56,6 +56,12 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 > password nuove ≥8, email case-insensitive + indice univoco, migrazione Drizzle
 > idempotente, CI Auth deterministica, runner E2E streaming con timeout. Fix OCR
 > CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
+> **CRONOLOGIA + GUIDE (21/7): ✅ irrobustite** — Undo/Redo ora elimina il ramo
+> futuro dopo una nuova modifica, deduplica gli snapshot, limita ogni pagina a
+> 50 stati / 12 MB e impedisce ripristini asincroni concorrenti. Verificato anche
+> il motore già avanzato di griglia, guide manuali, snap, bypass Ctrl e distanze;
+> corretto il blocco delle guide dopo JSON/Undo/cambio pagina. Gate dedicati
+> 10/10 + 12/12; regressione editor complessiva 260/260.
 > **RECUPERO ERRORI (21/7): ✅** boundary applicativo + ultima rete globale,
 > Riprova/dashboard e report volontario privacy-first verso il ticketing; test
 > dedicato 10/10. Nessun URL completo, stack, token o contenuto progetto inviato.
@@ -91,8 +97,8 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
 - **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
   ✅ [P2] watermark, ✅ [P2] command-layer serializzabile, ✅ [P2] **MCP server
-  locale autenticato**,
-  [P3] confronto snapping/guide, [P3] modello a plugin.
+  locale autenticato**, ✅ [P3] **confronto snapping/guide + hardening history**,
+  [P3] modello a plugin.
 - ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
   Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
   notifiche e messaggi sono completi. Restano S5-S9 e i guardrail elencati

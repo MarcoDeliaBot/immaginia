@@ -274,7 +274,7 @@ const buildEditor = ({
   pageTransitionRef,
   skipSave,
   canvasHistory,
-  historyIndex,
+  getHistoryIndex,
   setHistoryIndex,
   commandJournalRef,
 }: BuildEditorProps): Editor => {
@@ -871,7 +871,7 @@ const buildEditor = ({
     // retroattivamente lo storico che stiamo "congelando" per outgoingId.
     pageHistoryCacheRef.current.set(outgoingId, {
       stack: [...canvasHistory.current],
-      index: historyIndex,
+      index: getHistoryIndex(),
     });
 
     const finish = () => {
@@ -1163,6 +1163,14 @@ const buildEditor = ({
     executeCommands,
     getCommandJournal: () =>
       JSON.parse(JSON.stringify(commandJournalRef.current)) as EditorCommandReceipt[],
+    getHistoryStats: () => ({
+      length: canvasHistory.current.length,
+      index: getHistoryIndex(),
+      characters: canvasHistory.current.reduce(
+        (total, snapshot) => total + snapshot.length,
+        0,
+      ),
+    }),
     savePng,
     saveJpg,
     saveSvg,
@@ -3620,7 +3628,7 @@ export const useEditor = ({
     undo,
     redo,
     canvasHistory,
-    historyIndex,
+    getHistoryIndex,
     setHistoryIndex,
     skipSave,
   } = useHistory({
@@ -3695,7 +3703,7 @@ export const useEditor = ({
         pageTransitionRef,
         skipSave,
         canvasHistory,
-        historyIndex,
+        getHistoryIndex,
         setHistoryIndex,
         commandJournalRef,
       });
@@ -3719,7 +3727,7 @@ export const useEditor = ({
     selectedObjects,
     strokeDashArray,
     fontFamily,
-    historyIndex,
+    getHistoryIndex,
     canvasHistory,
     setHistoryIndex,
     skipSave,
@@ -3767,6 +3775,7 @@ export const useEditor = ({
       initGridGuides(initialCanvas, {
         getGrid: () => gridRef.current,
         getSmart: () => smartRef.current,
+        getGuidesLocked: () => guidesLockedRef.current,
         getWorkspace: () =>
           initialCanvas.getObjects().find((o) => o.name === "clip"),
       });

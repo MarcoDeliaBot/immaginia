@@ -338,7 +338,7 @@ export type BuildEditorProps = {
   pageTransitionRef: React.MutableRefObject<boolean>;
   skipSave: React.MutableRefObject<boolean>;
   canvasHistory: React.MutableRefObject<string[]>;
-  historyIndex: number;
+  getHistoryIndex: () => number;
   setHistoryIndex: React.Dispatch<React.SetStateAction<number>>;
   commandJournalRef: React.MutableRefObject<EditorCommandReceipt[]>;
 };
@@ -359,6 +359,7 @@ export interface Editor {
   ) => Promise<EditorCommandResult>;
   executeCommands: (batch: EditorCommandBatch) => Promise<EditorCommandResult>;
   getCommandJournal: () => EditorCommandReceipt[];
+  getHistoryStats: () => { length: number; index: number; characters: number };
   savePng: (filename?: string) => void;
   saveJpg: (filename?: string) => void;
   saveSvg: (filename?: string) => void;

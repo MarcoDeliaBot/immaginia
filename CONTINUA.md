@@ -44,6 +44,27 @@ Path/Polygon (bug frecce, 3 segnalazioni di Marco). Usare fabric.Path
 espliciti: fabric tratta left/top come angolo del bbox CON stroke →
 compensare con -(SW-2)/2. Verifica al pixel: /tmp/measure_arrow_pixels.js.
 
+## Fatto (21/7/2026) — cronologia affidabile + verifica snapping/guide P3
+Chiuso il confronto P3 senza riscrivere il motore esistente, che era già più
+completo della baseline studiata: griglia 3×3/6/12/quadretti, guide manuali,
+snap a foglio/oggetti/guide/griglia, equidistanza, distanze numeriche, snap in
+ridimensionamento, rotazione 15° e bypass Ctrl/Cmd.
+
+Correzioni autonome applicate:
+1. una nuova modifica dopo **Annulla** tronca davvero il vecchio ramo Ripeti;
+2. snapshot identici non vengono duplicati;
+3. history per pagina limitata a 50 stati e budget indicativo di 12 MB,
+   conservando sempre stato corrente + almeno un Annulla;
+4. lock asincrono impedisce doppi Undo/Redo mentre Fabric sta deserializzando;
+5. il cambio pagina salva l’indice corrente da ref, senza closure obsoleta;
+6. guide ricaricate da JSON/Undo/cambio pagina rispettano **Blocca guide**.
+
+Nuovi gate: `test-history` **10/10** e `test-grid-guides` **12/12**, entrambi
+inclusi in `test:e2e:editor-color`. Build produzione e regressione editor
+completa **260/260** verdi. Il limite prudenziale già documentato dello snap
+in ridimensionamento su oggetti ruotati resta intenzionale: evita deformazioni
+perché gli assi locali non coincidono con quelli del canvas.
+
 ## Fatto (16/7/2026) — copertura Canva dal 26% al 52%
 Griglia/retine + righelli + guide (#55) · calamita e allinea/distribuisci (#56)
 · raggruppa/blocca (#60) · ritocco foto: slider, crop flip-aware, specchia (#59)

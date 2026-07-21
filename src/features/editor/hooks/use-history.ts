@@ -14,10 +14,39 @@ interface UseHistoryProps {
   }) => void;
 };
 
+export const MAX_HISTORY_ENTRIES = 50;
+const MAX_HISTORY_CHARACTERS = 12_000_000;
+
+const trimHistory = (history: string[]) => {
+  while (history.length > MAX_HISTORY_ENTRIES) history.shift();
+  let characters = history.reduce(
+    (total, snapshot) => total + snapshot.length,
+    0,
+  );
+  // Conserva sempre stato corrente + almeno un Annulla, anche se un singolo
+  // documento con immagini incorporate supera da solo il budget indicativo.
+  while (history.length > 2 && characters > MAX_HISTORY_CHARACTERS) {
+    characters -= history[0].length;
+    history.shift();
+  }
+};
+
 export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
-  const [historyIndex, setHistoryIndex] = useState(0);
+  const [historyIndex, commitHistoryIndex] = useState(0);
+  const historyIndexRef = useRef(0);
   const canvasHistory = useRef<string[]>([]);
   const skipSave = useRef(false);
+  const historyBusyRef = useRef(false);
+
+  const setHistoryIndex = useCallback<React.Dispatch<React.SetStateAction<number>>>(
+    (value) => {
+      const next =
+        typeof value === "function" ? value(historyIndexRef.current) : value;
+      historyIndexRef.current = next;
+      commitHistoryIndex(next);
+    },
+    [],
+  );
 
   const canUndo = useCallback(() => {
     return historyIndex > 0;
@@ -26,6 +55,8 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
   const canRedo = useCallback(() => {
     return historyIndex < canvasHistory.current.length - 1;
   }, [historyIndex]);
+
+  const getHistoryIndex = useCallback(() => historyIndexRef.current, []);
 
   const save = useCallback((skip = false) => {
     // Una transazione composita non deve produrre né passi di history né
@@ -38,8 +69,19 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     const json = JSON.stringify(currentState);
 
     if (!skip && !skipSave.current) {
-      canvasHistory.current.push(json);
-      setHistoryIndex(canvasHistory.current.length - 1);
+      const history = canvasHistory.current;
+      const currentIndex = Math.min(
+        historyIndexRef.current,
+        history.length - 1,
+      );
+      // Una nuova modifica dopo Annulla crea un ramo nuovo: i vecchi stati
+      // "Ripeti" non devono riapparire né restare intrappolati nello stack.
+      if (currentIndex < history.length - 1) {
+        history.splice(Math.max(0, currentIndex + 1));
+      }
+      if (history[history.length - 1] !== json) history.push(json);
+      trimHistory(history);
+      setHistoryIndex(Math.max(0, history.length - 1));
     }
 
     const workspace = canvas
@@ -62,51 +104,50 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
   [
     canvas,
     saveCallback,
+    setHistoryIndex,
   ]);
 
   const undo = useCallback(() => {
-    if (canUndo()) {
-      skipSave.current = true;
-      canvas?.clear().renderAll();
+    if (!canvas || historyBusyRef.current || !canUndo()) return;
+    historyBusyRef.current = true;
+    skipSave.current = true;
+    canvas.clear().renderAll();
 
-      const previousIndex = historyIndex - 1;
-      const previousState = JSON.parse(
-        canvasHistory.current[previousIndex]
-      );
+    const previousIndex = historyIndexRef.current - 1;
+    const previousState = JSON.parse(canvasHistory.current[previousIndex]);
 
-      canvas?.loadFromJSON(previousState, () => {
-        ensureCanvasObjectIds(canvas);
-        normalizeWatermarkStack(canvas);
-        canvas.renderAll();
-        setHistoryIndex(previousIndex);
-        skipSave.current = false;
-        // L'undo non crea un nuovo punto nella history, ma il suo risultato
-        // deve comunque essere persistito sul server.
-        save(true);
-      });
-    }
-  }, [canUndo, canvas, historyIndex, save]);
+    canvas.loadFromJSON(previousState, () => {
+      ensureCanvasObjectIds(canvas);
+      normalizeWatermarkStack(canvas);
+      canvas.renderAll();
+      setHistoryIndex(previousIndex);
+      skipSave.current = false;
+      historyBusyRef.current = false;
+      // L'undo non crea un nuovo punto nella history, ma il suo risultato
+      // deve comunque essere persistito sul server.
+      save(true);
+    });
+  }, [canUndo, canvas, save, setHistoryIndex]);
 
   const redo = useCallback(() => {
-    if (canRedo()) {
-      skipSave.current = true;
-      canvas?.clear().renderAll();
+    if (!canvas || historyBusyRef.current || !canRedo()) return;
+    historyBusyRef.current = true;
+    skipSave.current = true;
+    canvas.clear().renderAll();
 
-      const nextIndex = historyIndex + 1;
-      const nextState = JSON.parse(
-        canvasHistory.current[nextIndex]
-      );
+    const nextIndex = historyIndexRef.current + 1;
+    const nextState = JSON.parse(canvasHistory.current[nextIndex]);
 
-      canvas?.loadFromJSON(nextState, () => {
-        ensureCanvasObjectIds(canvas);
-        normalizeWatermarkStack(canvas);
-        canvas.renderAll();
-        setHistoryIndex(nextIndex);
-        skipSave.current = false;
-        save(true);
-      });
-    }
-  }, [canvas, historyIndex, canRedo, save]);
+    canvas.loadFromJSON(nextState, () => {
+      ensureCanvasObjectIds(canvas);
+      normalizeWatermarkStack(canvas);
+      canvas.renderAll();
+      setHistoryIndex(nextIndex);
+      skipSave.current = false;
+      historyBusyRef.current = false;
+      save(true);
+    });
+  }, [canvas, canRedo, save, setHistoryIndex]);
 
   return {
     save,
@@ -115,6 +156,7 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     undo,
     redo,
     historyIndex,
+    getHistoryIndex,
     setHistoryIndex,
     canvasHistory,
     // Esposto per le operazioni composite (es. Livelli Magici): sopprime i

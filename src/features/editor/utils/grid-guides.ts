@@ -132,6 +132,7 @@ export const gridLines = (
 export interface GridGuidesOptions {
   getGrid: () => GridState;
   getSmart: () => boolean;
+  getGuidesLocked: () => boolean;
   getWorkspace: () => fabric.Object | undefined;
 }
 
@@ -865,7 +866,10 @@ export const initGridGuides = (
   const onAdded = (e: fabric.IEvent) => {
     const t = e.target;
     if (!t) return;
-    if (isGuide(t)) applyGuideProps(t);
+    // `object:added` scatta anche durante load JSON / Undo / cambio pagina.
+    // Mantiene lo stato globale del blocco invece di rendere nuovamente
+    // trascinabile una guida appena deserializzata.
+    if (isGuide(t)) applyGuideProps(t, opts.getGuidesLocked());
     // ri-applica il blocco dopo load JSON / undo / redo / paste
     if ((t as any).locked) applyLockProps(t, true);
     // ri-applica la curva del testo (il path non sempre sopravvive al JSON)
