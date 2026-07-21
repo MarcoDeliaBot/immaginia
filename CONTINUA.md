@@ -3891,3 +3891,57 @@ modelli AI commerciali + costi per il piano Pro.
 aggiornato **Next 14.2.35 → 15.5.20** e **Playwright 1.55 → 1.61.1** (+ route ai
 `params` async, sicurezza account, rate-limit, header). Il `node_modules` locale
 va reinstallato (`npm install`) prima di ricompilare/rilanciare il server.
+## Fatto (21/7, centonovesima) — SUPPORTO, COLLABORAZIONE E GUARDRAIL SOCIAL
+Secondo blocco dell'audit autonomo, sempre senza cancellare funzioni o idee.
+
+**Supporto professionale**
+- nuove tabelle/migrazione ticket + ticket_message; creazione atomica del
+  ticket e primo messaggio; bootstrap idempotente automatico sul primo uso
+  (il deploy non dipende da /admin/migrate);
+- /support: elenco richieste, apertura, categorie, stati e thread utente;
+- /admin/tickets: coda filtrabile, priorità/stato/categoria, thread,
+  risposta e presa in carico; notifica support_reply in campanella e email
+  opzionale via SMTP;
+- feedback e segnalazioni social alimentano la coda mantenendo intatte le
+  tabelle/coda precedenti. Rate limit anche sul feedback anonimo.
+
+**Collaborazione asincrona professionale (C1-C3 V1)**
+- dall'editor il Condividi crea un link cliente privato con token casuale
+  (solo SHA-256 nel DB), ruolo viewer/commenter/approver, scadenza e revoca;
+- /review/<token>: anteprima senza account/editor, commenti appuntati con
+  coordinate normalizzate, richiesta modifiche e approvazione;
+- /collaboration/<projectId>: gestione link, risolvi/riapri commenti,
+  stato revisione, versioni automatiche e ripristino; prima di un restore si
+  salva lo stato corrente, quindi non si perde mai la versione sostituita;
+- migrazioni Drizzle idempotenti 0002/0003 e bootstrap serverless.
+
+**Crescita social con sicurezza**
+- rate limit globale su tutte le mutazioni social, oltre ai limiti specifici
+  già presenti su commenti/messaggi;
+- blocca/sblocca e silenzia/riattiva profili: il blocco tronca follow e
+  amicizia, impedisce nuove interazioni; blocchi e silenziamenti filtrano
+  esplora, classifica, feed e commenti;
+- report professionale su profili e design (motivo + dettagli), deduplicato
+  per utente e inoltrato automaticamente ai ticket di moderazione;
+- migrazione 0004, tabelle user_safety/social_report, bootstrap
+  automatico. Nuovo /api/health con liveness e readiness DB non cacheate.
+
+**API e affidabilità aggiuntive**
+- limiti uniformi e dimensioni massime su generazione immagini, rimozione
+  sfondo, testo, traduzione, Magic Design/deck e gomma magica;
+- recupero password con DB indisponibile: ora 503 controllato, mai eccezione
+  grezza né enumerazione account;
+- script Drizzle portabili npx (prima richiedevano Bun non installato);
+- snapshot creato prima del link review e link creato per ultimo: nessun
+  token orfano se un passaggio intermedio fallisce.
+
+**Verifica**
+- precedente push 5a9b9bf: CI GitHub
+  [29829974980](https://github.com/MarcoDeliaBot/immaginia/actions/runs/29829974980)
+  completamente verde (check + suite social/editor);
+- nuovo test-support-collaboration: 11/11;
+- suite social/legali/sicurezza completa: 92 verifiche verdi;
+- suite editor completa: 88 verifiche verdi, incluso bug colore 7/7,
+  Livelli Magici 38/38 e poster reale 10/10;
+- npm run check: typecheck, ESLint e build Next 15 verdi. Unico warning:
+  import.meta interno a Transformers.js, noto e non bloccante.

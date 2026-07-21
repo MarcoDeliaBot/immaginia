@@ -9,7 +9,7 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Globe, Link2, Loader2, Mail, MapPin, Sparkles, UserPlus, UserCheck, Users, Clock, Check, X as XIcon } from "lucide-react";
+import { Ban, Check, Clock, Flag, Globe, Link2, Loader2, Mail, MapPin, MoreHorizontal, Sparkles, UserPlus, UserCheck, Users, Volume2, VolumeX, X as XIcon } from "lucide-react";
 // (Mail riusata anche per il bottone Messaggio S4)
 
 import { cn } from "@/lib/utils";
@@ -18,6 +18,14 @@ import { DesignGrid, PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { toggleFollowRequest } from "@/features/social/follow";
 import { friendAction, fetchFriendRequests, FriendRequest } from "@/features/social/friend";
+import { ReportDialog } from "@/features/social/report-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface Profile {
   name?: string | null;
@@ -34,6 +42,8 @@ interface Profile {
   isSelf?: boolean;
   friendStatus?: string; // none | pending_out | pending_in | friends
   friendCount?: number;
+  blockedByMe?: boolean;
+  mutedByMe?: boolean;
 }
 
 const countryName = (code?: string | null, lang?: string) => {
@@ -99,6 +109,7 @@ export function ProfileClient({
   const [profile, setProfile] = useState<Profile | null>(null);
   const [designs, setDesigns] = useState<PublicDesign[]>([]);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
+  const [reportOpen, setReportOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -230,6 +241,26 @@ export function ProfileClient({
     },
     [t],
   );
+
+  const toggleSafety = useCallback(async (kind: "block" | "mute") => {
+    if (!profile) return;
+    const active = kind === "block" ? !!profile.blockedByMe : !!profile.mutedByMe;
+    try {
+      const response = await fetch(
+        `/api/social/safety/${encodeURIComponent(profile.handle)}${active ? `?kind=${kind}` : ""}`,
+        {
+          method: active ? "DELETE" : "POST",
+          headers: active ? undefined : { "Content-Type": "application/json" },
+          body: active ? undefined : JSON.stringify({ kind }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      toast.success(t(active ? "social.safety.removed" : kind === "block" ? "social.safety.blocked" : "social.safety.muted"));
+      window.location.reload();
+    } catch {
+      toast.error(t("social.safety.error"));
+    }
+  }, [profile, t]);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -370,7 +401,7 @@ export function ProfileClient({
               {/* Segui + Amicizia (ibrido) — nascosti sul proprio profilo */}
               {!profile.isSelf && (
                 <div className="sm:ml-auto sm:self-start flex items-center gap-2 shrink-0">
-                  <button
+                  {!profile.blockedByMe && <button
                     type="button"
                     data-testid="follow-btn"
                     data-following={profile.isFollowing ? "1" : "0"}
@@ -391,10 +422,10 @@ export function ProfileClient({
                         <UserPlus className="size-4" /> {t("social.follow")}
                       </>
                     )}
-                  </button>
-                  <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />
+                  </button>}
+                  {!profile.blockedByMe && <FriendButton status={profile.friendStatus ?? "none"} onClick={onFriend} />}
                   {/* S4 — messaggi privati: solo tra amici */}
-                  {profile.friendStatus === "friends" && (
+                  {!profile.blockedByMe && profile.friendStatus === "friends" && (
                     <Link
                       href={`/messages?to=${profile.handle}`}
                       data-testid="msg-btn"
@@ -403,6 +434,27 @@ export function ProfileClient({
                       <Mail className="size-4" /> {t("social.message")}
                     </Link>
                   )}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <button type="button" data-testid="profile-safety-menu" aria-label={t("social.safety.actions")} className="grid size-10 place-items-center rounded-full border bg-white text-slate-600 hover:border-primary/40">
+                        <MoreHorizontal className="size-5" />
+                      </button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="min-w-52">
+                      <DropdownMenuItem onClick={() => void toggleSafety("mute")}>
+                        {profile.mutedByMe ? <Volume2 className="mr-2 size-4" /> : <VolumeX className="mr-2 size-4" />}
+                        {t(profile.mutedByMe ? "social.safety.unmute" : "social.safety.mute")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => void toggleSafety("block")} className={profile.blockedByMe ? "" : "text-red-600"}>
+                        <Ban className="mr-2 size-4" />
+                        {t(profile.blockedByMe ? "social.safety.unblock" : "social.safety.block")}
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => setReportOpen(true)} className="text-red-600">
+                        <Flag className="mr-2 size-4" /> {t("social.safety.report")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               )}
             </div>
@@ -476,6 +528,14 @@ export function ProfileClient({
           </>
         )}
       </main>
+      {profile && (
+        <ReportDialog
+          open={reportOpen}
+          onClose={() => setReportOpen(false)}
+          targetType="profile"
+          targetId={profile.handle}
+        />
+      )}
     </div>
   );
 }

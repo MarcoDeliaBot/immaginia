@@ -32,7 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npx playwright install --with-deps chromium
-      - name: Social S4 end-to-end
+      - name: Social, support, collaboration and editor end-to-end
         run: |
           npm run start > /tmp/immaginia-next.log 2>&1 &
           for attempt in {1..60}; do

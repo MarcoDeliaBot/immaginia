@@ -30,6 +30,18 @@ check(
   "HSTS presente in produzione",
 );
 
+const health = await fetch("http://localhost:3000/api/health");
+const healthJson = await health.json();
+check(
+  health.ok && healthJson.service === "immaginia" &&
+    ["ok", "degraded"].includes(healthJson.status),
+  "endpoint di liveness espone uno stato strutturato",
+);
+check(
+  health.headers.get("cache-control")?.includes("no-store"),
+  "lo stato operativo non viene messo in cache",
+);
+
 const weakPassword = await fetch("http://localhost:3000/api/users", {
   method: "POST",
   headers: { "content-type": "application/json" },

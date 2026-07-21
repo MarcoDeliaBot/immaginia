@@ -11,7 +11,7 @@ import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Bookmark, Heart, Loader2, Plus, Sparkles, Wand2, Copy, X } from "lucide-react";
+import { Bookmark, Flag, Heart, Loader2, Plus, Sparkles, Wand2, Copy, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -27,6 +27,7 @@ import {
   removeFromCollection,
 } from "@/features/social/collections";
 import { cleanTag, saveTags } from "@/features/social/tags";
+import { ReportDialog } from "@/features/social/report-dialog";
 
 export function DesignDetailClient({
   params,
@@ -46,6 +47,7 @@ export function DesignDetailClient({
   const [cols, setCols] = useState<Collection[]>([]);
   const [newName, setNewName] = useState("");
   const [savingNew, setSavingNew] = useState(false);
+  const [reportOpen, setReportOpen] = useState(false);
   const saved = cols.some((x) => x.has);
 
   const loadCols = useCallback(async () => {
@@ -348,6 +350,17 @@ export function DesignDetailClient({
                 {t("social.use.desc")}
               </p>
 
+              {!design.mine && (
+                <button
+                  type="button"
+                  data-testid="report-design"
+                  onClick={() => setReportOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-[13px] text-muted-foreground hover:text-red-600"
+                >
+                  <Flag className="size-3.5" /> {t("social.safety.reportDesign")}
+                </button>
+              )}
+
               {/* S4 — Salva nelle raccolte */}
               <button
                 type="button"
@@ -410,6 +423,12 @@ export function DesignDetailClient({
           </>
         )}
       </main>
+      <ReportDialog
+        open={reportOpen}
+        onClose={() => setReportOpen(false)}
+        targetType="design"
+        targetId={params.id}
+      />
     </div>
   );
 }

@@ -1,0 +1,348 @@
+import { createHash, randomBytes } from "node:crypto";
+
+import { z } from "zod";
+import { Hono } from "hono";
+import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
+import { verifyAuth } from "@hono/auth-js";
+import { zValidator } from "@hono/zod-validator";
+
+import { db } from "@/db/drizzle";
+import {
+  projectReviewStates,
+  projects,
+  projectShareLinks,
+  projectVersions,
+  reviewComments,
+} from "@/db/schema";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { ensureCollaborationTables } from "@/db/ensure-product-tables";
+
+const hashToken = (token: string) =>
+  createHash("sha256").update(token).digest("hex");
+
+const ownProject = async (projectId: string, userId: string) => {
+  await ensureCollaborationTables();
+  const rows = await db
+    .select()
+    .from(projects)
+    .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
+    .limit(1);
+  return rows[0] ?? null;
+};
+
+const activeLink = async (token: string) => {
+  await ensureCollaborationTables();
+  const rows = await db
+    .select()
+    .from(projectShareLinks)
+    .where(
+      and(
+        eq(projectShareLinks.tokenHash, hashToken(token)),
+        isNull(projectShareLinks.revokedAt),
+        gt(projectShareLinks.expiresAt, new Date()),
+      ),
+    )
+    .limit(1);
+  return rows[0] ?? null;
+};
+
+const app = new Hono()
+  .post(
+    "/projects/:projectId/links",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator(
+      "json",
+      z.object({
+        role: z.enum(["viewer", "commenter", "approver"]).default("approver"),
+        expiresDays: z.coerce.number().int().min(1).max(90).default(14),
+      }),
+    ),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`share-link:${me}:${ip}`, 20, 60 * 60_000);
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit" }, 429);
+      }
+      const { projectId } = c.req.valid("param");
+      const { role, expiresDays } = c.req.valid("json");
+      try {
+        await ensureCollaborationTables();
+        const project = await ownProject(projectId, me);
+        if (!project) return c.json({ error: "not-found" }, 404);
+        const rawToken = randomBytes(32).toString("base64url");
+        const expiresAt = new Date(Date.now() + expiresDays * 86_400_000);
+        // Ogni invio in revisione congela automaticamente una versione.
+        await db.insert(projectVersions).values({
+          projectId,
+          userId: me,
+          name: `Review ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+          json: project.json,
+          width: project.width,
+          height: project.height,
+          thumbnailUrl: project.thumbnailUrl,
+          createdAt: new Date(),
+        });
+        await db.execute(sql`
+          INSERT INTO "project_review_state" ("projectId", "status", "updatedAt")
+          VALUES (${projectId}, 'in_review', now())
+          ON CONFLICT ("projectId") DO UPDATE
+          SET "status" = 'in_review', "actorName" = NULL, "updatedAt" = now()
+        `);
+        // Il link nasce per ultimo: se snapshot/stato falliscono non resta
+        // un token attivo di cui il client non ha mai ricevuto l'URL.
+        const data = await db
+          .insert(projectShareLinks)
+          .values({
+            projectId,
+            userId: me,
+            tokenHash: hashToken(rawToken),
+            role,
+            expiresAt,
+            createdAt: new Date(),
+          })
+          .returning();
+        const origin = new URL(c.req.url).origin;
+        return c.json({
+          data: data[0],
+          url: `${origin}/review/${rawToken}`,
+        }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .get(
+    "/projects/:projectId",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      try {
+        await ensureCollaborationTables();
+        const project = await ownProject(projectId, me);
+        if (!project) return c.json({ error: "not-found" }, 404);
+        const [links, comments, versions, states] = await Promise.all([
+          db.select({
+            id: projectShareLinks.id,
+            role: projectShareLinks.role,
+            expiresAt: projectShareLinks.expiresAt,
+            revokedAt: projectShareLinks.revokedAt,
+            createdAt: projectShareLinks.createdAt,
+          }).from(projectShareLinks).where(eq(projectShareLinks.projectId, projectId)).orderBy(desc(projectShareLinks.createdAt)),
+          db.select().from(reviewComments).where(eq(reviewComments.projectId, projectId)).orderBy(asc(reviewComments.createdAt)),
+          db.select({
+            id: projectVersions.id,
+            name: projectVersions.name,
+            width: projectVersions.width,
+            height: projectVersions.height,
+            thumbnailUrl: projectVersions.thumbnailUrl,
+            createdAt: projectVersions.createdAt,
+          }).from(projectVersions).where(eq(projectVersions.projectId, projectId)).orderBy(desc(projectVersions.createdAt)).limit(100),
+          db.select().from(projectReviewStates).where(eq(projectReviewStates.projectId, projectId)).limit(1),
+        ]);
+        return c.json({
+          project: { id: project.id, name: project.name },
+          links,
+          comments,
+          versions,
+          review: states[0] ?? { status: "draft" },
+        });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .delete(
+    "/projects/:projectId/links/:id",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), id: z.string() })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, id } = c.req.valid("param");
+      try {
+        await ensureCollaborationTables();
+        const data = await db
+          .update(projectShareLinks)
+          .set({ revokedAt: new Date() })
+          .where(and(
+            eq(projectShareLinks.id, id),
+            eq(projectShareLinks.projectId, projectId),
+            eq(projectShareLinks.userId, me),
+          ))
+          .returning({ id: projectShareLinks.id });
+        if (!data[0]) return c.json({ error: "not-found" }, 404);
+        return c.json({ data: data[0] });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .patch(
+    "/projects/:projectId/comments/:id",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), id: z.string() })),
+    zValidator("json", z.object({ status: z.enum(["open", "resolved"]) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, id } = c.req.valid("param");
+      if (!(await ownProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      const { status } = c.req.valid("json");
+      try {
+        const data = await db.update(reviewComments)
+          .set({ status, updatedAt: new Date() })
+          .where(and(eq(reviewComments.id, id), eq(reviewComments.projectId, projectId)))
+          .returning();
+        return data[0] ? c.json({ data: data[0] }) : c.json({ error: "not-found" }, 404);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .post(
+    "/projects/:projectId/versions/:versionId/restore",
+    verifyAuth(),
+    zValidator("param", z.object({ projectId: z.string(), versionId: z.string() })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId, versionId } = c.req.valid("param");
+      const current = await ownProject(projectId, me);
+      if (!current) return c.json({ error: "not-found" }, 404);
+      try {
+        const versions = await db.select().from(projectVersions).where(and(
+          eq(projectVersions.id, versionId), eq(projectVersions.projectId, projectId),
+        )).limit(1);
+        const version = versions[0];
+        if (!version) return c.json({ error: "not-found" }, 404);
+        // Prima di sostituire il contenuto, salva automaticamente lo stato
+        // corrente: anche un ripristino è sempre reversibile.
+        await db.insert(projectVersions).values({
+          projectId,
+          userId: me,
+          name: `Before restore ${new Date().toISOString().slice(0, 16).replace("T", " ")}`,
+          json: current.json,
+          width: current.width,
+          height: current.height,
+          thumbnailUrl: current.thumbnailUrl,
+          createdAt: new Date(),
+        });
+        const data = await db.update(projects).set({
+          json: version.json,
+          width: version.width,
+          height: version.height,
+          thumbnailUrl: version.thumbnailUrl,
+          updatedAt: new Date(),
+        }).where(and(eq(projects.id, projectId), eq(projects.userId, me))).returning();
+        return c.json({ data: data[0] });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // Link cliente: accesso senza account, limitato al solo snapshot visivo.
+  .get(
+    "/review/:token",
+    zValidator("param", z.object({ token: z.string().min(20).max(200) })),
+    async (c) => {
+      try {
+        const { token } = c.req.valid("param");
+        const link = await activeLink(token);
+        if (!link) return c.json({ error: "expired" }, 404);
+        const project = await db.select({
+          id: projects.id,
+          name: projects.name,
+          width: projects.width,
+          height: projects.height,
+          thumbnailUrl: projects.thumbnailUrl,
+          updatedAt: projects.updatedAt,
+        }).from(projects).where(eq(projects.id, link.projectId)).limit(1);
+        if (!project[0]) return c.json({ error: "expired" }, 404);
+        const [comments, states] = await Promise.all([
+          db.select().from(reviewComments).where(eq(reviewComments.projectId, link.projectId)).orderBy(asc(reviewComments.createdAt)),
+          db.select().from(projectReviewStates).where(eq(projectReviewStates.projectId, link.projectId)).limit(1),
+        ]);
+        return c.json({
+          project: project[0],
+          role: link.role,
+          expiresAt: link.expiresAt,
+          comments,
+          review: states[0] ?? { status: "in_review", actorName: null },
+        });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .post(
+    "/review/:token/comments",
+    zValidator("param", z.object({ token: z.string().min(20).max(200) })),
+    zValidator("json", z.object({
+      guestName: z.string().trim().min(2).max(80),
+      text: z.string().trim().min(1).max(4_000),
+      x: z.number().int().min(0).max(10_000).nullable().optional(),
+      y: z.number().int().min(0).max(10_000).nullable().optional(),
+    })),
+    async (c) => {
+      const { token } = c.req.valid("param");
+      const link = await activeLink(token).catch(() => null);
+      if (!link) return c.json({ error: "expired" }, 404);
+      if (link.role === "viewer") return c.json({ error: "forbidden" }, 403);
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`review-comment:${link.id}:${ip}`, 30, 15 * 60_000);
+      if (!rate.allowed) return c.json({ error: "rate-limit" }, 429);
+      try {
+        const input = c.req.valid("json");
+        const data = await db.insert(reviewComments).values({
+          projectId: link.projectId,
+          shareId: link.id,
+          guestName: input.guestName,
+          text: input.text,
+          x: input.x ?? null,
+          y: input.y ?? null,
+          status: "open",
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        }).returning();
+        return c.json({ data: data[0] }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .patch(
+    "/review/:token/status",
+    zValidator("param", z.object({ token: z.string().min(20).max(200) })),
+    zValidator("json", z.object({
+      guestName: z.string().trim().min(2).max(80),
+      status: z.enum(["changes_requested", "approved"]),
+    })),
+    async (c) => {
+      const { token } = c.req.valid("param");
+      const link = await activeLink(token).catch(() => null);
+      if (!link) return c.json({ error: "expired" }, 404);
+      if (link.role !== "approver") return c.json({ error: "forbidden" }, 403);
+      try {
+        const { guestName, status } = c.req.valid("json");
+        await db.execute(sql`
+          INSERT INTO "project_review_state" ("projectId", "status", "actorName", "updatedAt")
+          VALUES (${link.projectId}, ${status}, ${guestName}, now())
+          ON CONFLICT ("projectId") DO UPDATE
+          SET "status" = EXCLUDED."status", "actorName" = EXCLUDED."actorName",
+              "updatedAt" = now()
+        `);
+        return c.json({ data: { status, actorName: guestName } });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+
+export default app;

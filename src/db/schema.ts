@@ -174,6 +174,121 @@ export const feedback = pgTable("feedback", {
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
 });
 
+// Centro assistenza: ogni richiesta ha uno stato tracciabile e un thread
+// bidirezionale. Il feedback storico resta intatto e può puntare al ticket
+// tramite source/refId, senza migrazioni distruttive.
+export const tickets = pgTable("ticket", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId"),
+  email: text("email"),
+  subject: text("subject").notNull(),
+  category: text("category").notNull().default("altro"),
+  status: text("status").notNull().default("aperto"),
+  priority: text("priority").notNull().default("media"),
+  assigneeId: text("assigneeId"),
+  source: text("source").notNull().default("supporto"),
+  refId: text("refId"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("ticket_user_idx").on(table.userId, table.updatedAt),
+  index("ticket_queue_idx").on(table.status, table.priority, table.updatedAt),
+  uniqueIndex("ticket_source_unique").on(table.source, table.refId),
+]);
+
+export const ticketMessages = pgTable("ticket_message", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  ticketId: text("ticketId").notNull(),
+  authorId: text("authorId"),
+  fromAdmin: boolean("fromAdmin").notNull().default(false),
+  text: text("text").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("ticket_message_idx").on(table.ticketId, table.createdAt),
+]);
+
+// Collaborazione asincrona privata: link revocabili/scadenti, commenti
+// appuntati al canvas, stato di approvazione e versioni recuperabili.
+export const projectShareLinks = pgTable("project_share_link", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull(),
+  userId: text("userId").notNull(),
+  tokenHash: text("tokenHash").notNull().unique(),
+  role: text("role").notNull().default("commenter"),
+  expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  revokedAt: timestamp("revokedAt", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("project_share_project_idx").on(table.projectId, table.createdAt),
+]);
+
+export const reviewComments = pgTable("review_comment", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull(),
+  shareId: text("shareId").notNull(),
+  authorId: text("authorId"),
+  guestName: text("guestName"),
+  text: text("text").notNull(),
+  x: integer("x"), // coordinate normalizzate 0..10000
+  y: integer("y"),
+  pageId: text("pageId"),
+  elementId: text("elementId"),
+  status: text("status").notNull().default("open"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("review_comment_project_idx").on(table.projectId, table.createdAt),
+]);
+
+export const projectReviewStates = pgTable("project_review_state", {
+  projectId: text("projectId").primaryKey(),
+  status: text("status").notNull().default("draft"),
+  actorName: text("actorName"),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+});
+
+export const projectVersions = pgTable("project_version", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  projectId: text("projectId").notNull(),
+  userId: text("userId").notNull(),
+  name: text("name").notNull(),
+  json: text("json").notNull(),
+  width: integer("width").notNull(),
+  height: integer("height").notNull(),
+  thumbnailUrl: text("thumbnailUrl"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("project_version_idx").on(table.projectId, table.createdAt),
+]);
+
+// Guardrail social: blocco/silenzia e segnalazioni su profili/design.
+export const userSafety = pgTable("user_safety", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId").notNull(),
+  targetUserId: text("targetUserId").notNull(),
+  kind: text("kind").notNull(), // block | mute
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("user_safety_unique").on(table.userId, table.targetUserId, table.kind),
+  index("user_safety_target_idx").on(table.targetUserId, table.kind),
+]);
+
+export const socialReports = pgTable("social_report", {
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
+  reporterId: text("reporterId").notNull(),
+  targetType: text("targetType").notNull(), // profile | design
+  targetId: text("targetId").notNull(),
+  reason: text("reason").notNull(),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("social_report_unique").on(table.reporterId, table.targetType, table.targetId),
+  index("social_report_target_idx").on(table.targetType, table.targetId),
+]);
+
 // ── Log attività: chi fa cosa, con orario (Marco 18-19/7) ──
 export const activityLog = pgTable("activity_log", {
   id: text("id")
@@ -300,7 +415,7 @@ export const notifications = pgTable("notification", {
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
   userId: text("userId").notNull(),
-  type: text("type").notNull(), // follow | like | comment | friend_request | friend_accept
+  type: text("type").notNull(), // follow | like | comment | friend_request | friend_accept | support_reply
   actorId: text("actorId"),
   targetId: text("targetId"),
   meta: text("meta"),

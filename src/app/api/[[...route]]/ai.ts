@@ -1,11 +1,28 @@
 import { z } from "zod";
-import { Hono } from "hono";
+import { Context, Hono } from "hono";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
+
+const enforceAiRateLimit = (
+  c: Context,
+  scope: string,
+  limit: number,
+) => {
+  const ip = getClientIp(c.req.raw.headers);
+  const result = consumeRateLimit(`ai:${scope}:${ip}`, limit, 15 * 60_000);
+  c.header("X-RateLimit-Remaining", String(result.remaining));
+  if (result.allowed) return null;
+  c.header("Retry-After", String(result.retryAfter));
+  return c.json(
+    { data: null, error: "rate-limit", retryAfter: result.retryAfter },
+    429,
+  );
+};
 
 // Ripiego gratuito: Space ufficiale FLUX.1-schnell (API Gradio, ZeroGPU).
 // infer(prompt, seed, randomize_seed, width, height, num_inference_steps)
@@ -115,10 +132,12 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        image: z.string(),
+        image: z.string().min(1).max(15_000_000),
       }),
     ),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "remove-bg", 10);
+      if (blocked) return blocked;
       const { image } = c.req.valid("json");
 
       // TODO: migrare a Hugging Face (in corso). Per ora protetto da crash.
@@ -139,10 +158,12 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        prompt: z.string(),
+        prompt: z.string().trim().min(2).max(2_000),
       }),
     ),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "generate-image", 8);
+      if (blocked) return blocked;
       const { prompt } = c.req.valid("json");
 
       const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
@@ -190,11 +211,13 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        prompt: z.string().min(1),
-        kind: z.string().optional(),
+        prompt: z.string().trim().min(1).max(4_000),
+        kind: z.enum(["rewrite"]).optional(),
       }),
     ),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "text", 30);
+      if (blocked) return blocked;
       const { prompt, kind } = c.req.valid("json");
 
       const system =
@@ -217,11 +240,13 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        text: z.string().min(1),
-        target: z.string().min(2), // es. "inglese", "spagnolo"
+        text: z.string().trim().min(1).max(10_000),
+        target: z.string().trim().min(2).max(80), // es. "inglese", "spagnolo"
       }),
     ),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "text", 30);
+      if (blocked) return blocked;
       const { text, target } = c.req.valid("json");
 
       const system =
@@ -240,8 +265,10 @@ const app = new Hono()
   .post(
     "/magic-design",
     verifyAuth(),
-    zValidator("json", z.object({ prompt: z.string().min(2) })),
+    zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "text", 30);
+      if (blocked) return blocked;
       const { prompt } = c.req.valid("json");
 
       const system =
@@ -275,8 +302,10 @@ const app = new Hono()
   .post(
     "/deck-outline",
     verifyAuth(),
-    zValidator("json", z.object({ prompt: z.string().min(2) })),
+    zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "text", 30);
+      if (blocked) return blocked;
       const { prompt } = c.req.valid("json");
 
       const system =
@@ -324,11 +353,13 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        image: z.string(), // URL dell'immagine sorgente
-        mask: z.string(),  // PNG (data URL): bianco = area da rimuovere
+        image: z.string().min(1).max(15_000_000), // URL dell'immagine sorgente
+        mask: z.string().min(1).max(15_000_000),  // PNG (data URL): bianco = area da rimuovere
       }),
     ),
     async (c) => {
+      const blocked = enforceAiRateLimit(c, "magic-eraser", 10);
+      if (blocked) return blocked;
       const { image, mask } = c.req.valid("json");
 
       const token =

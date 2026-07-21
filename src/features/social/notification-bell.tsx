@@ -10,7 +10,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Heart, MessageCircle, UserPlus, Users, Check } from "lucide-react";
+import { Bell, Heart, LifeBuoy, MessageCircle, UserPlus, Users, Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -30,6 +30,7 @@ const ICON: Record<NotifType, typeof Bell> = {
   comment: MessageCircle,
   friend_request: Users,
   friend_accept: Check,
+  support_reply: LifeBuoy,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -37,6 +38,7 @@ const ICON_COLOR: Record<NotifType, string> = {
   comment: "text-violet-500",
   friend_request: "text-amber-500",
   friend_accept: "text-emerald-500",
+  support_reply: "text-primary",
 };
 
 export const NotificationBell = () => {
@@ -112,6 +114,8 @@ export const NotificationBell = () => {
           return t("notif.friend_request", { name });
         case "friend_accept":
           return t("notif.friend_accept", { name });
+        case "support_reply":
+          return t("notif.support_reply", { title });
         default:
           return name;
       }

@@ -1,0 +1,127 @@
+import { sql } from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+
+let supportReady = false;
+let supportPending: Promise<void> | null = null;
+let collaborationReady = false;
+let collaborationPending: Promise<void> | null = null;
+let socialSafetyReady = false;
+let socialSafetyPending: Promise<void> | null = null;
+
+// Le migrazioni SQL restano la fonte ufficiale. Questi bootstrap idempotenti
+// rendono però il rollout serverless autonomo: la prima richiesta autorizzata
+// non dipende da un clic manuale su /admin/migrate.
+export const ensureSupportTables = async (): Promise<void> => {
+  if (supportReady) return;
+  if (supportPending) return supportPending;
+  supportPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "ticket" (
+        "id" text PRIMARY KEY, "userId" text, "email" text,
+        "subject" text NOT NULL, "category" text NOT NULL DEFAULT 'altro',
+        "status" text NOT NULL DEFAULT 'aperto',
+        "priority" text NOT NULL DEFAULT 'media', "assigneeId" text,
+        "source" text NOT NULL DEFAULT 'supporto', "refId" text,
+        "createdAt" timestamp NOT NULL DEFAULT now(),
+        "updatedAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "ticket_message" (
+        "id" text PRIMARY KEY, "ticketId" text NOT NULL, "authorId" text,
+        "fromAdmin" boolean NOT NULL DEFAULT false, "text" text NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "ticket_user_idx" ON "ticket" ("userId", "updatedAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "ticket_queue_idx" ON "ticket" ("status", "priority", "updatedAt")`);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "ticket_source_unique" ON "ticket" ("source", "refId")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "ticket_message_idx" ON "ticket_message" ("ticketId", "createdAt")`);
+    supportReady = true;
+  })();
+  try {
+    await supportPending;
+  } finally {
+    supportPending = null;
+  }
+};
+
+export const ensureCollaborationTables = async (): Promise<void> => {
+  if (collaborationReady) return;
+  if (collaborationPending) return collaborationPending;
+  collaborationPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_share_link" (
+        "id" text PRIMARY KEY, "projectId" text NOT NULL, "userId" text NOT NULL,
+        "tokenHash" text NOT NULL UNIQUE, "role" text NOT NULL DEFAULT 'commenter',
+        "expiresAt" timestamp NOT NULL, "revokedAt" timestamp,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_share_project_idx" ON "project_share_link" ("projectId", "createdAt")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "review_comment" (
+        "id" text PRIMARY KEY, "projectId" text NOT NULL, "shareId" text NOT NULL,
+        "authorId" text, "guestName" text, "text" text NOT NULL,
+        "x" integer, "y" integer, "pageId" text, "elementId" text,
+        "status" text NOT NULL DEFAULT 'open',
+        "createdAt" timestamp NOT NULL DEFAULT now(),
+        "updatedAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "review_comment_project_idx" ON "review_comment" ("projectId", "createdAt")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_review_state" (
+        "projectId" text PRIMARY KEY, "status" text NOT NULL DEFAULT 'draft',
+        "actorName" text, "updatedAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "project_version" (
+        "id" text PRIMARY KEY, "projectId" text NOT NULL, "userId" text NOT NULL,
+        "name" text NOT NULL, "json" text NOT NULL, "width" integer NOT NULL,
+        "height" integer NOT NULL, "thumbnailUrl" text,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "project_version_idx" ON "project_version" ("projectId", "createdAt")`);
+    collaborationReady = true;
+  })();
+  try {
+    await collaborationPending;
+  } finally {
+    collaborationPending = null;
+  }
+};
+
+export const ensureSocialSafetyTables = async (): Promise<void> => {
+  if (socialSafetyReady) return;
+  if (socialSafetyPending) return socialSafetyPending;
+  socialSafetyPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "user_safety" (
+        "id" text PRIMARY KEY, "userId" text NOT NULL,
+        "targetUserId" text NOT NULL, "kind" text NOT NULL,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "user_safety_unique" ON "user_safety" ("userId", "targetUserId", "kind")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "user_safety_target_idx" ON "user_safety" ("targetUserId", "kind")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "social_report" (
+        "id" text PRIMARY KEY, "reporterId" text NOT NULL,
+        "targetType" text NOT NULL, "targetId" text NOT NULL,
+        "reason" text NOT NULL, "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "social_report_unique" ON "social_report" ("reporterId", "targetType", "targetId")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "social_report_target_idx" ON "social_report" ("targetType", "targetId")`);
+    socialSafetyReady = true;
+  })();
+  try {
+    await socialSafetyPending;
+  } finally {
+    socialSafetyPending = null;
+  }
+};

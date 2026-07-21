@@ -323,7 +323,14 @@ senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
 ⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
 "letti"; risposta diretta via email dal pannello (dopo SMTP).
 
-### 🎫 SISTEMA DI TICKETING / SUPPORTO (richiesta Marco 20/7) — ⬜ DA FARE
+### 🎫 SISTEMA DI TICKETING / SUPPORTO (richiesta Marco 20/7) — ✅ V1 COMPLETA (21/7)
+**Realizzato senza cancellare il vecchio feedback:** tabelle ticket e
+ticket_message, migrazione idempotente e bootstrap serverless automatico;
+pagina utente /support, coda professionale /admin/tickets, filtri,
+priorità/categoria/stato, thread bidirezionale, risposta admin, notifica in
+campanella ed email quando SMTP è disponibile. Feedback e report social
+diventano ticket; la tabella feedback e la moderazione preesistenti restano
+intatte. Test end-to-end permanente incluso.
 Un centro assistenza VERO per gestire e **rispondere** a problemi e segnalazioni,
 non solo leggerli. Si innesta su ciò che esiste già: tabella `feedback`, coda
 `comment_report`, notifiche (campanella), ruoli admin/superuser, pannello /admin.
@@ -475,34 +482,40 @@ pubblicato), tempo al primo risultato, percentuale pubblicata, uso-come-modello,
 ritorno D1/D7/D30, errori di salvataggio/export, crash editor, segnalazioni per
 100 contenuti, tempo di risposta ticket. Dati aggregati e minimizzati.
 
-**Guardrail necessari perché il social aiuti davvero la crescita:** verifica
-email, rate limit/anti-spam, blocca e silenzia utenti, report anche sui design e
-profili (non solo commenti), controllo privacy/minori, licenza di remix chiara,
-feed con qualità/diversità e non solo popolarità, strumenti admin e ticketing.
+**Guardrail perché il social aiuti davvero la crescita:** ✅ rate limit
+anti-spam sulle mutazioni; ✅ blocco e silenziamento utenti; ✅ report su profili,
+design e commenti instradati nel ticketing; ✅ strumenti admin e ticketing con
+risposta tracciata. Restano ⬜ verifica email, ⬜ controllo privacy/minori,
+⬜ licenza di remix chiara e ⬜ feed con qualità/diversità oltre la popolarità.
 
 **Azioni di crescita senza pubblicità:** profili e design indicizzabili, link
 ricchi, inviti personali, badge beta discreto, onboarding che porta al primo
 design, challenge settimanali, raccolte curate, creator della settimana,
 template remixabili con attribuzione e richiesta feedback dentro il prodotto.
 
-### 🤝 COLLABORAZIONE PROFESSIONALE — DISTINTA DAL SOCIAL, DA COSTRUIRE
+### 🤝 COLLABORAZIONE PROFESSIONALE — 🟡 NUCLEO ASINCRONO COMPLETO (21/7)
 **Chiarimento inventario:** oggi sono presenti commenti sui design PUBBLICI,
 amicizie, messaggi privati, note di progetto e activity log. Questo è un social
 completo, ma NON equivale ancora alla collaborazione privata su un progetto:
 mancano accessi per progetto, ruoli, commenti ancorati al canvas, approvazione,
 versioni condivise e co-editing.
 
-**C1 — Condivisione privata e ruoli (priorità alta):** invito via link/email;
-ruoli proprietario/editor/commentatore/sola lettura; revoca accesso; link con
-scadenza; progetto sempre privato per default; audit degli accessi.
+**🟡 C1 — Condivisione privata e ruoli:** link privati crittograficamente
+casuali (nel DB vive solo l'hash), ruoli sola lettura/commentatore/approvatore,
+scadenza 1-90 giorni e revoca; progetto sempre privato. Gestione proprietario
+in /collaboration/<projectId>. Restano nel backlog inviti email nominativi e
+ruolo editor sul progetto.
 
-**C2 — Revisione e approvazione:** commenti appuntati a pagina/elemento/coordinate,
-thread e menzioni, risolvi/riapri, stato bozza → in revisione → modifiche richieste
-→ approvato, approvazione cliente anche da link senza editor completo.
+**✅ C2 — Revisione e approvazione:** pagina cliente /review/<token> senza
+editor/account, commenti appuntati con coordinate normalizzate, risolvi/riapri,
+stato bozza → in revisione → modifiche richieste → approvato. Thread e
+approvazione gestibili dal proprietario. Menzioni/pagine/elementId restano
+estensioni future (campi dati già predisposti).
 
-**C3 — Versioni professionali:** snapshot nominati e automatici, autore/orario,
-anteprima e ripristino, confronto visuale, activity log leggibile, protezione da
-sovrascrittura e recupero autosave/crash.
+**✅ C3 — Versioni professionali V1:** snapshot automatico a ogni revisione,
+autore/orario/dimensioni, elenco e ripristino; prima del ripristino viene
+salvata un'altra versione, quindi l'operazione è reversibile. Restano confronto
+visuale e snapshot nominati manualmente.
 
 **C4 — Tempo reale (dopo C1-C3):** presenza, cursori, selezioni, editing
 concorrente e risoluzione conflitti. Non partire dal multiplayer: prima permessi,

@@ -7,7 +7,8 @@ export type NotifType =
   | "like"
   | "comment"
   | "friend_request"
-  | "friend_accept";
+  | "friend_accept"
+  | "support_reply";
 
 export interface Notification {
   id: string;
@@ -56,6 +57,9 @@ export async function markAllRead(): Promise<void> {
 // dove porta il click di una notifica: like/commento → il design; follow e
 // amicizia → il profilo di chi ha agito.
 export function notifLink(n: Notification): string {
+  if (n.type === "support_reply") {
+    return n.targetId ? `/support?ticket=${encodeURIComponent(n.targetId)}` : "/support";
+  }
   if (n.type === "like" || n.type === "comment") {
     return n.targetId ? `/d/${n.targetId}` : "/gallery";
   }

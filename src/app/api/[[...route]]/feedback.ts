@@ -7,11 +7,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
+import { sql } from "drizzle-orm";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { feedback } from "@/db/schema";
 import { sendEmail } from "@/lib/send-email";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { ensureSupportTables } from "@/db/ensure-product-tables";
 
 const app = new Hono().post(
   "/",
@@ -24,7 +27,21 @@ const app = new Hono().post(
     }),
   ),
   async (c) => {
-    const { message, email, page } = c.req.valid("json");
+    const ip = getClientIp(c.req.raw.headers);
+    const rate = consumeRateLimit(`feedback:${ip}`, 5, 10 * 60_000);
+    c.header("X-RateLimit-Remaining", String(rate.remaining));
+    if (!rate.allowed) {
+      c.header("Retry-After", String(rate.retryAfter));
+      return c.json(
+        { error: "rate-limit", retryAfter: rate.retryAfter },
+        429,
+      );
+    }
+
+    const valid = c.req.valid("json");
+    const message = valid.message.trim();
+    const email = valid.email?.trim().toLowerCase();
+    const page = valid.page?.trim();
     // utente loggato se c'è, ma il feedback è aperto a tutti
     let userId: string | null = null;
     try {
@@ -34,9 +51,12 @@ const app = new Hono().post(
 
     let stored = false;
     let mailed = false;
+    let ticketId: string | null = null;
+    const feedbackId = crypto.randomUUID();
 
     try {
       await db.insert(feedback).values({
+        id: feedbackId,
         userId,
         email: email || null,
         message,
@@ -45,6 +65,42 @@ const app = new Hono().post(
       });
       stored = true;
     } catch {}
+
+    // Ogni feedback alimenta anche il centro assistenza. La tabella feedback
+    // resta per compatibilità/analitica: nessun dato storico viene cancellato.
+    try {
+      await ensureSupportTables();
+      const lower = message.toLowerCase();
+      const category = /bug|errore|non funziona|problema|crash/.test(lower)
+        ? "bug"
+        : /account|profilo|password|accesso|login/.test(lower)
+          ? "account"
+          : "suggerimento";
+      ticketId = crypto.randomUUID();
+      const messageId = crypto.randomUUID();
+      const now = new Date();
+      const subject = message.split(/\r?\n/)[0]!.slice(0, 120);
+      await db.execute(sql`
+        WITH new_ticket AS (
+          INSERT INTO "ticket"
+            ("id", "userId", "email", "subject", "category", "status",
+             "priority", "source", "refId", "createdAt", "updatedAt")
+          VALUES (${ticketId}, ${userId}, ${email || null}, ${subject},
+                  ${category}, 'aperto',
+                  ${category === "account" ? "alta" : "media"},
+                  'feedback', ${feedbackId}, ${now}, ${now})
+          RETURNING "id"
+        )
+        INSERT INTO "ticket_message"
+          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
+        SELECT ${messageId}, new_ticket."id", ${userId}, false,
+               ${message}, ${now}
+        FROM new_ticket
+      `);
+      stored = true;
+    } catch {
+      ticketId = null;
+    }
 
     try {
       await sendEmail({
@@ -62,7 +118,7 @@ const app = new Hono().post(
     if (!stored && !mailed) {
       return c.json({ error: "unavailable" }, 503);
     }
-    return c.json({ ok: true, stored, mailed });
+    return c.json({ ok: true, stored, mailed, ticketId });
   },
 );
 

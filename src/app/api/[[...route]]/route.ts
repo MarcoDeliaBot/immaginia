@@ -13,6 +13,9 @@ import activity from "./activity";
 import admin from "./admin";
 import notes from "./notes";
 import social from "./social";
+import tickets from "./tickets";
+import collaboration from "./collaboration";
+import health from "./health";
 
 import authConfig from "@/auth.config";
 
@@ -48,7 +51,10 @@ const routes = app
   .route("/activity", activity)
   .route("/admin", admin)
   .route("/notes", notes)
-  .route("/social", social);
+  .route("/social", social)
+  .route("/tickets", tickets)
+  .route("/collaboration", collaboration)
+  .route("/health", health);
 
 export const GET = handle(app);
 export const POST = handle(app);

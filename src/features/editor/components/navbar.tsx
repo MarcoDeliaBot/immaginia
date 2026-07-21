@@ -25,6 +25,7 @@ import {
   Redo2,
   Play,
   Share2,
+  Users,
   Undo2,
   Upload
 } from "lucide-react";
@@ -181,6 +182,34 @@ export const Navbar = ({
   const [name, setName] = useState(defaultName ?? t("dash.untitled"));
   // Modalità presentatore (V2): PNG delle pagine → overlay a schermo intero
   const [presenterImages, setPresenterImages] = useState<string[] | null>(null);
+  const [sharing, setSharing] = useState(false);
+
+  const copyReviewLink = async () => {
+    if (id === "demo") {
+      await navigator.clipboard?.writeText(window.location.href);
+      toast.success(t("share.copied"));
+      return;
+    }
+    setSharing(true);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(id)}/links`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role: "approver", expiresDays: 14 }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      const json = await response.json();
+      await navigator.clipboard?.writeText(json.url);
+      toast.success(t("review.linkCreated"));
+    } catch {
+      toast.error(t("review.linkError"));
+    } finally {
+      setSharing(false);
+    }
+  };
 
   const onPresent = async () => {
     if (!editor) return;
@@ -512,17 +541,20 @@ export const Navbar = ({
             <DropdownMenuContent align="end" className="min-w-[15rem]">
               <DropdownMenuItem
                 data-testid="share-copy-link"
-                onClick={() => {
-                  navigator.clipboard?.writeText(window.location.href);
-                  toast.success(t("share.copied"));
-                }}
+                disabled={sharing}
+                onClick={() => void copyReviewLink()}
               >
-                <Link2 className="size-4 mr-2" /> {t("navbar.copyLink")}
+                {sharing ? <Loader className="size-4 mr-2 animate-spin" /> : <Link2 className="size-4 mr-2" />} {t("navbar.copyLink")}
               </DropdownMenuItem>
               {/* In /demo non c'è un progetto vero da pubblicare */}
               {id !== "demo" && (
                 <>
                   <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => router.push(`/collaboration/${id}`)}
+                  >
+                    <Users className="size-4 mr-2" /> {t("collab.manage")}
+                  </DropdownMenuItem>
                   <DropdownMenuItem
                     data-testid="navbar-publish"
                     onClick={() => publishDesign.mutate(id)}

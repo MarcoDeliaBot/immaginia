@@ -74,9 +74,10 @@ export const SidebarRoutes = () => {
           onClick={() => setFeedbackOpen(true)}
         />
         <SidebarItem
-          href="mailto:info@immaginia.com"
+          href="/support"
           icon={MessageCircleQuestion}
           label={t("dash.support")}
+          isActive={pathname === "/support"}
         />
       </div>
 

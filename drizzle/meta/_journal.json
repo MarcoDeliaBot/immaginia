@@ -15,6 +15,27 @@
       "when": 1784636051501,
       "tag": "0001_security_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1784637233949,
+      "tag": "0002_ambiguous_human_robot",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1784637773726,
+      "tag": "0003_fancy_blue_marvel",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1784638717008,
+      "tag": "0004_premium_midnight",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,211 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
+import {
+  Check,
+  Clock3,
+  Copy,
+  ExternalLink,
+  History,
+  Link2,
+  Loader2,
+  MessageSquare,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Users,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+
+type ShareLink = {
+  id: string;
+  role: string;
+  expiresAt: string;
+  revokedAt: string | null;
+  createdAt: string;
+};
+type ReviewComment = {
+  id: string;
+  guestName: string | null;
+  text: string;
+  x: number | null;
+  y: number | null;
+  status: string;
+  createdAt: string;
+};
+type Version = {
+  id: string;
+  name: string;
+  width: number;
+  height: number;
+  createdAt: string;
+};
+type CollaborationData = {
+  project: { id: string; name: string };
+  links: ShareLink[];
+  comments: ReviewComment[];
+  versions: Version[];
+  review: { status: string; actorName?: string | null; updatedAt?: string };
+};
+
+export const CollaborationClient = () => {
+  const { t, lang } = useI18n();
+  const router = useRouter();
+  const { projectId } = useParams<{ projectId: string }>();
+  const [data, setData] = useState<CollaborationData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [role, setRole] = useState("approver");
+  const [days, setDays] = useState(14);
+
+  const date = useCallback((value: string) =>
+    new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value)), [lang]);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetch(`/api/collaboration/projects/${encodeURIComponent(projectId)}`);
+      if (!response.ok) throw new Error();
+      setData(await response.json());
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setLoading(false);
+    }
+  }, [projectId, t]);
+
+  useEffect(() => void load(), [load]);
+
+  const createLink = async () => {
+    setBusy("create");
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/links`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role, expiresDays: days }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      const json = await response.json();
+      await navigator.clipboard?.writeText(json.url);
+      toast.success(t("review.linkCreated"));
+      await load();
+    } catch {
+      toast.error(t("review.linkError"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const revoke = async (id: string) => {
+    setBusy(id);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/links/${encodeURIComponent(id)}`,
+        { method: "DELETE" },
+      );
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const toggleComment = async (comment: ReviewComment) => {
+    setBusy(comment.id);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/comments/${encodeURIComponent(comment.id)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: comment.status === "open" ? "resolved" : "open" }),
+        },
+      );
+      if (!response.ok) throw new Error();
+      await load();
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const restore = async (version: Version) => {
+    if (!window.confirm(t("collab.restoreConfirm"))) return;
+    setBusy(version.id);
+    try {
+      const response = await fetch(
+        `/api/collaboration/projects/${encodeURIComponent(projectId)}/versions/${encodeURIComponent(version.id)}/restore`,
+        { method: "POST" },
+      );
+      if (!response.ok) throw new Error();
+      toast.success(t("collab.restored"));
+      router.push(`/editor/${projectId}`);
+    } catch {
+      toast.error(t("collab.error"));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  if (loading && !data) return <div className="grid min-h-[500px] place-items-center"><Loader2 className="size-7 animate-spin" /></div>;
+  if (!data) return null;
+  const activeLinks = data.links.filter((link) => !link.revokedAt && new Date(link.expiresAt) > new Date());
+  const openComments = data.comments.filter((comment) => comment.status === "open").length;
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-7 pb-12">
+      <header className="flex flex-wrap items-start gap-4">
+        <div className="mr-auto">
+          <h1 className="flex items-center gap-3 text-3xl font-bold"><Users className="size-8 text-primary" />{t("collab.title")}</h1>
+          <p className="mt-2 text-muted-foreground">{data.project.name} · {t("collab.subtitle")}</p>
+        </div>
+        <button onClick={() => void load()} className="grid size-11 place-items-center rounded-xl border bg-white" aria-label={t("review.refresh")}><RefreshCw className="size-4" /></button>
+        <Link href={`/editor/${projectId}`} className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white">{t("collab.openEditor")}<ExternalLink className="size-4" /></Link>
+      </header>
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border bg-white p-5"><ShieldCheck className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.reviewState")}</p><p className="mt-1 text-lg font-bold">{data.review.status.replaceAll("_", " ")}</p>{data.review.actorName && <p className="text-xs text-muted-foreground">{data.review.actorName}</p>}</div>
+        <div className="rounded-2xl border bg-white p-5"><Link2 className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.activeLinks")}</p><p className="mt-1 text-2xl font-bold">{activeLinks.length}</p></div>
+        <div className="rounded-2xl border bg-white p-5"><MessageSquare className="mb-3 size-5 text-primary" /><p className="text-sm text-muted-foreground">{t("collab.openComments")}</p><p className="mt-1 text-2xl font-bold">{openComments}</p></div>
+      </section>
+
+      <section className="space-y-4 rounded-2xl border bg-white p-5 md:p-6">
+        <div><h2 className="flex items-center gap-2 text-xl font-bold"><Link2 className="size-5 text-primary" />{t("collab.privateLinks")}</h2><p className="mt-1 text-sm text-muted-foreground">{t("collab.privateLinksDesc")}</p></div>
+        <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]">
+          <select value={role} onChange={(e) => setRole(e.target.value)} className="h-11 rounded-xl border bg-white px-3"><option value="viewer">{t("collab.role.viewer")}</option><option value="commenter">{t("collab.role.commenter")}</option><option value="approver">{t("collab.role.approver")}</option></select>
+          <select value={days} onChange={(e) => setDays(Number(e.target.value))} className="h-11 rounded-xl border bg-white px-3"><option value={7}>7 {t("collab.days")}</option><option value={14}>14 {t("collab.days")}</option><option value={30}>30 {t("collab.days")}</option><option value={90}>90 {t("collab.days")}</option></select>
+          <button data-testid="collab-create-link" onClick={() => void createLink()} disabled={busy === "create"} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white disabled:opacity-50">{busy === "create" ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}{t("collab.createCopy")}</button>
+        </div>
+        {data.links.length > 0 && <ul className="divide-y rounded-xl border">{data.links.map((link) => {
+          const active = !link.revokedAt && new Date(link.expiresAt) > new Date();
+          return <li key={link.id} className="flex flex-wrap items-center gap-3 p-3 text-sm"><span className={cn("size-2 rounded-full", active ? "bg-emerald-500" : "bg-slate-300")} /><span className="font-medium">{t(`collab.role.${link.role}` as any)}</span><span className="text-muted-foreground"><Clock3 className="mr-1 inline size-3.5" />{date(link.expiresAt)}</span><span className="ml-auto text-xs text-muted-foreground">{active ? t("collab.active") : t("collab.inactive")}</span>{active && <button aria-label={t("collab.revoke")} disabled={busy === link.id} onClick={() => void revoke(link.id)} className="grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-50"><Trash2 className="size-4" /></button>}</li>;
+        })}</ul>}
+      </section>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-4 rounded-2xl border bg-white p-5 md:p-6">
+          <h2 className="flex items-center gap-2 text-xl font-bold"><MessageSquare className="size-5 text-primary" />{t("collab.comments")}</h2>
+          {data.comments.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : <ul className="space-y-2">{data.comments.map((comment) => <li key={comment.id} className={cn("rounded-xl border p-3", comment.status === "resolved" && "opacity-60")}><div className="flex items-center gap-2"><strong className="text-sm">{comment.guestName || t("review.guest")}</strong>{comment.x !== null && <span className="text-xs text-violet-600">● {t("collab.pinned")}</span>}<time className="ml-auto text-[11px] text-muted-foreground">{date(comment.createdAt)}</time></div><p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{comment.text}</p><button disabled={busy === comment.id} onClick={() => void toggleComment(comment)} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">{comment.status === "open" ? <Check className="size-3.5" /> : <RotateCcw className="size-3.5" />}{t(comment.status === "open" ? "collab.resolve" : "collab.reopen")}</button></li>)}</ul>}
+        </section>
+
+        <section className="space-y-4 rounded-2xl border bg-white p-5 md:p-6">
+          <h2 className="flex items-center gap-2 text-xl font-bold"><History className="size-5 text-primary" />{t("collab.versions")}</h2>
+          <p className="text-sm text-muted-foreground">{t("collab.versionsDesc")}</p>
+          {data.versions.length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">{t("collab.noVersions")}</p> : <ul className="divide-y rounded-xl border">{data.versions.map((version) => <li key={version.id} className="flex items-center gap-3 p-3"><History className="size-4 text-muted-foreground" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{version.name}</p><p className="text-xs text-muted-foreground">{version.width} × {version.height} · {date(version.createdAt)}</p></div><button disabled={busy === version.id} onClick={() => void restore(version)} className="inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium"><RotateCcw className="size-3.5" />{t("collab.restore")}</button></li>)}</ul>}
+        </section>
+      </div>
+    </div>
+  );
+};

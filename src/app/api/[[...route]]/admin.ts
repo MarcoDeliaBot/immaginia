@@ -16,12 +16,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
-import { desc, sql } from "drizzle-orm";
+import { asc, desc, eq, sql } from "drizzle-orm";
 import { getAuthUser } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
-import { activityLog, feedback, projects, users } from "@/db/schema";
+import {
+  activityLog,
+  feedback,
+  projects,
+  ticketMessages,
+  tickets,
+  users,
+} from "@/db/schema";
+import { sendEmail } from "@/lib/send-email";
+import { ensureSupportTables } from "@/db/ensure-product-tables";
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -133,6 +142,49 @@ const app = new Hono()
       await db.execute(sql`
         CREATE UNIQUE INDEX IF NOT EXISTS "user_handle_unique"
         ON "user" (lower("handle")) WHERE "handle" IS NOT NULL
+      `);
+      // v15 (21/7): centro assistenza con coda e thread bidirezionale.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "ticket" (
+          "id" text PRIMARY KEY,
+          "userId" text,
+          "email" text,
+          "subject" text NOT NULL,
+          "category" text NOT NULL DEFAULT 'altro',
+          "status" text NOT NULL DEFAULT 'aperto',
+          "priority" text NOT NULL DEFAULT 'media',
+          "assigneeId" text,
+          "source" text NOT NULL DEFAULT 'supporto',
+          "refId" text,
+          "createdAt" timestamp NOT NULL DEFAULT now(),
+          "updatedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "ticket_message" (
+          "id" text PRIMARY KEY,
+          "ticketId" text NOT NULL,
+          "authorId" text,
+          "fromAdmin" boolean NOT NULL DEFAULT false,
+          "text" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "ticket_user_idx"
+        ON "ticket" ("userId", "updatedAt")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "ticket_queue_idx"
+        ON "ticket" ("status", "priority", "updatedAt")
+      `);
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "ticket_source_unique"
+        ON "ticket" ("source", "refId")
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "ticket_message_idx"
+        ON "ticket_message" ("ticketId", "createdAt")
       `);
       // Email univoca senza distinzione maiuscole/minuscole: evita account
       // duplicati e chiude la race tra due registrazioni contemporanee.
@@ -324,10 +376,98 @@ const app = new Hono()
       await db.execute(sql`
         ALTER TABLE "public_design" ADD COLUMN IF NOT EXISTS "tags" text
       `);
+      // v16 (21/7): collaborazione privata, revisione e versioni.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "project_share_link" (
+          "id" text PRIMARY KEY,
+          "projectId" text NOT NULL,
+          "userId" text NOT NULL,
+          "tokenHash" text NOT NULL UNIQUE,
+          "role" text NOT NULL DEFAULT 'commenter',
+          "expiresAt" timestamp NOT NULL,
+          "revokedAt" timestamp,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "project_share_project_idx"
+        ON "project_share_link" ("projectId", "createdAt")
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "review_comment" (
+          "id" text PRIMARY KEY,
+          "projectId" text NOT NULL,
+          "shareId" text NOT NULL,
+          "authorId" text,
+          "guestName" text,
+          "text" text NOT NULL,
+          "x" integer,
+          "y" integer,
+          "pageId" text,
+          "elementId" text,
+          "status" text NOT NULL DEFAULT 'open',
+          "createdAt" timestamp NOT NULL DEFAULT now(),
+          "updatedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "review_comment_project_idx"
+        ON "review_comment" ("projectId", "createdAt")
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "project_review_state" (
+          "projectId" text PRIMARY KEY,
+          "status" text NOT NULL DEFAULT 'draft',
+          "actorName" text,
+          "updatedAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "project_version" (
+          "id" text PRIMARY KEY,
+          "projectId" text NOT NULL,
+          "userId" text NOT NULL,
+          "name" text NOT NULL,
+          "json" text NOT NULL,
+          "width" integer NOT NULL,
+          "height" integer NOT NULL,
+          "thumbnailUrl" text,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`
+        CREATE INDEX IF NOT EXISTS "project_version_idx"
+        ON "project_version" ("projectId", "createdAt")
+      `);
+      // v17 (21/7): blocca/silenzia e report su profili/design.
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "user_safety" (
+          "id" text PRIMARY KEY, "userId" text NOT NULL,
+          "targetUserId" text NOT NULL, "kind" text NOT NULL,
+          "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "user_safety_unique"
+        ON "user_safety" ("userId", "targetUserId", "kind")`);
+      await db.execute(sql`CREATE INDEX IF NOT EXISTS "user_safety_target_idx"
+        ON "user_safety" ("targetUserId", "kind")`);
+      await db.execute(sql`
+        CREATE TABLE IF NOT EXISTS "social_report" (
+          "id" text PRIMARY KEY, "reporterId" text NOT NULL,
+          "targetType" text NOT NULL, "targetId" text NOT NULL,
+          "reason" text NOT NULL, "createdAt" timestamp NOT NULL DEFAULT now()
+        )
+      `);
+      await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "social_report_unique"
+        ON "social_report" ("reporterId", "targetType", "targetId")`);
+      await db.execute(sql`CREATE INDEX IF NOT EXISTS "social_report_target_idx"
+        ON "social_report" ("targetType", "targetId")`);
       return c.json({
         ok: true,
         tables: [
           "feedback",
+          "ticket",
+          "ticket_message",
           "activity_log",
           "user.createdAt",
           "user.role+seed",
@@ -346,6 +486,12 @@ const app = new Hono()
           "collection_item",
           "message",
           "public_design.tags",
+          "project_share_link",
+          "review_comment",
+          "project_review_state",
+          "project_version",
+          "user_safety",
+          "social_report",
         ],
       });
     } catch (e) {
@@ -640,6 +786,156 @@ const app = new Hono()
   )
   // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
   // API (né degradabile né assegnabile): vive solo nel seed della migrate.
+  // Ticketing: coda, dettaglio, presa in carico e risposta.
+  .get("/tickets", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      await ensureSupportTables();
+      const r: any = await db.execute(sql`
+        SELECT t.*,
+               u."name" AS "userName", u."email" AS "userEmail",
+               a."name" AS "assigneeName",
+               count(m."id")::int AS "messageCount"
+        FROM "ticket" t
+        LEFT JOIN "user" u ON u."id" = t."userId"
+        LEFT JOIN "user" a ON a."id" = t."assigneeId"
+        LEFT JOIN "ticket_message" m ON m."ticketId" = t."id"
+        GROUP BY t."id", u."name", u."email", a."name"
+        ORDER BY
+          CASE t."status"
+            WHEN 'aperto' THEN 0 WHEN 'in_lavorazione' THEN 1
+            WHEN 'risolto' THEN 2 ELSE 3 END,
+          CASE t."priority"
+            WHEN 'alta' THEN 0 WHEN 'media' THEN 1 ELSE 2 END,
+          t."updatedAt" DESC
+        LIMIT 500
+      `);
+      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as any[] });
+    } catch (e) {
+      return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
+    }
+  })
+  .get(
+    "/tickets/:id",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      try {
+        await ensureSupportTables();
+        const data = await db.select().from(tickets).where(eq(tickets.id, id)).limit(1);
+        if (!data[0]) return c.json({ error: "not-found" }, 404);
+        const messages = await db
+          .select()
+          .from(ticketMessages)
+          .where(eq(ticketMessages.ticketId, id))
+          .orderBy(asc(ticketMessages.createdAt));
+        return c.json({ data: data[0], messages });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .patch(
+    "/tickets/:id",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    zValidator(
+      "json",
+      z.object({
+        status: z.enum(["aperto", "in_lavorazione", "risolto", "chiuso"]).optional(),
+        priority: z.enum(["bassa", "media", "alta"]).optional(),
+        category: z.enum(["bug", "suggerimento", "segnalazione", "account", "altro"]).optional(),
+        assigneeId: z.string().max(100).nullable().optional(),
+      }),
+    ),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const input = c.req.valid("json");
+      try {
+        await ensureSupportTables();
+        const data = await db
+          .update(tickets)
+          .set({ ...input, updatedAt: new Date() })
+          .where(eq(tickets.id, id))
+          .returning();
+        if (!data[0]) return c.json({ error: "not-found" }, 404);
+        return c.json({ data: data[0] });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  .post(
+    "/tickets/:id/messages",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ text: z.string().trim().min(1).max(8_000) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const { text } = c.req.valid("json");
+      try {
+        await ensureSupportTables();
+        const found = await db.select().from(tickets).where(eq(tickets.id, id)).limit(1);
+        const ticket = found[0];
+        if (!ticket) return c.json({ error: "not-found" }, 404);
+
+        let actorId: string | null = null;
+        try {
+          const auth = await getAuthUser(c);
+          actorId = (auth as any)?.token?.id ?? null;
+        } catch {}
+        const now = new Date();
+        const data = await db
+          .insert(ticketMessages)
+          .values({ ticketId: id, authorId: actorId, fromAdmin: true, text, createdAt: now })
+          .returning();
+        await db
+          .update(tickets)
+          .set({
+            status: ticket.status === "chiuso" ? "chiuso" : "in_lavorazione",
+            assigneeId: ticket.assigneeId ?? actorId,
+            updatedAt: now,
+          })
+          .where(eq(tickets.id, id));
+
+        if (ticket.userId) {
+          try {
+            await db.execute(sql`
+              INSERT INTO "notification"
+                ("id", "userId", "type", "actorId", "targetId", "meta")
+              VALUES (${crypto.randomUUID()}, ${ticket.userId}, 'support_reply',
+                      ${actorId}, ${id}, ${ticket.subject})
+            `);
+          } catch {}
+        }
+
+        let recipient = ticket.email;
+        if (!recipient && ticket.userId) {
+          const owner = await db
+            .select({ email: users.email })
+            .from(users)
+            .where(eq(users.id, ticket.userId))
+            .limit(1);
+          recipient = owner[0]?.email ?? null;
+        }
+        if (recipient) {
+          const baseUrl =
+            process.env.AUTH_URL ||
+            process.env.NEXTAUTH_URL ||
+            new URL(c.req.url).origin;
+          void sendEmail({
+            to: recipient,
+            subject: `Immaginia — risposta: ${ticket.subject}`,
+            text: `${text}\n\nApri il ticket: ${baseUrl}/support?ticket=${encodeURIComponent(id)}`,
+          });
+        }
+        return c.json({ data: data[0] }, 201);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
   .post(
     "/set-role",
     zValidator(

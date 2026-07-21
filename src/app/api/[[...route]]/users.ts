@@ -51,10 +51,17 @@ const app = new Hono()
       const { email: rawEmail } = c.req.valid("json");
       const email = rawEmail.trim().toLowerCase();
 
-      const query = await db
-        .select()
-        .from(users)
-        .where(sql`lower(${users.email}) = ${email}`);
+      let query: (typeof users.$inferSelect)[];
+      try {
+        query = await db
+          .select()
+          .from(users)
+          .where(sql`lower(${users.email}) = ${email}`);
+      } catch {
+        // Errore controllato e identico per qualunque email: nessuna
+        // enumerazione account e nessuna eccezione non gestita nei log.
+        return c.json({ error: "unavailable" }, 503);
+      }
       const user = query[0];
 
       // Risposta identica se l'utente non esiste o è solo-OAuth:

@@ -5,8 +5,13 @@ import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
+import {
+  ensureSocialSafetyTables,
+  ensureSupportTables,
+} from "@/db/ensure-product-tables";
 import { projects } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
+import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IMMAGINIA SOCIAL — Fase S1 (20/7). La "vetrina": profili pubblici e galleria.
@@ -29,6 +34,50 @@ const optionalUserId = async (c: any): Promise<string | null> => {
     return (auth as any)?.token?.id ?? null;
   } catch {
     return null;
+  }
+};
+
+const safetyBetween = async (me: string | null, target: string) => {
+  if (!me || me === target) {
+    return { blockedByMe: false, mutedByMe: false, blockedMe: false };
+  }
+  try {
+    await ensureSocialSafetyTables();
+    const r: any = await db.execute(sql`
+      SELECT "userId", "targetUserId", "kind" FROM "user_safety"
+      WHERE ("userId" = ${me} AND "targetUserId" = ${target})
+         OR ("userId" = ${target} AND "targetUserId" = ${me} AND "kind" = 'block')
+    `);
+    const rows = rowsOf(r);
+    return {
+      blockedByMe: rows.some((x) => x.userId === me && x.kind === "block"),
+      mutedByMe: rows.some((x) => x.userId === me && x.kind === "mute"),
+      blockedMe: rows.some((x) => x.userId === target && x.kind === "block"),
+    };
+  } catch {
+    return { blockedByMe: false, mutedByMe: false, blockedMe: false };
+  }
+};
+
+const isBlocked = async (a: string, b: string) => {
+  const safety = await safetyBetween(a, b);
+  return safety.blockedByMe || safety.blockedMe;
+};
+
+const filterHiddenAuthors = async (rows: any[], me: string | null) => {
+  if (!me || !rows.length) return rows;
+  try {
+    await ensureSocialSafetyTables();
+    const result: any = await db.execute(sql`
+      SELECT CASE WHEN "userId" = ${me} THEN "targetUserId" ELSE "userId" END AS "id"
+      FROM "user_safety"
+      WHERE ("userId" = ${me} AND "kind" IN ('block', 'mute'))
+         OR ("targetUserId" = ${me} AND "kind" = 'block')
+    `);
+    const hidden = new Set(rowsOf(result).map((item) => item.id));
+    return rows.filter((item) => !hidden.has(item.ownerId ?? item.userId));
+  } catch {
+    return rows;
   }
 };
 
@@ -280,7 +329,21 @@ const friendInfo = async (
   }
 };
 
+// Guardrail gratuito contro automazioni e spam su tutte le mutazioni social.
+// Le letture pubbliche restano libere e indicizzabili.
 const app = new Hono()
+  .use("*", async (c, next) => {
+    if (["POST", "PATCH", "DELETE"].includes(c.req.method)) {
+      const ip = getClientIp(c.req.raw.headers);
+      const rate = consumeRateLimit(`social-write:${ip}`, 120, 15 * 60_000);
+      c.header("X-RateLimit-Remaining", String(rate.remaining));
+      if (!rate.allowed) {
+        c.header("Retry-After", String(rate.retryAfter));
+        return c.json({ error: "rate-limit", retryAfter: rate.retryAfter }, 429);
+      }
+    }
+    await next();
+  })
   // ── Galleria pubblica (Esplora) — con RICERCA (q) e CATEGORIE (kind, S4) ──
   .get(
     "/explore",
@@ -325,6 +388,7 @@ const app = new Hono()
         const r: any = await db.execute(sql`
           SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
                  pd."width", pd."height", pd."likeCount",
+                 pd."userId" AS "ownerId",
                  u."name" AS "authorName", u."image" AS "authorImage",
                  u."handle" AS "authorHandle"
           FROM "public_design" pd
@@ -333,9 +397,9 @@ const app = new Hono()
           ORDER BY ${order}
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = lightThumbs(
-          await markLiked(rowsOf(r), await optionalUserId(c)),
-        );
+        const me = await optionalUserId(c);
+        const visible = await filterHiddenAuthors(rowsOf(r), me);
+        const data = lightThumbs(await markLiked(visible, me));
         return c.json({
           data,
           nextPage: data.length === limit ? page + 1 : null,
@@ -366,6 +430,7 @@ const app = new Hono()
         const r: any = await db.execute(sql`
           SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
                  pd."width", pd."height", pd."likeCount",
+                 pd."userId" AS "ownerId",
                  u."name" AS "authorName", u."image" AS "authorImage",
                  u."handle" AS "authorHandle",
                  COUNT(dl."id")::int AS "weekLikes"
@@ -380,9 +445,9 @@ const app = new Hono()
           ORDER BY "weekLikes" DESC, pd."likeCount" DESC, pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = lightThumbs(
-          await markLiked(rowsOf(r), await optionalUserId(c)),
-        );
+        const me = await optionalUserId(c);
+        const visible = await filterHiddenAuthors(rowsOf(r), me);
+        const data = lightThumbs(await markLiked(visible, me));
         // generatedAt: quando è stata calcolata la classifica (utile in UI) e
         // insieme prova che la risposta è DINAMICA (cambia a ogni chiamata).
         return c.json({
@@ -414,6 +479,7 @@ const app = new Hono()
         const r: any = await db.execute(sql`
           SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
                  pd."width", pd."height", pd."likeCount",
+                 pd."userId" AS "ownerId",
                  u."name" AS "authorName", u."image" AS "authorImage",
                  u."handle" AS "authorHandle"
           FROM "public_design" pd
@@ -423,7 +489,8 @@ const app = new Hono()
           ORDER BY pd."publishedAt" DESC
           LIMIT ${limit} OFFSET ${(page - 1) * limit}
         `);
-        const data = lightThumbs(await markLiked(rowsOf(r), me));
+        const visible = await filterHiddenAuthors(rowsOf(r), me);
+        const data = lightThumbs(await markLiked(visible, me));
         return c.json({ data, nextPage: data.length === limit ? page + 1 : null });
       } catch {
         return c.json({ data: [], nextPage: null });
@@ -459,7 +526,11 @@ const app = new Hono()
         `);
 
         const meId = await optionalUserId(c);
-        const designs = lightThumbs(await markLiked(rowsOf(dr), meId));
+        const safety = await safetyBetween(meId, user.id);
+        if (safety.blockedMe) return c.json({ error: "not-found" }, 404);
+        const designs = safety.blockedByMe || safety.mutedByMe
+          ? []
+          : lightThumbs(await markLiked(rowsOf(dr), meId));
         const follow = await followStats(user.id, meId);
         const friend = await friendInfo(user.id, meId);
         return c.json({
@@ -471,6 +542,8 @@ const app = new Hono()
             country: user.country,
             website: user.website,
             publicEmail: user.publicEmail,
+            blockedByMe: safety.blockedByMe,
+            mutedByMe: safety.mutedByMe,
             links,
             ...follow,
             ...friend,
@@ -584,13 +657,16 @@ const app = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       try {
+        const owner = await publicDesignOwner("projectId", projectId);
+        if (owner && await isBlocked(id, owner.userId)) {
+          return c.json({ error: "blocked" }, 403);
+        }
         await db.execute(sql`
           INSERT INTO "design_like" ("id", "userId", "projectId")
           VALUES (${crypto.randomUUID()}, ${id}, ${projectId})
           ON CONFLICT ("userId", "projectId") DO NOTHING
         `);
         const likeCount = await recount(projectId);
-        const owner = await publicDesignOwner("projectId", projectId);
         if (owner)
           await notify({
             userId: owner.userId,
@@ -647,6 +723,7 @@ app.post(
     const target = await userIdByHandle(handle);
     if (!target) return c.json({ error: "not-found" }, 404);
     if (target === me) return c.json({ error: "self" }, 400);
+    if (await isBlocked(me, target)) return c.json({ error: "blocked" }, 403);
     try {
       await db.execute(sql`
         INSERT INTO "follow" ("id", "followerId", "followingId")
@@ -704,6 +781,7 @@ app.post(
     const target = await userIdByHandle(handle);
     if (!target) return c.json({ error: "not-found" }, 404);
     if (target === me) return c.json({ error: "self" }, 400);
+    if (await isBlocked(me, target)) return c.json({ error: "blocked" }, 403);
     try {
       const rr: any = await db.execute(sql`
         SELECT "id", "requesterId", "status" FROM "friendship"
@@ -803,6 +881,9 @@ app.get(
       const row = rowsOf(r)[0];
       if (!row) return c.json({ error: "not-found" }, 404);
       const meId = await optionalUserId(c);
+      if (meId && await isBlocked(meId, row.ownerId)) {
+        return c.json({ error: "not-found" }, 404);
+      }
       const [enriched] = lightThumbs(await withTags(await markLiked([row], meId)));
       const { ownerId, ...rest } = enriched;
       const design = { ...rest, mine: !!meId && meId === ownerId };
@@ -898,7 +979,8 @@ app.get(
         WHERE c."designId" = ${designId}
         ORDER BY c."createdAt" DESC LIMIT 100
       `);
-      const comments = rowsOf(r).map((x) => ({ ...x, mine: !!meId && x.userId === meId }));
+      const visible = await filterHiddenAuthors(rowsOf(r), meId);
+      const comments = visible.map((x) => ({ ...x, mine: !!meId && x.userId === meId }));
       return c.json({ comments });
     } catch {
       return c.json({ comments: [] });
@@ -918,6 +1000,10 @@ app.post(
     const { designId } = c.req.valid("param");
     const text = c.req.valid("json").text.trim();
     try {
+      const owner = await publicDesignOwner("id", designId);
+      if (owner && await isBlocked(me, owner.userId)) {
+        return c.json({ error: "blocked" }, 403);
+      }
       const recent: any = await db.execute(sql`
         SELECT count(*)::int AS n FROM "design_comment"
         WHERE "userId" = ${me}
@@ -941,7 +1027,6 @@ app.post(
       `);
       const comment = { ...(rowsOf(r)[0] ?? {}), mine: true };
       logActivity(me, "comment.add", designId, text.slice(0, 60));
-      const owner = await publicDesignOwner("id", designId);
       if (owner)
         await notify({
           userId: owner.userId,
@@ -993,6 +1078,33 @@ app.post(
         VALUES (${crypto.randomUUID()}, ${commentId}, ${me})
         ON CONFLICT ("commentId", "userId") DO NOTHING
       `);
+      // Una sola pratica di moderazione per commento, anche se lo segnalano
+      // più persone. La coda storica comment_report resta intatta.
+      try {
+        await ensureSupportTables();
+        await db.execute(sql`
+          WITH created AS (
+          INSERT INTO "ticket"
+            ("id", "userId", "subject", "category", "status", "priority",
+             "source", "refId", "createdAt", "updatedAt")
+          SELECT ${crypto.randomUUID()}, ${me},
+                 left('Commento segnalato: ' || c."text", 160),
+                 'segnalazione', 'aperto', 'alta', 'report', c."id", now(), now()
+          FROM "design_comment" c
+          WHERE c."id" = ${commentId}
+          ON CONFLICT ("source", "refId") DO NOTHING
+          RETURNING "id"
+        )
+        INSERT INTO "ticket_message"
+          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
+        SELECT ${crypto.randomUUID()}, created."id", ${me}, false,
+               'Segnalazione ricevuta dalla moderazione social.', now()
+          FROM created
+        `);
+      } catch {
+        // Compatibilità durante il rollout: la segnalazione principale è già
+        // salvata anche se la nuova tabella ticket non è ancora migrata.
+      }
       return c.json({ ok: true, reported: true });
     } catch {
       return c.json({ error: "unavailable" }, 503);
@@ -1314,6 +1426,9 @@ app.get(
     const target = await userIdByHandle(handle);
     if (!target) return c.json({ error: "not-found" }, 404);
     try {
+      if (await isBlocked(me, target)) {
+        return c.json({ messages: [], friend: false, other: null, blocked: true });
+      }
       const ur: any = await db.execute(sql`
         SELECT "name", "handle", "image" FROM "user" WHERE "id" = ${target} LIMIT 1
       `);
@@ -1359,6 +1474,7 @@ app.post(
     const target = await userIdByHandle(handle);
     if (!target) return c.json({ error: "not-found" }, 404);
     if (target === me) return c.json({ error: "self" }, 400);
+    if (await isBlocked(me, target)) return c.json({ error: "blocked" }, 403);
     if (!(await areFriends(me, target))) {
       return c.json({ error: "not-friends" }, 403);
     }
@@ -1382,6 +1498,139 @@ app.post(
         ok: true,
         message: { id, text, mine: true, createdAt: new Date().toISOString() },
       });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+// Sicurezza personale: blocca o silenzia un profilo. Il blocco interrompe
+// follow/amicizia e impedisce nuove interazioni in entrambe le direzioni.
+app.post(
+  "/safety/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  zValidator("json", z.object({ kind: z.enum(["block", "mute"]) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const handle = c.req.valid("param").handle.toLowerCase().trim();
+    const target = await userIdByHandle(handle);
+    if (!target) return c.json({ error: "not-found" }, 404);
+    if (target === me) return c.json({ error: "self" }, 400);
+    const { kind } = c.req.valid("json");
+    try {
+      await ensureSocialSafetyTables();
+      await db.execute(sql`
+        INSERT INTO "user_safety" ("id", "userId", "targetUserId", "kind")
+        VALUES (${crypto.randomUUID()}, ${me}, ${target}, ${kind})
+        ON CONFLICT ("userId", "targetUserId", "kind") DO NOTHING
+      `);
+      if (kind === "block") {
+        await Promise.all([
+          db.execute(sql`DELETE FROM "follow"
+            WHERE ("followerId" = ${me} AND "followingId" = ${target})
+               OR ("followerId" = ${target} AND "followingId" = ${me})`),
+          db.execute(sql`DELETE FROM "friendship"
+            WHERE ("requesterId" = ${me} AND "addresseeId" = ${target})
+               OR ("requesterId" = ${target} AND "addresseeId" = ${me})`),
+        ]);
+      }
+      logActivity(me, `user.${kind}`, target, handle);
+      return c.json({ ok: true, kind, active: true });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.delete(
+  "/safety/:handle",
+  verifyAuth(),
+  zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+  zValidator("query", z.object({ kind: z.enum(["block", "mute"]) })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const target = await userIdByHandle(c.req.valid("param").handle.toLowerCase().trim());
+    if (!target) return c.json({ error: "not-found" }, 404);
+    try {
+      await ensureSocialSafetyTables();
+      await db.execute(sql`DELETE FROM "user_safety"
+        WHERE "userId" = ${me} AND "targetUserId" = ${target}
+          AND "kind" = ${c.req.valid("query").kind}`);
+      return c.json({ ok: true, active: false });
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+  },
+);
+
+app.get("/safety", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ error: "Unauthorized" }, 401);
+  try {
+    await ensureSocialSafetyTables();
+    const r: any = await db.execute(sql`
+      SELECT s."id", s."kind", s."createdAt",
+             u."name", u."handle", u."image"
+      FROM "user_safety" s
+      JOIN "user" u ON u."id" = s."targetUserId"
+      WHERE s."userId" = ${me}
+      ORDER BY s."createdAt" DESC
+    `);
+    return c.json({ data: rowsOf(r) });
+  } catch {
+    return c.json({ data: [] });
+  }
+});
+
+// Segnalazioni di profili e design: tracciate e inoltrate automaticamente
+// alla stessa coda ticket usata dal supporto.
+app.post(
+  "/report",
+  verifyAuth(),
+  zValidator("json", z.object({
+    targetType: z.enum(["profile", "design"]),
+    targetId: z.string().trim().min(1).max(100),
+    reason: z.enum(["spam", "harassment", "inappropriate", "impersonation", "copyright", "other"]),
+    details: z.string().trim().max(1_000).optional(),
+  })),
+  async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const input = c.req.valid("json");
+    try {
+      await Promise.all([ensureSocialSafetyTables(), ensureSupportTables()]);
+      const reportId = crypto.randomUUID();
+      const inserted: any = await db.execute(sql`
+        INSERT INTO "social_report"
+          ("id", "reporterId", "targetType", "targetId", "reason")
+        VALUES (${reportId}, ${me}, ${input.targetType}, ${input.targetId}, ${input.reason})
+        ON CONFLICT ("reporterId", "targetType", "targetId") DO NOTHING
+        RETURNING "id"
+      `);
+      if (!rowsOf(inserted).length) return c.json({ ok: true, reported: true });
+
+      const subject = `${input.targetType === "profile" ? "Profilo" : "Design"} segnalato: ${input.targetId}`;
+      const ticketId = crypto.randomUUID();
+      const ticketResult: any = await db.execute(sql`
+        INSERT INTO "ticket"
+          ("id", "userId", "subject", "category", "status", "priority",
+           "source", "refId", "createdAt", "updatedAt")
+        VALUES (${ticketId}, ${me}, ${subject}, 'segnalazione', 'aperto', 'alta',
+                ${"social-" + input.targetType}, ${input.targetId}, now(), now())
+        ON CONFLICT ("source", "refId") DO UPDATE SET "updatedAt" = now()
+        RETURNING "id"
+      `);
+      const actualTicketId = rowsOf(ticketResult)[0]?.id ?? ticketId;
+      await db.execute(sql`
+        INSERT INTO "ticket_message"
+          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt")
+        VALUES (${crypto.randomUUID()}, ${actualTicketId}, ${me}, false,
+                ${`Motivo: ${input.reason}\n${input.details ?? ""}`.trim()}, now())
+      `);
+      return c.json({ ok: true, reported: true });
     } catch {
       return c.json({ error: "unavailable" }, 503);
     }

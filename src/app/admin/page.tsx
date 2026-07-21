@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Activity,
   BarChart3,
@@ -18,6 +19,7 @@ import {
   ChevronDown,
   FolderKanban,
   KeyRound,
+  LifeBuoy,
   LogOut,
   MessageSquareText,
   RefreshCw,
@@ -441,6 +443,12 @@ const AdminPage = () => {
             Immaginia — pannello di controllo
           </h1>
           <div className="flex items-center gap-2">
+            <Link
+              href="/admin/tickets"
+              className="flex h-11 items-center gap-2 rounded-xl border bg-white px-4 text-[15px] font-medium hover:border-primary/50"
+            >
+              <LifeBuoy className="size-4" /> Ticket
+            </Link>
             <button
               type="button"
               onClick={() => void load(key)}
