@@ -1266,4 +1266,5 @@ export const sl: Record<TranslationKey, string> = {
   "video.capTop": "Zgoraj",
   "video.capCenter": "Sredina",
   "video.capBottom": "Spodaj",
+  "video.duplicate": "Podvoji",
 };

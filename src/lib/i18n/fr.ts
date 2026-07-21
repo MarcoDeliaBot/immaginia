@@ -1263,4 +1263,5 @@ export const fr: Record<TranslationKey, string> = {
   "video.capTop": "Haut",
   "video.capCenter": "Centre",
   "video.capBottom": "Bas",
+  "video.duplicate": "Dupliquer",
 };

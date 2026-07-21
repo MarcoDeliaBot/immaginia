@@ -1266,4 +1266,5 @@ export const fi: Record<TranslationKey, string> = {
   "video.capTop": "Ylhäällä",
   "video.capCenter": "Keskellä",
   "video.capBottom": "Alhaalla",
+  "video.duplicate": "Monista",
 };

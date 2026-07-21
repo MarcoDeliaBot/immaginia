@@ -1266,4 +1266,5 @@ export const hr: Record<TranslationKey, string> = {
   "video.capTop": "Gore",
   "video.capCenter": "Sredina",
   "video.capBottom": "Dolje",
+  "video.duplicate": "Dupliciraj",
 };

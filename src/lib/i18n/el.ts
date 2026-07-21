@@ -1266,4 +1266,5 @@ export const el: Record<TranslationKey, string> = {
   "video.capTop": "Πάνω",
   "video.capCenter": "Κέντρο",
   "video.capBottom": "Κάτω",
+  "video.duplicate": "Διπλασιασμός",
 };

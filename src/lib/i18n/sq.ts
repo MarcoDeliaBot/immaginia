@@ -1263,4 +1263,5 @@ export const sq: Record<TranslationKey, string> = {
   "video.capTop": "Lart",
   "video.capCenter": "Qendër",
   "video.capBottom": "Poshtë",
+  "video.duplicate": "Dyfisho",
 };

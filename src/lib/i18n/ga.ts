@@ -1266,4 +1266,5 @@ export const ga: Record<TranslationKey, string> = {
   "video.capTop": "Barr",
   "video.capCenter": "Lár",
   "video.capBottom": "Bun",
+  "video.duplicate": "Dúblíodh",
 };

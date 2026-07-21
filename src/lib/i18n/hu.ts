@@ -1266,4 +1266,5 @@ export const hu: Record<TranslationKey, string> = {
   "video.capTop": "Fent",
   "video.capCenter": "Közép",
   "video.capBottom": "Lent",
+  "video.duplicate": "Másolat",
 };

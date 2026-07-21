@@ -1266,4 +1266,5 @@ export const lv: Record<TranslationKey, string> = {
   "video.capTop": "Augšā",
   "video.capCenter": "Centrā",
   "video.capBottom": "Apakšā",
+  "video.duplicate": "Dublēt",
 };

@@ -25,6 +25,7 @@ import {
   FileAudio,
   ImagePlus,
   Loader2,
+  Copy,
   Pause,
   Play,
   Plus,
@@ -485,6 +486,16 @@ export default function VideoStudioPage() {
   const setMusicVolume = (v: number) => {
     setMusic((prev) => (prev ? { ...prev, volume: v } : prev));
     if (musicRef.current) musicRef.current.volume = v;
+  };
+  const duplicateClip = (id: string) => {
+    setClips((prev) => {
+      const i = prev.findIndex((c) => c.id === id);
+      if (i === -1) return prev;
+      const copy: Clip = { ...prev[i], id: uid() };
+      const next = [...prev];
+      next.splice(i + 1, 0, copy);
+      return next;
+    });
   };
   const moveClip = (id: string, dir: -1 | 1) => {
     setClips((prev) => {
@@ -1206,6 +1217,15 @@ export default function VideoStudioPage() {
                     onClick={(e) => { e.stopPropagation(); moveClip(c.id, 1); }}
                   >
                     <ChevronRight className="size-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    title={t("video.duplicate")}
+                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    data-testid="clip-duplicate"
+                    onClick={(e) => { e.stopPropagation(); duplicateClip(c.id); }}
+                  >
+                    <Copy className="size-3.5" />
                   </button>
                   <button
                     type="button"

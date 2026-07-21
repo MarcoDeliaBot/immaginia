@@ -40,6 +40,8 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   **Export senza font nel core**: il testo è rasterizzato in un PNG trasparente
   (`captionPng`) e sovrimpresso in ffmpeg con `overlay` (fallback: senza testo).
   `data-caption` sulla clip. Test esteso a 26/26.
+- ✅ **A7 · DUPLICA clip** — bottone copia nelle azioni rapide della clip: inserisce
+  una copia (stessi effetti) subito dopo. Test esteso a 27/27.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

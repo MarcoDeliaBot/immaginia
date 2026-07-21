@@ -1266,4 +1266,5 @@ export const cs: Record<TranslationKey, string> = {
   "video.capTop": "Nahoře",
   "video.capCenter": "Střed",
   "video.capBottom": "Dole",
+  "video.duplicate": "Duplikovat",
 };

@@ -1265,6 +1265,7 @@ export const en = {
   "video.capTop": "Top",
   "video.capCenter": "Center",
   "video.capBottom": "Bottom",
+  "video.duplicate": "Duplicate",
 } as const;
 
 export type TranslationKey = keyof typeof en;

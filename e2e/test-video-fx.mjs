@@ -205,6 +205,20 @@ try {
     { timeout: 8_000 },
   );
   check(true, "il toggle Muto silenzia l'audio della clip video");
+
+  // 12) DUPLICA clip: il totale aumenta di uno
+  const beforeCount = await pg.locator('[data-testid="video-clip"]').count();
+  await vClip.hover();
+  await vClip.locator('[data-testid="clip-duplicate"]').click();
+  await pg.waitForFunction(
+    (n) => document.querySelectorAll('[data-testid="video-clip"]').length === n + 1,
+    beforeCount,
+    { timeout: 8_000 },
+  );
+  check(
+    (await pg.locator('[data-testid="video-clip"]').count()) === beforeCount + 1,
+    "duplicando una clip il totale aumenta di 1",
+  );
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

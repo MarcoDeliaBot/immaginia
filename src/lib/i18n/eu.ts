@@ -1266,4 +1266,5 @@ export const eu: Record<TranslationKey, string> = {
   "video.capTop": "Goian",
   "video.capCenter": "Erdian",
   "video.capBottom": "Behean",
+  "video.duplicate": "Bikoiztu",
 };
