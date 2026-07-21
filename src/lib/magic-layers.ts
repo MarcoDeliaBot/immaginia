@@ -29,6 +29,60 @@ export interface MagicLayersResult {
   blocks: MagicLayerBlock[];
 }
 
+export interface RawOcrBlock {
+  text: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  conf: number;
+}
+
+// ── CANCELLO DI QUALITÀ OCR (21/7, poster fotografico di Marco) ─────────────
+// Sulle FOTO tesseract inventa blocchi spazzatura ("a. LY i # PR j l: 5 Ci #",
+// confidenza ~40, box grande quasi quanto l'immagine) che col vecchio filtro
+// debole (conf>30) passavano — e il rammendo dello sfondo SPALMAVA l'intera
+// immagine in una sfumatura. Regola d'oro: MEGLIO nessuna scritta che una
+// scritta inventata che danneggia l'immagine. Regole:
+//   1. confidenza ≥ 60 (il testo vero sta di solito a 70-95);
+//   2. almeno METÀ delle parole deve essere "vera" (≥2 caratteri
+//      alfanumerici e quasi solo quelli — niente "#", "l:", "j");
+//   3. un singolo blocco non può coprire più del 50% dell'area né più del
+//      60% dell'altezza (i titoli grandi delle grafiche social arrivano al
+//      40-50%: LEGITTIMI; "un paragrafo = quasi tutta l'immagine" no);
+//   4. se i blocchi sopravvissuti coprono sommati oltre il 60% dell'immagine,
+//      l'OCR sta delirando: si scarta TUTTO (niente estrazione testo).
+export function filterOcrBlocks(
+  blocks: RawOcrBlock[],
+  nw: number,
+  nh: number,
+): RawOcrBlock[] {
+  const wordOk = (w: string) => {
+    // lettere latine (con accenti) e cifre: l'OCR carica ita+eng, quindi il
+    // testo vero è sempre in questo alfabeto
+    const alnum = w.replace(/[^A-Za-z0-9À-ÖØ-öø-ÿ]/g, "");
+    return alnum.length >= 2 && alnum.length / Math.max(1, w.length) >= 0.6;
+  };
+  const textOk = (t: string) => {
+    const words = t.split(/\s+/).filter(Boolean);
+    if (!words.length) return false;
+    return words.filter(wordOk).length / words.length >= 0.5;
+  };
+  const out = blocks.filter(
+    (b) =>
+      b.text.trim().length >= 2 &&
+      b.conf >= 60 &&
+      b.w > 4 &&
+      b.h > 4 &&
+      b.w * b.h <= nw * nh * 0.5 &&
+      b.h <= nh * 0.6 &&
+      textOk(b.text.trim()),
+  );
+  const totalArea = out.reduce((s, b) => s + b.w * b.h, 0);
+  if (totalArea > nw * nh * 0.6) return [];
+  return out;
+}
+
 function loadImageEl(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -225,26 +279,28 @@ export async function decomposeFlatImage(
     fromFlat(data?.words) ||
     fromBlocks();
 
-  const rawBlocks = raw
-    .map((b) => ({
-      text: (b?.text ?? "").trim(),
-      x: b?.bbox?.x0 ?? 0,
-      y: b?.bbox?.y0 ?? 0,
-      w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
-      h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
-      conf: b?.confidence ?? 100,
-    }))
-    .filter((b) => b.text && b.w > 4 && b.h > 4 && b.conf > 30);
+  const candidates: RawOcrBlock[] = raw.map((b) => ({
+    text: (b?.text ?? "").trim(),
+    x: b?.bbox?.x0 ?? 0,
+    y: b?.bbox?.y0 ?? 0,
+    w: (b?.bbox?.x1 ?? 0) - (b?.bbox?.x0 ?? 0),
+    h: (b?.bbox?.y1 ?? 0) - (b?.bbox?.y0 ?? 0),
+    conf: b?.confidence ?? 100,
+  }));
 
-  if (!rawBlocks.length) return null;
-
-  onStatus?.("Ricostruisco lo sfondo sotto al testo…");
   const imgEl =
     element && (element.naturalWidth || 0) > 0
       ? element
       : await loadImageEl(src);
   const nw = imgEl.naturalWidth || imgEl.width;
   const nh = imgEl.naturalHeight || imgEl.height;
+
+  // il cancello di qualità DEVE stare prima di ogni modifica ai pixel:
+  // un blocco inventato non tocca mai l'immagine
+  const rawBlocks = filterOcrBlocks(candidates, nw, nh);
+  if (!rawBlocks.length) return null;
+
+  onStatus?.("Ricostruisco lo sfondo sotto al testo…");
 
   const canvas = document.createElement("canvas");
   canvas.width = nw;

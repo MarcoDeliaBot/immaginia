@@ -572,6 +572,69 @@ check(
   await ctx.close();
 }
 
+// ══ 11) CANCELLO QUALITÀ OCR: il caso ESATTO del poster di Marco (21/7) ══
+// Un blocco spazzatura enorme spalmava l'intera immagine. Ora: mai più.
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.waitForFunction(() => Boolean(window.__mlGate), undefined, { timeout: 15_000 });
+  const r = await pg.evaluate(() => {
+    const nw = 800;
+    const nh = 1200;
+    const gate = window.__mlGate;
+    // 1) il blocco spazzatura del poster: testo inventato + box quasi totale
+    const garbage = gate(
+      [{ text: "a. LY i # PR j l: 5 Ci #", x: 10, y: 10, w: 760, h: 1100, conf: 45 }],
+      nw,
+      nh,
+    );
+    // 2) testo VERO ma box impossibile (copre quasi tutto): scartato
+    const hugeReal = gate(
+      [{ text: "IMMAGINIA STUDIO CREATIVO", x: 0, y: 0, w: 780, h: 1150, conf: 90 }],
+      nw,
+      nh,
+    );
+    // 3) blocchi puliti e sensati: PASSANO
+    const clean = gate(
+      [
+        { text: "IMMAGINIA", x: 90, y: 60, w: 620, h: 90, conf: 91 },
+        { text: "studio creativo", x: 260, y: 170, w: 280, h: 40, conf: 84 },
+        { text: "345 886 8533", x: 120, y: 900, w: 380, h: 60, conf: 88 },
+      ],
+      nw,
+      nh,
+    );
+    // 4) parole finte a bassa densità alfanumerica: scartate anche se piccole
+    const junkWords = gate(
+      [{ text: "# l: j ~ ^ ..", x: 60, y: 60, w: 200, h: 40, conf: 75 }],
+      nw,
+      nh,
+    );
+    // 5) tanti blocchi "veri" che sommati coprono oltre metà immagine → tutto scartato
+    const floodOut = gate(
+      [
+        { text: "TESTO UNO", x: 0, y: 0, w: 700, h: 300, conf: 90 },
+        { text: "TESTO DUE", x: 0, y: 350, w: 700, h: 300, conf: 90 },
+        { text: "TESTO TRE", x: 0, y: 700, w: 700, h: 300, conf: 90 },
+      ],
+      nw,
+      nh,
+    );
+    return {
+      garbage: garbage.length,
+      hugeReal: hugeReal.length,
+      clean: clean.length,
+      junkWords: junkWords.length,
+      floodOut: floodOut.length,
+    };
+  });
+  check(r.garbage === 0, "gate: il blocco spazzatura del poster è SCARTATO");
+  check(r.hugeReal === 0, "gate: un box grande quasi come l'immagine è scartato anche con testo vero");
+  check(r.clean === 3, "gate: i blocchi puliti passano tutti e 3");
+  check(r.junkWords === 0, "gate: parole finte (#, l:, j) scartate anche se piccole");
+  check(r.floodOut === 0, "gate: OCR che 'vede testo ovunque' → nessuna estrazione");
+  await ctx.close();
+}
+
 await browser.close();
 
 if (failures.length) {

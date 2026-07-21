@@ -375,6 +375,10 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
       import("@/lib/remove-bg")
         .then((m) => ((window as any).__removeBg = m.removeBackground))
         .catch(() => {});
+      // hook di test cancello qualità OCR (fix "poster spalmato" 21/7)
+      import("@/lib/magic-layers")
+        .then((m) => ((window as any).__mlGate = m.filterOcrBlocks))
+        .catch(() => {});
     }
   }, [editor]);
 

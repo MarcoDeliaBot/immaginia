@@ -3587,3 +3587,41 @@ in coda → conferma; dopo il PATCH confermato (mock 200) → di nuovo niente; e
 il flush fa partire davvero il salvataggio. **4/4**. Suite completa verde
 (editor 7+32+9+3+8+4, Social+legali; un flake transitorio del leaderboard in
 catena, verde alla riesecuzione singola e in catena), lint 0 warning, build ok.
+
+## Fatto (21/7, centotreesima) — TERZO FIX DAL LIVE: cancello qualità OCR
+Marco ha collaudato i Livelli Magici su un poster FOTOGRAFICO difficile
+(donna in giacca su montagne innevate + scritte IMMAGINIA sovrapposte):
+risultato "un disastro" — sfondo interamente SPALMATO in una sfumatura, un
+solo textbox gigante di spazzatura ("a. LY i # PR j l: 5 Ci #", corpo 845!),
+nessun soggetto. Catena del disastro ricostruita dallo screenshot:
+1. tesseract sulla FOTO ha inventato un blocco spazzatura grande quasi
+   quanto l'intera immagine (conf ~45);
+2. il vecchio filtro debole (conf>30) l'ha fatto passare;
+3. il diffusionFill ha "rammendato" quel box → immagine INTERA distrutta;
+4. lo scontorno è girato sulla poltiglia → niente soggetto.
+UN blocco cattivo ha avvelenato tutto il flusso.
+
+Fix — `filterOcrBlocks` in magic-layers.ts (vale per i Livelli Magici E per
+"Testo in livelli", che aveva lo stesso buco). Regola d'oro: MEGLIO nessuna
+scritta che una scritta inventata che danneggia l'immagine. Cancello:
+1. confidenza ≥ 60 (testo vero: 70-95);
+2. ≥ metà delle parole "vere" (≥2 caratteri alfanumerici, niente "#" "l:");
+3. singolo blocco ≤ 50% dell'area e ≤ 60% dell'altezza (i titoli grandi
+   delle grafiche social arrivano al 40-50%: LEGITTIMI — tarato col test
+   reale, i primi tetti 30/40% bocciavano il flusso OCR genuino);
+4. blocchi sommati > 60% dell'immagine → l'OCR delira → niente estrazione.
+Il cancello sta PRIMA di ogni modifica ai pixel: un blocco inventato non
+tocca mai l'immagine. Hook di test `__mlGate`.
+
+Test: sezione nuova con il caso ESATTO del poster (blocco spazzatura →
+scartato; box enorme con testo vero → scartato; 3 blocchi puliti → passano;
+parole finte piccole → scartate; "testo ovunque" → nessuna estrazione) +
+flusso OCR reale ancora verde. Livelli Magici **37/37**; suite completa verde
+(flake transitorio del chain social — collections stavolta — verde da solo e
+alla riesecuzione; da tenere d'occhio, forse serve un warm-up nel CI).
+
+Sul poster di Marco ora l'esito atteso: niente più distruzione; soggetto
+(donna) scontornato dal MODNet sull'immagine INTEGRA; scritte pulite estratte
+solo se lette con fiducia ≥60 (quelle sovrapposte alla persona probabilmente
+restano nell'immagine: onesto limite di tesseract sul testo stilizzato →
+la strada per la parità piena con Canva è l'OCR V2 PaddleOCR già in roadmap).

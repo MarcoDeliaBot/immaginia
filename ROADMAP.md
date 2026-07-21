@@ -200,9 +200,13 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   scritte) e **sfondo ricostruito** senza né scritte né soggetto. Degradazione
   elegante (un motore che fallisce non blocca gli altri), guardia qualità
   sulla matte (mai più il "doppione invisibile"), tutti i livelli creati
-  selezionati alla fine, un solo undo. E2E **32/32** incluso il flusso VERO
-  offline (OCR reale). ⬜ V3: staccare anche ICONE/frecce come livelli
-  (SlimSAM/connected-components) per la parità piena con Canva.
+  selezionati alla fine, un solo undo. E2E **37/37** incluso il flusso VERO
+  offline (OCR reale). ✅ **Cancello qualità OCR (21/7, dal poster
+  fotografico di Marco)**: i blocchi inventati da tesseract sulle foto non
+  possono più toccare i pixel (conf≥60, parole vere, tetti d'area) — mai più
+  lo "sfondo spalmato". ⬜ V3 per la parità piena con Canva: staccare anche
+  ICONE/frecce (SlimSAM/connected-components) e **OCR V2 PaddleOCR** per le
+  scritte stilizzate/sovrapposte che tesseract non legge.
 - ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
   gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
   🔶 traduzione da validare sul live (in sandbox niente chiavi)
