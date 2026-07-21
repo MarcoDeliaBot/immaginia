@@ -3402,3 +3402,30 @@ RISULTATO: `npm run check` verde (typecheck, lint 0 warning, build); intera
 suite E2E di produzione verde — Social **8+9+11+13+13 + legali**, editor
 **7/7 + 10/10** — nessuna regressione. Con queste pagine, l'URL Privacy per la
 verifica OAuth di Google è pronto (vedi LANCIO.md §4).
+
+## Fatto (20/7, novantasettesima) — RIFINITURE LIVELLI MAGICI
+Quattro rifiniture, tre di correttezza + una di scoperta:
+1. **Ritaglio supportato**: `replaceWithLayers` ora eredita anche
+   width/height/cropX/cropY dell'originale. I due livelli (immagini a
+   dimensione naturale piena) mostrano ESATTAMENTE la stessa regione,
+   allineati pixel-per-pixel. Prima su un'immagine ritagliata i livelli
+   uscivano a dimensione piena, sballati. (Meglio che rifiutare: ora funziona.)
+2. **Selezione robusta**: lo scontorno dura secondi; se nel frattempo l'utente
+   selezionava un altro oggetto, la vecchia versione sostituiva quello
+   sbagliato (o usciva zitta mentre il toast diceva "Fatto"). Ora il bersaglio
+   viene CATTURATO al clic e passato esplicitamente; se è stato eliminato,
+   errore onesto invece di falso successo.
+3. **Undo pulito (1 passo)**: gli autosave intermedi di useCanvasEvents
+   (object:added/removed) generavano ~4 voci di storia per una sola
+   scomposizione → servivano più Ctrl+Z e si vedevano stati a metà. Ora la
+   coppia remove+add+add è racchiusa fra `skipSave`/`pageTransitionRef` (esposto
+   `skipSave` da useHistory) e si salva UNA volta: **un solo annulla ripristina
+   l'immagine originale unica**.
+4. **Coach-mark primo uso**: alla prima immagine selezionata un puntino viola
+   pulsa sul bottone Livelli Magici in toolbar per farlo scoprire; sparisce per
+   sempre dopo il primo clic (localStorage `immaginia.ml.seen`).
+
+E2E ampliato: da 10 a **21 verifiche** (ritaglio, target esplicito, undo in un
+passo, coach-mark). Suite completa verde contro il server di produzione:
+editor **7/7 + 21/21**, Social **8+9+11+13+13 + legali** — nessuna regressione.
+`npm run check` verde (typecheck, lint 0 warning, build).

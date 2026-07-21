@@ -9,7 +9,9 @@ import { chromium } from "playwright";
 // selezionata e apre il pannello.
 
 const failures = [];
+let total = 0;
 const check = (condition, message) => {
+  total += 1;
   console.log(condition ? "  OK" : "  FAIL", message);
   if (!condition) failures.push(message);
 };
@@ -19,6 +21,32 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],
 });
+
+// crea una pagina /demo pronta (editor su window.__ed), con i mock minimi.
+// Contesto nuovo = localStorage pulito (serve al test del coach-mark).
+const newEditorPage = async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const pg = await ctx.newPage();
+  await pg.route("**/api/auth/session**", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        user: { id: "e2e", name: "T", email: "e@t.local" },
+        expires: "2027-01-01T00:00:00Z",
+      }),
+    }),
+  );
+  await pg.route("**/api/subscriptions/**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { active: true, beta: true } }) }),
+  );
+  await pg.route("**/api/admin/me**", (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
+  );
+  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
+  return { ctx, pg };
+};
 const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
 
 await page.route("**/api/auth/session**", (route) =>
@@ -197,6 +225,175 @@ check(
   "il Soggetto è impilato sopra lo Sfondo",
 );
 
+// ══ 5) RITAGLIO: i due livelli ereditano lo stesso crop (allineati) ══
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.evaluate(async () => {
+    const make = (c, w = 80, h = 60) => {
+      const v = document.createElement("canvas");
+      v.width = w;
+      v.height = h;
+      const x = v.getContext("2d");
+      x.fillStyle = c;
+      x.fillRect(0, 0, w, h);
+      return v.toDataURL("image/png");
+    };
+    const ed = window.__ed;
+    ed.addImage(make("#EF4444"));
+    await new Promise((r) => setTimeout(r, 450));
+    const img = ed.canvas.getActiveObject();
+    img.set({ cropX: 12, cropY: 9, width: 40, height: 30 });
+    ed.canvas.renderAll();
+    window.__g = { cropX: 12, cropY: 9, width: 40, height: 30 };
+    ed.replaceWithLayers(make("#2563EB"), make("#22C55E"), img);
+    await new Promise((r) => setTimeout(r, 450));
+  });
+  const r = await pg.evaluate(() => {
+    const imgs = window.__ed.canvas
+      .getObjects()
+      .filter((o) => o.type === "image");
+    const g = window.__g;
+    return {
+      count: imgs.length,
+      cropped: imgs.every(
+        (o) =>
+          o.cropX === g.cropX &&
+          o.cropY === g.cropY &&
+          o.width === g.width &&
+          o.height === g.height,
+      ),
+    };
+  });
+  check(r.count === 2, "ritaglio: due livelli dopo la scomposizione");
+  check(r.cropped, "ritaglio: sfondo e soggetto ereditano lo stesso crop (allineati)");
+  await ctx.close();
+}
+
+// ══ 6) TARGET esplicito: scompone l'immagine giusta anche se cambia la selezione ══
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.evaluate(async () => {
+    const make = (c) => {
+      const v = document.createElement("canvas");
+      v.width = 50;
+      v.height = 36;
+      const x = v.getContext("2d");
+      x.fillStyle = c;
+      x.fillRect(0, 0, 50, 36);
+      return v.toDataURL("image/png");
+    };
+    const ed = window.__ed;
+    window.__red = make("#EF4444");
+    ed.addImage(window.__red);
+    await new Promise((r) => setTimeout(r, 400));
+    const A = ed.canvas.getObjects().filter((o) => o.type === "image")[0];
+    ed.addImage(make("#3B82F6")); // B: diventa l'oggetto attivo
+    await new Promise((r) => setTimeout(r, 400));
+    window.__subj = make("#22C55E");
+    ed.replaceWithLayers(make("#1D4ED8"), window.__subj, A); // scomponi A, non B
+    await new Promise((r) => setTimeout(r, 400));
+  });
+  const r = await pg.evaluate(() => {
+    const ed = window.__ed;
+    const imgs = ed.canvas.getObjects().filter((o) => o.type === "image");
+    const src = (o) => (o.getSrc && o.getSrc()) || "";
+    const active = ed.canvas.getActiveObject();
+    return {
+      count: imgs.length,
+      redGone: !imgs.some((o) => src(o) === window.__red),
+      activeIsSubj: active ? src(active) === window.__subj : false,
+    };
+  });
+  check(r.count === 3, "target: B resta + i 2 livelli di A (3 immagini)");
+  check(r.redGone, "target: sostituita l'immagine A, non la B attiva");
+  check(r.activeIsSubj, "target: il soggetto di A risulta selezionato");
+  await ctx.close();
+}
+
+// ══ 7) UNDO: un solo annulla ripristina l'immagine originale unica ══
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.evaluate(async () => {
+    const make = (c) => {
+      const v = document.createElement("canvas");
+      v.width = 60;
+      v.height = 42;
+      const x = v.getContext("2d");
+      x.fillStyle = c;
+      x.fillRect(0, 0, 60, 42);
+      return v.toDataURL("image/png");
+    };
+    const ed = window.__ed;
+    ed.addImage(make("#EF4444"));
+    await new Promise((r) => setTimeout(r, 400));
+    const A = ed.canvas.getActiveObject();
+    ed.replaceWithLayers(make("#2563EB"), make("#22C55E"), A);
+    await new Promise((r) => setTimeout(r, 400));
+  });
+  const before = await pg.evaluate(() => ({
+    imgs: window.__ed.canvas.getObjects().filter((o) => o.type === "image").length,
+    canUndo: window.__ed.canUndo(),
+  }));
+  check(before.imgs === 2, "undo: prima dell'annulla ci sono 2 livelli");
+  check(before.canUndo, "undo: l'operazione è annullabile");
+  await pg.evaluate(() => window.__ed.onUndo());
+  await pg
+    .waitForFunction(
+      () =>
+        window.__ed.canvas.getObjects().filter((o) => o.type === "image").length === 1,
+      undefined,
+      { timeout: 8000 },
+    )
+    .catch(() => {});
+  const after = await pg.evaluate(
+    () => window.__ed.canvas.getObjects().filter((o) => o.type === "image").length,
+  );
+  check(after === 1, "undo: UN SOLO annulla ripristina l'immagine unica");
+  await ctx.close();
+}
+
+// ══ 8) COACH-MARK: il puntino guida al primo uso, poi sparisce per sempre ══
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.evaluate(async () => {
+    const make = (c) => {
+      const v = document.createElement("canvas");
+      v.width = 60;
+      v.height = 42;
+      const x = v.getContext("2d");
+      x.fillStyle = c;
+      x.fillRect(0, 0, 60, 42);
+      return v.toDataURL("image/png");
+    };
+    window.__ed.addImage(make("#EF4444"));
+    await new Promise((r) => setTimeout(r, 400));
+  });
+  let coachOn = true;
+  await pg
+    .waitForSelector('[data-testid="toolbar-magic-layers"][data-coach="1"]', { timeout: 8000 })
+    .catch(() => {
+      coachOn = false;
+    });
+  check(coachOn, "coach-mark: il puntino pulsa alla prima immagine");
+  await pg.click('[data-testid="toolbar-magic-layers"]');
+  let coachOff = true;
+  await pg
+    .waitForSelector('[data-testid="toolbar-magic-layers"][data-coach="0"]', { timeout: 8000 })
+    .catch(() => {
+      coachOff = false;
+    });
+  check(coachOff, "coach-mark: sparisce dopo il primo clic");
+  const seen = await pg.evaluate(() => {
+    try {
+      return localStorage.getItem("immaginia.ml.seen");
+    } catch {
+      return null;
+    }
+  });
+  check(seen === "1", "coach-mark: ricordato (non ricompare)");
+  await ctx.close();
+}
+
 await browser.close();
 
 if (failures.length) {
@@ -204,4 +401,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`Livelli Magici: ${10 - failures.length}/10 verifiche superate`);
+console.log(`Livelli Magici: ${total - failures.length}/${total} verifiche superate`);

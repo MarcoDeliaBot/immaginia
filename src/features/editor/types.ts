@@ -304,6 +304,7 @@ export type BuildEditorProps = {
     Map<string, { stack: string[]; index: number }>
   >;
   pageTransitionRef: React.MutableRefObject<boolean>;
+  skipSave: React.MutableRefObject<boolean>;
   canvasHistory: React.MutableRefObject<string[]>;
   historyIndex: number;
   setHistoryIndex: React.Dispatch<React.SetStateAction<number>>;
@@ -436,8 +437,14 @@ export interface Editor {
   onPaste: () => void;
   changeImageFilter: (value: string) => void;
   addImage: (value: string) => void;
-  /** Livelli Magici: sostituisce l'immagine attiva con Sfondo + Soggetto */
-  replaceWithLayers: (backgroundUrl: string, subjectUrl: string) => void;
+  /** Livelli Magici: sostituisce l'immagine indicata (o quella attiva) con
+   *  Sfondo + Soggetto. `target` va passato dal chiamante e catturato PRIMA
+   *  dell'elaborazione asincrona, così la selezione può cambiare senza danni. */
+  replaceWithLayers: (
+    backgroundUrl: string,
+    subjectUrl: string,
+    target?: fabric.Image,
+  ) => void;
   delete: () => void;
   changeFontSize: (value: number) => void;
   getActiveFontSize: () => number;

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { fabric } from "fabric";
 import { toast } from "sonner";
 import { useState } from "react";
 import { AlertTriangle, Layers, Loader } from "lucide-react";
@@ -71,7 +71,11 @@ export const MagicLayersSidebar = ({
   const onClose = () => onChangeActiveTool("select");
 
   const onSplit = async () => {
-    if (!imageSrc || !originalEl || !editor) return;
+    // Catturiamo QUI il bersaglio (l'immagine selezionata ora): lo scontorno
+    // dura secondi e nel frattempo l'utente potrebbe selezionare altro. Così
+    // sostituiamo sempre l'immagine giusta, non quella attiva al termine.
+    const target = editor?.selectedObjects[0] as fabric.Image | undefined;
+    if (!imageSrc || !originalEl || !editor || !target) return;
     setLoading(true);
     try {
       setStep("subject");
@@ -90,7 +94,13 @@ export const MagicLayersSidebar = ({
         backgroundUrl = imageSrc;
       }
 
-      editor.replaceWithLayers(backgroundUrl, cutoutUrl);
+      // Se nel frattempo il bersaglio è stato eliminato, niente falso "Fatto".
+      if (!editor.canvas.getObjects().includes(target)) {
+        toast.error(t("magicLayers.error"));
+        return;
+      }
+
+      editor.replaceWithLayers(backgroundUrl, cutoutUrl, target);
       toast.success(t("magicLayers.done"));
       onChangeActiveTool("select");
     } catch {

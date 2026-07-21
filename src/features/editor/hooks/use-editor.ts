@@ -260,6 +260,7 @@ const buildEditor = ({
   activePageIdRef,
   pageHistoryCacheRef,
   pageTransitionRef,
+  skipSave,
   canvasHistory,
   historyIndex,
   setHistoryIndex,
@@ -1787,9 +1788,20 @@ const buildEditor = ({
     // ricostruito senza il soggetto) e "Soggetto" (sopra, scontornato). I due
     // hanno le stesse dimensioni naturali dell'originale → si sovrappongono
     // esatti. Da quel momento si spostano/modificano separatamente. ──────────
-    replaceWithLayers: (backgroundUrl: string, subjectUrl: string) => {
-      const original = canvas.getActiveObject() as fabric.Image | undefined;
+    replaceWithLayers: (
+      backgroundUrl: string,
+      subjectUrl: string,
+      target?: fabric.Image,
+    ) => {
+      // `target` catturato dal chiamante PRIMA dell'elaborazione: se la
+      // selezione è cambiata durante lo scontorno, operiamo comunque
+      // sull'immagine giusta. In assenza, ripieghiamo sull'attiva.
+      const original = (target ?? (canvas.getActiveObject() as
+        | fabric.Image
+        | undefined)) as fabric.Image | undefined;
       if (!original || original.type !== "image") return;
+      const index = canvas.getObjects().indexOf(original);
+      if (index < 0) return; // eliminata nel frattempo: niente da sostituire
       const geom = {
         left: original.left,
         top: original.top,
@@ -1800,8 +1812,15 @@ const buildEditor = ({
         flipY: original.flipY,
         originX: original.originX,
         originY: original.originY,
+        // Ritaglio: i nuovi livelli sono immagini a dimensione naturale piena;
+        // ereditando width/height/cropX/cropY dell'originale mostrano ESATTAMENTE
+        // la stessa regione, allineati pixel-per-pixel (cutout e sfondo condividono
+        // la stessa griglia). Così i Livelli Magici funzionano anche sui ritagli.
+        width: original.width,
+        height: original.height,
+        cropX: (original as any).cropX ?? 0,
+        cropY: (original as any).cropY ?? 0,
       };
-      const index = canvas.getObjects().indexOf(original);
       const opts = { crossOrigin: "anonymous" as const };
       fabric.Image.fromURL(
         backgroundUrl,
@@ -1811,14 +1830,21 @@ const buildEditor = ({
             subjectUrl,
             (subj) => {
               subj.set(geom as any);
+              // UN SOLO passo di undo: gli autosave intermedi di useCanvasEvents
+              // (object:added/removed) vengono soppressi; poi salviamo una volta
+              // lo stato finale. Così Ctrl+Z riporta all'immagine originale unica.
+              const prevSkip = skipSave.current;
+              const prevTrans = pageTransitionRef.current;
+              skipSave.current = true;
+              pageTransitionRef.current = true;
               canvas.remove(original);
               canvas.add(bg);
               canvas.add(subj);
               // rimetti la coppia dov'era l'originale (sopra il foglio)
-              if (index >= 0) {
-                canvas.moveTo(bg, index);
-                canvas.moveTo(subj, index + 1);
-              }
+              canvas.moveTo(bg, index);
+              canvas.moveTo(subj, index + 1);
+              skipSave.current = prevSkip;
+              pageTransitionRef.current = prevTrans;
               canvas.setActiveObject(subj);
               canvas.renderAll();
               save();
@@ -3257,6 +3283,7 @@ export const useEditor = ({
     canvasHistory,
     historyIndex,
     setHistoryIndex,
+    skipSave,
   } = useHistory({
     canvas,
     saveCallback: wrappedSaveCallback,
@@ -3327,6 +3354,7 @@ export const useEditor = ({
         activePageIdRef,
         pageHistoryCacheRef,
         pageTransitionRef,
+        skipSave,
         canvasHistory,
         historyIndex,
         setHistoryIndex,
@@ -3354,6 +3382,7 @@ export const useEditor = ({
     historyIndex,
     canvasHistory,
     setHistoryIndex,
+    skipSave,
   ]);
 
   const init = useCallback(

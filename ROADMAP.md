@@ -184,6 +184,11 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   in CI (verifica diretta di `replaceWithLayers`, MODNet gira via CDN):
   **10/10**. Differisce da #76-V2 (Magic Grab a pennello): qui è automatico
   e produce soggetto E sfondo insieme.
+  ✅ RIFINITURE (20/7): supporto immagini **ritagliate** (i livelli ereditano
+  il crop, allineati), **selezione robusta** (bersaglio catturato al clic, mai
+  l'oggetto sbagliato + errore onesto se sparisce), **undo in un solo passo**
+  (soppressi gli autosave intermedi), **coach-mark** al primo uso. E2E salito a
+  **21/21**.
 - ✅ **MAGIC SWITCH** (18/7): hub AI → nuovo formato + nuova lingua in un
   gesto (6 preset + traduzione OpenRouter :free, degradazione elegante).
   🔶 traduzione da validare sul live (in sandbox niente chiavi)

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { 
   FaBold, 
@@ -80,6 +80,26 @@ export const Toolbar = ({
 
   const isText = isTextType(selectedObjectType);
   const isImage = selectedObjectType === "image";
+
+  // Coach-mark "scopri i Livelli Magici": alla prima immagine selezionata un
+  // puntino pulsa sul bottone; sparisce per sempre dopo il primo uso.
+  const [mlCoach, setMlCoach] = useState(false);
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem("immaginia.ml.seen")) setMlCoach(true);
+    } catch {
+      /* localStorage non disponibile: nessun coach-mark, nessun errore */
+    }
+  }, []);
+  const dismissMlCoach = () => {
+    setMlCoach(false);
+    try {
+      localStorage.setItem("immaginia.ml.seen", "1");
+    } catch {
+      /* ignora */
+    }
+  };
+  const showMlCoach = isImage && mlCoach && activeTool !== "magic-layers";
 
   const onChangeFontSize = (value: number) => {
     if (!selectedObject) {
@@ -423,13 +443,26 @@ export const Toolbar = ({
         <div className="flex items-center h-full justify-center">
           <Hint label={t("magicLayers.title")} side="bottom" sideOffset={5}>
             <Button
-              onClick={() => onChangeActiveTool("magic-layers")}
+              onClick={() => {
+                dismissMlCoach();
+                onChangeActiveTool("magic-layers");
+              }}
               size="icon"
               variant="ghost"
               data-testid="toolbar-magic-layers"
-              className={cn(activeTool === "magic-layers" && "bg-gray-100")}
+              data-coach={showMlCoach ? "1" : "0"}
+              className={cn(
+                "relative",
+                activeTool === "magic-layers" && "bg-gray-100",
+              )}
             >
               <Layers className="size-4" />
+              {showMlCoach && (
+                <span className="absolute -top-0.5 -right-0.5 flex size-2.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-violet-500 opacity-75" />
+                  <span className="relative inline-flex size-2.5 rounded-full bg-violet-600" />
+                </span>
+              )}
             </Button>
           </Hint>
         </div>

@@ -103,5 +103,9 @@ export const useHistory = ({ canvas, saveCallback }: UseHistoryProps) => {
     historyIndex,
     setHistoryIndex,
     canvasHistory,
+    // Esposto per le operazioni composite (es. Livelli Magici): sopprime i
+    // salvataggi automatici intermedi di useCanvasEvents così l'intera
+    // operazione diventa UN SOLO passo di undo.
+    skipSave,
   };
 };
