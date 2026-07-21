@@ -36,7 +36,11 @@ export const Sidebar = ({
   const { prefs } = useRailPrefs();
 
   return (
-    <aside className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto">
+    <aside
+      data-onboarding="sidebar"
+      data-testid="editor-sidebar"
+      className="bg-white border-r flex flex-col w-[92px] h-full overflow-y-auto"
+    >
       <ul className="flex flex-col">
         {prefs.templates && (
           <SidebarItem

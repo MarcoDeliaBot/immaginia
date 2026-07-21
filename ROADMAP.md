@@ -63,8 +63,9 @@ l'attivazione delle chiavi (M2), il polish editor (Fase 3), le magie AI (Fase
   selezione multipla in griglia **e lista**. Regressione dedicata 15/15. La
   pagina Modelli avanzata resta un prodotto separato, non un debito Fase 2.
 - **Fase 3 · Polish editor**: fatti skeleton, empty-state, tooltip scorciatoie,
-  librerie icone e coach-mark di Livelli Magici. Restano: onboarding di 30s al
-  primo accesso e coach-mark per le altre magie prioritarie.
+  librerie icone, coach-mark di Livelli Magici e **onboarding guidato di 30s al
+  primo accesso** (riapribile da Come funziona). Restano i coach-mark mirati
+  per le altre magie prioritarie.
 - **Fase 4 · Magie AI**: *Effetti immagine V2* — fatti 4 (posterize, retino,
   puntini, glitch), restano Cross Cut, Linocut, Outliner, Liquid, Shifter,
   Pixelize dedicato + toggle "Mostra nell'export". *Da validare sul live*
@@ -190,8 +191,10 @@ flusso; `test-dashboard-pages` copre anteprime multipagina e template admin.
 ✅ Skeleton di rotta (editor + dashboard, sagoma completa) · ✅ empty state
 disegnati (scena per contesto + CTA) · ✅ tooltip con scorciatoie tastiera
 (Ctrl+Z/Y, Ctrl+C+V, Canc) · ✅ libreria icone ×3 (Tabler+Bootstrap+
-Material, 10.000+ MIT, lazy) · ✅ coach-mark Livelli Magici · ⬜ onboarding
-30 secondi al primo accesso · ⬜ coach-mark per le altre magie prioritarie ·
+Material, 10.000+ MIT, lazy) · ✅ coach-mark Livelli Magici · ✅ **onboarding
+30 secondi al primo accesso**, con 4 passi, evidenziazione dei comandi reali,
+persistenza e riapertura da Come funziona · ⬜ coach-mark per le altre magie
+prioritarie ·
 micro-transizioni: già diffuse (150-200ms)
 
 ### Fase 4 — Parità Magic Studio (le magie) → 🟡 AVVIATA (18/7)

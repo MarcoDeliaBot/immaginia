@@ -17,6 +17,7 @@ import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
 import { ProjectDock } from "@/features/editor/components/project-dock";
 import { HelpAssistant } from "@/features/editor/help/help-assistant";
+import { EditorOnboarding } from "@/features/editor/help/editor-onboarding";
 import { setActiveProject } from "@/lib/activity-client";
 import { useEditor } from "@/features/editor/hooks/use-editor";
 import { Sidebar } from "@/features/editor/components/sidebar";
@@ -536,6 +537,8 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             key={JSON.stringify(editor?.canvas.getActiveObject())}
           />
           <div
+            data-onboarding="canvas"
+            data-testid="editor-canvas-area"
             className="flex-1 h-[calc(100%-204px)] bg-muted relative"
             ref={containerRef}
             onContextMenu={(e) => {
@@ -579,6 +582,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
             />
             {/* Assistente "come funziona" (Marco 20/7): scrive + parla + demo */}
             <HelpAssistant />
+            <EditorOnboarding autoStart={!demo} />
           </div>
           {ctxMenu && (
             <EditorContextMenu

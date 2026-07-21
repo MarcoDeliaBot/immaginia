@@ -1,20 +1,30 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Apri PDF sul foglio (#28) — PDF.js (Apache-2.0) self-hosted.
-// La libreria entra in un chunk lazy dal pacchetto npm e il worker corrispondente
-// è servito dal nostro dominio: niente CDN, ad-blocker o dipendenze da terzi.
+// Libreria e worker corrispondente sono serviti dal nostro dominio: niente CDN,
+// ad-blocker o dipendenze da terzi. Il modulo ESM precompilato resta esterno al
+// bundle Next: evita che webpack trasformi PDF.js in modo diverso tra dev e
+// produzione e viene comunque scaricato soltanto quando l'utente apre un PDF.
 // Renderizza la prima pagina ad alta risoluzione e restituisce un PNG data URL.
 // ─────────────────────────────────────────────────────────────────────────────
 
+const LOCAL_LIBRARY = "/pdfjs/pdf.min.mjs";
 const LOCAL_WORKER = "/pdfjs/pdf.worker.min.mjs";
 
 let libPromise: Promise<typeof import("pdfjs-dist")> | null = null;
+
+const loadPdfJs = () =>
+  // Il file è copiato dal medesimo pacchetto npm tramite postinstall. Next non
+  // deve risolvere una risorsa pubblica come se fosse un modulo sorgente.
+  import(/* webpackIgnore: true */ LOCAL_LIBRARY) as Promise<
+    typeof import("pdfjs-dist")
+  >;
 
 export async function pdfFirstPageToDataUrl(
   file: File,
   onStatus?: (msg: string) => void,
 ): Promise<{ dataUrl: string; pages: number }> {
   onStatus?.("Carico il motore PDF…");
-  libPromise ??= import("pdfjs-dist");
+  libPromise ??= loadPdfJs();
   const pdfjs = await libPromise;
   pdfjs.GlobalWorkerOptions.workerSrc = LOCAL_WORKER;
 

@@ -117,6 +117,7 @@ const IconBadge = ({
 );
 
 interface MenuRowProps {
+  testId?: string;
   icon: LucideIcon;
   bg: string;
   fg: string;
@@ -128,6 +129,7 @@ interface MenuRowProps {
 }
 
 const MenuRow = ({
+  testId,
   icon,
   bg,
   fg,
@@ -138,6 +140,7 @@ const MenuRow = ({
   onClick,
 }: MenuRowProps) => (
   <DropdownMenuItem
+    data-testid={testId}
     onClick={onClick}
     className="flex items-start gap-x-3 py-2.5 px-2.5 cursor-pointer"
   >
@@ -290,7 +293,8 @@ export const Navbar = ({
             : t("navbar.openPdf.added"),
           { id: toastId },
         );
-      } catch {
+      } catch (error) {
+        console.error("PDF import failed", error);
         toast.error(t("navbar.openPdf.error"), { id: toastId });
       }
     };
@@ -446,6 +450,7 @@ export const Navbar = ({
               onClick={() => openSvgPicker()}
             />
             <MenuRow
+              testId="navbar-import-pdf"
               icon={FileText}
               bg="bg-rose-100"
               fg="text-rose-600"
@@ -574,6 +579,8 @@ export const Navbar = ({
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger asChild>
               <Button
+                data-onboarding="export"
+                data-testid="navbar-export"
                 size="sm"
                 className="grad-magia text-white hover:brightness-105 shadow-[0_4px_14px_hsl(var(--primary)/0.3)]"
               >

@@ -26,6 +26,12 @@ const browser = await chromium.launch({
 const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
 const page = await context.newPage();
 const requests = [];
+page.on("console", (message) => {
+  if (message.type() === "error" && message.text().includes("PDF import failed")) {
+    console.error("  · browser:", message.text());
+  }
+});
+page.on("pageerror", (error) => console.error("  · pageerror:", error.message));
 page.on("request", (request) => requests.push(request.url()));
 await page.route("https://cdn.jsdelivr.net/**", (route) => route.abort());
 await page.route("**/api/auth/session**", (route) =>
@@ -64,6 +70,14 @@ await page.waitForFunction(() => Boolean(window.__ed), undefined, {
 const worker = await page.request.get(
   "http://localhost:3000/pdfjs/pdf.worker.min.mjs",
 );
+const library = await page.request.get(
+  "http://localhost:3000/pdfjs/pdf.min.mjs",
+);
+check(library.ok(), "la libreria PDF è servita dal dominio Immaginia");
+check(
+  (await library.body()).byteLength > 300_000,
+  "la libreria locale è integra, non un placeholder",
+);
 check(worker.ok(), "il worker PDF è servito dal dominio Immaginia");
 check(
   (await worker.body()).byteLength > 1_000_000,
@@ -73,7 +87,7 @@ check(
 await page.locator('[data-testid="navbar-import"]').click();
 const [chooser] = await Promise.all([
   page.waitForEvent("filechooser"),
-  page.getByText("Apri PDF", { exact: true }).last().click(),
+  page.locator('[data-testid="navbar-import-pdf"]').click(),
 ]);
 await chooser.setFiles({
   name: "immaginia-due-pagine.pdf",

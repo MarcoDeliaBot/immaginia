@@ -8,7 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, Search, Sparkles, Volume2, Square, X } from "lucide-react";
+import { ChevronLeft, PlayCircle, Search, Sparkles, Volume2, Square, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -19,6 +19,7 @@ import {
   topicSpeech,
 } from "./assist-content";
 import { AssistDemo } from "./assist-demo";
+import { EDITOR_ONBOARDING_EVENT } from "./editor-onboarding";
 
 const speechOK = () =>
   typeof window !== "undefined" && "speechSynthesis" in window;
@@ -90,6 +91,12 @@ export const HelpAssistant = () => {
   const back = () => {
     stopSpeech();
     setTopicId(null);
+  };
+
+  const startTour = () => {
+    stopSpeech();
+    setOpen(false);
+    window.dispatchEvent(new Event(EDITOR_ONBOARDING_EVENT));
   };
 
   return (
@@ -164,6 +171,26 @@ export const HelpAssistant = () => {
                 </div>
               </div>
               <div className="overflow-y-auto p-2" data-testid="help-list">
+                {!query.trim() && (
+                  <button
+                    type="button"
+                    data-testid="help-start-tour"
+                    onClick={startTour}
+                    className="mb-1 w-full flex items-center gap-3 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3 text-left transition hover:bg-primary/10"
+                  >
+                    <span className="size-9 shrink-0 rounded-lg grad-magia text-white flex items-center justify-center">
+                      <PlayCircle className="size-[18px]" />
+                    </span>
+                    <span>
+                      <span className="block text-[14px] font-semibold text-slate-800">
+                        {lang === "it" ? "Tour rapido di 30 secondi" : "30-second quick tour"}
+                      </span>
+                      <span className="block text-[12.5px] text-muted-foreground">
+                        {lang === "it" ? "Scopri le azioni essenziali" : "Learn the essential actions"}
+                      </span>
+                    </span>
+                  </button>
+                )}
                 {results.length === 0 ? (
                   <p className="text-[13.5px] text-muted-foreground text-center py-8">
                     {t("help.empty")}

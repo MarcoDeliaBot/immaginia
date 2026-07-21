@@ -4094,3 +4094,31 @@ jsDelivr e non aveva alcun test di rendering.
 
 **Verifica:** import PDF **8/8**, suite editor completa **96/96**, typecheck,
 ESLint e build Next 15 verdi; `npm audit --omit=dev` = **0 vulnerabilità**.
+
+## Fatto (21/7, centosedicesima) — ONBOARDING EDITOR + PDF.JS DEV/PROD
+Chiuso il debito più importante della Fase 3 senza togliere alcuna idea dalla
+roadmap.
+
+- nuovo tour professionale di circa 30 secondi al primo ingresso nell'editor:
+  quattro passi su contenuti, canvas/Magic Layers ed export/condivisione;
+  evidenzia fisicamente sidebar, area di lavoro e pulsante Export;
+- compare una sola volta e memorizza la scelta nel browser; supporta
+  Avanti/Indietro, Salta, Escape e frecce tastiera. È sempre riapribile dalla
+  nuova voce **Tour rapido di 30 secondi** dentro Come funziona;
+- la pagina `/demo` non lo apre automaticamente, per non coprire il prodotto a
+  visitatori e test, ma mantiene la riapertura manuale; testi italiani e
+  fallback inglese seguono lo stesso modello intenzionale dell'assistente;
+- nuovo `test-editor-onboarding`: accesso reale con progetto mock, avvio una
+  tantum, spotlight sui tre componenti veri, navigazione, persistenza, reload,
+  riapertura e chiusura da tastiera;
+- durante la regressione è emerso un difetto PDF.js preesistente: il modulo ESM
+  funzionava nel build ma veniva trasformato male da webpack in `next dev`.
+  Ora **libreria e worker** sono entrambi copiati dalla stessa versione npm e
+  serviti da `/pdfjs`, caricati lazy senza CDN e senza differenze dev/prod;
+- il test PDF non dipende più dal testo italiano del menu: usa un selettore
+  stabile e verifica anche integrità/origine della libreria principale. Questo
+  chiude anche il fallimento CI del commit precedente, dovuto al runner inglese.
+
+**Verifica dedicata:** onboarding **13/13** (inclusi focus iniziale e ritorno
+accessibile), PDF self-hosted **10/10**, typecheck ed ESLint verdi. Il gate
+editor completo sale a **111 verifiche**.
