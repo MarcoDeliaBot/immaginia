@@ -733,7 +733,7 @@ export const ru: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Всё-таки вспомнили?",
   "auth.backToSignin": "Вернуться ко входу",
   "auth.reset.mismatch": "Пароли не совпадают.",
-  "auth.reset.tooShort": "Пароль слишком короткий (минимум 3 символа).",
+  "auth.reset.tooShort": "Пароль слишком короткий (минимум 8 символа).",
   "auth.reset.invalidLink": "Недействительная или устаревшая ссылка. Запросите новую ссылку для сброса.",
   "auth.reset.invalidTitle": "Недействительная ссылка",
   "auth.reset.invalidDesc": "Эта ссылка для сброса неполная или устарела.",

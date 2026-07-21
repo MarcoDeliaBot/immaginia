@@ -736,7 +736,7 @@ export const pt: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Afinal já se lembrou?",
   "auth.backToSignin": "Voltar ao início de sessão",
   "auth.reset.mismatch": "As duas palavras-passe não coincidem.",
-  "auth.reset.tooShort": "A palavra-passe é demasiado curta (mínimo 3 caracteres).",
+  "auth.reset.tooShort": "A palavra-passe é demasiado curta (mínimo 8 caracteres).",
   "auth.reset.invalidLink": "Ligação inválida ou expirada. Solicite uma nova ligação de reposição.",
   "auth.reset.invalidTitle": "Ligação inválida",
   "auth.reset.invalidDesc": "Esta ligação de reposição está incompleta ou expirou.",

@@ -736,7 +736,7 @@ export const sv: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Kom du på det till slut?",
   "auth.backToSignin": "Tillbaka till inloggningen",
   "auth.reset.mismatch": "De två lösenorden matchar inte.",
-  "auth.reset.tooShort": "Lösenordet är för kort (minst 3 tecken).",
+  "auth.reset.tooShort": "Lösenordet är för kort (minst 8 tecken).",
   "auth.reset.invalidLink": "Ogiltig eller utgången länk. Begär en ny återställningslänk.",
   "auth.reset.invalidTitle": "Ogiltig länk",
   "auth.reset.invalidDesc": "Den här återställningslänken är ofullständig eller har gått ut.",

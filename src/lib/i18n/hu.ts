@@ -736,7 +736,7 @@ export const hu: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Mégis eszedbe jutott?",
   "auth.backToSignin": "Vissza a bejelentkezéshez",
   "auth.reset.mismatch": "A két jelszó nem egyezik.",
-  "auth.reset.tooShort": "A jelszó túl rövid (legalább 3 karakter).",
+  "auth.reset.tooShort": "A jelszó túl rövid (legalább 8 karakter).",
   "auth.reset.invalidLink": "Érvénytelen vagy lejárt link. Kérj egy új visszaállítási linket.",
   "auth.reset.invalidTitle": "Érvénytelen link",
   "auth.reset.invalidDesc": "Ez a visszaállítási link hiányos vagy lejárt.",

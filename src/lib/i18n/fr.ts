@@ -733,7 +733,7 @@ export const fr: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Ça vous revient finalement ?",
   "auth.backToSignin": "Retour à la connexion",
   "auth.reset.mismatch": "Les deux mots de passe ne correspondent pas.",
-  "auth.reset.tooShort": "Le mot de passe est trop court (minimum 3 caractères).",
+  "auth.reset.tooShort": "Le mot de passe est trop court (minimum 8 caractères).",
   "auth.reset.invalidLink": "Lien invalide ou expiré. Demandez un nouveau lien de réinitialisation.",
   "auth.reset.invalidTitle": "Lien invalide",
   "auth.reset.invalidDesc": "Ce lien de réinitialisation est incomplet ou expiré.",

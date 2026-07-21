@@ -23,7 +23,7 @@ le app OAuth sono legate alla tua identità.
 
 E assicurati che su Vercel esistano già anche:
 `AUTH_SECRET` (una stringa casuale lunga), `AUTH_TRUST_HOST=true` e
-`NEXTAUTH_URL=https://immaginia.vercel.app` (o il dominio finale).
+`AUTH_URL=https://www.immaginia.com`.
 
 ---
 
@@ -42,13 +42,13 @@ E assicurati che su Vercel esistano già anche:
    - Tipo di applicazione: **Applicazione web**.
    - **Origini JavaScript autorizzate:**
      ```
-     https://immaginia.vercel.app
+     https://www.immaginia.com
      http://localhost:3000
      ```
    - **URI di reindirizzamento autorizzati** (INCOLLA ESATTAMENTE questi —
      è il punto in cui quasi tutti sbagliano):
      ```
-     https://immaginia.vercel.app/api/auth/callback/google
+     https://www.immaginia.com/api/auth/callback/google
      http://localhost:3000/api/auth/callback/google
      ```
    - Crea. Copia **ID client** → sarà `AUTH_GOOGLE_ID`; **Client secret**
@@ -62,10 +62,10 @@ E assicurati che su Vercel esistano già anche:
    **New OAuth App**.
 2. Compila:
    - **Application name:** `Immaginia`
-   - **Homepage URL:** `https://immaginia.vercel.app`
+   - **Homepage URL:** `https://www.immaginia.com`
    - **Authorization callback URL** (ESATTO):
      ```
-     https://immaginia.vercel.app/api/auth/callback/github
+     https://www.immaginia.com/api/auth/callback/github
      ```
      (GitHub accetta un solo callback per app: per provare in locale crea
      una seconda OAuth App con `http://localhost:3000/api/auth/callback/github`.)
@@ -86,7 +86,7 @@ E assicurati che su Vercel esistano già anche:
    - `AUTH_GITHUB_ID` = *(Client ID GitHub)*
    - `AUTH_GITHUB_SECRET` = *(secret GitHub)*
 3. Verifica che ci siano anche `AUTH_SECRET`, `AUTH_TRUST_HOST=true`,
-   `NEXTAUTH_URL=https://immaginia.vercel.app`.
+   `AUTH_URL=https://www.immaginia.com`.
 4. **Deployments → l'ultimo → ⋯ → Redeploy** (serve un redeploy perché le
    nuove env entrino in vigore).
 
@@ -99,7 +99,7 @@ manca o è ancora `placeholder`.
 ## Errori tipici (li conosco già, così non ci perdi tempo)
 
 - **`redirect_uri_mismatch` (Google):** l'URI in Console non è
-  IDENTICO a `https://immaginia.vercel.app/api/auth/callback/google`.
+  IDENTICO a `https://www.immaginia.com/api/auth/callback/google`.
   Niente slash finale, `https` non `http`, dominio esatto.
 - **`The redirect_uri is not associated…` (GitHub):** stessa cosa, il
   callback dell'OAuth App non combacia col dominio da cui accedi.
@@ -107,7 +107,7 @@ manca o è ancora `placeholder`.
   `placeholder`, oppure manca il redeploy.
 - **Dominio finale immaginia.com:** quando passi al dominio vero, aggiungi
   i corrispondenti redirect URI (`https://immaginia.com/api/auth/callback/...`)
-  e aggiorna `NEXTAUTH_URL`.
+  e aggiorna `AUTH_URL`.
 
 Quando le hai create, mandami pure un "fatto": verifico il flusso completo
 end-to-end con un test.

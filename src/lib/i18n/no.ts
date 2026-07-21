@@ -736,7 +736,7 @@ export const no: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Kom du på det likevel?",
   "auth.backToSignin": "Tilbake til innlogging",
   "auth.reset.mismatch": "De to passordene stemmer ikke overens.",
-  "auth.reset.tooShort": "Passordet er for kort (minst 3 tegn).",
+  "auth.reset.tooShort": "Passordet er for kort (minst 8 tegn).",
   "auth.reset.invalidLink": "Ugyldig eller utløpt lenke. Be om en ny tilbakestillingslenke.",
   "auth.reset.invalidTitle": "Ugyldig lenke",
   "auth.reset.invalidDesc": "Denne tilbakestillingslenken er ufullstendig eller utløpt.",

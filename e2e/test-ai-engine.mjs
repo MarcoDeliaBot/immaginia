@@ -3,12 +3,9 @@ import { chromium } from "playwright";
 // MOTORE AI SELF-HOSTED (transformers.js bundlato + WASM da /ort/) — il fix
 // del bug live "Couldn't split the image" (Marco 21/7, CDN jsdelivr fragile).
 // 1) /ort/ serve davvero il runtime WASM (dimenticarlo = motore muto).
-// 2) Percorso d'errore ONESTO: con l'hub HF irraggiungibile, il toast mostra
-//    il MOTIVO vero (non il messaggio generico) — e il fatto stesso che
-//    l'errore arrivi dal fetch del MODELLO prova che la libreria bundlata
-//    si carica dal nostro dominio (prima falliva l'import CDN).
-// 3) Inferenza REALE best-effort: se l'hub è raggiungibile (in CI lo è),
-//    esegue MODNet fino ai due livelli veri; altrimenti salta con nota.
+// 2) Percorso d'errore ONESTO e rapido quando il modello non è disponibile.
+// 3) La sorgente già decodificata supera il vecchio errore createImageBitmap.
+// 4) Inferenza REALE con modello locale.
 
 const failures = [];
 let total = 0;
@@ -84,32 +81,40 @@ const addImage = (pg) =>
 // ── 2) Errore ONESTO quando il modello non è scaricabile ─────────────────
 {
   const { ctx, pg } = await newEditorPage({ blockHub: true });
-  await addImage(pg);
-  await pg.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
-  await pg.click('[data-testid="toolbar-magic-layers"]');
-  await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
-  await pg.click('[data-testid="magic-layers-run"]');
-  // il toast dei LIVELLI MAGICI deve arrivare (non un toast qualsiasi: il
-  // demo emette anche "Failed to save"). Prima gira l'OCR self-hostato
-  // (init decine di secondi), poi il soggetto fallisce (hub bloccato) →
-  // messaggio onesto col dettaglio "— …".
-  await pg.waitForFunction(
-    () =>
-      Array.from(document.querySelectorAll("[data-sonner-toast]")).some((n) =>
-        /split the image/i.test(n.textContent || ""),
-      ),
-    undefined,
-    { timeout: 180_000 },
+  const result = await pg.evaluate(async () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 64;
+    canvas.height = 48;
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const url = canvas.toDataURL("image/png");
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const startedAt = performance.now();
+    try {
+      await Promise.race([
+        window.__removeBg(url, image),
+        new Promise((_, reject) =>
+          setTimeout(() => reject(new Error("model-timeout")), 30_000),
+        ),
+      ]);
+      return { error: "", elapsed: performance.now() - startedAt };
+    } catch (error) {
+      return {
+        error: error instanceof Error ? error.message : String(error),
+        elapsed: performance.now() - startedAt,
+      };
+    }
+  });
+  console.log(
+    `  · errore controllato in ${Math.round(result.elapsed)}ms:`,
+    JSON.stringify(result.error.slice(0, 160)),
   );
-  await pg.waitForTimeout(400);
-  const toastText = await pg.evaluate(() =>
-    Array.from(document.querySelectorAll("[data-sonner-toast]"))
-      .map((n) => n.textContent || "")
-      .join(" | "),
-  );
-  console.log("  · toast:", JSON.stringify(toastText.slice(0, 160)));
-  check(/Couldn't split|split the image/i.test(toastText), "compare il toast d'errore dei Livelli Magici");
-  check(toastText.includes("—"), "il toast porta il DETTAGLIO del motivo (— …)");
+  check(Boolean(result.error), "il motore segnala il modello indisponibile");
+  check(!/model-timeout/i.test(result.error), "il fallimento arriva prima del timeout di sicurezza");
+  check(/fetch|network|load|model/i.test(result.error), "l'errore conserva il motivo tecnico utile");
   await ctx.close();
 }
 

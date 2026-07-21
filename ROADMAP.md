@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — riscritta sull'analisi Canva (v2)
 
-> Aggiornata: **19 luglio 2026** (con cruscotto stato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **21 luglio 2026** (con cruscotto stato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -53,6 +53,12 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 > Bozza da far validare a un legale + dati Titolare. Il resto del Lancio
 > (chiavi OAuth Google/GitHub, SMTP) è pronto lato codice: step esatti in
 > **`LANCIO.md`**. Registrazione email+password + beta aperta = già pubblica.
+>
+> **AFFIDABILITÀ/SICUREZZA (21/7): ✅ baseline chiusa** — Next 15.5.20,
+> audit runtime 0 vulnerabilità, header HTTP, rate limit sugli endpoint account,
+> password nuove ≥8, email case-insensitive + indice univoco, migrazione Drizzle
+> idempotente, CI Auth deterministica, runner E2E streaming con timeout. Fix OCR
+> CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
 
 ### 🟡 DA FINIRE — iniziato, manca il completamento
 - **Fase 2 · Organizzazione dashboard**: la tabella cartelle è in produzione,
@@ -839,7 +845,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi OAuth Google + GitHub | Console Google / GitHub → env Vercel | Login social attivo (M2) | `docs/ATTIVA-LOGIN-GOOGLE-GITHUB.md` — 10 min |
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
-| ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `NEXTAUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
+| ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `AUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
 | Hosting n8n (docker) | un VPS qualsiasi | Fabbrica template #74 (M4) | quando vorrai |
 
 ---

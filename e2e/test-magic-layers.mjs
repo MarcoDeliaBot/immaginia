@@ -539,7 +539,7 @@ check(
   await pg.waitForFunction(
     () => window.__ed.canvas.getObjects().some((o) => o.type === "textbox"),
     undefined,
-    { timeout: 300_000 }, // CI lenta: OCR 2 passate + MODNet locale + inpaint
+    { timeout: 90_000 }, // primo caricamento dei modelli locali incluso
   );
   await pg.waitForTimeout(600);
   const r = await pg.evaluate(() => {

@@ -736,7 +736,7 @@ export const de: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Doch wieder eingefallen?",
   "auth.backToSignin": "Zurück zur Anmeldung",
   "auth.reset.mismatch": "Die beiden Passwörter stimmen nicht überein.",
-  "auth.reset.tooShort": "Das Passwort ist zu kurz (mindestens 3 Zeichen).",
+  "auth.reset.tooShort": "Das Passwort ist zu kurz (mindestens 8 Zeichen).",
   "auth.reset.invalidLink": "Ungültiger oder abgelaufener Link. Fordere einen neuen Link zum Zurücksetzen an.",
   "auth.reset.invalidTitle": "Ungültiger Link",
   "auth.reset.invalidDesc": "Dieser Link zum Zurücksetzen ist unvollständig oder abgelaufen.",

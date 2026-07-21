@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { Loader, TriangleAlert } from "lucide-react";
 
 import { useGetProject } from "@/features/projects/api/use-get-project";
@@ -8,15 +9,8 @@ import { useGetProject } from "@/features/projects/api/use-get-project";
 import { Editor } from "@/features/editor/components/editor";
 import { Button } from "@/components/ui/button";
 
-interface EditorProjectIdPageProps {
-  params: {
-    projectId: string;
-  };
-};
-
-const EditorProjectIdPage = ({
-  params,
-}: EditorProjectIdPageProps) => {
+const EditorProjectIdPage = () => {
+  const params = useParams<{ projectId: string }>();
   const { 
     data, 
     isLoading, 

@@ -736,7 +736,7 @@ export const lv: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Tomēr atcerējāties?",
   "auth.backToSignin": "Atpakaļ uz pieteikšanos",
   "auth.reset.mismatch": "Abas paroles nesakrīt.",
-  "auth.reset.tooShort": "Parole ir pārāk īsa (minimums 3 rakstzīmes).",
+  "auth.reset.tooShort": "Parole ir pārāk īsa (minimums 8 rakstzīmes).",
   "auth.reset.invalidLink": "Nederīga vai beigusies saite. Pieprasiet jaunu atiestatīšanas saiti.",
   "auth.reset.invalidTitle": "Nederīga saite",
   "auth.reset.invalidDesc": "Šī atiestatīšanas saite ir nepilnīga vai beigusies.",

@@ -736,7 +736,7 @@ export const is: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Rifjaðist það upp?",
   "auth.backToSignin": "Til baka í innskráningu",
   "auth.reset.mismatch": "Lykilorðin tvö stemma ekki.",
-  "auth.reset.tooShort": "Lykilorðið er of stutt (að lágmarki 3 stafir).",
+  "auth.reset.tooShort": "Lykilorðið er of stutt (að lágmarki 8 stafir).",
   "auth.reset.invalidLink": "Ógildur eða útrunninn tengill. Biddu um nýjan endurstillingartengil.",
   "auth.reset.invalidTitle": "Ógildur tengill",
   "auth.reset.invalidDesc": "Þessi endurstillingartengill er ófullkominn eða útrunninn.",

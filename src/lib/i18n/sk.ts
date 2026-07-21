@@ -736,7 +736,7 @@ export const sk: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Predsa len ste si spomenuli?",
   "auth.backToSignin": "Späť na prihlásenie",
   "auth.reset.mismatch": "Heslá sa nezhodujú.",
-  "auth.reset.tooShort": "Heslo je príliš krátke (minimálne 3 znaky).",
+  "auth.reset.tooShort": "Heslo je príliš krátke (minimálne 8 znaky).",
   "auth.reset.invalidLink": "Neplatný alebo expirovaný odkaz. Vyžiadajte si nový odkaz na obnovenie.",
   "auth.reset.invalidTitle": "Neplatný odkaz",
   "auth.reset.invalidDesc": "Tento odkaz na obnovenie je neúplný alebo expirovaný.",

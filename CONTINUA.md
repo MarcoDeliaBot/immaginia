@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 17 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 21 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
@@ -29,11 +29,11 @@ Proprietario: Marco (marco.delia@gmail.com, login anche marco.roma@gmail.com).
    rete (CORS/URL scaduti). Zero CDN, zero fetch esterni.
 
 ## Stack
-Next.js 14.2.4 (App Router) + React 18 + TS · Fabric.js 5.3 · Hono API ·
+Next.js 15.5.20 (App Router) + React 18 + TS · Fabric.js 5.3 · Hono API ·
 Drizzle + Neon Postgres · NextAuth · UploadThing · Tailwind/shadcn · bun.
 Deploy: push su `main` → Vercel automatico. **Il remoto è la fonte di verità.**
-Verifica locale: `bun run build` → `bun run start -p 3000` → playwright
-(executablePath /opt/pw-browsers/chromium-*/chrome-linux/chrome) su /demo.
+Verifica locale: `npm run check` → `npm run start -- --port 3000` →
+`npm run test:e2e:social` + `npm run test:e2e:editor-color` su /demo.
 GOTCHA: textbox JSON richiede `"styles":{}` · `name` interno riservato
 (clip/guide/group/table/chart/vignette) — i nomi utente vanno in `label` ·
 pkill del server: usare pattern `next[-]server` (altrimenti uccide se stesso) ·
@@ -3780,3 +3780,55 @@ DA RIFARE (task #280, segnato anche in ROADMAP → "DA SISTEMARE SUBITO"):
   rivedere a occhio prima del commit).
 Il codice è in src/features/editor/utils/shapes.ts (blocco "LIBRERIA FORME V2")
 e nella ricerca keyword del pannello Elementi.
+
+## Fatto (21/7, centottesima) — BASELINE AFFIDABILITÀ + SICUREZZA
+Ripresa completa dopo l'audit autonomo, senza cancellare funzioni né backlog.
+
+**CI e collaudi**
+- workflow con `AUTH_SECRET`/`AUTH_URL` esclusivamente E2E: Auth.js non manda
+  più `/sign-up` in errore in GitHub Actions;
+- test legali indipendenti dalla lingua della macchina (`en-US` esplicito);
+- test AI non esegue più un intero OCR per verificare un errore modello:
+  12/12 in ~4s invece di ~180s, mantenendo l'inferenza MODNet reale;
+- runner E2E con output in streaming, nome del file, timeout 6 minuti e retry:
+  un processo browser bloccato ora è identificabile e viene terminato;
+- **bug PaddleOCR trovato con una prova reale**: `dict.txt` usa CRLF, ma il
+  decoder separava solo su `\n`; il `\r` invisibile trasformava `IMMAGINIA`
+  in `I M M A G I N I A`, poi il gate qualità la scartava. Fix con splitlines
+  Windows/Linux. Livelli Magici 38/38; poster reale 10/10, 4 scritte incluse
+  `studio creativo`, ~1.2s OCR e ~2.3s flusso completo.
+
+**Framework e dipendenze**
+- Next.js **14.2.35 → 15.5.20** (patch di sicurezza corrente), route dinamiche
+  migrate ai `params` asincroni, tracing ristretto alla root del progetto;
+- middleware Auth.js sul runtime Node stabile di Next 15.5 e fuori da API,
+  asset, modelli e font: spariti i warning Jose/Edge e il costo sugli asset;
+- lint migrato da `next lint` deprecato a ESLint CLI;
+- Playwright **1.55.0 → 1.61.1**; PostCSS forzato a 8.5.20;
+- `npm audit --omit=dev`: **0 vulnerabilità**. Restano 4 moderate soltanto nel
+  loader esbuild obsoleto transitivo di Drizzle Kit (strumento sviluppo, mai
+  nel runtime; npm propone un downgrade incompatibile, quindi non forzato).
+
+**Hardening account e HTTP**
+- il token di recupero usa `AUTH_SECRET` (fallback legacy `NEXTAUTH_SECRET`);
+  in produzione senza segreto fallisce chiuso, mai più segreto pubblico;
+- password nuove/reset: minimo 8, massimo 72 caratteri; messaggio aggiornato
+  in tutte le 32 lingue; gli account vecchi continuano a poter accedere;
+- email normalizzate e confrontate case-insensitive (risolto anche il bug
+  `Marco@...` registrato ma non più trovabile al login);
+- rate limit gratuito in memoria: login, registrazione, recupero e reset;
+  `429` con `Retry-After`; risposta recupero non rivela account esistenti;
+- indice univoco case-insensitive su email nello schema, nella migrazione
+  Drizzle idempotente `0001_security_foundation` e nell'admin migrate;
+- header globali: HSTS, nosniff, SAMEORIGIN, referrer restrittivo,
+  Permissions-Policy e protezioni legacy;
+- `.env.example` completato per Auth URL, SMTP/Resend e provider AI opzionali.
+
+**Verifica finale locale**
+- typecheck + ESLint + build Next 15: verdi;
+- Social/legali/sicurezza: 8+9+11+13+13+16+9, tutti verdi;
+- Editor: 7+38+9+3+12+4+10+5, tutti verdi;
+- nuovo `test-security`: 9/9; audit produzione: 0.
+
+Backlog, forme V2 bocciate e nuove idee restano registrati: questo blocco
+stabilizza il nucleo, non riduce la superficie del prodotto.

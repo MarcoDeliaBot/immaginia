@@ -16,7 +16,12 @@ const browser = await chromium.launch({
 
 // ── 1) /privacy in inglese (default headless en) ──────────────────────────
 {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  // La lingua della macchina non deve cambiare il contratto del test.
+  const ctx = await browser.newContext({
+    viewport: { width: 1200, height: 900 },
+    locale: "en-US",
+  });
+  const page = await ctx.newPage();
   const resp = await page.goto("http://localhost:3000/privacy", {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
@@ -40,7 +45,7 @@ const browser = await chromium.launch({
   await page.locator('a[href="/termini"]').first().click();
   await page.waitForURL("**/termini", { timeout: 15_000 });
   check(page.url().endsWith("/termini"), "il link porta davvero a /termini");
-  await page.close();
+  await ctx.close();
 }
 
 // ── 2) /termini in ITALIANO (forziamo la lingua) ──────────────────────────
@@ -77,7 +82,11 @@ const browser = await chromium.launch({
 
 // ── 3) /sign-up: riga di consenso con link a Termini e Privacy ────────────
 {
-  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  const ctx = await browser.newContext({
+    viewport: { width: 1200, height: 900 },
+    locale: "en-US",
+  });
+  const page = await ctx.newPage();
   await page.goto("http://localhost:3000/sign-up", {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
@@ -91,7 +100,7 @@ const browser = await chromium.launch({
     (await page.locator('a[href="/privacy"]').count()) >= 1,
     "sign-up: link alla Privacy",
   );
-  await page.close();
+  await ctx.close();
 }
 
 // ── 4) Landing: footer con i link legali ──────────────────────────────────

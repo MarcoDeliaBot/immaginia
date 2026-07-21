@@ -736,7 +736,7 @@ export const lt: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Vis dėlto prisiminėte?",
   "auth.backToSignin": "Grįžti prie prisijungimo",
   "auth.reset.mismatch": "Abu slaptažodžiai nesutampa.",
-  "auth.reset.tooShort": "Slaptažodis per trumpas (mažiausiai 3 simboliai).",
+  "auth.reset.tooShort": "Slaptažodis per trumpas (mažiausiai 8 simboliai).",
   "auth.reset.invalidLink": "Netinkama arba pasibaigusio galiojimo nuoroda. Paprašykite naujos atkūrimo nuorodos.",
   "auth.reset.invalidTitle": "Netinkama nuoroda",
   "auth.reset.invalidDesc": "Ši atkūrimo nuoroda neišsami arba pasibaigusio galiojimo.",

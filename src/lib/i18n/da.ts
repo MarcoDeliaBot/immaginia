@@ -736,7 +736,7 @@ export const da: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Kom du i tanke om den alligevel?",
   "auth.backToSignin": "Tilbage til login",
   "auth.reset.mismatch": "De to adgangskoder stemmer ikke overens.",
-  "auth.reset.tooShort": "Adgangskoden er for kort (mindst 3 tegn).",
+  "auth.reset.tooShort": "Adgangskoden er for kort (mindst 8 tegn).",
   "auth.reset.invalidLink": "Ugyldigt eller udløbet link. Anmod om et nyt nulstillingslink.",
   "auth.reset.invalidTitle": "Ugyldigt link",
   "auth.reset.invalidDesc": "Dette nulstillingslink er ufuldstændigt eller udløbet.",

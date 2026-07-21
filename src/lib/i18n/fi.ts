@@ -736,7 +736,7 @@ export const fi: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Muistitko sen sittenkin?",
   "auth.backToSignin": "Takaisin kirjautumiseen",
   "auth.reset.mismatch": "Salasanat eivät täsmää.",
-  "auth.reset.tooShort": "Salasana on liian lyhyt (vähintään 3 merkkiä).",
+  "auth.reset.tooShort": "Salasana on liian lyhyt (vähintään 8 merkkiä).",
   "auth.reset.invalidLink": "Virheellinen tai vanhentunut linkki. Pyydä uusi palautuslinkki.",
   "auth.reset.invalidTitle": "Virheellinen linkki",
   "auth.reset.invalidDesc": "Tämä palautuslinkki on puutteellinen tai vanhentunut.",

@@ -736,7 +736,7 @@ export const ro: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Ți-ai amintit-o până la urmă?",
   "auth.backToSignin": "Înapoi la autentificare",
   "auth.reset.mismatch": "Cele două parole nu se potrivesc.",
-  "auth.reset.tooShort": "Parola este prea scurtă (minimum 3 caractere).",
+  "auth.reset.tooShort": "Parola este prea scurtă (minimum 8 caractere).",
   "auth.reset.invalidLink": "Link nevalid sau expirat. Solicită un nou link de resetare.",
   "auth.reset.invalidTitle": "Link nevalid",
   "auth.reset.invalidDesc": "Acest link de resetare este incomplet sau expirat.",

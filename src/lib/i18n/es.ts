@@ -736,7 +736,7 @@ export const es: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "¿La has recordado al final?",
   "auth.backToSignin": "Volver al inicio de sesión",
   "auth.reset.mismatch": "Las dos contraseñas no coinciden.",
-  "auth.reset.tooShort": "La contraseña es demasiado corta (mínimo 3 caracteres).",
+  "auth.reset.tooShort": "La contraseña es demasiado corta (mínimo 8 caracteres).",
   "auth.reset.invalidLink": "Enlace no válido o caducado. Solicita un nuevo enlace de restablecimiento.",
   "auth.reset.invalidTitle": "Enlace no válido",
   "auth.reset.invalidDesc": "Este enlace de restablecimiento está incompleto o ha caducado.",

@@ -736,7 +736,7 @@ export const bg: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Все пак си я спомнихте?",
   "auth.backToSignin": "Обратно към входа",
   "auth.reset.mismatch": "Двете пароли не съвпадат.",
-  "auth.reset.tooShort": "Паролата е твърде къса (минимум 3 знака).",
+  "auth.reset.tooShort": "Паролата е твърде къса (минимум 8 знака).",
   "auth.reset.invalidLink": "Невалидна или изтекла връзка. Заявете нова връзка за нулиране.",
   "auth.reset.invalidTitle": "Невалидна връзка",
   "auth.reset.invalidDesc": "Тази връзка за нулиране е непълна или изтекла.",

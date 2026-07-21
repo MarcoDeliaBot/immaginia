@@ -48,7 +48,12 @@ function engine() {
     if (!dictRes.ok) throw new Error("dizionario OCR non disponibile");
     const dictTxt = await dictRes.text();
     // come CTCLabelDecode di RapidOCR: ['blank'] + dizionario + [' ']
-    const chars = ["blank", ...dictTxt.split("\n"), " "];
+    // Il file ridistribuito da RapidOCR usa CRLF. Dividere soltanto su "\n"
+    // lasciava un "\r" dopo OGNI carattere riconosciuto: "IMMAGINIA"
+    // diventava "I M M A G I N I A" nel cancello qualità e veniva scartata
+    // come una sequenza di parole da una lettera. splitlines equivalente al
+    // loader Python originale, senza alterare gli indici del dizionario.
+    const chars = ["blank", ...dictTxt.split(/\r?\n/), " "];
     return { o, det, rec, chars };
   })().catch((e) => {
     enginePromise = null; // riprovabile

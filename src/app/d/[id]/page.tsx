@@ -17,15 +17,16 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }): Promise<Metadata> {
+  const { id } = await params;
   try {
     const r: any = await db.execute(sql`
       SELECT pd."title", pd."thumbnailUrl",
              u."name" AS "authorName", u."handle" AS "authorHandle"
       FROM "public_design" pd
       LEFT JOIN "user" u ON u."id" = pd."userId"
-      WHERE pd."id" = ${params.id} LIMIT 1
+      WHERE pd."id" = ${id} LIMIT 1
     `);
     const row = ((r?.rows ?? r ?? []) as any[])[0];
     if (!row) {
@@ -39,7 +40,7 @@ export async function generateMetadata({
     // og:image = URL http servito dalla route (i crawler NON accettano data URL);
     // relativo → risolto in assoluto dal metadataBase del layout radice.
     const images = row.thumbnailUrl
-      ? [{ url: `/d/${params.id}/og-image`, width: 1200, height: 900 }]
+      ? [{ url: `/d/${id}/og-image`, width: 1200, height: 900 }]
       : undefined;
     return {
       title,
@@ -62,10 +63,10 @@ export async function generateMetadata({
   }
 }
 
-export default function DesignDetailPage({
+export default async function DesignDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  return <DesignDetailClient params={params} />;
+  return <DesignDetailClient params={await params} />;
 }

@@ -736,7 +736,7 @@ export const ga: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "An cuimhin leat anois é?",
   "auth.backToSignin": "Ar ais chuig an síniú isteach",
   "auth.reset.mismatch": "Ní hionann an dá phasfhocal.",
-  "auth.reset.tooShort": "Tá an pasfhocal róghearr (3 charachtar ar a laghad).",
+  "auth.reset.tooShort": "Tá an pasfhocal róghearr (8 charachtar ar a laghad).",
   "auth.reset.invalidLink": "Nasc neamhbhailí nó éagtha. Iarr nasc athshocraithe nua.",
   "auth.reset.invalidTitle": "Nasc neamhbhailí",
   "auth.reset.invalidDesc": "Tá an nasc athshocraithe seo neamhiomlán nó éagtha.",

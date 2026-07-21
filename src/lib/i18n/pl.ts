@@ -736,7 +736,7 @@ export const pl: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Jednak sobie przypomniałeś?",
   "auth.backToSignin": "Powrót do logowania",
   "auth.reset.mismatch": "Oba hasła nie są takie same.",
-  "auth.reset.tooShort": "Hasło jest za krótkie (minimum 3 znaki).",
+  "auth.reset.tooShort": "Hasło jest za krótkie (minimum 8 znaki).",
   "auth.reset.invalidLink": "Nieprawidłowy lub wygasły link. Poproś o nowy link do resetowania.",
   "auth.reset.invalidTitle": "Nieprawidłowy link",
   "auth.reset.invalidDesc": "Ten link do resetowania jest niekompletny lub wygasł.",

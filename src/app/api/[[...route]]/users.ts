@@ -13,19 +13,48 @@ import {
   peekEmail,
   verifyResetToken,
 } from "@/lib/reset-token";
+import {
+  consumeRateLimit,
+  getClientIp,
+} from "@/lib/rate-limit";
+
+const rateLimitFor = (
+  headers: Headers,
+  scope: string,
+  limit: number,
+  windowMs: number,
+) => {
+  const ip = getClientIp(headers);
+  const result = consumeRateLimit(`${scope}:${ip}`, limit, windowMs);
+  return result.allowed ? null : result;
+};
 
 const app = new Hono()
   // ── Recupero password: invia il link di reset via email ──
   .post(
     "/forgot-password",
-    zValidator("json", z.object({ email: z.string().email() })),
+    zValidator("json", z.object({ email: z.string().email().max(254) })),
     async (c) => {
-      const { email } = c.req.valid("json");
+      const blocked = rateLimitFor(
+        c.req.raw.headers,
+        "password-forgot",
+        5,
+        15 * 60_000,
+      );
+      if (blocked) {
+        c.header("Retry-After", String(blocked.retryAfter));
+        return c.json(
+          { error: "rate-limit", retryAfter: blocked.retryAfter },
+          429,
+        );
+      }
+      const { email: rawEmail } = c.req.valid("json");
+      const email = rawEmail.trim().toLowerCase();
 
       const query = await db
         .select()
         .from(users)
-        .where(eq(users.email, email));
+        .where(sql`lower(${users.email}) = ${email}`);
       const user = query[0];
 
       // Risposta identica se l'utente non esiste o è solo-OAuth:
@@ -47,6 +76,7 @@ const app = new Hono()
         }
       })();
       const base =
+        process.env.AUTH_URL ||
         process.env.NEXTAUTH_URL ||
         (reqOrigin && !reqOrigin.includes("localhost") ? reqOrigin : "") ||
         "https://www.immaginia.com";
@@ -68,10 +98,23 @@ const app = new Hono()
       "json",
       z.object({
         token: z.string().min(10),
-        password: z.string().min(3).max(20),
+        password: z.string().min(8).max(72),
       }),
     ),
     async (c) => {
+      const blocked = rateLimitFor(
+        c.req.raw.headers,
+        "password-reset",
+        10,
+        15 * 60_000,
+      );
+      if (blocked) {
+        c.header("Retry-After", String(blocked.retryAfter));
+        return c.json(
+          { error: "rate-limit", retryAfter: blocked.retryAfter },
+          429,
+        );
+      }
       const { token, password } = c.req.valid("json");
 
       const email = peekEmail(token);
@@ -82,7 +125,7 @@ const app = new Hono()
       const query = await db
         .select()
         .from(users)
-        .where(eq(users.email, email));
+        .where(sql`lower(${users.email}) = ${email.toLowerCase()}`);
       const user = query[0];
       if (!user?.password) {
         return c.json({ error: "invalid" }, 400);
@@ -108,28 +151,41 @@ const app = new Hono()
     zValidator(
       "json",
       z.object({
-        name: z.string(),
-        email: z.string().email(),
-        password: z.string().min(3).max(20),
+        name: z.string().trim().min(1).max(120),
+        email: z.string().email().max(254),
+        password: z.string().min(8).max(72),
       })
     ),
     async (c) => {
-      const { name, email, password } = c.req.valid("json");
-
-      const hashedPassword = await bcrypt.hash(password, 12);
+      const blocked = rateLimitFor(
+        c.req.raw.headers,
+        "sign-up",
+        10,
+        60 * 60_000,
+      );
+      if (blocked) {
+        c.header("Retry-After", String(blocked.retryAfter));
+        return c.json(
+          { error: "rate-limit", retryAfter: blocked.retryAfter },
+          429,
+        );
+      }
+      const { name, email: rawEmail, password } = c.req.valid("json");
+      const email = rawEmail.trim().toLowerCase();
 
       const query = await db
         .select()
         .from(users)
-        .where(eq(users.email, email));
+        .where(sql`lower(${users.email}) = ${email}`);
 
       if (query[0]) {
         return c.json({ error: "Email already in use" }, 400);
       }
 
+      const hashedPassword = await bcrypt.hash(password, 12);
       await db.insert(users).values({
         email,
-        name,
+        name: name.trim(),
         password: hashedPassword,
       });
       

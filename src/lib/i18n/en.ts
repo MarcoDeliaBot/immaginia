@@ -735,7 +735,7 @@ export const en = {
   "auth.forgot.remembered": "Remembered it after all?",
   "auth.backToSignin": "Back to sign in",
   "auth.reset.mismatch": "The two passwords don't match.",
-  "auth.reset.tooShort": "The password is too short (minimum 3 characters).",
+  "auth.reset.tooShort": "The password is too short (minimum 8 characters).",
   "auth.reset.invalidLink": "Invalid or expired link. Request a new reset link.",
   "auth.reset.invalidTitle": "Invalid link",
   "auth.reset.invalidDesc": "This reset link is incomplete or expired.",

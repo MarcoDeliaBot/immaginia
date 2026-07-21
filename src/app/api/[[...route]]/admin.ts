@@ -134,6 +134,12 @@ const app = new Hono()
         CREATE UNIQUE INDEX IF NOT EXISTS "user_handle_unique"
         ON "user" (lower("handle")) WHERE "handle" IS NOT NULL
       `);
+      // Email univoca senza distinzione maiuscole/minuscole: evita account
+      // duplicati e chiude la race tra due registrazioni contemporanee.
+      await db.execute(sql`
+        CREATE UNIQUE INDEX IF NOT EXISTS "user_email_unique"
+        ON "user" (lower("email"))
+      `);
       // v4 (19/7): note di progetto (taccuino richieste cliente)
       await db.execute(sql`
         CREATE TABLE IF NOT EXISTS "project_note" (
@@ -328,6 +334,7 @@ const app = new Hono()
           "project_note",
           "user.usage",
           "user.profile-v6",
+          "user.email-unique",
           "public_design",
           "design_like",
           "follow",

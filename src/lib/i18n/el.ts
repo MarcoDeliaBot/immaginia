@@ -736,7 +736,7 @@ export const el: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Τελικά τον θυμηθήκατε;",
   "auth.backToSignin": "Επιστροφή στη σύνδεση",
   "auth.reset.mismatch": "Οι δύο κωδικοί πρόσβασης δεν ταιριάζουν.",
-  "auth.reset.tooShort": "Ο κωδικός πρόσβασης είναι πολύ σύντομος (τουλάχιστον 3 χαρακτήρες).",
+  "auth.reset.tooShort": "Ο κωδικός πρόσβασης είναι πολύ σύντομος (τουλάχιστον 8 χαρακτήρες).",
   "auth.reset.invalidLink": "Μη έγκυρος ή ληγμένος σύνδεσμος. Ζητήστε νέο σύνδεσμο επαναφοράς.",
   "auth.reset.invalidTitle": "Μη έγκυρος σύνδεσμος",
   "auth.reset.invalidDesc": "Αυτός ο σύνδεσμος επαναφοράς είναι ελλιπής ή έχει λήξει.",

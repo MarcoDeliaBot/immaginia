@@ -37,7 +37,7 @@ export const ResetPasswordCard = () => {
       setError(t("auth.reset.mismatch"));
       return;
     }
-    if (password.length < 3) {
+    if (password.length < 8) {
       setError(t("auth.reset.tooShort"));
       return;
     }
@@ -108,6 +108,8 @@ export const ResetPasswordCard = () => {
               type="password"
               disabled={loading}
               required
+              minLength={8}
+              maxLength={72}
             />
             <Input
               value={confirm}
@@ -116,6 +118,8 @@ export const ResetPasswordCard = () => {
               type="password"
               disabled={loading}
               required
+              minLength={8}
+              maxLength={72}
             />
             <Button className="w-full" type="submit" size="lg" disabled={loading}>
               {loading ? (

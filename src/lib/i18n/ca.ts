@@ -736,7 +736,7 @@ export const ca: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "L'has recordat al final?",
   "auth.backToSignin": "Tornar a l'inici de sessió",
   "auth.reset.mismatch": "Les dues contrasenyes no coincideixen.",
-  "auth.reset.tooShort": "La contrasenya és massa curta (mínim 3 caràcters).",
+  "auth.reset.tooShort": "La contrasenya és massa curta (mínim 8 caràcters).",
   "auth.reset.invalidLink": "Enllaç no vàlid o caducat. Sol·licita un nou enllaç de restabliment.",
   "auth.reset.invalidTitle": "Enllaç no vàlid",
   "auth.reset.invalidDesc": "Aquest enllaç de restabliment és incomplet o ha caducat.",

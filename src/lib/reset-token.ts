@@ -6,10 +6,22 @@ import crypto from "crypto";
 // Il trucco di sicurezza: la firma include un frammento dell'HASH della
 // password attuale. Appena la password cambia, tutti i token emessi prima
 // smettono di essere validi → ogni link è automaticamente MONOUSO.
-// Scadenza: 30 minuti. Segreto: NEXTAUTH_SECRET.
+// Scadenza: 30 minuti. Segreto: AUTH_SECRET (NEXTAUTH_SECRET solo legacy).
 // ─────────────────────────────────────────────────────────────────────────────
 
-const secret = () => process.env.NEXTAUTH_SECRET ?? "immaginia-dev-secret";
+const secret = () => {
+  const value =
+    process.env.AUTH_SECRET?.trim() || process.env.NEXTAUTH_SECRET?.trim();
+
+  if (value) return value;
+
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET is required to create password reset tokens");
+  }
+
+  // Solo sviluppo locale: mai usato da build/preview/produzione.
+  return "immaginia-local-development-reset-secret-only";
+};
 
 const sign = (payload: string, passwordHash: string) =>
   crypto

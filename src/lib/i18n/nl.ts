@@ -736,7 +736,7 @@ export const nl: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Toch weer herinnerd?",
   "auth.backToSignin": "Terug naar inloggen",
   "auth.reset.mismatch": "De twee wachtwoorden komen niet overeen.",
-  "auth.reset.tooShort": "Het wachtwoord is te kort (minimaal 3 tekens).",
+  "auth.reset.tooShort": "Het wachtwoord is te kort (minimaal 8 tekens).",
   "auth.reset.invalidLink": "Ongeldige of verlopen link. Vraag een nieuwe herstellink aan.",
   "auth.reset.invalidTitle": "Ongeldige link",
   "auth.reset.invalidDesc": "Deze herstellink is onvolledig of verlopen.",

@@ -4,8 +4,31 @@ import webpack from "next/dist/compiled/webpack/webpack-lib.js";
 
 const projectDir = path.dirname(fileURLToPath(import.meta.url));
 
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-DNS-Prefetch-Control", value: "off" },
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+  { key: "Origin-Agent-Cluster", value: "?1" },
+  {
+    key: "Permissions-Policy",
+    value:
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=31536000; includeSubDomains",
+  },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Evita che un lockfile estraneo nella home allarghi il tracing del build.
+  outputFileTracingRoot: projectDir,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   webpack: (config, { isServer }) => {
     // transformers.js self-hostato (Livelli Magici / Rimuovi sfondo / Upscale):
     // 1) forziamo il build WEB della libreria anche nella compilazione SSR

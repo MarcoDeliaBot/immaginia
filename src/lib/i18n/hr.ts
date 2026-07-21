@@ -736,7 +736,7 @@ export const hr: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Ipak se sjećaš?",
   "auth.backToSignin": "Natrag na prijavu",
   "auth.reset.mismatch": "Lozinke se ne podudaraju.",
-  "auth.reset.tooShort": "Lozinka je prekratka (najmanje 3 znaka).",
+  "auth.reset.tooShort": "Lozinka je prekratka (najmanje 8 znaka).",
   "auth.reset.invalidLink": "Nevažeća ili istekla poveznica. Zatraži novu poveznicu za ponovno postavljanje.",
   "auth.reset.invalidTitle": "Nevažeća poveznica",
   "auth.reset.invalidDesc": "Ova poveznica za ponovno postavljanje nepotpuna je ili istekla.",

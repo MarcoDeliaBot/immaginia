@@ -736,7 +736,7 @@ export const eu: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Azkenean gogoratu duzu?",
   "auth.backToSignin": "Itzuli saioa hastera",
   "auth.reset.mismatch": "Bi pasahitzak ez datoz bat.",
-  "auth.reset.tooShort": "Pasahitza laburregia da (gutxienez 3 karaktere).",
+  "auth.reset.tooShort": "Pasahitza laburregia da (gutxienez 8 karaktere).",
   "auth.reset.invalidLink": "Esteka baliogabea edo iraungia. Eskatu berrezartzeko esteka berri bat.",
   "auth.reset.invalidTitle": "Esteka baliogabea",
   "auth.reset.invalidDesc": "Berrezartzeko esteka hau osatugabea edo iraungia da.",

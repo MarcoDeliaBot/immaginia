@@ -15,9 +15,10 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
-  params: { handle: string };
+  params: Promise<{ handle: string }>;
 }): Promise<Metadata> {
-  const handle = params.handle.toLowerCase();
+  const { handle: rawHandle } = await params;
+  const handle = rawHandle.toLowerCase();
   try {
     const r: any = await db.execute(sql`
       SELECT "name", "image", "handle", "bio"
@@ -25,17 +26,17 @@ export async function generateMetadata({
     `);
     const row = ((r?.rows ?? r ?? []) as any[])[0];
     if (!row) {
-      return { title: `@${params.handle} · Immaginia` };
+      return { title: `@${rawHandle} · Immaginia` };
     }
-    const name = row.name ?? `@${row.handle ?? params.handle}`;
-    const title = `${name} (@${row.handle ?? params.handle}) · Immaginia`;
+    const name = row.name ?? `@${row.handle ?? rawHandle}`;
+    const title = `${name} (@${row.handle ?? rawHandle}) · Immaginia`;
     const description = row.bio
       ? String(row.bio)
       : `${name}'s designs on Immaginia. Follow to see their new creations.`;
     // og:image = URL http servito dalla route (no data URL per i crawler);
     // relativo → assoluto via metadataBase del layout radice.
     const images = row.image
-      ? [{ url: `/u/${params.handle.toLowerCase()}/og-image` }]
+      ? [{ url: `/u/${handle}/og-image` }]
       : undefined;
     return {
       title,
@@ -54,14 +55,14 @@ export async function generateMetadata({
       },
     };
   } catch {
-    return { title: `@${params.handle} · Immaginia` };
+    return { title: `@${rawHandle} · Immaginia` };
   }
 }
 
-export default function ProfilePage({
+export default async function ProfilePage({
   params,
 }: {
-  params: { handle: string };
+  params: Promise<{ handle: string }>;
 }) {
-  return <ProfileClient params={params} />;
+  return <ProfileClient params={await params} />;
 }

@@ -3,17 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "overrides": {
-    "onnxruntime-node": "npm:empty-npm-package@1.0.0"
+    "onnxruntime-node": "npm:empty-npm-package@1.0.0",
+    "postcss": "8.5.20"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run build",
-    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-legal.mjs",
+    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-legal.mjs e2e/test-security.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
+    "test:e2e:security": "node e2e/test-security.mjs",
     "test:e2e:editor-color": "node e2e/run.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-svg-import.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs",
     "test:e2e:save-guard": "node e2e/test-save-guard.mjs",
     "test:e2e:ai-engine": "node e2e/test-ai-engine.mjs",
@@ -123,7 +125,7 @@
     "lodash.debounce": "^4.0.8",
     "lucide-react": "^0.399.0",
     "material-colors": "^1.2.6",
-    "next": "14.2.35",
+    "next": "15.5.20",
     "next-auth": "5.0.0-beta.31",
     "next-themes": "^0.3.0",
     "nodemailer": "9.0.3",
@@ -165,9 +167,9 @@
     "dotenv": "^16.4.5",
     "drizzle-kit": "0.31.10",
     "eslint": "^8",
-    "eslint-config-next": "14.2.35",
+    "eslint-config-next": "15.5.20",
     "pg": "^8.12.0",
-    "playwright": "1.55.0",
+    "playwright": "1.61.1",
     "postcss": "8.5.20",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"

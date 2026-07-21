@@ -736,7 +736,7 @@ export const mt: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Wara kollox ftakartha?",
   "auth.backToSignin": "Lura għad-dħul",
   "auth.reset.mismatch": "Iż-żewġ passwords ma jaqblux.",
-  "auth.reset.tooShort": "Il-password qasira wisq (minimu 3 karattri).",
+  "auth.reset.tooShort": "Il-password qasira wisq (minimu 8 karattri).",
   "auth.reset.invalidLink": "Link invalidu jew skadut. Itlob link ġdid tar-reset.",
   "auth.reset.invalidTitle": "Link invalidu",
   "auth.reset.invalidDesc": "Dan il-link tar-reset huwa inkomplut jew skadut.",

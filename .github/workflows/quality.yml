@@ -19,6 +19,10 @@ jobs:
     env:
       # Abilita window.__ed soltanto nel build E2E della CI, mai su Vercel.
       NEXT_PUBLIC_E2E: "true"
+      # Auth.js richiede un secret anche quando i test usano utenti/API mock.
+      # È un valore esclusivamente CI, non è una credenziale di produzione.
+      AUTH_SECRET: "immaginia-ci-e2e-only-not-for-production-2026"
+      AUTH_URL: "http://localhost:3000"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

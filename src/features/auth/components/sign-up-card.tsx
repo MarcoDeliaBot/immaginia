@@ -97,8 +97,8 @@ export const SignUpCard = () => {
             placeholder={t("auth.password")}
             type="password"
             required
-            minLength={3}
-            maxLength={20}
+            minLength={8}
+            maxLength={72}
           />
           <Button
             className="w-full"

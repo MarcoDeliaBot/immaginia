@@ -736,7 +736,7 @@ export const et: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Tuli ikkagi meelde?",
   "auth.backToSignin": "Tagasi sisselogimisse",
   "auth.reset.mismatch": "Kaks parooli ei ühti.",
-  "auth.reset.tooShort": "Parool on liiga lühike (vähemalt 3 tähemärki).",
+  "auth.reset.tooShort": "Parool on liiga lühike (vähemalt 8 tähemärki).",
   "auth.reset.invalidLink": "Vigane või aegunud link. Küsi uus lähtestamislink.",
   "auth.reset.invalidTitle": "Vigane link",
   "auth.reset.invalidDesc": "See lähtestamislink on puudulik või aegunud.",

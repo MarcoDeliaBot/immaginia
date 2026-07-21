@@ -736,7 +736,7 @@ export const be: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Успомнілі ўрэшце?",
   "auth.backToSignin": "Назад да ўваходу",
   "auth.reset.mismatch": "Два паролі не супадаюць.",
-  "auth.reset.tooShort": "Пароль занадта кароткі (мінімум 3 сімвалы).",
+  "auth.reset.tooShort": "Пароль занадта кароткі (мінімум 8 сімвалы).",
   "auth.reset.invalidLink": "Няправільная ці пратэрмінаваная спасылка. Запытайце новую спасылку для скіду.",
   "auth.reset.invalidTitle": "Няправільная спасылка",
   "auth.reset.invalidDesc": "Гэта спасылка для скіду няпоўная ці пратэрмінаваная.",

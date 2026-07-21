@@ -736,7 +736,7 @@ export const uk: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Усе-таки згадали?",
   "auth.backToSignin": "Назад до входу",
   "auth.reset.mismatch": "Два паролі не збігаються.",
-  "auth.reset.tooShort": "Пароль надто короткий (щонайменше 3 символи).",
+  "auth.reset.tooShort": "Пароль надто короткий (щонайменше 8 символи).",
   "auth.reset.invalidLink": "Недійсне або застаріле посилання. Запросіть нове посилання для скидання.",
   "auth.reset.invalidTitle": "Недійсне посилання",
   "auth.reset.invalidDesc": "Це посилання для скидання неповне або застаріле.",

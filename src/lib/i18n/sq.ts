@@ -733,7 +733,7 @@ export const sq: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "E kujtove në fund të fundit?",
   "auth.backToSignin": "Kthehu te hyrja",
   "auth.reset.mismatch": "Të dy fjalëkalimet nuk përputhen.",
-  "auth.reset.tooShort": "Fjalëkalimi është shumë i shkurtër (minimumi 3 karaktere).",
+  "auth.reset.tooShort": "Fjalëkalimi është shumë i shkurtër (minimumi 8 karaktere).",
   "auth.reset.invalidLink": "Lidhje e pavlefshme ose e skaduar. Kërko një lidhje të re rivendosjeje.",
   "auth.reset.invalidTitle": "Lidhje e pavlefshme",
   "auth.reset.invalidDesc": "Kjo lidhje rivendosjeje është e paplotë ose e skaduar.",

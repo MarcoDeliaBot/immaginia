@@ -11,11 +11,12 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
+    const { id } = await params;
     const r: any = await db.execute(sql`
-      SELECT "thumbnailUrl" FROM "public_design" WHERE "id" = ${params.id} LIMIT 1
+      SELECT "thumbnailUrl" FROM "public_design" WHERE "id" = ${id} LIMIT 1
     `);
     const row = ((r?.rows ?? r ?? []) as any[])[0];
     const url: string | undefined = row?.thumbnailUrl ?? undefined;

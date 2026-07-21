@@ -736,7 +736,7 @@ export const sl: Record<TranslationKey, string> = {
   "auth.forgot.remembered": "Se je vseeno spomniš?",
   "auth.backToSignin": "Nazaj na prijavo",
   "auth.reset.mismatch": "Gesli se ne ujemata.",
-  "auth.reset.tooShort": "Geslo je prekratko (najmanj 3 znaki).",
+  "auth.reset.tooShort": "Geslo je prekratko (najmanj 8 znaki).",
   "auth.reset.invalidLink": "Neveljavna ali potekla povezava. Zahtevaj novo povezavo za ponastavitev.",
   "auth.reset.invalidTitle": "Neveljavna povezava",
   "auth.reset.invalidDesc": "Ta povezava za ponastavitev je nepopolna ali potekla.",

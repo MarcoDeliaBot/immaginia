@@ -9,10 +9,11 @@ export const dynamic = "force-dynamic";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { handle: string } },
+  { params }: { params: Promise<{ handle: string }> },
 ) {
   try {
-    const handle = params.handle.toLowerCase();
+    const { handle: rawHandle } = await params;
+    const handle = rawHandle.toLowerCase();
     const r: any = await db.execute(sql`
       SELECT "image" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
     `);
