@@ -907,9 +907,10 @@ Ha chiesto: STUDIARE Canva a fondo PRIMA di scrivere codice.
   Google Trends → LLM si auto-interroga sulle esigenze clienti → naviga
   siti design per ispirazione (MAI file protetti) → prompt auto-costruiti
   → Magic Design genera migliaia di template → POST /api/templates/ingest
-  (endpoint da creare, protetto da chiave). n8n self-hosted = gratis;
-  serve Marco per l'hosting (docker). Pezzi solo-AI: endpoint ingest,
-  prompt di auto-interrogazione, workflow n8n esportabile (.json).
+  (endpoint da creare, protetto da chiave). ✅ **n8n self-hosted ATTIVO
+  su `n8nprimosugoogle.com` (nostro, 21/7)** — l'hosting NON è più un blocco.
+  Resta a me: endpoint ingest, prompt di auto-interrogazione, workflow n8n
+  esportabile (.json). Stesso n8n utile anche per moderazione/ticket/legale.
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
   HF Space Gradio gratuito; LaMa 200MB troppo pesante in-browser). Condivide
   base con #76 V2.
@@ -2568,7 +2569,8 @@ finire e cosa non è stato fatto."
    V2→CapCut, lingue non-UE+RTL, import SVG immagini, /admin extra),
    ⬜ NON FATTO (feature-mining P1-P3, diagrammi, pannelli VistaCreate, AI
    assistente, magie AI mancanti, dashboard/editor mancanti, Fase 5, M6,
-   sorgenti immagini), 🔑 DIPENDE DA MARCO (OAuth, Stripe, SMTP, n8n).
+   sorgenti immagini), 🔑 DIPENDE DA MARCO (OAuth, Stripe, SMTP —
+   n8n NON più: self-hosted nostro su n8nprimosugoogle.com dal 21/7).
    Legenda estesa con 🟡 "da finire (iniziato)". Data → 19 luglio.
 Consegnata la ROADMAP.md aggiornata a Marco (SendUserFile).
 Nessun codice toccato: solo roadmap + memoria.

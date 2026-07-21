@@ -5,7 +5,19 @@
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
 > vere ovunque, mai icone generiche).
-> Legenda: ✅ fatto e live · 🔶 fatto, da validare sul live · 🟡 da finire (iniziato) · ⬜ da fare · 🔑 serve Marco
+>
+> **LEGENDA STATI** (solo queste 5 icone indicano lo stato):
+> ✅ fatto e **live** · 🔶 fatto, da **validare** sul live · 🟡 **da finire** (iniziato) ·
+> ⬜ **da fare** · 🔑 **serve Marco** (chiavi/account).
+> 🔴 **In ROSSO = da fare / non finito / non online** → cioè ⬜ + 🟡 + 🔑 + tutto ciò
+> che è gated dietro le chiavi. Vista colorata a colpo d'occhio: **`docs/STATO.html`**.
+>
+> ⚠️ **NON sono stati** le icone-decorative dei titoli di sezione (🔷 diagrammi,
+> 🎬 video, 🎨 vistacreate, 🔍 feature-mining, 🛠️ skill, 📋 kanban, 🏢 business…):
+> sono solo icone tematiche. Lo stato vero è nel testo (es. "FEATURE DA FARE").
+>
+> 🆕 **21/7:** **n8n è NOSTRO** e self-hosted su `n8nprimosugoogle.com` → non è più un
+> blocco: sblocca la fabbrica template #74 e le automazioni (moderazione/ticket/legale).
 
 ---
 
@@ -156,8 +168,10 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 - Chiavi **OAuth** Google + GitHub → login social attivo.
 - Chiavi **Stripe** + webhook → pagamenti del Pro.
 - **SMTP** di casa → email (recupero password + feedback via mail).
-- Hosting **n8n** (un VPS) → fabbrica template, quando vorrai.
 - ✅ già fatto: dominio **www.immaginia.com**.
+- ✅ già fatto: **n8n self-hosted NOSTRO su `n8nprimosugoogle.com`** (21/7) →
+  sblocca la fabbrica template #74 e le automazioni (moderazione, ticket, legale).
+  Resta da fare a me: l'endpoint `POST /api/templates/ingest` + il workflow n8n.
 
 *(Dettaglio completo di ogni voce nelle sezioni sotto.)*
 
@@ -863,7 +877,7 @@ sono **leve del Pro**; Scuola/Pagine sono **carburante per feed e gig**.
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53
 cronologia versioni · #36 tema scuro · Content-Planner-lite · Bulk Create
-da CSV · #74 fabbrica template n8n (🔑 hosting) ·
+da CSV · #74 fabbrica template n8n (✅ hosting nostro: n8nprimosugoogle.com — resta l'endpoint ingest) ·
 **#9 VIDEO (Tappa 3)** — ⚠️ **RACCOMANDAZIONE REVISIONATA (21/7 →
 `docs/STUDIO-VIDEO-PRO.md`, confronto critico non pilotato).** OpenCut NON è
 più "la fonte principale": è un CapCut-clone virale (52k⭐) ma **immaturo** —
@@ -1053,7 +1067,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
 | ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `AUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
-| Hosting n8n (docker) | un VPS qualsiasi | Fabbrica template #74 (M4) | quando vorrai |
+| ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8nprimosugoogle.com`** (21/7) | self-hosted, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | resta a me: endpoint `/api/templates/ingest` + workflow |
 
 ---
 
