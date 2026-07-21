@@ -80,7 +80,6 @@ import { useHotkeys } from "@/features/editor/hooks/use-hotkeys";
 import { useClipboard } from "@/features/editor/hooks//use-clipboard";
 import { useAutoResize } from "@/features/editor/hooks/use-auto-resize";
 import { useCanvasEvents } from "@/features/editor/hooks/use-canvas-events";
-import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useLoadState } from "@/features/editor/hooks/use-load-state";
 import { logClientActivity } from "@/lib/activity-client";
 
@@ -3388,7 +3387,9 @@ export const useEditor = ({
   const guidesLockedRef = useRef(false);
   const cropRef = useRef<CropController | null>(null);
 
-  useWindowEvents();
+  // L'avviso di uscita ("modifiche non salvate") ora vive in editor.tsx,
+  // accanto al debounce del salvataggio: solo lì si sa se c'è davvero
+  // qualcosa di non ancora confermato dal server.
 
   // Multi-pagina (#35): useHistory continua a salvare SOLO il canvas
   // attivo (non sa nulla di pagine) — qui intercettiamo il suo output e lo

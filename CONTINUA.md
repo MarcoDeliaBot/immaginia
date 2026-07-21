@@ -3562,3 +3562,28 @@ Motore AI 8/8. Suite completa verde, lint 0 warning, build ok.
 LIMITE ONESTO (per il confronto con Canva): le ICONE/frecce non vengono ancora
 staccate come livelli separati (restano nello sfondo). Serve un detector di
 oggetti grafici (SlimSAM/connected-components) → è la V3 in roadmap.
+
+## Fatto (21/7, centoduesima) — AVVISO DI USCITA INTELLIGENTE
+Domanda di Marco: ricaricando l'editor il browser diceva "le modifiche
+apportate potrebbero non essere salvate" — perché? Problema nuovo?
+**Diagnosi**: nessun dato a rischio; era l'handler `beforeunload` della base
+tutorial, INCONDIZIONATO: chiedeva conferma a OGNI ricarica, anche a lavoro
+completamente salvato. Un falso allarme che spaventa (e nasconde l'avviso
+VERO quando servirebbe).
+
+Fix — l'avviso ora dice la verità:
+- **Sporco a sequenza** in editor.tsx: ogni modifica incrementa `saveSeq`;
+  la conferma del server porta `savedSeq` alla sequenza spedita. Avviso SOLO
+  se divergono (salvataggio in coda nel debounce 500ms, in volo, o fallito).
+- **Flush all'uscita**: il beforeunload fa PARTIRE subito il salvataggio in
+  coda (debounce.flush) — se l'utente poi resta, il lavoro è già salvo.
+- `useWindowEvents({ isDirty, flush })` spostato da use-editor (che non sa
+  nulla dei salvataggi) a editor.tsx, accanto al debounce; senza opzioni
+  resta prudente come prima.
+
+Test nuovo `test-save-guard` (in CI dentro test:e2e:editor-color), sonda con
+Event("beforeunload") cancelable: lavoro salvato → NIENTE conferma; modifica
+in coda → conferma; dopo il PATCH confermato (mock 200) → di nuovo niente; e
+il flush fa partire davvero il salvataggio. **4/4**. Suite completa verde
+(editor 7+32+9+3+8+4, Social+legali; un flake transitorio del leaderboard in
+catena, verde alla riesecuzione singola e in catena), lint 0 warning, build ok.

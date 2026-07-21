@@ -11,6 +11,7 @@ import {
   ActiveTool, 
   selectionDependentTools
 } from "@/features/editor/types";
+import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { Navbar } from "@/features/editor/components/navbar";
 import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
@@ -93,6 +94,14 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   // progetto. editorRef evita la closure stantia dentro il debounce.
   const editorRef = useRef<any>(undefined);
 
+  // ── Modifiche "sporche" a sequenza (21/7, segnalazione Marco) ───────────
+  // Ogni modifica incrementa saveSeq; quando il server CONFERMA un
+  // salvataggio, savedSeq raggiunge la sequenza spedita. Sporco = le due
+  // divergono (salvataggio in coda, in volo o fallito). Serve all'avviso di
+  // uscita: niente più "modifiche non salvate" a lavoro già salvato.
+  const saveSeqRef = useRef(0);
+  const savedSeqRef = useRef(0);
+
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const debouncedSave = useCallback(
     debounce(
@@ -101,16 +110,41 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         height: number,
         width: number,
       }) => {
+        const seq = saveSeqRef.current; // copre tutte le modifiche fin qui
         const thumbnailUrl = await editorRef.current
           ?.getThumbnail?.()
           .catch(() => "");
-        mutate({
-          ...values,
-          ...(thumbnailUrl ? { thumbnailUrl } : {}),
-        });
+        mutate(
+          {
+            ...values,
+            ...(thumbnailUrl ? { thumbnailUrl } : {}),
+          },
+          {
+            onSuccess: () => {
+              savedSeqRef.current = Math.max(savedSeqRef.current, seq);
+            },
+          },
+        );
     },
     500
   ), [mutate]);
+
+  // marca la modifica PRIMA del debounce: così l'avviso di uscita è vero
+  // anche nella finestra dei 500ms in cui il salvataggio è solo in coda
+  const queueSave = useCallback(
+    (values: { json: string; height: number; width: number }) => {
+      saveSeqRef.current += 1;
+      debouncedSave(values);
+    },
+    [debouncedSave],
+  );
+
+  useWindowEvents({
+    isDirty: () => saveSeqRef.current !== savedSeqRef.current,
+    flush: () => {
+      debouncedSave.flush();
+    },
+  });
 
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
   // Menu tasto destro (Fase 3)
@@ -138,7 +172,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     defaultWidth: initialData.width,
     defaultHeight: initialData.height,
     clearSelectionCallback: onClearSelection,
-    saveCallback: debouncedSave,
+    saveCallback: queueSave,
   });
   editorRef.current = editor;
 
