@@ -24,6 +24,10 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
 - ✅ **A2 · SPLIT al playhead (stile CapCut)** — pulsante forbici nei controlli:
   divide la clip corrente in due al cursore (immagini: imgDur; video: start/end),
   guardia di 0.2s dai bordi, disattivo se non divisibile. Test esteso a 13/13.
+- ✅ **A3 · MUSICA DI SOTTOFONDO** — pannello Musica: carica un audio, cursore
+  volume, rimozione. Anteprima con `<audio>` sincronizzato a play/stop/seek; in
+  export mix con l'audio del montaggio via ffmpeg `amix` (fallback: senza musica
+  se il mix fallisce). Test esteso a 17/17.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

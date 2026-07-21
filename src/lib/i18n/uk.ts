@@ -1252,4 +1252,9 @@ export const uk: Record<TranslationKey, string> = {
   "video.fx.blur": "Розмиття",
   "video.split": "Розділити",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Музика",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

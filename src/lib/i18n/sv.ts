@@ -1252,4 +1252,9 @@ export const sv: Record<TranslationKey, string> = {
   "video.fx.blur": "Oskärpa",
   "video.split": "Dela",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Musik",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

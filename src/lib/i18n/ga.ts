@@ -1252,4 +1252,9 @@ export const ga: Record<TranslationKey, string> = {
   "video.fx.blur": "Doiléiriú",
   "video.split": "Roinn",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Ceol",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

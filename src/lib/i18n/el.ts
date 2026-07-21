@@ -1252,4 +1252,9 @@ export const el: Record<TranslationKey, string> = {
   "video.fx.blur": "Θόλωμα",
   "video.split": "Διαίρεση",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Μουσική",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

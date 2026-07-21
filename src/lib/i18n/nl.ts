@@ -1252,4 +1252,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.fx.blur": "Vervaging",
   "video.split": "Splitsen",
   "video.splitTip": "Clip splitsen op de afspeelkop",
+  "video.music": "Muziek",
+  "video.musicAdd": "Achtergrondmuziek toevoegen",
+  "video.musicVolume": "Muziekvolume",
+  "video.musicRemove": "Muziek verwijderen",
+  "video.addingMusic": "Muziek toevoegen",
 };

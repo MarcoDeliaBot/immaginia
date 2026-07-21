@@ -110,8 +110,10 @@ export default function VideoStudioPage() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [out, setOut] = useState<{ name: string; url: string; size: number } | null>(null);
+  const [music, setMusic] = useState<{ file: File; url: string; name: string; volume: number } | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
   const ffRef = useRef<FF | null>(null);
   const rafRef = useRef<number>(0);
   const lastTsRef = useRef<number>(0);
@@ -244,6 +246,14 @@ export default function VideoStudioPage() {
       v.currentTime = at.clip.start + at.local;
       v.play().catch(() => {});
     }
+    const m = musicRef.current;
+    if (m && music) {
+      try {
+        m.currentTime = Math.min(curRef.current, m.duration || curRef.current);
+      } catch {}
+      m.volume = music.volume;
+      m.play().catch(() => {});
+    }
     rafRef.current = requestAnimationFrame(tick);
   };
 
@@ -254,6 +264,7 @@ export default function VideoStudioPage() {
     mediaRef.current.forEach((el) => {
       if (el instanceof HTMLVideoElement) el.pause();
     });
+    musicRef.current?.pause();
     if (ended) setCurTime(curRef.current);
   };
 
@@ -262,6 +273,12 @@ export default function VideoStudioPage() {
     curRef.current = Math.max(0, Math.min(totalDur, time));
     setCurTime(curRef.current);
     drawFrame(curRef.current);
+    const m = musicRef.current;
+    if (m) {
+      try {
+        m.currentTime = Math.min(curRef.current, m.duration || curRef.current);
+      } catch {}
+    }
   };
 
   useEffect(() => {
@@ -345,6 +362,27 @@ export default function VideoStudioPage() {
     mediaRef.current.delete(id);
     if (selId === id) setSelId(null);
     seek(0);
+  };
+
+  // ── MUSICA DI SOTTOFONDO ──
+  const addMusic = (files: FileList | File[] | null) => {
+    const f = files && Array.from(files)[0];
+    if (!f || !f.type.startsWith("audio/")) return;
+    setMusic((prev) => {
+      if (prev) URL.revokeObjectURL(prev.url);
+      return { file: f, url: URL.createObjectURL(f), name: f.name, volume: 0.8 };
+    });
+  };
+  const removeMusic = () => {
+    setMusic((prev) => {
+      if (prev) URL.revokeObjectURL(prev.url);
+      return null;
+    });
+    musicRef.current?.pause();
+  };
+  const setMusicVolume = (v: number) => {
+    setMusic((prev) => (prev ? { ...prev, volume: v } : prev));
+    if (musicRef.current) musicRef.current.volume = v;
   };
   const moveClip = (id: string, dir: -1 | 1) => {
     setClips((prev) => {
@@ -504,13 +542,38 @@ export default function VideoStudioPage() {
       const listTxt = names.map((n) => `file '${n}'`).join("\n");
       await ff.writeFile("list.txt", new TextEncoder().encode(listTxt));
       await ff.exec(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "movie.mp4"]);
-      const data = await ff.readFile("movie.mp4");
+
+      // musica di sottofondo: mix con l'audio del montaggio (fallback: senza musica)
+      let finalName = "movie.mp4";
+      let musicName = "";
+      if (music) {
+        try {
+          setBusy(t("video.addingMusic"));
+          setProgress(0);
+          musicName = "music" + (music.file.name.match(/\.\w+$/)?.[0] ?? ".mp3");
+          await ff.writeFile(musicName, await fetchFile(music.file));
+          await ff
+            .exec([
+              "-i", "movie.mp4", "-i", musicName,
+              "-filter_complex",
+              `[1:a]volume=${music.volume.toFixed(2)}[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]`,
+              "-map", "0:v", "-map", "[a]",
+              "-c:v", "copy", "-c:a", "aac", "-shortest", "movie_m.mp4",
+            ])
+            .catch(() => {});
+          if (await segExists(ff, "movie_m.mp4")) finalName = "movie_m.mp4";
+        } catch {}
+      }
+
+      const data = await ff.readFile(finalName);
       const blob = new Blob([data], { type: "video/mp4" });
       if (!blob.size) throw new Error("output vuoto / empty output");
       setOut({ name: "movie.mp4", url: URL.createObjectURL(blob), size: blob.size });
       for (const n of names) await ff.deleteFile(n).catch(() => {});
       await ff.deleteFile("list.txt").catch(() => {});
       await ff.deleteFile("movie.mp4").catch(() => {});
+      await ff.deleteFile("movie_m.mp4").catch(() => {});
+      if (musicName) await ff.deleteFile(musicName).catch(() => {});
     } catch (e: any) {
       setError(String(e?.message || e));
     } finally {
@@ -711,6 +774,59 @@ export default function VideoStudioPage() {
               )}
             </div>
 
+            {/* ── MUSICA DI SOTTOFONDO ── */}
+            <div className="rounded-2xl border bg-white p-4" data-testid="music-panel">
+              <p className="text-[14px] font-semibold text-slate-700">{t("video.music")}</p>
+              {music ? (
+                <div className="mt-2 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-[13.5px] text-slate-600" data-testid="music-name">
+                      🎵 {music.name.slice(0, 24)}
+                    </span>
+                    <button
+                      type="button"
+                      data-testid="music-remove"
+                      title={t("video.musicRemove")}
+                      onClick={removeMusic}
+                      className="grid size-7 shrink-0 place-items-center rounded-full border text-rose-500 hover:bg-rose-50"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </div>
+                  <label className="block">
+                    <span className="text-[12.5px] text-slate-500">{t("video.musicVolume")}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={1}
+                      step={0.05}
+                      value={music.volume}
+                      data-testid="music-volume"
+                      onChange={(e) => setMusicVolume(parseFloat(e.target.value))}
+                      className="mt-1 w-full accent-[#7C3AED]"
+                    />
+                  </label>
+                </div>
+              ) : (
+                <label
+                  className="mt-2 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2 text-[13.5px] text-slate-500 transition hover:border-primary/60 hover:text-primary"
+                  data-testid="music-add"
+                >
+                  <FileAudio className="size-4" />
+                  {t("video.musicAdd")}
+                  <input
+                    type="file"
+                    accept="audio/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      addMusic(e.target.files);
+                      e.currentTarget.value = "";
+                    }}
+                  />
+                </label>
+              )}
+            </div>
+
             {sel && (
               <div className="rounded-2xl border bg-white p-4" data-testid="clip-panel">
                 <p className="text-[14px] font-semibold text-slate-700">
@@ -903,6 +1019,10 @@ export default function VideoStudioPage() {
           </div>
           <p className="mt-1 text-[12.5px] text-slate-400">{t("video.addHint")}</p>
         </div>
+
+        {/* elemento audio nascosto per la musica di sottofondo (anteprima) */}
+        {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+        <audio ref={musicRef} src={music?.url} preload="auto" className="hidden" />
       </main>
     </div>
   );

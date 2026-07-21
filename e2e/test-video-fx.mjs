@@ -19,6 +19,27 @@ const PNG_1x1 = Buffer.from(
   "base64",
 );
 
+// WAV PCM silenzioso valido (per la musica di sottofondo)
+const makeWav = (seconds = 0.2, rate = 8000) => {
+  const n = Math.floor(seconds * rate);
+  const dataSize = n * 2;
+  const b = Buffer.alloc(44 + dataSize);
+  b.write("RIFF", 0);
+  b.writeUInt32LE(36 + dataSize, 4);
+  b.write("WAVE", 8);
+  b.write("fmt ", 12);
+  b.writeUInt32LE(16, 16);
+  b.writeUInt16LE(1, 20);
+  b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(rate, 24);
+  b.writeUInt32LE(rate * 2, 28);
+  b.writeUInt16LE(2, 32);
+  b.writeUInt16LE(16, 34);
+  b.write("data", 36);
+  b.writeUInt32LE(dataSize, 40);
+  return b; // campioni a zero = silenzio
+};
+
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],
@@ -101,6 +122,23 @@ try {
   check((await pg.locator('[data-testid="video-clip"]').count()) === 2, "lo split crea due clip");
   const durs = await pg.locator('[data-testid="video-clip"]').allInnerTexts();
   check(durs.every((tx) => /1\.5s/.test(tx)), `le due metà durano ~1.5s ciascuna (${durs.map((d) => d.replace(/\s+/g, " ").trim()).join(" | ")})`);
+
+  // 9) MUSICA DI SOTTOFONDO: carica un audio → compare pannello + volume + src
+  await pg.setInputFiles('[data-testid="music-add"] input[type=file]', {
+    name: "canzone.wav",
+    mimeType: "audio/wav",
+    buffer: makeWav(),
+  });
+  await pg.waitForSelector('[data-testid="music-name"]', { timeout: 8_000 });
+  check(true, "la musica caricata compare nel pannello");
+  check((await pg.locator('[data-testid="music-volume"]').count()) === 1, "compare il cursore del volume musica");
+  const audioSrc = await pg.$eval("audio", (el) => el.getAttribute("src") || "");
+  check(audioSrc.startsWith("blob:"), "l'elemento audio riceve la sorgente della musica");
+
+  // 10) rimozione musica → torna il bottone 'Aggiungi'
+  await pg.locator('[data-testid="music-remove"]').click();
+  await pg.waitForSelector('[data-testid="music-add"]', { timeout: 8_000 });
+  check((await pg.locator('[data-testid="music-name"]').count()) === 0, "si può rimuovere la musica");
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

@@ -1252,4 +1252,9 @@ export const et: Record<TranslationKey, string> = {
   "video.fx.blur": "Hägu",
   "video.split": "Poolita",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Muusika",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

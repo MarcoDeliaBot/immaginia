@@ -1249,4 +1249,9 @@ export const sq: Record<TranslationKey, string> = {
   "video.fx.blur": "Turbullim",
   "video.split": "Ndaj",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Muzikë",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

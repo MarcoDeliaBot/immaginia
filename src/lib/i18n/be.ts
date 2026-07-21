@@ -1252,4 +1252,9 @@ export const be: Record<TranslationKey, string> = {
   "video.fx.blur": "Размыццё",
   "video.split": "Падзяліць",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Музыка",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

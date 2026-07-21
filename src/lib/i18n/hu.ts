@@ -1252,4 +1252,9 @@ export const hu: Record<TranslationKey, string> = {
   "video.fx.blur": "Elmosás",
   "video.split": "Vágás",
   "video.splitTip": "Split the clip at the playhead",
+  "video.music": "Zene",
+  "video.musicAdd": "Add background music",
+  "video.musicVolume": "Music volume",
+  "video.musicRemove": "Remove music",
+  "video.addingMusic": "Adding music",
 };

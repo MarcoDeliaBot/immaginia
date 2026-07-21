@@ -1252,4 +1252,9 @@ export const de: Record<TranslationKey, string> = {
   "video.fx.blur": "Unschärfe",
   "video.split": "Teilen",
   "video.splitTip": "Clip an der Position teilen",
+  "video.music": "Musik",
+  "video.musicAdd": "Hintergrundmusik hinzufügen",
+  "video.musicVolume": "Musiklautstärke",
+  "video.musicRemove": "Musik entfernen",
+  "video.addingMusic": "Musik wird hinzugefügt",
 };
