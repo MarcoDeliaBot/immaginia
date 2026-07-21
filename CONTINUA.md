@@ -3850,3 +3850,44 @@ Piano (in ROADMAP): rendere le pagine on-hover a mini-canvas (zero storage,
 con cache) e/o generare mini-JPEG per-pagina al salvataggio; UX = striscia di
 mini-anteprime che scorre dolce al passaggio del mouse. NON ancora implementato
 (solo registrato, come chiesto).
+
+### #282 — Link al Community nella home — ✅ FATTO E LIVE
+Aggiunto `<a href="/gallery">Community</a>` nella **nav** e nel **footer** della
+landing (`_landing.html`). Verificato con Playwright (chromium reale):
+nav 1 link + footer 1 link, clic → `/gallery`, 0 errori JS; `/gallery` risponde
+200 anche da ospite. Typecheck verde. Commit su main → deploy Vercel.
+
+### #283 — Come aggiungere i template + verità su `#template` — ✅ RISPOSTO
+Guida in `docs/COME-AGGIUNGERE-TEMPLATE.md`. Scoperte chiave:
+- `immaginia.com/#template` (landing) = **8 mockup finti** (gradienti CSS
+  statici), NON dinamici; "4.000+" è copy, non un conteggio. I template veri e
+  dinamici sono in dashboard (DB, `/api/projects/templates`) e nell'editor
+  (10 built-in + DB, `template-sidebar.tsx`).
+- Oggi si aggiungono SOLO via repo (`BUILTIN_TEMPLATES` + JSON + PNG): l'ho
+  verificato, `isTemplate` viene solo LETTO, mai scritto dall'app.
+- Proposto (attende ok Marco): bottone admin **"Rendi Template"**
+  (`POST /api/projects/:id/make-template`) per pubblicare template dinamici con
+  un clic; e rendere **vera** la sezione `#template` della landing.
+
+### #284 — Studio modello social — ✅ CONSEGNATO
+`docs/STUDIO-MODELLO-SOCIAL.md`. Tesi: non copiare un social, chiudere il
+**ciclo chiuso** (Crea→Pubblica→Scopri→Remixa→Assumi→Impara). Behance (ossatura,
+tool-native) + Pinterest (scoperta) + Fiverr (gig) + TikTok (ranking, non
+formato). Abbiamo già S1-S4 (~70%): mancano S5 scoperta/ranking, S6 profilo-
+portfolio, S7 GIG (delicata: pagamenti/legale/escrow), S8 video, S9 Scuola.
+
+### #285 — Studio critico "curriculum" — ✅ CONSEGNATO
+`docs/STUDIO-CURRICULUM.md`. Verdetto critico: **NO** al CV formale multi-persona
+in account setting (LinkedIn-lite, data-entry morto, GDPR, fuori missione).
+Spacchettato in: (A) profilo-portfolio = vero CV del creativo (= S6); (B)
+categoria template **"Disegna il tuo CV" + AI** (quick win, porta studenti);
+(C) per professore/scuola/società non un CV ma **Pagine/Badge** verificati.
+Ordine consigliato: B → A → C.
+
+**Ancora aperti (non in questo batch):** #280 forme V2 da RIFARE; #278 lista
+modelli AI commerciali + costi per il piano Pro.
+
+**Nota per la prossima sessione di CODICE:** il commit remoto `5a9b9bf` ha
+aggiornato **Next 14.2.35 → 15.5.20** e **Playwright 1.55 → 1.61.1** (+ route ai
+`params` async, sicurezza account, rate-limit, header). Il `node_modules` locale
+va reinstallato (`npm install`) prima di ricompilare/rilanciare il server.

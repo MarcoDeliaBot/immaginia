@@ -655,6 +655,34 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   Preferibile (b) per lo storage + fallback (a) per la prima pagina già pronta.
   UX: al hover, striscia orizzontale di mini-anteprime che scorre dolcemente
   (o griglia 2×N in overlay), con numero pagina; su touch, tap-and-hold.
+- ✅ **HOME: link al Community** (`/gallery`) in nav + footer della landing.
+  *(fatto 21/7, live — verificato con Playwright: clic → /gallery, 0 errori JS)*
+- 📄 **TEMPLATE — come si aggiungono + verità su `#template`**: guida in
+  `docs/COME-AGGIUNGERE-TEMPLATE.md`. Sintesi: i template su `immaginia.com/
+  #template` (landing) sono **finti** (gradienti CSS statici, non dinamici);
+  quelli **veri/dinamici** sono in dashboard (DB via `/api/projects/templates`)
+  e nell'editor (10 built-in + DB). Oggi si aggiungono solo via repo
+  (`BUILTIN_TEMPLATES`). **Opzione consigliata da costruire**: bottone admin
+  **"Rendi Template"** (`POST /api/projects/:id/make-template`) → Marco disegna
+  e con un clic pubblica un template dinamico, miniatura già pronta. Anche:
+  rendere **vera** la sezione `#template` della landing (thumbnail reali dalla
+  galleria + claim "4.000+" onesto). *(attende ok di Marco)*
+- 📚 **STUDIO MODELLO SOCIAL** → `docs/STUDIO-MODELLO-SOCIAL.md`. Verdetto:
+  **non copiare un social, chiudere il "ciclo chiuso"** Crea→Pubblica→Scopri→
+  Remixa→Assumi→Impara. Ossatura **Behance** (portfolio+hire, tool-native) +
+  scoperta **Pinterest** + gig **Fiverr** + ranking **TikTok** (motore, non
+  formato). Abbiamo già S1-S4 (~70%). Fasi nuove: **S5 scoperta/ranking**,
+  **S6 profilo-portfolio**, **S7 GIG marketplace** (escrow/recensioni/antifrode
+  — delicata: pagamenti+legale), **S8 video di prima classe**, **S9 Scuola/
+  Classi** (cuneo studenti). Instagram/Facebook: da studiare, non imitare.
+- 📚 **STUDIO CURRICULUM (critico)** → `docs/STUDIO-CURRICULUM.md`. Verdetto:
+  **NO al CV formale multi-persona in account setting** (LinkedIn-lite,
+  data-entry morto, GDPR, fuori missione). Spacchettato in 3 prodotti veri:
+  **(A)** profilo-portfolio vivo = il vero "CV del creativo" (= S6);
+  **(B)** categoria template **"Disegna il tuo CV" + assistente AI** (quick win,
+  on-mission, porta studenti, zero GDPR nuovo); **(C)** per professore/scuola/
+  società non un CV ma **Pagine/Badge verificati** (agganciati a gig+education).
+  Ordine: B → A → C.
 
 ### 🆕 RICHIESTE MARCO (18/7) — registrate, da fare
 - ⬜ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
