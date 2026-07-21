@@ -42,6 +42,11 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   `data-caption` sulla clip. Test esteso a 26/26.
 - ✅ **A7 · DUPLICA clip** — bottone copia nelle azioni rapide della clip: inserisce
   una copia (stessi effetti) subito dopo. Test esteso a 27/27.
+- ✅ **B1 · PANNELLO SCORCIATOIE "?"** (editor) — `src/features/editor/help/
+  shortcuts-help.tsx`, montato in editor.tsx. Componente isolato (portal): bottoncino
+  fluttuante in basso a sinistra + tasto "?" per aprire, Esc/X per chiudere. Elenca
+  le 13 scorciatoie reali (rispecchia use-hotkeys.ts). i18n en+it (altre lingue:
+  fallback inglese, da rifinire). Test `e2e/test-shortcuts.mjs` 7/7, in editor-color.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

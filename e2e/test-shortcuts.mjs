@@ -1,0 +1,60 @@
+import { chromium } from "playwright";
+
+// PANNELLO SCORCIATOIE "?" (notte 22/7): elenca tutte le scorciatoie
+// dell'editor. Isolato, apribile col bottoncino o col tasto "?", chiuso con Esc.
+
+const failures = [];
+let total = 0;
+const check = (c, m) => {
+  total += 1;
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) failures.push(m);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const pg = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+await pg.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
+await pg.route("**/api/subscriptions/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { active: true } }) }));
+await pg.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }));
+
+try {
+  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // l'editor monta il bottoncino "?" quando è pronto (niente dipendenza da __ed)
+  await pg.waitForSelector('[data-testid="shortcuts-open"]', { timeout: 45_000 });
+  check(true, "l'editor demo si carica e mostra il bottoncino scorciatoie");
+
+  // 2) clic → si apre il pannello con l'elenco
+  await pg.locator('[data-testid="shortcuts-open"]').click();
+  await pg.waitForSelector('[data-testid="shortcuts-panel"]', { timeout: 8_000 });
+  const rows = await pg.locator('[data-testid="shortcuts-panel"] kbd').count();
+  check(rows === 13, `il pannello elenca 13 scorciatoie (trovate ${rows})`);
+
+  // 3) mostra combinazioni note (Ctrl/⌘ + Z, frecce)
+  const txt = await pg.locator('[data-testid="shortcuts-panel"]').innerText();
+  check(/(Ctrl|⌘)\s*\+\s*Z/.test(txt), "mostra la scorciatoia Annulla");
+  check(/←|→|↑|↓/.test(txt), "mostra lo spostamento con le frecce");
+
+  // 4) Esc chiude
+  await pg.keyboard.press("Escape");
+  await pg.waitForSelector('[data-testid="shortcuts-panel"]', { state: "detached", timeout: 8_000 });
+  check(true, "Esc chiude il pannello");
+
+  // 5) il tasto "?" riapre
+  await pg.keyboard.press("Shift+Slash"); // "?"
+  await pg.waitForSelector('[data-testid="shortcuts-panel"]', { timeout: 8_000 });
+  check(true, 'il tasto "?" apre il pannello');
+
+  // 6) il bottone X chiude
+  await pg.locator('[data-testid="shortcuts-close"]').click();
+  await pg.waitForSelector('[data-testid="shortcuts-panel"]', { state: "detached", timeout: 8_000 });
+  check(true, "il bottone X chiude il pannello");
+} catch (e) {
+  check(false, "eccezione: " + (e?.message || e));
+}
+
+await browser.close();
+console.log(`\n${failures.length ? "✗" : "✓"} shortcuts: ${total - failures.length}/${total}`);
+process.exit(failures.length ? 1 : 0);

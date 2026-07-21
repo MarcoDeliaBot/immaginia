@@ -11,6 +11,7 @@ import { ActiveTool } from "@/features/editor/types";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
 import { useMcpCommandBridge } from "@/features/editor/hooks/use-mcp-command-bridge";
 import { Navbar } from "@/features/editor/components/navbar";
+import { ShortcutsHelp } from "@/features/editor/help/shortcuts-help";
 import { Footer } from "@/features/editor/components/footer";
 import { PageStrip } from "@/features/editor/components/page-strip";
 import { ProjectDock } from "@/features/editor/components/project-dock";
@@ -502,6 +503,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           onChangeActiveTool={onChangeActiveTool}
         />
       </div>
+      <ShortcutsHelp />
     </div>
   );
 };

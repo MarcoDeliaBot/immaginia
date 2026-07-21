@@ -1266,6 +1266,21 @@ export const en = {
   "video.capCenter": "Center",
   "video.capBottom": "Bottom",
   "video.duplicate": "Duplicate",
+  "sc.title": "Keyboard shortcuts",
+  "sc.hint": "Press ? anytime",
+  "sc.undo": "Undo",
+  "sc.redo": "Redo",
+  "sc.copy": "Copy",
+  "sc.paste": "Paste",
+  "sc.duplicate": "Duplicate",
+  "sc.selectAll": "Select all",
+  "sc.group": "Group / Ungroup",
+  "sc.save": "Save",
+  "sc.layerOrder": "Bring forward / send backward",
+  "sc.layerEnds": "To front / to back",
+  "sc.delete": "Delete selection",
+  "sc.nudge": "Move 1 px",
+  "sc.nudge10": "Move 10 px",
 } as const;
 
 export type TranslationKey = keyof typeof en;
