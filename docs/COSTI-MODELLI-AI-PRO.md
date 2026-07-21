@@ -124,6 +124,56 @@ Il Pro **guadagna comodamente** a 9,90€.
 
 ---
 
+## 6. Aggiornamento dalle leaderboard (Design Arena + arena.ai, lug 2026)
+
+Marco ha portato le classifiche a **voti reali** (arena.ai: 28M voti su image-edit,
+5,7M su text-to-image; Design Arena: Immagini/Editing/Grafica/Logo). Cambiano
+alcune scelte — le recepisco con onestà:
+
+1. **Il re di qualità PER IL NOSTRO dominio è GPT Image 2 (OpenAI)** — **#1
+   ovunque conti a noi**: generazione, **editing**, **Grafica**, **Logo**, su
+   *entrambe* le arene, e con **molti voti** (affidabile, non "Preliminary").
+   Costo ~**$0,03–0,06/img**.
+2. **FLUX non è nella top** di queste classifiche di design. Resta imbattibile
+   sul **prezzo** ($0,015) e ottimo come default economico, ma **non** è il
+   leader di qualità per grafica/loghi. Onestà: sopra l'avevo definito "qualità
+   alta" — le arene dicono che la qualità-top per il design sta altrove.
+3. **Ideogram 4.0 confermato per LOGHI/testo** (top-4/6 in Logo e Grafica su
+   Design Arena). Si tiene.
+4. **Recraft va DECLASSATO**: nelle classifiche è a metà gruppo (Grafica 1226,
+   Logo 1240) e Recraft V3 Edit è **#38** in editing. **Lo tolgo dai
+   consigliati** — Ideogram fa meglio quel lavoro.
+5. **Gemini 3.1 Flash Image** (nano-banana) ranka bene (top 5-9) ma **non è
+   economico** ($0,045+ e sale col 2K/4K): buona alternativa di qualità, non un
+   "flash low-cost".
+6. **Il gap open-source è ENORME**: i migliori open (HiDream O1 **#65-67**,
+   ~1020 Elo) stanno **in fondo**. Ottima notizia per noi: **giustifica lo
+   split** free-self-hosted / Pro-commerciale — il salto di qualità del
+   commerciale *è* la ragione per pagare il Pro.
+
+**Scelta Pro REVISIONATA:**
+- **"Qualità massima" (Pro) = GPT Image 2** (~$0,04) — leader grafica/loghi/editing.
+- **"Veloce/economico" (default) = FLUX.2 pro $0,015** (o gpt-image-1.5) — buono, low-cost.
+- **Loghi/testo = Ideogram 4.0** ($0,03).
+- **Recraft: RIMOSSO.**
+- Margine ancora sano: 100 gen GPT Image 2 = ~$4 su $10,7 → metti un
+  **interruttore "Veloce / Qualità"** nel Pro: l'utente sceglie, tu controlli il costo.
+
+**La deduzione più importante (operativa):** queste classifiche cambiano **ogni
+mese** (date lug 2026, modelli nuovi in "Preliminary"). La regola vera NON è
+"scegli il modello X", è **"costruisci uno strato AI agnostico e aggancia il #1
+del mese"**. Chi hardcoda un modello perde; chi ha l'astrazione (già consigliata
+sopra) cambia fornitore **con una riga** e resta sempre sul migliore.
+
+**Caveat critici (non farsi ingannare):** i modelli **"Preliminary"** con pochi
+voti (es. reve-2.1 #2 in text-to-image con soli 2.432 voti) sono
+**statisticamente instabili** → fidarsi di quelli con MOLTI voti; differenze di
+pochi punti Elo **non contano**; e le arene misurano il **gradimento**, non il
+**costo** né il nostro caso d'uso esatto: il #1 di qualità può non essere il
+default giusto se costa troppo.
+
+---
+
 ### Fonti
 - [Price Per Token — AI image model API pricing 2026 (FLUX, Ideogram, Recraft, OpenAI, Imagen)](https://pricepertoken.com/image)
 - [FLUX API Pricing — Black Forest Labs](https://bfl.ai/pricing)
@@ -133,4 +183,7 @@ Il Pro **guadagna comodamente** a 9,90€.
 - [remove.bg pricing](https://www.remove.bg/pricing)
 - [AI Image & Video API Pricing 2026 (upscaling from ~$0.003) — Teamday](https://www.teamday.ai/blog/ai-api-pricing-comparison-2026)
 - [Topaz AI pricing 2026 — MyArchitectAI](https://www.myarchitectai.com/blog/topaz-ai-pricing)
+- [OpenAI GPT Image 2 API pricing $0.03–$0.06/img (2026) — Unifically](https://unifically.com/blogs/gpt-image-2)
+- [Gemini 3.1 Flash Image pricing $0.045–$0.151/img (2026) — AI Free API](https://www.aifreeapi.com/en/posts/gemini-flash-image-generation-pricing)
+- Leaderboard fornite da Marco: arena.ai (Image Edit / Text-to-Image / Text-to-Video) e Design Arena by Intelligence (Immagini / Editing / Grafica / Logo / Video / Audio / Builder), lug 2026.
 </content>

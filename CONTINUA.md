@@ -4284,3 +4284,17 @@ Completato il P1 del feature-mining senza cancellare o rinviare il backlog P2/P3
 **Verifica:** import PSD **19/19**; gate editor completo **173/173**;
 typecheck, ESLint, build normale e build E2E verdi; audit runtime **0
 vulnerabilità**. Il prossimo elemento preservato del piano è P2 barcode.
+
+## Leaderboard AI → revisione scelta Pro (21/7)
+Marco ha portato le classifiche a voti reali (arena.ai + Design Arena).
+Deduzioni recepite in `docs/COSTI-MODELLI-AI-PRO.md` §6:
+- **GPT Image 2 (OpenAI)** è il #1 di qualità per NOI (generazione, editing,
+  grafica, LOGHI), su entrambe le arene con molti voti. ~$0,03–0,06/img.
+- **FLUX non è in top** per il design → resta solo come default economico ($0,015).
+- **Ideogram 4.0** confermato per loghi/testo; **Recraft RIMOSSO** (metà classifica).
+- Gap open-source enorme (HiDream #65-67) → **giustifica lo split free/Pro**.
+- Scelta Pro: interruttore **"Veloce (FLUX.2 pro) / Qualità (GPT Image 2)"**.
+- **Deduzione operativa chiave:** le classifiche cambiano ogni mese → NON
+  hardcodare un modello, costruire uno **strato AI agnostico** e agganciare il
+  #1 del mese (cambio fornitore = una riga). Caveat: i "Preliminary" con pochi
+  voti sono instabili; le arene misurano gradimento, non costo.
