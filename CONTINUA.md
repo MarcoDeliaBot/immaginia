@@ -3761,3 +3761,22 @@ retry seriale dei falliti; in locale resta seriale. Se il log conferma il
 timeout, la riga `timeout-minutes: 15 → 30` la cambia Marco.
 
 Suite locale completa verde (editor 7+38+9+3+11+4+10+5, Social+legali).
+
+## DA SISTEMARE (21/7) — FORME V2 FATTE MALE
+Marco ha bocciato le 18 forme parametriche appena aggiunte: "fanno schifo,
+sei stato un incompetente". Ha ragione — l'estetica non è a livello
+IMG.LY/Canva: proporzioni e curve sgraziate, forme legnose (le rosette
+generate a 144 lati campionati, i badge, gli archi approssimati). Ho
+verificato che ENTRANO e si colorano, ma NON ho giudicato bene la qualità
+visiva prima di spedirle. Errore mio.
+
+DA RIFARE (task #280, segnato anche in ROADMAP → "DA SISTEMARE SUBITO"):
+- curve Bézier morbide vere, non poligoni a molti lati;
+- proporzioni tarate a occhio forma per forma, confronto diretto con IMG.LY;
+- valutare l'import di set SVG REALI con licenza MIT/Apache invece di
+  generare tutto (le forme "belle" pronte sono spesso proprietarie: cercare
+  bene fonti davvero libere prima di reinventarle);
+- il test-shapes va esteso a un giudizio estetico (o almeno anteprime da
+  rivedere a occhio prima del commit).
+Il codice è in src/features/editor/utils/shapes.ts (blocco "LIBRERIA FORME V2")
+e nella ricerca keyword del pannello Elementi.
