@@ -3452,3 +3452,47 @@ E2E: nuovo `test-editor-keys` (**9/9**) + `test-svg-import` (**3/3**), agganciat
 alla CI in test:e2e:editor-color. Suite completa verde contro il server di
 produzione (editor 7/7 + 21/21 + 9/9 + 3/3, Social 8+9+11+13+13 + legali) —
 nessuna regressione. `npm run check` verde.
+
+## Fatto (21/7, novantanovesima) — FIX DAL LIVE: motore AI self-hostato
+**Bug segnalato da Marco con screenshot**: "Scomponi in livelli" sul live →
+toast "Couldn't split the image, try again". Diagnosi: l'outer catch di
+onSplit copre di fatto solo `removeBackground` (l'inpaint ha già il fallback
+interno) → falliva il MOTORE MODNet. Causa strutturale: transformers.js veniva
+importato a runtime dal **CDN jsdelivr** (`webpackIgnore`) — la STESSA
+fragilità che aveva già rotto OCR e generatore immagini, e per giunta MAI
+verificabile (in sandbox/CI la CDN è irraggiungibile: quel codice non era mai
+girato da nessuna parte). Colpiva anche Rimuovi sfondo e Upscale.
+
+Fix (self-host, come già promesso in CONTINUA per l'upscale):
+- **Libreria nel bundle**: `@huggingface/transformers@4.2.0` da npm (stessa
+  versione della CDN), chunk lazy di webpack — si scarica solo quando serve,
+  dal NOSTRO dominio. First Load invariato (demo 91.1kB, editor 747kB).
+- **Runtime WASM self-hostato**: `public/ort/ort-wasm-simd-threaded.{wasm,mjs}`
+  (13MB, copiati dalla stessa onnxruntime-web dichiarata da transformers),
+  `env.wasmPaths="/ort/"`, `numThreads=1`, `proxy=false` (senza COOP/COEP i
+  thread sarebbero comunque 1). Solo i PESI del modello (~7MB quantizzato)
+  arrivano dall'hub HF alla prima esecuzione, poi cache del browser.
+- **Webpack**: alias assoluti al build WEB della lib (l'entry node trascinava
+  onnxruntime-node/asyncify irrisolvibili) e al bundle `ort.wasm.bundle.min.mjs`
+  (anche per il subpath `onnxruntime-web/webgpu`); regola `parser.url=false`
+  SOLO sui file ort (i loro `new URL(…, import.meta.url)` di auto-riferimento
+  diventavano asset che Terser non digeriva). Device esplicito `wasm` + `q8`.
+- **Override npm**: `onnxruntime-node → empty-npm-package` (postinstall che
+  scarica binari nativi da host esterni: inutile nel browser, fragile ovunque).
+- **Errore VERO in chiaro** (lezione del generatore immagini) in TUTTI i
+  chiamanti: Livelli Magici, Rimuovi sfondo (sidebar + toolbar flottante) ora
+  mostrano "messaggio — motivo" e loggano in console. Mai più "non funziona"
+  senza sapere perché.
+
+Test nuovo `test-ai-engine` (in CI dentro test:e2e:editor-color): (1) /ort
+serve il WASM integro; (2) con l'hub bloccato il toast porta il DETTAGLIO —
+e il fallimento arriva dal fetch del MODELLO, prova che la lib bundlata ora si
+carica (prima moriva sull'import CDN); (3) **inferenza REALE best-effort**: in
+sandbox salta (hub bloccato), in GitHub Actions gira MODNet fino ai 2 livelli
+veri — la PRIMA verifica end-to-end del motore mai eseguita. **4/4 in sandbox.**
+Suite completa verde (editor 7+21+9+3+4, Social 8+9+11+13+13+legali), lint 0
+warning, build ok. Resta su CDN solo pdfjs (pdf-import): follow-up.
+
+⚠️ Per Marco sul live: la PRIMA scomposizione scarica il modello (~7MB) — può
+prendere qualche secondo in più; poi resta in cache. Se mai fallisse ancora,
+il toast ora dice il MOTIVO: mandamelo.

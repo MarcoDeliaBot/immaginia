@@ -1,17 +1,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Upscale immagine 2× in-browser (#64) — Swin2SR via transformers.js.
 // Modello: Xenova/swin2SR-classical-sr-x2-64 (Apache-2.0, gratuito).
-// Stesso pattern CDN di remove-bg.ts: import dinamico con webpackIgnore
-// per evitare i binari nativi di onnxruntime nel build.
+// Libreria SELF-HOSTED nel bundle + WASM da /ort/ (transformers-runtime.ts):
+// chiuso il follow-up urgente di CONTINUA sulla fragilità del CDN jsdelivr.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const CDN =
-  "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0";
+import { transformers } from "@/lib/transformers-runtime";
 
 const MODEL = "Xenova/swin2SR-classical-sr-x2-64";
 export const MAX_SIDE = 1400; // sopra questa dimensione il browser soffre
 
-let libPromise: Promise<any> | null = null;
 let upscalerPromise: Promise<any> | null = null;
 
 export async function upscaleImage(
@@ -20,10 +18,11 @@ export async function upscaleImage(
 ): Promise<string> {
   onStatus?.("Scarico il modello AI (solo la prima volta)…");
 
-  libPromise ??= import(/* webpackIgnore: true */ CDN);
-  const lib = await libPromise;
+  const lib = await transformers();
 
-  upscalerPromise ??= lib.pipeline("image-to-image", MODEL);
+  upscalerPromise ??= lib.pipeline("image-to-image", MODEL, {
+    device: "wasm",
+  } as any);
   const upscaler = await upscalerPromise;
 
   onStatus?.("Miglioro la qualità (2×)…");

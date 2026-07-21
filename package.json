@@ -2,6 +2,9 @@
   "name": "the-canvas",
   "version": "0.1.0",
   "private": true,
+  "overrides": {
+    "onnxruntime-node": "npm:empty-npm-package@1.0.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,7 +14,8 @@
     "check": "npm run typecheck && npm run lint && npm run build",
     "test:e2e:social": "node e2e/test-s4-search.mjs && node e2e/test-s4-leaderboard.mjs && node e2e/test-s4-collections.mjs && node e2e/test-s4-messages.mjs && node e2e/test-s4-hashtags.mjs && node e2e/test-legal.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
-    "test:e2e:editor-color": "node e2e/test-styled-line-color.mjs && node e2e/test-magic-layers.mjs && node e2e/test-editor-keys.mjs && node e2e/test-svg-import.mjs",
+    "test:e2e:editor-color": "node e2e/test-styled-line-color.mjs && node e2e/test-magic-layers.mjs && node e2e/test-editor-keys.mjs && node e2e/test-svg-import.mjs && node e2e/test-ai-engine.mjs",
+    "test:e2e:ai-engine": "node e2e/test-ai-engine.mjs",
     "test:e2e:magic-layers": "node e2e/test-magic-layers.mjs",
     "test:e2e:editor-keys": "node e2e/test-editor-keys.mjs",
     "test:e2e:svg-import": "node e2e/test-svg-import.mjs",
@@ -88,6 +92,7 @@
     "@hono/auth-js": "1.1.0",
     "@hono/zod-validator": "^0.2.2",
     "@huggingface/inference": "^4.13.23",
+    "@huggingface/transformers": "^4.2.0",
     "@neondatabase/serverless": "1.1.0",
     "@radix-ui/react-avatar": "^1.1.0",
     "@radix-ui/react-dialog": "^1.1.1",

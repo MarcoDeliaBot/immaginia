@@ -1,8 +1,49 @@
+import path from "path";
+import { fileURLToPath } from "url";
 import webpack from "next/dist/compiled/webpack/webpack-lib.js";
+
+const projectDir = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   webpack: (config, { isServer }) => {
+    // transformers.js self-hostato (Livelli Magici / Rimuovi sfondo / Upscale):
+    // 1) forziamo il build WEB della libreria anche nella compilazione SSR
+    //    (l'entry "node" trascina onnxruntime-node/asyncify che webpack non
+    //    risolve; il nostro import è dinamico e non viene mai eseguito lato
+    //    server, quindi il build web è corretto ovunque);
+    // 2) usiamo SOLO il backend WASM: il bundle wasm-only di onnxruntime ha il
+    //    loader inline e nessun import verso le varianti webgpu/asyncify.
+    //    I file .wasm sono serviti da /public/ort/ (env.wasmPaths).
+    // Percorsi ASSOLUTI: gli alias su file interni ai pacchetti devono
+    // scavalcare il campo "exports" (che non li espone come subpath).
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@huggingface/transformers$": path.join(
+        projectDir,
+        "node_modules/@huggingface/transformers/dist/transformers.web.js",
+      ),
+      "onnxruntime-web$": path.join(
+        projectDir,
+        "node_modules/onnxruntime-web/dist/ort.wasm.bundle.min.mjs",
+      ),
+      // transformers.web.js importa anche il subpath "onnxruntime-web/webgpu":
+      // lo mappiamo sullo stesso bundle wasm-only (stessa API; noi usiamo
+      // sempre device "wasm") così webpack ne bundla UNA sola copia pulita.
+      "onnxruntime-web/webgpu$": path.join(
+        projectDir,
+        "node_modules/onnxruntime-web/dist/ort.wasm.bundle.min.mjs",
+      ),
+    };
+    // Dentro ort.*.mjs ci sono `new URL("…", import.meta.url)` di auto-
+    // riferimento (per i worker thread): webpack li emetterebbe come asset e
+    // Terser fallirebbe su import.meta. A runtime non servono — il .wasm viene
+    // da env.wasmPaths (/ort/) e i thread sono 1 (niente COOP/COEP) — quindi
+    // disattiviamo il parsing degli URL SOLO per i file di onnxruntime.
+    config.module.rules.push({
+      test: /onnxruntime-web[\\/]dist[\\/].+\.mjs$/,
+      parser: { url: false },
+    });
     if (!isServer) {
       // pptxgenjs (export PowerPoint) importa "node:fs"/"node:https" con
       // guardie runtime per Node: nel browser non servono. Togliamo lo
@@ -18,6 +59,15 @@ const nextConfig = {
         https: false,
         http: false,
         image_size: false,
+      };
+      // transformers.js self-hostato (Livelli Magici / Rimuovi sfondo /
+      // Upscale): usiamo SOLO il backend WASM. Il bundle wasm-only di
+      // onnxruntime ha il loader inline e nessun import dinamico verso le
+      // varianti webgpu/asyncify (che webpack non saprebbe risolvere).
+      // I file .wasm sono serviti da /public/ort/ (env.wasmPaths).
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        "onnxruntime-web$": "onnxruntime-web/dist/ort.wasm.bundle.min.mjs",
       };
     }
     return config;

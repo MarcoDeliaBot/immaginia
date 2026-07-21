@@ -1,31 +1,27 @@
 // Rimozione sfondo NEL BROWSER con MODNet (Apache-2.0) via transformers.js.
 // Gratis, uso commerciale OK, nessun server né chiave API.
-// transformers.js viene caricato dal CDN a runtime (webpackIgnore): così non
-// entra nel bundle e non rompe la build di Next. Il modello si scarica la
-// prima volta e resta in cache nel browser.
+// La libreria è SELF-HOSTED nel bundle (vedi transformers-runtime.ts): il
+// vecchio import dal CDN jsdelivr falliva sul live ("Couldn't split the
+// image", Marco 21/7) e non era verificabile in sandbox/CI. Il modello
+// (~7MB quantizzato) si scarica dall'hub HF la prima volta e resta in cache.
 
-const CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0";
-
-let libPromise: Promise<any> | null = null;
-function lib(): Promise<any> {
-  if (!libPromise) {
-    // @ts-ignore — modulo caricato dal CDN a runtime, non da webpack
-    libPromise = import(/* webpackIgnore: true */ CDN);
-  }
-  return libPromise;
-}
+import { transformers } from "@/lib/transformers-runtime";
 
 let cached: Promise<{ model: any; processor: any }> | null = null;
 async function getModel() {
-  const { AutoModel, AutoProcessor, env } = await lib();
-  env.allowLocalModels = false;
-  const model = await AutoModel.from_pretrained("Xenova/modnet");
-  const processor = await AutoProcessor.from_pretrained("Xenova/modnet");
+  const { AutoModel, AutoProcessor } = await transformers();
+  // device/dtype espliciti: gira ovunque (WASM CPU) col runtime che serviamo
+  // noi da /ort/ e col file modello quantizzato — nessuna sorpresa.
+  const model = await AutoModel.from_pretrained("Xenova/modnet", {
+    device: "wasm",
+    dtype: "q8",
+  } as any);
+  const processor = await AutoProcessor.from_pretrained("Xenova/modnet", {});
   return { model, processor };
 }
 
 export async function removeBackground(url: string): Promise<string> {
-  const { RawImage } = await lib();
+  const { RawImage } = await transformers();
 
   if (!cached) cached = getModel();
   const { model, processor } = await cached;

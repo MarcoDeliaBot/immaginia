@@ -12,6 +12,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
+import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { inpaintMasked } from "@/lib/inpaint";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -103,8 +104,11 @@ export const MagicLayersSidebar = ({
       editor.replaceWithLayers(backgroundUrl, cutoutUrl, target);
       toast.success(t("magicLayers.done"));
       onChangeActiveTool("select");
-    } catch {
-      toast.error(t("magicLayers.error"));
+    } catch (err) {
+      // l'errore VERO in chiaro (lezione del generatore immagini): dal live
+      // "non funziona" non basta per capire; il motivo sì.
+      console.error("[livelli-magici]", err);
+      toast.error(t("magicLayers.error") + aiErrorDetail(err));
     } finally {
       setLoading(false);
       setStep(null);

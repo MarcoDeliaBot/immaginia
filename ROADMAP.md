@@ -227,11 +227,13 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   `Acly/Real-ESRGAN-GGUF` BSD) → gira nel browser. Migliore su FOTO reali
   rispetto al nostro Swin2SR attuale (#64). Piano: nuovo motore Real-ESRGAN
   come opzione "qualità foto", self-hostato.
-  🔴 **FOLLOW-UP COLLEGATO E URGENTE**: l'upscale attuale (#64, src/lib/
-  upscale.ts) carica ancora transformers.js da **CDN jsdelivr** — ESATTAMENTE
-  la fragilità che ha rotto OCR/generatore immagini. Self-hostare
-  transformers.js + modello (come già fatto per tesseract e ffmpeg) PRIMA di
-  aggiungere Real-ESRGAN. Da testare sul live (in sandbox il CDN è irraggiungibile).
+  ✅ **FOLLOW-UP CHIUSO (21/7)**: transformers.js ora è **SELF-HOSTED** —
+  libreria nel bundle (chunk lazy npm 4.2.0) + runtime WASM in `/public/ort/`
+  — per Livelli Magici, Rimuovi sfondo E l'upscale (transformers-runtime.ts).
+  Era la causa del bug live "Couldn't split the image" (l'import dal CDN
+  jsdelivr). Solo i pesi modello arrivano dall'hub HF (cache browser). Errori
+  ora mostrati COL MOTIVO in tutti i chiamanti. Resta su CDN solo pdfjs
+  (pdf-import.ts): stesso trattamento quando si tocca "Apri PDF".
 - 📋 **ANALISI timm (huggingface/pytorch-image-models)** — richiesta Marco
   18/7: licenza **Apache-2.0** (in teoria riusabile), MA è una libreria
   **Python/PyTorch server-side** per classificazione immagini (ResNet, ViT,

@@ -24,6 +24,7 @@ import { RxTransparencyGrid } from "react-icons/rx";
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { isTextType } from "@/features/editor/utils";
 import { removeBackground } from "@/lib/remove-bg";
+import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
@@ -262,8 +263,9 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
     try {
       const result = await removeBackground(imageSrc);
       editor?.addImage(result);
-    } catch {
-      toast.error(t("removeBg.error"));
+    } catch (err) {
+      console.error("[rimuovi-sfondo]", err);
+      toast.error(t("removeBg.error") + aiErrorDetail(err));
     } finally {
       setBgLoading(false);
     }

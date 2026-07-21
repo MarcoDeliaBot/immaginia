@@ -12,6 +12,7 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
+import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -45,8 +46,9 @@ export const RemoveBgSidebar = ({
     try {
       const result = await removeBackground(imageSrc);
       editor?.addImage(result);
-    } catch {
-      toast.error(t("removeBg.error"));
+    } catch (err) {
+      console.error("[rimuovi-sfondo]", err);
+      toast.error(t("removeBg.error") + aiErrorDetail(err));
     } finally {
       setLoading(false);
     }
