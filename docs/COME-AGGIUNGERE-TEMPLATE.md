@@ -8,16 +8,19 @@
 
 ## 1. La verità su `immaginia.com/#template`
 
-**No, NON sono veri e NON sono dinamici.** Sono un **finto campionario**
-decorativo dentro la landing statica (`src/app/(marketing)/_landing.html`,
-sezione `id="template"`): 8 riquadri con **sfondi a gradiente CSS** e scritte
-scritte a mano ("Post Instagram / Nuovo arrivo", "Storia / Solo oggi -30%",
-"Menù del giorno"…). Non si aprono, non caricano nulla: l'unico bottone è
-"Sfoglia la galleria" che porta a `/sign-up`. Anche il numero **"4.000+
-template"** è copy di marketing, non un conteggio reale.
+**Ora sono veri e dinamici (21/7).** La landing mostra otto miniature reali:
+prima i progetti pubblicati dagli admin con “Rendi template”, poi i template
+built-in come fallback. Il titolo usa il conteggio effettivo (built-in + DB) e
+il vecchio claim inventato “4.000+” è stato rimosso anche da hero e prezzi.
 
-I template **veri e dinamici** vivono **dentro l'app**, in due punti, e quelli
-funzionano davvero:
+L'implementazione vive in `src/app/(marketing)/page.tsx`: query server cacheata
+60 secondi, fallback automatico ai built-in se Neon non risponde, escape dei
+nomi inseriti dagli admin. Le data URL prodotte dall'autosave non vengono
+incorporate nell'HTML: `/api/projects/template-previews/:id` serve soltanto le
+miniature dei progetti marcati template, con MIME ristretto e cache pubblica.
+Da sloggato una card porta alla registrazione; da loggato alla dashboard.
+
+Gli stessi template reali vivono anche dentro l'app:
 
 - **Dashboard → sezione "Template"** (`templates-section.tsx`): legge dal
   database via `GET /api/projects/templates` (righe `projects` con
@@ -26,13 +29,8 @@ funzionano davvero:
   **10 built-in** (sempre disponibili, anche offline/demo) **+** quelli dal DB,
   uniti senza doppioni. Cliccandoli si applicano al foglio.
 
-> **Opportunità (da decidere con Marco):** far diventare la sezione
-> `#template` della landing **vera** — cioè far uscire dalla galleria le
-> anteprime reali (le stesse di `/gallery`) invece dei gradienti finti, e
-> rendere onesto il claim "4.000+". È un lavoretto: la landing è HTML statico
-> iniettato lato server, quindi o si inietta in `page.tsx` una manciata di
-> thumbnail reali presi dal DB, o si trasforma quella sezione in un piccolo
-> componente React. Registrato come possibile task; dimmi se lo vuoi.
+Test permanente: `e2e/test-landing-templates.mjs` controlla conteggio, otto
+immagini leggibili, dimensioni, destinazione e assenza di base64 nell'HTML.
 
 ---
 
@@ -112,8 +110,7 @@ sono gratuiti (`isPro=false`).
 
 ## 3. Riassunto in tre righe
 
-- `immaginia.com/#template` = **vetrina finta** (gradienti CSS), da rendere
-  vera quando vuoi.
+- `immaginia.com/#template` = **vetrina vera** (DB + built-in, conteggio reale).
 - I template **reali** sono i **10 built-in** (nel repo) + quelli **dal DB**
   (dinamici) — visibili in dashboard ed editor.
 - Per aggiungerne uno **oggi**: usa il menu ⋯ → **"Rendi template"** (dinamico,

@@ -9,6 +9,51 @@ import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 
 const app = new Hono()
+  // Miniature dei soli template pubblicati. Se il DB contiene una data URL
+  // (autosave editor), la serviamo come immagine separata e cacheabile invece
+  // di gonfiare l'HTML della landing con megabyte di base64.
+  .get(
+    "/template-previews/:id",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      const { id } = c.req.valid("param");
+      try {
+        const rows = await db
+          .select({ thumbnailUrl: projects.thumbnailUrl })
+          .from(projects)
+          .where(
+            and(
+              eq(projects.id, id),
+              eq(projects.isTemplate, true),
+              isNull(projects.deletedAt),
+            ),
+          )
+          .limit(1);
+        const thumbnail = rows[0]?.thumbnailUrl?.trim();
+        if (!thumbnail) return c.json({ error: "not-found" }, 404);
+        if (/^https?:\/\//i.test(thumbnail)) return c.redirect(thumbnail, 302);
+        if (thumbnail.startsWith("/")) {
+          return c.redirect(new URL(thumbnail, c.req.url).toString(), 302);
+        }
+        const match = thumbnail.match(
+          /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/,
+        );
+        if (!match || match[2].length > 4_000_000) {
+          return c.json({ error: "invalid-thumbnail" }, 422);
+        }
+        const bytes = Buffer.from(match[2], "base64");
+        return new Response(bytes, {
+          headers: {
+            "Content-Type": match[1],
+            "Cache-Control": "public, max-age=3600, s-maxage=3600",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
   .get(
     "/templates",
     verifyAuth(),

@@ -4018,3 +4018,28 @@ Chiuso il pezzo mancante descritto in `docs/COME-AGGIUNGERE-TEMPLATE.md`.
 **Verifica:** typecheck, ESLint e build Next 15 verdi; test dashboard esteso a
 11/11: otto preview reali, touch, POST, badge, DELETE e rifiuto non-admin;
 suite social/supporto complessiva 103/103.
+
+## Fatto (21/7, centotredicesima) — LANDING TEMPLATE VERA
+Eliminato un punto commercialmente pericoloso: la home non mostra più otto
+gradienti finti né promette “4.000+ template” inesistenti.
+
+- `#template` mostra otto miniature **reali**: prima i template dinamici DB più
+  recenti, poi i 10 built-in come fallback; nomi e dimensioni sono veri;
+- conteggio effettivo built-in + DB usato nel titolo e nei claim della home;
+  i riferimenti 4.000+ sono rimossi anche da hero e piano gratuito;
+- query server cacheata 60s e resiliente: se Neon non risponde la landing resta
+  disponibile con i built-in;
+- le thumbnail base64 del DB non gonfiano l'HTML: nuovo endpoint pubblico
+  `/api/projects/template-previews/:id`, accessibile soltanto se il progetto è
+  un template non cestinato, consente PNG/JPEG/WebP/GIF fino a 4 MB, header
+  nosniff e cache di un'ora; per URL remoti fa solo redirect, nessun SSRF;
+- nomi template sottoposti a escape HTML; CTA a registrazione per gli ospiti e
+  dashboard per gli utenti loggati; anchor compensata per la navbar sticky;
+- `_landing.html` ha anche un fallback statico onesto con immagini vere, così
+  una futura regressione del replace non ripristina marketing falso.
+
+**Verifica:** `test-landing-templates` 9/9 e tavola visiva aperta: otto design
+realmente leggibili. Regressione completa dopo l'integrazione: suite
+social/supporto/dashboard/landing **112/112** e suite editor **88/88**, tutte
+verdi; `npm run check` interamente verde. Documentazione template riscritta sul
+comportamento attuale.

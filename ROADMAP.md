@@ -660,15 +660,15 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   *(fatto 21/7, live — verificato con Playwright: clic → /gallery, 0 errori JS)*
 - 📄 **TEMPLATE — come si aggiungono + verità su `#template`**: guida in
   `docs/COME-AGGIUNGERE-TEMPLATE.md`. Sintesi: i template su `immaginia.com/
-  #template` (landing) sono **finti** (gradienti CSS statici, non dinamici);
-  quelli **veri/dinamici** sono in dashboard (DB via `/api/projects/templates`)
-  e nell'editor (10 built-in + DB). ✅ **Rendi Template costruito (21/7):** gli
+  #template` (landing) sono ora ✅ **reali e dinamici**: otto miniature da DB +
+  built-in, conteggio effettivo e fallback se Neon è indisponibile; rimosso il
+  claim falso “4.000+”. Gli stessi modelli sono in dashboard e nell'editor
+  (10 built-in + DB). ✅ **Rendi Template costruito (21/7):** gli
   admin/superuser possono pubblicare e ritirare un proprio progetto dal menu ⋯
   della card; ownership, ruolo e miniatura sono validati lato server, tutti i
   template restano gratis in beta. Endpoint `/api/admin/templates/:projectId`,
-  test E2E permanente. Resta da fare:
-  rendere **vera** la sezione `#template` della landing (thumbnail reali dalla
-  galleria + claim "4.000+" onesto).
+  test E2E permanente. Endpoint immagini pubbliche limitato ai soli template,
+  niente base64 pesanti nell'HTML. Flusso template completo.
 - 📚 **STUDIO MODELLO SOCIAL** → `docs/STUDIO-MODELLO-SOCIAL.md`. Verdetto:
   **non copiare un social, chiudere il "ciclo chiuso"** Crea→Pubblica→Scopri→
   Remixa→Assumi→Impara. Ossatura **Behance** (portfolio+hire, tool-native) +
