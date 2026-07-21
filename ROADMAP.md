@@ -683,14 +683,18 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   template restano gratis in beta. Endpoint `/api/admin/templates/:projectId`,
   test E2E permanente. Endpoint immagini pubbliche limitato ai soli template,
   niente base64 pesanti nell'HTML. Flusso template completo.
-- 📚 **STUDIO MODELLO SOCIAL** → `docs/STUDIO-MODELLO-SOCIAL.md`. Verdetto:
-  **non copiare un social, chiudere il "ciclo chiuso"** Crea→Pubblica→Scopri→
-  Remixa→Assumi→Impara. Ossatura **Behance** (portfolio+hire, tool-native) +
-  scoperta **Pinterest** + gig **Fiverr** + ranking **TikTok** (motore, non
-  formato). Abbiamo già S1-S4 (~70%). Fasi nuove: **S5 scoperta/ranking**,
-  **S6 profilo-portfolio**, **S7 GIG marketplace** (escrow/recensioni/antifrode
-  — delicata: pagamenti+legale), **S8 video di prima classe**, **S9 Scuola/
-  Classi** (cuneo studenti). Instagram/Facebook: da studiare, non imitare.
+- 📚 **STUDIO MODELLO SOCIAL — v2 MONETIZZAZIONE-FIRST** →
+  `docs/STUDIO-MODELLO-SOCIAL.md` (riscritto su richiesta di Marco). Spina
+  dorsale = **6 fonti di ricavo**: Pro, **ads sul feed** (lo scroll che paga,
+  Pro le toglie), **commissione gig 10–15%** (sotto il 20% di Fiverr — lo
+  strumento è gratis, il marketplace no), marketplace template, print-on-demand
+  affiliato, boost. Ranking del feed **RUBATO da Gorse** (Apache-2.0,
+  self-hosted, Postgres, API REST). Marketplace = **Medusa (MIT) + Stripe
+  Connect** (già abbiamo Stripe). Video = **OpenCut (MIT) + ffmpeg.wasm**.
+  Crescita = **SEO dei template** (il motore di Canva) + galleria indicizzabile
+  + cuneo scuola. **Incassare presto** senza costruire il social: SEO template +
+  Pro + print affiliato accendibili SUBITO. Fasi: S5 feed+Gorse+ads, S6
+  profilo+marketplace template, S7 gig, S8 video+boost.
 - 📚 **STUDIO CURRICULUM (critico)** → `docs/STUDIO-CURRICULUM.md`. Verdetto:
   **NO al CV formale multi-persona in account setting** (LinkedIn-lite,
   data-entry morto, GDPR, fuori missione). Spacchettato in 3 prodotti veri:

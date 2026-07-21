@@ -1,250 +1,263 @@
-# Studio: quale modello social per Immaginia
+# Studio: modello social per Immaginia — **v2, monetizzazione-first**
 
-> Richiesta di Marco (21/7): «studiami qual è il miglior sistema social da
-> adattare a noi — TikTok, Instagram, Facebook, Pinterest o altro. Considera
-> che avremo **immagini e video, gig, progetti**, e puntiamo a **studenti e
-> creator professionisti**.»
-> Studio critico, con una raccomandazione netta. Fonti in fondo.
-
----
-
-## In una riga
-
-**Non copiare un social. Copia il *ciclo chiuso* che nessuno di loro ha.**
-Il modello giusto per Immaginia è **Behance "per tutti", dentro lo strumento**:
-un ibrido **portfolio + scoperta visiva (Pinterest) + marketplace di gig
-(Fiverr)**, mosso da un **motore di ranking in stile TikTok** (l'algoritmo, non
-il formato video). TikTok e Instagram sono quelli da **imitare di meno**: sono
-motori di intrattenimento, noi siamo un motore di *creazione e lavoro*.
-
----
-
-## 1. Il punto di partenza: cosa hai GIÀ (non partiamo da zero)
-
-Prima di studiare gli altri, la verità sul nostro codice. Immaginia ha **già**
-uno strato social costruito (piano Social S1→S4, tutto in produzione):
-
-- **Profili pubblici** `/u/<handle>` — la base del "portfolio".
-- **Galleria `/gallery`** a tab: Esplora / Seguiti / Scopri / Classifica / Salvati.
-- **Pubblica un design**, **like**, **segui**, **amicizie**, **commenti**
-  (con moderazione), **notifiche** (campanella).
-- **Raccolte** stile Pinterest (`collections` + `collectionItems`) = board.
-- **Messaggi privati** tra amici (`/messages`).
-- **Tag/hashtag**, ricerca, categorie per formato.
-- **"Usa come modello"** (`use-template`) = **il remix**, cioè il gesto sociale
-  più potente che abbiamo (vedi §3).
-
-Tradotto: **siamo già a ~70% di un "Behance + Pinterest"**. Mancano tre pezzi
-che sono esattamente quelli che Marco ha nominato: **i gig (il lavoro)**, il
-**video** come contenuto di prima classe, e un **algoritmo di scoperta** vero.
-Quindi la domanda non è "quale social diventare", ma "quale strato aggiungere
-sopra a quello che già funziona, senza snaturarci".
+> Revisione richiesta da Marco (21/7) dopo la v1. Obiezioni sue, tutte
+> corrette, che ribaltano l'impostazione:
+> 1. **Non escludere lo scroll/engagement**: se va gratis a tutti, un feed
+>    fatto bene per chi ama scrollare **fa soldi** (pubblicità).
+> 2. **Behance affascina, ma essendo gratis non batto Fiverr** — o mi sbaglio?
+>    Serve un **sistema per monetizzare**, sul serio.
+> 3. **La monetizzazione è esistenziale**: i token costano, la vita in Italia
+>    costa, servono ricavi per pagare più Claude Max (moderazione, ticket,
+>    implementazione, legale) e per sopravvivere.
+> 4. **Trovare gente che usa la web-app** (crescita).
+> 5. **Rubare codice maturo da GitHub** (MIT/Apache), non reinventare.
+>
+> Quindi questa v2 mette la **monetizzazione come spina dorsale**, tiene lo
+> scroll come **motore di ricavo** (non come trappola), risponde alla domanda
+> Fiverr, e chiude con la **lista di repo da clonare**. Critico, ma col futuro
+> in testa. Fonti in fondo.
 
 ---
 
-## 2. La trappola da evitare
+## 0. Mea culpa sulla v1 (dove Marco ha ragione)
 
-La tentazione è "facciamo il TikTok/Instagram della grafica". È l'errore.
-
-- **TikTok e Instagram sono motori di *tempo passato*** (engagement,
-  intrattenimento infinito). Il loro algoritmo For You premia il *rewatch* e la
-  permanenza. Ma il nostro utente non viene per *perdere* tempo: viene per
-  **fare** una cosa (un poster, un menu, un CV) e, se è un creator, per **farsi
-  trovare e lavorare**. Se ottimizziamo per lo scroll infinito, tradiamo il
-  prodotto e bruciamo server (video!) senza monetizzare.
-- **Facebook non è nemmeno in gara**: è un social di relazioni personali e
-  gruppi, non di portfolio creativo. Fuori tema.
-- **Instagram per i creativi si è "appiattito"**: è ottimo per la vanity metric
-  (follower), pessimo per *essere assunti* (il famoso "link in bio" esiste
-  proprio perché IG non chiude il cerchio verso il lavoro).
-
-Copiare il *formato* (feed verticale, reel) è facile e inutile. Copiare il
-*meccanismo giusto da ciascuno* è la mossa.
+Nella v1 ho scritto "non diventare TikTok, l'engagement è una trappola". **È un
+errore**, e Marco l'ha colto: per un prodotto **gratis e di massa**, l'attenzione
+**è l'inventario che si vende**. Lo scroll non è il nemico del nostro strumento:
+è il **rubinetto in cima all'imbuto** che porta traffico, dati per l'algoritmo,
+spazi pubblicitari e utenti che poi creano, comprano Pro e assumono nel
+marketplace. Correggo: **lo scroll lo teniamo, e lo facciamo pagare.** La
+disciplina che resta è una sola — l'engagement deve **alimentare** creazione,
+gig e Pro, non essere fine a sé stesso.
 
 ---
 
-## 3. I sei modelli a confronto — cosa rubare da ciascuno
+## 1. La spina dorsale: **6 fonti di ricavo** (non una)
 
-| Piattaforma | Cos'è davvero | Da RUBARE per noi | Da IGNORARE |
-|---|---|---|---|
-| **Behance** (Adobe) | Portfolio + scoperta + "Hire", per creativi, *legato a uno strumento* (come noi) | Il **portfolio a progetti/case study**; il tab **"Hire"**; nessun gatekeeping (10M+ utenti, ci si iscrive e via) | La pesantezza enterprise (piani hiring fino a ~1.499$/mese) |
-| **Dribbble** | Vetrina di "shot" curata, prestigio, invito | La **qualità curata** (una "Scopri" selezionata a mano/algoritmo); job board Pro | L'elitarismo a inviti: noi siamo *gratis e per tutti*, studenti inclusi |
-| **Pinterest** | **Motore di scoperta visiva** (non un social): pin → board → azione | La **UX di scoperta** (griglia a mosaico, salva-in-board, "altro così"); ottimo per *ispirazione* | La monetizzazione creator (debolissima e indiretta: manda traffico fuori, non paga) |
-| **Canva Creators** | Marketplace *dentro lo strumento*: pubblichi template → **royalty sull'uso** | Il **modello tool-native**: crei → pubblichi → guadagni quando altri usano | Il fatto che è chiuso/curato e non è un vero social |
-| **Fiverr** (e Contra) | Marketplace di **gig**: vetrina di *servizi* con prezzo, ordini, recensioni | Lo **strato gig**: pacchetti "ti faccio il logo a X€", ordini, rating, escrow | La corsa al ribasso sui prezzi e la commissione alta; la freddezza transazionale |
-| **TikTok** | Motore di ranking algoritmico su video corti | **L'algoritmo di scoperta** (dà una chance ai nuovi, impara dai segnali) — da usare come *ranking*, non come identità | Il formato "video verticale intrattenimento" come cuore del prodotto |
+La sopravvivenza non dipende da un'idea sola: dipende da **più rubinetti** che,
+sommati, pagano i token e la famiglia. In ordine di velocità-di-incasso:
 
-Lettura della tabella: **ogni pezzo del nostro futuro esiste già altrove, ma
-sparso.** Behance ha il portfolio+hire ma non è lo strumento e non paga la
-creazione. Canva paga la creazione ma non è un social e non ha gig. Fiverr ha i
-gig ma è freddo e non crei lì dentro. **Nessuno li ha tutti insieme.** Noi sì.
+| # | Fonte | Come fa soldi | Quando parte | Potenziale |
+|---|---|---|---|---|
+| 1 | **Pro** (9,90€/mese) | abbonamento: niente ads, brand kit, AI illimitata, team | **già pronto** | ricorrente, base sicura |
+| 2 | **Ads sul feed** | pubblicità native tra i contenuti agli utenti FREE; Pro le toglie | dopo il feed (S5) | scala con gli utenti |
+| 3 | **Commissione gig** | lo strumento è gratis, il **marketplace prende il 10–15%** su ogni lavoro pagato | dopo la community (S7) | il ricavo grosso a lungo termine |
+| 4 | **Marketplace template/asset** | i creator vendono template premium, noi tratteniamo una % (modello Canva Creators) | dopo i profili (S6) | medio, ricorrente |
+| 5 | **Print-on-demand** (affiliato) | "stampa questo" → partner (Printful/Prodigi) → commissione | rapido, è integrazione | passivo |
+| 6 | **Boost / in evidenza** | i creator pagano per spingere gig o profilo nel feed | col feed + gig | micro-ads, alto margine |
 
----
-
-## 4. L'asso di Immaginia: il ciclo chiuso
-
-Il nostro vantaggio strutturale è che **la creazione avviene DENTRO la
-piattaforma**. Questo permette un anello che gli altri non chiudono:
-
-```
-   CREA  ─►  PUBBLICA  ─►  SCOPRI  ─►  REMIXA  ─►  VIENI ASSUNTO  ─►  IMPARA
- (editor)   (portfolio)  (feed/algo)  ("usa      (gig/hire)       (studenti)
-                                       come
-                                       modello")
-        ▲                                                              │
-        └──────────────────────────────────────────────────────────────┘
-                     (l'utente torna a creare, meglio)
-```
-
-- **Canva** fa Crea→Pubblica→(royalty), ma non ha scoperta social né gig.
-- **Behance/Dribbble** fanno Pubblica→Scopri→Assumi, ma **non** hai creato lì
-  e **non** puoi remixare con un clic.
-- **Pinterest** fa Scopri→Salva, ma non crei e non assumi.
-- **Fiverr** fa Assumi, e basta.
-
-**Noi possiamo fare l'intero giro.** E il gesto che lo rende unico ce l'abbiamo
-già: **"Usa come modello"**. Su Behance ammiri un lavoro; da noi lo **apri, lo
-modifichi e lo rendi tuo in 3 secondi**. Quello è il nostro "duetto" di TikTok,
-ma *produttivo*. È lì che va puntato l'algoritmo: non "quanto tempo guardi", ma
-**"quanto quel design viene remixato, salvato, e porta a un gig"**.
+**Regola d'oro della monetizzazione:** *free generoso per l'utente, a pagamento
+sul valore aggiunto*. Non facciamo pagare **creare** (è il nostro amo contro
+Canva). Facciamo pagare **togliere le ads (Pro)**, **transare (gig)** e
+**distinguersi (boost/marketplace)**. Così restiamo "il Canva gratis" **e**
+incassiamo.
 
 ---
 
-## 5. Il modello consigliato, in concreto
+## 2. Il feed coinvolgente **che paga** (lo scroll, fatto bene)
 
-**"Behance per tutti, tool-native, con i gig di Fiverr e la scoperta di
-Pinterest."** In pratica:
+Marco ha ragione: costruiamo un **feed algoritmico** che dà dipendenza sana —
+immagini **e** video (reel di design, timelapse "come l'ho fatto", campioni di
+gig). Ma con due mosse che lo rendono **profittevole** e **difendibile**:
 
-1. **Il profilo `/u/<handle>` diventa un vero portfolio-CV vivo** (si aggancia
-   allo studio §2 dell'altro documento sul curriculum): bio, mestiere, i
-   migliori design, i video, e — se creator — il bottone **"Assumimi / Vedi i
-   gig"**.
-2. **La galleria `/gallery` resta la scoperta**, ma con un **ranking vero**
-   (stile TikTok come *motore*): dà visibilità ai nuovi, impara dai segnali
-   giusti (**salvataggi in board, remix, contatti per gig**, non solo like).
-   Pinterest è il riferimento *estetico* (mosaico, "altro così").
-3. **Strato GIG (il pezzo nuovo grosso)**: un creator pubblica *pacchetti-gig*
-   ("Locandina evento — 15€, 2 giorni, 2 revisioni"). Chi compra ordina, paga
-   in **escrow**, riceve il file, lascia una **recensione**. È Fiverr, ma il
-   creator **consegna lavorando nel nostro editor** — e il compratore riceve
-   un progetto **modificabile da noi** (lock-in gentile, non file morti).
-4. **Video di prima classe** (§6), ma come *pezzo di portfolio / campione di
-   gig / tutorial*, non come stream di intrattenimento.
-5. **Studenti = il cuneo di crescita** (§7): risolvono il problema del
-   *cold-start* (§9) e diventano i creator di domani.
+- **Ads native tra i contenuti** per gli utenti Free (1 ogni N schede),
+  **Pro le rimuove**. È esattamente il modello di TikTok/Instagram, ma sul
+  nostro pubblico di gente che vuole *fare grafica* — inventario pubblicitario
+  di qualità (marchi che vendono a creativi, stampatori, corsi).
+- **Il motore di ranking lo RUBIAMO** (vedi §5): non serve inventare
+  l'algoritmo di TikTok, esiste **open-source e Apache-2.0** (*Gorse*). Impara
+  dai segnali giusti — e qui la finezza: pesiamo **salvataggi, remix e contatti
+  per gig**, non solo il tempo di visione. Così lo scroll non è vuoto: **porta
+  a creare e a comprare**.
 
-Perché questo e non "il TikTok della grafica": perché **monetizza** (gig +
-Pro), perché **difende** (il ciclo chiuso è difficile da copiare), e perché
-**è coerente** con ciò che siamo (uno strumento, non una TV).
+Perché è meglio di "solo ads alla TikTok": il nostro scroll ha un **secondo
+piano di monetizzazione sotto** (gig, Pro, marketplace). TikTok monetizza solo
+l'attenzione; noi l'attenzione **e** la transazione. Doppio rubinetto sullo
+stesso utente.
 
 ---
 
-## 6. Il video: come entra senza farci diventare TikTok
+## 3. "Ma gratis non batto Fiverr" — la risposta
 
-Marco: "avremo anche video". Sì, ma con disciplina, perché il video costa
-(storage, banda, moderazione, transcodifica). Tre ruoli legittimi:
+Domanda giusta, e la risposta ribalta la paura: **non compiti con Fiverr sul
+prezzo, ci mangi sopra con una commissione.**
 
-- **Video come contenuto/portfolio**: una reel promozionale, un'animazione fatta
-  nel nostro futuro Studio Video (roadmap #9, base OpenCut MIT). Vive nel
-  profilo e nella galleria come qualsiasi design.
-- **Video come *campione di gig***: "guarda un mio montaggio" allegato al gig.
-- **Video come *tutorial*** (aggancio studenti): "come ho fatto questo poster".
+I numeri veri del 2026 (fonti in fondo):
+- **Fiverr trattiene il 20%** dai venditori **+ ~5,5% + 3,50€** dai compratori.
+- **99designs** (proprio il design) trattiene il **15%** ai designer.
+- Upwork ~10%, Freelancer ~10%.
 
-Ciò che **non** facciamo (per ora): il feed-video infinito a schermo pieno tipo
-TikTok. È un pozzo di costi e una guerra persa contro chi ha miliardi di GPU.
-Il video è **un formato tra i nostri**, non l'identità del prodotto.
+Cioè: **queste piattaforme sono già gratis da iscrivere** — non guadagnano
+sull'iscrizione, guadagnano **tagliando ogni transazione**. Quindi:
 
----
+- **Il nostro strumento resta gratis. Il marketplace no**: prendiamo una
+  **commissione del 10–15%** su ogni gig pagato. Sotto il 20% di Fiverr →
+  **attiriamo i venditori** *ed* incassiamo comunque (con Stripe che costa ~2,9%
+  a noi, il margine c'è).
+- **Il vantaggio che Fiverr non ha**: il lavoro si **crea dentro Immaginia**, e
+  il compratore riceve un **file vivo e modificabile** (non un PNG morto), che
+  può remixare da noi. Lock-in gentile: il creator lavora da noi, il cliente
+  torna da noi. Fiverr è freddo e sconnesso; noi chiudiamo il cerchio
+  **crea → scopri → assumi → consegna**, tutto sotto lo stesso tetto.
+- **La scoperta alimenta il marketplace**: chi scrolla trova un creator →
+  contatto → gig. Fiverr deve comprarsi il traffico; a noi lo dà il feed.
 
-## 7. Gli studenti: il cuneo educativo (spesso sottovalutato, è oro)
-
-Puntare agli studenti non è "un target in più": è la **soluzione al problema
-più difficile di ogni social — riempirlo** (§9). Gli studenti:
-
-- **creano tanto e gratis** (progetti scolastici) → riempiono la galleria;
-- **portano i pari** (effetto classe/scuola) → crescita organica;
-- **diventano i creator professionisti di domani** → li fidelizzi prima dei
-  concorrenti;
-- si legano al **profilo-CV** (l'altro studio): il portfolio scolastico oggi è
-  il curriculum di domani.
-
-Mossa concreta: un **canale "Scuola/Classe"** (un professore crea una classe,
-gli studenti pubblicano lì, si ispirano tra loro). Questo aggancia direttamente
-l'idea "curriculum studente/professore/scuola" dell'altro documento — ed è la
-ragione per cui quelle due richieste di Marco **sono la stessa strategia**.
+Quindi Behance ti affascina perché è la parte giusta (portfolio + "assumimi"),
+ma **la monetizzazione è di Fiverr** (commissione) — noi prendiamo **il meglio
+dei due** e ci aggiungiamo lo strumento. Non siamo "il Fiverr gratis": siamo
+"lo strumento dove nasci creator e vieni pagato, e noi prendiamo una fetta
+onesta della torta che aiutiamo a cuocere".
 
 ---
 
-## 8. Piano a fasi (ancorato a ciò che è già fatto)
+## 4. **Trovare utenti** (crescita — la premessa primaria di Marco)
 
-- **S1→S4 ✅ FATTO**: profili, galleria, like, segui, amici, commenti,
-  notifiche, raccolte, messaggi, tag, remix. *(già in produzione)*
-- **S5 — Scoperta vera**: ranking della galleria (segnali: salvataggi, remix,
-  non solo like); "altro così" alla Pinterest; sezione "Scopri" curata.
-- **S6 — Profilo-portfolio**: il profilo diventa CV vivo (aggancio studio CV);
-  bio mestiere, "in evidenza", disponibilità al lavoro.
-- **S7 — GIG (marketplace)**: pacchetti-gig, ordini, escrow, recensioni,
-  antifrode. *È la fase più delicata: pagamenti + dispute + fisco (§9).*
-- **S8 — Video di prima classe**: upload/anteprima/transcodifica + moderazione.
-- **S9 — Scuola/Classe**: spazi educativi, il cuneo studenti.
+Senza gente, zero ricavi. Le leve, dalla più potente:
 
-L'ordine è deliberato: **prima si rende viva e scopribile la community
-(S5-S6), poi ci si mette il lavoro sopra (S7)**. Un marketplace su una piazza
-vuota fallisce.
+1. **SEO dei template = il motore n°1** (è *così* che Canva è esplosa): migliaia
+   di pagine "template X gratis" che si posizionano su Google → **traffico
+   gratuito e infinito**. Ora che la vetrina `#template` è reale/dinamica, va
+   trasformata in **una landing per ogni template/categoria/formato**,
+   indicizzabile. Questa singola leva può valere più di tutto il resto.
+2. **La galleria pubblica è indicizzabile**: ogni design pubblico = una pagina
+   che porta ricerche. Più creano, più Google ci manda gente. (Abbiamo già
+   OpenGraph e /u/handle.)
+3. **Gratis e SENZA filigrana** come cuneo dichiarato contro Canva: è la frase
+   che si condivide da sola.
+4. **Cuneo scuola/studenti**: un professore porta 30 studenti; gli studenti
+   portano i pari; riempiono la galleria (risolve il cold-start §6) e diventano
+   i creator paganti di domani.
+5. **Loop di remix + referral**: "Usa come modello" e "invita un amico, +spazio"
+   — la crescita che si auto-alimenta.
+6. **Clip virali dal feed**: i reel di design condivisibili fuori (con un
+   discreto "fatto con Immaginia") riportano traffico. *No* filigrana forzata
+   sull'export — sì attribuzione leggera sulle clip social condivise.
 
----
-
-## 9. Rischi critici (dove serve essere spietati)
-
-1. **Cold-start (il rischio n°1)**: un social vuoto è morto. Mitigazione: seed
-   della galleria (già fatto con i template ufficiali `@immaginia`), il cuneo
-   studenti (§7), e **non** aprire i gig finché non c'è offerta+domanda.
-2. **Moderazione**: con video + gig + messaggi arriva spam, contenuti illeciti,
-   truffe. Serve moderazione seria **prima** di scalare (abbiamo già commenti
-   moderati + report: buona base, ma il video/gig alza l'asticella).
-3. **Pagamenti e legale (i gig)**: gestire denaro tra utenti = escrow, dispute,
-   rimborsi, tasse, KYC, e responsabilità. **Non** improvvisabile: si appoggia a
-   Stripe Connect (già abbiamo Stripe) e si parte da un mercato/lingua sola.
-4. **Costi video**: storage/banda/transcodifica possono divorare i margini di un
-   prodotto "gratis". Tetti chiari, formati compressi, on-demand.
-5. **Perdita di focus**: siamo un editor. Se il social diventa il prodotto,
-   diluiamo il "Canva gratis". Il social deve **servire** la creazione (portare
-   ispirazione, remix, lavoro), non sostituirla.
-6. **Non copiare tutto**: la tentazione di clonare TikTok+Instagram+Fiverr
-   insieme porta a un Frankenstein. La disciplina è: **un meccanismo per volta**,
-   ognuno al servizio del ciclo chiuso.
+Metrica del nord: **numero di creazioni pubblicate a settimana** (non i like) —
+è quella che accende SEO, feed e marketplace insieme.
 
 ---
 
-## 10. Verdetto
+## 5. **Rubare da GitHub**: la lista (MIT/Apache — riusabile davvero)
 
-Il "miglior social da adattare" **non è uno**. È una sintesi con una spina
-dorsale precisa:
+Ordine di Marco: non reinventare, clonare codice maturo. Ho cercato. La verità
+onesta sulle licenze **prima** dell'entusiasmo:
 
-> **Behance (portfolio + hire, tool-native come noi)** come *ossatura*,
-> **Pinterest** come *UX di scoperta*, **Fiverr** come *strato gig*, e
-> **l'algoritmo di TikTok** come *motore di ranking* (mai come formato).
-> Il tutto tenuto insieme dal nostro unico asso: **il ciclo chiuso
-> Crea→Pubblica→Scopri→Remixa→Assumi→Impara**, che nessun concorrente ha.
+> ⚠️ **Attenzione licenze.** I social/video "maturi" famosi (Mastodon,
+> Pixelfed, PeerTube) sono **AGPL** → per noi **solo ispirazione, MAI codice**
+> (regola di Marco). E i mille "fiverr-clone" su GitHub sono quasi tutti
+> **progetti-studente SENZA licenza** = per legge *tutti i diritti riservati*,
+> quindi **non copiabili**. Quindi filtro duro: sotto solo roba **davvero
+> permissiva e matura**.
 
-Instagram e Facebook: da studiare per le *interfacce*, non da imitare come
-*modello*. Il video: un formato tra i nostri, non l'identità.
+**Da CLONARE (permissivi, maturi):**
 
-E soprattutto: **abbiamo già il 70% dei mattoni.** La strada non è "diventare un
-social", è "chiudere l'anello" con tre pezzi mirati — scoperta, gig, video — nel
-giusto ordine, senza mai smettere di essere lo strumento di creazione più
-generoso del web.
+- **Gorse** — `gorse-io/gorse`, **Apache-2.0**, 9.7k★, self-hosted, parla
+  **Postgres** (come noi) ed espone **API REST**. È il **motore di
+  raccomandazione/ranking**: collaborative filtering + ranker LLM + embedding
+  multimodali. **Questo è "l'algoritmo di TikTok" che rubiamo legalmente** per
+  il feed (§2). Gira a fianco, lo chiamiamo via REST. *Il pezzo più prezioso
+  trovato.*
+- **OpenCut** — `OpenCut-app/OpenCut`, **MIT** (già in roadmap #9), stack
+  Next.js/TS come noi, editing video locale (Rust/WASM). Base per lo **Studio
+  Video** e per i reel del feed.
+- **ffmpeg.wasm** — **già una nostra dipendenza**: transcodifica/compressione
+  video nel browser, zero server, per anteprime e export.
+- **Medusa** — `medusajs/medusa`, **MIT**, commerce headless in **Node/TS**
+  (il nostro stack): ordini, pagamenti, carrello, fulfillment. Ossatura pronta
+  per il **marketplace gig** (ordini, stati, recensioni) invece di scriverla da
+  zero.
+- **Stripe Connect** — **già abbiamo Stripe**: è il pezzo pagamenti/escrow/
+  payout dei gig. Più integrazione che codice nuovo.
+
+**Solo ISPIRAZIONE (AGPL/copyleft — guardare, non copiare):** Mastodon &
+Pixelfed (feed/moderazione fediverso), PeerTube (feed video). Studiare l'UX e i
+modelli-dati, riscrivere pulito nel nostro stack.
+
+**Da NON toccare:** i "tiktok-clone"/"fiverr-clone" senza file LICENSE (la
+maggior parte). Il feed verticale in sé è **UI banale** (snap-scroll + player):
+la costruiamo noi in mezza giornata; la parte difficile — **l'algoritmo** — la
+prende Gorse.
+
+Traduzione operativa: **il 70% dei mattoni nuovi esiste già e permissivo**.
+Gorse per il cervello del feed, Medusa+Stripe per il marketplace, OpenCut+ffmpeg
+per il video. Niente notti a debuggare un recommender da zero.
+
+---
+
+## 6. Critico, ma col futuro (i rischi, orientati al profitto)
+
+1. **Cold-start**: un feed vuoto non fa ads né gig. → seed con i template
+   ufficiali (già fatto) + cuneo scuola (§4) + **non** aprire ads/gig finché il
+   feed non è vivo. La pubblicità su una piazza vuota vale zero.
+2. **Moderazione = costo reale** (video + gig + messaggi = spam, truffe,
+   illeciti). **È esattamente perché servono i ricavi**: parte degli incassi
+   Pro/ads paga i Claude Max che automatizzano censura e ticket, come dice
+   Marco. Il modello si autofinanzia solo se la §1 gira.
+3. **Qualità vs engagement-farming**: se l'algoritmo insegue solo il tempo di
+   visione, il feed degenera e le ads valgono meno. → pesare **salvataggi,
+   remix, gig** (Gorse lo permette): engagement *che porta soldi veri*, non
+   scroll a vuoto.
+4. **Pagamenti/legale sui gig**: soldi tra utenti = dispute, rimborsi, fisco,
+   KYC. Non improvvisabile: Stripe Connect + partenza **un mercato/lingua alla
+   volta** (Italia prima).
+5. **Costi video**: storage/banda possono divorare i margini del "gratis".
+   Tetti chiari, compressione ffmpeg, on-demand; i video pesanti li spinge Pro.
+6. **Fuoco**: restiamo lo strumento. Il social/feed **serve** creazione, gig e
+   Pro; se diventa un fine a sé, diluiamo il prodotto e bruciamo server.
+
+---
+
+## 7. Sequenza per incassare **presto** (non tra due anni)
+
+- **Ora — SEO template + Pro**: la vetrina reale `#template` → landing
+  indicizzabili (traffico gratis) e spinta Pro. *Incasso possibile da subito,
+  zero nuova infrastruttura.* **Print-on-demand** affiliato: integrazione
+  rapida, ricavo passivo.
+- **S5 — Feed + Gorse + Ads**: il feed coinvolgente ranked da Gorse, con ads
+  native (Free) / senza (Pro). *Accende il secondo rubinetto.*
+- **S6 — Profilo-portfolio + Marketplace template**: i creator vendono, noi
+  tratteniamo la %.
+- **S7 — Gig (Medusa + Stripe Connect)**: il rubinetto grosso. Solo dopo che il
+  feed porta domanda e offerta.
+- **S8 — Video di prima classe** (OpenCut/ffmpeg) e **boost** a pagamento.
+
+Ordine pensato per **vedere soldi ai primi passi** (SEO+Pro+affiliati) e
+costruire i ricavi grossi (ads, gig) man mano che la community cresce.
+
+---
+
+## 8. Verdetto v2
+
+Il "miglior social" resta una **sintesi** — ma ora con la cassa al centro:
+
+> **Feed coinvolgente alla TikTok** (attenzione monetizzata con le ads, motore
+> di ranking **rubato da Gorse/Apache-2.0**) **+ portfolio alla Behance** (per
+> farsi assumere) **+ marketplace gig alla Fiverr ma nostro** (commissione
+> 10–15%, sotto il 20% loro, con Stripe+Medusa) **+ SEO dei template alla
+> Canva** (il motore di traffico gratuito). Tutto tenuto insieme dal nostro
+> asso: **si crea dentro**, quindi lo stesso utente lo monetizziamo su più
+> fronti (ads **e** Pro **e** gig **e** marketplace).
+
+Coinvolgente **e** profittevole, costruito per il 70% su **codice maturo e
+permissivo già scritto**. Non "il Canva gratis che spera": "il Canva gratis
+che, mentre la gente crea e scrolla, **incassa** da ogni lato — e con
+quell'incasso paga i token, la moderazione e la crescita".
+
+E la parte più bella per la premessa di Marco: le prime due leve — **SEO
+template + Pro + print affiliato** — **non richiedono di costruire il social**.
+Si possono accendere **adesso** per iniziare a far entrare qualcosa mentre il
+resto si costruisce.
 
 ---
 
 ### Fonti
-- [Dribbble vs Behance — the designer's toolbox](https://www.thedesignerstoolbox.com/dribbble-vs-behance)
-- [10 Best Behance Alternatives to Hire Top Designers in 2026 — Twine](https://www.twine.net/blog/best-behance-alternatives-to-hire-top-designers/)
-- [Dribbble Review 2026 — Fastlancer](https://www.fastlancer.org/en/fastlancer-blog/dribbble-review/)
-- [About the Canva Creators program — Canva](https://www.canva.com/help/canva-creators-program/)
-- [How to Monetize Your Pinterest in 2026 — Takefluence](https://takefluence.com/en-in/blog/how-to-monetize-your-pinterest-in-2026-a-complete-guide-for-creators/)
-- [Pinterest business model & visual discovery — Meritshot](https://www.meritshot.com/case-studies/pinterest)
-- [Best Freelance Platforms 2026 (Upwork, Fiverr +) — Fastlancer](https://www.fastlancer.org/en/fastlancer-blog/freelance-platforms/)
-- [How Fiverr supports the gig economy (2026) — FinancialContent](https://markets.financialcontent.com/stocks/article/abnewswire-2026-2-6-how-fiverr-supports-businesses-and-freelancers-in-the-gig-economy)
-- [The TikTok Algorithm in 2026 — Hootsuite](https://blog.hootsuite.com/tiktok-algorithm/)
+- [Freelance Platform Fee Comparison 2026 (Fiverr 20%, 99designs 15%, buyer fees)](https://bestjobsearchapps.com/articles/en/freelance-platform-fee-comparison-upwork-fiverr-freelancercom-guru-and-more-2026-data)
+- [The Freelance Platform Market Share Report 2026 — Jobbers](https://www.jobbers.io/the-freelance-platform-market-share-report-2026-who-really-owns-the-gig-economy/)
+- [Gorse — recommender system engine, Apache-2.0 (github.com/gorse-io/gorse)](https://github.com/gorse-io/gorse)
+- [Gorse — panoramica self-hosted (medevel)](https://medevel.com/gorse-an-recommender-system-engine/)
+- [will-moss/erin — self-hostable TikTok-style feed (riferimento UI)](https://github.com/will-moss/erin)
+- [freelance-platform · GitHub Topics (rassegna repo marketplace)](https://github.com/topics/freelance-platform)
+- [12 Open-Source Self-hosted Social Network Alternatives (medevel)](https://medevel.com/open-source-solutions-to-build-your-own-social-network/)
+- [TikTok Algorithm 2026 — Hootsuite (segnali di ranking)](https://blog.hootsuite.com/tiktok-algorithm/)
 </content>

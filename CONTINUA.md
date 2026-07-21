@@ -4193,3 +4193,16 @@ Nota reset: il mio ramo locale (implementazione parallela del bottone) è stato
 scartato perché ridondante con quello già in main; ho tenuto SOLO questa
 blindatura, che mancava. Le richieste 21/7 (bottone, vetrina `#template` reale,
 anteprime multipagina, forme V2) risultano già FATTE in main dall'altra sessione.
+
+## Studio social RISCRITTO v2 (21/7) — monetizzazione-first
+Marco ha (giustamente) contestato la v1: lo scroll/engagement NON va escluso —
+se è gratis e di massa, **si monetizza con le ads**; e "gratis non batte Fiverr"
+si risolve con la **commissione sul marketplace** (lo strumento è gratis, il gig
+no). `docs/STUDIO-MODELLO-SOCIAL.md` riscritto con la **cassa al centro**:
+6 fonti di ricavo (Pro, ads feed, commissione gig 10–15% vs 20% Fiverr,
+marketplace template, print-on-demand, boost); feed coinvolgente col ranking
+**RUBATO da Gorse** (Apache-2.0, self-host, Postgres, REST); marketplace su
+**Medusa (MIT)+Stripe Connect**; video **OpenCut (MIT)+ffmpeg.wasm**; crescita
+via **SEO template** (motore di Canva). Prime leve incassabili SUBITO senza
+costruire il social: SEO template + Pro + print affiliato. Solo studio/doc,
+nessun codice toccato.
