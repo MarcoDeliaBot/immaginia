@@ -2,7 +2,7 @@
 
 import { RefObject, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Sparkles } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 
@@ -33,6 +33,7 @@ interface ToolbarFeatureCoachProps {
   feature: ImageCoachFeature;
   title: string;
   visible: boolean;
+  onDismiss?: () => void;
 }
 
 export const ToolbarFeatureCoach = ({
@@ -40,6 +41,7 @@ export const ToolbarFeatureCoach = ({
   feature,
   title,
   visible,
+  onDismiss,
 }: ToolbarFeatureCoachProps) => {
   const { lang } = useI18n();
   const [position, setPosition] = useState<{ left: number; top: number } | null>(
@@ -82,6 +84,17 @@ export const ToolbarFeatureCoach = ({
       className="pointer-events-none fixed z-[80] w-[220px] -translate-x-1/2 rounded-2xl border border-violet-200 bg-white px-3.5 py-3 text-left shadow-2xl"
       style={position}
     >
+      {onDismiss && (
+        <button
+          type="button"
+          data-testid="coach-dismiss"
+          aria-label={lang === "it" ? "Chiudi" : "Dismiss"}
+          onClick={onDismiss}
+          className="pointer-events-auto absolute -right-2 -top-2 grid size-6 place-items-center rounded-full border border-violet-200 bg-white text-slate-500 shadow-md transition hover:bg-violet-50 hover:text-slate-700"
+        >
+          <X className="size-3.5" />
+        </button>
+      )}
       <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-l border-t border-violet-200 bg-white" />
       <span className="flex items-start gap-2.5">
         <span className="grid size-8 shrink-0 place-items-center rounded-xl grad-magia text-white">

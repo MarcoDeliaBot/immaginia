@@ -4472,3 +4472,13 @@ dashboard, supporto, collaborazione, legale e sicurezza **147/147**. Migrazione
 generata senza diff inattesi. La V2 non è
 cancellata: restano pacchetto CLI leggero pubblicabile, MCP remoto OAuth 2.1,
 più comandi e migrazione progressiva della history UI a command journal.
+
+## Coach-mark "Scopri una magia" → aggiunta la × per chiuderlo (Marco 21/7)
+Marco voleva poter chiudere il tooltip di scoperta ("DISCOVER A MAGIC TOOL /
+Remove BG") con una piccola x. Aggiunto in `toolbar-feature-coach.tsx` un prop
+`onDismiss` + un bottone **×** (in alto a destra, `pointer-events-auto` sul solo
+bottone così il resto resta non invasivo). In `toolbar.tsx` i tre coach
+(magic-layers, remove-bg, magic-eraser) passano `onDismiss={() =>
+dismissImageCoach(feature)}` → chiude E ricorda (localStorage `*.seen=1`, non
+riappare). Verificato di persona: coach visibile → clic × → sparisce e la chiave
+è salvata. Typecheck verde. `data-testid="coach-dismiss"`.

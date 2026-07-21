@@ -465,6 +465,7 @@ export const Toolbar = ({
             feature="remove-bg"
             title={t("toolbar.removeBg")}
             visible={showRemoveBgCoach}
+            onDismiss={() => dismissImageCoach("remove-bg")}
           />
         </div>
       )}
@@ -500,6 +501,7 @@ export const Toolbar = ({
             feature="magic-layers"
             title={t("magicLayers.title")}
             visible={showMlCoach}
+            onDismiss={() => dismissImageCoach("magic-layers")}
           />
         </div>
       )}
@@ -536,6 +538,7 @@ export const Toolbar = ({
             feature="magic-eraser"
             title={t("magicEraser.title")}
             visible={showMagicEraserCoach}
+            onDismiss={() => dismissImageCoach("magic-eraser")}
           />
         </div>
       )}
