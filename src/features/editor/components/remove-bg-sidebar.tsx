@@ -33,8 +33,9 @@ export const RemoveBgSidebar = ({
 
   const selectedObject = editor?.selectedObjects[0];
 
-  // @ts-ignore
-  const imageSrc = selectedObject?._originalElement?.currentSrc;
+  // @ts-ignore — elemento già decodificato ("se la vedi, ce l'hai")
+  const originalEl: HTMLImageElement | undefined = selectedObject?._originalElement;
+  const imageSrc = originalEl?.currentSrc;
 
   const onClose = () => {
     onChangeActiveTool("select");
@@ -44,7 +45,7 @@ export const RemoveBgSidebar = ({
     if (!imageSrc) return;
     setLoading(true);
     try {
-      const result = await removeBackground(imageSrc);
+      const result = await removeBackground(imageSrc, originalEl);
       editor?.addImage(result);
     } catch (err) {
       console.error("[rimuovi-sfondo]", err);

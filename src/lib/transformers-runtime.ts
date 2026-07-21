@@ -40,3 +40,26 @@ export const aiErrorDetail = (err: unknown): string =>
   err instanceof Error && err.message
     ? ` — ${err.message.slice(0, 160)}`
     : "";
+
+// ── "Se la vedi, ce l'hai" (fix live 21/7: "The source image could not be
+// decoded") ─────────────────────────────────────────────────────────────────
+// RawImage.fromURL ri-scarica e RI-DECODIFICA l'URL: fallisce su sorgenti che
+// il browser mostra benissimo ma createImageBitmap rifiuta (es. SVG senza
+// width/height, blob revocati, URL remoti capricciosi). L'elemento sul canvas
+// è GIÀ decodificato: ne leggiamo i pixel direttamente — zero rete, zero
+// nuova decodifica, zero CORS (fabric carica con crossOrigin anonymous).
+export async function rawImageFromElement(
+  el: HTMLImageElement | HTMLCanvasElement,
+): Promise<any> {
+  const { RawImage } = await transformers();
+  const w = (el as HTMLImageElement).naturalWidth || el.width;
+  const h = (el as HTMLImageElement).naturalHeight || el.height;
+  if (!w || !h) throw new Error("empty-image");
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d");
+  if (!ctx) throw new Error("no-canvas");
+  ctx.drawImage(el, 0, 0, w, h);
+  return (RawImage as any).fromCanvas(c);
+}

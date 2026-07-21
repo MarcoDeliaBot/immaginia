@@ -27,6 +27,7 @@ import {
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
+import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { decomposeFlatImage } from "@/lib/magic-layers";
 import { useWriteText } from "@/features/ai/api/use-write-text";
 import { useTranslateText } from "@/features/ai/api/use-translate-text";
@@ -301,7 +302,8 @@ export const PropertiesPanel = ({
     }
     setUpscaling(true);
     try {
-      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg);
+      // passa anche l'elemento GIÀ decodificato ("se la vedi, ce l'hai")
+      const dataUrl = await upscaleImage(img.getSrc(), setUpMsg, el);
       await new Promise<void>((resolve) => {
         img.setSrc(dataUrl, () => resolve(), { crossOrigin: "anonymous" });
       });
@@ -313,8 +315,9 @@ export const PropertiesPanel = ({
       editor?.canvas.requestRenderAll();
       commit();
       setUpMsg(t("props.upscale.done"));
-    } catch {
-      setUpMsg(t("props.ai.failedRetryLater"));
+    } catch (err) {
+      console.error("[upscale]", err);
+      setUpMsg(t("props.ai.failedRetryLater") + aiErrorDetail(err));
     }
     setUpscaling(false);
   };

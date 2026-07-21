@@ -5,7 +5,7 @@
 // chiuso il follow-up urgente di CONTINUA sulla fragilità del CDN jsdelivr.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { transformers } from "@/lib/transformers-runtime";
+import { transformers, rawImageFromElement } from "@/lib/transformers-runtime";
 
 const MODEL = "Xenova/swin2SR-classical-sr-x2-64";
 export const MAX_SIDE = 1400; // sopra questa dimensione il browser soffre
@@ -15,6 +15,7 @@ let upscalerPromise: Promise<any> | null = null;
 export async function upscaleImage(
   src: string,
   onStatus?: (msg: string) => void,
+  sourceEl?: HTMLImageElement | HTMLCanvasElement,
 ): Promise<string> {
   onStatus?.("Scarico il modello AI (solo la prima volta)…");
 
@@ -26,7 +27,17 @@ export async function upscaleImage(
   const upscaler = await upscalerPromise;
 
   onStatus?.("Miglioro la qualità (2×)…");
-  const out = await upscaler(src);
+  // "Se la vedi, ce l'hai": pixel dall'elemento già decodificato quando c'è,
+  // così niente ri-decodifica dell'URL (stesso fix di removeBackground).
+  let input: any = src;
+  if (sourceEl) {
+    try {
+      input = await rawImageFromElement(sourceEl);
+    } catch {
+      input = src;
+    }
+  }
+  const out = await upscaler(input);
 
   // out è una RawImage: prova toCanvas(), altrimenti ricostruisci a mano
   if (typeof out?.toCanvas === "function") {

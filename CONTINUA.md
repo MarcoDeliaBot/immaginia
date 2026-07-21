@@ -3496,3 +3496,28 @@ warning, build ok. Resta su CDN solo pdfjs (pdf-import): follow-up.
 ⚠️ Per Marco sul live: la PRIMA scomposizione scarica il modello (~7MB) — può
 prendere qualche secondo in più; poi resta in cache. Se mai fallisse ancora,
 il toast ora dice il MOTIVO: mandamelo.
+
+## Fatto (21/7, centesima) — SECONDO FIX DAL LIVE: "could not be decoded"
+Marco ha riprovato dopo il fix del CDN: il toast (ora COL motivo, come voluto)
+diceva **"The source image could not be decoded"**. Quindi: libreria bundlata
+caricata ✓, ma `RawImage.fromURL` RI-scarica e RI-decodifica l'URL con
+`createImageBitmap`, che rifiuta sorgenti che il browser mostra benissimo
+(SVG senza width/height intrinseci, blob particolari, URL capricciosi).
+Assurdo: l'immagine è GIÀ decodificata sul canvas — la stiamo guardando.
+
+Fix — regola "SE LA VEDI, CE L'HAI" (già usata da Testo-in-livelli):
+- `rawImageFromElement(el)` in transformers-runtime.ts: pixel letti
+  direttamente dall'elemento già decodificato (drawImage + RawImage.fromCanvas)
+  a dimensione naturale — zero rete, zero nuova decodifica, zero CORS.
+- `removeBackground(url, sourceEl?)` e `upscaleImage(src, onStatus?, sourceEl?)`
+  usano l'elemento quando c'è, con fallback all'URL.
+- TUTTI i chiamanti passano l'elemento: Livelli Magici, Rimuovi sfondo
+  (sidebar + toolbar flottante), Migliora qualità 2× (properties-panel, che ora
+  mostra anche il dettaglio errore).
+
+Test (test-ai-engine, ora **8/8**): riproduzione ESATTA del bug — un SVG senza
+dimensioni che `createImageBitmap` rifiuta (premessa verificata) ma che l'<img>
+mostra (naturalWidth>0) → col fix il flusso SUPERA la decodifica e arriva al
+fetch del modello ("Failed to fetch" con hub bloccato), mai più "could not be
+decoded". Suite completa verde (editor 7+21+9+3+8, Social+legali), lint 0
+warning, build ok.

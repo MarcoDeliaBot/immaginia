@@ -5,7 +5,7 @@
 // image", Marco 21/7) e non era verificabile in sandbox/CI. Il modello
 // (~7MB quantizzato) si scarica dall'hub HF la prima volta e resta in cache.
 
-import { transformers } from "@/lib/transformers-runtime";
+import { transformers, rawImageFromElement } from "@/lib/transformers-runtime";
 
 let cached: Promise<{ model: any; processor: any }> | null = null;
 async function getModel() {
@@ -20,13 +20,28 @@ async function getModel() {
   return { model, processor };
 }
 
-export async function removeBackground(url: string): Promise<string> {
+export async function removeBackground(
+  url: string,
+  sourceEl?: HTMLImageElement | HTMLCanvasElement,
+): Promise<string> {
   const { RawImage } = await transformers();
 
   if (!cached) cached = getModel();
   const { model, processor } = await cached;
 
-  const image: any = await RawImage.fromURL(url);
+  // "Se la vedi, ce l'hai": se il chiamante ha l'elemento GIÀ decodificato
+  // (l'immagine sul canvas), leggiamo i suoi pixel — niente ri-fetch, niente
+  // ri-decodifica ("The source image could not be decoded", live 21/7).
+  // L'URL resta il fallback per i chiamanti senza elemento.
+  let image: any = null;
+  if (sourceEl) {
+    try {
+      image = await rawImageFromElement(sourceEl);
+    } catch {
+      image = null;
+    }
+  }
+  if (!image) image = await RawImage.fromURL(url);
   const { pixel_values } = await processor(image);
   const { output } = await model({ input: pixel_values });
 

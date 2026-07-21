@@ -234,6 +234,11 @@ Material, 10.000+ MIT, lazy) · ⬜ onboarding 30 secondi al primo accesso ·
   jsdelivr). Solo i pesi modello arrivano dall'hub HF (cache browser). Errori
   ora mostrati COL MOTIVO in tutti i chiamanti. Resta su CDN solo pdfjs
   (pdf-import.ts): stesso trattamento quando si tocca "Apri PDF".
+  ✅ **Secondo fix live (21/7)**: "The source image could not be decoded" —
+  RawImage.fromURL ri-decodificava l'URL (createImageBitmap rifiuta es. SVG
+  senza dimensioni). Ora regola "se la vedi, ce l'hai": pixel letti
+  dall'elemento GIÀ decodificato sul canvas (rawImageFromElement), fallback
+  URL. Vale per scontorno E upscale, tutti i chiamanti. Repro coperta in e2e.
 - 📋 **ANALISI timm (huggingface/pytorch-image-models)** — richiesta Marco
   18/7: licenza **Apache-2.0** (in teoria riusabile), MA è una libreria
   **Python/PyTorch server-side** per classificazione immagini (ResNet, ViT,

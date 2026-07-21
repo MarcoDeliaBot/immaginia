@@ -257,11 +257,14 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
   const onRemoveBg = async () => {
     if (bgLoading) return;
     // @ts-ignore — stessa estrazione usata in remove-bg-sidebar.tsx
-    const imageSrc = selectedObject?._originalElement?.currentSrc;
+    const originalEl = selectedObject?._originalElement as
+      | HTMLImageElement
+      | undefined;
+    const imageSrc = originalEl?.currentSrc;
     if (!imageSrc) return;
     setBgLoading(true);
     try {
-      const result = await removeBackground(imageSrc);
+      const result = await removeBackground(imageSrc, originalEl);
       editor?.addImage(result);
     } catch (err) {
       console.error("[rimuovi-sfondo]", err);

@@ -80,7 +80,9 @@ export const MagicLayersSidebar = ({
     setLoading(true);
     try {
       setStep("subject");
-      const cutoutUrl = await removeBackground(imageSrc);
+      // passa anche l'elemento GIÀ decodificato ("se la vedi, ce l'hai"):
+      // zero ri-fetch, zero "The source image could not be decoded"
+      const cutoutUrl = await removeBackground(imageSrc, originalEl);
 
       // sfondo ricostruito (togliendo il soggetto). Se fallisce, si usa
       // l'originale come sfondo: la scomposizione riesce comunque.

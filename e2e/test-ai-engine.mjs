@@ -103,7 +103,65 @@ const addImage = (pg) =>
   await ctx.close();
 }
 
-// ── 3) Inferenza REALE (best-effort: gira dove l'hub è raggiungibile, es. CI) ──
+// ── 3) REPRO del bug live 21/7: sorgente che il browser MOSTRA ma che
+//        createImageBitmap NON decodifica (SVG senza width/height).
+//        Col fix "se la vedi, ce l'hai" i pixel arrivano dall'elemento già
+//        decodificato: il flusso deve superare la decodifica e fallire DOPO,
+//        sul fetch del modello (hub bloccato) — mai più "could not be decoded".
+{
+  const { ctx, pg } = await newEditorPage({ blockHub: true });
+  const svgUrl = await pg.evaluate(async () => {
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60"><rect width="80" height="60" fill="#0F172A"/><circle cx="40" cy="30" r="16" fill="#F59E0B"/></svg>';
+    const url = "data:image/svg+xml;base64," + btoa(svg);
+    // premessa A: createImageBitmap RIFIUTA questa sorgente (il bug originale)
+    let bitmapFails = false;
+    try {
+      const blob = await (await fetch(url)).blob();
+      await createImageBitmap(blob);
+    } catch {
+      bitmapFails = true;
+    }
+    // premessa B: eppure un <img> la MOSTRA (naturalWidth > 0)
+    const img = new Image();
+    img.src = url;
+    await img.decode().catch(() => {});
+    return { url, bitmapFails, naturalWidth: img.naturalWidth };
+  });
+  console.log(
+    `  · premesse repro: bitmapFails=${svgUrl.bitmapFails} naturalWidth=${svgUrl.naturalWidth}`,
+  );
+  check(svgUrl.bitmapFails, "repro: createImageBitmap rifiuta l'SVG senza dimensioni");
+  check(svgUrl.naturalWidth > 0, "repro: eppure l'<img> lo decodifica e lo mostra");
+
+  await pg.evaluate(async (url) => {
+    window.__ed.addImage(url);
+    await new Promise((r) => setTimeout(r, 600));
+  }, svgUrl.url);
+  await pg.waitForSelector('[data-testid="toolbar-magic-layers"]', { timeout: 10_000 });
+  await pg.click('[data-testid="toolbar-magic-layers"]');
+  await pg.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
+  await pg.click('[data-testid="magic-layers-run"]');
+  await pg.waitForSelector("[data-sonner-toast]", { timeout: 90_000 });
+  await pg.waitForTimeout(400);
+  const toastText = await pg.evaluate(() =>
+    Array.from(document.querySelectorAll("[data-sonner-toast]"))
+      .map((n) => n.textContent || "")
+      .join(" | "),
+  );
+  console.log("  · toast:", JSON.stringify(toastText.slice(0, 160)));
+  check(
+    !/could not be decoded/i.test(toastText),
+    "col fix la decodifica NON fallisce più (niente 'could not be decoded')",
+  );
+  check(
+    /Failed to fetch|fetch/i.test(toastText),
+    "…il flusso arriva fino al fetch del modello (hub bloccato)",
+  );
+  await ctx.close();
+}
+
+// ── 4) Inferenza REALE (best-effort: gira dove l'hub è raggiungibile, es. CI) ──
 {
   const { ctx, pg } = await newEditorPage({ blockHub: false });
   const hubOk = await pg.evaluate(async () => {
