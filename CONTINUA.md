@@ -3429,3 +3429,26 @@ E2E ampliato: da 10 a **21 verifiche** (ritaglio, target esplicito, undo in un
 passo, coach-mark). Suite completa verde contro il server di produzione:
 editor **7/7 + 21/21**, Social **8+9+11+13+13 + legali** — nessuna regressione.
 `npm run check` verde (typecheck, lint 0 warning, build).
+
+## Fatto (20/7, novantottesima) — SCORCIATOIE EDITOR + verifica bug import SVG
+**Nudge con le frecce** (mancava del tutto, spigolo UX reale): le frecce spostano
+l'oggetto o l'intera selezione attiva di **1px**, con **Shift 10px** (standard
+Canva/Figma). Una raffica di frecce è **un solo passo di undo** (salvataggio
+debounced 350ms → niente storia intasata). Rispetta gli oggetti **bloccati** e il
+testo in modifica (le frecce muovono il cursore, non l'oggetto). Aggiunto anche
+**Ctrl+Shift+Z = ripeti** (oltre al già presente Ctrl+Y).
+
+**Bug import SVG (ROADMAP #65): verificato, NON si riproduce.** La diagnosi
+storica diceva che le immagini dentro l'SVG si perdevano (fabric vuole
+xlink:href, l'SVG 2 usa href). Ho scritto un test che importa un SVG con
+`<image href=...>` (SVG 2) E uno con `<image xlink:href=...>` (SVG 1.1):
+**entrambi importano l'immagine correttamente** su fabric 5.3-browser. Niente
+fix inventato per un non-bug: ho lasciato il test come guardia di regressione
+(la migrazione da Canva con immagini funziona) e corretto la nota in ROADMAP.
+Se un SVG Canva reale dovesse ancora perdere immagini, serve quel file per
+riprodurre.
+
+E2E: nuovo `test-editor-keys` (**9/9**) + `test-svg-import` (**3/3**), agganciati
+alla CI in test:e2e:editor-color. Suite completa verde contro il server di
+produzione (editor 7/7 + 21/21 + 9/9 + 3/3, Social 8+9+11+13+13 + legali) —
+nessuna regressione. `npm run check` verde.

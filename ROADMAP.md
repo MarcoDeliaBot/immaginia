@@ -17,6 +17,8 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
+> **Scorciatoie (20/7):** ✅ **nudge con le frecce** (1px · Shift 10px, una
+> raffica = un solo undo, rispetta oggetti bloccati) + **Ctrl+Shift+Z = ripeti**.
 > **SOCIAL (20/7): ✅ S1 + ✅ S2 + ✅ S3 + ✅ S4 — TUTTE COMPLETE!** — profili
 > `/u/<handle>`, galleria `/gallery` (ricerca + categorie + classifica +
 > Salvati), Pubblica, like, segui, amicizia, feed, "Usa come modello",
@@ -56,8 +58,11 @@ AI (Fase 4), lo Studio Video verso CapCut, e la piattaforma (Fase 5).
 - **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
   regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
   (serve il layout RTL).
-- **Import SVG** 🐛: forme e testi entrano come livelli, ma le IMMAGINI dentro
-  l'SVG si perdono. Diagnosi fatta, fix pianificato (href↔xlink).
+- **Import SVG** ✅ (verificato 20/7): forme, testi E immagini incorporate
+  entrano come livelli. Il bug storico "le immagini si perdono" NON si riproduce
+  su fabric 5.3: test `test-svg-import` prova sia `<image href>` (SVG 2) sia
+  `xlink:href` (SVG 1.1) → l'immagine entra in entrambi i casi. Se un SVG Canva
+  reale dovesse ancora perdere immagini, serve quel file specifico per riprodurre.
 - **/admin**: fatto; restano grafico azioni-per-giorno, feedback "letti",
   risposta via email dal pannello (dopo SMTP).
 

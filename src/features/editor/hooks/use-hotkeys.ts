@@ -1,5 +1,14 @@
 import { fabric } from "fabric";
+import { useRef } from "react";
 import { useEvent } from "react-use";
+
+// Spostamento con le frecce: 1px, con Shift 10px (standard Canva/Figma).
+const NUDGE: Record<string, [number, number]> = {
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+};
 
 interface UseHotkeysProps {
   canvas: fabric.Canvas | null;
@@ -13,6 +22,9 @@ interface UseHotkeysProps {
 const isLocked = (o: fabric.Object) => !!(o as any).locked;
 
 export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeysProps) => {
+  // Una raffica di frecce = UN solo passo di undo: salviamo poco dopo l'ultima.
+  const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEvent("keydown", (event) => {
     const isCtrlKey = event.ctrlKey || event.metaKey;
     const isBackspace = event.key === "Backspace";
@@ -40,9 +52,11 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       deleteSelected();
     }
 
-    if (isCtrlKey && event.key === "z") {
+    // Ctrl+Z = annulla · Ctrl+Shift+Z = ripeti (event.key diventa "Z" con Shift)
+    if (isCtrlKey && event.key.toLowerCase() === "z") {
       event.preventDefault();
-      undo();
+      if (event.shiftKey) redo();
+      else undo();
     }
 
     if (isCtrlKey && event.key === "y") {
@@ -140,6 +154,28 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       clip?.sendToBack(); // il foglio resta sempre in fondo
       canvas.renderAll();
       if (objs.length) save();
+    }
+
+    // ── Spostamento con le frecce (1px · Shift 10px) ──────────────────────
+    // Sposta l'oggetto o l'intera selezione attiva. Niente Ctrl (là le frecce
+    // non c'entrano). Nel testo in modifica il guard isInput ha già fatto
+    // return, quindi le frecce muovono il cursore, non l'oggetto.
+    const delta = NUDGE[event.key];
+    if (delta && canvas && !isCtrlKey) {
+      const active = canvas.getActiveObject();
+      if (active && !isLocked(active) && active.name !== "clip") {
+        event.preventDefault();
+        const step = event.shiftKey ? 10 : 1;
+        active.set({
+          left: (active.left ?? 0) + delta[0] * step,
+          top: (active.top ?? 0) + delta[1] * step,
+        });
+        active.setCoords();
+        canvas.requestRenderAll();
+        // un solo salvataggio per raffica → un solo Ctrl+Z
+        if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+        nudgeTimer.current = setTimeout(() => save(), 350);
+      }
     }
   });
 };
