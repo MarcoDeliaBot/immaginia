@@ -86,6 +86,9 @@ scelta di template nostri. Questo:
 la categoria "Curriculum/CV" ai template.)*
 
 ### C. **Pagine e Badge** per professore/scuola/società (NON curriculum) ✅
+> 📍 Consolidato (21/7) in **ROADMAP.md → «🏢 Area Business / Team + Scuola» (B)**
+> insieme a Team/Trello. Qui resta la motivazione; la roadmap operativa è là.
+
 Per i tre "non-individui", l'oggetto giusto non è un CV:
 - **Società → Pagina Brand**: profilo dell'azienda che *assume* (domanda per il
   marketplace gig) e ha il suo brand kit. Serve i gig dal lato committente.

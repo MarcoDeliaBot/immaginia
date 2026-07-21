@@ -44,6 +44,37 @@ Path/Polygon (bug frecce, 3 segnalazioni di Marco). Usare fabric.Path
 espliciti: fabric tratta left/top come angolo del bbox CON stroke →
 compensare con -(SW-2)/2. Verifica al pixel: /tmp/measure_arrow_pixels.js.
 
+## Fatto (21/7/2026) — consolidamento roadmap + studio video PRO (non pilotato)
+Due richieste di Marco chiuse insieme (nessun codice app toccato, solo docs).
+
+**1) Consolidamento roadmap.** Le parti Business/Team/**Trello-kanban** e
+Scuola/Professori/**Aziende** erano sparse: Business/Team vivevano SOLO in
+`docs/immaginia-roadmap.html` (Tappa 4), Scuola/Società SOLO nei due studi
+(`STUDIO-CURRICULUM.md` §C, `STUDIO-MODELLO-SOCIAL.md` §4/§7). Ora la fonte unica
+è **ROADMAP.md → nuova sezione «🏢 AREA BUSINESS / TEAM + SCUOLA»**: (A) team con
+ruoli, condivisione PRO, **pipeline Trello/kanban** (Bozza→Lavorazione→Revisione
+→Controllo testi→Approvato) PRO, cronologia versioni, realtime; (B) Pagina Scuola
++ Classi (cuneo studenti), Badge professore, **Pagina Brand aziende** (la "parte
+aziendale" che Marco non trovava: era nascosta come "Società→Pagina Brand" nello
+studio curriculum); (C) come si monetizza. Inclusa tabella "dove stava prima".
+Aggiornati anche `docs/ANALISI-CANVA-2026.md` (nuovo §6) e la Fase 5.
+
+**2) Studio video PRO — confronto vero (`docs/STUDIO-VIDEO-PRO.md`).** Marco:
+«il confronto vero, non le pubblicità ma community non pilotata; niente bias
+Dyson». Fonti USATE: thread reali Hacker News, repo GitHub (licenza/commit/issue
+= fatti), dati hardware 1,1M sessioni. Fonti ESCLUSE: Medium hype, review
+filmora/movavi (concorrenti), blog img.ly (vende SDK), roundup affiliate.
+Verdetto: **OpenCut** virale (52k⭐) ma **immaturo** — lo riscrivono da zero
+(issue #811, motore Rust, engine-separato-da-UI). **ffmpeg.wasm ~67× più lento**
+di WebCodecs (12 vs 804 fps). Fondazione PRO = **WebCodecs** (hw, la usa anche
+Clipchamp/Microsoft) + **WebAV** (hughfenghen, **MIT**, editing/compositing,
+"20× ffmpeg.wasm") + **Mediabunny** (MPL-2.0, I/O file); ffmpeg.wasm solo
+fallback (Safari/Firefox + codec esotici); da OpenCut si ruba l'**UI**, non il
+motore. Trappole segnalate: Diffusion Studio è "open" ma **watermark a pagamento**;
+Remotion non libero per team. Verità scomoda: WebCodecs è prima classe SOLO su
+Chrome/Edge (Safari AV1 ~24-33%, Firefox Android 0%) → serve doppio percorso.
+Roadmap video revisionata di conseguenza (Fase 5, M6, riferimento studio social).
+
 ## Fatto (21/7/2026) — cronologia affidabile + verifica snapping/guide P3
 Chiuso il confronto P3 senza riscrivere il motore esistente, che era già più
 completo della baseline studiata: griglia 3×3/6/12/quadretti, guide manuali,

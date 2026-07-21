@@ -126,7 +126,8 @@ Senza gente, zero ricavi. Le leve, dalla più potente:
    che si condivide da sola.
 4. **Cuneo scuola/studenti**: un professore porta 30 studenti; gli studenti
    portano i pari; riempiono la galleria (risolve il cold-start §6) e diventano
-   i creator paganti di domani.
+   i creator paganti di domani. *(Roadmap operativa consolidata 21/7: ROADMAP.md
+   → «🏢 Area Business / Team + Scuola» sez. B.)*
 5. **Loop di remix + referral**: "Usa come modello" e "invita un amico, +spazio"
    — la crescita che si auto-alimenta.
 6. **Clip virali dal feed**: i reel di design condivisibili fuori (con un

@@ -129,10 +129,36 @@ onboarding di 30 secondi al primo accesso, coach mark sulle "magie".
 - **Grafici da CSV** (≈ Magic Charts base, i grafici #62 esistono già)
 
 ### Fase 5 — Piattaforma (dalla ROADMAP esistente)
-Area Business (#39-42, le cartelle di Fase 2 ne sono il mattone), cronologia
-versioni (#53), tema scuro (#36), Content-Planner-lite, Bulk Create da CSV.
+**Area Business / Team + Scuola** — ora consolidata in un'unica sezione della
+ROADMAP («🏢 AREA BUSINESS / TEAM + SCUOLA»): team/gruppi con ruoli,
+condivisione `PRO`, **pipeline stile Trello** (kanban Bozza→…→Approvato) `PRO`,
+cronologia versioni (#53), realtime; e il lato **educativo/aziendale** —
+Pagina Scuola + Classi (cuneo studenti), Badge professore, **Pagina Brand**
+per le aziende che assumono (lato domanda del marketplace gig). Più tema scuro
+(#36), Content-Planner-lite, Bulk Create da CSV.
+**Video professionale** (Tappa 3): fondazione **WebCodecs + WebAV (MIT) +
+Mediabunny**, non OpenCut come motore (vedi `STUDIO-VIDEO-PRO.md`).
 **Fuori focus deliberato** (per ora): Docs, Sheets, Whiteboard, Siti, Code —
 inseguirli oggi diluirebbe il prodotto; l'editor visivo deve restare il re.
+
+---
+
+## 6. Aggiornamento 21/7 — consolidamento e video pro
+
+**Consolidamento roadmap.** Le parti Business/Team/**Trello-kanban** e
+Scuola/Professori/**Aziende** erano sparse (l'HTML della roadmap e i due studi
+social/curriculum). Ora sono in **un'unica sezione** della ROADMAP, con una
+tabella "dove stava prima" per non perdere niente. In particolare la **"parte
+aziendale"** che sembrava mancante c'era già, nascosta come *"Società → Pagina
+Brand"* nello studio curriculum: ora è esplicita.
+
+**Video — analisi critica (anti-hype).** Confronto vero, da fonti community non
+pilotate (Hacker News, GitHub, dati hardware reali), in `STUDIO-VIDEO-PRO.md`.
+Sintesi: **OpenCut** è virale (52k⭐) ma **immaturo** — lo stanno riscrivendo da
+zero (issue #811). **ffmpeg.wasm** è ~67× più lento di **WebCodecs**, che è la
+vera base pro (la usa anche Clipchamp di Microsoft) ma è di prima classe solo su
+Chrome/Edge. Scelta: motore **WebCodecs + WebAV (MIT) + Mediabunny (MPL-2.0)**,
+ffmpeg.wasm solo fallback, e da OpenCut si ruba **l'interfaccia**, non il motore.
 
 ### Princìpi grafici adottati da subito (Fase 1)
 Gradiente firma viola Immaginia nel hero · card bianche radius 12px ·

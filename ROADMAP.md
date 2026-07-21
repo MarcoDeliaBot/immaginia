@@ -738,7 +738,9 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   strumento è gratis, il marketplace no), marketplace template, print-on-demand
   affiliato, boost. Ranking del feed **RUBATO da Gorse** (Apache-2.0,
   self-hosted, Postgres, API REST). Marketplace = **Medusa (MIT) + Stripe
-  Connect** (già abbiamo Stripe). Video = **OpenCut (MIT) + ffmpeg.wasm**.
+  Connect** (già abbiamo Stripe). Video = ⚠️ **revisionato**: non più OpenCut
+  come motore ma **WebCodecs + WebAV (MIT) + Mediabunny**, ffmpeg.wasm solo
+  fallback (vedi `docs/STUDIO-VIDEO-PRO.md`).
   Crescita = **SEO dei template** (il motore di Canva) + galleria indicizzabile
   + cuneo scuola. **Incassare presto** senza costruire il social: SEO template +
   Pro + print affiliato accendibili SUBITO. Fasi: S5 feed+Gorse+ads, S6
@@ -751,6 +753,16 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   on-mission, porta studenti, zero GDPR nuovo); **(C)** per professore/scuola/
   società non un CV ma **Pagine/Badge verificati** (agganciati a gig+education).
   Ordine: B → A → C.
+- ✅ **CONSOLIDAMENTO ROADMAP (21/7)**: Business/Team/**Trello-kanban** +
+  Scuola/Professori/**Aziende**, prima sparsi tra `immaginia-roadmap.html` e i
+  due studi, ora uniti nella nuova sezione **«🏢 AREA BUSINESS / TEAM + SCUOLA»**
+  qui in ROADMAP.md. Aggiornati anche CONTINUA.md e `docs/ANALISI-CANVA-2026.md`.
+- ✅ **STUDIO VIDEO PRO — confronto vero non pilotato (21/7)** →
+  `docs/STUDIO-VIDEO-PRO.md`. Fonti community reali (Hacker News, GitHub,
+  dati hardware su 1,1M sessioni), **escluse** pubblicità/affiliate/blog-SDK.
+  Verdetto: OpenCut è immaturo (lo riscrivono da zero), ffmpeg.wasm 67× più
+  lento; fondazione pro = **WebCodecs + WebAV (MIT) + Mediabunny**, OpenCut solo
+  per UI. Roadmap video revisionata di conseguenza (Fase 5 + M6).
 
 ### 🆕 RICHIESTE MARCO (18/7) — registrate e preservate
 - ✅ **Feedback & suggerimenti online**: un modo per gli utenti di mandarci
@@ -773,18 +785,98 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   La PWA copre il 90%% dei casi gratis; se un domani vuoi la presenza sugli
   store, si valuta un wrapper (Capacitor) sopra la stessa base. Registrato.
 
+---
+
+## 🏢 AREA BUSINESS / TEAM + SCUOLA — SEZIONE CONSOLIDATA (21/7)
+
+> **Consolidamento richiesto da Marco (21/7):** «consolida tutto nella ROADMAP.md».
+> Queste parti prima erano sparse — Business/Team/Trello vivevano SOLO in
+> `docs/immaginia-roadmap.html` (Tappa 4), Scuola/Professori/Società SOLO nei due
+> studi. Ora la fonte unica è **qui**. Le priorità le decide Marco ("lo faccio dopo");
+> l'ordine sotto è solo una proposta. Tutto ⬜ DA FARE salvo dove indicato.
+
+### A) 👥 TEAM / GRUPPI / AGENZIE — «da strumento a piattaforma»
+*(fonte storica: `immaginia-roadmap.html` Tappa 4 — Business/Team)*
+
+- ⬜ **Team/gruppi con ruoli**: creare un team, invitare membri via email,
+  assegnare ruoli (owner / editor / viewer). È il mattone di tutto il resto.
+  I ruoli esistono già lato utente (`src/lib/roles.ts`, admin/superuser) —
+  qui vanno estesi a livello di **team**.
+- ⬜ **Condivisione progetti** `PRO`: coi membri del team + esterni autorizzati
+  via email (link con permessi). Il nucleo asincrono di condivisione esiste già
+  (vedi "Collaborazione professionale"); qui si aggiunge il perimetro-team.
+- ⬜ **📋 Pipeline stile Trello (kanban)** `PRO` — **il clone di Trello di cui
+  parlavamo**: colonne **Bozza → Lavorazione → Revisione → Controllo testi →
+  Approvato**, card = progetti che si trascinano tra le colonne. È il flusso di
+  approvazione per agenzie/team. Da rubare: pattern kanban da un progetto MIT
+  (dnd-kit è già nell'ecosistema React, permissivo).
+- ⬜ **🕘 Log modifiche / cronologia versioni** `PRO`: chi ha cambiato cosa e
+  quando, con **ripristino**. La tabella `activity_log` esiste già (richiesta
+  18/7 ✅) — qui si aggiunge lo **snapshot versione + restore** (#53).
+- ⬜ **Collaborazione in tempo reale**: avatar, presenza, cursori. Da valutare
+  **dopo** l'Area Business (è la parte più costosa: serve un server realtime,
+  es. Yjs/CRDT — permissivo). Il nucleo **asincrono** è già completo.
+
+### B) 🎓 SCUOLA / PROFESSORI / SOCIETÀ — «le Pagine, non i CV»
+*(fonte: `docs/STUDIO-CURRICULUM.md` §C + `docs/STUDIO-MODELLO-SOCIAL.md` §4/§7 +
+fase social S9 "Scuola/Classi")*
+
+Verdetto già stabilito negli studi: per i "non-individui" **l'oggetto giusto NON è
+un curriculum** ma una **Pagina** (o un **Badge**). Da costruire **dopo** che gig ed
+education esistono davvero (prima sarebbero gusci vuoti).
+
+- ⬜ **🏫 Scuola → Pagina Scuola + Classi**: contenitore che ospita studenti e
+  classi. È il **cuneo educativo**: un professore porta ~30 studenti, gli studenti
+  portano i pari → riempie la galleria (risolve il cold-start) e crea i creator
+  paganti di domani. Massima leva di crescita a costo ~0.
+- ⬜ **👨‍🏫 Professore → Badge verificato + titolarità classi**: fiducia e
+  didattica (non un elenco pubblicazioni). Gestisce le classi, verifica i lavori.
+- ⬜ **🏢 Società/Azienda → Pagina Brand**: profilo dell'azienda che *assume*
+  (lato **domanda** del marketplace gig) con il suo brand kit. È **questa** la
+  "parte aziendale" che Marco non trovava scritta: era dentro lo studio curriculum
+  come "Società → Pagina Brand", ora è qui esplicita.
+- 🔗 **Aggancio**: queste pagine si legano al **marketplace gig** (studio social,
+  commissione 10–15%) e al **feed** (studio social, Gorse). Ordine consigliato
+  negli studi: prima la categoria template **"Disegna il tuo CV"** (quick win,
+  porta studenti), poi il **profilo-portfolio** `/u/<handle>`, poi le **Pagine/Badge**.
+
+### C) 💶 Come si monetizza (perché tutto questo esiste)
+Il filo che unisce Business e Scuola è il **modello di ricavo** già definito in
+`docs/STUDIO-MODELLO-SOCIAL.md` (v2) e `docs/PIANO-OPERATIVO-MONETIZZAZIONE.md`:
+Pro €9,90 (team, niente ads) · **ads sul feed** · **commissione gig 10–15%** ·
+marketplace template · print-on-demand affiliato · boost. Team/Trello/Condivisione
+sono **leve del Pro**; Scuola/Pagine sono **carburante per feed e gig**.
+
+### 🔗 Dove stava prima (mappa del consolidamento)
+
+| Parte | Prima stava in… | Ora la fonte unica è |
+|---|---|---|
+| Team/gruppi, ruoli, condivisione | `immaginia-roadmap.html` Tappa 4 | **questa sezione A** |
+| **Clone Trello / kanban approvazione** | `immaginia-roadmap.html` Tappa 4 | **questa sezione A** |
+| Cronologia versioni / log | Tappa 4 + richiesta 18/7 | **sezione A** (+ `activity_log` ✅) |
+| Realtime (avatar/presenza) | Tappa 4 + Fase 5 | **sezione A** |
+| Scuola / Classi / Professori | `STUDIO-CURRICULUM.md` §C, `STUDIO-MODELLO-SOCIAL.md` §4, social S9 | **questa sezione B** |
+| **Parte aziendale (Pagina Brand)** | `STUDIO-CURRICULUM.md` §C (era "nascosta") | **questa sezione B** |
+
+---
+
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53
 cronologia versioni · #36 tema scuro · Content-Planner-lite · Bulk Create
 da CSV · #74 fabbrica template n8n (🔑 hosting) ·
-**#9 VIDEO (Tappa 3)** — fonte principale: **OpenCut**
-(github.com/OpenCut-app/OpenCut, **MIT verificata 17/7** → codice
-riusabile; stack Next.js+TS+Bun come il nostro, elaborazione locale
-privacy-first con Rust/WASM). Piano: prima le basi nel NOSTRO editor
-(timeline, taglio, testo su video, export via ffmpeg.wasm), rubando da
-OpenCut pattern e componenti compatibili. Evitare Remotion (licenza non
-libera). · PWA completa (offline/installabile, oggi #49 parziale) ·
-collaborazione in tempo reale (valutare dopo l'Area Business)
+**#9 VIDEO (Tappa 3)** — ⚠️ **RACCOMANDAZIONE REVISIONATA (21/7 →
+`docs/STUDIO-VIDEO-PRO.md`, confronto critico non pilotato).** OpenCut NON è
+più "la fonte principale": è un CapCut-clone virale (52k⭐) ma **immaturo** —
+loro stessi lo stanno riscrivendo da zero (issue #811, motore Rust,
+engine-separato-da-UI). ffmpeg.wasm (che usa) è **67× più lento** di WebCodecs.
+La fondazione **professionale** è: **WebCodecs** (motore hardware) +
+**WebAV** (hughfenghen, **MIT**, cuore editing/compositing, "20× ffmpeg.wasm")
++ **Mediabunny** (MPL-2.0, I/O file), con **ffmpeg.wasm solo come fallback**
+per Safari/Firefox e codec esotici. **Da OpenCut rubiamo l'UI/UX (MIT), non il
+motore.** Motore separato dalla UI fin da subito. Evitare Remotion (licenza non
+libera) e Diffusion Studio in produzione (watermark a pagamento). · PWA completa
+(offline/installabile, oggi #49 parziale) · collaborazione in tempo reale
+(valutare dopo l'Area Business)
 **Fuori focus deliberato**: Docs, Sheets, Whiteboard, Siti, Code — l'editor
 visivo resta il re.
 
@@ -972,7 +1064,8 @@ email info@immaginia.com · owner allowlist attiva per testare il Pro.
 ---
 
 ## M6 — Suite estesa (definita il 17/7 su richiesta di Marco)
-**#9 Video completo** (fonte OpenCut MIT) · **Immaginia Code** (≈ Canva
+**#9 Video completo** (⚠️ motore revisionato → WebCodecs + WebAV MIT +
+Mediabunny; OpenCut solo UI — `docs/STUDIO-VIDEO-PRO.md`) · **Immaginia Code** (≈ Canva
 Code: widget e mini-app generati da prompt; fonte open-design Apache-2.0)
 · fotoritocco PRO (maschere di livello, pennelli, timeline — fonti MIT:
 miniPaint, BitMappery) · **OCR V2** (PaddleOCR Apache-2.0) · collaborazione
