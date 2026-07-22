@@ -739,6 +739,49 @@ const buildEditor = ({
     return true;
   };
 
+  // Pannello SFONDI ([A5]): imposta una FOTO come sfondo pagina da un URL
+  // (senza doverla prima aggiungere e selezionare). Copre tutta la pagina
+  // (come `setImageAsBackground`), sta subito sopra il workspace — dietro a
+  // tutto — ed è marcata `isPageBackground` così una nuova scelta SOSTITUISCE
+  // la precedente (una sola foto-sfondo per pagina, stile Canva).
+  const setBackgroundImage = (url: string) => {
+    const ws = getWorkspace() as fabric.Rect | undefined;
+    if (!ws) return;
+    fabric.Image.fromURL(
+      url,
+      (image) => {
+        const wsW = ws.width ?? 0;
+        const wsH = ws.height ?? 0;
+        const iw = image.width ?? 1;
+        const ih = image.height ?? 1;
+        const scale = Math.max(wsW / iw, wsH / ih);
+        // via l'eventuale foto-sfondo precedente (una sola per pagina)
+        canvas
+          .getObjects()
+          .filter((o) => (o as any).isPageBackground)
+          .forEach((o) => canvas.remove(o));
+        image.set({
+          left: (ws.left ?? 0) + wsW / 2 - (iw * scale) / 2,
+          top: (ws.top ?? 0) + wsH / 2 - (ih * scale) / 2,
+          scaleX: scale,
+          scaleY: scale,
+          angle: 0,
+          name: "Sfondo",
+        });
+        (image as any).isPageBackground = true;
+        image.setCoords();
+        canvas.add(image);
+        // subito sopra il workspace, sotto tutto il resto
+        const wsIndex = canvas.getObjects().indexOf(ws);
+        image.moveTo(wsIndex + 1);
+        canvas.discardActiveObject();
+        canvas.requestRenderAll();
+        save();
+      },
+      { crossOrigin: "anonymous" },
+    );
+  };
+
   // Dashboard V2: anteprima del progetto (SEMPRE pagina 1, come Canva) da
   // salvare in project.thumbnailUrl a ogni autosalvataggio. JPEG piccolo
   // (~400px, sfondo bianco) per non appesantire il DB.
@@ -1240,6 +1283,28 @@ const buildEditor = ({
     changeBackground: (value: string) => {
       const workspace = getWorkspace();
       workspace?.set({ fill: value });
+      canvas.renderAll();
+      save();
+    },
+    setBackgroundImage,
+    // Pannello SFONDI ([A5]): riempie la pagina con un gradiente lineare
+    // (stessa matematica di `applyGradientFill`, ma sul workspace).
+    setBackgroundGradient: (colors: string[], angleDeg: number) => {
+      const workspace = getWorkspace();
+      if (!workspace || colors.length < 2) return;
+      const rad = ((angleDeg % 360) * Math.PI) / 180;
+      const dx = Math.cos(rad) / 2;
+      const dy = Math.sin(rad) / 2;
+      const gradient = new fabric.Gradient({
+        type: "linear",
+        gradientUnits: "percentage",
+        coords: { x1: 0.5 - dx, y1: 0.5 - dy, x2: 0.5 + dx, y2: 0.5 + dy },
+        colorStops: colors.map((color, i) => ({
+          offset: colors.length === 1 ? 0 : i / (colors.length - 1),
+          color,
+        })),
+      });
+      workspace.set({ fill: gradient });
       canvas.renderAll();
       save();
     },

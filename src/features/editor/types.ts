@@ -68,6 +68,9 @@ export const JSON_KEYS = [
   "ry",
   // Effetti immagine V2 (Marco 19/7)
   "fx",
+  // Foto-sfondo pagina ([A5]): marca l'immagine di sfondo così una nuova
+  // scelta sostituisce la precedente e sopravvive al salvataggio.
+  "isPageBackground",
   // L'oggetto resta modificabile ma può essere escluso dagli export finali.
   "showInExport",
   // Filigrana creativa volontaria: normale nel design oppure visibile soltanto
@@ -338,6 +341,8 @@ export interface Editor {
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
   setImageAsBackground: () => boolean;
+  setBackgroundImage: (url: string) => void;
+  setBackgroundGradient: (colors: string[], angleDeg: number) => void;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
   importSvgAsLayers: (svgText: string) => Promise<number>;
   importPsdAsLayers: (buffer: ArrayBuffer) => Promise<{

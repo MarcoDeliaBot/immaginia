@@ -40,3 +40,7 @@ node_modules/
 .env
 .env.local
 build.log
+
+# Artefatti di test e2e (screenshot di prova + script scratch)
+e2e/out-*.png
+e2e/_*.mjs

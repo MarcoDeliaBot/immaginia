@@ -11,6 +11,7 @@ import {
   Sparkles,
   Sticker,
   Type,
+  Wallpaper,
   type LucideIcon,
 } from "lucide-react";
 
@@ -57,6 +58,18 @@ export const EDITOR_PLUGIN_MANIFEST = [
       icon: ImageIcon,
       defaultVisible: true,
       configurable: true,
+    },
+  },
+  {
+    id: "background",
+    panel: true,
+    rail: {
+      key: "background",
+      labelKey: "rail.background",
+      icon: Wallpaper,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-background",
     },
   },
   {
@@ -204,6 +217,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "text",
   "font",
   "images",
+  "background",
   "frames",
   "templates",
   "filter",

@@ -145,8 +145,15 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 - **🔷 DIAGRAMMI / FLOWCHART** (richiesti dagli utenti — Marco 19/7): coi
   nostri oggetti Fabric (connettori intelligenti + diagramma-da-AI).
 - **Pannelli VistaCreate**: ✅ Stili (14 palette per-luminanza + combinazioni
-  font titolo/corpo — GIÀ FATTO, styles-sidebar.tsx). Restano: Sfondi dedicato,
-  Home con ricerca dei formati.
+  font titolo/corpo — GIÀ FATTO, styles-sidebar.tsx). ✅ **Sfondi dedicato**
+  (22/7, [A5]): nuova voce «Sfondi» nella barra → pannello a due schede Colori
+  (30 tinte + 9 gradienti + colore personalizzato con pipetta) e Foto
+  (/api/images, ricerca + tendenza), striscia «Recenti». La foto va a tutta
+  pagina, dietro a tutto, e una nuova scelta sostituisce la precedente (una per
+  pagina). Motore: `editor.changeBackground` (tinta), `setBackgroundGradient`,
+  `setBackgroundImage` (marca `isPageBackground`, nei JSON_KEYS). Test
+  `e2e/test-background.mjs` 11/11. ✅ **Home con ricerca dei formati** (22/7,
+  [A6]).
 - **Font**: ✅ 79 famiglie (42 Google in più il 20/7, self-hostate fontsource).
   Se un giorno servisse l'INTERO catalogo Google (centinaia), passare a
   caricamento lazy on-demand invece del bundle.

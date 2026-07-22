@@ -53,7 +53,7 @@ await page.goto("http://localhost:3000/demo", {
 await page.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 const defaultRail = page.locator('[data-testid^="sidebar-"]');
-check((await defaultRail.count()) === 9, "la rail mantiene le nove voci visibili di default");
+check((await defaultRail.count()) === 10, "la rail mantiene le dieci voci visibili di default (con Sfondi)");
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
 

@@ -6,6 +6,33 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🖼️ [A5] Pannello SFONDI dedicato nell'editor (22/7)
+Nuova voce «Sfondi» nella barra laterale (icona Wallpaper, tra Immagini e
+Testo) → pannello stile Canva per dare alla PAGINA un colore, un gradiente o
+una FOTO come sfondo, con un clic. Due schede + striscia «Recenti» condivisa.
+- **Scheda Colori**: 30 tinte unite (neutri + vivi + pastelli), 9 preset
+  gradiente, «Colore personalizzato» col ColorPicker + pipetta (riuso).
+- **Scheda Foto**: ricerca + foto «In tendenza» da `/api/images` (Unsplash,
+  attribuzione + track come nel pannello Immagini). Il clic mette la foto a
+  TUTTA PAGINA, subito sopra il workspace (dietro a tutto).
+- **Recenti**: ultimi 10 sfondi usati (colore/gradiente/foto) in localStorage
+  (`immaginia.bg.recents`), ri-applicabili con un clic.
+- **Motore** (`use-editor.ts`): `changeBackground(color)` (già c'era, tinta),
+  nuovo `setBackgroundGradient(colors, angle)` (gradiente sul workspace, stessa
+  matematica di `applyGradientFill`), nuovo `setBackgroundImage(url)` (foto a
+  tutta pagina; marca `isPageBackground` così UNA nuova foto SOSTITUISCE la
+  precedente — una sola per pagina). `isPageBackground` aggiunto a `JSON_KEYS`
+  → sopravvive al salvataggio.
+- **Registrazione**: plugin `background` nel manifesto (`panel: true`, rail
+  configurabile, `defaultVisible: true`, testId `sidebar-background`) + montato
+  in `editor-tool-panels.tsx`. La barra e le preferenze si auto-derivano dal
+  manifesto (nessun'altra modifica). Contract test aggiornato: 23 plugin, 22
+  pannelli, 13 voci rail (12 configurabili) → 10/10.
+- **i18n**: 13 chiavi `rail.background` + `bg.*` ×32 (en+it, fallback en).
+- **Test** `e2e/test-background.mjs` **11/11** (apertura dalla barra, tinta,
+  recenti, gradiente, foto tendenza, foto→sfondo dietro a tutto, sostituzione,
+  persistenza flag). Script `npm run test:e2e:background`, in suite editor-color.
+
 ## 🔎 [A6] "Crea qualsiasi design" — ricerca formati in dashboard (22/7)
 La barra di ricerca dell'hero dashboard ora, oltre a filtrare i progetti,
 suggerisce i FORMATI di creazione: cercando "biglietto da visita", "CV",

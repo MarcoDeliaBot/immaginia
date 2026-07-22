@@ -3,6 +3,7 @@
 import type { ComponentType } from "react";
 
 import { AiSidebar } from "@/features/editor/components/ai-sidebar";
+import { BackgroundSidebar } from "@/features/editor/components/background-sidebar";
 import { DrawSidebar } from "@/features/editor/components/draw-sidebar";
 import { FillColorSidebar } from "@/features/editor/components/fill-color-sidebar";
 import { FilterSidebar } from "@/features/editor/components/filter-sidebar";
@@ -38,6 +39,7 @@ export interface EditorToolPanelProps {
 const EDITOR_PANEL_COMPONENTS = {
   templates: TemplateSidebar,
   images: ImageSidebar,
+  background: BackgroundSidebar,
   text: TextSidebar,
   shapes: ShapeSidebar,
   styles: StylesSidebar,

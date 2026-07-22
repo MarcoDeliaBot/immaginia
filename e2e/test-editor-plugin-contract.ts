@@ -20,14 +20,14 @@ check(
   validateEditorPluginManifest().length === 0,
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
-check(EDITOR_PLUGIN_MANIFEST.length === 22, "tutti i 22 strumenti esistenti sono registrati");
+check(EDITOR_PLUGIN_MANIFEST.length === 23, "tutti i 23 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 21,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 22,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 12 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 11,
-  "la rail conserva 11 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 13 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 12,
+  "la rail conserva 12 voci configurabili più Impostazioni sempre accessibile",
 );
 check(
   getEditorPlugin("settings")?.rail?.configurable === false &&
