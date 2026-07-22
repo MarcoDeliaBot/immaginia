@@ -105,6 +105,9 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
   const { lang } = useI18n();
   const [open, setOpen] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
+  // Spunta esplicita «non mostrare più all'avvio» (Marco 22/7): attiva di
+  // default; se l'utente la toglie, il tour ricomparirà al prossimo avvio.
+  const [dontShowAgain, setDontShowAgain] = useState(true);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
   const cardRef = useRef<HTMLElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
@@ -118,7 +121,8 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
 
   const closeAndRemember = useCallback(() => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, "1");
+      if (dontShowAgain) window.localStorage.setItem(STORAGE_KEY, "1");
+      else window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Il tour resta comunque chiudibile quando lo storage non è disponibile.
     }
@@ -130,7 +134,7 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
         : fallback;
       destination?.focus();
     });
-  }, []);
+  }, [dontShowAgain]);
 
   useEffect(() => {
     const onStart = () => start();
@@ -302,6 +306,19 @@ export const EditorOnboarding = ({ autoStart = true }: EditorOnboardingProps) =>
             <WandSparkles className="mt-0.5 size-4 shrink-0" />
             <span>{copy(step.hint, lang)}</span>
           </div>
+
+          <label className="flex cursor-pointer select-none items-center gap-2.5 text-[13.5px] font-medium text-slate-600">
+            <input
+              type="checkbox"
+              data-testid="onboarding-dont-show"
+              checked={dontShowAgain}
+              onChange={(event) => setDontShowAgain(event.target.checked)}
+              className="size-4 shrink-0 accent-primary"
+            />
+            {lang === "it"
+              ? "Non mostrare più questo tour all'avvio"
+              : "Don't show this tour again on startup"}
+          </label>
 
           <div className="flex gap-1.5" aria-hidden="true">
             {STEPS.map((item, index) => (

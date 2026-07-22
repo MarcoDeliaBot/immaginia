@@ -84,6 +84,10 @@ check(
   await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "onboarding-card"),
   "il focus entra nel dialogo e non resta nascosto nell'editor",
 );
+check(
+  await page.locator('[data-testid="onboarding-dont-show"]').isChecked(),
+  "la spunta «non mostrare più all'avvio» c'è ed è attiva di default",
+);
 
 await page.click('[data-testid="onboarding-next"]');
 await page.waitForSelector('[data-testid="onboarding-highlight"][data-target="sidebar"]');
@@ -138,9 +142,15 @@ check(
   (await page.locator('[data-testid="editor-onboarding"]').getAttribute("data-step")) === "welcome",
   "Come funziona permette di riaprire il tour in ogni momento",
 );
+// togliendo la spunta, la chiusura NON viene ricordata → ricompare all'avvio
+await page.uncheck('[data-testid="onboarding-dont-show"]');
 await page.keyboard.press("Escape");
 await page.waitForSelector('[data-testid="editor-onboarding"]', { state: "detached" });
 check(true, "Escape chiude il tour senza intrappolare l'utente");
+check(
+  (await page.evaluate(() => localStorage.getItem("immaginia.onboarding.v1"))) === null,
+  "senza spunta la scelta NON viene memorizzata",
+);
 await page
   .waitForFunction(
     () => document.activeElement?.getAttribute("data-testid") === "help-fab",
@@ -151,6 +161,18 @@ await page
 check(
   await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "help-fab"),
   "alla chiusura il focus torna al comando Come funziona",
+);
+
+// senza spunta il tour RICOMPARE al riavvio…
+await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+await page.waitForSelector('[data-testid="editor-onboarding"]', { timeout: 45_000 });
+check(true, "senza spunta il tour ricompare al riavvio successivo");
+// …e chiudendolo con la spunta attiva (default) torna a essere ricordato
+await page.click('[data-testid="onboarding-skip"]');
+await page.waitForSelector('[data-testid="editor-onboarding"]', { state: "detached" });
+check(
+  (await page.evaluate(() => localStorage.getItem("immaginia.onboarding.v1"))) === "1",
+  "con la spunta attiva la chiusura viene ricordata (non ricompare più)",
 );
 
 await browser.close();

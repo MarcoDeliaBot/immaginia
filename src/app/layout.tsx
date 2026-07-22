@@ -32,12 +32,23 @@ export const metadata: Metadata = {
     title: "Immaginia — Design magic, made simple",
     description:
       "Everything Canva charges you for. Free. Graphic editor + pro photo retouching + AI. Made in Italy.",
+    // Anteprima social BRAND (Marco 22/7): senza og:image WhatsApp&co.
+    // ripiegavano sull'icona residua del template di partenza.
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Immaginia — Everything Canva charges you for. Free.",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Immaginia — Design magic, made simple",
     description:
       "Everything Canva charges you for. Free. Graphic editor + pro photo retouching + AI. Made in Italy.",
+    images: ["/og.png"],
   },
   // PWA (#49): installabile su desktop e telefono
   manifest: "/manifest.webmanifest",
