@@ -558,8 +558,13 @@ username/@handle (l'URL del profilo!), bio, data di nascita (età minima
 14, MAI pubblica di default), gender (facoltativo+privato, default
 "preferisco non dirlo"), email PUBBLICA di contatto (separata dal login,
 opt-in), paese, sito+link social. Tranche 2: cover profilo (disegnabile
-in Immaginia!), professione, interruttori privacy, ATTIVARE la verifica
-email (emailVerified esiste ma non usato — anti-bot, serve SMTP 🔑).
+in Immaginia!), professione, interruttori privacy. ✅ **Verifica email
+ATTIVATA** (22/7, [A14]): token HMAC 48h (`verify-token.ts`), rotte
+`POST /api/users/send-verification` (loggato) + `POST /verify-email`
+(pubblica, idempotente), pagina `/verify-email` che conferma da sola, prompt
+nel pannello Account (stato + invio link), email dedicata. `emailVerified`
+ora si popola. Test verify-token 7/7 + verify-email 8/8. 🔑 l'INVIO parte
+appena SMTP è su Vercel (senza, la UI dice "non ancora configurato").
 TELEFONO: rimandato con motivo (nessuna fase lo richiede; per la 2FA
 futura meglio TOTP che SMS). Migrate v6 pianificata nello studio.
 
@@ -585,7 +590,7 @@ ritorno D1/D7/D30, errori di salvataggio/export, crash editor, segnalazioni per
 **Guardrail perché il social aiuti davvero la crescita:** ✅ rate limit
 anti-spam sulle mutazioni; ✅ blocco e silenziamento utenti; ✅ report su profili,
 design e commenti instradati nel ticketing; ✅ strumenti admin e ticketing con
-risposta tracciata. Restano ⬜ verifica email, ⬜ controllo privacy/minori,
+risposta tracciata. ✅ verifica email (22/7, [A14]). Restano ⬜ controllo privacy/minori,
 ⬜ licenza di remix chiara e ⬜ feed con qualità/diversità oltre la popolarità.
 
 **Azioni di crescita senza pubblicità:** profili e design indicizzabili, link

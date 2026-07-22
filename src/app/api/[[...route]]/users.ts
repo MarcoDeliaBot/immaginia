@@ -7,12 +7,13 @@ import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { users } from "@/db/schema";
-import { sendResetEmail } from "@/lib/send-email";
+import { sendResetEmail, sendVerifyEmail } from "@/lib/send-email";
 import {
   createResetToken,
   peekEmail,
   verifyResetToken,
 } from "@/lib/reset-token";
+import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
 import {
   consumeRateLimit,
   getClientIp,
@@ -153,6 +154,32 @@ const app = new Hono()
       return c.json({ data: { ok: true } });
     },
   )
+  // ── Verifica email ([A14]): conferma dal link (pubblica, il token basta) ──
+  .post(
+    "/verify-email",
+    zValidator("json", z.object({ token: z.string().min(10) })),
+    async (c) => {
+      const blocked = rateLimitFor(c.req.raw.headers, "verify-email", 20, 15 * 60_000);
+      if (blocked) {
+        c.header("Retry-After", String(blocked.retryAfter));
+        return c.json({ error: "rate-limit", retryAfter: blocked.retryAfter }, 429);
+      }
+      const { token } = c.req.valid("json");
+      const email = verifyVerifyToken(token);
+      if (!email) return c.json({ error: "invalid" }, 400);
+
+      try {
+        // idempotente: se già verificata resta la data precedente
+        await db
+          .update(users)
+          .set({ emailVerified: new Date() })
+          .where(sql`lower(${users.email}) = ${email} AND ${users.emailVerified} IS NULL`);
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+      return c.json({ data: { verified: true } });
+    },
+  )
   .post(
     "/",
     zValidator(
@@ -233,7 +260,12 @@ const meApp = new Hono()
     if (!id) return c.json({ error: "Unauthorized" }, 401);
     try {
       const rows = await db
-        .select({ name: users.name, email: users.email, image: users.image })
+        .select({
+          name: users.name,
+          email: users.email,
+          image: users.image,
+          emailVerified: users.emailVerified,
+        })
         .from(users)
         .where(eq(users.id, id));
       if (!rows.length) return c.json({ error: "not found" }, 404);
@@ -256,6 +288,51 @@ const meApp = new Hono()
     } catch {
       return c.json({ error: "unavailable" }, 503);
     }
+  })
+  // ── Verifica email ([A14]): invia il link di conferma all'utente loggato ──
+  .post("/send-verification", verifyAuth(), async (c) => {
+    const auth = c.get("authUser");
+    const id = auth.token?.id;
+    if (!id) return c.json({ error: "Unauthorized" }, 401);
+
+    const blocked = rateLimitFor(c.req.raw.headers, "send-verification", 4, 15 * 60_000);
+    if (blocked) {
+      c.header("Retry-After", String(blocked.retryAfter));
+      return c.json({ error: "rate-limit", retryAfter: blocked.retryAfter }, 429);
+    }
+
+    let user: { email: string | null; emailVerified: Date | null } | undefined;
+    try {
+      const rows = await db
+        .select({ email: users.email, emailVerified: users.emailVerified })
+        .from(users)
+        .where(eq(users.id, id));
+      user = rows[0];
+    } catch {
+      return c.json({ error: "unavailable" }, 503);
+    }
+    if (!user?.email) return c.json({ error: "not-found" }, 404);
+    if (user.emailVerified) {
+      return c.json({ data: { sent: false, reason: "already-verified" } });
+    }
+
+    const token = createVerifyToken(user.email);
+    const reqOrigin = (() => {
+      try {
+        return new URL(c.req.url).origin;
+      } catch {
+        return "";
+      }
+    })();
+    const base =
+      process.env.AUTH_URL ||
+      process.env.NEXTAUTH_URL ||
+      (reqOrigin && !reqOrigin.includes("localhost") ? reqOrigin : "") ||
+      "https://www.immaginia.com";
+    const link = `${base}/verify-email?token=${encodeURIComponent(token)}`;
+
+    const sent = await sendVerifyEmail(user.email, link);
+    return c.json({ data: { sent, reason: sent ? undefined : "not-configured" } });
   })
   // disponibilità @handle (per il feedback live nel form)
   .get("/handle-available", verifyAuth(), async (c) => {

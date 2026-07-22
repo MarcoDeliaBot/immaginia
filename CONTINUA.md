@@ -6,6 +6,32 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✉️ [A14] Verifica email attivata (22/7)
+`emailVerified` esisteva nello schema ma non era mai usato: ora c'è il flusso
+completo di conferma (stesso stile del recupero password).
+- **`src/lib/verify-token.ts`** (nuovo): token firmati HMAC (email + scadenza
+  48h) con AUTH_SECRET, prefisso "verify" (un token di reset NON vale come
+  verifica). Nessuna tabella extra.
+- **`src/lib/send-email.ts`**: `sendVerifyEmail(to, link)` (template dedicato;
+  SMTP di casa prima, Resend di riserva — come il reset).
+- **Rotte** (`users.ts`): `POST /api/users/send-verification` (loggato,
+  rate-limit 4/15min; se già verificata → reason "already-verified"; se SMTP
+  assente → sent:false reason "not-configured") + `POST /api/users/verify-email`
+  (PUBBLICA, il token basta; imposta `emailVerified=now` solo se ancora null →
+  idempotente). `GET /me` ora include `emailVerified`.
+- **UI**: pagina `/verify-email?token=` (`verify-email-card.tsx`) che conferma
+  da sola al caricamento e mostra esito (funziona loggati o meno); prompt nel
+  pannello Account (`email-verify-prompt.tsx`): badge "verificata" oppure
+  avviso ambra + pulsante "Invia link di verifica". i18n ×32 (13 chiavi
+  `auth.verify.*` + `account.email.*`).
+- **Test**: `e2e/test-verify-token.ts` **7/7** (round-trip, scadenza,
+  manomissione, reset≠verify) in `npm run check`; `e2e/test-verify-email.mjs`
+  **8/8** (pagina ok/errore/senza-token + prompt account verificata/non).
+  Endpoint reali provati: send-verification senza auth→401, verify-email
+  token fasullo→400.
+- 🔑 **Azione Marco**: configurare SMTP su Vercel (SMTP_HOST/PORT/USER/PASS +
+  EMAIL_FROM) perché l'email parta davvero; il codice è già pronto.
+
 ## 🧩 [A13] Import SVG: hardening immagini esterne + fix persistenza (22/7)
 Rinforzato l'import SVG come livelli. Scoperto e RISOLTO anche un bug latente:
 il parser SVG di fabric 5.3 creava gli oggetti immagine ma con l'elemento VUOTO

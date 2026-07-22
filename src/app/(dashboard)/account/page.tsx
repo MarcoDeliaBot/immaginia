@@ -30,6 +30,7 @@ import { useI18n, LANGUAGES, TranslationKey } from "@/lib/i18n";
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useCheckout } from "@/features/subscriptions/api/use-checkout";
+import { EmailVerifyPrompt } from "@/features/auth/components/email-verify-prompt";
 import { McpAccessPanel } from "./mcp-access-panel";
 
 // "Per cosa usi Immaginia?" — le 6 opzioni stile Canva (screenshot Marco)
@@ -401,6 +402,9 @@ const AccountPage = () => {
             </p>
 
             <p className="truncate text-[14px] text-muted-foreground">{email}</p>
+
+            {/* Verifica email ([A14]): stato + invio link di conferma */}
+            <EmailVerifyPrompt />
 
             <div className="flex justify-end">
               <button

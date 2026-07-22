@@ -107,3 +107,37 @@ export async function sendResetEmail(
     (await sendViaResend(to, from, subject, html))
   );
 }
+
+export async function sendVerifyEmail(
+  to: string,
+  link: string,
+): Promise<boolean> {
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+
+  const html = `
+  <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#1A1533">
+    <div style="font-size:22px;font-weight:800;margin-bottom:6px">
+      <span style="color:#7C3AED">imm</span>aginia
+    </div>
+    <h2 style="font-size:19px;margin:18px 0 8px">Conferma il tuo indirizzo email</h2>
+    <p style="font-size:14px;line-height:1.6;color:#453F5C">
+      Ci siamo quasi! Clicca il pulsante qui sotto per confermare che questa email
+      è tua. Il link vale <b>48 ore</b>.
+    </p>
+    <p style="margin:26px 0">
+      <a href="${link}"
+         style="background:#7C3AED;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;display:inline-block">
+        Conferma la mia email
+      </a>
+    </p>
+    <p style="font-size:12px;color:#6B6580;line-height:1.6">
+      Se non hai creato tu un account su Immaginia, ignora pure questa email.
+    </p>
+  </div>`;
+
+  const subject = "Conferma la tua email — Immaginia";
+  return (
+    (await sendViaSmtp(to, from, subject, html)) ||
+    (await sendViaResend(to, from, subject, html))
+  );
+}
