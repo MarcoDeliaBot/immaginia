@@ -75,6 +75,13 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
     Tolta l'etichetta-testo ridondante (l'anteprima È il contenuto); nome
     personalizzato come piccola etichetta se rinominato.
 
+- ✅ **PANNELLO PROPRIETÀ: titoli grandi + sezioni comprimibili** (Marco 22/7,
+  `properties-panel.tsx`). Nuovo componente `Section` (titolo 15px slate-800 +
+  chevron, stato aperto/chiuso ricordato per-sezione in localStorage). Convertite
+  a Section: Posizione&Dimensioni, Allineamento, Rotazione, Colore riempimento,
+  Bordo. Tutti gli altri h4 del pannello ingranditi a 15px (11 titoli).
+  Test `e2e/test-props-collapse.mjs` 10/10.
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

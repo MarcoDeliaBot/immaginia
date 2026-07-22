@@ -41,6 +41,54 @@ import { SliderField } from "@/features/editor/components/slider-field";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import { FX_APPLY, FxType } from "@/features/editor/utils/fx-core";
 
+// Sezione comprimibile del pannello proprietà (Marco 22/7: titoli più grandi e
+// collapse). Lo stato aperto/chiuso è ricordato per-sezione in localStorage, così
+// resta anche cambiando selezione (il pannello si rimonta a ogni oggetto).
+const Section = ({
+  id,
+  title,
+  testid,
+  children,
+}: {
+  id: string;
+  title: string;
+  testid?: string;
+  children: React.ReactNode;
+}) => {
+  const [open, setOpen] = useState(() => {
+    try {
+      return localStorage.getItem(`immaginia.props.collapsed.${id}`) !== "1";
+    } catch {
+      return true;
+    }
+  });
+  const toggle = () =>
+    setOpen((o) => {
+      const next = !o;
+      try {
+        localStorage.setItem(`immaginia.props.collapsed.${id}`, next ? "0" : "1");
+      } catch {}
+      return next;
+    });
+  return (
+    <div className="space-y-3" data-testid={testid}>
+      <button
+        type="button"
+        onClick={toggle}
+        data-testid={`sec-${id}`}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-2 text-left"
+      >
+        <h4 className="text-[15px] font-semibold text-slate-800">{title}</h4>
+        <ChevronDown
+          className={cn("size-4 shrink-0 text-slate-400 transition", !open && "-rotate-90")}
+        />
+      </button>
+      {open && <div className="space-y-3">{children}</div>}
+    </div>
+  );
+};
+
 interface PropertiesPanelProps {
   editor: Editor | undefined;
   onChangeActiveTool: (tool: ActiveTool) => void;
@@ -512,17 +560,14 @@ export const PropertiesPanel = ({
             {displayLabel(selected)}
           </span>
 
-          <div className="space-y-3">
-            <h4 className="text-[13px] font-semibold text-slate-700">
-              {t("props.position")} &amp; {t("props.size")}
-            </h4>
+          <Section id="posSize" title={`${t("props.position")} & ${t("props.size")}`}>
             <div className="grid grid-cols-2 gap-2">
               <Field label="X" value={x} onChange={setX} onCommit={applyPos} />
               <Field label="Y" value={y} onChange={setY} onCommit={applyPos} />
               <Field label={t("props.width.short")} value={w} onChange={setW} onCommit={applySize} />
               <Field label={t("props.height.short")} value={h} onChange={setH} onCommit={applySize} />
             </div>
-          </div>
+          </Section>
 
           <AlignSection editor={editor} />
 
@@ -539,10 +584,7 @@ export const PropertiesPanel = ({
               </Button>
             )}
 
-          <div className="space-y-3">
-            <h4 className="text-[13px] font-semibold text-slate-700">
-              {t("props.rotation")}
-            </h4>
+          <Section id="rotation" title={t("props.rotation")}>
             <div className="grid grid-cols-2 gap-2 items-center">
               <Field
                 label="°"
@@ -554,15 +596,12 @@ export const PropertiesPanel = ({
                 {t("props.rotation.hint")}
               </span>
             </div>
-          </div>
+          </Section>
 
           {/* ── Colore riempimento: rispecchia lo stato REALE (tinta unita,
               GRADIENTE o immagine) + color picker per qualsiasi tinta —
               Marco 19/7 ── */}
-          <div className="space-y-3" data-testid="fill-section">
-            <h4 className="text-[13px] font-semibold text-slate-700">
-              {t("fill.title")}
-            </h4>
+          <Section id="fill" title={t("fill.title")} testid="fill-section">
             {/* riempimento ATTUALE */}
             <button
               type="button"
@@ -634,7 +673,7 @@ export const PropertiesPanel = ({
                 />
               ))}
             </div>
-          </div>
+          </Section>
 
           {/* ── Bordo (contorno): colore + spessore — forme e linee, mai
               testo o immagini (Marco 19/7). Le forme nascono SENZA bordo:
@@ -699,7 +738,7 @@ export const PropertiesPanel = ({
           {/* ── Specchia (immagini e forme) ── */}
           {!isText(selected.type) && (
             <div className="space-y-2">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.flip")}
               </h4>
               <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
@@ -759,7 +798,7 @@ export const PropertiesPanel = ({
           {/* ── Ritocco foto: regolazioni live (#59) ── */}
           {selected.type === "image" && (
             <div className="space-y-3">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("filters.adjust")}
               </h4>
               <AdjSlider label={t("filters.brightness")} value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
@@ -786,7 +825,7 @@ export const PropertiesPanel = ({
           {/* ── Cornice mascherante (#61) ── */}
           {selected.type === "image" && (
             <div className="space-y-2">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.frame")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
@@ -816,7 +855,7 @@ export const PropertiesPanel = ({
               angoli arrotondati + ombra morbida/colorata/intensa ── */}
           {selected.type === "image" && (
             <div className="space-y-3" data-testid="img-style">
-              <h4 className="text-[13px] font-semibold text-slate-800">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.imgStyle")}
               </h4>
               <AdjSlider
@@ -909,7 +948,7 @@ export const PropertiesPanel = ({
           {/* ── Effetti testo (#57) ── */}
           {isText(selected.type) && (
             <div className="space-y-3">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.effects")}
               </h4>
               <div className="grid grid-cols-4 gap-1">
@@ -950,7 +989,7 @@ export const PropertiesPanel = ({
           {/* ── Tipografia avanzata (#58) ── */}
           {isText(selected.type) && (
             <div className="space-y-3">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.typography")}
               </h4>
               <SliderField
@@ -1015,7 +1054,7 @@ export const PropertiesPanel = ({
           {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
           {isText(selected.type) && (
             <div className="space-y-2">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.aiActions")}
               </h4>
               <Button
@@ -1057,7 +1096,7 @@ export const PropertiesPanel = ({
 
           {selected.type === "image" && (
             <div className="space-y-2">
-              <h4 className="text-[13px] font-semibold text-slate-700">
+              <h4 className="text-[15px] font-semibold text-slate-800">
                 {t("props.aiActions")}
               </h4>
               <Button
@@ -1168,10 +1207,7 @@ const BorderSection = ({
   };
 
   return (
-    <div className="space-y-3" data-testid="border-section">
-      <h4 className="text-[13px] font-semibold text-slate-700">
-        {t("props.border")}
-      </h4>
+    <Section id="border" title={t("props.border")} testid="border-section">
       <SliderField
         label={t("props.border.width")}
         value={width}
@@ -1233,7 +1269,7 @@ const BorderSection = ({
           </div>
         </div>
       )}
-    </div>
+    </Section>
   );
 };
 
@@ -1317,7 +1353,7 @@ const FxSection = ({
 
   return (
     <div className="space-y-3" data-testid="fx-section">
-      <h4 className="text-[13px] font-semibold text-slate-800">{t("props.fx")}</h4>
+      <h4 className="text-[15px] font-semibold text-slate-800">{t("props.fx")}</h4>
       <div className="grid grid-cols-3 gap-1.5">
         {FX_ITEMS.map((it) => (
           <button
@@ -1407,10 +1443,7 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
   const canDistribute = count >= 3;
 
   return (
-    <div className="space-y-3">
-      <h4 className="text-[13px] font-semibold text-slate-700">
-        {t("props.align")}
-      </h4>
+    <Section id="align" title={t("props.align")}>
       <div className="grid grid-cols-6 gap-1">
         {ALIGN_ACTIONS.map(({ dir, labelKey, icon: Icon }) => (
           <Hint key={dir} label={t(labelKey)} side="top" sideOffset={6}>
@@ -1461,7 +1494,7 @@ const AlignSection = ({ editor }: { editor: Editor | undefined }) => {
           ? t("props.align.one")
           : t("props.align.many", { count })}
       </p>
-    </div>
+    </Section>
   );
 };
 
