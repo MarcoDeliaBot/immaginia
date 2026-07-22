@@ -6,6 +6,17 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🚨 INCIDENTE PRODUZIONE 22/7 sera — CAUSA RADICE TROVATA
+**Il 494 era l'AVATAR**: il profilo salva l'avatar come data-URL base64 in
+`user.image` (users.ts PATCH /me); il callback jwt lo infilava nel token →
+cookie di sessione da decine di KB → ogni richiesta sfonda il limite header
+di Vercel → 494 su tutto il sito per quell'utente, A OGNI LOGIN (pulire i
+cookie non bastava). ✅ FIX (commit 5485759): (1) jwt callback strippa
+qualsiasi picture data-URL/>600ch dal token; (2) redirect callback normalizza
+il post-login su www (AUTH_URL su Vercel punta all'apex); (3) user-button
+carica l'avatar da GET /api/users/me (data.image) con fallback. Diagnosi
+completa qui sotto (canonico www ecc.):
+
 ## 🚨 INCIDENTE PRODUZIONE 22/7 sera — diagnosi e fix
 Tre problemi visti da Marco in produzione, causa comune trovata:
 1. **494 REQUEST_HEADER_TOO_LARGE su /dashboard** — il sito rispondeva sia su
