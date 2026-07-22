@@ -392,8 +392,11 @@ sx con Cronologia (?projectId) e NOTE-TACCUINO (tabella project_note,
 CRUD /api/notes): le richieste del cliente scritte a lato, col badge.
 ✅ Feedback: leggibili da /admin (prima erano solo nel DB, invisibili
 senza SMTP). Il canale email si accende quando Marco configura SMTP_*.
-⬜ Prossimi: grafico azioni per giorno in /admin; marcare i feedback come
-"letti"; risposta diretta via email dal pannello (dopo SMTP).
+✅ FATTO (22/7): grafico azioni per giorno (card Azioni → «Azioni per
+giorno», c'era già) e feedback «letti» (badge conteggio + bottone Segna come
+letto/Da leggere, colonna readAt lazy, rotta POST /feedback/:id/read senza
+body JSON). ⬜ Resta: risposta diretta via email dal pannello (dopo SMTP —
+config di Marco).
 
 ### 🎫 SISTEMA DI TICKETING / SUPPORTO (richiesta Marco 20/7) — ✅ V1 COMPLETA (21/7)
 **Realizzato senza cancellare il vecchio feedback:** tabelle ticket e

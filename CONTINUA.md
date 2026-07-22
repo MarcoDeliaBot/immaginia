@@ -6,6 +6,19 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🧹 Bonifica + lista segnalazioni (22/7 notte, autonoma)
+- ✅ **Bonifica bug-class «getAuthUser dopo zValidator(json)»** su TUTTO il
+  backend: admin.ts era l'unico file minato (fixato); folders.ts falso
+  allarme (verifyAuth sempre primo), social.ts pattern sicuro ovunque
+  (optionalUserId solo nelle GET). Nessun'altra mina.
+- ✅ **[A4] /admin feedback «letti»** — colonna `readAt` (lazy ensure +
+  /migrate v16), rotta `POST /api/admin/feedback/:id/read?on=1|0` (senza
+  body JSON, immune per costruzione al bug-class), GET /feedback con readAt.
+  UI: badge «N da leggere» nel titolo, card non lette evidenziate (bordo
+  primary + chip Nuovo), lette attenuate, bottone Segna come letto/Da
+  leggere (ottimistico con ripristino). Test admin-manage **22/22**.
+  Il «grafico azioni per giorno» chiesto in ROADMAP c'era GIÀ (card Azioni).
+
 ## ✨ Richieste Marco 22/7 sera — fatte e live (commit 3e6b60d)
 - ✅ **Tour di benvenuto: spunta «Non mostrare più questo tour all'avvio»**
   (attiva di default) in editor-onboarding.tsx; senza spunta il tour

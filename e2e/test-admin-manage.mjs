@@ -43,7 +43,9 @@ await pg.route("**/api/admin/**", async (route) => {
   if (url.includes("/api/admin/whoami")) return json({ ok: true, loggedIn: true, email: "boss@immaginia.com", role: "superuser", hasValidKey: false });
   if (url.includes("/api/admin/claim-superuser")) return json({ ok: true, email: "boss@immaginia.com", role: "superuser" });
   if (url.includes("/api/admin/stats")) return json({ users: 3, projects: 5, feedback: 0, activity: 0 });
-  if (url.includes("/api/admin/feedback")) return json({ data: [] });
+  if (url.includes("/feedback/") && url.includes("/read")) return json({ ok: true });
+  if (url.includes("/api/admin/feedback"))
+    return json({ data: [{ id: "f1", userId: null, email: "tizio@esempio.it", message: "Bel sito!", page: "/dashboard", createdAt: "2026-07-22T10:00:00Z", readAt: null }] });
   if (url.includes("/api/admin/activity")) return json({ data: [] });
   if (url.includes("/api/admin/reports")) return json({ data: [] });
   if (url.includes("/api/admin/manage-templates") && method === "GET") return json({ ok: true, list: [TPL] });
@@ -120,6 +122,26 @@ try {
   check((await pg.locator('[data-testid="tpl-item"]').count()) === 0, "il template sparisce dalla lista dopo «Togli»");
 
   check((await pg.locator('[data-testid="claim-super-banner"]').count()) === 0, "nessun banner quando sei già superuser");
+
+  // ── FEEDBACK LETTI ──
+  check(
+    (await pg.locator('[data-testid="feedback-unread-badge"]').textContent())?.includes("1"),
+    "il titolo mostra il conteggio «da leggere»",
+  );
+  check(
+    (await pg.getAttribute('[data-testid="feedback-item"]', "data-read")) === "false",
+    "il feedback nuovo è evidenziato come non letto",
+  );
+  calls.length = 0;
+  await pg.locator('[data-testid="feedback-toggle-read"]').click();
+  await pg.waitForTimeout(300);
+  const readCall = calls.find((c) => c.url.includes("/feedback/f1/read"));
+  check(Boolean(readCall && readCall.url.includes("on=1")), "«Segna come letto» chiama POST /feedback/:id/read?on=1");
+  check(
+    (await pg.getAttribute('[data-testid="feedback-item"]', "data-read")) === "true",
+    "il feedback passa a «letto» (attenuato)",
+  );
+  check((await pg.locator('[data-testid="feedback-unread-badge"]').count()) === 0, "il conteggio «da leggere» sparisce");
 
   await pg.screenshot({ path: "e2e/out-admin-manage.png", fullPage: false });
 

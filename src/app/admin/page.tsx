@@ -25,6 +25,7 @@ import {
   LayoutTemplate,
   Pencil,
   RefreshCw,
+  RotateCcw,
   Save,
   ShieldAlert,
   Trash2,
@@ -53,6 +54,8 @@ interface FeedbackRow {
   message: string;
   page: string | null;
   createdAt: string;
+  // letti/da leggere (22/7) — assente nelle risposte pre-migrazione
+  readAt?: string | null;
 }
 interface ActivityRow {
   id: string;
@@ -418,6 +421,26 @@ const AdminPage = () => {
       }
     },
     [key, reports],
+  );
+
+  // ── FEEDBACK LETTI (22/7): toggle ottimistico con ripristino in errore ──
+  const toggleFeedbackRead = useCallback(
+    async (id: string, on: boolean) => {
+      const stamp = on ? new Date().toISOString() : null;
+      setRows((rs) => rs.map((r) => (r.id === id ? { ...r, readAt: stamp } : r)));
+      try {
+        const r = await fetch(
+          `/api/admin/feedback/${encodeURIComponent(id)}/read?on=${on ? 1 : 0}`,
+          { method: "POST", headers: adminHeaders(key) },
+        );
+        if (!r.ok) throw new Error("failed");
+      } catch {
+        setRows((rs) =>
+          rs.map((r) => (r.id === id ? { ...r, readAt: on ? null : new Date().toISOString() } : r)),
+        );
+      }
+    },
+    [key],
   );
 
   // ── CREA UTENTE: replica il sign-up ma lato admin (bcrypt lato server) ──
@@ -1234,6 +1257,14 @@ const AdminPage = () => {
           <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
             <MessageSquareText className="size-5 text-primary" />
             Ultimi feedback
+            {rows.some((r) => !r.readAt) && (
+              <span
+                data-testid="feedback-unread-badge"
+                className="ml-1 inline-flex items-center justify-center h-6 px-2.5 rounded-full bg-primary/10 text-primary text-[13px] font-semibold tabular-nums"
+              >
+                {rows.filter((r) => !r.readAt).length} da leggere
+              </span>
+            )}
           </h2>
           {rows.length === 0 ? (
             <p data-testid="admin-no-feedback" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
@@ -1243,12 +1274,42 @@ const AdminPage = () => {
           ) : (
             <ul data-testid="admin-feedback-list" className="space-y-2">
               {rows.map((r) => (
-                <li key={r.id} className="rounded-xl border bg-white p-4">
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                <li
+                  key={r.id}
+                  data-testid="feedback-item"
+                  data-read={r.readAt ? "true" : "false"}
+                  className={
+                    r.readAt
+                      ? "rounded-xl border bg-white p-4 opacity-70"
+                      : "rounded-xl border border-primary/40 bg-violet-50/40 p-4"
+                  }
+                >
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                    {!r.readAt && (
+                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+                        Nuovo
+                      </span>
+                    )}
                     <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
                     {r.email && <span className="font-medium text-slate-700">{r.email}</span>}
                     {r.userId && <span>utente {r.userId.slice(0, 8)}…</span>}
                     {r.page && <span>da {r.page}</span>}
+                    <button
+                      type="button"
+                      data-testid="feedback-toggle-read"
+                      onClick={() => void toggleFeedbackRead(r.id, !r.readAt)}
+                      className="ml-auto h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-primary/50 transition inline-flex items-center gap-1"
+                    >
+                      {r.readAt ? (
+                        <>
+                          <RotateCcw className="size-3.5" /> Da leggere
+                        </>
+                      ) : (
+                        <>
+                          <Check className="size-3.5" /> Segna come letto
+                        </>
+                      )}
+                    </button>
                   </div>
                   <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
                     {r.message}

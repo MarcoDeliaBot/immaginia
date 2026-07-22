@@ -52,6 +52,20 @@ const authOf = async (c: any) => {
   }
 };
 
+// Colonna "readAt" dei feedback (letti/da leggere) — assicurata LAZY perché
+// la /migrate richiede la chiave, che in produzione può non essere
+// configurata. Idempotente, una volta per processo.
+let feedbackReadReady = false;
+const ensureFeedbackRead = async () => {
+  if (feedbackReadReady) return;
+  try {
+    await db.execute(
+      sql`ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "readAt" timestamp`,
+    );
+    feedbackReadReady = true;
+  } catch {}
+};
+
 // ruolo dell'utente in sessione (null se non loggato / colonna assente)
 const roleOf = async (c: any): Promise<string | null> => {
   try {
@@ -126,6 +140,10 @@ const app = new Hono()
       await db.execute(sql`
         CREATE INDEX IF NOT EXISTS "activity_user_idx"
         ON "activity_log" ("userId", "createdAt")
+      `);
+      // v16 (22/7): feedback letti/da leggere nel pannello admin
+      await db.execute(sql`
+        ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "readAt" timestamp
       `);
       // v2: data d'iscrizione (le righe esistenti prendono now())
       await db.execute(sql`
@@ -742,16 +760,54 @@ const app = new Hono()
   .get("/feedback", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
-      const data = await db
-        .select()
-        .from(feedback)
-        .orderBy(desc(feedback.createdAt))
-        .limit(200);
-      return c.json({ ok: true, data });
-    } catch (e) {
-      return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
+      await ensureFeedbackRead();
+      const r: any = await db.execute(sql`
+        SELECT "id", "userId", "email", "message", "page",
+               to_char("createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+               to_char("readAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "readAt"
+        FROM "feedback" ORDER BY "createdAt" DESC LIMIT 200
+      `);
+      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as any[] });
+    } catch {
+      // fallback pre-migrazione: stessa risposta di prima, senza readAt
+      try {
+        const data = await db
+          .select()
+          .from(feedback)
+          .orderBy(desc(feedback.createdAt))
+          .limit(200);
+        return c.json({ ok: true, data });
+      } catch (e) {
+        return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
+      }
     }
   })
+  // segna un feedback come LETTO (?on=0 per riportarlo «da leggere»).
+  // Volutamente senza body JSON: immune per costruzione al bug
+  // «getAuthUser dopo zValidator(json)» bonificato il 22/7.
+  .post(
+    "/feedback/:id/read",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const on = c.req.query("on") !== "0";
+      try {
+        await ensureFeedbackRead();
+        const r: any = await db.execute(
+          on
+            ? sql`UPDATE "feedback" SET "readAt" = now() WHERE "id" = ${id} RETURNING "id"`
+            : sql`UPDATE "feedback" SET "readAt" = NULL WHERE "id" = ${id} RETURNING "id"`,
+        );
+        if (!((r?.rows ?? r ?? []) as any[]).length) {
+          return c.json({ error: "not-found" }, 404);
+        }
+        return c.json({ ok: true, id, read: on });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
   .get("/activity", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
