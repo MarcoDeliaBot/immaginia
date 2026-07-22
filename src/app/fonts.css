@@ -121,3 +121,29 @@
 @import "@fontsource/source-code-pro/700.css";
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
+
+/* ── Nuovi font (richiesta Marco 22/7): eleganti serif + sans versatili + display/script ── */
+@import "@fontsource/cormorant/400.css";
+@import "@fontsource/cormorant/700.css";
+@import "@fontsource/spectral/400.css";
+@import "@fontsource/spectral/700.css";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/700.css";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/700.css";
+@import "@fontsource/bitter/400.css";
+@import "@fontsource/bitter/700.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/700.css";
+@import "@fontsource/figtree/400.css";
+@import "@fontsource/figtree/700.css";
+@import "@fontsource/urbanist/400.css";
+@import "@fontsource/urbanist/700.css";
+@import "@fontsource/hanken-grotesk/400.css";
+@import "@fontsource/hanken-grotesk/700.css";
+@import "@fontsource/syne/400.css";
+@import "@fontsource/syne/700.css";
+@import "@fontsource/kalam/400.css";
+@import "@fontsource/kalam/700.css";
+@import "@fontsource/onest/400.css";
+@import "@fontsource/onest/700.css";

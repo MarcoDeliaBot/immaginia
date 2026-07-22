@@ -175,6 +175,13 @@ export const fonts = [
   "Amatic SC", "Indie Flower", "Shadows Into Light", "Courgette",
   // Monospazio
   "Roboto Mono", "JetBrains Mono", "Source Code Pro", "Space Mono",
+  // #F2 (22/7, Marco: "aggiungi un po' di font"): nuove famiglie OFL self-hostate.
+  // Serif eleganti/editoriali (in coppia con Cormorant Garamond, già presente)
+  "Cormorant", "Spectral", "Source Serif 4", "Newsreader", "Bitter",
+  // Sans versatili moderni
+  "Sora", "Figtree", "Urbanist", "Hanken Grotesk", "Onest",
+  // Display / scrittura a mano
+  "Syne", "Kalam",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",

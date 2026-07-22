@@ -2622,6 +2622,18 @@ const buildEditor = ({
         }
       });
       canvas.renderAll();
+      // I font web (fontsource) si scaricano SOLO quando servono: senza questo
+      // la tela mostrerebbe un ripiego finché il font non è pronto. Lo carichiamo
+      // e ri-renderizziamo appena disponibile — così ogni famiglia (Cormorant
+      // Garamond compreso) appare subito corretta.
+      if (typeof document !== "undefined" && document.fonts?.load) {
+        Promise.all([
+          document.fonts.load(`16px "${value}"`),
+          document.fonts.load(`700 16px "${value}"`),
+        ])
+          .then(() => canvas.requestRenderAll())
+          .catch(() => {});
+      }
     },
     changeFillColor: (value: string) => {
       setFillColor(value);

@@ -6,6 +6,22 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🔤 Font: +12 nuove famiglie + fix rendering su tela (22/7)
+Marco: «aggiungi un po' di font, mi serve anche Cormorant Garamond».
+- **Cormorant Garamond c'era GIÀ** (lista `fonts` in types.ts + import in
+  fonts.css dal batch #F1): il problema vero era il RENDERING sulla tela.
+- **Fix**: `changeFontFamily` ora chiama `document.fonts.load()` (400+700) e
+  ri-renderizza appena il font è pronto. Prima i webfont (fontsource) si
+  scaricavano solo "alla vista" e la tela mostrava un ripiego finché non
+  arrivavano. Ora ogni famiglia appare subito corretta (verificato:
+  document.fonts.check=true + screenshot con 4 font distinti sul canvas).
+- **+12 famiglie nuove** (OFL, self-hostate via @fontsource, npm install +
+  import 400/700 in fonts.css + voci in `fonts`): serif eleganti **Cormorant,
+  Spectral, Source Serif 4, Newsreader, Bitter**; sans versatili **Sora,
+  Figtree, Urbanist, Hanken Grotesk, Onest**; display/mano **Syne, Kalam**.
+- Verifica: tsc + lint puliti, build produzione OK, i 4 font di prova
+  (Cormorant Garamond/Cormorant/Spectral/Syne) resi distinti sulla tela.
+
 ## 🏠 Homepage: Hero rifatta su specifica di Marco (22/7)
 Marco ha consegnato mockup + specifica dettagliata (header, hero content,
 editor showcase, striscia vantaggi). Rifatta la Hero della landing
