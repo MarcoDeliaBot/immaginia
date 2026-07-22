@@ -28,6 +28,7 @@
     "test:e2e:editor-plugins": "node e2e/test-editor-plugins.mjs",
     "test:e2e:history": "node e2e/test-history.mjs",
     "test:e2e:grid-guides": "node e2e/test-grid-guides.mjs",
+    "test:e2e:admin": "node e2e/test-admin-manage.mjs",
     "test:e2e:command-layer": "node e2e/test-command-layer.mjs",
     "test:e2e:mcp": "node e2e/test-mcp-server.mjs",
     "test:mcp-contract": "tsx e2e/test-mcp-contract.ts",

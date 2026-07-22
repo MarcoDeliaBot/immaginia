@@ -19,6 +19,7 @@ import { Hono } from "hono";
 import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { getAuthUser } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
+import bcrypt from "bcryptjs";
 
 import { db } from "@/db/drizzle";
 import {
@@ -1041,6 +1042,156 @@ const app = new Hono()
           sql`UPDATE "user" SET "role" = ${role} WHERE "id" = ${userId}`,
         );
         return c.json({ ok: true, userId, role });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
+  // ── CREA UTENTE (Marco 22/7): il super-admin aggiunge utenti a mano.
+  //    Stessa logica del sign-up (bcrypt 12) ma riservata al superuser, con
+  //    ruolo iniziale opzionale (user/admin, mai superuser). ──
+  .post(
+    "/users",
+    zValidator(
+      "json",
+      z.object({
+        name: z.string().trim().min(1).max(120),
+        email: z.string().email().max(254),
+        password: z.string().min(8).max(72),
+        role: z.enum(["user", "admin"]).optional(),
+      }),
+    ),
+    async (c) => {
+      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { name, email: rawEmail, password, role } = c.req.valid("json");
+      const email = rawEmail.trim().toLowerCase();
+      try {
+        const exists = await db
+          .select({ id: users.id })
+          .from(users)
+          .where(sql`lower(${users.email}) = ${email}`)
+          .limit(1);
+        if (exists[0]) return c.json({ error: "email-in-use" }, 409);
+        const hashed = await bcrypt.hash(password, 12);
+        const created = await db
+          .insert(users)
+          .values({ email, name: name.trim(), password: hashed })
+          .returning({ id: users.id });
+        const id = created[0]?.id;
+        // ruolo iniziale (colonna raw "role"): solo user→admin
+        if (id && role && role !== "user") {
+          await db.execute(sql`UPDATE "user" SET "role" = ${role} WHERE "id" = ${id}`);
+        }
+        return c.json({ ok: true, id, email, role: role ?? "user" }, 201);
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
+  // ── GESTIONE TEMPLATE (Marco 22/7): verifica/rinomina/riassegna/cancella,
+  //    su template di QUALUNQUE proprietario (a differenza di /templates/:id,
+  //    queste rotte NON filtrano per l'utente in sessione). ──
+  .get("/manage-templates", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT p."id", p."name", p."thumbnailUrl" AS "thumbnailUrl",
+               p."width", p."height", p."isPro" AS "isPro", p."userId" AS "userId",
+               u."email" AS "ownerEmail", u."name" AS "ownerName",
+               to_char(p."updatedAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "updatedAt"
+        FROM "project" p
+        LEFT JOIN "user" u ON u."id" = p."userId"
+        WHERE p."isTemplate" = true AND p."deletedAt" IS NULL
+        ORDER BY p."updatedAt" DESC
+        LIMIT 300
+      `);
+      const list = (r?.rows ?? r ?? []) as any[];
+      return c.json({ ok: true, list });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 200), list: [] });
+    }
+  })
+  // elenco compatto (id + email) per la tendina "assegna a"
+  .get("/users-list", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT "id", "email", "name" FROM "user" ORDER BY "email" ASC LIMIT 500
+      `);
+      const list = (r?.rows ?? r ?? []) as any[];
+      return c.json({ ok: true, list });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 200), list: [] });
+    }
+  })
+  // rinomina e/o riassegna il proprietario di un template
+  .patch(
+    "/manage-templates/:projectId",
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    zValidator(
+      "json",
+      z.object({
+        name: z.string().trim().min(1).max(200).optional(),
+        userId: z.string().min(1).max(100).optional(),
+      }),
+    ),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      const { name, userId } = c.req.valid("json");
+      if (!name && !userId) return c.json({ error: "nothing-to-update" }, 400);
+      try {
+        // riassegnare l'owner è azione forte → solo superuser/chiave
+        if (userId && !(await allowSuper(c))) {
+          return c.json({ error: "reassign-forbidden" }, 403);
+        }
+        if (userId) {
+          const u = await db
+            .select({ id: users.id })
+            .from(users)
+            .where(eq(users.id, userId))
+            .limit(1);
+          if (!u[0]) return c.json({ error: "target-user-not-found" }, 404);
+        }
+        const patch: Record<string, unknown> = { updatedAt: new Date() };
+        if (name) patch.name = name;
+        if (userId) patch.userId = userId;
+        const data = await db
+          .update(projects)
+          .set(patch)
+          .where(and(eq(projects.id, projectId), eq(projects.isTemplate, true)))
+          .returning({ id: projects.id, name: projects.name, userId: projects.userId });
+        if (!data[0]) return c.json({ error: "not-found" }, 404);
+        return c.json({ ok: true, data: data[0] });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
+  // cancella: ?mode=unpublish (toglie da template, il progetto resta all'owner)
+  // oppure ?mode=purge (soft-delete: sparisce ovunque; solo superuser)
+  .delete(
+    "/manage-templates/:projectId",
+    zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { projectId } = c.req.valid("param");
+      const mode = c.req.query("mode") === "purge" ? "purge" : "unpublish";
+      try {
+        if (mode === "purge" && !(await allowSuper(c))) {
+          return c.json({ error: "purge-forbidden" }, 403);
+        }
+        const patch: Record<string, unknown> =
+          mode === "purge"
+            ? { deletedAt: new Date(), isTemplate: false, updatedAt: new Date() }
+            : { isTemplate: false, updatedAt: new Date() };
+        const data = await db
+          .update(projects)
+          .set(patch)
+          .where(eq(projects.id, projectId))
+          .returning({ id: projects.id, name: projects.name });
+        if (!data[0]) return c.json({ error: "not-found" }, 404);
+        return c.json({ ok: true, mode, data: data[0] });
       } catch (e) {
         return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
       }

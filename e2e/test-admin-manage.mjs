@@ -1,0 +1,127 @@
+import { chromium } from "playwright";
+
+// PANNELLO ADMIN (richiesta Marco 22/7): il super-admin deve poter CREARE
+// utenti e GESTIRE i template (verifica, rinomina, assegna owner, togli,
+// elimina). Qui mockiamo le API /api/admin/* ed entriamo come superuser
+// (via sessione), poi verifichiamo che le due nuove sezioni funzionino e
+// chiamino gli endpoint giusti con il body corretto.
+
+const failures = [];
+let total = 0;
+const check = (c, m) => {
+  total += 1;
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) failures.push(m);
+};
+
+const TPL = {
+  id: "t1",
+  name: "Poster Estate",
+  thumbnailUrl: null,
+  width: 1080,
+  height: 1350,
+  isPro: false,
+  userId: "u1",
+  ownerEmail: "anna@studio.it",
+  ownerName: "Anna",
+  updatedAt: "2026-07-22T10:00:00Z",
+};
+
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
+const pg = await b.newPage({ viewport: { width: 1300, height: 1000 } });
+await pg.addInitScript(() => { try { localStorage.removeItem("immaginia.adminKey"); } catch {} });
+
+const calls = [];
+await pg.route("**/api/admin/**", async (route) => {
+  const req = route.request();
+  const url = req.url();
+  const method = req.method();
+  calls.push({ url, method, body: req.postData() });
+  const json = (o, status = 200) =>
+    route.fulfill({ status, contentType: "application/json", body: JSON.stringify(o) });
+  if (url.includes("/api/admin/me")) return json({ role: "superuser" });
+  if (url.includes("/api/admin/stats")) return json({ users: 3, projects: 5, feedback: 0, activity: 0 });
+  if (url.includes("/api/admin/feedback")) return json({ data: [] });
+  if (url.includes("/api/admin/activity")) return json({ data: [] });
+  if (url.includes("/api/admin/reports")) return json({ data: [] });
+  if (url.includes("/api/admin/manage-templates") && method === "GET") return json({ ok: true, list: [TPL] });
+  if (url.includes("/api/admin/users-list")) return json({ ok: true, list: [
+    { id: "u1", email: "anna@studio.it", name: "Anna" },
+    { id: "u2", email: "bruno@studio.it", name: "Bruno" },
+  ] });
+  if (url.includes("/api/admin/users") && method === "POST")
+    return json({ ok: true, id: "new1", email: "nuovo@immaginia.com", role: "admin" }, 201);
+  if (url.includes("/api/admin/manage-templates") && method === "PATCH")
+    return json({ ok: true, data: { id: "t1", name: "Poster Autunno", userId: "u1" } });
+  if (url.includes("/api/admin/manage-templates") && method === "DELETE")
+    return json({ ok: true, mode: "unpublish", data: { id: "t1", name: "Poster Estate" } });
+  return json({ ok: true });
+});
+
+try {
+  await pg.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded", timeout: 60_000 });
+
+  // entriamo da superuser (sessione) → le due nuove sezioni compaiono
+  await pg.waitForSelector('[data-testid="admin-create-user"]', { timeout: 20_000 });
+  check(true, "sezione «Crea utente» presente (entrati da superuser)");
+  await pg.waitForSelector('[data-testid="admin-templates"]', { timeout: 8_000 });
+  check(true, "sezione «Gestione template» presente");
+
+  // il template mockato appare nella lista
+  await pg.waitForSelector('[data-testid="tpl-item"]', { timeout: 8_000 });
+  check((await pg.locator('[data-testid="tpl-item"]').count()) === 1, "il template pubblicato è elencato");
+  check(await pg.locator('[data-testid="admin-templates"]').getByText("Poster Estate").count() > 0, "mostra il nome del template");
+  check(await pg.locator('[data-testid="admin-templates"]').getByText("anna@studio.it").count() > 0, "mostra il proprietario del template");
+
+  // ── CREA UTENTE ──
+  await pg.fill('[data-testid="nu-name"]', "Mario Rossi");
+  await pg.fill('[data-testid="nu-email"]', "nuovo@immaginia.com");
+  await pg.fill('[data-testid="nu-password"]', "segreta123");
+  await pg.selectOption('[data-testid="nu-role"]', "admin");
+  calls.length = 0;
+  await pg.locator('[data-testid="nu-submit"]').click();
+  await pg.waitForSelector('[data-testid="nu-msg"]', { timeout: 8_000 });
+  const postUser = calls.find((c) => c.url.includes("/api/admin/users") && c.method === "POST");
+  check(Boolean(postUser), "il click «Crea utente» chiama POST /api/admin/users");
+  if (postUser) {
+    const body = JSON.parse(postUser.body || "{}");
+    check(body.email === "nuovo@immaginia.com" && body.name === "Mario Rossi" && body.password === "segreta123" && body.role === "admin",
+      "il body contiene nome, email, password e ruolo scelti");
+  }
+  check((await pg.getAttribute('[data-testid="nu-msg"]', "class"))?.includes("emerald"), "mostra conferma verde dopo la creazione");
+
+  // ── RINOMINA TEMPLATE ──
+  calls.length = 0;
+  await pg.locator('[data-testid="tpl-rename"]').click();
+  await pg.waitForSelector('[data-testid="tpl-rename-input"]', { timeout: 5_000 });
+  await pg.fill('[data-testid="tpl-rename-input"]', "Poster Autunno");
+  await pg.locator('[data-testid="tpl-rename-save"]').click();
+  await pg.waitForTimeout(400);
+  const patch = calls.find((c) => c.method === "PATCH");
+  check(Boolean(patch), "salvare la rinomina chiama PATCH /api/admin/manage-templates/:id");
+  check(patch ? JSON.parse(patch.body || "{}").name === "Poster Autunno" : false, "il PATCH invia il nuovo nome");
+  check(await pg.locator('[data-testid="admin-templates"]').getByText("Poster Autunno").count() > 0, "la lista mostra il nome aggiornato");
+
+  // ── ASSEGNA A UN ALTRO UTENTE ──
+  calls.length = 0;
+  await pg.selectOption('[data-testid="tpl-assign"]', "u2");
+  await pg.waitForTimeout(400);
+  const reassign = calls.find((c) => c.method === "PATCH");
+  check(reassign ? JSON.parse(reassign.body || "{}").userId === "u2" : false, "cambiare la tendina «Assegna a» invia userId al PATCH");
+
+  // ── TOGLI DAI TEMPLATE (unpublish) ──
+  calls.length = 0;
+  await pg.locator('[data-testid="tpl-unpublish"]').click();
+  await pg.waitForTimeout(400);
+  const del = calls.find((c) => c.method === "DELETE");
+  check(del ? del.url.includes("mode=unpublish") : false, "«Togli» chiama DELETE con mode=unpublish");
+  check((await pg.locator('[data-testid="tpl-item"]').count()) === 0, "il template sparisce dalla lista dopo «Togli»");
+
+  await pg.screenshot({ path: "e2e/out-admin-manage.png", fullPage: false });
+} catch (e) {
+  check(false, "eccezione: " + (e?.message || e));
+}
+
+await b.close();
+console.log(`\n${failures.length ? "✗" : "✓"} admin-manage: ${total - failures.length}/${total}`);
+process.exit(failures.length ? 1 : 0);

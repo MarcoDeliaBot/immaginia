@@ -54,6 +54,30 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   le 13 scorciatoie reali (rispecchia use-hotkeys.ts). i18n en+it (altre lingue:
   fallback inglese, da rifinire). Test `e2e/test-shortcuts.mjs` 7/7, in editor-color.
 
+## 🛡️ Pannello Admin (richieste Marco 22/7) — fatte e live
+Il pannello `/admin` (solo Marco/superuser) ora è una vera cabina di regia.
+- ✅ **CREA UTENTE dal pannello** — nuova rotta `POST /api/admin/users`
+  (admin.ts): `allowSuper`, `bcrypt.hash(password,12)` (stessa logica del
+  sign-up), controllo email già in uso (`lower()`), ruolo iniziale opzionale
+  (user/admin, mai superuser). UI: sezione "Crea utente" in `admin/page.tsx`
+  (nome, email, password provvisoria in chiaro, tendina ruolo) con conferma
+  verde/errore. La password è provvisoria (l'utente la cambia poi).
+- ✅ **GESTIONE TEMPLATE completa** — nuove rotte in admin.ts, cross-owner
+  (NON filtrano per l'utente in sessione, a differenza di `/templates/:id`):
+  `GET /manage-templates` (lista con owner via JOIN), `GET /users-list`
+  (tendina "assegna a"), `PATCH /manage-templates/:id` (rinomina e/o
+  riassegna owner — la riassegnazione è `allowSuper`), `DELETE
+  /manage-templates/:id?mode=unpublish|purge` (togli da template, oppure
+  soft-delete via `deletedAt` solo `allowSuper`). UI: sezione "Gestione
+  template" con anteprima, nome inline-editabile, tendina "Assegna a",
+  bottoni Rinomina / Togli / Elimina.
+- ⚠️ **"Spostare" (categorie template) NON ancora fatto**: le categorie non
+  esistono ancora nello schema; lo "sposta tra categorie" richiede prima
+  introdurle (prossimo passo). Per ora "assegna a" copre l'attribuzione a un
+  utente.
+- Test `e2e/test-admin-manage.mjs` **14/14** (mock API), script
+  `npm run test:e2e:admin`.
+
 ## 🖥️ Editor UX (richieste Marco 22/7) — fatte e live
 - ✅ **Pannello IMPOSTAZIONI: OGNI sezione comprimibile** — nuovo componente
   condiviso `collapsible-section.tsx` (titolo grande 15px + chevron, stato

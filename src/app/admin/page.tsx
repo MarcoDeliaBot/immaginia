@@ -22,10 +22,15 @@ import {
   LifeBuoy,
   LogOut,
   MessageSquareText,
+  LayoutTemplate,
+  Pencil,
   RefreshCw,
+  Save,
   ShieldAlert,
   Trash2,
+  UserPlus,
   Users,
+  X,
 } from "lucide-react";
 
 const KEY_STORAGE = "immaginia.adminKey";
@@ -69,6 +74,24 @@ interface ReportRow {
   designTitle: string | null;
   reportCount: number;
   lastReportAt: string;
+}
+// ── GESTIONE TEMPLATE (Marco 22/7): una riga template + un utente compatto ──
+interface TemplateRow {
+  id: string;
+  name: string;
+  thumbnailUrl: string | null;
+  width: number;
+  height: number;
+  isPro: boolean | null;
+  userId: string;
+  ownerEmail: string | null;
+  ownerName: string | null;
+  updatedAt: string;
+}
+interface UserLite {
+  id: string;
+  email: string;
+  name: string | null;
 }
 
 const fmtDate = (iso: string) => {
@@ -225,6 +248,21 @@ const AdminPage = () => {
   const [openSection, setOpenSection] = useState<Section | null>(null);
   const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
   const [detailLoading, setDetailLoading] = useState(false);
+  // ── CREA UTENTE (Marco 22/7) ──
+  const [nu, setNu] = useState<{ name: string; email: string; password: string; role: "user" | "admin" }>({
+    name: "",
+    email: "",
+    password: "",
+    role: "user",
+  });
+  const [nuMsg, setNuMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [nuBusy, setNuBusy] = useState(false);
+  // ── GESTIONE TEMPLATE (Marco 22/7) ──
+  const [tpls, setTpls] = useState<TemplateRow[]>([]);
+  const [tplUsers, setTplUsers] = useState<UserLite[]>([]);
+  const [tplLoading, setTplLoading] = useState(false);
+  const [tplEditId, setTplEditId] = useState<string | null>(null);
+  const [tplEditName, setTplEditName] = useState("");
 
   const toggleSection = useCallback(
     async (s: Section, k: string) => {
@@ -373,6 +411,121 @@ const AdminPage = () => {
     },
     [key, reports],
   );
+
+  // ── CREA UTENTE: replica il sign-up ma lato admin (bcrypt lato server) ──
+  const createUser = useCallback(async () => {
+    setNuBusy(true);
+    setNuMsg(null);
+    try {
+      const r = await fetch("/api/admin/users", {
+        method: "POST",
+        headers: adminHeaders(key, true),
+        body: JSON.stringify(nu),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        setNuMsg({ ok: true, text: `Creato: ${j.email} (${j.role})` });
+        setNu({ name: "", email: "", password: "", role: "user" });
+      } else {
+        const m =
+          j.error === "email-in-use"
+            ? "Email già in uso."
+            : j.error === "Unauthorized"
+              ? "Serve il ruolo superuser."
+              : "Errore: riprova.";
+        setNuMsg({ ok: false, text: m });
+      }
+    } catch {
+      setNuMsg({ ok: false, text: "Errore di rete." });
+    } finally {
+      setNuBusy(false);
+    }
+  }, [key, nu]);
+
+  // ── GESTIONE TEMPLATE: carica l'elenco (cross-owner) + gli utenti ──
+  const loadTemplates = useCallback(async () => {
+    setTplLoading(true);
+    try {
+      const [rt, ru] = await Promise.all([
+        fetch("/api/admin/manage-templates", { headers: adminHeaders(key) }),
+        fetch("/api/admin/users-list", { headers: adminHeaders(key) }),
+      ]);
+      const jt = await rt.json().catch(() => ({ list: [] }));
+      const ju = await ru.json().catch(() => ({ list: [] }));
+      setTpls((jt.list ?? []) as TemplateRow[]);
+      setTplUsers((ju.list ?? []) as UserLite[]);
+    } catch {
+      /* rete: elenco vuoto */
+    } finally {
+      setTplLoading(false);
+    }
+  }, [key]);
+
+  const renameTemplate = useCallback(
+    async (id: string, name: string) => {
+      if (!name.trim()) return false;
+      try {
+        const r = await fetch(`/api/admin/manage-templates/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: adminHeaders(key, true),
+          body: JSON.stringify({ name: name.trim() }),
+        });
+        if (!r.ok) return false;
+        setTpls((ts) => ts.map((t) => (t.id === id ? { ...t, name: name.trim() } : t)));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [key],
+  );
+
+  const reassignTemplate = useCallback(
+    async (id: string, userId: string) => {
+      const owner = tplUsers.find((u) => u.id === userId);
+      const prev = tpls;
+      setTpls((ts) =>
+        ts.map((t) =>
+          t.id === id
+            ? { ...t, userId, ownerEmail: owner?.email ?? t.ownerEmail, ownerName: owner?.name ?? null }
+            : t,
+        ),
+      );
+      try {
+        const r = await fetch(`/api/admin/manage-templates/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: adminHeaders(key, true),
+          body: JSON.stringify({ userId }),
+        });
+        if (!r.ok) throw new Error();
+      } catch {
+        setTpls(prev);
+      }
+    },
+    [key, tpls, tplUsers],
+  );
+
+  const deleteTemplate = useCallback(
+    async (id: string, mode: "unpublish" | "purge") => {
+      const prev = tpls;
+      setTpls((ts) => ts.filter((t) => t.id !== id)); // ottimistico
+      try {
+        const r = await fetch(
+          `/api/admin/manage-templates/${encodeURIComponent(id)}?mode=${mode}`,
+          { method: "DELETE", headers: adminHeaders(key) },
+        );
+        if (!r.ok) throw new Error();
+      } catch {
+        setTpls(prev);
+      }
+    },
+    [key, tpls],
+  );
+
+  // carica i template appena si è dentro (sessione o chiave)
+  useEffect(() => {
+    if (authed) void loadTemplates();
+  }, [authed, loadTemplates]);
 
   if (checking) {
     return (
@@ -682,6 +835,220 @@ const AdminPage = () => {
             )}
           </section>
         )}
+
+        {/* ── CREA UTENTE (Marco 22/7) ── */}
+        {canEditRoles && (
+          <section className="space-y-3" data-testid="admin-create-user">
+            <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+              <UserPlus className="size-5 text-primary" />
+              Crea utente
+            </h2>
+            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+              <div className="grid gap-3 md:grid-cols-2">
+                <input
+                  value={nu.name}
+                  onChange={(e) => setNu({ ...nu, name: e.target.value })}
+                  placeholder="Nome e cognome"
+                  data-testid="nu-name"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                />
+                <input
+                  value={nu.email}
+                  onChange={(e) => setNu({ ...nu, email: e.target.value })}
+                  placeholder="Email"
+                  type="email"
+                  data-testid="nu-email"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                />
+                <input
+                  value={nu.password}
+                  onChange={(e) => setNu({ ...nu, password: e.target.value })}
+                  placeholder="Password provvisoria (min 8)"
+                  type="text"
+                  data-testid="nu-password"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                />
+                <select
+                  value={nu.role}
+                  onChange={(e) => setNu({ ...nu, role: e.target.value as "user" | "admin" })}
+                  data-testid="nu-role"
+                  className="rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
+                >
+                  <option value="user">Ruolo: utente</option>
+                  <option value="admin">Ruolo: admin</option>
+                </select>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  disabled={nuBusy || !nu.name.trim() || !nu.email.trim() || nu.password.length < 8}
+                  onClick={() => void createUser()}
+                  data-testid="nu-submit"
+                  className="h-12 px-5 rounded-xl bg-primary text-white text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
+                >
+                  <UserPlus className="size-4" /> Crea utente
+                </button>
+                {nuMsg && (
+                  <span
+                    data-testid="nu-msg"
+                    className={nuMsg.ok ? "text-[14px] font-medium text-emerald-600" : "text-[14px] font-medium text-red-600"}
+                  >
+                    {nuMsg.text}
+                  </span>
+                )}
+              </div>
+              <p className="mt-3 text-[13px] text-muted-foreground">
+                La password è provvisoria: comunicala all&apos;utente, che potrà
+                cambiarla. L&apos;email dev&apos;essere nuova (non già registrata).
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* ── GESTIONE TEMPLATE (Marco 22/7): verifica, rinomina, assegna, cancella ── */}
+        <section className="space-y-3" data-testid="admin-templates">
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+            <LayoutTemplate className="size-5 text-primary" />
+            Gestione template
+            {tpls.length > 0 && (
+              <span className="ml-1 inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-primary/10 text-primary text-[13px] font-semibold tabular-nums">
+                {tpls.length}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={() => void loadTemplates()}
+              data-testid="tpl-refresh"
+              title="Aggiorna elenco"
+              className="ml-auto h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-primary/50 transition"
+            >
+              <RefreshCw className={tplLoading ? "size-4 animate-spin" : "size-4"} /> Aggiorna
+            </button>
+          </h2>
+          {tplLoading && tpls.length === 0 ? (
+            <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">Carico i template…</p>
+          ) : tpls.length === 0 ? (
+            <p data-testid="admin-no-templates" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+              Nessun template pubblicato. Rendi &laquo;template&raquo; un progetto
+              dalla dashboard e comparirà qui per gestirlo.
+            </p>
+          ) : (
+            <ul data-testid="admin-templates-list" className="space-y-2">
+              {tpls.map((t) => (
+                <li
+                  key={t.id}
+                  data-testid="tpl-item"
+                  className="rounded-xl border bg-white p-4 flex flex-wrap items-center gap-4"
+                >
+                  <div className="h-16 w-16 shrink-0 rounded-lg bg-slate-100 overflow-hidden grid place-items-center">
+                    {t.thumbnailUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={t.thumbnailUrl} alt="" className="max-h-full max-w-full object-contain" />
+                    ) : (
+                      <LayoutTemplate className="size-6 text-slate-300" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    {tplEditId === t.id ? (
+                      <div className="flex items-center gap-2">
+                        <input
+                          value={tplEditName}
+                          onChange={(e) => setTplEditName(e.target.value)}
+                          data-testid="tpl-rename-input"
+                          className="flex-1 rounded-lg border px-3 h-10 text-[15px] outline-none focus:border-primary/60"
+                        />
+                        <button
+                          type="button"
+                          data-testid="tpl-rename-save"
+                          onClick={async () => {
+                            if (await renameTemplate(t.id, tplEditName)) setTplEditId(null);
+                          }}
+                          title="Salva"
+                          className="h-9 w-9 grid place-items-center rounded-lg bg-primary text-white hover:opacity-90 transition"
+                        >
+                          <Save className="size-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setTplEditId(null)}
+                          title="Annulla"
+                          className="h-9 w-9 grid place-items-center rounded-lg border bg-white text-slate-600 hover:border-slate-300 transition"
+                        >
+                          <X className="size-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <>
+                        <p className="font-medium text-slate-900 text-[16px] truncate">{t.name}</p>
+                        <p className="text-[13px] text-muted-foreground truncate">
+                          {t.width}×{t.height}
+                          {t.isPro ? " · PRO" : ""} · di {t.ownerEmail ?? "sconosciuto"}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                  {canEditRoles && tplEditId !== t.id && tplUsers.length > 0 && (
+                    <label className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
+                      Assegna a
+                      <select
+                        value={t.userId}
+                        onChange={(e) => void reassignTemplate(t.id, e.target.value)}
+                        data-testid="tpl-assign"
+                        className="rounded-lg border px-2 h-9 text-[13px] max-w-[170px] outline-none focus:border-primary/50"
+                      >
+                        {tplUsers.map((u) => (
+                          <option key={u.id} value={u.id}>
+                            {u.email}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  {tplEditId !== t.id && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        data-testid="tpl-rename"
+                        onClick={() => {
+                          setTplEditId(t.id);
+                          setTplEditName(t.name);
+                        }}
+                        title="Rinomina"
+                        className="h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-primary/50 transition"
+                      >
+                        <Pencil className="size-4" /> Rinomina
+                      </button>
+                      <button
+                        type="button"
+                        data-testid="tpl-unpublish"
+                        onClick={() => void deleteTemplate(t.id, "unpublish")}
+                        title="Togli dai template (il progetto resta al proprietario)"
+                        className="h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-slate-300 transition"
+                      >
+                        Togli
+                      </button>
+                      {canEditRoles && (
+                        <button
+                          type="button"
+                          data-testid="tpl-purge"
+                          onClick={() => {
+                            if (window.confirm(`Eliminare definitivamente il template «${t.name}»?`)) {
+                              void deleteTemplate(t.id, "purge");
+                            }
+                          }}
+                          title="Elimina definitivamente"
+                          className="h-9 w-9 grid place-items-center rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
+                        >
+                          <Trash2 className="size-4" />
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
         {/* coda moderazione: commenti segnalati (Fase S3) */}
         <section className="space-y-3">
