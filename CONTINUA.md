@@ -81,6 +81,11 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   a Section: Posizione&Dimensioni, Allineamento, Rotazione, Colore riempimento,
   Bordo. Tutti gli altri h4 del pannello ingranditi a 15px (11 titoli).
   Test `e2e/test-props-collapse.mjs` 10/10.
+  - ✅ **TUTTE le sezioni comprimibili** (Marco 22/7: "tutto deve essere collapse,
+    i nomi erano esempi"): convertite anche Specchia, Ritocco foto, Cornice, Stile
+    immagine, Effetti (testo `props.effects` + immagine `props.fx`), Tipografia,
+    Azioni AI (testo+immagine). 14 sezioni `Section` totali, 0 titoli non
+    comprimibili. Conversione via script di bilanciamento `<div>` + tsc/build.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

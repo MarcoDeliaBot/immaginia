@@ -737,10 +737,7 @@ export const PropertiesPanel = ({
 
           {/* ── Specchia (immagini e forme) ── */}
           {!isText(selected.type) && (
-            <div className="space-y-2">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.flip")}
-              </h4>
+            <Section id="flip" title={t("props.flip")}>
               <div className={selected.type === "image" ? "grid grid-cols-3 gap-1.5" : "grid grid-cols-2 gap-1.5"}>
                 <Hint label={t("props.flipH")} side="top" sideOffset={6}>
                   <button
@@ -773,7 +770,7 @@ export const PropertiesPanel = ({
                   </Hint>
                 )}
               </div>
-            </div>
+            </Section>
           )}
 
           {/* ── Angoli arrotondati delle FORME (Marco 19/7): rettangoli,
@@ -797,10 +794,7 @@ export const PropertiesPanel = ({
 
           {/* ── Ritocco foto: regolazioni live (#59) ── */}
           {selected.type === "image" && (
-            <div className="space-y-3">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("filters.adjust")}
-              </h4>
+            <Section id="adjust" title={t("filters.adjust")}>
               <AdjSlider label={t("filters.brightness")} value={adj.b} onChange={(v) => changeAdj("b", v)} onCommit={commit} />
               <AdjSlider label={t("filters.contrast")} value={adj.c} onChange={(v) => changeAdj("c", v)} onCommit={commit} />
               <AdjSlider label={t("filters.saturation")} value={adj.s} onChange={(v) => changeAdj("s", v)} onCommit={commit} />
@@ -813,7 +807,7 @@ export const PropertiesPanel = ({
               >
                 {t("props.presetFilters")}
               </button>
-            </div>
+            </Section>
           )}
 
           {/* ── Effetti immagine V2 (Marco 19/7): posterize, retino,
@@ -824,10 +818,7 @@ export const PropertiesPanel = ({
 
           {/* ── Cornice mascherante (#61) ── */}
           {selected.type === "image" && (
-            <div className="space-y-2">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.frame")}
-              </h4>
+            <Section id="frame" title={t("props.frame")}>
               <div className="grid grid-cols-4 gap-1">
                 {FRAMES.map((f) => (
                   <button
@@ -848,16 +839,13 @@ export const PropertiesPanel = ({
                   </button>
                 ))}
               </div>
-            </div>
+            </Section>
           )}
 
           {/* ── Stile immagine (18/7, ispirato a ShadowImageView Apache-2.0):
               angoli arrotondati + ombra morbida/colorata/intensa ── */}
           {selected.type === "image" && (
-            <div className="space-y-3" data-testid="img-style">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.imgStyle")}
-              </h4>
+            <Section id="imgStyle" title={t("props.imgStyle")} testid="img-style">
               <AdjSlider
                 label={t("props.imgStyle.round")}
                 value={imgRound}
@@ -942,15 +930,12 @@ export const PropertiesPanel = ({
                   </>
                 )}
               </div>
-            </div>
+            </Section>
           )}
 
           {/* ── Effetti testo (#57) ── */}
           {isText(selected.type) && (
-            <div className="space-y-3">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.effects")}
-              </h4>
+            <Section id="textEffects" title={t("props.effects")}>
               <div className="grid grid-cols-4 gap-1">
                 {TEXT_EFFECTS.map((e) => (
                   <button
@@ -983,15 +968,12 @@ export const PropertiesPanel = ({
                 }}
                 onCommit={commit}
               />
-            </div>
+            </Section>
           )}
 
           {/* ── Tipografia avanzata (#58) ── */}
           {isText(selected.type) && (
-            <div className="space-y-3">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.typography")}
-              </h4>
+            <Section id="typography" title={t("props.typography")}>
               <SliderField
                 label={t("props.letterSpacing")}
                 value={charSpacing}
@@ -1048,15 +1030,12 @@ export const PropertiesPanel = ({
                   Aa
                 </Button>
               </div>
-            </div>
+            </Section>
           )}
 
           {/* ── AI sul testo: riscrivi (#34) + traduci (#29) ── */}
           {isText(selected.type) && (
-            <div className="space-y-2">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.aiActions")}
-              </h4>
+            <Section id="aiActionsText" title={t("props.aiActions")}>
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2"
@@ -1091,14 +1070,11 @@ export const PropertiesPanel = ({
               {aiMsg && (
                 <p className="text-[13px] text-muted-foreground leading-snug">{aiMsg}</p>
               )}
-            </div>
+            </Section>
           )}
 
           {selected.type === "image" && (
-            <div className="space-y-2">
-              <h4 className="text-[15px] font-semibold text-slate-800">
-                {t("props.aiActions")}
-              </h4>
+            <Section id="aiActionsImg" title={t("props.aiActions")}>
               <Button
                 variant="outline"
                 className="w-full justify-start gap-2"
@@ -1150,7 +1126,7 @@ export const PropertiesPanel = ({
                   {t("props.magicLayers.desc")}
                 </p>
               )}
-            </div>
+            </Section>
           )}
         </div>
       )}
@@ -1352,8 +1328,7 @@ const FxSection = ({
   };
 
   return (
-    <div className="space-y-3" data-testid="fx-section">
-      <h4 className="text-[15px] font-semibold text-slate-800">{t("props.fx")}</h4>
+    <Section id="fxImage" title={t("props.fx")} testid="fx-section">
       <div className="grid grid-cols-3 gap-1.5">
         {FX_ITEMS.map((it) => (
           <button
@@ -1388,7 +1363,7 @@ const FxSection = ({
           onChange={(v) => apply(cur.type, v)}
         />
       )}
-    </div>
+    </Section>
   );
 };
 
