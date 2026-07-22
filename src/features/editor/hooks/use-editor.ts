@@ -57,7 +57,7 @@ import {
 } from "@/features/editor/utils/shapes";
 import { DECOR_CATALOG } from "@/features/editor/utils/decor";
 import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
-import { roundedPolygonPath } from "@/features/editor/utils/round-corners";
+import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
 import { initShapeText } from "@/features/editor/utils/shape-text";
 import { makeFxFilter } from "@/features/editor/utils/fx-filters";
 import { FxType } from "@/features/editor/utils/fx-core";
@@ -1480,7 +1480,11 @@ const buildEditor = ({
       if (o.type === "rect") {
         const r = (Math.min(w, h) / 2) * (p / 100);
         o.set({ rx: r, ry: r });
-      } else if (o.type === "triangle" || o.type === "polygon") {
+      } else if (
+        o.type === "triangle" ||
+        o.type === "polygon" ||
+        o.type === "polyline"
+      ) {
         if (p <= 0) {
           o.clipPath = undefined;
         } else {
@@ -1506,8 +1510,25 @@ const buildEditor = ({
             top: 0,
           });
         }
+      } else if (o.type === "path") {
+        // Path a SOLI segmenti retti (M/L/H/V/Z — tipico di forme SVG
+        // importate): i vertici formano un poligono da smussare come gli
+        // altri. Le curve libere (matita: Q/C) non hanno angoli. (A10, 22/7)
+        const pts = straightPathPoints(o.path ?? []);
+        if (!pts) return;
+        if (p <= 0) {
+          o.clipPath = undefined;
+        } else {
+          const r = (Math.min(w, h) / 2) * (p / 100);
+          o.clipPath = new fabric.Path(roundedPolygonPath(pts, r), {
+            originX: "center",
+            originY: "center",
+            left: 0,
+            top: 0,
+          });
+        }
       } else {
-        return; // altre forme (path liberi): non supportato
+        return; // altre forme: niente angoli da smussare
       }
       o.shapeRoundPct = p;
       o.dirty = true;

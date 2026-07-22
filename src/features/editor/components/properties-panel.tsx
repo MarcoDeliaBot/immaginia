@@ -25,6 +25,7 @@ import {
   TextEffect,
 } from "@/features/editor/types";
 import { TEXT_EFFECTS } from "@/features/editor/utils/text-effects";
+import { straightPathPoints } from "@/features/editor/utils/round-corners";
 import { FRAMES, FrameName } from "@/features/editor/utils/frames";
 import { upscaleImage, MAX_SIDE } from "@/lib/upscale";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
@@ -240,7 +241,11 @@ export const PropertiesPanel = ({
     setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
 
-    if (editor && ["rect", "polygon", "triangle"].includes(selected.type ?? "")) {
+    if (
+      editor &&
+      (["rect", "polygon", "triangle", "polyline"].includes(selected.type ?? "") ||
+        (selected.type === "path" && !!straightPathPoints((selected as any).path ?? [])))
+    ) {
       setShapeRound(editor.getShapeRound());
     }
 
@@ -819,9 +824,12 @@ export const PropertiesPanel = ({
             </Section>
           )}
 
-          {/* ── Angoli arrotondati delle FORME (Marco 19/7): rettangoli,
-              triangoli e poligoni si smussano con lo slider ── */}
-          {["rect", "polygon", "triangle"].includes(selected.type ?? "") && (
+          {/* ── Angoli arrotondati delle FORME (Marco 19/7 + A10 22/7):
+              rettangoli, triangoli, poligoni, polilinee e path a segmenti
+              retti (forme SVG importate) si smussano con lo slider ── */}
+          {(["rect", "polygon", "triangle", "polyline"].includes(selected.type ?? "") ||
+            (selected.type === "path" &&
+              !!straightPathPoints((selected as any).path ?? []))) && (
             <div className="space-y-3" data-testid="shape-round">
               <AdjSlider
                 label={t("props.imgStyle.round")}

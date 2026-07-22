@@ -7,6 +7,14 @@
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ## 🧹 Bonifica + lista segnalazioni (22/7 notte, autonoma)
+- ✅ **[A10] Angoli arrotondati estesi a polilinee e path retti** — il
+  vecchio limite «altre forme (path liberi): non supportato» in
+  `setShapeRound` ora copre anche `polyline` e i `path` fatti di SOLI
+  segmenti retti (M/L/H/V/Z — forme SVG importate): nuovo helper
+  `straightPathPoints` in round-corners.ts, riuso di `roundedPolygonPath`.
+  Le curve libere (matita) restano correttamente escluse: lo slider non
+  compare nemmeno. Test `e2e/test-round-path.mjs` 6/6 + regressione
+  test-shapes 5/5. In suite editor-color.
 - ✅ **[A11] Endpoint fabbrica template** — nuovo file
   `src/app/api/[[...route]]/templates.ts` montato su `/api/templates`:
   `POST /api/templates/ingest` per n8n. Auth: `X-Admin-Key`=ADMIN_SETUP_KEY

@@ -14,6 +14,46 @@ export interface Pt {
 
 const f = (v: number) => Math.round(v * 100) / 100;
 
+// Vertici di un fabric.Path fatto SOLO di segmenti retti (comandi assoluti
+// M/L/H/V + Z, un unico sottotracciato): tipico delle forme importate da SVG.
+// Restituisce null se il path contiene curve (C/Q/A/S/T…), comandi relativi
+// o più sottotracciati — lì non ci sono "angoli" da smussare (22/7, A10).
+export const straightPathPoints = (cmds: unknown[]): Pt[] | null => {
+  if (!Array.isArray(cmds) || !cmds.length) return null;
+  const pts: Pt[] = [];
+  let started = false;
+  for (const raw of cmds) {
+    const c = raw as any[];
+    const op = String(c?.[0] ?? "");
+    if (op === "M") {
+      if (started) return null; // secondo sottotracciato
+      started = true;
+      pts.push({ x: Number(c[1]) || 0, y: Number(c[2]) || 0 });
+    } else if (op === "L") {
+      pts.push({ x: Number(c[1]) || 0, y: Number(c[2]) || 0 });
+    } else if (op === "H") {
+      const prev = pts[pts.length - 1];
+      if (!prev) return null;
+      pts.push({ x: Number(c[1]) || 0, y: prev.y });
+    } else if (op === "V") {
+      const prev = pts[pts.length - 1];
+      if (!prev) return null;
+      pts.push({ x: prev.x, y: Number(c[1]) || 0 });
+    } else if (op === "Z" || op === "z") {
+      // chiusura: niente coordinate
+    } else {
+      return null; // curve o comandi relativi
+    }
+  }
+  // se l'ultimo punto duplica il primo (path chiusi esplicitamente), via
+  if (pts.length >= 2) {
+    const a = pts[0];
+    const b = pts[pts.length - 1];
+    if (Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01) pts.pop();
+  }
+  return pts.length >= 3 ? pts : null;
+};
+
 export const roundedPolygonPath = (pts: Pt[], r: number): string => {
   const n = pts.length;
   if (n < 3) return "";
