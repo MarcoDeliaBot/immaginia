@@ -219,6 +219,21 @@ try {
     (await pg.locator('[data-testid="video-clip"]').count()) === beforeCount + 1,
     "duplicando una clip il totale aumenta di 1",
   );
+
+  // 13) APPLICA A TUTTE: un filtro impostato su una clip si estende a tutte
+  await pg.locator('[data-testid="video-clip"]').first().click();
+  await pg.locator('[data-testid="fx-sepia"]').click();
+  await pg.waitForSelector('[data-testid="fx-apply-all"]', { timeout: 8_000 });
+  await pg.locator('[data-testid="fx-apply-all"]').click();
+  await pg.waitForFunction(
+    () => {
+      const els = [...document.querySelectorAll('[data-testid="video-clip"]')];
+      return els.length > 1 && els.every((e) => e.getAttribute("data-filter") === "sepia");
+    },
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "'applica a tutte' mette lo stesso filtro su ogni clip");
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

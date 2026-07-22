@@ -1282,4 +1282,5 @@ export const it: Record<TranslationKey, string> = {
   "sc.delete": "Elimina selezione",
   "sc.nudge": "Sposta di 1 px",
   "sc.nudge10": "Sposta di 10 px",
+  "video.applyAll": "Applica a tutte le clip",
 };

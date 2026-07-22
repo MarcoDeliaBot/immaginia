@@ -1282,4 +1282,5 @@ export const be: Record<TranslationKey, string> = {
   "sc.delete": "Delete selection",
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
+  "video.applyAll": "Ужыць да ўсіх кліпаў",
 };

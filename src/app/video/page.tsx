@@ -460,6 +460,10 @@ export default function VideoStudioPage() {
   const updateClip = (id: string, patch: Partial<Clip>) => {
     setClips((prev) => prev.map((c) => (c.id === id ? { ...c, ...patch } : c)));
   };
+  // applica un filtro colore a TUTTE le clip (comodità stile CapCut)
+  const applyFilterToAll = (filterId: string) => {
+    setClips((prev) => prev.map((c) => ({ ...c, filter: filterId })));
+  };
   const removeClip = (id: string) => {
     setClips((prev) => prev.filter((c) => c.id !== id));
     mediaRef.current.delete(id);
@@ -1008,6 +1012,16 @@ export default function VideoStudioPage() {
                       </button>
                     ))}
                   </div>
+                  {clips.length > 1 && (
+                    <button
+                      type="button"
+                      data-testid="fx-apply-all"
+                      onClick={() => applyFilterToAll(sel.filter)}
+                      className="mt-1.5 text-[12px] font-medium text-primary hover:underline"
+                    >
+                      {t("video.applyAll")}
+                    </button>
+                  )}
                 </div>
 
                 {/* ── DISSOLVENZA (fade in/out) ── */}

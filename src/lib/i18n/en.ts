@@ -1281,6 +1281,7 @@ export const en = {
   "sc.delete": "Delete selection",
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
+  "video.applyAll": "Apply to all clips",
 } as const;
 
 export type TranslationKey = keyof typeof en;

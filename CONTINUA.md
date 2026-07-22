@@ -42,6 +42,8 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   `data-caption` sulla clip. Test esteso a 26/26.
 - ✅ **A7 · DUPLICA clip** — bottone copia nelle azioni rapide della clip: inserisce
   una copia (stessi effetti) subito dopo. Test esteso a 27/27.
+- ✅ **A8 · APPLICA FILTRO A TUTTE le clip** — link sotto i filtri (se >1 clip):
+  estende il filtro della clip selezionata a tutte. Test esteso a 28/28.
 - ✅ **B1 · PANNELLO SCORCIATOIE "?"** (editor) — `src/features/editor/help/
   shortcuts-help.tsx`, montato in editor.tsx. Componente isolato (portal): bottoncino
   fluttuante in basso a sinistra + tasto "?" per aprire, Esc/X per chiudere. Elenca
