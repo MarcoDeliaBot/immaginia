@@ -16,7 +16,17 @@
 
 ---
 
-## LEVA 1 — SEO dei template (il motore, si parte da qui) 🟡
+## LEVA 1 — SEO dei template (il motore, si parte da qui) 🟡 — ✅ BASE FATTA (22/7)
+
+> **Fatto (commit LEVA1):** `/modelli` indice (categorie + ricerca), `/modelli/[slug]`
+> categoria, `/modelli/[slug]/[template]` landing per singolo modello con H1
+> keyword, anteprima reale, CTA «Modifica gratis», FAQ, correlati. `app/sitemap.ts`
+> + `app/robots.ts` nativi. JSON-LD CreativeWork+FAQPage+BreadcrumbList+CollectionPage.
+> Dati da built-in + DB (`isTemplate`), categorie dedotte dal formato, ISR.
+> `POST /api/projects/from-template` apre l'editor col template. Test
+> `e2e/test-modelli.mjs` 20/20. ⬜ Prossimo: più categorie tematiche (menu, CV,
+> biglietti…) via tag; scala programmatica dei contenuti; submit sitemap a GSC.
+
 
 **Perché prima:** è così che Canva è cresciuta. Traffico organico **gratuito e
 infinito**: chi cerca "volantino gratis da modificare" su Google deve atterrare

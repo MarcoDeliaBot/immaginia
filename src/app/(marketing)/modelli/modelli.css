@@ -1,0 +1,228 @@
+/* Stili specifici delle pagine /modelli (LEVA 1 SEO). Riusa i token brand
+   di immaginia-landing.css; qui solo ciò che manca. */
+
+.mod-main {
+  min-height: 60vh;
+}
+
+/* breadcrumb */
+.mod-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-block: 22px 0;
+}
+.mod-crumbs a:hover {
+  color: var(--magia);
+}
+.mod-crumbs .sep {
+  color: var(--faint);
+}
+
+/* intestazione pagina */
+.mod-head {
+  padding-block: 26px 8px;
+  max-width: 62ch;
+}
+.mod-head h1 {
+  margin: 12px 0 16px;
+}
+.mod-head .lead {
+  max-width: 62ch;
+}
+
+/* griglia categorie (indice) */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-2);
+}
+.cat-card h2 {
+  font-size: 22px;
+}
+.cat-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.cat-card .cat-count {
+  margin-top: auto;
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--magia);
+}
+
+/* ricerca client */
+.mod-search {
+  width: 100%;
+  max-width: 480px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-2);
+  background: var(--surface);
+  font-size: 16px;
+  color: var(--fg);
+  outline: none;
+  box-shadow: var(--shadow-1);
+}
+.mod-search:focus {
+  border-color: var(--magia);
+}
+.mod-empty {
+  color: var(--muted);
+  font-size: 15px;
+  padding: 24px 0;
+}
+
+/* pagina template: due colonne (anteprima + azioni) */
+.tpl-detail {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 44px;
+  align-items: start;
+  padding-block: 8px 8px;
+}
+.tpl-preview {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: #f8f7fc;
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+}
+.tpl-preview img {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.tpl-actions .eyebrow {
+  margin-bottom: 10px;
+}
+.tpl-actions h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  margin-bottom: 14px;
+}
+.tpl-actions .lead {
+  margin-bottom: 22px;
+}
+.tpl-cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.tpl-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.tpl-why {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.tpl-why div {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+.tpl-why .ok {
+  color: #23a55a;
+  flex: none;
+  font-weight: 700;
+}
+
+/* FAQ */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+}
+.faq details {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 4px 18px;
+}
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 16px;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq details[open] summary {
+  color: var(--magia);
+}
+.faq p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* pro tag sulla card */
+.tpl .pro-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: var(--ink);
+  color: #ffd9a8;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .tpl-detail {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .tpl-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}

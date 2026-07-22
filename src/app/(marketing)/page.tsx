@@ -97,7 +97,7 @@ const renderTemplateSection = (
         <span class="eyebrow">Parti da un template vero</span>
         <h2 style="margin-top:14px;">${templates.count} modelli reali, gratuiti e modificabili.</h2>
       </div>
-      <a href="${destination}" class="btn btn-ghost btn-arrow">Usa un template</a>
+      <a href="/modelli" class="btn btn-ghost btn-arrow">Vedi tutti i modelli</a>
     </div>
     <div class="tpl-grid" data-testid="landing-real-templates">
       ${templates.items

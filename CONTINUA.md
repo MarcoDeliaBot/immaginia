@@ -6,6 +6,33 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🚀 LEVA 1 — SEO dei template (22/7, il motore di crescita)
+Prima leva di monetizzazione/crescita del PIANO-OPERATIVO: pagine indicizzabili
+per portare traffico organico gratis (come Canva). **Assorbe e chiude [A7]**.
+- ✅ **Catalogo** `src/features/templates/catalog.ts` (server, unstable_cache/ISR):
+  unisce built-in (10) + DB (`isTemplate` && `deletedAt` null), 4 categorie
+  dedotte dal formato (post-instagram / storie-e-reel / poster-e-volantini /
+  presentazioni-e-banner), slug accent-safe, thumb (built-in `/templates/*.png`,
+  dinamici via `/api/projects/template-previews/:id`). Resiliente a Neon down.
+- ✅ **Pagine** in `src/app/(marketing)/modelli/`: `page.tsx` indice (categorie +
+  ricerca client), `[slug]/page.tsx` categoria, `[slug]/[template]/page.tsx`
+  landing per singolo modello (H1 keyword, anteprima reale, CTA «Modifica
+  gratis», facts, «perché Immaginia», correlati, FAQ). Telaio `_chrome.tsx`
+  (header/footer/JsonLd), `_search.tsx` (ricerca), `modelli.css`. Italiano
+  statico + ISR (revalidate 300).
+- ✅ **SEO tecnico**: `app/sitemap.ts` (statiche + categorie + template, ISR 1h)
+  e `app/robots.ts` nativi Next; JSON-LD CollectionPage/CreativeWork/FAQPage/
+  BreadcrumbList. metadata + canonical + OG per pagina.
+- ✅ **Apri-da-template**: `POST /api/projects/from-template` (verifyAuth) crea
+  un progetto dal json del template (built-in o DB) senza portarlo sul client;
+  pulsante client `open-template-button.tsx` (loggato→editor, ospite→sign-up).
+- ✅ Link interno dalla landing: «Vedi tutti i modelli» → /modelli.
+- Test `e2e/test-modelli.mjs` **20/20** (indice/categoria/template + ricerca +
+  CTA + sitemap + robots + JSON-LD). Script `npm run test:e2e:modelli`.
+- ⬜ Prossimo (scala): categorie tematiche (menu, CV, biglietti da visita…) via
+  tag oltre al formato; generazione programmatica di più landing keyword;
+  invio sitemap a Google Search Console (azione di Marco).
+
 ## 🧹 Bonifica + lista segnalazioni (22/7 notte, autonoma)
 - ✅ **[A10] Angoli arrotondati estesi a polilinee e path retti** — il
   vecchio limite «altre forme (path liberi): non supportato» in

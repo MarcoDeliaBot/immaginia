@@ -7,6 +7,7 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
+import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 
 const app = new Hono()
   // Miniature dei soli template pubblicati. Se il DB contiene una data URL
@@ -79,6 +80,68 @@ const app = new Hono()
         );
 
       return c.json({ data });
+    },
+  )
+  // ── APRI EDITOR DA UN TEMPLATE (LEVA 1 SEO, 22/7) ────────────────────
+  // La CTA "Modifica gratis" delle pagine /modelli crea un nuovo progetto
+  // dal JSON del template (built-in o dinamico del DB) senza portarsi il
+  // json sul client, e restituisce l'id per navigare a /editor/:id.
+  .post(
+    "/from-template",
+    verifyAuth(),
+    zValidator("json", z.object({ templateId: z.string().min(1).max(100) })),
+    async (c) => {
+      const auth = c.get("authUser");
+      const userId = auth.token?.id;
+      if (!userId) return c.json({ error: "Unauthorized" }, 401);
+      const { templateId } = c.req.valid("json");
+
+      let src: { name: string; json: string; width: number; height: number } | null = null;
+      const builtin = BUILTIN_TEMPLATES.find((t) => t.id === templateId);
+      if (builtin) {
+        src = {
+          name: builtin.name,
+          json: builtin.json,
+          width: builtin.width,
+          height: builtin.height,
+        };
+      } else {
+        const rows = await db
+          .select({
+            name: projects.name,
+            json: projects.json,
+            width: projects.width,
+            height: projects.height,
+          })
+          .from(projects)
+          .where(
+            and(
+              eq(projects.id, templateId),
+              eq(projects.isTemplate, true),
+              isNull(projects.deletedAt),
+            ),
+          )
+          .limit(1);
+        if (rows[0]) src = rows[0];
+      }
+      if (!src) return c.json({ error: "template-not-found" }, 404);
+
+      const inserted = await db
+        .insert(projects)
+        .values({
+          name: src.name,
+          userId,
+          json: src.json,
+          width: src.width,
+          height: src.height,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        })
+        .returning({ id: projects.id });
+      const id = inserted[0]?.id;
+      if (!id) return c.json({ error: "unavailable" }, 503);
+      logActivity(userId, "template.use", templateId, src.name);
+      return c.json({ data: { id } });
     },
   )
   // Cestino (Fase 2b): sposta nel cestino / ripristina (soft-delete)

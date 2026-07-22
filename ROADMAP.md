@@ -1122,8 +1122,10 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
   multi-pagina ("1 di 9"), cartella visibile sulla card
 - ✅ **Filtro per tipo/formato** sulla lista (Post/Story/
   Presentazioni/Stampa — automatico, meglio di Canva)
-- ⬜ **Pagina Modelli navigabile**: categorie + ricerca dei
-  template (oggi sono solo una striscia in dashboard)
+- ✅ FATTO (22/7) **Pagina Modelli navigabile + SEO** (LEVA 1): `/modelli`
+  indice con categorie + ricerca, pagine categoria e pagine per singolo
+  template con H1 keyword, anteprima, CTA «Modifica gratis», FAQ, correlati;
+  sitemap.xml + robots.txt + JSON-LD. Test test-modelli.mjs 20/20.
 
 ### Magie AI (→ Fase 4)
 - #23 Gomma Magica · #76-V2 Livelli Magici · Magic Switch nostrano ·

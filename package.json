@@ -30,6 +30,7 @@
     "test:e2e:grid-guides": "node e2e/test-grid-guides.mjs",
     "test:e2e:admin": "node e2e/test-admin-manage.mjs",
     "test:e2e:ingest": "node e2e/test-ingest.mjs",
+    "test:e2e:modelli": "node e2e/test-modelli.mjs",
     "test:e2e:command-layer": "node e2e/test-command-layer.mjs",
     "test:e2e:mcp": "node e2e/test-mcp-server.mjs",
     "test:mcp-contract": "tsx e2e/test-mcp-contract.ts",
