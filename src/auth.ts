@@ -90,7 +90,36 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           // DB momentaneamente giù: la sessione resta con i valori precedenti.
         }
       }
+      // ── INCIDENTE 494 (22/7): il token JWT viaggia nei COOKIE a ogni
+      // richiesta. L'avatar del profilo è una data-URL base64 (decine di KB):
+      // se finisce qui dentro, il cookie sfonda il limite header di Vercel e
+      // TUTTO il sito risponde 494 REQUEST_HEADER_TOO_LARGE per quell'utente,
+      // a ogni login. Nel token restano solo dati piccoli; l'immagine la
+      // serve GET /api/users/me (la navbar la carica da lì). ──
+      const pic = token.picture;
+      if (typeof pic === "string" && (pic.startsWith("data:") || pic.length > 600)) {
+        token.picture = null;
+      }
       return token;
+    },
+    redirect({ url, baseUrl }) {
+      // Atterraggio SEMPRE sull'host canonico www: se AUTH_URL (o un link)
+      // punta all'apex, il post-login sbatterebbe sull'apex (e, con cookie
+      // sporchi, sul 494) prima del redirect 308. Normalizziamo alla fonte.
+      try {
+        const target = new URL(url, baseUrl);
+        if (target.hostname === "immaginia.com") {
+          target.hostname = "www.immaginia.com";
+        }
+        const base = new URL(baseUrl);
+        const allowed =
+          target.hostname === base.hostname ||
+          target.hostname === "www.immaginia.com" ||
+          target.hostname === `www.${base.hostname}`;
+        return allowed ? target.toString() : baseUrl;
+      } catch {
+        return baseUrl;
+      }
     },
   },
   trustHost: true,

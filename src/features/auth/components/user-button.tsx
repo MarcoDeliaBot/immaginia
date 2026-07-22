@@ -40,6 +40,22 @@ export const UserButton = () => {
   });
   const isAdmin = me?.role === "admin" || me?.role === "superuser";
 
+  // L'avatar NON vive più nel cookie di sessione (una data-URL base64 lì
+  // dentro faceva esplodere gli header → 494, incidente 22/7): lo si carica
+  // dal profilo via API, con fallback all'immagine di sessione (OAuth) e poi
+  // all'iniziale del nome.
+  const { data: profile } = useQuery<{ image?: string | null }>({
+    queryKey: ["users-me-avatar"],
+    queryFn: async () => {
+      const r = await fetch("/api/users/me");
+      if (!r.ok) return {};
+      const j = await r.json().catch(() => ({}));
+      return { image: j?.data?.image ?? null };
+    },
+    staleTime: 5 * 60_000,
+    enabled: session.status === "authenticated",
+  });
+
   const onClick = () => {
     if (shouldBlock) {
       triggerPaywall();
@@ -58,7 +74,7 @@ export const UserButton = () => {
   }
 
   const name = session.data.user?.name || session.data.user?.email || "?";
-  const imageUrl = session.data?.user?.image;
+  const imageUrl = profile?.image || session.data?.user?.image;
 
   return (
     <DropdownMenu modal={false}>
