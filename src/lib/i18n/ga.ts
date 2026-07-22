@@ -1291,4 +1291,5 @@ export const ga: Record<TranslationKey, string> = {
   "settings.spellcheck.on": "Spell check on",
   "settings.spellcheck.off": "Spell check off",
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
+  "ctx.addWord": "Cuir «{word}» leis an bhfoclóir",
 };

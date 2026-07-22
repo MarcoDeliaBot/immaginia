@@ -37,7 +37,7 @@ try {
   check(fs >= 15, `il titolo di sezione è più grande (${fs}px ≥ 15)`);
 
   // le sezioni chiave esistono
-  for (const id of ["posSize", "align", "rotation", "fill", "border"]) {
+  for (const id of ["posSize", "align", "rotation", "fill", "border", "opacity"]) {
     check((await pg.locator(`[data-testid="sec-${id}"]`).count()) >= 1, `sezione comprimibile presente: ${id}`);
   }
 

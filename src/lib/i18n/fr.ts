@@ -1288,4 +1288,5 @@ export const fr: Record<TranslationKey, string> = {
   "settings.spellcheck.on": "Correcteur activé",
   "settings.spellcheck.off": "Correcteur désactivé",
   "settings.spellcheck.desc": "Souligne en rouge les fautes. Désactivez-le pour masquer les vaguelettes rouges.",
+  "ctx.addWord": "Ajouter «{word}» au dictionnaire",
 };

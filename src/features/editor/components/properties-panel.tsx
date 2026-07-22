@@ -682,9 +682,9 @@ export const PropertiesPanel = ({
             <BorderSection editor={editor} selected={selected} />
           )}
 
-          <div className="space-y-2">
+          <Section id="opacity" title={t("toolbar.opacity")}>
             <SliderField
-              label={t("toolbar.opacity")}
+              label=""
               value={opacity}
               min={0}
               max={100}
@@ -695,7 +695,7 @@ export const PropertiesPanel = ({
                 editor?.changeOpacity(v / 100);
               }}
             />
-          </div>
+          </Section>
 
           {/* Vale per qualunque elemento, non soltanto per le immagini: può
               restare sul canvas come variante/guida senza finire nel file. */}

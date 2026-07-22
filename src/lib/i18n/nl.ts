@@ -1291,4 +1291,5 @@ export const nl: Record<TranslationKey, string> = {
   "settings.spellcheck.on": "Spellingcontrole aan",
   "settings.spellcheck.off": "Spellingcontrole uit",
   "settings.spellcheck.desc": "Onderstreept fouten in het rood. Zet uit om de rode golfjes te verbergen.",
+  "ctx.addWord": "«{word}» aan woordenboek toevoegen",
 };

@@ -100,6 +100,13 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   disattivandolo pulisce `__misspells` e nasconde le ondine rosse; getSpellFixes
   e scanObject rispettano il flag. Icona SpellCheck.
 
+- ✅ **Opacità → sezione comprimibile** (Marco 22/7: "come mai è rimasta fuori?"):
+  era uno SliderField senza titolo → ora `Section id="opacity"`. props-collapse 11/11.
+- ✅ **Aggiungi al dizionario** (Marco 22/7): tasto destro su una parola segnalata →
+  "Aggiungi «parola» al dizionario". `spell-engine`: `customWords` in localStorage
+  (`immaginia.dict.custom`, forma senza accenti), `check()` le include, `addCustomWord`
+  + `getMisspelledWords`. Menu contesto `ctx-add-word`. Test spell 5/5.
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

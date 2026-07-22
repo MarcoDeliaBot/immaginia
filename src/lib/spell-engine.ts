@@ -56,6 +56,21 @@ let spellEnabled = (() => {
 })();
 export const isSpellEnabled = () => spellEnabled;
 
+// Parole aggiunte dall'utente ("Aggiungi al dizionario", Marco 22/7), persistite.
+// Salvate nella forma "nuda" (senza accenti, minuscola) per coerenza col dizionario.
+const CUSTOM_KEY = "immaginia.dict.custom";
+const bareForm = (w: string) => stripDiacritics(w.toLowerCase());
+const loadCustom = (): Set<string> => {
+  try {
+    const arr = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]");
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+};
+let customWords = loadCustom();
+export const getCustomWords = () => [...customWords];
+
 /** Suggerimenti "alla Norvig": tutte le varianti a distanza 1 presenti nel Set. */
 function edits1InSet(word: string, set: { has(w: string): boolean }, max = 5): string[] {
   const out: string[] = [];
@@ -116,6 +131,7 @@ export async function getSpellers(): Promise<Spellers> {
         // (così "qualità", "città", "perché" NON risultano errori)
         const bare = stripDiacritics(lw);
         return (
+          customWords.has(bare) ||
           itMap.has(w) ||
           itMap.has(lw) ||
           itMap.has(bare) ||
@@ -231,6 +247,36 @@ export function setSpellEnabled(canvas: any, on: boolean) {
     });
   }
   canvas?.requestRenderAll?.();
+}
+
+/** Aggiunge una parola al dizionario personale e ri-scansiona (Marco 22/7). */
+export function addCustomWord(canvas: any, word: string) {
+  const bare = bareForm(word);
+  if (!bare) return;
+  customWords.add(bare);
+  try {
+    localStorage.setItem(CUSTOM_KEY, JSON.stringify([...customWords]));
+  } catch {}
+  const objs = canvas?.getObjects?.() ?? [];
+  if (spellersReady) objs.forEach((o: any) => scanObject(o, spellersReady!));
+  canvas?.requestRenderAll?.();
+}
+
+/** Parole segnalate come errate nell'oggetto (per "Aggiungi al dizionario"). */
+export function getMisspelledWords(o: any, max = 5): string[] {
+  const miss: Misspell[] = o?.__misspells;
+  if (!spellEnabled || !miss?.length) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const m of miss) {
+    const k = m.word.toLowerCase();
+    if (!seen.has(k)) {
+      seen.add(k);
+      out.push(m.word);
+    }
+    if (out.length >= max) break;
+  }
+  return out;
 }
 
 /** Correzioni disponibili per l'oggetto (per il menu del tasto destro). */

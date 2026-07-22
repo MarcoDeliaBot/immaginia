@@ -16,6 +16,7 @@ import {
   ArrowDownToLine,
   ArrowUp,
   ArrowUpToLine,
+  BookPlus,
   Clipboard,
   Copy,
   Crop,
@@ -35,7 +36,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { Editor } from "@/features/editor/types";
 import { useI18n } from "@/lib/i18n";
-import { getSpellFixes, applySpellFix } from "@/lib/spell-engine";
+import { getSpellFixes, applySpellFix, getMisspelledWords, addCustomWord } from "@/lib/spell-engine";
 
 interface EditorContextMenuProps {
   editor: Editor | undefined;
@@ -131,6 +132,7 @@ export const EditorContextMenu = ({
   // dal canvas: qui si legge in sincrono, se non è pronto la sezione manca)
   const spellTarget = editor?.canvas?.getActiveObject?.() as any;
   const spellFixes = hasTarget && spellTarget ? getSpellFixes(spellTarget, 3) : [];
+  const spellWords = hasTarget && spellTarget ? getMisspelledWords(spellTarget, 4) : [];
 
   return (
     <div
@@ -142,7 +144,7 @@ export const EditorContextMenu = ({
     >
       {hasTarget ? (
         <>
-          {spellFixes.length > 0 && (
+          {(spellFixes.length > 0 || spellWords.length > 0) && (
             <>
               <div className="px-3.5 pt-1.5 pb-1 text-[13px] font-medium text-rose-600">
                 {t("ctx.spell")}
@@ -167,6 +169,24 @@ export const EditorContextMenu = ({
                   <span className="text-slate-400">→</span>
                   <span className="font-medium text-slate-800 truncate">
                     {f.suggestion}
+                  </span>
+                </button>
+              ))}
+              {spellWords.map((w) => (
+                <button
+                  key={`add-${w}`}
+                  type="button"
+                  data-testid="ctx-add-word"
+                  onClick={() =>
+                    run(() => {
+                      if (editor?.canvas) addCustomWord(editor.canvas, w);
+                    })
+                  }
+                  className="w-full flex items-center gap-2.5 px-3.5 h-11 text-[15px] rounded-lg hover:bg-slate-100 transition text-left"
+                >
+                  <BookPlus className="size-4 shrink-0 text-slate-500" />
+                  <span className="truncate text-slate-700">
+                    {t("ctx.addWord", { word: w })}
                   </span>
                 </button>
               ))}

@@ -1291,4 +1291,5 @@ export const de: Record<TranslationKey, string> = {
   "settings.spellcheck.on": "Rechtschreibprüfung an",
   "settings.spellcheck.off": "Rechtschreibprüfung aus",
   "settings.spellcheck.desc": "Unterstreicht Fehler rot. Zum Ausblenden der roten Wellen deaktivieren.",
+  "ctx.addWord": "«{word}» zum Wörterbuch hinzufügen",
 };
