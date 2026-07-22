@@ -1293,4 +1293,9 @@ export const it: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Sottolinea in rosso le parole con errori. Disattivalo per nascondere le ondine rosse.",
   "ctx.addWord": "Aggiungi «{word}» al dizionario",
   "settings.sheet": "Dimensioni foglio",
+  "props.linkA11y": "Link e accessibilità",
+  "props.link": "Link (URL)",
+  "props.altText": "Testo alternativo",
+  "props.altText.ph": "Descrivi l'elemento (screen reader, SEO)",
+  "props.linkA11y.help": "Il link rende l'elemento cliccabile negli export interattivi; il testo alternativo lo descrive per gli screen reader.",
 };

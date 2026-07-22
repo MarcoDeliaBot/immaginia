@@ -1293,4 +1293,9 @@ export const sv: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
   "ctx.addWord": "Lägg till «{word}» i ordlistan",
   "settings.sheet": "Sheet size",
+  "props.linkA11y": "Link & accessibility",
+  "props.link": "Link (URL)",
+  "props.altText": "Alt text",
+  "props.altText.ph": "Describe the element (screen readers, SEO)",
+  "props.linkA11y.help": "The link makes the element clickable in interactive exports; the alt text describes it for screen readers.",
 };

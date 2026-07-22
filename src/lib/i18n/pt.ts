@@ -1293,4 +1293,9 @@ export const pt: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Sublinha em vermelho os erros. Desative para ocultar as linhas vermelhas.",
   "ctx.addWord": "Adicionar «{word}» ao dicionário",
   "settings.sheet": "Tamanho da folha",
+  "props.linkA11y": "Link e acessibilidade",
+  "props.link": "Link (URL)",
+  "props.altText": "Texto alternativo",
+  "props.altText.ph": "Descreva o elemento (leitores de tela, SEO)",
+  "props.linkA11y.help": "O link torna o elemento clicável em exportações interativas; o texto alternativo o descreve para leitores de tela.",
 };

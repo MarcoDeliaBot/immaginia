@@ -1290,4 +1290,9 @@ export const fr: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Souligne en rouge les fautes. Désactivez-le pour masquer les vaguelettes rouges.",
   "ctx.addWord": "Ajouter «{word}» au dictionnaire",
   "settings.sheet": "Taille de la feuille",
+  "props.linkA11y": "Lien et accessibilité",
+  "props.link": "Lien (URL)",
+  "props.altText": "Texte alternatif",
+  "props.altText.ph": "Décrivez l'élément (lecteurs d'écran, SEO)",
+  "props.linkA11y.help": "Le lien rend l'élément cliquable dans les exports interactifs ; le texte alternatif le décrit pour les lecteurs d'écran.",
 };

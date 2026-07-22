@@ -1293,4 +1293,9 @@ export const es: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Subraya en rojo las palabras mal escritas. Desactívalo para ocultar las líneas rojas.",
   "ctx.addWord": "Añadir «{word}» al diccionario",
   "settings.sheet": "Tamaño de la hoja",
+  "props.linkA11y": "Enlace y accesibilidad",
+  "props.link": "Enlace (URL)",
+  "props.altText": "Texto alternativo",
+  "props.altText.ph": "Describe el elemento (lectores de pantalla, SEO)",
+  "props.linkA11y.help": "El enlace hace que el elemento sea clicable en exportaciones interactivas; el texto alternativo lo describe para lectores de pantalla.",
 };

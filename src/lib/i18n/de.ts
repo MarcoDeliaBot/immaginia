@@ -1293,4 +1293,9 @@ export const de: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Unterstreicht Fehler rot. Zum Ausblenden der roten Wellen deaktivieren.",
   "ctx.addWord": "«{word}» zum Wörterbuch hinzufügen",
   "settings.sheet": "Blattgröße",
+  "props.linkA11y": "Link & Barrierefreiheit",
+  "props.link": "Link (URL)",
+  "props.altText": "Alternativtext",
+  "props.altText.ph": "Beschreibe das Element (Screenreader, SEO)",
+  "props.linkA11y.help": "Der Link macht das Element in interaktiven Exporten anklickbar; der Alternativtext beschreibt es für Screenreader.",
 };

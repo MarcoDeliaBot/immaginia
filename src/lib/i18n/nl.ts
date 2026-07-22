@@ -1293,4 +1293,9 @@ export const nl: Record<TranslationKey, string> = {
   "settings.spellcheck.desc": "Onderstreept fouten in het rood. Zet uit om de rode golfjes te verbergen.",
   "ctx.addWord": "«{word}» aan woordenboek toevoegen",
   "settings.sheet": "Bladgrootte",
+  "props.linkA11y": "Link en toegankelijkheid",
+  "props.link": "Link (URL)",
+  "props.altText": "Alt-tekst",
+  "props.altText.ph": "Beschrijf het element (schermlezers, SEO)",
+  "props.linkA11y.help": "De link maakt het element klikbaar in interactieve exports; de alt-tekst beschrijft het voor schermlezers.",
 };

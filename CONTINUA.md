@@ -6,6 +6,21 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Segnalazioni risolte in autonomia (notte 22→23/7)
+Marco: «se segnali qualcosa, te lo segni e lo risolvi da solo, non chiedermi».
+Ricognizione di TUTTE le segnalazioni aperte nei doc/codice → risolte una a una
+(ognuna con tsc + build + Playwright + commit + push):
+- ✅ **Superuser sbloccato** — `GET /api/admin/whoami` (diagnosi trasparente:
+  email, ruolo reale nel DB, chiave valida) + `GET /api/admin/claim-superuser`
+  (auto-promozione SICURA: solo l'email in `SUPERUSER_EMAIL`, oppure bootstrap
+  finché nessun superuser esiste; NESSUNA email hardcoded) + banner nel pannello
+  con diagnosi e bottone «Attiva superuser». Risolve «Serve il ruolo superuser».
+- ✅ **Alt text + Link su elemento** (ROADMAP: «c'è linkData nel formato, manca
+  la UI») — nuova sezione «Link e accessibilità» nel pannello proprietà: campo
+  Link (URL) + Testo alternativo, salvati su `linkData`/`altText`; aggiunto
+  `altText` a `JSON_KEYS` così sopravvive al salvataggio. i18n ×32. Test
+  `e2e/test-link-alt.mjs` 6/6.
+
 ## Cos'è
 **Immaginia** (immaginia.vercel.app → futuro immaginia.com): editor grafico web
 gratuito. Canva per facilità + strumenti Photoshop/GIMP + AI integrata.

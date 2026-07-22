@@ -42,6 +42,7 @@ export const JSON_KEYS = [
   "selectable",
   "hasControls",
   "linkData",
+  "altText",
   "editable",
   "extensionType",
   "extension",

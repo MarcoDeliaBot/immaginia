@@ -149,6 +149,9 @@ export const PropertiesPanel = ({
   const [opacity, setOpacity] = useState(100);
   const [showInExport, setShowInExport] = useState(true);
   const [angle, setAngle] = useState("0");
+  // Link + testo alternativo (accessibilità) sull'elemento (Marco 22/7)
+  const [link, setLink] = useState("");
+  const [alt, setAlt] = useState("");
 
   // ritocco foto (#59): valori slider -100..100 (mappati sui filtri Fabric)
   const [adj, setAdj] = useState({ b: 0, c: 0, s: 0, h: 0, bl: 0 });
@@ -232,6 +235,8 @@ export const PropertiesPanel = ({
     setOpacity(Math.round((selected.opacity ?? 1) * 100));
     setShowInExport(editor?.getShowInExport() ?? true);
     setAngle(String(Math.round(selected.angle ?? 0)));
+    setLink(String((selected as any).linkData ?? ""));
+    setAlt(String((selected as any).altText ?? ""));
     setFillPickerOpen(false); // cambio oggetto → richiudi il picker
     setUpMsg("");
 
@@ -328,6 +333,18 @@ export const PropertiesPanel = ({
   // salva in cronologia a fine gesto (slider rilasciato)
   const commit = () => {
     editor?.canvas.fire("object:modified", {});
+  };
+
+  // Link + testo alternativo: dati non visivi, si persistono con object:modified
+  const applyLink = () => {
+    if (!selected) return;
+    (selected as any).set({ linkData: link.trim() || undefined });
+    commit();
+  };
+  const applyAlt = () => {
+    if (!selected) return;
+    (selected as any).set({ altText: alt.trim() || undefined });
+    commit();
   };
 
   const changeAdj = (key: keyof typeof adj, v: number) => {
@@ -681,6 +698,38 @@ export const PropertiesPanel = ({
           {!isText(selected.type) && selected.type !== "image" && (
             <BorderSection editor={editor} selected={selected} />
           )}
+
+          <Section id="linkA11y" title={t("props.linkA11y")}>
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-slate-600">{t("props.link")}</label>
+              <Input
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                onBlur={applyLink}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                }}
+                placeholder="https://…"
+                data-testid="prop-link"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-[13px] font-medium text-slate-600">{t("props.altText")}</label>
+              <Input
+                value={alt}
+                onChange={(e) => setAlt(e.target.value)}
+                onBlur={applyAlt}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                }}
+                placeholder={t("props.altText.ph")}
+                data-testid="prop-alt"
+              />
+            </div>
+            <p className="text-[12px] leading-relaxed text-muted-foreground">
+              {t("props.linkA11y.help")}
+            </p>
+          </Section>
 
           <Section id="opacity" title={t("toolbar.opacity")}>
             <SliderField
