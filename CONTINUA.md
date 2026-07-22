@@ -6,6 +6,25 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🐛 BUG CRITICO RISOLTO 22/7 notte — «Serve il ruolo superuser» col ruolo GIUSTO
+Dopo il claim (DB: role=superuser CONFERMATO da {"ok":true}), le mutation
+admin rispondevano ancora 401. CAUSA (provata con repro minima):
+`getAuthUser` di @hono/auth-js RICOSTRUISCE la Request (`new Request(url,
+req)`); su una POST il cui body è già stato consumato da `zValidator("json")`
+il runtime lancia «body disturbed or locked» → roleOf catch → null → 401.
+Le GET (whoami/claim, senza body) funzionavano: per questo "GET ti vede,
+POST no". Colpiva TUTTE le mutation admin con body JSON: crea utente,
+set-role, PATCH manage-templates, risposte ticket.
+✅ FIX: middleware `.use("*")` in testa ad admin.ts che cattura l'identità
+A BODY INTATTO in `c.set("authUser")` + helper `authOf(c)` usato da roleOf e
+da tutte le rotte (mai più getAuthUser diretto dopo i validatori). 401 di
+/users ora distingue reason no-session|not-superuser (UI mostra il motivo).
+VERIFICA e2e con cookie di sessione FIRMATO in locale: GET whoami estrae
+l'id; POST /users con body → reason "not-superuser" (= sessione VISTA dopo
+il fix); senza cookie → "no-session". Regressione admin-manage 17/17.
+REGOLA per il futuro: nelle rotte Hono, MAI chiamare getAuthUser dopo un
+zValidator("json") — usare la cache authUser del middleware.
+
 ## 🚨 INCIDENTE PRODUZIONE 22/7 sera — CAUSA RADICE TROVATA
 **Il 494 era l'AVATAR**: il profilo salva l'avatar come data-URL base64 in
 `user.image` (users.ts PATCH /me); il callback jwt lo infilava nel token →

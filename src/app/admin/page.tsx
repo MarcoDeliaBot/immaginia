@@ -439,7 +439,9 @@ const AdminPage = () => {
           j.error === "email-in-use"
             ? "Email già in uso."
             : j.error === "Unauthorized"
-              ? "Serve il ruolo superuser."
+              ? j.reason === "no-session"
+                ? "Il server non vede la tua sessione: rifai il login e riprova."
+                : "Serve il ruolo superuser."
               : "Errore: riprova.";
         setNuMsg({ ok: false, text: m });
       }

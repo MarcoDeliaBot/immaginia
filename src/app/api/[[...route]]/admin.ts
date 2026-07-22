@@ -40,10 +40,22 @@ const hasSetupKey = (c: any): boolean => {
   return Boolean(expected && provided && provided === expected);
 };
 
+// Identità dalla cache del middleware (catturata a body intatto). Il
+// fallback diretto resta per sicurezza, ma senza mai propagare l'eccezione.
+const authOf = async (c: any) => {
+  const cached = c.get("authUser");
+  if (cached !== undefined) return cached;
+  try {
+    return await getAuthUser(c);
+  } catch {
+    return null;
+  }
+};
+
 // ruolo dell'utente in sessione (null se non loggato / colonna assente)
 const roleOf = async (c: any): Promise<string | null> => {
   try {
-    const auth = await getAuthUser(c);
+    const auth = await authOf(c);
     const id = (auth as any)?.token?.id;
     if (!id) return null;
     const r: any = await db.execute(
@@ -70,6 +82,22 @@ const allowSuper = async (c: any): Promise<boolean> => {
 };
 
 const app = new Hono()
+  // ── IDENTITÀ CATTURATA SUBITO, a body ancora intatto (fix 22/7).
+  // Bug trovato: getAuthUser RICOSTRUISCE la Request; su una POST il cui
+  // body è già stato consumato da zValidator("json") il runtime lancia
+  // ("body disturbed or locked") → roleOf tornava null e OGNI mutation
+  // admin rispondeva 401 anche al superuser vero. Questo middleware gira
+  // PRIMA dei validatori, quindi il body non è ancora stato letto. ──
+  .use("*", async (c, next) => {
+    let auth: unknown = null;
+    try {
+      auth = await getAuthUser(c);
+    } catch {
+      auth = null;
+    }
+    (c as any).set("authUser", auth);
+    await next();
+  })
   .get("/migrate", async (c) => {
     if (!hasSetupKey(c)) {
       return c.json({ error: "Unauthorized" }, 401);
@@ -551,7 +579,7 @@ const app = new Hono()
   // capire al volo perché un'azione è bloccata (Marco 22/7).
   .get("/whoami", async (c) => {
     try {
-      const auth = await getAuthUser(c);
+      const auth = await authOf(c);
       const id = (auth as any)?.token?.id as string | undefined;
       let email: string | null = null;
       let role: string | null = null;
@@ -583,7 +611,7 @@ const app = new Hono()
       .split(/[,\s]+/)
       .filter(Boolean);
     try {
-      const auth = await getAuthUser(c);
+      const auth = await authOf(c);
       const id = (auth as any)?.token?.id as string | undefined;
       if (!id) return c.json({ ok: false, error: "no-session" }, 401);
       const r: any = await db.execute(
@@ -620,7 +648,7 @@ const app = new Hono()
     async (c) => {
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
-      const auth = await getAuthUser(c);
+      const auth = await authOf(c);
       const userId = (auth as any)?.token?.id as string | undefined;
       if (!userId && !hasSetupKey(c)) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -661,7 +689,7 @@ const app = new Hono()
     async (c) => {
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
-      const auth = await getAuthUser(c);
+      const auth = await authOf(c);
       const userId = (auth as any)?.token?.id as string | undefined;
       if (!userId && !hasSetupKey(c)) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -1025,7 +1053,7 @@ const app = new Hono()
 
         let actorId: string | null = null;
         try {
-          const auth = await getAuthUser(c);
+          const auth = await authOf(c);
           actorId = (auth as any)?.token?.id ?? null;
         } catch {}
         const now = new Date();
@@ -1127,7 +1155,15 @@ const app = new Hono()
       }),
     ),
     async (c) => {
-      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+      if (!(await allowSuper(c))) {
+        // diagnosi precisa: sessione non vista ≠ ruolo insufficiente
+        const auth = await authOf(c);
+        const id = (auth as any)?.token?.id;
+        return c.json(
+          { error: "Unauthorized", reason: id ? "not-superuser" : "no-session" },
+          401,
+        );
+      }
       const { name, email: rawEmail, password, role } = c.req.valid("json");
       const email = rawEmail.trim().toLowerCase();
       try {
