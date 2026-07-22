@@ -9,6 +9,7 @@ import {
   FileText,
   Instagram,
   Loader2,
+  Plus,
   Presentation,
   RectangleVertical,
   Search,
@@ -18,6 +19,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import { useCreateProject } from "@/features/projects/api/use-create-project";
+import { searchFormats, type DesignFormat } from "@/features/projects/formats";
 import { useI18n, TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 
@@ -49,17 +51,25 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
   const mutation = useCreateProject();
   const [creating, setCreating] = useState<string | null>(null);
 
-  const create = (preset: Preset) => {
+  const createDesign = (name: string, w: number, h: number, id: string) => {
     if (mutation.isPending) return;
-    setCreating(preset.key);
+    setCreating(id);
     mutation.mutate(
-      { name: t("dash.untitled"), json: "", width: preset.w, height: preset.h },
+      { name, json: "", width: w, height: h },
       {
         onSuccess: ({ data }) => router.push(`/editor/${data.id}`),
         onError: () => setCreating(null),
       },
     );
   };
+  const create = (preset: Preset) =>
+    createDesign(t("dash.untitled"), preset.w, preset.h, preset.key);
+  const createFormat = (f: DesignFormat) =>
+    createDesign(t(f.key), f.w, f.h, f.key);
+
+  // "Crea qualsiasi design": cercando un formato (biglietto, CV, YouTube…)
+  // compaiono i formati pronti da creare con un clic.
+  const formatMatches = searchFormats(search, t);
 
   return (
     <div className="rounded-2xl overflow-hidden grad-magia relative">
@@ -77,6 +87,47 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
             data-testid="dash-search"
           />
         </div>
+
+        {/* Risultati "Crea qualsiasi design": formati che corrispondono alla
+            ricerca, pronti da creare. (I progetti trovati restano sotto.) */}
+        {formatMatches.length > 0 && (
+          <div
+            className="mt-4 w-full max-w-xl rounded-2xl bg-white shadow-lg p-3 text-left"
+            data-testid="format-results"
+          >
+            <p className="px-2 pb-2 text-xs font-medium text-muted-foreground">
+              {t("dash.formats.title")}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              {formatMatches.map((f) => (
+                <button
+                  key={f.key}
+                  type="button"
+                  data-testid="format-result"
+                  onClick={() => createFormat(f)}
+                  className="flex items-center gap-3 rounded-xl px-3 py-2 text-left transition hover:bg-slate-50"
+                >
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    {creating === f.key ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <Plus className="size-4" />
+                    )}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block truncate text-[14px] font-medium text-slate-800">
+                      {t(f.key)}
+                    </span>
+                    <span className="block text-[12px] tabular-nums text-muted-foreground">
+                      {f.w} × {f.h} px
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* scorciatoie formato: un clic = editor già del formato giusto */}
         <div className="mt-7 flex flex-wrap justify-center gap-4 md:gap-6" data-testid="dash-presets">
           {PRESETS.map((p) => (

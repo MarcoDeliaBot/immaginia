@@ -808,7 +808,9 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
 - ⬜ **Pannello SFONDI dedicato**: tab Foto (le nostre /api/images) /
   Colori (palette + picker), "sfondi recenti", foto "di tendenza";
   "usa come sfondo" = immagine a cover dietro a tutto (o fill colore).
-- ⬜ Home dashboard con RICERCA dei formati ("Crea qualsiasi design").
+- ✅ FATTO (22/7) Home dashboard con RICERCA dei formati ("Crea qualsiasi
+  design"): cercando un formato (biglietto da visita, CV, YouTube, menu…)
+  compaiono 20 formati pronti da creare con un clic. Test 8/8.
 - 📋 Osservati e già nostri: badge gradi rotazione ✓, stato salvataggio
   in navbar ✓, zoom % in basso ✓, "Pagine · N" ✓.
 

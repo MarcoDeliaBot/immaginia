@@ -6,6 +6,19 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🔎 [A6] "Crea qualsiasi design" — ricerca formati in dashboard (22/7)
+La barra di ricerca dell'hero dashboard ora, oltre a filtrare i progetti,
+suggerisce i FORMATI di creazione: cercando "biglietto da visita", "CV",
+"YouTube", "menu", "invito"… compaiono fino a 8 formati pronti (nome + misura)
+da creare con un clic (progetto già nominato come il formato).
+- `src/features/projects/formats.ts`: catalogo di 20 formati (chiave i18n +
+  w/h + parole chiave extra accent-insensitive) + `searchFormats(q, t)`.
+- `src/app/(dashboard)/hero.tsx`: pannello risultati sotto la ricerca (solo
+  se ci sono match; a query vuota restano le 6 scorciatoie). 21 chiavi i18n
+  `format.*` + `dash.formats.title` ×32 (en+it, fallback en per le altre).
+- Test `e2e/test-format-search.mjs` **8/8** (su /dev/dashboard-preview).
+  Script `npm run test:e2e:format-search`.
+
 ## 🚀 LEVA 1 — SEO dei template (22/7, il motore di crescita)
 Prima leva di monetizzazione/crescita del PIANO-OPERATIVO: pagine indicizzabili
 per portare traffico organico gratis (come Canva). **Assorbe e chiude [A7]**.
