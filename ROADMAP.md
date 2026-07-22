@@ -411,12 +411,18 @@ lingue. **1ª ondata FATTA e verificata**: ES FR DE PT NL ritradotte per intero
 automatica — copertura totale, placeholder `{n}`/`{query}` integri, nessun
 vuoto — e revisione a campione a mano). I residui "== inglese" sono termini
 identici legittimi (QR, PDF, PowerPoint, Magic Switch, endonimi English/
-Italiano, prestiti come Text/Format/Sticker in tedesco). ✅ **2ª ondata FATTA**:
-PL RU UK RO EL CS SV ritradotte per intero (333-365 chiavi), stesso metodo →
-**14 lingue COMPLETE** (en it es fr de pt nl pl ru uk ro el cs sv): coperta la
-base europea maggiore + russo. ⬜ Restano 18 lingue a bassa risorsa (be bg ca
-da eu et fi ga hr hu is lt lv mt no sk sl sq) in fallback inglese (corretto)
-finché non c'è revisione madrelingua — meglio inglese giusto che traduzioni cieche.
+Italiano, prestiti come Text/Format/Sticker in tedesco). ✅✅ **COMPLETATO (22/7)**:
+tutte e 3 le ondate fatte — PL RU UK RO EL CS SV (2ª) + DA NO FI HU BG SK HR SL
+CA (3ª/A) + ET LV LT EU MT GA IS BE SQ (3ª/B). **TUTTE le 32 lingue ora
+COMPLETE** (en it + 30 ritradotte): la media di chiavi non tradotte è passata
+da 324 a 24 per lingua, e i residui sono identità legittime (marchi/formati/
+endonimi/prestiti). Ogni ondata: sub-agente localizzatore per lingua →
+validazione automatica (copertura totale, placeholder integri, zero vuoti) →
+merge in-place → tsc pulito (`Record<TranslationKey>` garantisce le 1228 chiavi).
+Nota onestà: it/es/fr/de/pt/nl + RO e i cirillici/greco sono anche revisionati a
+campione a mano; le lingue a bassa risorsa (basco, maltese, irlandese,
+islandese, baltiche, bielorusso, albanese) sono tradotte dall'AI con la stessa
+cura ma senza revisione madrelingua — comunque meglio della UI mista di prima.
 
 ### 🗄️ TURNO DATABASE (19/7) — FATTO
 ✅ Pannello **/admin** per Marco (sessione superuser oppure chiave segreta

@@ -21,16 +21,22 @@ brand/formati/endonimi e i placeholder `{n}`/`{query}`), poi:
   (il tipo `Record<TranslationKey>` garantisce che nessuna chiave sia persa).
 Residui "== inglese" per queste lingue = termini identici legittimi (QR, PDF,
 PowerPoint, Magic Switch, English/Italiano, prestiti DE Text/Format/Sticker).
-✅ **2ª ondata FATTA (22/7)**: PL RU UK RO EL CS SV ritradotte per intero
-(333-365 chiavi ciascuna), stesso metodo (sub-agente + validazione automatica),
-spot-check dove leggo lo script (RO vicino all'IT, cirillico RU/UK, greco).
-**Ora 14 lingue COMPLETE**: en it es fr de pt nl pl ru uk ro el cs sv → tutta la
-base europea maggiore + russo. Residui minimi (7-61) = identità legittime.
-⬜ Restano 18 lingue a bassa risorsa (be bg ca da eu et fi ga hr hu is lt lv mt
-no sk sl sq) in fallback inglese (corretto) finché non c'è una revisione
-madrelingua affidabile — meglio inglese giusto che traduzioni cieche.
-Strumenti riutilizzabili in /tmp: extract-untranslated.mjs, validate-trans.mjs,
-merge-trans.mjs (per le prossime ondate).
+✅✅ **COMPLETATO (22/7) — TUTTE le 32 lingue**. Tre ondate:
+- 1ª: es fr de pt nl (verificate a mano)
+- 2ª: pl ru uk ro el cs sv (spot-check RO/cirillico/greco)
+- 3ª/A: da no fi hu bg sk hr sl ca
+- 3ª/B: et lv lt eu mt ga is be sq
+Media chiavi non-tradotte crollata da 324 a **24** per lingua; i residui (7-61)
+sono identità legittime (marchi/formati/endonimi/prestiti). Metodo per ogni
+lingua: sub-agente "localizzatore professionista" (en+it come riferimento,
+preserva brand/formati/placeholder) → validazione automatica (copertura +
+placeholder + zero vuoti) → merge in-place → tsc pulito (Record<TranslationKey>
+garantisce tutte le 1228 chiavi) → build ok.
+ONESTÀ: le lingue a bassa risorsa (basco, maltese, irlandese, islandese,
+baltiche, bielorusso, albanese) sono tradotte dall'AI senza revisione
+madrelingua — comunque nettamente meglio della UI mezza-inglese di prima.
+Strumenti riutilizzabili (per chiavi future): /tmp/extract-untranslated.mjs,
+validate-trans.mjs, merge-trans.mjs.
 
 ## ✉️ [A14] Verifica email attivata (22/7)
 `emailVerified` esisteva nello schema ma non era mai usato: ora c'è il flusso
