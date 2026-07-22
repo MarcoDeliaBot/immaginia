@@ -4,11 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   ChevronDown,
-  Grid3x3,
   Lock,
   LockOpen,
   Magnet,
-  PanelLeft,
   Ruler,
   SpellCheck,
   Trash2,
@@ -23,6 +21,7 @@ import { WatermarkPanel } from "@/features/editor/components/watermark-panel";
 import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
 import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/editor-plugin-manifest";
 
+import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
 import { isSpellEnabled, setSpellEnabled } from "@/lib/spell-engine";
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
@@ -172,47 +171,50 @@ export const SettingsSidebar = ({
         description={t("settings.desc")}
       />
       <ScrollArea>
-        <form className="space-y-4 p-4" onSubmit={onSubmit}>
-          <div className="space-y-2">
-            <Label>
-              {t("settings.height")}
-            </Label>
-            <Input
-              placeholder={t("settings.height")}
-              value={height}
-              type="number"
-              onChange={(e) => changeHeight(e.target.value)}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label>
-              {t("settings.width")}
-            </Label>
-            <Input
-              placeholder={t("settings.width")}
-              value={width}
-              type="number"
-              onChange={(e) => changeWidth(e.target.value)}
-            />
-          </div>
-          <Toggle on={magic} onClick={() => setMagic(!magic)} icon={Magnet}>
-            {t("settings.magicResize")}: {t("settings.magicResize.desc")}
-          </Toggle>
-          <Button type="submit" className="w-full">
-            {magic ? t("settings.magicResize") : t("settings.resize")}
-          </Button>
-        </form>
+        <CollapsibleSection id="sheet" title={t("settings.sheet")} className="p-4">
+          <form className="space-y-4" onSubmit={onSubmit}>
+            <div className="space-y-2">
+              <Label>
+                {t("settings.height")}
+              </Label>
+              <Input
+                placeholder={t("settings.height")}
+                value={height}
+                type="number"
+                onChange={(e) => changeHeight(e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label>
+                {t("settings.width")}
+              </Label>
+              <Input
+                placeholder={t("settings.width")}
+                value={width}
+                type="number"
+                onChange={(e) => changeWidth(e.target.value)}
+              />
+            </div>
+            <Toggle on={magic} onClick={() => setMagic(!magic)} icon={Magnet}>
+              {t("settings.magicResize")}: {t("settings.magicResize.desc")}
+            </Toggle>
+            <Button type="submit" className="w-full">
+              {magic ? t("settings.magicResize") : t("settings.resize")}
+            </Button>
+          </form>
+        </CollapsibleSection>
 
         <Separator />
 
         {/* ── Barra laterale personalizzabile (Marco 18/7 + 19/7): TUTTE
             le voci si accendono/spengono da qui. Solo Impostazioni è
             fissa — è la via di rientro se nascondi tutto il resto ── */}
-        <div className="p-4 space-y-3" data-testid="settings-rail">
-          <Label className="flex items-center gap-2">
-            <PanelLeft className="size-4 text-primary" />
-            {t("settings.rail")}
-          </Label>
+        <CollapsibleSection
+          id="rail"
+          title={t("settings.rail")}
+          testid="settings-rail"
+          className="p-4"
+        >
           <p className="text-[13.5px] text-muted-foreground leading-snug">
             {t("settings.rail.desc")}
           </p>
@@ -229,16 +231,12 @@ export const SettingsSidebar = ({
               </Toggle>
             ))}
           </div>
-        </div>
+        </CollapsibleSection>
 
         <Separator />
 
         {/* ── Griglia / retina (#55) ── */}
-        <div className="p-4 space-y-3">
-          <Label className="flex items-center gap-2">
-            <Grid3x3 className="size-4 text-primary" />
-            {t("footer.grid")}
-          </Label>
+        <CollapsibleSection id="grid" title={t("footer.grid")} className="p-4">
           <div className="grid grid-cols-5 gap-1">
             {GRID_MODES.map((m) => (
               <button
@@ -280,13 +278,16 @@ export const SettingsSidebar = ({
           >
             {t("settings.grid.snap")}
           </Toggle>
-        </div>
+        </CollapsibleSection>
 
         <Separator />
 
         {/* ── Correttore ortografico (Marco 22/7): abilita/disabilita ── */}
-        <div className="p-4 space-y-3">
-          <Label>{t("settings.spellcheck.title")}</Label>
+        <CollapsibleSection
+          id="spellcheck"
+          title={t("settings.spellcheck.title")}
+          className="p-4"
+        >
           <Toggle
             on={spellOn}
             onClick={toggleSpell}
@@ -298,13 +299,12 @@ export const SettingsSidebar = ({
           <p className="text-xs text-muted-foreground">
             {t("settings.spellcheck.desc")}
           </p>
-        </div>
+        </CollapsibleSection>
 
         <Separator />
 
         {/* ── Guide (#55) ── */}
-        <div className="p-4 space-y-3">
-          <Label>{t("footer.guides")}</Label>
+        <CollapsibleSection id="guides" title={t("footer.guides")} className="p-4">
           <div className="grid grid-cols-2 gap-2">
             <Button
               type="button"
@@ -340,13 +340,12 @@ export const SettingsSidebar = ({
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             {t("settings.guides.hint")}
           </p>
-        </div>
+        </CollapsibleSection>
 
         <Separator />
 
         {/* ── Aiuti visivi ── */}
-        <div className="p-4 space-y-3">
-          <Label>{t("settings.helpers")}</Label>
+        <CollapsibleSection id="helpers" title={t("settings.helpers")} className="p-4">
           <Toggle
             on={smart}
             onClick={() => editor?.setSmartGuides(!smart)}
@@ -364,7 +363,7 @@ export const SettingsSidebar = ({
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             {t("settings.snap.hint")}
           </p>
-        </div>
+        </CollapsibleSection>
 
         <Separator />
 
@@ -372,26 +371,26 @@ export const SettingsSidebar = ({
 
         <Separator />
 
-        <div className="p-4">
-          <Label className="mb-2 block">{t("settings.background")}</Label>
+        <CollapsibleSection id="background" title={t("settings.background")} className="p-4">
           <ColorPicker
             value={background as string} // We dont support gradients or patterns
             onChange={changeBackground}
             onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
           />
-        </div>
+        </CollapsibleSection>
 
         {/* ── Lingua interfaccia — TENDINA con bandiere (Marco 18/7:
             22 bottoni erano disordinati) ── */}
-        <div className="p-4 space-y-2 border-t">
-          <p className="text-[13px] font-semibold text-slate-800">
-            {t("settings.language")}
-          </p>
+        <CollapsibleSection
+          id="language"
+          title={t("settings.language")}
+          className="p-4 border-t"
+        >
           <p className="text-[13.5px] text-muted-foreground">
             {t("settings.language.desc")}
           </p>
           <LanguageDropdown lang={lang} setLang={setLang} />
-        </div>
+        </CollapsibleSection>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

@@ -699,41 +699,38 @@ export const PropertiesPanel = ({
 
           {/* Vale per qualunque elemento, non soltanto per le immagini: può
               restare sul canvas come variante/guida senza finire nel file. */}
-          <button
-            type="button"
-            role="switch"
-            aria-checked={showInExport}
-            data-testid="fx-show-in-export"
-            onClick={() => {
-              const next = !showInExport;
-              setShowInExport(next);
-              editor?.setShowInExport(next);
-            }}
-            className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition hover:border-primary/50"
-          >
-            <span>
-              <span className="block text-[13px] font-semibold text-slate-700">
-                {t("fx.showInExport")}
-              </span>
-              <span className="mt-0.5 block text-[13px] leading-4 text-muted-foreground">
+          <Section id="showExport" title={t("fx.showInExport")}>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={showInExport}
+              data-testid="fx-show-in-export"
+              onClick={() => {
+                const next = !showInExport;
+                setShowInExport(next);
+                editor?.setShowInExport(next);
+              }}
+              className="flex w-full items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-left transition hover:border-primary/50"
+            >
+              <span className="block text-[13px] leading-4 text-muted-foreground">
                 {t("fx.showInExportHelp")}
               </span>
-            </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "relative h-6 w-11 shrink-0 rounded-full transition-colors",
-                showInExport ? "bg-primary" : "bg-slate-300",
-              )}
-            >
               <span
+                aria-hidden="true"
                 className={cn(
-                  "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
-                  showInExport ? "translate-x-[22px]" : "translate-x-0.5",
+                  "relative h-6 w-11 shrink-0 rounded-full transition-colors",
+                  showInExport ? "bg-primary" : "bg-slate-300",
                 )}
-              />
-            </span>
-          </button>
+              >
+                <span
+                  className={cn(
+                    "absolute top-0.5 size-5 rounded-full bg-white shadow-sm transition-transform",
+                    showInExport ? "translate-x-[22px]" : "translate-x-0.5",
+                  )}
+                />
+              </span>
+            </button>
+          </Section>
 
           {/* ── Specchia (immagini e forme) ── */}
           {!isText(selected.type) && (

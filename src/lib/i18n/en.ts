@@ -1291,6 +1291,7 @@ export const en = {
   "settings.spellcheck.off": "Spell check off",
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
   "ctx.addWord": "Add «{word}» to dictionary",
+  "settings.sheet": "Sheet size",
 } as const;
 
 export type TranslationKey = keyof typeof en;

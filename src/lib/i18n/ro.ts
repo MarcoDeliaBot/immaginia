@@ -1292,4 +1292,5 @@ export const ro: Record<TranslationKey, string> = {
   "settings.spellcheck.off": "Spell check off",
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
   "ctx.addWord": "Adaugă «{word}» în dicționar",
+  "settings.sheet": "Sheet size",
 };

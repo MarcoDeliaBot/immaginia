@@ -55,6 +55,19 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   fallback inglese, da rifinire). Test `e2e/test-shortcuts.mjs` 7/7, in editor-color.
 
 ## 🖥️ Editor UX (richieste Marco 22/7) — fatte e live
+- ✅ **Pannello IMPOSTAZIONI: OGNI sezione comprimibile** — nuovo componente
+  condiviso `collapsible-section.tsx` (titolo grande 15px + chevron, stato
+  ricordato per-sezione in localStorage `immaginia.props.collapsed.*`, stesso
+  prefisso del pannello proprietà). In `settings-sidebar.tsx` sono comprimibili
+  TUTTE le voci: Dimensioni foglio, Barra laterale, Griglia, Correttore
+  ortografico, Guide, Aiuti visivi, Filigrana, Sfondo, Lingua. La **Filigrana**
+  (`watermark-panel.tsx`) è comprimibile dall'interno (riusa lo stesso
+  componente, testid preservato). Nuova chiave i18n `settings.sheet` ×32
+  ("Dimensioni foglio"). Test `e2e/test-settings-collapse.mjs` **15/15**,
+  regressioni watermark **23/23** e props-collapse **11/11**. In editor-color.
+- ✅ **Logo "immaginia" nell'header editor INGRANDITO** (`logo.tsx`: `text-lg`
+  → `text-2xl`, da ~19px a ~25px) — più visibile e presente; resta nell'header
+  da 68px senza toccare gli altri controlli (verifica screenshot).
 - ✅ **"Come funziona" → solo icona** (`help-assistant.tsx`): il FAB non è più una
   pillola con testo ma un tondo con la sola icona ✨ + tooltip/aria-label "Come
   funziona"; si apre al clic come prima. Test `test-help` aggiornato (controlla

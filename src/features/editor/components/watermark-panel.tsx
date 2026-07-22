@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { FileImage, Loader, Repeat2, Stamp, Trash2, Type } from "lucide-react";
+import { FileImage, Loader, Repeat2, Trash2, Type } from "lucide-react";
 
 import type {
   Editor,
@@ -9,6 +9,7 @@ import type {
   WatermarkMode,
 } from "@/features/editor/types";
 import { SliderField } from "@/features/editor/components/slider-field";
+import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -109,16 +110,15 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
   };
 
   return (
-    <section className="p-4 space-y-4" data-testid="watermark-panel">
-      <div className="space-y-1.5">
-        <Label className="flex items-center gap-2">
-          <Stamp className="size-4 text-primary" />
-          {t("watermark.title")}
-        </Label>
-        <p className="text-[13px] leading-relaxed text-muted-foreground">
-          {t("watermark.desc")}
-        </p>
-      </div>
+    <CollapsibleSection
+      id="watermark"
+      title={t("watermark.title")}
+      testid="watermark-panel"
+      className="p-4"
+    >
+      <p className="text-[13px] leading-relaxed text-muted-foreground">
+        {t("watermark.desc")}
+      </p>
 
       <div className="grid grid-cols-2 rounded-xl bg-muted p-1" role="tablist">
         {(["text", "logo"] as const).map((value) => (
@@ -322,6 +322,6 @@ export const WatermarkPanel = ({ editor }: { editor: Editor | undefined }) => {
           </Button>
         )}
       </div>
-    </section>
+    </CollapsibleSection>
   );
 };

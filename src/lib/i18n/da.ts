@@ -1292,4 +1292,5 @@ export const da: Record<TranslationKey, string> = {
   "settings.spellcheck.off": "Spell check off",
   "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
   "ctx.addWord": "Føj «{word}» til ordbogen",
+  "settings.sheet": "Sheet size",
 };

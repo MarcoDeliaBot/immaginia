@@ -1292,4 +1292,5 @@ export const es: Record<TranslationKey, string> = {
   "settings.spellcheck.off": "Corrector desactivado",
   "settings.spellcheck.desc": "Subraya en rojo las palabras mal escritas. Desactívalo para ocultar las líneas rojas.",
   "ctx.addWord": "Añadir «{word}» al diccionario",
+  "settings.sheet": "Tamaño de la hoja",
 };
