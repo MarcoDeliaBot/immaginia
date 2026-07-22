@@ -142,6 +142,17 @@ export const SignInCard = () => {
             <span className="text-primary hover:underline">{t("auth.signup")}</span>
           </Link>
         </p>
+        {/* Trasparenza anche sulla pagina di ACCESSO (non solo registrazione):
+            link a privacy e termini — segnali di legittimità del sito. */}
+        <p className="text-xs text-muted-foreground">
+          <Link href="/privacy" className="text-primary hover:underline">
+            {t("footer.privacy")}
+          </Link>
+          {" · "}
+          <Link href="/termini" className="text-primary hover:underline">
+            {t("footer.terms")}
+          </Link>
+        </p>
       </CardContent>
     </Card>
   );

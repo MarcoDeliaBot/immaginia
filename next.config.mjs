@@ -94,6 +94,18 @@ const nextConfig = {
   // continuano a funzionare.
   async redirects() {
     return [
+      // ── DOMINIO CANONICO (incidente 22/7): il sito rispondeva sia su
+      // immaginia.com sia su www.immaginia.com SENZA redirect. Risultato:
+      // cookie di sessione duplicati sui due host (fino al 494
+      // REQUEST_HEADER_TOO_LARGE) e login che "non segue" (fai login su un
+      // host, apri /admin sull'altro e risulti sloggato). Da ora UNA sola
+      // casa: tutto l'apex viene rediretto permanentemente su www. ──
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "immaginia.com" }],
+        destination: "https://www.immaginia.com/:path*",
+        permanent: true,
+      },
       { source: "/esplora", destination: "/gallery", permanent: true },
     ];
   },

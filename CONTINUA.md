@@ -6,6 +6,24 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🚨 INCIDENTE PRODUZIONE 22/7 sera — diagnosi e fix
+Tre problemi visti da Marco in produzione, causa comune trovata:
+1. **494 REQUEST_HEADER_TOO_LARGE su /dashboard** — il sito rispondeva sia su
+   `immaginia.com` sia su `www.immaginia.com` SENZA redirect: cookie di
+   sessione duplicati sui due host fino a sfondare il limite header di Vercel.
+   ✅ FIX: redirect permanente apex→www in `next.config.mjs` (has:host,
+   verificato con curl: apex=308 → www, www=200, localhost intatto).
+   Azione utente una tantum: pulire i cookie del sito (il 494 scatta PRIMA
+   dell'app, nessun codice può intercettarlo).
+2. **Login che "non segue" / superuser bloccato** — stessa causa: login su un
+   host, /admin sull'altro → sessione invisibile. Risolto dal canonico www.
+3. **Google Safe Browsing "Sito pericoloso" su /api/auth/signin** — probabile
+   falso positivo (dominio giovane + form di login). ✅ Mitigazioni codice:
+   link Privacy/Termini anche nella sign-IN card (prima solo sign-up),
+   `public/.well-known/security.txt`. ⚠️ La RIMOZIONE dell'avviso richiede la
+   richiesta di revisione in Google Search Console = AZIONE DI MARCO
+   (proprietà del dominio); istruzioni e testo pronti consegnati in chat.
+
 ## ✅ Segnalazioni risolte in autonomia (notte 22→23/7)
 Marco: «se segnali qualcosa, te lo segni e lo risolvi da solo, non chiedermi».
 Ricognizione di TUTTE le segnalazioni aperte nei doc/codice → risolte una a una
