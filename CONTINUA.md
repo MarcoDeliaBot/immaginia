@@ -6,6 +6,18 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Hero: FOTO reale ONLINE (22/7)
+Marco ha caricato `public/hero-campaign.png` su GitHub (commit edff363) → il
+gancio `has-campaign` l'ha accesa da sola: la modella (occhiali viola, blazer
+lilla) ora appare nel canvas del mockup editor e nelle miniature Prima/Dopo del
+pannello «Rimuovi sfondo». Ho **ottimizzato** l'immagine: da 1448×1086 / 1,76 MB
+a 840×630 / 611 KB (PIL, nessuna perdita visibile alla dimensione mostrata).
+Composizione attuale: pannello promo SALDI a sinistra + foto a destra
+(`background-position: 62% center`). ⬜ Possibile rifinitura: passare alla
+composizione full-bleed del suo `index.html` (testo SALDI sopra il plum della
+foto) se la preferisce — richiede canvas ~4:3. Verificato: foto servita 200,
+`has-campaign` attivo, look premium (screenshot).
+
 ## 🖼️ Hero: predisposta la FOTO reale della campagna (22/7)
 Marco ha mandato la foto della modella (occhiali viola, blazer lilla, fondale
 plum) + un `index.html` di riferimento. Purtroppo il FILE della foto non è
