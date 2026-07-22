@@ -1281,4 +1281,7 @@ export const sq: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Zbato te të gjitha klipet",
   "video.rotate": "Rrotullo 90°",
+  "layers.tab.all": "Të gjitha",
+  "layers.tab.overlap": "Mbivendosje",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

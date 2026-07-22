@@ -5,7 +5,7 @@ const p = await b.newPage({ viewport: { width: 1400, height: 950 } });
 await p.addInitScript(() => { try { localStorage.setItem("immaginia.lang","it"); } catch {} });
 await p.goto("http://localhost:3000/demo", { waitUntil:"domcontentloaded", timeout:60000 });
 await p.waitForSelector('[data-testid="help-fab"]', { timeout:45000 });
-check((await p.textContent('[data-testid="help-fab"]')).includes("Come funziona"), "FAB 'Come funziona' presente");
+check(((await p.getAttribute('[data-testid="help-fab"]', "aria-label")) || "").includes("Come funziona"), "FAB 'Come funziona' presente (icona con tooltip)");
 await p.click('[data-testid="help-fab"]');
 await p.waitForSelector('[data-testid="help-panel"]', { timeout:5000 });
 const nTopics = await p.locator('[data-testid="help-list"] button').count();

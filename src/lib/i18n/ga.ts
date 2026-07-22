@@ -1284,4 +1284,7 @@ export const ga: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Cuir i bhfeidhm ar gach gearrthóg",
   "video.rotate": "Rothlaigh 90°",
+  "layers.tab.all": "Uile",
+  "layers.tab.overlap": "Forluí",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

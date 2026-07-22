@@ -46,6 +46,7 @@ const Btn = ({
   disabled,
   active,
   danger,
+  testid,
 }: {
   label: string;
   onClick: () => void;
@@ -53,11 +54,13 @@ const Btn = ({
   disabled?: boolean;
   active?: boolean;
   danger?: boolean;
+  testid?: string;
 }) => (
   <Hint label={label} side="top" sideOffset={4}>
     <button
       type="button"
       aria-label={label}
+      data-testid={testid}
       onClick={onClick}
       disabled={disabled}
       className={cn(
@@ -407,6 +410,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
           <div className="relative">
             <Btn
               label={t("props.arrange")}
+              testid="ft-position"
               onClick={() => togglePopover("position")}
               active={openPopover === "position"}
             >
@@ -414,6 +418,19 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
             </Btn>
             {openPopover === "position" && (
               <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
+                <button
+                  type="button"
+                  data-testid="ft-show-layers"
+                  aria-label={t("layers.title")}
+                  onClick={() => {
+                    onChangeActiveTool("layers");
+                    setOpenPopover(null);
+                  }}
+                  className="h-7 px-2 flex items-center gap-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition"
+                >
+                  <Layers className="size-3.5" />
+                  {t("layers.title")}
+                </button>
                 <button
                   type="button"
                   aria-label={t("toolbar.bringForward")}

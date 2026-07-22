@@ -1284,4 +1284,7 @@ export const mt: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Applika għall-klips kollha",
   "video.rotate": "Dawwar 90°",
+  "layers.tab.all": "Kollha",
+  "layers.tab.overlap": "Trikkib",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

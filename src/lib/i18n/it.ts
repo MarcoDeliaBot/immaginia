@@ -1284,4 +1284,7 @@ export const it: Record<TranslationKey, string> = {
   "sc.nudge10": "Sposta di 10 px",
   "video.applyAll": "Applica a tutte le clip",
   "video.rotate": "Ruota 90°",
+  "layers.tab.all": "Tutti",
+  "layers.tab.overlap": "Sovrapposizione",
+  "layers.overlap.empty": "Seleziona un elemento per vedere cosa si sovrappone.",
 };

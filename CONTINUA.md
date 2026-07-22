@@ -54,6 +54,21 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   le 13 scorciatoie reali (rispecchia use-hotkeys.ts). i18n en+it (altre lingue:
   fallback inglese, da rifinire). Test `e2e/test-shortcuts.mjs` 7/7, in editor-color.
 
+## 🖥️ Editor UX (richieste Marco 22/7) — fatte e live
+- ✅ **"Come funziona" → solo icona** (`help-assistant.tsx`): il FAB non è più una
+  pillola con testo ma un tondo con la sola icona ✨ + tooltip/aria-label "Come
+  funziona"; si apre al clic come prima. Test `test-help` aggiornato (controlla
+  aria-label), `test-editor-onboarding` invariato e verde.
+- ✅ **Pannello POSIZIONE/LIVELLI migliorato** (`layers-sidebar.tsx`, stile Canva):
+  (1) **anteprime reali** del contenuto di ogni livello (via `object.toDataURL`,
+  con cache per-firma per non rigenerare ad ogni render); (2) **gruppi con
+  sottogruppi**: i gruppi hanno una freccia e si espandono mostrando i figli
+  indentati (ricorsivo); (3) tab **Tutti / Sovrapposizione** (overlap = solo i
+  livelli che intersecano il selezionato, via bounding-box). Inoltre, per
+  scopribilità, la toolbar flottante "Posizione" ora ha un pulsante **Livelli**
+  (`ft-show-layers`) che apre il pannello. i18n it+en (altre lingue fallback en).
+  Test `e2e/test-layers.mjs` 7/7 (verificato anche con screenshot).
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

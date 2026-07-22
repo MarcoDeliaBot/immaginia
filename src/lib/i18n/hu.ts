@@ -1284,4 +1284,7 @@ export const hu: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Alkalmazás minden klipre",
   "video.rotate": "Forgatás 90°",
+  "layers.tab.all": "Mind",
+  "layers.tab.overlap": "Átfedés",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

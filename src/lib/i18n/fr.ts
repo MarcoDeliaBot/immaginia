@@ -1281,4 +1281,7 @@ export const fr: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Appliquer à tous les clips",
   "video.rotate": "Pivoter 90°",
+  "layers.tab.all": "Tous",
+  "layers.tab.overlap": "Chevauchement",
+  "layers.overlap.empty": "Sélectionne un élément pour voir ce qui le chevauche.",
 };

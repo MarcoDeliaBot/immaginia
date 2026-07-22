@@ -1284,4 +1284,7 @@ export const el: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Εφαρμογή σε όλα τα κλιπ",
   "video.rotate": "Περιστροφή 90°",
+  "layers.tab.all": "Όλα",
+  "layers.tab.overlap": "Επικάλυψη",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

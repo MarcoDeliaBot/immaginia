@@ -1284,4 +1284,7 @@ export const lv: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Lietot visiem klipiem",
   "video.rotate": "Pagriezt 90°",
+  "layers.tab.all": "Visi",
+  "layers.tab.overlap": "Pārklāšanās",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

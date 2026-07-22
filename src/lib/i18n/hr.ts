@@ -1284,4 +1284,7 @@ export const hr: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Primijeni na sve isječke",
   "video.rotate": "Zakreni 90°",
+  "layers.tab.all": "Sve",
+  "layers.tab.overlap": "Preklapanje",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

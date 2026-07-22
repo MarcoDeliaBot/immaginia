@@ -1284,4 +1284,7 @@ export const is: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Nota á öll klippin",
   "video.rotate": "Snúa 90°",
+  "layers.tab.all": "Allt",
+  "layers.tab.overlap": "Skörun",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

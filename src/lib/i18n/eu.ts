@@ -1284,4 +1284,7 @@ export const eu: Record<TranslationKey, string> = {
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Aplikatu klip guztiei",
   "video.rotate": "Biratu 90°",
+  "layers.tab.all": "Denak",
+  "layers.tab.overlap": "Gainjartzea",
+  "layers.overlap.empty": "Select an element to see what overlaps it.",
 };

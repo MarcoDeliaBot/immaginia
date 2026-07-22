@@ -101,15 +101,16 @@ export const HelpAssistant = () => {
 
   return (
     <>
-      {/* pulsante flottante */}
+      {/* pulsante flottante: solo icona, si apre al clic (tooltip col nome) */}
       <button
         type="button"
         data-testid="help-fab"
         onClick={() => setOpen((o) => !o)}
-        className="fixed bottom-4 right-4 z-[45] h-12 pl-3.5 pr-4 rounded-full grad-magia text-white shadow-lg hover:brightness-105 transition flex items-center gap-2 text-[14px] font-medium"
+        title={t("help.button")}
+        aria-label={t("help.button")}
+        className="fixed bottom-4 right-4 z-[45] grid size-12 place-items-center rounded-full grad-magia text-white shadow-lg transition hover:brightness-105"
       >
         <Sparkles className="size-5" />
-        {t("help.button")}
       </button>
 
       {open && (
