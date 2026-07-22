@@ -8,11 +8,10 @@
       <span class="wm-word">immag<span class="i-viola">i</span>nia</span>
     </a>
     <nav data-od-id="mainnav">
-      <a href="#gratis">Cosa è gratis</a>
+      <a href="#gratis">Cosa puoi fare</a>
       <a href="#template">Template</a>
-      <a href="/gallery">Community</a>
       <a href="#prezzi">Prezzi</a>
-      <a href="/demo">Editor</a>
+      <a href="/gallery" class="nav-caret">Risorse<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
     </nav>
     <div class="row" style="gap:10px;">
       <a href="/sign-in" class="btn btn-quiet hide-mobile">Accedi</a>
@@ -27,66 +26,116 @@
   <section class="sec hero container" data-od-id="hero" style="padding-inline:var(--gutter);">
     <div class="hero-grid">
       <div>
-        <span class="pill pill-magia" data-od-id="hero-pill">
-          <span class="spark" style="width:13px;height:13px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span>
-          Editor grafico + AI · fatto in Italia
-        </span>
-        <h1 data-od-id="hero-title">Tutto quello che Canva<br>ti fa pagare. <span class="em">Gratis.</span></h1>
-        <p class="lead" data-od-id="hero-lead">La semplicità di un editor drag&amp;drop, la potenza del fotoritocco professionale e un'AI che fa la parte noiosa. Rimozione sfondo, PNG trasparente e resize multiformato: senza abbonamento, senza filigrana.</p>
+        <span class="hero-badge" data-od-id="hero-pill">Editor grafico italiano • AI inclusa</span>
+        <h1 data-od-id="hero-title">Crea grafiche professionali.<br><span class="em">Senza pagare</span><br>le funzioni essenziali.</h1>
+        <p class="lead" data-od-id="hero-lead">Post per i social, volantini, copertine, rimozione sfondo e strumenti AI. Tutto in un editor online semplice e potentissimo.</p>
         <div class="hero-cta">
-          <a href="/sign-up" class="btn btn-magia btn-lg" data-od-id="hero-cta">Crea gratis — senza carta di credito</a>
-          <a href="/demo" class="btn btn-ghost btn-lg btn-arrow" data-od-id="hero-cta2">Guarda l'editor</a>
+          <a href="/sign-up" class="btn btn-magia btn-lg" data-od-id="hero-cta">Crea gratis il tuo primo progetto</a>
+          <a href="/demo" class="btn btn-ghost btn-lg btn-play" data-od-id="hero-cta2"><span class="play-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>Guarda la demo</a>
         </div>
         <p class="hero-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>
-          Nessuna filigrana · Export illimitati · 10 template reali
+          Nessuna carta richiesta • Parti subito
         </p>
       </div>
 
-      <!-- product mockup -->
-      <div style="position:relative;">
-        <div class="float-badge b1" data-od-id="badge-bg"><span class="dot"></span> Sfondo rimosso <span class="em">· 1,2 s</span></div>
-        <div class="float-badge b2" data-od-id="badge-fmt"><span class="spark" style="width:14px;height:14px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> 12 formati in 1 click</div>
-        <div class="mock" data-od-id="hero-mock" aria-label="Anteprima editor Immaginia">
-          <div class="mock-bar">
-            <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-            <span class="mock-title">Saldi Estate — Post.png</span>
+      <!-- editor showcase -->
+      <div class="ed-wrap" data-od-id="hero-mock">
+        <div class="ed" aria-label="Anteprima editor Immaginia">
+          <!-- barra superiore -->
+          <div class="ed-top">
+            <span class="ed-dots"><i></i><i></i><i></i></span>
+            <span class="wordmark wordmark--sm ed-brand"><span class="spark" style="width:15px;height:15px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span><span class="wm-word">immag<span class="i-viola">i</span>nia</span></span>
+            <span class="ed-menu">File</span>
+            <span class="ed-menu">Ridimensiona</span>
+            <span class="ed-tools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-1"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h1"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.4 2.4L15.5 9.8"/></svg>
+            </span>
+            <span class="ed-top-right">
+              <span class="ed-menu hide-xs">Progetti</span>
+              <span class="ed-btn ghost">Condividi</span>
+              <span class="ed-btn magia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>Scarica</span>
+            </span>
           </div>
-          <div class="mock-body">
-            <div class="mock-rail">
-              <span class="mock-ic on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-              <span class="mock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 7h14M9 7v12M12 7l-1 12"/></svg></span>
-              <span class="mock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 4 3 3-2 4 3"/></svg></span>
-              <span class="mock-ic ai"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 4.6 4.4 8.6 9 9-4.6.4-8.6 4.4-9 9-.4-4.6-4.4-8.6-9-9 4.6-.4 8.6-4.4 9-9Z"/></svg></span>
-              <span class="mock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4m0 0L8 8m4-4 4 4M4 20h16"/></svg></span>
+          <!-- corpo -->
+          <div class="ed-body">
+            <div class="ed-rail">
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Modelli</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="8" cy="8" r="4"/><rect x="13" y="12" width="8" height="8" rx="1.5"/><path d="M3 20h7l-3.5-6z"/></svg>Elementi</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Testo</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-4 4 3 3-2 4 3"/></svg>Foto</span>
+              <span class="ed-item on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 13l4-3 3 2 4-4 7 6"/></svg>Sfondo</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cerca</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 4.6 4.4 8.6 9 9-4.6.4-8.6 4.4-9 9-.4-4.6-4.4-8.6-9-9 4.6-.4 8.6-4.4 9-9Z"/></svg>AI Tools</span>
+              <span class="ed-item"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Altro</span>
             </div>
-            <div class="mock-stage">
-              <div class="mock-canvas">
-                <span class="kick">Solo per oggi</span>
-                <span class="big">SALDI<br>-40%</span>
-                <span class="chip">Scopri ora →</span>
-                <span class="mock-handle" style="top:-4px;left:-4px;"></span>
-                <span class="mock-handle" style="top:-4px;right:-4px;"></span>
-                <span class="mock-handle" style="bottom:-4px;left:-4px;"></span>
-                <span class="mock-handle" style="bottom:-4px;right:-4px;"></span>
+            <div class="ed-stage">
+              <div class="ed-canvas">
+                <div class="ec-promo">
+                  <span class="ec-kick">Solo online</span>
+                  <span class="ec-big">SALDI<br>FINO AL<br><b>-40%</b></span>
+                  <span class="ec-cta">Acquista ora</span>
+                  <span class="ec-fine">Offerta valida fino al 30/06</span>
+                </div>
+                <div class="ec-subj">
+                  <span class="ec-figure"></span>
+                  <span class="ed-handle" style="top:-4px;left:-4px;"></span>
+                  <span class="ed-handle" style="top:-4px;right:-4px;"></span>
+                  <span class="ed-handle" style="bottom:-4px;left:-4px;"></span>
+                  <span class="ed-handle" style="bottom:-4px;right:-4px;"></span>
+                </div>
               </div>
-              <div class="mock-ai"><span class="spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.55 6.1 5.85 11.4 12 12-6.15.6-11.45 5.9-12 12-.55-6.1-5.85-11.4-12-12C6.15 11.4 11.45 6.1 12 0Z"/></svg></span> Magia AI</div>
             </div>
           </div>
+        </div>
+        <!-- toast successo -->
+        <div class="ed-toast" data-od-id="badge-bg">
+          <span class="ed-toast-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 13l4 4L19 7"/></svg></span>
+          Sfondo rimosso
+        </div>
+        <!-- pannello rimuovi sfondo -->
+        <div class="ed-panel" data-od-id="badge-fmt">
+          <span class="ep-title">Rimuovi sfondo</span>
+          <span class="ep-lbl">Prima</span>
+          <span class="ep-thumb before"></span>
+          <span class="ep-lbl">Dopo</span>
+          <span class="ep-thumb after"></span>
+          <span class="ep-apply">Applica</span>
+        </div>
+        <!-- barra ridimensiona -->
+        <div class="ed-resize">
+          <span class="er-lbl">Ridimensiona</span>
+          <span class="er-fmt on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span>
+          <span class="er-fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="3" width="10" height="18" rx="2"/></svg></span>
+          <span class="er-fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="2"/></svg></span>
+          <span class="er-fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="10" rx="2"/></svg></span>
+          <span class="er-fmt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-dasharray="3 2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ TRUST ══ -->
-  <section class="trust container" data-od-id="trust">
-    <div class="trust-row">
-      <span class="trust-lbl">Scelto da chi crea ogni giorno</span>
-      <span class="trust-logo">Botteghe&nbsp;Rossi</span>
-      <span class="trust-logo">Studio&nbsp;Marino</span>
-      <span class="trust-logo">Caffè&nbsp;Aurora</span>
-      <span class="trust-logo">Riviera&nbsp;Shop</span>
-      <span class="trust-logo hide-mobile">NeroLatte</span>
+  <!-- ══ VANTAGGI ══ -->
+  <section class="benefits container" data-od-id="benefits">
+    <div class="benefits-strip">
+      <div class="benefit">
+        <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l2.1 4.3 4.7.7-3.4 3.3.8 4.7L12 15.9 7.8 16l.8-4.7-3.4-3.3 4.7-.7z"/></svg></span>
+        <div><h4>Gratis davvero</h4><p>Le funzioni essenziali non si pagano</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 9.6-1.5A3.8 3.8 0 0 1 18 18z"/></svg></span>
+        <div><h4>Funziona nel browser</h4><p>Niente download, sempre aggiornato</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <div><h4>Privacy prima di tutto</h4><p>I tuoi file sono tuoi. Sicuri e riservati</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20s-7-4.3-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 15.7 12 20 12 20z"/></svg></span>
+        <div><h4>Creato in Italia</h4><p>Sviluppato con passione per chi crea</p></div>
+      </div>
     </div>
   </section>
 

@@ -124,7 +124,7 @@ export default async function LandingPage() {
     html = html.replace(NAV_GUEST, NAV_LOGGED);
     // anche il CTA hero cambia invito
     html = html.replace(
-      ">Crea gratis — senza carta di credito</a>",
+      ">Crea gratis il tuo primo progetto</a>",
       ">Apri i tuoi progetti →</a>",
     );
     html = html.replace(

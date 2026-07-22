@@ -6,6 +6,35 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🏠 Homepage: Hero rifatta su specifica di Marco (22/7)
+Marco ha consegnato mockup + specifica dettagliata (header, hero content,
+editor showcase, striscia vantaggi). Rifatta la Hero della landing
+(`src/app/(marketing)/_landing.html` + `immaginia-landing.css`):
+- **Header**: nav «Cosa puoi fare · Template · Prezzi · Risorse ▾».
+- **Badge**: «EDITOR GRAFICO ITALIANO • AI INCLUSA» (uppercase, viola su lilla).
+- **Titolo**: «Crea grafiche professionali. **Senza pagare** le funzioni
+  essenziali.» — navy #10183F, «Senza pagare» a gradiente viola→magenta.
+- **Lead** nuovo + CTA «Crea gratis il tuo primo progetto» (gradiente) +
+  «Guarda la demo» (pallino play) + rassicurazione «Nessuna carta richiesta ·
+  Parti subito».
+- **Editor showcase** (nuovo, tutto CSS/HTML, classi `.ed*`): barra superiore
+  (dots, wordmark, File, Ridimensiona, undo/redo/save, Progetti, Condividi,
+  Scarica), sidebar con 8 voci ETICHETTATE (Modelli/Elementi/Testo/Foto/
+  Sfondo[attiva]/Cerca/AI Tools/Altro), canvas promo «SALDI FINO AL -40% ·
+  ACQUISTA ORA» col soggetto su scacchiera (scontorno), pannello «Rimuovi
+  sfondo» (Prima/Dopo/Applica) flottante, toast «Sfondo rimosso», barra
+  «Ridimensiona» con 5 formati. (Soggetto = placeholder a gradiente: non
+  avevo la foto reale; struttura e stile fedeli alla specifica.)
+- **Striscia vantaggi** (sostituisce la vecchia riga «trust»): Gratis davvero ·
+  Funziona nel browser · Privacy prima di tutto · Creato in Italia (icona +
+  titolo + testo, divisori verticali).
+- **Responsive**: fix del "grid blowout" (min-width:0 sul wrap) così su mobile
+  l'editor non sfora; pannello e barra ridimensiona diventano statici sotto
+  l'editor, toast centrato; niente scroll orizzontale (verificato 1440 e 390).
+- `page.tsx`: aggiornata la sostituzione CTA per utenti loggati al nuovo testo.
+- Verifica: build produzione OK, screenshot desktop+mobile fedeli al target,
+  resto della pagina intatto (3 funzioni, «la magia», template, prezzi, footer).
+
 ## 🌍 [A-grande/#314] i18n: colmare il divario inglese — 1ª ondata (22/7)
 Le chiavi i18n sono cresciute da 756 a **1228**: le ~324 aggiunte più di
 recente restavano in INGLESE in tutte le 30 lingue non-en/it. Prima ondata:
