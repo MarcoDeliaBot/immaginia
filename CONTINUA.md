@@ -6,6 +6,25 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🖼️ Hero: predisposta la FOTO reale della campagna (22/7)
+Marco ha mandato la foto della modella (occhiali viola, blazer lilla, fondale
+plum) + un `index.html` di riferimento. Purtroppo il FILE della foto non è
+arrivato (solo l'html) e in questo ambiente non posso generarla (l'invoke degli
+Space HF è disabilitato e l'uscita verso huggingface.co è bloccata 403). Quindi
+ho PREDISPOSTO il canvas per riceverla, con fallback pulito:
+- `_landing.html`: nuovo layer `.ec-photo` nel soggetto del canvas editor.
+- `immaginia-landing.css`: `.has-campaign .ec-photo` (e i thumb Prima/Dopo del
+  pannello «Rimuovi sfondo») usano `url('/hero-campaign.png')` — SOLO se la
+  classe `has-campaign` è presente.
+- `page.tsx`: `fs.existsSync(public/hero-campaign.png)` → mette `has-campaign`
+  sul wrapper. Se il file manca: NESSUNA richiesta 404 (verificato nel browser)
+  e resta il segnaposto a gradiente (look identico a prima). Se c'è: la foto
+  copre il soggetto (verificato con un'immagine di prova: il layer funziona).
+- **AZIONE MARCO**: caricare la foto come FILE (drag come allegato) → la metto
+  in `public/hero-campaign.png` e appare da sola; poi affino il ritaglio
+  (`background-position`) sulla foto vera. Prompt di generazione salvato: era
+  nel messaggio (donna a destra, negativo plum a sinistra, 4:3).
+
 ## 🔤 Font: +12 nuove famiglie + fix rendering su tela (22/7)
 Marco: «aggiungi un po' di font, mi serve anche Cormorant Garamond».
 - **Cormorant Garamond c'era GIÀ** (lista `fonts` in types.ts + import in

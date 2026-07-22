@@ -140,5 +140,17 @@ export default async function LandingPage() {
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
 
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+  // Foto campagna: se il file esiste, attiva il layer foto nel mockup editor
+  // (classe `has-campaign`). Senza file, nessuna richiesta 404 e resta il
+  // segnaposto. Basta caricare public/hero-campaign.png perché appaia.
+  const hasCampaign = fs.existsSync(
+    path.join(process.cwd(), "public/hero-campaign.png"),
+  );
+
+  return (
+    <div
+      className={hasCampaign ? "has-campaign" : undefined}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
