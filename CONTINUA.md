@@ -6,6 +6,22 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✨ Richieste Marco 22/7 sera — fatte e live (commit 3e6b60d)
+- ✅ **Tour di benvenuto: spunta «Non mostrare più questo tour all'avvio»**
+  (attiva di default) in editor-onboarding.tsx; senza spunta il tour
+  ricompare al riavvio. Test onboarding esteso 17/17. (Ricompariva perché la
+  pulizia dati del browser aveva cancellato la memoria del tour.)
+- ✅ **Anteprima social col marchio VERO** — WhatsApp mostrava i
+  parallelogrammi blu del template di partenza perché mancava og:image e i
+  client ripiegavano su icon-192/512 (vecchio logo). Creati `public/og.png`
+  1200×630 (spark + wordmark Fraunces, i viola, tagline), icone PWA rifatte
+  (spark bianco su gradiente brand), `logo.svg` → spark viola (usato dai
+  modali abbonamento), `openGraph.images`+`twitter.images` in layout.tsx.
+  Generatore riutilizzabile: `scripts/gen-brand-assets.mjs`.
+  NOTA: WhatsApp tiene in cache le anteprime già generate per URL — le chat
+  vecchie mostrano ancora la vecchia; per vederla subito condividere
+  l'URL con una variante (es. ?v=2).
+
 ## 🐛 BUG CRITICO RISOLTO 22/7 notte — «Serve il ruolo superuser» col ruolo GIUSTO
 Dopo il claim (DB: role=superuser CONFERMATO da {"ok":true}), le mutation
 admin rispondevano ancora 401. CAUSA (provata con repro minima):
