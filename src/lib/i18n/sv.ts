@@ -1287,4 +1287,8 @@ export const sv: Record<TranslationKey, string> = {
   "layers.tab.all": "Alla",
   "layers.tab.overlap": "Överlapp",
   "layers.overlap.empty": "Select an element to see what overlaps it.",
+  "settings.spellcheck.title": "Spell check",
+  "settings.spellcheck.on": "Spell check on",
+  "settings.spellcheck.off": "Spell check off",
+  "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
 };

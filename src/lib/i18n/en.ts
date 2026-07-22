@@ -1286,6 +1286,10 @@ export const en = {
   "layers.tab.all": "All",
   "layers.tab.overlap": "Overlap",
   "layers.overlap.empty": "Select an element to see what overlaps it.",
+  "settings.spellcheck.title": "Spell check",
+  "settings.spellcheck.on": "Spell check on",
+  "settings.spellcheck.off": "Spell check off",
+  "settings.spellcheck.desc": "Underlines misspelled words in red. Turn it off to hide the red squiggles.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

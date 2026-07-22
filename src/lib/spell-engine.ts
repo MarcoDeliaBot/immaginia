@@ -38,6 +38,24 @@ export let spellersReady: Spellers | null = null;
 
 const IT_ALPHABET = "abcdefghijklmnopqrstuvwxyzàèéìòù'";
 
+// Il dizionario italiano (an-array-of-italian-words) è memorizzato SENZA accenti
+// ("citta", "perche", "caffe"): senza questo confronto, ogni parola italiana
+// scritta CORRETTAMENTE con l'accento ("qualità", "città", "perché") verrebbe
+// segnalata come errore (bug segnalato da Marco 22/7). Toglie anche eventuali
+// accenti "decomposti" (a + U+0300) che il regex spezzerebbe.
+const stripDiacritics = (w: string) =>
+  w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// Abilita/disabilita il controllo ortografico (persistito). Marco 22/7.
+let spellEnabled = (() => {
+  try {
+    return localStorage.getItem("immaginia.spellcheck") !== "0";
+  } catch {
+    return true;
+  }
+})();
+export const isSpellEnabled = () => spellEnabled;
+
 /** Suggerimenti "alla Norvig": tutte le varianti a distanza 1 presenti nel Set. */
 function edits1InSet(word: string, set: { has(w: string): boolean }, max = 5): string[] {
   const out: string[] = [];
@@ -94,7 +112,16 @@ export async function getSpellers(): Promise<Spellers> {
     const sp: Spellers = {
       check: (w: string) => {
         const lw = w.toLowerCase();
-        return itMap.has(w) || itMap.has(lw) || en.correct(w) || en.correct(lw);
+        // il dizionario IT è senza accenti → confronto anche sulla forma "nuda"
+        // (così "qualità", "città", "perché" NON risultano errori)
+        const bare = stripDiacritics(lw);
+        return (
+          itMap.has(w) ||
+          itMap.has(lw) ||
+          itMap.has(bare) ||
+          en.correct(w) ||
+          en.correct(lw)
+        );
       },
       suggest: (w: string) => {
         const lw = w.toLowerCase();
@@ -142,6 +169,10 @@ const cuToGrapheme = (text: string, cu: number) => Array.from(text.slice(0, cu))
 
 function scanObject(o: any, sp: Spellers) {
   if (!isTextObj(o)) return;
+  if (!spellEnabled) {
+    o.__misspells = undefined;
+    return;
+  }
   const text: string = String(o.text);
   const miss: Misspell[] = [];
   const re = /[A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF']{2,}/g;
@@ -185,11 +216,28 @@ function drawSquiggle(
   ctx.stroke();
 }
 
+/** Attiva/disattiva il controllo ortografico e ridisegna (Marco 22/7). */
+export function setSpellEnabled(canvas: any, on: boolean) {
+  spellEnabled = on;
+  try {
+    localStorage.setItem("immaginia.spellcheck", on ? "1" : "0");
+  } catch {}
+  const objs = canvas?.getObjects?.() ?? [];
+  if (on && spellersReady) {
+    objs.forEach((o: any) => scanObject(o, spellersReady!));
+  } else {
+    objs.forEach((o: any) => {
+      o.__misspells = undefined;
+    });
+  }
+  canvas?.requestRenderAll?.();
+}
+
 /** Correzioni disponibili per l'oggetto (per il menu del tasto destro). */
 export function getSpellFixes(o: any, max = 3): SpellFix[] {
   const sp = spellersReady;
   const miss: Misspell[] = o?.__misspells;
-  if (!sp || !miss?.length) return [];
+  if (!spellEnabled || !sp || !miss?.length) return [];
   const out: SpellFix[] = [];
   for (const ms of miss) {
     const sugg = sp.suggest(ms.word)[0];

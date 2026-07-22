@@ -1287,4 +1287,8 @@ export const es: Record<TranslationKey, string> = {
   "layers.tab.all": "Todos",
   "layers.tab.overlap": "Superposición",
   "layers.overlap.empty": "Selecciona un elemento para ver qué se superpone.",
+  "settings.spellcheck.title": "Corrector ortográfico",
+  "settings.spellcheck.on": "Corrector activado",
+  "settings.spellcheck.off": "Corrector desactivado",
+  "settings.spellcheck.desc": "Subraya en rojo las palabras mal escritas. Desactívalo para ocultar las líneas rojas.",
 };

@@ -87,6 +87,19 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
     Azioni AI (testo+immagine). 14 sezioni `Section` totali, 0 titoli non
     comprimibili. Conversione via script di bilanciamento `<div>` + tsc/build.
 
+## ✍️ Correttore ortografico (Marco 22/7) — toggle + bug accenti
+- ✅ **BUG "qualità" segnalata errata**: il dizionario IT (an-array-of-italian-words
+  in `public/dict/it.txt`) è memorizzato **SENZA accenti** ("citta", "perche",
+  "caffe"; 0 righe accentate). Quindi OGNI parola italiana corretta con l'accento
+  veniva segnalata. Fix in `src/lib/spell-engine.ts`: `check()` ora confronta
+  anche la forma **senza accenti** (`stripDiacritics` via NFD) → "qualità/città/
+  perché" non sono più errori; i veri refusi ("ocn") restano segnalati. Test
+  `e2e/test-spell.mjs` 3/3.
+- ✅ **TOGGLE on/off** (`settings-sidebar.tsx` → "Correttore ortografico"):
+  `setSpellEnabled(canvas,on)` in spell-engine (persistito `immaginia.spellcheck`);
+  disattivandolo pulisce `__misspells` e nasconde le ondine rosse; getSpellFixes
+  e scanObject rispettano il flag. Icona SpellCheck.
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

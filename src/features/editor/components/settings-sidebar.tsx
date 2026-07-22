@@ -10,6 +10,7 @@ import {
   Magnet,
   PanelLeft,
   Ruler,
+  SpellCheck,
   Trash2,
 } from "lucide-react";
 
@@ -22,6 +23,7 @@ import { WatermarkPanel } from "@/features/editor/components/watermark-panel";
 import { useRailPrefs } from "@/features/editor/hooks/use-rail-prefs";
 import { EDITOR_CONFIGURABLE_RAIL_PLUGINS } from "@/features/editor/plugins/editor-plugin-manifest";
 
+import { isSpellEnabled, setSpellEnabled } from "@/lib/spell-engine";
 import { cn } from "@/lib/utils";
 import { useI18n, LANGUAGES } from "@/lib/i18n";
 import { Label } from "@/components/ui/label";
@@ -87,6 +89,13 @@ export const SettingsSidebar = ({
 
   const [width, setWidth] = useState(initialWidth);
   const [height, setHeight] = useState(initialHeight);
+  // correttore ortografico on/off (Marco 22/7)
+  const [spellOn, setSpellOn] = useState(() => isSpellEnabled());
+  const toggleSpell = () => {
+    const next = !spellOn;
+    setSpellEnabled(editor?.canvas, next);
+    setSpellOn(next);
+  };
   const [background, setBackground] = useState(initialBackground);
   const [magic, setMagic] = useState(true); // #47: adatta anche gli elementi
 
@@ -271,6 +280,24 @@ export const SettingsSidebar = ({
           >
             {t("settings.grid.snap")}
           </Toggle>
+        </div>
+
+        <Separator />
+
+        {/* ── Correttore ortografico (Marco 22/7): abilita/disabilita ── */}
+        <div className="p-4 space-y-3">
+          <Label>{t("settings.spellcheck.title")}</Label>
+          <Toggle
+            on={spellOn}
+            onClick={toggleSpell}
+            icon={SpellCheck}
+            testId="settings-spellcheck"
+          >
+            {spellOn ? t("settings.spellcheck.on") : t("settings.spellcheck.off")}
+          </Toggle>
+          <p className="text-xs text-muted-foreground">
+            {t("settings.spellcheck.desc")}
+          </p>
         </div>
 
         <Separator />

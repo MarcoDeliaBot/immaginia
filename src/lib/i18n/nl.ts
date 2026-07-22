@@ -1287,4 +1287,8 @@ export const nl: Record<TranslationKey, string> = {
   "layers.tab.all": "Alle",
   "layers.tab.overlap": "Overlap",
   "layers.overlap.empty": "Selecteer een element om overlap te zien.",
+  "settings.spellcheck.title": "Spellingcontrole",
+  "settings.spellcheck.on": "Spellingcontrole aan",
+  "settings.spellcheck.off": "Spellingcontrole uit",
+  "settings.spellcheck.desc": "Onderstreept fouten in het rood. Zet uit om de rode golfjes te verbergen.",
 };

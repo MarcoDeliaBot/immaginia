@@ -1284,4 +1284,8 @@ export const fr: Record<TranslationKey, string> = {
   "layers.tab.all": "Tous",
   "layers.tab.overlap": "Chevauchement",
   "layers.overlap.empty": "Sélectionne un élément pour voir ce qui le chevauche.",
+  "settings.spellcheck.title": "Correcteur orthographique",
+  "settings.spellcheck.on": "Correcteur activé",
+  "settings.spellcheck.off": "Correcteur désactivé",
+  "settings.spellcheck.desc": "Souligne en rouge les fautes. Désactivez-le pour masquer les vaguelettes rouges.",
 };

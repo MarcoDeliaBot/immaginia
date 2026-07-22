@@ -1287,4 +1287,8 @@ export const de: Record<TranslationKey, string> = {
   "layers.tab.all": "Alle",
   "layers.tab.overlap": "Überlappung",
   "layers.overlap.empty": "Wähle ein Element, um Überlappungen zu sehen.",
+  "settings.spellcheck.title": "Rechtschreibprüfung",
+  "settings.spellcheck.on": "Rechtschreibprüfung an",
+  "settings.spellcheck.off": "Rechtschreibprüfung aus",
+  "settings.spellcheck.desc": "Unterstreicht Fehler rot. Zum Ausblenden der roten Wellen deaktivieren.",
 };
