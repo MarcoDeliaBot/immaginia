@@ -6,6 +6,26 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🌍 [A-grande/#314] i18n: colmare il divario inglese — 1ª ondata (22/7)
+Le chiavi i18n sono cresciute da 756 a **1228**: le ~324 aggiunte più di
+recente restavano in INGLESE in tutte le 30 lingue non-en/it. Prima ondata:
+**ES, FR, DE, PT, NL ritradotte per intero** (rispettivamente 194/225/216/194/
+223 chiavi). Metodo: un sub-agente "localizzatore professionista" per lingua
+(legge la chiave con en+it come riferimento di tono, preserva
+brand/formati/endonimi e i placeholder `{n}`/`{query}`), poi:
+- validazione automatica (`/tmp/validate-trans.mjs`): copertura totale, zero
+  vuoti, zero placeholder rotti;
+- revisione a campione a mano (io leggo queste 5 lingue): typografia corretta
+  (spazi fini FR, punteggiatura invertita ES, "du" informale DE), naturale;
+- merge con sovrascrittura in-place (`/tmp/merge-trans.mjs`), tsc pulito
+  (il tipo `Record<TranslationKey>` garantisce che nessuna chiave sia persa).
+Residui "== inglese" per queste lingue = termini identici legittimi (QR, PDF,
+PowerPoint, Magic Switch, English/Italiano, prestiti DE Text/Format/Sticker).
+⬜ Prossime ondate: PL RO RU UK EL CS SV… (alta risorsa); la coda a bassa
+risorsa (basco, maltese, islandese, baltiche…) resta in fallback inglese
+(corretto) finché non c'è una revisione affidabile — meglio inglese giusto che
+traduzioni non verificabili.
+
 ## ✉️ [A14] Verifica email attivata (22/7)
 `emailVerified` esisteva nello schema ma non era mai usato: ora c'è il flusso
 completo di conferma (stesso stile del recupero password).

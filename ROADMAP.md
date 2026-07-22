@@ -404,6 +404,16 @@ non pesano sul bundle iniziale).
 ⬜ Ancora mancanti (non-UE): Serbo, Bosniaco, Macedone, Montenegrino,
 + regionali (Galiziano, Gallese, Lussemburghese) + Turco. Poi extra-UE
 (arabo/ebraico: serve layout RTL). Un batch per lingua, fatte bene.
+🔁 **[A-grande] #314 — colmare il divario (22/7)**: da 756 le chiavi sono
+cresciute a **1228**; le ~324 aggiunte dopo restavano in inglese nelle 30
+lingue. **1ª ondata FATTA e verificata**: ES FR DE PT NL ritradotte per intero
+(sub-agenti "localizzatore professionista" per lingua, poi validazione
+automatica — copertura totale, placeholder `{n}`/`{query}` integri, nessun
+vuoto — e revisione a campione a mano). I residui "== inglese" sono termini
+identici legittimi (QR, PDF, PowerPoint, Magic Switch, endonimi English/
+Italiano, prestiti come Text/Format/Sticker in tedesco). ⬜ Ondate successive
+per le altre lingue ad alta risorsa (PL RO RU UK EL CS SV…); la coda a bassa
+risorsa resta in fallback inglese (corretto) in attesa di revisione madrelingua.
 
 ### 🗄️ TURNO DATABASE (19/7) — FATTO
 ✅ Pannello **/admin** per Marco (sessione superuser oppure chiave segreta
