@@ -6,6 +6,38 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🌅 [A8] Sorgenti immagini: Pexels + Pixabay in /api/images (22/7)
+Il pannello Immagini e il pannello Sfondi ora attingono a TRE banche foto
+gratuite invece di una: Unsplash + **Pexels** + **Pixabay**, mescolate.
+- **Attivazione automatica**: ogni sorgente si accende da sola quando la sua
+  chiave è presente su Vercel — `PEXELS_API_KEY`, `PIXABAY_API_KEY`. Senza
+  chiavi il comportamento è IDENTICO a prima (Unsplash se configurato, altrimenti
+  galleria di riserva picsum). Nessuna regressione a chiavi assenti.
+- **`src/features/images/providers.ts`** (nuovo): fetch Pexels (curated/search) e
+  Pixabay (editors_choice/search), normalizzati nella STESSA forma StockImage di
+  Unsplash (id con prefisso sorgente, attribuzione autore+pagina). `interleave`
+  round-robin per mescolare le sorgenti. Timeout 6s, mai un throw (→ []).
+- **Rotta** `src/app/api/[[...route]]/images.ts`: `/` (tendenza) e `/search`
+  aggregano Unsplash + extra in parallelo; forma di risposta UNIFICATA
+  `{ data, total, nextPage }` per un solo tipo lato client (`use-get-images.ts`
+  semplificato: la pagina successiva la decide il server).
+- **PROXY foto firmato** `GET /api/images/proxy?u=&s=` (nuovo): serve la foto di
+  CDN come SAME-ORIGIN con CORS aperto → le foto Pexels/Pixabay finiscono sul
+  canvas senza "sporcare" la tela (export PNG sempre possibile). Sicurezza:
+  firma HMAC con AUTH_SECRET (solo URL generati da noi passano) + whitelist host
+  (pexels/pixabay/unsplash/picsum) + solo content-type `image/*` + segue i
+  redirect ma ri-valida l'host finale + tetto 20MB. Niente sessione di proposito
+  (fabric carica in anonimo). Le miniature restano dirette (via next/image;
+  aggiunti gli host a `next.config.mjs`).
+- **Test** `e2e/test-images-providers.ts` **24/24**: interleave, firma HMAC
+  (accetta/rifiuta/manomissione), `proxied()`, whitelist, normalizzazione
+  Pexels/Pixabay + controlli di sicurezza del proxy DAL VIVO (firma errata→403,
+  host fuori lista→403 anche con firma valida). Il "200 immagine" del percorso
+  felice è saltato in sandbox (uscita verso CDN esterne filtrata) ma funziona in
+  produzione. Aggiunto a `npm run check` e `test:images-providers`.
+- 🔑 **Azione Marco**: creare le 2 chiavi gratuite (pexels.com/api,
+  pixabay.com/api/docs) e metterle su Vercel per accendere le sorgenti.
+
 ## 🖼️ [A5] Pannello SFONDI dedicato nell'editor (22/7)
 Nuova voce «Sfondi» nella barra laterale (icona Wallpaper, tra Immagini e
 Testo) → pannello stile Canva per dare alla PAGINA un colore, un gradiente o

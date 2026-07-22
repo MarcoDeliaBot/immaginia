@@ -124,6 +124,25 @@ const nextConfig = {
         hostname: "picsum.photos",
       },
       {
+        // Foto di riserva picsum servite via Fastly
+        protocol: "https",
+        hostname: "fastly.picsum.photos",
+      },
+      {
+        // Miniature Pexels ([A8]) — le foto sul canvas passano dal proxy firmato
+        protocol: "https",
+        hostname: "images.pexels.com",
+      },
+      {
+        // Miniature Pixabay ([A8])
+        protocol: "https",
+        hostname: "pixabay.com",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.pixabay.com",
+      },
+      {
         protocol: "https",
         hostname: "utfs.io",
       },

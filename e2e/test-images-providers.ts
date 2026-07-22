@@ -1,0 +1,145 @@
+import { config } from "dotenv";
+import {
+  interleave,
+  normPexels,
+  normPixabay,
+  proxied,
+  signImageUrl,
+  verifyImageSig,
+  PROXY_ALLOWED_HOSTS,
+} from "../src/features/images/providers";
+
+// Il proxy firma con AUTH_SECRET: carico gli stessi .env che usa `next start`,
+// così le firme del test combaciano con quelle del server (altrimenti 403).
+config({ path: ".env" });
+config({ path: ".env.local", override: true });
+
+// SORGENTI IMMAGINI ([A8], 22/7): Pexels + Pixabay normalizzati nella stessa
+// forma di Unsplash, mescolati, e serviti sul canvas via PROXY firmato (CORS
+// aperto, niente taint). Qui: logica pura + controlli di sicurezza del proxy
+// dal vivo (firma, host whitelist, content-type) contro il server locale.
+
+const failures: string[] = [];
+let total = 0;
+const check = (c: boolean, m: string) => {
+  total += 1;
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) failures.push(m);
+};
+
+// ── interleave: round-robin che mescola le sorgenti ──
+check(
+  JSON.stringify(interleave([[1, 3, 5], [2, 4], [6]])) === JSON.stringify([1, 2, 6, 3, 4, 5]),
+  "interleave alterna gli elementi delle liste (round-robin)",
+);
+check(JSON.stringify(interleave([])) === "[]", "interleave di zero liste è vuoto");
+check(
+  JSON.stringify(interleave([[], ["a", "b"]])) === JSON.stringify(["a", "b"]),
+  "interleave salta le liste vuote",
+);
+
+// ── Firma HMAC del proxy ──
+const sampleUrl = "https://images.pexels.com/photos/1/x.jpg";
+const sig = signImageUrl(sampleUrl);
+check(sig.length === 24, "la firma ha lunghezza fissa (24)");
+check(verifyImageSig(sampleUrl, sig), "verifyImageSig accetta la firma giusta");
+check(!verifyImageSig(sampleUrl, sig + "z"), "rifiuta una firma manomessa");
+check(!verifyImageSig(sampleUrl + "?a=1", sig), "rifiuta se l'URL cambia");
+check(!verifyImageSig(sampleUrl, ""), "rifiuta una firma vuota");
+
+// ── proxied(): URL same-origin firmato e verificabile ──
+const p = proxied(sampleUrl);
+check(p.startsWith("/api/images/proxy?u="), "proxied() punta all'endpoint proxy");
+const parsed = new URL("http://x" + p);
+check(parsed.searchParams.get("u") === sampleUrl, "proxied() incapsula l'URL originale");
+check(
+  verifyImageSig(parsed.searchParams.get("u")!, parsed.searchParams.get("s")!),
+  "la firma dentro proxied() è valida",
+);
+
+// ── whitelist host ──
+check(PROXY_ALLOWED_HOSTS.has("images.pexels.com"), "Pexels è tra gli host ammessi");
+check(PROXY_ALLOWED_HOSTS.has("pixabay.com") && PROXY_ALLOWED_HOSTS.has("cdn.pixabay.com"), "Pixabay è tra gli host ammessi");
+check(!PROXY_ALLOWED_HOSTS.has("example.com"), "un host qualsiasi NON è ammesso");
+
+// ── normalizzazione: Pexels → StockImage ──
+const px = normPexels({
+  id: 42,
+  url: "https://www.pexels.com/photo/42/",
+  alt: "un gatto",
+  photographer: "Mario",
+  photographer_url: "https://www.pexels.com/@mario",
+  src: { original: "o.jpg", large2x: "l2x.jpg", large: "l.jpg", medium: "m.jpg", tiny: "t.jpg" },
+});
+check(px.id === "pexels-42", "Pexels: id con prefisso sorgente");
+check(px.urls.regular.startsWith("/api/images/proxy?u="), "Pexels: la foto sul canvas passa dal proxy");
+check(px.urls.small === "m.jpg" && px.urls.thumb === "t.jpg", "Pexels: miniature dirette (medium/tiny)");
+check(px.user.name === "Mario" && px.links.html.includes("pexels.com"), "Pexels: attribuzione autore + pagina");
+
+// ── normalizzazione: Pixabay → StockImage ──
+const pb = normPixabay({
+  id: 7,
+  pageURL: "https://pixabay.com/photos/x-7/",
+  tags: "mare, sole",
+  previewURL: "prev.jpg",
+  webformatURL: "web.jpg",
+  largeImageURL: "large.jpg",
+  user: "Lucia",
+});
+check(pb.id === "pixabay-7", "Pixabay: id con prefisso sorgente");
+check(pb.urls.regular.startsWith("/api/images/proxy?u="), "Pixabay: la foto sul canvas passa dal proxy");
+check(pb.urls.small === "web.jpg" && pb.urls.thumb === "prev.jpg", "Pixabay: miniature dirette (webformat/preview)");
+check(pb.user.name === "Lucia" && pb.links.html.includes("pixabay.com"), "Pixabay: attribuzione autore + pagina");
+
+// ── PROXY dal vivo (server locale): sicurezza ──
+void (async () => {
+  const BASE = process.env.BASE_URL || "http://localhost:3000";
+  const get = async (path: string) => {
+    try {
+      const r = await fetch(BASE + path, { redirect: "manual" });
+      return { status: r.status, ct: r.headers.get("content-type") || "", acao: r.headers.get("access-control-allow-origin") || "" };
+    } catch {
+      return { status: 0, ct: "", acao: "" };
+    }
+  };
+
+  const live = await get("/api/health");
+  if (live.status === 0) {
+    console.log("  (server locale non raggiungibile: salto i controlli dal vivo del proxy)");
+  } else {
+    // firma sbagliata → 403
+    const bad = await get(`/api/images/proxy?u=${encodeURIComponent("https://picsum.photos/id/10/200")}&s=deadbeefdeadbeefdeadbeef`);
+    check(bad.status === 403, `firma non valida → 403 (era ${bad.status})`);
+
+    // host non ammesso ma firma VALIDA → 403 (anti-SSRF)
+    const evil = "https://example.com/secret.png";
+    const evilRes = await get(`/api/images/proxy?u=${encodeURIComponent(evil)}&s=${signImageUrl(evil)}`);
+    check(evilRes.status === 403, `host fuori whitelist → 403 anche con firma valida (era ${evilRes.status})`);
+
+    // picsum firmato (host ammesso, foto pubblica) → 200 image/* con CORS aperto.
+    // In sandbox l'uscita verso le CDN esterne è filtrata: se la foto non è
+    // raggiungibile NEMMENO in diretta, il percorso felice non è verificabile
+    // qui (in produzione l'uscita è aperta) → lo segnalo invece di fallire.
+    const good = "https://picsum.photos/id/237/300/200";
+    let egressOk = false;
+    try {
+      const direct = await fetch(good, { signal: AbortSignal.timeout(6000) });
+      egressOk = direct.status === 200;
+    } catch {
+      egressOk = false;
+    }
+    if (!egressOk) {
+      console.log("  (uscita verso le CDN esterne filtrata in sandbox: salto il 200 del percorso felice; in produzione l'uscita è aperta)");
+    } else {
+      const goodRes = await get(`/api/images/proxy?u=${encodeURIComponent(good)}&s=${signImageUrl(good)}`);
+      check(goodRes.status === 200 && goodRes.ct.startsWith("image/"), `foto ammessa e firmata → 200 immagine (era ${goodRes.status} ${goodRes.ct})`);
+      check(goodRes.acao === "*", "il proxy risponde con CORS aperto (niente taint sul canvas)");
+    }
+  }
+
+  console.log(`\n${failures.length ? "✗" : "✓"} images-providers: ${total - failures.length}/${total}`);
+  if (failures.length) {
+    console.error(failures.join("\n"));
+    process.exit(1);
+  }
+})();

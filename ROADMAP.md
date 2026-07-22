@@ -194,7 +194,15 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   eventuale compatibilità futura C2PA/Content Credentials. Idea preservata, ma
   non va sbandierata, non assegna superiorità morale e non limita copia/remix
   dei contenuti pubblici.
-- **Sorgenti immagini**: aggiungere Pexels/Pixabay (🔑 chiavi gratuite Marco).
+- ✅ **Sorgenti immagini** (22/7, [A8]): Pexels + Pixabay affiancano Unsplash in
+  `/api/images` (tendenza + ricerca), mescolate (round-robin), normalizzate nella
+  stessa forma. Ogni sorgente si accende DA SOLA quando la sua chiave è su Vercel
+  (`PEXELS_API_KEY`, `PIXABAY_API_KEY`); senza chiavi tutto resta com'era. Le foto
+  Pexels/Pixabay finiscono sul canvas via un **proxy firmato** same-origin
+  (`/api/images/proxy`, HMAC + whitelist host + solo image/*), così non
+  "sporcano" la tela e l'export resta sempre possibile. Test
+  `e2e/test-images-providers.ts` 24/24. 🔑 Restano a Marco: mettere le due chiavi
+  gratuite su Vercel per accendere le sorgenti in produzione.
 
 ### 🔑 DIPENDE DA TE — io non posso (account personali)
 - Chiavi **OAuth** Google + GitHub → login social attivo.
@@ -1149,8 +1157,8 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
   Create (già tracciati)
 - 🔴 RECUPERATO **Brand Kit** (colori/font/loghi del marchio, dall'audit:
   "❌ niente Brand Kit") — mattone anche per la fabbrica template #74
-- 🔴 RECUPERATO **Più sorgenti immagini gratuite** (oggi solo Unsplash:
-  aggiungere Pexels/Pixabay — 🔑 chiavi gratuite di Marco)
+- ✅ FATTO (22/7, [A8]) **Più sorgenti immagini gratuite** — Pexels + Pixabay
+  in `/api/images` (proxy firmato per il canvas). 🔑 restano le 2 chiavi su Vercel.
 - 🔴 RECUPERATO **Avnac-Studio da ispezionare** (MIT, clonato in
   repos/avnac — feature portabili: proxy media, tool canvas)
 
