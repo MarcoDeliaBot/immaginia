@@ -7,6 +7,18 @@
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ## 🧹 Bonifica + lista segnalazioni (22/7 notte, autonoma)
+- ✅ **[A11] Endpoint fabbrica template** — nuovo file
+  `src/app/api/[[...route]]/templates.ts` montato su `/api/templates`:
+  `POST /api/templates/ingest` per n8n. Auth: `X-Admin-Key`=ADMIN_SETUP_KEY
+  oppure sessione superuser (identità catturata a body intatto, bug-class
+  safe). Body: name/width/height/json (+ thumbnailUrl data:image|https,
+  isPro, ownerEmail, upsertByName per idempotenza retry). Owner di default:
+  il superuser. Validazioni dure pre-DB (json parsabile, thumbnail solo
+  immagine). Test `e2e/test-ingest.mjs` 6/6 (percorsi auth+validazione; il
+  tratto DB usa lo stesso pattern drizzle di social.ts use/:id già in prod
+  — il driver neon-http non si collega a un postgres locale in sandbox).
+  Per accendere la fabbrica: ADMIN_SETUP_KEY su Vercel + workflow n8n che fa
+  POST con header X-Admin-Key.
 - ✅ **Bonifica bug-class «getAuthUser dopo zValidator(json)»** su TUTTO il
   backend: admin.ts era l'unico file minato (fixato); folders.ts falso
   allarme (verifyAuth sempre primo), social.ts pattern sicuro ovunque

@@ -196,7 +196,11 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 - ✅ già fatto: dominio **www.immaginia.com**.
 - ✅ già fatto: **n8n self-hosted NOSTRO su `n8nprimosugoogle.com`** (21/7) →
   sblocca la fabbrica template #74 e le automazioni (moderazione, ticket, legale).
-  Resta da fare a me: l'endpoint `POST /api/templates/ingest` + il workflow n8n.
+  ✅ FATTO (22/7) l'endpoint `POST /api/templates/ingest` — auth X-Admin-Key
+  (per n8n) o sessione superuser, validazione dura (json parsabile, thumbnail
+  solo data:image/https), owner = superuser o ownerEmail, `upsertByName` per
+  l'idempotenza dei retry. Test e2e/test-ingest.mjs 6/6.
+  ⬜ Resta: il workflow n8n (config sul server n8n + ADMIN_SETUP_KEY su Vercel).
 
 *(Dettaglio completo di ogni voce nelle sezioni sotto.)*
 
@@ -1153,7 +1157,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
 | ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `AUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
-| ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8nprimosugoogle.com`** (21/7) | self-hosted, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | resta a me: endpoint `/api/templates/ingest` + workflow |
+| ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8nprimosugoogle.com`** (21/7) | self-hosted, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | endpoint `/api/templates/ingest` ✅ FATTO (22/7); resta il workflow n8n |
 
 ---
 
