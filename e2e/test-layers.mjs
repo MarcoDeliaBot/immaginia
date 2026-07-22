@@ -70,7 +70,15 @@ try {
   check(true, "espandendo il gruppo compaiono i sottogruppi (figli, depth=1)");
 
   // 4) SOVRAPPOSIZIONE: col testo selezionato mostra solo testo + rettangolo (non il gruppo lontano)
-  await pg.locator('[data-testid="layer-row"]', { hasText: "13 GIUGNO" }).first().click();
+  // (le righe ora sono anteprime-immagine: selezioniamo il testo via editor)
+  await pg.evaluate(() => {
+    const c = window.__ed.canvas;
+    const tb = c.getObjects().find((o) => o.text === "13 GIUGNO");
+    if (tb) {
+      c.setActiveObject(tb);
+      c.requestRenderAll();
+    }
+  });
   await pg.locator('[data-testid="layers-tab-overlap"]').click();
   await pg.waitForFunction(
     () => document.querySelectorAll('[data-testid="layer-row"][data-depth="0"]').length === 2,

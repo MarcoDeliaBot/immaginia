@@ -68,6 +68,12 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   scopribilità, la toolbar flottante "Posizione" ora ha un pulsante **Livelli**
   (`ft-show-layers`) che apre il pannello. i18n it+en (altre lingue fallback en).
   Test `e2e/test-layers.mjs` 7/7 (verificato anche con screenshot).
+  - ✅ **RILEGGIBILITÀ (Marco 22/7: "non si legge nulla")**: righe rifatte come
+    Canva — **anteprima GRANDE a tutta riga** (h-11, sorgente ~220px) su **sfondo
+    grigio medio `#c7ccd6`** (così il testo BIANCO si legge), maniglia di
+    trascinamento (GripVertical) a sinistra, azioni su hover in una chip bianca.
+    Tolta l'etichetta-testo ridondante (l'anteprima È il contenuto); nome
+    personalizzato come piccola etichetta se rinominato.
 
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,

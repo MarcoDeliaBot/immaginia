@@ -6,6 +6,7 @@ import {
   ChevronUp,
   Eye,
   EyeOff,
+  GripVertical,
   Group as GroupIcon,
   ImageIcon,
   Lock,
@@ -111,7 +112,8 @@ export const LayersSidebar = ({
     try {
       const w = Math.max(1, o.getScaledWidth());
       const h = Math.max(1, o.getScaledHeight());
-      const mult = Math.min(1.5, Math.max(0.02, 48 / Math.max(w, h)));
+      // risoluzione sorgente generosa (~220px) così l'anteprima grande resta nitida
+      const mult = Math.min(2, Math.max(0.05, 220 / Math.max(w, h)));
       url = o.toDataURL({ format: "png", multiplier: mult, enableRetinaScaling: false });
     } catch {
       url = null;
@@ -218,6 +220,10 @@ export const LayersSidebar = ({
     const isOpen = expanded.has(o);
     const thumb = thumbFor(o);
     const draggable = index !== null && tab === "all";
+    const customName =
+      typeof (o as any).label === "string" && (o as any).label.trim()
+        ? (o as any).label.slice(0, 40)
+        : "";
 
     return (
       <div key={(o as any).__uid ?? `${depth}-${index}-${labelFor(o)}`}>
@@ -248,48 +254,34 @@ export const LayersSidebar = ({
             setDragIdx(null);
             setOverIdx(null);
           }}
-          style={{ paddingLeft: 8 + depth * 16 }}
           className={cn(
-            "group flex items-center gap-2 rounded-lg py-1.5 pr-2 transition",
+            "group relative flex items-center gap-1 rounded-xl py-1.5 pl-1 pr-1.5 transition",
+            isActive
+              ? "bg-primary/10 ring-2 ring-primary/60"
+              : "bg-slate-100 hover:bg-slate-200/70",
             draggable ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
-            isActive ? "bg-primary/10 ring-1 ring-primary/40" : "hover:bg-muted",
+            !o.visible && "opacity-60",
             dragIdx === index && index !== null && "opacity-50",
             overIdx === index && dragIdx !== null && dragIdx !== index &&
               "ring-2 ring-primary/50 ring-inset",
           )}
         >
+          {/* maniglia di trascinamento (come Canva) */}
+          <span className="shrink-0 text-slate-400 group-hover:text-slate-500">
+            <GripVertical className="size-4" />
+          </span>
+
           {/* freccia espansione gruppo */}
-          {isGroup ? (
+          {isGroup && (
             <button
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleExpand(o);
-              }}
+              onClick={(e) => { e.stopPropagation(); toggleExpand(o); }}
               data-testid="layer-expand"
-              className="grid size-5 shrink-0 place-items-center rounded text-muted-foreground hover:text-foreground"
+              className="grid size-5 shrink-0 place-items-center rounded text-slate-500 hover:text-slate-800"
               aria-label={isOpen ? t("layers.up") : t("layers.down")}
             >
-              {isOpen ? <ChevronDown className="size-3.5" /> : <ChevronRight className="size-3.5" />}
+              {isOpen ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}
             </button>
-          ) : (
-            <span className="w-5 shrink-0" />
           )}
-
-          {/* ANTEPRIMA del contenuto (come Canva) */}
-          <span
-            data-testid="layer-thumb"
-            className={cn(
-              "grid h-9 w-14 shrink-0 place-items-center overflow-hidden rounded-md border",
-              isActive ? "border-primary/40 bg-primary/5" : "border-transparent bg-muted",
-            )}
-          >
-            {thumb ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={thumb} alt="" className="max-h-full max-w-full object-contain" />
-            ) : (
-              <Icon className="size-4 text-muted-foreground" />
-            )}
-          </span>
 
           {editing === o ? (
             <input
@@ -304,72 +296,56 @@ export const LayersSidebar = ({
                 if (e.key === "Escape") setEditing(null);
               }}
               maxLength={40}
-              className="min-w-0 flex-1 rounded border border-primary/50 bg-white px-1.5 py-0.5 text-[13px] outline-none"
+              className="min-w-0 flex-1 rounded border border-primary/50 bg-white px-1.5 py-1 text-[13px] outline-none"
             />
           ) : (
-            <span
-              onDoubleClick={(e) => {
-                e.stopPropagation();
-                startRename(o);
-              }}
-              title={t("layers.renameHint")}
-              className={cn(
-                "flex-1 truncate text-[13px]",
-                isActive && "font-medium text-primary",
-                !o.visible && "line-through opacity-40",
+            /* ANTEPRIMA GRANDE e leggibile: sfondo grigio medio (regge testo bianco) */
+            <div
+              data-testid="layer-thumb"
+              onDoubleClick={(e) => { e.stopPropagation(); startRename(o); }}
+              title={customName || t("layers.renameHint")}
+              className="relative grid h-11 min-w-0 flex-1 place-items-center overflow-hidden rounded-lg bg-[#c7ccd6]"
+            >
+              {thumb ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={thumb} alt="" className="max-h-[38px] max-w-[88%] object-contain" />
+              ) : (
+                <span className="flex items-center gap-1.5 text-slate-700">
+                  <Icon className="size-4" />
+                  <span className="truncate text-[13px] font-medium">{labelFor(o)}</span>
+                </span>
               )}
-            >
-              {labelFor(o)}
-            </span>
+              {customName && (
+                <span className="absolute left-1 top-1 max-w-[70%] truncate rounded bg-white/85 px-1 text-[10px] font-medium text-slate-600">
+                  {customName}
+                </span>
+              )}
+              {locked && (
+                <span className="absolute right-1 top-1 text-primary">
+                  <Lock className="size-3" />
+                </span>
+              )}
+            </div>
           )}
-          {locked && <Lock className="size-3 shrink-0 text-primary" />}
 
-          <div className="flex items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
-            <button
-              onClick={(e) => { e.stopPropagation(); startRename(o); }}
-              className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-background hover:text-foreground"
-              aria-label={t("layers.rename")}
-            >
-              <Pencil className="size-3.5" />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); toggleLockRow(o); }}
-              className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-background hover:text-foreground"
-              aria-label={locked ? t("layers.unlock") : t("layers.lock")}
-            >
-              {locked ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); moveUp(o); }}
-              className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-background hover:text-foreground"
-              aria-label={t("layers.up")}
-            >
-              <ChevronUp className="size-3.5" />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); moveDown(o); }}
-              className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-background hover:text-foreground"
-              aria-label={t("layers.down")}
-            >
-              <ChevronDown className="size-3.5" />
-            </button>
-            <button
-              onClick={(e) => { e.stopPropagation(); toggleVisible(o); }}
-              className="grid size-6 place-items-center rounded text-muted-foreground hover:bg-background hover:text-foreground"
-              aria-label={o.visible ? t("layers.hide") : t("layers.show")}
-            >
-              {o.visible ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
-            </button>
+          {/* azioni su hover (chip bianca per restare leggibili sopra l'anteprima) */}
+          <div className="absolute right-1.5 flex items-center gap-0.5 rounded-lg bg-white/95 px-0.5 opacity-0 shadow-sm ring-1 ring-slate-200 transition group-hover:opacity-100">
+            <button onClick={(e) => { e.stopPropagation(); startRename(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.rename")}><Pencil className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); toggleLockRow(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={locked ? t("layers.unlock") : t("layers.lock")}>{locked ? <Lock className="size-3.5" /> : <LockOpen className="size-3.5" />}</button>
+            <button onClick={(e) => { e.stopPropagation(); moveUp(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.up")}><ChevronUp className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); moveDown(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={t("layers.down")}><ChevronDown className="size-3.5" /></button>
+            <button onClick={(e) => { e.stopPropagation(); toggleVisible(o); }} className="grid size-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-slate-800" aria-label={o.visible ? t("layers.hide") : t("layers.show")}>{o.visible ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}</button>
           </div>
         </div>
 
-        {/* sottogruppi: figli del gruppo (ricorsivo) */}
+        {/* sottogruppi: figli del gruppo (ricorsivo). L'indent si accumula
+            perché i wrapper si annidano (gruppo dentro gruppo). */}
         {isGroup && isOpen && (
-          <div className="mt-0.5 space-y-0.5 border-l border-dashed border-slate-200" style={{ marginLeft: 8 + depth * 16 }}>
+          <div className="ml-4 mt-1 space-y-1 border-l border-dashed border-slate-300 pl-2">
             {children.length ? (
               children.map((child) => renderRow(child, depth + 1, null))
             ) : (
-              <p className="py-1 pl-4 text-[12px] text-muted-foreground">—</p>
+              <p className="py-1 pl-2 text-[12px] text-muted-foreground">—</p>
             )}
           </div>
         )}
@@ -429,7 +405,7 @@ export const LayersSidebar = ({
       )}
 
       <ScrollArea>
-        <div className="space-y-0.5 p-3" data-testid="layers-list">
+        <div className="space-y-1.5 p-3" data-testid="layers-list">
           {overlapBase.map((o, i) => renderRow(o, 0, tab === "all" ? i : null))}
         </div>
       </ScrollArea>
