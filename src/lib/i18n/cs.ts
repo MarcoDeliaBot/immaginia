@@ -1332,4 +1332,5 @@ export const cs: Record<TranslationKey, string> = {
   "bg.photos.none": "No photos for “{query}”. Try another word.",
   "bg.recents": "Recent",
   "bg.apply": "Use as background",
+  "navbar.openSvg.extWarn": "{n} external image(s) couldn’t be embedded: they may not display or export.",
 };

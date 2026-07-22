@@ -69,12 +69,16 @@ const importAndCount = (pg, variant) =>
     }
     const ed = window.__ed;
     const n = await ed.importSvgAsLayers(svg);
-    await new Promise((r) => setTimeout(r, 500));
+    await new Promise((r) => setTimeout(r, 300));
     const objs = ed.canvas.getObjects();
+    // il progetto SALVATO deve contenere il src dell'immagine (data URL):
+    // altrimenti l'immagine sparirebbe al ricaricamento.
+    const savedHasImg = JSON.stringify(ed.canvas.toJSON(["src"])).includes("data:image");
     return {
       returned: n,
       images: objs.filter((o) => o.type === "image").length,
       shapes: objs.filter((o) => /rect|circle|path|polygon|ellipse|group/.test(o.type || "")).length,
+      savedHasImg,
     };
   }, variant);
 
@@ -84,6 +88,7 @@ const importAndCount = (pg, variant) =>
   const r = await importAndCount(pg, "plain");
   console.log("  · plain href →", JSON.stringify(r));
   check(r.images >= 1, "href semplice (SVG 2): l'immagine incorporata entra come livello");
+  check(r.savedHasImg, "href semplice: l'immagine SOPRAVVIVE al salvataggio (src nel JSON)");
   await ctx.close();
 }
 
@@ -93,6 +98,7 @@ const importAndCount = (pg, variant) =>
   const r = await importAndCount(pg, "xlink");
   console.log("  · xlink:href →", JSON.stringify(r));
   check(r.images >= 1, "xlink:href (SVG 1.1): l'immagine incorporata entra come livello");
+  check(r.savedHasImg, "xlink:href: l'immagine SOPRAVVIVE al salvataggio (src nel JSON)");
   await ctx.close();
 }
 
@@ -102,6 +108,52 @@ const importAndCount = (pg, variant) =>
   const r = await importAndCount(pg, "shapes");
   console.log("  · shapes →", JSON.stringify(r));
   check(r.shapes >= 1, "forme: rettangolo/cerchio entrano come livelli");
+  await ctx.close();
+}
+
+// PNG 1×1 (per servire un'immagine "esterna" dal route Playwright)
+const PNG = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+// 4) IMMAGINE ESTERNA (CORS ok) — deve essere PRE-INCORPORATA in base64 ([A13])
+{
+  const { ctx, pg } = await newEditorPage();
+  // finge una CDN esterna che risponde con CORS aperto → la fetch riesce
+  await pg.route("https://ext.example/ok.png", (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "image/png",
+      headers: { "access-control-allow-origin": "*" },
+      body: PNG,
+    }),
+  );
+  const r = await pg.evaluate(async () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120"><image xlink:href="https://ext.example/ok.png" x="10" y="10" width="60" height="60"/></svg>`;
+    const res = await window.__ed.importSvgAsLayers(svg);
+    const s = JSON.stringify(window.__ed.canvas.toJSON(["src"]));
+    return { res, hasData: s.includes("data:image"), hasExt: s.includes("ext.example") };
+  });
+  console.log("  · external ok →", JSON.stringify(r));
+  check(r.res.inlined >= 1, "immagine esterna (CORS ok): incorporata in base64");
+  check(r.hasData && !r.hasExt, "nel progetto salvato c'è il data URL, non l'URL esterno");
+  check(r.res.failed === 0, "nessun fallimento quando l'immagine si scarica");
+  await ctx.close();
+}
+
+// 5) IMMAGINE ESTERNA che NON si scarica — conteggiata come fallita ([A13])
+{
+  const { ctx, pg } = await newEditorPage();
+  await pg.route("https://ext.example/bad.png", (r) => r.abort());
+  const r = await pg.evaluate(async () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><image href="https://ext.example/bad.png" x="10" y="10" width="60" height="60"/></svg>`;
+    const res = await window.__ed.importSvgAsLayers(svg);
+    return { res };
+  });
+  console.log("  · external fail →", JSON.stringify(r));
+  check(r.res.failed >= 1, "immagine esterna non scaricabile: contata come fallita");
+  check(r.res.inlined === 0, "nessuna incorporata quando il download fallisce");
   await ctx.close();
 }
 

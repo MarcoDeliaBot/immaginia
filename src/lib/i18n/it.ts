@@ -1332,4 +1332,5 @@ export const it: Record<TranslationKey, string> = {
   "bg.photos.none": "Nessuna foto per “{query}”. Prova un’altra parola.",
   "bg.recents": "Recenti",
   "bg.apply": "Usa come sfondo",
+  "navbar.openSvg.extWarn": "{n} immagine/i esterna/e non incorporabile/i: potrebbe non comparire o non finire nell’export.",
 };

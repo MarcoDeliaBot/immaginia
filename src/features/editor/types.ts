@@ -323,6 +323,14 @@ export type AlignDirection =
   | "middleV"
   | "bottom";
 
+// Esito dell'import SVG ([A13]): quanti livelli, quante immagini esterne
+// incorporate in base64 e quante NON si sono potute incorporare (da segnalare).
+export interface SvgImportResult {
+  imported: number;
+  inlined: number;
+  failed: number;
+}
+
 export interface Editor {
   /** Command layer V1: allowlist validata, serializzabile e atomica. */
   executeCommand: (
@@ -344,7 +352,7 @@ export interface Editor {
   setBackgroundImage: (url: string) => void;
   setBackgroundGradient: (colors: string[], angleDeg: number) => void;
   applyGradientFill: (colors: string[], angleDeg: number) => void;
-  importSvgAsLayers: (svgText: string) => Promise<number>;
+  importSvgAsLayers: (svgText: string) => Promise<SvgImportResult>;
   importPsdAsLayers: (buffer: ArrayBuffer) => Promise<{
     imported: number;
     skipped: number;

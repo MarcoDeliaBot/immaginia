@@ -22,6 +22,7 @@ import {
   ImageAdjust,
   DEFAULT_ADJUST,
   WatermarkConfig,
+  SvgImportResult,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
@@ -435,11 +436,18 @@ const buildEditor = ({
   // IMPORTA SVG COME LIVELLI (richiesta Marco 18/7: "copiare i livelli da
   // Canva"): Canva → Scarica come SVG → qui ogni elemento diventa un
   // oggetto VERO e separato (fabric ha il parser nativo).
-  const importSvgAsLayers = (svgText: string): Promise<number> =>
-    new Promise((resolve) => {
-      fabric.loadSVGFromString(svgText, (objects) => {
+  // Import SVG rinforzato ([A13]): PRE-INCORPORA in base64 le immagini con URL
+  // esterni (così non spariscono, non tainano la tela), ATTENDE il load prima
+  // di salvare e RIPORTA quante immagini esterne non si sono potute incorporare.
+  const importSvgAsLayers = async (svgText: string): Promise<SvgImportResult> => {
+    const { inlineSvgImages } = await import(
+      "@/features/editor/utils/svg-inline"
+    );
+    const { svg, inlined, hrefs } = await inlineSvgImages(svgText);
+    return new Promise((resolve) => {
+      fabric.loadSVGFromString(svg, async (objects) => {
         const objs = (objects || []).filter(Boolean);
-        if (!objs.length) return resolve(0);
+        if (!objs.length) return resolve({ imported: 0, inlined, failed: 0 });
         const ws = getWorkspace();
         const baseLeft = (ws?.left ?? 0) + 40;
         const baseTop = (ws?.top ?? 0) + 40;
@@ -457,12 +465,61 @@ const buildEditor = ({
           o.setCoords();
           canvas.add(o);
         });
+        // RI-IDRATA le immagini: il parser SVG di fabric crea gli oggetti
+        // immagine ma lascia l'elemento (e quindi il `src` salvato) VUOTO →
+        // l'immagine sparirebbe al ricaricamento. Ricarichiamo ogni immagine
+        // dal suo href finale (data URL dopo l'inline), conservando la
+        // geometria SVG. Attendiamo tutto PRIMA di salvare.
+        const imageObjs = objs.filter((o) => o.type === "image") as fabric.Image[];
+        let failedLoads = 0;
+        await Promise.all(
+          imageObjs.map(
+            (o, i) =>
+              new Promise<void>((res) => {
+                const href = hrefs[i];
+                if (!href) {
+                  res();
+                  return;
+                }
+                const geom = {
+                  width: o.width,
+                  height: o.height,
+                  scaleX: o.scaleX,
+                  scaleY: o.scaleY,
+                };
+                let settled = false;
+                const done = (ok: boolean) => {
+                  if (settled) return;
+                  settled = true;
+                  if (!ok) failedLoads += 1;
+                  res();
+                };
+                // guardia anti-blocco se l'immagine non carica mai
+                const timer = setTimeout(() => done(false), 8000);
+                o.setSrc(
+                  href,
+                  () => {
+                    clearTimeout(timer);
+                    // ripristina la dimensione voluta dall'SVG (setSrc la
+                    // riporterebbe alla dimensione naturale dell'immagine)
+                    o.set(geom);
+                    o.setCoords();
+                    done(Boolean((o as unknown as { _element?: unknown })._element));
+                  },
+                  { crossOrigin: "anonymous" },
+                );
+              }),
+          ),
+        );
         canvas.discardActiveObject();
         canvas.requestRenderAll();
         save();
-        resolve(objs.length);
+        // `failedLoads` è l'esito autorevole (dopo aver PROVATO a caricare ogni
+        // immagine): niente doppi conteggi con l'inline.
+        resolve({ imported: objs.length, inlined, failed: failedLoads });
       });
     });
+  };
 
   // IMPORTA PSD COME LIVELLI RASTER SEPARATI. Il parser pesante e caricato
   // solo quando serve; posizione, ordine, opacita, visibilita, nome e i blend

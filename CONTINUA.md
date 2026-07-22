@@ -6,6 +6,26 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🧩 [A13] Import SVG: hardening immagini esterne + fix persistenza (22/7)
+Rinforzato l'import SVG come livelli. Scoperto e RISOLTO anche un bug latente:
+il parser SVG di fabric 5.3 creava gli oggetti immagine ma con l'elemento VUOTO
+→ `src` vuoto nel JSON → **l'immagine spariva al ricaricamento** (provato
+leggendo `canvas.toJSON`). Ora:
+- **`src/features/editor/utils/svg-inline.ts`** (nuovo, client): `inlineSvgImages`
+  trova gli `<image>` con URL http(s) e li PRE-INCORPORA in base64
+  (fetch→FileReader dataURL, timeout 8s, limite 12MB, solo content-type
+  immagine). Ritorna l'SVG modificato + conteggi + gli href finali in ordine.
+- **`importSvgAsLayers`** (use-editor.ts): dopo `loadSVGFromString`, RI-IDRATA
+  ogni immagine con `o.setSrc(hrefFinale)` (geometria SVG conservata) e ATTENDE
+  tutti i load PRIMA di `save()` → l'immagine ha sempre elemento e `src`, quindi
+  sopravvive al salvataggio. Ritorna `{ imported, inlined, failed }`.
+- **Avviso**: se qualche immagine esterna non si scarica (CORS/rete),
+  `navbar.tsx` mostra `toast.warning` con quante non incorporate (chiave i18n
+  `navbar.openSvg.extWarn` ×32). Le embedded/inlined non tainano mai la tela.
+- **Test** `e2e/test-svg-import.mjs` **10/10**: href SVG2 + xlink SVG1.1 +
+  **persistenza nel JSON** (il bug storico) + esterna CORS-ok (→ data URL nel
+  salvato, niente URL esterno) + esterna ko (contata come fallita).
+
 ## 🌅 [A8] Sorgenti immagini: Pexels + Pixabay in /api/images (22/7)
 Il pannello Immagini e il pannello Sfondi ora attingono a TRE banche foto
 gratuite invece di una: Unsplash + **Pexels** + **Pixabay**, mescolate.

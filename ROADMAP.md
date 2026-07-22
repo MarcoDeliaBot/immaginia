@@ -121,10 +121,16 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 - **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
   regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
   (serve il layout RTL).
-- **Import SVG** ✅ (verificato 20/7): forme, testi E immagini incorporate
-  entrano come livelli. Il bug storico "le immagini si perdono" NON si riproduce
-  su fabric 5.3: test `test-svg-import` prova sia `<image href>` (SVG 2) sia
-  `xlink:href` (SVG 1.1) → l'immagine entra in entrambi i casi. Se un SVG Canva
+- **Import SVG** ✅ RINFORZATO (22/7, [A13]): forme, testi E immagini entrano
+  come livelli. Il parser SVG di fabric 5.3 creava gli oggetti immagine ma
+  lasciava l'elemento VUOTO → l'immagine spariva al ricaricamento: ora ogni
+  immagine viene RI-IDRATATA dal suo href (`setSrc`, geometria conservata) e
+  attesa PRIMA di salvare → sopravvive al salvataggio (provato leggendo il JSON).
+  Le immagini con URL esterni vengono PRE-INCORPORATE in base64 (fetch→dataURL,
+  quando il CORS lo permette) così non tainano la tela e non spariscono; quelle
+  che non si scaricano vengono contate e SEGNALATE con un avviso. Test
+  `test-svg-import` **10/10** (href SVG2 + xlink SVG1.1 + persistenza + esterna
+  ok/ko). Se un SVG Canva
   reale dovesse ancora perdere immagini, serve quel file specifico per riprodurre.
 - **/admin**: fatto; restano grafico azioni-per-giorno, feedback "letti",
   risposta via email dal pannello (dopo SMTP).
@@ -1045,18 +1051,18 @@ futuro: immagini su storage invece di data:URL nel JSON — M5)
 non vengono importate.** L'import (importSvgAsLayers, use-editor.ts) usa
 `fabric.loadSVGFromString`: le forme/testi diventano livelli veri, ma le
 immagini raster embedded (`<image>`) si perdono. CAUSA CONFERMATA con test
-diagnostico (fabric 5.3.0): fabric legge SOLO il vecchio attributo
-`xlink:href` (SVG 1.1) → con `href` (SVG 2, formato moderno usato da molti
-export) crea l'oggetto immagine ma NON carica i pixel (_element vuoto) →
-immagine invisibile/persa. CONCAUSE PROBABILI (da verificare): immagini
-con URL ESTERNI (CORS/rete falliscono in silenzio) e timing async (il
-callback può risolversi prima del load). PIANO FIX: (1) pre-normalizzare
-l'SVG href↔xlink:href prima del parsing (via DOMParser o regex) così fabric
-riconosce sempre l'attributo; (2) pre-inline le immagini esterne come
-base64 (fetch→dataURL) quando il CORS lo permette; (3) attendere davvero il
-load delle immagini prima di add+save (evitare oggetti vuoti); (4) se
-un'immagine proprio non carica, avvisare l'utente invece di perderla muta.
-Test diagnostico: /home/claude/progetto-canva/diag-svg.mjs.
+diagnostico (fabric 5.3.0): il parser SVG crea l'oggetto immagine ma NON
+carica i pixel (_element vuoto) → immagine invisibile/persa e, soprattutto,
+`src` VUOTO nel JSON salvato → persa al ricaricamento. ✅ RISOLTO (22/7,
+[A13], commit in main): (1) href↔xlink già normalizzato dal 20/7; (2)
+`inlineSvgImages` pre-incorpora le immagini esterne in base64
+(fetch→dataURL, con timeout e limite peso) quando il CORS lo permette; (3)
+dopo il parse, OGNI immagine viene RI-IDRATATA con `setSrc` dal suo href
+finale (geometria SVG conservata) e ATTESA prima di `save()` → l'elemento e
+il `src` ci sono sempre; (4) le immagini che non si scaricano sono contate e
+segnalate con `toast.warning`. `src/features/editor/utils/svg-inline.ts` +
+`importSvgAsLayers` (ritorna `{imported,inlined,failed}`). Test
+`e2e/test-svg-import.mjs` 10/10 (incluse persistenza + esterne ok/ko).
 Follow-up registrati: più pack icone (Bs/Fa/Md via react-icons, stessa
 lazy-lib dei Tabler) · self-host già completo, nessun CDN residuo OCR.
 

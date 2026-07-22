@@ -313,9 +313,13 @@ export const Navbar = ({
       if (!file || !editor) return;
       try {
         const text = await file.text();
-        const n = await editor.importSvgAsLayers(text);
-        if (n > 0) toast.success(t("navbar.openSvg.done", { n }));
-        else toast.error(t("navbar.openSvg.error"));
+        const r = await editor.importSvgAsLayers(text);
+        if (r.imported > 0) {
+          toast.success(t("navbar.openSvg.done", { n: r.imported }));
+          // Avviso se qualche immagine esterna non si è potuta incorporare:
+          // potrebbe non comparire o non finire nell'export.
+          if (r.failed > 0) toast.warning(t("navbar.openSvg.extWarn", { n: r.failed }));
+        } else toast.error(t("navbar.openSvg.error"));
       } catch {
         toast.error(t("navbar.openSvg.error"));
       }
