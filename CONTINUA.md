@@ -6,6 +6,22 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Hero: split testo/editor corretto a 37% / 63% (22/7)
+Marco: «La divisione testo "Crea grafiche" e box immaginia mi sembra 40% 60%. TU
+me l'hai data a 50% e 50%». Aveva ragione: usavo `1.02fr 1fr` (~50/50). Ho preso
+le misure esatte dal suo `preview.html` di riferimento e allineato:
+- `immaginia-landing.css`: `--container: 1568px; --gutter: 40px;` (era
+  1180/28); `.hero-grid { grid-template-columns: 37fr 63fr; gap: 36px;
+  min-height: 660px; }`; `.hero h1 { font-size: clamp(38px,4.4vw,62px);
+  line-height: 1.075; letter-spacing: -.045em; }`; `.hero .lead {
+  font-size: clamp(17px,1.35vw,19.5px); line-height: 1.7; max-width: 32ch; }`.
+- `_landing.html`: `<br>` dopo «Crea grafiche» per il ritmo del titolo.
+Verificato sul BUILD di produzione (Playwright, 1440px): colonne
+`489.875px 834.125px` = **37/63 esatto**, gap 36px, h1 62px, `has-campaign`
+attivo (foto nel canvas), **overflowX 0** su desktop E mobile (390px). Build
+`npm run build` EXIT 0. Screenshot desktop+mobile: look premium, testo grande e
+leggibile, mockup editor pieno a destra.
+
 ## ✅ Hero: FOTO reale ONLINE (22/7)
 Marco ha caricato `public/hero-campaign.png` su GitHub (commit edff363) → il
 gancio `has-campaign` l'ha accesa da sola: la modella (occhiali viola, blazer
