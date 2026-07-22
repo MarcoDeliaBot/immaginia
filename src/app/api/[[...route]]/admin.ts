@@ -546,6 +546,71 @@ const app = new Hono()
     const role = await roleOf(c);
     return c.json({ role });
   })
+  // DIAGNOSI trasparente della PROPRIA sessione (nessun segreto altrui): chi
+  // sono, che ruolo ho DAVVERO nel database, la chiave è valida? Serve a
+  // capire al volo perché un'azione è bloccata (Marco 22/7).
+  .get("/whoami", async (c) => {
+    try {
+      const auth = await getAuthUser(c);
+      const id = (auth as any)?.token?.id as string | undefined;
+      let email: string | null = null;
+      let role: string | null = null;
+      if (id) {
+        const r: any = await db.execute(
+          sql`SELECT lower("email") AS email, "role" AS role FROM "user" WHERE "id" = ${id} LIMIT 1`,
+        );
+        const row = (r?.rows ?? r ?? [])[0];
+        email = row?.email ?? null;
+        role = row?.role ?? null;
+      }
+      return c.json({ ok: true, loggedIn: Boolean(id), email, role, hasValidKey: hasSetupKey(c) });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 200) });
+    }
+  })
+  // AUTO-PROMOZIONE a superuser — SICURA, senza email nel codice:
+  //   • va già essere admin (allow): un utente qualunque non può tentare;
+  //   • se SUPERUSER_EMAIL è configurata, promuove SOLO chi ha quell'email
+  //     (la decisione di CHI è capo sta nella config, non in una lista che
+  //     scelgo io);
+  //   • se NON è configurata, funziona come BOOTSTRAP: promuove l'admin
+  //     richiedente SOLO finché nel sistema non esiste ancora ALCUN superuser,
+  //     poi si chiude da sé (409 "already-set").
+  .get("/claim-superuser", async (c) => {
+    if (!(await allow(c))) return c.json({ ok: false, error: "Unauthorized" }, 401);
+    const envOwners = (process.env.SUPERUSER_EMAIL ?? "")
+      .toLowerCase()
+      .split(/[,\s]+/)
+      .filter(Boolean);
+    try {
+      const auth = await getAuthUser(c);
+      const id = (auth as any)?.token?.id as string | undefined;
+      if (!id) return c.json({ ok: false, error: "no-session" }, 401);
+      const r: any = await db.execute(
+        sql`SELECT lower("email") AS email FROM "user" WHERE "id" = ${id} LIMIT 1`,
+      );
+      const email = (r?.rows ?? r ?? [])[0]?.email as string | undefined;
+      if (!email) return c.json({ ok: false, error: "not-found" }, 404);
+
+      if (envOwners.length > 0) {
+        // config esplicita: solo l'email indicata nell'ambiente
+        if (!envOwners.includes(email)) {
+          return c.json({ ok: false, error: "not-owner", email }, 403);
+        }
+      } else {
+        // bootstrap: consentito solo finché il trono è vuoto
+        const s: any = await db.execute(
+          sql`SELECT count(*)::int AS n FROM "user" WHERE "role" = 'superuser'`,
+        );
+        const already = Number((s?.rows ?? s ?? [])[0]?.n ?? 0);
+        if (already > 0) return c.json({ ok: false, error: "already-set" }, 409);
+      }
+      await db.execute(sql`UPDATE "user" SET "role" = 'superuser' WHERE "id" = ${id}`);
+      return c.json({ ok: true, email, role: "superuser" });
+    } catch (e) {
+      return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+    }
+  })
   // Pubblicazione template dinamici: un admin trasforma un proprio progetto
   // già salvato in modello senza SQL, file o deploy. La chiave setup conserva
   // l'accesso operativo a qualunque progetto per emergenze/automazioni.

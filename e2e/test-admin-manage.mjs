@@ -40,6 +40,8 @@ await pg.route("**/api/admin/**", async (route) => {
   const json = (o, status = 200) =>
     route.fulfill({ status, contentType: "application/json", body: JSON.stringify(o) });
   if (url.includes("/api/admin/me")) return json({ role: "superuser" });
+  if (url.includes("/api/admin/whoami")) return json({ ok: true, loggedIn: true, email: "boss@immaginia.com", role: "superuser", hasValidKey: false });
+  if (url.includes("/api/admin/claim-superuser")) return json({ ok: true, email: "boss@immaginia.com", role: "superuser" });
   if (url.includes("/api/admin/stats")) return json({ users: 3, projects: 5, feedback: 0, activity: 0 });
   if (url.includes("/api/admin/feedback")) return json({ data: [] });
   if (url.includes("/api/admin/activity")) return json({ data: [] });
@@ -117,7 +119,36 @@ try {
   check(del ? del.url.includes("mode=unpublish") : false, "«Togli» chiama DELETE con mode=unpublish");
   check((await pg.locator('[data-testid="tpl-item"]').count()) === 0, "il template sparisce dalla lista dopo «Togli»");
 
+  check((await pg.locator('[data-testid="claim-super-banner"]').count()) === 0, "nessun banner quando sei già superuser");
+
   await pg.screenshot({ path: "e2e/out-admin-manage.png", fullPage: false });
+
+  // ── SCENARIO 2: admin non-superuser → banner diagnosi + auto-promozione ──
+  const pg2 = await b.newPage({ viewport: { width: 1300, height: 1000 } });
+  const calls2 = [];
+  await pg2.route("**/api/admin/**", async (route) => {
+    const url = route.request().url();
+    const method = route.request().method();
+    calls2.push({ url, method });
+    const json = (o, s = 200) => route.fulfill({ status: s, contentType: "application/json", body: JSON.stringify(o) });
+    if (url.includes("/api/admin/me")) return json({ role: "admin" });
+    if (url.includes("/api/admin/whoami")) return json({ ok: true, loggedIn: true, email: "marco.roma@gmail.com", role: "admin", hasValidKey: false });
+    if (url.includes("/api/admin/claim-superuser")) return json({ ok: true, email: "marco.roma@gmail.com", role: "superuser" });
+    if (url.includes("/api/admin/stats")) return json({ users: 3, projects: 5, feedback: 0, activity: 0 });
+    if (url.includes("/api/admin/feedback")) return json({ data: [] });
+    if (url.includes("/api/admin/activity")) return json({ data: [] });
+    if (url.includes("/api/admin/reports")) return json({ data: [] });
+    if (url.includes("/api/admin/manage-templates") && method === "GET") return json({ ok: true, list: [] });
+    if (url.includes("/api/admin/users-list")) return json({ ok: true, list: [] });
+    return json({ ok: true });
+  });
+  await pg2.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg2.waitForSelector('[data-testid="claim-super-banner"]', { timeout: 20_000 });
+  check(true, "un admin non-superuser vede il banner di attivazione");
+  await pg2.locator('[data-testid="claim-super"]').click();
+  await pg2.waitForTimeout(500);
+  check(calls2.some((c) => c.url.includes("/api/admin/claim-superuser")), "il bottone chiama /api/admin/claim-superuser");
+  await pg2.close();
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }

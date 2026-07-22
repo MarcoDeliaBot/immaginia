@@ -263,6 +263,14 @@ const AdminPage = () => {
   const [tplLoading, setTplLoading] = useState(false);
   const [tplEditId, setTplEditId] = useState<string | null>(null);
   const [tplEditName, setTplEditName] = useState("");
+  // ── DIAGNOSI / AUTO-PROMOZIONE superuser (Marco 22/7) ──
+  const [who, setWho] = useState<{
+    loggedIn: boolean;
+    email: string | null;
+    role: string | null;
+    hasValidKey: boolean;
+  } | null>(null);
+  const [claimMsg, setClaimMsg] = useState("");
 
   const toggleSection = useCallback(
     async (s: Section, k: string) => {
@@ -526,6 +534,40 @@ const AdminPage = () => {
   useEffect(() => {
     if (authed) void loadTemplates();
   }, [authed, loadTemplates]);
+
+  // diagnosi: chi sono e che ruolo ho DAVVERO nel DB (per il banner superuser)
+  useEffect(() => {
+    if (!authed) return;
+    fetch("/api/admin/whoami", { headers: adminHeaders(key) })
+      .then((r) => r.json())
+      .then((j) => setWho(j?.ok ? j : null))
+      .catch(() => {});
+  }, [authed, key]);
+
+  // il proprietario si auto-promuove a superuser (whitelist lato server)
+  const claimSuperuser = useCallback(async () => {
+    setClaimMsg("Attivo il ruolo…");
+    try {
+      const r = await fetch("/api/admin/claim-superuser", { headers: adminHeaders(key) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok) {
+        setClaimMsg("Fatto! Sei superuser. Ricarico…");
+        setTimeout(() => window.location.reload(), 900);
+      } else if (j.error === "not-owner") {
+        setClaimMsg(`Questo account (${j.email ?? "?"}) non è quello indicato in SUPERUSER_EMAIL.`);
+      } else if (j.error === "already-set") {
+        setClaimMsg("Esiste già un superuser: non serve rivendicare.");
+      } else if (j.error === "no-session") {
+        setClaimMsg("Accedi prima con il tuo account, poi riprova.");
+      } else if (j.error === "Unauthorized") {
+        setClaimMsg("Serve almeno il ruolo admin per rivendicare.");
+      } else {
+        setClaimMsg("Non riuscito: riprova tra un attimo.");
+      }
+    } catch {
+      setClaimMsg("Errore di rete.");
+    }
+  }, [key]);
 
   if (checking) {
     return (
@@ -833,6 +875,40 @@ const AdminPage = () => {
                 })()}
               </>
             )}
+          </section>
+        )}
+
+        {/* ── DIAGNOSI/ATTIVA superuser (Marco 22/7): se il ruolo non è
+            ancora superuser, il proprietario si riattiva da qui ── */}
+        {who && who.loggedIn && who.role !== "superuser" && (
+          <section data-testid="claim-super-banner" className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[16px] font-semibold text-amber-900">
+                  Il tuo ruolo non è ancora «superuser»
+                </p>
+                <p className="text-[14px] text-amber-800">
+                  Sei <b>{who.email ?? "sconosciuto"}</b> · ruolo attuale:{" "}
+                  <b>{who.role ?? "nessuno"}</b>. Per creare utenti e
+                  riassegnare/eliminare i template serve il ruolo superuser.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-testid="claim-super"
+                  onClick={() => void claimSuperuser()}
+                  className="h-11 px-5 rounded-xl bg-amber-600 text-white text-[15px] font-semibold hover:bg-amber-700 transition"
+                >
+                  Attiva il mio ruolo superuser
+                </button>
+                {claimMsg && (
+                  <span data-testid="claim-msg" className="text-[14px] font-medium text-amber-900">
+                    {claimMsg}
+                  </span>
+                )}
+              </div>
+            </div>
           </section>
         )}
 
