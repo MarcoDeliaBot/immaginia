@@ -411,9 +411,12 @@ lingue. **1ª ondata FATTA e verificata**: ES FR DE PT NL ritradotte per intero
 automatica — copertura totale, placeholder `{n}`/`{query}` integri, nessun
 vuoto — e revisione a campione a mano). I residui "== inglese" sono termini
 identici legittimi (QR, PDF, PowerPoint, Magic Switch, endonimi English/
-Italiano, prestiti come Text/Format/Sticker in tedesco). ⬜ Ondate successive
-per le altre lingue ad alta risorsa (PL RO RU UK EL CS SV…); la coda a bassa
-risorsa resta in fallback inglese (corretto) in attesa di revisione madrelingua.
+Italiano, prestiti come Text/Format/Sticker in tedesco). ✅ **2ª ondata FATTA**:
+PL RU UK RO EL CS SV ritradotte per intero (333-365 chiavi), stesso metodo →
+**14 lingue COMPLETE** (en it es fr de pt nl pl ru uk ro el cs sv): coperta la
+base europea maggiore + russo. ⬜ Restano 18 lingue a bassa risorsa (be bg ca
+da eu et fi ga hr hu is lt lv mt no sk sl sq) in fallback inglese (corretto)
+finché non c'è revisione madrelingua — meglio inglese giusto che traduzioni cieche.
 
 ### 🗄️ TURNO DATABASE (19/7) — FATTO
 ✅ Pannello **/admin** per Marco (sessione superuser oppure chiave segreta

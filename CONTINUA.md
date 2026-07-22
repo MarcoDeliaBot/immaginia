@@ -21,10 +21,16 @@ brand/formati/endonimi e i placeholder `{n}`/`{query}`), poi:
   (il tipo `Record<TranslationKey>` garantisce che nessuna chiave sia persa).
 Residui "== inglese" per queste lingue = termini identici legittimi (QR, PDF,
 PowerPoint, Magic Switch, English/Italiano, prestiti DE Text/Format/Sticker).
-⬜ Prossime ondate: PL RO RU UK EL CS SV… (alta risorsa); la coda a bassa
-risorsa (basco, maltese, islandese, baltiche…) resta in fallback inglese
-(corretto) finché non c'è una revisione affidabile — meglio inglese giusto che
-traduzioni non verificabili.
+✅ **2ª ondata FATTA (22/7)**: PL RU UK RO EL CS SV ritradotte per intero
+(333-365 chiavi ciascuna), stesso metodo (sub-agente + validazione automatica),
+spot-check dove leggo lo script (RO vicino all'IT, cirillico RU/UK, greco).
+**Ora 14 lingue COMPLETE**: en it es fr de pt nl pl ru uk ro el cs sv → tutta la
+base europea maggiore + russo. Residui minimi (7-61) = identità legittime.
+⬜ Restano 18 lingue a bassa risorsa (be bg ca da eu et fi ga hr hu is lt lv mt
+no sk sl sq) in fallback inglese (corretto) finché non c'è una revisione
+madrelingua affidabile — meglio inglese giusto che traduzioni cieche.
+Strumenti riutilizzabili in /tmp: extract-untranslated.mjs, validate-trans.mjs,
+merge-trans.mjs (per le prossime ondate).
 
 ## ✉️ [A14] Verifica email attivata (22/7)
 `emailVerified` esisteva nello schema ma non era mai usato: ora c'è il flusso
