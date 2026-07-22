@@ -880,17 +880,39 @@ const AdminPage = () => {
 
         {/* ── DIAGNOSI/ATTIVA superuser (Marco 22/7): se il ruolo non è
             ancora superuser, il proprietario si riattiva da qui ── */}
-        {who && who.loggedIn && who.role !== "superuser" && (
+        {who && (!who.loggedIn || who.role !== "superuser") && (
           <section data-testid="claim-super-banner" className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-[16px] font-semibold text-amber-900">
-                  Il tuo ruolo non è ancora «superuser»
-                </p>
-                <p className="text-[14px] text-amber-800">
-                  Sei <b>{who.email ?? "sconosciuto"}</b> · ruolo attuale:{" "}
-                  <b>{who.role ?? "nessuno"}</b>. Per creare utenti e
-                  riassegnare/eliminare i template serve il ruolo superuser.
+                {!who.loggedIn ? (
+                  <>
+                    <p className="text-[16px] font-semibold text-amber-900">
+                      Non risulti loggato con un account
+                    </p>
+                    <p className="text-[14px] text-amber-800">
+                      Sei nel pannello tramite la chiave, ma per creare utenti e
+                      assegnare i ruoli serve una <b>sessione</b>: fai login con il
+                      tuo account (stesso indirizzo — con o senza «www» — che usi
+                      per aprire /admin), poi ricarica questa pagina.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-[16px] font-semibold text-amber-900">
+                      Il tuo ruolo non è ancora «superuser»
+                    </p>
+                    <p className="text-[14px] text-amber-800">
+                      Sei <b>{who.email ?? "sconosciuto"}</b> · ruolo attuale:{" "}
+                      <b>{who.role ?? "nessuno"}</b>. Per creare utenti e
+                      riassegnare/eliminare i template serve il ruolo superuser.
+                    </p>
+                  </>
+                )}
+                <p className="mt-1.5 text-[12px] text-amber-700" data-testid="claim-diagnostics">
+                  Diagnostica · sessione:{" "}
+                  <b>{who.loggedIn ? (who.email ?? "attiva") : "assente"}</b> · ruolo:{" "}
+                  <b>{who.role ?? "—"}</b> · chiave:{" "}
+                  <b>{who.hasValidKey ? "valida" : "no"}</b>
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
@@ -898,7 +920,8 @@ const AdminPage = () => {
                   type="button"
                   data-testid="claim-super"
                   onClick={() => void claimSuperuser()}
-                  className="h-11 px-5 rounded-xl bg-amber-600 text-white text-[15px] font-semibold hover:bg-amber-700 transition"
+                  disabled={!who.loggedIn}
+                  className="h-11 px-5 rounded-xl bg-amber-600 text-white text-[15px] font-semibold hover:bg-amber-700 transition disabled:opacity-50"
                 >
                   Attiva il mio ruolo superuser
                 </button>
