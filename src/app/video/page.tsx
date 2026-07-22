@@ -29,6 +29,7 @@ import {
   Pause,
   Play,
   Plus,
+  RotateCw,
   Scissors,
   Trash2,
   Volume2,
@@ -58,8 +59,12 @@ interface Clip {
   fade: boolean; // dissolvenza in entrata/uscita (dal nero)
   caption: string; // testo/titolo sovrimpresso (vuoto = nessuno)
   captionPos: CaptionPos; // posizione verticale del testo
+  rotate: number; // rotazione in gradi: 0 / 90 / 180 / 270
 }
 type CaptionPos = "top" | "center" | "bottom";
+// espressione ffmpeg per la rotazione (transpose è nel core)
+const rotFF = (r: number) =>
+  r === 90 ? "transpose=1" : r === 270 ? "transpose=2" : r === 180 ? "transpose=1,transpose=1" : "";
 const FADE_DUR = 0.5; // durata dissolvenza (s), limitata a metà clip
 
 // disegna il testo/titolo (stile CapCut: bianco con bordo scuro, a capo automatico)
@@ -261,16 +266,22 @@ export default function VideoStudioPage() {
     }
     const draw = (w: number, h: number) => {
       if (!w || !h) return;
-      const s = Math.min(canvas.width / w, canvas.height / h);
+      const rot = at.clip.rotate || 0;
+      const swap = rot === 90 || rot === 270;
+      const cw = swap ? h : w; // dimensioni "in cornice" dopo la rotazione
+      const ch = swap ? w : h;
+      const s = Math.min(canvas.width / cw, canvas.height / ch);
       const dw = w * s;
       const dh = h * s;
-      // filtro colore + dissolvenza applicati al momento del disegno (anche async)
+      // filtro colore + dissolvenza + rotazione applicati al disegno (anche async)
+      ctx.save();
       ctx.filter = cssFilter(at.clip.filter);
       ctx.globalAlpha = fadeAlpha;
-      ctx.drawImage(el as any, (canvas.width - dw) / 2, (canvas.height - dh) / 2, dw, dh);
-      ctx.globalAlpha = 1;
-      ctx.filter = "none";
-      // testo/titolo sovrimpresso (sopra il frame, dissolve con la clip)
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      if (rot) ctx.rotate((rot * Math.PI) / 180);
+      ctx.drawImage(el as any, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+      // testo/titolo sovrimpresso: sempre dritto, sopra il frame (dissolve con la clip)
       if (at.clip.caption.trim()) {
         ctx.globalAlpha = fadeAlpha;
         drawCaption(ctx, canvas.width, canvas.height, at.clip.caption, at.clip.captionPos);
@@ -411,6 +422,7 @@ export default function VideoStudioPage() {
         fade: false,
         caption: "",
         captionPos: "bottom",
+        rotate: 0,
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
@@ -590,9 +602,11 @@ export default function VideoStudioPage() {
       const H = res.h;
       const vfBase = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black`;
       const vfTail = `fps=30,format=yuv420p`;
-      const vfPlain = `${vfBase},${vfTail}`;
       const vfFor = (c: Clip) => {
-        const parts = [vfBase];
+        const parts: string[] = [];
+        const rp = rotFF(c.rotate);
+        if (rp) parts.push(rp); // ruota PRIMA di scalare così la cornice combacia
+        parts.push(vfBase);
         const fx = FILTERS.find((f) => f.id === c.filter)?.ff;
         if (fx) parts.push(fx);
         if (c.fade) {
@@ -602,6 +616,14 @@ export default function VideoStudioPage() {
           parts.push(`fade=t=out:st=${Math.max(0, d - fd).toFixed(2)}:d=${fd.toFixed(2)}`);
         }
         parts.push(vfTail);
+        return parts.join(",");
+      };
+      // versione "sicura" (solo rotazione + scala): fallback se un filtro fallisce
+      const vfPlainFor = (c: Clip) => {
+        const parts: string[] = [];
+        const rp = rotFF(c.rotate);
+        if (rp) parts.push(rp);
+        parts.push(vfBase, vfTail);
         return parts.join(",");
       };
       const names: string[] = [];
@@ -657,7 +679,7 @@ export default function VideoStudioPage() {
 
         // prima col filtro scelto; se fallisce (filtro non supportato) → senza
         let ok = await encode(vfFor(c));
-        if (!ok && c.filter !== "none") ok = await encode(vfPlain);
+        if (!ok && (c.filter !== "none" || c.fade)) ok = await encode(vfPlainFor(c));
         if (!ok) {
           throw new Error(`clip ${i + 1}: conversione fallita`);
         }
@@ -1050,6 +1072,18 @@ export default function VideoStudioPage() {
                   </button>
                 </label>
 
+                {/* ── ROTAZIONE 90° ── */}
+                <button
+                  type="button"
+                  data-testid="clip-rotate"
+                  onClick={() => updateClip(sel.id, { rotate: (sel.rotate + 90) % 360 })}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:border-primary/50"
+                >
+                  <RotateCw className="size-4" />
+                  {t("video.rotate")}
+                  {sel.rotate ? ` · ${sel.rotate}°` : ""}
+                </button>
+
                 {/* ── TESTO / TITOLO sovrimpresso ── */}
                 <div className="mt-3">
                   <p className="text-[13px] font-medium text-slate-600">{t("video.caption")}</p>
@@ -1189,6 +1223,7 @@ export default function VideoStudioPage() {
                 data-muted={c.muted ? "1" : "0"}
                 data-fade={c.fade ? "1" : "0"}
                 data-caption={c.caption.trim() ? "1" : "0"}
+                data-rotate={c.rotate}
                 onClick={() => setSelId(c.id)}
               >
                 <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">

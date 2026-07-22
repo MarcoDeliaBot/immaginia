@@ -44,6 +44,10 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   una copia (stessi effetti) subito dopo. Test esteso a 27/27.
 - ✅ **A8 · APPLICA FILTRO A TUTTE le clip** — link sotto i filtri (se >1 clip):
   estende il filtro della clip selezionata a tutte. Test esteso a 28/28.
+- ✅ **A9 · ROTAZIONE 90° per clip** — bottone che ruota la clip a passi di 90°
+  (utile per i video del telefono girati di lato). Anteprima via rotazione della
+  canvas; export via ffmpeg `transpose` (prima della scala). Le clip a 0° restano
+  identiche (path invariato). `data-rotate`. Test esteso a 30/30.
 - ✅ **B1 · PANNELLO SCORCIATOIE "?"** (editor) — `src/features/editor/help/
   shortcuts-help.tsx`, montato in editor.tsx. Componente isolato (portal): bottoncino
   fluttuante in basso a sinistra + tasto "?" per aprire, Esc/X per chiudere. Elenca

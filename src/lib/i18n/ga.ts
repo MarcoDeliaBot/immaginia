@@ -1283,4 +1283,5 @@ export const ga: Record<TranslationKey, string> = {
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Cuir i bhfeidhm ar gach gearrthóg",
+  "video.rotate": "Rothlaigh 90°",
 };

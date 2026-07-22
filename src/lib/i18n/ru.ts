@@ -1280,4 +1280,5 @@ export const ru: Record<TranslationKey, string> = {
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Применить ко всем клипам",
+  "video.rotate": "Повернуть 90°",
 };

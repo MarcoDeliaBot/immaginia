@@ -1282,6 +1282,7 @@ export const en = {
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Apply to all clips",
+  "video.rotate": "Rotate 90°",
 } as const;
 
 export type TranslationKey = keyof typeof en;

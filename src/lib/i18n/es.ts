@@ -1283,4 +1283,5 @@ export const es: Record<TranslationKey, string> = {
   "sc.nudge": "Move 1 px",
   "sc.nudge10": "Move 10 px",
   "video.applyAll": "Aplicar a todos los clips",
+  "video.rotate": "Girar 90°",
 };

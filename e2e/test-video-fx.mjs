@@ -234,6 +234,17 @@ try {
     { timeout: 8_000 },
   );
   check(true, "'applica a tutte' mette lo stesso filtro su ogni clip");
+
+  // 14) ROTAZIONE 90°: il pulsante ruota la clip selezionata a passi di 90°
+  const rc = pg.locator('[data-testid="video-clip"]').first();
+  check((await rc.getAttribute("data-rotate")) === "0", "una clip nasce non ruotata (0°)");
+  await pg.locator('[data-testid="clip-rotate"]').click();
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="video-clip"]')?.getAttribute("data-rotate") === "90",
+    undefined,
+    { timeout: 8_000 },
+  );
+  check(true, "il pulsante ruota la clip di 90°");
 } catch (e) {
   check(false, "eccezione: " + (e?.message || e));
 }
