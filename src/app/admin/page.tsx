@@ -535,13 +535,23 @@ const AdminPage = () => {
     if (authed) void loadTemplates();
   }, [authed, loadTemplates]);
 
-  // diagnosi: chi sono e che ruolo ho DAVVERO nel DB (per il banner superuser)
+  // diagnosi: chi sono e che ruolo ho DAVVERO nel DB (per il banner superuser).
+  // Se la diagnosi fallisce NON nascondere il banner (prima ammutoliva
+  // proprio quando serviva): mostra lo stato "sessione assente" come guida.
   useEffect(() => {
     if (!authed) return;
     fetch("/api/admin/whoami", { headers: adminHeaders(key) })
       .then((r) => r.json())
-      .then((j) => setWho(j?.ok ? j : null))
-      .catch(() => {});
+      .then((j) =>
+        setWho(
+          j?.ok
+            ? j
+            : { loggedIn: false, email: null, role: null, hasValidKey: false },
+        ),
+      )
+      .catch(() =>
+        setWho({ loggedIn: false, email: null, role: null, hasValidKey: false }),
+      );
   }, [authed, key]);
 
   // il proprietario si auto-promuove a superuser (whitelist lato server)
