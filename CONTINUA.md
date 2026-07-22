@@ -107,6 +107,13 @@ chiusi stanotte (ognuno: tsc + build + Playwright + commit + push):
   (`immaginia.dict.custom`, forma senza accenti), `check()` le include, `addCustomWord`
   + `getMisspelledWords`. Menu contesto `ctx-add-word`. Test spell 5/5.
 
+- ✅ **Dashboard: fondo hover non più nero** (Marco 22/7: "un fondo nero al hover
+  non mi piace, fai un grigio leggermente più scuro, esteticamente bello").
+  `project-page-preview.tsx`: l'overlay slideshow da `bg-slate-950` →
+  `bg-gradient-to-br from-slate-100 to-slate-200/90` + ring sottile; testo loading
+  → slate-500, pallini → slate-400/slate-600 (leggibili sul chiaro). Il chip del
+  numero pagina resta scuro per contrasto. Verificato con screenshot.
+
 ## 🎯 VISIONE / IDENTITÀ — «ricordati» (Marco 21/7)
 > **Immaginia = studio creativo europeo, privacy-first, con automazione,
 > collaborazione semplice e AI realmente consapevole del canvas.**

@@ -184,7 +184,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
         data-testid="page-preview"
         data-ready={ready ? "true" : "false"}
         className={cn(
-          "absolute inset-0 z-20 overflow-hidden rounded-t-xl bg-slate-950 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto",
+          "absolute inset-0 z-20 overflow-hidden rounded-t-xl bg-gradient-to-br from-slate-100 to-slate-200/90 ring-1 ring-inset ring-slate-300/40 opacity-0 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto",
           pinned && "opacity-100 pointer-events-auto",
         )}
         onPointerEnter={start}
@@ -192,7 +192,7 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
         onFocus={start}
       >
         {loading && !ready ? (
-          <div className="flex h-full flex-col items-center justify-center gap-2 text-white/85">
+          <div className="flex h-full flex-col items-center justify-center gap-2 text-slate-500">
             <LoaderCircle className="size-5 animate-spin" />
             <span className="text-[11px] font-medium">
               {t("dash.card.pages", { n: count })}
@@ -238,8 +238,8 @@ export const ProjectPagePreview = ({ project }: { project: PreviewProject }) => 
                   <span
                     key={i}
                     className={cn(
-                      "h-1.5 rounded-full bg-white/50 transition-all duration-300",
-                      i === idx ? "w-3.5 bg-white" : "w-1.5",
+                      "h-1.5 rounded-full bg-slate-400/60 transition-all duration-300",
+                      i === idx ? "w-3.5 bg-slate-600" : "w-1.5",
                     )}
                   />
                 ))}
