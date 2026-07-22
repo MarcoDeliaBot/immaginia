@@ -1103,8 +1103,9 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
   pagina · Raggruppa/Blocca · **Copia/Incolla stile** · **Imposta immagine
   come sfondo** · **Applica colori alle pagine** · Informazioni · tasto
   destro sul foglio vuoto (Incolla, sfondo)
-- 🔴 RECUPERATO **Testo alternativo** (accessibilità) e **Link su elemento**
-  (c'è linkData nel formato, manca la UI)
+- ✅ FATTO (22/7) **Testo alternativo** (accessibilità) e **Link su elemento** —
+  sezione «Link e accessibilità» nel pannello proprietà (linkData + altText,
+  serializzati). Test e2e/test-link-alt.mjs 6/6.
 - Scorciatoie tastiera complete + pannello "?" che le mostra
 - Skeleton/empty state/onboarding 30s/coach mark (già in Fase 3)
 
