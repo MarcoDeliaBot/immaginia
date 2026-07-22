@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Immaginia — Pannello Admin & Gestione Template (super-admin)</title>
+<style>
+  :root{
+    --primary:#7C3AED; --ink:#1e1b2e; --muted:#6b7280;
+    --bg:#faf9ff; --card:#ffffff; --line:#ece9f6;
+    --ok:#059669; --okbg:#ecfdf5; --warn:#b45309; --warnbg:#fffbeb;
+    --red:#dc2626; --redbg:#fef2f2;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;font-size:18px}
+  .wrap{max-width:880px;margin:0 auto;padding:40px 24px 80px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .spark{width:34px;height:34px;flex:0 0 auto}
+  h1{font-size:30px;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:17px;margin:6px 0 30px}
+  h2{font-size:23px;margin:38px 0 14px;letter-spacing:-.01em}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;margin:14px 0;box-shadow:0 1px 2px rgba(30,20,60,.04)}
+  .pill{display:inline-block;font-size:14px;font-weight:700;padding:4px 12px;border-radius:999px}
+  .pill.ok{background:var(--okbg);color:var(--ok)}
+  .pill.red{background:var(--redbg);color:var(--red)}
+  .pill.warn{background:var(--warnbg);color:var(--warn)}
+  code{background:#f3f0fb;color:var(--primary);padding:2px 8px;border-radius:7px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;font-weight:600}
+  ol{margin:10px 0 0;padding-left:22px}
+  ol li{margin:10px 0}
+  ul{margin:8px 0 0;padding-left:20px}
+  ul li{margin:6px 0}
+  .step{font-weight:600}
+  .todo{background:var(--redbg);border:1px solid #fecaca;border-radius:14px;padding:18px 22px;margin:14px 0}
+  .todo h3{margin:0 0 8px;color:var(--red);font-size:18px}
+  .ok-box{background:var(--okbg);border:1px solid #a7f3d0;border-radius:14px;padding:18px 22px}
+  .big{font-size:20px;font-weight:700}
+  a{color:var(--primary);font-weight:600}
+  .foot{color:var(--muted);font-size:15px;margin-top:44px;text-align:center}
+  em.i{color:var(--primary);font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="spark" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18l-2.2-5.8L3.5 10l6.3-1.7L12 2z" fill="#7C3AED"/></svg>
+    <h1>Pannello Admin &amp; Gestione Template</h1>
+  </header>
+  <p class="sub">Guida per te, <strong>super-admin di Immaginia</strong> — dove vivi da dio supremo e come governi i template. Aggiornata 22 luglio 2026.</p>
+
+  <div class="ok-box">
+    <span class="pill ok">GIÀ ONLINE</span>
+    <p class="big" style="margin:10px 0 4px">Sì, la tua dashboard di controllo esiste già ed è LIVE.</p>
+    <p style="margin:0">Non è in studio: è costruita, testata e in produzione. Non serve aspettare nulla.</p>
+  </div>
+
+  <h2>1 · Dove entri (la tua plancia)</h2>
+  <div class="card">
+    <p style="margin-top:0">Vai su <code>immaginia.com/admin</code> — oppure, da loggato, apri il menu del tuo avatar in alto a destra e clicca <strong>“Pannello di controllo”</strong> (questa voce la vedi <em class="i">solo</em> tu e gli admin).</p>
+    <p style="margin-bottom:0">Dentro trovi:</p>
+    <ul>
+      <li><strong>Numeri</strong> del progetto: utenti, progetti, feedback, azioni (card cliccabili).</li>
+      <li><strong>Analitica</strong> per sezione, con andamenti.</li>
+      <li><strong>Moderazione</strong>: coda dei commenti segnalati (elimina / archivia).</li>
+      <li><strong>Ruoli utenti</strong>: promuovi/declassa chi vuoi a <em class="i">admin</em> (solo tu, superuser, puoi toccare i ruoli).</li>
+      <li><strong>Feedback</strong> e <strong>log attività</strong> globale.</li>
+      <li><strong>Ticket di assistenza</strong> su <code>/admin/tickets</code> (stato, priorità, risposta).</li>
+    </ul>
+  </div>
+
+  <h2>2 · Come gestisci i template</h2>
+  <div class="card">
+    <p style="margin-top:0" class="big">Trasformare un progetto in template (in 4 mosse)</p>
+    <ol>
+      <li><span class="step">Crea o apri</span> un progetto qualsiasi nell'editor e curalo come vuoi che appaia il modello.</li>
+      <li><span class="step">Salva</span> (così genera la miniatura: serve, altrimenti il sistema lo blocca).</li>
+      <li>Vai nella tua <span class="step">Dashboard progetti</span> (<code>immaginia.com/dashboard</code>).</li>
+      <li>Sul progetto, come admin, compare il pulsante <span class="step">“Rendi template”</span>. Un clic e diventa un <strong>template pubblico</strong>. Per toglierlo: <span class="step">“Rimuovi template”</span>.</li>
+    </ol>
+    <p style="margin-bottom:0">È un interruttore riservato agli admin: gli utenti normali <strong>non</strong> possono auto-promuovere i propri progetti a template (bloccato lato server, così nessuno “sporca” la galleria).</p>
+  </div>
+  <div class="card">
+    <p style="margin-top:0" class="big">Dove appaiono i template pubblicati</p>
+    <ul>
+      <li>Nell'<strong>editor</strong>, pannello <em class="i">Template</em>.</li>
+      <li>Nella <strong>sezione Template</strong> della dashboard.</li>
+      <li>Nella <strong>landing</strong> pubblica.</li>
+    </ul>
+    <p style="margin-bottom:0">Oltre ai tuoi, ci sono <strong>10 template “di sistema”</strong> sempre presenti nel prodotto (anche offline / in demo).</p>
+  </div>
+
+  <h2>3 · Cosa NON c'è ancora (per una vera “fabbrica template”)</h2>
+  <div class="todo">
+    <h3>Da costruire — oggi manca</h3>
+    <ul>
+      <li><strong>Categorie di template</strong> (adesso c'è solo l'elenco per formato del foglio, non categorie tematiche).</li>
+      <li><strong>Template “in evidenza”/featured</strong> curati da te (non esiste flag editoriale).</li>
+      <li><strong>Flusso di approvazione</strong>/coda template (ora è solo un on/off).</li>
+      <li><strong>Moderazione delle segnalazioni su profili e design</strong>: vengono raccolte ma non c'è ancora la schermata admin per gestirle (i commenti sì).</li>
+      <li><strong>Fabbrica automatica via n8n</strong> (trend → prompt → migliaia di template): è in roadmap, ora che n8n è in casa.</li>
+    </ul>
+    <p style="margin:10px 0 0">Sono i prossimi mattoni se vuoi passare da “accendo/spengo un template” a “governo un catalogo”.</p>
+  </div>
+
+  <h2>4 · Conferma che il tuo trono sia attivo</h2>
+  <div class="card">
+    <p style="margin-top:0">Il ruolo <code>superuser</code> è previsto e assegnato alla tua email. Per essere certi al 100% che sia acceso in produzione, fai la prova del nove:</p>
+    <ol>
+      <li>Apri <code>immaginia.com/admin</code> da loggato.</li>
+      <li>Se vedi la plancia → <strong>sei dentro, sei tu il dio supremo.</strong> <span class="pill ok">OK</span></li>
+      <li>Se ti rimbalza o non vedi “Pannello di controllo” nel menu → <span class="pill warn">da attivare</span> il ruolo (basta impostare due variabili su Vercel — <code>SUPERUSER_EMAIL</code> + <code>ADMIN_SETUP_KEY</code> — e lanciare la rotta di seed). Dimmelo e lo sistemo io.</li>
+    </ol>
+  </div>
+
+  <p class="foot">immag<span style="color:var(--primary)">i</span>nia — studio creativo europeo, privacy-first.</p>
+</div>
+</body>
+</html>
