@@ -7,7 +7,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        // /api/storage-status è una diagnostica SENZA segreti (solo booleani):
+        // eccezione mirata all'interno del blocco /api/ così è verificabile
+        // dall'esterno. La regola più specifica vince sui parser conformi.
+        allow: ["/", "/api/storage-status"],
         // Aree private/app: niente valore SEO, fuori dall'indice.
         disallow: ["/api/", "/admin", "/dashboard", "/account", "/editor/", "/dev/", "/review/"],
       },
