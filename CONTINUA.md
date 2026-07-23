@@ -6,6 +6,29 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ STORAGE R2 COLLEGATO — miniature fuori da Postgres (23/7)
+Commit `6cc04ba`. Marco ha creato il bucket R2 **immaginia** (Cloudflare) e messo
+le env `STORAGE_*` su Vercel (io ho creato il bucket via MCP; le chiavi le ha
+generate lui). Collegato lo storage al salvataggio:
+- **PATCH /projects/:id**: se lo storage è configurato e arriva una miniatura
+  base64, `offloadThumbnail` la carica su R2 (`thumbs/<id>.<ext>`) e nel DB
+  salva un URL breve alla route cacheabile. **Fallback totale**: qualsiasi
+  errore R2 → resta il base64, il salvataggio non fallisce mai.
+- **Route `/api/img/thumb/[file]`**: legge da R2 e serve con cache lunga (fuori
+  dalla catch-all → edge-cacheabile; R2→Vercel senza egress, Neon non toccato).
+- **s3-provider**: `requestChecksumCalculation`/`responseChecksumValidation` =
+  "WHEN_REQUIRED" (R2 non gestisce i checksum CRC32 di default dell'SDK → "XML
+  parse error"). `@aws-sdk/client-s3` è ora dipendenza vera, import dinamico.
+- ⚠️ **Non testabile dal sandbox**: il firewall egress blocca
+  `*.r2.cloudflarestorage.com` (403 "Host not in allowlist"). Su Vercel non c'è
+  il limite. tsc 0, build EXIT 0, test:storage verde. **Verifica in prod**: dopo
+  il deploy, salvare un progetto → nel bucket R2 compare `thumbs/…`.
+- **PROSSIMO PASSO (step 2)**: alleggerire `GET /projects` (la lista dashboard
+  legge ancora `json` da Neon) → far leggere alla dashboard la miniatura R2
+  invece del json. È il taglio egress più grosso; da fare con cura + verifica.
+- 🔒 Sicurezza: le chiavi R2 sono comparse in chat; consigliato a Marco di
+  rigenerare il token quando tutto gira.
+
 ## ✅ Colori del progetto + nuove voci roadmap (Adobe tools, DB) (23/7)
 - **Colori del progetto** (`08090ef`, Marco): `getProjectColors()` scansiona la
   tela (sfondo + fill/stroke + stop gradienti) e li propone in cima al

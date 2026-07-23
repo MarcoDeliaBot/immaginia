@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-13";
+const ROADMAP_VERSION = "2026.07.23-14";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -66,7 +66,7 @@ const delivered = [
 
 const active = [
   "Sicurezza: CSP e hardening delle intestazioni fatti; restano rate-limit distribuito e altri irrigidimenti",
-  "Riduzione del traffico dati e gestione media più scalabile",
+  "Media pesanti su storage a oggetti (R2): le miniature escono dal database — attivato, in estensione al resto",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
   "Licenza e tracciamento del riuso dei progetti pubblici",

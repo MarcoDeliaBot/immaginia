@@ -156,12 +156,13 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 | **Elementi: categoria Bottoni** | ✅ **Fatto** (`9fc8bde`) | 16 button originali (pill pieni/gradiente/outline/freccia) negli Elementi; `utils/buttons.ts` + `addButtonElement`; 32 lingue. |
 | **Elementi: tag + menu simili/segnala** | ✅ **Fatto** (`864f14a`) | Menu "…" con tag, "Trova contenuti simili" e "Segnala" (ticket via `/api/tickets`); `element-action-menu.tsx` su button/decor/sticker. |
 
-> ⚠️ **NEON EGRESS al 100% (23/7):** i 5 GB/mese di egress sono di nuovo saturi.
-> Causa: BLOB pesanti (miniature/JSON) letti da Postgres. **Cura:** l'astrazione
-> storage (già costruita) sposta i BLOB su R2/S3 → **serve un bucket (🔑 chiave
-> Marco)**. Alternative: Postgres self-hostato sul server di Marco (no egress),
-> piano Neon a pagamento, D1. La Scalabilità operativa resta a **5,5/10** finché
-> i BLOB non escono da Postgres.
+> ✅ **NEON EGRESS — cura AVVIATA (23/7):** bucket R2 `immaginia` creato + env
+> `STORAGE_*` su Vercel (`commit 6cc04ba`). Le **miniature** ora vanno su R2
+> (`thumbs/<id>`) invece che in Postgres, con fallback totale al base64. Servite
+> da `/api/img/thumb/[file]` cacheabile all'edge (R2→Vercel senza egress, Neon
+> non toccato). **Step 2 (il taglio più grosso):** la lista dashboard
+> `GET /projects` legge ancora `json` da Neon → farle leggere la miniatura R2.
+> Non testabile dal sandbox (firewall blocca R2); verifica in prod.
 
 ### Richieste registrate il 23/7 — colori progetto + strumenti pro (Adobe) + DB
 
