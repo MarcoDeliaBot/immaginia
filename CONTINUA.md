@@ -6,6 +6,33 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Editor più leggero, +16 font/lazy, pulsante admin roadmap, voce profilo (23/7)
+Quattro lavori "editor & performance" chiesti da Marco, tutti online.
+- **Editor più leggero all'avvio** (`8fe308f`): `savePdf` ora async con import
+  dinamico di **jsPDF** (~350KB fuori dal bundle iniziale, stesso pattern di
+  `savePptx`); estratti in `utils/editor-object-helpers.ts` gli helper puri
+  (`setupRotationControl`, `isStyledLine`, `recolorStyledLine`,
+  `getStyledLineColor`, `rebuildImageFilters`). **First Load JS route editor:
+  597 → 469 kB (−128 kB, ~21%)**; `use-editor.ts` 3969 → 3838 righe. Verificato
+  con smoke Playwright (shape+fill, testo+font, savePdf, 0 errori).
+- **Pulsante admin promuovi ticket→roadmap** (`6e33395`): in `admin/tickets`
+  blocco "Roadmap pubblica" — un click imposta `roadmapPublic` e lo stato
+  mostrato (proposto/in-arrivo/fatto); badge "in roadmap" nella coda. Chiude il
+  prototipo lato UI (il backend PATCH c'era già). Verificato con Playwright
+  intercettando le API (nessun DB reale): PATCH corretti, toggle, cambio stato.
+- **+16 font OFL + caricamento pigro** (`a53daa4`): **124 famiglie totali**. I
+  ~100 font "di design" escono dal `fonts.css` globale → `fonts-design.css`,
+  importato SOLO da editor (`/editor`,`/demo`) e layout dashboard (le anteprime
+  pagina usano StaticCanvas). I brand (Inter/Space Grotesk/Fraunces) restano
+  globali. **Verificato in prod: la landing non carica più i 2 chunk dei font di
+  design (~149 KB di CSS render-blocking in meno)**; i nuovi font si applicano e
+  `document.fonts` li trova. Nuove famiglie: Kaushan Script, Yellowtail, Cookie,
+  Patrick Hand, Bangers, Lilita One, Titan One, Bungee, Alegreya, Vollkorn,
+  Domine, Heebo, Assistant, Saira, IBM Plex Mono, Inconsolata.
+- **Voce "Vai al mio profilo"** (`b621f31`): in cima al menu utente, apre
+  `/u/<handle>` (o `/account` se l'handle non è impostato). Stringa
+  `dash.myProfile` in tutte le 32 lingue. Dietro login → validazione visiva.
+
 ## ✅ 9 bug editor/mobile segnalati da Marco — tutti risolti (23/7)
 Commit `fb854bd`. Marco ha fatto un giro nell'app e ha trovato 9 problemi
 concreti; corretti in un'unica passata (tsc 0, build verde). #1, #2, #8

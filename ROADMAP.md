@@ -105,7 +105,7 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
 | **Campo ricerca tra i font** (Marco 23/7) | ✅ **Fatto (23/7)** | Filtro live accent-insensitive in cima a `font-sidebar.tsx` + stato "nessun risultato"; stringhe in 32 lingue. Verificato in browser: 90→3 su "garam"→0. `commit 920275f` |
-| Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **+16 famiglie Google → 108 scelte**; **ricerca + preferiti (stellina) + recenti** attivi in `font-sidebar.tsx` (localStorage, 32 lingue). `commit 0bc84ed`. Restano: altre famiglie a ondate, caricamento lazy dei pesi, famiglie Arabic/CJK. |
+| Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **124 famiglie** (ondata #F3: +16 OFL — `commit a53daa4`); **ricerca + preferiti + recenti** in `font-sidebar.tsx`. **Caricamento pigro fatto**: i font di design escono da `fonts.css` globale → `fonts-design.css`, caricato solo in editor+dashboard (landing −149 KB CSS). Restano: altre famiglie a ondate, famiglie Arabic/CJK. |
 | Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
 | Copia/incolla elementi tra progetti | ✅ **Fatto (23/7)** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Verificato cross-tab: copia in una scheda → incolla in un'altra reidrata l'oggetto. `commit 920275f` |
 | **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo fatto (23/7)** | Colonne `roadmapPublic`/`roadmapStatus` su `ticket` (additive, `ensureSupportTables`); PATCH admin `/tickets/:id` per promuovere; sezione "Richiesto dai nostri utenti" nella `/roadmap` pubblica (resiliente, solo subject approvato). `commit 0bc84ed`. ⬜ Da decidere con Marco: **voto** e **regole di moderazione**; pulsante di promozione nel pannello admin. |
@@ -130,6 +130,17 @@ dispositivo fisico.
 | 7 | Da mobile le guide d'ancoraggio si riattivano e non si tolgono | ✅ **Fatto** (validare su device) | `use-editor.ts`: `setSmartGuides` persiste `imm-smart-guides` in localStorage e viene riletto all'avvio → restano spente. |
 | 8 | I tooltip non si leggono più (anche da desktop) | ✅ **Fatto** | `ui/tooltip.tsx`: `TooltipPrimitive.Portal` + `z-[100]`; senza Portal venivano clippati dagli `overflow-hidden` aggiunti nel Mobile Recovery. Verificato in browser: appare e portato fuori. |
 | 9 | Da mobile la grandezza del testo va tra le prime posizioni | ✅ **Fatto** (validare su device) | `toolbar.tsx`: al campo dimensione font `max-lg:order-first`. |
+
+### ✅ Editor & performance — 2ª tornata (23/7)
+
+Richiesta Marco "editor & performance": tutti online e verificati.
+
+| Lavoro | Stato | Dettaglio |
+|---|---|---|
+| **Spezzare use-editor.ts → editor più veloce all'avvio** | ✅ **Fatto** (`8fe308f`) | `savePdf` async con **import dinamico di jsPDF** (~350KB fuori dal bundle iniziale); estratti gli helper puri in `utils/editor-object-helpers.ts`. **First Load JS route editor: 597 → 469 kB (−128 kB, ~21%)**. Verificato con smoke Playwright. |
+| **Pulsante admin: promuovi ticket → roadmap** | ✅ **Fatto** (`6e33395`) | In `admin/tickets`, blocco "Roadmap pubblica": toggle `roadmapPublic` + stato mostrato (proposto/in-arrivo/fatto) + badge in coda. Chiude il prototipo lato UI. Verificato con Playwright (API intercettate). |
+| **+16 Google Font + caricamento pigro dei pesi** | ✅ **Fatto** (`a53daa4`) | **124 famiglie**; i font di design escono dal CSS globale → `fonts-design.css` (solo editor+dashboard). **Landing −149 KB di CSS render-blocking**. Verificato in prod + Playwright. |
+| **Voce "Vai al mio profilo" nel menu utente** | ✅ **Fatto** (`b621f31`) | Apre `/u/<handle>` (o Account se l'handle manca). `dash.myProfile` in 32 lingue. Dietro login → validazione visiva. |
 
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una
