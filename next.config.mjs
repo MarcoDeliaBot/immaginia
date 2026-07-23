@@ -4,7 +4,39 @@ import webpack from "next/dist/compiled/webpack/webpack-lib.js";
 
 const projectDir = path.dirname(fileURLToPath(import.meta.url));
 
+// ── Content-Security-Policy (Marco 23/7: hardening, l'audit sicurezza era la
+// voce più bassa). Nota: la config headers() vale ANCHE in dev, quindi:
+//  · in DEV il fast refresh di Next usa `eval` → serve 'unsafe-eval', e NON
+//    mettiamo upgrade-insecure-requests (su http://localhost romperebbe);
+//  · Next inietta script/stili inline (idratazione/RSC, Tailwind) → serve
+//    'unsafe-inline'; la ML nel browser (transformers/onnxruntime WASM) richiede
+//    'wasm-unsafe-eval'.
+// La policy resta permissiva sugli inline (retrofit dei nonce sarebbe invasivo)
+// ma aggiunge difese reali: frame-ancestors (anti-clickjacking), object-src
+// 'none', base-uri e form-action bloccati, sorgenti di connect/img/font/worker
+// vincolate. È un baseline solido, migliorabile a nonce in seguito.
+const isDev = process.env.NODE_ENV !== "production";
+const cspDirectives = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https: wss:",
+  "worker-src 'self' blob:",
+  "media-src 'self' blob: data: https:",
+  "manifest-src 'self'",
+  "frame-src 'self'",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+];
+const contentSecurityPolicy = cspDirectives.join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
