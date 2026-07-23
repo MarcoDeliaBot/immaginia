@@ -1355,4 +1355,5 @@ export const lv: Record<TranslationKey, string> = {
   "font.unfavorite": "Remove from favorites",
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
+  "dash.myProfile": "Doties uz manu profilu",
 };

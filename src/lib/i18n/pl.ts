@@ -1355,4 +1355,5 @@ export const pl: Record<TranslationKey, string> = {
   "font.unfavorite": "Usuń z ulubionych",
   "pages.show": "Pokaż strony",
   "pages.hide": "Ukryj strony",
+  "dash.myProfile": "Przejdź do mojego profilu",
 };

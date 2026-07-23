@@ -1352,4 +1352,5 @@ export const ru: Record<TranslationKey, string> = {
   "font.unfavorite": "Убрать из избранного",
   "pages.show": "Показать страницы",
   "pages.hide": "Скрыть страницы",
+  "dash.myProfile": "Перейти в мой профиль",
 };

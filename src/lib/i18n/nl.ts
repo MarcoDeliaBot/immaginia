@@ -1355,4 +1355,5 @@ export const nl: Record<TranslationKey, string> = {
   "font.unfavorite": "Uit favorieten verwijderen",
   "pages.show": "Pagina's tonen",
   "pages.hide": "Pagina's verbergen",
+  "dash.myProfile": "Ga naar mijn profiel",
 };

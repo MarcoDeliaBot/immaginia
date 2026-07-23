@@ -1354,6 +1354,7 @@ export const en = {
   "font.unfavorite": "Remove from favorites",
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
+  "dash.myProfile": "Go to my profile",
 } as const;
 
 export type TranslationKey = keyof typeof en;
