@@ -204,9 +204,22 @@ preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
   Convertire gli avatar in URL/asset cacheabili.
 - **🟡 Egress dashboard:** la lista progetti legge ancora tutti i JSON per
   slideshow e conteggio pagine. È il prossimo rubinetto Neon da chiudere.
+  (✅ già chiusi 22-23/7: la lista template non legge più `json`/base64
+  — `commit 53deba7` — e l'autosave PATCH/create/duplica non ritorna più
+  l'intero disegno con `.returning()` — `commit 4f631f9`.)
 - **🟡 Termini/licenza remix:** rendere esplicita e tecnicamente persistente la
   libertà di copia dei progetti pubblici, dopo decisione finale di Marco sulla
   licenza e validazione legale.
+
+- **✅ REMOVE BACKGROUND → BiRefNet (23/7)**: Marco segnalava «era buono, ora
+  è un disastro». Doppia causa: MODNet è matting per RITRATTI (male su
+  prodotti/oggetti/scene) e il 21/7 ero passato a `q8` (bordi sgranati).
+  Sostituito con **BiRefNet_lite** (Dichotomous Image Segmentation, **MIT**,
+  general-purpose) a **fp16**. Self-host come MODNet: config committati, il peso
+  ONNX (~114 MB, oltre il limite GitHub) scaricato a build-time da
+  `scripts/fetch-remove-bg-model.mjs` con fallback hub HF. tsc 0, build EXIT 0,
+  config serviti (200); **qualità/velocità dell'inferenza da validare nel
+  browser** (in sandbox HF è bloccato). `commit e912000`.
 
 - **✅ FORME V2.1 — RIDISEGNATE E VERIFICATE (21/7)**: chiuso il difetto
   estetico delle 18 forme (#280). Eliminate le rosette-poligono a 144 lati;
@@ -238,8 +251,8 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 >
 > **EDITOR (20/7): ✅ LIVELLI MAGICI** — il "wow" dell'editor: un clic scompone
 > l'immagine in **Soggetto** scontornato + **Sfondo** ricostruito, due livelli
-> separati e modificabili singolarmente. Tutto **gratis e nel browser** (MODNet
-> per lo scontorno + Gomma Magica per lo sfondo, nessuna chiave). Pulsante in
+> separati e modificabili singolarmente. Tutto **gratis e nel browser**
+> (BiRefNet per lo scontorno + Gomma Magica per lo sfondo, nessuna chiave). Pulsante in
 > toolbar con l'immagine selezionata + pannello con avanzamento. E2E dedicato
 > in CI, **10/10 verifiche**.
 >
@@ -482,11 +495,11 @@ micro-transizioni: già diffuse (150-200ms)
   Un clic sull'immagine attiva la scompone in DUE livelli separati e
   modificabili — **Soggetto** scontornato (sopra) + **Sfondo** ricostruito
   senza il soggetto (sotto) — alla stessa posizione/scala/rotazione. Motori
-  già nostri e gratis: MODNet (`removeBackground`) per il soggetto + Gomma
-  Magica (`inpaintMasked`) per lo sfondo; se l'inpaint non basta, l'originale
-  fa da sfondo (mai vicolo cieco). `editor.replaceWithLayers`, pulsante in
-  toolbar + pannello con avanzamento, 9 chiavi i18n × 32 lingue. E2E dedicato
-  in CI (verifica diretta di `replaceWithLayers`, MODNet gira via CDN):
+  già nostri e gratis: BiRefNet (`removeBackground`, ex-MODNet) per il soggetto
+  + Gomma Magica (`inpaintMasked`) per lo sfondo; se l'inpaint non basta,
+  l'originale fa da sfondo (mai vicolo cieco). `editor.replaceWithLayers`,
+  pulsante in toolbar + pannello con avanzamento, 9 chiavi i18n × 32 lingue.
+  E2E dedicato in CI (verifica diretta di `replaceWithLayers`, motore self-hostato):
   **10/10**. Differisce da #76-V2 (Magic Grab a pennello): qui è automatico
   e produce soggetto E sfondo insieme.
   ✅ RIFINITURE (20/7): supporto immagini **ritagliate** (i livelli ereditano
@@ -496,7 +509,7 @@ micro-transizioni: già diffuse (150-200ms)
   **21/21**.
   ✅ **COMPLETI ALLA CANVA (21/7, dal confronto di Marco con Canva)**: un clic
   ora fa TRE cose — **scritte → testo modificabile** (OCR self-hostato, con
-  colore e posizione), **soggetto scontornato** (MODNet sull'immagine senza
+  colore e posizione), **soggetto scontornato** (BiRefNet sull'immagine senza
   scritte) e **sfondo ricostruito** senza né scritte né soggetto. Degradazione
   elegante (un motore che fallisce non blocca gli altri), guardia qualità
   sulla matte (mai più il "doppione invisibile"), tutti i livelli creati

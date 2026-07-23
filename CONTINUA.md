@@ -6,6 +6,29 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Remove background: MODNet → BiRefNet_lite general-purpose (23/7)
+Marco: «il remove background era buono, ora è un disastro». Doppia causa
+diagnosticata nel codice: (1) **MODNet è un modello di matting per RITRATTI** —
+ottimo sulle persone, pessimo su prodotti/oggetti/loghi/scene; (2) il 21/7 ero
+passato a **`q8`** (8 bit) che sgranava i bordi. Sostituito con **BiRefNet_lite**
+(Dichotomous Image Segmentation, **licenza MIT**, general-purpose: scontorna
+qualsiasi soggetto) a precisione **fp16**.
+- `src/lib/remove-bg.ts`: modello `onnx-community/BiRefNet_lite`, dtype fp16,
+  input `input_image`, output `output_image` + **sigmoide** (post-processing
+  diverso da MODNet), con fallback sui nomi tensore.
+- **Self-host come MODNet** ma il peso ONNX fp16 (~114 MB) supera il limite
+  100 MB di GitHub → NON committabile: `config.json` + `preprocessor_config.json`
+  sono committati in `public/models/onnx-community/BiRefNet_lite/`, il `.onnx` lo
+  scarica **`scripts/fetch-remove-bg-model.mjs` al build** (su Vercel HF è
+  raggiungibile) dentro `public/models`; se fallisce, a runtime si ripiega
+  sull'hub HF (`allowRemoteModels`). `.gitignore` esclude il `.onnx` grande.
+- Verificato: tsc 0, build EXIT 0, fetch-step graceful (403 in sandbox, non
+  blocca il build), config serviti dal dominio (`/models/.../config.json` 200).
+- ⚠️ **Da validare nel browser (Marco):** in sandbox HF è bloccato e
+  `onnxruntime-node` è stubbato → non posso testare qualità/velocità
+  dell'inferenza. Se `fp16` non gira sul WASM o è lento: passare a `fp32`
+  (dtype, 1 riga) o `device:"webgpu"`. Commit `e912000`.
+
 ## Mobile Recovery P0 registrata (23/7)
 
 Marco ha inviato due nuove prove mobile: l'Editor su telefono è tagliato

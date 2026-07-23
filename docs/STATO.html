@@ -76,7 +76,7 @@
 <main class="wrap">
   <header>
     <h1>Immaginia — audit e roadmap reale</h1>
-    <p>Aggiornato 23 luglio 2026 · versione <b>2026.07.23-3</b> · repository, CI e prodotto live riletti</p>
+    <p>Aggiornato 23 luglio 2026 · versione <b>2026.07.23-4</b> · repository, CI e prodotto live riletti · remove background → BiRefNet e primi tagli egress</p>
   </header>
 
   <div class="card green" style="margin:16px 0">
@@ -138,7 +138,7 @@
     <div class="h"><h2>Problemi che abbassano il voto</h2><span class="tag t-red">P0</span></div>
     <div class="grid">
       <div class="card red"><p class="ct">Sicurezza dipendenze</p><p class="cd">La vecchia frase “0 vulnerabilità” è superata: l'audit del 23/7 segnala 3 high. Next ha una patch disponibile; Sharp/libvips richiede valutazione.</p></div>
-      <div class="card red"><p class="ct">Egress e media nel database</p><p class="cd">La dashboard legge ancora JSON pesanti per tutti i progetti; avatar e media base64 aumentano payload ed egress. Servono URL cacheabili e storage oggetti.</p></div>
+      <div class="card red"><p class="ct">Egress e media nel database</p><p class="cd">Chiusi 22-23/7: la lista template non legge più JSON/base64 e l'autosave non ritorna più l'intero disegno. Restano da chiudere: la dashboard che legge i JSON per lo slideshow e gli avatar/media base64 di Explore. Servono URL cacheabili e storage oggetti.</p></div>
       <div class="card red"><p class="ct">Mobile Recovery P0</p><p class="cd">Non è soltanto l'overflow di Gallery e Video: le nuove prove mostrano Editor tagliato e sovrapposto, mentre la Dashboard non offre ancora una gerarchia e una navigazione mobile efficaci.</p></div>
       <div class="card red"><p class="ct">Algoritmo senza telemetria</p><p class="cd">Il ranking pubblico usa ancora soprattutto like grezzi. Mancano impression, posizione/versione, funnel e retention D1/D7/D30: MUSA non può ancora imparare.</p></div>
       <div class="card red"><p class="ct">Test troppo simulati</p><p class="cd">La CI è forte, ma molte suite intercettano le API. Manca integrazione con DB di staging, coverage iniziale e visibilità dei test passati solo al retry.</p></div>
@@ -152,7 +152,7 @@
     <div class="h"><h2>Ordine di esecuzione</h2><span class="tag t-amber">roadmap attiva</span></div>
     <div class="order">
       <div class="step"><div><b>Patch sicurezza</b><span>Aggiornamento Next, nuovo audit e analisi Sharp.</span></div></div>
-      <div class="step"><div><b>Chiudere egress/media</b><span>Dashboard leggera, avatar/anteprime a URL, storage oggetti e cache reale.</span></div></div>
+      <div class="step"><div><b>Chiudere egress/media</b><span>Fatto: lista template + autosave. Restano: dashboard leggera, avatar/anteprime a URL, storage oggetti e cache reale.</span></div></div>
       <div class="step"><div><b>Mobile Recovery completa</b><span>Shell, Dashboard ed Editor prima; poi Gallery, Video, Social, Messaggi e Collaborazione. Gate 320–430 px, landscape e tablet.</span></div></div>
       <div class="step"><div><b>Telemetria S5.0</b><span>Impression, ranking, funnel, errori, tempi e coorti di ritorno.</span></div></div>
       <div class="step"><div><b>Licenza remix</b><span>Decisione CC BY/CC0, snapshot, lineage e Termini coerenti.</span></div></div>
