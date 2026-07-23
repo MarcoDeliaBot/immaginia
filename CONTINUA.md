@@ -6,6 +6,28 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ +16 font, code-split pannelli, prototipo roadmap-da-ticket (23/7)
+Commit `0bc84ed`. Tutti verificati in browser.
+- **+16 Google Font + preferiti/recenti**: aggiunte 16 famiglie Fontsource
+  (Nunito Sans, Mulish, Karla, Libre Franklin, Cabin, Titillium Web, Exo 2,
+  Archivo, Red Hat Display, Chivo, Comfortaa, Baloo 2, Cinzel, Marcellus,
+  Fjalla One, Zilla Slab) → **108 scelte**. `font-sidebar.tsx`: sezioni
+  **Preferiti** (stellina) e **Recenti** (all'uso), localStorage; 5 stringhe ×
+  32 lingue. Nota: `marcellus` e `fjalla-one` sono solo-400 (peso singolo).
+- **Code-split pannelli** (`editor-tool-panels.tsx`): i 22 pannelli da import
+  statici a `next/dynamic` (ssr:false + skeleton). Route editor First Load JS
+  **813 → 596 kB** (−217 kB, ~27%). Il "solo pannello attivo" era già fatto
+  (DOM 326 nodi, non più ~2.554).
+- **Prototipo roadmap-da-ticket**: colonne `roadmapPublic`/`roadmapStatus` su
+  `ticket` (schema + `ensureSupportTables` con `ADD COLUMN IF NOT EXISTS`,
+  additivo/sicuro sul DB live); PATCH admin `/tickets/:id` esteso per promuovere;
+  sezione "Richiesto dai nostri utenti" nella `/roadmap` pubblica (query
+  cache-ata 60s, resiliente → empty-state se DB muto/colonne assenti, mostra
+  SOLO il subject approvato, mai l'utente). ⬜ Da decidere con Marco: **voto** e
+  **moderazione**; manca il pulsante di promozione nel pannello admin UI.
+- Rinominata la voce pubblica "PWA e hardening" → **"App negli store"** (la PWA/
+  offline è fatta ed è in "Disponibile adesso"; restava solo il pezzo store).
+
 ## ✅ Editor: ricerca font + PWA offline + copia/incolla cross-project (23/7)
 Tre richieste di Marco, tutte verificate in browser (dev, `/demo`). Commit `920275f`.
 - **Ricerca font** (`font-sidebar.tsx`): campo filtro live accent-insensitive in

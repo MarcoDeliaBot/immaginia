@@ -79,8 +79,11 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 6. **P1 · Affidabilità reale:** suite d'integrazione contro un DB di staging,
    smoke produzione non mutanti, coverage iniziale e report dei test che passano
    soltanto al secondo tentativo.
-7. **P1 · Editor sostenibile:** ✅ montaggio del solo pannello attivo completato;
-   continuare dividendo i moduli più grandi e misurando il nuovo budget DOM.
+7. **P1 · Editor sostenibile:** ✅ montaggio del solo pannello attivo (DOM su
+   tela vuota: da ~2.554 a **326 nodi**) **+ code-split dei 22 pannelli** in
+   chunk lazy (`next/dynamic`): First Load JS della route editor **813 → 596 kB**
+   (−217 kB, `commit 0bc84ed`). ⬜ Prossimo: spezzare `use-editor.ts` (file
+   gigante) e i moduli AI/video più pesanti.
 8. **P1 · PWA prima degli store:** ✅ **service worker + offline minimo fatti
    (23/7, `commit 920275f`)**: `public/sw.js` (cache-first solo asset immutabili,
    navigazioni con fallback `/offline.html`, resto rete pura → mai dati stale),
@@ -102,10 +105,10 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
 | **Campo ricerca tra i font** (Marco 23/7) | ✅ **Fatto (23/7)** | Filtro live accent-insensitive in cima a `font-sidebar.tsx` + stato "nessun risultato"; stringhe in 32 lingue. Verificato in browser: 90→3 su "garam"→0. `commit 920275f` |
-| Altri Google Fonts gratuiti (Marco 23/7) | 🟡 **Base ampia già live** | Oggi 92 scelte totali, 73 famiglie self-hosted tramite Fontsource. Aggiunte future a ondate (più famiglie Google gratuite), ricerca/preferiti/recenti e caricamento lazy; includere famiglie Arabic/CJK |
+| Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **+16 famiglie Google → 108 scelte**; **ricerca + preferiti (stellina) + recenti** attivi in `font-sidebar.tsx` (localStorage, 32 lingue). `commit 0bc84ed`. Restano: altre famiglie a ondate, caricamento lazy dei pesi, famiglie Arabic/CJK. |
 | Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
 | Copia/incolla elementi tra progetti | ✅ **Fatto (23/7)** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Verificato cross-tab: copia in una scheda → incolla in un'altra reidrata l'oggetto. `commit 920275f` |
-| **Roadmap pubblica dai ticket utenti** (Marco 23/7) | ⬜ **Da fare (futuro)** | Alimentare `/roadmap` pubblica con le richieste/ticket inviati dagli utenti: coda moderata → voci "in arrivo" con conteggio richieste; possibile voto. Collegabile al sistema ticket già esistente. |
+| **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo fatto (23/7)** | Colonne `roadmapPublic`/`roadmapStatus` su `ticket` (additive, `ensureSupportTables`); PATCH admin `/tickets/:id` per promuovere; sezione "Richiesto dai nostri utenti" nella `/roadmap` pubblica (resiliente, solo subject approvato). `commit 0bc84ed`. ⬜ Da decidere con Marco: **voto** e **regole di moderazione**; pulsante di promozione nel pannello admin. |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
 

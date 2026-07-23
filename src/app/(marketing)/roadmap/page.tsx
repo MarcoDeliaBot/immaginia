@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-6";
+const ROADMAP_VERSION = "2026.07.23-7";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -52,8 +52,9 @@ const delivered = [
   "Collaborazione, cronologia versioni, supporto e amministrazione",
   "Ripristino mobile completo: 11 aree e 6 viewport nel gate 100/100",
   "32 lingue dell’area europea e 92 famiglie di font disponibili",
-  "Ricerca tra i font e copia/incolla di elementi tra progetti e schede",
+  "Ricerca, preferiti e recenti tra i 108 font; copia/incolla tra progetti e schede",
   "App installabile con apertura offline (service worker)",
+  "Editor più leggero all’avvio (pannelli caricati su richiesta)",
 ];
 
 const active = [
@@ -66,8 +67,8 @@ const active = [
 
 const planned = [
   {
-    title: "PWA e hardening su dispositivi",
-    text: "Service worker e apertura offline sono attivi. Prossimo livello: tastiera virtuale e gesti su iOS/Android fisici e poi involucro per gli store.",
+    title: "App negli store (iOS/Android)",
+    text: "La PWA con service worker e apertura offline è già attiva (vedi «Disponibile adesso»). Qui resta il passo finale: rifinitura di tastiera e gesti su dispositivi fisici e poi l’involucro per App Store e Play Store.",
   },
   {
     title: "Homepage locali, non semplici traduzioni",
@@ -83,11 +84,11 @@ const planned = [
   },
   {
     title: "Font gratuiti in crescita",
-    text: "La ricerca tra i font è già attiva. Nuove famiglie open e gratuite verranno aggiunte a ondate, con caricamento su richiesta per non appesantire l’app.",
+    text: "Ricerca, preferiti e recenti tra i font sono già attivi e le famiglie sono salite a 108. Ne aggiungeremo altre open e gratuite a ondate, con caricamento su richiesta.",
   },
   {
     title: "Roadmap alimentata dalle vostre richieste",
-    text: "Le richieste e i ticket inviati dagli utenti confluiranno in questa roadmap pubblica: le priorità nasceranno anche da chi usa Immaginia ogni giorno.",
+    text: "Primo prototipo già attivo (vedi «Richiesto dai nostri utenti»): promuoviamo i ticket più utili sulla roadmap pubblica. Prossimo passo: voto e regole di moderazione.",
   },
   {
     title: "Pipeline visuale di approvazione",
