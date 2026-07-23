@@ -6,6 +6,41 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ P0 Egress #3: route immagini cacheabili fuori dalla catch-all (23/7)
+Chiusa la "force-dynamic trap": la catch-all `/api/[[...route]]` ha
+`dynamic="force-dynamic"` (serve dati freschi a /explore/feed) che ostacola la
+cache edge, quindi le immagini servite da lì venivano rilette da Neon a ogni
+richiesta.
+- **Nuova route dedicata `/api/img/template/[id]`** FUORI dalla catch-all e
+  SENZA force-dynamic: `s-maxage=2592000` + `CDN-Cache-Control`. Aggiornati i 3
+  riferimenti (landing `page.tsx`, mapping `/templates`, `catalog.ts` /modelli).
+  La vecchia `/api/projects/template-previews/:id` resta per backward-compat.
+- **og-image** (`/d/[id]` e `/u/[handle]`): aggiunti `s-maxage` +
+  `CDN-Cache-Control` (prima solo `max-age` = cache browser, non edge). Ora
+  miniature design e avatar sono cachati da Vercel.
+- **`lightThumbs` esteso**: nelle liste social anche gli AVATAR base64 diventano
+  URL a `/u/<handle>/og-image` (`authorHandle` sempre selezionato accanto a
+  `authorImage`, 7/7). Niente più megabyte di base64 avatar ripetuti in ogni
+  feed/gallery/classifica. Vale per i 6 endpoint che già usano `lightThumbs`.
+Verificato: tsc 0, build EXIT 0, route dedicata registrata (Dynamic, non
+force-dynamic) con **precedenza** sulla catch-all. Header cache su 200 non
+verificabili in sandbox (Neon giù → 503) ma corretti nel codice; valgono su Vercel.
+Commit `3f04d3f`. ⬜ Resta: dashboard slideshow (serve migrazione/decisione) e
+il singolo profilo (riga ~539, avatar una volta sola, basso impatto).
+
+## ✅ P0 Sicurezza: Next 15.5.21 + sharp 0.35.3 → 0 vuln runtime (23/7)
+`npm audit --omit=dev` era a **3 high**. Ora **0**.
+- `next` + `eslint-config-next` **15.5.20 → 15.5.21**: chiusi gli **8 advisory
+  Next.js** (DoS Server Actions, SSRF rewrites/custom-server, cache confusion,
+  disclosure endpoint server functions, DoS image-optim SVG…).
+- **override `sharp` → 0.35.3**: chiusi i 3 high libvips
+  (CVE-2026-33327/33328/35590/35591). L'unico fix proposto da npm era declassare
+  Next a 14.2.35 (breaking): rifiutato, override mirato invece.
+Verificato: tsc 0, build EXIT 0, 4 pagine chiave rendono in browser. Nota:
+`images.unoptimized=true` → sharp non serve immagini a runtime (override a rischio
+minimo); il motore ML è pinnato solo-WASM (webgpu mappato su wasm nel webpack
+config) → se BiRefNet fp16 non gira, il fallback è **fp32**, non webgpu. Commit `ad7573d`.
+
 ## ✅ Remove background: BiRefNet 512 browser-ready verificato (23/7)
 Marco: «il remove background era buono, ora è un disastro». Doppia causa
 diagnosticata nel codice: (1) **MODNet è un modello di matting per RITRATTI** —

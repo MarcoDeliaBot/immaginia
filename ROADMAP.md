@@ -220,22 +220,28 @@ decisione legale o una nuova credenziale esterna:
 
 ## 🔴 DA SISTEMARE SUBITO (bug/qualità)
 
-- **🟡 Audit dipendenze 23/7:** `npm audit --omit=dev` segnala **3 vulnerabilità
-  high** nel grafo runtime: patch Next disponibile (15.5.21) e due percorsi
-  legati a Sharp/libvips da valutare. La vecchia dicitura “0 vulnerabilità” è
-  quindi superata e non va più usata.
+- **✅ Audit dipendenze CHIUSO (23/7):** `npm audit --omit=dev` è tornato a
+  **0 vulnerabilità runtime** (era 3 high). `next`+`eslint-config-next` →
+  **15.5.21** (chiusi 8 advisory Next.js) e **override `sharp` → 0.35.3**
+  (chiusi i 3 high libvips). L'unico fix npm era declassare Next a 14.2.35
+  (breaking): rifiutato. `commit ad7573d`. (I 4 moderate residui sono solo-dev.)
 - **✅ Mobile Recovery P0 completata (23/7):** shell, Dashboard, Editor e tutte
   le superfici critiche sono state adattate senza cancellare funzioni. Gate
   Playwright permanente: 11 aree, 6 viewport, **100/100** controlli verdi.
   Restano separati il QA su hardware reale e la PWA offline.
-- **🟡 Payload social troppo pesante:** le risposte pubbliche di Explore e
-  classifica ripetono avatar base64; pochi elementi producono già decine di KB.
-  Convertire gli avatar in URL/asset cacheabili.
+- **✅ Payload social alleggerito (23/7):** `lightThumbs` ora converte anche gli
+  AVATAR base64 delle liste (Explore, classifica, feed, gallery, raccolte,
+  singolo design) in URL a `/u/<handle>/og-image`, route cacheabile all'edge.
+  Niente più decine di KB di base64 ripetuti per card. `commit 3f04d3f`.
 - **🟡 Egress dashboard:** la lista progetti legge ancora tutti i JSON per
   slideshow e conteggio pagine. È il prossimo rubinetto Neon da chiudere.
   (✅ già chiusi 22-23/7: la lista template non legge più `json`/base64
-  — `commit 53deba7` — e l'autosave PATCH/create/duplica non ritorna più
-  l'intero disegno con `.returning()` — `commit 4f631f9`.)
+  — `commit 53deba7`; l'autosave PATCH/create/duplica non ritorna più
+  l'intero disegno con `.returning()` — `commit 4f631f9`; anteprime template su
+  **route dedicata cacheabile** `/api/img/template/[id]` fuori dalla catch-all
+  e og-image/avatar edge-cached — `commit 3f04d3f`.) **Resta solo la
+  dashboard-slideshow** (serve micro-migrazione: precalcolare le anteprime-pagina
+  o renderle su hover — decisione di Marco perché cambia la feature ~1,2s).
 - **🟡 Termini/licenza remix:** rendere esplicita e tecnicamente persistente la
   libertà di copia dei progetti pubblici, dopo decisione finale di Marco sulla
   licenza e validazione legale.
