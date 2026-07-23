@@ -1356,4 +1356,6 @@ export const hu: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Ugrás a profilomhoz",
+  "layers.background": "Háttér",
+  "layers.backgroundHint": "Oldal hátterének szerkesztése",
 };

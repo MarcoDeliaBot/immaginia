@@ -1356,4 +1356,6 @@ export const ro: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Mergi la profilul meu",
+  "layers.background": "Fundal",
+  "layers.backgroundHint": "Editează fundalul paginii",
 };

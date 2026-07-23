@@ -1356,4 +1356,6 @@ export const is: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Fara á prófílinn minn",
+  "layers.background": "Bakgrunnur",
+  "layers.backgroundHint": "Breyta bakgrunni síðunnar",
 };

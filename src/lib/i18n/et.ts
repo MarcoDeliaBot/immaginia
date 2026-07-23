@@ -1356,4 +1356,6 @@ export const et: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Mine minu profiilile",
+  "layers.background": "Taust",
+  "layers.backgroundHint": "Muuda lehe tausta",
 };

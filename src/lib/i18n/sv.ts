@@ -1356,4 +1356,6 @@ export const sv: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Gå till min profil",
+  "layers.background": "Bakgrund",
+  "layers.backgroundHint": "Redigera sidans bakgrund",
 };

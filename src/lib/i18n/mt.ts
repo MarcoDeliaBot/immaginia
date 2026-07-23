@@ -1356,4 +1356,6 @@ export const mt: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Mur fil-profil tiegħi",
+  "layers.background": "Sfond",
+  "layers.backgroundHint": "Editja l-isfond tal-paġna",
 };

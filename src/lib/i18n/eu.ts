@@ -1356,4 +1356,6 @@ export const eu: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Joan nire profilera",
+  "layers.background": "Atzeko planoa",
+  "layers.backgroundHint": "Editatu orriaren atzeko planoa",
 };

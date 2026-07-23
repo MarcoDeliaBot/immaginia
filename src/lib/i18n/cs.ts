@@ -1356,4 +1356,6 @@ export const cs: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Přejít na můj profil",
+  "layers.background": "Pozadí",
+  "layers.backgroundHint": "Upravit pozadí stránky",
 };

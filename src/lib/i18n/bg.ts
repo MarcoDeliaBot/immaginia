@@ -1356,4 +1356,6 @@ export const bg: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Към моя профил",
+  "layers.background": "Фон",
+  "layers.backgroundHint": "Редактиране на фона на страницата",
 };

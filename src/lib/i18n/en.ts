@@ -1355,6 +1355,8 @@ export const en = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Go to my profile",
+  "layers.background": "Background",
+  "layers.backgroundHint": "Edit the page background",
 } as const;
 
 export type TranslationKey = keyof typeof en;

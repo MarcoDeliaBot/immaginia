@@ -1356,4 +1356,6 @@ export const nl: Record<TranslationKey, string> = {
   "pages.show": "Pagina's tonen",
   "pages.hide": "Pagina's verbergen",
   "dash.myProfile": "Ga naar mijn profiel",
+  "layers.background": "Achtergrond",
+  "layers.backgroundHint": "Paginaachtergrond bewerken",
 };

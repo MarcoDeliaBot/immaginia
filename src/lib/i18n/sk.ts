@@ -1356,4 +1356,6 @@ export const sk: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Prejsť na môj profil",
+  "layers.background": "Pozadie",
+  "layers.backgroundHint": "Upraviť pozadie stránky",
 };

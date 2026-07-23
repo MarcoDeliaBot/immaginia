@@ -1356,4 +1356,6 @@ export const ca: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Vés al meu perfil",
+  "layers.background": "Fons",
+  "layers.backgroundHint": "Edita el fons de la pàgina",
 };

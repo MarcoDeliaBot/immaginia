@@ -1353,4 +1353,6 @@ export const sq: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Shko te profili im",
+  "layers.background": "Sfondi",
+  "layers.backgroundHint": "Ndrysho sfondin e faqes",
 };

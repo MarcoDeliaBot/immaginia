@@ -1356,4 +1356,6 @@ export const ga: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Téigh chuig mo phróifíl",
+  "layers.background": "Cúlra",
+  "layers.backgroundHint": "Cuir cúlra an leathanaigh in eagar",
 };

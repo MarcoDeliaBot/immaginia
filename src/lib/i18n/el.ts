@@ -1356,4 +1356,6 @@ export const el: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Μετάβαση στο προφίλ μου",
+  "layers.background": "Φόντο",
+  "layers.backgroundHint": "Επεξεργασία φόντου σελίδας",
 };

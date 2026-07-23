@@ -1,5 +1,5 @@
 import { fabric } from "fabric";
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import {
   ChevronDown,
   ChevronRight,
@@ -202,6 +202,42 @@ export const LayersSidebar = ({
   };
 
   const onClose = () => onChangeActiveTool("select");
+
+  // ── Livello SFONDO (Marco 23/7: "manca lo sfondo nei livelli", come Canva).
+  // Lo sfondo è il workspace (name "clip"): non è un oggetto selezionabile, così
+  // lo mostriamo come riga speciale, sempre in fondo (sta dietro a tutto). Lo
+  // swatch riflette il colore/gradiente reale; il click apre le impostazioni
+  // sfondo. Non è trascinabile né eliminabile.
+  const backgroundSwatch = (): { style: CSSProperties; hasImage: boolean } => {
+    const ws = editor?.getWorkspace() as fabric.Rect | undefined;
+    const fill = ws?.fill as unknown;
+    let style: CSSProperties;
+    if (typeof fill === "string" && fill) {
+      style = { background: fill };
+    } else if (
+      fill &&
+      typeof fill === "object" &&
+      Array.isArray((fill as any).colorStops) &&
+      (fill as any).colorStops.length
+    ) {
+      const stops = [...(fill as any).colorStops]
+        .sort((a: any, b: any) => (a.offset ?? 0) - (b.offset ?? 0))
+        .map((s: any) => `${s.color} ${Math.round((s.offset ?? 0) * 100)}%`)
+        .join(", ");
+      style = { backgroundImage: `linear-gradient(135deg, ${stops})` };
+    } else {
+      // trasparente → scacchiera (come i tool di design)
+      style = {
+        backgroundColor: "#fff",
+        backgroundImage:
+          "linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%)",
+        backgroundSize: "12px 12px",
+        backgroundPosition: "0 0,0 6px,6px -6px,-6px 0",
+      };
+    }
+    const hasImage = !!canvas?.getObjects().some((o) => (o as any).isPageBackground);
+    return { style, hasImage };
+  };
 
   // riga singola (ricorsiva per i gruppi). `index` valorizzato solo per il
   // trascinamento delle righe top-level nella vista "Tutti".
@@ -407,6 +443,44 @@ export const LayersSidebar = ({
       <ScrollArea>
         <div className="space-y-1.5 p-3" data-testid="layers-list">
           {overlapBase.map((o, i) => renderRow(o, 0, tab === "all" ? i : null))}
+
+          {/* SFONDO: riga speciale sempre in fondo (tab "Tutti"), come Canva. */}
+          {tab === "all" && canvas && (() => {
+            const { style, hasImage } = backgroundSwatch();
+            return (
+              <div
+                data-testid="layer-background"
+                onClick={() => onChangeActiveTool("settings")}
+                title={t("layers.backgroundHint")}
+                className={cn(
+                  "group relative flex cursor-pointer items-center gap-1 rounded-xl py-1.5 pl-1 pr-1.5 transition",
+                  "mt-1 border-t border-dashed border-slate-300 bg-slate-100 hover:bg-slate-200/70",
+                )}
+              >
+                {/* spazio per allinearsi alla maniglia delle altre righe */}
+                <span className="w-4 shrink-0" aria-hidden />
+                {/* swatch del colore/gradiente reale dello sfondo */}
+                <div
+                  className="relative grid h-11 min-w-0 flex-1 place-items-start overflow-hidden rounded-lg ring-1 ring-inset ring-black/10"
+                  style={style}
+                >
+                  <span className="m-1.5 rounded bg-white/85 px-1.5 py-0.5 text-[12px] font-medium text-slate-700">
+                    {t("layers.background")}
+                    {hasImage ? ` · ${t("layers.type.image")}` : ""}
+                  </span>
+                </div>
+                {/* icona tratteggiata a destra (come Canva) */}
+                <span
+                  className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-300"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(45deg,#94a3b8 0 1.5px,transparent 1.5px 5px)",
+                  }}
+                  aria-hidden
+                />
+              </div>
+            );
+          })()}
         </div>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />

@@ -1356,4 +1356,6 @@ export const be: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Перайсці ў мой профіль",
+  "layers.background": "Фон",
+  "layers.backgroundHint": "Змяніць фон старонкі",
 };

@@ -1356,4 +1356,6 @@ export const lv: Record<TranslationKey, string> = {
   "pages.show": "Show pages",
   "pages.hide": "Hide pages",
   "dash.myProfile": "Doties uz manu profilu",
+  "layers.background": "Fons",
+  "layers.backgroundHint": "Rediģēt lapas fonu",
 };

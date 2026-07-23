@@ -1353,4 +1353,6 @@ export const ru: Record<TranslationKey, string> = {
   "pages.show": "Показать страницы",
   "pages.hide": "Скрыть страницы",
   "dash.myProfile": "Перейти в мой профиль",
+  "layers.background": "Фон",
+  "layers.backgroundHint": "Изменить фон страницы",
 };

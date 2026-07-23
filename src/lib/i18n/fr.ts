@@ -1353,4 +1353,6 @@ export const fr: Record<TranslationKey, string> = {
   "pages.show": "Afficher les pages",
   "pages.hide": "Masquer les pages",
   "dash.myProfile": "Aller à mon profil",
+  "layers.background": "Arrière-plan",
+  "layers.backgroundHint": "Modifier l'arrière-plan de la page",
 };

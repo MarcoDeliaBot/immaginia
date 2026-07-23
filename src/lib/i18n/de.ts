@@ -1356,4 +1356,6 @@ export const de: Record<TranslationKey, string> = {
   "pages.show": "Seiten anzeigen",
   "pages.hide": "Seiten ausblenden",
   "dash.myProfile": "Zu meinem Profil",
+  "layers.background": "Hintergrund",
+  "layers.backgroundHint": "Seitenhintergrund bearbeiten",
 };
