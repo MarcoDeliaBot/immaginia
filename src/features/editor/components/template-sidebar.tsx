@@ -84,22 +84,48 @@ export const TemplateSidebar = ({
     onChangeActiveTool("select");
   };
 
-  const onClick = (template: {
+  // Il json non è più nella lista template (taglio egress Neon 22/7): i
+  // built-in ce l'hanno in locale, i remoti lo caricano su clic dal singolo
+  // GET /templates/:id. Così aprire il pannello non scarica più i disegni di
+  // tutti i template, ma solo quello scelto.
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const resolveJson = async (tpl: {
+    id: string;
+    json?: string;
+  }): Promise<string | null> => {
+    if (typeof tpl.json === "string" && tpl.json) return tpl.json;
+    try {
+      const res = await fetch(`/api/projects/templates/${tpl.id}`);
+      if (!res.ok) return null;
+      const body = await res.json();
+      return typeof body?.data?.json === "string" ? body.data.json : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const onClick = async (template: {
+    id: string;
     isPro: boolean | null;
-    json: string;
+    json?: string;
   }) => {
     if (template.isPro && shouldBlock) {
       triggerPaywall();
       return;
     }
+    if (busyId) return;
+    setBusyId(template.id);
+    const json = await resolveJson(template);
+    setBusyId(null);
+    if (!json) return;
     // scelta memorizzata → applica senza chiedere
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(CHOICE_KEY);
     } catch {}
-    if (saved === "replace") return applyReplace(template.json);
-    if (saved === "page") return applyAsPage(template.json);
-    setPendingJson(template.json);
+    if (saved === "replace") return applyReplace(json);
+    if (saved === "page") return applyAsPage(json);
+    setPendingJson(json);
   };
 
   return (
@@ -173,12 +199,13 @@ export const TemplateSidebar = ({
             {templates.map((template) => {
               return (
                 <button
-                  style={{ 
+                  style={{
                     aspectRatio: `${template.width}/${template.height}`
                   }}
                   onClick={() => onClick(template)}
+                  disabled={busyId !== null}
                   key={template.id}
-                  className="relative w-full group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border"
+                  className="relative w-full group hover:opacity-75 transition bg-muted rounded-sm overflow-hidden border disabled:cursor-wait"
                 >
                   <Image
                     fill
@@ -186,6 +213,11 @@ export const TemplateSidebar = ({
                     alt={template.name || "Template"}
                     className="object-cover"
                   />
+                  {busyId === template.id && (
+                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-black/30">
+                      <Loader className="size-5 text-white animate-spin" />
+                    </div>
+                  )}
                   {template.isPro && (
                     <div className="absolute top-2 right-2 size-8 items-center flex justify-center bg-black/50 rounded-full">
                       <Crown className="size-4 fill-yellow-500 text-yellow-500" />

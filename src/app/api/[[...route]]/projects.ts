@@ -46,7 +46,15 @@ const app = new Hono()
         return new Response(bytes, {
           headers: {
             "Content-Type": match[1],
-            "Cache-Control": "public, max-age=3600, s-maxage=3600",
+            // Cache lunga (22/7): la miniatura di un template ha id stabile e
+            // cambia rarissimamente → 7 giorni sull'edge con revalidate in
+            // background, invece di rileggere i byte da Neon ogni volta (era
+            // 1h). `CDN-Cache-Control` mira alla cache di Vercel a parte, che
+            // la onora anche quando il framework tende a "no-store".
+            "Cache-Control":
+              "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800",
+            "CDN-Cache-Control":
+              "public, s-maxage=604800, stale-while-revalidate=604800",
             "X-Content-Type-Options": "nosniff",
           },
         });
@@ -68,18 +76,66 @@ const app = new Hono()
     async (c) => {
       const { page, limit } = c.req.valid("query");
 
-      const data = await db
-        .select()
+      // EGRESS NEON (22/7): il consumo di rete di Neon dipende da quali COLONNE
+      // la query legge, non da cosa l'API restituisce. La lista template NON
+      // legge più `json` (il disegno Fabric, spesso megabyte con immagini
+      // base64 incorporate) né il thumbnail base64 — solo metadati leggeri. La
+      // miniatura arriva come URL alla route cacheabile /template-previews/:id
+      // (servita dall'edge, non riletta da Neon a ogni apertura del pannello),
+      // e il json del singolo template si carica su clic da GET /templates/:id.
+      const rows = await db
+        .select({
+          id: projects.id,
+          name: projects.name,
+          width: projects.width,
+          height: projects.height,
+          isPro: projects.isPro,
+          isTemplate: projects.isTemplate,
+          updatedAt: projects.updatedAt,
+        })
         .from(projects)
         .where(and(eq(projects.isTemplate, true), isNull(projects.deletedAt)))
         .limit(limit)
-        .offset((page -1) * limit)
-        .orderBy(
-          asc(projects.isPro),
-          desc(projects.updatedAt),
-        );
+        .offset((page - 1) * limit)
+        .orderBy(asc(projects.isPro), desc(projects.updatedAt));
+
+      const data = rows.map((r) => ({
+        ...r,
+        thumbnailUrl: `/api/projects/template-previews/${r.id}`,
+      }));
 
       return c.json({ data });
+    },
+  )
+  // Il JSON di UN solo template, caricato su clic. È l'altra metà del taglio
+  // egress: la lista qui sopra non tira più i disegni da Neon; il disegno
+  // vero viene letto una sola volta, quando l'utente sceglie quel template.
+  .get(
+    "/templates/:id",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      const { id } = c.req.valid("param");
+      const builtin = BUILTIN_TEMPLATES.find((t) => t.id === id);
+      if (builtin) return c.json({ data: { json: builtin.json } });
+      try {
+        const rows = await db
+          .select({ json: projects.json })
+          .from(projects)
+          .where(
+            and(
+              eq(projects.id, id),
+              eq(projects.isTemplate, true),
+              isNull(projects.deletedAt),
+            ),
+          )
+          .limit(1);
+        if (!rows[0]) return c.json({ error: "not-found" }, 404);
+        return c.json({ data: { json: rows[0].json } });
+      } catch {
+        // Neon irraggiungibile: errore pulito (mai 500 grezzo), il client
+        // mostra il suo stato d'errore e i built-in restano comunque usabili.
+        return c.json({ error: "unavailable" }, 503);
+      }
     },
   )
   // ── APRI EDITOR DA UN TEMPLATE (LEVA 1 SEO, 22/7) ────────────────────

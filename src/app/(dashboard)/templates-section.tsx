@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader, TriangleAlert } from "lucide-react";
 
@@ -17,23 +18,41 @@ export const TemplatesSection = () => {
   const { shouldBlock, triggerPaywall } = usePaywall();
   const router = useRouter();
   const mutation = useCreateProject();
+  const [busyId, setBusyId] = useState<string | null>(null);
 
-  const { 
-    data, 
-    isLoading, 
+  const {
+    data,
+    isLoading,
     isError
   } = useGetTemplates({ page: "1", limit: "4" });
 
-  const onClick = (template: ResponseType["data"][0]) => {
+  // Il json non arriva più nella lista template (taglio egress Neon 22/7): lo
+  // carico dal singolo GET /templates/:id solo quando l'utente sceglie il
+  // template, così la dashboard non scarica i disegni di tutti in anticipo.
+  const onClick = async (template: ResponseType["data"][0]) => {
     if (template.isPro && shouldBlock) {
       triggerPaywall();
+      return;
+    }
+    if (busyId) return;
+    setBusyId(template.id);
+    let json: string | null = null;
+    try {
+      const res = await fetch(`/api/projects/templates/${template.id}`);
+      if (res.ok) {
+        const body = await res.json();
+        if (typeof body?.data?.json === "string") json = body.data.json;
+      }
+    } catch {}
+    if (!json) {
+      setBusyId(null);
       return;
     }
 
     mutation.mutate(
       {
         name: t("dash.templateProjectName", { name: template.name }),
-        json: template.json,
+        json,
         width: template.width,
         height: template.height,
       },
@@ -41,6 +60,7 @@ export const TemplatesSection = () => {
         onSuccess: ({ data }) => {
           router.push(`/editor/${data.id}`);
         },
+        onSettled: () => setBusyId(null),
       },
     );
   };
@@ -90,7 +110,7 @@ export const TemplatesSection = () => {
             title={template.name}
             imageSrc={template.thumbnailUrl || ""}
             onClick={() => onClick(template)}
-            disabled={mutation.isPending}
+            disabled={mutation.isPending || busyId !== null}
             description={`${template.width} x ${template.height} px`}
             width={template.width}
             height={template.height}

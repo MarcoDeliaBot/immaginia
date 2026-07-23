@@ -6,6 +6,34 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🔻 Egress Neon #1: lista template non legge più `json`/base64 (22/7)
+Neon free = 5 GB/mese di "public network transfer"; Marco all'86% (4,3 GB) con
+~9 giorni al rinnovo. Causa tracciata nel codice: **l'egress dipende da quali
+COLONNE la query SELECT legge dal DB**, non da cosa l'API restituisce. Due liste
+facevano `SELECT *` tirando fuori il campo `json` (disegno Fabric, spesso MB con
+immagini base64) + thumbnail base64 a ogni caricamento.
+Fatto in questo giro (percorso TEMPLATE, sicuro e type-verificato):
+- `GET /api/projects/templates`: ora seleziona solo metadati leggeri (id, name,
+  width, height, isPro, updatedAt); niente `json`, niente base64. La miniatura
+  esce come URL a `/template-previews/:id`. (Stesso pattern già usato — bene —
+  da `catalog.ts` per /modelli.)
+- Nuovo `GET /api/projects/templates/:id` → `{data:{json}}`: il disegno si legge
+  UNA volta, al clic sul template (built-in in locale, remoto dal DB con
+  try/catch → 503 pulito se Neon è giù).
+- Client migrati: `template-sidebar.tsx` (editor) e `templates-section.tsx`
+  (dashboard) caricano il json su clic con stato di attesa.
+- `template-previews`: Cache-Control portato a 7g edge + SWR, aggiunto
+  `CDN-Cache-Control`.
+Verificato: tsc 0, build EXIT 0, `GET /templates/builtin-mega-sale` → 200 json,
+id inesistente → 503. ⚠️ **Manca ancora la metà grossa**: la DASHBOARD (`GET /`)
+legge `json` di TUTTI i progetti per lo slideshow-anteprima (feature di Marco,
+~1,2s) e per il conteggio pagine → è probabilmente il consumatore maggiore.
+Prossimo task dedicato: precalcolare le anteprime-pagina (immagini) così la lista
+non tira più i disegni, + valutare storage oggetti (R2, egress zero) per i byte.
+Nota `force-dynamic`: la catch-all `/api/[[...route]]` forza no-store, quindi la
+cache edge delle immagini va resa con una route dedicata FUORI dalla catch-all
+(prossimo task) perché il solo header non basta ("Vercel edge cache trap").
+
 ## ✅ Hero: split testo/editor corretto a 37% / 63% (22/7)
 Marco: «La divisione testo "Crea grafiche" e box immaginia mi sembra 40% 60%. TU
 me l'hai data a 50% e 50%». Aveva ragione: usavo `1.02fr 1fr` (~50/50). Ho preso
