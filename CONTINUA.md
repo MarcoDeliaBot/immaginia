@@ -6,6 +6,35 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ 9 bug editor/mobile segnalati da Marco — tutti risolti (23/7)
+Commit `fb854bd`. Marco ha fatto un giro nell'app e ha trovato 9 problemi
+concreti; corretti in un'unica passata (tsc 0, build verde). #1, #2, #8
+verificati in browser; #3-7, #9 sono mobile-only → implementati e da validare
+su dispositivo fisico ("poi verifichiamo").
+1. **Tabella non scrivibile** → `use-canvas-events.ts`: doppio click sul gruppo
+   "table" lo esplode (`toActiveSelection`), trova la cella sotto il puntatore e
+   `enterEditing()`. Verificato: 1 gruppo → 8 celle scrivibili.
+2. **Mobile: tornare alla home dopo aver scelto una scritta** →
+   `text-sidebar.tsx`, helper `afterAdd()` chiude il pannello solo <1024px
+   (desktop resta aperto per aggiungerne altre). 5 handler aggiornati.
+3. **Mobile: zoom a due dita** → `editor.tsx`, gestori touch sul container,
+   pinch → `canvas.zoomToPoint` clamp 0.2–5, selezione off durante il gesto.
+4. **Mobile: pannelli elementi solo su richiesta** → montava già il solo
+   pannello attivo; altezza abbassata a `min(50dvh,460px)`.
+5. **Box elemento non bianco pieno** → `editor-tool-panels.tsx`,
+   `bg-white/90 + backdrop-blur-xl` su mobile, mezza pagina.
+6. **Mobile: nascondere/mostrare le anteprime pagina** → `page-strip.tsx`,
+   stato `collapsed` persistito + barra "Mostra pagine" con freccia.
+7. **Mobile: guide d'ancoraggio che si riaccendono** → `use-editor.ts`,
+   `setSmartGuides` persiste `imm-smart-guides` e lo rilegge all'avvio →
+   restano spente.
+8. **Tooltip illeggibili (anche desktop)** → `ui/tooltip.tsx`,
+   `TooltipPrimitive.Portal` + `z-[100]`: senza Portal venivano clippati dagli
+   `overflow-hidden` del Mobile Recovery. Verificato in browser.
+9. **Mobile: dimensione testo tra le prime posizioni** → `toolbar.tsx`,
+   `max-lg:order-first` sul campo font-size.
+Aggiornate anche le stringhe `pages.show`/`pages.hide` in tutte le 32 lingue.
+
 ## ✅ +16 font, code-split pannelli, prototipo roadmap-da-ticket (23/7)
 Commit `0bc84ed`. Tutti verificati in browser.
 - **+16 Google Font + preferiti/recenti**: aggiunte 16 famiglie Fontsource

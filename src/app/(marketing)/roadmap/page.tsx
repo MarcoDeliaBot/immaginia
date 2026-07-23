@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-7";
+const ROADMAP_VERSION = "2026.07.23-8";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -55,6 +55,7 @@ const delivered = [
   "Ricerca, preferiti e recenti tra i 108 font; copia/incolla tra progetti e schede",
   "App installabile con apertura offline (service worker)",
   "Editor più leggero all’avvio (pannelli caricati su richiesta)",
+  "Editor più curato su mobile: tabelle scrivibili, zoom a due dita, pannelli a metà schermo, anteprime pagina richiudibili, guide disattivabili e tooltip leggibili",
 ];
 
 const active = [

@@ -112,6 +112,25 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
 
+### ✅ 9 bug editor/mobile segnalati da Marco (23/7) — tutti risolti (`commit fb854bd`)
+
+Marco ha fatto un giro nell'app e ha segnalato 9 problemi concreti. Tutti
+corretti in un'unica passata; 1, 2, 8 verificati in browser, gli altri
+(mobile-only) implementati con `tsc` 0 + build verde e da validare su
+dispositivo fisico.
+
+| # | Bug segnalato | Stato | Correzione |
+|---|---|---|---|
+| 1 | Nella tabella creata non si può scrivere | ✅ **Fatto** | `use-canvas-events.ts`: `mouse:dblclick` sul gruppo "table" → `toActiveSelection()`, trova la cella sotto il puntatore (`containsPoint`) e `enterEditing()`. Verificato: 1 gruppo → 8 celle scrivibili. |
+| 2 | Da mobile, scelta una scritta si deve tornare alla schermata principale | ✅ **Fatto** | `text-sidebar.tsx`: helper `afterAdd()` chiude il pannello (`onChangeActiveTool("select")`) solo sotto 1024px; desktop resta aperto per aggiungerne altre. Verificato. |
+| 3 | Da mobile non si può zoomare con due dita | ✅ **Fatto** (validare su device) | `editor.tsx`: gestori touchstart/move/end sul container, pinch → `canvas.zoomToPoint` clamp 0.2–5, selezione disattivata durante il gesto. |
+| 4 | Su mobile i pannelli elementi occupano tutto: aprire solo su richiesta | ✅ **Fatto** (validare su device) | Il mount del solo pannello attivo era già fatto; abbassata l'altezza a `min(50dvh,460px)`. |
+| 5 | Il box elemento non deve essere bianco pieno, ma un po' trasparente e a metà pagina | ✅ **Fatto** (validare su device) | `editor-tool-panels.tsx`: `bg-white/90 + backdrop-blur-xl` su mobile, altezza a metà schermo. |
+| 6 | Da mobile poter nascondere le anteprime progetti e riaprirle con una freccia | ✅ **Fatto** (validare su device) | `page-strip.tsx`: stato `collapsed` persistito, barra "Mostra pagine" con freccia, chevron di chiusura. |
+| 7 | Da mobile le guide d'ancoraggio si riattivano e non si tolgono | ✅ **Fatto** (validare su device) | `use-editor.ts`: `setSmartGuides` persiste `imm-smart-guides` in localStorage e viene riletto all'avvio → restano spente. |
+| 8 | I tooltip non si leggono più (anche da desktop) | ✅ **Fatto** | `ui/tooltip.tsx`: `TooltipPrimitive.Portal` + `z-[100]`; senza Portal venivano clippati dagli `overflow-hidden` aggiunti nel Mobile Recovery. Verificato in browser: appare e portato fuori. |
+| 9 | Da mobile la grandezza del testo va tra le prime posizioni | ✅ **Fatto** (validare su device) | `toolbar.tsx`: al campo dimensione font `max-lg:order-first`. |
+
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una
 campagna stagionale, modelli e QR; portoghese e russa spingevano AI,
