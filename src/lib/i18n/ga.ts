@@ -1360,4 +1360,11 @@ export const ga: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Cuir cúlra an leathanaigh in eagar",
   "shapes.cat.buttons": "Cnaipí",
   "buttons.desc": "Cnaipí cruinnithe — cuir do théacs ar barr",
+  "elements.more": "Tuilleadh",
+  "elements.findSimilar": "Aimsigh cosúil",
+  "elements.report": "Tuairiscigh",
+  "elements.reported": "Tuairiscíodh, GRMA!",
+  "elements.reportFailed": "Theip ar an tuairisc",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

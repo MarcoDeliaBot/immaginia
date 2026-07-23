@@ -1359,6 +1359,13 @@ export const en = {
   "layers.backgroundHint": "Edit the page background",
   "shapes.cat.buttons": "Buttons",
   "buttons.desc": "Rounded buttons — add your text on top",
+  "elements.more": "More",
+  "elements.findSimilar": "Find similar",
+  "elements.report": "Report",
+  "elements.reported": "Reported — thanks!",
+  "elements.reportFailed": "Couldn't send the report",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 } as const;
 
 export type TranslationKey = keyof typeof en;

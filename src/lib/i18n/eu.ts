@@ -1360,4 +1360,11 @@ export const eu: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Editatu orriaren atzeko planoa",
   "shapes.cat.buttons": "Botoiak",
   "buttons.desc": "Botoi biribilduak — gehitu testua gainean",
+  "elements.more": "Gehiago",
+  "elements.findSimilar": "Bilatu antzekoak",
+  "elements.report": "Salatu",
+  "elements.reported": "Salatuta, eskerrik asko!",
+  "elements.reportFailed": "Ezin izan da bidali",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

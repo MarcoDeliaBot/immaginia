@@ -1360,4 +1360,11 @@ export const hr: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Uredi pozadinu stranice",
   "shapes.cat.buttons": "Gumbi",
   "buttons.desc": "Zaobljeni gumbi — dodajte tekst na vrh",
+  "elements.more": "Više",
+  "elements.findSimilar": "Pronađi slično",
+  "elements.report": "Prijavi",
+  "elements.reported": "Prijavljeno, hvala!",
+  "elements.reportFailed": "Prijava nije uspjela",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

@@ -1360,4 +1360,11 @@ export const be: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Змяніць фон старонкі",
   "shapes.cat.buttons": "Кнопкі",
   "buttons.desc": "Закругленыя кнопкі — дадайце тэкст зверху",
+  "elements.more": "Яшчэ",
+  "elements.findSimilar": "Знайсці падобныя",
+  "elements.report": "Паскардзіцца",
+  "elements.reported": "Адпраўлена, дзякуй!",
+  "elements.reportFailed": "Не ўдалося адправіць",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

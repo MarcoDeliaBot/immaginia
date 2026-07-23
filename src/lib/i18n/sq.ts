@@ -1357,4 +1357,11 @@ export const sq: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Ndrysho sfondin e faqes",
   "shapes.cat.buttons": "Butona",
   "buttons.desc": "Butona të rrumbullakosur — shto tekstin sipër",
+  "elements.more": "Më shumë",
+  "elements.findSimilar": "Gjej të ngjashme",
+  "elements.report": "Raporto",
+  "elements.reported": "U raportua, faleminderit!",
+  "elements.reportFailed": "Dërgimi dështoi",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

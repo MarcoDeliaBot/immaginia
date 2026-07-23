@@ -1360,4 +1360,11 @@ export const bg: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Редактиране на фона на страницата",
   "shapes.cat.buttons": "Бутони",
   "buttons.desc": "Заоблени бутони — добавете текста си отгоре",
+  "elements.more": "Още",
+  "elements.findSimilar": "Намери подобни",
+  "elements.report": "Докладвай",
+  "elements.reported": "Докладвано, благодарим!",
+  "elements.reportFailed": "Неуспешно докладване",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

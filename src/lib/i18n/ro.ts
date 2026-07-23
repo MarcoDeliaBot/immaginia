@@ -1360,4 +1360,11 @@ export const ro: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Editează fundalul paginii",
   "shapes.cat.buttons": "Butoane",
   "buttons.desc": "Butoane rotunjite — adaugă textul deasupra",
+  "elements.more": "Mai multe",
+  "elements.findSimilar": "Găsește similare",
+  "elements.report": "Raportează",
+  "elements.reported": "Raportat, mulțumim!",
+  "elements.reportFailed": "Raportarea a eșuat",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

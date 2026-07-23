@@ -1360,4 +1360,11 @@ export const es: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Editar el fondo de la página",
   "shapes.cat.buttons": "Botones",
   "buttons.desc": "Botones redondeados: escribe tu texto encima",
+  "elements.more": "Más",
+  "elements.findSimilar": "Buscar similares",
+  "elements.report": "Denunciar",
+  "elements.reported": "¡Reportado, gracias!",
+  "elements.reportFailed": "No se pudo enviar",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

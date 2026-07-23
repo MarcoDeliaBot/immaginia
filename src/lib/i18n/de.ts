@@ -1360,4 +1360,11 @@ export const de: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Seitenhintergrund bearbeiten",
   "shapes.cat.buttons": "Buttons",
   "buttons.desc": "Abgerundete Buttons – Text darüber hinzufügen",
+  "elements.more": "Mehr",
+  "elements.findSimilar": "Ähnliche finden",
+  "elements.report": "Melden",
+  "elements.reported": "Gemeldet, danke!",
+  "elements.reportFailed": "Meldung fehlgeschlagen",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

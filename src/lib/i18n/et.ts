@@ -1360,4 +1360,11 @@ export const et: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Muuda lehe tausta",
   "shapes.cat.buttons": "Nupud",
   "buttons.desc": "Ümardatud nupud — lisa oma tekst peale",
+  "elements.more": "Rohkem",
+  "elements.findSimilar": "Leia sarnaseid",
+  "elements.report": "Teata",
+  "elements.reported": "Teatatud, aitäh!",
+  "elements.reportFailed": "Teatamine ebaõnnestus",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

@@ -1360,4 +1360,11 @@ export const cs: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Upravit pozadí stránky",
   "shapes.cat.buttons": "Tlačítka",
   "buttons.desc": "Zaoblená tlačítka — napište text navrch",
+  "elements.more": "Více",
+  "elements.findSimilar": "Najít podobné",
+  "elements.report": "Nahlásit",
+  "elements.reported": "Nahlášeno, díky!",
+  "elements.reportFailed": "Nahlášení selhalo",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

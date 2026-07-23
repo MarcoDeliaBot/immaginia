@@ -1360,4 +1360,11 @@ export const is: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Breyta bakgrunni síðunnar",
   "shapes.cat.buttons": "Hnappar",
   "buttons.desc": "Ávalir hnappar — bættu texta ofan á",
+  "elements.more": "Meira",
+  "elements.findSimilar": "Finna svipað",
+  "elements.report": "Tilkynna",
+  "elements.reported": "Tilkynnt, takk!",
+  "elements.reportFailed": "Tókst ekki að senda",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

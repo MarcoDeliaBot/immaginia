@@ -1360,4 +1360,11 @@ export const lv: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Rediģēt lapas fonu",
   "shapes.cat.buttons": "Pogas",
   "buttons.desc": "Noapaļotas pogas — pievieno tekstu virsū",
+  "elements.more": "Vairāk",
+  "elements.findSimilar": "Atrast līdzīgus",
+  "elements.report": "Ziņot",
+  "elements.reported": "Ziņots, paldies!",
+  "elements.reportFailed": "Neizdevās nosūtīt",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

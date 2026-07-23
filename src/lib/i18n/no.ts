@@ -1360,4 +1360,11 @@ export const no: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Rediger sidebakgrunnen",
   "shapes.cat.buttons": "Knapper",
   "buttons.desc": "Avrundede knapper – legg teksten din oppå",
+  "elements.more": "Mer",
+  "elements.findSimilar": "Finn lignende",
+  "elements.report": "Rapporter",
+  "elements.reported": "Rapportert, takk!",
+  "elements.reportFailed": "Rapporten mislyktes",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

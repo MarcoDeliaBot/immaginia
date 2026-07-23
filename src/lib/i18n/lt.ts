@@ -1360,4 +1360,11 @@ export const lt: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Redaguoti puslapio foną",
   "shapes.cat.buttons": "Mygtukai",
   "buttons.desc": "Suapvalinti mygtukai — užrašykite tekstą viršuje",
+  "elements.more": "Daugiau",
+  "elements.findSimilar": "Rasti panašių",
+  "elements.report": "Pranešti",
+  "elements.reported": "Pranešta, ačiū!",
+  "elements.reportFailed": "Nepavyko išsiųsti",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

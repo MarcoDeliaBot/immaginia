@@ -1360,4 +1360,11 @@ export const nl: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Paginaachtergrond bewerken",
   "shapes.cat.buttons": "Knoppen",
   "buttons.desc": "Afgeronde knoppen — zet je tekst erbovenop",
+  "elements.more": "Meer",
+  "elements.findSimilar": "Vind vergelijkbare",
+  "elements.report": "Melden",
+  "elements.reported": "Gemeld, bedankt!",
+  "elements.reportFailed": "Melden mislukt",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

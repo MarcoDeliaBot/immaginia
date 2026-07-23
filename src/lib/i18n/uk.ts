@@ -1360,4 +1360,11 @@ export const uk: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Змінити фон сторінки",
   "shapes.cat.buttons": "Кнопки",
   "buttons.desc": "Заокруглені кнопки — додайте текст зверху",
+  "elements.more": "Ще",
+  "elements.findSimilar": "Знайти схожі",
+  "elements.report": "Поскаржитися",
+  "elements.reported": "Надіслано, дякуємо!",
+  "elements.reportFailed": "Не вдалося надіслати",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

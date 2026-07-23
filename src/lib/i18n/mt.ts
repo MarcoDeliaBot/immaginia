@@ -1360,4 +1360,11 @@ export const mt: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Editja l-isfond tal-paġna",
   "shapes.cat.buttons": "Buttuni",
   "buttons.desc": "Buttuni mdawra — żid it-test tiegħek fuq",
+  "elements.more": "Aktar",
+  "elements.findSimilar": "Sib simili",
+  "elements.report": "Irrapporta",
+  "elements.reported": "Irrappurtat, grazzi!",
+  "elements.reportFailed": "Ir-rapport falla",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

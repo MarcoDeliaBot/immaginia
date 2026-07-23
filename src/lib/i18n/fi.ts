@@ -1360,4 +1360,11 @@ export const fi: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Muokkaa sivun taustaa",
   "shapes.cat.buttons": "Painikkeet",
   "buttons.desc": "Pyöristetyt painikkeet — lisää tekstisi päälle",
+  "elements.more": "Lisää",
+  "elements.findSimilar": "Etsi samankaltaisia",
+  "elements.report": "Ilmoita",
+  "elements.reported": "Ilmoitettu, kiitos!",
+  "elements.reportFailed": "Ilmoitus epäonnistui",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

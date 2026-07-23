@@ -122,6 +122,7 @@ import {
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+import { ElementActionMenu } from "@/features/editor/components/element-action-menu";
 
 import { cn } from "@/lib/utils";
 import { useI18n, TranslationKey } from "@/lib/i18n";
@@ -995,16 +996,28 @@ export const ShapeSidebar = ({
             </div>
             <div className="grid grid-cols-2 gap-2 p-4 pt-2">
               {buttonMatches.map((def) => (
-                <button
-                  key={def.id}
-                  type="button"
-                  aria-label={def.id}
-                  data-button-id={def.id}
-                  onClick={() => addButton(def.id)}
-                  className="grid h-16 place-items-center rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
-                >
-                  <ButtonPrev def={def} />
-                </button>
+                <div key={def.id} className="group relative">
+                  <button
+                    type="button"
+                    aria-label={def.id}
+                    data-button-id={def.id}
+                    onClick={() => addButton(def.id)}
+                    className="grid h-16 w-full place-items-center rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
+                  >
+                    <ButtonPrev def={def} />
+                  </button>
+                  <ElementActionMenu
+                    label={def.id}
+                    tags={def.keywords}
+                    onFindSimilar={() =>
+                      setQ(
+                        def.keywords.find(
+                          (k) => !["button", "bottone", "pulsante", "cta"].includes(k),
+                        ) ?? "button",
+                      )
+                    }
+                  />
+                </div>
               ))}
             </div>
           </div>
@@ -1021,18 +1034,27 @@ export const ShapeSidebar = ({
               )}
             </div>
             <div className="grid grid-cols-3 gap-2 p-4 pt-2">
-              {decorMatches.map((def) => (
-                <button
-                  key={def.id}
-                  type="button"
-                  aria-label={def.id}
-                  data-decor-id={def.id}
-                  onClick={() => addDecor(def.id)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-2"
-                >
-                  <DecorPrev def={def} />
-                </button>
-              ))}
+              {decorMatches.map((def) => {
+                const decorTags = (decorWords[def.category] ?? def.category).split(" ");
+                return (
+                  <div key={def.id} className="group relative">
+                    <button
+                      type="button"
+                      aria-label={def.id}
+                      data-decor-id={def.id}
+                      onClick={() => addDecor(def.id)}
+                      className="aspect-square w-full rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
+                    >
+                      <DecorPrev def={def} />
+                    </button>
+                    <ElementActionMenu
+                      label={def.id}
+                      tags={decorTags}
+                      onFindSimilar={() => setQ(decorTags[0] ?? def.category)}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
@@ -1045,22 +1067,28 @@ export const ShapeSidebar = ({
             </div>
             <div className="grid grid-cols-3 gap-2 p-4 pt-2">
               {(qq ? stickerMatches.slice(0, 24) : stickerMatches).map((s) => (
-                <button
-                  key={s.file}
-                  type="button"
-                  aria-label={s.label}
-                  title={s.label}
-                  onClick={() => addSticker(s.file)}
-                  className="aspect-square rounded-md border bg-white hover:bg-slate-50 hover:border-primary/40 transition p-1.5"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/stickers/${s.file}`}
-                    alt={s.label}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
+                <div key={s.file} className="group relative">
+                  <button
+                    type="button"
+                    aria-label={s.label}
+                    title={s.label}
+                    onClick={() => addSticker(s.file)}
+                    className="aspect-square w-full rounded-md border bg-white p-1.5 transition hover:border-primary/40 hover:bg-slate-50"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/stickers/${s.file}`}
+                      alt={s.label}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                  <ElementActionMenu
+                    label={s.label}
+                    tags={[s.label, ...s.keywords]}
+                    onFindSimilar={() => setQ(s.keywords[0] ?? s.label)}
                   />
-                </button>
+                </div>
               ))}
             </div>
           </div>

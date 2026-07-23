@@ -1357,4 +1357,11 @@ export const ru: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Изменить фон страницы",
   "shapes.cat.buttons": "Кнопки",
   "buttons.desc": "Скруглённые кнопки — добавьте текст сверху",
+  "elements.more": "Ещё",
+  "elements.findSimilar": "Найти похожие",
+  "elements.report": "Пожаловаться",
+  "elements.reported": "Отправлено, спасибо!",
+  "elements.reportFailed": "Не удалось отправить",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

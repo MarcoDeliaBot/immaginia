@@ -1357,4 +1357,11 @@ export const fr: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Modifier l'arrière-plan de la page",
   "shapes.cat.buttons": "Boutons",
   "buttons.desc": "Boutons arrondis : ajoutez votre texte par-dessus",
+  "elements.more": "Plus",
+  "elements.findSimilar": "Trouver des similaires",
+  "elements.report": "Signaler",
+  "elements.reported": "Signalé, merci !",
+  "elements.reportFailed": "Échec du signalement",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

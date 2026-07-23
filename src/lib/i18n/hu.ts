@@ -1360,4 +1360,11 @@ export const hu: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Oldal hátterének szerkesztése",
   "shapes.cat.buttons": "Gombok",
   "buttons.desc": "Lekerekített gombok — írd rá a szöveged",
+  "elements.more": "Több",
+  "elements.findSimilar": "Hasonlók keresése",
+  "elements.report": "Jelentés",
+  "elements.reported": "Jelentve, köszönjük!",
+  "elements.reportFailed": "A jelentés nem sikerült",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };

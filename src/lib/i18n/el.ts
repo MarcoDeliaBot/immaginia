@@ -1360,4 +1360,11 @@ export const el: Record<TranslationKey, string> = {
   "layers.backgroundHint": "Επεξεργασία φόντου σελίδας",
   "shapes.cat.buttons": "Κουμπιά",
   "buttons.desc": "Στρογγυλεμένα κουμπιά — γράψτε το κείμενό σας επάνω",
+  "elements.more": "Περισσότερα",
+  "elements.findSimilar": "Εύρεση παρόμοιων",
+  "elements.report": "Αναφορά",
+  "elements.reported": "Αναφέρθηκε, ευχαριστούμε!",
+  "elements.reportFailed": "Αποτυχία αναφοράς",
+  "elements.reportSubject": "Reported element",
+  "elements.reportBody": "The user reported this element from the library:",
 };
