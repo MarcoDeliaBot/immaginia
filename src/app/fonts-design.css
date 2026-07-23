@@ -240,3 +240,36 @@
 /* Monospazio (400 + 700) */
 @import "@fontsource/fira-code/400.css";
 @import "@fontsource/fira-code/700.css";
+
+/* ── Ondata #F5 (Marco 23/7): +16 famiglie OFL. Sans geometrici, serif da
+   lettura, display d'impatto, script eleganti e mono. ── */
+/* Sans (400 + 700) */
+@import "@fontsource/jost/400.css";
+@import "@fontsource/jost/700.css";
+@import "@fontsource/sen/400.css";
+@import "@fontsource/sen/700.css";
+@import "@fontsource/epilogue/400.css";
+@import "@fontsource/epilogue/700.css";
+@import "@fontsource/mukta/400.css";
+@import "@fontsource/mukta/700.css";
+/* Serif da lettura (400 + 700) */
+@import "@fontsource/besley/400.css";
+@import "@fontsource/besley/700.css";
+@import "@fontsource/literata/400.css";
+@import "@fontsource/literata/700.css";
+@import "@fontsource/petrona/400.css";
+@import "@fontsource/petrona/700.css";
+/* Display d'impatto (peso singolo) */
+@import "@fontsource/paytone-one/400.css";
+@import "@fontsource/sigmar-one/400.css";
+@import "@fontsource/monoton/400.css";
+@import "@fontsource/shrikhand/400.css";
+/* Script / calligrafici (peso singolo) */
+@import "@fontsource/allura/400.css";
+@import "@fontsource/parisienne/400.css";
+@import "@fontsource/damion/400.css";
+/* Monospazio */
+@import "@fontsource/dm-mono/400.css";
+@import "@fontsource/dm-mono/500.css";
+@import "@fontsource/red-hat-mono/400.css";
+@import "@fontsource/red-hat-mono/700.css";

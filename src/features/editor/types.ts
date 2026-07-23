@@ -199,6 +199,12 @@ export const fonts = [
   "Frank Ruhl Libre", "Gelasio", "Piazzolla",
   "Chewy", "Luckiest Guy", "Concert One", "Rowdies",
   "Marck Script", "Gochi Hand", "Fira Code",
+  // Ondata #F5 (Marco 23/7): +16 famiglie OFL, self-hostate via fontsource.
+  "Jost", "Sen", "Epilogue", "Mukta",
+  "Besley", "Literata", "Petrona",
+  "Paytone One", "Sigmar One", "Monoton", "Shrikhand",
+  "Allura", "Parisienne", "Damion",
+  "DM Mono", "Red Hat Mono",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",
