@@ -57,6 +57,7 @@
   "dependencies": {
     "@auth/core": "0.41.2",
     "@auth/drizzle-adapter": "1.11.1",
+    "@aws-sdk/client-s3": "^3.1094.0",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
     "@fontsource/abril-fatface": "^5.2.7",

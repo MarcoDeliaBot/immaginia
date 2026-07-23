@@ -1,0 +1,54 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Serve la miniatura di un progetto letta da STORAGE A OGGETTI (R2), non da
+// Postgres (Marco 23/7: taglio egress Neon). Route DEDICATA e FUORI dalla
+// catch-all `force-dynamic`, così gli header di cache vengono onorati: Vercel
+// legge il byte da R2 una volta e poi serve dall'edge. R2→Vercel non ha costi di
+// egress; Neon non viene toccato per le miniature.
+//
+// Il nome file include l'estensione (es. <id>.jpg) → così la route conosce il
+// content-type senza doverlo dedurre. La chiave su R2 è `thumbs/<file>`.
+// ─────────────────────────────────────────────────────────────────────────────
+import { getStorage } from "@/lib/storage";
+
+const CACHE =
+  "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800";
+
+const MIME: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
+
+export async function GET(
+  _req: Request,
+  { params }: { params: Promise<{ file: string }> },
+) {
+  const { file } = await params;
+  // id + estensione, niente path traversal
+  if (!file || file.length > 120 || !/^[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/.test(file)) {
+    return new Response("bad-file", { status: 400 });
+  }
+  const ext = file.split(".").pop()!.toLowerCase();
+
+  const storage = getStorage();
+  if (!storage.isConfigured()) {
+    // storage non ancora collegato: 404 pulito (il chiamante ha comunque il
+    // fallback base64 nel DB per i progetti vecchi).
+    return new Response("not-configured", { status: 404 });
+  }
+  try {
+    const bytes = await storage.get(`thumbs/${file}`);
+    if (!bytes) return new Response("not-found", { status: 404 });
+    return new Response(Buffer.from(bytes), {
+      headers: {
+        "Content-Type": MIME[ext] ?? "image/jpeg",
+        "Cache-Control": CACHE,
+        "CDN-Cache-Control": CACHE,
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  } catch {
+    return new Response("unavailable", { status: 503 });
+  }
+}

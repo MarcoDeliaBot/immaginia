@@ -8,6 +8,41 @@ import { db } from "@/db/drizzle";
 import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { getStorage } from "@/lib/storage";
+
+// Miniatura → STORAGE A OGGETTI (Marco 23/7, taglio egress Neon). Se lo storage
+// è configurato e arriva una miniatura base64, la carichiamo su R2 e nel DB
+// salviamo un URL BREVE (alla route cacheabile) invece di ~200KB di base64: così
+// la dashboard e le liste non tirano più megabyte da Postgres. RETE DI
+// SICUREZZA: qualsiasi errore → si tiene il base64 (comportamento attuale), il
+// salvataggio non fallisce MAI.
+const offloadThumbnail = async (
+  id: string,
+  thumbnailUrl: string,
+): Promise<string> => {
+  if (!thumbnailUrl.startsWith("data:")) return thumbnailUrl;
+  const storage = getStorage();
+  if (!storage.isConfigured()) return thumbnailUrl;
+  const m = thumbnailUrl.match(
+    /^data:image\/(jpeg|jpg|png|webp);base64,([A-Za-z0-9+/=]+)$/,
+  );
+  if (!m) return thumbnailUrl;
+  const ext = m[1] === "jpeg" ? "jpg" : m[1];
+  const contentType = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
+  try {
+    const bytes = Buffer.from(m[2], "base64");
+    const key = `thumbs/${id}.${ext}`;
+    await storage.put(key, bytes, {
+      contentType,
+      cacheControl: "public, max-age=31536000, immutable",
+    });
+    // URL breve alla route cacheabile; `v` (timestamp) fa da cache-busting
+    // quando la miniatura cambia (la chiave viene sovrascritta a ogni salvataggio).
+    return `/api/img/thumb/${id}.${ext}?v=${Date.now()}`;
+  } catch {
+    return thumbnailUrl; // R2 non disponibile → resta il base64, nessun blocco
+  }
+};
 
 const app = new Hono()
   // Miniature dei soli template pubblicati. Se il DB contiene una data URL
@@ -423,6 +458,11 @@ const app = new Hono()
       }
       if (typeof values.height === "number" && values.height < 10) {
         delete (values as any).height;
+      }
+
+      // Miniatura fuori da Postgres → su R2 (se configurato). Fallback totale.
+      if (typeof values.thumbnailUrl === "string" && values.thumbnailUrl) {
+        values.thumbnailUrl = await offloadThumbnail(id, values.thumbnailUrl);
       }
 
       // EGRESS NEON (22/7): l'autosave è debounced ma frequente. Con

@@ -46,9 +46,11 @@ async function main() {
   const s3 = getStorage();
   check(s3.name === "s3", `con env completa il provider è "s3" (è "${s3.name}")`);
   check(s3.publicUrl("thumbs/x.jpg").includes("immaginia/thumbs/x.jpg"), "publicUrl compone la chiave");
-  let sdkMsg = false;
-  try { await s3.put("k", "dati"); } catch (e: any) { sdkMsg = /@aws-sdk\/client-s3/.test(String(e.message)); }
-  check(sdkMsg, "S3 put() senza SDK → errore 'installa @aws-sdk/client-s3'");
+  // Con l'SDK installato e un endpoint fittizio, put() deve comunque FALLIRE
+  // (tenta davvero la connessione) — non deve andare a buon fine con dati falsi.
+  let threw2 = false;
+  try { await s3.put("k", "dati"); } catch { threw2 = true; }
+  check(threw2, "S3 put() con endpoint fittizio fallisce (tenta davvero)");
 
   console.log(ok ? "\n✅ STORAGE OK" : "\n❌ STORAGE FALLITO");
   process.exit(ok ? 0 : 1);

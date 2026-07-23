@@ -12,13 +12,12 @@ import type {
   StoredObject,
 } from "@/lib/storage";
 
-// Carica l'SDK a runtime. Lo specifier è una VARIABILE (non un literal): così né
-// esbuild né webpack provano a risolvere/bundlare il pacchetto quando non è
-// ancora installato — resta un import nativo eseguito solo a runtime sul server.
-const SDK_SPECIFIER = "@aws-sdk/client-s3";
+// Carica l'SDK a runtime con import dinamico: resta fuori dal bundle iniziale e
+// viene caricato solo quando si legge/scrive davvero su R2. @aws-sdk/client-s3 è
+// ora una dipendenza vera del progetto.
 const loadS3Sdk = async (): Promise<any> => {
   try {
-    return await import(SDK_SPECIFIER);
+    return await import("@aws-sdk/client-s3");
   } catch {
     throw new Error(
       "Storage a oggetti: manca @aws-sdk/client-s3. Installalo con `npm i @aws-sdk/client-s3`.",
@@ -64,6 +63,11 @@ export class S3StorageProvider implements StorageProvider {
             accessKeyId: this.env.accessKeyId,
             secretAccessKey: this.env.secretAccessKey,
           },
+          // Cloudflare R2 NON supporta i checksum CRC32 di integrità che le
+          // versioni recenti dell'SDK AWS aggiungono di default (→ "XML parse
+          // error"). Li chiediamo solo quando strettamente necessari.
+          requestChecksumCalculation: "WHEN_REQUIRED",
+          responseChecksumValidation: "WHEN_REQUIRED",
         });
       })();
     }
