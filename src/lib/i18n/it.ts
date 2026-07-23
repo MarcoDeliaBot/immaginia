@@ -1358,4 +1358,6 @@ export const it: Record<TranslationKey, string> = {
   "dash.myProfile": "Vai al mio profilo",
   "layers.background": "Sfondo",
   "layers.backgroundHint": "Modifica lo sfondo della pagina",
+  "shapes.cat.buttons": "Bottoni",
+  "buttons.desc": "Bottoni arrotondati: scrivici sopra il testo",
 };

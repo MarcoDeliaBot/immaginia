@@ -1358,4 +1358,6 @@ export const bg: Record<TranslationKey, string> = {
   "dash.myProfile": "Към моя профил",
   "layers.background": "Фон",
   "layers.backgroundHint": "Редактиране на фона на страницата",
+  "shapes.cat.buttons": "Бутони",
+  "buttons.desc": "Заоблени бутони — добавете текста си отгоре",
 };

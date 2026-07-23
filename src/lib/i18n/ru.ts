@@ -1355,4 +1355,6 @@ export const ru: Record<TranslationKey, string> = {
   "dash.myProfile": "Перейти в мой профиль",
   "layers.background": "Фон",
   "layers.backgroundHint": "Изменить фон страницы",
+  "shapes.cat.buttons": "Кнопки",
+  "buttons.desc": "Скруглённые кнопки — добавьте текст сверху",
 };

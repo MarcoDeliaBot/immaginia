@@ -1358,4 +1358,6 @@ export const ca: Record<TranslationKey, string> = {
   "dash.myProfile": "Vés al meu perfil",
   "layers.background": "Fons",
   "layers.backgroundHint": "Edita el fons de la pàgina",
+  "shapes.cat.buttons": "Botons",
+  "buttons.desc": "Botons arrodonits: afegeix-hi el text a sobre",
 };

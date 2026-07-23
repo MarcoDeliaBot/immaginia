@@ -1358,4 +1358,6 @@ export const ro: Record<TranslationKey, string> = {
   "dash.myProfile": "Mergi la profilul meu",
   "layers.background": "Fundal",
   "layers.backgroundHint": "Editează fundalul paginii",
+  "shapes.cat.buttons": "Butoane",
+  "buttons.desc": "Butoane rotunjite — adaugă textul deasupra",
 };

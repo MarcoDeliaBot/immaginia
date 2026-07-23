@@ -1358,4 +1358,6 @@ export const et: Record<TranslationKey, string> = {
   "dash.myProfile": "Mine minu profiilile",
   "layers.background": "Taust",
   "layers.backgroundHint": "Muuda lehe tausta",
+  "shapes.cat.buttons": "Nupud",
+  "buttons.desc": "Ümardatud nupud — lisa oma tekst peale",
 };

@@ -1358,4 +1358,6 @@ export const eu: Record<TranslationKey, string> = {
   "dash.myProfile": "Joan nire profilera",
   "layers.background": "Atzeko planoa",
   "layers.backgroundHint": "Editatu orriaren atzeko planoa",
+  "shapes.cat.buttons": "Botoiak",
+  "buttons.desc": "Botoi biribilduak — gehitu testua gainean",
 };

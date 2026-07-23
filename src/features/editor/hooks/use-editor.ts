@@ -57,6 +57,7 @@ import {
   LineMarker,
 } from "@/features/editor/utils/shapes";
 import { DECOR_CATALOG } from "@/features/editor/utils/decor";
+import { BUTTON_CATALOG, arrowRightPath } from "@/features/editor/utils/buttons";
 import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
 import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
 import { initShapeText } from "@/features/editor/utils/shape-text";
@@ -2577,6 +2578,76 @@ const buildEditor = ({
     // geometrie generate da noi in decor.ts — un path = oggetto singolo
     // ricolorabile; più path = gruppo (i pezzi con fill proprio, tipo le
     // pieghe scure dei nastri, restano fissi) ──────────────────────────────
+    // Button (Marco 23/7): pill arrotondati generati da noi. Rect con
+    // fill/gradiente/outline + ombra opzionale + freccia opzionale. Nome
+    // "button" così sono un elemento unico; l'utente ci mette il testo sopra.
+    addButtonElement: (id: string) => {
+      const def = BUTTON_CATALOG.find((b) => b.id === id);
+      if (!def) return;
+      const { w, h, r } = def;
+      let fill: unknown = def.fill ?? "";
+      if (def.gradient) {
+        fill = new fabric.Gradient({
+          type: "linear",
+          gradientUnits: "pixels",
+          coords: { x1: 0, y1: 0, x2: w, y2: h },
+          colorStops: [
+            { offset: 0, color: def.gradient[0] },
+            { offset: 1, color: def.gradient[1] },
+          ],
+        });
+      }
+      const rect = new fabric.Rect({
+        left: 0,
+        top: 0,
+        width: w,
+        height: h,
+        rx: r,
+        ry: r,
+        fill: fill as any,
+        stroke: def.stroke,
+        strokeWidth: def.strokeWidth ?? 0,
+        shadow: def.shadow
+          ? new fabric.Shadow({ color: "rgba(26,21,51,0.28)", blur: 16, offsetX: 0, offsetY: 8 })
+          : undefined,
+      });
+      const parts: fabric.Object[] = [rect];
+      if (def.arrow === "right") {
+        parts.push(
+          new fabric.Path(arrowRightPath(w - 46, h / 2, 14), {
+            stroke: def.arrowColor ?? "#ffffff",
+            strokeWidth: 5,
+            fill: "",
+            strokeLineCap: "round",
+            strokeLineJoin: "round",
+          }),
+        );
+      } else if (def.arrow === "circle") {
+        const cx = w - 52;
+        const cy = h / 2;
+        const rad = 24;
+        parts.push(
+          new fabric.Circle({ left: cx - rad, top: cy - rad, radius: rad, fill: "#ffffff" }),
+        );
+        parts.push(
+          new fabric.Path(arrowRightPath(cx, cy, 10), {
+            stroke: def.fill ?? "#000000",
+            strokeWidth: 4,
+            fill: "",
+            strokeLineCap: "round",
+            strokeLineJoin: "round",
+          }),
+        );
+      }
+      let object: fabric.Object;
+      if (parts.length === 1) {
+        rect.set({ name: "button" });
+        object = rect;
+      } else {
+        object = new fabric.Group(parts, { name: "button" });
+      }
+      addToCanvas(object);
+    },
     addDecorElement: (id: string) => {
       const def = DECOR_CATALOG.find((d) => d.id === id);
       if (!def) return;

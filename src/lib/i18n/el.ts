@@ -1358,4 +1358,6 @@ export const el: Record<TranslationKey, string> = {
   "dash.myProfile": "Μετάβαση στο προφίλ μου",
   "layers.background": "Φόντο",
   "layers.backgroundHint": "Επεξεργασία φόντου σελίδας",
+  "shapes.cat.buttons": "Κουμπιά",
+  "buttons.desc": "Στρογγυλεμένα κουμπιά — γράψτε το κείμενό σας επάνω",
 };

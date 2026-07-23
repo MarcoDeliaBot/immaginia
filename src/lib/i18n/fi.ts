@@ -1358,4 +1358,6 @@ export const fi: Record<TranslationKey, string> = {
   "dash.myProfile": "Siirry profiiliini",
   "layers.background": "Tausta",
   "layers.backgroundHint": "Muokkaa sivun taustaa",
+  "shapes.cat.buttons": "Painikkeet",
+  "buttons.desc": "Pyöristetyt painikkeet — lisää tekstisi päälle",
 };

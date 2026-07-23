@@ -1358,4 +1358,6 @@ export const uk: Record<TranslationKey, string> = {
   "dash.myProfile": "Перейти до мого профілю",
   "layers.background": "Фон",
   "layers.backgroundHint": "Змінити фон сторінки",
+  "shapes.cat.buttons": "Кнопки",
+  "buttons.desc": "Заокруглені кнопки — додайте текст зверху",
 };

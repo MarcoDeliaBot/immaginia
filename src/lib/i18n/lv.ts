@@ -1358,4 +1358,6 @@ export const lv: Record<TranslationKey, string> = {
   "dash.myProfile": "Doties uz manu profilu",
   "layers.background": "Fons",
   "layers.backgroundHint": "Rediģēt lapas fonu",
+  "shapes.cat.buttons": "Pogas",
+  "buttons.desc": "Noapaļotas pogas — pievieno tekstu virsū",
 };

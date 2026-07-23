@@ -1358,4 +1358,6 @@ export const sv: Record<TranslationKey, string> = {
   "dash.myProfile": "Gå till min profil",
   "layers.background": "Bakgrund",
   "layers.backgroundHint": "Redigera sidans bakgrund",
+  "shapes.cat.buttons": "Knappar",
+  "buttons.desc": "Rundade knappar – lägg din text ovanpå",
 };

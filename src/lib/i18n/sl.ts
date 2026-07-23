@@ -1358,4 +1358,6 @@ export const sl: Record<TranslationKey, string> = {
   "dash.myProfile": "Pojdi na moj profil",
   "layers.background": "Ozadje",
   "layers.backgroundHint": "Uredi ozadje strani",
+  "shapes.cat.buttons": "Gumbi",
+  "buttons.desc": "Zaobljeni gumbi — besedilo dodajte na vrh",
 };

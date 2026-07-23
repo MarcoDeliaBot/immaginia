@@ -1358,4 +1358,6 @@ export const de: Record<TranslationKey, string> = {
   "dash.myProfile": "Zu meinem Profil",
   "layers.background": "Hintergrund",
   "layers.backgroundHint": "Seitenhintergrund bearbeiten",
+  "shapes.cat.buttons": "Buttons",
+  "buttons.desc": "Abgerundete Buttons – Text darüber hinzufügen",
 };

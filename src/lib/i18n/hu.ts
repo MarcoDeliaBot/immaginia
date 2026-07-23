@@ -1358,4 +1358,6 @@ export const hu: Record<TranslationKey, string> = {
   "dash.myProfile": "Ugrás a profilomhoz",
   "layers.background": "Háttér",
   "layers.backgroundHint": "Oldal hátterének szerkesztése",
+  "shapes.cat.buttons": "Gombok",
+  "buttons.desc": "Lekerekített gombok — írd rá a szöveged",
 };

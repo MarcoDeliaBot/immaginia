@@ -1355,4 +1355,6 @@ export const fr: Record<TranslationKey, string> = {
   "dash.myProfile": "Aller à mon profil",
   "layers.background": "Arrière-plan",
   "layers.backgroundHint": "Modifier l'arrière-plan de la page",
+  "shapes.cat.buttons": "Boutons",
+  "buttons.desc": "Boutons arrondis : ajoutez votre texte par-dessus",
 };

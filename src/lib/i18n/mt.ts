@@ -1358,4 +1358,6 @@ export const mt: Record<TranslationKey, string> = {
   "dash.myProfile": "Mur fil-profil tiegħi",
   "layers.background": "Sfond",
   "layers.backgroundHint": "Editja l-isfond tal-paġna",
+  "shapes.cat.buttons": "Buttuni",
+  "buttons.desc": "Buttuni mdawra — żid it-test tiegħek fuq",
 };

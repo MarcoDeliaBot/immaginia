@@ -1358,4 +1358,6 @@ export const nl: Record<TranslationKey, string> = {
   "dash.myProfile": "Ga naar mijn profiel",
   "layers.background": "Achtergrond",
   "layers.backgroundHint": "Paginaachtergrond bewerken",
+  "shapes.cat.buttons": "Knoppen",
+  "buttons.desc": "Afgeronde knoppen — zet je tekst erbovenop",
 };

@@ -1358,4 +1358,6 @@ export const sk: Record<TranslationKey, string> = {
   "dash.myProfile": "Prejsť na môj profil",
   "layers.background": "Pozadie",
   "layers.backgroundHint": "Upraviť pozadie stránky",
+  "shapes.cat.buttons": "Tlačidlá",
+  "buttons.desc": "Zaoblené tlačidlá — napíšte text navrch",
 };

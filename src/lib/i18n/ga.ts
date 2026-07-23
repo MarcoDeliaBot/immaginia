@@ -1358,4 +1358,6 @@ export const ga: Record<TranslationKey, string> = {
   "dash.myProfile": "Téigh chuig mo phróifíl",
   "layers.background": "Cúlra",
   "layers.backgroundHint": "Cuir cúlra an leathanaigh in eagar",
+  "shapes.cat.buttons": "Cnaipí",
+  "buttons.desc": "Cnaipí cruinnithe — cuir do théacs ar barr",
 };

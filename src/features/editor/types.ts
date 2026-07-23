@@ -565,6 +565,7 @@ export interface Editor {
   addStyledLine: (styleId: string) => void;
   // Elements decorativi (blob, onde, coriandoli, badge, splash, angoli)
   addDecorElement: (id: string) => void;
+  addButtonElement: (id: string) => void;
   // Frecce vettoriali originali (Marco 19/7)
   addArrowElement: (id: string) => void;
   // Angoli arrotondati delle forme (Marco 19/7)

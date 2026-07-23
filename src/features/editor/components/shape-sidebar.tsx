@@ -84,6 +84,7 @@ import {
   Star,
   Sticker,
   Table,
+  MousePointerClick,
 } from "lucide-react";
 
 import { useEffect, useState } from "react";
@@ -102,6 +103,12 @@ import {
   DECOR_CATALOG,
   DecorDef,
 } from "@/features/editor/utils/decor";
+import {
+  BUTTON_CATALOG,
+  BUTTON_KEYWORDS,
+  ButtonDef,
+  arrowRightPath,
+} from "@/features/editor/utils/buttons";
 import {
   ARROW_CATALOG,
   ARROW_KEYWORDS,
@@ -185,6 +192,61 @@ const ArrowPrev = ({ def }: { def: ArrowDef }) => (
     <path d={def.d} fill="currentColor" />
   </svg>
 );
+
+// Anteprima BUTTON (Marco 23/7): stessa geometria dell'oggetto fabric.
+const ButtonPrev = ({ def }: { def: ButtonDef }) => {
+  const gid = `imm-btn-grad-${def.id}`;
+  return (
+    <svg
+      viewBox={`-10 -16 ${def.w + 20} ${def.h + 32}`}
+      className="h-full w-full"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      {def.gradient && (
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor={def.gradient[0]} />
+            <stop offset="1" stopColor={def.gradient[1]} />
+          </linearGradient>
+        </defs>
+      )}
+      <rect
+        x="0"
+        y="0"
+        width={def.w}
+        height={def.h}
+        rx={def.r}
+        ry={def.r}
+        fill={def.gradient ? `url(#${gid})` : (def.fill ?? "none")}
+        stroke={def.stroke ?? "none"}
+        strokeWidth={def.strokeWidth ?? 0}
+      />
+      {def.arrow === "right" && (
+        <path
+          d={arrowRightPath(def.w - 46, def.h / 2, 14)}
+          stroke={def.arrowColor ?? "#fff"}
+          strokeWidth={5}
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+      {def.arrow === "circle" && (
+        <>
+          <circle cx={def.w - 52} cy={def.h / 2} r={24} fill="#ffffff" />
+          <path
+            d={arrowRightPath(def.w - 52, def.h / 2, 10)}
+            stroke={def.fill ?? "#000"}
+            strokeWidth={4}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </>
+      )}
+    </svg>
+  );
+};
 
 // ── Anteprime SVG dal catalogo (#75): stessa geometria dell'oggetto fabric ──
 const CatalogShapePreview = ({ id }: { id: string }) => {
@@ -319,6 +381,7 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 type ElemView =
   | null
   | "shapes"
+  | "buttons"
   | "lines"
   | "icons"
   | "decor"
@@ -425,6 +488,9 @@ export const ShapeSidebar = ({
     editor?.addDecorElement(id);
     rec("decor", id);
   };
+  const addButton = (id: string) => {
+    editor?.addButtonElement(id);
+  };
   const addArrowEl = (id: string) => {
     editor?.addArrowElement(id);
     rec("arrowel", id);
@@ -509,6 +575,13 @@ export const ShapeSidebar = ({
       decorWords[d.category].includes(qq) ||
       "decor decori decoration".includes(qq),
   );
+  const buttonMatches = BUTTON_CATALOG.filter(
+    (b) =>
+      !qq ||
+      b.id.replace(/-/g, " ").includes(qq) ||
+      b.keywords.some((k) => k.includes(qq)) ||
+      BUTTON_KEYWORDS.some((k) => k.includes(qq)),
+  );
   const arrowMatches = ARROW_CATALOG.filter(
     (a) =>
       !qq ||
@@ -534,6 +607,7 @@ export const ShapeSidebar = ({
   // Card categorie (home) — colori pastello alla Canva
   const CATS: { k: Exclude<ElemView, null>; label: TranslationKey; icon: any; tile: string }[] = [
     { k: "shapes", label: "shapes.cat.shapes", icon: Shapes, tile: "bg-teal-100 text-teal-700" },
+    { k: "buttons", label: "shapes.cat.buttons", icon: MousePointerClick, tile: "bg-orange-100 text-orange-700" },
     // Frecce UNITE dentro "Linee e frecce" (Marco 19/7): una card sola
     { k: "lines", label: "shapes.cat.lines", icon: ArrowBigRight, tile: "bg-sky-100 text-sky-700" },
     { k: "icons", label: "shapes.cat.icons", icon: Star, tile: "bg-amber-100 text-amber-700" },
@@ -909,6 +983,33 @@ export const ShapeSidebar = ({
         )}
 
         {/* ── DECORI ── */}
+        {showSection("buttons") && buttonMatches.length > 0 && (
+          <div data-testid="buttons-section">
+            <div className="px-4 pt-3 pb-1">
+              <SectionTitle>{t("shapes.cat.buttons")}</SectionTitle>
+              {!qq && (
+                <p className="text-[13.5px] text-muted-foreground mt-0.5">
+                  {t("buttons.desc")}
+                </p>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-2 p-4 pt-2">
+              {buttonMatches.map((def) => (
+                <button
+                  key={def.id}
+                  type="button"
+                  aria-label={def.id}
+                  data-button-id={def.id}
+                  onClick={() => addButton(def.id)}
+                  className="grid h-16 place-items-center rounded-md border bg-white p-2 transition hover:border-primary/40 hover:bg-slate-50"
+                >
+                  <ButtonPrev def={def} />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {showSection("decor") && decorMatches.length > 0 && (
           <div data-testid="decor-section">
             <div className="px-4 pt-3 pb-1">

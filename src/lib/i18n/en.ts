@@ -1357,6 +1357,8 @@ export const en = {
   "dash.myProfile": "Go to my profile",
   "layers.background": "Background",
   "layers.backgroundHint": "Edit the page background",
+  "shapes.cat.buttons": "Buttons",
+  "buttons.desc": "Rounded buttons — add your text on top",
 } as const;
 
 export type TranslationKey = keyof typeof en;

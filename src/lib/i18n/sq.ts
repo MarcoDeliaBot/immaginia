@@ -1355,4 +1355,6 @@ export const sq: Record<TranslationKey, string> = {
   "dash.myProfile": "Shko te profili im",
   "layers.background": "Sfondi",
   "layers.backgroundHint": "Ndrysho sfondin e faqes",
+  "shapes.cat.buttons": "Butona",
+  "buttons.desc": "Butona të rrumbullakosur — shto tekstin sipër",
 };

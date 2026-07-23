@@ -1358,4 +1358,6 @@ export const lt: Record<TranslationKey, string> = {
   "dash.myProfile": "Eiti į mano profilį",
   "layers.background": "Fonas",
   "layers.backgroundHint": "Redaguoti puslapio foną",
+  "shapes.cat.buttons": "Mygtukai",
+  "buttons.desc": "Suapvalinti mygtukai — užrašykite tekstą viršuje",
 };

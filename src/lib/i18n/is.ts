@@ -1358,4 +1358,6 @@ export const is: Record<TranslationKey, string> = {
   "dash.myProfile": "Fara á prófílinn minn",
   "layers.background": "Bakgrunnur",
   "layers.backgroundHint": "Breyta bakgrunni síðunnar",
+  "shapes.cat.buttons": "Hnappar",
+  "buttons.desc": "Ávalir hnappar — bættu texta ofan á",
 };
