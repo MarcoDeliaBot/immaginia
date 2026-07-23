@@ -31,8 +31,8 @@ try {
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
-      .getAttribute("data-roadmap-version")) === "2026.07.23-14",
-    "espone la versione roadmap corrente 2026.07.23-14",
+      .getAttribute("data-roadmap-version")) === "2026.07.23-15",
+    "espone la versione roadmap corrente 2026.07.23-15",
   );
   check(
     Boolean(

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-14";
+const ROADMAP_VERSION = "2026.07.23-15";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -62,11 +62,13 @@ const delivered = [
   "Nuova categoria Bottoni negli Elementi (16 stili: pieni, gradiente, con bordo, con freccia)",
   "Menu sugli elementi: tag, «Trova contenuti simili» e «Segnala» (crea un ticket)",
   "Colori del progetto: quando scegli un colore, ti proponiamo quelli già usati nel disegno",
+  "Rotellina di rotazione spostata sotto l’elemento, come Canva: più chiara e senza accavallarsi con la barra d’azione",
+  "Diagnostica storage R2 nel pannello admin: prova reale (scrive, rilegge e cancella) per capire subito perché una miniatura non arriva nel bucket",
 ];
 
 const active = [
   "Sicurezza: CSP e hardening delle intestazioni fatti; restano rate-limit distribuito e altri irrigidimenti",
-  "Media pesanti su storage a oggetti (R2): le miniature escono dal database — attivato, in estensione al resto",
+  "Media pesanti su storage a oggetti (R2): le miniature escono dal database — collegato e con diagnostica dedicata; prossimo passo togliere il JSON pesante dalle liste",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
   "Licenza e tracciamento del riuso dei progetti pubblici",

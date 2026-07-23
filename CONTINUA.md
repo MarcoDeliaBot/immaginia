@@ -6,6 +6,43 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Diagnostica storage R2 + rotellina sotto (23/7, -15)
+Due lavori, tutto verificato (tsc 0, build EXIT 0, test:storage + test:rotation + test-roadmap verdi).
+
+**1. Diagnostica storage R2** — il bucket restava `--` (0 oggetti) dopo il deploy
+e `offloadThumbnail` ingoia gli errori in silenzio (fallback a base64): eravamo
+ciechi. Ora abbiamo occhi:
+- **`GET /api/storage-status`** (rotta dedicata, pubblica, SENZA segreti): ritorna
+  SOLO booleani "questa env è impostata?" per ogni `STORAGE_*`. Nessuna chiave,
+  nessun endpoint, nessuna chiamata a R2 (non abusabile). Serve a confermare via
+  WebFetch/browser se le env sono DAVVERO attive nella funzione deployata (causa
+  #1 del bucket vuoto: env aggiunte su Vercel non si applicano finché non riparte
+  un deploy, o sono sull'ambiente sbagliato).
+- **`GET /api/admin/storage-health`** (in `admin.ts`, protetta da `allow()`):
+  round-trip VERO su R2 — `put`→`get`→`delete` di un oggetto di test — e riporta
+  ogni passo + l'errore preciso. Espone solo host endpoint (già pubblico) e nome
+  bucket, mai le chiavi. È qui che l'errore R2 diventa finalmente visibile.
+- **Pannello admin**: sezione "Diagnostica storage R2" con pulsante e risultato a
+  testo grande (verde=ok / rosso=errore, chip per ogni env, passi put/get/delete).
+- **`offloadThumbnail`**: il `catch` silenzioso ora fa anche `console.error`
+  (i log funzione Vercel catturano i fallimenti R2). Mantiene il fallback.
+- **Perché è importante**: il formato miniatura è `data:image/jpeg;base64,…`
+  (verificato: `getThumbnail`→`renderPageToPng` con `format:"jpeg"`), la regex di
+  `offloadThumbnail` lo cattura, il client invia `thumbnailUrl` a OGNI autosave
+  (debounce 500ms in editor.tsx). Codice corretto: il problema è operativo
+  (env/deploy/salvataggio in prod), e ora è diagnosticabile in un clic.
+
+**2. Rotellina di rotazione SOTTO l'elemento** (richiesta Marco + screenshot): il
+controllo `mtr` di Fabric stava sopra (default `y:-0.5`, `offsetY:-40`) e si
+accavallava con la barra d'azione fluttuante. In `editor-object-helpers.ts`
+(`setupRotationControl`): `mtr.y = 0.5` (bordo inferiore) e `mtr.offsetY = 32`
+(32px sotto), come Canva. Test `e2e/test-rotation-control.mjs` (jsdom, testa il
+modulo vero): 6/6.
+
+**PROSSIMO PASSO invariato (step 2)**: alleggerire `GET /projects` (la lista
+dashboard legge ancora `json` da Neon) → usare la miniatura R2. Da fare SOLO dopo
+aver confermato in prod che la pipeline miniature→R2 funziona (con la diagnostica).
+
 ## ✅ STORAGE R2 COLLEGATO — miniature fuori da Postgres (23/7)
 Commit `6cc04ba`. Marco ha creato il bucket R2 **immaginia** (Cloudflare) e messo
 le env `STORAGE_*` su Vercel (io ho creato il bucket via MCP; le chiavi le ha
