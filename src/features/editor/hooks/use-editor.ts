@@ -26,7 +26,6 @@ import {
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
   downloadFile,
-  sanitizeFilename,
   isTextType,
   transformText
 } from "@/features/editor/utils";
@@ -109,6 +108,7 @@ import {
   distributeObjects as distributeObjectsUtil,
   type AlignDir,
 } from "@/features/editor/utils/align-distribute";
+import { createExporters } from "@/features/editor/utils/editor-exporters";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -152,163 +152,11 @@ const buildEditor = ({
   setHistoryIndex,
   commandJournalRef,
 }: BuildEditorProps): Editor => {
-  const generateSaveOptions = (multiplier = 1) => {
-    const { width, height, left, top } = getWorkspace() as fabric.Rect;
-
-    return {
-      name: "Image",
-      format: "png",
-      quality: 1,
-      multiplier,
-      width,
-      height,
-      left,
-      top,
-    };
-  };
-
-  // Guide, note e oggetti disattivati dall'utente non devono finire negli
-  // export. Le filigrane "solo export", al contrario, vengono rivelate per il
-  // tempo strettamente necessario. Ogni `visible` originale è poi ripristinato.
-  const withExportObjectsHidden = <T,>(fn: () => T): T => {
-    const changed = canvas.getObjects().flatMap((object) => {
-      const custom = object as any;
-      const mustHide =
-        isGuide(object) ||
-        custom.name === "note" ||
-        custom.showInExport === false;
-      const target = mustHide
-        ? false
-        : custom.isWatermark && custom.watermarkMode === "export"
-          ? true
-          : object.visible;
-      return target !== object.visible
-        ? [{ object, visible: object.visible, target }]
-        : [];
-    });
-    changed.forEach(({ object, target }) => object.set({ visible: target }));
-    canvas.renderAll();
-    try {
-      return fn();
-    } finally {
-      changed.forEach(({ object, visible }) => object.set({ visible }));
-      canvas.renderAll();
-    }
-  };
-
-  const savePng = (filename?: string) => {
-    const options = generateSaveOptions();
-
-    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
-
-    downloadFile(dataUrl, "png", filename);
-    logClientActivity("export.png");
-    autoZoom();
-  };
-
-  // SVG VETTORIALE VERO (#65) — prima scaricava un PNG rinominato .svg.
-  // Gratis da noi, Canva lo tiene nel piano Pro.
-  const saveSvg = (filename?: string) => {
-    const ws = getWorkspace() as fabric.Rect;
-
-    const svg = withExportObjectsHidden(() =>
-      (canvas as any).toSVG({
-        width: `${ws.width ?? 0}`,
-        height: `${ws.height ?? 0}`,
-        viewBox: {
-          x: ws.left ?? 0,
-          y: ws.top ?? 0,
-          width: ws.width ?? 0,
-          height: ws.height ?? 0,
-        },
-      }),
-    );
-
-    const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-    downloadFile(dataUrl, "svg", filename);
-    logClientActivity("export.svg");
-  };
-
-  // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
-  const savePngTransparent = (filename?: string) => {
-    const options = generateSaveOptions();
-
-    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const ws = getWorkspace();
-    const prevFill = ws?.fill;
-    const prevShadow = ws?.shadow;
-    ws?.set({ fill: "", shadow: undefined });
-
-    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
-
-    ws?.set({ fill: prevFill, shadow: prevShadow as fabric.Shadow });
-    canvas.renderAll();
-    // suffisso distintivo: altrimenti ha lo stesso nome del PNG normale e,
-    // scaricandoli entrambi, il browser li confonde con un "(1)" finale
-    downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`);
-    logClientActivity("export.png-transparent");
-    autoZoom();
-  };
-
-  const saveJpg = (filename?: string) => {
-    const options = generateSaveOptions();
-
-    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
-
-    downloadFile(dataUrl, "jpg", filename);
-    logClientActivity("export.jpg");
-    autoZoom();
-  };
-
-  // PDF (#28/#65): variante "standard" = risoluzione schermo, leggera, per
-  // documenti/email. Variante "stampa" = stessa cosa ma a moltiplicatore ×3,
-  // nitida anche su carta — differenza reale, non solo estetica nel menu.
-  const savePdf = async (filename?: string, variant: "standard" | "stampa" = "standard") => {
-    const multiplier = variant === "stampa" ? 3 : 1;
-    const options = generateSaveOptions(multiplier);
-
-    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
-
-    const w = Number(options.width);
-    const h = Number(options.height);
-    // jsPDF pesa parecchio (~350KB minificati) e serve SOLO all'export PDF:
-    // import dinamico, così non gonfia il bundle iniziale dell'editor (come già
-    // fa savePptx con pptxgenjs). Marco 23/7.
-    const { jsPDF } = await import("jspdf");
-    const pdf = new jsPDF({
-      orientation: w >= h ? "landscape" : "portrait",
-      unit: "px",
-      format: [w, h],
-    });
-    pdf.addImage(dataUrl, "PNG", 0, 0, w, h);
-
-    const base = sanitizeFilename(filename);
-    pdf.save(`${variant === "stampa" ? `${base}-stampa` : base}.pdf`);
-    logClientActivity("export.pdf", undefined, variant);
-
-    autoZoom();
-  };
-
-  // Presentazioni V2: export PowerPoint vero (tutte le pagine, testo
-  // modificabile). Il grosso vive in utils/pptx-export.ts (dynamic import:
-  // pptxgenjs pesa ~400KB e non deve gonfiare il bundle dell'editor).
-  const savePptx = async (filename?: string) => {
-    const currentJson = JSON.stringify(canvas.toJSON(JSON_KEYS));
-    const pages = pagesRef.current.map((p) =>
-      p.id === activePageIdRef.current ? { ...p, json: currentJson } : p,
-    );
-    const { exportPagesToPptx } = await import(
-      "@/features/editor/utils/pptx-export"
-    );
-    await exportPagesToPptx({
-      pages: pages.map((p) => ({ json: p.json })),
-      fileName: `${sanitizeFilename(filename)}.pptx`,
-    });
-    logClientActivity("export.pptx");
-  };
+  // Le funzioni di export (savePng/saveSvg/savePngTransparent/saveJpg/savePdf/
+  // savePptx) + i loro helper (generateSaveOptions, withExportObjectsHidden)
+  // vivono ora in utils/editor-exporters.ts (Marco 23/7: "estrarre i gruppi
+  // coesi come le funzioni di export"). Vengono create sotto, dopo getWorkspace,
+  // via createExporters(...) con le dipendenze esplicite.
 
   // IMPORTA SVG COME LIVELLI (richiesta Marco 18/7: "copiare i livelli da
   // Canva"): Canva → Scarica come SVG → qui ogni elemento diventa un
@@ -787,6 +635,23 @@ const buildEditor = ({
     .getObjects()
     .find((object) => object.name === "clip");
   };
+
+  // Funzioni di export estratte in utils/editor-exporters.ts (Marco 23/7).
+  // Definite qui, dopo getWorkspace, con le dipendenze esplicite iniettate.
+  const {
+    savePng,
+    saveSvg,
+    savePngTransparent,
+    saveJpg,
+    savePdf,
+    savePptx,
+  } = createExporters({
+    canvas,
+    getWorkspace,
+    autoZoom,
+    pagesRef,
+    activePageIdRef,
+  });
 
   const center = (object: fabric.Object) => {
     const workspace = getWorkspace();
