@@ -17,6 +17,7 @@ import {
   BarChart3,
   Check,
   ChevronDown,
+  Database,
   FolderKanban,
   KeyRound,
   LifeBuoy,
@@ -274,6 +275,25 @@ const AdminPage = () => {
     hasValidKey: boolean;
   } | null>(null);
   const [claimMsg, setClaimMsg] = useState("");
+
+  // Diagnostica storage R2 (Marco 23/7): un click → round-trip vero su R2.
+  const [sh, setSh] = useState<any>(null);
+  const [shBusy, setShBusy] = useState(false);
+  const checkStorage = useCallback(async () => {
+    setShBusy(true);
+    setSh(null);
+    try {
+      const r = await fetch("/api/admin/storage-health", {
+        headers: adminHeaders(key),
+      });
+      const j = await r.json().catch(() => ({ ok: false, error: "risposta non leggibile" }));
+      setSh(j);
+    } catch (e) {
+      setSh({ ok: false, error: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setShBusy(false);
+    }
+  }, [key]);
 
   const toggleSection = useCallback(
     async (s: Section, k: string) => {
@@ -969,6 +989,108 @@ const AdminPage = () => {
             </div>
           </section>
         )}
+
+        {/* ── DIAGNOSTICA STORAGE R2 (Marco 23/7): perché il bucket è vuoto? ── */}
+        <section className="space-y-3" data-testid="admin-storage">
+          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+            <Database className="size-5 text-primary" />
+            Diagnostica storage R2
+          </h2>
+          <div className="rounded-2xl border bg-white p-6 shadow-sm">
+            <p className="text-[15px] text-slate-600">
+              Prova <b>reale</b> su R2: scrive un oggetto di test, lo rilegge e lo
+              cancella. Se le miniature non finiscono nel bucket, qui vedi
+              l&apos;errore preciso (permessi token, nome bucket o endpoint).
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => void checkStorage()}
+                disabled={shBusy}
+                data-testid="sh-run"
+                className="h-12 px-5 rounded-xl bg-primary text-white text-[16px] font-semibold disabled:opacity-50 inline-flex items-center gap-2"
+              >
+                <RefreshCw className={shBusy ? "size-4 animate-spin" : "size-4"} />
+                {shBusy ? "Controllo in corso…" : "Esegui diagnosi storage R2"}
+              </button>
+            </div>
+
+            {sh && (
+              <div
+                data-testid="sh-result"
+                className={
+                  "mt-5 rounded-xl border p-5 " +
+                  (sh.ok
+                    ? "border-emerald-300 bg-emerald-50"
+                    : "border-red-300 bg-red-50")
+                }
+              >
+                <p
+                  className={
+                    "text-[18px] font-bold " +
+                    (sh.ok ? "text-emerald-800" : "text-red-800")
+                  }
+                >
+                  {sh.ok
+                    ? "✅ Storage R2 funziona: scrittura, rilettura e cancellazione OK."
+                    : sh.configured === false
+                      ? "❌ Env STORAGE_* incomplete nella funzione deployata."
+                      : "❌ Storage configurato ma la prova è fallita."}
+                </p>
+                {(sh.message || sh.error) && (
+                  <p className="mt-2 text-[15px] text-slate-700">
+                    {sh.error ? String(sh.error) : String(sh.message)}
+                  </p>
+                )}
+
+                {sh.present && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {Object.entries(sh.present).map(([k2, v]) => (
+                      <span
+                        key={k2}
+                        className={
+                          "rounded-lg px-2.5 py-1 text-[13px] font-medium " +
+                          (v
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-red-100 text-red-800")
+                        }
+                      >
+                        {v ? "✓" : "✕"} {k2}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                <div className="mt-4 grid gap-1.5 text-[14px] text-slate-600">
+                  {sh.endpointHost && (
+                    <p>
+                      Endpoint: <b className="text-slate-800">{sh.endpointHost}</b>
+                    </p>
+                  )}
+                  {sh.bucket && (
+                    <p>
+                      Bucket: <b className="text-slate-800">{sh.bucket}</b>
+                    </p>
+                  )}
+                  {sh.region && (
+                    <p>
+                      Regione: <b className="text-slate-800">{sh.region}</b>
+                    </p>
+                  )}
+                  {sh.steps && Object.keys(sh.steps).length > 0 && (
+                    <div className="mt-1">
+                      {Object.entries(sh.steps).map(([k3, v]) => (
+                        <p key={k3}>
+                          {k3}: <b className="text-slate-800">{String(v)}</b>
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
         {canEditRoles && (

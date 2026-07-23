@@ -614,6 +614,87 @@ const app = new Hono()
       return c.json({ ok: false, error: String(e).slice(0, 200) });
     }
   })
+  // ── DIAGNOSI STORAGE R2 (Marco 23/7): round-trip VERO su R2 per capire perché
+  // le miniature non finiscono nel bucket. Fa put→get→delete di un oggetto di
+  // test e riporta OGNI passo + l'errore preciso se qualcosa fallisce. Riservato
+  // (admin/chiave). NON espone chiavi: solo host dell'endpoint (già pubblico in
+  // ogni URL R2) e nome bucket. È qui che l'errore R2 — altrimenti ingoiato dal
+  // fallback silenzioso dell'autosave — diventa finalmente visibile.
+  .get("/storage-health", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const { getStorage, readStorageEnv, isStorageConfigured } = await import(
+      "@/lib/storage"
+    );
+    const env = readStorageEnv();
+    const present = {
+      endpoint: Boolean(env.endpoint?.trim()),
+      region: Boolean(env.region?.trim()),
+      bucket: Boolean(env.bucket?.trim()),
+      accessKey: Boolean(env.accessKeyId?.trim()),
+      secret: Boolean(env.secretAccessKey?.trim()),
+      publicUrl: Boolean(env.publicUrl?.trim()),
+    };
+    let endpointHost: string | null = null;
+    try {
+      endpointHost = env.endpoint ? new URL(env.endpoint).host : null;
+    } catch {}
+    const base = {
+      present,
+      endpointHost,
+      bucket: env.bucket ?? null,
+      region: env.region ?? null,
+    };
+    if (!isStorageConfigured(env)) {
+      return c.json({
+        ok: false,
+        configured: false,
+        step: "config",
+        error:
+          "Env STORAGE_* incomplete: mancano una o più chiavi indispensabili (vedi 'present').",
+        ...base,
+      });
+    }
+    const storage = getStorage();
+    const key = `_diagnostica/health-${Date.now()}.txt`;
+    const payload = `immaginia storage health ${new Date().toISOString()}`;
+    const steps: Record<string, string> = {};
+    try {
+      const t0 = Date.now();
+      await storage.put(key, payload, { contentType: "text/plain" });
+      steps.put = `ok (${Date.now() - t0}ms)`;
+      const got = await storage.get(key);
+      const text = got ? Buffer.from(got).toString("utf8") : null;
+      steps.get = !got
+        ? "null — scritto ma non rileggo l'oggetto"
+        : text === payload
+          ? "ok (contenuto combacia)"
+          : "letto ma contenuto DIVERSO";
+      await storage.delete(key);
+      steps.delete = "ok";
+      const roundTrip = got != null && text === payload;
+      return c.json({
+        ok: roundTrip,
+        configured: true,
+        provider: storage.name,
+        keyTested: key,
+        steps,
+        message: roundTrip
+          ? "Round-trip R2 riuscito: scrittura, rilettura e cancellazione OK. Lo storage funziona."
+          : "Storage configurato ma il round-trip NON combacia: controlla permessi del token e nome bucket.",
+        ...base,
+      });
+    } catch (e) {
+      return c.json({
+        ok: false,
+        configured: true,
+        provider: storage.name,
+        keyTested: key,
+        steps,
+        error: e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+        ...base,
+      });
+    }
+  })
   // AUTO-PROMOZIONE a superuser — SICURA, senza email nel codice:
   //   • va già essere admin (allow): un utente qualunque non può tentare;
   //   • se SUPERUSER_EMAIL è configurata, promuove SOLO chi ha quell'email

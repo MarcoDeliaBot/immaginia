@@ -39,8 +39,15 @@ const offloadThumbnail = async (
     // URL breve alla route cacheabile; `v` (timestamp) fa da cache-busting
     // quando la miniatura cambia (la chiave viene sovrascritta a ogni salvataggio).
     return `/api/img/thumb/${id}.${ext}?v=${Date.now()}`;
-  } catch {
-    return thumbnailUrl; // R2 non disponibile → resta il base64, nessun blocco
+  } catch (e) {
+    // R2 non disponibile → resta il base64, nessun blocco. MA lasciamo una
+    // traccia nei log funzione (Vercel): senza questo, un errore di scrittura
+    // R2 restava invisibile e il bucket sembrava vuoto "senza motivo".
+    console.error(
+      "[offloadThumbnail] scrittura R2 fallita, fallback a base64:",
+      e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+    );
+    return thumbnailUrl;
   }
 };
 
