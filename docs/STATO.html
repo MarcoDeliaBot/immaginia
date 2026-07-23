@@ -3,207 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immaginia — Stato a colpo d'occhio</title>
+<title>Immaginia — audit e roadmap 23 luglio 2026</title>
 <style>
   :root{
-    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --ink:#f3f5f9; --mut:#aab3c2;
-    --line:#2a2f3a;
-    --green:#22c55e; --greenbg:#0e2a1a; --greenln:#14532d;
-    --amber:#f59e0b; --amberbg:#2a2109; --amberln:#7c5c12;
-    --red:#ef4444; --redbg:#2a1113; --redln:#7f1d1d;
-    --key:#38bdf8; --keybg:#0c2230; --keyln:#0e4a63;
+    --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--ink:#f3f5f9;--mut:#aab3c2;
+    --line:#2a2f3a;--green:#22c55e;--greenbg:#0e2a1a;--greenln:#14532d;
+    --amber:#f59e0b;--amberbg:#2a2109;--amberln:#7c5c12;
+    --red:#ef4444;--redbg:#2a1113;--redln:#7f1d1d;
+    --key:#38bdf8;--keybg:#0c2230;--keyln:#0e4a63;--violet:#a78bfa;
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
     font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
   .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
   header h1{font-size:34px;margin:0 0 6px;letter-spacing:-.5px}
-  header p{color:var(--mut);margin:0 0 18px;font-size:17px}
+  header p,.sub{color:var(--mut);margin:0 0 16px}
   a{color:var(--key)}
-
-  /* Legenda */
+  .hero{border:1px solid #59479b;background:linear-gradient(135deg,#211b3c,#171a21);
+    border-radius:16px;padding:18px 20px;margin:18px 0}
+  .hero strong{color:#ddd6fe}.hero p{margin:4px 0 0;color:#c4b5fd}
   .legend{display:flex;flex-wrap:wrap;gap:10px;background:var(--panel);
-    border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 8px}
-  .chip{display:inline-flex;align-items:center;gap:8px;font-size:15.5px;font-weight:600;
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 22px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650;
     padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
   .dot{width:12px;height:12px;border-radius:50%}
-  .d-green{background:var(--green)} .d-amber{background:var(--amber)}
-  .d-red{background:var(--red)} .d-key{background:var(--key)}
-  .rednote{margin:6px 2px 22px;font-size:15.5px;color:var(--mut)}
-  .rednote b{color:var(--red)}
-
-  /* Contatori */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .kpi .n{font-size:30px;font-weight:800;line-height:1}
-  .kpi .l{font-size:14.5px;color:var(--mut);margin-top:6px;font-weight:600}
-  .kpi.green .n{color:var(--green)} .kpi.amber .n{color:var(--amber)}
-  .kpi.red .n{color:var(--red)} .kpi.key .n{color:var(--key)}
-
-  /* Sezioni */
-  section{margin:30px 0 8px}
-  .h{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+  .d-green{background:var(--green)}.d-amber{background:var(--amber)}
+  .d-red{background:var(--red)}.d-key{background:var(--key)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+  .kpi .n{font-size:29px;font-weight:850;line-height:1}
+  .kpi .l{font-size:14px;color:var(--mut);margin-top:7px;font-weight:600}
+  .kpi.green .n{color:var(--green)}.kpi.amber .n{color:var(--amber)}
+  .kpi.red .n{color:var(--red)}.kpi.key .n{color:var(--key)}
+  section{margin:32px 0 8px}
+  .h{display:flex;align-items:center;gap:12px;margin:0 0 4px;flex-wrap:wrap}
   .h h2{font-size:23px;margin:0}
-  .h .tag{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  .tag{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
     padding:4px 10px;border-radius:8px}
   .t-green{background:var(--greenbg);color:var(--green);border:1px solid var(--greenln)}
   .t-amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberln)}
   .t-red{background:var(--redbg);color:var(--red);border:1px solid var(--redln)}
   .t-key{background:var(--keybg);color:var(--key);border:1px solid var(--keyln)}
-  .sub{color:var(--mut);margin:0 0 14px;font-size:15.5px}
-
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}header h1{font-size:27px}}
-
-  .card{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:var(--panel);
-    border-left-width:5px}
-  .card .ct{font-size:17px;font-weight:700;margin:0 0 3px}
+  .scores{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
+  .score{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+  .score b{color:var(--violet)}
+  .card{border:1px solid var(--line);border-left-width:5px;border-radius:13px;
+    padding:14px 15px;background:var(--panel)}
+  .card .ct{font-size:17px;font-weight:750;margin:0 0 4px}
   .card .cd{font-size:15px;color:var(--mut);margin:0}
   .card.green{border-left-color:var(--green)}
-  .card.amber{border-left-color:var(--amber);background:linear-gradient(0deg,var(--panel),var(--panel))}
+  .card.amber{border-left-color:var(--amber);background:var(--amberbg)}
   .card.red{border-left-color:var(--red);background:var(--redbg)}
   .card.red .ct{color:#fecaca}
   .card.key{border-left-color:var(--key);background:var(--keybg)}
   .card.key .ct{color:#bae6fd}
-  .new{display:inline-block;font-size:12px;font-weight:800;color:#052e16;background:var(--green);
-    border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
-
-  .bigred{border:1px solid var(--redln);background:var(--redbg);border-radius:14px;
-    padding:16px 18px;margin:16px 0}
-  .bigred .ct{font-size:18px;font-weight:800;color:#fecaca;margin:0 0 4px}
-  .bigred .cd{font-size:15.5px;color:#fca5a5;margin:0}
-  .foot{margin-top:40px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+  .order{counter-reset:item;display:grid;gap:9px;margin-top:12px}
+  .step{counter-increment:item;display:grid;grid-template-columns:34px 1fr;gap:10px;
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .step:before{content:counter(item);display:grid;place-items:center;width:28px;height:28px;
+    border-radius:50%;background:#31275b;color:#ddd6fe;font-weight:800}
+  .step b{display:block}.step span{color:var(--mut);font-size:14.5px}
+  .foot{margin-top:42px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+  @media(max-width:760px){
+    .grid,.scores{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
+    header h1{font-size:27px}.wrap{padding-left:15px;padding-right:15px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="wrap">
   <header>
-    <h1>Immaginia — Stato a colpo d'occhio</h1>
-    <p>Aggiornato 22 luglio 2026 · <b>www.immaginia.com</b> LIVE · in <b style="color:var(--red)">rosso</b> ciò che è da fare / non finito / non online.</p>
+    <h1>Immaginia — audit e roadmap reale</h1>
+    <p>Aggiornato 23 luglio 2026 · repository, CI e prodotto live riletti · <b>www.immaginia.com</b></p>
   </header>
 
-  <div style="border:1px solid var(--greenln);background:var(--greenbg);border-radius:12px;padding:13px 16px;margin:8px 0 16px">
-    <b style="color:#bbf7d0;font-size:16px">🌙 Lavoro della notte (21→22/7) — tutto LIVE e verificato:</b>
-    <span style="color:#86efac;font-size:15.5px"> <b>7 funzioni video</b> in stile CapCut su <b>immaginia.com/video</b> —
-    filtri colore (8), split al playhead, musica di sottofondo, muto per clip, dissolvenza, <b>testo/titoli</b>, <b>duplica clip</b>.
-    + <b>pannello scorciatoie "?"</b> nell'editor. Ogni funzione con test end-to-end. Dettaglio in fondo e in CONTINUA.md.</span>
+  <div class="hero">
+    <strong>Verdetto: 7,0/10 oggi, con potenziale da 9+/10.</strong>
+    <p>Immaginia non è una beta povera: è uno studio creativo già ampio, sociale e originale.
+      Il salto ora dipende da solidità, misurazione e mobile. Nessuna idea futura è stata cancellata.</p>
   </div>
 
   <div class="legend">
-    <span class="chip"><span class="dot d-green"></span>✅ fatto e live</span>
-    <span class="chip"><span class="dot d-amber"></span>🔶 da validare sul live</span>
-    <span class="chip"><span class="dot d-red"></span>🟡 da finire · ⬜ da fare</span>
-    <span class="chip"><span class="dot d-key"></span>🔑 serve Marco (non online)</span>
+    <span class="chip"><span class="dot d-green"></span>Fatto e verificato</span>
+    <span class="chip"><span class="dot d-amber"></span>In corso / da consolidare</span>
+    <span class="chip"><span class="dot d-red"></span>Priorità tecnica</span>
+    <span class="chip"><span class="dot d-key"></span>Richiede Marco</span>
   </div>
-  <p class="rednote">Regola di lettura: <b>tutto ciò che è rosso non è ancora online</b> — o perché è da fare/finire, o perché è pronto nel codice ma bloccato dietro le chiavi (OAuth, Stripe, SMTP). Le icone dei titoli (🔷🎬🎨🏢…) sono decorative, non stati.</p>
 
   <div class="kpis">
-    <div class="kpi green"><div class="n">LIVE</div><div class="l">Editor + Social + Dashboard + Sicurezza online</div></div>
-    <div class="kpi amber"><div class="n">4</div><div class="l">🔶 magie AI pronte, da validare con le chiavi</div></div>
-    <div class="kpi red"><div class="n">Tanto</div><div class="l">🟡+⬜ da finire / da fare (lista sotto)</div></div>
-    <div class="kpi key"><div class="n">3</div><div class="l">🔑 chiavi mancanti: OAuth · Stripe · SMTP</div></div>
+    <div class="kpi green"><div class="n">9,0</div><div class="l">Visione e ampiezza funzionale</div></div>
+    <div class="kpi amber"><div class="n">7,8</div><div class="l">Test e affidabilità attuali</div></div>
+    <div class="kpi red"><div class="n">3 high</div><div class="l">Audit runtime da chiudere</div></div>
+    <div class="kpi key"><div class="n">4,8</div><div class="l">Maturità mobile/PWA</div></div>
   </div>
 
-  <!-- BLOCCO ROSSO PRINCIPALE: non online -->
-  <div class="bigred">
-    <p class="ct">🔴 NON ONLINE finché non attivi le chiavi (M2 — "prodotto vendibile")</p>
-    <p class="cd">Il <b>login Google/GitHub</b>, i <b>pagamenti Pro (Stripe)</b> e le <b>email</b> (recupero password, feedback) sono <b>già pronti nel codice</b> ma spenti: mancano le chiavi. Finché restano spente, Immaginia non incassa e non fa login social. È il rosso più importante da chiudere.</p>
-  </div>
-
-  <!-- COSA POSSO FARE DA SOLO -->
-  <div style="border:1px solid var(--greenln);background:var(--greenbg);border-radius:14px;padding:16px 18px;margin:16px 0 4px">
-    <p style="font-size:18px;font-weight:800;color:#bbf7d0;margin:0 0 6px">🤖 Cosa posso fare DA SOLO — praticamente tutto, tranne 4 chiavi</p>
-    <p style="font-size:15.5px;color:#86efac;margin:0 0 12px">Tutto il backlog qui sotto è <b>codice + design + AI gratuita</b> (Hugging Face / OpenRouter free) + <b>codice MIT da rubare</b>. Lo costruisco, lo verifico con Playwright, lo pubblico da solo. <b>Serve te SOLO</b> per: OAuth, Stripe, SMTP, chiavi stock (sezione 🔑 in fondo) e la validazione legale.</p>
-    <div class="grid">
-      <div class="card green"><p class="ct">🎬 Video clone-CapCut + effetti</p><p class="cd"><b>Notte 21→22/7: già fatti e live</b> filtri (8), split, musica, muto, dissolvenza. Restano sottotitoli, transizioni, titoli, velocità.</p></div>
-      <div class="card green"><p class="ct">🔷 Diagrammi / Flowchart</p><p class="cd">Nodi + connettori + diagramma-da-AI. Tutto nostro.</p></div>
-      <div class="card green"><p class="ct">🏢 Business/Team + clone Trello</p><p class="cd">Team, ruoli, kanban, condivisione, versioni; Pagine Scuola/Brand. (L'invito-via-email aspetta l'SMTP.)</p></div>
-      <div class="card green"><p class="ct">✨ Altre magie AI</p><p class="cd">Gomma Magica V2, Livelli V3, Upscale V2, Magic Edit/Expand, Grafici da CSV, Animate — modelli gratis/in-browser.</p></div>
-      <div class="card green"><p class="ct">🌍 Lingue mancanti + RTL</p><p class="cd">Serbo, Turco, arabo/ebraico (layout RTL)… traduzioni e layout li faccio io.</p></div>
-      <div class="card green"><p class="ct">🎨 Tema scuro · Brand Kit · Modelli</p><p class="cd">Tema scuro, Brand Kit, pagina Modelli navigabile, pannelli VistaCreate, Bulk Create da CSV.</p></div>
-      <div class="card green"><p class="ct">🏭 Fabbrica template (n8n è nostro)</p><p class="cd">Endpoint <code>/api/templates/ingest</code> + workflow n8n: ora che l'hosting è tuo, lo costruisco.</p></div>
-      <div class="card green"><p class="ct">💻 M6: Immaginia Code · Siti · Foto PRO</p><p class="cd">Mini-app da prompt, pubblica-sito, maschere/pennelli. Fonti open-design MIT.</p></div>
-    </div>
-  </div>
-
-  <!-- LIVE -->
   <section>
-    <div class="h"><h2>Online adesso</h2><span class="tag t-green">✅ live</span></div>
-    <p class="sub">Tutto questo è già su www.immaginia.com.</p>
-    <div class="grid">
-      <div class="card green"><p class="ct">Editor completo</p><p class="cd">80+ funzioni, multi-pagina, forme V2.1, cornici, decori, QR, effetti, testi. Presentazioni AI con export PPTX vero.</p></div>
-      <div class="card green"><p class="ct">Livelli Magici</p><p class="cd">Un clic scompone l'immagine in Soggetto + Sfondo, gratis nel browser (MODNet + Gomma Magica).</p></div>
-      <div class="card green"><p class="ct">Social S1–S4</p><p class="cd">Profili /u/, galleria, like, follow, amicizia, feed, "Usa come modello", commenti, raccolte, messaggi, notifiche.</p></div>
-      <div class="card green"><p class="ct">Dashboard (Fase 2)</p><p class="cd">Cartelle, cestino recuperabile, preferiti, filtri per formato, selezione multipla in griglia e lista.</p></div>
-      <div class="card green"><p class="ct">Polish editor (Fase 3)</p><p class="cd">Skeleton, empty-state, onboarding 30s, coach mark, tooltip scorciatoie.</p></div>
-      <div class="card green"><p class="ct">Ticketing / Supporto V1</p><p class="cd">Centro assistenza, thread, coda admin, risposte e notifiche.</p></div>
-      <div class="card green"><p class="ct">Pagine legali</p><p class="cd">/privacy + /termini (IT+EN), consenso al sign-up, dati societari pubblicati.</p></div>
-      <div class="card green"><p class="ct">Sicurezza baseline</p><p class="cd">Next 15.5.20, 0 vulnerabilità runtime, rate limit account, header HTTP, CI deterministica.</p></div>
-      <div class="card green"><p class="ct">AI Assistente "Come funziona"</p><p class="cd">Scrive i passi, demo animate, legge ad alta voce nella lingua utente.</p></div>
-      <div class="card green"><p class="ct">Pipetta / contagocce</p><p class="cd">EyeDropper nativa + fallback "pesca dal canvas": funziona su ogni browser.</p></div>
-      <div class="card green"><p class="ct">Effetti immagine V2</p><p class="cd">10 effetti originali + "Mostra nell'export". OCR V2 (PaddleOCR), Apri PDF self-hosted.</p></div>
-      <div class="card green"><p class="ct">Import PSD / SVG · barcode · watermark</p><p class="cd">Piano feature-mining P1–P3 chiuso + MCP server locale + architettura plugin interna.</p></div>
-      <div class="card green"><p class="ct">79 font · 32 lingue · Stili VistaCreate</p><p class="cd">Font self-hostati, i18n a 32 dizionari, 14 palette di stili pronte.</p></div>
-      <div class="card green"><p class="ct">n8n self-hosted <span class="new">NUOVO 21/7</span></p><p class="cd">n8nprimosugoogle.com è nostro → sblocca la fabbrica template e le automazioni. Non è più un blocco.</p></div>
+    <div class="h"><h2>Valutazione aggiornata</h2><span class="tag t-amber">evidenza 23/7</span></div>
+    <p class="sub">Il 10/10 resta una direzione, non un voto che si assegna prima delle prove.</p>
+    <div class="scores">
+      <div class="score"><span>Visione e potenziale</span><b>9,0/10</b></div>
+      <div class="score"><span>Ampiezza funzionale</span><b>9,0/10</b></div>
+      <div class="score"><span>UX e coerenza</span><b>7,4/10</b></div>
+      <div class="score"><span>Architettura</span><b>7,0/10</b></div>
+      <div class="score"><span>Qualità del codice</span><b>7,2/10</b></div>
+      <div class="score"><span>Test e affidabilità</span><b>7,8/10</b></div>
+      <div class="score"><span>Sicurezza</span><b>5,8/10</b></div>
+      <div class="score"><span>Scalabilità operativa</span><b>5,5/10</b></div>
+      <div class="score"><span>Prontezza commerciale</span><b>6,2/10</b></div>
+      <div class="score"><span>Mobile/PWA</span><b>4,8/10</b></div>
     </div>
   </section>
 
-  <!-- DA VALIDARE -->
   <section>
-    <div class="h"><h2>Pronte, ma da validare sul live</h2><span class="tag t-amber">🔶 verifica</span></div>
-    <p class="sub">Funzionano nel codice; in sandbox mancano le chiavi AI per la prova end-to-end.</p>
+    <div class="h"><h2>Cosa è davvero live</h2><span class="tag t-green">verificato</span></div>
     <div class="grid">
-      <div class="card amber"><p class="ct">Magic Switch — traduzione</p><p class="cd">Cambio formato + traduzione in un gesto. Da provare col generatore attivo.</p></div>
-      <div class="card amber"><p class="ct">Copertina AI dei deck</p><p class="cd">Generazione copertina presentazione: da validare sul live.</p></div>
-      <div class="card amber"><p class="ct">Generatore immagini</p><p class="cd">FLUX via Hugging Face: da verificare end-to-end sul dominio.</p></div>
-      <div class="card amber"><p class="ct">Multi-pagina end-to-end AI</p><p class="cd">Flusso completo con AI attiva da confermare live.</p></div>
+      <div class="card green"><p class="ct">Studio creativo ampio</p><p class="cd">Editor multipagina, 91 font, 32 lingue, modelli, PSD/SVG, PDF, barcode, watermark, Brand Kit, Bulk Create e molte magie locali.</p></div>
+      <div class="card green"><p class="ct">Social S1–S4</p><p class="cd">Profili, galleria, like, follow, amicizie, commenti, remix, raccolte, messaggi, notifiche e moderazione.</p></div>
+      <div class="card green"><p class="ct">Studio Video</p><p class="cd">Timeline, filtri, split, musica, muto, dissolvenza, testo/titoli, duplicazione, applica-a-tutte e rotazione.</p></div>
+      <div class="card green"><p class="ct">Piattaforma</p><p class="cd">Dashboard organizzata, cronologia versioni, tema scuro, collaborazione, supporto/ticketing, admin e pagine legali.</p></div>
+      <div class="card green"><p class="ct">SEO Modelli</p><p class="cd">Indice, categorie, schede template, sitemap, robots e JSON-LD sono online. L'indicizzazione reale va ancora verificata in Search Console.</p></div>
+      <div class="card green"><p class="ct">Gate di rilascio</p><p class="cd">Typecheck, lint, build e ampie suite E2E sono verdi sul commit live; health DB risponde “ok”.</p></div>
     </div>
   </section>
 
-  <!-- DA FINIRE -->
   <section>
-    <div class="h"><h2>Iniziato, da finire</h2><span class="tag t-red">🟡 da finire</span></div>
-    <p class="sub">C'è la base, manca il completamento.</p>
+    <div class="h"><h2>Problemi che abbassano il voto</h2><span class="tag t-red">P0</span></div>
     <div class="grid">
-      <div class="card red"><p class="ct">Fase 4 · Magie AI (parità Magic Studio)</p><p class="cd">Effetti V2 fatti; restano le magie generative complete da chiudere e validare.</p></div>
-      <div class="card red"><p class="ct">Studio Video V2 → CapCut</p><p class="cd">Base timeline fatta; mancano sottotitoli, transizioni, musica, filtri clip, split al playhead, titoli animati. <b>Nota:</b> motore da rifare pro (WebCodecs + WebAV) — vedi STUDIO-VIDEO-PRO.md.</p></div>
-      <div class="card red"><p class="ct">Lingue mancanti</p><p class="cd">Serbo, Bosniaco, Macedone, Montenegrino, regionali, Turco, e arabo/ebraico (serve layout RTL).</p></div>
-      <div class="card red"><p class="ct">/admin — estensioni</p><p class="cd">Grafico azioni-per-giorno, feedback "letti", risposta via email dal pannello (dopo SMTP).</p></div>
+      <div class="card red"><p class="ct">Sicurezza dipendenze</p><p class="cd">La vecchia frase “0 vulnerabilità” è superata: l'audit del 23/7 segnala 3 high. Next ha una patch disponibile; Sharp/libvips richiede valutazione.</p></div>
+      <div class="card red"><p class="ct">Egress e media nel database</p><p class="cd">La dashboard legge ancora JSON pesanti per tutti i progetti; avatar e media base64 aumentano payload ed egress. Servono URL cacheabili e storage oggetti.</p></div>
+      <div class="card red"><p class="ct">Mobile live</p><p class="cd">A 390 px Gallery misura 606 px e Video 418 px: overflow orizzontale reale, header e controlli troppo compressi.</p></div>
+      <div class="card red"><p class="ct">Algoritmo senza telemetria</p><p class="cd">Il ranking pubblico usa ancora soprattutto like grezzi. Mancano impression, posizione/versione, funnel e retention D1/D7/D30: MUSA non può ancora imparare.</p></div>
+      <div class="card red"><p class="ct">Test troppo simulati</p><p class="cd">La CI è forte, ma molte suite intercettano le API. Manca integrazione con DB di staging, coverage iniziale e visibilità dei test passati solo al retry.</p></div>
+      <div class="card red"><p class="ct">Editor troppo montato</p><p class="cd">Una tela vuota crea circa 2.554 nodi, 574 bottoni e 195 immagini. I pannelli vanno caricati solo quando attivi e i moduli giganti vanno divisi.</p></div>
+      <div class="card red"><p class="ct">Licenza pubblica incoerente</p><p class="cd">“Usa come modello” è live, ma i Termini oggi consentono solo la visione. Pubblico=copiabile richiede CC BY/CC0 sullo snapshot, lineage e regole per asset terzi.</p></div>
+      <div class="card red"><p class="ct">PWA solo di base</p><p class="cd">Manifest e icone esistono, ma mancano service worker/offline e touch completo. Capacitor è possibile, dopo questa maturazione.</p></div>
     </div>
   </section>
 
-  <!-- DA FARE -->
   <section>
-    <div class="h"><h2>Da fare</h2><span class="tag t-red">⬜ da fare</span></div>
-    <p class="sub">Backlog preservato, niente perso. Le priorità le decidi tu.</p>
-    <div class="grid">
-      <div class="card red"><p class="ct">🔷 Diagrammi / Flowchart</p><p class="cd">Nodi + connettori intelligenti (nostri oggetti Fabric) + diagramma-da-AI. Richiesti dagli utenti, parità-Canva.</p></div>
-      <div class="card red"><p class="ct">🏢 Area Business / Team + Scuola</p><p class="cd">Team con ruoli, condivisione, <b>clone Trello/kanban</b>, versioni, realtime; Pagina Scuola+Classi, Badge professore, Pagina Brand aziende.</p></div>
-      <div class="card red"><p class="ct">🏭 Fabbrica template n8n</p><p class="cd">Hosting ora ✅ nostro (n8nprimosugoogle.com) → <b>sbloccata</b>. Restano l'endpoint <code>/api/templates/ingest</code> + il workflow n8n.</p></div>
-      <div class="card red"><p class="ct">Pagina Modelli navigabile</p><p class="cd">Categorie + ricerca (la striscia e la vetrina landing sono già reali/dinamiche).</p></div>
-      <div class="card red"><p class="ct">Altre magie AI</p><p class="cd">Animate GIF/MP4, Grafici da CSV, Magic Edit (img2img), Magic Expand, "Parla con Immaginia", Gomma Magica V2 (MI-GAN), Livelli Magici V3 (SlimSAM), Upscale V2 (Real-ESRGAN).</p></div>
-      <div class="card red"><p class="ct">Fase 5 · Piattaforma</p><p class="cd">Cronologia versioni, tema scuro, Brand Kit, Content-Planner-lite, Bulk Create da CSV, PWA completa, collaborazione realtime.</p></div>
-      <div class="card red"><p class="ct">🎬 Video — semplice sopra, una bestia sotto</p><p class="cd">Pubblico ampio (reel-maker, non-montatori, <b>pro</b>): UI semplice stile CapCut + valanga di effetti. <b>Live ora:</b> filtri, split, musica, muto, dissolvenza. <b>Restano:</b> sottotitoli (Whisper), transizioni, titoli, velocità. Piano in STUDIO-VIDEO-PRO.md §7.</p></div>
-      <div class="card red"><p class="ct">M6 · Suite estesa</p><p class="cd">Immaginia Code (mini-app da prompt), Siti web (pubblica un progetto), fotoritocco PRO (maschere/pennelli).</p></div>
-      <div class="card red"><p class="ct">Pannelli VistaCreate restanti</p><p class="cd">Sfondi dedicato, Home con ricerca dei formati.</p></div>
-      <div class="card red"><p class="ct">Editor — piccoli mancanti</p><p class="cd">Testo alternativo + link su elemento (UI), pannello "?" che elenca tutte le scorciatoie.</p></div>
+    <div class="h"><h2>Ordine di esecuzione</h2><span class="tag t-amber">roadmap attiva</span></div>
+    <div class="order">
+      <div class="step"><div><b>Patch sicurezza</b><span>Aggiornamento Next, nuovo audit e analisi Sharp.</span></div></div>
+      <div class="step"><div><b>Chiudere egress/media</b><span>Dashboard leggera, avatar/anteprime a URL, storage oggetti e cache reale.</span></div></div>
+      <div class="step"><div><b>Mobile 390 px</b><span>Gallery e Video senza overflow, poi smoke test su viewport reali.</span></div></div>
+      <div class="step"><div><b>Telemetria S5.0</b><span>Impression, ranking, funnel, errori, tempi e coorti di ritorno.</span></div></div>
+      <div class="step"><div><b>Licenza remix</b><span>Decisione CC BY/CC0, snapshot, lineage e Termini coerenti.</span></div></div>
+      <div class="step"><div><b>Affidabilità e architettura</b><span>DB staging, coverage, flaky report, lazy panels e moduli più piccoli.</span></div></div>
+      <div class="step"><div><b>PWA e app</b><span>Touch/offline/installabilità; poi involucro Capacitor e store.</span></div></div>
+      <div class="step"><div><b>MUSA + Quest</b><span>Algoritmo e gratificazioni dopo dati, licenze e anti-frode.</span></div></div>
     </div>
   </section>
 
-  <!-- SERVE MARCO -->
   <section>
-    <div class="h"><h2>Serve Marco — sblocchi che non posso fare io</h2><span class="tag t-key">🔑 non online</span></div>
-    <p class="sub">Account/chiavi personali. Il codice è già pronto: appena le attivi, diventano verdi.</p>
+    <div class="h"><h2>Autonomia e dipendenze</h2><span class="tag t-key">confine chiaro</span></div>
     <div class="grid">
-      <div class="card key"><p class="ct">🔑 OAuth Google + GitHub</p><p class="cd">Attiva il login social. Guida: ATTIVA-LOGIN-GOOGLE-GITHUB.md (~10 min).</p></div>
-      <div class="card key"><p class="ct">🔑 Stripe + webhook</p><p class="cd">Accende i pagamenti del Pro (€9,90/mese). Codice già pronto.</p></div>
-      <div class="card key"><p class="ct">🔑 SMTP di casa</p><p class="cd">Email di recupero password + feedback via mail dal tuo server.</p></div>
-      <div class="card key"><p class="ct">🔑 Chiavi Pexels / Pixabay</p><p class="cd">Gratuite: aggiungono sorgenti immagini stock nell'editor.</p></div>
-      <div class="card green"><p class="ct">✅ Dominio + n8n — già fatti</p><p class="cd">www.immaginia.com LIVE · n8n nostro su n8nprimosugoogle.com. Tolti dai blocchi.</p></div>
+      <div class="card green"><p class="ct">Posso fare autonomamente</p><p class="cd">Patch, test, egress/storage nel codice, analytics, refactoring, mobile/PWA, MUSA V0, Quest, onboarding, portfolio, release, CI e verifica live.</p></div>
+      <div class="card key"><p class="ct">Richiede Marco</p><p class="cd">Licenza finale e validazione legale; OAuth, SMTP, provider stock, Search Console; Stripe solo quando la beta gratuita dovrà monetizzare.</p></div>
     </div>
   </section>
 
-  <p class="foot">Fonte dati: ROADMAP.md (cruscotto 21/7) · dettaglio Business/Scuola: sezione «🏢 Area Business / Team + Scuola» · video: docs/STUDIO-VIDEO-PRO.md · memoria: CONTINUA.md.</p>
-</div>
+  <section>
+    <div class="h"><h2>Idee preservate</h2><span class="tag t-amber">nessuna cancellata</span></div>
+    <div class="grid">
+      <div class="card amber"><p class="ct">MUSA e Immaginia Quest</p><p class="cd">Scelta a coppie, reputazione curatore, traguardi utili, challenge e certificati restano nel piano.</p></div>
+      <div class="card amber"><p class="ct">Opportunità professionali</p><p class="cd">Portfolio verificabile, critica costruttiva, matching, gig e gestione social restano il vantaggio sociale più interessante.</p></div>
+      <div class="card amber"><p class="ct">Suite creativa</p><p class="cd">Video Pro, diagrammi, Business/Scuola, Content Planner, Immaginia Code, Siti e fotoritocco Pro restano tracciati.</p></div>
+      <div class="card amber"><p class="ct">Libertà di riuso</p><p class="cd">Il pilastro “pubblico = riusabile” è preservato; va reso legalmente e tecnicamente vero, non soltanto dichiarato.</p></div>
+    </div>
+  </section>
+
+  <p class="foot">Fonte di verità: <a href="../ROADMAP.md">ROADMAP.md</a> · memoria cronologica:
+    <a href="../CONTINUA.md">CONTINUA.md</a> · studio MUSA:
+    <a href="STUDIO-MUSA-ALGORITMO-GAMIFICATION.md">STUDIO-MUSA-ALGORITMO-GAMIFICATION.md</a>.
+    Questa vista sintetica sostituisce le vecchie percentuali promozionali.</p>
+</main>
 </body>
 </html>

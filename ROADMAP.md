@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — riscritta sull'analisi Canva (v2)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v3)
 
-> Aggiornata: **21 luglio 2026** (con cruscotto stato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **23 luglio 2026** (audit repository + CI + prodotto live) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,7 +27,96 @@
 
 ---
 
-## 🔴 DA SISTEMARE SUBITO (bug/qualità segnalati da Marco)
+## 📐 AUDIT CRITICO 23/7 — fotografia reale, non promozionale
+
+L'idea è forte e il prodotto è già molto più ampio di una normale beta, ma
+**ampiezza non significa ancora affidabilità 10/10**. Il repository conta oltre
+900 file tracciati, circa 112 mila righe applicative e più di 10 mila righe E2E;
+il gate GitHub del commit live è verde e il database risponde. L'audit ha però
+individuato debiti concreti che diventerebbero costosi appena arrivasse traffico.
+
+| Area | 23/7 | Per arrivare verso 10/10 |
+|---|---:|---|
+| Visione e potenziale | **9,0/10** | Dimostrare con dati che creazione, social e opportunità si alimentano davvero |
+| Ampiezza funzionale | **9,0/10** | Rifinire i flussi centrali prima di moltiplicare altra superficie |
+| UX e coerenza | **7,4/10** | Correggere mobile Gallery/Video, densità dell'editor e stati di caricamento |
+| Architettura applicativa | **7,0/10** | Spezzare i moduli giganti, montare i pannelli su richiesta, unificare le migrazioni |
+| Qualità del codice | **7,2/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
+| Test e affidabilità | **7,8/10** | Aggiungere staging con DB reale, baseline coverage e rendere visibili i retry/flaky |
+| Sicurezza | **5,8/10** | Aggiornare Next, valutare Sharp, CSP, rate limit distribuito e tutela minori |
+| Scalabilità operativa | **5,5/10** | Togliere JSON/base64 pesanti da Postgres e dalle liste; storage oggetti e code |
+| Prontezza commerciale | **6,2/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
+| Mobile/PWA | **4,8/10** | Touch completo, service worker/offline e poi involucro store |
+
+**Valutazione complessiva attuale: 7,0/10.** Non è un verdetto insufficiente:
+è una beta viva, originale e promettente. Il salto non si ottiene cancellando
+idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
+— MUSA, Quest, opportunità professionali, app, Business, Video — di reggere.
+
+### Ordine operativo deciso dall'audit
+
+1. **P0 · Sicurezza dipendenze:** portare Next da 15.5.20 alla patch sicura
+   disponibile e rieseguire l'audit; studiare l'esposizione reale di `sharp`
+   transitivo, oggi senza correzione disponibile nel grafo.
+2. **P0 · Egress e media:** completare il lavoro già iniziato su Neon. La
+   dashboard non deve leggere il JSON di ogni progetto; avatar e media social
+   non devono viaggiare come base64 ripetuti. Introdurre anteprime/materiali
+   leggeri e storage oggetti con route cacheabile fuori dalla catch-all API.
+3. **P0 · Mobile:** eliminare l'overflow orizzontale osservato a 390 px in
+   `/gallery` (606 px di contenuto) e `/video` (418 px), quindi aggiungere smoke
+   test sulle viewport reali.
+4. **P0 · Misurazione prima dell'algoritmo:** registrare impression, posizione,
+   versione ranking, aperture, remix, pubblicazioni, errori e tempi; misurare
+   attivazione, D1/D7/D30 e qualità delle sessioni. Senza questi dati MUSA non
+   può imparare né essere giudicato.
+5. **P0 · Regola del contenuto pubblico:** allineare prodotto e Termini. Oggi
+   “Usa come modello” esiste, ma i Termini consentono agli altri solo di vedere.
+   Va scelta e salvata sullo snapshot una licenza adatta ai design (proposta
+   **CC BY 4.0** o **CC0**; MIT resta appropriata al software, non ai contenuti),
+   con lineage e regole per asset di terzi.
+6. **P1 · Affidabilità reale:** suite d'integrazione contro un DB di staging,
+   smoke produzione non mutanti, coverage iniziale e report dei test che passano
+   soltanto al secondo tentativo.
+7. **P1 · Editor sostenibile:** montare solo il pannello attivo e dividere i
+   moduli più grandi. Una tela vuota monta oggi circa 2.554 nodi DOM, 574 bottoni
+   e 195 immagini, anche se solo una piccola parte è visibile.
+8. **P1 · PWA prima degli store:** correggere touch/feed, aggiungere service
+   worker e offline minimo; solo dopo impacchettare con Capacitor. La tecnologia
+   lo permette: il limite attuale è la maturità mobile, non l'idea dell'app.
+9. **P1 · MUSA/Quest:** implementare il piano già preservato, ma dopo telemetria,
+   licenze e anti-frode. Gamification legata a creazione, apprendimento,
+   reputazione e opportunità; mai puro tempo trascorso.
+
+### Confine dell'autonomia
+
+**Posso realizzare autonomamente** patch e hardening, egress/storage nel codice,
+strumentazione analytics privacy-first, test, refactoring, mobile/PWA, MUSA V0,
+Quest, onboarding, portfolio/critica, workflow applicativi, documentazione,
+release e verifica CI/live.
+
+**Richiedono Marco** soltanto account o decisioni non delegabili: scelta finale
+della licenza dei contenuti pubblici e validazione legale; OAuth, SMTP, provider
+stock e Search Console; eventuale Stripe quando la beta gratuita finirà;
+credenziali/console di servizi esterni non già disponibili. Il codice può essere
+preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
+
+## 🔴 DA SISTEMARE SUBITO (bug/qualità)
+
+- **🟡 Audit dipendenze 23/7:** `npm audit --omit=dev` segnala **3 vulnerabilità
+  high** nel grafo runtime: patch Next disponibile (15.5.21) e due percorsi
+  legati a Sharp/libvips da valutare. La vecchia dicitura “0 vulnerabilità” è
+  quindi superata e non va più usata.
+- **🟡 Overflow mobile live:** Gallery e Studio Video superano la larghezza
+  della viewport a 390 px. Il desktop è curato, ma questo blocca una valutazione
+  UX alta e precede l'app store.
+- **🟡 Payload social troppo pesante:** le risposte pubbliche di Explore e
+  classifica ripetono avatar base64; pochi elementi producono già decine di KB.
+  Convertire gli avatar in URL/asset cacheabili.
+- **🟡 Egress dashboard:** la lista progetti legge ancora tutti i JSON per
+  slideshow e conteggio pagine. È il prossimo rubinetto Neon da chiudere.
+- **🟡 Termini/licenza remix:** rendere esplicita e tecnicamente persistente la
+  libertà di copia dei progetti pubblici, dopo decisione finale di Marco sulla
+  licenza e validazione legale.
 
 - **✅ FORME V2.1 — RIDISEGNATE E VERIFICATE (21/7)**: chiuso il difetto
   estetico delle 18 forme (#280). Eliminate le rosette-poligono a 144 lati;
@@ -38,11 +127,12 @@
   6×3, ispezionata visivamente prima del commit. Nessuna risorsa proprietaria
   o nuova dipendenza.
 
-## 📊 CRUSCOTTO STATO (19/7) — dove siamo, a colpo d'occhio
+## 📊 CRUSCOTTO STATO (23/7) — dove siamo, a colpo d'occhio
 
-**In una riga:** editor completo e **LIVE** su www.immaginia.com. Da chiudere:
-l'attivazione delle chiavi (M2), le magie AI (Fase 4), lo Studio Video verso
-CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
+**In una riga:** studio creativo ricco e **LIVE** su www.immaginia.com, con
+editor, modelli, social, supporto e Studio Video. Prima di inseguire il 10/10
+vanno chiusi sicurezza runtime, egress/media, mobile, telemetria e test reali.
+Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
 > sezione **Bordo**, ✅ menu ordine livelli Canva + scorciatoie Ctrl+]/[.
@@ -69,10 +159,11 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 > (chiavi OAuth Google/GitHub, SMTP) è pronto lato codice: step esatti in
 > **`LANCIO.md`**. Registrazione email+password + beta aperta = già pubblica.
 >
-> **AFFIDABILITÀ/SICUREZZA (21/7): ✅ baseline chiusa** — Next 15.5.20,
-> audit runtime 0 vulnerabilità, header HTTP, rate limit sugli endpoint account,
+> **AFFIDABILITÀ/SICUREZZA:** ✅ header HTTP, rate limit sugli endpoint account,
 > password nuove ≥8, email case-insensitive + indice univoco, migrazione Drizzle
-> idempotente, CI Auth deterministica, runner E2E streaming con timeout. Fix OCR
+> idempotente, CI Auth deterministica e runner E2E streaming con timeout. 🟡
+> L'audit del 23/7 ha però riaperto il gate dipendenze: Next 15.5.20 ha una patch
+> di sicurezza disponibile e il grafo Sharp/libvips espone advisory high. Fix OCR
 > CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
 > **CRONOLOGIA + GUIDE (21/7): ✅ irrobustite** — Undo/Redo ora elimina il ramo
 > futuro dopo una nuova modifica, deduplica gli snapshot, limita ogni pagina a
@@ -86,9 +177,10 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
 > elenchi duplicati da editor/sidebar/impostazioni; ordine DOM storico protetto
 > da contratto. Gate contratto 10/10 + UI 10/10; suite editor 270/270. Nessun
 > codice esterno viene eseguito: marketplace firmato/sandboxato resta estensione.
-> Audit conclusivo: override compatibile `@hono/node-server` 2.0.11 chiude il
-> path traversal Windows transitivo dell’SDK MCP; runtime **0 vulnerabilità**,
-> contratto MCP 15/15 e protocollo 19/19 invariati.
+> L'override compatibile `@hono/node-server` 2.0.11 ha chiuso il precedente path
+> traversal Windows transitivo dell’SDK MCP; contratto MCP 15/15 e protocollo
+> 19/19 sono rimasti invariati. Questo risultato storico non sostituisce il nuovo
+> audit runtime del 23/7.
 > **RECUPERO ERRORI (21/7): ✅** boundary applicativo + ultima rete globale,
 > Riprova/dashboard e report volontario privacy-first verso il ticketing; test
 > dedicato 10/10. Nessun URL completo, stack, token o contenuto progetto inviato.
@@ -111,12 +203,12 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   **utente medio che vuole giocare**, UI **clone di CapCut** (identica, non
   simile), leva = **valanga di effetti divertenti** (sottotitoli auto, blur,
   micro-effetti a milioni rubati da CapCut/OpenCut). Lentezza NON prioritaria.
-  Base timeline fatta. ✅ **FATTI (notte 21→22/7):** filtri colore per-clip
-  (8, stile CapCut), split al playhead, musica di sottofondo (mix in export),
-  muto per clip, dissolvenza (fade in/out). Tutti con anteprima realtime + baking
-  ffmpeg + test e2e (`test-video-fx` 22/22). ⬜ **Restano:** sottotitoli auto
-  (Whisper), transizioni tra clip, titoli/testo su video, velocità/slow-mo, e il
-  resto del parco-effetti. Piano onde 1-2-3 in `docs/STUDIO-VIDEO-PRO.md` §7.
+  Base timeline fatta. ✅ **FATTI:** filtri colore per-clip (8, stile CapCut),
+  split al playhead, musica di sottofondo, muto per clip, dissolvenza, testo/
+  titoli, duplicazione clip, applicazione filtro a tutte le clip e rotazione.
+  Tutti con anteprima realtime, baking ffmpeg e test E2E. ⬜ **Restano:**
+  sottotitoli auto (Whisper), transizioni tra clip, velocità/slow-mo e il resto
+  del parco-effetti. Piano onde 1-2-3 in `docs/STUDIO-VIDEO-PRO.md` §7.
   Motore attuale ffmpeg.wasm; migrazione a WebAV(MIT)+WebCodecs pianificata.
 - **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
   regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
@@ -132,8 +224,9 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   `test-svg-import` **10/10** (href SVG2 + xlink SVG1.1 + persistenza + esterna
   ok/ko). Se un SVG Canva
   reale dovesse ancora perdere immagini, serve quel file specifico per riprodurre.
-- **/admin**: fatto; restano grafico azioni-per-giorno, feedback "letti",
-  risposta via email dal pannello (dopo SMTP).
+- **/admin**: fatto, inclusi grafico azioni-per-giorno e stato “letto” dei
+  feedback. Resta la risposta email diretta dal pannello (dopo SMTP) e il polish
+  operativo/SLA.
 
 ### ⬜ PROSSIMI ED ESTENSIONI — backlog preservato
 - **Piano feature-mining (accettato)**: ✅ [P1] **Import PSD**, ✅ [P2] barcode,
@@ -160,7 +253,7 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   `setBackgroundImage` (marca `isPageBackground`, nei JSON_KEYS). Test
   `e2e/test-background.mjs` 11/11. ✅ **Home con ricerca dei formati** (22/7,
   [A6]).
-- **Font**: ✅ 79 famiglie (42 Google in più il 20/7, self-hostate fontsource).
+- **Font**: ✅ 91 famiglie self-hostate (79 iniziali + 12 aggiunte).
   Se un giorno servisse l'INTERO catalogo Google (centinaia), passare a
   caricamento lazy on-demand invece del bundle.
 - ✅ **AI Assistente "Come funziona" (FATTO 20/7, LIVE)**: pulsante flottante
@@ -172,21 +265,21 @@ CapCut e la piattaforma (Fase 5). Dashboard Fase 2 e polish editor Fase 3 ✅.
   (chat che crea/modifica il progetto), Gomma Magica V2 (MI-GAN), Livelli
   Magici V3 (SlimSAM), Upscale V2 (Real-ESRGAN). ✅ OCR V2 è già PaddleOCR;
   ✅ upscale attuale, runtime AI e Apri PDF non dipendono più da CDN.
-- **Dashboard — estensione restante**: ✅ card con badge formato + "1 di N",
-  cartella e filtro per tipo; ⬜ pagina Modelli navigabile con categorie e
-  ricerca (la striscia template e la vetrina landing sono già reali/dinamiche).
+- **Dashboard e Modelli**: ✅ card con badge formato + "1 di N", cartella e
+  filtro per tipo; ✅ pagina `/modelli` navigabile con categorie, ricerca,
+  pagine template/categoria e base SEO. 🟡 Restano indicizzazione da verificare
+  in Search Console e misurazione delle visite/attivazioni generate.
 - **🎨 PIPETTA / contagocce (Marco 20/7) — ✅ COMPLETA (20/7)**: bottone pipetta
   nel ColorPicker (fill/bordo/testo/draw/sfondo). Usa `window.EyeDropper` nativa
   (Chromium: preleva da tutto lo schermo); dove manca (Safari/Firefox) usa il
   **fallback "pesca dal canvas"** (editor.pickColorFromCanvas: campiona il pixel
   dal foglio). Funziona su OGNI browser. LIVE.
-- **Editor mancante**: testo alternativo + link su elemento (UI). Le
-  **scorciatoie** ci sono (ordine livelli Ctrl+]/[ +Alt, Ctrl+D duplica,
-  V/T/R/C/L strumenti, Alt+1 livelli) e sono mostrate nel menu tasto destro;
-  resta un pannello "?" che le elenchi tutte in un colpo.
-- **Fase 5 · Piattaforma**: Area Business, cronologia versioni, tema scuro,
-  Brand Kit (colori/font/loghi), Content-Planner-lite, Bulk Create da CSV,
-  fabbrica template n8n, PWA completa, collaborazione in tempo reale.
+- **Editor — piccoli mancanti**: ✅ testo alternativo e link su elemento;
+  ✅ pannello “?” con scorciatoie. Restano accessibilità completa da tastiera,
+  audit screen reader e alleggerimento del DOM/pannelli.
+- **Fase 5 · Piattaforma**: ✅ cronologia versioni, ✅ tema scuro, ✅ Brand Kit,
+  ✅ Bulk Create da CSV e ✅ collaborazione; restano Area Business evoluta,
+  Content-Planner-lite, workflow n8n della fabbrica template e PWA completa.
 - **M6 · Suite estesa**: Immaginia Code (mini-app da prompt), Siti web
   (pubblica un progetto), fotoritocco PRO (maschere/pennelli).
 - **🎯 LIBERTÀ DI RIUSO (pilastro identità, correzione Marco 22/7)**: un
@@ -1106,17 +1199,18 @@ UNICO (ogni clip uniformata: scale+pad, 30fps, H.264+AAC, tracce
 silenziose per i video muti, poi concat). Fotogramma e estrazione audio
 conservati. Tutto nel browser, zero upload.
 **🎯 OBIETTIVO DICHIARATO (Marco): livello CAPCUT** — plugin, sottotitoli
-ecc. Tabella di marcia V2.1+ (in ordine):
+ecc. Tabella di marcia V2.1+ aggiornata (in ordine):
 1. ⬜ SOTTOTITOLI: editor testi con tempi + burn-in nell'export (overlay
    PNG renderizzati da canvas → filtro overlay; niente drawtext/font
    server). Poi auto-sottotitoli con Whisper wasm (self-host, da valutare
    peso ~40MB).
 2. ⬜ TRANSIZIONI tra clip (xfade: dissolvenza, slide, wipe).
-3. ⬜ MUSICA di sottofondo (traccia audio con volume + amix).
-4. ⬜ FILTRI per clip (luminosità/contrasto/saturazione via eq, LUT).
-5. ⬜ SPLIT clip al playhead + duplicazione.
-6. ⬜ Testo/titoli animati sul video (da HyperFrames/OpenCut, MIT).
-QUANDO: V2.1 = prossimi giri video, intercalati con le altre richieste.
+3. ✅ MUSICA di sottofondo (traccia audio con volume + mix in export).
+4. ✅ FILTRI per clip + applicazione a tutte le clip.
+5. ✅ SPLIT al playhead + duplicazione + rotazione.
+6. ✅ Testo/titoli sul video; ⬜ evoluzione in titoli animati.
+7. ⬜ Velocità/slow motion e parco effetti/transizioni più profondo.
+QUANDO: il prossimo giro video segue i P0 di stabilità indicati dall'audit.
 
 ### 💻 IMMAGINIA CODE + 🌐 SITO WEB (open-design — VERIFICATO 18/7)
 nexu-io/open-design = **Apache 2.0 ✓ (codice riusabile)**, molto attivo
@@ -1152,7 +1246,7 @@ analisi 2026 (`docs/ANALISI-CANVA-2026.md`), e TUTTE le richieste di Marco in
 chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
 
 ### Editor (→ Fase 3)
-- 🔴 RECUPERATO **Menu tasto destro completo** (richiesta di Marco 17/7):
+- ✅ **Menu tasto destro completo** (richiesta di Marco 17/7):
   Copia/Incolla/Duplica/Elimina con scorciatoie · Livello · Allinea alla
   pagina · Raggruppa/Blocca · **Copia/Incolla stile** · **Imposta immagine
   come sfondo** · **Applica colori alle pagine** · Informazioni · tasto
@@ -1160,8 +1254,9 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
 - ✅ FATTO (22/7) **Testo alternativo** (accessibilità) e **Link su elemento** —
   sezione «Link e accessibilità» nel pannello proprietà (linkData + altText,
   serializzati). Test e2e/test-link-alt.mjs 6/6.
-- Scorciatoie tastiera complete + pannello "?" che le mostra
-- Skeleton/empty state/onboarding 30s/coach mark (già in Fase 3)
+- ✅ Scorciatoie tastiera complete + pannello "?" che le mostra.
+- ✅ Skeleton/empty state/onboarding 30s/coach mark.
+- 🟡 Restano audit accessibilità completo e montaggio lazy dei pannelli.
 
 ### Dashboard e contenuti (→ Fase 2)
 - ✅ Cestino con ripristino · Star/preferiti · selezione multipla griglia/lista
@@ -1183,10 +1278,8 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
   (chat che crea/modifica il progetto). Grande, dopo le magie base.
 
 ### Piattaforma (→ Fase 5)
-- Area Business · cronologia · tema scuro · Content-Planner-lite · Bulk
-  Create (già tracciati)
-- 🔴 RECUPERATO **Brand Kit** (colori/font/loghi del marchio, dall'audit:
-  "❌ niente Brand Kit") — mattone anche per la fabbrica template #74
+- ✅ Cronologia · ✅ tema scuro · ✅ Bulk Create · ✅ Brand Kit.
+- ⬜ Area Business evoluta · ⬜ Content-Planner-lite · ⬜ PWA completa.
 - ✅ FATTO (22/7, [A8]) **Più sorgenti immagini gratuite** — Pexels + Pixabay
   in `/api/images` (proxy firmato per il canvas). 🔑 restano le 2 chiavi su Vercel.
 - 🔴 RECUPERATO **Avnac-Studio da ispezionare** (MIT, clonato in

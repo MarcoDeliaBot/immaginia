@@ -1,10 +1,94 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 22 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 23 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+## Audit integrale 23/7 — nuova fotografia e ordine di lavoro
+
+Marco ha chiesto di rileggere tutto dopo gli ultimi lavori, senza perdere idee.
+Riletti repository, cronologia, schema, API, test, configurazione, documenti e
+prodotto live. Il branch locale è stato riallineato a `origin/main`; il commit
+live verificato è `4f631f9`, uguale al remoto. L'ultima GitHub Action completa
+(check + E2E) è verde e `/api/health` risponde con database `ok`.
+
+**Inventario reale:** oltre 900 file tracciati, circa 112 mila righe applicative,
+più di 10 mila righe E2E, 32 dizionari completi e oltre 1.200 chiavi i18n. La
+copertura funzionale è eccezionale per una beta, ma alcuni moduli sono molto
+grandi (`use-editor` ~4k righe; social API e pannelli proprietà ~1,5k+) e il
+debito di tipo resta visibile (281 `as any`, 45 `@ts-ignore`, 48 eccezioni
+lint). La CI è ampia, ma una parte importante dei test usa API simulate:
+manca ancora una vera suite d'integrazione contro DB di staging e non esiste una
+baseline di coverage.
+
+**Audit live desktop/mobile:** landing e `/modelli` sono coerenti e curate;
+Gallery, Video, pagine legali e API pubbliche rispondono. A 390 px `/gallery`
+ha però 606 px di larghezza contenuto e `/video` 418 px: overflow orizzontale
+reale da correggere prima di chiamare il prodotto “app-ready”. L'editor vuoto
+monta circa 2.554 nodi DOM, 574 bottoni e 195 immagini benché soltanto una
+piccola parte sia visibile: i 22 pannelli vanno montati su richiesta.
+
+**Sicurezza — correzione importante alla memoria storica:** il 23/7
+`npm audit --omit=dev` riporta **3 high** nel grafo runtime. Per Next 15.5.20
+esiste la patch 15.5.21; gli altri percorsi riguardano Sharp/libvips transitivo
+e vanno valutati perché il grafo attuale non propone una correzione. Restano
+positivi header, auth, bcrypt/JWT, rate limit account, proxy immagini firmato e
+CI; mancano però CSP, rate limit distribuito per serverless, 2FA e applicazione
+forte dell'età minima. Le precedenti righe “0 vulnerabilità” descrivono audit
+storici, non lo stato attuale.
+
+**Scalabilità:** i due fix egress sottostanti sono corretti. Il rubinetto più
+grande rimasto è la dashboard, che legge ancora il JSON di tutti i progetti per
+slideshow e numero pagine. Inoltre Explore/classifica social ripetono avatar
+base64: con soli cinque risultati Explore supera già ~50 KB e la classifica
+~77 KB. Media, avatar e anteprime devono diventare URL cacheabili su storage
+oggetti; la route immagini va separata dalla catch-all `force-dynamic`.
+
+**Crescita/social:** S1-S4 sono vere e live, ma l'algoritmo attuale ordina ancora
+principalmente per like grezzi. Non esiste telemetria di impression/posizione/
+versione ranking né un funnel affidabile di attivazione e retention. Prima di
+MUSA e Quest costruire S5.0: impression, aperture, creazioni, pubblicazioni,
+remix, errori/tempi e coorti D1/D7/D30. Senza questo strato un algoritmo “più
+forte di TikTok” sarebbe una dichiarazione non verificabile.
+
+**Licenza pubblica:** il prodotto offre “Usa come modello”, ma i Termini live
+oggi autorizzano gli altri soltanto a vedere i contenuti pubblici. Questo
+contraddice la decisione di Marco “pubblico = copiabile”. Serve decisione finale
+CC BY 4.0 oppure CC0 (MIT è pensata per il software), licenza salvata sullo
+snapshot, lineage e regole per asset terzi; poi aggiornamento legale.
+
+**Valutazione nuova:** visione 9,0 · ampiezza 9,0 · UX 7,4 · architettura 7,0 ·
+codice 7,2 · test 7,8 · sicurezza 5,8 · scalabilità 5,5 · commerciale 6,2 ·
+mobile/PWA 4,8. Totale sintetico **7,0/10**. Non è una bocciatura: il potenziale
+è alto, ma il 10/10 richiede prove di affidabilità e crescita, non altre etichette.
+
+**Ordine operativo aggiornato (idee preservate, nessuna cancellata):**
+
+1. P0 patch sicurezza e nuovo audit.
+2. P0 dashboard/Neon + avatar/media/storage.
+3. P0 overflow mobile Gallery/Video + smoke 390 px.
+4. P0 telemetria prodotto S5.0.
+5. P0 decisione licenza/remix e allineamento Termini.
+6. P1 staging DB, coverage e flaky visibility.
+7. P1 lazy-mount pannelli e divisione dei moduli giganti.
+8. P1 PWA completa/touch; poi Capacitor e store.
+9. P1 MUSA V0 + Quest, quindi challenge, portfolio/critica, gig e opportunità.
+
+**Autonomia:** l'agente può implementare, testare e pubblicare tutti i punti
+tecnici sopra. Marco serve solo per scelta licenza/validazione legale, account e
+chiavi esterne (OAuth, SMTP, stock, Search Console; Stripe più avanti, se e
+quando la beta smetterà di essere gratuita). In questo blocco è stata aggiornata
+soltanto la documentazione/roadmap: nessun codice prodotto è stato modificato.
+
+**Documenti riallineati:** `ROADMAP.md` v3, `docs/STATO.html` e il vecchio
+`docs/immaginia-roadmap.html` (ora archivio che reindirizza allo stato corrente).
+Vista STATO verificata con browser headless a 390 px: 10 aree, 8 passi, nessun
+overflow. Gate locali dopo `npm ci`: typecheck verde, ESLint verde e build Next
+verde (resta il warning già noto di `transformers.web.js` su `import.meta`).
+`npm audit --omit=dev` conferma 3 high/0 critical: il comando termina 1 proprio
+perché gli advisory sono aperti, ed è registrato come debito P0.
 
 ## 🔻 Egress Neon #2: `.returning()` non ritira più il disegno (22/7)
 Rubinetto grosso e SICURO (nessun cambio di feature): l'autosave dell'editor è
