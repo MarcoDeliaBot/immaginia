@@ -193,6 +193,12 @@ export const fonts = [
   "Alegreya", "Vollkorn", "Domine",
   "Heebo", "Assistant", "Saira",
   "IBM Plex Mono", "Inconsolata",
+  // Ondata #F4 (Marco 23/7): +16 famiglie OFL, self-hostate via fontsource.
+  "Overpass", "Public Sans", "Albert Sans", "Be Vietnam Pro",
+  "Schibsted Grotesk", "Instrument Sans",
+  "Frank Ruhl Libre", "Gelasio", "Piazzolla",
+  "Chewy", "Luckiest Guy", "Concert One", "Rowdies",
+  "Marck Script", "Gochi Hand", "Fira Code",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",
@@ -424,7 +430,7 @@ export interface Editor {
   addChart: (
     type: import("@/features/editor/utils/charts").ChartType,
     data: import("@/features/editor/utils/charts").ChartData,
-  ) => void;
+  ) => Promise<void>;
   setImageFrame: (name: import("@/features/editor/utils/frames").FrameName) => void;
   getImageFrame: () => import("@/features/editor/utils/frames").FrameName;
   setImageRound: (pct: number) => void;

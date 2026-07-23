@@ -37,7 +37,10 @@ import {
   makeGuide,
 } from "@/features/editor/utils/grid-guides";
 import { applyLockProps, isLocked } from "@/features/editor/utils/lock";
-import { buildChart, ChartData, ChartType } from "@/features/editor/utils/charts";
+// I grafici (charts.ts, ~270 righe) servono solo all'azione "aggiungi grafico":
+// import dinamico, così escono dal bundle iniziale dell'editor. I tipi restano
+// import-only (costo zero a runtime). Marco 23/7.
+import type { ChartData, ChartType } from "@/features/editor/utils/charts";
 import {
   PageState,
   MAX_PAGES,
@@ -101,6 +104,11 @@ import {
   getStyledLineColor,
   rebuildImageFilters,
 } from "@/features/editor/utils/editor-object-helpers";
+import {
+  alignObjects as alignObjectsUtil,
+  distributeObjects as distributeObjectsUtil,
+  type AlignDir,
+} from "@/features/editor/utils/align-distribute";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -1006,103 +1014,13 @@ const buildEditor = ({
   };
 
   // ── Allinea & distribuisci (#56) ─────────────────────────────────────────
-  const alignObjects = (
-    dir: "left" | "centerH" | "right" | "top" | "middleV" | "bottom",
-  ) => {
-    const objs = canvas.getActiveObjects().filter((o) => !isGuide(o));
-    if (!objs.length) return;
-    const ws = getWorkspace();
-    if (!ws) return;
+  // Allineamento/distribuzione estratti in utils/align-distribute.ts (Marco
+  // 23/7). Qui restano i wrapper che iniettano canvas/getWorkspace/save.
+  const alignObjects = (dir: AlignDir) =>
+    alignObjectsUtil(canvas, getWorkspace, save, dir);
 
-    canvas.discardActiveObject();
-
-    const items = objs.map((o) => ({
-      o,
-      r: o.getBoundingRect(true, true),
-    }));
-
-    // 1 elemento → rispetto al foglio · più elementi → tra loro
-    let ref: { left: number; top: number; width: number; height: number };
-    if (items.length === 1) {
-      ref = {
-        left: ws.left ?? 0,
-        top: ws.top ?? 0,
-        width: ws.width ?? 0,
-        height: ws.height ?? 0,
-      };
-    } else {
-      const l = Math.min(...items.map(({ r }) => r.left));
-      const t = Math.min(...items.map(({ r }) => r.top));
-      const rgt = Math.max(...items.map(({ r }) => r.left + r.width));
-      const btm = Math.max(...items.map(({ r }) => r.top + r.height));
-      ref = { left: l, top: t, width: rgt - l, height: btm - t };
-    }
-
-    items.forEach(({ o, r }) => {
-      let dx = 0;
-      let dy = 0;
-      switch (dir) {
-        case "left": dx = ref.left - r.left; break;
-        case "centerH": dx = ref.left + ref.width / 2 - (r.left + r.width / 2); break;
-        case "right": dx = ref.left + ref.width - (r.left + r.width); break;
-        case "top": dy = ref.top - r.top; break;
-        case "middleV": dy = ref.top + ref.height / 2 - (r.top + r.height / 2); break;
-        case "bottom": dy = ref.top + ref.height - (r.top + r.height); break;
-      }
-      o.set({ left: (o.left ?? 0) + dx, top: (o.top ?? 0) + dy });
-      o.setCoords();
-    });
-
-    if (objs.length === 1) {
-      canvas.setActiveObject(objs[0]);
-    } else {
-      const sel = new fabric.ActiveSelection(objs, { canvas });
-      canvas.setActiveObject(sel);
-    }
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const distributeObjects = (axis: "h" | "v") => {
-    const objs = canvas.getActiveObjects().filter((o) => !isGuide(o));
-    if (objs.length < 3) return;
-
-    canvas.discardActiveObject();
-
-    const items = objs
-      .map((o) => ({ o, r: o.getBoundingRect(true, true) }))
-      .sort((a, b) => (axis === "h" ? a.r.left - b.r.left : a.r.top - b.r.top));
-
-    const first = items[0];
-    const last = items[items.length - 1];
-
-    if (axis === "h") {
-      const span = last.r.left + last.r.width - first.r.left;
-      const total = items.reduce((s, { r }) => s + r.width, 0);
-      const gap = (span - total) / (items.length - 1);
-      let cursor = first.r.left + first.r.width + gap;
-      items.slice(1, -1).forEach(({ o, r }) => {
-        o.set({ left: (o.left ?? 0) + (cursor - r.left) });
-        o.setCoords();
-        cursor += r.width + gap;
-      });
-    } else {
-      const span = last.r.top + last.r.height - first.r.top;
-      const total = items.reduce((s, { r }) => s + r.height, 0);
-      const gap = (span - total) / (items.length - 1);
-      let cursor = first.r.top + first.r.height + gap;
-      items.slice(1, -1).forEach(({ o, r }) => {
-        o.set({ top: (o.top ?? 0) + (cursor - r.top) });
-        o.setCoords();
-        cursor += r.height + gap;
-      });
-    }
-
-    const sel = new fabric.ActiveSelection(objs, { canvas });
-    canvas.setActiveObject(sel);
-    canvas.requestRenderAll();
-    save();
-  };
+  const distributeObjects = (axis: "h" | "v") =>
+    distributeObjectsUtil(canvas, save, axis);
 
   const executeCommands = (batch: EditorCommandBatch) =>
     executeEditorCommands(
@@ -1408,7 +1326,8 @@ const buildEditor = ({
     getTextCurve: () => readCurve(selectedObjects[0]),
     savePngTransparent,
     // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
-    addChart: (type: ChartType, data: ChartData) => {
+    addChart: async (type: ChartType, data: ChartData) => {
+      const { buildChart } = await import("@/features/editor/utils/charts");
       const group = buildChart(type, data);
       if (!group) return;
       const ws = getWorkspace();

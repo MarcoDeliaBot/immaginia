@@ -204,3 +204,39 @@
 @import "@fontsource/ibm-plex-mono/700.css";
 @import "@fontsource/inconsolata/400.css";
 @import "@fontsource/inconsolata/700.css";
+
+/* ── Ondata #F4 (Marco 23/7): +16 famiglie OFL. Sans moderni, serif da lettura,
+   display d'impatto, script e mono. ── */
+/* Sans moderni (400 + 700) */
+@import "@fontsource/overpass/400.css";
+@import "@fontsource/overpass/700.css";
+@import "@fontsource/public-sans/400.css";
+@import "@fontsource/public-sans/700.css";
+@import "@fontsource/albert-sans/400.css";
+@import "@fontsource/albert-sans/700.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/schibsted-grotesk/400.css";
+@import "@fontsource/schibsted-grotesk/700.css";
+@import "@fontsource/instrument-sans/400.css";
+@import "@fontsource/instrument-sans/700.css";
+/* Serif da lettura (400 + 700) */
+@import "@fontsource/frank-ruhl-libre/400.css";
+@import "@fontsource/frank-ruhl-libre/700.css";
+@import "@fontsource/gelasio/400.css";
+@import "@fontsource/gelasio/700.css";
+@import "@fontsource/piazzolla/400.css";
+@import "@fontsource/piazzolla/700.css";
+/* Display d'impatto (peso singolo) */
+@import "@fontsource/chewy/400.css";
+@import "@fontsource/luckiest-guy/400.css";
+@import "@fontsource/concert-one/400.css";
+/* Display con bold */
+@import "@fontsource/rowdies/400.css";
+@import "@fontsource/rowdies/700.css";
+/* Script / handwriting (peso singolo) */
+@import "@fontsource/marck-script/400.css";
+@import "@fontsource/gochi-hand/400.css";
+/* Monospazio (400 + 700) */
+@import "@fontsource/fira-code/400.css";
+@import "@fontsource/fira-code/700.css";
