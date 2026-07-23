@@ -1,10 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { unstable_cache } from "next/cache";
+import { desc, eq } from "drizzle-orm";
 
+import { db } from "@/db/drizzle";
+import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
 const ROADMAP_VERSION = "2026.07.23-6";
 const UPDATED_AT = "23 luglio 2026";
+
+// ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
+// Un admin promuove un ticket (di norma un "suggerimento") impostando
+// roadmapPublic=true dal pannello admin; qui mostriamo SOLO il subject approvato
+// e lo stato, mai l'utente. Resiliente: DB muto / colonne non ancora migrate →
+// lista vuota (mai crash della pagina). Cache 60s. Regole voto/moderazione: TBD.
+type RoadmapRequest = { subject: string; status: string };
+
+const getRoadmapRequests = unstable_cache(
+  async (): Promise<RoadmapRequest[]> => {
+    try {
+      const rows = await db
+        .select({ subject: tickets.subject, status: tickets.roadmapStatus })
+        .from(tickets)
+        .where(eq(tickets.roadmapPublic, true))
+        .orderBy(desc(tickets.updatedAt))
+        .limit(12);
+      return rows.map((r) => ({
+        subject: r.subject,
+        status: r.status ?? "proposto",
+      }));
+    } catch {
+      return [];
+    }
+  },
+  ["public-roadmap-requests-v1"],
+  { revalidate: 60, tags: ["roadmap-requests"] },
+);
+
+const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
+  proposto: { label: "Proposto", className: "border-violet-700 bg-violet-950 text-violet-200" },
+  "in-arrivo": { label: "In arrivo", className: "border-amber-700 bg-amber-950 text-amber-200" },
+  fatto: { label: "Fatto", className: "border-emerald-700 bg-emerald-950 text-emerald-200" },
+};
 
 const delivered = [
   "Editor multipagina e rimozione sfondo BiRefNet 512 verificata nel browser",
@@ -78,7 +116,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function PublicRoadmapPage() {
+export default async function PublicRoadmapPage() {
+  const requests = await getRoadmapRequests();
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
   const revisionUrl = fullRevision
@@ -209,6 +248,49 @@ export default function PublicRoadmapPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="pb-14 sm:pb-20" data-testid="roadmap-user-requests">
+          <div className="max-w-3xl">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-emerald-300">
+              Dai vostri ticket
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Richiesto dai nostri utenti
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-300">
+              Le richieste che approviamo dai vostri ticket entrano qui. È un
+              primo prototipo: presto potrete anche votare le idee.
+            </p>
+          </div>
+
+          {requests.length > 0 ? (
+            <ul className="mt-8 grid gap-3 md:grid-cols-2">
+              {requests.map((req, index) => {
+                const badge = REQUEST_BADGE[req.status] ?? REQUEST_BADGE.proposto;
+                return (
+                  <li
+                    key={`${index}-${req.subject}`}
+                    className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-[#171a21] p-5"
+                  >
+                    <span className="text-[16px] leading-7 text-slate-200">
+                      {req.subject}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-bold ${badge.className}`}
+                    >
+                      {badge.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mt-8 rounded-2xl border border-dashed border-white/15 bg-white/5 p-6 text-[16px] leading-7 text-slate-400">
+              Ancora nessuna richiesta approvata da mostrare. Inviaci un ticket
+              con il tuo suggerimento: quelli che promuoviamo compariranno qui.
+            </p>
+          )}
         </section>
 
         <footer className="border-t border-white/10 py-8 text-[15px] leading-7 text-slate-400">

@@ -1,29 +1,8 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
-import { AiSidebar } from "@/features/editor/components/ai-sidebar";
-import { BackgroundSidebar } from "@/features/editor/components/background-sidebar";
-import { DrawSidebar } from "@/features/editor/components/draw-sidebar";
-import { FillColorSidebar } from "@/features/editor/components/fill-color-sidebar";
-import { FilterSidebar } from "@/features/editor/components/filter-sidebar";
-import { FontSidebar } from "@/features/editor/components/font-sidebar";
-import { FrameSidebar } from "@/features/editor/components/frame-sidebar";
-import { ImageSidebar } from "@/features/editor/components/image-sidebar";
-import { LayersSidebar } from "@/features/editor/components/layers-sidebar";
-import { MagicEraserSidebar } from "@/features/editor/components/magic-eraser-sidebar";
-import { MagicLayersSidebar } from "@/features/editor/components/magic-layers-sidebar";
-import { OpacitySidebar } from "@/features/editor/components/opacity-sidebar";
-import { QrSidebar } from "@/features/editor/components/qr-sidebar";
-import { RemoveBgSidebar } from "@/features/editor/components/remove-bg-sidebar";
-import { SettingsSidebar } from "@/features/editor/components/settings-sidebar";
-import { ShapeSidebar } from "@/features/editor/components/shape-sidebar";
-import { StickerSidebar } from "@/features/editor/components/sticker-sidebar";
-import { StrokeColorSidebar } from "@/features/editor/components/stroke-color-sidebar";
-import { StrokeWidthSidebar } from "@/features/editor/components/stroke-width-sidebar";
-import { StylesSidebar } from "@/features/editor/components/styles-sidebar";
-import { TemplateSidebar } from "@/features/editor/components/template-sidebar";
-import { TextSidebar } from "@/features/editor/components/text-sidebar";
 import type { ActiveTool, Editor } from "@/features/editor/types";
 import {
   EDITOR_PANEL_PLUGIN_IDS,
@@ -36,29 +15,95 @@ export interface EditorToolPanelProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
+// Skeleton mostrato per la frazione di secondo in cui il chunk del pannello si
+// carica alla PRIMA apertura (poi resta in cache del browser).
+const PanelSkeleton = () => (
+  <aside className="relative z-[40] flex h-full w-[360px] flex-col border-r bg-white">
+    <div className="animate-pulse space-y-3 p-4">
+      <div className="h-5 w-1/2 rounded bg-muted" />
+      <div className="h-16 rounded bg-muted" />
+      <div className="h-16 rounded bg-muted" />
+      <div className="h-16 rounded bg-muted" />
+    </div>
+  </aside>
+);
+
+// EGRESS/BUNDLE (Marco 23/7): i 22 pannelli non vengono più importati tutti nel
+// chunk iniziale dell'editor (First Load JS ~813 kB). Ognuno diventa un chunk
+// lazy caricato SOLO quando apri quello strumento — riduce il bundle d'ingresso.
+// ssr:false perché l'editor è comunque client-only.
+const lazy = (
+  loader: () => Promise<ComponentType<EditorToolPanelProps>>,
+): ComponentType<EditorToolPanelProps> =>
+  dynamic(loader, { ssr: false, loading: () => <PanelSkeleton /> });
+
 const EDITOR_PANEL_COMPONENTS = {
-  templates: TemplateSidebar,
-  images: ImageSidebar,
-  background: BackgroundSidebar,
-  text: TextSidebar,
-  shapes: ShapeSidebar,
-  styles: StylesSidebar,
-  frames: FrameSidebar,
-  stickers: StickerSidebar,
-  draw: DrawSidebar,
-  layers: LayersSidebar,
-  qr: QrSidebar,
-  ai: AiSidebar,
-  settings: SettingsSidebar,
-  fill: FillColorSidebar,
-  "stroke-color": StrokeColorSidebar,
-  "stroke-width": StrokeWidthSidebar,
-  font: FontSidebar,
-  opacity: OpacitySidebar,
-  filter: FilterSidebar,
-  "remove-bg": RemoveBgSidebar,
-  "magic-layers": MagicLayersSidebar,
-  "magic-eraser": MagicEraserSidebar,
+  templates: lazy(() =>
+    import("@/features/editor/components/template-sidebar").then((m) => m.TemplateSidebar),
+  ),
+  images: lazy(() =>
+    import("@/features/editor/components/image-sidebar").then((m) => m.ImageSidebar),
+  ),
+  background: lazy(() =>
+    import("@/features/editor/components/background-sidebar").then((m) => m.BackgroundSidebar),
+  ),
+  text: lazy(() =>
+    import("@/features/editor/components/text-sidebar").then((m) => m.TextSidebar),
+  ),
+  shapes: lazy(() =>
+    import("@/features/editor/components/shape-sidebar").then((m) => m.ShapeSidebar),
+  ),
+  styles: lazy(() =>
+    import("@/features/editor/components/styles-sidebar").then((m) => m.StylesSidebar),
+  ),
+  frames: lazy(() =>
+    import("@/features/editor/components/frame-sidebar").then((m) => m.FrameSidebar),
+  ),
+  stickers: lazy(() =>
+    import("@/features/editor/components/sticker-sidebar").then((m) => m.StickerSidebar),
+  ),
+  draw: lazy(() =>
+    import("@/features/editor/components/draw-sidebar").then((m) => m.DrawSidebar),
+  ),
+  layers: lazy(() =>
+    import("@/features/editor/components/layers-sidebar").then((m) => m.LayersSidebar),
+  ),
+  qr: lazy(() =>
+    import("@/features/editor/components/qr-sidebar").then((m) => m.QrSidebar),
+  ),
+  ai: lazy(() =>
+    import("@/features/editor/components/ai-sidebar").then((m) => m.AiSidebar),
+  ),
+  settings: lazy(() =>
+    import("@/features/editor/components/settings-sidebar").then((m) => m.SettingsSidebar),
+  ),
+  fill: lazy(() =>
+    import("@/features/editor/components/fill-color-sidebar").then((m) => m.FillColorSidebar),
+  ),
+  "stroke-color": lazy(() =>
+    import("@/features/editor/components/stroke-color-sidebar").then((m) => m.StrokeColorSidebar),
+  ),
+  "stroke-width": lazy(() =>
+    import("@/features/editor/components/stroke-width-sidebar").then((m) => m.StrokeWidthSidebar),
+  ),
+  font: lazy(() =>
+    import("@/features/editor/components/font-sidebar").then((m) => m.FontSidebar),
+  ),
+  opacity: lazy(() =>
+    import("@/features/editor/components/opacity-sidebar").then((m) => m.OpacitySidebar),
+  ),
+  filter: lazy(() =>
+    import("@/features/editor/components/filter-sidebar").then((m) => m.FilterSidebar),
+  ),
+  "remove-bg": lazy(() =>
+    import("@/features/editor/components/remove-bg-sidebar").then((m) => m.RemoveBgSidebar),
+  ),
+  "magic-layers": lazy(() =>
+    import("@/features/editor/components/magic-layers-sidebar").then((m) => m.MagicLayersSidebar),
+  ),
+  "magic-eraser": lazy(() =>
+    import("@/features/editor/components/magic-eraser-sidebar").then((m) => m.MagicEraserSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {

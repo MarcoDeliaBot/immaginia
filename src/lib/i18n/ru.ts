@@ -1345,4 +1345,9 @@ export const ru: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Отправка email пока не настроена. Повторите попытку позже.",
   "font.search": "Поиск шрифтов",
   "font.noResults": "Шрифты не найдены",
+  "font.favorites": "Избранное",
+  "font.recents": "Недавние",
+  "font.all": "Все шрифты",
+  "font.favorite": "В избранное",
+  "font.unfavorite": "Убрать из избранного",
 };

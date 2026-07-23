@@ -1348,4 +1348,9 @@ export const uk: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Надсилання листів ще не налаштоване. Спробуйте пізніше.",
   "font.search": "Пошук шрифтів",
   "font.noResults": "Шрифти не знайдено",
+  "font.favorites": "Обране",
+  "font.recents": "Нещодавні",
+  "font.all": "Усі шрифти",
+  "font.favorite": "До обраного",
+  "font.unfavorite": "Прибрати з обраного",
 };

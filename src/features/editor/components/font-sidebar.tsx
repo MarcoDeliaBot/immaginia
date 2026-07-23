@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Search } from "lucide-react";
+import { type MouseEvent, useCallback, useEffect, useState } from "react";
+import { Search, Star } from "lucide-react";
 
 import {
   ActiveTool,
@@ -23,6 +23,22 @@ interface FontSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
 
+// Preferiti + Recenti (Marco 23/7): persistiti in localStorage. I preferiti li
+// aggiungi con la stellina; i recenti si popolano quando applichi un font.
+const FAV_KEY = "imm-font-favorites";
+const RECENT_KEY = "imm-font-recents";
+const RECENT_MAX = 6;
+
+const readList = (key: string): string[] => {
+  try {
+    const raw = localStorage.getItem(key);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter((x) => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
 export const FontSidebar = ({
   editor,
   activeTool,
@@ -30,18 +46,98 @@ export const FontSidebar = ({
 }: FontSidebarProps) => {
   const { t } = useI18n();
   const value = editor?.getActiveFontFamily();
-  // Ricerca font (Marco 23/7): con 90+ famiglie scorrere era lungo. Filtro
-  // live per sottostringa, accent-insensitive.
   const [query, setQuery] = useState("");
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [recents, setRecents] = useState<string[]>([]);
 
-  const onClose = () => {
-    onChangeActiveTool("select");
-  };
+  useEffect(() => {
+    setFavorites(readList(FAV_KEY));
+    setRecents(readList(RECENT_KEY));
+  }, []);
+
+  const onClose = () => onChangeActiveTool("select");
 
   const norm = (s: string) =>
     s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   const q = norm(query.trim());
-  const visibleFonts = q ? fonts.filter((font) => norm(font).includes(q)) : fonts;
+  const visibleFonts = q ? fonts.filter((f) => norm(f).includes(q)) : fonts;
+
+  const pick = useCallback(
+    (font: string) => {
+      editor?.changeFontFamily(font);
+      setRecents((prev) => {
+        const next = [font, ...prev.filter((f) => f !== font)].slice(0, RECENT_MAX);
+        try {
+          localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [editor],
+  );
+
+  const toggleFav = useCallback(
+    (font: string, e: MouseEvent) => {
+      e.stopPropagation();
+      setFavorites((prev) => {
+        const next = prev.includes(font)
+          ? prev.filter((f) => f !== font)
+          : [font, ...prev];
+        try {
+          localStorage.setItem(FAV_KEY, JSON.stringify(next));
+        } catch {}
+        return next;
+      });
+    },
+    [],
+  );
+
+  const row = (font: string, prefix: string) => {
+    const isFav = favorites.includes(font);
+    return (
+      <div key={`${prefix}-${font}`} className="relative">
+        <Button
+          variant="secondary"
+          size="lg"
+          className={cn(
+            "w-full h-16 justify-start text-left pr-11",
+            value === font && "border-2 border-primary",
+          )}
+          style={{ fontFamily: font, fontSize: "16px", padding: "8px 16px" }}
+          onClick={() => pick(font)}
+        >
+          {font}
+        </Button>
+        <button
+          type="button"
+          aria-label={isFav ? t("font.unfavorite") : t("font.favorite")}
+          data-testid={`font-fav-${font}`}
+          onClick={(e) => toggleFav(font, e)}
+          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted-foreground transition hover:bg-black/5"
+        >
+          <Star className={cn("size-4", isFav && "fill-yellow-400 text-yellow-400")} />
+        </button>
+      </div>
+    );
+  };
+
+  const label = (text: string, extra?: string) => (
+    <p
+      className={cn(
+        "px-1 pb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground",
+        extra,
+      )}
+    >
+      {text}
+    </p>
+  );
+
+  // Preferiti/recenti solo quando NON stai cercando.
+  const favFonts = favorites.filter((f) => fonts.includes(f));
+  const recentFonts = recents.filter(
+    (f) => fonts.includes(f) && !favFonts.includes(f),
+  );
+  const hasTop = !q && (favFonts.length > 0 || recentFonts.length > 0);
 
   return (
     <aside
@@ -69,25 +165,20 @@ export const FontSidebar = ({
       </div>
       <ScrollArea>
         <div className="p-4 space-y-1 border-b">
-          {visibleFonts.map((font) => (
-            <Button
-              key={font}
-              variant="secondary"
-              size="lg"
-              className={cn(
-                "w-full h-16 justify-start text-left",
-                value === font && "border-2 border-primary",
-              )}
-              style={{
-                fontFamily: font,
-                fontSize: "16px",
-                padding: "8px 16px"
-              }}
-              onClick={() => editor?.changeFontFamily(font)}
-            >
-              {font}
-            </Button>
-          ))}
+          {!q && favFonts.length > 0 && (
+            <>
+              {label(t("font.favorites"), "pt-1")}
+              {favFonts.map((f) => row(f, "fav"))}
+            </>
+          )}
+          {!q && recentFonts.length > 0 && (
+            <>
+              {label(t("font.recents"), "pt-3")}
+              {recentFonts.map((f) => row(f, "recent"))}
+            </>
+          )}
+          {hasTop && label(t("font.all"), "pt-3")}
+          {visibleFonts.map((f) => row(f, "all"))}
           {visibleFonts.length === 0 && (
             <p className="py-6 text-center text-sm text-muted-foreground">
               {t("font.noResults")}

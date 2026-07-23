@@ -1348,4 +1348,9 @@ export const bg: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Изпращането на имейли още не е настроено. Опитайте по-късно.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

@@ -1348,4 +1348,9 @@ export const it: Record<TranslationKey, string> = {
   "account.email.notConfigured": "L’invio email non è ancora configurato. Riprova più tardi.",
   "font.search": "Cerca un font",
   "font.noResults": "Nessun font trovato",
+  "font.favorites": "Preferiti",
+  "font.recents": "Recenti",
+  "font.all": "Tutti i font",
+  "font.favorite": "Aggiungi ai preferiti",
+  "font.unfavorite": "Togli dai preferiti",
 };

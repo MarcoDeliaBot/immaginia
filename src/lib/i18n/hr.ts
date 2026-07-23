@@ -1348,4 +1348,9 @@ export const hr: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Slanje e-pošte još nije postavljeno. Pokušaj ponovno kasnije.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

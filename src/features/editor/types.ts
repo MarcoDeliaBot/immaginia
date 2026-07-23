@@ -182,6 +182,10 @@ export const fonts = [
   "Sora", "Figtree", "Urbanist", "Hanken Grotesk", "Onest",
   // Display / scrittura a mano
   "Syne", "Kalam",
+  // Nuove famiglie Google gratuite (Marco 23/7)
+  "Nunito Sans", "Mulish", "Karla", "Libre Franklin", "Cabin",
+  "Titillium Web", "Exo 2", "Archivo", "Red Hat Display", "Chivo",
+  "Comfortaa", "Baloo 2", "Cinzel", "Marcellus", "Fjalla One", "Zilla Slab",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",

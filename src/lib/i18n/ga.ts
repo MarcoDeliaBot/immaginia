@@ -1348,4 +1348,9 @@ export const ga: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Níl seoladh ríomhphoist socraithe fós. Bain triail eile as níos déanaí.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

@@ -1348,4 +1348,9 @@ export const nl: Record<TranslationKey, string> = {
   "account.email.notConfigured": "E-mailverzending is nog niet ingesteld. Probeer het later opnieuw.",
   "font.search": "Lettertypen zoeken",
   "font.noResults": "Geen lettertypen gevonden",
+  "font.favorites": "Favorieten",
+  "font.recents": "Recent",
+  "font.all": "Alle lettertypen",
+  "font.favorite": "Aan favorieten toevoegen",
+  "font.unfavorite": "Uit favorieten verwijderen",
 };

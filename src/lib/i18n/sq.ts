@@ -1345,4 +1345,9 @@ export const sq: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Dërgimi i email-eve ende nuk është konfiguruar. Provo më vonë.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

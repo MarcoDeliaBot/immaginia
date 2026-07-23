@@ -190,6 +190,11 @@ export const tickets = pgTable("ticket", {
   assigneeId: text("assigneeId"),
   source: text("source").notNull().default("supporto"),
   refId: text("refId"),
+  // Prototipo roadmap-da-ticket (Marco 23/7): un admin può promuovere un ticket
+  // (di norma un "suggerimento") sulla roadmap PUBBLICA. Viene mostrato solo il
+  // subject approvato, mai l'utente. Regole di voto/moderazione: da definire.
+  roadmapPublic: boolean("roadmapPublic").notNull().default(false),
+  roadmapStatus: text("roadmapStatus"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [

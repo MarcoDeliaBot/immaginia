@@ -1348,4 +1348,9 @@ export const mt: Record<TranslationKey, string> = {
   "account.email.notConfigured": "L-invjar tal-email għadu mhux issettjat. Erġa' pprova aktar tard.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

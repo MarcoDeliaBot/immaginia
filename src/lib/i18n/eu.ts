@@ -1348,4 +1348,9 @@ export const eu: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Email-bidalketa ez dago oraindik konfiguratuta. Saiatu berriro geroago.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

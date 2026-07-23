@@ -1348,4 +1348,9 @@ export const pl: Record<TranslationKey, string> = {
   "account.email.notConfigured": "Wysyłanie e-maili nie jest jeszcze skonfigurowane. Spróbuj później.",
   "font.search": "Szukaj czcionek",
   "font.noResults": "Nie znaleziono czcionek",
+  "font.favorites": "Ulubione",
+  "font.recents": "Ostatnie",
+  "font.all": "Wszystkie czcionki",
+  "font.favorite": "Dodaj do ulubionych",
+  "font.unfavorite": "Usuń z ulubionych",
 };

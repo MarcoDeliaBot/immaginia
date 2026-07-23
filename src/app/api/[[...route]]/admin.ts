@@ -1073,6 +1073,13 @@ const app = new Hono()
         priority: z.enum(["bassa", "media", "alta"]).optional(),
         category: z.enum(["bug", "suggerimento", "segnalazione", "account", "altro"]).optional(),
         assigneeId: z.string().max(100).nullable().optional(),
+        // Prototipo roadmap-da-ticket (Marco 23/7): l'admin promuove/rimuove un
+        // ticket dalla roadmap pubblica e ne imposta lo stato mostrato.
+        roadmapPublic: z.boolean().optional(),
+        roadmapStatus: z
+          .enum(["proposto", "in-arrivo", "fatto"])
+          .nullable()
+          .optional(),
       }),
     ),
     async (c) => {

@@ -1348,4 +1348,9 @@ export const sv: Record<TranslationKey, string> = {
   "account.email.notConfigured": "E-postutskick är inte konfigurerat än. Försök igen senare.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 };

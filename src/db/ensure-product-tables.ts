@@ -40,6 +40,10 @@ export const ensureSupportTables = async (): Promise<void> => {
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "ticket_queue_idx" ON "ticket" ("status", "priority", "updatedAt")`);
     await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "ticket_source_unique" ON "ticket" ("source", "refId")`);
     await db.execute(sql`CREATE INDEX IF NOT EXISTS "ticket_message_idx" ON "ticket_message" ("ticketId", "createdAt")`);
+    // Prototipo roadmap-da-ticket (Marco 23/7): colonne additive, sicure sul DB
+    // live (nessuna migrazione manuale, nessun dato toccato).
+    await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapPublic" boolean NOT NULL DEFAULT false`);
+    await db.execute(sql`ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapStatus" text`);
     supportReady = true;
   })();
   try {

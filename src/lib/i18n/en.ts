@@ -1347,6 +1347,11 @@ export const en = {
   "account.email.notConfigured": "Email sending isn’t set up yet. Try again later.",
   "font.search": "Search fonts",
   "font.noResults": "No fonts found",
+  "font.favorites": "Favorites",
+  "font.recents": "Recent",
+  "font.all": "All fonts",
+  "font.favorite": "Add to favorites",
+  "font.unfavorite": "Remove from favorites",
 } as const;
 
 export type TranslationKey = keyof typeof en;
