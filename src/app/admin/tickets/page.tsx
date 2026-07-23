@@ -4,9 +4,11 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  ExternalLink,
   Inbox,
   LifeBuoy,
   Loader2,
+  Megaphone,
   RefreshCw,
   Search,
   Send,
@@ -32,8 +34,18 @@ type Ticket = {
   assigneeId: string | null;
   assigneeName?: string | null;
   messageCount?: number;
+  // Prototipo roadmap-da-ticket (Marco 23/7): promozione alla roadmap pubblica.
+  roadmapPublic?: boolean;
+  roadmapStatus?: string | null;
   createdAt: string;
   updatedAt: string;
+};
+
+// Etichette leggibili per lo stato mostrato sulla roadmap pubblica.
+const ROADMAP_STATUS_LABEL: Record<string, string> = {
+  proposto: "Proposto",
+  "in-arrivo": "In arrivo",
+  fatto: "Fatto",
 };
 
 type TicketMessage = {
@@ -132,7 +144,9 @@ export default function AdminTicketsPage() {
     await load(keyInput);
   };
 
-  const patchTicket = async (patch: Partial<Pick<Ticket, "status" | "priority" | "category">>) => {
+  const patchTicket = async (
+    patch: Partial<Pick<Ticket, "status" | "priority" | "category" | "roadmapPublic" | "roadmapStatus">>,
+  ) => {
     if (!current) return;
     setSaving(true);
     try {
@@ -240,7 +254,7 @@ export default function AdminTicketsPage() {
                   <li key={ticket.id}>
                     <button data-testid="admin-ticket-row" type="button" onClick={() => void openTicket(ticket.id)} className={cn("w-full p-4 text-left hover:bg-slate-50", selected === ticket.id && "bg-primary/5")}>
                       <div className="flex items-start gap-2"><span className="line-clamp-2 flex-1 text-sm font-semibold">{ticket.subject}</span><span className={cn("rounded-full px-2 py-1 text-[11px] font-semibold", statusStyle[ticket.status])}>{ticket.status.replace("_", " ")}</span></div>
-                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground"><span>{ticket.category}</span><span className={ticket.priority === "alta" ? "font-semibold text-red-600" : ""}>priorità {ticket.priority}</span><span>{ticket.messageCount ?? 0} messaggi</span></div>
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground"><span>{ticket.category}</span><span className={ticket.priority === "alta" ? "font-semibold text-red-600" : ""}>priorità {ticket.priority}</span><span>{ticket.messageCount ?? 0} messaggi</span>{ticket.roadmapPublic && <span className="inline-flex items-center gap-1 rounded-full bg-violet-100 px-2 py-0.5 font-semibold text-violet-700"><Megaphone className="size-3" />in roadmap{ticket.roadmapStatus ? ` · ${ROADMAP_STATUS_LABEL[ticket.roadmapStatus] ?? ticket.roadmapStatus}` : ""}</span>}</div>
                       <p className="mt-2 truncate text-xs text-muted-foreground">{ticket.userEmail ?? ticket.email ?? ticket.userName ?? "utente anonimo"} · {date(ticket.updatedAt)}</p>
                     </button>
                   </li>
@@ -263,6 +277,61 @@ export default function AdminTicketsPage() {
                     <label className="text-xs font-medium text-muted-foreground">Stato<select disabled={saving} value={current.status} onChange={(e) => void patchTicket({ status: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="aperto">Aperto</option><option value="in_lavorazione">In lavorazione</option><option value="risolto">Risolto</option><option value="chiuso">Chiuso</option></select></label>
                     <label className="text-xs font-medium text-muted-foreground">Priorità<select disabled={saving} value={current.priority} onChange={(e) => void patchTicket({ priority: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bassa">Bassa</option><option value="media">Media</option><option value="alta">Alta</option></select></label>
                     <label className="text-xs font-medium text-muted-foreground">Categoria<select disabled={saving} value={current.category} onChange={(e) => void patchTicket({ category: e.target.value })} className="mt-1 h-10 w-full rounded-xl border bg-white px-2 text-sm text-slate-900"><option value="bug">Bug</option><option value="suggerimento">Suggerimento</option><option value="segnalazione">Segnalazione</option><option value="account">Account</option><option value="altro">Altro</option></select></label>
+                  </div>
+
+                  {/* Roadmap-da-ticket (Marco 23/7): un click promuove il ticket
+                      sulla roadmap pubblica e ne imposta lo stato mostrato.
+                      Pubblichiamo SOLO l'oggetto del ticket, mai l'utente. */}
+                  <div className={cn("rounded-xl border p-4", current.roadmapPublic ? "border-violet-300 bg-violet-50" : "border-slate-200 bg-slate-50")}>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <div className="mr-auto flex items-center gap-2">
+                        <Megaphone className={cn("size-5 shrink-0", current.roadmapPublic ? "text-violet-600" : "text-slate-400")} />
+                        <div>
+                          <p className="text-sm font-semibold text-slate-900">Roadmap pubblica</p>
+                          <p className="text-xs text-muted-foreground">
+                            {current.roadmapPublic
+                              ? "Visibile su /roadmap — mostriamo solo l’oggetto, mai l’utente."
+                              : "Promuovi questo ticket tra le richieste degli utenti sulla roadmap pubblica."}
+                          </p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        data-testid="admin-ticket-roadmap-toggle"
+                        disabled={saving}
+                        onClick={() => void patchTicket({
+                          roadmapPublic: !current.roadmapPublic,
+                          ...(!current.roadmapPublic && !current.roadmapStatus ? { roadmapStatus: "proposto" } : {}),
+                        })}
+                        className={cn(
+                          "inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-semibold disabled:opacity-40",
+                          current.roadmapPublic ? "border border-violet-300 bg-white text-violet-700" : "bg-violet-600 text-white",
+                        )}
+                      >
+                        {current.roadmapPublic ? "Rimuovi dalla roadmap" : "Pubblica sulla roadmap"}
+                      </button>
+                    </div>
+                    {current.roadmapPublic && (
+                      <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-violet-200 pt-3">
+                        <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                          Stato mostrato
+                          <select
+                            data-testid="admin-ticket-roadmap-status"
+                            disabled={saving}
+                            value={current.roadmapStatus ?? "proposto"}
+                            onChange={(e) => void patchTicket({ roadmapStatus: e.target.value })}
+                            className="h-10 rounded-xl border bg-white px-2 text-sm text-slate-900"
+                          >
+                            <option value="proposto">Proposto</option>
+                            <option value="in-arrivo">In arrivo</option>
+                            <option value="fatto">Fatto</option>
+                          </select>
+                        </label>
+                        <Link href="/roadmap" target="_blank" className="ml-auto inline-flex items-center gap-1 text-sm font-medium text-violet-700">
+                          Anteprima <ExternalLink className="size-3.5" />
+                        </Link>
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
