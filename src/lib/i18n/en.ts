@@ -1366,6 +1366,7 @@ export const en = {
   "elements.reportFailed": "Couldn't send the report",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Project colors",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -1367,4 +1367,5 @@ export const hu: Record<TranslationKey, string> = {
   "elements.reportFailed": "A jelentés nem sikerült",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Projekt színei",
 };

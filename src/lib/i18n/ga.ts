@@ -1367,4 +1367,5 @@ export const ga: Record<TranslationKey, string> = {
   "elements.reportFailed": "Theip ar an tuairisc",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Dathanna an tionscadail",
 };

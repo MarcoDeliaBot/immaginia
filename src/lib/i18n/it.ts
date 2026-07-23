@@ -1367,4 +1367,5 @@ export const it: Record<TranslationKey, string> = {
   "elements.reportFailed": "Segnalazione non riuscita",
   "elements.reportSubject": "Elemento segnalato",
   "elements.reportBody": "L'utente ha segnalato questo elemento dalla libreria:",
+  "color.projectColors": "Colori del progetto",
 };

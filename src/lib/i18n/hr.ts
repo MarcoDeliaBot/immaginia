@@ -1367,4 +1367,5 @@ export const hr: Record<TranslationKey, string> = {
   "elements.reportFailed": "Prijava nije uspjela",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Boje projekta",
 };

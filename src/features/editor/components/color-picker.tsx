@@ -11,12 +11,15 @@ interface ColorPickerProps {
   onChange: (value: string) => void;
   /** Fallback pipetta "pesca dal canvas" per i browser senza EyeDropper nativa */
   onPickFromCanvas?: () => Promise<string | null>;
+  /** Colori davvero usati nel progetto (lo "stile" del disegno) */
+  projectColors?: string[];
 };
 
 export const ColorPicker = ({
   value,
   onChange,
   onPickFromCanvas,
+  projectColors,
 }: ColorPickerProps) => {
   const { t } = useI18n();
   // PIPETTA: l'EyeDropper API nativa (Chromium) preleva un colore da QUALSIASI
@@ -63,6 +66,29 @@ export const ColorPicker = ({
           <Pipette className="size-4" />
           {t("editor.eyedropper")}
         </button>
+      )}
+      {/* Colori del progetto (Marco 23/7): lo "stile" del disegno — i colori
+          già usati, proposti in cima per riusarli con un clic. */}
+      {projectColors && projectColors.length > 0 && (
+        <div data-testid="project-colors">
+          <p className="mb-1.5 text-[13px] font-medium text-slate-600">
+            {t("color.projectColors")}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {projectColors.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => onChange(c)}
+                title={c}
+                aria-label={c}
+                data-project-color={c}
+                className="size-6 rounded-full border border-black/10 shadow-sm transition hover:scale-110"
+                style={{ background: c }}
+              />
+            ))}
+          </div>
+        </div>
       )}
       <ChromePicker
         color={value}

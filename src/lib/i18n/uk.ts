@@ -1367,4 +1367,5 @@ export const uk: Record<TranslationKey, string> = {
   "elements.reportFailed": "Не вдалося надіслати",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Кольори проєкту",
 };

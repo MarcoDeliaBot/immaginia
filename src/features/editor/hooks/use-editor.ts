@@ -953,6 +953,37 @@ const buildEditor = ({
     canRedo,
     autoZoom,
     getWorkspace,
+    // Colori del progetto (Marco 23/7): raccoglie i colori davvero usati nel
+    // disegno (sfondo + fill/stroke di ogni oggetto, gruppi inclusi, e gli stop
+    // dei gradienti) per proporli nel selettore colore — come lo "stile" di
+    // Canva/Adobe. Dedup, niente trasparenti, max 24.
+    getProjectColors: () => {
+      const seen: string[] = [];
+      const push = (c: unknown) => {
+        if (typeof c === "string") {
+          const v = c.trim();
+          if (v && v !== "transparent" && v !== "rgba(0,0,0,0)" && !seen.includes(v)) {
+            seen.push(v);
+          }
+        } else if (c && typeof c === "object" && Array.isArray((c as any).colorStops)) {
+          (c as any).colorStops.forEach((s: any) => {
+            if (typeof s?.color === "string" && !seen.includes(s.color)) seen.push(s.color);
+          });
+        }
+      };
+      const ws = getWorkspace();
+      if (ws) push(ws.get("fill"));
+      const walk = (objs: fabric.Object[]) => {
+        objs.forEach((o) => {
+          if (o.name === "clip" || isGuide(o)) return;
+          push(o.get("fill"));
+          push(o.get("stroke"));
+          if (o.type === "group") walk((o as fabric.Group).getObjects());
+        });
+      };
+      walk(canvas.getObjects());
+      return seen.slice(0, 24);
+    },
     ...gridGuides,
     alignObjects,
     distributeObjects,

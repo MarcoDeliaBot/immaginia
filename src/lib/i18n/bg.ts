@@ -1367,4 +1367,5 @@ export const bg: Record<TranslationKey, string> = {
   "elements.reportFailed": "Неуспешно докладване",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Цветове на проекта",
 };

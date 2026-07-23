@@ -1364,4 +1364,5 @@ export const ru: Record<TranslationKey, string> = {
   "elements.reportFailed": "Не удалось отправить",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Цвета проекта",
 };

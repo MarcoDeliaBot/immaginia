@@ -1367,4 +1367,5 @@ export const is: Record<TranslationKey, string> = {
   "elements.reportFailed": "Tókst ekki að senda",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Litir verkefnis",
 };

@@ -48,6 +48,7 @@ export const StrokeColorSidebar = ({
             value={value}
             onChange={onChange}
             onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
+            projectColors={editor?.getProjectColors()}
           />
         </div>
       </ScrollArea>

@@ -1367,4 +1367,5 @@ export const be: Record<TranslationKey, string> = {
   "elements.reportFailed": "Не ўдалося адправіць",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Колеры праекта",
 };

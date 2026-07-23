@@ -489,6 +489,7 @@ export interface Editor {
   zoomIn: () => void;
   zoomOut: () => void;
   getWorkspace: () => fabric.Object | undefined;
+  getProjectColors: () => string[];
   changeBackground: (value: string) => void;
   changeSize: (value: { width: number; height: number }) => void;
   enableDrawingMode: () => void;

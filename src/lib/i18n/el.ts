@@ -1367,4 +1367,5 @@ export const el: Record<TranslationKey, string> = {
   "elements.reportFailed": "Αποτυχία αναφοράς",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Χρώματα έργου",
 };

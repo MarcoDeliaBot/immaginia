@@ -1367,4 +1367,5 @@ export const lt: Record<TranslationKey, string> = {
   "elements.reportFailed": "Nepavyko išsiųsti",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Projekto spalvos",
 };

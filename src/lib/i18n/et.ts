@@ -1367,4 +1367,5 @@ export const et: Record<TranslationKey, string> = {
   "elements.reportFailed": "Teatamine ebaõnnestus",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Projekti värvid",
 };

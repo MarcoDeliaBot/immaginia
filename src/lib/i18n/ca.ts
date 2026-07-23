@@ -1367,4 +1367,5 @@ export const ca: Record<TranslationKey, string> = {
   "elements.reportFailed": "No s'ha pogut enviar",
   "elements.reportSubject": "Reported element",
   "elements.reportBody": "The user reported this element from the library:",
+  "color.projectColors": "Colors del projecte",
 };

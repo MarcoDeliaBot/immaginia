@@ -62,6 +62,7 @@ export const FillColorSidebar = ({
             value={value}
             onChange={onChange}
             onPickFromCanvas={editor ? () => editor.pickColorFromCanvas() : undefined}
+            projectColors={editor?.getProjectColors()}
           />
 
           {/* ── GRADIENTI (per testi, forme, simboli) ── */}
