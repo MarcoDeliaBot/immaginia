@@ -186,6 +186,13 @@ export const fonts = [
   "Nunito Sans", "Mulish", "Karla", "Libre Franklin", "Cabin",
   "Titillium Web", "Exo 2", "Archivo", "Red Hat Display", "Chivo",
   "Comfortaa", "Baloo 2", "Cinzel", "Marcellus", "Fjalla One", "Zilla Slab",
+  // Ondata #F3 (Marco 23/7): +16 famiglie OFL, self-hostate via fontsource
+  // (vedi src/app/fonts-design.css). Script, display d'impatto, serif e mono.
+  "Kaushan Script", "Yellowtail", "Cookie", "Patrick Hand",
+  "Bangers", "Lilita One", "Titan One", "Bungee",
+  "Alegreya", "Vollkorn", "Domine",
+  "Heebo", "Assistant", "Saira",
+  "IBM Plex Mono", "Inconsolata",
   "Lucida Sans Unicode",
   "Geneva",
   "Lucida Console",

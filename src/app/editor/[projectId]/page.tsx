@@ -9,6 +9,11 @@ import { useGetProject } from "@/features/projects/api/use-get-project";
 import { Editor } from "@/features/editor/components/editor";
 import { Button } from "@/components/ui/button";
 
+// Font di design (caricamento pigro, Marco 23/7): l'editor è una delle due
+// superfici che disegnano il testo dei progetti, quindi qui carichiamo tutte le
+// ~120 famiglie. Le pagine marketing/auth non pagano questo peso.
+import "../../fonts-design.css";
+
 const EditorProjectIdPage = () => {
   const params = useParams<{ projectId: string }>();
   const { 

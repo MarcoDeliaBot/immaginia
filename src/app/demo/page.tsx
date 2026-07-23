@@ -3,6 +3,9 @@
 import dynamic from "next/dynamic";
 import { Loader } from "lucide-react";
 
+// Font di design (caricamento pigro, Marco 23/7): la demo monta l'editor.
+import "../fonts-design.css";
+
 // Fabric.js usa `document`: l'editor va montato solo lato client (ssr:false).
 const Editor = dynamic(
   () => import("@/features/editor/components/editor").then((m) => m.Editor),

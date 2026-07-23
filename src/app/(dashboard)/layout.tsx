@@ -1,6 +1,11 @@
 import { Navbar } from "./navbar";
 import { Sidebar } from "./sidebar";
 
+// Font di design (caricamento pigro, Marco 23/7): la dashboard disegna le
+// anteprime-pagina dei progetti (project-page-preview → StaticCanvas), quindi
+// qui servono tutte le famiglie. Fuori da editor/dashboard non si caricano.
+import "../fonts-design.css";
+
 interface DashboardLayoutProps {
   children: React.ReactNode;
 };
