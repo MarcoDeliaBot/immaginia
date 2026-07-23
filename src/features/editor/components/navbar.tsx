@@ -390,7 +390,10 @@ export const Navbar = ({
   });
 
   return (
-    <nav className="w-full flex items-center p-4 h-[68px] gap-x-4 border-b lg:pl-[34px]">
+    <nav
+      data-testid="editor-navbar"
+      className="flex min-h-[104px] w-full min-w-0 flex-wrap items-center gap-x-2 border-b bg-white px-2 py-2 sm:gap-x-3 lg:h-[68px] lg:min-h-0 lg:flex-nowrap lg:gap-x-4 lg:p-4 lg:pl-[34px] [@media(max-height:500px)]:min-h-[56px] [@media(max-height:500px)]:flex-nowrap [@media(max-height:500px)]:py-1"
+    >
       <NewDesignDialog
         open={newDesignOpen}
         creating={createProject.isPending}
@@ -408,9 +411,9 @@ export const Navbar = ({
         }}
         aria-label={t("navbar.rename.placeholder")}
         placeholder={t("navbar.rename.placeholder")}
-        className="shrink-0 w-[190px] text-sm font-medium bg-transparent rounded-md px-2 py-1.5 outline-none border border-transparent hover:border-border focus:border-primary/40 transition"
+        className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm font-medium outline-none transition rounded-md border border-transparent hover:border-border focus:border-primary/40 sm:max-w-[190px] lg:w-[190px] lg:flex-none [@media(max-height:500px)]:hidden"
       />
-      <div className="w-full flex items-center gap-x-1 h-full">
+      <div className="order-last flex h-11 w-full min-w-0 items-center gap-x-1 overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&_button]:shrink-0 lg:order-none lg:h-full lg:w-full lg:overflow-visible [@media(max-height:500px)]:order-none [@media(max-height:500px)]:flex-1 [@media(max-height:500px)]:w-auto">
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>
             <Button size="sm" variant="ghost">

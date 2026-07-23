@@ -67,7 +67,7 @@ export const ShortcutsHelp = () => {
         onClick={() => setOpen(true)}
         title={`${t("sc.title")} (?)`}
         aria-label={t("sc.title")}
-        className="fixed bottom-4 left-4 z-[70] grid size-9 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-500 shadow-md backdrop-blur transition hover:text-primary hover:shadow-lg"
+        className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.5rem)] left-4 z-[80] grid size-10 place-items-center rounded-full border border-slate-200 bg-white/90 text-slate-500 shadow-md backdrop-blur transition hover:text-primary hover:shadow-lg lg:bottom-16 lg:left-[108px] lg:size-9"
       >
         <Keyboard className="size-4.5" />
       </button>

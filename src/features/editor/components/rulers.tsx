@@ -172,6 +172,17 @@ export const Rulers = ({ editor }: RulersProps) => {
     const canvas = editor?.canvas;
     if (!canvas) return;
 
+    // Sui telefoni i righelli sottraggono spazio prezioso al canvas e, prima
+    // della Mobile Recovery, erano una delle cause principali del foglio
+    // tagliato. Li disattiviamo solo all'avvio: l'utente può riaccenderli
+    // manualmente senza che un successivo render li spenga di nuovo.
+    if (
+      window.matchMedia("(max-width: 767px)").matches &&
+      editor?.getRulersVisible()
+    ) {
+      editor.setRulersVisible(false);
+    }
+
     const onRender = () => {
       if (editor?.getRulersVisible()) draw();
     };

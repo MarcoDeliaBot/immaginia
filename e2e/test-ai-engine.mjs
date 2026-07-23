@@ -42,7 +42,7 @@ const newEditorPage = async ({ blockHub }) => {
     await pg.route("https://huggingface.co/**", (r) => r.abort());
     await pg.route("https://*.huggingface.co/**", (r) => r.abort());
     await pg.route("https://cas-bridge.xethub.hf.co/**", (r) => r.abort());
-    await pg.route("**/models/Xenova/**", (r) => r.abort());
+    await pg.route("**/models/studioludens/**", (r) => r.abort());
   }
   await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
@@ -178,26 +178,25 @@ const addImage = (pg) =>
 // ── 4) Inferenza REALE (best-effort: gira dove l'hub è raggiungibile, es. CI) ──
 {
   const { ctx, pg } = await newEditorPage({ blockHub: false });
-  // il modello ora è SELF-HOSTED in /public/models (caricato da Marco 21/7):
+  // il modello ora è SELF-HOSTED in /public/models:
   // l'inferenza reale gira OVUNQUE, sandbox compresa — niente più skip
   const modelOk = await pg.evaluate(async () => {
     try {
-      const res = await fetch("/models/Xenova/modnet/onnx/model_quantized.onnx", {
-        method: "HEAD",
-        signal: AbortSignal.timeout(8000),
-      });
+      const res = await fetch(
+        "/models/studioludens/birefnet-lite-512/onnx/model_fp16.onnx",
+        { method: "HEAD", signal: AbortSignal.timeout(8000) },
+      );
       return res.ok;
     } catch {
       return false;
     }
   });
-  check(modelOk, "il modello MODNet self-hostato è servito da /models");
+  check(modelOk, "il modello BiRefNet 512 self-hostato è servito da /models");
   if (!modelOk) {
     console.log("  · SKIP inferenza reale: modello locale mancante");
   } else {
-    // livello MOTORE (deterministico: non dipende dal giudizio semantico di
-    // MODNet su forme sintetiche): lib bundlata + WASM da /ort + modello
-    // dall'hub + inferenza + composizione RGBA → deve tornare un PNG.
+    // livello MOTORE: lib bundlata + WASM da /ort + modello locale +
+    // inferenza + composizione RGBA → deve tornare un PNG.
     const r = await pg.evaluate(async () => {
       const v = document.createElement("canvas");
       v.width = 96;
@@ -214,8 +213,8 @@ const addImage = (pg) =>
       img.src = url;
       await img.decode();
       const out = await window.__removeBg(url, img);
-      // misura la copertura della matte (su un cerchio rosso senza persone
-      // MODNet può legittimamente rispondere "nessun soggetto" → alpha ~0)
+      // misura la copertura della matte senza imporre un giudizio semantico
+      // sul soggetto sintetico: qui verifichiamo la filiera tecnica completa.
       let alphaRatio = -1;
       if (typeof out === "string" && out.startsWith("data:image/png")) {
         const oi = new Image();

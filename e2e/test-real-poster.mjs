@@ -240,7 +240,7 @@ await pg.evaluate(() => {
   console.log("  · screenshot: /tmp/poster-1-prima.png · poster-2-scomposto.png · poster-3-soggetto-spostato.png");
 }
 
-// ── D) FLUSSO REALE COMPLETO col MODNet SELF-HOSTED (modello da Marco) ─────
+// ── D) FLUSSO REALE COMPLETO con BiRefNet 512 SELF-HOSTED ─────────────────
 // Qui niente matte finte: OCR vero + scontorno vero + inpaint vero, dal
 // BOTTONE. È il collaudo che mancava dall'inizio.
 {
@@ -263,13 +263,16 @@ await pg.evaluate(() => {
 
   const modelOk = await pg2.evaluate(async () => {
     try {
-      const r = await fetch("/models/Xenova/modnet/onnx/model_quantized.onnx", { method: "HEAD" });
+      const r = await fetch(
+        "/models/studioludens/birefnet-lite-512/onnx/model_fp16.onnx",
+        { method: "HEAD" },
+      );
       return r.ok;
     } catch {
       return false;
     }
   });
-  check(modelOk, "MODNet self-hostato servito da /models");
+  check(modelOk, "BiRefNet 512 self-hostato servito da /models");
 
   // stesso poster replica (rigenerato in questo contesto)
   await pg2.evaluate(async () => {
@@ -315,7 +318,7 @@ await pg.evaluate(() => {
   await pg2.waitForSelector('[data-testid="magic-layers-run"]', { timeout: 10_000 });
   const t0 = Date.now();
   await pg2.click('[data-testid="magic-layers-run"]');
-  // OCR (2 passate) + MODNet WASM single-thread + inpaint: tempo generoso (CI lenta)
+  // OCR (2 passate) + BiRefNet WASM single-thread + inpaint: tempo generoso (CI lenta)
   await pg2.waitForFunction(
     () =>
       Array.from(document.querySelectorAll("[data-sonner-toast]")).some((n) =>
@@ -344,10 +347,9 @@ await pg.evaluate(() => {
     /editable layers|livelli modificabili/i.test(r.toasts),
     "flusso REALE: la scomposizione completa RIESCE (toast di successo)",
   );
-  // MODNet è addestrato su RITRATTI FOTOGRAFICI: sulla donna DISEGNATA della
-  // replica può legittimamente non trovare un soggetto (matte vuota → guardia
-  // qualità → niente livello Soggetto). Sul poster VERO di Marco il Soggetto
-  // esce (visto nel suo screenshot). Qui: 1 o 2 immagini, mai zero.
+  // Non giudichiamo semanticamente il modello sul singolo poster sintetico:
+  // qui verifichiamo la filiera. La guardia qualità può comunque scartare una
+  // matte quasi vuota o quasi totale. Risultato valido: 1 o 2 immagini, mai zero.
   check(
     r.images >= 1 && r.images <= 2,
     `flusso REALE: sfondo ricostruito presente (immagini=${r.images}${r.images === 2 ? ", col Soggetto" : ", soggetto scartato dalla guardia: donna disegnata"})`,
@@ -369,14 +371,14 @@ await pg.evaluate(() => {
     }
   });
   await pg2.waitForTimeout(400);
-  await pg2.screenshot({ path: "/tmp/poster-4-modnet-vero.png" });
-  console.log("  · screenshot: /tmp/poster-4-modnet-vero.png");
+  await pg2.screenshot({ path: "/tmp/poster-4-birefnet-vero.png" });
+  console.log("  · screenshot: /tmp/poster-4-birefnet-vero.png");
   await ctx2.close();
 }
 
 await browser.close();
 
-for (const f of ["/tmp/poster-1-prima.png", "/tmp/poster-2-scomposto.png", "/tmp/poster-3-soggetto-spostato.png", "/tmp/poster-4-modnet-vero.png"]) {
+for (const f of ["/tmp/poster-1-prima.png", "/tmp/poster-2-scomposto.png", "/tmp/poster-3-soggetto-spostato.png", "/tmp/poster-4-birefnet-vero.png"]) {
   if (!fs.existsSync(f)) console.log("  (manca screenshot:", f, ")");
 }
 

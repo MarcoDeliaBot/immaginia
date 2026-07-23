@@ -45,7 +45,11 @@ build.log
 e2e/out-*.png
 e2e/_*.mjs
 
-# Modello rimozione sfondo BiRefNet (114MB fp16): scaricato a build-time,
-# supera il limite 100MB di GitHub, NON va committato (config.json e
+# Modello rimozione sfondo BiRefNet 512 browser-ready (~98.5MB fp16):
+# scaricato a build-time,
+# è troppo grande per una gestione sana nel repository, NON va committato
+# (config.json e
 # preprocessor_config.json restano committati; vedi scripts/fetch-remove-bg-model.mjs)
+public/models/studioludens/birefnet-lite-512/onnx/
+# Cache locale legacy 1024 px: non più usata, resta ignorata se presente.
 public/models/onnx-community/BiRefNet_lite/onnx/

@@ -162,7 +162,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
 
   return (
     <div
-      className="min-h-20 border-t bg-white w-full flex items-center gap-x-3 px-4 shrink-0 overflow-x-auto z-[41]"
+      className="z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-white px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]"
       onDragOver={(e) => {
         if (!dragId) return;
         e.preventDefault();
@@ -212,7 +212,10 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                 data-testid="page-thumb"
                 data-page-id={p.id}
                 data-active={isActive}
-                style={{ aspectRatio: aspect, height: thumbH }}
+                style={{
+                  aspectRatio: aspect,
+                  height: `min(${thumbH}px, var(--page-thumb-max))`,
+                }}
                 className={cn(
                   // altezza FISSA via style (non h-full): dentro un
                   // flex-col, h-full schiaccerebbe l'etichetta sotto.
@@ -260,7 +263,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   onDoubleClick={() => startRename(p.id, displayName)}
                   title={t("layers.renameHint")}
                   data-testid="page-name-label"
-                  className="mt-1 text-[13.5px] text-muted-foreground truncate max-w-full"
+                  className="mt-1 hidden max-w-full truncate text-[13.5px] text-muted-foreground sm:block"
                 >
                   {displayName}
                 </span>
@@ -271,7 +274,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
                   <button
                     type="button"
                     aria-label={t("pages.options", { n: i + 1 })}
-                    className="absolute -top-1.5 -right-1.5 size-5 rounded-full bg-white border shadow-sm grid place-items-center opacity-0 group-hover:opacity-100 transition text-muted-foreground hover:text-primary"
+                    className="absolute -right-1.5 -top-1.5 grid size-8 place-items-center rounded-full border bg-white text-muted-foreground opacity-100 shadow-sm transition hover:text-primary sm:size-5 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <MoreVertical className="size-3" />
                   </button>
@@ -349,7 +352,7 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         </Button>
       </Hint>
 
-      <span className="text-sm text-muted-foreground shrink-0 ml-1">
+      <span className="ml-1 hidden shrink-0 text-sm text-muted-foreground sm:inline">
         {t("pages.page")} {(pages.findIndex((p) => p.id === activeId) ?? 0) + 1} {t("pages.of")} {pages.length}
       </span>
     </div>

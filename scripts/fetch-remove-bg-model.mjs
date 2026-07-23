@@ -1,12 +1,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Self-host del modello RIMUOVI SFONDO — BiRefNet_lite (licenza MIT, general-
-// purpose: funziona su QUALSIASI soggetto, non solo i ritratti come MODNet).
+// Self-host del modello RIMUOVI SFONDO — BiRefNet Lite 512 browser-ready
+// (licenza MIT, general-purpose: funziona su QUALSIASI soggetto, non solo i
+// ritratti come MODNet).
 //
-// Il peso ONNX fp16 (~114 MB) SUPERA il limite di 100 MB per file di GitHub,
+// Il peso ONNX fp16 (~98.5 MB) è troppo grande per essere mantenuto nel repo,
 // quindi NON è committato nel repo. Lo scarichiamo QUI, a build-time: su Vercel
 // (e in locale con rete libera) Hugging Face è raggiungibile, il file finisce
 // in public/models/… ed è servito dal NOSTRO dominio come per MODNet — niente
 // dipendenza da CDN a runtime.
+//
+// La variante upstream a 1024 px esauriva la memoria del runtime WASM nel
+// browser (`OrtRun(): std::bad_alloc`). Questa conversione a 512 px riduce di
+// 4× i tensori intermedi e mantiene la stessa architettura/qualità BiRefNet.
 //
 // Robustezza: se il download non riesce (rete bloccata, HF giù) NON blocchiamo
 // il build. A runtime transformers.js ripiega sull'hub HF (allowRemoteModels =
@@ -18,10 +23,10 @@ import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { dirname, join } from "node:path";
 
-const REL = "public/models/onnx-community/BiRefNet_lite/onnx/model_fp16.onnx";
+const REL = "public/models/studioludens/birefnet-lite-512/onnx/model_fp16.onnx";
 const SRC =
-  "https://huggingface.co/onnx-community/BiRefNet_lite/resolve/main/onnx/model_fp16.onnx?download=true";
-// il file atteso è ~114 MB; sotto i 50 MB è sicuramente un download incompleto
+  "https://huggingface.co/studioludens/birefnet-lite-512/resolve/main/onnx/model_fp16.onnx?download=true";
+// il file atteso è ~98.5 MB; sotto i 50 MB è sicuramente un download incompleto
 const MIN_BYTES = 50_000_000;
 
 const dest = join(process.cwd(), REL);
@@ -33,7 +38,7 @@ async function main() {
     return;
   }
   mkdirSync(dirname(dest), { recursive: true });
-  console.log("[fetch-model] scarico BiRefNet_lite fp16 da Hugging Face…");
+  console.log("[fetch-model] scarico BiRefNet Lite 512 fp16 da Hugging Face…");
   const res = await fetch(SRC, { redirect: "follow" });
   if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
   await pipeline(Readable.fromWeb(res.body), createWriteStream(tmp));

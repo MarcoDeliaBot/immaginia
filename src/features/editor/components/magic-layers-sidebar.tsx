@@ -65,7 +65,7 @@ async function subjectMask(
 }
 
 // LIVELLI MAGICI (auto): un clic → l'immagine si scompone in Soggetto + Sfondo.
-// Scontorno con MODNet nel browser (gratis) + sfondo ricostruito con la Gomma
+// Scontorno con BiRefNet Lite 512 nel browser (gratis) + sfondo ricostruito con la Gomma
 // (diffusione locale). Nessun server, nessuna chiave.
 export const MagicLayersSidebar = ({
   editor,
@@ -87,7 +87,7 @@ export const MagicLayersSidebar = ({
   const onClose = () => onChangeActiveTool("select");
 
   // SCOMPOSIZIONE COMPLETA (alla Canva, 21/7): le SCRITTE diventano testo
-  // modificabile (OCR self-hostato), il SOGGETTO viene scontornato (MODNet)
+  // modificabile (OCR self-hostato), il SOGGETTO viene scontornato (BiRefNet)
   // e lo SFONDO viene ricostruito senza scritte né soggetto. Ogni motore può
   // fallire senza bloccare gli altri: si consegna tutto ciò che riesce.
   const onSplit = async () => {
@@ -123,7 +123,7 @@ export const MagicLayersSidebar = ({
         }
       }
 
-      // 2) SOGGETTO scontornato (MODNet). Se il motore inciampa → senza.
+      // 2) SOGGETTO scontornato (BiRefNet). Se il motore inciampa → senza.
       setStep("subject");
       let cutoutUrl: string | null = null;
       try {

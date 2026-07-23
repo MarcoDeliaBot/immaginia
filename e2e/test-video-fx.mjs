@@ -55,6 +55,7 @@ await pg.route("**/api/auth/session**", (r) =>
 
 try {
   await pg.goto("http://localhost:3000/video", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="video-root"][data-hydrated="true"]', { timeout: 30_000 });
   await pg.waitForSelector('[data-testid="video-add"]', { timeout: 30_000 });
   check(true, "la pagina /video si carica");
 

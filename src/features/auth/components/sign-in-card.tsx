@@ -51,7 +51,7 @@ export const SignInCard = () => {
   };
 
   return (
-    <Card className="w-full h-full p-8">
+    <Card className="h-full w-full p-5 sm:p-8">
       <CardHeader className="px-0 pt-0">
         <CardTitle>{t("auth.signin.title")}</CardTitle>
         <CardDescription>{t("auth.signin.desc")}</CardDescription>

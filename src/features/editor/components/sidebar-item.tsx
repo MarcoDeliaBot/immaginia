@@ -26,7 +26,7 @@ export const SidebarItem = ({
       aria-pressed={isActive}
       onClick={onClick}
       className={cn(
-        "w-full aspect-video p-3 py-4 flex flex-col items-center justify-center rounded-none gap-y-2 transition",
+        "flex h-[64px] w-[72px] shrink-0 flex-col items-center justify-center gap-y-1 rounded-none p-2 transition lg:aspect-video lg:h-auto lg:w-full lg:p-3 lg:py-4 lg:gap-y-2",
         "text-muted-foreground hover:text-foreground hover:bg-muted",
         isActive && "bg-primary/10 text-primary",
       )}
@@ -40,7 +40,7 @@ export const SidebarItem = ({
       >
         <Icon className={cn("size-5 stroke-2 shrink-0", magic && "size-4")} />
       </span>
-      <span className="text-[13px] leading-none">{label}</span>
+      <span className="max-w-[68px] truncate text-[11.5px] leading-none lg:max-w-none lg:text-[13px]">{label}</span>
     </button>
   );
 };

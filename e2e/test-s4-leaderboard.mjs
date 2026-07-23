@@ -15,7 +15,11 @@ const board = [ mk("d1","Locandina hot",15,40), mk("d2","Post virale",8,30), mk(
 await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [mk("x","Esplora",0,1)], nextPage: null }) }));
 await page.route("**/api/social/leaderboard**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: board, nextPage: null }) }));
 
+const initialExplore = page.waitForResponse((response) =>
+  response.url().includes("/api/social/explore"),
+);
 await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+await initialExplore;
 await page.waitForSelector('[data-testid="tab-classifica"]', { timeout: 30000 });
 
 // il tab Classifica esiste

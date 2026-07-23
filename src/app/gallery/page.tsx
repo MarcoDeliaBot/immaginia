@@ -151,9 +151,9 @@ export default function GalleryPage() {
   const current = TABS.find((x) => x.id === tab)!;
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
             <Sparkles className="size-5 text-primary" />
             immaginia
@@ -161,16 +161,19 @@ export default function GalleryPage() {
           <Link
             href="/dashboard"
             data-testid="open-app"
-            className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+            className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
           >
             {t("social.openApp")}
           </Link>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-7">
+      <main className="max-w-6xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-7">
         {/* barra dei tab */}
-        <div className="flex items-center gap-2 mb-2" data-testid="gallery-tabs">
+        <div
+          className="-mx-3 mb-2 flex max-w-[calc(100%+1.5rem)] items-center gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:max-w-full sm:px-0"
+          data-testid="gallery-tabs"
+        >
           {TABS.map((x) => (
             <button
               key={x.id}
@@ -178,7 +181,7 @@ export default function GalleryPage() {
               data-testid={`tab-${x.id}`}
               onClick={() => setTab(x.id)}
               className={cn(
-                "h-10 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
+                "h-11 shrink-0 px-4 rounded-full text-[14px] font-medium inline-flex items-center gap-2 transition",
                 tab === x.id
                   ? "grad-magia text-white shadow-sm"
                   : "bg-white border text-slate-600 hover:text-foreground hover:border-primary/40",

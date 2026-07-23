@@ -29,11 +29,11 @@ export const SidebarItem = ({
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="group relative flex justify-center"
+      className="group relative flex h-[58px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl lg:h-auto lg:min-w-0 lg:flex-none"
     >
       <div
         className={cn(
-          "flex items-center justify-center size-11 rounded-xl bg-transparent transition",
+          "flex size-9 items-center justify-center rounded-xl bg-transparent transition lg:size-11",
           "hover:bg-white",
           isActive && "bg-white shadow-sm",
           accent && "text-yellow-500 hover:bg-yellow-50",
@@ -41,10 +41,13 @@ export const SidebarItem = ({
       >
         <Icon className={cn("size-5 stroke-2", accent && "fill-yellow-500")} />
       </div>
+      <span className="block max-w-full truncate px-0.5 text-[10px] font-medium leading-none text-slate-600 lg:hidden">
+        {label}
+      </span>
       {/* tooltip a comparsa (solo desktop, la sidebar è hidden lg:flex) */}
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100"
+        className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 lg:block"
       >
         {label}
       </span>

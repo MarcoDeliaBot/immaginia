@@ -194,14 +194,14 @@ export const Toolbar = ({
 
   if (editor?.selectedObjects.length === 0) {
     return (
-      <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2" />
+      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2" />
     );
   }
 
   // Elemento bloccato: si mostra SOLO il lucchetto (stile Canva)
   if (editor?.isSelectionLocked()) {
     return (
-      <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2">
+      <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&_button]:size-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:size-10">
         <Hint label={t("toolbar.unlock")} side="bottom" sideOffset={5}>
           <Button
             onClick={() => editor?.toggleLock()}
@@ -220,7 +220,7 @@ export const Toolbar = ({
   }
 
   return (
-    <div className="shrink-0 h-[56px] border-b bg-white w-full flex items-center overflow-x-auto z-[49] p-2 gap-x-2">
+    <div className="z-[49] flex h-[52px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-b bg-white p-1.5 [scrollbar-width:none] [&_button]:min-h-11 [&::-webkit-scrollbar]:hidden sm:h-[56px] sm:p-2 sm:[&_button]:min-h-10">
       {!isImage && (
         <div className="flex items-center h-full justify-center">
           <Hint label={t("toolbar.fill")} side="bottom" sideOffset={5}>

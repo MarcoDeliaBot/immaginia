@@ -72,12 +72,12 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
   const formatMatches = searchFormats(search, t);
 
   return (
-    <div className="rounded-2xl overflow-hidden grad-magia relative">
-      <div className="px-6 pt-10 pb-8 md:pt-14 md:pb-10 flex flex-col items-center text-center">
+    <div className="relative min-w-0 overflow-hidden rounded-2xl grad-magia">
+      <div className="flex flex-col items-center px-4 pb-5 pt-5 text-center sm:px-6 sm:pb-8 sm:pt-10 md:pb-10 md:pt-14">
         <h1 className="text-2xl md:text-4xl font-bold text-white drop-shadow-sm">
           {t("dash.hero.title")}
         </h1>
-        <div className="mt-6 w-full max-w-xl relative">
+        <div className="relative mt-3 w-full max-w-xl sm:mt-6">
           <Search className="size-4 absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
@@ -129,13 +129,16 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
         )}
 
         {/* scorciatoie formato: un clic = editor già del formato giusto */}
-        <div className="mt-7 flex flex-wrap justify-center gap-4 md:gap-6" data-testid="dash-presets">
+        <div
+          className="mt-5 flex w-full snap-x items-start justify-start gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-7 sm:flex-wrap sm:justify-center sm:gap-4 sm:overflow-visible sm:px-0 md:gap-6"
+          data-testid="dash-presets"
+        >
           {PRESETS.map((p) => (
             <button
               key={p.key}
               type="button"
               onClick={() => create(p)}
-              className="group flex flex-col items-center gap-1.5 w-[76px]"
+              className="group flex w-[68px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1 sm:w-[76px]"
             >
               <span
                 className={`size-12 rounded-2xl ${p.color} flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:shadow-md bg-white/95`}
@@ -156,7 +159,7 @@ export const Hero = ({ search, onSearch }: HeroProps) => {
             type="button"
             onClick={() => router.push("/video")}
             data-testid="dash-preset-video"
-            className="group flex flex-col items-center gap-1.5 w-[76px]"
+            className="group flex w-[68px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1 sm:w-[76px]"
           >
             <span className="size-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:shadow-md bg-white/95">
               <Clapperboard className="size-5" />

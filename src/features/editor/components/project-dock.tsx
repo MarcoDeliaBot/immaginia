@@ -170,12 +170,12 @@ export const ProjectDock = ({
   };
 
   return (
-    <div className="absolute bottom-4 left-4 z-40 flex flex-col items-start gap-2">
+    <div className="absolute bottom-2 left-1/2 z-40 flex max-w-[calc(100%-16px)] -translate-x-1/2 flex-col items-center gap-2 lg:bottom-4 lg:left-4 lg:translate-x-0 lg:items-start">
       {/* ── pannello NOTE ── */}
       {panel === "notes" && (
         <div
           data-testid="notes-panel"
-          className="w-[340px] max-h-[52vh] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
+          className="max-h-[52vh] w-[calc(100vw-24px)] max-w-[340px] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
@@ -332,7 +332,7 @@ export const ProjectDock = ({
       {panel === "log" && (
         <div
           data-testid="project-log"
-          className="w-[320px] max-h-[46vh] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
+          className="max-h-[46vh] w-[calc(100vw-24px)] max-w-[320px] overflow-y-auto rounded-2xl border bg-white p-3 shadow-2xl"
         >
           <div className="mb-2 flex items-center justify-between">
             <h4 className="flex items-center gap-2 text-[15px] font-semibold text-slate-800">
@@ -382,7 +382,7 @@ export const ProjectDock = ({
       )}
 
       {/* ── barretta strumenti ── */}
-      <div className="flex items-center gap-1 rounded-full border bg-white p-1 shadow-lg">
+      <div className="flex max-w-full items-center gap-1 overflow-x-auto rounded-full border bg-white p-1 shadow-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           data-testid="dock-note"

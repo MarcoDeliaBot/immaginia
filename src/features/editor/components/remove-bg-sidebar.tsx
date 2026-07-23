@@ -22,7 +22,7 @@ interface RemoveBgSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 };
 
-// GRATIS: lo scontorno gira NEL BROWSER (MODNet, Apache-2.0). Niente server/chiavi.
+// GRATIS: lo scontorno gira NEL BROWSER (BiRefNet Lite 512, MIT). Niente server/chiavi.
 export const RemoveBgSidebar = ({
   editor,
   activeTool,

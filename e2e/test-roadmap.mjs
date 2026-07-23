@@ -29,12 +29,10 @@ try {
     "la pagina mostra il messaggio di prodotto",
   );
   check(
-    Boolean(
-      await page
-        .locator('[data-testid="public-roadmap"]')
-        .getAttribute("data-roadmap-version"),
-    ),
-    "espone una versione roadmap verificabile",
+    (await page
+      .locator('[data-testid="public-roadmap"]')
+      .getAttribute("data-roadmap-version")) === "2026.07.23-5",
+    "espone la versione roadmap corrente 2026.07.23-5",
   );
   check(
     Boolean(

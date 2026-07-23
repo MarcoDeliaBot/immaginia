@@ -4,9 +4,11 @@
 // UI/UX in sandbox dove il database Neon non è raggiungibile.
 // In produzione risponde 404.
 import { notFound } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Hero } from "@/app/(dashboard)/hero";
+import { Navbar } from "@/app/(dashboard)/navbar";
+import { Sidebar } from "@/app/(dashboard)/sidebar";
 import {
   ProjectsView,
   ProjectItem,
@@ -120,6 +122,7 @@ export default function DashboardPreview() {
   }
 
   const [search, setSearch] = useState("");
+  const [hydrated, setHydrated] = useState(false);
   const [view, setView] = useState<ViewMode>("grid");
   const [sort, setSort] = useState<SortMode>("recent");
   const [tab, setTab] = useState<TabMode>("active");
@@ -131,6 +134,8 @@ export default function DashboardPreview() {
   const [activeFolder, setActiveFolder] = useState<string | null>(null);
   const [starFilter, setStarFilter] = useState(false);
   const [kindFilter, setKindFilter] = useState<string | null>(null);
+
+  useEffect(() => setHydrated(true), []);
 
   const q = search.trim().toLowerCase();
   const folderNames = new Map(folders.map((folder) => [folder.id, folder.name]));
@@ -157,9 +162,18 @@ export default function DashboardPreview() {
     );
 
   return (
-    <div className="flex flex-col space-y-8 max-w-screen-xl mx-auto p-6 pb-10 bg-muted min-h-screen">
-      <Hero search={search} onSearch={setSearch} />
-      <ProjectsView
+    <div
+      data-testid="dashboard-preview-root"
+      data-hydrated={hydrated ? "true" : "false"}
+      className="min-h-[100dvh] overflow-x-clip bg-muted"
+    >
+      <Sidebar />
+      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[76px]">
+        <Navbar />
+        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:p-8">
+          <div className="mx-auto flex w-full max-w-screen-xl min-w-0 flex-col space-y-5 sm:space-y-8">
+            <Hero search={search} onSearch={setSearch} />
+            <ProjectsView
         items={shown}
         view={view}
         onViewChange={setView}
@@ -252,7 +266,10 @@ export default function DashboardPreview() {
             ),
           );
         }}
-      />
+            />
+          </div>
+        </main>
+      </div>
     </div>
   );
 }

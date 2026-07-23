@@ -16,6 +16,7 @@ import {
   MousePointer2,
   Sparkles,
   SquareSplitHorizontal,
+  X,
 } from "lucide-react";
 
 import {
@@ -93,6 +94,8 @@ const Section = ({
 interface PropertiesPanelProps {
   editor: Editor | undefined;
   onChangeActiveTool: (tool: ActiveTool) => void;
+  mobileOpen?: boolean;
+  onMobileClose?: () => void;
 }
 
 const SWATCHES = [
@@ -139,6 +142,8 @@ const displayLabel = (o?: any) => {
 export const PropertiesPanel = ({
   editor,
   onChangeActiveTool,
+  mobileOpen,
+  onMobileClose,
 }: PropertiesPanelProps) => {
   const { t } = useI18n();
   const selected = editor?.selectedObjects[0];
@@ -525,7 +530,27 @@ export const PropertiesPanel = ({
   const cropping = editor?.isCropping() ?? false;
 
   return (
-    <aside className="hidden lg:flex flex-col w-[300px] shrink-0 bg-white border-l overflow-y-auto">
+    <aside
+      data-testid="properties-panel"
+      className={cn(
+        "flex-col overflow-y-auto border-l bg-white",
+        mobileOpen
+          ? "fixed inset-x-0 bottom-[calc(72px+env(safe-area-inset-bottom))] z-[69] flex max-h-[72dvh] w-full rounded-t-2xl border-t shadow-2xl"
+          : "hidden",
+        "lg:static lg:flex lg:max-h-none lg:w-[300px] lg:shrink-0 lg:rounded-none lg:border-t-0 lg:shadow-none",
+      )}
+    >
+      <div className="sticky top-0 z-10 flex h-12 items-center justify-between border-b bg-white px-4 lg:hidden">
+        <span className="text-[15px] font-semibold">{t("rail.settings")}</span>
+        <button
+          type="button"
+          aria-label={t("common.close")}
+          onClick={onMobileClose}
+          className="grid size-10 place-items-center rounded-full hover:bg-slate-100"
+        >
+          <X className="size-5" />
+        </button>
+      </div>
       {cropping && (
         <div className="p-4 space-y-4">
           <span className="inline-flex items-center gap-2 text-[13px] font-mono uppercase tracking-wide text-primary bg-primary/10 px-2.5 py-1 rounded-full">

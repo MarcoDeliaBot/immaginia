@@ -170,11 +170,11 @@ export const SupportClient = () => {
   };
 
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 pb-12">
+    <div data-testid="support-root" className="mx-auto flex min-w-0 max-w-6xl flex-col gap-6 pb-12">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-3 text-3xl font-bold text-slate-900">
-            <LifeBuoy className="size-8 text-primary" /> {t("support.title")}
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:gap-3 sm:text-3xl">
+            <LifeBuoy className="size-7 text-primary sm:size-8" /> {t("support.title")}
           </h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{t("support.subtitle")}</p>
         </div>
@@ -187,7 +187,7 @@ export const SupportClient = () => {
         </button>
       </header>
 
-      <div className="grid min-h-[560px] overflow-hidden rounded-2xl border bg-white lg:grid-cols-[340px_1fr]">
+      <div className="grid min-h-[calc(100dvh-13rem)] min-w-0 overflow-hidden rounded-2xl border bg-white lg:min-h-[560px] lg:grid-cols-[340px_minmax(0,1fr)]">
         <aside className={cn("border-r", (selected || newOpen) && "hidden lg:block")}>
           <h2 className="border-b px-5 py-4 font-semibold">{t("support.myTickets")}</h2>
           {loading ? (
@@ -257,7 +257,7 @@ export const SupportClient = () => {
             loadingThread || !current ? (
               <div className="grid h-full place-items-center"><Loader2 className="size-6 animate-spin" /></div>
             ) : (
-              <div className="flex h-full min-h-[560px] flex-col">
+              <div className="flex h-full min-h-[calc(100dvh-13rem)] min-w-0 flex-col lg:min-h-[560px]">
                 <div className="border-b p-5">
                   <button type="button" onClick={() => setSelected(null)} className="mb-3 inline-flex items-center gap-1 text-sm text-muted-foreground lg:hidden">
                     <ArrowLeft className="size-4" /> {t("support.myTickets")}
@@ -279,8 +279,8 @@ export const SupportClient = () => {
                     </div>
                   ))}
                 </div>
-                <form onSubmit={sendReply} className="flex gap-2 border-t p-4">
-                  <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={8000} rows={2} placeholder={t("support.replyPlaceholder")} className="min-h-12 flex-1 resize-none rounded-xl border p-3 text-sm outline-none focus:border-primary" />
+                <form onSubmit={sendReply} className="flex min-w-0 gap-2 border-t p-3 sm:p-4">
+                  <textarea value={reply} onChange={(e) => setReply(e.target.value)} maxLength={8000} rows={2} placeholder={t("support.replyPlaceholder")} className="min-h-12 min-w-0 flex-1 resize-none rounded-xl border p-3 text-sm outline-none focus:border-primary" />
                   <button disabled={submitting || !reply.trim()} aria-label={t("support.send")} className="grid size-12 place-items-center self-end rounded-xl bg-primary text-white disabled:opacity-40"><Send className="size-5" /></button>
                 </form>
               </div>

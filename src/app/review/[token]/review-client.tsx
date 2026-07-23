@@ -159,10 +159,10 @@ export const ReviewClient = () => {
   const date = (value: string) => new Intl.DateTimeFormat(lang, { dateStyle: "medium", timeStyle: "short" }).format(new Date(value));
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-white px-4 md:px-7">
-        <Logo />
-        <div className="min-w-0 flex-1 border-l pl-4">
+    <main className="min-h-[100dvh] overflow-x-clip bg-slate-100">
+      <header className="sticky top-0 z-30 flex h-16 min-w-0 items-center gap-2 border-b bg-white px-3 sm:gap-4 sm:px-4 md:px-7">
+        <span className="hidden sm:inline-flex"><Logo /></span>
+        <div className="min-w-0 flex-1 sm:border-l sm:pl-4">
           <h1 className="truncate text-sm font-semibold text-slate-900">{data.project.name}</h1>
           <p className="text-xs text-muted-foreground">{t("review.private")}</p>
         </div>
@@ -176,7 +176,7 @@ export const ReviewClient = () => {
       </header>
 
       <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[minmax(0,1fr)_380px]">
-        <section className="flex items-start justify-center overflow-auto p-5 md:p-10">
+        <section className="flex min-w-0 items-start justify-center overflow-auto p-3 sm:p-5 md:p-10">
           <div
             role={data.role === "viewer" ? undefined : "button"}
             tabIndex={data.role === "viewer" ? undefined : 0}
@@ -197,8 +197,8 @@ export const ReviewClient = () => {
           </div>
         </section>
 
-        <aside className="border-l bg-white">
-          <div className="space-y-4 border-b p-5">
+        <aside className="min-w-0 border-l bg-white">
+          <div className="space-y-4 border-b p-4 sm:p-5">
             <div className="flex items-center gap-2"><ShieldCheck className="size-5 text-primary" /><h2 className="font-semibold">{t("review.title")}</h2></div>
             <label className="block text-xs font-medium text-muted-foreground">{t("review.yourName")}<input data-testid="review-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} className="mt-1.5 h-10 w-full rounded-xl border px-3 text-sm text-slate-900" /></label>
             {data.role === "approver" && (
@@ -209,7 +209,7 @@ export const ReviewClient = () => {
             )}
           </div>
 
-          <div className="max-h-[48vh] space-y-3 overflow-auto p-5">
+          <div className="max-h-[48vh] space-y-3 overflow-auto p-4 sm:p-5">
             <h3 className="flex items-center gap-2 text-sm font-semibold"><MessageSquarePlus className="size-4" />{t("review.comments")} ({openComments.length})</h3>
             {openComments.length === 0 ? <p className="py-6 text-center text-sm text-muted-foreground">{t("review.noComments")}</p> : openComments.map((comment, index) => (
               <article key={comment.id} data-testid="review-comment-item" className="rounded-xl border p-3 text-sm">
@@ -220,7 +220,7 @@ export const ReviewClient = () => {
           </div>
 
           {data.role !== "viewer" && (
-            <form onSubmit={sendComment} className="sticky bottom-0 space-y-2 border-t bg-white p-5">
+            <form onSubmit={sendComment} className="sticky bottom-0 space-y-2 border-t bg-white p-4 sm:p-5">
               {pin ? <p className="flex items-center gap-1.5 text-xs font-medium text-primary"><MousePointerClick className="size-3.5" />{t("review.pinPlaced")}</p> : <p className="text-xs text-muted-foreground">{t("review.clickHint")}</p>}
               <textarea data-testid="review-comment-input" value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} rows={3} placeholder={t("review.commentPlaceholder")} className="w-full resize-none rounded-xl border p-3 text-sm" />
               <button data-testid="review-comment-send" disabled={sending || !name.trim() || !text.trim()} className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-primary font-semibold text-white disabled:opacity-40">{sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}{t("review.send")}</button>

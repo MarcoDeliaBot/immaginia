@@ -3,30 +3,31 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-3";
+const ROADMAP_VERSION = "2026.07.23-5";
 const UPDATED_AT = "23 luglio 2026";
 
 const delivered = [
-  "Editor grafico multipagina con strumenti professionali e AI nel browser",
+  "Editor multipagina e rimozione sfondo BiRefNet 512 verificata nel browser",
   "Modelli navigabili, import PSD/SVG/PDF, Brand Kit e Bulk Create",
   "Profili, galleria, like, commenti, remix, raccolte e messaggi",
   "Studio Video con timeline, filtri, musica, titoli, split e rotazione",
   "Collaborazione, cronologia versioni, supporto e amministrazione",
+  "Ripristino mobile completo: 11 aree e 6 viewport nel gate 100/100",
   "32 lingue dell’area europea e 92 famiglie di font disponibili",
 ];
 
 const active = [
   "Sicurezza, affidabilità e test con servizi reali",
   "Riduzione del traffico dati e gestione media più scalabile",
-  "P0 Mobile Recovery: Dashboard, Editor e navigazione touch affidabile",
+  "QA su dispositivi fisici e PWA offline dopo la Mobile Recovery",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
   "Licenza e tracciamento del riuso dei progetti pubblici",
 ];
 
 const planned = [
   {
-    title: "Ripristino mobile completo",
-    text: "Shell e navigazione adattive, Dashboard compatta, Editor touch senza tagli o sovrapposizioni e gate automatico da 320 px a tablet.",
+    title: "PWA e hardening su dispositivi",
+    text: "Il recupero responsive è completato. Prossimo livello: tastiera virtuale e gesti su iOS/Android fisici, service worker, offline minimo e poi involucro store.",
   },
   {
     title: "Homepage locali, non semplici traduzioni",

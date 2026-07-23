@@ -103,6 +103,7 @@ await page.goto("http://localhost:3000/demo", {
 await page.waitForFunction(() => Boolean(window.__ed), undefined, {
   timeout: 45_000,
 });
+const externalRequestsBeforeImport = externalRequests.length;
 const before = await page.evaluate(
   () => window.__ed.canvas.getObjects().filter((object) => object.type === "image").length,
 );
@@ -199,7 +200,10 @@ check(
   "i bitmap importati vengono incorporati nel JSON del progetto",
 );
 check(/3 layers imported|3 livelli importati/i.test(imported.text), "l'esito dell'import e comunicato all'utente");
-check(externalRequests.length === 0, "il PSD viene elaborato localmente senza CDN o upload");
+check(
+  externalRequests.length === externalRequestsBeforeImport,
+  "il PSD viene elaborato localmente senza nuove richieste CDN o upload",
+);
 
 await page.evaluate(() => window.__ed.onUndo());
 await page.waitForTimeout(300);

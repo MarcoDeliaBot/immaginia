@@ -3,6 +3,7 @@
 import { fabric } from "fabric";
 import debounce from "lodash.debounce";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SlidersHorizontal } from "lucide-react";
 
 import { ResponseType } from "@/features/projects/api/use-get-project";
 import { useUpdateProject } from "@/features/projects/api/use-update-project";
@@ -31,6 +32,7 @@ import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { Rulers } from "@/features/editor/components/rulers";
 import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
+import { useI18n } from "@/lib/i18n";
 
 interface EditorProps {
   initialData: ResponseType["data"];
@@ -72,6 +74,7 @@ const shrinkDataUrl = (src: string): Promise<string> =>
   });
 
 export const Editor = ({ initialData, demo }: EditorProps) => {
+  const { t } = useI18n();
   const { mutate } = useUpdateProject(initialData.id);
 
   // Dashboard V2: a ogni salvataggio va anche l'ANTEPRIMA (pagina 1) del
@@ -140,6 +143,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   });
 
   const [activeTool, setActiveTool] = useState<ActiveTool>("select");
+  const [mobilePropertiesOpen, setMobilePropertiesOpen] = useState(false);
   // Menu tasto destro (Fase 3)
   const [ctxMenu, setCtxMenu] = useState<{
     x: number;
@@ -408,7 +412,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
   }, [init]);
 
   return (
-    <div className="h-full flex flex-col">
+    <div className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
       <Navbar
         id={initialData.id}
         editor={editor}
@@ -419,7 +423,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           if (!demo && name.trim()) mutate({ name: name.trim() });
         }}
       />
-      <div className="absolute h-[calc(100%-68px)] w-full top-[68px] flex">
+      <div className="absolute top-[104px] flex h-[calc(100dvh-104px)] w-full min-w-0 overflow-hidden lg:top-[68px] lg:h-[calc(100dvh-68px)] [@media(max-height:500px)]:top-[56px] [@media(max-height:500px)]:h-[calc(100dvh-56px)]">
         <Sidebar
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}
@@ -429,7 +433,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           activeTool={activeTool}
           onChangeActiveTool={onChangeActiveTool}
         />
-        <main className="bg-muted flex-1 overflow-auto relative flex flex-col">
+        <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-muted pb-[calc(72px+env(safe-area-inset-bottom))] lg:pb-0">
           <Toolbar
             editor={editor}
             activeTool={activeTool}
@@ -439,7 +443,7 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
           <div
             data-onboarding="canvas"
             data-testid="editor-canvas-area"
-            className="flex-1 h-[calc(100%-204px)] bg-muted relative"
+            className="relative min-h-0 flex-1 touch-none overflow-hidden overscroll-contain bg-muted"
             ref={containerRef}
             onContextMenu={(e) => {
               // Menu tasto destro (Fase 3): trova l'oggetto sotto il cursore
@@ -480,6 +484,16 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
               projectId={initialData.id}
               demo={demo}
             />
+            <button
+              type="button"
+              data-testid="mobile-properties"
+              aria-label={t("rail.settings")}
+              title={t("rail.settings")}
+              onClick={() => setMobilePropertiesOpen(true)}
+              className="absolute right-3 top-3 z-[60] grid size-11 place-items-center rounded-full border bg-white text-slate-700 shadow-lg lg:hidden"
+            >
+              <SlidersHorizontal className="size-5" />
+            </button>
             {/* Assistente "come funziona" (Marco 20/7): scrive + parla + demo */}
             <HelpAssistant />
             <EditorOnboarding autoStart={!demo} />
@@ -501,6 +515,8 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
         <PropertiesPanel
           editor={editor}
           onChangeActiveTool={onChangeActiveTool}
+          mobileOpen={mobilePropertiesOpen}
+          onMobileClose={() => setMobilePropertiesOpen(false)}
         />
       </div>
       <ShortcutsHelp />

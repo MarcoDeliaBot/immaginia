@@ -1,4 +1,4 @@
-// Rimozione sfondo NEL BROWSER con BiRefNet_lite (licenza MIT) via
+// Rimozione sfondo NEL BROWSER con BiRefNet Lite 512 (licenza MIT) via
 // transformers.js. Gratis, uso commerciale OK, nessun server né chiave API.
 //
 // PERCHÉ BiRefNet e non più MODNet (Marco 23/7, "il remove background è un
@@ -6,23 +6,24 @@
 // persone, pessimo su prodotti/oggetti/loghi/scene. BiRefNet è general-purpose
 // (Dichotomous Image Segmentation): scontorna QUALSIASI soggetto con bordi
 // puliti. In più eravamo passati a `q8` (8 bit), che sgranava i bordi: ora
-// precisione fp16.
+// precisione fp16. La conversione a 512 px è quella browser-ready: il modello
+// upstream a 1024 px esaurisce la memoria WASM durante OrtRun.
 //
 // La LIBRERIA è self-hostata nel bundle (vedi transformers-runtime.ts): il
 // vecchio import dal CDN jsdelivr falliva sul live ("Couldn't split the image",
-// Marco 21/7). Il peso ONNX (~114MB fp16) è troppo grande per GitHub: lo scarica
+// Marco 21/7). Il peso ONNX (~98.5MB fp16) è troppo grande per il repo: lo scarica
 // lo script di build scripts/fetch-remove-bg-model.mjs dentro public/models
 // (servito dal nostro dominio); se manca, transformers.js ripiega sull'hub HF
 // (allowRemoteModels) e resta in cache nel browser dopo il primo uso.
 
 import { transformers, rawImageFromElement } from "@/lib/transformers-runtime";
 
-const MODEL_ID = "onnx-community/BiRefNet_lite";
+const MODEL_ID = "studioludens/birefnet-lite-512";
 
 let cached: Promise<{ model: any; processor: any }> | null = null;
 async function getModel() {
   const { AutoModel, AutoProcessor } = await transformers();
-  // fp16: metà del peso dell'fp32 (114MB vs 224MB) a parità di qualità. Gira sul
+  // fp16: peso e memoria inferiori all'fp32 a parità di architettura. Gira sul
   // runtime WASM che serviamo da /ort/. dtype esplicito = nessuna sorpresa.
   const model = await AutoModel.from_pretrained(MODEL_ID, {
     device: "wasm",
@@ -55,12 +56,15 @@ export async function removeBackground(
   }
   if (!image) image = await RawImage.fromURL(url);
   const { pixel_values } = await processor(image);
-  // BiRefNet: input `input_image`, output `output_image` (logit). Serve la
+  // BiRefNet: input `input_image`, output `logits`. Serve la
   // SIGMOIDE per portarlo a 0..1 (MODNet invece dava già una matte 0..1).
   // Fallback sui nomi per robustezza se il grafo ONNX cambia etichette.
   const result: any = await model({ input_image: pixel_values });
   const logits: any =
-    result?.output_image ?? result?.output ?? Object.values(result ?? {})[0];
+    result?.logits ??
+    result?.output_image ??
+    result?.output ??
+    Object.values(result ?? {})[0];
 
   // logit → sigmoide → 0..255, ridimensionata all'originale
   const mask: any = await RawImage.fromTensor(

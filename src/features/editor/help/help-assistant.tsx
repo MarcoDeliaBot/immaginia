@@ -108,7 +108,7 @@ export const HelpAssistant = () => {
         onClick={() => setOpen((o) => !o)}
         title={t("help.button")}
         aria-label={t("help.button")}
-        className="fixed bottom-4 right-4 z-[45] grid size-12 place-items-center rounded-full grad-magia text-white shadow-lg transition hover:brightness-105"
+        className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-3 z-[67] grid size-12 place-items-center rounded-full grad-magia text-white shadow-lg transition hover:brightness-105 lg:bottom-4 lg:right-4 lg:z-[45]"
       >
         <Sparkles className="size-5" />
       </button>
@@ -116,7 +116,7 @@ export const HelpAssistant = () => {
       {open && (
         <div
           data-testid="help-panel"
-          className="fixed bottom-20 right-4 z-[46] w-[360px] max-w-[calc(100vw-2rem)] max-h-[74vh] rounded-2xl border bg-white shadow-2xl flex flex-col overflow-hidden"
+          className="fixed bottom-[calc(144px+env(safe-area-inset-bottom))] right-3 z-[67] flex max-h-[64vh] w-[360px] max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border bg-white shadow-2xl lg:bottom-20 lg:right-4 lg:z-[46] lg:max-h-[74vh] lg:max-w-[calc(100vw-2rem)]"
         >
           {/* header */}
           <div className="flex items-center gap-2 px-4 py-3 border-b bg-gradient-to-r from-violet-50 to-fuchsia-50">

@@ -407,10 +407,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
   return (
     <div className="space-y-4" data-testid="projects-view">
       {/* barra controlli */}
-      <div className="flex items-center gap-2 flex-wrap">
-        <h3 className="font-semibold text-lg mr-auto">{t("dash.recent")}</h3>
+      <div className="flex min-w-0 items-center gap-2 flex-wrap">
+        <h3 className="mr-auto w-full font-semibold text-lg sm:w-auto">{t("dash.recent")}</h3>
         {/* tab attivi/archiviati */}
-        <div className="flex rounded-full border p-0.5 bg-slate-50">
+        <div className="flex max-w-full overflow-x-auto rounded-full border bg-slate-50 p-0.5">
           {(["active", "archived", "trash"] as TabMode[]).map((tab) => (
             <button
               key={tab}
@@ -421,7 +421,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 props.onTabChange(tab);
               }}
               className={cn(
-                "px-3 h-7 rounded-full text-xs font-medium transition",
+                "h-10 shrink-0 rounded-full px-3 text-[13px] font-medium transition sm:h-8 sm:text-xs",
                 props.tab === tab
                   ? "bg-white shadow-sm text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -443,7 +443,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             props.onKindFilterChange(e.target.value || null);
           }}
           data-testid="dash-kind"
-          className="h-8 rounded-md border bg-white px-2 text-xs font-medium text-muted-foreground outline-none hover:text-foreground"
+          className="h-11 min-w-0 max-w-[145px] rounded-md border bg-white px-2 text-[13px] font-medium text-muted-foreground outline-none hover:text-foreground sm:h-8 sm:text-xs"
         >
           <option value="">{t("dash.kind.all")}</option>
           {(
@@ -466,7 +466,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           value={props.sort}
           onChange={(e) => props.onSortChange(e.target.value as SortMode)}
           data-testid="dash-sort"
-          className="h-8 rounded-md border bg-white px-2 text-xs font-medium text-muted-foreground outline-none hover:text-foreground"
+          className="h-11 min-w-0 max-w-[130px] rounded-md border bg-white px-2 text-[13px] font-medium text-muted-foreground outline-none hover:text-foreground sm:h-8 sm:text-xs"
         >
           <option value="recent">{t("dash.sort.recent")}</option>
           <option value="name">{t("dash.sort.name")}</option>
@@ -478,7 +478,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           data-testid="select-toggle"
           onClick={() => (selecting ? exitSelect() : setSelecting(true))}
           className={cn(
-            "h-8 px-2.5 rounded-md border text-xs font-medium inline-flex items-center gap-1.5 transition",
+            "h-11 rounded-md border px-2.5 text-[13px] font-medium inline-flex items-center gap-1.5 transition sm:h-8 sm:text-xs",
             selecting
               ? "bg-primary/10 border-primary/40 text-primary"
               : "bg-white text-muted-foreground hover:text-foreground",
@@ -502,7 +502,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid={`view-${mode}`}
               onClick={() => props.onViewChange(mode)}
               className={cn(
-                "size-8 flex items-center justify-center transition",
+                "flex size-11 items-center justify-center transition sm:size-8",
                 props.view === mode
                   ? "bg-primary/10 text-primary"
                   : "bg-white text-muted-foreground hover:text-foreground",
@@ -515,7 +515,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       </div>
 
       {/* cartelle: chips filtro (Fase 2) + Preferiti (2b) */}
-      <div className="flex items-center gap-2 flex-wrap" data-testid="folder-chips">
+      <div className="flex max-w-full items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0" data-testid="folder-chips">
         <button
           type="button"
           data-testid="star-filter"
@@ -524,7 +524,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             props.onStarFilterChange(!props.starFilter);
           }}
           className={cn(
-            "px-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1",
+            "h-10 shrink-0 rounded-full border px-2.5 text-[13px] font-medium transition inline-flex items-center gap-1 sm:h-7 sm:text-xs",
             props.starFilter
               ? "bg-amber-50 border-amber-300 text-amber-600"
               : "bg-white text-muted-foreground hover:text-foreground",
@@ -541,7 +541,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             props.onFolderChange(null);
           }}
           className={cn(
-            "px-3 h-7 rounded-full text-xs font-medium border transition",
+            "h-10 shrink-0 rounded-full border px-3 text-[13px] font-medium transition sm:h-7 sm:text-xs",
             props.activeFolder === null
               ? "bg-primary/10 border-primary/30 text-primary"
               : "bg-white text-muted-foreground hover:text-foreground",
@@ -559,7 +559,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 props.onFolderChange(f.id);
               }}
               className={cn(
-                "pl-2.5 h-7 rounded-full text-xs font-medium border transition inline-flex items-center gap-1.5",
+                "h-10 shrink-0 rounded-full border pl-2.5 text-[13px] font-medium transition inline-flex items-center gap-1.5 sm:h-7 sm:text-xs",
                 props.activeFolder === f.id
                   ? "bg-primary/10 border-primary/30 text-primary pr-1.5"
                   : "bg-white text-muted-foreground hover:text-foreground pr-2.5",
@@ -601,7 +601,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           type="button"
           data-testid="folder-new"
           onClick={() => setNewFolderOpen(true)}
-          className="px-2.5 h-7 rounded-full text-xs font-medium border border-dashed text-muted-foreground hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1"
+          className="h-10 shrink-0 rounded-full border border-dashed px-2.5 text-[13px] font-medium text-muted-foreground hover:text-primary hover:border-primary/40 transition inline-flex items-center gap-1 sm:h-7 sm:text-xs"
         >
           <FolderPlus className="size-3.5" /> {t("dash.folder.new")}
         </button>
@@ -723,7 +723,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* skeleton */}
       {props.loading && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
               <div className="aspect-[4/3] bg-slate-100 animate-pulse" />
@@ -799,7 +799,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* GRIGLIA */}
       {!props.loading && props.items.length > 0 && props.view === "grid" && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {props.items.map((p) => (
             <div
               key={p.id}

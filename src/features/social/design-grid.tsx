@@ -54,7 +54,7 @@ const DesignCard = ({
   return (
     <div
       data-testid="public-design"
-      className="relative mb-4 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+      className="relative mb-3 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow sm:mb-4"
     >
       {rank !== undefined && (
         <span
@@ -189,7 +189,7 @@ export const DesignGrid = ({
   return (
     <div
       data-testid="design-grid"
-      className="columns-2 sm:columns-3 lg:columns-4 gap-4 [column-fill:_balance]"
+      className="columns-1 gap-3 min-[360px]:columns-2 sm:columns-3 sm:gap-4 lg:columns-4 [column-fill:_balance]"
     >
       {designs.map((d, i) => (
         <DesignCard

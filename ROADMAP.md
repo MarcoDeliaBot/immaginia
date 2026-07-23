@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v3)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v5)
 
-> Aggiornata: **23 luglio 2026** (audit repository + CI + prodotto live) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **23 luglio 2026** (Mobile Recovery P0 + audit repository/CI/live) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -39,16 +39,16 @@ individuato debiti concreti che diventerebbero costosi appena arrivasse traffico
 |---|---:|---|
 | Visione e potenziale | **9,0/10** | Dimostrare con dati che creazione, social e opportunità si alimentano davvero |
 | Ampiezza funzionale | **9,0/10** | Rifinire i flussi centrali prima di moltiplicare altra superficie |
-| UX e coerenza | **7,4/10** | Ripristinare Dashboard/Editor mobile, correggere Gallery/Video, densità e stati di caricamento |
-| Architettura applicativa | **7,0/10** | Spezzare i moduli giganti, montare i pannelli su richiesta, unificare le migrazioni |
-| Qualità del codice | **7,2/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
-| Test e affidabilità | **7,8/10** | Aggiungere staging con DB reale, baseline coverage e rendere visibili i retry/flaky |
+| UX e coerenza | **8,2/10** | Consolidare gesti/tastiera su dispositivi fisici, densità e stati di caricamento |
+| Architettura applicativa | **7,4/10** | Continuare a spezzare i moduli giganti; il mount del solo pannello editor attivo è fatto |
+| Qualità del codice | **7,5/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
+| Test e affidabilità | **8,5/10** | Gate mobile 100/100; aggiungere staging con DB reale, coverage e visibilità retry/flaky |
 | Sicurezza | **5,8/10** | Aggiornare Next, valutare Sharp, CSP, rate limit distribuito e tutela minori |
 | Scalabilità operativa | **5,5/10** | Togliere JSON/base64 pesanti da Postgres e dalle liste; storage oggetti e code |
 | Prontezza commerciale | **6,2/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
-| Mobile/PWA | **4,8/10** | Mobile Recovery completa, touch affidabile, service worker/offline e poi involucro store |
+| Mobile/PWA | **7,5/10** | Recovery responsive completata; restano QA fisica, service worker/offline e involucro store |
 
-**Valutazione complessiva attuale: 7,0/10.** Non è un verdetto insufficiente:
+**Valutazione complessiva attuale: 7,5/10.** Non è un verdetto insufficiente:
 è una beta viva, originale e promettente. Il salto non si ottiene cancellando
 idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 — MUSA, Quest, opportunità professionali, app, Business, Video — di reggere.
@@ -62,11 +62,11 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
    dashboard non deve leggere il JSON di ogni progetto; avatar e media social
    non devono viaggiare come base64 ripetuti. Introdurre anteprime/materiali
    leggeri e storage oggetti con route cacheabile fuori dalla catch-all API.
-3. **P0 · Mobile Recovery:** l'intero prodotto deve tornare navigabile su
-   telefono. Le nuove prove mostrano anche Dashboard ed Editor in stato
-   insufficiente, oltre all'overflow già misurato in `/gallery` e `/video`.
-   Correggere prima shell, navigazione e flussi primari; poi introdurre un gate
-   automatico su viewport reali.
+3. ✅ **P0 · Mobile Recovery completata nel prodotto e nel gate automatico:**
+   shell, Dashboard, Editor e superfici secondarie sono adattive; il gate copre
+   11 aree e 6 viewport da 320 px al tablet, incluso landscape, con **100/100**
+   controlli verdi. La QA su iOS/Android fisici, tastiera virtuale e pinch resta
+   un hardening P1 distinto, insieme alla PWA offline.
 4. **P0 · Misurazione prima dell'algoritmo:** registrare impression, posizione,
    versione ranking, aperture, remix, pubblicazioni, errori e tempi; misurare
    attivazione, D1/D7/D30 e qualità delle sessioni. Senza questi dati MUSA non
@@ -79,10 +79,9 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 6. **P1 · Affidabilità reale:** suite d'integrazione contro un DB di staging,
    smoke produzione non mutanti, coverage iniziale e report dei test che passano
    soltanto al secondo tentativo.
-7. **P1 · Editor sostenibile:** montare solo il pannello attivo e dividere i
-   moduli più grandi. Una tela vuota monta oggi circa 2.554 nodi DOM, 574 bottoni
-   e 195 immagini, anche se solo una piccola parte è visibile.
-8. **P1 · PWA prima degli store:** correggere touch/feed, aggiungere service
+7. **P1 · Editor sostenibile:** ✅ montaggio del solo pannello attivo completato;
+   continuare dividendo i moduli più grandi e misurando il nuovo budget DOM.
+8. **P1 · PWA prima degli store:** consolidare gesti/tastiera su device, aggiungere service
    worker e offline minimo; solo dopo impacchettare con Capacitor. La tecnologia
    lo permette: il limite attuale è la maturità mobile, non l'idea dell'app.
 9. **P1 · MUSA/Quest:** implementare il piano già preservato, ma dopo telemetria,
@@ -94,7 +93,7 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Richiesta | Stato reale | Lavoro registrato |
 |---|---|---|
 | Roadmap pubblica verificabile | ✅ **Costruita** su `/roadmap` | Data, versione, revisione Vercel, link health, sitemap e smoke mobile |
-| Ripristino mobile completo | 🔴 **P0: oggi non utilizzabile in modo affidabile** | Dashboard, Editor, Gallery, Video, Social e Collaborazione; navigazione adattiva, touch, safe-area, zero overflow del documento e gate E2E multi-viewport |
+| Ripristino mobile completo | ✅ **P0 completata e verificata** | Dashboard, Editor, Gallery, Video, Social, Messaggi, Collaborazione, Account, Supporto e Auth; safe-area, zero overflow globale e gate E2E 100/100 su 6 viewport |
 | Homepage diversa per lingua/mercato | ⬜ **Da fare** | URL locali (`/it_it/`, `/pt_pt/`…), contenuti e moduli editoriali indipendenti, metadata/canonical/hreflang e sitemap per lingua |
 | Rilevamento lingua con fallback inglese | 🟡 **Solo UI client oggi** | Preferenza account/cookie → `Accept-Language` → inglese; redirect stabile, override manuale e nessun loop |
 | `immaginia.com` come dashboard del loggato | ⬜ **Da fare** | Utente autenticato: `/` → dashboard; ospite: `/` → homepage locale |
@@ -122,7 +121,7 @@ editoriale per-locale**, non una semplice sostituzione di stringhe.
 6. dashboard diretta per l'autenticato, home locale soltanto per l'ospite;
 7. test di redirect, fallback, SEO, RTL e contenuti distinti.
 
-### P0 — Mobile Recovery dell'intero prodotto
+### ✅ P0 — Mobile Recovery dell'intero prodotto (completata 23/7)
 
 Le schermate inviate da Marco il 23/7 allargano il problema rispetto al solo
 overflow di Gallery e Video:
@@ -138,29 +137,30 @@ overflow di Gallery e Video:
   e la navigazione desktop nascosta non è sostituita da una navigazione mobile
   completa.
 
-**Sequenza di implementazione autonoma:**
+**Sequenza eseguita:**
 
-1. **Inventario e gate:** matrice delle route critiche su 320, 360, 375, 390,
-   412 e 430 px, più landscape e tablet; screenshot baseline e classificazione
-   di overflow, sovrapposizioni, controlli irraggiungibili e tastiera virtuale.
-2. **Shell mobile comune:** header compatto, navigazione primaria persistente,
+1. ✅ **Inventario e gate:** matrice delle route critiche su 320, 360, 390 e
+   430 px, più landscape 667×375 e tablet 768 px; screenshot baseline/finali e
+   classificazione di overflow, sovrapposizioni e controlli irraggiungibili.
+2. ✅ **Shell mobile comune:** header compatto, navigazione primaria persistente,
    menu/drawer, gestione `safe-area`, focus e ritorno coerenti, nessuna larghezza
    fissa che allarghi il documento.
-3. **Dashboard mobile:** hero più corto, preset in carosello/griglia compatta,
+3. ✅ **Dashboard mobile:** hero più corto, preset in carosello/griglia compatta,
    accesso immediato a Recenti/Progetti/Attività e azione Crea sempre
    raggiungibile.
-4. **Editor adattivo completo:** canvas inizialmente `fit-to-viewport`, pan/zoom
+4. ✅ **Editor adattivo completo:** canvas inizialmente `fit-to-viewport`, pan/zoom
    confinati nella scena, ruler occultabili, barra strumenti mobile, pannelli e
    proprietà in bottom sheet/drawer, strip pagine contenuta e controlli flottanti
    senza sovrapposizioni. Non eliminare funzioni: adattarne la presentazione.
-5. **Touch e sistema:** target minimi 44×44 px, tap/drag/pinch affidabili,
-   selezione e resize degli elementi, tastiera virtuale, portrait/landscape,
-   Android/iOS e browser principali.
-6. **Estensione a tutte le aree:** Gallery/feed, Studio Video, Messaggi,
+5. 🔶 **Touch e sistema:** target minimi 44×44 px, tap, inserimento, proprietà,
+   export, portrait/landscape e safe-area verificati in browser automatico.
+   Pinch, tastiera virtuale e matrice Android/iOS fisica restano QA P1.
+6. ✅ **Estensione a tutte le aree:** Gallery/feed, Studio Video, Messaggi,
    Collaborazione/Revisione, Account, autenticazione e pagine pubbliche.
-7. **Regressione continua:** progetto Playwright mobile con screenshot e flussi
+7. ✅ **Regressione continua:** progetto Playwright mobile con flussi
    reali; il gate di rilascio deve fallire in caso di overflow del documento,
-   navigazione primaria nascosta o azioni fondamentali irraggiungibili.
+   navigazione primaria nascosta o azioni fondamentali irraggiungibili. Stato:
+   **100/100 controlli verdi**.
 
 **Definizione di completato:**
 
@@ -175,6 +175,13 @@ overflow di Gallery e Video:
 - test automatici e controllo visivo su piccoli telefoni, telefoni moderni,
   landscape e tablet sono verdi prima del deploy.
 
+**Esito 23/7:** i criteri software del P0 sono soddisfatti. Il controllo copre
+Dashboard, Editor, Gallery, Video, Profilo, Design, Revisione, Auth, Account,
+Supporto, Collaborazione e Messaggi. Sono verificati anche ritorno
+Editor→Dashboard, inserimento elemento, pannello mobile, proprietà, export PNG e
+drill-down Messaggi. PWA offline e test su hardware reale non vengono confusi con
+questo traguardo: sono registrati come P1.
+
 ### Confine dell'autonomia
 
 **Posso realizzare autonomamente** patch e hardening, egress/storage nel codice,
@@ -188,17 +195,39 @@ stock e Search Console; eventuale Stripe quando la beta gratuita finirà;
 credenziali/console di servizi esterni non già disponibili. Il codice può essere
 preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
 
+### Coda autonoma concreta dopo la Mobile Recovery
+
+Questi blocchi possono essere progettati, implementati, testati, documentati,
+pubblicati e verificati senza intervento di Marco, finché non richiedono una
+decisione legale o una nuova credenziale esterna:
+
+1. patch sicurezza Next e dipendenze, nuovo audit, CSP progressiva e hardening;
+2. dashboard leggera, anteprime/avatar/media a URL cacheabili e riduzione egress;
+3. telemetria S5.0 privacy-first, funnel, coorti, errori/performance e cruscotto;
+4. test d'integrazione, baseline coverage, rapporto flaky/retry e smoke live;
+5. ulteriore modularizzazione Editor, budget DOM, performance e accessibilità;
+6. QA mobile automatizzata più profonda, service worker, offline minimo e PWA;
+7. root autenticata→Dashboard, routing locale, fallback inglese, `hreflang` e SEO;
+8. infrastruttura Arabo/RTL, cinese, giapponese, coreano e font CJK/Arabic lazy;
+9. clipboard versionata fra progetti e schede, con asset e campi Fabric custom;
+10. pipeline Kanban/Trello con revisione, controllo testi e approvazione;
+11. sottotitoli Video temporizzati, import/export, burn-in e trascrizione locale;
+12. MUSA V0 misurabile e Immaginia Quest con traguardi utili e anti-frode;
+13. portfolio, critica costruttiva, reputazione e opportunità professionali;
+14. onboarding, ricerca funzioni e percorsi guidati per studente/freelance/team;
+15. fabbrica template e automazioni n8n già compatibili con l'istanza disponibile;
+16. SEO tecnico, sitemap/metadata locali, performance web e release monitoring.
+
 ## 🔴 DA SISTEMARE SUBITO (bug/qualità)
 
 - **🟡 Audit dipendenze 23/7:** `npm audit --omit=dev` segnala **3 vulnerabilità
   high** nel grafo runtime: patch Next disponibile (15.5.21) e due percorsi
   legati a Sharp/libvips da valutare. La vecchia dicitura “0 vulnerabilità” è
   quindi superata e non va più usata.
-- **🔴 Mobile Recovery P0:** il problema non riguarda più soltanto Gallery e
-  Studio Video. Le nuove prove mostrano Editor tagliato/sovrapposto e Dashboard
-  priva di una gerarchia/navigazione mobile efficace. Va corretto l'intero
-  percorso Dashboard → Editor → salvataggio/export, quindi Social, Video,
-  Messaggi e Collaborazione, con gate multi-viewport prima dell'app store.
+- **✅ Mobile Recovery P0 completata (23/7):** shell, Dashboard, Editor e tutte
+  le superfici critiche sono state adattate senza cancellare funzioni. Gate
+  Playwright permanente: 11 aree, 6 viewport, **100/100** controlli verdi.
+  Restano separati il QA su hardware reale e la PWA offline.
 - **🟡 Payload social troppo pesante:** le risposte pubbliche di Explore e
   classifica ripetono avatar base64; pochi elementi producono già decine di KB.
   Convertire gli avatar in URL/asset cacheabili.
@@ -211,15 +240,18 @@ preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
   libertà di copia dei progetti pubblici, dopo decisione finale di Marco sulla
   licenza e validazione legale.
 
-- **✅ REMOVE BACKGROUND → BiRefNet (23/7)**: Marco segnalava «era buono, ora
+- **✅ REMOVE BACKGROUND → BiRefNet 512 browser-ready (23/7)**: Marco segnalava «era buono, ora
   è un disastro». Doppia causa: MODNet è matting per RITRATTI (male su
   prodotti/oggetti/scene) e il 21/7 ero passato a `q8` (bordi sgranati).
-  Sostituito con **BiRefNet_lite** (Dichotomous Image Segmentation, **MIT**,
-  general-purpose) a **fp16**. Self-host come MODNet: config committati, il peso
-  ONNX (~114 MB, oltre il limite GitHub) scaricato a build-time da
-  `scripts/fetch-remove-bg-model.mjs` con fallback hub HF. tsc 0, build EXIT 0,
-  config serviti (200); **qualità/velocità dell'inferenza da validare nel
-  browser** (in sandbox HF è bloccato). `commit e912000`.
+  Sostituito con **BiRefNet Lite** (Dichotomous Image Segmentation, **MIT**,
+  general-purpose) a **fp16**. La variante upstream 1024 px ha rivelato un vero
+  `std::bad_alloc` nel browser; sostituita con la conversione
+  `studioludens/birefnet-lite-512`, che riduce di 4× i tensori intermedi.
+  Config committati, peso ONNX da **98.484.532 byte** scaricato a build-time da
+  `scripts/fetch-remove-bg-model.mjs` con fallback hub HF. Test browser reale
+  **12/12**: modello locale, WASM, percorso d'errore e inferenza fino al PNG RGBA
+  sono verificati. Resta P1 soltanto il benchmark qualitativo su un corpus reale
+  vario; la compatibilità tecnica non è più ipotetica.
 
 - **✅ FORME V2.1 — RIDISEGNATE E VERIFICATE (21/7)**: chiuso il difetto
   estetico delle 18 forme (#280). Eliminate le rosette-poligono a 144 lati;
@@ -233,8 +265,9 @@ preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
 ## 📊 CRUSCOTTO STATO (23/7) — dove siamo, a colpo d'occhio
 
 **In una riga:** studio creativo ricco e **LIVE** su www.immaginia.com, con
-editor, modelli, social, supporto e Studio Video. Prima di inseguire il 10/10
-vanno chiusi sicurezza runtime, egress/media, mobile, telemetria e test reali.
+editor, modelli, social, supporto e Studio Video. La Mobile Recovery P0 è chiusa;
+prima di inseguire il 10/10 vanno chiusi sicurezza runtime, egress/media,
+telemetria, QA fisica/PWA e test con servizi reali.
 Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +

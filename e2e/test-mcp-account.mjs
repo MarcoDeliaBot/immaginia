@@ -92,18 +92,27 @@ await page.route("**/api/mcp/tokens**", async (route) => {
   });
 });
 
+const initialTokenLoad = page.waitForResponse(
+  (response) =>
+    new URL(response.url()).pathname === "/api/mcp/tokens" &&
+    response.request().method() === "GET",
+);
 await page.goto("http://localhost:3000/account", {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
 await page.waitForSelector('[data-testid="mcp-access-panel"]', { timeout: 45_000 });
+await initialTokenLoad;
 check(await page.locator('[data-testid="mcp-access-panel"]').isVisible(), "l’account espone l’accesso MCP");
 check((await page.locator('[data-testid="mcp-token-secret"]').count()) === 0, "nessun segreto è mostrato prima della creazione");
 
 await page.fill('[data-testid="mcp-token-name"]', "Assistente personale");
 await page.click('[data-testid="mcp-token-create"]');
 await page.waitForSelector('[data-testid="mcp-token-secret"]');
-check(createBody?.name === "Assistente personale", "crea un PAT con un nome riconoscibile");
+check(
+  createBody?.name === "Assistente personale",
+  `crea un PAT con un nome riconoscibile (${JSON.stringify(createBody)})`,
+);
 check(
   (await page.locator('[data-testid="mcp-token-secret"] input').inputValue()) === rawToken,
   "mostra il token completo nella sola risposta di creazione",

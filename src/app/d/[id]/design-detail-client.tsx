@@ -201,25 +201,25 @@ export function DesignDetailClient({
   }, [design, using, router, t]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
             <Sparkles className="size-5 text-primary" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+            <Link href="/gallery" className="hidden text-[14px] text-muted-foreground hover:text-foreground transition sm:inline">
               {t("social.explore.title")}
             </Link>
-            <Link href="/dashboard" className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("social.openApp")}
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main className="max-w-5xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-8">
         {state === "loading" && (
           <div className="flex items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="size-6 animate-spin" />
@@ -238,7 +238,7 @@ export function DesignDetailClient({
 
         {state === "ok" && design && (
           <>
-          <div className="grid md:grid-cols-2 gap-8 items-start">
+          <div className="grid min-w-0 gap-5 items-start sm:gap-8 md:grid-cols-2">
             {/* anteprima grande */}
             <div className="rounded-2xl border bg-white overflow-hidden shadow-sm">
               {design.thumbnailUrl ? (
@@ -316,7 +316,7 @@ export function DesignDetailClient({
                 </div>
               )}
 
-              <div className="flex items-center gap-5 text-[14px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-muted-foreground">
                 <button
                   type="button"
                   data-testid="detail-like"

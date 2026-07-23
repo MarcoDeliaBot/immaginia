@@ -36,6 +36,7 @@ await page.goto("http://localhost:3000/dev/error-preview", {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
+await page.waitForSelector('[data-testid="error-preview-root"][data-hydrated="true"]');
 await page.click('[data-testid="trigger-app-error"]');
 await page.waitForSelector('[data-testid="app-error-boundary"]');
 
@@ -67,6 +68,7 @@ await page.goto("http://localhost:3000/dev/error-preview?chunk=1", {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
+await page.waitForSelector('[data-testid="error-preview-root"][data-hydrated="true"]');
 await page.click('[data-testid="trigger-app-error"]');
 await page.waitForFunction(() => Number(sessionStorage.getItem("imm-chunk-reload")) > 0);
 await page.waitForSelector('[data-testid="trigger-app-error"]');

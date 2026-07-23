@@ -165,14 +165,14 @@ export const CollaborationClient = () => {
   const openComments = data.comments.filter((comment) => comment.status === "open").length;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 pb-12">
+    <div data-testid="collaboration-root" className="mx-auto min-w-0 max-w-6xl space-y-5 pb-12 sm:space-y-7">
       <header className="flex flex-wrap items-start gap-4">
         <div className="mr-auto">
-          <h1 className="flex items-center gap-3 text-3xl font-bold"><Users className="size-8 text-primary" />{t("collab.title")}</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-bold sm:gap-3 sm:text-3xl"><Users className="size-7 text-primary sm:size-8" />{t("collab.title")}</h1>
           <p className="mt-2 text-muted-foreground">{data.project.name} · {t("collab.subtitle")}</p>
         </div>
         <button onClick={() => void load()} className="grid size-11 place-items-center rounded-xl border bg-white" aria-label={t("review.refresh")}><RefreshCw className="size-4" /></button>
-        <Link href={`/editor/${projectId}`} className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 font-semibold text-white">{t("collab.openEditor")}<ExternalLink className="size-4" /></Link>
+        <Link href={`/editor/${projectId}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-center font-semibold text-white">{t("collab.openEditor")}<ExternalLink className="size-4 shrink-0" /></Link>
       </header>
 
       <section className="grid gap-3 sm:grid-cols-3">

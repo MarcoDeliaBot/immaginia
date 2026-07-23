@@ -269,14 +269,14 @@ const AccountPage = () => {
   const currentLang = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div data-testid="account-root" className="mx-auto min-w-0 max-w-3xl space-y-5 sm:space-y-8">
       <header className="flex items-center gap-3">
         <UserCog className="size-7 text-primary" />
-        <h1 className="text-[26px] font-bold text-slate-900">{t("dash.account")}</h1>
+        <h1 className="text-[23px] font-bold text-slate-900 sm:text-[26px]">{t("dash.account")}</h1>
       </header>
 
       {/* ── Profilo (Marco 19/7: nome+cognome, uso, avatar) ── */}
-      <section className="rounded-2xl border bg-white p-6">
+      <section className="rounded-2xl border bg-white p-4 sm:p-6">
         <h2 className="mb-4 text-[18px] font-semibold text-slate-800">
           {t("account.profile")}
         </h2>
@@ -423,7 +423,7 @@ const AccountPage = () => {
       </section>
 
       {/* ── Profilo PUBBLICO (Tranche 1 social, Marco 19/7) ── */}
-      <section className="rounded-2xl border bg-white p-6">
+      <section className="rounded-2xl border bg-white p-4 sm:p-6">
         <div className="mb-1 flex items-center gap-2">
           <Globe2 className="size-5 text-primary" />
           <h2 className="text-[18px] font-semibold text-slate-800">
@@ -596,7 +596,7 @@ const AccountPage = () => {
       </section>
 
       {/* ── Abbonamento (ex "Billing" della sidebar) ── */}
-      <section className="rounded-2xl border bg-white p-6">
+      <section className="rounded-2xl border bg-white p-4 sm:p-6">
         <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
           <Crown className={cn("size-5", isPro ? "text-yellow-500 fill-yellow-500" : "text-slate-400")} />
           {t("account.subscription")}
@@ -639,7 +639,7 @@ const AccountPage = () => {
       <McpAccessPanel />
 
       {/* ── Lingua ── */}
-      <section className="rounded-2xl border bg-white p-6">
+      <section className="rounded-2xl border bg-white p-4 sm:p-6">
         <h2 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-slate-800">
           <Globe className="size-5 text-primary" />
           {t("account.language")}

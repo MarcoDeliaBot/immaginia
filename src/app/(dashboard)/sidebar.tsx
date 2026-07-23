@@ -8,11 +8,14 @@ import { SidebarRoutes } from "./sidebar-routes";
 // come via di rientro sempre visibile.
 export const Sidebar = () => {
   return (
-    <aside className="hidden lg:flex fixed flex-col w-[76px] left-0 shrink-0 h-full border-r bg-muted">
+    <aside
+      data-testid="dashboard-mobile-nav"
+      className="fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:left-0 lg:top-0 lg:h-full lg:w-[76px] lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0"
+    >
       <Link
         href="/dashboard"
         aria-label="Immaginia"
-        className="flex items-center justify-center h-[68px] hover:opacity-75 transition"
+        className="hidden h-[68px] items-center justify-center transition hover:opacity-75 lg:flex"
       >
         <Spark className="size-7 text-primary" />
       </Link>

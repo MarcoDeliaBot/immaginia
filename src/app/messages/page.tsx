@@ -13,7 +13,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
+import { ArrowLeft, Loader2, Lock, Mail, Send, Sparkles } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -136,25 +136,25 @@ function MessagesInner() {
   }, [text, sending, sel, loadThreads, router, t]);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col">
+    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50 flex flex-col">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between w-full">
+        <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between w-full">
           <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
             <Sparkles className="size-5 text-primary" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+            <Link href="/gallery" className="hidden text-[14px] text-muted-foreground hover:text-foreground transition sm:inline">
               {t("social.explore.title")}
             </Link>
-            <Link href="/dashboard" className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
+            <Link href="/dashboard" className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition">
               {t("social.openApp")}
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-4 py-6 w-full flex-1 flex flex-col">
+      <main className="max-w-6xl mx-auto min-w-0 px-3 py-4 sm:px-4 sm:py-6 w-full flex-1 flex flex-col">
         <h1 className="text-[22px] font-bold text-slate-900 flex items-center gap-2 mb-4">
           <Mail className="size-5 text-primary" />
           {t("messages.title")}
@@ -169,9 +169,9 @@ function MessagesInner() {
             </Link>
           </div>
         ) : (
-          <div className="flex-1 grid md:grid-cols-[300px_1fr] border rounded-2xl bg-white overflow-hidden min-h-[520px]">
+          <div className="flex-1 grid min-w-0 min-h-[calc(100dvh-8rem)] overflow-hidden rounded-2xl border bg-white md:min-h-[520px] md:grid-cols-[300px_minmax(0,1fr)]">
             {/* conversazioni */}
-            <aside className="border-r overflow-auto" data-testid="msg-threads">
+            <aside className={cn("min-w-0 overflow-auto border-r", sel && "hidden md:block")} data-testid="msg-threads">
               {loadingThreads ? (
                 <div className="flex items-center justify-center py-16 text-muted-foreground">
                   <Loader2 className="size-5 animate-spin" />
@@ -223,7 +223,7 @@ function MessagesInner() {
             </aside>
 
             {/* chat */}
-            <section className="flex flex-col min-h-0">
+            <section className={cn("min-h-0 min-w-0 flex-col", sel ? "flex" : "hidden md:flex")}>
               {!sel ? (
                 <div className="flex-1 grid place-items-center text-[14.5px] text-muted-foreground p-6 text-center">
                   {t("messages.select")}
@@ -234,7 +234,19 @@ function MessagesInner() {
                 </div>
               ) : (
                 <>
-                  <div className="h-14 px-4 border-b flex items-center gap-2 shrink-0">
+                  <div className="h-14 px-2 sm:px-4 border-b flex min-w-0 items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      data-testid="msg-back"
+                      onClick={() => {
+                        setSel(null);
+                        setView(null);
+                      }}
+                      aria-label={t("common.back")}
+                      className="grid size-11 shrink-0 place-items-center rounded-xl text-slate-600 hover:bg-slate-100 md:hidden"
+                    >
+                      <ArrowLeft className="size-5" />
+                    </button>
                     <span className="text-[15px] font-semibold text-slate-800" data-testid="chat-title">
                       {view?.other?.name ?? `@${sel}`}
                     </span>
@@ -271,7 +283,7 @@ function MessagesInner() {
                     <div ref={bottom} />
                   </div>
 
-                  <div className="p-3 border-t flex items-end gap-2 shrink-0">
+                  <div className="p-2 sm:p-3 border-t flex min-w-0 items-end gap-2 shrink-0">
                     <textarea
                       data-testid="msg-text"
                       value={text}
@@ -286,17 +298,17 @@ function MessagesInner() {
                       placeholder={t("messages.placeholder")}
                       rows={1}
                       maxLength={1000}
-                      className="flex-1 resize-none rounded-xl border bg-white px-3.5 py-2.5 text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50"
+                      className="min-w-0 flex-1 resize-none rounded-xl border bg-white px-3 py-2.5 text-[14.5px] outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/15 transition disabled:opacity-50 sm:px-3.5"
                     />
                     <button
                       type="button"
                       data-testid="msg-send"
                       disabled={sending || !text.trim() || view?.friend === false}
                       onClick={onSend}
-                      className="h-11 px-4 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
+                      className="h-11 px-3 sm:px-4 rounded-xl grad-magia text-white text-[14px] font-medium inline-flex items-center gap-1.5 hover:brightness-105 shadow-sm transition disabled:opacity-50 shrink-0"
                     >
                       {sending ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />}
-                      {t("messages.send")}
+                      <span className="hidden min-[380px]:inline">{t("messages.send")}</span>
                     </button>
                   </div>
                 </>

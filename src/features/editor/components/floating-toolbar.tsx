@@ -64,7 +64,7 @@ const Btn = ({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "size-7 grid place-items-center rounded-md transition disabled:opacity-50 disabled:pointer-events-none",
+        "grid size-10 shrink-0 place-items-center rounded-md transition disabled:pointer-events-none disabled:opacity-50 sm:size-7",
         danger
           ? "text-destructive/80 hover:text-destructive hover:bg-destructive/10"
           : "text-muted-foreground hover:text-foreground hover:bg-muted",
@@ -287,7 +287,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
         // così la barra vince sempre su footer/toolbar/sidebar dell'editor
         // (z-[40]..z-[49]) — quegli overlay restano comunque sopra perché
         // montati via portal dopo di lei nel DOM, a parità di z-index.
-        "absolute z-[50] -translate-x-1/2 flex items-center gap-0.5 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1",
+        "absolute z-[50] flex max-w-[calc(100%-16px)] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-lg border bg-white p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         pos.placement === "above" && "-translate-y-full",
       )}
     >

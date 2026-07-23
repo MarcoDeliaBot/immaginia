@@ -98,7 +98,7 @@ export const McpAccessPanel = () => {
   };
 
   return (
-    <section data-testid="mcp-access-panel" className="rounded-2xl border bg-white p-6">
+    <section data-testid="mcp-access-panel" className="rounded-2xl border bg-white p-4 sm:p-6">
       <div className="mb-1 flex items-center gap-2">
         <KeyRound className="size-5 text-primary" />
         <h2 className="text-[18px] font-semibold text-slate-800">

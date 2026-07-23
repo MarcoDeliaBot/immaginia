@@ -61,11 +61,20 @@ const EDITOR_PANEL_COMPONENTS = {
   "magic-eraser": MagicEraserSidebar,
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
-export const EditorToolPanels = (props: EditorToolPanelProps) => (
-  <>
-    {EDITOR_PANEL_PLUGIN_IDS.map((id) => {
-      const Panel = EDITOR_PANEL_COMPONENTS[id];
-      return <Panel key={id} {...props} />;
-    })}
-  </>
-);
+export const EditorToolPanels = (props: EditorToolPanelProps) => {
+  const id = EDITOR_PANEL_PLUGIN_IDS.find((candidate) => candidate === props.activeTool);
+  if (!id) return null;
+  const Panel = EDITOR_PANEL_COMPONENTS[id];
+
+  // Un solo pannello montato alla volta: oltre a ridurre drasticamente il DOM,
+  // su telefono il pannello diventa un bottom sheet sopra la rail, senza
+  // sottrarre 360 px alla tela.
+  return (
+    <div
+      data-testid="editor-tool-panel-layer"
+      className="max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] max-lg:z-[68] max-lg:flex max-lg:h-[min(68dvh,620px)] max-lg:pointer-events-none max-lg:[&>aside]:!flex max-lg:[&>aside]:!h-full max-lg:[&>aside]:!w-full max-lg:[&>aside]:!rounded-t-2xl max-lg:[&>aside]:!border-r-0 max-lg:[&>aside]:!shadow-2xl max-lg:[&>aside]:pointer-events-auto lg:contents"
+    >
+      <Panel {...props} />
+    </div>
+  );
+};

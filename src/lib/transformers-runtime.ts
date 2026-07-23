@@ -7,7 +7,8 @@
 //   · il runtime WASM di onnxruntime è self-hostato in /public/ort/;
 //   · solo i PESI dei modelli arrivano dall'hub Hugging Face alla prima
 //     esecuzione (poi restano in cache nel browser).
-// Usato da remove-bg.ts (BiRefNet_lite, general-purpose) e upscale.ts (Swin2SR).
+// Usato da remove-bg.ts (BiRefNet Lite 512, general-purpose) e upscale.ts
+// (Swin2SR).
 
 let libPromise: Promise<typeof import("@huggingface/transformers")> | null =
   null;
@@ -16,7 +17,7 @@ export function transformers() {
   if (!libPromise) {
     libPromise = import("@huggingface/transformers").then((m) => {
       // Modelli LOCALE-PRIMA (21/7): se i pesi sono self-hostati in
-      // /public/models (es. Xenova/modnet quantizzato, ~6.6MB) si usano
+      // /public/models (es. BiRefNet Lite 512 fp16) si usano
       // quelli — zero dipendenze esterne, testabile ovunque; per i file
       // mancanti si ripiega sull'hub HF come prima.
       m.env.allowLocalModels = true;

@@ -1,7 +1,7 @@
 "use client";
 
 import { notFound } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function ErrorPreviewPage() {
   if (
@@ -12,6 +12,8 @@ export default function ErrorPreviewPage() {
   }
 
   const [crash, setCrash] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
   if (crash) {
     const chunk = new URLSearchParams(window.location.search).has("chunk");
     const error = new Error(
@@ -24,7 +26,11 @@ export default function ErrorPreviewPage() {
   }
 
   return (
-    <main className="grid min-h-screen place-items-center">
+    <main
+      data-testid="error-preview-root"
+      data-hydrated={hydrated ? "true" : "false"}
+      className="grid min-h-screen place-items-center"
+    >
       <button
         type="button"
         data-testid="trigger-app-error"

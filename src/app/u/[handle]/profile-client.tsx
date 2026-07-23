@@ -263,20 +263,20 @@ export function ProfileClient({
   }, [profile, t]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-[100dvh] overflow-x-clip bg-slate-50">
       <header className="sticky top-0 z-10 bg-white/90 backdrop-blur border-b">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div className="max-w-5xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 font-semibold text-slate-800">
             <Sparkles className="size-5 text-primary" />
             immaginia
           </Link>
           <div className="flex items-center gap-3">
-            <Link href="/gallery" className="text-[14px] text-muted-foreground hover:text-foreground transition">
+            <Link href="/gallery" className="hidden text-[14px] text-muted-foreground hover:text-foreground transition sm:inline">
               {t("social.explore.title")}
             </Link>
             <Link
               href="/dashboard"
-              className="h-9 px-4 rounded-full grad-magia text-white text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
+              className="h-10 px-3 sm:px-4 rounded-full grad-magia text-white text-[13px] sm:text-[14px] font-medium inline-flex items-center hover:brightness-105 transition"
             >
               {t("social.openApp")}
             </Link>
@@ -284,7 +284,7 @@ export function ProfileClient({
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-4 py-8">
+      <main className="max-w-5xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-8">
         {state === "loading" && (
           <div className="flex items-center justify-center py-24 text-muted-foreground">
             <Loader2 className="size-6 animate-spin" />
@@ -342,7 +342,7 @@ export function ProfileClient({
                 <p className="text-[15px] text-primary font-medium" data-testid="profile-handle">
                   @{profile.handle}
                 </p>
-                <div className="flex items-center gap-4 text-[13.5px] text-slate-600">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-slate-600">
                   <span data-testid="follower-count">
                     <b className="text-slate-900">{profile.followerCount ?? 0}</b>{" "}
                     {t("social.followers")}
@@ -400,7 +400,7 @@ export function ProfileClient({
               </div>
               {/* Segui + Amicizia (ibrido) — nascosti sul proprio profilo */}
               {!profile.isSelf && (
-                <div className="sm:ml-auto sm:self-start flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 sm:ml-auto sm:self-start">
                   {!profile.blockedByMe && <button
                     type="button"
                     data-testid="follow-btn"
@@ -467,7 +467,7 @@ export function ProfileClient({
                 </h2>
                 <div className="space-y-2">
                   {requests.map((r) => (
-                    <div key={r.id} className="flex items-center gap-3">
+                    <div key={r.id} className="flex flex-wrap items-center gap-3">
                       {r.image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={r.image} alt="" className="size-9 rounded-full object-cover shrink-0" />
@@ -476,7 +476,7 @@ export function ProfileClient({
                           {(r.name ?? r.handle ?? "?").slice(0, 1).toUpperCase()}
                         </span>
                       )}
-                      <div className="min-w-0 flex-1">
+                      <div className="min-w-[130px] flex-1">
                         {r.name && <p className="text-[14px] font-medium text-slate-800 truncate">{r.name}</p>}
                         {r.handle && (
                           <Link href={`/u/${r.handle}`} className="text-[13px] text-muted-foreground hover:text-primary truncate">

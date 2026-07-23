@@ -15,9 +15,17 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const url = "http://localhost:3000/dev/dashboard-preview";
 const reset = async () => {
-  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  if (page.url() === url) {
+    await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
+  } else {
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  }
   await page.locator('[data-testid="projects-view"]').waitFor({
     state: "visible",
+    timeout: 30_000,
+  });
+  await page.locator('[data-testid="dashboard-preview-root"][data-hydrated="true"]').waitFor({
+    state: "attached",
     timeout: 30_000,
   });
 };
@@ -78,8 +86,9 @@ check(
 
 console.log("— cestino recuperabile —");
 await reset();
-await saleCard.hover();
-await saleCard.locator('button[aria-label="menu"]').click();
+const trashCard = card("Post saldi estate");
+await trashCard.hover();
+await trashCard.locator('button[aria-label="menu"]').click();
 await page.locator('[data-testid="move-to-trash"]').click();
 await page.locator('[data-testid="tab-trash"]').click();
 check((await card("Post saldi estate").count()) === 1, "elimina sposta nel cestino");

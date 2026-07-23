@@ -99,8 +99,12 @@ console.log("— /gallery: tab Salvati —");
   });
   page.on("dialog", (d) => d.accept()); // conferma eliminazione
 
+  const exploreReady = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === "/api/social/explore",
+  );
   await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tab-salvati"]', { timeout: 30000 });
+  await exploreReady;
   await page.click('[data-testid="tab-salvati"]');
   await page.waitForSelector('[data-testid="saved-cols"]', { timeout: 45000 });
   await page.waitForTimeout(500);
@@ -124,8 +128,12 @@ console.log("— Salvati sloggato —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [], nextPage: null }) }));
   await page.route("**/api/social/collections**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
+  const exploreReady = page.waitForResponse((response) =>
+    new URL(response.url()).pathname === "/api/social/explore",
+  );
   await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tab-salvati"]', { timeout: 30000 });
+  await exploreReady;
   await page.click('[data-testid="tab-salvati"]');
   await page.waitForSelector('[data-testid="saved-needlogin"]', { timeout: 10000 });
   check(true, "401 → invito ad accedere");

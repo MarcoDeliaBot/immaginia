@@ -33,7 +33,7 @@ export const SidebarRoutes = () => {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col flex-1 items-stretch gap-1 px-3 py-4">
+    <div className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-visible lg:px-3 lg:py-4">
       {/* Passa a Pro: in icon-only diventa una corona (solo se free) */}
       {shouldBlock && !isLoading && (
         <SidebarItem
@@ -61,12 +61,12 @@ export const SidebarRoutes = () => {
       <SidebarItem
         href="/account"
         icon={UserCog}
-        label={t("dash.account")}
+        label={t("account.profile")}
         isActive={pathname === "/account"}
       />
 
       {/* Feedback + Support IN BASSO */}
-      <div className="mt-auto flex flex-col gap-1">
+      <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
         <SidebarItem
           href={pathname}
           icon={MessageSquareHeart}

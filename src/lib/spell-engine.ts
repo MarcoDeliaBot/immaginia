@@ -119,7 +119,8 @@ export async function getSpellers(): Promise<Spellers> {
     // (di, e, che, a, la…), quindi l'indice è un punteggio di frequenza
     // gratis — decisivo per scegliere il suggerimento giusto.
     const itMap = new Map<string, number>();
-    itTxt.split("\n").forEach((w, i) => {
+    itTxt.split(/\r?\n/).forEach((raw, i) => {
+      const w = bareForm(raw.trim());
       if (w && !itMap.has(w)) itMap.set(w, i);
     });
     const nspell = (nspellMod as any).default;
@@ -141,7 +142,7 @@ export async function getSpellers(): Promise<Spellers> {
       },
       suggest: (w: string) => {
         const lw = w.toLowerCase();
-        const it = edits1InSet(lw, itMap as any, 12);
+        const it = edits1InSet(bareForm(lw), itMap as any, 12);
         const enS = (en.suggest(w) as string[]).slice(0, 4);
         const merged = [...it, ...enS].filter((s, i, a) => a.indexOf(s) === i);
         // Punteggio (più basso = meglio): un refuso raramente sbaglia la
@@ -149,7 +150,7 @@ export async function getSpellers(): Promise<Spellers> {
         // ("Qusto"→"Questo" batte "Quito"; "helo"→"hello" batte "elo");
         // la lunghezza vicina fa da spareggio.
         const rank = (s: string) => {
-          const r = itMap.get(s.toLowerCase());
+          const r = itMap.get(bareForm(s));
           return r === undefined ? 60_000 : r; // solo-inglese: rango medio
         };
         const score = (s: string) =>

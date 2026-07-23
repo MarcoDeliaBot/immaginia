@@ -185,6 +185,7 @@ const RES: { id: string; w: number; h: number; label: string }[] = [
 
 export default function VideoStudioPage() {
   const { t } = useI18n();
+  const [hydrated, setHydrated] = useState(false);
   const [clips, setClips] = useState<Clip[]>([]);
   const [selId, setSelId] = useState<string | null>(null);
   const [resId, setResId] = useState("landscape");
@@ -210,6 +211,10 @@ export default function VideoStudioPage() {
   const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
   const res = RES.find((r) => r.id === resId) ?? RES[0];
   const sel = clips.find((c) => c.id === selId) ?? null;
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
 
   // ── media element per clip (video nascosti / immagini precaricate) ──
   const getMedia = (c: Clip): HTMLVideoElement | HTMLImageElement => {
@@ -808,33 +813,37 @@ export default function VideoStudioPage() {
   const canvasAspect = `${res.w} / ${res.h}`;
 
   return (
-    <div className="min-h-screen bg-[#F6F4FF]">
+    <div
+      data-testid="video-root"
+      data-hydrated={hydrated ? "true" : "false"}
+      className="min-h-[100dvh] overflow-x-clip bg-[#F6F4FF]"
+    >
       {/* header */}
       <div className="bg-white border-b">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <Wordmark beta />
+        <div className="mx-auto flex h-16 max-w-6xl min-w-0 items-center justify-between gap-2 px-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <span className="hidden sm:inline-flex"><Wordmark beta /></span>
             <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[13px] font-semibold text-primary">
               {t("video.title")}
             </span>
           </div>
           <Link
             href="/dashboard"
-            className="flex items-center gap-1.5 text-[14px] text-slate-600 hover:text-primary"
+            className="flex h-11 shrink-0 items-center gap-1.5 rounded-xl px-2 text-[13px] text-slate-600 hover:bg-white hover:text-primary sm:px-0 sm:text-[14px]"
           >
             <ArrowLeft className="size-4" />
-            {t("video.backToDashboard")}
+            <span className="hidden min-[380px]:inline">{t("video.backToDashboard")}</span>
           </Link>
         </div>
       </div>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        <h1 className="text-3xl font-semibold text-slate-800">{t("video.h1")}</h1>
+      <main className="mx-auto max-w-6xl min-w-0 px-3 py-5 sm:px-4 sm:py-8">
+        <h1 className="text-2xl font-semibold text-slate-800 sm:text-3xl">{t("video.h1")}</h1>
         <p className="mt-2 text-[15px] text-slate-500">{t("video.sub2")}</p>
 
         {/* ── ANTEPRIMA ── */}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-          <div>
+        <div className="mt-5 grid min-w-0 gap-5 sm:mt-6 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="min-w-0">
             <div
               className="relative w-full overflow-hidden rounded-2xl bg-black shadow-lg"
               style={{ aspectRatio: canvasAspect, maxHeight: 480 }}
@@ -855,7 +864,7 @@ export default function VideoStudioPage() {
             </div>
 
             {/* controlli */}
-            <div className="mt-3 flex items-center gap-3">
+            <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
               <Button
                 size="icon"
                 variant="outline"
@@ -873,9 +882,9 @@ export default function VideoStudioPage() {
                 value={Math.min(curTime, totalDur)}
                 data-testid="video-scrub"
                 onChange={(e) => seek(parseFloat(e.target.value))}
-                className="flex-1 accent-[#7C3AED]"
+                className="order-last h-11 w-full flex-none accent-[#7C3AED] sm:order-none sm:w-auto sm:min-w-0 sm:flex-1"
               />
-              <span className="w-28 text-right text-[13.5px] tabular-nums text-slate-600">
+              <span className="ml-auto shrink-0 text-right text-[12.5px] tabular-nums text-slate-600 sm:ml-0 sm:w-28 sm:text-[13.5px]">
                 {fmtT(curTime)} / {fmtT(totalDur)}
               </span>
               <Button
@@ -895,7 +904,7 @@ export default function VideoStudioPage() {
           </div>
 
           {/* ── pannello clip selezionata + export ── */}
-          <div className="space-y-4">
+          <div className="min-w-0 space-y-4">
             <div className="rounded-2xl border bg-white p-4">
               <p className="text-[14px] font-semibold text-slate-700">
                 {t("video.res")}
@@ -907,7 +916,7 @@ export default function VideoStudioPage() {
                     type="button"
                     onClick={() => setResId(r.id)}
                     className={cn(
-                      "rounded-lg border px-2 py-1.5 text-[13px] transition",
+                      "min-h-10 rounded-lg border px-2 py-1.5 text-[13px] transition",
                       resId === r.id
                         ? "border-primary bg-primary text-white"
                         : "text-slate-600 hover:border-primary/50",
@@ -1024,7 +1033,7 @@ export default function VideoStudioPage() {
                         aria-pressed={sel.filter === f.id}
                         onClick={() => updateClip(sel.id, { filter: f.id })}
                         className={cn(
-                          "rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
+                          "min-h-10 rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
                           sel.filter === f.id
                             ? "border-primary bg-primary text-white"
                             : "text-slate-600 hover:border-primary/50",
@@ -1105,7 +1114,7 @@ export default function VideoStudioPage() {
                           aria-pressed={sel.captionPos === p}
                           onClick={() => updateClip(sel.id, { captionPos: p })}
                           className={cn(
-                            "rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
+                            "min-h-10 rounded-lg border px-1.5 py-1 text-[12px] font-medium transition",
                             sel.captionPos === p
                               ? "border-primary bg-primary text-white"
                               : "text-slate-600 hover:border-primary/50",
@@ -1119,7 +1128,7 @@ export default function VideoStudioPage() {
                 </div>
 
                 {sel.kind === "image" ? (
-                  <div className="mt-2 flex items-center gap-2">
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
                     <span className="text-[13.5px] text-slate-600">{t("video.imgDur")}</span>
                     <Input
                       type="number"
@@ -1139,7 +1148,7 @@ export default function VideoStudioPage() {
                   </div>
                 ) : (
                   <div className="mt-2 space-y-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="w-8 text-[13.5px] text-slate-600">{t("video.from")}</span>
                       <Input
                         type="number"
@@ -1202,7 +1211,7 @@ export default function VideoStudioPage() {
         </div>
 
         {/* ── TIMELINE ── */}
-        <div className="mt-6 rounded-2xl border bg-white p-4">
+        <div className="mt-6 min-w-0 rounded-2xl border bg-white p-3 sm:p-4">
           <div className="flex items-center justify-between">
             <p className="text-[15px] font-semibold text-slate-700">{t("video.timeline")}</p>
             <span className="text-[13.5px] tabular-nums text-slate-500">
@@ -1250,11 +1259,11 @@ export default function VideoStudioPage() {
                   </span>
                 </div>
                 {/* azioni rapide */}
-                <div className="absolute -top-2 right-1 hidden gap-1 group-hover:flex">
+                <div className="absolute -top-3 right-1 flex gap-1 sm:hidden sm:group-hover:flex">
                   <button
                     type="button"
                     title={t("pages.moveLeft")}
-                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
                     onClick={(e) => { e.stopPropagation(); moveClip(c.id, -1); }}
                   >
                     <ChevronLeft className="size-3.5" />
@@ -1262,7 +1271,7 @@ export default function VideoStudioPage() {
                   <button
                     type="button"
                     title={t("pages.moveRight")}
-                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
                     onClick={(e) => { e.stopPropagation(); moveClip(c.id, 1); }}
                   >
                     <ChevronRight className="size-3.5" />
@@ -1270,7 +1279,7 @@ export default function VideoStudioPage() {
                   <button
                     type="button"
                     title={t("video.duplicate")}
-                    className="grid size-6 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary"
+                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
                     data-testid="clip-duplicate"
                     onClick={(e) => { e.stopPropagation(); duplicateClip(c.id); }}
                   >
@@ -1279,7 +1288,7 @@ export default function VideoStudioPage() {
                   <button
                     type="button"
                     title={t("pages.delete")}
-                    className="grid size-6 place-items-center rounded-full border bg-white text-rose-500 shadow-sm hover:bg-rose-50"
+                    className="grid size-9 place-items-center rounded-full border bg-white text-rose-500 shadow-sm hover:bg-rose-50 sm:size-7"
                     data-testid="clip-remove"
                     onClick={(e) => { e.stopPropagation(); removeClip(c.id); }}
                   >

@@ -7,11 +7,11 @@ interface DashboardLayoutProps {
 
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   return ( 
-    <div className="bg-muted h-full">
+    <div className="min-h-[100dvh] overflow-x-clip bg-muted">
       <Sidebar />
-      <div className="lg:pl-[76px] flex flex-col h-full">
+      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[76px]">
         <Navbar />
-        <main className="bg-white flex-1 overflow-auto p-8 lg:rounded-tl-2xl">
+        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:p-8">
           {children}
         </main>
       </div>

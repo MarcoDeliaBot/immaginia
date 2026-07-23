@@ -6,28 +6,85 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
-## ✅ Remove background: MODNet → BiRefNet_lite general-purpose (23/7)
+## ✅ Remove background: BiRefNet 512 browser-ready verificato (23/7)
 Marco: «il remove background era buono, ora è un disastro». Doppia causa
 diagnosticata nel codice: (1) **MODNet è un modello di matting per RITRATTI** —
 ottimo sulle persone, pessimo su prodotti/oggetti/loghi/scene; (2) il 21/7 ero
-passato a **`q8`** (8 bit) che sgranava i bordi. Sostituito con **BiRefNet_lite**
+passato a **`q8`** (8 bit) che sgranava i bordi. Sostituito con **BiRefNet Lite**
 (Dichotomous Image Segmentation, **licenza MIT**, general-purpose: scontorna
 qualsiasi soggetto) a precisione **fp16**.
-- `src/lib/remove-bg.ts`: modello `onnx-community/BiRefNet_lite`, dtype fp16,
-  input `input_image`, output `output_image` + **sigmoide** (post-processing
-  diverso da MODNet), con fallback sui nomi tensore.
-- **Self-host come MODNet** ma il peso ONNX fp16 (~114 MB) supera il limite
-  100 MB di GitHub → NON committabile: `config.json` + `preprocessor_config.json`
-  sono committati in `public/models/onnx-community/BiRefNet_lite/`, il `.onnx` lo
-  scarica **`scripts/fetch-remove-bg-model.mjs` al build** (su Vercel HF è
-  raggiungibile) dentro `public/models`; se fallisce, a runtime si ripiega
-  sull'hub HF (`allowRemoteModels`). `.gitignore` esclude il `.onnx` grande.
-- Verificato: tsc 0, build EXIT 0, fetch-step graceful (403 in sandbox, non
-  blocca il build), config serviti dal dominio (`/models/.../config.json` 200).
-- ⚠️ **Da validare nel browser (Marco):** in sandbox HF è bloccato e
-  `onnxruntime-node` è stubbato → non posso testare qualità/velocità
-  dell'inferenza. Se `fp16` non gira sul WASM o è lento: passare a `fp32`
-  (dtype, 1 riga) o `device:"webgpu"`. Commit `e912000`.
+- La prima variante upstream a **1024 px** è stata respinta dalla regressione
+  reale: il runtime WASM terminava con `OrtRun(): std::bad_alloc`. Non è stato
+  nascosto modificando il test.
+- `src/lib/remove-bg.ts` usa ora `studioludens/birefnet-lite-512`, la conversione
+  browser-ready a **512×512**: input `input_image`, output `logits` + sigmoide,
+  con fallback sui nomi tensore. I tensori intermedi sono circa 4× più piccoli.
+- **Self-host locale-prima:** config committati in
+  `public/models/studioludens/birefnet-lite-512/`; il peso fp16 da
+  **98.484.532 byte** viene scaricato atomicamente al build da
+  `scripts/fetch-remove-bg-model.mjs`, resta escluso da Git e usa l'hub HF solo
+  come fallback.
+- **Prova browser reale verde 12/12:** runtime WASM servito localmente, errore
+  trasparente se il modello manca, regressione SVG già decodificato e inferenza
+  completa fino al PNG RGBA. Il campione sintetico ha prodotto un cutout valido
+  con copertura alpha 22,1%, senza esaurimento memoria.
+- Resta un controllo qualitativo P1 su un corpus reale e vario
+  (persone/prodotti/oggetti/capelli), distinto dalla compatibilità tecnica ora
+  dimostrata. Base originale `e912000`; correzione browser nel rilascio Mobile P0.
+
+## Mobile Recovery P0 completata (23/7)
+
+Il programma P0 registrato qui sotto è stato implementato senza cancellare
+funzioni. La shell Dashboard ha ora header compatto, navigazione mobile
+persistente in basso con safe-area, hero ridotto, preset scorrevoli e griglie
+responsive. L'Editor usa una shell a due righe su telefono e compatta in
+landscape, rail touch in basso, canvas confinato, ruler disattivabili, pannello
+strumento come bottom sheet, proprietà come drawer mobile, toolbar/dock/strip
+pagine contenuti nella viewport e ritorno esplicito alla Dashboard.
+
+Gallery, Video, Profilo, dettaglio Design, Revisione, Auth, Account, Supporto,
+Collaborazione e Messaggi sono stati ripresi nello stesso blocco. Messaggi ha
+ora un vero flusso mobile lista → conversazione → indietro; Video non allarga
+più il documento e conserva timeline e azioni anche su touch. I controlli
+fondamentali sono stati portati verso target da 44 px e gli scroller orizzontali
+rimasti sono interni e intenzionali.
+
+L'Editor monta soltanto il pannello dello strumento attivo: oltre al beneficio
+mobile, questo chiude il primo intervento architetturale sul DOM e sostituisce
+il precedente mount simultaneo dei pannelli. Il pulsante scorciatoie è stato
+riposizionato fuori dalla rail; il dizionario italiano ora normalizza anche le
+righe CRLF, quindi `qualità` e `perché` non vengono più falsamente segnalate.
+Studio Video espone un marker di idratazione per rendere affidabile il caricamento
+file nei test; il test PSD misura correttamente le richieste nate dall'import,
+senza confonderle con Vercel Analytics della pagina.
+
+**Gate mobile permanente:** `e2e/test-mobile-recovery.mjs`, collegato a
+`npm run test:e2e:mobile` e al gate Social, controlla 11 superfici a
+320, 360, 390, 430, 667×375 landscape e 768 px tablet. Verifica overflow globale,
+navigazione primaria, Dashboard, Editor, pannelli, inserimento elemento,
+proprietà, export PNG, ritorno alla Dashboard e drill-down Messaggi. Esito locale:
+**100/100**. Screenshot finali di Dashboard ed Editor sono stati anche ispezionati
+visivamente.
+
+**Regressione finale locale:** `npm run check` verde (typecheck, ESLint, guardie
+sicurezza/contratti, MCP e build di produzione da 46 route); suite Editor
+completa **344 controlli verdi**; suite Social/operativa pulita al primo
+tentativo **202 controlli verdi**, inclusi i 100 mobile. Restano soltanto il
+warning build già noto di `transformers.web.js` su `import.meta` e i debiti
+esplicitamente registrati nella roadmap, non errori del rilascio.
+L'output di produzione avviato con `next start` ha inoltre superato lo smoke
+`/roadmap` **8/8** alla versione `2026.07.23-5`; le route `/dev/*` restano
+intenzionalmente 404 nella build pubblica e il gate mobile usa i dati finti
+soltanto in sviluppo/CI autorizzata.
+
+**Confine dichiarato:** il P0 software/browser è completato. Pinch, tastiera
+virtuale e matrice su hardware iOS/Android reale diventano un hardening P1; anche
+service worker/offline e Capacitor restano P1 PWA/app. Non vengono dichiarati
+fatti prima di prove specifiche.
+
+Roadmap riallineate alla versione `2026.07.23-5`: `ROADMAP.md`, pagina pubblica
+`/roadmap`, `docs/STATO.html`, questo `CONTINUA.md`; le vecchie viste HTML
+restano archiviate e puntano alla fonte corrente, senza perdere la storia.
 
 ## Mobile Recovery P0 registrata (23/7)
 
@@ -49,9 +106,9 @@ visivo. Criteri di uscita: zero overflow del documento, target 44×44, nessuna
 azione primaria tagliata/coperta e flusso mobile completo
 accesso→creazione→modifica→salvataggio→export/pubblicazione→Dashboard.
 
-Aggiornata anche la roadmap pubblica alla versione `2026.07.23-3`, con Mobile
-Recovery visibile fra le priorità attive. In questo blocco viene aggiornata la
-roadmap e il relativo test: **non viene dichiarato risolto il prodotto mobile**.
+Aggiornata allora la roadmap pubblica alla versione `2026.07.23-3`, con Mobile
+Recovery visibile fra le priorità attive. Questa sezione conserva la fotografia
+precedente; l'esito effettivo è registrato nel blocco superiore.
 
 ## Roadmap pubblica + localizzazione mondiale + nuovi requisiti (23/7)
 
