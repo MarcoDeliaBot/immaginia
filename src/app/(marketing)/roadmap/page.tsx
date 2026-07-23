@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-12";
+const ROADMAP_VERSION = "2026.07.23-13";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -61,6 +61,7 @@ const delivered = [
   "Protezioni di sicurezza rafforzate: Content-Security-Policy e intestazioni di hardening su tutte le pagine",
   "Nuova categoria Bottoni negli Elementi (16 stili: pieni, gradiente, con bordo, con freccia)",
   "Menu sugli elementi: tag, «Trova contenuti simili» e «Segnala» (crea un ticket)",
+  "Colori del progetto: quando scegli un colore, ti proponiamo quelli già usati nel disegno",
 ];
 
 const active = [
@@ -103,6 +104,14 @@ const planned = [
   {
     title: "Sottotitoli video",
     text: "Traccia temporizzata, modifica manuale, esportazione impressa nel video e generazione automatica successiva.",
+  },
+  {
+    title: "Modifica in tempo reale con più persone",
+    text: "Aprendo lo stesso progetto in due, vedrai chi è collegato e cosa sta facendo, con presenza e cursori dal vivo come su Google Docs. La collaborazione asincrona (link, ruoli, commenti, versioni) è già attiva; questo è il passo del co-editing in tempo reale.",
+  },
+  {
+    title: "Strumenti pro in stile Adobe",
+    text: "Timbro clone (duplica pezzi di immagine dipingendo), bacchetta magica per selezionare aree simili e strumento cornice per contenitori-maschera in cui trascinare le foto. Alcune parti (mascheratura foto, ritaglio) ci sono già.",
   },
   {
     title: "MUSA e Immaginia Quest",

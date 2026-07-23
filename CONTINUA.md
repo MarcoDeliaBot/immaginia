@@ -6,6 +6,26 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Colori del progetto + nuove voci roadmap (Adobe tools, DB) (23/7)
+- **Colori del progetto** (`08090ef`, Marco): `getProjectColors()` scansiona la
+  tela (sfondo + fill/stroke + stop gradienti) e li propone in cima al
+  `ColorPicker` (sezione "Colori del progetto"), riusabili con un clic. Passato
+  da fill/stroke color sidebar. `color.projectColors` in 32 lingue. Verificato.
+- **Nuove voci registrate in roadmap** (domande Marco 23/7):
+  - **Co-editing in tempo reale** (presenza + cursori, tipo Google Docs): è già
+    in roadmap come **C4** (collaborazione: C1-C3 async fatti, C4 real-time da
+    fare). NON ancora costruito.
+  - **Timbro clone** (tipo Adobe): ⬜ da fare, aggiunto.
+  - **Bacchetta magica di selezione** (tipo Adobe): ⬜ da fare, aggiunto.
+  - **Strumento cornice/frame** (tipo Adobe, contenitore-maschera): parziale —
+    esistono le cornici porta-foto + `setImageFrame` (mascheratura #61) + crop;
+    manca lo strumento "disegna un frame vuoto e trascinaci la foto". Aggiunto.
+- **Domanda DB (serverplan/MySQL, server proprio):** serverplan supporta Postgres
+  e MySQL (hosting + VPS). MySQL = migrazione (siamo Drizzle+Postgres, jsonb ecc.).
+  Meglio **Postgres su VPS** (serverplan o server di Marco) → stesso codice, no
+  limite egress, ma self-managed (backup/aggiornamenti/uptime). Dettaglio nella
+  risposta a Marco. La cura egress resta lo **storage oggetti** già pronto.
+
 ## ✅ Elementi Button + tag/menu simili-segnala (23/7)
 - **Bottoni** (`9fc8bde`, Marco "mi servono i button"): nuova categoria negli
   Elementi con **16 button ORIGINALI** (pill solidi, gradiente, outline, con

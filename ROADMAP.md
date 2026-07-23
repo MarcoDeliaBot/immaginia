@@ -163,6 +163,17 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 > piano Neon a pagamento, D1. La Scalabilità operativa resta a **5,5/10** finché
 > i BLOB non escono da Postgres.
 
+### Richieste registrate il 23/7 — colori progetto + strumenti pro (Adobe) + DB
+
+| Richiesta Marco | Stato | Nota |
+|---|---|---|
+| **Colori del progetto nel selettore** | ✅ **Fatto** (`08090ef`) | `getProjectColors()` propone i colori già usati nel disegno in cima al color picker. 32 lingue. |
+| **Co-editing in tempo reale** (presenza + cursori, tipo Google Docs) | 🟡 **In roadmap (C4)** | La collaborazione async (C1-C3: link, ruoli, commenti, versioni) è fatta. Manca il real-time C4: presenza, cursori, selezioni, editing simultaneo. Serve un layer realtime (CRDT tipo Yjs + trasporto). |
+| **Timbro clone** (tipo Adobe) | ⬜ **Da fare** | Pennello che duplica pixel da una sorgente all'altra sul canvas immagine. Fattibile lato client (canvas 2D). |
+| **Bacchetta magica di selezione** (tipo Adobe) | ⬜ **Da fare** | Selezione di aree per similarità di colore (flood-fill/tolleranza) su un'immagine → maschera. Fattibile lato client; si innesta su inpaint/rimuovi-sfondo. |
+| **Strumento cornice/frame** (tipo Adobe) | 🟡 **Parziale** | Esistono cornici porta-foto + `setImageFrame` (mascheratura #61) + crop. Manca lo strumento "disegna un contenitore-frame vuoto e trascinaci dentro la foto (clip automatico)". |
+| **DB: MySQL/serverplan o server proprio** | 🔑 **Decisione Marco** | serverplan supporta Postgres+MySQL (hosting+VPS). MySQL = migrazione (siamo Postgres/Drizzle). Consiglio: **Postgres su VPS** (serverplan o server di Marco) → stesso codice, no egress, ma self-managed. Vedi risposta a Marco. |
+
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una
 campagna stagionale, modelli e QR; portoghese e russa spingevano AI,
