@@ -22,6 +22,13 @@ export function setupRotationControl() {
   const mtr = (fabric.Object.prototype.controls as any)?.mtr;
   if (!mtr) return;
 
+  // Rotellina SOTTO l'oggetto, come Canva (Marco 23/7). Prima stava sopra
+  // (offsetY negativo di Fabric) e si accavallava con la barra d'azione
+  // fluttuante. y = 0.5 → lato inferiore del riquadro; offsetY positivo → la
+  // stacca 32px più giù, così è isolata e chiara.
+  mtr.y = 0.5;
+  mtr.offsetY = 32;
+
   mtr.render = function (
     ctx: CanvasRenderingContext2D,
     left: number,

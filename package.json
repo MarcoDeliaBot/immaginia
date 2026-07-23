@@ -26,6 +26,7 @@
     "test:e2e:security": "node e2e/test-security.mjs",
     "test:patch-guard": "tsx e2e/test-patch-guard.ts",
     "test:storage": "tsx e2e/test-storage.ts",
+    "test:rotation": "tsx e2e/test-rotation-control.mjs",
     "test:plugin-contract": "tsx e2e/test-editor-plugin-contract.ts",
     "test:images-providers": "tsx e2e/test-images-providers.ts",
     "test:verify-token": "tsx e2e/test-verify-token.ts",
