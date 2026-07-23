@@ -6,6 +6,32 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Export estratti + font #F5 + CSP/hardening + E2E flaky + astrazione storage (23/7)
+Quattro lavori (2 editor&perf, 2 sicurezza&robustezza), tutti online e verificati.
+- **Funzioni export estratte** (`f078347`): `use-editor.ts` **3757 → 3623 righe**.
+  savePng/saveSvg/savePngTransparent/saveJpg/savePdf/savePptx + helper
+  (generateSaveOptions, withExportObjectsHidden) → `utils/editor-exporters.ts`,
+  factory `createExporters(ctx)` con deps esplicite (canvas, getWorkspace,
+  autoZoom, pagesRef, activePageIdRef). Verificato: tutti gli export scaricano.
+- **Font ondata #F5** (`27b9648`): **156 famiglie** totali (+16 OFL lazy). Jost,
+  Sen, Epilogue, Mukta, Besley, Literata, Petrona, Paytone One, Sigmar One,
+  Monoton, Shrikhand, Allura, Parisienne, Damion, DM Mono, Red Hat Mono.
+- **CSP + hardening** (`c44155e`): aggiunta la **Content-Security-Policy** in
+  `next.config.mjs` (mancava; era la voce più bassa dell'audit, 5,8/10). Baseline
+  solido (default-src 'self', object-src none, base-uri/form-action/frame-ancestors
+  'self', connect/img/font/worker vincolati), permissiva sugli inline (Next).
+  `'wasm-unsafe-eval'` per la ML (verificato: onnxruntime/transformers NON usano
+  eval → rimuovi-sfondo ok). DEV: 'unsafe-eval' per HMR, niente
+  upgrade-insecure-requests. Verificato in prod: 0 violazioni reali. Gli altri
+  header (HSTS, nosniff, X-Frame-Options, Referrer/Permissions-Policy) c'erano già.
+- **E2E flaky + astrazione storage** (`50be5c5`): `e2e/run.mjs` ora distingue i
+  **flaky** (falliti poi verdi al retry) dai rossi veri, retry configurabili
+  (`E2E_RETRIES`), riepilogo finale (verdi/flaky/rossi + più lenti).
+  **`src/lib/storage`**: interfaccia `StorageProvider` + `getStorage()`; provider
+  "null" (default → resta il blob inline nel DB) e S3/R2 (SDK dinamico opzionale,
+  compila senza). 🔑 Per attivarlo servono env `STORAGE_*` + `npm i
+  @aws-sdk/client-s3`. Test `npm run test:storage`.
+
 ## ✅ Sfondo nei Livelli + split use-editor 2ª tornata + +16 font (23/7)
 - **Sfondo come livello** (`eb72ce3`, Marco: "manca lo sfondo nei livelli, come
   Canva"): `layers-sidebar.tsx` escludeva il workspace (`name === "clip"`). Ora

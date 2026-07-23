@@ -43,7 +43,7 @@ individuato debiti concreti che diventerebbero costosi appena arrivasse traffico
 | Architettura applicativa | **7,4/10** | Continuare a spezzare i moduli giganti; il mount del solo pannello editor attivo è fatto |
 | Qualità del codice | **7,5/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
 | Test e affidabilità | **8,5/10** | Gate mobile 100/100; aggiungere staging con DB reale, coverage e visibilità retry/flaky |
-| Sicurezza | **5,8/10** | Aggiornare Next, valutare Sharp, CSP, rate limit distribuito e tutela minori |
+| Sicurezza | **6,5/10** (era 5,8) | ✅ Next patch, ✅ Sharp override, ✅ **CSP + hardening intestazioni** (23/7); restano rate limit distribuito e tutela minori |
 | Scalabilità operativa | **5,5/10** | Togliere JSON/base64 pesanti da Postgres e dalle liste; storage oggetti e code |
 | Prontezza commerciale | **6,2/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
 | Mobile/PWA | **7,5/10** | Recovery responsive completata; restano QA fisica, service worker/offline e involucro store |
@@ -143,6 +143,16 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 | **Voce "Vai al mio profilo" nel menu utente** | ✅ **Fatto** (`b621f31`) | Apre `/u/<handle>` (o Account se l'handle manca). `dash.myProfile` in 32 lingue. Dietro login → validazione visiva. |
 | **Sfondo come livello nel pannello Livelli** | ✅ **Fatto** (`eb72ce3`) | Come Canva: riga "Sfondo" in fondo con swatch reale (colore/gradiente/scacchiera) + icona tratteggiata; click → impostazioni sfondo. `layers.background` in 32 lingue. Verificato (screenshot). |
 | **Split use-editor 2ª tornata** | ✅ **Fatto** (`2a7a99b`) | `use-editor.ts` 3838 → 3757 righe: `addChart` async (charts dinamico), `alignObjects`/`distributeObjects` → `utils/align-distribute.ts`. Verificato con Playwright. |
+
+### ✅ Editor & sicurezza — 3ª tornata (23/7)
+
+| Lavoro | Stato | Dettaglio |
+|---|---|---|
+| **Estrarre le funzioni di export** | ✅ **Fatto** (`f078347`) | `use-editor.ts` **3757 → 3623 righe**: save PNG/SVG/JPG/PNG-trasparente/PDF/PPTX + helper → `utils/editor-exporters.ts` (`createExporters(ctx)`). jsPDF/pptx restano dinamici. Verificato: tutti gli export scaricano. |
+| **+16 font ondata #F5** | ✅ **Fatto** (`27b9648`) | **156 famiglie** totali, sempre lazy (Jost, Literata, Monoton, Allura, Fira/DM Mono…). |
+| **🔒 CSP + hardening intestazioni** | ✅ **Fatto** (`c44155e`) | Aggiunta la Content-Security-Policy (mancava). Baseline solido, `'wasm-unsafe-eval'` per la ML (verificata non-eval), DEV con 'unsafe-eval'/no-upgrade. 0 violazioni reali in prod. |
+| **E2E: visibilità flaky** | ✅ **Fatto** (`50be5c5`) | `e2e/run.mjs` distingue flaky da rossi, retry configurabili (`E2E_RETRIES`), riepilogo finale (verdi/flaky/rossi + più lenti). |
+| **Astrazione storage oggetti** | ✅ **Codice pronto** (`50be5c5`) | `src/lib/storage`: `StorageProvider` + `getStorage()`; provider null (fallback DB inline) e S3/R2 (SDK dinamico opzionale). 🔑 Bucket serve chiave Marco (env `STORAGE_*` + `npm i @aws-sdk/client-s3`). |
 
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una

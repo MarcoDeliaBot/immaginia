@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-10";
+const ROADMAP_VERSION = "2026.07.23-11";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -51,17 +51,18 @@ const delivered = [
   "Studio Video con timeline, filtri, musica, titoli, split e rotazione",
   "Collaborazione, cronologia versioni, supporto e amministrazione",
   "Ripristino mobile completo: 11 aree e 6 viewport nel gate 100/100",
-  "32 lingue dell’area europea e 140 famiglie di font disponibili",
-  "Ricerca, preferiti e recenti tra i 140 font; copia/incolla tra progetti e schede",
+  "32 lingue dell’area europea e 156 famiglie di font disponibili",
+  "Ricerca, preferiti e recenti tra i 156 font; copia/incolla tra progetti e schede",
   "App installabile con apertura offline (service worker)",
   "Editor più leggero all’avvio: pannelli, esportazione PDF e font di design caricati solo quando servono",
   "Editor più curato su mobile: tabelle scrivibili, zoom a due dita, pannelli a metà schermo, anteprime pagina richiudibili, guide disattivabili e tooltip leggibili",
   "Accesso diretto al tuo profilo pubblico dal menu utente",
   "Lo sfondo della pagina compare come livello dedicato nel pannello Livelli, come su Canva",
+  "Protezioni di sicurezza rafforzate: Content-Security-Policy e intestazioni di hardening su tutte le pagine",
 ];
 
 const active = [
-  "Sicurezza, affidabilità e test con servizi reali",
+  "Sicurezza: CSP e hardening delle intestazioni fatti; restano rate-limit distribuito e altri irrigidimenti",
   "Riduzione del traffico dati e gestione media più scalabile",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
@@ -87,7 +88,7 @@ const planned = [
   },
   {
     title: "Font gratuiti in crescita",
-    text: "Ricerca, preferiti e recenti tra i font sono già attivi e le famiglie sono salite a 140, con caricamento pigro (si scaricano solo quando servono). Ne aggiungeremo altre open e gratuite a ondate.",
+    text: "Ricerca, preferiti e recenti tra i font sono già attivi e le famiglie sono salite a 156, con caricamento pigro (si scaricano solo quando servono). Ne aggiungeremo altre open e gratuite a ondate.",
   },
   {
     title: "Roadmap alimentata dalle vostre richieste",
