@@ -171,7 +171,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
       width: t.width,
       height: t.height,
       isPro: !!t.isPro,
-      thumb: `/api/projects/template-previews/${encodeURIComponent(t.id)}`,
+      thumb: `/api/img/template/${encodeURIComponent(t.id)}`,
       categorySlug: categorySlugOf(t.width, t.height),
       slug: slugify(t.name),
       source: "db" as const,

@@ -25,10 +25,17 @@ export async function GET(
     const m = url.match(/^data:([^;]+);base64,(.+)$/);
     if (m) {
       const buffer = Buffer.from(m[2], "base64");
+      // s-maxage + CDN-Cache-Control (23/7): prima c'era solo `max-age`, che
+      // vale per il BROWSER ma non fa cachare Vercel all'edge → ogni richiesta
+      // rileggeva i byte da Neon. Ora la miniatura del design (servita anche
+      // alle liste social via lightThumbs) è servita dall'edge per giorni.
+      const CACHE =
+        "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800";
       return new Response(buffer, {
         headers: {
           "Content-Type": m[1],
-          "Cache-Control": "public, max-age=86400, immutable",
+          "Cache-Control": CACHE,
+          "CDN-Cache-Control": CACHE,
         },
       });
     }

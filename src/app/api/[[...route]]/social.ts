@@ -105,15 +105,31 @@ const markLiked = async (
   }
 };
 
-// ── PERF (S4): nelle LISTE i thumbnail NON viaggiano come base64 inline
-// (megabyte per 24 card!) ma come URL alla route /d/<id>/og-image, che serve i
-// byte veri con cache lunga. I null restano null (il client mostra il segnaposto).
+// ── PERF/EGRESS (S4 + 23/7): nelle LISTE né i thumbnail né gli avatar viaggiano
+// come base64 inline (megabyte per 24 card, ripetuti a ogni fetch = egress Neon).
+// Le data URL diventano URL a route cacheabili all'edge che servono i byte veri:
+//   · thumbnail design → /d/<id>/og-image
+//   · avatar autore     → /u/<handle>/og-image
+// I null e gli URL http (avatar OAuth già esterni) restano invariati.
 const lightThumbs = (rows: any[]): any[] =>
-  rows.map((r) =>
-    r?.thumbnailUrl && String(r.thumbnailUrl).startsWith("data:")
-      ? { ...r, thumbnailUrl: `/d/${r.id}/og-image` }
-      : r,
-  );
+  rows.map((r) => {
+    if (!r) return r;
+    let out = r;
+    if (typeof r.thumbnailUrl === "string" && r.thumbnailUrl.startsWith("data:")) {
+      out = { ...out, thumbnailUrl: `/d/${r.id}/og-image` };
+    }
+    if (
+      r.authorHandle &&
+      typeof r.authorImage === "string" &&
+      r.authorImage.startsWith("data:")
+    ) {
+      out = {
+        ...out,
+        authorImage: `/u/${encodeURIComponent(r.authorHandle)}/og-image`,
+      };
+    }
+    return out;
+  });
 
 // ── HASHTAG (S4): normalizza i tag scritti dall'utente. Minuscolo, senza '#',
 // solo lettere/numeri/trattino, max 25 char, max 10 tag, senza doppioni/vuoti.

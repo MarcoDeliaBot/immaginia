@@ -80,9 +80,10 @@ const app = new Hono()
       // la query legge, non da cosa l'API restituisce. La lista template NON
       // legge più `json` (il disegno Fabric, spesso megabyte con immagini
       // base64 incorporate) né il thumbnail base64 — solo metadati leggeri. La
-      // miniatura arriva come URL alla route cacheabile /template-previews/:id
-      // (servita dall'edge, non riletta da Neon a ogni apertura del pannello),
-      // e il json del singolo template si carica su clic da GET /templates/:id.
+      // miniatura arriva come URL alla route DEDICATA e cacheabile
+      // /api/img/template/:id (FUORI dalla catch-all force-dynamic → servita
+      // dall'edge, non riletta da Neon a ogni apertura del pannello), e il json
+      // del singolo template si carica su clic da GET /templates/:id.
       const rows = await db
         .select({
           id: projects.id,
@@ -101,7 +102,7 @@ const app = new Hono()
 
       const data = rows.map((r) => ({
         ...r,
-        thumbnailUrl: `/api/projects/template-previews/${r.id}`,
+        thumbnailUrl: `/api/img/template/${r.id}`,
       }));
 
       return c.json({ data });

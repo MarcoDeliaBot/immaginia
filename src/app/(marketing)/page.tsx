@@ -64,7 +64,7 @@ const getLandingTemplates = unstable_cache(
       ]);
       const dynamicItems = rows.map((template) => ({
         ...template,
-        image: `/api/projects/template-previews/${encodeURIComponent(template.id)}`,
+        image: `/api/img/template/${encodeURIComponent(template.id)}`,
       }));
       return {
         count: builtins.length + Number(totals[0]?.count ?? 0),

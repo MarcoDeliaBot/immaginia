@@ -24,10 +24,16 @@ export async function GET(
     const m = url.match(/^data:([^;]+);base64,(.+)$/);
     if (m) {
       const buffer = Buffer.from(m[2], "base64");
+      // s-maxage + CDN-Cache-Control (23/7): edge-cache reale su Vercel, non
+      // solo cache browser. Questa route serve anche da AVATAR cacheabile per
+      // le liste social (vedi lightAvatars in social.ts).
+      const CACHE =
+        "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800";
       return new Response(buffer, {
         headers: {
           "Content-Type": m[1],
-          "Cache-Control": "public, max-age=86400, immutable",
+          "Cache-Control": CACHE,
+          "CDN-Cache-Control": CACHE,
         },
       });
     }
