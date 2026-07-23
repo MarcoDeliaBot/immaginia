@@ -8,6 +8,7 @@ import { auth } from "@/auth";
 import { Modals } from "@/components/modals";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
+import { ServiceWorkerRegister } from "@/components/service-worker-register";
 
 import "./fonts.css";
 import "./globals.css";
@@ -76,6 +77,7 @@ export default async function RootLayout({
             <SubscriptionAlert />
             {children}
           </Providers>
+          <ServiceWorkerRegister />
           <Analytics />
         </body>
       </html>

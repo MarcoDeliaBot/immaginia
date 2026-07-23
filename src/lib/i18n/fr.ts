@@ -1343,4 +1343,6 @@ export const fr: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Envoyer le lien de vérification",
   "account.email.sent": "Lien de vérification envoyé — consultez votre boîte de réception.",
   "account.email.notConfigured": "L’envoi d’e-mails n’est pas encore configuré. Réessayez plus tard.",
+  "font.search": "Rechercher des polices",
+  "font.noResults": "Aucune police trouvée",
 };

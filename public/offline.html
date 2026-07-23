@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immaginia — Sei offline</title>
+<style>
+  :root { --violet:#7C3AED; --violet2:#8A35F2; --ink:#10183F; --mut:#565B73; }
+  * { box-sizing:border-box; }
+  html,body { height:100%; margin:0; }
+  body {
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(1200px 600px at 50% -10%, #F0EAFF 0%, #FBF9F6 60%);
+  }
+  .card {
+    max-width:420px; width:100%; text-align:center;
+    background:#fff; border:1px solid #ECE7FF; border-radius:22px;
+    padding:36px 28px; box-shadow:0 20px 50px rgba(60,40,120,.12);
+  }
+  .logo {
+    display:inline-flex; align-items:center; gap:8px; font-weight:800;
+    font-size:22px; letter-spacing:-.02em; margin-bottom:18px;
+  }
+  .dot { width:26px; height:26px; border-radius:8px;
+    background:linear-gradient(135deg,var(--violet),var(--violet2)); }
+  h1 { font-size:23px; margin:0 0 8px; letter-spacing:-.02em; }
+  p { color:var(--mut); margin:0 0 22px; }
+  button {
+    appearance:none; border:0; cursor:pointer; width:100%;
+    padding:14px 18px; border-radius:12px; font-size:16px; font-weight:700; color:#fff;
+    background:linear-gradient(135deg,var(--violet),var(--violet2));
+    box-shadow:0 8px 20px rgba(124,59,255,.35);
+  }
+  button:active { transform:translateY(1px); }
+  .hint { margin-top:14px; font-size:13.5px; color:#8A90A6; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo"><span class="dot"></span> immaginia</div>
+    <h1>Sei offline</h1>
+    <p>Sembra che manchi la connessione. I tuoi progetti sono al sicuro: appena
+      torni online riprendi da dove eri.</p>
+    <button type="button" onclick="location.reload()">Riprova</button>
+    <p class="hint">Riproviamo da soli appena la rete torna.</p>
+  </main>
+  <script>
+    // Auto-retry: appena il browser rileva di nuovo la rete, ricarica.
+    window.addEventListener("online", function () { location.reload(); });
+  </script>
+</body>
+</html>

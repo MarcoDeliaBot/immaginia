@@ -1346,4 +1346,6 @@ export const sk: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Odoslať overovací odkaz",
   "account.email.sent": "Overovací odkaz odoslaný — skontrolujte si schránku.",
   "account.email.notConfigured": "Odosielanie e-mailov zatiaľ nie je nastavené. Skúste to neskôr.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

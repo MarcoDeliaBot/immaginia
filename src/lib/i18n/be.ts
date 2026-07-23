@@ -1346,4 +1346,6 @@ export const be: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Адправіць спасылку для пацвярджэння",
   "account.email.sent": "Спасылка для пацвярджэння адпраўлена — праверце пошту.",
   "account.email.notConfigured": "Адпраўка email яшчэ не наладжана. Паспрабуйце пазней.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

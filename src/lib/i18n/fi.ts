@@ -1346,4 +1346,6 @@ export const fi: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Lähetä vahvistuslinkki",
   "account.email.sent": "Vahvistuslinkki lähetetty — tarkista sähköpostisi.",
   "account.email.notConfigured": "Sähköpostin lähetystä ei ole vielä määritetty. Yritä myöhemmin uudelleen.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

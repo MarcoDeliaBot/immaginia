@@ -1346,4 +1346,6 @@ export const sv: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Skicka verifieringslänk",
   "account.email.sent": "Verifieringslänk skickad — kolla din inkorg.",
   "account.email.notConfigured": "E-postutskick är inte konfigurerat än. Försök igen senare.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

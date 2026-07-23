@@ -1346,4 +1346,6 @@ export const mt: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Ibgħat link ta' verifika",
   "account.email.sent": "Link ta' verifika mibgħut — iċċekkja l-inbox tiegħek.",
   "account.email.notConfigured": "L-invjar tal-email għadu mhux issettjat. Erġa' pprova aktar tard.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

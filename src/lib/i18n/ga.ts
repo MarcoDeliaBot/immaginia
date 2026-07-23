@@ -1346,4 +1346,6 @@ export const ga: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Seol nasc fíoraithe",
   "account.email.sent": "Nasc fíoraithe seolta — seiceáil do bhosca isteach.",
   "account.email.notConfigured": "Níl seoladh ríomhphoist socraithe fós. Bain triail eile as níos déanaí.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

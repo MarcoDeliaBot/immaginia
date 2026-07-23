@@ -1346,4 +1346,6 @@ export const ca: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Envia enllaç de verificació",
   "account.email.sent": "Enllaç de verificació enviat — revisa la safata d'entrada.",
   "account.email.notConfigured": "L'enviament de correus encara no està configurat. Torna-ho a provar més tard.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

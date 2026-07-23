@@ -1343,4 +1343,6 @@ export const ru: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Отправить ссылку для подтверждения",
   "account.email.sent": "Ссылка для подтверждения отправлена — проверьте почту.",
   "account.email.notConfigured": "Отправка email пока не настроена. Повторите попытку позже.",
+  "font.search": "Поиск шрифтов",
+  "font.noResults": "Шрифты не найдены",
 };

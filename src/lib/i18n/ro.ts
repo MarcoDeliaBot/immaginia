@@ -1346,4 +1346,6 @@ export const ro: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Trimite linkul de verificare",
   "account.email.sent": "Link de verificare trimis — verifică-ți căsuța de email.",
   "account.email.notConfigured": "Trimiterea emailurilor nu este încă configurată. Încearcă mai târziu.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

@@ -1345,6 +1345,8 @@ export const en = {
   "account.email.verifyCta": "Send verification link",
   "account.email.sent": "Verification link sent — check your inbox.",
   "account.email.notConfigured": "Email sending isn’t set up yet. Try again later.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 } as const;
 
 export type TranslationKey = keyof typeof en;

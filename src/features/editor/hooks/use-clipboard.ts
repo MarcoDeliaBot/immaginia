@@ -1,6 +1,8 @@
 import { fabric } from "fabric";
 import { useCallback, useRef } from "react";
 
+import { JSON_KEYS } from "@/features/editor/types";
+
 interface UseClipboardProps {
   canvas: fabric.Canvas | null;
 };
@@ -10,46 +12,102 @@ interface UseClipboardProps {
 // (immagine/testo copiati da altre app). Stessa strategia di Canva.
 export const INTERNAL_CLIP_MARKER = "__immaginia_clip__";
 
+// ── Clipboard PERSISTENTE cross-project / cross-tab (Marco 23/7) ────────────
+// Il vecchio clipboard viveva solo in un `ref` in memoria: copiavi in un
+// progetto e in un ALTRO progetto (o in un'altra scheda) non c'era più nulla da
+// incollare. Ora, oltre al ref veloce per l'incolla nella stessa sessione,
+// serializziamo l'oggetto (con TUTTE le prop custom dell'editor, `JSON_KEYS`)
+// in localStorage, che è condiviso tra le schede della stessa origine. Al paste,
+// se il ref è vuoto (altro progetto/scheda) reidratiamo da lì con
+// `enlivenObjects` — immagini, gruppi, gradienti, effetti e metadati inclusi.
+const CLIP_STORAGE_KEY = "__immaginia_clipboard_v1";
+
 export const useClipboard = ({
   canvas
 }: UseClipboardProps) => {
   const clipboard = useRef<any>(null);
+  // offset progressivo per incolli ripetuti dal clipboard persistente
+  const storeOffset = useRef(0);
+
+  // Aggiunge al canvas un oggetto già "vivo" (singolo o activeSelection),
+  // spostato di `offset`, e lo seleziona. Logica condivisa dai due percorsi.
+  const place = useCallback(
+    (obj: any, offset: number) => {
+      if (!canvas) return;
+      canvas.discardActiveObject();
+      obj.set({
+        left: (obj.left ?? 0) + offset,
+        top: (obj.top ?? 0) + offset,
+        evented: true,
+      });
+      if (obj.type === "activeSelection") {
+        obj.canvas = canvas;
+        obj.forEachObject((o: any) => canvas.add(o));
+        obj.setCoords();
+      } else {
+        canvas.add(obj);
+      }
+      canvas.setActiveObject(obj);
+      canvas.requestRenderAll();
+    },
+    [canvas],
+  );
 
   const copy = useCallback(() => {
-    canvas?.getActiveObject()?.clone((cloned: any) => {
+    const active = canvas?.getActiveObject();
+    if (!active) return;
+
+    active.clone((cloned: any) => {
       clipboard.current = cloned;
       // segna la clipboard di sistema: "l'ultima copia è interna"
       navigator.clipboard?.writeText(INTERNAL_CLIP_MARKER).catch(() => {});
-    });
-  }, [canvas]);
-  
-  const paste = useCallback(() => {
-    if (!clipboard.current) return;
-
-    clipboard.current.clone((clonedObj: any) => {
-      canvas?.discardActiveObject();
-      clonedObj.set({
-        left: clonedObj.left + 10,
-        top: clonedObj.top + 10,
-        evented: true,
-      });
-
-      if (clonedObj.type === "activeSelection") {
-        clonedObj.canvas = canvas;
-        clonedObj.forEachObject((obj: any) => {
-          canvas?.add(obj);
-        });
-        clonedObj.setCoords();
-      } else {
-        canvas?.add(clonedObj);
+      // clipboard persistente cross-project/tab
+      try {
+        const payload = {
+          v: 1,
+          ts: Date.now(),
+          data: cloned.toObject(JSON_KEYS),
+        };
+        localStorage.setItem(CLIP_STORAGE_KEY, JSON.stringify(payload));
+        storeOffset.current = 0;
+      } catch {
+        // quota superata / storage assente → resta la sola clipboard in memoria
       }
-
-      clipboard.current.top += 10;
-      clipboard.current.left += 10;
-      canvas?.setActiveObject(clonedObj);
-      canvas?.requestRenderAll();
-    });
+    }, JSON_KEYS);
   }, [canvas]);
+
+  const paste = useCallback(() => {
+    // percorso veloce: copia fatta in QUESTA sessione dell'editor
+    if (clipboard.current) {
+      clipboard.current.clone((clonedObj: any) => {
+        place(clonedObj, 10);
+        clipboard.current.top += 10;
+        clipboard.current.left += 10;
+      }, JSON_KEYS);
+      return;
+    }
+
+    // percorso cross-project / cross-tab: reidrata da localStorage
+    let stored: any = null;
+    try {
+      const raw = localStorage.getItem(CLIP_STORAGE_KEY);
+      stored = raw ? JSON.parse(raw) : null;
+    } catch {
+      stored = null;
+    }
+    if (!stored || stored.v !== 1 || !stored.data) return;
+
+    (fabric.util as any).enlivenObjects(
+      [stored.data],
+      (objects: any[]) => {
+        const obj = objects?.[0];
+        if (!obj) return;
+        storeOffset.current += 10;
+        place(obj, storeOffset.current);
+      },
+      "fabric",
+    );
+  }, [place]);
 
   return { copy, paste };
 };

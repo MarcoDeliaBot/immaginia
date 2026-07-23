@@ -1346,4 +1346,6 @@ export const lt: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Siųsti patvirtinimo nuorodą",
   "account.email.sent": "Patvirtinimo nuoroda išsiųsta — patikrinkite pašto dėžutę.",
   "account.email.notConfigured": "El. pašto siuntimas dar nesukonfigūruotas. Bandykite vėliau.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

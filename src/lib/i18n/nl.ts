@@ -1346,4 +1346,6 @@ export const nl: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Verificatielink verzenden",
   "account.email.sent": "Verificatielink verzonden — controleer je inbox.",
   "account.email.notConfigured": "E-mailverzending is nog niet ingesteld. Probeer het later opnieuw.",
+  "font.search": "Lettertypen zoeken",
+  "font.noResults": "Geen lettertypen gevonden",
 };

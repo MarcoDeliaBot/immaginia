@@ -1346,4 +1346,6 @@ export const et: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Saada kinnituslink",
   "account.email.sent": "Kinnituslink saadetud — kontrolli postkasti.",
   "account.email.notConfigured": "E-posti saatmine pole veel seadistatud. Proovi hiljem uuesti.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

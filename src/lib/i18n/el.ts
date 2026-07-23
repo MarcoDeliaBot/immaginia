@@ -1346,4 +1346,6 @@ export const el: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Αποστολή συνδέσμου επαλήθευσης",
   "account.email.sent": "Ο σύνδεσμος επαλήθευσης στάλθηκε — ελέγξτε τα εισερχόμενά σας.",
   "account.email.notConfigured": "Η αποστολή email δεν έχει ρυθμιστεί ακόμη. Δοκιμάστε ξανά αργότερα.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

@@ -1346,4 +1346,6 @@ export const lv: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Sūtīt verifikācijas saiti",
   "account.email.sent": "Verifikācijas saite nosūtīta — pārbaudi savu iesūtni.",
   "account.email.notConfigured": "E-pasta sūtīšana vēl nav iestatīta. Mēģini vēlāk vēlreiz.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

@@ -1346,4 +1346,6 @@ export const hr: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Pošalji poveznicu za potvrdu",
   "account.email.sent": "Poveznica za potvrdu poslana — provjeri poštu.",
   "account.email.notConfigured": "Slanje e-pošte još nije postavljeno. Pokušaj ponovno kasnije.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

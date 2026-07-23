@@ -1346,4 +1346,6 @@ export const bg: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Изпрати връзка за потвърждение",
   "account.email.sent": "Връзката за потвърждение е изпратена — проверете пощата си.",
   "account.email.notConfigured": "Изпращането на имейли още не е настроено. Опитайте по-късно.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

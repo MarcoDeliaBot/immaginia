@@ -1346,4 +1346,6 @@ export const eu: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Bidali egiaztapen-esteka",
   "account.email.sent": "Egiaztapen-esteka bidalita — begiratu zure sarrera-ontzia.",
   "account.email.notConfigured": "Email-bidalketa ez dago oraindik konfiguratuta. Saiatu berriro geroago.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

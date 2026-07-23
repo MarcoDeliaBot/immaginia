@@ -1346,4 +1346,6 @@ export const is: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Senda staðfestingarhlekk",
   "account.email.sent": "Staðfestingarhlekkur sendur — athugaðu pósthólfið þitt.",
   "account.email.notConfigured": "Póstsending er ekki uppsett ennþá. Reyndu aftur síðar.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

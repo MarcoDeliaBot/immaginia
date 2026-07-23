@@ -1346,4 +1346,6 @@ export const it: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Invia link di verifica",
   "account.email.sent": "Link di verifica inviato — controlla la posta.",
   "account.email.notConfigured": "L’invio email non è ancora configurato. Riprova più tardi.",
+  "font.search": "Cerca un font",
+  "font.noResults": "Nessun font trovato",
 };

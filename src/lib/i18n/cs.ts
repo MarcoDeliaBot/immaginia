@@ -1346,4 +1346,6 @@ export const cs: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Odeslat ověřovací odkaz",
   "account.email.sent": "Ověřovací odkaz odeslán — zkontrolujte si schránku.",
   "account.email.notConfigured": "Odesílání e-mailů zatím není nastaveno. Zkuste to později.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

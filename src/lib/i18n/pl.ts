@@ -1346,4 +1346,6 @@ export const pl: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Wyślij link weryfikacyjny",
   "account.email.sent": "Link weryfikacyjny wysłany — sprawdź skrzynkę.",
   "account.email.notConfigured": "Wysyłanie e-maili nie jest jeszcze skonfigurowane. Spróbuj później.",
+  "font.search": "Szukaj czcionek",
+  "font.noResults": "Nie znaleziono czcionek",
 };

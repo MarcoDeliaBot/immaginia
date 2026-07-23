@@ -1346,4 +1346,6 @@ export const es: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Enviar enlace de verificación",
   "account.email.sent": "Enlace de verificación enviado: revisa tu bandeja de entrada.",
   "account.email.notConfigured": "El envío de emails aún no está configurado. Inténtalo más tarde.",
+  "font.search": "Buscar fuentes",
+  "font.noResults": "No se han encontrado fuentes",
 };

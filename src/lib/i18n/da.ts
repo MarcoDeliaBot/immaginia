@@ -1346,4 +1346,6 @@ export const da: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Send bekræftelseslink",
   "account.email.sent": "Bekræftelseslink sendt — tjek din indbakke.",
   "account.email.notConfigured": "Afsendelse af e-mail er ikke konfigureret endnu. Prøv igen senere.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

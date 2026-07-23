@@ -1343,4 +1343,6 @@ export const sq: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Dërgo linkun e verifikimit",
   "account.email.sent": "Linku i verifikimit u dërgua — kontrollo kutinë postare.",
   "account.email.notConfigured": "Dërgimi i email-eve ende nuk është konfiguruar. Provo më vonë.",
+  "font.search": "Search fonts",
+  "font.noResults": "No fonts found",
 };

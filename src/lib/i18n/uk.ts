@@ -1346,4 +1346,6 @@ export const uk: Record<TranslationKey, string> = {
   "account.email.verifyCta": "Надіслати посилання для підтвердження",
   "account.email.sent": "Посилання для підтвердження надіслано — перевірте пошту.",
   "account.email.notConfigured": "Надсилання листів ще не налаштоване. Спробуйте пізніше.",
+  "font.search": "Пошук шрифтів",
+  "font.noResults": "Шрифти не знайдено",
 };
