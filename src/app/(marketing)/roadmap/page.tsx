@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-2";
+const ROADMAP_VERSION = "2026.07.23-3";
 const UPDATED_AT = "23 luglio 2026";
 
 const delivered = [
@@ -18,12 +18,16 @@ const delivered = [
 const active = [
   "Sicurezza, affidabilità e test con servizi reali",
   "Riduzione del traffico dati e gestione media più scalabile",
-  "Esperienza mobile di Gallery, Video ed editor",
+  "P0 Mobile Recovery: Dashboard, Editor e navigazione touch affidabile",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
   "Licenza e tracciamento del riuso dei progetti pubblici",
 ];
 
 const planned = [
+  {
+    title: "Ripristino mobile completo",
+    text: "Shell e navigazione adattive, Dashboard compatta, Editor touch senza tagli o sovrapposizioni e gate automatico da 320 px a tablet.",
+  },
   {
     title: "Homepage locali, non semplici traduzioni",
     text: "Pagine editoriali differenti per lingua e mercato, URL locali, SEO hreflang e inglese come fallback.",

@@ -54,7 +54,8 @@ try {
   );
   const text = await page.locator("main").innerText();
   check(
-    text.includes("Homepage locali") &&
+    text.includes("Ripristino mobile completo") &&
+      text.includes("Homepage locali") &&
       text.includes("Copia e incolla tra progetti") &&
       text.includes("Sottotitoli video"),
     "i nuovi requisiti sono presenti",

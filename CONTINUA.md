@@ -6,6 +6,30 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## Mobile Recovery P0 registrata (23/7)
+
+Marco ha inviato due nuove prove mobile: l'Editor su telefono è tagliato
+orizzontalmente e presenta sovrapposizioni fra canvas, ruler, dock
+Note/Cronologia e strip pagine; la Dashboard entra nella viewport ma il grande
+hero occupa quasi tutta la prima schermata, disperde i preset e non sostituisce
+la navigazione desktop nascosta con un percorso mobile completo.
+
+La vecchia voce “overflow Gallery/Video a 390 px” era quindi corretta ma
+insufficiente. La roadmap ora contiene un programma **P0 Mobile Recovery
+trasversale** per Dashboard, Editor, Gallery/Social, Video, Messaggi,
+Collaborazione/Revisione, Account e pagine pubbliche.
+
+Ordine registrato: matrice 320/360/375/390/412/430 px + landscape/tablet →
+shell e navigazione comuni → Dashboard compatta → Editor adattivo senza perdita
+di funzioni → touch/tastiera/safe-area → altre aree → gate Playwright e controllo
+visivo. Criteri di uscita: zero overflow del documento, target 44×44, nessuna
+azione primaria tagliata/coperta e flusso mobile completo
+accesso→creazione→modifica→salvataggio→export/pubblicazione→Dashboard.
+
+Aggiornata anche la roadmap pubblica alla versione `2026.07.23-3`, con Mobile
+Recovery visibile fra le priorità attive. In questo blocco viene aggiornata la
+roadmap e il relativo test: **non viene dichiarato risolto il prodotto mobile**.
+
 ## Roadmap pubblica + localizzazione mondiale + nuovi requisiti (23/7)
 
 **Pagina pubblica costruita:** nuova route `/roadmap`, inclusa in sitemap.

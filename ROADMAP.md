@@ -39,14 +39,14 @@ individuato debiti concreti che diventerebbero costosi appena arrivasse traffico
 |---|---:|---|
 | Visione e potenziale | **9,0/10** | Dimostrare con dati che creazione, social e opportunità si alimentano davvero |
 | Ampiezza funzionale | **9,0/10** | Rifinire i flussi centrali prima di moltiplicare altra superficie |
-| UX e coerenza | **7,4/10** | Correggere mobile Gallery/Video, densità dell'editor e stati di caricamento |
+| UX e coerenza | **7,4/10** | Ripristinare Dashboard/Editor mobile, correggere Gallery/Video, densità e stati di caricamento |
 | Architettura applicativa | **7,0/10** | Spezzare i moduli giganti, montare i pannelli su richiesta, unificare le migrazioni |
 | Qualità del codice | **7,2/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
 | Test e affidabilità | **7,8/10** | Aggiungere staging con DB reale, baseline coverage e rendere visibili i retry/flaky |
 | Sicurezza | **5,8/10** | Aggiornare Next, valutare Sharp, CSP, rate limit distribuito e tutela minori |
 | Scalabilità operativa | **5,5/10** | Togliere JSON/base64 pesanti da Postgres e dalle liste; storage oggetti e code |
 | Prontezza commerciale | **6,2/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
-| Mobile/PWA | **4,8/10** | Touch completo, service worker/offline e poi involucro store |
+| Mobile/PWA | **4,8/10** | Mobile Recovery completa, touch affidabile, service worker/offline e poi involucro store |
 
 **Valutazione complessiva attuale: 7,0/10.** Non è un verdetto insufficiente:
 è una beta viva, originale e promettente. Il salto non si ottiene cancellando
@@ -62,9 +62,11 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
    dashboard non deve leggere il JSON di ogni progetto; avatar e media social
    non devono viaggiare come base64 ripetuti. Introdurre anteprime/materiali
    leggeri e storage oggetti con route cacheabile fuori dalla catch-all API.
-3. **P0 · Mobile:** eliminare l'overflow orizzontale osservato a 390 px in
-   `/gallery` (606 px di contenuto) e `/video` (418 px), quindi aggiungere smoke
-   test sulle viewport reali.
+3. **P0 · Mobile Recovery:** l'intero prodotto deve tornare navigabile su
+   telefono. Le nuove prove mostrano anche Dashboard ed Editor in stato
+   insufficiente, oltre all'overflow già misurato in `/gallery` e `/video`.
+   Correggere prima shell, navigazione e flussi primari; poi introdurre un gate
+   automatico su viewport reali.
 4. **P0 · Misurazione prima dell'algoritmo:** registrare impression, posizione,
    versione ranking, aperture, remix, pubblicazioni, errori e tempi; misurare
    attivazione, D1/D7/D30 e qualità delle sessioni. Senza questi dati MUSA non
@@ -92,6 +94,7 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Richiesta | Stato reale | Lavoro registrato |
 |---|---|---|
 | Roadmap pubblica verificabile | ✅ **Costruita** su `/roadmap` | Data, versione, revisione Vercel, link health, sitemap e smoke mobile |
+| Ripristino mobile completo | 🔴 **P0: oggi non utilizzabile in modo affidabile** | Dashboard, Editor, Gallery, Video, Social e Collaborazione; navigazione adattiva, touch, safe-area, zero overflow del documento e gate E2E multi-viewport |
 | Homepage diversa per lingua/mercato | ⬜ **Da fare** | URL locali (`/it_it/`, `/pt_pt/`…), contenuti e moduli editoriali indipendenti, metadata/canonical/hreflang e sitemap per lingua |
 | Rilevamento lingua con fallback inglese | 🟡 **Solo UI client oggi** | Preferenza account/cookie → `Accept-Language` → inglese; redirect stabile, override manuale e nessun loop |
 | `immaginia.com` come dashboard del loggato | ⬜ **Da fare** | Utente autenticato: `/` → dashboard; ospite: `/` → homepage locale |
@@ -119,6 +122,59 @@ editoriale per-locale**, non una semplice sostituzione di stringhe.
 6. dashboard diretta per l'autenticato, home locale soltanto per l'ospite;
 7. test di redirect, fallback, SEO, RTL e contenuti distinti.
 
+### P0 — Mobile Recovery dell'intero prodotto
+
+Le schermate inviate da Marco il 23/7 allargano il problema rispetto al solo
+overflow di Gallery e Video:
+
+- **Editor su telefono:** la shell desktop viene tagliata; logo, nome progetto e
+  menu competono per lo spazio, il canvas/ruler resta più largo della viewport,
+  parti del disegno e dei controlli finiscono fuori schermo, Note/Cronologia e
+  strip pagine si sovrappongono alla zona di lavoro. La pagina scorre
+  orizzontalmente invece di confinare pan e zoom all'area canvas.
+- **Dashboard su telefono:** tecnicamente entra nello schermo, ma non è una
+  dashboard mobile efficace. Il riquadro viola occupa quasi tutta la prima
+  schermata, i preset sono troppo dispersi, progetti e attività restano lontani
+  e la navigazione desktop nascosta non è sostituita da una navigazione mobile
+  completa.
+
+**Sequenza di implementazione autonoma:**
+
+1. **Inventario e gate:** matrice delle route critiche su 320, 360, 375, 390,
+   412 e 430 px, più landscape e tablet; screenshot baseline e classificazione
+   di overflow, sovrapposizioni, controlli irraggiungibili e tastiera virtuale.
+2. **Shell mobile comune:** header compatto, navigazione primaria persistente,
+   menu/drawer, gestione `safe-area`, focus e ritorno coerenti, nessuna larghezza
+   fissa che allarghi il documento.
+3. **Dashboard mobile:** hero più corto, preset in carosello/griglia compatta,
+   accesso immediato a Recenti/Progetti/Attività e azione Crea sempre
+   raggiungibile.
+4. **Editor adattivo completo:** canvas inizialmente `fit-to-viewport`, pan/zoom
+   confinati nella scena, ruler occultabili, barra strumenti mobile, pannelli e
+   proprietà in bottom sheet/drawer, strip pagine contenuta e controlli flottanti
+   senza sovrapposizioni. Non eliminare funzioni: adattarne la presentazione.
+5. **Touch e sistema:** target minimi 44×44 px, tap/drag/pinch affidabili,
+   selezione e resize degli elementi, tastiera virtuale, portrait/landscape,
+   Android/iOS e browser principali.
+6. **Estensione a tutte le aree:** Gallery/feed, Studio Video, Messaggi,
+   Collaborazione/Revisione, Account, autenticazione e pagine pubbliche.
+7. **Regressione continua:** progetto Playwright mobile con screenshot e flussi
+   reali; il gate di rilascio deve fallire in caso di overflow del documento,
+   navigazione primaria nascosta o azioni fondamentali irraggiungibili.
+
+**Definizione di completato:**
+
+- `document.scrollWidth <= document.clientWidth` su tutte le route/viewport
+  testate; sono ammessi soltanto scroller interni intenzionali;
+- nessun controllo fondamentale coperto, tagliato o raggiungibile solo tramite
+  hover; target interattivi di almeno 44×44 px;
+- da telefono si può entrare, creare/aprire un progetto, modificare, salvare,
+  esportare/pubblicare e tornare alla Dashboard senza cambiare dispositivo;
+- feed/social, messaggi, collaborazione e video possiedono almeno il loro flusso
+  primario completo;
+- test automatici e controllo visivo su piccoli telefoni, telefoni moderni,
+  landscape e tablet sono verdi prima del deploy.
+
 ### Confine dell'autonomia
 
 **Posso realizzare autonomamente** patch e hardening, egress/storage nel codice,
@@ -138,9 +194,11 @@ preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
   high** nel grafo runtime: patch Next disponibile (15.5.21) e due percorsi
   legati a Sharp/libvips da valutare. La vecchia dicitura “0 vulnerabilità” è
   quindi superata e non va più usata.
-- **🟡 Overflow mobile live:** Gallery e Studio Video superano la larghezza
-  della viewport a 390 px. Il desktop è curato, ma questo blocca una valutazione
-  UX alta e precede l'app store.
+- **🔴 Mobile Recovery P0:** il problema non riguarda più soltanto Gallery e
+  Studio Video. Le nuove prove mostrano Editor tagliato/sovrapposto e Dashboard
+  priva di una gerarchia/navigazione mobile efficace. Va corretto l'intero
+  percorso Dashboard → Editor → salvataggio/export, quindi Social, Video,
+  Messaggi e Collaborazione, con gate multi-viewport prima dell'app store.
 - **🟡 Payload social troppo pesante:** le risposte pubbliche di Explore e
   classifica ripetono avatar base64; pochi elementi producono già decine di KB.
   Convertire gli avatar in URL/asset cacheabili.
