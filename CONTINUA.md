@@ -39,6 +39,19 @@ accavallava con la barra d'azione fluttuante. In `editor-object-helpers.ts`
 (32px sotto), come Canva. Test `e2e/test-rotation-control.mjs` (jsdom, testa il
 modulo vero): 6/6.
 
+**PRODUZIONE CONFERMATA LIVE a -15** (commit `46b3666`, verificato via WebFetch su
+`/roadmap?nocache=…` — la versione secca era solo cache al bordo). Quindi il codice
+storage È in produzione: il bucket vuoto NON è un deploy fermo. Restano 3 sospetti,
+tutti risolti da UN clic sul pulsante "Diagnostica storage R2" in `/admin`:
+  (a) env `STORAGE_*` non applicate/typo (improbabile: 4 deploy DOPO che Marco le
+      ha messe) → i chip env lo dicono;
+  (b) `put` R2 fallisce (permessi token / nome bucket / endpoint) → l'errore
+      preciso appare nel round-trip;
+  (c) nessun salvataggio in prod dopo il setup → se tutto è verde, basta aprire un
+      progetto, muovere qualcosa, attendere ~2s, poi ricontrollare il bucket.
+Io NON posso leggere `/api/storage-status` da fuori: robots blocca `/api` e il
+firewall del sandbox blocca R2. Il pulsante admin (auth) è la lettura che sblocca.
+
 **PROSSIMO PASSO invariato (step 2)**: alleggerire `GET /projects` (la lista
 dashboard legge ancora `json` da Neon) → usare la miniatura R2. Da fare SOLO dopo
 aver confermato in prod che la pipeline miniature→R2 funziona (con la diagnostica).
