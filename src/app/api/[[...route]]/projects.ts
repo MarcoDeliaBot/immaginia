@@ -213,7 +213,7 @@ const app = new Hono()
         .update(projects)
         .set({ deletedAt: new Date() })
         .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
-        .returning();
+        .returning({ id: projects.id });
       if (!data.length) return c.json({ error: "Not found" }, 404);
       return c.json({ data: { id } });
     },
@@ -230,7 +230,7 @@ const app = new Hono()
         .update(projects)
         .set({ deletedAt: null })
         .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
-        .returning();
+        .returning({ id: projects.id });
       if (!data.length) return c.json({ error: "Not found" }, 404);
       return c.json({ data: { id } });
     },
@@ -256,7 +256,7 @@ const app = new Hono()
             eq(projects.userId, auth.token.id),
           ),
         )
-        .returning();
+        .returning({ id: projects.id, name: projects.name });
 
       if (data.length === 0) {
         return c.json({ error: "Not found" }, 404);
@@ -278,8 +278,15 @@ const app = new Hono()
         return c.json({ error: "Unauthorized" }, 401);
       }
 
+      // solo le colonne necessarie a copiare (niente thumbnail base64 né altre
+      // colonne inutili trascinate da Neon)
       const data = await db
-        .select()
+        .select({
+          name: projects.name,
+          json: projects.json,
+          width: projects.width,
+          height: projects.height,
+        })
         .from(projects)
         .where(
           and(
@@ -305,7 +312,7 @@ const app = new Hono()
           createdAt: new Date(),
           updatedAt: new Date(),
         })
-        .returning();
+        .returning({ id: projects.id });
 
       logActivity(auth.token.id, "project.duplicate", duplicateData[0]?.id, project.name);
       return c.json({ data: duplicateData[0] });
@@ -417,6 +424,11 @@ const app = new Hono()
         delete (values as any).height;
       }
 
+      // EGRESS NEON (22/7): l'autosave è debounced ma frequente. Con
+      // `.returning()` pieno rileggevamo da Neon l'INTERO disegno (json, anche
+      // MB) a OGNI salvataggio — un dato che abbiamo appena scritto e già
+      // teniamo sul client. Nessun consumer legge la riga di ritorno (gli hook
+      // si limitano a invalidare le query), quindi restituiamo solo l'id.
       const data = await db
         .update(projects)
         .set({
@@ -429,7 +441,7 @@ const app = new Hono()
             eq(projects.userId, auth.token.id),
           ),
         )
-        .returning();
+        .returning({ id: projects.id });
 
       if (data.length === 0) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -504,7 +516,9 @@ const app = new Hono()
           createdAt: new Date(),
           updatedAt: new Date(),
         })
-        .returning();
+        // il client usa solo l'id (naviga a /editor/:id): niente `.returning()`
+        // pieno che ci rispedirebbe indietro il json appena inserito.
+        .returning({ id: projects.id });
 
       if (!data[0]) {
         return c.json({ error: "Something went wrong" }, 400);

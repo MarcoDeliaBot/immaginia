@@ -6,6 +6,21 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🔻 Egress Neon #2: `.returning()` non ritira più il disegno (22/7)
+Rubinetto grosso e SICURO (nessun cambio di feature): l'autosave dell'editor è
+debounced ma frequente, e la PATCH faceva `.returning()` PIENO → rileggeva da
+Neon l'intero `json` (anche MB) a OGNI salvataggio, un dato appena scritto e già
+sul client. Nessun consumer legge la riga di ritorno (gli hook invalidano e
+basta). Stretti tutti i `.returning()` del file progetti:
+- PATCH `/:id` (autosave) → `{ id }` — il colpo più frequente.
+- POST `/` (create) → `{ id }` (il client naviga solo a /editor/:id).
+- POST `/:id/duplicate` → `{ id }`; la SELECT sorgente ora prende solo
+  name/json/width/height (niente thumbnail base64).
+- trash/restore → `{ id }`; DELETE → `{ id, name }` (name serve al log).
+Verificato: tsc 0, build EXIT 0, server riparte pulito (landing 200, endpoint
+template 200). Nessun `.data.json` letto da alcuna mutation (grep) → zero
+rotture. Questo NON tocca la dashboard/slideshow (prossimo task).
+
 ## 🔻 Egress Neon #1: lista template non legge più `json`/base64 (22/7)
 Neon free = 5 GB/mese di "public network transfer"; Marco all'86% (4,3 GB) con
 ~9 giorni al rinnovo. Causa tracciata nel codice: **l'egress dipende da quali
