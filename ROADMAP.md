@@ -99,7 +99,8 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | `immaginia.com` come dashboard del loggato | ⬜ **Da fare** | Utente autenticato: `/` → dashboard; ospite: `/` → homepage locale |
 | Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
-| Altri Google Fonts gratuiti | 🟡 **Base ampia già live** | Oggi 92 scelte totali, 73 famiglie self-hosted tramite Fontsource. Aggiunte future a ondate, ricerca/preferiti/recenti e caricamento lazy; includere famiglie Arabic/CJK |
+| **Campo ricerca tra i font** (Marco 23/7) | ⬜ **Da fare** | Input di filtro in cima al pannello font (`font-sidebar.tsx`): oggi le 92 famiglie sono solo una lista da scorrere. Filtro live sull'array `fonts`, opzionale preferiti/recenti. Feature client contenuta, fattibile subito. |
+| Altri Google Fonts gratuiti (Marco 23/7) | 🟡 **Base ampia già live** | Oggi 92 scelte totali, 73 famiglie self-hosted tramite Fontsource. Aggiunte future a ondate (più famiglie Google gratuite), ricerca/preferiti/recenti e caricamento lazy; includere famiglie Arabic/CJK |
 | Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
 | Copia/incolla elementi tra progetti | ⬜ **Da fare** | Clipboard Immaginia versionata e serializzata, system clipboard + fallback sessione; reidratazione immagini/gruppi/font/metadati e test cross-project/cross-tab |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
