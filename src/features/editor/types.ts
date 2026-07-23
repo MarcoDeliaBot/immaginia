@@ -355,7 +355,7 @@ export interface Editor {
   saveJpg: (filename?: string) => void;
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
-  savePdf: (filename?: string, variant?: "standard" | "stampa") => void;
+  savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
   getPresentationImages: () => Promise<string[]>;
   getThumbnail: () => Promise<string>;
