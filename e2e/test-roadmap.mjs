@@ -1,0 +1,78 @@
+import { chromium } from "playwright";
+
+const failures = [];
+let total = 0;
+const check = (condition, message) => {
+  total += 1;
+  console.log(condition ? "  OK" : "  FAIL", message);
+  if (!condition) failures.push(message);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+
+try {
+  const response = await page.goto("http://localhost:3000/roadmap", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await page.waitForSelector('[data-testid="public-roadmap"]', {
+    timeout: 15_000,
+  });
+
+  check(response?.status() === 200, "/roadmap risponde 200");
+  check(
+    (await page.locator("h1").textContent())?.includes("studio creativo"),
+    "la pagina mostra il messaggio di prodotto",
+  );
+  check(
+    Boolean(
+      await page
+        .locator('[data-testid="public-roadmap"]')
+        .getAttribute("data-roadmap-version"),
+    ),
+    "espone una versione roadmap verificabile",
+  );
+  check(
+    Boolean(
+      await page
+        .locator('[data-testid="public-roadmap"]')
+        .getAttribute("data-revision"),
+    ),
+    "espone la revisione distribuita",
+  );
+  check(
+    (await page.locator('[data-testid="roadmap-revision"]').count()) === 1,
+    "la revisione è visibile una sola volta",
+  );
+  check(
+    (await page.locator("body").evaluate((body) => body.scrollWidth)) === 390,
+    "nessun overflow orizzontale a 390 px",
+  );
+  const text = await page.locator("main").innerText();
+  check(
+    text.includes("Homepage locali") &&
+      text.includes("Copia e incolla tra progetti") &&
+      text.includes("Sottotitoli video"),
+    "i nuovi requisiti sono presenti",
+  );
+
+  const sitemap = await page.goto("http://localhost:3000/sitemap.xml", {
+    waitUntil: "domcontentloaded",
+  });
+  check(
+    sitemap?.status() === 200 && (await sitemap.text()).includes("/roadmap"),
+    "la sitemap include /roadmap",
+  );
+} catch (error) {
+  check(false, `eccezione: ${error?.message || error}`);
+}
+
+await browser.close();
+console.log(
+  `\n${failures.length ? "✗" : "✓"} roadmap: ${total - failures.length}/${total}`,
+);
+process.exit(failures.length ? 1 : 0);

@@ -87,6 +87,38 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
    licenze e anti-frode. Gamification legata a creazione, apprendimento,
    reputazione e opportunità; mai puro tempo trascorso.
 
+### Nuove richieste registrate il 23/7
+
+| Richiesta | Stato reale | Lavoro registrato |
+|---|---|---|
+| Roadmap pubblica verificabile | ✅ **Costruita** su `/roadmap` | Data, versione, revisione Vercel, link health, sitemap e smoke mobile |
+| Homepage diversa per lingua/mercato | ⬜ **Da fare** | URL locali (`/it_it/`, `/pt_pt/`…), contenuti e moduli editoriali indipendenti, metadata/canonical/hreflang e sitemap per lingua |
+| Rilevamento lingua con fallback inglese | 🟡 **Solo UI client oggi** | Preferenza account/cookie → `Accept-Language` → inglese; redirect stabile, override manuale e nessun loop |
+| `immaginia.com` come dashboard del loggato | ⬜ **Da fare** | Utente autenticato: `/` → dashboard; ospite: `/` → homepage locale |
+| Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
+| Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
+| Altri Google Fonts gratuiti | 🟡 **Base ampia già live** | Oggi 92 scelte totali, 73 famiglie self-hosted tramite Fontsource. Aggiunte future a ondate, ricerca/preferiti/recenti e caricamento lazy; includere famiglie Arabic/CJK |
+| Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
+| Copia/incolla elementi tra progetti | ⬜ **Da fare** | Clipboard Immaginia versionata e serializzata, system clipboard + fallback sessione; reidratazione immagini/gruppi/font/metadati e test cross-project/cross-tab |
+| Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
+| Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
+
+**Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
+`/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una
+campagna stagionale, modelli e QR; portoghese e russa spingevano AI,
+presentazioni, Brand Kit e video. Quindi Immaginia adotterà un **modello
+editoriale per-locale**, non una semplice sostituzione di stringhe.
+
+**Architettura proposta per le homepage locali:**
+
+1. route pubbliche indicizzabili per locale/mercato e inglese canonico;
+2. negoziazione server-side: utente → cookie → header lingua → inglese;
+3. registro di sezioni condivise e varianti editoriali per ogni mercato;
+4. `html lang`, `dir`, metadata, OpenGraph, canonical e `hreflang` corretti;
+5. selettore lingua che salva la scelta e prevale sul rilevamento automatico;
+6. dashboard diretta per l'autenticato, home locale soltanto per l'ospite;
+7. test di redirect, fallback, SEO, RTL e contenuti distinti.
+
 ### Confine dell'autonomia
 
 **Posso realizzare autonomamente** patch e hardening, egress/storage nel codice,
@@ -210,9 +242,11 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   sottotitoli auto (Whisper), transizioni tra clip, velocità/slow-mo e il resto
   del parco-effetti. Piano onde 1-2-3 in `docs/STUDIO-VIDEO-PRO.md` §7.
   Motore attuale ffmpeg.wasm; migrazione a WebAV(MIT)+WebCodecs pianificata.
-- **Lingue**: 32 live; restano Serbo/Bosniaco/Macedone/Montenegrino, i
-  regionali (Galiziano/Gallese/Lussemburghese), il Turco, e arabo/ebraico
-  (serve il layout RTL).
+- **Lingue**: 32 europee live nell'app. **Arabo, cinese, giapponese e coreano
+  non sono ancora presenti**; vanno aggiunti con font adatti, `dir=rtl` per
+  l'arabo e QA su composizione/segmentazione CJK. Restano inoltre
+  Serbo/Bosniaco/Macedone/Montenegrino, regionali, Turco ed Ebraico. La homepage
+  italiana attuale è HTML separato e non usa ancora questo motore.
 - **Import SVG** ✅ RINFORZATO (22/7, [A13]): forme, testi E immagini entrano
   come livelli. Il parser SVG di fabric 5.3 creava gli oggetti immagine ma
   lasciava l'elemento VUOTO → l'immagine spariva al ricaricamento: ora ogni
@@ -253,9 +287,10 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   `setBackgroundImage` (marca `isPageBackground`, nei JSON_KEYS). Test
   `e2e/test-background.mjs` 11/11. ✅ **Home con ricerca dei formati** (22/7,
   [A6]).
-- **Font**: ✅ 91 famiglie self-hostate (79 iniziali + 12 aggiunte).
-  Se un giorno servisse l'INTERO catalogo Google (centinaia), passare a
-  caricamento lazy on-demand invece del bundle.
+- **Font**: ✅ 92 scelte nell'editor, di cui 73 famiglie self-hostate tramite
+  Fontsource (Google Fonts/OFL dove applicabile). ⬜ Espansione continua:
+  ricerca, preferiti/recenti, famiglie per Arabic/CJK e caricamento lazy
+  on-demand; non inserire l'intero catalogo nel bundle iniziale.
 - ✅ **AI Assistente "Come funziona" (FATTO 20/7, LIVE)**: pulsante flottante
   nell'editor → scrive i passi (11 argomenti), demo animate CSS/SVG, legge ad
   alta voce (Web Speech) nella lingua utente, ricerca. Resta da estendere:
@@ -276,7 +311,10 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   dal foglio). Funziona su OGNI browser. LIVE.
 - **Editor — piccoli mancanti**: ✅ testo alternativo e link su elemento;
   ✅ pannello “?” con scorciatoie. Restano accessibilità completa da tastiera,
-  audit screen reader e alleggerimento del DOM/pannelli.
+  audit screen reader, alleggerimento del DOM/pannelli e **copia/incolla di
+  elementi fra progetti**. Oggi la copia interna vive in una `useRef` e
+  sopravvive soltanto nell'editor corrente: il marcatore nella clipboard di
+  sistema non contiene l'oggetto serializzato.
 - **Fase 5 · Piattaforma**: ✅ cronologia versioni, ✅ tema scuro, ✅ Brand Kit,
   ✅ Bulk Create da CSV e ✅ collaborazione; restano Area Business evoluta,
   Content-Planner-lite, workflow n8n della fabbrica template e PWA completa.

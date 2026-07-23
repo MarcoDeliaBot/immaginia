@@ -1,0 +1,250 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { Wordmark } from "@/components/brand/wordmark";
+
+const ROADMAP_VERSION = "2026.07.23-2";
+const UPDATED_AT = "23 luglio 2026";
+
+const delivered = [
+  "Editor grafico multipagina con strumenti professionali e AI nel browser",
+  "Modelli navigabili, import PSD/SVG/PDF, Brand Kit e Bulk Create",
+  "Profili, galleria, like, commenti, remix, raccolte e messaggi",
+  "Studio Video con timeline, filtri, musica, titoli, split e rotazione",
+  "Collaborazione, cronologia versioni, supporto e amministrazione",
+  "32 lingue dell’area europea e 92 famiglie di font disponibili",
+];
+
+const active = [
+  "Sicurezza, affidabilità e test con servizi reali",
+  "Riduzione del traffico dati e gestione media più scalabile",
+  "Esperienza mobile di Gallery, Video ed editor",
+  "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
+  "Licenza e tracciamento del riuso dei progetti pubblici",
+];
+
+const planned = [
+  {
+    title: "Homepage locali, non semplici traduzioni",
+    text: "Pagine editoriali differenti per lingua e mercato, URL locali, SEO hreflang e inglese come fallback.",
+  },
+  {
+    title: "Dashboard su immaginia.com",
+    text: "L’utente autenticato entrerà direttamente nel proprio spazio di lavoro; gli ospiti riceveranno la home nella lingua più adatta.",
+  },
+  {
+    title: "Arabo, cinese, giapponese e coreano",
+    text: "Nuovi dizionari, font adatti agli alfabeti, layout RTL per l’arabo e verifica tipografica reale.",
+  },
+  {
+    title: "Font gratuiti in crescita",
+    text: "Nuove famiglie open e gratuite aggiunte a ondate, con ricerca e caricamento su richiesta per non appesantire l’app.",
+  },
+  {
+    title: "Copia e incolla tra progetti",
+    text: "Elementi, gruppi e proprietà trasferibili fra progetti e schede senza perdere immagini, font o metadati.",
+  },
+  {
+    title: "Pipeline visuale di approvazione",
+    text: "Kanban semplice per Bozza, Lavorazione, Revisione e Approvato, collegato alla collaborazione.",
+  },
+  {
+    title: "Sottotitoli video",
+    text: "Traccia temporizzata, modifica manuale, esportazione impressa nel video e generazione automatica successiva.",
+  },
+  {
+    title: "MUSA e Immaginia Quest",
+    text: "Scoperta basata su qualità e gusto, traguardi utili, challenge, reputazione e opportunità professionali.",
+  },
+];
+
+export const metadata: Metadata = {
+  title: "Roadmap pubblica · Immaginia",
+  description:
+    "Stato del prodotto, priorità e prossime funzioni di Immaginia.",
+  alternates: { canonical: "/roadmap" },
+  openGraph: {
+    title: "Roadmap pubblica · Immaginia",
+    description:
+      "Cosa è disponibile, cosa stiamo consolidando e cosa costruiremo.",
+    url: "/roadmap",
+  },
+};
+
+export default function PublicRoadmapPage() {
+  const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
+  const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
+  const revisionUrl = fullRevision
+    ? `https://github.com/MarcoDeliaBot/immaginia/commit/${fullRevision}`
+    : null;
+
+  return (
+    <main
+      lang="it"
+      data-testid="public-roadmap"
+      data-roadmap-version={ROADMAP_VERSION}
+      data-revision={revision}
+      className="min-h-screen bg-[#0f1115] text-[#f3f5f9]"
+    >
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
+          <Wordmark href="/" className="text-3xl text-white" />
+          <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
+            <Link
+              href="/gallery"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+            >
+              Esplora
+            </Link>
+            <Link
+              href="/sign-up"
+              className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-white transition hover:brightness-110"
+            >
+              Prova la beta
+            </Link>
+          </nav>
+        </header>
+
+        <section className="py-12 sm:py-16">
+          <div className="mb-6 flex flex-wrap gap-2.5 text-[14px] font-bold">
+            <span className="rounded-full border border-emerald-700 bg-emerald-950 px-3.5 py-1.5 text-emerald-300">
+              {fullRevision ? "Versione pubblicata" : "Anteprima locale"}
+            </span>
+            <span
+              data-testid="roadmap-version"
+              className="rounded-full border border-violet-700 bg-violet-950 px-3.5 py-1.5 text-violet-200"
+            >
+              Roadmap {ROADMAP_VERSION}
+            </span>
+            <span className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-slate-300">
+              Aggiornata {UPDATED_AT}
+            </span>
+          </div>
+
+          <h1 className="max-w-4xl text-4xl font-black leading-tight tracking-tight sm:text-6xl">
+            Costruiamo lo studio creativo dove si crea, si impara e si viene
+            scoperti.
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300 sm:text-xl">
+            Questa è la roadmap pubblica di Immaginia. Le idee non vengono
+            cancellate: vengono ordinate affinché il prodotto possa crescere
+            senza perdere affidabilità.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-[15px] text-slate-300">
+            <span className="inline-flex size-3 rounded-full bg-emerald-400 shadow-[0_0_18px_#34d399]" />
+            <span>
+              Revisione servita:{" "}
+              {revisionUrl ? (
+                <a
+                  data-testid="roadmap-revision"
+                  href={revisionUrl}
+                  className="font-mono font-bold text-white underline decoration-white/30 underline-offset-4"
+                >
+                  {revision}
+                </a>
+              ) : (
+                <strong data-testid="roadmap-revision">{revision}</strong>
+              )}
+            </span>
+            <span className="text-slate-500">·</span>
+            <Link
+              href="/api/health"
+              className="font-semibold text-sky-300 underline decoration-sky-300/30 underline-offset-4"
+            >
+              Verifica produzione
+            </Link>
+          </div>
+        </section>
+
+        <section className="grid gap-5 md:grid-cols-2">
+          <RoadmapColumn
+            title="Disponibile adesso"
+            eyebrow="Live"
+            tone="green"
+            items={delivered}
+          />
+          <RoadmapColumn
+            title="Consolidamento in corso"
+            eyebrow="Priorità"
+            tone="amber"
+            items={active}
+          />
+        </section>
+
+        <section className="py-14 sm:py-20">
+          <div className="max-w-3xl">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-violet-300">
+              Prossimi prodotti
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Nuovi requisiti registrati
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-300">
+              Questi lavori sono nella roadmap attiva e verranno affrontati
+              nell’ordine compatibile con sicurezza, dati e qualità.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            {planned.map((item, index) => (
+              <article
+                key={item.title}
+                className="rounded-2xl border border-white/10 bg-[#171a21] p-6"
+              >
+                <div className="mb-4 grid size-9 place-items-center rounded-full bg-violet-950 text-[15px] font-black text-violet-200">
+                  {index + 1}
+                </div>
+                <h3 className="text-xl font-bold">{item.title}</h3>
+                <p className="mt-2 text-[16px] leading-7 text-slate-400">
+                  {item.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <footer className="border-t border-white/10 py-8 text-[15px] leading-7 text-slate-400">
+          <p>
+            Immaginia è in beta aperta. Questa pagina mostra la direzione
+            pubblica; audit tecnici e dettagli di sicurezza restano privati.
+          </p>
+        </footer>
+      </div>
+    </main>
+  );
+}
+
+function RoadmapColumn({
+  title,
+  eyebrow,
+  tone,
+  items,
+}: {
+  title: string;
+  eyebrow: string;
+  tone: "green" | "amber";
+  items: string[];
+}) {
+  const colors =
+    tone === "green"
+      ? "border-emerald-900 bg-emerald-950/30 text-emerald-300"
+      : "border-amber-900 bg-amber-950/30 text-amber-300";
+
+  return (
+    <section className={`rounded-3xl border p-6 sm:p-8 ${colors}`}>
+      <p className="text-[13px] font-black uppercase tracking-[0.16em]">
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 text-2xl font-black text-white">{title}</h2>
+      <ul className="mt-6 space-y-4 text-[16px] leading-7 text-slate-300">
+        {items.map((item) => (
+          <li key={item} className="flex gap-3">
+            <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-current" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

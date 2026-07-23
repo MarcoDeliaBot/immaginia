@@ -6,6 +6,79 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## Roadmap pubblica + localizzazione mondiale + nuovi requisiti (23/7)
+
+**Pagina pubblica costruita:** nuova route `/roadmap`, inclusa in sitemap.
+Mostra versione roadmap `2026.07.23-2`, data di aggiornamento, revisione Vercel
+reale (`VERCEL_GIT_COMMIT_SHA`) e link a `/api/health`, così Marco può distinguere
+la copia locale dalla versione realmente distribuita. Il contenuto pubblico
+espone direzione e stato prodotto, non advisory, endpoint admin o dettagli
+tecnici sfruttabili. Smoke E2E dedicato `e2e/test-roadmap.mjs` (200, versione,
+revision, mobile 390 px, nuovi requisiti, sitemap) aggiunto anche al gate CI.
+
+**Confronto Canva effettuato con browser pubblico reale:** `/it_it/`, `/pt_pt/`
+e `/ru_ru/` hanno `lang`, title, description e copy propri. Non sono soltanto
+traduzioni: il 23/7 la pagina italiana presentava anche una campagna estiva,
+modelli e QR, mentre portoghese e russa ordinavano l'offerta intorno ad AI,
+presentazioni, Brand Kit e video. Da autenticato Canva porta invece la radice
+alla dashboard. Decisione registrata: Immaginia userà homepage **editorialmente
+diverse per locale**, con componenti condivisi ma composizione/contenuto
+indipendenti.
+
+**Stato reale della localizzazione Immaginia:** l'app possiede 32 dizionari
+europei e rileva la lingua nel browser lato client con fallback inglese. Non
+possiede ancora route locali indicizzabili, redirect server-side, `hreflang`,
+metadata per lingua o home localizzate: `_landing.html` è italiana e
+`<html lang>` è fisso su inglese. L'utente autenticato su `/` vede ancora la
+landing con CTA Dashboard, non viene reindirizzato automaticamente.
+
+Nuovo percorso registrato:
+
+1. root autenticata → `/dashboard`; root guest → locale scelto;
+2. scelta: preferenza account/cookie → `Accept-Language` → inglese;
+3. route locali (`/it_it/`, `/pt_pt/` ecc.), scelta manuale persistente e
+   prevenzione loop;
+4. registro di sezioni/varianti per-market, non un unico HTML tradotto;
+5. metadata, canonical, `hreflang`, sitemap e OpenGraph per locale;
+6. traduzione finale di homepage e tutte le pagine pubbliche;
+7. test redirect/fallback/contenuti distinti/SEO/RTL.
+
+**Lingue richieste:** Arabo, cinese, giapponese e coreano **non erano state
+aggiunte**. Registrati `ar` (con `dir=rtl`), cinese semplificato e tradizionale,
+`ja`, `ko`, font appropriati e QA su line-break/segmentazione. Restano in backlog
+anche le altre lingue già elencate.
+
+**Font:** inventario corretto = **92 scelte totali nell'editor**, 73 famiglie
+self-hosted tramite Fontsource. Registrata espansione continua dei Google Fonts
+gratuiti/OFL, ma tramite ondate curate, ricerca/preferiti/recenti e caricamento
+lazy: caricare centinaia di famiglie tutte insieme peggiorerebbe il prodotto.
+Le nuove lingue richiederanno anche famiglie Arabic/CJK.
+
+**Pipeline Trello:** sì, era già nella ROADMAP (Area Business/Team), ma è ancora
+⬜ da costruire: Bozza → Lavorazione → Revisione → Controllo testi → Approvato.
+
+**Copia/incolla fra progetti:** non era completo. Oggi `useClipboard` conserva
+il clone Fabric in una `useRef`; la clipboard di sistema riceve soltanto il
+marcatore `__immaginia_clip__`. Cambiando progetto/component unmount, l'oggetto
+si perde. Registrata clipboard Immaginia versionata: oggetto serializzato,
+system clipboard + fallback sessione, sanitizzazione/reidratazione di immagini,
+gruppi, font e campi custom, con test cross-project e cross-tab.
+
+**Stato richieste creative:**
+
+- ✅ Cross Cut, Linocut, Outliner, Liquid e Shifter sono già completi: algoritmi
+  originali in `fx-core.ts`, filtri Fabric, UI, persistenza, 32 traduzioni e
+  test E2E `test-fx`.
+- ⬜ Sottotitoli video automatici non sono completi. Esiste il testo/titolo
+  singolo per clip con posizione e baking nell'export; il prossimo giro Video
+  è ora esplicitamente: traccia a segmenti temporizzati → editor e burn-in →
+  import/export sottotitoli → trascrizione automatica Whisper.
+
+**Verifica locale:** typecheck verde, ESLint verde, build Next verde con nuova
+route `/roadmap` (45 pagine), smoke roadmap **8/8** e ispezione visiva desktop.
+La pagina distingue correttamente “Anteprima locale” da “Versione pubblicata”:
+su Vercel la seconda compare soltanto quando è presente la revisione Git.
+
 ## Audit integrale 23/7 — nuova fotografia e ordine di lavoro
 
 Marco ha chiesto di rileggere tutto dopo gli ultimi lavori, senza perdere idee.
