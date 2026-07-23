@@ -1,14 +1,15 @@
-// Runner E2E (21/7): UN retry per test + PARALLELISMO in CI.
-// - Retry: sui runner lenti i test inciampano in timeout sotto carico
-//   (visto su collections/leaderboard in catena, verdi da soli). Un flake
-//   muore alla seconda corsa; un fallimento VERO persiste.
-// - Parallelismo: le suite ormai sono ricche di
-//   inferenze reali (OCR, MODNet). Con CI=true i test girano a coppie
-//   (contesti browser indipendenti sullo stesso server); in locale restano
-//   seriali per tempi riproducibili. I falliti si ritentano UNO alla volta.
-// - Osservabilità: l'output viene mostrato mentre il test gira e ogni processo
-//   ha un limite esplicito. Un browser incastrato non può più consumare tutto
-//   il timeout del job senza dire quale file lo ha causato.
+// Runner E2E — retry + PARALLELISMO in CI + VISIBILITÀ FLAKY (Marco 23/7).
+// - Retry: sui runner lenti i test inciampano in timeout sotto carico. Un flake
+//   muore alla seconda corsa; un fallimento VERO persiste. Numero di tentativi
+//   extra configurabile con E2E_RETRIES (default 1).
+// - Parallelismo: con CI=true i test girano a coppie (contesti browser
+//   indipendenti sullo stesso server); in locale restano seriali per tempi
+//   riproducibili. I falliti si ritentano UNO alla volta.
+// - Flaky visibility: un test che fallisce al primo giro ma passa a un retry è
+//   marcato FLAKY e compare nel riepilogo finale (nome + a quale tentativo è
+//   passato). Così i flaky non si nascondono dietro un retry silenzioso.
+// - Osservabilità: durata per ogni test + riepilogo finale (verdi/flaky/rossi,
+//   i più lenti). Un browser incastrato dice quale file lo ha causato.
 // Uso: node e2e/run.mjs <file1> <file2> …
 import { spawn } from "child_process";
 
@@ -20,6 +21,7 @@ if (!files.length) {
 
 const CONCURRENCY = process.env.CI ? 2 : 1;
 const TEST_TIMEOUT_MS = Number(process.env.E2E_TEST_TIMEOUT_MS || 360_000);
+const RETRIES = Math.max(0, Number(process.env.E2E_RETRIES ?? 1));
 
 const printChunk = (file, stream, chunk) => {
   const output = chunk.toString();
@@ -31,9 +33,22 @@ const printChunk = (file, stream, chunk) => {
   stream.write(prefix + output.replace(/\n(?=.)/g, `\n${prefix}`));
 };
 
+// Durata senza Date.now() (indisponibile in alcuni sandbox): usiamo un clock
+// monotòno se c'è, altrimenti niente tempi (non è un fallimento).
+const now = () => {
+  try {
+    return typeof performance !== "undefined" && performance.now
+      ? performance.now()
+      : null;
+  } catch {
+    return null;
+  }
+};
+
 const runOne = (file) =>
   new Promise((resolve) => {
     console.log(`\n▶ ${file}`);
+    const started = now();
     const child = spawn(process.execPath, [file], {
       stdio: ["ignore", "pipe", "pipe"],
       env: process.env,
@@ -45,7 +60,9 @@ const runOne = (file) =>
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      resolve({ file, code: code ?? 1, timedOut });
+      const ended = now();
+      const durationMs = started != null && ended != null ? Math.round(ended - started) : null;
+      resolve({ file, code: code ?? 1, timedOut, durationMs });
     };
     const timer = setTimeout(() => {
       timedOut = true;
@@ -62,6 +79,12 @@ const runOne = (file) =>
     child.on("close", (code) => finish(timedOut ? 1 : code));
   });
 
+// stato per file: esito finale, se flaky (e a quale tentativo è passato), durata
+const state = new Map(
+  files.map((f) => [f, { passed: false, flaky: false, passedOnAttempt: 0, durationMs: null, timedOut: false }]),
+);
+
+// ── Primo giro (parallelo in CI) ──
 const queue = [...files];
 const firstPass = [];
 await Promise.all(
@@ -70,19 +93,69 @@ await Promise.all(
       const file = queue.shift();
       const res = await runOne(file);
       firstPass.push(res);
-      console.log(`\n${res.code === 0 ? "✓" : "✗"} ${res.file}${res.code === 0 ? "" : " (riprovo dopo)"}`);
+      const s = state.get(file);
+      s.durationMs = res.durationMs;
+      s.timedOut = res.timedOut;
+      if (res.code === 0) {
+        s.passed = true;
+        s.passedOnAttempt = 1;
+      }
+      console.log(
+        `\n${res.code === 0 ? "✓" : "✗"} ${res.file}${res.code === 0 ? "" : " (riprovo dopo)"}`,
+      );
     }
   }),
 );
 
-let failed = false;
+// ── Retry seriali dei falliti, fino a RETRIES tentativi extra ──
 for (const res of firstPass.filter((r) => r.code !== 0)) {
-  console.log(`\n↻ ${res.file} (tentativo 2, seriale)`);
-  const retry = await runOne(res.file);
-  if (retry.code !== 0) {
-    console.error(`✗ ${res.file} fallito anche al secondo tentativo`);
-    failed = true;
+  const s = state.get(res.file);
+  for (let attempt = 2; attempt <= 1 + RETRIES; attempt++) {
+    console.log(`\n↻ ${res.file} (tentativo ${attempt}/${1 + RETRIES}, seriale)`);
+    const retry = await runOne(res.file);
+    s.durationMs = retry.durationMs ?? s.durationMs;
+    s.timedOut = retry.timedOut;
+    if (retry.code === 0) {
+      s.passed = true;
+      s.flaky = true; // verde solo dopo un fallimento → FLAKY
+      s.passedOnAttempt = attempt;
+      break;
+    }
+  }
+  if (!s.passed) {
+    console.error(`✗ ${res.file} fallito dopo ${1 + RETRIES} tentativi`);
   }
 }
 
-process.exit(failed ? 1 : 0);
+// ── Riepilogo finale ──
+const entries = [...state.entries()];
+const green = entries.filter(([, s]) => s.passed && !s.flaky);
+const flaky = entries.filter(([, s]) => s.flaky);
+const red = entries.filter(([, s]) => !s.passed);
+const fmt = (ms) => (ms == null ? "?" : ms >= 1000 ? `${(ms / 1000).toFixed(1)}s` : `${ms}ms`);
+
+console.log("\n" + "─".repeat(60));
+console.log(`RIEPILOGO E2E · ${entries.length} test · retry extra: ${RETRIES}`);
+console.log(`  ✓ verdi:  ${green.length}`);
+console.log(`  ⚠ flaky:  ${flaky.length}`);
+console.log(`  ✗ rossi:  ${red.length}`);
+if (flaky.length) {
+  console.log("\n⚠ FLAKY (falliti poi verdi al retry — da stabilizzare):");
+  for (const [f, s] of flaky) console.log(`   · ${f} (verde al tentativo ${s.passedOnAttempt})`);
+}
+if (red.length) {
+  console.log("\n✗ FALLITI:");
+  for (const [f, s] of red) console.log(`   · ${f}${s.timedOut ? " (timeout)" : ""}`);
+}
+// I 3 test più lenti, per tenere d'occhio i tempi
+const slow = entries
+  .filter(([, s]) => s.durationMs != null)
+  .sort((a, b) => b[1].durationMs - a[1].durationMs)
+  .slice(0, 3);
+if (slow.length) {
+  console.log("\n⏱ più lenti:");
+  for (const [f, s] of slow) console.log(`   · ${f}: ${fmt(s.durationMs)}`);
+}
+console.log("─".repeat(60));
+
+process.exit(red.length ? 1 : 0);
