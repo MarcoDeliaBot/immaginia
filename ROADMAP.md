@@ -139,8 +139,10 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 |---|---|---|
 | **Spezzare use-editor.ts → editor più veloce all'avvio** | ✅ **Fatto** (`8fe308f`) | `savePdf` async con **import dinamico di jsPDF** (~350KB fuori dal bundle iniziale); estratti gli helper puri in `utils/editor-object-helpers.ts`. **First Load JS route editor: 597 → 469 kB (−128 kB, ~21%)**. Verificato con smoke Playwright. |
 | **Pulsante admin: promuovi ticket → roadmap** | ✅ **Fatto** (`6e33395`) | In `admin/tickets`, blocco "Roadmap pubblica": toggle `roadmapPublic` + stato mostrato (proposto/in-arrivo/fatto) + badge in coda. Chiude il prototipo lato UI. Verificato con Playwright (API intercettate). |
-| **+16 Google Font + caricamento pigro dei pesi** | ✅ **Fatto** (`a53daa4`) | **124 famiglie**; i font di design escono dal CSS globale → `fonts-design.css` (solo editor+dashboard). **Landing −149 KB di CSS render-blocking**. Verificato in prod + Playwright. |
+| **+32 Google Font + caricamento pigro dei pesi** | ✅ **Fatto** (`a53daa4`,`2a7a99b`) | **140 famiglie** (ondate #F3+#F4); i font di design escono dal CSS globale → `fonts-design.css` (solo editor+dashboard). **Landing −149 KB di CSS render-blocking**. Verificato in prod + Playwright. |
 | **Voce "Vai al mio profilo" nel menu utente** | ✅ **Fatto** (`b621f31`) | Apre `/u/<handle>` (o Account se l'handle manca). `dash.myProfile` in 32 lingue. Dietro login → validazione visiva. |
+| **Sfondo come livello nel pannello Livelli** | ✅ **Fatto** (`eb72ce3`) | Come Canva: riga "Sfondo" in fondo con swatch reale (colore/gradiente/scacchiera) + icona tratteggiata; click → impostazioni sfondo. `layers.background` in 32 lingue. Verificato (screenshot). |
+| **Split use-editor 2ª tornata** | ✅ **Fatto** (`2a7a99b`) | `use-editor.ts` 3838 → 3757 righe: `addChart` async (charts dinamico), `alignObjects`/`distributeObjects` → `utils/align-distribute.ts`. Verificato con Playwright. |
 
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una

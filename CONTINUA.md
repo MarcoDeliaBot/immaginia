@@ -6,6 +6,24 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Sfondo nei Livelli + split use-editor 2ª tornata + +16 font (23/7)
+- **Sfondo come livello** (`eb72ce3`, Marco: "manca lo sfondo nei livelli, come
+  Canva"): `layers-sidebar.tsx` escludeva il workspace (`name === "clip"`). Ora
+  una riga "Sfondo" speciale, sempre in fondo (dietro a tutto): swatch che
+  riflette colore/gradiente reale (scacchiera se trasparente) + icona
+  tratteggiata come Canva. Non trascinabile né eliminabile; click → impostazioni
+  sfondo. `layers.background`/`layers.backgroundHint` in 32 lingue. Verificato in
+  browser (screenshot): swatch navy rgb(10,42,82), click apre le impostazioni.
+- **Split use-editor 2ª tornata** (`2a7a99b`): `use-editor.ts` **3838 → 3757
+  righe**. `addChart` async con import dinamico di `charts.ts` (~270 righe fuori
+  dal bundle iniziale). `alignObjects`/`distributeObjects` estratti in
+  `utils/align-distribute.ts` (deps esplicite canvas/getWorkspace/save). Nota:
+  jsPDF, pptxgenjs e ag-psd erano già dinamici. Verificato con Playwright.
+- **+16 font ondata #F4** (`2a7a99b`): **140 famiglie totali**, sempre in
+  `fonts-design.css` (lazy). Overpass, Public Sans, Albert Sans, Be Vietnam Pro,
+  Schibsted Grotesk, Instrument Sans, Frank Ruhl Libre, Gelasio, Piazzolla,
+  Chewy, Luckiest Guy, Concert One, Rowdies, Marck Script, Gochi Hand, Fira Code.
+
 ## ✅ Editor più leggero, +16 font/lazy, pulsante admin roadmap, voce profilo (23/7)
 Quattro lavori "editor & performance" chiesti da Marco, tutti online.
 - **Editor più leggero all'avvio** (`8fe308f`): `savePdf` ora async con import
