@@ -1353,4 +1353,6 @@ export const nl: Record<TranslationKey, string> = {
   "font.all": "Alle lettertypen",
   "font.favorite": "Aan favorieten toevoegen",
   "font.unfavorite": "Uit favorieten verwijderen",
+  "pages.show": "Pagina's tonen",
+  "pages.hide": "Pagina's verbergen",
 };

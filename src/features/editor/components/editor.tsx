@@ -411,6 +411,65 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
     };
   }, [init]);
 
+  // Bug 3 (Marco 23/7): ZOOM A DUE DITA (pinch) su mobile. Il contenitore ha
+  // `touch-none`, quindi gestiamo noi il gesto: due dita → zoom del canvas verso
+  // il punto medio delle dita, con limiti 0.2×–5×. Con un dito lasciamo fare a
+  // fabric (spostare/selezionare).
+  useEffect(() => {
+    const el = containerRef.current;
+    const canvas = editor?.canvas;
+    if (!el || !canvas) return;
+
+    let lastDist = 0;
+    const distance = (t: TouchList) =>
+      Math.hypot(
+        t[0].clientX - t[1].clientX,
+        t[0].clientY - t[1].clientY,
+      );
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        lastDist = distance(e.touches);
+        canvas.selection = false; // niente selezione a rettangolo durante il pinch
+      }
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 2) return;
+      e.preventDefault();
+      const d = distance(e.touches);
+      if (!lastDist) {
+        lastDist = d;
+        return;
+      }
+      const ratio = d / lastDist;
+      lastDist = d;
+      let zoom = canvas.getZoom() * ratio;
+      zoom = Math.min(Math.max(zoom, 0.2), 5);
+      const rect = el.getBoundingClientRect();
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      canvas.zoomToPoint(new fabric.Point(cx, cy), zoom);
+      canvas.requestRenderAll();
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        lastDist = 0;
+        canvas.selection = true;
+      }
+    };
+
+    el.addEventListener("touchstart", onTouchStart, { passive: false });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+    return () => {
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [editor]);
+
   return (
     <div className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
       <Navbar

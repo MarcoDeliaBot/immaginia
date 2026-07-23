@@ -1037,6 +1037,12 @@ const buildEditor = ({
     getSmartGuides: () => smartRef.current,
     setSmartGuides: (on: boolean) => {
       smartRef.current = on;
+      // Bug 7 (Marco 23/7): la scelta va PERSISTITA, altrimenti le guide di
+      // ancoraggio tornavano ad attivarsi a ogni ricarica ("non si possono
+      // togliere"). Ora resta spenta finché non la riaccendi.
+      try {
+        localStorage.setItem("imm-smart-guides", on ? "1" : "0");
+      } catch {}
       fireGridChanged();
     },
     getRulersVisible: () => rulersRef.current,
@@ -3743,7 +3749,13 @@ export const useEditor = ({
 
   // Stato griglia/guide/righelli (#55-#56) — refs: letti dal motore a ogni render
   const gridRef = useRef<GridState>({ mode: "off", size: 50, snap: true });
-  const smartRef = useRef(true);
+  // Guide di ancoraggio persistite (bug 7): se le hai spente, restano spente.
+  const smartRef = useRef(
+    typeof window !== "undefined" &&
+      window.localStorage?.getItem("imm-smart-guides") === "0"
+      ? false
+      : true,
+  );
   const rulersRef = useRef(true);
   const guidesLockedRef = useRef(false);
   const cropRef = useRef<CropController | null>(null);

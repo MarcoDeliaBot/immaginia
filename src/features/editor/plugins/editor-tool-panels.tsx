@@ -117,7 +117,7 @@ export const EditorToolPanels = (props: EditorToolPanelProps) => {
   return (
     <div
       data-testid="editor-tool-panel-layer"
-      className="max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] max-lg:z-[68] max-lg:flex max-lg:h-[min(68dvh,620px)] max-lg:pointer-events-none max-lg:[&>aside]:!flex max-lg:[&>aside]:!h-full max-lg:[&>aside]:!w-full max-lg:[&>aside]:!rounded-t-2xl max-lg:[&>aside]:!border-r-0 max-lg:[&>aside]:!shadow-2xl max-lg:[&>aside]:pointer-events-auto lg:contents"
+      className="max-lg:fixed max-lg:inset-x-0 max-lg:bottom-[calc(72px+env(safe-area-inset-bottom))] max-lg:z-[68] max-lg:flex max-lg:h-[min(50dvh,460px)] max-lg:pointer-events-none max-lg:[&>aside]:!flex max-lg:[&>aside]:!h-full max-lg:[&>aside]:!w-full max-lg:[&>aside]:!rounded-t-2xl max-lg:[&>aside]:!border-r-0 max-lg:[&>aside]:!shadow-2xl max-lg:[&>aside]:pointer-events-auto max-lg:[&>aside]:!bg-white/90 max-lg:[&>aside]:backdrop-blur-xl lg:contents"
     >
       <Panel {...props} />
     </div>

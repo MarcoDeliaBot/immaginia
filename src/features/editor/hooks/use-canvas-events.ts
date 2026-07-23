@@ -42,6 +42,34 @@ export const useCanvasEvents = ({
         setSelectedObjects(canvas.getActiveObjects());
       };
 
+      // TABELLA (fix bug 23/7): una tabella è un GROUP di celle; le Textbox
+      // dentro un gruppo non sono editabili. Doppio click/tap su una tabella →
+      // la separa in celle VERE e apre subito in modifica la cella toccata.
+      // Così funziona anche da mobile (dove Ctrl+Shift+G non esiste).
+      const onDblClick = (event: fabric.IEvent) => {
+        const target = event.target as any;
+        if (!target || target.type !== "group" || target.name !== "table") return;
+        const pointer = canvas.getPointer(event.e);
+        (target as fabric.Group).toActiveSelection();
+        canvas.discardActiveObject();
+        const hit = canvas
+          .getObjects()
+          .filter((o) => o.type === "textbox")
+          .find((o) => {
+            o.setCoords();
+            return (o as any).containsPoint?.(
+              new fabric.Point(pointer.x, pointer.y),
+            );
+          }) as any;
+        if (hit) {
+          canvas.setActiveObject(hit);
+          hit.enterEditing?.();
+          hit.selectAll?.();
+        }
+        canvas.requestRenderAll();
+        save();
+      };
+
       const onObjectAdded = (event: fabric.IEvent) => {
         if (event.target) ensureAddedObjectId(canvas, event.target);
         save();
@@ -56,6 +84,7 @@ export const useCanvasEvents = ({
       canvas.on("object:added", onObjectAdded);
       canvas.on("object:removed", onObjectRemoved);
       canvas.on("object:modified", onObjectModified);
+      canvas.on("mouse:dblclick", onDblClick);
       canvas.on("selection:created", sanitizeSelection);
       canvas.on("selection:updated", sanitizeSelection);
       canvas.on("selection:cleared", onSelectionCleared);
@@ -64,6 +93,7 @@ export const useCanvasEvents = ({
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);
+        canvas.off("mouse:dblclick", onDblClick);
         canvas.off("selection:created", sanitizeSelection);
         canvas.off("selection:updated", sanitizeSelection);
         canvas.off("selection:cleared", onSelectionCleared);

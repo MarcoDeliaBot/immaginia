@@ -1353,4 +1353,6 @@ export const es: Record<TranslationKey, string> = {
   "font.all": "Todas las fuentes",
   "font.favorite": "Añadir a favoritos",
   "font.unfavorite": "Quitar de favoritos",
+  "pages.show": "Mostrar páginas",
+  "pages.hide": "Ocultar páginas",
 };

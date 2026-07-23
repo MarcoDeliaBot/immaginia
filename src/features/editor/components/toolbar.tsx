@@ -410,7 +410,9 @@ export const Toolbar = ({
         </div>
       )}
       {isText && (
-        <div className="flex items-center h-full justify-center">
+        // Bug 9 (Marco 23/7): su mobile la dimensione del testo va tra i primi
+        // controlli (order-first); su desktop resta nella posizione naturale.
+        <div className="flex items-center h-full justify-center max-lg:order-first lg:order-none">
          <FontSizeInput
             value={properties.fontSize}
             onChange={onChangeFontSize}

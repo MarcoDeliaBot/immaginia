@@ -1350,4 +1350,6 @@ export const ru: Record<TranslationKey, string> = {
   "font.all": "Все шрифты",
   "font.favorite": "В избранное",
   "font.unfavorite": "Убрать из избранного",
+  "pages.show": "Показать страницы",
+  "pages.hide": "Скрыть страницы",
 };

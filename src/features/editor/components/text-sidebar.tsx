@@ -30,6 +30,26 @@ export const TextSidebar = ({
     onChangeActiveTool("select");
   };
 
+  // Bug 2 (Marco 23/7): su MOBILE, dopo aver scelto una scritta il pannello si
+  // chiude da solo e torni alla schermata principale (vedi il testo aggiunto e
+  // lo posizioni). Su desktop il pannello resta aperto per aggiungere più testi.
+  const afterAdd = () => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 1023px)").matches
+    ) {
+      onChangeActiveTool("select");
+    }
+  };
+  const addText = (label: string, opts?: Record<string, unknown>) => {
+    editor?.addText(label, opts as any);
+    afterAdd();
+  };
+  const addPreset = (id: string) => {
+    editor?.addTextPreset(id);
+    afterAdd();
+  };
+
   return (
     <aside
       className={cn(
@@ -45,7 +65,7 @@ export const TextSidebar = ({
         <div className="p-4 space-y-4 border-b">
           <Button
             className="w-full grad-magia text-white hover:brightness-105"
-            onClick={() => editor?.addText(t("text.textbox"))}
+            onClick={() => addText(t("text.textbox"))}
           >
             {t("text.addTextbox")}
           </Button>
@@ -53,7 +73,7 @@ export const TextSidebar = ({
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText(t("text.heading"), {
+            onClick={() => addText(t("text.heading"), {
               fontSize: 80,
               fontWeight: 700,
             })}
@@ -66,7 +86,7 @@ export const TextSidebar = ({
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText(t("text.subheading"), {
+            onClick={() => addText(t("text.subheading"), {
               fontSize: 44,
               fontWeight: 600,
             })}
@@ -79,7 +99,7 @@ export const TextSidebar = ({
             className="w-full h-16"
             variant="secondary"
             size="lg"
-            onClick={() => editor?.addText(t("text.body"), {
+            onClick={() => addText(t("text.body"), {
               fontSize: 32,
             })}
           >
@@ -100,7 +120,7 @@ export const TextSidebar = ({
           {TEXT_PRESETS.map((p) => (
             <button
               key={p.id}
-              onClick={() => editor?.addTextPreset(p.id)}
+              onClick={() => addPreset(p.id)}
               data-testid={`text-preset-${p.id}`}
               className="min-h-[72px] border rounded-md px-2 py-3 hover:border-primary/60 hover:bg-primary/5 transition grid place-items-center overflow-hidden"
             >

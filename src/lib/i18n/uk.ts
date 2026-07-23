@@ -1353,4 +1353,6 @@ export const uk: Record<TranslationKey, string> = {
   "font.all": "Усі шрифти",
   "font.favorite": "До обраного",
   "font.unfavorite": "Прибрати з обраного",
+  "pages.show": "Показати сторінки",
+  "pages.hide": "Сховати сторінки",
 };

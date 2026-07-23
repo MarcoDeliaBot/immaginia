@@ -1352,6 +1352,8 @@ export const en = {
   "font.all": "All fonts",
   "font.favorite": "Add to favorites",
   "font.unfavorite": "Remove from favorites",
+  "pages.show": "Show pages",
+  "pages.hide": "Hide pages",
 } as const;
 
 export type TranslationKey = keyof typeof en;

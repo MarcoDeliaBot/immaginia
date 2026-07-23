@@ -1350,4 +1350,6 @@ export const fr: Record<TranslationKey, string> = {
   "font.all": "Toutes les polices",
   "font.favorite": "Ajouter aux favoris",
   "font.unfavorite": "Retirer des favoris",
+  "pages.show": "Afficher les pages",
+  "pages.hide": "Masquer les pages",
 };

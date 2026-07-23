@@ -1353,4 +1353,6 @@ export const bg: Record<TranslationKey, string> = {
   "font.all": "All fonts",
   "font.favorite": "Add to favorites",
   "font.unfavorite": "Remove from favorites",
+  "pages.show": "Show pages",
+  "pages.hide": "Hide pages",
 };

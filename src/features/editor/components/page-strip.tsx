@@ -7,6 +7,8 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
   ZoomIn,
 } from "lucide-react";
 
@@ -64,6 +66,19 @@ export const PageStrip = ({ editor }: PageStripProps) => {
     setSizeIdx(next);
     try {
       localStorage.setItem("imm-page-thumb-size", String(next));
+    } catch {}
+  };
+
+  // Bug 6 (Marco 23/7): su mobile la striscia anteprime si comprime con una
+  // freccia (persistita). Su desktop resta sempre visibile.
+  const [collapsed, setCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("imm-pagestrip-collapsed") === "1";
+  });
+  const setCollapsedPersist = (v: boolean) => {
+    setCollapsed(v);
+    try {
+      localStorage.setItem("imm-pagestrip-collapsed", v ? "1" : "0");
     } catch {}
   };
 
@@ -161,8 +176,23 @@ export const PageStrip = ({ editor }: PageStripProps) => {
   const aspect = wsWidth && wsHeight ? `${wsWidth} / ${wsHeight}` : "4 / 5";
 
   return (
+    <>
+      {collapsed && (
+        <button
+          type="button"
+          onClick={() => setCollapsedPersist(false)}
+          aria-label={t("pages.show")}
+          className="z-[41] flex h-8 w-full shrink-0 items-center justify-center gap-1.5 border-t bg-white/90 text-xs font-medium text-muted-foreground backdrop-blur lg:hidden"
+        >
+          <ChevronUp className="size-4" />
+          {t("pages.show")}
+        </button>
+      )}
     <div
-      className="z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-white px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]"
+      className={cn(
+        "z-[41] flex h-[76px] w-full shrink-0 items-center gap-x-2 overflow-x-auto border-t bg-white px-2 [--page-thumb-max:48px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:h-auto sm:min-h-20 sm:gap-x-3 sm:px-4 sm:[--page-thumb-max:116px] [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:min-h-0 [@media(max-height:500px)]:[--page-thumb-max:34px]",
+        collapsed && "max-lg:hidden",
+      )}
       onDragOver={(e) => {
         if (!dragId) return;
         e.preventDefault();
@@ -173,6 +203,14 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         onStripDrop(computeInsert(e.clientX));
       }}
     >
+      <button
+        type="button"
+        onClick={() => setCollapsedPersist(true)}
+        aria-label={t("pages.hide")}
+        className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-black/5 lg:hidden"
+      >
+        <ChevronDown className="size-4" />
+      </button>
       <div ref={stripRef} className="flex items-end py-2">
         {pages.map((p, i) => {
           const isActive = p.id === activeId;
@@ -356,5 +394,6 @@ export const PageStrip = ({ editor }: PageStripProps) => {
         {t("pages.page")} {(pages.findIndex((p) => p.id === activeId) ?? 0) + 1} {t("pages.of")} {pages.length}
       </span>
     </div>
+    </>
   );
 };
