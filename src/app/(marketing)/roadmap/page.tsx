@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-11";
+const ROADMAP_VERSION = "2026.07.23-12";
 const UPDATED_AT = "23 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -59,6 +59,8 @@ const delivered = [
   "Accesso diretto al tuo profilo pubblico dal menu utente",
   "Lo sfondo della pagina compare come livello dedicato nel pannello Livelli, come su Canva",
   "Protezioni di sicurezza rafforzate: Content-Security-Policy e intestazioni di hardening su tutte le pagine",
+  "Nuova categoria Bottoni negli Elementi (16 stili: pieni, gradiente, con bordo, con freccia)",
+  "Menu sugli elementi: tag, «Trova contenuti simili» e «Segnala» (crea un ticket)",
 ];
 
 const active = [

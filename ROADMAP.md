@@ -153,6 +153,15 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 | **🔒 CSP + hardening intestazioni** | ✅ **Fatto** (`c44155e`) | Aggiunta la Content-Security-Policy (mancava). Baseline solido, `'wasm-unsafe-eval'` per la ML (verificata non-eval), DEV con 'unsafe-eval'/no-upgrade. 0 violazioni reali in prod. |
 | **E2E: visibilità flaky** | ✅ **Fatto** (`50be5c5`) | `e2e/run.mjs` distingue flaky da rossi, retry configurabili (`E2E_RETRIES`), riepilogo finale (verdi/flaky/rossi + più lenti). |
 | **Astrazione storage oggetti** | ✅ **Codice pronto** (`50be5c5`) | `src/lib/storage`: `StorageProvider` + `getStorage()`; provider null (fallback DB inline) e S3/R2 (SDK dinamico opzionale). 🔑 Bucket serve chiave Marco (env `STORAGE_*` + `npm i @aws-sdk/client-s3`). |
+| **Elementi: categoria Bottoni** | ✅ **Fatto** (`9fc8bde`) | 16 button originali (pill pieni/gradiente/outline/freccia) negli Elementi; `utils/buttons.ts` + `addButtonElement`; 32 lingue. |
+| **Elementi: tag + menu simili/segnala** | ✅ **Fatto** (`864f14a`) | Menu "…" con tag, "Trova contenuti simili" e "Segnala" (ticket via `/api/tickets`); `element-action-menu.tsx` su button/decor/sticker. |
+
+> ⚠️ **NEON EGRESS al 100% (23/7):** i 5 GB/mese di egress sono di nuovo saturi.
+> Causa: BLOB pesanti (miniature/JSON) letti da Postgres. **Cura:** l'astrazione
+> storage (già costruita) sposta i BLOB su R2/S3 → **serve un bucket (🔑 chiave
+> Marco)**. Alternative: Postgres self-hostato sul server di Marco (no egress),
+> piano Neon a pagamento, D1. La Scalabilità operativa resta a **5,5/10** finché
+> i BLOB non escono da Postgres.
 
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
 `/ru_ru/` non cambiano soltanto lingua. La home italiana mostrava anche una

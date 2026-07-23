@@ -6,6 +6,28 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Elementi Button + tag/menu simili-segnala (23/7)
+- **Bottoni** (`9fc8bde`, Marco "mi servono i button"): nuova categoria negli
+  Elementi con **16 button ORIGINALI** (pill solidi, gradiente, outline, con
+  freccia/cerchio, arrotondati). `utils/buttons.ts` (catalogo condiviso preview
+  SVG + fabric), `addButtonElement` in use-editor, `shapes.cat.buttons`/
+  `buttons.desc` in 32 lingue. Ci si scrive il testo sopra. Verificato + screenshot.
+- **Tag + menu elementi** (`864f14a`, Marco "tags + menu simili/segnala"):
+  componente `element-action-menu.tsx` — "..." all'hover con i TAG come chip,
+  "Trova contenuti simili" (ricerca per tag) e "Segnala" (crea ticket via POST
+  /api/tickets, categoria segnalazione). Cablato su button/decor/sticker (stesso
+  componente per gli altri tipi). 7 stringhe (5 visibili in 32 lingue). Verificato.
+
+### ⚠️ NEON EGRESS di nuovo al 100% (email 23/7) — la cura è lo storage oggetti
+Il progetto ha di nuovo saturato i **5 GB/mese di egress** di Neon (email "il tuo
+computer rischia di essere sospeso"). L'egress è guidato dai BLOB pesanti letti
+dal DB (miniature base64, JSON progetti). Le correzioni sulle query (fatte) lo
+riducono ma non lo azzerano. **La cura vera è l'astrazione storage** (`src/lib/
+storage`, già costruita): spostare i BLOB su R2/S3 → **serve un bucket (chiave
+Marco)** per accenderla. Alternative discusse: Postgres self-hostato sul server
+di Marco (no egress), piano Neon a pagamento, D1. Prossimo passo appena c'è il
+bucket: cablare thumbnail/autosave sullo storage dietro `getStorage().isConfigured()`.
+
 ## ✅ Export estratti + font #F5 + CSP/hardening + E2E flaky + astrazione storage (23/7)
 Quattro lavori (2 editor&perf, 2 sicurezza&robustezza), tutti online e verificati.
 - **Funzioni export estratte** (`f078347`): `use-editor.ts` **3757 → 3623 righe**.
