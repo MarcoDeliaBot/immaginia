@@ -7,7 +7,7 @@
 //   · il runtime WASM di onnxruntime è self-hostato in /public/ort/;
 //   · solo i PESI dei modelli arrivano dall'hub Hugging Face alla prima
 //     esecuzione (poi restano in cache nel browser).
-// Usato da remove-bg.ts (MODNet) e upscale.ts (Swin2SR).
+// Usato da remove-bg.ts (BiRefNet_lite, general-purpose) e upscale.ts (Swin2SR).
 
 let libPromise: Promise<typeof import("@huggingface/transformers")> | null =
   null;

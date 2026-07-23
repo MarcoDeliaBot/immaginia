@@ -44,3 +44,8 @@ build.log
 # Artefatti di test e2e (screenshot di prova + script scratch)
 e2e/out-*.png
 e2e/_*.mjs
+
+# Modello rimozione sfondo BiRefNet (114MB fp16): scaricato a build-time,
+# supera il limite 100MB di GitHub, NON va committato (config.json e
+# preprocessor_config.json restano committati; vedi scripts/fetch-remove-bg-model.mjs)
+public/models/onnx-community/BiRefNet_lite/onnx/
