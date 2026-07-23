@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-5";
+const ROADMAP_VERSION = "2026.07.23-6";
 const UPDATED_AT = "23 luglio 2026";
 
 const delivered = [
@@ -14,12 +14,14 @@ const delivered = [
   "Collaborazione, cronologia versioni, supporto e amministrazione",
   "Ripristino mobile completo: 11 aree e 6 viewport nel gate 100/100",
   "32 lingue dell’area europea e 92 famiglie di font disponibili",
+  "Ricerca tra i font e copia/incolla di elementi tra progetti e schede",
+  "App installabile con apertura offline (service worker)",
 ];
 
 const active = [
   "Sicurezza, affidabilità e test con servizi reali",
   "Riduzione del traffico dati e gestione media più scalabile",
-  "QA su dispositivi fisici e PWA offline dopo la Mobile Recovery",
+  "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
   "Licenza e tracciamento del riuso dei progetti pubblici",
 ];
@@ -27,7 +29,7 @@ const active = [
 const planned = [
   {
     title: "PWA e hardening su dispositivi",
-    text: "Il recupero responsive è completato. Prossimo livello: tastiera virtuale e gesti su iOS/Android fisici, service worker, offline minimo e poi involucro store.",
+    text: "Service worker e apertura offline sono attivi. Prossimo livello: tastiera virtuale e gesti su iOS/Android fisici e poi involucro per gli store.",
   },
   {
     title: "Homepage locali, non semplici traduzioni",
@@ -43,11 +45,11 @@ const planned = [
   },
   {
     title: "Font gratuiti in crescita",
-    text: "Nuove famiglie open e gratuite aggiunte a ondate, con ricerca e caricamento su richiesta per non appesantire l’app.",
+    text: "La ricerca tra i font è già attiva. Nuove famiglie open e gratuite verranno aggiunte a ondate, con caricamento su richiesta per non appesantire l’app.",
   },
   {
-    title: "Copia e incolla tra progetti",
-    text: "Elementi, gruppi e proprietà trasferibili fra progetti e schede senza perdere immagini, font o metadati.",
+    title: "Roadmap alimentata dalle vostre richieste",
+    text: "Le richieste e i ticket inviati dagli utenti confluiranno in questa roadmap pubblica: le priorità nasceranno anche da chi usa Immaginia ogni giorno.",
   },
   {
     title: "Pipeline visuale di approvazione",

@@ -31,8 +31,8 @@ try {
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
-      .getAttribute("data-roadmap-version")) === "2026.07.23-5",
-    "espone la versione roadmap corrente 2026.07.23-5",
+      .getAttribute("data-roadmap-version")) === "2026.07.23-6",
+    "espone la versione roadmap corrente 2026.07.23-6",
   );
   check(
     Boolean(
@@ -54,7 +54,7 @@ try {
   check(
     text.includes("Ripristino mobile completo") &&
       text.includes("Homepage locali") &&
-      text.includes("Copia e incolla tra progetti") &&
+      text.includes("Roadmap alimentata dalle vostre richieste") &&
       text.includes("Sottotitoli video"),
     "i nuovi requisiti sono presenti",
   );

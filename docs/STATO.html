@@ -76,7 +76,7 @@
 <main class="wrap">
   <header>
     <h1>Immaginia — audit e roadmap reale</h1>
-    <p>Aggiornato 23 luglio 2026 · versione <b>2026.07.23-5</b> · Mobile Recovery P0, BiRefNet 512 browser-ready, patch sicurezza (0 vuln runtime), route immagini cacheabili · repository, CI e live</p>
+    <p>Aggiornato 23 luglio 2026 · versione <b>2026.07.23-6</b> · Mobile Recovery, BiRefNet 512, sicurezza 0 vuln, route immagini cacheabili, ricerca font, PWA offline e copia/incolla cross-project · repository, CI e live</p>
   </header>
 
   <div class="card green" style="margin:16px 0">
@@ -141,12 +141,12 @@
     <div class="grid">
       <div class="card green"><p class="ct">Sicurezza dipendenze — chiuso</p><p class="cd">Da 3 high a 0 vulnerabilità runtime: Next → 15.5.21 (8 advisory chiusi) e override sharp → 0.35.3 (3 high libvips chiusi). Restano solo 4 moderate lato dev.</p></div>
       <div class="card amber"><p class="ct">Egress e media nel database</p><p class="cd">Chiusi 22-23/7: lista template (niente JSON/base64), autosave (niente returning pieno), route immagini dedicata cacheabile fuori dalla catch-all, og-image/avatar edge-cached e avatar base64 delle liste social → URL. Resta solo la dashboard-slideshow che legge i JSON di tutti i progetti (serve micro-migrazione o rendering su hover).</p></div>
-      <div class="card amber"><p class="ct">QA fisica e PWA</p><p class="cd">Il responsive browser è recuperato. Restano tastiera virtuale, pinch e matrice iOS/Android su hardware reale, poi service worker/offline e Capacitor.</p></div>
+      <div class="card amber"><p class="ct">QA fisica e PWA</p><p class="cd">Responsive browser recuperato e service worker/offline attivi. Restano tastiera virtuale, pinch e matrice iOS/Android su hardware reale, poi Capacitor.</p></div>
       <div class="card red"><p class="ct">Algoritmo senza telemetria</p><p class="cd">Il ranking pubblico usa ancora soprattutto like grezzi. Mancano impression, posizione/versione, funnel e retention D1/D7/D30: MUSA non può ancora imparare.</p></div>
       <div class="card red"><p class="ct">Test troppo simulati</p><p class="cd">La CI è forte, ma molte suite intercettano le API. Manca integrazione con DB di staging, coverage iniziale e visibilità dei test passati solo al retry.</p></div>
       <div class="card amber"><p class="ct">Editor da modularizzare</p><p class="cd">Il mount del solo pannello attivo è completato. Restano la misurazione del nuovo budget DOM e la divisione dei moduli più grandi.</p></div>
       <div class="card red"><p class="ct">Licenza pubblica incoerente</p><p class="cd">“Usa come modello” è live, ma i Termini oggi consentono solo la visione. Pubblico=copiabile richiede CC BY/CC0 sullo snapshot, lineage e regole per asset terzi.</p></div>
-      <div class="card red"><p class="ct">PWA solo di base</p><p class="cd">Manifest e icone esistono, ma mancano service worker/offline e prove fisiche complete. Capacitor è possibile dopo questo hardening.</p></div>
+      <div class="card amber"><p class="ct">PWA — service worker attivo</p><p class="cd">Manifest, icone, service worker e apertura offline (fallback pulito) ora ci sono. Restano le prove fisiche complete (tastiera/pinch iOS-Android) e poi Capacitor per gli store.</p></div>
     </div>
   </section>
 

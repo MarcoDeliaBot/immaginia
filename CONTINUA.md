@@ -6,6 +6,29 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ Editor: ricerca font + PWA offline + copia/incolla cross-project (23/7)
+Tre richieste di Marco, tutte verificate in browser (dev, `/demo`). Commit `920275f`.
+- **Ricerca font** (`font-sidebar.tsx`): campo filtro live accent-insensitive in
+  cima al pannello (90+ famiglie) + stato "nessun risultato". Stringhe
+  `font.search`/`font.noResults` in tutte le 32 lingue (via `i18n-add.mjs`).
+  Verificato: 90 font → "garam" 3 → "zzzznope" 0.
+- **PWA service worker + offline minimo** (#49): `public/sw.js` conservativo —
+  cache-first SOLO per asset immutabili (`/_next/static/`, `/ort/`, icone),
+  navigazioni network-first con fallback `public/offline.html` (on-brand,
+  auto-retry sull'evento `online`), tutto il resto rete pura → **mai dati utente
+  stale**. Registrazione `service-worker-register.tsx` SOLO in produzione (in dev
+  romperebbe l'hot-reload). Manifest+icone erano già presenti. Verificato: sw.js
+  valido (`node --check`) e servito 200, offline.html 200.
+- **Copia/incolla cross-project** (`use-clipboard.ts`): oltre al ref in memoria
+  (percorso veloce in-progetto), la copia serializza in `localStorage` versionato
+  (`__immaginia_clipboard_v1`) con `JSON_KEYS` (immagini/gruppi/gradienti/fx/
+  metadati); al paste, se il ref è vuoto (altro progetto/scheda) si reidrata con
+  `enlivenObjects`. Verificato cross-tab: copia in una scheda → in un'ALTRA
+  scheda l'incolla reidrata il testo "Ciao" (1→2 oggetti). localStorage è
+  condiviso tra schede della stessa origine.
+- ⬜ Registrata richiesta FUTURA: **roadmap pubblica alimentata dai ticket
+  utenti** (in ROADMAP.md + voce nella `/roadmap` pubblica).
+
 ## ✅ P0 Egress #3: route immagini cacheabili fuori dalla catch-all (23/7)
 Chiusa la "force-dynamic trap": la catch-all `/api/[[...route]]` ha
 `dynamic="force-dynamic"` (serve dati freschi a /explore/feed) che ostacola la
