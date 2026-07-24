@@ -4,43 +4,45 @@ Aggiornato: 24 luglio 2026.
 
 Questa guida separa il lavoro tecnico, che Codex può completare, dalle azioni
 che devono essere fatte dal proprietario degli account. Non inviare mai segreti
-in chat e non inserirli nel repository: vanno salvati direttamente nelle
-variabili ambiente di Vercel.
+in chat e non inserirli nel repository: vanno salvati direttamente nel vault
+o nelle variabili ambiente dell’hosting attivo.
 
-## 1. Cloudflare R2 — unico blocco tecnico immediato
+## 1. ServerPlan — destinazione di produzione a zero costi aggiuntivi
 
-Stato live rilevato: endpoint, regione, bucket e Access Key sono presenti;
-manca `STORAGE_SECRET_KEY`. `STORAGE_PUBLIC_URL` è facoltativa.
+Decisione aggiornata: non acquistare Vercel Pro né storage esterno. Il VPS
+ServerPlan già disponibile diventa origine applicativa e storage. Cloudflare
+Free fornisce DNS/CDN/tunnel; Vercel resta solo un ponte finché la migrazione
+non è stata verificata.
 
 ### Cosa fai tu
 
-1. Entra in Cloudflare → **Storage & databases → R2 → Overview**.
-2. In **API Tokens**, scegli **Manage** e crea un token R2.
-3. Concedi **Object Read & Write** soltanto al bucket `immaginia`.
-4. Copia subito **Access Key ID** e **Secret Access Key**: Cloudflare non
-   mostrerà di nuovo la secret.
-5. In Vercel → progetto Immaginia → **Settings → Environment Variables**,
-   imposta per Production (e Preview se vuoi provarla lì):
-   - `STORAGE_ENDPOINT` = endpoint S3 R2 del tuo account;
-   - `STORAGE_REGION` = `auto` oppure la regione già configurata;
-   - `STORAGE_BUCKET` = `immaginia`;
-   - `STORAGE_ACCESS_KEY` = Access Key ID;
-   - `STORAGE_SECRET_KEY` = Secret Access Key;
-   - `STORAGE_PUBLIC_URL` = opzionale; lasciala vuota finché non colleghiamo
-     un dominio pubblico R2.
-6. Avvia un nuovo deploy: Vercel applica le variabili nuove soltanto ai deploy
-   successivi.
+1. Conferma nel contratto ServerPlan traffico incluso ed eventuale backup già
+   compreso.
+2. Crea o autorizza un accesso temporaneo SSH/Plesk con privilegi limitati al
+   deploy; non inviare password o chiavi in chat.
+3. Autorizza la gestione DNS di `immaginia.com`, preferibilmente tramite un
+   account Cloudflare Free intestato a te.
+4. Indica una destinazione off-site già posseduta per i backup cifrati.
 
 ### Cosa farà Codex dopo
 
-- controllerà `/api/storage-status`;
-- eseguirà il round-trip protetto da Admin (put/get/delete);
-- salverà una miniatura reale e verificherà l’oggetto;
-- misurerà il calo di egress e migrerà progressivamente gli asset preesistenti;
-- ruoterà la vecchia coppia di chiavi se è mai comparsa fuori dal vault.
+- audit del VPS senza interrompere n8n o gli altri servizi;
+- staging separato, container Next.js e rollback;
+- Cloudflare Tunnel, TLS, cache e protezione origine;
+- storage S3 self-hosted SeaweedFS, già compatibile con `STORAGE_*`;
+- test put/get/delete, miniature reali ed export;
+- CI/CD GitHub, monitoraggio e smoke esterno;
+- passaggio DNS reversibile e verifica live;
+- PostgreSQL sul VPS soltanto dopo backup e migrazione provata.
 
-Riferimenti ufficiali: [credenziali R2](https://developers.cloudflare.com/r2/api/tokens/),
-[variabili Vercel](https://vercel.com/docs/environment-variables).
+Piano completo:
+[`PIANO-INFRASTRUTTURA-ZERO-COSTI.md`](./PIANO-INFRASTRUTTURA-ZERO-COSTI.md).
+
+### Cloudflare R2
+
+R2 non è più un blocco. Può restare come backup opzionale entro una quota
+gratuita con limite rigido, ma Immaginia non dipenderà da una Secret R2 per
+andare in produzione.
 
 ## 2. Accesso Google e GitHub (OAuth)
 
@@ -70,8 +72,9 @@ Riferimento: [OAuth web server di Google](https://developers.google.com/identity
 
 ## 3. Email SMTP
 
-Il codice preferisce il server SMTP di casa e usa Resend soltanto come
-fallback. Servono i dati dell’amministratore mail:
+Il codice preferisce il server SMTP di casa. La prima scelta è l’SMTP
+ServerPlan già incluso, se disponibile; il fallback gratuito consigliato è
+Brevo Free. Servono i dati dell’amministratore mail:
 
 - `SMTP_HOST`;
 - `SMTP_PORT` (`465` SSL oppure `587` STARTTLS);
@@ -98,7 +101,17 @@ e sottodomini.
 
 Riferimento: [verifica proprietà Search Console](https://support.google.com/webmasters/answer/9008080).
 
-## 5. Account App Store e Google Play
+## 5. App senza costi store
+
+La scelta attuale è distribuire la PWA installabile direttamente dal browser:
+nessuna quota Apple o Google. Codex può completare install prompt, offline,
+icone, splash e guida d’installazione.
+
+Gli account App Store e Google Play non sono gratuiti. Il wrapper Capacitor può
+essere preparato, ma la pubblicazione negli store viene rinviata finché Marco
+non deciderà che il costo obbligatorio porta un vantaggio misurabile.
+
+### Account App Store e Google Play, solo in futuro
 
 La tecnologia permette già una PWA e permette il wrapper mobile. Il prodotto
 non è bloccato tecnicamente: prima degli store servono rifinitura hardware e
@@ -146,11 +159,12 @@ dei contenuti già pubblici.
 
 Non occorrono istruzioni tecniche né segreti in chat. Basta comunicare:
 
-- “R2 completato e nuovo deploy avviato”;
+- “Accesso ServerPlan/DNS autorizzato”;
+- “destinazione backup off-site scelta”;
 - “Google/GitHub OAuth configurato”;
 - “SMTP configurato”;
 - “Search Console verificata”;
-- “Account Apple/Google creati”;
+- opzionale in futuro: “Account Apple/Google creati”;
 - “Licenza scelta e validata: CC BY 4.0” oppure “CC0”.
 
 Da quel punto Codex può riprendere autonomamente integrazione, test, deploy,

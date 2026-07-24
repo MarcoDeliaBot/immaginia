@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (blocco autonomia 1–10 completato e verificato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-3`, infrastruttura zero costi aggiuntivi) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,6 +27,31 @@
 
 ---
 
+## 🆕 DECISIONE 2026.07.24-3 — ServerPlan, nessun nuovo canone
+
+Marco ha stabilito che Immaginia non deve acquistare Vercel Pro o altro
+hosting/storage finché il VPS ServerPlan già disponibile può svolgere il
+lavoro. L’avviso Vercel segnala il **75% dei 10 GB Fast Origin Transfer** già
+consumato; inoltre Hobby è dichiarato per uso personale/non commerciale.
+
+Direzione approvata e registrata:
+
+1. **Cloudflare Free** per DNS, CDN, TLS, DDoS e tunnel cifrato.
+2. **VPS ServerPlan** come origine Next.js, senza interferire con n8n.
+3. **SeaweedFS self-hosted** come storage S3 compatibile; R2 non è più un
+   blocco e resta solo backup opzionale entro quote gratuite.
+4. **Neon come ponte**, poi PostgreSQL sul VPS con dump, restore e rollback.
+5. **GitHub Actions/GHCR** per CI e immagini pubbliche senza costi aggiuntivi.
+6. **SMTP ServerPlan** se incluso; Brevo Free come fallback.
+7. **PWA installabile**, senza pagare gli store nella beta.
+8. Backup cifrato off-site su spazio già posseduto: un solo VPS non è un
+   backup di sé stesso.
+
+Nessuna migrazione viene improvvisata direttamente sul live. Prima: audit
+server, staging, prova storage, backup/restore, smoke e rollback; poi cambio DNS
+reversibile. Piano tecnico:
+`docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`.
+
 ## ✅ RELEASE 2026.07.24-2 — punti autonomi 1–10 completati
 
 Questa è la fotografia corrente e sostituisce l’audit pre-release conservato
@@ -48,7 +73,7 @@ pubblica contiene la stessa versione e il ranking `beauty-v1.0`.
 | 4 | Ranking “per gli amanti del bello” | ✅ `beauty-v1.0`: utilità, conversazione, CTR bayesiano, freschezza e diversità autore |
 | 5 | Smoke recenti nella CI | ✅ dieci smoke resi portabili e collegati al workflow Quality |
 | 6 | Coverage e budget | ✅ coverage iniziale del ranking, audit runtime, budget bundle/payload/debito bloccanti |
-| 7 | Dashboard/R2 | ✅ lista progetti senza JSON/byte miniature e endpoint miniatura privato; 🔑 attivazione R2 live richiede solo la secret mancante |
+| 7 | Dashboard/storage | ✅ lista progetti senza JSON/byte miniature e endpoint miniatura privato; provider S3 pronto per SeaweedFS sul VPS |
 | 8 | Refactoring | ✅ KPI prodotto e query feed estratti da API Admin/Social in moduli server |
 | 9 | Debito TypeScript | ✅ `as any` **304→290**, `@ts-ignore` **45→0**; limiti anti-regressione in CI |
 | 10 | Accessibilità | ✅ zero violazioni serie/critiche su home, gallery, sign-in e roadmap; focus tastiera verificato |
@@ -87,11 +112,11 @@ raccolti nel tempo o prove su hardware reale. Nessuna idea è stata cancellata.
 
 ### Confine esterno rimasto
 
-🔑 Serve Marco soltanto per creare o autorizzare risorse che legalmente o
-tecnicamente devono appartenere a lui: Secret Access Key R2, client OAuth,
-credenziali SMTP, proprietà Search Console, account Apple/Google e decisione
-legale finale sulla licenza dei contenuti pubblici. Il codice, i test, la
-configurazione successiva, il deploy e la verifica restano autonomi.
+🔑 Serve Marco soltanto per autorizzare risorse che legalmente o tecnicamente
+devono appartenergli: accesso limitato ServerPlan/DNS, destinazione backup,
+client OAuth, proprietà Search Console e decisione legale finale sulla licenza
+dei contenuti pubblici. Gli account store non sono richiesti durante la beta:
+restiamo sulla PWA gratuita. Codice, test, deploy e verifica restano autonomi.
 Istruzioni operative: `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md`.
 
 ## 📐 AUDIT STORICO PRE-RELEASE 24/7 — conservato per tracciabilità

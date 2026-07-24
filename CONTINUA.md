@@ -6,6 +6,20 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 🆕 ZERO COSTI AGGIUNTIVI — decisione 2026.07.24-3
+
+Marco non vuole acquistare Vercel Pro o altri servizi. Il VPS ServerPlan già
+disponibile è la destinazione di produzione. L’avviso ricevuto mostra Vercel
+Hobby al 75% dei 10 GB Fast Origin Transfer e il piano è limitato all’uso
+personale/non commerciale: non deve restare la fondazione di Immaginia.
+
+Architettura registrata: Cloudflare Free → Tunnel → Next.js sul VPS;
+SeaweedFS S3 self-hosted; Neon come ponte e poi PostgreSQL locale; GitHub
+Actions/GHCR; SMTP ServerPlan o Brevo Free; PWA senza store. Nessun passaggio
+live prima di audit server, staging, backup/restore e rollback.
+
+Piano completo: `docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`.
+
 ## ✅ BLOCCO AUTONOMIA 1–10 COMPLETATO — release 2026.07.24-2
 
 Questa è la verità corrente e prevale sui blocchi storici successivi.
@@ -30,8 +44,8 @@ Questa è la verità corrente e prevale sui blocchi storici successivi.
    debito TypeScript.
 7. `GET /projects` non legge più JSON Fabric né byte/base64 delle miniature:
    selezione esplicita, `pageCount` calcolato nel DB e miniatura privata servita
-   da endpoint autenticato. Il percorso R2 è completo lato codice; in live
-   resta impossibile attivarlo senza `STORAGE_SECRET_KEY`.
+   da endpoint autenticato. Il percorso S3 è completo lato codice: la decisione
+   successiva usa SeaweedFS sul VPS invece di rendere R2 un requisito.
 8. Query KPI e ranking estratte rispettivamente in
    `src/lib/server/product-kpis.ts` e `social-explore.ts`, alleggerendo i
    controller Admin/Social.
@@ -68,21 +82,22 @@ Questa è la verità corrente e prevale sui blocchi storici successivi.
 
 ### Dipendenze umane residue
 
-Marco deve soltanto creare/autorizzare risorse che devono essere intestate a
-lui: Secret Access Key R2, client OAuth, SMTP, proprietà Search Console,
-account Apple/Google e scelta legale della licenza pubblica. Non deve scrivere
-codice. La guida passo-passo è
+Marco deve soltanto autorizzare risorse che devono essere intestate a lui:
+accesso temporaneo e limitato ServerPlan/Plesk/SSH, DNS/Cloudflare,
+destinazione backup off-site, client OAuth, proprietà Search Console e scelta
+legale della licenza pubblica. Gli account Apple/Google sono rinviati: la beta
+usa la PWA e non paga gli store. Non deve scrivere codice. La guida è
 `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md`; dopo che i valori saranno inseriti
 negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-2**. Verifica
-post-push completata: Quality `30088446020` verde, Vercel sulla revisione
-applicativa `bfd0057`, health e database `ok`, pagina pubblica con versione e
-`beauty-v1.0`. Lo storage risponde correttamente ma resta `configured:false`
-esclusivamente perché manca `STORAGE_SECRET_KEY`, come dichiarato nella guida.
+la route pubblica `/roadmap` sono allineati a **2026.07.24-3**. La release
+applicativa precedente resta verificata con Quality verde, health/database
+`ok` e ranking `beauty-v1.0`; la nuova revisione cambia la strategia
+infrastrutturale, non il funzionamento del prodotto. Lo storage live resta
+disattivo fino al passaggio controllato a SeaweedFS sul VPS.
 
 ## 🔎 RIAUDIT STORICO 24/7 — fotografia prima del blocco 1–10
 

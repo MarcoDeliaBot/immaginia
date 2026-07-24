@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-2";
+const ROADMAP_VERSION = "2026.07.24-3";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Scelta infrastruttura a costo aggiuntivo zero: ServerPlan esistente, Cloudflare Free, storage self-hosted e PWA senza store",
   "Release 2026.07.24-2 verificata in produzione: Quality verde, applicazione e database operativi",
   "Autenticazione aggiornata e audit delle dipendenze runtime a zero vulnerabilità",
   "Telemetria prodotto privacy-first: sessioni, impression, aperture, creazioni, remix, pubblicazioni, errori e prestazioni",
@@ -76,7 +77,8 @@ const delivered = [
 ];
 
 const active = [
-  "Storage a oggetti R2: codice, diagnostica e payload leggero sono pronti; manca soltanto la Secret Access Key nell’ambiente di produzione per attivare e verificare il bucket",
+  "Migrazione di produzione a costo aggiuntivo zero: staging sul VPS ServerPlan, Cloudflare Free e storage S3 self-hosted prima del cambio DNS reversibile",
+  "Vercel resta un ponte temporaneo: non acquisteremo Pro e non aggireremo i limiti del piano Hobby",
   "Affidabilità successiva: database di staging isolato, smoke non mutanti sul live e rate-limit distribuito",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria e ranking sono attivi: ora raccogliamo dati beta prima di calibrare MUSA e gli esperimenti",
@@ -86,7 +88,7 @@ const active = [
 const planned = [
   {
     title: "App negli store (iOS/Android)",
-    text: "La PWA con service worker e apertura offline è già attiva (vedi «Disponibile adesso»). Qui resta il passo finale: rifinitura di tastiera e gesti su dispositivi fisici e poi l’involucro per App Store e Play Store.",
+    text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",
   },
   {
     title: "Homepage locali, non semplici traduzioni",

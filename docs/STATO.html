@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-2</title>
+  <title>Immaginia · Stato 2026.07.24-3</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,7 +25,7 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-2 · aggiornata 24 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.24-3 · aggiornata 24 luglio 2026</p>
     <h1>Immaginia è salita a 8,5/10</h1>
     <p class="lead">I dieci lavori autonomi sono completati e verificati. Le idee non sono state cancellate: telemetria, ranking, affidabilità, payload, refactoring e accessibilità sono ora fondamenta misurabili per MUSA, Quest, collaborazione e app.</p>
   </header>
@@ -60,7 +60,7 @@
       <tr><td>Mobile/PWA</td><td>8,2</td><td class="score">8,3</td></tr>
     </tbody>
   </table>
-  <p class="note"><b>Perché non 10/10:</b> servono dati reali nel tempo, DB di staging, hardware fisico, attivazione R2, provider esterni, proprietà degli store e validazione legale. Dichiarare 10 senza queste prove sarebbe promozione, non analisi.</p>
+  <p class="note"><b>Perché non 10/10:</b> servono dati reali nel tempo, DB di staging, hardware fisico, migrazione ServerPlan verificata, backup off-site e validazione legale. Gli store sono rinviati: la beta usa la PWA senza nuovi costi.</p>
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
@@ -88,10 +88,18 @@
     </ol>
   </div>
 
+  <h2>Infrastruttura a zero costi aggiuntivi</h2>
+  <div class="grid">
+    <article class="card ok"><span class="tag ok">DECISO</span><h3>ServerPlan come origine</h3><p>Il VPS già disponibile sostituirà Vercel in produzione dopo staging, smoke e rollback verificato.</p></article>
+    <article class="card ok"><span class="tag ok">GRATUITO</span><h3>Cloudflare Free</h3><p>DNS, CDN, TLS, protezione DDoS e Tunnel cifrato senza esporre la porta applicativa.</p></article>
+    <article class="card ok"><span class="tag ok">SELF-HOSTED</span><h3>SeaweedFS S3</h3><p>Storage oggetti sul VPS compatibile con il provider già costruito; R2 non è più un blocco.</p></article>
+    <article class="card wait"><span class="tag wait">PRIMA DEL CUTOVER</span><h3>Backup esterno</h3><p>Va scelta una destinazione cifrata già posseduta: un solo server non può essere il backup di sé stesso.</p></article>
+  </div>
+
   <h2>Serve Marco solo per proprietà esterne</h2>
   <div class="grid">
-    <article class="card key"><span class="tag key">CREDENZIALI</span><h3>R2, OAuth e SMTP</h3><p>Creazione/autorizzazione negli account e inserimento dei segreti direttamente in Vercel.</p></article>
-    <article class="card key"><span class="tag key">ACCOUNT</span><h3>Search Console e store</h3><p>Verifica proprietà Google, Apple Developer e Google Play intestati al proprietario.</p></article>
+    <article class="card key"><span class="tag key">ACCESSO</span><h3>ServerPlan e DNS</h3><p>Accesso temporaneo limitato al VPS e autorizzazione Cloudflare/DNS, senza inviare segreti in chat.</p></article>
+    <article class="card key"><span class="tag key">PROPRIETÀ</span><h3>Search Console e backup</h3><p>Verifica proprietà Google e scelta di uno spazio off-site già posseduto. Gli store sono rinviati.</p></article>
     <article class="card key"><span class="tag key">DECISIONE</span><h3>Licenza pubblica</h3><p>Scelta e validazione legale finale tra CC BY 4.0 e CC0; poi Codex implementa tutto.</p></article>
     <article class="card ok links"><span class="tag ok">GUIDA PRONTA</span><h3>Nessun codice da scrivere</h3><p>Segui <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">CONFIGURAZIONE-SERVIZI-ESTERNI.md</a>; dopo, Codex completa integrazione e verifica.</p></article>
   </div>
