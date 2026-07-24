@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-4";
+const ROADMAP_VERSION = "2026.07.24-5";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Pannello Admin: progetti raggruppati per proprietario e conteggi utenti espandibili fino ai singoli titoli",
   "Infrastruttura proprietaria consolidata: hosting con capacità disponibile, SMTP incluso, backup stratificato e automazioni su nodo separato",
   "Scelta infrastruttura a costo aggiuntivo zero: ServerPlan esistente, Cloudflare Free, storage self-hosted e PWA senza store",
   "Release 2026.07.24-2 verificata in produzione: Quality verde, applicazione e database operativi",

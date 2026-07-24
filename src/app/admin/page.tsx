@@ -10,7 +10,7 @@
 // Testi in italiano: è una stanza privata, non fa parte del sito pubblico.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Activity,
@@ -119,8 +119,28 @@ interface DayPoint {
   day: string;
   n: number;
 }
+interface AdminProject {
+  id: string;
+  userId: string;
+  name: string;
+  width: number;
+  height: number;
+  createdAt: string;
+  updatedAt: string;
+  ownerName?: string | null;
+  ownerEmail?: string;
+}
 interface UsersDetail {
-  list: { id: string; name: string | null; email: string; createdAt: string | null; role: string; usage?: string | null; projects: number }[];
+  list: {
+    id: string;
+    name: string | null;
+    email: string;
+    createdAt: string | null;
+    role: string;
+    usage?: string | null;
+    projects: number;
+    projectList: AdminProject[];
+  }[];
   perDay: DayPoint[];
 }
 interface ProjectsDetail {
@@ -128,6 +148,7 @@ interface ProjectsDetail {
   formats: { width: number; height: number; n: number }[];
   topUsers: { who: string; n: number }[];
   latest: { name: string; width: number; height: number; createdAt: string; who: string }[];
+  catalog: AdminProject[];
 }
 interface FeedbackDetail {
   perDay: DayPoint[];
@@ -261,6 +282,49 @@ const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
   );
 };
 
+const AdminProjectList = ({
+  projects,
+  testId,
+}: {
+  projects: AdminProject[];
+  testId: string;
+}) => {
+  if (!projects.length) {
+    return (
+      <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+        Nessun progetto per questo utente.
+      </p>
+    );
+  }
+
+  return (
+    <ul data-testid={testId} className="grid gap-2 md:grid-cols-2">
+      {projects.map((project) => (
+        <li
+          key={project.id}
+          className="min-w-0 rounded-xl border bg-white px-4 py-3"
+          data-testid={`admin-project-${project.id}`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
+              {project.name}
+            </span>
+            <span className="shrink-0 text-[12px] text-muted-foreground">
+              {formatName(project.width, project.height)}
+            </span>
+          </div>
+          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
+            <span>Aggiornato {fmtDate(project.updatedAt)}</span>
+            <span className="font-mono" title={project.id}>
+              ID {project.id.slice(0, 8)}
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
 const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE
   const [authed, setAuthed] = useState(false);
@@ -277,6 +341,8 @@ const AdminPage = () => {
   const [openSection, setOpenSection] = useState<Section | null>(null);
   const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
   const [detailLoading, setDetailLoading] = useState(false);
+  const [expandedUserId, setExpandedUserId] = useState<string | null>(null);
+  const [expandedProjectOwnerId, setExpandedProjectOwnerId] = useState<string | null>(null);
   // ── CREA UTENTE (Marco 22/7) ──
   const [nu, setNu] = useState<{ name: string; email: string; password: string; role: "user" | "admin" }>({
     name: "",
@@ -821,43 +887,90 @@ const AdminPage = () => {
                               </tr>
                             </thead>
                             <tbody>
-                              {d.list.map((u) => (
-                                <tr key={u.id} className="border-b last:border-0">
-                                  <td className="py-2 pr-4 text-slate-800">{u.name ?? "—"}</td>
-                                  <td className="py-2 pr-4 font-medium text-slate-900">{u.email}</td>
-                                  <td className="py-2 pr-4">
-                                    {u.role === "superuser" ? (
-                                      <span
-                                        data-testid={`role-super-${u.id}`}
-                                        className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[12px] font-semibold text-amber-800"
+                              {d.list.map((u) => {
+                                const expanded = expandedUserId === u.id;
+                                return (
+                                  <Fragment key={u.id}>
+                                    <tr className="border-b">
+                                      <td className="py-2 pr-4 text-slate-800">{u.name ?? "—"}</td>
+                                      <td className="py-2 pr-4 font-medium text-slate-900">{u.email}</td>
+                                      <td className="py-2 pr-4">
+                                        {u.role === "superuser" ? (
+                                          <span
+                                            data-testid={`role-super-${u.id}`}
+                                            className="inline-flex items-center rounded-full bg-amber-100 px-2.5 py-0.5 text-[12px] font-semibold text-amber-800"
+                                          >
+                                            SUPER
+                                          </span>
+                                        ) : canEditRoles ? (
+                                          <select
+                                            data-testid={`role-select-${u.id}`}
+                                            value={u.role}
+                                            onChange={(e) =>
+                                              void changeRole(u.id, e.target.value as "user" | "admin")
+                                            }
+                                            className="rounded-lg border px-2 py-1 text-[13px] outline-none focus:border-primary/50"
+                                          >
+                                            <option value="user">user</option>
+                                            <option value="admin">admin</option>
+                                          </select>
+                                        ) : (
+                                          <span className="text-[13px] text-muted-foreground">{u.role}</span>
+                                        )}
+                                      </td>
+                                      <td className="py-2 pr-4 text-[13px] text-muted-foreground">
+                                        {u.usage ? (USAGE_LABELS[u.usage] ?? u.usage) : "—"}
+                                      </td>
+                                      <td className="py-2 pr-4 tabular-nums">
+                                        <button
+                                          type="button"
+                                          data-testid={`admin-user-project-toggle-${u.id}`}
+                                          aria-expanded={expanded}
+                                          aria-controls={`admin-user-projects-${u.id}`}
+                                          disabled={u.projects === 0}
+                                          onClick={() =>
+                                            setExpandedUserId((current) => current === u.id ? null : u.id)
+                                          }
+                                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 font-semibold text-primary transition hover:bg-primary/5 disabled:cursor-default disabled:border-transparent disabled:text-slate-500"
+                                        >
+                                          {u.projects}
+                                          {u.projects > 0 && (
+                                            <ChevronDown
+                                              aria-hidden="true"
+                                              className={`size-3.5 transition ${expanded ? "rotate-180" : ""}`}
+                                            />
+                                          )}
+                                        </button>
+                                      </td>
+                                      <td className="py-2 tabular-nums text-muted-foreground">
+                                        {u.createdAt ? fmtDate(u.createdAt) : "—"}
+                                      </td>
+                                    </tr>
+                                    {expanded && (
+                                      <tr
+                                        id={`admin-user-projects-${u.id}`}
+                                        data-testid={`admin-user-projects-${u.id}`}
+                                        className="border-b bg-slate-50/80"
                                       >
-                                        SUPER
-                                      </span>
-                                    ) : canEditRoles ? (
-                                      <select
-                                        data-testid={`role-select-${u.id}`}
-                                        value={u.role}
-                                        onChange={(e) =>
-                                          void changeRole(u.id, e.target.value as "user" | "admin")
-                                        }
-                                        className="rounded-lg border px-2 py-1 text-[13px] outline-none focus:border-primary/50"
-                                      >
-                                        <option value="user">user</option>
-                                        <option value="admin">admin</option>
-                                      </select>
-                                    ) : (
-                                      <span className="text-[13px] text-muted-foreground">{u.role}</span>
+                                        <td colSpan={6} className="p-4">
+                                          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                                            <h4 className="font-semibold text-slate-900">
+                                              Progetti di {u.name ?? u.email}
+                                            </h4>
+                                            <span className="text-[13px] text-muted-foreground">
+                                              {u.projects} {u.projects === 1 ? "progetto" : "progetti"}
+                                            </span>
+                                          </div>
+                                          <AdminProjectList
+                                            projects={u.projectList ?? []}
+                                            testId={`admin-user-project-list-${u.id}`}
+                                          />
+                                        </td>
+                                      </tr>
                                     )}
-                                  </td>
-                                  <td className="py-2 pr-4 text-[13px] text-muted-foreground">
-                                    {u.usage ? (USAGE_LABELS[u.usage] ?? u.usage) : "—"}
-                                  </td>
-                                  <td className="py-2 pr-4 tabular-nums">{u.projects}</td>
-                                  <td className="py-2 tabular-nums text-muted-foreground">
-                                    {u.createdAt ? fmtDate(u.createdAt) : "—"}
-                                  </td>
-                                </tr>
-                              ))}
+                                  </Fragment>
+                                );
+                              })}
                             </tbody>
                           </table>
                         </div>
@@ -869,11 +982,102 @@ const AdminPage = () => {
                 {openSection === "projects" && (() => {
                   const d = detail.projects as ProjectsDetail | undefined;
                   if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  const owners = Array.from(
+                    (d.catalog ?? []).reduce((groups, project) => {
+                      const current = groups.get(project.userId) ?? {
+                        id: project.userId,
+                        name: project.ownerName,
+                        email: project.ownerEmail ?? project.userId,
+                        projects: [] as AdminProject[],
+                      };
+                      current.projects.push(project);
+                      groups.set(project.userId, current);
+                      return groups;
+                    }, new Map<string, {
+                      id: string;
+                      name: string | null | undefined;
+                      email: string;
+                      projects: AdminProject[];
+                    }>())
+                    .values(),
+                  ).sort((a, b) =>
+                    b.projects.length - a.projects.length ||
+                    (a.name ?? a.email).localeCompare(b.name ?? b.email, "it"),
+                  );
                   return (
                     <>
                       <div>
                         <h3 className="mb-3 text-[17px] font-semibold text-slate-900">Progetti creati per giorno</h3>
                         <DayBars data={d.perDay} />
+                      </div>
+                      <div>
+                        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                          <h3 className="text-[17px] font-semibold text-slate-900">
+                            Progetti per utente
+                          </h3>
+                          <span className="text-[13px] text-muted-foreground">
+                            {owners.length} {owners.length === 1 ? "utente" : "utenti"} con progetti
+                          </span>
+                        </div>
+                        {owners.length ? (
+                          <div className="space-y-2" data-testid="admin-project-owners">
+                            {owners.map((owner) => {
+                              const expanded = expandedProjectOwnerId === owner.id;
+                              return (
+                                <div key={owner.id} className="overflow-hidden rounded-xl border">
+                                  <button
+                                    type="button"
+                                    data-testid={`admin-project-owner-toggle-${owner.id}`}
+                                    aria-expanded={expanded}
+                                    aria-controls={`admin-project-owner-${owner.id}`}
+                                    onClick={() =>
+                                      setExpandedProjectOwnerId((current) =>
+                                        current === owner.id ? null : owner.id,
+                                      )
+                                    }
+                                    className="flex min-h-14 w-full items-center justify-between gap-4 bg-slate-50 px-4 py-3 text-left transition hover:bg-slate-100"
+                                  >
+                                    <span className="min-w-0">
+                                      <span className="block truncate font-semibold text-slate-900">
+                                        {owner.name ?? owner.email}
+                                      </span>
+                                      {owner.name && (
+                                        <span className="block truncate text-[13px] text-muted-foreground">
+                                          {owner.email}
+                                        </span>
+                                      )}
+                                    </span>
+                                    <span className="flex shrink-0 items-center gap-2">
+                                      <span className="rounded-full bg-primary/10 px-2.5 py-1 text-[13px] font-bold tabular-nums text-primary">
+                                        {owner.projects.length}
+                                      </span>
+                                      <ChevronDown
+                                        aria-hidden="true"
+                                        className={`size-4 text-muted-foreground transition ${expanded ? "rotate-180" : ""}`}
+                                      />
+                                    </span>
+                                  </button>
+                                  {expanded && (
+                                    <div
+                                      id={`admin-project-owner-${owner.id}`}
+                                      data-testid={`admin-project-owner-${owner.id}`}
+                                      className="border-t bg-white p-4"
+                                    >
+                                      <AdminProjectList
+                                        projects={owner.projects}
+                                        testId={`admin-project-owner-list-${owner.id}`}
+                                      />
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+                            Non ci sono ancora progetti.
+                          </p>
+                        )}
                       </div>
                       <div className="grid gap-6 md:grid-cols-2">
                         <div>

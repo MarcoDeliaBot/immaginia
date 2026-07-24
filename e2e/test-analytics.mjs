@@ -20,7 +20,9 @@ const analyticsCalls = [];
 
 await page.route("**/api/admin/**", (route) => {
   const url = new URL(route.request().url());
-  if (url.searchParams.get("key") !== "imm-setup-2026")
+  const adminKey =
+    route.request().headers()["x-admin-key"] ?? url.searchParams.get("key");
+  if (adminKey !== "imm-setup-2026")
     return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) });
   const p = url.pathname;
   if (p.endsWith("/stats"))
@@ -34,14 +36,24 @@ await page.route("**/api/admin/**", (route) => {
     analyticsCalls.push(s);
     const bodies = {
       users: { ok: true, list: [
-        { id: "u1", name: "Marco D'Elia", email: "marco.delia@gmail.com", createdAt: "2026-07-19T08:00:00Z", projects: 60 },
-        { id: "u2", name: null, email: "amico@test.it", createdAt: null, projects: 6 },
+        { id: "u1", name: "Marco D'Elia", email: "marco.delia@gmail.com", createdAt: "2026-07-19T08:00:00Z", role: "superuser", projects: 60, projectList: [
+          { id: "p1", userId: "u1", name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", updatedAt: "2026-07-20T10:00:00Z" },
+          { id: "p2", userId: "u1", name: "Presentazione clienti", width: 1920, height: 1080, createdAt: "2026-07-18T10:00:00Z", updatedAt: "2026-07-19T10:00:00Z" },
+        ] },
+        { id: "u2", name: null, email: "amico@test.it", createdAt: null, role: "user", projects: 6, projectList: [
+          { id: "p3", userId: "u2", name: "Story amico", width: 1080, height: 1920, createdAt: "2026-07-17T10:00:00Z", updatedAt: "2026-07-18T10:00:00Z" },
+        ] },
       ], perDay: [{ day: day(1), n: 1 }, { day: day(0), n: 1 }] },
       projects: { ok: true,
         perDay: [{ day: day(5), n: 8 }, { day: day(2), n: 12 }, { day: day(0), n: 3 }],
         formats: [{ width: 1080, height: 1080, n: 30 }, { width: 1920, height: 1080, n: 20 }, { width: 123, height: 456, n: 1 }],
         topUsers: [{ who: "marco.delia@gmail.com", n: 60 }, { who: "amico@test.it", n: 6 }],
-        latest: [{ name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", who: "marco.delia@gmail.com" }] },
+        latest: [{ name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", who: "marco.delia@gmail.com" }],
+        catalog: [
+          { id: "p1", userId: "u1", name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", updatedAt: "2026-07-20T10:00:00Z", ownerName: "Marco D'Elia", ownerEmail: "marco.delia@gmail.com" },
+          { id: "p2", userId: "u1", name: "Presentazione clienti", width: 1920, height: 1080, createdAt: "2026-07-18T10:00:00Z", updatedAt: "2026-07-19T10:00:00Z", ownerName: "Marco D'Elia", ownerEmail: "marco.delia@gmail.com" },
+          { id: "p3", userId: "u2", name: "Story amico", width: 1080, height: 1920, createdAt: "2026-07-17T10:00:00Z", updatedAt: "2026-07-18T10:00:00Z", ownerName: null, ownerEmail: "amico@test.it" },
+        ] },
       feedback: { ok: true, perDay: [{ day: day(0), n: 3 }], perPage: [{ page: "/demo", n: 2 }, { page: "/editor/abc", n: 1 }] },
       activity: { ok: true,
         perAction: [{ action: "export.png", n: 5 }, { action: "template.use", n: 4 }, { action: "project.create", n: 3 }],
@@ -61,31 +73,45 @@ pass("pannello aperto con chiave ricordata");
 console.log("— card UTENTI —");
 await page.click('[data-testid="stat-users"]');
 await page.waitForSelector('[data-testid="detail-users"]', { timeout: 8000 });
+await page.waitForSelector('[data-testid="users-table"]', { timeout: 8000 });
 const usersTxt = await page.textContent('[data-testid="detail-users"]');
 check(usersTxt.includes("marco.delia@gmail.com") && usersTxt.includes("amico@test.it"), "tabella utenti con EMAIL");
 check(usersTxt.includes("60") && usersTxt.includes("Marco D'Elia"), "nome e conteggio progetti per utente");
 check(await page.locator('[data-testid="detail-users"] [data-testid="day-bars"]').count() === 1, "grafico iscrizioni presente");
 check(usersTxt.includes("—"), "utente senza data → trattino (fallback pre-migrazione)");
+await page.click('[data-testid="admin-user-project-toggle-u1"]');
+await page.waitForSelector('[data-testid="admin-user-project-list-u1"]');
+const userProjectsTxt = await page.textContent('[data-testid="admin-user-projects-u1"]');
+check(userProjectsTxt.includes("Post estate") && userProjectsTxt.includes("Presentazione clienti"), "il conteggio utente apre l’elenco dei suoi progetti");
+check(!userProjectsTxt.includes("Story amico"), "l’elenco utente non mescola i progetti di altri proprietari");
 
 console.log("— card PROGETTI —");
 await page.click('[data-testid="stat-projects"]');
 await page.waitForSelector('[data-testid="detail-projects"]', { timeout: 8000 });
+await page.waitForSelector('[data-testid="admin-project-owners"]', { timeout: 8000 });
 check(await page.locator('[data-testid="detail-users"]').count() === 0, "la sezione utenti si è chiusa (una alla volta)");
 const projTxt = await page.textContent('[data-testid="detail-projects"]');
 check(projTxt.includes("Post quadrato") && projTxt.includes("Presentazione 16:9"), "formati con nome umano");
 check(projTxt.includes("123 × 456"), "formato sconosciuto → dimensioni grezze");
 check(projTxt.includes("Post estate"), "ultimi progetti elencati");
 check(projTxt.includes("23 negli ultimi 30 giorni"), "totale 30gg calcolato (8+12+3)");
+check(await page.locator('[data-testid="admin-project-owners"] > div').count() === 2, "progetti raggruppati per proprietario");
+await page.click('[data-testid="admin-project-owner-toggle-u2"]');
+await page.waitForSelector('[data-testid="admin-project-owner-list-u2"]');
+const ownerProjectsTxt = await page.textContent('[data-testid="admin-project-owner-u2"]');
+check(ownerProjectsTxt.includes("Story amico") && !ownerProjectsTxt.includes("Post estate"), "il gruppo proprietario mostra soltanto i suoi progetti");
 
 console.log("— card FEEDBACK —");
 await page.click('[data-testid="stat-feedback"]');
 await page.waitForSelector('[data-testid="detail-feedback"]', { timeout: 8000 });
+await page.getByText("/demo", { exact: true }).waitFor({ timeout: 8000 });
 const fbTxt = await page.textContent('[data-testid="detail-feedback"]');
 check(fbTxt.includes("/demo") && fbTxt.includes("/editor/abc"), "ripartizione per pagina");
 
 console.log("— card AZIONI —");
 await page.click('[data-testid="stat-activity"]');
 await page.waitForSelector('[data-testid="detail-activity"]', { timeout: 8000 });
+await page.getByText("export.png", { exact: true }).waitFor({ timeout: 8000 });
 const actTxt = await page.textContent('[data-testid="detail-activity"]');
 check(actTxt.includes("export.png") && actTxt.includes("template.use"), "ripartizione per azione");
 check(actTxt.includes("marco.delia@gmail.com"), "utenti più attivi");
@@ -99,9 +125,6 @@ await page.click('[data-testid="stat-users"]');
 await page.waitForSelector('[data-testid="detail-users"]', { timeout: 8000 });
 check(analyticsCalls.length === callsBefore, "riaprire una sezione già vista NON rifà la chiamata (cache)");
 check(JSON.stringify(analyticsCalls) === JSON.stringify(["users", "projects", "feedback", "activity"]), `una chiamata per sezione (${JSON.stringify(analyticsCalls)})`);
-
-await page.waitForTimeout(400);
-await page.screenshot({ path: "/root/progetto-canva/analytics-final.png", fullPage: true });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-4`, topologia proprietaria consolidata) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-5`, amministrazione progetti per utente) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,6 +27,25 @@
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
 
 ---
+
+## ✅ RELEASE 2026.07.24-5 — progetti amministrabili per proprietario
+
+Nel pannello Admin i conteggi dei progetti non sono più numeri isolati:
+
+- nella card **Progetti** il catalogo è raggruppato per proprietario; ogni
+  gruppo mostra nome, email, totale e si apre sull’elenco dei relativi progetti;
+- nella tabella **Utenti registrati** il numero nella colonna Progetti è ora un
+  controllo espandibile che mostra i titoli appartenenti a quell’utente;
+- ogni riga progetto espone solo metadati amministrativi leggeri (titolo,
+  formato, ultimo aggiornamento e ID breve), mai il JSON del canvas o i byte
+  della miniatura;
+- l’API mantiene il conteggio aggregato e carica il catalogo soltanto quando
+  l’amministratore apre una delle due sezioni analitiche;
+- il test browser Admin è entrato nel gate social della CI e verifica sia
+  l’apertura sia l’isolamento dei progetti tra proprietari.
+
+Verifica locale della release: typecheck, lint e build di produzione verdi;
+test analitica Admin **20/20** senza retry/flaky.
 
 ## 🆕 DECISIONE 2026.07.24-4 — infrastruttura reale consolidata
 

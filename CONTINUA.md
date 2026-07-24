@@ -6,6 +6,24 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ ADMIN PROGETTI PER UTENTE — release 2026.07.24-5
+
+Richiesta Marco del 24/7 completata:
+
+1. cliccando la card **Progetti** in `/admin` compare l’elenco dei proprietari
+   con il relativo numero di progetti;
+2. ogni proprietario è espandibile e mostra i propri progetti, senza mescolarli
+   con quelli degli altri utenti;
+3. nella tabella **Utenti registrati**, il numero della colonna Progetti è
+   cliccabile e apre lo stesso dettaglio contestuale;
+4. l’endpoint `/api/admin/analytics` restituisce metadati leggeri
+   (`id`, titolo, formato, date e proprietario), non il JSON del canvas né la
+   miniatura;
+5. `e2e/test-analytics.mjs` è ora nel gate `test:e2e:social`: **20/20** controlli
+   verdi, inclusa la separazione tra proprietari.
+
+Verifiche locali: typecheck, lint e build Next di produzione verdi.
+
 ## 🆕 TOPOLOGIA REALE — decisione 2026.07.24-4
 
 Questi dati sono stati confermati da Marco e vanno trattati come memoria
@@ -117,7 +135,7 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-4**. La release
+la route pubblica `/roadmap` sono allineati a **2026.07.24-5**. La release
 applicativa precedente resta verificata con Quality verde, health/database
 `ok` e ranking `beauty-v1.0`; la nuova revisione cambia la strategia
 infrastrutturale, non il funzionamento del prodotto. Lo storage live resta

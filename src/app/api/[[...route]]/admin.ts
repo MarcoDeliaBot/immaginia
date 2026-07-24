@@ -38,6 +38,10 @@ import {
 } from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
 import { getProductKpis } from "@/lib/server/product-kpis";
+import {
+  attachProjectsToUsers,
+  getAdminProjectCatalog,
+} from "@/lib/server/admin-project-catalog";
 
 type AuthEnvelope = { token?: { id?: string } };
 const authUserId = (auth: unknown): string | undefined =>
@@ -940,7 +944,7 @@ const app = new Hono()
     };
 
     if (section === "users") {
-      const [list, perDay] = await Promise.all([
+      const [list, perDay, projectList] = await Promise.all([
         rows(sql`
           SELECT u."id", u."name", u."email",
                  to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
@@ -960,6 +964,7 @@ const app = new Hono()
           WHERE "createdAt" > now() - interval '30 days'
           GROUP BY 1 ORDER BY 1
         `),
+        getAdminProjectCatalog(),
       ]);
       // fallback pre-migrazione (senza createdAt/role)
       const listSafe = list.length
@@ -974,11 +979,15 @@ const app = new Hono()
             ORDER BY "projects" DESC
             LIMIT 200
           `);
-      return c.json({ ok: true, list: listSafe, perDay });
+      return c.json({
+        ok: true,
+        list: attachProjectsToUsers(listSafe, projectList),
+        perDay,
+      });
     }
 
     if (section === "projects") {
-      const [perDay, formats, topUsers, latest] = await Promise.all([
+      const [perDay, formats, topUsers, latest, catalog] = await Promise.all([
         rows(sql`
           SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
                  count(*)::int AS "n"
@@ -1009,8 +1018,9 @@ const app = new Hono()
           ORDER BY p."createdAt" DESC
           LIMIT 15
         `),
+        getAdminProjectCatalog(),
       ]);
-      return c.json({ ok: true, perDay, formats, topUsers, latest });
+      return c.json({ ok: true, perDay, formats, topUsers, latest, catalog });
     }
 
     if (section === "feedback") {
