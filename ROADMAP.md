@@ -35,6 +35,11 @@ subito sotto. Il lavoro è stato verificato sul build di produzione con
 telemetria E2E, audit WCAG e Mobile Recovery **100/100**, tutti verdi e senza
 flaky.
 
+**Pubblicazione verificata:** il blocco applicativo `bfd0057` è su `main`,
+la GitHub Action Quality `30088446020` è verde e Vercel serve la release
+`2026.07.24-2`; `/api/health` risponde `ok` con database `ok`. La roadmap
+pubblica contiene la stessa versione e il ranking `beauty-v1.0`.
+
 | # | Lavoro | Stato verificato |
 |---:|---|---|
 | 1 | Patch Auth.js | ✅ `@auth/core` 0.41.3, adapter 1.11.3, NextAuth beta.32; audit runtime **0 vulnerabilità** |

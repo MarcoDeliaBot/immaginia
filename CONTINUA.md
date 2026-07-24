@@ -78,9 +78,11 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-2**. Dopo il push:
-attendere Quality e Vercel, poi verificare versione, revisione, health/DB,
-storage status e contenuto della pagina pubblica.
+la route pubblica `/roadmap` sono allineati a **2026.07.24-2**. Verifica
+post-push completata: Quality `30088446020` verde, Vercel sulla revisione
+applicativa `bfd0057`, health e database `ok`, pagina pubblica con versione e
+`beauty-v1.0`. Lo storage risponde correttamente ma resta `configured:false`
+esclusivamente perché manca `STORAGE_SECRET_KEY`, come dichiarato nella guida.
 
 ## 🔎 RIAUDIT STORICO 24/7 — fotografia prima del blocco 1–10
 

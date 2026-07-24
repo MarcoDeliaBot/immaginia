@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Release 2026.07.24-2 verificata in produzione: Quality verde, applicazione e database operativi",
   "Autenticazione aggiornata e audit delle dipendenze runtime a zero vulnerabilità",
   "Telemetria prodotto privacy-first: sessioni, impression, aperture, creazioni, remix, pubblicazioni, errori e prestazioni",
   "Nuovo feed Scopri beauty-v1.0: utilità, conversazione, interesse reale, freschezza e varietà degli autori",
