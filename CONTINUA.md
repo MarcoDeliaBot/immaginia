@@ -76,6 +76,20 @@ portali al completamento». Fatti tutti e cinque, ognuno con prove.
 In `/admin`, pulsante **"Esegui la migrazione"** (nuovo, 24/7): `tables` deve
 contenere `abuse_review`, `public_design.canvasSignals` e `quest_notice`.
 
+**Il pulsante migrazione era inutilizzabile proprio per il proprietario
+(segnalato da Marco 24/7):** chi entra in `/admin` con la SESSIONE non ha
+nessuna chiave in memoria (`key = ""`), e la schermata che la chiede compare
+soltanto a chi NON è autenticato — quindi il pulsante rispondeva sempre
+"chiave non valida" senza offrire un modo per fornirla. Ora il riquadro chiede
+la chiave lì dentro, spiega dove trovarla (Vercel → Environment Variables) e
+la ricorda in localStorage quando funziona. Senza chiave non chiama nemmeno
+l'API: chiede prima.
+
+Perché la migrate pretende comunque la chiave e non basta essere superuser: è
+il percorso di **bootstrap**, deve funzionare anche a database vuoto quando
+nessun ruolo esiste ancora, quindi non può fidarsi di un ruolo letto dal
+database. Il confine resta dov'era.
+
 **Diagnostica R2 fuorviante (segnalata da Marco 24/7):** il pannello mostrava
 `STORAGE_PUBLIC_URL` in rosso accanto a "mancano chiavi indispensabili", ma è
 **facoltativa** (`isStorageConfigured` richiede solo endpoint, bucket,

@@ -154,6 +154,12 @@ sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
 `tables` deve contenere `abuse_review`, `public_design.canvasSignals` e
 `quest_notice`.
 
+> ⚠️ **Il pulsante era inutilizzabile da sessione (24/7):** chi entra come
+> superuser non ha la chiave in memoria e il pannello non offriva alcun modo
+> per inserirla. Ora il riquadro la chiede, dice dove trovarla e la ricorda.
+> La migrate continua a pretendere `ADMIN_SETUP_KEY` perché è il percorso di
+> bootstrap: deve funzionare anche a database vuoto.
+>
 > ⚠️ **Diagnostica R2 (24/7):** `STORAGE_PUBLIC_URL` compariva in rosso fra le
 > "chiavi indispensabili" pur essendo facoltativa: sembravano mancare due
 > bloccanti invece di una. Ora la rotta distingue obbligatorie e facoltative e

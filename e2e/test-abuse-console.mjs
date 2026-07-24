@@ -194,6 +194,53 @@ try {
       `elenca la tabella ${table} così si verifica a colpo d'occhio`,
     );
   }
+  // ── Chi entra dalla SESSIONE non ha la chiave: il riquadro deve chiederla,
+  // non lasciare il proprietario davanti a un pulsante che non funziona. ──
+  const sessionPage = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
+  const sessionMigrateCalls = [];
+  await sessionPage.route("**/api/admin/**", async (route) => {
+    const url = new URL(route.request().url());
+    const header = route.request().headers()["x-admin-key"] ?? null;
+    const json = (body, status = 200) =>
+      route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+    if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
+    if (url.pathname.endsWith("/migrate")) {
+      sessionMigrateCalls.push(header);
+      if (header !== ADMIN_KEY) return json({ error: "Unauthorized" }, 401);
+      return json({ ok: true, tables: ["abuse_review", "quest_notice"] });
+    }
+    if (url.pathname.endsWith("/abuse")) return json(queueWith([], { suspect: 0, watch: 0, reviewed: 0 }));
+    if (url.pathname.endsWith("/stats")) return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
+    return json({ ok: true, data: [] });
+  });
+  await sessionPage.goto("http://localhost:3000/admin", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await sessionPage.waitForSelector('[data-testid="admin-migrate"]', { timeout: 20_000 });
+  await sessionPage.click('[data-testid="migrate-run"]');
+  await sessionPage.waitForSelector('[data-testid="migrate-key-input"]', { timeout: 10_000 });
+  check(
+    sessionMigrateCalls.length === 0,
+    "senza chiave non chiama nemmeno l'API: chiede prima",
+  );
+  const askText = await sessionPage.textContent('[data-testid="migrate-result"]');
+  check(
+    askText.includes("Serve la chiave"),
+    "spiega perché serve invece di dire solo 'non autorizzato'",
+  );
+  await sessionPage.fill('[data-testid="migrate-key-input"]', ADMIN_KEY);
+  await sessionPage.click('[data-testid="migrate-with-key"]');
+  await sessionPage.waitForSelector('[data-testid="migrate-table-abuse_review"]', { timeout: 10_000 });
+  check(
+    sessionMigrateCalls.at(-1) === ADMIN_KEY,
+    "la chiave digitata nel riquadro arriva nell'intestazione",
+  );
+  const saved = await sessionPage.evaluate(() =>
+    localStorage.getItem("immaginia.adminKey"),
+  );
+  check(saved === ADMIN_KEY, "la chiave che funziona viene ricordata");
+  await sessionPage.close();
 } catch (error) {
   fail(`eccezione: ${error?.message || error}`);
 }
