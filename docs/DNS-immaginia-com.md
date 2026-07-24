@@ -34,7 +34,7 @@ Plesk → il dominio `immaginia.com` → riquadro **Hosting e DNS** → **DNS**
 |---|---|
 | Tipo | **A** |
 | Nome host | `immaginia.com.` (o lascia vuoto / `@` — è il dominio radice) |
-| Indirizzo IP | **`76.76.21.21`** |
+| Indirizzo IP | **`216.198.79.1`** (valore attuale in produzione, verificato 24/7; il vecchio `76.76.21.21` resta valido ma non è quello in uso) |
 
 > `76.76.21.21` è l'IP anycast di Vercel per gli apex. Se in Plesk esiste
 > già un record **A** per `immaginia.com` che punta altrove, **modificalo**
@@ -63,13 +63,65 @@ Plesk → il dominio `immaginia.com` → riquadro **Hosting e DNS** → **DNS**
   certificato **HTTPS** (Let's Encrypt): non devi fare nulla lato SSL.
 - Prova: apri `https://immaginia.com` e `https://www.immaginia.com`.
 
+## ⚠️ DOVE VIVE DAVVERO IL DNS (verificato il 24-25/7)
+
+**Il DNS autoritativo di `immaginia.com` è su ServerPlan, NON su Plesk.**
+
+I nameserver che il mondo interroga sono:
+
+```
+NS1.DNS4USERVER.COM · NS2.DNS4USERVER.COM · NS3.DNS4USERVER.COM
+```
+
+La zona DNS visibile in **Plesk dichiara altri nameserver**
+(`ns1/ns2.v02mup-primosugoogl.sphostserver.com`): è una **copia locale non
+autoritativa**. Ci si può scrivere qualunque cosa — **nessuno la legge**. È
+esattamente ciò che dice l'avviso arancione di Plesk («il nome di dominio non
+risolve o risolve a un indirizzo IP diverso»).
+
+Verifica fatta il 24/7 interrogando 8.8.8.8 e 1.1.1.1: nella zona pubblica
+**non esiste alcun record TXT** — né la verifica Google, né l'SPF, né il DKIM,
+benché in Plesk ci siano tutti.
+
+| Record | In Plesk | Nel DNS pubblico (ServerPlan) |
+|---|---|---|
+| A apex → Vercel | ✅ | ✅ `216.198.79.1` |
+| CNAME www → Vercel | ✅ | ✅ `2e1a144b4912de90.vercel-dns-017.com` |
+| MX → mail | ✅ | ✅ (`mail.immaginia.com` → `77.39.213.118`) |
+| TXT verifica Google | ✅ | ❌ assente |
+| TXT SPF | ✅ | ❌ **assente** |
+| TXT DKIM | ✅ | ❌ **assente** |
+
+### Dove si modifica per davvero
+
+ServerPlan → **I tuoi prodotti → Mantenimento Dominio → `immaginia.com`** →
+pulsante **`⚙ Pannello DNS`** in alto a destra.
+
+> 🛑 **Non usare "Modifica i DNS"** nella scheda *Gestione DNS*: quel pulsante
+> cambia i **nameserver**, cioè sposta l'intera zona altrove — spegne sito e
+> posta insieme. Serve il **Pannello DNS**, che modifica i record dentro la
+> zona esistente.
+
+### SPF e DKIM mancano nella zona pubblica
+
+Non è un dettaglio estetico: senza SPF e DKIM pubblicati, le email inviate da
+`@immaginia.com` non hanno nulla che ne dimostri l'autenticità e Gmail/Outlook
+le trattano con sospetto. Il server di posta funziona; è la reputazione che non
+regge. Da copiare nel Pannello DNS di ServerPlan, prendendo i valori esatti da
+Plesk:
+
+```
+TXT   @                    v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com -all
+TXT   default._domainkey   v=DKIM1; p=… (il valore lungo, per intero)
+```
+
 ## Passo 3-bis — Verifica Google Search Console (record TXT)
 
 > Marco, 24/7. Search Console chiede di dimostrare che il dominio è tuo. Il
 > metodo **TXT sul DNS** verifica l'INTERO dominio (property "Dominio"), quindi
 > vale anche per i sottodomini: è il migliore dei metodi disponibili.
 
-In Plesk → `immaginia.com` → **Hosting e DNS** → **DNS** → **Aggiungi record**:
+**Nel Pannello DNS di ServerPlan** (vedi sopra: in Plesk non servirebbe a nulla):
 
 | Campo | Valore |
 |---|---|
