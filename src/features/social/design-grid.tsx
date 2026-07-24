@@ -9,9 +9,14 @@
 
 import Link from "next/link";
 import { Flame, Heart, Sparkles } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import {
+  trackDesignImpression,
+  trackProductEvent,
+} from "@/lib/product-analytics";
 
 export interface PublicDesign {
   id: string;
@@ -31,6 +36,10 @@ export interface PublicDesign {
   /** Hashtag S4 (dettaglio): tag dell'autore + se è il mio design */
   tags?: string[] | null;
   mine?: boolean;
+  rankingVersion?: string;
+  rankingPosition?: number;
+  rankingScore?: number;
+  feedRequestId?: string;
 }
 
 const rankMedal = (rank: number): string =>
@@ -41,18 +50,65 @@ const DesignCard = ({
   showAuthor,
   onToggleLike,
   rank,
+  analyticsSource,
 }: {
   d: PublicDesign;
   showAuthor?: boolean;
   onToggleLike?: (projectId: string, liked: boolean) => void;
   /** posizione in classifica (1-based); presente solo nella tab Classifica */
   rank?: number;
+  analyticsSource?: string;
 }) => {
   const { t } = useI18n();
+  const cardRef = useRef<HTMLDivElement>(null);
   const ratio = d.width && d.height ? d.width / d.height : 3 / 4;
   const weekLikes = d.weekLikes ?? 0;
+  const position = d.rankingPosition ?? rank;
+  const rankingVersion =
+    d.rankingVersion ?? (rank !== undefined ? "weekly-v1" : undefined);
+  useEffect(() => {
+    const node = cardRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting || entry.intersectionRatio < 0.5) return;
+        trackDesignImpression({
+          name: "gallery_impression",
+          entityType: "design",
+          entityId: d.id,
+          source: analyticsSource ?? "design-grid",
+          rankingVersion,
+          position,
+          properties: { feedRequestId: d.feedRequestId ?? null },
+        });
+        observer.disconnect();
+      },
+      { threshold: [0.5] },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [
+    analyticsSource,
+    d.feedRequestId,
+    d.id,
+    position,
+    rankingVersion,
+  ]);
+
+  const trackOpen = () =>
+    trackProductEvent({
+      name: "design_open",
+      entityType: "design",
+      entityId: d.id,
+      source: analyticsSource ?? "design-grid",
+      rankingVersion,
+      position,
+      properties: { feedRequestId: d.feedRequestId ?? null },
+    });
+
   return (
     <div
+      ref={cardRef}
       data-testid="public-design"
       className="relative mb-3 break-inside-avoid rounded-2xl border bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow sm:mb-4"
     >
@@ -82,6 +138,7 @@ const DesignCard = ({
       <Link
         href={`/d/${d.id}`}
         data-testid="design-open"
+        onClick={trackOpen}
         className="block w-full bg-slate-50 flex items-center justify-center overflow-hidden"
       >
         {d.thumbnailUrl ? (
@@ -107,7 +164,11 @@ const DesignCard = ({
       </Link>
       <div className="p-3 space-y-2">
         <Link href={`/d/${d.id}`}>
-          <p className="text-[14px] font-medium text-slate-800 truncate hover:text-primary transition" title={d.title}>
+          <p
+            onClick={trackOpen}
+            className="text-[14px] font-medium text-slate-800 truncate hover:text-primary transition"
+            title={d.title}
+          >
             {d.title}
           </p>
         </Link>
@@ -179,12 +240,14 @@ export const DesignGrid = ({
   showAuthor,
   onToggleLike,
   ranked,
+  analyticsSource,
 }: {
   designs: PublicDesign[];
   showAuthor?: boolean;
   onToggleLike?: (projectId: string, liked: boolean) => void;
   /** Classifica: mostra il numero di posizione su ogni card (ordine array) */
   ranked?: boolean;
+  analyticsSource?: string;
 }) => {
   return (
     <div
@@ -198,6 +261,7 @@ export const DesignGrid = ({
           showAuthor={showAuthor}
           onToggleLike={onToggleLike}
           rank={ranked ? i + 1 : undefined}
+          analyticsSource={analyticsSource}
         />
       ))}
     </div>

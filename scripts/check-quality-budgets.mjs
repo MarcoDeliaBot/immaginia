@@ -1,0 +1,111 @@
+import { gzipSync } from "node:zlib";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const failures = [];
+const report = [];
+
+const check = (label, actual, maximum, unit = "") => {
+  const ok = actual <= maximum;
+  report.push(`${ok ? "PASS" : "FAIL"} · ${label}: ${actual}${unit} / ${maximum}${unit}`);
+  if (!ok) failures.push(label);
+};
+
+const walk = (directory) =>
+  readdirSync(directory)
+    .flatMap((entry) => {
+      const absolute = path.join(directory, entry);
+      return statSync(absolute).isDirectory() ? walk(absolute) : [absolute];
+    });
+
+const sourceFiles = walk(path.join(root, "src")).filter((file) =>
+  /\.(ts|tsx)$/.test(file),
+);
+const source = sourceFiles.map((file) => readFileSync(file, "utf8")).join("\n");
+const count = (pattern) => source.match(pattern)?.length ?? 0;
+const lines = (relativePath) =>
+  readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
+
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 290);
+check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
+check("disabilitazioni ESLint", count(/eslint-disable/g), 48);
+check(
+  "dimensione use-editor.ts",
+  lines("src/features/editor/hooks/use-editor.ts"),
+  3_725,
+  " righe",
+);
+check(
+  "dimensione API social.ts",
+  lines("src/app/api/[[...route]]/social.ts"),
+  1_750,
+  " righe",
+);
+check(
+  "dimensione API admin.ts",
+  lines("src/app/api/[[...route]]/admin.ts"),
+  1_500,
+  " righe",
+);
+
+const projectsApi = readFileSync(
+  path.join(root, "src/app/api/[[...route]]/projects.ts"),
+  "utf8",
+);
+const dashboardList = projectsApi.slice(
+  projectsApi.indexOf('projects.get("/",'),
+  projectsApi.indexOf('projects.get("/:id/thumbnail"'),
+);
+if (/\.select\(\s*\)/.test(dashboardList)) {
+  failures.push("payload lista progetti");
+  report.push("FAIL · payload lista progetti: select completa rilevata");
+} else {
+  report.push("PASS · payload lista progetti: selezione esplicita e leggera");
+}
+
+const manifestPath = path.join(
+  root,
+  ".next/server/app/editor/[projectId]/page_client-reference-manifest.js",
+);
+if (!existsSync(manifestPath)) {
+  failures.push("manifest prestazioni");
+  report.push("FAIL · manifest prestazioni: eseguire `npm run build` prima del budget");
+} else {
+  const manifestText = readFileSync(manifestPath, "utf8");
+  const marker = '["/editor/[projectId]/page"]=';
+  const markerIndex = manifestText.indexOf(marker);
+  if (markerIndex < 0) {
+    failures.push("manifest editor");
+    report.push("FAIL · manifest editor non riconosciuto");
+  } else {
+    const manifest = JSON.parse(
+      manifestText.slice(markerIndex + marker.length),
+    );
+    const chunks = [
+      ...new Set(
+        Object.values(manifest.clientModules).flatMap(
+          (module) => module.chunks ?? [],
+        ),
+      ),
+    ];
+    let rawBytes = 0;
+    let gzipBytes = 0;
+    for (const chunk of chunks) {
+      const chunkPath = path.join(root, ".next", chunk);
+      if (!existsSync(chunkPath)) continue;
+      const bytes = readFileSync(chunkPath);
+      rawBytes += bytes.length;
+      gzipBytes += gzipSync(bytes).length;
+    }
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_400_000, " B");
+    check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
+  }
+}
+
+console.log(report.join("\n"));
+if (failures.length) {
+  console.error(`\nBudget superati: ${failures.join(", ")}`);
+  process.exit(1);
+}
+console.log("\nBudget di qualità e prestazioni rispettati.");

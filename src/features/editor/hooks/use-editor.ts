@@ -660,7 +660,7 @@ const buildEditor = ({
 
     if (!center) return;
 
-    // @ts-ignore
+    // @ts-expect-error
     canvas._centerObject(object, center);
   };
 
@@ -1451,7 +1451,6 @@ const buildEditor = ({
               fontSize: Math.max(8, Math.round(height * 0.74)),
               fontFamily: FONT_FAMILY,
               fill: b.color,
-              // @ts-ignore — richiesto dal loader JSON
               styles: {},
             } as any);
             (tb as any).label = b.text.slice(0, 24) || `Testo ${i + 1}`;
@@ -1988,7 +1987,6 @@ const buildEditor = ({
             fontSize: Math.max(8, Math.round(height * 0.74)),
             fontFamily: FONT_FAMILY,
             fill: b.color,
-            // @ts-ignore — richiesto dal loader JSON
             styles: {},
           } as any);
           (tb as any).label = b.text.slice(0, 24) || `Testo ${i + 1}`;
@@ -2092,7 +2090,7 @@ const buildEditor = ({
     changeFontSize: (value: number) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, fontSize exists.
           object.set({ fontSize: value });
         }
@@ -2106,7 +2104,7 @@ const buildEditor = ({
         return FONT_SIZE;
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, fontSize exists.
       const value = selectedObject.get("fontSize") || FONT_SIZE;
 
@@ -2115,7 +2113,7 @@ const buildEditor = ({
     changeTextAlign: (value: string) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, textAlign exists.
           object.set({ textAlign: value });
         }
@@ -2129,7 +2127,7 @@ const buildEditor = ({
         return "left";
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, textAlign exists.
       const value = selectedObject.get("textAlign") || "left";
 
@@ -2138,7 +2136,7 @@ const buildEditor = ({
     changeFontUnderline: (value: boolean) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, underline exists.
           object.set({ underline: value });
         }
@@ -2152,7 +2150,7 @@ const buildEditor = ({
         return false;
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, underline exists.
       const value = selectedObject.get("underline") || false;
 
@@ -2161,7 +2159,7 @@ const buildEditor = ({
     changeFontLinethrough: (value: boolean) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, linethrough exists.
           object.set({ linethrough: value });
         }
@@ -2175,7 +2173,7 @@ const buildEditor = ({
         return false;
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, linethrough exists.
       const value = selectedObject.get("linethrough") || false;
 
@@ -2184,7 +2182,7 @@ const buildEditor = ({
     changeFontStyle: (value: string) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, fontStyle exists.
           object.set({ fontStyle: value });
         }
@@ -2198,7 +2196,7 @@ const buildEditor = ({
         return "normal";
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, fontStyle exists.
       const value = selectedObject.get("fontStyle") || "normal";
 
@@ -2207,7 +2205,7 @@ const buildEditor = ({
     changeFontWeight: (value: number) => {
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, fontWeight exists.
           object.set({ fontWeight: value });
         }
@@ -2307,7 +2305,7 @@ const buildEditor = ({
       setFontFamily(value);
       canvas.getActiveObjects().forEach((object) => {
         if (isTextType(object.type)) {
-          // @ts-ignore
+          // @ts-expect-error
           // Faulty TS library, fontFamily exists.
           object.set({ fontFamily: value });
         }
@@ -3350,7 +3348,7 @@ const buildEditor = ({
         return FONT_WEIGHT;
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, fontWeight exists.
       const value = selectedObject.get("fontWeight") || FONT_WEIGHT;
 
@@ -3363,7 +3361,7 @@ const buildEditor = ({
         return fontFamily;
       }
 
-      // @ts-ignore
+      // @ts-expect-error
       // Faulty TS library, fontFamily exists.
       const value = selectedObject.get("fontFamily") || fontFamily;
 

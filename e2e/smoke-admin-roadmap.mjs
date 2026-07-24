@@ -3,10 +3,11 @@
 // Testiamo: render autorizzato, promozione (PATCH roadmapPublic+roadmapStatus),
 // comparsa del select stato e cambio stato (PATCH roadmapStatus).
 import { chromium } from "playwright";
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 
 const errors = [];
 const patches = [];
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
 const noise = (s) => /Failed to load resource|ERR_TUNNEL|401|403|net::/.test(s);
 p.on("console", (m) => { if (m.type() === "error" && !noise(m.text())) errors.push(m.text()); });
@@ -49,7 +50,7 @@ try {
     return route.fulfill({ json: { data: ticket, messages: [] } });
   });
 
-  await p.goto("http://localhost:3001/admin/tickets", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/admin/tickets`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForSelector('[data-testid="admin-ticket-row"]', { timeout: 20000 });
   check(true, "coda autorizzata e ticket in lista");
 

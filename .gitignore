@@ -43,6 +43,7 @@ build.log
 
 # Artefatti di test e2e (screenshot di prova + script scratch)
 e2e/out-*.png
+e2e/_*.png
 e2e/_*.mjs
 
 # Modello rimozione sfondo BiRefNet 512 browser-ready (~98.5MB fp16):

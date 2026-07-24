@@ -9,6 +9,7 @@ import { Modals } from "@/components/modals";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
+import { ProductAnalytics } from "@/components/product-analytics";
 
 import "./fonts.css";
 import "./globals.css";
@@ -78,7 +79,8 @@ export default async function RootLayout({
             {children}
           </Providers>
           <ServiceWorkerRegister />
-          <Analytics />
+          <ProductAnalytics />
+          {process.env.VERCEL ? <Analytics /> : null}
         </body>
       </html>
     </SessionProvider>

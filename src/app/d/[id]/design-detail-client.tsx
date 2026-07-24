@@ -143,7 +143,11 @@ export function DesignDetailClient({
       d ? { ...d, liked: !was, likeCount: Math.max(0, (d.likeCount ?? 0) + (was ? -1 : 1)) } : d,
     );
     try {
-      const res = await toggleLikeRequest(design.projectId, was);
+      const res = await toggleLikeRequest(design.projectId, was, {
+        source: "design-detail",
+        rankingVersion: design.rankingVersion,
+        position: design.rankingPosition,
+      });
       setDesign((d) => (d ? { ...d, liked: res.liked, likeCount: res.likeCount } : d));
     } catch (e: any) {
       setDesign((d) =>

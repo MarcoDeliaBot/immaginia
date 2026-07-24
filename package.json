@@ -19,9 +19,16 @@
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run test:patch-guard && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build",
+    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build && npm run test:budgets",
+    "audit:runtime": "npm audit --omit=dev --audit-level=high",
+    "test:unit": "tsx --test tests/*.test.ts",
+    "test:coverage": "c8 --all --include=src/lib/social-ranking.ts --check-coverage --lines=95 --functions=85 --branches=85 --reporter=text --reporter=json-summary tsx --test tests/*.test.ts",
+    "test:budgets": "node scripts/check-quality-budgets.mjs",
     "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs e2e/test-roadmap.mjs e2e/test-mobile-recovery.mjs",
     "test:e2e:mobile": "node e2e/test-mobile-recovery.mjs",
+    "test:e2e:smoke": "node e2e/run.mjs e2e/smoke-admin-roadmap.mjs e2e/smoke-bg-layer.mjs e2e/smoke-buttons.mjs e2e/smoke-csp.mjs e2e/smoke-editor-split.mjs e2e/smoke-elem-menu.mjs e2e/smoke-export.mjs e2e/smoke-new-fonts.mjs e2e/smoke-project-colors.mjs e2e/smoke-split2.mjs",
+    "test:e2e:product": "node e2e/test-product-analytics.mjs",
+    "test:e2e:a11y": "node e2e/test-accessibility.mjs",
     "test:e2e:legal": "node e2e/test-legal.mjs",
     "test:e2e:security": "node e2e/test-security.mjs",
     "test:patch-guard": "tsx e2e/test-patch-guard.ts",
@@ -56,8 +63,8 @@
     "test:e2e:shapes": "node e2e/test-shapes.mjs"
   },
   "dependencies": {
-    "@auth/core": "0.41.2",
-    "@auth/drizzle-adapter": "1.11.1",
+    "@auth/core": "0.41.3",
+    "@auth/drizzle-adapter": "1.11.3",
     "@aws-sdk/client-s3": "^3.1094.0",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",
@@ -233,7 +240,7 @@
     "lucide-react": "^0.399.0",
     "material-colors": "^1.2.6",
     "next": "15.5.21",
-    "next-auth": "5.0.0-beta.31",
+    "next-auth": "5.0.0-beta.32",
     "next-themes": "^0.3.0",
     "nodemailer": "9.0.3",
     "nspell": "^2.1.5",
@@ -258,6 +265,7 @@
     "zustand": "^4.5.4"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.12.1",
     "@ffmpeg/core": "^0.12.10",
     "@tesseract.js-data/eng": "^1.0.0",
     "@tesseract.js-data/ita": "^1.0.0",
@@ -271,6 +279,7 @@
     "@types/react-color": "^3.0.12",
     "@types/react-dom": "^18",
     "an-array-of-italian-words": "^1.2.0",
+    "c8": "12.0.0",
     "dictionary-en": "^4.0.0",
     "dotenv": "^16.4.5",
     "drizzle-kit": "0.31.10",
@@ -280,6 +289,7 @@
     "playwright": "1.61.1",
     "postcss": "8.5.20",
     "tailwindcss": "^3.4.1",
+    "tsx": "4.23.1",
     "typescript": "^5"
   }
 }

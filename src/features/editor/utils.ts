@@ -92,14 +92,14 @@ export const createFilter = (value: string) => {
       effect = new fabric.Image.filters.Grayscale();
       break;
     case "polaroid":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Polaroid();
       break;
     case "sepia":
       effect = new fabric.Image.filters.Sepia();
       break;
     case "kodachrome":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Kodachrome();
       break;
     case "contrast":
@@ -109,15 +109,15 @@ export const createFilter = (value: string) => {
       effect = new fabric.Image.filters.Brightness({ brightness: 0.8 });
       break;
     case "brownie":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Brownie();
       break;
     case "vintage":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Vintage();
       break;
     case "technicolor":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Technicolor();
       break;
     case "pixelate":
@@ -140,18 +140,18 @@ export const createFilter = (value: string) => {
       });
       break;
     case "removecolor":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.RemoveColor({
         threshold: 0.2,
         distance: 0.5
       });
       break;
     case "blacknwhite":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.BlackWhite();
       break;
     case "vibrance":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Vibrance({ 
         vibrance: 1,
       });
@@ -171,7 +171,7 @@ export const createFilter = (value: string) => {
       effect = new fabric.Image.filters.Resize();
       break;
     case "gamma":
-      // @ts-ignore
+      // @ts-expect-error
       effect = new fabric.Image.filters.Gamma({
         gamma: [1, 0.5, 2.1]
       });
@@ -183,24 +183,18 @@ export const createFilter = (value: string) => {
       break;
     // Duotone (#66): bianco/nero + tinta colore — palette Immaginia
     case "duotone-viola":
-      // @ts-ignore
       return [
         new fabric.Image.filters.Grayscale(),
-        // @ts-ignore
         new fabric.Image.filters.BlendColor({ color: "#7C3AED", mode: "tint", alpha: 0.75 }),
       ];
     case "duotone-fucsia":
-      // @ts-ignore
       return [
         new fabric.Image.filters.Grayscale(),
-        // @ts-ignore
         new fabric.Image.filters.BlendColor({ color: "#C026D3", mode: "tint", alpha: 0.75 }),
       ];
     case "duotone-oro":
-      // @ts-ignore
       return [
         new fabric.Image.filters.Grayscale(),
-        // @ts-ignore
         new fabric.Image.filters.BlendColor({ color: "#FFB13D", mode: "tint", alpha: 0.8 }),
       ];
     default:

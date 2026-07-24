@@ -539,3 +539,33 @@ export const projectCommandQueue = pgTable("project_command_queue", {
   ),
   index("project_command_token_idx").on(table.tokenId, table.createdAt),
 ]);
+
+// Telemetria prodotto privacy-first (24/7): nessun IP, email o contenuto del
+// canvas. Conserva soltanto eventi allowlist, identità pseudonime/sessione,
+// posizione/versione del ranking e proprietà numeriche o categoriche limitate.
+// È la base misurabile per attivazione, retention e qualità del feed.
+export const productEvents = pgTable("product_event", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  userId: text("userId"),
+  anonymousId: text("anonymousId"),
+  sessionId: text("sessionId").notNull(),
+  name: text("name").notNull(),
+  entityType: text("entityType"),
+  entityId: text("entityId"),
+  source: text("source"),
+  rankingVersion: text("rankingVersion"),
+  position: integer("position"),
+  properties: text("properties"),
+  occurredAt: timestamp("occurredAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  index("product_event_name_time_idx").on(table.name, table.occurredAt),
+  index("product_event_user_time_idx").on(table.userId, table.occurredAt),
+  index("product_event_anon_time_idx").on(table.anonymousId, table.occurredAt),
+  index("product_event_entity_time_idx").on(
+    table.entityType,
+    table.entityId,
+    table.occurredAt,
+  ),
+]);

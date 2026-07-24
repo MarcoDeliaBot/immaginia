@@ -1,11 +1,12 @@
 // Verifica il livello "Sfondo" nel pannello Livelli (Marco 23/7).
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
 let ok = true;
 const check = (c, l) => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
 try {
-  await p.goto("http://localhost:3001/demo", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
   // sfondo navy come nell'esempio Canva + un rettangolo VERO (non il workspace)
   await p.evaluate(() => {

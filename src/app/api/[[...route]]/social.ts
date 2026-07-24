@@ -12,6 +12,9 @@ import {
 import { projects } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { RANKING_VERSION } from "@/lib/product-events-shared";
+import { recordProductEvent } from "@/lib/server/product-events";
+import { getExploreRows } from "@/lib/server/social-explore";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IMMAGINIA SOCIAL — Fase S1 (20/7). La "vetrina": profili pubblici e galleria.
@@ -35,6 +38,39 @@ const optionalUserId = async (c: any): Promise<string | null> => {
   } catch {
     return null;
   }
+};
+
+const eventContextOf = (c: any) => {
+  const rankingVersion = c.req.header("x-immaginia-ranking-version")?.slice(0, 40);
+  const source = c.req.header("x-immaginia-source")?.slice(0, 60);
+  const rawPosition = Number(c.req.header("x-immaginia-position"));
+  return {
+    rankingVersion: rankingVersion || undefined,
+    source: source || undefined,
+    position:
+      Number.isInteger(rawPosition) && rawPosition >= 1 && rawPosition <= 500
+        ? rawPosition
+        : undefined,
+  };
+};
+
+const decorateRanked = (
+  rows: any[],
+  page: number,
+  limit: number,
+  rankingVersion: string,
+) => {
+  const feedRequestId = crypto.randomUUID();
+  return {
+    feedRequestId,
+    rankingVersion,
+    data: rows.map((row, index) => ({
+      ...row,
+      feedRequestId,
+      rankingVersion,
+      rankingPosition: (page - 1) * limit + index + 1,
+    })),
+  };
 };
 
 const safetyBetween = async (me: string | null, target: string) => {
@@ -368,8 +404,8 @@ const app = new Hono()
       z.object({
         page: z.coerce.number().min(1).default(1),
         limit: z.coerce.number().min(1).max(60).default(24),
-        // recent = Esplora (novità) · popular = Scopri (più amati)
-        sort: z.enum(["recent", "popular"]).default("recent"),
+        // quality = Scopri: qualità/uso/conversazione/CTR/freschezza + diversità
+        sort: z.enum(["recent", "popular", "quality"]).default("recent"),
         // S4: ricerca libera su titolo/autore/tag + filtro categoria + tag
         q: z.string().trim().max(80).optional(),
         kind: z
@@ -380,10 +416,6 @@ const app = new Hono()
     ),
     async (c) => {
       const { page, limit, sort, q, kind, tag } = c.req.valid("query");
-      const order =
-        sort === "popular"
-          ? sql`pd."likeCount" DESC, pd."publishedAt" DESC`
-          : sql`pd."publishedAt" DESC`;
       const conds = [];
       if (q) {
         const like = `%${q.replace(/[%_]/g, (m) => `\\${m}`)}%`;
@@ -401,28 +433,29 @@ const app = new Hono()
         ? sql`WHERE ${sql.join(conds, sql` AND `)}`
         : sql``;
       try {
-        const r: any = await db.execute(sql`
-          SELECT pd."id", pd."projectId", pd."title", pd."thumbnailUrl",
-                 pd."width", pd."height", pd."likeCount",
-                 pd."userId" AS "ownerId",
-                 u."name" AS "authorName", u."image" AS "authorImage",
-                 u."handle" AS "authorHandle"
-          FROM "public_design" pd
-          LEFT JOIN "user" u ON u."id" = pd."userId"
-          ${where}
-          ORDER BY ${order}
-          LIMIT ${limit} OFFSET ${(page - 1) * limit}
-        `);
+        const rankingVersion =
+          sort === "quality" ? RANKING_VERSION : `${sort}-v1`;
+        const r = await getExploreRows({ sort, where, page, limit });
         const me = await optionalUserId(c);
         const visible = await filterHiddenAuthors(rowsOf(r), me);
-        const data = lightThumbs(await markLiked(visible, me));
+        const ranked = decorateRanked(
+          lightThumbs(await markLiked(visible, me)),
+          page,
+          limit,
+          rankingVersion,
+        );
         return c.json({
-          data,
-          nextPage: data.length === limit ? page + 1 : null,
+          ...ranked,
+          nextPage: ranked.data.length === limit ? page + 1 : null,
         });
       } catch {
         // tabella non ancora migrata: galleria vuota, niente errore
-        return c.json({ data: [], nextPage: null });
+        return c.json({
+          data: [],
+          nextPage: null,
+          feedRequestId: crypto.randomUUID(),
+          rankingVersion: sort === "quality" ? RANKING_VERSION : `${sort}-v1`,
+        });
       }
     },
   )
@@ -620,7 +653,7 @@ const app = new Hono()
       if (!handle) return c.json({ error: "no-handle" }, 400);
 
       try {
-        await db.execute(sql`
+        const published: any = await db.execute(sql`
           INSERT INTO "public_design"
             ("id","projectId","userId","title","thumbnailUrl","json","width","height","publishedAt")
           VALUES
@@ -633,7 +666,16 @@ const app = new Hono()
             "width" = EXCLUDED."width",
             "height" = EXCLUDED."height",
             "publishedAt" = now()
+          RETURNING "id"
         `);
+        const designId = rowsOf(published)[0]?.id;
+        await recordProductEvent({
+          name: "design_publish",
+          userId: id,
+          entityType: "design",
+          entityId: designId ?? projectId,
+          source: "dashboard",
+        });
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }
@@ -683,7 +725,7 @@ const app = new Hono()
           ON CONFLICT ("userId", "projectId") DO NOTHING
         `);
         const likeCount = await recount(projectId);
-        if (owner)
+        if (owner) {
           await notify({
             userId: owner.userId,
             type: "like",
@@ -691,6 +733,14 @@ const app = new Hono()
             targetId: owner.designId,
             meta: owner.title,
           });
+          await recordProductEvent({
+            name: "design_like",
+            userId: id,
+            entityType: "design",
+            entityId: owner.designId,
+            ...eventContextOf(c),
+          });
+        }
         return c.json({ ok: true, liked: true, likeCount });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -707,11 +757,21 @@ const app = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       try {
+        const owner = await publicDesignOwner("projectId", projectId);
         await db.execute(sql`
           DELETE FROM "design_like"
           WHERE "userId" = ${id} AND "projectId" = ${projectId}
         `);
         const likeCount = await recount(projectId);
+        if (owner) {
+          await recordProductEvent({
+            name: "design_unlike",
+            userId: id,
+            entityType: "design",
+            entityId: owner.designId,
+            ...eventContextOf(c),
+          });
+        }
         return c.json({ ok: true, liked: false, likeCount });
       } catch {
         return c.json({ error: "unavailable" }, 503);
@@ -971,6 +1031,23 @@ app.post(
         sql`UPDATE "public_design" SET "useCount" = "useCount" + 1 WHERE "id" = ${id}`,
       );
       logActivity(me, "design.use", id, String(d.title ?? ""));
+      await Promise.all([
+        recordProductEvent({
+          name: "design_remix",
+          userId: me,
+          entityType: "design",
+          entityId: id,
+          source: "design-detail",
+        }),
+        recordProductEvent({
+          name: "project_create",
+          userId: me,
+          entityType: "project",
+          entityId: projectId,
+          source: "remix",
+          properties: { designId: id },
+        }),
+      ]);
       return c.json({ ok: true, projectId });
     } catch {
       return c.json({ error: "unavailable" }, 503);
@@ -1043,6 +1120,13 @@ app.post(
       `);
       const comment = { ...(rowsOf(r)[0] ?? {}), mine: true };
       logActivity(me, "comment.add", designId, text.slice(0, 60));
+      await recordProductEvent({
+        name: "design_comment",
+        userId: me,
+        entityType: "design",
+        entityId: designId,
+        source: "design-detail",
+      });
       if (owner)
         await notify({
           userId: owner.userId,

@@ -38,7 +38,7 @@ const labelFor = (o: fabric.Object): string => {
   if (typeof custom === "string" && custom.trim()) return custom.slice(0, 40);
 
   if (isText(o.type)) {
-    // @ts-ignore — i testi hanno .text
+    // @ts-expect-error — i testi hanno .text
     const txt: string = o.text ?? "";
     return txt.trim() ? txt.trim().slice(0, 26) : t("layers.type.text");
   }

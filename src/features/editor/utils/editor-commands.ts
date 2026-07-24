@@ -151,7 +151,7 @@ const centerOnWorkspace = (canvas: fabric.Canvas, object: fabric.Object) => {
   const center = workspace?.getCenterPoint();
   if (center) {
     // API interna già usata dall'editor: centra sul foglio, non sul viewport.
-    // @ts-ignore — Fabric omette _centerObject dalle definizioni pubbliche.
+    // @ts-expect-error — Fabric omette _centerObject dalle definizioni pubbliche.
     canvas._centerObject(object, center);
   }
 };

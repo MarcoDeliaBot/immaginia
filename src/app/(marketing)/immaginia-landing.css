@@ -269,7 +269,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .free-card h3 { display: flex; align-items: center; gap: 9px; }
   .free-card p { margin: 0; color: var(--muted); font-size: 15px; }
   .free-card .lnk { margin-top: auto; font-family: var(--font-display); font-weight: 500; font-size: 14px; color: var(--magia); display: inline-flex; align-items: center; gap: 6px; }
-  .price-strike { color: var(--faint); text-decoration: line-through; font-size: 13px; }
+  .price-strike { color: var(--muted); text-decoration: line-through; font-size: 13px; }
 
   /* ── template gallery ─────────────────────────────────────────── */
   #template { scroll-margin-top: 92px; }
@@ -284,7 +284,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .tpl:hover .thumb.real img { transform: scale(1.025); }
   .tpl .cap { padding: 11px 14px; font-size: 13px; color: var(--muted); background: var(--surface); font-family: var(--font-display); font-weight: 500; }
   .tpl .cap span { display: block; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tpl .cap small { display: block; margin-top: 3px; color: var(--faint); font-family: var(--font-mono); font-size: 10px; font-weight: 400; }
+  .tpl .cap small { display: block; margin-top: 3px; color: var(--muted); font-family: var(--font-mono); font-size: 10px; font-weight: 500; }
   .tpl.w { grid-column: span 1; }
 
   /* ── pricing ──────────────────────────────────────────────────── */
@@ -335,7 +335,7 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
 .tag-vs { display:inline-flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
 .tag-vs span { font-family: var(--font-mono); font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; letter-spacing:.02em; }
 .tag-vs .no { color:#C81E5B; background:#FDE8F0; text-decoration:line-through; }
-.tag-vs .si { color:#0E9F6E; background:#E6F7F0; }
+.tag-vs .si { color:#067647; background:#E6F7F0; }
 .plan.pro .pro-badge { background: var(--scintilla); color: var(--ink); font-weight:600; }
 
 .wordmark .wm-word{ display:inline; }

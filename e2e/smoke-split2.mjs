@@ -1,6 +1,7 @@
 // Verifica dopo 2ª tornata split: charts async, align/distribute estratti, nuovi font.
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
 let ok = true;
 const errs = [];
@@ -9,7 +10,7 @@ p.on("console", (m) => { if (m.type() === "error" && !noise(m.text())) errs.push
 p.on("pageerror", (e) => errs.push(String(e)));
 const check = (c, l) => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
 try {
-  await p.goto("http://localhost:3002/demo", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
 
   // 1) addChart è async e aggiunge un gruppo grafico

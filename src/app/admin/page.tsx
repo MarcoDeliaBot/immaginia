@@ -47,6 +47,7 @@ interface Stats {
   projects: number | null;
   feedback: number | null;
   activity: number | null;
+  product: number | null;
 }
 interface FeedbackRow {
   id: string;
@@ -113,7 +114,7 @@ const fmtDate = (iso: string) => {
 };
 
 // ── ANALITICA (19/7): tipi delle risposte /api/admin/analytics ──
-type Section = "users" | "projects" | "feedback" | "activity";
+type Section = "users" | "projects" | "feedback" | "activity" | "product";
 interface DayPoint {
   day: string;
   n: number;
@@ -136,6 +137,30 @@ interface ActivityDetail {
   perAction: { action: string; n: number }[];
   perDay: DayPoint[];
   topUsers: { who: string; n: number }[];
+}
+interface ProductDetail {
+  metrics: {
+    active1d?: number;
+    active7d?: number;
+    active30d?: number;
+    sessions7d?: number;
+    errors7d?: number;
+    creators30d?: number;
+    activated30d?: number;
+    d1?: number | string;
+    d7?: number | string;
+    d30?: number | string;
+  };
+  daily: DayPoint[];
+  events: { name: string; n: number }[];
+  ranking: {
+    version: string;
+    impressions: number;
+    opens: number;
+    likes: number;
+    comments: number;
+    remixes: number;
+  }[];
 }
 
 
@@ -683,6 +708,7 @@ const AdminPage = () => {
     { id: "projects", label: "Progetti", value: stats?.projects ?? null, icon: FolderKanban },
     { id: "feedback", label: "Feedback", value: stats?.feedback ?? null, icon: MessageSquareText },
     { id: "activity", label: "Azioni loggate", value: stats?.activity ?? null, icon: BarChart3 },
+    { id: "product", label: "Attivi negli ultimi 7 giorni", value: stats?.product ?? null, icon: Activity },
   ];
 
   return (
@@ -729,7 +755,7 @@ const AdminPage = () => {
         {/* contatori — CLICCABILI: aprono l'analitica (19/7) */}
         <section
           data-testid="admin-stats"
-          className="grid grid-cols-2 md:grid-cols-4 gap-3"
+          className="grid grid-cols-2 md:grid-cols-5 gap-3"
         >
           {CARDS.map(({ id, label, value, icon: Icon }) => (
             <button
@@ -923,6 +949,101 @@ const AdminPage = () => {
                           ) : (
                             <p className="text-[14px] text-muted-foreground">—</p>
                           )}
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                {openSection === "product" && (() => {
+                  const d = detail.product as ProductDetail | undefined;
+                  if (!d) return <p className="text-[15px] text-muted-foreground">Nessun dato.</p>;
+                  const m = d.metrics ?? {};
+                  const creators = Number(m.creators30d ?? 0);
+                  const activation = creators
+                    ? Math.round((Number(m.activated30d ?? 0) / creators) * 1000) / 10
+                    : 0;
+                  return (
+                    <>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">
+                          KPI prodotto
+                        </h3>
+                        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                          {[
+                            ["Attivi 1 giorno", Number(m.active1d ?? 0)],
+                            ["Attivi 7 giorni", Number(m.active7d ?? 0)],
+                            ["Attivi 30 giorni", Number(m.active30d ?? 0)],
+                            ["Sessioni 7 giorni", Number(m.sessions7d ?? 0)],
+                            ["Attivazione 30 giorni", `${activation}%`],
+                            ["Retention D1", `${Number(m.d1 ?? 0)}%`],
+                            ["Retention D7", `${Number(m.d7 ?? 0)}%`],
+                            ["Retention D30", `${Number(m.d30 ?? 0)}%`],
+                          ].map(([label, value]) => (
+                            <div key={label} className="rounded-xl border bg-slate-50 p-4">
+                              <dt className="text-[13px] text-muted-foreground">{label}</dt>
+                              <dd className="mt-1 text-[24px] font-bold tabular-nums text-slate-900">
+                                {value}
+                              </dd>
+                            </div>
+                          ))}
+                        </dl>
+                        {Number(m.errors7d ?? 0) > 0 && (
+                          <p className="mt-3 text-[14px] font-medium text-red-700">
+                            Errori client negli ultimi 7 giorni: {Number(m.errors7d)}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <h3 className="mb-3 text-[17px] font-semibold text-slate-900">
+                          Utenti attivi per giorno
+                        </h3>
+                        <DayBars data={d.daily} color="bg-violet-500" />
+                      </div>
+                      <div className="grid gap-6 lg:grid-cols-2">
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">
+                            Eventi negli ultimi 30 giorni
+                          </h3>
+                          {d.events.length ? (
+                            <HBars items={d.events.map((event) => ({ label: event.name, n: event.n }))} />
+                          ) : (
+                            <p className="text-[14px] text-muted-foreground">
+                              La raccolta è attiva: i dati si popoleranno con l&apos;uso.
+                            </p>
+                          )}
+                        </div>
+                        <div>
+                          <h3 className="mb-3 text-[17px] font-semibold text-slate-900">
+                            Funnel per versione del ranking
+                          </h3>
+                          <div className="overflow-x-auto">
+                            <table className="w-full text-[14px]">
+                              <caption className="sr-only">
+                                Impression, aperture e azioni per algoritmo
+                              </caption>
+                              <thead>
+                                <tr className="border-b text-left text-[13px] text-muted-foreground">
+                                  <th scope="col" className="py-2 pr-3">Versione</th>
+                                  <th scope="col" className="py-2 pr-3">Impr.</th>
+                                  <th scope="col" className="py-2 pr-3">Apre</th>
+                                  <th scope="col" className="py-2">Azioni</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {d.ranking.map((row) => (
+                                  <tr key={row.version} className="border-b last:border-0">
+                                    <th scope="row" className="py-2 pr-3 font-medium">{row.version}</th>
+                                    <td className="py-2 pr-3 tabular-nums">{row.impressions}</td>
+                                    <td className="py-2 pr-3 tabular-nums">{row.opens}</td>
+                                    <td className="py-2 tabular-nums">
+                                      {row.likes + row.comments + row.remixes}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
                         </div>
                       </div>
                     </>

@@ -10,6 +10,7 @@ import { downloadFile, sanitizeFilename } from "@/features/editor/utils";
 import { isGuide } from "@/features/editor/utils/grid-guides";
 import type { PageState } from "@/features/editor/utils/pages";
 import { logClientActivity } from "@/lib/activity-client";
+import { trackProductEvent } from "@/lib/product-analytics";
 
 export interface ExporterCtx {
   canvas: fabric.Canvas;
@@ -30,6 +31,13 @@ export interface Exporters {
 
 export const createExporters = (ctx: ExporterCtx): Exporters => {
   const { canvas, getWorkspace, autoZoom, pagesRef, activePageIdRef } = ctx;
+  const trackExport = (format: string) =>
+    trackProductEvent({
+      name: "project_export",
+      entityType: "project",
+      source: "editor",
+      properties: { format, pages: pagesRef.current.length },
+    });
 
   const generateSaveOptions = (multiplier = 1) => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
@@ -83,6 +91,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
 
     downloadFile(dataUrl, "png", filename);
     logClientActivity("export.png");
+    trackExport("png");
     autoZoom();
   };
 
@@ -107,6 +116,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     downloadFile(dataUrl, "svg", filename);
     logClientActivity("export.svg");
+    trackExport("svg");
   };
 
   // PNG con sfondo TRASPARENTE (#65) — anche questo Pro da Canva, gratis qui
@@ -127,6 +137,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     // scaricandoli entrambi, il browser li confonde con un "(1)" finale
     downloadFile(dataUrl, "png", `${sanitizeFilename(filename)}-trasparente`);
     logClientActivity("export.png-transparent");
+    trackExport("png-transparent");
     autoZoom();
   };
 
@@ -138,6 +149,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
 
     downloadFile(dataUrl, "jpg", filename);
     logClientActivity("export.jpg");
+    trackExport("jpg");
     autoZoom();
   };
 
@@ -169,6 +181,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     const base = sanitizeFilename(filename);
     pdf.save(`${variant === "stampa" ? `${base}-stampa` : base}.pdf`);
     logClientActivity("export.pdf", undefined, variant);
+    trackExport(variant === "stampa" ? "pdf-print" : "pdf");
 
     autoZoom();
   };
@@ -189,6 +202,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       fileName: `${sanitizeFilename(filename)}.pptx`,
     });
     logClientActivity("export.pptx");
+    trackExport("pptx");
   };
 
   return { savePng, saveSvg, savePngTransparent, saveJpg, savePdf, savePptx };

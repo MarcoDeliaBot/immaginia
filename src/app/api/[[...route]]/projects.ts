@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { Hono } from "hono";
-import { eq, and, desc, asc, isNull, isNotNull } from "drizzle-orm";
+import { eq, and, desc, asc, isNull, isNotNull, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
@@ -9,6 +9,7 @@ import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 import { getStorage } from "@/lib/storage";
+import { recordProductEvent } from "@/lib/server/product-events";
 
 // Miniatura → STORAGE A OGGETTI (Marco 23/7, taglio egress Neon). Se lo storage
 // è configurato e arriva una miniatura base64, la carichiamo su R2 e nel DB
@@ -240,6 +241,14 @@ const app = new Hono()
       const id = inserted[0]?.id;
       if (!id) return c.json({ error: "unavailable" }, 503);
       logActivity(userId, "template.use", templateId, src.name);
+      await recordProductEvent({
+        name: "project_create",
+        userId,
+        entityType: "project",
+        entityId: id,
+        source: "template",
+        properties: { templateId },
+      });
       return c.json({ data: { id } });
     },
   )
@@ -358,6 +367,13 @@ const app = new Hono()
         .returning({ id: projects.id });
 
       logActivity(auth.token.id, "project.duplicate", duplicateData[0]?.id, project.name);
+      await recordProductEvent({
+        name: "project_create",
+        userId: auth.token.id,
+        entityType: "project",
+        entityId: duplicateData[0]?.id,
+        source: "duplicate",
+      });
       return c.json({ data: duplicateData[0] });
     },
   )
@@ -395,8 +411,31 @@ const app = new Hono()
             ? asc(projects.updatedAt)
             : desc(projects.updatedAt);
 
+      // Lista Dashboard leggera: il JSON Fabric e i byte della miniatura non
+      // attraversano più Neon. Il conteggio pagine viene calcolato nel DB e la
+      // miniatura privata caricata soltanto quando il browser la richiede.
       const data = await db
-        .select()
+        .select({
+          id: projects.id,
+          name: projects.name,
+          width: projects.width,
+          height: projects.height,
+          isTemplate: projects.isTemplate,
+          isPro: projects.isPro,
+          archived: projects.archived,
+          folderId: projects.folderId,
+          starred: projects.starred,
+          deletedAt: projects.deletedAt,
+          createdAt: projects.createdAt,
+          updatedAt: projects.updatedAt,
+          pageCount: sql<number>`
+            CASE
+              WHEN jsonb_typeof((${projects.json})::jsonb -> 'pages') = 'array'
+                THEN GREATEST(1, jsonb_array_length((${projects.json})::jsonb -> 'pages'))
+              ELSE 1
+            END
+          `,
+        })
         .from(projects)
         .where(
           and(
@@ -416,7 +455,10 @@ const app = new Hono()
         .orderBy(order)
 
       return c.json({
-        data,
+        data: data.map((project) => ({
+          ...project,
+          thumbnailUrl: `/api/projects/${encodeURIComponent(project.id)}/thumbnail?v=${project.updatedAt.getTime()}`,
+        })),
         nextPage: data.length === limit ? page + 1 : null,
       });
     },
@@ -504,6 +546,40 @@ const app = new Hono()
     },
   )
   .get(
+    "/:id/thumbnail",
+    verifyAuth(),
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      const auth = c.get("authUser");
+      const { id } = c.req.valid("param");
+      if (!auth.token?.id) return c.json({ error: "Unauthorized" }, 401);
+      const rows = await db
+        .select({ thumbnailUrl: projects.thumbnailUrl })
+        .from(projects)
+        .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+        .limit(1);
+      const thumbnail = rows[0]?.thumbnailUrl?.trim();
+      if (!thumbnail) return c.json({ error: "not-found" }, 404);
+      if (/^https?:\/\//i.test(thumbnail)) return c.redirect(thumbnail, 302);
+      if (thumbnail.startsWith("/")) {
+        return c.redirect(new URL(thumbnail, c.req.url).toString(), 302);
+      }
+      const match = thumbnail.match(
+        /^data:(image\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/,
+      );
+      if (!match || match[2].length > 4_000_000) {
+        return c.json({ error: "invalid-thumbnail" }, 422);
+      }
+      return new Response(Buffer.from(match[2], "base64"), {
+        headers: {
+          "Content-Type": match[1],
+          "Cache-Control": "private, max-age=300",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    },
+  )
+  .get(
     "/:id",
     verifyAuth(),
     zValidator("param", z.object({ id: z.string() })),
@@ -573,6 +649,14 @@ const app = new Hono()
       }
 
       logActivity(auth.token.id, "project.create", data[0].id, name);
+      await recordProductEvent({
+        name: "project_create",
+        userId: auth.token.id,
+        entityType: "project",
+        entityId: data[0].id,
+        source: "blank",
+        properties: { width, height },
+      });
       return c.json({ data: data[0] });
     },
   );

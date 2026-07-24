@@ -213,7 +213,6 @@ const buildSlide = (
   const objs: fabric.Object[] = [];
   const tb = (text: string, o: Partial<fabric.ITextboxOptions>) =>
     new fabric.Textbox(text, {
-      // @ts-ignore — richiesto dal loader JSON
       styles: {},
       fontFamily: f.body,
       fill: p.text,

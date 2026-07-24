@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-1";
+const ROADMAP_VERSION = "2026.07.24-2";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,14 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Autenticazione aggiornata e audit delle dipendenze runtime a zero vulnerabilità",
+  "Telemetria prodotto privacy-first: sessioni, impression, aperture, creazioni, remix, pubblicazioni, errori e prestazioni",
+  "Nuovo feed Scopri beauty-v1.0: utilità, conversazione, interesse reale, freschezza e varietà degli autori",
+  "Cruscotto prodotto per attivazione, ritorno D1/D7/D30 e funnel del ranking",
+  "Quality gate esteso: coverage, budget prestazionali, dieci smoke storici e audit WCAG automatico",
+  "Dashboard alleggerita: l’elenco progetti non trasferisce più JSON del canvas o miniature base64",
+  "Accessibilità verificata: zero problemi seri/critici su home, galleria, accesso e roadmap",
+  "Refactoring Admin/Social e debito TypeScript ridotto: 45 vecchi ts-ignore eliminati",
   "Editor multipagina e rimozione sfondo BiRefNet 512 verificata nel browser",
   "Modelli navigabili, import PSD/SVG/PDF, Brand Kit e Bulk Create",
   "Profili, galleria, like, commenti, remix, raccolte e messaggi",
@@ -67,12 +75,11 @@ const delivered = [
 ];
 
 const active = [
-  "Sicurezza: CSP e intestazioni sono attive; è prioritario l’aggiornamento compatibile del sottosistema di autenticazione, poi il rate-limit distribuito",
-  "Media pesanti su storage a oggetti (R2): integrazione e diagnostica sono pronte, ma la configurazione di produzione è incompleta e usa ancora il fallback; poi toglieremo il JSON pesante dalle liste",
+  "Storage a oggetti R2: codice, diagnostica e payload leggero sono pronti; manca soltanto la Secret Access Key nell’ambiente di produzione per attivare e verificare il bucket",
+  "Affidabilità successiva: database di staging isolato, smoke non mutanti sul live e rate-limit distribuito",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
-  "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
-  "Affidabilità: collegare tutti gli smoke recenti alla CI e aggiungere test con database di staging",
-  "Licenza e tracciamento del riuso dei progetti pubblici",
+  "Telemetria e ranking sono attivi: ora raccogliamo dati beta prima di calibrare MUSA e gli esperimenti",
+  "Licenza e tracciamento del riuso dei progetti pubblici: direzione definita, formulazione legale da validare",
 ];
 
 const planned = [

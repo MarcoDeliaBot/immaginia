@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v6)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (nuovo audit repository/CI/produzione dopo 35 commit) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (blocco autonomia 1–10 completato e verificato) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,7 +27,69 @@
 
 ---
 
-## 📐 AUDIT CRITICO 24/7 — fotografia reale, non promozionale
+## ✅ RELEASE 2026.07.24-2 — punti autonomi 1–10 completati
+
+Questa è la fotografia corrente e sostituisce l’audit pre-release conservato
+subito sotto. Il lavoro è stato verificato sul build di produzione con
+`npm run check`, 15 suite social/operative, 28 suite editor, 10 smoke storici,
+telemetria E2E, audit WCAG e Mobile Recovery **100/100**, tutti verdi e senza
+flaky.
+
+| # | Lavoro | Stato verificato |
+|---:|---|---|
+| 1 | Patch Auth.js | ✅ `@auth/core` 0.41.3, adapter 1.11.3, NextAuth beta.32; audit runtime **0 vulnerabilità** |
+| 2 | Telemetria prodotto/social | ✅ eventi privacy-first pseudonimi, batch, allowlist, errori e prestazioni |
+| 3 | KPI attivazione/ritorno | ✅ DAU/WAU/MAU, sessioni, attivazione e D1/D7/D30 nel pannello admin |
+| 4 | Ranking “per gli amanti del bello” | ✅ `beauty-v1.0`: utilità, conversazione, CTR bayesiano, freschezza e diversità autore |
+| 5 | Smoke recenti nella CI | ✅ dieci smoke resi portabili e collegati al workflow Quality |
+| 6 | Coverage e budget | ✅ coverage iniziale del ranking, audit runtime, budget bundle/payload/debito bloccanti |
+| 7 | Dashboard/R2 | ✅ lista progetti senza JSON/byte miniature e endpoint miniatura privato; 🔑 attivazione R2 live richiede solo la secret mancante |
+| 8 | Refactoring | ✅ KPI prodotto e query feed estratti da API Admin/Social in moduli server |
+| 9 | Debito TypeScript | ✅ `as any` **304→290**, `@ts-ignore` **45→0**; limiti anti-regressione in CI |
+| 10 | Accessibilità | ✅ zero violazioni serie/critiche su home, gallery, sign-in e roadmap; focus tastiera verificato |
+
+### Valutazione aggiornata
+
+| Area | Prima | Ora | Cosa manca per un 10 reale |
+|---|---:|---:|---|
+| Visione e potenziale | 9,1 | **9,2** | Dati reali che colleghino creazione, social e lavoro |
+| Ampiezza funzionale | 9,2 | **9,2** | Rifinitura continua dei flussi centrali |
+| UX e coerenza | 8,4 | **8,7** | QA su dispositivi fisici e screen reader reali |
+| Architettura applicativa | 7,8 | **8,3** | Ulteriore split editor/proprietà e DB staging |
+| Qualità del codice | 7,6 | **8,2** | Ridurre ancora `as any` e disabilitazioni lint |
+| Test e affidabilità | 8,4 | **9,2** | DB di staging e smoke non mutanti sul live |
+| Sicurezza | 5,8 | **8,7** | OAuth/SMTP reali, rate-limit distribuito, pentest |
+| Scalabilità operativa | 5,8 | **7,7** | Secret R2, migrazione degli asset e prove di carico |
+| Prontezza commerciale | 6,4 | **7,5** | Dati beta, Search Console, provider esterni e licenza |
+| Mobile/PWA | 8,2 | **8,3** | Hardware reale e account store |
+
+**Valutazione complessiva aggiornata: 8,5/10.** Non dichiaro 10/10 senza
+evidenza: i blocchi rimasti dipendono da credenziali/account esterni, dati
+raccolti nel tempo o prove su hardware reale. Nessuna idea è stata cancellata.
+
+### Prossima coda autonoma dopo questa release
+
+1. Test DB di staging isolato e smoke live non mutanti.
+2. Seconda riduzione del debito TypeScript e split di `use-editor`/Properties.
+3. Hardening ranking: anti-spam, replay offline e dashboard esperimenti A/B.
+4. MUSA V1 e Quest sopra la telemetria appena costruita.
+5. Routing localizzato, homepage editoriali per mercato e dashboard alla root.
+6. Arabo/RTL, cinese, giapponese e coreano con font e QA tipografica.
+7. Kanban professionale collegato ad approvazioni e collaborazione.
+8. Sottotitoli temporizzati nello Studio Video.
+9. Preparazione Capacitor, deep-link, icone/splash e checklist store.
+10. Portfolio, critica strutturata, opportunità professionali e fabbrica n8n.
+
+### Confine esterno rimasto
+
+🔑 Serve Marco soltanto per creare o autorizzare risorse che legalmente o
+tecnicamente devono appartenere a lui: Secret Access Key R2, client OAuth,
+credenziali SMTP, proprietà Search Console, account Apple/Google e decisione
+legale finale sulla licenza dei contenuti pubblici. Il codice, i test, la
+configurazione successiva, il deploy e la verifica restano autonomi.
+Istruzioni operative: `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md`.
+
+## 📐 AUDIT STORICO PRE-RELEASE 24/7 — conservato per tracciabilità
 
 L'idea è forte e il prodotto è già molto più ampio di una normale beta, ma
 **ampiezza non significa ancora affidabilità 10/10**. Il repository conta oltre

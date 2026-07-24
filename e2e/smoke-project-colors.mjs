@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
 let ok = true; const errs = [];
 const noise = (s) => /Failed to load resource|ERR_TUNNEL|401|403|net::/.test(s);
@@ -7,7 +8,7 @@ p.on("console", (m) => { if (m.type()==="error" && !noise(m.text())) errs.push(m
 p.on("pageerror", (e) => errs.push(String(e)));
 const check = (c,l)=>{console.log(`${c?"PASS":"FAIL"} · ${l}`); if(!c) ok=false;};
 try {
-  await p.goto("http://localhost:3009/demo", { waitUntil:"domcontentloaded", timeout:45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil:"domcontentloaded", timeout:45000 });
   await p.waitForFunction(()=>!!window.__ed, { timeout:45000 });
   // colori distinti nel progetto
   const colors = await p.evaluate(() => {

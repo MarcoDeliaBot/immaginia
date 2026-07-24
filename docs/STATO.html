@@ -1,203 +1,101 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immaginia — audit e roadmap 24 luglio 2026</title>
-<style>
-  :root{
-    --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--ink:#f3f5f9;--mut:#aab3c2;
-    --line:#2a2f3a;--green:#22c55e;--greenbg:#0e2a1a;--greenln:#14532d;
-    --amber:#f59e0b;--amberbg:#2a2109;--amberln:#7c5c12;
-    --red:#ef4444;--redbg:#2a1113;--redln:#7f1d1d;
-    --key:#38bdf8;--keybg:#0c2230;--keyln:#0e4a63;--violet:#a78bfa;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 80px}
-  header h1{font-size:34px;margin:0 0 6px;letter-spacing:-.5px}
-  header p,.sub{color:var(--mut);margin:0 0 16px}
-  a{color:var(--key)}
-  .hero{border:1px solid #59479b;background:linear-gradient(135deg,#211b3c,#171a21);
-    border-radius:16px;padding:18px 20px;margin:18px 0}
-  .hero strong{color:#ddd6fe}.hero p{margin:4px 0 0;color:#c4b5fd}
-  .legend{display:flex;flex-wrap:wrap;gap:10px;background:var(--panel);
-    border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0 22px}
-  .chip{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:650;
-    padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2)}
-  .dot{width:12px;height:12px;border-radius:50%}
-  .d-green{background:var(--green)}.d-amber{background:var(--amber)}
-  .d-red{background:var(--red)}.d-key{background:var(--key)}
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 28px}
-  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
-  .kpi .n{font-size:29px;font-weight:850;line-height:1}
-  .kpi .l{font-size:14px;color:var(--mut);margin-top:7px;font-weight:600}
-  .kpi.green .n{color:var(--green)}.kpi.amber .n{color:var(--amber)}
-  .kpi.red .n{color:var(--red)}.kpi.key .n{color:var(--key)}
-  section{margin:32px 0 8px}
-  .h{display:flex;align-items:center;gap:12px;margin:0 0 4px;flex-wrap:wrap}
-  .h h2{font-size:23px;margin:0}
-  .tag{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
-    padding:4px 10px;border-radius:8px}
-  .t-green{background:var(--greenbg);color:var(--green);border:1px solid var(--greenln)}
-  .t-amber{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberln)}
-  .t-red{background:var(--redbg);color:var(--red);border:1px solid var(--redln)}
-  .t-key{background:var(--keybg);color:var(--key);border:1px solid var(--keyln)}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .scores{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 16px}
-  .score{display:grid;grid-template-columns:1fr auto;gap:12px;background:var(--panel);
-    border:1px solid var(--line);border-radius:10px;padding:10px 13px}
-  .score b{color:var(--violet)}
-  .card{border:1px solid var(--line);border-left-width:5px;border-radius:13px;
-    padding:14px 15px;background:var(--panel)}
-  .card .ct{font-size:17px;font-weight:750;margin:0 0 4px}
-  .card .cd{font-size:15px;color:var(--mut);margin:0}
-  .card.green{border-left-color:var(--green)}
-  .card.amber{border-left-color:var(--amber);background:var(--amberbg)}
-  .card.red{border-left-color:var(--red);background:var(--redbg)}
-  .card.red .ct{color:#fecaca}
-  .card.key{border-left-color:var(--key);background:var(--keybg)}
-  .card.key .ct{color:#bae6fd}
-  .order{counter-reset:item;display:grid;gap:9px;margin-top:12px}
-  .step{counter-increment:item;display:grid;grid-template-columns:34px 1fr;gap:10px;
-    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
-  .step:before{content:counter(item);display:grid;place-items:center;width:28px;height:28px;
-    border-radius:50%;background:#31275b;color:#ddd6fe;font-weight:800}
-  .step b{display:block}.step span{color:var(--mut);font-size:14.5px}
-  .foot{margin-top:42px;color:var(--mut);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
-  @media(max-width:760px){
-    .grid,.scores{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}
-    header h1{font-size:27px}.wrap{padding-left:15px;padding-right:15px}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Immaginia · Stato 2026.07.24-2</title>
+  <style>
+    :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Segoe UI,system-ui,sans-serif}
+    main{width:min(1120px,calc(100% - 32px));margin:auto;padding:42px 0 80px}
+    header{padding:28px;border-radius:22px;background:linear-gradient(125deg,#1a1533,#442080);color:#fff}
+    h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,6vw,54px);line-height:1.04;margin-bottom:12px}h2{margin:38px 0 15px;font-size:25px}
+    .lead{max-width:780px;color:#ddd5f7;font-size:18px}.meta{font-size:13px;color:#c4b5fd}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 22px rgba(35,20,60,.04)}
+    .card h3{font-size:17px;margin-bottom:7px}.card p{color:var(--muted);margin:0}
+    .ok{border-left:5px solid var(--green)}.wait{border-left:5px solid var(--amber)}.key{border-left:5px solid var(--red)}
+    .tag{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}.tag.ok{color:var(--green);background:var(--green-bg);border:0}.tag.wait{color:var(--amber);background:var(--amber-bg);border:0}.tag.key{color:var(--red);background:var(--red-bg);border:0}
+    table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{background:#f1edf8}tr:last-child td{border:0}.score{font-weight:800;color:var(--violet)}
+    ol{margin:0;padding-left:22px}.queue li{padding:5px 0}.links a{color:var(--violet);font-weight:650}.note{padding:16px 18px;border-radius:14px;background:#eee8fb;color:#35275c}
+    @media(max-width:720px){main{width:min(100% - 20px,1120px);padding-top:10px}.grid{grid-template-columns:1fr}header{padding:22px}table{font-size:13px}th,td{padding:9px}}
+  </style>
 </head>
 <body>
-<main class="wrap">
+<main>
   <header>
-    <h1>Immaginia — audit e roadmap reale</h1>
-    <p>Aggiornato 24 luglio 2026 · versione <b>2026.07.24-1</b> · audit rifatto dopo 35 commit e 101 file modificati · 953 file tracciati, ~95 mila righe applicative e 91 file E2E · Mobile Recovery 100/100, PWA/offline, 156 font lazy, clipboard cross-project, editor alleggerito, CSP, roadmap-da-ticket, sfondo-livello, Bottoni, colori progetto e rotazione sotto l'elemento verificati · ⚠️ audit runtime Auth.js riaperto (2 critical + 1 high, patch disponibili) · ⚠️ R2 pronto nel codice ma non configurato completamente in produzione · repository, CI e live</p>
+    <p class="meta">ROADMAP 2026.07.24-2 · aggiornata 24 luglio 2026</p>
+    <h1>Immaginia è salita a 8,5/10</h1>
+    <p class="lead">I dieci lavori autonomi sono completati e verificati. Le idee non sono state cancellate: telemetria, ranking, affidabilità, payload, refactoring e accessibilità sono ora fondamenta misurabili per MUSA, Quest, collaborazione e app.</p>
   </header>
 
-  <div class="card green" style="margin:16px 0">
-    <p class="ct">🌐 Versione pubblica verificabile</p>
-    <p class="cd">Apri <a href="https://www.immaginia.com/roadmap"><b>www.immaginia.com/roadmap</b></a>:
-      mostra data, versione, revisione distribuita e collegamento allo stato della produzione.</p>
+  <h2>Punti 1–10</h2>
+  <div class="grid">
+    <article class="card ok"><span class="tag ok">1 · FATTO</span><h3>Auth.js e sicurezza runtime</h3><p>Core 0.41.3, adapter 1.11.3 e NextAuth beta.32. Audit runtime: 0 vulnerabilità.</p></article>
+    <article class="card ok"><span class="tag ok">2 · FATTO</span><h3>Telemetria privacy-first</h3><p>Sessioni pseudonime, impression, aperture, creazioni, export, pubblicazioni, remix, commenti, errori e prestazioni.</p></article>
+    <article class="card ok"><span class="tag ok">3 · FATTO</span><h3>KPI prodotto</h3><p>Attivi 1/7/30 giorni, attivazione, D1/D7/D30, errori, serie giornaliera e funnel ranking in Admin.</p></article>
+    <article class="card ok"><span class="tag ok">4 · FATTO</span><h3>Ranking beauty-v1.0</h3><p>Scopri premia utilità, conversazione, interesse bayesiano, freschezza e diversità degli autori.</p></article>
+    <article class="card ok"><span class="tag ok">5 · FATTO</span><h3>Smoke nella CI</h3><p>Dieci smoke storici resi portabili e aggiunti al workflow insieme ai gate social/editor.</p></article>
+    <article class="card ok"><span class="tag ok">6 · FATTO</span><h3>Coverage e budget</h3><p>Audit, coverage, bundle raw/gzip, payload, dimensioni moduli e debito tecnico sono limiti bloccanti.</p></article>
+    <article class="card wait"><span class="tag wait">7 · CODICE FATTO</span><h3>Dashboard e R2</h3><p>La lista non scarica più JSON o base64. L’attivazione del bucket live attende soltanto la Secret Access Key.</p></article>
+    <article class="card ok"><span class="tag ok">8 · FATTO</span><h3>Refactoring</h3><p>KPI e query del feed estratti dai controller Admin/Social in moduli server dedicati.</p></article>
+    <article class="card ok"><span class="tag ok">9 · FATTO</span><h3>Debito TypeScript</h3><p><code>as any</code> 304→290 e <code>@ts-ignore</code> 45→0, con soglie anti-regressione.</p></article>
+    <article class="card ok"><span class="tag ok">10 · FATTO</span><h3>Accessibilità</h3><p>Zero violazioni serie/critiche su home, gallery, sign-in e roadmap; focus tastiera verificato.</p></article>
   </div>
 
-  <div class="hero">
-    <strong>Verdetto: 7,7/10 oggi, con potenziale da 9+/10.</strong>
-    <p>Immaginia non è una beta povera: è uno studio creativo già ampio, sociale e originale.
-      Mobile Recovery e PWA software sono solide; il salto ora dipende da Auth.js, R2/egress, telemetria e prove con servizi/dispositivi reali. Nessuna idea futura è stata cancellata.</p>
+  <h2>Valutazione critica aggiornata</h2>
+  <table>
+    <thead><tr><th>Area</th><th>Prima</th><th>Ora</th></tr></thead>
+    <tbody>
+      <tr><td>Visione e potenziale</td><td>9,1</td><td class="score">9,2</td></tr>
+      <tr><td>Ampiezza funzionale</td><td>9,2</td><td class="score">9,2</td></tr>
+      <tr><td>UX e coerenza</td><td>8,4</td><td class="score">8,7</td></tr>
+      <tr><td>Architettura</td><td>7,8</td><td class="score">8,3</td></tr>
+      <tr><td>Qualità codice</td><td>7,6</td><td class="score">8,2</td></tr>
+      <tr><td>Test e affidabilità</td><td>8,4</td><td class="score">9,2</td></tr>
+      <tr><td>Sicurezza</td><td>5,8</td><td class="score">8,7</td></tr>
+      <tr><td>Scalabilità operativa</td><td>5,8</td><td class="score">7,7</td></tr>
+      <tr><td>Prontezza commerciale</td><td>6,4</td><td class="score">7,5</td></tr>
+      <tr><td>Mobile/PWA</td><td>8,2</td><td class="score">8,3</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Perché non 10/10:</b> servono dati reali nel tempo, DB di staging, hardware fisico, attivazione R2, provider esterni, proprietà degli store e validazione legale. Dichiarare 10 senza queste prove sarebbe promozione, non analisi.</p>
+
+  <h2>Verifiche dell’ultima release</h2>
+  <div class="grid">
+    <article class="card ok"><h3>Quality gate</h3><p>Typecheck, lint, audit runtime, coverage, storage, MCP, build e budget tutti verdi.</p></article>
+    <article class="card ok"><h3>Browser reale</h3><p>15 suite social, 28 editor, 10 smoke, prodotto e WCAG verdi; nessun flaky.</p></article>
+    <article class="card ok"><h3>Mobile</h3><p>Mobile Recovery 100/100 su 11 aree e 6 viewport, incluso landscape e tablet.</p></article>
+    <article class="card ok"><h3>Prestazioni</h3><p>Editor 470 kB First Load; 1.311.146 B raw e 396.188 B gzip sotto budget.</p></article>
   </div>
 
-  <div class="legend">
-    <span class="chip"><span class="dot d-green"></span>Fatto e verificato</span>
-    <span class="chip"><span class="dot d-amber"></span>In corso / da consolidare</span>
-    <span class="chip"><span class="dot d-red"></span>Priorità tecnica</span>
-    <span class="chip"><span class="dot d-key"></span>Richiede Marco</span>
+  <h2>Prossima coda autonoma</h2>
+  <div class="card">
+    <ol class="queue">
+      <li>DB di staging e smoke live non mutanti.</li>
+      <li>Secondo refactoring editor/Properties e ulteriore riduzione del debito.</li>
+      <li>Anti-spam, replay e test A/B del ranking.</li>
+      <li>MUSA V1 e Immaginia Quest.</li>
+      <li>Homepage locali, root autenticata→Dashboard e SEO hreflang.</li>
+      <li>Arabo/RTL e lingue CJK.</li>
+      <li>Kanban professionale e approvazioni.</li>
+      <li>Sottotitoli temporizzati Video.</li>
+      <li>Preparazione Capacitor e checklist store.</li>
+      <li>Portfolio, critica, opportunità e automazioni n8n.</li>
+    </ol>
   </div>
 
-  <div class="kpis">
-    <div class="kpi green"><div class="n">9,2</div><div class="l">Ampiezza funzionale</div></div>
-    <div class="kpi green"><div class="n">8,4</div><div class="l">Test e affidabilità attuali</div></div>
-    <div class="kpi red"><div class="n">3</div><div class="l">Vulnerabilità runtime Auth.js da correggere</div></div>
-    <div class="kpi green"><div class="n">8,2</div><div class="l">Maturità mobile/PWA</div></div>
+  <h2>Serve Marco solo per proprietà esterne</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">CREDENZIALI</span><h3>R2, OAuth e SMTP</h3><p>Creazione/autorizzazione negli account e inserimento dei segreti direttamente in Vercel.</p></article>
+    <article class="card key"><span class="tag key">ACCOUNT</span><h3>Search Console e store</h3><p>Verifica proprietà Google, Apple Developer e Google Play intestati al proprietario.</p></article>
+    <article class="card key"><span class="tag key">DECISIONE</span><h3>Licenza pubblica</h3><p>Scelta e validazione legale finale tra CC BY 4.0 e CC0; poi Codex implementa tutto.</p></article>
+    <article class="card ok links"><span class="tag ok">GUIDA PRONTA</span><h3>Nessun codice da scrivere</h3><p>Segui <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">CONFIGURAZIONE-SERVIZI-ESTERNI.md</a>; dopo, Codex completa integrazione e verifica.</p></article>
   </div>
 
-  <section>
-    <div class="h"><h2>Valutazione aggiornata</h2><span class="tag t-amber">evidenza 24/7</span></div>
-    <p class="sub">Il 10/10 resta una direzione, non un voto che si assegna prima delle prove.</p>
-    <div class="scores">
-      <div class="score"><span>Visione e potenziale</span><b>9,1/10</b></div>
-      <div class="score"><span>Ampiezza funzionale</span><b>9,2/10</b></div>
-      <div class="score"><span>UX e coerenza</span><b>8,4/10</b></div>
-      <div class="score"><span>Architettura</span><b>7,8/10</b></div>
-      <div class="score"><span>Qualità del codice</span><b>7,6/10</b></div>
-      <div class="score"><span>Test e affidabilità</span><b>8,4/10</b></div>
-      <div class="score"><span>Sicurezza</span><b>5,8/10</b></div>
-      <div class="score"><span>Scalabilità operativa</span><b>5,8/10</b></div>
-      <div class="score"><span>Prontezza commerciale</span><b>6,4/10</b></div>
-      <div class="score"><span>Mobile/PWA</span><b>8,2/10</b></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h"><h2>Cosa è davvero live</h2><span class="tag t-green">verificato</span></div>
-    <div class="grid">
-      <div class="card green"><p class="ct">Studio creativo ampio</p><p class="cd">Editor multipagina, 156 font, 32 lingue europee, modelli, PSD/SVG, PDF, barcode, watermark, Brand Kit, Bulk Create e molte magie locali.</p></div>
-      <div class="card green"><p class="ct">Social S1–S4</p><p class="cd">Profili, galleria, like, follow, amicizie, commenti, remix, raccolte, messaggi, notifiche e moderazione.</p></div>
-      <div class="card green"><p class="ct">Studio Video</p><p class="cd">Timeline, filtri, split, musica, muto, dissolvenza, testo/titoli, duplicazione, applica-a-tutte e rotazione.</p></div>
-      <div class="card green"><p class="ct">Piattaforma</p><p class="cd">Dashboard organizzata, cronologia versioni, tema scuro, collaborazione, supporto/ticketing, admin e pagine legali.</p></div>
-      <div class="card green"><p class="ct">Mobile Recovery P0</p><p class="cd">Shell, Dashboard, Editor e superfici critiche recuperate; gate permanente su 11 aree e 6 viewport, da 320 px a tablet, con 100/100 controlli verdi.</p></div>
-      <div class="card green"><p class="ct">BiRefNet nel browser</p><p class="cd">La variante 1024 che esauriva la memoria è stata sostituita con BiRefNet Lite 512 fp16; peso self-hosted da 98.484.532 byte e inferenza reale fino al PNG verificata 12/12.</p></div>
-      <div class="card green"><p class="ct">SEO Modelli</p><p class="cd">Indice, categorie, schede template, sitemap, robots e JSON-LD sono online. L'indicizzazione reale va ancora verificata in Search Console.</p></div>
-      <div class="card green"><p class="ct">Gate di rilascio</p><p class="cd">Typecheck, lint, build e ampie suite E2E sono verdi sul commit live; health DB risponde “ok”.</p></div>
-      <div class="card green"><p class="ct">9 bug editor/mobile risolti (23/7)</p><p class="cd">Tabelle scrivibili col doppio click, ritorno alla home dopo aver aggiunto testo su mobile, zoom a due dita, pannelli a metà schermo semi-trasparenti, anteprime pagina richiudibili, guide d'ancoraggio disattivabili e persistenti, tooltip di nuovo leggibili e dimensione testo tra i primi comandi su mobile.</p></div>
-      <div class="card green"><p class="ct">Editor più veloce all'avvio (23/7)</p><p class="cd">jsPDF, charts ed export pesanti sono caricati o isolati su richiesta; helper e align/distribute sono stati estratti. Il build attuale misura 469 kB di First Load JS sulla route editor e use-editor è sceso a 3.554 righe. I 156 font di design sono lazy; la landing non trascina più il catalogo. Voce profilo e pulsante admin per promuovere un ticket sulla roadmap pubblica sono presenti.</p></div>
-      <div class="card green"><p class="ct">Sfondo come livello (23/7)</p><p class="cd">Nel pannello Livelli lo sfondo della pagina compare come livello dedicato in fondo, con lo swatch del colore/gradiente reale e l'icona tratteggiata, esattamente come su Canva. Un click apre le impostazioni sfondo.</p></div>
-      <div class="card green"><p class="ct">Hardening e robustezza di base</p><p class="cd">Content-Security-Policy e intestazioni di sicurezza sono live; la ML nel browser resta funzionante. Export in modulo dedicato e runner E2E con distinzione flaky/fallimento sono presenti. Questo non annulla il nuovo debito Auth.js rilevato il 24/7.</p></div>
-      <div class="card green"><p class="ct">Bottoni + menu elementi (23/7)</p><p class="cd">Nuova categoria "Bottoni" negli Elementi con 16 stili originali (pieni, gradiente, con bordo, con freccia); ci si scrive il testo sopra. Ogni elemento ha ora un menu "…" con i tag, "Trova contenuti simili" e "Segnala" (che apre un ticket), esattamente come su Canva.</p></div>
-      <div class="card green"><p class="ct">Colori del progetto (23/7)</p><p class="cd">Quando scegli un colore, in cima al selettore compaiono i colori già usati nel disegno (lo "stile" del progetto), riusabili con un clic — come Canva/Adobe. In roadmap anche il co-editing in tempo reale (presenza e cursori, tipo Google Docs, come tappa C4) e gli strumenti pro tipo Adobe (timbro clone, bacchetta magica, strumento cornice).</p></div>
-      <div class="card amber"><p class="ct">Storage R2 — integrazione pronta, live incompleto</p><p class="cd">Provider S3/R2, offload miniature, route cacheabile, fallback e diagnostica admin sono costruiti. La verifica live del 24/7 restituisce però configured=false: manca STORAGE_SECRET_KEY, quindi oggi il fallback salva ancora base64/Postgres. Dopo la credenziale servono round-trip e miniatura reale.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h"><h2>Problemi che abbassano il voto</h2><span class="tag t-red">priorità residue</span></div>
-    <div class="grid">
-      <div class="card red"><p class="ct">Auth.js da patchare subito</p><p class="cd">npm audit --omit=dev rileva 3 pacchetti runtime vulnerabili (2 critical, 1 high). Le patch sono compatibili: @auth/core 0.41.3, @auth/drizzle-adapter 1.11.3 e next-auth beta.32. Next 15.5.21 e Sharp 0.35.3 restano corretti.</p></div>
-      <div class="card red"><p class="ct">Egress e R2 non operativo</p><p class="cd">Lista template, autosave e route immagini sono stati alleggeriti, ma GET /projects usa ancora select() e include il JSON completo. Inoltre in produzione manca STORAGE_SECRET_KEY: l'offload miniature ricade nel fallback base64/Postgres.</p></div>
-      <div class="card amber"><p class="ct">QA fisica e PWA</p><p class="cd">Responsive browser recuperato e service worker/offline attivi. Restano tastiera virtuale, pinch e matrice iOS/Android su hardware reale, poi Capacitor.</p></div>
-      <div class="card red"><p class="ct">Algoritmo senza telemetria</p><p class="cd">Il ranking pubblico usa ancora soprattutto like grezzi. Mancano impression, posizione/versione, funnel e retention D1/D7/D30: MUSA non può ancora imparare.</p></div>
-      <div class="card red"><p class="ct">Test ancora troppo simulati</p><p class="cd">La CI è forte e il runner mostra i flaky, ma molte suite intercettano le API. Mancano DB di staging, coverage iniziale e collegamento al gate di diversi smoke recenti.</p></div>
-      <div class="card amber"><p class="ct">Moduli ancora troppo grandi</p><p class="cd">Gli split hanno ridotto il bundle, ma use-editor ha 3.554 righe; API social/admin, pannello proprietà e pagina admin superano 1.400 righe. Nel sorgente restano 304 “as any” e 45 “@ts-ignore”.</p></div>
-      <div class="card red"><p class="ct">Licenza pubblica incoerente</p><p class="cd">“Usa come modello” è live, ma i Termini oggi consentono solo la visione. Pubblico=copiabile richiede CC BY/CC0 sullo snapshot, lineage e regole per asset terzi.</p></div>
-      <div class="card amber"><p class="ct">PWA — service worker attivo</p><p class="cd">Manifest, icone, service worker e apertura offline (fallback pulito) ora ci sono. Restano le prove fisiche complete (tastiera/pinch iOS-Android) e poi Capacitor per gli store.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h"><h2>Ordine di esecuzione</h2><span class="tag t-amber">roadmap attiva</span></div>
-    <div class="order">
-      <div class="step"><div><b>P0 · Patch Auth.js</b><span>Aggiornare i tre pacchetti, regressione login/sessioni, npm audit e smoke produzione.</span></div></div>
-      <div class="step"><div><b>P0 · Rendere R2 realmente operativo</b><span>Completare/ruotare STORAGE_SECRET_KEY, round-trip admin, salvataggio miniatura e poi togliere il JSON dalle liste Dashboard.</span></div></div>
-      <div class="step"><div><b>✅ Mobile Recovery + PWA software</b><span>11 aree, 6 viewport, gate 100/100, service worker e offline verificati. Restano QA fisica e wrapper store.</span></div></div>
-      <div class="step"><div><b>Telemetria S5.0</b><span>Impression, ranking, funnel, errori, tempi e coorti di ritorno.</span></div></div>
-      <div class="step"><div><b>Licenza remix</b><span>Decisione CC BY/CC0, snapshot, lineage e Termini coerenti.</span></div></div>
-      <div class="step"><div><b>Affidabilità e architettura</b><span>DB staging, coverage, smoke recenti nel gate, moduli più piccoli e accessibilità.</span></div></div>
-      <div class="step"><div><b>App negli store</b><span>PWA/offline sono verificati; restano hardware reale, involucro Capacitor e store.</span></div></div>
-      <div class="step"><div><b>MUSA + Quest</b><span>Algoritmo e gratificazioni dopo dati, licenze e anti-frode.</span></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h"><h2>Autonomia e dipendenze</h2><span class="tag t-key">confine chiaro</span></div>
-    <div class="grid">
-      <div class="card green"><p class="ct">Posso fare autonomamente</p><p class="cd">Patch Auth.js, test/CI, egress nel codice, analytics, refactoring, accessibilità, routing locale, lingue, Kanban, sottotitoli, realtime, MUSA/Quest, strumenti pro, onboarding, portfolio, release e verifica live.</p></div>
-      <div class="card key"><p class="ct">Richiede Marco</p><p class="cd">Licenza finale e validazione legale; credenziale R2 mancante; OAuth, SMTP, provider stock, Search Console; account store/dispositivi fisici; Stripe quando la beta gratuita dovrà monetizzare.</p></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="h"><h2>Idee preservate</h2><span class="tag t-amber">nessuna cancellata</span></div>
-    <div class="grid">
-      <div class="card amber"><p class="ct">MUSA e Immaginia Quest</p><p class="cd">Scelta a coppie, reputazione curatore, traguardi utili, challenge e certificati restano nel piano.</p></div>
-      <div class="card amber"><p class="ct">Opportunità professionali</p><p class="cd">Portfolio verificabile, critica costruttiva, matching, gig e gestione social restano il vantaggio sociale più interessante.</p></div>
-      <div class="card amber"><p class="ct">Suite creativa</p><p class="cd">Video Pro, diagrammi, Business/Scuola, Content Planner, Immaginia Code, Siti e fotoritocco Pro restano tracciati.</p></div>
-      <div class="card amber"><p class="ct">Libertà di riuso</p><p class="cd">Il pilastro “pubblico = riusabile” è preservato; va reso legalmente e tecnicamente vero, non soltanto dichiarato.</p></div>
-      <div class="card amber"><p class="ct">Homepage per mercato</p><p class="cd">URL locali, contenuti editoriali differenti, fallback inglese e dashboard diretta per l'utente autenticato.</p></div>
-      <div class="card amber"><p class="ct">Lingue e font mondiali</p><p class="cd">Arabo con RTL, cinese, giapponese e coreano; font gratuiti compatibili e catalogo lazy.</p></div>
-      <div class="card amber"><p class="ct">Collaborazione in tempo reale</p><p class="cd">Presenza, cursori, selezioni condivise e modifica simultanea C4 sopra il nucleo asincrono già disponibile.</p></div>
-      <div class="card amber"><p class="ct">Kanban e sottotitoli</p><p class="cd">Pipeline Trello per le approvazioni; prossimo giro Video dedicato ai sottotitoli temporizzati e poi automatici.</p></div>
-    </div>
-  </section>
-
-  <p class="foot">Fonte di verità: <a href="../ROADMAP.md">ROADMAP.md</a> · memoria cronologica:
-    <a href="../CONTINUA.md">CONTINUA.md</a> · studio MUSA:
-    <a href="STUDIO-MUSA-ALGORITMO-GAMIFICATION.md">STUDIO-MUSA-ALGORITMO-GAMIFICATION.md</a>.
-    Versione pubblica: <a href="https://www.immaginia.com/roadmap">immaginia.com/roadmap</a>.
-    Questa vista sintetica sostituisce le vecchie percentuali promozionali.</p>
+  <h2>Fonti di verità</h2>
+  <p class="links"><a href="../ROADMAP.md">ROADMAP.md</a> · <a href="../CONTINUA.md">CONTINUA.md</a> · <a href="https://www.immaginia.com/roadmap">roadmap pubblica</a> · <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">guida servizi esterni</a></p>
 </main>
 </body>
 </html>

@@ -35,7 +35,6 @@ export const buildTable = (rows: number, cols: number): fabric.Group => {
           fontFamily: "Inter",
           fontWeight: isHead ? 700 : 400,
           fill: isHead ? "#FFFFFF" : "#1A1533",
-          // @ts-ignore — richiesto dal loader JSON
           styles: {},
         }),
       );

@@ -259,7 +259,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
 
   const onRemoveBg = async () => {
     if (bgLoading) return;
-    // @ts-ignore — stessa estrazione usata in remove-bg-sidebar.tsx
+    // @ts-expect-error — stessa estrazione usata in remove-bg-sidebar.tsx
     const originalEl = selectedObject?._originalElement as
       | HTMLImageElement
       | undefined;

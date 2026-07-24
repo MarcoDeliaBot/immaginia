@@ -3,11 +3,10 @@
 // (esercita isStyledLine/recolorStyledLine estratte), testo+font, e nessun
 // errore in console.
 import { chromium } from "playwright";
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
 
 const errors = [];
-const browser = await chromium.launch({
-  executablePath: "/opt/pw-browsers/chromium",
-});
+const browser = await chromium.launch(launchOptions);
 const page = await browser.newPage();
 // Ignoriamo il rumore di rete del sandbox (proxy che blocca risorse esterne,
 // 401 delle API in modalità demo): ci interessano solo gli errori JS reali.
@@ -25,7 +24,7 @@ const check = (cond, label) => {
 };
 
 try {
-  await page.goto("http://localhost:3001/demo", {
+  await page.goto(`${BASE_URL}/demo`, {
     waitUntil: "domcontentloaded",
     timeout: 45000,
   });

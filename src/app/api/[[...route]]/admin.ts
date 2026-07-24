@@ -25,14 +25,23 @@ import { db } from "@/db/drizzle";
 import {
   activityLog,
   feedback,
+  productEvents,
   projects,
   ticketMessages,
   tickets,
   users,
 } from "@/db/schema";
 import { sendEmail } from "@/lib/send-email";
-import { ensureSupportTables } from "@/db/ensure-product-tables";
+import {
+  ensureProductAnalyticsTables,
+  ensureSupportTables,
+} from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
+import { getProductKpis } from "@/lib/server/product-kpis";
+
+type AuthEnvelope = { token?: { id?: string } };
+const authUserId = (auth: unknown): string | undefined =>
+  (auth as AuthEnvelope | null)?.token?.id;
 
 const hasSetupKey = (c: any): boolean => {
   const expected = process.env.ADMIN_SETUP_KEY?.trim();
@@ -70,12 +79,12 @@ const ensureFeedbackRead = async () => {
 const roleOf = async (c: any): Promise<string | null> => {
   try {
     const auth = await authOf(c);
-    const id = (auth as any)?.token?.id;
+    const id = authUserId(auth);
     if (!id) return null;
     const r: any = await db.execute(
       sql`SELECT "role" FROM "user" WHERE "id" = ${id} LIMIT 1`,
     );
-    const rows = (r?.rows ?? r ?? []) as any[];
+    const rows = (r?.rows ?? r ?? []) as { role?: string }[];
     return rows[0]?.role ?? null;
   } catch {
     return null;
@@ -109,7 +118,9 @@ const app = new Hono()
     } catch {
       auth = null;
     }
-    (c as any).set("authUser", auth);
+    (
+      c as unknown as { set(key: "authUser", value: unknown): void }
+    ).set("authUser", auth);
     await next();
   })
   .get("/migrate", async (c) => {
@@ -598,7 +609,7 @@ const app = new Hono()
   .get("/whoami", async (c) => {
     try {
       const auth = await authOf(c);
-      const id = (auth as any)?.token?.id as string | undefined;
+      const id = authUserId(auth);
       let email: string | null = null;
       let role: string | null = null;
       if (id) {
@@ -711,7 +722,7 @@ const app = new Hono()
       .filter(Boolean);
     try {
       const auth = await authOf(c);
-      const id = (auth as any)?.token?.id as string | undefined;
+      const id = authUserId(auth);
       if (!id) return c.json({ ok: false, error: "no-session" }, 401);
       const r: any = await db.execute(
         sql`SELECT lower("email") AS email FROM "user" WHERE "id" = ${id} LIMIT 1`,
@@ -748,7 +759,7 @@ const app = new Hono()
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       const auth = await authOf(c);
-      const userId = (auth as any)?.token?.id as string | undefined;
+      const userId = authUserId(auth);
       if (!userId && !hasSetupKey(c)) {
         return c.json({ error: "Unauthorized" }, 401);
       }
@@ -789,7 +800,7 @@ const app = new Hono()
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
       const auth = await authOf(c);
-      const userId = (auth as any)?.token?.id as string | undefined;
+      const userId = authUserId(auth);
       if (!userId && !hasSetupKey(c)) {
         return c.json({ error: "Unauthorized" }, 401);
       }
@@ -824,11 +835,22 @@ const app = new Hono()
         return null;
       }
     };
-    const [nUsers, nProjects, nFeedback, nActivity] = await Promise.all([
+    try {
+      await ensureProductAnalyticsTables();
+    } catch {}
+    const [nUsers, nProjects, nFeedback, nActivity, nProduct] = await Promise.all([
       one(db.select({ n: sql<number>`count(*)::int` }).from(users)),
       one(db.select({ n: sql<number>`count(*)::int` }).from(projects)),
       one(db.select({ n: sql<number>`count(*)::int` }).from(feedback)),
       one(db.select({ n: sql<number>`count(*)::int` }).from(activityLog)),
+      one(
+        db
+          .select({
+            n: sql<number>`count(DISTINCT COALESCE(${productEvents.userId}, 'anon:' || ${productEvents.anonymousId}))::int`,
+          })
+          .from(productEvents)
+          .where(sql`${productEvents.occurredAt} > now() - interval '7 days'`),
+      ),
     ]);
     return c.json({
       ok: true,
@@ -836,6 +858,7 @@ const app = new Hono()
       projects: nProjects,
       feedback: nFeedback,
       activity: nActivity,
+      product: nProduct,
     });
   })
   .get("/feedback", async (c) => {
@@ -848,7 +871,7 @@ const app = new Hono()
                to_char("readAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "readAt"
         FROM "feedback" ORDER BY "createdAt" DESC LIMIT 200
       `);
-      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as any[] });
+      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as unknown[] });
     } catch {
       // fallback pre-migrazione: stessa risposta di prima, senza readAt
       try {
@@ -880,7 +903,7 @@ const app = new Hono()
             ? sql`UPDATE "feedback" SET "readAt" = now() WHERE "id" = ${id} RETURNING "id"`
             : sql`UPDATE "feedback" SET "readAt" = NULL WHERE "id" = ${id} RETURNING "id"`,
         );
-        if (!((r?.rows ?? r ?? []) as any[]).length) {
+        if (!((r?.rows ?? r ?? []) as unknown[]).length) {
           return c.json({ error: "not-found" }, 404);
         }
         return c.json({ ok: true, id, read: on });
@@ -1035,6 +1058,10 @@ const app = new Hono()
       return c.json({ ok: true, perAction, perDay, topUsers });
     }
 
+    if (section === "product") {
+      return c.json(await getProductKpis());
+    }
+
     return c.json({ error: "unknown section" }, 400);
   })
   // ── MODERAZIONE COMMENTI (20/7, Fase S3): coda dei commenti SEGNALATI.
@@ -1063,7 +1090,7 @@ const app = new Hono()
         ORDER BY "reportCount" DESC, "lastReportAt" DESC
         LIMIT 200
       `);
-      const data = (r?.rows ?? r ?? []) as any[];
+      const data = (r?.rows ?? r ?? []) as unknown[];
       return c.json({ ok: true, data });
     } catch (e) {
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
@@ -1118,7 +1145,7 @@ const app = new Hono()
           t."updatedAt" DESC
         LIMIT 500
       `);
-      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as any[] });
+      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as unknown[] });
     } catch (e) {
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
     }
@@ -1198,7 +1225,7 @@ const app = new Hono()
         let actorId: string | null = null;
         try {
           const auth = await authOf(c);
-          actorId = (auth as any)?.token?.id ?? null;
+          actorId = authUserId(auth) ?? null;
         } catch {}
         const now = new Date();
         const data = await db
@@ -1302,7 +1329,7 @@ const app = new Hono()
       if (!(await allowSuper(c))) {
         // diagnosi precisa: sessione non vista ≠ ruolo insufficiente
         const auth = await authOf(c);
-        const id = (auth as any)?.token?.id;
+        const id = authUserId(auth);
         return c.json(
           { error: "Unauthorized", reason: id ? "not-superuser" : "no-session" },
           401,

@@ -38,7 +38,7 @@ export const MagicEraserSidebar = ({
   const [working, setWorking] = useState(false);
 
   const selectedObject = editor?.selectedObjects[0];
-  // @ts-ignore — Fabric conserva l'elemento <img> originale
+  // @ts-expect-error — Fabric conserva l'elemento <img> originale
   const imageSrc: string | undefined = selectedObject?._originalElement?.currentSrc;
 
   const canvasRef = useRef<HTMLCanvasElement>(null);

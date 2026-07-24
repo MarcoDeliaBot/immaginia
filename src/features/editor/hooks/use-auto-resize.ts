@@ -32,7 +32,7 @@ export const useAutoResize = ({ canvas, container }: UseAutoResizeProps) => {
       return;
     }
 
-    // @ts-ignore
+    // @ts-expect-error
     const scale = fabric.util.findScaleToFit(localWorkspace, {
       width: width,
       height: height,

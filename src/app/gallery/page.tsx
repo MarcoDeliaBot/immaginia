@@ -74,7 +74,7 @@ export default function GalleryPage() {
       (tb === "esplora" && qv ? `&q=${encodeURIComponent(qv)}` : "") +
       (tb === "esplora" && kv ? `&kind=${kv}` : "") +
       (tb === "esplora" && tv ? `&tag=${encodeURIComponent(tv)}` : "");
-    return `/api/social/explore?sort=${tb === "scopri" ? "popular" : "recent"}&page=${p}&limit=24${extra}`;
+    return `/api/social/explore?sort=${tb === "scopri" ? "quality" : "recent"}&page=${p}&limit=24${extra}`;
   };
 
   const load = useCallback(
@@ -129,7 +129,12 @@ export default function GalleryPage() {
         );
       bump(!currentlyLiked);
       try {
-        const res = await toggleLikeRequest(projectId, currentlyLiked);
+        const target = designs.find((design) => design.projectId === projectId);
+        const res = await toggleLikeRequest(projectId, currentlyLiked, {
+          source: `gallery:${tab}`,
+          rankingVersion: target?.rankingVersion,
+          position: target?.rankingPosition,
+        });
         bump(res.liked, res.likeCount);
       } catch (e: any) {
         bump(currentlyLiked);
@@ -138,7 +143,7 @@ export default function GalleryPage() {
         );
       }
     },
-    [t],
+    [designs, tab, t],
   );
 
   const TABS: { id: Tab; icon: typeof Compass; label: string; subtitle: string }[] = [
@@ -313,7 +318,13 @@ export default function GalleryPage() {
           </div>
         ) : (
           <>
-            <DesignGrid designs={designs} showAuthor onToggleLike={onToggleLike} ranked={tab === "classifica"} />
+            <DesignGrid
+              designs={designs}
+              showAuthor
+              onToggleLike={onToggleLike}
+              ranked={tab === "classifica"}
+              analyticsSource={`gallery:${tab}`}
+            />
             {nextPage && (
               <div className="flex justify-center pt-6">
                 <button

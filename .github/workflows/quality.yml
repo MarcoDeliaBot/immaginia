@@ -32,7 +32,7 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npx playwright install --with-deps chromium
-      - name: Social, support, collaboration and editor end-to-end
+      - name: Product, social, accessibility and editor end-to-end
         run: |
           npm run start > /tmp/immaginia-next.log 2>&1 &
           for attempt in {1..60}; do
@@ -44,3 +44,6 @@ jobs:
           curl --fail http://localhost:3000/gallery > /dev/null
           npm run test:e2e:social
           npm run test:e2e:editor-color
+          npm run test:e2e:smoke
+          npm run test:e2e:product
+          npm run test:e2e:a11y

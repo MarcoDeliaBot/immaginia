@@ -10,6 +10,8 @@ let socialSafetyReady = false;
 let socialSafetyPending: Promise<void> | null = null;
 let mcpReady = false;
 let mcpPending: Promise<void> | null = null;
+let productAnalyticsReady = false;
+let productAnalyticsPending: Promise<void> | null = null;
 
 // Le migrazioni SQL restano la fonte ufficiale. Questi bootstrap idempotenti
 // rendono però il rollout serverless autonomo: la prima richiesta autorizzata
@@ -166,5 +168,31 @@ export const ensureMcpTables = async (): Promise<void> => {
     await mcpPending;
   } finally {
     mcpPending = null;
+  }
+};
+
+export const ensureProductAnalyticsTables = async (): Promise<void> => {
+  if (productAnalyticsReady) return;
+  if (productAnalyticsPending) return productAnalyticsPending;
+  productAnalyticsPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "product_event" (
+        "id" text PRIMARY KEY, "userId" text, "anonymousId" text,
+        "sessionId" text NOT NULL, "name" text NOT NULL,
+        "entityType" text, "entityId" text, "source" text,
+        "rankingVersion" text, "position" integer, "properties" text,
+        "occurredAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "product_event_name_time_idx" ON "product_event" ("name", "occurredAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "product_event_user_time_idx" ON "product_event" ("userId", "occurredAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "product_event_anon_time_idx" ON "product_event" ("anonymousId", "occurredAt")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "product_event_entity_time_idx" ON "product_event" ("entityType", "entityId", "occurredAt")`);
+    productAnalyticsReady = true;
+  })();
+  try {
+    await productAnalyticsPending;
+  } finally {
+    productAnalyticsPending = null;
   }
 };

@@ -33,7 +33,7 @@ export const RemoveBgSidebar = ({
 
   const selectedObject = editor?.selectedObjects[0];
 
-  // @ts-ignore — elemento già decodificato ("se la vedi, ce l'hai")
+  // @ts-expect-error — elemento già decodificato ("se la vedi, ce l'hai")
   const originalEl: HTMLImageElement | undefined = selectedObject?._originalElement;
   const imageSrc = originalEl?.currentSrc;
 

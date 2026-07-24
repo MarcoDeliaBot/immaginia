@@ -6,7 +6,83 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
-## 🔎 RIAUDIT INTEGRALE 24/7 — verità corrente dopo 35 commit
+## ✅ BLOCCO AUTONOMIA 1–10 COMPLETATO — release 2026.07.24-2
+
+Questa è la verità corrente e prevale sui blocchi storici successivi.
+
+### Implementato
+
+1. Auth.js aggiornato a core 0.41.3, adapter 1.11.3 e NextAuth beta.32:
+   `npm audit --omit=dev` riporta **0 vulnerabilità**.
+2. Telemetria privacy-first costruita end-to-end: eventi allowlist, identità
+   pseudonima, sessione, batch/Beacon, errori, prestazioni, impression,
+   aperture, like, commenti, remix, pubblicazioni, creazioni ed export.
+3. KPI prodotto nel pannello Admin: attivi 1/7/30 giorni, sessioni, errori,
+   creator, attivazione, retention D1/D7/D30, serie giornaliera, eventi e funnel
+   per versione ranking.
+4. Feed `Scopri` passato a `quality` con formula versionata `beauty-v1.0`:
+   like, remix, commenti, CTR bayesiano, freschezza e penalità di ripetizione
+   autore. Formula pura e SQL sono testabili/replayable.
+5. Dieci smoke storici resi portabili (base URL e Chromium configurabili) e
+   collegati alla GitHub Action insieme a social, editor, telemetria e WCAG.
+6. Quality gate esteso: audit runtime, unit test, coverage, storage, rotazione,
+   budget raw/gzip dell’editor, peso dei moduli, payload progetti e soglie di
+   debito TypeScript.
+7. `GET /projects` non legge più JSON Fabric né byte/base64 delle miniature:
+   selezione esplicita, `pageCount` calcolato nel DB e miniatura privata servita
+   da endpoint autenticato. Il percorso R2 è completo lato codice; in live
+   resta impossibile attivarlo senza `STORAGE_SECRET_KEY`.
+8. Query KPI e ranking estratte rispettivamente in
+   `src/lib/server/product-kpis.ts` e `social-explore.ts`, alleggerendo i
+   controller Admin/Social.
+9. Debito ridotto: `as any` **304→290**, `@ts-ignore` **45→0**; le soppressioni
+   necessarie sono `@ts-expect-error` verificabili e la CI blocca regressioni.
+10. Audit WCAG con axe su home/gallery/sign-in/roadmap: **0 violazioni
+    serie/critiche**, focus tastiera verde. Corretti contrasto landing e
+    caricamento locale improprio di Vercel Analytics.
+
+### Verifica finale locale
+
+- `npm run check`: verde, incluse typecheck, ESLint, audit runtime 0, coverage,
+  sicurezza MCP, build Next 15.5.21 e budget.
+- E2E: Social/operativo **15/15 suite**, Editor **28/28**, smoke **10/10**,
+  telemetria prodotto verde, WCAG verde, Mobile Recovery **100/100**.
+- Nessun flaky nel passaggio finale.
+- Editor: **470 kB First Load JS**; manifest misurato dal gate:
+  **1.311.146 B raw / 396.188 B gzip**.
+- Debito sotto budget: `as any` 290, `@ts-ignore` 0, eslint-disable 48;
+  `use-editor` 3.723 righe, Social API 1.741, Admin API 1.474.
+
+### Prossima coda autonoma
+
+1. DB di staging e smoke produzione non mutanti.
+2. Nuovo split editor/Properties e altra riduzione `as any`/lint disable.
+3. Anti-spam, replay e sperimentazione A/B del ranking.
+4. MUSA V1 e Immaginia Quest.
+5. Root autenticata→Dashboard e homepage locali/SEO/hreflang.
+6. Arabo/RTL e CJK.
+7. Kanban professionale e approvazioni.
+8. Sottotitoli Video.
+9. Preparazione Capacitor/deep-link/store.
+10. Portfolio, critica, opportunità e automazioni n8n.
+
+### Dipendenze umane residue
+
+Marco deve soltanto creare/autorizzare risorse che devono essere intestate a
+lui: Secret Access Key R2, client OAuth, SMTP, proprietà Search Console,
+account Apple/Google e scelta legale della licenza pubblica. Non deve scrivere
+codice. La guida passo-passo è
+`docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md`; dopo che i valori saranno inseriti
+negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
+
+### Aggiornamento documentazione/pubblico
+
+`ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
+la route pubblica `/roadmap` sono allineati a **2026.07.24-2**. Dopo il push:
+attendere Quality e Vercel, poi verificare versione, revisione, health/DB,
+storage status e contenuto della pagina pubblica.
+
+## 🔎 RIAUDIT STORICO 24/7 — fotografia prima del blocco 1–10
 
 Marco ha chiesto di rileggere il progetto dopo molte modifiche, verificare il
 funzionamento, aggiornare tutte le roadmap (compresa quella pubblica) e

@@ -1,7 +1,8 @@
 // Verifica che le funzioni di export estratte funzionino: ogni save* deve
 // avviare un download senza errori JS.
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const ctx = await b.newContext({ acceptDownloads: true });
 const p = await ctx.newPage();
 let ok = true;
@@ -25,7 +26,7 @@ async function expectDownload(label, fn) {
 }
 
 try {
-  await p.goto("http://localhost:3005/demo", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
   await p.evaluate(() => {
     const ed = window.__ed;

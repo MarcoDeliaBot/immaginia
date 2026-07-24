@@ -79,9 +79,8 @@ export const MagicLayersSidebar = ({
   );
 
   const selectedObject = editor?.selectedObjects[0];
-  // @ts-ignore — elemento immagine già decodificato (regola "se la vedi…")
+  // @ts-expect-error — elemento immagine già decodificato (regola "se la vedi…")
   const originalEl: HTMLImageElement | undefined = selectedObject?._originalElement;
-  // @ts-ignore
   const imageSrc: string | undefined = originalEl?.currentSrc || originalEl?.src;
 
   const onClose = () => onChangeActiveTool("select");

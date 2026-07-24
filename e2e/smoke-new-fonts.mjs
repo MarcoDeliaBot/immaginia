@@ -1,12 +1,13 @@
 // Verifica che i nuovi font (ondata #F3) si applichino nell'editor e che il CSS
 // self-hosted li renda disponibili (document.fonts.load li trova).
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
 let ok = true;
 const check = (c, l) => { console.log(`${c ? "PASS" : "FAIL"} · ${l}`); if (!c) ok = false; };
 try {
-  await p.goto("http://localhost:3001/demo", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForFunction(() => !!window.__ed, { timeout: 45000 });
   const NEW = ["Bangers", "Alegreya", "IBM Plex Mono", "Kaushan Script", "Heebo"];
   for (const fam of NEW) {

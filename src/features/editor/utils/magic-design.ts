@@ -141,7 +141,6 @@ export const buildMagicDesign = (editor: Editor, spec: MagicSpec) => {
     fontWeight: 700,
     fill: p.text,
     textAlign: "center",
-    // @ts-ignore — richiesto dal loader JSON
     styles: {},
   });
 
@@ -157,7 +156,6 @@ export const buildMagicDesign = (editor: Editor, spec: MagicSpec) => {
     fill: p.text,
     opacity: 0.85,
     textAlign: "center",
-    // @ts-ignore
     styles: {},
   });
 
@@ -183,7 +181,6 @@ export const buildMagicDesign = (editor: Editor, spec: MagicSpec) => {
     fontWeight: 600,
     fill: p.bg,
     textAlign: "center",
-    // @ts-ignore
     styles: {},
   });
 

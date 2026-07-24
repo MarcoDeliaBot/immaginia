@@ -1,7 +1,8 @@
 // Verifica che la CSP non rompa l'app: nessuna violazione CSP su landing ed
 // editor, e le pagine renderizzano.
 import { chromium } from "playwright";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium" });
+import { BASE_URL, launchOptions } from "./smoke-env.mjs";
+const b = await chromium.launch(launchOptions);
 const p = await b.newPage();
 const cspViolations = [];
 p.on("console", (m) => {
@@ -12,7 +13,7 @@ let ok = true;
 const check = (c, l) => { console.log(`${c?"PASS":"FAIL"} · ${l}`); if(!c) ok=false; };
 try {
   // 1) LANDING
-  await p.goto("http://localhost:3000/", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForTimeout(2500);
   const landingText = await p.evaluate(() => document.body.innerText.length);
   check(landingText > 200, `landing renderizza (testo ${landingText} char)`);
@@ -24,7 +25,7 @@ try {
   check(!!styled, `stili applicati (cursor: ${styled})`);
 
   // 2) EDITOR (demo) — deve caricare senza violazioni; su prod __ed non è esposto
-  await p.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await p.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 45000 });
   await p.waitForTimeout(4000);
   const editorHasCanvas = await p.evaluate(() => !!document.querySelector("canvas"));
   check(editorHasCanvas, "editor: il canvas è presente (script non bloccati)");

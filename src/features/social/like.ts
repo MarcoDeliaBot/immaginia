@@ -4,9 +4,25 @@
 export async function toggleLikeRequest(
   projectId: string,
   currentlyLiked: boolean,
+  context?: {
+    source?: string;
+    rankingVersion?: string;
+    position?: number;
+  },
 ): Promise<{ liked: boolean; likeCount: number }> {
   const res = await fetch(`/api/social/like/${encodeURIComponent(projectId)}`, {
     method: currentlyLiked ? "DELETE" : "POST",
+    headers: {
+      ...(context?.source
+        ? { "x-immaginia-source": context.source }
+        : {}),
+      ...(context?.rankingVersion
+        ? { "x-immaginia-ranking-version": context.rankingVersion }
+        : {}),
+      ...(context?.position
+        ? { "x-immaginia-position": String(context.position) }
+        : {}),
+    },
   });
   if (res.status === 401) {
     const e = new Error("unauthorized");

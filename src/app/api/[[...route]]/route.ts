@@ -18,6 +18,7 @@ import tickets from "./tickets";
 import collaboration from "./collaboration";
 import health from "./health";
 import mcp from "./mcp";
+import productAnalytics from "./product-analytics";
 
 import authConfig from "@/auth.config";
 
@@ -58,6 +59,7 @@ const routes = app
   .route("/tickets", tickets)
   .route("/collaboration", collaboration)
   .route("/mcp", mcp)
+  .route("/analytics", productAnalytics)
   .route("/health", health);
 
 export const GET = handle(app);
