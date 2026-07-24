@@ -102,6 +102,23 @@ pulsante **`⚙ Pannello DNS`** in alto a destra.
 > posta insieme. Serve il **Pannello DNS**, che modifica i record dentro la
 > zona esistente.
 
+### Come si aggiunge un record nel Pannello DNS di ServerPlan
+
+L'editor è in stile PowerDNS. In fondo alla pagina c'è il form **Name / Type /
+Content / Priority / TTL**:
+
+- **Name vuoto = dominio radice** (sotto il campo compare il suffisso
+  `.immaginia.com`, che viene aggiunto in automatico). Se il pannello rifiuta
+  il campo vuoto, scrivere `immaginia.com`.
+- Premere **`Add record`**, verificare che la riga compaia nell'elenco sopra,
+  poi **`Save changes`**: senza il salvataggio la modifica non viene applicata.
+- Se il contenuto TXT viene rifiutato, racchiuderlo fra virgolette doppie.
+
+Zona verificata il 25/7: SOA, 3×NS, `A immaginia.com → 216.198.79.1`,
+`MX → mail.immaginia.com`, `A mail/webmail → 77.39.213.118`,
+`CNAME www → 2e1a144b4912de90.vercel-dns-017.com`. **Nessun TXT.**
+Proprietario della zona: WEB AGENCY S.R.L.S.
+
 ### SPF e DKIM mancano nella zona pubblica
 
 Non è un dettaglio estetico: senza SPF e DKIM pubblicati, le email inviate da
@@ -111,9 +128,17 @@ regge. Da copiare nel Pannello DNS di ServerPlan, prendendo i valori esatti da
 Plesk:
 
 ```
-TXT   @                    v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com -all
+TXT   (name vuoto)         v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all
 TXT   default._domainkey   v=DKIM1; p=… (il valore lungo, per intero)
 ```
+
+> ⚠️ **`~all`, non `-all`.** Il valore in Plesk finisce con `-all`: significa
+> «tutto ciò che non è in questa lista va **rifiutato**». Pubblicarlo su un
+> dominio che finora non aveva SPF è il modo classico per far sparire la posta:
+> basta un mittente legittimo dimenticato (o un futuro provider transazionale
+> per Immaginia) e quei messaggi vengono buttati, non messi in spam. `~all`
+> li segna come sospetti senza distruggerli. Si stringe a `-all` dopo qualche
+> settimana, verificato che non si perde nulla.
 
 ## Passo 3-bis — Verifica Google Search Console (record TXT)
 
