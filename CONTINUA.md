@@ -73,8 +73,14 @@ portali al completamento». Fatti tutti e cinque, ognuno con prove.
 - 17 chiavi i18n nuove in tutti e 32 i dizionari.
 
 ### Da fare dopo il deploy
-`GET /api/admin/migrate?key=…` e verificare che `tables` contenga
-`abuse_review`, `public_design.canvasSignals` e `quest_notice`.
+In `/admin`, pulsante **"Esegui la migrazione"** (nuovo, 24/7): `tables` deve
+contenere `abuse_review`, `public_design.canvasSignals` e `quest_notice`.
+
+**Errore trovato subito da Marco:** `CLAUDE.md` documentava
+`/api/admin/migrate?key=imm-setup-2026`, ma `hasAdminSetupKey` legge **solo**
+l'header `x-admin-key` — dal browser risponde sempre `{"error":"Unauthorized"}`.
+Corretti sia `CLAUDE.md` sia il pannello: `admin-migrate-panel.tsx` manda la
+chiave nell'intestazione e mostra l'elenco delle tabelle verificate.
 
 Verifica: `npm run check` verde e `npm run staging` con tutte le suite del
 browser verdi.

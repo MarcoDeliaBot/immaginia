@@ -39,6 +39,7 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
+import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminProjectList } from "./admin-project-list";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
 import { AdminAnalyticsSections } from "./admin-sections";
@@ -669,6 +670,10 @@ const AdminPage = () => {
             </div>
           </section>
         )}
+
+        {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
+            quindi il pulsante è l'unico modo comodo di lanciarla. */}
+        <AdminMigratePanel adminKey={key} />
 
         {/* ── DIAGNOSTICA STORAGE R2 (Marco 23/7): perché il bucket è vuoto? ── */}
         <section className="space-y-3" data-testid="admin-storage">

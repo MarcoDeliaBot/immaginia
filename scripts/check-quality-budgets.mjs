@@ -60,7 +60,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_164,
+  1_169,
   " righe",
 );
 
@@ -109,6 +109,12 @@ const splitModules = [
     module: "src/app/api/[[...route]]/social-messages.ts",
     consumer: "src/app/api/[[...route]]/social.ts",
     marker: "registerSocialMessages",
+  },
+  {
+    label: "migrazione fuori dal pannello Admin",
+    module: "src/app/admin/admin-migrate-panel.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminMigratePanel",
   },
   {
     label: "ombra immagine fuori da Properties",

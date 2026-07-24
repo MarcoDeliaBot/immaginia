@@ -65,6 +65,7 @@ const page = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
 
 let reviewBody = null;
 let queueRequests = 0;
+const migrateCalls = [];
 let queueState = queueWith([suspect, watched], {
   suspect: 1,
   watch: 1,
@@ -90,6 +91,13 @@ await page.route("**/api/admin/**", async (route) => {
   if (p.endsWith("/abuse")) {
     queueRequests += 1;
     return json(queueState);
+  }
+  if (p.endsWith("/migrate")) {
+    migrateCalls.push(route.request().headers()["x-admin-key"] ?? null);
+    return json({
+      ok: true,
+      tables: ["feedback", "abuse_review", "public_design.canvasSignals", "quest_notice"],
+    });
   }
   if (p.endsWith("/stats")) return json({ ok: true, users: 2, projects: 4, feedback: 0, activity: 0 });
   if (p.endsWith("/whoami")) return json({ ok: true, loggedIn: true, email: "marco@test.it", role: "superuser", hasValidKey: true });
@@ -167,6 +175,25 @@ try {
   await page.click('[data-testid="abuse-refresh"]');
   await page.waitForSelector('[data-testid="abuse-empty"]', { timeout: 10_000 });
   pass("con zero segnali mostra un messaggio chiaro invece del vuoto");
+  // ── Migrazione database: la chiave viaggia SOLO nell'header ──
+  await page.waitForSelector('[data-testid="admin-migrate"]', { timeout: 10_000 });
+  await page.click('[data-testid="migrate-run"]');
+  await page.waitForSelector('[data-testid="migrate-result"]', { timeout: 10_000 });
+  check(
+    migrateCalls.length === 1 && migrateCalls[0] === ADMIN_KEY,
+    "il pulsante manda la chiave nell'intestazione x-admin-key",
+  );
+  const migrateText = await page.textContent('[data-testid="migrate-result"]');
+  check(
+    migrateText.includes("Migrazione eseguita"),
+    "mostra l'esito in chiaro invece del JSON grezzo",
+  );
+  for (const table of ["abuse_review", "public_design.canvasSignals", "quest_notice"]) {
+    check(
+      (await page.locator(`[data-testid="migrate-table-${table}"]`).count()) === 1,
+      `elenca la tabella ${table} così si verifica a colpo d'occhio`,
+    );
+  }
 } catch (error) {
   fail(`eccezione: ${error?.message || error}`);
 }

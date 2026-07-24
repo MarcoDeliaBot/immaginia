@@ -43,9 +43,15 @@ UploadThing, Replicate, Stripe, ecc.) stanno su **Vercel → Settings →
 Environment Variables**, non su GitHub.
 
 ## Pattern chiave (impararli evita errori)
-- **Migrazioni DB idempotenti via endpoint**: `GET /api/admin/migrate?key=imm-setup-2026`
-  esegue `CREATE TABLE IF NOT EXISTS` / `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`
-  e torna `{ok, tables:[...]}`. Per un nuovo schema: (a) aggiungi la tabella in
+- **Migrazioni DB idempotenti via endpoint**: `GET /api/admin/migrate` esegue
+  `CREATE TABLE IF NOT EXISTS` / `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` e
+  torna `{ok, tables:[...]}`. ⚠️ **La chiave si legge SOLO dall'intestazione
+  `x-admin-key`**: `?key=…` nell'URL non viene letto e risponde sempre 401 —
+  aprirlo dal browser non funziona (errore già fatto il 24/7). Dal 24/7 c'è il
+  **pulsante "Esegui la migrazione"** in `/admin`, che usa la chiave già in
+  localStorage: è il modo previsto. Da riga di comando serve
+  `curl -H "x-admin-key: $ADMIN_SETUP_KEY" .../api/admin/migrate`.
+  Essere superuser **non basta**: la migrate richiede la chiave. Per un nuovo schema: (a) aggiungi la tabella in
   `src/db/schema.ts` — le tabelle **nuove** sono sicure; le **colonne su tabelle
   esistenti** (es. `user`) vanno tenute FUORI dallo schema drizzle, così il login
   non dipende mai da una colonna appena aggiunta; (b) aggiungi un blocco `vN` in

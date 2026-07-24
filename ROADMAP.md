@@ -150,9 +150,16 @@ sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
 | 14 | Attestati condivisibili come immagine e pagina profilo dei traguardi | Nessuno: interamente nel repository |
 | 15 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 
-**Da fare dopo il deploy:** chiamare
-`GET /api/admin/migrate?key=…` e verificare che `tables` contenga
-`abuse_review`, `public_design.canvasSignals` e `quest_notice`.
+**Da fare dopo il deploy:** in `/admin`, pulsante **"Esegui la migrazione"**;
+`tables` deve contenere `abuse_review`, `public_design.canvasSignals` e
+`quest_notice`.
+
+> ⚠️ **Correzione del 24/7:** la chiave della migrate si legge **solo**
+> dall'intestazione `x-admin-key`. `/api/admin/migrate?key=…` aperto dal
+> browser risponde **sempre 401** — `CLAUDE.md` lo documentava male e Marco ci
+> è cascato al primo tentativo. Ora c'è il pulsante nel pannello (usa la chiave
+> già in localStorage) e `CLAUDE.md` è corretto. Essere superuser non basta:
+> la migrate richiede la chiave.
 
 Verifica locale della release: `npm run check` verde (typecheck, lint, audit
 runtime **0 vulnerabilità**, unit **55/55**, coverage 6 moduli, resilienza
