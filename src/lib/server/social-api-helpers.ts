@@ -7,13 +7,10 @@ import {
 } from "@/lib/server/social-integrity";
 
 type AuthEnvelope = { token?: { id?: string } };
-type DatabaseRow = Record<string, any>;
 
-export const rowsOf = <T = DatabaseRow>(result: unknown): T[] => {
-  const value = result as { rows?: T[] } | T[] | null;
-  if (Array.isArray(value)) return value;
-  return value?.rows ?? [];
-};
+// `rowsOf` vive ora in sql-rows.ts, condiviso con le rotte admin (terzo
+// refactoring, 24/7). Riesportato qui per non toccare i chiamanti storici.
+export { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
 
 export const optionalSocialUserId = async (
   context: Context,

@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
-import { and, asc, desc, eq, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql, type SQL } from "drizzle-orm";
 import { getAuthUser } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 import bcrypt from "bcryptjs";
@@ -37,7 +37,12 @@ import {
   ensureSupportTables,
 } from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
+import {
+  MIGRATED_TABLES,
+  runAdminMigrations,
+} from "@/lib/server/admin-migrations";
 import { getProductKpis } from "@/lib/server/product-kpis";
+import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
 import {
   attachProjectsToUsers,
   getAdminProjectCatalog,
@@ -95,431 +100,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ error: "Unauthorized" }, 401);
     }
     try {
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "feedback" (
-          "id" text PRIMARY KEY,
-          "userId" text,
-          "email" text,
-          "message" text NOT NULL,
-          "page" text,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "activity_log" (
-          "id" text PRIMARY KEY,
-          "userId" text NOT NULL,
-          "action" text NOT NULL,
-          "targetId" text,
-          "meta" text,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "activity_user_idx"
-        ON "activity_log" ("userId", "createdAt")
-      `);
-      // v16 (22/7): feedback letti/da leggere nel pannello admin
-      await db.execute(sql`
-        ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "readAt" timestamp
-      `);
-      // v2: data d'iscrizione (le righe esistenti prendono now())
-      await db.execute(sql`
-        ALTER TABLE "user"
-        ADD COLUMN IF NOT EXISTS "createdAt" timestamp DEFAULT now()
-      `);
-      // v3 (19/7): ruoli + seed del superuser (idempotente)
-      await db.execute(sql`
-        ALTER TABLE "user"
-        ADD COLUMN IF NOT EXISTS "role" text NOT NULL DEFAULT 'user'
-      `);
-      const superuserEmail = process.env.SUPERUSER_EMAIL?.trim().toLowerCase();
-      if (superuserEmail) {
-        await db.execute(sql`
-          UPDATE "user" SET "role" = 'superuser'
-          WHERE lower("email") = ${superuserEmail}
-        `);
-      }
-      // v5 (19/7): "per cosa usi Immaginia" (profilo account)
-      await db.execute(sql`
-        ALTER TABLE "user"
-        ADD COLUMN IF NOT EXISTS "usage" text
-      `);
-      // v6 (19/7): campi profilo social — Tranche 1 (studio in
-      // docs/STUDIO-PROFILO-SOCIAL.md). Tutte raw, fuori dallo schema drizzle.
-      for (const col of [
-        "handle",
-        "bio",
-        "gender",
-        '"publicEmail"',
-        "country",
-        "website",
-        "links",
-      ]) {
-        await db.execute(
-          sql.raw(`ALTER TABLE "user" ADD COLUMN IF NOT EXISTS ${col} text`),
-        );
-      }
-      await db.execute(sql`
-        ALTER TABLE "user" ADD COLUMN IF NOT EXISTS "birthdate" date
-      `);
-      // @handle UNICO e case-insensitive; indice PARZIALE così i NULL non
-      // contano (chi non ha ancora scelto l'handle non blocca gli altri)
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "user_handle_unique"
-        ON "user" (lower("handle")) WHERE "handle" IS NOT NULL
-      `);
-      // v15 (21/7): centro assistenza con coda e thread bidirezionale.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "ticket" (
-          "id" text PRIMARY KEY,
-          "userId" text,
-          "email" text,
-          "subject" text NOT NULL,
-          "category" text NOT NULL DEFAULT 'altro',
-          "status" text NOT NULL DEFAULT 'aperto',
-          "priority" text NOT NULL DEFAULT 'media',
-          "assigneeId" text,
-          "source" text NOT NULL DEFAULT 'supporto',
-          "refId" text,
-          "createdAt" timestamp NOT NULL DEFAULT now(),
-          "updatedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "ticket_message" (
-          "id" text PRIMARY KEY,
-          "ticketId" text NOT NULL,
-          "authorId" text,
-          "fromAdmin" boolean NOT NULL DEFAULT false,
-          "text" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "ticket_user_idx"
-        ON "ticket" ("userId", "updatedAt")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "ticket_queue_idx"
-        ON "ticket" ("status", "priority", "updatedAt")
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "ticket_source_unique"
-        ON "ticket" ("source", "refId")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "ticket_message_idx"
-        ON "ticket_message" ("ticketId", "createdAt")
-      `);
-      // Email univoca senza distinzione maiuscole/minuscole: evita account
-      // duplicati e chiude la race tra due registrazioni contemporanee.
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "user_email_unique"
-        ON "user" (lower("email"))
-      `);
-      // v4 (19/7): note di progetto (taccuino richieste cliente)
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "project_note" (
-          "id" text PRIMARY KEY,
-          "projectId" text NOT NULL,
-          "userId" text NOT NULL,
-          "text" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now(),
-          "updatedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "project_note_idx"
-        ON "project_note" ("userId", "projectId", "createdAt")
-      `);
-      // v7 (20/7): IMMAGINIA SOCIAL S1 — snapshot pubblici dei progetti.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "public_design" (
-          "id" text PRIMARY KEY,
-          "projectId" text NOT NULL UNIQUE,
-          "userId" text NOT NULL,
-          "title" text NOT NULL,
-          "thumbnailUrl" text,
-          "json" text NOT NULL,
-          "width" integer NOT NULL,
-          "height" integer NOT NULL,
-          "likeCount" integer NOT NULL DEFAULT 0,
-          "useCount" integer NOT NULL DEFAULT 0,
-          "publishedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "public_design_recent_idx"
-        ON "public_design" ("publishedAt")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "public_design_user_idx"
-        ON "public_design" ("userId", "publishedAt")
-      `);
-      // v8 (20/7): SOCIAL S2 — "mi piace" (un like per utente+progetto).
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "design_like" (
-          "id" text PRIMARY KEY,
-          "userId" text NOT NULL,
-          "projectId" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "design_like_unique"
-        ON "design_like" ("userId", "projectId")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "design_like_project_idx"
-        ON "design_like" ("projectId")
-      `);
-      // v9 (20/7): SOCIAL S2 — "segui" (follower → following, coppia UNICA).
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "follow" (
-          "id" text PRIMARY KEY,
-          "followerId" text NOT NULL,
-          "followingId" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "follow_unique"
-        ON "follow" ("followerId", "followingId")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "follow_following_idx" ON "follow" ("followingId")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "follow_follower_idx" ON "follow" ("followerId")
-      `);
-      // v10 (20/7): SOCIAL S2 — amicizia (richiesta→accetta).
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "friendship" (
-          "id" text PRIMARY KEY,
-          "requesterId" text NOT NULL,
-          "addresseeId" text NOT NULL,
-          "status" text NOT NULL DEFAULT 'pending',
-          "createdAt" timestamp NOT NULL DEFAULT now(),
-          "updatedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "friendship_pair"
-        ON "friendship" ("requesterId", "addresseeId")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "friendship_addressee_idx"
-        ON "friendship" ("addresseeId", "status")
-      `);
-      // v11 (20/7): SOCIAL S3 — commenti + segnalazioni.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "design_comment" (
-          "id" text PRIMARY KEY,
-          "designId" text NOT NULL,
-          "userId" text NOT NULL,
-          "text" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "design_comment_idx"
-        ON "design_comment" ("designId", "createdAt")
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "comment_report" (
-          "id" text PRIMARY KEY,
-          "commentId" text NOT NULL,
-          "userId" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "comment_report_unique"
-        ON "comment_report" ("commentId", "userId")
-      `);
-      // v12 (20/7): SOCIAL S4 — notifiche (la campanella).
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "notification" (
-          "id" text PRIMARY KEY,
-          "userId" text NOT NULL,
-          "type" text NOT NULL,
-          "actorId" text,
-          "targetId" text,
-          "meta" text,
-          "read" boolean NOT NULL DEFAULT false,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "notification_idx"
-        ON "notification" ("userId", "createdAt")
-      `);
-      // v13 (20/7): SOCIAL S4 — raccolte (alla Pinterest) + messaggi privati.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "collection" (
-          "id" text PRIMARY KEY,
-          "userId" text NOT NULL,
-          "name" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "collection_user_idx"
-        ON "collection" ("userId")
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "collection_item" (
-          "id" text PRIMARY KEY,
-          "collectionId" text NOT NULL,
-          "designId" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE UNIQUE INDEX IF NOT EXISTS "collection_item_unique"
-        ON "collection_item" ("collectionId", "designId")
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "message" (
-          "id" text PRIMARY KEY,
-          "senderId" text NOT NULL,
-          "recipientId" text NOT NULL,
-          "text" text NOT NULL,
-          "read" boolean NOT NULL DEFAULT false,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "message_recipient_idx"
-        ON "message" ("recipientId", "createdAt")
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "message_sender_idx"
-        ON "message" ("senderId", "createdAt")
-      `);
-      // v14 (20/7): SOCIAL S4 — hashtag scritti dall'autore sui design pubblici.
-      await db.execute(sql`
-        ALTER TABLE "public_design" ADD COLUMN IF NOT EXISTS "tags" text
-      `);
-      // v16 (21/7): collaborazione privata, revisione e versioni.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "project_share_link" (
-          "id" text PRIMARY KEY,
-          "projectId" text NOT NULL,
-          "userId" text NOT NULL,
-          "tokenHash" text NOT NULL UNIQUE,
-          "role" text NOT NULL DEFAULT 'commenter',
-          "expiresAt" timestamp NOT NULL,
-          "revokedAt" timestamp,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "project_share_project_idx"
-        ON "project_share_link" ("projectId", "createdAt")
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "review_comment" (
-          "id" text PRIMARY KEY,
-          "projectId" text NOT NULL,
-          "shareId" text NOT NULL,
-          "authorId" text,
-          "guestName" text,
-          "text" text NOT NULL,
-          "x" integer,
-          "y" integer,
-          "pageId" text,
-          "elementId" text,
-          "status" text NOT NULL DEFAULT 'open',
-          "createdAt" timestamp NOT NULL DEFAULT now(),
-          "updatedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "review_comment_project_idx"
-        ON "review_comment" ("projectId", "createdAt")
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "project_review_state" (
-          "projectId" text PRIMARY KEY,
-          "status" text NOT NULL DEFAULT 'draft',
-          "actorName" text,
-          "updatedAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "project_version" (
-          "id" text PRIMARY KEY,
-          "projectId" text NOT NULL,
-          "userId" text NOT NULL,
-          "name" text NOT NULL,
-          "json" text NOT NULL,
-          "width" integer NOT NULL,
-          "height" integer NOT NULL,
-          "thumbnailUrl" text,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`
-        CREATE INDEX IF NOT EXISTS "project_version_idx"
-        ON "project_version" ("projectId", "createdAt")
-      `);
-      // v17 (21/7): blocca/silenzia e report su profili/design.
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "user_safety" (
-          "id" text PRIMARY KEY, "userId" text NOT NULL,
-          "targetUserId" text NOT NULL, "kind" text NOT NULL,
-          "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "user_safety_unique"
-        ON "user_safety" ("userId", "targetUserId", "kind")`);
-      await db.execute(sql`CREATE INDEX IF NOT EXISTS "user_safety_target_idx"
-        ON "user_safety" ("targetUserId", "kind")`);
-      await db.execute(sql`
-        CREATE TABLE IF NOT EXISTS "social_report" (
-          "id" text PRIMARY KEY, "reporterId" text NOT NULL,
-          "targetType" text NOT NULL, "targetId" text NOT NULL,
-          "reason" text NOT NULL, "createdAt" timestamp NOT NULL DEFAULT now()
-        )
-      `);
-      await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "social_report_unique"
-        ON "social_report" ("reporterId", "targetType", "targetId")`);
-      await db.execute(sql`CREATE INDEX IF NOT EXISTS "social_report_target_idx"
-        ON "social_report" ("targetType", "targetId")`);
-      return c.json({
-        ok: true,
-        tables: [
-          "feedback",
-          "ticket",
-          "ticket_message",
-          "activity_log",
-          "user.createdAt",
-          "user.role+seed",
-          "project_note",
-          "user.usage",
-          "user.profile-v6",
-          "user.email-unique",
-          "public_design",
-          "design_like",
-          "follow",
-          "friendship",
-          "design_comment",
-          "comment_report",
-          "notification",
-          "collection",
-          "collection_item",
-          "message",
-          "public_design.tags",
-          "project_share_link",
-          "review_comment",
-          "project_review_state",
-          "project_version",
-          "user_safety",
-          "social_report",
-        ],
-      });
+      await runAdminMigrations();
+      return c.json({ ok: true, tables: [...MIGRATED_TABLES] });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
     }
@@ -926,10 +508,12 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/analytics", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const section = c.req.query("section") ?? "";
-    const rows = async (q: any): Promise<any[]> => {
+    // Lettura tollerante: se una colonna/tabella manca, la sezione torna
+    // vuota e le altre arrivano lo stesso. Generica, così chi conosce la
+    // forma della propria query non perde il tipo.
+    const rows = async <T = SqlRow>(q: SQL): Promise<T[]> => {
       try {
-        const r: any = await db.execute(q);
-        return (r?.rows ?? r ?? []) as any[];
+        return rowsOf<T>(await db.execute(q));
       } catch {
         return [];
       }
@@ -937,7 +521,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
 
     if (section === "users") {
       const [list, perDay, projectList] = await Promise.all([
-        rows(sql`
+        rows<{ id: string }>(sql`
           SELECT u."id", u."name", u."email",
                  to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
                  COALESCE(u."role", 'user') AS "role",
@@ -961,7 +545,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
       // fallback pre-migrazione (senza createdAt/role)
       const listSafe = list.length
         ? list
-        : await rows(sql`
+        : await rows<{ id: string }>(sql`
             SELECT u."id", u."name", u."email", NULL AS "createdAt",
                    'user' AS "role",
                    count(p."id")::int AS "projects"
@@ -1296,10 +880,11 @@ const app = new Hono<{ Variables: AdminVariables }>()
       const { userId, role } = c.req.valid("json");
       try {
         // mai toccare un superuser
-        const cur: any = await db.execute(
-          sql`SELECT "role" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+        const curRows = rowsOf(
+          await db.execute(
+            sql`SELECT "role" FROM "user" WHERE "id" = ${userId} LIMIT 1`,
+          ),
         );
-        const curRows = (cur?.rows ?? cur ?? []) as any[];
         if (!curRows.length) return c.json({ error: "not found" }, 404);
         if (curRows[0]?.role === "superuser") {
           return c.json({ error: "superuser is untouchable" }, 403);
@@ -1379,7 +964,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
         ORDER BY p."updatedAt" DESC
         LIMIT 300
       `);
-      const list = (r?.rows ?? r ?? []) as any[];
+      const list = rowsOf(r);
       return c.json({ ok: true, list });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200), list: [] });
@@ -1392,7 +977,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
       const r: any = await db.execute(sql`
         SELECT "id", "email", "name" FROM "user" ORDER BY "email" ASC LIMIT 500
       `);
-      const list = (r?.rows ?? r ?? []) as any[];
+      const list = rowsOf(r);
       return c.json({ ok: true, list });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200), list: [] });

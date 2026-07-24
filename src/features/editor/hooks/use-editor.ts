@@ -2,15 +2,11 @@ import { fabric } from "fabric";
 import { useCallback, useState, useMemo, useRef } from "react";
 
 import { 
-  Editor, 
+  Editor,
   FILL_COLOR,
   STROKE_WIDTH,
   STROKE_COLOR,
-  CIRCLE_OPTIONS,
-  DIAMOND_OPTIONS,
-  TRIANGLE_OPTIONS,
-  BuildEditorProps, 
-  RECTANGLE_OPTIONS,
+  BuildEditorProps,
   EditorHookProps,
   STROKE_DASH_ARRAY,
   TEXT_OPTIONS,
@@ -50,21 +46,10 @@ import {
   isAutoPageName,
 } from "@/features/editor/utils/pages";
 import { applyFrame, getFrameName, FrameName } from "@/features/editor/utils/frames";
-import {
-  SHAPE_CATALOG,
-  LINE_CATALOG,
-  LineMarker,
-} from "@/features/editor/utils/shapes";
-import { DECOR_CATALOG } from "@/features/editor/utils/decor";
-import { BUTTON_CATALOG, arrowRightPath } from "@/features/editor/utils/buttons";
-import { ARROW_CATALOG, ARROW_FILL } from "@/features/editor/utils/arrows";
 import { roundedPolygonPath, straightPathPoints } from "@/features/editor/utils/round-corners";
 import { initShapeText } from "@/features/editor/utils/shape-text";
 import { FxType } from "@/features/editor/utils/fx-core";
-import {
-  getFrameDef,
-  FRAME_PLACEHOLDER_FILL,
-} from "@/features/editor/utils/frame-shapes";
+import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
 import { TEXT_PRESETS } from "@/features/editor/utils/text-presets";
 import { buildTable } from "@/features/editor/utils/tables";
 import { startCrop as beginCrop, CropController } from "@/features/editor/utils/crop";
@@ -110,6 +95,7 @@ import {
 } from "@/features/editor/utils/align-distribute";
 import { createExporters } from "@/features/editor/utils/editor-exporters";
 import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
+import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -533,6 +519,19 @@ const buildEditor = ({
     canvas.add(object);
     canvas.setActiveObject(object);
   };
+
+  // Fabbriche di forme estratte in utils/editor-shape-factories.ts (terzo
+  // refactoring, 24/7): primitive, catalogo esteso, bottoni, decori, frecce,
+  // linee stilizzate e cornici. Riversate nell'Editor con lo spread, sotto.
+  const shapeFactories = createShapeFactories({
+    canvas,
+    addToCanvas,
+    getWorkspace,
+    fillColor,
+    strokeColor,
+    strokeWidth,
+    strokeDashArray,
+  });
 
   // ── Multi-pagina (#35) ────────────────────────────────────────────────
   // Estratta come funzione (non un metodo dell'oggetto Editor restituito
@@ -2240,498 +2239,7 @@ const buildEditor = ({
       });
       canvas.renderAll();
     },
-    addCircle: () => {
-      const object = new fabric.Circle({
-        ...CIRCLE_OPTIONS,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addSoftRectangle: () => {
-      const object = new fabric.Rect({
-        ...RECTANGLE_OPTIONS,
-        rx: 50,
-        ry: 50,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addRectangle: () => {
-      const object = new fabric.Rect({
-        ...RECTANGLE_OPTIONS,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addTriangle: () => {
-      const object = new fabric.Triangle({
-        ...TRIANGLE_OPTIONS,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addInverseTriangle: () => {
-      const HEIGHT = TRIANGLE_OPTIONS.height;
-      const WIDTH = TRIANGLE_OPTIONS.width;
-
-      const object = new fabric.Polygon(
-        [
-          { x: 0, y: 0 },
-          { x: WIDTH, y: 0 },
-          { x: WIDTH / 2, y: HEIGHT },
-        ],
-        {
-          ...TRIANGLE_OPTIONS,
-          fill: fillColor,
-          stroke: strokeColor,
-          strokeWidth: 0,
-          strokeDashArray: strokeDashArray,
-        }
-      );
-
-      addToCanvas(object);
-    },
-    addDiamond: () => {
-      const HEIGHT = DIAMOND_OPTIONS.height;
-      const WIDTH = DIAMOND_OPTIONS.width;
-
-      const object = new fabric.Polygon(
-        [
-          { x: WIDTH / 2, y: 0 },
-          { x: WIDTH, y: HEIGHT / 2 },
-          { x: WIDTH / 2, y: HEIGHT },
-          { x: 0, y: HEIGHT / 2 },
-        ],
-        {
-          ...DIAMOND_OPTIONS,
-          fill: fillColor,
-          stroke: strokeColor,
-          strokeWidth: 0,
-          strokeDashArray: strokeDashArray,
-        }
-      );
-      addToCanvas(object);
-    },
-    addStar: () => {
-      const spikes = 5;
-      const outer = 175;
-      const inner = 75;
-      const points = [];
-      for (let i = 0; i < spikes * 2; i++) {
-        const radius = i % 2 === 0 ? outer : inner;
-        const angle = (Math.PI / spikes) * i - Math.PI / 2;
-        points.push({
-          x: outer + radius * Math.cos(angle),
-          y: outer + radius * Math.sin(angle),
-        });
-      }
-
-      const object = new fabric.Polygon(points, {
-        left: 100,
-        top: 100,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addPentagon: () => {
-      const radius = 175;
-      const points = [];
-      for (let i = 0; i < 5; i++) {
-        const angle = ((2 * Math.PI) / 5) * i - Math.PI / 2;
-        points.push({
-          x: radius + radius * Math.cos(angle),
-          y: radius + radius * Math.sin(angle),
-        });
-      }
-
-      const object = new fabric.Polygon(points, {
-        left: 100,
-        top: 100,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addHexagon: () => {
-      const radius = 175;
-      const points = [];
-      for (let i = 0; i < 6; i++) {
-        const angle = ((2 * Math.PI) / 6) * i - Math.PI / 2;
-        points.push({
-          x: radius + radius * Math.cos(angle),
-          y: radius + radius * Math.sin(angle),
-        });
-      }
-
-      const object = new fabric.Polygon(points, {
-        left: 100,
-        top: 100,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addArrow: () => {
-      const w = 400;
-      const h = 220;
-      const points = [
-        { x: 0, y: h * 0.3 },
-        { x: w * 0.6, y: h * 0.3 },
-        { x: w * 0.6, y: 0 },
-        { x: w, y: h * 0.5 },
-        { x: w * 0.6, y: h },
-        { x: w * 0.6, y: h * 0.7 },
-        { x: 0, y: h * 0.7 },
-      ];
-
-      const object = new fabric.Polygon(points, {
-        left: 100,
-        top: 100,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addLine: () => {
-      const object = new fabric.Line([0, 0, 400, 0], {
-        left: 100,
-        top: 100,
-        stroke: strokeColor,
-        strokeWidth: Math.max(strokeWidth, 6),
-        strokeDashArray: strokeDashArray,
-      });
-
-      addToCanvas(object);
-    },
-    addHeart: () => {
-      const object = new fabric.Path(
-        "M 100 45 C 100 45 90 0 45 0 C 0 0 0 50 0 50 C 0 85 45 115 100 150 C 155 115 200 85 200 50 C 200 50 200 0 155 0 C 110 0 100 45 100 45 Z",
-        {
-          left: 100,
-          top: 100,
-          fill: fillColor,
-          stroke: strokeColor,
-          strokeWidth: 0,
-          strokeDashArray: strokeDashArray,
-        }
-      );
-
-      addToCanvas(object);
-    },
-    // ── Catalogo forme esteso (#75, parità LidoJS) ────────────────────────
-    addCatalogShape: (id: string) => {
-      const def = SHAPE_CATALOG.find((s) => s.id === id);
-      if (!def) return;
-      const common = {
-        left: 100,
-        top: 100,
-        fill: fillColor,
-        stroke: strokeColor,
-        strokeWidth: 0,
-        strokeDashArray: strokeDashArray,
-      };
-      const object = def.points
-        ? new fabric.Polygon(
-            def.points.map(([x, y]) => ({ x, y })),
-            common,
-          )
-        : new fabric.Path(def.path!, common);
-      addToCanvas(object);
-    },
-    // ── Elements decorativi (blob, onde, coriandoli, badge, splash, angoli):
-    // geometrie generate da noi in decor.ts — un path = oggetto singolo
-    // ricolorabile; più path = gruppo (i pezzi con fill proprio, tipo le
-    // pieghe scure dei nastri, restano fissi) ──────────────────────────────
-    // Button (Marco 23/7): pill arrotondati generati da noi. Rect con
-    // fill/gradiente/outline + ombra opzionale + freccia opzionale. Nome
-    // "button" così sono un elemento unico; l'utente ci mette il testo sopra.
-    addButtonElement: (id: string) => {
-      const def = BUTTON_CATALOG.find((b) => b.id === id);
-      if (!def) return;
-      const { w, h, r } = def;
-      let fill: unknown = def.fill ?? "";
-      if (def.gradient) {
-        fill = new fabric.Gradient({
-          type: "linear",
-          gradientUnits: "pixels",
-          coords: { x1: 0, y1: 0, x2: w, y2: h },
-          colorStops: [
-            { offset: 0, color: def.gradient[0] },
-            { offset: 1, color: def.gradient[1] },
-          ],
-        });
-      }
-      const rect = new fabric.Rect({
-        left: 0,
-        top: 0,
-        width: w,
-        height: h,
-        rx: r,
-        ry: r,
-        fill: fill as any,
-        stroke: def.stroke,
-        strokeWidth: def.strokeWidth ?? 0,
-        shadow: def.shadow
-          ? new fabric.Shadow({ color: "rgba(26,21,51,0.28)", blur: 16, offsetX: 0, offsetY: 8 })
-          : undefined,
-      });
-      const parts: fabric.Object[] = [rect];
-      if (def.arrow === "right") {
-        parts.push(
-          new fabric.Path(arrowRightPath(w - 46, h / 2, 14), {
-            stroke: def.arrowColor ?? "#ffffff",
-            strokeWidth: 5,
-            fill: "",
-            strokeLineCap: "round",
-            strokeLineJoin: "round",
-          }),
-        );
-      } else if (def.arrow === "circle") {
-        const cx = w - 52;
-        const cy = h / 2;
-        const rad = 24;
-        parts.push(
-          new fabric.Circle({ left: cx - rad, top: cy - rad, radius: rad, fill: "#ffffff" }),
-        );
-        parts.push(
-          new fabric.Path(arrowRightPath(cx, cy, 10), {
-            stroke: def.fill ?? "#000000",
-            strokeWidth: 4,
-            fill: "",
-            strokeLineCap: "round",
-            strokeLineJoin: "round",
-          }),
-        );
-      }
-      let object: fabric.Object;
-      if (parts.length === 1) {
-        rect.set({ name: "button" });
-        object = rect;
-      } else {
-        object = new fabric.Group(parts, { name: "button" });
-      }
-      addToCanvas(object);
-    },
-    addDecorElement: (id: string) => {
-      const def = DECOR_CATALOG.find((d) => d.id === id);
-      if (!def) return;
-      const parts = def.paths.map(
-        (p) =>
-          new fabric.Path(p.d, {
-            fill: p.fill ?? def.defaultFill,
-          }),
-      );
-      let object: fabric.Object;
-      if (parts.length === 1) {
-        parts[0].set({ name: "decor" });
-        object = parts[0];
-      } else {
-        object = new fabric.Group(parts, { name: "decor" });
-      }
-      addToCanvas(object);
-    },
-    // ── Frecce vettoriali originali (Marco 19/7): un path = un oggetto,
-    // ricolorabile come qualsiasi forma ─────────────────────────────────────
-    addArrowElement: (id: string) => {
-      const def = ARROW_CATALOG.find((a) => a.id === id);
-      if (!def) return;
-      const object = new fabric.Path(def.d, {
-        fill: ARROW_FILL,
-        name: "decor",
-      });
-      addToCanvas(object);
-    },
-    // ── Linee e frecce con terminali (#75) ────────────────────────────────
-    addStyledLine: (styleId: string) => {
-      const def =
-        LINE_CATALOG.find((l) => l.id === styleId) ?? LINE_CATALOG[0];
-      const LEN = 420;
-      const SW = 7;
-      const color = strokeColor;
-
-      // Costruisce il marcatore a un'estremità; `inset` = quanto la linea
-      // si ritira per non sbucare dal marcatore.
-      const mk = (
-        type: LineMarker,
-        at: "start" | "end",
-      ): { obj?: fabric.Object; inset: number } => {
-        const s = 27;
-        const dir = at === "end" ? 1 : -1;
-        const x = at === "end" ? LEN : 0;
-        switch (type) {
-          case "arrow":
-            return {
-              obj: new fabric.Path(
-                `M ${x - dir * s} ${-s * 0.62} L ${x} 0 L ${x - dir * s} ${s * 0.62}`,
-                {
-                  fill: "",
-                  stroke: color,
-                  strokeWidth: SW,
-                  strokeLineCap: "round",
-                  strokeLineJoin: "round",
-                },
-              ),
-              inset: SW / 2,
-            };
-          case "bar":
-            // Path, NON fabric.Line: Line piazza il tratto sfalsato di
-            // strokeWidth/2 rispetto ai Path (bug segnalato da Marco:
-            // "il tratto non va al centro della freccia", misurato 3,5px)
-            return {
-              obj: new fabric.Path(
-                `M ${x} ${-s * 0.55} L ${x} ${s * 0.55}`,
-                {
-                  fill: "",
-                  stroke: color,
-                  strokeWidth: SW,
-                },
-              ),
-              inset: 0,
-            };
-          case "circle":
-          case "circle-outline": {
-            const r = s * 0.42;
-            const outline = type === "circle-outline";
-            return {
-              obj: new fabric.Circle({
-                left: x - r - (outline ? (SW - 2) / 2 : 0),
-                top: -r - (outline ? (SW - 2) / 2 : 0),
-                radius: r,
-                fill: outline ? "#ffffff" : color,
-                stroke: outline ? color : undefined,
-                strokeWidth: outline ? SW - 2 : 0,
-              }),
-              inset: r,
-            };
-          }
-          case "square":
-          case "square-outline": {
-            const side = s * 0.8;
-            const outline = type === "square-outline";
-            // per i Rect fabric tratta left/top come angolo del bbox CON
-            // stroke: senza questa compensazione il quadrato outline
-            // finiva (SW-2)/2 px più in basso del tratto (misurato 2,5px)
-            const so = outline ? (SW - 2) / 2 : 0;
-            return {
-              obj: new fabric.Rect({
-                left: x - side / 2 - so,
-                top: -side / 2 - so,
-                width: side,
-                height: side,
-                fill: outline ? "#ffffff" : color,
-                stroke: outline ? color : undefined,
-                strokeWidth: outline ? SW - 2 : 0,
-              }),
-              inset: side / 2,
-            };
-          }
-          case "diamond":
-          case "diamond-outline": {
-            const half = s * 0.58;
-            const outline = type === "diamond-outline";
-            return {
-              obj: new fabric.Polygon(
-                [
-                  { x: x, y: -half },
-                  { x: x + half, y: 0 },
-                  { x: x, y: half },
-                  { x: x - half, y: 0 },
-                ],
-                {
-                  fill: outline ? "#ffffff" : color,
-                  stroke: outline ? color : undefined,
-                  strokeWidth: outline ? SW - 2 : 0,
-                },
-              ),
-              inset: half,
-            };
-          }
-          default:
-            return { inset: 0 };
-        }
-      };
-
-      const start = mk(def.start, "start");
-      const end = mk(def.end, "end");
-      // TRATTO come fabric.Path, NON fabric.Line: Line calcola il proprio
-      // top senza compensare lo strokeWidth, quindi nel gruppo il tratto
-      // finiva strokeWidth/2 (3,5px) più in basso del centro delle punte
-      // — il difetto segnalato tre volte da Marco, misurato al pixel.
-      // Path usa la stessa convenzione dei marcatori: tutto centrato su y=0.
-      const line = new fabric.Path(
-        `M ${start.inset} 0 L ${LEN - end.inset} 0`,
-        {
-          fill: "",
-          stroke: color,
-          strokeWidth: SW,
-          ...(def.dash ? { strokeDashArray: def.dash } : {}),
-          strokeLineCap: def.dash && def.dash[0] <= 6 ? "round" : "butt",
-        },
-      );
-      const parts = [line, start.obj, end.obj].filter(
-        Boolean,
-      ) as fabric.Object[];
-      const group = new fabric.Group(parts, {
-        name: "styled-line",
-        // metadato cromatico usato da toolbar/picker; il Group non lo rende
-        fill: color,
-      });
-      group.set({ left: 120, top: 120 });
-      addToCanvas(group);
-    },
-    // ── Cornici porta-immagine (#76, parità LidoJS) ───────────────────────
-    addPictureFrame: (frameId: string) => {
-      const def = getFrameDef(frameId);
-      if (!def) return;
-      const object = new fabric.Path(def.path, {
-        left: 150,
-        top: 150,
-        fill: FRAME_PLACEHOLDER_FILL,
-        strokeWidth: 0,
-      });
-      // dimensione comoda: ~45% del lato corto del foglio
-      const ws = getWorkspace();
-      const target =
-        Math.min(ws?.width ?? 900, ws?.height ?? 1200) * 0.45;
-      const s = target / Math.max(def.w, def.h);
-      object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
-      (object as any).isFrame = true;
-      (object as any).frameId = frameId;
-      addToCanvas(object);
-    },
-    getActiveFrame: () => {
-      const o = canvas.getActiveObject();
-      return o && (o as any).isFrame ? o : null;
-    },
+    ...shapeFactories,
     // IMMAGINE DENTRO QUALSIASI SHAPE (richiesta Marco 18/7): stesso motore
     // pattern cover-fit delle cornici (#76), ma per ogni forma. Il colore
     // precedente si conserva in __prevFill per il ripristino.

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-10";
+const ROADMAP_VERSION = "2026.07.24-11";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Terzo refactoring completato: le geometrie dell’editor, le migrazioni del database, il grafo social e il pannello di controllo vivono ora in moduli separati, con nuovi limiti automatici che impediscono ai file di ricrescere",
+  "Meno scorciatoie nel codice: tipi espliciti al posto delle asserzioni generiche nelle parti social e amministrative, senza alcun cambiamento di comportamento per chi usa Immaginia",
   "Protocollo permanente di consegna: dopo ogni lavoro verifichiamo, riallineiamo tutte le roadmap, pubblichiamo e dichiariamo la nuova coda autonoma",
   "Audit degli stati: chiusi i falsi aperti rimasti nei blocchi storici e aggiunto un controllo automatico di coerenza fra roadmap locale e pubblica",
   "Hotfix Dashboard: la lista progetti gestisce JSON vuoto o storico non valido senza più trasformare un singolo documento in un errore generale",
@@ -89,7 +91,7 @@ const delivered = [
 ];
 
 const autonomous = [
-  "Terzo refactoring Editor/Social/Admin, tipi di dominio e riduzione progressiva del debito tecnico",
+  "Quarto split: sezioni del pannello di controllo, pannello proprietà e rotte social rimaste, con altra riduzione del debito tecnico",
   "Test, accessibilità, prestazioni, resilienza e ambiente di staging riproducibile",
   "Console antifrode e moderazione con soglie, falsi positivi e adapter per rate-limit distribuito",
   "MUSA V2 con segnali visuali locali, affinità, replay, diversità e guardrail",

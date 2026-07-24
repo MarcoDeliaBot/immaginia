@@ -6,6 +6,48 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-11 — terzo refactoring e tipi di dominio
+
+Eseguito il blocco 1 della coda autonoma dichiarata nella `-10`. Solo
+spostamento e tipizzazione: **nessun comportamento è cambiato**.
+
+- `use-editor.ts` **3.586 → 3.094**: primitive, catalogo forme esteso,
+  bottoni, decori, frecce vettoriali, linee stilizzate con terminali e cornici
+  porta-immagine vivono in `utils/editor-shape-factories.ts`, creato con
+  `createShapeFactories({ canvas, addToCanvas, getWorkspace, colori })` e
+  riversato nell'`Editor` con lo spread — stesso schema di `createExporters` e
+  `createLayerImporters`.
+- `api/[[...route]]/admin.ts` **1.475 → 1.060**: l'intero DDL della `/migrate`
+  è in `lib/server/admin-migrations.ts` (`runAdminMigrations()` +
+  `MIGRATED_TABLES`). La rotta resta solo il controllo d'accesso. Per aggiungere
+  una migrazione ora si tocca un file solo.
+- `api/[[...route]]/social.ts` **1.732 → 1.454**: il grafo social (blocchi e
+  silenzi, cuori già messi, alleggerimento thumbnail/avatar, hashtag, formato
+  in ricerca, amicizie, notifiche, proprietario del design, conteggi profilo)
+  è in `lib/server/social-graph.ts`.
+- `app/admin/page.tsx` **1.899 → 1.592**: tipi/formattatori in
+  `admin-types.ts`, grafici in `admin-charts.tsx`, elenco progetti in
+  `admin-project-list.tsx`.
+- `lib/server/sql-rows.ts`: `rowsOf<T>()` e `SqlRow` in un posto solo, usati
+  ora anche dalle rotte admin. `social-api-helpers` li riesporta per non
+  toccare i chiamanti storici.
+- Tipi di dominio nuovi: `SocialSafety`, `PublicDesignOwner`, `FollowStats`,
+  `FriendStatus`, `FriendInfo`, `NotificationKind`, `FrameMarks`. Le funzioni
+  del grafo sono generiche: non perdono la forma della riga del chiamante e
+  dichiarano i campi che aggiungono.
+- Debito: `as any` **287 → 279**, `@ts-ignore` **0**, eslint-disable **46**.
+- Budget: soglie abbassate su tutti e quattro i file, **nuovo tetto sul
+  pannello Admin (1.593)** e controllo strutturale che verifica che ogni modulo
+  estratto esista *e* sia ancora quello importato dal file grande.
+- Bundle editor invariato: 471 kB First Load, 1.314.339 B raw / 396.800 B gzip.
+
+Residuo aperto (non fingerlo chiuso): quarto split delle sezioni del pannello
+Admin, di Properties e delle rotte social rimaste; il resto della coda
+autonoma è invariato.
+
+Verifica: `npm run check` verde, audit runtime **0 vulnerabilità**, coerenza
+roadmap **16/16**, budget verdi.
+
 ## ✅ RELEASE 2026.07.24-10 — regola permanente di consegna
 
 Marco richiede che **ogni consegna futura**, dopo verifica e prima della

@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v10)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v11)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-10`, protocollo permanente di consegna e coda autonoma) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-11`, terzo refactoring Editor/Social/Admin e tipi di dominio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,73 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.24-11 — terzo refactoring e tipi di dominio
+
+Primo blocco della coda autonoma della release precedente, eseguito per intero:
+i quattro file più grandi del repository non contengono più il codice che li
+faceva crescere, e i moduli estratti sono difesi da un budget bloccante.
+
+### Che cosa è stato estratto (e dove vive adesso)
+
+| Da | A | Righe |
+|---|---|---:|
+| `hooks/use-editor.ts` | `utils/editor-shape-factories.ts` — primitive, catalogo forme, bottoni, decori, frecce, linee stilizzate, cornici | 3.586 → **3.094** |
+| `api/[[...route]]/admin.ts` | `lib/server/admin-migrations.ts` — l'intero DDL idempotente + `MIGRATED_TABLES` | 1.475 → **1.060** |
+| `api/[[...route]]/social.ts` | `lib/server/social-graph.ts` — blocchi/silenzi, cuori, hashtag, amicizie, notifiche, profilo | 1.732 → **1.454** |
+| `app/admin/page.tsx` | `admin-types.ts`, `admin-charts.tsx`, `admin-project-list.tsx` | 1.899 → **1.592** |
+
+`createShapeFactories(...)` segue lo stesso schema già collaudato di
+`createExporters(...)` e `createLayerImporters(...)`: dipendenze esplicite in
+ingresso, risultato riversato nell'oggetto `Editor` con lo spread. Nessun
+comportamento è cambiato: è puro spostamento più tipi.
+
+### Tipi di dominio al posto delle asserzioni
+
+- `lib/server/sql-rows.ts`: `rowsOf<T>()` e `SqlRow` in un solo posto, riusati
+  ora anche dalle rotte admin (prima ognuna si risolveva `r?.rows ?? r ?? []`
+  con un'asserzione).
+- `social-graph.ts` è **generico**: `markLiked`, `withTags`, `filterHiddenAuthors`
+  e `lightThumbs` conservano il tipo della riga del chiamante e dichiarano i
+  campi che aggiungono (`liked`, `tags`), al posto del vecchio `any[] → any[]`.
+- Tipi nominati per il grafo: `SocialSafety`, `PublicDesignOwner`, `FollowStats`,
+  `FriendStatus`, `FriendInfo`, `NotificationKind`.
+- Editor: le cornici porta-immagine hanno un tipo `FrameMarks` dichiarato al
+  posto delle quattro asserzioni generiche su `isFrame`/`frameId`.
+- Debito: `as any` **287 → 279**, `@ts-ignore` resta **0**, eslint-disable **46**.
+
+### Nuovi limiti bloccanti
+
+`check-quality-budgets.mjs` blocca le nuove dimensioni (use-editor 3.095,
+social 1.455, admin 1.061) e per la prima volta anche **il pannello Admin
+(1.593 righe)**, che era il file client più grande e non aveva un tetto.
+Aggiunto inoltre un controllo strutturale: ogni modulo estratto deve esistere
+**e** restare quello che il file grande importa — lo split non può essere
+annullato in silenzio.
+
+### Cosa posso fare autonomamente adesso
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Quarto split: sezioni del pannello Admin, Properties e rotte social rimaste | Nessuno: interamente nel repository |
+| 2 | Ampliare test, accessibilità, performance, resilienza e staging riproducibile | Smoke sul live e cutover VPS richiedono accesso controllato |
+| 3 | Console antifrode/moderazione, soglie, falsi positivi e adapter rate-limit distribuito | Attivazione Redis/VPS richiede accesso infrastrutturale |
+| 4 | MUSA V2: segnali visuali locali, affinità, replay, diversità e guardrail | La calibrazione vincente richiede dati beta reali nel tempo |
+| 5 | Quest V2: challenge, notifiche, attestati e premi utili | Eventuali premi esterni richiedono accordi successivi |
+| 6 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 7 | Team, ruoli progetto, Kanban, revisione e approvazioni professionali | Invio email live dipende dall'accesso SMTP già posseduto |
+| 8 | Sottotitoli Video manuali/temporizzati, SRT/VTT, burn-in e Whisper locale | Modelli cloud opzionali richiederebbero una chiave |
+| 9 | Preparazione Capacitor: progetto, deep-link, icone, splash e checklist | Firma e pubblicazione store richiedono account intestati a Marco |
+| 10 | Portfolio, critica strutturata, reputazione, disponibilità e opportunità | Pagamenti/contratti futuri richiederanno decisioni commerciali |
+| 11 | Connettori intelligenti, diagrammi/flowchart e generazione assistita | Generazione cloud avanzata può richiedere provider |
+| 12 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 13 | Voto/moderazione roadmap, notifiche e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 14 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 15 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+
+Verifica locale della release: `npm run check` verde (typecheck, lint, audit
+runtime **0 vulnerabilità**, unit/coverage, contratti, MCP, build e budget),
+coerenza roadmap **16/16**, roadmap browser **8/8**.
 
 ## ✅ RELEASE 2026.07.24-10 — protocollo permanente e coda autonoma
 
@@ -104,7 +171,7 @@ serializzazione, forma, colore, accessibilità, link, proprietà custom e offset
 | Modello plugin interno | ✅ Fondazione tipizzata e gate | SDK/marketplace terzi dopo sandbox e firma |
 | Pannelli Stili e Sfondi | ✅ Entrambi completati | Espansioni editoriali, non il pannello base |
 | Collaborazione asincrona/versioni | ✅ C1–C3 con restore | Team, inviti nominativi, Kanban e realtime C4 |
-| Secondo refactoring Editor/Properties | ✅ Completato | Terzo split progressivo |
+| Secondo refactoring Editor/Properties | ✅ Completato | Terzo split ✅ fatto nella `-11`; resta il quarto split progressivo |
 
 Il dettaglio con prove e motivazione di ogni correzione è conservato in
 `docs/AUDIT-ROADMAP-2026-07-24.md`.
@@ -296,8 +363,9 @@ raccolti nel tempo o prove su hardware reale. Nessuna idea è stata cancellata.
 ### Prossima coda autonoma dopo questa release
 
 1. Test DB di staging isolato e smoke live non mutanti.
-2. Terzo split dei moduli Editor/Social/Admin e sostituzione progressiva degli
-   altri 287 `as any` con tipi di dominio.
+2. ✅ Terzo split dei moduli Editor/Social/Admin **fatto nella `-11`** (287 →
+   279 `as any`); resta il quarto split e la sostituzione progressiva dei
+   restanti con tipi di dominio.
 3. Rate-limit distribuito sul VPS/Redis compatibile e dashboard antifrode con
    soglie, falsi positivi e coda di revisione.
 4. Calibrazione A/B con dati beta reali; MUSA V2 con segnali visuali del canvas,

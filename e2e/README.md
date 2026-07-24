@@ -45,6 +45,16 @@ esce con codice ≠ 0 se qualcosa fallisce.
   (`NODE_ENV=development`); in produzione quelle pagine sono 404 apposta.
 - I test che colpiscono pagine pubbliche reali (`/d/<id>`, `/gallery`,
   `/u/<handle>`) girano bene anche sul server di produzione locale.
+- **Riproduci la CI, non il `dev`** (24/7): la CI compila con
+  `NEXT_PUBLIC_E2E=true` e poi lancia tutto su `npm run start`. Se provi le
+  stesse suite su `npm run dev` alcuni test falliscono senza che ci sia una
+  regressione — es. `test-analytics` conta le chiamate a
+  `/api/admin/projects/:id/preview` e in sviluppo React monta due volte, quindi
+  ne vede una in più. Prima di dare la colpa al codice, rifai la prova come
+  fa la CI:
+  ```bash
+  NEXT_PUBLIC_E2E=true npm run build && NEXT_PUBLIC_E2E=true npm run start
+  ```
 - Sono nati in un sandbox dove il DB Neon non era raggiungibile: per questo
   mockano le API. In locale, con un vero `.env`, puoi anche testare contro
   dati veri, ma valuta di usare un branch di sviluppo del DB su Neon.

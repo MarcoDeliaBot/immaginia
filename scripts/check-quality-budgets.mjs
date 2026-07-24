@@ -27,13 +27,13 @@ const count = (pattern) => source.match(pattern)?.length ?? 0;
 const lines = (relativePath) =>
   readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
 
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 287);
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 279);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  3_587,
+  3_095,
   " righe",
 );
 check(
@@ -45,15 +45,63 @@ check(
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_733,
+  1_455,
   " righe",
 );
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_476,
+  1_061,
   " righe",
 );
+// Terzo refactoring (24/7): il pannello Admin era il file client più grande
+// del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
+// ora vivono a parte; questa soglia impedisce che ci rientrino.
+check(
+  "dimensione pannello Admin page.tsx",
+  lines("src/app/admin/page.tsx"),
+  1_593,
+  " righe",
+);
+
+// Il terzo refactoring non deve poter essere annullato in silenzio: ogni
+// modulo estratto deve esistere E restare quello che il file grande usa.
+const splitModules = [
+  {
+    label: "fabbriche di forme fuori da use-editor",
+    module: "src/features/editor/utils/editor-shape-factories.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createShapeFactories",
+  },
+  {
+    label: "grafo social fuori dalla rotta social",
+    module: "src/lib/server/social-graph.ts",
+    consumer: "src/app/api/[[...route]]/social.ts",
+    marker: "@/lib/server/social-graph",
+  },
+  {
+    label: "migrazioni fuori dalla rotta admin",
+    module: "src/lib/server/admin-migrations.ts",
+    consumer: "src/app/api/[[...route]]/admin.ts",
+    marker: "runAdminMigrations",
+  },
+  {
+    label: "tipi e grafici fuori dal pannello Admin",
+    module: "src/app/admin/admin-types.ts",
+    consumer: "src/app/admin/page.tsx",
+    marker: "./admin-types",
+  },
+];
+for (const { label, module, consumer, marker } of splitModules) {
+  const modulePath = path.join(root, module);
+  const consumerPath = path.join(root, consumer);
+  const wired =
+    existsSync(modulePath) &&
+    existsSync(consumerPath) &&
+    readFileSync(consumerPath, "utf8").includes(marker);
+  report.push(`${wired ? "PASS" : "FAIL"} · ${label}`);
+  if (!wired) failures.push(label);
+}
 
 const projectsApi = readFileSync(
   path.join(root, "src/app/api/[[...route]]/projects.ts"),

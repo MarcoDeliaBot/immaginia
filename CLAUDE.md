@@ -48,9 +48,17 @@ Environment Variables**, non su GitHub.
   e torna `{ok, tables:[...]}`. Per un nuovo schema: (a) aggiungi la tabella in
   `src/db/schema.ts` — le tabelle **nuove** sono sicure; le **colonne su tabelle
   esistenti** (es. `user`) vanno tenute FUORI dallo schema drizzle, così il login
-  non dipende mai da una colonna appena aggiunta; (b) aggiungi un blocco `vN` nel
-  migrate + il nome nell'array `tables`; (c) dopo il deploy, chiama l'endpoint per
-  applicarla in produzione e verifica che `tables` contenga il nuovo nome.
+  non dipende mai da una colonna appena aggiunta; (b) aggiungi un blocco `vN` in
+  **`src/lib/server/admin-migrations.ts`** (`runAdminMigrations`) + il nome in
+  `MIGRATED_TABLES` — la rotta resta solo il controllo d'accesso; (c) dopo il
+  deploy, chiama l'endpoint e verifica che `tables` contenga il nuovo nome.
+- **Moduli grandi già spezzati** (non rimetterci dentro il codice: ci sono budget
+  bloccanti in `scripts/check-quality-budgets.mjs`): forme dell'editor →
+  `features/editor/utils/editor-shape-factories.ts`; export → `editor-exporters.ts`;
+  import SVG/PSD → `editor-layer-importers.ts`; grafo social (blocchi, cuori,
+  hashtag, amicizie, notifiche) → `lib/server/social-graph.ts`; righe SQL raw →
+  `lib/server/sql-rows.ts` (`rowsOf`); tipi/grafici/lista del pannello Admin →
+  `app/admin/admin-types.ts`, `admin-charts.tsx`, `admin-project-list.tsx`.
 - **i18n (32 lingue)**: file in `src/lib/i18n/`; **`en.ts` è la fonte**
   (`TranslationKey = keyof typeof en`). **Ogni chiave deve esistere in TUTTI i 32
   file o `tsc` si rompe.** Aggiungi le nuove chiavi con uno script che le inserisce

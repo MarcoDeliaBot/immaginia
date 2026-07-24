@@ -22,7 +22,6 @@ import {
   KeyRound,
   LifeBuoy,
   LogOut,
-  Maximize2,
   MessageSquareText,
   LayoutTemplate,
   Pencil,
@@ -36,338 +35,31 @@ import {
   X,
 } from "lucide-react";
 
+import { AdminProjectPreview } from "./admin-project-preview";
+// Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
+// in moduli dedicati; qui resta l'orchestrazione del pannello.
+import { DayBars, HBars } from "./admin-charts";
+import { AdminProjectList } from "./admin-project-list";
 import {
-  AdminProjectPreview,
-  type AdminPreviewTarget,
-} from "./admin-project-preview";
-import { AdminProjectThumbnail } from "./admin-project-thumbnail";
-
-const KEY_STORAGE = "immaginia.adminKey";
-
-const adminHeaders = (key: string, json = false): HeadersInit => ({
-  ...(json ? { "Content-Type": "application/json" } : {}),
-  ...(key ? { "X-Admin-Key": key } : {}),
-});
-
-interface Stats {
-  users: number | null;
-  projects: number | null;
-  feedback: number | null;
-  activity: number | null;
-  product: number | null;
-}
-interface FeedbackRow {
-  id: string;
-  userId: string | null;
-  email: string | null;
-  message: string;
-  page: string | null;
-  createdAt: string;
-  // letti/da leggere (22/7) — assente nelle risposte pre-migrazione
-  readAt?: string | null;
-}
-interface ActivityRow {
-  id: string;
-  userId: string;
-  action: string;
-  targetId: string | null;
-  meta: string | null;
-  createdAt: string;
-}
-// ── MODERAZIONE (20/7): un commento segnalato in coda ──
-interface ReportRow {
-  id: string; // = id del commento
-  text: string;
-  designId: string;
-  createdAt: string;
-  userId: string;
-  authorName: string | null;
-  authorHandle: string | null;
-  designTitle: string | null;
-  reportCount: number;
-  lastReportAt: string;
-}
-// ── GESTIONE TEMPLATE (Marco 22/7): una riga template + un utente compatto ──
-interface TemplateRow {
-  id: string;
-  name: string;
-  thumbnailUrl: string | null;
-  width: number;
-  height: number;
-  isPro: boolean | null;
-  userId: string;
-  ownerEmail: string | null;
-  ownerName: string | null;
-  updatedAt: string;
-}
-interface UserLite {
-  id: string;
-  email: string;
-  name: string | null;
-}
-
-const fmtDate = (iso: string) => {
-  try {
-    return new Date(iso).toLocaleString("it-IT", {
-      day: "2-digit",
-      month: "2-digit",
-      year: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso;
-  }
-};
-
-// ── ANALITICA (19/7): tipi delle risposte /api/admin/analytics ──
-type Section = "users" | "projects" | "feedback" | "activity" | "product";
-interface DayPoint {
-  day: string;
-  n: number;
-}
-interface AdminProject extends AdminPreviewTarget {
-  id: string;
-  userId: string;
-  name: string;
-  width: number;
-  height: number;
-  createdAt: string;
-  updatedAt: string;
-  ownerName?: string | null;
-  ownerEmail?: string;
-}
-interface UsersDetail {
-  list: {
-    id: string;
-    name: string | null;
-    email: string;
-    createdAt: string | null;
-    role: string;
-    usage?: string | null;
-    projects: number;
-    projectList: AdminProject[];
-  }[];
-  perDay: DayPoint[];
-}
-interface ProjectsDetail {
-  perDay: DayPoint[];
-  formats: { width: number; height: number; n: number }[];
-  topUsers: { who: string; n: number }[];
-  latest: { name: string; width: number; height: number; createdAt: string; who: string }[];
-  catalog: AdminProject[];
-}
-interface FeedbackDetail {
-  perDay: DayPoint[];
-  perPage: { page: string; n: number }[];
-}
-interface ActivityDetail {
-  perAction: { action: string; n: number }[];
-  perDay: DayPoint[];
-  topUsers: { who: string; n: number }[];
-}
-interface ProductDetail {
-  metrics: {
-    active1d?: number;
-    active7d?: number;
-    active30d?: number;
-    sessions7d?: number;
-    errors7d?: number;
-    creators30d?: number;
-    activated30d?: number;
-    d1?: number | string;
-    d7?: number | string;
-    d30?: number | string;
-  };
-  daily: DayPoint[];
-  events: { name: string; n: number }[];
-  ranking: {
-    version: string;
-    impressions: number;
-    opens: number;
-    likes: number;
-    comments: number;
-    remixes: number;
-  }[];
-  replay: {
-    generatedAt: string;
-    sampleSize: number;
-    overlapTop10: number;
-    suspiciousSignals: {
-      selfLikes: number;
-      freshAccountLikes: number;
-    };
-    beautyTop: { id: string; title: string; author: string; score: number }[];
-    musaTop: { id: string; title: string; author: string; score: number }[];
-  };
-}
-
-
-// "per cosa usi Immaginia" → etichetta leggibile (pannello privato, IT)
-const USAGE_LABELS: Record<string, string> = {
-  "small-business": "Piccola azienda",
-  student: "Studente/ssa",
-  teacher: "Insegnante",
-  "big-company": "Grande azienda",
-  nonprofit: "No-profit",
-  personal: "Uso privato",
-};
-
-// nome umano dei formati più comuni (dal dialog "Nuovo design")
-const FORMAT_NAMES: Record<string, string> = {
-  "1080x1080": "Post quadrato",
-  "1080x1920": "Story / Reel",
-  "1920x1080": "Presentazione 16:9",
-  "1280x720": "Video HD",
-  "1200x630": "Link / Post FB",
-  "851x315": "Copertina FB",
-  "1500x500": "Copertina X",
-  "1128x191": "Copertina LinkedIn",
-  "794x1123": "A4 verticale",
-  "1123x794": "A4 orizzontale",
-  "900x1200": "Poster 3:4",
-  "1600x900": "Schermo 16:9",
-  "1080x1350": "Post verticale",
-};
-const formatName = (w: number, h: number) =>
-  FORMAT_NAMES[`${w}x${h}`] ?? `${w} × ${h}`;
-
-// ── Grafico a barre per giorno (30gg), zero dipendenze: solo div ──
-const DayBars = ({ data, color = "bg-primary" }: { data: DayPoint[]; color?: string }) => {
-  // riempi i giorni mancanti degli ultimi 30 (i GROUP BY saltano i vuoti)
-  const map = new Map(data.map((d) => [d.day, d.n]));
-  const days: DayPoint[] = [];
-  const today = new Date();
-  for (let i = 29; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().slice(0, 10);
-    days.push({ day: key, n: map.get(key) ?? 0 });
-  }
-  const max = Math.max(1, ...days.map((d) => d.n));
-  const tot = days.reduce((s, d) => s + d.n, 0);
-  return (
-    <div>
-      <div className="flex items-end gap-[3px] h-24" data-testid="day-bars">
-        {days.map((d) => (
-          <div
-            key={d.day}
-            title={`${d.day.split("-").reverse().join("/")}: ${d.n}`}
-            className="flex-1 flex flex-col justify-end h-full"
-          >
-            <div
-              className={`${color} rounded-t-sm w-full transition-all`}
-              style={{
-                height: `${(d.n / max) * 100}%`,
-                minHeight: d.n > 0 ? "4px" : "1px",
-                opacity: d.n > 0 ? 1 : 0.15,
-              }}
-            />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1.5 flex justify-between text-[12px] text-muted-foreground">
-        <span>30 giorni fa</span>
-        <span className="font-medium text-slate-700">{tot} negli ultimi 30 giorni · max {max}/giorno</span>
-        <span>oggi</span>
-      </div>
-    </div>
-  );
-};
-
-// ── Barre orizzontali per ripartizioni (azioni, formati, pagine…) ──
-const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
-  const max = Math.max(1, ...items.map((i) => i.n));
-  return (
-    <ul className="space-y-1.5">
-      {items.map((i) => (
-        <li key={i.label} className="flex items-center gap-2">
-          <span className="w-44 shrink-0 truncate text-[14px] text-slate-700" title={i.label}>
-            {i.label}
-          </span>
-          <div className="flex-1 h-5 rounded bg-slate-100 overflow-hidden">
-            <div
-              className="h-full rounded bg-primary/70"
-              style={{ width: `${Math.max(2, (i.n / max) * 100)}%` }}
-            />
-          </div>
-          <span className="w-10 shrink-0 text-right tabular-nums text-[14px] font-medium text-slate-800">
-            {i.n}
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-};
-
-const AdminProjectList = ({
-  projects,
-  testId,
-  onPreview,
-  adminKey,
-}: {
-  projects: AdminProject[];
-  testId: string;
-  onPreview: (project: AdminProject) => void;
-  adminKey: string;
-}) => {
-  if (!projects.length) {
-    return (
-      <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
-        Nessun progetto per questo utente.
-      </p>
-    );
-  }
-
-  return (
-    <ul data-testid={testId} className="grid gap-2 md:grid-cols-2">
-      {projects.map((project) => (
-        <li
-          key={project.id}
-          className="min-w-0 overflow-hidden rounded-xl border bg-white"
-          data-testid={`admin-project-${project.id}`}
-        >
-          <button
-            type="button"
-            data-testid={`admin-project-open-${project.id}`}
-            aria-label={`Apri l’anteprima di ${project.name} a schermo intero`}
-            onClick={() => {
-              document.documentElement.requestFullscreen?.().catch(() => {});
-              onPreview(project);
-            }}
-            className="group/project w-full text-left transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
-          >
-            <AdminProjectThumbnail
-              id={project.id}
-              name={project.name}
-              width={project.width}
-              height={project.height}
-              updatedAt={project.updatedAt}
-              adminKey={adminKey}
-            />
-            <div className="px-4 py-3">
-              <div className="flex items-start justify-between gap-3">
-                <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
-                  {project.name}
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-muted-foreground group-hover/project:text-primary">
-                  <Maximize2 className="size-3.5" />
-                  {formatName(project.width, project.height)}
-                </span>
-              </div>
-              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
-                <span>Aggiornato {fmtDate(project.updatedAt)}</span>
-                <span className="font-mono" title={project.id}>
-                  ID {project.id.slice(0, 8)}
-                </span>
-              </div>
-            </div>
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-};
+  KEY_STORAGE,
+  USAGE_LABELS,
+  adminHeaders,
+  fmtDate,
+  formatName,
+  type ActivityDetail,
+  type ActivityRow,
+  type AdminProject,
+  type FeedbackDetail,
+  type FeedbackRow,
+  type ProductDetail,
+  type ProjectsDetail,
+  type ReportRow,
+  type Section,
+  type Stats,
+  type TemplateRow,
+  type UserLite,
+  type UsersDetail,
+} from "./admin-types";
 
 const AdminPage = () => {
   const [key, setKey] = useState(""); // "" con authed=true → dentro via SESSIONE

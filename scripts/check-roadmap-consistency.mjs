@@ -77,6 +77,15 @@ check(
   "i residui realmente aperti restano preservati",
 );
 check(
+  roadmap.includes("RELEASE 2026.07.24-11 — terzo refactoring") &&
+    continua.includes("terzo refactoring e tipi di dominio") &&
+    stato.includes("TERZO SPLIT") &&
+    publicPage.includes("Terzo refactoring completato") &&
+    publicPage.includes("Quarto split") &&
+    !publicPage.includes("Terzo refactoring Editor/Social/Admin, tipi di dominio"),
+  "il terzo refactoring è chiuso ovunque e la coda autonoma è avanzata",
+);
+check(
   roadmap.includes("Regola permanente di consegna richiesta da Marco") &&
     continua.includes("regola di progetto permanente") &&
     publicPage.includes("Cosa posso fare autonomamente") &&
