@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v7)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v8)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-7`, MUSA/Quest/locali e anteprime Admin) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-8`, hotfix Dashboard resiliente) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,6 +27,19 @@
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
 
 ---
+
+## ✅ RELEASE 2026.07.24-8 — hotfix caricamento progetti
+
+- Confermato nei log Vercel il `500` di `/api/projects`: PostgreSQL `22P02`
+  durante il cast a `jsonb` di un progetto appena creato con `json: ""`.
+- Il JSON vuoto è uno stato valido prima del primo autosalvataggio; un
+  documento beta incompleto non deve mai rendere invisibili tutti gli altri.
+- Il conteggio pagine valida ora ogni stringa con `pg_input_is_valid` prima
+  del cast. JSON vuoto o storico non valido riceve un conteggio prudente di
+  una pagina, mentre i documenti multipagina sani conservano il valore esatto.
+- Il quality gate individua finalmente la vera route della lista e blocca sia
+  una selezione completa sia la rimozione della protezione prima del cast.
+- Nessun progetto è stato cancellato o riscritto.
 
 ## ✅ RELEASE 2026.07.24-7 — MUSA V1, Quest, mercati locali e anteprime vere
 

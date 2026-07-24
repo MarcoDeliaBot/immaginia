@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-7</title>
+  <title>Immaginia · Stato 2026.07.24-8</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,14 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-7 · aggiornata 24 luglio 2026</p>
-    <h1>MUSA V1, Quest e mercati locali sono pronti</h1>
-    <p class="lead">Le anteprime Admin sono reali anche senza miniatura; il secondo refactoring è misurato; MUSA gira in A/B con anti-frode e replay; Quest offre 37 traguardi; la root porta gli utenti alla Dashboard e gli ospiti alla homepage locale.</p>
+    <p class="meta">ROADMAP 2026.07.24-8 · aggiornata 24 luglio 2026</p>
+    <h1>Dashboard progetti di nuovo resiliente</h1>
+    <p class="lead">Un progetto nuovo con JSON ancora vuoto non può più bloccare l'intera lista. Il conteggio pagine valida ogni documento prima del cast, conserva i multipagina sani e non cancella né riscrive i dati beta.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">HOTFIX 22P02</span><h3>Progetti nuovamente caricabili</h3><p>JSON vuoto o storico non valido resta visibile come progetto a una pagina; gli altri documenti e le anteprime continuano a caricarsi normalmente.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · 27/27</span><h3>Anteprime Admin vere</h3><p>Miniatura privata lazy; quando manca, la card ricostruisce il canvas dal JSON. Il clic apre tutte le pagine a schermo intero.</p></article>
     <article class="card ok"><span class="tag ok">MUSA V1</span><h3>Ranking in A/B e replay</h3><p>Beauty e MUSA sono assegnati stabilmente, misurati nella telemetria e confrontabili dal pannello Admin.</p></article>
     <article class="card ok"><span class="tag ok">37 TRAGUARDI</span><h3>Immaginia Quest V1</h3><p>XP, sette livelli, quattro percorsi, prossimo obiettivo e Sala dei Trofei alimentati da conteggi server.</p></article>

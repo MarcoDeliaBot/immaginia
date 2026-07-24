@@ -58,16 +58,39 @@ check(
 const projectsApi = readFileSync(
   path.join(root, "src/app/api/[[...route]]/projects.ts"),
   "utf8",
+).replace(/\r\n/g, "\n");
+const dashboardListStart = projectsApi.indexOf(
+  '  .get(\n    "/",\n    verifyAuth(),',
 );
-const dashboardList = projectsApi.slice(
-  projectsApi.indexOf('projects.get("/",'),
-  projectsApi.indexOf('projects.get("/:id/thumbnail"'),
+const dashboardListEnd = projectsApi.indexOf(
+  '  .patch(\n    "/:id",',
+  dashboardListStart,
 );
-if (/\.select\(\s*\)/.test(dashboardList)) {
+const dashboardList =
+  dashboardListStart >= 0 && dashboardListEnd > dashboardListStart
+    ? projectsApi.slice(dashboardListStart, dashboardListEnd)
+    : "";
+if (!dashboardList) {
+  failures.push("contratto lista progetti");
+  report.push("FAIL · contratto lista progetti: route dashboard non individuata");
+} else if (/\.select\(\s*\)/.test(dashboardList)) {
   failures.push("payload lista progetti");
   report.push("FAIL · payload lista progetti: select completa rilevata");
 } else {
   report.push("PASS · payload lista progetti: selezione esplicita e leggera");
+}
+if (
+  dashboardList.includes("pg_input_is_valid") &&
+  dashboardList.includes("ELSE 1")
+) {
+  report.push(
+    "PASS · lista progetti: JSON vuoto o corrotto non abbatte la dashboard",
+  );
+} else {
+  failures.push("resilienza JSON lista progetti");
+  report.push(
+    "FAIL · lista progetti: manca la validazione prima del cast jsonb",
+  );
 }
 
 const manifestPath = path.join(

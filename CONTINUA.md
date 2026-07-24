@@ -6,6 +6,20 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-8 — hotfix Dashboard progetti
+
+- Segnalazione reale: la Dashboard mostrava «Impossibile caricare i progetti».
+- Diagnosi dai log Vercel: `/api/projects` falliva con PostgreSQL `22P02`
+  perché il conteggio multipagina convertiva direttamente ogni `project.json`
+  a `jsonb`.
+- La creazione di un progetto vuoto usa intenzionalmente `json: ""` prima
+  dell'autosalvataggio: non era corruzione né perdita di dati.
+- La query usa ora `pg_input_is_valid` prima del cast. JSON vuoto/troncato
+  resta elencato con una pagina; JSON valido conserva il conteggio esatto.
+- `check-quality-budgets.mjs` non usa più marker obsoleti: riconosce la route
+  reale e rende bloccanti payload leggero e resilienza del JSON.
+- Nessun record è stato modificato o eliminato.
+
 ## ✅ RELEASE 2026.07.24-7 — quattro blocchi autonomi completati
 
 ### Anteprime Admin finalmente visibili
@@ -217,7 +231,7 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-7**. Beauty e MUSA
+la route pubblica `/roadmap` sono allineati a **2026.07.24-8**. Beauty e MUSA
 sono versionati e confrontabili; Quest V1 e le quattro route mercato sono
 attive nel prodotto. Lo storage live resta disattivo fino al passaggio
 controllato a SeaweedFS sul VPS.

@@ -428,10 +428,20 @@ const app = new Hono()
           deletedAt: projects.deletedAt,
           createdAt: projects.createdAt,
           updatedAt: projects.updatedAt,
+          // Un progetto appena creato usa legittimamente `json: ""` finché
+          // l'editor non esegue il primo salvataggio. Inoltre alcuni documenti
+          // beta storici possono contenere JSON troncato. Un cast diretto a
+          // jsonb faceva fallire l'INTERA lista con PostgreSQL 22P02. Prima
+          // validiamo l'input e analizziamo soltanto i documenti sani; tutti
+          // gli altri restano apribili e vengono rappresentati come 1 pagina.
           pageCount: sql<number>`
             CASE
-              WHEN jsonb_typeof((${projects.json})::jsonb -> 'pages') = 'array'
-                THEN GREATEST(1, jsonb_array_length((${projects.json})::jsonb -> 'pages'))
+              WHEN pg_input_is_valid(${projects.json}, 'jsonb') THEN
+                CASE
+                  WHEN jsonb_typeof((${projects.json})::jsonb -> 'pages') = 'array'
+                    THEN GREATEST(1, jsonb_array_length((${projects.json})::jsonb -> 'pages'))
+                  ELSE 1
+                END
               ELSE 1
             END
           `,

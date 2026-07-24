@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-7";
+const ROADMAP_VERSION = "2026.07.24-8";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Hotfix Dashboard: la lista progetti gestisce JSON vuoto o storico non valido senza più trasformare un singolo documento in un errore generale",
   "Anteprime Admin reali: miniature private lazy nelle card, fallback dal JSON Fabric e apertura multipagina a schermo intero",
   "Secondo refactoring Editor/Properties: import SVG/PSD e sezioni proprietà estratti, moduli ridotti e nuovi budget anti-regressione",
   "Integrità social V1: limiti per utente, commenti duplicati normalizzati, self-like esclusi e segnali di account appena creati ridotti",
