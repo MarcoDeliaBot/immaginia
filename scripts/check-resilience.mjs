@@ -1,0 +1,145 @@
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GATE DI RESILIENZA (blocco 2 della coda autonoma, 24/7).
+//
+// Regola del progetto ripetuta in ogni modulo server: "se la tabella non è
+// ancora migrata torna vuoto, mai 500". Finora era una convenzione affidata
+// alla memoria di chi scriveva. Da qui è un controllo bloccante.
+//
+// Che cosa verifica, in modo statico e senza database:
+//  1. ogni modulo che parla in SQL raw gestisce il fallimento, oppure è
+//     nell'elenco — corto e motivato — di chi propaga di proposito;
+//  2. chi propaga è davvero avvolto da chi lo chiama;
+//  3. i moduli nuovi espongono il comportamento neutro che dichiarano;
+//  4. le pagine pubbliche reggono un database muto.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const root = process.cwd();
+const failures = [];
+const report = [];
+
+const walk = (directory) =>
+  readdirSync(directory).flatMap((entry) => {
+    const absolute = path.join(directory, entry);
+    return statSync(absolute).isDirectory() ? walk(absolute) : [absolute];
+  });
+
+const read = (relative) => readFileSync(path.join(root, relative), "utf8");
+
+const check = (ok, label) => {
+  report.push(`${ok ? "PASS" : "FAIL"} · ${label}`);
+  if (!ok) failures.push(label);
+};
+
+/**
+ * Moduli che PROPAGANO l'errore di proposito. Ognuno ha un motivo scritto e un
+ * guardiano vero altrove (verificato sotto): l'elenco è corto e va difeso, non
+ * allungato.
+ */
+const INTENTIONAL_PROPAGATORS = {
+  "src/lib/server/admin-migrations.ts":
+    "la /migrate deve fallire rumorosamente, altrimenti non sapremmo che lo schema non è passato",
+  "src/lib/server/social-explore.ts":
+    "è la rotta /explore a decidere che cosa significa una galleria vuota, e la avvolge in try/catch",
+  "src/lib/server/social-integrity.ts":
+    "un antiduplicato che fallisce non deve far passare il commento: la rotta intercetta e risponde 503",
+};
+
+// Commenti e stringhe possono nominare db.execute senza chiamarlo davvero:
+// contiamo solo le chiamate vere.
+const callsDatabase = (source) => /\bdb\.execute\s*\(/.test(source);
+
+// ── 1. Moduli server che usano SQL raw ──────────────────────────────────────
+const serverFiles = walk(path.join(root, "src/lib/server")).filter((file) =>
+  file.endsWith(".ts"),
+);
+
+for (const file of serverFiles) {
+  const relative = path.relative(root, file).replace(/\\/g, "/");
+  const source = readFileSync(file, "utf8");
+  if (!callsDatabase(source)) continue;
+  const reason = INTENTIONAL_PROPAGATORS[relative];
+  if (reason) {
+    report.push(`SKIP · ${relative} propaga di proposito: ${reason}`);
+    continue;
+  }
+  const guarded = source.includes("try {") || source.includes(".catch(");
+  check(guarded, `${relative} gestisce il fallimento del database`);
+}
+
+// ── 2. Chi propaga deve essere avvolto da chi lo chiama ─────────────────────
+// Contare i caratteri sarebbe fragile: guardiamo invece se, subito prima della
+// chiamata, l'ultimo `try {` viene DOPO l'ultimo `catch` — cioè se un blocco
+// try è ancora aperto in quel punto.
+const insideTry = (source, call) => {
+  const at = source.indexOf(call);
+  if (at < 0) return false;
+  const before = source.slice(0, at);
+  return before.lastIndexOf("try {") > before.lastIndexOf("catch");
+};
+
+const socialRoute = read("src/app/api/[[...route]]/social.ts");
+check(
+  insideTry(socialRoute, "getExploreRows({"),
+  "la rotta /explore avvolge getExploreRows in un try",
+);
+check(
+  insideTry(socialRoute, "isDuplicateRecentComment({"),
+  "la rotta dei commenti avvolge il controllo antiduplicato in un try",
+);
+
+// ── 3. I moduli nuovi mantengono la promessa del valore neutro ───────────────
+const abuseQueue = read("src/lib/server/abuse-queue.ts");
+check(
+  abuseQueue.includes("emptyQueue()") && abuseQueue.includes("available: false"),
+  "la coda antifrode dichiara quando non è disponibile invece di fingere",
+);
+
+const questNotices = read("src/lib/server/quest-notices.ts");
+check(
+  questNotices.includes("ON CONFLICT") && questNotices.includes("DO NOTHING"),
+  "le notifiche Quest sono esattamente-una-volta per costruzione",
+);
+
+const socialGraph = read("src/lib/server/social-graph.ts");
+const graphFunctions = socialGraph.match(/export const \w+ = async/g) ?? [];
+const graphCatches = socialGraph.match(/\} catch \{/g) ?? [];
+check(
+  graphCatches.length >= graphFunctions.length,
+  `il grafo social ha un fallback per ogni lettura (${graphCatches.length}/${graphFunctions.length})`,
+);
+
+const productKpis = read("src/lib/server/product-kpis.ts");
+check(
+  (productKpis.match(/catch/g) ?? []).length >= 2,
+  "i KPI prodotto degradano a blocchi vuoti invece di abbattere la sezione",
+);
+
+// ── 4. Le pagine pubbliche non devono dipendere dal database per esistere ────
+const publicPages = [
+  "src/app/(marketing)/roadmap/page.tsx",
+  "src/app/attestato/[token]/page.tsx",
+];
+for (const page of publicPages) {
+  const source = read(page);
+  const safe =
+    source.includes("catch") || source.includes("verifyQuestCertificate");
+  check(safe, `${page} regge un database muto`);
+}
+
+// ── 5. Il limitatore dichiara sempre la verità sul proprio ambito ────────────
+const rateLimitStore = read("src/lib/rate-limit-store.ts");
+check(
+  rateLimitStore.includes("distributed: false") &&
+    rateLimitStore.includes("describeRateLimitStore"),
+  "il rate-limit dice se è condiviso o per istanza, senza millantare",
+);
+
+console.log(report.join("\n"));
+if (failures.length) {
+  console.error(`\n✗ resilienza: ${failures.length} controlli falliti`);
+  process.exit(1);
+}
+console.log(`\n✓ resilienza: ${report.length} controlli superati`);

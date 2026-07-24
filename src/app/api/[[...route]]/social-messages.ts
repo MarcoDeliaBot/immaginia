@@ -1,0 +1,238 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// MESSAGGI PRIVATI (S4) — rotte estratte da `api/[[...route]]/social.ts` nel
+// quarto split (24/7). Regola invariata: si scrivono soltanto gli AMICI
+// (friendship accepted); chi non lo è riceve `friend:false` in lettura o 403 in
+// scrittura, e un blocco in un verso qualsiasi chiude comunque la conversazione.
+// I percorsi sono identici a prima.
+// ─────────────────────────────────────────────────────────────────────────────
+import { z } from "zod";
+import type { Hono } from "hono";
+import { sql } from "drizzle-orm";
+import { verifyAuth } from "@hono/auth-js";
+import { zValidator } from "@hono/zod-validator";
+
+import { db } from "@/db/drizzle";
+import { ensureSocialSafetyTables } from "@/db/ensure-product-tables";
+import { logActivity } from "@/lib/activity";
+import { rowsOf } from "@/lib/server/sql-rows";
+import { areFriends, isBlocked, userIdByHandle } from "@/lib/server/social-graph";
+
+/**
+ * Il tipo dell'app social: un Hono generico, così le rotte appese qui vedono
+ * le stesse variabili di contesto (authUser) di quelle rimaste in social.ts.
+ */
+type SocialApp = Hono<any, any, any>;
+
+export const registerSocialMessages = (app: SocialApp) => {
+  // ── MESSAGGI PRIVATI (S4): SOLO tra AMICI (friendship accepted). Login
+  // obbligatorio; chi non è amico riceve friend:false (GET) o 403 (POST).
+  app.get("/messages/threads", verifyAuth(), async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      const r: any = await db.execute(sql`
+        SELECT m."id", m."text", m."read", m."senderId", m."recipientId",
+               to_char(m."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
+               su."name" AS "senderName", su."handle" AS "senderHandle", su."image" AS "senderImage",
+               ru."name" AS "recipName", ru."handle" AS "recipHandle", ru."image" AS "recipImage"
+        FROM "message" m
+        LEFT JOIN "user" su ON su."id" = m."senderId"
+        LEFT JOIN "user" ru ON ru."id" = m."recipientId"
+        WHERE m."senderId" = ${me} OR m."recipientId" = ${me}
+        ORDER BY m."createdAt" DESC
+        LIMIT 500
+      `);
+      // riduzione in JS: una conversazione per interlocutore, ultimo messaggio
+      // in testa + conteggio non letti (destinatario = io)
+      const seen = new Map<string, any>();
+      const threads: any[] = [];
+      for (const m of rowsOf(r)) {
+        const mine = m.senderId === me;
+        const handle = mine ? m.recipHandle : m.senderHandle;
+        if (!handle) continue;
+        let t = seen.get(handle);
+        if (!t) {
+          t = {
+            handle,
+            name: mine ? m.recipName : m.senderName,
+            image: mine ? m.recipImage : m.senderImage,
+            lastText: m.text,
+            lastAt: m.createdAt,
+            unread: 0,
+          };
+          seen.set(handle, t);
+          threads.push(t);
+        }
+        if (!mine && !m.read) t.unread += 1;
+      }
+      return c.json({ threads });
+    } catch {
+      return c.json({ threads: [] });
+    }
+  });
+
+  app.get("/messages/unread-count", verifyAuth(), async (c) => {
+    const me = c.get("authUser").token?.id;
+    if (!me) return c.json({ unread: 0 });
+    try {
+      const r: any = await db.execute(sql`
+        SELECT COUNT(*)::int AS "n" FROM "message"
+        WHERE "recipientId" = ${me} AND "read" = false
+      `);
+      return c.json({ unread: Number(rowsOf(r)[0]?.n ?? 0) });
+    } catch {
+      return c.json({ unread: 0 });
+    }
+  });
+
+  app.get(
+    "/messages/:handle",
+    verifyAuth(),
+    zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const handle = c.req.valid("param").handle.toLowerCase().trim();
+      const target = await userIdByHandle(handle);
+      if (!target) return c.json({ error: "not-found" }, 404);
+      try {
+        if (await isBlocked(me, target)) {
+          return c.json({ messages: [], friend: false, other: null, blocked: true });
+        }
+        const ur: any = await db.execute(sql`
+          SELECT "name", "handle", "image" FROM "user" WHERE "id" = ${target} LIMIT 1
+        `);
+        const other = rowsOf(ur)[0] ?? null;
+        const friend = await areFriends(me, target);
+        if (!friend) return c.json({ messages: [], friend: false, other });
+        const r: any = await db.execute(sql`
+          SELECT "id", "text", "senderId",
+                 to_char("createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt"
+          FROM "message"
+          WHERE ("senderId" = ${me} AND "recipientId" = ${target})
+             OR ("senderId" = ${target} AND "recipientId" = ${me})
+          ORDER BY "createdAt" ASC
+          LIMIT 200
+        `);
+        // aprendo la conversazione, i suoi messaggi diventano LETTI
+        await db.execute(sql`
+          UPDATE "message" SET "read" = true
+          WHERE "senderId" = ${target} AND "recipientId" = ${me} AND "read" = false
+        `);
+        const messages = rowsOf(r).map((m) => ({
+          id: m.id,
+          text: m.text,
+          mine: m.senderId === me,
+          createdAt: m.createdAt,
+        }));
+        return c.json({ messages, friend: true, other });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+
+  app.post(
+    "/messages/:handle",
+    verifyAuth(),
+    zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+    zValidator("json", z.object({ text: z.string().trim().min(1).max(1000) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const handle = c.req.valid("param").handle.toLowerCase().trim();
+      const target = await userIdByHandle(handle);
+      if (!target) return c.json({ error: "not-found" }, 404);
+      if (target === me) return c.json({ error: "self" }, 400);
+      if (await isBlocked(me, target)) return c.json({ error: "blocked" }, 403);
+      if (!(await areFriends(me, target))) {
+        return c.json({ error: "not-friends" }, 403);
+      }
+      const text = c.req.valid("json").text.trim();
+      try {
+        const recent: any = await db.execute(sql`
+          SELECT count(*)::int AS n FROM "message"
+          WHERE "senderId" = ${me}
+            AND "createdAt" > now() - interval '1 minute'
+        `);
+        if (Number(rowsOf(recent)[0]?.n ?? 0) >= 20) {
+          return c.json({ error: "rate-limit", retryAfter: 60 }, 429);
+        }
+        const id = crypto.randomUUID();
+        await db.execute(sql`
+          INSERT INTO "message" ("id", "senderId", "recipientId", "text")
+          VALUES (${id}, ${me}, ${target}, ${text})
+        `);
+        logActivity(me, "message.send", target, handle);
+        return c.json({
+          ok: true,
+          message: { id, text, mine: true, createdAt: new Date().toISOString() },
+        });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+
+  // Sicurezza personale: blocca o silenzia un profilo. Il blocco interrompe
+  // follow/amicizia e impedisce nuove interazioni in entrambe le direzioni.
+  app.post(
+    "/safety/:handle",
+    verifyAuth(),
+    zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+    zValidator("json", z.object({ kind: z.enum(["block", "mute"]) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const handle = c.req.valid("param").handle.toLowerCase().trim();
+      const target = await userIdByHandle(handle);
+      if (!target) return c.json({ error: "not-found" }, 404);
+      if (target === me) return c.json({ error: "self" }, 400);
+      const { kind } = c.req.valid("json");
+      try {
+        await ensureSocialSafetyTables();
+        await db.execute(sql`
+          INSERT INTO "user_safety" ("id", "userId", "targetUserId", "kind")
+          VALUES (${crypto.randomUUID()}, ${me}, ${target}, ${kind})
+          ON CONFLICT ("userId", "targetUserId", "kind") DO NOTHING
+        `);
+        if (kind === "block") {
+          await Promise.all([
+            db.execute(sql`DELETE FROM "follow"
+              WHERE ("followerId" = ${me} AND "followingId" = ${target})
+                 OR ("followerId" = ${target} AND "followingId" = ${me})`),
+            db.execute(sql`DELETE FROM "friendship"
+              WHERE ("requesterId" = ${me} AND "addresseeId" = ${target})
+                 OR ("requesterId" = ${target} AND "addresseeId" = ${me})`),
+          ]);
+        }
+        logActivity(me, `user.${kind}`, target, handle);
+        return c.json({ ok: true, kind, active: true });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+
+  app.delete(
+    "/safety/:handle",
+    verifyAuth(),
+    zValidator("param", z.object({ handle: z.string().min(1).max(40) })),
+    zValidator("query", z.object({ kind: z.enum(["block", "mute"]) })),
+    async (c) => {
+      const me = c.get("authUser").token?.id;
+      if (!me) return c.json({ error: "Unauthorized" }, 401);
+      const target = await userIdByHandle(c.req.valid("param").handle.toLowerCase().trim());
+      if (!target) return c.json({ error: "not-found" }, 404);
+      try {
+        await ensureSocialSafetyTables();
+        await db.execute(sql`DELETE FROM "user_safety"
+          WHERE "userId" = ${me} AND "targetUserId" = ${target}
+            AND "kind" = ${c.req.valid("query").kind}`);
+        return c.json({ ok: true, active: false });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  );
+};

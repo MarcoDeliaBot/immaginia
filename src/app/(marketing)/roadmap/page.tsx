@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-11";
+const ROADMAP_VERSION = "2026.07.24-12";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Sfide della settimana: tre obiettivi uguali per tutti, scelti in modo trasparente e ricalcolabili da chiunque, senza premiare il tempo passato nell’app",
+  "Attestati verificabili: un link pubblico che chiunque può controllare senza account, firmato da Immaginia e senza mai mostrare la tua email",
+  "Notifiche sobrie: un traguardo avvisa una volta sola, mai promemoria né solleciti",
+  "Nuovo feed MUSA V2 in prova accanto ai precedenti: legge la cura con cui un progetto è composto e tiene conto degli autori che segui, con limiti dichiarati perché nessun segnale possa prendersi la galleria",
+  "Più varietà in Scopri: lo stesso formato non può occupare tutta la pagina",
+  "Console antifrode nel pannello di controllo: i segnali sospetti sono spiegati a parole e nessun account viene bloccato automaticamente; quando segnaliamo un falso allarme, la soglia si alza da sola",
+  "Verifiche più severe prima di ogni pubblicazione: accessibilità su dieci pagine anche da telefono — e ha già fatto emergere tre problemi veri, corretti: i link a Termini e Privacy nella registrazione erano riconoscibili solo dal colore, e la nota finale delle pagine legali era troppo chiara per essere letta bene",
   "Terzo refactoring completato: le geometrie dell’editor, le migrazioni del database, il grafo social e il pannello di controllo vivono ora in moduli separati, con nuovi limiti automatici che impediscono ai file di ricrescere",
   "Meno scorciatoie nel codice: tipi espliciti al posto delle asserzioni generiche nelle parti social e amministrative, senza alcun cambiamento di comportamento per chi usa Immaginia",
   "Protocollo permanente di consegna: dopo ogni lavoro verifichiamo, riallineiamo tutte le roadmap, pubblichiamo e dichiariamo la nuova coda autonoma",
@@ -91,11 +98,11 @@ const delivered = [
 ];
 
 const autonomous = [
-  "Quarto split: sezioni del pannello di controllo, pannello proprietà e rotte social rimaste, con altra riduzione del debito tecnico",
-  "Test, accessibilità, prestazioni, resilienza e ambiente di staging riproducibile",
-  "Console antifrode e moderazione con soglie, falsi positivi e adapter per rate-limit distribuito",
-  "MUSA V2 con segnali visuali locali, affinità, replay, diversità e guardrail",
-  "Quest V2 con challenge, notifiche, attestati e premi legati a risultati reali",
+  "Quinto split dei moduli dell’editor e altra riduzione progressiva del debito tecnico",
+  "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
+  "Azioni di moderazione vere collegate alla coda antifrode",
+  "Attestati condivisibili come immagine e pagina profilo dei traguardi",
+  "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Team, ruoli progetto, Kanban, revisione e approvazioni professionali",
   "Sottotitoli Video temporizzati, SRT/VTT, burn-in e trascrizione locale",

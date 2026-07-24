@@ -53,8 +53,10 @@ esce con codice ≠ 0 se qualcosa fallisce.
   ne vede una in più. Prima di dare la colpa al codice, rifai la prova come
   fa la CI:
   ```bash
-  NEXT_PUBLIC_E2E=true npm run build && NEXT_PUBLIC_E2E=true npm run start
+  npm run staging
   ```
+  `npm run staging` (24/7) fa build + server + tutte e cinque le suite nello
+  stesso ordine della CI: vedi `docs/STAGING.md`.
 - Sono nati in un sandbox dove il DB Neon non era raggiungibile: per questo
   mockano le API. In locale, con un vero `.env`, puoi anche testare contro
   dati veri, ma valuta di usare un branch di sviluppo del DB su Neon.

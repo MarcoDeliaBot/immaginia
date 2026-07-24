@@ -33,6 +33,17 @@ import { Button } from "@/components/ui/button";
 import { SliderField } from "@/features/editor/components/slider-field";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 import {
+  FRAME_LABEL_KEYS,
+  SWATCHES,
+  displayLabel,
+  isText,
+  typeLabel,
+} from "@/features/editor/components/properties/property-labels";
+import {
+  hexToRgba,
+  useImageShadow,
+} from "@/features/editor/components/properties/use-image-shadow";
+import {
   AdjustmentSlider as AdjSlider,
   AlignSection,
   BorderSection,
@@ -47,47 +58,6 @@ interface PropertiesPanelProps {
   mobileOpen?: boolean;
   onMobileClose?: () => void;
 }
-
-const SWATCHES = [
-  "#FFFFFF",
-  "#1A1533",
-  "#7C3AED",
-  "#FFB13D",
-  "#C026D3",
-  "#2BC48A",
-  "#EF4444",
-  "#3B82F6",
-];
-
-const isText = (t?: string) =>
-  t === "textbox" || t === "i-text" || t === "text";
-
-const typeLabel = (type?: string) => {
-  if (isText(type)) return t("layers.type.text");
-  if (type === "image") return t("layers.type.image");
-  if (type === "group") return t("layers.type.group");
-  if (type === "activeSelection") return t("layers.type.selection");
-  return t("layers.type.shape");
-};
-
-// Cornici mascheranti: i label italiani di FRAMES (utils/frames.ts) non si
-// usano in UI — ogni value è mappato alla sua chiave i18n, tradotta al render.
-const FRAME_LABEL_KEYS: Record<FrameName, TranslationKey> = {
-  none: "frames.mask.none",
-  cerchio: "frames.mask.circle",
-  arrotondata: "frames.mask.rounded",
-  rombo: "frames.mask.diamond",
-  esagono: "frames.mask.hexagon",
-  stella: "frames.mask.star",
-  cuore: "frames.mask.heart",
-};
-
-// nome personalizzato (rinominato nei Livelli) oppure etichetta per tipo
-const displayLabel = (o?: any) => {
-  const custom = o?.label;
-  if (typeof custom === "string" && custom.trim()) return custom.slice(0, 28);
-  return typeLabel(o?.type);
-};
 
 export const PropertiesPanel = ({
   editor,
@@ -114,46 +84,9 @@ export const PropertiesPanel = ({
   // stile immagine (18/7, ispirato a ShadowImageView): angoli + ombra
   const [imgRound, setImgRound] = useState(0);
   const [shapeRound, setShapeRound] = useState(0);
-  const [imgShadowMode, setImgShadowMode] = useState<
-    "none" | "soft" | "auto" | "strong"
-  >("none");
-  const [imgShBlur, setImgShBlur] = useState(20);
-  const [imgShDist, setImgShDist] = useState(10);
-  const [imgShColor, setImgShColor] = useState("rgba(0, 0, 0, 0.35)");
-  const [imgShHex, setImgShHex] = useState("#000000");
-  const hexToRgba = (hex: string, alpha: number) => {
-    const r = parseInt(hex.slice(1, 3), 16) || 0;
-    const g = parseInt(hex.slice(3, 5), 16) || 0;
-    const bch = parseInt(hex.slice(5, 7), 16) || 0;
-    return `rgba(${r}, ${g}, ${bch}, ${alpha})`;
-  };
-  const pushImgShadow = (color: string, blur: number, dist: number) => {
-    editor?.setImageShadow({ color, blur, offsetY: dist });
-  };
-  const applyImgShadow = (mode: "none" | "soft" | "auto" | "strong") => {
-    setImgShadowMode(mode);
-    if (mode === "none") {
-      editor?.setImageShadow(null);
-      return;
-    }
-    let color = "rgba(0, 0, 0, 0.35)";
-    let blur = 20;
-    let dist = 10;
-    if (mode === "auto") {
-      color = editor?.getImageDominantColor() ?? color;
-      blur = 26;
-      dist = 12;
-    }
-    if (mode === "strong") {
-      color = "rgba(0, 0, 0, 0.5)";
-      blur = 32;
-      dist = 16;
-    }
-    setImgShColor(color);
-    setImgShBlur(blur);
-    setImgShDist(dist);
-    editor?.setImageShadow({ color, blur, offsetY: dist });
-  };
+  // Ombra immagine: stato e modalità vivono in properties/use-image-shadow.ts
+  // (quarto split, 24/7).
+  const shadow = useImageShadow(editor);
   // effetti testo (#57)
   const [effect, setEffect] = useState<TextEffect>("none");
   const [curve, setCurve] = useState(0);
@@ -207,15 +140,7 @@ export const PropertiesPanel = ({
     if (selected.type === "image" && editor) {
       setFrame(editor.getImageFrame());
       setImgRound(editor.getImageRound());
-      const sh = editor.getImageShadow();
-      if (sh) {
-        setImgShadowMode((m) => (m === "none" ? "soft" : m));
-        setImgShBlur(Math.round(sh.blur));
-        setImgShDist(Math.round(sh.offsetY));
-        setImgShColor(sh.color);
-      } else {
-        setImgShadowMode("none");
-      }
+      shadow.syncFromSelection();
       const a = editor.getImageAdjust();
       setAdj({
         b: Math.round(a.brightness * 250),
@@ -903,10 +828,10 @@ export const PropertiesPanel = ({
                       key={mode}
                       type="button"
                       data-testid={`img-shadow-${mode}`}
-                      onClick={() => applyImgShadow(mode)}
+                      onClick={() => shadow.apply(mode)}
                       className={cn(
                         "text-[13.5px] rounded-md border px-1 py-2 transition leading-tight",
-                        imgShadowMode === mode
+                        shadow.mode === mode
                           ? "border-primary bg-primary text-white"
                           : "hover:border-primary/50",
                       )}
@@ -915,29 +840,29 @@ export const PropertiesPanel = ({
                     </button>
                   ))}
                 </div>
-                {imgShadowMode !== "none" && (
+                {shadow.mode !== "none" && (
                   <>
                     <AdjSlider
                       label={t("props.imgStyle.shadow.blur")}
-                      value={imgShBlur}
+                      value={shadow.blur}
                       min={0}
                       max={60}
                       onChange={(v) => {
-                        setImgShBlur(v);
-                        pushImgShadow(imgShColor, v, imgShDist);
+                        shadow.setBlur(v);
+                        shadow.push(shadow.color, v, shadow.dist);
                       }}
-                      onCommit={() => pushImgShadow(imgShColor, imgShBlur, imgShDist)}
+                      onCommit={() => shadow.push(shadow.color, shadow.blur, shadow.dist)}
                     />
                     <AdjSlider
                       label={t("props.imgStyle.shadow.dist")}
-                      value={imgShDist}
+                      value={shadow.dist}
                       min={0}
                       max={40}
                       onChange={(v) => {
-                        setImgShDist(v);
-                        pushImgShadow(imgShColor, imgShBlur, v);
+                        shadow.setDist(v);
+                        shadow.push(shadow.color, shadow.blur, v);
                       }}
-                      onCommit={() => pushImgShadow(imgShColor, imgShBlur, imgShDist)}
+                      onCommit={() => shadow.push(shadow.color, shadow.blur, shadow.dist)}
                     />
                     <div className="flex items-center gap-2">
                       <span className="text-[13px] text-muted-foreground flex-1">
@@ -946,12 +871,12 @@ export const PropertiesPanel = ({
                       <input
                         type="color"
                         data-testid="img-shadow-color"
-                        value={imgShHex}
+                        value={shadow.hex}
                         onChange={(e) => {
-                          setImgShHex(e.target.value);
+                          shadow.setHex(e.target.value);
                           const c = hexToRgba(e.target.value, 0.55);
-                          setImgShColor(c);
-                          pushImgShadow(c, imgShBlur, imgShDist);
+                          shadow.setColor(c);
+                          shadow.push(c, shadow.blur, shadow.dist);
                         }}
                         className="size-8 rounded-md border cursor-pointer p-0.5"
                       />

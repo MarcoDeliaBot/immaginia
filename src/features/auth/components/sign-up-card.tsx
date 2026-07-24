@@ -113,13 +113,24 @@ export const SignUpCard = () => {
             )}
           </Button>
         </form>
-        <p className="text-[11px] leading-snug text-muted-foreground">
+        {/* WCAG (24/7): dentro un paragrafo il colore da solo non basta a
+            distinguere un link — chi non percepisce quel contrasto cromatico
+            non vede che sono cliccabili. Sottolineati sempre, non solo al
+            passaggio del mouse. Testo portato a 13px: era 11px, sotto la
+            soglia di leggibilità che il progetto si è dato. */}
+        <p className="text-[13px] leading-relaxed text-muted-foreground">
           {t("auth.consent")}{" "}
-          <Link href="/termini" className="text-primary hover:underline">
+          <Link
+            href="/termini"
+            className="text-primary underline underline-offset-2"
+          >
             {t("footer.terms")}
           </Link>
           {" · "}
-          <Link href="/privacy" className="text-primary hover:underline">
+          <Link
+            href="/privacy"
+            className="text-primary underline underline-offset-2"
+          >
             {t("footer.privacy")}
           </Link>
         </p>

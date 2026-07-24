@@ -37,6 +37,8 @@ import {
   ensureSupportTables,
 } from "@/db/ensure-product-tables";
 import { logActivity } from "@/lib/activity";
+import { describeRateLimitStore } from "@/lib/rate-limit-store";
+import { getAbuseQueue, recordAbuseReview } from "@/lib/server/abuse-queue";
 import {
   MIGRATED_TABLES,
   runAdminMigrations,
@@ -1054,6 +1056,44 @@ const app = new Hono<{ Variables: AdminVariables }>()
       } catch (e) {
         return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
       }
+    },
+  )
+  // ── ANTIFRODE (blocco 3, 24/7): coda di revisione + diagnostica del
+  // limitatore. Sola lettura: nessun account viene toccato da qui. ──
+  .get("/abuse", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const queue = await getAbuseQueue();
+    return c.json({ ...queue, rateLimit: describeRateLimitStore() });
+  })
+  // Decisione umana su un account segnalato. "false-positive" alza l'asticella
+  // per quell'account nelle valutazioni successive; "confirmed" la conferma.
+  .post(
+    "/abuse/review",
+    zValidator(
+      "json",
+      z.object({
+        userId: z.string().min(1).max(80),
+        outcome: z.enum(["confirmed", "false-positive"]),
+        note: z.string().trim().max(500).optional(),
+      }),
+    ),
+    async (c) => {
+      if (!(await allowSuper(c))) {
+        return c.json({ error: "Unauthorized" }, 401);
+      }
+      const { userId, outcome, note } = c.req.valid("json");
+      const reviewerId = authUserId(await authOf(c));
+      const saved = await recordAbuseReview({
+        userId,
+        outcome,
+        note: note ?? null,
+        reviewerId: reviewerId ?? null,
+      });
+      if (!saved) {
+        return c.json({ ok: false, error: "coda non ancora migrata" }, 503);
+      }
+      await logActivity(reviewerId ?? "admin", "abuse_review", userId, outcome);
+      return c.json({ ok: true, outcome });
     },
   );
 

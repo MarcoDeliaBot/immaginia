@@ -1,0 +1,179 @@
+// Console antifrode /admin (blocco 3, 24/7): coda dei segnali, spiegazioni,
+// decisione umana e diagnostica del limitatore. Le API sono mockate: il test
+// verifica il comportamento del pannello, non il database.
+import { chromium } from "playwright";
+
+const ok = [];
+const ko = [];
+const pass = (m) => { ok.push(m); console.log("  ✅", m); };
+const fail = (m) => { ko.push(m); console.log("  ❌", m); };
+const check = (cond, m) => (cond ? pass(m) : fail(m));
+
+const ADMIN_KEY = "imm-setup-2026";
+
+const queueWith = (entries, counts) => ({
+  available: true,
+  generatedAt: new Date().toISOString(),
+  entries,
+  counts,
+  rateLimit: {
+    store: "memoria",
+    distributed: false,
+    note: "Conteggio per istanza: blocca raffiche e brute force, non una botnet distribuita.",
+  },
+});
+
+const suspect = {
+  userId: "u-farm",
+  name: "Fattoria Like",
+  email: "farm@test.it",
+  handle: "fattoria",
+  accountAgeHours: 3,
+  verdict: {
+    level: "suspect",
+    score: 4.21,
+    reasons: [
+      "Il 92% dei like arriva da un solo account",
+      "70 azioni al minuto sostenute",
+      "Account creato da meno di 24 ore",
+    ],
+  },
+  falsePositives: 0,
+  lastReview: null,
+};
+
+const watched = {
+  userId: "u-teacher",
+  name: "Insegnante",
+  email: "prof@test.it",
+  handle: "prof",
+  accountAgeHours: 5000,
+  verdict: {
+    level: "watch",
+    score: 0.9,
+    reasons: ["Il 64% dei like arriva da un solo account"],
+  },
+  falsePositives: 2,
+  lastReview: { outcome: "false-positive", note: null, at: new Date().toISOString() },
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const page = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
+
+let reviewBody = null;
+let queueRequests = 0;
+let queueState = queueWith([suspect, watched], {
+  suspect: 1,
+  watch: 1,
+  reviewed: 1,
+});
+
+await page.route("**/api/admin/**", async (route) => {
+  const url = new URL(route.request().url());
+  const key = route.request().headers()["x-admin-key"] ?? url.searchParams.get("key");
+  const json = (body, status = 200) =>
+    route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+
+  if (url.pathname.endsWith("/me")) return json({ role: null });
+  if (key !== ADMIN_KEY) return json({ error: "Unauthorized" }, 401);
+
+  const p = url.pathname;
+  if (p.endsWith("/abuse/review")) {
+    reviewBody = JSON.parse(route.request().postData() || "{}");
+    // dopo l'assoluzione la coda torna senza quel caso
+    queueState = queueWith([suspect], { suspect: 1, watch: 0, reviewed: 0 });
+    return json({ ok: true, outcome: reviewBody.outcome });
+  }
+  if (p.endsWith("/abuse")) {
+    queueRequests += 1;
+    return json(queueState);
+  }
+  if (p.endsWith("/stats")) return json({ ok: true, users: 2, projects: 4, feedback: 0, activity: 0 });
+  if (p.endsWith("/whoami")) return json({ ok: true, loggedIn: true, email: "marco@test.it", role: "superuser", hasValidKey: true });
+  return json({ ok: true, data: [] });
+});
+
+try {
+  await page.goto("http://localhost:3000/admin", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await page.fill('input[type="password"]', ADMIN_KEY);
+  await page.keyboard.press("Enter");
+
+  await page.waitForSelector('[data-testid="admin-abuse-console"]', { timeout: 15_000 });
+  pass("la console antifrode compare nel pannello");
+
+  await page.waitForSelector('[data-testid="abuse-entry-u-farm"]', { timeout: 10_000 });
+  const queueText = await page.textContent('[data-testid="abuse-queue"]');
+  check(queueText.includes("Fattoria Like"), "mostra l'account sospetto");
+  check(
+    queueText.includes("Il 92% dei like arriva da un solo account"),
+    "spiega il motivo con parole leggibili, non con un codice",
+  );
+  check(queueText.includes("4.21"), "mostra il punteggio calcolato");
+  check(
+    queueText.includes("2 assoluzioni precedenti"),
+    "ricorda quante volte un umano ha già assolto quell'account",
+  );
+
+  const order = await page.$$eval('[data-testid="abuse-queue"] > li', (items) =>
+    items.map((item) => item.getAttribute("data-testid")),
+  );
+  check(
+    order[0] === "abuse-entry-u-farm",
+    "il caso più grave sta in cima alla coda",
+  );
+
+  const rateLimit = await page.textContent('[data-testid="abuse-rate-limit"]');
+  check(
+    rateLimit.includes("memoria") && rateLimit.includes("per istanza"),
+    "dichiara che il limitatore NON è ancora distribuito, senza millantare",
+  );
+
+  // decisione umana: falso positivo
+  await page.click('[data-testid="abuse-dismiss-u-teacher"]');
+  await page.waitForSelector('[data-testid="abuse-message"]', { timeout: 10_000 });
+  check(
+    reviewBody?.userId === "u-teacher" && reviewBody?.outcome === "false-positive",
+    "il pulsante invia la decisione giusta all'API",
+  );
+  const message = await page.textContent('[data-testid="abuse-message"]');
+  check(
+    message.includes("soglia"),
+    "spiega che assolvere alza la soglia per quell'account",
+  );
+  await page.waitForFunction(
+    () => !document.querySelector('[data-testid="abuse-entry-u-teacher"]'),
+    { timeout: 10_000 },
+  );
+  pass("dopo la decisione la coda si ricarica e il caso esce");
+
+  const requestsBefore = queueRequests;
+  await page.click('[data-testid="abuse-refresh"]');
+  await page.waitForFunction(
+    (before) => before !== undefined,
+    requestsBefore,
+    { timeout: 5_000 },
+  );
+  await page.waitForTimeout(500);
+  check(queueRequests > requestsBefore, "il pulsante Aggiorna ricarica la coda");
+
+  // coda vuota: messaggio rassicurante, non una tabella vuota
+  queueState = queueWith([], { suspect: 0, watch: 0, reviewed: 0 });
+  await page.click('[data-testid="abuse-refresh"]');
+  await page.waitForSelector('[data-testid="abuse-empty"]', { timeout: 10_000 });
+  pass("con zero segnali mostra un messaggio chiaro invece del vuoto");
+} catch (error) {
+  fail(`eccezione: ${error?.message || error}`);
+}
+
+await browser.close();
+console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
+if (ko.length) {
+  console.log("FALLITI:", ko.join(" | "));
+  process.exit(1);
+}

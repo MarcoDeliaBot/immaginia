@@ -141,6 +141,38 @@ interface SnapTarget {
   draw: boolean; // true → mostra la linea magenta di feedback
 }
 
+/**
+ * Lo scatto scelto su un asse: di quanto spostarsi (`d`), dove finisce (`pos`)
+ * e se disegnare la linea di feedback. `null` = nessun bersaglio abbastanza
+ * vicino. Tipo nominato nel quarto split (24/7): prima queste letture erano
+ * asserzioni larghe sparse in dieci punti.
+ */
+type SnapChoice = { d: number; pos: number; draw: boolean } | null;
+
+/**
+ * Lo scatto migliore fra tutti i bordi candidati e tutti i bersagli, entro la
+ * soglia. Volutamente con `for…of` e non `forEach`: dentro un callback
+ * TypeScript non sa che l'assegnazione è già avvenuta e restringeva il
+ * risultato a `never`, il motivo per cui prima serviva un'asserzione a ogni
+ * lettura.
+ */
+const closestSnap = (
+  targets: SnapTarget[],
+  candidates: number[],
+  threshold: number,
+): SnapChoice => {
+  let best: SnapChoice = null;
+  for (const from of candidates) {
+    for (const target of targets) {
+      const d = target.pos - from;
+      if (Math.abs(d) <= threshold && (!best || Math.abs(d) < Math.abs(best.d))) {
+        best = { d, pos: target.pos, draw: target.draw };
+      }
+    }
+  }
+  return best;
+};
+
 // ── Distanze numeriche stile Canva (#153, Marco 19/7) ───────────────────────
 // Mentre trascini un elemento, verso il vicino più prossimo di ogni lato
 // (sopra/sotto se c'è sovrapposizione orizzontale, sx/dx se verticale) si
@@ -557,32 +589,14 @@ export const initGridGuides = (
     }
 
     // scegli lo scatto migliore per asse
-    let bestX: { d: number; pos: number; draw: boolean } | null = null;
-    let bestY: { d: number; pos: number; draw: boolean } | null = null;
+    const snapX = closestSnap(vT, candX, thr);
+    const snapY = closestSnap(hT, candY, thr);
+    if (snapX) t.set({ left: (t.left ?? 0) + snapX.d });
+    if (snapY) t.set({ top: (t.top ?? 0) + snapY.d });
+    if (snapX || snapY) t.setCoords();
 
-    candX.forEach((c) => {
-      vT.forEach((tg) => {
-        const d = tg.pos - c;
-        if (Math.abs(d) <= thr && (!bestX || Math.abs(d) < Math.abs(bestX.d))) {
-          bestX = { d, pos: tg.pos, draw: tg.draw };
-        }
-      });
-    });
-    candY.forEach((c) => {
-      hT.forEach((tg) => {
-        const d = tg.pos - c;
-        if (Math.abs(d) <= thr && (!bestY || Math.abs(d) < Math.abs(bestY.d))) {
-          bestY = { d, pos: tg.pos, draw: tg.draw };
-        }
-      });
-    });
-
-    if (bestX) t.set({ left: (t.left ?? 0) + (bestX as any).d });
-    if (bestY) t.set({ top: (t.top ?? 0) + (bestY as any).d });
-    if (bestX || bestY) t.setCoords();
-
-    if (bestX && (bestX as any).draw) active.v = [(bestX as any).pos];
-    if (bestY && (bestY as any).draw) active.h = [(bestY as any).pos];
+    if (snapX?.draw) active.v = [snapX.pos];
+    if (snapY?.draw) active.h = [snapY.pos];
 
     // ── Distanze numeriche + calamita di equidistanza (#153) ──
     meas.length = 0;
@@ -590,7 +604,7 @@ export const initGridGuides = (
 
     // pareggia sopra/sotto (solo se lo snap assiale non è già scattato:
     // l'allineamento a un bordo/centro vince sull'equidistanza)
-    if (!bestY && nb.above && nb.below) {
+    if (!snapY && nb.above && nb.below) {
       const dy = ((nb.below as Neighbor).gap - (nb.above as Neighbor).gap) / 2;
       if (Math.abs(dy) > 0.01 && Math.abs(dy) <= thr) {
         t.set({ top: (t.top ?? 0) + dy });
@@ -598,7 +612,7 @@ export const initGridGuides = (
         nb = findNeighbors(t, ws);
       }
     }
-    if (!bestX && nb.side1 && nb.side2) {
+    if (!snapX && nb.side1 && nb.side2) {
       const dx = ((nb.side2 as Neighbor).gap - (nb.side1 as Neighbor).gap) / 2;
       if (Math.abs(dx) > 0.01 && Math.abs(dx) <= thr) {
         t.set({ left: (t.left ?? 0) + dx });
@@ -761,17 +775,8 @@ export const initGridGuides = (
       }
     }
 
-    type Best = { d: number; pos: number; draw: boolean } | null;
-    const closest = (targets: SnapTarget[], from: number): Best => {
-      let best: Best = null;
-      targets.forEach((tg) => {
-        const d = tg.pos - from;
-        if (Math.abs(d) <= thr && (!best || Math.abs(d) < Math.abs(best.d))) {
-          best = { d, pos: tg.pos, draw: tg.draw };
-        }
-      });
-      return best;
-    };
+    const closest = (targets: SnapTarget[], from: number): SnapChoice =>
+      closestSnap(targets, [from], thr);
 
     const bestLeft = movesLeft ? closest(vT, br.left) : null;
     const bestRight = movesRight ? closest(vT, br.left + br.width) : null;
@@ -782,7 +787,7 @@ export const initGridGuides = (
     // bersaglio, quello opposto (l'angolo di ancoraggio di Fabric) resta
     // fermo — la dimensione cambia di conseguenza, e con lei scaleX/Y.
     const applyAxis = (
-      best: Best,
+      best: SnapChoice,
       edgeIsStart: boolean,
       sizeProp: "width" | "height",
       scaleProp: "scaleX" | "scaleY",
@@ -809,10 +814,10 @@ export const initGridGuides = (
 
     if (movesLeft || movesRight || movesTop || movesBottom) t.setCoords();
 
-    if (movesLeft && bestLeft && (bestLeft as any).draw) active.v = [(bestLeft as any).pos];
-    else if (movesRight && bestRight && (bestRight as any).draw) active.v = [(bestRight as any).pos];
-    if (movesTop && bestTop && (bestTop as any).draw) active.h = [(bestTop as any).pos];
-    else if (movesBottom && bestBottom && (bestBottom as any).draw) active.h = [(bestBottom as any).pos];
+    if (movesLeft && bestLeft?.draw) active.v = [bestLeft.pos];
+    else if (movesRight && bestRight?.draw) active.v = [bestRight.pos];
+    if (movesTop && bestTop?.draw) active.h = [bestTop.pos];
+    else if (movesBottom && bestBottom?.draw) active.h = [bestBottom.pos];
   };
 
   const onMouseUp = () => {

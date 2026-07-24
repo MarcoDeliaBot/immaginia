@@ -1,0 +1,148 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { Wordmark } from "@/components/brand/wordmark";
+import { verifyQuestCertificate } from "@/lib/quest-certificate";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ATTESTATO PUBBLICO (Quest V2 — blocco 5, 24/7).
+//
+// Pagina di **verifica**, non di vanto: chi riceve il link vede subito se
+// l'attestato è autentico o no. Non serve login, non tocca il database, non
+// espone mai l'email — solo l'@handle pubblico, che è già l'indirizzo del
+// profilo. Un token manomesso non produce un errore tecnico: produce una
+// pagina che dice chiaramente "non è valido".
+// ─────────────────────────────────────────────────────────────────────────────
+export const dynamic = "force-dynamic";
+
+const PATH_LABELS: Record<string, string> = {
+  create: "Crea",
+  explore: "Esplora",
+  contribute: "Contribuisci",
+  work: "Lavora",
+};
+
+const LEVEL_LABELS: Record<string, string> = {
+  "quest.level.spark": "Scintilla",
+  "quest.level.explorer": "Esploratore",
+  "quest.level.creator": "Creatore",
+  "quest.level.artisan": "Artigiano",
+  "quest.level.author": "Autore",
+  "quest.level.master": "Maestro",
+  "quest.level.icon": "Icona",
+};
+
+const describe = (kind: "level" | "path", subject: string) =>
+  kind === "level"
+    ? `Livello ${LEVEL_LABELS[subject] ?? subject}`
+    : `Percorso ${PATH_LABELS[subject] ?? subject} completato`;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}): Promise<Metadata> {
+  const { token } = await params;
+  const certificate = verifyQuestCertificate(decodeURIComponent(token));
+  const title = certificate
+    ? `Attestato di @${certificate.handle} · Immaginia`
+    : "Attestato non valido · Immaginia";
+  return {
+    title,
+    description: certificate
+      ? `${describe(certificate.kind, certificate.subject)} — verificato da Immaginia.`
+      : "Questo attestato non è verificabile.",
+    robots: { index: false },
+  };
+}
+
+export default async function CertificatePage({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}) {
+  const { token } = await params;
+  const certificate = verifyQuestCertificate(decodeURIComponent(token));
+
+  return (
+    <main
+      data-testid="quest-certificate"
+      data-valid={certificate ? "true" : "false"}
+      className="min-h-screen bg-[#0f1115] px-5 py-12 text-[#f3f5f9]"
+    >
+      <div className="mx-auto max-w-2xl">
+        <Wordmark href="/" className="text-3xl text-white" />
+
+        {certificate ? (
+          <section className="mt-10 rounded-3xl border border-emerald-800 bg-emerald-950/30 p-8">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-emerald-300">
+              Attestato verificato
+            </p>
+            <h1 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">
+              {describe(certificate.kind, certificate.subject)}
+            </h1>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              Rilasciato a{" "}
+              <Link
+                href={`/u/${encodeURIComponent(certificate.handle)}`}
+                className="font-bold text-white underline decoration-white/30 underline-offset-4"
+              >
+                @{certificate.handle}
+              </Link>{" "}
+              il{" "}
+              <time dateTime={new Date(certificate.issuedAt).toISOString()}>
+                {new Date(certificate.issuedAt).toLocaleDateString("it-IT", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                })}
+              </time>
+              .
+            </p>
+            <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <dt className="text-[13px] text-slate-400">Esperienza maturata</dt>
+                <dd
+                  data-testid="certificate-xp"
+                  className="mt-1 text-[26px] font-black tabular-nums"
+                >
+                  {certificate.xp} XP
+                </dd>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <dt className="text-[13px] text-slate-400">Firma</dt>
+                <dd className="mt-1 text-[16px] font-semibold text-emerald-300">
+                  Valida
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-8 text-[15px] leading-7 text-slate-400">
+              Questo attestato è firmato da Immaginia: chiunque apra questo
+              indirizzo vede la stessa verifica, senza doverci chiedere nulla.
+              Non certifica il tempo passato nell&apos;app, ma risultati reali.
+            </p>
+          </section>
+        ) : (
+          <section className="mt-10 rounded-3xl border border-red-900 bg-red-950/30 p-8">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-red-300">
+              Attestato non valido
+            </p>
+            <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
+              Questa firma non corrisponde
+            </h1>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              Il link potrebbe essere incompleto, modificato o non emesso da
+              Immaginia. Chiedi a chi te lo ha mandato di ricopiarlo per intero.
+            </p>
+          </section>
+        )}
+
+        <p className="mt-8 text-[15px] text-slate-400">
+          <Link href="/gallery" className="underline underline-offset-4">
+            Scopri i progetti pubblici di Immaginia
+          </Link>
+        </p>
+      </div>
+    </main>
+  );
+}

@@ -19,12 +19,12 @@
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:roadmap-consistency && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build && npm run test:budgets",
+    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:roadmap-consistency && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build && npm run test:budgets",
     "audit:runtime": "npm audit --omit=dev --audit-level=high",
     "test:unit": "tsx --test tests/*.test.ts",
-    "test:coverage": "c8 --all --include=src/lib/social-ranking.ts --check-coverage --lines=95 --functions=85 --branches=85 --reporter=text --reporter=json-summary tsx --test tests/*.test.ts",
+    "test:coverage": "c8 --all --include=src/lib/social-ranking.ts --include=src/lib/abuse-detection.ts --include=src/lib/canvas-signals.ts --include=src/lib/quest-challenges.ts --include=src/lib/quest-certificate.ts --include=src/lib/rate-limit-store.ts --check-coverage --lines=95 --functions=90 --branches=85 --reporter=text --reporter=json-summary tsx --test tests/*.test.ts",
     "test:budgets": "node scripts/check-quality-budgets.mjs",
-    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-analytics.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs e2e/test-roadmap.mjs e2e/test-mobile-recovery.mjs",
+    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-analytics.mjs e2e/test-abuse-console.mjs e2e/test-quest-v2.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs e2e/test-roadmap.mjs e2e/test-mobile-recovery.mjs",
     "test:e2e:mobile": "node e2e/test-mobile-recovery.mjs",
     "test:e2e:smoke": "node e2e/run.mjs e2e/smoke-admin-roadmap.mjs e2e/smoke-bg-layer.mjs e2e/smoke-buttons.mjs e2e/smoke-csp.mjs e2e/smoke-editor-split.mjs e2e/smoke-elem-menu.mjs e2e/smoke-export.mjs e2e/smoke-new-fonts.mjs e2e/smoke-project-colors.mjs e2e/smoke-split2.mjs",
     "test:e2e:product": "node e2e/test-product-analytics.mjs",
@@ -62,7 +62,11 @@
     "db:migrate": "npx drizzle-kit migrate",
     "db:studio": "npx drizzle-kit studio",
     "test:e2e:real-poster": "node e2e/test-real-poster.mjs",
-    "test:e2e:shapes": "node e2e/test-shapes.mjs"
+    "test:e2e:shapes": "node e2e/test-shapes.mjs",
+    "test:resilience": "node scripts/check-resilience.mjs",
+    "staging": "node scripts/staging.mjs",
+    "test:e2e:abuse": "node e2e/test-abuse-console.mjs",
+    "test:e2e:quest": "node e2e/test-quest-v2.mjs"
   },
   "dependencies": {
     "@auth/core": "0.41.3",

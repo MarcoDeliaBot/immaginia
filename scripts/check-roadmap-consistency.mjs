@@ -77,13 +77,31 @@ check(
   "i residui realmente aperti restano preservati",
 );
 check(
+  roadmap.includes("RELEASE 2026.07.24-12 — cinque blocchi autonomi") &&
+    continua.includes("cinque blocchi autonomi completati") &&
+    stato.includes("QUEST V2") &&
+    stato.includes("ANTIFRODE") &&
+    publicPage.includes("Console antifrode") &&
+    publicPage.includes("MUSA V2") &&
+    publicPage.includes("Attestati verificabili") &&
+    publicPage.includes("Quinto split") &&
+    e2e.includes("Sfide della settimana"),
+  "i cinque blocchi 1-5 risultano chiusi ovunque e la coda è avanzata",
+);
+check(
+  roadmap.includes("abuse_review") &&
+    roadmap.includes("public_design.canvasSignals") &&
+    roadmap.includes("quest_notice") &&
+    continua.includes("api/admin/migrate"),
+  "la migrazione richiesta dopo il deploy è scritta dove serve",
+);
+check(
   roadmap.includes("RELEASE 2026.07.24-11 — terzo refactoring") &&
     continua.includes("terzo refactoring e tipi di dominio") &&
     stato.includes("TERZO SPLIT") &&
     publicPage.includes("Terzo refactoring completato") &&
-    publicPage.includes("Quarto split") &&
     !publicPage.includes("Terzo refactoring Editor/Social/Admin, tipi di dominio"),
-  "il terzo refactoring è chiuso ovunque e la coda autonoma è avanzata",
+  "il terzo refactoring resta chiuso, senza riaprirsi nei blocchi storici",
 );
 check(
   roadmap.includes("Regola permanente di consegna richiesta da Marco") &&

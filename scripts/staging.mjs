@@ -1,0 +1,138 @@
+import { spawn } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STAGING RIPRODUCIBILE (blocco 2 della coda autonoma, 24/7).
+//
+// Un comando solo — `npm run staging` — che rifà **esattamente** quello che fa
+// GitHub Quality: build con NEXT_PUBLIC_E2E, server di produzione, e poi tutte
+// le suite del browser nell'ordine della CI.
+//
+// Perché esiste: senza di questo, chi provava le suite su `npm run dev` vedeva
+// fallimenti che in CI non esistono (React monta due volte in sviluppo e certi
+// test contano le chiamate). Ore buttate a inseguire regressioni immaginarie.
+// Da qui, "sul mio computer non passa" e "in CI non passa" tornano a
+// significare la stessa cosa.
+//
+// Non tocca il database di produzione: le suite mockano le API. Per provare
+// contro dati veri, usa un branch di sviluppo del DB su Neon (vedi CLAUDE.md).
+// ─────────────────────────────────────────────────────────────────────────────
+
+const PORT = Number(process.env.PORT || 3000);
+const BASE_URL = `http://localhost:${PORT}`;
+
+// Stesse variabili del workflow .github/workflows/quality.yml
+const env = {
+  ...process.env,
+  NEXT_PUBLIC_E2E: "true",
+  AUTH_SECRET:
+    process.env.AUTH_SECRET ||
+    "immaginia-staging-local-only-not-for-production-2026",
+  AUTH_URL: BASE_URL,
+  PORT: String(PORT),
+};
+
+const SUITES = [
+  "test:e2e:social",
+  "test:e2e:editor-color",
+  "test:e2e:smoke",
+  "test:e2e:product",
+  "test:e2e:a11y",
+];
+
+const npm = process.platform === "win32" ? "npm.cmd" : "npm";
+
+const run = (args, options = {}) =>
+  new Promise((resolve, reject) => {
+    const child = spawn(npm, args, {
+      env,
+      stdio: "inherit",
+      shell: process.platform === "win32",
+      ...options,
+    });
+    child.on("error", reject);
+    child.on("exit", (code) =>
+      code === 0 ? resolve() : reject(new Error(`${args.join(" ")} → uscita ${code}`)),
+    );
+  });
+
+const waitForServer = async (timeoutMs = 180_000) => {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(`${BASE_URL}/gallery`, {
+        signal: AbortSignal.timeout(5_000),
+      });
+      if (response.ok) return true;
+    } catch {
+      /* non ancora su */
+    }
+    await delay(1_000);
+  }
+  return false;
+};
+
+const onlyBuild = process.argv.includes("--build-only");
+const skipBuild = process.argv.includes("--no-build");
+
+console.log(`\n▶ Staging Immaginia su ${BASE_URL} (come GitHub Quality)\n`);
+
+if (!skipBuild) {
+  console.log("· build di produzione con NEXT_PUBLIC_E2E=true");
+  await run(["run", "build"]);
+}
+if (onlyBuild) {
+  console.log("\n✓ build pronto (--build-only)");
+  process.exit(0);
+}
+
+console.log("· avvio del server di produzione");
+const server = spawn(npm, ["run", "start"], {
+  env,
+  stdio: ["ignore", "pipe", "pipe"],
+  shell: process.platform === "win32",
+});
+const serverLog = [];
+for (const stream of [server.stdout, server.stderr]) {
+  stream?.on("data", (chunk) => {
+    serverLog.push(String(chunk));
+    if (serverLog.length > 200) serverLog.shift();
+  });
+}
+
+let exitCode = 0;
+try {
+  if (!(await waitForServer())) {
+    console.error(serverLog.join(""));
+    throw new Error("il server non ha risposto entro 3 minuti");
+  }
+  console.log("· server pronto\n");
+
+  const failed = [];
+  for (const suite of SUITES) {
+    console.log(`\n──────── ${suite} ────────`);
+    try {
+      await run(["run", suite]);
+    } catch {
+      failed.push(suite);
+    }
+  }
+
+  console.log("\n════════ STAGING ════════");
+  for (const suite of SUITES) {
+    console.log(`${failed.includes(suite) ? "✗" : "✓"} ${suite}`);
+  }
+  if (failed.length) {
+    console.error(`\n✗ staging: ${failed.length} suite fallite`);
+    exitCode = 1;
+  } else {
+    console.log("\n✓ staging: tutte le suite del browser sono verdi");
+  }
+} catch (error) {
+  console.error(`\n✗ staging: ${error instanceof Error ? error.message : error}`);
+  exitCode = 1;
+} finally {
+  server.kill();
+}
+
+process.exit(exitCode);

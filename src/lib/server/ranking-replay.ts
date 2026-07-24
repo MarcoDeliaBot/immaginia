@@ -1,10 +1,13 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { parseCanvasCraft } from "@/lib/canvas-signals";
 import {
   applyCreatorDiversity,
+  applyMusaV2Diversity,
   calculateBeautyScore,
   calculateMusaScore,
+  calculateMusaV2Score,
 } from "@/lib/social-ranking";
 
 interface ReplaySignalRow {
@@ -23,6 +26,9 @@ interface ReplaySignalRow {
   serendipity: number | string;
   selfLikes: number | string;
   freshLikes: number | string;
+  canvasSignals: string | null;
+  width: number | string;
+  height: number | string;
 }
 
 interface RankedReplayRow {
@@ -34,22 +40,36 @@ interface RankedReplayRow {
 
 const numberOf = (value: number | string): number => Number(value) || 0;
 
+/** Chiave di formato: la proporzione arrotondata, come nella query del feed. */
+const formatKey = (row: ReplaySignalRow): string => {
+  const height = numberOf(row.height);
+  if (height <= 0) return "n/d";
+  return (numberOf(row.width) / height).toFixed(2);
+};
+
 const diversify = (
   rows: ReplaySignalRow[],
   scoreOf: (row: ReplaySignalRow) => number,
+  { byFormat = false }: { byFormat?: boolean } = {},
 ): RankedReplayRow[] => {
-  const slots = new Map<string, number>();
+  const authorSlots = new Map<string, number>();
+  const formatSlots = new Map<string, number>();
   return rows
     .map((row) => ({ row, base: scoreOf(row) }))
     .sort((a, b) => b.base - a.base)
     .map(({ row, base }) => {
-      const slot = (slots.get(row.ownerId) ?? 0) + 1;
-      slots.set(row.ownerId, slot);
+      const creatorSlot = (authorSlots.get(row.ownerId) ?? 0) + 1;
+      authorSlots.set(row.ownerId, creatorSlot);
+      const key = formatKey(row);
+      const formatSlot = (formatSlots.get(key) ?? 0) + 1;
+      formatSlots.set(key, formatSlot);
       return {
         id: row.id,
         title: row.title,
         author: row.authorName || "Creator",
-        score: applyCreatorDiversity(base, slot),
+        score: byFormat
+          ? applyMusaV2Diversity(base, { creatorSlot, formatSlot })
+          : applyCreatorDiversity(base, creatorSlot),
       };
     })
     .sort((a, b) => b.score - a.score);
@@ -59,6 +79,7 @@ export const getRankingReplay = async () => {
   try {
     const result = await db.execute(sql`
       SELECT pd."id", pd."title", pd."userId" AS "ownerId",
+             pd."width", pd."height",
              u."name" AS "authorName",
              COALESCE(lk."likes", 0)::float AS "likes",
              COALESCE(rm."remixes", 0)::float AS "remixes",
@@ -72,7 +93,8 @@ export const getRankingReplay = async () => {
              (mod(abs(hashtext('replay' || pd."id")), 100)::float / 100.0)
                AS "serendipity",
              COALESCE(lk."selfLikes", 0)::int AS "selfLikes",
-             COALESCE(lk."freshLikes", 0)::int AS "freshLikes"
+             COALESCE(lk."freshLikes", 0)::int AS "freshLikes",
+             pd."canvasSignals"
       FROM "public_design" pd
       LEFT JOIN "user" u ON u."id" = pd."userId"
       LEFT JOIN LATERAL (
@@ -150,13 +172,45 @@ export const getRankingReplay = async () => {
         serendipity: numberOf(row.serendipity),
       }),
     );
+    // MUSA V2: stessi segnali + cura del canvas. Nel replay l'affinità
+    // personale è **zero per costruzione** — è per definizione soggettiva e un
+    // confronto offline che la includesse non sarebbe riproducibile.
+    const musaV2 = diversify(
+      rows,
+      (row) =>
+        calculateMusaV2Score({
+          likes: numberOf(row.likes),
+          remixes: numberOf(row.remixes),
+          comments: numberOf(row.comments),
+          impressions: numberOf(row.impressions),
+          opens: numberOf(row.opens),
+          ageDays: numberOf(row.ageDays),
+          authorImpressions: numberOf(row.authorImpressions),
+          creatorDesigns: numberOf(row.creatorDesigns),
+          serendipity: numberOf(row.serendipity),
+          craft: parseCanvasCraft(row.canvasSignals),
+          authorAffinity: 0,
+          formatAffinity: 0,
+          formatSlot: 1,
+        }),
+      { byFormat: true },
+    );
     const beautyTop = beauty.slice(0, 10);
     const musaTop = musa.slice(0, 10);
+    const musaV2Top = musaV2.slice(0, 10);
     const beautyIds = new Set(beautyTop.map((row) => row.id));
+    const musaIds = new Set(musaTop.map((row) => row.id));
+    const withCraft = rows.filter(
+      (row) => parseCanvasCraft(row.canvasSignals) > 0,
+    ).length;
     return {
       generatedAt: new Date().toISOString(),
       sampleSize: rows.length,
       overlapTop10: musaTop.filter((row) => beautyIds.has(row.id)).length,
+      overlapV2Top10: musaV2Top.filter((row) => musaIds.has(row.id)).length,
+      canvasSignalsCoverage: rows.length
+        ? Math.round((withCraft / rows.length) * 100)
+        : 0,
       suspiciousSignals: {
         selfLikes: rows.reduce((sum, row) => sum + numberOf(row.selfLikes), 0),
         freshAccountLikes: rows.reduce(
@@ -166,15 +220,19 @@ export const getRankingReplay = async () => {
       },
       beautyTop,
       musaTop,
+      musaV2Top,
     };
   } catch {
     return {
       generatedAt: new Date().toISOString(),
       sampleSize: 0,
       overlapTop10: 0,
+      overlapV2Top10: 0,
+      canvasSignalsCoverage: 0,
       suspiciousSignals: { selfLikes: 0, freshAccountLikes: 0 },
       beautyTop: [] as RankedReplayRow[],
       musaTop: [] as RankedReplayRow[],
+      musaV2Top: [] as RankedReplayRow[],
     };
   }
 };

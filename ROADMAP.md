@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v11)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v12)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-11`, terzo refactoring Editor/Social/Admin e tipi di dominio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-12`, cinque blocchi autonomi: quarto split, test/resilienza/staging, antifrode, MUSA V2 e Quest V2) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,132 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.24-12 — cinque blocchi autonomi completati
+
+Marco ha chiesto i punti **1–5 della coda, portati a termine senza fermarsi**.
+Sono tutti chiusi e verificati. Nessuno dei cinque è stato "abbozzato": ognuno
+ha codice, prove automatiche e un confine dichiarato di ciò che resta fuori.
+
+### 1 · Quarto split — i file grandi continuano a scendere
+
+| Da | A | Righe |
+|---|---|---:|
+| `app/admin/page.tsx` | `admin-sections.tsx` (le 5 sezioni analitiche) | 1.592 → **1.163** |
+| `api/social.ts` | `social-collections.ts` + `social-messages.ts` | 1.454 → **1.117** |
+| `properties-panel.tsx` | `properties/property-labels.ts` + `properties/use-image-shadow.ts` | 1.177 → **1.102** |
+
+`as any` **279 → 265**: in `grid-guides.ts` dieci asserzioni sparse sono
+sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
+`forEach`, così TypeScript non restringe più il risultato a `never`.
+
+### 2 · Test, accessibilità, resilienza e staging riproducibile
+
+- **`npm run staging`**: un comando che rifà *esattamente* GitHub Quality —
+  build con `NEXT_PUBLIC_E2E`, server di produzione, le cinque suite nel loro
+  ordine. Nato da un problema vero: su `npm run dev` React monta due volte e
+  `test-analytics` falliva **senza alcuna regressione**. Documentato in
+  `docs/STAGING.md`.
+- **Nuovo gate `npm run test:resilience`** (20 controlli, bloccante): ogni
+  modulo che parla in SQL raw deve degradare invece di rispondere 500, e chi
+  propaga di proposito deve essere in un elenco motivato **e** davvero avvolto
+  dal chiamante. Il gate ha trovato un difetto reale: i KPI prodotto facevano
+  cadere l'intera sezione Admin per una sola query storta — ora ogni blocco
+  degrada da solo.
+- **Accessibilità 4 → 20 controlli di pagina**: dieci pagine raggiungibili
+  senza account, su desktop **e** su telefono, con focus da tastiera e nessuno
+  scorrimento orizzontale. Ha trovato **tre difetti reali mai coperti prima**,
+  tutti corretti nella stessa release:
+  · `/sign-up` — i link a Termini e Privacy dentro il paragrafo erano
+    distinguibili **solo dal colore**: chi non percepisce quel contrasto non
+    vedeva che fossero cliccabili. Ora sottolineati sempre, e il testo passa da
+    11px a 13px (11px violava la regola UX del progetto).
+  · `/termini` e `/privacy` — la nota finale era `slate-400` a 13px, sotto il
+    rapporto 4.5:1. Ora `slate-600` a 14px.
+  Sono difetti che vivevano da mesi su pagine legali e di registrazione: le
+  quattro pagine dell'audit precedente non le toccavano.
+- **Coverage estesa** da un modulo a sei (ranking, antifrode, segnali canvas,
+  challenge, attestati, rate-limit) con soglie 95/90/85.
+- Unit test **11 → 55**.
+
+### 3 · Console antifrode e rate-limit distribuito
+
+- `lib/abuse-detection.ts`: punteggio **puro** e spiegabile su sei segnali
+  (like ripetuti dallo stesso account, account appena nati, self-like,
+  commenti duplicati, raffiche, follow reciproci istantanei). Non blocca
+  nessuno: produce un livello e ragioni in italiano.
+- **I falsi positivi sono di prima classe.** Un'assoluzione non fa solo sparire
+  il caso: alza l'asticella del 25% per quell'account (fino al doppio), così
+  l'insegnante con trenta studenti che mettono like non torna in coda ogni
+  giorno. Un caso grave resta grave anche dopo dieci assoluzioni.
+- `GET /api/admin/abuse` + `POST /api/admin/abuse/review` (solo superuser),
+  tabella `abuse_review`, console nel pannello con coda ordinata e motivi.
+- `lib/rate-limit-store.ts`: il contratto è separato dall'implementazione e
+  sostituibile con `setRateLimitStore()`. La diagnostica **dichiara** di essere
+  per-istanza invece di millantare protezione che non c'è.
+
+### 4 · MUSA V2 — segnali visuali, affinità, diversità, guardrail
+
+- `lib/canvas-signals.ts`: la **cura** di un progetto letta dal suo JSON
+  Fabric — elementi, respiro, baricentro, palette, caratteri. Locale,
+  deterministica, zero costi, zero modelli. Non dice se un disegno è bello:
+  dice se è composto.
+- Calcolata **una volta alla pubblicazione** e salvata in
+  `public_design.canvasSignals`; se la colonna non è ancora migrata, pubblicare
+  funziona lo stesso.
+- **Affinità personale** da comportamenti espliciti (segui l'autore, apri quel
+  formato). Chi non è loggato ha affinità zero e vede MUSA V2 col suo solo
+  nucleo comportamentale.
+- **Guardrail scritti, non impliciti**: la cura vale al massimo 1,1 punti e
+  pesa meno man mano che arrivano dati reali; l'affinità al massimo 0,9; la
+  diversità di formato satura dopo quattro ripetizioni.
+- Esperimento a **tre bracci** (beauty · MUSA V1 · MUSA V2): tenere V1 in gara
+  è ciò che permette di attribuire un miglioramento ai segnali nuovi e non al
+  solo cambiamento. Replay Admin a tre colonne.
+
+### 5 · Quest V2 — challenge, notifiche sobrie, attestati
+
+- **Tre sfide a settimana**, uguali per tutti, scelte in modo deterministico
+  dalla settimana ISO: nessun cron, nessuna tabella, chiunque può ricalcolare
+  quali erano le sfide di una settimana passata.
+- Nessuna sfida premia il **tempo passato** dentro l'app — è un controllo
+  automatico, non una promessa.
+- **Notifiche sobrie per costruzione**: chiave del traguardo + indice UNICO su
+  `quest_notice`; la notifica parte solo se l'inserimento è nuovo. Nessun
+  promemoria, nessun "ti manca poco".
+- **Attestati verificabili**: token firmati HMAC su `/attestato/<token>`,
+  pubblici, senza login e senza database. Non scadono (certificano un fatto) e
+  non portano mai l'email, solo l'@handle. Un token manomesso produce una
+  pagina che dice chiaramente "non è valido".
+
+### Cosa posso fare autonomamente adesso
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Quinto split (`use-editor` 3.095, sezioni Editor rimaste) e altra riduzione dei 265 `as any` | Nessuno: interamente nel repository |
+| 2 | Calibrazione MUSA V2 su dati simulati, replay storico e pannello di confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
+| 3 | Azioni di moderazione vere (sospensione temporanea, limitazione) collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
+| 4 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 5 | Team, ruoli progetto, Kanban, revisione e approvazioni professionali | Invio email live dipende dall'accesso SMTP già posseduto |
+| 6 | Sottotitoli Video manuali/temporizzati, SRT/VTT, burn-in e Whisper locale | Modelli cloud opzionali richiederebbero una chiave |
+| 7 | Preparazione Capacitor: progetto, deep-link, icone, splash e checklist | Firma e pubblicazione store richiedono account intestati a te |
+| 8 | Portfolio, critica strutturata, reputazione, disponibilità e opportunità | Pagamenti/contratti futuri richiederanno decisioni commerciali |
+| 9 | Connettori intelligenti, diagrammi/flowchart e generazione assistita | Generazione cloud avanzata può richiedere provider |
+| 10 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 11 | Voto/moderazione roadmap, notifiche e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 12 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 13 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+| 14 | Attestati condivisibili come immagine e pagina profilo dei traguardi | Nessuno: interamente nel repository |
+| 15 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+
+**Da fare dopo il deploy:** chiamare
+`GET /api/admin/migrate?key=…` e verificare che `tables` contenga
+`abuse_review`, `public_design.canvasSignals` e `quest_notice`.
+
+Verifica locale della release: `npm run check` verde (typecheck, lint, audit
+runtime **0 vulnerabilità**, unit **55/55**, coverage 6 moduli, resilienza
+**20/20**, coerenza roadmap, contratti, MCP, build e budget) e `npm run
+staging` con tutte e cinque le suite del browser verdi.
 
 ## ✅ RELEASE 2026.07.24-11 — terzo refactoring e tipi di dominio
 

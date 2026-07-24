@@ -2,19 +2,39 @@
 
 import {
   Award,
+  BadgeCheck,
   BriefcaseBusiness,
   Compass,
   LoaderCircle,
   MessageCircleHeart,
   Palette,
   Sparkles,
+  Target,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 import type { QuestPath } from "@/lib/quest";
 
+interface QuestChallenge {
+  id: string;
+  titleKey: string;
+  target: number;
+  xp: number;
+  progress: number;
+  achieved: boolean;
+  ratio: number;
+}
+
 interface QuestPayload {
+  /** Quest V2 (24/7): sfide della settimana e attestati verificabili. */
+  weekly?: {
+    weekKey: string;
+    challenges: QuestChallenge[];
+    xpEarned: number;
+    completed: number;
+  };
+  certificates?: { kind: "level" | "path"; subject: string; token: string }[];
   quest: {
     xp: number;
     level: { name: string; xp: number };
@@ -78,7 +98,7 @@ export const QuestPanel = () => {
     );
   }
 
-  const { quest } = data;
+  const { quest, weekly, certificates } = data;
   const nextLevelProgress = quest.nextLevel
     ? Math.min(
         100,
@@ -166,6 +186,95 @@ export const QuestPanel = () => {
           })}
         </div>
       </div>
+
+      {weekly && weekly.challenges.length > 0 && (
+        <div
+          data-testid="quest-challenges"
+          className="border-t border-white/15 bg-black/20 px-5 py-5 sm:px-7"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="flex items-center gap-2 text-[17px] font-semibold">
+              <Target className="size-5 text-amber-300" aria-hidden="true" />
+              {t("quest.challenge.title")}
+            </h3>
+            <p className="text-[13px] text-violet-200">
+              {t("quest.challenge.week", { week: weekly.weekKey })} ·{" "}
+              {t("quest.challenge.done", {
+                current: weekly.completed,
+                total: weekly.challenges.length,
+                xp: weekly.xpEarned,
+              })}
+            </p>
+          </div>
+          <p className="mt-1 text-[14px] text-violet-200">
+            {t("quest.challenge.subtitle")}
+          </p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+            {weekly.challenges.map((challenge) => (
+              <li
+                key={challenge.id}
+                data-testid={`quest-challenge-${challenge.id}`}
+                className={`rounded-2xl border p-4 ${
+                  challenge.achieved
+                    ? "border-amber-300/50 bg-amber-300/10"
+                    : "border-white/15 bg-black/15"
+                }`}
+              >
+                <p className="text-[15px] font-semibold">
+                  {challenge.achieved ? "✓ " : ""}
+                  {t(challenge.titleKey as TranslationKey)}
+                </p>
+                <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/30">
+                  <div
+                    className="h-full rounded-full bg-amber-300 transition-all"
+                    style={{ width: `${Math.round(challenge.ratio * 100)}%` }}
+                  />
+                </div>
+                <p className="mt-2 text-[13px] text-violet-200">
+                  {t("quest.progress", {
+                    current: challenge.progress,
+                    target: challenge.target,
+                  })}{" "}
+                  · {challenge.xp} XP
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {certificates && certificates.length > 0 && (
+        <div
+          data-testid="quest-certificates"
+          className="border-t border-white/15 bg-black/25 px-5 py-5 sm:px-7"
+        >
+          <h3 className="flex items-center gap-2 text-[17px] font-semibold">
+            <BadgeCheck className="size-5 text-emerald-300" aria-hidden="true" />
+            {t("quest.certificate.title")}
+          </h3>
+          <p className="mt-1 text-[14px] text-violet-200">
+            {t("quest.certificate.subtitle")}
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {certificates.map((certificate) => (
+              <li key={certificate.token}>
+                <a
+                  data-testid={`quest-certificate-${certificate.kind}`}
+                  href={`/attestato/${encodeURIComponent(certificate.token)}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-300/10 px-4 text-[14px] font-semibold transition hover:bg-emerald-300/20"
+                >
+                  {certificate.kind === "level"
+                    ? t("quest.certificate.level")
+                    : t("quest.certificate.path")}
+                  <span className="text-violet-100">
+                    {t("quest.certificate.open")}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <details className="border-t border-white/15 bg-black/15 px-5 py-4 sm:px-7">
         <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-semibold">

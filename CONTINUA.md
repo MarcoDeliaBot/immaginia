@@ -6,6 +6,79 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-12 — cinque blocchi autonomi completati
+
+Richiesta di Marco: «procedi con tutti i punti da 1 a 5 senza fermarti,
+portali al completamento». Fatti tutti e cinque, ognuno con prove.
+
+### 1 · Quarto split
+- `app/admin/page.tsx` **1.592 → 1.163**: le cinque sezioni analitiche
+  (utenti, progetti, feedback, attività, prodotto) vivono in
+  `admin-sections.tsx`, con un dispatcher unico.
+- `api/social.ts` **1.454 → 1.117**: raccolte e messaggi privati in
+  `social-collections.ts` e `social-messages.ts`. I percorsi non cambiano:
+  le funzioni appendono le stesse rotte alla stessa app Hono.
+- `properties-panel.tsx` **1.177 → 1.102**: etichette/campioni in
+  `properties/property-labels.ts`, controller dell'ombra immagine in
+  `properties/use-image-shadow.ts`.
+- `as any` **279 → 265**: in `grid-guides.ts` dieci asserzioni sono sparite
+  insieme alla causa — `closestSnap()` con `for…of` invece di `forEach`,
+  così TypeScript non restringe più il risultato a `never`.
+
+### 2 · Test, accessibilità, resilienza, staging
+- **`npm run staging`** (`scripts/staging.mjs`, `docs/STAGING.md`): build con
+  `NEXT_PUBLIC_E2E`, server di produzione, cinque suite nell'ordine della CI.
+  Nato da un problema vero incontrato in questa sessione: su `npm run dev`
+  React monta due volte e `test-analytics` falliva **senza regressione**.
+- **`npm run test:resilience`** (nuovo, dentro `npm run check`): 20 controlli
+  statici. Ha trovato un difetto reale — `getProductKpis` faceva cadere
+  l'intera sezione Prodotto per una query storta; ora ogni blocco degrada.
+  Chi propaga di proposito è in un elenco motivato ed è verificato che il
+  chiamante lo avvolga davvero.
+- Accessibilità: da 4 pagine su 1 viewport a **10 pagine × 2 viewport** (20
+  controlli), con focus da tastiera e overflow orizzontale. **Tre difetti veri
+  trovati e corretti**: su `/sign-up` i link legali erano distinguibili solo
+  dal colore (ora sottolineati, testo 11px→13px); su `/termini` e `/privacy`
+  la nota finale era `slate-400` a 13px, sotto 4.5:1 (ora `slate-600` a 14px).
+  Vivevano da mesi: le quattro pagine dell'audit precedente non le toccavano.
+- Coverage: da 1 modulo a **6**, soglie 95/90/85. Unit test **11 → 55**.
+
+### 3 · Antifrode
+- `lib/abuse-detection.ts` (puro): sei segnali, punteggio non lineare, livelli
+  ok/watch/suspect e ragioni in italiano. Non blocca nessuno.
+- Falsi positivi di prima classe: ogni assoluzione alza la soglia del 25%
+  (max +100%) per quell'account; un caso grave resta grave comunque.
+- `lib/server/abuse-queue.ts` + `GET /api/admin/abuse` +
+  `POST /api/admin/abuse/review` (superuser) + tabella `abuse_review` (v18).
+- Console `admin-abuse-console.tsx`: coda ordinata, motivi, due pulsanti.
+- `lib/rate-limit-store.ts`: contratto separato, `setRateLimitStore()` per
+  l'iniezione, diagnostica che **dichiara** di essere per-istanza.
+
+### 4 · MUSA V2
+- `lib/canvas-signals.ts`: cura del canvas dal JSON Fabric (elementi, respiro,
+  baricentro, palette, caratteri). Locale e deterministica.
+- Calcolata alla pubblicazione in `public_design.canvasSignals` (v19), con
+  fallback se la colonna non c'è ancora.
+- Affinità personale da comportamenti espliciti; zero per chi non è loggato.
+- Guardrail dichiarati: cura ≤ 1,1 (e scende con l'evidenza), affinità ≤ 0,9,
+  diversità di formato satura a 4.
+- Esperimento a tre bracci (`musa-v2-launch`) e replay Admin a tre colonne.
+
+### 5 · Quest V2
+- Tre challenge settimanali deterministiche dalla settimana ISO; nessuna
+  premia il tempo passato (verificato da un test).
+- Notifiche sobrie: `quest_notice` (v20) con indice UNICO — una volta sola.
+- Attestati firmati HMAC e pagina pubblica `/attestato/[token]`: verificabili
+  senza login e senza database, non scadono, mai l'email.
+- 17 chiavi i18n nuove in tutti e 32 i dizionari.
+
+### Da fare dopo il deploy
+`GET /api/admin/migrate?key=…` e verificare che `tables` contenga
+`abuse_review`, `public_design.canvasSignals` e `quest_notice`.
+
+Verifica: `npm run check` verde e `npm run staging` con tutte le suite del
+browser verdi.
+
 ## ✅ RELEASE 2026.07.24-11 — terzo refactoring e tipi di dominio
 
 Eseguito il blocco 1 della coda autonoma dichiarata nella `-10`. Solo

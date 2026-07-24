@@ -27,7 +27,7 @@ const count = (pattern) => source.match(pattern)?.length ?? 0;
 const lines = (relativePath) =>
   readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
 
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 279);
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 265);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
@@ -39,19 +39,19 @@ check(
 check(
   "dimensione properties-panel.tsx",
   lines("src/features/editor/components/properties-panel.tsx"),
-  1_178,
+  1_103,
   " righe",
 );
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_455,
+  1_118,
   " righe",
 );
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_061,
+  1_101,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
@@ -60,7 +60,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_593,
+  1_164,
   " righe",
 );
 
@@ -90,6 +90,31 @@ const splitModules = [
     module: "src/app/admin/admin-types.ts",
     consumer: "src/app/admin/page.tsx",
     marker: "./admin-types",
+  },
+  // ── Quarto split (24/7) ──
+  {
+    label: "sezioni analitiche fuori dal pannello Admin",
+    module: "src/app/admin/admin-sections.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminAnalyticsSections",
+  },
+  {
+    label: "raccolte fuori dalla rotta social",
+    module: "src/app/api/[[...route]]/social-collections.ts",
+    consumer: "src/app/api/[[...route]]/social.ts",
+    marker: "registerSocialCollections",
+  },
+  {
+    label: "messaggi privati fuori dalla rotta social",
+    module: "src/app/api/[[...route]]/social-messages.ts",
+    consumer: "src/app/api/[[...route]]/social.ts",
+    marker: "registerSocialMessages",
+  },
+  {
+    label: "ombra immagine fuori da Properties",
+    module: "src/features/editor/components/properties/use-image-shadow.ts",
+    consumer: "src/features/editor/components/properties-panel.tsx",
+    marker: "useImageShadow",
   },
 ];
 for (const { label, module, consumer, marker } of splitModules) {

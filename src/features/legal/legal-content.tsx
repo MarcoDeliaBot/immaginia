@@ -425,7 +425,10 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
           ))}
         </div>
 
-        <p className="mt-12 text-[13px] text-slate-400">{authNote}</p>
+        {/* Contrasto WCAG (24/7): era slate-400 a 13px — sotto 4.5:1 e al limite
+            della regola "mai micro-testo". Trovato dall'audit esteso a dieci
+            pagine: prima /termini e /privacy non erano controllate affatto. */}
+        <p className="mt-12 text-[14px] leading-6 text-slate-600">{authNote}</p>
 
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t pt-6 text-[15px]">
           <Link href={otherHref} className="text-violet-700 hover:underline">

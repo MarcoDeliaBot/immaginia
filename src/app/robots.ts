@@ -12,7 +12,18 @@ export default function robots(): MetadataRoute.Robots {
         // dall'esterno. La regola più specifica vince sui parser conformi.
         allow: ["/", "/api/storage-status"],
         // Aree private/app: niente valore SEO, fuori dall'indice.
-        disallow: ["/api/", "/admin", "/dashboard", "/account", "/editor/", "/dev/", "/review/"],
+        // `/attestato/` (Quest V2, 24/7) è pubblico e condivisibile, ma non va
+        // indicizzato: sono pagine personali con un token nell'URL.
+        disallow: [
+          "/api/",
+          "/admin",
+          "/dashboard",
+          "/account",
+          "/editor/",
+          "/dev/",
+          "/review/",
+          "/attestato/",
+        ],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

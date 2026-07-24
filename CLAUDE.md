@@ -90,6 +90,11 @@ Environment Variables**, non su GitHub.
 ## Test
 Suite Playwright in **`e2e/`** (vedi `e2e/README.md`). Autonomi: avvia l'app su
 :3000, poi `node e2e/test-<nome>.mjs`. Mockano le API con `page.route`.
+**`npm run staging`** (24/7) riproduce esattamente GitHub Quality: build con
+`NEXT_PUBLIC_E2E=true`, server di produzione e le cinque suite nell'ordine
+della CI. Su `npm run dev` alcuni test falliscono senza regressione (React
+monta due volte e certi test contano le chiamate): riproduci sempre con
+`npm run staging` prima di indagare — dettagli in `docs/STAGING.md`.
 
 ## Nota ambiente (importante)
 Il progetto è stato sviluppato in **Cowork (sandbox cloud)** dove il DB Neon e la

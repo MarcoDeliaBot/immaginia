@@ -45,6 +45,9 @@ export const MIGRATED_TABLES = [
   "project_version",
   "user_safety",
   "social_report",
+  "abuse_review",
+  "public_design.canvasSignals",
+  "quest_notice",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -444,4 +447,43 @@ export const runAdminMigrations = async (): Promise<void> => {
     ON "social_report" ("reporterId", "targetType", "targetId")`);
   await db.execute(sql`CREATE INDEX IF NOT EXISTS "social_report_target_idx"
     ON "social_report" ("targetType", "targetId")`);
+  // v18 (24/7): revisioni umane della coda antifrode. Non modifica l'account —
+  // registra soltanto la decisione, così i falsi positivi non tornano in coda.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "abuse_review" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "reviewerId" text,
+      "outcome" text NOT NULL,
+      "note" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "abuse_review_user_idx"
+    ON "abuse_review" ("userId", "createdAt")
+  `);
+  // v19 (24/7): MUSA V2 — segnali visuali del canvas calcolati localmente alla
+  // pubblicazione (lib/canvas-signals.ts). Colonna testuale con un JSON breve:
+  // niente immagini, niente embedding, nessun costo esterno.
+  await db.execute(sql`
+    ALTER TABLE "public_design"
+    ADD COLUMN IF NOT EXISTS "canvasSignals" text
+  `);
+  // v20 (24/7): Quest V2 — memoria delle notifiche già inviate. L'indice unico
+  // è tutto il meccanismo "sobrio": un traguardo avvisa UNA volta sola, per
+  // sempre. Senza questa tabella non sapremmo distinguere "nuovo" da "già
+  // visto" e la campanella diventerebbe un assillo.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "quest_notice" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "key" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "quest_notice_unique"
+    ON "quest_notice" ("userId", "key")
+  `);
 };

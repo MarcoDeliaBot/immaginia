@@ -4,14 +4,27 @@ import { db } from "@/db/drizzle";
 import { ensureProductAnalyticsTables } from "@/db/ensure-product-tables";
 import { getRankingReplay } from "@/lib/server/ranking-replay";
 
+// Blocco 2 (24/7): ogni blocco di KPI regge da solo. Prima una singola query
+// storta — una colonna non ancora migrata, una tabella assente — faceva
+// rispondere 500 all'INTERA sezione Prodotto del pannello. Ora quel blocco
+// torna vuoto e tutti gli altri arrivano: un cruscotto parziale è utile, un
+// cruscotto rotto no.
 const rows = async (query: ReturnType<typeof sql>): Promise<unknown[]> => {
-  const result = await db.execute(query);
-  const resultWithRows = result as unknown as { rows?: unknown[] };
-  return resultWithRows.rows ?? (Array.isArray(result) ? result : []);
+  try {
+    const result = await db.execute(query);
+    const resultWithRows = result as unknown as { rows?: unknown[] };
+    return resultWithRows.rows ?? (Array.isArray(result) ? result : []);
+  } catch {
+    return [];
+  }
 };
 
 export const getProductKpis = async () => {
-  await ensureProductAnalyticsTables();
+  try {
+    await ensureProductAnalyticsTables();
+  } catch {
+    /* tabelle non ancora create: i singoli blocchi torneranno vuoti */
+  }
   const [metrics, daily, events, ranking, replay] = await Promise.all([
     rows(sql`
       WITH identities AS (

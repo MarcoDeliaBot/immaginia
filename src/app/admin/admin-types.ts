@@ -159,12 +159,17 @@ export interface ProductDetail {
     generatedAt: string;
     sampleSize: number;
     overlapTop10: number;
+    /** Sovrapposizione top 10 fra MUSA V1 e MUSA V2 (24/7). */
+    overlapV2Top10?: number;
+    /** % di design che hanno già i segnali visuali calcolati. */
+    canvasSignalsCoverage?: number;
     suspiciousSignals: {
       selfLikes: number;
       freshAccountLikes: number;
     };
     beautyTop: { id: string; title: string; author: string; score: number }[];
     musaTop: { id: string; title: string; author: string; score: number }[];
+    musaV2Top?: { id: string; title: string; author: string; score: number }[];
   };
 }
 

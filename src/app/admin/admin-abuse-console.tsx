@@ -1,0 +1,240 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONSOLE ANTIFRODE (blocco 3 della coda autonoma, 24/7).
+//
+// Mostra la coda degli account con segnali anomali, spiega **perché** ognuno è
+// lì e permette la decisione umana: confermato oppure falso positivo. Nessun
+// account viene bloccato da qui — la console fa vedere e imparare, non punisce.
+//
+// Un falso positivo non sparisce e basta: alza l'asticella per quell'account,
+// così l'insegnante con trenta studenti che mettono like non torna in coda
+// ogni giorno.
+// ─────────────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useState } from "react";
+import { ShieldCheck, ShieldAlert, RefreshCw, Gauge } from "lucide-react";
+
+import { adminHeaders } from "./admin-types";
+
+type AbuseLevel = "ok" | "watch" | "suspect";
+
+interface AbuseEntry {
+  userId: string;
+  name: string | null;
+  email: string | null;
+  handle: string | null;
+  accountAgeHours: number;
+  verdict: { level: AbuseLevel; score: number; reasons: string[] };
+  falsePositives: number;
+  lastReview: { outcome: string; note: string | null; at: string } | null;
+}
+
+interface AbuseResponse {
+  available: boolean;
+  entries: AbuseEntry[];
+  counts: { suspect: number; watch: number; reviewed: number };
+  rateLimit: { store: string; distributed: boolean; note: string };
+}
+
+const LEVEL_STYLE: Record<AbuseLevel, string> = {
+  suspect: "border-red-300 bg-red-50 text-red-800",
+  watch: "border-amber-300 bg-amber-50 text-amber-900",
+  ok: "border-slate-200 bg-slate-50 text-slate-700",
+};
+
+const LEVEL_LABEL: Record<AbuseLevel, string> = {
+  suspect: "Sospetto",
+  watch: "Da guardare",
+  ok: "Regolare",
+};
+
+export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
+  const [data, setData] = useState<AbuseResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [busyUser, setBusyUser] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    try {
+      const response = await fetch("/api/admin/abuse", {
+        headers: adminHeaders(adminKey),
+      });
+      if (!response.ok) {
+        setData(null);
+        return;
+      }
+      setData(await response.json());
+    } catch {
+      setData(null);
+    } finally {
+      setLoading(false);
+    }
+  }, [adminKey]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const review = async (userId: string, outcome: "confirmed" | "false-positive") => {
+    setBusyUser(userId);
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/abuse/review", {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ userId, outcome }),
+      });
+      const body = await response.json().catch(() => ({ ok: false }));
+      if (body?.ok) {
+        setMessage(
+          outcome === "false-positive"
+            ? "Registrato come falso positivo: la soglia per questo account si alza."
+            : "Segnalazione confermata.",
+        );
+        await load();
+      } else {
+        setMessage(body?.error ?? "Non è stato possibile registrare la decisione.");
+      }
+    } catch {
+      setMessage("Errore di rete: riprova.");
+    } finally {
+      setBusyUser(null);
+    }
+  };
+
+  return (
+    <section
+      data-testid="admin-abuse-console"
+      className="rounded-2xl border bg-white p-6 space-y-4"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="flex items-center gap-2 text-[19px] font-semibold text-slate-900">
+            <ShieldAlert className="size-5 text-amber-600" aria-hidden="true" />
+            Antifrode e moderazione
+          </h2>
+          <p className="mt-1 text-[14px] text-muted-foreground">
+            Nessun account viene bloccato da qui: la coda spiega i segnali e
+            registra la tua decisione.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-testid="abuse-refresh"
+          onClick={() => void load()}
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-slate-50"
+        >
+          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
+          Aggiorna
+        </button>
+      </div>
+
+      {data?.rateLimit && (
+        <p
+          data-testid="abuse-rate-limit"
+          className="flex flex-wrap items-center gap-2 rounded-xl border bg-slate-50 px-4 py-3 text-[14px] text-slate-700"
+        >
+          <Gauge className="size-4 text-slate-500" aria-hidden="true" />
+          <span>
+            Limitatore: <b>{data.rateLimit.store}</b>
+            {data.rateLimit.distributed ? " (condiviso)" : " (per istanza)"}
+          </span>
+          <span className="text-muted-foreground">{data.rateLimit.note}</span>
+        </p>
+      )}
+
+      {message && (
+        <p data-testid="abuse-message" className="text-[14px] font-medium text-slate-800">
+          {message}
+        </p>
+      )}
+
+      {!data?.available ? (
+        <p className="rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+          Coda non disponibile: esegui la migrazione (<code>abuse_review</code>)
+          e riprova.
+        </p>
+      ) : data.entries.length === 0 ? (
+        <p
+          data-testid="abuse-empty"
+          className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-[14px] text-emerald-800"
+        >
+          <ShieldCheck className="size-4" aria-hidden="true" />
+          Nessun segnale anomalo negli ultimi 7 giorni.
+        </p>
+      ) : (
+        <>
+          <p className="text-[14px] text-muted-foreground">
+            {data.counts.suspect} sospetti · {data.counts.watch} da guardare ·{" "}
+            {data.counts.reviewed} già revisionati
+          </p>
+          <ul data-testid="abuse-queue" className="space-y-3">
+            {data.entries.map((entry) => (
+              <li
+                key={entry.userId}
+                data-testid={`abuse-entry-${entry.userId}`}
+                className={`rounded-xl border p-4 ${LEVEL_STYLE[entry.verdict.level]}`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="font-semibold">
+                      {entry.name ?? entry.email ?? entry.userId}
+                      {entry.handle && (
+                        <span className="ml-2 font-normal opacity-75">@{entry.handle}</span>
+                      )}
+                    </p>
+                    <p className="text-[13px] opacity-80">
+                      {LEVEL_LABEL[entry.verdict.level]} · punteggio{" "}
+                      <b className="tabular-nums">{entry.verdict.score}</b> · account da{" "}
+                      {Math.round(entry.accountAgeHours)} ore
+                      {entry.falsePositives > 0 && (
+                        <> · {entry.falsePositives} assoluzioni precedenti</>
+                      )}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 gap-2">
+                    <button
+                      type="button"
+                      data-testid={`abuse-confirm-${entry.userId}`}
+                      disabled={busyUser === entry.userId}
+                      onClick={() => void review(entry.userId, "confirmed")}
+                      className="min-h-10 rounded-xl border border-red-300 bg-white px-3 text-[14px] font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+                    >
+                      Confermo
+                    </button>
+                    <button
+                      type="button"
+                      data-testid={`abuse-dismiss-${entry.userId}`}
+                      disabled={busyUser === entry.userId}
+                      onClick={() => void review(entry.userId, "false-positive")}
+                      className="min-h-10 rounded-xl border border-emerald-300 bg-white px-3 text-[14px] font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50"
+                    >
+                      Falso positivo
+                    </button>
+                  </div>
+                </div>
+                <ul className="mt-3 space-y-1 text-[14px]">
+                  {entry.verdict.reasons.map((reason) => (
+                    <li key={reason} className="flex gap-2">
+                      <span aria-hidden="true">·</span>
+                      <span>{reason}</span>
+                    </li>
+                  ))}
+                </ul>
+                {entry.lastReview && (
+                  <p className="mt-2 text-[13px] opacity-80">
+                    Ultima decisione:{" "}
+                    {entry.lastReview.outcome === "false-positive"
+                      ? "falso positivo"
+                      : "confermata"}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+};

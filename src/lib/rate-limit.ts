@@ -1,31 +1,16 @@
-// Limite in memoria per gli endpoint sensibili. In serverless ogni istanza ha
-// il proprio contenitore: non sostituisce un rate limiter distribuito, ma
-// blocca raffiche, brute force e invii accidentali senza servizi a pagamento.
+// Limite per gli endpoint sensibili. Dal blocco 3 (24/7) il conteggio vive in
+// uno **store sostituibile** (lib/rate-limit-store.ts): oggi è quello in
+// memoria — in serverless ogni istanza ha il proprio contenitore, quindi
+// blocca raffiche, brute force e invii accidentali ma non una botnet
+// distribuita — e domani basta iniettare uno store condiviso, senza toccare
+// nessuna rotta.
 
-type Bucket = {
-  count: number;
-  resetAt: number;
-};
+import {
+  getRateLimitStore,
+  type RateLimitDecision,
+} from "@/lib/rate-limit-store";
 
-type RateLimitResult = {
-  allowed: boolean;
-  remaining: number;
-  retryAfter: number;
-};
-
-const buckets = new Map<string, Bucket>();
-const MAX_BUCKETS = 10_000;
-
-const cleanExpiredBuckets = (now: number) => {
-  for (const [key, bucket] of buckets) {
-    if (bucket.resetAt <= now) buckets.delete(key);
-  }
-  while (buckets.size > MAX_BUCKETS) {
-    const oldest = buckets.keys().next().value as string | undefined;
-    if (!oldest) break;
-    buckets.delete(oldest);
-  }
-};
+export type { RateLimitDecision };
 
 export const getClientIp = (headers: Headers): string => {
   const forwarded =
@@ -40,27 +25,8 @@ export const consumeRateLimit = (
   key: string,
   limit: number,
   windowMs: number,
-): RateLimitResult => {
-  const now = Date.now();
-  if (buckets.size >= MAX_BUCKETS) cleanExpiredBuckets(now);
-
-  const current = buckets.get(key);
-  const bucket =
-    !current || current.resetAt <= now
-      ? { count: 0, resetAt: now + windowMs }
-      : current;
-
-  bucket.count += 1;
-  buckets.set(key, bucket);
-  const retryAfter = Math.max(1, Math.ceil((bucket.resetAt - now) / 1000));
-
-  return {
-    allowed: bucket.count <= limit,
-    remaining: Math.max(0, limit - bucket.count),
-    retryAfter,
-  };
-};
+): RateLimitDecision => getRateLimitStore().consume(key, limit, windowMs);
 
 export const clearRateLimit = (key: string) => {
-  buckets.delete(key);
+  getRateLimitStore().reset(key);
 };
