@@ -417,6 +417,7 @@ console.log("\n— Messaggi —");
     "Messaggi 320px: composer e invio raggiungibili",
   );
   const back = page.getByTestId("msg-back");
+  await back.waitFor({ state: "visible" });
   check(await back.isVisible(), "Messaggi 320px: ritorno all'elenco presente");
   await back.click();
   check(
