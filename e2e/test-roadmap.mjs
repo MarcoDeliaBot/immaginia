@@ -31,8 +31,8 @@ try {
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
-      .getAttribute("data-roadmap-version")) === "2026.07.24-12",
-    "espone la versione roadmap corrente 2026.07.24-12",
+      .getAttribute("data-roadmap-version")) === "2026.07.24-13",
+    "espone la versione roadmap corrente 2026.07.24-13",
   );
   check(
     Boolean(
@@ -65,6 +65,8 @@ try {
       text.includes("Attestati verificabili") &&
       text.includes("MUSA V2") &&
       text.includes("Console antifrode") &&
+      text.includes("quanti aspettano una risposta") &&
+      text.includes("Modificare le pagine del sito dal pannello") &&
       text.includes("Roadmap alimentata dalle vostre richieste") &&
       text.includes("Sottotitoli video"),
     "i nuovi requisiti sono presenti",

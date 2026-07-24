@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-12";
+const ROADMAP_VERSION = "2026.07.24-13";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Pannello di controllo: il collegamento ai ticket mostra quanti aspettano una risposta, si aggiorna da solo e resta silenzioso quando non c’è nulla da leggere",
   "Sfide della settimana: tre obiettivi uguali per tutti, scelti in modo trasparente e ricalcolabili da chiunque, senza premiare il tempo passato nell’app",
   "Attestati verificabili: un link pubblico che chiunque può controllare senza account, firmato da Immaginia e senza mai mostrare la tua email",
   "Notifiche sobrie: un traguardo avvisa una volta sola, mai promemoria né solleciti",
@@ -123,6 +124,10 @@ const active = [
 ];
 
 const planned = [
+  {
+    title: "Modificare le pagine del sito dal pannello",
+    text: "Cambiare testi, immagini, ordine delle sezioni e tema di homepage e landing senza aspettare un rilascio. Il piano è scritto: preferiamo salvare contenuti strutturati invece di codice libero, così una pagina pubblica non può rompersi né diventare un rischio di sicurezza.",
+  },
   {
     title: "App negli store (iOS/Android)",
     text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",

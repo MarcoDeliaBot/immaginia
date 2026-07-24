@@ -6,6 +6,37 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-13 — notifica ticket e piano editor pagine
+
+Due richieste nuove di Marco (24/7).
+
+### ✅ Notifica ticket in `/admin` (fatta)
+- `GET /api/admin/tickets/count`: due COUNT (`aperto`, `in_lavorazione`,
+  `alta` fra gli aperti). Rotta minuscola apposta: il badge la chiama ogni
+  minuto. Resiliente: tabella non migrata → zeri, mai 500.
+- `admin-ticket-badge.tsx`: numero sulla scritta "Ticket", aggiornamento ogni
+  60s **solo a scheda visibile** + riallineamento immediato al rientro.
+- Decisioni prese per non essere fastidiosi: zero aperti = **nessun** pallino
+  (un "0" è rumore); priorità alta = rosso invece di un secondo numero;
+  >99 = "99+"; **errore API = nessuno zero inventato**, tiene l'ultimo valore.
+- `e2e/test-ticket-badge.mjs` **13/13**, incluso il caso di API rotta.
+
+### ⬜ Editor pagine statiche (piano, non costruito)
+Marco vuole cambiare HTML/tema di homepage e landing dal pannello. Non l'ho
+costruito perché ci sono **tre varianti con rischi molto diversi** e sceglierne
+una sbagliata significa buttare il lavoro:
+- **A** solo tema (token: colori, font, raggi) — rischio nullo;
+- **B** contenuti a blocchi (testi, immagini, ordine, visibilità) — rischio
+  nullo perché si salva **dato**, non markup — **consigliata**;
+- **C** HTML libero — XSS permanente su pagine pubbliche e una parentesi
+  sbagliata rompe la home per tutti.
+Raccomandazione: **B + A**. Piano in tre fasi (tabella `page_content` con
+fallback ai testi attuali se la riga manca; sezione "Pagine del sito" in
+/admin con anteprima; solo superuser + versioni ripristinabili) scritto in
+`ROADMAP.md`. La scelta è di prodotto: aspetto Marco.
+
+Verifica: `npm run check` verde, notifica ticket 13/13.
+
 ## ✅ RELEASE 2026.07.24-12 — cinque blocchi autonomi completati
 
 Richiesta di Marco: «procedi con tutti i punti da 1 a 5 senza fermarti,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-12</title>
+  <title>Immaginia · Stato 2026.07.24-13</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,14 +25,16 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-12 · aggiornata 24 luglio 2026</p>
-    <h1>Cinque blocchi autonomi, tutti chiusi</h1>
-    <p class="lead">Quarto split, staging riproducibile e nuovo gate di resilienza, console antifrode con falsi positivi che contano, MUSA V2 con segnali visuali e guardrail dichiarati, Quest V2 con sfide settimanali e attestati verificabili.</p>
+    <p class="meta">ROADMAP 2026.07.24-13 · aggiornata 24 luglio 2026</p>
+    <h1>La coda ticket si fa sentire da sola</h1>
+    <p class="lead">Il pannello mostra quanti ticket aspettano risposta senza doverci entrare. E c’è il piano dell’editor delle pagine statiche: tre varianti con rischi diversi, una raccomandazione e una decisione che spetta a Marco.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
-    <article class="card ok"><span class="tag ok">NUOVO · 1 QUARTO SPLIT</span><h3>I file grandi scendono ancora</h3><p>Pannello Admin 1.592→1.163, Social API 1.454→1.117, Properties 1.177→1.102. <code>as any</code> 279→265.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · TICKET</span><h3>Notifica sul link Ticket</h3><p>Numero degli aperti, aggiornato da solo. Zero aperti = nessun pallino; priorità alta = rosso; API rotta = nessuno zero inventato. Gate 13/13.</p></article>
+    <article class="card wait"><span class="tag wait">NUOVO · DECISIONE</span><h3>Editor pagine statiche</h3><p>Piano scritto con tre varianti: solo tema, blocchi di contenuto (consigliata) o HTML libero (XSS permanente). Serve la scelta di Marco prima di costruire.</p></article>
+    <article class="card ok"><span class="tag ok">1 QUARTO SPLIT</span><h3>I file grandi scendono ancora</h3><p>Pannello Admin 1.592→1.163, Social API 1.454→1.117, Properties 1.177→1.102. <code>as any</code> 279→265.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · 2 STAGING</span><h3>Un comando riproduce la CI</h3><p><code>npm run staging</code> fa build, server e le cinque suite come GitHub Quality. I nuovi gate hanno trovato difetti veri: KPI prodotto che abbattevano una sezione e tre problemi di accessibilità su registrazione e pagine legali, tutti corretti.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · 3 ANTIFRODE</span><h3>Coda con falsi positivi che contano</h3><p>Sei segnali, ragioni leggibili, nessun blocco automatico. Ogni assoluzione alza la soglia per quell’account. Il limitatore dichiara di essere per-istanza.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · 4 MUSA V2</span><h3>Segnali visuali e guardrail</h3><p>La cura del canvas letta dal JSON, affinità personale, diversità di formato. Tetti dichiarati e esperimento a tre bracci con replay confrontabile.</p></article>
@@ -95,6 +97,7 @@
   <h2>Cosa posso fare autonomamente</h2>
   <div class="card">
     <ol class="queue">
+      <li>Editor pagine statiche, variante B+A, appena Marco sceglie.</li>
       <li>Quinto split (<code>use-editor</code> 3.095) e altra riduzione dei 265 <code>as any</code>.</li>
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>

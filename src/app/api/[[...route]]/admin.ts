@@ -727,6 +727,35 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
   // API (né degradabile né assegnabile): vive solo nel seed della migrate.
   // Ticketing: coda, dettaglio, presa in carico e risposta.
+  // ── NOTIFICA TICKET (richiesta Marco 24/7): quanti ticket aspettano una
+  // risposta, adesso. Rotta minuscola apposta: il badge la interroga ogni
+  // minuto, quindi deve costare due COUNT e nulla più — niente join, niente
+  // elenco. Resiliente: tabella non migrata → zeri, mai un 500 che farebbe
+  // sparire il badge. ──
+  .get("/tickets/count", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    try {
+      await ensureSupportTables();
+      const result = await db.execute(sql`
+        SELECT
+          count(*) FILTER (WHERE "status" = 'aperto')::int AS "open",
+          count(*) FILTER (WHERE "status" = 'in_lavorazione')::int AS "working",
+          count(*) FILTER (
+            WHERE "status" = 'aperto' AND "priority" = 'alta'
+          )::int AS "urgent"
+        FROM "ticket"
+      `);
+      const row = rowsOf(result)[0] ?? {};
+      return c.json({
+        ok: true,
+        open: Number(row.open ?? 0),
+        working: Number(row.working ?? 0),
+        urgent: Number(row.urgent ?? 0),
+      });
+    } catch {
+      return c.json({ ok: false, open: 0, working: 0, urgent: 0 });
+    }
+  })
   .get("/tickets", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {

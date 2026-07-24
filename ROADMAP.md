@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v12)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v13)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-12`, cinque blocchi autonomi: quarto split, test/resilienza/staging, antifrode, MUSA V2 e Quest V2) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-13`, notifica ticket in Admin e piano dell'editor pagine statiche) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,38 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.24-13 — notifica ticket e piano editor pagine
+
+Due richieste nuove di Marco. La prima è **fatta e verificata**; la seconda è
+**scritta come piano** perché prima serve una sua decisione.
+
+### ✅ Notifica ticket nel pannello (fatta)
+
+Il link **Ticket** in `/admin` porta ora il numero di ticket **aperti**.
+
+- `GET /api/admin/tickets/count`: due COUNT e nulla più — nessun join, nessun
+  elenco. Il badge la interroga ogni minuto, quindi doveva costare poco.
+- **Zero aperti → nessun pallino.** Un badge che segna "0" è rumore, non
+  informazione.
+- **Priorità alta → rosso**, non un secondo numero da interpretare.
+- Oltre 99 mostra "99+" invece di sfondare il bottone.
+- **Se l'API fallisce il badge non inventa uno zero**: tiene l'ultimo valore
+  buono, e se non ne ha mai avuto uno semplicemente non compare. Meglio
+  nessuna informazione che un'informazione falsa che dice "nessuno ti scrive".
+- Si aggiorna da solo ogni minuto **solo a scheda visibile**, e si riallinea
+  subito quando torni sulla scheda.
+- Gate `e2e/test-ticket-badge.mjs`: **13/13**, incluso il caso API rotta.
+
+### ⬜ Editor delle pagine statiche (piano, serve una tua decisione)
+
+Cambiare contenuti e tema di homepage e landing dal pannello, senza rilascio.
+Tre varianti possibili con rischi molto diversi — **A solo tema**, **B blocchi
+di contenuto** (consigliata), **C HTML libero** (XSS permanente su pagine
+pubbliche). Tabella comparativa, raccomandazione e piano in tre fasi nella
+sezione "Editor delle pagine statiche in Admin" più sotto.
+
+Verifica della release: `npm run check` verde, notifica ticket **13/13**.
 
 ## ✅ RELEASE 2026.07.24-12 — cinque blocchi autonomi completati
 
@@ -642,7 +674,46 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Copia/incolla elementi tra progetti | ✅ **Fatto (23/7), gate aggiunto 24/7** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Commit `920275f`; regressione automatica cross-project/cross-tab **6/6**. |
 | **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo completo (23/7)** | Colonne `roadmapPublic`/`roadmapStatus`, PATCH admin, sezione pubblica e **pulsante di promozione nel pannello admin** sono fatti. Restano da decidere con Marco: **voto** e **regole di moderazione**. |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
+| **Notifica ticket nel pannello** (Marco 24/7) | ✅ **Fatto (24/7)** | Il link "Ticket" porta il numero di ticket **aperti**, si aggiorna da solo ogni minuto e al rientro sulla scheda. Zero aperti = nessun pallino; priorità alta = rosso (non un secondo numero); >99 = "99+"; API in errore = nessuno zero inventato. `GET /api/admin/tickets/count` costa due COUNT. Gate `test-ticket-badge.mjs` **13/13**. |
+| **Editor pagine statiche in Admin** (Marco 24/7) | ⬜ **Da fare — piano scritto** | Cambiare contenuti e tema di homepage e landing dal pannello, senza rilascio. Piano in tre fasi qui sotto; **manca una decisione di prodotto** (quale delle tre varianti) prima di costruire. |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
+
+### ⬜ Editor delle pagine statiche in Admin (Marco 24/7) — piano
+
+**La richiesta:** dal pannello `/admin`, poter cambiare l'HTML delle pagine
+statiche (homepage, landing) o almeno il loro **tema**, senza un rilascio.
+
+**Perché non l'ho costruito subito.** Ci sono tre modi molto diversi di farlo e
+la scelta cambia sicurezza, costi e chi potrà usarlo. Costruire quello sbagliato
+significherebbe buttare il lavoro:
+
+| Variante | Che cosa permette | Rischio | Sforzo |
+|---|---|---|---|
+| **A · Solo tema** | Colori, font, arrotondamenti, chiaro/scuro delle pagine pubbliche | Nessuno: sono token, non codice | Basso |
+| **B · Contenuti a blocchi** (consigliata) | Testi, immagini, ordine e visibilità delle sezioni; niente markup libero | Nessuno: si salva **dato**, non HTML | Medio |
+| **C · HTML libero** | Incollare markup arbitrario nelle pagine | **Alto**: HTML salvato e reso è XSS permanente su pagine pubbliche, e un errore di sintassi rompe la pagina per tutti | Medio |
+
+**Raccomandazione: B + A insieme.** Coprono il 90% di ciò che serve davvero
+(cambiare titoli, offerte, immagini, ordine delle sezioni, colori) senza aprire
+la porta a HTML arbitrario. Se serve davvero la C, va fatta con sanificazione
+severa, anteprima obbligatoria e ripristino a una versione precedente — e
+resta comunque una decisione consapevole di Marco, non un default.
+
+**Piano di costruzione, se si va su B+A:**
+
+1. **Fondazione** — tabella `page_content` (chiave pagina, locale, JSON dei
+   blocchi, tema, `updatedAt`, autore) + lettura server con cache e
+   **fallback ai testi attuali** se la riga non esiste: la homepage non deve
+   mai dipendere dal database per esistere.
+2. **Pannello** — sezione "Pagine del sito" in `/admin`: elenco pagine ×
+   lingua, form per titoli/testi/immagini, riordino e visibilità delle
+   sezioni, selettore tema, **anteprima prima di pubblicare**.
+3. **Sicurezza e ripensamenti** — solo superuser; ogni salvataggio crea una
+   versione ripristinabile (come la cronologia dei progetti); i testi restano
+   dati, mai markup; gate e2e che verifica il fallback a database muto.
+
+**Confine da non fingere completato:** la scelta fra A, B e C è di prodotto.
+Il resto è interamente nel repository e non richiede nulla dall'esterno.
 
 ### ✅ 9 bug editor/mobile segnalati da Marco (23/7) — tutti risolti (`commit fb854bd`)
 

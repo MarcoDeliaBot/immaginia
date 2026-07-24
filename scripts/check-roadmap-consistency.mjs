@@ -77,6 +77,21 @@ check(
   "i residui realmente aperti restano preservati",
 );
 check(
+  roadmap.includes("RELEASE 2026.07.24-13 — notifica ticket") &&
+    roadmap.includes("Editor delle pagine statiche in Admin") &&
+    continua.includes("notifica ticket e piano editor pagine") &&
+    stato.includes("Notifica sul link Ticket") &&
+    publicPage.includes("quanti aspettano una risposta") &&
+    publicPage.includes("Modificare le pagine del sito dal pannello") &&
+    e2e.includes("quanti aspettano una risposta"),
+  "le due richieste del 24/7 sono registrate ovunque",
+);
+check(
+  roadmap.includes("Notifica ticket nel pannello") &&
+    roadmap.includes("test-ticket-badge.mjs"),
+  "la notifica ticket è chiusa con la sua prova automatica",
+);
+check(
   roadmap.includes("RELEASE 2026.07.24-12 — cinque blocchi autonomi") &&
     continua.includes("cinque blocchi autonomi completati") &&
     stato.includes("QUEST V2") &&

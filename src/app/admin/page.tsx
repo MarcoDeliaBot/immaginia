@@ -39,6 +39,7 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
+import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminProjectList } from "./admin-project-list";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
@@ -529,9 +530,12 @@ const AdminPage = () => {
           <div className="flex items-center gap-2">
             <Link
               href="/admin/tickets"
+              data-testid="admin-tickets-link"
               className="flex h-11 items-center gap-2 rounded-xl border bg-white px-4 text-[15px] font-medium hover:border-primary/50"
             >
-              <LifeBuoy className="size-4" /> Ticket
+              <LifeBuoy className="size-4" aria-hidden="true" /> Ticket
+              {/* Notifica (Marco 24/7): quanti aspettano risposta, adesso. */}
+              <AdminTicketBadge adminKey={key} />
             </Link>
             <button
               type="button"

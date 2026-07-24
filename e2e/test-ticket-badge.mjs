@@ -1,0 +1,147 @@
+// Notifica ticket nel pannello /admin (richiesta Marco 24/7): il link "Ticket"
+// porta il numero di ticket aperti e si aggiorna da solo. API mockate.
+import { chromium } from "playwright";
+
+const ok = [];
+const ko = [];
+const pass = (m) => { ok.push(m); console.log("  ✅", m); };
+const fail = (m) => { ko.push(m); console.log("  ❌", m); };
+const check = (cond, m) => (cond ? pass(m) : fail(m));
+
+const ADMIN_KEY = "imm-setup-2026";
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+
+/** Apre /admin con un conteggio ticket mockato e ritorna la pagina. */
+const openAdmin = async (counts) => {
+  const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+  const state = { counts, calls: 0 };
+  await page.route("**/api/admin/**", (route) => {
+    const url = new URL(route.request().url());
+    const json = (body, status = 200) =>
+      route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+    if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
+    if (url.pathname.endsWith("/tickets/count")) {
+      state.calls += 1;
+      return state.counts === "error"
+        ? json({ error: "boom" }, 500)
+        : json({ ok: true, ...state.counts });
+    }
+    if (url.pathname.endsWith("/abuse")) {
+      return json({ available: false, entries: [], counts: {}, rateLimit: null });
+    }
+    if (url.pathname.endsWith("/stats")) {
+      return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
+    }
+    return json({ ok: true, data: [] });
+  });
+  await page.goto("http://localhost:3000/admin", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await page.waitForSelector('[data-testid="admin-tickets-link"]', { timeout: 20_000 });
+  return { page, state };
+};
+
+try {
+  // ── 1. Ticket aperti → il numero compare sulla scritta "Ticket" ──
+  {
+    const { page } = await openAdmin({ open: 7, working: 2, urgent: 0 });
+    await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
+    const badge = page.locator('[data-testid="admin-ticket-badge"]');
+    check((await badge.textContent()).includes("7"), "mostra il numero dei ticket aperti");
+    check(
+      (await badge.getAttribute("data-urgent")) === "false",
+      "senza priorità alta il badge non allarma",
+    );
+    const link = await page.textContent('[data-testid="admin-tickets-link"]');
+    check(link.includes("Ticket"), "il numero sta sulla scritta Ticket, non altrove");
+    const title = await badge.getAttribute("title");
+    check(
+      title.includes("7 ticket aperti") && title.includes("2 in lavorazione"),
+      "il passaggio del mouse spiega il dettaglio",
+    );
+    await page.close();
+  }
+
+  // ── 2. Zero aperti → nessun pallino (un badge "0" è solo rumore) ──
+  {
+    const { page } = await openAdmin({ open: 0, working: 3, urgent: 0 });
+    await page.waitForTimeout(1500);
+    check(
+      (await page.locator('[data-testid="admin-ticket-badge"]').count()) === 0,
+      "con zero ticket aperti non compare nessun badge",
+    );
+    await page.close();
+  }
+
+  // ── 3. Priorità alta → rosso, senza aggiungere un secondo numero ──
+  {
+    const { page } = await openAdmin({ open: 4, working: 0, urgent: 2 });
+    await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
+    const badge = page.locator('[data-testid="admin-ticket-badge"]');
+    check((await badge.getAttribute("data-urgent")) === "true", "la priorità alta è segnalata");
+    const classes = await badge.getAttribute("class");
+    check(classes.includes("bg-red-600"), "e si vede: il pallino diventa rosso");
+    check(
+      (await badge.textContent()).includes("4"),
+      "il numero resta quello degli aperti, non si somma",
+    );
+    await page.close();
+  }
+
+  // ── 4. Numeri enormi non sfondano il layout ──
+  {
+    const { page } = await openAdmin({ open: 1234, working: 0, urgent: 0 });
+    await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
+    const text = await page.textContent('[data-testid="admin-ticket-badge"]');
+    check(text.includes("99+"), "oltre 99 mostra 99+ invece di sfondare il bottone");
+    await page.close();
+  }
+
+  // ── 5. Se l'API fallisce il badge non inventa uno zero ──
+  {
+    const { page } = await openAdmin("error");
+    await page.waitForTimeout(1500);
+    check(
+      (await page.locator('[data-testid="admin-ticket-badge"]').count()) === 0,
+      "API in errore: nessun badge inventato, e il pannello resta usabile",
+    );
+    check(
+      (await page.locator('[data-testid="admin-tickets-link"]').count()) === 1,
+      "il link Ticket continua a funzionare",
+    );
+    await page.close();
+  }
+
+  // ── 6. Si aggiorna da solo tornando sulla scheda ──
+  {
+    const { page, state } = await openAdmin({ open: 1, working: 0, urgent: 0 });
+    await page.waitForSelector('[data-testid="admin-ticket-badge"]', { timeout: 10_000 });
+    const before = state.calls;
+    state.counts = { open: 9, working: 0, urgent: 0 };
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    await page.waitForFunction(
+      () =>
+        document
+          .querySelector('[data-testid="admin-ticket-badge"]')
+          ?.getAttribute("data-open") === "9",
+      { timeout: 10_000 },
+    );
+    check(state.calls > before, "rientrando sulla scheda ricontrolla subito");
+    pass("il numero si aggiorna senza ricaricare la pagina");
+    await page.close();
+  }
+} catch (error) {
+  fail(`eccezione: ${error?.message || error}`);
+}
+
+await browser.close();
+console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
+if (ko.length) {
+  console.log("FALLITI:", ko.join(" | "));
+  process.exit(1);
+}
