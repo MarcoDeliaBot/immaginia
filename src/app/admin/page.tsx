@@ -22,6 +22,7 @@ import {
   KeyRound,
   LifeBuoy,
   LogOut,
+  Maximize2,
   MessageSquareText,
   LayoutTemplate,
   Pencil,
@@ -34,6 +35,11 @@ import {
   Users,
   X,
 } from "lucide-react";
+
+import {
+  AdminProjectPreview,
+  type AdminPreviewTarget,
+} from "./admin-project-preview";
 
 const KEY_STORAGE = "immaginia.adminKey";
 
@@ -119,7 +125,7 @@ interface DayPoint {
   day: string;
   n: number;
 }
-interface AdminProject {
+interface AdminProject extends AdminPreviewTarget {
   id: string;
   userId: string;
   name: string;
@@ -285,9 +291,11 @@ const HBars = ({ items }: { items: { label: string; n: number }[] }) => {
 const AdminProjectList = ({
   projects,
   testId,
+  onPreview,
 }: {
   projects: AdminProject[];
   testId: string;
+  onPreview: (project: AdminProject) => void;
 }) => {
   if (!projects.length) {
     return (
@@ -302,23 +310,35 @@ const AdminProjectList = ({
       {projects.map((project) => (
         <li
           key={project.id}
-          className="min-w-0 rounded-xl border bg-white px-4 py-3"
+          className="min-w-0 overflow-hidden rounded-xl border bg-white"
           data-testid={`admin-project-${project.id}`}
         >
-          <div className="flex items-start justify-between gap-3">
-            <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
-              {project.name}
-            </span>
-            <span className="shrink-0 text-[12px] text-muted-foreground">
-              {formatName(project.width, project.height)}
-            </span>
-          </div>
-          <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
-            <span>Aggiornato {fmtDate(project.updatedAt)}</span>
-            <span className="font-mono" title={project.id}>
-              ID {project.id.slice(0, 8)}
-            </span>
-          </div>
+          <button
+            type="button"
+            data-testid={`admin-project-open-${project.id}`}
+            aria-label={`Apri l’anteprima di ${project.name} a schermo intero`}
+            onClick={() => {
+              document.documentElement.requestFullscreen?.().catch(() => {});
+              onPreview(project);
+            }}
+            className="group/project w-full px-4 py-3 text-left transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
+                {project.name}
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-muted-foreground group-hover/project:text-primary">
+                <Maximize2 className="size-3.5" />
+                {formatName(project.width, project.height)}
+              </span>
+            </div>
+            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
+              <span>Aggiornato {fmtDate(project.updatedAt)}</span>
+              <span className="font-mono" title={project.id}>
+                ID {project.id.slice(0, 8)}
+              </span>
+            </div>
+          </button>
         </li>
       ))}
     </ul>
@@ -343,6 +363,8 @@ const AdminPage = () => {
   const [detailLoading, setDetailLoading] = useState(false);
   const [expandedUserId, setExpandedUserId] = useState<string | null>(null);
   const [expandedProjectOwnerId, setExpandedProjectOwnerId] = useState<string | null>(null);
+  const [previewProject, setPreviewProject] = useState<AdminProject | null>(null);
+  const closeProjectPreview = useCallback(() => setPreviewProject(null), []);
   // ── CREA UTENTE (Marco 22/7) ──
   const [nu, setNu] = useState<{ name: string; email: string; password: string; role: "user" | "admin" }>({
     name: "",
@@ -779,6 +801,13 @@ const AdminPage = () => {
 
   return (
     <main className="min-h-screen bg-slate-50 p-6 md:p-10">
+      {previewProject && (
+        <AdminProjectPreview
+          target={previewProject}
+          adminKey={key}
+          onClose={closeProjectPreview}
+        />
+      )}
       <div className="mx-auto max-w-5xl space-y-8">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-[26px] font-bold text-slate-900">
@@ -964,6 +993,7 @@ const AdminPage = () => {
                                           <AdminProjectList
                                             projects={u.projectList ?? []}
                                             testId={`admin-user-project-list-${u.id}`}
+                                            onPreview={setPreviewProject}
                                           />
                                         </td>
                                       </tr>
@@ -1066,6 +1096,7 @@ const AdminPage = () => {
                                       <AdminProjectList
                                         projects={owner.projects}
                                         testId={`admin-project-owner-list-${owner.id}`}
+                                        onPreview={setPreviewProject}
                                       />
                                     </div>
                                   )}

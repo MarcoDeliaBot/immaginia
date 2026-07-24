@@ -41,6 +41,7 @@ import { getProductKpis } from "@/lib/server/product-kpis";
 import {
   attachProjectsToUsers,
   getAdminProjectCatalog,
+  getAdminProjectPreview,
 } from "@/lib/server/admin-project-catalog";
 
 type AuthEnvelope = { token?: { id?: string } };
@@ -928,6 +929,14 @@ const app = new Hono()
     } catch (e) {
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
     }
+  })
+  .get("/projects/:id/preview", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const id = c.req.param("id");
+    if (!id || id.length > 100) return c.json({ error: "invalid-id" }, 400);
+    const project = await getAdminProjectPreview(id);
+    if (!project) return c.json({ error: "not-found" }, 404);
+    return c.json({ ok: true, project });
   })
   // ── ANALITICA (19/7): una rotta, 4 sezioni. SQL raw, try/catch per
   // blocco: se una colonna/tabella manca torna vuoto, il resto arriva. ──

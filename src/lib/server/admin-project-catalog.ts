@@ -1,6 +1,7 @@
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { projects } from "@/db/schema";
 
 export interface AdminProjectCatalogRow {
   id: string;
@@ -13,6 +14,22 @@ export interface AdminProjectCatalogRow {
   ownerName: string | null;
   ownerEmail: string;
 }
+
+export const getAdminProjectPreview = async (id: string) => {
+  const rows = await db
+    .select({
+      id: projects.id,
+      name: projects.name,
+      json: projects.json,
+      width: projects.width,
+      height: projects.height,
+      updatedAt: projects.updatedAt,
+    })
+    .from(projects)
+    .where(eq(projects.id, id))
+    .limit(1);
+  return rows[0] ?? null;
+};
 
 export const getAdminProjectCatalog = async (): Promise<AdminProjectCatalogRow[]> => {
   try {

@@ -13,10 +13,33 @@ const day = (off) => {
   d.setDate(d.getDate() - off);
   return d.toISOString().slice(0, 10);
 };
+const fabricPage = (background, accent) => JSON.stringify({
+  version: "5.3.0",
+  objects: [
+    {
+      type: "rect", version: "5.3.0", originX: "left", originY: "top",
+      left: 0, top: 0, width: 1080, height: 1080, fill: background,
+      name: "clip", selectable: false,
+    },
+    {
+      type: "circle", version: "5.3.0", originX: "center", originY: "center",
+      left: 540, top: 540, radius: 260, fill: accent,
+    },
+  ],
+});
+const previewJson = JSON.stringify({
+  v: 2,
+  activePageId: "page-1",
+  pages: [
+    { id: "page-1", name: "Copertina", json: fabricPage("#111827", "#7c3aed") },
+    { id: "page-2", name: "Dettaglio", json: fabricPage("#f8fafc", "#f97316") },
+  ],
+});
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
 const page = await browser.newPage({ viewport: { width: 1500, height: 1100 } });
 const analyticsCalls = [];
+const previewCalls = [];
 
 await page.route("**/api/admin/**", (route) => {
   const url = new URL(route.request().url());
@@ -31,17 +54,35 @@ await page.route("**/api/admin/**", (route) => {
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [] }) });
   if (p.endsWith("/activity"))
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [] }) });
+  if (/\/projects\/[^/]+\/preview$/.test(p)) {
+    previewCalls.push(p);
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        ok: true,
+        project: {
+          id: "p1",
+          name: "Post estate",
+          json: previewJson,
+          width: 1080,
+          height: 1080,
+          updatedAt: "2026-07-20T10:00:00Z",
+        },
+      }),
+    });
+  }
   if (p.endsWith("/analytics")) {
     const s = url.searchParams.get("section");
     analyticsCalls.push(s);
     const bodies = {
       users: { ok: true, list: [
         { id: "u1", name: "Marco D'Elia", email: "marco.delia@gmail.com", createdAt: "2026-07-19T08:00:00Z", role: "superuser", projects: 60, projectList: [
-          { id: "p1", userId: "u1", name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", updatedAt: "2026-07-20T10:00:00Z" },
-          { id: "p2", userId: "u1", name: "Presentazione clienti", width: 1920, height: 1080, createdAt: "2026-07-18T10:00:00Z", updatedAt: "2026-07-19T10:00:00Z" },
+          { id: "p1", userId: "u1", name: "Post estate", width: 1080, height: 1080, createdAt: "2026-07-19T10:00:00Z", updatedAt: "2026-07-20T10:00:00Z", ownerName: "Marco D'Elia", ownerEmail: "marco.delia@gmail.com" },
+          { id: "p2", userId: "u1", name: "Presentazione clienti", width: 1920, height: 1080, createdAt: "2026-07-18T10:00:00Z", updatedAt: "2026-07-19T10:00:00Z", ownerName: "Marco D'Elia", ownerEmail: "marco.delia@gmail.com" },
         ] },
         { id: "u2", name: null, email: "amico@test.it", createdAt: null, role: "user", projects: 6, projectList: [
-          { id: "p3", userId: "u2", name: "Story amico", width: 1080, height: 1920, createdAt: "2026-07-17T10:00:00Z", updatedAt: "2026-07-18T10:00:00Z" },
+          { id: "p3", userId: "u2", name: "Story amico", width: 1080, height: 1920, createdAt: "2026-07-17T10:00:00Z", updatedAt: "2026-07-18T10:00:00Z", ownerName: null, ownerEmail: "amico@test.it" },
         ] },
       ], perDay: [{ day: day(1), n: 1 }, { day: day(0), n: 1 }] },
       projects: { ok: true,
@@ -84,6 +125,19 @@ await page.waitForSelector('[data-testid="admin-user-project-list-u1"]');
 const userProjectsTxt = await page.textContent('[data-testid="admin-user-projects-u1"]');
 check(userProjectsTxt.includes("Post estate") && userProjectsTxt.includes("Presentazione clienti"), "il conteggio utente apre l’elenco dei suoi progetti");
 check(!userProjectsTxt.includes("Story amico"), "l’elenco utente non mescola i progetti di altri proprietari");
+check(previewCalls.length === 0, "il JSON completo non viene scaricato prima del clic");
+await page.click('[data-testid="admin-project-open-p1"]');
+await page.waitForSelector('[data-testid="admin-project-preview-image"]', { timeout: 15000 });
+const previewTxt = await page.textContent('[data-testid="admin-project-preview"]');
+check(previewTxt.includes("Post estate") && previewTxt.includes("Marco D'Elia"), "clic sul progetto apre l’anteprima a schermo intero con proprietario");
+check(previewCalls.length === 1, "il JSON completo viene richiesto una sola volta e solo all’apertura");
+check((await page.getAttribute('[data-testid="admin-project-preview-image"]', "alt"))?.includes("pagina 1"), "la prima pagina è renderizzata dal JSON reale");
+await page.click('[data-testid="admin-project-preview-next"]');
+await page.waitForSelector('[data-testid="admin-project-preview-image"][alt*="pagina 2"]', { timeout: 15000 });
+check((await page.textContent('[data-testid="admin-project-preview-counter"]'))?.trim() === "2 / 2", "le frecce navigano le pagine del progetto");
+await page.click('[data-testid="admin-project-preview-close"]');
+await page.waitForSelector('[data-testid="admin-project-preview"]', { state: "detached" });
+check(await page.locator('[data-testid="admin-project-preview"]').count() === 0, "il pulsante chiude l’anteprima");
 
 console.log("— card PROGETTI —");
 await page.click('[data-testid="stat-projects"]');

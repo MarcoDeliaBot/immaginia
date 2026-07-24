@@ -6,6 +6,22 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ ANTEPRIMA ADMIN A SCHERMO INTERO — release 2026.07.24-6
+
+Da `/admin`, dopo aver aperto i progetti di un proprietario, ogni riga è ora
+cliccabile:
+
+1. il clic richiede il fullscreen nativo; se il browser lo nega resta comunque
+   un overlay che occupa tutta la finestra;
+2. il progetto viene ricostruito dal JSON Fabric, quindi non dipende dalla
+   miniatura né dalla configurazione R2/SeaweedFS;
+3. i multipagina hanno frecce, `←`/`→`, contatore ed `Esc`;
+4. il catalogo analitico resta leggero: il JSON arriva soltanto con
+   `GET /api/admin/projects/:id/preview` dopo il clic;
+5. la rotta usa la stessa autorizzazione del pannello Admin e non è pubblica.
+
+Test `e2e/test-analytics.mjs`: **26/26** verdi, senza retry/flaky.
+
 ## ✅ ADMIN PROGETTI PER UTENTE — release 2026.07.24-5
 
 Richiesta Marco del 24/7 completata:
@@ -135,7 +151,7 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-5**. La release
+la route pubblica `/roadmap` sono allineati a **2026.07.24-6**. La release
 applicativa precedente resta verificata con Quality verde, health/database
 `ok` e ranking `beauty-v1.0`; la nuova revisione cambia la strategia
 infrastrutturale, non il funzionamento del prodotto. Lo storage live resta

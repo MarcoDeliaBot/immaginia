@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-5`, amministrazione progetti per utente) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-6`, anteprima Admin a schermo intero) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,6 +27,22 @@
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
 
 ---
+
+## ✅ RELEASE 2026.07.24-6 — anteprima Admin a schermo intero
+
+- Ogni progetto negli elenchi Admin è cliccabile e apre una visualizzazione a
+  schermo intero del contenuto reale.
+- L’anteprima ricostruisce il canvas dal JSON Fabric e funziona anche quando
+  R2/SeaweedFS non è configurato o la miniatura non esiste.
+- I progetti multipagina hanno frecce, tastiera, contatore e rendering su
+  richiesta della pagina corrente.
+- Il catalogo resta leggero: il JSON completo non viene letto né trasferito
+  finché un amministratore non apre esplicitamente un progetto.
+- La nuova rotta è protetta da chiave Admin o ruolo admin/superuser e non
+  consente accesso anonimo.
+
+Verifica browser: analitica Admin **26/26**, inclusi rendering della pagina
+reale, navigazione multipagina, caricamento lazy e chiusura.
 
 ## ✅ RELEASE 2026.07.24-5 — progetti amministrabili per proprietario
 
