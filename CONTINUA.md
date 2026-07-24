@@ -6,7 +6,30 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
-## 🆕 ZERO COSTI AGGIUNTIVI — decisione 2026.07.24-3
+## 🆕 TOPOLOGIA REALE — decisione 2026.07.24-4
+
+Questi dati sono stati confermati da Marco e vanno trattati come memoria
+operativa permanente:
+
+1. **n8n non è su ServerPlan:** gira su una macchina Linux separata in casa ed
+   è raggiungibile da `https://n8n.primisugoogle.com/`.
+2. **ServerPlan è condiviso:** ospita circa 70–80 siti, ma usa attualmente
+   circa il 20% della potenza. Immaginia può entrarvi in beta soltanto con
+   container e limiti CPU/RAM/disco, senza toccare i siti esistenti.
+3. **SMTP ServerPlan è incluso:** è la prima scelta confermata.
+4. **Backup ServerPlan:** Marco ritiene di avere backup continuativo con quota
+   circa 1.000 GB; verificare pannello/contratto prima del cutover.
+5. **Backup off-site:** sono già disponibili 5 TB Google Drive a pagamento;
+   usare backup cifrati, retention e restore drill.
+6. **Espansione:** se Immaginia cresce si può prendere un server dedicato. Una
+   macchina domestica più grande o un QNAP possono diventare nodo backup o
+   worker, sostituendo/affiancando l’attuale macchina n8n.
+
+n8n/domestico non deve essere nel percorso critico delle richieste utente:
+automazioni e lavori pesanti passano da code persistenti e riprendono quando il
+nodo torna online.
+
+## ZERO COSTI AGGIUNTIVI — decisione 2026.07.24-3
 
 Marco non vuole acquistare Vercel Pro o altri servizi. Il VPS ServerPlan già
 disponibile è la destinazione di produzione. L’avviso ricevuto mostra Vercel
@@ -15,8 +38,9 @@ personale/non commerciale: non deve restare la fondazione di Immaginia.
 
 Architettura registrata: Cloudflare Free → Tunnel → Next.js sul VPS;
 SeaweedFS S3 self-hosted; Neon come ponte e poi PostgreSQL locale; GitHub
-Actions/GHCR; SMTP ServerPlan o Brevo Free; PWA senza store. Nessun passaggio
-live prima di audit server, staging, backup/restore e rollback.
+Actions/GHCR; SMTP ServerPlan incluso; PWA senza store. n8n resta sul nodo
+Linux domestico separato. Nessun passaggio live prima di audit server, staging,
+backup/restore e rollback.
 
 Piano completo: `docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`.
 
@@ -93,7 +117,7 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-3**. La release
+la route pubblica `/roadmap` sono allineati a **2026.07.24-4**. La release
 applicativa precedente resta verificata con Quality verde, health/database
 `ok` e ranking `beauty-v1.0`; la nuova revisione cambia la strategia
 infrastrutturale, non il funzionamento del prodotto. Lo storage live resta
@@ -1337,7 +1361,7 @@ Come si traduce in prodotto (pilastro → cosa abbiamo / cosa manca):
   a Canva (US). Dati societari IT già pubblicati (/privacy, /termini).
 - **Privacy-first** → elaborazione in-browser (regola 7 "se la vedi, la legge"), niente
   harvesting; pagine legali live.
-- **Automazione** → n8n NOSTRO (n8nprimosugoogle.com): fabbrica template, moderazione,
+- **Automazione** → n8n NOSTRO (n8n.primisugoogle.com): fabbrica template, moderazione,
   ticket, legale.
 - **Collaborazione semplice** → team + condivisione + kanban stile Trello, ma SEMPLICE
   (non enterprise-complesso).
@@ -2265,7 +2289,7 @@ Ha chiesto: STUDIARE Canva a fondo PRIMA di scrivere codice.
   siti design per ispirazione (MAI file protetti) → prompt auto-costruiti
   → Magic Design genera migliaia di template → POST /api/templates/ingest
   (endpoint da creare, protetto da chiave). ✅ **n8n self-hosted ATTIVO
-  su `n8nprimosugoogle.com` (nostro, 21/7)** — l'hosting NON è più un blocco.
+  su `n8n.primisugoogle.com` (nostro, 21/7)** — l'hosting NON è più un blocco.
   Resta a me: endpoint ingest, prompt di auto-interrogazione, workflow n8n
   esportabile (.json). Stesso n8n utile anche per moderazione/ticket/legale.
 - **#23 Motore Gomma Magica** (inpainting: MI-GAN onnx ~30MB MIT oppure
@@ -3927,7 +3951,7 @@ finire e cosa non è stato fatto."
    ⬜ NON FATTO (feature-mining P1-P3, diagrammi, pannelli VistaCreate, AI
    assistente, magie AI mancanti, dashboard/editor mancanti, Fase 5, M6,
    sorgenti immagini), 🔑 DIPENDE DA MARCO (OAuth, Stripe, SMTP —
-   n8n NON più: self-hosted nostro su n8nprimosugoogle.com dal 21/7).
+   n8n NON più: self-hosted nostro su n8n.primisugoogle.com dal 21/7).
    Legenda estesa con 🟡 "da finire (iniziato)". Data → 19 luglio.
 Consegnata la ROADMAP.md aggiornata a Marco (SendUserFile).
 Nessun codice toccato: solo roadmap + memoria.

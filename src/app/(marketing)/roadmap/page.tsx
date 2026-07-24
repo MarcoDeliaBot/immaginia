@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-3";
+const ROADMAP_VERSION = "2026.07.24-4";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Infrastruttura proprietaria consolidata: hosting con capacità disponibile, SMTP incluso, backup stratificato e automazioni su nodo separato",
   "Scelta infrastruttura a costo aggiuntivo zero: ServerPlan esistente, Cloudflare Free, storage self-hosted e PWA senza store",
   "Release 2026.07.24-2 verificata in produzione: Quality verde, applicazione e database operativi",
   "Autenticazione aggiornata e audit delle dipendenze runtime a zero vulnerabilità",
@@ -77,7 +78,8 @@ const delivered = [
 ];
 
 const active = [
-  "Migrazione di produzione a costo aggiuntivo zero: staging sul VPS ServerPlan, Cloudflare Free e storage S3 self-hosted prima del cambio DNS reversibile",
+  "Migrazione di produzione a costo aggiuntivo zero: staging isolato sul VPS ServerPlan, Cloudflare Free e storage S3 self-hosted prima del cambio DNS reversibile",
+  "Backup e capacità sono già disponibili; prima del cutover verifichiamo quote, retention e un ripristino reale",
   "Vercel resta un ponte temporaneo: non acquisteremo Pro e non aggireremo i limiti del piano Hobby",
   "Affidabilità successiva: database di staging isolato, smoke non mutanti sul live e rate-limit distribuito",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",

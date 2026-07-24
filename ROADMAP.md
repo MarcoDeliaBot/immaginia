@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-3`, infrastruttura zero costi aggiuntivi) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-4`, topologia proprietaria consolidata) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -22,12 +22,35 @@
 > 🎬 video, 🎨 vistacreate, 🔍 feature-mining, 🛠️ skill, 📋 kanban, 🏢 business…):
 > sono solo icone tematiche. Lo stato vero è nel testo (es. "FEATURE DA FARE").
 >
-> 🆕 **21/7:** **n8n è NOSTRO** e self-hosted su `n8nprimosugoogle.com` → non è più un
-> blocco: sblocca la fabbrica template #74 e le automazioni (moderazione/ticket/legale).
+> 🆕 **Correzione 24/7:** **n8n è NOSTRO**, ma vive su una macchina Linux
+> separata in casa ed è raggiungibile da `https://n8n.primisugoogle.com/`.
+> Non è sul VPS ServerPlan e non consuma le sue risorse.
 
 ---
 
-## 🆕 DECISIONE 2026.07.24-3 — ServerPlan, nessun nuovo canone
+## 🆕 DECISIONE 2026.07.24-4 — infrastruttura reale consolidata
+
+Informazioni operative confermate da Marco e da conservare:
+
+- n8n è su una macchina Linux separata in casa:
+  `https://n8n.primisugoogle.com/`;
+- il VPS ServerPlan ospita circa 70–80 siti ma usa normalmente circa il 20%
+  della propria capacità; Immaginia deve comunque avere container, quote e
+  monitoraggio isolati per non danneggiare gli altri siti;
+- SMTP ServerPlan è già incluso nel contratto;
+- è presente un backup continuativo ServerPlan indicato come circa 1.000 GB,
+  da confermare nel pannello/contratto prima di considerarlo una garanzia;
+- Marco possiede 5 TB Google Drive: destinazione disponibile per backup
+  cifrati off-site e prove di ripristino;
+- se il carico crescerà, è accettabile un secondo server dedicato;
+- una nuova macchina domestica o un QNAP possono diventare nodo backup/worker,
+  sostituendo o affiancando l’attuale macchina n8n.
+
+Questa topologia rende realistica la beta senza nuovi canoni. n8n e il nodo
+domestico restano asincroni: un guasto della connessione di casa non deve
+bloccare login, salvataggi, export o apertura dei progetti.
+
+## DECISIONE 2026.07.24-3 — ServerPlan, nessun nuovo canone
 
 Marco ha stabilito che Immaginia non deve acquistare Vercel Pro o altro
 hosting/storage finché il VPS ServerPlan già disponibile può svolgere il
@@ -37,15 +60,16 @@ consumato; inoltre Hobby è dichiarato per uso personale/non commerciale.
 Direzione approvata e registrata:
 
 1. **Cloudflare Free** per DNS, CDN, TLS, DDoS e tunnel cifrato.
-2. **VPS ServerPlan** come origine Next.js, senza interferire con n8n.
+2. **VPS ServerPlan** come origine Next.js, isolato dagli altri siti con
+   limiti CPU/RAM/disco; n8n è su un nodo domestico separato.
 3. **SeaweedFS self-hosted** come storage S3 compatibile; R2 non è più un
    blocco e resta solo backup opzionale entro quote gratuite.
 4. **Neon come ponte**, poi PostgreSQL sul VPS con dump, restore e rollback.
 5. **GitHub Actions/GHCR** per CI e immagini pubbliche senza costi aggiuntivi.
-6. **SMTP ServerPlan** se incluso; Brevo Free come fallback.
+6. **SMTP ServerPlan incluso e confermato**; Brevo Free solo come fallback.
 7. **PWA installabile**, senza pagare gli store nella beta.
-8. Backup cifrato off-site su spazio già posseduto: un solo VPS non è un
-   backup di sé stesso.
+8. Backup cifrato off-site sui 5 TB Google Drive già posseduti, oltre al backup
+   ServerPlan da verificare; un solo VPS non è un backup di sé stesso.
 
 Nessuna migrazione viene improvvisata direttamente sul live. Prima: audit
 server, staging, prova storage, backup/restore, smoke e rollback; poi cambio DNS
@@ -648,7 +672,7 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 - Chiavi **Stripe** + webhook → pagamenti del Pro.
 - **SMTP** di casa → email (recupero password + feedback via mail).
 - ✅ già fatto: dominio **www.immaginia.com**.
-- ✅ già fatto: **n8n self-hosted NOSTRO su `n8nprimosugoogle.com`** (21/7) →
+- ✅ già fatto: **n8n self-hosted NOSTRO su `n8n.primisugoogle.com`** (21/7) →
   sblocca la fabbrica template #74 e le automazioni (moderazione, ticket, legale).
   ✅ FATTO (22/7) l'endpoint `POST /api/templates/ingest` — auth X-Admin-Key
   (per n8n) o sessione superuser, validazione dura (json parsabile, thumbnail
@@ -1446,7 +1470,7 @@ sono **leve del Pro**; Scuola/Pagine sono **carburante per feed e gig**.
 ### Fase 5 — Piattaforma → ⬜
 #39-42 Area Business (le cartelle di Fase 2 ne sono il mattone) · #53
 cronologia versioni · #36 tema scuro · Content-Planner-lite · Bulk Create
-da CSV · #74 fabbrica template n8n (✅ hosting nostro: n8nprimosugoogle.com — resta l'endpoint ingest) ·
+da CSV · #74 fabbrica template n8n (✅ hosting nostro: n8n.primisugoogle.com — resta l'endpoint ingest) ·
 **#9 VIDEO (Tappa 3)** — ⚠️ **RACCOMANDAZIONE REVISIONATA (21/7 →
 `docs/STUDIO-VIDEO-PRO.md`, confronto critico non pilotato).** OpenCut NON è
 più "la fonte principale": è un CapCut-clone virale (52k⭐) ma **immaturo** —
@@ -1640,7 +1664,7 @@ componente (arrivano con Area Business e Brand Kit) · Mostra durata (video)
 | Chiavi Stripe + webhook | Dashboard Stripe → env Vercel | Si può PAGARE il Pro (M2) | codice già pronto |
 | ~~RESEND_API_KEY~~ **SMTP di casa** | env Vercel: `SMTP_HOST`, `SMTP_PORT` (465 SSL / 587 STARTTLS), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` | Email recupero password dal TUO server (18/7: Resend non serve più) | codice pronto; consigliati SPF+DKIM sul dominio |
 | ~~Comprare immaginia.com~~ ~~collegarlo~~ → ✅✅ **FATTO — Immaginia VIVE su www.immaginia.com** (18/7). Codice aggiornato (link reset domain-aware, metadataBase, canonical). Consigliato SOLO: settare `AUTH_URL=https://www.immaginia.com` su Vercel (facoltativo: `trustHost` già copre) | — | Brand definitivo M2 raggiunto lato dominio | quando attiverai OAuth, i redirect useranno www.immaginia.com (guida pronta) |
-| ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8nprimosugoogle.com`** (21/7) | self-hosted, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | endpoint `/api/templates/ingest` ✅ FATTO (22/7); resta il workflow n8n |
+| ~~Hosting n8n~~ ✅ **FATTO — n8n NOSTRO su `n8n.primisugoogle.com`** (21/7) | macchina Linux domestica separata, nostro dominio | Fabbrica template #74 (M4) **sbloccata** + automazioni | endpoint `/api/templates/ingest` ✅ FATTO (22/7); resta il workflow n8n |
 
 ---
 

@@ -2,6 +2,22 @@
 
 Aggiornato: 24 luglio 2026.
 
+## Inventario confermato
+
+- VPS ServerPlan: ospita circa 70–80 siti e utilizza normalmente circa il 20%
+  della capacità. Prima di assegnare quote a Immaginia vanno misurati picchi,
+  disco e traffico, non soltanto la media.
+- SMTP ServerPlan: incluso nel contratto e disponibile.
+- Backup ServerPlan: Marco ritiene attivo un backup continuativo da circa
+  1.000 GB; stato, retention, posizione fisica e procedura di restore devono
+  essere confermati nel pannello/contratto.
+- Google Drive: 5 TB già posseduti, utilizzabili come destinazione off-site
+  cifrata.
+- n8n: macchina Linux separata in casa, endpoint
+  `https://n8n.primisugoogle.com/`; non gira sul VPS ServerPlan.
+- Espansione futura: secondo server dedicato, nuova macchina domestica o QNAP
+  se il carico o la quantità di dati lo richiederanno.
+
 ## Decisione
 
 Immaginia non acquisterà Vercel Pro, storage o altri servizi finché le risorse
@@ -37,8 +53,10 @@ VPS ServerPlan
   ├─ Immaginia Next.js in container
   ├─ storage S3 compatibile SeaweedFS
   ├─ PostgreSQL, dopo migrazione controllata da Neon
-  ├─ n8n già self-hosted
   └─ monitoraggio e backup
+
+Macchina Linux in casa
+  └─ n8n.primisugoogle.com (automazioni asincrone)
 ```
 
 ### Traffico e sicurezza
@@ -65,6 +83,9 @@ VPS ServerPlan
   streaming corretti.
 - Nessuna dipendenza runtime esclusiva di Vercel; Analytics Vercel viene
   sostituito dalla telemetria prodotto già costruita.
+- I container Immaginia ricevono quote iniziali conservative e vengono
+  aumentati soltanto con misure reali. Questo protegge i 70–80 siti già
+  ospitati sul VPS.
 
 ### Storage
 
@@ -92,8 +113,8 @@ come fondazione di crescita.
 
 ### Email, OAuth e mobile senza nuovi costi
 
-- SMTP ServerPlan già incluso, se il contratto fornisce una casella con SMTP,
-  è la prima scelta. Non si installa un relay “artigianale” sul VPS senza
+- SMTP ServerPlan incluso è la prima scelta confermata. Non si installa un
+  relay “artigianale” sul VPS senza
   verificare reputazione, SPF, DKIM e DMARC.
 - Fallback gratuito: Brevo Free per le email transazionali entro la sua quota.
 - OAuth Google e GitHub e Search Console non richiedono un piano a pagamento.
@@ -122,13 +143,24 @@ Piano senza nuovo canone:
 
 1. dump PostgreSQL giornaliero cifrato;
 2. snapshot manifest/metadata e versione degli oggetti;
-3. copia cifrata off-site su spazio già posseduto da Marco, per esempio Google
-   Drive, oppure entro una quota cloud realmente gratuita con limite rigido;
+3. copia cifrata off-site sui 5 TB Google Drive già posseduti;
 4. retention giornaliera/settimanale/mensile;
 5. prova di ripristino automatica, non semplice “backup riuscito”.
 
-Prima di spostare dati utenti va stabilita la destinazione off-site. Nessun
+Il backup ServerPlan da circa 1.000 GB diventa un ulteriore livello solo dopo
+aver verificato retention, isolamento dal VPS e procedura di restore. Nessun
 segreto o dump deve entrare nel repository.
+
+## Ruolo del nodo domestico e di n8n
+
+- n8n gestisce fabbrica template, moderazione, notifiche e lavori asincroni.
+- Il sito non deve chiamare il nodo domestico in modo sincrono durante login,
+  salvataggio, export o lettura dei progetti.
+- I lavori vengono scritti in una coda persistente, ritentabili e idempotenti.
+- Se Internet o la macchina di casa si fermano, la piattaforma continua a
+  funzionare e le automazioni recuperano al ripristino.
+- Una macchina più potente o un QNAP potranno diventare secondo nodo backup,
+  worker video/AI o replica, ma non sono necessari per iniziare la beta.
 
 ## Migrazione senza interruzione
 
@@ -151,9 +183,9 @@ proprietario:
 
 - accesso temporaneo e limitato SSH/Plesk al VPS;
 - accesso DNS del dominio o autorizzazione Cloudflare;
-- conferma del traffico incluso e dell’eventuale backup già compreso nel
-  contratto ServerPlan;
-- una destinazione off-site già posseduta per i backup cifrati.
+- conferma nel pannello dei circa 1.000 GB di backup ServerPlan, retention e
+  modalità di restore;
+- autorizzazione tecnica ai 5 TB Google Drive per i backup cifrati.
 
 Tutto il resto — file di deploy, container, storage, proxy, CI/CD, test,
 passaggio DNS, rollback, monitoraggio e aggiornamento roadmap — può essere
@@ -169,4 +201,3 @@ portato avanti da Codex.
 - [Limiti cache/upload Cloudflare](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
 - [SeaweedFS open source](https://github.com/seaweedfs/seaweedfs)
 - [GitHub Actions: runner pubblici gratuiti](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
-

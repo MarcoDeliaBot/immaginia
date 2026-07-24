@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-3</title>
+  <title>Immaginia · Stato 2026.07.24-4</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,7 +25,7 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-3 · aggiornata 24 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.24-4 · aggiornata 24 luglio 2026</p>
     <h1>Immaginia è salita a 8,5/10</h1>
     <p class="lead">I dieci lavori autonomi sono completati e verificati. Le idee non sono state cancellate: telemetria, ranking, affidabilità, payload, refactoring e accessibilità sono ora fondamenta misurabili per MUSA, Quest, collaborazione e app.</p>
   </header>
@@ -90,16 +90,18 @@
 
   <h2>Infrastruttura a zero costi aggiuntivi</h2>
   <div class="grid">
-    <article class="card ok"><span class="tag ok">DECISO</span><h3>ServerPlan come origine</h3><p>Il VPS già disponibile sostituirà Vercel in produzione dopo staging, smoke e rollback verificato.</p></article>
+    <article class="card ok"><span class="tag ok">DECISO</span><h3>ServerPlan come origine</h3><p>Il VPS esistente ha capacità libera dichiarata; Immaginia sarà isolata dagli altri siti con quote e monitoraggio.</p></article>
     <article class="card ok"><span class="tag ok">GRATUITO</span><h3>Cloudflare Free</h3><p>DNS, CDN, TLS, protezione DDoS e Tunnel cifrato senza esporre la porta applicativa.</p></article>
     <article class="card ok"><span class="tag ok">SELF-HOSTED</span><h3>SeaweedFS S3</h3><p>Storage oggetti sul VPS compatibile con il provider già costruito; R2 non è più un blocco.</p></article>
-    <article class="card wait"><span class="tag wait">PRIMA DEL CUTOVER</span><h3>Backup esterno</h3><p>Va scelta una destinazione cifrata già posseduta: un solo server non può essere il backup di sé stesso.</p></article>
+    <article class="card ok"><span class="tag ok">DISPONIBILE</span><h3>Backup stratificato</h3><p>Spazio off-site già posseduto e backup provider dichiarato; prima del cutover verifichiamo restore e retention.</p></article>
+    <article class="card ok"><span class="tag ok">SEPARATO</span><h3>Automazioni n8n</h3><p>n8n vive su un nodo Linux proprietario separato e resta fuori dal percorso critico del prodotto.</p></article>
+    <article class="card ok"><span class="tag ok">CONFERMATO</span><h3>SMTP incluso</h3><p>L’SMTP ServerPlan è già compreso e sarà la prima scelta per le email transazionali.</p></article>
   </div>
 
   <h2>Serve Marco solo per proprietà esterne</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">ACCESSO</span><h3>ServerPlan e DNS</h3><p>Accesso temporaneo limitato al VPS e autorizzazione Cloudflare/DNS, senza inviare segreti in chat.</p></article>
-    <article class="card key"><span class="tag key">PROPRIETÀ</span><h3>Search Console e backup</h3><p>Verifica proprietà Google e scelta di uno spazio off-site già posseduto. Gli store sono rinviati.</p></article>
+    <article class="card key"><span class="tag key">PROPRIETÀ</span><h3>Search Console e backup</h3><p>Verifica proprietà Google e autorizzazione tecnica allo spazio off-site già disponibile. Gli store sono rinviati.</p></article>
     <article class="card key"><span class="tag key">DECISIONE</span><h3>Licenza pubblica</h3><p>Scelta e validazione legale finale tra CC BY 4.0 e CC0; poi Codex implementa tutto.</p></article>
     <article class="card ok links"><span class="tag ok">GUIDA PRONTA</span><h3>Nessun codice da scrivere</h3><p>Segui <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">CONFIGURAZIONE-SERVIZI-ESTERNI.md</a>; dopo, Codex completa integrazione e verifica.</p></article>
   </div>

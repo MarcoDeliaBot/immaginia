@@ -16,17 +16,19 @@ non è stata verificata.
 
 ### Cosa fai tu
 
-1. Conferma nel contratto ServerPlan traffico incluso ed eventuale backup già
-   compreso.
+1. Conferma nel pannello/contratto il backup continuativo indicato come circa
+   1.000 GB: retention, isolamento dal VPS e procedura di restore.
 2. Crea o autorizza un accesso temporaneo SSH/Plesk con privilegi limitati al
    deploy; non inviare password o chiavi in chat.
 3. Autorizza la gestione DNS di `immaginia.com`, preferibilmente tramite un
    account Cloudflare Free intestato a te.
-4. Indica una destinazione off-site già posseduta per i backup cifrati.
+4. Autorizza i 5 TB Google Drive già posseduti come destinazione off-site per
+   i backup cifrati.
 
 ### Cosa farà Codex dopo
 
-- audit del VPS senza interrompere n8n o gli altri servizi;
+- audit del VPS senza interrompere i circa 70–80 siti presenti; n8n è su una
+  macchina Linux domestica separata;
 - staging separato, container Next.js e rollback;
 - Cloudflare Tunnel, TLS, cache e protezione origine;
 - storage S3 self-hosted SeaweedFS, già compatibile con `STORAGE_*`;
@@ -72,9 +74,9 @@ Riferimento: [OAuth web server di Google](https://developers.google.com/identity
 
 ## 3. Email SMTP
 
-Il codice preferisce il server SMTP di casa. La prima scelta è l’SMTP
-ServerPlan già incluso, se disponibile; il fallback gratuito consigliato è
-Brevo Free. Servono i dati dell’amministratore mail:
+Il codice preferisce il server SMTP di casa. La prima scelta confermata è
+l’SMTP ServerPlan già incluso; il fallback gratuito consigliato è Brevo Free.
+Servono i dati dell’amministratore mail:
 
 - `SMTP_HOST`;
 - `SMTP_PORT` (`465` SSL oppure `587` STARTTLS);
@@ -160,7 +162,7 @@ dei contenuti già pubblici.
 Non occorrono istruzioni tecniche né segreti in chat. Basta comunicare:
 
 - “Accesso ServerPlan/DNS autorizzato”;
-- “destinazione backup off-site scelta”;
+- “backup ServerPlan verificato e Google Drive autorizzato”;
 - “Google/GitHub OAuth configurato”;
 - “SMTP configurato”;
 - “Search Console verificata”;
