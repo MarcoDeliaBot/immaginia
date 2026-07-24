@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v9)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v10)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-9`, riallineamento verificato degli stati) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-10`, protocollo permanente di consegna e coda autonoma) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,48 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.24-10 — protocollo permanente e coda autonoma
+
+### Regola permanente di consegna richiesta da Marco
+
+Dopo ogni blocco di lavoro completato, chi opera sul progetto deve:
+
+1. verificare il risultato con test proporzionati al rischio e build;
+2. aggiornare `ROADMAP.md`, `CONTINUA.md`, `docs/STATO.html`, gli archivi che
+   rinviano allo stato corrente e la route pubblica `/roadmap`;
+3. aggiornare ogni passo toccato: **fatto**, **parziale** e **residuo aperto**
+   devono essere distinti, senza cancellare le idee future;
+4. incrementare e allineare la versione pubblica;
+5. eseguire il controllo di coerenza, pubblicare su `main`, attendere GitHub
+   Quality e verificare versione/revisione/health in produzione;
+6. terminare sempre la consegna con **“Cosa posso fare autonomamente”**,
+   separando chiaramente ciò che richiede credenziali, proprietà esterne,
+   decisioni legali, dati maturati nel tempo o hardware fisico.
+
+### Cosa posso fare autonomamente adesso
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Terzo refactoring Editor/Social/Admin, tipi di dominio e riduzione del debito | Nessuno: interamente nel repository |
+| 2 | Ampliare test, accessibilità, performance, resilienza e staging riproducibile | Smoke sul live e cutover VPS richiedono accesso controllato |
+| 3 | Console antifrode/moderazione, soglie, falsi positivi e adapter rate-limit distribuito | Attivazione Redis/VPS richiede accesso infrastrutturale |
+| 4 | MUSA V2: segnali visuali locali, affinità, replay, diversità e guardrail | La calibrazione vincente richiede dati beta reali nel tempo |
+| 5 | Quest V2: challenge, notifiche, attestati e premi utili | Eventuali premi esterni richiedono accordi successivi |
+| 6 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 7 | Team, ruoli progetto, Kanban, revisione e approvazioni professionali | Invio email live dipende dall’accesso SMTP già posseduto |
+| 8 | Sottotitoli Video manuali/temporizzati, SRT/VTT, burn-in e Whisper locale | Modelli cloud opzionali richiederebbero una chiave |
+| 9 | Preparazione Capacitor: progetto, deep-link, icone, splash e checklist | Firma e pubblicazione store richiedono account intestati a Marco |
+| 10 | Portfolio, critica strutturata, reputazione, disponibilità e opportunità | Pagamenti/contratti futuri richiederanno decisioni commerciali |
+| 11 | Connettori intelligenti, diagrammi/flowchart e generazione assistita | Generazione cloud avanzata può richiedere provider |
+| 12 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 13 | Voto/moderazione roadmap, notifiche e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 14 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 15 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+
+Verifica locale della release: `npm run check` verde, audit runtime
+**0 vulnerabilità**, coerenza roadmap **15/15**, build e budget verdi;
+roadmap browser mobile **8/8**.
 
 ## ✅ RELEASE 2026.07.24-9 — audit degli stati e clipboard cross-project
 

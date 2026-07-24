@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-9";
+const ROADMAP_VERSION = "2026.07.24-10";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Protocollo permanente di consegna: dopo ogni lavoro verifichiamo, riallineiamo tutte le roadmap, pubblichiamo e dichiariamo la nuova coda autonoma",
   "Audit degli stati: chiusi i falsi aperti rimasti nei blocchi storici e aggiunto un controllo automatico di coerenza fra roadmap locale e pubblica",
   "Hotfix Dashboard: la lista progetti gestisce JSON vuoto o storico non valido senza più trasformare un singolo documento in un errore generale",
   "Anteprime Admin reali: miniature private lazy nelle card, fallback dal JSON Fabric e apertura multipagina a schermo intero",
@@ -85,6 +86,21 @@ const delivered = [
   "Colori del progetto: quando scegli un colore, ti proponiamo quelli già usati nel disegno",
   "Rotellina di rotazione spostata sotto l’elemento, come Canva: più chiara e senza accavallarsi con la barra d’azione",
   "Diagnostica storage R2 nel pannello admin: prova reale (scrive, rilegge e cancella) per capire subito perché una miniatura non arriva nel bucket",
+];
+
+const autonomous = [
+  "Terzo refactoring Editor/Social/Admin, tipi di dominio e riduzione progressiva del debito tecnico",
+  "Test, accessibilità, prestazioni, resilienza e ambiente di staging riproducibile",
+  "Console antifrode e moderazione con soglie, falsi positivi e adapter per rate-limit distribuito",
+  "MUSA V2 con segnali visuali locali, affinità, replay, diversità e guardrail",
+  "Quest V2 con challenge, notifiche, attestati e premi legati a risultati reali",
+  "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
+  "Team, ruoli progetto, Kanban, revisione e approvazioni professionali",
+  "Sottotitoli Video temporizzati, SRT/VTT, burn-in e trascrizione locale",
+  "Preparazione Capacitor: deep-link, icone, splash e checklist degli store",
+  "Portfolio, critica strutturata, reputazione e opportunità professionali",
+  "Diagrammi con connettori intelligenti e strumenti pro in stile Adobe",
+  "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];
 
 const active = [
@@ -257,6 +273,39 @@ export default async function PublicRoadmapPage() {
             tone="amber"
             items={active}
           />
+        </section>
+
+        <section
+          className="py-14 sm:py-20"
+          data-testid="roadmap-autonomous"
+        >
+          <div className="max-w-3xl">
+            <p className="text-[14px] font-black uppercase tracking-[0.16em] text-sky-300">
+              Coda eseguibile
+            </p>
+            <h2 className="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
+              Cosa posso fare autonomamente
+            </h2>
+            <p className="mt-4 text-lg leading-8 text-slate-300">
+              Posso progettare, implementare, testare, documentare e pubblicare
+              questi blocchi senza fermarmi per decisioni ordinarie. Chiederò
+              Marco soltanto per credenziali o proprietà esterne, scelte legali,
+              account degli store, hardware fisico e dati che maturano nel tempo.
+            </p>
+          </div>
+          <ol className="mt-8 grid gap-3 md:grid-cols-2">
+            {autonomous.map((item, index) => (
+              <li
+                key={item}
+                className="flex gap-4 rounded-2xl border border-sky-900/70 bg-sky-950/30 p-5 text-[16px] leading-7 text-slate-200"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky-950 font-black text-sky-200">
+                  {index + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="py-14 sm:py-20">

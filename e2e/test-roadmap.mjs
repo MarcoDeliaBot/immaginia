@@ -31,8 +31,8 @@ try {
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
-      .getAttribute("data-roadmap-version")) === "2026.07.24-9",
-    "espone la versione roadmap corrente 2026.07.24-9",
+      .getAttribute("data-roadmap-version")) === "2026.07.24-10",
+    "espone la versione roadmap corrente 2026.07.24-10",
   );
   check(
     Boolean(
@@ -58,6 +58,8 @@ try {
       text.includes("Immaginia Quest V1") &&
       text.includes("Audit degli stati") &&
       text.includes("copia/incolla tra progetti") &&
+      text.includes("Cosa posso fare autonomamente") &&
+      text.includes("Terzo refactoring Editor/Social/Admin") &&
       text.includes("Roadmap alimentata dalle vostre richieste") &&
       text.includes("Sottotitoli video"),
     "i nuovi requisiti sono presenti",

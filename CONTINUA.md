@@ -6,6 +6,26 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-10 — regola permanente di consegna
+
+Marco richiede che **ogni consegna futura**, dopo verifica e prima della
+risposta finale:
+
+1. aggiorni `ROADMAP.md`, questo file, `docs/STATO.html`, gli archivi e
+   `/roadmap`;
+2. riallinei ogni passo lavorato distinguendo fatto/parziale/residuo;
+3. incrementi la versione, esegua `test:roadmap-consistency`, build e test;
+4. pubblichi su `main`, attenda Quality e controlli revisione/health live;
+5. chiuda sempre con la lista **“Cosa posso fare autonomamente”** e con il
+   confine delle sole dipendenze umane reali.
+
+Questa è una regola di progetto permanente, non una preferenza temporanea
+della conversazione. La coda autonoma canonica, ora composta da 15 blocchi, è
+nella release `2026.07.24-10` di `ROADMAP.md` e nella roadmap pubblica.
+
+Verifica locale: `npm run check` verde, audit runtime **0 vulnerabilità**,
+coerenza roadmap **15/15**, build/budget verdi e roadmap browser **8/8**.
+
 ## ✅ RELEASE 2026.07.24-9 — stati roadmap riallineati
 
 - Verifica richiesta da Marco: **copia/incolla fra progetti era già completato**

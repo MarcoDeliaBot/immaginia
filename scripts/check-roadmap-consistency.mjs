@@ -76,6 +76,13 @@ check(
     roadmap.includes("Pipeline stile Trello | ⬜"),
   "i residui realmente aperti restano preservati",
 );
+check(
+  roadmap.includes("Regola permanente di consegna richiesta da Marco") &&
+    continua.includes("regola di progetto permanente") &&
+    publicPage.includes("Cosa posso fare autonomamente") &&
+    e2e.includes("Cosa posso fare autonomamente"),
+  "protocollo di consegna e coda autonoma sono registrati ovunque",
+);
 
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
