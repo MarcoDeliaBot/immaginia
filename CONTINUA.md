@@ -10,6 +10,17 @@
 
 Due richieste nuove di Marco (24/7).
 
+### 🔑 Verifica Google Search Console (24/7, in corso — tocca a Marco)
+Marco ha aperto la verifica di `immaginia.com` e mi ha passato il token. Il DNS
+è su **Plesk** (suo hosting), non su un provider con API accessibili da qui:
+**non posso aggiungere io il record**. Scritta l'istruzione esatta in
+`docs/DNS-immaginia-com.md` § "Passo 3-bis": TXT sul dominio **radice**, valore
+completo di `google-site-verification=`, e soprattutto — se esiste già un TXT
+apex con l'SPF — **un secondo record separato, mai il testo dentro l'SPF**,
+altrimenti si rompe l'SPF e la posta comincia a finire in spam.
+Appena il dominio è verificato si sblocca il SEO tecnico (sitemap,
+indicizzazione, monitoraggio).
+
 ### ✅ Notifica ticket in `/admin` (fatta)
 - `GET /api/admin/tickets/count`: due COUNT (`aperto`, `in_lavorazione`,
   `alta` fra gli aperti). Rotta minuscola apposta: il badge la chiama ogni

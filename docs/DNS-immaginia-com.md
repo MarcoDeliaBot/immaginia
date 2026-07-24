@@ -63,6 +63,45 @@ Plesk → il dominio `immaginia.com` → riquadro **Hosting e DNS** → **DNS**
   certificato **HTTPS** (Let's Encrypt): non devi fare nulla lato SSL.
 - Prova: apri `https://immaginia.com` e `https://www.immaginia.com`.
 
+## Passo 3-bis — Verifica Google Search Console (record TXT)
+
+> Marco, 24/7. Search Console chiede di dimostrare che il dominio è tuo. Il
+> metodo **TXT sul DNS** verifica l'INTERO dominio (property "Dominio"), quindi
+> vale anche per i sottodomini: è il migliore dei metodi disponibili.
+
+In Plesk → `immaginia.com` → **Hosting e DNS** → **DNS** → **Aggiungi record**:
+
+| Campo | Valore |
+|---|---|
+| Tipo | **TXT** |
+| Nome host | `immaginia.com.` — cioè il dominio **radice** (in alcuni Plesk si lascia vuoto o `@`) |
+| Valore / Testo | `google-site-verification=Zt-tf_1e7-1zikCubcanwkHgcy2nCuHxos-fJS6Pfx4` |
+
+### Tre trappole, in ordine di quanto fanno male
+
+1. **Se esiste già un TXT sul dominio radice (tipicamente l'SPF,
+   `v=spf1 ...`), NON aggiungere il testo dentro quello.** Va creato un
+   **secondo record TXT separato**. Più TXT sullo stesso nome sono legittimi e
+   convivono; accorparli invece **rompe l'SPF e la posta comincia a finire in
+   spam**.
+2. **Il valore va copiato per intero**, compreso il pezzo
+   `google-site-verification=`. Non è un'etichetta: fa parte del testo.
+3. **Nome host = dominio radice**, non `www`. Su `www` la verifica non passa.
+
+Poi torna su Search Console e premi **VERIFICA**. Se dice che non trova il
+record, non è un errore: la propagazione può richiedere da minuti a qualche
+ora. Si controlla da riga di comando con:
+
+```bash
+nslookup -type=TXT immaginia.com
+```
+
+Quando fra le risposte compare la stringa `google-site-verification=…`, la
+verifica passerà.
+
+**MX, SPF, DKIM e autodiscover restano intoccati.** Questo è un record in più,
+non una modifica a quelli esistenti.
+
 ## Passo 4 — Dopo che il dominio è verde (tocca a me)
 
 Quando immaginia.com risponde, avvisami: aggiorno io nel codice/ambiente
