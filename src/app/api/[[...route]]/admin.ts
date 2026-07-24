@@ -42,30 +42,20 @@ import {
   attachProjectsToUsers,
   getAdminProjectCatalog,
   getAdminProjectPreview,
+  getAdminProjectThumbnail,
 } from "@/lib/server/admin-project-catalog";
-
-type AuthEnvelope = { token?: { id?: string } };
-const authUserId = (auth: unknown): string | undefined =>
-  (auth as AuthEnvelope | null)?.token?.id;
-
-const hasSetupKey = (c: any): boolean => {
-  const expected = process.env.ADMIN_SETUP_KEY?.trim();
-  const provided = c.req.header("x-admin-key")?.trim();
-  return Boolean(expected && provided && provided === expected);
-};
+import {
+  adminAuthUserId as authUserId,
+  allowAdminRead as allow,
+  allowAdminSuper as allowSuper,
+  getAdminAuth as authOf,
+  getAdminRole as roleOf,
+  hasAdminSetupKey as hasSetupKey,
+  type AdminVariables,
+} from "@/lib/server/admin-auth";
 
 // Identità dalla cache del middleware (catturata a body intatto). Il
 // fallback diretto resta per sicurezza, ma senza mai propagare l'eccezione.
-const authOf = async (c: any) => {
-  const cached = c.get("authUser");
-  if (cached !== undefined) return cached;
-  try {
-    return await getAuthUser(c);
-  } catch {
-    return null;
-  }
-};
-
 // Colonna "readAt" dei feedback (letti/da leggere) — assicurata LAZY perché
 // la /migrate richiede la chiave, che in produzione può non essere
 // configurata. Idempotente, una volta per processo.
@@ -81,35 +71,7 @@ const ensureFeedbackRead = async () => {
 };
 
 // ruolo dell'utente in sessione (null se non loggato / colonna assente)
-const roleOf = async (c: any): Promise<string | null> => {
-  try {
-    const auth = await authOf(c);
-    const id = authUserId(auth);
-    if (!id) return null;
-    const r: any = await db.execute(
-      sql`SELECT "role" FROM "user" WHERE "id" = ${id} LIMIT 1`,
-    );
-    const rows = (r?.rows ?? r ?? []) as { role?: string }[];
-    return rows[0]?.role ?? null;
-  } catch {
-    return null;
-  }
-};
-
-// può LEGGERE il pannello: chiave, admin o superuser
-const allow = async (c: any): Promise<boolean> => {
-  if (hasSetupKey(c)) return true;
-  const role = await roleOf(c);
-  return role === "admin" || role === "superuser";
-};
-
-// può CAMBIARE i ruoli: chiave o superuser (un admin semplice no)
-const allowSuper = async (c: any): Promise<boolean> => {
-  if (hasSetupKey(c)) return true;
-  return (await roleOf(c)) === "superuser";
-};
-
-const app = new Hono()
+const app = new Hono<{ Variables: AdminVariables }>()
   // ── IDENTITÀ CATTURATA SUBITO, a body ancora intatto (fix 22/7).
   // Bug trovato: getAuthUser RICOSTRUISCE la Request; su una POST il cui
   // body è già stato consumato da zValidator("json") il runtime lancia
@@ -937,6 +899,27 @@ const app = new Hono()
     const project = await getAdminProjectPreview(id);
     if (!project) return c.json({ error: "not-found" }, 404);
     return c.json({ ok: true, project });
+  })
+  .get("/projects/:id/thumbnail", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const id = c.req.param("id");
+    if (!id || id.length > 100) return c.json({ error: "invalid-id" }, 400);
+    const thumbnail = await getAdminProjectThumbnail(id);
+    if (!thumbnail) return c.json({ error: "not-found" }, 404);
+    if (/^https?:\/\//i.test(thumbnail)) return c.redirect(thumbnail, 302);
+    if (thumbnail.startsWith("/")) {
+      return c.redirect(new URL(thumbnail, c.req.url).toString(), 302);
+    }
+    const match = thumbnail.match(
+      /^data:(image\/[a-zA-Z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/,
+    );
+    if (!match) return c.json({ error: "invalid-thumbnail" }, 422);
+    return new Response(Buffer.from(match[2].replace(/\s/g, ""), "base64"), {
+      headers: {
+        "Content-Type": match[1],
+        "Cache-Control": "private, max-age=300",
+      },
+    });
   })
   // ── ANALITICA (19/7): una rotta, 4 sezioni. SQL raw, try/catch per
   // blocco: se una colonna/tabella manca torna vuoto, il resto arriva. ──

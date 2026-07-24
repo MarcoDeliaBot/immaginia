@@ -23,17 +23,17 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Immaginia — Design magic, made simple",
+  title: "Immaginia — Create, publish and grow",
   description:
-    "Everything Canva charges you for. Free. Graphic editor + pro photo retouching + AI. Made in Italy.",
+    "A complete creative studio with professional editing, AI tools and community. Every feature is free during the open beta.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
     siteName: "Immaginia",
-    title: "Immaginia — Design magic, made simple",
+    title: "Immaginia — Create, publish and grow",
     description:
-      "Everything Canva charges you for. Free. Graphic editor + pro photo retouching + AI. Made in Italy.",
+      "A complete creative studio with professional editing, AI tools and community. Every feature is free during the open beta.",
     // Anteprima social BRAND (Marco 22/7): senza og:image WhatsApp&co.
     // ripiegavano sull'icona residua del template di partenza.
     images: [
@@ -41,15 +41,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Immaginia — Everything Canva charges you for. Free.",
+        alt: "Immaginia — Create, publish and grow during the open beta.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Immaginia — Design magic, made simple",
+    title: "Immaginia — Create, publish and grow",
     description:
-      "Everything Canva charges you for. Free. Graphic editor + pro photo retouching + AI. Made in Italy.",
+      "A complete creative studio with professional editing, AI tools and community. Every feature is free during the open beta.",
     images: ["/og.png"],
   },
   // PWA (#49): installabile su desktop e telefono

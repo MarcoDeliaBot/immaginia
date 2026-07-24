@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { ensureProductAnalyticsTables } from "@/db/ensure-product-tables";
+import { getRankingReplay } from "@/lib/server/ranking-replay";
 
 const rows = async (query: ReturnType<typeof sql>): Promise<unknown[]> => {
   const result = await db.execute(query);
@@ -11,7 +12,7 @@ const rows = async (query: ReturnType<typeof sql>): Promise<unknown[]> => {
 
 export const getProductKpis = async () => {
   await ensureProductAnalyticsTables();
-  const [metrics, daily, events, ranking] = await Promise.all([
+  const [metrics, daily, events, ranking, replay] = await Promise.all([
     rows(sql`
       WITH identities AS (
         SELECT COALESCE("userId", 'anon:' || "anonymousId") AS "who",
@@ -110,6 +111,7 @@ export const getProductKpis = async () => {
         )
       GROUP BY 1 ORDER BY "impressions" DESC
     `),
+    getRankingReplay(),
   ]);
   return {
     ok: true,
@@ -117,5 +119,6 @@ export const getProductKpis = async () => {
     daily,
     events,
     ranking,
+    replay,
   };
 };

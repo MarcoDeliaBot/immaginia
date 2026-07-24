@@ -40,6 +40,7 @@ import {
   AdminProjectPreview,
   type AdminPreviewTarget,
 } from "./admin-project-preview";
+import { AdminProjectThumbnail } from "./admin-project-thumbnail";
 
 const KEY_STORAGE = "immaginia.adminKey";
 
@@ -188,6 +189,17 @@ interface ProductDetail {
     comments: number;
     remixes: number;
   }[];
+  replay: {
+    generatedAt: string;
+    sampleSize: number;
+    overlapTop10: number;
+    suspiciousSignals: {
+      selfLikes: number;
+      freshAccountLikes: number;
+    };
+    beautyTop: { id: string; title: string; author: string; score: number }[];
+    musaTop: { id: string; title: string; author: string; score: number }[];
+  };
 }
 
 
@@ -292,10 +304,12 @@ const AdminProjectList = ({
   projects,
   testId,
   onPreview,
+  adminKey,
 }: {
   projects: AdminProject[];
   testId: string;
   onPreview: (project: AdminProject) => void;
+  adminKey: string;
 }) => {
   if (!projects.length) {
     return (
@@ -321,22 +335,32 @@ const AdminProjectList = ({
               document.documentElement.requestFullscreen?.().catch(() => {});
               onPreview(project);
             }}
-            className="group/project w-full px-4 py-3 text-left transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+            className="group/project w-full text-left transition hover:bg-violet-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
           >
-            <div className="flex items-start justify-between gap-3">
-              <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
-                {project.name}
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-muted-foreground group-hover/project:text-primary">
-                <Maximize2 className="size-3.5" />
-                {formatName(project.width, project.height)}
-              </span>
-            </div>
-            <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
-              <span>Aggiornato {fmtDate(project.updatedAt)}</span>
-              <span className="font-mono" title={project.id}>
-                ID {project.id.slice(0, 8)}
-              </span>
+            <AdminProjectThumbnail
+              id={project.id}
+              name={project.name}
+              width={project.width}
+              height={project.height}
+              updatedAt={project.updatedAt}
+              adminKey={adminKey}
+            />
+            <div className="px-4 py-3">
+              <div className="flex items-start justify-between gap-3">
+                <span className="min-w-0 truncate font-medium text-slate-900" title={project.name}>
+                  {project.name}
+                </span>
+                <span className="inline-flex shrink-0 items-center gap-1 text-[12px] text-muted-foreground group-hover/project:text-primary">
+                  <Maximize2 className="size-3.5" />
+                  {formatName(project.width, project.height)}
+                </span>
+              </div>
+              <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted-foreground">
+                <span>Aggiornato {fmtDate(project.updatedAt)}</span>
+                <span className="font-mono" title={project.id}>
+                  ID {project.id.slice(0, 8)}
+                </span>
+              </div>
             </div>
           </button>
         </li>
@@ -994,6 +1018,7 @@ const AdminPage = () => {
                                             projects={u.projectList ?? []}
                                             testId={`admin-user-project-list-${u.id}`}
                                             onPreview={setPreviewProject}
+                                            adminKey={key}
                                           />
                                         </td>
                                       </tr>
@@ -1097,6 +1122,7 @@ const AdminPage = () => {
                                         projects={owner.projects}
                                         testId={`admin-project-owner-list-${owner.id}`}
                                         onPreview={setPreviewProject}
+                                        adminKey={key}
                                       />
                                     </div>
                                   )}
@@ -1279,6 +1305,44 @@ const AdminPage = () => {
                               </tbody>
                             </table>
                           </div>
+                        </div>
+                      </div>
+                      <div data-testid="ranking-replay" className="rounded-2xl border bg-slate-50 p-5">
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div>
+                            <h3 className="text-[17px] font-semibold text-slate-900">
+                              Replay ranking: Beauty vs MUSA V1
+                            </h3>
+                            <p className="mt-1 text-[14px] text-muted-foreground">
+                              {d.replay.sampleSize} design analizzati · sovrapposizione top 10:{" "}
+                              {d.replay.overlapTop10}/10
+                            </p>
+                          </div>
+                          <div className="rounded-xl border bg-white px-3 py-2 text-[13px] text-slate-700">
+                            Segnali esclusi/ridotti: {d.replay.suspiciousSignals.selfLikes} self-like,{" "}
+                            {d.replay.suspiciousSignals.freshAccountLikes} da account &lt;24h
+                          </div>
+                        </div>
+                        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                          {[
+                            ["beauty-v1.0", d.replay.beautyTop],
+                            ["musa-v1.0", d.replay.musaTop],
+                          ].map(([label, rows]) => (
+                            <div key={label as string} className="rounded-xl border bg-white p-4">
+                              <h4 className="mb-2 text-[15px] font-semibold text-slate-900">
+                                {label as string}
+                              </h4>
+                              <ol className="space-y-1.5">
+                                {(rows as ProductDetail["replay"]["beautyTop"]).slice(0, 5).map((row, index) => (
+                                  <li key={row.id} className="flex items-center gap-2 text-[14px]">
+                                    <span className="w-5 tabular-nums text-muted-foreground">{index + 1}</span>
+                                    <span className="min-w-0 flex-1 truncate font-medium">{row.title}</span>
+                                    <span className="truncate text-[13px] text-muted-foreground">{row.author}</span>
+                                  </li>
+                                ))}
+                              </ol>
+                            </div>
+                          ))}
                         </div>
                       </div>
                     </>

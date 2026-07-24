@@ -27,25 +27,31 @@ const count = (pattern) => source.match(pattern)?.length ?? 0;
 const lines = (relativePath) =>
   readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
 
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 290);
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 287);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
-check("disabilitazioni ESLint", count(/eslint-disable/g), 48);
+check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  3_725,
+  3_587,
+  " righe",
+);
+check(
+  "dimensione properties-panel.tsx",
+  lines("src/features/editor/components/properties-panel.tsx"),
+  1_178,
   " righe",
 );
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_750,
+  1_733,
   " righe",
 );
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_500,
+  1_476,
   " righe",
 );
 

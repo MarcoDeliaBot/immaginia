@@ -31,6 +31,15 @@ export const getAdminProjectPreview = async (id: string) => {
   return rows[0] ?? null;
 };
 
+export const getAdminProjectThumbnail = async (id: string) => {
+  const rows = await db
+    .select({ thumbnailUrl: projects.thumbnailUrl })
+    .from(projects)
+    .where(eq(projects.id, id))
+    .limit(1);
+  return rows[0]?.thumbnailUrl?.trim() || null;
+};
+
 export const getAdminProjectCatalog = async (): Promise<AdminProjectCatalogRow[]> => {
   try {
     const result = await db.execute(sql`

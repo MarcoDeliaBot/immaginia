@@ -15,6 +15,35 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const templateCalls = [];
+await page.route("**/api/quest", (route) =>
+  route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      quest: {
+        xp: 120,
+        level: { name: "quest.level.explorer", xp: 100 },
+        nextLevel: { name: "quest.level.creator", xp: 250 },
+        next: {
+          id: "quest.projects.10",
+          progress: 8,
+          target: 10,
+          ratio: 0.8,
+        },
+        paths: [
+          { path: "create", achieved: 2, total: 9, xp: 75 },
+          { path: "explore", achieved: 1, total: 10, xp: 25 },
+          { path: "contribute", achieved: 1, total: 10, xp: 20 },
+          { path: "work", achieved: 0, total: 8, xp: 0 },
+        ],
+        achievements: [
+          { id: "quest.projects.1", path: "create", achieved: true, progress: 8, target: 1 },
+          { id: "quest.projects.10", path: "create", achieved: false, progress: 8, target: 10 },
+        ],
+      },
+    }),
+  }),
+);
 await page.route("**/api/admin/templates/*", async (route) => {
   templateCalls.push(route.request().method());
   await route.fulfill({
@@ -32,6 +61,14 @@ const card = page.locator('[data-testid="project-card"]', {
   hasText: "Deck lavoro ibrido",
 });
 await card.waitFor({ state: "visible", timeout: 30_000 });
+await page.locator('[data-testid="quest-panel"]').waitFor({
+  state: "visible",
+  timeout: 10_000,
+});
+check(
+  (await page.locator('[data-testid="quest-panel"]').textContent())?.includes("120 XP"),
+  "Immaginia Quest mostra livello, XP, percorsi e prossimo traguardo verificabile",
+);
 check(
   /8/.test((await card.locator('[data-testid="pages-badge"]').textContent()) || ""),
   "la card dichiara le 8 pagine",

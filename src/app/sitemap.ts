@@ -4,6 +4,10 @@ import {
   CATEGORIES,
   getAllTemplates,
 } from "@/features/templates/catalog";
+import {
+  LANDING_LOCALE_CODES,
+  landingLanguageAlternates,
+} from "@/lib/landing-locales";
 
 // Rigenerata ogni ora (ISR): così i template nuovi entrano nella sitemap.
 export const revalidate = 3600;
@@ -14,7 +18,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticPages: MetadataRoute.Sitemap = [
-    { url: `${SITE}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
+    ...LANDING_LOCALE_CODES.map((locale) => ({
+      url: `${SITE}/${locale}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: locale === "en_us" ? 1 : 0.9,
+      alternates: {
+        languages: Object.fromEntries(
+          Object.entries(landingLanguageAlternates).map(([language, path]) => [
+            language,
+            `${SITE}${path}`,
+          ]),
+        ),
+      },
+    })),
     { url: `${SITE}/modelli`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE}/gallery`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },

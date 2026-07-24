@@ -1,4 +1,6 @@
 export const RANKING_VERSION = "beauty-v1.0";
+export const MUSA_RANKING_VERSION = "musa-v1.0";
+export const RANKING_EXPERIMENT_ID = "musa-v1-launch";
 
 export const PRODUCT_EVENT_NAMES = [
   "app_open",

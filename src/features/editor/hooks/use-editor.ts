@@ -21,7 +21,6 @@ import {
   ImageAdjust,
   DEFAULT_ADJUST,
   WatermarkConfig,
-  SvgImportResult,
 } from "@/features/editor/types";
 import { useHistory } from "@/features/editor/hooks/use-history";
 import {
@@ -110,6 +109,7 @@ import {
   type AlignDir,
 } from "@/features/editor/utils/align-distribute";
 import { createExporters } from "@/features/editor/utils/editor-exporters";
+import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -165,150 +165,6 @@ const buildEditor = ({
   // Import SVG rinforzato ([A13]): PRE-INCORPORA in base64 le immagini con URL
   // esterni (così non spariscono, non tainano la tela), ATTENDE il load prima
   // di salvare e RIPORTA quante immagini esterne non si sono potute incorporare.
-  const importSvgAsLayers = async (svgText: string): Promise<SvgImportResult> => {
-    const { inlineSvgImages } = await import(
-      "@/features/editor/utils/svg-inline"
-    );
-    const { svg, inlined, hrefs } = await inlineSvgImages(svgText);
-    return new Promise((resolve) => {
-      fabric.loadSVGFromString(svg, async (objects) => {
-        const objs = (objects || []).filter(Boolean);
-        if (!objs.length) return resolve({ imported: 0, inlined, failed: 0 });
-        const ws = getWorkspace();
-        const baseLeft = (ws?.left ?? 0) + 40;
-        const baseTop = (ws?.top ?? 0) + 40;
-        // bbox complessivo per riposizionare il gruppo sul foglio
-        let minX = Infinity, minY = Infinity;
-        objs.forEach((o) => {
-          minX = Math.min(minX, o.left ?? 0);
-          minY = Math.min(minY, o.top ?? 0);
-        });
-        objs.forEach((o) => {
-          o.set({
-            left: (o.left ?? 0) - minX + baseLeft,
-            top: (o.top ?? 0) - minY + baseTop,
-          });
-          o.setCoords();
-          canvas.add(o);
-        });
-        // RI-IDRATA le immagini: il parser SVG di fabric crea gli oggetti
-        // immagine ma lascia l'elemento (e quindi il `src` salvato) VUOTO →
-        // l'immagine sparirebbe al ricaricamento. Ricarichiamo ogni immagine
-        // dal suo href finale (data URL dopo l'inline), conservando la
-        // geometria SVG. Attendiamo tutto PRIMA di salvare.
-        const imageObjs = objs.filter((o) => o.type === "image") as fabric.Image[];
-        let failedLoads = 0;
-        await Promise.all(
-          imageObjs.map(
-            (o, i) =>
-              new Promise<void>((res) => {
-                const href = hrefs[i];
-                if (!href) {
-                  res();
-                  return;
-                }
-                const geom = {
-                  width: o.width,
-                  height: o.height,
-                  scaleX: o.scaleX,
-                  scaleY: o.scaleY,
-                };
-                let settled = false;
-                const done = (ok: boolean) => {
-                  if (settled) return;
-                  settled = true;
-                  if (!ok) failedLoads += 1;
-                  res();
-                };
-                // guardia anti-blocco se l'immagine non carica mai
-                const timer = setTimeout(() => done(false), 8000);
-                o.setSrc(
-                  href,
-                  () => {
-                    clearTimeout(timer);
-                    // ripristina la dimensione voluta dall'SVG (setSrc la
-                    // riporterebbe alla dimensione naturale dell'immagine)
-                    o.set(geom);
-                    o.setCoords();
-                    done(Boolean((o as unknown as { _element?: unknown })._element));
-                  },
-                  { crossOrigin: "anonymous" },
-                );
-              }),
-          ),
-        );
-        canvas.discardActiveObject();
-        canvas.requestRenderAll();
-        save();
-        // `failedLoads` è l'esito autorevole (dopo aver PROVATO a caricare ogni
-        // immagine): niente doppi conteggi con l'inline.
-        resolve({ imported: objs.length, inlined, failed: failedLoads });
-      });
-    });
-  };
-
-  // IMPORTA PSD COME LIVELLI RASTER SEPARATI. Il parser pesante e caricato
-  // solo quando serve; posizione, ordine, opacita, visibilita, nome e i blend
-  // mode supportati dal browser restano distinti. L'intero import e un unico
-  // passo di undo, anche quando il PSD contiene centinaia di oggetti.
-  const importPsdAsLayers = async (buffer: ArrayBuffer) => {
-    const { parsePsdForCanvas } = await import(
-      "@/features/editor/utils/psd-import"
-    );
-    const parsed = await parsePsdForCanvas(buffer);
-    const workspace = getWorkspace() as fabric.Rect | undefined;
-    if (!workspace?.width || !workspace?.height) {
-      return { imported: 0, skipped: parsed.layers.length + parsed.skipped };
-    }
-
-    const scale = Math.min(
-      workspace.width / parsed.width,
-      workspace.height / parsed.height,
-    );
-    const baseLeft =
-      (workspace.left ?? 0) + (workspace.width - parsed.width * scale) / 2;
-    const baseTop =
-      (workspace.top ?? 0) + (workspace.height - parsed.height * scale) / 2;
-    const imported = parsed.layers.map((layer) => {
-      const image = new fabric.Image(layer.canvas, {
-        left: baseLeft + layer.left * scale,
-        top: baseTop + layer.top * scale,
-        originX: "left",
-        originY: "top",
-        scaleX: scale,
-        scaleY: scale,
-        opacity: layer.opacity,
-        visible: layer.visible,
-        globalCompositeOperation: layer.composite,
-      });
-      (image as any).label = layer.label;
-      return image;
-    });
-
-    const previousSkip = skipSave.current;
-    const previousTransition = pageTransitionRef.current;
-    skipSave.current = true;
-    pageTransitionRef.current = true;
-    try {
-      imported.forEach((image) => canvas.add(image));
-    } finally {
-      skipSave.current = previousSkip;
-      pageTransitionRef.current = previousTransition;
-    }
-
-    const selectable = imported.filter((image) => image.visible !== false);
-    canvas.discardActiveObject();
-    if (selectable.length > 1) {
-      canvas.setActiveObject(new fabric.ActiveSelection(selectable, { canvas }));
-    } else if (selectable.length === 1) {
-      canvas.setActiveObject(selectable[0]);
-    }
-    canvas.requestRenderAll();
-    save();
-    logClientActivity("import.psd", undefined, `${imported.length} layers`);
-    return { imported: imported.length, skipped: parsed.skipped };
-  };
-
   // COPIA/INCOLLA STILE (menu destro V2): pennello formato. Copia aspetto
   // (fill anche gradiente, bordo, opacità, tipografia) e lo applica alla
   // selezione. Clipboard sullo window (sopravvive ai re-render).
@@ -636,6 +492,14 @@ const buildEditor = ({
     .getObjects()
     .find((object) => object.name === "clip");
   };
+
+  const { importSvgAsLayers, importPsdAsLayers } = createLayerImporters({
+    canvas,
+    getWorkspace,
+    save,
+    skipSave,
+    pageTransitionRef,
+  });
 
   // Funzioni di export estratte in utils/editor-exporters.ts (Marco 23/7).
   // Definite qui, dopo getWorkspace, con le dipendenze esplicite iniettate.

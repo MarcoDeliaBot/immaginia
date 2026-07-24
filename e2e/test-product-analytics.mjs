@@ -46,13 +46,14 @@ await page.route("**/api/social/explore**", async (route) => {
           liked: false,
           authorName: "Ada",
           authorHandle: "ada",
-          rankingVersion: "beauty-v1.0",
+          rankingVersion: "musa-v1.0",
           rankingPosition: 1,
           rankingScore: 12.45,
           feedRequestId: "feed-e2e",
         },
       ],
       nextPage: null,
+      experiment: { id: "musa-v1-launch", variant: "musa" },
     }),
   });
 });
@@ -75,9 +76,11 @@ const impression = analyticsBatches.find(
 );
 check(!!impression, "l'impressione visibile viene misurata");
 check(
-  impression?.rankingVersion === "beauty-v1.0" &&
-    impression?.position === 1,
-  "versione e posizione del ranking accompagnano l'impressione",
+  impression?.rankingVersion === "musa-v1.0" &&
+    impression?.position === 1 &&
+    impression?.properties?.experimentId === "musa-v1-launch" &&
+    impression?.properties?.rankingVariant === "musa",
+  "MUSA V1, variante A/B e posizione accompagnano l'impressione",
 );
 
 await page

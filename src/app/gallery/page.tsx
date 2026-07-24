@@ -90,7 +90,14 @@ export default function GalleryPage() {
           return;
         }
         const json = await res.json();
-        const data: PublicDesign[] = json?.data ?? [];
+        const experiment = json?.experiment;
+        const data: PublicDesign[] = (json?.data ?? []).map(
+          (design: PublicDesign) => ({
+            ...design,
+            experimentId: experiment?.id,
+            rankingVariant: experiment?.variant,
+          }),
+        );
         setDesigns((cur) => (p === 1 ? data : [...cur, ...data]));
         setNextPage(json?.nextPage ?? null);
       } catch {

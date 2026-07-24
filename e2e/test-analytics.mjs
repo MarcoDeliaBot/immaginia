@@ -40,6 +40,11 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 const page = await browser.newPage({ viewport: { width: 1500, height: 1100 } });
 const analyticsCalls = [];
 const previewCalls = [];
+const thumbnailCalls = [];
+const pixelPng = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+  "base64",
+);
 
 await page.route("**/api/admin/**", (route) => {
   const url = new URL(route.request().url());
@@ -54,6 +59,21 @@ await page.route("**/api/admin/**", (route) => {
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [] }) });
   if (p.endsWith("/activity"))
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [] }) });
+  if (/\/projects\/[^/]+\/thumbnail$/.test(p)) {
+    thumbnailCalls.push(p);
+    if (p.endsWith("/p2/thumbnail")) {
+      return route.fulfill({
+        status: 404,
+        contentType: "application/json",
+        body: JSON.stringify({ error: "not-found" }),
+      });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "image/png",
+      body: pixelPng,
+    });
+  }
   if (/\/projects\/[^/]+\/preview$/.test(p)) {
     previewCalls.push(p);
     return route.fulfill({
@@ -122,15 +142,24 @@ check(await page.locator('[data-testid="detail-users"] [data-testid="day-bars"]'
 check(usersTxt.includes("—"), "utente senza data → trattino (fallback pre-migrazione)");
 await page.click('[data-testid="admin-user-project-toggle-u1"]');
 await page.waitForSelector('[data-testid="admin-user-project-list-u1"]');
+await page.waitForSelector('[data-testid="admin-project-thumbnail-p1"] img', { timeout: 8000 });
+await page.waitForSelector('[data-testid="admin-project-thumbnail-p2"] img', { timeout: 15000 });
 const userProjectsTxt = await page.textContent('[data-testid="admin-user-projects-u1"]');
 check(userProjectsTxt.includes("Post estate") && userProjectsTxt.includes("Presentazione clienti"), "il conteggio utente apre l’elenco dei suoi progetti");
 check(!userProjectsTxt.includes("Story amico"), "l’elenco utente non mescola i progetti di altri proprietari");
-check(previewCalls.length === 0, "il JSON completo non viene scaricato prima del clic");
+check(thumbnailCalls.length >= 2, "le card caricano anteprime visuali private");
+check(
+  previewCalls.length === 1 && previewCalls[0].endsWith("/p2/preview"),
+  "se manca la miniatura, la card ricostruisce davvero la preview dal JSON",
+);
 await page.click('[data-testid="admin-project-open-p1"]');
 await page.waitForSelector('[data-testid="admin-project-preview-image"]', { timeout: 15000 });
 const previewTxt = await page.textContent('[data-testid="admin-project-preview"]');
 check(previewTxt.includes("Post estate") && previewTxt.includes("Marco D'Elia"), "clic sul progetto apre l’anteprima a schermo intero con proprietario");
-check(previewCalls.length === 1, "il JSON completo viene richiesto una sola volta e solo all’apertura");
+check(
+  previewCalls.length === 2 && previewCalls.at(-1).endsWith("/p1/preview"),
+  "l’apertura richiede il JSON completo del solo progetto selezionato",
+);
 check((await page.getAttribute('[data-testid="admin-project-preview-image"]', "alt"))?.includes("pagina 1"), "la prima pagina è renderizzata dal JSON reale");
 await page.click('[data-testid="admin-project-preview-next"]');
 await page.waitForSelector('[data-testid="admin-project-preview-image"][alt*="pagina 2"]', { timeout: 15000 });

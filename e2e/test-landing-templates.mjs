@@ -14,11 +14,16 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-const response = await page.goto("http://localhost:3000/", {
+const response = await page.goto("http://localhost:3000/it_it", {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
 check(response?.status() === 200, "la landing pubblica risponde");
+check(
+  (await page.locator('link[rel="alternate"][hreflang="en-US"]').count()) === 1 &&
+    (await page.locator('link[rel="alternate"][hreflang="pt-PT"]').count()) === 1,
+  "metadata hreflang collega i mercati locali",
+);
 
 const section = page.locator("#template");
 await section.waitFor({ state: "visible", timeout: 20_000 });
@@ -71,6 +76,33 @@ await section.scrollIntoViewIfNeeded();
 await page.waitForTimeout(600);
 await section.screenshot({ path: screenshotPath });
 console.log(`  · tavola controllo visivo: ${screenshotPath}`);
+
+for (const locale of [
+  ["en_us", "en-US", "Create professional"],
+  ["pt_pt", "pt-PT", "Cria designs"],
+  ["ru_ru", "ru-RU", "Создавайте"],
+]) {
+  await page.goto(`http://localhost:3000/${locale[0]}`, {
+    waitUntil: "domcontentloaded",
+  });
+  check(
+    (await page.locator(`[lang="${locale[1]}"]`).count()) === 1 &&
+      ((await page.locator("body").textContent()) || "").includes(locale[2]),
+    `${locale[0]} espone lingua e contenuto editoriale locale`,
+  );
+}
+
+const localePage = await browser.newPage({
+  extraHTTPHeaders: { "Accept-Language": "pt-PT,pt;q=0.9,en;q=0.8" },
+});
+await localePage.goto("http://localhost:3000/", {
+  waitUntil: "domcontentloaded",
+});
+check(
+  new URL(localePage.url()).pathname === "/pt_pt",
+  "la root ospite rileva la lingua e usa l’inglese solo come fallback",
+);
+await localePage.close();
 
 await browser.close();
 if (failures.length) {

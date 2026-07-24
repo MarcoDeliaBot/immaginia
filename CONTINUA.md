@@ -6,6 +6,71 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-7 — quattro blocchi autonomi completati
+
+### Anteprime Admin finalmente visibili
+
+- `GET /api/admin/projects/:id/thumbnail` serve la miniatura privata soltanto
+  ad admin/superuser/chiave Admin.
+- `AdminProjectThumbnail` carica soltanto le card vicine al viewport. Se la
+  miniatura manca o non è valida, usa `/preview` e renderizza la prima pagina
+  dal JSON Fabric.
+- Il clic apre l’overlay multipagina già esistente e richiede fullscreen.
+- E2E Admin **27/27**: verifica sia miniatura presente sia fallback da JSON,
+  apertura, pagina 1/2, frecce, chiusura e isolamento dei proprietari.
+
+### Refactoring e debito bloccato
+
+- `editor-layer-importers.ts` contiene import SVG/PSD prima interni a
+  `use-editor.ts`.
+- `properties/property-sections.tsx` contiene sezioni comprimibili, campi
+  numerici, bordo, regolazioni e preview FX prima interne a Properties.
+- Misure: `use-editor` **3.723→3.587**, Properties **1.579→1.178**,
+  `as any` **290→287**, eslint-disable **48→46**, `@ts-ignore` resta **0**.
+- `check-quality-budgets.mjs` blocca regressioni su tutti questi valori e
+  anche su Social **1.733** e Admin **1.476** righe.
+
+### Integrità, MUSA e A/B
+
+- `social-integrity.ts`: limiti per identità su like/follow/commento/remix/
+  segnalazione; doppioni commento normalizzati NFKC e confrontati sulle ultime
+  24 ore.
+- Ranking: self-like peso zero; account sotto 24 ore peso 0,25; remix e
+  commenti conteggiati per persone distinte, senza l’autore.
+- `musa-v1.0` è assegnato stabilmente contro `beauty-v1.0`; la risposta feed
+  espone esperimento/variante e le impression salvano entrambi.
+- Admin Prodotto mostra il replay comparativo top 10, sovrapposizione e segnali
+  sospetti. MUSA V1 usa segnali esistenti e verificabili; qualità canvas e
+  embedding sono esplicitamente MUSA V2.
+
+### Immaginia Quest V1
+
+- 37 traguardi, 7 livelli e 4 percorsi: Crea, Esplora, Contribuisci, Lavora.
+- `/api/quest` calcola tutte le metriche dal database per l’utente autenticato.
+- Dashboard: XP, livello, progresso, prossimo obiettivo e Sala dei Trofei.
+- 55 chiavi Quest aggiunte a tutti i 32 dizionari (inglese fallback, italiano
+  tradotto).
+
+### Root e homepage locali
+
+- `/` autenticata → `/dashboard`.
+- Ospite → `/en_us`, `/it_it`, `/pt_pt` o `/ru_ru` da cookie/preferenza e
+  `Accept-Language`; ogni lingua non supportata va in inglese.
+- Le quattro route hanno canonical, hreflang, `x-default`, OpenGraph e sitemap.
+- Il nucleo editoriale (nav, hero, template, beta e chiusura) è locale e non
+  mostra piani a pagamento: tutte le funzioni sono disponibili durante la beta.
+- Resta in roadmap la traduzione editoriale completa delle sezioni lunghe e,
+  dopo, arabo/RTL e CJK.
+
+### Verifiche pertinenti
+
+Unit **11/11**, coverage ranking 100% righe; Admin **27/27**; landing/locali
+**14/14**; Dashboard/Quest **13/13**; Properties **11/11**; PSD **19/19**;
+SVG **10/10**; FX **35/35**; telemetria MUSA A/B, ricerca/classifica social e
+roadmap pubblica **8/8**, tutti senza retry/flaky. Per la revisione distribuita
+fanno fede GitHub Quality e `data-revision`/health della roadmap pubblica,
+controllati nel passaggio di consegna.
+
 ## ✅ ANTEPRIMA ADMIN A SCHERMO INTERO — release 2026.07.24-6
 
 Da `/admin`, dopo aver aperto i progetti di un proprietario, ogni riga è ora
@@ -128,11 +193,12 @@ Questa è la verità corrente e prevale sui blocchi storici successivi.
 ### Prossima coda autonoma
 
 1. DB di staging e smoke produzione non mutanti.
-2. Nuovo split editor/Properties e altra riduzione `as any`/lint disable.
-3. Anti-spam, replay e sperimentazione A/B del ranking.
-4. MUSA V1 e Immaginia Quest.
-5. Root autenticata→Dashboard e homepage locali/SEO/hreflang.
-6. Arabo/RTL e CJK.
+2. Terzo split Editor/Social/Admin e tipi di dominio al posto degli altri
+   `as any`.
+3. Rate-limit distribuito e console antifrode/moderazione.
+4. MUSA V2 e calibrazione A/B con dati beta reali.
+5. Quest V2 con challenge, attestati e notifiche.
+6. Traduzione completa delle quattro homepage, poi arabo/RTL e CJK.
 7. Kanban professionale e approvazioni.
 8. Sottotitoli Video.
 9. Preparazione Capacitor/deep-link/store.
@@ -151,11 +217,10 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 ### Aggiornamento documentazione/pubblico
 
 `ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-6**. La release
-applicativa precedente resta verificata con Quality verde, health/database
-`ok` e ranking `beauty-v1.0`; la nuova revisione cambia la strategia
-infrastrutturale, non il funzionamento del prodotto. Lo storage live resta
-disattivo fino al passaggio controllato a SeaweedFS sul VPS.
+la route pubblica `/roadmap` sono allineati a **2026.07.24-7**. Beauty e MUSA
+sono versionati e confrontabili; Quest V1 e le quattro route mercato sono
+attive nel prodotto. Lo storage live resta disattivo fino al passaggio
+controllato a SeaweedFS sul VPS.
 
 ## 🔎 RIAUDIT STORICO 24/7 — fotografia prima del blocco 1–10
 

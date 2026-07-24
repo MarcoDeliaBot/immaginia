@@ -3,7 +3,9 @@ import { describe, it } from "node:test";
 
 import {
   applyCreatorDiversity,
+  assignRankingVariant,
   calculateBeautyScore,
+  calculateMusaScore,
 } from "../src/lib/social-ranking";
 
 describe("beauty-v1.0", () => {
@@ -72,5 +74,46 @@ describe("beauty-v1.0", () => {
     assert.equal(applyCreatorDiversity(10, 1), 10);
     assert.equal(applyCreatorDiversity(10, 0), 10);
     assert.ok(applyCreatorDiversity(10, 3) < applyCreatorDiversity(10, 2));
+  });
+});
+
+describe("musa-v1.0", () => {
+  it("premia trasformazione e opportunità equa", () => {
+    const established = calculateMusaScore({
+      likes: 20,
+      remixes: 0,
+      comments: 1,
+      impressions: 800,
+      opens: 80,
+      ageDays: 5,
+      authorImpressions: 20_000,
+      creatorDesigns: 80,
+      serendipity: 0.1,
+    });
+    const emerging = calculateMusaScore({
+      likes: 12,
+      remixes: 5,
+      comments: 5,
+      impressions: 180,
+      opens: 45,
+      ageDays: 5,
+      authorImpressions: 100,
+      creatorDesigns: 2,
+      serendipity: 0.8,
+    });
+    assert.ok(emerging > established);
+  });
+
+  it("assegna l'esperimento in modo stabile e su entrambe le varianti", () => {
+    assert.equal(
+      assignRankingVariant("utente-1"),
+      assignRankingVariant("utente-1"),
+    );
+    const variants = new Set(
+      Array.from({ length: 30 }, (_, index) =>
+        assignRankingVariant(`utente-${index}`),
+      ),
+    );
+    assert.deepEqual([...variants].sort(), ["control", "musa"]);
   });
 });

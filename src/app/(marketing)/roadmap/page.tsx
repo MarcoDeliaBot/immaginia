@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-6";
+const ROADMAP_VERSION = "2026.07.24-7";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,12 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Anteprime Admin reali: miniature private lazy nelle card, fallback dal JSON Fabric e apertura multipagina a schermo intero",
+  "Secondo refactoring Editor/Properties: import SVG/PSD e sezioni proprietà estratti, moduli ridotti e nuovi budget anti-regressione",
+  "Integrità social V1: limiti per utente, commenti duplicati normalizzati, self-like esclusi e segnali di account appena creati ridotti",
+  "MUSA V1 in esperimento A/B stabile, con replay Beauty/MUSA nel pannello Admin e telemetria della variante",
+  "Immaginia Quest V1: 37 traguardi verificabili, quattro percorsi, livelli, XP e Sala dei Trofei nella Dashboard",
+  "Root intelligente e homepage locali: Dashboard per gli autenticati; en-US, it-IT, pt-PT e ru-RU con fallback inglese, canonical, hreflang e sitemap",
   "Anteprima Admin a schermo intero: clic sul progetto, rendering reale indipendente dallo storage e navigazione multipagina",
   "Pannello Admin: progetti raggruppati per proprietario e conteggi utenti espandibili fino ai singoli titoli",
   "Infrastruttura proprietaria consolidata: hosting con capacità disponibile, SMTP incluso, backup stratificato e automazioni su nodo separato",
@@ -85,7 +91,7 @@ const active = [
   "Vercel resta un ponte temporaneo: non acquisteremo Pro e non aggireremo i limiti del piano Hobby",
   "Affidabilità successiva: database di staging isolato, smoke non mutanti sul live e rate-limit distribuito",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
-  "Telemetria e ranking sono attivi: ora raccogliamo dati beta prima di calibrare MUSA e gli esperimenti",
+  "Beauty e MUSA V1 sono in esperimento: ora raccogliamo dati beta, confrontiamo replay e guardrail prima di calibrare una variante vincente",
   "Licenza e tracciamento del riuso dei progetti pubblici: direzione definita, formulazione legale da validare",
 ];
 
@@ -95,12 +101,12 @@ const planned = [
     text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",
   },
   {
-    title: "Homepage locali, non semplici traduzioni",
-    text: "Pagine editoriali differenti per lingua e mercato, URL locali, SEO hreflang e inglese come fallback.",
+    title: "MUSA V2: gusto e qualità del canvas",
+    text: "Dopo dati beta sufficienti: segnali visuali del progetto, affinità personale e guardrail di varietà, sempre versionati e confrontabili col replay.",
   },
   {
-    title: "Dashboard su immaginia.com",
-    text: "L’utente autenticato entrerà direttamente nel proprio spazio di lavoro; gli ospiti riceveranno la home nella lingua più adatta.",
+    title: "Quest V2: challenge e attestati",
+    text: "Sfide periodiche, premi utili, notifiche sobrie e attestati verificabili legati a creazione, apprendimento e lavoro reale.",
   },
   {
     title: "Arabo, cinese, giapponese e coreano",
@@ -131,8 +137,8 @@ const planned = [
     text: "Timbro clone (duplica pezzi di immagine dipingendo), bacchetta magica per selezionare aree simili e strumento cornice per contenitori-maschera in cui trascinare le foto. Alcune parti (mascheratura foto, ritaglio) ci sono già.",
   },
   {
-    title: "MUSA e Immaginia Quest",
-    text: "Scoperta basata su qualità e gusto, traguardi utili, challenge, reputazione e opportunità professionali.",
+    title: "Portfolio, critica e opportunità",
+    text: "Portfolio professionali, richieste di critica strutturata, disponibilità al lavoro e contatti protetti tra creator e possibili clienti.",
   },
 ];
 

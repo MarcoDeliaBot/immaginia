@@ -40,6 +40,8 @@ export interface PublicDesign {
   rankingPosition?: number;
   rankingScore?: number;
   feedRequestId?: string;
+  experimentId?: string;
+  rankingVariant?: string;
 }
 
 const rankMedal = (rank: number): string =>
@@ -79,7 +81,11 @@ const DesignCard = ({
           source: analyticsSource ?? "design-grid",
           rankingVersion,
           position,
-          properties: { feedRequestId: d.feedRequestId ?? null },
+          properties: {
+            feedRequestId: d.feedRequestId ?? null,
+            experimentId: d.experimentId ?? null,
+            rankingVariant: d.rankingVariant ?? null,
+          },
         });
         observer.disconnect();
       },
@@ -90,7 +96,9 @@ const DesignCard = ({
   }, [
     analyticsSource,
     d.feedRequestId,
+    d.experimentId,
     d.id,
+    d.rankingVariant,
     position,
     rankingVersion,
   ]);
@@ -103,7 +111,11 @@ const DesignCard = ({
       source: analyticsSource ?? "design-grid",
       rankingVersion,
       position,
-      properties: { feedRequestId: d.feedRequestId ?? null },
+      properties: {
+        feedRequestId: d.feedRequestId ?? null,
+        experimentId: d.experimentId ?? null,
+        rankingVariant: d.rankingVariant ?? null,
+      },
     });
 
   return (

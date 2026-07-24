@@ -136,6 +136,14 @@ const loaded: Partial<Record<Lang, Dict>> = { en };
 const loadingNow = new Set<Lang>();
 let currentLang: Lang = "en"; // vero valore assegnato al primo giro client
 const listeners = new Set<() => void>();
+const persistLang = (lang: Lang) => {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, lang);
+    document.cookie = `${STORAGE_KEY}=${lang}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  } catch {
+    /* storage pieno/bloccato: vale comunque per la sessione */
+  }
+};
 
 // Versione dello store: incrementa a OGNI cambiamento (lingua o dizionario
 // caricato). Indispensabile perché useSyncExternalStore ri-renderizzi anche
@@ -169,6 +177,7 @@ const ensureLoaded = (lang: Lang): void => {
 // dizionario. Sul server resta "en" (detectInitial → "en" senza window).
 if (typeof window !== "undefined") {
   currentLang = detectInitial();
+  persistLang(currentLang);
   ensureLoaded(currentLang);
 }
 
@@ -190,13 +199,10 @@ const translate = (
 export const getLang = (): Lang => currentLang;
 
 export const setLang = (lang: Lang) => {
-  if (lang === currentLang) return;
+  const changed = lang !== currentLang;
   currentLang = lang;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, lang);
-  } catch {
-    /* storage pieno/bloccato: vale comunque per la sessione */
-  }
+  persistLang(lang);
+  if (!changed) return;
   // aggiorna subito lo stato (evidenzia la scelta), poi carica il dizionario
   // se non c'è ancora — a fine caricamento un secondo bump porta i testi.
   bump();

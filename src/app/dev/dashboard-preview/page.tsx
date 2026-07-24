@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 
 import { Hero } from "@/app/(dashboard)/hero";
 import { Navbar } from "@/app/(dashboard)/navbar";
+import { QuestPanel } from "@/app/(dashboard)/quest-panel";
 import { Sidebar } from "@/app/(dashboard)/sidebar";
 import {
   ProjectsView,
@@ -267,6 +268,7 @@ export default function DashboardPreview() {
           );
         }}
             />
+            <QuestPanel />
           </div>
         </main>
       </div>

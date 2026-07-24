@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v7)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-6`, anteprima Admin a schermo intero) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-7`, MUSA/Quest/locali e anteprime Admin) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,6 +27,45 @@
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
 
 ---
+
+## ✅ RELEASE 2026.07.24-7 — MUSA V1, Quest, mercati locali e anteprime vere
+
+I quattro blocchi richiesti da Marco sono completati nel codice e verificati
+su build di produzione:
+
+1. **Anteprime Admin:** le card caricano una miniatura privata lazy; quando non
+   esiste, ricostruiscono la prima pagina dal JSON Fabric. Il clic continua ad
+   aprire il progetto multipagina a schermo intero. Test Admin **27/27**,
+   compreso il fallback senza miniatura.
+2. **Secondo refactoring:** import SVG/PSD estratti da `use-editor`; sezioni,
+   campi, bordo, regolazioni e preview FX estratti da Properties. `use-editor`
+   scende da 3.723 a **3.587 righe**, Properties da 1.579 a **1.178**,
+   `as any` da 290 a **287** ed eslint-disable da 48 a **46**. I nuovi limiti
+   sono bloccanti nel quality gate.
+3. **Integrità e sperimentazione:** rate limit per utente su like, follow,
+   commenti, remix e segnalazioni; duplicati commento NFKC bloccati; self-like
+   esclusi e segnali di account sotto 24 ore ridotti. Il feed qualità assegna
+   stabilmente Beauty/MUSA, espone esperimento e versione e registra la
+   variante nelle impression. Admin mostra il replay comparativo top 10.
+4. **MUSA V1:** formula versionata `musa-v1.0` basata su interesse osservato,
+   attrazione, trasformazione/remix, utilità, freschezza, opportunità equa,
+   serendipità e diversità autore. Non finge ancora embedding o comprensione
+   visuale del canvas: questi restano MUSA V2.
+5. **Immaginia Quest V1:** **37 traguardi verificabili**, sette livelli,
+   quattro percorsi (Crea, Esplora, Contribuisci, Lavora), XP, prossimo
+   obiettivo e Sala dei Trofei nella Dashboard. I conteggi vengono calcolati
+   dal server, non accettati dal browser.
+6. **Root e localizzazione:** `/` porta gli autenticati a `/dashboard`; gli
+   ospiti vengono indirizzati a `en_us`, `it_it`, `pt_pt` o `ru_ru` usando
+   preferenza e `Accept-Language`, con inglese fallback. Canonical, hreflang,
+   `x-default`, sitemap e contenuto commerciale centrale sono coerenti; la
+   beta non mostra un listino e dichiara tutte le funzioni disponibili.
+
+Verifiche pertinenti già verdi: unit **11/11**, coverage ranking 100% righe,
+Admin **27/27**, landing/locali **14/14**, Dashboard/Quest **13/13**,
+Properties **11/11**, PSD **19/19**, SVG **10/10**, FX **35/35**, MUSA e
+telemetria A/B, ricerca/classifica social e roadmap pubblica **8/8**. La prova
+finale completa e la revisione live vengono registrate in `CONTINUA.md`.
 
 ## ✅ RELEASE 2026.07.24-6 — anteprima Admin a schermo intero
 
@@ -159,11 +198,16 @@ raccolti nel tempo o prove su hardware reale. Nessuna idea è stata cancellata.
 ### Prossima coda autonoma dopo questa release
 
 1. Test DB di staging isolato e smoke live non mutanti.
-2. Seconda riduzione del debito TypeScript e split di `use-editor`/Properties.
-3. Hardening ranking: anti-spam, replay offline e dashboard esperimenti A/B.
-4. MUSA V1 e Quest sopra la telemetria appena costruita.
-5. Routing localizzato, homepage editoriali per mercato e dashboard alla root.
-6. Arabo/RTL, cinese, giapponese e coreano con font e QA tipografica.
+2. Terzo split dei moduli Editor/Social/Admin e sostituzione progressiva degli
+   altri 287 `as any` con tipi di dominio.
+3. Rate-limit distribuito sul VPS/Redis compatibile e dashboard antifrode con
+   soglie, falsi positivi e coda di revisione.
+4. Calibrazione A/B con dati beta reali; MUSA V2 con segnali visuali del canvas,
+   affinità personale e guardrail di varietà.
+5. Quest V2: challenge periodiche, notifiche, attestati verificabili e premi
+   utili senza ricompense per il solo tempo trascorso.
+6. Traduzione editoriale completa delle quattro homepage; poi arabo/RTL,
+   cinese, giapponese e coreano con font e QA tipografica.
 7. Kanban professionale collegato ad approvazioni e collaborazione.
 8. Sottotitoli temporizzati nello Studio Video.
 9. Preparazione Capacitor, deep-link, icone/splash e checklist store.

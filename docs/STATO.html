@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-6</title>
+  <title>Immaginia · Stato 2026.07.24-7</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,18 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-6 · aggiornata 24 luglio 2026</p>
-    <h1>Immaginia è salita a 8,5/10</h1>
-    <p class="lead">I dieci lavori autonomi sono completati e verificati. Le idee non sono state cancellate: telemetria, ranking, affidabilità, payload, refactoring e accessibilità sono ora fondamenta misurabili per MUSA, Quest, collaborazione e app.</p>
+    <p class="meta">ROADMAP 2026.07.24-7 · aggiornata 24 luglio 2026</p>
+    <h1>MUSA V1, Quest e mercati locali sono pronti</h1>
+    <p class="lead">Le anteprime Admin sono reali anche senza miniatura; il secondo refactoring è misurato; MUSA gira in A/B con anti-frode e replay; Quest offre 37 traguardi; la root porta gli utenti alla Dashboard e gli ospiti alla homepage locale.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
-    <article class="card ok"><span class="tag ok">NUOVO · 26/26</span><h3>Anteprima Admin a schermo intero</h3><p>Il clic su un progetto ricostruisce il canvas reale, anche senza miniatura R2, e permette di sfogliare tutte le pagine.</p></article>
-    <article class="card ok"><span class="tag ok">LIVE ALLA PUBBLICAZIONE</span><h3>Progetti per proprietario in Admin</h3><p>La card Progetti raggruppa il catalogo per utente e apre i singoli titoli con formato, aggiornamento e ID.</p></article>
-    <article class="card ok"><span class="tag ok">COMPLETATO</span><h3>Dettaglio dentro Utenti registrati</h3><p>Il conteggio progetti di ogni utente è espandibile e mostra soltanto i progetti appartenenti a quella persona.</p></article>
-    <article class="card ok"><span class="tag ok">DATI LEGGERI</span><h3>Nessun canvas trasferito</h3><p>L’analitica amministrativa espone solo metadati: non scarica JSON del canvas né byte delle miniature.</p></article>
-    <article class="card ok"><span class="tag ok">20/20</span><h3>Test browser nel gate CI</h3><p>Apertura, raggruppamento e isolamento tra proprietari sono verificati automaticamente senza flaky.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · 27/27</span><h3>Anteprime Admin vere</h3><p>Miniatura privata lazy; quando manca, la card ricostruisce il canvas dal JSON. Il clic apre tutte le pagine a schermo intero.</p></article>
+    <article class="card ok"><span class="tag ok">MUSA V1</span><h3>Ranking in A/B e replay</h3><p>Beauty e MUSA sono assegnati stabilmente, misurati nella telemetria e confrontabili dal pannello Admin.</p></article>
+    <article class="card ok"><span class="tag ok">37 TRAGUARDI</span><h3>Immaginia Quest V1</h3><p>XP, sette livelli, quattro percorsi, prossimo obiettivo e Sala dei Trofei alimentati da conteggi server.</p></article>
+    <article class="card ok"><span class="tag ok">4 MERCATI</span><h3>Root e homepage locali</h3><p>Dashboard alla root per gli autenticati; en-US, it-IT, pt-PT e ru-RU con fallback, hreflang e sitemap.</p></article>
+    <article class="card ok"><span class="tag ok">BUDGET BLOCCANTI</span><h3>Secondo refactoring</h3><p>Editor e Properties sono più piccoli; debito TypeScript e lint sono scesi e non possono regredire in CI.</p></article>
   </div>
 
   <h2>Punti 1–10</h2>
@@ -48,8 +48,8 @@
     <article class="card ok"><span class="tag ok">5 · FATTO</span><h3>Smoke nella CI</h3><p>Dieci smoke storici resi portabili e aggiunti al workflow insieme ai gate social/editor.</p></article>
     <article class="card ok"><span class="tag ok">6 · FATTO</span><h3>Coverage e budget</h3><p>Audit, coverage, bundle raw/gzip, payload, dimensioni moduli e debito tecnico sono limiti bloccanti.</p></article>
     <article class="card wait"><span class="tag wait">7 · CODICE FATTO</span><h3>Dashboard e R2</h3><p>La lista non scarica più JSON o base64. L’attivazione del bucket live attende soltanto la Secret Access Key.</p></article>
-    <article class="card ok"><span class="tag ok">8 · FATTO</span><h3>Refactoring</h3><p>KPI e query del feed estratti dai controller Admin/Social in moduli server dedicati.</p></article>
-    <article class="card ok"><span class="tag ok">9 · FATTO</span><h3>Debito TypeScript</h3><p><code>as any</code> 304→290 e <code>@ts-ignore</code> 45→0, con soglie anti-regressione.</p></article>
+    <article class="card ok"><span class="tag ok">8 · FATTO</span><h3>Refactoring</h3><p>KPI/feed e ora import SVG/PSD, sezioni Properties e autenticazione Admin vivono in moduli dedicati.</p></article>
+    <article class="card ok"><span class="tag ok">9 · FATTO</span><h3>Debito TypeScript</h3><p><code>as any</code> 304→287, <code>@ts-ignore</code> 45→0 ed eslint-disable 48→46, con soglie anti-regressione.</p></article>
     <article class="card ok"><span class="tag ok">10 · FATTO</span><h3>Accessibilità</h3><p>Zero violazioni serie/critiche su home, gallery, sign-in e roadmap; focus tastiera verificato.</p></article>
   </div>
 
@@ -74,10 +74,10 @@
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
     <article class="card ok"><h3>Quality gate</h3><p>Typecheck, lint, audit runtime, coverage, storage, MCP, build e budget tutti verdi.</p></article>
-    <article class="card ok"><h3>Browser reale</h3><p>15 suite social, 28 editor, 10 smoke, prodotto e WCAG verdi; nessun flaky.</p></article>
+    <article class="card ok"><h3>Browser reale</h3><p>Admin 27/27, locali 14/14, Quest 13/13, Properties 11/11, PSD 19/19, SVG 10/10 e FX 35/35; nessun retry.</p></article>
     <article class="card ok"><h3>Mobile</h3><p>Mobile Recovery 100/100 su 11 aree e 6 viewport, incluso landscape e tablet.</p></article>
-    <article class="card ok"><h3>Prestazioni</h3><p>Editor 470 kB First Load; 1.311.146 B raw e 396.188 B gzip sotto budget.</p></article>
-    <article class="card ok"><h3>Produzione verificata</h3><p>Quality 30088446020 verde; Vercel serve la release 2026.07.24-2, health e database rispondono correttamente.</p></article>
+    <article class="card ok"><h3>Prestazioni</h3><p>Editor 471 kB First Load; 1.314.085 B raw e 397.051 B gzip sotto budget.</p></article>
+    <article class="card"><h3>Produzione</h3><p>La revisione distribuita è esposta dinamicamente sulla roadmap pubblica; health, route locali e roadmap vengono controllati a ogni consegna.</p></article>
     <article class="card wait"><h3>R2 trasparente</h3><p>L’endpoint di stato è operativo e conferma un solo dato mancante: STORAGE_SECRET_KEY.</p></article>
   </div>
 
@@ -85,11 +85,11 @@
   <div class="card">
     <ol class="queue">
       <li>DB di staging e smoke live non mutanti.</li>
-      <li>Secondo refactoring editor/Properties e ulteriore riduzione del debito.</li>
-      <li>Anti-spam, replay e test A/B del ranking.</li>
-      <li>MUSA V1 e Immaginia Quest.</li>
-      <li>Homepage locali, root autenticata→Dashboard e SEO hreflang.</li>
-      <li>Arabo/RTL e lingue CJK.</li>
+      <li>Terzo split Editor/Social/Admin e altri tipi di dominio.</li>
+      <li>Rate-limit distribuito e console antifrode/moderazione.</li>
+      <li>MUSA V2 e calibrazione A/B con dati beta reali.</li>
+      <li>Quest V2: challenge, notifiche e attestati verificabili.</li>
+      <li>Traduzione completa delle quattro homepage, poi arabo/RTL e lingue CJK.</li>
       <li>Kanban professionale e approvazioni.</li>
       <li>Sottotitoli temporizzati Video.</li>
       <li>Preparazione Capacitor e checklist store.</li>

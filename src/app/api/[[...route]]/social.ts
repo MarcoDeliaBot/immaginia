@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
-import { getAuthUser, verifyAuth } from "@hono/auth-js";
+import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
@@ -12,9 +12,23 @@ import {
 import { projects } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
-import { RANKING_VERSION } from "@/lib/product-events-shared";
+import {
+  MUSA_RANKING_VERSION,
+  RANKING_EXPERIMENT_ID,
+  RANKING_VERSION,
+} from "@/lib/product-events-shared";
 import { recordProductEvent } from "@/lib/server/product-events";
 import { getExploreRows } from "@/lib/server/social-explore";
+import { assignRankingVariant } from "@/lib/social-ranking";
+import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
+import {
+  decorateRankedRows as decorateRanked,
+  optionalSocialUserId as optionalUserId,
+  rowsOf,
+  sanitizeSocialTags as sanitizeTags,
+  socialEventContext as eventContextOf,
+  socialMutationLimit,
+} from "@/lib/server/social-api-helpers";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IMMAGINIA SOCIAL — Fase S1 (20/7). La "vetrina": profili pubblici e galleria.
@@ -27,52 +41,8 @@ import { getExploreRows } from "@/lib/server/social-explore";
 // Tutte resilienti: se la tabella non è ancora migrata tornano vuoto, mai 500.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const rowsOf = (r: any): any[] => (r?.rows ?? r ?? []) as any[];
-
 // utente in sessione SENZA bloccare (le pagine social sono pubbliche): serve
 // solo per sapere quali design ha già "mi piace" l'utente corrente.
-const optionalUserId = async (c: any): Promise<string | null> => {
-  try {
-    const auth = await getAuthUser(c);
-    return (auth as any)?.token?.id ?? null;
-  } catch {
-    return null;
-  }
-};
-
-const eventContextOf = (c: any) => {
-  const rankingVersion = c.req.header("x-immaginia-ranking-version")?.slice(0, 40);
-  const source = c.req.header("x-immaginia-source")?.slice(0, 60);
-  const rawPosition = Number(c.req.header("x-immaginia-position"));
-  return {
-    rankingVersion: rankingVersion || undefined,
-    source: source || undefined,
-    position:
-      Number.isInteger(rawPosition) && rawPosition >= 1 && rawPosition <= 500
-        ? rawPosition
-        : undefined,
-  };
-};
-
-const decorateRanked = (
-  rows: any[],
-  page: number,
-  limit: number,
-  rankingVersion: string,
-) => {
-  const feedRequestId = crypto.randomUUID();
-  return {
-    feedRequestId,
-    rankingVersion,
-    data: rows.map((row, index) => ({
-      ...row,
-      feedRequestId,
-      rankingVersion,
-      rankingPosition: (page - 1) * limit + index + 1,
-    })),
-  };
-};
-
 const safetyBetween = async (me: string | null, target: string) => {
   if (!me || me === target) {
     return { blockedByMe: false, mutedByMe: false, blockedMe: false };
@@ -169,21 +139,6 @@ const lightThumbs = (rows: any[]): any[] =>
 
 // ── HASHTAG (S4): normalizza i tag scritti dall'utente. Minuscolo, senza '#',
 // solo lettere/numeri/trattino, max 25 char, max 10 tag, senza doppioni/vuoti.
-const sanitizeTags = (input: unknown): string[] => {
-  const arr = Array.isArray(input) ? input : [];
-  const out: string[] = [];
-  for (const raw of arr) {
-    const t = String(raw ?? "")
-      .toLowerCase()
-      .replace(/^#+/, "")
-      .replace(/[^a-z0-9à-ÿ-]/gi, "")
-      .slice(0, 25);
-    if (t && !out.includes(t)) out.push(t);
-    if (out.length >= 10) break;
-  }
-  return out;
-};
-
 // arricchisce i design con `tags: string[]` leggendo la colonna in una query a
 // parte e RESILIENTE (colonna assente / non migrata → tags vuoti, mai crash).
 const withTags = async (rows: any[]): Promise<any[]> => {
@@ -433,10 +388,28 @@ const app = new Hono()
         ? sql`WHERE ${sql.join(conds, sql` AND `)}`
         : sql``;
       try {
-        const rankingVersion =
-          sort === "quality" ? RANKING_VERSION : `${sort}-v1`;
-        const r = await getExploreRows({ sort, where, page, limit });
         const me = await optionalUserId(c);
+        const anonymousId = c.req
+          .header("x-immaginia-anonymous-id")
+          ?.replace(/[^a-zA-Z0-9_-]/g, "")
+          .slice(0, 80);
+        const identity =
+          me || anonymousId || getClientIp(c.req.raw.headers) || "guest";
+        const variant = assignRankingVariant(identity);
+        const rankingVersion =
+          sort === "quality"
+            ? variant === "musa"
+              ? MUSA_RANKING_VERSION
+              : RANKING_VERSION
+            : `${sort}-v1`;
+        const r = await getExploreRows({
+          sort,
+          where,
+          page,
+          limit,
+          rankingVersion,
+          identity,
+        });
         const visible = await filterHiddenAuthors(rowsOf(r), me);
         const ranked = decorateRanked(
           lightThumbs(await markLiked(visible, me)),
@@ -447,6 +420,10 @@ const app = new Hono()
         return c.json({
           ...ranked,
           nextPage: ranked.data.length === limit ? page + 1 : null,
+          experiment:
+            sort === "quality"
+              ? { id: RANKING_EXPERIMENT_ID, variant }
+              : null,
         });
       } catch {
         // tabella non ancora migrata: galleria vuota, niente errore
@@ -713,6 +690,8 @@ const app = new Hono()
     async (c) => {
       const id = c.get("authUser").token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
+      const rateLimit = socialMutationLimit("like", id);
+      if (rateLimit) return c.json(rateLimit, 429);
       const { projectId } = c.req.valid("param");
       try {
         const owner = await publicDesignOwner("projectId", projectId);
@@ -795,6 +774,8 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const rateLimit = socialMutationLimit("follow", me);
+    if (rateLimit) return c.json(rateLimit, 429);
     const handle = c.req.valid("param").handle.toLowerCase().trim();
     const target = await userIdByHandle(handle);
     if (!target) return c.json({ error: "not-found" }, 404);
@@ -1004,6 +985,8 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const rateLimit = socialMutationLimit("remix", me);
+    if (rateLimit) return c.json(rateLimit, 429);
     const { id } = c.req.valid("param");
     try {
       const r: any = await db.execute(sql`
@@ -1090,6 +1073,8 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const rateLimit = socialMutationLimit("comment", me);
+    if (rateLimit) return c.json(rateLimit, 429);
     const { designId } = c.req.valid("param");
     const text = c.req.valid("json").text.trim();
     try {
@@ -1104,6 +1089,9 @@ app.post(
       `);
       if (Number(rowsOf(recent)[0]?.n ?? 0) >= 8) {
         return c.json({ error: "rate-limit", retryAfter: 60 }, 429);
+      }
+      if (await isDuplicateRecentComment({ userId: me, designId, text })) {
+        return c.json({ error: "duplicate-comment" }, 409);
       }
       const id = crypto.randomUUID();
       await db.execute(sql`
@@ -1171,6 +1159,8 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const rateLimit = socialMutationLimit("report", me);
+    if (rateLimit) return c.json(rateLimit, 429);
     const { commentId } = c.req.valid("param");
     try {
       await db.execute(sql`
@@ -1699,6 +1689,8 @@ app.post(
   async (c) => {
     const me = c.get("authUser").token?.id;
     if (!me) return c.json({ error: "Unauthorized" }, 401);
+    const rateLimit = socialMutationLimit("report", me);
+    if (rateLimit) return c.json(rateLimit, 429);
     const input = c.req.valid("json");
     try {
       await Promise.all([ensureSocialSafetyTables(), ensureSupportTables()]);

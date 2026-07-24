@@ -2,6 +2,7 @@ import { protectServer } from "@/features/auth/utils";
 
 import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
+import { QuestPanel } from "../quest-panel";
 
 export default async function Home() {
   await protectServer();
@@ -12,6 +13,7 @@ export default async function Home() {
           anteprime (percorso ANALISI-CANVA-2026, Fase 1). I template
           restano sotto i progetti recenti, come su Canva. */}
       <DashboardClient />
+      <QuestPanel />
       <TemplatesSection />
     </div>
   );

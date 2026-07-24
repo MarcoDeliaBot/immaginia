@@ -1,0 +1,193 @@
+"use client";
+
+import {
+  Award,
+  BriefcaseBusiness,
+  Compass,
+  LoaderCircle,
+  MessageCircleHeart,
+  Palette,
+  Sparkles,
+} from "lucide-react";
+import { useEffect, useState } from "react";
+
+import { useI18n, type TranslationKey } from "@/lib/i18n";
+import type { QuestPath } from "@/lib/quest";
+
+interface QuestPayload {
+  quest: {
+    xp: number;
+    level: { name: string; xp: number };
+    nextLevel: { name: string; xp: number } | null;
+    paths: { path: QuestPath; achieved: number; total: number; xp: number }[];
+    next: {
+      id: string;
+      progress: number;
+      target: number;
+      ratio: number;
+    } | null;
+    achievements: {
+      id: string;
+      path: QuestPath;
+      achieved: boolean;
+      progress: number;
+      target: number;
+    }[];
+  };
+}
+
+const PATH_ICONS = {
+  create: Palette,
+  explore: Compass,
+  contribute: MessageCircleHeart,
+  work: BriefcaseBusiness,
+} satisfies Record<QuestPath, typeof Palette>;
+
+export const QuestPanel = () => {
+  const { t } = useI18n();
+  const [data, setData] = useState<QuestPayload | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/quest")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("quest-unavailable");
+        return (await response.json()) as QuestPayload;
+      })
+      .then((payload) => {
+        if (alive) setData(payload);
+      })
+      .catch(() => {
+        if (alive) setFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (failed) return null;
+  if (!data) {
+    return (
+      <section
+        aria-label={t("quest.title")}
+        className="flex min-h-40 items-center justify-center rounded-3xl border bg-white"
+      >
+        <LoaderCircle className="size-7 animate-spin text-violet-500" />
+      </section>
+    );
+  }
+
+  const { quest } = data;
+  const nextLevelProgress = quest.nextLevel
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          ((quest.xp - quest.level.xp) /
+            Math.max(1, quest.nextLevel.xp - quest.level.xp)) *
+            100,
+        ),
+      )
+    : 100;
+  const trophies = quest.achievements.filter((item) => item.achieved);
+
+  return (
+    <section
+      data-testid="quest-panel"
+      className="overflow-hidden rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-950 via-violet-800 to-fuchsia-700 text-white shadow-sm"
+    >
+      <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <div className="flex items-center gap-3">
+            <span className="grid size-12 place-items-center rounded-2xl bg-white/15">
+              <Sparkles className="size-6" />
+            </span>
+            <div>
+              <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-violet-200">
+                {t("quest.eyebrow")}
+              </p>
+              <h2 className="text-[25px] font-bold">{t("quest.title")}</h2>
+            </div>
+          </div>
+          <div className="mt-5 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[14px] text-violet-200">{t("quest.level")}</p>
+              <p className="text-[22px] font-bold">
+                {t(quest.level.name as TranslationKey)}
+              </p>
+            </div>
+            <p className="text-[18px] font-bold tabular-nums">{quest.xp} XP</p>
+          </div>
+          <div className="mt-3 h-3 overflow-hidden rounded-full bg-black/25">
+            <div
+              className="h-full rounded-full bg-amber-300 transition-all"
+              style={{ width: `${nextLevelProgress}%` }}
+            />
+          </div>
+          {quest.next && (
+            <div className="mt-5 rounded-2xl border border-white/15 bg-white/10 p-4">
+              <p className="text-[13px] font-semibold uppercase tracking-wide text-violet-200">
+                {t("quest.next")}
+              </p>
+              <p className="mt-1 text-[17px] font-semibold">
+                {t(quest.next.id as TranslationKey)}
+              </p>
+              <p className="mt-1 text-[14px] text-violet-100">
+                {t("quest.progress", {
+                  current: quest.next.progress,
+                  target: quest.next.target,
+                })}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {quest.paths.map((path) => {
+            const Icon = PATH_ICONS[path.path];
+            return (
+              <div
+                key={path.path}
+                className="rounded-2xl border border-white/15 bg-black/15 p-4"
+              >
+                <Icon className="size-5 text-amber-300" />
+                <p className="mt-3 text-[15px] font-semibold">
+                  {t(`quest.path.${path.path}` as TranslationKey)}
+                </p>
+                <p className="mt-1 text-[13px] text-violet-200">
+                  {t("quest.completed", {
+                    current: path.achieved,
+                    total: path.total,
+                  })}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <details className="border-t border-white/15 bg-black/15 px-5 py-4 sm:px-7">
+        <summary className="flex cursor-pointer list-none items-center gap-2 text-[15px] font-semibold">
+          <Award className="size-5 text-amber-300" />
+          {t("quest.trophyRoom")} ({trophies.length}/{quest.achievements.length})
+        </summary>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {quest.achievements.map((achievement) => (
+            <div
+              key={achievement.id}
+              className={`rounded-xl border px-3 py-2 text-[13px] ${
+                achievement.achieved
+                  ? "border-amber-300/40 bg-amber-300/10 text-white"
+                  : "border-white/10 bg-black/10 text-violet-200"
+              }`}
+            >
+              {achievement.achieved ? "✓ " : ""}
+              {t(achievement.id as TranslationKey)}
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
+  );
+};
