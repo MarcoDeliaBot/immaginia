@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immaginia — audit e roadmap 23 luglio 2026</title>
+<title>Immaginia — audit e roadmap 24 luglio 2026</title>
 <style>
   :root{
     --bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--ink:#f3f5f9;--mut:#aab3c2;
@@ -76,7 +76,7 @@
 <main class="wrap">
   <header>
     <h1>Immaginia — audit e roadmap reale</h1>
-    <p>Aggiornato 23 luglio 2026 · versione <b>2026.07.23-15</b> · Mobile Recovery, BiRefNet 512, sicurezza 0 vuln + <b>CSP e hardening</b>, route cacheabili, 156 font con caricamento pigro, PWA offline, copia/incolla cross-project, editor più leggero (pannelli −217 kB + jsPDF/charts/font lazy, use-editor 3838→3623 righe, export in modulo), sfondo come livello, categoria Bottoni + menu tag/simili/segnala sugli elementi, <b>colori del progetto nel selettore</b>, roadmap-da-ticket con pulsante admin, voce profilo, runner E2E flaky, storage oggetti R2 collegato + <b>diagnostica storage nel pannello</b>, <b>rotellina di rotazione sotto l'elemento (stile Canva)</b> e 9 bug editor/mobile risolti · ⚠️ Neon egress 100% (cura = storage oggetti R2, collegato e in verifica) · repository, CI e live</p>
+    <p>Aggiornato 24 luglio 2026 · versione <b>2026.07.24-1</b> · audit rifatto dopo 35 commit e 101 file modificati · 953 file tracciati, ~95 mila righe applicative e 91 file E2E · Mobile Recovery 100/100, PWA/offline, 156 font lazy, clipboard cross-project, editor alleggerito, CSP, roadmap-da-ticket, sfondo-livello, Bottoni, colori progetto e rotazione sotto l'elemento verificati · ⚠️ audit runtime Auth.js riaperto (2 critical + 1 high, patch disponibili) · ⚠️ R2 pronto nel codice ma non configurato completamente in produzione · repository, CI e live</p>
   </header>
 
   <div class="card green" style="margin:16px 0">
@@ -86,9 +86,9 @@
   </div>
 
   <div class="hero">
-    <strong>Verdetto: 7,5/10 oggi, con potenziale da 9+/10.</strong>
+    <strong>Verdetto: 7,7/10 oggi, con potenziale da 9+/10.</strong>
     <p>Immaginia non è una beta povera: è uno studio creativo già ampio, sociale e originale.
-      La Mobile Recovery è chiusa; il salto ora dipende da sicurezza, scalabilità, dati e PWA. Nessuna idea futura è stata cancellata.</p>
+      Mobile Recovery e PWA software sono solide; il salto ora dipende da Auth.js, R2/egress, telemetria e prove con servizi/dispositivi reali. Nessuna idea futura è stata cancellata.</p>
   </div>
 
   <div class="legend">
@@ -99,33 +99,33 @@
   </div>
 
   <div class="kpis">
-    <div class="kpi green"><div class="n">9,0</div><div class="l">Visione e ampiezza funzionale</div></div>
-    <div class="kpi green"><div class="n">8,5</div><div class="l">Test e affidabilità attuali</div></div>
-    <div class="kpi green"><div class="n">0</div><div class="l">Vulnerabilità runtime (era 3 high)</div></div>
-    <div class="kpi green"><div class="n">7,5</div><div class="l">Maturità mobile/PWA</div></div>
+    <div class="kpi green"><div class="n">9,2</div><div class="l">Ampiezza funzionale</div></div>
+    <div class="kpi green"><div class="n">8,4</div><div class="l">Test e affidabilità attuali</div></div>
+    <div class="kpi red"><div class="n">3</div><div class="l">Vulnerabilità runtime Auth.js da correggere</div></div>
+    <div class="kpi green"><div class="n">8,2</div><div class="l">Maturità mobile/PWA</div></div>
   </div>
 
   <section>
-    <div class="h"><h2>Valutazione aggiornata</h2><span class="tag t-amber">evidenza 23/7</span></div>
+    <div class="h"><h2>Valutazione aggiornata</h2><span class="tag t-amber">evidenza 24/7</span></div>
     <p class="sub">Il 10/10 resta una direzione, non un voto che si assegna prima delle prove.</p>
     <div class="scores">
-      <div class="score"><span>Visione e potenziale</span><b>9,0/10</b></div>
-      <div class="score"><span>Ampiezza funzionale</span><b>9,0/10</b></div>
-      <div class="score"><span>UX e coerenza</span><b>8,2/10</b></div>
-      <div class="score"><span>Architettura</span><b>7,4/10</b></div>
-      <div class="score"><span>Qualità del codice</span><b>7,5/10</b></div>
-      <div class="score"><span>Test e affidabilità</span><b>8,5/10</b></div>
-      <div class="score"><span>Sicurezza</span><b>6,5/10</b></div>
-      <div class="score"><span>Scalabilità operativa</span><b>5,5/10</b></div>
-      <div class="score"><span>Prontezza commerciale</span><b>6,2/10</b></div>
-      <div class="score"><span>Mobile/PWA</span><b>7,5/10</b></div>
+      <div class="score"><span>Visione e potenziale</span><b>9,1/10</b></div>
+      <div class="score"><span>Ampiezza funzionale</span><b>9,2/10</b></div>
+      <div class="score"><span>UX e coerenza</span><b>8,4/10</b></div>
+      <div class="score"><span>Architettura</span><b>7,8/10</b></div>
+      <div class="score"><span>Qualità del codice</span><b>7,6/10</b></div>
+      <div class="score"><span>Test e affidabilità</span><b>8,4/10</b></div>
+      <div class="score"><span>Sicurezza</span><b>5,8/10</b></div>
+      <div class="score"><span>Scalabilità operativa</span><b>5,8/10</b></div>
+      <div class="score"><span>Prontezza commerciale</span><b>6,4/10</b></div>
+      <div class="score"><span>Mobile/PWA</span><b>8,2/10</b></div>
     </div>
   </section>
 
   <section>
     <div class="h"><h2>Cosa è davvero live</h2><span class="tag t-green">verificato</span></div>
     <div class="grid">
-      <div class="card green"><p class="ct">Studio creativo ampio</p><p class="cd">Editor multipagina, 92 font, 32 lingue europee, modelli, PSD/SVG, PDF, barcode, watermark, Brand Kit, Bulk Create e molte magie locali.</p></div>
+      <div class="card green"><p class="ct">Studio creativo ampio</p><p class="cd">Editor multipagina, 156 font, 32 lingue europee, modelli, PSD/SVG, PDF, barcode, watermark, Brand Kit, Bulk Create e molte magie locali.</p></div>
       <div class="card green"><p class="ct">Social S1–S4</p><p class="cd">Profili, galleria, like, follow, amicizie, commenti, remix, raccolte, messaggi, notifiche e moderazione.</p></div>
       <div class="card green"><p class="ct">Studio Video</p><p class="cd">Timeline, filtri, split, musica, muto, dissolvenza, testo/titoli, duplicazione, applica-a-tutte e rotazione.</p></div>
       <div class="card green"><p class="ct">Piattaforma</p><p class="cd">Dashboard organizzata, cronologia versioni, tema scuro, collaborazione, supporto/ticketing, admin e pagine legali.</p></div>
@@ -134,24 +134,24 @@
       <div class="card green"><p class="ct">SEO Modelli</p><p class="cd">Indice, categorie, schede template, sitemap, robots e JSON-LD sono online. L'indicizzazione reale va ancora verificata in Search Console.</p></div>
       <div class="card green"><p class="ct">Gate di rilascio</p><p class="cd">Typecheck, lint, build e ampie suite E2E sono verdi sul commit live; health DB risponde “ok”.</p></div>
       <div class="card green"><p class="ct">9 bug editor/mobile risolti (23/7)</p><p class="cd">Tabelle scrivibili col doppio click, ritorno alla home dopo aver aggiunto testo su mobile, zoom a due dita, pannelli a metà schermo semi-trasparenti, anteprime pagina richiudibili, guide d'ancoraggio disattivabili e persistenti, tooltip di nuovo leggibili e dimensione testo tra i primi comandi su mobile.</p></div>
-      <div class="card green"><p class="ct">Editor più veloce all'avvio (23/7)</p><p class="cd">jsPDF e charts caricati solo su richiesta, helper e align/distribute estratti (use-editor 3838→3757 righe): First Load JS della route editor da 597 a 468 kB. I 140 font di design escono dal CSS globale e si caricano solo in editor/dashboard: la landing risparmia ~149 KB di CSS. +32 famiglie OFL (ondate #F3+#F4). Voce "Vai al mio profilo" nel menu utente e pulsante admin per promuovere un ticket sulla roadmap pubblica.</p></div>
+      <div class="card green"><p class="ct">Editor più veloce all'avvio (23/7)</p><p class="cd">jsPDF, charts ed export pesanti sono caricati o isolati su richiesta; helper e align/distribute sono stati estratti. Il build attuale misura 469 kB di First Load JS sulla route editor e use-editor è sceso a 3.554 righe. I 156 font di design sono lazy; la landing non trascina più il catalogo. Voce profilo e pulsante admin per promuovere un ticket sulla roadmap pubblica sono presenti.</p></div>
       <div class="card green"><p class="ct">Sfondo come livello (23/7)</p><p class="cd">Nel pannello Livelli lo sfondo della pagina compare come livello dedicato in fondo, con lo swatch del colore/gradiente reale e l'icona tratteggiata, esattamente come su Canva. Un click apre le impostazioni sfondo.</p></div>
-      <div class="card green"><p class="ct">Sicurezza e robustezza (23/7)</p><p class="cd">Aggiunta la Content-Security-Policy con hardening delle intestazioni su tutte le pagine (0 violazioni reali in produzione; la ML nel browser resta funzionante). Funzioni di export spostate in un modulo dedicato (use-editor 3623 righe). Runner E2E che distingue i test flaky dai fallimenti veri. Astrazione storage oggetti pronta (S3/R2) per togliere i BLOB pesanti da Postgres appena si collega un bucket.</p></div>
+      <div class="card green"><p class="ct">Hardening e robustezza di base</p><p class="cd">Content-Security-Policy e intestazioni di sicurezza sono live; la ML nel browser resta funzionante. Export in modulo dedicato e runner E2E con distinzione flaky/fallimento sono presenti. Questo non annulla il nuovo debito Auth.js rilevato il 24/7.</p></div>
       <div class="card green"><p class="ct">Bottoni + menu elementi (23/7)</p><p class="cd">Nuova categoria "Bottoni" negli Elementi con 16 stili originali (pieni, gradiente, con bordo, con freccia); ci si scrive il testo sopra. Ogni elemento ha ora un menu "…" con i tag, "Trova contenuti simili" e "Segnala" (che apre un ticket), esattamente come su Canva.</p></div>
       <div class="card green"><p class="ct">Colori del progetto (23/7)</p><p class="cd">Quando scegli un colore, in cima al selettore compaiono i colori già usati nel disegno (lo "stile" del progetto), riusabili con un clic — come Canva/Adobe. In roadmap anche il co-editing in tempo reale (presenza e cursori, tipo Google Docs, come tappa C4) e gli strumenti pro tipo Adobe (timbro clone, bacchetta magica, strumento cornice).</p></div>
-      <div class="card green"><p class="ct">Storage R2 collegato — cura egress avviata (23/7)</p><p class="cd">Bucket R2 creato e chiavi su Vercel: le miniature dei progetti ora si caricano su storage a oggetti (Cloudflare R2) invece che dentro Postgres, con rete di sicurezza (se R2 non risponde, si torna al base64). Servite da una route cacheabile all'edge, senza costi di egress R2→Vercel e senza toccare Neon. Prossimo passo: far leggere anche alla dashboard le miniature invece del JSON completo (il taglio egress più grosso).</p></div>
+      <div class="card amber"><p class="ct">Storage R2 — integrazione pronta, live incompleto</p><p class="cd">Provider S3/R2, offload miniature, route cacheabile, fallback e diagnostica admin sono costruiti. La verifica live del 24/7 restituisce però configured=false: manca STORAGE_SECRET_KEY, quindi oggi il fallback salva ancora base64/Postgres. Dopo la credenziale servono round-trip e miniatura reale.</p></div>
     </div>
   </section>
 
   <section>
     <div class="h"><h2>Problemi che abbassano il voto</h2><span class="tag t-red">priorità residue</span></div>
     <div class="grid">
-      <div class="card green"><p class="ct">Sicurezza dipendenze — chiuso</p><p class="cd">Da 3 high a 0 vulnerabilità runtime: Next → 15.5.21 (8 advisory chiusi) e override sharp → 0.35.3 (3 high libvips chiusi). Restano solo 4 moderate lato dev.</p></div>
-      <div class="card amber"><p class="ct">Egress e media nel database</p><p class="cd">Chiusi 22-23/7: lista template (niente JSON/base64), autosave (niente returning pieno), route immagini dedicata cacheabile fuori dalla catch-all, og-image/avatar edge-cached e avatar base64 delle liste social → URL. Resta solo la dashboard-slideshow che legge i JSON di tutti i progetti (serve micro-migrazione o rendering su hover).</p></div>
+      <div class="card red"><p class="ct">Auth.js da patchare subito</p><p class="cd">npm audit --omit=dev rileva 3 pacchetti runtime vulnerabili (2 critical, 1 high). Le patch sono compatibili: @auth/core 0.41.3, @auth/drizzle-adapter 1.11.3 e next-auth beta.32. Next 15.5.21 e Sharp 0.35.3 restano corretti.</p></div>
+      <div class="card red"><p class="ct">Egress e R2 non operativo</p><p class="cd">Lista template, autosave e route immagini sono stati alleggeriti, ma GET /projects usa ancora select() e include il JSON completo. Inoltre in produzione manca STORAGE_SECRET_KEY: l'offload miniature ricade nel fallback base64/Postgres.</p></div>
       <div class="card amber"><p class="ct">QA fisica e PWA</p><p class="cd">Responsive browser recuperato e service worker/offline attivi. Restano tastiera virtuale, pinch e matrice iOS/Android su hardware reale, poi Capacitor.</p></div>
       <div class="card red"><p class="ct">Algoritmo senza telemetria</p><p class="cd">Il ranking pubblico usa ancora soprattutto like grezzi. Mancano impression, posizione/versione, funnel e retention D1/D7/D30: MUSA non può ancora imparare.</p></div>
-      <div class="card red"><p class="ct">Test troppo simulati</p><p class="cd">La CI è forte, ma molte suite intercettano le API. Manca integrazione con DB di staging, coverage iniziale e visibilità dei test passati solo al retry.</p></div>
-      <div class="card amber"><p class="ct">Editor da modularizzare</p><p class="cd">Il mount del solo pannello attivo è completato. Restano la misurazione del nuovo budget DOM e la divisione dei moduli più grandi.</p></div>
+      <div class="card red"><p class="ct">Test ancora troppo simulati</p><p class="cd">La CI è forte e il runner mostra i flaky, ma molte suite intercettano le API. Mancano DB di staging, coverage iniziale e collegamento al gate di diversi smoke recenti.</p></div>
+      <div class="card amber"><p class="ct">Moduli ancora troppo grandi</p><p class="cd">Gli split hanno ridotto il bundle, ma use-editor ha 3.554 righe; API social/admin, pannello proprietà e pagina admin superano 1.400 righe. Nel sorgente restano 304 “as any” e 45 “@ts-ignore”.</p></div>
       <div class="card red"><p class="ct">Licenza pubblica incoerente</p><p class="cd">“Usa come modello” è live, ma i Termini oggi consentono solo la visione. Pubblico=copiabile richiede CC BY/CC0 sullo snapshot, lineage e regole per asset terzi.</p></div>
       <div class="card amber"><p class="ct">PWA — service worker attivo</p><p class="cd">Manifest, icone, service worker e apertura offline (fallback pulito) ora ci sono. Restano le prove fisiche complete (tastiera/pinch iOS-Android) e poi Capacitor per gli store.</p></div>
     </div>
@@ -160,13 +160,13 @@
   <section>
     <div class="h"><h2>Ordine di esecuzione</h2><span class="tag t-amber">roadmap attiva</span></div>
     <div class="order">
-      <div class="step"><div><b>Patch sicurezza — ✅ fatto</b><span>Next 15.5.21 + override sharp 0.35.3 → 0 vulnerabilità runtime.</span></div></div>
-      <div class="step"><div><b>Chiudere egress/media</b><span>✅ Fatto: lista template, autosave, route immagini cacheabile fuori dalla catch-all, og-image/avatar edge-cached, avatar liste → URL. Resta: dashboard-slideshow (micro-migrazione) e storage oggetti.</span></div></div>
-      <div class="step"><div><b>✅ Mobile Recovery completata</b><span>11 aree, 6 viewport, zero overflow globale nei casi testati e gate 100/100. Restano QA fisica e PWA come P1.</span></div></div>
+      <div class="step"><div><b>P0 · Patch Auth.js</b><span>Aggiornare i tre pacchetti, regressione login/sessioni, npm audit e smoke produzione.</span></div></div>
+      <div class="step"><div><b>P0 · Rendere R2 realmente operativo</b><span>Completare/ruotare STORAGE_SECRET_KEY, round-trip admin, salvataggio miniatura e poi togliere il JSON dalle liste Dashboard.</span></div></div>
+      <div class="step"><div><b>✅ Mobile Recovery + PWA software</b><span>11 aree, 6 viewport, gate 100/100, service worker e offline verificati. Restano QA fisica e wrapper store.</span></div></div>
       <div class="step"><div><b>Telemetria S5.0</b><span>Impression, ranking, funnel, errori, tempi e coorti di ritorno.</span></div></div>
       <div class="step"><div><b>Licenza remix</b><span>Decisione CC BY/CC0, snapshot, lineage e Termini coerenti.</span></div></div>
-      <div class="step"><div><b>Affidabilità e architettura</b><span>DB staging, coverage, flaky report, lazy panels e moduli più piccoli.</span></div></div>
-      <div class="step"><div><b>PWA e app</b><span>Touch/offline/installabilità; poi involucro Capacitor e store.</span></div></div>
+      <div class="step"><div><b>Affidabilità e architettura</b><span>DB staging, coverage, smoke recenti nel gate, moduli più piccoli e accessibilità.</span></div></div>
+      <div class="step"><div><b>App negli store</b><span>PWA/offline sono verificati; restano hardware reale, involucro Capacitor e store.</span></div></div>
       <div class="step"><div><b>MUSA + Quest</b><span>Algoritmo e gratificazioni dopo dati, licenze e anti-frode.</span></div></div>
     </div>
   </section>
@@ -174,8 +174,8 @@
   <section>
     <div class="h"><h2>Autonomia e dipendenze</h2><span class="tag t-key">confine chiaro</span></div>
     <div class="grid">
-      <div class="card green"><p class="ct">Posso fare autonomamente</p><p class="cd">Patch, test, egress/storage nel codice, analytics, refactoring, mobile/PWA, MUSA V0, Quest, onboarding, portfolio, release, CI e verifica live.</p></div>
-      <div class="card key"><p class="ct">Richiede Marco</p><p class="cd">Licenza finale e validazione legale; OAuth, SMTP, provider stock, Search Console; Stripe solo quando la beta gratuita dovrà monetizzare.</p></div>
+      <div class="card green"><p class="ct">Posso fare autonomamente</p><p class="cd">Patch Auth.js, test/CI, egress nel codice, analytics, refactoring, accessibilità, routing locale, lingue, Kanban, sottotitoli, realtime, MUSA/Quest, strumenti pro, onboarding, portfolio, release e verifica live.</p></div>
+      <div class="card key"><p class="ct">Richiede Marco</p><p class="cd">Licenza finale e validazione legale; credenziale R2 mancante; OAuth, SMTP, provider stock, Search Console; account store/dispositivi fisici; Stripe quando la beta gratuita dovrà monetizzare.</p></div>
     </div>
   </section>
 
@@ -188,7 +188,7 @@
       <div class="card amber"><p class="ct">Libertà di riuso</p><p class="cd">Il pilastro “pubblico = riusabile” è preservato; va reso legalmente e tecnicamente vero, non soltanto dichiarato.</p></div>
       <div class="card amber"><p class="ct">Homepage per mercato</p><p class="cd">URL locali, contenuti editoriali differenti, fallback inglese e dashboard diretta per l'utente autenticato.</p></div>
       <div class="card amber"><p class="ct">Lingue e font mondiali</p><p class="cd">Arabo con RTL, cinese, giapponese e coreano; font gratuiti compatibili e catalogo lazy.</p></div>
-      <div class="card amber"><p class="ct">Clipboard fra progetti</p><p class="cd">Copia/incolla di elementi, gruppi, immagini, font e metadati anche cambiando progetto o scheda.</p></div>
+      <div class="card amber"><p class="ct">Collaborazione in tempo reale</p><p class="cd">Presenza, cursori, selezioni condivise e modifica simultanea C4 sopra il nucleo asincrono già disponibile.</p></div>
       <div class="card amber"><p class="ct">Kanban e sottotitoli</p><p class="cd">Pipeline Trello per le approvazioni; prossimo giro Video dedicato ai sottotitoli temporizzati e poi automatici.</p></div>
     </div>
   </section>

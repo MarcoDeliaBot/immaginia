@@ -1,10 +1,109 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 23 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 24 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+## 🔎 RIAUDIT INTEGRALE 24/7 — verità corrente dopo 35 commit
+
+Marco ha chiesto di rileggere il progetto dopo molte modifiche, verificare il
+funzionamento, aggiornare tutte le roadmap (compresa quella pubblica) e
+ricostruire la coda eseguibile senza il suo intervento. Questa sezione
+**sostituisce le conclusioni operative dei blocchi storici sotto** quando sono
+in conflitto.
+
+### Stato verificato
+
+- Repository sincronizzata: `main` = `origin/main` al commit iniziale
+  `4a84520`; **953 file tracciati**, circa **95.409 righe** in
+  `src/*.{ts,tsx,css}`, **91 file / 10.708 righe E2E**.
+- Il batch recente ha aggiunto PWA/offline, clipboard cross-project, 156 font
+  lazy, nove fix editor/mobile, split editor/export, CSP/header, runner flaky,
+  storage S3/R2, sfondo come livello, Bottoni, menu elementi, colori progetto,
+  ticket→roadmap e controllo rotazione sotto l'elemento.
+- `npm ci` da ambiente pulito: riuscito. `npm run check`: **verde** (typecheck,
+  lint, patch guard, plugin contract, provider immagini, token, MCP e build
+  Next 15.5.21). Build: `/editor/[projectId]` **469 kB First Load JS**;
+  warning noto `import.meta` di Transformers, non bloccante.
+- GitHub Actions sul commit `4a84520`: workflow **Quality verde**, inclusi
+  `npm run check`, suite Social/support/collaboration e suite editor.
+- Produzione: `/api/health` 200, DB `ok`, revisione `4a84520`; `/roadmap` 200,
+  versione precedente `2026.07.23-15`, zero overflow a 390 px; dominio apex
+  reindirizza correttamente a `www`; sitemap contiene `/roadmap`.
+- PWA live verificata con Chromium: manifest presente, service worker
+  registrato e controllante, reload offline → pagina
+  **“Immaginia — Sei offline”**.
+- Qualità strutturale: gli split sono reali, ma restano file grandi:
+  `use-editor.ts` 3.554 righe, API Social 1.595, Properties 1.503, pagina Admin
+  1.431, API Admin 1.428. Nel sorgente: **304 `as any`**, **45 `@ts-ignore`**,
+  **48 `eslint-disable`**, un solo TODO.
+
+### Due correzioni importanti alle dichiarazioni del 23/7
+
+1. **Sicurezza dipendenze RIAPERTA.** `npm audit --omit=dev` oggi riporta
+   **3 vulnerabilità runtime: 2 critical + 1 high** nel grafo Auth.js:
+   `@auth/core` 0.41.2, `@auth/drizzle-adapter` 1.11.1 e `next-auth`
+   5.0.0-beta.31. Le patch compatibili sono già disponibili: core 0.41.3,
+   adapter 1.11.3, next-auth beta.32. Next 15.5.21 e Sharp 0.35.3 restano
+   corretti. L'advisory email/magic-link non coincide col provider attivo e
+   quella OAuth richiede condizioni aggiuntive, ma il grafo vulnerabile va
+   comunque patchato e regredito subito.
+2. **R2 NON è operativo in produzione.** La lettura live di
+   `/api/storage-status` è ora possibile e restituisce:
+   `configured:false`; endpoint, regione, bucket e access key = presenti;
+   `STORAGE_SECRET_KEY=false`; public URL opzionale = assente. Quindi il codice
+   `offloadThumbnail` ricade oggi nel fallback base64/Postgres. Provider, route
+   cacheabile e diagnostica admin sono costruiti, non ancora attivi.
+
+### Valutazione 24/7
+
+Visione **9,1** · ampiezza **9,2** · UX **8,4** · architettura **7,8** · codice
+**7,6** · test **8,4** · sicurezza **5,8** · scalabilità **5,8** · prontezza
+commerciale **6,4** · mobile/PWA **8,2**. **Totale: 7,7/10.**
+
+Il voto cresce per Mobile Recovery, PWA reale, refactoring e ampiezza; non sale
+artificialmente oltre perché Auth.js, R2, telemetria, DB di staging/coverage e
+moduli giganti sono debiti misurati.
+
+### Coda autonoma aggiornata
+
+1. Patch Auth.js + regressione login/sessione + audit + smoke live.
+2. Dopo la credenziale R2 di Marco: round-trip, miniatura reale, rimozione JSON
+   dalle liste Dashboard e migrazione progressiva di media/JSON pesanti.
+3. Telemetria S5.0 privacy-first (impression, posizione/versione ranking,
+   funnel, D1/D7/D30, errori e prestazioni), poi MUSA misurabile.
+4. Collegare alla CI tutti gli smoke recenti; DB di staging, coverage, budget e
+   smoke produzione non mutanti.
+5. Modularizzare editor/social/admin/proprietà e ridurre `any`/`@ts-ignore`;
+   audit accessibilità tastiera/screen reader.
+6. QA mobile emulata più profonda; preparare Capacitor, deep-link, icone/splash
+   e checklist store. Hardware reale e account store richiedono Marco.
+7. Root autenticata→Dashboard; routing/home editoriali per lingua, fallback
+   inglese, `hreflang`; arabo/RTL, cinese, giapponese e coreano.
+8. Kanban/Trello professionale; sottotitoli Video; collaborazione realtime C4.
+9. MUSA/Quest, portfolio/critica/opportunità, strumenti Adobe, diagrammi,
+   Magic Edit/Expand, Real-ESRGAN, assistente canvas-aware.
+10. Fabbrica n8n, SEO/release monitoring e roadmap pubblica con voto/moderazione.
+
+### Confine umano aggiornato
+
+Servono Marco solo per: scelta/validazione legale della licenza pubblica,
+completamento o rotazione della chiave R2, OAuth/SMTP/provider esterni/Search
+Console, dispositivi e account App Store/Play Store, eventuale Stripe. Tutto il
+codice preparatorio, i test, la documentazione, il deploy e la verifica live
+restano autonomi.
+
+### Roadmap e gate finale del blocco
+
+- `ROADMAP.md` portata a **v6**; `docs/STATO.html`, gli archivi
+  `docs/progressi.html`/`docs/immaginia-roadmap.html`, questa memoria e la route
+  pubblica sono allineati alla versione **2026.07.24-1**.
+- Gate finale: typecheck 0, ESLint 0, build Next 15.5.21 verde; roadmap E2E
+  **8/8**, Mobile Recovery **100/100**, storage verde e rotazione verde.
+- Dopo il push bisogna attendere la GitHub Action, poi controllare dal live:
+  versione `2026.07.24-1`, revisione distribuita, health/DB e contenuto corretto.
 
 ## ✅ Diagnostica storage R2 + rotellina sotto (23/7, -15)
 Due lavori, tutto verificato (tsc 0, build EXIT 0, test:storage + test:rotation + test-roadmap verdi).
@@ -49,8 +148,10 @@ tutti risolti da UN clic sul pulsante "Diagnostica storage R2" in `/admin`:
       preciso appare nel round-trip;
   (c) nessun salvataggio in prod dopo il setup → se tutto è verde, basta aprire un
       progetto, muovere qualcosa, attendere ~2s, poi ricontrollare il bucket.
-Io NON posso leggere `/api/storage-status` da fuori: robots blocca `/api` e il
-firewall del sandbox blocca R2. Il pulsante admin (auth) è la lettura che sblocca.
+**Correzione 24/7:** `/api/storage-status` è stato letto dal live e conferma
+`configured:false` per `STORAGE_SECRET_KEY` mancante. Il firewall R2 impedisce
+ancora il round-trip diretto dal sandbox; il pulsante admin resta la prova
+autenticata del bucket dopo il completamento della credenziale.
 
 **PROSSIMO PASSO invariato (step 2)**: alleggerire `GET /projects` (la lista
 dashboard legge ancora `json` da Neon) → usare la miniatura R2. Da fare SOLO dopo

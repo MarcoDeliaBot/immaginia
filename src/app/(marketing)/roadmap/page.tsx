@@ -7,8 +7,8 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.23-15";
-const UPDATED_AT = "23 luglio 2026";
+const ROADMAP_VERSION = "2026.07.24-1";
+const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -67,10 +67,11 @@ const delivered = [
 ];
 
 const active = [
-  "Sicurezza: CSP e hardening delle intestazioni fatti; restano rate-limit distribuito e altri irrigidimenti",
-  "Media pesanti su storage a oggetti (R2): le miniature escono dal database — collegato e con diagnostica dedicata; prossimo passo togliere il JSON pesante dalle liste",
+  "Sicurezza: CSP e intestazioni sono attive; è prioritario l’aggiornamento compatibile del sottosistema di autenticazione, poi il rate-limit distribuito",
+  "Media pesanti su storage a oggetti (R2): integrazione e diagnostica sono pronte, ma la configurazione di produzione è incompleta e usa ancora il fallback; poi toglieremo il JSON pesante dalle liste",
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Telemetria privacy-first per capire attivazione e ritorno degli utenti",
+  "Affidabilità: collegare tutti gli smoke recenti alla CI e aggiungere test con database di staging",
   "Licenza e tracciamento del riuso dei progetti pubblici",
 ];
 

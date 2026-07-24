@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v5)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v6)
 
-> Aggiornata: **23 luglio 2026** (Mobile Recovery P0 + audit repository/CI/live) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (nuovo audit repository/CI/produzione dopo 35 commit) · Prodotto: **www.immaginia.com** (LIVE) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,46 +27,53 @@
 
 ---
 
-## 📐 AUDIT CRITICO 23/7 — fotografia reale, non promozionale
+## 📐 AUDIT CRITICO 24/7 — fotografia reale, non promozionale
 
 L'idea è forte e il prodotto è già molto più ampio di una normale beta, ma
 **ampiezza non significa ancora affidabilità 10/10**. Il repository conta oltre
-900 file tracciati, circa 112 mila righe applicative e più di 10 mila righe E2E;
-il gate GitHub del commit live è verde e il database risponde. L'audit ha però
-individuato debiti concreti che diventerebbero costosi appena arrivasse traffico.
+**953 file tracciati**, circa **95 mila righe applicative** e **10.708 righe E2E**
+distribuite in 91 file di test. Il gate GitHub del commit live `4a84520` è verde,
+il database risponde e la PWA è stata provata anche offline. Il nuovo audit ha
+però corretto due dichiarazioni troppo ottimistiche: il controllo dipendenze
+segnala oggi **3 vulnerabilità runtime Auth.js** (2 critical, 1 high, patch
+compatibili già disponibili) e lo storage R2 **non è configurato completamente
+in produzione** perché manca `STORAGE_SECRET_KEY`.
 
-| Area | 23/7 | Per arrivare verso 10/10 |
+| Area | 24/7 | Per arrivare verso 10/10 |
 |---|---:|---|
-| Visione e potenziale | **9,0/10** | Dimostrare con dati che creazione, social e opportunità si alimentano davvero |
-| Ampiezza funzionale | **9,0/10** | Rifinire i flussi centrali prima di moltiplicare altra superficie |
-| UX e coerenza | **8,2/10** | Consolidare gesti/tastiera su dispositivi fisici, densità e stati di caricamento |
-| Architettura applicativa | **7,4/10** | Continuare a spezzare i moduli giganti; il mount del solo pannello editor attivo è fatto |
-| Qualità del codice | **7,5/10** | Ridurre `any`, `@ts-ignore`, eccezioni lint e responsabilità multiple |
-| Test e affidabilità | **8,5/10** | Gate mobile 100/100; aggiungere staging con DB reale, coverage e visibilità retry/flaky |
-| Sicurezza | **6,5/10** (era 5,8) | ✅ Next patch, ✅ Sharp override, ✅ **CSP + hardening intestazioni** (23/7); restano rate limit distribuito e tutela minori |
-| Scalabilità operativa | **5,5/10** | Togliere JSON/base64 pesanti da Postgres e dalle liste; storage oggetti e code |
-| Prontezza commerciale | **6,2/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
-| Mobile/PWA | **7,5/10** | Recovery responsive completata; restano QA fisica, service worker/offline e involucro store |
+| Visione e potenziale | **9,1/10** | Dimostrare con dati che creazione, social e opportunità si alimentano davvero |
+| Ampiezza funzionale | **9,2/10** | Rifinire i flussi centrali prima di moltiplicare altra superficie |
+| UX e coerenza | **8,4/10** | Consolidare gesti, tastiera e stati di caricamento su dispositivi fisici |
+| Architettura applicativa | **7,8/10** | Gli split hanno aiutato; restano moduli da 1.400–3.554 righe e responsabilità troppo larghe |
+| Qualità del codice | **7,6/10** | Ridurre 304 `as any`, 45 `@ts-ignore`, 48 disabilitazioni lint e moduli giganti |
+| Test e affidabilità | **8,4/10** | CI e mobile forti; mancano DB di staging, coverage e vari smoke recenti nel gate |
+| Sicurezza | **5,8/10** | CSP/header e Next/Sharp sono corretti; patchare subito Auth.js e introdurre rate limit distribuito |
+| Scalabilità operativa | **5,8/10** | R2 è pronto nel codice ma non attivo; la lista progetti legge ancora il JSON completo |
+| Prontezza commerciale | **6,4/10** | Telemetria prodotto, indicizzazione verificata, OAuth/SMTP e licenze coerenti |
+| Mobile/PWA | **8,2/10** | Recovery, manifest, SW e offline verificati; restano hardware reale e wrapper store |
 
-**Valutazione complessiva attuale: 7,5/10.** Non è un verdetto insufficiente:
+**Valutazione complessiva attuale: 7,7/10.** Non è un verdetto insufficiente:
 è una beta viva, originale e promettente. Il salto non si ottiene cancellando
 idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 — MUSA, Quest, opportunità professionali, app, Business, Video — di reggere.
 
 ### Ordine operativo deciso dall'audit
 
-1. **P0 · Sicurezza dipendenze:** portare Next da 15.5.20 alla patch sicura
-   disponibile e rieseguire l'audit; studiare l'esposizione reale di `sharp`
-   transitivo, oggi senza correzione disponibile nel grafo.
-2. **P0 · Egress e media:** completare il lavoro già iniziato su Neon. La
-   dashboard non deve leggere il JSON di ogni progetto; avatar e media social
-   non devono viaggiare come base64 ripetuti. Introdurre anteprime/materiali
-   leggeri e storage oggetti con route cacheabile fuori dalla catch-all API.
+1. **P0 · Patch Auth.js:** aggiornare `@auth/core` 0.41.2→0.41.3,
+   `@auth/drizzle-adapter` 1.11.1→1.11.3 e `next-auth`
+   5.0.0-beta.31→beta.32; poi audit, regressione login/sessione e smoke live.
+   Le advisory su email magic-link e OAuth non coincidono tutte con la
+   configurazione oggi attiva, ma il grafo vulnerabile non va lasciato online.
+2. **P0 · Rendere R2 realmente operativo:** la produzione conferma endpoint,
+   regione, bucket e access key, ma **non** `STORAGE_SECRET_KEY` e non
+   `STORAGE_PUBLIC_URL`. Dopo il completamento/rotazione delle credenziali:
+   round-trip admin, salvataggio reale e verifica oggetto; soltanto dopo,
+   togliere JSON e miniature pesanti dalle liste Dashboard.
 3. ✅ **P0 · Mobile Recovery completata nel prodotto e nel gate automatico:**
    shell, Dashboard, Editor e superfici secondarie sono adattive; il gate copre
    11 aree e 6 viewport da 320 px al tablet, incluso landscape, con **100/100**
    controlli verdi. La QA su iOS/Android fisici, tastiera virtuale e pinch resta
-   un hardening P1 distinto, insieme alla PWA offline.
+   un hardening P1 distinto; la PWA offline software è invece già verificata.
 4. **P0 · Misurazione prima dell'algoritmo:** registrare impression, posizione,
    versione ranking, aperture, remix, pubblicazioni, errori e tempi; misurare
    attivazione, D1/D7/D30 e qualità delle sessioni. Senza questi dati MUSA non
@@ -77,8 +84,10 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
    **CC BY 4.0** o **CC0**; MIT resta appropriata al software, non ai contenuti),
    con lineage e regole per asset di terzi.
 6. **P1 · Affidabilità reale:** suite d'integrazione contro un DB di staging,
-   smoke produzione non mutanti, coverage iniziale e report dei test che passano
-   soltanto al secondo tentativo.
+   smoke produzione non mutanti e coverage iniziale. Il runner retry/flaky è
+   fatto, ma i nuovi smoke per CSP, font, split, export, bottoni, menu elementi,
+   colori progetto, admin-roadmap, storage e rotazione non sono ancora tutti
+   collegati al gate GitHub.
 7. **P1 · Editor sostenibile:** ✅ montaggio del solo pannello attivo (DOM su
    tela vuota: da ~2.554 a **326 nodi**) **+ code-split dei 22 pannelli** in
    chunk lazy (`next/dynamic`): First Load JS della route editor **813 → 596 kB**
@@ -87,8 +96,9 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 8. **P1 · PWA prima degli store:** ✅ **service worker + offline minimo fatti
    (23/7, `commit 920275f`)**: `public/sw.js` (cache-first solo asset immutabili,
    navigazioni con fallback `/offline.html`, resto rete pura → mai dati stale),
-   registrazione solo in produzione. Restano: gesti/tastiera su device fisico e
-   poi involucro Capacitor. Il limite ora è la maturità mobile, non l'idea dell'app.
+   registrazione solo in produzione. Il 24/7 sono stati verificati dal browser
+   live: manifest presente, SW registrato/controllante e fallback offline reale.
+   Restano: gesti/tastiera su device fisico e poi involucro Capacitor.
 9. **P1 · MUSA/Quest:** implementare il piano già preservato, ma dopo telemetria,
    licenze e anti-frode. Gamification legata a creazione, apprendimento,
    reputazione e opportunità; mai puro tempo trascorso.
@@ -105,10 +115,10 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
 | **Campo ricerca tra i font** (Marco 23/7) | ✅ **Fatto (23/7)** | Filtro live accent-insensitive in cima a `font-sidebar.tsx` + stato "nessun risultato"; stringhe in 32 lingue. Verificato in browser: 90→3 su "garam"→0. `commit 920275f` |
-| Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **124 famiglie** (ondata #F3: +16 OFL — `commit a53daa4`); **ricerca + preferiti + recenti** in `font-sidebar.tsx`. **Caricamento pigro fatto**: i font di design escono da `fonts.css` globale → `fonts-design.css`, caricato solo in editor+dashboard (landing −149 KB CSS). Restano: altre famiglie a ondate, famiglie Arabic/CJK. |
+| Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **156 famiglie** dopo le ondate #F3–#F5; **ricerca + preferiti + recenti** in `font-sidebar.tsx`. **Caricamento pigro fatto**: i font di design escono da `fonts.css` globale → `fonts-design.css`, caricato solo in editor+dashboard (landing −149 KB CSS). Restano: altre famiglie a ondate, famiglie Arabic/CJK. |
 | Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
 | Copia/incolla elementi tra progetti | ✅ **Fatto (23/7)** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Verificato cross-tab: copia in una scheda → incolla in un'altra reidrata l'oggetto. `commit 920275f` |
-| **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo fatto (23/7)** | Colonne `roadmapPublic`/`roadmapStatus` su `ticket` (additive, `ensureSupportTables`); PATCH admin `/tickets/:id` per promuovere; sezione "Richiesto dai nostri utenti" nella `/roadmap` pubblica (resiliente, solo subject approvato). `commit 0bc84ed`. ⬜ Da decidere con Marco: **voto** e **regole di moderazione**; pulsante di promozione nel pannello admin. |
+| **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo completo (23/7)** | Colonne `roadmapPublic`/`roadmapStatus`, PATCH admin, sezione pubblica e **pulsante di promozione nel pannello admin** sono fatti. Restano da decidere con Marco: **voto** e **regole di moderazione**. |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
 
@@ -156,13 +166,16 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 | **Elementi: categoria Bottoni** | ✅ **Fatto** (`9fc8bde`) | 16 button originali (pill pieni/gradiente/outline/freccia) negli Elementi; `utils/buttons.ts` + `addButtonElement`; 32 lingue. |
 | **Elementi: tag + menu simili/segnala** | ✅ **Fatto** (`864f14a`) | Menu "…" con tag, "Trova contenuti simili" e "Segnala" (ticket via `/api/tickets`); `element-action-menu.tsx` su button/decor/sticker. |
 
-> ✅ **NEON EGRESS — cura AVVIATA (23/7):** bucket R2 `immaginia` creato + env
-> `STORAGE_*` su Vercel (`commit 6cc04ba`). Le **miniature** ora vanno su R2
-> (`thumbs/<id>`) invece che in Postgres, con fallback totale al base64. Servite
-> da `/api/img/thumb/[file]` cacheabile all'edge (R2→Vercel senza egress, Neon
-> non toccato). **Step 2 (il taglio più grosso):** la lista dashboard
-> `GET /projects` legge ancora `json` da Neon → farle leggere la miniatura R2.
-> Non testabile dal sandbox (firewall blocca R2); verifica in prod.
+> 🟡 **NEON EGRESS — codice pronto, produzione NON ancora su R2 (verifica
+> 24/7):** `GET /api/storage-status` live restituisce `configured:false`;
+> endpoint, regione, bucket e access key sono presenti, ma manca
+> `STORAGE_SECRET_KEY` (e la public URL opzionale). Quindi `offloadThumbnail`
+> usa oggi il fallback base64/Postgres. La route `/api/img/thumb/[file]` e il
+> round-trip admin esistono, ma non vanno dichiarati operativi finché la
+> configurazione non è completa e un salvataggio reale non crea l'oggetto.
+> **Step successivo:** chiudere/ruotare la credenziale R2, verificare
+> put→get→delete e una miniatura; poi alleggerire `GET /projects`, che usa ancora
+> `.select()` e porta in Dashboard anche `projects.json`.
 
 ### Richieste registrate il 23/7 — colori progetto + strumenti pro (Adobe) + DB
 
@@ -262,8 +275,11 @@ release e verifica CI/live.
 **Richiedono Marco** soltanto account o decisioni non delegabili: scelta finale
 della licenza dei contenuti pubblici e validazione legale; OAuth, SMTP, provider
 stock e Search Console; eventuale Stripe quando la beta gratuita finirà;
-credenziali/console di servizi esterni non già disponibili. Il codice può essere
-preparato prima, ma non va dichiarato “attivo” senza quelle azioni.
+credenziali/console di servizi esterni non già disponibili. In questo momento
+rientra qui anche il completamento o la rotazione di `STORAGE_SECRET_KEY` R2:
+posso verificare e integrare il codice, ma non inventare una chiave Cloudflare.
+Il codice può essere preparato prima, ma non va dichiarato “attivo” senza quelle
+azioni.
 
 ### Coda autonoma concreta dopo la Mobile Recovery
 
@@ -271,30 +287,42 @@ Questi blocchi possono essere progettati, implementati, testati, documentati,
 pubblicati e verificati senza intervento di Marco, finché non richiedono una
 decisione legale o una nuova credenziale esterna:
 
-1. patch sicurezza Next e dipendenze, nuovo audit, CSP progressiva e hardening;
-2. dashboard leggera, anteprime/avatar/media a URL cacheabili e riduzione egress;
-3. telemetria S5.0 privacy-first, funnel, coorti, errori/performance e cruscotto;
-4. test d'integrazione, baseline coverage, rapporto flaky/retry e smoke live;
-5. ulteriore modularizzazione Editor, budget DOM, performance e accessibilità;
-6. QA mobile automatizzata più profonda, service worker, offline minimo e PWA;
-7. root autenticata→Dashboard, routing locale, fallback inglese, `hreflang` e SEO;
+1. **P0:** patch Auth.js, regressione autenticazione/sessioni, audit e smoke live;
+2. **P0:** completare il percorso storage dopo la chiave R2: round-trip,
+   miniatura reale, dashboard senza JSON pesante e migrazione progressiva media;
+3. **P0:** telemetria S5.0 privacy-first, funnel, coorti, errori/performance e
+   cruscotto; poi MUSA misurabile;
+4. collegare al gate CI tutti gli smoke recenti, aggiungere DB di staging,
+   baseline coverage, smoke live non mutanti e budget prestazionali;
+5. ulteriore modularizzazione di `use-editor.ts`, API social/admin,
+   `properties-panel.tsx`, riduzione `any`/`@ts-ignore` e audit accessibilità;
+6. QA mobile automatizzata più profonda e matrice emulata; preparazione
+   Capacitor, icone, splash, deep-link e checklist store;
+7. root autenticata→Dashboard, routing locale, fallback inglese, `hreflang`,
+   homepage editoriali per mercato e SEO;
 8. infrastruttura Arabo/RTL, cinese, giapponese, coreano e font CJK/Arabic lazy;
-9. clipboard versionata fra progetti e schede, con asset e campi Fabric custom;
-10. pipeline Kanban/Trello con revisione, controllo testi e approvazione;
-11. sottotitoli Video temporizzati, import/export, burn-in e trascrizione locale;
-12. MUSA V0 misurabile e Immaginia Quest con traguardi utili e anti-frode;
+9. pipeline Kanban/Trello con revisione, controllo testi e approvazione;
+10. sottotitoli Video temporizzati, import/export, burn-in e trascrizione locale;
+11. collaborazione realtime C4 con presenza, cursori, selezioni e risoluzione
+    dei conflitti;
+12. MUSA V0 e Immaginia Quest con traguardi utili, reputazione e anti-frode;
 13. portfolio, critica costruttiva, reputazione e opportunità professionali;
-14. onboarding, ricerca funzioni e percorsi guidati per studente/freelance/team;
-15. fabbrica template e automazioni n8n già compatibili con l'istanza disponibile;
-16. SEO tecnico, sitemap/metadata locali, performance web e release monitoring.
+14. timbro clone, bacchetta magica e frame trascinabili in stile Adobe;
+15. diagrammi/flowchart con connettori intelligenti e generazione assistita;
+16. Magic Edit, Magic Expand, Real-ESRGAN e “Parla con Immaginia” canvas-aware;
+17. onboarding, ricerca funzioni e percorsi guidati per studente/freelance/team;
+18. fabbrica template e automazioni n8n già compatibili con l'istanza disponibile;
+19. SEO tecnico, sitemap/metadata locali, performance web e release monitoring;
+20. voto/moderazione della roadmap pubblica, notifiche e ciclo ticket→rilascio.
 
 ## 🔴 DA SISTEMARE SUBITO (bug/qualità)
 
-- **✅ Audit dipendenze CHIUSO (23/7):** `npm audit --omit=dev` è tornato a
-  **0 vulnerabilità runtime** (era 3 high). `next`+`eslint-config-next` →
-  **15.5.21** (chiusi 8 advisory Next.js) e **override `sharp` → 0.35.3**
-  (chiusi i 3 high libvips). L'unico fix npm era declassare Next a 14.2.35
-  (breaking): rifiutato. `commit ad7573d`. (I 4 moderate residui sono solo-dev.)
+- **🔴 Audit dipendenze RIAPERTO (24/7):** Next 15.5.21 e l'override Sharp
+  0.35.3 restano corretti, ma nuove advisory Auth.js pubblicate il 23/7 rendono
+  vulnerabili le versioni installate: `npm audit --omit=dev` = **3 runtime**
+  (**2 critical, 1 high**). Fix compatibili già disponibili:
+  `@auth/core` 0.41.3, `@auth/drizzle-adapter` 1.11.3 e `next-auth`
+  5.0.0-beta.32. È il primo blocco autonomo da eseguire.
 - **✅ Mobile Recovery P0 completata (23/7):** shell, Dashboard, Editor e tutte
   le superfici critiche sono state adattate senza cancellare funzioni. Gate
   Playwright permanente: 11 aree, 6 viewport, **100/100** controlli verdi.
@@ -303,15 +331,16 @@ decisione legale o una nuova credenziale esterna:
   AVATAR base64 delle liste (Explore, classifica, feed, gallery, raccolte,
   singolo design) in URL a `/u/<handle>/og-image`, route cacheabile all'edge.
   Niente più decine di KB di base64 ripetuti per card. `commit 3f04d3f`.
-- **🟡 Egress dashboard:** la lista progetti legge ancora tutti i JSON per
+- **🟡 Egress dashboard + storage non attivo:** la lista progetti legge ancora tutti i JSON per
   slideshow e conteggio pagine. È il prossimo rubinetto Neon da chiudere.
   (✅ già chiusi 22-23/7: la lista template non legge più `json`/base64
   — `commit 53deba7`; l'autosave PATCH/create/duplica non ritorna più
   l'intero disegno con `.returning()` — `commit 4f631f9`; anteprime template su
   **route dedicata cacheabile** `/api/img/template/[id]` fuori dalla catch-all
   e og-image/avatar edge-cached — `commit 3f04d3f`.) **Resta solo la
-  dashboard-slideshow** (serve micro-migrazione: precalcolare le anteprime-pagina
-  o renderle su hover — decisione di Marco perché cambia la feature ~1,2s).
+  dashboard-slideshow**. Il codice R2 è pronto, ma il live 24/7 segnala
+  `configured:false` perché manca `STORAGE_SECRET_KEY`; finché non viene
+  completata/ruotata la credenziale, le miniature restano nel fallback base64.
 - **🟡 Termini/licenza remix:** rendere esplicita e tecnicamente persistente la
   libertà di copia dei progetti pubblici, dopo decisione finale di Marco sulla
   licenza e validazione legale.
@@ -338,12 +367,12 @@ decisione legale o una nuova credenziale esterna:
   6×3, ispezionata visivamente prima del commit. Nessuna risorsa proprietaria
   o nuova dipendenza.
 
-## 📊 CRUSCOTTO STATO (23/7) — dove siamo, a colpo d'occhio
+## 📊 CRUSCOTTO STATO (24/7) — dove siamo, a colpo d'occhio
 
 **In una riga:** studio creativo ricco e **LIVE** su www.immaginia.com, con
-editor, modelli, social, supporto e Studio Video. La Mobile Recovery P0 è chiusa;
-prima di inseguire il 10/10 vanno chiusi sicurezza runtime, egress/media,
-telemetria, QA fisica/PWA e test con servizi reali.
+editor, modelli, social, supporto, Studio Video e PWA offline. La Mobile Recovery
+P0 è chiusa; prima di inseguire il 10/10 vanno chiusi Auth.js, configurazione
+R2/egress, telemetria, QA fisica e test con servizi reali.
 Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 
 > **Batch editor (19/7):** ✅ ricerca forme base, ✅ forme senza bordo nero +
@@ -373,9 +402,10 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
 >
 > **AFFIDABILITÀ/SICUREZZA:** ✅ header HTTP, rate limit sugli endpoint account,
 > password nuove ≥8, email case-insensitive + indice univoco, migrazione Drizzle
-> idempotente, CI Auth deterministica e runner E2E streaming con timeout. 🟡
-> L'audit del 23/7 ha però riaperto il gate dipendenze: Next 15.5.20 ha una patch
-> di sicurezza disponibile e il grafo Sharp/libvips espone advisory high. Fix OCR
+> idempotente, CI Auth deterministica e runner E2E streaming con timeout/retry
+> visibile. 🔴 L'audit del 24/7 ha riaperto il gate dipendenze per Auth.js:
+> 3 vulnerabilità runtime (2 critical, 1 high), con patch compatibili disponibili.
+> Next 15.5.21 e Sharp 0.35.3 restano invece aggiornati. Fix OCR
 > CRLF: Livelli Magici 38/38 e poster reale 10/10; suite Social/editor tutta verde.
 > **CRONOLOGIA + GUIDE (21/7): ✅ irrobustite** — Undo/Redo ora elimina il ramo
 > futuro dopo una nuova modifica, deduplica gli snapshot, limita ogni pagina a
@@ -467,10 +497,10 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   `setBackgroundImage` (marca `isPageBackground`, nei JSON_KEYS). Test
   `e2e/test-background.mjs` 11/11. ✅ **Home con ricerca dei formati** (22/7,
   [A6]).
-- **Font**: ✅ 92 scelte nell'editor, di cui 73 famiglie self-hostate tramite
-  Fontsource (Google Fonts/OFL dove applicabile). ⬜ Espansione continua:
-  ricerca, preferiti/recenti, famiglie per Arabic/CJK e caricamento lazy
-  on-demand; non inserire l'intero catalogo nel bundle iniziale.
+- **Font**: ✅ **156 famiglie** nell'editor, self-hostate tramite Fontsource
+  (Google Fonts/OFL dove applicabile), con ricerca, preferiti, recenti e
+  caricamento lazy dei font di design. ⬜ Espansione continua: famiglie per
+  Arabic/CJK e altre ondate curate; non inserire l'intero catalogo nel bundle.
 - ✅ **AI Assistente "Come funziona" (FATTO 20/7, LIVE)**: pulsante flottante
   nell'editor → scrive i passi (11 argomenti), demo animate CSS/SVG, legge ad
   alta voce (Web Speech) nella lingua utente, ricerca. Resta da estendere:
@@ -490,14 +520,14 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   **fallback "pesca dal canvas"** (editor.pickColorFromCanvas: campiona il pixel
   dal foglio). Funziona su OGNI browser. LIVE.
 - **Editor — piccoli mancanti**: ✅ testo alternativo e link su elemento;
-  ✅ pannello “?” con scorciatoie. Restano accessibilità completa da tastiera,
-  audit screen reader, alleggerimento del DOM/pannelli e **copia/incolla di
-  elementi fra progetti**. Oggi la copia interna vive in una `useRef` e
-  sopravvive soltanto nell'editor corrente: il marcatore nella clipboard di
-  sistema non contiene l'oggetto serializzato.
+  ✅ pannello “?” con scorciatoie; ✅ copia/incolla versionato fra progetti e
+  schede tramite `localStorage` + reidratazione Fabric. Restano accessibilità
+  completa da tastiera, audit screen reader e ulteriore alleggerimento dei
+  moduli/DOM.
 - **Fase 5 · Piattaforma**: ✅ cronologia versioni, ✅ tema scuro, ✅ Brand Kit,
-  ✅ Bulk Create da CSV e ✅ collaborazione; restano Area Business evoluta,
-  Content-Planner-lite, workflow n8n della fabbrica template e PWA completa.
+  ✅ Bulk Create da CSV, ✅ collaborazione e ✅ PWA installabile con fallback
+  offline; restano Area Business evoluta, Content-Planner-lite, workflow n8n
+  della fabbrica template e wrapper Capacitor/store.
 - **M6 · Suite estesa**: Immaginia Code (mini-app da prompt), Siti web
   (pubblica un progetto), fotoritocco PRO (maschere/pennelli).
 - **🎯 LIBERTÀ DI RIUSO (pilastro identità, correzione Marco 22/7)**: un
@@ -978,8 +1008,8 @@ Termini live oggi consentono solo la visualizzazione: NON cambiarli da soli.
 7. ⬜ **S5.6 Scelta MUSA/curatori** — confronti volontari, motivazioni e
    reputazione; dati proprietari per il gusto.
 8. ⬜ **S6/S7** — critica, portfolio, disponibilità, brief, matching e gig.
-9. ⬜ **S8 mobile/app** — MUSA+Quest+creazione rapida touch; PWA completa prima
-   di Capacitor/store.
+9. 🟡 **S8 mobile/app** — PWA installabile/offline ✅; restano
+   MUSA+Quest+creazione rapida touch, QA fisica e Capacitor/store.
 
 **Vincolo economico beta:** nessuna pubblicità ora. Ads e boost restano
 preservati per dopo; un contenuto promosso dovrà essere dichiarato e separato
@@ -1335,8 +1365,8 @@ La fondazione **professionale** è: **WebCodecs** (motore hardware) +
 + **Mediabunny** (MPL-2.0, I/O file), con **ffmpeg.wasm solo come fallback**
 per Safari/Firefox e codec esotici. **Da OpenCut rubiamo l'UI/UX (MIT), non il
 motore.** Motore separato dalla UI fin da subito. Evitare Remotion (licenza non
-libera) e Diffusion Studio in produzione (watermark a pagamento). · PWA completa
-(offline/installabile, oggi #49 parziale) · collaborazione in tempo reale
+libera) e Diffusion Studio in produzione (watermark a pagamento). · ✅ PWA
+offline/installabile; resta il wrapper store · collaborazione in tempo reale
 (valutare dopo l'Area Business)
 **Fuori focus deliberato**: Docs, Sheets, Whiteboard, Siti, Code — l'editor
 visivo resta il re.
@@ -1497,7 +1527,8 @@ chat. I pezzi che si erano persi sono marcati 🔴 RECUPERATO.*
 
 ### Piattaforma (→ Fase 5)
 - ✅ Cronologia · ✅ tema scuro · ✅ Bulk Create · ✅ Brand Kit.
-- ⬜ Area Business evoluta · ⬜ Content-Planner-lite · ⬜ PWA completa.
+- ⬜ Area Business evoluta · ⬜ Content-Planner-lite · ✅ PWA offline/installabile
+  · ⬜ Capacitor/store.
 - ✅ FATTO (22/7, [A8]) **Più sorgenti immagini gratuite** — Pexels + Pixabay
   in `/api/images` (proxy firmato per il canvas). 🔑 restano le 2 chiavi su Vercel.
 - 🔴 RECUPERATO **Avnac-Studio da ispezionare** (MIT, clonato in

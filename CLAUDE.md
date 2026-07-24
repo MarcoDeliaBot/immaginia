@@ -25,7 +25,7 @@ galleria, pubblica/usa-come-modello, like, segui, amicizia, commenti, notifiche)
 Proprietario: Marco (superuser: `marco.delia@gmail.com`).
 
 ## Stack
-Next.js 14.2.4 (App Router) · React 18 · TypeScript · Fabric.js 5.3 ·
+Next.js 15.5.21 (App Router) · React 18 · TypeScript · Fabric.js 5.3 ·
 **Hono** per l'API (`src/app/api/[[...route]]/route.ts` monta i moduli:
 `social.ts`, `admin.ts`, …) · **Drizzle + Neon Postgres** · NextAuth v5 ·
 font self-hosted `@fontsource/*` · Tailwind/shadcn. Nato con `bun` (ma `npm` va).
