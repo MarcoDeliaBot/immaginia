@@ -6,6 +6,29 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.24-9 — stati roadmap riallineati
+
+- Verifica richiesta da Marco: **copia/incolla fra progetti era già completato**
+  nel commit `920275f` e correttamente segnato ✅ in `ROADMAP.md` e nella
+  roadmap pubblica.
+- Individuata una lacuna reale: la prova cross-tab era descritta nel commit ma
+  non esisteva come test automatico durevole.
+- Aggiunto `e2e/test-clipboard-cross-project.mjs`: due editor distinti,
+  persistenza versionata, reidratazione, forma/colore, alt text, link,
+  proprietà custom e offset progressivo, **6/6**. Collegato alla suite Editor.
+- Riallineati i falsi aperti rimasti nei blocchi storici: root/locali, MUSA V1,
+  Quest V1, coverage/smoke, payload Dashboard, guide/history, modello plugin,
+  Stili, Sfondi e cronologia versioni.
+- I residui sono stati separati senza cancellarli: MUSA/Quest V2, editoriale
+  completo/nuovi alfabeti, storage esterno, terzo refactoring, team/Kanban,
+  realtime, Video e app.
+- Audit dettagliato: `docs/AUDIT-ROADMAP-2026-07-24.md`.
+- Nuovo gate `test:roadmap-consistency`: versione e task canonici devono
+  restare coerenti fra file locali, pagina pubblica, archivi e smoke.
+- Verifica finale: `npm run check` verde, audit runtime **0 vulnerabilità**,
+  build e budget verdi; clipboard **6/6**, coerenza roadmap **14/14** e pagina
+  roadmap **8/8**.
+
 ## ✅ RELEASE 2026.07.24-8 — hotfix Dashboard progetti
 
 - Segnalazione reale: la Dashboard mostrava «Impossibile caricare i progetti».
@@ -230,8 +253,8 @@ negli ambienti corretti, Codex può fare integrazione, deploy e prova finale.
 
 ### Aggiornamento documentazione/pubblico
 
-`ROADMAP.md` è v7; `docs/STATO.html`, gli archivi redirect, questa memoria e
-la route pubblica `/roadmap` sono allineati a **2026.07.24-8**. Beauty e MUSA
+`ROADMAP.md` è v9; `docs/STATO.html`, gli archivi redirect, questa memoria e
+la route pubblica `/roadmap` sono allineati a **2026.07.24-9**. Beauty e MUSA
 sono versionati e confrontabili; Quest V1 e le quattro route mercato sono
 attive nel prodotto. Lo storage live resta disattivo fino al passaggio
 controllato a SeaweedFS sul VPS.
@@ -787,12 +810,11 @@ Le nuove lingue richiederanno anche famiglie Arabic/CJK.
 **Pipeline Trello:** sì, era già nella ROADMAP (Area Business/Team), ma è ancora
 ⬜ da costruire: Bozza → Lavorazione → Revisione → Controllo testi → Approvato.
 
-**Copia/incolla fra progetti:** non era completo. Oggi `useClipboard` conserva
-il clone Fabric in una `useRef`; la clipboard di sistema riceve soltanto il
-marcatore `__immaginia_clip__`. Cambiando progetto/component unmount, l'oggetto
-si perde. Registrata clipboard Immaginia versionata: oggetto serializzato,
-system clipboard + fallback sessione, sanitizzazione/reidratazione di immagini,
-gruppi, font e campi custom, con test cross-project e cross-tab.
+**Copia/incolla fra progetti — stato storico corretto il 24/7:** al momento di
+questa fotografia non era completo; il commit successivo `920275f` lo ha
+chiuso con clipboard Immaginia versionata in `localStorage`, `JSON_KEYS` e
+reidratazione Fabric tra istanze dell’editor. La regressione automatica
+`test-clipboard-cross-project.mjs` verifica ora il caso con due editor: **6/6**.
 
 **Stato richieste creative:**
 

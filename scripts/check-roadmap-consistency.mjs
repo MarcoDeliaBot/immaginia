@@ -1,0 +1,88 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = process.cwd();
+const read = (path) => readFileSync(resolve(root, path), "utf8");
+const roadmap = read("ROADMAP.md");
+const continua = read("CONTINUA.md");
+const publicPage = read("src/app/(marketing)/roadmap/page.tsx");
+const stato = read("docs/STATO.html");
+const legacy = read("docs/immaginia-roadmap.html");
+const progressi = read("docs/progressi.html");
+const e2e = read("e2e/test-roadmap.mjs");
+const audit = read("docs/AUDIT-ROADMAP-2026-07-24.md");
+
+const failures = [];
+let total = 0;
+const check = (condition, message) => {
+  total += 1;
+  console.log(condition ? "  OK" : "  FAIL", message);
+  if (!condition) failures.push(message);
+};
+
+const version = roadmap.match(/roadmap `([^`]+)`/)?.[1];
+check(Boolean(version), "ROADMAP.md espone una versione canonica");
+
+const versioned = [
+  ["route pubblica", publicPage],
+  ["CONTINUA.md", continua],
+  ["STATO.html", stato],
+  ["archivio roadmap", legacy],
+  ["archivio progressi", progressi],
+  ["smoke roadmap", e2e],
+];
+for (const [label, contents] of versioned) {
+  check(Boolean(version && contents.includes(version)), `${label} usa la versione ${version}`);
+}
+
+check(
+  /Copia\/incolla elementi tra progetti \| ✅ \*\*Fatto/.test(roadmap),
+  "clipboard cross-project è chiusa nella tabella canonica",
+);
+check(
+  roadmap.includes("test-clipboard-cross-project.mjs") &&
+    audit.includes("test-clipboard-cross-project.mjs") &&
+    publicPage.includes("copia/incolla tra progetti e schede verificato"),
+  "clipboard ha prova automatica, audit e voce pubblica",
+);
+check(
+  !roadmap.includes("| Homepage diversa per lingua/mercato | ⬜") &&
+    !roadmap.includes("| Rilevamento lingua con fallback inglese | 🟡 **Solo UI") &&
+    !roadmap.includes("| `immaginia.com` come dashboard del loggato | ⬜"),
+  "root e localizzazione non risultano ancora interamente da fare",
+);
+check(
+  roadmap.includes("✅ **S5.1 MUSA V1 in DB**") &&
+    roadmap.includes("✅ **S5.2 Quest V1**") &&
+    !roadmap.includes("⬜ **S5.1 MUSA V0 in DB**") &&
+    !roadmap.includes("⬜ **S5.2 Quest V1**"),
+  "MUSA V1 e Quest V1 non sono riaperte dai blocchi storici",
+);
+check(
+  roadmap.includes("✅ **[P3] Confronto SNAPPING / GUIDE / HISTORY**") &&
+    roadmap.includes("✅ **[P3] Modello a PLUGIN interno**"),
+  "guide/history e fondazione plugin sono chiuse",
+);
+check(
+  roadmap.includes("✅ **Pannello STILI**") &&
+    roadmap.includes("✅ **Pannello SFONDI dedicato**") &&
+    roadmap.includes("✅ **🕘 Log modifiche / cronologia versioni V1**"),
+  "Stili, Sfondi e versioni hanno lo stato reale",
+);
+check(
+  roadmap.includes("Terzo split") &&
+    roadmap.includes("MUSA V2") &&
+    roadmap.includes("Quest V2") &&
+    roadmap.includes("Pipeline stile Trello | ⬜"),
+  "i residui realmente aperti restano preservati",
+);
+
+console.log(
+  `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
+    total - failures.length
+  }/${total}`,
+);
+if (failures.length) {
+  console.error(failures.map((failure) => `- ${failure}`).join("\n"));
+  process.exit(1);
+}

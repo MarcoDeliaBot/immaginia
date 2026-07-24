@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v8)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v9)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-8`, hotfix Dashboard resiliente) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-9`, riallineamento verificato degli stati) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -25,8 +25,51 @@
 > 🆕 **Correzione 24/7:** **n8n è NOSTRO**, ma vive su una macchina Linux
 > separata in casa ed è raggiungibile da `https://n8n.primisugoogle.com/`.
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
+>
+> **Fonte di verità degli stati:** release e coda corrente in cima a questo
+> file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
+> momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
+> automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.24-9 — audit degli stati e clipboard cross-project
+
+Il confronto tra roadmap, memoria, cronologia Git, codice e test ha confermato
+che **“Copia e incolla di elementi tra progetti differenti” era già registrato
+correttamente come completato**. L’implementazione è nel commit `920275f`:
+clipboard Fabric serializzata in `localStorage` versionato, condivisa tra
+schede/progetti e reidratata da una nuova istanza dell’editor.
+
+La vecchia prova browser era descritta nel commit ma non esisteva come
+regressione automatica durevole. Ora `test-clipboard-cross-project.mjs` apre
+due editor distinti, copia nel primo, incolla nel secondo e verifica
+serializzazione, forma, colore, accessibilità, link, proprietà custom e offset:
+**6/6**. Il test entra nella suite Editor della CI.
+
+### Riallineamento dei task che risultavano ancora aperti in blocchi storici
+
+| Task | Stato corretto verificato | Residuo realmente aperto |
+|---|---|---|
+| Copia/incolla fra progetti | ✅ V1 completa + regressione 6/6 | Estensioni future multi-device/cloud, non richieste dal task |
+| Auth.js, coverage e smoke CI | ✅ Completati | DB staging e smoke live non mutanti |
+| Payload lista Dashboard | ✅ Non legge più JSON/miniature base64 | Attivazione/migrazione storage esterno |
+| Root autenticata e homepage locali | 🟡 Root e nucleo di 4 mercati completati, con fallback, canonical/hreflang/sitemap | Traduzione editoriale integrale; arabo/RTL e CJK |
+| Telemetria/KPI/ranking A/B | 🟡 Nucleo S5.0 operativo | Feedback esplicito, lineage e calibrazione con dati beta |
+| MUSA | ✅ V1 (`musa-v1.0`) | MUSA V2 con comprensione visuale/affinità |
+| Immaginia Quest | ✅ V1, 37 traguardi | Challenge, attestati e notifiche V2 |
+| Snapping/guide/history | ✅ Confronto e hardening editor completati | Command-history V2 e confronto visuale versioni |
+| Modello plugin interno | ✅ Fondazione tipizzata e gate | SDK/marketplace terzi dopo sandbox e firma |
+| Pannelli Stili e Sfondi | ✅ Entrambi completati | Espansioni editoriali, non il pannello base |
+| Collaborazione asincrona/versioni | ✅ C1–C3 con restore | Team, inviti nominativi, Kanban e realtime C4 |
+| Secondo refactoring Editor/Properties | ✅ Completato | Terzo split progressivo |
+
+Il dettaglio con prove e motivazione di ogni correzione è conservato in
+`docs/AUDIT-ROADMAP-2026-07-24.md`.
+
+Verifica finale: `npm run check` verde (typecheck, lint, audit runtime
+**0 vulnerabilità**, unit/coverage, contratti, build e budget); clipboard
+cross-project **6/6**, coerenza roadmap **14/14**, roadmap browser **8/8**.
 
 ## ✅ RELEASE 2026.07.24-8 — hotfix caricamento progetti
 
@@ -237,6 +280,10 @@ Istruzioni operative: `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md`.
 
 ## 📐 AUDIT STORICO PRE-RELEASE 24/7 — conservato per tracciabilità
 
+> **Snapshot superato:** numeri e stati di questa sezione fotografano il
+> progetto prima delle release 2–9. Non costituiscono la coda attuale e non
+> riaprono Auth.js, coverage, smoke, telemetria, MUSA, Quest, root o clipboard.
+
 L'idea è forte e il prodotto è già molto più ampio di una normale beta, ma
 **ampiezza non significa ancora affidabilità 10/10**. Il repository conta oltre
 **953 file tracciati**, circa **95 mila righe applicative** e **10.708 righe E2E**
@@ -307,9 +354,10 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
    registrazione solo in produzione. Il 24/7 sono stati verificati dal browser
    live: manifest presente, SW registrato/controllante e fallback offline reale.
    Restano: gesti/tastiera su device fisico e poi involucro Capacitor.
-9. **P1 · MUSA/Quest:** implementare il piano già preservato, ma dopo telemetria,
-   licenze e anti-frode. Gamification legata a creazione, apprendimento,
-   reputazione e opportunità; mai puro tempo trascorso.
+9. ✅ **P1 · MUSA/Quest V1 completate nelle release successive:** telemetria,
+   anti-frode, `musa-v1.0` A/B e 37 traguardi server-side. Restano MUSA V2 e
+   Quest V2; gamification legata a creazione, apprendimento, reputazione e
+   opportunità, mai al puro tempo trascorso.
 
 ### Nuove richieste registrate il 23/7
 
@@ -317,15 +365,15 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 |---|---|---|
 | Roadmap pubblica verificabile | ✅ **Costruita** su `/roadmap` | Data, versione, revisione Vercel, link health, sitemap e smoke mobile |
 | Ripristino mobile completo | ✅ **P0 completata e verificata** | Dashboard, Editor, Gallery, Video, Social, Messaggi, Collaborazione, Account, Supporto e Auth; safe-area, zero overflow globale e gate E2E 100/100 su 6 viewport |
-| Homepage diversa per lingua/mercato | ⬜ **Da fare** | URL locali (`/it_it/`, `/pt_pt/`…), contenuti e moduli editoriali indipendenti, metadata/canonical/hreflang e sitemap per lingua |
-| Rilevamento lingua con fallback inglese | 🟡 **Solo UI client oggi** | Preferenza account/cookie → `Accept-Language` → inglese; redirect stabile, override manuale e nessun loop |
-| `immaginia.com` come dashboard del loggato | ⬜ **Da fare** | Utente autenticato: `/` → dashboard; ospite: `/` → homepage locale |
+| Homepage diversa per lingua/mercato | 🟡 **Nucleo completato** | ✅ route `en_us`/`it_it`/`pt_pt`/`ru_ru`, copy centrale distinto, metadata/canonical/hreflang e sitemap; resta l’editoriale integrale di tutte le sezioni |
+| Rilevamento lingua con fallback inglese | ✅ **Fatto server-side** | Preferenza/cookie → `Accept-Language` → inglese, con redirect stabile e fallback |
+| `immaginia.com` come dashboard del loggato | ✅ **Fatto** | Utente autenticato: `/` → `/dashboard`; ospite: `/` → homepage locale |
 | Tradurre tutte le pagine pubbliche | ⬜ **Da fare** | Dopo la stabilizzazione dei contenuti, tradurre homepage, Modelli, legali, SEO e pagine marketing; ogni mercato può avere blocchi diversi |
 | Arabo, cinese, giapponese, coreano | ⬜ **Non presenti** | Aggiungere `ar`, cinese semplificato/tradizionale, `ja`, `ko`; `dir=rtl` per arabo, segmentazione/font CJK e QA tipografica |
 | **Campo ricerca tra i font** (Marco 23/7) | ✅ **Fatto (23/7)** | Filtro live accent-insensitive in cima a `font-sidebar.tsx` + stato "nessun risultato"; stringhe in 32 lingue. Verificato in browser: 90→3 su "garam"→0. `commit 920275f` |
 | Altri Google Fonts gratuiti (Marco 23/7) | ✅ **Fatto (23/7)** + crescita | **156 famiglie** dopo le ondate #F3–#F5; **ricerca + preferiti + recenti** in `font-sidebar.tsx`. **Caricamento pigro fatto**: i font di design escono da `fonts.css` globale → `fonts-design.css`, caricato solo in editor+dashboard (landing −149 KB CSS). Restano: altre famiglie a ondate, famiglie Arabic/CJK. |
 | Pipeline stile Trello | ⬜ **Già in roadmap, non costruita** | Kanban Bozza → Lavorazione → Revisione → Controllo testi → Approvato, collegato a team e approvazioni |
-| Copia/incolla elementi tra progetti | ✅ **Fatto (23/7)** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Verificato cross-tab: copia in una scheda → incolla in un'altra reidrata l'oggetto. `commit 920275f` |
+| Copia/incolla elementi tra progetti | ✅ **Fatto (23/7), gate aggiunto 24/7** | `use-clipboard.ts`: oltre al ref in memoria, serializza in `localStorage` versionato (con `JSON_KEYS`: immagini/gruppi/gradienti/fx/metadati), reidratazione al paste via `enlivenObjects`. Commit `920275f`; regressione automatica cross-project/cross-tab **6/6**. |
 | **Roadmap pubblica dai ticket utenti** (Marco 23/7) | 🟡 **Prototipo completo (23/7)** | Colonne `roadmapPublic`/`roadmapStatus`, PATCH admin, sezione pubblica e **pulsante di promozione nel pannello admin** sono fatti. Restano da decidere con Marco: **voto** e **regole di moderazione**. |
 | Cross Cut, Linocut, Outliner, Liquid, Shifter | ✅ **Completati** | Algoritmi originali, UI, persistenza, 32 traduzioni e test E2E; non sono più “prossimi” |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
@@ -489,7 +537,10 @@ posso verificare e integrare il codice, ma non inventare una chiave Cloudflare.
 Il codice può essere preparato prima, ma non va dichiarato “attivo” senza quelle
 azioni.
 
-### Coda autonoma concreta dopo la Mobile Recovery
+### Coda autonoma concreta dopo la Mobile Recovery — STORICA
+
+> Questa coda è stata eseguita in gran parte dalle release 2–9. Per il lavoro
+> corrente usare esclusivamente “Prossima coda autonoma dopo questa release”.
 
 Questi blocchi possono essere progettati, implementati, testati, documentati,
 pubblicati e verificati senza intervento di Marco, finché non richiedono una
@@ -539,14 +590,16 @@ decisione legale o una nuova credenziale esterna:
   AVATAR base64 delle liste (Explore, classifica, feed, gallery, raccolte,
   singolo design) in URL a `/u/<handle>/og-image`, route cacheabile all'edge.
   Niente più decine di KB di base64 ripetuti per card. `commit 3f04d3f`.
-- **🟡 Egress dashboard + storage non attivo:** la lista progetti legge ancora tutti i JSON per
-  slideshow e conteggio pagine. È il prossimo rubinetto Neon da chiudere.
+- **🟡 Storage esterno non attivo; egress Dashboard ✅ chiuso:** la lista progetti
+  usa una selezione metadata esplicita, calcola `pageCount` nel DB e non legge
+  più JSON Fabric né byte/base64 delle miniature.
   (✅ già chiusi 22-23/7: la lista template non legge più `json`/base64
   — `commit 53deba7`; l'autosave PATCH/create/duplica non ritorna più
   l'intero disegno con `.returning()` — `commit 4f631f9`; anteprime template su
   **route dedicata cacheabile** `/api/img/template/[id]` fuori dalla catch-all
   e og-image/avatar edge-cached — `commit 3f04d3f`.) **Resta solo la
-  dashboard-slideshow**. Il codice R2 è pronto, ma il live 24/7 segnala
+  dashboard-slideshow**, chiusa nella release `2026.07.24-2`. Il codice R2 è
+  pronto, ma il live 24/7 segnala
   `configured:false` perché manca `STORAGE_SECRET_KEY`; finché non viene
   completata/ruotata la credenziale, le miniature restano nel fallback base64.
 - **🟡 Termini/licenza remix:** rendere esplicita e tecnicamente persistente la
@@ -660,11 +713,13 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   sottotitoli auto (Whisper), transizioni tra clip, velocità/slow-mo e il resto
   del parco-effetti. Piano onde 1-2-3 in `docs/STUDIO-VIDEO-PRO.md` §7.
   Motore attuale ffmpeg.wasm; migrazione a WebAV(MIT)+WebCodecs pianificata.
-- **Lingue**: 32 europee live nell'app. **Arabo, cinese, giapponese e coreano
+- **Lingue**: 32 europee live nell'app. ✅ La root e le homepage indicizzabili
+  `en_us`, `it_it`, `pt_pt`, `ru_ru` usano routing server-side, fallback
+  inglese, canonical, hreflang e sitemap; resta la traduzione editoriale
+  integrale delle sezioni lunghe. **Arabo, cinese, giapponese e coreano
   non sono ancora presenti**; vanno aggiunti con font adatti, `dir=rtl` per
   l'arabo e QA su composizione/segmentazione CJK. Restano inoltre
-  Serbo/Bosniaco/Macedone/Montenegrino, regionali, Turco ed Ebraico. La homepage
-  italiana attuale è HTML separato e non usa ancora questo motore.
+  Serbo/Bosniaco/Macedone/Montenegrino, regionali, Turco ed Ebraico.
 - **Import SVG** ✅ RINFORZATO (22/7, [A13]): forme, testi E immagini entrano
   come livelli. Il parser SVG di fabric 5.3 creava gli oggetti immagine ma
   lasciava l'elemento VUOTO → l'immagine spariva al ricaricamento: ora ogni
@@ -686,10 +741,11 @@ Le nuove idee non sono cancellate: restano ordinate dopo queste fondamenta.
   locale autenticato**, ✅ [P3] **confronto snapping/guide + hardening history**,
   ✅ [P3] **modello plugin interno tipizzato**. Estensione futura preservata:
   SDK/marketplace per plugin terzi soltanto dopo sandbox, permessi e firma.
-- ✅ **⭐ IMMAGINIA SOCIAL S1-S4 (IMPORTANTE)**: profili, pubblicazione,
+- ✅ **⭐ IMMAGINIA SOCIAL S1-S4 + MUSA/QUEST V1 (IMPORTANTE)**: profili, pubblicazione,
   Esplora, like, follow + amicizia, commenti, remix, raccolte, ranking,
-  notifiche e messaggi sono completi. Restano S5-S9 e i guardrail elencati
-  nello studio del modello social.
+  notifiche e messaggi sono completi; telemetria, replay A/B, MUSA V1 e Quest
+  V1 sono attivi. Restano le estensioni S5.3–S9 e i guardrail elencati nello
+  studio del modello social.
 - ✅ **🎫 SISTEMA DI TICKETING / SUPPORTO V1** (richiesta Marco 20/7): centro
   assistenza, thread, coda admin, risposta e notifiche completi. Restano le
   estensioni email dipendenti da SMTP e gli SLA/report avanzati.
@@ -1202,12 +1258,13 @@ Termini live oggi consentono solo la visualizzazione: NON cambiarli da soli.
 
 **Fasi, senza cancellare il resto della roadmap:**
 
-1. ⬜ **S5.0 strumenti di misura** — impression/posizione/versione algoritmo,
-   eventi significativi, “Mi ispira”/“Non mi interessa”, lineage e dashboard beta.
-2. ⬜ **S5.1 MUSA V0 in DB** — score per impression con smoothing, creator
-   emergenti, serendipità e re-ranking anti-ripetizione; A/B vs likeCount.
-3. ⬜ **S5.2 Quest V1** — ledger progressi, 30–40 traguardi, prossimo obiettivo,
-   Sala trofei, attestati e anti-farming.
+1. 🟡 **S5.0 strumenti di misura — nucleo fatto**: impression, posizione,
+   versione/variante algoritmo, eventi significativi, KPI e dashboard beta ✅;
+   restano “Mi ispira”/“Non mi interessa” e lineage.
+2. ✅ **S5.1 MUSA V1 in DB** — score versionato con smoothing, creator
+   emergenti, serendipità, diversità autore e A/B stabile contro Beauty.
+3. ✅ **S5.2 Quest V1** — 37 traguardi server-side, prossimo obiettivo, livelli,
+   quattro percorsi e Sala trofei. Attestati e challenge passano a Quest V2.
 4. ⬜ **S5.3 Challenge/Studio Sprint** — missioni, divisioni settimanali e mostra.
 5. ⬜ **S5.4 Gorse** — candidati personalizzati + fallback DB; MUSA conserva la
    decisione finale multi-obiettivo.
@@ -1216,8 +1273,8 @@ Termini live oggi consentono solo la visualizzazione: NON cambiarli da soli.
 7. ⬜ **S5.6 Scelta MUSA/curatori** — confronti volontari, motivazioni e
    reputazione; dati proprietari per il gusto.
 8. ⬜ **S6/S7** — critica, portfolio, disponibilità, brief, matching e gig.
-9. 🟡 **S8 mobile/app** — PWA installabile/offline ✅; restano
-   MUSA+Quest+creazione rapida touch, QA fisica e Capacitor/store.
+9. 🟡 **S8 mobile/app** — PWA installabile/offline, MUSA e Quest ✅; restano
+   creazione rapida touch, QA fisica e Capacitor/store.
 
 **Vincolo economico beta:** nessuna pubblicità ora. Ads e boost restano
 preservati per dopo; un contenuto promosso dovrà essere dichiarato e separato
@@ -1296,11 +1353,12 @@ Due repo MIT studiati e VERIFICATI su GitHub (analisi completa in CONTINUA
   appare in PNG/JPG/SVG/PDF/PPTX). Il logo ripetuto usa una sola texture,
   resta compatto nel JSON e accetta solo PNG/JPG/WebP ≤5 MB. UI in 32 lingue;
   `test-watermark` **23/23**.
-- ⬜ **[P3] Confronto SNAPPING / GUIDE / HISTORY** — mettere i loro accanto
-  ai nostri e rubare i miglioramenti puntuali (non riscrivere: abbiamo già
-  guide con distanze numeriche + snapping magnetico).
-- ⬜ **[P3] Modello a PLUGIN** — riferimento architetturale per organizzare
-  le feature come plugin registrabili man mano che l'editor cresce.
+- ✅ **[P3] Confronto SNAPPING / GUIDE / HISTORY** — confronto e hardening
+  completati: rami undo corretti, budget 50 snapshot/12 MB, guide bloccate
+  rispettate e gate `test-history` 10/10 + `test-grid-guides` 12/12.
+- ✅ **[P3] Modello a PLUGIN interno** — manifesto tipizzato, pannelli/rail
+  registrabili e gate di contratto/UI. Restano, separati, SDK e marketplace
+  per terzi dopo sandbox, permessi e firma.
 - NOTA: il repo è maturo ma RALLENTATO nel 2025-26 (release archiviate,
   stanno rifacendo il core) → prendere gli ALGORITMI, non dipenderci come
   libreria npm.
@@ -1388,20 +1446,17 @@ SOTTO-DECISIONE per Marco: partire dai **connettori intelligenti manuali**
 (mattone riusabile) e poi aggiungere il **diagramma-da-AI** sopra? Priorità:
 MEDIA-ALTA (richiesta utenti). Dettaglio analisi archify in CONTINUA 68ª.
 
-### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — da fare
+### 🎨 FEATURE-MINING VISTACREATE (19/7, screenshot Marco) — stato riallineato
 Fatte subito (19/7): dialog "Crea un nuovo design" con 28 formati per
 categoria + formato personalizzato con lucchetto proporzioni (banner
 dashboard + File→Nuovo dell'editor); template → scelta "Sostituisci /
 Aggiungi come nuova pagina" con memoria della scelta (sfrutta il nostro
 multi-pagina). Il menu destro con scorciatoie visibili c'era già.
-- ⬜ **Pannello STILI** (il più bello dei loro): "Stile del progetto"
-  (palette estratta dagli oggetti sul foglio), palette di colori pronte
-  applicabili a un click, combinazioni di font curate (display+body),
-  "stili pronti" = palette+font insieme. Base: abbiamo già 26 famiglie
-  font e i colori per-oggetto — serve l'euristica "applica palette".
-- ⬜ **Pannello SFONDI dedicato**: tab Foto (le nostre /api/images) /
-  Colori (palette + picker), "sfondi recenti", foto "di tendenza";
-  "usa come sfondo" = immagine a cover dietro a tutto (o fill colore).
+- ✅ **Pannello STILI**: `styles-sidebar.tsx`, 14 palette applicate secondo
+  luminanza e combinazioni curate titolo/corpo.
+- ✅ **Pannello SFONDI dedicato**: `background-sidebar.tsx`, tab Foto/Colori,
+  palette, gradienti, picker, recenti, ricerca/tendenza e sfondo cover
+  persistente; regressione `test-background` 11/11.
 - ✅ FATTO (22/7) Home dashboard con RICERCA dei formati ("Crea qualsiasi
   design"): cercando un formato (biglietto da visita, CV, YouTube, menu…)
   compaiono 20 formati pronti da creare con un clic. Test 8/8.
@@ -1492,7 +1547,8 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
 > Queste parti prima erano sparse — Business/Team/Trello vivevano SOLO in
 > `docs/immaginia-roadmap.html` (Tappa 4), Scuola/Professori/Società SOLO nei due
 > studi. Ora la fonte unica è **qui**. Le priorità le decide Marco ("lo faccio dopo");
-> l'ordine sotto è solo una proposta. Tutto ⬜ DA FARE salvo dove indicato.
+> l'ordine sotto è solo una proposta. Gli stati sono stati riallineati: il
+> nucleo asincrono e le versioni sono fatti; team, Kanban e realtime restano.
 
 ### A) 👥 TEAM / GRUPPI / AGENZIE — «da strumento a piattaforma»
 *(fonte storica: `immaginia-roadmap.html` Tappa 4 — Business/Team)*
@@ -1501,17 +1557,17 @@ multi-pagina). Il menu destro con scorciatoie visibili c'era già.
   assegnare ruoli (owner / editor / viewer). È il mattone di tutto il resto.
   I ruoli esistono già lato utente (`src/lib/roles.ts`, admin/superuser) —
   qui vanno estesi a livello di **team**.
-- ⬜ **Condivisione progetti** `PRO`: coi membri del team + esterni autorizzati
-  via email (link con permessi). Il nucleo asincrono di condivisione esiste già
-  (vedi "Collaborazione professionale"); qui si aggiunge il perimetro-team.
+- 🟡 **Condivisione progetti** `PRO`: il nucleo asincrono C1–C3 è completo
+  (link privati, ruoli, commenti, approvazione, versioni/restore); restano
+  membri di team, inviti nominativi via email e ruolo editor.
 - ⬜ **📋 Pipeline stile Trello (kanban)** `PRO` — **il clone di Trello di cui
   parlavamo**: colonne **Bozza → Lavorazione → Revisione → Controllo testi →
   Approvato**, card = progetti che si trascinano tra le colonne. È il flusso di
   approvazione per agenzie/team. Da rubare: pattern kanban da un progetto MIT
   (dnd-kit è già nell'ecosistema React, permissivo).
-- ⬜ **🕘 Log modifiche / cronologia versioni** `PRO`: chi ha cambiato cosa e
-  quando, con **ripristino**. La tabella `activity_log` esiste già (richiesta
-  18/7 ✅) — qui si aggiunge lo **snapshot versione + restore** (#53).
+- ✅ **🕘 Log modifiche / cronologia versioni V1** `PRO`: `activity_log`,
+  snapshot a ogni revisione, autore/orario/dimensioni, elenco e ripristino
+  reversibile. Restano confronto visuale e snapshot nominati manualmente.
 - ⬜ **Collaborazione in tempo reale**: avatar, presenza, cursori. Da valutare
   **dopo** l'Area Business (è la parte più costosa: serve un server realtime,
   es. Yjs/CRDT — permissivo). Il nucleo **asincrono** è già completo.

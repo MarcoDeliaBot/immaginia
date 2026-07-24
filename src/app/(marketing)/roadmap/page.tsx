@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-8";
+const ROADMAP_VERSION = "2026.07.24-9";
 const UPDATED_AT = "24 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Audit degli stati: chiusi i falsi aperti rimasti nei blocchi storici e aggiunto un controllo automatico di coerenza fra roadmap locale e pubblica",
   "Hotfix Dashboard: la lista progetti gestisce JSON vuoto o storico non valido senza più trasformare un singolo documento in un errore generale",
   "Anteprime Admin reali: miniature private lazy nelle card, fallback dal JSON Fabric e apertura multipagina a schermo intero",
   "Secondo refactoring Editor/Properties: import SVG/PSD e sezioni proprietà estratti, moduli ridotti e nuovi budget anti-regressione",
@@ -72,7 +73,7 @@ const delivered = [
   "Collaborazione, cronologia versioni, supporto e amministrazione",
   "Ripristino mobile completo: 11 aree e 6 viewport nel gate 100/100",
   "32 lingue dell’area europea e 156 famiglie di font disponibili",
-  "Ricerca, preferiti e recenti tra i 156 font; copia/incolla tra progetti e schede",
+  "Ricerca, preferiti e recenti tra i 156 font; copia/incolla tra progetti e schede verificato da una regressione automatica dedicata",
   "App installabile con apertura offline (service worker)",
   "Editor più leggero all’avvio: pannelli, esportazione PDF e font di design caricati solo quando servono",
   "Editor più curato su mobile: tabelle scrivibili, zoom a due dita, pannelli a metà schermo, anteprime pagina richiudibili, guide disattivabili e tooltip leggibili",

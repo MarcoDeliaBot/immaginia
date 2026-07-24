@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-8</title>
+  <title>Immaginia · Stato 2026.07.24-9</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,15 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-8 · aggiornata 24 luglio 2026</p>
-    <h1>Dashboard progetti di nuovo resiliente</h1>
-    <p class="lead">Un progetto nuovo con JSON ancora vuoto non può più bloccare l'intera lista. Il conteggio pagine valida ogni documento prima del cast, conserva i multipagina sani e non cancella né riscrive i dati beta.</p>
+    <p class="meta">ROADMAP 2026.07.24-9 · aggiornata 24 luglio 2026</p>
+    <h1>Stati della roadmap riallineati</h1>
+    <p class="lead">Codice, test, Git e documenti sono stati confrontati: i lavori realmente chiusi non restano più aperti nei blocchi storici, mentre ogni residuo futuro rimane conservato con un nome distinto.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">AUDIT STATI</span><h3>Falsi aperti corretti</h3><p>Root/locali, MUSA V1, Quest V1, coverage/smoke, guide/plugin, Stili, Sfondi e versioni sono riallineati alle prove del prodotto.</p></article>
+    <article class="card ok"><span class="tag ok">CLIPBOARD 6/6</span><h3>Copia/incolla fra progetti</h3><p>Confermata completata: due editor distinti verificano persistenza, reidratazione e proprietà custom nel gate automatico.</p></article>
     <article class="card ok"><span class="tag ok">HOTFIX 22P02</span><h3>Progetti nuovamente caricabili</h3><p>JSON vuoto o storico non valido resta visibile come progetto a una pagina; gli altri documenti e le anteprime continuano a caricarsi normalmente.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · 27/27</span><h3>Anteprime Admin vere</h3><p>Miniatura privata lazy; quando manca, la card ricostruisce il canvas dal JSON. Il clic apre tutte le pagine a schermo intero.</p></article>
     <article class="card ok"><span class="tag ok">MUSA V1</span><h3>Ranking in A/B e replay</h3><p>Beauty e MUSA sono assegnati stabilmente, misurati nella telemetria e confrontabili dal pannello Admin.</p></article>
@@ -75,7 +77,7 @@
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
     <article class="card ok"><h3>Quality gate</h3><p>Typecheck, lint, audit runtime, coverage, storage, MCP, build e budget tutti verdi.</p></article>
-    <article class="card ok"><h3>Browser reale</h3><p>Admin 27/27, locali 14/14, Quest 13/13, Properties 11/11, PSD 19/19, SVG 10/10 e FX 35/35; nessun retry.</p></article>
+    <article class="card ok"><h3>Browser reale</h3><p>Clipboard 6/6, Admin 27/27, locali 14/14, Quest 13/13, Properties 11/11, PSD 19/19, SVG 10/10 e FX 35/35; nessun retry.</p></article>
     <article class="card ok"><h3>Mobile</h3><p>Mobile Recovery 100/100 su 11 aree e 6 viewport, incluso landscape e tablet.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Editor 471 kB First Load; 1.314.085 B raw e 397.051 B gzip sotto budget.</p></article>
     <article class="card"><h3>Produzione</h3><p>La revisione distribuita è esposta dinamicamente sulla roadmap pubblica; health, route locali e roadmap vengono controllati a ogni consegna.</p></article>
@@ -117,7 +119,7 @@
   </div>
 
   <h2>Fonti di verità</h2>
-  <p class="links"><a href="../ROADMAP.md">ROADMAP.md</a> · <a href="../CONTINUA.md">CONTINUA.md</a> · <a href="https://www.immaginia.com/roadmap">roadmap pubblica</a> · <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">guida servizi esterni</a></p>
+  <p class="links"><a href="../ROADMAP.md">ROADMAP.md</a> · <a href="../CONTINUA.md">CONTINUA.md</a> · <a href="AUDIT-ROADMAP-2026-07-24.md">audit stati</a> · <a href="https://www.immaginia.com/roadmap">roadmap pubblica</a> · <a href="CONFIGURAZIONE-SERVIZI-ESTERNI.md">guida servizi esterni</a></p>
 </main>
 </body>
 </html>
