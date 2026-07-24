@@ -728,21 +728,34 @@ const AdminPage = () => {
                   </p>
                 )}
 
+                {/* Una variabile FACOLTATIVA assente non è un errore: in
+                    rosso accanto a "chiavi indispensabili" faceva sembrare
+                    bloccante STORAGE_PUBLIC_URL (segnalato da Marco 24/7). */}
                 {sh.present && (
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {Object.entries(sh.present).map(([k2, v]) => (
-                      <span
-                        key={k2}
-                        className={
-                          "rounded-lg px-2.5 py-1 text-[13px] font-medium " +
-                          (v
-                            ? "bg-emerald-100 text-emerald-800"
-                            : "bg-red-100 text-red-800")
-                        }
-                      >
-                        {v ? "✓" : "✕"} {k2}
-                      </span>
-                    ))}
+                    {Object.entries(sh.present).map(([k2, v]) => {
+                      const optional = (sh.optional ?? ["region", "publicUrl"]).includes(k2);
+                      return (
+                        <span
+                          key={k2}
+                          className={
+                            "rounded-lg px-2.5 py-1 text-[13px] font-medium " +
+                            (v
+                              ? "bg-emerald-100 text-emerald-800"
+                              : optional
+                              ? "bg-slate-100 text-slate-600"
+                              : "bg-red-100 text-red-800")
+                          }
+                        >
+                          {v ? "✓" : optional ? "–" : "✕"} {k2}
+                          {!v && optional && (
+                            <span className="ml-1 text-[12px] font-normal">
+                              (facoltativa)
+                            </span>
+                          )}
+                        </span>
+                      );
+                    })}
                   </div>
                 )}
 

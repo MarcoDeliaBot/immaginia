@@ -154,6 +154,13 @@ sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
 `tables` deve contenere `abuse_review`, `public_design.canvasSignals` e
 `quest_notice`.
 
+> ⚠️ **Diagnostica R2 (24/7):** `STORAGE_PUBLIC_URL` compariva in rosso fra le
+> "chiavi indispensabili" pur essendo facoltativa: sembravano mancare due
+> bloccanti invece di una. Ora la rotta distingue obbligatorie e facoltative e
+> nomina la variabile esatta. **Manca solo `STORAGE_SECRET_KEY`** — finché non
+> c'è, le miniature restano nel database: è il comportamento previsto, non un
+> guasto.
+>
 > ⚠️ **Correzione del 24/7:** la chiave della migrate si legge **solo**
 > dall'intestazione `x-admin-key`. `/api/admin/migrate?key=…` aperto dal
 > browser risponde **sempre 401** — `CLAUDE.md` lo documentava male e Marco ci

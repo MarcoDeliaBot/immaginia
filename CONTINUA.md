@@ -76,6 +76,14 @@ portali al completamento». Fatti tutti e cinque, ognuno con prove.
 In `/admin`, pulsante **"Esegui la migrazione"** (nuovo, 24/7): `tables` deve
 contenere `abuse_review`, `public_design.canvasSignals` e `quest_notice`.
 
+**Diagnostica R2 fuorviante (segnalata da Marco 24/7):** il pannello mostrava
+`STORAGE_PUBLIC_URL` in rosso accanto a "mancano chiavi indispensabili", ma è
+**facoltativa** (`isStorageConfigured` richiede solo endpoint, bucket,
+accessKey e secret). Sembravano mancare due bloccanti quando ne manca una sola.
+Ora `/storage-health` distingue `required` da `optional`, nomina la variabile
+esatta da aggiungere su Vercel (`STORAGE_SECRET_KEY`) e il pannello mostra le
+facoltative in grigio con l'etichetta "(facoltativa)".
+
 **Errore trovato subito da Marco:** `CLAUDE.md` documentava
 `/api/admin/migrate?key=imm-setup-2026`, ma `hasAdminSetupKey` legge **solo**
 l'header `x-admin-key` — dal browser risponde sempre `{"error":"Unauthorized"}`.

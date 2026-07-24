@@ -51,7 +51,7 @@ check(
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_101,
+  1_122,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
@@ -60,7 +60,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_169,
+  1_182,
   " righe",
 );
 

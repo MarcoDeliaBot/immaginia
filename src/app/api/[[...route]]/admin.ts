@@ -200,19 +200,36 @@ const app = new Hono<{ Variables: AdminVariables }>()
     try {
       endpointHost = env.endpoint ? new URL(env.endpoint).host : null;
     } catch {}
+    // Quali env sono davvero indispensabili (isStorageConfigured) e quali no.
+    // Senza questa distinzione il pannello mostrava STORAGE_PUBLIC_URL con la
+    // croce accanto a "chiavi indispensabili", facendo sembrare bloccante una
+    // variabile facoltativa (segnalato da Marco il 24/7).
+    const REQUIRED = ["endpoint", "bucket", "accessKey", "secret"] as const;
+    const missingRequired = REQUIRED.filter((name) => !present[name]);
     const base = {
       present,
+      required: REQUIRED,
+      optional: ["region", "publicUrl"],
+      missingRequired,
       endpointHost,
       bucket: env.bucket ?? null,
       region: env.region ?? null,
     };
     if (!isStorageConfigured(env)) {
+      const names = missingRequired
+        .map((name) =>
+          name === "accessKey"
+            ? "STORAGE_ACCESS_KEY"
+            : name === "secret"
+            ? "STORAGE_SECRET_KEY"
+            : `STORAGE_${name.toUpperCase()}`,
+        )
+        .join(", ");
       return c.json({
         ok: false,
         configured: false,
         step: "config",
-        error:
-          "Env STORAGE_* incomplete: mancano una o più chiavi indispensabili (vedi 'present').",
+        error: `Manca ${missingRequired.length === 1 ? "questa variabile" : "queste variabili"} su Vercel: ${names}. STORAGE_REGION e STORAGE_PUBLIC_URL sono facoltative.`,
         ...base,
       });
     }
