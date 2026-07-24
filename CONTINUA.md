@@ -90,6 +90,20 @@ il percorso di **bootstrap**, deve funzionare anche a database vuoto quando
 nessun ruolo esiste ancora, quindi non può fidarsi di un ruolo letto dal
 database. Il confine resta dov'era.
 
+**Correzione di rotta chiesta da Marco (24/7): R2 NON va configurata.**
+Avevo elencato `STORAGE_SECRET_KEY` fra le cose da fare, ma il piano
+infrastruttura aveva già deciso il contrario: lo storage di produzione sarà
+**SeaweedFS sul VPS ServerPlan**, e «Cloudflare R2 resta soltanto un'eventuale
+destinazione off-site, **non un requisito di produzione**»
+(`docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`, sezione Storage). Stavo chiedendo
+a Marco di procurarsi una chiave per un servizio che abbiamo deciso di non
+usare.
+Le `STORAGE_*` non sono specifiche di R2: sono lo standard S3, quindi la
+stessa `STORAGE_SECRET_KEY` conterrà il segreto di SeaweedFS al cutover — il
+codice del provider non cambia. Aggiornati `docs/STATO.html` (punto 7 non è
+più "in attesa della Secret Access Key"), `ROADMAP.md` e la roadmap pubblica,
+che parlano di storage compatibile S3 e non più di R2 come passo pendente.
+
 **Diagnostica R2 fuorviante (segnalata da Marco 24/7):** il pannello mostrava
 `STORAGE_PUBLIC_URL` in rosso accanto a "mancano chiavi indispensabili", ma è
 **facoltativa** (`isStorageConfigured` richiede solo endpoint, bucket,

@@ -94,7 +94,7 @@ const delivered = [
   "Menu sugli elementi: tag, «Trova contenuti simili» e «Segnala» (crea un ticket)",
   "Colori del progetto: quando scegli un colore, ti proponiamo quelli già usati nel disegno",
   "Rotellina di rotazione spostata sotto l’elemento, come Canva: più chiara e senza accavallarsi con la barra d’azione",
-  "Diagnostica storage R2 nel pannello admin: prova reale (scrive, rilegge e cancella) per capire subito perché una miniatura non arriva nel bucket",
+  "Diagnostica dello storage nel pannello admin: prova reale (scrive, rilegge e cancella) per capire subito perché una miniatura non arriva nel bucket — vale per qualsiasi storage compatibile S3, quindi anche per quello che ospiteremo sul nostro server",
 ];
 
 const autonomous = [

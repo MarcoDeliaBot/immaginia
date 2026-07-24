@@ -163,9 +163,19 @@ sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
 > ⚠️ **Diagnostica R2 (24/7):** `STORAGE_PUBLIC_URL` compariva in rosso fra le
 > "chiavi indispensabili" pur essendo facoltativa: sembravano mancare due
 > bloccanti invece di una. Ora la rotta distingue obbligatorie e facoltative e
-> nomina la variabile esatta. **Manca solo `STORAGE_SECRET_KEY`** — finché non
+> nomina la variabile esatta. Manca solo `STORAGE_SECRET_KEY` — finché non
 > c'è, le miniature restano nel database: è il comportamento previsto, non un
 > guasto.
+>
+> 🛑 **Non configurare R2 adesso (correzione Marco, 24/7).** Il piano
+> infrastruttura ha già deciso: lo storage di produzione sarà **SeaweedFS sul
+> VPS ServerPlan**, e «Cloudflare R2 resta soltanto un'eventuale destinazione
+> off-site, **non un requisito di produzione**»
+> (`docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`). Le `STORAGE_*` non sono
+> specifiche di R2: sono lo standard S3, quindi la stessa
+> `STORAGE_SECRET_KEY` conterrà il segreto di SeaweedFS al cutover. Chiedere
+> ora la chiave R2 era un residuo di prima di quella decisione: rimosso dalle
+> cose da fare.
 >
 > ⚠️ **Correzione del 24/7:** la chiave della migrate si legge **solo**
 > dall'intestazione `x-admin-key`. `/api/admin/migrate?key=…` aperto dal
