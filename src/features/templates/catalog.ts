@@ -39,6 +39,15 @@ export type CatalogTemplate = {
   /** slug del template (unico dentro la categoria) */
   slug: string;
   source: "builtin" | "db";
+  /**
+   * Nome da usare in titolo e descrizione. Coincide con `name`, tranne quando
+   * due modelli della stessa categoria si chiamano uguale: in quel caso porta
+   * un ordinale, così le due pagine non si presentano a Google con lo STESSO
+   * titolo — cioè non competono fra loro (audit SEO 25/7).
+   */
+  metaName: string;
+  /** true se il nome è duplicato: utile a segnalarlo in Admin. */
+  duplicateName?: boolean;
 };
 
 // ── FAQ comuni riusabili ──────────────────────────────────────────────
@@ -143,6 +152,7 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
     categorySlug: categorySlugOf(t.width, t.height),
     slug: slugify(t.name),
     source: "builtin" as const,
+    metaName: t.name,
   }));
 
   let dynamic: CatalogTemplate[] = [];
@@ -175,13 +185,19 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
       categorySlug: categorySlugOf(t.width, t.height),
       slug: slugify(t.name),
       source: "db" as const,
+      metaName: t.name,
     }));
   } catch {
     // Neon irraggiungibile (es. build con URL fittizia): solo i built-in.
   }
 
-  // slug unico dentro la stessa categoria: in caso di collisione, suffisso id
+  // slug unico dentro la stessa categoria: in caso di collisione, suffisso id.
+  // Lo slug bastava a non far collidere gli URL, ma NON i metadati: due
+  // modelli omonimi producevano titolo e descrizione identici e le due pagine
+  // finivano a competere fra loro nei risultati (audit 25/7). Qui numeriamo
+  // anche il nome usato nei metadati, senza toccare il nome vero del progetto.
   const seen = new Set<string>();
+  const nameCount = new Map<string, number>();
   const all = [...builtins, ...dynamic];
   for (const t of all) {
     let key = `${t.categorySlug}/${t.slug}`;
@@ -191,6 +207,12 @@ const buildCatalog = async (): Promise<CatalogTemplate[]> => {
       key = `${t.categorySlug}/${t.slug}`;
     }
     seen.add(key);
+
+    const nameKey = `${t.categorySlug}/${t.name.toLowerCase()}`;
+    const occurrence = (nameCount.get(nameKey) ?? 0) + 1;
+    nameCount.set(nameKey, occurrence);
+    t.metaName = occurrence > 1 ? `${t.name} (${occurrence})` : t.name;
+    t.duplicateName = occurrence > 1;
   }
   return all;
 };

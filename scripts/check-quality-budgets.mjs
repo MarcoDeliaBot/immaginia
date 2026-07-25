@@ -51,7 +51,7 @@ check(
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_147,
+  1_211,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
@@ -60,7 +60,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_186,
+  1_190,
   " righe",
 );
 
@@ -121,6 +121,12 @@ const splitModules = [
     module: "src/app/admin/admin-ticket-badge.tsx",
     consumer: "src/app/admin/page.tsx",
     marker: "AdminTicketBadge",
+  },
+  {
+    label: "editor pagine fuori dal pannello Admin",
+    module: "src/app/admin/admin-pages-editor.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminPagesEditor",
   },
   {
     label: "ombra immagine fuori da Properties",

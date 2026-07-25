@@ -7,8 +7,8 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.24-13";
-const UPDATED_AT = "24 luglio 2026";
+const ROADMAP_VERSION = "2026.07.25-14";
+const UPDATED_AT = "25 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -45,6 +45,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Le pagine del sito si modificano dal pannello di controllo: testi, immagini, ordine delle sezioni e tema, senza aspettare un aggiornamento. Salviamo contenuti e non codice, così una pagina pubblica non può rompersi",
+  "Il sito si presenta meglio nei motori di ricerca: ogni pagina ha ora un titolo proprio e leggibile, una descrizione che non viene tagliata a metà e un’anteprima quando la condividi",
   "Le pagine tradotte dichiarano finalmente la propria lingua: prima ogni pagina si presentava come inglese, e chi usa uno screen reader si sentiva leggere l’italiano con la pronuncia sbagliata",
   "Pannello di controllo: il collegamento ai ticket mostra quanti aspettano una risposta, si aggiorna da solo e resta silenzioso quando non c’è nulla da leggere",
   "Sfide della settimana: tre obiettivi uguali per tutti, scelti in modo trasparente e ricalcolabili da chiunque, senza premiare il tempo passato nell’app",
@@ -100,6 +102,7 @@ const delivered = [
 ];
 
 const autonomous = [
+  "Portare i contenuti attuali di homepage e landing dentro l’editor, così ogni sezione diventa modificabile",
   "Quinto split dei moduli dell’editor e altra riduzione progressiva del debito tecnico",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
@@ -125,10 +128,6 @@ const active = [
 ];
 
 const planned = [
-  {
-    title: "Modificare le pagine del sito dal pannello",
-    text: "Cambiare testi, immagini, ordine delle sezioni e tema di homepage e landing senza aspettare un rilascio. Il piano è scritto: preferiamo salvare contenuti strutturati invece di codice libero, così una pagina pubblica non può rompersi né diventare un rischio di sicurezza.",
-  },
   {
     title: "App negli store (iOS/Android)",
     text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",
@@ -178,13 +177,17 @@ const planned = [
 export const metadata: Metadata = {
   title: "Roadmap pubblica · Immaginia",
   description:
-    "Stato del prodotto, priorità e prossime funzioni di Immaginia.",
+    "Che cosa è già disponibile in Immaginia, che cosa stiamo consolidando e che cosa costruiremo: stato, priorità e prossime funzioni.",
   alternates: { canonical: "/roadmap" },
   openGraph: {
     title: "Roadmap pubblica · Immaginia",
     description:
       "Cosa è disponibile, cosa stiamo consolidando e cosa costruiremo.",
     url: "/roadmap",
+    // Next NON eredita le immagini del layout radice quando la pagina
+    // definisce il proprio openGraph: senza questa riga la condivisione
+    // resta senza anteprima (audit SEO 25/7).
+    images: ["/og.png"],
   },
 };
 

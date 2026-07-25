@@ -22,7 +22,8 @@ export const LANDING_LOCALES = {
   },
   ru_ru: {
     language: "ru-RU",
-    title: "Immaginia · Профессиональный дизайн бесплатно во время бета-теста",
+    // 60 caratteri: oltre, Google tronca il titolo (audit 25/7)
+    title: "Immaginia · Профессиональный дизайн бесплатно",
     description:
       "Создавайте публикации, презентации и печатные материалы в полном редакторе с ИИ и творческим сообществом.",
     market: "Россия",

@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import {
+  SEO_DESCRIPTION_MAX,
+  SEO_TITLE_MAX,
+  clampMeta,
+} from "@/lib/seo-meta";
+
 import "../../../immaginia-landing.css";
 import "../../modelli.css";
 import {
@@ -35,8 +41,19 @@ export async function generateMetadata({
   const t = await getTemplate(slug, template);
   const cat = getCategory(slug);
   if (!t || !cat) return { title: "Modello · Immaginia" };
-  const title = `${t.name} — modello gratis da personalizzare · Immaginia`;
-  const description = `Personalizza gratis il modello «${t.name}» (${dimLabel(t.width, t.height)}) online: cambia testi, colori e immagini e scarica in alta risoluzione. Senza filigrana, senza abbonamento.`;
+  // Audit SEO 25/7: questi due modelli producevano titoli di 62-75 caratteri e
+  // descrizioni di 164-182 su TUTTE le pagine modello — oltre le soglie in cui
+  // Google tronca (60 e 160), quindi nei risultati apparivano mozzati a metà
+  // parola. `clampMeta` accorcia sul confine di parola e solo quando serve, per
+  // non sacrificare i nomi corti che stavano già bene.
+  const title = clampMeta(
+    `${t.metaName} — modello gratis · Immaginia`,
+    SEO_TITLE_MAX,
+  );
+  const description = clampMeta(
+    `Personalizza «${t.metaName}» (${dimLabel(t.width, t.height)}): cambia testi, colori e immagini e scarica in alta risoluzione. Senza filigrana.`,
+    SEO_DESCRIPTION_MAX,
+  );
   return {
     title,
     description,

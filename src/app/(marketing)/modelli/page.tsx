@@ -19,9 +19,10 @@ export const revalidate = 300; // ISR: la vetrina si aggiorna coi nuovi template
 const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
 export const metadata: Metadata = {
-  title: "Modelli gratis da personalizzare — post, volantini, storie · Immaginia",
+  // 60 caratteri: oltre, Google tronca nei risultati (audit 25/7)
+  title: "Modelli gratis da personalizzare · Immaginia",
   description:
-    "Centinaia di modelli grafici gratis da modificare online: post Instagram, storie, volantini, poster, presentazioni. Senza filigrana, senza abbonamento. Personalizza e scarica con Immaginia.",
+    "Modelli grafici gratis da modificare online: post Instagram, storie, volantini, poster e presentazioni. Senza filigrana e senza abbonamento.",
   alternates: { canonical: "/modelli" },
   openGraph: {
     title: "Modelli gratis da personalizzare · Immaginia",
@@ -29,6 +30,10 @@ export const metadata: Metadata = {
       "Post, storie, volantini, poster e presentazioni: modelli gratis da modificare online, senza filigrana.",
     url: `${SITE}/modelli`,
     type: "website",
+    // Next NON eredita le immagini del layout radice quando la pagina
+    // definisce il proprio openGraph: senza questa riga la condivisione
+    // resta senza anteprima (audit SEO 25/7).
+    images: ["/og.png"],
   },
 };
 

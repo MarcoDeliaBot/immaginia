@@ -1,5 +1,11 @@
 // /modelli/[slug] — pagina CATEGORIA (es. /modelli/poster-e-volantini).
 import type { Metadata } from "next";
+
+import {
+  SEO_DESCRIPTION_MAX,
+  SEO_TITLE_MAX,
+  clampMeta,
+} from "@/lib/seo-meta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -31,14 +37,18 @@ export async function generateMetadata({
   const cat = getCategory(slug);
   if (!cat) return { title: "Modelli · Immaginia" };
   return {
-    title: cat.metaTitle,
-    description: cat.metaDescription,
+    title: clampMeta(cat.metaTitle, SEO_TITLE_MAX),
+    description: clampMeta(cat.metaDescription, SEO_DESCRIPTION_MAX),
     alternates: { canonical: `/modelli/${cat.slug}` },
     openGraph: {
-      title: cat.metaTitle,
-      description: cat.metaDescription,
+      title: clampMeta(cat.metaTitle, SEO_TITLE_MAX),
+      description: clampMeta(cat.metaDescription, SEO_DESCRIPTION_MAX),
       url: `${SITE}/modelli/${cat.slug}`,
       type: "website",
+      // Next non eredita le immagini del layout radice quando la pagina
+      // definisce il proprio openGraph: senza, condividere una categoria di
+      // modelli non mostrava alcuna anteprima (audit 25/7).
+      images: ["/og.png"],
     },
   };
 }

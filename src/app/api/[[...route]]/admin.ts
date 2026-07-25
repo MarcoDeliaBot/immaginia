@@ -40,6 +40,16 @@ import { logActivity } from "@/lib/activity";
 import { describeRateLimitStore } from "@/lib/rate-limit-store";
 import { getAbuseQueue, recordAbuseReview } from "@/lib/server/abuse-queue";
 import {
+  getPageContentHistory,
+  getPublishedPageContent,
+  savePageContent,
+} from "@/lib/server/page-content-store";
+import {
+  EDITABLE_PAGES,
+  isEditablePage,
+  sanitizePageContent,
+} from "@/lib/page-content";
+import {
   MIGRATED_TABLES,
   runAdminMigrations,
 } from "@/lib/server/admin-migrations";
@@ -1140,6 +1150,60 @@ const app = new Hono<{ Variables: AdminVariables }>()
       }
       await logActivity(reviewerId ?? "admin", "abuse_review", userId, outcome);
       return c.json({ ok: true, outcome });
+    },
+  )
+  // ── PAGINE DEL SITO (25/7): contenuti a blocchi + tema, MAI markup libero.
+  // Il perché della scelta è in lib/page-content.ts. Sola lettura per admin,
+  // scrittura solo superuser. ──
+  .get("/pages/:page", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const page = c.req.param("page");
+    if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
+    const [content, history] = await Promise.all([
+      getPublishedPageContent(page),
+      getPageContentHistory(page),
+    ]);
+    return c.json({
+      ok: true,
+      page,
+      label: EDITABLE_PAGES[page].label,
+      path: EDITABLE_PAGES[page].path,
+      pages: Object.entries(EDITABLE_PAGES).map(([key, value]) => ({
+        key,
+        ...value,
+      })),
+      // `null` = la pagina usa i suoi testi predefiniti: il pannello lo dice.
+      content,
+      history: history.map((version) => ({
+        id: version.id,
+        createdAt: version.createdAt,
+        blocks: version.content.blocks.length,
+      })),
+    });
+  })
+  .post(
+    "/pages/:page",
+    zValidator("json", z.object({ content: z.unknown() })),
+    async (c) => {
+      if (!(await allowSuper(c))) {
+        return c.json({ error: "Unauthorized" }, 401);
+      }
+      const page = c.req.param("page");
+      if (!isEditablePage(page)) return c.json({ error: "unknown page" }, 400);
+      const authorId = authUserId(await authOf(c)) ?? null;
+      const result = await savePageContent({
+        page,
+        content: c.req.valid("json").content,
+        authorId,
+      });
+      if (!result.ok) return c.json({ ok: false, error: result.error }, 503);
+      await logActivity(authorId ?? "admin", "page_content_publish", page);
+      // Restituisce il contenuto ripulito: il pannello vede subito che cosa è
+      // stato davvero salvato, invece di credere di aver salvato altro.
+      return c.json({
+        ok: true,
+        content: sanitizePageContent(c.req.valid("json").content),
+      });
     },
   );
 

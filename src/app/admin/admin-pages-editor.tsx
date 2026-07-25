@@ -1,0 +1,520 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGINE DEL SITO — editor contenuti + tema (25/7, variante B+A).
+//
+// Marco chiedeva di cambiare "l'HTML o il tema" delle pagine statiche. Qui si
+// cambiano **contenuti strutturati** e **token di tema**: niente markup libero.
+// Il perché sta in `lib/page-content.ts`, in breve: HTML arbitrario reso su
+// pagine pubbliche è XSS permanente, e un tag non chiuso rompe la pagina per
+// tutti i visitatori.
+//
+// Due scelte d'uso che contano più delle funzioni:
+// · **niente salvataggio automatico**. Queste pagine le vedono tutti: la
+//   pubblicazione dev'essere un gesto deliberato, non un effetto collaterale
+//   dell'aver digitato.
+// · **nascondi invece di cancellare**. Una sezione tolta resta nel contenuto
+//   con `visible:false`: ci si ripensa senza riscriverla.
+// ─────────────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useState } from "react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Eye,
+  EyeOff,
+  LayoutPanelTop,
+  Plus,
+  RefreshCw,
+  Save,
+  Trash2,
+} from "lucide-react";
+
+import { adminHeaders } from "./admin-types";
+import {
+  DEFAULT_THEME,
+  type PageBlock,
+  type PageContent,
+  type PageTheme,
+} from "@/lib/page-content";
+
+interface PageOption {
+  key: string;
+  label: string;
+  path: string;
+}
+
+interface PagePayload {
+  ok: boolean;
+  page: string;
+  label: string;
+  path: string;
+  pages: PageOption[];
+  content: PageContent | null;
+  history: { id: string; createdAt: string; blocks: number }[];
+}
+
+/**
+ * Non ci si fida della forma della risposta.
+ *
+ * Non è pedanteria: questo componente vive DENTRO il pannello Admin, e un
+ * accesso a `data.history.length` su un oggetto senza `history` non rompe
+ * l'editor — fa crollare l'INTERA pagina, coda antifrode e migrazione
+ * comprese. È successo davvero: il gate e2e ha visto sparire il pannello
+ * perché una rotta rispondeva con una forma diversa (25/7).
+ */
+const normalizePayload = (body: unknown, key: string): PagePayload => {
+  const raw = (body ?? {}) as Partial<PagePayload>;
+  const pages = Array.isArray(raw.pages) ? raw.pages : [];
+  return {
+    ok: true,
+    page: typeof raw.page === "string" ? raw.page : key,
+    label: typeof raw.label === "string" ? raw.label : key,
+    path: typeof raw.path === "string" && raw.path.startsWith("/") ? raw.path : "/",
+    pages: pages.filter(
+      (option): option is PageOption =>
+        !!option &&
+        typeof option.key === "string" &&
+        typeof option.label === "string",
+    ),
+    content: raw.content ?? null,
+    history: Array.isArray(raw.history) ? raw.history : [],
+  };
+};
+
+const emptyBlock = (index: number): PageBlock => ({
+  id: `blocco-${index + 1}`,
+  heading: "",
+  body: "",
+  visible: true,
+});
+
+const Field = ({
+  label,
+  hint,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  children: React.ReactNode;
+}) => (
+  <label className="block">
+    <span className="text-[14px] font-semibold text-slate-800">{label}</span>
+    {hint && <span className="ml-2 text-[13px] text-muted-foreground">{hint}</span>}
+    <div className="mt-1">{children}</div>
+  </label>
+);
+
+export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
+  const [page, setPage] = useState("home");
+  const [data, setData] = useState<PagePayload | null>(null);
+  const [blocks, setBlocks] = useState<PageBlock[]>([]);
+  const [theme, setTheme] = useState<PageTheme>(DEFAULT_THEME);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [dirty, setDirty] = useState(false);
+
+  const load = useCallback(
+    async (key: string) => {
+      setLoading(true);
+      // NON si azzera il messaggio qui: dopo "Pubblica" ricarichiamo subito, e
+      // azzerarlo faceva sparire la conferma prima che si potesse leggere —
+      // sembrava che non fosse successo nulla (trovato dal gate e2e 25/7).
+      try {
+        const response = await fetch(`/api/admin/pages/${key}`, {
+          headers: adminHeaders(adminKey),
+        });
+        if (!response.ok) {
+          setData(null);
+          return;
+        }
+        const body = normalizePayload(await response.json(), key);
+        setData(body);
+        setBlocks(body.content?.blocks ?? []);
+        setTheme(body.content?.theme ?? DEFAULT_THEME);
+        setDirty(false);
+      } catch {
+        setData(null);
+      } finally {
+        setLoading(false);
+      }
+    },
+    [adminKey],
+  );
+
+  useEffect(() => {
+    void load(page);
+  }, [load, page]);
+
+  const update = (index: number, patch: Partial<PageBlock>) => {
+    setBlocks((current) =>
+      current.map((block, position) =>
+        position === index ? { ...block, ...patch } : block,
+      ),
+    );
+    setDirty(true);
+  };
+
+  const move = (index: number, direction: -1 | 1) => {
+    setBlocks((current) => {
+      const next = [...current];
+      const target = index + direction;
+      if (target < 0 || target >= next.length) return current;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
+    setDirty(true);
+  };
+
+  const publish = async () => {
+    setSaving(true);
+    setMessage(null);
+    try {
+      const response = await fetch(`/api/admin/pages/${page}`, {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ content: { blocks, theme } }),
+      });
+      const body = await response.json().catch(() => ({ ok: false }));
+      if (body?.ok) {
+        // Rimettiamo in pagina ciò che il server ha DAVVERO salvato: se un
+        // link è stato scartato perché esterno, si deve vedere subito.
+        setBlocks(Array.isArray(body.content?.blocks) ? body.content.blocks : blocks);
+        setTheme(body.content?.theme ?? theme);
+        setDirty(false);
+        setMessage({ ok: true, text: "Pubblicato. La pagina è aggiornata." });
+        void load(page);
+      } else {
+        setMessage({
+          ok: false,
+          text:
+            response.status === 401
+              ? "Serve un account superuser per pubblicare."
+              : body?.error ?? "Non è stato possibile pubblicare.",
+        });
+      }
+    } catch {
+      setMessage({ ok: false, text: "Errore di rete: riprova." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <section className="space-y-3" data-testid="admin-pages-editor">
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+        <LayoutPanelTop className="size-5 text-primary" aria-hidden="true" />
+        Pagine del sito
+      </h2>
+      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+        <p className="text-[15px] leading-7 text-slate-600">
+          Cambia testi, immagini, ordine delle sezioni e tema delle pagine
+          pubbliche, senza aspettare un rilascio. Si salvano <b>contenuti</b>,
+          non codice: una pagina non può rompersi né diventare un rischio di
+          sicurezza.
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {(data?.pages ?? [{ key: "home", label: "Homepage", path: "/" }]).map(
+            (option) => (
+              <button
+                key={option.key}
+                type="button"
+                data-testid={`page-tab-${option.key}`}
+                onClick={() => {
+                  setMessage(null); // cambiando pagina il messaggio non vale più
+                  setPage(option.key);
+                }}
+                className={`h-11 rounded-xl border px-4 text-[15px] font-medium transition ${
+                  page === option.key
+                    ? "border-primary bg-primary/5 text-primary"
+                    : "hover:border-primary/40"
+                }`}
+              >
+                {option.label}
+              </button>
+            ),
+          )}
+          <button
+            type="button"
+            data-testid="pages-reload"
+            onClick={() => void load(page)}
+            className="ml-auto inline-flex h-11 items-center gap-2 rounded-xl border px-3.5 text-[14px] font-medium transition hover:bg-slate-50"
+          >
+            <RefreshCw
+              aria-hidden="true"
+              className={loading ? "size-4 animate-spin" : "size-4"}
+            />
+            Ricarica
+          </button>
+        </div>
+
+        {!data ? (
+          <p className="mt-4 rounded-xl border border-dashed bg-slate-50 px-4 py-3 text-[14px] text-muted-foreground">
+            Contenuti non disponibili: esegui la migrazione (
+            <code>page_content</code>) e ricarica.
+          </p>
+        ) : (
+          <>
+            {!data.content && (
+              <p
+                data-testid="pages-using-defaults"
+                className="mt-4 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-[14px] text-sky-900"
+              >
+                Questa pagina sta usando i <b>testi predefiniti</b> del sito.
+                Appena pubblichi, userà i tuoi — e potrai sempre tornare
+                indietro.
+              </p>
+            )}
+
+            {message && (
+              <p
+                data-testid="pages-message"
+                className={`mt-4 rounded-xl border px-4 py-3 text-[14px] ${
+                  message.ok
+                    ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                    : "border-red-300 bg-red-50 text-red-900"
+                }`}
+              >
+                {message.text}
+              </p>
+            )}
+
+            {/* ── Tema (variante A) ── */}
+            <fieldset className="mt-6 rounded-xl border p-4">
+              <legend className="px-2 text-[15px] font-semibold text-slate-900">
+                Tema
+              </legend>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <Field label="Colore principale">
+                  <input
+                    type="color"
+                    data-testid="theme-accent"
+                    value={theme.accent}
+                    onChange={(event) => {
+                      setTheme({ ...theme, accent: event.target.value });
+                      setDirty(true);
+                    }}
+                    className="h-11 w-full rounded-lg border"
+                  />
+                </Field>
+                <Field label="Sfondo">
+                  <input
+                    type="color"
+                    data-testid="theme-background"
+                    value={theme.background}
+                    onChange={(event) => {
+                      setTheme({ ...theme, background: event.target.value });
+                      setDirty(true);
+                    }}
+                    className="h-11 w-full rounded-lg border"
+                  />
+                </Field>
+                <Field label="Angoli" hint={`${theme.radius}px`}>
+                  <input
+                    type="range"
+                    min={0}
+                    max={32}
+                    data-testid="theme-radius"
+                    value={theme.radius}
+                    onChange={(event) => {
+                      setTheme({ ...theme, radius: Number(event.target.value) });
+                      setDirty(true);
+                    }}
+                    className="h-11 w-full"
+                  />
+                </Field>
+                <Field label="Densità">
+                  <select
+                    data-testid="theme-density"
+                    value={theme.density}
+                    onChange={(event) => {
+                      setTheme({
+                        ...theme,
+                        density: event.target.value as PageTheme["density"],
+                      });
+                      setDirty(true);
+                    }}
+                    className="h-11 w-full rounded-lg border px-3 text-[15px]"
+                  >
+                    <option value="compatta">Compatta</option>
+                    <option value="normale">Normale</option>
+                    <option value="ariosa">Ariosa</option>
+                  </select>
+                </Field>
+              </div>
+            </fieldset>
+
+            {/* ── Blocchi (variante B) ── */}
+            <div className="mt-6 space-y-4" data-testid="page-blocks">
+              {blocks.map((block, index) => (
+                <div
+                  key={`${block.id}-${index}`}
+                  data-testid={`page-block-${index}`}
+                  className={`rounded-xl border p-4 ${
+                    block.visible ? "bg-white" : "bg-slate-50 opacity-75"
+                  }`}
+                >
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[14px] font-semibold text-slate-700">
+                      Sezione {index + 1}
+                      {!block.visible && " · nascosta"}
+                    </span>
+                    <div className="flex gap-1.5">
+                      <button
+                        type="button"
+                        aria-label="Sposta su"
+                        data-testid={`block-up-${index}`}
+                        onClick={() => move(index, -1)}
+                        disabled={index === 0}
+                        className="grid size-10 place-items-center rounded-lg border disabled:opacity-40"
+                      >
+                        <ChevronUp className="size-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Sposta giù"
+                        data-testid={`block-down-${index}`}
+                        onClick={() => move(index, 1)}
+                        disabled={index === blocks.length - 1}
+                        className="grid size-10 place-items-center rounded-lg border disabled:opacity-40"
+                      >
+                        <ChevronDown className="size-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={block.visible ? "Nascondi sezione" : "Mostra sezione"}
+                        data-testid={`block-visible-${index}`}
+                        onClick={() => update(index, { visible: !block.visible })}
+                        className="grid size-10 place-items-center rounded-lg border"
+                      >
+                        {block.visible ? (
+                          <Eye className="size-4" aria-hidden="true" />
+                        ) : (
+                          <EyeOff className="size-4" aria-hidden="true" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Elimina sezione"
+                        data-testid={`block-delete-${index}`}
+                        onClick={() => {
+                          setBlocks((current) =>
+                            current.filter((_, position) => position !== index),
+                          );
+                          setDirty(true);
+                        }}
+                        className="grid size-10 place-items-center rounded-lg border border-red-200 text-red-600"
+                      >
+                        <Trash2 className="size-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-3">
+                    <Field label="Titolo">
+                      <input
+                        data-testid={`block-heading-${index}`}
+                        value={block.heading}
+                        onChange={(event) =>
+                          update(index, { heading: event.target.value })
+                        }
+                        maxLength={120}
+                        className="h-11 w-full rounded-lg border px-3 text-[15px]"
+                      />
+                    </Field>
+                    <Field label="Testo">
+                      <textarea
+                        data-testid={`block-body-${index}`}
+                        value={block.body}
+                        onChange={(event) =>
+                          update(index, { body: event.target.value })
+                        }
+                        maxLength={600}
+                        rows={3}
+                        className="w-full rounded-lg border p-3 text-[15px] leading-6"
+                      />
+                    </Field>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <Field label="Pulsante" hint="testo">
+                        <input
+                          data-testid={`block-cta-label-${index}`}
+                          value={block.ctaLabel ?? ""}
+                          onChange={(event) =>
+                            update(index, { ctaLabel: event.target.value })
+                          }
+                          maxLength={40}
+                          className="h-11 w-full rounded-lg border px-3 text-[15px]"
+                        />
+                      </Field>
+                      <Field label="Destinazione" hint="solo interna, es. /modelli">
+                        <input
+                          data-testid={`block-cta-href-${index}`}
+                          value={block.ctaHref ?? ""}
+                          onChange={(event) =>
+                            update(index, { ctaHref: event.target.value })
+                          }
+                          placeholder="/modelli"
+                          className="h-11 w-full rounded-lg border px-3 text-[15px]"
+                        />
+                      </Field>
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              <button
+                type="button"
+                data-testid="block-add"
+                onClick={() => {
+                  setBlocks((current) => [...current, emptyBlock(current.length)]);
+                  setDirty(true);
+                }}
+                className="inline-flex h-11 items-center gap-2 rounded-xl border border-dashed px-4 text-[15px] font-medium text-slate-700 transition hover:border-primary/50"
+              >
+                <Plus className="size-4" aria-hidden="true" />
+                Aggiungi sezione
+              </button>
+            </div>
+
+            {/* ── Pubblicazione ── */}
+            <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5">
+              <button
+                type="button"
+                data-testid="pages-publish"
+                onClick={() => void publish()}
+                disabled={saving || !blocks.length}
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+              >
+                <Save className="size-4" aria-hidden="true" />
+                {saving ? "Pubblico…" : "Pubblica"}
+              </button>
+              <a
+                href={data.path}
+                target="_blank"
+                rel="noreferrer"
+                data-testid="pages-preview"
+                className="inline-flex h-12 items-center rounded-xl border px-4 text-[15px] font-medium transition hover:bg-slate-50"
+              >
+                Vedi la pagina
+              </a>
+              {dirty && (
+                <span
+                  data-testid="pages-dirty"
+                  className="text-[14px] font-medium text-amber-700"
+                >
+                  Modifiche non ancora pubblicate
+                </span>
+              )}
+              {data.history.length > 0 && (
+                <span className="ml-auto text-[13px] text-muted-foreground">
+                  {data.history.length} versioni conservate
+                </span>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+};

@@ -1439,6 +1439,8 @@ export const en = {
   "quest.certificate.open": "Open certificate",
   "quest.certificate.level": "Level reached",
   "quest.certificate.path": "Path completed",
+  "social.gallery.title": "Community gallery",
+  "social.gallery.subtitle": "Public projects from the Immaginia community: open them, reuse them as a template and make them yours.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

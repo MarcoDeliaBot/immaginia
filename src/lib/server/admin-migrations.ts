@@ -48,6 +48,7 @@ export const MIGRATED_TABLES = [
   "abuse_review",
   "public_design.canvasSignals",
   "quest_notice",
+  "page_content",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -485,5 +486,23 @@ export const runAdminMigrations = async (): Promise<void> => {
   await db.execute(sql`
     CREATE UNIQUE INDEX IF NOT EXISTS "quest_notice_unique"
     ON "quest_notice" ("userId", "key")
+  `);
+  // v21 (25/7): contenuti e tema delle pagine statiche, modificabili da Admin.
+  // Si salva JSON **strutturato**, mai markup: vedi lib/page-content.ts per il
+  // perché. Ogni salvataggio inserisce una riga nuova invece di sovrascrivere,
+  // così esiste sempre una versione precedente a cui tornare — la stessa idea
+  // della cronologia dei progetti.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "page_content" (
+      "id" text PRIMARY KEY,
+      "page" text NOT NULL,
+      "content" text NOT NULL,
+      "authorId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "page_content_latest_idx"
+    ON "page_content" ("page", "createdAt")
   `);
 };

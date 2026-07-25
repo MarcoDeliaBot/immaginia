@@ -41,6 +41,7 @@ import { AdminProjectPreview } from "./admin-project-preview";
 import { AdminAbuseConsole } from "./admin-abuse-console";
 import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminMigratePanel } from "./admin-migrate-panel";
+import { AdminPagesEditor } from "./admin-pages-editor";
 import { AdminProjectList } from "./admin-project-list";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
 import { AdminAnalyticsSections } from "./admin-sections";
@@ -674,6 +675,9 @@ const AdminPage = () => {
             </div>
           </section>
         )}
+
+        {/* Pagine del sito (25/7): contenuti a blocchi + tema, mai markup. */}
+        <AdminPagesEditor adminKey={key} />
 
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}

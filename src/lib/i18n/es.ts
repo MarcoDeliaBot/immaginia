@@ -1440,4 +1440,6 @@ export const es: Record<TranslationKey, string> = {
   "quest.certificate.open": "Abrir certificado",
   "quest.certificate.level": "Nivel alcanzado",
   "quest.certificate.path": "Ruta completada",
+  "social.gallery.title": "Galería de la comunidad",
+  "social.gallery.subtitle": "Proyectos públicos de la comunidad de Immaginia: ábrelos, reutilízalos como plantilla y hazlos tuyos.",
 };

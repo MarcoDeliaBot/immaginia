@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.24-13</title>
+  <title>Immaginia · Stato 2026.07.25-14</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,14 +25,17 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.24-13 · aggiornata 24 luglio 2026</p>
-    <h1>La coda ticket si fa sentire da sola</h1>
-    <p class="lead">Il pannello mostra quanti ticket aspettano risposta senza doverci entrare. E c’è il piano dell’editor delle pagine statiche: tre varianti con rischi diversi, una raccomandazione e una decisione che spetta a Marco.</p>
+    <p class="meta">ROADMAP 2026.07.25-14 · aggiornata 25 luglio 2026</p>
+    <h1>Il sito si racconta meglio, e le pagine si cambiano da soli</h1>
+    <p class="lead">Audit SEO del sito vero: da due errori e cento avvisi a zero. Editor delle pagine statiche dal pannello, con contenuti e tema ma senza HTML libero. E il cutover su ServerPlan è pronto da eseguire.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
-    <article class="card ok"><span class="tag ok">NUOVO · SEO</span><h3>Search Console verificata</h3><p>TXT propagato, sitemap 200 con 57 URL tutte valide. Corretto un difetto vero: ogni pagina dichiarava <code>lang="en"</code>, anche quelle tradotte.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · SEO 26/26</span><h3>Audit del sito live</h3><p>Titoli duplicati, canonical verso la home, testi troncati da Google, anteprime social mancanti e H1 assenti: trovati e corretti alla radice. Ora è un gate.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · PAGINE</span><h3>Editor delle pagine dal pannello</h3><p>Testi, immagini, ordine, visibilità e tema — senza rilascio. Contenuti strutturati, non HTML: una pagina pubblica non può rompersi né diventare un rischio.</p></article>
+    <article class="card key"><span class="tag key">PRONTO</span><h3>Cutover ServerPlan</h3><p>SeaweedFS, migrazione miniature che non cancella nulla e checklist di restore da provare prima. Serve solo l’accesso SSH al VPS.</p></article>
+    <article class="card ok"><span class="tag ok">SEO</span><h3>Search Console verificata</h3><p>TXT propagato, sitemap 200 con 57 URL tutte valide. Corretto un difetto vero: ogni pagina dichiarava <code>lang="en"</code>, anche quelle tradotte.</p></article>
     <article class="card key"><span class="tag key">DA FARE</span><h3>SPF e DKIM non pubblicati</h3><p>Esistono solo in Plesk, che non è la zona autoritativa. Senza, le email da @immaginia.com rischiano lo spam.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · TICKET</span><h3>Notifica sul link Ticket</h3><p>Numero degli aperti, aggiornato da solo. Zero aperti = nessun pallino; priorità alta = rosso; API rotta = nessuno zero inventato. Gate 13/13.</p></article>
     <article class="card wait"><span class="tag wait">NUOVO · DECISIONE</span><h3>Editor pagine statiche</h3><p>Piano scritto con tre varianti: solo tema, blocchi di contenuto (consigliata) o HTML libero (XSS permanente). Serve la scelta di Marco prima di costruire.</p></article>
@@ -99,7 +102,6 @@
   <h2>Cosa posso fare autonomamente</h2>
   <div class="card">
     <ol class="queue">
-      <li>Editor pagine statiche, variante B+A, appena Marco sceglie.</li>
       <li>Quinto split (<code>use-editor</code> 3.095) e altra riduzione dei 265 <code>as any</code>.</li>
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>

@@ -6,6 +6,69 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## ✅ RELEASE 2026.07.25-14 — SEO, editor pagine, cutover pronto
+
+### 1 · Audit SEO del sito live (fatto)
+Nuovo `scripts/seo-audit.mjs`: legge la sitemap e controlla ogni pagina vera.
+Sul live: **2 errori e 100 avvisi**, tutti sistematici.
+- `/gallery`, `/demo`, `/sign-up` avevano **titolo identico** e canonical verso
+  la home: erano client component senza metadati propri → aggiunti `layout.tsx`
+  (e `export const metadata` per sign-up, che è server).
+- Due modelli omonimi → stesso titolo → pagine in competizione. Il catalogo ora
+  numera `metaName` senza toccare il nome vero del progetto.
+- Titoli 62-75 e descrizioni 164-182 su TUTTE le pagine modello: era il
+  generatore. `lib/seo-meta.ts` accorcia sul confine di parola solo se serve.
+- **Next non eredita `og:image`** quando la pagina definisce il proprio
+  `openGraph`: causa delle 6 anteprime social mancanti. Aggiunto esplicitamente.
+- H1 assenti: galleria ne ha uno visibile (+2 chiavi i18n × 32 dizionari),
+  sign-up usa un h1 vero al posto dell'h3 del Card, demo ha un h1 `sr-only`
+  perché È un'applicazione a schermo intero, non un documento.
+- Corretto anche un falso positivo del mio script: confrontava l'URL intero del
+  canonical, che giustamente punta al dominio di produzione anche in locale.
+Risultato finale: **26/26 pulite**. `npm run test:seo` entra nello staging.
+
+### 2 · Editor pagine statiche — scelta B+A (fatto)
+Marco ha lasciato a me la scelta fra A (solo tema), B (blocchi) e C (HTML
+libero). Scelto **B+A**. La C è stata scartata per un motivo concreto, non per
+prudenza generica: markup arbitrario reso su pagine pubbliche è XSS permanente,
+e un tag non chiuso rompe la home per tutti i visitatori.
+- `lib/page-content.ts` (puro): blocchi, tema a token, sanificazione. Le
+  destinazioni dei pulsanti accettano **solo percorsi interni** —
+  `javascript:`, `data:` e link esterni scartati; le immagini solo interne o
+  https (una data URL può contenere SVG con script).
+- `lib/server/page-content-store.ts`: lettura con **fallback ai testi
+  predefiniti** — la homepage non deve mai dipendere da questa tabella per
+  esistere. Ogni salvataggio è una riga nuova: si torna indietro.
+- Migrazione v21 `page_content`. Rotte `/api/admin/pages/:page` (GET admin,
+  POST solo superuser). Pannello `admin-pages-editor.tsx`.
+- Niente salvataggio automatico: pubblicare è un gesto deliberato.
+- Il pannello rimette in pagina ciò che il **server** ha salvato: se un link
+  esterno è stato scartato, il campo appare svuotato invece di illudere.
+- Unit 15/15 (metà sono tentativi di iniezione), e2e **21/21**. I gate hanno
+  trovato **due difetti veri**:
+  1. il messaggio «Pubblicato» spariva subito, azzerato dal ricaricamento;
+  2. **grave, visto solo dallo staging completo**: `data.history.length` su una
+     risposta senza `history` faceva crollare l'INTERO pannello Admin — non
+     solo l'editor: sparivano anche coda antifrode, migrazione e notifica
+     ticket. È il motivo per cui `test-abuse-console` e `test-ticket-badge`
+     fallivano insieme senza essere stati toccati. Ora `normalizePayload`
+     non si fida della forma della risposta, e un test apre /admin con una
+     risposta malformata e verifica che tutto il resto resti in piedi.
+  Lezione: un componente dentro una pagina condivisa deve trattare la risposta
+  come non attendibile, esattamente come si fa lato server.
+
+### 3 · Cutover ServerPlan (pronto, serve accesso)
+- `docs/CUTOVER-SERVERPLAN.md`: SeaweedFS con endpoint S3 **solo su loopback**,
+  sequenza reversibile, TTL a 300s prima di toccare i DNS, ritorno indietro in
+  cinque minuti, cinque gesti di verifica post-cutover.
+- `scripts/migrate-thumbnails.mjs`: prova a vuoto per difetto; aggiorna la riga
+  **solo dopo aver riletto** l'oggetto dallo storage; riprendibile perché
+  seleziona solo le righe ancora in base64; a lotti con pausa.
+- Checklist di restore **da provare prima**, con tabella dei tempi misurati.
+- Il codice non cambia: cambia solo `STORAGE_ENDPOINT`.
+
+Verifica: `npm run check` verde (unit 79/79), SEO 26/26, pagine 18/18.
+
 ## ✅ RELEASE 2026.07.24-13 — notifica ticket e piano editor pagine
 
 Due richieste nuove di Marco (24/7).

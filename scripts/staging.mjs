@@ -38,6 +38,9 @@ const SUITES = [
   "test:e2e:smoke",
   "test:e2e:product",
   "test:e2e:a11y",
+  // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
+  // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
+  "test:seo",
 ];
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";

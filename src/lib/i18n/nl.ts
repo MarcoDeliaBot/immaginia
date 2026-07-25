@@ -1440,4 +1440,6 @@ export const nl: Record<TranslationKey, string> = {
   "quest.certificate.open": "Certificaat openen",
   "quest.certificate.level": "Bereikt niveau",
   "quest.certificate.path": "Voltooid pad",
+  "social.gallery.title": "Galerij van de community",
+  "social.gallery.subtitle": "Openbare projecten van de Immaginia-community: open ze, hergebruik ze als sjabloon en maak ze van jou.",
 };

@@ -1440,4 +1440,6 @@ export const de: Record<TranslationKey, string> = {
   "quest.certificate.open": "Nachweis öffnen",
   "quest.certificate.level": "Erreichtes Level",
   "quest.certificate.path": "Abgeschlossener Pfad",
+  "social.gallery.title": "Galerie der Community",
+  "social.gallery.subtitle": "Öffentliche Projekte der Immaginia-Community: öffnen, als Vorlage weiterverwenden und zu deinen machen.",
 };

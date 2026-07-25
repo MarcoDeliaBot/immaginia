@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v13)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v14)
 
-> Aggiornata: **24 luglio 2026** (roadmap `2026.07.24-13`, notifica ticket in Admin e piano dell'editor pagine statiche) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **25 luglio 2026** (roadmap `2026.07.25-14`, audit SEO, editor pagine statiche e preparazione del cutover) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,90 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.25-14 — SEO, editor pagine e cutover pronto
+
+Tre blocchi chiesti da Marco, tutti portati a termine.
+
+### 1 · Audit SEO del sito live — da 2 errori e 100 avvisi a **zero**
+
+Scritto `scripts/seo-audit.mjs`: legge la sitemap, scarica ogni pagina e
+verifica ciò che i motori leggono davvero. Sul sito in produzione ha trovato
+problemi **sistematici**, non sporadici:
+
+| Problema | Che cosa comportava |
+|---|---|
+| `/gallery`, `/demo`, `/sign-up` con **lo stesso titolo** e canonical verso la home | Tre pagine diverse chiedevano a Google di non essere indicizzate come pagine proprie |
+| Due modelli omonimi con titolo identico | Le due pagine competevano fra loro nei risultati |
+| Titoli 62-75 e descrizioni 164-182 su **tutte** le pagine modello | Google li tronca a 60/160: nei risultati apparivano mozzati a metà parola |
+| `og:image` assente su 6 pagine | Condividerle su WhatsApp o LinkedIn non mostrava alcuna anteprima |
+| Nessun H1 su galleria, demo e registrazione | La pagina non dichiarava il proprio argomento |
+
+Correzioni **alla radice**, non pagina per pagina: `lib/seo-meta.ts` accorcia
+sul confine di parola solo quando serve; il catalogo numera i nomi duplicati
+(`metaName`) senza toccare il nome vero del progetto; le pagine client hanno
+ora un `layout.tsx` con metadati propri. Nota tecnica utile: **Next non eredita
+`og:image` dal layout radice** quando la pagina definisce il proprio
+`openGraph` — era la causa delle sei anteprime mancanti.
+
+Sul build finale: **26/26 pagine pulite, zero errori e zero avvisi.** L'audit
+entra in `npm run staging` come gate (`npm run test:seo`).
+
+### 2 · Editor delle pagine statiche — variante **B+A**
+
+Marco mi ha lasciato la scelta. Ho preso **B+A**: contenuti a blocchi più tema
+a token. **Non** l'HTML libero, e il motivo è concreto: markup arbitrario
+salvato e reso su pagine pubbliche è **XSS permanente** — chiunque ottenga
+l'accesso admin anche per un minuto lascia uno script nel browser di ogni
+visitatore, per sempre; e un tag non chiuso rompe la home per tutti.
+
+Che cosa si può fare da `/admin` → **Pagine del sito**: cambiare titoli, testi,
+pulsanti, immagini, **ordine** e **visibilità** delle sezioni; colore
+principale, sfondo, raggio degli angoli e densità.
+
+Scelte che contano più delle funzioni:
+- **la homepage non dipende mai dal database**: se la tabella non c'è, il JSON
+  è illeggibile o i blocchi sono zero, la pagina usa i suoi testi predefiniti;
+- **niente salvataggio automatico**: queste pagine le vedono tutti, pubblicare
+  dev'essere deliberato;
+- **nascondi invece di cancellare**: `visible:false` conserva il testo;
+- **ogni salvataggio è una versione nuova**, non una sovrascrittura;
+- **le destinazioni dei pulsanti sono solo interne**: `javascript:`, `data:` e
+  i link esterni vengono scartati — e il pannello mostra il campo svuotato
+  invece di far credere che siano stati salvati;
+- solo **superuser** può pubblicare.
+
+Unit **15/15** (la metà sono tentativi di iniezione), e2e **21/21**. I gate
+hanno trovato **due difetti veri**, entrambi corretti:
+
+1. dopo «Pubblica» il messaggio di conferma spariva subito, perché il
+   ricaricamento successivo lo azzerava — sembrava non fosse successo nulla;
+2. **più grave**, trovato solo dallo staging completo: una risposta dell'API
+   di forma inattesa (`history` assente) faceva **crollare l'intero pannello
+   Admin**, portandosi via coda antifrode e migrazione. Un componente che vive
+   dentro una pagina condivisa non può fidarsi della forma di ciò che riceve:
+   ora il payload viene normalizzato, e un test verifica che con una risposta
+   malformata il resto del pannello resti in piedi.
+
+### 3 · Cutover ServerPlan — pronto da eseguire
+
+- `docs/CUTOVER-SERVERPLAN.md`: configurazione SeaweedFS con **endpoint S3 solo
+  su loopback** (un endpoint pubblico è superficie d'attacco inutile), sequenza
+  reversibile a ogni passo, TTL abbassato a 300s prima di toccare i DNS —
+  è ciò che rende il ritorno indietro questione di minuti.
+- `scripts/migrate-thumbnails.mjs`: sposta le miniature dal database allo
+  storage. **Prova a vuoto per difetto**, non cancella nulla, aggiorna la riga
+  solo dopo aver **riletto** l'oggetto, riprendibile, a lotti con pausa.
+- **Checklist di restore da provare PRIMA del cutover**, con tabella dei tempi
+  misurati: un backup non verificato non è un backup, è una speranza.
+
+Il codice non cambia al cutover: il provider è già S3-compatibile, cambia solo
+`STORAGE_ENDPOINT`. È esattamente il motivo per cui non abbiamo configurato R2.
+
+**Serve da Marco:** accesso SSH al VPS e autorizzazione Cloudflare. Nient'altro.
+
+Verifica della release: `npm run check` verde (unit **79/79**), audit SEO
+**26/26 pulite**, editor pagine **18/18**, notifica ticket **13/13**.
 
 ## ✅ RELEASE 2026.07.24-13 — notifica ticket e piano editor pagine
 
@@ -677,7 +761,9 @@ idee; si ottiene costruendo fondamenta che permettano alle idee già registrate
 | **Lingua del documento sulle pagine locali** (25/7) | ✅ **Corretto** | Difetto trovato ispezionando la produzione dopo la verifica Search Console: **tutte** le pagine servivano `<html lang="en">`, anche `/it_it` e `/ru_ru` con testo tradotto. Gli screen reader leggevano l'italiano con fonetica inglese (**WCAG 3.1.1**) e il segnale contraddiceva hreflang. Il middleware passa ora il percorso al layout radice (`lib/request-locale.ts`), che usa la stessa tabella di titoli e hreflang — non possono più divergere. Unit **5/5**, landing **15/15**. **L'audit axe non poteva prenderlo**: verifica che `lang` esista e sia valido, non che corrisponda al testo. |
 | **Verifica Search Console** (Marco 24/7) | ✅ **Fatta (25/7)** — SEO tecnico sbloccato | Il DNS autoritativo era su **ServerPlan** (`ns1-3.dns4userver.com`), non su Plesk: il record aggiunto in Plesk sarebbe rimasto invisibile. Marco l'ha rimesso nel pannello giusto. **Verificato dall'esterno il 25/7** su 8.8.8.8 e 1.1.1.1: TXT propagato, sitemap 200 con **57 URL tutte 200**, robots corretto. Percorso e trappole in `docs/DNS-immaginia-com.md`. Restano da pubblicare **SPF e DKIM**, presenti solo in Plesk: senza, le email da `@immaginia.com` rischiano lo spam. |
 | **Notifica ticket nel pannello** (Marco 24/7) | ✅ **Fatto (24/7)** | Il link "Ticket" porta il numero di ticket **aperti**, si aggiorna da solo ogni minuto e al rientro sulla scheda. Zero aperti = nessun pallino; priorità alta = rosso (non un secondo numero); >99 = "99+"; API in errore = nessuno zero inventato. `GET /api/admin/tickets/count` costa due COUNT. Gate `test-ticket-badge.mjs` **13/13**. |
-| **Editor pagine statiche in Admin** (Marco 24/7) | ⬜ **Da fare — piano scritto** | Cambiare contenuti e tema di homepage e landing dal pannello, senza rilascio. Piano in tre fasi qui sotto; **manca una decisione di prodotto** (quale delle tre varianti) prima di costruire. |
+| **Editor pagine statiche in Admin** (Marco 24/7) | ✅ **Fatto (25/7)** — variante B+A | Contenuti a blocchi + tema a token, mai markup libero. Fallback ai testi predefiniti se il database tace, niente salvataggio automatico, versioni ripristinabili, destinazioni solo interne, solo superuser. Unit 15/15, e2e 18/18. |
+| **Audit SEO del sito live** (25/7) | ✅ **Fatto** — 26/26 pulite | Da 2 errori e 100 avvisi a zero. Titoli duplicati, canonical verso la home, testi troncati da Google, `og:image` mancanti e H1 assenti: corretti alla radice. `npm run test:seo` è ora un gate dello staging. |
+| **Cutover ServerPlan** (25/7) | 🔑 **Pronto — serve accesso al VPS** | `docs/CUTOVER-SERVERPLAN.md` + `scripts/migrate-thumbnails.mjs` (prova a vuoto per difetto, non cancella nulla, riprendibile) + checklist di restore da provare prima. Manca solo SSH e autorizzazione Cloudflare. |
 | Sottotitoli video | ⬜ **Prossimo giro Video** | Il testo unico per clip è già fatto; mancano traccia con segmenti temporizzati, editor, burn-in/export e poi trascrizione automatica Whisper |
 
 ### ⬜ Editor delle pagine statiche in Admin (Marco 24/7) — piano

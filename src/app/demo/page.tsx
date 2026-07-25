@@ -33,5 +33,15 @@ const demoProject = {
 } as any;
 
 export default function DemoPage() {
-  return <Editor demo initialData={demoProject} />;
+  return (
+    <>
+      {/* H1 riservato agli screen reader. Qui è la scelta giusta, non un
+          trucco: questa pagina È un'applicazione a schermo intero, non un
+          documento — un titolo visibile ruberebbe spazio all'area di lavoro.
+          Ma una pagina senza alcuna intestazione lascia chi naviga per
+          intestazioni senza punto di riferimento (audit SEO/a11y 25/7). */}
+      <h1 className="sr-only">Editor Immaginia — demo senza registrazione</h1>
+      <Editor demo initialData={demoProject} />
+    </>
+  );
 }

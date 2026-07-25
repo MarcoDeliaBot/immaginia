@@ -181,6 +181,17 @@ export default function GalleryPage() {
       </header>
 
       <main className="max-w-6xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-7">
+        {/* Titolo della pagina. Serviva davvero: la galleria non ne aveva
+            nessuno, quindi né i motori né chi naviga con uno screen reader
+            sapevano di che pagina si trattasse (audit SEO 25/7). Visibile:
+            un H1 nascosto sarebbe un trucco, non un'informazione. */}
+        <h1 className="mb-1 text-[26px] font-bold tracking-tight text-slate-900 sm:text-[30px]">
+          {t("social.gallery.title")}
+        </h1>
+        <p className="mb-4 max-w-2xl text-[15px] leading-7 text-slate-600">
+          {t("social.gallery.subtitle")}
+        </p>
+
         {/* barra dei tab */}
         <div
           className="-mx-3 mb-2 flex max-w-[calc(100%+1.5rem)] items-center gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:max-w-full sm:px-0"

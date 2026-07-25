@@ -82,9 +82,24 @@ check(
     continua.includes("notifica ticket e piano editor pagine") &&
     stato.includes("Notifica sul link Ticket") &&
     publicPage.includes("quanti aspettano una risposta") &&
-    publicPage.includes("Modificare le pagine del sito dal pannello") &&
+    // La voce "Modificare le pagine dal pannello" è uscita da `planned` ed è
+    // entrata in `delivered`: ora la richiesta è costruita, non pianificata.
+    publicPage.includes("Le pagine del sito si modificano dal pannello") &&
     e2e.includes("quanti aspettano una risposta"),
   "le due richieste del 24/7 sono registrate ovunque",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.25-14 — SEO, editor pagine") &&
+    roadmap.includes("variante B+A") &&
+    continua.includes("SEO, editor pagine, cutover pronto") &&
+    stato.includes("Editor delle pagine dal pannello") &&
+    publicPage.includes("si presenta meglio nei motori di ricerca"),
+  "i tre blocchi del 25/7 sono registrati ovunque",
+);
+check(
+  roadmap.includes("docs/CUTOVER-SERVERPLAN.md") &&
+    roadmap.includes("scripts/migrate-thumbnails.mjs"),
+  "il cutover ha guida e script citati nella roadmap",
 );
 check(
   roadmap.includes("Notifica ticket nel pannello") &&

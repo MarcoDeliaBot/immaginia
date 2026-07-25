@@ -15,7 +15,7 @@ import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Card, CardTitle, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardContent, CardDescription } from "@/components/ui/card";
 
 export const SignUpCard = () => {
   const { t } = useI18n();
@@ -63,7 +63,13 @@ export const SignUpCard = () => {
   return (
     <Card className="h-full w-full p-5 sm:p-8">
       <CardHeader className="px-0 pt-0">
-        <CardTitle>{t("auth.signup.title")}</CardTitle>
+        {/* Il titolo della pagina di registrazione deve essere l'H1: senza,
+            la pagina non dichiara il proprio argomento — né a Google né a chi
+            naviga per intestazioni con uno screen reader. `CardTitle` rende un
+            h3, quindi qui usiamo un h1 con le stesse classi (audit SEO 25/7). */}
+        <h1 className="text-2xl font-semibold leading-none tracking-tight">
+          {t("auth.signup.title")}
+        </h1>
         <CardDescription>{t("auth.signup.desc")}</CardDescription>
       </CardHeader>
       {!!mutation.error && (
