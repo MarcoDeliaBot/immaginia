@@ -103,6 +103,13 @@ await page.route("**/api/team/**", async (route) => {
 try {
   await page.goto("http://localhost:3000/dev/board-preview", { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForSelector('[data-testid="board"]', { timeout: 20_000 });
+  // La bacheca compare subito, le colonne dopo la risposta: si aspetta il
+  // contenuto caricato, altrimenti su una macchina lenta si misura il momento
+  // sbagliato invece di un difetto.
+  await page.waitForSelector(
+    '[data-testid="board-column-bozza"], [data-testid="board-empty-all"]',
+    { timeout: 20_000 },
+  );
   pass("la bacheca si apre");
 
   // ── 1. Tutte e quattro le colonne, comprese le vuote ──
@@ -226,10 +233,8 @@ try {
   );
   await oddPage.goto("http://localhost:3000/dev/board-preview", { waitUntil: "domcontentloaded", timeout: 60_000 });
   await oddPage.waitForSelector('[data-testid="board"]', { timeout: 20_000 });
-  check(
-    (await oddPage.locator('[data-testid="board-empty-all"]').count()) === 1,
-    "con una risposta senza colonne la bacheca resta in piedi e lo dice",
-  );
+  await oddPage.waitForSelector('[data-testid="board-empty-all"]', { timeout: 20_000 });
+  pass("con una risposta senza colonne la bacheca resta in piedi e lo dice");
   await oddPage.close();
 } catch (error) {
   fail(`eccezione: ${error?.message || error}`);

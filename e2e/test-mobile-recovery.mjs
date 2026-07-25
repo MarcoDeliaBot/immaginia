@@ -412,18 +412,32 @@ console.log("\n— Messaggi —");
   await page.getByTestId("thread-item").click();
   await page.waitForSelector('[data-testid="chat-title"]');
   await noDocumentOverflow(page, "Messaggi 320px chat");
-  check(
-    await page.getByTestId("msg-send").isVisible(),
-    "Messaggi 320px: composer e invio raggiungibili",
-  );
+  // Il titolo della chat arriva dall'elenco, il composer aspetta la risposta
+  // del server: su una macchina lenta il secondo arriva dopo. `isVisible()` non
+  // aspetta nulla, quindi va atteso prima — altrimenti il test misura il
+  // momento sbagliato, non un difetto.
+  const send = page.getByTestId("msg-send");
+  const sendVisible = await send
+    .waitFor({ state: "visible", timeout: 45_000 })
+    .then(() => true)
+    .catch(() => false);
+  check(sendVisible, "Messaggi 320px: composer e invio raggiungibili");
+  // Stessa ragione del composer: la pagina si ridisegna quando arriva la
+  // conversazione, e un controllo istantaneo può cadere proprio in quel
+  // momento. Si aspetta, e l'attesa riuscita È la verifica.
   const back = page.getByTestId("msg-back");
-  await back.waitFor({ state: "visible" });
-  check(await back.isVisible(), "Messaggi 320px: ritorno all'elenco presente");
-  await back.click();
-  check(
-    await page.getByTestId("thread-item").isVisible(),
-    "Messaggi 320px: ritorno all'elenco funzionante",
-  );
+  const backVisible = await back
+    .waitFor({ state: "visible", timeout: 20_000 })
+    .then(() => true)
+    .catch(() => false);
+  check(backVisible, "Messaggi 320px: ritorno all'elenco presente");
+  if (backVisible) await back.click();
+  const listBack = await page
+    .getByTestId("thread-item")
+    .waitFor({ state: "visible", timeout: 20_000 })
+    .then(() => true)
+    .catch(() => false);
+  check(listBack, "Messaggi 320px: ritorno all'elenco funzionante");
   await page.close();
 }
 

@@ -162,6 +162,24 @@ sei le suite (social 22/22, editor 31/31, smoke 10/10, prodotto, accessibilità,
 SEO 26/26 pagine pulite), `npx tsc --noEmit` pulito, lint a zero avvisi e budget
 di qualità rispettati.
 
+### Due test resi affidabili, non silenziati (25/7)
+
+La CI ha segnato rosso su due prove che in locale erano verdi. Nessuna delle
+due era un difetto del prodotto: erano **controlli istantanei su cose che
+arrivano dopo**.
+
+- `test-board`: aspettava il contenitore della bacheca, che compare subito, e
+  poi contava le colonne, che compaiono quando risponde il server. Su una
+  macchina lenta misurava il momento sbagliato. Ora aspetta il contenuto.
+- `test-mobile-recovery`: `isVisible()` non aspetta nulla, e la pagina dei
+  messaggi si ridisegna quando arriva la conversazione. Ora si aspetta che
+  composer e ritorno all'elenco compaiano, e **l'attesa riuscita è la
+  verifica**. Verificato con sette esecuzioni consecutive verdi (prima
+  falliva 2 volte su 5).
+
+Le attese non nascondono nulla: se l'elemento non arriva, il test fallisce lo
+stesso — solo per il motivo vero.
+
 ### Trappola operativa trovata e chiusa (25/7)
 
 Due giri di verifiche sono risultati rossi **per niente**: sulla porta 3000 era
