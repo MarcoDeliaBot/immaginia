@@ -45,6 +45,7 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Le pagine tradotte dichiarano finalmente la propria lingua: prima ogni pagina si presentava come inglese, e chi usa uno screen reader si sentiva leggere l’italiano con la pronuncia sbagliata",
   "Pannello di controllo: il collegamento ai ticket mostra quanti aspettano una risposta, si aggiorna da solo e resta silenzioso quando non c’è nulla da leggere",
   "Sfide della settimana: tre obiettivi uguali per tutti, scelti in modo trasparente e ricalcolabili da chiunque, senza premiare il tempo passato nell’app",
   "Attestati verificabili: un link pubblico che chiunque può controllare senza account, firmato da Immaginia e senza mai mostrare la tua email",

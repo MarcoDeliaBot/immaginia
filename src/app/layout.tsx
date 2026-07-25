@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { SessionProvider } from "next-auth/react";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -10,6 +11,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { ProductAnalytics } from "@/components/product-analytics";
+import { PATHNAME_HEADER, htmlLangFromPath } from "@/lib/request-locale";
 
 import "./fonts.css";
 import "./globals.css";
@@ -67,10 +69,16 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const session = await auth();
+  // `<html lang>` deve dire la verità: su /it_it il contenuto è italiano, e
+  // servire lang="en" faceva leggere il testo con fonetica inglese agli
+  // screen reader (WCAG 3.1.1) oltre a contraddire hreflang. Il percorso
+  // arriva dal middleware, perché i layout non lo ricevono da Next. (25/7)
+  const requestHeaders = await headers();
+  const documentLang = htmlLangFromPath(requestHeaders.get(PATHNAME_HEADER));
 
   return (
     <SessionProvider session={session}>
-      <html lang="en">
+      <html lang={documentLang}>
         <body>
           <Providers>
             <Toaster />

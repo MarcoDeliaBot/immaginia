@@ -10,6 +10,36 @@
 
 Due richieste nuove di Marco (24/7).
 
+### ✅ Search Console verificata + `<html lang>` corretto (25/7)
+
+Marco ha completato la verifica e caricato la sitemap. Controllato dall'esterno
+(8.8.8.8 e 1.1.1.1): TXT propagato, `sitemap.xml` 200 con **57 URL, tutte 200**,
+robots corretto con Host e Sitemap.
+
+**Difetto trovato ispezionando la produzione:** ogni pagina serviva
+`<html lang="en">`, comprese `/it_it` e `/ru_ru` che hanno titolo, descrizione
+e contenuto tradotti. Conseguenze reali: gli screen reader leggevano l'italiano
+con fonetica inglese (WCAG 3.1.1) e il segnale di lingua contraddiceva hreflang.
+
+**Perché nessun gate l'aveva preso:** axe verifica che `lang` **esista e sia
+valido**, non che **corrisponda** alla lingua del testo. Nessuno strumento può
+saperlo da solo — serviva guardare l'HTML servito.
+
+Correzione: il middleware copia il percorso in un header (`x-immaginia-pathname`)
+perché in App Router i layout non lo ricevono; `lib/request-locale.ts` lo mappa
+sulla lingua **riusando `LANDING_LOCALES`**, la stessa tabella che genera
+titoli, descrizioni e hreflang: così le tre cose non possono divergere. Il
+middleware non aveva callback `authorized`, quindi avvolgerlo non tocca
+l'autenticazione. Unit 5/5; `test-landing-templates` aggiornato (asseriva
+"esattamente un elemento con quel lang" — ora sono due, ed è giusto) → 15/15.
+
+Verificato sul build locale: `/it_it`→it-IT, `/en_us`→en-US, `/pt_pt`→pt-PT,
+`/ru_ru`→ru-RU, il resto resta `en`.
+
+**Resta aperto:** SPF e DKIM non sono pubblicati nella zona ServerPlan (esistono
+solo in Plesk, che non è autoritativo). Senza, le email da `@immaginia.com` non
+hanno nulla che ne dimostri l'autenticità.
+
 ### 🔑 Verifica Google Search Console (24/7, in corso — tocca a Marco)
 Marco ha aperto la verifica di `immaginia.com` e mi ha passato il token. Il DNS
 è su **Plesk** (suo hosting), non su un provider con API accessibili da qui:

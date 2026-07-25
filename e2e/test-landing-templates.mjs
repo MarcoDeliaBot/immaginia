@@ -24,6 +24,14 @@ check(
     (await page.locator('link[rel="alternate"][hreflang="pt-PT"]').count()) === 1,
   "metadata hreflang collega i mercati locali",
 );
+// 25/7: il documento serviva lang="en" anche sulle pagine tradotte — gli
+// screen reader leggevano l'italiano con fonetica inglese (WCAG 3.1.1) e il
+// segnale contraddiceva hreflang. axe non poteva prenderlo: verifica che
+// `lang` esista e sia valido, non che corrisponda al testo.
+check(
+  (await page.locator("html").getAttribute("lang")) === "it-IT",
+  "la pagina italiana dichiara lang=it-IT, non inglese",
+);
 
 const section = page.locator("#template");
 await section.waitFor({ state: "visible", timeout: 20_000 });
@@ -85,8 +93,13 @@ for (const locale of [
   await page.goto(`http://localhost:3000/${locale[0]}`, {
     waitUntil: "domcontentloaded",
   });
+  // 25/7: la lingua ora è dichiarata anche su <html> (prima era solo
+  // sull'elemento interno, e il documento diceva "en" su tutte le pagine).
+  // Quindi non si conta più "esattamente un elemento": si verifica che il
+  // DOCUMENTO dichiari la lingua giusta e che il contenuto sia quello locale.
   check(
-    (await page.locator(`[lang="${locale[1]}"]`).count()) === 1 &&
+    (await page.locator("html").getAttribute("lang")) === locale[1] &&
+      (await page.locator(`[lang="${locale[1]}"]`).count()) >= 1 &&
       ((await page.locator("body").textContent()) || "").includes(locale[2]),
     `${locale[0]} espone lingua e contenuto editoriale locale`,
   );
