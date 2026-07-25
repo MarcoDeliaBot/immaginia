@@ -2,6 +2,7 @@ import { fabric } from "fabric";
 import { useEffect } from "react";
 
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
+import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 
 interface UseCanvasEventsProps {
   save: () => void;
@@ -89,7 +90,13 @@ export const useCanvasEvents = ({
       canvas.on("selection:updated", sanitizeSelection);
       canvas.on("selection:cleared", onSelectionCleared);
 
+      // DIAGRAMMI (25/7): i connettori seguono le caselle. Sta qui e non nel
+      // pannello perché deve valere anche quando il pannello è chiuso — un
+      // legame che si stacca appena cambi strumento non è un legame.
+      const detachConnectors = attachConnectorSync(canvas);
+
       return () => {
+        detachConnectors();
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);

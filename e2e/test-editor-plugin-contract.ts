@@ -1,3 +1,4 @@
+import { JSON_KEYS } from "../src/features/editor/types";
 import {
   EDITOR_CONFIGURABLE_RAIL_PLUGINS,
   EDITOR_PLUGIN_MANIFEST,
@@ -17,17 +18,23 @@ const check = (condition: boolean, message: string) => {
 };
 
 check(
+  // Un connettore senza questa chiave, dopo un salvataggio, torna un disegno
+  // qualunque: la linea smette di seguire le caselle.
+  (JSON_KEYS as readonly string[]).includes("connector"),
+  "il legame dei connettori viene serializzato nel progetto",
+);
+check(
   validateEditorPluginManifest().length === 0,
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
-check(EDITOR_PLUGIN_MANIFEST.length === 23, "tutti i 23 strumenti esistenti sono registrati");
+check(EDITOR_PLUGIN_MANIFEST.length === 24, "tutti i 24 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 22,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 23,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 13 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 12,
-  "la rail conserva 12 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 14 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 13,
+  "la rail conserva 13 voci configurabili più Impostazioni sempre accessibile",
 );
 check(
   getEditorPlugin("settings")?.rail?.configurable === false &&

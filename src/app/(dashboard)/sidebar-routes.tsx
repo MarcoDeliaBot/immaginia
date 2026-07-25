@@ -5,6 +5,8 @@ import {
   Clapperboard,
   Crown,
   Home,
+  KanbanSquare,
+  Medal,
   MessageCircleQuestion,
   MessageSquareHeart,
   UserCog,
@@ -57,6 +59,18 @@ export const SidebarRoutes = () => {
         icon={Clapperboard}
         label={t("dash.video")}
         isActive={pathname === "/video"}
+      />
+      <SidebarItem
+        href="/board"
+        icon={KanbanSquare}
+        label={t("board.title")}
+        isActive={pathname === "/board"}
+      />
+      <SidebarItem
+        href="/reputazione"
+        icon={Medal}
+        label={t("rep.title")}
+        isActive={pathname === "/reputazione"}
       />
       <SidebarItem
         href="/account"

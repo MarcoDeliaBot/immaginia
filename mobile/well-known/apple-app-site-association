@@ -1,0 +1,82 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "<TEAM_ID>.com.immaginia.app"
+        ],
+        "components": [
+          {
+            "/": "/",
+            "comment": "apre / nell'app"
+          },
+          {
+            "/": "/dashboard",
+            "comment": "apre /dashboard nell'app"
+          },
+          {
+            "/": "/board",
+            "comment": "apre /board nell'app"
+          },
+          {
+            "/": "/editor/*",
+            "comment": "apre /editor/* nell'app"
+          },
+          {
+            "/": "/d/*",
+            "comment": "apre /d/* nell'app"
+          },
+          {
+            "/": "/u/*",
+            "comment": "apre /u/* nell'app"
+          },
+          {
+            "/": "/gallery",
+            "comment": "apre /gallery nell'app"
+          },
+          {
+            "/": "/modelli",
+            "comment": "apre /modelli nell'app"
+          },
+          {
+            "/": "/messages",
+            "comment": "apre /messages nell'app"
+          },
+          {
+            "/": "/messages/*",
+            "comment": "apre /messages/* nell'app"
+          },
+          {
+            "/": "/collaboration/*",
+            "comment": "apre /collaboration/* nell'app"
+          },
+          {
+            "/": "/account",
+            "comment": "apre /account nell'app"
+          },
+          {
+            "/": "/support",
+            "comment": "apre /support nell'app"
+          },
+          {
+            "/": "/video",
+            "comment": "apre /video nell'app"
+          },
+          {
+            "/": "/attestato/*",
+            "comment": "apre /attestato/* nell'app"
+          },
+          {
+            "/": "/review/*",
+            "comment": "apre /review/* nell'app"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": [
+      "<TEAM_ID>.com.immaginia.app"
+    ]
+  }
+}

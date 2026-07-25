@@ -1,0 +1,39 @@
+{
+  "appId": "com.immaginia.app",
+  "appName": "Immaginia",
+  "webDir": "www",
+  "server": {
+    "url": "https://www.immaginia.com",
+    "hostname": "www.immaginia.com",
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "cleartext": false
+  },
+  "appendUserAgent": "ImmaginiaApp",
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": true
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 900,
+      "launchAutoHide": true,
+      "backgroundColor": "#FFFFFF",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#7C3AED"
+    },
+    "Keyboard": {
+      "resize": "body"
+    }
+  }
+}

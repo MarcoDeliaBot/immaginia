@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.25-14";
+const ROADMAP_VERSION = "2026.07.25-15";
 const UPDATED_AT = "25 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,15 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Bacheca dei progetti: bozza, lavorazione, revisione e approvato, con ruoli veri. Chi approva non è chi esegue — il redattore manda in revisione, non approva — e da una bozza non si salta all’approvazione saltando la revisione",
+  "Team di progetto: si invita chi ha già un account, si assegna un ruolo e lo si toglie. La proprietà del progetto non si regala dal menu dei ruoli, e il proprietario non può essere rimosso",
+  "Sottotitoli video temporizzati: si scrivono una volta, si importano ed esportano in SRT e VTT, e si possono imprimere nel filmato per i social. Il pannello avvisa quando un sottotitolo dura troppo poco o corre troppo per essere letto",
+  "Copione da distribuire: incolli il testo e diventa una sequenza di sottotitoli con tempi proporzionali, invece di scriverne quaranta a mano",
+  "Diagrammi di flusso con connettori che restano attaccati: sposti una casella e la linea la segue, la elimini e la freccia orfana sparisce. Sei forme di flusso e tre tipi di collegamento",
+  "Reputazione e opportunità: si costruisce su fatti che qualcun altro ha confermato — critiche dichiarate utili, progetti approvati, lavori pubblicati — mai sui like, e ogni punto è accompagnato dalla riga che spiega da dove viene",
+  "Critica strutturata: cinque aspetti da valutare e l’obbligo di scrivere che cosa funziona e che cosa cambieresti. Un voto senza spiegazione non insegna niente a chi lo riceve",
+  "Disponibilità e richieste di lavoro: dichiari quando sei disponibile e che cosa sai fare; ogni proposta arriva con il motivo per cui riguarda te. Nessun prezzo e nessun pagamento: quella scelta non è stata ancora presa",
+  "App mobile: preparata tutta la parte che non dipende dagli account degli store — un link a immaginia.com aprirà la schermata giusta dentro l’app, mentre qualunque indirizzo estraneo verrà aperto nel browser di sistema, dove l’indirizzo si vede",
   "Le pagine del sito si modificano dal pannello di controllo: testi, immagini, ordine delle sezioni e tema, senza aspettare un aggiornamento. Salviamo contenuti e non codice, così una pagina pubblica non può rompersi",
   "Il sito si presenta meglio nei motori di ricerca: ogni pagina ha ora un titolo proprio e leggibile, una descrizione che non viene tagliata a metà e un’anteprima quando la condividi",
   "Le pagine tradotte dichiarano finalmente la propria lingua: prima ogni pagina si presentava come inglese, e chi usa uno screen reader si sentiva leggere l’italiano con la pronuncia sbagliata",
@@ -109,11 +118,9 @@ const autonomous = [
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
   "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
-  "Team, ruoli progetto, Kanban, revisione e approvazioni professionali",
-  "Sottotitoli Video temporizzati, SRT/VTT, burn-in e trascrizione locale",
-  "Preparazione Capacitor: deep-link, icone, splash e checklist degli store",
-  "Portfolio, critica strutturata, reputazione e opportunità professionali",
-  "Diagrammi con connettori intelligenti e strumenti pro in stile Adobe",
+  "Trascrizione automatica dei sottotitoli con un modello che gira sul tuo computer, senza inviare l’audio a nessuno",
+  "Inviti al team via email per chi non ha ancora un account",
+  "Diagrammi: disposizione automatica delle caselle e connettori che evitano gli ostacoli",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];
 

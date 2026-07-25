@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.25-14</title>
+  <title>Immaginia · Stato 2026.07.25-15</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.25-14 · aggiornata 25 luglio 2026</p>
-    <h1>Il sito si racconta meglio, e le pagine si cambiano da soli</h1>
-    <p class="lead">Audit SEO del sito vero: da due errori e cento avvisi a zero. Editor delle pagine statiche dal pannello, con contenuti e tema ma senza HTML libero. E il cutover su ServerPlan è pronto da eseguire.</p>
+    <p class="meta">ROADMAP 2026.07.25-15 · aggiornata 25 luglio 2026</p>
+    <h1>Il lavoro diventa flusso: si passa di mano, si approva, si racconta</h1>
+    <p class="lead">Bacheca con ruoli e approvazioni, sottotitoli video temporizzati con SRT/VTT e impressione sul filmato, preparazione dell’app mobile, reputazione costruita su fatti verificati e diagrammi con connettori che seguono le forme.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">NUOVO · 1 BACHECA</span><h3>Ruoli, revisione e approvazioni</h3><p>Quattro colonne e quattro ruoli. Chi approva non è chi esegue: il redattore manda in revisione ma non approva, e da bozza non si salta all’approvazione. Le mosse possibili le decide il server.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · 2 SOTTOTITOLI</span><h3>Temporizzati, SRT/VTT, impressi</h3><p>Il sottotitolo segue la voce, non il montaggio. Import ed export nei formati che tutti aprono, avvisi quando è illeggibile, e impressione nel filmato per i social — con avviso onesto se non riesce.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · 3 APP</span><h3>Capacitor pronto al via</h3><p>Regole dei collegamenti profondi verificate (fuori dal nostro dominio si esce nel browser di sistema), icone e schermate generate da un comando, checklist Apple e Google già ordinata.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · 4 REPUTAZIONE</span><h3>Critica utile, non voti</h3><p>Cinque assi con obbligo di spiegare, reputazione da fatti che qualcun altro ha confermato, ogni punto con la sua riga di spiegazione. Nessun prezzo: i pagamenti restano una decisione da prendere.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · 5 DIAGRAMMI</span><h3>Connettori che seguono le forme</h3><p>Sposti una casella e la linea la segue; elimini una casella e la freccia orfana sparisce. Sei forme di flusso, tre tipi di connettore, e il connettore non si può staccare per sbaglio.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · SEO 26/26</span><h3>Audit del sito live</h3><p>Titoli duplicati, canonical verso la home, testi troncati da Google, anteprime social mancanti e H1 assenti: trovati e corretti alla radice. Ora è un gate.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · PAGINE</span><h3>Editor delle pagine dal pannello</h3><p>Testi, immagini, ordine, visibilità e tema — senza rilascio. Contenuti strutturati, non HTML: una pagina pubblica non può rompersi né diventare un rischio.</p></article>
     <article class="card key"><span class="tag key">PRONTO</span><h3>Cutover ServerPlan</h3><p>SeaweedFS, migrazione miniature che non cancella nulla e checklist di restore da provare prima. Serve solo l’accesso SSH al VPS.</p></article>
@@ -54,7 +59,7 @@
     <article class="card ok"><span class="tag ok">37 TRAGUARDI</span><h3>Immaginia Quest V1</h3><p>XP, sette livelli, quattro percorsi, prossimo obiettivo e Sala dei Trofei alimentati da conteggi server.</p></article>
     <article class="card ok"><span class="tag ok">4 MERCATI</span><h3>Root e homepage locali</h3><p>Dashboard alla root per gli autenticati; en-US, it-IT, pt-PT e ru-RU con fallback, hreflang e sitemap.</p></article>
     <article class="card ok"><span class="tag ok">BUDGET BLOCCANTI</span><h3>Secondo refactoring</h3><p>Editor e Properties sono più piccoli; debito TypeScript e lint sono scesi e non possono regredire in CI.</p></article>
-    <article class="card key"><span class="tag key">DOPO IL DEPLOY</span><h3>Un pulsante in /admin</h3><p><b>Esegui la migrazione</b>: deve elencare <code>abuse_review</code>, <code>public_design.canvasSignals</code> e <code>quest_notice</code>. La chiave viaggia solo nell’header, quindi aprire l’URL dal browser non funziona.</p></article>
+    <article class="card key"><span class="tag key">DOPO IL DEPLOY</span><h3>Un pulsante in /admin</h3><p><b>Esegui la migrazione</b>: deve elencare <code>project_member</code>, <code>project.stage</code>, <code>critique</code>, <code>creator_profile</code> e <code>brief</code>. La chiave viaggia solo nell’header, quindi aprire l’URL dal browser non funziona.</p></article>
   </div>
 
   <h2>Punti 1–10</h2>

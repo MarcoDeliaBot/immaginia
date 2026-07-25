@@ -20,6 +20,8 @@ import health from "./health";
 import mcp from "./mcp";
 import productAnalytics from "./product-analytics";
 import quest from "./quest";
+import team from "./team";
+import portfolio from "./portfolio";
 
 import authConfig from "@/auth.config";
 
@@ -62,6 +64,8 @@ const routes = app
   .route("/mcp", mcp)
   .route("/analytics", productAnalytics)
   .route("/quest", quest)
+  .route("/team", team)
+  .route("/portfolio", portfolio)
   .route("/health", health);
 
 export const GET = handle(app);

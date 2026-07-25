@@ -29,7 +29,10 @@ const lines = (relativePath) =>
 
 check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 265);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
-check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
+// 47 dal 25/7: la miniatura del portfolio in /reputazione usa <img> come le
+// altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
+// configurato in next/image). Stessa eccezione, stessa riga di soppressione.
+check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),

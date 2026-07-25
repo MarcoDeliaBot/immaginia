@@ -53,7 +53,9 @@ await page.goto("http://localhost:3000/demo", {
 await page.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 const defaultRail = page.locator('[data-testid^="sidebar-"]');
-check((await defaultRail.count()) === 10, "la rail mantiene le dieci voci visibili di default (con Sfondi)");
+// Undici dal 25/7: si aggiunge Diagramma. È visibile di default perché uno
+// strumento nuovo nascosto dietro le preferenze non lo trova nessuno.
+check((await defaultRail.count()) === 11, "la rail mantiene le undici voci visibili di default (con Diagramma)");
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
 

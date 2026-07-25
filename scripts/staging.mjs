@@ -89,6 +89,29 @@ if (onlyBuild) {
   process.exit(0);
 }
 
+// Porta gia occupata = trappola vera, gia costata due giri di verifiche (25/7):
+// `next start` fallisce in silenzio, il server VECCHIO continua a rispondere e
+// le suite girano contro una build precedente. I test diventano rossi per
+// motivi che non esistono nel codice appena scritto. Meglio fermarsi qui e
+// dirlo, che consegnare un verdetto falso.
+const portBusy = await fetch(`${BASE_URL}/gallery`, {
+  signal: AbortSignal.timeout(3_000),
+})
+  .then(() => true)
+  .catch(() => false);
+if (portBusy) {
+  console.error(
+    [
+      "",
+      `✗ ${BASE_URL} risponde già: c'è un altro server acceso.`,
+      "  Le suite girerebbero contro una build vecchia e i risultati sarebbero falsi.",
+      "  Chiudi quel processo (su Windows: Get-NetTCPConnection -LocalPort 3000 -State Listen)",
+      "  e rilancia `npm run staging`.",
+    ].join("\n"),
+  );
+  process.exit(1);
+}
+
 console.log("· avvio del server di produzione");
 const server = spawn(npm, ["run", "start"], {
   env,

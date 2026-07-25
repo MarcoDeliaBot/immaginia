@@ -89,6 +89,38 @@ check(
   "le due richieste del 24/7 sono registrate ovunque",
 );
 check(
+  roadmap.includes("RELEASE 2026.07.25-15 — team e Kanban") &&
+    roadmap.includes("chi approva non è chi esegue") &&
+    continua.includes("team e Kanban, sottotitoli, app, reputazione, diagrammi") &&
+    stato.includes("Ruoli, revisione e approvazioni") &&
+    stato.includes("Connettori che seguono le forme") &&
+    publicPage.includes("Bacheca dei progetti") &&
+    publicPage.includes("Sottotitoli video temporizzati") &&
+    publicPage.includes("Reputazione e opportunità"),
+  "i cinque blocchi del 25/7 sono registrati ovunque",
+);
+check(
+  roadmap.includes("e2e/test-board.mjs") &&
+    roadmap.includes("e2e/test-video-subtitles.mjs") &&
+    roadmap.includes("e2e/test-reputation.mjs") &&
+    roadmap.includes("e2e/test-diagram.mjs") &&
+    roadmap.includes("docs/CAPACITOR.md"),
+  "ogni blocco del 25/7 cita la prova automatica che lo copre",
+);
+check(
+  // La coda pubblica non può continuare a promettere ciò che è già consegnato.
+  !publicPage.includes("Team, ruoli progetto, Kanban") &&
+    !publicPage.includes("Sottotitoli Video temporizzati, SRT/VTT, burn-in") &&
+    !publicPage.includes("Diagrammi con connettori intelligenti"),
+  "la coda autonoma pubblica non ripropone i lavori appena chiusi",
+);
+check(
+  roadmap.includes("project_member") &&
+    roadmap.includes("creator_profile") &&
+    stato.includes("critique"),
+  "la migrazione richiesta da questa release è scritta dove serve",
+);
+check(
   roadmap.includes("RELEASE 2026.07.25-14 — SEO, editor pagine") &&
     roadmap.includes("variante B+A") &&
     continua.includes("SEO, editor pagine, cutover pronto") &&

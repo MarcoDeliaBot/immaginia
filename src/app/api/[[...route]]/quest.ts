@@ -1,21 +1,12 @@
 import { verifyAuth } from "@hono/auth-js";
 import { Hono } from "hono";
-import { sql } from "drizzle-orm";
 
-import { db } from "@/db/drizzle";
-import { ensureProductAnalyticsTables } from "@/db/ensure-product-tables";
-import { calculateQuest, type QuestMetrics } from "@/lib/quest";
+import { calculateQuest } from "@/lib/quest";
+import {
+  getQuestMetricsRow,
+  questMetricsOf,
+} from "@/lib/server/quest-metrics";
 
-/** Colonne della finestra a 7 giorni usate dalle challenge (Quest V2). */
-type QuestWeekField =
-  | "weekProjects"
-  | "weekExports"
-  | "weekPublished"
-  | "weekComments"
-  | "weekLikes"
-  | "weekRemixes"
-  | "weekOpens"
-  | "weekFollowing";
 import {
   evaluateWeeklyChallenges,
   isoWeekKey,
@@ -27,92 +18,11 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
   const userId = c.get("authUser").token?.id;
   if (!userId) return c.json({ error: "Unauthorized" }, 401);
   try {
-    await ensureProductAnalyticsTables();
-    const result = await db.execute(sql`
-      SELECT
-        (SELECT count(*) FROM "project" WHERE "userId" = ${userId})::int
-          AS "projects",
-        (SELECT count(*) FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'project_export')::int
-          AS "exports",
-        (SELECT count(*) FROM "public_design" WHERE "userId" = ${userId})::int
-          AS "published",
-        (SELECT count(*) FROM "design_like" WHERE "userId" = ${userId})::int
-          AS "likesGiven",
-        (SELECT count(DISTINCT dl."userId") FROM "design_like" dl
-          JOIN "public_design" pd ON pd."projectId" = dl."projectId"
-          WHERE pd."userId" = ${userId}
-            AND dl."userId" IS DISTINCT FROM ${userId})::int AS "likesReceived",
-        (SELECT count(*) FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'design_open')::int AS "opens",
-        (SELECT count(DISTINCT "entityId") FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'design_remix')::int
-          AS "remixesGiven",
-        (SELECT COALESCE(sum("useCount"), 0) FROM "public_design"
-          WHERE "userId" = ${userId})::int AS "remixesReceived",
-        (SELECT count(*) FROM "design_comment"
-          WHERE "userId" = ${userId})::int AS "commentsGiven",
-        (SELECT count(DISTINCT dc."id") FROM "design_comment" dc
-          JOIN "public_design" pd ON pd."id" = dc."designId"
-          WHERE pd."userId" = ${userId}
-            AND dc."userId" IS DISTINCT FROM ${userId})::int
-          AS "commentsReceived",
-        (SELECT count(*) FROM "follow"
-          WHERE "followingId" = ${userId})::int AS "followers",
-        (SELECT count(*) FROM "follow"
-          WHERE "followerId" = ${userId})::int AS "following",
-        (SELECT count(DISTINCT date_trunc('day', "occurredAt"))
-          FROM "product_event" WHERE "userId" = ${userId})::int AS "activeDays",
-        -- Quest V2 (24/7): le stesse metriche ristrette agli ultimi 7 giorni.
-        -- Le challenge misurano la settimana, non la carriera.
-        (SELECT count(*) FROM "project"
-          WHERE "userId" = ${userId}
-            AND "createdAt" > now() - interval '7 days')::int AS "weekProjects",
-        (SELECT count(*) FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'project_export'
-            AND "occurredAt" > now() - interval '7 days')::int AS "weekExports",
-        (SELECT count(*) FROM "public_design"
-          WHERE "userId" = ${userId}
-            AND "publishedAt" > now() - interval '7 days')::int AS "weekPublished",
-        (SELECT count(*) FROM "design_comment"
-          WHERE "userId" = ${userId}
-            AND "createdAt" > now() - interval '7 days')::int AS "weekComments",
-        (SELECT count(*) FROM "design_like"
-          WHERE "userId" = ${userId}
-            AND "createdAt" > now() - interval '7 days')::int AS "weekLikes",
-        (SELECT count(DISTINCT "entityId") FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'design_remix'
-            AND "occurredAt" > now() - interval '7 days')::int AS "weekRemixes",
-        (SELECT count(*) FROM "product_event"
-          WHERE "userId" = ${userId} AND "name" = 'design_open'
-            AND "occurredAt" > now() - interval '7 days')::int AS "weekOpens",
-        (SELECT count(*) FROM "follow"
-          WHERE "followerId" = ${userId}
-            AND "createdAt" > now() - interval '7 days')::int AS "weekFollowing",
-        (SELECT "handle" FROM "user" WHERE "id" = ${userId}) AS "handle"
-    `);
+    const row = await getQuestMetricsRow(userId);
     // La riga porta anche le metriche settimanali di Quest V2 e l'@handle,
     // che non fanno parte di QuestMetrics (sono ingressi delle challenge e
     // degli attestati, non traguardi).
-    const row = (result.rows[0] ?? {}) as Partial<QuestMetrics> &
-      Partial<Record<QuestWeekField, number>> & { handle?: string | null };
-    const metrics = Object.fromEntries(
-      Object.entries({
-        projects: row.projects,
-        exports: row.exports,
-        published: row.published,
-        likesGiven: row.likesGiven,
-        likesReceived: row.likesReceived,
-        opens: row.opens,
-        remixesGiven: row.remixesGiven,
-        remixesReceived: row.remixesReceived,
-        commentsGiven: row.commentsGiven,
-        commentsReceived: row.commentsReceived,
-        followers: row.followers,
-        following: row.following,
-        activeDays: row.activeDays,
-      }).map(([key, value]) => [key, Number(value) || 0]),
-    ) as unknown as QuestMetrics;
+    const metrics = questMetricsOf(row);
     const quest = calculateQuest(metrics);
 
     // ── Quest V2: challenge della settimana ──

@@ -24,7 +24,7 @@
     "test:unit": "tsx --test tests/*.test.ts",
     "test:coverage": "c8 --all --include=src/lib/social-ranking.ts --include=src/lib/abuse-detection.ts --include=src/lib/canvas-signals.ts --include=src/lib/quest-challenges.ts --include=src/lib/quest-certificate.ts --include=src/lib/rate-limit-store.ts --check-coverage --lines=95 --functions=90 --branches=85 --reporter=text --reporter=json-summary tsx --test tests/*.test.ts",
     "test:budgets": "node scripts/check-quality-budgets.mjs",
-    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-analytics.mjs e2e/test-abuse-console.mjs e2e/test-ticket-badge.mjs e2e/test-pages-editor.mjs e2e/test-quest-v2.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs e2e/test-roadmap.mjs e2e/test-mobile-recovery.mjs",
+    "test:e2e:social": "node e2e/run.mjs e2e/test-s4-search.mjs e2e/test-s4-leaderboard.mjs e2e/test-s4-collections.mjs e2e/test-s4-messages.mjs e2e/test-s4-hashtags.mjs e2e/test-dashboard-pages.mjs e2e/test-dashboard-organization.mjs e2e/test-mcp-account.mjs e2e/test-landing-templates.mjs e2e/test-analytics.mjs e2e/test-abuse-console.mjs e2e/test-ticket-badge.mjs e2e/test-pages-editor.mjs e2e/test-board.mjs e2e/test-reputation.mjs e2e/test-quest-v2.mjs e2e/test-legal.mjs e2e/test-security.mjs e2e/test-support-collaboration.mjs e2e/test-error-recovery.mjs e2e/test-roadmap.mjs e2e/test-mobile-recovery.mjs",
     "test:e2e:mobile": "node e2e/test-mobile-recovery.mjs",
     "test:e2e:smoke": "node e2e/run.mjs e2e/smoke-admin-roadmap.mjs e2e/smoke-bg-layer.mjs e2e/smoke-buttons.mjs e2e/smoke-csp.mjs e2e/smoke-editor-split.mjs e2e/smoke-elem-menu.mjs e2e/smoke-export.mjs e2e/smoke-new-fonts.mjs e2e/smoke-project-colors.mjs e2e/smoke-split2.mjs",
     "test:e2e:product": "node e2e/test-product-analytics.mjs",
@@ -39,7 +39,7 @@
     "test:images-providers": "tsx e2e/test-images-providers.ts",
     "test:verify-token": "tsx e2e/test-verify-token.ts",
     "test:e2e:verify-email": "node e2e/test-verify-email.mjs",
-    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-editor-plugins.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-clipboard-cross-project.mjs e2e/test-history.mjs e2e/test-grid-guides.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-mcp-bridge.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs e2e/test-video-fx.mjs e2e/test-shortcuts.mjs e2e/test-layers.mjs e2e/test-props-collapse.mjs e2e/test-settings-collapse.mjs e2e/test-link-alt.mjs e2e/test-round-path.mjs e2e/test-background.mjs e2e/test-spell.mjs",
+    "test:e2e:editor-color": "node e2e/run.mjs e2e/test-editor-plugins.mjs e2e/test-styled-line-color.mjs e2e/test-magic-layers.mjs e2e/test-editor-keys.mjs e2e/test-clipboard-cross-project.mjs e2e/test-history.mjs e2e/test-grid-guides.mjs e2e/test-svg-import.mjs e2e/test-pdf-import.mjs e2e/test-psd-import.mjs e2e/test-barcode.mjs e2e/test-watermark.mjs e2e/test-command-layer.mjs e2e/test-mcp-bridge.mjs e2e/test-ai-engine.mjs e2e/test-save-guard.mjs e2e/test-real-poster.mjs e2e/test-shapes.mjs e2e/test-editor-onboarding.mjs e2e/test-fx.mjs e2e/test-video-fx.mjs e2e/test-video-subtitles.mjs e2e/test-diagram.mjs e2e/test-shortcuts.mjs e2e/test-layers.mjs e2e/test-props-collapse.mjs e2e/test-settings-collapse.mjs e2e/test-link-alt.mjs e2e/test-round-path.mjs e2e/test-background.mjs e2e/test-spell.mjs",
     "test:e2e:clipboard": "node e2e/test-clipboard-cross-project.mjs",
     "test:e2e:editor-plugins": "node e2e/test-editor-plugins.mjs",
     "test:e2e:history": "node e2e/test-history.mjs",
@@ -71,6 +71,10 @@
     "seo:audit": "node scripts/seo-audit.mjs",
     "test:seo": "node scripts/seo-audit.mjs http://localhost:3000 --gate",
     "test:e2e:pages": "node e2e/test-pages-editor.mjs",
+    "test:e2e:board": "node e2e/test-board.mjs",
+    "test:e2e:reputation": "node e2e/test-reputation.mjs",
+    "test:e2e:subtitles": "node e2e/test-video-subtitles.mjs",
+    "test:e2e:diagram": "node e2e/test-diagram.mjs",
     "migrate:thumbnails": "node scripts/migrate-thumbnails.mjs"
   },
   "dependencies": {

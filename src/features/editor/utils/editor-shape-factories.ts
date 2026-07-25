@@ -1,5 +1,7 @@
 import { fabric } from "fabric";
 
+import { DIAGRAM_SHAPES } from "@/features/editor/utils/connectors";
+
 import {
   CIRCLE_OPTIONS,
   DIAMOND_OPTIONS,
@@ -385,6 +387,20 @@ export const createShapeFactories = ({
   },
   // ── Frecce vettoriali originali (Marco 19/7): un path = un oggetto,
   // ricolorabile come qualsiasi forma ─────────────────────────────────────
+  // Forme del diagramma di flusso (25/7). Stessa natura dei decori: un path
+  // originale, un oggetto solo, ricolorabile. Il riempimento chiaro serve a
+  // far leggere il testo che ci si scrive sopra.
+  addDiagramShape: (id: string) => {
+    const def = DIAGRAM_SHAPES.find((shape) => shape.id === id);
+    if (!def) return;
+    const object = new fabric.Path(def.d, {
+      fill: "#EEF2FF",
+      stroke: "#1A1533",
+      strokeWidth: 2,
+      name: "diagram",
+    });
+    addToCanvas(object);
+  },
   addArrowElement: (id: string) => {
     const def = ARROW_CATALOG.find((a) => a.id === id);
     if (!def) return;

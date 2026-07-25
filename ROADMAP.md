@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v14)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v15)
 
-> Aggiornata: **25 luglio 2026** (roadmap `2026.07.25-14`, audit SEO, editor pagine statiche e preparazione del cutover) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **25 luglio 2026** (roadmap `2026.07.25-15`, team e Kanban, sottotitoli video, preparazione app, reputazione e diagrammi) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,202 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.25-15 — team e Kanban, sottotitoli, app, reputazione, diagrammi
+
+Cinque blocchi chiesti da Marco, tutti portati a termine.
+
+### 1 · Team, ruoli, Kanban, revisione e approvazioni
+
+Nuova **Bacheca** (`/board`): i progetti attraversano quattro colonne — Bozza,
+In lavorazione, In revisione, Approvato — e ogni progetto ha un team con ruoli.
+
+Il principio che regge tutto: **chi approva non è chi esegue**. Il ruolo
+`Redattore` può lavorare e mandare in revisione, ma **non** approvare. Un flusso
+in cui l'autore approva il proprio lavoro non è un flusso di approvazione, è un
+pulsante.
+
+- I passaggi ammessi sono un elenco chiuso: da Bozza **non** si salta ad
+  Approvato — se si potesse, la revisione sarebbe facoltativa e quindi inutile.
+  Da Approvato si torna solo In lavorazione: riaprire significa rimetterci le
+  mani, non rimettere in coda.
+- **Le colonne raggiungibili le calcola il server** e le manda al client
+  (`canMoveTo`): così un pulsante non può promettere qualcosa che verrà poi
+  rifiutato. Il permesso viene comunque ricontrollato al momento dell'azione.
+- Ogni rifiuto arriva **già scritto in italiano** dal server: l'interfaccia lo
+  mostra, non lo inventa.
+- Il **proprietario non è una riga** di `project_member`: è già `project.userId`.
+  Duplicarlo creerebbe due verità sullo stesso fatto, e prima o poi
+  divergerebbero. La proprietà non si assegna dal menu dei ruoli.
+- Si invita chi ha **già un account**: mandare inviti per email è un altro
+  lavoro (SMTP) e fingerlo sarebbe peggio che non averlo — infatti lo diciamo.
+
+Unit **19/19** su permessi e transizioni, e2e `e2e/test-board.mjs` **22/22**.
+
+### 2 · Sottotitoli video temporizzati, SRT/VTT, burn-in
+
+Lo Studio Video aveva già un testo per clip. Non basta: **il testo segue il
+montaggio, il sottotitolo segue la voce**. Deve poter comparire a metà clip,
+finire prima, e uscire in un file che altri programmi aprono.
+
+- `lib/subtitles.ts` (puro): legge e scrive **SRT e WebVTT**, con i due formati
+  di tempo (virgola e punto), ritorni a capo di Windows compresi. Una riga
+  rovinata viene saltata: un file quasi buono deve restare utile.
+- **Controlli di leggibilità** che segnalano senza bloccare: sotto 0,7s non si
+  fa in tempo a leggere, oltre 21 caratteri al secondo si legge a fatica, più di
+  due righe coprono l'immagine.
+- **Sovrapposizioni tolte da sole**: due sottotitoli insieme sullo schermo si
+  coprono a vicenda, meglio accorciare il primo di un decimo di secondo.
+- **Copione distribuito**: si incolla il testo e viene diviso sul video con
+  tempi proporzionali. Non è trascrizione automatica (serve un modello): è il
+  caso vero di chi ha già il copione e non vuole scrivere quaranta tempi a mano.
+- **Burn-in**: i sottotitoli si imprimono nell'immagine con un PNG trasparente
+  per sottotitolo, sovrapposto solo nel suo intervallo. Niente `drawtext` né
+  `subtitles`: il core ffmpeg.wasm non porta font né libass, e un filtro assente
+  fallirebbe **in silenzio** lasciando il video senza sottotitoli. Se
+  l'impressione non riesce, **lo diciamo** invece di consegnare un file muto.
+- Dettaglio d'insieme: se in quel tratto c'è un sottotitolo, il titolo di clip
+  in basso **sale**, sia nell'anteprima sia nell'export. Due testi sovrapposti
+  non si leggono né l'uno né l'altro.
+
+Unit **31/31**, e2e `e2e/test-video-subtitles.mjs` **16/16**.
+
+### 3 · Preparazione Capacitor: deep-link, icone, splash, checklist store
+
+Tutto ciò che si poteva fare **senza gli account** è fatto (`docs/CAPACITOR.md`).
+
+- `lib/deep-links.ts` (puro): decide quali link aprono l'app. Il punto è di
+  sicurezza, non di comodità — se l'app aprisse nel proprio webview qualunque
+  indirizzo le venga passato, una pagina straniera comparirebbe dentro la
+  cornice di Immaginia, con la sessione dell'utente intorno. Fuori dal nostro
+  dominio si esce nel **browser di sistema**, dove la barra degli indirizzi si
+  vede. Respinti: `javascript:`, `data:`, `file:`, gli indirizzi con credenziali
+  dentro (`https://www.immaginia.com@evil.example`) e i domini che ci somigliano.
+- `scripts/gen-app-icons.mjs`: icone e schermate di avvio dal marchio vero, con
+  i vincoli veri dei negozi (1024 senza trasparenza per iOS, primo piano entro
+  il 66% per l'icona adattiva Android, avvio quadrato 2732).
+- `scripts/gen-app-links.ts`: genera `apple-app-site-association` e
+  `assetlinks.json` **dalla stessa lista** di percorsi che usa l'app. Senza Team
+  ID e impronta di firma restano **modelli** in `mobile/well-known/`: iOS mette
+  in cache l'AASA per giorni, pubblicarne uno finto rompe i collegamenti anche
+  dopo averlo corretto.
+- Nella checklist è scritto anche ciò che è scomodo: Apple respinge le app che
+  sono solo un sito in una cornice (**linea guida 4.2**), servono fotocamera,
+  condivisione di sistema e salvataggio nel rullino; Google Play chiede **12
+  tester per 14 giorni** ai nuovi account, ed è il vincolo che allunga di più i
+  tempi.
+
+Unit **18/18** sui collegamenti profondi.
+
+### 4 · Portfolio, critica strutturata, reputazione e opportunità
+
+Nuova pagina **Reputazione e opportunità** (`/reputazione`).
+
+- **Critica strutturata**: cinque assi con voto da 1 a 5, più due campi
+  obbligatori — che cosa funziona e che cosa cambieresti. **Niente numeri senza
+  parole**: un 2 su 5 senza spiegazione non insegna nulla, ferisce e basta. E
+  serve sempre almeno un pregio, non per gentilezza obbligata ma perché chi deve
+  trovare la cosa riuscita guarda il lavoro davvero. Copiare la stessa frase nei
+  due campi non aggira la regola.
+- **Reputazione da fatti verificati, non da like**: critiche dichiarate utili da
+  chi le ha ricevute, progetti approvati **da un altro**, lavori pubblicati,
+  remix ricevuti, livello Quest. Ogni fonte ha un tetto — nessuna si coltiva
+  all'infinito — e **ogni punto ha una riga che dice da dove viene**: un
+  punteggio che non si può spiegare non si può nemmeno contestare.
+- Chi è appena arrivato **non è «poco affidabile», è senza dati**: sono due cose
+  diverse, e il numero da solo non le distingue. Sotto la soglia di prove il
+  livello resta «Nuovo» e la pagina lo scrive.
+- **Disponibilità e richieste**: si dichiara se si è disponibili e che cosa si sa
+  fare; ogni abbinamento porta con sé **il perché**, e chi è escluso sa perché lo
+  è. **Nessun prezzo, da nessuna parte**: pagamenti e contratti sono una
+  decisione commerciale che Marco non ha ancora preso, e un mezzo marketplace
+  nascosto sarebbe la cosa più difficile da smontare dopo.
+- Effetto collaterale utile: le metriche Quest sono state estratte in
+  `lib/server/quest-metrics.ts` e ora hanno **una fonte sola** — calcolarle due
+  volte avrebbe prodotto due Quest diverse.
+
+Unit **30/30**, e2e `e2e/test-reputation.mjs` **21/21**.
+
+### 5 · Diagrammi con connettori e strumenti pro
+
+Nuovo strumento **Diagramma** nell'editor.
+
+Un connettore non è una linea fra due punti: è un **legame fra due oggetti**. Se
+una casella si sposta, la linea la segue; se si ingrandisce, si riattacca al
+bordo nuovo. È questa la differenza fra un disegno e un diagramma — ed è il
+motivo per cui non salviamo coordinate, ma le ricalcoliamo dai due riquadri.
+
+- Sei forme di flusso originali (processo, decisione, inizio/fine, dati,
+  documento, archivio), ognuna con la spiegazione di **a che cosa serve**.
+- Tre forme di connettore: dritto, squadrato ad angolo retto, curvo con uscita
+  perpendicolare al lato. Il lato di aggancio lo sceglie la geometria, come
+  farebbe l'occhio.
+- Il connettore **non si può trascinare**: trascinarlo lo staccherebbe dalle
+  caselle, cioè esattamente ciò che un connettore non deve poter fare. E sta
+  **sotto** le caselle: una linea sopra il testo rende il diagramma illeggibile.
+- Se una casella viene eliminata, il connettore orfano **sparisce con lei**: una
+  freccia appesa al vuoto è peggio di nessuna freccia.
+- **Strumenti pro sul foglio**: allineamento (sinistra, centro, alto, metà) e
+  spazi uguali in orizzontale e verticale, presi dall'editor e messi dove
+  servono. In un diagramma contano più che altrove: caselle storte si leggono
+  come un errore, non come uno stile.
+- Il ridisegno passa da `requestAnimationFrame`: durante un trascinamento
+  l'evento arriva decine di volte al secondo, e ricalcolare a ogni evento
+  farebbe scattare il movimento.
+
+Unit **19/19**, e2e `e2e/test-diagram.mjs` **17/17**, contratto plugin **11/11**
+e barra strumenti **10/10** (24 strumenti registrati).
+
+**Serve da Marco:** eseguire la **migrazione** da `/admin` — questa release
+aggiunge `project_member`, `project.stage`, `critique`, `creator_profile` e
+`brief`. Finché non gira, Bacheca e Reputazione restano vuote **senza errori**,
+come previsto.
+
+
+**Verifica della release:** unit **196/196**, staging completo verde su tutte e
+sei le suite (social 22/22, editor 31/31, smoke 10/10, prodotto, accessibilità,
+SEO 26/26 pagine pulite), `npx tsc --noEmit` pulito, lint a zero avvisi e budget
+di qualità rispettati.
+
+### Trappola operativa trovata e chiusa (25/7)
+
+Due giri di verifiche sono risultati rossi **per niente**: sulla porta 3000 era
+rimasto acceso un `next start` di una sessione precedente. `npm run staging`
+avviava il proprio server, quello falliva in silenzio, e le suite giravano
+contro una **build vecchia** — con fallimenti in pagine che non avevo toccato.
+
+Ora `scripts/staging.mjs` **si ferma prima di partire** se qualcosa risponde già
+su quella porta, e dice come chiuderlo. Un verdetto falso costa più di un
+verdetto mancato.
+
+### Cosa posso fare autonomamente adesso (coda aggiornata al 25/7, dopo la v15)
+
+I cinque blocchi 5-9 della coda precedente sono chiusi da questa release. Quello
+che resta, in ordine di utilità:
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Quinto split (`use-editor` 3.095 righe, sezioni Editor rimaste) e altra riduzione dei 265 `as any` | Nessuno: interamente nel repository |
+| 2 | Portare i contenuti veri di homepage e landing dentro l'editor pagine, così ogni sezione diventa modificabile | Nessuno: interamente nel repository |
+| 3 | Trascrizione automatica dei sottotitoli con Whisper **locale** (WASM), sull'onda del lavoro appena fatto | Nessuno per la V1 locale; i modelli cloud richiederebbero una chiave |
+| 4 | Diagrammi: disposizione automatica delle caselle, connettori che evitano gli ostacoli, testo dentro la forma | Nessuno: geometria, tutta verificabile |
+| 5 | Inviti al team via email (il ciclo SMTP esiste già per i ticket) e notifiche di passaggio in revisione | L'invio vero dipende dalle credenziali SMTP già in tuo possesso |
+| 6 | Critica: pulsante «Chiedo una critica» sulla pagina pubblica del lavoro e notifica a chi risponde | Nessuno: interamente nel repository |
+| 7 | Calibrazione MUSA V2 su dati simulati, replay storico e pannello di confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
+| 8 | Azioni di moderazione vere (sospensione temporanea, limitazione) collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
+| 9 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 10 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 11 | Attestati condivisibili come immagine e pagina profilo dei traguardi | Nessuno: interamente nel repository |
+| 12 | Voto/moderazione roadmap, notifiche e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 13 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 14 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+| 15 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+
+**Serve Marco (non posso farlo io):** migrazione da `/admin` dopo il deploy ·
+SPF e DKIM nel «Pannello DNS» di ServerPlan · accesso SSH al VPS e
+autorizzazione Cloudflare per il cutover · account Apple/Google e Team ID per
+l'app · decisione sulla licenza dei contenuti pubblici · decisione su pagamenti
+e contratti prima di qualunque marketplace.
 
 ## ✅ RELEASE 2026.07.25-14 — SEO, editor pagine e cutover pronto
 
@@ -254,11 +450,11 @@ sparite insieme alla loro causa — `closestSnap()` usa `for…of` invece di
 | 2 | Calibrazione MUSA V2 su dati simulati, replay storico e pannello di confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
 | 3 | Azioni di moderazione vere (sospensione temporanea, limitazione) collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
 | 4 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
-| 5 | Team, ruoli progetto, Kanban, revisione e approvazioni professionali | Invio email live dipende dall'accesso SMTP già posseduto |
-| 6 | Sottotitoli Video manuali/temporizzati, SRT/VTT, burn-in e Whisper locale | Modelli cloud opzionali richiederebbero una chiave |
-| 7 | Preparazione Capacitor: progetto, deep-link, icone, splash e checklist | Firma e pubblicazione store richiedono account intestati a te |
-| 8 | Portfolio, critica strutturata, reputazione, disponibilità e opportunità | Pagamenti/contratti futuri richiederanno decisioni commerciali |
-| 9 | Connettori intelligenti, diagrammi/flowchart e generazione assistita | Generazione cloud avanzata può richiedere provider |
+| 5 | ✅ Team, ruoli progetto, Kanban, revisione e approvazioni — **fatto nella v15** | Restano gli inviti via email |
+| 6 | ✅ Sottotitoli temporizzati, SRT/VTT e burn-in — **fatto nella v15** | Resta la trascrizione automatica con Whisper locale |
+| 7 | ✅ Preparazione Capacitor: deep-link, icone, splash e checklist — **fatto nella v15** | Firma e pubblicazione store richiedono account intestati a te |
+| 8 | ✅ Portfolio, critica, reputazione, disponibilità e opportunità — **fatto nella v15** | Pagamenti e contratti restano una decisione commerciale |
+| 9 | ✅ Connettori e diagrammi di flusso — **fatto nella v15** | Restano disposizione automatica e generazione assistita |
 | 10 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
 | 11 | Voto/moderazione roadmap, notifiche e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
 | 12 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |

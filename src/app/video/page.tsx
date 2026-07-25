@@ -41,6 +41,8 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { cueAt, normalizeCues, type SubtitleCue } from "@/lib/subtitles";
+import { SubtitlesPanel } from "./subtitles-panel";
 
 type FF = any;
 
@@ -196,6 +198,10 @@ export default function VideoStudioPage() {
   const [error, setError] = useState<string | null>(null);
   const [out, setOut] = useState<{ name: string; url: string; size: number } | null>(null);
   const [music, setMusic] = useState<{ file: File; url: string; name: string; volume: number } | null>(null);
+  // SOTTOTITOLI TEMPORIZZATI (25/7): vivono sul montaggio intero, non sulla
+  // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
+  const [subs, setSubs] = useState<SubtitleCue[]>([]);
+  const [burnSubs, setBurnSubs] = useState(true);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
@@ -207,6 +213,8 @@ export default function VideoStudioPage() {
   const clipsRef = useRef<Clip[]>([]);
   const mediaRef = useRef<Map<string, HTMLVideoElement | HTMLImageElement>>(new Map());
   clipsRef.current = clips;
+  const subsRef = useRef<SubtitleCue[]>([]);
+  subsRef.current = subs;
 
   const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
   const res = RES.find((r) => r.id === resId) ?? RES[0];
@@ -286,10 +294,22 @@ export default function VideoStudioPage() {
       if (rot) ctx.rotate((rot * Math.PI) / 180);
       ctx.drawImage(el as any, -dw / 2, -dh / 2, dw, dh);
       ctx.restore();
+      // SOTTOTITOLO temporizzato: segue il tempo del montaggio, non la clip.
+      // Sta in basso, dove l'occhio lo cerca; se in quel momento c'è anche un
+      // titolo di clip in basso, il titolo sale — due testi sovrapposti non si
+      // leggono né l'uno né l'altro.
+      const cue = cueAt(subsRef.current, time);
+      const capPos: CaptionPos =
+        cue && at.clip.captionPos === "bottom" ? "top" : at.clip.captionPos;
       // testo/titolo sovrimpresso: sempre dritto, sopra il frame (dissolve con la clip)
       if (at.clip.caption.trim()) {
         ctx.globalAlpha = fadeAlpha;
-        drawCaption(ctx, canvas.width, canvas.height, at.clip.caption, at.clip.captionPos);
+        drawCaption(ctx, canvas.width, canvas.height, at.clip.caption, capPos);
+        ctx.globalAlpha = 1;
+      }
+      if (cue) {
+        ctx.globalAlpha = fadeAlpha;
+        drawCaption(ctx, canvas.width, canvas.height, cue.text, "bottom");
         ctx.globalAlpha = 1;
       }
     };
@@ -632,6 +652,7 @@ export default function VideoStudioPage() {
         return parts.join(",");
       };
       const names: string[] = [];
+      let offset = 0; // istante di inizio della clip sul montaggio intero
 
       for (let i = 0; i < clips.length; i++) {
         const c = clips[i];
@@ -693,7 +714,14 @@ export default function VideoStudioPage() {
         let finalSeg = seg;
         if (c.caption.trim()) {
           try {
-            const png = await captionPng(res.w, res.h, c.caption, c.captionPos);
+            // se in questo tratto c'è un sottotitolo, il titolo di clip sale:
+            // stessa regola dell'anteprima, così l'export non sorprende
+            const subHere =
+              burnSubs &&
+              normalizeCues(subs).some((cue) => cue.start < offset + dur && cue.end > offset);
+            const capPos: CaptionPos =
+              subHere && c.captionPos === "bottom" ? "top" : c.captionPos;
+            const png = await captionPng(res.w, res.h, c.caption, capPos);
             if (png) {
               const capName = `cap${i}.png`;
               const segC = `segc${i}.mp4`;
@@ -718,6 +746,7 @@ export default function VideoStudioPage() {
 
         await ff.deleteFile(inName).catch(() => {});
         names.push(finalSeg);
+        offset += dur;
       }
 
       setBusy(t("video.joining"));
@@ -726,8 +755,57 @@ export default function VideoStudioPage() {
       await ff.writeFile("list.txt", new TextEncoder().encode(listTxt));
       await ff.exec(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "movie.mp4"]);
 
+      // ── SOTTOTITOLI IMPRESSI NELL'IMMAGINE ──
+      // Un PNG trasparente per sottotitolo, sovrapposto solo nel suo
+      // intervallo (`enable=between`). Niente `drawtext`/`subtitles`: il core
+      // ffmpeg.wasm non porta né i font né libass, e un filtro che non c'è
+      // fallirebbe in silenzio lasciando il video senza sottotitoli.
+      let baseName = "movie.mp4";
+      const subPngs: string[] = [];
+      const burnCues = normalizeCues(subs).slice(0, 80);
+      if (burnSubs && burnCues.length) {
+        try {
+          setBusy(t("video.subs"));
+          setProgress(0);
+          const args: string[] = ["-i", "movie.mp4"];
+          const filters: string[] = [];
+          let label = "[0:v]";
+          for (let i = 0; i < burnCues.length; i++) {
+            const png = await captionPng(res.w, res.h, burnCues[i].text, "bottom");
+            if (!png) continue;
+            const pngName = `sub${i}.png`;
+            await ff.writeFile(pngName, png);
+            subPngs.push(pngName);
+            args.push("-i", pngName);
+            const out = `[s${i}]`;
+            filters.push(
+              `${label}[${subPngs.length}:v]overlay=0:0:enable='between(t,` +
+                `${burnCues[i].start.toFixed(2)},${burnCues[i].end.toFixed(2)})'${out}`,
+            );
+            label = out;
+          }
+          if (filters.length) {
+            await ff
+              .exec([
+                ...args,
+                "-filter_complex", filters.join(";"),
+                "-map", label, "-map", "0:a?",
+                "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "copy", "-shortest",
+                "movie_s.mp4",
+              ])
+              .catch(() => {});
+            if (await segExists(ff, "movie_s.mp4")) baseName = "movie_s.mp4";
+            // se non è riuscito si dice: un video esportato senza i sottotitoli
+            // che hai scritto, e senza avviso, è peggio di un errore
+            else setError(t("video.subsBurnFailed"));
+          }
+        } catch {
+          setError(t("video.subsBurnFailed"));
+        }
+      }
+
       // musica di sottofondo: mix con l'audio del montaggio (fallback: senza musica)
-      let finalName = "movie.mp4";
+      let finalName = baseName;
       let musicName = "";
       if (music) {
         try {
@@ -737,7 +815,7 @@ export default function VideoStudioPage() {
           await ff.writeFile(musicName, await fetchFile(music.file));
           await ff
             .exec([
-              "-i", "movie.mp4", "-i", musicName,
+              "-i", baseName, "-i", musicName,
               "-filter_complex",
               `[1:a]volume=${music.volume.toFixed(2)}[m];[0:a][m]amix=inputs=2:duration=first:dropout_transition=0[a]`,
               "-map", "0:v", "-map", "[a]",
@@ -755,7 +833,9 @@ export default function VideoStudioPage() {
       for (const n of names) await ff.deleteFile(n).catch(() => {});
       await ff.deleteFile("list.txt").catch(() => {});
       await ff.deleteFile("movie.mp4").catch(() => {});
+      await ff.deleteFile("movie_s.mp4").catch(() => {});
       await ff.deleteFile("movie_m.mp4").catch(() => {});
+      for (const n of subPngs) await ff.deleteFile(n).catch(() => {});
       if (musicName) await ff.deleteFile(musicName).catch(() => {});
     } catch (e: any) {
       setError(String(e?.message || e));
@@ -1013,6 +1093,17 @@ export default function VideoStudioPage() {
                 </label>
               )}
             </div>
+
+            {/* ── SOTTOTITOLI TEMPORIZZATI ── */}
+            <SubtitlesPanel
+              cues={subs}
+              setCues={setSubs}
+              totalDur={totalDur}
+              curTime={curTime}
+              onSeek={seek}
+              burn={burnSubs}
+              setBurn={setBurnSubs}
+            />
 
             {sel && (
               <div className="rounded-2xl border bg-white p-4" data-testid="clip-panel">

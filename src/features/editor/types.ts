@@ -54,6 +54,10 @@ export const JSON_KEYS = [
   "curve",
   "label",
   "frameName",
+  // Connettori dei diagrammi (25/7): senza questa chiave, dopo un salvataggio
+  // il legame fra le due caselle si perderebbe e la linea tornerebbe un
+  // disegno qualunque, che non segue più nulla.
+  "connector",
   // Cornici porta-immagine (#76)
   "isFrame",
   "frameId",
@@ -569,6 +573,7 @@ export interface Editor {
   addButtonElement: (id: string) => void;
   // Frecce vettoriali originali (Marco 19/7)
   addArrowElement: (id: string) => void;
+  addDiagramShape: (id: string) => void;
   // Angoli arrotondati delle forme (Marco 19/7)
   setShapeRound: (pct: number) => void;
   getShapeRound: () => number;

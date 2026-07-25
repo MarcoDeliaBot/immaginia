@@ -49,6 +49,11 @@ export const MIGRATED_TABLES = [
   "public_design.canvasSignals",
   "quest_notice",
   "page_content",
+  "project_member",
+  "project.stage",
+  "critique",
+  "creator_profile",
+  "brief",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -504,5 +509,91 @@ export const runAdminMigrations = async (): Promise<void> => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "page_content_latest_idx"
     ON "page_content" ("page", "createdAt")
+  `);
+  // v22 (25/7): team di progetto con ruoli. Il proprietario NON sta qui — è
+  // già `project.userId`: duplicarlo creerebbe due verità sullo stesso fatto.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "project_member" (
+      "id" text PRIMARY KEY,
+      "projectId" text NOT NULL,
+      "userId" text NOT NULL,
+      "role" text NOT NULL DEFAULT 'commenter',
+      "invitedBy" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "project_member_unique"
+    ON "project_member" ("projectId", "userId")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "project_member_user_idx"
+    ON "project_member" ("userId")
+  `);
+  // v22b: colonna di stato Kanban sul progetto. Fuori dallo schema drizzle
+  // (colonna su tabella esistente), con default che rende ogni progetto
+  // storico una bozza — nessuna migrazione dati necessaria.
+  await db.execute(sql`
+    ALTER TABLE "project"
+    ADD COLUMN IF NOT EXISTS "stage" text NOT NULL DEFAULT 'bozza'
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "project_stage_idx"
+    ON "project" ("userId", "stage")
+  `);
+
+  // ── v23 (25/7): critica strutturata, reputazione e opportunità ──
+  // La critica è legata al design PUBBLICO, non al progetto privato: si chiede
+  // un parere su ciò che si è deciso di mostrare.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "critique" (
+      "id" text PRIMARY KEY,
+      "designId" text NOT NULL,
+      "authorId" text NOT NULL,
+      "recipientId" text NOT NULL,
+      "focus" text NOT NULL DEFAULT 'tutto',
+      "axes" text NOT NULL,
+      "strength" text NOT NULL,
+      "suggestion" text NOT NULL,
+      "helpful" boolean NOT NULL DEFAULT false,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "critique_once_idx"
+    ON "critique" ("designId", "authorId")
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "critique_recipient_idx"
+    ON "critique" ("recipientId", "createdAt")
+  `);
+  // Disponibilità e competenze dichiarate. Tabella a parte e non colonne su
+  // "user": il login non deve mai dipendere da una colonna appena aggiunta.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "creator_profile" (
+      "userId" text PRIMARY KEY,
+      "availability" text NOT NULL DEFAULT 'su_richiesta',
+      "skills" text NOT NULL DEFAULT '',
+      "headline" text,
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  // Richieste aperte. Nessun campo prezzo: pagamenti e contratti sono una
+  // decisione commerciale non ancora presa, e un mezzo marketplace nascosto
+  // sarebbe la cosa più difficile da smontare dopo.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "brief" (
+      "id" text PRIMARY KEY,
+      "authorId" text NOT NULL,
+      "title" text NOT NULL,
+      "description" text NOT NULL DEFAULT '',
+      "skills" text NOT NULL DEFAULT '',
+      "deadlineDays" integer NOT NULL DEFAULT 7,
+      "open" boolean NOT NULL DEFAULT true,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "brief_open_idx" ON "brief" ("open", "createdAt")
   `);
 };

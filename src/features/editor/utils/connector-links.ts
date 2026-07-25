@@ -1,0 +1,242 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// CONNETTORI — collegamento al canvas Fabric (25/7).
+//
+// La geometria sta in `connectors.ts` ed è pura. Qui c'è la parte che tocca
+// Fabric: creare il legame, ridisegnarlo quando le caselle si muovono, e
+// toglierlo quando una delle due sparisce.
+//
+// Un connettore è **due** oggetti con lo stesso `connectorId`: la linea (senza
+// riempimento) e la punta (piena). Sono nature diverse — un path non può
+// essere insieme pieno e vuoto — ma vivono e muoiono insieme.
+// ─────────────────────────────────────────────────────────────────────────────
+import { fabric } from "fabric";
+
+import {
+  arrowHeadPath,
+  connectorGeometry,
+  type Box,
+  type ConnectorStyle,
+} from "@/features/editor/utils/connectors";
+import {
+  getEditorObjectId,
+  newEditorObjectId,
+} from "@/features/editor/utils/object-id";
+
+export interface ConnectorLink {
+  id: string;
+  from: string;
+  to: string;
+  style: ConnectorStyle;
+  kind: "line" | "head";
+}
+
+export const getConnectorLink = (object: fabric.Object): ConnectorLink | null => {
+  const link = (object as unknown as { connector?: ConnectorLink }).connector;
+  return link && typeof link.from === "string" && typeof link.to === "string" ? link : null;
+};
+
+export const isConnector = (object: fabric.Object): boolean => !!getConnectorLink(object);
+
+/** Il riquadro dell'oggetto in coordinate del foglio (zoom escluso). */
+export const boxOf = (object: fabric.Object): Box => {
+  const rect = object.getBoundingRect(true, true);
+  return { left: rect.left, top: rect.top, width: rect.width, height: rect.height };
+};
+
+/**
+ * Riscrive il tracciato di un path esistente.
+ * Si aggiorna l'oggetto invece di ricrearlo: ricrearlo a ogni movimento
+ * perderebbe la selezione, la posizione nella pila dei livelli e la cronologia.
+ */
+const applyPath = (object: fabric.Path, d: string): void => {
+  const next = new fabric.Path(d);
+  object.set({
+    path: (next as unknown as { path: unknown }).path,
+    width: next.width,
+    height: next.height,
+    pathOffset: (next as unknown as { pathOffset: fabric.Point }).pathOffset,
+    left: next.left,
+    top: next.top,
+  } as Partial<fabric.Path>);
+  object.setCoords();
+};
+
+const findById = (canvas: fabric.Canvas, id: string): fabric.Object | undefined =>
+  canvas.getObjects().find((object) => getEditorObjectId(object) === id);
+
+export interface CreateConnectorOptions {
+  canvas: fabric.Canvas;
+  from: fabric.Object;
+  to: fabric.Object;
+  style?: ConnectorStyle;
+  color?: string;
+  width?: number;
+  /** Con la punta si legge la direzione; senza, è un semplice legame. */
+  arrow?: boolean;
+}
+
+/** Crea il legame fra due oggetti. Torna gli oggetti aggiunti al canvas. */
+export const createConnector = ({
+  canvas,
+  from,
+  to,
+  style = "spezzato",
+  color = "#1A1533",
+  width = 2,
+  arrow = true,
+}: CreateConnectorOptions): fabric.Object[] => {
+  const fromId = getEditorObjectId(from);
+  const toId = getEditorObjectId(to);
+  if (!fromId || !toId || fromId === toId) return [];
+
+  const connectorId = newEditorObjectId("conn");
+  const geometry = connectorGeometry({ from: boxOf(from), to: boxOf(to), style });
+
+  const common = {
+    // Il connettore si seleziona (per colore e spessore) ma non si trascina:
+    // trascinarlo lo staccherebbe dalle caselle, che è esattamente ciò che un
+    // connettore non deve poter fare.
+    lockMovementX: true,
+    lockMovementY: true,
+    hasControls: false,
+    objectCaching: false,
+    name: "connector",
+  } as const;
+
+  const line = new fabric.Path(geometry.d, {
+    ...common,
+    fill: "",
+    stroke: color,
+    strokeWidth: width,
+    strokeLineJoin: "round",
+    strokeLineCap: "round",
+  });
+  (line as unknown as { objectId: string }).objectId = newEditorObjectId();
+  (line as unknown as { connector: ConnectorLink }).connector = {
+    id: connectorId,
+    from: fromId,
+    to: toId,
+    style,
+    kind: "line",
+  };
+
+  const objects: fabric.Object[] = [line];
+
+  if (arrow) {
+    const head = new fabric.Path(arrowHeadPath(geometry.tip, geometry.angle, 6 + width * 3), {
+      ...common,
+      fill: color,
+      stroke: "",
+    });
+    (head as unknown as { objectId: string }).objectId = newEditorObjectId();
+    (head as unknown as { connector: ConnectorLink }).connector = {
+      id: connectorId,
+      from: fromId,
+      to: toId,
+      style,
+      kind: "head",
+    };
+    objects.push(head);
+  }
+
+  for (const object of objects) canvas.add(object);
+  // I connettori stanno SOTTO le caselle: una linea che passa sopra il testo
+  // rende il diagramma illeggibile.
+  for (const object of objects) canvas.sendToBack(object);
+  canvas.requestRenderAll();
+  return objects;
+};
+
+/**
+ * Ridisegna tutti i connettori dalle posizioni attuali delle caselle.
+ * Se una delle due estremità non c'è più, il connettore si toglie: una freccia
+ * appesa al vuoto è peggio di nessuna freccia.
+ */
+export const refreshConnectors = (canvas: fabric.Canvas): number => {
+  let updated = 0;
+  const orphans: fabric.Object[] = [];
+
+  for (const object of canvas.getObjects()) {
+    const link = getConnectorLink(object);
+    if (!link) continue;
+    const from = findById(canvas, link.from);
+    const to = findById(canvas, link.to);
+    if (!from || !to) {
+      orphans.push(object);
+      continue;
+    }
+    const geometry = connectorGeometry({
+      from: boxOf(from),
+      to: boxOf(to),
+      style: link.style,
+    });
+    // Riapplica i vincoli: dopo un caricamento da JSON l'oggetto torna un path
+    // qualunque, e un connettore trascinabile si staccherebbe dalle caselle.
+    object.set({ lockMovementX: true, lockMovementY: true, hasControls: false });
+    try {
+      applyPath(
+        object as fabric.Path,
+        link.kind === "head"
+          ? arrowHeadPath(geometry.tip, geometry.angle, 6 + (object.strokeWidth ?? 2) * 3)
+          : geometry.d,
+      );
+      updated++;
+    } catch {
+      // un path che non si aggiorna resta com'era: meglio una linea vecchia
+      // che un canvas rotto
+    }
+  }
+
+  for (const object of orphans) canvas.remove(object);
+  if (updated || orphans.length) canvas.requestRenderAll();
+  return updated;
+};
+
+/**
+ * Tiene i connettori attaccati mentre si trascina.
+ * Il ridisegno passa da requestAnimationFrame: durante un trascinamento
+ * `object:moving` arriva decine di volte al secondo e ricalcolare a ogni
+ * evento farebbe scattare il movimento.
+ */
+export const attachConnectorSync = (canvas: fabric.Canvas): (() => void) => {
+  let pending = false;
+  const schedule = () => {
+    if (pending) return;
+    pending = true;
+    const run = () => {
+      pending = false;
+      refreshConnectors(canvas);
+    };
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
+    else setTimeout(run, 16);
+  };
+
+  const events = [
+    // `object:added` copre il caricamento di un progetto salvato: i connettori
+    // si riagganciano da soli, senza che nessuno debba toccarli.
+    "object:added",
+    "object:moving",
+    "object:scaling",
+    "object:rotating",
+    "object:modified",
+    "object:removed",
+  ] as const;
+  for (const event of events) canvas.on(event, schedule);
+
+  return () => {
+    for (const event of events) canvas.off(event, schedule);
+  };
+};
+
+/** Toglie i connettori che riguardano un oggetto (usato quando lo si elimina). */
+export const removeConnectorsOf = (canvas: fabric.Canvas, objectId: string): number => {
+  const targets = canvas
+    .getObjects()
+    .filter((object) => {
+      const link = getConnectorLink(object);
+      return link ? link.from === objectId || link.to === objectId : false;
+    });
+  for (const object of targets) canvas.remove(object);
+  if (targets.length) canvas.requestRenderAll();
+  return targets.length;
+};
