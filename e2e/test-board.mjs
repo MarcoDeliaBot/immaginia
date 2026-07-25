@@ -125,10 +125,20 @@ try {
   );
 
   // ── 2. Il ruolo è visibile su ogni scheda: si capisce cosa si può fare ──
-  check(
-    (await page.textContent('[data-testid="board-role-p2"]')).includes("Redattore"),
-    "ogni scheda dichiara il ruolo di chi guarda",
-  );
+  // Il dizionario si carica dopo il mount: prima che arrivi, l'etichetta è
+  // ancora quella di ripiego. Si aspetta il testo tradotto, altrimenti si
+  // misura il momento sbagliato (gotcha noto del progetto, CLAUDE.md).
+  const roleLocalized = await page
+    .waitForFunction(
+      () =>
+        (document.querySelector('[data-testid="board-role-p2"]')?.textContent || "").includes(
+          "Redattore",
+        ),
+      { timeout: 20_000 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  check(roleLocalized, "ogni scheda dichiara il ruolo di chi guarda");
 
   // ── 3. Il redattore NON vede il pulsante «Approva» ──
   check(
