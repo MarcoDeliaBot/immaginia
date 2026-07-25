@@ -45,7 +45,16 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],
 });
-const page = await browser.newPage({ viewport: { width: 1400, height: 1200 } });
+const context = await browser.newContext({ viewport: { width: 1400, height: 1200 } });
+// La lingua va fissata: su una macchina con browser inglese l'interfaccia
+// parla inglese e un controllo sul testo italiano fallisce senza che ci sia
+// alcun difetto. È il motivo per cui anche test-mobile-recovery lo fa.
+await context.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+  } catch {}
+});
+const page = await context.newPage();
 
 await page.route("**/api/**", async (route) => {
   const url = new URL(route.request().url());
@@ -230,7 +239,7 @@ try {
   check(smallest >= 13, `nessun micro-testo (minimo ${smallest}px)`);
 
   // ── 7. Con il database muto la pagina resta in piedi ──
-  const oddPage = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+  const oddPage = await context.newPage();
   await oddPage.route("**/api/**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({}) }),
   );

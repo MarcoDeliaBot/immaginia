@@ -33,7 +33,16 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],
 });
-const pg = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
+// La lingua va fissata: su una macchina con browser inglese l'interfaccia
+// parla inglese e un controllo sul testo italiano fallisce senza che ci sia
+// alcun difetto. È il motivo per cui anche test-mobile-recovery lo fa.
+await context.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+  } catch {}
+});
+const pg = await context.newPage();
 await pg.route("**/api/auth/session**", (r) =>
   r.fulfill({
     status: 200,

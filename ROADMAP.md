@@ -204,6 +204,12 @@ arrivano dopo**.
   verifica**. Verificato con sette esecuzioni consecutive verdi (prima
   falliva 2 volte su 5).
 
+- **La lingua dei test va fissata.** L'ultimo rosso della CI non era un difetto
+  del prodotto: la macchina di GitHub ha il browser in inglese, l'interfaccia
+  rispondeva «Editor» e il controllo cercava «Redattore». Le quattro prove
+  nuove ora impostano `immaginia.lang = "it"` all'avvio, come già faceva
+  `test-mobile-recovery`.
+
 Le attese non nascondono nulla: se l'elemento non arriva, il test fallisce lo
 stesso — solo per il motivo vero.
 
