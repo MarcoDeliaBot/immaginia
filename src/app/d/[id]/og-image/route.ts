@@ -6,6 +6,23 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
+
+// Gli header CDN qui sotto fanno gia' il grosso: servita dall'edge, la
+// miniatura non tocca il database. Ma a ogni MANCATO colpo di cache — regione
+// nuova, deploy, scadenza — si rileggeva dal DB una colonna che contiene
+// l'immagine intera in base64. E' la lettura piu' pesante fra le pubbliche,
+// quindi vale la pena presidiarla anche a monte.
+const leggiMiniatura = cachedPublicRead(
+  "design-og",
+  async (id: string) => {
+    const r: any = await db.execute(sql`
+      SELECT "thumbnailUrl" FROM "public_design" WHERE "id" = ${id} LIMIT 1
+    `);
+    return (((r?.rows ?? r ?? []) as any[])[0]?.thumbnailUrl ?? null) as string | null;
+  },
+  { revalidate: TTL_IMMAGINE },
+);
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +32,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params;
-    const r: any = await db.execute(sql`
-      SELECT "thumbnailUrl" FROM "public_design" WHERE "id" = ${id} LIMIT 1
-    `);
-    const row = ((r?.rows ?? r ?? []) as any[])[0];
-    const url: string | undefined = row?.thumbnailUrl ?? undefined;
+    const url = (await leggiMiniatura(id)) ?? undefined;
     if (!url) return new Response("no image", { status: 404 });
 
     const m = url.match(/^data:([^;]+);base64,(.+)$/);

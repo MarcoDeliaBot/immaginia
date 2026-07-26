@@ -8,6 +8,81 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-24 — dove va il traffico di Neon, e come farlo scendere
+
+Neon ha esaurito i 5 GB mensili di trasferimento del piano gratuito e ha
+avvisato che il compute rischia la sospensione. Tre lavori, nell'ordine giusto:
+prima **misurare**, poi togliere il peso, poi togliere le letture.
+
+### 1 · Misurare — e perché la misura non interroga il database
+
+`scripts/db-egress-audit.mjs`. Sembrerebbe naturale collegarsi a Neon e guardare
+le tabelle: sarebbe sbagliato due volte. Interrogarlo **consuma altro traffico**
+proprio mentre è esaurito, e il peso delle righe non dice quante volte vengono
+lette. Il traffico è `peso × letture`, e le letture stanno nel codice.
+
+Il rapporto ha risposto subito, e la risposta era netta:
+
+| | |
+|---|---|
+| pagine e rotte che leggono il DB | 6 |
+| **di queste, senza cache** | **5 — tutte pubbliche** |
+| selezioni che portano via tutte le colonne | 26 |
+
+Cinque pagine pubbliche che interrogavano Neon **a ogni singola visita**: la
+scheda di ogni design, ogni profilo, le loro immagini di anteprima, le miniature
+dei modelli. Sono le voci che crescono da sole — ogni visitatore, ogni crawler,
+ogni anteprima di link incollato su WhatsApp è una lettura.
+
+### 2 · Le immagini escono dal database
+
+La miniatura era già stata spostata su storage a luglio. Restava il pezzo grosso:
+le immagini **dentro** il disegno. Ogni foto incollata, ogni ritocco del timbro,
+ogni pagina creata in blocco finisce nel JSON come base64 — e quel JSON viaggia
+per intero **a ogni apertura e a ogni salvataggio automatico**. Un ritocco da
+300 kB su un progetto aperto venti volte fa sei megabyte che non si vedono da
+nessuna parte: la riga sembra una riga.
+
+Adesso, al salvataggio, le immagini in linea vanno sullo storage e nel JSON resta
+il link. Tre scelte che contano:
+
+· **Si fa sul server**, non nell'editor: vale per chiunque scriva un progetto,
+  non aggiunge un giro di rete prima di ogni salvataggio, e un progetto vecchio
+  si ripulisce da solo al primo salvataggio — nessuna migrazione da lanciare.
+· **Il nome del file deriva dal contenuto** (impronta sha256): la stessa foto
+  usata in duecento pagine create in blocco diventa **un file solo**.
+· **Sotto i 6 kB non si sposta niente.** Un'icona costerebbe una richiesta di
+  rete e un file in più per un guadagno che non si misura.
+
+Rete di sicurezza totale, come per le miniature: se qualcosa va storto il JSON
+resta com'era. Un progetto pesante è un problema di costi; un progetto con un
+buco al posto della foto è un lavoro perso.
+
+### 3 · Le pagine pubbliche non interrogano più il DB a ogni visita
+
+Tutte e cinque passano da `lib/server/cached-read.ts`. Le durate non sono uguali,
+e la differenza ha una ragione: **cinque minuti** per profili e schede design —
+cambiano di rado, li guardano in molti — e **un'ora** per le immagini di
+anteprima, che cambiano solo insieme alla loro URL.
+
+Il compromesso, detto invece che nascosto: un titolo appena cambiato comparirà
+nelle anteprime dei link fino a cinque minuti dopo.
+
+Il rapporto adesso dice **0 letture pubbliche senza cache**.
+
+### La misura si è corretta da sola, e vale la pena dirlo
+
+Applicata la cache, lo strumento continuava a segnare «nessuna cache»: cercava
+`unstable_cache` nello stesso file, e la cache adesso passa da un helper. Uno
+strumento che mente su un lavoro fatto porta a rifarlo e a non fidarsi del
+rapporto dopo. Corretto prima di andare avanti.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **557/557** (14 nuovi) · traffico DB: 0
+pagine pubbliche scoperte · contratto plugin 11/11 · coerenza roadmap · budget
+rispettati · `npm run staging` verde su tutte e sei le suite.
+
 ## ✅ RELEASE 2026.07.26-23 — «il timbro non funziona»: aveva ragione, e i colpevoli erano due
 
 Marco, netto: **«il timbro non funziona, cazzo provalo prima di dire che

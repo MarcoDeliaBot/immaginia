@@ -109,7 +109,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-23") &&
+  roadmap.includes("RELEASE 2026.07.26-24") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -225,7 +225,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-23") &&
+  roadmap.includes("RELEASE 2026.07.26-24") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -246,7 +246,7 @@ check(
 // ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
 // è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
 check(
-  roadmap.includes("RELEASE 2026.07.26-23") &&
+  roadmap.includes("RELEASE 2026.07.26-24") &&
     continua.includes("RELEASE 2026.07.26-20") &&
     continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
     stato.includes("Il timbro si usa, finalmente") &&
@@ -272,7 +272,7 @@ check(
 // se un giorno tornasse distruttivo senza che nessuno se ne accorga, questa
 // riga in tre documenti sarebbe una bugia scritta.
 check(
-  roadmap.includes("RELEASE 2026.07.26-23") &&
+  roadmap.includes("RELEASE 2026.07.26-24") &&
     continua.includes("Il ritocco va su un livello suo") &&
     stato.includes("La foto non si tocca piu") &&
     changelog.includes("livello separato che puoi nascondere") &&
@@ -297,9 +297,30 @@ check(
 check(
   claudeMd.includes("Niente stato dentro `buildEditor`") &&
     claudeMd.includes("ruba i clic") &&
-    roadmap.includes("RELEASE 2026.07.26-23") &&
+    roadmap.includes("RELEASE 2026.07.26-24") &&
     continua.includes("Lo stato del tratto viveva in una chiusura che si azzerava"),
   "le trappole del timbro sono scritte dove si leggono prima di ripagarle",
+);
+
+// Release 24 (26/7). La misura del traffico non deve poter sparire: e' l'unico
+// controllo che impedisce a una pagina pubblica nuova di rimettersi a leggere
+// il database a ogni visita, che e' il modo esatto in cui si e' esaurita la
+// quota Neon la prima volta.
+check(
+  existsSync(resolve(root, "scripts/db-egress-audit.mjs")) &&
+    read("package.json").includes("db-egress-audit.mjs --gate") &&
+    existsSync(resolve(root, "src/lib/server/cached-read.ts")) &&
+    roadmap.includes("RELEASE 2026.07.26-24"),
+  "la misura del traffico del database esiste e boccia le pagine scoperte",
+);
+// Le otto alternative chieste da Marco: nessuna e' open source, e due non
+// esistono piu' con quel nome. Se questa riga sparisse, la prossima analisi
+// ripartirebbe da nomi datati.
+check(
+  analisi.includes("Sono open source?") &&
+    analisi.includes("VistaCreate") &&
+    analisi.includes("Adobe Express"),
+  "la verifica delle licenze e i due nomi cambiati restano scritti",
 );
 
 console.log(

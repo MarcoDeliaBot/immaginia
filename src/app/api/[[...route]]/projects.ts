@@ -8,7 +8,14 @@ import { db } from "@/db/drizzle";
 import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { createHash } from "node:crypto";
+
 import { getStorage } from "@/lib/storage";
+import {
+  findInlineImages,
+  inlineMime,
+  replaceInlineImages,
+} from "@/lib/inline-assets";
 import { recordProductEvent } from "@/lib/server/product-events";
 
 // Miniatura → STORAGE A OGGETTI (Marco 23/7, taglio egress Neon). Se lo storage
@@ -49,6 +56,76 @@ const offloadThumbnail = async (
       e instanceof Error ? `${e.name}: ${e.message}` : String(e),
     );
     return thumbnailUrl;
+  }
+};
+
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IMMAGINI FUORI DAL PROGETTO (26/7, dopo l'esaurimento della quota Neon).
+//
+// La miniatura era gia' stata spostata su storage il 23/7. Restava il pezzo piu'
+// grosso: le immagini DENTRO il disegno. Ogni foto incollata, ogni ritocco del
+// timbro, ogni pagina creata in blocco finisce nel JSON come base64 — e quel
+// JSON viaggia per intero a ogni apertura E a ogni salvataggio automatico.
+//
+// Si fa QUI, sul server, e non nell'editor, per tre ragioni:
+//   · vale per tutti quelli che scrivono un progetto, non solo per l'editor;
+//   · non aggiunge un giro di rete al client prima di ogni salvataggio;
+//   · un progetto vecchio si ripulisce da solo al primo salvataggio, senza che
+//     nessuno debba lanciare una migrazione.
+//
+// RETE DI SICUREZZA, come per le miniature: qualunque cosa vada storta, si
+// tiene il JSON com'era. Un progetto pesante e' un problema di costi; un
+// progetto con un buco al posto della foto e' un lavoro perso.
+// ─────────────────────────────────────────────────────────────────────────────
+const offloadInlineImages = async (id: string, json: string): Promise<string> => {
+  const storage = getStorage();
+  if (!storage.isConfigured() || !json.includes("data:image/")) return json;
+
+  let albero: unknown;
+  try {
+    albero = JSON.parse(json);
+  } catch {
+    return json;
+  }
+
+  const trovate = findInlineImages(albero);
+  if (!trovate.length) return json;
+
+  const mappa: Record<string, string> = {};
+  for (const dataUrl of trovate) {
+    const mime = inlineMime(dataUrl);
+    const base64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+    if (!mime || !base64) continue;
+    const ext = mime === "image/jpeg" ? "jpg" : mime.replace("image/", "");
+    try {
+      const bytes = Buffer.from(base64, "base64");
+      // Il nome deriva dal CONTENUTO: la stessa foto usata in duecento pagine
+      // create in blocco diventa un file solo, e riaprire lo stesso progetto non
+      // ne crea un altro a ogni salvataggio.
+      const impronta = createHash("sha256").update(bytes).digest("hex").slice(0, 32);
+      const key = `assets/${id}/${impronta}.${ext}`;
+      const stored = await storage.put(key, bytes, {
+        contentType: mime,
+        cacheControl: "public, max-age=31536000, immutable",
+      });
+      mappa[dataUrl] = stored.url;
+    } catch (e) {
+      // Una che fallisce non ferma le altre, e resta in linea: meglio pesante
+      // che mancante.
+      console.error(
+        "[offloadInlineImages] caricamento fallito, resta in linea:",
+        e instanceof Error ? `${e.name}: ${e.message}` : String(e),
+      );
+    }
+  }
+
+  if (!Object.keys(mappa).length) return json;
+  replaceInlineImages(albero, mappa);
+  try {
+    return JSON.stringify(albero);
+  } catch {
+    return json;
   }
 };
 
@@ -522,6 +599,11 @@ const app = new Hono()
       // Miniatura fuori da Postgres → su R2 (se configurato). Fallback totale.
       if (typeof values.thumbnailUrl === "string" && values.thumbnailUrl) {
         values.thumbnailUrl = await offloadThumbnail(id, values.thumbnailUrl);
+      }
+
+      // Immagini del disegno fuori da Postgres → su storage. Fallback totale.
+      if (typeof values.json === "string" && values.json) {
+        values.json = await offloadInlineImages(id, values.json);
       }
 
       // EGRESS NEON (22/7): l'autosave è debounced ma frequente. Con

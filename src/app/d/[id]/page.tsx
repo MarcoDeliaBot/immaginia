@@ -10,7 +10,23 @@ import type { Metadata } from "next";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { cachedPublicRead } from "@/lib/server/cached-read";
 import { DesignDetailClient } from "./design-detail-client";
+
+// Questa lettura girava a OGNI visita e a ogni anteprima di link: la misura del
+// traffico (`scripts/db-egress-audit.mjs`) l'ha indicata come prima voce da
+// presidiare. Adesso una sola lettura serve tutti i visitatori per cinque
+// minuti — il prezzo e' che un titolo appena cambiato compare con quel ritardo.
+const leggiDesign = cachedPublicRead("design-meta", async (id: string) => {
+  const r: any = await db.execute(sql`
+    SELECT pd."title", pd."thumbnailUrl",
+           u."name" AS "authorName", u."handle" AS "authorHandle"
+    FROM "public_design" pd
+    LEFT JOIN "user" u ON u."id" = pd."userId"
+    WHERE pd."id" = ${id} LIMIT 1
+  `);
+  return ((r?.rows ?? r ?? []) as any[])[0] ?? null;
+});
 
 export const dynamic = "force-dynamic";
 
@@ -21,14 +37,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   try {
-    const r: any = await db.execute(sql`
-      SELECT pd."title", pd."thumbnailUrl",
-             u."name" AS "authorName", u."handle" AS "authorHandle"
-      FROM "public_design" pd
-      LEFT JOIN "user" u ON u."id" = pd."userId"
-      WHERE pd."id" = ${id} LIMIT 1
-    `);
-    const row = ((r?.rows ?? r ?? []) as any[])[0];
+    const row = await leggiDesign(id);
     if (!row) {
       return { title: "Design · Immaginia" };
     }

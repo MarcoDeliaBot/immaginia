@@ -8,6 +8,19 @@ import type { Metadata } from "next";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { cachedPublicRead } from "@/lib/server/cached-read";
+
+// Un profilo pubblico lo guardano in molti e cambia di rado: la lettura per
+// ogni singola visita era una delle cinque voci indicate dalla misura del
+// traffico. Cinque minuti di ritardo su una bio appena cambiata, in cambio di
+// una lettura sola per tutti i visitatori.
+const leggiProfilo = cachedPublicRead("profilo-meta", async (handle: string) => {
+  const r: any = await db.execute(sql`
+    SELECT "name", "image", "handle", "bio"
+    FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
+  `);
+  return ((r?.rows ?? r ?? []) as any[])[0] ?? null;
+});
 import { ProfileClient } from "./profile-client";
 
 export const dynamic = "force-dynamic";
@@ -20,11 +33,7 @@ export async function generateMetadata({
   const { handle: rawHandle } = await params;
   const handle = rawHandle.toLowerCase();
   try {
-    const r: any = await db.execute(sql`
-      SELECT "name", "image", "handle", "bio"
-      FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
-    `);
-    const row = ((r?.rows ?? r ?? []) as any[])[0];
+    const row = await leggiProfilo(handle);
     if (!row) {
       return { title: `@${rawHandle} · Immaginia` };
     }

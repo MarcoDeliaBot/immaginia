@@ -17,6 +17,24 @@ import { and, eq, isNull } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
+import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
+
+// Gli header CDN qui sotto reggono gia' il grosso e la selezione porta via una
+// colonna sola: questa rotta era la meno grave delle cinque. La cache a monte
+// serve per i mancati colpi — deploy, regioni nuove, scadenza — dove altrimenti
+// si torna a leggere una miniatura dal database.
+const leggiMiniatura = cachedPublicRead(
+  "template-thumb",
+  async (id: string) => {
+    const rows = await db
+      .select({ thumbnailUrl: projects.thumbnailUrl })
+      .from(projects)
+      .where(and(eq(projects.id, id), eq(projects.isTemplate, true), isNull(projects.deletedAt)))
+      .limit(1);
+    return rows[0]?.thumbnailUrl ?? null;
+  },
+  { revalidate: TTL_IMMAGINE },
+);
 
 const CACHE =
   "public, max-age=86400, s-maxage=2592000, stale-while-revalidate=604800";
@@ -28,18 +46,7 @@ export async function GET(
   const { id } = await params;
   if (!id || id.length > 100) return new Response("bad-id", { status: 400 });
   try {
-    const rows = await db
-      .select({ thumbnailUrl: projects.thumbnailUrl })
-      .from(projects)
-      .where(
-        and(
-          eq(projects.id, id),
-          eq(projects.isTemplate, true),
-          isNull(projects.deletedAt),
-        ),
-      )
-      .limit(1);
-    const thumb = rows[0]?.thumbnailUrl?.trim();
+    const thumb = (await leggiMiniatura(id))?.trim();
     if (!thumb) return new Response("not-found", { status: 404 });
     // già un URL http o un path pubblico → redirect (niente byte da Neon)
     if (/^https?:\/\//i.test(thumb)) return Response.redirect(thumb, 302);

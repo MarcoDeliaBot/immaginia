@@ -276,6 +276,81 @@ sono il mattone che sta sotto.
 | B7 | Calendario editoriale | medio | pubblicazione **non** garantibile | ☐ |
 | C | Passaggio a WebCodecs | medio | da valutare **con** A1 | ☐ |
 
+
+## Parte 5 — Sono open source? (verifica del 26/7, richiesta da Marco)
+
+**No. Nessuno degli otto.** Sono tutti prodotti commerciali a servizio (SaaS):
+niente codice pubblico, niente licenza open source, niente possibilità di
+installarli su un proprio server. Per la regola 7 del progetto — solo strumenti
+e AI gratuiti, e codice riusabile solo se MIT/Apache/BSD — significa una cosa
+sola: **si possono guardare per capire cosa manca, non si può prenderne il
+codice.** Nemmeno una riga.
+
+| Strumento | Licenza | Nota utile |
+|---|---|---|
+| **Visme** | proprietario, SaaS | Nessun repository pubblico |
+| **Adobe Spark** | proprietario, SaaS | **Non esiste più con questo nome**: è diventato *Adobe Express* nel dicembre 2021 |
+| **Design Wizard** | proprietario, SaaS | — |
+| **Easil** | proprietario, SaaS | — |
+| **Snappa** | proprietario, SaaS | — |
+| **Crello** | proprietario, SaaS | **Non esiste più con questo nome**: acquistato da Vista (Cimpress) nel 2021, rinominato *VistaCreate* nel 2022 |
+| **Stencil** | proprietario, SaaS | — |
+| **PicMonkey** | proprietario, SaaS | Di Shutterstock |
+
+Due nomi su otto sono quindi **datati**: cercare «Adobe Spark» o «Crello» oggi
+porta a pagine di confronto vecchie. Vanno guardati come *Adobe Express* e
+*VistaCreate*.
+
+### Le alternative che INVECE sono open source
+
+Se la domanda dietro la domanda è «da dove possiamo prendere codice», la
+risposta non sta in quella lista. Sta qui:
+
+| Progetto | Licenza | Cosa se ne può prendere |
+|---|---|---|
+| **Penpot** | MPL 2.0 | Editor vettoriale completo, pensato per il web. La licenza è **debole-copyleft**: si può usare, ma le modifiche ai suoi file vanno ripubblicate |
+| **Polotno** | **non** open source | Va detto perché viene spesso scambiato per tale: è una libreria commerciale con sorgente visibile |
+| **Excalidraw** | MIT | Disegno a mano libera, lavagna, esportazione |
+| **tldraw** | licenza propria (non OSI) | Da guardare, non da copiare: la licenza vieta l'uso commerciale senza accordo |
+| **Fabric.js** | MIT | Lo usiamo già: è il motore del nostro canvas |
+
+**Penpot ed Excalidraw** sono gli unici due da cui si possa realmente prendere
+qualcosa restando dentro le regole. E anche lì conviene prendere *idee*: il loro
+modello di dati è diverso dal nostro, e un innesto costa più di una
+riscrittura.
+
+## Parte 6 — Che cosa ci manca davvero, guardando Visme (26/7)
+
+Le due schermate mandate da Marco — Visme e un pannello di maschere pronte —
+mostrano cinque cose che noi non abbiamo. Prima quelle che **abbiamo già**, per
+non rifare un lavoro fatto:
+
+· **Coppie di font** → c'è, si chiama «Stili».
+· **Grafici e diagrammi** → ci sono, coi connettori.
+· **Griglia di foto** → c'è, è il collage.
+· **Maschere** → ci sono da ieri, ma vedi il primo punto qui sotto.
+
+### Quello che manca
+
+| # | Cosa | Perché conta | Costo |
+|---|---|---|---|
+| **C1** | **Libreria di maschere pronte** | Abbiamo il *meccanismo* delle maschere, ma per usarlo bisogna disegnarsi la forma. Visme e Design Wizard offrono una griglia di sagome pronte — croce, anello, arco, cuore, ellisse — e si clicca. È la differenza fra una funzione che esiste e una che si usa. Le nostre nove cornici sono già metà del lavoro | **basso**, mezza giornata |
+| **C2** | **Blocchi di contenuto** | «Intestazione + testo», «Invito all'azione», «Statistica». Non modelli di pagina intera: **pezzi** mezzi disegnati da lasciar cadere nel foglio. È il modo in cui Visme fa comporre una pagina a chi non sa comporre | **medio**, 1–2 giornate |
+| **C3** | **I miei blocchi** | Salvare un pezzo proprio — l'intestazione con il logo, il piè di pagina coi contatti — e ritrovarlo in ogni progetto. Per chi lavora tutti i giorni vale più di mille modelli | **medio**, 1 giornata |
+| **C4** | **Numeri e statistiche animati** | Contatori, anelli di percentuale, pittogrammi. Abbiamo i grafici, che sono un'altra cosa: un grafico confronta, una statistica **dichiara**. Sono l'elemento più copiato dalle infografiche | **medio**, 1 giornata |
+| **C5** | **Ricolorare tutto il disegno in un clic** | Visme lo chiama «Theme Colors»: si cambia la tavolozza e l'intero documento la segue. Da noi si ricolora un oggetto per volta. Su un disegno da venti elementi è la differenza fra un minuto e un quarto d'ora | **medio**, 1 giornata |
+
+### Il consiglio
+
+**C1 per primo.** Costa mezza giornata, si appoggia a due cose consegnate ieri
+(maschere e cornici) e trasforma una funzione che c'è ma non si trova in una che
+si usa al primo clic. È il miglior rapporto fra costo e differenza visibile di
+tutta questa lista.
+
+Poi **C5**, che è quella che si nota di più su un lavoro vero, e infine C2+C3
+insieme — sono lo stesso meccanismo guardato da due lati, e farli separati
+costerebbe di più.
+
 ## Fonti primarie consultate
 
 - OpenPolotno — rimosso: `gh api repos/therutvikp/OpenPolotno` → DMCA 8/7/2026,

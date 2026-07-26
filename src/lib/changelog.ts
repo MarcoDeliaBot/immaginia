@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-24",
+    date: "2026-07-26",
+    title: "Progetti piu' leggeri e pagine pubbliche piu' veloci",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Le immagini che incolli, i ritocchi del timbro e le grafiche create in blocco non vengono piu' salvate dentro il progetto: vanno in archivio e nel progetto resta il collegamento. I progetti pesanti si aprono e si salvano molto piu' in fretta, e si alleggeriscono da soli al primo salvataggio.",
+      },
+      {
+        kind: "migliorato",
+        text: "La stessa foto usata in duecento grafiche create in blocco adesso viene salvata una volta sola.",
+      },
+      {
+        kind: "migliorato",
+        text: "Le pagine pubbliche — la scheda di un design, un profilo, le anteprime dei link condivisi — non interrogano piu' il database a ogni visita. Si aprono prima. In cambio, un titolo appena cambiato compare nelle anteprime fino a cinque minuti dopo.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-23",
     date: "2026-07-26",
     title: "Il timbro clone dipinge davvero",

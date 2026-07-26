@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-23</title>
+  <title>Immaginia · Stato 2026.07.26-24</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-23 · aggiornata 26 luglio 2026</p>
-    <h1>«Il timbro non funziona»: aveva ragione, e i colpevoli erano due</h1>
-    <p class="lead">La prova in browser scritta poche ore prima diceva 8/8 mentre da Marco il timbro non dipingeva. Controllava che il livello <i>nascesse</i>, non che ci fosse dentro qualcosa — e faceva una pennellata sola. Riscritta per guardare i pixel, ha bocciato subito. I colpevoli erano due, e nessuno dei due dava un errore: <b>lo stato del tratto si azzerava a meta&apos;</b>, e <b>il livello di ritocco rubava i clic</b>.</p>
+    <p class="meta">ROADMAP 2026.07.26-24 · aggiornata 26 luglio 2026</p>
+    <h1>Neon a quota esaurita: prima misurare, poi tagliare</h1>
+    <p class="lead">Cinque gigabyte di trasferimento esauriti, compute a rischio sospensione. La misura ha risposto subito: <b>cinque pagine pubbliche interrogavano il database a ogni singola visita</b>, e le immagini dei disegni viaggiavano per intero dentro il JSON del progetto a ogni apertura e a ogni salvataggio. Adesso le immagini stanno in archivio e le letture pubbliche scoperte sono <b>zero</b>.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">MISURA</span><h3>Il traffico e&apos; peso per letture</h3><p>La misura NON interroga il database: consumerebbe altro traffico proprio mentre e&apos; esaurito, e il peso delle righe non dice quante volte vengono lette. Le letture stanno nel codice, ed e&apos; li&apos; che si guarda.</p></article>
+    <article class="card warn"><span class="tag warn">TROVATO</span><h3>Cinque pagine pubbliche scoperte</h3><p>Scheda design, profili, le loro immagini di anteprima, le miniature dei modelli: una lettura per ogni visitatore, ogni crawler, ogni link incollato su WhatsApp. Sono le voci che crescono da sole mentre si dorme.</p></article>
+    <article class="card ok"><span class="tag ok">IMMAGINI FUORI</span><h3>Il JSON non porta piu&apos; le foto</h3><p>Un ritocco da 300 kB su un progetto aperto venti volte sono sei megabyte invisibili. Ora vanno in archivio e resta il link. Il nome del file deriva dal CONTENUTO: la stessa foto in duecento pagine diventa un file solo.</p></article>
+    <article class="card ok"><span class="tag ok">CACHE</span><h3>Zero letture pubbliche scoperte</h3><p>Cinque minuti per profili e schede, un&apos;ora per le anteprime. Il compromesso e&apos; scritto invece che nascosto: un titolo appena cambiato compare nelle anteprime fino a cinque minuti dopo.</p></article>
+    <article class="card warn"><span class="tag warn">LA MISURA MENTIVA</span><h3>Corretta prima di andare avanti</h3><p>Applicata la cache, lo strumento continuava a dire «nessuna cache»: cercava una funzione nello stesso file, e la cache adesso passa da un helper. Uno strumento che mente su un lavoro fatto porta a rifarlo.</p></article>
     <article class="card warn"><span class="tag warn">CAUSA 1</span><h3>Lo stato spariva a meta&apos; tratto</h3><p>La prima pennellata crea il livello; creare un livello salva; salvare ricostruisce l&apos;oggetto editor — e con lui si azzeravano le variabili del tratto in corso. Adesso vivono in una mappa legata al canvas, che di ricostruzioni non ne ha.</p></article>
     <article class="card warn"><span class="tag warn">CAUSA 2</span><h3>Il ritocco rubava i clic</h3><p>Sta sopra la foto: dal secondo clic in poi era lui l&apos;oggetto attivo, e lo strumento non partiva. Ecco perche&apos; la prima pennellata sembrava funzionare e le altre no. Ora nasce non cliccabile.</p></article>
     <article class="card ok"><span class="tag ok">COME</span><h3>Misurando, non ragionando</h3><p>Le prime tre ipotesi erano sbagliate e sono costate una build ciascuna. La strada buona: chiamare le funzioni a mano (dipingevano), contare gli eventi del mouse (quattordici, tutti ricevuti), e scoprire che l&apos;editor cambiava identita&apos; a meta&apos; tratto.</p></article>

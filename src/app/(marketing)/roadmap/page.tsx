@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-23";
+const ROADMAP_VERSION = "2026.07.26-24";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-24
+  "Le immagini che incolli, i ritocchi del timbro e le grafiche create in blocco non vengono piu' salvate dentro il progetto: vanno in archivio e nel progetto resta il collegamento. I progetti pesanti si aprono e si salvano molto piu' in fretta",
+  "La stessa foto usata in duecento grafiche create in blocco adesso viene salvata una volta sola",
+  "Le pagine pubbliche non interrogano piu' il database a ogni visita: si aprono prima. In cambio un titolo appena cambiato compare nelle anteprime dei link fino a cinque minuti dopo",
   // Release 2026.07.26-23
   "Corretto: il timbro clone non dipingeva. Si sceglieva il punto, si trascinava, e non compariva niente. Ora funziona, ed e' verificato da una prova automatica che guarda i pixel invece di fidarsi",
   "Corretto: dalla seconda pennellata in poi il timbro smetteva di rispondere, perche' il clic finiva sul livello di ritocco invece che sulla foto",
@@ -164,6 +168,13 @@ const delivered = [
 ];
 
 const autonomous = [
+  // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
+  // quali e' open source: si guardano, non si copiano).
+  "Libreria di maschere pronte: croce, anello, arco, cuore — si clicca invece di disegnarle",
+  "Blocchi di contenuto: intestazione, invito all’azione, statistica. Pezzi mezzi disegnati da lasciar cadere nel foglio",
+  "«I miei blocchi»: salvi la tua intestazione col logo e la ritrovi in ogni progetto",
+  "Numeri e statistiche animati: contatori, anelli di percentuale, pittogrammi",
+  "Ricolorare tutto il disegno in un clic cambiando la tavolozza",
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
   // prima le tre che costano poco e si vedono, poi le animazioni.
   "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",

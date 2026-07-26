@@ -4,6 +4,20 @@
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { cachedPublicRead, TTL_IMMAGINE } from "@/lib/server/cached-read";
+
+// Stessa ragione della miniatura dei design: la colonna contiene l'immagine
+// intera, e a ogni mancato colpo di cache si rileggeva dal database.
+const leggiAvatar = cachedPublicRead(
+  "profilo-og",
+  async (handle: string) => {
+    const r: any = await db.execute(sql`
+      SELECT "image" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
+    `);
+    return (((r?.rows ?? r ?? []) as any[])[0]?.image ?? null) as string | null;
+  },
+  { revalidate: TTL_IMMAGINE },
+);
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +28,7 @@ export async function GET(
   try {
     const { handle: rawHandle } = await params;
     const handle = rawHandle.toLowerCase();
-    const r: any = await db.execute(sql`
-      SELECT "image" FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
-    `);
-    const row = ((r?.rows ?? r ?? []) as any[])[0];
-    const url: string | undefined = row?.image ?? undefined;
+    const url = (await leggiAvatar(handle)) ?? undefined;
     if (!url) return new Response("no image", { status: 404 });
 
     const m = url.match(/^data:([^;]+);base64,(.+)$/);
