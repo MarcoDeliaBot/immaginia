@@ -574,6 +574,11 @@ export interface Editor {
   // Frecce vettoriali originali (Marco 19/7)
   addArrowElement: (id: string) => void;
   addDiagramShape: (id: string) => void;
+  addCollage: (options: {
+    layoutId: string;
+    ratioId?: string;
+    gap?: number;
+  }) => void;
   // Angoli arrotondati delle forme (Marco 19/7)
   setShapeRound: (pct: number) => void;
   getShapeRound: () => number;

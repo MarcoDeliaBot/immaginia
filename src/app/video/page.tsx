@@ -186,7 +186,7 @@ const RES: { id: string; w: number; h: number; label: string }[] = [
 ];
 
 export default function VideoStudioPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [hydrated, setHydrated] = useState(false);
   const [clips, setClips] = useState<Clip[]>([]);
   const [selId, setSelId] = useState<string | null>(null);
@@ -202,6 +202,8 @@ export default function VideoStudioPage() {
   // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
   const [subs, setSubs] = useState<SubtitleCue[]>([]);
   const [burnSubs, setBurnSubs] = useState(true);
+  const [asrBusy, setAsrBusy] = useState(false);
+  const [asrStatus, setAsrStatus] = useState<string | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
@@ -844,6 +846,112 @@ export default function VideoStudioPage() {
     }
   };
 
+  // ── TRASCRIZIONE AUTOMATICA (26/7) ──
+  // L'audio non esce dal browser: ffmpeg (già qui) estrae una traccia WAV
+  // mono a 16 kHz — l'unico formato che il modello vuole — e il modello gira
+  // in locale. È il motivo per cui questa funzione esiste così invece di
+  // chiamare un servizio: una traccia audio è fra le cose più personali che si
+  // possano caricare.
+  const transcribe = async () => {
+    if (asrBusy || !clips.length) return;
+    const withAudio = clips.filter((c) => c.kind === "video" && !c.muted);
+    if (!withAudio.length) {
+      setAsrStatus(t("video.subsAutoNoAudio"));
+      return;
+    }
+    setAsrBusy(true);
+    setAsrStatus(t("video.subsAutoWorking"));
+    try {
+      const ff = await getFF();
+      const { fetchFile } = await import("@ffmpeg/util");
+
+      // Un solo WAV per l'intero montaggio: i tempi dei sottotitoli devono
+      // riferirsi al video finale, non alla singola clip.
+      const parts: string[] = [];
+      for (let i = 0; i < clips.length; i++) {
+        const c = clips[i];
+        const name = `asr${i}.wav`;
+        if (c.kind === "image" || c.muted) {
+          // Un'immagine non ha audio: si mette silenzio della sua durata, così
+          // i tempi non scivolano.
+          await ff.exec([
+            "-f", "lavfi", "-t", String(clipDur(c)),
+            "-i", "anullsrc=r=16000:cl=mono",
+            "-ar", "16000", "-ac", "1", name,
+          ]).catch(() => {});
+        } else {
+          const ext = c.file.name.match(/\.\w+$/)?.[0] ?? ".mp4";
+          const src = `asrin${i}${ext}`;
+          await ff.writeFile(src, await fetchFile(c.file));
+          await ff.exec([
+            "-ss", String(c.start), "-to", String(c.end), "-i", src,
+            "-vn", "-ar", "16000", "-ac", "1", name,
+          ]).catch(() => {});
+          await ff.deleteFile(src).catch(() => {});
+        }
+        if (await segExists(ff, name)) parts.push(name);
+      }
+      if (!parts.length) {
+        setAsrStatus(t("video.subsAutoNoAudio"));
+        return;
+      }
+      await ff.writeFile(
+        "asrlist.txt",
+        new TextEncoder().encode(parts.map((n) => `file '${n}'`).join("\n")),
+      );
+      await ff.exec([
+        "-f", "concat", "-safe", "0", "-i", "asrlist.txt",
+        "-ar", "16000", "-ac", "1", "asr.wav",
+      ]).catch(() => {});
+      const wav = await ff.readFile("asr.wav");
+      for (const n of [...parts, "asrlist.txt", "asr.wav"]) {
+        await ff.deleteFile(n).catch(() => {});
+      }
+
+      // Da WAV a campioni: lo fa il browser, che sa già decodificare l'audio.
+      const AudioCtx =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      const audioCtx = new AudioCtx({ sampleRate: 16000 });
+      const buffer = await audioCtx.decodeAudioData(
+        (wav as Uint8Array).slice().buffer as ArrayBuffer,
+      );
+      const samples = buffer.getChannelData(0);
+      await audioCtx.close().catch(() => {});
+
+      const { transcribeAudio } = await import("@/lib/speech-engine");
+      const { chunksToCues } = await import("@/lib/subtitles-transcribe");
+      const chunks = await transcribeAudio({
+        samples,
+        language: lang?.slice(0, 2),
+        onProgress: ({ stage, ratio }) => {
+          setAsrStatus(
+            stage === "download"
+              ? t("video.subsAutoDownload", { pct: Math.round(ratio * 100) })
+              : t("video.subsAutoWorking"),
+          );
+        },
+      });
+      const produced = chunksToCues({ chunks, totalDuration: totalDur }).map((cue) => ({
+        ...cue,
+        id: "s" + Math.random().toString(36).slice(2, 9),
+      }));
+      if (!produced.length) {
+        setAsrStatus(t("video.subsAutoNoAudio"));
+        return;
+      }
+      setSubs(produced);
+      setAsrStatus(t("video.subsAutoDone", { n: produced.length }));
+    } catch {
+      // I sottotitoli già scritti restano dove sono: una funzione che fallisce
+      // non deve portarsi via il lavoro fatto a mano.
+      setAsrStatus(t("video.subsAutoFailed"));
+    } finally {
+      setAsrBusy(false);
+    }
+  };
+
   // estrai audio dalla clip video selezionata (V1 conservata, per-clip)
   const extractAudio = async () => {
     if (!sel || sel.kind !== "video" || busy) return;
@@ -1103,6 +1211,9 @@ export default function VideoStudioPage() {
               onSeek={seek}
               burn={burnSubs}
               setBurn={setBurnSubs}
+              onTranscribe={() => void transcribe()}
+              transcribing={asrBusy}
+              transcribeStatus={asrStatus}
             />
 
             {sel && (

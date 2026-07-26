@@ -1,10 +1,147 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 25 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 26 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+## ✅ RELEASE 2026.07.26-16 — otto cantieri, changelog e guida di migrazione
+
+Marco: «procedi fino a portare al completamento i punti da 1 a 8». Fatti tutti.
+
+### 1 · «La tua attività» ha una pagina sua
+
+Era un accordion chiuso in fondo alla Dashboard: competeva con progetti e
+modelli, allungava la pagina che si apre più spesso, e per vederlo bisognava
+sapere che c'era. Ora è `/attivita`, dal menu sotto l'avatar.
+
+Non è un semplice spostamento: la cronologia è **raggruppata per giorno** —
+«che cosa ho fatto martedì» è la domanda vera, e un elenco piatto non la lascia
+rispondere — con oggi e ieri riconosciuti, un riepilogo in cima (quante azioni,
+giorno più intenso, tipi più frequenti) e la riga che dice **a che serve quel
+dato e chi lo legge**, scritta dove sta il dato e non solo nell'informativa.
+
+`lib/activity-view.ts` puro, con l'istante «adesso» passato da fuori così i
+test non cambiano risultato col passare dei giorni. Unit **12/12**.
+
+### 2 · Collage fotografico
+
+Otto disposizioni (due affiancate, griglie 2×2 e 3×3, una grande e due piccole,
+striscia, storia…), quattro formati e lo spazio fra le foto regolabile.
+
+La scelta che conta: **ogni cella è una cornice porta-immagine vera**, non un
+oggetto nuovo. Ci si trascina dentro una foto come in qualunque altra cornice,
+si sposta e si ridimensiona da sola. Un tipo di oggetto in meno da mantenere, e
+niente di nuovo da imparare per chi usa Immaginia.
+
+Le griglie sono descritte a celle proporzionali, non a pixel: la stessa
+disposizione funziona su un quadrato Instagram e su un A4. Il margine si toglie
+dopo, così **due celle adiacenti hanno sempre lo stesso spazio in mezzo** —
+l'errore classico è dimezzare i margini interni e ritrovarsi una griglia che
+respira in modo diverso al centro e ai bordi. Unit **16/16**.
+
+### 3 · Esc deseleziona, e i suggerimenti coprono anche gli Effetti
+
+`Esc` mancava, ed è la scorciatoia che chiunque arrivi da un altro editor prova
+per prima. Se un testo è in modifica non ci mettiamo in mezzo: lì Fabric la usa
+già per uscire dal testo, e un solo Esc non deve fare due cose.
+
+I coach-mark coprivano tre magie su quattro: gli **Effetti immagine** erano
+l'unica senza presentazione. Ora sono quattro, e l'ordine è voluto — gli
+Effetti vanno per ultimi perché sono i più facili da scoprire da soli.
+
+### 4 · Quinto split e debito TypeScript
+
+`use-editor.ts` da **3.095 a 2.960 righe**: pennello formato e ritaglio forma
+sono usciti in `utils/editor-style-crop.ts`, che riceve canvas e save in modo
+esplicito invece di leggerli dalla chiusura del hook — è ciò che li rende
+leggibili senza avere in testa tremila righe di contesto.
+
+Il modulo è nato **tipizzato**: `as any` da **265 a 260**. Tutti e due i tetti
+sono scesi con i file. Un debito che cala e un tetto che resta fermo non
+misurano niente.
+
+### 6 · Le sezioni pubblicate compaiono davvero sulla homepage
+
+L'editor pagine esisteva dal 25/7 e salvava contenuti, ma **nessuna pagina li
+leggeva**: si poteva pubblicare e non cambiava niente. Adesso la landing legge
+i blocchi pubblicati e applica il tema.
+
+Il markup **non** viene salvato nel database: si salvano contenuti (titolo,
+testo, pulsante) e l'HTML nasce ogni volta da noi. È la stessa ragione per cui
+l'editor non ha un campo HTML libero — se il markup arrivasse dal database,
+chiunque ottenga l'accesso admin lascerebbe uno script nel browser di ogni
+visitatore. Doppia porta: `sanitizePageContent` in ingresso, escape completo in
+uscita. Se il segnaposto non c'è, l'HTML resta **immutato**: meglio una landing
+senza le sezioni nuove che una landing rotta. Unit **13/13**.
+
+### 7 · Trascrizione automatica dei sottotitoli, in locale
+
+**L'audio non esce dal browser.** È la ragione per cui questa funzione esiste
+così e non chiamando un servizio: una traccia audio è fra le cose più personali
+che si possano caricare, e mandarla a un fornitore per ottenere dei sottotitoli
+sarebbe un prezzo sproporzionato.
+
+ffmpeg (già lì) estrae una traccia WAV mono a 16 kHz dell'**intero montaggio**
+— i tempi devono riferirsi al video finale, non alla singola clip, e le
+immagini contribuiscono silenzio della loro durata perché i tempi non slittino.
+Poi Whisper tiny gira nel browser con lo stesso runtime di rimuovi-sfondo.
+
+Il pannello **dichiara l'attesa prima di cominciare** (quanto scarica, quanto
+può volerci) e dice che i sottotitoli vanno **riletti**: «tiny» capisce bene un
+parlato pulito e fatica con rumore, accenti marcati e voci sovrapposte.
+Prometterlo infallibile sarebbe una bugia. Se fallisce, i sottotitoli già
+scritti **restano dove sono**. Unit **14/14**.
+
+### 8 · Diagrammi che si sistemano da soli
+
+«Sistema il diagramma» dispone le caselle a livelli seguendo le frecce: chi non
+ha frecce entranti è un inizio, e nessuna casella finisce mai *prima* di
+qualcosa da cui dipende. I livelli sono **centrati** fra loro — è ciò che fa
+sembrare un diagramma costruito e non buttato lì. Gli anelli non mandano in
+tilt il calcolo: un processo che ricomincia è legittimo, non un errore.
+
+E le linee che attraversano una casella la **scavalcano**, spostando il tratto
+centrale. Non è un routing completo, ed è una scelta: un A* su griglia darebbe
+percorsi migliori ma imprevedibili, e in un diagramma la sorpresa è il difetto
+peggiore. Quando non c'è via d'uscita si tiene il tracciato diretto — una linea
+brutta è meglio di una linea che sparisce. Unit **24/24**.
+
+### 📖 Changelog pubblico — «dove trovo la changelog?»
+
+Non c'era. Le release erano scritte in `ROADMAP.md` e `CONTINUA.md`, cioè in
+due documenti di lavoro che nessun utente aprirà mai.
+
+Ora c'è **`/changelog`**: le versioni con data, titolo e voci marcate Nuovo ·
+Migliorato · Corretto, scritte per chi usa Immaginia — niente nomi di file,
+niente sigle. Raggiungibile dal footer della homepage e dalla roadmap, ed è
+nella sitemap. L'elenco vive in `lib/changelog.ts` così è leggibile anche dai
+controlli di coerenza senza duplicarlo.
+
+### 🚚 Guida di migrazione passo passo
+
+`docs/MIGRAZIONE-PASSO-PASSO.md`: otto passi, ogni comando da incollare e la
+risposta attesa. `CUTOVER-SERVERPLAN.md` spiega **perché**; questo spiega
+**cosa digitare**.
+
+I passi 0–4 **non toccano la produzione** e si possono fare in giorni diversi.
+Il passo 0 è la verifica del backup, ed è il più importante: un backup non
+verificato non è un backup, è una speranza. Solo il passo 6 cambia i DNS, ed è
+reversibile in cinque minuti grazie al TTL abbassato prima.
+
+### 📄 `CONDIVIDERE-CON-CHATGPT.md` riscritto
+
+Il prompt-tipo diceva ancora «repo pubblico» e «Next.js 14». Ora dichiara che
+il repository è **privato**, riporta le regole vere (i18n su 32 dizionari,
+testi grandi, migrazioni idempotenti, modelli che girano nel browser) e
+aggiunge una tabella su **che cosa incollare** in pratica: l'errore più comune
+è incollare troppo, perché un assistente che riceve trenta file deve indovinare
+quali contano.
+
+**Verifica della release:** unit **275/275**, staging completo verde su tutte e
+sei le suite, `npx tsc --noEmit` pulito, lint a zero avvisi, budget rispettati
+con **due tetti abbassati** (use-editor e `as any`).
 
 ## 📌 RICHIESTE NUOVE DI MARCO (26/7) — da fare
 
@@ -14,11 +151,11 @@ Oggi `ActivitySection` è incollata in fondo alla Dashboard
 (`app/(dashboard)/dashboard-client.tsx`), dove compete con progetti e modelli
 per l'attenzione e allunga la pagina che si apre più spesso.
 
-**Da fare:** pagina dedicata (`/attivita`) raggiungibile dal **menu sotto
+**✅ Fatto (26/7):** pagina dedicata (`/attivita`) raggiungibile dal **menu sotto
 l'avatar** (`features/auth/components/user-button.tsx`), con la cronologia
 completa e non solo le ultime righe. La Dashboard resta per creare, non per
 guardarsi indietro.
-Stato: ⬜ **da fare** · nessun confine: interamente nel repository.
+Stato: ✅ **fatto** nella release 2026.07.26-16.
 
 ### 2 · Funzioni da studiare guardando Pixlr
 
@@ -29,7 +166,7 @@ onesto di ciascuna da noi:
 |---|---|---|
 | Editor immagini | ✅ c'è (editor + Effetti V2 + livelli magici) | il nostro è il cuore del prodotto |
 | Generatore immagini | 🟡 c'è via provider gratuiti nell'AI sidebar | manca una pagina dedicata come la loro |
-| Creatore collage fotografico | ⬜ **da fare** | è il più vicino a ciò che sappiamo già fare: griglie + immagini + esportazione |
+| Creatore collage fotografico | ✅ **fatto (26/7)** | otto disposizioni, quattro formati, spazio regolabile; ogni cella è una cornice vera |
 | Generatore video | ⬜ da valutare | costoso e senza provider gratuiti seri: rischio promessa non mantenuta |
 | Generatore suoni | ⬜ da valutare | idem; utile solo se legato ai video |
 | AI face swap | 🛑 **da non fare** | è la funzione con cui si fabbricano volti falsi di persone vere: nessun beneficio che giustifichi quel danno |
@@ -284,6 +421,37 @@ contro una **build vecchia** — con fallimenti in pagine che non avevo toccato.
 Ora `scripts/staging.mjs` **si ferma prima di partire** se qualcosa risponde già
 su quella porta, e dice come chiuderlo. Un verdetto falso costa più di un
 verdetto mancato.
+
+### Cosa posso fare autonomamente adesso (coda aggiornata al 26/7)
+
+Gli otto punti chiesti da Marco sono chiusi. Quello che resta, in ordine di
+utilità:
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Portare **le sezioni esistenti** della homepage dentro l'editor pagine (oggi si aggiungono blocchi nuovi, non si modificano quelli storici) | Nessuno: interamente nel repository |
+| 2 | Collage: riempimento con più foto in un colpo solo e trascinamento fra celle | Nessuno |
+| 3 | Sottotitoli: self-hostare il modello di trascrizione in `/models` per non dipendere dall'hub alla prima esecuzione | Nessuno; allunga la build di qualche minuto |
+| 4 | Diagrammi: testo dentro la forma che si adatta, ed etichette sui connettori | Nessuno |
+| 5 | Sesto split e altra riduzione dei 260 `as any` | Nessuno |
+| 6 | «Chiedo una critica» sulla pagina pubblica del lavoro, con notifica a chi risponde | Nessuno |
+| 7 | Inviti al team via email e avvisi di passaggio in revisione | L'invio vero usa le credenziali SMTP già in tuo possesso |
+| 8 | Pagina dedicata al generatore immagini, in stile Pixlr | I provider gratuiti hanno limiti da dichiarare onestamente |
+| 9 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
+| 10 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
+| 11 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 12 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 13 | Attestati condivisibili come immagine e pagina profilo dei traguardi | Nessuno |
+| 14 | Voto/moderazione roadmap e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 15 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 16 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+| 17 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+
+**Serve Marco (non posso farlo io):** SPF e DKIM nel «Pannello DNS» di
+ServerPlan · accesso SSH al VPS e autorizzazione Cloudflare per il cutover
+(guida passo passo pronta in `docs/MIGRAZIONE-PASSO-PASSO.md`) · account
+Apple/Google e Team ID per l'app · decisione sulla licenza dei contenuti
+pubblici · decisione su pagamenti e contratti prima di qualunque marketplace.
 
 ### Cosa posso fare autonomamente adesso (coda aggiornata al 25/7, dopo la v15)
 

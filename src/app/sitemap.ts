@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/modelli`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE}/gallery`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
     { url: `${SITE}/rimuovi-sfondo`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/demo`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/sign-up`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },

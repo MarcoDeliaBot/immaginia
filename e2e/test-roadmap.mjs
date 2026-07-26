@@ -28,11 +28,15 @@ try {
     (await page.locator("h1").textContent())?.includes("studio creativo"),
     "la pagina mostra il messaggio di prodotto",
   );
+  // Una sola fonte per la versione attesa: l'etichetta stampata era rimasta a
+  // «-14» mentre il controllo verificava «-16», e un log che dice il falso è
+  // peggio di un log assente — sembra che il test controlli un'altra cosa.
+  const ROADMAP_VERSION = "2026.07.26-16";
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
-      .getAttribute("data-roadmap-version")) === "2026.07.25-15",
-    "espone la versione roadmap corrente 2026.07.25-14",
+      .getAttribute("data-roadmap-version")) === ROADMAP_VERSION,
+    `espone la versione roadmap corrente ${ROADMAP_VERSION}`,
   );
   check(
     Boolean(
@@ -60,7 +64,11 @@ try {
       text.includes("copia/incolla tra progetti") &&
       text.includes("Cosa posso fare autonomamente") &&
       text.includes("Terzo refactoring completato") &&
-      text.includes("Quinto split") &&
+      // «Quinto split» stava fra le cose in coda. Dal 26/7 è FATTO, quindi la
+      // pagina pubblica non lo promette più: il controllo segue il fatto, e al
+      // suo posto verifica una delle novità consegnate quel giorno.
+      text.includes("Sottotitoli dall'audio") &&
+      text.includes("Novità e versioni") &&
       text.includes("Sfide della settimana") &&
       text.includes("Attestati verificabili") &&
       text.includes("MUSA V2") &&

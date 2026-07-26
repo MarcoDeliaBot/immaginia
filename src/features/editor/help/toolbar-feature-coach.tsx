@@ -6,7 +6,11 @@ import { Sparkles, X } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 
-export type ImageCoachFeature = "magic-layers" | "remove-bg" | "magic-eraser";
+export type ImageCoachFeature =
+  | "magic-layers"
+  | "remove-bg"
+  | "magic-eraser"
+  | "filter";
 
 export const IMAGE_COACHES: Array<{
   id: ImageCoachFeature;
@@ -15,6 +19,11 @@ export const IMAGE_COACHES: Array<{
   { id: "magic-layers", storageKey: "immaginia.ml.seen" },
   { id: "remove-bg", storageKey: "immaginia.remove-bg.seen" },
   { id: "magic-eraser", storageKey: "immaginia.magic-eraser.seen" },
+  // Effetti immagine (26/7): undici filtri veri, ed erano l'unica magia
+  // dell'immagine senza presentazione. L'ordine conta — i coach compaiono uno
+  // alla volta, il primo non ancora visto: questo va in fondo perché è il più
+  // facile da scoprire da soli (l'icona dice già che cosa fa).
+  { id: "filter", storageKey: "immaginia.filter.seen" },
 ];
 
 export const firstUnseenImageCoach = (): ImageCoachFeature | null => {

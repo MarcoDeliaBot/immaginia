@@ -21,6 +21,7 @@ import {
   type ConnectorStyle,
 } from "@/features/editor/utils/connectors";
 import {
+  autoLayoutDiagram,
   createConnector,
   isConnector,
   refreshConnectors,
@@ -234,6 +235,31 @@ export const DiagramSidebar = ({
                 {t("diagram.spaceV")}
               </button>
             </div>
+
+            {/* Sistema il diagramma: la disposizione la decidono le frecce,
+                non la mano. Con meno di due caselle collegate non c'è ordine
+                da dedurre, e lo diciamo invece di non fare nulla. */}
+            <button
+              type="button"
+              data-testid="diagram-auto-layout"
+              onClick={() => {
+                setMessage(null);
+                if (!canvas) return;
+                const moved = autoLayoutDiagram(canvas);
+                setMessage(
+                  moved > 0
+                    ? t("diagram.autoLayoutDone", { n: moved })
+                    : t("diagram.autoLayoutEmpty"),
+                );
+              }}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50 hover:text-primary"
+            >
+              <Waypoints className="size-4" aria-hidden />
+              {t("diagram.autoLayout")}
+            </button>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              {t("diagram.autoLayoutHint")}
+            </p>
 
             <button
               type="button"

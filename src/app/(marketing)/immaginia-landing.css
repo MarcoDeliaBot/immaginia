@@ -501,3 +501,31 @@ h3, .h3 { font-family: var(--font-display); font-weight: 600; font-size: 21px; l
   .benefit + .benefit { border-left: none; border-top: 1px solid var(--border); padding-top: 16px; margin-top: 2px; }
   .hero h1 { font-size: clamp(38px, 11vw, 46px); }
 }
+
+
+/* ── SEZIONI DALL'EDITOR PAGINE (26/7) ──────────────────────────────────────
+   I blocchi pubblicati da /admin → Pagine del sito. Usano le variabili del
+   tema quando ci sono (--page-accent, --page-radius) e ricadono sui colori
+   della landing quando non ci sono: la homepage non deve dipendere da questa
+   tabella per essere leggibile. */
+.page-blocks { display: grid; gap: 28px; }
+.page-block {
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--page-radius, var(--radius-lg));
+  background: var(--page-background, var(--surface-2));
+}
+.page-block__img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--page-radius, var(--radius));
+  margin-bottom: 18px;
+}
+.page-block__title {
+  margin: 0; font-size: clamp(22px, 3vw, 30px); line-height: 1.2;
+  color: var(--page-accent, var(--ink));
+}
+.page-block__body { margin: 12px 0 0; font-size: 17px; line-height: 1.65; }
+.page-block__cta { margin-top: 18px; display: inline-flex; }
+@media (min-width: 900px) {
+  .page-blocks { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+}

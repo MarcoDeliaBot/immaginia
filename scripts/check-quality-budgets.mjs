@@ -33,10 +33,13 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
+// 2.960 dal 26/7 (quinto split): pennello formato e ritaglio forma sono usciti
+// in `utils/editor-style-crop.ts`. Da 3.095 a 2.960 righe, e il tetto scende
+// con il file.
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  3_095,
+  2_960,
   " righe",
 );
 check(
@@ -85,6 +88,12 @@ const splitModules = [
     module: "src/features/editor/utils/editor-shape-factories.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createShapeFactories",
+  },
+  {
+    label: "pennello formato e ritaglio fuori da use-editor",
+    module: "src/features/editor/utils/editor-style-crop.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createStyleCropTools",
   },
   {
     label: "grafo social fuori dalla rotta social",

@@ -43,6 +43,20 @@ export const useHotkeys = ({ canvas, undo, redo, save, copy, paste }: UseHotkeys
       canvas.renderAll();
     };
 
+    // ESC = deseleziona (26/7). Mancava, ed è la scorciatoia che chiunque
+    // arrivi da un altro editor prova per prima. Se un testo è in modifica
+    // Fabric la usa già per uscire dal testo: lì non ci mettiamo in mezzo,
+    // altrimenti un solo Esc farebbe due cose insieme.
+    if (event.key === "Escape" && canvas) {
+      const active = canvas.getActiveObject() as fabric.IText | null;
+      if (active && (active as { isEditing?: boolean }).isEditing) return;
+      if (canvas.getActiveObjects().length) {
+        canvas.discardActiveObject();
+        canvas.requestRenderAll();
+      }
+      return;
+    }
+
     // delete key
     if (event.keyCode === 46) {
       deleteSelected();

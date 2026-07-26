@@ -7,8 +7,8 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.25-15";
-const UPDATED_AT = "25 luglio 2026";
+const ROADMAP_VERSION = "2026.07.26-16";
+const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -45,6 +45,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "«La tua attività» ha una pagina sua, raggiungibile dal menu del profilo: la cronologia raggruppata per giorno, con oggi e ieri riconosciuti, invece di venti righe in fondo alla schermata iniziale",
+  "Collage fotografico: otto disposizioni, quattro formati e lo spazio fra le foto regolabile. Ogni cella è una cornice vera, quindi ci trascini dentro una foto come in qualunque altra cornice",
+  "Sottotitoli dall'audio: il riconoscimento vocale gira sul tuo computer e l'audio non esce mai dal browser. Ti diciamo prima quanto scarica e quanto ci vuole, e che vanno riletti",
+  "Diagrammi che si sistemano da soli: le caselle vanno a livelli seguendo le frecce, e le linee che attraversano una casella la scavalcano",
+  "Le sezioni pubblicate dal pannello di controllo compaiono davvero sulla homepage: prima si potevano salvare e non le leggeva nessuno",
+  "Esc deseleziona nell'editor, e anche gli Effetti immagine hanno il loro suggerimento la prima volta",
+  "Novità e versioni: la storia di quello che è cambiato, versione per versione, scritta per chi usa Immaginia",
   "Bacheca dei progetti: bozza, lavorazione, revisione e approvato, con ruoli veri. Chi approva non è chi esegue — il redattore manda in revisione, non approva — e da una bozza non si salta all’approvazione saltando la revisione",
   "Team di progetto: si invita chi ha già un account, si assegna un ruolo e lo si toglie. La proprietà del progetto non si regala dal menu dei ruoli, e il proprietario non può essere rimosso",
   "Sottotitoli video temporizzati: si scrivono una volta, si importano ed esportano in SRT e VTT, e si possono imprimere nel filmato per i social. Il pannello avvisa quando un sottotitolo dura troppo poco o corre troppo per essere letto",
@@ -111,18 +118,12 @@ const delivered = [
 ];
 
 const autonomous = [
-  "«Attività recente» esce dalla schermata iniziale e diventa una pagina sua, raggiungibile dal menu del profilo: la home resta per creare, non per guardarsi indietro",
-  "Collage fotografico: più foto in una griglia, con margini e proporzioni a scelta, esportabile come qualunque altro progetto",
-  "Portare i contenuti attuali di homepage e landing dentro l’editor, così ogni sezione diventa modificabile",
-  "Quinto split dei moduli dell’editor e altra riduzione progressiva del debito tecnico",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
   "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
-  "Trascrizione automatica dei sottotitoli con un modello che gira sul tuo computer, senza inviare l’audio a nessuno",
   "Inviti al team via email per chi non ha ancora un account",
-  "Diagrammi: disposizione automatica delle caselle e connettori che evitano gli ostacoli",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];
 
@@ -220,6 +221,12 @@ export default async function PublicRoadmapPage() {
         <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
           <Wordmark href="/" className="text-3xl text-white" />
           <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
+            <Link
+              href="/changelog"
+              className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+            >
+              Novità
+            </Link>
             <Link
               href="/gallery"
               className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"

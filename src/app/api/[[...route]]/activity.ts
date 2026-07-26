@@ -37,6 +37,8 @@ const app = new Hono()
     // pannello "cronologia" in basso a sinistra nell'editor. Senza il
     // parametro: le ultime 50 azioni dell'utente (dashboard).
     const projectId = c.req.query("projectId");
+    const asked = Number.parseInt(c.req.query("limit") ?? "", 10);
+    const limit = Number.isFinite(asked) ? Math.min(Math.max(asked, 1), 200) : 50;
     try {
       const where = projectId
         ? and(
@@ -49,7 +51,9 @@ const app = new Hono()
         .from(activityLog)
         .where(where)
         .orderBy(desc(activityLog.createdAt))
-        .limit(50);
+        // La pagina dedicata (26/7) chiede più righe della Dashboard, ma con
+        // un tetto: una cronologia infinita diventa una query infinita.
+        .limit(limit);
       return c.json({ data });
     } catch {
       return c.json({ data: [] });

@@ -13,11 +13,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useRef, useState } from "react";
-import { Captions, Download, Plus, Trash2, Upload } from "lucide-react";
+import { Captions, Download, Mic, Plus, Trash2, Upload } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { transcriptionEstimate } from "@/lib/subtitles-transcribe";
 import {
   checkCues,
   distributeText,
@@ -49,6 +50,9 @@ export const SubtitlesPanel = ({
   onSeek,
   burn,
   setBurn,
+  onTranscribe,
+  transcribing,
+  transcribeStatus,
 }: {
   cues: SubtitleCue[];
   setCues: (cues: SubtitleCue[]) => void;
@@ -57,6 +61,10 @@ export const SubtitlesPanel = ({
   onSeek: (time: number) => void;
   burn: boolean;
   setBurn: (value: boolean) => void;
+  /** La trascrizione la fa la pagina: ha ffmpeg e le clip. */
+  onTranscribe?: () => void;
+  transcribing?: boolean;
+  transcribeStatus?: string | null;
 }) => {
   const { t } = useI18n();
   const [script, setScript] = useState("");
@@ -231,6 +239,38 @@ export const SubtitlesPanel = ({
             );
           })}
         </ul>
+      )}
+
+      {/* ── Trascrizione automatica (26/7) ──
+          Gira nel browser: l'audio non esce dal computer. È il motivo per cui
+          esiste questa funzione invece di una chiamata a un servizio. */}
+      {onTranscribe && (
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <button
+            type="button"
+            data-testid="subs-transcribe"
+            disabled={transcribing || totalDur <= 0}
+            onClick={onTranscribe}
+            className="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-[14px] font-medium text-white disabled:opacity-50"
+          >
+            <Mic className="size-4" aria-hidden />
+            {transcribing ? t("video.subsAutoWorking") : t("video.subsAuto")}
+          </button>
+          <p className="mt-2 text-[13px] leading-5 text-slate-600">
+            {t("video.subsAutoHint", { mb: transcriptionEstimate(totalDur).downloadMB })}
+          </p>
+          <p className="mt-1 text-[13px] leading-5 text-amber-800">
+            {t("video.subsAutoWarn")}
+          </p>
+          {transcribeStatus && (
+            <p
+              data-testid="subs-transcribe-status"
+              className="mt-2 text-[13.5px] leading-6 text-slate-700"
+            >
+              {transcribeStatus}
+            </p>
+          )}
+        </div>
       )}
 
       {/* ── Copione già scritto → sottotitoli distribuiti ── */}

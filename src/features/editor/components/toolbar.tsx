@@ -94,6 +94,7 @@ export const Toolbar = ({
   const magicLayersRef = useRef<HTMLButtonElement>(null);
   const removeBgRef = useRef<HTMLButtonElement>(null);
   const magicEraserRef = useRef<HTMLButtonElement>(null);
+  const filterRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     setImageCoach(firstUnseenImageCoach());
   }, []);
@@ -110,6 +111,7 @@ export const Toolbar = ({
   const showMlCoach = isImage && imageCoach === "magic-layers" && activeTool !== "magic-layers";
   const showRemoveBgCoach = isImage && imageCoach === "remove-bg" && activeTool !== "remove-bg";
   const showMagicEraserCoach = isImage && imageCoach === "magic-eraser" && activeTool !== "magic-eraser";
+  const showFilterCoach = isImage && imageCoach === "filter" && activeTool !== "filter";
 
   const onChangeFontSize = (value: number) => {
     if (!selectedObject) {
@@ -423,9 +425,14 @@ export const Toolbar = ({
         <div className="flex items-center h-full justify-center">
           <Hint label={t("toolbar.filters")} side="bottom" sideOffset={5}>
             <Button
-              onClick={() => onChangeActiveTool("filter")}
+              ref={filterRef}
+              onClick={() => {
+                dismissImageCoach("filter");
+                onChangeActiveTool("filter");
+              }}
               size="icon"
               variant="ghost"
+              data-testid="toolbar-filter"
               className={cn(
                 activeTool === "filter" && "bg-gray-100"
               )}
@@ -433,6 +440,13 @@ export const Toolbar = ({
               <TbColorFilter className="size-4" />
             </Button>
           </Hint>
+          <ToolbarFeatureCoach
+            anchorRef={filterRef}
+            feature="filter"
+            title={t("toolbar.filters")}
+            visible={showFilterCoach}
+            onDismiss={() => dismissImageCoach("filter")}
+          />
         </div>
       )}
       {isImage && (

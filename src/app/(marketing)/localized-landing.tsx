@@ -4,6 +4,9 @@ import { unstable_cache } from "next/cache";
 import { and, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 
 import { auth } from "@/auth";
+import { getPublishedPageContent } from "@/lib/server/page-content-store";
+import { injectPageBlocks } from "@/lib/page-content-html";
+import { themeToCssVariables } from "@/lib/page-content";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
@@ -114,7 +117,16 @@ export async function LocalizedLandingPage({
 }: {
   locale: string;
 }) {
-  const [session, templates] = await Promise.all([auth(), getLandingTemplates()]);
+  // Contenuti pubblicati dall'editor pagine (26/7). Fino a oggi si potevano
+  // salvare e non li leggeva nessuno: si pubblicava e non cambiava niente.
+  // `getPublishedPageContent` torna null se la tabella non c'è o è vuota, e
+  // allora la landing resta esattamente quella di prima: la homepage non deve
+  // MAI dipendere da questa tabella per esistere.
+  const [session, templates, published] = await Promise.all([
+    auth(),
+    getLandingTemplates(),
+    getPublishedPageContent("home").catch(() => null),
+  ]);
 
   let html = fs.readFileSync(
     path.join(process.cwd(), "src/app/(marketing)/_landing.html"),
@@ -141,6 +153,7 @@ export async function LocalizedLandingPage({
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
   html = localizeLandingHtml(html, locale, templates.count);
+  html = injectPageBlocks(html, published);
 
   // Foto campagna: se il file esiste, attiva il layer foto nel mockup editor
   // (classe `has-campaign`). Senza file, nessuna richiesta 404 e resta il
@@ -149,10 +162,17 @@ export async function LocalizedLandingPage({
     path.join(process.cwd(), "public/hero-campaign.png"),
   );
 
+  // Le variabili del tema come oggetto style: React accetta le custom
+  // property, e così non serve iniettare un tag <style> nella pagina.
+  const themeVars = published?.theme
+    ? (themeToCssVariables(published.theme) as React.CSSProperties)
+    : undefined;
+
   return (
     <div
       lang={landingLocale(locale).language}
       className={hasCampaign ? "has-campaign" : undefined}
+      style={themeVars}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

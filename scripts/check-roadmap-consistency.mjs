@@ -11,6 +11,8 @@ const legacy = read("docs/immaginia-roadmap.html");
 const progressi = read("docs/progressi.html");
 const e2e = read("e2e/test-roadmap.mjs");
 const audit = read("docs/AUDIT-ROADMAP-2026-07-24.md");
+const changelog = read("src/lib/changelog.ts");
+const changelogPage = read("src/app/(marketing)/changelog/page.tsx");
 
 const failures = [];
 let total = 0;
@@ -89,6 +91,34 @@ check(
   "le due richieste del 24/7 sono registrate ovunque",
 );
 check(
+  // Il changelog pubblico deve raccontare la versione corrente: se la roadmap
+  // dice 16 e il changelog si ferma a 15, uno dei due mente.
+  Boolean(version && changelog.includes(version)),
+  `il changelog pubblico arriva alla versione ${version}`,
+);
+check(
+  changelogPage.includes('data-testid="public-changelog"') &&
+    changelogPage.includes("/changelog") &&
+    read("src/app/sitemap.ts").includes("/changelog") &&
+    read("src/app/(marketing)/_landing.html").includes('href="/changelog"'),
+  "il changelog è raggiungibile: pagina, sitemap e link nel footer",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.26-16") &&
+    continua.includes("otto cantieri, changelog e guida di migrazione") &&
+    stato.includes("La storia delle versioni, visibile") &&
+    publicPage.includes("Novità e versioni") &&
+    read("docs/MIGRAZIONE-PASSO-PASSO.md").includes("Passo 0"),
+  "gli otto cantieri del 26/7 sono registrati ovunque, guida di migrazione compresa",
+);
+check(
+  // La coda pubblica non può promettere ciò che è appena stato consegnato.
+  !publicPage.includes("Quinto split dei moduli") &&
+    !publicPage.includes("Trascrizione automatica dei sottotitoli con un modello") &&
+    !publicPage.includes("Diagrammi: disposizione automatica"),
+  "la coda pubblica non ripropone i cantieri chiusi il 26/7",
+);
+check(
   roadmap.includes("RELEASE 2026.07.25-15 — team e Kanban") &&
     roadmap.includes("chi approva non è chi esegue") &&
     continua.includes("team e Kanban, sottotitoli, app, reputazione, diagrammi") &&
@@ -146,7 +176,9 @@ check(
     publicPage.includes("Console antifrode") &&
     publicPage.includes("MUSA V2") &&
     publicPage.includes("Attestati verificabili") &&
-    publicPage.includes("Quinto split") &&
+    // Dal 26/7 il quinto split è FATTO: esce dalla coda ed entra fra le cose
+    // consegnate. Il controllo segue il fatto, non resta a guardare la coda.
+    roadmap.includes("Quinto split e debito TypeScript") &&
     e2e.includes("Sfide della settimana"),
   "i cinque blocchi 1-5 risultano chiusi ovunque e la coda è avanzata",
 );

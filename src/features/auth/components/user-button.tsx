@@ -2,7 +2,7 @@
 
 import { useSession, signOut } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import { CreditCard, Crown, Loader, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { CreditCard, Crown, History, Loader, LogOut, ShieldCheck, UserRound } from "lucide-react";
 
 import { 
   Avatar, 
@@ -107,6 +107,18 @@ export const UserButton = () => {
         >
           <UserRound className="size-4 mr-2 text-primary" />
           {t("dash.myProfile")}
+        </DropdownMenuItem>
+        {/* La tua attività (26/7): esce dalla Dashboard e vive qui, dove si
+            cercano le cose che riguardano te e non la creazione. */}
+        <DropdownMenuItem
+          className="h-10"
+          data-testid="menu-attivita"
+          onClick={() => {
+            window.location.href = "/attivita";
+          }}
+        >
+          <History className="size-4 mr-2 text-primary" />
+          {t("attivita.title")}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         {isAdmin && (

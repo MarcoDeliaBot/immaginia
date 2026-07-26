@@ -95,6 +95,7 @@ import {
 } from "@/features/editor/utils/align-distribute";
 import { createExporters } from "@/features/editor/utils/editor-exporters";
 import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
+import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
@@ -154,154 +155,18 @@ const buildEditor = ({
   // COPIA/INCOLLA STILE (menu destro V2): pennello formato. Copia aspetto
   // (fill anche gradiente, bordo, opacità, tipografia) e lo applica alla
   // selezione. Clipboard sullo window (sopravvive ai re-render).
-  const copyStyle = () => {
-    const o = canvas.getActiveObject();
-    if (!o) return false;
-    const style: any = {
-      fill:
-        o.fill && typeof o.fill === "object"
-          ? { __grad: (o.fill as fabric.Gradient).toObject() }
-          : o.fill,
-      stroke: o.stroke,
-      strokeWidth: o.strokeWidth,
-      strokeDashArray: o.strokeDashArray,
-      opacity: o.opacity,
-    };
-    if (o.type === "textbox" || o.type === "text") {
-      const t = o as fabric.Textbox;
-      Object.assign(style, {
-        fontFamily: t.fontFamily,
-        fontSize: t.fontSize,
-        fontWeight: t.fontWeight,
-        fontStyle: t.fontStyle,
-        underline: t.underline,
-        linethrough: t.linethrough,
-        textAlign: t.textAlign,
-        lineHeight: t.lineHeight,
-        charSpacing: t.charSpacing,
-      });
-    }
-    (window as any).__immStyleClipboard = style;
-    return true;
-  };
-
-  const pasteStyle = () => {
-    const style = (window as any).__immStyleClipboard;
-    const objs = canvas.getActiveObjects();
-    if (!style || !objs.length) return false;
-    objs.forEach((o) => {
-      const { fill, ...rest } = style;
-      const textProps = [
-        "fontFamily", "fontSize", "fontWeight", "fontStyle",
-        "underline", "linethrough", "textAlign", "lineHeight", "charSpacing",
-      ];
-      const isText = o.type === "textbox" || o.type === "text";
-      const apply: any = {};
-      for (const [k, v] of Object.entries(rest)) {
-        if (v === undefined) continue;
-        if (textProps.includes(k) && !isText) continue;
-        apply[k] = v;
-      }
-      if (fill !== undefined && fill !== null) {
-        apply.fill =
-          typeof fill === "object" && fill.__grad
-            ? new fabric.Gradient(fill.__grad)
-            : fill;
-      }
-      o.set(apply);
-      o.dirty = true;
-    });
-    canvas.requestRenderAll();
-    save();
-    return true;
-  };
-
-  // RITAGLIO SHAPE (richiesta 1 di Marco, 18/7): rettangolo di ritaglio
-  // regolabile sopra la forma; Invio conferma (clipPath in coordinate
-  // OGGETTO → il ritaglio segue la forma quando la sposti/scali), Esc
-  // annulla. "Rimuovi ritaglio" azzera il clipPath. Stato appeso al canvas
-  // (canvas.__shapeCrop) per non toccare l'impianto del hook.
-  const startShapeCrop = () => {
-    const anyCanvas = canvas as any;
-    if (anyCanvas.__shapeCrop) return false;
-    const target = canvas.getActiveObject();
-    if (!target || target.type === "image" || target.name === "clip") return false;
-    const r = target.getBoundingRect(true, true);
-    const overlay = new fabric.Rect({
-      left: r.left + r.width * 0.1,
-      top: r.top + r.height * 0.1,
-      width: r.width * 0.8,
-      height: r.height * 0.8,
-      fill: "rgba(124,58,237,0.15)",
-      stroke: "#7C3AED",
-      strokeWidth: 2,
-      strokeDashArray: [6, 4],
-      lockRotation: true,
-      name: "crop-overlay",
-      excludeFromExport: true,
-    });
-    canvas.add(overlay);
-    canvas.setActiveObject(overlay);
-    canvas.requestRenderAll();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter") applyShapeCrop();
-      else if (e.key === "Escape") cancelShapeCrop();
-    };
-    window.addEventListener("keydown", onKey);
-    anyCanvas.__shapeCrop = { target, overlay, onKey };
-    return true;
-  };
-
-  const endShapeCrop = () => {
-    const anyCanvas = canvas as any;
-    const s = anyCanvas.__shapeCrop;
-    if (!s) return null;
-    window.removeEventListener("keydown", s.onKey);
-    canvas.remove(s.overlay);
-    anyCanvas.__shapeCrop = null;
-    return s;
-  };
-
-  const applyShapeCrop = () => {
-    const anyCanvas = canvas as any;
-    const s = anyCanvas.__shapeCrop;
-    if (!s) return;
-    const { target, overlay } = s;
-    // centro dell'overlay → spazio-oggetto del target (origine = centro)
-    const inv = fabric.util.invertTransform(target.calcTransformMatrix());
-    const c = overlay.getCenterPoint();
-    const local = fabric.util.transformPoint(c, inv);
-    target.clipPath = new fabric.Rect({
-      left: local.x,
-      top: local.y,
-      originX: "center",
-      originY: "center",
-      width: overlay.getScaledWidth() / (target.scaleX || 1),
-      height: overlay.getScaledHeight() / (target.scaleY || 1),
-    });
-    endShapeCrop();
-    canvas.setActiveObject(target);
-    target.dirty = true;
-    canvas.requestRenderAll();
-    save();
-  };
-
-  const cancelShapeCrop = () => {
-    const s = endShapeCrop();
-    if (s) {
-      canvas.setActiveObject(s.target);
-      canvas.requestRenderAll();
-    }
-  };
-
-  const removeShapeCrop = () => {
-    const target = canvas.getActiveObject();
-    if (!target || !target.clipPath) return;
-    target.clipPath = undefined;
-    target.dirty = true;
-    canvas.requestRenderAll();
-    save();
-  };
+  // Pennello formato e ritaglio forma: estratti in
+  // `utils/editor-style-crop.ts` (quinto split, 26/7). Ricevono canvas e save
+  // in modo esplicito, quindi si leggono senza avere in testa tutto il hook.
+  const {
+    copyStyle,
+    pasteStyle,
+    startShapeCrop,
+    endShapeCrop,
+    applyShapeCrop,
+    cancelShapeCrop,
+    removeShapeCrop,
+  } = createStyleCropTools({ canvas, save });
 
   // GRADIENTI (richiesta Marco 18/7): riempimento sfumato per testi, forme
   // e simboli. Lineare a N colori, angolo in gradi; coords in percentuale

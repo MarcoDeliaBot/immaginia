@@ -1,6 +1,12 @@
 import { fabric } from "fabric";
 
 import { DIAGRAM_SHAPES } from "@/features/editor/utils/connectors";
+import {
+  COLLAGE_RATIOS,
+  collageRects,
+  fitCollage,
+  getCollageLayout,
+} from "@/features/editor/utils/collage";
 
 import {
   CIRCLE_OPTIONS,
@@ -566,6 +572,71 @@ export const createShapeFactories = ({
     object.set({ scaleX: s, scaleY: s, name: "picture-frame" });
     Object.assign(object, { isFrame: true, frameId } satisfies FrameMarks);
     addToCanvas(object);
+  },
+  // ── COLLAGE FOTOGRAFICO (26/7) ────────────────────────────────────────
+  // Griglia di cornici porta-immagine: ogni cella è una cornice vera, quindi
+  // ci si trascina dentro una foto come su qualunque altra cornice, e si
+  // sposta o ridimensiona da sola. Non è un oggetto nuovo da mantenere: è
+  // quello che c'era già, disposto bene.
+  //
+  // La geometria sta in `utils/collage.ts` (pura, con test). Qui si crea e si
+  // posiziona, nient'altro.
+  addCollage: ({
+    layoutId,
+    ratioId = "square",
+    gap = 12,
+  }: {
+    layoutId: string;
+    ratioId?: string;
+    gap?: number;
+  }) => {
+    const layout = getCollageLayout(layoutId);
+    if (!layout) return;
+    const ratio =
+      COLLAGE_RATIOS.find((entry) => entry.id === ratioId)?.ratio ?? 1;
+    const workspace = getWorkspace();
+    const frame = fitCollage({
+      pageWidth: workspace?.width ?? 900,
+      pageHeight: workspace?.height ?? 1200,
+      ratio,
+    });
+    const rects = collageRects({
+      layout,
+      width: frame.width,
+      height: frame.height,
+      originX: frame.left,
+      originY: frame.top,
+      gap,
+    });
+    if (!rects.length) return;
+
+    const created: fabric.Object[] = [];
+    for (const rect of rects) {
+      const cell = new fabric.Rect({
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+        fill: FRAME_PLACEHOLDER_FILL,
+        strokeWidth: 0,
+        name: "picture-frame",
+      });
+      Object.assign(cell, {
+        isFrame: true,
+        frameId: `collage-${layout.id}`,
+      } satisfies FrameMarks);
+      canvas.add(cell);
+      created.push(cell);
+    }
+    // Selezione multipla alla fine: si vede subito che cosa è stato creato e
+    // lo si può spostare tutto insieme, come fa Canva.
+    canvas.discardActiveObject();
+    if (created.length > 1) {
+      canvas.setActiveObject(new fabric.ActiveSelection(created, { canvas }));
+    } else if (created.length === 1) {
+      canvas.setActiveObject(created[0]);
+    }
+    canvas.requestRenderAll();
   },
   getActiveFrame: (): fabric.Object | null => {
     const active = canvas.getActiveObject();

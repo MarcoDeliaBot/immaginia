@@ -18,9 +18,15 @@ import {
   type ConnectorStyle,
 } from "@/features/editor/utils/connectors";
 import {
+  ensureEditorObjectId,
   getEditorObjectId,
   newEditorObjectId,
 } from "@/features/editor/utils/object-id";
+import {
+  layoutDiagram,
+  type LayoutEdge,
+  type LayoutNode,
+} from "@/features/editor/utils/diagram-layout";
 
 export interface ConnectorLink {
   id: string;
@@ -226,6 +232,75 @@ export const attachConnectorSync = (canvas: fabric.Canvas): (() => void) => {
   return () => {
     for (const event of events) canvas.off(event, schedule);
   };
+};
+
+
+/**
+ * Sistema il diagramma: dispone le caselle a livelli seguendo le frecce e
+ * ridisegna i connettori. Torna quante caselle ha spostato.
+ *
+ * La geometria sta in `diagram-layout.ts` (puro, con test): qui c'è solo il
+ * passaggio da e verso Fabric.
+ */
+export const autoLayoutDiagram = (canvas: fabric.Canvas): number => {
+  const shapes = canvas
+    .getObjects()
+    .filter((object) => !isConnector(object) && (object as { name?: string }).name === "diagram");
+  if (shapes.length < 2) return 0;
+
+  // Serve un'identità stabile: senza, il legame non si può ritrovare.
+  const used = new Set(
+    canvas
+      .getObjects()
+      .map((object) => getEditorObjectId(object))
+      .filter((id): id is string => !!id),
+  );
+  for (const shape of shapes) ensureEditorObjectId(shape, used);
+
+  const nodes: LayoutNode[] = shapes.map((shape) => {
+    const rect = boxOf(shape);
+    return {
+      id: getEditorObjectId(shape) as string,
+      width: rect.width,
+      height: rect.height,
+    };
+  });
+  const edges: LayoutEdge[] = [];
+  const seen = new Set<string>();
+  for (const object of canvas.getObjects()) {
+    const link = getConnectorLink(object);
+    // linea e punta sono due oggetti dello stesso legame: conta una volta
+    if (!link || seen.has(link.id)) continue;
+    seen.add(link.id);
+    edges.push({ from: link.from, to: link.to });
+  }
+
+  // L'angolo in alto a sinistra di ciò che c'è già: il diagramma si riordina
+  // dov'era, non salta in un altro punto del foglio.
+  const originX = Math.min(...nodes.map((_, index) => boxOf(shapes[index]).left));
+  const originY = Math.min(...nodes.map((_, index) => boxOf(shapes[index]).top));
+
+  const placed = layoutDiagram(nodes, edges, { originX, originY });
+  const byId = new Map(placed.map((entry) => [entry.id, entry]));
+
+  let moved = 0;
+  for (const shape of shapes) {
+    const target = byId.get(getEditorObjectId(shape) as string);
+    if (!target) continue;
+    const current = boxOf(shape);
+    // `boxOf` è il riquadro reale (bordo compreso): si sposta di quel delta,
+    // invece di scrivere left/top, così una forma con stroke non slitta.
+    shape.set({
+      left: (shape.left ?? 0) + (target.left - current.left),
+      top: (shape.top ?? 0) + (target.top - current.top),
+    });
+    shape.setCoords();
+    moved++;
+  }
+
+  refreshConnectors(canvas);
+  canvas.requestRenderAll();
+  return moved;
 };
 
 /** Toglie i connettori che riguardano un oggetto (usato quando lo si elimina). */
