@@ -51,6 +51,7 @@ import {
 } from "@/components/ui/dialog";
 
 import { ProjectPagePreview } from "./project-page-preview";
+import { ThumbImg } from "./thumb-img";
 
 export interface ProjectItem {
   id: string;
@@ -149,13 +150,11 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
         </span>
       )}
       {p.thumbnailUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <ThumbImg
           src={p.thumbnailUrl}
           alt={p.name}
           className="max-w-[88%] max-h-[88%] object-contain rounded-sm shadow-sm border border-slate-200/70 transition-transform duration-200 group-hover:scale-[1.04]"
           style={{ aspectRatio: `${ratio}` }}
-          loading="lazy"
         />
       ) : (
         // segnaposto elegante per i progetti salvati prima delle anteprime
@@ -923,12 +922,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               )}
               <div className="size-12 shrink-0 rounded-md border bg-slate-50 overflow-hidden flex items-center justify-center">
                 {p.thumbnailUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <ThumbImg
                     src={p.thumbnailUrl}
                     alt=""
                     className="max-w-full max-h-full object-contain"
-                    loading="lazy"
                   />
                 ) : (
                   <Sparkles className="size-4 text-violet-300" />

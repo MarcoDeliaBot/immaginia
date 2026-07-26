@@ -6,7 +6,7 @@
 import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { Hero } from "@/app/(dashboard)/hero";
+import { CockpitHeader } from "@/app/(dashboard)/cockpit/cockpit-header";
 import { Navbar } from "@/app/(dashboard)/navbar";
 import { QuestPanel } from "@/app/(dashboard)/quest-panel";
 import { Sidebar } from "@/app/(dashboard)/sidebar";
@@ -173,7 +173,16 @@ export default function DashboardPreview() {
         <Navbar />
         <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:p-8">
           <div className="mx-auto flex w-full max-w-screen-xl min-w-0 flex-col space-y-5 sm:space-y-8">
-            <Hero search={search} onSearch={setSearch} />
+            {/* Cockpit (27/7): l'anteprima deve mostrare il prodotto VERO.
+                Lasciando qui il vecchio blocco viola, i test avrebbero
+                continuato a verificare una schermata che non esiste più —
+                verdi su una cosa che nessuno vede. Il progetto "da riprendere"
+                è il primo dell'elenco finto, come in produzione. */}
+            <CockpitHeader
+              search={search}
+              onSearch={setSearch}
+              lastProject={items[0] ?? null}
+            />
             <ProjectsView
         items={shown}
         view={view}
@@ -268,6 +277,7 @@ export default function DashboardPreview() {
           );
         }}
             />
+            {/* Stesso ordine della Dashboard vera: Quest per ultima. */}
             <QuestPanel />
           </div>
         </main>

@@ -101,6 +101,12 @@ try {
     timeout: 60_000,
   });
 
+  // Cockpit (27/7): Quest è compressa per scelta — «la gamification deve
+  // sostenere l'esperienza, non dominare la pagina». Le sfide ci sono ancora
+  // tutte, dietro «Vedi missioni». Questo clic in più è il flusso nuovo, non un
+  // test aggiustato per far passare il codice.
+  await page.waitForSelector('[data-testid="quest-toggle"]', { timeout: 20_000 });
+  await page.click('[data-testid="quest-toggle"]');
   await page.waitForSelector('[data-testid="quest-challenges"]', { timeout: 20_000 });
   pass("le sfide della settimana compaiono nella Dashboard");
 

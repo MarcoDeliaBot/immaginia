@@ -370,6 +370,54 @@ check(
   "la richiesta «Creative Cockpit» del 27/7 è registrata con la sua specifica",
 );
 
+// Release 26 (27/7) — Creative Cockpit, interventi 1 e 2.
+// Il blocco viola deve restare CANCELLATO: se `hero.tsx` tornasse, tornerebbe
+// accanto al Cockpit, cioè col peggio dei due mondi — più spazio occupato, non
+// meno. E l'anteprima di sviluppo deve montare il Cockpit: è la pagina su cui
+// girano i test della Dashboard, e puntata al vecchio blocco terrebbe verdi dei
+// test su una schermata che non esiste.
+check(
+  !existsSync(resolve(root, "src/app/(dashboard)/hero.tsx")) &&
+    existsSync(resolve(root, "src/app/(dashboard)/cockpit/cockpit-header.tsx")) &&
+    read("src/app/dev/dashboard-preview/page.tsx").includes("CockpitHeader") &&
+    !read("src/app/dev/dashboard-preview/page.tsx").includes('(dashboard)/hero"'),
+  "il blocco viola è rimosso e l'anteprima di sviluppo monta il Cockpit vero",
+);
+// L'ordine della pagina È il lavoro dell'intervento 2: template PRIMA di Quest.
+check(
+  (() => {
+    const page = read("src/app/(dashboard)/dashboard/page.tsx");
+    return page.indexOf("<TemplatesSection />") < page.indexOf("<QuestPanel />");
+  })(),
+  "i template stanno sopra Quest nella Dashboard",
+);
+check(
+  existsSync(resolve(root, "e2e/test-cockpit.mjs")) &&
+    read("package.json").includes("e2e/test-cockpit.mjs") &&
+    read("scripts/staging.mjs").includes("test:e2e:cockpit") &&
+    read(".github/workflows/quality.yml").includes("npm run test:e2e:cockpit") &&
+    existsSync(resolve(root, "tests/cockpit.test.ts")),
+  "il Cockpit ha la sua prova in browser, in CI e in staging",
+);
+// Quest compressa: i due test che guardavano il pannello aperto devono aprirlo,
+// e uno dei due deve verificare il CONTRARIO — che chiuso non occupi la pagina.
+check(
+  read("e2e/test-quest-v2.mjs").includes('quest-toggle') &&
+    read("e2e/test-dashboard-pages.mjs").includes("quest-compact") &&
+    read("e2e/test-dashboard-pages.mjs").includes(
+      "il pannello esteso di Quest non occupa la pagina",
+    ),
+  "Quest è compressa e i suoi test seguono il flusso nuovo, in entrambi i versi",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.27-26") &&
+    continua.includes("Creative Cockpit, interventi 1 e 2") &&
+    stato.includes("La Dashboard suggerisce, non elenca") &&
+    publicPage.includes("riprendere l'ultimo progetto") &&
+    changelog.includes("2026.07.27-26"),
+  "la release del Cockpit è registrata ovunque, changelog pubblico compreso",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

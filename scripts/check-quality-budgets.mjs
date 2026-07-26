@@ -33,10 +33,15 @@ const lines = (relativePath) =>
 // non torna mai giù smette di significare qualcosa.
 check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 238);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
-// 47 dal 25/7: la miniatura del portfolio in /reputazione usa <img> come le
-// altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
-// configurato in next/image). Stessa eccezione, stessa riga di soppressione.
-check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
+// 46 dal 27/7 (−1). Il Cockpit aggiungeva una miniatura, cioè un `<img>` grezzo
+// in più: 48 su 47, e questo budget **ha bloccato la consegna**. Ha fatto bene.
+// Invece di alzare il tetto, le tre soppressioni identiche (griglia progetti,
+// lista progetti, scheda «riprendi») sono diventate **una**, in
+// `app/(dashboard)/thumb-img.tsx`: 48 − 3 + 1 = 46, e il tetto scende con loro.
+// Le miniature non possono passare da `next/image`: sono `data:` URL o URL di
+// storage arbitrarie — i due casi che l'ottimizzatore non gestisce senza
+// dichiarare ogni host. Il tag grezzo è giusto; averlo scritto in tre punti no.
+check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 // 2.310 dal 26/7 (−95): per far entrare le maschere sui livelli e la creazione
 // in blocco — due funzioni nuove, quattro righe di solo montaggio — sono uscite
 // le composizioni QR (`editor-qr-composition.ts`, 99 righe di geometria di

@@ -8,6 +8,156 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-26 — Creative Cockpit, interventi 1 e 2
+
+Marco ha mandato un'analisi completa della Dashboard con mockup e quattro
+interventi in ordine di priorità. Questa release chiude i primi due.
+
+La frase che è la specifica vera di tutto il resto:
+
+> **La dashboard non deve mostrare tutto ciò che l'utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.**
+
+### 1 · Il blocco viola è stato cancellato, non nascosto
+
+`src/app/(dashboard)/hero.tsx` non esiste più. «Che cosa vuoi creare oggi?» era
+gradevole e non accompagnava nessuno: occupava mezza schermata per fare una
+domanda a cui non dava strumenti per rispondere.
+
+Al suo posto `src/app/(dashboard)/cockpit/`, due colonne:
+
+**«Riprendi da dove avevi lasciato»** — anteprima cliccabile dell'ultimo
+progetto, titolo, formato, misure, ultima modifica, pagine, e una **frase** di
+stato. Una frase, non un pallino: «Il progetto è pronto per essere completato»
+dice cosa fare; un badge grigio «bozza» no. Poi una sola azione primaria
+(**Continua a modificare**) e tre secondarie: Anteprima, Duplica, Pubblica.
+
+**«Crea qualcosa di nuovo»** — i tre percorsi (*Crea con l'AI*, *Parti da un
+template*, *Crea un progetto vuoto*) e **sotto** i formati rapidi. Prima la
+dashboard offriva solo la seconda metà della frase di Marco: sei icone di
+formato. Chi non sapeva ancora *come* cominciare doveva scegliere una misura in
+pixel per scoprirlo.
+
+### 2 · Le cose che avrei sbagliato se non le avessi decise adesso
+
+**a) Senza progetti la scheda cambia mestiere.** Una scheda «riprendi» vuota
+sarebbe peggio del blocco viola che sostituisce: a chi si è appena registrato
+mostrerebbe un buco al centro della pagina. Diventa un invito e manda a destra.
+È il caso che rompe tutte le testate di questo tipo, ed è l'ultima verifica del
+test nuovo.
+
+**b) «Pubblica» quando è già pubblico lo DICE**, invece di sparire. Un'azione
+che scompare senza spiegazione sembra un guasto.
+
+**c) L'ora è quella di chi guarda.** Il saluto si calcola nel browser dopo il
+mount: renderizzato sul server, avrei detto «buongiorno» a chi ha le 22, col
+fuso del server. Prima dell'idratazione non si saluta per fascia oraria — meglio
+niente che l'ora di un altro.
+
+**d) La query dell'ultimo progetto NON è una lettura in più.** Usa la stessa
+chiave react-query di `ProjectsSection`, quindi le due richieste si fondono. I
+parametri sono scritti espliciti e uguali proprio per questo: cambiarne uno
+aggiungerebbe in silenzio una lettura per ogni apertura della Dashboard —
+esattamente la voce che ha esaurito la quota Neon il 26/7.
+
+### 3 · La ricerca è uscita dal blocco di creazione
+
+Stava dentro, col segnaposto «Cerca tra i tuoi progetti…»: sembrava servire a
+creare, e invece cercava. Ora è in cima, staccata.
+
+La ricerca dei **formati** (scrivi «biglietto» e compaiono i formati pronti da
+creare) continua a funzionare, e i `data-testid` sono rimasti quelli: sono
+contratto di `test-format-search` e `test-mobile-recovery`. Cambia posto, non
+comportamento.
+
+### 4 · Template sopra Quest, e Quest compressa
+
+L'ordine era: testata → progetti → **Quest** → template. I template arrivavano
+dopo un blocco di gradiente viola alto mezza pagina, cioè quando chi cercava un
+punto di partenza aveva già smesso di cercarlo. Ora: testata → progetti →
+**template** → Quest.
+
+Quest mostra livello, XP, barra e «Vedi missioni». Misurato dal test: **111 px da
+chiusa**.
+
+**Niente è stato buttato.** Sfide della settimana, attestati e Sala dei Trofei
+sono gli stessi, dietro un clic. Comprimere non è tagliare: buttare le sfide
+avrebbe risolto il problema dello spazio creandone uno peggiore.
+
+`test-quest-v2` e `test-dashboard-pages` ora aprono il pannello prima di
+guardarci dentro. **Non è un test aggiustato per far passare il codice**: è il
+flusso che è cambiato. E `test-dashboard-pages` verifica anche il contrario —
+che il pannello esteso **non** sia aperto di suo, cioè proprio la cosa che Marco
+ha segnalato.
+
+### 5 · L'anteprima di sviluppo mostra il prodotto vero
+
+`/dev/dashboard-preview` usava ancora il blocco viola — ed è la pagina su cui
+girano i test della Dashboard. Lasciarlo lì avrebbe tenuto verdi dei test su una
+schermata che non esiste più: la stessa famiglia del difetto di ieri sull'audit
+SEO. Un controllo che guarda il posto sbagliato non è un controllo.
+
+### 6 · Un difetto trovato da un test unitario, prima di qualunque utente
+
+`resumeStateKey` riconosceva il nome predefinito con
+`/^(untitled|senza titolo)/i`. Sbaglia in **tutte e trentadue** le lingue tranne
+l'inglese — e anche in italiano, perché la stringa è «**Progetto** senza titolo»
+e l'ancora `^` non la prende; in tedesco è «Unbenanntes Projekt», che non
+somiglia a nessuno dei due pattern.
+
+Adesso la funzione riceve `t("dash.untitled")` e confronta con quella: l'unico
+modo che non indovina. Il test l'ha bocciata al primo colpo — ed è il tipo di
+difetto che nessun `tsc` e nessun lint può vedere, perché il codice era
+perfettamente valido e semplicemente sbagliato.
+
+### 7 · Il budget ha bloccato la consegna, e ha fatto bene
+
+La miniatura del Cockpit è un `<img>` grezzo — le miniature sono `data:` URL o
+URL di storage arbitrarie, i due casi che `next/image` non gestisce senza
+dichiarare ogni host — quindi una soppressione ESLint in più: **48 su 47**, e
+`npm run check` si è fermato.
+
+Non ho alzato il tetto. Le tre soppressioni identiche (griglia progetti, lista
+progetti, scheda «riprendi») sono diventate **una**, in
+`app/(dashboard)/thumb-img.tsx`: 48 − 3 + 1 = **46**, e il tetto è sceso con
+loro. È la regola del progetto applicata a me: una funzione nuova paga il suo
+posto invece di alzare il numero. Un tetto che si alza e non torna giù smette di
+significare qualcosa.
+
+### Due volte lo stesso falso rosso, e adesso è scritto
+
+`test-roadmap` è diventato rosso due volte oggi, sempre per la stessa ragione:
+avevo cambiato la versione **mentre** staging girava. La build viene fatta
+all'inizio, le suite girano contro quella, e il test confrontava la versione
+nuova con la pagina vecchia. Nessun difetto, due giri di verifiche buttati.
+Adesso sta in `CLAUDE.md`: si scrive prima, poi si lancia.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **581/581** (13 nuovi in
+`tests/cockpit.test.ts`) · **Cockpit 19/19 in browser** · Quest V2 e Dashboard
+multipagina verdi col flusso nuovo · pagine-strumento 47/47 · audit SEO · audit
+runtime 0 vulnerabilità · coerenza roadmap **49/49** · budget rispettati con il
+tetto ESLint **sceso** a 46 · `npm run staging` verde su tutte e otto le suite.
+
+`e2e/test-cockpit.mjs` segue il pulsante primario **fino al progetto giusto**:
+un pulsante che apre l'editor generico sarebbe verde a un controllo sbadato e
+sbagliato per chi lo usa. Ed è lo stesso test che misura l'altezza di Quest da
+chiusa — perché «non deve dominare la pagina» si verifica solo misurandolo.
+
+### Cosa resta dei quattro interventi
+
+| # | Intervento | Stato |
+|---:|---|---|
+| 1 | Testata «riprendi» + tre percorsi | ✅ fatto |
+| 2 | Template sopra Quest, gamification compressa | ✅ fatto |
+| 3 | Card, filtri in due menu, azioni rapide, sidebar espandibile | ⬜ prossimo |
+| 4 | «Da completare», campagne, controllo qualità, barra Ctrl+K | ⬜ |
+
+Dell'intervento 2 resta la parte che **ha bisogno di dati**: «Scelti per te» si
+può fare dai progetti recenti; «Per il tuo brand» e «Continua la tua campagna»
+aspettano il **Brand Kit**, che non esiste — era la spunta falsa trovata ieri — e
+resta il blocco 5 della coda.
+
 ## ✅ RELEASE 2026.07.27-25 — gli strumenti hanno una porta d'ingresso
 
 Punto **14** della coda del 26/7: pagine dedicate a collage, sottotitoli e
@@ -148,9 +298,12 @@ smette di fidarsi anche delle righe giuste.
 In cima c'è il **Creative Cockpit** chiesto da Marco il 27/7 (specifica integrale
 in `ROADMAP.md` → «RICHIESTA NUOVA DI MARCO (27/7)»).
 
+> **Aggiornata dalla release 26:** interventi **1 e 2** del Cockpit chiusi.
+
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| **1** | **Creative Cockpit**: Dashboard riprogettata, nei quattro interventi nell'ordine dato da Marco | Nessuno: interamente nel repository |
+| **1** | **Cockpit, intervento 3**: schede con azioni rapide e titolo modificabile sul posto, dieci filtri raccolti in due menu con barra sticky, sidebar espandibile con badge | Nessuno: interamente nel repository |
+| **1b** | **Cockpit, intervento 4**: «Da completare», campagne, controllo qualità, Ctrl+K (voci 2-4) | Nessuno |
 | 2 | Controllo qualità del progetto con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso |
 | 3 | Barra comandi Ctrl+K che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già |
 | 4 | Pacchetti campagna multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |

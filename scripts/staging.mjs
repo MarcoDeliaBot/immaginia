@@ -42,6 +42,10 @@ const SUITES = [
   // pulsante fino dentro l'editor e guarda che il pannello richiesto sia
   // davvero aperto — un link che porta a un editor vuoto risponderebbe 200.
   "test:e2e:tool-pages",
+  // Creative Cockpit (27/7): la testata riprogettata. Verifica che il pulsante
+  // primario apra QUEL progetto, che i tre percorsi esistano, e il caso che
+  // rompe ogni testata «riprendi» — un utente che non ha ancora progetti.
+  "test:e2e:cockpit",
   // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
   // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
   "test:seo",

@@ -136,6 +136,12 @@ Environment Variables**, non su GitHub.
   descrizione, senza canonical e fuori dai motori. Quando aggiungi una rotta
   pubblica, **aggiungila alla sitemap nello stesso commit**; quando ti fidi di un
   gate, rileggi l'elenco a cui è puntato. Averne uno non basta.
+- **Non toccare i file mentre `npm run staging` gira** (sbagliato due volte il
+  27/7): la build viene fatta all'inizio, le suite girano contro quella. Se nel
+  frattempo cambi la versione in `e2e/test-roadmap.mjs` o in
+  `roadmap/page.tsx`, il test confronta la versione NUOVA con la pagina VECCHIA
+  e diventa rosso senza che ci sia alcun difetto. Vale per ogni file che una
+  suite legge: scrivi prima, poi lancia.
 - **`waitForSelector` come attesa di navigazione è una trappola**: se il
   selettore esiste già sulla pagina di partenza torna subito, e le asserzioni
   guardano la pagina vecchia (falso rosso preso il 27/7 con `h1`). Per una

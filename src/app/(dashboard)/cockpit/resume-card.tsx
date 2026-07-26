@@ -1,0 +1,266 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// «RIPRENDI DA DOVE AVEVI LASCIATO» (Creative Cockpit, intervento 1 — Marco 27/7).
+//
+// La scheda grande della colonna principale. Prende il posto del blocco viola
+// «Che cosa vuoi creare oggi?», che era gradevole e non accompagnava nessuno.
+//
+// La regola che regge tutta la riprogettazione, parole di Marco:
+// «La dashboard non deve mostrare tutto ciò che l'utente ha fatto. Deve
+// suggerirgli la cosa migliore da fare adesso.»
+//
+// Due scelte che vengono da errori già pagati altrove:
+//
+// · **Senza progetti questa scheda cambia mestiere.** Una scheda «riprendi»
+//   vuota sarebbe peggio del blocco viola che sostituisce: a chi si è appena
+//   registrato mostrerebbe un buco. Diventa un invito, e manda a destra.
+// · **Lo stato del lavoro è una frase, non un pallino.** «Il progetto è pronto
+//   per essere completato» dice cosa fare; un badge grigio «bozza» no.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useRouter } from "next/navigation";
+import {
+  ArrowRight,
+  Copy,
+  Eye,
+  Globe,
+  Loader2,
+  Pencil,
+  Sparkles,
+} from "lucide-react";
+
+import { useI18n } from "@/lib/i18n";
+import { projectKind, type ProjectItem } from "../projects-view";
+import { ThumbImg } from "../thumb-img";
+
+interface ResumeCardProps {
+  project: ProjectItem | null;
+  loading?: boolean;
+  onDuplicate: (id: string) => void;
+  onPublish: (id: string) => void;
+  duplicating?: boolean;
+  publishing?: boolean;
+}
+
+/** Saluto per fascia oraria. L'ora è quella di CHI GUARDA, non del server. */
+export const greetingKey = (hour: number) =>
+  hour < 12
+    ? "cockpit.greet.morning"
+    : hour < 18
+      ? "cockpit.greet.afternoon"
+      : "cockpit.greet.evening";
+
+/**
+ * La frase di stato. L'ordine conta: «pubblico» vince perché il lavoro è già
+ * fuori, e «senza nome» viene prima di «pronto per essere completato» perché è
+ * l'unico dei tre che chiede un'azione precisa.
+ *
+ * `untitledLabel` è `t("dash.untitled")`, e va passata: il nome predefinito è
+ * **tradotto** — «Progetto senza titolo», «Untitled project», «Unbenanntes
+ * Projekt». La prima versione di questa funzione lo indovinava con
+ * `/^(untitled|senza titolo)/i`, che sbagliava su tutte e trentadue le lingue
+ * tranne l'inglese (e anche in italiano, perché la stringa comincia con
+ * «Progetto»). L'ha bocciata il test unitario, non un utente.
+ */
+export const resumeStateKey = (project: ProjectItem, untitledLabel?: string) => {
+  if (project.isPublic) return "cockpit.resume.state.public";
+  const name = project.name?.trim() ?? "";
+  const isUntitled =
+    !name ||
+    (untitledLabel ? name.toLowerCase() === untitledLabel.trim().toLowerCase() : false);
+  return isUntitled ? "cockpit.resume.state.untitled" : "cockpit.resume.state.draft";
+};
+
+export const ResumeCard = ({
+  project,
+  loading,
+  onDuplicate,
+  onPublish,
+  duplicating,
+  publishing,
+}: ResumeCardProps) => {
+  const { t, lang } = useI18n();
+  const router = useRouter();
+
+  if (loading) {
+    return (
+      <div
+        data-testid="cockpit-resume-skeleton"
+        className="min-h-[264px] animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
+      >
+        <div className="h-5 w-56 rounded bg-slate-100" />
+        <div className="mt-5 flex gap-5">
+          <div className="h-32 w-40 rounded-xl bg-slate-100" />
+          <div className="flex-1 space-y-3 pt-2">
+            <div className="h-4 w-2/3 rounded bg-slate-100" />
+            <div className="h-4 w-1/2 rounded bg-slate-100" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ── Nessun progetto: la scheda diventa un invito ─────────────────────────
+  if (!project) {
+    return (
+      <div
+        data-testid="cockpit-resume-empty"
+        className="flex min-h-[264px] flex-col justify-center rounded-2xl border border-slate-200 bg-white p-7"
+      >
+        <span className="flex size-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+          <Sparkles className="size-6" />
+        </span>
+        <h2 className="mt-4 text-[21px] font-bold text-slate-900">
+          {t("cockpit.empty.title")}
+        </h2>
+        <p className="mt-2 max-w-md text-[15px] leading-7 text-slate-600">
+          {t("cockpit.empty.body")}
+        </p>
+      </div>
+    );
+  }
+
+  const kind = projectKind(project.width, project.height);
+  const edited = new Date(project.updatedAt).toLocaleString(lang || "it", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  return (
+    <section
+      data-testid="cockpit-resume"
+      className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
+    >
+      <h2 className="text-[15px] font-bold uppercase tracking-wide text-violet-700">
+        {t("cockpit.resume.title")}
+      </h2>
+
+      <div className="mt-5 flex flex-col gap-5 sm:flex-row">
+        {/* Anteprima. Cliccabile: è la cosa più grande della scheda, e non
+            potersi cliccare è la delusione che si prova subito. */}
+        <button
+          type="button"
+          data-testid="cockpit-resume-thumb"
+          onClick={() => router.push(`/editor/${project.id}`)}
+          aria-label={t("cockpit.resume.continue")}
+          className="group relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 sm:w-48"
+        >
+          {project.thumbnailUrl ? (
+            <ThumbImg
+              src={project.thumbnailUrl}
+              alt={project.name}
+              className="max-h-[88%] max-w-[88%] rounded-sm border border-slate-200/70 object-contain shadow-sm transition-transform duration-200 group-hover:scale-[1.04]"
+              style={{ aspectRatio: `${project.width} / ${project.height}` }}
+            />
+          ) : (
+            <span
+              className="flex flex-col items-center justify-center gap-1 rounded-sm border border-violet-200/60 bg-gradient-to-br from-violet-50 to-fuchsia-50 text-violet-400 shadow-sm"
+              style={{
+                aspectRatio: `${project.width} / ${project.height}`,
+                ...(project.width >= project.height
+                  ? { width: "78%" }
+                  : { height: "84%" }),
+              }}
+            >
+              <Sparkles className="size-6" />
+            </span>
+          )}
+        </button>
+
+        <div className="min-w-0 flex-1">
+          <h3
+            data-testid="cockpit-resume-name"
+            className="truncate text-[22px] font-bold leading-tight text-slate-900"
+          >
+            {project.name?.trim() || t("dash.untitled")}
+          </h3>
+
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-slate-600">
+            {kind && <span className="font-semibold text-slate-700">{t(kind)}</span>}
+            {kind && <span aria-hidden>·</span>}
+            <span className="tabular-nums">
+              {project.width} × {project.height} px
+            </span>
+            <span aria-hidden>·</span>
+            <span>{edited}</span>
+          </p>
+
+          {(project.pagesCount ?? 1) > 1 && (
+            <p className="mt-1 text-[15px] text-slate-600">
+              {t("dash.card.pages", { n: project.pagesCount! })}
+            </p>
+          )}
+
+          <p
+            data-testid="cockpit-resume-state"
+            className="mt-3 flex items-center gap-2 text-[15px] font-medium text-slate-700"
+          >
+            {project.isPublic && <Globe className="size-4 shrink-0 text-emerald-600" />}
+            {t(resumeStateKey(project, t("dash.untitled")))}
+          </p>
+        </div>
+      </div>
+
+      {/* Un'azione primaria sola, e un colore dominante solo — punto 12 di
+          Marco: «evidenziare il pulsante principale con un solo colore». */}
+      <div className="mt-6 flex flex-col gap-3">
+        <button
+          type="button"
+          data-testid="cockpit-resume-continue"
+          onClick={() => router.push(`/editor/${project.id}`)}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-600 text-[16px] font-bold text-white transition hover:bg-violet-500"
+        >
+          <Pencil className="size-4" />
+          {t("cockpit.resume.continue")}
+          <ArrowRight className="size-4" />
+        </button>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <a
+            href={`/d/${project.id}`}
+            data-testid="cockpit-resume-preview"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50"
+          >
+            <Eye className="size-4" />
+            {t("cockpit.resume.preview")}
+          </a>
+          <button
+            type="button"
+            data-testid="cockpit-resume-duplicate"
+            disabled={duplicating}
+            onClick={() => onDuplicate(project.id)}
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+          >
+            {duplicating ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <Copy className="size-4" />
+            )}
+            {t("cockpit.resume.duplicate")}
+          </button>
+          {/* Già pubblico: il pulsante lo DICE invece di sparire. Un'azione che
+              scompare senza spiegazione sembra un guasto. */}
+          <button
+            type="button"
+            data-testid="cockpit-resume-publish"
+            disabled={publishing || Boolean(project.isPublic)}
+            onClick={() => onPublish(project.id)}
+            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+          >
+            {publishing ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <Globe className="size-4" />
+            )}
+            {project.isPublic
+              ? t("cockpit.resume.published")
+              : t("cockpit.resume.publish")}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};

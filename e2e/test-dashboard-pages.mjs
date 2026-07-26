@@ -65,9 +65,24 @@ await page.locator('[data-testid="quest-panel"]').waitFor({
   state: "visible",
   timeout: 10_000,
 });
+// Cockpit (27/7): la scheda compatta è quello che si vede sempre, e gli XP
+// devono starci DENTRO — se restassero solo nel dettaglio chiuso, la scheda
+// direbbe «Immaginia Quest» e nient'altro.
 check(
-  (await page.locator('[data-testid="quest-panel"]').textContent())?.includes("120 XP"),
-  "Immaginia Quest mostra livello, XP, percorsi e prossimo traguardo verificabile",
+  (await page.locator('[data-testid="quest-compact"]').textContent())?.includes("120 XP"),
+  "la scheda compatta di Quest mostra livello e XP senza aprire niente",
+);
+// Il pannello grande NON è aperto di suo: era il difetto segnalato da Marco —
+// «sembra quasi una seconda homepage dentro la dashboard».
+check(
+  (await page.locator('[data-testid="quest-details"]').count()) === 0,
+  "il pannello esteso di Quest non occupa la pagina finché non lo chiedi",
+);
+await page.click('[data-testid="quest-toggle"]');
+await page.waitForSelector('[data-testid="quest-details"]', { timeout: 10_000 });
+check(
+  (await page.locator('[data-testid="quest-details"]').textContent())?.includes("120 XP"),
+  "aprendolo, percorsi e prossimo traguardo sono ancora tutti lì",
 );
 check(
   /8/.test((await card.locator('[data-testid="pages-badge"]').textContent()) || ""),

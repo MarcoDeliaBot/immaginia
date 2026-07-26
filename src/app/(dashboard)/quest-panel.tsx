@@ -63,10 +63,33 @@ const PATH_ICONS = {
   work: BriefcaseBusiness,
 } satisfies Record<QuestPath, typeof Palette>;
 
+// ─────────────────────────────────────────────────────────────────────────────
+// COMPRESSO IL 27/7 (Creative Cockpit, intervento 2 — Marco).
+//
+// > «Il blocco gamification è enorme, molto saturo e interrompe completamente
+// > il flusso tra progetti e template. Visivamente sembra quasi una seconda
+// > homepage dentro la dashboard. […] La gamification deve sostenere
+// > l'esperienza, non dominare la pagina.»
+//
+// Aveva ragione: erano oltre 180 righe di gradiente viola fra i progetti e i
+// template, sempre tutte aperte.
+//
+// Adesso di suo mostra una scheda sola — livello, XP, barra, «Vedi missioni» —
+// e il resto si apre su richiesta. **Niente è stato rimosso**: sfide,
+// attestati e Sala dei Trofei sono gli stessi di prima, dietro un clic.
+// Comprimere non è tagliare: se avessi buttato le sfide avrei risolto il
+// problema dello spazio creando quello di una funzione sparita.
+//
+// Conseguenza dichiarata: `test-quest-v2` e `test-dashboard-pages` ora aprono
+// il pannello prima di guardarci dentro. Non è un test aggiustato per far
+// passare il codice — è il flusso che è cambiato, e il test lo segue.
+// ─────────────────────────────────────────────────────────────────────────────
+
 export const QuestPanel = () => {
   const { t } = useI18n();
   const [data, setData] = useState<QuestPayload | null>(null);
   const [failed, setFailed] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -91,9 +114,9 @@ export const QuestPanel = () => {
     return (
       <section
         aria-label={t("quest.title")}
-        className="flex min-h-40 items-center justify-center rounded-3xl border bg-white"
+        className="flex min-h-20 items-center justify-center rounded-2xl border bg-white"
       >
-        <LoaderCircle className="size-7 animate-spin text-violet-500" />
+        <LoaderCircle className="size-6 animate-spin text-violet-500" />
       </section>
     );
   }
@@ -115,8 +138,53 @@ export const QuestPanel = () => {
   return (
     <section
       data-testid="quest-panel"
-      className="overflow-hidden rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-950 via-violet-800 to-fuchsia-700 text-white shadow-sm"
+      className="overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-sm"
     >
+      {/* ── La scheda compatta: quello che si vede sempre ──────────────────── */}
+      <div
+        data-testid="quest-compact"
+        className="flex flex-wrap items-center gap-4 p-5 sm:gap-6"
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-600">
+          <Sparkles className="size-5" />
+        </span>
+
+        <div className="min-w-[180px] flex-1">
+          <p className="text-[16px] font-bold text-slate-900">
+            {t("quest.title")} —{" "}
+            <span className="text-violet-700">
+              {t(quest.level.name as TranslationKey)}
+            </span>
+          </p>
+          <p className="mt-0.5 text-[14px] tabular-nums text-slate-600">
+            {t("quest.compact.summary", {
+              xp: quest.xp,
+              trophies: trophies.length,
+              total: quest.achievements.length,
+            })}
+          </p>
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100">
+            <div
+              className="h-full rounded-full bg-violet-500 transition-all"
+              style={{ width: `${nextLevelProgress}%` }}
+            />
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-testid="quest-toggle"
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+          className="h-11 shrink-0 rounded-xl border border-slate-200 px-5 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          {open ? t("quest.compact.close") : t("quest.compact.open")}
+        </button>
+      </div>
+
+      {/* ── Tutto il resto, invariato, dietro un clic ──────────────────────── */}
+      {!open ? null : (
+      <div data-testid="quest-details" className="border-t border-slate-200 bg-gradient-to-br from-violet-950 via-violet-800 to-fuchsia-700 text-white">
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
@@ -297,6 +365,8 @@ export const QuestPanel = () => {
           ))}
         </div>
       </details>
+      </div>
+      )}
     </section>
   );
 };

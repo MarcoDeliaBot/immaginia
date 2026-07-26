@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-25";
+const ROADMAP_VERSION = "2026.07.27-26";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,12 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-26
+  "La schermata iniziale adesso ti propone di riprendere l'ultimo progetto, con l'anteprima e un pulsante solo: prima ti chiedeva «che cosa vuoi creare oggi?» e ti lasciava scegliere una misura in pixel per scoprirlo",
+  "Tre percorsi chiari per cominciare — con l'AI, da un template, da un foglio vuoto — messi PRIMA dei formati. I formati rapidi ci sono ancora, sotto",
+  "I template sono saliti sopra Immaginia Quest: prima arrivavano dopo un blocco alto mezza pagina, cioe' quando avevi smesso di cercarli",
+  "Immaginia Quest e' diventata una scheda: livello, XP e «vedi missioni». Sfide, attestati e Sala dei Trofei sono tutti ancora li', dietro un clic — non e' stato tolto niente",
+  "La barra di ricerca e' uscita dal blocco di creazione, dov'era ambigua: sembrava servire a creare e invece cercava",
   // Release 2026.07.27-25
   "Collage, diagrammi e sottotitoli hanno una pagina tutta loro, e il pulsante apre l'editor con lo strumento GIA' APERTO. Prima il collage era dentro il pannello «Cornici»: c'era, ma bisognava sapere dove guardare",
   "Si prova senza registrarsi: quel pulsante porta alla demo, non alla pagina di iscrizione",
@@ -175,8 +181,8 @@ const delivered = [
 const autonomous = [
   // In cima dal 27/7: la Dashboard riprogettata chiesta da Marco. Sta qui e non
   // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
-  // né dati maturati nel tempo.
-  "La schermata iniziale riprogettata: l'ultimo progetto in evidenza con «riprendi da dove avevi lasciato», tre percorsi chiari per cominciare, e la gamification ridotta a una scheda invece di mezza pagina",
+  // né dati maturati nel tempo. Le prime due voci sono state consegnate nella
+  // release 26 e sono passate in `delivered`: quello che resta è il seguito.
   "Una sezione «da completare» che dice cosa manca: un progetto pubblico senza la versione Storia, tre progetti senza titolo, un numero di telefono troppo vicino al bordo",
   "Schede dei progetti con anteprima piu' grande, titolo modificabile sul posto e le azioni frequenti sotto il mouse invece che dentro un menu",
   "Barra laterale che si apre con le parole accanto alle icone, invece di chiedere di ricordarsele",

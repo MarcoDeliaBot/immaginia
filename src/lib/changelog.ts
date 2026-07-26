@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-26",
+    date: "2026-07-27",
+    title: "La schermata iniziale ti propone da dove ripartire",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "La schermata iniziale ti propone di riprendere l'ultimo progetto, con l'anteprima e un pulsante solo. Prima ti chiedeva «che cosa vuoi creare oggi?» e ti lasciava scegliere una misura in pixel per scoprirlo.",
+      },
+      {
+        kind: "nuovo",
+        text: "Tre percorsi chiari per cominciare — con l'AI, da un template, da un foglio vuoto — messi prima dei formati. I formati rapidi ci sono ancora, appena sotto.",
+      },
+      {
+        kind: "migliorato",
+        text: "I template sono saliti sopra Immaginia Quest: prima arrivavano dopo un blocco alto mezza pagina.",
+      },
+      {
+        kind: "migliorato",
+        text: "Immaginia Quest e' diventata una scheda compatta con «vedi missioni». Sfide, attestati e Sala dei Trofei sono tutti ancora li', dietro un clic: non e' stato tolto niente.",
+      },
+      {
+        kind: "corretto",
+        text: "La barra di ricerca e' uscita dal blocco di creazione, dov'era ambigua: sembrava servire a creare e invece cercava.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-25",
     date: "2026-07-27",
     title: "Collage, diagrammi e sottotitoli hanno una pagina loro",
