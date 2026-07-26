@@ -200,6 +200,13 @@ la geometria che si eredita e la transazione con un solo annulla.
 `use-editor.ts` 2.686 → **2.447**; `as any` 265 → **238**, perché il blocco è
 uscito tipizzato e non solo spostato.
 
+**5 · Notifiche in-app per team.** Due tipi nuovi (`project_invite`,
+`project_stage`) sulla campanella esistente. Il perché: **email e campanella
+raggiungono due persone diverse nello stesso momento** — chi lavora adesso vede
+il pallino, chi torna domani trova l'email. Un passaggio in revisione accade
+proprio mentre l'altro non sta guardando. `meta` porta nome progetto e colonna
+d'arrivo; il clic va a `/board`, dove si agisce. Chiavi in 32 dizionari.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:

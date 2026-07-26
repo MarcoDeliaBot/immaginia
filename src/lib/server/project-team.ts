@@ -263,10 +263,10 @@ export const getProjectName = async (projectId: string): Promise<string> => {
 export const getStageRecipients = async (
   projectId: string,
   actorId: string,
-): Promise<{ name: string; email: string }[]> => {
+): Promise<{ id: string; name: string; email: string }[]> => {
   try {
     const result = await db.execute(sql`
-      SELECT DISTINCT u."name", u."email"
+      SELECT DISTINCT u."id", u."name", u."email"
       FROM "user" u
       WHERE u."id" IN (
         SELECT "userId" FROM "project" WHERE "id" = ${projectId}
@@ -278,6 +278,10 @@ export const getStageRecipients = async (
       LIMIT 20
     `);
     return rowsOf(result).map((row) => ({
+      // `id` serve alla notifica in-app (26/7): l'email avvisa chi guarda la
+      // casella, la campanella chi sta già lavorando. Sono due persone diverse
+      // nello stesso momento della giornata.
+      id: String(row.id),
       name: String(row.name ?? row.email),
       email: String(row.email),
     }));

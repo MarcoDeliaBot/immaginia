@@ -10,7 +10,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Heart, LifeBuoy, MessageCircle, UserPlus, Users, Check } from "lucide-react";
+import {
+  ArrowRightLeft,
+  Bell,
+  Check,
+  FolderPlus,
+  Heart,
+  LifeBuoy,
+  MessageCircle,
+  UserPlus,
+  Users,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -31,6 +41,10 @@ const ICON: Record<NotifType, typeof Bell> = {
   friend_request: Users,
   friend_accept: Check,
   support_reply: LifeBuoy,
+  // Team (26/7): un'icona diversa per «ti hanno invitato» e «qualcosa si è
+  // mosso», così si distinguono senza leggere.
+  project_invite: FolderPlus,
+  project_stage: ArrowRightLeft,
 };
 const ICON_COLOR: Record<NotifType, string> = {
   follow: "text-sky-500",
@@ -39,6 +53,8 @@ const ICON_COLOR: Record<NotifType, string> = {
   friend_request: "text-amber-500",
   friend_accept: "text-emerald-500",
   support_reply: "text-primary",
+  project_invite: "text-fuchsia-500",
+  project_stage: "text-cyan-500",
 };
 
 export const NotificationBell = () => {
@@ -116,6 +132,13 @@ export const NotificationBell = () => {
           return t("notif.friend_accept", { name });
         case "support_reply":
           return t("notif.support_reply", { title });
+        // Team (26/7): `meta` porta il nome del progetto e, per il passaggio
+        // di stato, la colonna d'arrivo. Un avviso che dice solo «un progetto
+        // è cambiato» costringe ad aprire la bacheca per sapere quale.
+        case "project_invite":
+          return t("notif.project_invite", { name, title });
+        case "project_stage":
+          return t("notif.project_stage", { name, title });
         default:
           return name;
       }

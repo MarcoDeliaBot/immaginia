@@ -877,6 +877,21 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 > **2.686 → 2.447**; `as any` **265 → 238**, perché il blocco è uscito
 > **tipizzato** e non solo spostato. Entrambi i tetti abbassati al valore esatto.
 >
+> **Punto 5 chiuso il 26/7 — notifiche in-app.** Due tipi nuovi
+> (`project_invite`, `project_stage`) innestati sulla campanella che c'era già:
+> nessuna infrastruttura nuova, solo due punti in cui `notify()` non veniva
+> chiamato.
+>
+> Il perché: **l'email e la campanella raggiungono due persone diverse nello
+> stesso momento.** Chi sta lavorando adesso vede il pallino rosso; chi tornerà
+> domani trova l'email. Mandarne uno solo lascia scoperta metà delle persone —
+> e un passaggio in revisione accade proprio mentre l'altro non sta guardando.
+>
+> `meta` porta il nome del progetto e la colonna d'arrivo: un avviso che dice
+> «un progetto è cambiato» costringe ad aprire la bacheca per sapere quale. Il
+> clic porta a `/board`, che è il posto da cui si agisce — al profilo di chi ti
+> ha invitato non si fa niente. Chiavi in tutti e 32 i dizionari.
+>
 > **Analisi della concorrenza pronta e NON in roadmap:**
 > `docs/ANALISI-CONCORRENZA-2026-07.md`. Nove voci con costo e confine,
 > verificate nel codice prima di dichiararle mancanti. Aspetta la decisione di
@@ -889,7 +904,7 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 | 2 | ~~Inviti al team per chi non ha ancora un account~~ **fatto il 26/7** | — |
 | 3 | ~~Settimo split e riduzione degli `as any`~~ **fatto il 26/7** | — |
 | 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
-| 5 | Notifica in-app (non solo email) per invito e passaggio di stato, con la campanella già esistente | Nessuno |
+| 5 | ~~Notifica in-app per invito e passaggio di stato~~ **fatto il 26/7** | — |
 | 6 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
 | 7 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
 | 8 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |

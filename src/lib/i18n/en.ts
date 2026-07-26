@@ -1564,6 +1564,8 @@ export const en = {
   "collage.fillAllHint": "Choose them all at once: they go into the empty cells in reading order, top-left first.",
   "collage.filled": "{n} photos placed.",
   "collage.noEmpty": "No empty cells: add a collage first, or free one up.",
+  "notif.project_invite": "{name} invited you to the project “{title}”",
+  "notif.project_stage": "{name} moved “{title}”",
 } as const;
 
 export type TranslationKey = keyof typeof en;

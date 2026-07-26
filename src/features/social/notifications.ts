@@ -8,7 +8,9 @@ export type NotifType =
   | "comment"
   | "friend_request"
   | "friend_accept"
-  | "support_reply";
+  | "support_reply"
+  | "project_invite"
+  | "project_stage";
 
 export interface Notification {
   id: string;
@@ -62,6 +64,12 @@ export function notifLink(n: Notification): string {
   }
   if (n.type === "like" || n.type === "comment") {
     return n.targetId ? `/d/${n.targetId}` : "/gallery";
+  }
+  // Team (26/7): un avviso di progetto porta alla bacheca, che è il posto da
+  // cui si agisce. Portare al profilo di chi ti ha invitato sarebbe corretto e
+  // inutile: da lì non si fa niente.
+  if (n.type === "project_invite" || n.type === "project_stage") {
+    return "/board";
   }
   return n.actorHandle ? `/u/${n.actorHandle}` : "/gallery";
 }

@@ -1565,4 +1565,6 @@ export const de: Record<TranslationKey, string> = {
   "collage.fillAllHint": "Wähle sie alle auf einmal: Sie füllen die leeren Zellen in Leserichtung, oben links zuerst.",
   "collage.filled": "{n} Fotos eingefügt.",
   "collage.noEmpty": "Keine leeren Zellen: füge zuerst eine Collage hinzu oder mache eine frei.",
+  "notif.project_invite": "{name} hat dich zum Projekt „{title}“ eingeladen",
+  "notif.project_stage": "{name} hat „{title}“ verschoben",
 };

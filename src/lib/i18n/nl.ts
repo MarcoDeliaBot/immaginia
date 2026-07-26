@@ -1565,4 +1565,6 @@ export const nl: Record<TranslationKey, string> = {
   "collage.fillAllHint": "Kies ze allemaal tegelijk: ze vullen de lege cellen in leesvolgorde.",
   "collage.filled": "{n} foto's geplaatst.",
   "collage.noEmpty": "Geen lege cellen: voeg eerst een collage toe of maak er een vrij.",
+  "notif.project_invite": "{name} heeft je uitgenodigd voor het project “{title}”",
+  "notif.project_stage": "{name} heeft “{title}” verplaatst",
 };

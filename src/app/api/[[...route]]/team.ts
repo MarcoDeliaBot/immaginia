@@ -15,9 +15,11 @@ import { zValidator } from "@hono/zod-validator";
 import { db } from "@/db/drizzle";
 import { logActivity } from "@/lib/activity";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { notify } from "@/lib/server/social-graph";
 import {
   PROJECT_ROLES,
   PROJECT_STAGES,
+  STAGE_LABELS,
   can,
   canChangeRole,
   canMoveStage,
@@ -113,6 +115,16 @@ const app = new Hono()
           ]);
           const origin = new URL(c.req.url).origin;
           for (const person of recipients) {
+            // Due canali, per due momenti diversi: la campanella raggiunge chi
+            // sta già lavorando adesso, l'email chi tornerà domani. Mandarne
+            // uno solo lascia scoperta metà delle persone.
+            await notify({
+              userId: person.id,
+              type: "project_stage",
+              actorId: me,
+              targetId: projectId,
+              meta: `${name} → ${STAGE_LABELS[stage]}`,
+            });
             await sendStageEmail({
               to: person.email,
               projectName: name,
@@ -232,6 +244,19 @@ const app = new Hono()
         return c.json({ ok: false, error: "Tabella non ancora migrata." }, 503);
       }
       await logActivity(me, "project.member", projectId, role);
+
+      // Campanella (26/7, punto 5): chi ha già un account probabilmente è
+      // dentro Immaginia adesso. L'email la leggerà stasera; l'avviso in-app
+      // lo vede subito, e da lì raggiunge la bacheca in un clic.
+      void (async () => {
+        await notify({
+          userId: invited,
+          type: "project_invite",
+          actorId: me,
+          targetId: projectId,
+          meta: await getProjectName(projectId),
+        });
+      })();
 
       // Email di invito (26/7): se non parte, l'invito resta comunque
       // registrato e la persona lo vede entrando. L'email avvisa, non è il

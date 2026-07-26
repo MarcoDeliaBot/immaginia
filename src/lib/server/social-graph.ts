@@ -55,7 +55,12 @@ export type NotificationKind =
   | "like"
   | "comment"
   | "friend_request"
-  | "friend_accept";
+  | "friend_accept"
+  // Lavoro di squadra (26/7, punto 5 della coda). L'email c'era già, ma
+  // un'email si legge domani e a volte finisce nello spam: chi collabora su un
+  // progetto deve trovare l'avviso **dove sta lavorando**, non solo in casella.
+  | "project_invite"
+  | "project_stage";
 
 const NEUTRAL_SAFETY: SocialSafety = {
   blockedByMe: false,
