@@ -1567,4 +1567,8 @@ export const it: Record<TranslationKey, string> = {
   "collage.noEmpty": "Nessuna cella vuota: aggiungi prima un collage, o liberane una.",
   "notif.project_invite": "{name} ti ha invitato al progetto «{title}»",
   "notif.project_stage": "{name} ha spostato «{title}»",
+  "navbar.download.webp": "WebP",
+  "navbar.download.webp.desc": "Stessa qualità, circa il 30% di peso in meno: è il formato che i siti vogliono",
+  "navbar.download.webp.unsupported": "Questo browser non sa creare file WebP. Usa PNG o JPG.",
+  "toolbar.blend": "Fusione col livello sotto",
 };

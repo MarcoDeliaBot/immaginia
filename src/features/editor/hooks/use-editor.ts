@@ -98,6 +98,7 @@ import { createLayerImporters } from "@/features/editor/utils/editor-layer-impor
 import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
+import { createBlendTools } from "@/features/editor/utils/editor-blend";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
@@ -372,14 +373,11 @@ const buildEditor = ({
 
   // Funzioni di export estratte in utils/editor-exporters.ts (Marco 23/7).
   // Definite qui, dopo getWorkspace, con le dipendenze esplicite iniettate.
-  const {
-    savePng,
-    saveSvg,
-    savePngTransparent,
-    saveJpg,
-    savePdf,
-    savePptx,
-  } = createExporters({
+  // Si tiene l'oggetto intero e lo si monta con lo spread più sotto, invece di
+  // elencare ogni funzione due volte (qui e nell'Editor). Aggiungere un formato
+  // — il WebP del 26/7 — costava due righe di sola impalcatura in un file col
+  // tetto: così ne costa zero, e il tetto scende invece di salire.
+  const exporters = createExporters({
     canvas,
     getWorkspace,
     autoZoom,
@@ -688,11 +686,7 @@ const buildEditor = ({
         0,
       ),
     }),
-    savePng,
-    saveJpg,
-    saveSvg,
-    savePdf,
-    savePptx,
+    ...exporters,
     getPresentationImages,
     getThumbnail,
     setImageAsBackground,
@@ -979,7 +973,6 @@ const buildEditor = ({
       canvas.requestRenderAll();
     },
     getTextCurve: () => readCurve(selectedObjects[0]),
-    savePngTransparent,
     // ── Grafici (#62): gruppo di forme vere, separabile e colorabile ──
     addChart: async (type: ChartType, data: ChartData) => {
       const { buildChart } = await import("@/features/editor/utils/charts");
@@ -1724,6 +1717,7 @@ const buildEditor = ({
       });
       canvas.renderAll();
     },
+    ...createBlendTools({ canvas, save }),
     bringForward: () => {
       canvas.getActiveObjects().forEach((object) => {
         canvas.bringForward(object);

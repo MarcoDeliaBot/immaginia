@@ -376,6 +376,8 @@ export interface Editor {
   getHistoryStats: () => { length: number; index: number; characters: number };
   savePng: (filename?: string) => void;
   saveJpg: (filename?: string) => void;
+  /** WebP: ~30% di peso in meno. `false` se il browser non lo produce. */
+  saveWebp: (filename?: string) => boolean;
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
@@ -543,6 +545,13 @@ export interface Editor {
   addNote: (text: string, at?: { x: number; y: number }) => void;
   getActiveOpacity: () => number;
   changeOpacity: (value: number) => void;
+  /** Come il livello si mescola con quello sotto: vedi `utils/blend-modes.ts`. */
+  changeBlendMode: (value: string) => void;
+  getActiveBlendMode: () => string;
+  /** Avviso quando il PSD importato porta una fusione che non offriamo. */
+  getActiveBlendNotice: () => string;
+  /** Il colore pieno dietro un oggetto, o `null` se sotto c'è una foto. */
+  getBackgroundUnder: (target: fabric.Object) => string | null;
   bringForward: () => void;
   sendBackwards: () => void;
   bringToFront: () => void;

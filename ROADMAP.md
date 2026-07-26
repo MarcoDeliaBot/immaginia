@@ -933,9 +933,44 @@ erano diversi.
 
 | # | Voce | Costo | Perché per prima |
 |---|---|---|---|
-| **B3** | **Export WebP** | ~1 ora | Il canvas del browser lo produce nativamente: −30% di peso a parità di qualità. Lo elencano tutti, noi facciamo solo PNG/JPG/PDF/SVG |
-| **A3** | **Blend mode nell'editor** | ½ giornata | Fabric le supporta già e le **leggiamo** dal PSD: manca solo esporle. Miglior rapporto costo/resa dell'intera analisi |
-| **B5** | **Verifica contrasto sui design dell'utente** | ½ giornata | Verifichiamo l'accessibilità del *nostro sito* a ogni release, non quella di ciò che l'utente crea |
+| **B3** | ~~Export WebP~~ **fatto il 26/7** | — | — |
+| **A3** | ~~Blend mode nell'editor~~ **fatto il 26/7** | — | — |
+| **B5** | ~~Verifica contrasto sui design~~ **fatto il 26/7** | — | — |
+
+> ### ✅ Pacchetto da una giornata — chiuso il 26/7
+>
+> **B3 · WebP.** E nel farlo è saltato fuori un difetto vero: `generateSaveOptions`
+> aveva `format: "png"` **fisso**, quindi «Salva JPG» scaricava un **PNG chiamato
+> `.jpg`** — file tre-cinque volte più pesanti del dovuto e rifiutati da chi legge
+> l'intestazione invece dell'estensione. Il motivo è che `jpg` non esiste come
+> tipo MIME: si scrive `jpeg`, e un canvas a cui si chiede «image/jpg» non dà
+> errore, dà silenziosamente un PNG. Ora i formati sono una tabella sola con il
+> nome MIME e la qualità giusti. Il WebP controlla il tipo del data URL prima di
+> scaricare: se il browser non lo sapesse produrre lo **diciamo**, invece di
+> ripetere lo stesso errore.
+>
+> **A3 · Fusione fra livelli.** `blend-modes.ts` (puro, 10 test) tiene le otto
+> modalità che si usano davvero — il canvas ne offre 26, comprese cose che
+> servono ai programmatori e a nessun altro — ognuna col **nome in italiano e
+> una riga che dice a cosa serve**, non cosa fa: «Moltiplica» da solo non
+> significa niente per chi non viene da Photoshop, ed è il nostro pubblico.
+> Se un PSD porta una fusione che non offriamo, il valore **non si tocca** e si
+> avvisa: cambiare in silenzio l'aspetto del file di qualcun altro è peggio che
+> ammettere di non avere quella voce.
+>
+> **B5 · Leggibilità.** `contrast-check.ts` (puro, 14 test) applica le soglie
+> WCAG vere — 4,5 per il testo normale, 3 per quello grande (24px, o 19 in
+> grassetto) — e **quando il testo sta sopra una foto tace**: su mille colori un
+> giudizio unico sarebbe finto. Il messaggio dice sempre cosa fare, compreso
+> «ingrandiscilo a 24px, la soglia scende a 3:1».
+>
+> **Il tetto ha lavorato tre volte.** WebP costava 2 righe di impalcatura in
+> `use-editor`: invece di alzarlo si è tolta l'impalcatura (`...exporters`), e
+> ora **un formato nuovo costa zero righe** — il file è **sceso** aggiungendo
+> una funzione. Per fusione e leggibilità sono nati `editor-blend.ts` e due
+> sezioni che **tengono il proprio stato**; il tetto è salito solo delle 2+2
+> righe di import e montaggio, che sono il costo minimo perché una funzione
+> esista. Bilancio della giornata su `use-editor.ts`: **3.095 → 2.441**.
 
 ### Blocco B — la cosa che manca davvero
 

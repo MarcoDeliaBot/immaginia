@@ -37,7 +37,19 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.447 dal 26/7 (settimo split): la scomposizione di una foto in livelli —
+// 2.441 dal 26/7 (+2 su 2.439): la fusione fra livelli. Il modulo dei
+// significati (`blend-modes.ts`, puro) e quello che tocca il canvas
+// (`editor-blend.ts`) nascono già fuori: qui restano l'import e la riga che li
+// monta, che è il costo minimo perché una funzione esista. Nella stessa
+// giornata il file è sceso da 3.095 a 2.441 — il bilancio è in attivo di 654.
+//
+// 2.439: Aggiungere l'export WebP costava due righe di sola
+// impalcatura — ogni funzione elencata due volte, qui e nell'Editor. Invece di
+// alzare il tetto per due righe si e tolta l'impalcatura: `...exporters` monta
+// l'oggetto intero, e un formato nuovo ora costa ZERO righe. Il tetto e sceso
+// aggiungendo una funzione, che e il modo giusto di usarlo.
+//
+// 2.447 (settimo split): la scomposizione di una foto in livelli —
 // sfondo, soggetto, scritte modificabili — è uscita in `editor-decompose.ts`.
 // Erano tre funzioni in punti distanti dell'hook che ricopiavano le stesse due
 // idee difficili: la geometria che si eredita e la transazione con un solo
@@ -52,13 +64,19 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_447,
+  2_441,
   " righe",
 );
 check(
   "dimensione properties-panel.tsx",
   lines("src/features/editor/components/properties-panel.tsx"),
-  1_103,
+  // 1.106 dal 26/7 (+3): la sezione della fusione vive in `BlendSection`
+  // dentro `property-sections.tsx`, insieme alle altre, e **tiene il proprio
+  // stato**: chi mostra un dato è anche chi sa quando rileggerlo. Qui restano
+  // l'import e la riga che la monta. 1.108 (+2) con la sezione «Leggibilità»,
+  // che vive anch'essa fuori e tiene il proprio stato: due righe sono il costo
+  // minimo perché una funzione esista, e non c'è altro da estrarre.
+  1_108,
   " righe",
 );
 check(

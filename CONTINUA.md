@@ -227,6 +227,27 @@ rivedere **prima** di costruire le animazioni.
 funzioni si rifanno, il codice no; dichiararsi «compatibile con le API di X» è
 ciò che attira una richiesta. La regola 7 di CLAUDE.md ci protegge già.
 
+### Pacchetto da una giornata dall'analisi — chiuso il 26/7
+
+**WebP.** E nel farlo è saltato fuori un difetto vero: `generateSaveOptions`
+aveva `format: "png"` **fisso**, quindi «Salva JPG» scaricava un PNG chiamato
+`.jpg`. `jpg` non esiste come tipo MIME — si scrive `jpeg` — e un canvas a cui
+si chiede «image/jpg» non dà errore: dà silenziosamente un PNG. Ora i formati
+sono una tabella con nome MIME e qualità giusti, e il WebP **controlla il tipo
+del data URL** prima di scaricare.
+
+**Fusione fra livelli** (`blend-modes.ts`, puro, 10 test): otto modalità su 26,
+col nome italiano e la riga che dice **a cosa servono**. Una fusione importata
+da PSD che non offriamo **non viene toccata**: si avvisa.
+
+**Leggibilità** (`contrast-check.ts`, puro, 14 test): soglie WCAG vere, e
+**silenzio quando il testo sta su una foto** — su mille colori un giudizio unico
+sarebbe finto.
+
+Il tetto ha lavorato tre volte: per il WebP si è tolta l'impalcatura invece di
+alzarlo (`...exporters`), e ora un formato nuovo costa **zero** righe — il file
+è sceso aggiungendo una funzione. `use-editor.ts` oggi: **3.095 → 2.441**.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:

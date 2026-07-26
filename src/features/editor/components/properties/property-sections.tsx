@@ -19,6 +19,12 @@ import { ColorPicker } from "@/features/editor/components/color-picker";
 import { SliderField } from "@/features/editor/components/slider-field";
 import type { AlignDirection, Editor } from "@/features/editor/types";
 import { FX_APPLY, type FxType } from "@/features/editor/utils/fx-core";
+import { BLEND_MODES } from "@/features/editor/utils/blend-modes";
+import {
+  checkContrast,
+  type ContrastVerdict,
+} from "@/features/editor/utils/contrast-check";
+import { isText as isTextObject } from "@/features/editor/components/properties/property-labels";
 import { cn } from "@/lib/utils";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
 
@@ -445,3 +451,131 @@ export const NumericField = ({
     />
   </div>
 );
+
+/**
+ * Fusione col livello sotto (26/7 — voce A3 dell'analisi concorrenza).
+ *
+ * Sta accanto all'opacità nel pannello perché è la stessa domanda: «quanto, e
+ * **come**, questo livello lascia vedere quello che ha sotto».
+ *
+ * Ogni pulsante porta nel `title` la riga che dice **a cosa serve** quella
+ * fusione, e la stessa riga compare sotto per quella scelta. I nomi da soli
+ * («Scherma», «Sovrapponi») non dicono niente a chi non viene da Photoshop, ed
+ * è esattamente il pubblico per cui esiste Immaginia.
+ */
+export const BlendSection = ({
+  editor,
+  selected,
+}: {
+  editor: Editor | undefined;
+  /** Serve solo a risincronizzare quando cambia la selezione. */
+  selected: fabric.Object | undefined;
+}) => {
+  const { t } = useI18n();
+  // Lo stato vive qui e non nel pannello: chi mostra la fusione è anche chi
+  // sa quando rileggerla, e il file grande non deve tenerne conto.
+  const [value, setValue] = useState(editor?.getActiveBlendMode() ?? "source-over");
+  const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    setValue(editor?.getActiveBlendMode() ?? "source-over");
+    setNotice(editor?.getActiveBlendNotice() ?? "");
+  }, [selected, editor]);
+
+  return (
+  <PropertySection id="blend" title={t("toolbar.blend")}>
+    <div className="flex flex-wrap gap-2">
+      {BLEND_MODES.map((mode) => (
+        <button
+          key={mode.id}
+          type="button"
+          title={mode.hint}
+          aria-pressed={value === mode.id}
+          data-testid={`blend-${mode.id}`}
+          onClick={() => {
+            setValue(mode.id);
+            editor?.changeBlendMode(mode.id);
+          }}
+          className={cn(
+            "rounded-lg border px-3 py-2 text-[14px] font-medium transition",
+            value === mode.id
+              ? "border-primary bg-primary text-white"
+              : "border-slate-300 text-slate-700 hover:bg-slate-50",
+          )}
+        >
+          {mode.label}
+        </button>
+      ))}
+    </div>
+    <p className="mt-2 text-[13.5px] leading-6 text-slate-500">
+      {BLEND_MODES.find((mode) => mode.id === value)?.hint}
+    </p>
+    {notice && (
+      <p
+        data-testid="blend-notice"
+        className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13.5px] leading-6 text-amber-900"
+      >
+        {notice}
+      </p>
+    )}
+  </PropertySection>
+  );
+};
+
+/**
+ * «Questo testo si leggerà?» (26/7 — voce B5 dell'analisi concorrenza).
+ *
+ * Compare **solo quando c'è qualcosa da dire**: se il contrasto è buono resta
+ * un riscontro discreto, se è insufficiente diventa un avviso. E se il testo
+ * sta sopra una fotografia **non compare affatto**, perché su mille colori un
+ * giudizio unico sarebbe finto — vedi la nota in `contrast-check.ts`.
+ *
+ * Il colore di fondo si cerca nell'oggetto sotto al testo, e in mancanza si usa
+ * quello della pagina: è la stessa cosa che vede l'occhio.
+ */
+export const ContrastSection = ({
+  editor,
+  selected,
+}: {
+  editor: Editor | undefined;
+  selected: fabric.Object | undefined;
+}) => {
+  const [verdict, setVerdict] = useState<ContrastVerdict | null>(null);
+
+  useEffect(() => {
+    if (!selected || !editor || !isTextObject(selected.type)) {
+      setVerdict(null);
+      return;
+    }
+    const text = selected as fabric.Textbox;
+    setVerdict(
+      checkContrast({
+        color: text.fill,
+        background: editor.getBackgroundUnder(selected),
+        fontSizePx: (text.fontSize ?? 16) * (text.scaleY ?? 1),
+        bold: String(text.fontWeight ?? "") === "bold" || Number(text.fontWeight) >= 600,
+      }),
+    );
+  }, [selected, editor]);
+
+  if (!verdict) return null;
+  const bad = verdict.level === "insufficiente";
+
+  return (
+    <PropertySection id="contrast" title="Leggibilità">
+      <p
+        data-testid="contrast-verdict"
+        data-level={verdict.level}
+        className={cn(
+          "rounded-lg border px-3 py-2 text-[13.5px] leading-6",
+          bad
+            ? "border-rose-300 bg-rose-50 text-rose-800"
+            : "border-emerald-300 bg-emerald-50 text-emerald-800",
+        )}
+      >
+        {bad ? "⚠️ " : "✅ "}
+        {verdict.messaggio}
+      </p>
+    </PropertySection>
+  );
+};

@@ -1567,4 +1567,8 @@ export const be: Record<TranslationKey, string> = {
   "collage.noEmpty": "No empty cells: add a collage first, or free one up.",
   "notif.project_invite": "{name} invited you to the project “{title}”",
   "notif.project_stage": "{name} moved “{title}”",
+  "navbar.download.webp": "WebP",
+  "navbar.download.webp.desc": "Same quality, about 30% smaller — the format websites want",
+  "navbar.download.webp.unsupported": "This browser cannot create WebP files. Use PNG or JPG.",
+  "toolbar.blend": "Blend with the layer below",
 };

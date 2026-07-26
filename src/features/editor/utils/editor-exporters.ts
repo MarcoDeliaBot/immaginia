@@ -25,6 +25,8 @@ export interface Exporters {
   saveSvg: (filename?: string) => void;
   savePngTransparent: (filename?: string) => void;
   saveJpg: (filename?: string) => void;
+  /** Torna `false` se il browser non sa produrre WebP: vedi la nota su `saveWebp`. */
+  saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
 }
@@ -39,13 +41,35 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
       properties: { format, pages: pagesRef.current.length },
     });
 
-  const generateSaveOptions = (multiplier = 1) => {
+  /**
+   * I formati che sappiamo produrre, col nome MIME giusto e la qualità giusta.
+   *
+   * ⚠️ **`jpg` non esiste come tipo MIME**: si scrive `jpeg`. Chiedere
+   * «image/jpg» a un canvas non produce un errore — produce silenziosamente un
+   * **PNG**, ed è esattamente il difetto che c'era qui (26/7): `generateSaveOptions`
+   * aveva `format: "png"` fisso, quindi «Salva JPG» scaricava un PNG chiamato
+   * `.jpg`. File tre-cinque volte più pesanti del dovuto, e rifiutati da alcuni
+   * programmi che leggono l'intestazione invece dell'estensione.
+   *
+   * La qualità 0,92 per JPG e WebP è il compromesso standard: sotto si vedono
+   * gli artefatti sui bordi del testo, sopra il file cresce senza che l'occhio
+   * ne guadagni.
+   */
+  const FORMATS = {
+    png: { format: "png", quality: 1 },
+    jpg: { format: "jpeg", quality: 0.92 },
+    webp: { format: "webp", quality: 0.92 },
+  } as const;
+
+  const generateSaveOptions = (
+    multiplier = 1,
+    kind: keyof typeof FORMATS = "png",
+  ) => {
     const { width, height, left, top } = getWorkspace() as fabric.Rect;
 
     return {
       name: "Image",
-      format: "png",
-      quality: 1,
+      ...FORMATS[kind],
       multiplier,
       width,
       height,
@@ -142,7 +166,7 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
   };
 
   const saveJpg = (filename?: string) => {
-    const options = generateSaveOptions();
+    const options = generateSaveOptions(1, "jpg");
 
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
@@ -151,6 +175,31 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     logClientActivity("export.jpg");
     trackExport("jpg");
     autoZoom();
+  };
+
+  /**
+   * WebP (26/7): stessa immagine, circa il 30% di peso in meno a parità di
+   * qualità. È il formato che i siti vogliono oggi, e lo producono tutti tranne
+   * noi — ma il canvas del browser lo fa nativamente, quindi costava un'ora.
+   *
+   * Se il browser non lo sapesse produrre tornerebbe un PNG **senza dirlo**:
+   * per questo si controlla il tipo del data URL invece di fidarsi. Meglio un
+   * messaggio onesto che un file col nome sbagliato — che è esattamente il
+   * difetto trovato oggi sul JPG.
+   */
+  const saveWebp = (filename?: string): boolean => {
+    const options = generateSaveOptions(1, "webp");
+
+    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
+    autoZoom();
+
+    if (!dataUrl.startsWith("data:image/webp")) return false;
+
+    downloadFile(dataUrl, "webp", filename);
+    logClientActivity("export.webp");
+    trackExport("webp");
+    return true;
   };
 
   // PDF (#28/#65): variante "standard" = risoluzione schermo, leggera, per
@@ -205,5 +254,5 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     trackExport("pptx");
   };
 
-  return { savePng, saveSvg, savePngTransparent, saveJpg, savePdf, savePptx };
+  return { savePng, saveSvg, savePngTransparent, saveJpg, saveWebp, savePdf, savePptx };
 };

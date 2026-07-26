@@ -46,6 +46,8 @@ import {
 import {
   AdjustmentSlider as AdjSlider,
   AlignSection,
+  BlendSection,
+  ContrastSection,
   BorderSection,
   FxSection,
   NumericField as Field,
@@ -650,6 +652,9 @@ export const PropertiesPanel = ({
               }}
             />
           </Section>
+
+          <BlendSection editor={editor} selected={selected} />
+          <ContrastSection editor={editor} selected={selected} />
 
           {/* Vale per qualunque elemento, non soltanto per le immagini: può
               restare sul canvas come variante/guida senza finire nel file. */}

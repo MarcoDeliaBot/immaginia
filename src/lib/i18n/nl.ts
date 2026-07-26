@@ -1567,4 +1567,8 @@ export const nl: Record<TranslationKey, string> = {
   "collage.noEmpty": "Geen lege cellen: voeg eerst een collage toe of maak er een vrij.",
   "notif.project_invite": "{name} heeft je uitgenodigd voor het project “{title}”",
   "notif.project_stage": "{name} heeft “{title}” verplaatst",
+  "navbar.download.webp": "WebP",
+  "navbar.download.webp.desc": "Zelfde kwaliteit, ongeveer 30% kleiner — het formaat dat websites willen",
+  "navbar.download.webp.unsupported": "Deze browser kan geen WebP-bestanden maken. Gebruik PNG of JPG.",
+  "toolbar.blend": "Mengen met de laag eronder",
 };

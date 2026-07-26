@@ -689,6 +689,22 @@ export const Navbar = ({
                 description={t("navbar.download.jpg.desc")}
                 onClick={() => editor?.saveJpg(name)}
               />
+              {/* WebP (26/7): stesso disegno, ~30% di peso in meno. Se il
+                  browser non lo sa produrre lo diciamo, invece di scaricare un
+                  PNG col nome sbagliato — che è il difetto che il JPG aveva. */}
+              <MenuRow
+                icon={FileImage}
+                bg="bg-teal-100"
+                fg="text-teal-600"
+                title={t("navbar.download.webp")}
+                badge={{ label: t("navbar.download.freeHere"), tone: "free" }}
+                description={t("navbar.download.webp.desc")}
+                onClick={() => {
+                  if (!editor?.saveWebp(name)) {
+                    toast.error(t("navbar.download.webp.unsupported"));
+                  }
+                }}
+              />
               <DropdownMenuSeparator className="my-1" />
               <MenuRow
                 icon={FileText}
