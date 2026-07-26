@@ -3,200 +3,254 @@
 > Richiesta di Marco: «vai in giro a vedere i cloni di Immaginia e di Canva, fai
 > un controllo profondo, un'analisi critica reale».
 >
-> ⚠️ **Questo documento NON è la roadmap.** È il materiale su cui decidere. Ogni
-> voce ha una stima di costo e una valutazione onesta di quanto serva *a noi* —
-> che non è la stessa cosa di quanto sia diffusa nel mercato. Niente entra nella
-> roadmap finché Marco non lo approva.
+> ⚠️ **Questo documento NON è la roadmap.** È il materiale su cui decidere.
+> Niente entra in roadmap finché Marco non lo approva.
 
-## Metodo, e i suoi limiti
+## Come è stata fatta, e perché la prima versione non bastava
 
-Ho confrontato Immaginia con: **Canva** (Magic Studio 2026), **Adobe Express**,
-**VistaCreate**, **Visme**, **Figma**, **Pixlr**, e i cloni open-source
-**OpenPolotno**, **Polotno Studio**, **open-design** (Fabric.js + Hono, lo stack
-più vicino al nostro).
+La prima stesura leggeva **articoli sui cloni**, non i cloni. Riassumeva bene e
+non aggiungeva niente che Marco non potesse trovare da sé in dieci minuti.
 
-Per ogni funzione che sembrava mancarci ho **cercato nel nostro codice** prima di
-scriverla come mancante. Diverse cose che il mercato pubblicizza ce le abbiamo
-già, e dirle mancanti avrebbe gonfiato la lista senza aiutare nessuno.
+Questa versione va a guardare le fonti primarie: i **repository** dei cloni
+open-source (via API GitHub), la **documentazione tecnica** degli SDK
+commerciali, le pagine funzioni dei prodotti. E per ogni voce che sembrava
+mancarci ho **cercato nel nostro codice** prima di scriverla come mancante.
 
-Limite dichiarato: non ho provato i prodotti dall'interno (servono account a
-pagamento). L'analisi si basa sulla documentazione dei prodotti e sul codice dei
-cloni aperti. Dove non ho potuto verificare, lo scrivo.
+Limite dichiarato: non ho usato i prodotti a pagamento dall'interno. Dove non
+ho potuto verificare, lo scrivo.
 
 ---
 
-## Prima cosa: quello che NON ci manca
+## Il ritrovamento che conta più di ogni funzione
 
-Utile saperlo, perché è metà del lavoro già fatto e nessuna analisi di mercato
-te lo dice.
+**OpenPolotno — il clone open-source di Polotno — è stato rimosso da GitHub il
+7 luglio 2026 con una richiesta DMCA di Polotno.**
+
+```
+gh api repos/therutvikp/OpenPolotno
+→ {"message":"Repository access blocked",
+   "block":{"reason":"dmca","created_at":"2026-07-08T18:18:46Z"}}
+```
+
+Diciannove giorni fa. Era il progetto che tutte le liste di «alternative
+open-source a Canva» citavano per primo, e oggi non esiste più.
+
+**Perché riguarda noi.** Immaginia non è un clone di Polotno e non ne usa il
+codice: siamo nati da un template pubblico (`Davronov-Alimardon/canva-clone`,
+503★, licenza aperta) e da lì abbiamo scritto un prodotto diverso. Ma la
+lezione è concreta e vale la pena scriverla dove non si dimentica:
+
+· **le funzioni si possono rifare, il codice no.** Guardare cosa fa un
+  concorrente e implementarlo da zero è legittimo; ricopiarne il codice o
+  presentarsi come «alternativa a X» compatibile con le sue API — che è quello
+  che OpenPolotno faceva, dichiarando compatibilità con template e API di
+  Polotno — è ciò che attira una DMCA;
+· la nostra regola scritta in `CLAUDE.md` («MIT/Apache/BSD = codice riusabile;
+  GPL/AGPL/CC-NC = solo ispirazione») ci protegge già. Va tenuta.
+
+---
+
+## Parte 1 — Quello che NON ci manca
+
+Metà del lavoro è già fatta, e nessuna analisi di mercato te lo dice.
 
 | Funzione che il mercato vende come propria | Da noi |
 |---|---|
 | Rimozione sfondo AI | ✅ BiRefNet **in locale**, l'immagine non esce dal browser |
-| Generazione immagini AI | ✅ FLUX.1-schnell, ora con pagina dedicata |
-| Gomma magica / riempimento generativo | ✅ `magic-eraser` |
+| Generazione immagini AI | ✅ FLUX.1-schnell, con pagina dedicata |
+| Gomma magica / riempimento generativo | ✅ |
 | Sottotitoli automatici | ✅ Whisper **in locale**, l'audio non esce mai |
-| Modalità presentatore | ✅ `presenter-mode.tsx` |
-| Grafici sul canvas | ✅ |
-| Tabelle | ✅ |
-| Testo su percorso, effetti testo | ✅ `text-effects.ts` |
+| Modalità presentatore | ✅ |
+| Grafici sul canvas · Tabelle | ✅ |
+| Testo su percorso, effetti testo | ✅ |
 | Ingrandimento immagine (upscale) | ✅ |
-| Voce sintetica sul video | ✅ nello Studio Video |
+| Voce sintetica sul video | ✅ |
 | Traduzione dei contenuti | ✅ |
-| Ridimensiona in un altro formato | ✅ `changeSizeMagic` |
+| Ridimensiona in un altro formato | ✅ |
 | Import PSD / SVG / PDF | ✅ |
-| Brand kit | ✅ |
-| Cronologia versioni | ✅ |
+| Brand kit · Cronologia versioni | ✅ |
 | Revisione e approvazioni con ruoli | ✅ bacheca Kanban |
-| QR e codici a barre | ✅ |
-| Collage, diagrammi con connettori | ✅ |
-| Multipagina | ✅ |
-| App installabile, offline minimo | ✅ |
-| 32 lingue | ✅ (Canva ne dichiara 150 nella traduzione dei design, non nell'interfaccia) |
+| QR e codici a barre · Collage · Diagrammi | ✅ |
+| Export PNG / JPG / PDF / **SVG** | ✅ |
+| Ombre, curve/livelli, effetto liquify | ✅ |
+| Multipagina · App installabile · Offline minimo | ✅ |
+| 32 lingue di interfaccia | ✅ |
 
-**Su privacy siamo davanti a tutti**: rimozione sfondo, OCR e trascrizione
+**E su privacy siamo davanti a tutti.** Rimozione sfondo, OCR e trascrizione
 girano **nel browser**. Canva, Adobe Express e VistaCreate mandano tutto a un
-server. È l'unica cosa che nessuno di loro può copiarci a costo zero, perché per
-loro è un modello di business, non una scelta tecnica.
+server. È l'unica cosa che non possono copiarci a costo zero: per loro è il
+modello di business, non una scelta tecnica.
 
 ---
 
-## Quello che manca davvero — verificato nel codice
+## Parte 2 — Quello che manca davvero
 
-Ordinate per **quanto ci servono**, non per quanto sono diffuse.
+Dodici voci, verificate nel codice. Ordinate per **quanto servono a noi**.
 
-### 🔴 A. Mancanze che si notano subito
+### 🔴 A · Si nota subito
 
-#### A1 · Animazioni ed export animato (GIF / MP4 di un design)
-**Chi le ha:** Canva, Adobe Express, VistaCreate, **anche OpenPolotno**.
-**Da noi:** nulla. Verificato: nessun riferimento ad animazioni di design né a
-export GIF nell'editor.
+#### A1 · Animazioni ed export animato
+**Chi le ha:** Canva, Adobe Express, VistaCreate, **Polotno SDK**, ex-OpenPolotno.
+**Da noi:** nulla. Verificato: nessuna animazione di design, nessun export GIF.
 
-Un post social animato è oggi il formato più richiesto in assoluto, e siamo
-l'unico strumento della lista che non lo fa. Abbiamo già **ffmpeg.wasm nel
-browser** per lo Studio Video: la strada tecnica esiste ed è nostra.
+La documentazione di Polotno descrive esattamente il modello che manca a noi:
+ogni elemento ha animazioni di **entrata, uscita e ciclo**; i gruppi hanno le
+proprie, composte sopra quelle dei figli; ogni pagina ha una **durata in
+millisecondi**; una **timeline globale** governa la riproduzione su tutte le
+pagine. Non è «aggiungere una dissolvenza»: è un modello temporale sul
+documento.
 
-Costo stimato: **medio-alto** (2–3 giornate). Nessun confine esterno.
+Un post social animato è oggi il formato più richiesto, e siamo l'unico
+strumento della lista che non lo fa.
+**Costo: alto** (3–4 giornate per il modello, non 2). Nessun confine esterno.
 
 #### A2 · Modifica simultanea in tempo reale
-**Chi la ha:** Figma (è il suo motivo di esistere), Canva, Adobe Express.
+**Chi la ha:** Figma, **Penpot** (57.376★, open-source), Canva.
 **Da noi:** nulla. Verificato: **nessun** websocket, Yjs, Liveblocks o presenza.
-La nostra collaborazione è link di condivisione, commenti e versioni — che è
-collaborazione *asincrona*.
 
-È la differenza più citata quando qualcuno confronta uno strumento con Figma. Ma
-è anche la più costosa: serve un CRDT, un server di presenza e la risoluzione
-dei conflitti sul canvas. E sul piano Vercel Hobby non si tiene un websocket.
-
-Costo stimato: **alto** (1–2 settimane). **Confine reale**: richiede il VPS, cioè
-va dopo il cutover ServerPlan.
+Penpot dimostra che si può fare in open-source, e mostra anche il costo: è un
+progetto con anni di lavoro e un backend Clojure dedicato.
+**Costo: alto** (1–2 settimane). **Confine reale: richiede il VPS** — su Vercel
+Hobby un websocket non si tiene.
 
 #### A3 · Modalità fusione (blend mode) nell'editor
-**Chi le ha:** tutti, compreso OpenPolotno (Multiply, Screen, Overlay, Darken…).
-**Da noi:** le **leggiamo** dall'import PSD, ma non le esponiamo. Verificato:
-`globalCompositeOperation` appare solo in `psd-import.ts` e negli importatori,
-mai in un pannello.
+**Chi le ha:** tutti. In Polotno «ogni elemento supporta blend mode compatibili
+CSS (Multiply, Screen, Overlay, Darken, Lighten…) dal selettore di opacità».
+**Da noi:** le **leggiamo** dall'import PSD, non le esponiamo. Verificato:
+`globalCompositeOperation` appare solo negli importatori, mai in un pannello.
 
-È la mancanza col miglior rapporto fra costo e resa: Fabric le supporta già,
-manca solo un selettore nel pannello proprietà e la persistenza.
+Miglior rapporto costo/resa dell'intera lista: Fabric le supporta già.
+**Costo: basso** (½ giornata).
 
-Costo stimato: **basso** (mezza giornata). Nessun confine.
+#### A4 · Strumento penna / curve di Bézier · percorsi vettoriali
+**Chi lo ha:** Figma, Penpot, Inkscape, **Photopea** («Paths» come strumento di
+prima classe), LidoJS.
+**Da noi:** nulla. Verificato: nessun `bezier`, nessun editor di nodi.
 
-#### A4 · Strumento penna / curve di Bézier
-**Chi lo ha:** Figma, Inkscape, Adobe Express (limitato), Pixlr.
-**Da noi:** nulla. Verificato: nessun `bezier`, nessun editor di percorsi.
+È l'unica cosa per cui un utente deve necessariamente uscire da Immaginia.
+**Costo: alto** (3–4 giornate: l'editing dei nodi è delicato).
 
-Chi disegna un logo si ferma qui e va altrove. È l'unica cosa per cui un utente
-deve necessariamente uscire da Immaginia.
+### 🟠 B · Pesano sul lavoro
 
-Costo stimato: **alto** (3–4 giornate: l'editing dei nodi è delicato).
+#### B1 · Maschere vere sui livelli
+**Chi le ha:** Photopea, LidoJS («layering, **masking**, painting, shapes,
+frames»), Figma, Penpot.
+**Da noi:** usiamo `clipPath` per gli angoli arrotondati e le cornici, ma
+**non c'è una maschera che l'utente possa creare e modificare**. Verificato.
 
-### 🟠 B. Mancanze che pesano sul lavoro, non sul primo sguardo
+È il mattone che manca sotto molte altre cose: senza maschere non ci sono
+ritagli non distruttivi né livelli di regolazione.
+**Costo: medio** (1–2 giornate). **Nuova rispetto alla prima analisi.**
 
-#### B1 · Creazione in blocco da CSV
+#### B2 · Creazione in blocco da CSV
 **Chi la ha:** Canva (Bulk Create + Data Autofill), Visme.
-**Da noi:** «Bulk» esiste solo come operazioni multiple sui progetti nella
-dashboard. Verificato: **nessun** import CSV in tutto il progetto.
+**Da noi:** «bulk» esiste solo come operazioni multiple sui progetti.
+Verificato: **nessun import CSV in tutto il progetto**.
 
 È la funzione che fa scegliere Canva alle aziende: un CSV di 200 prodotti
-diventa 200 grafiche. Per un professionista vale più di dieci effetti.
+diventa 200 grafiche.
+**Costo: medio** (1–2 giornate).
 
-Costo stimato: **medio** (1–2 giornate). Nessun confine.
+#### B3 · Export WebP
+**Chi lo ha:** LidoJS lo elenca esplicitamente (PDF, PNG, JPG, **SVG, WebP**),
+Photopea, tutti.
+**Da noi:** esportiamo PNG, JPG, PDF, SVG. **WebP no.** Verificato.
 
-#### B2 · Mockup di prodotto
+Peso dei file inferiore del 30% a parità di qualità, ed è il formato che i siti
+vogliono oggi. È quasi gratis: il canvas del browser lo produce nativamente.
+**Costo: molto basso** (un'ora). **Nuova rispetto alla prima analisi.**
+
+#### B4 · Mockup di prodotto
 **Chi li ha:** Canva (dispositivi, packaging, abbigliamento), Adobe Express.
-**Da noi:** la parola compare solo nella landing. Nessuna implementazione.
+**Da noi:** la parola compare solo nella landing.
 
-Si fa senza AI: una foto di mockup con una zona di destinazione e una
-trasformazione prospettica. Abbiamo già il riempimento con pattern e la
-deformazione: il 70% del motore c'è.
-
-Costo stimato: **medio** (1–2 giornate + reperire mockup con licenza libera).
-
-#### B3 · Lavagna collaborativa (whiteboard)
-**Chi la ha:** Canva (con Magic Switch da lavagna a presentazione), Figma
-(FigJam), Miro.
-**Da noi:** solo adesivi. Nessuna lavagna.
-
-Onestamente: senza la modifica simultanea (A2) una lavagna serve a poco. Le due
-cose vanno insieme o nessuna delle due.
-
-Costo stimato: **medio**, ma **dipende da A2**.
-
-#### B4 · Calendario editoriale e pubblicazione sui social
-**Chi lo ha:** Canva (Content Planner), Adobe Express, VistaCreate.
-**Da noi:** nulla. Verificato.
-
-**Confine da dichiarare:** pubblicare su Instagram, TikTok e LinkedIn richiede
-approvazioni delle piattaforme, revisioni delle app e in alcuni casi società
-verificate. Posso costruire il calendario e l'esportazione; **la pubblicazione
-automatica non è una cosa che si accende scrivendo codice**.
+Si fa senza AI: foto di mockup, zona di destinazione, trasformazione
+prospettica. Il 70% del motore c'è già.
+**Costo: medio** + reperire mockup con licenza libera.
 
 #### B5 · Verifica accessibilità del design
-**Chi la ha:** Canva, Adobe Express (contrasto e testo alternativo).
+**Chi la ha:** Canva, Adobe Express.
 **Da noi:** verifichiamo l'accessibilità **del nostro sito** (20 pagine a ogni
-release), ma non quella dei design che l'utente crea. Verificato: nessun
-controllo di contrasto sul canvas.
+release), non quella dei design dell'utente.
+**Costo: basso.** Si fa nella stessa giornata di A3.
 
-Piccola, poco richiesta, e coerente con come lavoriamo. Costo: **basso**.
+#### B6 · Lavagna collaborativa
+**Chi la ha:** Canva, FigJam, Miro. **Da noi:** solo adesivi.
+Senza A2 serve a poco: vanno insieme o nessuna delle due.
 
-### 🟡 C. Cose che hanno e che secondo me NON dobbiamo inseguire
+#### B7 · Calendario editoriale e pubblicazione social
+**Chi lo ha:** Canva Content Planner, Adobe Express, VistaCreate.
+**Confine da dichiarare:** posso costruire calendario ed esportazione; la
+**pubblicazione automatica** su Instagram/TikTok/LinkedIn richiede approvazioni
+delle piattaforme e in alcuni casi società verificate. **Non è codice.**
 
-Le scrivo perché una lista che dice solo «facciamo tutto» non aiuta a decidere.
+### 🟡 C · Tecnica: come esportano video, e perché ci riguarda
 
-| Funzione | Chi la ha | Perché no, secondo me |
-|---|---|---|
-| **Documenti** (tipo Google Docs) | Canva Docs | Prodotto diverso, mercato saturo, nulla a che vedere con la nostra identità |
-| **Costruttore di siti** | Canva, Wix | Concorrenza durissima e già persa; noi facciamo grafica |
-| **Stampa e spedizione** | Canva Print, VistaPrint | È logistica, non software: fornitori, resi, assistenza |
-| **Avatar parlanti / video da testo** | Canva (D-ID), HeyGen | Solo servizi a pagamento; incompatibile con «solo strumenti gratuiti» |
-| **Video AI 4K** | Canva Magic Media | Nessun provider gratuito lo regge |
-| **Marketplace pubblico di plugin** | Canva Apps | Ha senso solo con un pubblico grande; prima serve il pubblico |
-| **CMYK e profili colore** | Affinity, Illustrator | Serve alla tipografia, che non è il nostro utente |
+**OpenVideo Editor** (1.749★, il clone CapCut/Canva più seguito) esporta MP4
+**nel browser con WebCodecs e PixiJS**, «zero server rendering costs».
+
+Noi usiamo **ffmpeg.wasm**, che funziona ed è più lento di un ordine di
+grandezza — WebCodecs usa l'accelerazione hardware, ffmpeg.wasm no.
+
+Non è una funzione mancante: è una **scelta tecnica da rivedere** quando
+toccheremo A1. Se costruiamo le animazioni sopra ffmpeg.wasm ci troveremo con
+un export lento proprio nel formato che il mercato chiede.
+**Da valutare insieme ad A1, non prima.**
 
 ---
 
-## La mia lettura, in breve
+## Parte 3 — Ce l'hanno e consiglio di NON inseguire
 
-Non ci manca *quantità*: ci manca **una cosa che si vede** (le animazioni) e
-**una cosa che si sente quando si lavora in due** (la modifica simultanea).
-Tutto il resto è rifinitura.
+| Funzione | Chi | Perché no |
+|---|---|---|
+| **Livelli di regolazione, canali, Puppet Warp, Smart Object** | Photopea | Photopea è un clone di Photoshop, non di Canva. Sono anni di lavoro per un utente che non è il nostro |
+| **Formati RAW, AI, INDD, CDR** (Photopea ne apre 40+) | Photopea | Ogni formato è un parser da mantenere per sempre |
+| **Documenti** tipo Google Docs | Canva Docs | Prodotto diverso, mercato saturo |
+| **Costruttore di siti** | Canva, Wix | Concorrenza già persa; noi facciamo grafica |
+| **Stampa e spedizione** | Canva Print | È logistica: fornitori, resi, assistenza |
+| **Avatar parlanti / video da testo** | Canva (D-ID), HeyGen | Solo servizi a pagamento: contro la regola «solo strumenti gratuiti» |
+| **Video AI 4K** | Canva Magic Media | Nessun provider gratuito lo regge |
+| **Marketplace pubblico di plugin** | Canva Apps | Serve prima il pubblico |
+| **CMYK e profili colore** | Affinity, Illustrator | Serve alla tipografia, non al nostro utente |
 
-Se dovessi scegliere **tre** voci e fermarmi:
+---
 
-1. **A3 · Blend mode** — mezza giornata, resa immediata, Fabric le supporta già.
-2. **A1 · Animazioni ed export GIF/MP4** — è il formato che il mercato chiede
-   oggi, e ffmpeg.wasm ce l'abbiamo già in casa.
-3. **B1 · Creazione in blocco da CSV** — è la funzione che fa scegliere Canva a
-   chi lavora, e da noi non esiste proprio.
+## Parte 4 — La mia lettura
 
-**A2 (tempo reale)** la metterei dopo il cutover ServerPlan, non per pigrizia:
-su Vercel Hobby un websocket non si tiene, e costruirla ora significherebbe
-costruirla due volte.
+Non ci manca *quantità*. Ci mancano **tre cose in ordine di evidenza**:
 
-**A4 (penna Bézier)** è la più «vera» come mancanza di prodotto grafico, ma è
-anche quella che serve alla minoranza di utenti che disegna da zero. La terrei
-quarta.
+1. una che **si vede** — le animazioni;
+2. una che **si sente lavorando in due** — il tempo reale;
+3. una che **blocca chi disegna sul serio** — penna e maschere.
+
+Il resto è rifinitura, e una parte è quasi gratis.
+
+### Se scegli il minimo che si nota (una giornata)
+
+| | Voce | Costo |
+|---|---|---|
+| **B3** | Export WebP | ~1 ora |
+| **A3** | Blend mode nell'editor | ½ giornata |
+| **B5** | Verifica contrasto sui design | ½ giornata |
+
+Tre voci, una giornata, tutte visibili. È il pacchetto che consiglio di
+attivare subito.
+
+### Se scegli la cosa che ci manca davvero (una settimana)
+
+**A1 animazioni + export animato**, decidendo insieme se passare a WebCodecs.
+È il formato che il mercato chiede oggi e l'unica assenza che un utente nota
+prima di iscriversi.
+
+### Dopo il cutover ServerPlan
+
+**A2 tempo reale** e, a seguire, **B6 lavagna**. Farle su Vercel Hobby
+significa farle due volte.
+
+### Quando ci sarà tempo
+
+**B1 maschere** → poi **A4 penna Bézier**: in quest'ordine, perché le maschere
+sono il mattone che sta sotto.
 
 ---
 
@@ -204,21 +258,28 @@ quarta.
 
 | # | Voce | Costo | Confine | Attivare? |
 |---|---|---|---|---|
-| A3 | Blend mode nell'editor | basso | nessuno | ☐ |
-| A1 | Animazioni + export GIF/MP4 | medio-alto | nessuno | ☐ |
-| B1 | Creazione in blocco da CSV | medio | nessuno | ☐ |
-| A4 | Strumento penna / Bézier | alto | nessuno | ☐ |
-| B2 | Mockup di prodotto | medio | mockup con licenza libera | ☐ |
-| B5 | Verifica accessibilità design | basso | nessuno | ☐ |
-| A2 | Modifica in tempo reale | alto | **dopo il VPS** | ☐ |
-| B3 | Lavagna collaborativa | medio | **dipende da A2** | ☐ |
-| B4 | Calendario editoriale | medio | pubblicazione automatica **non** garantibile | ☐ |
+| B3 | Export WebP | ~1 ora | nessuno | ☐ |
+| A3 | Blend mode nell'editor | ½ gg | nessuno | ☐ |
+| B5 | Verifica contrasto design | ½ gg | nessuno | ☐ |
+| B2 | Creazione in blocco da CSV | 1–2 gg | nessuno | ☐ |
+| B1 | Maschere sui livelli | 1–2 gg | nessuno | ☐ |
+| B4 | Mockup di prodotto | 1–2 gg | mockup con licenza libera | ☐ |
+| A1 | Animazioni + export animato | 3–4 gg | valutare WebCodecs | ☐ |
+| A4 | Penna / Bézier | 3–4 gg | meglio dopo B1 | ☐ |
+| A2 | Modifica in tempo reale | 1–2 sett. | **dopo il VPS** | ☐ |
+| B6 | Lavagna collaborativa | medio | **dipende da A2** | ☐ |
+| B7 | Calendario editoriale | medio | pubblicazione **non** garantibile | ☐ |
+| C | Passaggio a WebCodecs | medio | da valutare **con** A1 | ☐ |
 
-## Fonti
+## Fonti primarie consultate
 
+- OpenPolotno — rimosso: `gh api repos/therutvikp/OpenPolotno` → DMCA 8/7/2026,
+  <https://github.com/github/dmca/blob/master/2026/07/2026-07-07-polotno.md>
+- LidoJS, elenco funzioni — <https://github.com/lidojs/canva-clone>
+- OpenVideo Editor, export MP4 con WebCodecs — <https://github.com/openvideodev/react-video-editor>
+- Penpot (57.376★) — <https://github.com/penpot/penpot>
+- open-design (Fabric.js + Hono, lo stack più vicino al nostro) — <https://github.com/clawnify/open-design>
+- Il template da cui siamo nati — <https://github.com/Davronov-Alimardon/canva-clone>
+- Polotno SDK, animazioni e blend mode — <https://polotno.com/docs/animations-and-videos>
+- Photopea, strumenti e formati — <https://www.photopea.com/>
 - Canva Magic Studio 2026 — <https://aitoolsdevpro.com/ai-tools/canva-magic-studio-guide/>
-- Confronto alternative a Canva — <https://similarlabs.com/blog/best-canva-alternatives>
-- Alternative gratuite — <https://piktochart.com/blog/canva-alternatives/>
-- OpenPolotno (clone aperto, elenco funzioni) — <https://github.com/therutvikp/OpenPolotno>
-- open-design, stack più simile al nostro — <https://github.com/clawnify/open-design>
-- Polotno, confronto dichiarato con Canva — <https://polotno.com/canva-alternative>
