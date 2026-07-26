@@ -29,6 +29,12 @@ import {
 } from "@/lib/project-workflow";
 import { sendStageEmail, sendTeamInviteEmail } from "@/lib/send-email";
 import {
+  canAcceptInvite,
+  createInviteToken,
+  inviteUrl,
+  readInviteToken,
+} from "@/lib/team-invite";
+import {
   getBoardForUser,
   getProjectName,
   getStageRecipients,
@@ -162,8 +168,6 @@ const app = new Hono()
           403,
         );
       }
-      // Si invita chi ha già un account: mandare inviti per email è un altro
-      // lavoro (SMTP) e fingerlo qui sarebbe peggio che non averlo.
       let invited: string | null = null;
       try {
         const found = await db.execute(sql`
@@ -173,15 +177,39 @@ const app = new Hono()
       } catch {
         invited = null;
       }
+      // ── Chi non ha ancora un account (26/7, punto 2 della coda) ──
+      // Prima qui c'era un 404 e un «chiedigli di registrarsi, poi riprova»:
+      // due passaggi con un'attesa in mezzo, cioè il punto dove la gente si
+      // perde. Ora parte un link firmato che vale sette giorni e porta dentro
+      // al progetto appena la persona entra.
       if (!invited) {
-        return c.json(
-          {
-            ok: false,
-            error:
-              "Nessun account con questa email. Chiedi alla persona di registrarsi, poi riprova.",
-          },
-          404,
-        );
+        const token = createInviteToken({ projectId, email, role });
+        const link = inviteUrl(token, new URL(c.req.url).origin);
+        const [name, actor] = await Promise.all([
+          getProjectName(projectId),
+          getUserContact(me),
+        ]);
+        const inviata = await sendTeamInviteEmail({
+          to: email,
+          projectName: name,
+          role,
+          invitedBy: actor?.name ?? "Qualcuno",
+          link,
+        });
+        await logActivity(me, "project.invite", projectId, role);
+        return c.json({
+          ok: true,
+          invitoInviato: true,
+          // Il link torna al pannello **sempre**, anche quando l'email è
+          // partita: se il server di posta è lento o finisce nello spam, chi
+          // invita deve poterlo mandare a mano invece di restare bloccato.
+          link,
+          emailInviata: inviata,
+          messaggio: inviata
+            ? `Invito inviato a ${email}. Vale sette giorni.`
+            : `Non sono riuscito a mandare l'email. Copia il link e mandalo tu: vale sette giorni.`,
+          members: await getProjectMembers(projectId),
+        });
       }
       if (invited === me) {
         return c.json(
@@ -229,6 +257,64 @@ const app = new Hono()
       return c.json({ ok: true, members: await getProjectMembers(projectId) });
     },
   )
+  // ── Accetta un invito arrivato per link (26/7) ──
+  // Il token porta progetto, email e ruolo, firmati. Non basta averlo: si deve
+  // essere entrati con **quell'** indirizzo. Senza questo vincolo un link
+  // inoltrato per sbaglio darebbe accesso a chiunque lo apra.
+  .post("/invito/:token", verifyAuth(), async (c) => {
+    const me = userId(c);
+    if (!me) return c.json({ error: "Unauthorized" }, 401);
+
+    const read = readInviteToken(c.req.param("token"));
+    if (!read.ok) {
+      return c.json(
+        {
+          ok: false,
+          motivo: read.motivo,
+          error:
+            read.motivo === "scaduto"
+              ? "Questo invito è scaduto: chiedi a chi te l'ha mandato di rifarlo."
+              : "Questo invito non è valido.",
+        },
+        400,
+      );
+    }
+
+    const contatto = await getUserContact(me);
+    if (!canAcceptInvite(read.invite, contatto?.email)) {
+      return c.json(
+        {
+          ok: false,
+          motivo: "altra-email",
+          error: `Questo invito è per ${read.invite.email}. Sei entrato con un altro indirizzo.`,
+        },
+        403,
+      );
+    }
+
+    // Già dentro? Non è un errore: si risponde che è a posto e si va avanti.
+    // Ricliccare un link non deve mai sembrare un guasto.
+    const giaRuolo = await getProjectRole(read.invite.projectId, me);
+    if (giaRuolo) {
+      return c.json({ ok: true, projectId: read.invite.projectId, role: giaRuolo });
+    }
+
+    const done = await upsertProjectMember({
+      projectId: read.invite.projectId,
+      userId: me,
+      role: read.invite.role,
+      invitedBy: null,
+    });
+    if (!done) {
+      return c.json({ ok: false, error: "Tabella non ancora migrata." }, 503);
+    }
+    await logActivity(me, "project.member", read.invite.projectId, read.invite.role);
+    return c.json({
+      ok: true,
+      projectId: read.invite.projectId,
+      role: read.invite.role,
+    });
+  })
   // ── Rimuovi un membro ──
   .delete("/:projectId/members/:userId", verifyAuth(), async (c) => {
     const me = userId(c);

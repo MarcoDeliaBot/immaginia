@@ -172,6 +172,9 @@ v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all
 Presente su `8.8.8.8`, `8.8.4.4`, `1.1.1.1`, `9.9.9.9`. La valutazione torna:
 `+mx` → `mail.immaginia.com` → **77.39.213.118**, l'IP che spedisce. SPF passa.
 
+✅ **Confermato da Marco: «la mail arriva».** Catena completa verificata dal
+vivo: pannello → SMTP ServerPlan → SPF → casella Gmail.
+
 Nota costata mezz'ora: interrogare `ns1/ns2/ns3.dns4userver.com` — i record NS
 scritti *dentro* la zona — diceva «assente» mentre i resolver pubblici avevano
 già il record. **Quei nomi non sono i server realmente delegati.** La verifica

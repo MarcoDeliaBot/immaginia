@@ -23,6 +23,9 @@ export default function robots(): MetadataRoute.Robots {
           "/dev/",
           "/review/",
           "/attestato/",
+          // `/invito/` (26/7): pagina personale con un token nell'indirizzo.
+          // La pagina dichiara già `noindex`; questa è la seconda porta.
+          "/invito/",
         ],
       },
     ],

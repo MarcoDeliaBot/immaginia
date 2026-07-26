@@ -226,6 +226,11 @@ v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all
 E la valutazione torna: `+mx` → `mail.immaginia.com` → **77.39.213.118**, che è
 esattamente l'IP da cui parte la posta. SPF **passa**.
 
+> ✅ **Confermato da Marco: «la mail arriva».** Catena completa verificata dal
+> vivo — pannello → SMTP ServerPlan → SPF → consegna in casella Gmail. Le email
+> di Immaginia (recupero password, conferma indirizzo, inviti, passaggi di
+> stato) funzionano.
+
 Nota per il futuro, costata mezz'ora: interrogare direttamente
 `ns1/ns2/ns3.dns4userver.com` (i record NS scritti *dentro* la zona) diceva
 ancora «assente» mentre tutti i resolver pubblici avevano già il record. Quei
@@ -835,6 +840,25 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 > spazio del browser in due generazioni) e `lib/image-to-project.ts`. Unit
 > 16/16, e2e 24/24, staging verde.
 >
+> **Punto 2 chiuso il 26/7.** Inviti per chi non ha ancora un account:
+> `lib/team-invite.ts`, token HMAC firmato con progetto, email, ruolo e
+> scadenza a sette giorni. **Nessuna tabella nuova** — una tabella di inviti
+> andrebbe migrata, ripulita dagli scaduti e tenuta in sincronia con le
+> rimozioni: costo permanente per un dato che vive una settimana.
+>
+> Tre difese che valgono più della funzione: il token è **legato all'email**
+> (un link finito in una chat di gruppo non apre il progetto a chi lo trova);
+> il ruolo `owner` **non passa mai**, nemmeno con firma valida; la firma si
+> verifica **prima** della scadenza, così a un token inventato non si conferma
+> di aver indovinato il formato. E il link torna **sempre** al pannello, anche
+> quando l'email è partita: se il server di posta è lento, chi invita lo manda
+> a mano invece di restare bloccato.
+>
+> Unit 16/16, e2e 13/13, staging verde. Difetto trovato dai test e corretto: la
+> pagina legge la sessione dal server — giusto — quindi i rami «entrato» non
+> erano provabili con una sessione finta; spostati su `/dev/invito-preview`,
+> come già fatto per il generatore.
+>
 > **Analisi della concorrenza pronta e NON in roadmap:**
 > `docs/ANALISI-CONCORRENZA-2026-07.md`. Nove voci con costo e confine,
 > verificate nel codice prima di dichiararle mancanti. Aspetta la decisione di
@@ -844,7 +868,7 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
 | 1 | ~~Generatore immagini: cronologia, «rigenera», «apri nell'editor»~~ **fatto il 26/7** | — |
-| 2 | Inviti al team **per chi non ha ancora un account**: link con token a scadenza e registrazione che porta dentro al progetto | L'invio vero usa l'SMTP che ora si configura da /admin |
+| 2 | ~~Inviti al team per chi non ha ancora un account~~ **fatto il 26/7** | — |
 | 3 | Settimo split e altra riduzione dei 247 `as any` | Nessuno |
 | 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
 | 5 | Notifica in-app (non solo email) per invito e passaggio di stato, con la campanella già esistente | Nessuno |
