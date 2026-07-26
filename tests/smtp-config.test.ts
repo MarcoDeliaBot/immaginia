@@ -19,6 +19,7 @@ const valid: SmtpConfig = {
   pass: "segreta",
   from: "Immaginia <info@immaginia.com>",
   secure: true,
+  allowSelfSigned: false,
 };
 
 describe("mittente", () => {
@@ -132,6 +133,47 @@ describe("avvisi che non bloccano", () => {
 
   it("una configurazione coerente non produce allarmi inutili", () => {
     assert.deepEqual(smtpWarnings(valid), []);
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// La deroga sul certificato è l'unica impostazione che *abbassa* una difesa.
+// Questi test esistono per una ragione sola: renderla impossibile da accendere
+// per distrazione. Devono restare severi anche se un domani infastidiscono.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("deroga sul certificato TLS", () => {
+  it("è spenta se non la si chiede", () => {
+    const check = validateSmtp({ ...valid, allowSelfSigned: undefined });
+    assert.ok(check.ok && check.config.allowSelfSigned === false);
+  });
+
+  it("si accende solo con un vero `true`, non con un valore che gli somiglia", () => {
+    for (const bugia of ["true", 1, "1", "si", {}, []] as unknown[]) {
+      const check = validateSmtp({
+        ...valid,
+        allowSelfSigned: bugia as boolean,
+      });
+      assert.ok(check.ok && check.config.allowSelfSigned === false, String(bugia));
+    }
+    const acceso = validateSmtp({ ...valid, allowSelfSigned: true });
+    assert.ok(acceso.ok && acceso.config.allowSelfSigned === true);
+  });
+
+  it("quando è accesa lo si dice, e si dice anche che cosa si perde", () => {
+    const notes = smtpWarnings({ ...valid, allowSelfSigned: true });
+    const testo = notes.join(" ");
+    assert.ok(notes.length >= 1);
+    assert.match(testo, /cifrata/i);
+    assert.match(testo, /non verificato|nessuno garantisce/i);
+  });
+
+  it("da spenta non aggiunge rumore", () => {
+    assert.deepEqual(smtpWarnings({ ...valid, allowSelfSigned: false }), []);
+  });
+
+  it("`describeSmtp` la riporta al pannello: una spunta invisibile è peggio di nessuna spunta", () => {
+    assert.equal(describeSmtp({ ...valid, allowSelfSigned: true }).allowSelfSigned, true);
+    assert.equal(describeSmtp(valid).allowSelfSigned, false);
   });
 });
 

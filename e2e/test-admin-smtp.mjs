@@ -34,6 +34,7 @@ let stored = {
   user: "info@vecchio.it",
   from: "Immaginia <info@vecchio.it>",
   secure: false,
+  allowSelfSigned: false,
   hasPassword: true,
   configured: true,
 };
@@ -99,11 +100,24 @@ await page.route("**/api/admin/**", async (route) => {
         user: lastPost.user,
         from: lastPost.from,
         secure: lastPost.port === 465,
+        allowSelfSigned: lastPost.allowSelfSigned === true,
         hasPassword: stored.hasPassword || Boolean(lastPost.pass),
         configured: true,
       };
       source = "database";
-      return json({ ok: true, settings: stored, warnings: [], source });
+      // Il vero server aggiunge l'avviso via `smtpWarnings`: qui si riproduce,
+      // perché il punto del controllo è che la deroga non resti silenziosa.
+      return json({
+        ok: true,
+        settings: stored,
+        warnings: stored.allowSelfSigned
+          ? [
+              "Stai accettando un certificato non verificato: la connessione resta cifrata, ma nessuno garantisce che dall'altra parte ci sia il tuo server.",
+            ]
+          : [],
+        source,
+        lettura: "ok",
+      });
     }
     return json({ ok: true, settings: stored, warnings: [], source });
   }
@@ -199,6 +213,36 @@ try {
     { timeout: 15_000 },
   );
   check(true, "il rifiuto del server di posta viene riportato per esteso, codice compreso");
+
+  // ── 5-bis. La deroga sul certificato: spenta per default, e mai muta ──
+  check(
+    (await page.isChecked('[data-testid="smtp-allow-self-signed"]')) === false,
+    "la deroga sul certificato parte spenta",
+  );
+  check(
+    lastPost?.allowSelfSigned === false,
+    "se non la si tocca, al server arriva un no esplicito",
+  );
+
+  await page.check('[data-testid="smtp-allow-self-signed"]');
+  await page.click('[data-testid="smtp-save"]');
+  await page.waitForSelector('[data-testid="smtp-warnings"]', { timeout: 10_000 });
+  check(
+    lastPost?.allowSelfSigned === true,
+    "quando la si sceglie, la deroga arriva al server",
+  );
+  const avviso = await page.textContent('[data-testid="smtp-warnings"]');
+  check(
+    /cifrata/i.test(avviso) && /nessuno garantisce/i.test(avviso),
+    "accesa, il pannello dice che cosa si sta perdendo — non solo che è accesa",
+  );
+  check(
+    (await page.isChecked('[data-testid="smtp-allow-self-signed"]')) === true,
+    "la scelta resta visibile dopo il salvataggio",
+  );
+
+  // Si rimette come prima: gli scenari seguenti non devono ereditarla.
+  await page.uncheck('[data-testid="smtp-allow-self-signed"]');
 
   // ── 6. Scritto ma non rileggibile: MAI dire «salvato» ──
   // È il difetto segnalato da Marco. Il salvataggio andava a buon fine, la

@@ -38,7 +38,7 @@ import { loadSmtp, saveSmtpConfig } from "@/lib/server/smtp-store";
  */
 const diagnosi = (message: string): string => {
   if (/self.signed|SELF_SIGNED|altnames|CERT_|unable to verify/i.test(message)) {
-    return " — Il certificato TLS del server di posta non è valido per quel nome (spesso è quello predefinito di Plesk). Si risolve nel pannello ServerPlan: genera un certificato Let's Encrypt per il dominio e attiva «proteggi il server di posta» con quello.";
+    return " — Il certificato TLS del server di posta non è valido per quel nome (spesso è quello predefinito di Plesk). Due strade: la definitiva è generare un Let's Encrypt nel pannello ServerPlan (includendo il sottodominio «mail») e assegnarlo al server di posta; la rapida è la spunta «accetta il certificato di questo server» qui sopra, che fa partire le email subito ma lascia la connessione non autenticata.";
   }
   if (/ENOTFOUND|getaddrinfo/i.test(message)) {
     return " — Quel nome non esiste nel DNS: controlla il server di posta in uscita. Per immaginia.com il record MX punta a mail.immaginia.com.";
@@ -79,6 +79,8 @@ const app = new Hono<{ Variables: AdminVariables }>()
         // Vuota = «non cambiarla». Il pannello non la rimanda mai indietro.
         pass: z.string().max(400).optional(),
         from: z.string().max(200),
+        // Deroga esplicita sulla verifica del certificato: assente = no.
+        allowSelfSigned: z.boolean().optional(),
       }),
     ),
     async (c) => {
@@ -171,6 +173,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
           port: config.port,
           secure: config.secure,
           auth: config.user ? { user: config.user, pass: config.pass } : undefined,
+          // La deroga vale solo se è stata scelta: `rejectUnauthorized` resta
+          // `true` in tutti gli altri casi, compreso quello in cui il campo
+          // non è mai stato salvato.
+          tls: { rejectUnauthorized: !config.allowSelfSigned },
         });
         await transporter.sendMail({
           from: config.from,
@@ -184,7 +190,11 @@ const app = new Hono<{ Variables: AdminVariables }>()
         });
         return c.json({
           ok: true,
-          message: `Email inviata a ${to}. Se non arriva entro qualche minuto controlla lo spam: è il sintomo tipico di SPF o DKIM mancanti.`,
+          message:
+            `Email inviata a ${to}. Se non arriva entro qualche minuto controlla lo spam: è il sintomo tipico di SPF o DKIM mancanti.` +
+            (config.allowSelfSigned
+              ? " ⚠️ Il certificato del server non è stato verificato: l'invio funziona, ma la connessione non è autenticata. Rimetti la spunta quando avrai un certificato valido."
+              : ""),
         });
       } catch (error) {
         // Il messaggio del server di posta è la cosa più utile che abbiamo:

@@ -35,6 +35,7 @@ interface SmtpView {
   user: string;
   from: string;
   secure: boolean;
+  allowSelfSigned: boolean;
   hasPassword: boolean;
   configured: boolean;
 }
@@ -52,6 +53,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   const [pass, setPass] = useState("");
   const [from, setFrom] = useState("");
   const [hasPassword, setHasPassword] = useState(false);
+  const [allowSelfSigned, setAllowSelfSigned] = useState(false);
   const [source, setSource] = useState<string>("nessuna");
   const [lettura, setLettura] = useState<Lettura>("ok");
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -75,6 +77,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
       setUser(settings.user ?? "");
       setFrom(settings.from ?? "");
       setHasPassword(settings.hasPassword === true);
+      setAllowSelfSigned(settings.allowSelfSigned === true);
     }
     setWarnings(Array.isArray(data?.warnings) ? data.warnings : []);
     if (typeof data?.source === "string") setSource(data.source);
@@ -106,7 +109,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
       const response = await fetch("/api/admin/smtp", {
         method: "POST",
         headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
-        body: JSON.stringify({ host, port, user, pass, from }),
+        body: JSON.stringify({ host, port, user, pass, from, allowSelfSigned }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || body?.ok === false) {
@@ -258,6 +261,33 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
           La password viene salvata <b>cifrata</b> e non viene mai rimandata
           indietro: qui vedi solo se c&apos;è.
         </p>
+
+        {/* ── Deroga sul certificato ──
+            Serve a chi ha un server con il certificato predefinito del
+            pannello di controllo (Plesk, cPanel): senza questa spunta le
+            email non partono affatto. Ma è una deroga, e l'etichetta lo dice
+            prima che venga scelta — non dopo, in un aiuto che nessuno apre. */}
+        <label className="mt-4 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <input
+            type="checkbox"
+            checked={allowSelfSigned}
+            data-testid="smtp-allow-self-signed"
+            onChange={(event) => setAllowSelfSigned(event.target.checked)}
+            className="mt-1 size-5 shrink-0 accent-amber-600"
+          />
+          <span className="text-[14.5px] leading-6 text-amber-900">
+            <b>Accetta il certificato di questo server anche se non è verificabile.</b>
+            <br />
+            Serve quando il server di posta presenta il certificato predefinito
+            del pannello (per esempio quello di Plesk), che non vale per nessun
+            nome: senza questa spunta l&apos;invio viene rifiutato. La
+            connessione resta <b>cifrata</b>, ma non più <b>autenticata</b>:
+            nessuno garantisce che dall&apos;altra parte ci sia davvero il tuo
+            server, e su quella connessione viaggia la password della casella.
+            Usala come ponte, e togli la spunta quando avrai un certificato
+            valido.
+          </span>
+        </label>
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button

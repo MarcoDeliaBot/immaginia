@@ -115,10 +115,30 @@ Due errori miei, che contano più del refuso SQL:
   resta è **fuori** dall'applicazione, e viene detto con parole invece che
   con un errore in inglese.
 
-**Resta a Marco:** generare il Let's Encrypt in Plesk includendo il
-sottodominio `mail`, e assegnarlo al server di posta in «Strumenti e
-impostazioni → Certificati SSL/TLS → Certificato per la protezione della
-posta». Poi ripetere «Invia prova».
+### La deroga sul certificato (26/7, decisione di Marco)
+
+Il certificato è **sul suo server**, non nel nostro codice: senza accesso a
+Plesk non lo posso sistemare io, e le email restavano ferme. Marco ha chiesto
+di sbloccare l'invio subito. Non l'avevo fatto di mia iniziativa perché
+abbassa una difesa; chiesto esplicitamente, è la sua chiamata e si fa — ma si
+fa **bene**, non di nascosto:
+
+· Spunta esplicita nel pannello, **spenta per default**, con accanto scritto
+  che cosa comporta: la connessione resta *cifrata* ma non più *autenticata*,
+  e su quella connessione viaggia la password della casella.
+· `allowSelfSigned` vive in `SmtpConfig`, si salva nel database e vale sia per
+  la prova d'invio sia per **le email vere** — altrimenti «la prova funziona»
+  sarebbe stata una promessa falsa.
+· Si accende solo con un `true` booleano: `"true"`, `1`, `"1"`, `"si"` non
+  bastano. Cinque test unitari lo verificano, e devono restare severi anche se
+  un domani danno fastidio.
+· Quando è accesa, l'avviso compare nel pannello **e** in coda a ogni esito
+  della prova d'invio. Una difesa abbassata non deve mai diventare silenziosa.
+
+**Resta comunque a Marco, ed è la soluzione vera:** generare il Let's Encrypt
+in Plesk includendo il sottodominio `mail`, assegnarlo al server di posta in
+«Strumenti e impostazioni → Certificati SSL/TLS → Certificato per la
+protezione della posta», e poi **togliere la spunta**.
 
 ---
 

@@ -25,6 +25,7 @@ const KEYS = {
   user: "smtp.user",
   pass: "smtp.pass",
   from: "smtp.from",
+  allowSelfSigned: "smtp.allowSelfSigned",
 } as const;
 
 /**
@@ -70,6 +71,12 @@ export const loadSmtp = async (): Promise<LoadedSmtp> => {
       pass,
       from,
       secure: safePort === 465,
+      // Solo la stringa esatta "1" vale come sì. Un default che si accende
+      // per distrazione qui significherebbe spedire la password a chiunque
+      // sappia mettersi in mezzo.
+      allowSelfSigned:
+        (stored[KEYS.allowSelfSigned] ?? process.env.SMTP_ALLOW_SELF_SIGNED) ===
+        "1",
     },
     origine: stored[KEYS.host]
       ? "database"
@@ -96,6 +103,7 @@ export const saveSmtpConfig = async (
       [KEYS.user]: config.user,
       [KEYS.pass]: config.pass ? encryptSecret(config.pass) : "",
       [KEYS.from]: config.from,
+      [KEYS.allowSelfSigned]: config.allowSelfSigned ? "1" : "0",
     },
     updatedBy,
   );

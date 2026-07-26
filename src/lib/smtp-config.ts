@@ -20,6 +20,20 @@ export interface SmtpConfig {
   from: string;
   /** 465 implica TLS diretto; su 587 si parte in chiaro e si sale con STARTTLS. */
   secure: boolean;
+  /**
+   * Accetta un certificato TLS che non si riesce a verificare (autofirmato, o
+   * intestato a un nome diverso).
+   *
+   * **Default `false`, e deve restare così.** Con `true` la connessione resta
+   * cifrata ma non più *autenticata*: nessuno garantisce che dall'altra parte
+   * ci sia davvero il tuo server, e su quella connessione viaggia la password
+   * della casella. Esiste perché i pannelli tipo Plesk installano un
+   * certificato predefinito valido per nessun nome, e chi ospita in casa
+   * propria non deve restare senza email per questo — ma è una deroga
+   * consapevole, non una comodità: l'interfaccia lo dice e la prova di invio
+   * lo ripete a ogni esito.
+   */
+  allowSelfSigned: boolean;
 }
 
 export const EMPTY_SMTP: SmtpConfig = {
@@ -29,6 +43,7 @@ export const EMPTY_SMTP: SmtpConfig = {
   pass: "",
   from: "",
   secure: true,
+  allowSelfSigned: false,
 };
 
 /** Porte che hanno senso per la posta in uscita, con il perché di ciascuna. */
@@ -100,6 +115,9 @@ export const validateSmtp = (input: Partial<SmtpConfig>): SmtpCheck => {
       // La cifratura la decide la porta, non una spunta: 465 è TLS diretto,
       // tutto il resto parte in chiaro e sale con STARTTLS.
       secure: port === 465,
+      // Solo un `true` esplicito abbassa la verifica: qualunque altro valore
+      // — mancante, stringa, null — vale «no».
+      allowSelfSigned: input.allowSelfSigned === true,
     },
   };
 };
@@ -126,6 +144,7 @@ export const describeSmtp = (config: SmtpConfig) => ({
   user: config.user,
   from: config.from,
   secure: config.secure,
+  allowSelfSigned: config.allowSelfSigned,
   hasPassword: config.pass.length > 0,
   configured: Boolean(config.host && config.from),
 });
@@ -136,6 +155,11 @@ export const describeSmtp = (config: SmtpConfig) => ({
  */
 export const smtpWarnings = (config: SmtpConfig): string[] => {
   const notes: string[] = [];
+  if (config.allowSelfSigned) {
+    notes.push(
+      "Stai accettando un certificato non verificato: la connessione resta cifrata, ma nessuno garantisce che dall'altra parte ci sia il tuo server. Va bene come ponte; la soluzione definitiva è un certificato valido sul server di posta.",
+    );
+  }
   if (config.port === 25) {
     notes.push(
       "La porta 25 non è cifrata e molti provider la bloccano: usa 465 o 587 se puoi.",

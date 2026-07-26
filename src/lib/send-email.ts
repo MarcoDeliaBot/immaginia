@@ -29,6 +29,11 @@ async function sendViaSmtp(
       port: config.port,
       secure: config.secure,
       auth: config.user ? { user: config.user, pass: config.pass } : undefined,
+      // Stessa regola della prova di invio in /admin: la verifica del
+      // certificato si abbassa **solo** se è stata scelta esplicitamente.
+      // Averlo qui e non solo nella prova è ciò che rende «la prova
+      // funziona» una promessa vera anche per le email reali.
+      tls: { rejectUnauthorized: !config.allowSelfSigned },
     });
     await transporter.sendMail({
       from: config.from || fallbackFrom,
