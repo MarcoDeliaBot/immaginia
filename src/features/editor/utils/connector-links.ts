@@ -24,6 +24,7 @@ import {
 } from "@/features/editor/utils/object-id";
 import {
   layoutDiagram,
+  midpointOf,
   type LayoutEdge,
   type LayoutNode,
 } from "@/features/editor/utils/diagram-layout";
@@ -33,7 +34,7 @@ export interface ConnectorLink {
   from: string;
   to: string;
   style: ConnectorStyle;
-  kind: "line" | "head";
+  kind: "line" | "head" | "label";
 }
 
 export const getConnectorLink = (object: fabric.Object): ConnectorLink | null => {
@@ -179,6 +180,17 @@ export const refreshConnectors = (canvas: fabric.Canvas): number => {
     // Riapplica i vincoli: dopo un caricamento da JSON l'oggetto torna un path
     // qualunque, e un connettore trascinabile si staccherebbe dalle caselle.
     object.set({ lockMovementX: true, lockMovementY: true, hasControls: false });
+
+    // L'etichetta (26/7) non è un path: si sposta, non si ridisegna. Sta sul
+    // punto medio misurato LUNGO la linea, perché su un gomito il punto medio
+    // fra gli estremi cadrebbe fuori dal tracciato.
+    if (link.kind === "label") {
+      const mid = midpointOf(geometry.points);
+      object.set({ left: mid.x, top: mid.y, originX: "center", originY: "center" });
+      object.setCoords();
+      updated++;
+      continue;
+    }
     try {
       applyPath(
         object as fabric.Path,
@@ -301,6 +313,82 @@ export const autoLayoutDiagram = (canvas: fabric.Canvas): number => {
   refreshConnectors(canvas);
   canvas.requestRenderAll();
   return moved;
+};
+
+
+/**
+ * Scrive (o cancella) l'etichetta di un connettore: è il «sì» e il «no» che
+ * escono da una decisione, e senza di essi un diagramma con biforcazioni non
+ * si legge.
+ *
+ * Testo vuoto = si toglie. Non si lascia un'etichetta vuota sul foglio: è un
+ * oggetto invisibile che si seleziona per sbaglio.
+ */
+export const setConnectorLabel = (
+  canvas: fabric.Canvas,
+  connectorId: string,
+  text: string,
+): boolean => {
+  const parts = canvas
+    .getObjects()
+    .filter((object) => getConnectorLink(object)?.id === connectorId);
+  if (!parts.length) return false;
+
+  const existing = parts.find((object) => getConnectorLink(object)?.kind === "label");
+  const clean = text.trim();
+
+  if (!clean) {
+    if (existing) {
+      canvas.remove(existing);
+      canvas.requestRenderAll();
+    }
+    return true;
+  }
+
+  if (existing) {
+    (existing as fabric.Textbox).set({ text: clean });
+    existing.setCoords();
+    canvas.requestRenderAll();
+    return true;
+  }
+
+  const line = parts.find((object) => getConnectorLink(object)?.kind === "line");
+  const link = line ? getConnectorLink(line) : null;
+  if (!link) return false;
+
+  const label = new fabric.Textbox(clean, {
+    fontSize: 16,
+    fill: "#1A1533",
+    // Sfondo pieno: un'etichetta sopra la linea, senza fondo, si legge male
+    // proprio nel punto in cui la linea passa.
+    backgroundColor: "#ffffff",
+    textAlign: "center",
+    width: Math.max(60, clean.length * 10),
+    originX: "center",
+    originY: "center",
+    lockMovementX: true,
+    lockMovementY: true,
+    hasControls: false,
+    objectCaching: false,
+    name: "connector-label",
+  });
+  (label as unknown as { objectId: string }).objectId = newEditorObjectId();
+  (label as unknown as { connector: ConnectorLink }).connector = {
+    ...link,
+    kind: "label",
+  };
+  canvas.add(label);
+  refreshConnectors(canvas);
+  return true;
+};
+
+/** L'id del connettore a cui appartiene l'oggetto selezionato, se ce n'è uno. */
+export const selectedConnectorId = (canvas: fabric.Canvas): string | null => {
+  for (const object of canvas.getActiveObjects()) {
+    const link = getConnectorLink(object);
+    if (link) return link.id;
+  }
+  return null;
 };
 
 /** Toglie i connettori che riguardano un oggetto (usato quando lo si elimina). */

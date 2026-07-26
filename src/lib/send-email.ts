@@ -7,26 +7,35 @@
 // Fallback: se SMTP non è configurato e c'è RESEND_API_KEY, passa da Resend.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Dal 26/7 la configurazione arriva PRIMA dal database (pannello Admin) e poi
+// dalle variabili d'ambiente: se Marco cambia la porta dal pannello, quella è
+// la volontà più recente e deve vincere su ciò che è rimasto su Vercel.
+// L'ambiente resta la via di bootstrap, così il recupero password funziona
+// anche su un database appena creato.
 async function sendViaSmtp(
   to: string,
-  from: string,
+  fallbackFrom: string,
   subject: string,
   html: string,
 ): Promise<boolean> {
-  const host = process.env.SMTP_HOST;
-  if (!host) return false;
   try {
+    const { loadSmtpConfig } = await import("@/lib/server/smtp-store");
+    const config = await loadSmtpConfig();
+    if (!config.host) return false;
+
     const nodemailer = await import("nodemailer");
-    const port = Number(process.env.SMTP_PORT || 465);
     const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465,
-      auth: process.env.SMTP_USER
-        ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
-        : undefined,
+      host: config.host,
+      port: config.port,
+      secure: config.secure,
+      auth: config.user ? { user: config.user, pass: config.pass } : undefined,
     });
-    await transporter.sendMail({ from, to, subject, html });
+    await transporter.sendMail({
+      from: config.from || fallbackFrom,
+      to,
+      subject,
+      html,
+    });
     return true;
   } catch {
     return false;
@@ -139,5 +148,91 @@ export async function sendVerifyEmail(
   return (
     (await sendViaSmtp(to, from, subject, html)) ||
     (await sendViaResend(to, from, subject, html))
+  );
+}
+
+// ── AVVISI DI SQUADRA (26/7) ────────────────────────────────────────────────
+// Un invito e un passaggio in revisione sono cose che accadono mentre non stai
+// guardando: senza un'email si scoprono per caso, giorni dopo.
+//
+// Non falliscono mai in modo rumoroso: se l'email non parte, l'invito è già
+// registrato nel database e la persona lo vedrà comunque entrando. L'email è
+// un avviso, non il meccanismo.
+
+const shell = (title: string, body: string, action?: { label: string; href: string }) => `
+  <div style="font-family:Inter,Arial,sans-serif;max-width:520px;margin:0 auto;padding:28px;color:#1A1533">
+    <div style="font-size:22px;font-weight:800;margin-bottom:6px">
+      <span style="color:#7C3AED">imm</span>aginia
+    </div>
+    <h2 style="font-size:19px;margin:18px 0 8px">${title}</h2>
+    <p style="font-size:14px;line-height:1.6;color:#453F5C">${body}</p>
+    ${
+      action
+        ? `<p style="margin:26px 0">
+             <a href="${action.href}"
+                style="background:#7C3AED;color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;display:inline-block">
+               ${action.label}
+             </a>
+           </p>`
+        : ""
+    }
+    <p style="font-size:12px;color:#6B6580;line-height:1.6">
+      Ricevi questa email perché fai parte di un progetto su Immaginia.
+    </p>
+  </div>`;
+
+const ROLE_WORDS: Record<string, string> = {
+  approver: "Approvatore — puoi approvare o rimandare indietro il lavoro",
+  editor: "Redattore — puoi lavorare al progetto e mandarlo in revisione",
+  commenter: "Commentatore — puoi vedere e commentare",
+};
+
+/** Invito a un progetto. `false` se l'email non è partita: non è un errore. */
+export async function sendTeamInviteEmail(opts: {
+  to: string;
+  projectName: string;
+  role: string;
+  invitedBy: string;
+  link: string;
+}): Promise<boolean> {
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const html = shell(
+    `${opts.invitedBy} ti ha aggiunto a «${opts.projectName}»`,
+    `Il tuo ruolo: <b>${ROLE_WORDS[opts.role] ?? opts.role}</b>.`,
+    { label: "Apri la bacheca", href: opts.link },
+  );
+  const subject = `Sei nel team di «${opts.projectName}» — Immaginia`;
+  return (
+    (await sendViaSmtp(opts.to, from, subject, html)) ||
+    (await sendViaResend(opts.to, from, subject, html))
+  );
+}
+
+/** Avviso di cambio colonna: lo riceve chi deve fare la mossa successiva. */
+export async function sendStageEmail(opts: {
+  to: string;
+  projectName: string;
+  from: string;
+  to_: string;
+  movedBy: string;
+  link: string;
+}): Promise<boolean> {
+  const sender = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const inReview = opts.to_ === "revisione";
+  const html = shell(
+    inReview
+      ? `«${opts.projectName}» aspetta la tua revisione`
+      : `«${opts.projectName}» è passato a ${opts.to_}`,
+    inReview
+      ? `${opts.movedBy} ha finito di lavorarci e l'ha mandato in revisione.`
+      : `${opts.movedBy} l'ha spostato da ${opts.from} a <b>${opts.to_}</b>.`,
+    { label: "Apri il progetto", href: opts.link },
+  );
+  const subject = inReview
+    ? `Da rivedere: «${opts.projectName}» — Immaginia`
+    : `«${opts.projectName}» → ${opts.to_} — Immaginia`;
+  return (
+    (await sendViaSmtp(opts.to, sender, subject, html)) ||
+    (await sendViaResend(opts.to, sender, subject, html))
   );
 }

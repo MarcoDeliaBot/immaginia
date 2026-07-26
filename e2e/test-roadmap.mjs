@@ -31,7 +31,7 @@ try {
   // Una sola fonte per la versione attesa: l'etichetta stampata era rimasta a
   // «-14» mentre il controllo verificava «-16», e un log che dice il falso è
   // peggio di un log assente — sembra che il test controlli un'altra cosa.
-  const ROADMAP_VERSION = "2026.07.26-16";
+  const ROADMAP_VERSION = "2026.07.26-17";
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')
@@ -76,7 +76,12 @@ try {
       text.includes("quanti aspettano una risposta") &&
       text.includes("si modificano dal pannello di controllo") &&
       text.includes("Roadmap alimentata dalle vostre richieste") &&
-      text.includes("Sottotitoli video"),
+      text.includes("Sottotitoli video") &&
+      // Consegnati il 26/7 nella release -17: erano promesse in coda, ora
+      // sono fatti, e la pagina deve raccontarlo dalla parte giusta.
+      text.includes("generatore di immagini ha una pagina tutta sua") &&
+      text.includes("Chiedo una critica") &&
+      text.includes("Impostazioni email nel pannello di controllo"),
     "i nuovi requisiti sono presenti",
   );
 

@@ -32,9 +32,11 @@ import {
 import { adminHeaders } from "./admin-types";
 import {
   DEFAULT_THEME,
+  LANDING_SECTIONS,
   type PageBlock,
   type PageContent,
   type PageTheme,
+  type SectionOverride,
 } from "@/lib/page-content";
 
 interface PageOption {
@@ -109,6 +111,10 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
   const [data, setData] = useState<PagePayload | null>(null);
   const [blocks, setBlocks] = useState<PageBlock[]>([]);
   const [theme, setTheme] = useState<PageTheme>(DEFAULT_THEME);
+  // Riscrittura delle sezioni GIÀ esistenti (26/7). I blocchi aggiungono
+  // sezioni nuove; questo cambia il testo di quelle storiche, che prima si
+  // potevano toccare solo modificando l'HTML a mano.
+  const [sections, setSections] = useState<Record<string, SectionOverride>>({});
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
@@ -132,6 +138,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
         setData(body);
         setBlocks(body.content?.blocks ?? []);
         setTheme(body.content?.theme ?? DEFAULT_THEME);
+        setSections(body.content?.sections ?? {});
         setDirty(false);
       } catch {
         setData(null);
@@ -173,7 +180,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
       const response = await fetch(`/api/admin/pages/${page}`, {
         method: "POST",
         headers: adminHeaders(adminKey, true),
-        body: JSON.stringify({ content: { blocks, theme } }),
+        body: JSON.stringify({ content: { blocks, theme, sections } }),
       });
       const body = await response.json().catch(() => ({ ok: false }));
       if (body?.ok) {
@@ -279,6 +286,61 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                 {message.text}
               </p>
             )}
+
+            {/* ── Sezioni già esistenti (26/7) ──
+                Solo titolo e primo paragrafo: la landing è HTML curato a mano
+                e non vogliamo rigenerarla. Lasciare un campo vuoto significa
+                «tieni il testo originale», non «cancellalo». */}
+            <fieldset className="mt-6 rounded-xl border p-4" data-testid="pages-sections">
+              <legend className="px-2 text-[15px] font-semibold text-slate-900">
+                Sezioni già presenti nella pagina
+              </legend>
+              <p className="text-[14px] leading-6 text-slate-600">
+                Riscrivi titolo e testo delle sezioni che ci sono già. Campo
+                vuoto = resta il testo originale.
+              </p>
+              <div className="mt-3 flex flex-col gap-4">
+                {LANDING_SECTIONS.map((section) => (
+                  <div key={section.id} data-testid={`pages-section-${section.id}`}>
+                    <p className="text-[14.5px] font-medium text-slate-800">
+                      {section.label}
+                    </p>
+                    <input
+                      type="text"
+                      value={sections[section.id]?.heading ?? ""}
+                      placeholder="titolo (vuoto = originale)"
+                      data-testid={`section-heading-${section.id}`}
+                      onChange={(event) =>
+                        setSections({
+                          ...sections,
+                          [section.id]: {
+                            ...sections[section.id],
+                            heading: event.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 h-11 w-full rounded-lg border px-3 text-[14.5px]"
+                    />
+                    <textarea
+                      value={sections[section.id]?.body ?? ""}
+                      rows={2}
+                      placeholder="testo (vuoto = originale)"
+                      data-testid={`section-body-${section.id}`}
+                      onChange={(event) =>
+                        setSections({
+                          ...sections,
+                          [section.id]: {
+                            ...sections[section.id],
+                            body: event.target.value,
+                          },
+                        })
+                      }
+                      className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[14.5px] leading-6"
+                    />
+                  </div>
+                ))}
+              </div>
+            </fieldset>
 
             {/* ── Tema (variante A) ── */}
             <fieldset className="mt-6 rounded-xl border p-4">

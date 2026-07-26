@@ -104,6 +104,16 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
+  roadmap.includes("RELEASE 2026.07.26-17") &&
+    continua.includes("generatore, critica, email e sesto split") &&
+    stato.includes("Generatore di immagini con pagina propria") &&
+    publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
+    publicPage.includes("Impostazioni email nel pannello di controllo") &&
+    read("src/app/sitemap.ts").includes("/genera-immagini") &&
+    read("src/app/(marketing)/_landing.html").includes('href="/genera-immagini"'),
+  "la release del generatore, della critica e delle email è registrata ovunque",
+);
+check(
   roadmap.includes("RELEASE 2026.07.26-16") &&
     continua.includes("otto cantieri, changelog e guida di migrazione") &&
     stato.includes("La storia delle versioni, visibile") &&

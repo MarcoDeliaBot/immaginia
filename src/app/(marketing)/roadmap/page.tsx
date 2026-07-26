@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-16";
+const ROADMAP_VERSION = "2026.07.26-17";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,15 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  "Il generatore di immagini ha una pagina tutta sua: descrivi, scegli stile e proporzioni, scarichi. Prima esisteva solo dentro l’editor, e per provarlo bisognava creare un progetto",
+  "Le proporzioni del generatore arrivano davvero al modello: un’immagine orizzontale nasce orizzontale, non è un quadrato ritagliato dopo. I limiti del servizio gratuito sono scritti nella pagina invece di essere scoperti al terzo tentativo",
+  "«Chiedo una critica» è sotto ogni lavoro pubblicato, dove il lavoro si guarda: si vota su quattro aspetti e si scrivono un pregio e un suggerimento. Un voto senza spiegazione non viene accettato",
+  "Gli inviti nel team e i passaggi di stato di un progetto arrivano per email a chi è coinvolto — tranne a chi ha appena fatto la mossa",
+  "Le sezioni già esistenti della homepage si riscrivono dal pannello di controllo: prima si potevano solo aggiungere sezioni nuove in fondo",
+  "Collage: riempi tutte le celle vuote con un colpo solo, e scambi due foto trascinandole fra celle",
+  "Diagrammi: i connettori portano un’etichetta, che resta sul punto di mezzo della linea anche quando la linea gira",
+  "Impostazioni email nel pannello di controllo: il server di posta si configura da lì, con una prova di invio vera che riporta la risposta del server",
+  "La trascrizione dei sottotitoli non passa più da un sito esterno alla prima esecuzione: il modello viene servito da noi",
   "«La tua attività» ha una pagina sua, raggiungibile dal menu del profilo: la cronologia raggruppata per giorno, con oggi e ieri riconosciuti, invece di venti righe in fondo alla schermata iniziale",
   "Collage fotografico: otto disposizioni, quattro formati e lo spazio fra le foto regolabile. Ogni cella è una cornice vera, quindi ci trascini dentro una foto come in qualunque altra cornice",
   "Sottotitoli dall'audio: il riconoscimento vocale gira sul tuo computer e l'audio non esce mai dal browser. Ti diciamo prima quanto scarica e quanto ci vuole, e che vanno riletti",
@@ -123,7 +132,7 @@ const autonomous = [
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
   "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
-  "Inviti al team via email per chi non ha ancora un account",
+  "Inviti al team via email anche per chi non ha ancora un account (oggi arrivano a chi ce l’ha)",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];
 

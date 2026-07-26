@@ -601,6 +601,9 @@ export interface Editor {
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;
   fillFrameWithImage: (url: string) => boolean;
+  /** Riempie le celle vuote del collage in ordine di lettura. Torna quante. */
+  fillEmptyFrames: (urls: string[]) => number;
+  swapFrameImages: (a: fabric.Object, b: fabric.Object) => boolean;
   fillShapeWithImage: (url: string) => boolean;
   clearShapeImageFill: () => void;
   startImageShift: () => boolean;

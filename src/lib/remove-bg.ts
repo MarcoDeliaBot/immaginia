@@ -12,7 +12,7 @@
 // La LIBRERIA è self-hostata nel bundle (vedi transformers-runtime.ts): il
 // vecchio import dal CDN jsdelivr falliva sul live ("Couldn't split the image",
 // Marco 21/7). Il peso ONNX (~98.5MB fp16) è troppo grande per il repo: lo scarica
-// lo script di build scripts/fetch-remove-bg-model.mjs dentro public/models
+// lo script di build scripts/fetch-models.mjs dentro public/models
 // (servito dal nostro dominio); se manca, transformers.js ripiega sull'hub HF
 // (allowRemoteModels) e resta in cache nel browser dopo il primo uso.
 

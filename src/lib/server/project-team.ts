@@ -223,3 +223,65 @@ const fallbackBoard = async (userId: string): Promise<BoardEntry[]> => {
     return [];
   }
 };
+
+/** Nome e email di una persona: servono agli avvisi, non alla logica. */
+export const getUserContact = async (
+  userId: string,
+): Promise<{ name: string; email: string | null } | null> => {
+  try {
+    const result = await db.execute(sql`
+      SELECT "name", "email" FROM "user" WHERE "id" = ${userId} LIMIT 1
+    `);
+    const row = rowsOf(result)[0];
+    if (!row) return null;
+    return {
+      name: String(row.name ?? row.email ?? "Qualcuno"),
+      email: row.email ? String(row.email) : null,
+    };
+  } catch {
+    return null;
+  }
+};
+
+/** Il nome del progetto, per scriverlo nell'avviso invece dell'id. */
+export const getProjectName = async (projectId: string): Promise<string> => {
+  try {
+    const result = await db.execute(sql`
+      SELECT "name" FROM "project" WHERE "id" = ${projectId} LIMIT 1
+    `);
+    return String(rowsOf(result)[0]?.name ?? "Progetto");
+  } catch {
+    return "Progetto";
+  }
+};
+
+/**
+ * Chi va avvisato quando un progetto cambia colonna: il proprietario e i
+ * membri, tranne chi ha fatto la mossa — avvisare qualcuno di ciò che ha
+ * appena fatto lui è il modo più veloce per far ignorare le notifiche.
+ */
+export const getStageRecipients = async (
+  projectId: string,
+  actorId: string,
+): Promise<{ name: string; email: string }[]> => {
+  try {
+    const result = await db.execute(sql`
+      SELECT DISTINCT u."name", u."email"
+      FROM "user" u
+      WHERE u."id" IN (
+        SELECT "userId" FROM "project" WHERE "id" = ${projectId}
+        UNION
+        SELECT "userId" FROM "project_member" WHERE "projectId" = ${projectId}
+      )
+      AND u."id" <> ${actorId}
+      AND u."email" IS NOT NULL
+      LIMIT 20
+    `);
+    return rowsOf(result).map((row) => ({
+      name: String(row.name ?? row.email),
+      email: String(row.email),
+    }));
+  } catch {
+    return [];
+  }
+};

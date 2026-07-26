@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-16</title>
+  <title>Immaginia · Stato 2026.07.26-17</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-16 · aggiornata 26 luglio 2026</p>
-    <h1>Le cose si sistemano da sole, e finalmente si vede che cosa è cambiato</h1>
-    <p class="lead">Otto cantieri chiusi: attività in una pagina sua, collage fotografico, trascrizione dei sottotitoli che gira sul tuo computer, diagrammi che si dispongono da soli, sezioni pubblicate che compaiono davvero sulla homepage — e finalmente un changelog pubblico.</p>
+    <p class="meta">ROADMAP 2026.07.26-17 · aggiornata 26 luglio 2026</p>
+    <h1>Ogni strumento ha la sua porta d'ingresso</h1>
+    <p class="lead">Il generatore di immagini esce dall'editor e diventa una pagina sua, con proporzioni vere e limiti dichiarati. La critica arriva sotto ai lavori, dove il lavoro si guarda. Gli inviti al team partono per email, e il server di posta si configura dal pannello invece che da Vercel.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">NUOVO · GENERATORE</span><h3>Generatore di immagini con pagina propria</h3><p>Era solo un pannello dentro l'editor: per provarlo bisognava creare un progetto. Ora è <code>/genera-immagini</code>. Le proporzioni arrivano al modello — un 16:9 nasce 16:9, non è un quadrato ritagliato dopo.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · ONESTÀ</span><h3>I limiti scritti nella pagina</h3><p>Coda condivisa, 8 immagini al minuto, «schnell» significa pochi passi di calcolo, le immagini non si salvano da nessuna parte. Dichiarati prima, non scoperti al terzo tentativo.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · CRITICA</span><h3>«Chiedo una critica» sotto al lavoro</h3><p>Esisteva solo come elenco su /reputazione, cioè dopo. Ora si scrive dove il lavoro si guarda. L'autore non critica sé stesso e un voto senza spiegazione viene rifiutato con una frase, non con un codice.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · EMAIL</span><h3>Inviti e passaggi di stato per email</h3><p>Chi è coinvolto viene avvisato — tranne chi ha appena fatto la mossa. L'invio non blocca mai la risposta: un server di posta lento non deve far aspettare chi ha premuto «invita».</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · SMTP</span><h3>Il server di posta si configura da /admin</h3><p>Su Vercel <code>SMTP_PASS</code> è «Sensitive» e non era più rileggibile nemmeno dal proprietario. Ora la password si salva cifrata, non torna mai indietro, e c'è una prova di invio vera che riporta la risposta del server.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · PAGINE</span><h3>Anche le sezioni storiche si riscrivono</h3><p>L'editor sapeva solo aggiungere blocchi in fondo. Ora cambia il testo dentro le cinque sezioni già esistenti della homepage, senza toccare il markup curato a mano.</p></article>
+    <article class="card ok"><span class="tag ok">MODELLI IN CASA</span><h3>Whisper servito da noi</h3><p>Alla prima trascrizione i pesi non arrivano più da un dominio esterno. Un solo script scarica tutti i modelli a build-time, e se fallisce il build non si ferma: si ripiega sull'hub.</p></article>
+    <article class="card ok"><span class="tag ok">6° SPLIT</span><h3>use-editor 3.095 → 2.686</h3><p>Immagine dentro la forma estratta e tipizzata: 300 righe fuori, <code>as any</code> 260 → 247. Tre estrazioni in giornata, e il tetto è sceso ogni volta insieme al file.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · CHANGELOG</span><h3>La storia delle versioni, visibile</h3><p>Marco chiedeva dove fosse: non c'era. Ora sta su <code>/changelog</code>, scritta per chi usa Immaginia, raggiungibile dal footer e dalla roadmap.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · ATTIVITÀ</span><h3>Una pagina sua, raggruppata per giorno</h3><p>Esce dalla schermata iniziale ed entra nel menu del profilo. Con oggi e ieri riconosciuti e il riepilogo in cima: «che cosa ho fatto martedì» ora ha risposta.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · COLLAGE</span><h3>Otto disposizioni, celle che sono cornici vere</h3><p>Ci trascini dentro una foto come in qualunque altra cornice. Nessun oggetto nuovo da imparare né da mantenere.</p></article>

@@ -694,7 +694,7 @@ app.get(
       }
       const [enriched] = lightThumbs(await withTags(await markLiked([row], meId)));
       const { ownerId, ...rest } = enriched;
-      const design = { ...rest, mine: !!meId && meId === ownerId };
+      const design = { ...rest, mine: !!meId && meId === ownerId, signedIn: !!meId };
       return c.json({ design });
     } catch {
       return c.json({ error: "unavailable" }, 503);

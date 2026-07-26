@@ -40,6 +40,7 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
 import { AdminTicketBadge } from "./admin-ticket-badge";
+import { AdminSmtpPanel } from "./admin-smtp-panel";
 import { AdminStoragePanel } from "./admin-storage-panel";
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminPagesEditor } from "./admin-pages-editor";
@@ -664,6 +665,8 @@ const AdminPage = () => {
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
         <AdminMigratePanel adminKey={key} />
+
+        <AdminSmtpPanel adminKey={key} />
 
         <AdminStoragePanel adminKey={key} />
 

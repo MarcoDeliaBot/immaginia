@@ -22,6 +22,7 @@ import productAnalytics from "./product-analytics";
 import quest from "./quest";
 import team from "./team";
 import portfolio from "./portfolio";
+import smtp from "./smtp";
 
 import authConfig from "@/auth.config";
 
@@ -66,6 +67,7 @@ const routes = app
   .route("/quest", quest)
   .route("/team", team)
   .route("/portfolio", portfolio)
+  .route("/admin/smtp", smtp)
   .route("/health", health);
 
 export const GET = handle(app);

@@ -47,6 +47,39 @@ export const FrameSidebar = ({
   // rifare tutto per cambiare un margine.
   const [collageRatio, setCollageRatio] = useState<string>("square");
   const [collageGap, setCollageGap] = useState(12);
+  const [collageMsg, setCollageMsg] = useState<string | null>(null);
+  const multiRef = useRef<HTMLInputElement>(null);
+
+  // Riempimento in blocco (26/7): riempire otto celle una per una, ogni volta
+  // selezionando e cercando il file, e il momento in cui si smette di usare un
+  // collage.
+  const onPickMany = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []).filter((file) =>
+      file.type.startsWith("image/"),
+    );
+    event.target.value = "";
+    if (!files.length) return;
+    setCollageMsg(null);
+    let pending = files.length;
+    const urls: string[] = new Array(files.length);
+    files.forEach((file, index) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") urls[index] = reader.result;
+        pending -= 1;
+        // Si aspetta che TUTTE siano lette prima di piazzarle: altrimenti
+        // l'ordine dipenderebbe da quale file finisce di caricarsi per primo,
+        // cioe dalla dimensione, cioe dal caso.
+        if (pending === 0) {
+          const placed = editor?.fillEmptyFrames(urls.filter(Boolean)) ?? 0;
+          setCollageMsg(
+            placed > 0 ? t("collage.filled", { n: placed }) : t("collage.noEmpty"),
+          );
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  };
   const fileRef = useRef<HTMLInputElement>(null);
 
   const { baseFrames, letterFrames, digitFrames } = useMemo(() => {
@@ -127,6 +160,33 @@ export const FrameSidebar = ({
               className="mt-1 w-full accent-[#7C3AED]"
             />
           </label>
+
+          <label
+            className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed px-3 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:border-primary/60 hover:text-primary"
+            data-testid="collage-fill-all"
+          >
+            <ImagePlus className="size-4" aria-hidden />
+            {t("collage.fillAll")}
+            <input
+              ref={multiRef}
+              type="file"
+              accept="image/*"
+              multiple
+              className="hidden"
+              onChange={onPickMany}
+            />
+          </label>
+          <p className="mt-1 text-[13px] leading-5 text-slate-500">
+            {t("collage.fillAllHint")}
+          </p>
+          {collageMsg && (
+            <p
+              data-testid="collage-message"
+              className="mt-2 text-[13.5px] leading-6 text-slate-700"
+            >
+              {collageMsg}
+            </p>
+          )}
 
           <div className="mt-3 grid grid-cols-2 gap-2" data-testid="collage-layouts">
             {COLLAGE_LAYOUTS.map((layout) => (

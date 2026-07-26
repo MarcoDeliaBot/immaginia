@@ -33,13 +33,16 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.960 dal 26/7 (quinto split): pennello formato e ritaglio forma sono usciti
-// in `utils/editor-style-crop.ts`. Da 3.095 a 2.960 righe, e il tetto scende
-// con il file.
+// 2.686 dal 26/7, dopo tre estrazioni in una giornata: quinto split (pennello
+// formato e ritaglio → `editor-style-crop.ts`), il collage uscito in
+// `editor-frame-fill.ts` appena il tetto ne ha segnalato le 75 righe, e il
+// sesto split (immagine dentro la forma → `editor-shape-image.ts`, 300 righe).
+// Da 3.095 a 2.686, e il tetto scende insieme al file: un budget che si alza e
+// non torna mai giù smette di significare qualcosa.
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_960,
+  2_686,
   " righe",
 );
 check(
@@ -68,15 +71,14 @@ check(
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
 // del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
 // ora vivono a parte; questa soglia impedisce che ci rientrino.
-// 1.059 dal 26/7: il debito dichiarato poche ore prima è stato restituito
-// subito. La diagnostica storage è uscita in `admin-storage-panel.tsx` e il
-// file è sceso da 1.208 a 1.059 righe — sotto anche al tetto storico di
-// 1.190. Il tetto scende con lui: alzarlo e non riabbassarlo mai è il modo in
-// cui un budget smette di significare qualcosa.
+// 1.062 dal 26/7 (+3 su 1.059): tre righe per montare il pannello SMTP, che
+// nasce già in un file suo (`admin-smtp-panel.tsx`). È il modo giusto di
+// crescere: la funzione nuova non entra nel file grande, ci entra solo la
+// riga che la richiama. Resta comunque 128 righe sotto il tetto storico.
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_059,
+  1_062,
   " righe",
 );
 
@@ -88,6 +90,18 @@ const splitModules = [
     module: "src/features/editor/utils/editor-shape-factories.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createShapeFactories",
+  },
+  {
+    label: "immagine dentro la forma fuori da use-editor",
+    module: "src/features/editor/utils/editor-shape-image.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createShapeImageTools",
+  },
+  {
+    label: "riempimento collage fuori da use-editor",
+    module: "src/features/editor/utils/editor-frame-fill.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createFrameFillTools",
   },
   {
     label: "pennello formato e ritaglio fuori da use-editor",
@@ -145,6 +159,12 @@ const splitModules = [
     marker: "AdminTicketBadge",
   },
   {
+    label: "impostazioni SMTP fuori dal pannello Admin",
+    module: "src/app/admin/admin-smtp-panel.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminSmtpPanel",
+  },
+  {
     label: "diagnostica storage fuori dal pannello Admin",
     module: "src/app/admin/admin-storage-panel.tsx",
     consumer: "src/app/admin/page.tsx",
@@ -172,6 +192,30 @@ for (const { label, module, consumer, marker } of splitModules) {
     readFileSync(consumerPath, "utf8").includes(marker);
   report.push(`${wired ? "PASS" : "FAIL"} · ${label}`);
   if (!wired) failures.push(label);
+}
+
+// ── Modelli AI self-hostati (26/7) ──
+// I **pesi** non sono nel repository (decine di MB, scaricati a build-time),
+// ma i file di configurazione sì, e sono piccoli. Se qualcuno li cancellasse
+// «perché tanto ci sono i pesi», transformers.js tornerebbe silenziosamente
+// all'hub di Hugging Face: la funzione continuerebbe a funzionare e nessuno se
+// ne accorgerebbe, mentre l'IP di ogni utente ricomincerebbe a uscire.
+const modelConfigs = [
+  "public/models/Xenova/whisper-tiny/config.json",
+  "public/models/Xenova/whisper-tiny/preprocessor_config.json",
+  "public/models/Xenova/whisper-tiny/tokenizer.json",
+  "public/models/Xenova/whisper-tiny/generation_config.json",
+];
+const missingConfigs = modelConfigs.filter(
+  (relative) => !existsSync(path.join(root, relative)),
+);
+if (missingConfigs.length) {
+  failures.push("configurazioni dei modelli self-hostati");
+  report.push(
+    `FAIL · modelli self-hostati: mancano ${missingConfigs.join(", ")}`,
+  );
+} else {
+  report.push("PASS · modelli self-hostati: configurazioni presenti nel repo");
 }
 
 const projectsApi = readFileSync(

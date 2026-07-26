@@ -27,8 +27,12 @@ import {
   nextStages,
   type ProjectRole,
 } from "@/lib/project-workflow";
+import { sendStageEmail, sendTeamInviteEmail } from "@/lib/send-email";
 import {
   getBoardForUser,
+  getProjectName,
+  getStageRecipients,
+  getUserContact,
   getProjectMembers,
   getProjectRole,
   getProjectStage,
@@ -89,6 +93,34 @@ const app = new Hono()
         return c.json({ ok: false, error: "Colonna non ancora migrata." }, 503);
       }
       await logActivity(me, "project.stage", projectId, `${from}→${stage}`);
+
+      // Avviso a chi deve fare la mossa dopo (26/7). Un passaggio in revisione
+      // accade mentre l'altro non sta guardando: senza email si scopre per
+      // caso, giorni dopo. Non blocca la risposta e non fallisce mai in modo
+      // rumoroso — lo spostamento è già salvato.
+      void (async () => {
+        try {
+          const [name, actor, recipients] = await Promise.all([
+            getProjectName(projectId),
+            getUserContact(me),
+            getStageRecipients(projectId, me),
+          ]);
+          const origin = new URL(c.req.url).origin;
+          for (const person of recipients) {
+            await sendStageEmail({
+              to: person.email,
+              projectName: name,
+              from,
+              to_: stage,
+              movedBy: actor?.name ?? "Qualcuno",
+              link: `${origin}/board`,
+            });
+          }
+        } catch {
+          /* l'avviso è un di più: il lavoro vero è già fatto */
+        }
+      })();
+
       return c.json({ ok: true, stage, canMoveTo: nextStages(stage, role) });
     },
   )
@@ -172,6 +204,28 @@ const app = new Hono()
         return c.json({ ok: false, error: "Tabella non ancora migrata." }, 503);
       }
       await logActivity(me, "project.member", projectId, role);
+
+      // Email di invito (26/7): se non parte, l'invito resta comunque
+      // registrato e la persona lo vede entrando. L'email avvisa, non è il
+      // meccanismo — per questo non cambia la risposta.
+      void (async () => {
+        try {
+          const [name, actor] = await Promise.all([
+            getProjectName(projectId),
+            getUserContact(me),
+          ]);
+          await sendTeamInviteEmail({
+            to: email,
+            projectName: name,
+            role,
+            invitedBy: actor?.name ?? "Qualcuno",
+            link: `${new URL(c.req.url).origin}/board`,
+          });
+        } catch {
+          /* vedi sopra */
+        }
+      })();
+
       return c.json({ ok: true, members: await getProjectMembers(projectId) });
     },
   )

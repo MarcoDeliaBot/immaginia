@@ -1,0 +1,339 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IMPOSTAZIONI EMAIL (SMTP) — pannello Admin (26/7, richiesta di Marco).
+//
+// Prima l'invio si configurava solo con le variabili d'ambiente su Vercel: per
+// cambiare una porta bisognava passare da lì e rilanciare il deploy. E
+// `SMTP_PASS` è marcata «Sensitive», quindi non era più rileggibile nemmeno
+// dal proprietario: non c'era modo di verificare che cosa ci fosse scritto.
+//
+// Tre scelte:
+// · la **password non viene mai rimandata indietro** dal server: il campo
+//   resta vuoto e vuoto significa «lascia quella che c'è», non «cancellala»;
+// · c'è una **prova di invio vera**, perché «salvato» e «funziona» sono due
+//   cose diverse e la differenza si scopre solo provando;
+// · quando il server rifiuta, si riporta **il suo messaggio**: è la cosa più
+//   utile che abbiamo, molto più di un generico «non riuscito».
+// ─────────────────────────────────────────────────────────────────────────────
+import { useCallback, useEffect, useState } from "react";
+import { Mail, RefreshCw, Send } from "lucide-react";
+
+import { adminHeaders } from "./admin-types";
+
+interface SmtpView {
+  host: string;
+  port: number;
+  user: string;
+  from: string;
+  secure: boolean;
+  hasPassword: boolean;
+  configured: boolean;
+}
+
+const PORTS = [
+  { port: 465, label: "465 · SSL diretto (consigliata)" },
+  { port: 587, label: "587 · STARTTLS" },
+  { port: 25, label: "25 · senza cifratura (sconsigliata)" },
+];
+
+export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
+  const [host, setHost] = useState("");
+  const [port, setPort] = useState(465);
+  const [user, setUser] = useState("");
+  const [pass, setPass] = useState("");
+  const [from, setFrom] = useState("");
+  const [hasPassword, setHasPassword] = useState(false);
+  const [source, setSource] = useState<string>("nessuna");
+  const [warnings, setWarnings] = useState<string[]>([]);
+  const [errors, setErrors] = useState<string[]>([]);
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [testTo, setTestTo] = useState("");
+  const [testBusy, setTestBusy] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const apply = useCallback((data: { settings?: SmtpView; warnings?: string[]; source?: string }) => {
+    const settings = data?.settings;
+    if (settings) {
+      setHost(settings.host ?? "");
+      setPort(Number(settings.port) || 465);
+      setUser(settings.user ?? "");
+      setFrom(settings.from ?? "");
+      setHasPassword(settings.hasPassword === true);
+    }
+    setWarnings(Array.isArray(data?.warnings) ? data.warnings : []);
+    if (typeof data?.source === "string") setSource(data.source);
+  }, []);
+
+  const load = useCallback(async () => {
+    try {
+      const response = await fetch("/api/admin/smtp", {
+        headers: adminHeaders(adminKey),
+        cache: "no-store",
+      });
+      const body = await response.json().catch(() => ({}));
+      if (response.ok) apply(body);
+    } catch {
+      /* pannello condiviso: un errore qui non deve portarsi via il resto */
+    }
+  }, [adminKey, apply]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const save = async () => {
+    setBusy(true);
+    setErrors([]);
+    setMessage(null);
+    try {
+      const response = await fetch("/api/admin/smtp", {
+        method: "POST",
+        headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
+        body: JSON.stringify({ host, port, user, pass, from }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok || body?.ok === false) {
+        setErrors(
+          Array.isArray(body?.errors) && body.errors.length
+            ? body.errors
+            : ["Non salvato: riprova fra poco."],
+        );
+        return;
+      }
+      apply(body);
+      setPass("");
+      setMessage("Impostazioni salvate. Ora prova a inviare un'email.");
+    } catch {
+      setErrors(["Non salvato: rete non raggiungibile."]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const sendTest = async () => {
+    setTestBusy(true);
+    setTestResult(null);
+    try {
+      const response = await fetch("/api/admin/smtp/test", {
+        method: "POST",
+        headers: { ...adminHeaders(adminKey), "Content-Type": "application/json" },
+        body: JSON.stringify({ to: testTo.trim() }),
+      });
+      const body = await response.json().catch(() => ({}));
+      setTestResult({
+        ok: body?.ok === true,
+        text: String(body?.message ?? body?.error ?? "Risposta non leggibile."),
+      });
+    } catch {
+      setTestResult({ ok: false, text: "Rete non raggiungibile." });
+    } finally {
+      setTestBusy(false);
+    }
+  };
+
+  const sourceLabel =
+    source === "database"
+      ? "impostata da qui"
+      : source === "ambiente"
+        ? "presa dalle variabili su Vercel"
+        : "non ancora configurata";
+
+  return (
+    <section className="space-y-3" data-testid="admin-smtp">
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+        <Mail className="size-5 text-primary" aria-hidden="true" />
+        Email in uscita (SMTP)
+      </h2>
+      <div className="rounded-2xl border bg-white p-6 shadow-sm">
+        <p className="text-[15px] leading-7 text-slate-600">
+          Il server che spedisce le email di Immaginia: recupero password,
+          conferma indirizzo, avvisi. Configurazione attualmente{" "}
+          <b data-testid="smtp-source">{sourceLabel}</b>.
+        </p>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <label className="block">
+            <span className="text-[14px] font-medium text-slate-700">
+              Server di posta in uscita
+            </span>
+            <input
+              type="text"
+              value={host}
+              data-testid="smtp-host"
+              placeholder="smtp.tuodominio.it"
+              onChange={(event) => setHost(event.target.value)}
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[14px] font-medium text-slate-700">Porta</span>
+            <select
+              value={port}
+              data-testid="smtp-port"
+              onChange={(event) => setPort(Number(event.target.value))}
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+            >
+              {PORTS.map((entry) => (
+                <option key={entry.port} value={entry.port}>
+                  {entry.label}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="block">
+            <span className="text-[14px] font-medium text-slate-700">
+              Utente <span className="font-normal text-slate-500">(se richiesto)</span>
+            </span>
+            <input
+              type="text"
+              value={user}
+              data-testid="smtp-user"
+              placeholder="info@tuodominio.it"
+              onChange={(event) => setUser(event.target.value)}
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-[14px] font-medium text-slate-700">
+              Password{" "}
+              <span className="font-normal text-slate-500">
+                {hasPassword ? "(già impostata: lascia vuoto per non cambiarla)" : ""}
+              </span>
+            </span>
+            <input
+              type="password"
+              value={pass}
+              data-testid="smtp-pass"
+              placeholder={hasPassword ? "••••••••" : "la password della casella"}
+              onChange={(event) => setPass(event.target.value)}
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+            />
+          </label>
+
+          <label className="block sm:col-span-2">
+            <span className="text-[14px] font-medium text-slate-700">
+              Mittente — è l&apos;indirizzo che vedrà chi riceve
+            </span>
+            <input
+              type="text"
+              value={from}
+              data-testid="smtp-from"
+              placeholder="Immaginia &lt;info@tuodominio.it&gt;"
+              onChange={(event) => setFrom(event.target.value)}
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+            />
+          </label>
+        </div>
+
+        <p className="mt-3 text-[14px] leading-6 text-slate-500">
+          La password viene salvata <b>cifrata</b> e non viene mai rimandata
+          indietro: qui vedi solo se c&apos;è.
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => void save()}
+            disabled={busy}
+            data-testid="smtp-save"
+            className="inline-flex h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[16px] font-semibold text-white disabled:opacity-50"
+          >
+            <RefreshCw
+              aria-hidden="true"
+              className={busy ? "size-4 animate-spin" : "size-4"}
+            />
+            {busy ? "Salvataggio…" : "Salva impostazioni"}
+          </button>
+        </div>
+
+        {errors.length > 0 && (
+          <ul data-testid="smtp-errors" className="mt-4 space-y-1">
+            {errors.map((error) => (
+              <li
+                key={error}
+                className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-[14.5px] leading-6 text-rose-800"
+              >
+                {error}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {message && (
+          <p
+            data-testid="smtp-message"
+            className="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-[14.5px] leading-6 text-emerald-800"
+          >
+            {message}
+          </p>
+        )}
+
+        {warnings.length > 0 && (
+          <ul data-testid="smtp-warnings" className="mt-3 space-y-1">
+            {warnings.map((warning) => (
+              <li
+                key={warning}
+                className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-[14.5px] leading-6 text-amber-900"
+              >
+                {warning}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {/* ── Prova vera ── */}
+        <div className="mt-6 border-t pt-5">
+          <h3 className="text-[16px] font-semibold text-slate-800">
+            Prova di invio
+          </h3>
+          <p className="mt-1 text-[14px] leading-6 text-slate-500">
+            «Salvato» e «funziona» sono due cose diverse: manda un&apos;email
+            vera e guarda che cosa risponde il server.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <input
+              type="email"
+              value={testTo}
+              data-testid="smtp-test-to"
+              placeholder="dove mandarla"
+              onChange={(event) => setTestTo(event.target.value)}
+              className="h-12 min-w-64 flex-1 rounded-xl border px-3 text-[15px]"
+            />
+            <button
+              type="button"
+              onClick={() => void sendTest()}
+              disabled={testBusy || !testTo.includes("@")}
+              data-testid="smtp-test-send"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-slate-700 disabled:opacity-50"
+            >
+              <Send
+                aria-hidden="true"
+                className={testBusy ? "size-4 animate-pulse" : "size-4"}
+              />
+              {testBusy ? "Invio…" : "Invia prova"}
+            </button>
+          </div>
+          {testResult && (
+            <p
+              data-testid="smtp-test-result"
+              className={
+                "mt-3 rounded-lg border px-4 py-3 text-[14.5px] leading-6 " +
+                (testResult.ok
+                  ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+                  : "border-rose-300 bg-rose-50 text-rose-800")
+              }
+            >
+              {testResult.ok ? "✅ " : "❌ "}
+              {testResult.text}
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};

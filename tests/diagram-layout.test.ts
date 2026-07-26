@@ -5,6 +5,7 @@ import {
   assignRanks,
   layoutDiagram,
   pathHitsObstacle,
+  midpointOf,
   polylinePath,
   routeAround,
   type LayoutNode,
@@ -237,5 +238,41 @@ describe("tracciato SVG", () => {
 
   it("senza punti non produce un path rotto", () => {
     assert.equal(polylinePath([]), "");
+  });
+});
+
+describe("punto medio del tracciato", () => {
+  it("su una linea dritta sta a metà", () => {
+    assert.deepEqual(midpointOf([{ x: 0, y: 0 }, { x: 100, y: 0 }]), { x: 50, y: 0 });
+  });
+
+  it("su un gomito si misura LUNGO la linea, non fra gli estremi", () => {
+    // L: 100 in orizzontale + 100 in verticale = metà è l'angolo esatto.
+    const mid = midpointOf([
+      { x: 0, y: 0 },
+      { x: 100, y: 0 },
+      { x: 100, y: 100 },
+    ]);
+    assert.deepEqual(mid, { x: 100, y: 0 });
+    // Il punto medio fra i soli estremi sarebbe (50,50): fuori dal tracciato.
+  });
+
+  it("con tratti di lunghezza diversa cade dove deve", () => {
+    const mid = midpointOf([
+      { x: 0, y: 0 },
+      { x: 20, y: 0 },
+      { x: 20, y: 80 },
+    ]);
+    // totale 100, metà a 50: 20 orizzontali + 30 verticali
+    assert.deepEqual(mid, { x: 20, y: 30 });
+  });
+
+  it("un tracciato degenere non produce NaN", () => {
+    const mid = midpointOf([{ x: 5, y: 5 }, { x: 5, y: 5 }]);
+    assert.ok(Number.isFinite(mid.x) && Number.isFinite(mid.y));
+  });
+
+  it("senza punti non esplode", () => {
+    assert.deepEqual(midpointOf([]), { x: 0, y: 0 });
   });
 });

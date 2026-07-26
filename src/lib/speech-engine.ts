@@ -7,9 +7,14 @@
 // ottenere dei sottotitoli sarebbe un prezzo sproporzionato.
 //
 // Il modello è Whisper tiny via transformers.js, lo stesso runtime già usato da
-// rimuovi-sfondo e OCR: libreria nel nostro bundle, WASM self-hostato, e solo
-// i **pesi** scaricati alla prima esecuzione (poi restano nella cache del
-// browser). Se i pesi sono self-hostati in `/models` si usano quelli.
+// rimuovi-sfondo e OCR: libreria nel nostro bundle, WASM self-hostato.
+//
+// Dal 26/7 anche i **pesi sono self-hostati**: `scripts/fetch-models.mjs` li
+// scarica a build-time in `public/models/Xenova/whisper-tiny/` e il browser li
+// prende dal nostro dominio. Alla prima trascrizione non si aspetta un dominio
+// terzo che l'utente non ha scelto, e non gli si comunica il suo indirizzo IP.
+// Se il download di build fallisse, transformers.js ripiega sull'hub: la
+// funzione resta viva, solo meno self-hostata.
 //
 // Onestà sui limiti, scritta qui perché non venga dimenticata nell'interfaccia:
 // · «tiny» è il modello piccolo — capisce bene un parlato pulito, fatica con

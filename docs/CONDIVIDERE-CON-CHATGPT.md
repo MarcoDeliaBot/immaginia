@@ -18,8 +18,8 @@ prompt** dare perché l'assistente capisca subito il progetto.
 
 ## 1. Permessi — cosa dare e cosa NON dare mai
 
-**Non serve dare accesso in scrittura.** Per farti aiutare basta la lettura,
-che sul repo pubblico è gratis. Tre scenari:
+**Non serve dare accesso in scrittura.** Per farti aiutare basta la lettura.
+Tre scenari:
 
 - **Modo semplice (consigliato):** incolli tu i file/pezzi di codice
   rilevanti nella chat. Attenzione: **il link a un file su GitHub non basta
@@ -53,6 +53,9 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
+Versione corrente della roadmap: 2026.07.26-17 (aggiorna questa riga quando
+cambia: un assistente che crede di essere a una versione vecchia ti propone
+cose già fatte).
 
 Regole del progetto (non negoziabili):
 - Solo AI e strumenti gratuiti; modelli che girano nel browser quando si può
@@ -66,6 +69,12 @@ Regole del progetto (non negoziabili):
   build`, poi il test Playwright pertinente.
 - Le migrazioni del database si fanno con blocchi idempotenti in
   src/lib/server/admin-migrations.ts, mai con SQL a mano in produzione.
+- I file grandi hanno un tetto di righe verificato in CI
+  (scripts/check-quality-budgets.mjs): quando un file cresce si ESTRAE un
+  modulo, non si alza il tetto. E quando un file si accorcia, il tetto scende
+  con lui.
+- Niente markup libero salvato nel database: dai contenuti si genera l'HTML
+  nel codice, sempre, anche per le pagine modificabili dal pannello admin.
 
 Prima di proporre codice, se un dettaglio non è chiaro, chiedimelo.
 
@@ -90,6 +99,7 @@ contano. Regola pratica:
 | Un bug | il file dove si vede + l'errore ESATTO (copiato, non riassunto) |
 | Una revisione | un file per volta, non una cartella |
 | Una scelta di architettura | `CLAUDE.md` e la sezione di `ROADMAP.md` che riguarda quel pezzo |
+| «Che cosa sta succedendo nel progetto?» | la release in cima a `ROADMAP.md` e la tabella «Cosa posso fare autonomamente adesso» sotto |
 
 **Il contesto che vale di più** è `CLAUDE.md`: sta nella radice, è corto, e
 contiene le regole e i tranelli già pagati una volta. Incollalo per primo

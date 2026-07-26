@@ -46,11 +46,13 @@ e2e/out-*.png
 e2e/_*.png
 e2e/_*.mjs
 
-# Modello rimozione sfondo BiRefNet 512 browser-ready (~98.5MB fp16):
-# scaricato a build-time,
-# è troppo grande per una gestione sana nel repository, NON va committato
-# (config.json e
-# preprocessor_config.json restano committati; vedi scripts/fetch-remove-bg-model.mjs)
+# Pesi dei modelli AI: scaricati a build-time da scripts/fetch-models.mjs.
+# Sono decine di MB e cambiano solo quando cambiamo modello: nel repository
+# gonfierebbero la cronologia per sempre. I file di configurazione (config.json,
+# preprocessor_config.json, tokenizer*) restano committati — sono piccoli e
+# senza di loro transformers.js tornerebbe sull'hub anche con i pesi in casa.
 public/models/studioludens/birefnet-lite-512/onnx/
 # Cache locale legacy 1024 px: non più usata, resta ignorata se presente.
 public/models/onnx-community/BiRefNet_lite/onnx/
+# Whisper tiny (sottotitoli, 26/7): ~41 MB di pesi ONNX.
+public/models/Xenova/whisper-tiny/onnx/

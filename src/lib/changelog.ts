@@ -37,6 +37,49 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-17",
+    date: "2026-07-26",
+    title: "Generatore di immagini con pagina sua, critica sotto ai lavori, email che partono davvero",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Il generatore di immagini ha una pagina tutta sua: descrivi quello che vuoi, scegli stile e proporzioni, scarichi. Prima esisteva solo dentro l'editor, e per provarlo bisognava creare un progetto.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le proporzioni del generatore (quadrato, 16:9, verticale, ritratto, cartolina) arrivano al modello: un'immagine orizzontale nasce orizzontale, non è un quadrato ritagliato dopo.",
+      },
+      {
+        kind: "nuovo",
+        text: "«Chiedo una critica» è sotto ogni lavoro pubblicato: si vota su quattro assi e si scrivono un pregio e un suggerimento. I voti senza spiegazione non vengono accettati.",
+      },
+      {
+        kind: "nuovo",
+        text: "Gli inviti nel team e i passaggi di stato di un progetto arrivano per email a chi è coinvolto — tranne a chi ha appena fatto la mossa.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le sezioni già esistenti della homepage si riscrivono dal pannello di controllo: prima si potevano solo aggiungere sezioni nuove in fondo.",
+      },
+      {
+        kind: "nuovo",
+        text: "Collage: riempi tutte le celle vuote con un colpo solo, e scambi due foto trascinandole fra celle.",
+      },
+      {
+        kind: "nuovo",
+        text: "Diagrammi: i connettori portano un'etichetta, posizionata sul punto di mezzo della linea anche quando la linea gira.",
+      },
+      {
+        kind: "migliorato",
+        text: "La trascrizione dei sottotitoli non passa più da un sito esterno alla prima esecuzione: il modello viene servito da noi.",
+      },
+      {
+        kind: "migliorato",
+        text: "I limiti del generatore gratuito sono scritti nella pagina — attesa, quota, punti deboli del modello — invece di essere scoperti al terzo tentativo.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-16",
     date: "2026-07-26",
     title: "Attività, collage, trascrizione e diagrammi che si sistemano da soli",

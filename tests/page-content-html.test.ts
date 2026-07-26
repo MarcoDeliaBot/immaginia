@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 
 import {
   BLOCKS_MARKER,
+  applySectionOverrides,
   escapeHtml,
   injectPageBlocks,
   renderPageBlocks,
@@ -154,5 +155,77 @@ describe("inserimento nella landing", () => {
   it("se il segnaposto non c'è l'HTML resta identico", () => {
     const senza = "<main><section>ciao</section></main>";
     assert.equal(injectPageBlocks(senza, content()), senza);
+  });
+});
+
+describe("riscrittura delle sezioni storiche", () => {
+  const landing = `
+<main>
+  <section class="sec" data-od-id="gratis">
+    <h2>Titolo originale</h2>
+    <p class="lead">Testo originale.</p>
+    <p>Secondo paragrafo che NON va toccato.</p>
+  </section>
+  <section class="sec" data-od-id="prezzi">
+    <h2>Prezzi</h2>
+    <p>Descrizione prezzi.</p>
+  </section>
+</main>`;
+
+  const withSections = (sections: Record<string, { heading?: string; body?: string }>) =>
+    ({ blocks: [], theme: content().theme, sections }) as PageContent;
+
+  it("cambia titolo e primo paragrafo della sezione indicata", () => {
+    const html = applySectionOverrides(
+      landing,
+      withSections({ gratis: { heading: "Nuovo titolo", body: "Nuovo testo." } }),
+    );
+    assert.ok(html.includes("Nuovo titolo"));
+    assert.ok(html.includes("Nuovo testo."));
+    assert.ok(!html.includes("Titolo originale"));
+  });
+
+  it("non tocca il secondo paragrafo né le altre sezioni", () => {
+    const html = applySectionOverrides(
+      landing,
+      withSections({ gratis: { heading: "X", body: "Y" } }),
+    );
+    assert.ok(html.includes("Secondo paragrafo che NON va toccato"));
+    assert.ok(html.includes("Descrizione prezzi."));
+  });
+
+  it("riscrive più sezioni insieme", () => {
+    const html = applySectionOverrides(
+      landing,
+      withSections({
+        gratis: { heading: "Uno" },
+        prezzi: { heading: "Due" },
+      }),
+    );
+    assert.ok(html.includes("Uno") && html.includes("Due"));
+  });
+
+  it("una sezione che non esiste non rompe niente", () => {
+    const html = applySectionOverrides(landing, withSections({ inesistente: { heading: "X" } }));
+    assert.equal(html, landing);
+  });
+
+  it("una riscrittura vuota lascia il testo originale", () => {
+    const html = applySectionOverrides(landing, withSections({ gratis: { heading: "", body: "" } }));
+    assert.ok(html.includes("Titolo originale"));
+  });
+
+  it("senza riscritture l'HTML resta identico", () => {
+    assert.equal(applySectionOverrides(landing, content()), landing);
+    assert.equal(applySectionOverrides(landing, null), landing);
+  });
+
+  it("il markup nel testo riscritto resta testo", () => {
+    const html = applySectionOverrides(
+      landing,
+      withSections({ gratis: { heading: "<script>alert(1)</script>" } }),
+    );
+    assert.ok(!html.includes("<script>alert"));
+    assert.ok(html.includes("&lt;script&gt;"));
   });
 });

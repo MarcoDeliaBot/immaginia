@@ -4,6 +4,7 @@ import { verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { replicate } from "@/lib/replicate";
+import { ratioSize } from "@/lib/image-prompt";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
@@ -29,6 +30,8 @@ const enforceAiRateLimit = (
 async function fluxViaSpace(
   prompt: string,
   token: string,
+  width = 1024,
+  height = 1024,
 ): Promise<string | null> {
   const base = "https://black-forest-labs-flux-1-schnell.hf.space";
   const headers: Record<string, string> = {
@@ -38,7 +41,7 @@ async function fluxViaSpace(
   const call = await fetch(`${base}/gradio_api/call/infer`, {
     method: "POST",
     headers,
-    body: JSON.stringify({ data: [prompt, 0, true, 1024, 1024, 4] }),
+    body: JSON.stringify({ data: [prompt, 0, true, width, height, 4] }),
   });
   if (!call.ok) return null;
   const { event_id: eventId } = (await call.json()) as { event_id?: string };
@@ -159,12 +162,16 @@ const app = new Hono()
       "json",
       z.object({
         prompt: z.string().trim().min(2).max(2_000),
+        // Proporzioni (26/7, pagina dedicata al generatore). Opzionale: chi
+        // chiamava prima continua a ricevere il quadrato, senza cambiamenti.
+        ratio: z.string().max(40).optional(),
       }),
     ),
     async (c) => {
       const blocked = enforceAiRateLimit(c, "generate-image", 8);
       if (blocked) return blocked;
-      const { prompt } = c.req.valid("json");
+      const { prompt, ratio } = c.req.valid("json");
+      const size = ratioSize(ratio ?? "quadrato");
 
       const token = process.env.HF_TOKEN ?? process.env.HUGGINGFACE_API_KEY;
       if (!token) {
@@ -183,7 +190,11 @@ const app = new Hono()
           {
             model: "black-forest-labs/FLUX.1-schnell",
             inputs: prompt,
-            parameters: { num_inference_steps: 4 },
+            parameters: {
+              num_inference_steps: 4,
+              width: size.width,
+              height: size.height,
+            },
           },
           { outputType: "blob" },
         )) as Blob;
@@ -195,7 +206,7 @@ const app = new Hono()
         // Space ufficiale FLUX.1-schnell via API Gradio — quota ZeroGPU
         // gratuita dell'account, SEPARATA dai crediti Inference Providers.
         try {
-          const data = await fluxViaSpace(prompt, token);
+          const data = await fluxViaSpace(prompt, token, size.width, size.height);
           if (data) return c.json({ data });
         } catch {
           /* si riporta l'errore originale sotto */

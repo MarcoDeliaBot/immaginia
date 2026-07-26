@@ -257,3 +257,39 @@ export const polylinePath = (points: Point[]): string => {
       .join(" ")
   );
 };
+
+/**
+ * Il punto a metà del tracciato, misurato **lungo la linea** e non fra i due
+ * estremi. Su una spezzata a gomito la differenza è tutta: il punto medio fra
+ * inizio e fine cadrebbe spesso fuori dal tracciato, e l'etichetta sembrerebbe
+ * appartenere a un'altra linea.
+ */
+export const midpointOf = (points: Point[]): Point => {
+  if (!points.length) return { x: 0, y: 0 };
+  if (points.length === 1) return { ...points[0] };
+
+  const lengths: number[] = [];
+  let total = 0;
+  for (let index = 1; index < points.length; index++) {
+    const length = Math.hypot(
+      points[index].x - points[index - 1].x,
+      points[index].y - points[index - 1].y,
+    );
+    lengths.push(length);
+    total += length;
+  }
+  if (total === 0) return { ...points[0] };
+
+  let walked = 0;
+  for (let index = 0; index < lengths.length; index++) {
+    if (walked + lengths[index] >= total / 2) {
+      const remaining = total / 2 - walked;
+      const ratio = lengths[index] === 0 ? 0 : remaining / lengths[index];
+      const a = points[index];
+      const b = points[index + 1];
+      return { x: a.x + (b.x - a.x) * ratio, y: a.y + (b.y - a.y) * ratio };
+    }
+    walked += lengths[index];
+  }
+  return { ...points[points.length - 1] };
+};

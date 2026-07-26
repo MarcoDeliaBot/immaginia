@@ -95,6 +95,8 @@ import {
 } from "@/features/editor/utils/align-distribute";
 import { createExporters } from "@/features/editor/utils/editor-exporters";
 import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
+import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
+import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
@@ -103,6 +105,21 @@ import { createShapeFactories } from "@/features/editor/utils/editor-shape-facto
 // utils/editor-object-helpers.ts (Marco 23/7). Il setup del controllo di
 // rotazione va eseguito una volta al caricamento del modulo (è idempotente).
 setupRotationControl();
+
+// ── Marcatori nostri sugli oggetti Fabric (26/7, sesto split) ──
+// Erano letti con `as any` sparsi: tre tipi qui valgono più di venti
+// asserzioni là, perché dicono anche *che cosa* significano quei campi.
+type PageBackgroundMark = fabric.Object & { isPageBackground?: boolean };
+type FilterMark = fabric.Object & { filterName?: string };
+
+/**
+ * Eventi nostri sul canvas. Fabric tipizza solo i suoi, e ogni `fire` di un
+ * evento personalizzato richiedeva un `as any`: qui l'asserzione è **una**, e
+ * ha un nome che spiega perché serve.
+ */
+const fireCanvasEvent = (canvas: fabric.Canvas, name: string) => {
+  (canvas.fire as (event: string) => void)(name);
+};
 
 const buildEditor = ({
   save,
@@ -248,7 +265,7 @@ const buildEditor = ({
         // via l'eventuale foto-sfondo precedente (una sola per pagina)
         canvas
           .getObjects()
-          .filter((o) => (o as any).isPageBackground)
+          .filter((o) => (o as PageBackgroundMark).isPageBackground)
           .forEach((o) => canvas.remove(o));
         image.set({
           left: (ws.left ?? 0) + wsW / 2 - (iw * scale) / 2,
@@ -258,7 +275,7 @@ const buildEditor = ({
           angle: 0,
           name: "Sfondo",
         });
-        (image as any).isPageBackground = true;
+        (image as PageBackgroundMark).isPageBackground = true;
         image.setCoords();
         canvas.add(image);
         // subito sopra il workspace, sotto tutto il resto
@@ -404,7 +421,7 @@ const buildEditor = ({
   // duplicatePage — stesso motivo per cui getWorkspace/addToCanvas sopra
   // sono funzioni "libere" e non metodi.
   const firePagesChanged = () => {
-    canvas.fire("pages:changed" as any);
+    fireCanvasEvent(canvas, "pages:changed");
   };
 
   const switchPage = (id: string) => {
@@ -495,7 +512,7 @@ const buildEditor = ({
   // ── Griglia, guide e righelli (#55) ──────────────────────────────────────
   const fireGridChanged = () => {
     // notifica UI (footer, settings, righelli) che lo stato è cambiato
-    canvas.fire("gridguides:changed" as any);
+    fireCanvasEvent(canvas, "gridguides:changed");
     canvas.requestRenderAll();
   };
 
@@ -801,7 +818,7 @@ const buildEditor = ({
       const objects = canvas.getActiveObjects();
       objects.forEach((object) => {
         if (object.type === "image") {
-          (object as any).filterName = value;
+          (object as FilterMark).filterName = value;
           rebuildImageFilters(object as fabric.Image);
         }
       });
@@ -2105,306 +2122,15 @@ const buildEditor = ({
       canvas.renderAll();
     },
     ...shapeFactories,
-    // IMMAGINE DENTRO QUALSIASI SHAPE (richiesta Marco 18/7): stesso motore
-    // pattern cover-fit delle cornici (#76), ma per ogni forma. Il colore
-    // precedente si conserva in __prevFill per il ripristino.
-    fillShapeWithImage: (url: string) => {
-      const o = canvas.getActiveObject();
-      if (!o || o.type === "image" || o.name === "clip") return false;
-      fabric.util.loadImage(
-        url,
-        (img: HTMLImageElement | null) => {
-          if (!img || !img.width) return;
-
-          // ── GRUPPO (Marco 19/7: "quando raggruppo elementi devo poter
-          // inserire l'immagine nel gruppo"): UNA immagine copre il
-          // bounding del gruppo e ogni figlio mostra la SUA porzione —
-          // pattern coordinati nello spazio del gruppo (i figli hanno
-          // coordinate relative al CENTRO del gruppo, il pattern parte
-          // dal top-left del box di ciascun figlio). Effetto collage. ──
-          if (o.type === "group") {
-            const gw = o.width ?? 1;
-            const gh = o.height ?? 1;
-            const scale = Math.max(gw / img.width, gh / img.height);
-            const baseTx = (gw - img.width * scale) / 2;
-            const baseTy = (gh - img.height * scale) / 2;
-            let applied = 0;
-            ((o as any)._objects || []).forEach((ch: any) => {
-              if (ch.type === "image") return; // le foto figlie restano foto
-              const sx = ch.scaleX || 1;
-              const sy = ch.scaleY || 1;
-              const offX = (ch.left ?? 0) + gw / 2;
-              const offY = (ch.top ?? 0) + gh / 2;
-              const pattern = new fabric.Pattern({
-                source: img,
-                repeat: "no-repeat",
-                patternTransform: [
-                  scale / sx, 0, 0, scale / sy,
-                  (baseTx - offX) / sx,
-                  (baseTy - offY) / sy,
-                ],
-              });
-              if (typeof ch.fill === "string") ch.__prevFill = ch.fill;
-              ch.set({ fill: pattern as unknown as string, dirty: true });
-              applied++;
-            });
-            if (!applied) return;
-            (o as any).dirty = true;
-            canvas.requestRenderAll();
-            save();
-            return;
-          }
-
-          const pw = o.width ?? 1;
-          const ph = o.height ?? 1;
-          const scale = Math.max(pw / img.width, ph / img.height);
-          const pattern = new fabric.Pattern({
-            source: img,
-            repeat: "no-repeat",
-            patternTransform: [
-              scale, 0, 0, scale,
-              (pw - img.width * scale) / 2,
-              (ph - img.height * scale) / 2,
-            ],
-          });
-          if (typeof o.fill === "string") (o as any).__prevFill = o.fill;
-          o.set({ fill: pattern as unknown as string, dirty: true });
-          canvas.requestRenderAll();
-          save();
-        },
-        null,
-        "anonymous",
-      );
-      return true;
-    },
-    // SPOSTA L'IMMAGINE DENTRO LA FORMA (richiesta Marco 18/7): modalità
-    // pan — trascini e l'immagine scorre nella sagoma (clampata: mai buchi),
-    // Invio/Esc conferma. Durante il pan la forma è bloccata sul posto.
-    // Dal 19/7 funziona anche sui GRUPPI: la "base" (scala + offset) vive
-    // nello spazio del contenitore e viene proiettata sui pattern di TUTTI
-    // i figli riempiti — l'immagine scorre e zooma attraverso il collage.
-    startImageShift: () => {
-      const anyC = canvas as any;
-      if (anyC.__patShift) return false;
-      const o = canvas.getActiveObject() as any;
-      if (!o) return false;
-
-      // bersagli del pan: la forma stessa, o i figli riempiti del gruppo
-      interface PatTarget {
-        obj: any;
-        t: number[];
-        offX: number; // top-left del figlio rispetto al top-left del gruppo
-        offY: number;
-        sx: number;
-        sy: number;
-      }
-      const gw = o.width ?? 0;
-      const gh = o.height ?? 0;
-      const targets: PatTarget[] = [];
-      let src: HTMLImageElement | null = null;
-
-      if (o.type === "group") {
-        (o._objects || []).forEach((ch: any) => {
-          const f = ch.fill;
-          if (!f || typeof f === "string" || !f.source) return;
-          if (!src) src = f.source;
-          if (f.source !== src) return; // solo i pattern della stessa foto
-          targets.push({
-            obj: ch,
-            t: f.patternTransform as number[],
-            offX: (ch.left ?? 0) + gw / 2,
-            offY: (ch.top ?? 0) + gh / 2,
-            sx: ch.scaleX || 1,
-            sy: ch.scaleY || 1,
-          });
-        });
-      } else {
-        const f = o.fill;
-        if (!f || typeof f === "string" || !f.source) return false;
-        src = f.source;
-        targets.push({
-          obj: o,
-          t: f.patternTransform as number[],
-          offX: 0,
-          offY: 0,
-          sx: 1,
-          sy: 1,
-        });
-      }
-      if (!src || !targets.length) return false;
-      const imgW = (src as HTMLImageElement).width;
-      const imgH = (src as HTMLImageElement).height;
-
-      // base nello spazio del contenitore, RICOSTRUITA dal primo pattern
-      // (così sopravvive a salvataggi/reload senza stato extra nel JSON)
-      const t0 = targets[0];
-      const base = {
-        s: t0.t[0] * t0.sx,
-        tx: t0.t[4] * t0.sx + t0.offX,
-        ty: t0.t[5] * t0.sy + t0.offY,
-      };
-      // scala minima = "cover" (l'immagine copre sempre tutto, mai buchi)
-      const coverScale = Math.max(gw / imgW, gh / imgH);
-      const clampBase = () => {
-        base.tx = Math.min(0, Math.max(gw - imgW * base.s, base.tx));
-        base.ty = Math.min(0, Math.max(gh - imgH * base.s, base.ty));
-      };
-      const applyAll = () => {
-        targets.forEach((tg) => {
-          tg.t[0] = base.s / tg.sx;
-          tg.t[3] = base.s / tg.sy;
-          tg.t[4] = (base.tx - tg.offX) / tg.sx;
-          tg.t[5] = (base.ty - tg.offY) / tg.sy;
-          tg.obj.dirty = true;
-        });
-        o.dirty = true;
-        canvas.requestRenderAll();
-      };
-
-      o.lockMovementX = true;
-      o.lockMovementY = true;
-      const state: any = {
-        o,
-        dragging: false,
-        last: { x: 0, y: 0 },
-        base,
-        coverScale,
-        gw,
-        gh,
-        clampBase,
-        applyAll,
-      };
-      state.onDown = (ev: fabric.IEvent) => {
-        // FIX (Marco 18/7 "sembrano collegati"): il pan vale SOLO se premi
-        // sulla forma in modalità; un clic su qualsiasi altra cosa CHIUDE
-        // la modalità e lascia proseguire l'interazione normale.
-        const tgt = canvas.findTarget(ev.e as MouseEvent, false);
-        if (tgt !== o) {
-          state.end();
-          return;
-        }
-        state.dragging = true;
-        state.last = canvas.getPointer(ev.e as MouseEvent);
-      };
-      // la modalità muore da sola anche se cambia la selezione o si
-      // aggiunge un nuovo oggetto (niente listener fantasma)
-      state.onAuto = () => state.end();
-      state.onMove = (ev: fabric.IEvent) => {
-        if (!state.dragging) return;
-        const p = canvas.getPointer(ev.e as MouseEvent);
-        const dx = (p.x - state.last.x) / (o.scaleX || 1);
-        const dy = (p.y - state.last.y) / (o.scaleY || 1);
-        state.last = p;
-        base.tx += dx;
-        base.ty += dy;
-        clampBase();
-        applyAll();
-      };
-      // ZOOM con la ROTELLA (Marco 18/7: "deve essere ingrandita e
-      // rimpicciolita"): scala intorno al CENTRO e ri-clampa.
-      state.onWheel = (ev: fabric.IEvent) => {
-        const we = ev.e as WheelEvent;
-        const tgt = canvas.findTarget(we, false);
-        if (tgt !== o) return; // zoom solo sopra la forma in modalità
-        we.preventDefault();
-        we.stopPropagation();
-        const cx = gw / 2;
-        const cy = gh / 2;
-        const old = base.s;
-        const factor = we.deltaY < 0 ? 1.08 : 1 / 1.08;
-        let next = old * factor;
-        next = Math.max(coverScale, Math.min(next, coverScale * 8));
-        if (next === old) return;
-        // mantieni fermo il punto immagine sotto il centro
-        base.tx = cx - ((cx - base.tx) / old) * next;
-        base.ty = cy - ((cy - base.ty) / old) * next;
-        base.s = next;
-        clampBase();
-        applyAll();
-      };
-      state.onUp = () => {
-        state.dragging = false;
-      };
-      state.end = () => {
-        if (!anyC.__patShift) return; // idempotente
-        canvas.off("mouse:down", state.onDown);
-        canvas.off("mouse:move", state.onMove);
-        canvas.off("mouse:up", state.onUp);
-        canvas.off("mouse:wheel", state.onWheel);
-        canvas.off("selection:updated", state.onAuto);
-        canvas.off("selection:cleared", state.onAuto);
-        canvas.off("object:added", state.onAuto);
-        canvas.off("object:removed", state.onAuto);
-        window.removeEventListener("keydown", state.onKey);
-        o.lockMovementX = false;
-        o.lockMovementY = false;
-        anyC.__patShift = null;
-        canvas.requestRenderAll();
-        save();
-      };
-      state.onKey = (e: KeyboardEvent) => {
-        if (e.key === "Enter" || e.key === "Escape") state.end();
-      };
-      canvas.on("mouse:down", state.onDown);
-      canvas.on("mouse:move", state.onMove);
-      canvas.on("mouse:up", state.onUp);
-      canvas.on("mouse:wheel", state.onWheel);
-      canvas.on("selection:updated", state.onAuto);
-      canvas.on("selection:cleared", state.onAuto);
-      canvas.on("object:added", state.onAuto);
-      canvas.on("object:removed", state.onAuto);
-      window.addEventListener("keydown", state.onKey);
-      anyC.__patShift = state;
-      return true;
-    },
-    // zoom dell'immagine nella forma via pulsanti (+/−), come alternativa
-    // alla rotella (accessibilità/touch). factor >1 ingrandisce. Lavora
-    // sulla BASE della modalità pan → identico per forma singola e gruppo.
-    zoomShapeImage: (factor: number) => {
-      const anyC = canvas as any;
-      const state = anyC.__patShift;
-      if (!state || !state.base) return;
-      const { base, coverScale, gw, gh } = state;
-      const cx = gw / 2;
-      const cy = gh / 2;
-      const old = base.s;
-      const next = Math.max(coverScale, Math.min(old * factor, coverScale * 8));
-      if (next === old) return;
-      base.tx = cx - ((cx - base.tx) / old) * next;
-      base.ty = cy - ((cy - base.ty) / old) * next;
-      base.s = next;
-      state.clampBase();
-      state.applyAll();
-    },
-    endImageShift: () => {
-      (canvas as any).__patShift?.end();
-    },
-    clearShapeImageFill: () => {
-      const o = canvas.getActiveObject() as any;
-      if (!o) return;
-      // GRUPPO: togli l'immagine da tutti i figli riempiti (torna il
-      // colore che avevano prima, memorizzato in __prevFill)
-      if (o.type === "group") {
-        let done = 0;
-        (o._objects || []).forEach((ch: any) => {
-          if (!ch.fill || typeof ch.fill === "string" || !ch.fill.source) return;
-          ch.set({ fill: ch.__prevFill || fillColor, dirty: true });
-          done++;
-        });
-        if (!done) return;
-        o.dirty = true;
-        canvas.requestRenderAll();
-        save();
-        return;
-      }
-      if (!o.fill || typeof o.fill === "string") return;
-      o.set({
-        fill: (o.__prevFill as string) || fillColor,
-        dirty: true,
-      });
-      canvas.requestRenderAll();
-      save();
-    },
+    // ── Immagine dentro la forma → `utils/editor-shape-image.ts` ──
+    // Sesto split (26/7): 300 righe di pattern Fabric, pan e zoom dentro la
+    // sagoma. Erano il blocco più denso rimasto qui dentro, ed è anche dove
+    // si concentravano più `as any`: fuori dal file sono diventate tipi con
+    // un nome.
+    ...createShapeImageTools({ canvas, save, fillColor: () => fillColor }),
+    // Collage: riempimento e scambio fra celle → `utils/editor-frame-fill.ts`
+    // (26/7, estratti appena il budget ha segnalato la crescita).
+    ...createFrameFillTools({ canvas, save }),
     fillFrameWithImage: (url: string) => {
       const frame = canvas.getActiveObject();
       if (!frame || !(frame as any).isFrame) return false;

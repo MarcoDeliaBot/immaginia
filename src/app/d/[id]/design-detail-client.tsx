@@ -19,6 +19,7 @@ import { PublicDesign } from "@/features/social/design-grid";
 import { toggleLikeRequest } from "@/features/social/like";
 import { createFromDesign } from "@/features/social/use-template";
 import { CommentsSection } from "@/features/social/comments-section";
+import { CritiqueSection } from "@/features/social/critique-section";
 import {
   Collection,
   fetchCollections,
@@ -424,6 +425,15 @@ export function DesignDetailClient({
 
           {/* commenti (Fase S3) */}
           <CommentsSection designId={design.id} />
+
+          {/* «Chiedo una critica» (26/7): la critica va chiesta DOVE il lavoro
+              si guarda, non solo elencata dopo su /reputazione. `design.mine`
+              dice se sei l'autore: a te il modulo non serve. */}
+          <CritiqueSection
+            designId={design.id}
+            isOwner={!!design.mine}
+            isLoggedIn={!!design.signedIn}
+          />
           </>
         )}
       </main>

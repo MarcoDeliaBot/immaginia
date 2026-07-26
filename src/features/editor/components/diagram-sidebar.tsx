@@ -25,6 +25,8 @@ import {
   createConnector,
   isConnector,
   refreshConnectors,
+  selectedConnectorId,
+  setConnectorLabel,
 } from "@/features/editor/utils/connector-links";
 import { ensureEditorObjectId, getEditorObjectId } from "@/features/editor/utils/object-id";
 
@@ -47,6 +49,7 @@ export const DiagramSidebar = ({
   const [style, setStyle] = useState<ConnectorStyle>("spezzato");
   const [arrow, setArrow] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
+  const [label, setLabel] = useState("");
 
   const canvas = editor?.canvas;
 
@@ -185,6 +188,43 @@ export const DiagramSidebar = ({
             >
               <Link2 className="size-4" aria-hidden />
               {t("diagram.connect")}
+            </button>
+
+            {/* Etichetta sul connettore (26/7): il «sì» e il «no» che escono
+                da una decisione. Senza, un diagramma con biforcazioni non si
+                legge — si vede la forma ma non la regola. */}
+            <label className="mt-4 block text-[13.5px] font-medium text-slate-700">
+              {t("diagram.label")}
+              <input
+                type="text"
+                value={label}
+                maxLength={40}
+                data-testid="diagram-label-input"
+                placeholder="sì / no / se fallisce"
+                onChange={(event) => setLabel(event.target.value)}
+                className="mt-1 h-10 w-full rounded-lg border px-2.5 text-[14px]"
+              />
+            </label>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              {t("diagram.labelHint")}
+            </p>
+            <button
+              type="button"
+              data-testid="diagram-label-apply"
+              onClick={() => {
+                setMessage(null);
+                if (!canvas) return;
+                const id = selectedConnectorId(canvas);
+                if (!id) {
+                  setMessage(t("diagram.labelNone"));
+                  return;
+                }
+                setConnectorLabel(canvas, id, label);
+                setMessage(t("diagram.labelDone"));
+              }}
+              className="mt-2 rounded-lg border px-3 py-2 text-[13.5px] font-medium text-slate-700 transition hover:border-primary/50"
+            >
+              {t("diagram.labelApply")}
             </button>
 
             {message && (

@@ -1,6 +1,6 @@
-# ROADMAP Immaginia — audit integrale e piano di crescita (v16)
+# ROADMAP Immaginia — audit integrale e piano di crescita (v17)
 
-> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-16`, attività, collage, trascrizione locale, diagrammi automatici, changelog pubblico) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-17`, generatore immagini con pagina propria, critica sotto ai lavori, email di team, SMTP dal pannello, sesto split) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -30,6 +30,139 @@
 > file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
 > momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
+
+---
+
+## ✅ RELEASE 2026.07.26-17 — generatore, critica, email e sesto split
+
+Marco: «procedi fino a portare al completamento i punti da 1 a 8» — la coda
+autonoma pubblicata con la release precedente. Chiusi tutti e otto, più le
+impostazioni SMTP che aveva chiesto a parte.
+
+### 1 · Le sezioni **già esistenti** della homepage si modificano
+
+L'editor pagine sapeva **aggiungere** blocchi in fondo, non toccare l'esistente:
+per cambiare il titolo dell'eroe bisognava ancora aspettare un rilascio. Ora
+`lib/page-content.ts` conosce le cinque sezioni storiche (`hero`, `gratis`,
+`how`, `prezzi`, `close`) e `applySectionOverrides` riscrive **solo il testo**
+dentro il primo `<h1>/<h2>` e il primo `<p>` della sezione, lasciando intatto
+il markup curato a mano.
+
+Se la sezione non c'è o non ha quei tag, l'HTML torna **immutato**: meglio una
+riscrittura che non si applica di una pagina rotta. Unit **20/20**.
+
+### 2 · Collage: riempimento in blocco e scambio fra celle
+
+`fillEmptyFrames` riempie tutte le celle vuote in **ordine di lettura** (righe
+con tolleranza di 8 px, poi da sinistra a destra: è l'ordine in cui una persona
+guarda un collage) con un solo salvataggio alla fine, invece di uno per foto.
+`swapFrameImages` scambia due celle.
+
+Il codice è nato dentro `use-editor.ts` ed è **uscito appena il budget ha
+segnalato la crescita** → `utils/editor-frame-fill.ts`.
+
+### 3 · Il modello dei sottotitoli è servito da noi
+
+Prima esecuzione della trascrizione: i pesi arrivavano dall'hub di Hugging
+Face. Funzionava, ma significava far aspettare l'utente su un dominio che non
+ha scelto e comunicargli il suo indirizzo IP.
+
+`scripts/fetch-remove-bg-model.mjs` è diventato **`scripts/fetch-models.mjs`**:
+un elenco e una sola procedura, invece di un secondo script copiaincollato che
+sarebbe divergito. Scarica BiRefNet **e** Whisper tiny (~43 MB, pesi ONNX più
+i file di configurazione) in `public/models/`. Il build **non si ferma mai** se
+un download fallisce: a runtime transformers.js ripiega sull'hub.
+
+I **pesi** restano fuori da Git; le **configurazioni** sì, sono piccole e senza
+di loro il self-host non farebbe nulla — c'è un budget che lo verifica, perché
+cancellarle non romperebbe niente in modo visibile e nessuno se ne accorgerebbe.
+
+### 4 · Diagrammi: etichette sui connettori
+
+`setConnectorLabel` aggiunge una scritta a un collegamento; `midpointOf` calcola
+il punto di mezzo **lungo la linea** e non fra i due estremi — su un connettore
+a gomito la differenza è tutta, perché la media dei capi cade fuori dal
+percorso. Il link fra oggetti conosce ora tre parti (`line`, `head`, `label`),
+così spostando una casella si muove anche l'etichetta. Unit **29/29**.
+
+Il testo dentro la forma esisteva già (`utils/shape-text.ts`): verificato,
+non riscritto.
+
+### 5 · Sesto split e debito TypeScript
+
+`utils/editor-shape-image.ts`: **300 righe** — foto dentro la sagoma, pan e
+zoom lì dentro, propagazione sui figli di un gruppo. Era il blocco più denso
+rimasto nell'hook ed era anche il punto con più `as any` del progetto: ora sono
+quattro tipi con un nome (`PatternFill`, `FillableObject`, `ShiftState`,
+`ShiftCanvas`).
+
+`use-editor.ts`: **3.095 → 2.686 righe** in giornata, con tre estrazioni. Il
+tetto è sceso ogni volta insieme al file. `as any` nel progetto: **260 → 247**.
+
+### 6 · «Chiedo una critica» dove il lavoro si guarda
+
+Le regole stavano in `lib/critique.ts` e le rotte in `api/portfolio`, ma non
+c'era **nessun posto dove scriverne una**: la critica esisteva solo come elenco
+su `/reputazione`, cioè dopo. Ora il modulo è su `/d/[id]`, sotto il lavoro.
+
+L'autore non critica sé stesso, chi non è entrato legge ma non scrive, e un
+voto senza spiegazione viene rifiutato con una frase — non con un codice.
+
+Un difetto vero trovato dalle verifiche: il modulo leggeva il login da
+`useSession` nel browser, e per un istante mostrava «accedi per scrivere una
+critica» **a chi era già dentro**. Ora `signedIn` viaggia con il disegno,
+dal server che lo sa già — un dato solo, nessun secondo indovino.
+
+### 7 · Email di invito e di passaggio di stato
+
+`sendTeamInviteEmail` e `sendStageEmail` con un involucro grafico condiviso.
+`getStageRecipients` **esclude chi ha fatto la mossa**: avvisare qualcuno di
+ciò che ha appena fatto lui è il modo più veloce per far ignorare le notifiche.
+
+L'invio è *fire-and-forget*: un server di posta lento non deve mai far
+attendere chi ha premuto «invita».
+
+### 8 · Generatore di immagini con pagina propria
+
+Esisteva solo in un pannello laterale dell'editor: per provarlo bisognava
+creare un progetto. Chi cerca «generatore immagini AI gratis» non farà mai quei
+passi. Ora c'è **`/genera-immagini`**, come `/rimuovi-sfondo`.
+
+Le **proporzioni arrivano al modello** (`ratio` sulla rotta `generate-image`,
+lati multipli di 16): un 16:9 generato è composto diversamente da un quadrato
+ritagliato dopo. Gli **stili non sono filtri** ma frasi in inglese aggiunte in
+coda al testo — mai in testa, perché il soggetto scelto dalla persona deve
+contare più di una nostra preferenza estetica.
+
+I **limiti sono in pagina**: coda condivisa, 8 immagini al minuto, «schnell»
+significa pochi passi di calcolo, e le immagini non vengono salvate da nessuna
+parte. Unit **16/16**.
+
+Stessa correzione della critica, trovata dalla stessa verifica: il login lo
+legge il **server** e scende come proprietà. Il ramo «già entrato» si prova su
+`/dev/genera-preview`, perché con la sessione decisa dal server una sessione
+finta nel browser non verrebbe nemmeno guardata — e un test che finge di
+provare qualcosa è peggio di un test che manca.
+
+### Extra · SMTP dal pannello Admin (chiesto da Marco a parte)
+
+Prima l'invio si configurava solo con le variabili su Vercel, e `SMTP_PASS` è
+marcata «Sensitive»: **non era più rileggibile nemmeno dal proprietario**.
+
+`/admin` → «Email in uscita (SMTP)». La password si salva **cifrata**
+(AES-256-GCM, chiave derivata da `AUTH_SECRET`) e **non torna mai indietro**:
+campo vuoto significa «lascia quella che c'è», non «cancellala». C'è una
+**prova di invio vera**, perché «salvato» e «funziona» sono due cose diverse, e
+quando il server rifiuta si riporta **il suo messaggio** — è la cosa più utile
+che abbiamo. Solo superuser. Migrazione `v24`, tabella `app_setting`. Unit
+**20/20**.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **323/323** · budget rispettati (tetto di
+`use-editor.ts` **abbassato** a 2.686) · `npm run staging` verde · tre suite
+e2e nuove (`test-critica`, `test-admin-smtp`, `test-genera-immagini`)
+registrate in `test:e2e:social`.
 
 ---
 
@@ -449,7 +582,37 @@ Ora `scripts/staging.mjs` **si ferma prima di partire** se qualcosa risponde gi�
 su quella porta, e dice come chiuderlo. Un verdetto falso costa più di un
 verdetto mancato.
 
-### Cosa posso fare autonomamente adesso (coda aggiornata al 26/7)
+### Cosa posso fare autonomamente adesso (coda aggiornata al 26/7, dopo la v17)
+
+Gli otto punti della coda precedente sono chiusi da questa release, più le
+impostazioni SMTP. Quello che resta, in ordine di utilità:
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| 1 | Generatore immagini: cronologia locale delle generazioni, «rigenera con lo stesso testo» e «apri direttamente nell'editor» | Nessuno: interamente nel repository |
+| 2 | Inviti al team **per chi non ha ancora un account**: link con token a scadenza e registrazione che porta dentro al progetto | L'invio vero usa l'SMTP che ora si configura da /admin |
+| 3 | Settimo split e altra riduzione dei 247 `as any` | Nessuno |
+| 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 5 | Notifica in-app (non solo email) per invito e passaggio di stato, con la campanella già esistente | Nessuno |
+| 6 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
+| 7 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
+| 8 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 9 | Attestati condivisibili come immagine e pagina profilo dei traguardi | Nessuno |
+| 10 | Voto/moderazione roadmap e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 11 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+| 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+| 14 | Pagine dedicate agli altri strumenti (collage, sottotitoli, diagrammi), come si è fatto per il generatore | Nessuno |
+
+**Serve Marco (non posso farlo io):** SPF e DKIM nel «Pannello DNS» di
+ServerPlan · le credenziali SMTP da inserire in `/admin` → «Email in uscita»
+(io ho fatto il pannello, la casella è tua) · accesso SSH al VPS e
+autorizzazione Cloudflare per il cutover (guida passo passo pronta in
+`docs/MIGRAZIONE-PASSO-PASSO.md`) · account Apple/Google e Team ID per l'app ·
+decisione sulla licenza dei contenuti pubblici · decisione su pagamenti e
+contratti prima di qualunque marketplace.
+
+### Coda della v16 (chiusa dalla v17, conservata per la cronologia)
 
 Gli otto punti chiesti da Marco sono chiusi. Quello che resta, in ordine di
 utilità:

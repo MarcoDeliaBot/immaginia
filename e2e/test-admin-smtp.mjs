@@ -1,0 +1,178 @@
+// IMPOSTAZIONI SMTP NEL PANNELLO ADMIN (26/7, richiesta di Marco).
+//
+// Le regole di validazione hanno i loro test unitari (tests/smtp-config.test.ts);
+// qui si verifica il pannello: che la password non torni mai indietro, che il
+// campo vuoto significhi «lascia quella che c'è» e non «cancellala», che la
+// prova di invio riporti il messaggio del server di posta invece di un generico
+// «non riuscito», e che si dica da dove arriva la configurazione attiva.
+import { chromium } from "playwright";
+
+const ok = [];
+const ko = [];
+const check = (cond, m) => {
+  (cond ? ok : ko).push(m);
+  console.log(cond ? "  ✅" : "  ❌", m);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const page = await browser.newPage({ viewport: { width: 1400, height: 1200 } });
+
+// Lo stato del «server»: parte dalle variabili d'ambiente, senza password
+// impostata da noi.
+let stored = {
+  host: "smtp.vecchio.it",
+  port: 587,
+  user: "info@vecchio.it",
+  from: "Immaginia <info@vecchio.it>",
+  secure: false,
+  hasPassword: true,
+  configured: true,
+};
+let source = "ambiente";
+let lastPost = null;
+let testTo = null;
+let testMode = "ok";
+
+await page.route("**/api/admin/**", async (route) => {
+  const url = new URL(route.request().url());
+  const method = route.request().method();
+  const json = (body, status = 200) =>
+    route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+
+  if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
+
+  if (url.pathname.endsWith("/smtp/test")) {
+    testTo = JSON.parse(route.request().postData() || "{}").to;
+    if (testMode === "ko") {
+      return json({
+        ok: false,
+        error:
+          "Il server ha rifiutato l'invio: 535 Authentication credentials invalid",
+      });
+    }
+    return json({ ok: true, message: `Email inviata a ${testTo}. Controlla lo spam.` });
+  }
+
+  if (url.pathname.endsWith("/smtp")) {
+    if (method === "POST") {
+      lastPost = JSON.parse(route.request().postData() || "{}");
+      // Il vero server fa `mergeSmtp`: password vuota = si tiene quella che c'è.
+      stored = {
+        host: lastPost.host,
+        port: lastPost.port,
+        user: lastPost.user,
+        from: lastPost.from,
+        secure: lastPost.port === 465,
+        hasPassword: stored.hasPassword || Boolean(lastPost.pass),
+        configured: true,
+      };
+      source = "database";
+      return json({ ok: true, settings: stored, warnings: [], source });
+    }
+    return json({ ok: true, settings: stored, warnings: [], source });
+  }
+
+  if (url.pathname.endsWith("/abuse")) {
+    return json({ available: false, entries: [], counts: {}, rateLimit: null });
+  }
+  if (url.pathname.endsWith("/tickets/count")) return json({ ok: true, open: 0, working: 0, urgent: 0 });
+  if (url.pathname.endsWith("/stats")) return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
+  return json({ ok: true, data: [] });
+});
+
+try {
+  await page.goto("http://localhost:3000/admin", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await page.waitForSelector('[data-testid="admin-smtp"]', { timeout: 20_000 });
+  check(true, "il pannello SMTP è presente in /admin");
+
+  // ── 1. Da dove arriva la configurazione attiva ──
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="smtp-source"]')
+        ?.textContent?.includes("Vercel"),
+    { timeout: 10_000 },
+  );
+  check(true, "dice che la configurazione attiva viene dalle variabili su Vercel");
+
+  // ── 2. I valori arrivano dal server, la password no ──
+  check(
+    (await page.inputValue('[data-testid="smtp-host"]')) === "smtp.vecchio.it",
+    "il server di posta salvato viene mostrato",
+  );
+  check(
+    (await page.inputValue('[data-testid="smtp-pass"]')) === "",
+    "la password non torna mai indietro dal server",
+  );
+  const passPlaceholder = await page.getAttribute('[data-testid="smtp-pass"]', "placeholder");
+  check(
+    passPlaceholder === "••••••••",
+    "si vede che una password c'è, senza mostrarla",
+  );
+  check(
+    (await page.getAttribute('[data-testid="smtp-pass"]', "type")) === "password",
+    "il campo password non è in chiaro",
+  );
+
+  // ── 3. Salvare senza toccare la password non la cancella ──
+  await page.fill('[data-testid="smtp-host"]', "smtp.serverplan.com");
+  await page.selectOption('[data-testid="smtp-port"]', "465");
+  await page.fill('[data-testid="smtp-from"]', "Immaginia <info@immaginia.com>");
+  await page.click('[data-testid="smtp-save"]');
+  await page.waitForSelector('[data-testid="smtp-message"]', { timeout: 10_000 });
+
+  check(lastPost?.host === "smtp.serverplan.com", "l'host modificato arriva al server");
+  check(lastPost?.port === 465, "la porta scelta arriva come numero, non come testo");
+  check(
+    lastPost?.pass === "",
+    "campo password vuoto: si manda vuoto, che il server legge come «non cambiarla»",
+  );
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="smtp-source"]')
+        ?.textContent?.includes("impostata da qui"),
+    { timeout: 10_000 },
+  );
+  check(true, "dopo il salvataggio la configurazione risulta impostata dal pannello");
+
+  // ── 4. La prova di invio serve a distinguere «salvato» da «funziona» ──
+  const disabled = await page.getAttribute('[data-testid="smtp-test-send"]', "disabled");
+  check(disabled !== null, "senza destinatario la prova di invio non è cliccabile");
+
+  await page.fill('[data-testid="smtp-test-to"]', "marco@example.com");
+  await page.click('[data-testid="smtp-test-send"]');
+  await page.waitForSelector('[data-testid="smtp-test-result"]', { timeout: 15_000 });
+  check(testTo === "marco@example.com", "la prova viene mandata all'indirizzo indicato");
+  check(
+    (await page.textContent('[data-testid="smtp-test-result"]')).includes("✅"),
+    "un invio riuscito si vede a colpo d'occhio",
+  );
+
+  // ── 5. Se il server rifiuta, si legge il SUO messaggio ──
+  testMode = "ko";
+  await page.click('[data-testid="smtp-test-send"]');
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="smtp-test-result"]')
+        ?.textContent?.includes("535"),
+    { timeout: 15_000 },
+  );
+  check(true, "il rifiuto del server di posta viene riportato per esteso, codice compreso");
+} catch (error) {
+  check(false, `eccezione: ${error?.message || error}`);
+}
+
+await browser.close();
+console.log(`\n═══ ${ok.length}/${ok.length + ko.length} verifiche superate ═══`);
+if (ko.length) {
+  console.log("FALLITE:", ko.join(" | "));
+  process.exit(1);
+}

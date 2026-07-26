@@ -104,3 +104,46 @@ export const injectPageBlocks = (
   if (!html.includes(BLOCKS_MARKER)) return html;
   return html.replace(BLOCKS_MARKER, renderPageBlocks(content));
 };
+
+/**
+ * Riscrive il titolo e il testo di una sezione che esiste già nella landing.
+ *
+ * Si lavora sul markup con una sostituzione mirata invece di ricostruire la
+ * sezione: la landing è HTML curato a mano, con classi e stili che non
+ * vogliamo rigenerare. Qui si cambia **solo il testo dentro il primo `<h2>` e
+ * il primo `<p>`** della sezione, lasciando intatto tutto il resto.
+ *
+ * Se la sezione non c'è, o non ha quei tag, l'HTML torna **immutato**: meglio
+ * una riscrittura che non si applica che una pagina rotta.
+ */
+export const applySectionOverrides = (
+  html: string,
+  content: PageContent | null,
+): string => {
+  const sections = content?.sections;
+  if (!sections) return html;
+
+  let output = html;
+  for (const [id, override] of Object.entries(sections)) {
+    const heading = escapeHtml((override.heading ?? "").trim());
+    const body = escapeHtml((override.body ?? "").trim());
+    if (!heading && !body) continue;
+
+    // La sezione va da `data-od-id="<id>"` fino al primo `</section>`.
+    const start = output.indexOf(`data-od-id="${id}"`);
+    if (start < 0) continue;
+    const end = output.indexOf("</section>", start);
+    if (end < 0) continue;
+    let chunk = output.slice(start, end);
+
+    if (heading) {
+      chunk = chunk.replace(/(<h1[^>]*>)([\s\S]*?)(<\/h1>)/, `$1${heading}$3`);
+      chunk = chunk.replace(/(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, `$1${heading}$3`);
+    }
+    if (body) {
+      chunk = chunk.replace(/(<p[^>]*>)([\s\S]*?)(<\/p>)/, `$1${body}$3`);
+    }
+    output = output.slice(0, start) + chunk + output.slice(end);
+  }
+  return output;
+};

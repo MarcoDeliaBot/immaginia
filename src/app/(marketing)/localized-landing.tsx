@@ -5,7 +5,10 @@ import { and, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
 
 import { auth } from "@/auth";
 import { getPublishedPageContent } from "@/lib/server/page-content-store";
-import { injectPageBlocks } from "@/lib/page-content-html";
+import {
+  applySectionOverrides,
+  injectPageBlocks,
+} from "@/lib/page-content-html";
 import { themeToCssVariables } from "@/lib/page-content";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
@@ -153,6 +156,7 @@ export async function LocalizedLandingPage({
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
   html = localizeLandingHtml(html, locale, templates.count);
+  html = applySectionOverrides(html, published);
   html = injectPageBlocks(html, published);
 
   // Foto campagna: se il file esiste, attiva il layer foto nel mockup editor

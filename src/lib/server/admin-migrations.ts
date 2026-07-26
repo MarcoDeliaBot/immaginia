@@ -51,6 +51,7 @@ export const MIGRATED_TABLES = [
   "page_content",
   "project_member",
   "project.stage",
+  "app_setting",
   "critique",
   "creator_profile",
   "brief",
@@ -595,5 +596,20 @@ export const runAdminMigrations = async (): Promise<void> => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "brief_open_idx" ON "brief" ("open", "createdAt")
+  `);
+
+  // ── v24 (26/7): impostazioni modificabili senza deploy ──
+  // Nasce per la configurazione SMTP: su Vercel `SMTP_PASS` è «Sensitive» e
+  // non è più rileggibile nemmeno dal proprietario, quindi non c'era modo di
+  // verificarla. I valori segreti si salvano **cifrati** (vedi
+  // `lib/server/app-settings.ts`): una password in chiaro nel database
+  // significa che chi legge un backup può mandare email a nome tuo.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "app_setting" (
+      "key" text PRIMARY KEY,
+      "value" text NOT NULL DEFAULT '',
+      "updatedBy" text,
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
   `);
 };

@@ -36,6 +36,13 @@ export interface PublicDesign {
   /** Hashtag S4 (dettaglio): tag dell'autore + se è il mio design */
   tags?: string[] | null;
   mine?: boolean;
+  /**
+   * Chi guarda ha fatto l'accesso. Lo dice il server insieme al disegno
+   * (26/7): sulla pagina di dettaglio serve per sapere se offrire il modulo
+   * della critica o l'invito ad entrare, e leggerlo dal client avrebbe
+   * mostrato l'invito per un istante anche a chi era già dentro.
+   */
+  signedIn?: boolean;
   rankingVersion?: string;
   rankingPosition?: number;
   rankingScore?: number;
