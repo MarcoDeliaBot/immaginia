@@ -6,6 +6,7 @@ import {
   sourceFor,
   stampOffset,
   stampOnce,
+  strokePoints,
 } from "../src/features/editor/utils/clone-stamp";
 
 /** Immagine piatta di un colore solo: comoda per vedere cosa cambia. */
@@ -157,5 +158,54 @@ describe("la sorgente segue il pennello", () => {
     const offset = stampOffset({ x: 7, y: 7 }, { x: 7, y: 7 });
     assert.deepEqual(offset, { dx: 0, dy: 0 });
     assert.deepEqual(sourceFor({ x: 12, y: 3 }, offset), { x: 12, y: 3 });
+  });
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'interpolazione del tratto. Il difetto che nasconde è visibile a occhio: se
+// si timbra solo dove arriva l'evento del mouse, chi muove veloce ottiene una
+// fila di pallini staccati invece di una linea.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("il tratto è una linea, non una fila di pallini", () => {
+  it("arriva sempre al punto nuovo", () => {
+    const points = strokePoints({ x: 0, y: 0 }, { x: 100, y: 0 }, 20);
+    assert.deepEqual(points.at(-1), { x: 100, y: 0 });
+  });
+
+  it("non ritimbra il punto di partenza, già fatto al giro prima", () => {
+    const points = strokePoints({ x: 5, y: 5 }, { x: 45, y: 5 }, 20);
+    assert.ok(points.every((p) => !(p.x === 5 && p.y === 5)));
+  });
+
+  it("i cerchi si sovrappongono: nessun passo supera il raggio", () => {
+    // Salto lungo e pennello piccolo: è il caso che rompe un timbro fatto male.
+    const radius = 8;
+    const points = strokePoints({ x: 0, y: 0 }, { x: 300, y: 200 }, radius);
+    let previous = { x: 0, y: 0 };
+    for (const point of points) {
+      assert.ok(
+        Math.hypot(point.x - previous.x, point.y - previous.y) <= radius,
+        "due timbri consecutivi si toccano",
+      );
+      previous = point;
+    }
+  });
+
+  it("puntatore fermo: un colpo solo, non zero e non cento", () => {
+    assert.deepEqual(strokePoints({ x: 9, y: 9 }, { x: 9, y: 9 }, 30), [
+      { x: 9, y: 9 },
+    ]);
+  });
+
+  it("pennello grandissimo: passi radi, non un timbro per pixel", () => {
+    const points = strokePoints({ x: 0, y: 0 }, { x: 100, y: 0 }, 120);
+    assert.ok(points.length <= 5, `passi radi, invece sono ${points.length}`);
+  });
+
+  it("pennello minuscolo: il passo non scende mai sotto un pixel", () => {
+    // Senza il minimo di 1 il passo tenderebbe a zero e i punti a infinito:
+    // il browser si fermerebbe dentro il ciclo, senza errore.
+    const points = strokePoints({ x: 0, y: 0 }, { x: 50, y: 0 }, 0.4);
+    assert.ok(points.length <= 50, `un timbro per pixel al massimo, non ${points.length}`);
   });
 });

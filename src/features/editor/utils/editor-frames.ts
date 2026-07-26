@@ -1,0 +1,442 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// CORNICI PORTA-FOTO SUL CANVAS (26/7, punto 4).
+//
+// Fino a ieri le cornici erano un catalogo: sagome pronte in cui una foto
+// finiva centrata e lì restava. Mancava la cosa che in Adobe si chiama frame e
+// che rende lo strumento utile davvero:
+//
+//   1. **disegnare un contenitore vuoto** della misura che serve;
+//   2. **metterci dentro una foto**, che si adatta da sola;
+//   3. **spostare la foto DENTRO** senza muovere il contenitore;
+//   4. **ridimensionare il contenitore e vedere la foto TAGLIATA**, non tirata.
+//
+// Il punto 4 è quello che distingue una cornice da un rettangolo colorato, ed è
+// anche l'unico che richiede una contromossa contro Fabric: ridimensionando,
+// Fabric non cambia larghezza e altezza dell'oggetto, cambia `scaleX`/`scaleY`
+// — e siccome il riempimento a motivo viene disegnato dentro quella scala, la
+// foto si allunga insieme al contenitore. Per questo, appena finito il
+// ridimensionamento, la scala viene **incorporata** nelle misure vere
+// (`width *= scaleX`, poi `scaleX = 1`) e il motivo ricalcolato. Da fuori
+// sembra semplicemente che la cornice tagli.
+//
+// La geometria — quanto ingrandire, quanto spostare, dove fermarsi — sta in
+// `frame-fit.ts`, pura e con quindici test. Qui c'è solo Fabric.
+// ─────────────────────────────────────────────────────────────────────────────
+import { fabric } from "fabric";
+
+import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
+import { FRAME_PLACEHOLDER_FILL } from "@/features/editor/utils/frame-shapes";
+import {
+  DEFAULT_PLACEMENT,
+  frameTransform,
+  initialPlacement,
+  panPlacement,
+  refitPlacement,
+  zoomOf,
+  zoomPlacement,
+  type Box,
+  type FramePlacement,
+} from "@/features/editor/utils/frame-fit";
+
+type FrameObject = fabric.Object & {
+  objectId?: string;
+  isFrame?: boolean;
+  frameId?: string;
+  frameImageSrc?: string;
+  framePlacement?: FramePlacement;
+  frameImageSize?: Box;
+};
+
+export const isPictureFrame = (object: fabric.Object | null | undefined): boolean =>
+  Boolean((object as FrameObject | null | undefined)?.isFrame);
+
+/** Le misure vere della cornice, scala già inclusa. */
+const frameBox = (frame: fabric.Object): Box => ({
+  width: (frame.width ?? 1) * (frame.scaleX ?? 1),
+  height: (frame.height ?? 1) * (frame.scaleY ?? 1),
+});
+
+/**
+ * Ridisegna il motivo di una cornice a partire dai numeri salvati.
+ *
+ * Il motivo si costruisce sulle misure NON scalate, perché Fabric lo disegna
+ * già dentro la trasformazione dell'oggetto: metterci dentro anche la scala
+ * la applicherebbe due volte.
+ */
+const paint = (frame: FrameObject, image: HTMLImageElement): boolean => {
+  const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+  const size: Box = { width: image.width, height: image.height };
+  if (!size.width || !size.height) return false;
+
+  const placement = refitPlacement(box, size, frame.framePlacement ?? DEFAULT_PLACEMENT);
+  const { scale, tx, ty } = frameTransform(box, size, placement);
+  frame.set({
+    fill: new fabric.Pattern({
+      source: image,
+      repeat: "no-repeat",
+      patternTransform: [scale, 0, 0, scale, tx, ty],
+    }) as unknown as string,
+    dirty: true,
+  });
+  frame.framePlacement = placement;
+  frame.frameImageSize = size;
+  return true;
+};
+
+/** Rilegge la foto dalla sorgente salvata e ridisegna. */
+const repaint = (canvas: fabric.Canvas, frame: FrameObject, then?: () => void) => {
+  const src = frame.frameImageSrc;
+  if (!src) {
+    then?.();
+    return;
+  }
+  fabric.util.loadImage(
+    src,
+    (image: HTMLImageElement | null) => {
+      if (image?.width) paint(frame, image);
+      canvas.requestRenderAll();
+      then?.();
+    },
+    null,
+    "anonymous",
+  );
+};
+
+/**
+ * Ridimensionamento finito: si incorpora la scala nelle misure e si ricalcola
+ * il motivo. È la riga che fa «tagliare» invece di «tirare».
+ *
+ * Vive fuori dal set di attrezzi perché deve valere SEMPRE — anche col
+ * pannello chiuso, anche trascinando una maniglia senza aver mai aperto le
+ * cornici. Ci si aggancia chi ascolta `object:modified`.
+ *
+ * `done` viene chiamato quando il motivo è di nuovo giusto, e serve a salvare
+ * DOPO il ridisegno: salvando prima, nel progetto finirebbe la trasformazione
+ * vecchia e alla riapertura la foto tornerebbe stirata.
+ */
+export const bakeFrameResize = (
+  canvas: fabric.Canvas,
+  target: fabric.Object | undefined,
+  done?: () => void,
+): boolean => {
+  const frame = target as FrameObject | undefined;
+  if (!frame || !isPictureFrame(frame)) return false;
+  const sx = frame.scaleX ?? 1;
+  const sy = frame.scaleY ?? 1;
+  if (Math.abs(sx - 1) < 1e-6 && Math.abs(sy - 1) < 1e-6) return false;
+
+  const box = frameBox(frame);
+  // Il cerchio non ha width/height propri: ha il raggio, e va trattato a parte
+  // o resterebbe scalato con la foto stirata dentro.
+  if (frame.type === "circle") {
+    const circle = frame as unknown as fabric.Circle;
+    circle.set({ radius: ((circle.radius ?? 1) * (sx + sy)) / 2 });
+  } else {
+    frame.set({ width: box.width, height: box.height });
+  }
+  frame.set({ scaleX: 1, scaleY: 1 });
+  frame.setCoords();
+  if (!frame.frameImageSrc) {
+    canvas.requestRenderAll();
+    done?.();
+    return true;
+  }
+  repaint(canvas, frame, done);
+  return true;
+};
+
+/**
+ * Doppio clic sulla cornice e la foto si sposta col mouse, DENTRO.
+ *
+ * È il gesto vero: le frecce del pannello vanno bene per un aggiustamento
+ * fine, ma nessuno inquadra un viso a colpi di ventiquattro pixel.
+ *
+ * Le tre cose che lo fanno funzionare:
+ *
+ * · **La cornice si blocca mentre si sposta la foto.** Senza, il primo
+ *   trascinamento muoverebbe il contenitore invece del contenuto — cioè
+ *   esattamente il contrario di quello che si è appena chiesto. Il blocco è
+ *   temporaneo e viene tolto all'uscita, anche se si esce in modo brusco.
+ *
+ * · **Si salva alla fine del trascinamento, non durante.** Altrimenti un
+ *   aggiustamento di due secondi diventerebbe quaranta passi di annulla.
+ *
+ * · **Si esce con Esc, o cliccando fuori.** Una modalità in cui si entra e non
+ *   si capisce come uscire è peggio della funzione che non c'è.
+ */
+export const attachFramePan = (
+  canvas: fabric.Canvas,
+  save: (skip?: boolean) => void,
+): (() => void) => {
+  let frame: FrameObject | null = null;
+  let dragging = false;
+  let last: { x: number; y: number } | null = null;
+  let mosso = false;
+  /** Com'erano i blocchi prima di entrare: si rimettono com'erano, non a falso. */
+  let prima: { movementX?: boolean; movementY?: boolean } | null = null;
+
+  const exit = (salva: boolean) => {
+    if (frame && prima) {
+      frame.set({
+        lockMovementX: prima.movementX,
+        lockMovementY: prima.movementY,
+      });
+    }
+    if (salva && mosso) save();
+    frame = null;
+    prima = null;
+    dragging = false;
+    last = null;
+    mosso = false;
+    canvas.requestRenderAll();
+  };
+
+  const onDblClick = (event: fabric.IEvent) => {
+    const target = event.target as FrameObject | undefined;
+    if (!target || !isPictureFrame(target) || !target.frameImageSrc) return;
+    if (frame === target) return;
+    exit(true);
+    frame = target;
+    prima = { movementX: target.lockMovementX, movementY: target.lockMovementY };
+    target.set({ lockMovementX: true, lockMovementY: true });
+    canvas.setActiveObject(target);
+    canvas.requestRenderAll();
+  };
+
+  const onDown = (event: fabric.IEvent) => {
+    if (!frame) return;
+    // Clic fuori dalla cornice: si esce. È l'uscita che si prova per prima.
+    if (event.target !== frame) {
+      exit(true);
+      return;
+    }
+    dragging = true;
+    last = canvas.getPointer(event.e as MouseEvent);
+  };
+
+  const onMove = (event: fabric.IEvent) => {
+    if (!frame || !dragging || !last || !frame.frameImageSize) return;
+    const point = canvas.getPointer(event.e as MouseEvent);
+    const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+    frame.framePlacement = panPlacement(
+      box,
+      frame.frameImageSize,
+      frame.framePlacement ?? DEFAULT_PLACEMENT,
+      point.x - last.x,
+      point.y - last.y,
+    );
+    last = point;
+    mosso = true;
+    repaint(canvas, frame);
+  };
+
+  const onUp = () => {
+    if (!frame || !dragging) return;
+    dragging = false;
+    last = null;
+    if (mosso) {
+      // Un trascinamento = un annulla. Il ridisegno è già partito a ogni
+      // movimento; qui si fissa soltanto il risultato.
+      save();
+      mosso = false;
+    }
+  };
+
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === "Escape") exit(true);
+  };
+
+  canvas.on("mouse:dblclick", onDblClick);
+  canvas.on("mouse:down", onDown);
+  canvas.on("mouse:move", onMove);
+  canvas.on("mouse:up", onUp);
+  window.addEventListener("keydown", onKey);
+
+  return () => {
+    exit(false);
+    canvas.off("mouse:dblclick", onDblClick);
+    canvas.off("mouse:down", onDown);
+    canvas.off("mouse:move", onMove);
+    canvas.off("mouse:up", onUp);
+    window.removeEventListener("keydown", onKey);
+  };
+};
+
+export const createFrameTools = ({
+  canvas,
+  save,
+}: {
+  canvas: fabric.Canvas;
+  save: (skip?: boolean) => void;
+}) => {
+  const activeFrame = (): FrameObject | null => {
+    const object = canvas.getActiveObject();
+    return isPictureFrame(object) ? (object as FrameObject) : null;
+  };
+
+  return {
+    isPictureFrame,
+
+    /**
+     * Un contenitore vuoto, della forma richiesta.
+     *
+     * Nasce grande abbastanza da essere afferrabile subito: un rettangolo di
+     * dodici pixel sarebbe formalmente corretto e praticamente inutile.
+     */
+    addEmptyFrame: (
+      kind: "rect" | "rounded" | "circle" = "rect",
+      size = 420,
+    ): fabric.Object => {
+      const common = {
+        left: 120,
+        top: 120,
+        fill: FRAME_PLACEHOLDER_FILL,
+        strokeWidth: 0,
+        name: "picture-frame",
+      };
+      const object =
+        kind === "circle"
+          ? new fabric.Circle({ ...common, radius: size / 2 })
+          : new fabric.Rect({
+              ...common,
+              width: size,
+              height: Math.round(size * 0.75),
+              rx: kind === "rounded" ? 24 : 0,
+              ry: kind === "rounded" ? 24 : 0,
+            });
+      Object.assign(object, {
+        isFrame: true,
+        frameId: `empty-${kind}`,
+        framePlacement: { ...DEFAULT_PLACEMENT },
+      });
+      canvas.add(object);
+      canvas.setActiveObject(object);
+      canvas.requestRenderAll();
+      save();
+      return object;
+    },
+
+    /**
+     * Mette una foto nella cornice indicata (o in quella selezionata).
+     *
+     * Torna `false` se non c'è una cornice: chi chiama deve poterlo dire, non
+     * lasciare l'utente a chiedersi dov'è finita la foto.
+     *
+     * Sostituisce la versione che stava dentro `use-editor.ts`: faceva gli
+     * stessi conti ma non salvava dove la foto era finita, quindi al primo
+     * ridimensionamento della cornice si stirava e al ricaricamento tornava
+     * centrata.
+     */
+    fillFrameWithImage: (url: string, target?: fabric.Object): boolean => {
+      const frame = (target as FrameObject) ?? activeFrame();
+      if (!frame || !isPictureFrame(frame)) return false;
+      fabric.util.loadImage(
+        url,
+        (image: HTMLImageElement | null) => {
+          if (!image?.width) return;
+          const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+          frame.framePlacement = initialPlacement(box, {
+            width: image.width,
+            height: image.height,
+          });
+          frame.frameImageSrc = url;
+          paint(frame, image);
+          canvas.requestRenderAll();
+          save();
+        },
+        null,
+        "anonymous",
+      );
+      return true;
+    },
+
+    /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */
+    panFrameImage: (dx: number, dy: number): boolean => {
+      const frame = activeFrame();
+      if (!frame?.frameImageSrc || !frame.frameImageSize) return false;
+      const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+      frame.framePlacement = panPlacement(
+        box,
+        frame.frameImageSize,
+        frame.framePlacement ?? DEFAULT_PLACEMENT,
+        dx,
+        dy,
+      );
+      repaint(canvas, frame, save);
+      return true;
+    },
+
+    /** Ingrandisce la foto dentro la cornice. 1 = coperta esatta. */
+    zoomFrameImage: (factor: number): boolean => {
+      const frame = activeFrame();
+      if (!frame?.frameImageSrc || !frame.frameImageSize) return false;
+      const box: Box = { width: frame.width ?? 1, height: frame.height ?? 1 };
+      frame.framePlacement = zoomPlacement(
+        box,
+        frame.frameImageSize,
+        frame.framePlacement ?? DEFAULT_PLACEMENT,
+        factor,
+      );
+      repaint(canvas, frame, save);
+      return true;
+    },
+
+    /** Il valore da mostrare nel cursore della cornice selezionata. */
+    getFrameZoom: (): number => {
+      const frame = activeFrame();
+      if (!frame?.frameImageSize) return 1;
+      return zoomOf(
+        { width: frame.width ?? 1, height: frame.height ?? 1 },
+        frame.frameImageSize,
+        frame.framePlacement ?? DEFAULT_PLACEMENT,
+      );
+    },
+
+    /**
+     * L'identità della cornice selezionata.
+     *
+     * Serve al pannello per rimontare il cursore dell'ingrandimento quando si
+     * passa a un'altra cornice: senza, resterebbe fermo sul valore di quella
+     * di prima e mostrerebbe un numero che non è quello vero.
+     */
+    getFrameKey: (): string => activeFrame()?.objectId ?? "",
+
+    /** C'è una cornice selezionata, e ha già una foto dentro? */
+    getFrameState: (): { frame: boolean; photo: boolean } => {
+      const frame = activeFrame();
+      return { frame: Boolean(frame), photo: Boolean(frame?.frameImageSrc) };
+    },
+
+    /** Toglie la foto e lascia il contenitore: non cancella la cornice. */
+    clearFrameImage: (): boolean => {
+      const frame = activeFrame();
+      if (!frame?.frameImageSrc) return false;
+      frame.frameImageSrc = undefined;
+      frame.frameImageSize = undefined;
+      frame.framePlacement = { ...DEFAULT_PLACEMENT };
+      frame.set({ fill: FRAME_PLACEHOLDER_FILL, dirty: true });
+      canvas.requestRenderAll();
+      save();
+      return true;
+    },
+
+    bakeFrameResize: (target: fabric.Object | undefined): boolean =>
+      bakeFrameResize(canvas, target),
+  };
+};
+
+/**
+ * Tutto quello che riguarda le cornici, da una porta sola.
+ *
+ * Il riempimento del collage stava già in `editor-frame-fill.ts` e ci resta:
+ * qui si uniscono soltanto, perché `use-editor.ts` è al suo tetto di righe e
+ * ogni attrezzo agganciato direttamente gliene costa due. Il prossimo pezzo
+ * sulle cornici va aggiunto qui, non là.
+ */
+export const createAllFrameTools = (opts: {
+  canvas: fabric.Canvas;
+  save: (skip?: boolean) => void;
+}) => ({
+  ...createFrameFillTools(opts),
+  ...createFrameTools(opts),
+});

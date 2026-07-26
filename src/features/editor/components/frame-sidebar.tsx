@@ -1,7 +1,17 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ImagePlus, Eraser } from "lucide-react";
+import {
+  ImagePlus,
+  Eraser,
+  Square,
+  Squircle,
+  Circle,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import {
@@ -93,6 +103,12 @@ export const FrameSidebar = ({
   }, []);
 
   const hasActiveFrame = !!editor?.getActiveFrame();
+  // Se la cornice selezionata ha già una foto: da qui dipendono i comandi che
+  // agiscono DENTRO, che senza foto non avrebbero su cosa lavorare.
+  const framePhoto = !!editor?.getFrameState().photo;
+  // Il passo del trascinamento: abbastanza da vedersi in un clic, abbastanza
+  // poco da poter aggiustare. Chi vuole andare più veloce tiene premuto.
+  const PASSO = 24;
 
   const onPickImage = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -231,6 +247,119 @@ export const FrameSidebar = ({
             ))}
           </div>
         </div>
+
+        {/* ── CONTENITORE VUOTO (26/7) ──
+            È il pezzo che mancava per chiamarle cornici come le chiama Adobe:
+            prima si disegna il contenitore della misura che serve, poi ci si
+            mette dentro la foto. Il catalogo di sagome qui sotto resta: serve
+            a chi vuole una forma pronta, non a chi vuole un riquadro suo. */}
+        <div className="border-b px-4 pb-4 pt-3" data-testid="empty-frame-section">
+          <h3 className="text-[14px] font-semibold text-slate-800">
+            {t("frames.empty")}
+          </h3>
+          <p className="mt-1 text-[13px] leading-5 text-slate-500">
+            {t("frames.empty.hint")}
+          </p>
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {([
+              ["rect", Square, "frames.empty.rect"],
+              ["rounded", Squircle, "frames.empty.rounded"],
+              ["circle", Circle, "frames.empty.circle"],
+            ] as const).map(([kind, Icon, label]) => (
+              <button
+                key={kind}
+                type="button"
+                data-testid={`empty-frame-${kind}`}
+                onClick={() => editor?.addEmptyFrame(kind)}
+                className="flex flex-col items-center gap-1.5 rounded-lg border px-2 py-3 text-[13px] transition hover:border-primary/60 hover:bg-primary/5"
+              >
+                <Icon className="size-6 text-slate-500" aria-hidden="true" />
+                {t(label)}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* ── LA FOTO DENTRO LA CORNICE (26/7) ──
+            Compare solo quando serve: una fila di frecce grigie e disattivate
+            su una cornice vuota non insegna niente a nessuno. */}
+        {framePhoto && (
+          <div className="border-b px-4 pb-4 pt-3" data-testid="frame-inside-section">
+            <h3 className="text-[14px] font-semibold text-slate-800">
+              {t("frames.inside")}
+            </h3>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">
+              {t("frames.inside.hint")}
+            </p>
+
+            <div className="mx-auto mt-3 grid w-[132px] grid-cols-3 gap-1.5">
+              <span />
+              <button
+                type="button"
+                data-testid="frame-pan-up"
+                onClick={() => editor?.panFrameImage(0, -PASSO)}
+                className="flex h-10 items-center justify-center rounded-lg border transition hover:border-primary/60 hover:bg-primary/5"
+                aria-label={t("frames.inside")}
+              >
+                <ArrowUp className="size-4" />
+              </button>
+              <span />
+              <button
+                type="button"
+                data-testid="frame-pan-left"
+                onClick={() => editor?.panFrameImage(-PASSO, 0)}
+                className="flex h-10 items-center justify-center rounded-lg border transition hover:border-primary/60 hover:bg-primary/5"
+                aria-label={t("frames.inside")}
+              >
+                <ArrowLeft className="size-4" />
+              </button>
+              <span />
+              <button
+                type="button"
+                data-testid="frame-pan-right"
+                onClick={() => editor?.panFrameImage(PASSO, 0)}
+                className="flex h-10 items-center justify-center rounded-lg border transition hover:border-primary/60 hover:bg-primary/5"
+                aria-label={t("frames.inside")}
+              >
+                <ArrowRight className="size-4" />
+              </button>
+              <span />
+              <button
+                type="button"
+                data-testid="frame-pan-down"
+                onClick={() => editor?.panFrameImage(0, PASSO)}
+                className="flex h-10 items-center justify-center rounded-lg border transition hover:border-primary/60 hover:bg-primary/5"
+                aria-label={t("frames.inside")}
+              >
+                <ArrowDown className="size-4" />
+              </button>
+              <span />
+            </div>
+
+            <label className="mt-4 block text-[13.5px] font-medium text-slate-600">
+              {t("frames.zoom")}
+            </label>
+            {/* La chiave è l'identità della cornice: cambiando cornice il
+                cursore si rimonta sul valore giusto, mentre trascinando dentro
+                la stessa resta fermo e non salta sotto il dito. */}
+            <input
+              key={editor?.getFrameKey()}
+              type="range"
+              min={100}
+              max={400}
+              step={5}
+              data-testid="frame-zoom"
+              defaultValue={Math.round((editor?.getFrameZoom() ?? 1) * 100)}
+              onChange={(event) =>
+                editor?.zoomFrameImage(Number(event.target.value) / 100)
+              }
+              className="mt-1 w-full accent-primary"
+            />
+            <p className="mt-2 text-[13px] leading-5 text-slate-500">
+              {t("frames.crops")}
+            </p>
+          </div>
+        )}
 
         {/* Azioni sulla cornice selezionata */}
         <div className="px-4 pt-3 pb-1 space-y-2">

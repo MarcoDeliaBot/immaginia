@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-18</title>
+  <title>Immaginia · Stato 2026.07.26-19</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,19 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-18 · aggiornata 26 luglio 2026</p>
-    <h1>Gli strumenti che mancavano, e il debito che scende mentre salgono</h1>
-    <p class="lead">Bacchetta magica, fusione fra livelli, salvataggio WebP e controllo della leggibilità: le quattro cose che ogni concorrente aveva e noi no. Nello stesso giorno <code>use-editor.ts</code> è passato da 3.095 a 2.443 righe — le funzioni nuove sono entrate a due righe di montaggio ciascuna.</p>
+    <p class="meta">ROADMAP 2026.07.26-19 · aggiornata 26 luglio 2026</p>
+    <h1>Il punto 4 chiuso, e una funzione che nessuno poteva aprire</h1>
+    <p class="lead">Timbro clone e cornici in stile Adobe completano il punto 4. Aprendolo è venuto fuori il difetto che vale più delle funzioni nuove: la bacchetta magica, consegnata ieri con undici verifiche verdi, <b>non aveva un pulsante che la aprisse</b>. E insieme al timbro era l&apos;unico pannello su ventiquattro senza traduzione.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">NUOVO · TIMBRO</span><h3>Prendi da qui, dipingi là</h3><p>Per togliere un lampione, allungare un muro, coprire una data. La sorgente <b>segue</b> il pennello mantenendo lo stesso scarto: se restasse ferma sarebbe un francobollo ripetuto. Tutto il tratto è un solo annulla.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · CORNICI</span><h3>Il contenitore prima, la foto dopo</h3><p>Disegni un riquadro vuoto della misura che vuoi, ci metti dentro una foto e si adatta da sola. Doppio clic e la sposti DENTRO col mouse, senza muovere il contenitore. È quello che in Adobe si chiama frame.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · TAGLIA</span><h3>Ridimensioni la cornice: taglia, non tira</h3><p>La differenza fra un contenitore e una gomma da tirare. Fabric, ridimensionando, cambia la scala e non le misure — quindi la foto si allunga: la scala viene incorporata subito e il motivo ricalcolato. Da fuori sembra semplicemente che funzioni.</p></article>
+    <article class="card warn"><span class="tag warn">CORRETTO · IRRAGGIUNGIBILE</span><h3>Una funzione che nessuno poteva aprire</h3><p>La bacchetta magica era registrata nel manifesto, nel contratto e nella lista dei pannelli. Undici verifiche verdi. E <b>nessun pulsante</b>. Il contratto controlla che un pannello sia dichiarato ovunque serve; non che esista un modo, per una persona, di arrivarci.</p></article>
+    <article class="card warn"><span class="tag warn">CORRETTO · 31 LINGUE</span><h3>Gli unici due pannelli in italiano</h3><p>Su ventiquattro. Per trentuno lingue su trentadue erano una funzione rotta. Trentatré chiavi nuove in tutti e 32 i dizionari — e il difetto è saltato fuori solo perché li ho contati, non perché qualcosa lo segnalasse.</p></article>
+    <article class="card ok"><span class="tag ok">DEBITO</span><h3>use-editor 2.443 → 2.405</h3><p>Due funzioni sulle cornici sono uscite dal file mentre lo strumento diventava più capace. Due porte nuove — strumenti a pixel e cornici — fanno sì che il prossimo attrezzo di quelle famiglie costi <b>zero righe</b> al file grande invece di due.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · BACCHETTA</span><h3>Clicchi una zona, prendi tutto il simile</h3><p>Il cielo, il fondo bianco di un logo, la maglietta rossa. Due pulsanti opposti — «togli questa zona» e «tieni solo questa» — perché sono le due intenzioni reali: con un pulsante solo, metà delle volte dovresti ragionare al contrario.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · FUSIONE</span><h3>Moltiplica, scherma, sovrapponi</h3><p>Otto modalità su ventisei, ognuna col nome italiano e la riga che dice A COSA SERVE: «Moltiplica» da solo non significa niente per chi non viene da Photoshop. Le leggevamo già dai PSD e non si potevano scegliere.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · WEBP</span><h3>−30% di peso, e un JPG che era un PNG</h3><p>Nel farlo è saltato fuori che «Salva JPG» scaricava un PNG rinominato: <code>format: "png"</code> era fisso, e <code>image/jpg</code> non esiste come tipo MIME. File tre-cinque volte più pesanti del dovuto, corretto.</p></article>

@@ -37,6 +37,37 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-19",
+    date: "2026-07-26",
+    title: "Timbro clone, cornici come in Adobe, e una funzione che nessuno poteva aprire",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Timbro clone: scegli un punto da cui prendere e dipingi altrove. Serve a togliere un lampione da una foto, allungare un muro, coprire una data su un manifesto. Tutto il tratto è un solo annulla.",
+      },
+      {
+        kind: "nuovo",
+        text: "Cornici porta-foto vere: disegni un contenitore vuoto della misura che vuoi e ci metti dentro una foto, che si adatta da sola. Doppio clic e la sposti DENTRO la cornice col mouse, senza muovere il contenitore.",
+      },
+      {
+        kind: "nuovo",
+        text: "Ridimensionando una cornice la foto viene tagliata, non tirata — come in Photoshop e InDesign. E non può mai lasciare un angolo scoperto.",
+      },
+      {
+        kind: "migliorato",
+        text: "Dove hai messo la foto dentro la cornice adesso si salva col progetto. Prima, riaprendo, ogni foto tornava centrata: chi aveva inquadrato un viso ritrovava il centro della fotografia.",
+      },
+      {
+        kind: "corretto",
+        text: "La bacchetta magica, uscita ieri, non aveva alcun pulsante che la aprisse: c'era e non si poteva usare. Ora bacchetta e timbro stanno nella barra dell'immagine, accanto alla gomma magica.",
+      },
+      {
+        kind: "corretto",
+        text: "I pannelli della bacchetta e del timbro erano gli unici due, su ventiquattro, scritti soltanto in italiano. In trentuno lingue su trentadue erano una funzione rotta. Ora sono tradotti come tutto il resto.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-18",
     date: "2026-07-26",
     title: "Bacchetta magica, fusione fra livelli, WebP e inviti che funzionano davvero",

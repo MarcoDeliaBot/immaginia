@@ -110,6 +110,9 @@ const EDITOR_PANEL_COMPONENTS = {
   "magic-wand": lazy(() =>
     import("@/features/editor/components/magic-wand-sidebar").then((m) => m.MagicWandSidebar),
   ),
+  "clone-stamp": lazy(() =>
+    import("@/features/editor/components/clone-stamp-sidebar").then((m) => m.CloneStampSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {

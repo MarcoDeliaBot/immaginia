@@ -8,6 +8,60 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-19 — punto 4 chiuso: timbro, cornici e una funzione che nessuno poteva aprire
+
+Il **punto 4 è completo**. E aprendolo è saltato fuori un difetto della consegna
+precedente che vale più delle funzioni nuove.
+
+### La bacchetta magica esisteva e non si poteva usare
+
+Registrata nel manifesto, nel contratto dei plugin, nella lista dei pannelli
+dipendenti dalla selezione. Undici verifiche verdi. **E nessun pulsante che la
+aprisse.** Il contratto controlla che ogni pannello sia dichiarato ovunque
+serve; non controlla che esista un modo, per una persona, di arrivarci. Ora
+bacchetta e timbro hanno il loro pulsante nella barra dell'immagine, accanto
+alla gomma magica.
+
+Nello stesso controllo è venuto fuori il secondo: erano gli **unici due pannelli
+su ventiquattro senza traduzione**, scritti in italiano fisso. Per trentuno
+lingue su trentadue erano una funzione rotta. Trentatré chiavi nuove in tutti e
+32 i dizionari.
+
+### Quello che si vede
+
+· **Timbro clone** — si sceglie un punto da cui prendere e si dipinge altrove:
+  serve a togliere un lampione, allungare un muro, coprire una data. La sorgente
+  **segue** il pennello, o sarebbe un francobollo ripetuto. Il tratto è **un solo
+  annulla**. E la sorgente si prende con un **pulsante**, non solo con Alt+clic:
+  una scorciatoia che non si può scoprire è, per metà delle persone, una
+  funzione che non esiste.
+· **Cornici in stile Adobe** — si disegna un **contenitore vuoto** della misura
+  che serve, ci si mette dentro una foto, e la foto si sposta **dentro** con un
+  doppio clic e il mouse. Ridimensionando la cornice la foto viene **tagliata,
+  non tirata**: è la differenza fra un contenitore e una gomma da tirare, ed è
+  ciò che finora mancava.
+· **La foto non lascia mai un buco** — spostamento e ingrandimento sono limitati
+  perché un angolo scoperto non è un'opzione, è un difetto. Quindici test
+  chiedono questa sola cosa, da quindici direzioni diverse.
+· **Dove sta la foto ora si salva** — la vecchia funzione faceva i conti giusti
+  ma non salvava dove la foto fosse finita: al ricaricamento tornava centrata, e
+  chi aveva inquadrato un viso ritrovava il centro della fotografia. Lavoro perso
+  senza un errore che lo dicesse.
+
+### Il debito è sceso mentre le funzioni salivano
+
+`use-editor.ts` **2.443 → 2.405**: due funzioni sulle cornici sono uscite dal
+file mentre lo strumento diventava più capace, e il tetto è sceso con loro. Due
+porte nuove — `editor-pixel-tools.ts` e `editor-frames.ts` — fanno sì che il
+prossimo attrezzo di quelle famiglie costi **zero righe** al file grande invece
+di due.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **468/468** (21 nuovi) · contratto plugin
+11/11 (26 strumenti, 25 pannelli) · coerenza roadmap 31/31 · budget rispettati ·
+`npm run staging` verde su tutte e sei le suite.
+
 ## ✅ RELEASE 2026.07.26-18 — bacchetta, fusione, WebP e inviti che funzionano
 
 Coda autonoma: chiusi i punti **1, 2, 3, 5** e il **pacchetto da una giornata**

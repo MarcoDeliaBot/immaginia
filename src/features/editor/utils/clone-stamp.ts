@@ -124,3 +124,33 @@ export const sourceFor = (
   x: point.x - offset.dx,
   y: point.y - offset.dy,
 });
+
+/**
+ * I punti da timbrare fra il colpo precedente e quello nuovo.
+ *
+ * Fra un evento del mouse e il successivo il puntatore salta di parecchi pixel:
+ * chi muove veloce salta anche cinquanta. Timbrare solo dove arriva l'evento
+ * lascerebbe una **fila di pallini** invece di una linea, ed è il difetto che
+ * si vede per primo in un timbro fatto male.
+ *
+ * Il passo è un quarto del raggio: abbastanza fitto perché i cerchi si
+ * sovrappongano sempre, abbastanza rado da non timbrare cento volte lo stesso
+ * pixel. Il punto di partenza è escluso — è già stato timbrato al giro prima —
+ * e quello di arrivo è sempre incluso, o il tratto resterebbe corto.
+ */
+export const strokePoints = (
+  from: { x: number; y: number },
+  to: { x: number; y: number },
+  radius: number,
+): { x: number; y: number }[] => {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const distance = Math.hypot(dx, dy);
+  const step = Math.max(1, radius / 4);
+  const steps = Math.max(1, Math.ceil(distance / step));
+  const points: { x: number; y: number }[] = [];
+  for (let i = 1; i <= steps; i++) {
+    points.push({ x: from.x + (dx * i) / steps, y: from.y + (dy * i) / steps });
+  }
+  return points;
+};

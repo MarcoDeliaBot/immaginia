@@ -104,7 +104,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-18") &&
+  roadmap.includes("RELEASE 2026.07.26-19") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -213,6 +213,28 @@ check(
     publicPage.includes("Cosa posso fare autonomamente") &&
     e2e.includes("Cosa posso fare autonomamente"),
   "protocollo di consegna e coda autonoma sono registrati ovunque",
+);
+
+// Release 19 (26/7): il punto 4 chiuso, e le due correzioni che valgono più
+// delle funzioni nuove. Quella sulla bacchetta irraggiungibile va scritta
+// ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
+// sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
+check(
+  roadmap.includes("RELEASE 2026.07.26-19") &&
+    roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
+    continua.includes("punto 4 è completo") &&
+    stato.includes("Il contenitore prima, la foto dopo") &&
+    stato.includes("Una funzione che nessuno poteva aprire") &&
+    publicPage.includes("Timbro clone") &&
+    publicPage.includes("non aveva alcun pulsante che la aprisse"),
+  "il punto 4 è chiuso ovunque, correzione della bacchetta compresa",
+);
+// Lo strumento cornice era segnato «parziale» nel confronto con la concorrenza:
+// una riga che resta gialla dopo che il lavoro è fatto vale come una bugia.
+check(
+  roadmap.includes("| **Strumento cornice/frame** (tipo Adobe) | ✅ **fatto (26/7)**") &&
+    !roadmap.includes("Manca lo strumento \"disegna un contenitore-frame vuoto"),
+  "il confronto con la concorrenza registra le cornici come fatte",
 );
 
 console.log(

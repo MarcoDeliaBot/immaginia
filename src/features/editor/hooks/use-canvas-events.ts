@@ -3,6 +3,7 @@ import { useEffect } from "react";
 
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
+import { attachFramePan, bakeFrameResize } from "@/features/editor/utils/editor-frames";
 
 interface UseCanvasEventsProps {
   save: () => void;
@@ -76,7 +77,16 @@ export const useCanvasEvents = ({
         save();
       };
       const onObjectRemoved = () => save();
-      const onObjectModified = () => save();
+      // CORNICI (26/7): ridimensionando, Fabric cambia la scala, non le misure,
+      // e la foto dentro si allunga col contenitore. La scala va incorporata
+      // subito, e il salvataggio aspetta il ridisegno: salvando prima, nel
+      // progetto finirebbe la trasformazione vecchia e alla riapertura la foto
+      // tornerebbe stirata. Sta qui e non nel pannello perché deve valere
+      // sempre, anche trascinando una maniglia senza aprire le cornici.
+      const onObjectModified = (event: fabric.IEvent) => {
+        if (bakeFrameResize(canvas, event.target, save)) return;
+        save();
+      };
       const onSelectionCleared = () => {
         setSelectedObjects([]);
         clearSelectionCallback?.();
@@ -95,8 +105,14 @@ export const useCanvasEvents = ({
       // legame che si stacca appena cambi strumento non è un legame.
       const detachConnectors = attachConnectorSync(canvas);
 
+      // CORNICI (26/7): doppio clic e la foto si sposta DENTRO col mouse. Sta
+      // qui per la stessa ragione dei connettori — deve valere anche col
+      // pannello chiuso, perché è il gesto, non un comando.
+      const detachFramePan = attachFramePan(canvas, save);
+
       return () => {
         detachConnectors();
+        detachFramePan();
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);

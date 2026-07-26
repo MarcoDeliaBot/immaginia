@@ -37,7 +37,14 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.443 dal 26/7 (+2): la bacchetta magica. Il motore (`magic-wand.ts`, puro,
+// 2.405 dal 26/7 (−38): le cornici in stile Adobe. Erano DUE funzioni scritte
+// qui dentro — riempire una cornice e svuotarla — che facevano i conti giusti
+// ma non salvavano dove la foto fosse finita: al primo ridimensionamento si
+// stirava, al ricaricamento tornava centrata. Sono uscite in
+// `editor-frames.ts` insieme al resto, e il file è sceso di 39 righe mentre lo
+// strumento diventava più capace. Il tetto scende con lui.
+//
+// 2.443 (+2): la bacchetta magica. Il motore (`magic-wand.ts`, puro,
 // 17 test) e il pezzo che tocca Fabric (`editor-wand.ts`) nascono già fuori:
 // qui restano import e montaggio. Terza funzione di fila che entra a costo
 // due righe — è il segno che l'impalcatura, ora, sta al posto giusto.
@@ -69,7 +76,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_443,
+  2_405,
   " righe",
 );
 check(
@@ -139,7 +146,10 @@ const splitModules = [
   {
     label: "riempimento collage fuori da use-editor",
     module: "src/features/editor/utils/editor-frame-fill.ts",
-    consumer: "src/features/editor/hooks/use-editor.ts",
+    // Dal 26/7 passa da `editor-frames.ts`, che raccoglie tutte le cornici in
+    // una porta sola: use-editor è al tetto e ogni aggancio diretto costa due
+    // righe.
+    consumer: "src/features/editor/utils/editor-frames.ts",
     marker: "createFrameFillTools",
   },
   {
@@ -147,6 +157,21 @@ const splitModules = [
     module: "src/features/editor/utils/editor-style-crop.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createStyleCropTools",
+  },
+  {
+    // Bacchetta e timbro entrano da una porta sola: ogni attrezzo a pixel in
+    // più costava due righe a use-editor, che è già al tetto. Il terzo dovrà
+    // agganciarsi qui.
+    label: "strumenti a pixel fuori da use-editor",
+    module: "src/features/editor/utils/editor-pixel-tools.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createPixelTools",
+  },
+  {
+    label: "cornici porta-foto fuori da use-editor",
+    module: "src/features/editor/utils/editor-frames.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createAllFrameTools",
   },
   {
     label: "grafo social fuori dalla rotta social",

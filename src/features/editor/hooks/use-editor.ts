@@ -95,11 +95,11 @@ import {
 } from "@/features/editor/utils/align-distribute";
 import { createExporters } from "@/features/editor/utils/editor-exporters";
 import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
-import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill";
+import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
 import { createBlendTools } from "@/features/editor/utils/editor-blend";
-import { createWandTools } from "@/features/editor/utils/editor-wand";
+import { createPixelTools } from "@/features/editor/utils/editor-pixel-tools";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
@@ -1719,7 +1719,7 @@ const buildEditor = ({
       canvas.renderAll();
     },
     ...createBlendTools({ canvas, save }),
-    ...createWandTools({ canvas, save }),
+    ...createPixelTools({ canvas, save }),
     bringForward: () => {
       canvas.getActiveObjects().forEach((object) => {
         canvas.bringForward(object);
@@ -1885,50 +1885,12 @@ const buildEditor = ({
     // si concentravano più `as any`: fuori dal file sono diventate tipi con
     // un nome.
     ...createShapeImageTools({ canvas, save, fillColor: () => fillColor }),
-    // Collage: riempimento e scambio fra celle → `utils/editor-frame-fill.ts`
-    // (26/7, estratti appena il budget ha segnalato la crescita).
-    ...createFrameFillTools({ canvas, save }),
-    fillFrameWithImage: (url: string) => {
-      const frame = canvas.getActiveObject();
-      if (!frame || !(frame as any).isFrame) return false;
-      fabric.util.loadImage(
-        url,
-        (img: HTMLImageElement | null) => {
-          if (!img || !img.width) return;
-          // cover-fit nello spazio locale del path (pattern + trasformazione)
-          const pw = frame.width ?? 1;
-          const ph = frame.height ?? 1;
-          const scale = Math.max(pw / img.width, ph / img.height);
-          const pattern = new fabric.Pattern({
-            source: img,
-            repeat: "no-repeat",
-            patternTransform: [
-              scale,
-              0,
-              0,
-              scale,
-              (pw - img.width * scale) / 2,
-              (ph - img.height * scale) / 2,
-            ],
-          });
-          frame.set({ fill: pattern as unknown as string, dirty: true });
-          (frame as any).frameImageSrc = url;
-          canvas.requestRenderAll();
-          save();
-        },
-        null,
-        "anonymous",
-      );
-      return true;
-    },
-    clearFrameImage: () => {
-      const frame = canvas.getActiveObject();
-      if (!frame || !(frame as any).isFrame) return;
-      frame.set({ fill: FRAME_PLACEHOLDER_FILL, dirty: true });
-      (frame as any).frameImageSrc = undefined;
-      canvas.requestRenderAll();
-      save();
-    },
+    // ── CORNICI PORTA-FOTO → `utils/editor-frames.ts` (26/7) ──
+    // Riempimento del collage, scambio fra celle, contenitori vuoti in stile
+    // Adobe e la foto che si sposta DENTRO la cornice. Il riempimento e lo
+    // svuotamento stavano qui: ci facevano gli stessi conti ma senza salvare
+    // dove la foto fosse finita, quindi al primo ridimensionamento si stirava.
+    ...createAllFrameTools({ canvas, save }),
     // ── Preset di testo stilizzati (#77) ──────────────────────────────────
     addTextPreset: (presetId: string) => {
       const preset = TEXT_PRESETS.find((p) => p.id === presetId);

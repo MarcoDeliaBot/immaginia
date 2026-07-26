@@ -59,6 +59,9 @@ Metà del lavoro è già fatta, e nessuna analisi di mercato te lo dice.
 | Rimozione sfondo AI | ✅ BiRefNet **in locale**, l'immagine non esce dal browser |
 | Generazione immagini AI | ✅ FLUX.1-schnell, con pagina dedicata |
 | Gomma magica / riempimento generativo | ✅ |
+| Bacchetta magica | ✅ (26/7) — e per un giorno è esistita **senza un pulsante che la aprisse** |
+| Timbro clone | ✅ (26/7) — sorgente che segue il pennello, tratto = un solo annulla |
+| Cornici porta-foto in stile Adobe | ✅ (26/7) — contenitore vuoto, la foto si sposta dentro, il ridimensionamento **taglia e non tira** |
 | Sottotitoli automatici | ✅ Whisper **in locale**, l'audio non esce mai |
 | Modalità presentatore | ✅ |
 | Grafici sul canvas · Tabelle | ✅ |

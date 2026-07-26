@@ -210,6 +210,9 @@ export const EDITOR_PLUGIN_MANIFEST = [
   { id: "magic-eraser", panel: true, requiresSelection: true },
   // Bacchetta magica (26/7): serve un'immagine selezionata, come la gomma.
   { id: "magic-wand", panel: true, requiresSelection: true },
+  // Timbro clone (26/7): come la bacchetta, lavora sui pixel di un'immagine,
+  // quindi senza immagine selezionata non ha su cosa lavorare.
+  { id: "clone-stamp", panel: true, requiresSelection: true },
 ] as const satisfies readonly EditorPluginDefinition[];
 
 export type EditorPluginId = (typeof EDITOR_PLUGIN_MANIFEST)[number]["id"];
@@ -249,6 +252,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   // DOM, ed è parte del contratto (focus, overlay, selettori E2E). Uno
   // strumento nuovo si aggiunge in coda, non si infila in mezzo.
   "magic-wand",
+  "clone-stamp",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

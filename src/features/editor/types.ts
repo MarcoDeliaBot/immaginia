@@ -62,6 +62,14 @@ export const JSON_KEYS = [
   "isFrame",
   "frameId",
   "frameImageSrc",
+  // Dove sta la foto dentro la cornice (26/7): ingrandimento e punto a fuoco.
+  // Senza questa chiave, al ricaricamento ogni foto tornerebbe centrata e chi
+  // aveva inquadrato un viso ritroverebbe il centro della fotografia — cioè il
+  // lavoro perso senza un errore che lo dica.
+  "framePlacement",
+  // Le misure naturali della foto: servono a rifare i conti dopo un
+  // ridimensionamento, e rileggerle dall'immagine costerebbe un caricamento.
+  "frameImageSize",
   // Testo dentro le forme (Marco 19/7)
   "labelAnchor",
   "attachedTo",
@@ -559,6 +567,18 @@ export interface Editor {
     contiguous: boolean;
     mode: "cancella" | "tieni";
   }) => { ok: boolean; selected: number; motivo?: string };
+  /** Timbro clone: prima si sceglie da dove prendere, poi si dipinge. */
+  setStampAnchor: (point: { x: number; y: number }) => boolean;
+  hasStampAnchor: () => boolean;
+  clearStampAnchor: () => void;
+  beginStamp: (point: { x: number; y: number }) => boolean;
+  moveStamp: (opts: {
+    point: { x: number; y: number };
+    radius: number;
+    hardness: number;
+    flow: number;
+  }) => void;
+  endStamp: () => boolean;
   bringForward: () => void;
   sendBackwards: () => void;
   bringToFront: () => void;
@@ -616,16 +636,30 @@ export interface Editor {
   // Cornici porta-immagine (#76)
   addPictureFrame: (frameId: string) => void;
   getActiveFrame: () => fabric.Object | null;
-  fillFrameWithImage: (url: string) => boolean;
+  fillFrameWithImage: (url: string, target?: fabric.Object) => boolean;
   /** Riempie le celle vuote del collage in ordine di lettura. Torna quante. */
   fillEmptyFrames: (urls: string[]) => number;
   swapFrameImages: (a: fabric.Object, b: fabric.Object) => boolean;
+  // ── Cornici in stile Adobe (26/7) ──
+  isPictureFrame: (object: fabric.Object | null | undefined) => boolean;
+  /** Un contenitore vuoto della misura che serve, da riempire dopo. */
+  addEmptyFrame: (kind?: "rect" | "rounded" | "circle", size?: number) => fabric.Object;
+  /** Sposta la foto DENTRO la cornice: il contenitore non si muove. */
+  panFrameImage: (dx: number, dy: number) => boolean;
+  /** Ingrandisce la foto dentro la cornice. 1 = coperta esatta. */
+  zoomFrameImage: (factor: number) => boolean;
+  getFrameZoom: () => number;
+  /** Identità della cornice selezionata: serve a rimontare i comandi. */
+  getFrameKey: () => string;
+  getFrameState: () => { frame: boolean; photo: boolean };
+  /** Toglie la foto e lascia il contenitore: non cancella la cornice. */
+  clearFrameImage: () => boolean;
+  bakeFrameResize: (target: fabric.Object | undefined) => boolean;
   fillShapeWithImage: (url: string) => boolean;
   clearShapeImageFill: () => void;
   startImageShift: () => boolean;
   zoomShapeImage: (factor: number) => void;
   endImageShift: () => void;
-  clearFrameImage: () => void;
   // Preset di testo stilizzati (#77)
   addTextPreset: (presetId: string) => void;
   // QR con cornice grafica (#78)

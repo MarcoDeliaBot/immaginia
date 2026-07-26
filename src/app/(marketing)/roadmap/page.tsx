@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-18";
+const ROADMAP_VERSION = "2026.07.26-19";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-19
+  "Timbro clone: scegli un punto da cui prendere e dipingi altrove. Serve a togliere un lampione da una foto, allungare un muro, coprire una data su un manifesto. Tutto il tratto è un solo annulla",
+  "Cornici porta-foto vere: disegni un contenitore vuoto della misura che vuoi e ci metti dentro una foto, che si adatta da sola. Doppio clic e la sposti dentro la cornice col mouse, senza muovere il contenitore",
+  "Ridimensionando una cornice la foto viene tagliata, non tirata — come in Photoshop e InDesign. E non può mai lasciare un angolo scoperto",
+  "Dove hai messo la foto dentro la cornice adesso si salva col progetto: prima, riaprendo, ogni foto tornava centrata",
+  "Corretto: la bacchetta magica non aveva alcun pulsante che la aprisse. C’era e non si poteva usare. Ora bacchetta e timbro stanno nella barra dell’immagine, accanto alla gomma magica",
+  "Corretto: i pannelli della bacchetta e del timbro erano gli unici due, su ventiquattro, scritti soltanto in italiano. Ora sono tradotti come tutto il resto",
   // Release 2026.07.26-18
   "Bacchetta magica: clicchi una zona dell’immagine e prendi tutto quello che le somiglia — il cielo, il fondo bianco di un logo. Due pulsanti opposti: togli questa zona, oppure tieni solo questa",
   "Modalità di fusione fra livelli (moltiplica, scherma, sovrapponi): ognuna con scritto a cosa serve, non solo come si chiama",

@@ -19,6 +19,8 @@ import {
   SquareSplitHorizontal,
   Layers,
   Wand2,
+  Sparkles,
+  Stamp,
   Copy,
   Group,
   Ungroup,
@@ -556,6 +558,40 @@ export const Toolbar = ({
             visible={showMagicEraserCoach}
             onDismiss={() => dismissImageCoach("magic-eraser")}
           />
+        </div>
+      )}
+      {/* Bacchetta e timbro (26/7). Fino a ieri il pannello della bacchetta
+          esisteva ma NON aveva un pulsante che lo aprisse: registrato ovunque
+          e irraggiungibile. Stanno qui, accanto alla gomma, perché sono i tre
+          attrezzi che lavorano sui pixel di una foto. */}
+      {isImage && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label={t("wand.title")} side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => onChangeActiveTool("magic-wand")}
+              size="icon"
+              variant="ghost"
+              data-testid="toolbar-magic-wand"
+              className={cn("relative", activeTool === "magic-wand" && "bg-gray-100")}
+            >
+              <Sparkles className="size-4" />
+            </Button>
+          </Hint>
+        </div>
+      )}
+      {isImage && (
+        <div className="flex items-center h-full justify-center">
+          <Hint label={t("stamp.title")} side="bottom" sideOffset={5}>
+            <Button
+              onClick={() => onChangeActiveTool("clone-stamp")}
+              size="icon"
+              variant="ghost"
+              data-testid="toolbar-clone-stamp"
+              className={cn("relative", activeTool === "clone-stamp" && "bg-gray-100")}
+            >
+              <Stamp className="size-4" />
+            </Button>
+          </Hint>
         </div>
       )}
       {editor?.canGroup() && (

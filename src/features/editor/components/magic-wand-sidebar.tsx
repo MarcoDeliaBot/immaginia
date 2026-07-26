@@ -33,6 +33,7 @@ import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-clos
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { SliderField } from "@/features/editor/components/slider-field";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 
 interface Props {
   editor: Editor | undefined;
@@ -40,19 +41,20 @@ interface Props {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
-const MESSAGGI: Record<string, string> = {
-  "nessuna-immagine": "Seleziona prima un'immagine.",
-  "fuori-immagine": "Hai cliccato fuori dall'immagine.",
-  "niente-da-fare": "Lì non c'è niente di simile da prendere: prova ad alzare la tolleranza.",
-  "non-leggibile":
-    "Questa immagine arriva da un altro sito e il browser non ne lascia leggere i pixel. Caricala fra le tue immagini e riprova.",
-};
+/** Ogni motivo di fallimento ha la sua frase: «non riuscito» non aiuta nessuno. */
+const MESSAGGI = {
+  "nessuna-immagine": "wand.needImage",
+  "fuori-immagine": "wand.outside",
+  "niente-da-fare": "wand.empty",
+  "non-leggibile": "wand.foreign",
+} as const;
 
 export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) => {
   const [tolerance, setTolerance] = useState(20);
   const [contiguous, setContiguous] = useState(true);
   const [mode, setMode] = useState<"cancella" | "tieni">("cancella");
   const [nota, setNota] = useState<string | null>(null);
+  const { t } = useI18n();
   const attivo = activeTool === "magic-wand";
 
   const onCanvasClick = useCallback(
@@ -60,13 +62,10 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
       if (!editor) return;
       const point = editor.canvas.getPointer(event.e as MouseEvent);
       const esito = editor.applyWand({ point, tolerance, contiguous, mode });
-      setNota(
-        esito.ok
-          ? `Fatto: ${esito.selected.toLocaleString("it-IT")} pixel. Non ti convince? Annulla con Ctrl+Z e cambia la tolleranza.`
-          : (MESSAGGI[esito.motivo ?? ""] ?? "Non riuscito."),
-      );
+      const chiave = MESSAGGI[esito.motivo as keyof typeof MESSAGGI];
+      setNota(esito.ok ? t("wand.done") : t(chiave ?? "wand.empty"));
     },
-    [editor, tolerance, contiguous, mode],
+    [editor, tolerance, contiguous, mode, t],
   );
 
   // Il clic si ascolta solo mentre il pannello è aperto, e si toglie alla
@@ -90,14 +89,14 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
       )}
     >
       <ToolSidebarHeader
-        title="Bacchetta magica"
-        description="Clicca una zona dell'immagine: prende tutto quello che le somiglia."
+        title={t("wand.title")}
+        description={t("wand.desc")}
       />
 
       <div className="flex-1 space-y-5 overflow-y-auto p-4">
         {/* ── Che cosa farne ── */}
         <div>
-          <p className="text-[15px] font-semibold text-slate-800">Cosa vuoi fare</p>
+          <p className="text-[15px] font-semibold text-slate-800">{t("wand.what")}</p>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -112,9 +111,9 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
               )}
             >
               <Eraser className="size-5 text-primary" aria-hidden="true" />
-              <span className="text-[14.5px] font-medium">Togli questa zona</span>
+              <span className="text-[14.5px] font-medium">{t("wand.remove")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
-                Per levare un fondo
+                {t("wand.remove.hint")}
               </span>
             </button>
             <button
@@ -130,9 +129,9 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
               )}
             >
               <Scissors className="size-5 text-primary" aria-hidden="true" />
-              <span className="text-[14.5px] font-medium">Tieni solo questa</span>
+              <span className="text-[14.5px] font-medium">{t("wand.keep")}</span>
               <span className="text-[13px] leading-5 text-slate-500">
-                Per ritagliare un soggetto
+                {t("wand.keep.hint")}
               </span>
             </button>
           </div>
@@ -141,7 +140,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
         {/* ── Quanto somigliante ── */}
         <div>
           <SliderField
-            label="Tolleranza"
+            label={t("wand.tolerance")}
             value={tolerance}
             min={0}
             max={100}
@@ -149,9 +148,7 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
             onChange={setTolerance}
           />
           <p className="mt-1 text-[13.5px] leading-6 text-slate-500">
-            Bassa prende solo il colore identico, alta prende anche le sfumature
-            vicine. Se il risultato non ti convince, annulla e cambia questo
-            numero: si prova, non si indovina.
+            {t("wand.tolerance.hint")}
           </p>
         </div>
 
@@ -165,16 +162,15 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
             className="mt-1 size-5 shrink-0 accent-primary"
           />
           <span className="text-[14px] leading-6 text-slate-700">
-            <b>Prendi il colore ovunque nell&apos;immagine</b>
+            <b>{t("wand.everywhere")}</b>
             <br />
-            Senza la spunta prende solo la macchia che hai cliccato. Con la
-            spunta prende tutte le zone di quel colore, anche staccate.
+            {t("wand.everywhere.hint")}
           </span>
         </label>
 
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
           <Wand2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-          Seleziona l&apos;immagine, poi clicca sulla zona da prendere.
+          {t("wand.howto")}
         </p>
 
         {nota && (

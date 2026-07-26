@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-18`, bacchetta magica, fusione fra livelli, WebP, leggibilità, inviti senza account, notifiche in-app, settimo split) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-19`, timbro clone, cornici in stile Adobe, bacchetta finalmente raggiungibile e tradotta) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,60 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.26-19 — punto 4 chiuso: timbro, cornici e una funzione che nessuno poteva aprire
+
+Il **punto 4 è completo**. E aprendolo è saltato fuori un difetto della consegna
+precedente che vale più delle funzioni nuove.
+
+### La bacchetta magica esisteva e non si poteva usare
+
+Registrata nel manifesto, nel contratto dei plugin, nella lista dei pannelli
+dipendenti dalla selezione. Undici verifiche verdi. **E nessun pulsante che la
+aprisse.** Il contratto controlla che ogni pannello sia dichiarato ovunque
+serve; non controlla che esista un modo, per una persona, di arrivarci. Ora
+bacchetta e timbro hanno il loro pulsante nella barra dell'immagine, accanto
+alla gomma magica.
+
+Nello stesso controllo è venuto fuori il secondo: erano gli **unici due pannelli
+su ventiquattro senza traduzione**, scritti in italiano fisso. Per trentuno
+lingue su trentadue erano una funzione rotta. Trentatré chiavi nuove in tutti e
+32 i dizionari.
+
+### Quello che si vede
+
+· **Timbro clone** — si sceglie un punto da cui prendere e si dipinge altrove:
+  serve a togliere un lampione, allungare un muro, coprire una data. La sorgente
+  **segue** il pennello, o sarebbe un francobollo ripetuto. Il tratto è **un solo
+  annulla**. E la sorgente si prende con un **pulsante**, non solo con Alt+clic:
+  una scorciatoia che non si può scoprire è, per metà delle persone, una
+  funzione che non esiste.
+· **Cornici in stile Adobe** — si disegna un **contenitore vuoto** della misura
+  che serve, ci si mette dentro una foto, e la foto si sposta **dentro** con un
+  doppio clic e il mouse. Ridimensionando la cornice la foto viene **tagliata,
+  non tirata**: è la differenza fra un contenitore e una gomma da tirare, ed è
+  ciò che finora mancava.
+· **La foto non lascia mai un buco** — spostamento e ingrandimento sono limitati
+  perché un angolo scoperto non è un'opzione, è un difetto. Quindici test
+  chiedono questa sola cosa, da quindici direzioni diverse.
+· **Dove sta la foto ora si salva** — la vecchia funzione faceva i conti giusti
+  ma non salvava dove la foto fosse finita: al ricaricamento tornava centrata, e
+  chi aveva inquadrato un viso ritrovava il centro della fotografia. Lavoro perso
+  senza un errore che lo dicesse.
+
+### Il debito è sceso mentre le funzioni salivano
+
+`use-editor.ts` **2.443 → 2.405**: due funzioni sulle cornici sono uscite dal
+file mentre lo strumento diventava più capace, e il tetto è sceso con loro. Due
+porte nuove — `editor-pixel-tools.ts` e `editor-frames.ts` — fanno sì che il
+prossimo attrezzo di quelle famiglie costi **zero righe** al file grande invece
+di due.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **468/468** (21 nuovi) · contratto plugin
+11/11 (26 strumenti, 25 pannelli) · coerenza roadmap 31/31 · budget rispettati ·
+`npm run staging` verde su tutte e sei le suite.
 
 ## ✅ RELEASE 2026.07.26-18 — bacchetta, fusione, WebP e inviti che funzionano
 
@@ -945,7 +999,7 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 | 1 | ~~Generatore immagini: cronologia, «rigenera», «apri nell'editor»~~ **fatto il 26/7** | — |
 | 2 | ~~Inviti al team per chi non ha ancora un account~~ **fatto il 26/7** | — |
 | 3 | ~~Settimo split e riduzione degli `as any`~~ **fatto il 26/7** | — |
-| 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
+| 4 | ~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~ **fatto il 26/7** | — |
 | 5 | ~~Notifica in-app per invito e passaggio di stato~~ **fatto il 26/7** | — |
 | 6 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
 | 7 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
@@ -1958,7 +2012,7 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 | **Co-editing in tempo reale** (presenza + cursori, tipo Google Docs) | 🟡 **In roadmap (C4)** | La collaborazione async (C1-C3: link, ruoli, commenti, versioni) è fatta. Manca il real-time C4: presenza, cursori, selezioni, editing simultaneo. Serve un layer realtime (CRDT tipo Yjs + trasporto). |
 | **Timbro clone** (tipo Adobe) | ⬜ **Da fare** | Pennello che duplica pixel da una sorgente all'altra sul canvas immagine. Fattibile lato client (canvas 2D). |
 | **Bacchetta magica di selezione** (tipo Adobe) | ⬜ **Da fare** | Selezione di aree per similarità di colore (flood-fill/tolleranza) su un'immagine → maschera. Fattibile lato client; si innesta su inpaint/rimuovi-sfondo. |
-| **Strumento cornice/frame** (tipo Adobe) | 🟡 **Parziale** | Esistono cornici porta-foto + `setImageFrame` (mascheratura #61) + crop. Manca lo strumento "disegna un contenitore-frame vuoto e trascinaci dentro la foto (clip automatico)". |
+| **Strumento cornice/frame** (tipo Adobe) | ✅ **fatto (26/7)** | `editor-frames.ts` + `frame-fit.ts` (puro, 15 test): contenitore vuoto (rettangolo, angoli tondi, cerchio), la foto ci si adatta da sola, si sposta DENTRO col doppio clic e il mouse, e ridimensionando la cornice viene **tagliata, non tirata**. La posizione della foto si salva col progetto. |
 | **DB: MySQL/serverplan o server proprio** | 🔑 **Decisione Marco** | serverplan supporta Postgres+MySQL (hosting+VPS). MySQL = migrazione (siamo Postgres/Drizzle). Consiglio: **Postgres su VPS** (serverplan o server di Marco) → stesso codice, no egress, ma self-managed. Vedi risposta a Marco. |
 
 **Confronto Canva verificato il 23/7:** le pagine `/it_it/`, `/pt_pt/` e
