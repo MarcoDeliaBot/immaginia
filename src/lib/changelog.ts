@@ -37,6 +37,53 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-18",
+    date: "2026-07-26",
+    title: "Bacchetta magica, fusione fra livelli, WebP e inviti che funzionano davvero",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Bacchetta magica: clicchi una zona dell'immagine e prendi tutto quello che le somiglia — il cielo, il fondo bianco di un logo. Due pulsanti opposti: «togli questa zona» oppure «tieni solo questa».",
+      },
+      {
+        kind: "nuovo",
+        text: "Modalità di fusione fra livelli (moltiplica, scherma, sovrapponi e altre): ognuna con scritto a cosa serve, non solo come si chiama.",
+      },
+      {
+        kind: "nuovo",
+        text: "Salvataggio in WebP: lo stesso disegno con circa il 30% di peso in meno. È il formato che i siti vogliono oggi.",
+      },
+      {
+        kind: "nuovo",
+        text: "Controllo della leggibilità sui tuoi disegni: ti diciamo se un testo avrà troppo poco contrasto per essere letto, e cosa cambiare. Sopra una fotografia non ci pronunciamo, perché sarebbe un giudizio finto.",
+      },
+      {
+        kind: "nuovo",
+        text: "Puoi invitare nel team anche chi non ha ancora un account: riceve un link valido sette giorni che lo porta dentro al progetto appena si registra.",
+      },
+      {
+        kind: "nuovo",
+        text: "La campanella avvisa degli inviti e dei passaggi di stato di un progetto, non solo l'email: chi sta lavorando adesso lo vede subito.",
+      },
+      {
+        kind: "nuovo",
+        text: "Il generatore di immagini ricorda le tue ultime richieste, le puoi rilanciare con un clic, e da ogni risultato apri direttamente l'editor.",
+      },
+      {
+        kind: "corretto",
+        text: "«Salva JPG» scaricava in realtà un PNG rinominato: file tre-cinque volte più pesanti del dovuto, e rifiutati da alcuni programmi. Ora un JPG è un JPG.",
+      },
+      {
+        kind: "corretto",
+        text: "Nel pannello Livelli i prezzi comparivano tagliati («€4,5C» invece di «€4,50») e le linee di separazione lasciavano riquadri vuoti. Ora ogni livello si mostra come si legge meglio: un testo come testo, una foto come anteprima, una linea come icona.",
+      },
+      {
+        kind: "corretto",
+        text: "Le email di Immaginia — recupero password, conferma indirizzo, inviti — ora arrivano davvero.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-17",
     date: "2026-07-26",
     title: "Generatore di immagini con pagina sua, critica sotto ai lavori, email che partono davvero",

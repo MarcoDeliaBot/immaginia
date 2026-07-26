@@ -8,6 +8,46 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-18 — bacchetta, fusione, WebP e inviti che funzionano
+
+Coda autonoma: chiusi i punti **1, 2, 3, 5** e il **pacchetto da una giornata**
+dell'analisi concorrenza. Del punto 4 sono pronti bacchetta magica (completa) e
+il motore del timbro clone.
+
+### Quello che si vede
+
+· **Bacchetta magica** — si clicca una zona e si prende tutto ciò che le
+  somiglia. `magic-wand.ts` puro (17 test) + `editor-wand.ts` per la parte
+  Fabric. Il pezzo difficile è tradurre il clic nel pixel sorgente attraverso
+  posizione, scala, rotazione, specchiatura e ritaglio: sbagliarlo non dà
+  errore, dà un attrezzo che sembra rotto senza dire perché.
+· **Fusione fra livelli** — otto modalità su 26, ognuna col nome italiano e la
+  riga che dice *a cosa serve*. Le leggevamo dai PSD e non si potevano scegliere.
+· **WebP** — ~30% di peso in meno. E nel farlo è saltato fuori che «Salva JPG»
+  scaricava **un PNG rinominato**: `format: "png"` era fisso, e `image/jpg` non
+  esiste come tipo MIME.
+· **Leggibilità** — soglie WCAG vere sui design dell'utente, e **silenzio sopra
+  una foto**: su mille colori un giudizio unico sarebbe finto.
+· **Inviti senza account** — token HMAC di sette giorni, **legato all'email**,
+  senza tabelle nuove.
+· **Notifiche in-app** per invito e passaggio di stato: email e campanella
+  raggiungono due persone diverse nello stesso momento.
+· **Generatore** — cronologia delle richieste (le ricette, non le immagini),
+  «rigenera», «apri nell'editor».
+· **Pannello Livelli** — prezzi non più tagliati, linee non più riquadri vuoti.
+
+### Il debito è sceso mentre le funzioni salivano
+
+`use-editor.ts` **3.095 → 2.443** in giornata (settimo split: la scomposizione
+in livelli). `as any` **265 → 238**. Le ultime tre funzioni sono entrate a
+**due righe** di solo montaggio: è il segno che l'impalcatura sta al posto
+giusto.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **447/447** · contratto plugin 11/11 ·
+budget rispettati · `npm run staging` verde su tutte e sei le suite.
+
 ## 🔧 CORREZIONE 2026.07.26-17b — «salvato» e «nessun server configurato» insieme
 
 Segnalazione di Marco, con schermata: il pannello SMTP mostrava la conferma

@@ -53,9 +53,24 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.26-17 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.26-18 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
+
+Cosa c'è già, così non te lo propone come nuovo: editor multipagina, 156 font,
+32 lingue, rimozione sfondo e OCR e trascrizione sottotitoli TUTTI in locale
+nel browser, generazione immagini, gomma magica, collage, diagrammi con
+connettori, grafici, tabelle, QR e codici a barre, Studio Video con timeline e
+sottotitoli, import PSD/SVG/PDF, brand kit, cronologia versioni, bacheca Kanban
+con ruoli e approvazioni, layer social completo (profili, galleria, like,
+commenti, raccolte, messaggi), gamification con attestati firmati, pannello
+admin con migrazioni e SMTP, bacchetta magica, fusione fra livelli, export
+PNG/JPG/WebP/SVG/PDF/PPTX, controllo della leggibilità.
+
+Cosa manca DAVVERO (analisi del 26/7 su fonti primarie, in
+docs/ANALISI-CONCORRENZA-2026-07.md): animazioni ed export animato, modifica
+simultanea in tempo reale, penna Bézier, maschere sui livelli, creazione in
+blocco da CSV, mockup di prodotto.
 
 Regole del progetto (non negoziabili):
 - Solo AI e strumenti gratuiti; modelli che girano nel browser quando si può

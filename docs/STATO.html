@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-17</title>
+  <title>Immaginia · Stato 2026.07.26-18</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,19 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-17 · aggiornata 26 luglio 2026</p>
-    <h1>Ogni strumento ha la sua porta d'ingresso</h1>
-    <p class="lead">Il generatore di immagini esce dall'editor e diventa una pagina sua, con proporzioni vere e limiti dichiarati. La critica arriva sotto ai lavori, dove il lavoro si guarda. Gli inviti al team partono per email, e il server di posta si configura dal pannello invece che da Vercel.</p>
+    <p class="meta">ROADMAP 2026.07.26-18 · aggiornata 26 luglio 2026</p>
+    <h1>Gli strumenti che mancavano, e il debito che scende mentre salgono</h1>
+    <p class="lead">Bacchetta magica, fusione fra livelli, salvataggio WebP e controllo della leggibilità: le quattro cose che ogni concorrente aveva e noi no. Nello stesso giorno <code>use-editor.ts</code> è passato da 3.095 a 2.443 righe — le funzioni nuove sono entrate a due righe di montaggio ciascuna.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">NUOVO · BACCHETTA</span><h3>Clicchi una zona, prendi tutto il simile</h3><p>Il cielo, il fondo bianco di un logo, la maglietta rossa. Due pulsanti opposti — «togli questa zona» e «tieni solo questa» — perché sono le due intenzioni reali: con un pulsante solo, metà delle volte dovresti ragionare al contrario.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · FUSIONE</span><h3>Moltiplica, scherma, sovrapponi</h3><p>Otto modalità su ventisei, ognuna col nome italiano e la riga che dice A COSA SERVE: «Moltiplica» da solo non significa niente per chi non viene da Photoshop. Le leggevamo già dai PSD e non si potevano scegliere.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · WEBP</span><h3>−30% di peso, e un JPG che era un PNG</h3><p>Nel farlo è saltato fuori che «Salva JPG» scaricava un PNG rinominato: <code>format: "png"</code> era fisso, e <code>image/jpg</code> non esiste come tipo MIME. File tre-cinque volte più pesanti del dovuto, corretto.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · LEGGIBILITÀ</span><h3>«Questo testo si leggerà?»</h3><p>Soglie WCAG vere sui disegni dell&apos;utente, non solo sulle nostre pagine. E sopra una fotografia <b>tace</b>: su mille colori un giudizio unico sarebbe finto, e dirlo è meglio che tacerlo.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · INVITI</span><h3>Anche chi non ha un account</h3><p>Link firmato di sette giorni, legato all&apos;email: uno finito in una chat di gruppo non apre il progetto a chi lo trova. Nessuna tabella nuova da migrare e ripulire.</p></article>
+    <article class="card ok"><span class="tag ok">7° SPLIT</span><h3>use-editor 3.095 → 2.443</h3><p>La scomposizione di una foto in livelli stava in tre funzioni distanti che ricopiavano le stesse due idee. <code>as any</code> 265 → 238. Le ultime tre funzioni sono entrate a due righe di montaggio: l&apos;impalcatura sta al posto giusto.</p></article>
     <article class="card ok"><span class="tag ok">CORRETTO · SMTP</span><h3>«Salvato» e «nessun server» insieme</h3><p>Il pannello si contraddiceva: la scrittura riusciva, la rilettura falliva in silenzio (<code>= ANY($1,$2)</code>, che Postgres rifiuta) e il verde compariva lo stesso. Ora si rilegge dopo aver scritto, e il verde arriva solo se la configurazione è stata ritrovata davvero.</p></article>
     <article class="card key"><span class="tag key">DA FARE · PLESK</span><h3>Certificato del server di posta</h3><p><code>mail.immaginia.com</code> risponde su 465, ma il certificato TLS è quello autofirmato di Plesk. Finché non generi un Let&apos;s Encrypt e non attivi «proteggi il server di posta», l&apos;invio verrà rifiutato. Non ho disattivato la verifica: è una scelta di sicurezza tua.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · GENERATORE</span><h3>Generatore di immagini con pagina propria</h3><p>Era solo un pannello dentro l'editor: per provarlo bisognava creare un progetto. Ora è <code>/genera-immagini</code>. Le proporzioni arrivano al modello — un 16:9 nasce 16:9, non è un quadrato ritagliato dopo.</p></article>

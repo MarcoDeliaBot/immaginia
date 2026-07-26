@@ -104,7 +104,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-17") &&
+  roadmap.includes("RELEASE 2026.07.26-18") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&

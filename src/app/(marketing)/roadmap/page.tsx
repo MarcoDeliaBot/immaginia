@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-17";
+const ROADMAP_VERSION = "2026.07.26-18";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,17 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-18
+  "Bacchetta magica: clicchi una zona dell’immagine e prendi tutto quello che le somiglia — il cielo, il fondo bianco di un logo. Due pulsanti opposti: togli questa zona, oppure tieni solo questa",
+  "Modalità di fusione fra livelli (moltiplica, scherma, sovrapponi): ognuna con scritto a cosa serve, non solo come si chiama",
+  "Salvataggio in WebP: lo stesso disegno con circa il 30% di peso in meno, che è quello che i siti chiedono oggi",
+  "Controllo della leggibilità sui TUOI disegni: ti diciamo se un testo avrà troppo poco contrasto, e cosa cambiare. Sopra una fotografia non ci pronunciamo, perché sarebbe un giudizio finto",
+  "Puoi invitare nel team anche chi non ha ancora un account: riceve un link valido sette giorni che lo porta dentro al progetto appena si registra",
+  "La campanella avvisa degli inviti e dei passaggi di stato, non solo l’email: chi sta lavorando adesso lo vede subito",
+  "Il generatore ricorda le tue ultime richieste, le rilanci con un clic, e da ogni risultato apri direttamente l’editor",
+  "Corretto: «Salva JPG» scaricava in realtà un PNG rinominato, con file tre-cinque volte più pesanti del dovuto. Ora un JPG è un JPG",
+  "Corretto: nel pannello Livelli i prezzi comparivano tagliati e le linee di separazione lasciavano riquadri vuoti. Ora ogni livello si mostra come si legge meglio",
+  "Corretto: le email di Immaginia — recupero password, conferma indirizzo, inviti — ora arrivano davvero",
   "Il generatore di immagini ha una pagina tutta sua: descrivi, scegli stile e proporzioni, scarichi. Prima esisteva solo dentro l’editor, e per provarlo bisognava creare un progetto",
   "Le proporzioni del generatore arrivano davvero al modello: un’immagine orizzontale nasce orizzontale, non è un quadrato ritagliato dopo. I limiti del servizio gratuito sono scritti nella pagina invece di essere scoperti al terzo tentativo",
   "«Chiedo una critica» è sotto ogni lavoro pubblicato, dove il lavoro si guarda: si vota su quattro aspetti e si scrivono un pregio e un suggerimento. Un voto senza spiegazione non viene accettato",
@@ -129,9 +140,6 @@ const delivered = [
 const autonomous = [
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
   // prima le tre che costano poco e si vedono, poi le animazioni.
-  "Salvataggio in WebP: gli stessi disegni con il 30% di peso in meno, che è quello che i siti chiedono oggi",
-  "Modalità di fusione fra livelli (moltiplica, scherma, sovrapponi): le leggiamo già dai file Photoshop, ora si potranno scegliere",
-  "Controllo del contrasto sui TUOI disegni, non solo sulle nostre pagine: ti diciamo se un testo sarà difficile da leggere",
   "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",
   "Creazione in blocco da un foglio di calcolo: un elenco di 200 prodotti diventa 200 grafiche",
   "Maschere vere sui livelli: nascondere una parte senza cancellarla, e poterci ripensare",
