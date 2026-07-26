@@ -54,6 +54,28 @@ Stato: ⬜ **da decidere insieme** (il face swap resta escluso per scelta).
   ricontrollato. Corretto, insieme al consiglio di incollare link a GitHub,
   che con un repo privato non funziona. ✅ **Fatto**
 
+### 4 · Migrazione senza chiave per il superuser (26/7) — sbloccato Marco
+
+Marco non riusciva a eseguire la migrazione. La colpa non era sua: su Vercel
+`ADMIN_SETUP_KEY` è marcata **«Sensitive»**, e Vercel le variabili sensibili
+**non le mostra mai più** dopo il salvataggio — nemmeno al proprietario. Gli
+avevo scritto «clicca l'occhio per vederla»: quell'occhio non esiste. Il
+risultato era che l'unica persona autorizzata non poteva migrare.
+
+**Correzione:** `GET /api/admin/migrate` ora accetta **la chiave oppure la
+sessione superuser**. Dal pannello basta premere il pulsante.
+
+Perché non indebolisce niente: una sessione superuser può già cambiare i ruoli
+e leggere tutto il pannello, e la migrazione è idempotente e non tocca i dati.
+La chiave resta indispensabile per il **bootstrap** — a database vuoto la
+colonna `role` non esiste ancora, quindi nessun superuser esiste e solo la
+chiave apre la porta. Il campo per digitarla compare **solo** quando il server
+risponde davvero 401, non più a ogni accesso dalla sessione.
+
+Gate aggiornato in `test-abuse-console.mjs`: due percorsi distinti — superuser
+che migra **senza** header (e senza vedere il campo chiave), e database appena
+creato che risponde 401 e allora sì chiede la chiave. ✅ **Fatto**
+
 ## ✅ RELEASE 2026.07.25-15 — team e Kanban, sottotitoli, app, reputazione, diagrammi
 
 Cinque blocchi chiesti da Marco, tutti portati a termine.
@@ -267,6 +289,7 @@ che resta, in ordine di utilità:
 | 13 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
 | 14 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 15 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+| 16 | Estrarre la diagnostica storage da `admin/page.tsx` in `admin-storage-panel.tsx` e **riabbassare** il tetto del file | nessuno: è debito che ho creato io oggi (+7 righe), va restituito |
 
 **Serve Marco (non posso farlo io):** migrazione da `/admin` dopo il deploy ·
 SPF e DKIM nel «Pannello DNS» di ServerPlan · accesso SSH al VPS e

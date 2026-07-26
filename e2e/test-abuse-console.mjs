@@ -194,8 +194,9 @@ try {
       `elenca la tabella ${table} così si verifica a colpo d'occhio`,
     );
   }
-  // ── Chi entra dalla SESSIONE non ha la chiave: il riquadro deve chiederla,
-  // non lasciare il proprietario davanti a un pulsante che non funziona. ──
+  // ── Chi entra dalla SESSIONE come superuser NON deve cercare nessuna
+  // chiave: su Vercel `ADMIN_SETUP_KEY` è «Sensitive» e non si può rileggere,
+  // quindi pretenderla lasciava il proprietario davanti a un muro (26/7). ──
   const sessionPage = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
   const sessionMigrateCalls = [];
   await sessionPage.route("**/api/admin/**", async (route) => {
@@ -206,7 +207,7 @@ try {
     if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
     if (url.pathname.endsWith("/migrate")) {
       sessionMigrateCalls.push(header);
-      if (header !== ADMIN_KEY) return json({ error: "Unauthorized" }, 401);
+      // il server accetta la sessione superuser: nessuna chiave richiesta
       return json({ ok: true, tables: ["abuse_review", "quest_notice"] });
     }
     if (url.pathname.endsWith("/abuse")) return json(queueWith([], { suspect: 0, watch: 0, reviewed: 0 }));
@@ -219,28 +220,64 @@ try {
   });
   await sessionPage.waitForSelector('[data-testid="admin-migrate"]', { timeout: 20_000 });
   await sessionPage.click('[data-testid="migrate-run"]');
-  await sessionPage.waitForSelector('[data-testid="migrate-key-input"]', { timeout: 10_000 });
-  check(
-    sessionMigrateCalls.length === 0,
-    "senza chiave non chiama nemmeno l'API: chiede prima",
-  );
-  const askText = await sessionPage.textContent('[data-testid="migrate-result"]');
-  check(
-    askText.includes("Serve la chiave"),
-    "spiega perché serve invece di dire solo 'non autorizzato'",
-  );
-  await sessionPage.fill('[data-testid="migrate-key-input"]', ADMIN_KEY);
-  await sessionPage.click('[data-testid="migrate-with-key"]');
   await sessionPage.waitForSelector('[data-testid="migrate-table-abuse_review"]', { timeout: 10_000 });
   check(
-    sessionMigrateCalls.at(-1) === ADMIN_KEY,
+    sessionMigrateCalls.length === 1,
+    "da superuser il pulsante chiama l'API subito, senza chiedere niente",
+  );
+  check(
+    sessionMigrateCalls[0] === null,
+    "e la chiama SENZA chiave: la sessione basta",
+  );
+  check(
+    (await sessionPage.locator('[data-testid="migrate-key-input"]').count()) === 0,
+    "il campo della chiave non compare a chi non ne ha bisogno",
+  );
+  await sessionPage.close();
+
+  // ── Database appena creato: nessun superuser esiste ancora, quindi il
+  // server risponde 401. Solo lì il campo della chiave ha senso. ──
+  const bootPage = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
+  const bootCalls = [];
+  await bootPage.route("**/api/admin/**", async (route) => {
+    const url = new URL(route.request().url());
+    const header = route.request().headers()["x-admin-key"] ?? null;
+    const json = (body, status = 200) =>
+      route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
+    if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
+    if (url.pathname.endsWith("/migrate")) {
+      bootCalls.push(header);
+      if (header !== ADMIN_KEY) return json({ error: "Unauthorized" }, 401);
+      return json({ ok: true, tables: ["abuse_review", "quest_notice"] });
+    }
+    if (url.pathname.endsWith("/abuse")) return json(queueWith([], { suspect: 0, watch: 0, reviewed: 0 }));
+    if (url.pathname.endsWith("/stats")) return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
+    return json({ ok: true, data: [] });
+  });
+  await bootPage.goto("http://localhost:3000/admin", {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await bootPage.waitForSelector('[data-testid="admin-migrate"]', { timeout: 20_000 });
+  await bootPage.click('[data-testid="migrate-run"]');
+  await bootPage.waitForSelector('[data-testid="migrate-key-input"]', { timeout: 10_000 });
+  const bootText = await bootPage.textContent('[data-testid="migrate-result"]');
+  check(
+    bootText.includes("superuser") && bootText.includes("chiave"),
+    "quando serve davvero la chiave, spiega perché e non dice solo «non autorizzato»",
+  );
+  await bootPage.fill('[data-testid="migrate-key-input"]', ADMIN_KEY);
+  await bootPage.click('[data-testid="migrate-with-key"]');
+  await bootPage.waitForSelector('[data-testid="migrate-table-abuse_review"]', { timeout: 10_000 });
+  check(
+    bootCalls.at(-1) === ADMIN_KEY,
     "la chiave digitata nel riquadro arriva nell'intestazione",
   );
-  const saved = await sessionPage.evaluate(() =>
+  const saved = await bootPage.evaluate(() =>
     localStorage.getItem("immaginia.adminKey"),
   );
   check(saved === ADMIN_KEY, "la chiave che funziona viene ricordata");
-  await sessionPage.close();
+  await bootPage.close();
 } catch (error) {
   fail(`eccezione: ${error?.message || error}`);
 }

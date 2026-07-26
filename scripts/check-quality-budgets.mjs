@@ -51,19 +51,27 @@ check(
   1_118,
   " righe",
 );
+// 1.214 dal 26/7 (+3): la /migrate ora accetta anche la sessione superuser e
+// il perché va spiegato dove sta la regola, non solo in ROADMAP. Tre righe di
+// commento, zero righe di logica in più.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_211,
+  1_214,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
 // del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
 // ora vivono a parte; questa soglia impedisce che ci rientrino.
+// 1.197 dal 26/7 (+7): la diagnostica storage ora dice a chiare lettere che
+// oggi non c'è niente da configurare — è il testo che mancava a Marco, non
+// codice. Il blocco storage è però l'ultimo rimasto inline in questo file:
+// estrarlo in `admin-storage-panel.tsx` è in coda fra i lavori autonomi, e
+// quando succederà questo tetto va RIABBASSATO, non lasciato lì.
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_190,
+  1_197,
   " righe",
 );
 

@@ -683,12 +683,8 @@ const AdminPage = () => {
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
         <AdminMigratePanel adminKey={key} />
 
-        {/* ── DIAGNOSTICA STORAGE (Marco 23/7; rinominata il 26/7) ──
-            Si chiamava "storage R2" e faceva credere che servisse configurare
-            Cloudflare R2. Non serve: lo storage di produzione sarà SeaweedFS
-            sul VPS ServerPlan, e le STORAGE_* sono lo standard S3, non
-            qualcosa di specifico di R2. Il pannello resta perché al cutover
-            sarà lo strumento con cui si verifica che SeaweedFS risponda. ── */}
+        {/* ── DIAGNOSTICA STORAGE (23/7; rinominata il 26/7: "R2" faceva
+            credere che servisse Cloudflare, ma sarà SeaweedFS sul VPS). ── */}
         <section className="space-y-3" data-testid="admin-storage">
           <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
             <Database className="size-5 text-primary" />
@@ -697,15 +693,14 @@ const AdminPage = () => {
           <div className="rounded-2xl border bg-white p-6 shadow-sm">
             <p className="text-[15px] text-slate-600">
               Prova <b>reale</b> sullo storage configurato: scrive un oggetto di
-              test, lo rilegge e lo cancella. Vale per qualunque provider
-              compatibile S3 — oggi nessuno, domani <b>SeaweedFS sul VPS</b>.
+              test, lo rilegge e lo cancella. Vale per qualunque provider S3 —
+              oggi nessuno, domani <b>SeaweedFS sul VPS</b>.
             </p>
             <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-[14.5px] leading-6 text-amber-900">
               <b>Oggi non devi configurare niente.</b> Senza storage le miniature
-              restano nel database e il sito funziona: è il comportamento
-              previsto, non un guasto. La <code>STORAGE_SECRET_KEY</code> mancante
-              conterrà il segreto di <b>SeaweedFS</b> al momento del cutover —
-              non una chiave di Cloudflare R2, che non ci serve.
+              restano nel database e il sito funziona. La{" "}
+              <code>STORAGE_SECRET_KEY</code> mancante conterrà il segreto di{" "}
+              <b>SeaweedFS</b> al cutover, non una chiave Cloudflare R2.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button

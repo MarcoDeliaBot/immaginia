@@ -14,10 +14,15 @@
 //    proprietario. Ora, se la chiave manca o viene rifiutata, il riquadro la
 //    chiede qui dentro e la ricorda per le volte successive.
 //
-// Perché la migrazione pretende comunque la chiave e non basta essere
-// superuser: è il percorso di bootstrap. Deve funzionare anche quando il
-// database è vuoto e nessun ruolo esiste ancora, quindi non può dipendere da
-// un ruolo letto dal database.
+// 3. (26/7) Chiedere la chiave al proprietario era un vicolo cieco: su Vercel
+//    `ADMIN_SETUP_KEY` è marcata «Sensitive» e il valore NON è più leggibile
+//    dopo il salvataggio, nemmeno da chi l'ha scritta. L'unica persona
+//    autorizzata non poteva quindi migrare. Ora la rotta accetta anche la
+//    **sessione superuser**: il pulsante funziona senza chiave.
+//
+// La chiave resta la via di BOOTSTRAP: a database vuoto la colonna `role` non
+// esiste ancora, quindi non esiste nessun superuser e solo la chiave apre la
+// porta. Per questo il campo resta, ma compare solo se serve davvero.
 //
 // La migrazione è idempotente: rilanciarla non fa danni e non tocca i dati.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -43,16 +48,8 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
 
   const run = useCallback(
     async (key: string) => {
-      if (!key) {
-        setAskKey(true);
-        setResult({
-          ok: false,
-          needsKey: true,
-          error:
-            "Sei entrato con il tuo account, quindi il pannello non ha la chiave. Incollala qui sotto: la ricordo io per le prossime volte.",
-        });
-        return;
-      }
+      // Nessuna chiave? Si prova lo stesso: se sei superuser la sessione
+      // basta. Il campo compare solo se il server risponde davvero 401.
       setBusy(true);
       setResult(null);
       try {
@@ -68,15 +65,21 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
             ok: false,
             needsKey: true,
             error:
-              "Chiave rifiutata. È il valore di ADMIN_SETUP_KEY su Vercel → Settings → Environment Variables.",
+              "Non autorizzato: il tuo account non risulta superuser e non c'è una chiave valida. " +
+              "Se il database è appena stato creato è normale — serve la chiave ADMIN_SETUP_KEY per il primo avvio. " +
+              "Su Vercel è «Sensitive» e non si può rileggere: si sostituisce con un valore nuovo e si rilancia il deploy.",
           });
           return;
         }
         if (body.ok) {
-          // funziona: ricordala, così anche il resto del pannello la usa
-          try {
-            localStorage.setItem(KEY_STORAGE, key);
-          } catch {}
+          // Se una chiave c'era ed è servita, la ricordo per il resto del
+          // pannello. Se è passata la sessione superuser non c'è nulla da
+          // salvare, ed è il caso normale.
+          if (key) {
+            try {
+              localStorage.setItem(KEY_STORAGE, key);
+            } catch {}
+          }
           setAskKey(false);
         }
         setResult(body);
@@ -104,6 +107,10 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
           <b>sicura e ripetibile</b>: se sono già presenti non fa nulla. Nessun
           dato viene modificato o cancellato.
         </p>
+        <p className="mt-2 text-[14.5px] leading-6 text-slate-500">
+          Da <b>superuser</b> basta premere il pulsante: nessuna chiave da
+          cercare.
+        </p>
         <div className="mt-4">
           <button
             type="button"
@@ -130,10 +137,13 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
               Chiave di configurazione (ADMIN_SETUP_KEY)
             </label>
             <p className="mt-1 text-[14px] leading-6 text-amber-900">
-              La trovi su Vercel → Settings → Environment Variables. Serve solo
-              per la migrazione: è il percorso che deve funzionare anche a
-              database vuoto, quindi non può fidarsi di un ruolo letto dal
-              database.
+              Serve solo al <b>primo avvio</b>, quando nel database non esiste
+              ancora nessun superuser: lì un ruolo non si può leggere, e la
+              chiave è l&apos;unica porta. Su Vercel è marcata «Sensitive», cioè
+              <b> non si può rileggere</b> dopo il salvataggio: se non la
+              ricordi, sostituiscila con un valore nuovo (Settings →
+              Environment Variables → ADMIN_SETUP_KEY → Edit) e rilancia il
+              deploy.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
               <input

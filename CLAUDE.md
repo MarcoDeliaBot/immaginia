@@ -51,7 +51,13 @@ Environment Variables**, non su GitHub.
   **pulsante "Esegui la migrazione"** in `/admin`, che usa la chiave già in
   localStorage: è il modo previsto. Da riga di comando serve
   `curl -H "x-admin-key: $ADMIN_SETUP_KEY" .../api/admin/migrate`.
-  Essere superuser **non basta**: la migrate richiede la chiave. Per un nuovo schema: (a) aggiungi la tabella in
+  **Dal 26/7 la migrate accetta anche la sessione superuser**: dal pannello
+  basta premere il pulsante, senza chiave. Il motivo del cambio è concreto —
+  su Vercel `ADMIN_SETUP_KEY` è marcata «Sensitive» e **non è più leggibile**
+  dopo il salvataggio, nemmeno dal proprietario: pretenderla lasciava l'unica
+  persona autorizzata davanti a un muro. La chiave resta la via di
+  **bootstrap** (a database vuoto la colonna `role` non esiste ancora, quindi
+  nessun superuser esiste). Per un nuovo schema: (a) aggiungi la tabella in
   `src/db/schema.ts` — le tabelle **nuove** sono sicure; le **colonne su tabelle
   esistenti** (es. `user`) vanno tenute FUORI dallo schema drizzle, così il login
   non dipende mai da una colonna appena aggiunta; (b) aggiungi un blocco `vN` in

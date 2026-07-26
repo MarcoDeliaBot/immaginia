@@ -111,6 +111,8 @@ const delivered = [
 ];
 
 const autonomous = [
+  "«Attività recente» esce dalla schermata iniziale e diventa una pagina sua, raggiungibile dal menu del profilo: la home resta per creare, non per guardarsi indietro",
+  "Collage fotografico: più foto in una griglia, con margini e proporzioni a scelta, esportabile come qualunque altro progetto",
   "Portare i contenuti attuali di homepage e landing dentro l’editor, così ogni sezione diventa modificabile",
   "Quinto split dei moduli dell’editor e altra riduzione progressiva del debito tecnico",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
