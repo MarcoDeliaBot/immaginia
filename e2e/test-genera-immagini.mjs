@@ -174,6 +174,79 @@ try {
     (await pg.locator('[data-testid="genera-result-item"]').count()) === 1,
     "un errore non cancella le immagini già generate",
   );
+
+  // ── 3) Cronologia, «rigenera» e «apri nell'editor» (punto 1 della coda) ──
+  await pg.waitForSelector('[data-testid="genera-storico"]', { timeout: 10_000 });
+  const voci = await pg.locator('[data-testid="genera-storico-voce"]').count();
+  check(voci === 1, `la ricetta riuscita entra in cronologia (${voci})`);
+
+  // Le immagini NON finiscono in `localStorage`: un data URL da un megabyte
+  // riempirebbe lo spazio del browser in due generazioni.
+  const salvato = await pg.evaluate(() =>
+    window.localStorage.getItem("immaginia.genera.storico"),
+  );
+  check(
+    Boolean(salvato) && !salvato.includes("data:image"),
+    "in cronologia si salva la ricetta, non l'immagine",
+  );
+  check(
+    salvato.includes("faro") && salvato.includes("orizzontale"),
+    "la ricetta conserva testo, stile e proporzioni",
+  );
+
+  // I tentativi falliti non sporcano la cronologia: prima ce n'erano due.
+  check(voci === 1, "un tentativo fallito non entra in cronologia");
+
+  // «Rigenera» ricompila il modulo e rilancia con la stessa ricetta.
+  mode = "ok";
+  await pg.click('[data-testid="genera-rigenera"]');
+  await pg.waitForFunction(
+    () =>
+      document.querySelectorAll('[data-testid="genera-result-item"]').length === 2,
+    { timeout: 20_000 },
+  );
+  check(
+    lastBody?.ratio === "orizzontale" &&
+      (lastBody?.prompt || "").includes("watercolour"),
+    "«rigenera» rimanda la stessa ricetta, stile compreso",
+  );
+  check(
+    (await pg.locator('[data-testid="genera-storico-voce"]').count()) === 1,
+    "rigenerare la stessa idea non crea una seconda riga identica",
+  );
+
+  // «Apri nell'editor»: crea un progetto e ci porta dentro.
+  let creato = null;
+  await pg.route("**/api/projects", (route) => {
+    if (route.request().method() !== "POST") return route.fallback();
+    creato = JSON.parse(route.request().postData() || "{}");
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: { id: "nuovo-progetto" } }),
+    });
+  });
+  await pg.locator('[data-testid="genera-apri-editor"]').first().click();
+  await pg.waitForFunction(() => location.pathname.includes("/editor/"), {
+    timeout: 20_000,
+  });
+  check(
+    pg.url().includes("/editor/nuovo-progetto"),
+    `porta all'editor sul progetto nuovo (${pg.url().split("/").slice(-2).join("/")})`,
+  );
+  check(
+    creato?.width === 1216 && creato?.height === 688,
+    "il progetto nasce con le proporzioni dell'immagine, non quadrato",
+  );
+  const dentro = JSON.parse(creato?.json ?? "{}");
+  check(
+    (dentro.objects ?? []).some((o) => o.type === "image" && o.src?.startsWith("data:")),
+    "l'immagine generata è dentro il progetto",
+  );
+  check(
+    (dentro.objects ?? []).some((o) => o.name === "clip"),
+    "il progetto ha l'area pagina, altrimenti si apre senza confini",
+  );
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
 }

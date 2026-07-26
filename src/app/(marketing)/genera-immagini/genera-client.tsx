@@ -24,10 +24,28 @@
 //   la finestra.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Download, ImageIcon, Loader2, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import {
+  Download,
+  History,
+  ImageIcon,
+  Loader2,
+  PencilRuler,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
+
+import {
+  HISTORY_KEY,
+  addGeneration,
+  parseHistory,
+  timeAgo,
+  type GenerationEntry,
+} from "@/lib/generation-history";
+import { buildImageProject } from "@/lib/image-to-project";
 
 import {
   IMAGE_LIMITS,
@@ -55,7 +73,10 @@ const ESEMPI = [
 ];
 
 export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
+  const router = useRouter();
   const [prompt, setPrompt] = useState("");
+  const [storico, setStorico] = useState<GenerationEntry[]>([]);
+  const [apertura, setApertura] = useState<string | null>(null);
   const [style, setStyle] = useState<string>("nessuno");
   const [ratio, setRatio] = useState<string>("quadrato");
   const [busy, setBusy] = useState(false);
@@ -65,6 +86,68 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
   const advice = useMemo(() => promptAdvice(prompt), [prompt]);
   const size = ratioSize(ratio);
   const ready = canGenerate(prompt) && !busy;
+
+  // La cronologia vive nel browser: si legge una volta al montaggio. Se non è
+  // leggibile (navigazione privata, spazio pieno) si va avanti senza — una
+  // cronologia è un aiuto, non un requisito.
+  useEffect(() => {
+    try {
+      setStorico(parseHistory(window.localStorage.getItem(HISTORY_KEY)));
+    } catch {
+      setStorico([]);
+    }
+  }, []);
+
+  const ricorda = useCallback((entry: GenerationEntry) => {
+    setStorico((current) => {
+      const dopo = addGeneration(current, entry);
+      try {
+        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(dopo));
+      } catch {
+        /* spazio esaurito o browser che non lo concede: non è un errore */
+      }
+      return dopo;
+    });
+  }, []);
+
+  /**
+   * «Apri nell'editor»: crea un progetto con l'immagine dentro e ci porta.
+   *
+   * Prima bisognava scaricare il file, creare un progetto e ricaricarlo a mano:
+   * tre gesti per una sola intenzione.
+   */
+  const apriNellEditor = async (image: Generated) => {
+    setApertura(image.id);
+    setError(null);
+    try {
+      const size = ratioSize(image.ratio);
+      const response = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(
+          buildImageProject({
+            dataUrl: image.url,
+            width: size.width,
+            height: size.height,
+            prompt: image.prompt,
+          }),
+        ),
+      });
+      const body = await response.json().catch(() => ({}));
+      const id = body?.data?.id;
+      if (!response.ok || !id) {
+        setError(
+          "Non riesco a creare il progetto. Puoi comunque scaricare l'immagine qui sotto.",
+        );
+        return;
+      }
+      router.push(`/editor/${id}`);
+    } catch {
+      setError("Non riesco a creare il progetto: rete non raggiungibile.");
+    } finally {
+      setApertura(null);
+    }
+  };
 
   const generate = async () => {
     setBusy(true);
@@ -108,6 +191,9 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
         },
         ...current,
       ]);
+      // La ricetta si ricorda solo quando la generazione è riuscita: una
+      // cronologia piena di tentativi falliti non aiuta a ritrovare un'idea.
+      ricorda({ prompt, style, ratio, at: Date.now() });
     } catch {
       setError("Non riuscita: rete non raggiungibile.");
     } finally {
@@ -299,18 +385,86 @@ export const GeneraClient = ({ isLoggedIn }: { isLoggedIn: boolean }) => {
                   <span className="max-w-[60%] truncate text-[14px] text-slate-400">
                     {image.prompt}
                   </span>
-                  <a
-                    href={image.url}
-                    download={`immaginia-${image.ratio}.png`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[14.5px] font-medium text-slate-200 transition hover:bg-white/10"
-                  >
-                    <Download className="size-4" aria-hidden="true" />
-                    Scarica
-                  </a>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={image.url}
+                      download={`immaginia-${image.ratio}.png`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[14.5px] font-medium text-slate-200 transition hover:bg-white/10"
+                    >
+                      <Download className="size-4" aria-hidden="true" />
+                      Scarica
+                    </a>
+                    <button
+                      type="button"
+                      disabled={apertura === image.id}
+                      data-testid="genera-apri-editor"
+                      onClick={() => void apriNellEditor(image)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-[14.5px] font-medium text-white transition hover:bg-white/20 disabled:opacity-50"
+                    >
+                      {apertura === image.id ? (
+                        <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <PencilRuler className="size-4" aria-hidden="true" />
+                      )}
+                      {apertura === image.id ? "Apro…" : "Apri nell'editor"}
+                    </button>
+                  </span>
                 </figcaption>
               </figure>
             ))}
           </div>
+        </section>
+      )}
+
+      {/* ── Cronologia delle idee ──
+          Si conservano le RICETTE, non le immagini: un data URL da un megabyte
+          riempirebbe lo spazio del browser in due generazioni. Ed è quasi
+          sempre la ricetta che serve: si riprova la stessa idea cambiando una
+          parola, o si rigenera perché il primo risultato era sfortunato. */}
+      {storico.length > 0 && (
+        <section className="mt-10" data-testid="genera-storico">
+          <h2 className="flex items-center gap-2 text-[20px] font-bold text-white">
+            <History className="size-5 text-violet-300" aria-hidden="true" />
+            Le tue ultime richieste
+          </h2>
+          <p className="mt-1 text-[14.5px] leading-6 text-slate-400">
+            Restano su questo computer, non sui nostri server. Le immagini no:
+            solo il testo con cui le hai chieste.
+          </p>
+          <ul className="mt-4 flex flex-col gap-2">
+            {storico.map((voce) => (
+              <li
+                key={`${voce.at}-${voce.prompt}`}
+                data-testid="genera-storico-voce"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] text-slate-200">
+                    {voce.prompt}
+                  </span>
+                  <span className="text-[13px] text-slate-500">
+                    {IMAGE_STYLES.find((s) => s.id === voce.style)?.label ??
+                      voce.style}{" "}
+                    · {ratioSize(voce.ratio).label} · {timeAgo(voce.at, Date.now())}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  data-testid="genera-rigenera"
+                  onClick={() => {
+                    setPrompt(voce.prompt);
+                    setStyle(voce.style);
+                    setRatio(voce.ratio);
+                    if (isLoggedIn) void generate();
+                  }}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-[14.5px] font-medium text-slate-200 transition hover:bg-white/10"
+                >
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                  Rigenera
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

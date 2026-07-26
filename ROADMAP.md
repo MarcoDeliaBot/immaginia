@@ -829,9 +829,21 @@ verdetto mancato.
 Gli otto punti della coda precedente sono chiusi da questa release, più le
 impostazioni SMTP. Quello che resta, in ordine di utilità:
 
+> **Punto 1 chiuso il 26/7.** Cronologia locale, «rigenera» e «apri
+> nell'editor» sono live: `lib/generation-history.ts` (si conservano le
+> **ricette**, non le immagini — un data URL da un megabyte riempirebbe lo
+> spazio del browser in due generazioni) e `lib/image-to-project.ts`. Unit
+> 16/16, e2e 24/24, staging verde.
+>
+> **Analisi della concorrenza pronta e NON in roadmap:**
+> `docs/ANALISI-CONCORRENZA-2026-07.md`. Nove voci con costo e confine,
+> verificate nel codice prima di dichiararle mancanti. Aspetta la decisione di
+> Marco su quali attivare: le tre che consiglio sono blend mode (mezza
+> giornata), animazioni con export GIF/MP4, creazione in blocco da CSV.
+
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| 1 | Generatore immagini: cronologia locale delle generazioni, «rigenera con lo stesso testo» e «apri direttamente nell'editor» | Nessuno: interamente nel repository |
+| 1 | ~~Generatore immagini: cronologia, «rigenera», «apri nell'editor»~~ **fatto il 26/7** | — |
 | 2 | Inviti al team **per chi non ha ancora un account**: link con token a scadenza e registrazione che porta dentro al progetto | L'invio vero usa l'SMTP che ora si configura da /admin |
 | 3 | Settimo split e altra riduzione dei 247 `as any` | Nessuno |
 | 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
