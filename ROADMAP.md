@@ -859,6 +859,24 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 > erano provabili con una sessione finta; spostati su `/dev/invito-preview`,
 > come già fatto per il generatore.
 >
+> **Punto 3 chiuso il 26/7 — settimo split.** `utils/editor-decompose.ts`:
+> la scomposizione di una foto in livelli (sfondo ricostruito, soggetto
+> scontornato, ogni scritta come casella modificabile). Erano **tre funzioni in
+> punti distanti** dell'hook che ricopiavano, ognuna a modo suo, le stesse due
+> idee difficili:
+>
+> · **la geometria si eredita, non si ricalcola** — ereditando
+>   `width/height/cropX/cropY` i livelli nuovi mostrano esattamente la stessa
+>   regione, allineati pixel per pixel; è il motivo per cui funziona anche su
+>   un'immagine ritagliata;
+> · **una sola transazione, un solo annulla** — aggiungere oggetti fa scattare i
+>   salvataggi automatici, e senza sopprimerli scomporre una foto in cinque
+>   livelli diventerebbe cinque passi di Ctrl+Z.
+>
+> Ora si leggono vicine e le idee si spiegano una volta. `use-editor.ts`
+> **2.686 → 2.447**; `as any` **265 → 238**, perché il blocco è uscito
+> **tipizzato** e non solo spostato. Entrambi i tetti abbassati al valore esatto.
+>
 > **Analisi della concorrenza pronta e NON in roadmap:**
 > `docs/ANALISI-CONCORRENZA-2026-07.md`. Nove voci con costo e confine,
 > verificate nel codice prima di dichiararle mancanti. Aspetta la decisione di
@@ -869,7 +887,7 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 |---:|---|---|
 | 1 | ~~Generatore immagini: cronologia, «rigenera», «apri nell'editor»~~ **fatto il 26/7** | — |
 | 2 | ~~Inviti al team per chi non ha ancora un account~~ **fatto il 26/7** | — |
-| 3 | Settimo split e altra riduzione dei 247 `as any` | Nessuno |
+| 3 | ~~Settimo split e riduzione degli `as any`~~ **fatto il 26/7** | — |
 | 4 | Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe | Nessuno per la V1 locale |
 | 5 | Notifica in-app (non solo email) per invito e passaggio di stato, con la campanella già esistente | Nessuno |
 | 6 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |

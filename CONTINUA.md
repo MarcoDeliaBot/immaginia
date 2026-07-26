@@ -182,6 +182,24 @@ si fa sui resolver pubblici, che è ciò che vede Gmail.
 
 Resta (non bloccante): DKIM e certificato Let's Encrypt.
 
+### Punti 1-3 della coda, chiusi il 26/7
+
+**1 · Generatore: cronologia, «rigenera», «apri nell'editor».**
+`lib/generation-history.ts` conserva le **ricette** e non le immagini: un data
+URL da un megabyte riempirebbe lo spazio del browser in due generazioni.
+`lib/image-to-project.ts` costruisce il progetto. Unit 16/16, e2e 24/24.
+
+**2 · Inviti per chi non ha ancora un account.** `lib/team-invite.ts`, token
+HMAC firmato, **nessuna tabella nuova**. Il token è legato all'email (un link
+finito in una chat di gruppo non apre il progetto a chi lo trova), `owner` non
+passa mai, e la firma si verifica prima della scadenza. Unit 16/16, e2e 13/13.
+
+**3 · Settimo split.** `utils/editor-decompose.ts`: la scomposizione di una foto
+in livelli, che stava in tre funzioni distanti ricopiando le stesse due idee —
+la geometria che si eredita e la transazione con un solo annulla.
+`use-editor.ts` 2.686 → **2.447**; `as any` 265 → **238**, perché il blocco è
+uscito tipizzato e non solo spostato.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:

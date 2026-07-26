@@ -27,13 +27,23 @@ const count = (pattern) => source.match(pattern)?.length ?? 0;
 const lines = (relativePath) =>
   readFileSync(path.join(root, relativePath), "utf8").split(/\r?\n/).length;
 
-check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 265);
+// 238 dal 26/7 (settimo split): la scomposizione in livelli è uscita
+// **tipizzata** in `editor-decompose.ts`, non solo spostata. Il tetto scende
+// insieme al debito, come per le dimensioni dei file: un numero che si alza e
+// non torna mai giù smette di significare qualcosa.
+check("asserzioni TypeScript `as any`", count(/\bas any\b/g), 238);
 check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // 47 dal 25/7: la miniatura del portfolio in /reputazione usa <img> come le
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.686 dal 26/7, dopo tre estrazioni in una giornata: quinto split (pennello
+// 2.447 dal 26/7 (settimo split): la scomposizione di una foto in livelli —
+// sfondo, soggetto, scritte modificabili — è uscita in `editor-decompose.ts`.
+// Erano tre funzioni in punti distanti dell'hook che ricopiavano le stesse due
+// idee difficili: la geometria che si eredita e la transazione con un solo
+// annulla. Da 3.095 a 2.447 in una giornata, e il tetto scende ogni volta.
+//
+// Storia precedente: 2.686 dopo tre estrazioni — quinto split (pennello
 // formato e ritaglio → `editor-style-crop.ts`), il collage uscito in
 // `editor-frame-fill.ts` appena il tetto ne ha segnalato le 75 righe, e il
 // sesto split (immagine dentro la forma → `editor-shape-image.ts`, 300 righe).
@@ -42,7 +52,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_686,
+  2_447,
   " righe",
 );
 check(
@@ -90,6 +100,12 @@ const splitModules = [
     module: "src/features/editor/utils/editor-shape-factories.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createShapeFactories",
+  },
+  {
+    label: "scomposizione in livelli fuori da use-editor",
+    module: "src/features/editor/utils/editor-decompose.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createDecomposeTools",
   },
   {
     label: "immagine dentro la forma fuori da use-editor",
