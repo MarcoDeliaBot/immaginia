@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-22",
+    date: "2026-07-26",
+    title: "Il timbro clone: il tondo si vede sempre, e la diretta mostra i pixel giusti",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il tondo del pennello non compariva finche' non sceglievi il punto da cui copiare: aprivi il timbro, muovevi il mouse e non vedevi niente. Ora si vede sempre, della misura che hai impostato.",
+      },
+      {
+        kind: "corretto",
+        text: "Su una foto con un filtro, il timbro copiava i pixel dell'immagine originale invece di quelli che vedi: la toppa veniva di un altro colore. Ora copia esattamente quello che c'e' sullo schermo.",
+      },
+      {
+        kind: "migliorato",
+        text: "Cambiando la dimensione del pennello, il tondo si aggiorna subito, senza bisogno di muovere il mouse.",
+      },
+      {
+        kind: "corretto",
+        text: "I due tondi dell'anteprima potevano sparire a intermittenza proprio mentre dipingevi. Ora restano stabili.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-21",
     date: "2026-07-26",
     title: "Il timbro clone rifatto: ritocco su un livello a parte, e vedi cosa stai copiando",

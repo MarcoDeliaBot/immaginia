@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-21</title>
+  <title>Immaginia · Stato 2026.07.26-22</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,17 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-21 · aggiornata 26 luglio 2026</p>
-    <h1>Il timbro rifatto da capo, dopo la seconda prova</h1>
-    <p class="lead">Marco ha riprovato il timbro e ha trovato quattro difetti in una riga sola. Tre erano di impostazione: il ritocco <b>riscriveva la foto originale</b>, il movimento ricopiava ventiquattro megabyte a ogni passo, e alzando il dito si perdeva il punto sorgente. Rifatto da capo: livello separato, disegno affidato alla scheda grafica, e due cerchi che mostrano <b>cosa</b> si sta prendendo e <b>dove</b> finisce.</p>
+    <p class="meta">ROADMAP 2026.07.26-22 · aggiornata 26 luglio 2026</p>
+    <h1>Tre consegne, tre difetti trovati da Marco. Ora lo prova un browser</h1>
+    <p class="lead">Il timbro e&apos; stato consegnato tre volte e tre volte Marco ha trovato qualcosa. Ogni volta i controlli automatici erano verdi, perche&apos; nessuno di loro guardava la sola cosa che conta: <b>che lo strumento faccia qualcosa di visibile e non rompa quello che c&apos;era</b>. Da oggi c&apos;e&apos; una prova che apre l&apos;editor vero in un browser, timbra, e verifica otto promesse — compresa quella che vale di piu&apos;: la foto di partenza non viene toccata.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card warn"><span class="tag warn">CORRETTO · TONDO</span><h3>Non si vedeva finche&apos; non sceglievi la sorgente</h3><p>L&apos;anteprima usciva subito se mancava l&apos;ancoraggio: aprivi il timbro, muovevi il mouse, nulla. Ma il pennello esiste da PRIMA di scegliere da dove copiare, e vederne la misura serve proprio per decidere il raggio.</p></article>
+    <article class="card warn"><span class="tag warn">CORRETTO · FILTRI</span><h3>Copiava i pixel sbagliati</h3><p>Leggevo <code>_originalElement</code> — il file come caricato — invece di <code>_element</code>, quello che si vede. Su una foto con un filtro la toppa veniva di un altro colore: nessun errore, solo un risultato che non torna.</p></article>
+    <article class="card ok"><span class="tag ok">PROVA IN BROWSER</span><h3>Otto promesse verificate da una macchina</h3><p>Il pulsante apre il pannello, il tondo si vede, nasce UN livello e non uno per pennellata, <b>la foto di partenza non viene toccata</b>, il ritocco segue la foto. Gira in CI a ogni push.</p></article>
+    <article class="card ok"><span class="tag ok">PERCHÉ SERVIVA</span><h3>Tre volte verdi, tre volte rotto</h3><p>tsc pulito, unitari verdi, contratto dei plugin al completo. Nessuno di quei controlli guarda se lo strumento <b>fa qualcosa di visibile</b>. Era il buco, e adesso e&apos; chiuso.</p></article>
     <article class="card ok"><span class="tag ok">RIFATTO · LIVELLO</span><h3>La foto non si tocca piu&apos;</h3><p>Prima si finiva con <code>setSrc</code>: l&apos;originale veniva riscritto, e salvato il progetto era perso per sempre. Ora le pennellate stanno su un livello trasparente che si nasconde, si schiarisce e si butta. Nasce alla prima pennellata, non al primo passaggio del mouse.</p></article>
     <article class="card ok"><span class="tag ok">RIFATTO · FLUIDITÀ</span><h3>Ventiquattro megabyte per ogni passo</h3><p>Era la causa vera: la vecchia funzione ricopiava l&apos;INTERA immagine a ogni punto del tratto. Ora disegna il canvas del browser sull&apos;area del pennello, accelerato dalla scheda grafica, e si ridisegna una volta per fotogramma invece che a ogni evento del mouse.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · ANTEPRIMA</span><h3>Due cerchi, stessa misura</h3><p>Verde su quello che prendi, viola su dove finisce — con dentro i pixel veri. Alla sorgente un cerchio a grandezza reale e non un crocino, come chiesto: il crocino dice <i>dove</i>, il cerchio dice <b>quanto</b>. Restano incollati alla foto anche se e&apos; ruotata.</p></article>

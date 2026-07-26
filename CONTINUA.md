@@ -8,6 +8,72 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-22 — il timbro provato da un browser, non solo dai test
+
+Marco ha rifatto le tre domande, e ha fatto bene:
+
+> «Quando faccio un clone con il timbro, devi creare un livello nuovo, senza
+> modificare il livello sorgente. · Devo poter vedere il tondo del timbro, della
+> grandezza che ho selezionato. · Devo poter vedere la diretta del timbro clone,
+> cosa sta andando a clonare. Si può fare?»
+
+Le tre cose erano state consegnate nella release 21. Ma andandole a ricontrollare
+riga per riga sono usciti **tre difetti** che gliele avrebbero fatte vedere
+esattamente come non funzionanti.
+
+### 1 · Il tondo non compariva finché non sceglievi la sorgente
+
+L'anteprima usciva subito se mancava l'ancoraggio: si apriva il timbro, si
+muoveva il mouse e non compariva **niente**. Ma il pennello esiste da prima di
+scegliere da dove copiare, e vederne la misura è ciò che serve per decidere il
+raggio — cioè *prima* di cominciare. Ora il tondo si vede sempre: sulla foto in
+coordinate della foto, fuori dalla foto nello spazio dello schermo.
+
+### 2 · Leggevo i pixel senza i filtri
+
+`_originalElement` è il file come è stato caricato; `_element` è quello che si
+**vede**, con filtri e ritocchi colore già applicati. Leggevo il primo: su una
+foto con un filtro, la toppa sarebbe venuta di un altro colore — e sia la diretta
+sia il risultato avrebbero mostrato pixel diversi da quelli sullo schermo.
+Nessun errore, solo un risultato che non torna.
+
+### 3 · Il tondo non seguiva il cursore del raggio
+
+Cambiando la dimensione del pennello, la misura nuova si vedeva solo dopo aver
+mosso il mouse: cioè proprio mentre si guarda il cursore e non il foglio.
+
+E una quarta, trovata leggendo: l'anteprima veniva disegnata **prima** del
+ridisegno del foglio. Il velo su cui vive è lo stesso che Fabric usa per il
+riquadro di selezione, e può ripulirlo durante un ridisegno: i due tondi
+sarebbero spariti a intermittenza proprio mentre si dipinge. Adesso si disegnano
+dentro il fotogramma, subito dopo il foglio.
+
+### La cosa che conta più delle correzioni
+
+**Il timbro è stato consegnato tre volte e tre volte Marco ha trovato qualcosa.**
+Ogni volta `tsc` era pulito, i test unitari verdi, il contratto dei plugin al
+completo. Perché nessuno di quei controlli guarda la sola cosa che conta: **che
+lo strumento faccia qualcosa di visibile, e che non rompa quello che c'era.**
+
+Da questa release c'è `e2e/smoke-clone-stamp.mjs`, che apre l'editor vero in un
+browser, mette una foto, timbra, e verifica otto cose — fra cui le tre che Marco
+ha chiesto:
+
+· il pulsante nella barra apre il pannello *(sarebbe bastato alla prima consegna)*;
+· il tondo del pennello **si vede**, anche prima di scegliere la sorgente;
+· timbrando nasce **un** livello di ritocco, non uno per pennellata;
+· **la foto di partenza non viene toccata** — la promessa scritta in sei
+  documenti, adesso anche verificata da una macchina;
+· spostando la foto, il ritocco la segue.
+
+Gira dentro `test:e2e:smoke`, quindi in CI a ogni push.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **543/543** · **timbro clone 8/8 in browser**
+· contratto plugin 11/11 · coerenza roadmap · budget rispettati · `npm run
+staging` verde su tutte e sei le suite.
+
 ## ✅ RELEASE 2026.07.26-21 — il timbro rifatto: livello separato, anteprima, fluidità
 
 Seconda prova di Marco sul timbro, e quattro difetti in una riga sola:

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-21";
+const ROADMAP_VERSION = "2026.07.26-22";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-22
+  "Corretto: il tondo del pennello del timbro non compariva finche' non sceglievi il punto da cui copiare. Ora si vede sempre, della misura che hai impostato",
+  "Corretto: su una foto con un filtro, il timbro copiava i pixel dell’immagine originale invece di quelli che vedi, e la toppa veniva di un altro colore",
+  "Cambiando la dimensione del pennello il tondo si aggiorna subito, senza bisogno di muovere il mouse",
   // Release 2026.07.26-21
   "Il timbro clone non modifica piu' la tua foto: le pennellate vanno su un livello separato che puoi nascondere, schiarire o buttare via quando vuoi. Sotto, la foto e' rimasta intatta",
   "Mentre timbri vedi due cerchi della stessa misura: quello verde sull’area che stai prendendo, quello viola dove va a finire — con dentro i pixel veri, in tempo reale",

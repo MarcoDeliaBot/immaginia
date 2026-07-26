@@ -60,7 +60,7 @@ Metà del lavoro è già fatta, e nessuna analisi di mercato te lo dice.
 | Generazione immagini AI | ✅ FLUX.1-schnell, con pagina dedicata |
 | Gomma magica / riempimento generativo | ✅ |
 | Bacchetta magica | ✅ (26/7) — e per un giorno è esistita **senza un pulsante che la aprisse** |
-| Timbro clone | ✅ (26/7) — **non distruttivo**: il ritocco va su un livello separato, con anteprima a due cerchi in tempo reale e scarto che sopravvive fra un tratto e l'altro |
+| Timbro clone | ✅ (26/7) — **non distruttivo**: il ritocco va su un livello separato, con anteprima a due cerchi in tempo reale e scarto che sopravvive fra un tratto e l'altro; verificato da una prova in browser (`e2e/smoke-clone-stamp.mjs`) |
 | Cornici porta-foto in stile Adobe | ✅ (26/7) — contenitore vuoto, la foto si sposta dentro, il ridimensionamento **taglia e non tira** |
 | Maschere vere sui livelli (B1) | ✅ (26/7) — nuova o da una forma disegnata, si modifica, si rovescia, si toglie |
 | Creazione in blocco da CSV (B2) | ✅ (26/7) — pagine oppure uno zip di PNG; il lettore regge il punto e virgola di Excel italiano |

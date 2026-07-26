@@ -52,6 +52,11 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
   // In un ref e non in uno stato: durante il tratto arrivano decine di eventi
   // al secondo, e un re-render per ognuno sarebbe uno spreco visibile.
   const painting = useRef(false);
+  // L'ultimo punto toccato dal puntatore. Serve a ridisegnare il tondo quando
+  // si cambia il raggio col cursore: senza, la misura nuova si vedrebbe solo
+  // dopo aver mosso il mouse — cioè proprio mentre si sta guardando il cursore
+  // e non il foglio.
+  const ultimoPunto = useRef<{ x: number; y: number } | null>(null);
   const attivo = activeTool === "clone-stamp";
   // Si rilegge a ogni ridisegno: dopo il primo tratto il livello esiste, e i
   // comandi che lo riguardano devono comparire da soli.
@@ -90,6 +95,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     (event: fabric.IEvent) => {
       if (!editor) return;
       const point = editor.canvas.getPointer(event.e as MouseEvent);
+      ultimoPunto.current = point;
       if (!painting.current) {
         // Anteprima anche col dito alzato: e' il momento in cui serve di piu',
         // perche' e' quando si decide dove mettere il pennello.
@@ -143,6 +149,12 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
       }
     };
   }, [editor, attivo, onDown, onMove, onUp, onOut]);
+
+  // Raggio cambiato: il tondo si aggiorna subito, dove il puntatore era rimasto.
+  useEffect(() => {
+    if (!attivo || !ultimoPunto.current) return;
+    editor?.previewStamp(ultimoPunto.current, radius);
+  }, [editor, attivo, radius]);
 
   return (
     <aside

@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = process.cwd();
@@ -108,7 +108,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-21") &&
+  roadmap.includes("RELEASE 2026.07.26-22") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -224,7 +224,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-21") &&
+  roadmap.includes("RELEASE 2026.07.26-22") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -245,7 +245,7 @@ check(
 // ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
 // è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
 check(
-  roadmap.includes("RELEASE 2026.07.26-21") &&
+  roadmap.includes("RELEASE 2026.07.26-22") &&
     continua.includes("RELEASE 2026.07.26-20") &&
     continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
     stato.includes("Il timbro si usa, finalmente") &&
@@ -271,13 +271,23 @@ check(
 // se un giorno tornasse distruttivo senza che nessuno se ne accorga, questa
 // riga in tre documenti sarebbe una bugia scritta.
 check(
-  roadmap.includes("RELEASE 2026.07.26-21") &&
+  roadmap.includes("RELEASE 2026.07.26-22") &&
     continua.includes("Il ritocco va su un livello suo") &&
     stato.includes("La foto non si tocca piu") &&
     changelog.includes("livello separato che puoi nascondere") &&
     publicPage.includes("non modifica piu' la tua foto") &&
     analisi.includes("**non distruttivo**"),
   "il timbro non distruttivo e registrato ovunque",
+);
+
+// Release 22 (26/7). La prova in browser del timbro non deve poter sparire in
+// silenzio: e' l'unico controllo che guarda se lo strumento fa qualcosa di
+// VISIBILE, ed e' nato dopo tre consegne accettate da tutti gli altri gate.
+check(
+  existsSync(resolve(root, "e2e/smoke-clone-stamp.mjs")) &&
+    read("package.json").includes("e2e/smoke-clone-stamp.mjs") &&
+    roadmap.includes("smoke-clone-stamp"),
+  "la prova in browser del timbro esiste, gira in CI ed e' citata nella roadmap",
 );
 
 console.log(

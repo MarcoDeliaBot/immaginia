@@ -55,6 +55,7 @@ import {
   type StampAlignment,
 } from "@/features/editor/utils/clone-stamp";
 import { sheetPointToSourcePixel } from "@/features/editor/utils/editor-wand";
+import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import {
   findRetouch,
   readGeometry,
@@ -181,15 +182,28 @@ export const createStampTools = ({
   let pennelloChiave = "";
   const patch = nuovoCanvas(2, 2);
 
-  /** Un ridisegno per fotogramma, non uno per evento del mouse. */
+  /**
+   * Un ridisegno per fotogramma, non uno per evento del mouse.
+   *
+   * E l'anteprima si ridisegna DENTRO il fotogramma, subito dopo il foglio: il
+   * velo su cui vive è lo stesso che Fabric usa per il riquadro di selezione, e
+   * può ripulirlo durante un ridisegno. Disegnandoci prima, i due tondi
+   * sparirebbero a intermittenza proprio mentre si dipinge — l'unico momento in
+   * cui servono davvero.
+   */
   let frame = 0;
+  let inAttesa: { punto: { x: number; y: number }; radius: number } | null = null;
   const chiediRender = () => {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      canvas.requestRenderAll();
+      canvas.renderAll();
+      if (inAttesa) anteprimaRef(inAttesa.punto, inAttesa.radius);
     });
   };
+  // Riferimento differito: `anteprima` è definita più sotto e si richiama da qui.
+  let anteprimaRef: (punto: { x: number; y: number }, radius: number) => void =
+    () => {};
 
   const activeImage = (): WithElement | null => {
     const object = canvas.getActiveObject() as WithElement | null;
@@ -214,7 +228,12 @@ export const createStampTools = ({
   const apriSessione = (source: WithElement): Sessione | null => {
     if (sessione?.source === source) return sessione;
 
-    const naturale = source._originalElement ?? source._element;
+    // `_element` è ciò che si VEDE (filtri e ritocchi colore già applicati);
+    // `_originalElement` è il file come è stato caricato. Leggere l'originale
+    // farebbe clonare pixel diversi da quelli sullo schermo: su una foto con un
+    // filtro, la toppa verrebbe di un altro colore. Nessun errore, solo un
+    // risultato che non torna.
+    const naturale = source._element ?? source._originalElement;
     if (!naturale?.width) return null;
     const width = naturale.width;
     const height = naturale.height;
@@ -282,7 +301,11 @@ export const createStampTools = ({
       lockRotation: true,
       hasControls: false,
     }) as WithElement;
-    retouch.retouchOf = s.source.objectId;
+    // Senza identificatore stabile il legame non reggerebbe: `findRetouch` non
+    // ritroverebbe mai questo livello, e OGNI pennellata ne creerebbe uno nuovo.
+    // Gli oggetti lo ricevono quando entrano nel foglio, ma qui non si dà per
+    // scontato: costa una riga e toglie di mezzo un difetto silenzioso.
+    retouch.retouchOf = ensureAddedObjectId(canvas, s.source);
     retouch.label = retouchLabel(s.source.label, "Ritocco");
     canvas.insertAt(
       retouch,
@@ -349,13 +372,33 @@ export const createStampTools = ({
     const target = velo();
     if (!target) return;
     canvas.clearContext(target);
-    const s = sessione;
-    if (!s) return;
 
-    const pixel = sheetPointToSourcePixel(s.source, punto);
-    if (!pixel) return;
-    const da = sourceCenter(stato, pixel);
-    if (!da) return;
+    const vpt = canvas.viewportTransform;
+    const s = sessione;
+    const pixel = s ? sheetPointToSourcePixel(s.source, punto) : null;
+
+    // ── IL TONDO SI VEDE SEMPRE ──
+    // Prima usciva subito se mancava la sorgente: si apriva il timbro, si
+    // muoveva il mouse e non compariva nulla. Ma il pennello esiste da prima di
+    // scegliere da dove copiare, e vederne la misura è ciò che serve per
+    // decidere il raggio — cioè PRIMA di cominciare. Senza foglio sotto il
+    // puntatore si disegna comunque, nello spazio dello schermo.
+    if (!s || !pixel) {
+      const zoom = vpt?.[0] ?? 1;
+      target.save();
+      target.lineWidth = 2;
+      target.setLineDash([6, 4]);
+      target.strokeStyle = "rgba(124,58,237,0.95)";
+      target.beginPath();
+      const schermo = fabric.util.transformPoint(
+        new fabric.Point(punto.x, punto.y),
+        vpt ?? [1, 0, 0, 1, 0, 0],
+      );
+      target.arc(schermo.x, schermo.y, Math.max(1, radius * zoom), 0, Math.PI * 2);
+      target.stroke();
+      target.restore();
+      return;
+    }
 
     const source = s.source;
     const w = source.width ?? 0;
@@ -364,7 +407,6 @@ export const createStampTools = ({
     const ox = -w / 2 - (crop.cropX ?? 0);
     const oy = -h / 2 - (crop.cropY ?? 0);
 
-    const vpt = canvas.viewportTransform;
     const m = source.calcTransformMatrix();
     const scala = Math.abs((source.scaleX ?? 1) * (vpt?.[0] ?? 1)) || 1;
 
@@ -373,14 +415,19 @@ export const createStampTools = ({
     target.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
     target.translate(ox, oy);
 
-    // Dentro il cerchio del pennello: i pixel VERI che stanno per essere
-    // copiati. Lo scarto fra i due centri porta la sorgente sotto il dito.
-    target.save();
-    target.beginPath();
-    target.arc(pixel.x, pixel.y, radius, 0, Math.PI * 2);
-    target.clip();
-    target.drawImage(s.read, pixel.x - da.x, pixel.y - da.y);
-    target.restore();
+    const da = sourceCenter(stato, pixel);
+
+    // La diretta: dentro il tondo del pennello ci sono i pixel VERI che stanno
+    // per essere copiati. Solo quando una sorgente è stata scelta — prima non
+    // c'è niente da mostrare, e il tondo resta vuoto ma visibile.
+    if (da) {
+      target.save();
+      target.beginPath();
+      target.arc(pixel.x, pixel.y, radius, 0, Math.PI * 2);
+      target.clip();
+      target.drawImage(s.read, pixel.x - da.x, pixel.y - da.y);
+      target.restore();
+    }
 
     // Le linee restano di due pixel sullo schermo qualunque sia lo zoom: una
     // linea che si ingrossa con la foto coprirebbe proprio ciò che deve mostrare.
@@ -391,23 +438,27 @@ export const createStampTools = ({
     target.arc(pixel.x, pixel.y, radius, 0, Math.PI * 2);
     target.stroke();
 
-    // Il cerchio sulla sorgente: stessa misura, così si vede QUANTA area si sta
-    // prendendo, non solo da dove.
-    target.strokeStyle = "rgba(16,185,129,0.95)";
-    target.beginPath();
-    target.arc(da.x, da.y, radius, 0, Math.PI * 2);
-    target.stroke();
+    if (da) {
+      // Il tondo sulla sorgente: stessa misura, così si vede QUANTA area si sta
+      // prendendo, non solo da dove.
+      target.strokeStyle = "rgba(16,185,129,0.95)";
+      target.beginPath();
+      target.arc(da.x, da.y, radius, 0, Math.PI * 2);
+      target.stroke();
 
-    // La linea che li unisce rende evidente lo scarto, che governa tutto e che
-    // altrimenti resterebbe invisibile.
-    target.setLineDash([4 / scala, 6 / scala]);
-    target.strokeStyle = "rgba(100,116,139,0.7)";
-    target.beginPath();
-    target.moveTo(da.x, da.y);
-    target.lineTo(pixel.x, pixel.y);
-    target.stroke();
+      // La linea che li unisce rende evidente lo scarto, che governa tutto e
+      // che altrimenti resterebbe invisibile.
+      target.setLineDash([4 / scala, 6 / scala]);
+      target.strokeStyle = "rgba(100,116,139,0.7)";
+      target.beginPath();
+      target.moveTo(da.x, da.y);
+      target.lineTo(pixel.x, pixel.y);
+      target.stroke();
+    }
     target.restore();
   };
+
+  anteprimaRef = anteprima;
 
   const retouchDi = (): WithElement | null =>
     findRetouch(canvas.getObjects() as WithElement[], activeImage()?.objectId);
@@ -446,7 +497,10 @@ export const createStampTools = ({
       anteprima(point, radius);
     },
 
-    hideStampPreview: () => pulisciAnteprima(),
+    hideStampPreview: () => {
+      inAttesa = null;
+      pulisciAnteprima();
+    },
 
     beginStamp: (point: { x: number; y: number }): boolean => {
       const image = activeImage();
@@ -486,7 +540,7 @@ export const createStampTools = ({
       ultimo = pixel;
       toccato = true;
       s.retouch?.set({ dirty: true });
-      anteprima(point, radius);
+      inAttesa = { punto: point, radius };
       chiediRender();
     },
 
@@ -545,6 +599,7 @@ export const createStampTools = ({
 
     /** Chiude la sessione: la chiamano i pannelli quando si chiudono. */
     endStampSession: () => {
+      inAttesa = null;
       pulisciAnteprima();
       sessione = null;
       dipingendo = false;
