@@ -207,6 +207,26 @@ il pallino, chi torna domani trova l'email. Un passaggio in revisione accade
 proprio mentre l'altro non sta guardando. `meta` porta nome progetto e colonna
 d'arrivo; il clic va a `/board`, dove si agisce. Chiavi in 32 dizionari.
 
+### Analisi concorrenza approvata ed entrata in roadmap (26/7)
+
+Marco ha accettato la proposta e ha aggiunto «puoi aggiungerli se li reputi
+interessanti, come li reputo io»: quindi entrano **tutte** le voci, non solo le
+tre. Dettaglio in `docs/ANALISI-CONCORRENZA-2026-07.md`, coda in `ROADMAP.md`.
+
+Ordine registrato: **B3 WebP (~1h) → A3 blend mode (½ gg) → B5 contrasto
+(½ gg)**, poi **A1 animazioni** decidendo insieme su WebCodecs; poi B2 CSV, B1
+maschere, B4 mockup, A4 Bézier; dopo il VPS A2 tempo reale e B6 lavagna.
+
+Tre voci nate solo guardando le fonti primarie: **maschere** (usiamo `clipPath`
+per cornici e angoli, ma l'utente non può crearne una), **export WebP** (lo
+elencano tutti, noi no, e il canvas lo produce nativamente), e **WebCodecs
+contro ffmpeg.wasm** — che non è una funzione mancante ma una scelta tecnica da
+rivedere **prima** di costruire le animazioni.
+
+⚠️ **OpenPolotno rimosso da GitHub il 7/7/2026 con DMCA di Polotno.** Le
+funzioni si rifanno, il codice no; dichiararsi «compatibile con le API di X» è
+ciò che attira una richiesta. La regola 7 di CLAUDE.md ci protegge già.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:

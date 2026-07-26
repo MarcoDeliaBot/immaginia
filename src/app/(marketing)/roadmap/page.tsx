@@ -127,12 +127,21 @@ const delivered = [
 ];
 
 const autonomous = [
+  // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
+  // prima le tre che costano poco e si vedono, poi le animazioni.
+  "Salvataggio in WebP: gli stessi disegni con il 30% di peso in meno, che è quello che i siti chiedono oggi",
+  "Modalità di fusione fra livelli (moltiplica, scherma, sovrapponi): le leggiamo già dai file Photoshop, ora si potranno scegliere",
+  "Controllo del contrasto sui TUOI disegni, non solo sulle nostre pagine: ti diciamo se un testo sarà difficile da leggere",
+  "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",
+  "Creazione in blocco da un foglio di calcolo: un elenco di 200 prodotti diventa 200 grafiche",
+  "Maschere vere sui livelli: nascondere una parte senza cancellarla, e poterci ripensare",
+  "Mockup di prodotto: il tuo disegno su una maglietta, una confezione, uno schermo",
+  "Strumento penna con curve, per chi disegna un logo da zero",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
   "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
-  "Inviti al team via email anche per chi non ha ancora un account (oggi arrivano a chi ce l’ha)",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];
 
@@ -144,6 +153,11 @@ const active = [
   "QA su dispositivi fisici; service worker e offline minimo già attivi",
   "Beauty e MUSA V1 sono in esperimento: ora raccogliamo dati beta, confrontiamo replay e guardrail prima di calibrare una variante vincente",
   "Licenza e tracciamento del riuso dei progetti pubblici: direzione definita, formulazione legale da validare",
+  // Dall'analisi del 26/7: due cose che aspettano il server nostro, e lo
+  // diciamo invece di prometterle come imminenti.
+  "Lavorare in due sullo stesso disegno nello stesso momento: arriva dopo lo spostamento sul nostro server, perché farlo prima vorrebbe dire rifarlo",
+  "Lavagna condivisa: ha senso solo insieme alla modifica simultanea, quindi segue quella",
+  "Calendario editoriale: possiamo darti calendario ed esportazione, ma la pubblicazione automatica sui social dipende dalle approvazioni delle piattaforme e non possiamo garantirla",
 ];
 
 const planned = [

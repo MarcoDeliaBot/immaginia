@@ -915,6 +915,70 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 | 14 | Pagine dedicate agli altri strumenti (collage, sottotitoli, diagrammi), come si è fatto per il generatore | Nessuno |
 
+---
+
+## 🆕 DALL'ANALISI DELLA CONCORRENZA — approvata da Marco il 26/7
+
+Le voci di `docs/ANALISI-CONCORRENZA-2026-07.md` entrano in roadmap.
+**Marco ha accettato la proposta** («pacchetto da una giornata», poi le
+animazioni) e ha aggiunto: *«puoi aggiungerli se li reputi interessanti, come
+li reputo io»* — riferito ad A2, A4, B2, lavagna, calendario e verifica
+contrasto. Quindi entrano **tutte**, in ordine di priorità, non solo le tre.
+
+⚠️ La numerazione è quella dell'analisi **rifatta** sulle fonti primarie: `B3`
+è l'export WebP, la lavagna è `B6`, il calendario `B7`. Nella prima stesura
+erano diversi.
+
+### Blocco A — il pacchetto da una giornata (approvato, primo da fare)
+
+| # | Voce | Costo | Perché per prima |
+|---|---|---|---|
+| **B3** | **Export WebP** | ~1 ora | Il canvas del browser lo produce nativamente: −30% di peso a parità di qualità. Lo elencano tutti, noi facciamo solo PNG/JPG/PDF/SVG |
+| **A3** | **Blend mode nell'editor** | ½ giornata | Fabric le supporta già e le **leggiamo** dal PSD: manca solo esporle. Miglior rapporto costo/resa dell'intera analisi |
+| **B5** | **Verifica contrasto sui design dell'utente** | ½ giornata | Verifichiamo l'accessibilità del *nostro sito* a ogni release, non quella di ciò che l'utente crea |
+
+### Blocco B — la cosa che manca davvero
+
+| # | Voce | Costo | Nota |
+|---|---|---|---|
+| **A1** | **Animazioni ed export animato (GIF/MP4)** | alto, 3–4 gg | **Non è «una dissolvenza»**: la documentazione di Polotno mostra un modello temporale sul documento — entrata/uscita/ciclo per elemento, i gruppi che compongono sopra i figli, durata per pagina, timeline globale |
+| **C** | **Valutare WebCodecs al posto di ffmpeg.wasm** | medio | Da decidere **insieme ad A1, non dopo**: OpenVideo (1.749★) esporta MP4 nel browser con accelerazione hardware. Costruire le animazioni sopra ffmpeg.wasm significa un export lento proprio nel formato che il mercato chiede |
+
+### Blocco C — lavoro utile, senza fretta
+
+| # | Voce | Costo | Confine |
+|---|---|---|---|
+| **B2** | Creazione in blocco da CSV | 1–2 gg | Nessuno. È la funzione che fa scegliere Canva alle aziende: un CSV di 200 prodotti → 200 grafiche |
+| **B1** | **Maschere vere sui livelli** | 1–2 gg | Nessuno. Usiamo `clipPath` per cornici e angoli, ma l'utente non può crearne una. **È il mattone sotto A4** |
+| **B4** | Mockup di prodotto | 1–2 gg | Reperire mockup con licenza libera. Il 70% del motore c'è già (pattern + deformazione) |
+| **A4** | Penna / curve di Bézier | 3–4 gg | **Meglio dopo B1.** È l'unica cosa per cui un utente deve uscire da Immaginia |
+
+### Blocco D — dopo il cutover ServerPlan
+
+| # | Voce | Costo | Confine |
+|---|---|---|---|
+| **A2** | Modifica simultanea in tempo reale | 1–2 sett. | **Richiede il VPS**: su Vercel Hobby un websocket non si tiene. Farla ora significa farla due volte |
+| **B6** | Lavagna collaborativa | medio | **Dipende da A2**: senza modifica simultanea una lavagna serve a poco |
+| **B7** | Calendario editoriale + social | medio | ⚠️ Calendario ed esportazione sì; la **pubblicazione automatica non è codice**: richiede approvazioni delle piattaforme e in alcuni casi società verificate |
+
+### Nove voci che consiglio di NON inseguire
+
+Livelli di regolazione, canali, Puppet Warp, Smart Object (Photopea è un clone
+di Photoshop, non di Canva) · 40 formati file · documenti · costruttore di siti
+· stampa e spedizione · avatar parlanti · video AI 4K · marketplace plugin ·
+CMYK. Motivi nel documento.
+
+### La lezione legale, scritta dove non si dimentica
+
+**OpenPolotno è stato rimosso da GitHub il 7 luglio 2026 con una DMCA di
+Polotno.** Era il clone open-source che tutte le liste citavano per primo.
+
+Non ci riguarda direttamente — siamo nati da un template a licenza aperta e
+abbiamo scritto un prodotto diverso — ma la regola va tenuta: **le funzioni si
+rifanno, il codice no**. Dichiararsi «compatibile con le API di X», come faceva
+OpenPolotno, è ciò che attira una richiesta. La regola 7 di `CLAUDE.md`
+(MIT/Apache/BSD riusabile, GPL/AGPL/CC-NC solo ispirazione) ci protegge già.
+
 **Serve Marco (non posso farlo io):** ~~SPF~~ **fatto il 26/7** · DKIM nel
 «Pannello DNS» di ServerPlan (la chiave la genera Plesk) · certificato Let's
 Encrypt per il server di posta, per togliere la spunta sul certificato ·
