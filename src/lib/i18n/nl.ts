@@ -1657,4 +1657,11 @@ export const nl: Record<TranslationKey, string> = {
   "bulk.failed": "Er ging iets mis tijdens het genereren. Het project is niet aangeraakt.",
   "bulk.limit": "Het bestand heeft {rows} rijen: maximaal {max} tegelijk.",
   "rail.bulk": "Bulk",
+  "stamp.layer": "De retouche komt op een eigen laag",
+  "stamp.layer.hint": "De foto eronder blijft ongemoeid: de retouche kun je verbergen, vervagen of weggooien wanneer je wilt.",
+  "stamp.layer.opacity": "Hoe sterk de retouche zichtbaar is",
+  "stamp.layer.clear": "Retouche weggooien",
+  "stamp.aligned": "Dezelfde afstand tussen bron en penseel houden",
+  "stamp.aligned.hint": "Aan: til je vinger op en ga verder waar je wilt, de bron volgt. Uit: elke streek begint bij het gekozen punt, handig om hetzelfde meerdere keren te herhalen.",
+  "stamp.preview": "De groene cirkel is wat je neemt, de paarse waar het terechtkomt.",
 };

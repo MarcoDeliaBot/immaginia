@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-20";
+const ROADMAP_VERSION = "2026.07.26-21";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,12 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-21
+  "Il timbro clone non modifica piu' la tua foto: le pennellate vanno su un livello separato che puoi nascondere, schiarire o buttare via quando vuoi. Sotto, la foto e' rimasta intatta",
+  "Mentre timbri vedi due cerchi della stessa misura: quello verde sull’area che stai prendendo, quello viola dove va a finire — con dentro i pixel veri, in tempo reale",
+  "Il movimento del timbro e' molto piu' fluido: il disegno lo fa la scheda grafica sull’area del pennello, invece di ricopiare tutta la fotografia a ogni spostamento del dito",
+  "Corretto: alzando il dito si perdeva il punto da cui stavi copiando, e dalla seconda pennellata il timbro prendeva da un posto sbagliato",
+  "Il livello di ritocco segue la sua foto: se la sposti, la ruoti o la ridimensioni, resta al suo posto sopra",
   // Release 2026.07.26-20
   "Corretto: il timbro clone era inutilizzabile, perche' toccando l’immagine la trascinavi invece di dipingerci sopra. Ora, finche' il timbro o la bacchetta sono aperti, il foglio sta fermo e il puntatore diventa un mirino",
   "Maschere sui livelli: nascondi una parte senza cancellarla. E' come coprire una foto con un cartoncino invece di ritagliarla — il cartoncino si sposta, si allarga, si toglie, e sotto la foto e' rimasta intera",

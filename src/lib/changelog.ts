@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-21",
+    date: "2026-07-26",
+    title: "Il timbro clone rifatto: ritocco su un livello a parte, e vedi cosa stai copiando",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Il timbro non modifica piu' la tua foto: le pennellate vanno su un livello separato che puoi nascondere, schiarire o buttare via quando vuoi. Sotto, la foto e' rimasta intatta.",
+      },
+      {
+        kind: "nuovo",
+        text: "Mentre timbri vedi due cerchi della stessa misura: quello verde sull'area che stai prendendo, quello viola dove va a finire — con dentro i pixel veri, in tempo reale.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il movimento e' molto piu' fluido: il disegno ora lo fa la scheda grafica sull'area del pennello, invece di ricopiare tutta la fotografia a ogni spostamento del dito.",
+      },
+      {
+        kind: "corretto",
+        text: "Alzando il dito si perdeva il punto da cui stavi copiando, e dalla seconda pennellata in poi il timbro prendeva da un posto sbagliato. Ora la distanza fra sorgente e pennello si mantiene, e c'e' un interruttore per farla ripartire ogni volta dallo stesso punto.",
+      },
+      {
+        kind: "nuovo",
+        text: "Il livello di ritocco segue la sua foto: se la sposti, la ruoti o la ridimensioni, il ritocco resta al suo posto sopra.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-20",
     date: "2026-07-26",
     title: "Maschere sui livelli, creazione in blocco, e il timbro che finalmente si usa",

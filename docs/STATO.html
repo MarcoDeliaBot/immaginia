@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-20</title>
+  <title>Immaginia · Stato 2026.07.26-21</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-20 · aggiornata 26 luglio 2026</p>
-    <h1>Due volte di fila uno strumento dichiarato ovunque e inservibile</h1>
-    <p class="lead">Ieri la bacchetta senza un pulsante che la aprisse. Oggi il timbro che, toccando l&apos;immagine, la trascinava invece di dipingerci sopra — <b>segnalato da Marco</b>. Due difetti che nessun test vedeva, perché tutto era coerente e niente era usabile. Nella stessa consegna: <b>maschere sui livelli</b> e <b>creazione in blocco da CSV</b>, i due blocchi che l&apos;analisi indicava come i più pesanti.</p>
+    <p class="meta">ROADMAP 2026.07.26-21 · aggiornata 26 luglio 2026</p>
+    <h1>Il timbro rifatto da capo, dopo la seconda prova</h1>
+    <p class="lead">Marco ha riprovato il timbro e ha trovato quattro difetti in una riga sola. Tre erano di impostazione: il ritocco <b>riscriveva la foto originale</b>, il movimento ricopiava ventiquattro megabyte a ogni passo, e alzando il dito si perdeva il punto sorgente. Rifatto da capo: livello separato, disegno affidato alla scheda grafica, e due cerchi che mostrano <b>cosa</b> si sta prendendo e <b>dove</b> finisce.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">RIFATTO · LIVELLO</span><h3>La foto non si tocca piu&apos;</h3><p>Prima si finiva con <code>setSrc</code>: l&apos;originale veniva riscritto, e salvato il progetto era perso per sempre. Ora le pennellate stanno su un livello trasparente che si nasconde, si schiarisce e si butta. Nasce alla prima pennellata, non al primo passaggio del mouse.</p></article>
+    <article class="card ok"><span class="tag ok">RIFATTO · FLUIDITÀ</span><h3>Ventiquattro megabyte per ogni passo</h3><p>Era la causa vera: la vecchia funzione ricopiava l&apos;INTERA immagine a ogni punto del tratto. Ora disegna il canvas del browser sull&apos;area del pennello, accelerato dalla scheda grafica, e si ridisegna una volta per fotogramma invece che a ogni evento del mouse.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · ANTEPRIMA</span><h3>Due cerchi, stessa misura</h3><p>Verde su quello che prendi, viola su dove finisce — con dentro i pixel veri. Alla sorgente un cerchio a grandezza reale e non un crocino, come chiesto: il crocino dice <i>dove</i>, il cerchio dice <b>quanto</b>. Restano incollati alla foto anche se e&apos; ruotata.</p></article>
+    <article class="card warn"><span class="tag warn">CORRETTO · SORGENTE</span><h3>Alzavi il dito e la perdevi</h3><p>Ogni tratto ricalcolava lo scarto dall&apos;ancoraggio: dalla seconda pennellata il timbro copiava da un posto che non aveva piu&apos; senso. In pratica si poteva fare <b>una pennellata sola</b>. Ora lo scarto sopravvive, con l&apos;interruttore per spegnerlo.</p></article>
+    <article class="card ok"><span class="tag ok">QUINDICI CAMPI</span><h3>Il ritocco resta incollato</h3><p>Posizione, scala, rotazione, specchiature, inclinazioni, ritaglio: copiati uno per uno, con un test che li confronta tutti. Dimenticarne uno non da&apos; errore — da&apos; un ritocco che scivola, e lo si scopre sul lavoro finito.</p></article>
     <article class="card warn"><span class="tag warn">CORRETTO · SEGNALATO</span><h3>Il timbro si usa, finalmente</h3><p>Per Fabric un clic su un oggetto significa «trascinalo»: giusto il novanta per cento del tempo, sbagliato per un attrezzo che dipinge. Ora c&apos;è una modalità pennello — foglio fermo, maniglie via, puntatore a mirino — e alla chiusura tutto torna <b>com&apos;era</b>, non «a falso».</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · MASCHERE</span><h3>Nascondere senza cancellare</h3><p>Come coprire una foto con un cartoncino invece di ritagliarla: il cartoncino si sposta, si allarga, si toglie, e sotto la foto è intera. Si usa anche una forma già disegnata, e si rovescia per nascondere il dentro.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · IN BLOCCO</span><h3>Un elenco diventa un mucchio di grafiche</h3><p>Scrivi un segnaposto nel disegno, carichi un CSV, ogni riga diventa una grafica. Due modi <b>detti chiaramente</b>: pagine fino ai posti liberi, o uno zip di PNG che non tocca il progetto — perché un progetto ne regge trenta e la richiesta era duecento.</p></article>

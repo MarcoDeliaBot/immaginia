@@ -1657,4 +1657,11 @@ export const it: Record<TranslationKey, string> = {
   "bulk.failed": "Qualcosa è andato storto durante la generazione. Il progetto non è stato toccato.",
   "bulk.limit": "Il file ha {rows} righe: se ne fanno {max} per volta, al massimo.",
   "rail.bulk": "In blocco",
+  "stamp.layer": "Il ritocco va su un livello suo",
+  "stamp.layer.hint": "La foto sotto non viene mai toccata: il ritocco puoi nasconderlo, schiarirlo o buttarlo quando vuoi.",
+  "stamp.layer.opacity": "Quanto si vede il ritocco",
+  "stamp.layer.clear": "Butta via il ritocco",
+  "stamp.aligned": "Mantieni la stessa distanza fra sorgente e pennello",
+  "stamp.aligned.hint": "Acceso: alzi il dito e ricominci dove vuoi, la sorgente ti segue. Spento: ogni tratto riparte dal punto che hai scelto, utile per ripetere la stessa cosa più volte.",
+  "stamp.preview": "Il cerchio verde è quello che stai prendendo, quello viola è dove va a finire.",
 };

@@ -1654,4 +1654,11 @@ export const fr: Record<TranslationKey, string> = {
   "bulk.failed": "Un problème est survenu pendant la génération. Le projet n'a pas été modifié.",
   "bulk.limit": "Le fichier a {rows} lignes : {max} à la fois, au maximum.",
   "rail.bulk": "En lot",
+  "stamp.layer": "La retouche va sur son propre calque",
+  "stamp.layer.hint": "La photo dessous n'est jamais touchée : la retouche, vous pouvez la masquer, l'atténuer ou la jeter quand vous voulez.",
+  "stamp.layer.opacity": "Visibilité de la retouche",
+  "stamp.layer.clear": "Jeter la retouche",
+  "stamp.aligned": "Garder la même distance entre source et pinceau",
+  "stamp.aligned.hint": "Activé : vous relevez le doigt et reprenez où vous voulez, la source suit. Désactivé : chaque trait repart du point choisi, utile pour répéter la même chose plusieurs fois.",
+  "stamp.preview": "Le cercle vert est ce que vous prenez, le violet est l'endroit où cela arrive.",
 };

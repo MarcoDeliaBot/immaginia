@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 import { attachFramePan, bakeFrameResize } from "@/features/editor/utils/editor-frames";
+import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
 
 interface UseCanvasEventsProps {
   save: () => void;
@@ -110,9 +111,16 @@ export const useCanvasEvents = ({
       // pannello chiuso, perché è il gesto, non un comando.
       const detachFramePan = attachFramePan(canvas, save);
 
+      // TIMBRO (26/7): il livello di ritocco segue la sua foto. Anche questo
+      // deve valere col pannello chiuso — una foto si sposta molto più spesso
+      // di quanto si ritocchi, e un ritocco rimasto indietro è un alone che
+      // galleggia in mezzo al disegno.
+      const detachRetouch = attachRetouchSync(canvas);
+
       return () => {
         detachConnectors();
         detachFramePan();
+        detachRetouch();
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);

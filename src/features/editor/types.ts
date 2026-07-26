@@ -70,6 +70,10 @@ export const JSON_KEYS = [
   // Le misure naturali della foto: servono a rifare i conti dopo un
   // ridimensionamento, e rileggerle dall'immagine costerebbe un caricamento.
   "frameImageSize",
+  // Livello di ritocco del timbro clone (26/7): senza questa chiave, riaperto
+  // il progetto il ritocco non saprebbe più a quale foto appartiene e
+  // smetterebbe di seguirla.
+  "retouchOf",
   // Maschere sui livelli (26/7, B1). `clipPath` lo serializza Fabric da solo,
   // ma NON `absolutePositioned`: senza, alla riapertura la maschera tornerebbe
   // relativa al centro del livello e si ritroverebbe da tutt'altra parte.
@@ -586,6 +590,17 @@ export interface Editor {
   setStampAnchor: (point: { x: number; y: number }) => boolean;
   hasStampAnchor: () => boolean;
   clearStampAnchor: () => void;
+  /** Lo scarto sopravvive fra un tratto e l'altro (come «allineato» in Photoshop). */
+  getStampAligned: () => boolean;
+  setStampAligned: (aligned: boolean) => void;
+  /** I due cerchi che mostrano cosa si sta per copiare, e da dove. */
+  previewStamp: (point: { x: number; y: number }, radius: number) => void;
+  hideStampPreview: () => void;
+  /** Il ritocco vive su un livello suo: la foto sotto non si tocca mai. */
+  getRetouchState: () => { presente: boolean; opacity: number };
+  setRetouchOpacity: (value: number) => void;
+  clearRetouch: () => boolean;
+  endStampSession: () => void;
   beginStamp: (point: { x: number; y: number }) => boolean;
   moveStamp: (opts: {
     point: { x: number; y: number };

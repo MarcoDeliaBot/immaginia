@@ -1657,4 +1657,11 @@ export const de: Record<TranslationKey, string> = {
   "bulk.failed": "Beim Erzeugen ist etwas schiefgegangen. Das Projekt wurde nicht verändert.",
   "bulk.limit": "Die Datei hat {rows} Zeilen: höchstens {max} auf einmal.",
   "rail.bulk": "Massen",
+  "stamp.layer": "Die Retusche kommt auf eine eigene Ebene",
+  "stamp.layer.hint": "Das Foto darunter wird nie verändert: Die Retusche kannst du ausblenden, abschwächen oder jederzeit verwerfen.",
+  "stamp.layer.opacity": "Wie stark die Retusche wirkt",
+  "stamp.layer.clear": "Retusche verwerfen",
+  "stamp.aligned": "Gleichen Abstand zwischen Quelle und Pinsel halten",
+  "stamp.aligned.hint": "An: Finger heben und weitermachen, wo du willst – die Quelle folgt. Aus: Jeder Strich beginnt am gewählten Punkt, praktisch zum mehrfachen Wiederholen.",
+  "stamp.preview": "Der grüne Kreis ist das, was du nimmst, der violette, wohin es kommt.",
 };

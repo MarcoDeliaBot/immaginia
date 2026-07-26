@@ -8,6 +8,96 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-21 — il timbro rifatto: livello separato, anteprima, fluidità
+
+Seconda prova di Marco sul timbro, e quattro difetti in una riga sola:
+
+> «Non va bene così. Sarebbe opportuno che creassi un livello sovrapposto per le
+> modifiche, non che modificassi l'immagine sorgente. Anche il movimento
+> dovrebbe essere un po' più fluido e devo vedere cosa sto clonando in tempo
+> reale. Se togli il dito dal click, perdi il sorgente del clone.»
+
+E poi, preciso: **«devo vedere il cerchio del pixel sorgente, la grandezza reale,
+non il crocino»**.
+
+Tre di questi erano di impostazione, non dettagli. Uno per uno.
+
+### 1 · Il ritocco va su un livello suo
+
+La versione precedente finiva con `setSrc`: **l'immagine originale veniva
+riscritta**. Da fuori sembrava funzionare — c'era pure l'annulla — ma salvato e
+riaperto il progetto la foto di partenza era persa per sempre. Un ritocco che non
+si può togliere non è un ritocco, è un danno.
+
+Adesso le pennellate vanno su un livello trasparente appoggiato esattamente
+sopra: si nasconde, si schiarisce con un cursore, si butta via. Sotto, la foto è
+rimasta quella. È la stessa idea delle maschere di ieri — non distruggere mai
+quello che si può coprire.
+
+Il livello nasce alla **prima pennellata**, non all'apertura del pannello: un
+livello vuoto che compare fra i Livelli solo perché ci si è passati col mouse
+sopra è un oggetto che l'utente non ha chiesto e non sa da dove arrivi.
+
+E segue la sua foto anche a pannello chiuso: se la foto si sposta e il ritocco
+resta indietro, si ottiene un alone che galleggia in mezzo al disegno. Quindici
+campi di geometria copiati uno per uno — posizione, scala, rotazione,
+specchiature, inclinazioni, ritaglio — con un test che li confronta tutti,
+perché **dimenticarne uno non dà errore: dà un ritocco che scivola**.
+
+### 2 · La fluidità aveva una causa misurabile
+
+`stampOnce` **ricopiava l'intera immagine a ogni passo del tratto**. Su una foto
+da tre megapixel sono ventiquattro megabyte copiati decine di volte al secondo, e
+il passo è un quarto del raggio — con un pennello da 24 px e una mano veloce,
+sono decine di copie per singolo evento del mouse.
+
+Adesso disegna il canvas del browser, con un pennello a gradiente radiale:
+lavora **solo sull'area del pennello** ed è accelerato dalla scheda grafica. Il
+canvas di lavoro *è* l'elemento del livello Fabric, quindi durante il tratto non
+si passa mai da un PNG — era l'altra metà della lentezza. E si chiede un
+ridisegno **una volta per fotogramma**, non a ogni evento: gli eventi del mouse
+arrivano più fitti dei fotogrammi, e il resto è lavoro che nessuno vedrà.
+
+`stampOnce` è stata **tolta**, non lasciata accanto alla nuova: codice morto con
+i test è comunque codice morto. Al suo posto `brushGradientStops`, che ricava le
+fermate del gradiente da `brushWeight` — così la forma del pennello resta **una
+sola**, definita in un punto solo, e non due che col tempo divergono.
+
+### 3 · Vedere cosa si sta clonando
+
+Due cerchi **della stessa misura**, disegnati sul velo sopra il foglio:
+
+· quello **viola** segue il puntatore e mostra dentro **i pixel veri** che stanno
+  per essere copiati;
+· quello **verde** sta sulla sorgente e mostra l'area esatta da cui vengono;
+· una linea tratteggiata li unisce, e rende visibile lo scarto — che governa
+  tutto e altrimenti resta invisibile.
+
+Alla sorgente un cerchio a grandezza reale e non un crocino, come chiesto: il
+crocino dice *dove*, il cerchio dice **quanto**.
+
+L'anteprima si disegna nello spazio dell'oggetto, applicando la vista del foglio
+e poi la matrice dell'immagine: così i cerchi restano incollati alla foto anche
+se è ruotata, scalata o specchiata. Calcolata a mano nello spazio dello schermo
+sarebbe andata fuori posto alla prima foto ruotata.
+
+### 4 · La sorgente che si perdeva alzando il dito
+
+Difetto mio, e preciso: ogni nuovo tratto **ricalcolava lo scarto
+dall'ancoraggio**. Alzato il dito e ripreso altrove, la sorgente saltava indietro
+al punto iniziale. In pratica si poteva fare **una pennellata sola**.
+
+Adesso lo scarto sopravvive fra un tratto e l'altro — in Photoshop la chiamano
+*allineato* ed è normalmente accesa — e c'è l'interruttore per spegnerla, che
+serve davvero quando si vuole ripetere lo stesso elemento più volte partendo
+sempre dallo stesso punto.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **543/543** (18 nuovi) · contratto plugin
+11/11 · coerenza roadmap · budget rispettati · `npm run staging` verde su tutte e
+sei le suite.
+
 ## ✅ RELEASE 2026.07.26-20 — il timbro che non si poteva usare, le maschere, il blocco
 
 Segnalazione di Marco, netta: **«Ho provato il timbro clone, ma è inutilizzabile

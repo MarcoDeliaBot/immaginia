@@ -11,6 +11,10 @@ const legacy = read("docs/immaginia-roadmap.html");
 const progressi = read("docs/progressi.html");
 const e2e = read("e2e/test-roadmap.mjs");
 const audit = read("docs/AUDIT-ROADMAP-2026-07-24.md");
+// ANALISI: entra nel gate dal 26/7. E il documento che dice al futuro quali
+// funzioni esistono gia: se resta indietro, la prossima analisi ripropone cose
+// fatte.
+const analisi = read("docs/ANALISI-CONCORRENZA-2026-07.md");
 const changelog = read("src/lib/changelog.ts");
 const changelogPage = read("src/app/(marketing)/changelog/page.tsx");
 
@@ -104,7 +108,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-20") &&
+  roadmap.includes("RELEASE 2026.07.26-21") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -220,7 +224,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-20") &&
+  roadmap.includes("RELEASE 2026.07.26-21") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -241,7 +245,7 @@ check(
 // ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
 // è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
 check(
-  roadmap.includes("RELEASE 2026.07.26-20") &&
+  roadmap.includes("RELEASE 2026.07.26-21") &&
     continua.includes("RELEASE 2026.07.26-20") &&
     continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
     stato.includes("Il timbro si usa, finalmente") &&
@@ -259,6 +263,21 @@ check(
     publicPage.includes("Maschere sui livelli") &&
     publicPage.includes("Creazione in blocco da un foglio di calcolo"),
   "B1 e B2 risultano chiusi e fuori dalla coda pubblica",
+);
+
+// Release 21 (26/7). Il timbro rifatto dopo la seconda prova di Marco. Il pezzo
+// che DEVE stare scritto ovunque e uno solo: che il ritocco non tocca piu la
+// foto originale. E la promessa su cui si basa la fiducia nello strumento —
+// se un giorno tornasse distruttivo senza che nessuno se ne accorga, questa
+// riga in tre documenti sarebbe una bugia scritta.
+check(
+  roadmap.includes("RELEASE 2026.07.26-21") &&
+    continua.includes("Il ritocco va su un livello suo") &&
+    stato.includes("La foto non si tocca piu") &&
+    changelog.includes("livello separato che puoi nascondere") &&
+    publicPage.includes("non modifica piu' la tua foto") &&
+    analisi.includes("**non distruttivo**"),
+  "il timbro non distruttivo e registrato ovunque",
 );
 
 console.log(

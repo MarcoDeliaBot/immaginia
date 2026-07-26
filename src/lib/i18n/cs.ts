@@ -1657,4 +1657,11 @@ export const cs: Record<TranslationKey, string> = {
   "bulk.failed": "Something went wrong while generating. The project was not touched.",
   "bulk.limit": "The file has {rows} rows: {max} at a time, at most.",
   "rail.bulk": "Bulk",
+  "stamp.layer": "The retouch goes on its own layer",
+  "stamp.layer.hint": "The photo underneath is never touched: hide the retouch, fade it, or throw it away whenever you like.",
+  "stamp.layer.opacity": "How much the retouch shows",
+  "stamp.layer.clear": "Throw away the retouch",
+  "stamp.aligned": "Keep the same distance between source and brush",
+  "stamp.aligned.hint": "On: lift your finger and start again wherever you like, the source follows. Off: every stroke starts from the point you picked — useful for repeating the same thing several times.",
+  "stamp.preview": "The green circle is what you are taking, the violet one is where it goes.",
 };

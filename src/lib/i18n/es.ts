@@ -1657,4 +1657,11 @@ export const es: Record<TranslationKey, string> = {
   "bulk.failed": "Algo salió mal durante la generación. El proyecto no se ha tocado.",
   "bulk.limit": "El archivo tiene {rows} filas: se hacen {max} por vez, como máximo.",
   "rail.bulk": "En bloque",
+  "stamp.layer": "El retoque va en una capa propia",
+  "stamp.layer.hint": "La foto de debajo no se toca nunca: el retoque puedes ocultarlo, atenuarlo o tirarlo cuando quieras.",
+  "stamp.layer.opacity": "Cuánto se ve el retoque",
+  "stamp.layer.clear": "Tirar el retoque",
+  "stamp.aligned": "Mantener la misma distancia entre origen y pincel",
+  "stamp.aligned.hint": "Activado: levantas el dedo y sigues donde quieras, el origen te acompaña. Desactivado: cada trazo parte del punto elegido, útil para repetir lo mismo varias veces.",
+  "stamp.preview": "El círculo verde es lo que estás tomando; el violeta, adónde va.",
 };

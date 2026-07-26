@@ -7,6 +7,14 @@
 // pennello compaiono i pixel presi da lì. Serve a togliere un lampione da una
 // foto, allungare un muro, coprire una data su un manifesto.
 //
+// ── COSA E' CAMBIATO DOPO LA PROVA DI MARCO (26/7) ──
+// Il ritocco non riscrive piu' la foto: va su un livello suo, che da qui si
+// schiarisce e si butta. L'anteprima segue il puntatore anche senza premere —
+// due cerchi della stessa misura, uno su quello che si prende e uno su dove
+// finisce — e lo scarto fra sorgente e pennello sopravvive quando si alza il
+// dito. Il perche' di ognuna sta nei moduli: `retouch-layer.ts` e
+// `clone-stamp.ts`.
+//
 // ── LA SCELTA DI INTERFACCIA CHE CONTA ──
 // In Photoshop la sorgente si prende con **Alt+clic**, e ogni anno migliaia di
 // persone non riescono a usare il timbro perché nessuno gliel'ha detto. Qui
@@ -18,7 +26,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { fabric } from "fabric";
-import { Crosshair, Stamp } from "lucide-react";
+import { Crosshair, Stamp, Trash2, Link2 } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -45,6 +53,10 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
   // al secondo, e un re-render per ognuno sarebbe uno spreco visibile.
   const painting = useRef(false);
   const attivo = activeTool === "clone-stamp";
+  // Si rilegge a ogni ridisegno: dopo il primo tratto il livello esiste, e i
+  // comandi che lo riguardano devono comparire da soli.
+  const ritocco = editor?.getRetouchState() ?? { presente: false, opacity: 1 };
+  const allineato = editor?.getStampAligned() ?? true;
 
   const onDown = useCallback(
     (event: fabric.IEvent) => {
@@ -76,9 +88,16 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
 
   const onMove = useCallback(
     (event: fabric.IEvent) => {
-      if (!editor || !painting.current) return;
+      if (!editor) return;
+      const point = editor.canvas.getPointer(event.e as MouseEvent);
+      if (!painting.current) {
+        // Anteprima anche col dito alzato: e' il momento in cui serve di piu',
+        // perche' e' quando si decide dove mettere il pennello.
+        editor.previewStamp(point, radius);
+        return;
+      }
       editor.moveStamp({
-        point: editor.canvas.getPointer(event.e as MouseEvent),
+        point,
         radius,
         hardness: hardness / 100,
         flow: flow / 100,
@@ -86,6 +105,10 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     },
     [editor, radius, hardness, flow],
   );
+
+  const onOut = useCallback(() => {
+    if (!painting.current) editor?.hideStampPreview();
+  }, [editor]);
 
   const onUp = useCallback(() => {
     if (!editor || !painting.current) return;
@@ -102,11 +125,16 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     canvas.on("mouse:down", onDown);
     canvas.on("mouse:move", onMove);
     canvas.on("mouse:up", onUp);
+    canvas.on("mouse:out", onOut);
     return () => {
       editor?.setPixelToolActive(false);
       canvas.off("mouse:down", onDown);
       canvas.off("mouse:move", onMove);
       canvas.off("mouse:up", onUp);
+      canvas.off("mouse:out", onOut);
+      // I due cerchi non devono restare disegnati sul foglio dopo la chiusura:
+      // sarebbero un residuo che nessun comando spiega.
+      editor?.endStampSession();
       // Un tratto interrotto dalla chiusura del pannello va comunque chiuso,
       // o resterebbe a metà: dipinto in memoria e mai scritto sull'immagine.
       if (painting.current) {
@@ -114,7 +142,7 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         editor?.endStamp();
       }
     };
-  }, [editor, attivo, onDown, onMove, onUp]);
+  }, [editor, attivo, onDown, onMove, onUp, onOut]);
 
   return (
     <aside
@@ -160,6 +188,26 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           </span>
         </button>
 
+        <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
+          <input
+            type="checkbox"
+            checked={allineato}
+            data-testid="stamp-aligned"
+            onChange={(event) => editor?.setStampAligned(event.target.checked)}
+            className="mt-1 size-5 shrink-0 accent-primary"
+          />
+          <span className="text-[14px] leading-6 text-slate-700">
+            <b>{t("stamp.aligned")}</b>
+            <br />
+            {t("stamp.aligned.hint")}
+          </span>
+        </label>
+
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+          <Link2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          {t("stamp.preview")}
+        </p>
+
         <SliderField
           label={t("stamp.size")}
           value={radius}
@@ -198,6 +246,34 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
           <Stamp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           {t("stamp.undo")}
         </p>
+
+        {ritocco.presente && (
+          <section
+            data-testid="stamp-retouch"
+            className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-3"
+          >
+            <p className="text-[14.5px] font-semibold text-slate-800">{t("stamp.layer")}</p>
+            <p className="text-[13.5px] leading-6 text-slate-600">{t("stamp.layer.hint")}</p>
+            <SliderField
+              label={t("stamp.layer.opacity")}
+              value={Math.round(ritocco.opacity * 100)}
+              min={0}
+              max={100}
+              suffix="%"
+              testid="stamp-retouch-opacity"
+              onChange={(value) => editor?.setRetouchOpacity(value / 100)}
+            />
+            <button
+              type="button"
+              data-testid="stamp-retouch-clear"
+              onClick={() => editor?.clearRetouch()}
+              className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-[14px] text-slate-600 transition hover:border-destructive/40 hover:text-destructive"
+            >
+              <Trash2 className="size-4" aria-hidden="true" />
+              {t("stamp.layer.clear")}
+            </button>
+          </section>
+        )}
 
         {nota && (
           <p
