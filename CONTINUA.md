@@ -80,6 +80,21 @@ Due errori miei, che contano più del refuso SQL:
 · La prova di invio ora **spiega** questi casi: certificato non valido, nome
   inesistente, porta chiusa, credenziali rifiutate.
 
+### Confermato in produzione (26/7, schermate di Marco)
+
+· «Esegui la migrazione» → **37 tabelle**, `app_setting` inclusa.
+· Salvataggio SMTP con `mail.immaginia.com:465` → riuscito, e la
+  configurazione risulta «impostata da qui»: la rilettura funziona.
+· «Invia prova» → `self-signed certificate`, con la diagnosi del certificato
+  Plesk allegata al messaggio. È il comportamento voluto: il problema che
+  resta è **fuori** dall'applicazione, e viene detto con parole invece che
+  con un errore in inglese.
+
+**Resta a Marco:** generare il Let's Encrypt in Plesk includendo il
+sottodominio `mail`, e assegnarlo al server di posta in «Strumenti e
+impostazioni → Certificati SSL/TLS → Certificato per la protezione della
+posta». Poi ripetere «Invia prova».
+
 ## ✅ RELEASE 2026.07.26-17 — generatore, critica, email e sesto split
 
 Marco: «procedi fino a portare al completamento i punti da 1 a 8» — la coda
