@@ -37,6 +37,11 @@ import { useI18n } from "@/lib/i18n";
 interface EditorProps {
   initialData: ResponseType["data"];
   demo?: boolean;
+  /**
+   * Strumento da aprire all'avvio, da `?strumento=` (27/7). Lo valida chi legge
+   * la URL — qui arriva già filtrato o `null`. Vedi `editor-tool-link.ts`.
+   */
+  initialTool?: ActiveTool | null;
 };
 
 // ── ANTI-"Save failed" (18/7): le immagini incollate come data: URL giganti
@@ -73,7 +78,7 @@ const shrinkDataUrl = (src: string): Promise<string> =>
     img.src = src;
   });
 
-export const Editor = ({ initialData, demo }: EditorProps) => {
+export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const { t } = useI18n();
   const { mutate } = useUpdateProject(initialData.id);
 
@@ -196,6 +201,22 @@ export const Editor = ({ initialData, demo }: EditorProps) => {
 
     setActiveTool(tool);
   }, [activeTool, editor]);
+
+  // ── Strumento richiesto dalla URL (27/7, `?strumento=`) ──────────────────
+  // Passa da `onChangeActiveTool`, non da `setActiveTool`: è la stessa strada
+  // del clic, quindi la modalità disegno si accende come deve invece di
+  // mostrare un pannello su un foglio che non disegna.
+  //
+  // Aspetta che `editor` esista — prima di allora quella strada non potrebbe
+  // accendere niente — e si disarma dopo il primo colpo: `onChangeActiveTool`
+  // cambia identità a ogni cambio di strumento, e senza il fermo l'effetto
+  // riaprirebbe il pannello che l'utente ha appena chiuso.
+  const toolFromUrlDone = useRef(false);
+  useEffect(() => {
+    if (toolFromUrlDone.current || !initialTool || !editor) return;
+    toolFromUrlDone.current = true;
+    onChangeActiveTool(initialTool);
+  }, [editor, initialTool, onChangeActiveTool]);
 
   // ── Scorciatoie da tastiera per strumenti/pannelli (Marco 19/7) ──────────
   // Le combinazioni con Ctrl (annulla, copia, ordine livelli…) vivono in

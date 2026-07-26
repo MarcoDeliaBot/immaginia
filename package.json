@@ -77,6 +77,7 @@
     "test:e2e:diagram": "node e2e/test-diagram.mjs",
     "test:e2e:attivita": "node e2e/test-attivita.mjs",
     "test:e2e:changelog": "node e2e/test-changelog.mjs",
+    "test:e2e:tool-pages": "node e2e/test-tool-pages.mjs",
     "migrate:thumbnails": "node scripts/migrate-thumbnails.mjs"
   },
   "dependencies": {

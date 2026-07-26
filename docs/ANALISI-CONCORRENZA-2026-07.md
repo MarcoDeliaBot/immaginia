@@ -73,13 +73,23 @@ Metà del lavoro è già fatta, e nessuna analisi di mercato te lo dice.
 | Traduzione dei contenuti | ✅ |
 | Ridimensiona in un altro formato | ✅ |
 | Import PSD / SVG / PDF | ✅ |
-| Brand kit · Cronologia versioni | ✅ |
+| Cronologia versioni | ✅ |
+| **Brand kit** (logo, colori, caratteri, contatti riusabili) | ⬜ **NO — spunta sbagliata, corretta il 27/7** |
 | Revisione e approvazioni con ruoli | ✅ bacheca Kanban |
 | QR e codici a barre · Collage · Diagrammi | ✅ |
 | Export PNG / JPG / PDF / **SVG** | ✅ |
 | Ombre, curve/livelli, effetto liquify | ✅ |
 | Multipagina · App installabile · Offline minimo | ✅ |
 | 32 lingue di interfaccia | ✅ |
+
+> **Correzione del 27/7 — una spunta era falsa.** «Brand kit» stava in questa
+> tabella con la ✅ accanto a «Cronologia versioni», e non esiste: nessun codice,
+> nessuna chiave di traduzione, niente. Trovata cercandola nel repository invece
+> di fidarsi della riga. Questo documento serve a dire al futuro quali funzioni
+> esistono già: **una spunta sbagliata qui è peggio di una riga mancante**, perché
+> fa cancellare dalla coda un lavoro che nessuno ha fatto. E la richiesta del
+> 27/7 di Marco («Per il tuo brand»: template che usano logo, colori, caratteri e
+> contatti) lo dà per esistente — quindi va costruito prima, non dopo.
 
 **E su privacy siamo davanti a tutti.** Rimozione sfondo, OCR e trascrizione
 girano **nel browser**. Canva, Adobe Express e VistaCreate mandano tutto a un

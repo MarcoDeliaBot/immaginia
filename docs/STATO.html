@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-24</title>
+  <title>Immaginia · Stato 2026.07.27-25</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -15,8 +15,17 @@
     .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 5px 22px rgba(35,20,60,.04)}
     .card h3{font-size:17px;margin-bottom:7px}.card p{color:var(--muted);margin:0}
-    .ok{border-left:5px solid var(--green)}.wait{border-left:5px solid var(--amber)}.key{border-left:5px solid var(--red)}
-    .tag{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}.tag.ok{color:var(--green);background:var(--green-bg);border:0}.tag.wait{color:var(--amber);background:var(--amber-bg);border:0}.tag.key{color:var(--red);background:var(--red-bg);border:0}
+    /* DIFETTO CORRETTO IL 27/7 — venti schede erano scolorite. L'HTML usava
+       `warn` (20 volte) mentre il CSS conosceva solo `wait` (4): tutte le schede
+       ambra si vedevano come schede neutre, e le loro etichette come testo in
+       grassetto senza pillola. Su una pagina che esiste per dare lo stato "a
+       colpo d'occhio", tutto verde e nessun ambra è una pagina che mente.
+       Nessun errore da nessuna parte: il CSS ignora in silenzio una classe che
+       non conosce. Adesso l'ambra risponde a entrambi i nomi, che hanno due
+       letture legittime: `warn` = difetto trovato (e corretto), `wait` = in
+       attesa di qualcosa. */
+    .ok{border-left:5px solid var(--green)}.wait,.warn{border-left:5px solid var(--amber)}.key{border-left:5px solid var(--red)}
+    .tag{display:inline-block;padding:4px 9px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}.tag.ok{color:var(--green);background:var(--green-bg);border:0}.tag.wait,.tag.warn{color:var(--amber);background:var(--amber-bg);border:0}.tag.key{color:var(--red);background:var(--red-bg);border:0}
     table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}th{background:#f1edf8}tr:last-child td{border:0}.score{font-weight:800;color:var(--violet)}
     ol{margin:0;padding-left:22px}.queue li{padding:5px 0}.links a{color:var(--violet);font-weight:650}.note{padding:16px 18px;border-radius:14px;background:#eee8fb;color:#35275c}
     @media(max-width:720px){main{width:min(100% - 20px,1120px);padding-top:10px}.grid{grid-template-columns:1fr}header{padding:22px}table{font-size:13px}th,td{padding:9px}}
@@ -25,13 +34,23 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-24 · aggiornata 26 luglio 2026</p>
-    <h1>Neon a quota esaurita: prima misurare, poi tagliare</h1>
-    <p class="lead">Cinque gigabyte di trasferimento esauriti, compute a rischio sospensione. La misura ha risposto subito: <b>cinque pagine pubbliche interrogavano il database a ogni singola visita</b>, e le immagini dei disegni viaggiavano per intero dentro il JSON del progetto a ogni apertura e a ogni salvataggio. Adesso le immagini stanno in archivio e le letture pubbliche scoperte sono <b>zero</b>.</p>
+    <p class="meta">ROADMAP 2026.07.27-25 · aggiornata 27 luglio 2026</p>
+    <h1>Gli strumenti hanno una porta d&apos;ingresso</h1>
+    <p class="lead">Collage e diagrammi esistevano da giorni, ma per usarli bisognava creare un progetto e indovinare quale dei ventiquattro pannelli aprire. Ora hanno una pagina loro, e il pulsante apre l&apos;editor <b>col pannello già aperto</b>, senza account. Nel farlo sono usciti due difetti che valgono più delle pagine: lo <b>Studio Video era fuori dai motori di ricerca — e fuori dal gate che avrebbe dovuto accorgersene</b>, e venti schede di questa pagina erano scolorite.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">NUOVO · PORTE</span><h3>Tre pagine, un pulsante che entra</h3><p><code>/collage</code>, <code>/diagrammi</code>, <code>/sottotitoli</code>. Il collage sta dentro «Cornici»: nessuno lo andrebbe a cercare li&apos;. Adesso il pulsante apre l&apos;editor col pannello aperto, sulla demo — l&apos;unica superficie che funziona senza account.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · LINK</span><h3>L&apos;elenco viene dal manifesto</h3><p><code>?strumento=&lt;id&gt;</code>. Non e&apos; una lista scritta a mano: uno strumento nuovo entra o resta fuori da solo, senza che nessuno se ne ricordi.</p></article>
+    <article class="card warn"><span class="tag warn">EVITATO</span><h3>Un link rotto che non da&apos; errore</h3><p>Timbro, bacchetta, riempimento: l&apos;editor li richiude nello stesso fotogramma in cui si aprono, perche&apos; senza selezione non hanno su cosa lavorare. Un link a quegli strumenti aprirebbe un pannello che sparisce — la famiglia di difetti che qui e&apos; costata tre consegne. Restano fuori per costruzione.</p></article>
+    <article class="card key"><span class="tag key">DIFETTO · SEO</span><h3>Lo Studio Video era invisibile</h3><p>Nessun titolo, nessuna descrizione, nessun canonical — quindi dichiarava la home come originale, che equivale a chiedere di non essere indicizzata — e nessuna riga in sitemap. Una superficie intera del prodotto, fuori dai motori.</p></article>
+    <article class="card key"><span class="tag key">PERCHÉ È PASSATO</span><h3>Il gate guarda solo dove lo punti</h3><p>L&apos;audit SEO <b>legge la sitemap</b>. <code>/video</code> non c&apos;era, quindi non l&apos;ha mai controllata: ha continuato a riportare 26/26 verdi con una pagina intera fuori. L&apos;elenco a cui si punta un gate va riletto insieme al gate. E adesso <code>test:seo</code> gira in CI, non solo su richiesta.</p></article>
+    <article class="card warn"><span class="tag warn">DIFETTO · QUESTA PAGINA</span><h3>Venti schede scolorite</h3><p>L&apos;HTML usava <code>warn</code> venti volte, il CSS conosceva solo <code>wait</code>. Tutte le schede ambra si vedevano come neutre. Su una pagina che esiste per dare lo stato <b>a colpo d&apos;occhio</b>, tutto verde e nessun ambra e&apos; una pagina che mente. Il CSS ignora in silenzio una classe che non conosce: nessun errore, da nessuna parte.</p></article>
+    <article class="card warn"><span class="tag warn">CORRETTO · CODA</span><h3>Prometteva il passato</h3><p>Quattro voci in «in programma» sulla roadmap pubblica erano gia&apos; live: Bacheca, sottotitoli, strumenti pro in stile Adobe, Quest V2. Una riga che resta aperta dopo che il lavoro e&apos; fatto vale come una bugia.</p></article>
+    <article class="card warn"><span class="tag warn">DIFETTO · VERIFICA</span><h3>Staging non partiva due volte di fila</h3><p>Alla seconda esecuzione diceva «c&apos;e&apos; un altro server acceso» — ed era il suo. Su Windows il server parte dentro <code>cmd.exe</code>, e chiudere il figlio non chiude il nipote che tiene la porta. Il comando che e&apos; <b>la</b> verifica canonica era usabile una volta per riavvio.</p></article>
+    <article class="card warn"><span class="tag warn">DIFETTO · SPUNTA FALSA</span><h3>Il Brand Kit non esiste</h3><p>L&apos;analisi della concorrenza lo dava fatto. Nessun codice, nessuna traduzione: niente. Quel documento dice al futuro quali funzioni esistono gia&apos;, quindi una spunta sbagliata li&apos; fa <b>cancellare dalla coda un lavoro che nessuno ha fatto</b>. Trovata cercandola nel repository invece di fidarsi della riga.</p></article>
+    <article class="card ok"><span class="tag ok">PROVA · 47</span><h3>Segue il pulsante fino in fondo</h3><p>Non controlla che la pagina risponda 200: entra nell&apos;editor e guarda che il pannello richiesto sia <b>aperto sul foglio vivo</b>. Un 200 sarebbe stato verde anche con un pulsante che non apre niente — l&apos;errore del timbro clone, che non si ripaga due volte.</p></article>
     <article class="card ok"><span class="tag ok">MISURA</span><h3>Il traffico e&apos; peso per letture</h3><p>La misura NON interroga il database: consumerebbe altro traffico proprio mentre e&apos; esaurito, e il peso delle righe non dice quante volte vengono lette. Le letture stanno nel codice, ed e&apos; li&apos; che si guarda.</p></article>
     <article class="card warn"><span class="tag warn">TROVATO</span><h3>Cinque pagine pubbliche scoperte</h3><p>Scheda design, profili, le loro immagini di anteprima, le miniature dei modelli: una lettura per ogni visitatore, ogni crawler, ogni link incollato su WhatsApp. Sono le voci che crescono da sole mentre si dorme.</p></article>
     <article class="card ok"><span class="tag ok">IMMAGINI FUORI</span><h3>Il JSON non porta piu&apos; le foto</h3><p>Un ritocco da 300 kB su un progetto aperto venti volte sono sei megabyte invisibili. Ora vanno in archivio e resta il link. Il nome del file deriva dal CONTENUTO: la stessa foto in duecento pagine diventa un file solo.</p></article>
@@ -158,20 +177,20 @@
   </div>
 
   <h2>Cosa posso fare autonomamente</h2>
+  <p class="note"><b>Coda riscritta il 27/7.</b> La precedente elencava dodici voci di cui <b>sette erano già consegnate</b> (quinto split, team/Kanban, sottotitoli, Capacitor, diagrammi, attestati, generatore): una coda che ripropone il lavoro fatto non è una coda, è rumore. In cima adesso c&apos;è il <b>Creative Cockpit</b> chiesto da Marco il 27/7.</p>
   <div class="card">
     <ol class="queue">
-      <li>Quinto split (<code>use-editor</code> 3.095) e altra riduzione dei 265 <code>as any</code>.</li>
+      <li><b>Creative Cockpit — Dashboard riprogettata</b> (Marco, 27/7). Nell&apos;ordine dato da lui: <b>1)</b> testata «Riprendi da dove avevi lasciato» + tre percorsi di creazione (AI / template / vuoto) al posto del blocco viola; <b>2)</b> template sopra Quest e gamification compressa in una scheda; <b>3)</b> card, filtri, azioni rapide, sidebar espandibile; <b>4)</b> «Da completare», campagne multi-formato, controllo qualità e barra comandi Ctrl+K.</li>
+      <li>Controllo qualità del progetto (margini, contrasto, font piccoli, risoluzione, CTA) con correzione automatica — il pezzo del Cockpit con più valore e più lavoro.</li>
+      <li>Barra comandi universale Ctrl+K: cerca ed <b>esegue</b> («crea una storia Instagram», «duplica Verde piante»).</li>
+      <li>Pacchetti campagna: un contenitore che genera post, storia, locandina, copertina e carosello coordinati.</li>
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>
-      <li>Attestati condivisibili come immagine e pagina profilo dei traguardi.</li>
       <li>Collegamento dell’adapter Redis/VPS del rate-limit (codice già pronto).</li>
-      <li>Editoriale completo, arabo/RTL e lingue CJK.</li>
-      <li>Team, Kanban professionale, revisione e approvazioni.</li>
-      <li>Sottotitoli Video temporizzati, SRT/VTT e Whisper locale.</li>
-      <li>Preparazione Capacitor, deep-link, icone e checklist store.</li>
-      <li>Portfolio, critica, reputazione e opportunità.</li>
-      <li>Diagrammi intelligenti e strumenti pro in stile Adobe.</li>
-      <li>Voto roadmap, SDK plugin preparatorio e workflow n8n esportabili.</li>
+      <li>Editoriale completo en/it/pt/ru, arabo/RTL e lingue CJK.</li>
+      <li>Voto e moderazione della roadmap, ciclo ticket→rilascio.</li>
+      <li>SDK plugin interno, permessi e sandbox preparatoria.</li>
+      <li>Workflow n8n esportabili e monitoraggio delle release.</li>
     </ol>
   </div>
 

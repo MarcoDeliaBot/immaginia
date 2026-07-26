@@ -323,6 +323,53 @@ check(
   "la verifica delle licenze e i due nomi cambiati restano scritti",
 );
 
+// Release 25 (27/7). Due cose devono restare scritte, e per ragioni diverse.
+// La prima: `/video` era fuori dalla sitemap, e l'audit SEO legge PROPRIO la
+// sitemap — quindi riportava 26/26 verdi con una pagina intera invisibile. Se
+// quella riga sparisse dalla sitemap, il gate tornerebbe cieco esattamente
+// com'era, e senza dirlo. La seconda: le pagine-strumento non valgono niente se
+// il pulsante non entra nello strumento, ed è l'unico test che lo verifica.
+check(
+  read("src/app/sitemap.ts").includes("/video") &&
+    existsSync(resolve(root, "src/app/video/layout.tsx")) &&
+    read(".github/workflows/quality.yml").includes("npm run test:seo"),
+  "lo Studio Video è in sitemap, ha i suoi metadati, e l'audit SEO gira in CI",
+);
+check(
+  existsSync(resolve(root, "e2e/test-tool-pages.mjs")) &&
+    read("package.json").includes("e2e/test-tool-pages.mjs") &&
+    read("scripts/staging.mjs").includes("test:e2e:tool-pages") &&
+    ["/collage", "/diagrammi", "/sottotitoli"].every((path) =>
+      read("src/app/sitemap.ts").includes(path),
+    ) &&
+    roadmap.includes("RELEASE 2026.07.27-25") &&
+    continua.includes("gli strumenti hanno una porta d'ingresso") &&
+    stato.includes("Tre pagine, un pulsante che entra") &&
+    publicPage.includes("apre l'editor con lo strumento GIA' APERTO"),
+  "le pagine-strumento sono registrate ovunque e hanno la prova che entra nell'editor",
+);
+// Il filtro degli strumenti collegabili non è un dettaglio: senza, un link a uno
+// strumento che pretende una selezione aprirebbe un pannello che si richiude nel
+// fotogramma dopo — un link rotto che non dà alcun errore.
+check(
+  existsSync(resolve(root, "src/features/editor/plugins/editor-tool-link.ts")) &&
+    existsSync(resolve(root, "tests/editor-tool-link.test.ts")) &&
+    roadmap.includes("Gli strumenti che pretendono una selezione restano fuori"),
+  "il deep-link esclude per costruzione gli strumenti che dipendono dalla selezione",
+);
+// La richiesta del 27/7 di Marco: se sparisse dalla roadmap, il blocco 1 della
+// coda perderebbe la sua specifica e resterebbe un titolo.
+check(
+  roadmap.includes("«CREATIVE COCKPIT»") &&
+    roadmap.includes(
+      "Deve suggerirgli la cosa migliore da fare adesso",
+    ) &&
+    continua.includes("Creative Cockpit") &&
+    stato.includes("Creative Cockpit") &&
+    publicPage.includes("Creative Cockpit"),
+  "la richiesta «Creative Cockpit» del 27/7 è registrata con la sua specifica",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

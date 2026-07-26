@@ -7,8 +7,8 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-24";
-const UPDATED_AT = "26 luglio 2026";
+const ROADMAP_VERSION = "2026.07.27-25";
+const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -45,6 +45,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-25
+  "Collage, diagrammi e sottotitoli hanno una pagina tutta loro, e il pulsante apre l'editor con lo strumento GIA' APERTO. Prima il collage era dentro il pannello «Cornici»: c'era, ma bisognava sapere dove guardare",
+  "Si prova senza registrarsi: quel pulsante porta alla demo, non alla pagina di iscrizione",
+  "Il montaggio video adesso si trova nei motori di ricerca: era l'unica parte del sito senza titolo ne' descrizione, e nemmeno dichiarata nella mappa del sito. Chi lo cercava non lo trovava",
+  "Le pagine degli strumenti dicono in chiaro anche quello che NON fanno, prima che tu ci perda tempo",
   // Release 2026.07.26-24
   "Le immagini che incolli, i ritocchi del timbro e le grafiche create in blocco non vengono piu' salvate dentro il progetto: vanno in archivio e nel progetto resta il collegamento. I progetti pesanti si aprono e si salvano molto piu' in fretta",
   "La stessa foto usata in duecento grafiche create in blocco adesso viene salvata una volta sola",
@@ -168,6 +173,14 @@ const delivered = [
 ];
 
 const autonomous = [
+  // In cima dal 27/7: la Dashboard riprogettata chiesta da Marco. Sta qui e non
+  // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
+  // né dati maturati nel tempo.
+  "La schermata iniziale riprogettata: l'ultimo progetto in evidenza con «riprendi da dove avevi lasciato», tre percorsi chiari per cominciare, e la gamification ridotta a una scheda invece di mezza pagina",
+  "Una sezione «da completare» che dice cosa manca: un progetto pubblico senza la versione Storia, tre progetti senza titolo, un numero di telefono troppo vicino al bordo",
+  "Schede dei progetti con anteprima piu' grande, titolo modificabile sul posto e le azioni frequenti sotto il mouse invece che dentro un menu",
+  "Barra laterale che si apre con le parole accanto alle icone, invece di chiedere di ricordarsele",
+  "Filtri raccolti in due menu — filtra e ordina — al posto di dieci pulsanti in fila",
   // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
   // quali e' open source: si guardano, non si copiano).
   "Libreria di maschere pronte: croce, anello, arco, cuore — si clicca invece di disegnarle",
@@ -203,7 +216,24 @@ const active = [
   "Calendario editoriale: possiamo darti calendario ed esportazione, ma la pubblicazione automatica sui social dipende dalle approvazioni delle piattaforme e non possiamo garantirla",
 ];
 
+// ⚠️ RIPULITA IL 27/7. Quattro voci qui dentro erano GIÀ LIVE e comparivano
+// anche fra le cose fatte poche righe sopra: Bacheca/Kanban, sottotitoli video,
+// strumenti pro in stile Adobe e Quest V2. Promettere come futuro quello che si
+// è già consegnato è il modo più veloce per far sembrare finta tutta la pagina.
+// Prima di aggiungere una voce qui, cercarla in `delivered`.
 const planned = [
+  {
+    title: "Creative Cockpit: la Dashboard riprogettata",
+    text: "La schermata iniziale non deve mostrare tutto quello che hai fatto: deve suggerirti la cosa migliore da fare adesso. In arrivo: «riprendi da dove avevi lasciato» con l'ultimo progetto in evidenza, tre percorsi chiari per cominciare (AI, template, foglio vuoto), una sezione «da completare» che ti dice cosa manca, e una barra comandi con Ctrl+K che non cerca soltanto ma esegue.",
+  },
+  {
+    title: "Controllo qualità del progetto",
+    text: "Prima di esportare: testo troppo vicino al margine, contrasto insufficiente, caratteri troppo piccoli, immagini a bassa risoluzione, formato non adatto al canale scelto. Con un pulsante che corregge quello che si può correggere da solo.",
+  },
+  {
+    title: "Pacchetti campagna",
+    text: "Invece di creare sei file separati e scollegati: descrivi l'iniziativa una volta e ottieni post, storia, locandina, copertina e carosello coordinati, raccolti in una scheda sola nella Dashboard.",
+  },
   {
     title: "App negli store (iOS/Android)",
     text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",
@@ -213,8 +243,8 @@ const planned = [
     text: "Dopo dati beta sufficienti: segnali visuali del progetto, affinità personale e guardrail di varietà, sempre versionati e confrontabili col replay.",
   },
   {
-    title: "Quest V2: challenge e attestati",
-    text: "Sfide periodiche, premi utili, notifiche sobrie e attestati verificabili legati a creazione, apprendimento e lavoro reale.",
+    title: "Ricompense che si sentono",
+    text: "Quest dà XP, livelli e attestati verificabili, ed è già attivo. Quello che manca è il premio concreto: pacchetti di template sbloccati, elementi nuovi, un badge pubblico verificato. Senza una ricompensa percepibile gli XP restano decorativi, e tanto vale dirlo.",
   },
   {
     title: "Arabo, cinese, giapponese e coreano",
@@ -229,20 +259,8 @@ const planned = [
     text: "Primo prototipo già attivo (vedi «Richiesto dai nostri utenti»): promuoviamo i ticket più utili sulla roadmap pubblica. Prossimo passo: voto e regole di moderazione.",
   },
   {
-    title: "Pipeline visuale di approvazione",
-    text: "Kanban semplice per Bozza, Lavorazione, Revisione e Approvato, collegato alla collaborazione.",
-  },
-  {
-    title: "Sottotitoli video",
-    text: "Traccia temporizzata, modifica manuale, esportazione impressa nel video e generazione automatica successiva.",
-  },
-  {
     title: "Modifica in tempo reale con più persone",
     text: "Aprendo lo stesso progetto in due, vedrai chi è collegato e cosa sta facendo, con presenza e cursori dal vivo come su Google Docs. La collaborazione asincrona (link, ruoli, commenti, versioni) è già attiva; questo è il passo del co-editing in tempo reale.",
-  },
-  {
-    title: "Strumenti pro in stile Adobe",
-    text: "Timbro clone (duplica pezzi di immagine dipingendo), bacchetta magica per selezionare aree simili e strumento cornice per contenitori-maschera in cui trascinare le foto. Alcune parti (mascheratura foto, ritaglio) ci sono già.",
   },
   {
     title: "Portfolio, critica e opportunità",

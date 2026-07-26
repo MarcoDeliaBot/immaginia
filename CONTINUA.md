@@ -1,12 +1,175 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 26 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 27 luglio 2026. Questo file È la memoria del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ---
+
+## ✅ RELEASE 2026.07.27-25 — gli strumenti hanno una porta d'ingresso
+
+Punto **14** della coda del 26/7: pagine dedicate a collage, sottotitoli e
+diagrammi, come si era fatto per il generatore. Nel farlo sono usciti due
+difetti che valgono più delle pagine.
+
+### 1 · Il problema non era la pagina: era come si arriva allo strumento
+
+Collage e diagrammi esistevano da giorni. Per usarli bisognava creare un
+progetto e poi indovinare quale dei ventiquattro pannelli aprire — il collage
+sta dentro «Cornici», che nessuno andrebbe a cercare.
+
+Adesso `/collage`, `/diagrammi` e `/sottotitoli` hanno una pagina loro, e il
+pulsante **apre l'editor col pannello già aperto**. Lo apre sulla **demo**:
+l'unica superficie dell'editor che funziona senza account. Chi cerca «fare un
+collage online» vuole farlo, non registrarsi prima di sapere se gli serve.
+
+### 2 · `?strumento=<id>`, e le tre cose che rendono il link affidabile
+
+`src/features/editor/plugins/editor-tool-link.ts`. Funziona su `/demo` e su
+`/editor/<id>` (serve a chi si registra dalla pagina-strumento e vuole
+ritrovarsi lo stesso pannello, e a un link mandato a un collega).
+
+**a) L'elenco si deriva dal manifesto.** Non è una lista scritta a mano: uno
+strumento nuovo entra o resta fuori da solo, senza che nessuno se ne ricordi.
+
+**b) Gli strumenti che pretendono una selezione restano fuori.** Timbro,
+bacchetta, riempimento, filtro: `onClearSelection` nell'editor li richiude nello
+stesso fotogramma in cui si aprono, perché senza niente selezionato non hanno su
+cosa lavorare. `?strumento=clone-stamp` sarebbe un link rotto **che non dà alcun
+errore** — la famiglia di difetti che qui è già costata tre consegne. Il filtro
+sta nel modulo che legge la URL, non nella pagina che costruisce il link:
+altrimenti la prossima pagina ricomincia da zero.
+
+**c) Passa da `onChangeActiveTool`, non da `setActiveTool`.** È la stessa strada
+del clic, quindi la modalità disegno si accende come deve invece di mostrare un
+pannello su un foglio che non disegna. E l'effetto si disarma dopo il primo
+colpo: `onChangeActiveTool` cambia identità a ogni cambio di strumento, e senza
+il fermo riaprirebbe il pannello che l'utente ha appena chiuso.
+
+Un valore inventato non è un errore: si ignora e l'editor si apre normalmente.
+
+### 3 · Difetto: lo Studio Video era fuori dai motori — e fuori dal gate
+
+`/video` non aveva **niente**. Nessun titolo, nessuna descrizione, nessun
+canonical — quindi dichiarava la home come originale, che equivale a chiedere di
+non essere indicizzata — e **nessuna riga in sitemap**. Una superficie intera
+del prodotto, invisibile.
+
+La parte che serve ricordare non è il difetto: è perché è sopravvissuto
+all'audit. **L'audit SEO del 25/7 legge la sitemap** e controlla le URL che ci
+trova. `/video` non c'era, quindi non l'ha mai guardata, e ha continuato a
+riportare 26/26 verdi. Un gate vede solo dove lo si punta, e **l'elenco a cui lo
+si punta va riletto insieme al gate**: averne uno non basta.
+
+Corretto in tre punti: `src/app/video/layout.tsx` (lo Studio è un client
+component e non può esportare `metadata`, quindi lo fa il layout — stesso schema
+di `/demo` e `/gallery`), la sitemap, e **`test:seo` ora gira in CI** invece che
+solo dentro `npm run staging`, cioè solo su richiesta.
+
+### 4 · Difetto: venti schede di `docs/STATO.html` erano scolorite
+
+L'HTML usava `warn` (20 volte), il CSS conosceva solo `wait` (4). Tutte le
+schede ambra si vedevano come schede neutre, e le loro etichette come testo in
+grassetto senza pillola. Su una pagina che esiste **per dare lo stato a colpo
+d'occhio**, tutto verde e nessun ambra è una pagina che mente. Nessun errore da
+nessuna parte: il CSS ignora in silenzio una classe che non conosce.
+
+### 5 · La coda pubblica prometteva il passato
+
+Quattro voci in «in programma» erano già live: Bacheca/Kanban, sottotitoli
+video, strumenti pro in stile Adobe, Quest V2. Spostate fra le cose fatte.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **568/568** (11 nuovi) · **pagine-strumento
+47/47 in browser** · audit SEO su sitemap allargata · audit runtime 0
+vulnerabilità · contratto plugin · coerenza roadmap · budget rispettati.
+
+`e2e/test-tool-pages.mjs` **segue il pulsante fino dentro l'editor** e guarda
+che il pannello sia aperto sul foglio vivo. Controllare che la pagina rispondesse
+200 avrebbe dato verde anche con un pulsante che non apre niente: è precisamente
+l'errore del timbro clone, e non si ripaga due volte.
+
+### 6 · Difetto: `npm run staging` non si poteva lanciare due volte di fila
+
+Il primo tentativo si è fermato subito: «c'è un altro server acceso su :3000».
+Era il fermo aggiunto nella `-17b`, e ha fatto il suo lavoro. Ma alla seconda
+esecuzione ha ridetto la stessa cosa — e il server acceso, questa volta, era il
+**suo**.
+
+`server.kill()` non basta: su Windows il server parte con `shell: true`, quindi
+il figlio è `cmd.exe` e `kill()` chiude **lui**, non il `next start` che tiene la
+porta. Ogni esecuzione lasciava :3000 occupata, e la successiva veniva fermata
+dal proprio predecessore. Il comando che CLAUDE.md indica come **la** verifica
+canonica era usabile una volta per riavvio.
+
+Ora `stopServer()` usa `taskkill /T /F` su tutto l'albero (il nipote è quello che
+ascolta) e `child.kill()` altrove. Nello stesso giro è andato via il
+`process.exit()` secco, che su Windows tronca stdout e può far morire libuv con
+`Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)`: il codice di uscita che
+arrivava fuori non era quello vero — un verdetto falso proprio nel punto che
+esiste per evitarne uno.
+
+### 7 · Difetto: una spunta falsa nell'analisi della concorrenza
+
+`docs/ANALISI-CONCORRENZA-2026-07.md` dava **Brand Kit** come ✅. Non esiste:
+nessun codice, nessuna chiave di traduzione, niente. L'ho trovata cercandola nel
+repository invece di fidarmi della riga — che è la stessa cosa che ha fatto
+emergere le sei voci già consegnate nella coda.
+
+Quel documento entra nel controllo di coerenza proprio perché **dice al futuro
+quali funzioni esistono già**: una spunta sbagliata lì è peggio di una riga
+mancante, perché fa cancellare dalla coda un lavoro che nessuno ha fatto. E la
+richiesta del 27/7 di Marco («Per il tuo brand»: template che usano logo, colori,
+caratteri e contatti) lo dà per esistente. È entrato in coda come **blocco 5**,
+prerequisito di quel punto.
+
+### Un falso rosso che era mio
+
+`e2e/test-tool-pages.mjs` bocciava la navigazione verso `/video`: aspettava un
+`h1` che **la pagina di partenza aveva già**, quindi tornava subito e i controlli
+guardavano ancora `/sottotitoli`. Corretto con `waitForURL`, e la trappola è
+finita in `CLAUDE.md`: per una navigazione si aspetta la URL, non un selettore
+che potrebbe esistere da entrambe le parti.
+
+### Cosa posso fare autonomamente adesso (coda RISCRITTA al 27/7)
+
+Non allungata: **riscritta**. La coda del 26/7 elencava quattordici voci di cui
+**sei erano già consegnate** dalle release 18-25 — cronologia del generatore,
+inviti senza account, settimo split, timbro/bacchetta/cornici, notifica in-app
+di invito e passaggio di stato, pagine-strumento. Le ho verificate nel codice
+una per una prima di toglierle, non fidandomi delle spunte.
+
+Una coda che ripropone il lavoro fatto non è una coda: è rumore, e chi la legge
+smette di fidarsi anche delle righe giuste.
+
+In cima c'è il **Creative Cockpit** chiesto da Marco il 27/7 (specifica integrale
+in `ROADMAP.md` → «RICHIESTA NUOVA DI MARCO (27/7)»).
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| **1** | **Creative Cockpit**: Dashboard riprogettata, nei quattro interventi nell'ordine dato da Marco | Nessuno: interamente nel repository |
+| 2 | Controllo qualità del progetto con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso |
+| 3 | Barra comandi Ctrl+K che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già |
+| 4 | Pacchetti campagna multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |
+| 5 | Brand Kit — prerequisito del «Per il tuo brand» che Marco dà per esistente | Nessuno |
+| 6 | Ricompense concrete per Quest | Crediti AI e premi esterni sono una decisione commerciale |
+| 7 | Calibrazione MUSA V2 su dati simulati e confronto | La calibrazione vincente richiede dati beta reali |
+| 8 | Azioni di moderazione vere sulla coda antifrode | Le regole definitive sono una scelta di prodotto |
+| 9 | Editoriale en/it/pt/ru; arabo/RTL e CJK | QA madrelingua finale è esterna |
+| 10 | Voto/moderazione roadmap e ciclo ticket→rilascio | Regole editoriali definitive sono una scelta di prodotto |
+| 11 | SDK plugin interno, permessi e sandbox | Marketplace e firma terzi sono una fase successiva |
+| 12 | Workflow n8n esportabili, SEO tecnico, monitoraggio release | Installazione remota/Search Console richiedono accessi tuoi |
+| 13 | Collegamento dell'adapter Redis/VPS del rate-limit | L'attivazione richiede l'infrastruttura |
+| 14 | Animazioni + export GIF/video, mockup di prodotto, penna con curve | Nessuno |
+
+**Serve Marco:** certificato Let's Encrypt per `mail.immaginia.com` in Plesk +
+«proteggi il server di posta» (oggi il TLS è autofirmato e l'invio viene
+rifiutato) · DKIM nella zona ServerPlan · SSH al VPS e Cloudflare per il cutover
+· account Apple/Google e Team ID · licenza dei contenuti pubblici · pagamenti e
+contratti prima di marketplace o ricompense a pagamento.
 
 ## ✅ RELEASE 2026.07.26-24 — dove va il traffico di Neon, e come farlo scendere
 

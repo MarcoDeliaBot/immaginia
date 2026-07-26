@@ -36,8 +36,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/gallery`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
+    // Pagine-strumento: una porta d'ingresso per strumento, perché «collage
+    // online» e «diagramma di flusso» sono ricerche diverse fra loro e diverse
+    // da «programma di grafica». `/video` era assente da questo elenco fino al
+    // 27/7 — e l'audit SEO legge PROPRIO questo elenco, quindi non l'ha mai
+    // controllata: una superficie intera fuori dai motori e fuori dal gate.
     { url: `${SITE}/rimuovi-sfondo`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/genera-immagini`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/collage`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/diagrammi`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/sottotitoli`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${SITE}/video`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE}/demo`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/sign-up`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },

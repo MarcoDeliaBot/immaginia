@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+
+import { ToolLanding } from "@/features/marketing/tool-landing";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// `/diagrammi` (27/7). Come `/collage`: lo strumento c'era, la porta no.
+// I diagrammi sono la ricerca più lontana dal nostro nome — chi cerca «fare un
+// diagramma di flusso online» non sta cercando un programma di grafica — quindi
+// è la pagina che ha più bisogno di esistere per conto suo.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const metadata: Metadata = {
+  title: "Diagrammi di flusso online gratis · Immaginia",
+  description:
+    "Crea diagrammi di flusso e organigrammi online gratis: sei forme, tre tipi di connettore, le linee seguono le caselle quando le sposti. Senza account.",
+  alternates: { canonical: "/diagrammi" },
+  openGraph: {
+    title: "Diagrammi di flusso online gratis · Immaginia",
+    description:
+      "Sposti una casella e la linea la segue. Sistemazione automatica a livelli, tre tipi di connettore. Gratis, senza filigrana.",
+    url: "/diagrammi",
+    type: "website",
+    images: ["/og.png"],
+  },
+};
+
+export default function DiagrammiPage() {
+  return (
+    <ToolLanding
+      current="/diagrammi"
+      testId="tool-diagrammi"
+      h1="Diagrammi di flusso"
+      lead="Caselle e frecce che restano attaccate. Sposti un passaggio e le linee lo seguono; lo cancelli e le frecce che ci arrivavano se ne vanno con lui, invece di restare appese nel vuoto."
+      cta={{
+        href: "/demo?strumento=diagram",
+        label: "Fai un diagramma adesso",
+        note: "Si apre nel browser, senza account.",
+      }}
+      features={[
+        {
+          title: "Le forme che significano qualcosa",
+          text: "Processo, decisione, inizio/fine, dati, documento e database: le sei del linguaggio dei diagrammi di flusso, ognuna con scritto a cosa serve. «Decisione» è un rombo perché ha due uscite, non per bellezza.",
+        },
+        {
+          title: "Tre tipi di connettore",
+          text: "Dritto, squadrato e curvo. Il dritto per uno schema fitto, lo squadrato per una pianta ordinata, il curvo quando le linee si incrociano molto.",
+        },
+        {
+          title: "Il connettore non si stacca per sbaglio",
+          text: "È legato alle due forme, non a due punti sul foglio. Trascinando una casella all'altro capo del disegno la freccia la segue e si ricalcola: non resta indietro puntando dove la casella era.",
+        },
+        {
+          title: "Si sistema da solo",
+          text: "Un comando dispone le caselle a livelli seguendo il verso delle frecce, e le linee che passerebbero sopra una casella la scavalcano. Serve dopo mezz'ora di modifiche, quando lo schema è giusto e il disegno è un groviglio.",
+        },
+        {
+          title: "Etichette sulle frecce, e caselle allineate",
+          text: "Su un connettore ci scrivi la parola che gli serve — «sì», «no», «se fallisce». E allinea/distribuisci mette le caselle in fila con spazi uguali: un diagramma si legge quando è allineato.",
+        },
+        {
+          title: "È un progetto, non un'immagine",
+          text: "Sopra e attorno al diagramma ci metti quello che vuoi — un titolo, un logo, una legenda colorata — perché è lo stesso editor. Ed esce in PNG, SVG o PDF: l'SVG resta nitido a qualunque ingrandimento.",
+        },
+      ]}
+      limits={[
+        "Il testo dentro una casella è un elemento di testo appoggiato sopra, non incorporato nella forma: si scrive e si sposta, ma non cresce da solo con le parole. È in coda.",
+        "Non si importa da Visio o da draw.io: un diagramma che hai già fatto altrove va rifatto qui, oppure incollato come immagine e non sarà più modificabile.",
+        "Non c'è una libreria di icone tecniche (server, database, nuvole) per gli schemi di rete: quelle forme vanno composte o portate da fuori come SVG.",
+        "La sistemazione automatica ragiona sul verso delle frecce. Su un diagramma con molti anelli — passaggi che tornano indietro — il risultato è ordinato ma non sempre quello che avresti scelto tu.",
+        "Nella demo il lavoro non si salva: per ritrovarlo domani serve un account, che è gratuito.",
+      ]}
+    />
+  );
+}

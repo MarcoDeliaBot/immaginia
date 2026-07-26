@@ -1,7 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { Loader } from "lucide-react";
+
+import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 
 // Font di design (caricamento pigro, Marco 23/7): la demo monta l'editor.
 import "../fonts-design.css";
@@ -33,6 +36,13 @@ const demoProject = {
 } as any;
 
 export default function DemoPage() {
+  // `?strumento=collage` & co. (27/7): è la demo il posto dove atterrano le
+  // pagine-strumento, perché è l'unica superficie dell'editor che si apre
+  // senza account. Chi cerca «fare un collage online» deve poterlo fare, non
+  // registrarsi prima di sapere se gli serve.
+  const search = useSearchParams();
+  const initialTool = readToolFromParams(search);
+
   return (
     <>
       {/* H1 riservato agli screen reader. Qui è la scelta giusta, non un
@@ -41,7 +51,7 @@ export default function DemoPage() {
           Ma una pagina senza alcuna intestazione lascia chi naviga per
           intestazioni senza punto di riferimento (audit SEO/a11y 25/7). */}
       <h1 className="sr-only">Editor Immaginia — demo senza registrazione</h1>
-      <Editor demo initialData={demoProject} />
+      <Editor demo initialData={demoProject} initialTool={initialTool} />
     </>
   );
 }

@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-25",
+    date: "2026-07-27",
+    title: "Collage, diagrammi e sottotitoli hanno una pagina loro",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Collage, diagrammi e sottotitoli hanno ognuno una pagina propria, e il pulsante apre l'editor con lo strumento GIA' APERTO. Prima il collage stava dentro il pannello «Cornici»: c'era, ma bisognava sapere dove guardare.",
+      },
+      {
+        kind: "nuovo",
+        text: "Si provano senza registrarsi: quel pulsante porta alla demo, non alla pagina di iscrizione.",
+      },
+      {
+        kind: "nuovo",
+        text: "Ogni pagina dice in chiaro anche quello che lo strumento NON fa, prima che tu ci perda tempo.",
+      },
+      {
+        kind: "corretto",
+        text: "Il montaggio video adesso si trova nei motori di ricerca. Era l'unica parte del sito senza titolo ne' descrizione, e non era nemmeno dichiarata nella mappa del sito: chi lo cercava non lo trovava.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-24",
     date: "2026-07-26",
     title: "Progetti piu' leggeri e pagine pubbliche piu' veloci",

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-24`, traffico Neon: misura, immagini fuori dal database, cache su tutte le pagine pubbliche) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-25`, pagine-strumento, deep-link `?strumento=`, Studio Video rientrato nei motori) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,301 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-25 — gli strumenti hanno una porta d'ingresso
+
+Punto **14** della coda autonoma del 26/7: *«pagine dedicate agli altri
+strumenti (collage, sottotitoli, diagrammi), come si è fatto per il
+generatore»*. Nel farlo sono usciti due difetti che valgono più delle pagine.
+
+### 1 · Tre pagine, e il pulsante che porta davvero dentro lo strumento
+
+`/collage`, `/diagrammi`, `/sottotitoli`. Lo schema è quello di
+`/genera-immagini`: una pagina per strumento, con i **limiti scritti dentro**
+invece che scoperti al terzo tentativo.
+
+La parte che conta non è la pagina, è dove porta il pulsante. Collage e
+diagrammi esistevano da giorni, ma per arrivarci bisognava creare un progetto,
+poi indovinare quale dei ventiquattro pannelli aprire — il collage sta dentro
+«Cornici», che nessuno cercherebbe. Ora il pulsante apre l'editor **con il
+pannello già aperto**, e lo apre sulla **demo**: l'unica superficie dell'editor
+che funziona senza account. Chi cerca «fare un collage online» vuole farlo, non
+registrarsi prima di sapere se gli serve.
+
+Il meccanismo è `?strumento=<id>` su `/demo` e su `/editor/<id>`
+(`src/features/editor/plugins/editor-tool-link.ts`), con tre scelte:
+
+· **L'elenco degli strumenti collegabili si deriva dal manifesto**, non si
+  riscrive a mano: uno strumento nuovo entra o resta fuori da solo.
+· **Gli strumenti che pretendono una selezione restano fuori.** Timbro,
+  bacchetta, riempimento, filtro: `onClearSelection` li richiude nello stesso
+  fotogramma in cui si aprono, perché senza niente selezionato non hanno su cosa
+  lavorare. Un link a `?strumento=clone-stamp` sarebbe un link rotto **che non
+  dà alcun errore** — la categoria di difetto che qui è già costata tre consegne.
+· **Un valore inventato non è un errore**: si ignora e l'editor si apre
+  normalmente. Una URL storpiata in una chat non deve lasciare una pagina bianca.
+
+Lo strumento si applica passando da `onChangeActiveTool`, la stessa strada del
+clic, così la modalità disegno si accende come deve invece di mostrare un
+pannello su un foglio che non disegna. L'effetto si disarma dopo il primo colpo:
+senza il fermo riaprirebbe il pannello che l'utente ha appena chiuso.
+
+### 2 · Difetto: lo Studio Video era fuori dai motori di ricerca — e fuori dal gate
+
+`/video` non aveva **niente**: nessun titolo, nessuna descrizione, nessun
+canonical (quindi dichiarava la home come originale, che equivale a chiedere di
+non essere indicizzata) e **nessuna riga in sitemap**. Una superficie intera del
+prodotto, invisibile.
+
+Non è sfuggita per caso, e questa è la parte che serve ricordare: **l'audit SEO
+del 25/7 legge la sitemap** e controlla le URL che ci trova. `/video` non c'era,
+quindi il controllo non l'ha mai guardata. Un gate vede solo dove lo si punta, e
+l'elenco a cui lo si punta va riletto insieme al gate — non basta averne uno.
+
+Corretto in tre punti: `src/app/video/layout.tsx` (titolo, descrizione,
+canonical, og:image — lo Studio è un client component e non può esportare
+`metadata`, come `/demo` e `/gallery`), la sitemap, e **`test:seo` che ora gira
+anche in CI** invece che solo su `npm run staging`, cioè solo su richiesta.
+
+### 3 · Difetto: venti schede di `docs/STATO.html` erano scolorite
+
+L'HTML usava `warn` (20 volte), il CSS conosceva solo `wait` (4). Tutte le
+schede ambra si vedevano come schede neutre e le loro etichette come testo in
+grassetto senza pillola. Su una pagina che esiste **per dare lo stato a colpo
+d'occhio**, tutto verde e nessun ambra è una pagina che mente. Nessun errore da
+nessuna parte: il CSS ignora in silenzio una classe che non conosce.
+
+### 4 · La coda pubblica non prometteva più il futuro: prometteva il passato
+
+Quattro voci in «in programma» sulla roadmap pubblica erano **già live**:
+Bacheca/Kanban, sottotitoli video, strumenti pro in stile Adobe e Quest V2.
+Spostate fra le cose fatte. Una riga che resta aperta dopo che il lavoro è fatto
+vale come una bugia — la stessa regola che il controllo di coerenza applica alla
+coda autonoma.
+
+### 5 · Difetto: `npm run staging` non si poteva lanciare due volte di fila
+
+Alla seconda esecuzione si fermava con «c'è un altro server acceso su :3000» — e
+il server acceso era il **suo**. `server.kill()` non basta: su Windows il server
+parte con `shell: true`, quindi il figlio è `cmd.exe` e `kill()` chiude lui, non
+il `next start` che tiene la porta. Il comando che `CLAUDE.md` indica come **la**
+verifica canonica era usabile una volta per riavvio.
+
+Ora `stopServer()` chiude tutto l'albero (`taskkill /T /F` su Windows), e il
+`process.exit()` secco è diventato `process.exitCode`: su Windows quello tronca
+stdout e può far morire libuv con `Assertion failed: !(handle->flags &
+UV_HANDLE_CLOSING)`, restituendo un codice di uscita che non è quello vero.
+
+### 6 · Difetto: una spunta falsa nell'analisi della concorrenza
+
+`docs/ANALISI-CONCORRENZA-2026-07.md` dava **Brand Kit** come ✅. Non esiste:
+nessun codice, nessuna chiave di traduzione. Quel documento entra nel controllo
+di coerenza perché **dice al futuro quali funzioni esistono già**, e una spunta
+sbagliata lì è peggio di una riga mancante: fa cancellare dalla coda un lavoro
+che nessuno ha fatto. Corretta, ed entrata in coda come **blocco 5** — perché la
+richiesta del 27/7 di Marco la dà per esistente.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **568/568** (11 nuovi in
+`tests/editor-tool-link.test.ts`) · **pagine-strumento 47/47 in browser**
+(`e2e/test-tool-pages.mjs`, in CI e in `npm run staging`) · audit SEO su
+sitemap allargata · audit runtime **0 vulnerabilità** · contratto plugin ·
+coerenza roadmap · budget rispettati.
+
+Il test segue il pulsante **fino dentro l'editor** e guarda che il pannello sia
+aperto sul foglio vivo. Controllare che la pagina risponda 200 avrebbe dato
+verde anche con un pulsante che non apre niente: è precisamente l'errore del
+timbro clone, e non si ripaga due volte.
+
+### Cosa posso fare autonomamente adesso (coda aggiornata al 27/7)
+
+**La coda precedente è stata riscritta, non allungata.** Elencava quattordici
+voci di cui **sei erano già consegnate** dalle release 18-25: cronologia del
+generatore, inviti senza account, settimo split, timbro/bacchetta/cornici,
+notifica in-app di invito e passaggio di stato, pagine-strumento. Una coda che
+ripropone il lavoro fatto non è una coda, è rumore — e chi la legge non si fida
+più nemmeno delle righe giuste.
+
+| # | Blocco autonomo | Confine da non fingere completato |
+|---:|---|---|
+| **1** | **Creative Cockpit** — la Dashboard riprogettata, nei quattro interventi nell'ordine dato da Marco (sezione qui sotto) | Nessuno: interamente nel repository |
+| 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
+| 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |
+| 4 | **Pacchetti campagna** multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |
+| 5 | **Brand Kit** (logo, colori, caratteri, contatti riusabili) — prerequisito del «Per il tuo brand» chiesto da Marco | Nessuno |
+| 6 | Ricompense concrete per Quest: pacchetti template, elementi, badge verificato | Crediti AI e premi esterni sono una decisione commerciale tua |
+| 7 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
+| 8 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
+| 9 | Editoriale completo en/it/pt/ru; infrastruttura arabo/RTL e CJK | QA madrelingua finale è una validazione esterna |
+| 10 | Voto/moderazione roadmap e ciclo ticket→rilascio | Regole editoriali definitive restano una scelta di prodotto |
+| 11 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
+| 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
+| 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
+| 14 | Animazioni (entrata/uscita/ciclo, export GIF e video), mockup di prodotto, strumento penna con curve | Nessuno |
+
+**Serve Marco (non posso farlo io):** certificato Let's Encrypt per
+`mail.immaginia.com` in Plesk + «proteggi il server di posta» (oggi il TLS è
+autofirmato e l'invio viene rifiutato) · DKIM nel «Pannello DNS» di ServerPlan ·
+accesso SSH al VPS e autorizzazione Cloudflare per il cutover (guida in
+`docs/MIGRAZIONE-PASSO-PASSO.md`) · account Apple/Google e Team ID per l'app ·
+decisione sulla licenza dei contenuti pubblici · decisione su pagamenti e
+contratti prima di qualunque marketplace o ricompensa a pagamento.
+
+## 📌 RICHIESTA NUOVA DI MARCO (27/7) — «CREATIVE COCKPIT»: la Dashboard riprogettata
+
+Marco ha mandato un'analisi completa della schermata iniziale, con mockup, e una
+frase che è la specifica vera di tutto il resto:
+
+> **La dashboard non deve mostrare tutto ciò che l'utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.**
+
+Quella riga sta su una riga sola, e non per caso: il controllo di coerenza la
+cerca così. Una specifica spezzata su due righe è una specifica che un gate non
+può proteggere.
+
+Stato: ⬜ **da fare, interamente autonomo** — non aspetta chiavi, accordi, dati
+maturati nel tempo né hardware. È il **blocco 1 della coda**.
+
+### L'ordine è quello dato da lui, non uno mio
+
+| # | Intervento | Stato |
+|---:|---|---|
+| **1** | Ridurre il blocco iniziale: «Riprendi da dove avevi lasciato» + i tre percorsi (AI / template / progetto vuoto) | ⬜ |
+| **2** | Template **sopra** Quest, e gamification compressa in una scheda | ⬜ |
+| **3** | Card, filtri, azioni rapide, sidebar espandibile | ⬜ |
+| **4** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | ⬜ |
+
+### 1 · La testata
+
+Fuori il blocco viola «Che cosa vuoi creare oggi?»: gradevole, ma occupa molto
+spazio senza accompagnare nessuno. Al suo posto due colonne.
+
+**Principale — «Buon pomeriggio, Marco. Riprendiamo da dove avevi lasciato?»**
+Una scheda grande con anteprima dell'ultimo progetto, titolo, ultima modifica,
+stato del lavoro, **Continua a modificare** come azione primaria, e Anteprima /
+Duplica / Pubblica come secondarie.
+
+**Laterale — «Crea qualcosa di nuovo»** con tre azioni: *Crea con l'AI*, *Parti
+da un template*, *Crea un progetto vuoto*. Sotto, i formati più usati (Post
+Instagram, Storia, Presentazione, Documento, Video).
+
+Il punto: oggi si deve scegliere **prima il formato e poi capire cosa fare**.
+Invertito, si scegli subito il proprio percorso.
+
+### 2 · Template molto più in alto, e personalizzati
+
+«Parti da un template» arriva dopo decine di progetti e un enorme blocco viola.
+Va subito dopo i progetti recenti, o accanto alla creazione rapida. E non quattro
+template generici, ma tre sezioni: **Scelti per te** (dai progetti recenti),
+**Per il tuo brand** (logo, colori, caratteri, contatti già dentro),
+**Continua la tua campagna** (hai fatto un post sulle piante → storia coordinata,
+copertina, locandina, variante promozionale, carosello).
+
+### 3 · Quest compresso
+
+Oggi il blocco gamification è enorme e interrompe il flusso fra progetti e
+template: sembra una seconda homepage dentro la dashboard. Diventa una scheda:
+livello, XP, barra, «Vedi missioni» → pannello laterale o pagina dedicata.
+
+E **le ricompense devono essere concrete** — pacchetti template sbloccati,
+esportazioni premium, elementi nuovi, crediti AI, badge pubblico verificato:
+«senza una ricompensa percepibile, gli XP rischiano di sembrare decorativi».
+
+### 4 · Progetti recenti: meno peso uguale, più gerarchia
+
+Sezioni: Continua a lavorare · Modificati di recente · Condivisi con te ·
+Pubblicati · Da completare. Massimo quattro colonne su monitor grandi, tre su
+schermi medi. Ogni card: anteprima più grande, **titolo modificabile sul posto**,
+proprietario/collaboratori, ultima modifica, stato (Bozza/Pubblico/Programmato/
+Template), numero di pagine, canale di pubblicazione. Al passaggio del mouse una
+barra rapida: Modifica · Anteprima · Duplica · Ridimensiona · Condividi · •••
+
+Oggi molte informazioni stanno sotto la miniatura in caratteri piccolissimi, e
+le azioni importanti non emergono.
+
+### 5 · Filtri: da dieci pulsanti a due menu
+
+Riga principale: **Tutti · Recenti · Preferiti · Condivisi · Pubblicati**. A
+destra: **Filtra** (tipo, stato, proprietario, data, dimensione, cartella),
+**Ordina** (ultima modifica, creazione, nome, più usati), vista griglia/lista,
+Nuova cartella. E la barra diventa **sticky** durante lo scorrimento.
+
+### 6 · Sidebar espandibile
+
+Chiusa: solo icone, come oggi. Aperta: Home · Progetti · Template · Crea con
+l'AI · Elementi · Brand Kit · Pianificazione · Pubblicazioni · Analytics ·
+Community · Cestino; in basso Assistenza · Feedback · Impostazioni. Più tooltip
+immediati, evidenza forte della sezione attiva, badge numerici per notifiche e
+ticket, e **+ Crea sempre visibile**.
+
+### 7 · «Da fare» / «Da completare» — il pezzo che cambia natura al prodotto
+
+Una dashboard produttiva non mostra soltanto file: mostra ciò che richiede
+attenzione. *«Nuovo arrivo» non è ancora pubblicato · «Verde piante» è pubblico
+ma manca il formato Storia · «Trapianto capelli» ha un numero di telefono vicino
+al margine · hai 3 progetti senza titolo · 5 elementi nel cestino da oltre 30
+giorni.* È il passaggio **da editor passivo a assistente creativo attivo**.
+
+### 8 · Barra comandi universale (Ctrl+K)
+
+Il placeholder «Cerca tra i tuoi progetti…» dentro il blocco di creazione è
+ambiguo: sembra che serva a creare, e invece cerca. Diventa una barra sempre
+visibile in testata che **cerca ed esegue**: «Apri il progetto DomoStaff», «Crea
+una storia Instagram», «Mostrami i template per ristoranti», «Duplica Verde
+piante», «Crea una cartella Clinic Autotrapianto».
+
+*Nota mia, da scrivere adesso perché non se ne perda la traccia:* il
+**command-layer serializzabile esiste già** ([P2], chiuso il 22/7) e l'editor ha
+già un ponte MCP che esegue comandi. La barra Ctrl+K non parte da zero: parte da
+lì, e il lavoro vero è l'interpretazione della frase in italiano e il catalogo
+dei comandi sicuri.
+
+### 9 · Controllo qualità del progetto
+
+Prima dell'esportazione o dalla dashboard: punteggio e controlli — testo vicino
+ai margini, contrasto insufficiente, font troppo piccoli, elementi non allineati,
+immagini a bassa risoluzione, numero di telefono poco leggibile, formato non
+ottimale per il canale, refusi, logo mancante, CTA poco evidente — con
+**Correggi automaticamente**.
+
+*Nota mia:* il **controllo di leggibilità WCAG sui disegni dell'utente esiste
+già** (release `-18`), e sa anche **tacere sopra una fotografia** invece di dare
+un giudizio finto. È la prima colonna del punteggio; le altre vanno costruite.
+Sul «correggi automaticamente» va deciso caso per caso cosa è sicuro toccare da
+soli: spostare un testo di 20px è innocuo, riscrivere un refuso non lo è.
+
+### 10 · Pacchetti campagna
+
+Invece di sei file scollegati: si descrive l'iniziativa (attività, offerta, data,
+contatto, stile, immagini) e nasce **un progetto contenitore** con post, storia,
+locandina, copertina, carosello, banner, variante WhatsApp e testo social. Nella
+dashboard compare **una sola card** «Campagna Oktoberfest», espandibile.
+
+Risolve anche il problema della griglia piena di progetti scollegati.
+
+### 11 · Rifiniture visive
+
+Meno gradiente viola (uno o due elementi), più contrasto sui testi secondari,
+titoli e metadati delle card un po' più grandi, raggi/ombre/spaziature
+uniformi, più spazio fra le sezioni e meno spazio verticale inutile, icone dei
+formati più riconoscibili, skeleton in caricamento, animazioni leggere, un solo
+colore dominante sul pulsante principale, **niente badge microscopici**.
+
+Le ultime due combaciano con la regola permanente numero 4 di `CLAUDE.md`
+(«testi UI GRANDI e leggibili, mai micro-testo»): non è una richiesta nuova, è
+la stessa regola che sulla dashboard non è stata rispettata.
+
+### Quello che va detto prima di cominciare
+
+Due cose, perché mentirci sopra costerebbe una consegna:
+
+· **La griglia di progetti che si vede oggi verrà ridisegnata, non cancellata.**
+  Preferiti, cartelle, cestino, selezione multipla e filtro formato sono lavoro
+  chiuso nella Fase 2: vanno *dentro* i due menu Filtra/Ordina, non buttati.
+· **«Scelti per te» e «Per il tuo brand» hanno bisogno di dati.** La scelta dai
+  progetti recenti si fa subito; il Brand Kit (logo, colori, caratteri, contatti)
+  va prima costruito, ed è la voce che non compare nel piano di Marco ma che i
+  suoi punti 2 e 6 danno per esistente.
 
 ## ✅ RELEASE 2026.07.26-24 — dove va il traffico di Neon, e come farlo scendere
 

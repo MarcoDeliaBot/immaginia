@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { Loader, TriangleAlert } from "lucide-react";
 
 import { useGetProject } from "@/features/projects/api/use-get-project";
 
 import { Editor } from "@/features/editor/components/editor";
+import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 import { Button } from "@/components/ui/button";
 
 // Font di design (caricamento pigro, Marco 23/7): l'editor è una delle due
@@ -16,9 +17,13 @@ import "../../fonts-design.css";
 
 const EditorProjectIdPage = () => {
   const params = useParams<{ projectId: string }>();
-  const { 
-    data, 
-    isLoading, 
+  // `?strumento=` funziona anche sul progetto vero, non solo in demo (27/7):
+  // serve a chi si registra dalla pagina-strumento e vuole ritrovarsi lo stesso
+  // pannello, e a un link mandato a un collega.
+  const initialTool = readToolFromParams(useSearchParams());
+  const {
+    data,
+    isLoading,
     isError
   } = useGetProject(params.projectId);
 
@@ -46,7 +51,7 @@ const EditorProjectIdPage = () => {
     );
   }
 
-  return <Editor initialData={data} />
+  return <Editor initialData={data} initialTool={initialTool} />
 };
  
 export default EditorProjectIdPage;

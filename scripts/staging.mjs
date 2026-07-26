@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -38,6 +38,10 @@ const SUITES = [
   "test:e2e:smoke",
   "test:e2e:product",
   "test:e2e:a11y",
+  // Pagine-strumento (27/7): non basta che rispondano. Il test segue il
+  // pulsante fino dentro l'editor e guarda che il pannello richiesto sia
+  // davvero aperto — un link che porta a un editor vuoto risponderebbe 200.
+  "test:e2e:tool-pages",
   // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
   // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
   "test:seo",
@@ -99,6 +103,26 @@ const portBusy = await fetch(`${BASE_URL}/gallery`, {
 })
   .then(() => true)
   .catch(() => false);
+// ── FERMARE DAVVERO IL SERVER (27/7) ──────────────────────────────────────────
+// `server.kill()` non bastava, e il difetto era fastidioso in modo preciso: su
+// Windows il server viene avviato con `shell: true`, quindi il figlio è
+// `cmd.exe` e `kill()` chiude LUI, non il `next start` che tiene la porta.
+// Risultato: la prima esecuzione andava a termine e lasciava :3000 occupata, e
+// la SECONDA si rifiutava di partire con «c'è un altro server acceso» — cioè il
+// controllo di sicurezza aggiunto nella `-17b` fermava il proprio server.
+// Non si poteva lanciare `npm run staging` due volte di fila.
+const stopServer = (child) => {
+  if (!child.pid || child.exitCode !== null) return;
+  if (process.platform === "win32") {
+    // `/T` = tutto l'albero, che è il punto: il nipote è quello che ascolta.
+    spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], {
+      stdio: "ignore",
+    });
+    return;
+  }
+  child.kill();
+};
+
 if (portBusy) {
   console.error(
     [
@@ -107,11 +131,21 @@ if (portBusy) {
       "  Le suite girerebbero contro una build vecchia e i risultati sarebbero falsi.",
       "  Chiudi quel processo (su Windows: Get-NetTCPConnection -LocalPort 3000 -State Listen)",
       "  e rilancia `npm run staging`.",
+      // Dal 27/7 questo messaggio dovrebbe essere raro: era `staging` stesso a
+      // lasciare la porta occupata a ogni esecuzione (vedi `stopServer`).
     ].join("\n"),
   );
-  process.exit(1);
+  // `process.exitCode` invece di `process.exit(1)`: su Windows l'uscita secca
+  // tronca stdout e può far morire libuv con «Assertion failed:
+  // !(handle->flags & UV_HANDLE_CLOSING)» — e allora il codice di uscita che
+  // arriva a chi guarda non è quello vero. Un verdetto falso proprio nel punto
+  // che esiste per evitarne uno.
+  process.exitCode = 1;
+} else {
+  await runStaging();
 }
 
+async function runStaging() {
 console.log("· avvio del server di produzione");
 const server = spawn(npm, ["run", "start"], {
   env,
@@ -158,7 +192,8 @@ try {
   console.error(`\n✗ staging: ${error instanceof Error ? error.message : error}`);
   exitCode = 1;
 } finally {
-  server.kill();
+  stopServer(server);
 }
 
-process.exit(exitCode);
+process.exitCode = exitCode;
+}

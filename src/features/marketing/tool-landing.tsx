@@ -1,0 +1,151 @@
+import Link from "next/link";
+
+import { Wordmark } from "@/components/brand/wordmark";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PAGINA-STRUMENTO (27/7, punto 14 della coda autonoma).
+//
+// Involucro condiviso dalle pagine che presentano UN solo strumento:
+// `/collage`, `/diagrammi`, `/sottotitoli`. Nasce dopo `/genera-immagini`, che
+// aveva copiato a mano intestazione, navigazione e piede: la terza copia è il
+// momento in cui si estrae, non la quinta.
+//
+// Due regole che vengono da errori già pagati:
+//
+// · **I limiti si scrivono nella pagina**, non si scoprono al terzo tentativo
+//   (la stessa scelta fatta per il generatore di immagini). Per questo `limits`
+//   non è facoltativo: una pagina-strumento senza la sezione dei limiti non si
+//   può nemmeno scrivere.
+// · **La navigazione fra strumenti è una sola lista**, qui dentro. Quando erano
+//   due, `/genera-immagini` linkava `/rimuovi-sfondo` e `/rimuovi-sfondo` non
+//   linkava niente: uno strumento nuovo entra una volta e appare in tutte.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Tutte le pagine-strumento. Una voce nuova va aggiunta SOLO qui. */
+export const TOOL_PAGES = [
+  { href: "/collage", label: "Collage" },
+  { href: "/diagrammi", label: "Diagrammi" },
+  { href: "/sottotitoli", label: "Sottotitoli" },
+  { href: "/genera-immagini", label: "Genera immagini" },
+  { href: "/rimuovi-sfondo", label: "Rimuovi sfondo" },
+] as const;
+
+export interface ToolLandingProps {
+  /** Slug della pagina corrente: si esclude da sé dalla navigazione. */
+  current: string;
+  testId: string;
+  h1: string;
+  lead: string;
+  cta: { href: string; label: string; note: string };
+  /** Che cosa sa fare, in righe che dicono una cosa ciascuna. */
+  features: readonly { title: string; text: string }[];
+  /** Che cosa NON fa, o a che condizioni. Obbligatorio, per scelta. */
+  limits: readonly string[];
+}
+
+export const ToolLanding = ({
+  current,
+  testId,
+  h1,
+  lead,
+  cta,
+  features,
+  limits,
+}: ToolLandingProps) => {
+  const others = TOOL_PAGES.filter((page) => page.href !== current);
+
+  return (
+    <main
+      lang="it"
+      data-testid={testId}
+      className="min-h-screen bg-[#0f1115] text-[#f3f5f9]"
+    >
+      <div className="mx-auto max-w-5xl px-5 pb-20 pt-8 sm:px-8 sm:pt-12">
+        <header className="flex flex-wrap items-center justify-between gap-5 border-b border-white/10 pb-7">
+          <Wordmark href="/" className="text-3xl text-white" />
+          <nav
+            aria-label="Altri strumenti"
+            className="flex flex-wrap items-center gap-3 text-[15px] font-semibold"
+          >
+            {others.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="rounded-full border border-white/15 px-5 py-2.5 transition hover:bg-white/10"
+              >
+                {page.label}
+              </Link>
+            ))}
+          </nav>
+        </header>
+
+        <section className="py-12 sm:py-14">
+          <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">{h1}</h1>
+          <p className="mt-4 max-w-2xl text-[18px] leading-8 text-slate-300">{lead}</p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href={cta.href}
+              data-testid="tool-cta"
+              className="rounded-full bg-violet-600 px-8 py-4 text-[17px] font-bold text-white transition hover:bg-violet-500"
+            >
+              {cta.label}
+            </Link>
+            <p className="text-[15px] text-slate-400">{cta.note}</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="cosa-fa" className="border-t border-white/10 pt-11">
+          <h2 id="cosa-fa" className="text-2xl font-bold sm:text-3xl">
+            Che cosa fa
+          </h2>
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
+            {features.map((feature) => (
+              <article
+                key={feature.title}
+                className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+              >
+                <h3 className="text-[17px] font-bold">{feature.title}</h3>
+                <p className="mt-2 text-[15px] leading-7 text-slate-300">{feature.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="limiti" className="mt-14 border-t border-white/10 pt-11">
+          <h2 id="limiti" className="text-2xl font-bold sm:text-3xl">
+            I limiti, scritti qui
+          </h2>
+          <p className="mt-3 max-w-2xl text-[15px] leading-7 text-slate-400">
+            Dichiarati prima, non scoperti dopo.
+          </p>
+          <ul data-testid="tool-limits" className="mt-6 grid gap-3">
+            {limits.map((limit) => (
+              <li
+                key={limit}
+                className="rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-[15px] leading-7 text-slate-300"
+              >
+                {limit}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <footer className="mt-14 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-8 text-[15px] font-semibold text-slate-400">
+          <Link href="/" className="transition hover:text-white">
+            Immaginia
+          </Link>
+          <Link href="/modelli" className="transition hover:text-white">
+            Modelli
+          </Link>
+          <Link href="/roadmap" className="transition hover:text-white">
+            Roadmap
+          </Link>
+          <Link href="/changelog" className="transition hover:text-white">
+            Novità
+          </Link>
+        </footer>
+      </div>
+    </main>
+  );
+};

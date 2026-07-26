@@ -86,6 +86,19 @@ Environment Variables**, non su GitHub.
   (i crawler social non scaricano i `data:` URL).
 - **Rotte-arnese `/dev/*`**: pagine di anteprima isolate per testare (rendono solo
   con `NODE_ENV=development`; in produzione fanno `notFound()`).
+- **Pagine-strumento e deep-link `?strumento=`** (27/7): una pagina pubblica per
+  strumento (`/collage`, `/diagrammi`, `/sottotitoli`, `/genera-immagini`,
+  `/rimuovi-sfondo`) costruita con `features/marketing/tool-landing.tsx` — che
+  pretende `limits`, perché i limiti si scrivono nella pagina. Il pulsante porta a
+  `/demo?strumento=<id>`: la demo è l'unica superficie dell'editor senza account.
+  Lo strumento si legge con `readToolFromParams` (`plugins/editor-tool-link.ts`) e
+  si applica passando da **`onChangeActiveTool`**, non da `setActiveTool` (così la
+  modalità disegno si accende). L'elenco dei collegabili si **deriva dal
+  manifesto**: gli strumenti con `requiresSelection` sono esclusi per costruzione,
+  perché `onClearSelection` li richiuderebbe nel fotogramma dopo.
+- **Un client component non può esportare `metadata`**: serve un `layout.tsx`
+  server accanto (vedi `/demo`, `/gallery`, `/video`). Senza, la pagina eredita
+  titolo e canonical della **home** — cioè chiede di non essere indicizzata.
 
 ## Gotcha (dal diario — già pagati una volta)
 - **ESLint rules-of-hooks**: una funzione chiamata `useX` è trattata come hook;
@@ -116,6 +129,17 @@ Environment Variables**, non su GitHub.
   `useRef`, altrimenti il cleanup interrompe quello che l'utente sta facendo.
 - **i18n async**: il dizionario si carica dopo il mount → nei test attendi il testo
   localizzato (waitForSelector/waitForFunction) prima di asserire.
+- **Un gate vede solo dove lo si punta** (27/7, costato una superficie intera):
+  `npm run test:seo` **legge `src/app/sitemap.ts`** e controlla le URL che trova
+  lì. `/video` non c'era, quindi l'audit non l'ha mai guardata e ha continuato a
+  riportare 26/26 verdi mentre lo Studio Video era senza titolo, senza
+  descrizione, senza canonical e fuori dai motori. Quando aggiungi una rotta
+  pubblica, **aggiungila alla sitemap nello stesso commit**; quando ti fidi di un
+  gate, rileggi l'elenco a cui è puntato. Averne uno non basta.
+- **`waitForSelector` come attesa di navigazione è una trappola**: se il
+  selettore esiste già sulla pagina di partenza torna subito, e le asserzioni
+  guardano la pagina vecchia (falso rosso preso il 27/7 con `h1`). Per una
+  navigazione si aspetta **`waitForURL`**.
 
 ## Test
 Suite Playwright in **`e2e/`** (vedi `e2e/README.md`). Autonomi: avvia l'app su
