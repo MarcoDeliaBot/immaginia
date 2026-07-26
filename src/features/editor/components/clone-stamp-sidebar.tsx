@@ -122,33 +122,59 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     editor.endStamp();
   }, [editor]);
 
+  // ── IL DIFETTO CHE HA FATTO SEMBRARE IL TIMBRO ROTTO (26/7) ──
+  // Marco: «il timbro non funziona». Aveva ragione, e la causa non era nel
+  // motore — chiamando le sue funzioni a mano dipingeva benissimo.
+  //
+  // `editor` è un oggetto NUOVO a ogni cambio di cronologia (`canUndo`/`canRedo`
+  // sono fra le sue dipendenze). La prima pennellata crea il livello di
+  // ritocco, creare un livello chiama `save()`, `save()` muove la cronologia —
+  // e a quel punto `editor` cambia identità, questo effetto si smonta, e il suo
+  // cleanup chiudeva la sessione DEL TRATTO IN CORSO. Da lì in poi `moveStamp`
+  // usciva subito e non compariva più niente.
+  //
+  // Per questo l'effetto dipende solo dal canvas e dallo strumento attivo, che
+  // sono stabili, e i gestori arrivano da un riferimento aggiornato a ogni
+  // render. È una trappola generale, non del timbro: qualunque pannello che
+  // tiene uno stato fra un evento e l'altro e si aggancia a `editor` la
+  // incontrerà.
+  const azioni = useRef({ onDown, onMove, onUp, onOut });
+  azioni.current = { onDown, onMove, onUp, onOut };
+  const editorRef = useRef(editor);
+  editorRef.current = editor;
+  const canvas = editor?.canvas;
+
   useEffect(() => {
-    const canvas = editor?.canvas;
     if (!canvas || !attivo) return;
+    const down = (event: fabric.IEvent) => azioni.current.onDown(event);
+    const move = (event: fabric.IEvent) => azioni.current.onMove(event);
+    const up = () => azioni.current.onUp();
+    const out = () => azioni.current.onOut();
+
     // Senza questa riga il timbro è inutilizzabile: toccare l'immagine la
     // trascina invece di dipingerci sopra (segnalato da Marco il 26/7).
-    editor?.setPixelToolActive(true);
-    canvas.on("mouse:down", onDown);
-    canvas.on("mouse:move", onMove);
-    canvas.on("mouse:up", onUp);
-    canvas.on("mouse:out", onOut);
+    editorRef.current?.setPixelToolActive(true);
+    canvas.on("mouse:down", down);
+    canvas.on("mouse:move", move);
+    canvas.on("mouse:up", up);
+    canvas.on("mouse:out", out);
     return () => {
-      editor?.setPixelToolActive(false);
-      canvas.off("mouse:down", onDown);
-      canvas.off("mouse:move", onMove);
-      canvas.off("mouse:up", onUp);
-      canvas.off("mouse:out", onOut);
-      // I due cerchi non devono restare disegnati sul foglio dopo la chiusura:
-      // sarebbero un residuo che nessun comando spiega.
-      editor?.endStampSession();
-      // Un tratto interrotto dalla chiusura del pannello va comunque chiuso,
-      // o resterebbe a metà: dipinto in memoria e mai scritto sull'immagine.
+      editorRef.current?.setPixelToolActive(false);
+      canvas.off("mouse:down", down);
+      canvas.off("mouse:move", move);
+      canvas.off("mouse:up", up);
+      canvas.off("mouse:out", out);
+      // Un tratto interrotto dalla chiusura del pannello va comunque chiuso, o
+      // resterebbe a metà: dipinto in memoria e mai fissato sul livello.
       if (painting.current) {
         painting.current = false;
-        editor?.endStamp();
+        editorRef.current?.endStamp();
       }
+      // I due tondi non devono restare disegnati sul foglio dopo la chiusura:
+      // sarebbero un residuo che nessun comando spiega.
+      editorRef.current?.endStampSession();
     };
-  }, [editor, attivo, onDown, onMove, onUp, onOut]);
+  }, [canvas, attivo]);
 
   // Raggio cambiato: il tondo si aggiorna subito, dove il puntatore era rimasto.
   useEffect(() => {

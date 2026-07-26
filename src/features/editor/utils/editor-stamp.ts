@@ -165,6 +165,66 @@ export const attachRetouchSync = (canvas: fabric.Canvas): (() => void) => {
   };
 };
 
+/**
+ * ── IL DIFETTO CHE HA FATTO DIRE A MARCO «IL TIMBRO NON FUNZIONA» ──
+ *
+ * Lo stato del tratto — sorgente scelta, sessione aperta, pennellata in corso —
+ * viveva nelle variabili di `createStampTools`. Sembrava naturale: variabili
+ * private, nessuno le tocca.
+ *
+ * Solo che `createStampTools` viene chiamata dentro `buildEditor`, e
+ * `buildEditor` gira **a ogni ricostruzione dell'oggetto editor**. La prima
+ * pennellata crea il livello di ritocco; creare un livello chiama `save()`;
+ * `save()` fa passare «si puo annullare» da falso a vero; quel valore e fra le
+ * dipendenze dell'editor — e l'editor viene ricostruito. Con lui, quelle
+ * variabili tornavano tutte a zero **nel mezzo del tratto**.
+ *
+ * Da fuori: si preme, si trascina, non compare niente. Nessun errore, nessuna
+ * eccezione, `tsc` pulito. E la prima prova in browser diceva verde perche
+ * controllava che il livello NASCESSE — e quello nasce, e tutto cio che accade
+ * PRIMA della ricostruzione.
+ *
+ * Adesso lo stato sta in una mappa legata al **canvas**, che di ricostruzioni
+ * non ne ha: sopravvive a qualunque render. E debole (`WeakMap`), quindi quando
+ * il canvas se ne va lo stato se ne va con lui.
+ *
+ * Regola generale, non del timbro: **qualunque cosa debba sopravvivere fra due
+ * eventi del mouse non puo stare in una variabile di `buildEditor`.**
+ */
+interface StatoTimbro {
+  allineamento: StampAlignment;
+  sessione: Sessione | null;
+  dipingendo: boolean;
+  ultimo: { x: number; y: number } | null;
+  toccato: boolean;
+  pennello: HTMLCanvasElement | null;
+  pennelloChiave: string;
+  patch: HTMLCanvasElement;
+  frame: number;
+  inAttesa: { punto: { x: number; y: number }; radius: number } | null;
+}
+
+const STATI = new WeakMap<fabric.Canvas, StatoTimbro>();
+
+const statoDi = (canvas: fabric.Canvas): StatoTimbro => {
+  const esistente = STATI.get(canvas);
+  if (esistente) return esistente;
+  const nuovo: StatoTimbro = {
+    allineamento: emptyAlignment(true),
+    sessione: null,
+    dipingendo: false,
+    ultimo: null,
+    toccato: false,
+    pennello: null,
+    pennelloChiave: "",
+    patch: nuovoCanvas(2, 2),
+    frame: 0,
+    inAttesa: null,
+  };
+  STATI.set(canvas, nuovo);
+  return nuovo;
+};
+
 export const createStampTools = ({
   canvas,
   save,
@@ -172,15 +232,8 @@ export const createStampTools = ({
   canvas: fabric.Canvas;
   save: (skip?: boolean) => void;
 }) => {
-  let stato: StampAlignment = emptyAlignment(true);
-  let sessione: Sessione | null = null;
-  let dipingendo = false;
-  let ultimo: { x: number; y: number } | null = null;
-  let toccato = false;
-
-  let pennello: HTMLCanvasElement | null = null;
-  let pennelloChiave = "";
-  const patch = nuovoCanvas(2, 2);
+  const S = statoDi(canvas);
+  const patch = S.patch;
 
   /**
    * Un ridisegno per fotogramma, non uno per evento del mouse.
@@ -191,25 +244,39 @@ export const createStampTools = ({
    * sparirebbero a intermittenza proprio mentre si dipinge — l'unico momento in
    * cui servono davvero.
    */
-  let frame = 0;
-  let inAttesa: { punto: { x: number; y: number }; radius: number } | null = null;
   const chiediRender = () => {
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
+    if (S.frame) return;
+    S.frame = requestAnimationFrame(() => {
+      S.frame = 0;
       canvas.renderAll();
-      if (inAttesa) anteprimaRef(inAttesa.punto, inAttesa.radius);
+      if (S.inAttesa) anteprimaRef(S.inAttesa.punto, S.inAttesa.radius);
     });
   };
   // Riferimento differito: `anteprima` è definita più sotto e si richiama da qui.
   let anteprimaRef: (punto: { x: number; y: number }, radius: number) => void =
     () => {};
 
+  /**
+   * La foto su cui si lavora.
+   *
+   * ── IL SECONDO COLPEVOLE DEL «NON FUNZIONA» DI MARCO ──
+   * Il livello di ritocco sta SOPRA la foto. Dalla seconda pennellata in poi il
+   * clic trovava lui, Fabric lo rendeva l'oggetto attivo, e questa funzione —
+   * che giustamente esclude i ritocchi — restituiva `null`: il tratto non
+   * partiva nemmeno. Da fuori: la prima pennellata funziona, le altre no.
+   *
+   * Due difese, perché una sola non basta. Il livello nasce non cliccabile
+   * (vedi `garantisciLivello`), e qui, se per qualunque strada l'oggetto attivo
+   * fosse un ritocco, si risale alla sua foto invece di arrendersi.
+   */
   const activeImage = (): WithElement | null => {
     const object = canvas.getActiveObject() as WithElement | null;
     if (!object || object.type !== "image") return null;
-    // Un livello di ritocco non si ritocca: si lavora sempre sulla foto.
-    return object.retouchOf ? null : object;
+    if (!object.retouchOf) return object;
+    const proprietario = (canvas.getObjects() as WithElement[]).find(
+      (candidato) => candidato.objectId === object.retouchOf,
+    );
+    return proprietario ?? null;
   };
 
   const velo = (): CanvasRenderingContext2D =>
@@ -226,7 +293,7 @@ export const createStampTools = ({
    * NON crea il livello: quello nasce alla prima pennellata (`garantisciLivello`).
    */
   const apriSessione = (source: WithElement): Sessione | null => {
-    if (sessione?.source === source) return sessione;
+    if (S.sessione?.source === source) return S.sessione;
 
     // `_element` è ciò che si VEDE (filtri e ritocchi colore già applicati);
     // `_originalElement` è il file come è stato caricato. Leggere l'originale
@@ -275,8 +342,8 @@ export const createStampTools = ({
       retouch.set(readGeometry(source));
     }
 
-    sessione = { source, retouch, paint, paintCtx, read, readCtx };
-    return sessione;
+    S.sessione = { source, retouch, paint, paintCtx, read, readCtx };
+    return S.sessione;
   };
 
   /**
@@ -327,11 +394,11 @@ export const createStampTools = ({
   ) => {
     const size = Math.max(2, Math.ceil(radius * 2));
     const chiave = `${size}|${hardness}`;
-    if (chiave !== pennelloChiave) {
-      pennello = creaPennello(radius, hardness);
-      pennelloChiave = chiave;
+    if (chiave !== S.pennelloChiave) {
+      S.pennello = creaPennello(radius, hardness);
+      S.pennelloChiave = chiave;
     }
-    if (!pennello) return;
+    if (!S.pennello) return;
 
     patch.width = size;
     patch.height = size;
@@ -345,7 +412,7 @@ export const createStampTools = ({
     // sarebbero il difetto della versione precedente ripetuto qui.
     pctx.drawImage(s.read, from.x - r, from.y - r, size, size, 0, 0, size, size);
     pctx.globalCompositeOperation = "destination-in";
-    pctx.drawImage(pennello, 0, 0, size, size);
+    pctx.drawImage(S.pennello, 0, 0, size, size);
     pctx.globalCompositeOperation = "source-over";
 
     const alpha = Math.max(0, Math.min(1, flow));
@@ -374,7 +441,7 @@ export const createStampTools = ({
     canvas.clearContext(target);
 
     const vpt = canvas.viewportTransform;
-    const s = sessione;
+    const s = S.sessione;
     const pixel = s ? sheetPointToSourcePixel(s.source, punto) : null;
 
     // ── IL TONDO SI VEDE SEMPRE ──
@@ -415,7 +482,7 @@ export const createStampTools = ({
     target.transform(m[0], m[1], m[2], m[3], m[4], m[5]);
     target.translate(ox, oy);
 
-    const da = sourceCenter(stato, pixel);
+    const da = sourceCenter(S.allineamento, pixel);
 
     // La diretta: dentro il tondo del pennello ci sono i pixel VERI che stanno
     // per essere copiati. Solo quando una sorgente è stata scelta — prima non
@@ -470,27 +537,31 @@ export const createStampTools = ({
       if (!image) return false;
       const pixel = sheetPointToSourcePixel(image, point);
       if (!pixel) return false;
-      stato = pickAnchor(stato, pixel);
+      S.allineamento = pickAnchor(S.allineamento, pixel);
       apriSessione(image);
       return true;
     },
 
-    hasStampAnchor: () => stato.anchor !== null,
+    hasStampAnchor: () => S.allineamento.anchor !== null,
     clearStampAnchor: () => {
-      stato = emptyAlignment(stato.aligned);
+      S.allineamento = emptyAlignment(S.allineamento.aligned);
       pulisciAnteprima();
       chiediRender();
     },
 
     /** Allineato: lo scarto sopravvive fra un tratto e l'altro. */
-    getStampAligned: () => stato.aligned,
+    getStampAligned: () => S.allineamento.aligned,
     setStampAligned: (aligned: boolean) => {
-      stato = { ...stato, aligned, offset: aligned ? stato.offset : null };
+      S.allineamento = {
+        ...S.allineamento,
+        aligned,
+        offset: aligned ? S.allineamento.offset : null,
+      };
     },
 
     /** L'anteprima segue il puntatore anche senza premere. */
     previewStamp: (point: { x: number; y: number }, radius: number) => {
-      if (!sessione) {
+      if (!S.sessione) {
         const image = activeImage();
         if (image) apriSessione(image);
       }
@@ -498,22 +569,22 @@ export const createStampTools = ({
     },
 
     hideStampPreview: () => {
-      inAttesa = null;
+      S.inAttesa = null;
       pulisciAnteprima();
     },
 
     beginStamp: (point: { x: number; y: number }): boolean => {
       const image = activeImage();
-      if (!image || !stato.anchor) return false;
+      if (!image || !S.allineamento.anchor) return false;
       const pixel = sheetPointToSourcePixel(image, point);
       if (!pixel) return false;
       if (!apriSessione(image)) return false;
 
-      if (!garantisciLivello(sessione as Sessione)) return false;
-      stato = beginStroke(stato, pixel);
-      dipingendo = true;
-      toccato = false;
-      ultimo = pixel;
+      if (!garantisciLivello(S.sessione as Sessione)) return false;
+      S.allineamento = beginStroke(S.allineamento, pixel);
+      S.dipingendo = true;
+      S.toccato = false;
+      S.ultimo = pixel;
       return true;
     },
 
@@ -528,47 +599,44 @@ export const createStampTools = ({
       hardness: number;
       flow: number;
     }) => {
-      const s = sessione;
-      if (!s || !dipingendo || !ultimo || !stato.offset) return;
+      const s = S.sessione;
+      if (!s || !S.dipingendo || !S.ultimo || !S.allineamento.offset) return;
       const pixel = sheetPointToSourcePixel(s.source, point);
       if (!pixel) return;
 
-      for (const to of strokePoints(ultimo, pixel, radius)) {
-        const from = sourceCenter(stato, to);
+      for (const to of strokePoints(S.ultimo, pixel, radius)) {
+        const from = sourceCenter(S.allineamento, to);
         if (from) colpo(s, from, to, radius, hardness, flow);
       }
-      ultimo = pixel;
-      toccato = true;
+      S.ultimo = pixel;
+      S.toccato = true;
       s.retouch?.set({ dirty: true });
-      inAttesa = { punto: point, radius };
+      S.inAttesa = { punto: point, radius };
       chiediRender();
     },
 
-    /** Fine del tratto: **un** salvataggio, quindi **un** annulla. */
+    /**
+     * Fine del tratto: **un** salvataggio, quindi **un** annulla.
+     *
+     * Qui c'era un `setSrc` che trasformava il canvas di lavoro in un PNG, e
+     * sembrava necessario per salvare il progetto. Non lo era, ed era dannoso:
+     * `getSrc()` di Fabric, su un elemento che è un canvas, chiama da sé
+     * `toDataURL()` — il salvataggio funziona senza fare niente. In compenso
+     * `setSrc` **sostituiva l'elemento** dell'immagine, lasciando orfano il
+     * canvas su cui si dipinge: dalla seconda pennellata in poi si dipingeva
+     * su una superficie non più collegata a nulla.
+     */
     endStamp: (): boolean => {
-      if (!dipingendo) return false;
-      dipingendo = false;
-      ultimo = null;
-      const s = sessione;
-      if (!s?.retouch || !toccato) return false;
-      toccato = false;
-      const retouch = s.retouch;
-
-      // Solo adesso si passa da un PNG, e serve: il canvas di lavoro vive in
-      // memoria, il progetto salvato no. Durante il tratto non si fa mai.
-      retouch.setSrc(
-        s.paint.toDataURL("image/png"),
-        () => {
-          retouch.set({
-            ...readGeometry(s.source),
-            dirty: true,
-          });
-          retouch.setCoords();
-          canvas.requestRenderAll();
-          save();
-        },
-        { crossOrigin: "anonymous" },
-      );
+      if (!S.dipingendo) return false;
+      S.dipingendo = false;
+      S.ultimo = null;
+      const s = S.sessione;
+      if (!s?.retouch || !S.toccato) return false;
+      S.toccato = false;
+      s.retouch.set({ dirty: true });
+      s.retouch.setCoords();
+      canvas.requestRenderAll();
+      save();
       return true;
     },
 
@@ -591,7 +659,7 @@ export const createStampTools = ({
       const retouch = retouchDi();
       if (!retouch) return false;
       canvas.remove(retouch);
-      if (sessione?.retouch === retouch) sessione = null;
+      if (S.sessione?.retouch === retouch) S.sessione = null;
       canvas.requestRenderAll();
       save();
       return true;
@@ -599,14 +667,14 @@ export const createStampTools = ({
 
     /** Chiude la sessione: la chiamano i pannelli quando si chiudono. */
     endStampSession: () => {
-      inAttesa = null;
+      S.inAttesa = null;
       pulisciAnteprima();
-      sessione = null;
-      dipingendo = false;
-      ultimo = null;
-      if (frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
+      S.sessione = null;
+      S.dipingendo = false;
+      S.ultimo = null;
+      if (S.frame) {
+        cancelAnimationFrame(S.frame);
+        S.frame = 0;
       }
       canvas.requestRenderAll();
     },

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-23",
+    date: "2026-07-26",
+    title: "Il timbro clone dipinge davvero",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il timbro clone non dipingeva: si sceglieva il punto, si trascinava, e non compariva niente. Ora funziona, ed e' verificato da una prova automatica che guarda i pixel invece di fidarsi.",
+      },
+      {
+        kind: "corretto",
+        text: "Dalla seconda pennellata in poi il timbro smetteva di rispondere, perche' il clic finiva sul livello di ritocco invece che sulla foto. Il livello adesso si fa da parte.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-22",
     date: "2026-07-26",
     title: "Il timbro clone: il tondo si vede sempre, e la diretta mostra i pixel giusti",

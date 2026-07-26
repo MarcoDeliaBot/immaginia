@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-22</title>
+  <title>Immaginia · Stato 2026.07.26-23</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-22 · aggiornata 26 luglio 2026</p>
-    <h1>Tre consegne, tre difetti trovati da Marco. Ora lo prova un browser</h1>
-    <p class="lead">Il timbro e&apos; stato consegnato tre volte e tre volte Marco ha trovato qualcosa. Ogni volta i controlli automatici erano verdi, perche&apos; nessuno di loro guardava la sola cosa che conta: <b>che lo strumento faccia qualcosa di visibile e non rompa quello che c&apos;era</b>. Da oggi c&apos;e&apos; una prova che apre l&apos;editor vero in un browser, timbra, e verifica otto promesse — compresa quella che vale di piu&apos;: la foto di partenza non viene toccata.</p>
+    <p class="meta">ROADMAP 2026.07.26-23 · aggiornata 26 luglio 2026</p>
+    <h1>«Il timbro non funziona»: aveva ragione, e i colpevoli erano due</h1>
+    <p class="lead">La prova in browser scritta poche ore prima diceva 8/8 mentre da Marco il timbro non dipingeva. Controllava che il livello <i>nascesse</i>, non che ci fosse dentro qualcosa — e faceva una pennellata sola. Riscritta per guardare i pixel, ha bocciato subito. I colpevoli erano due, e nessuno dei due dava un errore: <b>lo stato del tratto si azzerava a meta&apos;</b>, e <b>il livello di ritocco rubava i clic</b>.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card warn"><span class="tag warn">CAUSA 1</span><h3>Lo stato spariva a meta&apos; tratto</h3><p>La prima pennellata crea il livello; creare un livello salva; salvare ricostruisce l&apos;oggetto editor — e con lui si azzeravano le variabili del tratto in corso. Adesso vivono in una mappa legata al canvas, che di ricostruzioni non ne ha.</p></article>
+    <article class="card warn"><span class="tag warn">CAUSA 2</span><h3>Il ritocco rubava i clic</h3><p>Sta sopra la foto: dal secondo clic in poi era lui l&apos;oggetto attivo, e lo strumento non partiva. Ecco perche&apos; la prima pennellata sembrava funzionare e le altre no. Ora nasce non cliccabile.</p></article>
+    <article class="card ok"><span class="tag ok">COME</span><h3>Misurando, non ragionando</h3><p>Le prime tre ipotesi erano sbagliate e sono costate una build ciascuna. La strada buona: chiamare le funzioni a mano (dipingevano), contare gli eventi del mouse (quattordici, tutti ricevuti), e scoprire che l&apos;editor cambiava identita&apos; a meta&apos; tratto.</p></article>
+    <article class="card ok"><span class="tag ok">PROVA · 15</span><h3>Adesso guarda i pixel</h3><p>Foto meta&apos; blu meta&apos; arancione: si copia dal blu sull&apos;arancione e si controlla che compaia del blu. Tre pennellate, perche&apos; il difetto era «dalla seconda in poi».</p></article>
+    <article class="card ok"><span class="tag ok">MEMORIA</span><h3>Tre trappole scritte in CLAUDE.md</h3><p>Niente stato dentro <code>buildEditor</code>. Un livello sovrapposto va creato non cliccabile. Un pannello agganciato a <code>editor</code> si rismonta a ogni salvataggio. Sono costate tre consegne.</p></article>
     <article class="card warn"><span class="tag warn">CORRETTO · TONDO</span><h3>Non si vedeva finche&apos; non sceglievi la sorgente</h3><p>L&apos;anteprima usciva subito se mancava l&apos;ancoraggio: aprivi il timbro, muovevi il mouse, nulla. Ma il pennello esiste da PRIMA di scegliere da dove copiare, e vederne la misura serve proprio per decidere il raggio.</p></article>
     <article class="card warn"><span class="tag warn">CORRETTO · FILTRI</span><h3>Copiava i pixel sbagliati</h3><p>Leggevo <code>_originalElement</code> — il file come caricato — invece di <code>_element</code>, quello che si vede. Su una foto con un filtro la toppa veniva di un altro colore: nessun errore, solo un risultato che non torna.</p></article>
     <article class="card ok"><span class="tag ok">PROVA IN BROWSER</span><h3>Otto promesse verificate da una macchina</h3><p>Il pulsante apre il pannello, il tondo si vede, nasce UN livello e non uno per pennellata, <b>la foto di partenza non viene toccata</b>, il ritocco segue la foto. Gira in CI a ogni push.</p></article>

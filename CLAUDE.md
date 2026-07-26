@@ -96,6 +96,24 @@ Environment Variables**, non su GitHub.
 - **Menu Radix + Playwright**: le voci di `DropdownMenuItem` spesso non si attivano
   coi click sintetici (chiudono il menu senza selezionare). Testa la logica a monte
   o usa `.focus()` + `Enter`.
+- **Niente stato dentro `buildEditor`** (costato tre consegne, 26/7): l'oggetto
+  `editor` viene **ricostruito** a ogni cambio di cronologia — `canUndo`/`canRedo`
+  sono fra le dipendenze del suo `useMemo`. Quindi ogni variabile dichiarata
+  dentro `buildEditor` (o dentro un `createXTools` che lui chiama) **si azzera al
+  primo `save()`**. Il timbro clone perdeva la pennellata a metà: la prima
+  creava il livello, creare il livello salva, salvare ricostruiva l'editor, e la
+  sessione spariva. Nessun errore, `tsc` pulito, test unitari verdi. Quello che
+  deve sopravvivere fra due eventi del mouse va in una `WeakMap` legata al
+  **canvas** (vedi `utils/editor-stamp.ts`), non in una chiusura.
+- **Un livello sopra la foto ruba i clic** (26/7): il livello di ritocco del
+  timbro sta sopra l'immagine, quindi dal secondo clic in poi era LUI l'oggetto
+  attivo — e lo strumento, che giustamente lavora solo sulle foto, non partiva
+  più. Un oggetto "di servizio" sovrapposto va creato `selectable: false,
+  evented: false`; resta comunque selezionabile dal pannello Livelli, che usa
+  `setActiveObject`.
+- **Un pannello che si aggancia a `editor` si rismonta a ogni salvataggio**:
+  usare `[canvas, attivo]` come dipendenze dell'effetto e tenere i gestori in un
+  `useRef`, altrimenti il cleanup interrompe quello che l'utente sta facendo.
 - **i18n async**: il dizionario si carica dopo il mount → nei test attendi il testo
   localizzato (waitForSelector/waitForFunction) prima di asserire.
 

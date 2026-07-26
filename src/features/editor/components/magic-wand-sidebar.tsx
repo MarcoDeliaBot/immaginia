@@ -24,7 +24,7 @@
 //   che non risponde.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { fabric } from "fabric";
 import { Eraser, Scissors, Wand2 } from "lucide-react";
 
@@ -71,19 +71,27 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
   // Il clic si ascolta solo mentre il pannello è aperto, e si toglie alla
   // chiusura: un ascoltatore rimasto acceso trasformerebbe ogni clic
   // successivo in una cancellazione a sorpresa.
+  // Stessa trappola del timbro (26/7): `editor` è un oggetto nuovo a ogni
+  // cambio di cronologia, quindi un effetto che dipende da lui si smonta e
+  // rimonta a ogni salvataggio — spegnendo e riaccendendo la modalità pennello
+  // in continuazione. Qui non si perdeva un tratto, perché la bacchetta è un
+  // clic solo, ma il rimedio è lo stesso: agganciarsi a ciò che è stabile.
+  const azione = useRef(onCanvasClick);
+  azione.current = onCanvasClick;
+  const editorRef = useRef(editor);
+  editorRef.current = editor;
+  const canvas = editor?.canvas;
+
   useEffect(() => {
-    const canvas = editor?.canvas;
     if (!canvas || !attivo) return;
-    // Stesso motivo del timbro: sul foglio un clic-e-trascina sposta
-    // l'oggetto, e la bacchetta finirebbe per mirare a un'immagine che si è
-    // già mossa sotto il dito.
-    editor?.setPixelToolActive(true);
-    canvas.on("mouse:down", onCanvasClick);
+    const click = (event: fabric.IEvent) => azione.current(event);
+    editorRef.current?.setPixelToolActive(true);
+    canvas.on("mouse:down", click);
     return () => {
-      editor?.setPixelToolActive(false);
-      canvas.off("mouse:down", onCanvasClick);
+      editorRef.current?.setPixelToolActive(false);
+      canvas.off("mouse:down", click);
     };
-  }, [editor, attivo, onCanvasClick]);
+  }, [canvas, attivo]);
 
   return (
     <aside

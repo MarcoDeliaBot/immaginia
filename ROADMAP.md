@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-22`, timbro verificato in browser: tondo sempre visibile, pixel filtrati, prova e2e in CI) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **26 luglio 2026** (roadmap `2026.07.26-23`, il timbro dipinge davvero: stato fuori da buildEditor, ritocco non cliccabile, prova a 15 verifiche) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,93 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.26-23 — «il timbro non funziona»: aveva ragione, e i colpevoli erano due
+
+Marco, netto: **«il timbro non funziona, cazzo provalo prima di dire che
+funzioni.»**
+
+Aveva ragione su tutto, compreso il rimprovero. La prova in browser scritta
+poche ore prima diceva 8/8 mentre da lui lo strumento non dipingeva: **un test
+che dice verde mentre l'utente dice rotto è peggio di nessun test**, perché
+sposta la fiducia sul posto sbagliato.
+
+Il test controllava che il livello di ritocco **nascesse**, non che ci fosse
+dentro qualcosa. E faceva **una sola pennellata**. Riscritto per guardare i
+pixel, ha bocciato subito: *zero* dipinti.
+
+### Colpevole 1 · Lo stato del tratto viveva in una chiusura che si azzerava
+
+`createStampTools` viene chiamata dentro `buildEditor`, e **`buildEditor` gira a
+ogni ricostruzione dell'oggetto editor** — `canUndo`/`canRedo` sono fra le
+dipendenze del suo `useMemo`. La sequenza era questa:
+
+1. si preme e comincia il tratto;
+2. la prima pennellata crea il livello di ritocco;
+3. creare un livello chiama `save()`;
+4. `save()` fa passare «si può annullare» da falso a vero;
+5. l'editor viene ricostruito, e con lui `sessione`, `dipingendo`, `ultimo`
+   **tornano a zero — nel mezzo del tratto**.
+
+Da fuori: si trascina e non compare niente. Nessun errore, nessuna eccezione,
+`tsc` pulito, unitari verdi. Adesso lo stato sta in una `WeakMap` legata al
+**canvas**, che di ricostruzioni non ne ha.
+
+### Colpevole 2 · Il livello di ritocco rubava i clic
+
+Il ritocco sta **sopra** la foto. Dalla seconda pennellata in poi il clic
+trovava lui, Fabric lo rendeva l'oggetto attivo, e lo strumento — che
+giustamente lavora solo sulle foto — non partiva più. Ecco perché la prima
+sembrava funzionare e le altre no.
+
+Il livello nasce `selectable: false, evented: false`, e in più, se per qualunque
+strada l'oggetto attivo fosse un ritocco, si risale alla sua foto invece di
+arrendersi. Due difese, perché una sola non basta: questo difetto ha attraversato
+tre consegne.
+
+### Come sono stati trovati
+
+Non ragionando: **misurando**. Chiamando le funzioni del timbro a mano dipingeva
+(1627 pixel), quindi il motore era sano e il guasto stava nel percorso del
+mouse. Una sonda ha contato gli eventi: Fabric ne emetteva quattordici, il
+pannello li riceveva tutti, `moveStamp` non veniva mai raggiunta. Da lì
+l'identità dell'oggetto editor, che cambiava a metà tratto.
+
+Le prime tre ipotesi — cleanup dell'effetto, `setSrc` che orfanava il canvas,
+sovrapposizione dei tratti — erano **sbagliate**. Sono state scartate una per
+una, e ognuna è costata una build. È il modo lento; è anche l'unico che porta
+alla causa invece che a una toppa.
+
+### La prova, riscritta perché servisse
+
+`e2e/smoke-clone-stamp.mjs` adesso fa **quindici** verifiche su una foto metà
+blu e metà arancione, e guarda i pixel:
+
+· il tondo del pennello si vede, anche prima di scegliere la sorgente;
+· la prima pennellata dipinge davvero — e di che colore;
+· **la seconda e la terza dipingono come la prima** (era «dalla seconda in poi»);
+· nasce **un** livello, non uno per pennellata;
+· **la foto di partenza non viene toccata**;
+· il ritocco finisce nel progetto salvato, coi suoi pixel;
+· spostando la foto, il ritocco la segue.
+
+La taratura di questa prova ha sbagliato in **entrambe** le direzioni prima di
+funzionare: tratti troppo vicini si ridipingono sopra e il conto non cresce;
+troppo lontani e la sorgente esce dalla foto. Sta scritto nel file, perché il
+prossimo che lo tocca non ci perda un'ora.
+
+### Le tre trappole sono ora in CLAUDE.md
+
+Niente stato dentro `buildEditor`. Un livello sovrapposto va creato non
+cliccabile. Un pannello che si aggancia a `editor` si rismonta a ogni
+salvataggio. Sono costate tre consegne: adesso le legge chiunque riprenda il
+lavoro, prima di ripagarle.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **543/543** · **timbro clone 15/15 in
+browser** · contratto plugin 11/11 · coerenza roadmap · budget rispettati ·
+`npm run staging` verde su tutte e sei le suite.
 
 ## ✅ RELEASE 2026.07.26-22 — il timbro provato da un browser, non solo dai test
 

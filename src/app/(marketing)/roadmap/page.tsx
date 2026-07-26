@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-22";
+const ROADMAP_VERSION = "2026.07.26-23";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-23
+  "Corretto: il timbro clone non dipingeva. Si sceglieva il punto, si trascinava, e non compariva niente. Ora funziona, ed e' verificato da una prova automatica che guarda i pixel invece di fidarsi",
+  "Corretto: dalla seconda pennellata in poi il timbro smetteva di rispondere, perche' il clic finiva sul livello di ritocco invece che sulla foto",
   // Release 2026.07.26-22
   "Corretto: il tondo del pennello del timbro non compariva finche' non sceglievi il punto da cui copiare. Ora si vede sempre, della misura che hai impostato",
   "Corretto: su una foto con un filtro, il timbro copiava i pixel dell’immagine originale invece di quelli che vedi, e la toppa veniva di un altro colore",

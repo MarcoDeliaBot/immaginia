@@ -15,6 +15,7 @@ const audit = read("docs/AUDIT-ROADMAP-2026-07-24.md");
 // funzioni esistono gia: se resta indietro, la prossima analisi ripropone cose
 // fatte.
 const analisi = read("docs/ANALISI-CONCORRENZA-2026-07.md");
+const claudeMd = read("CLAUDE.md");
 const changelog = read("src/lib/changelog.ts");
 const changelogPage = read("src/app/(marketing)/changelog/page.tsx");
 
@@ -108,7 +109,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-22") &&
+  roadmap.includes("RELEASE 2026.07.26-23") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -224,7 +225,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-22") &&
+  roadmap.includes("RELEASE 2026.07.26-23") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -245,7 +246,7 @@ check(
 // ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
 // è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
 check(
-  roadmap.includes("RELEASE 2026.07.26-22") &&
+  roadmap.includes("RELEASE 2026.07.26-23") &&
     continua.includes("RELEASE 2026.07.26-20") &&
     continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
     stato.includes("Il timbro si usa, finalmente") &&
@@ -271,7 +272,7 @@ check(
 // se un giorno tornasse distruttivo senza che nessuno se ne accorga, questa
 // riga in tre documenti sarebbe una bugia scritta.
 check(
-  roadmap.includes("RELEASE 2026.07.26-22") &&
+  roadmap.includes("RELEASE 2026.07.26-23") &&
     continua.includes("Il ritocco va su un livello suo") &&
     stato.includes("La foto non si tocca piu") &&
     changelog.includes("livello separato che puoi nascondere") &&
@@ -288,6 +289,17 @@ check(
     read("package.json").includes("e2e/smoke-clone-stamp.mjs") &&
     roadmap.includes("smoke-clone-stamp"),
   "la prova in browser del timbro esiste, gira in CI ed e' citata nella roadmap",
+);
+
+// Release 23 (26/7). Le tre trappole che sono costate tre consegne devono
+// restare scritte dove le legge chi riprende il lavoro: CLAUDE.md e il primo
+// file che si apre, e una lezione pagata e scritta solo li' non si ripaga.
+check(
+  claudeMd.includes("Niente stato dentro `buildEditor`") &&
+    claudeMd.includes("ruba i clic") &&
+    roadmap.includes("RELEASE 2026.07.26-23") &&
+    continua.includes("Lo stato del tratto viveva in una chiusura che si azzerava"),
+  "le trappole del timbro sono scritte dove si leggono prima di ripagarle",
 );
 
 console.log(
