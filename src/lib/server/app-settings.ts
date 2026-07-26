@@ -58,28 +58,65 @@ export const decryptSecret = (stored: string): string => {
   }
 };
 
-/** Legge un gruppo di impostazioni. Mai un'eccezione: al massimo una mappa vuota. */
-export const readSettings = async (
-  keys: string[],
-): Promise<Record<string, string>> => {
-  if (!keys.length) return {};
+/**
+ * Esito di una lettura. **`stato` esiste per un motivo pagato caro** (26/7):
+ * la prima versione tornava una mappa vuota sia quando non c'era niente da
+ * leggere sia quando la query falliva. Le due cose sembrano uguali e non lo
+ * sono: il pannello diceva «impostazioni salvate» e un istante dopo «nessun
+ * server configurato», perché ogni lettura falliva in silenzio e si ripiegava
+ * sulle variabili d'ambiente. Un errore travestito da risposta valida è
+ * peggio di un errore.
+ */
+export interface SettingsRead {
+  values: Record<string, string>;
+  stato: "ok" | "tabella-assente" | "errore";
+  /** Il messaggio del database, quando c'è: serve a dire *cosa* non va. */
+  dettaglio?: string;
+}
+
+/**
+ * Legge un gruppo di impostazioni. Mai un'eccezione — ma dice sempre se ha
+ * potuto leggere davvero.
+ *
+ * Si prende **tutta** la tabella e si filtra qui: contiene una manciata di
+ * righe di configurazione, e una `WHERE "key" = ANY(...)` con un array
+ * interpolato è esattamente ciò che si era rotto (Drizzle espande l'array in
+ * `($1, $2)`, cioè un costruttore di riga, e Postgres rifiuta la query).
+ * Nessun filtro, nessun modo di sbagliarlo.
+ */
+export const readSettings = async (keys: string[]): Promise<SettingsRead> => {
+  if (!keys.length) return { values: {}, stato: "ok" };
   try {
-    const result = await db.execute(sql`
-      SELECT "key", "value" FROM "app_setting"
-      WHERE "key" = ANY(${keys})
-    `);
-    const map: Record<string, string> = {};
+    const result = await db.execute(
+      sql`SELECT "key", "value" FROM "app_setting" LIMIT 500`,
+    );
+    const wanted = new Set(keys);
+    const values: Record<string, string> = {};
     for (const row of rowsOf(result)) {
-      map[String(row.key)] = String(row.value ?? "");
+      const name = String(row.key);
+      if (wanted.has(name)) values[name] = String(row.value ?? "");
     }
-    return map;
-  } catch {
-    // Tabella non ancora migrata: si ricade sulle variabili d'ambiente.
-    return {};
+    return { values, stato: "ok" };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    // «relation does not exist» = migrazione non ancora eseguita: è un caso
+    // previsto, con una risposta precisa da dare a chi guarda il pannello.
+    const assente = /does not exist|relation .* does not exist/i.test(message);
+    return {
+      values: {},
+      stato: assente ? "tabella-assente" : "errore",
+      dettaglio: message.slice(0, 200),
+    };
   }
 };
 
-/** Scrive un gruppo di impostazioni. Torna false se la tabella non c'è. */
+/**
+ * Scrive un gruppo di impostazioni. Torna false se la tabella non c'è.
+ *
+ * Chi chiama **non deve fidarsi del `true`** per dire all'utente «salvato e
+ * attivo»: deve rileggere. Scrivere e leggere passano da due query diverse, e
+ * finché non si è provata la seconda non si sa se la configurazione è viva.
+ */
 export const writeSettings = async (
   values: Record<string, string>,
   updatedBy: string | null,

@@ -5,6 +5,12 @@
 // campo vuoto significhi «lascia quella che c'è» e non «cancellala», che la
 // prova di invio riporti il messaggio del server di posta invece di un generico
 // «non riuscito», e che si dica da dove arriva la configurazione attiva.
+//
+// Aggiunto il 26/7 dopo una segnalazione di Marco: il pannello mostrava
+// «salvate» e sotto «nessun server configurato». Il mock precedente rispondeva
+// sempre bene al salvataggio, quindi il difetto non poteva emergere. Ora c'è
+// anche il caso in cui la SCRITTURA riesce ma la RILETTURA no — il vero
+// scenario che era sfuggito.
 import { chromium } from "playwright";
 
 const ok = [];
@@ -35,6 +41,9 @@ let source = "ambiente";
 let lastPost = null;
 let testTo = null;
 let testMode = "ok";
+// Quando è true il server accetta la scrittura ma non ritrova la
+// configurazione: è ciò che succedeva davvero con la tabella non migrata.
+let rereadFails = false;
 
 await page.route("**/api/admin/**", async (route) => {
   const url = new URL(route.request().url());
@@ -46,6 +55,16 @@ await page.route("**/api/admin/**", async (route) => {
 
   if (url.pathname.endsWith("/smtp/test")) {
     testTo = JSON.parse(route.request().postData() || "{}").to;
+    if (rereadFails) {
+      return json(
+        {
+          ok: false,
+          error:
+            "La tabella delle impostazioni non esiste ancora: premi «Esegui la migrazione» qui sopra, poi salva di nuovo.",
+        },
+        400,
+      );
+    }
     if (testMode === "ko") {
       return json({
         ok: false,
@@ -59,6 +78,20 @@ await page.route("**/api/admin/**", async (route) => {
   if (url.pathname.endsWith("/smtp")) {
     if (method === "POST") {
       lastPost = JSON.parse(route.request().postData() || "{}");
+      if (rereadFails) {
+        return json(
+          {
+            ok: false,
+            errors: [
+              "Scritto, ma la tabella delle impostazioni non si rilegge: esegui «Esegui la migrazione» qui sopra e salva di nuovo.",
+            ],
+            settings: { ...stored, host: "", configured: false },
+            source: "nessuna",
+            lettura: "tabella-assente",
+          },
+          503,
+        );
+      }
       // Il vero server fa `mergeSmtp`: password vuota = si tiene quella che c'è.
       stored = {
         host: lastPost.host,
@@ -166,6 +199,47 @@ try {
     { timeout: 15_000 },
   );
   check(true, "il rifiuto del server di posta viene riportato per esteso, codice compreso");
+
+  // ── 6. Scritto ma non rileggibile: MAI dire «salvato» ──
+  // È il difetto segnalato da Marco. Il salvataggio andava a buon fine, la
+  // rilettura no, e il pannello mostrava comunque la conferma verde.
+  rereadFails = true;
+  testMode = "ok";
+  await page.fill('[data-testid="smtp-host"]', "mail.immaginia.com");
+  await page.click('[data-testid="smtp-save"]');
+  await page.waitForSelector('[data-testid="smtp-errors"]', { timeout: 10_000 });
+  check(
+    (await page.textContent('[data-testid="smtp-errors"]')).includes("migrazione"),
+    "se la rilettura fallisce si dice di eseguire la migrazione, non «salvato»",
+  );
+  check(
+    (await page.locator('[data-testid="smtp-message"]').count()) === 0,
+    "nessuna conferma verde quando la configurazione non è stata riletta",
+  );
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="smtp-source"]')
+        ?.textContent?.includes("non leggibile"),
+    { timeout: 10_000 },
+  );
+  check(true, "lo stato dichiara che la configurazione non è leggibile");
+
+  // ── 7. E la prova d'invio spiega lo STESSO problema, non un altro ──
+  await page.click('[data-testid="smtp-test-send"]');
+  await page.waitForFunction(
+    () =>
+      document
+        .querySelector('[data-testid="smtp-test-result"]')
+        ?.textContent?.includes("migrazione"),
+    { timeout: 15_000 },
+  );
+  check(
+    !(await page.textContent('[data-testid="smtp-test-result"]')).includes(
+      "salva prima le impostazioni",
+    ),
+    "non si chiede di salvare ciò che è già stato salvato: si dice il problema vero",
+  );
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
 }

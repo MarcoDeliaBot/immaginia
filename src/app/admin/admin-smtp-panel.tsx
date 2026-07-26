@@ -15,11 +15,19 @@
 //   cose diverse e la differenza si scopre solo provando;
 // · quando il server rifiuta, si riporta **il suo messaggio**: è la cosa più
 //   utile che abbiamo, molto più di un generico «non riuscito».
+//
+// Correzione del 26/7 (segnalazione di Marco): il pannello mostrava «salvate»
+// e sotto «nessun server configurato». Il salvataggio riusciva, la rilettura
+// no, e il messaggio verde arrivava comunque perché il server dichiarava il
+// successo senza verificarlo. Ora la conferma verde compare **solo** se il
+// server ha riletto la configurazione dal database.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useState } from "react";
 import { Mail, RefreshCw, Send } from "lucide-react";
 
 import { adminHeaders } from "./admin-types";
+
+type Lettura = "ok" | "tabella-assente" | "errore";
 
 interface SmtpView {
   host: string;
@@ -45,6 +53,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   const [from, setFrom] = useState("");
   const [hasPassword, setHasPassword] = useState(false);
   const [source, setSource] = useState<string>("nessuna");
+  const [lettura, setLettura] = useState<Lettura>("ok");
   const [warnings, setWarnings] = useState<string[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [message, setMessage] = useState<string | null>(null);
@@ -53,7 +62,12 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   const [testBusy, setTestBusy] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const apply = useCallback((data: { settings?: SmtpView; warnings?: string[]; source?: string }) => {
+  const apply = useCallback((data: {
+    settings?: SmtpView;
+    warnings?: string[];
+    source?: string;
+    lettura?: Lettura;
+  }) => {
     const settings = data?.settings;
     if (settings) {
       setHost(settings.host ?? "");
@@ -64,6 +78,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
     }
     setWarnings(Array.isArray(data?.warnings) ? data.warnings : []);
     if (typeof data?.source === "string") setSource(data.source);
+    if (data?.lettura) setLettura(data.lettura);
   }, []);
 
   const load = useCallback(async () => {
@@ -95,6 +110,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok || body?.ok === false) {
+        apply(body);
         setErrors(
           Array.isArray(body?.errors) && body.errors.length
             ? body.errors
@@ -104,7 +120,11 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
       }
       apply(body);
       setPass("");
-      setMessage("Impostazioni salvate. Ora prova a inviare un'email.");
+      // «Rilette dal database» e non «salvate»: la differenza fra le due è
+      // esattamente il difetto che questo pannello aveva.
+      setMessage(
+        "Impostazioni salvate e rilette dal database. Ora prova a inviare un'email.",
+      );
     } catch {
       setErrors(["Non salvato: rete non raggiungibile."]);
     } finally {
@@ -134,11 +154,15 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   };
 
   const sourceLabel =
-    source === "database"
-      ? "impostata da qui"
-      : source === "ambiente"
-        ? "presa dalle variabili su Vercel"
-        : "non ancora configurata";
+    lettura === "tabella-assente"
+      ? "non leggibile: manca la tabella, esegui prima la migrazione"
+      : lettura === "errore"
+        ? "non leggibile: il database ha risposto con un errore"
+        : source === "database"
+          ? "impostata da qui"
+          : source === "ambiente"
+            ? "presa dalle variabili su Vercel"
+            : "non ancora configurata";
 
   return (
     <section className="space-y-3" data-testid="admin-smtp">

@@ -194,6 +194,27 @@ for (const { label, module, consumer, marker } of splitModules) {
   if (!wired) failures.push(label);
 }
 
+// ── `= ANY(${array})` nell'SQL grezzo (26/7) ──
+// Drizzle espande un array interpolato in una LISTA di parametri: `ANY($1,$2)`
+// diventa `ANY(($1, $2))`, che per Postgres è un costruttore di riga e non un
+// array. La query fallisce sempre. È costato un pannello SMTP che diceva
+// «salvato» e un istante dopo «nessun server configurato», perché l'errore era
+// ingoiato da un catch e travestito da risultato vuoto. Per una manciata di
+// righe si legge la tabella e si filtra in JavaScript.
+const anyArray = sourceFiles.filter((file) =>
+  /=\s*ANY\(\$\{/.test(readFileSync(file, "utf8")),
+);
+if (anyArray.length) {
+  failures.push("ANY() con array interpolato");
+  report.push(
+    `FAIL · SQL grezzo: \`= ANY(\${...})\` in ${anyArray
+      .map((file) => path.relative(root, file))
+      .join(", ")}`,
+  );
+} else {
+  report.push("PASS · SQL grezzo: nessun `= ANY(${array})`, che Drizzle rompe");
+}
+
 // ── Modelli AI self-hostati (26/7) ──
 // I **pesi** non sono nel repository (decine di MB, scaricati a build-time),
 // ma i file di configurazione sì, e sono piccoli. Se qualcuno li cancellasse

@@ -33,6 +33,80 @@
 
 ---
 
+## 🔧 CORREZIONE 2026.07.26-17b — «salvato» e «nessun server configurato» insieme
+
+Segnalazione di Marco, con schermata: il pannello SMTP mostrava la conferma
+verde *«Impostazioni salvate»* e due centimetri sotto *«Nessun server di posta
+configurato: salva prima le impostazioni»*. Due affermazioni opposte nella
+stessa pagina.
+
+### La causa
+
+`readSettings` filtrava così:
+
+```ts
+WHERE "key" = ANY(${keys})
+```
+
+Drizzle **non** manda un array a Postgres: espande l'array in una lista di
+parametri, e la query che parte è
+
+```sql
+WHERE "key" = ANY(($1, $2))
+```
+
+cioè un **costruttore di riga**, non un array. Postgres la rifiuta, sempre. Il
+`catch` la trasformava in una mappa vuota, si ripiegava sulle variabili
+d'ambiente, e da lì «nessun server configurato».
+
+Era l'unica occorrenza di quel costrutto in tutto il progetto: nessun altro
+codice l'aveva mai esercitato, quindi non era mai stata provata.
+
+### Perché nessun test l'ha preso
+
+Due errori miei, che contano più del refuso SQL:
+
+1. **Il `catch` restituiva un valore plausibile.** Mappa vuota per «non c'è
+   niente» e mappa vuota per «la query è rotta»: indistinguibili. Un errore
+   travestito da risposta valida è peggio di un errore.
+2. **La rotta dichiarava `source: "database"` senza averlo verificato**, e il
+   test e2e faceva lo stesso: il mock rispondeva sempre bene al salvataggio, e
+   lo scenario «scrittura riuscita, rilettura fallita» non esisteva.
+
+### Che cosa è cambiato
+
+· `readSettings` legge la tabella intera (poche righe di configurazione) e
+  filtra in JavaScript: nessun filtro SQL, nessun modo di sbagliarlo.
+· Torna `{values, stato}` con `stato` fra `ok`, `tabella-assente`, `errore`, e
+  il messaggio del database. Il vuoto e il rotto non si confondono più.
+· `POST /api/admin/smtp` **rilegge dopo aver scritto** e risponde 503 se non
+  ritrova la configurazione. Il verde compare solo dopo una rilettura riuscita,
+  e dice «salvate **e rilette dal database**».
+· `POST /api/admin/smtp/test` distingue «non l'hai ancora salvata» da «non
+  riesco a rileggerla» da «manca la tabella»: tre problemi, tre gesti diversi.
+· Budget bloccante nuovo: nessun `= ANY(${...})` nell'SQL grezzo di `src/`.
+· `e2e/test-admin-smtp` ha ora lo scenario mancante — scrittura ok, rilettura
+  no — e verifica che **non** compaia la conferma verde.
+
+### Il server di posta di Marco: verificato dal vivo
+
+· `smtp.immaginia.com` **non esiste** nel DNS (`NXDOMAIN`).
+· Il record MX di immaginia.com è **`mail.immaginia.com`** → 77.39.213.118.
+· Porta **465 aperta**; 587 e 25 chiuse.
+· Banner: `220 v02mup-primosugoogl.sphostserver.com ESMTP Postfix`, con
+  `AUTH PLAIN LOGIN`.
+· ⚠️ Il certificato TLS è **quello autofirmato di Plesk** (`CN=Plesk`), non uno
+  valido per `mail.immaginia.com`. Nodemailer rifiuta un certificato non
+  verificabile: finché non si genera un Let's Encrypt in Plesk e non si attiva
+  «proteggi il server di posta», l'invio fallirà.
+  **Non ho disattivato la verifica del certificato**: renderebbe la connessione
+  che trasporta la password non autenticata, ed è una scelta che spetta a
+  Marco, non un ripiego da prendere di nascosto.
+· La prova di invio ora **spiega** questi casi: certificato non valido, nome
+  inesistente, porta chiusa, credenziali rifiutate.
+
+---
+
 ## ✅ RELEASE 2026.07.26-17 — generatore, critica, email e sesto split
 
 Marco: «procedi fino a portare al completamento i punti da 1 a 8» — la coda

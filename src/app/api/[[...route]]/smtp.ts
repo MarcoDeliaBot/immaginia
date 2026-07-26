@@ -5,6 +5,13 @@
 // nome del dominio, ed è un potere che non si condivide con gli admin.
 //
 // La password **non esce mai** da qui: in lettura si dice soltanto se c'è.
+//
+// Correzione del 26/7, dopo una segnalazione di Marco: il pannello diceva
+// «impostazioni salvate» e subito sotto «nessun server configurato». Il
+// salvataggio riusciva, la **rilettura** falliva in silenzio, e la risposta
+// dichiarava `source: "database"` senza averlo verificato. Ora dopo aver
+// scritto si **rilegge**, e si riferisce quello che si è letto davvero: una
+// scrittura riuscita non è una configurazione attiva finché non la si rivede.
 // ─────────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 import { Hono } from "hono";
@@ -22,23 +29,42 @@ import {
   smtpWarnings,
   validateSmtp,
 } from "@/lib/smtp-config";
-import {
-  loadSmtpConfig,
-  saveSmtpConfig,
-  smtpSource,
-} from "@/lib/server/smtp-store";
+import { loadSmtp, saveSmtpConfig } from "@/lib/server/smtp-store";
+
+/**
+ * Alcuni errori di invio hanno una causa nota e una soluzione precisa: dirla
+ * qui evita di far cercare a mano un messaggio in inglese. Si **aggiunge** al
+ * messaggio del server, non lo sostituisce: quello resta la fonte.
+ */
+const diagnosi = (message: string): string => {
+  if (/self.signed|SELF_SIGNED|altnames|CERT_|unable to verify/i.test(message)) {
+    return " — Il certificato TLS del server di posta non è valido per quel nome (spesso è quello predefinito di Plesk). Si risolve nel pannello ServerPlan: genera un certificato Let's Encrypt per il dominio e attiva «proteggi il server di posta» con quello.";
+  }
+  if (/ENOTFOUND|getaddrinfo/i.test(message)) {
+    return " — Quel nome non esiste nel DNS: controlla il server di posta in uscita. Per immaginia.com il record MX punta a mail.immaginia.com.";
+  }
+  if (/ETIMEDOUT|ECONNREFUSED/i.test(message)) {
+    return " — Nessuna risposta su quella porta: prova la 465, l'unica aperta sul server di ServerPlan.";
+  }
+  if (/535|authentication|AUTH/i.test(message)) {
+    return " — Utente o password non accettati: la casella deve esistere sul server, e l'utente è di norma l'indirizzo completo.";
+  }
+  return "";
+};
 
 const app = new Hono<{ Variables: AdminVariables }>()
   .get("/", async (c) => {
     if (!(await allowAdminSuper(c))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
-    const config = await loadSmtpConfig();
+    const loaded = await loadSmtp();
     return c.json({
       ok: true,
-      settings: describeSmtp(config),
-      warnings: config.host ? smtpWarnings(config) : [],
-      source: await smtpSource(),
+      settings: describeSmtp(loaded.config),
+      warnings: loaded.config.host ? smtpWarnings(loaded.config) : [],
+      source: loaded.origine,
+      lettura: loaded.lettura,
+      dettaglio: loaded.dettaglio,
       ports: SMTP_PORTS,
     });
   })
@@ -59,7 +85,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
       if (!(await allowAdminSuper(c))) {
         return c.json({ error: "Unauthorized" }, 401);
       }
-      const current = await loadSmtpConfig();
+      const current = (await loadSmtp()).config;
       const merged = mergeSmtp(current, c.req.valid("json"));
       const check = validateSmtp(merged);
       if (!check.ok) return c.json({ ok: false, errors: check.errors }, 400);
@@ -79,11 +105,33 @@ const app = new Hono<{ Variables: AdminVariables }>()
           503,
         );
       }
+      // Rilettura: è l'unico modo per sapere se ciò che si è scritto è anche
+      // ciò che il resto dell'applicazione userà per spedire.
+      const reread = await loadSmtp();
+      if (reread.lettura !== "ok" || reread.origine !== "database") {
+        return c.json(
+          {
+            ok: false,
+            errors: [
+              reread.lettura === "tabella-assente"
+                ? "Scritto, ma la tabella delle impostazioni non si rilegge: esegui «Esegui la migrazione» qui sopra e salva di nuovo."
+                : `Scritto, ma la rilettura non ha trovato la configurazione${
+                    reread.dettaglio ? `: ${reread.dettaglio}` : "."
+                  }`,
+            ],
+            settings: describeSmtp(reread.config),
+            source: reread.origine,
+            lettura: reread.lettura,
+          },
+          503,
+        );
+      }
       return c.json({
         ok: true,
-        settings: describeSmtp(check.config),
-        warnings: smtpWarnings(check.config),
-        source: "database",
+        settings: describeSmtp(reread.config),
+        warnings: smtpWarnings(reread.config),
+        source: reread.origine,
+        lettura: reread.lettura,
       });
     },
   )
@@ -97,10 +145,21 @@ const app = new Hono<{ Variables: AdminVariables }>()
       if (!(await allowAdminSuper(c))) {
         return c.json({ error: "Unauthorized" }, 401);
       }
-      const config = await loadSmtpConfig();
+      const loaded = await loadSmtp();
+      const config = loaded.config;
       if (!config.host) {
+        // Distinguere «non l'hai ancora salvata» da «non riesco a rileggerla»:
+        // sono due problemi diversi e chiedono due gesti diversi.
         return c.json(
-          { ok: false, error: "Nessun server di posta configurato: salva prima le impostazioni." },
+          {
+            ok: false,
+            error:
+              loaded.lettura === "tabella-assente"
+                ? "La tabella delle impostazioni non esiste ancora: premi «Esegui la migrazione» qui sopra, poi salva di nuovo."
+                : loaded.lettura === "errore"
+                  ? `Non riesco a rileggere le impostazioni salvate: ${loaded.dettaglio ?? "errore del database"}`
+                  : "Nessun server di posta configurato: salva prima le impostazioni.",
+          },
           400,
         );
       }
@@ -130,11 +189,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
       } catch (error) {
         // Il messaggio del server di posta è la cosa più utile che abbiamo:
         // si riporta com'è, troncato, invece di un generico «non riuscito».
+        const raw = String(error instanceof Error ? error.message : error);
         return c.json({
           ok: false,
-          error: `Il server ha rifiutato l'invio: ${String(
-            error instanceof Error ? error.message : error,
-          ).slice(0, 240)}`,
+          error: `Il server ha rifiutato l'invio: ${raw.slice(0, 240)}${diagnosi(raw)}`,
         });
       }
     },
