@@ -179,6 +179,33 @@ Cambiato:
 **Serve Marco:** SPF e DKIM nel «Pannello DNS» di ServerPlan. Finché non ci
 sono, nessuna email di Immaginia raggiunge un indirizzo Gmail.
 
+### Pannello Livelli: tre difetti da una scelta sola (26/7)
+
+Schermata di Marco su un menù bar. Il pannello rasterizzava **ogni** livello
+con `toDataURL`. Sembra la scelta più uniforme, e produceva tre guasti insieme:
+
+1. **I prezzi arrivavano tagliati.** «€4.50» diventava «€4.5C», «€4.00»
+   «€4.0(». La rasterizzazione ritaglia sulla larghezza dichiarata
+   dell'oggetto e i glifi sporgono: l'ultimo carattere veniva mangiato a metà.
+   Un pannello che mostra prezzi sbagliati è peggio di un pannello senza
+   anteprime.
+2. **Le linee di separazione davano riquadri grigi vuoti.** Una linea è alta
+   un pixel: l'anteprima è un'immagine 220×1, invisibile. Tre righe sembravano
+   guaste ed erano solo linee.
+3. Il testo rasterizzato era comunque **meno leggibile** di quello vero.
+
+La regola giusta non è «tutto uguale», è **ogni cosa come si legge meglio**:
+`utils/layer-preview.ts` (puro, 12 test) decide fra testo, immagine e icona.
+Un testo si scrive — non si taglia mai e resta nitido a ogni zoom; una foto
+resta un'anteprima, dove serve davvero; una linea mostra icona e nome.
+
+Il troncamento è **nostro e con i puntini**, non lasciato al CSS: così si vede
+che manca qualcosa, invece di scambiare un titolo tagliato per un titolo corto.
+
+`test-layers` ha ora nella scena un prezzo e una linea — i due casi della
+schermata — e verifica il **contenuto** («€4.50» si legge intero), non
+l'aspetto.
+
 ### Corsa nel test dell'attività, trovata dalla CI (26/7)
 
 `test-attivita` leggeva il parametro `limit` della richiesta **subito dopo**

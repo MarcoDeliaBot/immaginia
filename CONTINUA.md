@@ -139,6 +139,21 @@ pannello dichiarava «inviata» ciò che il server aveva solo **accettato**.
 
 **Serve Marco:** SPF e DKIM nel Pannello DNS di ServerPlan.
 
+### Pannello Livelli: tre difetti da una scelta sola (26/7)
+
+Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:
+i prezzi tagliati («€4.50» → «€4.5C», perché il ritaglio segue la larghezza
+dichiarata e i glifi sporgono), le linee di separazione ridotte a riquadri
+grigi vuoti (un'immagine 220×1 non si vede), e il testo comunque meno
+leggibile del testo vero.
+
+`utils/layer-preview.ts` (puro, 12 test) decide fra **testo, immagine e
+icona**: un testo si scrive, una foto resta anteprima, una linea mostra icona
+e nome. Il troncamento è nostro e con i puntini, non lasciato al CSS.
+
+`test-layers` ha ora un prezzo e una linea nella scena, e verifica il
+contenuto — «€4.50» si legge intero — non l'aspetto.
+
 ### Corsa nel test dell'attività, trovata dalla CI (26/7)
 
 `test-attivita` leggeva `limit` subito dopo la comparsa del contenitore, ma la

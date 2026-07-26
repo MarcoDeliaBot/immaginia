@@ -35,9 +35,16 @@ try {
     const g1 = new f.Rect({ left: 600, top: 600, width: 80, height: 80, fill: "#ee1111" });
     const g2 = new f.Rect({ left: 640, top: 640, width: 80, height: 80, fill: "#1111ee" });
     const grp = new f.Group([g1, g2], { left: 600, top: 600 });
+    // Un prezzo e una linea di separazione: sono i due casi della schermata di
+    // Marco (26/7) — il prezzo arrivava tagliato («€4.5C») e la linea dava un
+    // riquadro grigio vuoto.
+    const prezzo = new f.Textbox("€4.50", { left: 400, top: 100, width: 90, fontSize: 40 });
+    const linea = new f.Rect({ left: 100, top: 400, width: 500, height: 1, fill: "#999999" });
     c.add(tb);
     c.add(rect);
     c.add(grp);
+    c.add(prezzo);
+    c.add(linea);
     c.setActiveObject(tb);
     c.fire("selection:created", { selected: [tb] });
     c.requestRenderAll();
@@ -52,11 +59,30 @@ try {
 
   // 1) tre livelli top-level (testo, rettangolo, gruppo)
   const rows = await pg.locator('[data-testid="layer-row"][data-depth="0"]').count();
-  check(rows === 3, `tre livelli in cima (testo, rettangolo, gruppo) — trovati ${rows}`);
+  check(rows === 5, `cinque livelli in cima — trovati ${rows}`);
 
   // 2) ANTEPRIME: almeno un thumbnail è un'immagine reale del contenuto
   const imgs = await pg.locator('[data-testid="layer-thumb"] img').count();
   check(imgs >= 1, `le anteprime mostrano il contenuto reale (${imgs} immagini)`);
+
+  // 2-bis) I TESTI SI LEGGONO PER INTERO (26/7, schermata di Marco).
+  // Rasterizzarli tagliava l'ultimo carattere: «€4.50» diventava «€4.5C».
+  // Ora sono testo vero, e il controllo è sul contenuto, non sull'aspetto.
+  const testi = await pg.locator('[data-testid="layer-text"]').allTextContents();
+  check(testi.includes("€4.50"), `il prezzo si legge intero (${JSON.stringify(testi)})`);
+  check(testi.includes("13 GIUGNO"), "anche il testo lungo si legge intero");
+  check(
+    (await pg.locator('[data-testid="layer-thumb"][data-modo="testo"] img').count()) === 0,
+    "un livello di testo non viene più rasterizzato",
+  );
+
+  // 2-ter) LE LINEE SOTTILI non lasciano più un riquadro vuoto: icona e nome.
+  const linee = pg.locator('[data-testid="layer-thumb"][data-modo="icona"]');
+  check((await linee.count()) >= 1, "la linea di separazione usa l'icona, non un'anteprima invisibile");
+  check(
+    (await linee.first().textContent()).trim().length > 0,
+    "e la riga della linea dice qualcosa, invece di restare vuota",
+  );
 
   // 3) GRUPPI CON SOTTOGRUPPI: il gruppo ha la freccia; espandendolo appaiono i figli
   const expandBtns = await pg.locator('[data-testid="layer-expand"]').count();
@@ -87,10 +113,10 @@ try {
   );
   check(true, "la vista Sovrapposizione mostra solo i livelli che si toccano (testo + rettangolo)");
 
-  // torna a Tutti → di nuovo 3
+  // torna a Tutti → di nuovo 5
   await pg.locator('[data-testid="layers-tab-all"]').click();
   await pg.waitForFunction(
-    () => document.querySelectorAll('[data-testid="layer-row"][data-depth="0"]').length === 3,
+    () => document.querySelectorAll('[data-testid="layer-row"][data-depth="0"]').length === 5,
     undefined,
     { timeout: 8_000 },
   );

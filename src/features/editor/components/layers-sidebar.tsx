@@ -19,6 +19,10 @@ import {
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+import {
+  layerPreview,
+  layerPreviewText,
+} from "@/features/editor/utils/layer-preview";
 
 import { cn } from "@/lib/utils";
 import { t, useI18n } from "@/lib/i18n";
@@ -254,7 +258,18 @@ export const LayersSidebar = ({
       ? [...(o as fabric.Group).getObjects()].reverse()
       : [];
     const isOpen = expanded.has(o);
-    const thumb = thumbFor(o);
+    // Come mostrare questo livello: un testo come testo, una foto come
+    // immagine, una linea come icona. Rasterizzare tutto tagliava i prezzi e
+    // lasciava riquadri vuoti al posto delle linee (26/7).
+    const modo = layerPreview({
+      type: o.type,
+      width: o.width,
+      height: o.height,
+      scaleX: o.scaleX,
+      scaleY: o.scaleY,
+      text: (o as { text?: string }).text,
+    });
+    const thumb = modo === "immagine" ? thumbFor(o) : null;
     const draggable = index !== null && tab === "all";
     const customName =
       typeof (o as any).label === "string" && (o as any).label.trim()
@@ -338,11 +353,21 @@ export const LayersSidebar = ({
             /* ANTEPRIMA GRANDE e leggibile: sfondo grigio medio (regge testo bianco) */
             <div
               data-testid="layer-thumb"
+              data-modo={modo}
               onDoubleClick={(e) => { e.stopPropagation(); startRename(o); }}
               title={customName || t("layers.renameHint")}
               className="relative grid h-11 min-w-0 flex-1 place-items-center overflow-hidden rounded-lg bg-[#c7ccd6]"
             >
-              {thumb ? (
+              {modo === "testo" ? (
+                /* Il testo si scrive, non si fotografa: così non si taglia mai
+                   e resta nitido a qualunque zoom del browser. */
+                <span
+                  data-testid="layer-text"
+                  className="max-w-[92%] truncate px-2 text-[15px] font-semibold leading-none text-slate-900"
+                >
+                  {layerPreviewText((o as { text?: string }).text ?? "")}
+                </span>
+              ) : thumb ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={thumb} alt="" className="max-h-[38px] max-w-[88%] object-contain" />
               ) : (
