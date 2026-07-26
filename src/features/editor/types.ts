@@ -70,6 +70,15 @@ export const JSON_KEYS = [
   // Le misure naturali della foto: servono a rifare i conti dopo un
   // ridimensionamento, e rileggerle dall'immagine costerebbe un caricamento.
   "frameImageSize",
+  // Maschere sui livelli (26/7, B1). `clipPath` lo serializza Fabric da solo,
+  // ma NON `absolutePositioned`: senza, alla riapertura la maschera tornerebbe
+  // relativa al centro del livello e si ritroverebbe da tutt'altra parte.
+  "absolutePositioned",
+  "inverted",
+  "maskEditing",
+  "maskInverted",
+  "isMaskShape",
+  "maskOwnerId",
   // Testo dentro le forme (Marco 19/7)
   "labelAnchor",
   "attachedTo",
@@ -560,6 +569,12 @@ export interface Editor {
   getActiveBlendNotice: () => string;
   /** Il colore pieno dietro un oggetto, o `null` se sotto c'è una foto. */
   getBackgroundUnder: (target: fabric.Object) => string | null;
+  /**
+   * Modalità pennello del foglio: finché è accesa, toccare l'immagine dipinge
+   * invece di trascinarla. La chiamano i pannelli di bacchetta e timbro
+   * all'apertura e alla chiusura.
+   */
+  setPixelToolActive: (active: boolean) => void;
   /** Bacchetta magica: dal clic al pixel sorgente, e via. */
   applyWand: (opts: {
     point: { x: number; y: number };
@@ -579,6 +594,34 @@ export interface Editor {
     flow: number;
   }) => void;
   endStamp: () => boolean;
+  // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──
+  /** I segnaposto `{{nome}}` scritti nel disegno corrente. */
+  getBulkPlaceholders: () => string[];
+  /** Quanti posti restano nel progetto per pagine nuove. */
+  getFreePageSlots: () => number;
+  /** Una pagina per riga, fino ai posti liberi. Torna quante ne ha create. */
+  bulkPages: (table: { headers: string[]; rows: string[][] }) => number;
+  /** Un PNG per riga dentro uno zip, senza toccare il progetto. */
+  bulkZip: (
+    table: { headers: string[]; rows: string[][] },
+    nome: (row: readonly string[], index: number) => string,
+    onProgress?: (fatte: number, totale: number) => void,
+  ) => Promise<Blob | null>;
+  // ── Maschere sui livelli (26/7, B1) ──
+  /** Maschera il livello selezionato con una forma nuova, all'80% e centrata. */
+  addMask: () => { ok: boolean; motivo?: string };
+  /** Usa la forma selezionata come maschera dell'altro oggetto selezionato. */
+  maskWithSelection: () => { ok: boolean; motivo?: string };
+  /** Rimette la sagoma sul foglio per cambiarla: il livello si vede intero. */
+  editMask: () => boolean;
+  /** Rimette la sagoma al suo posto sul livello a cui appartiene. */
+  finishMask: () => boolean;
+  /** Nasconde il dentro invece del fuori. */
+  invertMask: () => boolean;
+  getMaskInverted: () => boolean;
+  /** Toglie la maschera: il livello torna intero, la sagoma non riappare. */
+  removeMask: () => boolean;
+  getMaskState: () => "senza" | "mascherato" | "in-modifica";
   bringForward: () => void;
   sendBackwards: () => void;
   bringToFront: () => void;

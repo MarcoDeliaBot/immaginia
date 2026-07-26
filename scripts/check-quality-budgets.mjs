@@ -37,7 +37,13 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.405 dal 26/7 (−38): le cornici in stile Adobe. Erano DUE funzioni scritte
+// 2.310 dal 26/7 (−95): per far entrare le maschere sui livelli e la creazione
+// in blocco — due funzioni nuove, quattro righe di solo montaggio — sono uscite
+// le composizioni QR (`editor-qr-composition.ts`, 99 righe di geometria di
+// disegno). È lo scambio che il tetto esiste per provocare: una funzione nuova
+// non alza il limite, paga il suo posto.
+//
+// 2.405 (−38): le cornici in stile Adobe. Erano DUE funzioni scritte
 // qui dentro — riempire una cornice e svuotarla — che facevano i conti giusti
 // ma non salvavano dove la foto fosse finita: al primo ridimensionamento si
 // stirava, al ricaricamento tornava centrata. Sono uscite in
@@ -76,7 +82,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_405,
+  2_310,
   " righe",
 );
 check(
@@ -166,6 +172,18 @@ const splitModules = [
     module: "src/features/editor/utils/editor-pixel-tools.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createPixelTools",
+  },
+  {
+    label: "composizioni QR fuori da use-editor",
+    module: "src/features/editor/utils/editor-qr-composition.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createQrCompositionTools",
+  },
+  {
+    label: "creazione in blocco fuori da use-editor",
+    module: "src/features/editor/utils/editor-bulk.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createBulkTools",
   },
   {
     label: "cornici porta-foto fuori da use-editor",

@@ -113,6 +113,12 @@ const EDITOR_PANEL_COMPONENTS = {
   "clone-stamp": lazy(() =>
     import("@/features/editor/components/clone-stamp-sidebar").then((m) => m.CloneStampSidebar),
   ),
+  mask: lazy(() =>
+    import("@/features/editor/components/mask-sidebar").then((m) => m.MaskSidebar),
+  ),
+  bulk: lazy(() =>
+    import("@/features/editor/components/bulk-sidebar").then((m) => m.BulkSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {

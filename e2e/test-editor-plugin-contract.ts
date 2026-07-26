@@ -27,14 +27,14 @@ check(
   validateEditorPluginManifest().length === 0,
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
-check(EDITOR_PLUGIN_MANIFEST.length === 26, "tutti i 26 strumenti esistenti sono registrati");
+check(EDITOR_PLUGIN_MANIFEST.length === 28, "tutti i 28 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 25,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 27,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 14 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 13,
-  "la rail conserva 13 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 15 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 14,
+  "la rail conserva 14 voci configurabili più Impostazioni sempre accessibile",
 );
 check(
   getEditorPlugin("settings")?.rail?.configurable === false &&
@@ -52,7 +52,7 @@ const hiddenByDefault = EDITOR_CONFIGURABLE_RAIL_PLUGINS
   .map(({ rail }) => rail.key)
   .sort();
 check(
-  hiddenByDefault.join(",") === "frames,qr,stickers",
+  hiddenByDefault.join(",") === "bulk,frames,qr,stickers",
   "le preferenze iniziali della barra non cambiano",
 );
 
@@ -62,7 +62,7 @@ const selectionTools = EDITOR_PLUGIN_MANIFEST
   .sort();
 check(
   selectionTools.join(",") ===
-    "clone-stamp,fill,filter,font,magic-eraser,magic-wand,opacity,remove-bg,stroke-color,stroke-width",
+    "clone-stamp,fill,filter,font,magic-eraser,magic-wand,mask,opacity,remove-bg,stroke-color,stroke-width",
   "i pannelli dipendenti dalla selezione conservano la chiusura automatica",
 );
 check(

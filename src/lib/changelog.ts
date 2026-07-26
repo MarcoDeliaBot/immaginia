@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.26-20",
+    date: "2026-07-26",
+    title: "Maschere sui livelli, creazione in blocco, e il timbro che finalmente si usa",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il timbro clone era inutilizzabile: toccando l'immagine la trascinavi invece di dipingerci sopra. Ora, finche' il timbro o la bacchetta sono aperti, il foglio sta fermo e il puntatore diventa un mirino.",
+      },
+      {
+        kind: "nuovo",
+        text: "Maschere sui livelli: nascondi una parte senza cancellarla. E' come coprire una foto con un cartoncino invece di ritagliarla — il cartoncino si sposta, si allarga, si toglie, e sotto la foto e' rimasta intera.",
+      },
+      {
+        kind: "nuovo",
+        text: "Puoi usare come maschera una forma che hai gia' disegnato, e rovesciarla per nascondere il dentro invece del fuori: serve per togliere una macchia o bucare uno sfondo.",
+      },
+      {
+        kind: "nuovo",
+        text: "Creazione in blocco da un foglio di calcolo: scrivi i segnaposto nel disegno, carichi un CSV, e ogni riga diventa una grafica. O come pagine del progetto, o come uno zip di immagini da mandare in stampa.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il lettore del CSV regge anche il punto e virgola — che e' come esporta Excel in italiano — le virgolette, gli a capo dentro una cella e i file salvati con il segno invisibile all'inizio.",
+      },
+    ],
+  },
+  {
     version: "2026.07.26-19",
     date: "2026-07-26",
     title: "Timbro clone, cornici come in Adobe, e una funzione che nessuno poteva aprire",

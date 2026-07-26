@@ -74,8 +74,13 @@ export const MagicWandSidebar = ({ editor, activeTool, onChangeActiveTool }: Pro
   useEffect(() => {
     const canvas = editor?.canvas;
     if (!canvas || !attivo) return;
+    // Stesso motivo del timbro: sul foglio un clic-e-trascina sposta
+    // l'oggetto, e la bacchetta finirebbe per mirare a un'immagine che si è
+    // già mossa sotto il dito.
+    editor?.setPixelToolActive(true);
     canvas.on("mouse:down", onCanvasClick);
     return () => {
+      editor?.setPixelToolActive(false);
       canvas.off("mouse:down", onCanvasClick);
     };
   }, [editor, attivo, onCanvasClick]);

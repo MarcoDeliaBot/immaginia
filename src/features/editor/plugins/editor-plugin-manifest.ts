@@ -6,6 +6,7 @@ import {
   Palette,
   Pencil,
   QrCode,
+  Rows3,
   Settings,
   Shapes,
   Share2,
@@ -213,6 +214,23 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // Timbro clone (26/7): come la bacchetta, lavora sui pixel di un'immagine,
   // quindi senza immagine selezionata non ha su cosa lavorare.
   { id: "clone-stamp", panel: true, requiresSelection: true },
+  // Maschere sui livelli (26/7, B1): serve un livello selezionato — o una
+  // forma e un livello insieme.
+  { id: "mask", panel: true, requiresSelection: true },
+  // Creazione in blocco (26/7, B2): non dipende dalla selezione — lavora sulla
+  // pagina intera — quindi sta nella barra laterale come Modelli o Livelli.
+  {
+    id: "bulk",
+    panel: true,
+    rail: {
+      key: "bulk",
+      labelKey: "rail.bulk",
+      icon: Rows3,
+      defaultVisible: false,
+      configurable: true,
+      testId: "sidebar-bulk",
+    },
+  },
 ] as const satisfies readonly EditorPluginDefinition[];
 
 export type EditorPluginId = (typeof EDITOR_PLUGIN_MANIFEST)[number]["id"];
@@ -253,6 +271,8 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   // strumento nuovo si aggiunge in coda, non si infila in mezzo.
   "magic-wand",
   "clone-stamp",
+  "mask",
+  "bulk",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

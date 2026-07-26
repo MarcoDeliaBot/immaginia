@@ -8,6 +8,94 @@
 
 ---
 
+## ✅ RELEASE 2026.07.26-20 — il timbro che non si poteva usare, le maschere, il blocco
+
+Segnalazione di Marco, netta: **«Ho provato il timbro clone, ma è inutilizzabile
+perché non riesci a selezionare nulla nell'immagine. Rimane sempre attiva
+l'opzione che fa spostare l'immagine quando la tocchi.»**
+
+Aveva ragione, ed è la seconda volta in due consegne che uno strumento nuovo
+risulta *dichiarato ovunque e inservibile*. Vale la pena scrivere perché.
+
+### La causa, e perché nessun test la vedeva
+
+Sul foglio, per Fabric un `mouse:down` su un oggetto significa **«comincia a
+trascinarlo»**. È il comportamento giusto per il novanta per cento del tempo e
+quello sbagliato per un attrezzo che dipinge. I nostri ascoltatori ricevevano il
+clic — quindi il codice «funzionava», e il contratto dei plugin era verde — ma
+sotto il dito l'immagine scivolava via e la pennellata finiva altrove.
+
+La gomma magica non l'ha mai avuto perché dipinge su un canvas suo dentro il
+pannello. Bacchetta e timbro lavorano sul foglio vero, e nessuno dei due aveva
+mai spento il trascinamento.
+
+Ora c'è una **modalità pennello**: finché l'attrezzo è aperto, gli oggetti sono
+immobili, le maniglie spariscono (stanno proprio dove si dipinge) e il puntatore
+diventa un mirino. Alla chiusura si rimette **com'era**, non a «falso»: un
+elemento che l'utente aveva bloccato apposta deve restare bloccato, e rimettere
+tutto a falso sarebbe una perdita silenziosa di una sua scelta. Sette test
+in `pixel-tool-mode.ts` chiedono esattamente questo.
+
+### B1 · Maschere vere sui livelli
+
+Il mattone che mancava sotto molte altre cose. Nascondere una parte di un
+livello **senza cancellarla**: come coprire una foto con un cartoncino invece di
+ritagliarla — il cartoncino si sposta, si allarga, si toglie, e sotto la foto è
+rimasta intera.
+
+· si aggiunge una maschera nuova, oppure **si usa una forma già disegnata**;
+· si modifica spostando la forma vera sul foglio, non con dei numeri;
+· si **rovescia** (nasconde il dentro invece del fuori): è metà delle volte
+  quello che serve, e disegnare a mano la forma complementare non è realistico;
+· si toglie, e il livello torna intero.
+
+La scelta che sembra un dettaglio: una maschera creata dal nulla nasce **all'80%
+e centrata**, non a copertura totale. Una che copre tutto non nasconderebbe
+niente, e sarebbe il modo più rapido di far credere che il comando non abbia
+funzionato.
+
+### B2 · Creazione in blocco da un foglio di calcolo
+
+Un elenco di prodotti diventa un mucchio di grafiche. Si scrivono `{{nome}}` e
+`{{prezzo}}` nel disegno, si carica un CSV, e ogni riga diventa una grafica.
+
+**Due modi, detti chiaramente invece di scegliere per l'utente.** Un progetto sta
+in un solo campo del database e regge trenta pagine: duecento non ci stanno, e
+fingere di sì significherebbe consegnare progetti che a un certo punto non si
+salvano più. Quindi: **pagine** fino ai posti liberi, per le dieci varianti da
+modificare a mano; oppure **uno zip di PNG** che non tocca il progetto, per i
+duecento prodotti che si mandano in stampa.
+
+Il lettore del CSV ha ventinove test, e coprono i quattro modi di sbagliarlo che
+nessuno segnala mai: il **punto e virgola** (è così che esporta Excel in
+italiano — un lettore che accetta solo la virgola legge il file di mezza Europa
+come una colonna sola); le **virgolette** (`"Rossi, Mario"` è un campo, e
+spezzarlo sfalsa tutta la riga); gli **a capo dentro un campo**; il **BOM** di
+Excel, per cui l'unica colonna che non funziona è sempre la prima e sembra una
+maledizione.
+
+E un segnaposto senza colonna **resta visibile**, non diventa vuoto: sparire in
+silenzio produrrebbe duecento grafiche col buco e nessuno saprebbe perché.
+
+### Il debito è sceso mentre le funzioni salivano
+
+`use-editor.ts` **2.405 → 2.310**. Per far entrare due funzioni nuove — quattro
+righe di solo montaggio — sono uscite le composizioni QR
+(`editor-qr-composition.ts`, 99 righe di geometria di disegno). È lo scambio che
+il tetto esiste per provocare: una funzione nuova non alza il limite, **paga il
+suo posto**.
+
+Una dipendenza nuova: `jszip` (MIT), che era già nell'albero come dipendenza di
+`pptxgenjs` ed è stata **dichiarata esplicitamente** invece di essere usata di
+straforo — una libreria presa in prestito da un'altra sparisce senza preavviso
+al primo aggiornamento. Si carica solo quando si usa la creazione in blocco.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **525/525** (57 nuovi) · contratto plugin
+11/11 (28 strumenti, 27 pannelli) · coerenza roadmap · budget rispettati ·
+`npm run staging` verde su tutte e sei le suite.
+
 ## ✅ RELEASE 2026.07.26-19 — punto 4 chiuso: timbro, cornici e una funzione che nessuno poteva aprire
 
 Il **punto 4 è completo**. E aprendolo è saltato fuori un difetto della consegna

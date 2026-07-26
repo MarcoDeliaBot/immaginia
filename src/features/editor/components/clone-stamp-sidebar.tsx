@@ -96,10 +96,14 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
   useEffect(() => {
     const canvas = editor?.canvas;
     if (!canvas || !attivo) return;
+    // Senza questa riga il timbro è inutilizzabile: toccare l'immagine la
+    // trascina invece di dipingerci sopra (segnalato da Marco il 26/7).
+    editor?.setPixelToolActive(true);
     canvas.on("mouse:down", onDown);
     canvas.on("mouse:move", onMove);
     canvas.on("mouse:up", onUp);
     return () => {
+      editor?.setPixelToolActive(false);
       canvas.off("mouse:down", onDown);
       canvas.off("mouse:move", onMove);
       canvas.off("mouse:up", onUp);

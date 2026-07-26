@@ -21,6 +21,7 @@ import {
   Wand2,
   Sparkles,
   Stamp,
+  Layers2,
   Copy,
   Group,
   Ungroup,
@@ -594,6 +595,22 @@ export const Toolbar = ({
           </Hint>
         </div>
       )}
+      {/* Maschera (26/7, B1). Non è legata alle immagini: si maschera anche una
+          forma o un gruppo, quindi il pulsante compare su qualunque selezione.
+          E compare: la lezione della bacchetta è costata una consegna. */}
+      <div className="flex items-center h-full justify-center">
+        <Hint label={t("mask.title")} side="bottom" sideOffset={5}>
+          <Button
+            onClick={() => onChangeActiveTool("mask")}
+            size="icon"
+            variant="ghost"
+            data-testid="toolbar-mask"
+            className={cn("relative", activeTool === "mask" && "bg-gray-100")}
+          >
+            <Layers2 className="size-4" />
+          </Button>
+        </Hint>
+      </div>
       {editor?.canGroup() && (
         <div className="flex items-center h-full justify-center">
           <Hint label={`${t("toolbar.group")} (Ctrl+G)`} side="bottom" sideOffset={5}>

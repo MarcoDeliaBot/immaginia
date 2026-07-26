@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.26-19</title>
+  <title>Immaginia · Stato 2026.07.26-20</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -25,13 +25,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.26-19 · aggiornata 26 luglio 2026</p>
-    <h1>Il punto 4 chiuso, e una funzione che nessuno poteva aprire</h1>
-    <p class="lead">Timbro clone e cornici in stile Adobe completano il punto 4. Aprendolo è venuto fuori il difetto che vale più delle funzioni nuove: la bacchetta magica, consegnata ieri con undici verifiche verdi, <b>non aveva un pulsante che la aprisse</b>. E insieme al timbro era l&apos;unico pannello su ventiquattro senza traduzione.</p>
+    <p class="meta">ROADMAP 2026.07.26-20 · aggiornata 26 luglio 2026</p>
+    <h1>Due volte di fila uno strumento dichiarato ovunque e inservibile</h1>
+    <p class="lead">Ieri la bacchetta senza un pulsante che la aprisse. Oggi il timbro che, toccando l&apos;immagine, la trascinava invece di dipingerci sopra — <b>segnalato da Marco</b>. Due difetti che nessun test vedeva, perché tutto era coerente e niente era usabile. Nella stessa consegna: <b>maschere sui livelli</b> e <b>creazione in blocco da CSV</b>, i due blocchi che l&apos;analisi indicava come i più pesanti.</p>
   </header>
 
   <h2>Ultima consegna</h2>
   <div class="grid">
+    <article class="card warn"><span class="tag warn">CORRETTO · SEGNALATO</span><h3>Il timbro si usa, finalmente</h3><p>Per Fabric un clic su un oggetto significa «trascinalo»: giusto il novanta per cento del tempo, sbagliato per un attrezzo che dipinge. Ora c&apos;è una modalità pennello — foglio fermo, maniglie via, puntatore a mirino — e alla chiusura tutto torna <b>com&apos;era</b>, non «a falso».</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · MASCHERE</span><h3>Nascondere senza cancellare</h3><p>Come coprire una foto con un cartoncino invece di ritagliarla: il cartoncino si sposta, si allarga, si toglie, e sotto la foto è intera. Si usa anche una forma già disegnata, e si rovescia per nascondere il dentro.</p></article>
+    <article class="card ok"><span class="tag ok">NUOVO · IN BLOCCO</span><h3>Un elenco diventa un mucchio di grafiche</h3><p>Scrivi un segnaposto nel disegno, carichi un CSV, ogni riga diventa una grafica. Due modi <b>detti chiaramente</b>: pagine fino ai posti liberi, o uno zip di PNG che non tocca il progetto — perché un progetto ne regge trenta e la richiesta era duecento.</p></article>
+    <article class="card ok"><span class="tag ok">CSV</span><h3>Il punto e virgola di Excel italiano</h3><p>Ventinove test sui quattro modi di sbagliare un CSV che nessuno segnala mai. Un lettore che accetta solo la virgola legge il file di mezza Europa come <b>una colonna sola</b>: nessun errore, nessun avviso, una tabella inutile.</p></article>
+    <article class="card ok"><span class="tag ok">DEBITO</span><h3>use-editor 2.405 → 2.310</h3><p>Per far entrare due funzioni nuove sono uscite le composizioni QR: 99 righe di geometria di disegno in un file loro. Una funzione nuova non alza il tetto, <b>paga il suo posto</b>.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · TIMBRO</span><h3>Prendi da qui, dipingi là</h3><p>Per togliere un lampione, allungare un muro, coprire una data. La sorgente <b>segue</b> il pennello mantenendo lo stesso scarto: se restasse ferma sarebbe un francobollo ripetuto. Tutto il tratto è un solo annulla.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · CORNICI</span><h3>Il contenitore prima, la foto dopo</h3><p>Disegni un riquadro vuoto della misura che vuoi, ci metti dentro una foto e si adatta da sola. Doppio clic e la sposti DENTRO col mouse, senza muovere il contenitore. È quello che in Adobe si chiama frame.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · TAGLIA</span><h3>Ridimensioni la cornice: taglia, non tira</h3><p>La differenza fra un contenitore e una gomma da tirare. Fabric, ridimensionando, cambia la scala e non le misure — quindi la foto si allunga: la scala viene incorporata subito e il motivo ricalcolato. Da fuori sembra semplicemente che funzioni.</p></article>

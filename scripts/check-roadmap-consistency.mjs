@@ -104,7 +104,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-19") &&
+  roadmap.includes("RELEASE 2026.07.26-20") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -220,7 +220,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-19") &&
+  roadmap.includes("RELEASE 2026.07.26-20") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -235,6 +235,30 @@ check(
   roadmap.includes("| **Strumento cornice/frame** (tipo Adobe) | ✅ **fatto (26/7)**") &&
     !roadmap.includes("Manca lo strumento \"disegna un contenitore-frame vuoto"),
   "il confronto con la concorrenza registra le cornici come fatte",
+);
+
+// Release 20 (26/7). La correzione del timbro va scritta ovunque per la stessa
+// ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
+// è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
+check(
+  roadmap.includes("RELEASE 2026.07.26-20") &&
+    continua.includes("RELEASE 2026.07.26-20") &&
+    continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
+    stato.includes("Il timbro si usa, finalmente") &&
+    publicPage.includes("Corretto: il timbro clone era inutilizzabile"),
+  "la correzione del timbro segnalata da Marco è registrata ovunque",
+);
+// I due blocchi dell'analisi non devono restare aperti da nessuna parte: una
+// riga che resta aperta dopo che il lavoro è fatto vale come una bugia, e la
+// coda pubblica non deve riproporre cose già consegnate.
+check(
+  roadmap.includes("~~**Maschere vere sui livelli**~~") &&
+    roadmap.includes("~~Creazione in blocco da CSV~~") &&
+    !publicPage.includes("Maschere vere sui livelli: nascondere una parte") &&
+    !publicPage.includes("un elenco di 200 prodotti diventa 200 grafiche") &&
+    publicPage.includes("Maschere sui livelli") &&
+    publicPage.includes("Creazione in blocco da un foglio di calcolo"),
+  "B1 e B2 risultano chiusi e fuori dalla coda pubblica",
 );
 
 console.log(

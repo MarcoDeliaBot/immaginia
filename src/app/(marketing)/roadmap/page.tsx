@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.26-19";
+const ROADMAP_VERSION = "2026.07.26-20";
 const UPDATED_AT = "26 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,12 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.26-20
+  "Corretto: il timbro clone era inutilizzabile, perche' toccando l’immagine la trascinavi invece di dipingerci sopra. Ora, finche' il timbro o la bacchetta sono aperti, il foglio sta fermo e il puntatore diventa un mirino",
+  "Maschere sui livelli: nascondi una parte senza cancellarla. E' come coprire una foto con un cartoncino invece di ritagliarla — il cartoncino si sposta, si allarga, si toglie, e sotto la foto e' rimasta intera",
+  "Puoi usare come maschera una forma che hai gia’ disegnato, e rovesciarla per nascondere il dentro invece del fuori: serve per togliere una macchia o bucare uno sfondo",
+  "Creazione in blocco da un foglio di calcolo: scrivi i segnaposto nel disegno, carichi un CSV, e ogni riga diventa una grafica — come pagine del progetto, o come uno zip di immagini da mandare in stampa",
+  "Il lettore del CSV regge il punto e virgola (e’ cosi’ che esporta Excel in italiano), le virgolette, gli a capo dentro una cella e i file salvati con il segno invisibile all’inizio",
   // Release 2026.07.26-19
   "Timbro clone: scegli un punto da cui prendere e dipingi altrove. Serve a togliere un lampione da una foto, allungare un muro, coprire una data su un manifesto. Tutto il tratto è un solo annulla",
   "Cornici porta-foto vere: disegni un contenitore vuoto della misura che vuoi e ci metti dentro una foto, che si adatta da sola. Doppio clic e la sposti dentro la cornice col mouse, senza muovere il contenitore",
@@ -148,8 +154,6 @@ const autonomous = [
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
   // prima le tre che costano poco e si vedono, poi le animazioni.
   "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",
-  "Creazione in blocco da un foglio di calcolo: un elenco di 200 prodotti diventa 200 grafiche",
-  "Maschere vere sui livelli: nascondere una parte senza cancellarla, e poterci ripensare",
   "Mockup di prodotto: il tuo disegno su una maglietta, una confezione, uno schermo",
   "Strumento penna con curve, per chi disegna un logo da zero",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
