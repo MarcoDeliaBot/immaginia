@@ -209,6 +209,34 @@ Questa è la seconda volta che la zona non autoritativa ci frega: era già
 successa il 25/7 con SPF e DKIM in Plesk. Allora l'ho scritto in un documento;
 adesso lo dice il programma, che è l'unico posto dove non si dimentica.
 
+### ✅ SPF pubblicato e verificato — 15:38 (26/7)
+
+Marco ha aggiunto il record nella zona ServerPlan (`immaginia.com`, TXT, id
+1417161). Verificato sui resolver che contano:
+
+| Resolver | SPF |
+|---|---|
+| `8.8.8.8` e `8.8.4.4` — quelli che usa Gmail | ✅ |
+| `1.1.1.1` (Cloudflare), `9.9.9.9` (Quad9) | ✅ |
+
+```
+v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all
+```
+
+E la valutazione torna: `+mx` → `mail.immaginia.com` → **77.39.213.118**, che è
+esattamente l'IP da cui parte la posta. SPF **passa**.
+
+Nota per il futuro, costata mezz'ora: interrogare direttamente
+`ns1/ns2/ns3.dns4userver.com` (i record NS scritti *dentro* la zona) diceva
+ancora «assente» mentre tutti i resolver pubblici avevano già il record. Quei
+nomi **non sono** i server realmente delegati. La verifica va fatta sui resolver
+pubblici — è quello che vede Gmail — non sui nomi che si leggono nella zona.
+
+**Resta a Marco, ma non è più bloccante:** il DKIM (Plesk → Impostazioni posta
+→ protezione DKIM in uscita, poi il record `default._domainkey` nella zona
+ServerPlan) e il certificato Let's Encrypt per togliere la spunta. Con il solo
+SPF Gmail accetta già.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Schermata di Marco su un menù bar. Il pannello rasterizzava **ogni** livello
@@ -818,9 +846,10 @@ impostazioni SMTP. Quello che resta, in ordine di utilità:
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 | 14 | Pagine dedicate agli altri strumenti (collage, sottotitoli, diagrammi), come si è fatto per il generatore | Nessuno |
 
-**Serve Marco (non posso farlo io):** SPF e DKIM nel «Pannello DNS» di
-ServerPlan · le credenziali SMTP da inserire in `/admin` → «Email in uscita»
-(io ho fatto il pannello, la casella è tua) · accesso SSH al VPS e
+**Serve Marco (non posso farlo io):** ~~SPF~~ **fatto il 26/7** · DKIM nel
+«Pannello DNS» di ServerPlan (la chiave la genera Plesk) · certificato Let's
+Encrypt per il server di posta, per togliere la spunta sul certificato ·
+~~credenziali SMTP~~ **fatto il 26/7** · accesso SSH al VPS e
 autorizzazione Cloudflare per il cutover (guida passo passo pronta in
 `docs/MIGRAZIONE-PASSO-PASSO.md`) · account Apple/Google e Team ID per l'app ·
 decisione sulla licenza dei contenuti pubblici · decisione su pagamenti e

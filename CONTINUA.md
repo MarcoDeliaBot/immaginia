@@ -161,6 +161,24 @@ Seconda volta che la zona non autoritativa ci frega (già il 25/7). Allora l'ho
 scritto in un documento; ora lo dice il programma — l'unico posto dove non si
 dimentica.
 
+### ✅ SPF pubblicato e verificato — 15:38 (26/7)
+
+Marco ha aggiunto il TXT nella zona ServerPlan (id 1417161):
+
+```
+v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all
+```
+
+Presente su `8.8.8.8`, `8.8.4.4`, `1.1.1.1`, `9.9.9.9`. La valutazione torna:
+`+mx` → `mail.immaginia.com` → **77.39.213.118**, l'IP che spedisce. SPF passa.
+
+Nota costata mezz'ora: interrogare `ns1/ns2/ns3.dns4userver.com` — i record NS
+scritti *dentro* la zona — diceva «assente» mentre i resolver pubblici avevano
+già il record. **Quei nomi non sono i server realmente delegati.** La verifica
+si fa sui resolver pubblici, che è ciò che vede Gmail.
+
+Resta (non bloccante): DKIM e certificato Let's Encrypt.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:
