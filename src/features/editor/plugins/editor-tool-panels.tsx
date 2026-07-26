@@ -107,6 +107,9 @@ const EDITOR_PANEL_COMPONENTS = {
   "magic-eraser": lazy(() =>
     import("@/features/editor/components/magic-eraser-sidebar").then((m) => m.MagicEraserSidebar),
   ),
+  "magic-wand": lazy(() =>
+    import("@/features/editor/components/magic-wand-sidebar").then((m) => m.MagicWandSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {

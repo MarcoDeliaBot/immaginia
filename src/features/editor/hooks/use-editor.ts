@@ -99,6 +99,7 @@ import { createFrameFillTools } from "@/features/editor/utils/editor-frame-fill"
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
 import { createBlendTools } from "@/features/editor/utils/editor-blend";
+import { createWandTools } from "@/features/editor/utils/editor-wand";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
 
@@ -1718,6 +1719,7 @@ const buildEditor = ({
       canvas.renderAll();
     },
     ...createBlendTools({ canvas, save }),
+    ...createWandTools({ canvas, save }),
     bringForward: () => {
       canvas.getActiveObjects().forEach((object) => {
         canvas.bringForward(object);

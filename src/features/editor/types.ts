@@ -552,6 +552,13 @@ export interface Editor {
   getActiveBlendNotice: () => string;
   /** Il colore pieno dietro un oggetto, o `null` se sotto c'è una foto. */
   getBackgroundUnder: (target: fabric.Object) => string | null;
+  /** Bacchetta magica: dal clic al pixel sorgente, e via. */
+  applyWand: (opts: {
+    point: { x: number; y: number };
+    tolerance: number;
+    contiguous: boolean;
+    mode: "cancella" | "tieni";
+  }) => { ok: boolean; selected: number; motivo?: string };
   bringForward: () => void;
   sendBackwards: () => void;
   bringToFront: () => void;

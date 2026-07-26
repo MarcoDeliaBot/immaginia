@@ -27,9 +27,9 @@ check(
   validateEditorPluginManifest().length === 0,
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
-check(EDITOR_PLUGIN_MANIFEST.length === 24, "tutti i 24 strumenti esistenti sono registrati");
+check(EDITOR_PLUGIN_MANIFEST.length === 25, "tutti i 25 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 23,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 24,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
@@ -62,7 +62,7 @@ const selectionTools = EDITOR_PLUGIN_MANIFEST
   .sort();
 check(
   selectionTools.join(",") ===
-    "fill,filter,font,magic-eraser,opacity,remove-bg,stroke-color,stroke-width",
+    "fill,filter,font,magic-eraser,magic-wand,opacity,remove-bg,stroke-color,stroke-width",
   "i pannelli dipendenti dalla selezione conservano la chiusura automatica",
 );
 check(

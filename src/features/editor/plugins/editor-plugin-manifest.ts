@@ -208,6 +208,8 @@ export const EDITOR_PLUGIN_MANIFEST = [
   { id: "remove-bg", panel: true, requiresSelection: true },
   { id: "magic-layers", panel: true },
   { id: "magic-eraser", panel: true, requiresSelection: true },
+  // Bacchetta magica (26/7): serve un'immagine selezionata, come la gomma.
+  { id: "magic-wand", panel: true, requiresSelection: true },
 ] as const satisfies readonly EditorPluginDefinition[];
 
 export type EditorPluginId = (typeof EDITOR_PLUGIN_MANIFEST)[number]["id"];
@@ -243,6 +245,10 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "diagram",
   "draw",
   "settings",
+  // In fondo, non accanto alla gomma: l'ordine di questo elenco è l'ordine nel
+  // DOM, ed è parte del contratto (focus, overlay, selettori E2E). Uno
+  // strumento nuovo si aggiunge in coda, non si infila in mezzo.
+  "magic-wand",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

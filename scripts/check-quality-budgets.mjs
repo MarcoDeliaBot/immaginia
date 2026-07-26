@@ -37,7 +37,12 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // altre miniature di progetto (l'URL arriva dallo storage, non da un dominio
 // configurato in next/image). Stessa eccezione, stessa riga di soppressione.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
-// 2.441 dal 26/7 (+2 su 2.439): la fusione fra livelli. Il modulo dei
+// 2.443 dal 26/7 (+2): la bacchetta magica. Il motore (`magic-wand.ts`, puro,
+// 17 test) e il pezzo che tocca Fabric (`editor-wand.ts`) nascono già fuori:
+// qui restano import e montaggio. Terza funzione di fila che entra a costo
+// due righe — è il segno che l'impalcatura, ora, sta al posto giusto.
+//
+// 2.441 (+2 su 2.439): la fusione fra livelli. Il modulo dei
 // significati (`blend-modes.ts`, puro) e quello che tocca il canvas
 // (`editor-blend.ts`) nascono già fuori: qui restano l'import e la riga che li
 // monta, che è il costo minimo perché una funzione esista. Nella stessa
@@ -64,7 +69,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 47);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_441,
+  2_443,
   " righe",
 );
 check(
