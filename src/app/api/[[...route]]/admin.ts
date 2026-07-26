@@ -108,9 +108,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
     await next();
   })
   .get("/migrate", async (c) => {
-    // Chiave OPPURE superuser (26/7): su Vercel la chiave è «Sensitive», non
+    // Chiave OPPURE superuser (26/7): su Vercel la chiave è «Sensitive» e non
     // rileggibile, e bloccava l'unica persona autorizzata. Resta la via di
-    // bootstrap, quando nessun ruolo esiste ancora. Perché in ROADMAP 26/7.
+    // bootstrap, quando nessun ruolo esiste ancora. Perché: ROADMAP 26/7.
     if (!(await allowSuper(c))) {
       return c.json({ error: "Unauthorized" }, 401);
     }
@@ -238,11 +238,14 @@ const app = new Hono<{ Variables: AdminVariables }>()
             : `STORAGE_${name.toUpperCase()}`,
         )
         .join(", ");
+      // `pending`: previsto, non guasto — un rosso su uno stato normale
+      // insegna a ignorare i rossi (26/7).
       return c.json({
         ok: false,
         configured: false,
+        pending: true,
         step: "config",
-        error: `Manca ${missingRequired.length === 1 ? "questa variabile" : "queste variabili"} su Vercel: ${names}. STORAGE_REGION e STORAGE_PUBLIC_URL sono facoltative.`,
+        error: `Storage non ancora configurato: manca ${names}. È previsto — le miniature restano nel database. Questa variabile conterrà il segreto di SeaweedFS al cutover sul VPS.`,
         ...base,
       });
     }

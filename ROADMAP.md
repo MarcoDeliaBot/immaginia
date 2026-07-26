@@ -103,6 +103,24 @@ Gate aggiornato in `test-abuse-console.mjs`: due percorsi distinti — superuser
 che migra **senza** header (e senza vedere il campo chiave), e database appena
 creato che risponde 401 e allora sì chiede la chiave. ✅ **Fatto**
 
+### 5 · Diagnostica storage: tre esiti invece di due, e pannello estratto (26/7)
+
+Il pannello diceva «oggi non devi configurare niente» e subito sotto mostrava
+un **❌ rosso**. Le due cose non possono stare insieme: un rosso su uno stato
+previsto insegna a ignorare i rossi, ed è così che poi si ignora quello vero.
+
+Ora gli esiti sono **tre**:
+- 🟢 **verde** — scrittura, rilettura e cancellazione riuscite;
+- ⏳ **grigio** — storage non ancora configurato: **previsto**, le miniature
+  restano nel database e il sito funziona;
+- ❌ **rosso** — storage configurato che **non risponde**: quello sì è un guasto.
+
+Nello stesso giro ho **restituito il debito** dichiarato poche ore prima: la
+diagnostica è uscita da `admin/page.tsx` in `admin-storage-panel.tsx`, il file
+è sceso da **1.208 a 1.059 righe** (sotto anche al tetto storico di 1.190) e il
+tetto è stato **riabbassato con lui**, non lasciato alto. Un budget che si alza
+e non torna mai giù smette di significare qualcosa. ✅ **Fatto**
+
 ## ✅ RELEASE 2026.07.25-15 — team e Kanban, sottotitoli, app, reputazione, diagrammi
 
 Cinque blocchi chiesti da Marco, tutti portati a termine.
@@ -316,7 +334,6 @@ che resta, in ordine di utilità:
 | 13 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
 | 14 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 15 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
-| 16 | Estrarre la diagnostica storage da `admin/page.tsx` in `admin-storage-panel.tsx` e **riabbassare** il tetto del file | nessuno: è debito che ho creato io oggi (+7 righe), va restituito |
 
 **Serve Marco (non posso farlo io):** migrazione da `/admin` dopo il deploy ·
 SPF e DKIM nel «Pannello DNS» di ServerPlan · accesso SSH al VPS e

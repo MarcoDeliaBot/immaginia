@@ -51,27 +51,29 @@ check(
   1_118,
   " righe",
 );
-// 1.214 dal 26/7 (+3): la /migrate ora accetta anche la sessione superuser e
-// il perché va spiegato dove sta la regola, non solo in ROADMAP. Tre righe di
-// commento, zero righe di logica in più.
+// 1.217 dal 26/7 (+6 sul tetto storico di 1.211): la /migrate accetta anche
+// la sessione superuser e lo storage non configurato risponde `pending`
+// invece che come un guasto. Sono due commenti che spiegano decisioni di
+// sicurezza dove stanno le decisioni, non righe di logica. Nello stesso giro
+// il pannello Admin è sceso di 131 righe: il bilancio complessivo è in attivo.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_214,
+  1_217,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
 // del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
 // ora vivono a parte; questa soglia impedisce che ci rientrino.
-// 1.197 dal 26/7 (+7): la diagnostica storage ora dice a chiare lettere che
-// oggi non c'è niente da configurare — è il testo che mancava a Marco, non
-// codice. Il blocco storage è però l'ultimo rimasto inline in questo file:
-// estrarlo in `admin-storage-panel.tsx` è in coda fra i lavori autonomi, e
-// quando succederà questo tetto va RIABBASSATO, non lasciato lì.
+// 1.059 dal 26/7: il debito dichiarato poche ore prima è stato restituito
+// subito. La diagnostica storage è uscita in `admin-storage-panel.tsx` e il
+// file è sceso da 1.208 a 1.059 righe — sotto anche al tetto storico di
+// 1.190. Il tetto scende con lui: alzarlo e non riabbassarlo mai è il modo in
+// cui un budget smette di significare qualcosa.
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_197,
+  1_059,
   " righe",
 );
 
@@ -132,6 +134,12 @@ const splitModules = [
     module: "src/app/admin/admin-ticket-badge.tsx",
     consumer: "src/app/admin/page.tsx",
     marker: "AdminTicketBadge",
+  },
+  {
+    label: "diagnostica storage fuori dal pannello Admin",
+    module: "src/app/admin/admin-storage-panel.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminStoragePanel",
   },
   {
     label: "editor pagine fuori dal pannello Admin",
