@@ -3,12 +3,18 @@
 > Risposta al punto 5 di Marco (19/7): "se volessi condividere lo sviluppo
 > del progetto a ChatGPT quale prompt gli dovrei dare e quali permessi?"
 
+> ⚠️ **Correzione del 26/7.** Questo documento diceva che il repository è
+> pubblico. **Non lo è**: `MarcoDeliaBot/immaginia` è **privato** (verificato
+> con `gh api repos/MarcoDeliaBot/immaginia --jq .visibility` → `private`).
+> Era scritto il 19/7 e non è mai stato ricontrollato. Cambia la risposta:
+> senza un permesso esplicito nessun assistente può leggere il codice.
+
 ## In breve
-Il repository **è già pubblico** (`github.com/MarcoDeliaBot/immaginia`):
-chiunque, ChatGPT compreso, può leggerlo senza che tu conceda alcun permesso.
-Quindi la risposta ha due parti: (1) **quali permessi servono** — quasi
-nessuno, e mai i segreti; (2) **quale prompt** dare perché l'assistente
-capisca subito il progetto.
+Il repository è **privato**. Nessun assistente esterno può leggerlo da solo:
+o gli incolli tu i pezzi che servono, o gli concedi un accesso **in sola
+lettura** limitato a questo repo. Quindi la risposta ha due parti:
+(1) **quali permessi servono** — il minimo, e mai i segreti; (2) **quale
+prompt** dare perché l'assistente capisca subito il progetto.
 
 ## 1. Permessi — cosa dare e cosa NON dare mai
 
@@ -16,16 +22,17 @@ capisca subito il progetto.
 che sul repo pubblico è gratis. Tre scenari:
 
 - **Modo semplice (consigliato):** incolli tu i file/pezzi di codice
-  rilevanti nella chat, oppure incolli il link a un file su GitHub. Zero
-  permessi, controllo totale su cosa condividi.
+  rilevanti nella chat. Attenzione: **il link a un file su GitHub non basta
+  più**, perché il repo è privato e chi non ha accesso vede solo un 404.
 - **Connettore GitHub / GPT personalizzato con accesso al repo:** se usi la
   funzione che collega ChatGPT a GitHub, concedi **solo LETTURA (read-only)**
   e **solo a questo repo**, non a tutto l'account. Mai accesso in scrittura:
   le modifiche le fai passare sempre da te (commit/PR), così nessun agente
   scrive sul `main` che va in produzione da solo.
-- **Repo reso privato in futuro:** se un domani lo rendi privato, allora
-  servirà un token/OAuth in sola lettura per farlo leggere — di nuovo,
-  read-only e limitato al singolo repo.
+- **Se un domani lo rendi pubblico:** allora il link a un file diventa
+  sufficiente e non serve concedere nulla. Prima di farlo, però, ricordati che
+  un repo pubblico espone anche la cronologia: va controllato che nessun
+  commit passato contenga segreti.
 
 **MAI condividere i segreti.** Non stanno su GitHub (sono nel `.env`, che è
 git-ignored) e non devono finire in nessuna chat:

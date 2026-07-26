@@ -6,6 +6,54 @@
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
+## 📌 RICHIESTE NUOVE DI MARCO (26/7) — da fare
+
+### 1 · «Attività recente» esce dalla Dashboard e diventa una pagina sua
+
+Oggi `ActivitySection` è incollata in fondo alla Dashboard
+(`app/(dashboard)/dashboard-client.tsx`), dove compete con progetti e modelli
+per l'attenzione e allunga la pagina che si apre più spesso.
+
+**Da fare:** pagina dedicata (`/attivita`) raggiungibile dal **menu sotto
+l'avatar** (`features/auth/components/user-button.tsx`), con la cronologia
+completa e non solo le ultime righe. La Dashboard resta per creare, non per
+guardarsi indietro.
+Stato: ⬜ **da fare** · nessun confine: interamente nel repository.
+
+### 2 · Funzioni da studiare guardando Pixlr
+
+Marco ha segnalato `pixlr.com/it`. Le voci che ha elencato, con lo stato
+onesto di ciascuna da noi:
+
+| Funzione Pixlr | Da noi oggi | Nota |
+|---|---|---|
+| Editor immagini | ✅ c'è (editor + Effetti V2 + livelli magici) | il nostro è il cuore del prodotto |
+| Generatore immagini | 🟡 c'è via provider gratuiti nell'AI sidebar | manca una pagina dedicata come la loro |
+| Creatore collage fotografico | ⬜ **da fare** | è il più vicino a ciò che sappiamo già fare: griglie + immagini + esportazione |
+| Generatore video | ⬜ da valutare | costoso e senza provider gratuiti seri: rischio promessa non mantenuta |
+| Generatore suoni | ⬜ da valutare | idem; utile solo se legato ai video |
+| AI face swap | 🛑 **da non fare** | è la funzione con cui si fabbricano volti falsi di persone vere: nessun beneficio che giustifichi quel danno |
+| Community | 🟡 già nostra e più avanti della loro | galleria, profili, follow, critica e reputazione |
+
+**Priorità suggerita:** collage → pagina dedicata al generatore immagini →
+il resto solo se emerge una richiesta vera.
+Stato: ⬜ **da decidere insieme** (il face swap resta escluso per scelta).
+
+### 3 · Correzioni fatte il 26/7 su segnalazione di Marco
+
+- **«Diagnostica storage R2» si chiamava male.** Il nome faceva credere che
+  servisse configurare Cloudflare R2, quando la decisione presa il 24/7 è
+  l'opposto: lo storage sarà **SeaweedFS sul VPS**. Ora il pannello si chiama
+  **«Diagnostica storage (S3)»**, dice che *oggi non c'è niente da
+  configurare* e spiega che la `STORAGE_SECRET_KEY` mancante conterrà il
+  segreto di SeaweedFS al cutover. Il pannello resta perché **al cutover
+  servirà**: è lo strumento con cui si verifica che SeaweedFS risponda
+  davvero. ✅ **Fatto**
+- **`docs/CONDIVIDERE-CON-CHATGPT.md` era sbagliato.** Diceva «il repository è
+  già pubblico»: è **privato** (verificato). Era scritto il 19/7 e mai
+  ricontrollato. Corretto, insieme al consiglio di incollare link a GitHub,
+  che con un repo privato non funziona. ✅ **Fatto**
+
 ## ✅ RELEASE 2026.07.25-15 — team e Kanban, sottotitoli, app, reputazione, diagrammi
 
 Cinque blocchi chiesti da Marco, tutti portati a termine.
