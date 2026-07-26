@@ -30,6 +30,11 @@ import {
   validateSmtp,
 } from "@/lib/smtp-config";
 import { loadSmtp, saveSmtpConfig } from "@/lib/server/smtp-store";
+import {
+  DKIM_SELECTORS,
+  checkMailDns,
+  mailDnsVerdict,
+} from "@/lib/mail-dns";
 
 /**
  * Alcuni errori di invio hanno una causa nota e una soluzione precisa: dirla
@@ -52,7 +57,67 @@ const diagnosi = (message: string): string => {
   return "";
 };
 
+/**
+ * Interroga il DNS del dominio del mittente. Ogni ricerca può fallire e non
+ * deve portarsi via le altre: un dominio senza `_dmarc` risponde con un
+ * errore, ed è un'informazione, non un guasto.
+ */
+const leggiDnsPosta = async (dominio: string, host: string) => {
+  const dns = await import("node:dns/promises");
+  const txtDi = async (nome: string): Promise<string[]> => {
+    try {
+      return (await dns.resolveTxt(nome)).map((parti) => parti.join(""));
+    } catch {
+      return [];
+    }
+  };
+
+  const [txt, dmarc, ...dkim] = await Promise.all([
+    txtDi(dominio),
+    txtDi(`_dmarc.${dominio}`),
+    ...DKIM_SELECTORS.map(async (sel) =>
+      (await txtDi(`${sel}._domainkey.${dominio}`)).length ? sel : "",
+    ),
+  ]);
+
+  let ip: string | null = null;
+  try {
+    ip = (await dns.resolve4(host))[0] ?? null;
+  } catch {
+    ip = null; // l'SPF suggerito resterà quello generico
+  }
+
+  return { txt, dmarc, dkimSelettori: dkim.filter(Boolean) as string[], ip };
+};
+
 const app = new Hono<{ Variables: AdminVariables }>()
+  // ── «Ho premuto invia e non è arrivata niente» (26/7) ──
+  // Il server accettava l'email e Gmail la scartava, perché il dominio non ha
+  // né SPF né DKIM. Nessuna schermata lo diceva, e senza questa non c'era modo
+  // di scoprirlo dal pannello: si vedeva solo «inviata» e una casella vuota.
+  .get("/dns", async (c) => {
+    if (!(await allowAdminSuper(c))) {
+      return c.json({ error: "Unauthorized" }, 401);
+    }
+    const { config } = await loadSmtp();
+    const mittente = extractEmail(config.from);
+    const dominio = mittente?.split("@")[1];
+    if (!dominio) {
+      return c.json({
+        ok: false,
+        error: "Serve prima un mittente valido: è da lì che si ricava il dominio da controllare.",
+      });
+    }
+    const facts = await leggiDnsPosta(dominio, config.host || dominio);
+    const checks = checkMailDns(facts);
+    return c.json({
+      ok: true,
+      dominio,
+      ip: facts.ip,
+      checks,
+      verdetto: mailDnsVerdict(checks),
+    });
+  })
   .get("/", async (c) => {
     if (!(await allowAdminSuper(c))) {
       return c.json({ error: "Unauthorized" }, 401);
@@ -191,7 +256,11 @@ const app = new Hono<{ Variables: AdminVariables }>()
         return c.json({
           ok: true,
           message:
-            `Email inviata a ${to}. Se non arriva entro qualche minuto controlla lo spam: è il sintomo tipico di SPF o DKIM mancanti.` +
+            // «Accettata», non «inviata». `sendMail` che non solleva
+            // eccezioni significa che il server ha preso in carico il
+            // messaggio: che poi arrivi dipende da chi lo riceve, e dire
+            // «inviata» ha mandato Marco a cercare in una casella vuota (26/7).
+            `Il server di posta ha accettato il messaggio per ${to}. Accettato non vuol dire consegnato: se non arriva entro qualche minuto usa «Controlla i record DNS» qui sotto — senza SPF e DKIM, Gmail scarta le email senza nemmeno metterle nello spam.` +
             (config.allowSelfSigned
               ? " ⚠️ Il certificato del server non è stato verificato: l'invio funziona, ma la connessione non è autenticata. Rimetti la spunta quando avrai un certificato valido."
               : ""),

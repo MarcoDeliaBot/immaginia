@@ -113,6 +113,39 @@ fa **bene**, non di nascosto:
 in Plesk includendo il sottodominio `mail`, assegnarlo al server di posta, e
 poi **togliere la spunta**.
 
+### «Accettata» non è «consegnata» — SPF e DKIM (26/7)
+
+Con la spunta l'invio è partito e il pannello ha detto «Email inviata». Non è
+arrivata niente. Il rimbalzo, finito su `info@immaginia.com`, diceva:
+
+```
+550-5.7.26 Your email has been blocked because the sender is unauthenticated.
+Gmail requires all senders to authenticate with either SPF or DKIM.
+DKIM = did not pass · SPF [immaginia.com] with ip:[77.39.213.118] = did not pass
+```
+
+`immaginia.com` non ha **né SPF né DKIM né DMARC**. Dal 2024 Gmail non li mette
+nello spam: li **scarta**.
+
+Errore mio anche qui: avevo scritto «finiranno nello spam» — falso — e il
+pannello dichiarava «inviata» ciò che il server aveva solo **accettato**.
+
+· `lib/mail-dns.ts`, modulo puro, 17 test. Distingue «né SPF né DKIM» (non
+  arriva niente) da «uno dei due manca» (spam).
+· `GET /api/admin/smtp/dns` + sezione «Perché un'email accettata può non
+  arrivare» nel pannello, con i record da incollare **nel «Pannello DNS» di
+  ServerPlan**, che è la zona autoritativa — non Plesk.
+· L'SPF suggerito finisce sempre con `~all`, mai `-all`, e c'è un test.
+
+**Serve Marco:** SPF e DKIM nel Pannello DNS di ServerPlan.
+
+### Corsa nel test dell'attività, trovata dalla CI (26/7)
+
+`test-attivita` leggeva `limit` subito dopo la comparsa del contenitore, ma la
+fetch parte un istante dopo il montaggio: due tentativi rossi sulla CI con
+`asked` a `null`, nessun difetto del prodotto. Ora si aspetta la richiesta.
+Stessa classe di errore già corretta su `test-board` il 25/7.
+
 ## ✅ RELEASE 2026.07.26-17 — generatore, critica, email e sesto split
 
 Marco: «procedi fino a portare al completamento i punti da 1 a 8» — la coda

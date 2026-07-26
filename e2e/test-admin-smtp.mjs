@@ -54,6 +54,43 @@ await page.route("**/api/admin/**", async (route) => {
 
   if (url.pathname.endsWith("/me")) return json({ role: "superuser" });
 
+  // Lo stato reale di immaginia.com il 26/7: nessuna autenticazione, ed è il
+  // motivo per cui Gmail rimbalzava la prova con «sender is unauthenticated».
+  if (url.pathname.endsWith("/smtp/dns")) {
+    return json({
+      ok: true,
+      dominio: "immaginia.com",
+      ip: "77.39.213.118",
+      checks: [
+        {
+          id: "spf",
+          label: "SPF",
+          stato: "assente",
+          spiegazione: "Nessun record SPF: è la ragione più comune per cui Gmail scarta le email.",
+          daScrivere: "v=spf1 a mx ip4:77.39.213.118 ~all",
+        },
+        {
+          id: "dkim",
+          label: "DKIM",
+          stato: "assente",
+          spiegazione: "Nessuna firma DKIM pubblicata. La chiave la genera il server di posta.",
+        },
+        {
+          id: "dmarc",
+          label: "DMARC",
+          stato: "assente",
+          spiegazione: "Nessun DMARC.",
+          daScrivere: "v=DMARC1; p=none; rua=mailto:postmaster@immaginia.com",
+        },
+      ],
+      verdetto: {
+        grave: true,
+        testo:
+          "Mancano sia SPF sia DKIM. Gmail e Outlook le scartano prima della consegna — non finiscono nemmeno nello spam.",
+      },
+    });
+  }
+
   if (url.pathname.endsWith("/smtp/test")) {
     testTo = JSON.parse(route.request().postData() || "{}").to;
     if (rereadFails) {
@@ -243,6 +280,42 @@ try {
 
   // Si rimette come prima: gli scenari seguenti non devono ereditarla.
   await page.uncheck('[data-testid="smtp-allow-self-signed"]');
+
+  // ── 5-ter. «Accettata» non è «consegnata» ──
+  // Il 26/7 il pannello diceva «Email inviata» e Gmail l'aveva rimbalzata:
+  // Marco ha cercato in una casella vuota. Il messaggio non deve più
+  // promettere una consegna che non può conoscere.
+  const esito = await page.textContent('[data-testid="smtp-test-result"]');
+  check(
+    !/^✅\s*Email inviata/.test(esito),
+    "non si dichiara «inviata» ciò che il server ha soltanto accettato",
+  );
+
+  // ── 5-quater. Il controllo DNS spiega perché un'email accettata sparisce ──
+  await page.click('[data-testid="smtp-dns-check"]');
+  await page.waitForSelector('[data-testid="smtp-dns-verdict"]', { timeout: 15_000 });
+  const verdetto = await page.textContent('[data-testid="smtp-dns-verdict"]');
+  check(
+    /non finiscono nemmeno nello spam|scartano/i.test(verdetto),
+    "senza SPF né DKIM si dice che le email vengono scartate, non che finiscono nello spam",
+  );
+  check(
+    (await page.getAttribute('[data-testid="smtp-dns-spf"]', "data-stato")) === "assente",
+    "l'SPF mancante è segnalato voce per voce",
+  );
+  const spfBlocco = await page.textContent('[data-testid="smtp-dns-spf"]');
+  check(
+    spfBlocco.includes("v=spf1") && spfBlocco.includes("~all"),
+    "viene mostrato il record da incollare, con ~all e non -all",
+  );
+  check(
+    spfBlocco.includes("ServerPlan"),
+    "si dice in quale pannello va scritto: la zona autoritativa non è Plesk",
+  );
+  check(
+    (await page.locator('[data-testid="smtp-dns-checks"] > li').count()) === 3,
+    "SPF, DKIM e DMARC hanno ciascuno la sua riga",
+  );
 
   // ── 6. Scritto ma non rileggibile: MAI dire «salvato» ──
   // È il difetto segnalato da Marco. Il salvataggio andava a buon fine, la

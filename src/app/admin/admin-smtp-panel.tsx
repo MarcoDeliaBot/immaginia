@@ -23,11 +23,25 @@
 // server ha riletto la configurazione dal database.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useState } from "react";
-import { Mail, RefreshCw, Send } from "lucide-react";
+import { Mail, RefreshCw, Send, ShieldCheck } from "lucide-react";
 
 import { adminHeaders } from "./admin-types";
 
 type Lettura = "ok" | "tabella-assente" | "errore";
+
+interface DnsCheck {
+  id: string;
+  label: string;
+  stato: "ok" | "assente" | "sospetto";
+  spiegazione: string;
+  daScrivere?: string;
+  trovato?: string;
+}
+
+interface DnsReport {
+  checks?: DnsCheck[];
+  verdetto?: { grave: boolean; testo: string };
+}
 
 interface SmtpView {
   host: string;
@@ -63,6 +77,8 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
   const [testTo, setTestTo] = useState("");
   const [testBusy, setTestBusy] = useState(false);
   const [testResult, setTestResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [dns, setDns] = useState<DnsReport | null>(null);
+  const [dnsBusy, setDnsBusy] = useState(false);
 
   const apply = useCallback((data: {
     settings?: SmtpView;
@@ -132,6 +148,33 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
       setErrors(["Non salvato: rete non raggiungibile."]);
     } finally {
       setBusy(false);
+    }
+  };
+
+  const loadDns = async () => {
+    setDnsBusy(true);
+    try {
+      const response = await fetch("/api/admin/smtp/dns", {
+        headers: adminHeaders(adminKey),
+        cache: "no-store",
+      });
+      const body = await response.json().catch(() => ({}));
+      setDns(
+        body?.ok
+          ? body
+          : {
+              verdetto: {
+                grave: true,
+                testo: String(body?.error ?? "Controllo non riuscito."),
+              },
+            },
+      );
+    } catch {
+      setDns({
+        verdetto: { grave: true, testo: "Rete non raggiungibile." },
+      });
+    } finally {
+      setDnsBusy(false);
     }
   };
 
@@ -386,6 +429,87 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               {testResult.text}
             </p>
           )}
+        </div>
+
+        {/* ── Perché un'email accettata può non arrivare ──
+            Il 26/7 il server aveva accettato la prova e Gmail l'aveva
+            respinta: «Your email has been blocked because the sender is
+            unauthenticated». Nessuna schermata lo diceva, e il rimbalzo
+            finiva in una casella che nessuno guarda. Ora si chiede al DNS. */}
+        <div className="mt-6 border-t pt-5">
+          <h3 className="text-[16px] font-semibold text-slate-800">
+            Perché un&apos;email accettata può non arrivare
+          </h3>
+          <p className="mt-1 text-[14px] leading-6 text-slate-500">
+            Gmail e Outlook rifiutano la posta dei domini che non si
+            autenticano: non la mettono nello spam, la scartano. Qui si
+            controlla che cosa dice il DNS del tuo dominio.
+          </p>
+          <button
+            type="button"
+            onClick={() => void loadDns()}
+            disabled={dnsBusy}
+            data-testid="smtp-dns-check"
+            className="mt-3 inline-flex h-12 items-center gap-2 rounded-xl border px-5 text-[15px] font-semibold text-slate-700 disabled:opacity-50"
+          >
+            <ShieldCheck
+              aria-hidden="true"
+              className={dnsBusy ? "size-4 animate-pulse" : "size-4"}
+            />
+            {dnsBusy ? "Controllo…" : "Controlla i record DNS"}
+          </button>
+
+          {dns?.verdetto && (
+            <p
+              data-testid="smtp-dns-verdict"
+              className={
+                "mt-4 rounded-lg border px-4 py-3 text-[15px] leading-7 " +
+                (dns.verdetto.grave
+                  ? "border-rose-300 bg-rose-50 text-rose-800"
+                  : "border-emerald-300 bg-emerald-50 text-emerald-800")
+              }
+            >
+              {dns.verdetto.grave ? "❌ " : "✅ "}
+              {dns.verdetto.testo}
+            </p>
+          )}
+
+          {dns?.checks?.length ? (
+            <ul className="mt-4 flex flex-col gap-3" data-testid="smtp-dns-checks">
+              {dns.checks.map((entry) => (
+                <li
+                  key={entry.id}
+                  data-testid={`smtp-dns-${entry.id}`}
+                  data-stato={entry.stato}
+                  className="rounded-xl border border-slate-200 p-4"
+                >
+                  <p className="text-[15px] font-semibold text-slate-800">
+                    {entry.stato === "ok" ? "✅" : entry.stato === "sospetto" ? "⚠️" : "❌"}{" "}
+                    {entry.label}
+                  </p>
+                  <p className="mt-1 text-[14.5px] leading-6 text-slate-600">
+                    {entry.spiegazione}
+                  </p>
+                  {entry.trovato && (
+                    <p className="mt-2 break-all rounded bg-slate-50 px-3 py-2 font-mono text-[13.5px] text-slate-700">
+                      {entry.trovato}
+                    </p>
+                  )}
+                  {entry.daScrivere && (
+                    <>
+                      <p className="mt-2 text-[14px] text-slate-500">
+                        Da aggiungere come record <b>TXT</b> nel «Pannello DNS»
+                        di ServerPlan (è quella la zona che conta, non Plesk):
+                      </p>
+                      <p className="mt-1 break-all rounded bg-violet-50 px-3 py-2 font-mono text-[13.5px] text-violet-900">
+                        {entry.daScrivere}
+                      </p>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </div>
     </section>

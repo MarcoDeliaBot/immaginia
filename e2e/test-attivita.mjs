@@ -57,6 +57,14 @@ try {
   pass("la pagina si apre");
 
   // ── 1. Chiede più righe della Dashboard: è una cronologia, non un assaggio ──
+  // Si ASPETTA che la richiesta parta, invece di darla per avvenuta: il
+  // contenitore compare al montaggio, la fetch arriva subito dopo. In locale
+  // la differenza è impercettibile, sulla CI no — questo controllo è stato
+  // rosso due volte con `asked` a null, senza alcun difetto del prodotto.
+  const scadenza = Date.now() + 15_000;
+  while (asked === null && Date.now() < scadenza) {
+    await page.waitForTimeout(100);
+  }
   check(Number(asked) > 50, `chiede più di 50 righe (${asked})`);
 
   // ── 2. Raggruppa per giorno ──

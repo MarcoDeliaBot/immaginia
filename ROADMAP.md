@@ -140,6 +140,54 @@ in Plesk includendo il sottodominio `mail`, assegnarlo al server di posta in
 «Strumenti e impostazioni → Certificati SSL/TLS → Certificato per la
 protezione della posta», e poi **togliere la spunta**.
 
+### «Accettata» non è «consegnata» — SPF e DKIM (26/7)
+
+Con la spunta l'invio è partito e il pannello ha detto «Email inviata». Non è
+arrivata niente, nemmeno nello spam. Il rimbalzo è finito su
+`info@immaginia.com`, una casella che nessuno guarda, e diceva:
+
+```
+550-5.7.26 Your email has been blocked because the sender is unauthenticated.
+Gmail requires all senders to authenticate with either SPF or DKIM.
+DKIM = did not pass · SPF [immaginia.com] with ip:[77.39.213.118] = did not pass
+```
+
+Verificato: `immaginia.com` non ha **né SPF né DKIM né DMARC**. L'unico TXT è
+la verifica di Google Search Console. Dal 2024 Gmail non li mette nello spam:
+li **scarta**.
+
+**Anche qui l'errore era mio, non solo di configurazione.** Avevo scritto
+«finiranno nello spam»: è falso, e ha mandato Marco a cercare in una casella
+vuota invece che a sistemare il DNS. E il pannello diceva «Email inviata»
+quando poteva sapere solo che il server l'aveva **accettata**.
+
+Cambiato:
+· `lib/mail-dns.ts` — modulo puro che legge i fatti DNS e dice che cosa manca,
+  con il record da incollare. Distingue «né SPF né DKIM» (non arriva niente)
+  da «uno dei due manca» (finisce nello spam): sono due situazioni diverse e
+  mandano a cercare il guasto in posti diversi. Unit **17/17**.
+· `GET /api/admin/smtp/dns` interroga SPF, DMARC e nove selettori DKIM.
+· Sezione nuova nel pannello: «Perché un'email accettata può non arrivare»,
+  con il verdetto in una frase e le tre voci, ciascuna col suo valore da
+  scrivere **nel «Pannello DNS» di ServerPlan** — che è la zona autoritativa,
+  non Plesk (errore già pagato il 25/7).
+· Il messaggio di esito dice ora «il server ha **accettato** il messaggio»,
+  non «inviata».
+· L'SPF suggerito finisce sempre con `~all` e mai `-all`, e c'è un test che lo
+  verifica: con `-all` una dimenticanza fa sparire la posta senza appello.
+
+**Serve Marco:** SPF e DKIM nel «Pannello DNS» di ServerPlan. Finché non ci
+sono, nessuna email di Immaginia raggiunge un indirizzo Gmail.
+
+### Corsa nel test dell'attività, trovata dalla CI (26/7)
+
+`test-attivita` leggeva il parametro `limit` della richiesta **subito dopo**
+che il contenitore era comparso, ma la fetch parte un istante dopo il
+montaggio. In locale la differenza non si vede, sulla CI sì: due tentativi
+rossi con `asked` a `null`, senza alcun difetto del prodotto. Ora si aspetta
+che la richiesta parta. È la stessa classe di errore già corretta su
+`test-board` il 25/7: il contenitore che compare non è il dato che arriva.
+
 ---
 
 ## ✅ RELEASE 2026.07.26-17 — generatore, critica, email e sesto split
