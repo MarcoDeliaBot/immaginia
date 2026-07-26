@@ -39,6 +39,20 @@ export interface MailDnsFacts {
   dkimSelettori: string[];
   /** L'IP del server di posta, se risolto: entra nell'SPF suggerito. */
   ip?: string | null;
+  /**
+   * I TXT come li vede il **server di posta stesso**, interrogato direttamente.
+   *
+   * Serve a riconoscere la trappola più insidiosa di tutte (26/7): il pannello
+   * di controllo del server — Plesk, cPanel — tiene una *sua* copia della zona
+   * DNS e ci scrive dentro l'SPF, spesso da solo. Quella copia però non è
+   * autoritativa: il mondo interroga i nameserver del registrar, e lì il
+   * record non c'è. Il risultato è un SPF che esiste, si vede nel pannello, e
+   * non protegge niente — mentre chi lo ha scritto lo dà per fatto.
+   *
+   * Marco ci ha perso un pomeriggio: l'SPF era in Plesk dalle 13, e Gmail
+   * continuava a rifiutare perché la zona vera stava su `dns4userver.com`.
+   */
+  txtServerPosta?: string[];
 }
 
 const spfOf = (txt: string[]): string | undefined =>
@@ -57,6 +71,22 @@ const checkSpf = (facts: MailDnsFacts): MailAuthCheck => {
   const suggerito = `v=spf1 a mx${facts.ip ? ` ip4:${facts.ip}` : ""} ~all`;
 
   if (!found) {
+    // Il caso che sembra impossibile e succede sempre: il record c'è nel
+    // pannello del server, e il mondo non lo vede. Vale la pena distinguerlo
+    // con un messaggio suo, perché la reazione giusta è opposta a quella
+    // istintiva — non «scrivilo», ma «spostalo».
+    const nelPannello = spfOf(facts.txtServerPosta ?? []);
+    if (nelPannello) {
+      return {
+        id: "spf",
+        label: "SPF",
+        stato: "assente",
+        trovato: nelPannello,
+        spiegazione:
+          "Il record SPF esiste **sul server di posta** ma non nella zona DNS che il mondo interroga: l'hai scritto (o Plesk l'ha creato) nel pannello del server, che non è autoritativo. Da lì non lo legge nessuno, e Gmail continua a rifiutare come se non ci fosse. Va copiato nella zona vera, quella del registrar.",
+        daScrivere: nelPannello.replace(/-all\s*$/i, "~all"),
+      };
+    }
     return {
       id: "spf",
       label: "SPF",
@@ -147,6 +177,16 @@ export const mailDnsVerdict = (
 ): { grave: boolean; testo: string } => {
   const spf = checks.find((c) => c.id === "spf");
   const dkim = checks.find((c) => c.id === "dkim");
+
+  // Se l'SPF esiste ma nel posto sbagliato, il verdetto deve dirlo per primo:
+  // «manca» manderebbe a riscrivere un record che è già scritto.
+  if (spf?.stato === "assente" && spf.trovato) {
+    return {
+      grave: true,
+      testo:
+        "L'SPF è scritto nel pannello del server di posta, ma non nella zona DNS autoritativa: da lì non lo legge nessuno. Non va riscritto — va spostato. Copialo qui sotto nella zona del registrar e le email cominciano ad arrivare.",
+    };
+  }
 
   if (spf?.stato === "assente" && dkim?.stato === "assente") {
     return {

@@ -87,7 +87,32 @@ const leggiDnsPosta = async (dominio: string, host: string) => {
     ip = null; // l'SPF suggerito resterà quello generico
   }
 
-  return { txt, dmarc, dkimSelettori: dkim.filter(Boolean) as string[], ip };
+  // Si interroga anche il **server di posta come nameserver**. Sembra strano e
+  // scopre la trappola più costosa: Plesk e cPanel tengono una loro copia
+  // della zona, ci scrivono l'SPF, e nessuno al mondo la legge. Senza questo
+  // confronto il pannello direbbe «SPF assente» a chi ce l'ha davanti agli
+  // occhi, e la reazione sarebbe riscriverlo nello stesso posto sbagliato.
+  let txtServerPosta: string[] = [];
+  if (ip) {
+    try {
+      const locale = new dns.Resolver({ timeout: 3_000, tries: 1 });
+      locale.setServers([ip]);
+      txtServerPosta = (await locale.resolveTxt(dominio)).map((parti) =>
+        parti.join(""),
+      );
+    } catch {
+      // Un server di posta che non fa anche da DNS è del tutto normale.
+      txtServerPosta = [];
+    }
+  }
+
+  return {
+    txt,
+    dmarc,
+    dkimSelettori: dkim.filter(Boolean) as string[],
+    ip,
+    txtServerPosta,
+  };
 };
 
 const app = new Hono<{ Variables: AdminVariables }>()

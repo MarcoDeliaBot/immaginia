@@ -139,6 +139,28 @@ pannello dichiarava «inviata» ciò che il server aveva solo **accettato**.
 
 **Serve Marco:** SPF e DKIM nel Pannello DNS di ServerPlan.
 
+### La trappola del pannello di controllo — 15:05 (26/7)
+
+Due ore di rimbalzi, e il record c'era: solo nel posto sbagliato.
+
+```
+Plesk  (77.39.213.118)   → v=spf1 +a +mx +a:v02mup-…sphostserver.com -all   ← c'è
+ns1/ns2/ns3.dns4userver  → solo google-site-verification                     ← non c'è
+```
+
+Plesk tiene una copia della zona e ci scrive l'SPF da solo, ma i nameserver
+autoritativi sono quelli di ServerPlan: il mondo interroga loro. SPF visibile
+nel pannello, invisibile a Gmail.
+
+`leggiDnsPosta` ora interroga **anche il server di posta come nameserver** e
+confronta: se il record c'è là e non nella zona vera, il messaggio è «esiste,
+**spostalo**» e non «manca, scrivilo». Il valore proposto è quello già scritto,
+con `-all` → `~all`. Cinque test coi valori veri.
+
+Seconda volta che la zona non autoritativa ci frega (già il 25/7). Allora l'ho
+scritto in un documento; ora lo dice il programma — l'unico posto dove non si
+dimentica.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Il pannello rasterizzava **ogni** livello con `toDataURL`. Da lì tre guasti:

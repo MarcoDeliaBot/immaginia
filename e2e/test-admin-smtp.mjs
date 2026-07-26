@@ -66,8 +66,12 @@ await page.route("**/api/admin/**", async (route) => {
           id: "spf",
           label: "SPF",
           stato: "assente",
-          spiegazione: "Nessun record SPF: è la ragione più comune per cui Gmail scarta le email.",
-          daScrivere: "v=spf1 a mx ip4:77.39.213.118 ~all",
+          // Il caso vero del 26/7: l'SPF era in Plesk, non nella zona
+          // autoritativa. Il pannello deve dire «spostalo», non «scrivilo».
+          trovato: "v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com -all",
+          spiegazione:
+            "Il record SPF esiste sul server di posta ma non nella zona DNS che il mondo interroga: da lì non lo legge nessuno.",
+          daScrivere: "v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all",
         },
         {
           id: "dkim",
@@ -86,7 +90,7 @@ await page.route("**/api/admin/**", async (route) => {
       verdetto: {
         grave: true,
         testo:
-          "Mancano sia SPF sia DKIM. Gmail e Outlook le scartano prima della consegna — non finiscono nemmeno nello spam.",
+          "L'SPF è scritto nel pannello del server di posta, ma non nella zona DNS autoritativa: da lì non lo legge nessuno. Non va riscritto — va spostato.",
       },
     });
   }
@@ -296,8 +300,12 @@ try {
   await page.waitForSelector('[data-testid="smtp-dns-verdict"]', { timeout: 15_000 });
   const verdetto = await page.textContent('[data-testid="smtp-dns-verdict"]');
   check(
-    /non finiscono nemmeno nello spam|scartano/i.test(verdetto),
-    "senza SPF né DKIM si dice che le email vengono scartate, non che finiscono nello spam",
+    /spostato|spostare/i.test(verdetto),
+    "un SPF scritto nel pannello sbagliato va SPOSTATO, e il verdetto lo dice",
+  );
+  check(
+    !/Mancano sia SPF sia DKIM/.test(verdetto),
+    "non si dice «manca» di un record che esiste: manderebbe a riscriverlo nello stesso posto",
   );
   check(
     (await page.getAttribute('[data-testid="smtp-dns-spf"]', "data-stato")) === "assente",

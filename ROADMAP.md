@@ -179,6 +179,36 @@ Cambiato:
 **Serve Marco:** SPF e DKIM nel «Pannello DNS» di ServerPlan. Finché non ci
 sono, nessuna email di Immaginia raggiunge un indirizzo Gmail.
 
+### La trappola del pannello di controllo — trovata alle 15:05 (26/7)
+
+Marco ha continuato a ricevere rimbalzi per due ore. Il motivo non era che
+mancasse il record: **c'era**, e nel posto sbagliato.
+
+Interrogando il server di posta come nameserver:
+
+```
+Plesk  (77.39.213.118)   → v=spf1 +a +mx +a:v02mup-…sphostserver.com -all   ← c'è
+ns1/ns2/ns3.dns4userver  → solo google-site-verification                     ← non c'è
+```
+
+Plesk tiene una **sua copia** della zona DNS e ci scrive l'SPF, spesso da solo.
+Ma i nameserver autoritativi di `immaginia.com` sono quelli di ServerPlan
+(`dns4userver.com`): il mondo interroga loro, e lì il record non esisteva.
+Risultato: un SPF visibile nel pannello, corretto nel contenuto, e **invisibile
+a Gmail**. Chi lo ha scritto lo dà per fatto — ed è la ragione per cui questa
+cosa costa sempre un pomeriggio.
+
+Il pannello ora la riconosce da sé: `leggiDnsPosta` interroga **anche il server
+di posta come nameserver** e confronta. Se il record c'è là e non nella zona
+autoritativa, il messaggio non è «manca, scrivilo» ma **«esiste, spostalo»** —
+sono due azioni diverse, e dire quella sbagliata fa perdere un altro
+pomeriggio. Il valore proposto è **quello già scritto**, con `-all` ammorbidito
+in `~all`. Cinque test unitari coprono il caso, con i valori veri.
+
+Questa è la seconda volta che la zona non autoritativa ci frega: era già
+successa il 25/7 con SPF e DKIM in Plesk. Allora l'ho scritto in un documento;
+adesso lo dice il programma, che è l'unico posto dove non si dimentica.
+
 ### Pannello Livelli: tre difetti da una scelta sola (26/7)
 
 Schermata di Marco su un menù bar. Il pannello rasterizzava **ogni** livello

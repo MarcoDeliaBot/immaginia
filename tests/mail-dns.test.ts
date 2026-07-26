@@ -74,6 +74,58 @@ describe("SPF", () => {
   });
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// LA TRAPPOLA DEL PANNELLO DI CONTROLLO (26/7).
+//
+// L'SPF di immaginia.com era in Plesk dalle 13:00 — visibile, corretto,
+// inutile: Plesk non è autoritativo, e la zona vera stava su dns4userver.com.
+// Marco l'ha dato per fatto e ha continuato a ricevere rimbalzi per due ore.
+// Il messaggio giusto qui non è «scrivilo» ma «spostalo»: sono due azioni
+// diverse, e dire quella sbagliata fa perdere un altro pomeriggio.
+// ─────────────────────────────────────────────────────────────────────────────
+describe("SPF presente solo nel pannello del server", () => {
+  const soloPlesk: MailDnsFacts = {
+    ...nudo,
+    txtServerPosta: [
+      "google-site-verification=Zt-tf_1e7",
+      "v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com -all",
+    ],
+  };
+
+  it("si riconosce, e si dice che va SPOSTATO e non riscritto", () => {
+    const spf = check(soloPlesk, "spf");
+    assert.equal(spf.stato, "assente");
+    assert.match(spf.spiegazione, /non è autoritativo|autoritativ/i);
+    assert.match(spf.trovato ?? "", /^v=spf1/);
+  });
+
+  it("il valore proposto è QUELLO già scritto, con -all ammorbidito in ~all", () => {
+    assert.equal(
+      check(soloPlesk, "spf").daScrivere,
+      "v=spf1 +a +mx +a:v02mup-primosugoogl.sphostserver.com ~all",
+    );
+  });
+
+  it("il verdetto parla di spostare, non di mancanza", () => {
+    const v = mailDnsVerdict(checkMailDns(soloPlesk));
+    assert.equal(v.grave, true);
+    assert.match(v.testo, /spostato|spostare/i);
+    assert.ok(!/Mancano sia SPF sia DKIM/.test(v.testo));
+  });
+
+  it("se il record c'è nella zona vera, quello sul server non conta più", () => {
+    const spf = check({ ...soloPlesk, txt: ["v=spf1 a mx ~all"] }, "spf");
+    assert.equal(spf.stato, "ok");
+  });
+
+  it("un pannello senza SPF non attiva la diagnosi speciale", () => {
+    const spf = check({ ...nudo, txtServerPosta: ["altro=valore"] }, "spf");
+    assert.equal(spf.stato, "assente");
+    assert.equal(spf.trovato, undefined);
+    assert.match(spf.spiegazione, /Nessun record SPF/);
+  });
+});
+
 describe("DKIM", () => {
   it("assente: si dice dove si genera, perché il valore non possiamo darlo noi", () => {
     const dkim = check(nudo, "dkim");
