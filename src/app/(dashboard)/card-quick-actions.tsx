@@ -107,7 +107,14 @@ export const CardQuickActions = ({
       // Compare al passaggio del mouse, MA resta raggiungibile da tastiera:
       // `focus-within` la mostra quando ci si arriva col Tab. Un'azione che
       // esiste solo per chi ha un mouse è un'azione che manca a qualcuno.
-      className="pointer-events-none absolute inset-x-2 bottom-2 flex items-center justify-center gap-1 rounded-xl bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
+      // `z-30` non e' un ritocco estetico: senza, sulle schede MULTIPAGINA
+      // questa barra era irraggiungibile. L'anteprima a scorrimento delle
+      // pagine (`project-page-preview.tsx`) compare al passaggio del mouse a
+      // `z-20` e prende i clic — quindi su un deck il puntatore finiva sempre
+      // sulla miniatura e «•••», Duplica, Pubblica non rispondevano affatto.
+      // Non c'era nessun errore: il pulsante si vedeva e basta. Trovato il 27/7
+      // rimettendo in CI una prova che nessuno eseguiva da una settimana.
+      className="pointer-events-none absolute inset-x-2 bottom-2 z-30 flex items-center justify-center gap-1 rounded-xl bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
       <QuickButton
         testId="quick-edit"

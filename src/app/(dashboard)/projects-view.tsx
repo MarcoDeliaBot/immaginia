@@ -797,7 +797,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <span
                   data-testid={sel.has(p.id) ? "card-checked" : "card-unchecked"}
                   className={cn(
-                    "absolute top-2 left-2 z-10 size-6 rounded-full border-2 flex items-center justify-center bg-white shadow-sm",
+                    // Anche il segno di spunta sale sopra l'anteprima: su una
+                    // scheda multipagina, passando il mouse durante la
+                    // selezione multipla spariva dietro le miniature e non si
+                    // vedeva piu' se fosse selezionata.
+                    "absolute top-2 left-2 z-30 size-6 rounded-full border-2 flex items-center justify-center bg-white shadow-sm",
                     sel.has(p.id)
                       ? "border-primary bg-primary text-white"
                       : "border-slate-300 text-transparent",
@@ -842,7 +846,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   props.onToggleStar(p.id, !p.starred);
                 }}
                 className={cn(
-                  "absolute top-2 left-2 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
+                  // `z-30` per lo stesso motivo della barra rapida: l'anteprima
+                  // delle pagine sale a `z-20` al passaggio del mouse, e su una
+                  // scheda multipagina la stella non si poteva premere.
+                  "absolute top-2 left-2 z-30 size-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center transition hover:bg-white",
                   selecting
                     ? "hidden"
                     : p.starred
