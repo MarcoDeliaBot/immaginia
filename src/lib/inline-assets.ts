@@ -64,6 +64,29 @@ const isDataUrl = (valore: unknown): valore is string =>
   typeof valore === "string" && valore.startsWith("data:image/");
 
 /**
+ * Una stringa che è a sua volta un documento JSON con immagini dentro?
+ *
+ * ── IL BUCO PIÙ GROSSO DEI TRE, TROVATO IL 27/7 ──
+ * Un progetto multipagina non è un albero di oggetti: è
+ * `{v:2, pages:[{ json: "…" }]}`, e quel `json` è una **stringa** — il disegno
+ * di quella pagina, serializzato. Chi percorre l'albero degli oggetti dentro una
+ * stringa non entra mai, quindi **tutte le immagini dei progetti multipagina
+ * erano invisibili**: alla bonifica e, cosa peggiore, anche allo spostamento su
+ * storage al salvataggio. E i multipagina sono esattamente i progetti pesanti —
+ * i deck, le pagine create in blocco da CSV.
+ *
+ * Il controllo è deliberatamente stretto: si prova ad aprire solo ciò che
+ * comincia come JSON **e** contiene già `data:image/`. Senza la seconda
+ * condizione si tenterebbe di interpretare ogni stringa lunga del progetto, che
+ * su un disegno con molto testo sarebbe lavoro sprecato a ogni salvataggio.
+ */
+const forseDocumento = (valore: unknown): valore is string =>
+  typeof valore === "string" &&
+  valore.length > 2 &&
+  (valore[0] === "{" || valore[0] === "[") &&
+  valore.includes("data:image/");
+
+/**
  * Tutte le immagini in linea presenti nell'albero, senza ripetizioni.
  *
  * Le ripetizioni contano davvero: una pagina creata in blocco duplica lo stesso
@@ -88,6 +111,14 @@ export const findInlineImages = (
     }
     for (const valore of Object.values(record)) {
       if (valore && typeof valore === "object") visita(valore);
+      else if (forseDocumento(valore)) {
+        // Una pagina di un progetto multipagina: si apre e si guarda dentro.
+        try {
+          visita(JSON.parse(valore));
+        } catch {
+          // Non era JSON dopo tutto: era una stringa che ci somigliava.
+        }
+      }
     }
   };
   visita(albero);
@@ -121,8 +152,23 @@ export const replaceInlineImages = (
         sostituite++;
       }
     }
-    for (const valore of Object.values(record)) {
-      if (valore && typeof valore === "object") visita(valore);
+    for (const [chiave, valore] of Object.entries(record)) {
+      if (valore && typeof valore === "object") {
+        visita(valore);
+        continue;
+      }
+      if (!forseDocumento(valore)) continue;
+      // Il documento annidato va aperto, modificato e RIscritto al suo posto:
+      // sostituire dentro una copia e non rimetterla indietro sarebbe il modo
+      // piu' silenzioso di non fare niente.
+      try {
+        const prima = sostituite;
+        const dentro: unknown = JSON.parse(valore);
+        visita(dentro);
+        if (sostituite > prima) record[chiave] = JSON.stringify(dentro);
+      } catch {
+        // Non era JSON: si lascia com'e'.
+      }
     }
   };
   visita(albero);

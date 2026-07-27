@@ -172,4 +172,51 @@ describe("campi che portano immagini in linea", () => {
       assert.deepEqual(trovate, [url], `il campo "${campo}" non viene guardato`);
     }
   });
+
+  it("entra nelle pagine di un progetto MULTIPAGINA, che sono stringhe", () => {
+    // Il buco piu' grosso: `{v:2, pages:[{json:"…"}]}` — quel `json` e' una
+    // STRINGA, e chi percorre gli oggetti dentro non ci entra mai. Tutte le
+    // immagini dei deck e delle pagine create in blocco erano invisibili.
+    const foto = finta(SOGLIA_INLINE + 10, "P");
+    const progetto = {
+      v: 2,
+      pages: [
+        { id: "p1", name: "Uno", json: JSON.stringify({ objects: [{ src: foto }] }) },
+        { id: "p2", name: "Due", json: "" },
+      ],
+    };
+    assert.deepEqual(findInlineImages(progetto), [foto]);
+  });
+
+  it("e riscrive la pagina, altrimenti la sostituzione andrebbe persa", () => {
+    // Sostituire dentro una copia e non rimetterla al suo posto sarebbe il modo
+    // piu' silenzioso di non fare niente: il conteggio direbbe «fatto» e il
+    // database resterebbe identico.
+    const foto = finta(SOGLIA_INLINE + 10, "P");
+    const progetto = {
+      v: 2,
+      pages: [{ id: "p1", json: JSON.stringify({ objects: [{ src: foto }] }) }],
+    };
+    const quante = replaceInlineImages(progetto, { [foto]: "https://cdn/f.png" });
+    assert.equal(quante, 1);
+    const dentro = JSON.parse(progetto.pages[0].json) as {
+      objects: { src: string }[];
+    };
+    assert.equal(dentro.objects[0].src, "https://cdn/f.png");
+    assert.ok(!progetto.pages[0].json.includes("data:image/"), "il base64 deve sparire");
+  });
+
+  it("una stringa che somiglia a JSON ma non lo e' non manda in errore", () => {
+    const progetto = { nota: '{ questo non e" JSON data:image/png }' };
+    assert.deepEqual(findInlineImages(progetto), []);
+    assert.equal(replaceInlineImages(progetto, {}), 0);
+  });
+
+  it("non prova ad aprire le stringhe che non contengono immagini", () => {
+    // Senza questa condizione si tenterebbe di interpretare ogni stringa lunga
+    // del progetto: su un disegno con molto testo, lavoro sprecato a ogni
+    // salvataggio.
+    const testoLungo = `{${"parole ".repeat(2000)}}`;
+    assert.deepEqual(findInlineImages({ testo: testoLungo }), []);
+  });
 });
