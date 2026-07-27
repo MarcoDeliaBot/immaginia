@@ -1689,4 +1689,6 @@ export const fr: Record<TranslationKey, string> = {
   "quest.compact.open": "Voir les missions",
   "quest.compact.close": "Fermer les missions",
   "quest.compact.summary": "{xp} XP · {trophies} objectifs sur {total}",
+  "mask.shapes": "Ou choisissez une forme prête",
+  "mask.shapes.hint": "Un clic et le calque prend cette forme. Vous pouvez toujours la déplacer et la redimensionner ensuite.",
 };

@@ -26,6 +26,10 @@
 import { fabric } from "fabric";
 
 import {
+  fitShapeToBounds,
+  getMaskShape,
+} from "@/features/editor/utils/mask-shapes";
+import {
   checkMask,
   defaultMaskBounds,
   maskStateOf,
@@ -120,6 +124,39 @@ export const createMaskTools = ({
         ...MASK_LOOK,
       }) as Masked;
       apply(shape, target, false);
+      save();
+      return { ok: true };
+    },
+
+    /**
+     * Maschera con una sagoma del catalogo: un clic, niente da disegnare.
+     *
+     * È la voce C1: le maschere esistevano dal 26/7, ma per usarne una bisognava
+     * disegnarsi la forma. La differenza fra una funzione che c'è e una che si
+     * usa sta tutta in questa griglia di sagome.
+     */
+    maskWithShape: (shapeId: string): { ok: boolean; motivo?: MaskRefusal } => {
+      const target = active();
+      const shape = getMaskShape(shapeId);
+      const esito = checkMask({ type: "path" }, regole(target));
+      if (!shape || !esito.ok || !target) {
+        return { ok: false, motivo: esito.ok ? "serve-una-forma" : esito.motivo };
+      }
+      const box = target.getBoundingRect(true, true);
+      const posa = fitShapeToBounds(shape, {
+        left: box.left,
+        top: box.top,
+        width: box.width,
+        height: box.height,
+      });
+      const path = new fabric.Path(shape.path, {
+        left: posa.left,
+        top: posa.top,
+        scaleX: posa.scale,
+        scaleY: posa.scale,
+        ...MASK_LOOK,
+      }) as Masked;
+      apply(path, target, false);
       save();
       return { ok: true };
     },

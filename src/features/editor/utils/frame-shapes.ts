@@ -61,7 +61,9 @@ const hexPath = (() => {
   return d + "Z";
 })();
 
-const BASE_FRAMES: FrameDef[] = [
+// Esportate dal 27/7: le riusa il catalogo delle maschere pronte. Due copie
+// degli stessi tracciati finirebbero per divergere.
+export const BASE_FRAMES: FrameDef[] = [
   { id: "circle", label: "Cerchio", path: circlePath(200), w: 400, h: 400 },
   { id: "rounded", label: "Arrotondato", path: roundedRectPath(400, 400, 60), w: 400, h: 400 },
   { id: "blob", label: "Blob", path: blobPath, w: 400, h: 400 },

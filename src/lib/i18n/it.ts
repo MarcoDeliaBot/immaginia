@@ -1692,4 +1692,6 @@ export const it: Record<TranslationKey, string> = {
   "quest.compact.open": "Vedi missioni",
   "quest.compact.close": "Chiudi le missioni",
   "quest.compact.summary": "{xp} XP · {trophies} traguardi su {total}",
+  "mask.shapes": "Oppure scegli una sagoma pronta",
+  "mask.shapes.hint": "Un clic e il livello prende quella forma. Puoi comunque spostarla e ridimensionarla dopo.",
 };

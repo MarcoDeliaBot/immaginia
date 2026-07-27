@@ -1692,4 +1692,6 @@ export const es: Record<TranslationKey, string> = {
   "quest.compact.open": "Ver misiones",
   "quest.compact.close": "Cerrar misiones",
   "quest.compact.summary": "{xp} XP · {trophies} de {total} logros",
+  "mask.shapes": "O elige una forma lista",
+  "mask.shapes.hint": "Un clic y la capa toma esa forma. Igualmente puedes moverla y redimensionarla después.",
 };

@@ -625,6 +625,8 @@ export interface Editor {
   // ── Maschere sui livelli (26/7, B1) ──
   /** Maschera il livello selezionato con una forma nuova, all'80% e centrata. */
   addMask: () => { ok: boolean; motivo?: string };
+  /** Maschera con una sagoma del catalogo: un clic, niente da disegnare. */
+  maskWithShape: (shapeId: string) => { ok: boolean; motivo?: string };
   /** Usa la forma selezionata come maschera dell'altro oggetto selezionato. */
   maskWithSelection: () => { ok: boolean; motivo?: string };
   /** Rimette la sagoma sul foglio per cambiarla: il livello si vede intero. */

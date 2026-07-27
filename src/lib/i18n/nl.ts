@@ -1692,4 +1692,6 @@ export const nl: Record<TranslationKey, string> = {
   "quest.compact.open": "Bekijk missies",
   "quest.compact.close": "Missies sluiten",
   "quest.compact.summary": "{xp} XP · {trophies} van {total} mijlpalen",
+  "mask.shapes": "Of kies een kant-en-klare vorm",
+  "mask.shapes.hint": "Eén klik en de laag krijgt die vorm. Verplaatsen en schalen kan daarna gewoon.",
 };

@@ -1689,4 +1689,6 @@ export const sq: Record<TranslationKey, string> = {
   "quest.compact.open": "See missions",
   "quest.compact.close": "Close missions",
   "quest.compact.summary": "{xp} XP · {trophies} of {total} milestones",
+  "mask.shapes": "Or pick a ready shape",
+  "mask.shapes.hint": "One click and the layer takes that shape. You can still move and resize it after.",
 };

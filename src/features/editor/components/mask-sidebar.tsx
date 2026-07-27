@@ -16,6 +16,7 @@ import { useState } from "react";
 import { Layers2, FlipHorizontal2, Pencil, Check, Trash2, Shapes } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
+import { MASK_SHAPES } from "@/features/editor/utils/mask-shapes";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { cn } from "@/lib/utils";
@@ -133,6 +134,43 @@ export const MaskSidebar = ({ editor, activeTool, onChangeActiveTool }: Props) =
               onClick={() => esito(editor?.maskWithSelection() ?? { ok: false })}
               testid="mask-from-shape"
             />
+
+            {/* ── LE SAGOME PRONTE (27/7, voce C1) ──
+                Le maschere esistevano gia', ma per usarne una bisognava
+                disegnarsi la forma. Una griglia su cui si clicca e' la
+                differenza fra una funzione che c'e' e una che si usa.
+                L'anteprima e' il tracciato VERO, in miniatura: un'icona
+                generica costringerebbe a provarle una per una. */}
+            <section data-testid="mask-shapes">
+              <p className="mt-1 text-[14.5px] font-semibold text-slate-800">
+                {t("mask.shapes")}
+              </p>
+              <p className="mt-1 text-[13px] leading-5 text-slate-500">
+                {t("mask.shapes.hint")}
+              </p>
+              <div className="mt-2 grid grid-cols-4 gap-2">
+                {MASK_SHAPES.map((forma) => (
+                  <button
+                    key={forma.id}
+                    type="button"
+                    data-testid={`mask-shape-${forma.id}`}
+                    title={forma.label}
+                    aria-label={forma.label}
+                    onClick={() => esito(editor?.maskWithShape(forma.id) ?? { ok: false })}
+                    className="aspect-square rounded-lg border border-slate-200 p-1.5 transition hover:border-primary/60 hover:bg-primary/5"
+                  >
+                    <svg
+                      viewBox={`-6 -6 ${forma.w + 12} ${forma.h + 12}`}
+                      className="h-full w-full"
+                      preserveAspectRatio="xMidYMid meet"
+                      aria-hidden="true"
+                    >
+                      <path d={forma.path} fill="#94a3b8" fillRule="evenodd" />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            </section>
           </>
         )}
 

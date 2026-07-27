@@ -1692,4 +1692,6 @@ export const de: Record<TranslationKey, string> = {
   "quest.compact.open": "Missionen ansehen",
   "quest.compact.close": "Missionen schließen",
   "quest.compact.summary": "{xp} XP · {trophies} von {total} Zielen",
+  "mask.shapes": "Oder wähle eine fertige Form",
+  "mask.shapes.hint": "Ein Klick, und die Ebene nimmt diese Form an. Verschieben und skalieren geht danach weiterhin.",
 };
