@@ -3,6 +3,7 @@ import {
   ImageIcon,
   Layers,
   LayoutTemplate,
+  Package,
   Palette,
   Pencil,
   PenTool,
@@ -235,6 +236,23 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-pen",
     },
   },
+  // Mockup di prodotto (27/7, B4): lavora sulla pagina intera, non su una
+  // selezione — fotografa quello che c'e' e lo stampa sul prodotto.
+  {
+    id: "mockup",
+    panel: true,
+    rail: {
+      key: "mockup",
+      labelKey: "rail.mockup",
+      icon: Package,
+      // Visibile fin da subito. Nascondere una funzione nuova dietro le
+      // preferenze della barra e' il modo piu' rapido perche' nessuno la trovi
+      // — la bacchetta magica irraggiungibile e' costata una consegna intera.
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-mockup",
+    },
+  },
   // Creazione in blocco (26/7, B2): non dipende dalla selezione — lavora sulla
   // pagina intera — quindi sta nella barra laterale come Modelli o Livelli.
   {
@@ -292,6 +310,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "mask",
   "bulk",
   "pen",
+  "mockup",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

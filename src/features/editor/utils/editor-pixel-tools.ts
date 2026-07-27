@@ -35,6 +35,7 @@
 import type { fabric } from "fabric";
 
 import { createMaskTools } from "@/features/editor/utils/editor-mask";
+import { createMockupBridge } from "@/features/editor/utils/editor-mockup-bridge";
 import { createPenBridge } from "@/features/editor/utils/editor-pen-bridge";
 import { createStampTools } from "@/features/editor/utils/editor-stamp";
 import { createWandTools } from "@/features/editor/utils/editor-wand";
@@ -108,5 +109,9 @@ export const createPixelTools = (opts: {
     // CARICATA A RICHIESTA: il suo codice non deve pesare su chi apre l'editor
     // e non la usa. Vedi `editor-pen-bridge.ts` per il perche' e per come.
     ...createPenBridge(opts),
+    // I mockup (27/7, B4): stessa porta, stesso caricamento differito. Il
+    // catalogo e' fatto di sagome vettoriali scritte a mano, e non deve pesare
+    // su chi apre l'editor per scrivere un titolo.
+    ...createMockupBridge(opts),
   };
 };

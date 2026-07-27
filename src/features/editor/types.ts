@@ -629,6 +629,14 @@ export interface Editor {
    * l'iscrizione vive nella `WeakMap` del canvas e sopravvive.
    */
   penSubscribe: (f: () => void) => () => void;
+  // ── Mockup di prodotto (27/7, B4) ──
+  /**
+   * Applica un mockup al disegno corrente e lo aggiunge come immagine sola.
+   *
+   * La fotografia del foglio si scatta PRIMA di aggiungere il mockup, o al
+   * secondo si stamperebbe il mockup dentro se stesso.
+   */
+  applyMockup: (id: string) => Promise<boolean>;
   // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──
   /** I segnaposto `{{nome}}` scritti nel disegno corrente. */
   getBulkPlaceholders: () => string[];

@@ -122,6 +122,9 @@ const EDITOR_PANEL_COMPONENTS = {
   pen: lazy(() =>
     import("@/features/editor/components/pen-sidebar").then((m) => m.PenSidebar),
   ),
+  mockup: lazy(() =>
+    import("@/features/editor/components/mockup-sidebar").then((m) => m.MockupSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {
