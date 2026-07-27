@@ -33,7 +33,44 @@
 
 ---
 
-## 🔴 RICHIESTA 27/7 — lo sfondo ricostruito conserva il fantasma del soggetto
+## ✅ RISOLTA 27/7 — lo sfondo ricostruito conserva il fantasma del soggetto
+
+> **CHIUSA.** La causa non era quella scritta qui sotto, e la differenza conta:
+> la «strada 1» (svuotare la maschera prima di diffondere) **era già
+> implementata** dal giorno in cui `inpaintMasked` è nato — chi l'avesse
+> costruita avrebbe passato mezza giornata per non veder cambiare nulla.
+>
+> **La causa vera.** BiRefNet calcola la matte a 512 px e la si ingrandisce alle
+> dimensioni della foto: il suo bordo sfumato diventa largo diversi pixel ed è
+> colorato **come il soggetto**. La soglia `alpha > 40` in `subjectMask`
+> (`magic-layers-sidebar.tsx`) lo lasciava **fuori** dal buco. Il riempimento
+> prendeva quindi i propri valori di bordo da pixel che erano ancora Giove, e
+> riga per riga li ricopiava verso l'interno: il fantasma non era un residuo mai
+> cancellato, era **il contorno del pianeta ridisegnato**. Ecco perché aveva la
+> forma di un disco e dentro le bande orizzontali.
+>
+> **La correzione.** La maschera del soggetto viene **allargata** oltre l'alone
+> prima di ricostruire (`dilateMask` + `matteDilationRadius`, in
+> `src/lib/inpaint.ts`): il riempimento parte da pixel di solo cielo. In più le
+> passate di diffusione non sono più 96 fisse ma proporzionali al buco
+> (`diffusionIterations`) — quello era il secondo difetto scritto qui sotto, ed
+> era reale.
+>
+> **La prova misura i pixel**, come chiedeva il paragrafo finale:
+> `tests/inpaint-ghost.test.ts` ricostruisce un soggetto a bande su fondo
+> uniforme e conta la varianza **per canale** dentro l'area occupata — con la
+> maschera grezza resta sopra 200, allargandola scende sotto 1 e il colore
+> coincide col cielo. (Prima versione della prova impastava R, G e B in un
+> elenco solo: su un cielo `[8,10,24]` dava varianza 50 su un riempimento
+> **perfetto**, perché misurava quanto il blu è diverso dal rosso. Un fantasma è
+> una variazione **nello spazio**: si guarda un canale alla volta.)
+>
+> Resta valida la **strada 3** (MI-GAN onnx in-browser) come V2 per le texture:
+> si innesta dietro la stessa firma. La strada 2 (multi-risoluzione) non serve
+> più per questo caso, ma resta l'opzione se un giorno servisse attraversare
+> buchi enormi a costo minore.
+
+### Testo originale della segnalazione (conservato)
 
 Marco, provando i Livelli Magici su una foto di Giove:
 

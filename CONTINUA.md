@@ -8,6 +8,146 @@
 
 ---
 
+## 🔧 CORREZIONE 27/7 — diciannove prove che nessuno eseguiva, e il fantasma di Giove
+
+Blocco nato da una rilettura integrale del repository. Nessuna funzione nuova:
+due difetti di **verifica** e un difetto di **prodotto** che i primi due
+avevano lasciato passare.
+
+### 1 · Diciannove prove esistevano in `e2e/` e non le apriva nessuno
+
+Su 119 file di prova, **23 non erano citati da nessuno script di
+`package.json`**: né la CI né `npm run staging` li avevano mai eseguiti. Tre
+dipendono dalle rotte-arnese `/dev/*` (in produzione fanno `notFound()`, quindi
+in CI non possono girare) e uno — `smoke-env.mjs` — non è una prova ma il
+modulo di configurazione che gli smoke importano. Restavano **diciannove**.
+
+Rilanciandoli a mano: **dodici passavano al primo colpo**, 156 controlli su
+like, follow, amicizie, profilo, 32 lingue, moderazione dei commenti, portale
+di feedback, forme e iscrizione. Copertura che c'era e che nessuno incassava.
+Gli altri sette erano rimasti indietro rispetto al prodotto, e due di loro
+dicevano **rosso su funzioni sane** — il caso peggiore, perché è quello che
+insegna a non fidarsi delle prove.
+
+Cos'erano davvero, uno per uno:
+
+| Prova | Diceva | Era |
+|---|---|---|
+| `test-dock` | «post-it aggiunto 0 → 0», 4 rossi | Il post-it **funziona**: `dock-note` ora apre il taccuino e il post-it è l'azione secondaria dentro il pannello (`notes-sticky`). Verificato in browser: textbox giallo `#FEF3C7` col testo d'esempio |
+| `test-feed` | «Scopri carica sort=popular» | «Scopri» chiede `sort=quality` da **MUSA V2** (`rankingVersion: musa-v2.0`, verificato anche sul live). Un miglioramento scambiato per regressione |
+| `test-notes`, `test-navbar-publish` | timeout | L'**onboarding** dell'editor, nato dopo, copre la pagina: mancava `immaginia.onboarding.v1` |
+| `test-roles`, `test-db-round` | timeout su `admin-stats` | I mock leggevano la chiave da `?key=`. **Dal 24/7 viaggia in `x-admin-key`** — è la regola scritta in CLAUDE.md, e i mock erano rimasti indietro |
+| `test-sidebar` | timeout | Verificava la barra **solo-icone** del 19/7, sostituita il 27/7 da quella apribile |
+
+**Nove prove salvavano gli screenshot in `/root/progetto-canva/`**, percorso del
+vecchio sandbox Cowork. Sul computer di sviluppo Playwright creava la cartella
+in silenzio e nessuno se ne accorgeva; sul runner della CI, che non è root, la
+scrittura fallisce e il test muore **prima delle sue asserzioni**. Era una delle
+ragioni per cui restavano fuori. Ora vanno in `e2e/out-*.png`, che era già la
+convenzione ed era già in `.gitignore`.
+
+`test-sidebar` non è stato cancellato ma **riscritto**: la barra apribile è una
+funzione del 27/7 che non aveva alcuna prova. Ora verifica il contratto vero —
+`data-expanded`, la larghezza che cambia, `--sidebar-w` che segue, e **la scelta
+che sopravvive al ricaricamento**, che era il punto della funzione. Le voci si
+riconoscono dall'**href**, non da una parola tradotta.
+
+**Due asserzioni sono state tolte perché non potevano passare**, e il motivo
+vale più della riga: `useSession` di NextAuth v5 riceve la sessione **dal
+server** attraverso il SessionProvider. Il browser non chiede mai
+`/api/auth/session` — misurato: **zero richieste intercettate** — quindi
+`page.route` non ha niente da intercettare e **nessuna prova può fingere un
+login**. È per questo che i test moderni usano le anteprime `/dev/*`. Al posto
+loro c'è ciò che si può davvero dimostrare, e in un caso vale di più: **un
+anonimo non deve vedere la voce «Pannello di controllo»**, ed è il verso che
+conta.
+
+Nuova suite `test:e2e:core` in CI e in `npm run staging`. Le tre prove
+`/dev/*` hanno `test:e2e:dev-only`: non girano in CI per costruzione, ma
+esistono, sono documentate e si lanciano con un comando.
+
+### 2 · Il guardiano: `scripts/check-e2e-orphans.mjs`
+
+Il controllo che c'era proteggeva **un nome alla volta**
+(`check-roadmap-consistency` verificava che `test-social.mjs` fosse negli
+script, aggiunto il giorno in cui era stato tolto). Proteggere un nome per volta
+significa accorgersene una volta per file, sempre dopo. La regola nuova è
+generale: **se il file esiste, deve girare**. Quattro controlli — prove orfane,
+percorsi del vecchio sandbox, file citati che non esistono, e il quarto qui
+sotto. Gira dentro `npm run check`, quindi in CI.
+
+### 3 · Sei controlli su release diverse verificavano la stessa riga
+
+`check-roadmap-consistency.mjs` aveva sei blocchi i cui **commenti** dicevano di
+proteggere le release 17, 19, 20, 21, 23 e 24: tutti e sei asserivano la stessa
+identica stringa, `RELEASE 2026.07.26-24`. Le altre cinque esistevano nella
+roadmap e **nessuno le guardava** — cancellarne una avrebbe lasciato il gate
+verde. Stesso difetto sul Cockpit (controllo intitolato alla `-26` che
+verificava la `-32`) e sulla `-33` (che verificava la `-35`).
+
+È esattamente la trappola che il progetto si è scritto da solo in CLAUDE.md:
+*«una verifica che passa per il motivo sbagliato è peggio di una che manca»*.
+Ogni controllo ora nomina la propria release — e il quarto controllo del
+guardiano nuovo **impedisce che il duplicato torni**: è stato lui a trovare la
+settima occorrenza, che a mano mi era sfuggita.
+
+### 4 · Il fantasma di Giove — ed era una diagnosi sbagliata
+
+La segnalazione di Marco era in cima alla ROADMAP con una diagnosi scritta:
+«l'area mascherata non viene svuotata prima, resta seminata con Giove». **Non
+era così**: il seme che riempie il buco interpolando i bordi di riga esiste in
+`inpaintMasked` dal giorno in cui è nato. La «strada 1» del piano era già
+implementata: chi l'avesse costruita avrebbe speso mezza giornata per non veder
+cambiare niente.
+
+La causa vera sta un passo prima, in `subjectMask`. BiRefNet calcola la matte a
+**512 px** e la si ingrandisce alle dimensioni della foto: il bordo sfumato
+diventa largo diversi pixel ed è colorato **come il soggetto**. La soglia
+`alpha > 40` lo lasciava **fuori** dal buco, e il riempimento prendeva i propri
+valori di bordo da pixel che erano ancora Giove — ricopiandoli verso l'interno,
+riga per riga. Il fantasma non era un residuo mai cancellato: era **il contorno
+del pianeta ridisegnato**. Ecco perché aveva la forma di un disco, e dentro le
+bande orizzontali.
+
+Correzione: la maschera si **allarga** oltre l'alone prima di ricostruire
+(`dilateMask` + `matteDilationRadius`, raggio ricavato dall'ingrandimento della
+matte). E le passate di diffusione non sono più 96 fisse ma proporzionali al
+buco (`diffusionIterations`) — quello, il secondo difetto scritto nella
+roadmap, era reale.
+
+Il motore è stato **estratto dal DOM** (`inpaintPixels`) per una ragione
+precisa: stava dentro una funzione che crea `<canvas>`, quindi nessun test
+poteva arrivarci. Ora `tests/inpaint-ghost.test.ts` **misura i pixel**, come
+chiedeva la roadmap: soggetto a bande su fondo uniforme, varianza dentro l'area
+occupata sopra 200 con la maschera grezza, **sotto 1** allargandola, col colore
+che coincide col cielo.
+
+E la prima versione di quella prova era sbagliata in un modo istruttivo:
+impastava R, G e B in un elenco solo, e su un cielo `[8,10,24]` restituiva
+varianza **50 su un riempimento perfetto** — perché misurava quanto il blu è
+diverso dal rosso, non quanto l'immagine è disomogenea. Sarebbe stata una prova
+che boccia il codice giusto, e la tentazione sarebbe stata alzare la soglia
+finché smette di servire. Un fantasma è una variazione **nello spazio**: si
+guarda un canale alla volta.
+
+### Verifica
+
+`npx tsc --noEmit` pulito · ESLint `--max-warnings=0` pulito · unitari
+**782/782** con le soglie di copertura rispettate · `check-roadmap-consistency`
+**78/78** · `check-e2e-orphans` 4/4 · le diciannove prove recuperate verdi una
+per una · `npm run staging` completo (build di produzione + tutte le suite
+nell'ordine della CI, `test:e2e:core` compresa).
+
+### Nota per chi riprende
+
+Questo blocco è stato lavorato **in parallelo a un'altra sessione** sullo stesso
+clone, che nel frattempo consegnava la `2026.07.27-37`. Per questo non tocca
+nessuno dei documenti di release e non alza la versione: i file sono stati
+committati con i **percorsi espliciti**, come prescrive CLAUDE.md. Se serve una
+voce nel changelog pubblico, va aggiunta con la prossima release.
+
+---
+
 ## 🔴 RICHIESTA 27/7 — lo sfondo ricostruito conserva il fantasma del soggetto
 
 Marco, provando i Livelli Magici su una foto di Giove:
