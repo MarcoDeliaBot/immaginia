@@ -38,8 +38,27 @@
  */
 export const SOGLIA_INLINE = 8_000;
 
-/** I campi in cui Fabric mette una sorgente immagine. */
-const CAMPI_SORGENTE = ["src", "source"] as const;
+/**
+ * I campi che possono contenere un'immagine in linea.
+ *
+ * ── DUE CAMPI MANCAVANO, E SI E' VISTO DAI NUMERI (27/7) ──
+ * C'erano solo `src` e `source`, cioe' i campi di Fabric. La bonifica dei
+ * progetti esistenti ha riportato **16 progetti contenenti `data:image/` e UNA
+ * SOLA immagine estratta**: un numero che non torna, ed e' stato quel numero a
+ * far trovare il buco.
+ *
+ * `frameImageSrc` e' la foto dentro una cornice porta-foto; `logoDataUrl` e' il
+ * logo della filigrana. Sono due campi NOSTRI, non di Fabric, e sono entrambi
+ * in `JSON_KEYS` — quindi finiscono dritti nel progetto salvato.
+ *
+ * La conseguenza grossa non era la bonifica: era che lo spostamento su storage
+ * al salvataggio **stava lasciando passare quegli stessi campi da ieri**. Ogni
+ * foto messa in una cornice continuava ad andare dentro Postgres.
+ *
+ * Chi aggiunge un campo che puo' contenere un `data:` URL deve aggiungerlo qui,
+ * o quel campo diventa peso invisibile nel database.
+ */
+const CAMPI_SORGENTE = ["src", "source", "frameImageSrc", "logoDataUrl"] as const;
 
 const isDataUrl = (valore: unknown): valore is string =>
   typeof valore === "string" && valore.startsWith("data:image/");

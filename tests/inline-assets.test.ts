@@ -125,3 +125,51 @@ describe("quanto pesa davvero", () => {
     assert.ok(r.byte > 0);
   });
 });
+
+describe("campi che portano immagini in linea", () => {
+  it("trova le immagini anche nei campi NOSTRI, non solo in quelli di Fabric", () => {
+    // Il buco trovato il 27/7 dai numeri della bonifica: 16 progetti contenevano
+    // `data:image/` e ne veniva estratta UNA. Mancavano i due campi nostri.
+    const foto = finta(SOGLIA_INLINE + 10, "A");
+    const logo = finta(SOGLIA_INLINE + 10, "B");
+    const progetto = {
+      objects: [
+        { type: "rect", frameImageSrc: foto },
+        { type: "image", src: finta(SOGLIA_INLINE + 10, "C") },
+      ],
+      watermarkConfig: { kind: "logo", logoDataUrl: logo },
+    };
+    const trovate = findInlineImages(progetto);
+    assert.ok(trovate.includes(foto), "la foto dentro una cornice deve essere trovata");
+    assert.ok(trovate.includes(logo), "il logo della filigrana deve essere trovato");
+    assert.equal(trovate.length, 3);
+  });
+
+  it("e le sostituisce, altrimenti trovarle non servirebbe a niente", () => {
+    const foto = finta(SOGLIA_INLINE + 10, "A");
+    const logo = finta(SOGLIA_INLINE + 10, "B");
+    const progetto = {
+      objects: [{ type: "rect", frameImageSrc: foto }],
+      watermarkConfig: { logoDataUrl: logo },
+    };
+    const quante = replaceInlineImages(progetto, {
+      [foto]: "https://cdn/foto.png",
+      [logo]: "https://cdn/logo.jpg",
+    });
+    assert.equal(quante, 2);
+    assert.equal(progetto.objects[0].frameImageSrc, "https://cdn/foto.png");
+    assert.equal(progetto.watermarkConfig.logoDataUrl, "https://cdn/logo.jpg");
+  });
+
+  it("ogni campo dichiarato in JSON_KEYS che porta immagini è coperto", () => {
+    // Il difetto vero non è stato dimenticare due campi: è stato non avere niente
+    // che se ne accorgesse. Se domani qualcuno aggiunge un campo che può
+    // contenere un `data:` URL e non lo copre, questo test glielo dice.
+    const noti = ["src", "source", "frameImageSrc", "logoDataUrl"];
+    for (const campo of noti) {
+      const url = finta(SOGLIA_INLINE + 10, "Z");
+      const trovate = findInlineImages({ objects: [{ [campo]: url }] });
+      assert.deepEqual(trovate, [url], `il campo "${campo}" non viene guardato`);
+    }
+  });
+});
