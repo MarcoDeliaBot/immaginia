@@ -138,9 +138,9 @@ export const ResumeCard = ({
       // quello: «riprendi» è la proposta, «crea» è l'alternativa.
       // È anche il motivo per cui il viola non serve altrove nella pagina —
       // un colore che evidenzia tutto non evidenzia niente.
-      className="flex flex-col rounded-[20px] bg-[linear-gradient(135deg,#6D35F2_0%,#B51DCE_100%)] p-5 text-white sm:p-5"
+      className="flex flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-5 text-white sm:p-6"
     >
-      <h2 className="text-[21px] font-bold leading-tight text-white">
+      <h2 className="text-[24px] font-bold leading-[1.2] text-white">
         {t("cockpit.resume.title")}
       </h2>
 
@@ -152,7 +152,7 @@ export const ResumeCard = ({
           data-testid="cockpit-resume-thumb"
           onClick={() => router.push(`/editor/${project.id}`)}
           aria-label={t("cockpit.resume.continue")}
-          className="group relative flex h-[150px] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/10 sm:w-[132px]"
+          className="group relative flex h-[182px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 sm:w-[150px]"
         >
           {project.thumbnailUrl ? (
             <ThumbImg
@@ -217,7 +217,7 @@ export const ResumeCard = ({
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-[47px] w-full items-center justify-center gap-2 rounded-[11px] bg-white text-[15.5px] font-bold text-violet-700 transition hover:bg-violet-50"
+          className="flex h-[46px] w-full items-center justify-center gap-2 rounded-[10px] bg-white text-[14px] font-semibold text-violet-700 transition hover:bg-violet-50"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}

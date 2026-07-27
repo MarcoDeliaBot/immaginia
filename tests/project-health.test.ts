@@ -28,11 +28,26 @@ const p = (parziale: Partial<ProjectLike>): ProjectLike => ({
 });
 
 describe("silenzio quando non c'e' niente da dire", () => {
-  it("un progetto a posto non produce nessuna riga", () => {
-    // Un pannello che trova sempre qualcosa da segnalare diventa rumore in una
-    // settimana. Se non c'e' niente, non compare.
-    assert.deepEqual(findTodos([p({})], ADESSO), []);
+  it("una bozza toccata di recente e' «non completata», per scelta di Marco", () => {
+    // ATTENZIONE: qui la regola e' CAMBIATA il 27/7 su richiesta esplicita, e
+    // ripetuta due volte: «se il database non restituisce un dato utile per
+    // Progetti non completati, genera la card partendo dai progetti in bozza o
+    // modificati di recente. NON NASCONDERE LA CARD.»
+    //
+    // Prima questo test diceva l'opposto — «un progetto a posto non produce
+    // nessuna riga» — perche' il principio del modulo e' che il pannello taccia
+    // quando non ha niente da dire. Il principio resta per tutte le altre
+    // regole; per questa e' stato superato da una decisione di prodotto.
+    // La finestra e' stretta (sette giorni) proprio per limitare il danno: e'
+    // «lavoro in corso», non «tutto quello che hai».
+    const todos = findTodos([p({})], ADESSO);
+    assert.deepEqual(todos.map((t) => t.kind), ["non-completati"]);
     assert.equal(hasTodos([]), false);
+  });
+
+  it("senza progetti il pannello tace ancora", () => {
+    // Il silenzio sopravvive dove conta: a elenco vuoto non si inventa niente.
+    assert.deepEqual(findTodos([], ADESSO), []);
   });
 
   it("elenco vuoto: nessun crollo", () => {
@@ -106,7 +121,13 @@ describe("i progetti pubblici incompleti vengono per primi", () => {
   it("una bozza non verticale non riguarda nessuno", () => {
     // La regola vale per cio' che gli altri VEDONO gia'. Su una bozza sarebbe
     // una supposizione, e alle supposizioni si smette di credere.
-    assert.deepEqual(findTodos([p({ isPublic: false, width: 1920, height: 1080 })], ADESSO), []);
+    // (Puo' comparire fra i «non completati», che e' un'altra cosa: quella dice
+    // «ci stai lavorando», non «hai sbagliato formato».)
+    const kinds = findTodos(
+      [p({ isPublic: false, width: 1920, height: 1080 })],
+      ADESSO,
+    ).map((t) => t.kind);
+    assert.equal(kinds.includes("pubblico-senza-verticale"), false);
   });
 
   it("prima i pubblici, poi il resto", () => {
@@ -124,10 +145,12 @@ describe("le bozze ferme", () => {
     assert.equal(todos[0].kind, "bozza-ferma");
   });
 
-  it("tre giorni sono normali, non un problema", () => {
-    // Segnalarlo troppo presto trasforma l'elenco in un rimprovero, e a un
-    // rimprovero quotidiano si smette di guardare.
-    assert.deepEqual(findTodos([p({ updatedAt: giorniFa(3) })], ADESSO), []);
+  it("tre giorni non sono una bozza FERMA", () => {
+    // Segnalarla come ferma troppo presto trasforma l'elenco in un rimprovero.
+    // Resta vero: a tre giorni non e' «ferma». Compare fra i «non completati»,
+    // che e' un invito a riprendere, non un richiamo.
+    const kinds = findTodos([p({ updatedAt: giorniFa(3) })], ADESSO).map((t) => t.kind);
+    assert.equal(kinds.includes("bozza-ferma"), false);
   });
 
   it("una bozza ferma E senza nome si conta una volta sola, come senza nome", () => {

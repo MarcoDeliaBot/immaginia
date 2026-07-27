@@ -1862,4 +1862,11 @@ export const pt: Record<TranslationKey, string> = {
   "todo.head.noCover": "Projetos sem capa",
   "todo.noCover": "{n} projetos não têm pré-visualização.",
   "dash.filter.state": "Estado",
+  "dash.nav.collapse": "Recolher",
+  "todo.head.wip": "Projetos por concluir",
+  "todo.wip": "Tens {n} projetos editados mas por concluir.",
+  "quality.check.sharp": "Imagens nítidas",
+  "quality.check.readable": "Texto legível",
+  "quality.check.colors": "Cores equilibradas",
+  "quality.scoreLabel": "Qualidade do projeto",
 };

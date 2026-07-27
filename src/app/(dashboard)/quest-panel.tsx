@@ -142,7 +142,7 @@ export const QuestPanel = () => {
       // al Controllo qualita', che e' bianco. Due schede bianche affiancate si
       // leggono come una sola cosa divisa in due; il colore le separa e da' a
       // Quest il peso che il riferimento le assegna — compatta, ma non spenta.
-      className="overflow-hidden rounded-2xl bg-gradient-to-br from-violet-700 via-violet-600 to-fuchsia-600 text-white shadow-sm"
+      className="overflow-hidden rounded-[18px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] text-white shadow-sm"
     >
       {/* CARD VERA, non una barra (27/7, correttivo di Marco).
           Era una striscia alta un centinaio di pixel con «291 XP · 1 traguardi
@@ -153,7 +153,7 @@ export const QuestPanel = () => {
           comprimibile: «non dominare la pagina» non voleva dire «sparire». */}
       <div
         data-testid="quest-compact"
-        className="flex min-h-[196px] flex-col gap-3 p-5"
+        className="flex min-h-[190px] flex-col gap-3 p-[22px]"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="mt-auto h-[42px] w-full rounded-[11px] bg-white text-[14.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="mt-auto h-[38px] self-start rounded-[10px] bg-white px-5 text-[13.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>

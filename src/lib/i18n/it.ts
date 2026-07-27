@@ -682,7 +682,7 @@ export const it: Record<TranslationKey, string> = {
   "dash.banner.title": "Dai vita alle tue idee con Immaginia",
   "dash.banner.desc": "Trasforma l'ispirazione in grafica in un attimo: parti da un template o da una tela bianca.",
   "dash.loadFailed": "Impossibile caricare i progetti",
-  "dash.loadMore": "Carica altri",
+  "dash.loadMore": "Carica altri progetti",
 
   // ── Dashboard V2 ──
   "dash.hero.title": "Che cosa vuoi creare oggi?",
@@ -1668,7 +1668,7 @@ export const it: Record<TranslationKey, string> = {
   "cockpit.greet.afternoon": "Buon pomeriggio, {name}.",
   "cockpit.greet.evening": "Buonasera, {name}.",
   "cockpit.resume.question": "Riprendiamo da dove avevi lasciato?",
-  "cockpit.resume.title": "Riprendi da dove avevi lasciato",
+  "cockpit.resume.title": "Continua da dove avevi lasciato",
   "cockpit.resume.continue": "Continua a modificare",
   "cockpit.resume.preview": "Anteprima",
   "cockpit.resume.duplicate": "Duplica",
@@ -1862,4 +1862,11 @@ export const it: Record<TranslationKey, string> = {
   "todo.head.noCover": "Progetti senza copertina",
   "todo.noCover": "{n} progetti non hanno un'anteprima: nella griglia si leggono invece di riconoscerli.",
   "dash.filter.state": "Stato",
+  "dash.nav.collapse": "Riduci",
+  "todo.head.wip": "Progetti non completati",
+  "todo.wip": "Hai {n} progetti modificati ma non ancora completati.",
+  "quality.check.sharp": "Immagini nitide",
+  "quality.check.readable": "Testo leggibile",
+  "quality.check.colors": "Colori equilibrati",
+  "quality.scoreLabel": "Qualità progetto",
 };

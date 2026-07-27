@@ -114,15 +114,14 @@ export const CardQuickActions = ({
       // sulla miniatura e «•••», Duplica, Pubblica non rispondevano affatto.
       // Non c'era nessun errore: il pulsante si vedeva e basta. Trovato il 27/7
       // rimettendo in CI una prova che nessuno eseguiva da una settimana.
-      // `right-11` e non `right-2`: nell'angolo in basso a destra vive il badge
-      // «8 pagine» (`page-preview-toggle`), che sta allo stesso `z-30` e apre
-      // l'anteprima a scorrimento **al passaggio del mouse**. Con la barra
-      // stesa fino al bordo lo copriva: nessun errore, il badge si vedeva
-      // ancora sotto il vetro smerigliato, ma non si poteva più raggiungere e
-      // l'anteprima delle otto pagine non si caricava mai.
-      // È la stessa famiglia del difetto corretto poche ore prima nell'altro
-      // verso — allora era il badge a coprire la barra.
-      className="pointer-events-none absolute bottom-2 left-2 right-11 z-30 flex items-center justify-center gap-1 rounded-xl bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
+      // Tutta la larghezza della card (27/7, correttivo): a CINQUE colonne le
+      // card scendono a 223px, e la barra ristretta per far posto al badge
+      // «8 pagine» non conteneva piu' i cinque pulsanti — il menu `•••`
+      // finiva fuori dal riquadro e non si poteva premere. Il badge e' salito
+      // in alto a destra, dove non contende lo spazio a nessuno.
+      // (Prima il conflitto era all'inverso: la barra copriva il badge e
+      // l'anteprima multipagina non si caricava. Stesso angolo, terzo giro.)
+      className="pointer-events-none absolute inset-x-1.5 bottom-1.5 z-30 flex items-center justify-center gap-0.5 rounded-[11px] bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
       <QuickButton
         testId="quick-edit"
@@ -191,8 +190,8 @@ const QuickButton = ({
     // sono un rebus, e mettere le parole allargherebbe la barra oltre la card.
     title={label}
     aria-label={label}
-    className="flex size-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
+    className="flex size-8 shrink-0 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-500"
   >
-    <Icon className="size-4" />
+    <Icon className="size-[17px]" />
   </button>
 );

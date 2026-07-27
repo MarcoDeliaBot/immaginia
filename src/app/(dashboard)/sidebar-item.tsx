@@ -60,7 +60,7 @@ export const SidebarItem = ({
         disabled && "cursor-default opacity-55",
         // Aperta: icona e parola in riga. Chiusa: come prima, e il nome resta
         // nel tooltip — che pero' costringe a ricordarsi cosa fa ogni icona.
-        expanded && "lg:h-[44px] lg:w-full lg:flex-row lg:justify-start lg:gap-2.5 lg:rounded-[11px] lg:px-3",
+        expanded && "lg:h-[44px] lg:w-full lg:flex-row lg:justify-start lg:gap-2 lg:rounded-[11px] lg:px-2.5",
         expanded && isActive && "lg:bg-violet-100",
         expanded && !isActive && !disabled && "lg:hover:bg-white",
       )}
@@ -81,7 +81,7 @@ export const SidebarItem = ({
       {expanded && (
         <span
           className={cn(
-            "hidden min-w-0 flex-1 truncate text-[14px] font-medium lg:block",
+            "hidden min-w-0 flex-1 truncate text-[13.5px] font-medium lg:block",
             // Lo stato attivo si legge anche senza colore di sfondo: il testo
             // viola e' il secondo segnale, e servono entrambi (una sezione
             // attiva riconoscibile solo dal colore sparisce a chi non lo
@@ -93,7 +93,7 @@ export const SidebarItem = ({
         </span>
       )}
       {expanded && badgeText && (
-        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1 py-px text-[9px] font-bold uppercase leading-[14px] text-violet-700 lg:block">
+        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1 py-px text-[8.5px] font-bold uppercase leading-[13px] tracking-tight text-violet-700 lg:block">
           {badgeText}
         </span>
       )}

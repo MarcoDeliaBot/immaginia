@@ -191,10 +191,10 @@ function PreviewBody() {
       {/* Stesse misure del layout vero (27/7): rientro dalla variabile della
           barra e contenuto a 1440. Con i numeri fissi di prima l'anteprima
           avrebbe mostrato una pagina che in produzione non esiste. */}
-      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,224px)]">
+      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,196px)]">
         <DashboardHeader />
-        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-14 lg:pt-6">
-          <div className="mx-auto flex w-full min-w-0 max-w-[1360px] flex-col space-y-5 sm:space-y-8 lg:space-y-10">
+        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-7 lg:pb-12 lg:pt-6">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col space-y-5 sm:space-y-7 lg:space-y-8">
             {/* Cockpit (27/7): l'anteprima deve mostrare il prodotto VERO.
                 Lasciando qui il vecchio blocco viola, i test avrebbero
                 continuato a verificare una schermata che non esiste più —

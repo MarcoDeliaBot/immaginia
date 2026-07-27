@@ -28,6 +28,7 @@ import {
   qualityMoodKey,
   qualityReport,
 } from "@/features/dashboard/quality-score";
+import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
 
@@ -48,7 +49,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
   return (
     <section
       data-testid="quality-panel"
-      className="flex flex-col rounded-[20px] border border-slate-200 bg-white p-5"
+      className="flex flex-col rounded-[18px] border border-[#e7e8ef] bg-white p-[22px] shadow-[0_1px_2px_rgba(16,24,40,0.025)]"
     >
       <h2 className="text-[21px] font-bold text-slate-900">{t("quality.title")}</h2>
 
@@ -79,7 +80,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
           </div>
           <div>
             <p className="text-[14px] font-semibold text-slate-500">
-              {t("quality.score")}
+              {t("quality.scoreLabel")}
             </p>
             <p
               data-testid="quality-mood"
@@ -96,9 +97,9 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
               key={check.id}
               data-testid={`quality-check-${check.id}`}
               data-state={check.state}
-              className="flex items-center justify-between gap-3 text-[13.5px]"
+              className="flex items-center justify-between gap-2 text-[13px]"
             >
-              <span className={check.state === "nd" ? "text-slate-400" : "text-slate-700"}>
+              <span className={cn("truncate", check.state === "nd" ? "text-slate-400" : "text-slate-700")}>
                 {t(QUALITY_LABEL_KEY[check.id] as TranslationKey)}
               </span>
               {check.state === "ok" && (
@@ -111,7 +112,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
                 />
               )}
               {check.state === "nd" && (
-                <span className="flex shrink-0 items-center gap-1 text-[12px] font-medium text-slate-400">
+                <span className="flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-slate-400">
                   {t("quality.nv")}
                   <Clock3 className="size-4" aria-hidden="true" />
                 </span>

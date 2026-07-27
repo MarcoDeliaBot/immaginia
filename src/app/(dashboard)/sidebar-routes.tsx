@@ -12,6 +12,8 @@ import {
   MessageCircleQuestion,
   MessageSquareHeart,
   Palette,
+  PanelLeftClose,
+  PanelLeftOpen,
   Send,
   Settings,
   Trash2,
@@ -34,7 +36,10 @@ import { SidebarItem } from "./sidebar-item";
 // - Billing TOLTO (resta nel menu avatar e nella pagina /account)
 // - "Impostazioni account" AGGIUNTO in alto
 // - Feedback + Support spinti IN BASSO (mt-auto)
-export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
+export const SidebarRoutes = ({
+  expanded,
+  onToggle,
+}: { expanded?: boolean; onToggle?: () => void } = {}) => {
   const { t } = useI18n();
   const checkout = useCheckout();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
@@ -128,20 +133,6 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
       />
       <SidebarItem
         expanded={expanded}
-        href="/video"
-        icon={Clapperboard}
-        label={t("dash.video")}
-        isActive={pathname === "/video"}
-      />
-      <SidebarItem
-        expanded={expanded}
-        href="/board"
-        icon={KanbanSquare}
-        label={t("board.title")}
-        isActive={pathname === "/board"}
-      />
-      <SidebarItem
-        expanded={expanded}
         href="/dashboard"
         icon={Trash2}
         label={t("dash.nav.trash")}
@@ -150,6 +141,24 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
 
       {/* Feedback + Support IN BASSO */}
       <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
+        {/* GRUPPO SECONDARIO (27/7, correttivo): Studio Video e Bacheca non
+            sono nel riferimento, ma esistono e servono. Scendono qui invece di
+            sparire — «non alterare l'impianto visivo principale» non voleva
+            dire «cancellare due sezioni del prodotto». */}
+        <SidebarItem
+          expanded={expanded}
+          href="/video"
+          icon={Clapperboard}
+          label={t("dash.video")}
+          isActive={pathname === "/video"}
+        />
+        <SidebarItem
+          expanded={expanded}
+          href="/board"
+          icon={KanbanSquare}
+          label={t("board.title")}
+          isActive={pathname === "/board"}
+        />
         <SidebarItem
           expanded={expanded}
           href="/account"
@@ -193,6 +202,24 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
           label={t("dash.support")}
           isActive={pathname === "/support"}
         />
+
+        {onToggle && (
+          <button
+            type="button"
+            data-testid="sidebar-toggle"
+            onClick={onToggle}
+            aria-expanded={expanded}
+            aria-label={t("dash.home")}
+            className="hidden h-9 items-center gap-2.5 rounded-[11px] px-3 text-[13px] font-medium text-slate-400 transition hover:bg-white hover:text-slate-600 lg:flex"
+          >
+            {expanded ? (
+              <PanelLeftClose className="size-[18px]" />
+            ) : (
+              <PanelLeftOpen className="size-[18px]" />
+            )}
+            {expanded && <span>{t("dash.nav.collapse")}</span>}
+          </button>
+        )}
       </div>
 
       <FeedbackDialog open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />

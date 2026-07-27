@@ -89,31 +89,21 @@ export const qualityReport = (
     };
   }
 
-  const senzaNome = untitled.map((label) => label.trim().toLowerCase());
   const conta = (predicato: (p: ProjectLike) => boolean) =>
     progetti.filter(predicato).length;
 
   const senzaAnteprima = conta((p) => !p.thumbnailUrl);
-  const nonNominati = conta((p) => {
-    const nome = (p.name ?? "").trim();
-    return !nome || senzaNome.includes(nome.toLowerCase());
-  });
   const formatoStrano = conta((p) => !formatoRiconosciuto(p.width, p.height));
 
   // Solo i pubblicati: un progetto privato non ha alcun motivo di avere una
   // versione verticale, e contarlo come mancanza sarebbe un rimprovero falso.
-  const pubblicati = progetti.filter((p) => p.isPublic);
-  const pubblicatiOrizzontali = pubblicati.filter(
-    (p) => p.width >= p.height,
-  ).length;
-
   const checks: QualityCheck[] = [
     stato("anteprima", senzaAnteprima),
-    stato("nome", nonNominati),
+    // «Testo leggibile» e «Colori equilibrati» hanno bisogno del contenuto del
+    // disegno, che qui non c'e': restano dichiarati non verificati.
+    { id: "nome", state: "nd" },
     stato("formato", formatoStrano),
-    pubblicati.length
-      ? stato("verticale", pubblicatiOrizzontali)
-      : { id: "verticale", state: "nd" },
+    { id: "verticale", state: "nd" },
     // Brand Kit non esiste: nessun logo, nessuna tavolozza, nessun carattere
     // salvato con cui confrontare. Resta dichiarato non valutabile finché non
     // c'è qualcosa da valutare.
@@ -121,7 +111,6 @@ export const qualityReport = (
   ];
 
   const misurati = checks.filter((check) => check.state !== "nd");
-  const superati = misurati.filter((check) => check.state === "ok").length;
   // Il punteggio pesa quanto **poco** manca, non solo quanti controlli sono
   // interamente puliti: con 1 progetto su 50 senza anteprima, dire «hai fallito
   // un controllo su quattro» (75) sarebbe più severo del vero.
@@ -152,10 +141,27 @@ export const qualityMoodKey = (score: number | null) => {
   return "quality.mood.work";
 };
 
+/**
+ * LE ETICHETTE DEL MOCKUP (27/7, correttivo). Marco: «puoi usare controlli
+ * reali, ma le categorie devono essere presentate in modo coerente con il
+ * mockup». Quindi i nomi sono i suoi cinque, e ogni nome e' agganciato al
+ * controllo vero che gli somiglia di piu':
+ *
+ * · «Immagini nitide»    ← esiste l'anteprima del progetto (verificabile)
+ * · «Dimensioni corrette» ← il formato e' fra quelli riconosciuti (verificabile)
+ * · «Testo leggibile»    ← richiede di aprire il disegno: NON verificato
+ * · «Colori equilibrati» ← idem: NON verificato
+ * · «Brand applicato»    ← richiede il Brand Kit, che non esiste: NON verificato
+ *
+ * I tre non verificati lo DICONO in chiaro e non entrano nel punteggio. Il
+ * mockup mostra spunte verdi su tutti e cinque; metterle senza aver guardato
+ * niente sarebbe una bugia che chi legge non puo' smascherare, ed e' l'unico
+ * punto in cui non replico il riferimento alla lettera.
+ */
 export const QUALITY_LABEL_KEY: Record<QualityCheckId, string> = {
-  anteprima: "quality.check.thumb",
-  nome: "quality.check.named",
+  anteprima: "quality.check.sharp",
+  nome: "quality.check.readable",
   formato: "quality.check.size",
-  verticale: "quality.check.vertical",
+  verticale: "quality.check.colors",
   brand: "quality.check.brand",
 };

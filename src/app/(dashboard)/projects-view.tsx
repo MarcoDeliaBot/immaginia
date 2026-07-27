@@ -162,7 +162,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
     // riquadro piu' alto. Il contenuto E' l'interfaccia — su una griglia da
     // quattro colonne le anteprime erano francobolli, e per capire quale fosse
     // il volantino giusto bisognava leggere il titolo invece di guardarlo.
-    className="w-full aspect-[4/3] bg-slate-50/80 rounded-t-[14px] flex items-center justify-center overflow-hidden relative">
+    className="relative flex w-full aspect-[4/5] items-center justify-center overflow-hidden rounded-t-[14px] bg-[#f5f6fa]">
       {p.isPublic && (
         <span
           data-testid="public-badge"
@@ -176,8 +176,22 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
         <ThumbImg
           src={p.thumbnailUrl}
           alt={p.name}
-          className="max-w-[86%] max-h-[86%] object-contain rounded-[3px] shadow-sm border border-slate-200/70 transition-transform duration-200 group-hover:scale-[1.03]"
-          style={{ aspectRatio: `${ratio}` }}
+          // COVER o CONTAIN secondo il formato (27/7, correttivo).
+          // `cover` fisso riempiva la card ma **tagliava**: un 1920×1080 dentro
+          // un riquadro 4:5 perdeva meta' del disegno, e un post con «-50%»
+          // grande mostrava «50%». Un'anteprima che mente su cosa contiene e'
+          // peggio di una con un bordo.
+          // Verticali e quadrati riempiono (lo spazio morto sarebbe minimo);
+          // gli orizzontali si vedono interi su sfondo coerente.
+          className={cn(
+            "transition-transform duration-200 group-hover:scale-[1.03]",
+            // Solo i verticali VERI riempiono: il riquadro e' 4:5 (0,8), quindi
+            // riempie senza tagliare soltanto chi gli somiglia. Un quadrato
+            // dentro 4:5 perde i fianchi — e infatti «-50%» si leggeva «50%».
+            ratio <= 0.85
+              ? "h-full w-full object-cover"
+              : "max-h-[88%] w-[92%] rounded-[4px] object-contain shadow-sm",
+          )}
         />
       ) : (
         // segnaposto elegante per i progetti salvati prima delle anteprime
@@ -739,14 +753,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* skeleton */}
       {props.loading && (
-        <div // COLONNE SULL'AREA DEL CONTENUTO, non sulla finestra (27/7, correttivo).
-        // La barra laterale prende 208px e i margini 64: l'area utile e'
-        // `finestra - 272`, e il contenitore e' comunque limitato a 1360.
-        // Quindi: 1372px di finestra = 1100 di area = 4 colonne; 1072 = 800 = 3.
-        // Le 5 colonne resterebbero oltre 1722px di finestra, ma il tetto di
-        // 1360 non le raggiunge mai: su desktop sono SEMPRE quattro, che e'
-        // quanto chiesto — a cinque le card diventavano francobolli.
-        className="grid grid-cols-1 gap-[18px] min-[380px]:grid-cols-2 min-[1072px]:grid-cols-3 min-[1372px]:grid-cols-4">
+        <div // CINQUE COLONNE quando lo spazio lo consente (27/7, correttivo): il
+        // mockup ne mostra cinque, e a quattro le card erano larghe e poche.
+        // La barra prende 196px e i margini 56, quindi l'area utile e'
+        // `finestra - 252`: a 1440 fa 1188, a 1600 fa 1348.
+        className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 min-[1052px]:grid-cols-3 min-[1240px]:grid-cols-4 min-[1400px]:grid-cols-5">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
               <div className="aspect-[3/2] bg-slate-100 animate-pulse" />
@@ -822,14 +833,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* GRIGLIA */}
       {!props.loading && props.items.length > 0 && props.view === "grid" && (
-        <div // COLONNE SULL'AREA DEL CONTENUTO, non sulla finestra (27/7, correttivo).
-        // La barra laterale prende 208px e i margini 64: l'area utile e'
-        // `finestra - 272`, e il contenitore e' comunque limitato a 1360.
-        // Quindi: 1372px di finestra = 1100 di area = 4 colonne; 1072 = 800 = 3.
-        // Le 5 colonne resterebbero oltre 1722px di finestra, ma il tetto di
-        // 1360 non le raggiunge mai: su desktop sono SEMPRE quattro, che e'
-        // quanto chiesto — a cinque le card diventavano francobolli.
-        className="grid grid-cols-1 gap-[18px] min-[380px]:grid-cols-2 min-[1072px]:grid-cols-3 min-[1372px]:grid-cols-4">
+        <div // CINQUE COLONNE quando lo spazio lo consente (27/7, correttivo): il
+        // mockup ne mostra cinque, e a quattro le card erano larghe e poche.
+        // La barra prende 196px e i margini 56, quindi l'area utile e'
+        // `finestra - 252`: a 1440 fa 1188, a 1600 fa 1348.
+        className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 min-[1052px]:grid-cols-3 min-[1240px]:grid-cols-4 min-[1400px]:grid-cols-5">
           {props.items.map((p) => (
             <div
               key={p.id}
@@ -837,7 +845,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid="project-card"
               onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
               className={cn(
-                "group rounded-[15px] border border-slate-200 bg-white overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-primary/30 relative",
+                "group relative cursor-pointer overflow-hidden rounded-[14px] border border-[#e7e8ef] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.025)] transition-shadow duration-150 hover:shadow-[0_8px_24px_rgba(33,37,52,0.08)]",
                 selecting && sel.has(p.id) && "ring-2 ring-primary border-primary/50",
               )}
             >

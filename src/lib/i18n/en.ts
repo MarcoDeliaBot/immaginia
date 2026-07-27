@@ -1861,6 +1861,13 @@ export const en = {
   "todo.head.noCover": "No cover image",
   "todo.noCover": "{n} projects have no preview: in the grid you read them instead of recognising them.",
   "dash.filter.state": "Status",
+  "dash.nav.collapse": "Collapse",
+  "todo.head.wip": "Unfinished projects",
+  "todo.wip": "You have {n} projects edited but not finished yet.",
+  "quality.check.sharp": "Sharp images",
+  "quality.check.readable": "Readable text",
+  "quality.check.colors": "Balanced colours",
+  "quality.scoreLabel": "Project quality",
 } as const;
 
 export type TranslationKey = keyof typeof en;

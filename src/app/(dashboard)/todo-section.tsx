@@ -48,6 +48,7 @@ const TODO_HEAD_KEY: Record<string, string> = {
   "bozza-ferma": "todo.head.stale",
   "senza-anteprima": "todo.head.noThumb",
   "senza-copertina": "todo.head.noCover",
+  "non-completati": "todo.head.wip",
 };
 
 /**
@@ -56,11 +57,12 @@ const TODO_HEAD_KEY: Record<string, string> = {
  * colore non arriva a chi non lo distingue.
  */
 const TONE: Record<string, { icon: typeof Tag; box: string }> = {
-  "senza-nome": { icon: Tag, box: "bg-violet-100 text-violet-600" },
-  "pubblico-senza-verticale": { icon: Smartphone, box: "bg-amber-100 text-amber-600" },
-  "bozza-ferma": { icon: FileQuestion, box: "bg-sky-100 text-sky-600" },
+  "senza-nome": { icon: Tag, box: "bg-[#f1eaff] text-[#7c3aed]" },
+  "pubblico-senza-verticale": { icon: Smartphone, box: "bg-[#fff0dc] text-[#f59e0b]" },
+  "bozza-ferma": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
   "senza-anteprima": { icon: ImageOff, box: "bg-rose-100 text-rose-600" },
-  "senza-copertina": { icon: ImageOff, box: "bg-sky-100 text-sky-600" },
+  "senza-copertina": { icon: ImageOff, box: "bg-[#e6f8f4] text-[#1aa785]" },
+  "non-completati": { icon: FileQuestion, box: "bg-[#e8f0ff] text-[#3b82f6]" },
 };
 
 interface Props {

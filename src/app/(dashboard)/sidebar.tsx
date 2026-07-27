@@ -48,7 +48,7 @@ export const Sidebar = () => {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-w",
-      expanded ? "224px" : "76px",
+      expanded ? "196px" : "76px",
     );
   }, [expanded]);
 
@@ -69,30 +69,18 @@ export const Sidebar = () => {
       data-testid="dashboard-mobile-nav"
       data-expanded={expanded ? "1" : "0"}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:left-0 lg:top-0 lg:h-full lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0",
-        expanded ? "lg:w-[224px]" : "lg:w-[76px]",
+        "fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:fixed lg:left-0 lg:top-[72px] lg:h-[calc(100dvh-72px)] lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0",
+        expanded ? "lg:w-[196px]" : "lg:w-[76px]",
       )}
     >
-      {/* Il logo sta nella TESTATA (27/7): tenerlo anche qui lo mostrava due
-          volte affiancato, a due centimetri di distanza. Resta solo
-          l'interruttore, allineato a destra dove stava. */}
-      <div className="hidden h-[72px] items-center justify-end px-3 lg:flex">
-        <button
-          type="button"
-          data-testid="sidebar-toggle"
-          onClick={cambia}
-          aria-label={t("dash.home")}
-          aria-expanded={expanded}
-          className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white hover:text-foreground"
-        >
-          {expanded ? (
-            <PanelLeftClose className="size-4" />
-          ) : (
-            <PanelLeftOpen className="size-4" />
-          )}
-        </button>
-      </div>
-      <SidebarRoutes expanded={expanded} />
+      {/* NIENTE sopra le voci (27/7, correttivo pixel): qui c'era
+          l'interruttore di apertura, e nell'angolo in alto a sinistra si
+          vedevano due marchi a due centimetri l'uno dall'altro — il simbolo
+          della testata e questo controllo. Nel riferimento la barra comincia
+          direttamente da «Home».
+          L'interruttore non e' sparito: e' sceso in fondo, sotto Impostazioni,
+          dove non compete con l'identita' del prodotto. */}
+      <SidebarRoutes expanded={expanded} onToggle={cambia} />
     </aside>
   );
 };

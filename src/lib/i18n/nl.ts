@@ -1862,4 +1862,11 @@ export const nl: Record<TranslationKey, string> = {
   "todo.head.noCover": "Projecten zonder omslag",
   "todo.noCover": "{n} projecten hebben geen voorbeeld.",
   "dash.filter.state": "Status",
+  "dash.nav.collapse": "Inklappen",
+  "todo.head.wip": "Onafgemaakte projecten",
+  "todo.wip": "Je hebt {n} bewerkte maar onafgemaakte projecten.",
+  "quality.check.sharp": "Scherpe beelden",
+  "quality.check.readable": "Leesbare tekst",
+  "quality.check.colors": "Evenwichtige kleuren",
+  "quality.scoreLabel": "Projectkwaliteit",
 };

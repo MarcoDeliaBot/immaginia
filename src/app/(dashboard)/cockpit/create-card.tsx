@@ -38,16 +38,23 @@ export interface Preset {
   icon: LucideIcon;
   w: number;
   h: number;
+  /**
+   * Colore proprio del formato. Erano tutte grigie: sette icone identiche non
+   * si distinguono, si contano. Nel riferimento ogni formato ha una tinta
+   * riconoscibile e vicina al canale a cui serve — il rosa di Instagram per il
+   * post social non è decorazione, è il modo in cui si trova senza leggere.
+   */
+  tone: string;
 }
 
 /** I formati più usati. Erano nel blocco viola: cambiano posto, non elenco. */
 export const PRESETS: Preset[] = [
-  { key: "dash.preset.post", icon: Instagram, w: 1080, h: 1080 },
-  { key: "dash.preset.story", icon: Smartphone, w: 1080, h: 1920 },
-  { key: "dash.preset.presentation", icon: Presentation, w: 1920, h: 1080 },
-  { key: "dash.preset.a4", icon: FileText, w: 794, h: 1123 },
-  { key: "dash.preset.poster", icon: RectangleVertical, w: 900, h: 1200 },
-  { key: "dash.preset.card", icon: StickyNote, w: 1200, h: 628 },
+  { key: "dash.preset.post", icon: Instagram, w: 1080, h: 1080, tone: "bg-[#ffe8f0] text-[#f43f73]" },
+  { key: "dash.preset.story", icon: Smartphone, w: 1080, h: 1920, tone: "bg-[#efe7ff] text-[#8b5cf6]" },
+  { key: "dash.preset.presentation", icon: Presentation, w: 1920, h: 1080, tone: "bg-[#fff0dc] text-[#f59e0b]" },
+  { key: "dash.preset.a4", icon: FileText, w: 794, h: 1123, tone: "bg-[#e6f8f4] text-[#1aa785]" },
+  { key: "dash.preset.poster", icon: RectangleVertical, w: 900, h: 1200, tone: "bg-[#e6f7ef] text-[#22a06b]" },
+  { key: "dash.preset.card", icon: StickyNote, w: 1200, h: 628, tone: "bg-[#eee9ff] text-[#7357eb]" },
 ];
 
 interface CreateCardProps {
@@ -65,7 +72,7 @@ const PATHS = [
     icon: Sparkles,
     labelKey: "cockpit.create.ai" as TranslationKey,
     hintKey: "cockpit.create.aiHint" as TranslationKey,
-    tone: "bg-violet-100 text-violet-600",
+    tone: "bg-[#f1eaff] text-[#7c3aed]",
   },
   {
     id: "template",
@@ -73,7 +80,7 @@ const PATHS = [
     icon: LayoutTemplate,
     labelKey: "cockpit.create.template" as TranslationKey,
     hintKey: "cockpit.create.templateHint" as TranslationKey,
-    tone: "bg-sky-100 text-sky-600",
+    tone: "bg-[#fff0df] text-[#f28c28]",
   },
 ] as const;
 
@@ -131,7 +138,7 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
           onClick={onCreateBlank}
           className="flex h-full min-h-[100px] flex-col gap-2 rounded-[14px] border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/40 hover:shadow-sm"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-slate-100 text-slate-600">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-[#f0edff] text-[#6d4cf5]">
             {creating === "blank" ? (
               <Loader2 className="size-[21px] animate-spin" />
             ) : (
@@ -154,7 +161,7 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
       {/* Griglia a 7 colonne, non una fila a scorrimento: in `flex-wrap` le
           etichette lunghe si toccavano e si leggeva «PresentazioneDocumento A4».
           Ogni formato ha adesso la sua colonna e il testo va a capo dentro. */}
-      <p className="mt-auto pt-4 text-[12.5px] font-semibold uppercase tracking-wide text-slate-500">
+      <p className="mt-auto pt-5 text-[11px] font-bold uppercase tracking-[0.04em] text-[#667085]">
         {t("cockpit.create.formats")}
       </p>
       <div
@@ -168,14 +175,14 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
             onClick={() => onCreate(preset)}
             className="group flex min-w-0 flex-col items-center gap-1.5 rounded-xl py-1"
           >
-            <span className="flex size-10 items-center justify-center rounded-[11px] border border-slate-200 bg-white text-slate-600 shadow-sm transition group-hover:border-violet-300 group-hover:text-violet-600">
+            <span className={`flex size-[42px] items-center justify-center rounded-[10px] transition group-hover:scale-105 ${preset.tone}`}>
               {creating === preset.key ? (
                 <Loader2 className="size-[21px] animate-spin" />
               ) : (
                 <preset.icon className="size-[21px]" />
               )}
             </span>
-            <span className="w-full hyphens-auto break-words text-center text-[12px] font-medium leading-[1.2] text-slate-700">
+            <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-slate-700">
               {t(preset.key)}
             </span>
           </button>
@@ -187,10 +194,10 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
           data-testid="dash-preset-video"
           className="group flex min-w-0 flex-col items-center gap-1.5 rounded-xl py-1"
         >
-          <span className="flex size-10 items-center justify-center rounded-[11px] border border-slate-200 bg-white text-slate-600 shadow-sm transition group-hover:border-violet-300 group-hover:text-violet-600">
+          <span className="flex size-[42px] items-center justify-center rounded-[10px] bg-[#ffe8f1] text-[#ec407a] transition group-hover:scale-105">
             <Clapperboard className="size-[21px]" />
           </span>
-          <span className="w-full hyphens-auto break-words text-center text-[12px] font-medium leading-[1.2] text-slate-700">
+          <span className="mt-[7px] w-full hyphens-auto break-words text-center text-[11.5px] font-medium leading-[1.2] text-slate-700">
             {t("dash.preset.video")}
           </span>
         </button>

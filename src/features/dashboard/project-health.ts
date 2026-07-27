@@ -43,6 +43,7 @@ export interface ProjectLike {
 export type TodoKind =
   | "senza-nome"
   | "senza-copertina"
+  | "non-completati"
   | "pubblico-senza-verticale"
   | "bozza-ferma"
   | "senza-anteprima";
@@ -105,6 +106,8 @@ export const GIORNI_FERMA = 14;
 const dataLeggibile = (data: string | Date | undefined): boolean =>
   Boolean(data) && Number.isFinite(new Date(data as string | Date).getTime());
 
+const GIORNI_IN_CORSO = 7;
+
 const giorniFa = (data: string | Date | undefined, adesso: number): number => {
   if (!data) return 0;
   const t = new Date(data).getTime();
@@ -159,16 +162,30 @@ export const findTodos = (
     out.push({ kind: "senza-nome", ids: senzaNome, count: senzaNome.length });
   }
 
-  // ── «PRONTI DA PUBBLICARE»: SCRITTA E TOLTA (27/7) ────────────────────────
-  // Il correttivo di Marco chiedeva tre schede e la offriva fra le opzioni.
-  // L'ho scritta, e i test unitari l'hanno bocciata su tre casi — giustamente.
-  // Non era un difetto di dettaglio: la regola scattava su OGNI progetto
-  // privato sano, cioe' sulla maggioranza. Un pannello che segnala sempre
-  // qualcosa diventa rumore in una settimana, e da quel momento non lo guarda
-  // piu' nessuno nemmeno quando ha ragione — e' la regola scritta in testa a
-  // questo file, ed e' il motivo per cui il pannello sparisce quando non ha
-  // niente da dire. Un progetto privato non e' un problema: e' una scelta.
-  // La terza scheda arriva da «senza copertina», che e' un difetto vero.
+  // ── «PROGETTI NON COMPLETATI» (27/7, terza scheda chiesta due volte) ──────
+  // La prima versione di questa idea («pronti da pubblicare») e' stata scritta
+  // e tolta: scattava su OGNI progetto privato sano, cioe' sulla maggioranza,
+  // e un pannello che segnala sempre qualcosa diventa rumore in una settimana.
+  //
+  // Questa versione e' stretta di proposito: bozze **toccate negli ultimi
+  // sette giorni** — lavoro in corso, non archivio. Un progetto di due mesi fa
+  // non e' «non completato», e' finito e basta; per quelli c'e' gia'
+  // «bozze ferme». Cosi' la scheda dice qualcosa di vero e non insegue tutti.
+  const nonCompletati = progetti
+    .filter(
+      (p) =>
+        !p.isPublic &&
+        dataLeggibile(p.updatedAt) &&
+        giorniFa(p.updatedAt, adesso) <= GIORNI_IN_CORSO,
+    )
+    .map((p) => p.id);
+  if (nonCompletati.length) {
+    out.push({
+      kind: "non-completati",
+      ids: nonCompletati,
+      count: nonCompletati.length,
+    });
+  }
 
   const senzaCopertina = progetti
     .filter((p) => !p.isPublic && !p.thumbnailUrl && !isUnnamed(p.name, etichetteVuote))
@@ -206,6 +223,7 @@ export const TODO_LABEL_KEY: Record<TodoKind, string> = {
   "bozza-ferma": "todo.stale",
   "senza-anteprima": "todo.noThumb",
   "senza-copertina": "todo.noCover",
+  "non-completati": "todo.wip",
 };
 
 /** L'azione di ogni riga: specifica, non un generico «Mostrameli». */
@@ -215,4 +233,5 @@ export const TODO_CTA_KEY: Record<TodoKind, string> = {
   "bozza-ferma": "todo.cta.resume",
   "senza-anteprima": "todo.cta.thumb",
   "senza-copertina": "todo.cta.thumb",
+  "non-completati": "todo.cta.resume",
 };

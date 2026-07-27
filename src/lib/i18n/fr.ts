@@ -1859,4 +1859,11 @@ export const fr: Record<TranslationKey, string> = {
   "todo.head.noCover": "Projets sans couverture",
   "todo.noCover": "{n} projets n'ont pas d'aperçu.",
   "dash.filter.state": "État",
+  "dash.nav.collapse": "Réduire",
+  "todo.head.wip": "Projets non terminés",
+  "todo.wip": "Vous avez {n} projets modifiés mais pas terminés.",
+  "quality.check.sharp": "Images nettes",
+  "quality.check.readable": "Texte lisible",
+  "quality.check.colors": "Couleurs équilibrées",
+  "quality.scoreLabel": "Qualité du projet",
 };

@@ -193,11 +193,10 @@ try {
     );
     return Math.min(...nodes.map((node) => parseFloat(getComputedStyle(node).fontSize)));
   });
-  // 12px e' la soglia del correttivo del 27/7 (sezione 16): metadati 12-13,
-  // badge 11-12. Prima era 13 perche' valeva una regola sola per tutti i testi;
-  // il prompt distingue corpo, metadati ed etichette, e le etichette dei
-  // formati rapidi a 13px non stavano su una riga sola.
-  check(smallest >= 12, `nessun testo sotto i 12px nel Cockpit (minimo ${smallest}px)`);
+  // 11px: e' il valore che il correttivo del 27/7 fissa esplicitamente per
+  // «OPPURE SCEGLI UN FORMATO» (sezione 9, `font-size: 11px`) e come minimo
+  // assoluto (sezione 16, «non scendere sotto 11px»).
+  check(smallest >= 11, `nessun testo sotto gli 11px nel Cockpit (minimo ${smallest}px)`);
 
   // ── 6. Il caso che rompe le testate «riprendi»: nessun progetto ──────────
   console.log("\n── utente senza progetti");

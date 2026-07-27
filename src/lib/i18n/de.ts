@@ -1862,4 +1862,11 @@ export const de: Record<TranslationKey, string> = {
   "todo.head.noCover": "Projekte ohne Titelbild",
   "todo.noCover": "{n} Projekte haben keine Vorschau.",
   "dash.filter.state": "Status",
+  "dash.nav.collapse": "Einklappen",
+  "todo.head.wip": "Nicht fertige Projekte",
+  "todo.wip": "Du hast {n} bearbeitete, aber nicht fertige Projekte.",
+  "quality.check.sharp": "Scharfe Bilder",
+  "quality.check.readable": "Lesbarer Text",
+  "quality.check.colors": "Ausgewogene Farben",
+  "quality.scoreLabel": "Projektqualität",
 };
