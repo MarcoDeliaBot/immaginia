@@ -20,10 +20,43 @@ import { ensureCollaborationTables } from "@/db/ensure-product-tables";
 const hashToken = (token: string) =>
   createHash("sha256").update(token).digest("hex");
 
+// ─────────────────────────────────────────────────────────────────────────────
+// DUE LETTURE INVECE DI UNA, E LA RAGIONE E' IL PESO (27/7)
+//
+// `select()` senza argomenti porta via TUTTE le colonne, e su `project` questo
+// significa portarsi dietro il disegno intero — che puo' pesare megabyte. Fino
+// a ieri lo si faceva anche solo per rispondere alla domanda «questo progetto e'
+// suo?», che si risponde con l'id.
+//
+// Quindi due funzioni con due nomi diversi, perche' fanno due cose diverse:
+// `ownsProject` per il controllo di proprieta', `ownProjectFull` quando il
+// disegno serve davvero. Chiamare quella sbagliata adesso e' visibile leggendo
+// la riga, invece di essere invisibile come prima.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Il progetto e' suo? Torna id e nome, niente disegno. */
+const ownsProject = async (projectId: string, userId: string) => {
+  await ensureCollaborationTables();
+  const rows = await db
+    .select({ id: projects.id, name: projects.name })
+    .from(projects)
+    .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
+    .limit(1);
+  return rows[0] ?? null;
+};
+
+/** Il progetto con il disegno: solo dove serve copiarlo o versionarlo. */
 const ownProject = async (projectId: string, userId: string) => {
   await ensureCollaborationTables();
   const rows = await db
-    .select()
+    .select({
+      id: projects.id,
+      name: projects.name,
+      json: projects.json,
+      width: projects.width,
+      height: projects.height,
+      thumbnailUrl: projects.thumbnailUrl,
+    })
     .from(projects)
     .where(and(eq(projects.id, projectId), eq(projects.userId, userId)))
     .limit(1);
@@ -193,7 +226,7 @@ const app = new Hono()
       const me = c.get("authUser").token?.id;
       if (!me) return c.json({ error: "Unauthorized" }, 401);
       const { projectId, id } = c.req.valid("param");
-      if (!(await ownProject(projectId, me))) return c.json({ error: "not-found" }, 404);
+      if (!(await ownsProject(projectId, me))) return c.json({ error: "not-found" }, 404);
       const { status } = c.req.valid("json");
       try {
         const data = await db.update(reviewComments)
@@ -217,6 +250,7 @@ const app = new Hono()
       const current = await ownProject(projectId, me);
       if (!current) return c.json({ error: "not-found" }, 404);
       try {
+        // egress-ok: ripristina una versione, e il disegno E' il dato richiesto.
         const versions = await db.select().from(projectVersions).where(and(
           eq(projectVersions.id, versionId), eq(projectVersions.projectId, projectId),
         )).limit(1);

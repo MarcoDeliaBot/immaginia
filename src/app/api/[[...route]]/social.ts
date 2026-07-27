@@ -346,7 +346,7 @@ const app = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
 
-      // deve possedere il progetto
+      // deve possedere il progetto · egress-ok: pubblicare significa copiarne il disegno
       const rows = await db
         .select()
         .from(projects)

@@ -684,6 +684,7 @@ const app = new Hono()
       }
 
       const data = await db
+        // egress-ok: apre il progetto nell'editor. Il disegno e' esattamente cio' che il client ha chiesto.
         .select()
         .from(projects)
         .where(

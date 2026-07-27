@@ -48,6 +48,9 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         if (!consumeRateLimit(ipKey, 60, 15 * 60_000).allowed) return null;
         if (!consumeRateLimit(accountKey, 12, 15 * 60_000).allowed) return null;
 
+        // egress-ok: la sessione porta nome, email e avatar. Il peso vero qui e'
+        // l'avatar salvato come data URL, e si toglie spostando gli avatar su
+        // storage (voce D4 della roadmap), non restringendo questa lettura.
         const query = await db
           .select()
           .from(users)

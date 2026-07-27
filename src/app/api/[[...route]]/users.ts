@@ -52,10 +52,26 @@ const app = new Hono()
       const { email: rawEmail } = c.req.valid("json");
       const email = rawEmail.trim().toLowerCase();
 
-      let query: (typeof users.$inferSelect)[];
+      // Il tipo segue le colonne chieste, non la tabella intera: se un giorno
+      // se ne aggiunge una, questa lettura non se la porta dietro per sbaglio.
+      let query: {
+        id: string;
+        email: string;
+        name: string | null;
+        password: string | null;
+      }[];
       try {
+        // Colonne esplicite (27/7): `select()` portava via anche `image`, che
+        // per chi ha caricato un avatar e' un data URL da centinaia di
+        // kilobyte — letto a ogni tentativo di accesso, per un dato che qui non
+        // si guarda nemmeno.
         query = await db
-          .select()
+          .select({
+            id: users.id,
+            email: users.email,
+            name: users.name,
+            password: users.password,
+          })
           .from(users)
           .where(sql`lower(${users.email}) = ${email}`);
       } catch {
@@ -131,7 +147,12 @@ const app = new Hono()
       }
 
       const query = await db
-        .select()
+        .select({
+          id: users.id,
+          email: users.email,
+          name: users.name,
+          password: users.password,
+        })
         .from(users)
         .where(sql`lower(${users.email}) = ${email.toLowerCase()}`);
       const user = query[0];
@@ -208,7 +229,12 @@ const app = new Hono()
       const email = rawEmail.trim().toLowerCase();
 
       const query = await db
-        .select()
+        .select({
+          id: users.id,
+          email: users.email,
+          name: users.name,
+          password: users.password,
+        })
         .from(users)
         .where(sql`lower(${users.email}) = ${email}`);
 

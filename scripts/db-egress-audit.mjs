@@ -70,15 +70,45 @@ for (const file of files) {
   pagine.push({ nome, cache, revalidate, forceDynamic, pubblica });
 }
 
-// ── 2 · Selezioni larghe ──────────────────────────────────────────────────────
-// `.from(x)` senza un `.select({...})` esplicito porta via tutte le colonne.
+// ── 2 · Selezioni larghe, PESATE ─────────────────────────────────────────────
+// Contare ventisei selezioni tutte uguali non aiuta nessuno: una `select()` su
+// `ticket` porta via poche centinaia di byte, la stessa su `project` porta via
+// il disegno intero. Il rapporto serve a dire DA DOVE COMINCIARE, quindi
+// distingue.
+//
+// E ce ne sono di legittime: la rotta che apre un progetto nell'editor DEVE
+// portarsi via il disegno — e' esattamente quello che il client ha chiesto.
+// Segnalarla ogni volta insegnerebbe a ignorare l'elenco. Si marcano con un
+// commento `egress-ok:` sulla riga sopra, che e' anche il posto giusto per
+// scrivere PERCHE'.
+const TABELLE_PESANTI = new Set([
+  "projects",
+  "projectVersions",
+  "publicDesigns",
+  "users",
+]);
+
 const larghe = [];
 for (const file of files) {
   const src = leggi(file);
   const nome = rel(file);
   const righe = src.split(/\r?\n/);
   righe.forEach((riga, i) => {
-    if (/\.select\(\)/.test(riga)) larghe.push(`${nome}:${i + 1}`);
+    if (!/\.select\(\)/.test(riga)) return;
+    // La tabella sta quasi sempre sulla riga dopo, in `.from(x)`.
+    const contesto = righe.slice(i, i + 3).join(" ");
+    const tabella = contesto.match(/\.from\((\w+)\)/)?.[1] ?? "?";
+    // Il marcatore si cerca nelle QUATTRO righe sopra, non solo in quella
+    // immediatamente precedente: una lettura si scrive spesso su piu' righe
+    // (`const x = await db` e poi `.select()`), e pretendere l'adiacenza esatta
+    // farebbe fallire il riconoscimento proprio dove il commento e' scritto bene.
+    const esentata = righe.slice(Math.max(0, i - 4), i).some((r) => /egress-ok:/.test(r));
+    larghe.push({
+      dove: `${nome}:${i + 1}`,
+      tabella,
+      pesante: TABELLE_PESANTI.has(tabella),
+      esentata,
+    });
   });
 }
 
@@ -109,8 +139,13 @@ for (const p of pagine.sort((a, b) => Number(a.cache) - Number(b.cache))) {
   console.log(`  ${p.cache ? "·" : "✗"} ${p.nome}  [${stato}, ${chi}]`);
 }
 
+const pesanti = larghe.filter((l) => l.pesante && !l.esentata);
+const leggere = larghe.filter((l) => !l.pesante);
 console.log(`\n· selezioni che portano via tutte le colonne: ${larghe.length}`);
-for (const l of larghe.slice(0, 12)) console.log(`  ✗ ${l}`);
+console.log(`  di cui su tabelle PESANTI (disegni, utenti): ${pesanti.length}`);
+console.log(`  di cui dichiarate legittime (egress-ok:):    ${larghe.length - pesanti.length - leggere.length}`);
+for (const l of pesanti) console.log(`  ✗ ${l.dove}  → ${l.tabella}`);
+if (!pesanti.length) console.log("  (nessuna: le restanti sono su tabelle leggere)");
 
 console.log(`\n· immagini scritte dentro il progetto (data: URL): ${inline.length}`);
 for (const l of inline.slice(0, 12)) console.log(`  ✗ ${l}`);
