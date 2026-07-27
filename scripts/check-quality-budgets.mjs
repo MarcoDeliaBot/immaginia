@@ -250,11 +250,31 @@ const splitModules = [
     consumer: "src/app/api/[[...route]]/social.ts",
     marker: "registerSocialMessages",
   },
+  // Il consumatore e' la sezione «Manutenzione», non piu' `page.tsx` (27/7):
+  // migrazione e bonifica immagini sono lo stesso mestiere — si eseguono una
+  // volta e non si toccano piu' — e stanno insieme. Il controllo verifica la
+  // stessa cosa di prima (il pannello vive in un file suo ED e' montato), solo
+  // un livello piu' in la'. Lasciarlo puntato a `page.tsx` l'avrebbe reso rosso
+  // pur essendo l'invariante rispettata.
   {
     label: "migrazione fuori dal pannello Admin",
     module: "src/app/admin/admin-migrate-panel.tsx",
-    consumer: "src/app/admin/page.tsx",
+    consumer: "src/app/admin/admin-maintenance-section.tsx",
     marker: "AdminMigratePanel",
+  },
+  {
+    label: "bonifica immagini fuori dal pannello Admin",
+    module: "src/app/admin/admin-offload-panel.tsx",
+    consumer: "src/app/admin/admin-maintenance-section.tsx",
+    marker: "AdminOffloadPanel",
+  },
+  // E la sezione dev'essere davvero montata, o i due pannelli sarebbero
+  // estratti benissimo e invisibili — che e' il difetto peggiore dei due.
+  {
+    label: "sezione Manutenzione montata nel pannello Admin",
+    module: "src/app/admin/admin-maintenance-section.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminMaintenanceSection",
   },
   {
     label: "badge ticket fuori dal pannello Admin",

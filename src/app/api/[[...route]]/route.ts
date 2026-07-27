@@ -20,6 +20,7 @@ import social from "./social";
 import tickets from "./tickets";
 import collaboration from "./collaboration";
 import health from "./health";
+import maintenance from "./maintenance";
 import mcp from "./mcp";
 import productAnalytics from "./product-analytics";
 import quest from "./quest";
@@ -71,7 +72,8 @@ const routes = app
   .route("/team", team)
   .route("/portfolio", portfolio)
   .route("/admin/smtp", smtp)
-  .route("/health", health);
+  .route("/health", health)
+  .route("/maintenance", maintenance);
 
 // ─────────────────────────────────────────────────────────────────────────────
 // QUANDO A CADERE E' IL DATABASE, LE ROTTE DEVONO DIRLO (27/7)

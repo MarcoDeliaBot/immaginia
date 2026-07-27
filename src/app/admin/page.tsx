@@ -42,7 +42,7 @@ import { AdminAbuseConsole } from "./admin-abuse-console";
 import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminSmtpPanel } from "./admin-smtp-panel";
 import { AdminStoragePanel } from "./admin-storage-panel";
-import { AdminMigratePanel } from "./admin-migrate-panel";
+import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminPagesEditor } from "./admin-pages-editor";
 import { AdminProjectList } from "./admin-project-list";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
@@ -664,7 +664,7 @@ const AdminPage = () => {
 
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
-        <AdminMigratePanel adminKey={key} />
+        <AdminMaintenanceSection adminKey={key} />
 
         <AdminSmtpPanel adminKey={key} />
 
