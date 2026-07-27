@@ -10,17 +10,191 @@
 // che potrà innestarsi QUI dietro la stessa firma.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// ─────────────────────────────────────────────────────────────────────────────
+// FUNZIONI PURE (27/7) — estratte per poterle MISURARE.
+//
+// La segnalazione di Marco («lo sfondo ricostruito conserva il fantasma del
+// soggetto») non si chiude guardando l'immagine e dicendo che sembra meglio:
+// un fantasma è una varianza che non dovrebbe esserci, e si conta. Il motore
+// stava dentro una funzione che crea `<canvas>`, quindi nessun test poteva
+// arrivarci. Ora la geometria vive qui, senza DOM, e `inpaintMasked` resta
+// l'involucro che porta i pixel dentro e fuori.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Allarga una maschera binaria di `radius` pixel in ogni direzione.
+ *
+ * Somme prefisse su righe e colonne: costo lineare, non `raggio²` per pixel —
+ * su una foto da qualche megapixel la differenza è fra un istante e un secondo.
+ */
+export function dilateMask(
+  hole: Uint8Array,
+  w: number,
+  h: number,
+  radius: number,
+): Uint8Array {
+  if (radius <= 0) return Uint8Array.from(hole);
+
+  const orizzontale = new Uint8Array(w * h);
+  const perRiga = new Int32Array(w + 1);
+  for (let y = 0; y < h; y++) {
+    const riga = y * w;
+    for (let x = 0; x < w; x++) perRiga[x + 1] = perRiga[x] + hole[riga + x];
+    for (let x = 0; x < w; x++) {
+      const da = Math.max(0, x - radius);
+      const a = Math.min(w, x + radius + 1);
+      orizzontale[riga + x] = perRiga[a] - perRiga[da] > 0 ? 1 : 0;
+    }
+  }
+
+  const out = new Uint8Array(w * h);
+  const perColonna = new Int32Array(h + 1);
+  for (let x = 0; x < w; x++) {
+    for (let y = 0; y < h; y++)
+      perColonna[y + 1] = perColonna[y] + orizzontale[y * w + x];
+    for (let y = 0; y < h; y++) {
+      const da = Math.max(0, y - radius);
+      const a = Math.min(h, y + radius + 1);
+      out[y * w + x] = perColonna[a] - perColonna[da] > 0 ? 1 : 0;
+    }
+  }
+  return out;
+}
+
+/**
+ * Di quanto allargare una maschera nata da una MATTE calcolata a bassa
+ * risoluzione (BiRefNet lavora a 512 px e il risultato viene ingrandito).
+ *
+ * ── IL PUNTO, CHE È LA CAUSA DEL FANTASMA ──
+ * La matte ingrandita ha un bordo sfumato largo `2 · lato/512` pixel. La soglia
+ * che la rende binaria lo lascia FUORI dal buco: quei pixel restano
+ * nell'immagine e — siccome stanno sul contorno del soggetto — hanno il COLORE
+ * del soggetto. Da lì il riempimento prende i suoi valori di bordo, riga per
+ * riga, e ridisegna la sagoma di ciò che è stato tolto: nella foto di Giove, il
+ * disco con dentro le bande orizzontali del pianeta.
+ *
+ * Non è l'AI che sbaglia e non è il seme che manca: è il bordo del buco che
+ * non è sfondo. Allargando il buco fin oltre l'alone, il riempimento parte da
+ * pixel che il soggetto non ha mai toccato.
+ */
+export function matteDilationRadius(
+  width: number,
+  height: number,
+  matteSize = 512,
+): number {
+  const fattore = Math.max(width, height) / Math.max(1, matteSize);
+  return Math.min(16, Math.max(2, Math.ceil(2 * fattore)));
+}
+
+/**
+ * Quante passate di diffusione servono per la regione da ricostruire.
+ *
+ * Erano 96 fisse: un numero che va bene per una pennellata e non può bastare
+ * per un buco grande, qualunque immagine sia. Ogni passata sposta il colore di
+ * circa un pixel, quindi per attraversare una regione larga `w` ne servono
+ * ~`w/2`.
+ *
+ * ── PERCHÉ C'È ANCHE UN TETTO SUL TEMPO, E NON SOLO SUL NUMERO ──
+ * Scalare col solo lato è la trappola opposta a quella che si sta correggendo:
+ * su una foto grande la regione è grande *e* ogni passata la attraversa tutta,
+ * quindi il costo cresce col CUBO del lato. Con le sole 600 passate del tetto,
+ * una foto da 2000×2000 passerebbe da un paio di secondi a oltre dieci — e
+ * questo motore gira nel browser di chi sta lavorando, non in un processo di
+ * sfondo. Il secondo limite tiene costante il LAVORO totale: sulle immagini
+ * piccole le passate abbondano perché costano poco, sulle grandi restano
+ * intorno al valore storico. Nessuno aspetta più di prima.
+ */
+const VISITE_MASSIME = 400_000_000;
+
+export function diffusionIterations(
+  regionWidth: number,
+  regionHeight: number,
+  minimo = 96,
+  massimo = 600,
+): number {
+  const lato = Math.min(regionWidth, regionHeight);
+  const perAttraversare = Math.max(minimo, Math.ceil(lato / 2));
+  const area = Math.max(1, regionWidth * regionHeight);
+  const perNonFarAspettare = Math.max(minimo, Math.floor(VISITE_MASSIME / area));
+  return Math.min(massimo, perAttraversare, perNonFarAspettare);
+}
+
+/**
+ * Semina e diffonde il buco DENTRO un blocco di pixel RGBA, sul posto.
+ * `hole[i] === 1` = pixel da ricostruire. Nessun DOM: si può misurare.
+ */
+export function inpaintPixels(
+  d: Uint8ClampedArray | number[],
+  hole: Uint8Array,
+  CW: number,
+  CH: number,
+  iterations?: number,
+): void {
+  // SEME: per ogni pixel del buco, il colore del bordo non-mascherato più
+  // vicino sulla stessa riga (sinistra/destra pesati) — molto meglio della
+  // media piatta sugli sfondi a sfumatura, e la diffusione poi rifinisce.
+  for (let y = 0; y < CH; y++) {
+    let run = -1;
+    for (let x = 0; x < CW; x++) {
+      const i = y * CW + x;
+      if (!hole[i]) { run = -1; continue; }
+      if (run < 0) run = x; // inizio del tratto di buco
+      // trova fine del tratto
+      let xe = x;
+      while (xe < CW && hole[y * CW + xe]) xe++;
+      const iL = run > 0 ? (y * CW + run - 1) * 4 : -1;
+      const iR = xe < CW ? (y * CW + xe) * 4 : -1;
+      for (let xx = run; xx < xe; xx++) {
+        const t = (xx - run + 1) / (xe - run + 1);
+        const ii = (y * CW + xx) * 4;
+        for (let c = 0; c < 3; c++) {
+          const L = iL >= 0 ? d[iL + c] : iR >= 0 ? d[iR + c] : 128;
+          const R = iR >= 0 ? d[iR + c] : L;
+          d[ii + c] = L * (1 - t) + R * t;
+        }
+        d[ii + 3] = 255;
+      }
+      x = xe;
+      run = -1;
+    }
+  }
+
+  // DIFFUSIONE Gauss-Seidel (verso alternato): ogni pixel del buco = media
+  // dei 4 vicini; i pixel sani restano fissi e "tirano" i colori veri dentro.
+  const passate = iterations ?? diffusionIterations(CW, CH);
+  for (let it = 0; it < passate; it++) {
+    const fwd = it % 2 === 0;
+    for (let r = 0; r < CH; r++) {
+      const y = fwd ? r : CH - 1 - r;
+      for (let c = 0; c < CW; c++) {
+        const x = fwd ? c : CW - 1 - c;
+        const i = y * CW + x;
+        if (!hole[i]) continue;
+        const iL = (y * CW + Math.max(x - 1, 0)) * 4;
+        const iR = (y * CW + Math.min(x + 1, CW - 1)) * 4;
+        const iU = (Math.max(y - 1, 0) * CW + x) * 4;
+        const iD = (Math.min(y + 1, CH - 1) * CW + x) * 4;
+        const ii = i * 4;
+        d[ii] = (d[iL] + d[iR] + d[iU] + d[iD]) / 4;
+        d[ii + 1] = (d[iL + 1] + d[iR + 1] + d[iU + 1] + d[iD + 1]) / 4;
+        d[ii + 2] = (d[iL + 2] + d[iR + 2] + d[iU + 2] + d[iD + 2]) / 4;
+      }
+    }
+  }
+}
+
 /**
  * Cancella dall'immagine l'area pennellata sulla maschera e restituisce il
  * PNG risultante come data URL.
  * @param imgEl   elemento immagine GIÀ decodificato (regola "se la vedi…")
  * @param maskEl  canvas con i TRATTI del pennello (alpha > 10 = da cancellare),
  *                di qualsiasi dimensione: viene scalato all'immagine.
+ * @param iterations passate di diffusione; se omesso si ricavano dal buco.
  */
 export function inpaintMasked(
   imgEl: HTMLImageElement | HTMLCanvasElement,
   maskEl: HTMLCanvasElement,
-  iterations = 96,
+  iterations?: number,
 ): string {
   const nw =
     (imgEl as HTMLImageElement).naturalWidth || (imgEl as HTMLCanvasElement).width;
@@ -75,56 +249,7 @@ export function inpaintMasked(
     }
   }
 
-  // SEME: per ogni pixel del buco, il colore del bordo non-mascherato più
-  // vicino sulla stessa riga (sinistra/destra pesati) — molto meglio della
-  // media piatta sugli sfondi a sfumatura, e la diffusione poi rifinisce.
-  for (let y = 0; y < CH; y++) {
-    let run = -1;
-    for (let x = 0; x < CW; x++) {
-      const i = y * CW + x;
-      if (!hole[i]) { run = -1; continue; }
-      if (run < 0) run = x; // inizio del tratto di buco
-      // trova fine del tratto
-      let xe = x;
-      while (xe < CW && hole[y * CW + xe]) xe++;
-      const iL = run > 0 ? (y * CW + run - 1) * 4 : -1;
-      const iR = xe < CW ? (y * CW + xe) * 4 : -1;
-      for (let xx = run; xx < xe; xx++) {
-        const t = (xx - run + 1) / (xe - run + 1);
-        const ii = (y * CW + xx) * 4;
-        for (let c = 0; c < 3; c++) {
-          const L = iL >= 0 ? d[iL + c] : iR >= 0 ? d[iR + c] : 128;
-          const R = iR >= 0 ? d[iR + c] : L;
-          d[ii + c] = L * (1 - t) + R * t;
-        }
-        d[ii + 3] = 255;
-      }
-      x = xe;
-      run = -1;
-    }
-  }
-
-  // DIFFUSIONE Gauss-Seidel (verso alternato): ogni pixel del buco = media
-  // dei 4 vicini; i pixel sani restano fissi e "tirano" i colori veri dentro.
-  for (let it = 0; it < iterations; it++) {
-    const fwd = it % 2 === 0;
-    for (let r = 0; r < CH; r++) {
-      const y = fwd ? r : CH - 1 - r;
-      for (let c = 0; c < CW; c++) {
-        const x = fwd ? c : CW - 1 - c;
-        const i = y * CW + x;
-        if (!hole[i]) continue;
-        const iL = (y * CW + Math.max(x - 1, 0)) * 4;
-        const iR = (y * CW + Math.min(x + 1, CW - 1)) * 4;
-        const iU = (Math.max(y - 1, 0) * CW + x) * 4;
-        const iD = (Math.min(y + 1, CH - 1) * CW + x) * 4;
-        const ii = i * 4;
-        d[ii] = (d[iL] + d[iR] + d[iU] + d[iD]) / 4;
-        d[ii + 1] = (d[iL + 1] + d[iR + 1] + d[iU + 1] + d[iD + 1]) / 4;
-        d[ii + 2] = (d[iL + 2] + d[iR + 2] + d[iU + 2] + d[iD + 2]) / 4;
-      }
-    }
-  }
+  inpaintPixels(d, hole, CW, CH, iterations);
 
   ctx.putImageData(img, x0, y0);
   return cv.toDataURL("image/png");

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
-import { inpaintMasked } from "@/lib/inpaint";
+import { dilateMask, inpaintMasked, matteDilationRadius } from "@/lib/inpaint";
 import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -38,6 +38,25 @@ function maskCoverage(mask: HTMLCanvasElement): number {
   return total > 0 ? on / total : 0;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// IL BUCO DEVE ESSERE PIÙ GRANDE DEL SOGGETTO (27/7).
+//
+// Segnalazione di Marco su una foto di Giove: il livello «Sfondo (ricostruito)»
+// conservava **la sagoma del pianeta** — il cerchio, più scuro, con dentro le
+// bande orizzontali. Intorno c'era cielo nero uniforme, cioè esattamente ciò
+// con cui il buco andava riempito.
+//
+// ── PERCHÉ SUCCEDEVA (e perché NON era «il seme che manca») ──
+// BiRefNet calcola la matte a 512 px e la si ingrandisce alle dimensioni vere:
+// il suo bordo sfumato diventa largo diversi pixel, ed è colorato come il
+// soggetto. La soglia `alpha > 40` lo lasciava FUORI dal buco. Il riempimento
+// prendeva quindi i valori di bordo da pixel che erano ancora Giove, e riga per
+// riga ridisegnava le sue bande: il fantasma non era un residuo, era il
+// contorno del pianeta ricopiato verso l'interno.
+//
+// Allargare la maschera oltre l'alone fa partire il riempimento da pixel di
+// solo cielo. È una riga, e toglie la causa invece di inseguire l'effetto.
+// ─────────────────────────────────────────────────────────────────────────────
 async function subjectMask(
   cutoutUrl: string,
   w: number,
@@ -52,13 +71,20 @@ async function subjectMask(
   const ctx = c.getContext("2d")!;
   ctx.drawImage(img, 0, 0, w, h);
   const src = ctx.getImageData(0, 0, w, h).data;
+
+  const binaria = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    binaria[i] = src[i * 4 + 3] > 40 ? 1 : 0;
+  }
+  const allargata = dilateMask(binaria, w, h, matteDilationRadius(w, h));
+
   const mask = document.createElement("canvas");
   mask.width = w;
   mask.height = h;
   const mctx = mask.getContext("2d")!;
   const out = mctx.createImageData(w, h);
   for (let i = 0; i < w * h; i++) {
-    out.data[i * 4 + 3] = src[i * 4 + 3] > 40 ? 255 : 0;
+    out.data[i * 4 + 3] = allargata[i] ? 255 : 0;
   }
   mctx.putImageData(out, 0, 0);
   return mask;
