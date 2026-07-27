@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   CHIAVE_PROVA,
   classifyStorageError,
+  rawErrorCode,
   STORAGE_CHECK_HINT,
 } from "../src/lib/storage/selftest";
 
@@ -64,4 +65,29 @@ test("ogni esito ha una frase che dice cosa fare, non solo cosa e' successo", ()
   // Le due che portano a un rimedio devono NOMINARE il rimedio.
   assert.match(STORAGE_CHECK_HINT["senza-permesso-scrittura"], /Object Read & Write/);
   assert.match(STORAGE_CHECK_HINT["credenziali-rifiutate"], /Access Key ID/);
+});
+
+test("il codice grezzo distingue i due guasti che «credenziali-rifiutate» confonde", () => {
+  // Stesso esito classificato, rimedi diversi: uno vuole entrambe le chiavi
+  // nuove, l'altro solo il Secret. Senza il codice si tira a indovinare.
+  assert.equal(rawErrorCode({ Code: "InvalidAccessKeyId" }), "InvalidAccessKeyId");
+  assert.equal(rawErrorCode({ Code: "SignatureDoesNotMatch" }), "SignatureDoesNotMatch");
+});
+
+test("il codice si pesca anche annidato, e «Error» generico non conta", () => {
+  const dentro = { Code: "AccessDenied" };
+  const fuori = new Error("upload failed");
+  (fuori as { cause?: unknown }).cause = dentro;
+  assert.equal(rawErrorCode(fuori), "AccessDenied");
+  // `name: "Error"` e' il nome di default di ogni Error: non dice niente.
+  assert.equal(rawErrorCode(new Error("boom")), null);
+});
+
+test("dal codice non esce niente che non sia un nome d'errore", () => {
+  // Da un guasto di rete puo' arrivare di tutto: indirizzi, host, stringhe di
+  // connessione. Su una rotta pubblica esce solo cio' che e' un nome.
+  assert.equal(rawErrorCode({ code: "ENOTFOUND 889dfb.r2.cloudflarestorage.com" }), null);
+  assert.equal(rawErrorCode({ Code: "a" }), null);
+  assert.equal(rawErrorCode({ Code: "X".repeat(60) }), null);
+  assert.equal(rawErrorCode(null), null);
 });
