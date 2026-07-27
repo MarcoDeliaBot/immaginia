@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
-import { Spark } from "@/components/brand";
-import { Wordmark } from "@/components/brand/wordmark";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { SidebarRoutes } from "./sidebar-routes";
@@ -29,15 +26,21 @@ const CHIAVE = "immaginia.sidebar.expanded";
 
 export const Sidebar = () => {
   const { t } = useI18n();
-  // Si parte SEMPRE chiusa e si legge la scelta dopo il mount: leggere
-  // `localStorage` durante il render farebbe divergere quello che il server ha
-  // disegnato da quello che il browser disegna subito dopo.
+  // APERTA DI DEFAULT dal 27/7 (riferimento approvato): la barra sola-icone
+  // costringe a ricordarsi cosa fa ogni simbolo, e il riferimento mostra le
+  // parole accanto. Chi la vuole stretta la chiude una volta e la scelta resta.
+  //
+  // Si parte comunque da `false` nel render e si legge la preferenza dopo il
+  // mount: leggere `localStorage` durante il render farebbe divergere quello
+  // che il server ha disegnato da quello che il browser disegna subito dopo.
+  // Quindi «di default aperta» significa: **assenza di scelta = aperta**.
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     try {
-      setExpanded(localStorage.getItem(CHIAVE) === "1");
+      const scelta = localStorage.getItem(CHIAVE);
+      setExpanded(scelta === null ? true : scelta === "1");
     } catch {
-      /* modalita' privata: resta chiusa, che e' il comportamento di prima */
+      setExpanded(true);
     }
   }, []);
 
@@ -45,7 +48,7 @@ export const Sidebar = () => {
   useEffect(() => {
     document.documentElement.style.setProperty(
       "--sidebar-w",
-      expanded ? "212px" : "76px",
+      expanded ? "224px" : "76px",
     );
   }, [expanded]);
 
@@ -67,18 +70,13 @@ export const Sidebar = () => {
       data-expanded={expanded ? "1" : "0"}
       className={cn(
         "fixed inset-x-0 bottom-0 z-[70] flex h-[calc(72px+env(safe-area-inset-bottom))] min-w-0 border-t bg-muted/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:left-0 lg:top-0 lg:h-full lg:flex-col lg:border-r lg:border-t-0 lg:bg-muted lg:pb-0",
-        expanded ? "lg:w-[212px]" : "lg:w-[76px]",
+        expanded ? "lg:w-[224px]" : "lg:w-[76px]",
       )}
     >
-      <div className="hidden h-[68px] items-center justify-between px-2 lg:flex">
-        <Link
-          href="/dashboard"
-          aria-label="Immaginia"
-          className="flex min-w-0 items-center gap-2 transition hover:opacity-75"
-        >
-          <Spark className="size-7 shrink-0 text-primary" />
-          {expanded && <Wordmark className="h-4 w-auto text-foreground" />}
-        </Link>
+      {/* Il logo sta nella TESTATA (27/7): tenerlo anche qui lo mostrava due
+          volte affiancato, a due centimetri di distanza. Resta solo
+          l'interruttore, allineato a destra dove stava. */}
+      <div className="hidden h-[72px] items-center justify-end px-3 lg:flex">
         <button
           type="button"
           data-testid="sidebar-toggle"

@@ -84,23 +84,30 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
   return (
     <section
       data-testid="cockpit-create"
-      className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
+      className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 sm:p-7"
     >
       <h2 className="text-[21px] font-bold text-slate-900">
         {t("cockpit.create.title")}
       </h2>
       <p className="mt-1 text-[15px] text-slate-600">{t("cockpit.create.subtitle")}</p>
 
-      {/* I tre percorsi. Uno per riga: sono la scelta principale della scheda,
-          e in tre colonne strette il testo d'aiuto diventerebbe micro-testo. */}
-      <div className="mt-5 grid gap-3" data-testid="cockpit-paths">
+      {/* TRE CARD AFFIANCATE (27/7, riferimento approvato). Erano impilate una
+          per riga: sembrava una scelta ragionevole — «in tre colonne strette il
+          testo d'aiuto diventa micro-testo» — ed era sbagliata per una ragione
+          che si vede solo guardando la pagina intera. Impilate, questa scheda
+          diventava alta il doppio della scheda accanto, e siccome le due
+          colonne hanno la stessa altezza, il gradiente a sinistra si allungava
+          lasciando **duecento pixel di viola vuoto** sotto i pulsanti.
+          Affiancate, le due colonne finiscono insieme. Il testo d'aiuto ci sta
+          perché va a capo: resta a 13,5px, sopra la soglia. */}
+      <div className="mt-5 grid gap-3 sm:grid-cols-3" data-testid="cockpit-paths">
         {PATHS.map((path) => (
           <button
             key={path.id}
             type="button"
             data-testid={`cockpit-path-${path.id}`}
             onClick={() => router.push(path.href)}
-            className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-slate-50"
+            className="flex h-full flex-col gap-2.5 rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-slate-50"
           >
             <span
               className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${path.tone}`}
@@ -108,10 +115,10 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
               <path.icon className="size-5" />
             </span>
             <span className="min-w-0">
-              <span className="block text-[16px] font-bold text-slate-900">
+              <span className="block text-[15.5px] font-bold leading-tight text-slate-900">
                 {t(path.labelKey)}
               </span>
-              <span className="block text-[14px] leading-6 text-slate-600">
+              <span className="mt-1 block text-[13.5px] leading-5 text-slate-600">
                 {t(path.hintKey)}
               </span>
             </span>
@@ -122,7 +129,7 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
           type="button"
           data-testid="cockpit-path-blank"
           onClick={onCreateBlank}
-          className="flex items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-slate-50"
+          className="flex h-full flex-col gap-2.5 rounded-xl border border-slate-200 p-4 text-left transition hover:border-violet-300 hover:bg-slate-50"
         >
           <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
             {creating === "blank" ? (
@@ -132,10 +139,10 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
             )}
           </span>
           <span className="min-w-0">
-            <span className="block text-[16px] font-bold text-slate-900">
+            <span className="block text-[15.5px] font-bold leading-tight text-slate-900">
               {t("cockpit.create.blank")}
             </span>
-            <span className="block text-[14px] leading-6 text-slate-600">
+            <span className="mt-1 block text-[13.5px] leading-5 text-slate-600">
               {t("cockpit.create.blankHint")}
             </span>
           </span>
@@ -156,7 +163,7 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
             key={preset.key}
             type="button"
             onClick={() => onCreate(preset)}
-            className="group flex w-[74px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1"
+            className="group flex w-[64px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1"
           >
             <span className="flex size-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:border-violet-300 group-hover:text-violet-600">
               {creating === preset.key ? (
@@ -165,7 +172,7 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
                 <preset.icon className="size-5" />
               )}
             </span>
-            <span className="text-[13.5px] font-medium leading-tight text-slate-700">
+            <span className="text-center text-[13px] font-medium leading-tight text-slate-700">
               {t(preset.key)}
             </span>
           </button>
@@ -175,12 +182,12 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
           type="button"
           onClick={() => router.push("/video")}
           data-testid="dash-preset-video"
-          className="group flex w-[74px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1"
+          className="group flex w-[64px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-xl py-1"
         >
           <span className="flex size-12 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-transform duration-150 group-hover:scale-110 group-hover:border-violet-300 group-hover:text-violet-600">
             <Clapperboard className="size-5" />
           </span>
-          <span className="text-[13.5px] font-medium leading-tight text-slate-700">
+          <span className="text-center text-[13px] font-medium leading-tight text-slate-700">
             {t("dash.preset.video")}
           </span>
         </button>

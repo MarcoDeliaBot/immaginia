@@ -7,8 +7,14 @@ import { notFound } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { CockpitHeader } from "@/app/(dashboard)/cockpit/cockpit-header";
-import { Navbar } from "@/app/(dashboard)/navbar";
+import { DashboardHeader } from "@/app/(dashboard)/dashboard-header";
+import {
+  DashboardSearchProvider,
+  useDashboardSearch,
+} from "@/app/(dashboard)/dashboard-search";
 import { QuestPanel } from "@/app/(dashboard)/quest-panel";
+import { QualityPanel } from "@/app/(dashboard)/quality-panel";
+import { TodoSection } from "@/app/(dashboard)/todo-section";
 import { Sidebar } from "@/app/(dashboard)/sidebar";
 import {
   ProjectsView,
@@ -121,8 +127,19 @@ export default function DashboardPreview() {
   ) {
     notFound();
   }
+  // Il provider sta FUORI e la pagina dentro: un componente non puo' leggere un
+  // contesto che monta lui stesso. Senza questa separazione la testata scriveva
+  // nel contesto e il Cockpit leggeva un suo stato locale — due caselle
+  // scollegate, e la ricerca dei formati non rispondeva piu'.
+  return (
+    <DashboardSearchProvider>
+      <PreviewBody />
+    </DashboardSearchProvider>
+  );
+}
 
-  const [search, setSearch] = useState("");
+function PreviewBody() {
+  const { search, setSearch } = useDashboardSearch();
   const [hydrated, setHydrated] = useState(false);
   const [view, setView] = useState<ViewMode>("grid");
   const [sort, setSort] = useState<SortMode>("recent");
@@ -169,10 +186,13 @@ export default function DashboardPreview() {
       className="min-h-[100dvh] overflow-x-clip bg-muted"
     >
       <Sidebar />
-      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[76px]">
-        <Navbar />
-        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:p-8">
-          <div className="mx-auto flex w-full max-w-screen-xl min-w-0 flex-col space-y-5 sm:space-y-8">
+      {/* Stesse misure del layout vero (27/7): rientro dalla variabile della
+          barra e contenuto a 1440. Con i numeri fissi di prima l'anteprima
+          avrebbe mostrato una pagina che in produzione non esiste. */}
+      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,224px)]">
+        <DashboardHeader />
+        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-10 lg:pt-6">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col space-y-5 sm:space-y-8 lg:space-y-10">
             {/* Cockpit (27/7): l'anteprima deve mostrare il prodotto VERO.
                 Lasciando qui il vecchio blocco viola, i test avrebbero
                 continuato a verificare una schermata che non esiste più —
@@ -183,6 +203,7 @@ export default function DashboardPreview() {
               onSearch={setSearch}
               lastProject={items[0] ?? null}
             />
+            <TodoSection progetti={items} onShow={() => {}} />
             <ProjectsView
         items={shown}
         view={view}
@@ -277,8 +298,12 @@ export default function DashboardPreview() {
           );
         }}
             />
-            {/* Stesso ordine della Dashboard vera: Quest per ultima. */}
-            <QuestPanel />
+            {/* Stesso ordine e stessa riga finale della Dashboard vera:
+                Quest e Controllo qualita' affiancati. */}
+            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)]">
+              <QuestPanel />
+              <QualityPanel progetti={items} />
+            </div>
           </div>
         </main>
       </div>

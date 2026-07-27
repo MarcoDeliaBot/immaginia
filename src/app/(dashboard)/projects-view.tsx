@@ -705,7 +705,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* skeleton */}
       {props.loading && (
-        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-5">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
               <div className="aspect-[3/2] bg-slate-100 animate-pulse" />
@@ -781,7 +781,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* GRIGLIA */}
       {!props.loading && props.items.length > 0 && props.view === "grid" && (
-        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-5">
           {props.items.map((p) => (
             <div
               key={p.id}

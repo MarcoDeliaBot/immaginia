@@ -7,11 +7,15 @@ import {
   Home,
   KanbanSquare,
   Medal,
+  LayoutTemplate,
   MessageCircleQuestion,
   MessageSquareHeart,
   Plus,
   UserCog,
+  Users,
+  Wand2,
 } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { FeedbackDialog } from "@/components/feedback-dialog";
@@ -49,28 +53,47 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
         />
       )}
 
-      {/* «+ Crea» SEMPRE VISIBILE (27/7, Cockpit 3 — punto 7 di Marco).
-          Da qualunque pagina — Bacheca, Reputazione, Studio Video, Supporto —
-          si poteva cominciare un progetto nuovo solo tornando prima alla
-          schermata iniziale. L'azione che il prodotto esiste per fare era
-          l'unica che chiedeva un passaggio in mezzo.
-          Porta ai tre percorsi del Cockpit invece di creare al volo: creare
-          subito un foglio bianco 1080×1080 sarebbe una scelta presa al posto di
-          chi clicca, e la testata quei tre percorsi li mostra già. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/dashboard"
-        icon={Plus}
-        label={t("dash.newProject")}
-        accent
-        testId="sidebar-create"
-      />
+      {/* «+ Crea» è salito in TESTATA (27/7, riferimento approvato). Tenerlo
+          anche qui lo mostrava due volte nella stessa schermata, e a barra
+          aperta l'etichetta veniva pure troncata in «Crea un nuovo...».
+          L'azione resta raggiungibile da ogni pagina: la testata c'è sempre. */}
       <SidebarItem
           expanded={expanded}
         href="/dashboard"
         icon={Home}
         label={t("dash.home")}
         isActive={pathname === "/dashboard"}
+      />
+      {/* ── VOCI DEL RIFERIMENTO (27/7) ───────────────────────────────────────
+          Il riferimento approvato elenca anche **Brand Kit** e **Analytics**.
+          Non ci sono: nessuna pagina, nessun codice, nessuna traduzione — è la
+          stessa assenza che il 27/7 ho trovato dichiarata per errore come
+          «fatta» nell'analisi della concorrenza.
+          Non le metto. Una voce di menu che porta a una pagina che non esiste
+          e' peggio di una voce mancante: la prima volta sembra un guasto, la
+          seconda insegna a diffidare del menu intero. Restano in coda come
+          lavoro da fare, e appena esisteranno la riga qui e' di tre secondi. */}
+      <SidebarItem
+        expanded={expanded}
+        href="/modelli"
+        icon={LayoutTemplate}
+        label={t("dash.nav.templates")}
+        isActive={pathname.startsWith("/modelli")}
+      />
+      <SidebarItem
+        expanded={expanded}
+        href="/genera-immagini"
+        icon={Wand2}
+        label={t("dash.nav.aiStudio")}
+        badgeText={t("dash.nav.new")}
+        isActive={pathname === "/genera-immagini"}
+      />
+      <SidebarItem
+        expanded={expanded}
+        href="/gallery"
+        icon={Users}
+        label={t("dash.nav.community")}
+        isActive={pathname.startsWith("/gallery")}
       />
       <SidebarItem
           expanded={expanded}
@@ -90,7 +113,7 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
           expanded={expanded}
         href="/reputazione"
         icon={Medal}
-        label={t("rep.title")}
+        label={t("dash.nav.reputation")}
         isActive={pathname === "/reputazione"}
       />
       <SidebarItem
@@ -103,6 +126,28 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
 
       {/* Feedback + Support IN BASSO */}
       <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
+        {/* Box promozionale (riferimento approvato). Compare SOLO a barra
+            aperta: da chiusa sarebbe un rettangolo colorato senza parole, cioè
+            un elemento che occupa spazio e non dice niente. E resta piccolo di
+            proposito — la richiesta era esplicita: «non deve sembrare un banner
+            pubblicitario invadente». */}
+        {expanded && (
+          <div className="hidden lg:block">
+            <div className="rounded-xl bg-gradient-to-br from-violet-600 to-fuchsia-600 p-3 text-white">
+              <p className="text-[13px] font-bold">✨ {t("dash.promo.title")}</p>
+              <p className="mt-1 text-[12.5px] leading-4 text-violet-100">
+                {t("dash.promo.body")}
+              </p>
+              <Link
+                href="/genera-immagini"
+                data-testid="sidebar-promo"
+                className="mt-2.5 inline-flex h-8 items-center rounded-lg bg-white/20 px-3 text-[12.5px] font-semibold transition hover:bg-white/30"
+              >
+                {t("dash.promo.cta")}
+              </Link>
+            </div>
+          </div>
+        )}
         <SidebarItem
           expanded={expanded}
           href={pathname}

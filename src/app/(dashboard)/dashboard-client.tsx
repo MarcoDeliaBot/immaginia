@@ -17,17 +17,20 @@
 // esaurito la quota Neon il 26/7.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 
 import { useGetProjects } from "@/features/projects/api/use-get-projects";
 import { useMyPublished } from "@/features/projects/api/use-my-published";
 
+import { useDashboardSearch } from "./dashboard-search";
 import { CockpitHeader } from "./cockpit/cockpit-header";
 import { ProjectsSection } from "./projects-section";
 import type { ProjectItem } from "./projects-view";
 
 export const DashboardClient = () => {
-  const [search, setSearch] = useState("");
+  // La ricerca ora vive in TESTATA (riferimento approvato): qui si legge, non
+  // si possiede. Il provider sta nel layout, sopra entrambi.
+  const { search, setSearch } = useDashboardSearch();
 
   const { data, status } = useGetProjects({
     sort: "recent",

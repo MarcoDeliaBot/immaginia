@@ -103,7 +103,11 @@ export const TemplatesSection = () => {
       <h3 className="font-semibold text-lg">
         {t("dash.templates")}
       </h3>
-      <div className="grid grid-cols-2 md:grid-cols-4 mt-4 gap-4">
+      {/* Card più piccole delle card progetto (27/7, riferimento approvato):
+          quattro su schermo largo erano quasi mezzo schermo l'una, e i template
+          finivano per pesare più dei progetti. Sei per riga li riporta al ruolo
+          che hanno: un punto di partenza, non il contenuto principale. */}
+      <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {data?.map((template) => (
           <TemplateCard
             key={template.id}

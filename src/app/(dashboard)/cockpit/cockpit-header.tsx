@@ -120,17 +120,13 @@ export const CockpitHeader = ({
           )}
         </h1>
 
-        {/* ── Ricerca, fuori dal blocco di creazione ────────────────────────── */}
-        <div className="relative w-full lg:max-w-md">
-          <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
-          <Input
-            value={search}
-            onChange={(event) => onSearch(event.target.value)}
-            placeholder={t("cockpit.search.placeholder")}
-            className="h-11 rounded-full border-slate-200 bg-white pl-10 text-[15px] shadow-sm focus-visible:ring-2 focus-visible:ring-violet-400"
-            data-testid="dash-search"
-          />
-        </div>
+        {/* La ricerca è salita in TESTATA (27/7, riferimento approvato).
+            Stava qui dal 26/7 — già fuori dal blocco di creazione, dove
+            sembrava servire a creare — ma restava dentro il contenuto. Nel
+            riferimento è larga, centrale e in cima: non «cerca in questa
+            lista», ma «chiedimi qualsiasi cosa». Tenerne due sarebbe stato il
+            peggio: due caselle che fanno la stessa cosa e nessuna delle due
+            evidentemente principale. */}
       </div>
 
       {/* ── Formati che corrispondono alla ricerca ──────────────────────────── */}
@@ -173,7 +169,12 @@ export const CockpitHeader = ({
       )}
 
       {/* ── Le due colonne ─────────────────────────────────────────────────── */}
-      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      {/* 45% / 55% come da riferimento (prima era 53/47, cioè il contrario):
+          la scheda «continua» è la più forte visivamente per via del gradiente,
+          quindi non ha bisogno anche di essere la più larga — mentre «crea
+          qualcosa di nuovo» deve contenere tre card affiancate più la riga dei
+          formati, e in 47% quelle card diventavano strette. */}
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
         <ResumeCard
           project={lastProject}
           loading={loadingProjects}

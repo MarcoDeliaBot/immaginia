@@ -192,11 +192,21 @@ try {
     check(false, "l'anteprima di sviluppo non ha progetti pubblici da verificare");
   }
 
-  // ── 7. «+ Crea» sempre visibile nella barra laterale ─────────────────────
-  console.log("\n── «+ Crea» nella barra laterale");
+  // ── 7. «+ Crea» sempre visibile ──────────────────────────────────────────
+  // Era nella barra laterale (27/7 mattina). Dal riallineamento al riferimento
+  // desktop sta in TESTATA: tenerlo in entrambe lo mostrava due volte nella
+  // stessa schermata, e a barra aperta l'etichetta si troncava in «Crea un
+  // nuovo...». Quello che conta non è dove sta, è che ci sia sempre — la
+  // testata è presente su ogni pagina della Dashboard esattamente come la
+  // barra laterale.
+  console.log("\n── «+ Crea» sempre raggiungibile");
   check(
-    (await page.locator('[data-testid="sidebar-create"]').count()) === 1,
-    "«Crea» è nella barra laterale, quindi raggiungibile da ogni pagina",
+    (await page.locator('[data-testid="header-create"]').count()) === 1,
+    "«Crea» è in testata, quindi raggiungibile da ogni pagina",
+  );
+  check(
+    (await page.locator('[data-testid="sidebar-create"]').count()) === 0,
+    "e non è duplicato anche nella barra laterale",
   );
 
   // ── 8. Niente micro-testo ────────────────────────────────────────────────

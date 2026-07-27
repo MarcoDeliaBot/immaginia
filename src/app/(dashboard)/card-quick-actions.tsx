@@ -114,7 +114,15 @@ export const CardQuickActions = ({
       // sulla miniatura e «•••», Duplica, Pubblica non rispondevano affatto.
       // Non c'era nessun errore: il pulsante si vedeva e basta. Trovato il 27/7
       // rimettendo in CI una prova che nessuno eseguiva da una settimana.
-      className="pointer-events-none absolute inset-x-2 bottom-2 z-30 flex items-center justify-center gap-1 rounded-xl bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
+      // `right-11` e non `right-2`: nell'angolo in basso a destra vive il badge
+      // «8 pagine» (`page-preview-toggle`), che sta allo stesso `z-30` e apre
+      // l'anteprima a scorrimento **al passaggio del mouse**. Con la barra
+      // stesa fino al bordo lo copriva: nessun errore, il badge si vedeva
+      // ancora sotto il vetro smerigliato, ma non si poteva più raggiungere e
+      // l'anteprima delle otto pagine non si caricava mai.
+      // È la stessa famiglia del difetto corretto poche ore prima nell'altro
+      // verso — allora era il badge a coprire la barra.
+      className="pointer-events-none absolute bottom-2 left-2 right-11 z-30 flex items-center justify-center gap-1 rounded-xl bg-white/95 p-1 opacity-0 shadow-lg ring-1 ring-slate-200 backdrop-blur transition-opacity duration-150 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100"
     >
       <QuickButton
         testId="quick-edit"

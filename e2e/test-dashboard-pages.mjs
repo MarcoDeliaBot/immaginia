@@ -89,7 +89,14 @@ check(
   "la card dichiara le 8 pagine",
 );
 
-await card.hover();
+// Hover sulla MINIATURA, non sul centro della card (27/7). Con le
+// anteprime piu' grandi del riallineamento desktop il centro geometrico
+// della card cade sotto l'immagine, fra titolo e metadati: il puntatore
+// non entrava piu' nell'area che apre l'anteprima a scorrimento, e il
+// test aspettava per trenta secondi una cosa che nessuno aveva chiesto.
+// Il prodotto era sano — verificato a mano: passando sul badge delle
+// pagine l'anteprima si carica. Era il test a puntare al posto sbagliato.
+await card.locator('[data-testid="page-preview-toggle"]').hover();
 const preview = card.locator('[data-testid="page-preview"]');
 await preview.waitFor({ state: "visible", timeout: 10_000 });
 await page.waitForFunction(

@@ -180,15 +180,27 @@ check(
 // apertura sarebbe una domanda ripetuta ogni giorno.
 console.log("— barra laterale apribile —");
 const barra = page.locator('[data-testid="dashboard-mobile-nav"]');
+// APERTA di default dal 27/7 (riferimento desktop approvato): la barra
+// sola-icone costringeva a ricordarsi cosa fa ogni simbolo. Chi la vuole
+// stretta la chiude una volta, e la scelta resta — che è la verifica sotto.
+await page.waitForFunction(
+  () =>
+    document
+      .querySelector('[data-testid="dashboard-mobile-nav"]')
+      ?.getAttribute("data-expanded") === "1",
+  undefined,
+  { timeout: 5000 },
+).catch(() => {});
 check(
-  (await barra.getAttribute("data-expanded")) === "0",
-  "si parte con la barra stretta, come prima",
+  (await barra.getAttribute("data-expanded")) === "1",
+  "si parte con la barra APERTA, con le parole accanto alle icone",
 );
 await page.locator('[data-testid="sidebar-toggle"]').click();
 check(
-  (await barra.getAttribute("data-expanded")) === "1",
-  "l'interruttore apre la barra con le parole accanto alle icone",
+  (await barra.getAttribute("data-expanded")) === "0",
+  "l'interruttore la richiude per chi preferisce le sole icone",
 );
+await page.locator('[data-testid="sidebar-toggle"]').click();
 await page.reload({ waitUntil: "domcontentloaded" });
 await barra.waitFor({ state: "visible" });
 await page.waitForFunction(

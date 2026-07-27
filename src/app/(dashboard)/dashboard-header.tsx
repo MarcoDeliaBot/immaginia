@@ -1,0 +1,162 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TESTATA APPLICATIVA DESKTOP (27/7, riallineamento al riferimento approvato).
+//
+// Prima non esisteva: su desktop la vecchia `navbar` era una striscia
+// trasparente con tre icone spinte a destra e **nessun logo** (`lg:hidden`).
+// Il risultato è che la Dashboard non sembrava un'applicazione: sembrava una
+// pagina lunga con dei comandi sparsi dentro il contenuto.
+//
+// Il riferimento chiede quattro cose in una riga sola: identità a sinistra,
+// **ricerca universale al centro**, azione principale a destra, e gli strumenti
+// di servizio in fondo. Sono in quest'ordine perché è l'ordine in cui si
+// guardano: chi sono → cosa cerco → cosa faccio → il resto.
+//
+// ── DUE COSE CHE NON SONO ARREDAMENTO ──
+//
+// **La ricerca è larga e sta in mezzo.** Non è vezzo grafico: una casella di
+// ricerca stretta e in un angolo comunica «cerca dentro questa lista». Una
+// larga e centrale comunica «chiedimi qualsiasi cosa» — che è la direzione in
+// cui va (i comandi con Ctrl+K sono in coda, il segnaposto già lo dice).
+//
+// **`Ctrl + K` è scritto dentro la casella.** Una scorciatoia che non si vede
+// non esiste: chi non la conosce non la scopre mai, e chi la conosce non è
+// sicuro che ci sia. Oggi la combinazione **mette a fuoco** la ricerca; quando
+// arriverà l'esecuzione dei comandi aprirà la stessa casella, quindi la
+// promessa scritta qui non diventerà falsa nel frattempo.
+//
+// Su mobile la testata resta com'era: logo e icone. La ricerca larga in cima
+// costerebbe un terzo dello schermo a chi apre l'app per guardare i progetti.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { CircleHelp, Plus, Search } from "lucide-react";
+
+import { Spark } from "@/components/brand";
+import { Wordmark } from "@/components/brand/wordmark";
+import { UserButton } from "@/features/auth/components/user-button";
+import { NotificationBell } from "@/features/social/notification-bell";
+import { MessagesIcon } from "@/features/social/messages-icon";
+import { useI18n } from "@/lib/i18n";
+
+import { useDashboardSearch } from "./dashboard-search";
+
+export const DashboardHeader = () => {
+  const { t } = useI18n();
+  const router = useRouter();
+  const pathname = usePathname();
+  const { search, setSearch } = useDashboardSearch();
+  const input = useRef<HTMLInputElement>(null);
+
+  // Ctrl/Cmd + K mette a fuoco la ricerca da qualunque punto della Dashboard.
+  // `preventDefault` perché nei browser Chromium quella combinazione è la
+  // ricerca del browser: senza, si aprirebbero due caselle insieme.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        input.current?.focus();
+        input.current?.select();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header
+      data-testid="dashboard-header"
+      // `flex-wrap` + `order`: UN SOLO campo di ricerca, che va a capo sotto
+      // `lg` e sta in mezzo sopra. La prima versione lo nascondeva con
+      // `lg:block` e sotto i 1024px **spariva del tutto** — era l'unica casella
+      // rimasta dopo averla tolta dal Cockpit, quindi su telefono non si poteva
+      // più cercare niente. L'ha trovato `test-mobile-recovery` a 320px.
+      // Due campi con lo stesso `data-testid` avrebbero risolto la grafica e
+      // rotto i test (e confuso chi usa uno screen reader): meglio uno solo che
+      // cambia posto.
+      className="sticky top-0 z-40 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-4 lg:h-[72px] lg:flex-nowrap lg:gap-4 lg:px-6 lg:py-0"
+    >
+      {/* Identità. Su desktop il logo era sparito del tutto. */}
+      <Link
+        href="/dashboard"
+        aria-label="Immaginia"
+        className="order-1 flex shrink-0 items-center gap-2 transition hover:opacity-80"
+      >
+        <Spark className="size-7 text-primary" />
+        <Wordmark className="hidden h-4 w-auto text-foreground lg:block" />
+      </Link>
+
+      {/* Ricerca universale: 360–480px come da riferimento, centrata su
+          desktop; a piena larghezza sulla seconda riga sotto `lg`. */}
+      <div className="order-3 w-full min-w-0 lg:order-2 lg:mx-auto lg:max-w-[480px]">
+        <label className="relative block">
+          <span className="sr-only">{t("dash.header.search")}</span>
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          />
+          <input
+            ref={input}
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              // Si va alla Dashboard con INVIO, non mentre si digita e non al
+              // focus. Le due versioni precedenti erano entrambe sbagliate:
+              // · sul focus bastava un clic — o un `Tab` di passaggio — per
+              //   essere trascinati via dalla pagina che si stava guardando;
+              // · mentre si digita, la prima lettera faceva cambiare pagina e
+              //   le successive finivano nel vuoto.
+              // Invio è l'unico gesto che significa «portami lì». Il testo
+              // sopravvive al cambio pagina perché vive nel contesto, non in
+              // questo campo.
+              if (event.key === "Enter" && search && pathname !== "/dashboard") {
+                router.push("/dashboard");
+              }
+            }}
+            placeholder={t("dash.header.search")}
+            data-testid="dash-search"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-20"
+          />
+          {/* La scorciatoia si mostra solo dove esiste una tastiera. */}
+          <kbd
+            aria-hidden="true"
+            className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[12px] font-medium text-slate-500 lg:block"
+          >
+            Ctrl + K
+          </kbd>
+        </label>
+      </div>
+
+      <div className="order-2 ml-auto flex shrink-0 items-center gap-1.5 lg:order-3 lg:gap-2">
+        {/* Azione principale della testata. */}
+        <Link
+          href="/dashboard"
+          data-testid="header-create"
+          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-violet-600 px-3 text-[15px] font-semibold text-white transition hover:bg-violet-500 lg:h-11 lg:px-5"
+        >
+          <Plus className="size-4" />
+          <span className="hidden sm:inline">{t("dash.header.create")}</span>
+        </Link>
+
+        <MessagesIcon />
+        <NotificationBell />
+
+        <Link
+          href="/support"
+          aria-label={t("dash.header.help")}
+          title={t("dash.header.help")}
+          data-testid="header-help"
+          className="hidden size-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 lg:inline-flex"
+        >
+          <CircleHelp className="size-5" />
+        </Link>
+
+        <UserButton />
+      </div>
+    </header>
+  );
+};

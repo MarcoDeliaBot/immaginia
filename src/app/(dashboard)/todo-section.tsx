@@ -23,7 +23,14 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useMemo } from "react";
-import { CircleCheck, ListChecks } from "lucide-react";
+import {
+  ArrowRight,
+  FileQuestion,
+  ImageOff,
+  ListChecks,
+  Smartphone,
+  Tag,
+} from "lucide-react";
 
 import {
   findTodos,
@@ -32,6 +39,26 @@ import {
 } from "@/features/dashboard/project-health";
 import { useI18n } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n";
+
+/** Titolo breve della scheda: dice DI COSA si tratta prima del dettaglio. */
+const TODO_HEAD_KEY: Record<string, string> = {
+  "senza-nome": "todo.head.unnamed",
+  "pubblico-senza-verticale": "todo.head.noVertical",
+  "bozza-ferma": "todo.head.stale",
+  "senza-anteprima": "todo.head.noThumb",
+};
+
+/**
+ * Icona e colore per tipo. Il colore non è l'unico segnale — c'è sempre
+ * un'icona diversa e un titolo diverso — perché uno stato comunicato dal solo
+ * colore non arriva a chi non lo distingue.
+ */
+const TONE: Record<string, { icon: typeof Tag; box: string }> = {
+  "senza-nome": { icon: Tag, box: "bg-violet-100 text-violet-600" },
+  "pubblico-senza-verticale": { icon: Smartphone, box: "bg-amber-100 text-amber-600" },
+  "bozza-ferma": { icon: FileQuestion, box: "bg-sky-100 text-sky-600" },
+  "senza-anteprima": { icon: ImageOff, box: "bg-rose-100 text-rose-600" },
+};
 
 interface Props {
   progetti: ProjectLike[];
@@ -53,37 +80,74 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
   if (!todos.length) return null;
 
   return (
-    <section
-      data-testid="todo-section"
-      className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4"
-    >
-      <h3 className="flex items-center gap-2 text-[15px] font-semibold text-amber-900">
-        <ListChecks className="size-4" aria-hidden="true" />
-        {t("todo.title")}
-      </h3>
+    <section data-testid="todo-section">
+      {/* SEZIONE VERA, non una barra (27/7, riferimento approvato).
+          Era un unico riquadro ambra con tre righe di testo: si leggeva come un
+          avviso di sistema — quel genere di striscia gialla che si impara a
+          saltare con gli occhi. Nel riferimento sono **tre schede** allineate
+          alla griglia del resto della pagina, ognuna con la sua icona, la sua
+          frase e la sua azione. Stessa informazione, peso completamente
+          diverso: si legge come «ecco cosa puoi fare adesso», non come «errore».
 
-      <ul className="mt-2 space-y-1.5">
-        {todos.map((todo) => (
-          <li
-            key={todo.kind}
-            data-testid={`todo-${todo.kind}`}
-            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] leading-6 text-amber-900"
+          Restano al massimo tre: la quarta segnalazione esiste ancora nei dati
+          e si raggiunge da «Vedi tutto». Quattro schede farebbero due righe, e
+          una sezione che cresce da sola torna a essere una lista di lamentele. */}
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="flex items-center gap-2 text-[20px] font-bold text-slate-900">
+          <ListChecks className="size-5 text-violet-600" aria-hidden="true" />
+          {t("todo.title")}
+        </h2>
+        {todos.length > 3 && (
+          <button
+            type="button"
+            data-testid="todo-see-all"
+            onClick={() => onShow(todos.flatMap((todo) => todo.ids))}
+            className="inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
           >
-            <CircleCheck className="size-4 shrink-0 text-amber-500" aria-hidden="true" />
-            <span className="min-w-0">
-              {t(TODO_LABEL_KEY[todo.kind] as TranslationKey, { n: String(todo.count) })}
-            </span>
-            <button
-              type="button"
-              data-testid={`todo-show-${todo.kind}`}
-              onClick={() => onShow(todo.ids)}
-              className="rounded-full border border-amber-300 bg-white px-2.5 py-0.5 text-[13px] font-medium text-amber-800 transition hover:bg-amber-100"
+            {t("todo.seeAll")}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </button>
+        )}
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {todos.slice(0, 3).map((todo) => {
+          const tone = TONE[todo.kind] ?? TONE["senza-nome"];
+          const Icon = tone.icon;
+          return (
+            <article
+              key={todo.kind}
+              data-testid={`todo-${todo.kind}`}
+              className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5"
             >
-              {t("todo.show")}
-            </button>
-          </li>
-        ))}
-      </ul>
+              <span
+                className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${tone.box}`}
+              >
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="text-[15.5px] font-bold text-slate-900">
+                  {t(TODO_HEAD_KEY[todo.kind] as TranslationKey)}
+                </h3>
+                <p className="mt-1 text-[14px] leading-6 text-slate-600">
+                  {t(TODO_LABEL_KEY[todo.kind] as TranslationKey, {
+                    n: String(todo.count),
+                  })}
+                </p>
+                <button
+                  type="button"
+                  data-testid={`todo-show-${todo.kind}`}
+                  onClick={() => onShow(todo.ids)}
+                  className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+                >
+                  {t("todo.show")}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </section>
   );
 };

@@ -17,6 +17,12 @@ interface SidebarItemProps {
   badge?: number;
   /** Aggancio per i test, quando la voce va trovata per ruolo e non per nome. */
   testId?: string;
+  /**
+   * Etichetta testuale accanto al nome (es. «NOVITÀ»), non un conteggio.
+   * Si vede solo a barra aperta: da chiusa non c'è spazio per una parola, e
+   * schiacciarla a due lettere non direbbe niente a nessuno.
+   */
+  badgeText?: string;
 };
 
 // Sidebar dashboard SOLO ICONE (Marco 19/7): quadrato con l'icona centrata
@@ -31,6 +37,7 @@ export const SidebarItem = ({
   expanded,
   badge,
   testId,
+  badgeText,
 }: SidebarItemProps) => {
   return (
     <Link
@@ -50,15 +57,31 @@ export const SidebarItem = ({
         className={cn(
           "flex size-9 items-center justify-center rounded-xl bg-transparent transition lg:size-11",
           "hover:bg-white",
-          isActive && "bg-white shadow-sm",
+          // Riferimento approvato: la sezione attiva ha sfondo lilla chiaro e
+          // icona viola, non un bianco che su sfondo chiaro quasi non si stacca.
+          isActive && "bg-violet-100 text-violet-700 shadow-sm",
           accent && "text-yellow-500 hover:bg-yellow-50",
         )}
       >
         <Icon className={cn("size-5 stroke-2", accent && "fill-yellow-500")} />
       </div>
       {expanded && (
-        <span className="hidden min-w-0 flex-1 truncate text-[14px] font-medium text-slate-700 lg:block">
+        <span
+          className={cn(
+            "hidden min-w-0 flex-1 truncate text-[14px] font-medium lg:block",
+            // Lo stato attivo si legge anche senza colore di sfondo: il testo
+            // viola e' il secondo segnale, e servono entrambi (una sezione
+            // attiva riconoscibile solo dal colore sparisce a chi non lo
+            // distingue).
+            isActive ? "font-semibold text-violet-700" : "text-slate-700",
+          )}
+        >
           {label}
+        </span>
+      )}
+      {expanded && badgeText && (
+        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-violet-700 lg:block">
+          {badgeText}
         </span>
       )}
       {badge !== undefined && badge > 0 && (
