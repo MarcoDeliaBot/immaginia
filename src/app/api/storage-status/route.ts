@@ -9,12 +9,39 @@
 // nell'endpoint admin protetto /api/admin/storage-health.
 // ─────────────────────────────────────────────────────────────────────────────
 import { readStorageEnv, isStorageConfigured } from "@/lib/storage";
+import { runStorageSelfTest } from "@/lib/storage/selftest";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+/**
+ * Una prova vera ogni 30 secondi, non una a ogni richiesta.
+ *
+ * Il controllo SCRIVE sul bucket: senza un freno, chiunque conosca l'indirizzo
+ * potrebbe farlo ripetere all'infinito. La chiave e' fissa e il contenuto e' di
+ * venti byte, quindi il danno sarebbe solo il costo delle operazioni — ma
+ * lasciarlo aperto sarebbe comunque una porta che non serve a nessuno.
+ */
+let ultimaProva = { quando: 0, esito: null as Awaited<ReturnType<typeof runStorageSelfTest>> | null };
+
+export async function GET(request: Request) {
   const env = readStorageEnv();
+  const vuoleProva = new URL(request.url).searchParams.get("check") === "1";
   const set = (v?: string) => Boolean(v && v.trim());
+
+  // La prova vera si chiede con `?check=1`. Non e' accesa di default perche'
+  // scrive, e perche' un controllo di salute che tocca un servizio esterno a
+  // ogni chiamata diventa lui stesso una fonte di traffico.
+  let check: Awaited<ReturnType<typeof runStorageSelfTest>> | null = null;
+  if (vuoleProva) {
+    const adesso = Date.now();
+    if (ultimaProva.esito && adesso - ultimaProva.quando < 30_000) {
+      check = ultimaProva.esito;
+    } else {
+      check = await runStorageSelfTest();
+      ultimaProva = { quando: adesso, esito: check };
+    }
+  }
+
   return Response.json(
     {
       ok: true,
@@ -30,6 +57,9 @@ export async function GET() {
         STORAGE_SECRET_KEY: set(env.secretAccessKey),
         STORAGE_PUBLIC_URL: set(env.publicUrl),
       },
+      // `configured` dice che le variabili ci sono. `check` dice che
+      // FUNZIONANO — ed e' una cosa diversa, che si chiede con `?check=1`.
+      ...(check ? { check } : {}),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
