@@ -2,14 +2,32 @@ import { Hono } from "hono";
 import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
+import { classifyDbError, DB_FAILURE_HINT } from "@/lib/server/db-error";
 
+/**
+ * ── PERCHE' QUESTA FUNZIONE NON FA PIU' `catch {}` (27/7) ──
+ * Il 27 luglio la Dashboard ha smesso di caricare, e questo controllo diceva
+ * solo `degraded`. L'errore vero, buttato via da un `catch` vuoto, diceva per
+ * esteso: «HTTP 402 — Your project has exceeded the data transfer quota».
+ * Per leggerlo sono serviti i log di produzione, quando bastava non scartarlo.
+ *
+ * Adesso esce anche il MOTIVO, come parola di un elenco chiuso: il messaggio
+ * grezzo non si espone su una rotta pubblica perche' puo' contenere query e
+ * pezzi di stringa di connessione.
+ */
 const checkDatabase = async () => {
   const start = performance.now();
   try {
     await db.execute(sql`SELECT 1 AS ok`);
     return { status: "ok" as const, latencyMs: Math.round(performance.now() - start) };
-  } catch {
-    return { status: "degraded" as const, latencyMs: Math.round(performance.now() - start) };
+  } catch (errore) {
+    const reason = classifyDbError(errore);
+    return {
+      status: "degraded" as const,
+      latencyMs: Math.round(performance.now() - start),
+      reason,
+      hint: DB_FAILURE_HINT[reason],
+    };
   }
 };
 
