@@ -37,6 +37,37 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-33",
+    date: "2026-07-27",
+    title: "Le azioni sui progetti escono dal menu",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Passando il mouse su un progetto compaiono le azioni piu' usate: Modifica, Ridimensiona, Duplica e Condividi. Prima c'era il solo pulsante «•••», e duplicare o pubblicare costava due clic e la lettura di un menu.",
+      },
+      {
+        kind: "nuovo",
+        text: "«Ridimensiona» apre direttamente il pannello del formato, senza doverlo cercare dentro l'editor.",
+      },
+      {
+        kind: "nuovo",
+        text: "«Condividi» copia il link pubblico se il progetto e' gia' pubblicato, e lo pubblica se non lo e'. L'etichetta cambia insieme all'azione, cosi' non pubblichi qualcosa senza volerlo.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le schede dicono adesso anche «Bozza», non solo «Pubblico» e «Template»: lo stato del lavoro si vede sempre, non solo quando e' eccezionale.",
+      },
+      {
+        kind: "migliorato",
+        text: "«Crea» e' sempre nella barra laterale: da Bacheca, Reputazione o Studio Video non serve piu' tornare alla schermata iniziale per cominciare un progetto nuovo.",
+      },
+      {
+        kind: "corretto",
+        text: "Il pulsante «•••» delle schede si annunciava come «menu» in inglese a chi usa un lettore di schermo, in tutte e trentadue le lingue. Ora e' tradotto e dice che cosa apre.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-32",
     date: "2026-07-27",
     title: "Un controllo, e due cose sistemate",

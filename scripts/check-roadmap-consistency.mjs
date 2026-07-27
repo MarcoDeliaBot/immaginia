@@ -474,6 +474,37 @@ for (const [nome, testo] of [
   );
 }
 
+// Release 33 (27/7) — Cockpit 3, il seguito.
+// La barra rapida esiste per una ragione sola: «le azioni importanti non
+// emergono». Se tornasse a essere il solo `•••`, la segnalazione di Marco
+// tornerebbe vera senza che nessun altro controllo se ne accorga.
+check(
+  existsSync(resolve(root, "src/app/(dashboard)/card-quick-actions.tsx")) &&
+    existsSync(resolve(root, "e2e/test-card-actions.mjs")) &&
+    read("package.json").includes("e2e/test-card-actions.mjs") &&
+    read("scripts/staging.mjs").includes("test:e2e:card-actions") &&
+    read(".github/workflows/quality.yml").includes("npm run test:e2e:card-actions"),
+  "la barra rapida ha la sua prova in browser, in CI e in staging",
+);
+// La misura è la parte che conta: «esiste» e «è visibile» erano verdi mentre la
+// barra copriva i metadati. Se sparisse quel controllo, il difetto potrebbe
+// tornare in silenzio.
+check(
+  read("e2e/test-card-actions.mjs").includes("non li copre") &&
+    read("src/app/(dashboard)/card-quick-actions.tsx").includes("TOOL_PARAM"),
+  "il test misura dove finisce la barra, e «Ridimensiona» resta legato al deep-link",
+);
+// La tabella degli interventi era rimasta tutta ⬜ con tre su quattro fatti:
+// è la stessa bugia che il gate impedisce sulla roadmap pubblica.
+check(
+  !/\| \*\*1\*\* \| Ridurre il blocco iniziale[^|]*\| ⬜ \|/.test(roadmap) &&
+    roadmap.includes("RELEASE 2026.07.27-33") &&
+    continua.includes("Cockpit 3, il seguito") &&
+    stato.includes("Sei pulsanti al posto di uno") &&
+    publicPage.includes("invece del solo pulsante"),
+  "la release 33 è registrata ovunque e la tabella degli interventi dice lo stato vero",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

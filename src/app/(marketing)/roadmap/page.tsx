@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-32";
+const ROADMAP_VERSION = "2026.07.27-33";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-33
+  "Passando il mouse su un progetto compaiono le azioni piu' usate — Modifica, Ridimensiona, Duplica, Condividi — invece del solo pulsante «•••»: duplicare o pubblicare non costa piu' due clic e la lettura di un menu",
+  "«Ridimensiona» apre direttamente il pannello del formato, senza cercarlo dentro l'editor",
+  "«Condividi» copia il link se il progetto e' gia' pubblico e lo pubblica se non lo e': l'etichetta cambia insieme all'azione, cosi' non pubblichi niente senza volerlo",
+  "Le schede dicono anche «Bozza», non solo «Pubblico» e «Template»: lo stato del lavoro si vede sempre",
+  "«Crea» e' sempre nella barra laterale: da Bacheca, Reputazione o Studio Video non serve piu' tornare indietro per cominciare un progetto nuovo",
+  "Corretto: il pulsante «•••» si annunciava come «menu» in inglese a chi usa un lettore di schermo, in tutte e trentadue le lingue",
   // Release 2026.07.27-32
   "Corretto: «Da completare» non ti avrebbe mai segnalato un progetto ancora chiamato «Progetto senza titolo», perche' la regola cercava un nome diverso da quello che l\u2019editor usa davvero",
   "Ricolorazione, statistiche e blocchi hanno adesso una prova automatica che verifica non che esistano, ma che facciano davvero qualcosa",

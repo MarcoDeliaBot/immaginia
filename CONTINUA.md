@@ -8,6 +8,118 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-33 — Cockpit 3, il seguito: le azioni escono dal menu
+
+L'intervento 3 era chiuso «sette su nove» nella `-30`. Restava la parte che
+Marco aveva scritto per prima, ed era la più concreta:
+
+> «Al passaggio del mouse comparirebbe una barra rapida: Modifica · Anteprima ·
+> Duplica · Ridimensiona · Condividi · ••• […] **Le azioni importanti non
+> emergono.**»
+
+### 1 · Sei azioni al posto di un pulsante solo
+
+Al passaggio del mouse compariva **un solo pulsante**, il `•••`. Duplicare,
+rinominare, archiviare, pubblicare: tutto dietro due clic e la lettura di un
+menu. Un'azione che si fa dieci volte al giorno dietro un menu è un'azione che
+si smette di fare.
+
+Sta in `card-quick-actions.tsx` e non dentro la griglia: `projects-view.tsx` ha
+un budget bloccante, e una barra di sei azioni scritta lì dentro sarebbero cento
+righe in più. Qui costa due righe di montaggio — la stessa regola dei sette
+split dell'editor.
+
+### 2 · Tre decisioni che cambiano il comportamento
+
+**«Ridimensiona» non è costato logica nuova**: riusa `?strumento=settings`, il
+deep-link della `-25`. Il test unitario lega le due cose, perché se quel
+parametro cambiasse nome il pulsante aprirebbe l'editor **senza pannello e senza
+errore**.
+
+**«Anteprima» compare solo sui progetti pubblici**: `/d/<id>` esiste solo per i
+pubblicati, mostrarla sempre manderebbe metà delle volte su una pagina che non
+c'è.
+
+**«Condividi» fa due cose e lo dice**: copia il link se è già pubblico, pubblica
+se non lo è. Un pulsante che pubblica in silenzio sarebbe un tranello. E se gli
+appunti non sono disponibili (http, incognito) **mostra il link** invece di dire
+«non riuscito» lasciando la persona senza niente in mano.
+
+### 3 · Il difetto che nessuno dei controlli avrebbe visto
+
+Alla prima scrittura la barra era posizionata dentro la card intera invece che
+dentro l'anteprima: compariva **sopra titolo e metadati**, cioè copriva proprio
+le informazioni che servono per decidere su quale progetto agire.
+
+`tsc` pulito, eslint pulito, test verde: «esiste», «è visibile», «si clicca»
+erano tutti veri. L'ho trovato **misurando i rettangoli**: barra fino a 677,
+metadati da 649. Adesso la misura sta **dentro** il test (581 contro 649), così
+un ritorno indietro diventa rosso invece che silenzioso.
+
+È la stessa lezione del timbro, in una forma nuova: un test che verifica
+l'esistenza non verifica l'utilità.
+
+### 4 · Uno stato che non ho inventato
+
+Marco chiedeva «Bozza, Pubblico, Programmato, Template». Ne mostro **tre**: la
+pubblicazione programmata **non esiste**, e un badge che non può mai comparire è
+peggio di un badge mancante. Mancava «Bozza», che è lo stato della maggior parte
+dei progetti: senza, la card diceva lo stato solo quando era eccezionale.
+
+### 5 · «+ Crea» sempre visibile, e un `aria-label` inglese su 32 lingue
+
+Da Bacheca, Reputazione, Studio Video o Supporto si poteva cominciare un
+progetto solo tornando prima alla schermata iniziale. Porta ai tre percorsi del
+Cockpit invece di creare al volo un foglio bianco: quella sarebbe una scelta
+presa al posto di chi clicca.
+
+Nel farlo è saltato fuori che il `•••` aveva `aria-label="menu"` **fisso in
+inglese**: su trentadue lingue uno screen reader diceva «menu», e «menu» da solo
+non dice menu di che cosa.
+
+### 6 · La suite di accessibilità è ballerina, e non è colpa di questa release
+
+`test:e2e:a11y` è fallita durante la verifica. **Stesso codice, stesso build,
+tre esecuzioni: `/support`, poi otto pagine su mobile, poi zero.** Le pagine
+coinvolte — `/privacy`, `/termini`, `/sign-in`, `/attestato` — non montano una
+riga di Dashboard.
+
+Un gate che dice cose diverse a ogni giro è peggio di un gate assente: la prima
+volta lo si indaga, la seconda lo si rilancia, la terza si smette di leggerlo.
+
+Una cosa vera l'ha però trovata, ed è misurata: nel riquadro d'errore
+dell'accesso `text-destructive` su `bg-destructive/15` dà **4,32** contro i
+**4,5** richiesti. Chi sbaglia la password legge il perché in un rosso troppo
+chiaro. **Non l'ho corretto**: basta portare `--destructive` da `45%` a `40%`
+(contrasto 5,22, stessa tinta), ma è un colore del marchio e la decisione è di
+Marco.
+
+### 7 · Due sessioni sullo stesso repository
+
+Mentre lavoravo, un'altra sessione ha committato con `git add -A` e ha
+**inglobato i miei file a metà** (`card-quick-actions.tsx`, il test, le chiavi
+i18n) dentro un commit sul timbro clone. Poi il ramo principale è diventato
+rosso — la mia traduzione dell'`aria-label` aveva rotto quattro test che
+cercavano il `•••` per la stringa inglese — e la stessa sessione l'ha corretto
+in `a5c2b8f`.
+
+Nessun lavoro è andato perso, ma la storia è mescolata e per un po' `main` è
+stato rosso. Va detto perché è una condizione che si ripete finché due sessioni
+scrivono insieme, non un incidente isolato.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · **barra rapida 20/20 in browser** · dashboard
+multipagina 15/15 e organizzazione 21/21 col flusso nuovo · unit +4 in
+`tests/card-quick-actions.test.ts` · coerenza roadmap · budget rispettati.
+
+### Cosa resta dell'intervento 3
+
+Le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te»,
+«Pubblicati» come raggruppamenti, non come filtri) e la **riga principale**
+Tutti · Recenti · Preferiti · Condivisi · Pubblicati. Restano scritte così
+invece di essere dichiarate chiuse.
+
 ## ✅ RELEASE 2026.07.27-32 — la verifica trova due cose, e la seconda è grossa
 
 Marco ha chiesto di verificare il lavoro. Rieseguire i verdi non è una verifica:

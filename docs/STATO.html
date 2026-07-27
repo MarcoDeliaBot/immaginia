@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.27-32</title>
+  <title>Immaginia · Stato 2026.07.27-33</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.27-32 · aggiornata 27 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.27-33 · aggiornata 27 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
   <h2>Ultima consegna — Creative Cockpit</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">33 · AZIONI</span><h3>Sei pulsanti al posto di uno</h3><p>Al passaggio del mouse compariva il solo <code>•••</code>: duplicare, rinominare, pubblicare stavano tutti dietro due clic e la lettura di un menu. «Le azioni importanti non emergono» era la segnalazione, ed era giusta. Ora: Modifica · Ridimensiona · Duplica · Condividi · <code>•••</code>.</p></article>
+    <article class="card ok"><span class="tag ok">33 · RIUSO</span><h3>«Ridimensiona» non e&apos; costato una riga</h3><p>Riusa <code>?strumento=settings</code>, il collegamento diretto scritto due giorni fa per le pagine-strumento. E il test lega le due cose: se quel parametro cambiasse nome, il pulsante aprirebbe l&apos;editor senza pannello <b>e senza errore</b>.</p></article>
+    <article class="card warn"><span class="tag warn">33 · MISURATO</span><h3>La barra copriva i metadati</h3><p>Era ancorata alla card intera invece che all&apos;anteprima: compariva sopra titolo e dettagli, cioe&apos; proprio quello che serve per scegliere. <code>tsc</code>, eslint e il test erano tutti verdi — «esiste», «e&apos; visibile», «si clicca» erano veri. L&apos;ho trovato <b>misurando i rettangoli</b>, e adesso la misura sta dentro il test.</p></article>
+    <article class="card ok"><span class="tag ok">33 · BOZZA</span><h3>Uno stato che non ho inventato</h3><p>Marco chiedeva anche «Programmato»: la pubblicazione programmata <b>non esiste</b>, e un badge che non puo&apos; mai comparire e&apos; peggio di un badge mancante. Mancava «Bozza», che e&apos; lo stato della maggior parte dei progetti.</p></article>
+    <article class="card ok"><span class="tag ok">33 · + CREA</span><h3>Sempre raggiungibile</h3><p>Da Bacheca, Reputazione o Studio Video si poteva cominciare un progetto solo tornando prima alla schermata iniziale: l&apos;azione per cui il prodotto esiste era l&apos;unica che chiedeva un passaggio in mezzo.</p></article>
+    <article class="card warn"><span class="tag warn">33 · 32 LINGUE</span><h3>Uno screen reader diceva «menu»</h3><p>Il <code>•••</code> aveva <code>aria-label="menu"</code> scritto in inglese e fisso. Su trentadue lingue diceva quella parola — e «menu» da solo non dice menu di che cosa.</p></article>
+    <article class="card key"><span class="tag key">33 · GATE BALLERINO</span><h3>Tre esecuzioni, tre esiti</h3><p>Stesso codice, stesso build: prima <code>/support</code>, poi otto pagine su mobile, poi zero. Le pagine coinvolte non montano una riga di Dashboard. Un gate che dice cose diverse a ogni giro e&apos; peggio di un gate assente: la prima volta lo indaghi, la seconda lo rilanci, la terza smetti di leggerlo.</p></article>
+    <article class="card key"><span class="tag key">33 · SERVE MARCO</span><h3>Contrasto 4,32 su 4,5</h3><p>Nel riquadro d&apos;errore dell&apos;accesso: chi sbaglia la password legge il perche&apos; in un rosso troppo chiaro. Si sistema portando <code>--destructive</code> dal 45% al 40% di luminosita&apos; (contrasto 5,22, stessa tinta) — ma e&apos; un colore del marchio, e la scelta e&apos; tua.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · TESTATA</span><h3>«Riprendi da dove avevi lasciato»</h3><p>Anteprima dell&apos;ultimo progetto, formato, misure, ultima modifica, e una <b>frase</b> di stato invece di un pallino: «il progetto è pronto per essere completato» dice cosa fare, un badge grigio «bozza» no. Una sola azione primaria, tre secondarie.</p></article>
     <article class="card ok"><span class="tag ok">NUOVO · PERCORSI</span><h3>Prima come, poi quanto grande</h3><p>Crea con l&apos;AI · Parti da un template · Progetto vuoto. Prima la Dashboard offriva solo sei icone di formato: chi non sapeva ancora <i>come</i> cominciare doveva scegliere una misura in pixel per scoprirlo. I formati sono scesi sotto, non spariti.</p></article>
     <article class="card ok"><span class="tag ok">RIMOSSO</span><h3>Il blocco viola non c&apos;è più</h3><p><code>hero.tsx</code> è stato cancellato, non nascosto. Occupava mezza schermata per fare una domanda — «che cosa vuoi creare oggi?» — a cui non dava strumenti per rispondere. Il gradiente viola resta su <b>un</b> elemento: il pulsante principale.</p></article>

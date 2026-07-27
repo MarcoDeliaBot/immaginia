@@ -674,7 +674,8 @@ più nemmeno delle righe giuste.
 
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| **1** | ~~**Creative Cockpit, intervento 3**~~ ✅ **fatto (27/7)**: filtri in Filtra/Ordina con conto e etichette, barra sticky, anteprime più grandi, sidebar apribile. Titolo sul posto e azioni al passaggio del mouse c'erano già dal 18/7 | — |
+| **1** | **Creative Cockpit, intervento 3 — quel che resta**: le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te», «Pubblicati» come raggruppamenti e non come filtri) e la **riga principale** Tutti · Recenti · Preferiti · Condivisi · Pubblicati. ✅ già fatti: filtri in due menu, barra sticky, anteprime più grandi, sidebar apribile (rel. 30); barra rapida sulle card, stato «Bozza», «+ Crea» sempre visibile (rel. 33) | Nessuno: interamente nel repository |
+| **1c** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |
 | **1b** | **Creative Cockpit, intervento 4**: ~~«Da completare»~~ ✅ **fatto (27/7)**. Restano campagne multi-formato, controllo qualità e barra Ctrl+K (voci 2-4 qui sotto) | Nessuno |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
 | 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |
@@ -692,6 +693,14 @@ più nemmeno delle righe giuste.
 | **15** | ~~**Dal confronto con Visme (C1–C5)**~~ **chiuso il 27/7**: maschere pronte, blocchi, «i miei blocchi», statistiche, ricolorazione | — |
 | **16** | ~~**Traffico del database, seguito**~~ **fatto il 27/7**. Resta **D4**: gli avatar salvati come data URL nella colonna `image`, letti a ogni accesso | Nessuno |
 | **17** | **Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica | Nessuno |
+
+**Decisione di Marco, misurata e pronta (27/7):** nel riquadro d'errore
+dell'accesso il testo su sfondo rosso chiaro ha un contrasto di **4,32** contro i
+**4,5** richiesti — chi sbaglia la password legge il perché in un rosso troppo
+tenue. Si sistema in una riga portando `--destructive` da `45%` a `40%` di
+luminosità (contrasto **5,22**, stessa tinta, e i pulsanti rossi con testo
+bianco migliorano invece di peggiorare). Non l'ho toccato da solo perché è un
+colore del marchio.
 
 **Serve Marco (non posso farlo io):** certificato Let's Encrypt per
 `mail.immaginia.com` in Plesk + «proteggi il server di posta» (oggi il TLS è
