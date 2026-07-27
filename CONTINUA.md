@@ -8,6 +8,55 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-27 — la coda dice tutto quello che c'è da fare
+
+Nessuna funzione nuova: una messa in ordine. Marco ha chiesto di aggiornare la
+roadmap con i task nuovi, e controllando è venuto fuori che **tre gruppi di
+lavori erano stati proposti in chat e mai scritti da nessuna parte**.
+
+È un difetto che si paga tardi e in silenzio: una proposta che vive solo in una
+conversazione sparisce alla conversazione dopo. Chi riprende il lavoro — io fra
+una settimana, o chiunque altro — legge la roadmap, non la chat.
+
+### Che cosa mancava
+
+**Le cinque voci del confronto con Visme (C1–C5)** stavano in una tabella
+dell'analisi ma **non nella coda canonica**: quella che si legge per decidere
+cosa fare dopo. Una voce in una tabella laterale è una voce che nessuno vede.
+
+**Il seguito sul traffico del database.** La misura del 26/7 aveva trovato
+ventisei selezioni che portano via tutte le colonne quando ne servono tre, e le
+liste di progetti che se le tirano dietro. Risolte le cinque pagine pubbliche, il
+resto era rimasto in una frase della consegna.
+
+**Le rifiniture del timbro clone.** Tre cose emerse mentre lo si aggiustava —
+scorciatoie da tastiera per raggio e durezza, una gomma sul livello di ritocco,
+la pressione della penna grafica — proposte e mai messe in fila.
+
+### Adesso stanno tutte nella coda numerata
+
+Voci **15, 16 e 17**, con il dettaglio nelle tabelle C e D. La coda canonica è
+l'unico posto che conta: se un lavoro non è lì, non esiste.
+
+### E un documento era rimasto due release indietro
+
+`docs/CONDIVIDERE-CON-CHATGPT.md` portava ancora la versione **24**: le consegne
+25 e 26 lo avevano dimenticato, e nessun controllo se n'era accorto. È il
+documento che dice a un assistente esterno che cosa esiste già — se resta
+indietro, quell'assistente propone cose fatte, che è il modo più rapido di far
+perdere tempo a tutti.
+
+Adesso c'è un controllo che pretende la **stessa stringa di versione in tutti e
+otto** i documenti. Non guarda il contenuto, guarda la versione: è meccanico
+apposta, perché un controllo che richiede giudizio non si esegue da solo. Il
+gate di coerenza passa da 49 a **57 verifiche**.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **581/581** · traffico DB: 0 pagine
+pubbliche scoperte · contratto plugin 11/11 · **coerenza roadmap 57/57** ·
+budget rispettati · `npm run staging` verde su tutte e **otto** le suite.
+
 ## ✅ RELEASE 2026.07.27-26 — Creative Cockpit, interventi 1 e 2
 
 Marco ha mandato un'analisi completa della Dashboard con mockup e quattro

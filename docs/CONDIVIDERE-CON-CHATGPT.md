@@ -53,7 +53,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.26-24 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.27-27 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -68,7 +68,9 @@ admin con migrazioni e SMTP, bacchetta magica, timbro clone non
 distruttivo (ritocco su livello separato, anteprima a due cerchi), cornici
 porta-foto in stile Adobe (contenitore vuoto, foto che si sposta dentro,
 ridimensionamento che taglia e non tira), maschere vere sui livelli,
-creazione in blocco da CSV (pagine o zip di PNG), fusione fra livelli, export
+creazione in blocco da CSV (pagine o zip di PNG), fusione fra livelli,
+pagine dedicate a collage/diagrammi/sottotitoli con deep-link, Dashboard
+«Creative Cockpit» (testata riprendi+crea, Quest compressa), export
 PNG/JPG/WebP/SVG/PDF/PPTX, controllo della leggibilità.
 
 Cosa manca DAVVERO (analisi del 26/7 su fonti primarie, in

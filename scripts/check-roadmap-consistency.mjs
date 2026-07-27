@@ -16,6 +16,7 @@ const audit = read("docs/AUDIT-ROADMAP-2026-07-24.md");
 // fatte.
 const analisi = read("docs/ANALISI-CONCORRENZA-2026-07.md");
 const claudeMd = read("CLAUDE.md");
+const chatgpt = read("docs/CONDIVIDERE-CON-CHATGPT.md");
 const changelog = read("src/lib/changelog.ts");
 const changelogPage = read("src/app/(marketing)/changelog/page.tsx");
 
@@ -410,13 +411,40 @@ check(
   "Quest è compressa e i suoi test seguono il flusso nuovo, in entrambi i versi",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.27-26") &&
+  roadmap.includes("RELEASE 2026.07.27-27") &&
     continua.includes("Creative Cockpit, interventi 1 e 2") &&
     stato.includes("La Dashboard suggerisce, non elenca") &&
     publicPage.includes("riprendere l'ultimo progetto") &&
     changelog.includes("2026.07.27-26"),
   "la release del Cockpit è registrata ovunque, changelog pubblico compreso",
 );
+
+// ── LA VERSIONE DEVE ESSERE LA STESSA IN TUTTI I DOCUMENTI ──
+// Il 27/7 e' venuto fuori che `CONDIVIDERE-CON-CHATGPT.md` era rimasto DUE
+// release indietro: le consegne 25 e 26 lo avevano dimenticato, e nessun
+// controllo se n'era accorto. E' il documento che dice a un assistente esterno
+// che cosa esiste gia': se resta indietro, quell'assistente propone cose gia'
+// fatte — il modo piu' rapido di far perdere tempo a tutti.
+//
+// Il controllo non guarda il contenuto, guarda che la STESSA stringa di
+// versione compaia ovunque. E' meccanico apposta: un controllo che richiede
+// giudizio non si esegue da solo.
+const VERSIONE = roadmap.match(/RELEASE (\d{4}\.\d{2}\.\d{2}-\d+)/)?.[1] ?? "";
+for (const [nome, testo] of [
+  ["CONTINUA.md", continua],
+  ["changelog pubblico", changelog],
+  ["roadmap pubblica", publicPage],
+  ["docs/STATO.html", stato],
+  ["docs/CONDIVIDERE-CON-CHATGPT.md", chatgpt],
+  ["docs/progressi.html", progressi],
+  ["docs/immaginia-roadmap.html", legacy],
+  ["e2e/test-roadmap.mjs", e2e],
+]) {
+  check(
+    Boolean(VERSIONE) && testo.includes(VERSIONE),
+    `${nome} porta la versione corrente (${VERSIONE})`,
+  );
+}
 
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${

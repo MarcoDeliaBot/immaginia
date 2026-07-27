@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-27",
+    date: "2026-07-27",
+    title: "La roadmap dice tutto quello che c'e' da fare",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Nessuna funzione nuova: una messa in ordine. Tre gruppi di lavori erano stati proposti e mai scritti nella roadmap — le cinque idee dal confronto con gli altri editor, il seguito sull'alleggerimento del database e le rifiniture del timbro clone. Adesso sono tutti in coda, cosi' si vede davvero cosa arriva.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-26",
     date: "2026-07-27",
     title: "La schermata iniziale ti propone da dove ripartire",

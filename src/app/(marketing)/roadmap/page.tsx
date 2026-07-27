@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-26";
+const ROADMAP_VERSION = "2026.07.27-27";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -179,6 +179,11 @@ const delivered = [
 ];
 
 const autonomous = [
+  // Registrate il 27/7: erano state proposte e mai scritte. Una proposta che
+  // vive solo in una conversazione sparisce alla conversazione dopo.
+  "Alleggerire le liste di progetti: oggi si portano dietro il disegno intero anche quando serve solo il nome",
+  "Dire con un numero quanto sono dimagriti i progetti dopo lo spostamento delle immagini in archivio, invece di lasciarlo credere",
+  "Timbro clone: scorciatoie da tastiera per la dimensione del pennello, una gomma sul livello di ritocco, e la pressione della penna grafica",
   // In cima dal 27/7: la Dashboard riprogettata chiesta da Marco. Sta qui e non
   // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
   // né dati maturati nel tempo. Le prime due voci sono state consegnate nella

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-26`, Creative Cockpit: testata «riprendi + crea», Quest compressa, template più in alto) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-27`, la coda canonica registra i lavori proposti e mai scritti: confronto Visme, seguito sul traffico, rifiniture del timbro) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,55 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-27 — la coda dice tutto quello che c'è da fare
+
+Nessuna funzione nuova: una messa in ordine. Marco ha chiesto di aggiornare la
+roadmap con i task nuovi, e controllando è venuto fuori che **tre gruppi di
+lavori erano stati proposti in chat e mai scritti da nessuna parte**.
+
+È un difetto che si paga tardi e in silenzio: una proposta che vive solo in una
+conversazione sparisce alla conversazione dopo. Chi riprende il lavoro — io fra
+una settimana, o chiunque altro — legge la roadmap, non la chat.
+
+### Che cosa mancava
+
+**Le cinque voci del confronto con Visme (C1–C5)** stavano in una tabella
+dell'analisi ma **non nella coda canonica**: quella che si legge per decidere
+cosa fare dopo. Una voce in una tabella laterale è una voce che nessuno vede.
+
+**Il seguito sul traffico del database.** La misura del 26/7 aveva trovato
+ventisei selezioni che portano via tutte le colonne quando ne servono tre, e le
+liste di progetti che se le tirano dietro. Risolte le cinque pagine pubbliche, il
+resto era rimasto in una frase della consegna.
+
+**Le rifiniture del timbro clone.** Tre cose emerse mentre lo si aggiustava —
+scorciatoie da tastiera per raggio e durezza, una gomma sul livello di ritocco,
+la pressione della penna grafica — proposte e mai messe in fila.
+
+### Adesso stanno tutte nella coda numerata
+
+Voci **15, 16 e 17**, con il dettaglio nelle tabelle C e D. La coda canonica è
+l'unico posto che conta: se un lavoro non è lì, non esiste.
+
+### E un documento era rimasto due release indietro
+
+`docs/CONDIVIDERE-CON-CHATGPT.md` portava ancora la versione **24**: le consegne
+25 e 26 lo avevano dimenticato, e nessun controllo se n'era accorto. È il
+documento che dice a un assistente esterno che cosa esiste già — se resta
+indietro, quell'assistente propone cose fatte, che è il modo più rapido di far
+perdere tempo a tutti.
+
+Adesso c'è un controllo che pretende la **stessa stringa di versione in tutti e
+otto** i documenti. Non guarda il contenuto, guarda la versione: è meccanico
+apposta, perché un controllo che richiede giudizio non si esegue da solo. Il
+gate di coerenza passa da 49 a **57 verifiche**.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **581/581** · traffico DB: 0 pagine
+pubbliche scoperte · contratto plugin 11/11 · **coerenza roadmap 57/57** ·
+budget rispettati · `npm run staging` verde su tutte e **otto** le suite.
 
 ## ✅ RELEASE 2026.07.27-26 — Creative Cockpit, interventi 1 e 2
 
@@ -287,6 +336,9 @@ più nemmeno delle righe giuste.
 | 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 | 14 | Animazioni (entrata/uscita/ciclo, export GIF e video), mockup di prodotto, strumento penna con curve | Nessuno |
+| **15** | **Dal confronto con Visme (C1–C5)**: libreria di maschere pronte, blocchi di contenuto, «i miei blocchi», statistiche animate, ricolorazione dell'intero disegno | Nessuno. Dettaglio nella tabella C |
+| **16** | **Traffico del database, seguito**: le 26 selezioni larghe ridotte alle colonne che servono, liste progetti alleggerite, stima del peso dei progetti prima e dopo la ripulitura | Nessuno. Dettaglio nella tabella D |
+| **17** | **Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica | Nessuno |
 
 **Serve Marco (non posso farlo io):** certificato Let's Encrypt per
 `mail.immaginia.com` in Plesk + «proteggi il server di posta» (oggi il TLS è
@@ -1908,6 +1960,24 @@ erano diversi.
 | **C3** | «I miei blocchi»: salvare un pezzo e ritrovarlo in ogni progetto | 1 gg | Nessuno |
 | **C4** | Numeri e statistiche animati (contatori, anelli, pittogrammi) | 1 gg | Nessuno |
 | **C5** | Ricolorare tutto il disegno in un clic (tavolozza del documento) | 1 gg | Nessuno |
+
+### Tabella D — il seguito sul traffico del database (27/7)
+
+La misura del 26/7 (`scripts/db-egress-audit.mjs`) ha chiuso il problema più
+grave — cinque pagine pubbliche che leggevano Neon a ogni visita — e ne ha
+lasciati tre più piccoli, che finora erano rimasti in una frase invece che in
+una riga di coda.
+
+| # | Cosa | Perché conta | Costo |
+|---|---|---|---|
+| **D1** | **Ventisei selezioni ridotte alle colonne che servono** | `.select()` senza argomenti porta via TUTTE le colonne. Su `project` questo significa portarsi dietro il JSON del disegno — che può pesare megabyte — anche quando alla lista serve solo il nome | **basso**, mezza giornata |
+| **D2** | **Liste di progetti alleggerite** | È il caso peggiore di D1, e il più frequente: la dashboard le carica a ogni apertura | **basso** |
+| **D3** | **Stima del peso dei progetti, prima e dopo** | Dal 26/7 il server toglie le immagini dal progetto al salvataggio, ma **nessuno sa di quanto sia sceso**. Un numero prima e dopo dice se il lavoro è servito, invece di lasciarlo credere | **basso** |
+
+Nessuno dei tre richiede il tuo intervento, e nessuno tocca il database in
+produzione per misurare: la lettura resta statica, per la stessa ragione del
+26/7 — misurare consumando la quota che si sta cercando di salvare non ha senso.
+
 | **B2** | ~~Creazione in blocco da CSV~~ ✅ **fatto (26/7)** | — | `csv-bulk.ts` (puro, 29 test) + `editor-bulk.ts`: segnaposto `{{nome}}`, lettore che regge punto e virgola, virgolette, a capo e BOM. Due modi: pagine fino ai posti liberi, o uno zip di PNG che non tocca il progetto |
 | **B1** | ~~**Maschere vere sui livelli**~~ ✅ **fatto (26/7)** | — | `layer-mask.ts` (puro, 21 test) + `editor-mask.ts`: maschera nuova o da una forma già disegnata, si modifica spostando la forma vera, si rovescia, si toglie. Sbloccato A4 |
 | **B4** | Mockup di prodotto | 1–2 gg | Reperire mockup con licenza libera. Il 70% del motore c'è già (pattern + deformazione) |
