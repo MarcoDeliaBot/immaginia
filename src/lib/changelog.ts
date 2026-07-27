@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-36",
+    date: "2026-07-27",
+    title: "La schermata iniziale, rifatta per il computer",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' una vera barra in alto: logo, ricerca larga con Ctrl+K, «Crea», notifiche e aiuto. Prima, su computer, non c'era nemmeno il logo e i comandi stavano sparsi dentro la pagina.",
+      },
+      {
+        kind: "migliorato",
+        text: "La barra laterale si apre con le parole accanto alle icone e resta aperta: non serve piu' ricordarsi cosa fa ogni simbolo. Se la preferisci stretta, la chiudi una volta.",
+      },
+      {
+        kind: "migliorato",
+        text: "La pagina usa tutto lo schermo fino a 1440px, i progetti stanno su quattro colonne con anteprime piu' grandi, e i template su sei per riga invece di quattro enormi.",
+      },
+      {
+        kind: "migliorato",
+        text: "«Da completare» e' diventato tre schede leggibili invece di una striscia gialla.",
+      },
+      {
+        kind: "nuovo",
+        text: "Controllo qualita': un punteggio calcolato su cose vere — anteprime, nomi, formati, versione verticale dei pubblicati. Le voci che non possiamo ancora misurare lo dicono, invece di mostrarti una spunta verde che non abbiamo guadagnato.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-35",
     date: "2026-07-27",
     title: "Penna, mockup e animazioni",

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-35`, penna Bézier, mockup di prodotto, animazioni con export video) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-36`, Dashboard desktop riallineata: testata, sidebar estesa, 1440px, Controllo qualità) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,129 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-36 — la Dashboard desktop riallineata al riferimento
+
+Marco ha mandato tre immagini — lo stato online, il riferimento desktop
+approvato, il confronto fra i due — con una richiesta netta: *«non devi
+limitarti a prendere ispirazione dal riferimento»*. Fasi 1-4 del suo piano.
+
+### 1 · La testata non esisteva
+
+Su desktop la vecchia `navbar` era una striscia trasparente con tre icone
+spinte a destra e **nessun logo** (`lg:hidden`). Il risultato è che la Dashboard
+non sembrava un'applicazione: sembrava una pagina lunga con dei comandi sparsi
+dentro il contenuto.
+
+Ora: logo, **ricerca universale da 480px con `Ctrl + K`**, pulsante «Crea»,
+notifiche, aiuto, avatar. 72px, appiccicata in alto.
+
+La ricerca è salita dal Cockpit alla testata. Sposta un problema di dati — la
+testata vive nel `layout`, il filtro dei progetti nella pagina, due alberi
+diversi — risolto con un **contesto minimo** (`dashboard-search.tsx`). Le
+alternative sono scartate per iscritto lì: lo stato nella pagina è impossibile,
+il parametro nella URL scriverebbe nella cronologia a ogni tasto premuto.
+
+E `Ctrl + K` è **scritto dentro la casella**: una scorciatoia che non si vede
+non esiste.
+
+### 2 · Sidebar, e due voci che ho rifiutato di mettere
+
+Aperta di default a 224px con le parole accanto alle icone, stato attivo lilla,
+voci Template / AI Studio / Community, box promozionale in fondo.
+
+Il riferimento elenca anche **Brand Kit** e **Analytics**. **Non le ho messe:
+non esistono.** Nessuna pagina, nessun codice, nessuna traduzione — è la stessa
+assenza che il 27/7 avevo trovato dichiarata per errore come «fatta»
+nell'analisi della concorrenza. Una voce di menu che porta a una pagina che non
+c'è, la prima volta sembra un guasto e la seconda insegna a diffidare del menu
+intero.
+
+### 3 · Misure
+
+Larghezza **1280 → 1440** (`max-w-screen-xl` fermava tutto a 1280, e su un
+monitor largo la Dashboard era una colonna stretta sospesa al centro) · hero
+**45/55** · griglia progetti a **4 colonne**, 5 oltre i 1800px · template da 4 a
+**6** per riga · spazio fra sezioni a 40px.
+
+«Da completare» da barra ambra a **tre schede** con icona, titolo e azione: la
+striscia gialla si leggeva come un avviso di sistema, cioè quel genere di cosa
+che si impara a saltare con gli occhi.
+
+### 4 · Controllo qualità — e la decisione che conta
+
+Widget nuovo: anello col punteggio e checklist. Il punteggio è **derivato da
+dati reali** (`features/dashboard/quality-score.ts`): anteprime presenti, nomi
+veri, formati riconosciuti, versione verticale sui pubblicati.
+
+**«Brand applicato» resta dichiarato non misurabile invece di essere verde.**
+Un motore di qualità vero legge il contenuto del disegno — dove sta il testo,
+che contrasto ha, che risoluzione hanno le immagini — e quel motore non c'è: la
+Dashboard ha in mano solo i metadati. Un verde accanto a «Brand applicato»
+calcolato senza guardare un solo logo non è ottimismo, è una bugia che chi
+guarda non ha modo di smascherare, e che gli farebbe pubblicare un lavoro
+fidandosi di un controllo mai fatto.
+
+Le voci non misurabili **non diluiscono il punteggio**: quattro controlli su
+quattro puliti fanno 100, non 80 perché il quinto non si è potuto fare.
+
+### 5 · Cinque difetti miei, trovati verificando
+
+**a) La ricerca navigava al focus.** Bastava un clic — o un `Tab` di passaggio —
+per essere portati via dalla pagina che si stava guardando. Poi l'ho legata alla
+digitazione, e la prima lettera cambiava pagina mandando le successive nel
+vuoto. Ora è **Invio**, l'unico gesto che significa «portami lì».
+
+**b) Sotto i 1024px la ricerca spariva del tutto.** Con `lg:block` restava solo
+su desktop — ed era l'unica casella rimasta dopo averla tolta dal Cockpit,
+quindi su telefono e tablet non si poteva più cercare niente. L'ha trovato
+`test-mobile-recovery` a 320px, non un utente. Ora è **un solo** campo che va a
+capo: due campi con lo stesso `data-testid` avrebbero risolto la grafica e rotto
+i test.
+
+**c) Duecento pixel di gradiente vuoto.** I tre percorsi impilati allungavano la
+scheda di destra, e siccome le due colonne avevano la stessa altezza il viola a
+sinistra si stirava. Affiancati — che è anche ciò che chiedeva il riferimento —
+finiscono insieme.
+
+**d) La barra rapida copriva il badge «8 pagine».** Sta a `bottom-2 right-2` e
+apre l'anteprima a scorrimento al passaggio del mouse: coperta, l'anteprima
+delle otto pagine non si caricava mai. Nessun errore, il badge si vedeva ancora
+sotto il vetro smerigliato. È la stessa famiglia del difetto corretto poche ore
+prima nell'altro verso.
+
+**e) Il gradiente di Quest non era stato committato.** Avevo elencato i file uno
+per uno per non inglobare il lavoro della sessione parallela, e in quell'elenco
+`quest-panel.tsx` mancava: **lo screenshot che ho mostrato non descriveva quello
+che avevo consegnato**. Committare a percorsi espliciti evita di rubare il
+lavoro di altri e, se l'elenco è incompleto, lascia indietro il proprio.
+
+### Tre test aggiornati, e perché non è un aggiustamento
+
+«+ Crea» si verifica ora in **testata** — e che **non** sia duplicato in
+sidebar. La barra parte **aperta**. E l'hover punta alla **miniatura** invece
+che al centro della card: con le anteprime più grandi il centro geometrico cade
+fra titolo e metadati, quindi il test aspettava trenta secondi una cosa che
+nessuno aveva chiesto. Il prodotto era sano — verificato a mano.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · build ok · a 1440px: **cockpit 19/19**,
+**card-actions 21/21**, **dashboard-pages 15/15**, **dashboard-organization
+21/21**, format-search verde, **quest-v2 14/14** · header 72px, sidebar 224px,
+ricerca 480px, 4 colonne, **nessun overflow orizzontale**.
+
+### Cosa NON è allineato, e va detto
+
+La toolbar dei progetti è ancora su **due righe** (Attivi/Archiviati/Cestino più
+la riga delle cartelle); il riferimento ne vuole una sola con Tutti · Recenti ·
+Preferiti · Condivisi · Pubblicati. E mancano le **sezioni** dell'elenco
+(«Continua a lavorare», «Condivisi con te»), «Scelti per te» e «Per il tuo
+brand» — le ultime due aspettano il Brand Kit, che non esiste.
+
+Il criterio di accettazione di Marco è «stesso impianto, stessa gerarchia,
+proporzioni molto simili». Impianto, gerarchia e proporzioni ci sono; la toolbar
+e le sezioni no. Restano in coda scritte così invece di essere date per chiuse.
 
 ## ✅ RELEASE 2026.07.27-35 — penna, mockup, animazioni: gli ultimi tre pezzi grossi
 
@@ -837,9 +960,11 @@ più nemmeno delle righe giuste.
 
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| **1** | **Creative Cockpit, intervento 3 — quel che resta**: le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te», «Pubblicati» come raggruppamenti e non come filtri) e la **riga principale** Tutti · Recenti · Preferiti · Condivisi · Pubblicati. ✅ già fatti: filtri in due menu, barra sticky, anteprime più grandi, sidebar apribile (rel. 30); barra rapida sulle card, stato «Bozza», «+ Crea» sempre visibile (rel. 33) | Nessuno: interamente nel repository |
+| **1** | **Dashboard, quel che resta del riferimento**: la **toolbar su una riga sola** con Tutti · Recenti · Preferiti · Condivisi · Pubblicati (oggi sono due righe: tab Attivi/Archiviati/Cestino più la riga delle cartelle) e le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te») come raggruppamenti e non come filtri. ✅ già fatti: filtri in due menu e barra sticky (rel. 30); barra rapida, «Bozza» (rel. 33); **testata, sidebar estesa, 1440px, hero 45/55, 4 colonne, «Da completare» a tre schede, Controllo qualità (rel. 36)** | Nessuno: interamente nel repository |
 | **1c** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |
-| **1b** | **Creative Cockpit, intervento 4**: ~~«Da completare»~~ ✅ **fatto (27/7)**. Restano campagne multi-formato, controllo qualità e barra Ctrl+K (voci 2-4 qui sotto) | Nessuno |
+| **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
+| **1c** | **Brand Kit** — logo, colori, caratteri, contatti riusabili. È il prerequisito di tre cose già chieste: la voce di menu del riferimento, «Per il tuo brand» nei template, e la spunta «Brand applicato» del Controllo qualità, che oggi è dichiarata non misurabile proprio per questo | Nessuno |
+| **1d** | **Analytics** per chi crea (l'altra voce del riferimento che non esiste): quali progetti vengono aperti, riusati, pubblicati | I dati ci sono già nella telemetria; serve la pagina |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
 | 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |
 | 4 | **Pacchetti campagna** multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |

@@ -588,6 +588,43 @@ check(
   "la scelta del codificatore e cio' che manca restano scritti dove si leggono",
 );
 
+// Release 36 (27/7) — Dashboard desktop riallineata al riferimento.
+// Tre cose devono restare vere, e nessuna e' estetica.
+// 1) La testata esiste: senza, su desktop non c'e' nemmeno il logo e la ricerca
+//    non ha un posto — era esattamente lo stato da cui siamo partiti.
+// 2) Il Controllo qualita' NON deve mettere una spunta verde su cio' che non
+//    misura. Se `quality-score.ts` perdesse lo stato "nd", il widget direbbe
+//    «Brand applicato ✓» senza aver guardato un solo logo: una bugia che chi la
+//    legge non ha modo di smascherare, e che gli farebbe pubblicare un lavoro
+//    fidandosi di un controllo mai fatto.
+// 3) Brand Kit e Analytics restano FUORI dal menu finche' non esistono.
+check(
+  existsSync(resolve(root, "src/app/(dashboard)/dashboard-header.tsx")) &&
+    existsSync(resolve(root, "src/app/(dashboard)/dashboard-search.tsx")) &&
+    read("src/app/(dashboard)/layout.tsx").includes("DashboardHeader") &&
+    read("src/app/(dashboard)/dashboard-header.tsx").includes("Ctrl + K"),
+  "la testata desktop esiste, e la scorciatoia e' scritta dove si vede",
+);
+check(
+  existsSync(resolve(root, "src/features/dashboard/quality-score.ts")) &&
+    read("src/features/dashboard/quality-score.ts").includes('"nd"') &&
+    read("src/app/(dashboard)/quality-panel.tsx").includes("quality.ndNote"),
+  "il controllo qualita' dichiara cio' che NON puo' misurare invece di darlo per buono",
+);
+check(
+  !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/brand-kit"') &&
+    !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"'),
+  "Brand Kit e Analytics restano fuori dal menu finche' non esistono",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.27-36") &&
+    continua.includes("la Dashboard desktop riallineata") &&
+    stato.includes("Lo screenshot non descriveva la consegna") &&
+    publicPage.includes("una vera barra in alto") &&
+    changelog.includes("2026.07.27-36"),
+  "la release 36 e' registrata ovunque, difetto dello screenshot compreso",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-35";
+const ROADMAP_VERSION = "2026.07.27-36";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-36
+  "La schermata iniziale ha una vera barra in alto: logo, ricerca larga con Ctrl+K, «Crea», notifiche e aiuto. Prima su computer non c'era nemmeno il logo, e i comandi stavano sparsi dentro la pagina",
+  "La barra laterale si apre con le parole accanto alle icone, e resta aperta: non serve piu' ricordarsi cosa fa ogni simbolo",
+  "La pagina usa tutto lo schermo fino a 1440px: su un monitor largo era una colonna stretta sospesa al centro",
+  "I progetti stanno su quattro colonne con anteprime piu' grandi, e i template su sei per riga invece di quattro enormi",
+  "«Da completare» e' diventato tre schede leggibili invece di una striscia gialla che si imparava a saltare con gli occhi",
+  "Nuovo «Controllo qualita'»: un punteggio calcolato su cose vere — anteprime, nomi, formati, versione verticale dei pubblicati. Le voci che non possiamo ancora misurare lo DICONO, invece di mostrare una spunta verde che non abbiamo guadagnato",
   // Release 2026.07.27-35
   "Penna e curve di Bezier: disegni una forma tua punto per punto, un clic fa un angolo e un clic trascinato fa una curva",
   "Mockup di prodotto: il disegno finisce su maglietta, confezione, schermo, borsa o quadro, con i prodotti disegnati in vettoriale",

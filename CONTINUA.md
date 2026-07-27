@@ -8,6 +8,81 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-36 — la Dashboard desktop riallineata al riferimento
+
+Marco ha mandato lo stato online, il riferimento desktop approvato e il
+confronto fra i due: *«non devi limitarti a prendere ispirazione»*. Fasi 1-4.
+
+### 1 · La testata non esisteva
+
+Su desktop la vecchia `navbar` era una striscia trasparente con tre icone a
+destra e **nessun logo** (`lg:hidden`). La Dashboard non sembrava
+un'applicazione: sembrava una pagina lunga con comandi sparsi nel contenuto.
+
+Ora logo, ricerca universale da 480px con `Ctrl + K`, «Crea», notifiche, aiuto,
+avatar. La ricerca è salita dal Cockpit alla testata, e le due parti — testata
+nel `layout`, filtro nella pagina — sono unite da un **contesto minimo**
+(`dashboard-search.tsx`), non da un parametro URL che scriverebbe nella
+cronologia a ogni tasto.
+
+### 2 · Due voci del riferimento che ho rifiutato di mettere
+
+**Brand Kit e Analytics non esistono.** Nessuna pagina, nessun codice: è la
+stessa assenza che avevo trovato dichiarata per errore come «fatta» nell'analisi
+della concorrenza. Una voce che porta a una pagina che non c'è, la prima volta
+sembra un guasto e la seconda insegna a diffidare del menu intero.
+
+### 3 · Controllo qualità: la decisione che conta più del widget
+
+Punteggio derivato da **dati reali** — anteprime, nomi, formati, verticali sui
+pubblicati. «Brand applicato» resta **dichiarato non misurabile** invece di
+essere verde: un motore vero legge il contenuto del disegno, e quel motore non
+c'è. Un verde calcolato senza guardare un solo logo è una bugia che chi guarda
+non può smascherare, e che gli farebbe pubblicare fidandosi di un controllo mai
+fatto. Le voci non misurabili non diluiscono il punteggio.
+
+### 4 · Cinque difetti miei, trovati verificando
+
+**a)** La ricerca navigava **al focus**: un `Tab` di passaggio portava via dalla
+pagina. Legata poi alla digitazione, la prima lettera cambiava pagina e le altre
+finivano nel vuoto. Ora è **Invio**.
+
+**b)** Con `lg:block` la ricerca **spariva sotto i 1024px** — l'unica rimasta
+dopo averla tolta dal Cockpit. Trovato da `test-mobile-recovery` a 320px.
+
+**c)** I tre percorsi impilati lasciavano **200px di gradiente vuoto** nella
+colonna accanto, perché le due colonne avevano la stessa altezza.
+
+**d)** La barra rapida **copriva il badge «8 pagine»**: l'anteprima multipagina
+non si caricava più. Nessun errore, il badge si vedeva sotto il vetro.
+
+**e)** Il gradiente di Quest **non era stato committato**. Avevo elencato i file
+uno per uno per non inglobare il lavoro della sessione parallela, e
+`quest-panel.tsx` mancava: **lo screenshot che ho mostrato non descriveva quello
+che avevo consegnato**. Corretto in un commit suo, con la ragione scritta.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · build ok · a 1440px: cockpit 19/19, card-actions
+21/21, dashboard-pages 15/15, dashboard-organization 21/21, quest-v2 14/14,
+format-search verde · header 72px, sidebar 224px, ricerca 480px, 4 colonne,
+nessun overflow orizzontale.
+
+### Cosa NON è allineato
+
+Toolbar dei progetti ancora su **due righe** (il riferimento ne vuole una con
+Tutti · Recenti · Preferiti · Condivisi · Pubblicati) e mancano le **sezioni**
+dell'elenco. Impianto, gerarchia e proporzioni sono allineati; questi due no, e
+restano in coda scritti così.
+
+### Nota di ambiente
+
+Per buona parte di questo lavoro **una seconda sessione scriveva sullo stesso
+albero**: HEAD si è spostato una decina di volte, i miei file sono finiti dentro
+commit altrui e `main` è stato rosso per un tratto. Da qui la scelta di
+committare a percorsi espliciti — che ha però prodotto il difetto (e) sopra.
+Marco ha poi chiuso l'altra sessione.
+
 ## ✅ RELEASE 2026.07.27-35 — penna, mockup, animazioni: gli ultimi tre pezzi grossi
 
 Marco: «Allora seguiamo il tuo consiglio. Risolvi tutto e completali.»

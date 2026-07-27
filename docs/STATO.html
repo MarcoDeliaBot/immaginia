@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.27-35</title>
+  <title>Immaginia · Stato 2026.07.27-36</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,24 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.27-35 · aggiornata 27 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.27-36 · aggiornata 27 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — penna, mockup, animazioni</h2>
+  <h2>Ultima consegna — la Dashboard desktop riallineata</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">36 · TESTATA</span><h3>Non esisteva</h3><p>Su desktop la barra in alto era una striscia trasparente con tre icone e <b>nessun logo</b>: la Dashboard non sembrava un&apos;applicazione, sembrava una pagina lunga con dei comandi sparsi dentro. Ora logo, ricerca universale da 480px con <code>Ctrl + K</code>, «Crea», notifiche, aiuto, avatar.</p></article>
+    <article class="card ok"><span class="tag ok">36 · SIDEBAR</span><h3>Aperta, con le parole</h3><p>224px, stato attivo lilla, Template · AI Studio · Community, box promozionale in fondo. Chi la vuole stretta la chiude una volta e la scelta resta.</p></article>
+    <article class="card key"><span class="tag key">36 · RIFIUTATO</span><h3>Brand Kit e Analytics non esistono</h3><p>Il riferimento le elenca. Nessuna pagina, nessun codice: e&apos; la stessa assenza che avevo trovato dichiarata per errore come «fatta» nell&apos;analisi della concorrenza. Una voce che porta a una pagina che non c&apos;e&apos;, la prima volta sembra un guasto e la seconda insegna a diffidare del menu intero.</p></article>
+    <article class="card ok"><span class="tag ok">36 · MISURE</span><h3>Da 1280 a 1440</h3><p>Su un monitor largo la Dashboard era una colonna stretta sospesa al centro. Hero 45/55, progetti a <b>4 colonne</b>, template da 4 a 6 per riga, «Da completare» da barra ambra a <b>tre schede</b> — la striscia gialla si leggeva come un avviso di sistema, cioe&apos; quel genere di cosa che si impara a saltare con gli occhi.</p></article>
+    <article class="card ok"><span class="tag ok">36 · QUALITÀ</span><h3>Il punteggio non inventa</h3><p>Calcolato da dati veri: anteprime, nomi, formati, verticali sui pubblicati. <b>«Brand applicato» resta dichiarato non misurabile invece di essere verde</b>: un motore vero legge il contenuto del disegno, e non c&apos;e&apos;. Un verde calcolato senza guardare un solo logo e&apos; una bugia che chi guarda non puo&apos; smascherare. Le voci non misurabili non diluiscono il punteggio.</p></article>
+    <article class="card warn"><span class="tag warn">36 · DIFETTO MIO</span><h3>La ricerca portava via dalla pagina</h3><p>Navigava al <b>focus</b>: bastava un <code>Tab</code> di passaggio. Legata poi alla digitazione, la prima lettera cambiava pagina e le altre finivano nel vuoto. Ora e&apos; Invio, l&apos;unico gesto che significa «portami li&apos;».</p></article>
+    <article class="card warn"><span class="tag warn">36 · DIFETTO MIO</span><h3>Sotto i 1024px la ricerca spariva</h3><p>Era l&apos;unica rimasta dopo averla tolta dal Cockpit: su telefono e tablet non si poteva piu&apos; cercare niente. L&apos;ha trovato la prova mobile a 320px, non un utente.</p></article>
+    <article class="card warn"><span class="tag warn">36 · DIFETTO MIO</span><h3>Duecento pixel di viola vuoto</h3><p>I tre percorsi impilati allungavano la scheda di destra, e le due colonne hanno la stessa altezza: il gradiente a sinistra si stirava. Affiancati — come chiedeva il riferimento — finiscono insieme.</p></article>
+    <article class="card warn"><span class="tag warn">36 · DIFETTO MIO</span><h3>La barra copriva il badge delle pagine</h3><p>Sta nello stesso angolo e apre l&apos;anteprima a scorrimento al passaggio del mouse: coperto, l&apos;anteprima delle otto pagine non si caricava mai. Nessun errore — il badge si vedeva ancora sotto il vetro smerigliato.</p></article>
+    <article class="card key"><span class="tag key">36 · PEGGIO</span><h3>Lo screenshot non descriveva la consegna</h3><p>Il gradiente di Quest <b>non era stato committato</b>: avevo elencato i file uno per uno per non inglobare il lavoro della sessione parallela, e quel file mancava. In produzione Quest era rimasta bianca mentre mostravo un&apos;immagine col gradiente. Corretto in un commit suo, con la ragione scritta.</p></article>
+    <article class="card wait"><span class="tag wait">36 · NON ALLINEATO</span><h3>Toolbar e sezioni</h3><p>La toolbar dei progetti e&apos; ancora su due righe; il riferimento ne vuole una con Tutti · Recenti · Preferiti · Condivisi · Pubblicati. E mancano le sezioni dell&apos;elenco. Impianto, gerarchia e proporzioni sono allineati; questi due no, e restano in coda scritti così.</p></article>
     <article class="card ok"><span class="tag ok">35 · PENNA</span><h3>L&apos;ultima cosa per cui si usciva</h3><p>La roadmap la chiamava cosi&apos;: «l&apos;unica cosa per cui un utente deve uscire da Immaginia». Clic fa un angolo, clic e trascina fa una curva. Il primo punto e&apos; disegnato QUADRATO perche&apos; e&apos; l&apos;unico su cui bisogna saper mirare.</p></article>
     <article class="card ok"><span class="tag ok">35 · MOCKUP</span><h3>Il problema della licenza, tolto invece che gestito</h3><p>Il costo della voce era «reperire mockup con licenza libera». Le fotografie che si trovano in giro vietano quasi tutte la ridistribuzione. Quindi i prodotti li disegniamo NOI, in vettoriale: pesano meno di un JPEG, restano nitidi, e il problema sparisce.</p></article>
     <article class="card ok"><span class="tag ok">35 · ANIMAZIONI</span><h3>La decisione presa insieme, non dopo</h3><p>Il punto C chiedeva di scegliere fra WebCodecs e ffmpeg.wasm INSIEME alle animazioni. Risposta: nessuno dei due. Si usa <code>MediaRecorder</code> sul flusso del canvas — zero dipendenze nuove, stessa accelerazione hardware. E i fotogrammi si chiedono a un ISTANTE, non a un indice: e&apos; cio&apos; che rende la scelta reversibile.</p></article>
