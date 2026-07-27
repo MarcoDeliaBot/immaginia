@@ -1716,6 +1716,15 @@ export const en = {
   "blocks.save.empty": "Select something on the sheet first.",
   "blocks.mine.none": "You haven't saved any yet.",
   "blocks.mine.remove": "Remove",
+  "dash.filter": "Filter",
+  "dash.filter.clear": "Clear filters",
+  "dash.filter.none": "No filter: you're seeing everything.",
+  "dash.filter.kind": "Format",
+  "dash.filter.starred": "Favourites only",
+  "dash.filter.folder": "Folder",
+  "dash.filter.search": "Search",
+  "dash.sortedBy": "Sorted by: {what}",
+  "dash.rename.hint": "Click the title to rename it",
 } as const;
 
 export type TranslationKey = keyof typeof en;

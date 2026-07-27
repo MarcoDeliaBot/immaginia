@@ -70,18 +70,43 @@ await reset();
 const saleCard = card("Post saldi estate");
 await saleCard.hover();
 await saleCard.locator('[data-testid="star-toggle"]').click();
-await page.locator('[data-testid="star-filter"]').click();
+// Dal 27/7 i filtri stanno in un menu solo: si apre, si sceglie, si chiude.
+// Il comportamento verificato e' lo stesso — cambia solo come ci si arriva.
+const apriFiltri = async () => {
+  await page.locator('[data-testid="filter-menu"]').click();
+  await page.locator('[data-testid="filter-panel"]').waitFor({ state: "visible" });
+};
+await apriFiltri();
+await page.locator('[data-testid="filter-starred"]').click();
+await page.keyboard.press("Escape");
 check(
   (await page.locator('[data-testid="project-card"]').count()) === 1 &&
     (await card("Post saldi estate").count()) === 1,
   "la stella aggiorna la vista Preferiti",
 );
-await page.locator('[data-testid="star-filter"]').click();
-await page.locator('[data-testid="dash-kind"]').selectOption("dash.preset.story");
+check(
+  (await page.locator('[data-testid="filter-count"]').innerText()) === "1",
+  "il pulsante dice quanti filtri sono attivi, o uno dimenticato resta invisibile",
+);
+await apriFiltri();
+await page.locator('[data-testid="filter-starred"]').click();
+await page.locator('[data-testid="filter-kind-dash.preset.story"]').click();
+await page.keyboard.press("Escape");
 check(
   (await page.locator('[data-testid="project-card"]').count()) === 1 &&
     (await card("Storia prodotto").count()) === 1,
   "il formato viene dedotto e filtrato senza tag manuali",
+);
+// L'etichetta dice QUALE filtro, non solo quanti: e' la difesa contro il
+// «non trovo piu' il volantino» causato da un filtro dimenticato.
+check(
+  (await page.locator('[data-testid="active-filters"]').count()) === 1,
+  "le etichette dicono quali filtri sono attivi",
+);
+await page.locator('[data-testid="filter-clear-all"]').click();
+check(
+  (await page.locator('[data-testid="filter-count"]').count()) === 0,
+  "«togli i filtri» li azzera tutti in un colpo",
 );
 
 console.log("— cestino recuperabile —");
@@ -139,11 +164,41 @@ check(
   (await page.locator('[data-testid="bulk-bar"]').count()) === 1,
   "la barra azioni è disponibile anche in vista elenco",
 );
-await page.locator('[data-testid="dash-kind"]').selectOption("dash.preset.story");
+await page.locator('[data-testid="filter-menu"]').click();
+await page.locator('[data-testid="filter-panel"]').waitFor({ state: "visible" });
+await page.locator('[data-testid="filter-kind-dash.preset.story"]').click();
+await page.keyboard.press("Escape");
 check(
   (await page.locator('[data-testid="bulk-bar"]').count()) === 0 &&
     (await page.locator('[data-testid="project-row"]').count()) === 1,
   "cambiare filtro azzera selezioni invisibili",
+);
+
+// ── BARRA LATERALE APRIBILE (27/7, Cockpit 3) ──
+// Il tooltip funziona per chi gia' sa cosa cerca; chi sta imparando dove sono
+// le cose ha bisogno delle parole. E la scelta deve RESTARE: chiederla a ogni
+// apertura sarebbe una domanda ripetuta ogni giorno.
+console.log("— barra laterale apribile —");
+const barra = page.locator('[data-testid="dashboard-mobile-nav"]');
+check(
+  (await barra.getAttribute("data-expanded")) === "0",
+  "si parte con la barra stretta, come prima",
+);
+await page.locator('[data-testid="sidebar-toggle"]').click();
+check(
+  (await barra.getAttribute("data-expanded")) === "1",
+  "l'interruttore apre la barra con le parole accanto alle icone",
+);
+await page.reload({ waitUntil: "domcontentloaded" });
+await barra.waitFor({ state: "visible" });
+await page.waitForFunction(
+  () => document.querySelector('[data-testid="dashboard-mobile-nav"]')?.getAttribute("data-expanded") === "1",
+  undefined,
+  { timeout: 5000 },
+).catch(() => {});
+check(
+  (await barra.getAttribute("data-expanded")) === "1",
+  "la scelta resta dopo aver ricaricato: non si richiede ogni volta",
 );
 
 await browser.close();

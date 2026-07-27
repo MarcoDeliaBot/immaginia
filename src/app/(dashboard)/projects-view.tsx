@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 
 import { useI18n, TranslationKey } from "@/lib/i18n";
+import { FilterBar } from "@/app/(dashboard)/filter-bar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -139,7 +140,11 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
   const { t } = useI18n();
   const ratio = p.width && p.height ? p.width / p.height : 3 / 4;
   return (
-    <div className="w-full aspect-[4/3] bg-slate-50 rounded-t-xl flex items-center justify-center overflow-hidden relative">
+    <div // Anteprima piu' grande (27/7, Cockpit 3): una colonna in meno e un
+    // riquadro piu' alto. Il contenuto E' l'interfaccia — su una griglia da
+    // quattro colonne le anteprime erano francobolli, e per capire quale fosse
+    // il volantino giusto bisognava leggere il titolo invece di guardarlo.
+    className="w-full aspect-[3/2] bg-slate-50 rounded-t-xl flex items-center justify-center overflow-hidden relative">
       {p.isPublic && (
         <span
           data-testid="public-badge"
@@ -405,8 +410,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
   return (
     <div className="space-y-4" data-testid="projects-view">
-      {/* barra controlli */}
-      <div className="flex min-w-0 items-center gap-2 flex-wrap">
+      {/* barra controlli · appiccicata in alto (27/7, Cockpit 3): scorrendo un
+          elenco lungo, i comandi restano raggiungibili invece di costringere a
+          risalire fino in cima per cambiare una scheda. */}
+      <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-white/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/80">
         <h3 className="mr-auto w-full font-semibold text-lg sm:w-auto">{t("dash.recent")}</h3>
         {/* tab attivi/archiviati */}
         <div className="flex max-w-full overflow-x-auto rounded-full border bg-slate-50 p-0.5">
@@ -434,43 +441,29 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             </button>
           ))}
         </div>
-        {/* filtro per tipo (dedotto dal formato) */}
-        <select
-          value={props.kindFilter ?? ""}
-          onChange={(e) => {
-            exitSelect();
-            props.onKindFilterChange(e.target.value || null);
+        {/* ── FILTRA E ORDINA (27/7, Cockpit 3) ──
+            Al posto del menu a tendina del formato e di quello
+            dell'ordinamento, che stavano in fila con altri otto controlli.
+            Dieci comandi affiancati non si leggono come dieci scelte: si
+            leggono come rumore. Il conto dei filtri attivi e le etichette di
+            QUALI sono la difesa contro il rischio che si crea nascondendoli. */}
+        <FilterBar
+          filters={{
+            kind: props.kindFilter ?? null,
+            starred: props.starFilter,
+            folder: props.activeFolder,
+            search: "",
           }}
-          data-testid="dash-kind"
-          className="h-11 min-w-0 max-w-[145px] rounded-md border bg-white px-2 text-[13px] font-medium text-muted-foreground outline-none hover:text-foreground sm:h-8 sm:text-xs"
-        >
-          <option value="">{t("dash.kind.all")}</option>
-          {(
-            [
-              "dash.preset.post",
-              "dash.preset.story",
-              "dash.preset.presentation",
-              "dash.preset.a4",
-              "dash.preset.poster",
-              "dash.preset.card",
-            ] as TranslationKey[]
-          ).map((k) => (
-            <option key={k} value={k}>
-              {t(k)}
-            </option>
-          ))}
-        </select>
-        {/* ordinamento */}
-        <select
-          value={props.sort}
-          onChange={(e) => props.onSortChange(e.target.value as SortMode)}
-          data-testid="dash-sort"
-          className="h-11 min-w-0 max-w-[130px] rounded-md border bg-white px-2 text-[13px] font-medium text-muted-foreground outline-none hover:text-foreground sm:h-8 sm:text-xs"
-        >
-          <option value="recent">{t("dash.sort.recent")}</option>
-          <option value="name">{t("dash.sort.name")}</option>
-          <option value="oldest">{t("dash.sort.oldest")}</option>
-        </select>
+          onFiltersChange={(f) => {
+            exitSelect();
+            props.onKindFilterChange(f.kind);
+            props.onStarFilterChange(f.starred);
+            props.onFolderChange(f.folder);
+          }}
+          sort={props.sort}
+          onSortChange={props.onSortChange}
+          folders={props.folders.map((f) => ({ id: f.id, name: f.name }))}
+        />
         {/* selezione multipla */}
         <button
           type="button"
@@ -515,23 +508,6 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* cartelle: chips filtro (Fase 2) + Preferiti (2b) */}
       <div className="flex max-w-full items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0" data-testid="folder-chips">
-        <button
-          type="button"
-          data-testid="star-filter"
-          onClick={() => {
-            exitSelect();
-            props.onStarFilterChange(!props.starFilter);
-          }}
-          className={cn(
-            "h-10 shrink-0 rounded-full border px-2.5 text-[13px] font-medium transition inline-flex items-center gap-1 sm:h-7 sm:text-xs",
-            props.starFilter
-              ? "bg-amber-50 border-amber-300 text-amber-600"
-              : "bg-white text-muted-foreground hover:text-foreground",
-          )}
-        >
-          <Star className={cn("size-3.5", props.starFilter && "fill-amber-400 text-amber-400")} />
-          {t("dash.star.filter")}
-        </button>
         <button
           type="button"
           data-testid="folder-all"
@@ -722,10 +698,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* skeleton */}
       {props.loading && (
-        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
-              <div className="aspect-[4/3] bg-slate-100 animate-pulse" />
+              <div className="aspect-[3/2] bg-slate-100 animate-pulse" />
               <div className="p-3 space-y-2">
                 <div className="h-3.5 w-2/3 bg-slate-100 animate-pulse rounded" />
                 <div className="h-3 w-1/2 bg-slate-100 animate-pulse rounded" />
@@ -798,7 +774,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* GRIGLIA */}
       {!props.loading && props.items.length > 0 && props.view === "grid" && (
-        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
           {props.items.map((p) => (
             <div
               key={p.id}

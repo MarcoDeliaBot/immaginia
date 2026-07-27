@@ -1714,4 +1714,13 @@ export const fr: Record<TranslationKey, string> = {
   "blocks.save.empty": "Sélectionnez d'abord quelque chose sur la feuille.",
   "blocks.mine.none": "Vous n'en avez encore enregistré aucun.",
   "blocks.mine.remove": "Retirer",
+  "dash.filter": "Filtrer",
+  "dash.filter.clear": "Retirer les filtres",
+  "dash.filter.none": "Aucun filtre : vous voyez tout.",
+  "dash.filter.kind": "Format",
+  "dash.filter.starred": "Favoris seulement",
+  "dash.filter.folder": "Dossier",
+  "dash.filter.search": "Recherche",
+  "dash.sortedBy": "Triés par : {what}",
+  "dash.rename.hint": "Cliquez sur le titre pour le renommer",
 };

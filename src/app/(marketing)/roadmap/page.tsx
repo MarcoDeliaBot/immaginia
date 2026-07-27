@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-29";
+const ROADMAP_VERSION = "2026.07.27-30";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-30
+  "I filtri della Dashboard stanno in due menu — Filtra e Ordina — invece che in dieci controlli in fila. Il pulsante dice sempre quanti filtri sono attivi e quali",
+  "Anteprime dei progetti piu\u2019 grandi: riconosci il lavoro guardandolo, invece di dover leggere il titolo",
+  "La barra laterale si apre con le parole accanto alle icone, e la tua scelta resta",
+  "La barra dei comandi resta in alto mentre scorri",
   // Release 2026.07.27-29
   "Blocchi di contenuto: intestazione, invito all\u2019azione, citazione, pi\u00e8 di pagina. Pezzi mezzi disegnati da lasciar cadere nel foglio",
   "\u00abI miei blocchi\u00bb: salvi la tua intestazione col logo e la ritrovi in ogni progetto. Restano su questo computer, e il pannello te lo dice",
@@ -197,9 +202,6 @@ const autonomous = [
   // né dati maturati nel tempo. Le prime due voci sono state consegnate nella
   // release 26 e sono passate in `delivered`: quello che resta è il seguito.
   "Una sezione «da completare» che dice cosa manca: un progetto pubblico senza la versione Storia, tre progetti senza titolo, un numero di telefono troppo vicino al bordo",
-  "Schede dei progetti con anteprima piu' grande, titolo modificabile sul posto e le azioni frequenti sotto il mouse invece che dentro un menu",
-  "Barra laterale che si apre con le parole accanto alle icone, invece di chiedere di ricordarsele",
-  "Filtri raccolti in due menu — filtra e ordina — al posto di dieci pulsanti in fila",
   // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
   // quali e' open source: si guardano, non si copiano).
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:

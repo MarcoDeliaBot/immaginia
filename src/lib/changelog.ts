@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-30",
+    date: "2026-07-27",
+    title: "Dashboard: due menu al posto di dieci pulsanti",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "I filtri della Dashboard stanno in due menu — Filtra e Ordina — invece che in dieci controlli in fila. Il pulsante dice sempre quanti filtri sono attivi e quali, cosi' un filtro dimenticato non ti fa credere di aver perso un progetto.",
+      },
+      {
+        kind: "migliorato",
+        text: "Anteprime dei progetti piu' grandi: una colonna in meno sugli schermi larghi. Adesso riconosci il lavoro guardandolo, invece di dover leggere il titolo.",
+      },
+      {
+        kind: "nuovo",
+        text: "La barra laterale si apre con le parole accanto alle icone, e la tua scelta resta: non te lo richiede a ogni apertura.",
+      },
+      {
+        kind: "migliorato",
+        text: "La barra dei comandi resta in alto mentre scorri: non devi piu' risalire in cima per cambiare scheda o filtro.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-29",
     date: "2026-07-27",
     title: "Blocchi di contenuto, e i tuoi da riusare",

@@ -11,6 +11,10 @@ interface SidebarItemProps {
   onClick?: () => void;
   /** accento (es. Passa a Pro): icona/corona gialla */
   accent?: boolean;
+  /** Barra aperta: le parole stanno accanto all'icona invece che nel tooltip. */
+  expanded?: boolean;
+  /** Un numero da mostrare accanto alla voce. Zero e assente non si mostrano. */
+  badge?: number;
 };
 
 // Sidebar dashboard SOLO ICONE (Marco 19/7): quadrato con l'icona centrata
@@ -22,6 +26,8 @@ export const SidebarItem = ({
   isActive,
   onClick,
   accent,
+  expanded,
+  badge,
 }: SidebarItemProps) => {
   return (
     <Link
@@ -29,7 +35,12 @@ export const SidebarItem = ({
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="group relative flex h-[58px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl lg:h-auto lg:min-w-0 lg:flex-none"
+      className={cn(
+        "group relative flex h-[58px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl lg:h-auto lg:min-w-0 lg:flex-none",
+        // Aperta: icona e parola in riga. Chiusa: come prima, e il nome resta
+        // nel tooltip — che pero' costringe a ricordarsi cosa fa ogni icona.
+        expanded && "lg:w-full lg:flex-row lg:justify-start lg:gap-2 lg:px-2",
+      )}
     >
       <div
         className={cn(
@@ -41,13 +52,34 @@ export const SidebarItem = ({
       >
         <Icon className={cn("size-5 stroke-2", accent && "fill-yellow-500")} />
       </div>
+      {expanded && (
+        <span className="hidden min-w-0 flex-1 truncate text-[14px] font-medium text-slate-700 lg:block">
+          {label}
+        </span>
+      )}
+      {badge !== undefined && badge > 0 && (
+        <span
+          data-testid="sidebar-badge"
+          className={cn(
+            "rounded-full bg-primary px-1.5 text-[11px] font-semibold leading-[18px] text-white",
+            !expanded && "absolute right-1 top-1 lg:right-2 lg:top-2",
+          )}
+        >
+          {badge > 99 ? "99+" : badge}
+        </span>
+      )}
       <span className="block max-w-full truncate px-0.5 text-[10px] font-medium leading-none text-slate-600 lg:hidden">
         {label}
       </span>
       {/* tooltip a comparsa (solo desktop, la sidebar è hidden lg:flex) */}
       <span
         role="tooltip"
-        className="pointer-events-none absolute left-full top-1/2 z-50 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100 lg:block"
+        className={cn(
+          "pointer-events-none absolute left-full top-1/2 z-50 ml-2 hidden -translate-y-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1.5 text-[13px] font-medium text-white opacity-0 shadow-lg transition group-hover:opacity-100",
+          // Col nome gia' scritto accanto, il tooltip ripeterebbe la stessa cosa
+          // coprendo il contenuto: si spegne.
+          expanded ? "lg:hidden" : "lg:block",
+        )}
       >
         {label}
       </span>

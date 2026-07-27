@@ -8,6 +8,61 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-30 — Cockpit, intervento 3: due menu al posto di dieci pulsanti
+
+Voce 1 della richiesta di Marco. **Sette su nove.**
+
+### Prima di tutto: due parti su cinque c'erano già
+
+Andando a scriverle è venuto fuori che il **titolo modificabile sul posto** e le
+**azioni rapide al passaggio del mouse** erano state consegnate il 18/7 e
+funzionano. Rifarle sarebbe stato lavoro buttato, e dire di averle fatte sarebbe
+stato peggio.
+
+Restavano tre: i filtri, l'anteprima, la barra laterale.
+
+### Filtra e Ordina, con la difesa contro il rischio che creano
+
+Dieci controlli affiancati non si leggono come dieci scelte: si leggono come
+rumore. Adesso sono due pulsanti.
+
+Ma nasconderli crea un problema serio: **un filtro attivo diventa invisibile**.
+«Non trovo più il volantino» quando in realtà è nascosto da un filtro
+dimenticato è il modo più veloce di far credere che il programma abbia perso il
+lavoro. Tre difese, tutte visibili senza aprire niente:
+
+· il pulsante porta **quanti** filtri sono attivi;
+· sotto la barra compaiono le etichette di **quali**, ognuna con la sua crocetta;
+· «togli i filtri» azzera tutto in un colpo.
+
+E sul secondo pulsante c'è il **criterio corrente** invece della parola
+«Ordina»: si sa com'è ordinato l'elenco senza aprirlo. La barra è appiccicata in
+alto, così scorrendo un elenco lungo i comandi restano raggiungibili.
+
+### Un difetto trovato mentre lo scrivevo
+
+Il menu salvava l'**etichetta tradotta** del formato, mentre il filtro confronta
+con la **chiave**. Non avrebbe dato errore: avrebbe dato zero progetti trovati,
+sempre, e in silenzio. È la stessa famiglia di difetti del timbro — corretto
+prima di consegnare.
+
+### Anteprima più grande e barra laterale apribile
+
+Una colonna in meno sugli schermi larghi e un riquadro più alto: su quattro
+colonne le anteprime erano francobolli, e per capire quale fosse il volantino
+giusto bisognava leggere il titolo invece di guardarlo.
+
+La barra laterale si apre con le parole accanto alle icone. **Apribile e non
+aperta**: sempre aperta costa 130 pixel a chi la conosce a memoria, e su un
+portatile quei pixel sono anteprime in meno. La scelta **resta**, perché
+chiederla a ogni apertura sarebbe una domanda ripetuta ogni giorno.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **654/654** (15 nuovi) · dashboard **21/21**
+in browser · coerenza roadmap · budget rispettati · `npm run staging` verde su
+tutte e otto le suite.
+
 ## ✅ RELEASE 2026.07.27-29 — blocchi di contenuto e «i miei blocchi»
 
 Voce 5 della richiesta di Marco, C2 e C3 del confronto. **Sei su nove.**

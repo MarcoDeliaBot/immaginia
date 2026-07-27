@@ -26,7 +26,7 @@ import { SidebarItem } from "./sidebar-item";
 // - Billing TOLTO (resta nel menu avatar e nella pagina /account)
 // - "Impostazioni account" AGGIUNTO in alto
 // - Feedback + Support spinti IN BASSO (mt-auto)
-export const SidebarRoutes = () => {
+export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
   const { t } = useI18n();
   const checkout = useCheckout();
   const { shouldBlock, isLoading, triggerPaywall } = usePaywall();
@@ -39,6 +39,7 @@ export const SidebarRoutes = () => {
       {/* Passa a Pro: in icon-only diventa una corona (solo se free) */}
       {shouldBlock && !isLoading && (
         <SidebarItem
+          expanded={expanded}
           href={pathname}
           icon={Crown}
           label={t("dash.upgrade")}
@@ -49,30 +50,35 @@ export const SidebarRoutes = () => {
 
       {/* gruppo principale in alto */}
       <SidebarItem
+          expanded={expanded}
         href="/dashboard"
         icon={Home}
         label={t("dash.home")}
         isActive={pathname === "/dashboard"}
       />
       <SidebarItem
+          expanded={expanded}
         href="/video"
         icon={Clapperboard}
         label={t("dash.video")}
         isActive={pathname === "/video"}
       />
       <SidebarItem
+          expanded={expanded}
         href="/board"
         icon={KanbanSquare}
         label={t("board.title")}
         isActive={pathname === "/board"}
       />
       <SidebarItem
+          expanded={expanded}
         href="/reputazione"
         icon={Medal}
         label={t("rep.title")}
         isActive={pathname === "/reputazione"}
       />
       <SidebarItem
+          expanded={expanded}
         href="/account"
         icon={UserCog}
         label={t("account.profile")}
@@ -82,12 +88,14 @@ export const SidebarRoutes = () => {
       {/* Feedback + Support IN BASSO */}
       <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
         <SidebarItem
+          expanded={expanded}
           href={pathname}
           icon={MessageSquareHeart}
           label={t("feedback.title")}
           onClick={() => setFeedbackOpen(true)}
         />
         <SidebarItem
+          expanded={expanded}
           href="/support"
           icon={MessageCircleQuestion}
           label={t("dash.support")}

@@ -14,7 +14,11 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   return ( 
     <div className="min-h-[100dvh] overflow-x-clip bg-muted">
       <Sidebar />
-      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[76px]">
+      {/* Il rientro segue la barra laterale (27/7): la variabile la imposta la
+          barra stessa, cosi' questo resta un componente server e non deve
+          sapere se il pannello e' aperto. Senza, allargandola il contenuto ci
+          finirebbe sotto. */}
+      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,76px)]">
         <Navbar />
         <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:p-8">
           {children}

@@ -1717,4 +1717,13 @@ export const nl: Record<TranslationKey, string> = {
   "blocks.save.empty": "Selecteer eerst iets op het vel.",
   "blocks.mine.none": "Je hebt er nog geen bewaard.",
   "blocks.mine.remove": "Verwijderen",
+  "dash.filter": "Filteren",
+  "dash.filter.clear": "Filters wissen",
+  "dash.filter.none": "Geen filter: je ziet alles.",
+  "dash.filter.kind": "Formaat",
+  "dash.filter.starred": "Alleen favorieten",
+  "dash.filter.folder": "Map",
+  "dash.filter.search": "Zoeken",
+  "dash.sortedBy": "Gesorteerd op: {what}",
+  "dash.rename.hint": "Klik op de titel om hem te hernoemen",
 };
