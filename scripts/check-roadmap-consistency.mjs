@@ -110,7 +110,7 @@ check(
   "il changelog è raggiungibile: pagina, sitemap e link nel footer",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.26-24") &&
+  roadmap.includes("RELEASE 2026.07.26-17") &&
     continua.includes("generatore, critica, email e sesto split") &&
     stato.includes("Generatore di immagini con pagina propria") &&
     publicPage.includes("generatore di immagini ha una pagina tutta sua") &&
@@ -226,7 +226,7 @@ check(
 // ovunque per una ragione precisa: è l'unico modo perché chi legge il changelog
 // sappia che ieri gli abbiamo consegnato una funzione che non poteva aprire.
 check(
-  roadmap.includes("RELEASE 2026.07.26-24") &&
+  roadmap.includes("RELEASE 2026.07.26-19") &&
     roadmap.includes("~~Timbro clone, bacchetta magica e cornici trascinabili in stile Adobe~~") &&
     continua.includes("punto 4 è completo") &&
     stato.includes("Il contenitore prima, la foto dopo") &&
@@ -247,7 +247,7 @@ check(
 // ragione di ieri: è l'unico modo perché chi ha provato lo strumento e non
 // è riuscito a usarlo sappia che il problema era nostro ed è stato risolto.
 check(
-  roadmap.includes("RELEASE 2026.07.26-24") &&
+  roadmap.includes("RELEASE 2026.07.26-20") &&
     continua.includes("RELEASE 2026.07.26-20") &&
     continua.includes("modalita pennello".replace("modalita", "modalit\u00e0")) &&
     stato.includes("Il timbro si usa, finalmente") &&
@@ -273,7 +273,7 @@ check(
 // se un giorno tornasse distruttivo senza che nessuno se ne accorga, questa
 // riga in tre documenti sarebbe una bugia scritta.
 check(
-  roadmap.includes("RELEASE 2026.07.26-24") &&
+  roadmap.includes("RELEASE 2026.07.26-21") &&
     continua.includes("Il ritocco va su un livello suo") &&
     stato.includes("La foto non si tocca piu") &&
     changelog.includes("livello separato che puoi nascondere") &&
@@ -298,7 +298,7 @@ check(
 check(
   claudeMd.includes("Niente stato dentro `buildEditor`") &&
     claudeMd.includes("ruba i clic") &&
-    roadmap.includes("RELEASE 2026.07.26-24") &&
+    roadmap.includes("RELEASE 2026.07.26-23") &&
     continua.includes("Lo stato del tratto viveva in una chiusura che si azzerava"),
   "le trappole del timbro sono scritte dove si leggono prima di ripagarle",
 );
@@ -428,7 +428,7 @@ check(
   "Quest è compressa e i suoi test seguono il flusso nuovo, in entrambi i versi",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.27-32") &&
+  roadmap.includes("RELEASE 2026.07.27-26") &&
     continua.includes("Creative Cockpit, interventi 1 e 2") &&
     stato.includes("La Dashboard suggerisce, non elenca") &&
     publicPage.includes("riprendere l'ultimo progetto") &&
@@ -515,7 +515,7 @@ check(
 // è la stessa bugia che il gate impedisce sulla roadmap pubblica.
 check(
   !/\| \*\*1\*\* \| Ridurre il blocco iniziale[^|]*\| ⬜ \|/.test(roadmap) &&
-    roadmap.includes("RELEASE 2026.07.27-35") &&
+    roadmap.includes("RELEASE 2026.07.27-33") &&
     continua.includes("Cockpit 3, il seguito") &&
     stato.includes("Sei pulsanti al posto di uno") &&
     publicPage.includes("invece del solo pulsante"),
