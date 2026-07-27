@@ -1828,4 +1828,9 @@ export const fr: Record<TranslationKey, string> = {
   "animate.loop.ondeggia": "Flotte",
   "animate.loop.ruota": "Oscille",
   "dash.nav.reputation": "Réputation",
+  "data.down.title": "Le service de donnees ne repond pas pour le moment.",
+  "data.down.body": "Vos creations sont en securite et rien n'est perdu : ce n'est pas a vous de le reparer. Reessayez dans quelques minutes.",
+  "data.failed.title": "Cette requete n'a pas abouti.",
+  "data.failed.body": "C'etait peut-etre la connexion. Reessayer suffit en general.",
+  "data.retry": "Reessayer",
 };

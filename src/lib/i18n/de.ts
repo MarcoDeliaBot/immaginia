@@ -1831,4 +1831,9 @@ export const de: Record<TranslationKey, string> = {
   "animate.loop.ondeggia": "Schwebt",
   "animate.loop.ruota": "Wippt",
   "dash.nav.reputation": "Reputation",
+  "data.down.title": "Der Datendienst antwortet gerade nicht.",
+  "data.down.body": "Deine Projekte sind sicher und nichts ist verloren: das kannst du nicht selbst beheben. Versuche es in ein paar Minuten erneut.",
+  "data.failed.title": "Diese Anfrage ist nicht durchgekommen.",
+  "data.failed.body": "Vielleicht war es die Verbindung. Ein neuer Versuch reicht meist.",
+  "data.retry": "Erneut versuchen",
 };

@@ -1,4 +1,7 @@
 import { Context, Hono } from "hono";
+import { HTTPException } from "hono/http-exception";
+
+import { classifyDbError } from "@/lib/server/db-error";
 import { handle } from "hono/vercel";
 import { AuthConfig, initAuthConfig } from "@hono/auth-js";
 
@@ -69,6 +72,42 @@ const routes = app
   .route("/portfolio", portfolio)
   .route("/admin/smtp", smtp)
   .route("/health", health);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// QUANDO A CADERE E' IL DATABASE, LE ROTTE DEVONO DIRLO (27/7)
+//
+// Il 27 luglio Neon ha superato la quota di trasferimento e ha risposto 402 a
+// OGNI query. Da fuori si vedevano tre scritte identiche e mute: «Impossibile
+// caricare i progetti», «Impossibile caricare i template». Sembravano tre
+// guasti diversi, ed era uno solo.
+//
+// La differenza che questo gestore introduce e' fra «questa richiesta non e'
+// riuscita» e «il servizio dati non c'e'»: la prima si riprova, la seconda no,
+// e dirlo cambia cosa fa la persona davanti allo schermo.
+//
+// ── DUE CASI CHE NON VANNO TOCCATI ──
+// `HTTPException` e' come Hono trasporta i rifiuti VOLUTI — il 401 di chi non
+// ha fatto il login, per esempio. Inghiottirla qui trasformerebbe ogni «non
+// autorizzato» in «errore interno», e il login smetterebbe di funzionare in un
+// modo difficilissimo da capire. Si restituisce la sua risposta, intatta.
+//
+// E il messaggio grezzo non esce MAI: puo' contenere query intere e pezzi della
+// stringa di connessione. Esce una parola di un elenco chiuso.
+// ─────────────────────────────────────────────────────────────────────────────
+app.onError((error, c) => {
+  if (error instanceof HTTPException) return error.getResponse();
+
+  const reason = classifyDbError(error);
+  if (reason !== "sconosciuto") {
+    // 503 e non 500: non e' un difetto del programma, e' una dipendenza che non
+    // risponde. E `Retry-After` lo dice anche alle macchine.
+    c.header("Retry-After", "60");
+    return c.json({ error: "db-unavailable", reason }, 503);
+  }
+
+  console.error("[api] errore non gestito", error);
+  return c.json({ error: "internal" }, 500);
+});
 
 export const GET = handle(app);
 export const POST = handle(app);

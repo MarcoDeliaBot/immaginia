@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader, TriangleAlert } from "lucide-react";
+import { Loader } from "lucide-react";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
@@ -12,6 +12,7 @@ import { useCreateProject } from "@/features/projects/api/use-create-project";
 import { useI18n } from "@/lib/i18n";
 
 import { TemplateCard } from "./template-card";
+import { DataUnavailable } from "./data-unavailable";
 
 export const TemplatesSection = () => {
   const { t } = useI18n();
@@ -23,7 +24,9 @@ export const TemplatesSection = () => {
   const {
     data,
     isLoading,
-    isError
+    isError,
+    error,
+    refetch,
   } = useGetTemplates({ page: "1", limit: "4" });
 
   // Il json non arriva più nella lista template (taglio egress Neon 22/7): lo
@@ -84,12 +87,7 @@ export const TemplatesSection = () => {
         <h3 className="font-semibold text-lg">
           {t("dash.templates")}
         </h3>
-        <div className="flex flex-col gap-y-4 items-center justify-center h-32">
-          <TriangleAlert className="size-6 text-muted-foreground" />
-          <p>
-            {t("dash.templatesLoadFailed")}
-          </p>
-        </div>
+        <DataUnavailable error={error} onRetry={() => void refetch()} />
       </div>
     );
   }

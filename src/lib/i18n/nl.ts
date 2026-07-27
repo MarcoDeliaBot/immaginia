@@ -1831,4 +1831,9 @@ export const nl: Record<TranslationKey, string> = {
   "animate.loop.ondeggia": "Zweeft",
   "animate.loop.ruota": "Wiegt",
   "dash.nav.reputation": "Reputatie",
+  "data.down.title": "De dataservice reageert op dit moment niet.",
+  "data.down.body": "Je projecten zijn veilig en er is niets verloren: dit kun je niet zelf oplossen. Probeer het over een paar minuten opnieuw.",
+  "data.failed.title": "Dit verzoek is niet gelukt.",
+  "data.failed.body": "Het kan de verbinding zijn geweest. Opnieuw proberen is meestal genoeg.",
+  "data.retry": "Opnieuw proberen",
 };

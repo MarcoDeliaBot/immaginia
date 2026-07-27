@@ -5,7 +5,6 @@
 import React, { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { AlertTriangle } from "lucide-react";
 
 import { useGetProjects, ProjectsSort } from "@/features/projects/api/use-get-projects";
 import { useDeleteProject } from "@/features/projects/api/use-delete-project";
@@ -39,6 +38,7 @@ import {
   TabMode,
   projectKind,
 } from "./projects-view";
+import { DataUnavailable } from "./data-unavailable";
 
 interface ProjectsSectionProps {
   search: string;
@@ -75,7 +75,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const renameFolder = useRenameFolder();
   const deleteFolder = useDeleteFolder();
 
-  const { data, status, fetchNextPage, isFetchingNextPage, hasNextPage } =
+  const { data, status, error, refetch, fetchNextPage, isFetchingNextPage, hasNextPage } =
     useGetProjects({
       sort,
       archived: tab === "archived",
@@ -143,10 +143,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">{t("dash.recent")}</h3>
-        <div className="flex flex-col gap-y-4 items-center justify-center h-32">
-          <AlertTriangle className="size-6 text-muted-foreground" />
-          <p className="text-muted-foreground text-sm">{t("dash.loadFailed")}</p>
-        </div>
+        <DataUnavailable error={error} onRetry={() => void refetch()} />
       </div>
     );
   }

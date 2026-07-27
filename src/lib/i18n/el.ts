@@ -1831,4 +1831,9 @@ export const el: Record<TranslationKey, string> = {
   "animate.loop.ondeggia": "Floats",
   "animate.loop.ruota": "Rocks",
   "dash.nav.reputation": "Reputation",
+  "data.down.title": "The data service is not responding right now.",
+  "data.down.body": "Your projects are safe and nothing is lost: this is not something you can fix. Try again in a few minutes.",
+  "data.failed.title": "This request did not go through.",
+  "data.failed.body": "It may have been the connection. Trying again is usually enough.",
+  "data.retry": "Try again",
 };
