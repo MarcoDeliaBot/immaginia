@@ -53,6 +53,7 @@ import {
 
 import { ProjectPagePreview } from "./project-page-preview";
 import { ThumbImg } from "./thumb-img";
+import { CardQuickActions } from "./card-quick-actions";
 
 export interface ProjectItem {
   id: string;
@@ -253,7 +254,9 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         <Button
           size="icon"
           variant="ghost"
-          aria-label="menu"
+          // Era `aria-label="menu"`: inglese fisso su trentadue lingue, e
+          // «menu» da solo non dice menu di che cosa. (27/7)
+          aria-label={t("dash.quick.more")}
           className="size-8 rounded-full bg-white/90 shadow-sm hover:bg-white"
           onClick={(e) => e.stopPropagation()}
         >
@@ -800,12 +803,24 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 </span>
               )}
               <Thumb p={p} />
-              <div className={cn(
-                "absolute top-2 right-2 transition-opacity duration-150",
-                selecting ? "hidden" : "opacity-0 group-hover:opacity-100",
-              )}>
-                <Menu p={p} />
-              </div>
+              {/* Barra rapida (27/7, Cockpit 3 — seguito). Prima qui c'era il
+                  solo `•••`: tutto stava dietro due clic e la lettura di un
+                  menu, e «le azioni importanti non emergono» era la
+                  segnalazione esatta di Marco. In modalità selezione sparisce:
+                  lì il clic serve a spuntare, non ad agire su un progetto. */}
+              {selecting ? (
+                <div className="absolute top-2 right-2 hidden">
+                  <Menu p={p} />
+                </div>
+              ) : (
+                <CardQuickActions
+                  projectId={p.id}
+                  isPublic={p.isPublic}
+                  onDuplicate={props.onDuplicate}
+                  onPublish={props.onPublish}
+                  menu={<Menu p={p} />}
+                />
+              )}
               {/* stella preferiti: sempre visibile se attiva, al hover se no */}
               <button
                 type="button"
@@ -836,8 +851,25 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 <p className="text-xs text-muted-foreground">
                   {p.width} × {p.height} px · {when(p.updatedAt)}
                 </p>
-                {/* dettagli alla Canva: tipo, pagine, cartella */}
+                {/* dettagli alla Canva: stato, tipo, pagine, cartella */}
                 <div className="flex items-center gap-1.5 flex-wrap" data-testid="card-meta">
+                  {/* STATO (27/7, Cockpit 3 — seguito). Marco chiedeva
+                      «Bozza, Pubblico, Programmato, Template». Ne mostro tre:
+                      **«Programmato» non esiste come funzione** — la
+                      pubblicazione programmata non c'è ancora — e un badge che
+                      non può mai comparire è peggio di un badge mancante.
+                      «Pubblico» e «Template» erano già visibili altrove;
+                      «Bozza» mancava, ed è lo stato della maggior parte dei
+                      progetti: senza, la card non diceva mai in che stato fosse
+                      il lavoro, diceva solo quando era eccezionale. */}
+                  {!p.isPublic && !p.isTemplate && (
+                    <span
+                      data-testid="draft-badge"
+                      className="rounded bg-slate-100 px-1.5 py-0.5 text-[13.5px] font-medium text-slate-600"
+                    >
+                      {t("dash.state.draft")}
+                    </span>
+                  )}
                   {projectKind(p.width, p.height) && (
                     <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[13.5px] font-medium">
                       {t(projectKind(p.width, p.height)!)}

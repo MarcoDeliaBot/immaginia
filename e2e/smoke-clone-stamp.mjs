@@ -250,6 +250,25 @@ try {
     "la foto di partenza NON e' stata toccata: il ritocco e' tutto sul livello nuovo",
   );
 
+  // ── LA GOMMA TOGLIE IL RITOCCO, NON LA FOTO (27/7) ──
+  // E' la promessa del ritocco non distruttivo: una gomma che intaccasse
+  // l'originale sarebbe la contraddizione peggiore possibile.
+  await pg.locator('[data-testid="stamp-mode-cancella"]').click();
+  await pg.waitForTimeout(150);
+  const primaGomma = await misuraRitocco();
+  await pennellata(-30);
+  const dopoGomma = await misuraRitocco();
+  check(
+    (dopoGomma.dipinti ?? 0) < (primaGomma.dipinti ?? 0),
+    `la gomma toglie davvero (${primaGomma.dipinti ?? 0} -> ${dopoGomma.dipinti ?? 0} pixel)`,
+  );
+  const fotoIntatta = await pg.evaluate(() => {
+    const img = window.__ed.canvas.getObjects().find((o) => o.type === "image" && !o.retouchOf);
+    return img?.getSrc();
+  });
+  check(fotoIntatta === prima.src, "e la foto sotto resta quella di partenza");
+  await pg.locator('[data-testid="stamp-mode-timbra"]').click();
+
   // ── 4 · IL RITOCCO SOPRAVVIVE AL SALVATAGGIO ──
   // Il livello dipinge su un canvas in memoria; il progetto salvato no. Se la
   // serializzazione non porta via i pixel, il ritocco sparisce alla riapertura

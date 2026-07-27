@@ -55,6 +55,7 @@ import {
   type StampAlignment,
 } from "@/features/editor/utils/clone-stamp";
 import { sheetPointToSourcePixel } from "@/features/editor/utils/editor-wand";
+import { compositeFor, type StampMode } from "@/features/editor/utils/brush-controls";
 import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import {
   findRetouch,
@@ -391,6 +392,7 @@ export const createStampTools = ({
     radius: number,
     hardness: number,
     flow: number,
+    modo: StampMode = "timbra",
   ) => {
     const size = Math.max(2, Math.ceil(radius * 2));
     const chiave = `${size}|${hardness}`;
@@ -416,9 +418,31 @@ export const createStampTools = ({
     pctx.globalCompositeOperation = "source-over";
 
     const alpha = Math.max(0, Math.min(1, flow));
+    // La gomma toglie dal livello di ritocco e basta: la foto sotto non viene
+    // mai toccata. E' la promessa del ritocco non distruttivo, e una gomma che
+    // la violasse sarebbe la contraddizione peggiore possibile.
+    const composizione = compositeFor(modo);
     s.paintCtx.globalAlpha = alpha;
+    s.paintCtx.globalCompositeOperation = composizione;
     s.paintCtx.drawImage(patch, to.x - r, to.y - r);
+    s.paintCtx.globalCompositeOperation = "source-over";
     s.paintCtx.globalAlpha = 1;
+    if (modo === "cancella") {
+      // Il canvas di lettura torna a mostrare la foto originale in quel punto,
+      // o la passata successiva ripescherebbe pixel che l'utente ha appena
+      // cancellato.
+      const naturale = s.source._element ?? s.source._originalElement;
+      if (naturale) {
+        s.readCtx.save();
+        s.readCtx.beginPath();
+        s.readCtx.arc(to.x, to.y, r, 0, Math.PI * 2);
+        s.readCtx.clip();
+        s.readCtx.clearRect(to.x - r, to.y - r, size, size);
+        s.readCtx.drawImage(naturale, 0, 0);
+        s.readCtx.restore();
+      }
+      return;
+    }
     // Lo stesso colpo va anche sul canvas di lettura: la passata successiva deve
     // vedere quella appena fatta, o due passate vicine non si fondono.
     s.readCtx.globalAlpha = alpha;
@@ -573,9 +597,10 @@ export const createStampTools = ({
       pulisciAnteprima();
     },
 
-    beginStamp: (point: { x: number; y: number }): boolean => {
+    beginStamp: (point: { x: number; y: number }, mode: StampMode = "timbra"): boolean => {
       const image = activeImage();
-      if (!image || !S.allineamento.anchor) return false;
+      if (!image) return false;
+      if (mode !== "cancella" && !S.allineamento.anchor) return false;
       const pixel = sheetPointToSourcePixel(image, point);
       if (!pixel) return false;
       if (!apriSessione(image)) return false;
@@ -593,20 +618,25 @@ export const createStampTools = ({
       radius,
       hardness,
       flow,
+      mode = "timbra",
     }: {
       point: { x: number; y: number };
       radius: number;
       hardness: number;
       flow: number;
+      mode?: StampMode;
     }) => {
       const s = S.sessione;
-      if (!s || !S.dipingendo || !S.ultimo || !S.allineamento.offset) return;
+      // La gomma non ha bisogno di una sorgente: toglie dove passa. Pretenderla
+      // costringerebbe a sceglierne una per cancellare, che non ha senso.
+      if (!s || !S.dipingendo || !S.ultimo) return;
+      if (mode !== "cancella" && !S.allineamento.offset) return;
       const pixel = sheetPointToSourcePixel(s.source, point);
       if (!pixel) return;
 
       for (const to of strokePoints(S.ultimo, pixel, radius)) {
-        const from = sourceCenter(S.allineamento, to);
-        if (from) colpo(s, from, to, radius, hardness, flow);
+        const from = sourceCenter(S.allineamento, to) ?? to;
+        colpo(s, from, to, radius, hardness, flow, mode);
       }
       S.ultimo = pixel;
       S.toccato = true;

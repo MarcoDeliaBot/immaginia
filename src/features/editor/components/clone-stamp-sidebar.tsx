@@ -26,7 +26,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { fabric } from "fabric";
-import { Crosshair, Stamp, Trash2, Link2 } from "lucide-react";
+import { Crosshair, Stamp, Trash2, Link2, Eraser, Keyboard } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -34,6 +34,13 @@ import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-hea
 import { SliderField } from "@/features/editor/components/slider-field";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import {
+  brushKeyDirection,
+  hasRealPressure,
+  nextBrushRadius,
+  pressureToFlow,
+  type StampMode,
+} from "@/features/editor/utils/brush-controls";
 
 interface Props {
   editor: Editor | undefined;
@@ -57,6 +64,12 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
   // dopo aver mosso il mouse — cioè proprio mentre si sta guardando il cursore
   // e non il foglio.
   const ultimoPunto = useRef<{ x: number; y: number } | null>(null);
+  const [modo, setModo] = useState<StampMode>("timbra");
+  // In un ref oltre che in stato: i gestori del mouse lo leggono a ogni
+  // movimento, e passare dallo stato li' significherebbe rileggere una chiusura
+  // vecchia — la trappola gia' pagata col timbro.
+  const modoRef = useRef<StampMode>("timbra");
+  modoRef.current = modo;
   const attivo = activeTool === "clone-stamp";
   // Si rilegge a ogni ridisegno: dopo il primo tratto il livello esiste, e i
   // comandi che lo riguardano devono comparire da soli.
@@ -77,11 +90,13 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         return;
       }
 
-      if (!editor.hasStampAnchor()) {
+      // La gomma non pretende una sorgente: toglie dove passa. Chiederla per
+      // cancellare non avrebbe senso.
+      if (modoRef.current !== "cancella" && !editor.hasStampAnchor()) {
         setNota(t("stamp.pickFirst"));
         return;
       }
-      if (!editor.beginStamp(point)) {
+      if (!editor.beginStamp(point, modoRef.current)) {
         setNota(t("wand.foreign"));
         return;
       }
@@ -102,11 +117,17 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         editor.previewStamp(point, radius);
         return;
       }
+      const nativo = event.e as PointerEvent;
+      // Con una penna vera l'intensita' segue la mano. Col mouse — che riporta
+      // 0,5 fisso — non cambia niente: chi non ha una penna non deve accorgersi
+      // che questa funzione esiste.
+      const penna = hasRealPressure(nativo?.pointerType, nativo?.pressure);
       editor.moveStamp({
         point,
         radius,
         hardness: hardness / 100,
-        flow: flow / 100,
+        flow: pressureToFlow(nativo?.pressure ?? 1, flow / 100, penna),
+        mode: modoRef.current,
       });
     },
     [editor, radius, hardness, flow],
@@ -176,6 +197,33 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
     };
   }, [canvas, attivo]);
 
+  // [ e ] cambiano la misura senza staccarsi dal foglio. Sono le scorciatoie di
+  // Photoshop, GIMP, Krita e Procreate: chi ritocca le ha nelle dita, e
+  // inventarne altre due vorrebbe dire chiedergli di disimparare qualcosa.
+  useEffect(() => {
+    if (!attivo) return;
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      // Dentro un campo di testo le parentesi quadre si scrivono, non si usano.
+      if (
+        target &&
+        (["INPUT", "TEXTAREA"].includes(target.tagName) || target.isContentEditable)
+      ) {
+        return;
+      }
+      const verso = brushKeyDirection(event.key);
+      if (!verso) return;
+      event.preventDefault();
+      setRadius((attuale) => {
+        const nuovo = nextBrushRadius(attuale, verso);
+        if (ultimoPunto.current) editorRef.current?.previewStamp(ultimoPunto.current, nuovo);
+        return nuovo;
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [attivo]);
+
   // Raggio cambiato: il tondo si aggiorna subito, dove il puntatore era rimasto.
   useEffect(() => {
     if (!attivo || !ultimoPunto.current) return;
@@ -225,6 +273,38 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
             </span>
           </span>
         </button>
+
+        {/* Timbra o cancella: la gomma NON e' un attrezzo nuovo, e' lo stesso
+            pennello che invece di aggiungere toglie — e toglie solo dal livello
+            di ritocco. */}
+        <div className="grid grid-cols-2 gap-2">
+          {([
+            ["timbra", Stamp, "stamp.mode.stamp"],
+            ["cancella", Eraser, "stamp.mode.erase"],
+          ] as const).map(([valore, Icon, chiave]) => (
+            <button
+              key={valore}
+              type="button"
+              data-testid={`stamp-mode-${valore}`}
+              aria-pressed={modo === valore}
+              onClick={() => setModo(valore)}
+              className={cn(
+                "flex items-center gap-2 rounded-xl border p-2.5 text-left text-[14px] transition",
+                modo === valore
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-slate-200 hover:bg-slate-50",
+              )}
+            >
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              {t(chiave)}
+            </button>
+          ))}
+        </div>
+        {modo === "cancella" && (
+          <p className="-mt-1 text-[13.5px] leading-6 text-slate-500">
+            {t("stamp.mode.erase.hint")}
+          </p>
+        )}
 
         <label className="flex items-start gap-3 rounded-xl border border-slate-200 p-3">
           <input
@@ -283,6 +363,14 @@ export const CloneStampSidebar = ({ editor, activeTool, onChangeActiveTool }: Pr
         <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
           <Stamp className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
           {t("stamp.undo")}
+        </p>
+        <p className="flex items-start gap-2 rounded-xl bg-slate-50 p-3 text-[13.5px] leading-6 text-slate-600">
+          <Keyboard className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>
+            {t("stamp.keys")}
+            <br />
+            {t("stamp.pen")}
+          </span>
         </p>
 
         {ritocco.presente && (

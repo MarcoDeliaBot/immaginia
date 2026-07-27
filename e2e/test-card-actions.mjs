@@ -1,0 +1,202 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// BARRA RAPIDA E STATO SULLA CARD (27/7, Cockpit intervento 3 — seguito).
+//
+// La segnalazione di Marco era: «le azioni importanti non emergono». Un test
+// che controlla solo che i pulsanti ESISTANO nel DOM non risponde a quella
+// segnalazione: un pulsante montato ma invisibile, o coperto, o che apre la
+// cosa sbagliata, passerebbe. Quindi qui si verifica:
+//
+// · che la barra sia **nascosta a riposo e visibile al passaggio del mouse**
+//   (è tutto il punto: se fosse sempre visibile sarebbe rumore su ogni card);
+// · che sia raggiungibile **da tastiera**, perché un'azione che esiste solo per
+//   chi ha un mouse è un'azione che manca a qualcuno;
+// · che «Modifica» e «Ridimensiona» portino a **URL diverse** — quest'ultima
+//   col pannello del formato: due pulsanti che fanno la stessa cosa sono un
+//   pulsante di troppo, e non darebbero errore;
+// · che il clic su un'azione **non apra anche il progetto** (la card intera è
+//   cliccabile: senza `stopPropagation` duplicare porterebbe via dalla pagina);
+// · che lo stato «Bozza» ci sia sui privati e **non** sui pubblici.
+//
+// Uso: app in ascolto su :3000, poi `node e2e/test-card-actions.mjs`.
+// ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+
+const BASE = process.env.BASE_URL || "http://localhost:3000";
+const url = `${BASE}/dev/dashboard-preview`;
+
+const failures = [];
+let total = 0;
+const check = (condition, message) => {
+  total += 1;
+  console.log(condition ? "  OK" : "  FAIL", message);
+  if (!condition) failures.push(message);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+await context.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+  } catch {}
+});
+const page = await context.newPage();
+
+const load = async () => {
+  await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page
+    .locator('[data-testid="dashboard-preview-root"][data-hydrated="true"]')
+    .waitFor({ state: "attached", timeout: 40_000 });
+  await page
+    .locator('[data-testid="projects-view"]')
+    .waitFor({ state: "visible", timeout: 30_000 });
+};
+
+try {
+  await load();
+  const cards = page.locator('[data-testid="project-card"]');
+  const first = cards.first();
+  await first.waitFor({ state: "visible", timeout: 20_000 });
+
+  // ── 1. Nascosta a riposo, visibile al passaggio del mouse ────────────────
+  console.log("\n── la barra compare quando serve");
+  const bar = first.locator('[data-testid="card-quick-actions"]');
+  check((await bar.count()) === 1, "ogni card ha la sua barra rapida");
+  const restingOpacity = await bar.evaluate((node) => getComputedStyle(node).opacity);
+  check(
+    restingOpacity === "0",
+    `a riposo la barra è invisibile (opacity ${restingOpacity})`,
+  );
+
+  await first.hover();
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(
+        document.querySelector(
+          '[data-testid="project-card"] [data-testid="card-quick-actions"]',
+        ),
+      ).opacity === "1",
+    undefined,
+    { timeout: 5_000 },
+  );
+  check(true, "al passaggio del mouse diventa visibile");
+
+  // ── 2. Le azioni chieste ci sono ─────────────────────────────────────────
+  console.log("\n── le azioni che Marco ha elencato");
+  for (const action of ["quick-edit", "quick-resize", "quick-duplicate", "quick-share"]) {
+    check(
+      (await first.locator(`[data-testid="${action}"]`).count()) === 1,
+      `«${action}» è nella barra`,
+    );
+  }
+  check(
+    (await first.locator('[data-testid="card-quick-actions"] button[aria-label]').count()) >= 4,
+    "ogni icona ha un nome leggibile da uno screen reader",
+  );
+
+  // ── 3. Raggiungibile da tastiera ─────────────────────────────────────────
+  console.log("\n── tastiera");
+  await page.mouse.move(0, 0);
+  await first.locator('[data-testid="quick-edit"]').focus();
+  const focusedOpacity = await bar.evaluate((node) => getComputedStyle(node).opacity);
+  check(
+    focusedOpacity === "1",
+    `col Tab la barra si mostra senza mouse (opacity ${focusedOpacity})`,
+  );
+
+  // ── 4. Modifica e Ridimensiona portano a due posti diversi ───────────────
+  console.log("\n── dove portano davvero");
+  await first.hover();
+  await first.locator('[data-testid="quick-edit"]').click();
+  await page.waitForURL("**/editor/**", { timeout: 30_000 });
+  const editUrl = new URL(page.url());
+  check(
+    editUrl.pathname.startsWith("/editor/") && !editUrl.search,
+    `«Modifica» apre l'editor sul progetto (${editUrl.pathname}${editUrl.search})`,
+  );
+
+  await load();
+  const firstAgain = page.locator('[data-testid="project-card"]').first();
+  await firstAgain.hover();
+  await firstAgain.locator('[data-testid="quick-resize"]').click();
+  await page.waitForURL("**/editor/**", { timeout: 30_000 });
+  const resizeUrl = new URL(page.url());
+  check(
+    resizeUrl.searchParams.get("strumento") === "settings",
+    `«Ridimensiona» apre il pannello del formato (${resizeUrl.search})`,
+  );
+  check(
+    resizeUrl.pathname === editUrl.pathname && resizeUrl.search !== "",
+    "stesso progetto, pannello diverso: non sono due pulsanti uguali",
+  );
+
+  // ── 5. Un'azione rapida NON deve aprire anche il progetto ────────────────
+  console.log("\n── il clic non attraversa la card");
+  await load();
+  const before = await page.locator('[data-testid="project-card"]').count();
+  const target = page.locator('[data-testid="project-card"]').first();
+  await target.hover();
+  await target.locator('[data-testid="quick-duplicate"]').click();
+  await page.waitForTimeout(900);
+  check(
+    !page.url().includes("/editor/"),
+    `duplicare resta sulla Dashboard (${new URL(page.url()).pathname})`,
+  );
+  const after = await page.locator('[data-testid="project-card"]').count();
+  check(after === before + 1, `il duplicato compare nell'elenco (${before} → ${after})`);
+
+  // ── 6. Lo stato del lavoro sulla card ────────────────────────────────────
+  console.log("\n── stato: Bozza / Pubblico");
+  await load();
+  const drafts = await page.locator('[data-testid="draft-badge"]').count();
+  check(drafts > 0, `i progetti privati dicono «Bozza» (${drafts})`);
+  const publicCards = page.locator('[data-testid="project-card"]', {
+    has: page.locator('[data-testid="public-badge"]'),
+  });
+  const publicCount = await publicCards.count();
+  if (publicCount > 0) {
+    check(
+      (await publicCards.first().locator('[data-testid="draft-badge"]').count()) === 0,
+      "un progetto pubblico non è anche una bozza",
+    );
+    // Su un pubblico compare «Anteprima», che su un privato non avrebbe dove
+    // portare: `/d/<id>` esiste solo per i progetti pubblicati.
+    await publicCards.first().hover();
+    check(
+      (await publicCards.first().locator('[data-testid="quick-preview"]').count()) === 1,
+      "solo il progetto pubblico offre «Anteprima»",
+    );
+  } else {
+    check(false, "l'anteprima di sviluppo non ha progetti pubblici da verificare");
+  }
+
+  // ── 7. «+ Crea» sempre visibile nella barra laterale ─────────────────────
+  console.log("\n── «+ Crea» nella barra laterale");
+  check(
+    (await page.locator('[data-testid="sidebar-create"]').count()) === 1,
+    "«Crea» è nella barra laterale, quindi raggiungibile da ogni pagina",
+  );
+
+  // ── 8. Niente micro-testo ────────────────────────────────────────────────
+  console.log("\n── leggibilità");
+  const smallest = await page.evaluate(() => {
+    const nodes = Array.from(
+      document.querySelectorAll('[data-testid="card-meta"] span'),
+    ).filter((node) => (node.textContent || "").trim().length > 0);
+    return nodes.length
+      ? Math.min(...nodes.map((node) => parseFloat(getComputedStyle(node).fontSize)))
+      : 99;
+  });
+  check(smallest >= 13, `nessun badge sotto i 13px (minimo ${smallest}px)`);
+} catch (error) {
+  check(false, `eccezione: ${error?.message || error}`);
+}
+
+await browser.close();
+console.log(`\n═══ ${total - failures.length}/${total} verifiche superate ═══`);
+if (failures.length) {
+  console.log("FALLITE:", failures.join(" | "));
+  process.exit(1);
+}

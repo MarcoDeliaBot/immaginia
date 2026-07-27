@@ -601,12 +601,14 @@ export interface Editor {
   setRetouchOpacity: (value: number) => void;
   clearRetouch: () => boolean;
   endStampSession: () => void;
-  beginStamp: (point: { x: number; y: number }) => boolean;
+  beginStamp: (point: { x: number; y: number }, mode?: "timbra" | "cancella") => boolean;
   moveStamp: (opts: {
     point: { x: number; y: number };
     radius: number;
     hardness: number;
     flow: number;
+    /** «cancella» toglie dal livello di ritocco, senza toccare la foto. */
+    mode?: "timbra" | "cancella";
   }) => void;
   endStamp: () => boolean;
   // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──

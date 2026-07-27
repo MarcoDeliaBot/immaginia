@@ -9,6 +9,7 @@ import {
   Medal,
   MessageCircleQuestion,
   MessageSquareHeart,
+  Plus,
   UserCog,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -48,7 +49,22 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
         />
       )}
 
-      {/* gruppo principale in alto */}
+      {/* «+ Crea» SEMPRE VISIBILE (27/7, Cockpit 3 — punto 7 di Marco).
+          Da qualunque pagina — Bacheca, Reputazione, Studio Video, Supporto —
+          si poteva cominciare un progetto nuovo solo tornando prima alla
+          schermata iniziale. L'azione che il prodotto esiste per fare era
+          l'unica che chiedeva un passaggio in mezzo.
+          Porta ai tre percorsi del Cockpit invece di creare al volo: creare
+          subito un foglio bianco 1080×1080 sarebbe una scelta presa al posto di
+          chi clicca, e la testata quei tre percorsi li mostra già. */}
+      <SidebarItem
+        expanded={expanded}
+        href="/dashboard"
+        icon={Plus}
+        label={t("dash.newProject")}
+        accent
+        testId="sidebar-create"
+      />
       <SidebarItem
           expanded={expanded}
         href="/dashboard"

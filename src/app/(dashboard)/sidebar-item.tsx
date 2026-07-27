@@ -15,6 +15,8 @@ interface SidebarItemProps {
   expanded?: boolean;
   /** Un numero da mostrare accanto alla voce. Zero e assente non si mostrano. */
   badge?: number;
+  /** Aggancio per i test, quando la voce va trovata per ruolo e non per nome. */
+  testId?: string;
 };
 
 // Sidebar dashboard SOLO ICONE (Marco 19/7): quadrato con l'icona centrata
@@ -28,11 +30,13 @@ export const SidebarItem = ({
   accent,
   expanded,
   badge,
+  testId,
 }: SidebarItemProps) => {
   return (
     <Link
       href={href}
       onClick={onClick}
+      data-testid={testId}
       title={label}
       aria-label={label}
       className={cn(

@@ -46,6 +46,11 @@ const SUITES = [
   // primario apra QUEL progetto, che i tre percorsi esistano, e il caso che
   // rompe ogni testata «riprendi» — un utente che non ha ancora progetti.
   "test:e2e:cockpit",
+  // Barra rapida sulle card (27/7): verifica che sia nascosta a riposo e
+  // visibile al passaggio del mouse — «le azioni importanti non emergono» non
+  // si risolve montando pulsanti invisibili — e che Modifica e Ridimensiona
+  // portino a due posti diversi.
+  "test:e2e:card-actions",
   // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
   // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
   "test:seo",
