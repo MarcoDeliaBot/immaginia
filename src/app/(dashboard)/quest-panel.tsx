@@ -138,34 +138,38 @@ export const QuestPanel = () => {
   return (
     <section
       data-testid="quest-panel"
-      className="overflow-hidden rounded-2xl border border-violet-200 bg-white shadow-sm"
+      // GRADIENTE (27/7, riferimento approvato): nella riga finale sta accanto
+      // al Controllo qualita', che e' bianco. Due schede bianche affiancate si
+      // leggono come una sola cosa divisa in due; il colore le separa e da' a
+      // Quest il peso che il riferimento le assegna — compatta, ma non spenta.
+      className="overflow-hidden rounded-2xl bg-gradient-to-br from-violet-700 via-violet-600 to-fuchsia-600 text-white shadow-sm"
     >
       {/* ── La scheda compatta: quello che si vede sempre ──────────────────── */}
       <div
         data-testid="quest-compact"
         className="flex flex-wrap items-center gap-4 p-5 sm:gap-6"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-violet-100 text-violet-600">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 text-white">
           <Sparkles className="size-5" />
         </span>
 
         <div className="min-w-[180px] flex-1">
-          <p className="text-[16px] font-bold text-slate-900">
+          <p className="text-[16px] font-bold text-white">
             {t("quest.title")} —{" "}
-            <span className="text-violet-700">
+            <span className="text-amber-200">
               {t(quest.level.name as TranslationKey)}
             </span>
           </p>
-          <p className="mt-0.5 text-[14px] tabular-nums text-slate-600">
+          <p className="mt-0.5 text-[14px] tabular-nums text-violet-100">
             {t("quest.compact.summary", {
               xp: quest.xp,
               trophies: trophies.length,
               total: quest.achievements.length,
             })}
           </p>
-          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-black/25">
             <div
-              className="h-full rounded-full bg-violet-500 transition-all"
+              className="h-full rounded-full bg-amber-300 transition-all"
               style={{ width: `${nextLevelProgress}%` }}
             />
           </div>
@@ -176,7 +180,7 @@ export const QuestPanel = () => {
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="h-11 shrink-0 rounded-xl border border-slate-200 px-5 text-[15px] font-semibold text-slate-700 transition hover:bg-slate-50"
+          className="h-11 shrink-0 rounded-xl bg-white px-5 text-[15px] font-semibold text-violet-700 transition hover:bg-violet-50"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>
@@ -184,7 +188,7 @@ export const QuestPanel = () => {
 
       {/* ── Tutto il resto, invariato, dietro un clic ──────────────────────── */}
       {!open ? null : (
-      <div data-testid="quest-details" className="border-t border-slate-200 bg-gradient-to-br from-violet-950 via-violet-800 to-fuchsia-700 text-white">
+      <div data-testid="quest-details" className="border-t border-white/20 bg-black/15 text-white">
       <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <div className="flex items-center gap-3">
