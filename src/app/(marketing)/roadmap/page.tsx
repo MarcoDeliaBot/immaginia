@@ -267,6 +267,10 @@ const active = [
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
 const planned = [
   {
+    title: "Livelli magici: lo sfondo ricostruito senza fantasmi",
+    text: "Quando separi un soggetto dal suo sfondo, lo sfondo ricostruito puo' ancora conservare la sagoma di cio' che hai tolto \u2014 un\u2019ombra della forma, al posto del fondo pulito. Uno sfondo non sa cosa gli sta davanti, e deve essere continuo come se il soggetto non ci fosse mai stato. In arrivo: ricostruzione che parte dal vuoto invece che dal soggetto, e che sa attraversare anche i buchi grandi.",
+  },
+  {
     title: "Creative Cockpit: la Dashboard riprogettata",
     text: "La schermata iniziale non deve mostrare tutto quello che hai fatto: deve suggerirti la cosa migliore da fare adesso. In arrivo: «riprendi da dove avevi lasciato» con l'ultimo progetto in evidenza, tre percorsi chiari per cominciare (AI, template, foglio vuoto), una sezione «da completare» che ti dice cosa manca, e una barra comandi con Ctrl+K che non cerca soltanto ma esegue.",
   },

@@ -8,6 +8,59 @@
 
 ---
 
+## 🔴 RICHIESTA 27/7 — lo sfondo ricostruito conserva il fantasma del soggetto
+
+Marco, provando i Livelli Magici su una foto di Giove:
+
+> «Quando viene ricostruito un livello, il livello deve essere coerente con la
+> parte di **sotto**, non con la parte di **sopra**. Se sotto naturalmente è
+> nero, quindi c'è uno sfondo, l'intelligenza artificiale che ricrea l'immagine
+> inferiore deve tenere conto che un fondo non può tenere conto della parte
+> superiore, quindi deve essere pulito.»
+
+Nella sua schermata il livello «Sfondo (ricostruito)» **conserva la sagoma del
+pianeta**: si vede il cerchio, più scuro, con dentro le bande orizzontali di
+Giove. Intorno c'è cielo nero uniforme, che è ciò con cui il buco andava
+riempito.
+
+Uno sfondo, per definizione, non sa cosa gli sta davanti. Se conserva la forma
+di ciò che è stato tolto, non è uno sfondo: è il soggetto sbiadito.
+
+### La diagnosi, che non è «l'AI sbaglia»
+
+Il motore è `inpaintMasked` (`src/lib/inpaint.ts`): ricostruzione **per
+diffusione** (Gauss-Seidel), i pixel del bordo invadono il buco. Nessuna rete
+neurale — ed è una scelta giusta, perché è gratis, istantanea e non manda niente
+fuori dal browser. Su buchi piccoli e sfondi piatti funziona bene, ed è il caso
+per cui era stata scritta (gomma magica, tratti di pennello).
+
+Qui il caso è un altro: **il soggetto occupa quasi tutto il fotogramma**. Due
+cause, entrambe strutturali:
+
+1. **La diffusione parte dai pixel del soggetto.** L'area mascherata non viene
+   svuotata prima: resta seminata con Giove, e il bordo deve «riconquistarla»
+   passata dopo passata. Al centro di un buco grande non ci arriva mai.
+2. **Le passate sono un numero fisso** (96), non proporzionale al buco. Su
+   un'area grande sono troppo poche per costruzione, qualunque immagine sia.
+
+### Le tre strade, in ordine di costo
+
+| | Cosa | Costo | Cosa risolve |
+|---|---|---|---|
+| **1** | **Svuotare la maschera prima di diffondere** — riempirla col colore medio del bordo invece di lasciarci il soggetto | poche righe | Toglie il fantasma. Da solo basta sugli sfondi uniformi, che è il caso di questa foto |
+| **2** | **Diffusione multi-risoluzione** — rimpicciolire, diffondere, ingrandire, rifinire | mezza giornata | Fa attraversare buchi grandi a costo basso: è il modo standard di far propagare una diffusione su distanze lunghe |
+| **3** | **MI-GAN onnx in-browser** (MIT), già registrata come V2 dell'inpainting | 2-3 gg | Ricostruisce anche le texture (muri, erba, folla), non solo i fondi lisci |
+
+**1 e 2 insieme risolvono la segnalazione di Marco** e non aggiungono nessuna
+dipendenza. La 3 resta la V2, e si innesta dietro la stessa firma.
+
+### Come si verifica che sia risolta
+
+Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
+soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
+deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
+essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
 ## ✅ RELEASE 2026.07.27-36 — la Dashboard desktop riallineata al riferimento
 
 Marco ha mandato lo stato online, il riferimento desktop approvato e il
