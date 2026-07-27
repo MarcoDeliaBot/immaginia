@@ -30,7 +30,11 @@ import {
   Play,
   Plus,
   RotateCw,
+  Redo2,
+  Save,
   Scissors,
+  Type,
+  Undo2,
   Trash2,
   Volume2,
   VolumeX,
@@ -43,6 +47,24 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { cueAt, normalizeCues, type SubtitleCue } from "@/lib/subtitles";
 import { SubtitlesPanel } from "./subtitles-panel";
+import {
+  clamp01,
+  newTextOverlay,
+  type TextOverlay,
+} from "@/features/video/types";
+import { bakeOverlaysPng, drawOverlays, measureWith } from "@/features/video/renderer";
+import { hitTest, layoutText, overlayVisibleAt } from "@/features/video/text-layout";
+import {
+  canRedo as histCanRedo,
+  canUndo as histCanUndo,
+  initHistory,
+  pushHistory,
+  redo as histRedo,
+  undo as histUndo,
+  type HistoryState,
+} from "@/features/video/history";
+import { VideoTextPanel } from "@/features/video/text-panel";
+import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
 type FF = any;
 
@@ -205,6 +227,21 @@ export default function VideoStudioPage() {
   const [asrBusy, setAsrBusy] = useState(false);
   const [asrStatus, setAsrStatus] = useState<string | null>(null);
 
+  // ── TESTI SOVRIMPRESSI (28/7) ──
+  // Non sono piu' un campo della clip con tre posizioni: sono OGGETTI con una
+  // coordinata libera, un tempo proprio e uno stile proprio. Vedi
+  // `features/video/types.ts` per il perche' del cambio di modello.
+  const [overlays, setOverlays] = useState<TextOverlay[]>([]);
+  const [selTextId, setSelTextId] = useState<string | null>(null);
+  const [history, setHistory] = useState<HistoryState | null>(null);
+  const [saveState, setSaveState] = useState<"idle" | "saved" | "error">("idle");
+  const overlaysRef = useRef<TextOverlay[]>([]);
+  overlaysRef.current = overlays;
+  const selTextRef = useRef<string | null>(null);
+  selTextRef.current = selTextId;
+  /** Trascinamento in corso: scostamento fra il punto preso e l'ancora. */
+  const dragRef = useRef<{ id: string; dx: number; dy: number } | null>(null);
+
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const musicRef = useRef<HTMLAudioElement | null>(null);
   const ffRef = useRef<FF | null>(null);
@@ -221,6 +258,7 @@ export default function VideoStudioPage() {
   const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
   const res = RES.find((r) => r.id === resId) ?? RES[0];
   const sel = clips.find((c) => c.id === selId) ?? null;
+  const selText = overlays.find((o) => o.id === selTextId) ?? null;
 
   useEffect(() => {
     setHydrated(true);
@@ -259,6 +297,104 @@ export default function VideoStudioPage() {
     return null;
   };
 
+  // ── SELEZIONE E TRASCINAMENTO DEI TESTI (28/7) ──────────────────────────────
+  // Il riquadro si disegna sul canvas invece che con un livello HTML sopra:
+  // l'anteprima e' scalata (`object-contain`) e un riquadro in HTML andrebbe
+  // riallineato a ogni cambio di formato o di dimensione della finestra — cioe'
+  // due geometrie da tenere d'accordo, che e' il modo in cui si diventa
+  // imprecisi. Disegnandolo nelle stesse coordinate del testo, per costruzione
+  // sta dove sta il testo.
+  const drawSelectionBox = (
+    ctx: CanvasRenderingContext2D,
+    W: number,
+    H: number,
+    time: number,
+  ) => {
+    const id = selTextRef.current;
+    if (!id) return;
+    const o = overlaysRef.current.find((x) => x.id === id);
+    if (!o || !overlayVisibleAt(o, time)) return;
+    const l = layoutText(o, W, H, time, measureWith(ctx));
+    const pad = Math.max(6, l.fontPx * 0.25);
+    ctx.save();
+    ctx.setLineDash([Math.max(6, W / 160), Math.max(5, W / 200)]);
+    ctx.lineWidth = Math.max(2, W / 480);
+    ctx.strokeStyle = "rgba(124,58,237,0.95)";
+    ctx.strokeRect(
+      l.box.x - pad,
+      l.box.y - pad,
+      Math.max(l.box.width, l.fontPx) + pad * 2,
+      l.box.height + pad * 2,
+    );
+    ctx.restore();
+  };
+
+  /** Dal punto del mouse alle coordinate del FOTOGRAMMA (non del riquadro). */
+  const pointerToFrame = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const r = canvas.getBoundingClientRect();
+    // `object-contain`: il canvas puo' avere bande ai lati o sopra/sotto. Senza
+    // tenerne conto, il testo "salterebbe" appena si prende col mouse.
+    const scala = Math.min(r.width / canvas.width, r.height / canvas.height);
+    const dispW = canvas.width * scala;
+    const dispH = canvas.height * scala;
+    const offX = (r.width - dispW) / 2;
+    const offY = (r.height - dispH) / 2;
+    const px = (e.clientX - r.left - offX) / scala;
+    const py = (e.clientY - r.top - offY) / scala;
+    return { px, py, W: canvas.width, H: canvas.height };
+  };
+
+  const onCanvasPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const p = pointerToFrame(e);
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!p || !ctx) return;
+    const measure = measureWith(ctx);
+    // Dal testo piu' in alto nella pila verso il basso: se due si sovrappongono
+    // si prende quello che si vede, non quello nascosto sotto.
+    const visibili = overlaysRef.current.filter((o) => overlayVisibleAt(o, curRef.current));
+    for (let i = visibili.length - 1; i >= 0; i--) {
+      const o = visibili[i];
+      const l = layoutText(o, p.W, p.H, curRef.current, measure);
+      if (hitTest(l, p.W, p.H, p.px, p.py)) {
+        setSelTextId(o.id);
+        selTextRef.current = o.id;
+        dragRef.current = {
+          id: o.id,
+          dx: o.x - p.px / p.W,
+          dy: o.y - p.py / p.H,
+        };
+        canvas?.setPointerCapture(e.pointerId);
+        drawFrame(curRef.current);
+        return;
+      }
+    }
+    // Clic nel vuoto: deseleziona. Un riquadro che resta acceso su un testo che
+    // non si sta piu' modificando confonde su cosa faranno i comandi.
+    setSelTextId(null);
+    selTextRef.current = null;
+    drawFrame(curRef.current);
+  };
+
+  const onCanvasPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const d = dragRef.current;
+    if (!d) return;
+    const p = pointerToFrame(e);
+    if (!p) return;
+    const x = clamp01(p.px / p.W + d.dx);
+    const y = clamp01(p.py / p.H + d.dy);
+    // `coalesce`: tutto il gesto resta UN solo annulla (vedi history.ts).
+    patchText(d.id, { x, y }, true);
+  };
+
+  const onCanvasPointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!dragRef.current) return;
+    dragRef.current = null;
+    canvasRef.current?.releasePointerCapture?.(e.pointerId);
+  };
+
   const drawFrame = (time: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -267,7 +403,15 @@ export default function VideoStudioPage() {
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     const at = locate(time);
-    if (!at) return;
+    if (!at) {
+      // Senza clip si usciva subito, e i testi non venivano disegnati: si
+      // poteva aggiungere un titolo e non vederlo finche' non si importava un
+      // filmato. Un testo su fondo nero e' un fotogramma legittimo — ed e'
+      // anche il modo piu' rapido di provare la posizione prima di montare.
+      drawOverlays(ctx, overlaysRef.current, canvas.width, canvas.height, time, playingRef.current);
+      drawSelectionBox(ctx, canvas.width, canvas.height, time);
+      return;
+    }
     const el = getMedia(at.clip);
     // dissolvenza dal nero: alpha in entrata/uscita della clip
     let fadeAlpha = 1;
@@ -314,6 +458,13 @@ export default function VideoStudioPage() {
         drawCaption(ctx, canvas.width, canvas.height, cue.text, "bottom");
         ctx.globalAlpha = 1;
       }
+      // TESTI LIBERI: disegnati dal renderer CONDIVISO, lo stesso che
+      // l'esportazione usa per cuocerli nel file. Non sono soggetti alla
+      // dissolvenza della clip: hanno un tempo proprio, che puo' attraversare
+      // piu' clip — e' il senso di averli tolti dalla clip.
+      ctx.globalAlpha = 1;
+      drawOverlays(ctx, overlaysRef.current, canvas.width, canvas.height, time, playingRef.current);
+      drawSelectionBox(ctx, canvas.width, canvas.height, time);
     };
     if (at.clip.kind === "image") {
       const img = el as HTMLImageElement;
@@ -494,6 +645,127 @@ export default function VideoStudioPage() {
       setClips((prev) => [...prev, clip]);
       setSelId(clip.id);
     }
+  };
+
+  // ── AZIONI SUI TESTI + CRONOLOGIA ───────────────────────────────────────────
+  // La cronologia lavora sul DOCUMENTO serializzabile, non sull'interfaccia: uno
+  // stato e' una fotografia completa, quindi ripristinarlo non puo' lasciare
+  // l'editor a meta'. Le clip non ci entrano ancora — tengono un `File` in
+  // memoria — ed e' scritto qui perche' e' un limite, non una dimenticanza.
+  const docOf = (ov: TextOverlay[]) => ({
+    version: 1 as const,
+    id: "corrente",
+    name: "video",
+    format: "16:9" as const,
+    clips: [],
+    overlays: ov,
+    music: null,
+    updatedAt: 0,
+  });
+
+  const commit = (next: TextOverlay[], coalesceKey?: string) => {
+    // Lo stato PRECEDENTE va letto prima di toccare il riferimento: leggendolo
+    // dopo, la cronologia nasceva gia' uguale al nuovo stato e il primo passo
+    // spariva — «Annulla» restava spento dopo la prima azione. Trovato dalla
+    // prova in browser, non dal typecheck: e' esattamente la classe di difetto
+    // per cui CLAUDE.md pretende una verifica che prema il pulsante.
+    const prima = overlaysRef.current;
+    setOverlays(next);
+    overlaysRef.current = next;
+    setHistory((h) => pushHistory(h ?? initHistory(docOf(prima)), docOf(next), coalesceKey));
+    drawFrame(curRef.current);
+  };
+
+  const patchText = (id: string, patch: Partial<TextOverlay>, coalesce = false) => {
+    // La chiave identifica il GESTO: trascinare (x,y) e muovere lo slider del
+    // corpo sono due gesti diversi e non devono fondersi fra loro.
+    const chiave = coalesce ? `${id}:${Object.keys(patch).sort().join(",")}` : undefined;
+    commit(
+      overlaysRef.current.map((o) => (o.id === id ? { ...o, ...patch } : o)),
+      chiave,
+    );
+  };
+
+  const addText = () => {
+    // Nasce dove si sta guardando, e dura tre secondi da li': un testo che
+    // compare a tempo zero mentre il playhead e' a meta' sembrerebbe non
+    // essere stato creato affatto.
+    const start = Math.max(0, curRef.current);
+    const o = newTextOverlay({
+      text: t("video.textDefault"),
+      start,
+      end: start + 3,
+    });
+    commit([...overlaysRef.current, o]);
+    setSelTextId(o.id);
+    selTextRef.current = o.id;
+  };
+
+  const deleteText = (id: string) => {
+    commit(overlaysRef.current.filter((o) => o.id !== id));
+    setSelTextId(null);
+    selTextRef.current = null;
+  };
+
+  // ── SALVATAGGIO E RIAPERTURA ────────────────────────────────────────────────
+  // Salva i TESTI, non ancora i filmati: le clip tengono un `File` in memoria e
+  // non sono serializzabili finche' i byte non passano da IndexedDB (il modulo
+  // c'e', `features/video/project-storage.ts`, ma il cablaggio delle clip e' il
+  // prossimo passo). Dire «salvato» salvando meta' sarebbe peggio che non
+  // salvare: qui si salva cio' che si dichiara di salvare.
+  const saveProject = () => {
+    const ok = saveProjectDoc({
+      ...docOf(overlaysRef.current),
+      name: "video",
+    });
+    setSaveState(ok ? "saved" : "error");
+    if (ok) window.setTimeout(() => setSaveState("idle"), 2500);
+  };
+
+  // Il fotogramma si ridisegna quando cambiano i testi o la selezione: senza,
+  // spostare uno slider aggiornerebbe il modello e non l'immagine, che e'
+  // esattamente il tipo di controllo «decorativo» da evitare.
+  useEffect(() => {
+    if (!canvasRef.current) return;
+    if (playingRef.current) return; // in riproduzione ci pensa il rAF
+    drawFrame(curRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [overlays, selTextId, resId]);
+
+  useEffect(() => {
+    const doc = loadProjectDoc();
+    if (doc?.overlays?.length) {
+      setOverlays(doc.overlays);
+      overlaysRef.current = doc.overlays;
+      setHistory(initHistory(docOf(doc.overlays)));
+    }
+    // Il disegno avviene dopo: al montaggio il canvas c'e' ma i media no.
+  }, []);
+
+  const doUndo = () => {
+    if (!history) return;
+    const r = histUndo(history);
+    if (!r) return;
+    setHistory(r.state);
+    const ov = r.project.overlays ?? [];
+    setOverlays(ov);
+    overlaysRef.current = ov;
+    if (!ov.some((o) => o.id === selTextRef.current)) {
+      setSelTextId(null);
+      selTextRef.current = null;
+    }
+    drawFrame(curRef.current);
+  };
+
+  const doRedo = () => {
+    if (!history) return;
+    const r = histRedo(history);
+    if (!r) return;
+    setHistory(r.state);
+    const ov = r.project.overlays ?? [];
+    setOverlays(ov);
+    overlaysRef.current = ov;
+    drawFrame(curRef.current);
   };
 
   const updateClip = (id: string, patch: Partial<Clip>) => {
@@ -806,6 +1078,66 @@ export default function VideoStudioPage() {
         }
       }
 
+      // ── TESTI LIBERI IMPRESSI NELL'IMMAGINE (28/7) ──
+      // Il PNG e' generato da `bakeOverlaysPng`, che chiama lo STESSO
+      // `drawOverlays` dell'anteprima: la posizione, il corpo, il contorno e
+      // l'allineamento non possono divergere, perche' non c'e' un secondo
+      // codice di disegno da tenere allineato a mano.
+      //
+      // Il PNG e' a piena risoluzione e il testo e' gia' al suo posto dentro
+      // l'immagine: a ffmpeg resta un `overlay=0:0`, senza calcoli di
+      // coordinate che sarebbero l'occasione per sbagliare.
+      //
+      // LIMITE DICHIARATO: la cottura avviene a meta' della vita del testo,
+      // cioe' a regime. L'animazione di ingresso/uscita si vede in anteprima ma
+      // NON nel file esportato: servirebbe un fotogramma per ogni istante.
+      // E' scritto qui e nella documentazione invece di essere scoperto
+      // guardando l'export.
+      const textPngs: string[] = [];
+      const daCuocere = overlaysRef.current
+        .filter((o) => o.text.trim() && o.end > o.start)
+        .slice(0, 40);
+      if (daCuocere.length) {
+        try {
+          setBusy(t("video.subs"));
+          setProgress(0);
+          const args: string[] = ["-i", baseName];
+          const filters: string[] = [];
+          let label = "[0:v]";
+          for (let i = 0; i < daCuocere.length; i++) {
+            const o = daCuocere[i];
+            const istante = (o.start + o.end) / 2;
+            const png = await bakeOverlaysPng([o], res.w, res.h, istante);
+            if (!png) continue;
+            const pngName = `txt${i}.png`;
+            await ff.writeFile(pngName, png);
+            textPngs.push(pngName);
+            args.push("-i", pngName);
+            const out = `[x${i}]`;
+            filters.push(
+              `${label}[${textPngs.length}:v]overlay=0:0:enable='between(t,` +
+                `${o.start.toFixed(2)},${o.end.toFixed(2)})'${out}`,
+            );
+            label = out;
+          }
+          if (filters.length) {
+            await ff
+              .exec([
+                ...args,
+                "-filter_complex", filters.join(";"),
+                "-map", label, "-map", "0:a?",
+                "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "copy", "-shortest",
+                "movie_t.mp4",
+              ])
+              .catch(() => {});
+            if (await segExists(ff, "movie_t.mp4")) baseName = "movie_t.mp4";
+            else setError(t("video.subsBurnFailed"));
+          }
+        } catch {
+          setError(t("video.subsBurnFailed"));
+        }
+      }
+
       // musica di sottofondo: mix con l'audio del montaggio (fallback: senza musica)
       let finalName = baseName;
       let musicName = "";
@@ -1041,13 +1373,87 @@ export default function VideoStudioPage() {
                 width={res.w}
                 height={res.h}
                 data-testid="video-canvas"
-                className="h-full w-full object-contain"
+                onPointerDown={onCanvasPointerDown}
+                onPointerMove={onCanvasPointerMove}
+                onPointerUp={onCanvasPointerUp}
+                onPointerCancel={onCanvasPointerUp}
+                // `touch-none`: senza, su un telefono il trascinamento del testo
+                // farebbe scorrere la pagina invece di spostare il testo.
+                className="h-full w-full touch-none object-contain"
+                style={{ cursor: overlays.length ? "grab" : "default" }}
               />
-              {!clips.length && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
+              {!clips.length && !overlays.length && (
+                // `pointer-events-none`: questo strato copre il canvas, e senza
+                // lasciava passare i clic soltanto dove non c'era. Un testo
+                // aggiunto prima di importare un filmato non si poteva
+                // afferrare — il difetto sembrava del trascinamento, era di un
+                // <div> invisibile davanti.
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-400">
                   <Clapperboard className="size-10" />
                   <p className="text-[14px]">{t("video.empty")}</p>
                 </div>
+              )}
+            </div>
+
+            {/* ── Testi, cronologia e salvataggio (28/7) ── */}
+            <div className="mt-3 flex min-w-0 flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                data-testid="video-add-text"
+                onClick={addText}
+                className="h-11 gap-2 text-[14px]"
+              >
+                <Type className="size-4" />
+                {t("video.addText")}
+              </Button>
+              <Button
+                size="icon"
+                variant="outline"
+                data-testid="video-undo"
+                aria-label={t("video.undo")}
+                title={t("video.undo")}
+                disabled={!history || !histCanUndo(history)}
+                onClick={doUndo}
+                className="h-11 w-11"
+              >
+                <Undo2 className="size-4" />
+              </Button>
+              <Button
+                size="icon"
+                variant="outline"
+                data-testid="video-redo"
+                aria-label={t("video.redo")}
+                title={t("video.redo")}
+                disabled={!history || !histCanRedo(history)}
+                onClick={doRedo}
+                className="h-11 w-11"
+              >
+                <Redo2 className="size-4" />
+              </Button>
+              <Button
+                variant="outline"
+                data-testid="video-save"
+                onClick={saveProject}
+                className="h-11 gap-2 text-[14px]"
+              >
+                <Save className="size-4" />
+                {t("video.saveProject")}
+              </Button>
+              {saveState === "saved" && (
+                <span
+                  data-testid="video-save-state"
+                  className="text-[13px] font-medium text-emerald-600"
+                >
+                  {t("video.saved")}
+                </span>
+              )}
+              {saveState === "error" && (
+                <span
+                  data-testid="video-save-state"
+                  className="text-[13px] font-medium text-destructive"
+                >
+                  {t("video.saveFailed")}
+                </span>
               )}
             </div>
 
@@ -1201,6 +1607,19 @@ export default function VideoStudioPage() {
                 </label>
               )}
             </div>
+
+            {/* ── TESTO SELEZIONATO (28/7) ──
+                Il pannello compare solo quando c'e' un testo selezionato: un
+                pannello sempre presente ma disabilitato occupa spazio per non
+                dire niente. */}
+            {selText && (
+              <VideoTextPanel
+                overlay={selText}
+                duration={totalDur}
+                onChange={(patch, coalesce) => patchText(selText.id, patch, coalesce)}
+                onDelete={() => deleteText(selText.id)}
+              />
+            )}
 
             {/* ── SOTTOTITOLI TEMPORIZZATI ── */}
             <SubtitlesPanel

@@ -8,6 +8,122 @@
 
 ---
 
+## 🟡 STUDIO VIDEO 28/7 — le fondamenta rifatte, e cosa resta da fare
+
+Richiesta di Marco: rifacimento sostanziale di `/video`, che «sembra
+un'applicazione esterna incollata al sito» e «un prototipo separato».
+**Questo blocco chiude le fondamenta (P0 sui testi). NON chiude la richiesta:
+sotto c'è l'elenco esatto di cosa manca.**
+
+### Diagnosi — il difetto non era grafico
+
+Lo Studio Video era **un solo componente da 1.531 righe** (`app/video/page.tsx`),
+fuori dall'architettura `features/` del resto del prodotto. Tre difetti
+strutturali, non di aspetto:
+
+1. **Il testo non era un oggetto.** Era un campo della clip, `caption`, con
+   `captionPos: "top" | "center" | "bottom"`. Non esisteva alcun posto dove
+   scrivere una coordinata: la segnalazione «non posso mettere il testo in
+   basso» **non era correggibile nell'interfaccia**, andava cambiato il modello.
+2. **Il progetto non si poteva salvare.** Le clip tenevano un `File` in
+   memoria, che non è serializzabile. Bastava ricaricare per perdere tutto: è
+   la ragione per cui sembrava una demo — lo era.
+3. **Nessuna cronologia.** Ogni azione era definitiva.
+
+In più: colori cablati (`#F6F4FF`, `#7C3AED`) invece dei token del tema — uno
+dei motivi per cui la pagina non sembrava parte di Immaginia.
+
+### Analisi dei repository — letto il codice, non i README
+
+- **`opencut-app/opencut`** (MIT, 79k★): **7.027 righe in 65 file, e ZERO file
+  che contengano «timeline» o «renderer»**. È boilerplate shadcn/ui più uno stub
+  di API; il README dichiara la riscrittura in corso e rimanda a classic.
+  **Niente da riusare oggi**, vale come riferimento di architettura futura.
+- **`opencut-app/opencut-classic`** (MIT, archiviato): 91.428 righe. È qui che
+  sta la lezione utile, e l'ho **reimplementata**, non copiata: la posizione
+  **non appartiene al tipo dell'elemento** (`timeline/types.ts`), vive in un
+  insieme di parametri uniforme (`params/registry.ts` →
+  `transform.positionX/Y`), che pannello proprietà, renderer ed export leggono
+  dallo **stesso** posto. La parità preview/export non è una promessa scritta
+  nei commenti: è una conseguenza di avere un solo posto che decide.
+- **`Ekaanth/OpenCut-AI`** (MIT): 109.140 righe. Verificato **nel codice** quali
+  funzioni esistono: trascrizione (96 file), filler-words (30), keyframe (54)
+  sono reali; scene-detection (3), chroma key (4), ducking (5), speed-ramp (4)
+  sono sottili. **Rimozione delle pause: 0 file. Reframing automatico: 0 file.
+  Copilot AI: 0 file** — dichiarate e non implementate. E l'AI gira su
+  **microservizi Python** (`services/ai-backend`, `clip-service`,
+  `face-service`), non nel browser: incompatibile con la scelta privacy-first e
+  a costo zero di Immaginia senza un backend nuovo.
+- **`ArcReel/ArcReel`** (**AGPL-3.0**, Python): non è un editor browser, è una
+  pipeline di generazione. Trattato in **clean-room**: nessuna riga copiata,
+  nessuna dipendenza. Valutazione nel report a Marco.
+
+### Cosa è stato fatto, e verificato
+
+Nuovo modulo `src/features/video/`:
+
+- **`types.ts`** — modello serializzabile. Il testo è un **oggetto** con
+  coordinate **normalizzate** (frazioni del fotogramma): è così che la posizione
+  sopravvive al cambio di formato senza alcuna conversione.
+- **`text-layout.ts`** — calcolo **puro** di dove finisce ogni riga. Separato dal
+  disegno per una ragione precisa: finché il calcolo vive dentro una funzione
+  che tocca `<canvas>`, la parità preview/export non è dimostrabile e l'unica
+  verifica possibile è «le due immagini sembrano uguali».
+- **`renderer.ts`** — **un solo** codice di disegno. L'anteprima lo chiama a
+  ogni fotogramma, l'export lo chiama per cuocere i testi nel filmato.
+- **`history.ts`** — annulla/ripeti sul documento, con **chiave di gesto**.
+- **`project-storage.ts`** — IndexedDB per gli asset, `localStorage` per il
+  documento.
+- **`text-panel.tsx`** — pannello proprietà con i componenti e i token del
+  design system, e 28 chiavi i18n in **tutti e 32** i dizionari.
+
+**Tre difetti veri trovati dalla prova in browser**, non dal typecheck:
+
+1. La cronologia si inizializzava DOPO aver aggiornato il riferimento: il primo
+   stato coincideva col nuovo e «Annulla» restava spento dopo la prima azione.
+2. L'accorpamento fondeva il trascinamento **dentro l'azione precedente**:
+   annullare cancellava il testo invece di riportarlo indietro. Rimedio: la
+   fusione vale solo fra stati dello **stesso** gesto.
+3. Con una dissolvenza in ingresso, all'istante esatto di comparsa l'opacità
+   vale zero: si aggiungeva un titolo sotto il playhead e **non si vedeva**,
+   quindi non lo si poteva nemmeno afferrare. A pausa ferma il testo si disegna
+   a regime; l'animazione torna in riproduzione e in export.
+
+E due difetti di contorno: lo strato dello stato vuoto (`absolute inset-0`)
+intercettava i clic sul canvas, e senza clip il fotogramma usciva prima di
+disegnare i testi.
+
+**Verifica:** 25 controlli unitari nuovi (808/808 in totale), `tsc` ed ESLint
+puliti, e `e2e/test-video-text.mjs` **17/17 in browser** — aggiunta, coordinata
+vera, trascinamento in fondo (y=0,940), un solo annulla, ripeti, salvataggio,
+**ricaricamento con la stessa posizione**, i pixel che cambiano davvero
+cambiando testo e colore, nessun errore in console. In CI dentro
+`test:e2e:core`.
+
+### Cosa NON è stato fatto — elenco onesto
+
+Il rifacimento chiesto da Marco è molto più ampio di questo blocco. Restano:
+
+- **Timeline multi-traccia** (oggi le clip sono una sequenza lineare): tracce
+  separate per video/audio/testo, drag-and-drop, ripple delete, blocco traccia,
+  zoom temporale, waveform.
+- **I testi non sono ancora sulla timeline**: hanno un tempo (da/a) ma non una
+  barra da trascinare.
+- **Persistenza delle CLIP**: il modulo IndexedDB c'è ma è cablato solo per il
+  documento. Oggi si salvano i testi, non i filmati — ed è dichiarato
+  nell'interfaccia invece di far credere il contrario.
+- **Transizioni, effetti video, animazioni degli elementi, regolazioni colore,
+  velocità, crop, keyframe**: non fatti.
+- **Animazione dei testi nell'export**: la cottura avviene a regime, quindi
+  ingresso/uscita si vedono in anteprima ma non nel file. Limite dichiarato nel
+  codice.
+- **Funzioni AI (P2)**: non toccate. Prima P0 e P1, come chiesto.
+- **Riprogettazione completa dell'interfaccia** (barra strumenti laterale,
+  pannelli, layout): fatta solo la parte legata ai testi. I colori cablati nel
+  resto della pagina sono ancora lì.
+
+---
+
 ## 🔧 CORREZIONE 27/7 — diciannove prove che nessuno eseguiva, e il fantasma di Giove
 
 Blocco nato da una rilettura integrale del repository. Nessuna funzione nuova:

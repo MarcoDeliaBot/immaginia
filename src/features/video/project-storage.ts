@@ -1,0 +1,147 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// SALVARE E RIAPRIRE UN PROGETTO VIDEO (28/7).
+//
+// ── IL PROBLEMA CHE RISOLVE ──
+// Prima le clip tenevano un `File` in memoria. Un `File` non si serializza:
+// bastava ricaricare la pagina per perdere il montaggio, e "salva progetto"
+// non poteva esistere. Era la ragione per cui lo Studio Video sembrava una
+// demo — perché, di fatto, lo era.
+//
+// ── PERCHÉ IndexedDB E NON IL DATABASE ──
+// I filmati pesano decine o centinaia di megabyte. Mandarli su Postgres è
+// esattamente ciò che il 27/7 ha esaurito la quota di trasferimento di Neon
+// (vedi `scripts/db-egress-audit.mjs`, che esiste per quello). E mandarli su
+// R2 a ogni modifica costerebbe un caricamento completo per ogni prova.
+// I byte restano sul computer di chi lavora — coerente con la scelta
+// privacy-first del resto dell'editor, dove i modelli AI girano nel browser e
+// nessun file esce.
+//
+// Il DOCUMENTO invece è piccolo (JSON): sta in `localStorage`, così l'ultimo
+// progetto si riapre da solo. Gli asset stanno in IndexedDB, indicizzati per
+// `assetId` — il documento contiene solo quel riferimento.
+//
+// ── IL LIMITE, DETTO SUBITO ──
+// Un progetto salvato così vive su QUEL browser. Non segue l'utente su un
+// altro computer. È un limite reale e voluto per ora: il passo successivo è
+// caricare gli asset su R2 (già configurato in produzione) e tenere il
+// documento nel database, che è un lavoro a sé.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import type { VideoProject } from "./types";
+
+const DB_NAME = "immaginia-video";
+const DB_VERSION = 1;
+const STORE_ASSETS = "assets";
+const DOC_KEY = "immaginia.video.project";
+
+const openDb = (): Promise<IDBDatabase> =>
+  new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined") {
+      reject(new Error("IndexedDB non disponibile"));
+      return;
+    }
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_ASSETS)) {
+        db.createObjectStore(STORE_ASSETS);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error ?? new Error("IndexedDB non apribile"));
+  });
+
+const tx = async <T>(
+  mode: IDBTransactionMode,
+  fn: (store: IDBObjectStore) => IDBRequest<T>,
+): Promise<T> => {
+  const db = await openDb();
+  return new Promise<T>((resolve, reject) => {
+    const t = db.transaction(STORE_ASSETS, mode);
+    const req = fn(t.objectStore(STORE_ASSETS));
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error ?? new Error("operazione fallita"));
+    t.oncomplete = () => db.close();
+  });
+};
+
+/** Mette un file nel deposito e torna la chiave con cui ritrovarlo. */
+export const putAsset = async (assetId: string, file: Blob): Promise<void> => {
+  await tx("readwrite", (s) => s.put(file, assetId));
+};
+
+export const getAsset = async (assetId: string): Promise<Blob | null> => {
+  try {
+    const b = await tx<Blob | undefined>("readonly", (s) => s.get(assetId));
+    return b ?? null;
+  } catch {
+    return null;
+  }
+};
+
+export const deleteAsset = async (assetId: string): Promise<void> => {
+  try {
+    await tx("readwrite", (s) => s.delete(assetId));
+  } catch {
+    /* un asset che non si cancella non deve impedire di lavorare */
+  }
+};
+
+/**
+ * Toglie dal deposito gli asset che nessuna clip usa più.
+ *
+ * Senza questo, ogni file importato e poi rimosso resterebbe su disco per
+ * sempre: dopo qualche prova il browser comincia a rifiutare le scritture, e
+ * il messaggio che dà non fa capire il perché.
+ */
+export const pruneAssets = async (project: VideoProject): Promise<void> => {
+  try {
+    const usati = new Set<string>(project.clips.map((c) => c.assetId));
+    if (project.music) usati.add(project.music.assetId);
+    const chiavi = await tx<IDBValidKey[]>("readonly", (s) => s.getAllKeys());
+    for (const k of chiavi) {
+      if (typeof k === "string" && !usati.has(k)) await deleteAsset(k);
+    }
+  } catch {
+    /* la pulizia è un'ottimizzazione, non deve poter rompere il salvataggio */
+  }
+};
+
+/** Salva il documento. Piccolo: solo metadati e testi. */
+export const saveProjectDoc = (project: VideoProject): boolean => {
+  try {
+    if (typeof localStorage === "undefined") return false;
+    localStorage.setItem(
+      DOC_KEY,
+      JSON.stringify({ ...project, updatedAt: Date.now() }),
+    );
+    return true;
+  } catch {
+    // Quota piena o modalità privata: si dice, non si finge che sia andata.
+    return false;
+  }
+};
+
+export const loadProjectDoc = (): VideoProject | null => {
+  try {
+    if (typeof localStorage === "undefined") return null;
+    const raw = localStorage.getItem(DOC_KEY);
+    if (!raw) return null;
+    const doc = JSON.parse(raw) as VideoProject;
+    // Un documento di una versione futura non si apre a metà: meglio ricominciare
+    // che mostrare un progetto con pezzi mancanti e non dirlo.
+    if (!doc || doc.version !== 1 || !Array.isArray(doc.clips)) return null;
+    if (!Array.isArray(doc.overlays)) doc.overlays = [];
+    return doc;
+  } catch {
+    return null;
+  }
+};
+
+export const clearProjectDoc = (): void => {
+  try {
+    localStorage.removeItem(DOC_KEY);
+  } catch {
+    /* niente da fare, e non è un errore da mostrare */
+  }
+};
