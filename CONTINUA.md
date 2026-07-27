@@ -8,6 +8,58 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-31 — «Da completare»: cosa manca, detto prima
+
+Prima parte dell'intervento 4 del Cockpit, che era la voce 2 della richiesta.
+
+È l'opposto di una notifica. Una notifica dice «è successo qualcosa»; questa
+dice **«manca qualcosa, ed ecco cosa»**. Chi apre la Dashboard non ricorda di
+avere tre bozze senza nome di due settimane fa: gliele deve dire lo schermo.
+
+### Le tre regole che rendono utile un elenco del genere
+
+**Solo cose vere, mai supposizioni.** «Forse volevi pubblicarlo» è fastidioso e
+si impara a ignorarlo. «Questo è pubblico e non ha la versione verticale» è un
+fatto, e si agisce.
+
+**Ognuna con la sua azione.** «Mostrameli» restringe l'elenco a quei progetti.
+Un avviso che dice cosa manca senza offrire il modo di rimediare fa fare il
+doppio del lavoro: leggere, e poi andarseli a cercare.
+
+**Silenzio quando non c'è niente da dire.** Se non c'è nulla, la sezione non
+compare affatto. Un pannello che trova sempre qualcosa da segnalare diventa
+rumore in una settimana, e da quel momento non lo guarda più nessuno — nemmeno
+quando avrebbe ragione.
+
+### Le quattro cose che guarda, e in che ordine
+
+Prima quello che **gli altri vedono già** — un progetto pubblico incompleto è
+online adesso — poi quello che riguarda solo chi lavora:
+
+1. pubblicati senza versione verticale (sul telefono si vedono tagliati);
+2. pubblicati senza anteprima (nella galleria sembrano vuoti);
+3. progetti che si chiamano ancora «Senza titolo»;
+4. bozze ferme da due settimane.
+
+**Quattordici giorni e non tre**: un progetto lasciato lì tre giorni è normale,
+non è un problema. Segnalarlo troppo presto trasforma l'elenco in un rimprovero,
+e a un rimprovero quotidiano si smette di guardare.
+
+Le regole stanno in `project-health.ts`, pure e con diciotto test — fra cui
+quello che verifica il silenzio, e quello che verifica che una bozza senza nome
+**e** ferma produca una riga sola invece di due.
+
+### Cosa resta dell'intervento 4
+
+Pacchetti campagna multi-formato, controllo qualità con punteggio e barra Ctrl+K
+restano nella coda, alle voci 2, 3 e 4. Sono tre lavori distinti, non tre
+dettagli di questo.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **672/672** (18 nuovi) · coerenza roadmap ·
+budget rispettati · `npm run staging` verde su tutte e otto le suite.
+
 ## ✅ RELEASE 2026.07.27-30 — Cockpit, intervento 3: due menu al posto di dieci pulsanti
 
 Voce 1 della richiesta di Marco. **Sette su nove.**

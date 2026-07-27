@@ -1726,4 +1726,10 @@ export const nl: Record<TranslationKey, string> = {
   "dash.filter.search": "Zoeken",
   "dash.sortedBy": "Gesorteerd op: {what}",
   "dash.rename.hint": "Klik op de titel om hem te hernoemen",
+  "todo.title": "Af te maken",
+  "todo.unnamed": "{n} projecten heten nog «Zonder titel»",
+  "todo.noVertical": "{n} gepubliceerd zonder verticale versie: op de telefoon ogen ze bijgesneden",
+  "todo.stale": "{n} concepten al twee weken onaangeroerd",
+  "todo.noThumb": "{n} gepubliceerd zonder voorbeeld: in de galerij lijken ze leeg",
+  "todo.show": "Laat ze zien",
 };

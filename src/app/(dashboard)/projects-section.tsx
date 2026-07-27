@@ -32,6 +32,7 @@ import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/hooks/use-confirm";
 
+import { TodoSection } from "@/app/(dashboard)/todo-section";
 import {
   ProjectsView,
   ViewMode,
@@ -57,6 +58,9 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   );
 
   const [sort, setSort] = useState<ProjectsSort>("recent");
+  // Sta qui, con gli altri: piu' in basso finirebbe dopo un `return` anticipato
+  // e React vieta di chiamare un hook in modo condizionato — il build si rompe.
+  const [soloIds, setSoloIds] = useState<string[] | null>(null);
   const [tab, setTab] = useState<TabMode>("active");
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);
@@ -164,14 +168,33 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const byKind = kindFilter
     ? enriched.filter((p) => projectKind(p.width, p.height) === kindFilter)
     : enriched;
-  const items = q
+  const cercati = q
     ? byKind.filter((p) => p.name.toLowerCase().includes(q))
     : byKind;
+  // «Mostrameli» di «Da completare» (27/7): l'elenco si restringe a quei
+  // progetti. E' un filtro come gli altri, e come gli altri va tolto — per
+  // questo la sezione resta visibile e la si spegne cliccando di nuovo.
+  const items = soloIds
+    ? cercati.filter((p) => soloIds.includes(p.id))
+    : cercati;
 
   return (
     <div className="space-y-4">
       <ConfirmDialog />
       <ConfirmFolderDialog />
+      {/* Cosa manca, detto prima che se ne accorga qualcun altro (27/7).
+          Se non c'e' niente da dire la sezione non compare affatto: e'
+          l'assenza il segnale piu' forte. */}
+      <TodoSection
+        progetti={enriched}
+        onShow={(ids) =>
+          setSoloIds((prima) =>
+            prima && prima.length === ids.length && prima.every((x, i) => x === ids[i])
+              ? null
+              : ids,
+          )
+        }
+      />
       <ProjectsView
         items={items}
         loading={status === "pending"}

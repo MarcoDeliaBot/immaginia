@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-30";
+const ROADMAP_VERSION = "2026.07.27-31";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-31
+  "Una sezione «Da completare» che dice cosa manca davvero: pubblicati senza versione verticale, progetti ancora chiamati «Senza titolo», bozze ferme da due settimane. Ogni riga ha il suo «Mostrameli»",
+  "Se non c\u2019e\u2019 niente da completare, la sezione non compare affatto",
   // Release 2026.07.27-30
   "I filtri della Dashboard stanno in due menu — Filtra e Ordina — invece che in dieci controlli in fila. Il pulsante dice sempre quanti filtri sono attivi e quali",
   "Anteprime dei progetti piu\u2019 grandi: riconosci il lavoro guardandolo, invece di dover leggere il titolo",
@@ -201,7 +204,6 @@ const autonomous = [
   // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
   // né dati maturati nel tempo. Le prime due voci sono state consegnate nella
   // release 26 e sono passate in `delivered`: quello che resta è il seguito.
-  "Una sezione «da completare» che dice cosa manca: un progetto pubblico senza la versione Storia, tre progetti senza titolo, un numero di telefono troppo vicino al bordo",
   // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
   // quali e' open source: si guardano, non si copiano).
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:

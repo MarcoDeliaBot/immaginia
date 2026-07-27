@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-31",
+    date: "2026-07-27",
+    title: "«Da completare»: la Dashboard ti dice cosa manca",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Una sezione «Da completare» che dice cosa manca davvero: progetti pubblicati senza versione verticale, che sul telefono si vedono tagliati; progetti che si chiamano ancora «Senza titolo»; bozze ferme da due settimane. Ogni riga ha il suo «Mostrameli».",
+      },
+      {
+        kind: "migliorato",
+        text: "Se non c'e' niente da completare, la sezione non compare affatto: l'assenza e' il segnale che e' tutto a posto.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-30",
     date: "2026-07-27",
     title: "Dashboard: due menu al posto di dieci pulsanti",

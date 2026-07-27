@@ -1726,4 +1726,10 @@ export const bg: Record<TranslationKey, string> = {
   "dash.filter.search": "Search",
   "dash.sortedBy": "Sorted by: {what}",
   "dash.rename.hint": "Click the title to rename it",
+  "todo.title": "To finish",
+  "todo.unnamed": "{n} projects still called «Untitled»",
+  "todo.noVertical": "{n} published without a vertical version: on the phone they show up cropped",
+  "todo.stale": "{n} drafts untouched for two weeks",
+  "todo.noThumb": "{n} published without a preview: in the gallery they look empty",
+  "todo.show": "Show them",
 };

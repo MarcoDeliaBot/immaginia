@@ -1723,4 +1723,10 @@ export const fr: Record<TranslationKey, string> = {
   "dash.filter.search": "Recherche",
   "dash.sortedBy": "Triés par : {what}",
   "dash.rename.hint": "Cliquez sur le titre pour le renommer",
+  "todo.title": "À terminer",
+  "todo.unnamed": "{n} projets s'appellent encore « Sans titre »",
+  "todo.noVertical": "{n} publiés sans version verticale : sur le téléphone ils apparaissent coupés",
+  "todo.stale": "{n} brouillons en attente depuis deux semaines",
+  "todo.noThumb": "{n} publiés sans aperçu : dans la galerie ils semblent vides",
+  "todo.show": "Montre-les-moi",
 };
