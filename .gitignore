@@ -56,3 +56,4 @@ public/models/studioludens/birefnet-lite-512/onnx/
 public/models/onnx-community/BiRefNet_lite/onnx/
 # Whisper tiny (sottotitoli, 26/7): ~41 MB di pesi ONNX.
 public/models/Xenova/whisper-tiny/onnx/
+.env*

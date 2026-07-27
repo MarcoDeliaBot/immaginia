@@ -48,13 +48,13 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
   return (
     <section
       data-testid="quality-panel"
-      className="rounded-2xl border border-slate-200 bg-white p-6"
+      className="flex flex-col rounded-[20px] border border-slate-200 bg-white p-5"
     >
-      <h2 className="text-[20px] font-bold text-slate-900">{t("quality.title")}</h2>
+      <h2 className="text-[21px] font-bold text-slate-900">{t("quality.title")}</h2>
 
-      <div className="mt-5 flex flex-col gap-6 sm:flex-row sm:items-start">
+      <div className="mt-3.5 flex flex-1 flex-col gap-4 sm:flex-row sm:items-start">
         <div className="flex shrink-0 items-center gap-4">
-          <div className="relative size-[86px]">
+          <div className="relative size-[84px]">
             <svg viewBox="0 0 80 80" className="size-full -rotate-90" aria-hidden="true">
               <circle cx="40" cy="40" r="34" fill="none" stroke="#EEF0F5" strokeWidth="9" />
               <circle
@@ -69,11 +69,11 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
               />
             </svg>
             <span className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-[22px] font-extrabold leading-none text-slate-900">
+              <span className="text-[27px] font-extrabold leading-none text-slate-900">
                 {report.score ?? "—"}
               </span>
               {report.score !== null && (
-                <span className="text-[11px] font-semibold text-slate-400">/100</span>
+                <span className="text-[12px] font-semibold text-slate-400">/100</span>
               )}
             </span>
           </div>
@@ -90,13 +90,13 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
           </div>
         </div>
 
-        <ul data-testid="quality-checks" className="min-w-0 flex-1 space-y-2">
+        <ul data-testid="quality-checks" className="min-w-0 flex-1 space-y-[5px]">
           {report.checks.map((check) => (
             <li
               key={check.id}
               data-testid={`quality-check-${check.id}`}
               data-state={check.state}
-              className="flex items-center justify-between gap-3 text-[14.5px]"
+              className="flex items-center justify-between gap-3 text-[13.5px]"
             >
               <span className={check.state === "nd" ? "text-slate-400" : "text-slate-700"}>
                 {t(QUALITY_LABEL_KEY[check.id] as TranslationKey)}
@@ -111,10 +111,10 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
                 />
               )}
               {check.state === "nd" && (
-                <Clock3
-                  className="size-5 shrink-0 text-slate-300"
-                  aria-label={t("quality.nd")}
-                />
+                <span className="flex shrink-0 items-center gap-1 text-[12px] font-medium text-slate-400">
+                  {t("quality.nv")}
+                  <Clock3 className="size-4" aria-hidden="true" />
+                </span>
               )}
             </li>
           ))}
@@ -124,7 +124,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
       {/* Dichiarato dentro il widget, non in una nota di rilascio: chi guarda
           un punteggio deve sapere che cosa NON è stato guardato. */}
       {nd > 0 && (
-        <p data-testid="quality-nd-note" className="mt-4 text-[13.5px] leading-5 text-slate-500">
+        <p data-testid="quality-nd-note" className="mt-auto pt-3 text-[12px] leading-[1.4] text-slate-500">
           {t("quality.ndNote", { n: String(nd) })}
         </p>
       )}
@@ -132,7 +132,7 @@ export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
       <Link
         href="/attivita"
         data-testid="quality-open"
-        className="mt-4 inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+        className="mt-3 inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
       >
         {t("quality.open")}
         <ArrowRight className="size-4" aria-hidden="true" />

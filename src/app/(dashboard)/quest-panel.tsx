@@ -144,28 +144,35 @@ export const QuestPanel = () => {
       // Quest il peso che il riferimento le assegna — compatta, ma non spenta.
       className="overflow-hidden rounded-2xl bg-gradient-to-br from-violet-700 via-violet-600 to-fuchsia-600 text-white shadow-sm"
     >
-      {/* ── La scheda compatta: quello che si vede sempre ──────────────────── */}
+      {/* CARD VERA, non una barra (27/7, correttivo di Marco).
+          Era una striscia alta un centinaio di pixel con «291 XP · 1 traguardi
+          su 2» scritto di fianco: le informazioni c'erano tutte e non se ne
+          leggeva nessuna. Il riferimento le vuole **strutturate** — titolo e XP
+          sulla prima riga, livello e barra sulla seconda, tre statistiche sulla
+          terza, azione in fondo. Resta compatta (circa 200px) e resta
+          comprimibile: «non dominare la pagina» non voleva dire «sparire». */}
       <div
         data-testid="quest-compact"
-        className="flex flex-wrap items-center gap-4 p-5 sm:gap-6"
+        className="flex min-h-[196px] flex-col gap-3 p-5"
       >
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/15 text-white">
-          <Sparkles className="size-5" />
-        </span>
-
-        <div className="min-w-[180px] flex-1">
-          <p className="text-[16px] font-bold text-white">
-            {t("quest.title")} —{" "}
-            <span className="text-amber-200">
-              {t(quest.level.name as TranslationKey)}
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-white/15 text-white">
+              <Sparkles className="size-5" />
             </span>
+            <p className="text-[17px] font-bold text-white">{t("quest.title")}</p>
+          </div>
+          <p className="shrink-0 text-[20px] font-extrabold tabular-nums text-amber-200">
+            {quest.xp} XP
           </p>
-          <p className="mt-0.5 text-[14px] tabular-nums text-violet-100">
-            {t("quest.compact.summary", {
-              xp: quest.xp,
-              trophies: trophies.length,
-              total: quest.achievements.length,
-            })}
+        </div>
+
+        <div>
+          <p className="text-[13px] font-medium uppercase tracking-wide text-violet-200">
+            {t("quest.level")}
+          </p>
+          <p className="text-[19px] font-bold text-white">
+            {t(quest.level.name as TranslationKey)}
           </p>
           <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-black/25">
             <div
@@ -175,12 +182,43 @@ export const QuestPanel = () => {
           </div>
         </div>
 
+        {/* Le tre statistiche del riferimento, affiancate e con l'etichetta
+            sopra il numero: un numero senza nome non si legge, si indovina. */}
+        <div className="grid grid-cols-3 gap-3">
+          {[
+            {
+              k: "quest.stat.next",
+              v: quest.next
+                ? `${quest.next.progress}/${quest.next.target}`
+                : "—",
+            },
+            {
+              k: "quest.stat.missions",
+              v: `${trophies.length}/${quest.achievements.length}`,
+            },
+            {
+              k: "quest.stat.streak",
+              v: String(quest.paths.filter((path) => path.achieved > 0).length),
+            },
+          ].map((stat) => (
+            <div
+              key={stat.k}
+              className="rounded-[11px] border border-white/15 bg-black/15 px-3 py-2"
+            >
+              <p className="truncate text-[11.5px] font-medium text-violet-200">
+                {t(stat.k as TranslationKey)}
+              </p>
+              <p className="text-[16px] font-bold tabular-nums text-white">{stat.v}</p>
+            </div>
+          ))}
+        </div>
+
         <button
           type="button"
           data-testid="quest-toggle"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
-          className="h-11 shrink-0 rounded-xl bg-white px-5 text-[15px] font-semibold text-violet-700 transition hover:bg-violet-50"
+          className="mt-auto h-[42px] w-full rounded-[11px] bg-white text-[14.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
         >
           {open ? t("quest.compact.close") : t("quest.compact.open")}
         </button>

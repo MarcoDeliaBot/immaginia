@@ -24,6 +24,7 @@ import {
   SortMode,
   TabMode,
   projectKind,
+  type ViewTab,
 } from "@/app/(dashboard)/projects-view";
 
 // mini-anteprime SVG inline (data URL) per simulare le thumbnail vere
@@ -144,6 +145,7 @@ function PreviewBody() {
   const [view, setView] = useState<ViewMode>("grid");
   const [sort, setSort] = useState<SortMode>("recent");
   const [tab, setTab] = useState<TabMode>("active");
+  const [view2, setView2] = useState<ViewTab>("all");
   const [items, setItems] = useState(FAKE);
   const [folders, setFolders] = useState<FolderItem[]>([
     { id: "f1", name: "Clienti" },
@@ -191,8 +193,8 @@ function PreviewBody() {
           avrebbe mostrato una pagina che in produzione non esiste. */}
       <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,224px)]">
         <DashboardHeader />
-        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-10 lg:pt-6">
-          <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col space-y-5 sm:space-y-8 lg:space-y-10">
+        <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-14 lg:pt-6">
+          <div className="mx-auto flex w-full min-w-0 max-w-[1360px] flex-col space-y-5 sm:space-y-8 lg:space-y-10">
             {/* Cockpit (27/7): l'anteprima deve mostrare il prodotto VERO.
                 Lasciando qui il vecchio blocco viola, i test avrebbero
                 continuato a verificare una schermata che non esiste più —
@@ -212,6 +214,8 @@ function PreviewBody() {
         onSortChange={setSort}
         tab={tab}
         onTabChange={setTab}
+        view2={view2}
+        onView2Change={setView2}
         searchActive={!!q}
         onOpen={() => {}}
         onDuplicate={(id) => {
@@ -300,7 +304,7 @@ function PreviewBody() {
             />
             {/* Stesso ordine e stessa riga finale della Dashboard vera:
                 Quest e Controllo qualita' affiancati. */}
-            <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)]">
+            <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
               <QuestPanel />
               <QualityPanel progetti={items} />
             </div>

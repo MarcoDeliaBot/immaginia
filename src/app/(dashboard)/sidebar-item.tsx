@@ -18,6 +18,12 @@ interface SidebarItemProps {
   /** Aggancio per i test, quando la voce va trovata per ruolo e non per nome. */
   testId?: string;
   /**
+   * Voce mostrata ma non ancora navigabile: la pagina non esiste. Si vede la
+   * struttura del menu senza che un clic porti a un 404 — che la prima volta
+   * sembra un guasto e la seconda insegna a diffidare del menu intero.
+   */
+  disabled?: boolean;
+  /**
    * Etichetta testuale accanto al nome (es. «NOVITÀ»), non un conteggio.
    * Si vede solo a barra aperta: da chiusa non c'è spazio per una parola, e
    * schiacciarla a due lettere non direbbe niente a nessuno.
@@ -38,32 +44,39 @@ export const SidebarItem = ({
   badge,
   testId,
   badgeText,
+  disabled,
 }: SidebarItemProps) => {
+  const Tag: any = disabled ? "span" : Link;
   return (
-    <Link
-      href={href}
-      onClick={onClick}
+    <Tag
+      {...(disabled
+        ? { "aria-disabled": true, role: "link" }
+        : { href, onClick })}
       data-testid={testId}
       title={label}
       aria-label={label}
       className={cn(
         "group relative flex h-[58px] min-w-[52px] flex-1 flex-col items-center justify-center gap-0.5 rounded-xl lg:h-auto lg:min-w-0 lg:flex-none",
+        disabled && "cursor-default opacity-55",
         // Aperta: icona e parola in riga. Chiusa: come prima, e il nome resta
         // nel tooltip — che pero' costringe a ricordarsi cosa fa ogni icona.
-        expanded && "lg:w-full lg:flex-row lg:justify-start lg:gap-2 lg:px-2",
+        expanded && "lg:h-[44px] lg:w-full lg:flex-row lg:justify-start lg:gap-2.5 lg:rounded-[11px] lg:px-3",
+        expanded && isActive && "lg:bg-violet-100",
+        expanded && !isActive && !disabled && "lg:hover:bg-white",
       )}
     >
       <div
         className={cn(
-          "flex size-9 items-center justify-center rounded-xl bg-transparent transition lg:size-11",
-          "hover:bg-white",
+          "flex size-9 shrink-0 items-center justify-center rounded-xl bg-transparent transition lg:size-auto",
+          !expanded && "lg:size-11 hover:bg-white",
           // Riferimento approvato: la sezione attiva ha sfondo lilla chiaro e
           // icona viola, non un bianco che su sfondo chiaro quasi non si stacca.
-          isActive && "bg-violet-100 text-violet-700 shadow-sm",
+          isActive && !expanded && "bg-violet-100 text-violet-700 shadow-sm",
+          isActive && expanded && "text-violet-700",
           accent && "text-yellow-500 hover:bg-yellow-50",
         )}
       >
-        <Icon className={cn("size-5 stroke-2", accent && "fill-yellow-500")} />
+        <Icon className={cn("size-[19px] stroke-2", accent && "fill-yellow-500")} />
       </div>
       {expanded && (
         <span
@@ -80,7 +93,7 @@ export const SidebarItem = ({
         </span>
       )}
       {expanded && badgeText && (
-        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-violet-700 lg:block">
+        <span className="hidden shrink-0 rounded-full bg-violet-100 px-1 py-px text-[9px] font-bold uppercase leading-[14px] text-violet-700 lg:block">
           {badgeText}
         </span>
       )}
@@ -110,6 +123,6 @@ export const SidebarItem = ({
       >
         {label}
       </span>
-    </Link>
+    </Tag>
   );
 };

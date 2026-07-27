@@ -98,6 +98,20 @@ export type ViewMode = "grid" | "list";
 export type SortMode = "recent" | "oldest" | "name";
 export type TabMode = "active" | "archived" | "trash";
 
+/**
+ * Le cinque viste del riferimento. Non sostituiscono i filtri: sono il modo in
+ * cui si guarda il proprio lavoro, mentre Archiviati e Cestino sono stati di
+ * archiviazione e vivono dentro «Filtra».
+ */
+export type ViewTab = "all" | "recent" | "starred" | "shared" | "published";
+export const VISTE: { id: ViewTab; key: TranslationKey }[] = [
+  { id: "all", key: "dash.tab.all" },
+  { id: "recent", key: "dash.tab.recent" },
+  { id: "starred", key: "dash.tab.starred" },
+  { id: "shared", key: "dash.tab.shared" },
+  { id: "published", key: "dash.tab.published" },
+];
+
 interface ProjectsViewProps {
   items: ProjectItem[];
   loading?: boolean;
@@ -107,6 +121,9 @@ interface ProjectsViewProps {
   onSortChange: (s: SortMode) => void;
   tab: TabMode;
   onTabChange: (t: TabMode) => void;
+  /** Vista corrente fra le cinque del riferimento. */
+  view2: ViewTab;
+  onView2Change: (v: ViewTab) => void;
   searchActive?: boolean;
   onOpen: (id: string) => void;
   onDuplicate: (id: string) => void;
@@ -145,7 +162,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
     // riquadro piu' alto. Il contenuto E' l'interfaccia — su una griglia da
     // quattro colonne le anteprime erano francobolli, e per capire quale fosse
     // il volantino giusto bisognava leggere il titolo invece di guardarlo.
-    className="w-full aspect-[3/2] bg-slate-50 rounded-t-xl flex items-center justify-center overflow-hidden relative">
+    className="w-full aspect-[4/3] bg-slate-50/80 rounded-t-[14px] flex items-center justify-center overflow-hidden relative">
       {p.isPublic && (
         <span
           data-testid="public-badge"
@@ -159,7 +176,7 @@ const Thumb = ({ p }: { p: ProjectItem }) => {
         <ThumbImg
           src={p.thumbnailUrl}
           alt={p.name}
-          className="max-w-[88%] max-h-[88%] object-contain rounded-sm shadow-sm border border-slate-200/70 transition-transform duration-200 group-hover:scale-[1.04]"
+          className="max-w-[86%] max-h-[86%] object-contain rounded-[3px] shadow-sm border border-slate-200/70 transition-transform duration-200 group-hover:scale-[1.03]"
           style={{ aspectRatio: `${ratio}` }}
         />
       ) : (
@@ -422,31 +439,39 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           risalire fino in cima per cambiare una scheda. */}
       <div className="sticky top-0 z-20 -mx-1 flex min-w-0 flex-wrap items-center gap-2 border-b border-transparent bg-white/95 px-1 py-2 backdrop-blur supports-[backdrop-filter]:bg-white/80">
         <h3 className="mr-auto w-full font-semibold text-lg sm:w-auto">{t("dash.recent")}</h3>
-        {/* tab attivi/archiviati */}
-        <div className="flex max-w-full overflow-x-auto rounded-full border bg-slate-50 p-0.5">
-          {(["active", "archived", "trash"] as TabMode[]).map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              data-testid={`tab-${tab}`}
-              onClick={() => {
-                exitSelect();
-                props.onTabChange(tab);
-              }}
-              className={cn(
-                "h-10 shrink-0 rounded-full px-3 text-[13px] font-medium transition sm:h-8 sm:text-xs",
-                props.tab === tab
-                  ? "bg-white shadow-sm text-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {tab === "active"
-                ? t("dash.tab.active")
-                : tab === "archived"
-                  ? t("dash.tab.archived")
-                  : t("dash.tab.trash")}
-            </button>
-          ))}
+        {/* TAB DEL RIFERIMENTO (27/7, correttivo): Tutti · Recenti · Preferiti ·
+            Condivisi · Pubblicati. Prima erano Attivi/Archiviati/Cestino —
+            categorie di ARCHIVIAZIONE, non modi di guardare il proprio lavoro:
+            «Cestino» come scheda primaria della schermata iniziale dice che il
+            posto dove si buttano le cose vale quanto quello dove si creano.
+            Archiviati e Cestino restano raggiungibili da «Filtra», dove
+            appartengono. */}
+        <div
+          data-testid="project-tabs"
+          className="flex max-w-full overflow-x-auto rounded-full border bg-slate-50 p-0.5"
+        >
+          {VISTE.map((vista) => {
+            const attiva = props.view2 === vista.id;
+            return (
+              <button
+                key={vista.id}
+                type="button"
+                data-testid={`tab-${vista.id}`}
+                onClick={() => {
+                  exitSelect();
+                  props.onView2Change(vista.id);
+                }}
+                className={cn(
+                  "h-9 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition",
+                  attiva
+                    ? "bg-violet-100 text-violet-700 shadow-sm"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {t(vista.key)}
+              </button>
+            );
+          })}
         </div>
         {/* ── FILTRA E ORDINA (27/7, Cockpit 3) ──
             Al posto del menu a tendina del formato e di quello
@@ -455,6 +480,11 @@ export const ProjectsView = (props: ProjectsViewProps) => {
             leggono come rumore. Il conto dei filtri attivi e le etichette di
             QUALI sono la difesa contro il rischio che si crea nascondendoli. */}
         <FilterBar
+          tab={props.tab}
+          onTabChange={(t) => {
+            exitSelect();
+            props.onTabChange(t);
+          }}
           filters={{
             kind: props.kindFilter ?? null,
             starred: props.starFilter,
@@ -514,6 +544,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       </div>
 
       {/* cartelle: chips filtro (Fase 2) + Preferiti (2b) */}
+      {/* Le cartelle NON sono una seconda fila di tab (27/7, correttivo): il
+          chip «Tutti i progetti» ripeteva la vista «Tutti» qui sopra, e due
+          controlli che dicono la stessa cosa fanno dubitare di entrambi.
+          Resta una riga discreta con le sole cartelle vere. */}
       <div className="flex max-w-full items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap sm:overflow-visible sm:pb-0" data-testid="folder-chips">
         <button
           type="button"
@@ -705,7 +739,14 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* skeleton */}
       {props.loading && (
-        <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-5">
+        <div // COLONNE SULL'AREA DEL CONTENUTO, non sulla finestra (27/7, correttivo).
+        // La barra laterale prende 208px e i margini 64: l'area utile e'
+        // `finestra - 272`, e il contenitore e' comunque limitato a 1360.
+        // Quindi: 1372px di finestra = 1100 di area = 4 colonne; 1072 = 800 = 3.
+        // Le 5 colonne resterebbero oltre 1722px di finestra, ma il tetto di
+        // 1360 non le raggiunge mai: su desktop sono SEMPRE quattro, che e'
+        // quanto chiesto — a cinque le card diventavano francobolli.
+        className="grid grid-cols-1 gap-[18px] min-[380px]:grid-cols-2 min-[1072px]:grid-cols-3 min-[1372px]:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="rounded-xl border overflow-hidden">
               <div className="aspect-[3/2] bg-slate-100 animate-pulse" />
@@ -781,7 +822,14 @@ export const ProjectsView = (props: ProjectsViewProps) => {
 
       {/* GRIGLIA */}
       {!props.loading && props.items.length > 0 && props.view === "grid" && (
-        <div className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4 min-[1800px]:grid-cols-5">
+        <div // COLONNE SULL'AREA DEL CONTENUTO, non sulla finestra (27/7, correttivo).
+        // La barra laterale prende 208px e i margini 64: l'area utile e'
+        // `finestra - 272`, e il contenitore e' comunque limitato a 1360.
+        // Quindi: 1372px di finestra = 1100 di area = 4 colonne; 1072 = 800 = 3.
+        // Le 5 colonne resterebbero oltre 1722px di finestra, ma il tetto di
+        // 1360 non le raggiunge mai: su desktop sono SEMPRE quattro, che e'
+        // quanto chiesto — a cinque le card diventavano francobolli.
+        className="grid grid-cols-1 gap-[18px] min-[380px]:grid-cols-2 min-[1072px]:grid-cols-3 min-[1372px]:grid-cols-4">
           {props.items.map((p) => (
             <div
               key={p.id}
@@ -789,7 +837,7 @@ export const ProjectsView = (props: ProjectsViewProps) => {
               data-testid="project-card"
               onClick={() => (selecting ? toggleSel(p.id) : props.onOpen(p.id))}
               className={cn(
-                "group rounded-xl border bg-white overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-primary/30 relative",
+                "group rounded-[15px] border border-slate-200 bg-white overflow-hidden cursor-pointer transition-all duration-150 hover:shadow-lg hover:border-primary/30 relative",
                 selecting && sel.has(p.id) && "ring-2 ring-primary border-primary/50",
               )}
             >
@@ -864,9 +912,9 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   )}
                 />
               </button>
-              <div className="p-3 space-y-1">
+              <div className="space-y-1 p-[11px] pt-3">
                 <NameBlock p={p} />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[12.5px] leading-[1.4] text-muted-foreground">
                   {p.width} × {p.height} px · {when(p.updatedAt)}
                 </p>
                 {/* dettagli alla Canva: stato, tipo, pagine, cartella */}
@@ -883,32 +931,32 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   {!p.isPublic && !p.isTemplate && (
                     <span
                       data-testid="draft-badge"
-                      className="rounded bg-slate-100 px-1.5 py-0.5 text-[13.5px] font-medium text-slate-600"
+                      className="rounded-full bg-slate-100 px-[7px] py-[3px] text-[11.5px] font-semibold text-slate-500"
                     >
                       {t("dash.state.draft")}
                     </span>
                   )}
                   {projectKind(p.width, p.height) && (
-                    <span className="px-1.5 py-0.5 rounded bg-primary/10 text-primary text-[13.5px] font-medium">
+                    <span className="rounded-full bg-violet-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-violet-700">
                       {t(projectKind(p.width, p.height)!)}
                     </span>
                   )}
                   {(p.pagesCount ?? 1) > 1 && (
-                    <span className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[13.5px] font-medium" data-testid="pages-badge">
+                    <span className="rounded-full bg-slate-100 px-[7px] py-[3px] text-[11.5px] font-semibold text-slate-600" data-testid="pages-badge">
                       {t("dash.card.pages", { n: p.pagesCount! })}
                     </span>
                   )}
                   {p.isTemplate && (
                     <span
                       data-testid="template-badge"
-                      className="inline-flex items-center gap-1 rounded bg-fuchsia-50 px-1.5 py-0.5 text-[13.5px] font-medium text-fuchsia-700"
+                      className="inline-flex items-center gap-1 rounded-full bg-fuchsia-50 px-[7px] py-[3px] text-[11.5px] font-semibold text-fuchsia-700"
                     >
                       <LayoutTemplate className="size-3" />
                       {t("dash.template.badge")}
                     </span>
                   )}
                   {p.folderName && (
-                    <span className="inline-flex items-center gap-0.5 text-[13.5px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-0.5 text-[12px] text-muted-foreground">
                       <FolderIcon className="size-3" /> {p.folderName}
                     </span>
                   )}

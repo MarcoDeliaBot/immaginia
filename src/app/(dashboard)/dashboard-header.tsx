@@ -85,17 +85,17 @@ export const DashboardHeader = () => {
         aria-label="Immaginia"
         className="order-1 flex shrink-0 items-center gap-2 transition hover:opacity-80"
       >
-        <Spark className="size-7 text-primary" />
-        <Wordmark className="hidden h-4 w-auto text-foreground lg:block" />
+        <Spark className="size-8 text-primary" />
+        <Wordmark className="hidden h-[19px] w-auto text-foreground lg:block" />
       </Link>
 
       {/* Ricerca universale: 360–480px come da riferimento, centrata su
           desktop; a piena larghezza sulla seconda riga sotto `lg`. */}
-      <div className="order-3 w-full min-w-0 lg:order-2 lg:mx-auto lg:max-w-[480px]">
+      <div className="order-3 w-full min-w-0 lg:order-2 lg:mx-auto lg:max-w-[440px]">
         <label className="relative block">
           <span className="sr-only">{t("dash.header.search")}</span>
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-slate-400"
             aria-hidden="true"
           />
           <input
@@ -119,7 +119,7 @@ export const DashboardHeader = () => {
             }}
             placeholder={t("dash.header.search")}
             data-testid="dash-search"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-[15px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-20"
+            className="h-[44px] w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-[14.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
           />
           {/* La scorciatoia si mostra solo dove esiste una tastiera. */}
           <kbd
@@ -136,9 +136,9 @@ export const DashboardHeader = () => {
         <Link
           href="/dashboard"
           data-testid="header-create"
-          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-violet-600 px-3 text-[15px] font-semibold text-white transition hover:bg-violet-500 lg:h-11 lg:px-5"
+          className="inline-flex h-10 items-center gap-1.5 rounded-[11px] bg-violet-600 px-3.5 text-[14.5px] font-semibold text-white transition hover:bg-violet-500 lg:h-[44px] lg:px-5"
         >
-          <Plus className="size-4" />
+          <Plus className="size-[18px]" />
           <span className="hidden sm:inline">{t("dash.header.create")}</span>
         </Link>
 
@@ -150,9 +150,9 @@ export const DashboardHeader = () => {
           aria-label={t("dash.header.help")}
           title={t("dash.header.help")}
           data-testid="header-help"
-          className="hidden size-10 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 lg:inline-flex"
+          className="hidden size-10 items-center justify-center rounded-[11px] text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 lg:inline-flex"
         >
-          <CircleHelp className="size-5" />
+          <CircleHelp className="size-[19px]" />
         </Link>
 
         <UserButton />

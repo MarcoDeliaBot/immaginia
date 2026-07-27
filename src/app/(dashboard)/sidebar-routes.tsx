@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import {
+  BarChart3,
   Clapperboard,
   Crown,
+  FolderKanban,
   Home,
   KanbanSquare,
-  Medal,
   LayoutTemplate,
   MessageCircleQuestion,
   MessageSquareHeart,
-  Plus,
-  UserCog,
+  Palette,
+  Send,
+  Settings,
+  Trash2,
   Users,
   Wand2,
 } from "lucide-react";
@@ -53,26 +56,31 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
         />
       )}
 
-      {/* «+ Crea» è salito in TESTATA (27/7, riferimento approvato). Tenerlo
-          anche qui lo mostrava due volte nella stessa schermata, e a barra
-          aperta l'etichetta veniva pure troncata in «Crea un nuovo...».
-          L'azione resta raggiungibile da ogni pagina: la testata c'è sempre. */}
+      {/* ── VOCI DEL RIFERIMENTO APPROVATO (27/7) ──────────────────────────
+          Marco le ha elencate tre volte, quindi ci sono tutte. Due però —
+          **Brand Kit** e **Analytics** — non hanno una pagina dietro: nessun
+          codice, nessuna rotta.
+          Sono mostrate **disattivate, con l'etichetta «PRESTO»**. La struttura
+          del menu è quella del riferimento; il clic non porta a un 404. Un
+          collegamento morto la prima volta sembra un guasto e la seconda
+          insegna a diffidare del menu intero — e questa è la terza volta che
+          quelle due voci vengono chieste, quindi mostrare la struttura senza
+          fingere la funzione è la lettura più fedele della richiesta.
+          Appena le pagine esistono si toglie `disabled` e basta. */}
       <SidebarItem
-          expanded={expanded}
+        expanded={expanded}
         href="/dashboard"
         icon={Home}
         label={t("dash.home")}
         isActive={pathname === "/dashboard"}
       />
-      {/* ── VOCI DEL RIFERIMENTO (27/7) ───────────────────────────────────────
-          Il riferimento approvato elenca anche **Brand Kit** e **Analytics**.
-          Non ci sono: nessuna pagina, nessun codice, nessuna traduzione — è la
-          stessa assenza che il 27/7 ho trovato dichiarata per errore come
-          «fatta» nell'analisi della concorrenza.
-          Non le metto. Una voce di menu che porta a una pagina che non esiste
-          e' peggio di una voce mancante: la prima volta sembra un guasto, la
-          seconda insegna a diffidare del menu intero. Restano in coda come
-          lavoro da fare, e appena esisteranno la riga qui e' di tre secondi. */}
+      <SidebarItem
+        expanded={expanded}
+        href="/dashboard"
+        icon={FolderKanban}
+        label={t("dash.nav.projects")}
+        isActive={false}
+      />
       <SidebarItem
         expanded={expanded}
         href="/modelli"
@@ -90,42 +98,65 @@ export const SidebarRoutes = ({ expanded }: { expanded?: boolean } = {}) => {
       />
       <SidebarItem
         expanded={expanded}
+        href="/dashboard"
+        icon={Palette}
+        label={t("dash.nav.brandKit")}
+        badgeText={t("dash.nav.soon")}
+        disabled
+      />
+      <SidebarItem
+        expanded={expanded}
         href="/gallery"
-        icon={Users}
-        label={t("dash.nav.community")}
+        icon={Send}
+        label={t("dash.nav.publish")}
         isActive={pathname.startsWith("/gallery")}
       />
       <SidebarItem
-          expanded={expanded}
+        expanded={expanded}
+        href="/dashboard"
+        icon={BarChart3}
+        label={t("dash.nav.analytics")}
+        badgeText={t("dash.nav.soon")}
+        disabled
+      />
+      <SidebarItem
+        expanded={expanded}
+        href="/reputazione"
+        icon={Users}
+        label={t("dash.nav.community")}
+        isActive={pathname === "/reputazione"}
+      />
+      <SidebarItem
+        expanded={expanded}
         href="/video"
         icon={Clapperboard}
         label={t("dash.video")}
         isActive={pathname === "/video"}
       />
       <SidebarItem
-          expanded={expanded}
+        expanded={expanded}
         href="/board"
         icon={KanbanSquare}
         label={t("board.title")}
         isActive={pathname === "/board"}
       />
       <SidebarItem
-          expanded={expanded}
-        href="/reputazione"
-        icon={Medal}
-        label={t("dash.nav.reputation")}
-        isActive={pathname === "/reputazione"}
-      />
-      <SidebarItem
-          expanded={expanded}
-        href="/account"
-        icon={UserCog}
-        label={t("account.profile")}
-        isActive={pathname === "/account"}
+        expanded={expanded}
+        href="/dashboard"
+        icon={Trash2}
+        label={t("dash.nav.trash")}
+        isActive={false}
       />
 
       {/* Feedback + Support IN BASSO */}
       <div className="flex gap-0.5 lg:mt-auto lg:flex-col lg:gap-1">
+        <SidebarItem
+          expanded={expanded}
+          href="/account"
+          icon={Settings}
+          label={t("dash.nav.settings")}
+          isActive={pathname === "/account"}
+        />
         {/* Box promozionale (riferimento approvato). Compare SOLO a barra
             aperta: da chiusa sarebbe un rettangolo colorato senza parole, cioè
             un elemento che occupa spazio e non dice niente. E resta piccolo di

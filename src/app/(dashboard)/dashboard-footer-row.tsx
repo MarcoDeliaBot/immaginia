@@ -54,7 +54,7 @@ export const DashboardFooterRow = () => {
   }, [data, publishedQuery.data]);
 
   return (
-    <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,57fr)_minmax(0,43fr)]">
+    <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
       <QuestPanel />
       <QualityPanel progetti={progetti} />
     </div>

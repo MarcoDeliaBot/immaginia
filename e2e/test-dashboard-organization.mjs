@@ -115,6 +115,9 @@ const trashCard = card("Post saldi estate");
 await trashCard.hover();
 await trashCard.locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="move-to-trash"]').click();
+// Archiviati e Cestino stanno dentro «Filtra» dal 27/7: non sono piu' tab
+// primarie della Dashboard. Il menu va aperto prima.
+await page.locator('[data-testid="filter-menu"]').click();
 await page.locator('[data-testid="tab-trash"]').click();
 check((await card("Post saldi estate").count()) === 1, "elimina sposta nel cestino");
 await card("Post saldi estate").hover();
@@ -124,6 +127,7 @@ check(
   (await page.locator('[data-testid="project-card"]').count()) === 0,
   "ripristina rimuove il progetto dal cestino",
 );
+await page.locator('[data-testid="filter-menu"]').click();
 await page.locator('[data-testid="tab-active"]').click();
 check((await card("Post saldi estate").count()) === 1, "il progetto ripristinato torna tra gli attivi");
 
@@ -142,6 +146,7 @@ check(
     (await card("Storia prodotto").count()) === 0,
   "l'archiviazione in blocco agisce su entrambe",
 );
+await page.locator('[data-testid="filter-menu"]').click();
 await page.locator('[data-testid="tab-archived"]').click();
 check(
   (await card("Post saldi estate").count()) === 1 &&

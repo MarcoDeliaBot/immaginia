@@ -42,6 +42,7 @@ export interface ProjectLike {
 
 export type TodoKind =
   | "senza-nome"
+  | "senza-copertina"
   | "pubblico-senza-verticale"
   | "bozza-ferma"
   | "senza-anteprima";
@@ -100,6 +101,10 @@ export const isVertical = (w: number, h: number): boolean =>
  */
 export const GIORNI_FERMA = 14;
 
+/** La data si legge? Serve alle regole che parlano solo di fatti verificabili. */
+const dataLeggibile = (data: string | Date | undefined): boolean =>
+  Boolean(data) && Number.isFinite(new Date(data as string | Date).getTime());
+
 const giorniFa = (data: string | Date | undefined, adesso: number): number => {
   if (!data) return 0;
   const t = new Date(data).getTime();
@@ -154,6 +159,28 @@ export const findTodos = (
     out.push({ kind: "senza-nome", ids: senzaNome, count: senzaNome.length });
   }
 
+  // ── «PRONTI DA PUBBLICARE»: SCRITTA E TOLTA (27/7) ────────────────────────
+  // Il correttivo di Marco chiedeva tre schede e la offriva fra le opzioni.
+  // L'ho scritta, e i test unitari l'hanno bocciata su tre casi — giustamente.
+  // Non era un difetto di dettaglio: la regola scattava su OGNI progetto
+  // privato sano, cioe' sulla maggioranza. Un pannello che segnala sempre
+  // qualcosa diventa rumore in una settimana, e da quel momento non lo guarda
+  // piu' nessuno nemmeno quando ha ragione — e' la regola scritta in testa a
+  // questo file, ed e' il motivo per cui il pannello sparisce quando non ha
+  // niente da dire. Un progetto privato non e' un problema: e' una scelta.
+  // La terza scheda arriva da «senza copertina», che e' un difetto vero.
+
+  const senzaCopertina = progetti
+    .filter((p) => !p.isPublic && !p.thumbnailUrl && !isUnnamed(p.name, etichetteVuote))
+    .map((p) => p.id);
+  if (senzaCopertina.length) {
+    out.push({
+      kind: "senza-copertina",
+      ids: senzaCopertina,
+      count: senzaCopertina.length,
+    });
+  }
+
   const ferme = progetti
     .filter(
       (p) =>
@@ -178,4 +205,14 @@ export const TODO_LABEL_KEY: Record<TodoKind, string> = {
   "pubblico-senza-verticale": "todo.noVertical",
   "bozza-ferma": "todo.stale",
   "senza-anteprima": "todo.noThumb",
+  "senza-copertina": "todo.noCover",
+};
+
+/** L'azione di ogni riga: specifica, non un generico «Mostrameli». */
+export const TODO_CTA_KEY: Record<TodoKind, string> = {
+  "senza-nome": "todo.cta.rename",
+  "pubblico-senza-verticale": "todo.cta.story",
+  "bozza-ferma": "todo.cta.resume",
+  "senza-anteprima": "todo.cta.thumb",
+  "senza-copertina": "todo.cta.thumb",
 };

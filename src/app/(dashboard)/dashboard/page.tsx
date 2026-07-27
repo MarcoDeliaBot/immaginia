@@ -12,7 +12,7 @@ export default async function Home() {
     // 1280 e su un monitor largo la Dashboard sembrava una colonna stretta
     // sospesa al centro. Lo spazio fra le sezioni sale a 40px (`space-y-10`),
     // che è il valore chiesto: 32–40.
-    <div className="mx-auto flex max-w-[1440px] flex-col space-y-8 pb-10 lg:space-y-10">
+    <div className="mx-auto flex max-w-[1360px] flex-col space-y-8 pb-10 lg:space-y-10">
       {/* CREATIVE COCKPIT (Marco 27/7, interventi 1 e 2).
           L'ORDINE È IL LAVORO, non un dettaglio: prima «riprendi + crea», poi i
           progetti, poi i TEMPLATE, e la gamification per ultima e compressa.

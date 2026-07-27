@@ -37,6 +37,7 @@ import {
   ViewMode,
   TabMode,
   projectKind,
+  type ViewTab,
 } from "./projects-view";
 import { DataUnavailable } from "./data-unavailable";
 
@@ -62,6 +63,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   // e React vieta di chiamare un hook in modo condizionato — il build si rompe.
   const [soloIds, setSoloIds] = useState<string[] | null>(null);
   const [tab, setTab] = useState<TabMode>("active");
+  const [view2, setView2] = useState<ViewTab>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);
   const [starFilter, setStarFilter] = useState(false);
@@ -201,6 +203,8 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
         onSortChange={setSort}
         tab={tab}
         onTabChange={setTab}
+        view2={view2}
+        onView2Change={setView2}
         searchActive={!!q}
         onOpen={(id) => router.push(`/editor/${id}`)}
         onDuplicate={(id) => duplicateMutation.mutate({ id })}
@@ -247,15 +251,19 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
           templateMutation.mutate({ id, enabled })
         }
       />
+      {/* Pulsante vero, non testo: era quasi indistinguibile da un'etichetta e
+          chi arrivava in fondo all'elenco non capiva che ci fosse altro. */}
       {hasNextPage && !q && (
-        <div className="w-full flex items-center justify-center pt-2">
-          <Button
-            variant="ghost"
+        <div className="flex w-full items-center justify-center py-4">
+          <button
+            type="button"
+            data-testid="load-more"
             onClick={() => fetchNextPage()}
             disabled={isFetchingNextPage}
+            className="h-[42px] rounded-[10px] border border-slate-200 px-6 text-[14px] font-semibold text-slate-700 transition hover:border-violet-300 hover:bg-violet-50/50 disabled:opacity-60"
           >
             {t("dash.loadMore")}
-          </Button>
+          </button>
         </div>
       )}
     </div>

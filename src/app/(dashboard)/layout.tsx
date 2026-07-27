@@ -27,7 +27,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           <DashboardHeader />
           {/* Padding orizzontale 24–40px come da riferimento: il contenuto
               respira senza staccarsi dai bordi su monitor larghi. */}
-          <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-10 lg:pt-6">
+          <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-8 lg:pb-14 lg:pt-6">
             {children}
           </main>
         </div>

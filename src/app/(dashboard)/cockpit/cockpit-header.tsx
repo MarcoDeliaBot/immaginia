@@ -104,30 +104,20 @@ export const CockpitHeader = ({
 
   return (
     <div className="min-w-0" data-testid="cockpit">
-      {/* ── Saluto ─────────────────────────────────────────────────────────── */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <h1
+      {/* IL TITOLO ESTERNO E' STATO TOLTO (27/7, correttivo di Marco).
+          C'era «Buonasera, Marco. Riprendiamo da dove avevi lasciato?» sopra le
+          card, e dentro la card viola c'era «Riprendi da dove avevi lasciato»:
+          lo stesso messaggio due volte, con quello meno utile piu' grande.
+          Il saluto resta, ma come UNA RIGA discreta — e la hero comincia quasi
+          subito sotto l'header, come nel riferimento. */}
+      {hour !== null && name && (
+        <p
           data-testid="cockpit-greeting"
-          className="text-[26px] font-bold leading-tight text-slate-900 sm:text-[30px]"
+          className="mb-3 text-[14.5px] font-medium text-slate-500"
         >
-          {hour === null || !name ? (
-            t("cockpit.resume.question")
-          ) : (
-            <>
-              {t(greetingKey(hour), { name })}{" "}
-              <span className="text-slate-500">{t("cockpit.resume.question")}</span>
-            </>
-          )}
-        </h1>
-
-        {/* La ricerca è salita in TESTATA (27/7, riferimento approvato).
-            Stava qui dal 26/7 — già fuori dal blocco di creazione, dove
-            sembrava servire a creare — ma restava dentro il contenuto. Nel
-            riferimento è larga, centrale e in cima: non «cerca in questa
-            lista», ma «chiedimi qualsiasi cosa». Tenerne due sarebbe stato il
-            peggio: due caselle che fanno la stessa cosa e nessuna delle due
-            evidentemente principale. */}
-      </div>
+          {t(greetingKey(hour), { name })}
+        </p>
+      )}
 
       {/* ── Formati che corrispondono alla ricerca ──────────────────────────── */}
       {formatMatches.length > 0 && (
@@ -174,7 +164,7 @@ export const CockpitHeader = ({
           quindi non ha bisogno anche di essere la più larga — mentre «crea
           qualcosa di nuovo» deve contenere tre card affiancate più la riga dei
           formati, e in 47% quelle card diventavano strette. */}
-      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
+      <div className="grid items-stretch gap-5 lg:min-h-[336px] lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
         <ResumeCard
           project={lastProject}
           loading={loadingProjects}

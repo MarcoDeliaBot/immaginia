@@ -60,6 +60,16 @@ const ETICHETTA: Record<ActiveFilter["id"], TranslationKey> = {
 };
 
 interface Props {
+  /**
+   * Stato di archiviazione: Attivi · Archiviati · Cestino. Erano tre TAB
+   * primarie della Dashboard; il correttivo del 27/7 le sposta qui, dove
+   * appartengono — «Cestino» come scheda principale della schermata iniziale
+   * dice che il posto dove si buttano le cose vale quanto quello dove si
+   * creano. Ma tolte e basta sarebbero diventate **irraggiungibili**: e' il
+   * motivo per cui stanno dentro «Filtra» invece che sparire.
+   */
+  tab?: "active" | "archived" | "trash";
+  onTabChange?: (t: "active" | "archived" | "trash") => void;
   filters: FilterState;
   onFiltersChange: (f: FilterState) => void;
   sort: SortMode;
@@ -94,6 +104,8 @@ export const FilterBar = ({
   sort,
   onSortChange,
   folders,
+  tab,
+  onTabChange,
 }: Props) => {
   const { t } = useI18n();
   const [apertoFiltri, setApertoFiltri] = useState(false);
@@ -141,6 +153,37 @@ export const FilterBar = ({
               data-testid="filter-panel"
               className="absolute left-0 z-30 mt-1 w-64 rounded-xl border bg-white p-3 shadow-lg"
             >
+              {onTabChange && (
+                <div className="mb-3 border-b pb-3">
+                  <p className="text-[13px] font-medium text-slate-600">
+                    {t("dash.filter.state")}
+                  </p>
+                  <div className="mt-1.5 flex gap-1">
+                    {(["active", "archived", "trash"] as const).map((stato) => (
+                      <button
+                        key={stato}
+                        type="button"
+                        data-testid={`tab-${stato}`}
+                        onClick={() => onTabChange(stato)}
+                        className={cn(
+                          "rounded-full border px-2.5 py-1 text-[12.5px] font-medium transition",
+                          tab === stato
+                            ? "border-violet-300 bg-violet-50 text-violet-700"
+                            : "border-slate-200 text-slate-600 hover:bg-slate-50",
+                        )}
+                      >
+                        {t(
+                          stato === "active"
+                            ? "dash.tab.active"
+                            : stato === "archived"
+                              ? "dash.tab.archived"
+                              : "dash.tab.trash",
+                        )}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <p className="text-[13px] font-medium text-slate-600">
                 {t("dash.filter.kind")}
               </p>

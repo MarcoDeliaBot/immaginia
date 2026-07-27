@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader } from "lucide-react";
+import { ArrowRight, Loader } from "lucide-react";
+import Link from "next/link";
 
 import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 
@@ -27,7 +28,7 @@ export const TemplatesSection = () => {
     isError,
     error,
     refetch,
-  } = useGetTemplates({ page: "1", limit: "4" });
+  } = useGetTemplates({ page: "1", limit: "12" });
 
   // Il json non arriva più nella lista template (taglio egress Neon 22/7): lo
   // carico dal singolo GET /templates/:id solo quando l'utente sceglie il
@@ -98,15 +99,28 @@ export const TemplatesSection = () => {
 
   return (
     <div>
-      <h3 className="font-semibold text-lg">
-        {t("dash.templates")}
-      </h3>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-[19px] font-bold text-slate-900">{t("dash.templates")}</h2>
+        <Link
+          href="/modelli"
+          data-testid="templates-see-all"
+          className="inline-flex items-center gap-1 text-[14px] font-semibold text-violet-700 transition hover:text-violet-800"
+        >
+          {t("dash.templates.seeAll")}
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      </div>
       {/* Card più piccole delle card progetto (27/7, riferimento approvato):
           quattro su schermo largo erano quasi mezzo schermo l'una, e i template
           finivano per pesare più dei progetti. Sei per riga li riporta al ruolo
           che hanno: un punto di partenza, non il contenuto principale. */}
+      {/* La riga restava mezza vuota perche' si chiedevano QUATTRO template a
+          una griglia da sei: non era la larghezza, era il `limit`. Adesso ne
+          arrivano fino a dodici e se ne mostrano sei, quindi la riga si riempie
+          sempre — e con meno di sei le colonne si adattano invece di lasciare
+          una superficie bianca. */}
       <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-        {data?.map((template) => (
+        {data?.slice(0, 6).map((template) => (
           <TemplateCard
             key={template.id}
             title={template.name}

@@ -161,9 +161,14 @@ try {
   );
   const compactHeight = (await pg.locator('[data-testid="quest-panel"]').boundingBox())
     ?.height;
+  // La soglia viene dal correttivo del 27/7: Quest non deve essere ne' una
+  // barra piatta ne' mezza pagina. Il prompt chiede una CARD strutturata
+  // (185-210px di contenuto) alta quanto il Controllo qualita' accanto, quindi
+  // il limite superiore segue quello — non piu' i 220px del periodo in cui
+  // l'obiettivo era solo comprimerla.
   check(
-    compactHeight > 0 && compactHeight < 220,
-    `da chiuso Quest occupa una scheda, non mezza pagina (${Math.round(compactHeight)}px)`,
+    compactHeight > 180 && compactHeight < 420,
+    `Quest e' una card strutturata, non una barra ne' mezza pagina (${Math.round(compactHeight)}px)`,
   );
   await pg.click('[data-testid="quest-toggle"]');
   await pg.waitForSelector('[data-testid="quest-details"]', { timeout: 10_000 });
@@ -188,7 +193,11 @@ try {
     );
     return Math.min(...nodes.map((node) => parseFloat(getComputedStyle(node).fontSize)));
   });
-  check(smallest >= 13, `nessun testo sotto i 13px nel Cockpit (minimo ${smallest}px)`);
+  // 12px e' la soglia del correttivo del 27/7 (sezione 16): metadati 12-13,
+  // badge 11-12. Prima era 13 perche' valeva una regola sola per tutti i testi;
+  // il prompt distingue corpo, metadati ed etichette, e le etichette dei
+  // formati rapidi a 13px non stavano su una riga sola.
+  check(smallest >= 12, `nessun testo sotto i 12px nel Cockpit (minimo ${smallest}px)`);
 
   // ── 6. Il caso che rompe le testate «riprendi»: nessun progetto ──────────
   console.log("\n── utente senza progetti");

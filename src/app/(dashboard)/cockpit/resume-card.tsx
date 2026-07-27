@@ -138,13 +138,13 @@ export const ResumeCard = ({
       // quello: «riprendi» è la proposta, «crea» è l'alternativa.
       // È anche il motivo per cui il viola non serve altrove nella pagina —
       // un colore che evidenzia tutto non evidenzia niente.
-      className="flex flex-col rounded-2xl bg-gradient-to-br from-violet-600 via-violet-600 to-fuchsia-600 p-6 text-white sm:p-7"
+      className="flex flex-col rounded-[20px] bg-[linear-gradient(135deg,#6D35F2_0%,#B51DCE_100%)] p-5 text-white sm:p-5"
     >
-      <h2 className="text-[15px] font-bold uppercase tracking-wide text-violet-100">
+      <h2 className="text-[21px] font-bold leading-tight text-white">
         {t("cockpit.resume.title")}
       </h2>
 
-      <div className="mt-5 flex flex-col gap-5 sm:flex-row">
+      <div className="mt-4 flex flex-col gap-4 sm:flex-row">
         {/* Anteprima. Cliccabile: è la cosa più grande della scheda, e non
             potersi cliccare è la delusione che si prova subito. */}
         <button
@@ -152,7 +152,7 @@ export const ResumeCard = ({
           data-testid="cockpit-resume-thumb"
           onClick={() => router.push(`/editor/${project.id}`)}
           aria-label={t("cockpit.resume.continue")}
-          className="group relative flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/10 sm:w-44"
+          className="group relative flex h-[150px] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white/10 sm:w-[132px]"
         >
           {project.thumbnailUrl ? (
             <ThumbImg
@@ -179,12 +179,12 @@ export const ResumeCard = ({
         <div className="min-w-0 flex-1">
           <h3
             data-testid="cockpit-resume-name"
-            className="truncate text-[22px] font-bold leading-tight text-white"
+            className="truncate text-[19px] font-bold leading-tight text-white"
           >
             {project.name?.trim() || t("dash.untitled")}
           </h3>
 
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] text-violet-100">
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-violet-100">
             {kind && <span className="font-semibold text-white">{t(kind)}</span>}
             {kind && <span aria-hidden>·</span>}
             <span className="tabular-nums">
@@ -195,14 +195,14 @@ export const ResumeCard = ({
           </p>
 
           {(project.pagesCount ?? 1) > 1 && (
-            <p className="mt-1 text-[15px] text-violet-100">
+            <p className="mt-1 text-[13.5px] text-violet-100">
               {t("dash.card.pages", { n: project.pagesCount! })}
             </p>
           )}
 
           <p
             data-testid="cockpit-resume-state"
-            className="mt-3 flex items-center gap-2 text-[15px] font-medium text-violet-50"
+            className="mt-3 flex items-center gap-2 text-[13.5px] font-medium text-violet-50"
           >
             {project.isPublic && <Globe className="size-4 shrink-0 text-emerald-300" />}
             {t(resumeStateKey(project, t("dash.untitled")))}
@@ -212,23 +212,23 @@ export const ResumeCard = ({
 
       {/* Un'azione primaria sola, e un colore dominante solo — punto 12 di
           Marco: «evidenziare il pulsante principale con un solo colore». */}
-      <div className="mt-auto flex flex-col gap-3 pt-6">
+      <div className="mt-auto flex flex-col gap-2 pt-4">
         <button
           type="button"
           data-testid="cockpit-resume-continue"
           onClick={() => router.push(`/editor/${project.id}`)}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-white text-[16px] font-bold text-violet-700 transition hover:bg-violet-50"
+          className="flex h-[47px] w-full items-center justify-center gap-2 rounded-[11px] bg-white text-[15.5px] font-bold text-violet-700 transition hover:bg-violet-50"
         >
           <Pencil className="size-4" />
           {t("cockpit.resume.continue")}
           <ArrowRight className="size-4" />
         </button>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
           <a
             href={`/d/${project.id}`}
             data-testid="cockpit-resume-preview"
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 text-[15px] font-semibold text-white transition hover:bg-white/20"
+            className="flex h-[41px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20"
           >
             <Eye className="size-4" />
             {t("cockpit.resume.preview")}
@@ -238,7 +238,11 @@ export const ResumeCard = ({
             data-testid="cockpit-resume-duplicate"
             disabled={duplicating}
             onClick={() => onDuplicate(project.id)}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 text-[15px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+            // `flex-1` come «Anteprima»: una sostituzione troppo larga gli
+            // aveva dato lo stile quadrato pensato per «Pubblica», e il testo
+            // «Duplica» usciva dal riquadro senza sfondo. Visibile a occhio
+            // nello screenshot, invisibile a `tsc` e a eslint.
+            className="flex h-[41px] flex-1 items-center justify-center gap-2 rounded-[11px] border border-white/25 bg-white/10 text-[14px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
           >
             {duplicating ? (
               <Loader2 className="size-4 animate-spin" />
@@ -252,18 +256,34 @@ export const ResumeCard = ({
           <button
             type="button"
             data-testid="cockpit-resume-publish"
+            title={
+              project.isPublic
+                ? t("cockpit.resume.published")
+                : t("cockpit.resume.publish")
+            }
+            aria-label={
+              project.isPublic
+                ? t("cockpit.resume.published")
+                : t("cockpit.resume.publish")
+            }
             disabled={publishing || Boolean(project.isPublic)}
             onClick={() => onPublish(project.id)}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 text-[15px] font-semibold text-white transition hover:bg-white/20 disabled:opacity-60"
+            className="flex h-[41px] w-[41px] shrink-0 items-center justify-center rounded-[11px] border border-white/25 bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-60"
           >
             {publishing ? (
               <Loader2 className="size-4 animate-spin" />
             ) : (
               <Globe className="size-4" />
             )}
-            {project.isPublic
-              ? t("cockpit.resume.published")
-              : t("cockpit.resume.publish")}
+            {/* Solo l'icona: nel riferimento le azioni secondarie sono due —
+                Anteprima e Duplica — e un terzo pulsante della stessa larghezza
+                sbilanciava la composizione. Il nome resta in `aria-label` e
+                `title`, quindi non sparisce per chi usa uno screen reader. */}
+            <span className="sr-only">
+              {project.isPublic
+                ? t("cockpit.resume.published")
+                : t("cockpit.resume.publish")}
+            </span>
           </button>
         </div>
       </div>

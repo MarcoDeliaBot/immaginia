@@ -219,7 +219,11 @@ try {
       ? Math.min(...nodes.map((node) => parseFloat(getComputedStyle(node).fontSize)))
       : 99;
   });
-  check(smallest >= 13, `nessun badge sotto i 13px (minimo ${smallest}px)`);
+  // 11px e' il minimo fissato dal correttivo del 27/7 (sezione 16: badge
+  // 11-12px). Prima la soglia era 13 perche' era la regola generale dei testi;
+  // il prompt distingue i BADGE dal corpo del testo, e i badge a 13px
+  // schiacciavano la card.
+  check(smallest >= 11, `nessun badge sotto gli 11px (minimo ${smallest}px)`);
 } catch (error) {
   check(false, `eccezione: ${error?.message || error}`);
 }
