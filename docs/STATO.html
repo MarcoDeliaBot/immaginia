@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.27-33</title>
+  <title>Immaginia · Stato 2026.07.27-34</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,17 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.27-33 · aggiornata 27 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.27-34 · aggiornata 27 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — Creative Cockpit</h2>
+  <h2>Ultima consegna — le rifiniture del timbro</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">34 · MISURA</span><h3>Il passo cresce col pennello</h3><p>I tasti <code>[</code> e <code>]</code> cambiano la misura senza staccarsi dal foglio. Due pixel su un pennello da 6 sono un terzo della sua misura; gli stessi due su uno da 120 sono impercettibili. Il passo e&apos; un ottavo di quello che hai in mano.</p></article>
+    <article class="card ok"><span class="tag ok">34 · GOMMA</span><h3>Toglie il ritocco, non la foto</h3><p>Non e&apos; un attrezzo nuovo: e&apos; lo stesso pennello che invece di aggiungere toglie, e toglie <b>solo dal livello di ritocco</b>. Una gomma che avesse intaccato l&apos;originale sarebbe stata la contraddizione peggiore del ritocco non distruttivo.</p></article>
+    <article class="card ok"><span class="tag ok">34 · PENNA</span><h3>Il mouse riporta 0,5 per sempre</h3><p>Con una penna grafica l&apos;intensita&apos; segue la mano. Ma il mouse dichiara pressione 0,5 fissa e certi browser 0: preso alla lettera, avrebbe dipinto per sempre a meta&apos; intensita&apos; — o per niente. Chi non ha una penna non si accorge che la funzione esiste.</p></article>
+    <article class="card warn"><span class="tag warn">34 · TROVATO</span><h3>La verifica anti-SSRF passava senza verificare</h3><p>Il proxy immagini risponde 403 sia per firma non valida sia per host non ammesso, e il test guardava solo il numero. Leggeva il rifiuto sbagliato e scriveva OK: <b>se qualcuno avesse cancellato la whitelist, sarebbe rimasto verde</b>. Una verifica che mente e&apos; peggio di una che manca.</p></article>
     <article class="card ok"><span class="tag ok">33 · AZIONI</span><h3>Sei pulsanti al posto di uno</h3><p>Al passaggio del mouse compariva il solo <code>•••</code>: duplicare, rinominare, pubblicare stavano tutti dietro due clic e la lettura di un menu. «Le azioni importanti non emergono» era la segnalazione, ed era giusta. Ora: Modifica · Ridimensiona · Duplica · Condividi · <code>•••</code>.</p></article>
     <article class="card ok"><span class="tag ok">33 · RIUSO</span><h3>«Ridimensiona» non e&apos; costato una riga</h3><p>Riusa <code>?strumento=settings</code>, il collegamento diretto scritto due giorni fa per le pagine-strumento. E il test lega le due cose: se quel parametro cambiasse nome, il pulsante aprirebbe l&apos;editor senza pannello <b>e senza errore</b>.</p></article>
     <article class="card warn"><span class="tag warn">33 · MISURATO</span><h3>La barra copriva i metadati</h3><p>Era ancorata alla card intera invece che all&apos;anteprima: compariva sopra titolo e dettagli, cioe&apos; proprio quello che serve per scegliere. <code>tsc</code>, eslint e il test erano tutti verdi — «esiste», «e&apos; visibile», «si clicca» erano veri. L&apos;ho trovato <b>misurando i rettangoli</b>, e adesso la misura sta dentro il test.</p></article>

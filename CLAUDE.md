@@ -139,6 +139,25 @@ Environment Variables**, non su GitHub.
   e altre trenta stringhe altrove. La regola non scattava mai, in silenzio. Chi
   conosce la lingua (il componente, che ha `t`) passa l'etichetta; la logica pura
   non la indovina.
+- **Una prova non si aggancia a una parola tradotta** (27/7, ramo rosso): il
+  menu delle schede aveva `aria-label="menu"` e quattro file di prova cercavano
+  quel testo. Tradurlo — cosa giusta — li ha rotti **senza nessun errore**, solo
+  un `TimeoutError` in CI un'ora dopo. Il testo è fatto per cambiare; un
+  `data-testid` no. E il gate che protegge questa regola guarda i **file di
+  prova**, non il componente: cercare la stringa nel sorgente pesca il commento
+  che spiega perché è stata tolta (sbagliato una volta, subito).
+- **`git add -A` con due sessioni sullo stesso clone** (27/7, ramo rosso due
+  volte): ha spinto la release di un'altra sessione a metà — quattro documenti
+  aggiornati, cinque fermi — e il gate di coerenza ha bocciato giustamente.
+  Finché c'è più di una sessione: `git add` con i **percorsi espliciti** di ciò
+  che hai toccato tu, mai `-A`.
+- **Una verifica che passa per il motivo sbagliato è peggio di una che manca**
+  (27/7): quella che manca si vede, quella che mente no. Il test del proxy
+  immagini controllava `status === 403` sull'anti-SSRF, ma il proxy risponde 403
+  sia per `bad-signature` sia per `host-not-allowed`: leggeva il rifiuto
+  sbagliato e scriveva OK. Cancellando la whitelist sarebbe rimasto **verde**.
+  Quando un endpoint ha più motivi per lo stesso stato, l'asserzione guarda il
+  **corpo**, non il numero.
 - **i18n async**: il dizionario si carica dopo il mount → nei test attendi il testo
   localizzato (waitForSelector/waitForFunction) prima di asserire.
 - **Un gate vede solo dove lo si punta** (27/7, costato una superficie intera):

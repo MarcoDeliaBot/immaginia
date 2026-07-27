@@ -498,11 +498,43 @@ check(
 // è la stessa bugia che il gate impedisce sulla roadmap pubblica.
 check(
   !/\| \*\*1\*\* \| Ridurre il blocco iniziale[^|]*\| ⬜ \|/.test(roadmap) &&
-    roadmap.includes("RELEASE 2026.07.27-33") &&
+    roadmap.includes("RELEASE 2026.07.27-34") &&
     continua.includes("Cockpit 3, il seguito") &&
     stato.includes("Sei pulsanti al posto di uno") &&
     publicPage.includes("invece del solo pulsante"),
   "la release 33 è registrata ovunque e la tabella degli interventi dice lo stato vero",
+);
+
+// Le rifiniture del timbro non sono un dettaglio da changelog: sono la terza
+// consegna sullo stesso strumento, e la prova in browser deve restare citata.
+check(
+  roadmap.includes("RELEASE 2026.07.27-34") &&
+    continua.includes("due verdi che mentivano") &&
+    stato.includes("Il passo cresce col pennello") &&
+    publicPage.includes("i tasti [ e ] cambiano la misura"),
+  "le rifiniture del timbro sono registrate ovunque, changelog pubblico compreso",
+);
+// Una verifica che passa per il motivo sbagliato e' peggio di una che manca:
+// quella non si vede. Il rimedio resta scritto dove si rilegge.
+check(
+  read("e2e/test-images-providers.ts").includes('evilRes.error === "host-not-allowed"') &&
+    read("e2e/test-images-providers.ts").includes('bad.error === "bad-signature"'),
+  "il test del proxy distingue il rifiuto di firma da quello di host",
+);
+// Il selettore che dipendeva da una parola tradotta ha reso rosso il ramo
+// principale una volta: non deve tornarci. Il controllo guarda le PROVE, non il
+// componente — cercare la stringa nel sorgente pescherebbe il commento che
+// spiega perche' e' stata tolta, ed e' esattamente quello che e' successo.
+const provePerCardMenu = [
+  "e2e/test-dashboard-organization.mjs",
+  "e2e/test-dashboard-pages.mjs",
+  "e2e/test-s1-badge.mjs",
+  "e2e/test-social.mjs",
+];
+check(
+  read("src/app/(dashboard)/projects-view.tsx").includes('data-testid="card-menu"') &&
+    provePerCardMenu.every((file) => !read(file).includes('aria-label="menu"')),
+  "il menu delle schede si aggancia a un id stabile, non a una parola tradotta",
 );
 
 console.log(

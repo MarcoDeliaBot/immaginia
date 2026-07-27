@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-33";
+const ROADMAP_VERSION = "2026.07.27-34";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-34
+  "Timbro clone: i tasti [ e ] cambiano la misura senza staccarsi dal disegno, con un passo che cresce insieme al pennello",
+  "Timbro clone: la gomma toglie il ritocco appena fatto e lascia la foto originale intatta",
+  "Timbro clone: con una penna grafica l\u2019intensita' segue la pressione della mano, con il mouse non cambia nulla",
   // Release 2026.07.27-33
   "Passando il mouse su un progetto compaiono le azioni piu' usate — Modifica, Ridimensiona, Duplica, Condividi — invece del solo pulsante «•••»: duplicare o pubblicare non costa piu' due clic e la lettura di un menu",
   "«Ridimensiona» apre direttamente il pannello del formato, senza cercarlo dentro l'editor",

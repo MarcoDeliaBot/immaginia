@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-34",
+    date: "2026-07-27",
+    title: "Il timbro clone, rifinito",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Cambi la misura del timbro con i tasti [ e ] senza staccarti dal disegno, come in Photoshop. Il passo cresce con il pennello: fine quando e' piccolo, veloce quando e' grande.",
+      },
+      {
+        kind: "nuovo",
+        text: "La gomma toglie il ritocco che hai appena fatto e lascia la foto originale intatta: e' lo stesso pennello, che invece di aggiungere toglie.",
+      },
+      {
+        kind: "nuovo",
+        text: "Con una penna grafica l'intensita' del timbro segue la pressione della mano. Con il mouse non cambia nulla.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-33",
     date: "2026-07-27",
     title: "Le azioni sui progetti escono dal menu",

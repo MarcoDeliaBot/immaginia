@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-33`, Cockpit 3: la barra rapida sulle card, lo stato «Bozza», «+ Crea» sempre visibile) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-34`, rifiniture del timbro: `[` e `]`, la gomma sul ritocco, la pressione della penna) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,81 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-34 — le rifiniture del timbro, e due verdi che mentivano
+
+Marco: «Rifiniture del timbro: scorciatoie `[` e `]`, gomma sul livello di
+ritocco, pressione della penna grafica.»
+
+### 1 · `[` e `]` — la misura si cambia senza staccarsi dal foglio
+
+Sono le scorciatoie di Photoshop, GIMP, Krita e Procreate: chi ritocca le ha
+nelle dita. Inventarne altre due avrebbe significato chiedere a quelle persone
+di **disimparare** qualcosa.
+
+Il passo non è fisso, ed è la parte che conta: due pixel su un pennello da 6
+sono un terzo della sua misura, gli stessi due su un pennello da 120 sono
+impercettibili e per raddoppiarlo servirebbero sessanta pressioni. Il passo è
+**un ottavo della misura corrente**: controllo fine dove serve, corsa veloce
+dove serve.
+
+Dentro un campo di testo le parentesi quadre si scrivono e basta — altrimenti
+rinominare un progetto sarebbe diventato impossibile.
+
+### 2 · La gomma, e la promessa che non si poteva rompere
+
+Non è un attrezzo nuovo: è **lo stesso pennello che invece di aggiungere
+toglie**, e toglie **solo dal livello di ritocco**. La foto sotto resta intatta.
+Una gomma che avesse intaccato l'originale sarebbe stata la contraddizione
+peggiore possibile del ritocco non distruttivo.
+
+Un dettaglio che non si vede e senza il quale non funziona: cancellando, il
+canvas di lettura torna a mostrare la foto originale in quel punto. Senza,
+la passata successiva avrebbe ripescato i pixel appena cancellati.
+
+E la gomma **non pretende una sorgente**: chiedere di sceglierne una per
+cancellare non avrebbe avuto senso.
+
+### 3 · La pressione della penna, e il caso che rovinava tutto
+
+Con una penna grafica l'intensità segue la mano. Ma **il mouse riporta pressione
+0,5 fissa** e certi browser riportano 0: presa alla lettera, un mouse avrebbe
+dipinto per sempre a metà intensità — o a zero, cioè non avrebbe dipinto. Il
+difetto sarebbe stato «il timbro è diventato debole», senza nessun indizio.
+
+Solo `pointerType: "pen"` con una pressione diversa dai valori fissi è una penna
+che sta davvero misurando. Chi non ne ha una non deve accorgersi che questa
+funzione esiste.
+
+Quindici prove nuove sulle regole pure, timbro **17/17** in browser.
+
+### 4 · Il ramo principale rosso, due volte, e nessuna delle due per il codice
+
+**Un selettore agganciato a una parola tradotta.** Il menu delle schede aveva
+`aria-label="menu"` — inglese fisso su trentadue lingue — e una sessione
+parallela l'ha giustamente tradotto. Quattro file di prova cercavano quel testo:
+tradurre una parola li ha rotti **senza dare nessun errore**, solo un
+`TimeoutError` in CI un'ora dopo. Il rimedio non è rimettere l'inglese: il
+pulsante ha ora `data-testid="card-menu"`. Un identificatore di prova non è
+contenuto — non si traduce, e chi lo tocca sa di toccare un contratto.
+
+**Un `git add -A` con due sessioni sullo stesso clone.** Ha spinto la release
+`-33` a metà: quattro documenti aggiornati, cinque fermi. Il gate di coerenza ha
+fatto esattamente il suo mestiere — 52/61 e ramo rosso. Da adesso: `git add` con
+i percorsi espliciti, mai `-A`, finché c'è più di una sessione.
+
+### 5 · La verifica anti-SSRF passava senza verificare niente
+
+La più importante del file, e mentiva. Il proxy immagini risponde 403 per due
+motivi diversi — `bad-signature` e `host-not-allowed` — e il test guardava solo
+il **numero**. Con i segreti disallineati, `example.com` veniva respinto per la
+firma: la richiesta non arrivava mai al controllo dell'host, ma il test scriveva
+OK. **Se qualcuno avesse cancellato la whitelist, sarebbe rimasto verde.**
+
+Una verifica che passa per il motivo sbagliato è peggio di una che non c'è: una
+che manca si vede, una che mente no. Ora ogni controllo pretende il codice
+d'errore giusto. Provato sul serio — server avviato con un segreto noto,
+**26/26**, con `host-not-allowed` verificato davvero.
 
 ## ✅ RELEASE 2026.07.27-33 — Cockpit 3, il seguito: le azioni escono dal menu
 
