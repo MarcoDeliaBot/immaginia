@@ -411,13 +411,41 @@ check(
   "Quest è compressa e i suoi test seguono il flusso nuovo, in entrambi i versi",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.27-31") &&
+  roadmap.includes("RELEASE 2026.07.27-32") &&
     continua.includes("Creative Cockpit, interventi 1 e 2") &&
     stato.includes("La Dashboard suggerisce, non elenca") &&
     publicPage.includes("riprendere l'ultimo progetto") &&
     changelog.includes("2026.07.27-26"),
   "la release del Cockpit è registrata ovunque, changelog pubblico compreso",
 );
+
+// ── OGNI FUNZIONE NUOVA HA LA SUA PROVA IN BROWSER ──
+// Il 27/7 un controllo ha scoperto che quattro funzioni su cinque consegnate in
+// giornata non avevano nessuna verifica che fossero raggiungibili e funzionanti.
+// E' la classe di difetto che sul timbro clone e' costata tre consegne: tsc
+// pulito, unitari verdi, contratto al completo, e lo strumento inservibile.
+//
+// Questo controllo non puo' provare che le prove siano BUONE — nessun controllo
+// puo' — ma pretende che esistano e che girino in CI. Toglierle diventa una
+// scelta esplicita invece di una dimenticanza.
+const SMOKE_RICHIESTI = [
+  "e2e/smoke-clone-stamp.mjs",
+  "e2e/smoke-mask-shapes.mjs",
+  "e2e/smoke-editor-additions.mjs",
+];
+const pkg = read("package.json");
+for (const file of SMOKE_RICHIESTI) {
+  check(
+    existsSync(resolve(root, file)) && pkg.includes(file),
+    `${file} esiste e gira dentro test:e2e:smoke`,
+  );
+}
+check(
+  claudeMd.includes("Una funzione senza prova in browser non e' consegnata".replace("e'", "è")) ||
+    claudeMd.includes("senza prova in browser non è consegnata"),
+  "la lezione sulle prove in browser resta scritta in CLAUDE.md",
+);
+
 
 // ── LA VERSIONE DEVE ESSERE LA STESSA IN TUTTI I DOCUMENTI ──
 // Il 27/7 e' venuto fuori che `CONDIVIDERE-CON-CHATGPT.md` era rimasto DUE

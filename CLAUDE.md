@@ -127,6 +127,18 @@ Environment Variables**, non su GitHub.
 - **Un pannello che si aggancia a `editor` si rismonta a ogni salvataggio**:
   usare `[canvas, attivo]` come dipendenze dell'effetto e tenere i gestori in un
   `useRef`, altrimenti il cleanup interrompe quello che l'utente sta facendo.
+- **Una funzione senza prova in browser non è consegnata** (27/7, terza volta):
+  `tsc` pulito, unitari verdi e contratto dei plugin al completo non dicono
+  NIENTE su ciò che conta — che premendo un pulsante succeda qualcosa di
+  visibile. Il timbro clone è costato tre consegne per questo. Ogni funzione
+  nuova vuole una riga in un `e2e/smoke-*.mjs` che verifichi l'**effetto** (il
+  foglio cambia, il livello nasce, i colori cambiano), non l'esistenza.
+- **Un nome mostrato all'utente è tradotto, quindi non si confronta a mano**
+  (27/7): «Da completare» cercava progetti chiamati «senza titolo», mentre
+  l'editor li chiama `t("dash.untitled")` = «Progetto senza titolo» in italiano
+  e altre trenta stringhe altrove. La regola non scattava mai, in silenzio. Chi
+  conosce la lingua (il componente, che ha `t`) passa l'etichetta; la logica pura
+  non la indovina.
 - **i18n async**: il dizionario si carica dopo il mount → nei test attendi il testo
   localizzato (waitForSelector/waitForFunction) prima di asserire.
 - **Un gate vede solo dove lo si punta** (27/7, costato una superficie intera):

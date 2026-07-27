@@ -47,6 +47,27 @@ describe("i progetti senza nome", () => {
     }
   });
 
+  it("il nome VERO che l'editor mette: «Progetto senza titolo»", () => {
+    // Il difetto trovato controllando il 27/7: la regola cercava «senza titolo»
+    // esatto, mentre `t("dash.untitled")` vale «Progetto senza titolo» in
+    // italiano e «Untitled project» in inglese. Non combaciando, il pannello
+    // non avrebbe segnalato MAI niente — e sarebbe sembrato «tutto a posto».
+    assert.equal(isUnnamed("Progetto senza titolo"), true);
+    assert.equal(isUnnamed("Untitled project"), true);
+  });
+
+  it("nelle altre lingue l'etichetta si passa, non si indovina", () => {
+    // Trenta lingue, trenta stringhe: una regola che prova a indovinarle e' una
+    // regola che sbaglia. Chi conosce la lingua e' il componente, e gliela passa.
+    assert.equal(isUnnamed("Projet sans titre"), false, "non e' fra quelle note");
+    assert.equal(isUnnamed("Projet sans titre", ["Projet sans titre"]), true);
+    assert.equal(isUnnamed("  projet SANS titre  ", ["Projet sans titre"]), true);
+  });
+
+  it("un'etichetta vuota non trasforma ogni progetto in «senza nome»", () => {
+    assert.equal(isUnnamed("Volantino", [""]), false);
+  });
+
   it("un nome vero non e' «senza nome»", () => {
     for (const nome of ["Volantino", "Post saldi", "A4 cliente"]) {
       assert.equal(isUnnamed(nome), false, nome);

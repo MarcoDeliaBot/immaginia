@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-31";
+const ROADMAP_VERSION = "2026.07.27-32";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-32
+  "Corretto: «Da completare» non ti avrebbe mai segnalato un progetto ancora chiamato «Progetto senza titolo», perche' la regola cercava un nome diverso da quello che l\u2019editor usa davvero",
+  "Ricolorazione, statistiche e blocchi hanno adesso una prova automatica che verifica non che esistano, ma che facciano davvero qualcosa",
   // Release 2026.07.27-31
   "Una sezione «Da completare» che dice cosa manca davvero: pubblicati senza versione verticale, progetti ancora chiamati «Senza titolo», bozze ferme da due settimane. Ogni riga ha il suo «Mostrameli»",
   "Se non c\u2019e\u2019 niente da completare, la sezione non compare affatto",

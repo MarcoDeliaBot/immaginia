@@ -54,11 +54,38 @@ export interface Todo {
   count: number;
 }
 
-/** Il nome che l'editor mette a un progetto appena creato. */
-const NOMI_VUOTI = new Set(["", "senza titolo", "untitled", "nuovo progetto", "new project"]);
+/**
+ * I nomi che l'editor mette da solo a un progetto appena creato.
+ *
+ * ── UN DIFETTO TROVATO CONTROLLANDO, NON PROVANDO (27/7) ──
+ * La prima versione confrontava con «senza titolo» e «untitled». Il nome vero e'
+ * `t("dash.untitled")` — cioe' **«Progetto senza titolo»** in italiano e
+ * «Untitled project» in inglese, e altre trenta stringhe nelle altre lingue.
+ * Nessuna delle due combaciava: la regola non avrebbe segnalato MAI niente, in
+ * silenzio, e il pannello sarebbe sembrato semplicemente «vuoto perche' e' tutto
+ * a posto».
+ *
+ * Qui restano i due nomi che coprono la stragrande maggioranza dei casi, ma
+ * l'etichetta giusta la passa chi la conosce: il componente ha `t`, questa
+ * funzione no. Una regola che indovina la lingua e' una regola che sbaglia.
+ */
+const NOMI_VUOTI = new Set([
+  "",
+  "senza titolo",
+  "progetto senza titolo",
+  "untitled",
+  "untitled project",
+  "nuovo progetto",
+  "new project",
+]);
 
-export const isUnnamed = (nome: string): boolean =>
-  NOMI_VUOTI.has(nome.trim().toLowerCase());
+const normalizza = (nome: string): string => nome.trim().toLowerCase();
+
+export const isUnnamed = (nome: string, etichette: readonly string[] = []): boolean => {
+  const n = normalizza(nome);
+  if (NOMI_VUOTI.has(n)) return true;
+  return etichette.some((e) => normalizza(e) === n && n.length > 0);
+};
 
 /** Verticale = più alto che largo, con un margine. Un quadrato non lo è. */
 export const isVertical = (w: number, h: number): boolean =>
@@ -93,6 +120,8 @@ const giorniFa = (data: string | Date | undefined, adesso: number): number => {
 export const findTodos = (
   progetti: readonly ProjectLike[],
   adesso: number,
+  /** Il nome che l'editor da' ai progetti nuovi, nella lingua di chi guarda. */
+  etichetteVuote: readonly string[] = [],
 ): Todo[] => {
   const out: Todo[] = [];
 
@@ -118,7 +147,9 @@ export const findTodos = (
     });
   }
 
-  const senzaNome = progetti.filter((p) => isUnnamed(p.name)).map((p) => p.id);
+  const senzaNome = progetti
+    .filter((p) => isUnnamed(p.name, etichetteVuote))
+    .map((p) => p.id);
   if (senzaNome.length) {
     out.push({ kind: "senza-nome", ids: senzaNome, count: senzaNome.length });
   }
@@ -127,7 +158,7 @@ export const findTodos = (
     .filter(
       (p) =>
         !p.isPublic &&
-        !isUnnamed(p.name) &&
+        !isUnnamed(p.name, etichetteVuote) &&
         giorniFa(p.updatedAt, adesso) >= GIORNI_FERMA,
     )
     .map((p) => p.id);

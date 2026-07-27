@@ -43,7 +43,11 @@ export const TodoSection = ({ progetti, onShow }: Props) => {
   const { t } = useI18n();
   // L'orologio si legge qui e si passa alle regole: una funzione che guarda
   // l'ora da sé non si può provare due volte con lo stesso risultato.
-  const todos = useMemo(() => findTodos(progetti, Date.now()), [progetti]);
+  // L'etichetta dei progetti senza nome arriva da qui, dove si conosce la
+  // lingua. Farla indovinare alle regole significherebbe non segnalarne mai
+  // nessuno per chi lavora in una delle altre trenta lingue.
+  const vuoto = t("dash.untitled");
+  const todos = useMemo(() => findTodos(progetti, Date.now(), [vuoto]), [progetti, vuoto]);
 
   // Niente da dire, niente da mostrare. Vedi la nota in testa.
   if (!todos.length) return null;

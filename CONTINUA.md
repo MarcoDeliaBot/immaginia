@@ -8,6 +8,51 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-32 — la verifica trova due cose, e la seconda è grossa
+
+Marco ha chiesto di verificare il lavoro. Rieseguire i verdi non è una verifica:
+quello che serviva era cercare **ciò che è rotto senza dirlo**. Ha trovato due
+cose.
+
+### 1 · Quattro funzioni su cinque non avevano nessuna prova in browser
+
+Di quanto consegnato ieri e oggi, solo le **maschere pronte** avevano una prova
+che fossero raggiungibili e funzionanti. Ricolorazione, statistiche, blocchi e
+«i miei blocchi» avevano `tsc` pulito, unitari verdi, budget rispettati — e
+nessuno che avesse mai verificato **che premendo il pulsante succedesse
+qualcosa**.
+
+È la classe di difetto che sul timbro clone è costata **tre consegne**.
+
+`e2e/smoke-editor-additions.mjs`, nove verifiche. Non che la funzione esista:
+che **faccia**. Il numero di oggetti sul foglio prima e dopo, la percentuale
+scelta che finisce davvero nell'anello, i colori che cambiano davvero.
+
+Buona notizia: **funzionano tutte, 9/9**. Ma questo si sapeva solo adesso.
+
+### 2 · «Da completare» non avrebbe segnalato mai un progetto senza nome
+
+Il difetto vero, e in silenzio. La regola confrontava il nome con «senza
+titolo» e «untitled». Il nome che l'editor mette davvero è
+`t("dash.untitled")` — cioè **«Progetto senza titolo»** in italiano e «Untitled
+project» in inglese, più altre trenta stringhe nelle altre lingue.
+
+Nessuna delle due combaciava. Il pannello non avrebbe mai mostrato quella riga,
+e sarebbe sembrato semplicemente «vuoto perché è tutto a posto».
+
+Ora l'etichetta la passa **chi conosce la lingua** — il componente ha `t`, la
+regola no. Una regola che prova a indovinare la lingua è una regola che sbaglia.
+Tre test nuovi usano le **stringhe vere dei dizionari**, che è ciò che mancava:
+i primi test usavano nomi inventati che combaciavano per caso.
+
+### Il resto della verifica
+
+CI verde su tutte le consegne della giornata · `tsc` pulito · eslint pulito ·
+unit **675/675** · contratto plugin 11/11 · coerenza roadmap 57/57 · 0 pagine
+pubbliche che leggono il database senza cache · 0 selezioni pesanti non
+giustificate · budget rispettati · `npm run staging` verde su tutte e otto le
+suite.
+
 ## ✅ RELEASE 2026.07.27-31 — «Da completare»: cosa manca, detto prima
 
 Prima parte dell'intervento 4 del Cockpit, che era la voce 2 della richiesta.

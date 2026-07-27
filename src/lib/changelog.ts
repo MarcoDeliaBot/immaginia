@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-32",
+    date: "2026-07-27",
+    title: "Un controllo, e due cose sistemate",
+    changes: [
+      {
+        kind: "corretto",
+        text: "«Da completare» non ti avrebbe mai segnalato un progetto ancora chiamato «Progetto senza titolo»: la regola cercava un nome diverso da quello che l'editor usa davvero. Adesso li trova, in tutte le lingue.",
+      },
+      {
+        kind: "migliorato",
+        text: "Ricolorazione, statistiche e blocchi hanno adesso una prova automatica che verifica non che esistano, ma che facciano davvero qualcosa quando premi il pulsante.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-31",
     date: "2026-07-27",
     title: "«Da completare»: la Dashboard ti dice cosa manca",
