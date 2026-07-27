@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.27-34</title>
+  <title>Immaginia · Stato 2026.07.27-35</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.27-34 · aggiornata 27 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.27-35 · aggiornata 27 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — le rifiniture del timbro</h2>
+  <h2>Ultima consegna — penna, mockup, animazioni</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">35 · PENNA</span><h3>L&apos;ultima cosa per cui si usciva</h3><p>La roadmap la chiamava cosi&apos;: «l&apos;unica cosa per cui un utente deve uscire da Immaginia». Clic fa un angolo, clic e trascina fa una curva. Il primo punto e&apos; disegnato QUADRATO perche&apos; e&apos; l&apos;unico su cui bisogna saper mirare.</p></article>
+    <article class="card ok"><span class="tag ok">35 · MOCKUP</span><h3>Il problema della licenza, tolto invece che gestito</h3><p>Il costo della voce era «reperire mockup con licenza libera». Le fotografie che si trovano in giro vietano quasi tutte la ridistribuzione. Quindi i prodotti li disegniamo NOI, in vettoriale: pesano meno di un JPEG, restano nitidi, e il problema sparisce.</p></article>
+    <article class="card ok"><span class="tag ok">35 · ANIMAZIONI</span><h3>La decisione presa insieme, non dopo</h3><p>Il punto C chiedeva di scegliere fra WebCodecs e ffmpeg.wasm INSIEME alle animazioni. Risposta: nessuno dei due. Si usa <code>MediaRecorder</code> sul flusso del canvas — zero dipendenze nuove, stessa accelerazione hardware. E i fotogrammi si chiedono a un ISTANTE, non a un indice: e&apos; cio&apos; che rende la scelta reversibile.</p></article>
+    <article class="card warn"><span class="tag warn">35 · TROVATO</span><h3>Sui deck i pulsanti non si potevano premere</h3><p>Un test che nessuno eseguiva da una settimana, rimesso in CI, ha trovato questo: sulle schede multipagina l&apos;anteprima a scorrimento copriva la barra rapida e prendeva i clic. I pulsanti si vedevano, erano illuminati, e non rispondevano. Nessun errore da nessuna parte.</p></article>
+    <article class="card warn"><span class="tag warn">35 · NON FATTO</span><h3>La GIF, e la registrazione non provata</h3><p>La GIF vuole un codificatore LZW e la riduzione a 256 colori: a meta&apos; darebbe file che certi programmi non aprono. E la registrazione manda in crash il guscio senza interfaccia con cui girano le prove — su un browser vero funziona, in CI non e&apos; verificabile. Scritto qui invece che nascosto sotto un verde.</p></article>
     <article class="card ok"><span class="tag ok">34 · MISURA</span><h3>Il passo cresce col pennello</h3><p>I tasti <code>[</code> e <code>]</code> cambiano la misura senza staccarsi dal foglio. Due pixel su un pennello da 6 sono un terzo della sua misura; gli stessi due su uno da 120 sono impercettibili. Il passo e&apos; un ottavo di quello che hai in mano.</p></article>
     <article class="card ok"><span class="tag ok">34 · GOMMA</span><h3>Toglie il ritocco, non la foto</h3><p>Non e&apos; un attrezzo nuovo: e&apos; lo stesso pennello che invece di aggiungere toglie, e toglie <b>solo dal livello di ritocco</b>. Una gomma che avesse intaccato l&apos;originale sarebbe stata la contraddizione peggiore del ritocco non distruttivo.</p></article>
     <article class="card ok"><span class="tag ok">34 · PENNA</span><h3>Il mouse riporta 0,5 per sempre</h3><p>Con una penna grafica l&apos;intensita&apos; segue la mano. Ma il mouse dichiara pressione 0,5 fissa e certi browser 0: preso alla lettera, avrebbe dipinto per sempre a meta&apos; intensita&apos; — o per niente. Chi non ha una penna non si accorge che la funzione esiste.</p></article>

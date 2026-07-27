@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-34`, rifiniture del timbro: `[` e `]`, la gomma sul ritocco, la pressione della penna) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-35`, penna Bézier, mockup di prodotto, animazioni con export video) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,94 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-35 — penna, mockup, animazioni: gli ultimi tre pezzi grossi
+
+Marco: «Allora seguiamo il tuo consiglio. Risolvi tutto e completali.»
+
+Tre voci fra le più care della roadmap, più il test orfano che era rimasto in
+sospeso — e che è stato il primo a ripagare.
+
+### 1 · Il test che nessuno eseguiva ha trovato un difetto vero
+
+`e2e/test-social.mjs` non era referenziato né in `package.json` né nei workflow:
+fermo al 20 luglio, cercava `/esplora` (rinominata `/gallery`) e uno stato vuoto
+che aveva cambiato nome. Riparato e **rimesso in CI**, la prima cosa che ha fatto
+è stata trovare questo:
+
+> **Sulle schede multipagina le azioni non si potevano premere.** Su un deck,
+> passando il mouse compare l'anteprima a scorrimento delle pagine, a `z-20`. La
+> barra rapida e la stella non avevano nessun z-index. Il puntatore finiva
+> **sempre** sulla miniatura: i pulsanti si vedevano, erano illuminati, e non
+> rispondevano. Nessun errore in console, niente in rete.
+
+È la stessa trappola del livello di ritocco sopra la foto (26/7), qui in DOM.
+Invece di forzare il clic — che avrebbe nascosto il difetto e fatto passare il
+test su un pulsante impossibile da premere — si è chiesto al browser **chi riceve
+davvero il puntatore** in quel punto. Quella domanda è diventata una verifica.
+
+### 2 · Penna Bézier (A4) — l'ultima cosa per cui si usciva da Immaginia
+
+Clic fa un angolo, clic e trascina fa una curva con le maniglie speculari. Si
+chiude tornando sul primo punto, disegnato **quadrato** perché è l'unico su cui
+bisogna saper mirare.
+
+Due punti d'angolo danno `L` e non una cubica degenere: la stessa retta, ma con
+un terzo dei numeri — e quella stringa finisce nel JSON del progetto, nel
+database e in ogni salvataggio.
+
+**La trappola di `buildEditor` pagata una quarta volta**, e stavolta l'ha presa
+la prova. Il motore della penna è a caricamento differito per rispettare il
+budget, e il ponte che lo carica teneva lo stato in una chiusura: appena si
+salvava, il ponte rinasceva vuoto e il pannello si congelava a «0 punti» mentre
+l'utente disegnava. `e2e/smoke-pen.mjs` l'ha trovato in venti secondi. È
+esattamente il motivo per cui quella disciplina esiste.
+
+L'estrazione ha tolto più di quanto la penna aggiungesse, quindi **il tetto
+scende** a 1 398 000 B: è l'altra metà della stessa regola.
+
+### 3 · Mockup di prodotto (B4) — il problema della licenza tolto di mezzo
+
+Il costo indicato era «reperire mockup con licenza libera», e quello era il
+problema vero: le fotografie che si trovano in giro sono quasi tutte sotto
+licenze che vietano la ridistribuzione.
+
+Quindi i mockup **li disegniamo noi**, in vettoriale. Pesa meno di qualunque
+JPEG, resta nitido a ogni ingrandimento, e il problema sparisce invece di essere
+amministrato. Cinque prodotti: maglietta, confezione, schermo, borsa, quadro.
+
+L'area di stampa è un **parallelogramma**, dichiarato con tre angoli e non
+quattro: su un parallelogramma l'affine è esatta, su un quadrilatero generico
+servirebbe una prospettiva vera e approssimarla darebbe un'immagine storta.
+Chiedere quattro angoli permetterebbe di scriverne uno che parallelogramma non è.
+
+### 4 · Animazioni ed export (A1 + C) — e la decisione sul codificatore
+
+Non «una dissolvenza»: un modello temporale sul documento. Otto entrate/uscite,
+quattro movimenti continui, ritardo per elemento, durata per pagina.
+
+**La decisione che la roadmap chiedeva di prendere insieme e non dopo: nessuno
+dei due.** ffmpeg.wasm vorrebbe dire centinaia di PNG dati a un codificatore
+software — lento proprio nel formato più richiesto, cioè quello che il punto C
+diceva di evitare. WebCodecs è la direzione giusta ma produce pacchetti, non un
+file: servirebbe un multiplatore MP4 in più. Oggi si usa **`MediaRecorder` sul
+flusso del canvas**: dentro al browser, zero dipendenze nuove, stessa
+accelerazione hardware, e il costo è il tempo del filmato.
+
+Il modello è già pronto per il passaggio: i fotogrammi si chiedono a un
+**istante** e non a un indice, quindi cambiare codificatore non toccherà né il
+documento né le animazioni salvate.
+
+### Quello che NON è stato consegnato, detto qui e non nascosto
+
+- **La GIF.** Vuole un codificatore LZW e la riduzione a 256 colori con
+  dithering: consegnarla a metà darebbe file che certi programmi aprono e altri
+  no. Resta in coda.
+- **La registrazione non è verificata automaticamente.** Manda in crash il guscio
+  senza interfaccia con cui girano le prove — prima con H.264, poi anche in WebM,
+  perché lì la scheda grafica è emulata via software. Su un browser vero
+  funziona; in CI non è provabile, e una prova che fa cadere il browser è peggio
+  di non averla. La prova verifica tutto il resto e **lo dichiara nel file**.
 
 ## ✅ RELEASE 2026.07.27-34 — le rifiniture del timbro, e due verdi che mentivano
 
@@ -2423,8 +2511,8 @@ produzione per misurare: la lettura resta statica, per la stessa ragione del
 
 | **B2** | ~~Creazione in blocco da CSV~~ ✅ **fatto (26/7)** | — | `csv-bulk.ts` (puro, 29 test) + `editor-bulk.ts`: segnaposto `{{nome}}`, lettore che regge punto e virgola, virgolette, a capo e BOM. Due modi: pagine fino ai posti liberi, o uno zip di PNG che non tocca il progetto |
 | **B1** | ~~**Maschere vere sui livelli**~~ ✅ **fatto (26/7)** | — | `layer-mask.ts` (puro, 21 test) + `editor-mask.ts`: maschera nuova o da una forma già disegnata, si modifica spostando la forma vera, si rovescia, si toglie. Sbloccato A4 |
-| **B4** | Mockup di prodotto | 1–2 gg | Reperire mockup con licenza libera. Il 70% del motore c'è già (pattern + deformazione) |
-| **A4** | Penna / curve di Bézier | 3–4 gg | **Meglio dopo B1.** È l'unica cosa per cui un utente deve uscire da Immaginia |
+| **B4** | ~~Mockup di prodotto~~ ✅ **fatto (27/7)** | — | `product-mockups.ts` (puro, 11 test) + `editor-mockup.ts`: cinque prodotti disegnati in vettoriale DA NOI, quindi zero vincoli di licenza. Area di stampa a parallelogramma (affine esatta), ombre in `multiply` dopo la stampa |
+| **A4** | ~~Penna / curve di Bézier~~ ✅ **fatto (27/7)** | — | `bezier-pen.ts` (puro, 21 test) + `editor-pen.ts`: clic angolo, trascina curva, maniglie speculari, chiusura sul primo punto. Motore a caricamento differito |
 
 ### Blocco D — dopo il cutover ServerPlan
 

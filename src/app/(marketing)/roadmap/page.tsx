@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-34";
+const ROADMAP_VERSION = "2026.07.27-35";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-35
+  "Penna e curve di Bezier: disegni una forma tua punto per punto, un clic fa un angolo e un clic trascinato fa una curva",
+  "Mockup di prodotto: il disegno finisce su maglietta, confezione, schermo, borsa o quadro, con i prodotti disegnati in vettoriale",
+  "Animazioni: entrata, uscita e movimento continuo per ogni elemento, con anteprima sul foglio e filmato scaricabile in MP4 o WebM",
+  "Corretto: sui progetti con piu' pagine i pulsanti al passaggio del mouse non si potevano premere, perche' l\u2019anteprima delle pagine prendeva il clic al posto loro",
   // Release 2026.07.27-34
   "Timbro clone: i tasti [ e ] cambiano la misura senza staccarsi dal disegno, con un passo che cresce insieme al pennello",
   "Timbro clone: la gomma toglie il ritocco appena fatto e lascia la foto originale intatta",

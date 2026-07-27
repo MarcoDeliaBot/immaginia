@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-35",
+    date: "2026-07-27",
+    title: "Penna, mockup e animazioni",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Penna e curve: disegni una forma tua punto per punto. Un clic fa un angolo, un clic trascinato fa una curva. E' l'ultima cosa per cui bisognava uscire da Immaginia.",
+      },
+      {
+        kind: "nuovo",
+        text: "Mockup di prodotto: il tuo disegno finisce su una maglietta, una confezione, uno schermo, una borsa o un quadro al muro. I prodotti sono disegnati in vettoriale dentro Immaginia, quindi restano nitidi a ogni ingrandimento.",
+      },
+      {
+        kind: "nuovo",
+        text: "Animazioni: fai entrare, uscire e muovere gli elementi, poi scarichi il filmato in MP4 o WebM. Prima di scaricare c'e' l'anteprima sul foglio, che e' gratis.",
+      },
+      {
+        kind: "corretto",
+        text: "Sui progetti con piu' pagine i pulsanti che compaiono al passaggio del mouse non si potevano premere: l'anteprima delle pagine ci finiva sopra e prendeva il clic al posto loro.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-34",
     date: "2026-07-27",
     title: "Il timbro clone, rifinito",

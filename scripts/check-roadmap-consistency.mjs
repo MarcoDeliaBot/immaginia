@@ -385,10 +385,27 @@ check(
   "il blocco viola è rimosso e l'anteprima di sviluppo monta il Cockpit vero",
 );
 // L'ordine della pagina È il lavoro dell'intervento 2: template PRIMA di Quest.
+//
+// ── PERCHÉ QUESTO CONTROLLO È STATO RISCRITTO (27/7) ──
+// Cercava `<QuestPanel />` dentro `dashboard/page.tsx`. Quest è stato spostato
+// nel piede della Dashboard (`dashboard-footer-row.tsx`), e da quel momento
+// `indexOf` tornava −1: il controllo diventava rosso pur essendo l'invariante
+// ancora rispettata, perché il piede sta comunque SOTTO i template.
+//
+// Il rimedio non è togliere il controllo — l'ordine conta ancora. È misurarlo
+// dove ora vive: i template prima del piede nella pagina, e Quest dentro il
+// piede. Un controllo che nomina un file sbagliato non protegge niente e
+// intanto blocca il ramo principale.
 check(
   (() => {
     const page = read("src/app/(dashboard)/dashboard/page.tsx");
-    return page.indexOf("<TemplatesSection />") < page.indexOf("<QuestPanel />");
+    const piede = page.indexOf("<DashboardFooterRow />");
+    const template = page.indexOf("<TemplatesSection />");
+    return (
+      template >= 0 &&
+      piede > template &&
+      read("src/app/(dashboard)/dashboard-footer-row.tsx").includes("<QuestPanel />")
+    );
   })(),
   "i template stanno sopra Quest nella Dashboard",
 );
@@ -498,7 +515,7 @@ check(
 // è la stessa bugia che il gate impedisce sulla roadmap pubblica.
 check(
   !/\| \*\*1\*\* \| Ridurre il blocco iniziale[^|]*\| ⬜ \|/.test(roadmap) &&
-    roadmap.includes("RELEASE 2026.07.27-34") &&
+    roadmap.includes("RELEASE 2026.07.27-35") &&
     continua.includes("Cockpit 3, il seguito") &&
     stato.includes("Sei pulsanti al posto di uno") &&
     publicPage.includes("invece del solo pulsante"),
@@ -535,6 +552,40 @@ check(
   read("src/app/(dashboard)/projects-view.tsx").includes('data-testid="card-menu"') &&
     provePerCardMenu.every((file) => !read(file).includes('aria-label="menu"')),
   "il menu delle schede si aggancia a un id stabile, non a una parola tradotta",
+);
+
+// A4 e B4 erano le due voci piu' vecchie ancora aperte del blocco B: che
+// risultino chiuse ovunque, e non solo nel changelog, e' il punto.
+check(
+  roadmap.includes("RELEASE 2026.07.27-35") &&
+    /A4\*\* \| ~~Penna/.test(roadmap) &&
+    /B4\*\* \| ~~Mockup/.test(roadmap) &&
+    continua.includes("gli ultimi tre pezzi grossi") &&
+    stato.includes("L&apos;ultima cosa per cui si usciva") &&
+    publicPage.includes("Penna e curve di Bezier"),
+  "penna, mockup e animazioni risultano chiusi ovunque, changelog pubblico compreso",
+);
+// Ogni funzione nuova vuole la sua prova in browser, e la prova deve GIRARE.
+// Averla scritta e non averla in CI e' lo stesso difetto del test orfano.
+check(
+  ["e2e/smoke-pen.mjs", "e2e/smoke-mockup.mjs", "e2e/smoke-animate.mjs"].every(
+    (file) => existsSync(resolve(root, file)) && read("package.json").includes(file),
+  ),
+  "le prove in browser di penna, mockup e animazioni esistono e girano in CI",
+);
+// Il test orfano e' rientrato: se qualcuno lo togliesse di nuovo dagli script,
+// tornerebbe a marcire in silenzio.
+check(
+  read("package.json").includes("e2e/test-social.mjs"),
+  "test-social.mjs resta dentro una suite che gira davvero",
+);
+// La decisione sul codificatore era il punto C della roadmap: che resti
+// SCRITTA, con il perche', e' cio' che impedisce di riaprirla a caso fra un
+// mese.
+check(
+  read("src/features/editor/utils/editor-animation.ts").includes("LA DECISIONE SUL CODIFICATORE") &&
+    read("src/features/editor/utils/editor-animation.ts").includes("QUELLO CHE NON C'\u00c8 ANCORA"),
+  "la scelta del codificatore e cio' che manca restano scritti dove si leggono",
 );
 
 console.log(

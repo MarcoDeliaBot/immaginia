@@ -53,9 +53,18 @@ await page.goto("http://localhost:3000/demo", {
 await page.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 const defaultRail = page.locator('[data-testid^="sidebar-"]');
-// Undici dal 25/7: si aggiunge Diagramma. È visibile di default perché uno
-// strumento nuovo nascosto dietro le preferenze non lo trova nessuno.
-check((await defaultRail.count()) === 11, "la rail mantiene le undici voci visibili di default (con Diagramma)");
+// Quattordici dal 27/7: undici piu' Penna, Mockup e Anima. Tutte e tre visibili
+// di default, per lo stesso motivo per cui lo era Diagramma dal 25/7 — uno
+// strumento nascosto dietro le preferenze non lo trova nessuno, e la bacchetta
+// magica irraggiungibile e' costata una consegna intera.
+//
+// Il numero e' scritto a mano apposta: e' un CONTRATTO, non una misura. La
+// barra e' la prima cosa che si vede aprendo l'editor, e nessuno deve poterci
+// aggiungere una voce senza accorgersene.
+check(
+  (await defaultRail.count()) === 14,
+  "la rail mantiene le quattordici voci visibili di default (con Penna, Mockup e Anima)",
+);
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
 
