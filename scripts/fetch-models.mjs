@@ -71,7 +71,24 @@ const ASSETS = [
   })),
 ];
 
-const fetchAsset = async ({ repo, file, minBytes }) => {
+/**
+ * Quanti tentativi, e perche' non uno solo (27/7).
+ *
+ * La consegna 29 e' finita rossa per questo: il download da Hugging Face del
+ * modello da 98 MB e' fallito una volta — `fetch failed`, un intoppo di rete —
+ * e da li' sono cascate due prove end-to-end con un messaggio che dava la colpa
+ * all'applicazione («il modello non e' servito da /models»).
+ *
+ * Un file grosso scaricato da un servizio esterno a OGNI build e' un punto
+ * fragile per costruzione: prima o poi la rete fa i capricci. Tre tentativi con
+ * attesa crescente costano pochi secondi nel caso peggiore e tolgono di mezzo la
+ * causa piu' frequente di consegna rossa che non dipende dal codice.
+ */
+const TENTATIVI = 3;
+
+const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const fetchAssetOnce = async ({ repo, file, minBytes }) => {
   const rel = join("public", "models", repo, file);
   const dest = join(process.cwd(), rel);
   const tmp = `${dest}.part`;
@@ -98,6 +115,32 @@ const fetchAsset = async ({ repo, file, minBytes }) => {
   }
   renameSync(tmp, dest); // pubblicazione atomica: mai un file a metà in public/
   return { rel, size };
+};
+
+/**
+ * Prova, riprova, e solo alla fine si arrende.
+ *
+ * L'attesa cresce (1s, 3s): un servizio che rifiuta per carico ha bisogno di un
+ * momento, e martellarlo subito peggiora le cose invece di risolverle. Il
+ * messaggio finale dice quanti tentativi sono stati fatti, cosi' chi legge il
+ * registro distingue «la rete ha fatto i capricci» da «l'indirizzo e' sbagliato».
+ */
+const fetchAsset = async (asset) => {
+  let ultimo;
+  for (let tentativo = 1; tentativo <= TENTATIVI; tentativo++) {
+    try {
+      return await fetchAssetOnce(asset);
+    } catch (error) {
+      ultimo = error;
+      if (tentativo < TENTATIVI) {
+        console.warn(
+          `[modelli] tentativo ${tentativo}/${TENTATIVI} fallito per ${asset.file} (${error.message}), riprovo`,
+        );
+        await attesa(tentativo * 2000);
+      }
+    }
+  }
+  throw new Error(`${ultimo?.message ?? "errore sconosciuto"} dopo ${TENTATIVI} tentativi`);
 };
 
 const main = async () => {
