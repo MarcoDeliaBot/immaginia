@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-36";
+const ROADMAP_VERSION = "2026.07.27-37";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,12 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-37
+  "Corretto: il marchio compariva due volte in alto a sinistra. Ora la barra in alto attraversa tutta la larghezza e il logo e' uno solo",
+  "Ogni formato ha il suo colore — rosa per il post social, viola per la storia, arancione per la presentazione — invece di sette icone grigie uguali: si riconoscono senza leggerle",
+  "I progetti stanno su cinque colonne, e il menu laterale mostra tutte le sezioni con le parole accanto alle icone",
+  "Corretto: le anteprime dei progetti orizzontali venivano tagliate — un post con «-50%» mostrava «50%». Adesso i verticali riempiono la scheda e gli altri si vedono interi",
+  "Corretto: con cinque colonne il pulsante «•••» delle schede finiva fuori dal riquadro e non si poteva premere",
   // Release 2026.07.27-36
   "La schermata iniziale ha una vera barra in alto: logo, ricerca larga con Ctrl+K, «Crea», notifiche e aiuto. Prima su computer non c'era nemmeno il logo, e i comandi stavano sparsi dentro la pagina",
   "La barra laterale si apre con le parole accanto alle icone, e resta aperta: non serve piu' ricordarsi cosa fa ogni simbolo",

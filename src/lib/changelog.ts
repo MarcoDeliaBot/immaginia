@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-37",
+    date: "2026-07-27",
+    title: "La schermata iniziale, allineata al disegno approvato",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il marchio compariva due volte in alto a sinistra: la barra in alto cominciava dopo il menu laterale, e nell'angolo restava il pulsante che lo apre. Ora la barra attraversa tutta la larghezza e il logo e' uno solo.",
+      },
+      {
+        kind: "migliorato",
+        text: "Ogni formato ha il suo colore — rosa per il post social, viola per la storia, arancione per la presentazione, turchese per il documento — invece di sette icone grigie uguali. Si riconoscono senza leggerle.",
+      },
+      {
+        kind: "migliorato",
+        text: "I progetti stanno su cinque colonne e il menu laterale mostra tutte le sezioni con le parole accanto alle icone.",
+      },
+      {
+        kind: "corretto",
+        text: "Le anteprime dei progetti orizzontali venivano TAGLIATE: un post con «-50%» mostrava «50%». Adesso i verticali riempiono la scheda e gli altri si vedono interi.",
+      },
+      {
+        kind: "corretto",
+        text: "Con cinque colonne il pulsante «•••» delle schede finiva fuori dal riquadro e non si poteva premere. Il numero di pagine e' salito in alto, e le azioni ci stanno di nuovo tutte.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-36",
     date: "2026-07-27",
     title: "La schermata iniziale, rifatta per il computer",

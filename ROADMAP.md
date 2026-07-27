@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-36`, Dashboard desktop riallineata: testata, sidebar estesa, 1440px, Controllo qualità) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-37`, Dashboard allineata al mockup: logo unico, icone colorate, cinque colonne — e quello che resta fuori) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -85,6 +85,100 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.27-37 — la Dashboard allineata al mockup, e i tre punti che restano fuori
+
+Terzo giro sul riferimento desktop. Marco ha indicato due segnali — logo
+duplicato, icone dei formati non colorate — dicendo che erano **sintomi di una
+mancata replica della composizione**, non due difetti da correggere. Aveva
+ragione: sono ripartito dal confronto sezione per sezione.
+
+### 1 · Il logo era duplicato perché la struttura era sbagliata
+
+Non c'erano due loghi per distrazione. La testata stava **dentro** la colonna
+del contenuto, quindi cominciava dopo la barra laterale: il simbolo finiva a
+224px dal bordo, e nell'angolo in alto a sinistra restava l'interruttore della
+barra. Due marchi a due centimetri l'uno dall'altro.
+
+Ora la testata attraversa tutta la larghezza e la barra comincia sotto —
+com'è nel riferimento. Non è allineamento: è ciò che fa leggere il logo come
+identità del prodotto invece che come intestazione di una colonna.
+L'interruttore è sceso in fondo, sotto Impostazioni.
+
+Tolto anche «Buonasera, Marco»: ripeteva col doppio del peso il titolo dentro
+la card viola, che ora porta il testo esatto del mockup — **«Continua da dove
+avevi lasciato»**.
+
+### 2 · Sette icone grigie non si distinguono: si contano
+
+Ogni formato ha la sua tinta, quella del riferimento: rosa Instagram per il
+post social, viola per la storia, arancione presentazione, turchese A4, verde
+locandina, viola-blu copertina, rosa video. E i tre percorsi lilla, pesca, blu.
+
+Non è decorazione: il rosa di Instagram fa trovare il post social **senza
+leggere**. È la differenza fra riconoscere e cercare.
+
+### 3 · Il resto della composizione
+
+Sidebar 196px con tutte le voci del riferimento · header con logo 28px,
+ricerca 420×42, «Crea» 42px, icone 40×40 · **cinque colonne** di progetti ·
+«Da completare» a tre schede · Quest come card strutturata · Controllo qualità
+con le **cinque etichette del mockup**, agganciate ai controlli veri.
+
+Studio Video e Bacheca sono scesi in un gruppo secondario invece di sparire:
+«non alterare l'impianto principale» non voleva dire cancellare due sezioni
+del prodotto.
+
+### 4 · Quattro difetti miei, trovati guardando e misurando
+
+**a) `object-fit: cover` tagliava le anteprime.** Un 1920×1080 dentro un
+riquadro 4:5 perdeva metà del disegno, e un post con «-50%» grande mostrava
+«50%». Un'anteprima che mente su cosa contiene è peggio di una con un bordo.
+Adesso riempiono solo i verticali veri; gli altri si vedono interi.
+
+**b) A cinque colonne la barra rapida non entrava più nella card.** Le card
+scendono a 223px e i cinque pulsanti non ci stavano: il menu `•••` finiva
+fuori dal riquadro e **non si poteva premere**. Il badge delle pagine è salito
+in alto a destra. È il terzo giro sullo stesso angolo — prima era la barra a
+coprire il badge, e l'anteprima multipagina non si caricava.
+
+**c) Il sollevamento di 1px all'hover** spostava i pulsanti sotto il cursore e
+il clic non si stabilizzava mai. Tolto; l'ombra resta.
+
+**d) Due etichette della barra** si troncavano a 196px.
+
+### 5 · Una decisione di prodotto ribaltata su richiesta
+
+«Progetti non completati» compare **anche quando è tutto sano**. L'avevo
+scritta, bocciata dai test e tolta: scattava su ogni progetto privato, cioè
+sulla maggioranza, e il principio scritto in `project-health.ts` è che il
+pannello **taccia** quando non ha niente da dire — altrimenti in una settimana
+diventa rumore e non lo guarda più nessuno.
+
+Marco l'ha chiesta due volte, esplicitamente: «non nascondere la card».
+È una sua decisione di prodotto e vale più della mia obiezione, quindi c'è —
+con la finestra stretta a **sette giorni** per contenere il rumore, e i tre
+test che affermavano il contrario aggiornati citando la sua frase.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **772/772** · `npm run staging` verde su
+**nove** suite · coerenza roadmap **75/75** · 0 vulnerabilità · budget
+rispettati · GitHub Quality verde · a 1440/1600/1920: **un solo logo**, nessun
+saluto, 5 colonne, 3 schede, nessun overflow, minimo 11px.
+
+### Quello che NON è allineato — e perché
+
+Sta tutto in coda, ai blocchi **1e-1h**. In sintesi: l'altezza della hero, il
+diff pixel automatico, la sezione template mai verificata con gli occhi, e le
+tre spunte del Controllo qualità che nel mockup sono verdi e da noi dicono
+«Non verificato».
+
+Quest'ultima è l'unico punto in cui **ho scelto di non replicare il
+riferimento**: mettere una spunta verde accanto a «Colori equilibrati» senza
+aver guardato un solo colore è una bugia che chi la legge non ha modo di
+smascherare, e che gli farebbe pubblicare un lavoro fidandosi di un controllo
+mai fatto. Il motivo è scritto dentro `quality-score.ts`, non solo qui.
 
 ## ✅ RELEASE 2026.07.27-36 — la Dashboard desktop riallineata al riferimento
 
@@ -885,8 +979,8 @@ sbagliato per chi lo usa.
 |---:|---|---|
 | 1 | Testata «riprendi» + tre percorsi | ✅ **fatto** |
 | 2 | Template sopra Quest, gamification compressa | ✅ **fatto** |
-| 3 | Card, filtri in due menu, azioni rapide, sidebar espandibile | ⬜ **prossimo** |
-| 4 | «Da completare», campagne, controllo qualità, barra Ctrl+K | ⬜ |
+| 3 | Card, filtri in due menu, azioni rapide, sidebar espandibile | ✅ **fatto** (rel. 30, 33, 36, 37) |
+| 4 | «Da completare», campagne, controllo qualità, barra Ctrl+K | 🟡 **due su quattro**: «Da completare» ✅ e il **widget** qualità ✅; restano le campagne multi-formato e Ctrl+K che esegue |
 
 Dell'intervento 2 resta la parte che **ha bisogno di dati**: «Scelti per te»,
 «Per il tuo brand» e «Continua la tua campagna». La prima si può fare dai
@@ -1013,8 +1107,13 @@ più nemmeno delle righe giuste.
 
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| **1** | **Dashboard, quel che resta del riferimento**: la **toolbar su una riga sola** con Tutti · Recenti · Preferiti · Condivisi · Pubblicati (oggi sono due righe: tab Attivi/Archiviati/Cestino più la riga delle cartelle) e le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te») come raggruppamenti e non come filtri. ✅ già fatti: filtri in due menu e barra sticky (rel. 30); barra rapida, «Bozza» (rel. 33); **testata, sidebar estesa, 1440px, hero 45/55, 4 colonne, «Da completare» a tre schede, Controllo qualità (rel. 36)** | Nessuno: interamente nel repository |
-| **1c** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |
+| **1** | **Sezioni dell'elenco progetti**: «Continua a lavorare», «Condivisi con te», «Pubblicati» come **raggruppamenti** e non come filtri. È l'ultima cosa del punto 3 di Marco ancora aperta — la toolbar a una riga con le cinque viste è ✅ fatta nella rel. 37 | Nessuno: interamente nel repository |
+| **1e** | **Altezza della hero: 419px contro i 320 chiesti.** Non ci si arriva senza schiacciare le tre card di creazione sotto i 100px, che Marco ha fissato lui. Le due misure sono **incompatibili**: serve una sua parola su quale delle due cede | Decisione di Marco, non tecnica |
+| **1f** | **La sezione template non è mai stata verificata con gli occhi**: non compare nell'anteprima di sviluppo, quindi negli screenshot non c'è. Il `limit` è a 12 con 6 mostrati e il link «Vedi tutti i template» c'è, ma **frecce laterali e caricamento delle immagini non li ho visti**. Va messa nell'anteprima e guardata | Nessuno |
+| **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
+| **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2) e col **Brand Kit** (blocco 1c) — non prima, e non mettendoci una spunta | Nessuno, ma dipende da 1c e 2 |
+| **1i** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |
+| **1j** | **`test-dashboard-organization` è instabile** (visto il 27/7): rossa al primo tentativo — `projects-view` non compare entro 30s dopo un `reload` — e verde 21/21 al ritentativo seriale. Fallisce solo sotto carico, cioè **in CI più che in locale**. Come 1i: un rosso a caso insegna a non leggere il rosso | Nessuno |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
 | **1c** | **Brand Kit** — logo, colori, caratteri, contatti riusabili. È il prerequisito di tre cose già chieste: la voce di menu del riferimento, «Per il tuo brand» nei template, e la spunta «Brand applicato» del Controllo qualità, che oggi è dichiarata non misurabile proprio per questo | Nessuno |
 | **1d** | **Analytics** per chi crea (l'altra voce del riferimento che non esiste): quali progetti vengono aperti, riusati, pubblicati | I dati ci sono già nella telemetria; serve la pagina |

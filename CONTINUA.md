@@ -61,6 +61,84 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.27-37 — allineata al mockup, e i quattro punti che restano fuori
+
+Terzo giro. Marco ha indicato due segnali — logo duplicato, icone dei formati
+non colorate — dicendo che erano **sintomi di una mancata replica della
+composizione**, non due difetti isolati. Aveva ragione.
+
+### 1 · Il logo era duplicato perché la struttura era sbagliata
+
+La testata stava **dentro** la colonna del contenuto, quindi cominciava dopo la
+barra laterale: il simbolo finiva a 224px dal bordo e nell'angolo restava
+l'interruttore della barra. Due marchi vicini.
+
+Ora la testata attraversa tutta la larghezza e la barra comincia sotto.
+Non è allineamento: è ciò che fa leggere il logo come identità del prodotto
+invece che come intestazione di una colonna.
+
+### 2 · Sette icone grigie non si distinguono: si contano
+
+Ogni formato ha la tinta del riferimento. Il rosa di Instagram fa trovare il
+post social **senza leggere**: è la differenza fra riconoscere e cercare.
+
+### 3 · Quattro difetti miei, trovati guardando e misurando
+
+**a)** `object-fit: cover` **tagliava** le anteprime: un 1920×1080 in un
+riquadro 4:5 perdeva metà disegno, e «-50%» si leggeva «50%». Un'anteprima che
+mente su cosa contiene è peggio di una con un bordo.
+
+**b)** A cinque colonne la barra rapida **non entrava più** nella card: il menu
+`•••` finiva fuori dal riquadro e non si poteva premere. Terzo giro sullo stesso
+angolo — prima era la barra a coprire il badge delle pagine.
+
+**c)** Il sollevamento di 1px all'hover spostava i pulsanti sotto il cursore e
+il clic non si stabilizzava mai.
+
+**d)** Due etichette della barra si troncavano a 196px.
+
+### 3-bis · Una suite instabile, vista mentre verificavo questa release
+
+`test-dashboard-organization` è caduta al primo tentativo — `projects-view` non
+compariva entro 30s dopo un `reload` — e ha fatto 21/21 al ritentativo, che il
+runner esegue **in seriale**. Cioè cede sotto carico, quindi **in CI più che
+qui**. Non l'ho nascosta sotto il verde del ritentativo: è in coda come 1j,
+accanto a 1i. Un gate che diventa rosso a caso insegna a non leggere il rosso,
+ed è esattamente il modo in cui un difetto vero passa inosservato.
+
+### 4 · Una decisione mia ribaltata, e va scritto
+
+«Progetti non completati» compare **anche quando è tutto sano**. L'avevo
+scritta, bocciata dai test e tolta: scattava su ogni progetto privato, e il
+principio di `project-health.ts` è che il pannello taccia quando non ha niente
+da dire.
+
+Marco l'ha chiesta due volte: «non nascondere la card». È una decisione di
+prodotto e vale più della mia obiezione. C'è, con finestra stretta a sette
+giorni, e i tre test aggiornati citando la sua frase.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **772/772** · staging verde su nove suite ·
+coerenza **75/75** · 0 vulnerabilità · CI verde · a 1440/1600/1920: un solo
+logo, nessun saluto, 5 colonne, 3 schede, nessun overflow.
+
+### Quello che NON è allineato — blocchi 1e-1h della coda
+
+· **hero 419px contro 320**: incompatibile con le card di creazione a 100px,
+  che ha fissato lui. Serve una sua parola su quale misura cede;
+· **diff pixel automatico**: chiesto e non consegnato. Il mockup è un'immagine
+  in conversazione, non un file: senza PNG su disco non c'è un originale da dare
+  a `pixelmatch`. Non è rimandato, è impossibile finché non arriva il file;
+· **sezione template mai vista con gli occhi**: non è nell'anteprima di
+  sviluppo, quindi negli screenshot non compare. Frecce e caricamento immagini
+  restano non verificati, e l'ho segnato FAIL apposta;
+· **tre spunte «Non verificato»** nel Controllo qualità: nel mockup sono verdi.
+  È l'unico punto in cui **ho scelto di non replicare il riferimento** — una
+  spunta accanto a «Colori equilibrati» senza aver guardato un colore è una
+  bugia che chi legge non può smascherare. Si chiude col motore vero e col
+  Brand Kit, non mettendoci una spunta.
+
 ## ✅ RELEASE 2026.07.27-36 — la Dashboard desktop riallineata al riferimento
 
 Marco ha mandato lo stato online, il riferimento desktop approvato e il

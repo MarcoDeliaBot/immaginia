@@ -625,6 +625,34 @@ check(
   "la release 36 e' registrata ovunque, difetto dello screenshot compreso",
 );
 
+// Release 37 (27/7) — allineamento al mockup, e i quattro punti che restano.
+// Questi quattro NON devono poter sparire dalla coda in silenzio: sono le cose
+// che il riferimento approvato chiede e che non abbiamo. E' esattamente il
+// genere di riga che si perde fra una release e l'altra, lasciando credere che
+// il lavoro sia chiuso quando non lo e'.
+check(
+  roadmap.includes("Altezza della hero: 419px contro i 320 chiesti") &&
+    roadmap.includes("Diff pixel automatico") &&
+    roadmap.includes("mai stata verificata con gli occhi") &&
+    roadmap.includes("Le tre spunte"),
+  "i quattro scarti dal mockup restano scritti in coda, non spariti",
+);
+// Il diff pixel non e' rimandato per pigrizia: senza il PNG del mockup su disco
+// non c'e' un originale da confrontare. Se il motivo sparisse, la voce
+// sembrerebbe una promessa non mantenuta invece di una dipendenza dichiarata.
+check(
+  roadmap.includes("Serve il PNG del mockup su disco"),
+  "il motivo per cui il diff pixel non c'e' resta scritto accanto alla voce",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.27-37") &&
+    continua.includes("allineata al mockup") &&
+    stato.includes("Sette icone grigie non si distinguono") &&
+    publicPage.includes("il marchio compariva due volte") &&
+    changelog.includes("2026.07.27-37"),
+  "la release 37 e' registrata ovunque, scarti dal mockup compresi",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
