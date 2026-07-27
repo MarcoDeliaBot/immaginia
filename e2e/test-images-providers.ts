@@ -97,29 +97,34 @@ void (async () => {
   const get = async (path: string) => {
     try {
       const r = await fetch(BASE + path, { redirect: "manual" });
-      return { status: r.status, ct: r.headers.get("content-type") || "", acao: r.headers.get("access-control-allow-origin") || "" };
+      const ct = r.headers.get("content-type") || "";
+      // Il MOTIVO del rifiuto, non solo il numero. Un 403 puo' voler dire
+      // «firma non valida» oppure «host non ammesso», e sono due cose diverse:
+      // scambiarle fa passare la verifica anti-SSRF senza che verifichi niente.
+      let error = "";
+      if (ct.includes("application/json")) {
+        try {
+          error = String(((await r.json()) as { error?: unknown }).error ?? "");
+        } catch {
+          error = "";
+        }
+      }
+      return {
+        status: r.status,
+        ct,
+        error,
+        acao: r.headers.get("access-control-allow-origin") || "",
+      };
     } catch {
-      return { status: 0, ct: "", acao: "" };
+      return { status: 0, ct: "", error: "", acao: "" };
     }
   };
 
-  const live = await get("/api/health");
-  if (live.status === 0) {
-    console.log("  (server locale non raggiungibile: salto i controlli dal vivo del proxy)");
-  } else {
-    // firma sbagliata → 403
-    const bad = await get(`/api/images/proxy?u=${encodeURIComponent("https://picsum.photos/id/10/200")}&s=deadbeefdeadbeefdeadbeef`);
-    check(bad.status === 403, `firma non valida → 403 (era ${bad.status})`);
-
-    // host non ammesso ma firma VALIDA → 403 (anti-SSRF)
-    const evil = "https://example.com/secret.png";
-    const evilRes = await get(`/api/images/proxy?u=${encodeURIComponent(evil)}&s=${signImageUrl(evil)}`);
-    check(evilRes.status === 403, `host fuori whitelist → 403 anche con firma valida (era ${evilRes.status})`);
-
-    // picsum firmato (host ammesso, foto pubblica) → 200 image/* con CORS aperto.
-    // In sandbox l'uscita verso le CDN esterne è filtrata: se la foto non è
-    // raggiungibile NEMMENO in diretta, il percorso felice non è verificabile
-    // qui (in produzione l'uscita è aperta) → lo segnalo invece di fallire.
+  // picsum firmato (host ammesso, foto pubblica) → 200 image/* con CORS aperto.
+  // In sandbox l'uscita verso le CDN esterne è filtrata: se la foto non è
+  // raggiungibile NEMMENO in diretta, il percorso felice non è verificabile
+  // qui (in produzione l'uscita è aperta) → lo segnalo invece di fallire.
+  const verificaPercorsoFelice = async () => {
     const good = "https://picsum.photos/id/237/300/200";
     let egressOk = false;
     try {
@@ -130,11 +135,54 @@ void (async () => {
     }
     if (!egressOk) {
       console.log("  (uscita verso le CDN esterne filtrata in sandbox: salto il 200 del percorso felice; in produzione l'uscita è aperta)");
-    } else {
-      const goodRes = await get(`/api/images/proxy?u=${encodeURIComponent(good)}&s=${signImageUrl(good)}`);
-      check(goodRes.status === 200 && goodRes.ct.startsWith("image/"), `foto ammessa e firmata → 200 immagine (era ${goodRes.status} ${goodRes.ct})`);
-      check(goodRes.acao === "*", "il proxy risponde con CORS aperto (niente taint sul canvas)");
+      return;
     }
+    const goodRes = await get(`/api/images/proxy?u=${encodeURIComponent(good)}&s=${signImageUrl(good)}`);
+    check(goodRes.status === 200 && goodRes.ct.startsWith("image/"), `foto ammessa e firmata → 200 immagine (era ${goodRes.status} ${goodRes.ct})`);
+    check(goodRes.acao === "*", "il proxy risponde con CORS aperto (niente taint sul canvas)");
+  };
+
+  const live = await get("/api/health");
+  if (live.status === 0) {
+    console.log("  (server locale non raggiungibile: salto i controlli dal vivo del proxy)");
+  } else {
+    // firma sbagliata → 403, e dev'essere 403 PER LA FIRMA
+    const bad = await get(`/api/images/proxy?u=${encodeURIComponent("https://picsum.photos/id/10/200")}&s=deadbeefdeadbeefdeadbeef`);
+    check(
+      bad.status === 403 && bad.error === "bad-signature",
+      `firma non valida → 403 bad-signature (era ${bad.status} ${bad.error || "?"})`,
+    );
+
+    // Host non ammesso ma firma VALIDA → 403 anti-SSRF.
+    //
+    // ── PERCHE' SI GUARDA IL CORPO E NON SOLO IL NUMERO (27/7) ──
+    // Questo test firma con `signImageUrl`, che senza AUTH_SECRET ricade sul
+    // segreto di sviluppo. Se il server gira con un `.env` vero — cioe' sulla
+    // macchina di chi sviluppa, non in CI — i due segreti NON combaciano e
+    // ogni richiesta prende 403 «bad-signature». Guardando solo il numero,
+    // questa riga passava lo stesso: leggeva un rifiuto di firma e lo
+    // scambiava per un rifiuto di host. La verifica anti-SSRF piu' importante
+    // del file non stava verificando NIENTE, e lo faceva in verde.
+    const evil = "https://example.com/secret.png";
+    const evilRes = await get(`/api/images/proxy?u=${encodeURIComponent(evil)}&s=${signImageUrl(evil)}`);
+    if (evilRes.error === "bad-signature") {
+      // Non e' un difetto del proxy: e' che questo processo e il server firmano
+      // con segreti diversi. Da qui in poi nessun controllo dal vivo puo' dire
+      // niente di vero, quindi si dichiara e ci si ferma invece di stampare
+      // rossi che mandano a cercare un guasto che non c'e'.
+      console.log(
+        "  (il server usa un AUTH_SECRET diverso da questo processo: le firme non\n" +
+          "   combaciano, quindi salto i controlli dal vivo del proxy. Per eseguirli\n" +
+          "   davvero: AUTH_SECRET=<quello del server> npm run test:images-providers)",
+      );
+    } else {
+      check(
+        evilRes.status === 403 && evilRes.error === "host-not-allowed",
+        `host fuori whitelist → 403 host-not-allowed anche con firma valida (era ${evilRes.status} ${evilRes.error || "?"})`,
+      );
+      await verificaPercorsoFelice();
+    }
+
   }
 
   console.log(`\n${failures.length ? "✗" : "✓"} images-providers: ${total - failures.length}/${total}`);
