@@ -1691,4 +1691,11 @@ export const ru: Record<TranslationKey, string> = {
   "quest.compact.summary": "{xp} XP · {trophies} of {total} milestones",
   "mask.shapes": "Or pick a ready shape",
   "mask.shapes.hint": "One click and the layer takes that shape. You can still move and resize it after.",
+  "palette.title": "Recolour the whole design",
+  "palette.current": "Colours used now",
+  "palette.current.hint": "From the most used down. Click one to change it everywhere.",
+  "palette.themes": "Ready palettes",
+  "palette.themes.hint": "Your most used colour takes the first of the new palette, and so on down.",
+  "palette.done": "Recoloured: {n} changes. One Ctrl+Z puts it all back.",
+  "palette.empty": "This design has no colours to change yet.",
 };

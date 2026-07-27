@@ -622,6 +622,13 @@ export interface Editor {
     nome: (row: readonly string[], index: number) => string,
     onProgress?: (fatte: number, totale: number) => void,
   ) => Promise<Blob | null>;
+  // ── Ricolorare tutto il disegno (27/7, C5) ──
+  /** I colori del disegno, dal più usato al meno usato. */
+  getDesignPalette: () => { color: string; count: number }[];
+  /** Ricolora tutto con la tavolozza indicata. Torna quante sostituzioni. */
+  applyDesignPalette: (nuova: readonly string[]) => number;
+  /** Sostituisce un colore preciso in tutto il disegno. */
+  replaceDesignColor: (vecchio: string, nuovo: string) => number;
   // ── Maschere sui livelli (26/7, B1) ──
   /** Maschera il livello selezionato con una forma nuova, all'80% e centrata. */
   addMask: () => { ok: boolean; motivo?: string };

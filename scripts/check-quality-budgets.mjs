@@ -42,7 +42,12 @@ check("soppressioni TypeScript `@ts-ignore`", count(/@ts-ignore/g), 0);
 // storage arbitrarie — i due casi che l'ottimizzatore non gestisce senza
 // dichiarare ogni host. Il tag grezzo è giusto; averlo scritto in tre punti no.
 check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
-// 2.310 dal 26/7 (−95): per far entrare le maschere sui livelli e la creazione
+// 2.245 dal 27/7 (−65): per far entrare la ricolorazione globale (voce C5) —
+// tre righe di solo montaggio — sono uscite le settanta righe di `makeCollage`
+// in `editor-collage.ts`. E' lo scambio che il tetto esiste per provocare: una
+// funzione nuova non alza il limite, paga il suo posto.
+//
+// 2.310 (−95): per far entrare le maschere sui livelli e la creazione
 // in blocco — due funzioni nuove, quattro righe di solo montaggio — sono uscite
 // le composizioni QR (`editor-qr-composition.ts`, 99 righe di geometria di
 // disegno). È lo scambio che il tetto esiste per provocare: una funzione nuova
@@ -87,7 +92,7 @@ check("disabilitazioni ESLint", count(/eslint-disable/g), 46);
 check(
   "dimensione use-editor.ts",
   lines("src/features/editor/hooks/use-editor.ts"),
-  2_310,
+  2_245,
   " righe",
 );
 check(
@@ -189,6 +194,18 @@ const splitModules = [
     module: "src/features/editor/utils/editor-bulk.ts",
     consumer: "src/features/editor/hooks/use-editor.ts",
     marker: "createBulkTools",
+  },
+  {
+    label: "collage dalle immagini fuori da use-editor",
+    module: "src/features/editor/utils/editor-collage.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createCollageTools",
+  },
+  {
+    label: "ricolorazione globale fuori da use-editor",
+    module: "src/features/editor/utils/editor-palette.ts",
+    consumer: "src/features/editor/hooks/use-editor.ts",
+    marker: "createPaletteTools",
   },
   {
     label: "cornici porta-foto fuori da use-editor",

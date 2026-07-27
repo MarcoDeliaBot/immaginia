@@ -1694,4 +1694,11 @@ export const nl: Record<TranslationKey, string> = {
   "quest.compact.summary": "{xp} XP · {trophies} van {total} mijlpalen",
   "mask.shapes": "Of kies een kant-en-klare vorm",
   "mask.shapes.hint": "Eén klik en de laag krijgt die vorm. Verplaatsen en schalen kan daarna gewoon.",
+  "palette.title": "Het hele ontwerp herkleuren",
+  "palette.current": "Kleuren die je nu gebruikt",
+  "palette.current.hint": "Van meest gebruikt naar minst. Klik er één aan om hem overal te wijzigen.",
+  "palette.themes": "Kant-en-klare paletten",
+  "palette.themes.hint": "Je meest gebruikte kleur krijgt de eerste van het nieuwe palet, enzovoort.",
+  "palette.done": "Herkleurd: {n} wijzigingen. Eén Ctrl+Z zet alles terug.",
+  "palette.empty": "Dit ontwerp heeft nog geen kleuren om te wijzigen.",
 };

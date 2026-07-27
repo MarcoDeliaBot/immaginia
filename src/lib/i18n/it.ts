@@ -1694,4 +1694,11 @@ export const it: Record<TranslationKey, string> = {
   "quest.compact.summary": "{xp} XP · {trophies} traguardi su {total}",
   "mask.shapes": "Oppure scegli una sagoma pronta",
   "mask.shapes.hint": "Un clic e il livello prende quella forma. Puoi comunque spostarla e ridimensionarla dopo.",
+  "palette.title": "Ricolora tutto il disegno",
+  "palette.current": "I colori che usi adesso",
+  "palette.current.hint": "Dal più usato in giù. Cliccane uno per cambiarlo ovunque.",
+  "palette.themes": "Tavolozze pronte",
+  "palette.themes.hint": "Il tuo colore più usato prende il primo della tavolozza nuova, e così via a scendere.",
+  "palette.done": "Ricolorato: {n} cambi. Un solo Ctrl+Z rimette tutto com'era.",
+  "palette.empty": "Questo disegno non ha ancora colori da cambiare.",
 };

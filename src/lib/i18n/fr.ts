@@ -1691,4 +1691,11 @@ export const fr: Record<TranslationKey, string> = {
   "quest.compact.summary": "{xp} XP · {trophies} objectifs sur {total}",
   "mask.shapes": "Ou choisissez une forme prête",
   "mask.shapes.hint": "Un clic et le calque prend cette forme. Vous pouvez toujours la déplacer et la redimensionner ensuite.",
+  "palette.title": "Recolorer tout le design",
+  "palette.current": "Les couleurs utilisées",
+  "palette.current.hint": "Du plus utilisé au moins utilisé. Cliquez sur l'une pour la changer partout.",
+  "palette.themes": "Palettes prêtes",
+  "palette.themes.hint": "Votre couleur la plus utilisée prend la première de la nouvelle palette, et ainsi de suite.",
+  "palette.done": "Recoloré : {n} changements. Un seul Ctrl+Z remet tout comme avant.",
+  "palette.empty": "Ce design n'a pas encore de couleurs à changer.",
 };

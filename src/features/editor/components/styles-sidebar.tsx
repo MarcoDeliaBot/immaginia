@@ -18,6 +18,7 @@ import { Check, Palette as PaletteIcon } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
+import { PaletteSection } from "@/features/editor/components/palette-section";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 
 import { cn } from "@/lib/utils";
@@ -260,6 +261,11 @@ export const StylesSidebar = ({
             {t("styles.hint")}
           </p>
         </div>
+        {/* Ricolorare tutto il disegno (27/7, C5). Sta qui e non in una voce
+            nuova della barra: e' l'aspetto generale del disegno, ed e' qui che
+            uno viene a cercarlo. Una voce in piu' per una funzione che si usa
+            una volta per progetto sarebbe rumore. */}
+        <PaletteSection editor={editor} />
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

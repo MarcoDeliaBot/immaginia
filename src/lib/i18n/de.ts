@@ -1694,4 +1694,11 @@ export const de: Record<TranslationKey, string> = {
   "quest.compact.summary": "{xp} XP · {trophies} von {total} Zielen",
   "mask.shapes": "Oder wähle eine fertige Form",
   "mask.shapes.hint": "Ein Klick, und die Ebene nimmt diese Form an. Verschieben und skalieren geht danach weiterhin.",
+  "palette.title": "Das ganze Design umfärben",
+  "palette.current": "Aktuell verwendete Farben",
+  "palette.current.hint": "Von der meistgenutzten abwärts. Klicke eine an, um sie überall zu ändern.",
+  "palette.themes": "Fertige Paletten",
+  "palette.themes.hint": "Deine meistgenutzte Farbe bekommt die erste der neuen Palette, und so weiter.",
+  "palette.done": "Umgefärbt: {n} Änderungen. Ein einziges Strg+Z stellt alles wieder her.",
+  "palette.empty": "Dieses Design hat noch keine Farben zum Ändern.",
 };
