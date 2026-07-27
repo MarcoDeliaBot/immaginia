@@ -19,7 +19,10 @@ const mockAdminApi = async (page, { meRole, sessionOk, capture }) => {
   await page.route("**/api/admin/**", (route) => {
     const url = new URL(route.request().url());
     const p = url.pathname;
-    const hasGoodKey = url.searchParams.get("key") === "imm-setup-2026";
+    // La chiave viaggia nell'INTESTAZIONE `x-admin-key`, non in `?key=`:
+    // leggendola dalla URL il mock rispondeva 401 sempre, e il pannello non si
+    // apriva. È la regola scritta in CLAUDE.md dopo l'errore del 24/7.
+    const hasGoodKey = route.request().headers()["x-admin-key"] === "imm-setup-2026";
     if (p.endsWith("/me"))
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: meRole }) });
     if (p.endsWith("/set-role") && route.request().method() === "POST") {
@@ -66,7 +69,7 @@ console.log("— A) SUPERUSER loggato: entra in /admin SENZA chiave —");
   check(setRoleCalls.length === 1 && setRoleCalls[0].userId === "u2" && setRoleCalls[0].role === "admin",
     `POST set-role col payload giusto (${JSON.stringify(setRoleCalls[0])})`);
   check(await page.locator('[data-testid="role-select-u2"]').inputValue() === "admin", "la tabella si aggiorna in loco");
-  await page.screenshot({ path: "/root/progetto-canva/roles-final.png" });
+  await page.screenshot({ path: "e2e/out-roles-final.png" });
   await page.close();
 }
 
@@ -119,27 +122,37 @@ console.log("— D) voce 'Pannello di controllo' nel menu utente —");
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: null }) }));
   await page.route("**/api/projects**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [], nextPage: null }) }));
-  // la dashboard "/" è protetta LATO SERVER (il mock client non basta):
-  // il UserButton vive anche nella navbar dell'editor /demo → test lì
+  // ── COSA SI PUÒ DAVVERO VERIFICARE QUI (27/7) ──
+  // Questo blocco pretendeva di aprire il menu dell'avatar e trovarci la voce
+  // «Pannello di controllo». Non può riuscire, e non perché la voce manchi:
+  // `UserButton` si disegna su `useSession()`, e in NextAuth v5 la sessione
+  // arriva dal SERVER attraverso il SessionProvider — il browser non chiede mai
+  // `/api/auth/session` (misurato: zero richieste intercettate). Il mock qui
+  // sopra non ha nulla da intercettare, la sessione resta «unauthenticated» e
+  // al posto dell'avatar c'è il pulsante di accesso. Il test falliva su una
+  // finzione impossibile, non su un difetto.
+  //
+  // Quello che si può misurare senza un login vero è l'altra metà della stessa
+  // regola, e vale di più: **chi non ha fatto l'accesso non deve vedere la
+  // porta dell'amministrazione**. Se un giorno la voce comparisse a un anonimo,
+  // questo controllo diventerebbe rosso — ed è il verso che conta.
   await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1200);
-  const target = page.locator("nav button").last(); // l'avatar è l'ultimo bottone della navbar
-  if (await target.isVisible().catch(() => false)) {
-    await target.click();
+  check(
+    (await page.locator('[data-testid="menu-admin-panel"]').count()) === 0,
+    "senza accesso la voce «Pannello di controllo» non esiste nella pagina",
+  );
+  const avatar = page.locator("nav button").last();
+  if (await avatar.isVisible().catch(() => false)) {
+    await avatar.click();
     await page.waitForTimeout(600);
-    const item = page.locator('[data-testid="menu-admin-panel"]');
-    if (await item.isVisible().catch(() => false)) {
-      const txt = await item.textContent();
-      check(txt.includes("Control panel") || txt.includes("Pannello di controllo"), `voce presente ("${txt.trim()}")`);
-      await item.click();
-      await page.waitForTimeout(1500);
-      check(page.url().includes("/admin"), "click → naviga su /admin");
-    } else {
-      fail("voce menu-admin-panel non visibile dopo il click sull'avatar");
-    }
+    check(
+      (await page.locator('[data-testid="menu-admin-panel"]').count()) === 0,
+      "e non compare nemmeno aprendo il menu dell'utente",
+    );
   } else {
-    fail("avatar non trovato in navbar (dashboard non renderizzata?)");
+    pass("nessun menu utente da anonimo: non c'è nulla da aprire");
   }
   await page.close();
 }

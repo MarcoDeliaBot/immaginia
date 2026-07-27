@@ -1,4 +1,10 @@
-// SOCIAL S2 — feed a tab: Esplora (recenti) / Seguiti (login) / Scopri (popolari).
+// SOCIAL S2 — feed a tab: Esplora (recenti) / Seguiti (login) / Scopri (MUSA).
+//
+// «Scopri» chiedeva `sort=popular`, cioè il conteggio dei cuori. Dalla MUSA V2
+// chiede `sort=quality`, che è il ranking multi-obiettivo — un miglioramento,
+// non una regressione. Il test è rimasto a `popular` per mesi senza che nessuno
+// lo vedesse: era fuori da ogni suite. Ora ci sta dentro, e chiede il valore
+// vero.
 import { chromium } from "playwright";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
@@ -26,10 +32,10 @@ console.log("— tab, sort, seguiti(401) —");
   check(await page.locator('[data-testid="tab-esplora"]').count() === 1 && await page.locator('[data-testid="tab-seguiti"]').count() === 1 && await page.locator('[data-testid="tab-scopri"]').count() === 1, "3 tab: Esplora, Seguiti, Scopri");
   check(exploreUrls.some((u) => /sort=recent/.test(u)), "Esplora carica sort=recent");
 
-  // Scopri → sort=popular
+  // Scopri → sort=quality (MUSA), non più il solo conteggio dei cuori
   await page.click('[data-testid="tab-scopri"]');
   await page.waitForTimeout(600);
-  check(exploreUrls.some((u) => /sort=popular/.test(u)), "Scopri carica sort=popular");
+  check(exploreUrls.some((u) => /sort=quality/.test(u)), "Scopri carica sort=quality (MUSA)");
   check(await page.locator('[data-testid="public-design"]').count() === 2, "Scopri mostra i design");
 
   // Seguiti → 401 → invito ad accedere

@@ -13,7 +13,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 console.log("— A) dock reale su /demo —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
-  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
+  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
   await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1000);
@@ -31,8 +31,14 @@ console.log("— A) dock reale su /demo —");
   const before = await page.evaluate(() =>
     window.__ed.canvas.getObjects().filter((o) => o.name === "note").length);
 
-  // click Note → aggiunge un post-it giallo d'esempio
+  // Il post-it NON nasce più dal pulsante del dock: `dock-note` apre il
+  // TACCUINO del progetto (note scritte, salvate nel DB), e il post-it sul
+  // foglio è l'azione secondaria dentro quel pannello. Questo test cliccava
+  // ancora il pulsante e contava zero note: quattro rossi su una funzione
+  // sana. Il percorso vero è dock-note → notes-panel → notes-sticky.
   await note.click();
+  await page.waitForSelector('[data-testid="notes-panel"]', { timeout: 5000 });
+  await page.click('[data-testid="notes-sticky"]');
   await page.waitForTimeout(700);
   const noteInfo = await page.evaluate(() => {
     const notes = window.__ed.canvas.getObjects().filter((o) => o.name === "note");
@@ -64,7 +70,7 @@ console.log("— A) dock reale su /demo —");
   await page.waitForTimeout(300);
   check(await page.locator('[data-testid="project-log"]').count() === 0, "secondo click chiude il pannello");
 
-  await page.screenshot({ path: "/root/progetto-canva/dock-final.png" });
+  await page.screenshot({ path: "e2e/out-dock-final.png" });
   await page.close();
 }
 

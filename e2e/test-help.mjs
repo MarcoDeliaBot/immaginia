@@ -32,11 +32,11 @@ check(await p.locator('[data-testid="help-list"]').count() === 1, "«Indietro» 
 // screenshot elenco + dettaglio
 await p.fill('[data-testid="help-search"]', "");
 await p.waitForTimeout(200);
-await p.screenshot({ path:"/root/progetto-canva/help-list.png", clip:{x:1030,y:70,width:370,height:600} });
+await p.screenshot({ path:"e2e/out-help-list.png", clip:{x:1030,y:70,width:370,height:600} });
 await p.click('[data-testid="help-topic-remove-bg"]');
 await p.waitForSelector('[data-testid="help-detail"]');
 await p.waitForTimeout(500);
-await p.screenshot({ path:"/root/progetto-canva/help-detail.png", clip:{x:1030,y:70,width:370,height:600} });
+await p.screenshot({ path:"e2e/out-help-detail.png", clip:{x:1030,y:70,width:370,height:600} });
 console.log(`\n═══ ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length){ console.log("FALLITI:", ko.join(" | ")); process.exitCode=1; }
 await b.close();

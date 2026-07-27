@@ -43,6 +43,11 @@ jobs:
           done
           curl --fail http://localhost:3000/gallery > /dev/null
           npm run test:e2e:social
+          # Le diciannove prove recuperate (27/7): esistevano in `e2e/` ma non
+          # erano citate da nessuno script, quindi non le aveva mai eseguite
+          # nessuno — 156 controlli su like, follow, amicizie, profilo, lingue,
+          # moderazione, dock, account e ruoli che tutti credevano di avere.
+          npm run test:e2e:core
           npm run test:e2e:editor-color
           npm run test:e2e:smoke
           npm run test:e2e:product

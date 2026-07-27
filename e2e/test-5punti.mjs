@@ -138,7 +138,7 @@ await searchFinds("rombo", "basic-diamond");
 await searchFinds("stella", "basic-star");
 await searchFinds("cuore", "basic-heart");
 
-await page.screenshot({ path: "/root/progetto-canva/5punti-final.png" });
+await page.screenshot({ path: "e2e/out-5punti-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:\n - " + ko.join("\n - ")); process.exitCode = 1; }

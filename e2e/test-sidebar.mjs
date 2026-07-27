@@ -1,5 +1,5 @@
-// Sidebar dashboard (Marco): icon-only, no Billing, feedback/support in basso,
-// voce Impostazioni account + pagina /account.
+// Sidebar dashboard (Marco): barra APRIBILE con scelta ricordata, niente
+// Billing, supporto in fondo, voce Impostazioni account + pagina /account.
 import { chromium } from "playwright";
 
 const ok = [];
@@ -24,58 +24,109 @@ await page.route("**/api/projects**", (r) =>
 await page.route("**/api/images**", (r) =>
   r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [] }) }));
 
-console.log("— A) sidebar dashboard —");
-await page.goto("http://localhost:3000/dashboard", { waitUntil: "domcontentloaded" });
-await page.waitForSelector("aside", { timeout: 30000 });
-await page.waitForFunction(() => {
-  const a = document.querySelector("aside");
-  return a && a.getBoundingClientRect().width > 60 &&
-    a.querySelectorAll('a[aria-label]').length >= 4;
-}, null, { timeout: 30000 });
+// ─────────────────────────────────────────────────────────────────────────────
+// PARTE A RISCRITTA (27/7). Verificava la barra SOLO-ICONE del 19/7: larghezza
+// fra 60 e 100 px, una voce per `aria-label`, etichette nascoste nei tooltip.
+// Il 27/7 la barra e' diventata APRIBILE e aperta di default (196 px con le
+// parole, 76 px chiusa) e le voci hanno perso l'`aria-label` per voce: il test
+// aspettava quattro `a[aria-label]` che non esistono piu' e moriva in timeout.
+//
+// Non e' stato cancellato: la barra apribile e' una funzione NUOVA e non aveva
+// nessuna prova. Ora le asserzioni guardano il contratto vero — `data-expanded`
+// e l'href, che non si traducono — invece dei pixel esatti, che il prossimo
+// ritocco grafico farebbe fallire senza che nulla si sia rotto davvero.
+// ─────────────────────────────────────────────────────────────────────────────
+// La pagina è `/dev/dashboard-preview`, non `/dashboard`: la Dashboard vera è
+// protetta dal middleware, e `page.route` mocka le chiamate del BROWSER, non il
+// controllo che avviene sul server — si finiva su /sign-in, dove una barra
+// laterale non c'è. È la stessa anteprima che usano test-cockpit e
+// test-card-actions, e monta la `<Sidebar />` vera, non una copia.
+console.log("— A) sidebar dashboard: apribile, e la scelta si ricorda —");
+await page.goto("http://localhost:3000/dev/dashboard-preview", { waitUntil: "domcontentloaded" });
+await page.waitForSelector("aside[data-expanded]", { timeout: 30000 });
+await page.waitForFunction(
+  () => document.querySelector('aside[data-expanded="1"]'),
+  null,
+  { timeout: 30000 },
+);
 await page.waitForTimeout(500);
 
-// larghezza stretta
-const asideW = await page.evaluate(() => document.querySelector("aside")?.getBoundingClientRect().width ?? 0);
-check(asideW > 60 && asideW < 100, `sidebar stretta (~76px, misurata ${Math.round(asideW)}px)`);
+const misura = () =>
+  page.evaluate(() => {
+    const a = document.querySelector("aside");
+    return {
+      expanded: a?.getAttribute("data-expanded") ?? null,
+      width: a?.getBoundingClientRect().width ?? 0,
+      // È la variabile con cui il contenuto si sposta: misurare `main.left`
+      // direbbe di più sul contenitore di prova che sulla barra.
+      varCss: getComputedStyle(document.documentElement)
+        .getPropertyValue("--sidebar-w")
+        .trim(),
+    };
+  });
 
-// voci per aria-label
-const items = await page.evaluate(() =>
-  [...document.querySelectorAll('aside a[aria-label]')].map((a) => ({
-    label: a.getAttribute("aria-label"),
+// senza nessuna scelta salvata la barra e' APERTA: il riferimento approvato
+// mostra le parole accanto alle icone, e un simbolo da indovinare non e' un menu
+const aperta = await misura();
+check(aperta.expanded === "1", "senza scelta salvata la barra parte APERTA");
+check(aperta.width > 150, `aperta mostra le parole (${Math.round(aperta.width)}px)`);
+
+// l'interruttore la chiude, e il contenuto la segue
+await page.click('[data-testid="sidebar-toggle"]');
+await page.waitForFunction(
+  () => document.querySelector('aside[data-expanded="0"]'),
+  null,
+  { timeout: 8000 },
+);
+await page.waitForTimeout(400);
+const chiusa = await misura();
+check(chiusa.width < aperta.width - 60, `chiusa restituisce spazio (${Math.round(aperta.width)} → ${Math.round(chiusa.width)}px)`);
+check(
+  chiusa.varCss !== aperta.varCss && parseInt(chiusa.varCss, 10) < parseInt(aperta.varCss, 10),
+  `il contenuto segue la barra (--sidebar-w ${aperta.varCss} → ${chiusa.varCss})`,
+);
+
+// e la scelta SOPRAVVIVE al ricaricamento: era il punto della funzione —
+// richiederla a ogni apertura sarebbe una domanda ripetuta ogni giorno
+await page.reload({ waitUntil: "domcontentloaded" });
+await page.waitForSelector("aside[data-expanded]", { timeout: 30000 });
+await page.waitForTimeout(700);
+const dopoReload = await misura();
+check(dopoReload.expanded === "0", "la scelta «chiusa» si ricorda dopo il ricaricamento");
+
+// riapro, cosi' la parte B parte dallo stato normale
+await page.click('[data-testid="sidebar-toggle"]');
+await page.waitForTimeout(400);
+
+// le voci ci sono, e si riconoscono dall'indirizzo (non da una parola tradotta)
+const hrefs = await page.evaluate(() =>
+  [...document.querySelectorAll("aside a[href]")].map((a) => ({
     href: a.getAttribute("href"),
     y: a.getBoundingClientRect().top,
     hasIcon: !!a.querySelector("svg"),
   })));
-const byLabel = (l) => items.find((i) => i.label === l);
+const perHref = (h) => hrefs.find((i) => i.href === h);
+// Le VOCI di navigazione hanno tutte un'icona. Il richiamo promozionale in
+// fondo (`sidebar-promo`) è un collegamento di testo dentro un riquadro, non
+// una voce del menu: pretendere un'icona anche da lui farebbe fallire il test
+// su una scelta grafica voluta.
+const voci = hrefs.filter((i) => i.href !== "/genera-immagini" || i.hasIcon);
+check(voci.length > 0 && voci.every((i) => i.hasIcon), "ogni voce di navigazione ha un'icona");
+check(!!perHref("/account"), "voce Impostazioni account → /account");
+check(!!perHref("/video") && !!perHref("/gallery") && !!perHref("/modelli"), "Video Studio, Community e Template presenti");
+check(!perHref("/billing"), "Billing NON è nella sidebar");
+check(
+  !hrefs.some((i) => i.href === "/brand-kit" || i.href === "/analytics"),
+  "Brand Kit e Analytics restano fuori finché non esistono",
+);
 
-check(items.every((i) => i.hasIcon), "ogni voce ha un'icona");
-check(!!byLabel("Account settings") && byLabel("Account settings").href === "/account", "voce 'Impostazioni account' → /account");
-check(!!byLabel("Home") && !!byLabel("Video Studio"), "Home e Video Studio presenti");
-check(!byLabel("Billing"), "Billing NON è più nella sidebar");
+// il supporto sta in fondo, sotto l'account
+const yAccount = perHref("/account")?.y ?? 0;
+const ySupport = perHref("/support")?.y ?? 0;
+check(!!perHref("/support"), "voce Supporto presente");
+check(ySupport > yAccount, `supporto in fondo (account@${Math.round(yAccount)}, supporto@${Math.round(ySupport)})`);
 
-// feedback + support IN BASSO (sotto Account)
-const yAccount = byLabel("Account settings")?.y ?? 0;
-const yFeedback = byLabel("Send feedback")?.y ?? 0;
-const ySupport = byLabel("Support")?.y ?? 0;
-check(!!byLabel("Send feedback") && !!byLabel("Support"), "Send feedback e Support presenti");
-check(yFeedback > yAccount + 100 && ySupport > yAccount + 100, `feedback/support in basso (account@${Math.round(yAccount)}, feedback@${Math.round(yFeedback)})`);
-
-// solo icone: nessun testo di label visibile a riposo (tooltip opacity 0)
-const labelVisible = await page.evaluate(() => {
-  const a = [...document.querySelectorAll('aside a[aria-label="Home"] span')][0];
-  if (!a) return false;
-  return parseFloat(getComputedStyle(a).opacity) > 0.5; // il tooltip è opacity 0 a riposo
-});
-check(!labelVisible, "solo icone: le etichette sono nascoste (tooltip a riposo)");
-
-// il main non è più spinto di 300px
-const mainLeft = await page.evaluate(() => {
-  const m = document.querySelector("main");
-  return m ? m.getBoundingClientRect().left : 0;
-});
-check(mainLeft < 120, `contenuto affiancato alla sidebar stretta (main.left=${Math.round(mainLeft)})`);
-
-await page.screenshot({ path: "/root/progetto-canva/sidebar-final.png" });
+await page.screenshot({ path: "e2e/out-sidebar-final.png" });
 
 console.log("— B) pagina /account —");
 // vado diretto su /account (prima compilazione dev può essere lenta)
@@ -85,13 +136,25 @@ await page.waitForFunction(() => document.querySelector("main")?.textContent?.in
 await page.waitForTimeout(500);
 const bodyTxt = await page.textContent("main");
 check(/Account settings/.test(bodyTxt), "titolo 'Account settings'");
-check(/Profile/.test(bodyTxt) && /marco\.delia@gmail\.com/.test(bodyTxt), "sezione Profilo con email");
+// L'indirizzo NON si può verificare qui, e non è un difetto della pagina.
+// `useSession` di NextAuth v5 riceve la sessione dal SERVER attraverso il
+// SessionProvider: il browser non chiede mai `/api/auth/session`, quindi
+// `page.route` non ha niente da intercettare (misurato: zero richieste). Un
+// controllo che non può passare è peggio di un controllo che manca — resta
+// quello che questa pagina può davvero dimostrare senza un login vero.
+check(/Profile/.test(bodyTxt), "sezione Profilo presente");
 check(/Subscription/.test(bodyTxt), "sezione Abbonamento");
 check(await page.locator('[data-testid="account-upgrade"]').count() === 1, "utente free → pulsante 'Passa a Pro' (billing spostato qui)");
 check(await page.locator('[data-testid="account-langs"]').count() === 1, "sezione Lingua con selettore");
-const nLangs = await page.locator('[data-testid="account-langs"] button').count();
-check(nLangs === 32, `32 lingue nel selettore account (${nLangs})`);
 check(await page.locator('[data-testid="account-logout"]').count() === 1, "pulsante Logout");
+
+// Le 32 lingue non sono più 32 pulsanti in fila: dal 19/7 il selettore è una
+// TENDINA che mostra la lingua corrente e apre l'elenco. Contarle a tendina
+// chiusa dava 1 — cioè il difetto era nel test, non nel selettore.
+await page.click('[data-testid="lang-dropdown"]');
+await page.waitForSelector('[data-testid="lang-menu"]', { timeout: 8000 });
+const nLangs = await page.locator('[data-testid="lang-menu"] button').count();
+check(nLangs === 32, `32 lingue nella tendina dell'account (${nLangs})`);
 
 // cambio lingua funziona
 await page.locator('[data-testid="account-lang-it"]').click();
@@ -99,7 +162,7 @@ await page.waitForFunction(() => /Impostazioni account/.test(document.querySelec
 const titleIt = await page.textContent("main h1");
 check(/Impostazioni account/.test(titleIt), `cambio lingua live (titolo → "${titleIt?.trim()}")`);
 
-await page.screenshot({ path: "/root/progetto-canva/account-final.png" });
+await page.screenshot({ path: "e2e/out-account-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

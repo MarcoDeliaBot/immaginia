@@ -5,7 +5,7 @@ const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  �
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
 const ctx = await browser.newContext({ viewport: { width: 1500, height: 950 } });
-await ctx.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
+await ctx.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
 
 // ═══ 1) Editor con progetto vero → Pubblica presente e funzionante ═══
 console.log("— /editor/<id>: Condividi → Pubblica —");

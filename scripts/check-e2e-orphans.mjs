@@ -1,0 +1,152 @@
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// NESSUNA PROVA DIMENTICATA (27/7).
+//
+// ── PERCHÉ ESISTE ──
+// Una verifica del repository ha trovato **23 file di prova su 119 che non
+// giravano da nessuna parte**: non erano citati in nessuno script di
+// `package.json`, quindi né la CI né `npm run staging` li avevano mai aperti.
+// Non erano rottami: rilanciandoli a mano, dodici passavano al primo colpo —
+// 156 controlli su like, follow, amicizie, profilo, 32 lingue, moderazione dei
+// commenti — e nessuno li stava incassando. Altri erano rimasti indietro
+// rispetto al prodotto e dicevano rosso su funzioni sane.
+//
+// Il guasto peggiore però è un altro: un test che non gira non è «neutro», è
+// una copertura che TUTTI credono di avere. Chi legge `e2e/` conta 119 file e
+// si fida.
+//
+// ── PERCHÉ NON BASTAVA IL CONTROLLO CHE C'ERA ──
+// `check-roadmap-consistency.mjs` proteggeva **un solo file per nome**
+// (`test-social.mjs`), aggiunto il giorno in cui era stato tolto dagli script.
+// Proteggere un nome alla volta significa accorgersi del problema una volta
+// per file, sempre dopo. Qui la regola è generale: se il file esiste, deve
+// girare.
+//
+// ── ECCEZIONI ──
+// Una sola, e non è un test: `smoke-env.mjs` è il modulo di configurazione che
+// gli smoke importano. L'elenco è chiuso apposta — un'eccezione facile da
+// allungare è il modo in cui questo controllo smetterebbe di servire.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const root = process.cwd();
+const e2eDir = path.join(root, "e2e");
+const packageJson = readFileSync(path.join(root, "package.json"), "utf8");
+
+/** Non sono prove: sono impalcatura importata dalle prove. */
+const NON_SONO_PROVE = new Map([
+  ["smoke-env.mjs", "modulo di configurazione condiviso, importato dagli smoke"],
+  ["run.mjs", "il runner che ESEGUE le prove"],
+]);
+
+const failures = [];
+const report = [];
+
+const file = (nome) => readFileSync(path.join(e2eDir, nome), "utf8");
+
+const prove = readdirSync(e2eDir)
+  .filter((nome) => /^(test|smoke)-.+\.(mjs|ts)$/.test(nome))
+  .filter((nome) => !NON_SONO_PROVE.has(nome))
+  .sort();
+
+// ── 1) Ogni prova è citata da uno script che qualcuno esegue ──
+const orfane = prove.filter((nome) => !packageJson.includes(`e2e/${nome}`));
+if (orfane.length) {
+  failures.push("prove orfane");
+  report.push(
+    `FAIL · ${orfane.length} prove non sono citate in package.json, quindi non girano mai:`,
+  );
+  for (const nome of orfane) report.push(`         · e2e/${nome}`);
+  report.push(
+    "         Aggiungile alla suite giusta (test:e2e:*) oppure cancellale:",
+  );
+  report.push(
+    "         un file che nessuno esegue è copertura che tutti credono di avere.",
+  );
+} else {
+  report.push(`PASS · tutte le ${prove.length} prove sono citate in package.json`);
+}
+
+// ── 2) Nessun percorso del vecchio sandbox ──
+// Nove prove salvavano gli screenshot in `/root/progetto-canva/`: sul computer
+// di sviluppo Playwright creava la cartella e non se ne accorgeva nessuno, ma
+// il runner della CI non è root — lì la scrittura fallisce e il test muore
+// PRIMA delle sue asserzioni. Era una delle ragioni per cui restavano fuori.
+const conSandbox = prove.filter((nome) => /["'`]\/root\//.test(file(nome)));
+if (conSandbox.length) {
+  failures.push("percorsi del sandbox");
+  report.push(
+    `FAIL · percorso assoluto del vecchio sandbox in: ${conSandbox
+      .map((n) => `e2e/${n}`)
+      .join(", ")}`,
+  );
+  report.push("         Gli artefatti vanno in `e2e/out-*.png` (già in .gitignore).");
+} else {
+  report.push("PASS · nessun percorso del vecchio sandbox negli artefatti");
+}
+
+// ── 3) Le suite non citano file che non esistono ──
+// Il difetto speculare: uno script che nomina un file cancellato fallisce in CI
+// con un errore che sembra un guasto del prodotto.
+const citate = [...packageJson.matchAll(/e2e\/([A-Za-z0-9._-]+\.(?:mjs|ts))/g)].map(
+  (m) => m[1],
+);
+const fantasma = [...new Set(citate)].filter(
+  (nome) => !existsSync(path.join(e2eDir, nome)),
+);
+if (fantasma.length) {
+  failures.push("prove citate ma inesistenti");
+  report.push(
+    `FAIL · package.json cita file che non esistono: ${fantasma
+      .map((n) => `e2e/${n}`)
+      .join(", ")}`,
+  );
+} else {
+  report.push("PASS · ogni file citato negli script esiste davvero");
+}
+
+// ── 4) Il gate delle release non deve controllare due volte la stessa cosa ──
+// `check-roadmap-consistency.mjs` aveva SEI controlli i cui commenti dicevano
+// di proteggere le release 17, 19, 20, 21, 23 e 24: tutti e sei asseriva­no la
+// stessa identica stringa, `RELEASE 2026.07.26-24`. Le altre cinque release
+// esistevano nella roadmap ma nessuno le guardava — cancellarne una avrebbe
+// lasciato il gate verde. È la trappola che il progetto si è scritto da solo in
+// CLAUDE.md: «una verifica che passa per il motivo sbagliato è peggio di una
+// che manca», perché quella che manca si vede.
+const gate = readFileSync(
+  path.join(root, "scripts/check-roadmap-consistency.mjs"),
+  "utf8",
+);
+const conteggi = new Map();
+for (const [, versione] of gate.matchAll(
+  /roadmap\.includes\("RELEASE (\d{4}\.\d{2}\.\d{2}-\d+)/g,
+)) {
+  conteggi.set(versione, (conteggi.get(versione) ?? 0) + 1);
+}
+const ripetute = [...conteggi].filter(([, n]) => n > 1);
+if (ripetute.length) {
+  failures.push("controlli di release duplicati");
+  report.push(
+    `FAIL · check-roadmap-consistency: ${ripetute
+      .map(([v, n]) => `RELEASE ${v} verificata ${n} volte`)
+      .join(", ")}`,
+  );
+  report.push(
+    "         Ogni controllo deve nominare LA SUA release: se due la nominano",
+  );
+  report.push(
+    "         uguale, una delle due release non è protetta da nessuno.",
+  );
+} else {
+  report.push(
+    `PASS · ogni release ha il suo controllo (${conteggi.size} distinte, nessuna doppia)`,
+  );
+}
+
+console.log(report.join("\n"));
+if (failures.length) {
+  console.error(`\n✗ prove e2e: ${failures.join(", ")}`);
+  process.exit(1);
+}
+console.log("\n✓ prove e2e: nessuna dimenticata, nessuna inventata.");

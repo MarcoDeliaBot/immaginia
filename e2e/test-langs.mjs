@@ -94,7 +94,7 @@ console.log("— 6) screenshot menu aperto (in croato) —");
 await page.locator('[data-testid="lang-dropdown"]').click();
 await page.waitForSelector('[data-testid="lang-menu"]');
 await page.waitForTimeout(400);
-await page.screenshot({ path: "/root/progetto-canva/langs-final.png" });
+await page.screenshot({ path: "e2e/out-langs-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

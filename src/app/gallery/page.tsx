@@ -4,7 +4,11 @@
 // SOCIAL S1+S2 — /gallery: galleria pubblica a TAB.
 //   • Esplora  — i design più recenti (pubblico)          → /explore?sort=recent
 //   • Seguiti  — le novità di chi segui (login)           → /feed/following
-//   • Scopri   — i più amati dalla community (pubblico)    → /explore?sort=popular
+//   • Scopri   — i migliori secondo MUSA (pubblico)        → /explore?sort=quality
+// Nota (27/7): «Scopri» chiedeva `sort=popular`, cioè i soli cuori. Da MUSA V2
+// chiede `sort=quality` — ranking multi-obiettivo. Questa riga era rimasta a
+// `popular` e raccontava una cosa che il codice sotto non fa più: il commento
+// che descrive una chiamata va cambiato insieme alla chiamata.
 // Slug neutro/inglese (Marco 20/7); etichette tradotte. Il vecchio /esplora è
 // reindirizzato qui (next.config).
 // ─────────────────────────────────────────────────────────────────────────────

@@ -34,6 +34,11 @@ const env = {
 
 const SUITES = [
   "test:e2e:social",
+  // Prove recuperate (27/7): diciannove file che stavano in `e2e/` senza essere
+  // citati da nessuno script. Non erano rottami — dodici passavano al primo
+  // colpo — ma un test che non gira è copertura che tutti credono di avere.
+  // `scripts/check-e2e-orphans.mjs` impedisce che tornino a marcire.
+  "test:e2e:core",
   "test:e2e:editor-color",
   "test:e2e:smoke",
   "test:e2e:product",

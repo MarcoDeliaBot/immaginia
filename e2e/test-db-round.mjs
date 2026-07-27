@@ -18,7 +18,12 @@ console.log("— A) pannello /admin —");
   const GOOD = "imm-setup-2026";
   await page.route("**/api/admin/**", (route) => {
     const url = new URL(route.request().url());
-    const keyOk = url.searchParams.get("key") === GOOD;
+    // La chiave viaggia nell'INTESTAZIONE, non nella URL. Questo mock leggeva
+    // `?key=` e quindi rispondeva 401 a ogni richiesta: il pannello non si
+    // apriva mai e il test moriva sul primo `admin-stats`. È lo stesso
+    // fraintendimento che il 24/7 è costato un pomeriggio sul vero endpoint di
+    // migrazione, ed è scritto in CLAUDE.md: `?key=…` non viene letto.
+    const keyOk = route.request().headers()["x-admin-key"] === GOOD;
     if (!keyOk) return route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) });
     if (url.pathname.endsWith("/stats"))
       return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, users: 7, projects: 42, feedback: 2, activity: 31 }) });
@@ -181,7 +186,7 @@ await shot.addInitScript(() => { try { localStorage.setItem("immaginia.adminKey"
 await shot.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
 await shot.waitForSelector('[data-testid="admin-stats"]', { timeout: 10000 });
 await shot.waitForTimeout(500);
-await shot.screenshot({ path: "/root/progetto-canva/admin-final.png", fullPage: true });
+await shot.screenshot({ path: "e2e/out-admin-final.png", fullPage: true });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

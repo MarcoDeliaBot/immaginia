@@ -89,7 +89,7 @@ check((body.image?.length ?? 0) < 160000, `avatar sotto il limite (${Math.round(
 const toastTxt = await page.textContent("body");
 check(/Profilo salvato/.test(toastTxt), "toast 'Profilo salvato!'");
 
-await page.screenshot({ path: "/root/progetto-canva/profile-final.png" });
+await page.screenshot({ path: "e2e/out-profile-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }

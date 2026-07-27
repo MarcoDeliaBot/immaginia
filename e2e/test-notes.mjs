@@ -14,7 +14,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 console.log("— A) /demo: hint e post-it —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
-  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
+  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
   await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1000);
@@ -44,7 +44,7 @@ console.log("— A) /demo: hint e post-it —");
 console.log("— B) CRUD del pannello vero su /editor/proj-9 (progetto mockato) —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
-  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
+  await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
 
   let NOTES = [];
   let nid = 0;
@@ -146,7 +146,7 @@ console.log("— B) CRUD del pannello vero su /editor/proj-9 (progetto mockato) 
   check(calls.del.includes("n2"), "DELETE della nota giusta");
   check((await page.locator('[data-testid="notes-list"] li').count()) === 1, "una nota rimasta in lista");
 
-  await page.screenshot({ path: "/root/progetto-canva/notes-final.png" });
+  await page.screenshot({ path: "e2e/out-notes-final.png" });
   await page.close();
 }
 

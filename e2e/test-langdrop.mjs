@@ -40,7 +40,7 @@ await page.mouse.click(200, 120); // click fuori (header)
 await page.waitForTimeout(300);
 check(await page.locator('[data-testid="lang-menu"]').count() === 0, "click fuori chiude la tendina");
 
-await page.screenshot({ path: "/root/progetto-canva/langdrop-final.png" });
+await page.screenshot({ path: "e2e/out-langdrop-final.png" });
 console.log(`\n═══ ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }
 await browser.close();
