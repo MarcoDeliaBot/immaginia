@@ -35,6 +35,7 @@
 import type { fabric } from "fabric";
 
 import { createMaskTools } from "@/features/editor/utils/editor-mask";
+import { createPenBridge } from "@/features/editor/utils/editor-pen-bridge";
 import { createStampTools } from "@/features/editor/utils/editor-stamp";
 import { createWandTools } from "@/features/editor/utils/editor-wand";
 import {
@@ -103,5 +104,9 @@ export const createPixelTools = (opts: {
     // costo di agganciarle a `use-editor.ts` sarebbe due righe su un file che
     // è al tetto, e quel tetto esiste proprio per provocare questa scelta.
     ...createMaskTools(opts),
+    // La penna Bezier (27/7, A4) entra dalla stessa porta delle maschere, ma
+    // CARICATA A RICHIESTA: il suo codice non deve pesare su chi apre l'editor
+    // e non la usa. Vedi `editor-pen-bridge.ts` per il perche' e per come.
+    ...createPenBridge(opts),
   };
 };

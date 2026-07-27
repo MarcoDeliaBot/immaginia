@@ -415,7 +415,14 @@ if (!existsSync(manifestPath)) {
       rawBytes += bytes.length;
       gzipBytes += gzipSync(bytes).length;
     }
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_400_000, " B");
+    // Sceso da 1 400 000 il 27/7. Aggiungendo la penna Bézier questo budget è
+    // stato superato, e la risposta NON è stata alzare il tetto: il motore
+    // della penna è passato a caricamento differito
+    // (`editor-pen-bridge.ts`), perché chi apre l'editor per spostare un testo
+    // non ha ragione di scaricare la geometria delle curve. L'estrazione ha
+    // tolto più di quanto la penna aggiungesse — quindi il tetto scende, che è
+    // l'altra metà della stessa regola.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_398_000, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

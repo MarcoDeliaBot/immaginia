@@ -5,6 +5,7 @@ import {
   LayoutTemplate,
   Palette,
   Pencil,
+  PenTool,
   QrCode,
   Rows3,
   Settings,
@@ -217,6 +218,23 @@ export const EDITOR_PLUGIN_MANIFEST = [
   // Maschere sui livelli (26/7, B1): serve un livello selezionato — o una
   // forma e un livello insieme.
   { id: "mask", panel: true, requiresSelection: true },
+  // Penna Bézier (27/7, A4): non dipende dalla selezione — si disegna sul
+  // foglio vuoto — quindi ha la sua voce nella barra, come Forme o Testo. La
+  // roadmap la chiamava «l'unica cosa per cui un utente deve uscire da
+  // Immaginia»: nasconderla dietro una selezione sarebbe stato mancarne il
+  // senso.
+  {
+    id: "pen",
+    panel: true,
+    rail: {
+      key: "pen",
+      labelKey: "rail.pen",
+      icon: PenTool,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-pen",
+    },
+  },
   // Creazione in blocco (26/7, B2): non dipende dalla selezione — lavora sulla
   // pagina intera — quindi sta nella barra laterale come Modelli o Livelli.
   {
@@ -273,6 +291,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "clone-stamp",
   "mask",
   "bulk",
+  "pen",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

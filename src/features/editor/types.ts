@@ -611,6 +611,24 @@ export interface Editor {
     mode?: "timbra" | "cancella";
   }) => void;
   endStamp: () => boolean;
+  // ── Penna Bézier (27/7, A4) ──
+  /** Entra in modalità penna: congela la selezione, il cursore diventa una croce. */
+  penBegin: (stile?: Partial<{ stroke: string; strokeWidth: number; fill: string | null }>) => void;
+  /** Esce e butta via il tracciato non confermato. */
+  penEnd: () => void;
+  /** Toglie l'ultimo punto posato (o riapre un tracciato appena chiuso). */
+  penUndoNode: () => void;
+  /** Trasforma il tracciato in un oggetto vero sul foglio. */
+  penCommit: () => boolean;
+  /** Quello che serve al pannello per accendere e spegnere i comandi. */
+  penState: () => { attiva: boolean; punti: number; chiuso: boolean; confermabile: boolean };
+  /**
+   * Il pannello si iscrive ai cambi invece di interrogare a intervalli.
+   *
+   * Un pannello agganciato a `editor` si rismonta a ogni salvataggio: qui
+   * l'iscrizione vive nella `WeakMap` del canvas e sopravvive.
+   */
+  penSubscribe: (f: () => void) => () => void;
   // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──
   /** I segnaposto `{{nome}}` scritti nel disegno corrente. */
   getBulkPlaceholders: () => string[];

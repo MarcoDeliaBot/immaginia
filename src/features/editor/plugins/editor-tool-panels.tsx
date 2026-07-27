@@ -119,6 +119,9 @@ const EDITOR_PANEL_COMPONENTS = {
   bulk: lazy(() =>
     import("@/features/editor/components/bulk-sidebar").then((m) => m.BulkSidebar),
   ),
+  pen: lazy(() =>
+    import("@/features/editor/components/pen-sidebar").then((m) => m.PenSidebar),
+  ),
 } satisfies Record<EditorPanelPluginId, ComponentType<EditorToolPanelProps>>;
 
 export const EditorToolPanels = (props: EditorToolPanelProps) => {
