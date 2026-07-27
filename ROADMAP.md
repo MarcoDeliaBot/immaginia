@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-32`, verifica: prove in browser per le aggiunte, e la regola dei progetti senza nome che non scattava mai) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-33`, Cockpit 3: la barra rapida sulle card, lo stato «Bozza», «+ Crea» sempre visibile) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,106 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-33 — Cockpit 3, il seguito: le azioni escono dal menu
+
+L'intervento 3 era chiuso «sette su nove» nella `-30`: filtri in due menu,
+anteprime più grandi, barra laterale apribile. Restava la parte che Marco aveva
+scritto per prima, e che era anche la più concreta:
+
+> «Al passaggio del mouse comparirebbe una barra rapida: Modifica · Anteprima ·
+> Duplica · Ridimensiona · Condividi · ••• […] **Le azioni importanti non
+> emergono.**»
+
+### 1 · Una barra di sei azioni al posto di un pulsante solo
+
+Al passaggio del mouse compariva **un solo pulsante**, il `•••`. Duplicare,
+rinominare, archiviare, pubblicare: tutto dietro due clic e la lettura di un
+menu. Un'azione che si fa dieci volte al giorno dietro un menu è un'azione che
+si smette di fare.
+
+Adesso la barra ha Modifica, Ridimensiona, Duplica, Condividi e il `•••`, che
+resta ed è l'ultimo posto dove si guarda.
+
+**«Ridimensiona» non è costato una riga di logica nuova**: riusa
+`?strumento=settings`, il deep-link scritto nella `-25` per le pagine-strumento.
+Un lavoro di due giorni fa che paga qui da solo — e il test lega le due cose,
+perché se quel parametro cambiasse nome il pulsante aprirebbe l'editor senza
+pannello, **senza dare errore**.
+
+**«Anteprima» compare solo sui progetti pubblici.** La pagina `/d/<id>` esiste
+soltanto per i pubblicati: mostrarla sempre vorrebbe dire mandare metà delle
+volte su una pagina che non c'è.
+
+**«Condividi» fa due cose diverse e lo dice**: copia il link se il progetto è
+già pubblico, lo pubblica se non lo è. Un pulsante che pubblica senza dirlo
+sarebbe un tranello.
+
+### 2 · Il difetto che nessuno dei controlli avrebbe visto
+
+Alla prima scrittura la barra era posizionata dentro la card intera invece che
+dentro l'anteprima: compariva **sopra il titolo e i metadati** — cioè copriva
+esattamente le informazioni che servono per decidere su quale progetto agire.
+
+`tsc` pulito, eslint pulito, e il test verde: «esiste», «è visibile», «si
+clicca» erano tutti veri. L'ho trovato **misurando** i rettangoli, non
+guardando: la barra finiva a 677px, i metadati cominciavano a 649. Adesso la
+misura è dentro il test — barra fino a 581, metadati da 649 — e un ritorno
+indietro diventa rosso invece che silenzioso.
+
+### 3 · Lo stato del lavoro sulla card, e uno che non ho inventato
+
+Marco chiedeva «Bozza, Pubblico, Programmato, Template». Ne mostro **tre**:
+**«Programmato» non esiste come funzione** — la pubblicazione programmata non
+c'è — e un badge che non può mai comparire è peggio di un badge mancante.
+
+«Pubblico» e «Template» c'erano già; mancava **«Bozza»**, che è lo stato della
+maggior parte dei progetti. Senza, la card non diceva mai in che stato fosse il
+lavoro: diceva solo quando era eccezionale.
+
+### 4 · «+ Crea» sempre visibile, e un `aria-label` inglese su 32 lingue
+
+Da Bacheca, Reputazione, Studio Video o Supporto si poteva cominciare un
+progetto nuovo solo tornando prima alla schermata iniziale: l'azione per cui il
+prodotto esiste era l'unica che chiedeva un passaggio in mezzo.
+
+Nel farlo è saltato fuori che il `•••` aveva `aria-label="menu"` **scritto in
+inglese e fisso**: su trentadue lingue uno screen reader diceva «menu», e «menu»
+da solo non dice menu di che cosa. Ora è tradotto.
+
+### 5 · La suite di accessibilità è ballerina, e va detto
+
+Durante la verifica `test:e2e:a11y` è fallita. **Stesso codice, stesso build,
+tre esecuzioni: `/support`, poi otto pagine su mobile, poi zero.** Non è una
+regressione di questa release — le pagine coinvolte (`/privacy`, `/termini`,
+`/sign-in`, `/attestato`) non montano una riga di Dashboard — è la prova che
+quel gate non è deterministico.
+
+Un gate che dice cose diverse a ogni giro è peggio di un gate assente: la prima
+volta lo si indaga, la seconda lo si rilancia, la terza si smette di leggerlo.
+Sta in coda come lavoro suo, non nascosto dentro questa release.
+
+Una cosa vera l'ha però trovata, ed è misurata: nel riquadro d'errore
+dell'accesso il testo `text-destructive` su `bg-destructive/15` ha un contrasto
+di **4,32** contro i **4,5** richiesti. Chi sbaglia la password legge il perché
+in un rosso troppo chiaro. **Non l'ho corretto**: si sistema portando
+`--destructive` da `45%` a `40%` di luminosità (contrasto 5,22, stessa tinta),
+ma è un colore del marchio e la decisione è di Marco, non mia.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **+4** in `tests/card-quick-actions.test.ts`
+· **barra rapida 20/20 in browser** (`e2e/test-card-actions.mjs`, in CI e in
+staging) · dashboard multipagina 15/15 e organizzazione 21/21 col flusso nuovo ·
+coerenza roadmap · budget rispettati.
+
+### Cosa resta dell'intervento 3
+
+Le **sezioni** dell'elenco («Continua a lavorare», «Condivisi con te»,
+«Pubblicati» come raggruppamenti, non come filtri) e la **riga principale**
+Tutti · Recenti · Preferiti · Condivisi · Pubblicati. Sono l'unica parte del
+punto 3 ancora aperta, e restano in coda scritte così invece di essere
+dichiarate chiuse.
 
 ## ✅ RELEASE 2026.07.27-32 — la verifica trova due cose, e la seconda è grossa
 
@@ -617,12 +717,18 @@ maturati nel tempo né hardware. È il **blocco 1 della coda**.
 
 ### L'ordine è quello dato da lui, non uno mio
 
+> ⚠️ **Questa tabella era rimasta tutta a ⬜ fino al 27/7**, con tre interventi
+> su quattro già consegnati. È lo stesso difetto che ho corretto due volte sulla
+> roadmap pubblica: una riga che resta aperta dopo che il lavoro è fatto vale
+> come una bugia, e qui era la tabella che dovrebbe dire lo stato. Aggiornata
+> insieme al lavoro, non dopo.
+
 | # | Intervento | Stato |
 |---:|---|---|
-| **1** | Ridurre il blocco iniziale: «Riprendi da dove avevi lasciato» + i tre percorsi (AI / template / progetto vuoto) | ⬜ |
-| **2** | Template **sopra** Quest, e gamification compressa in una scheda | ⬜ |
-| **3** | Card, filtri, azioni rapide, sidebar espandibile | ⬜ |
-| **4** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | ⬜ |
+| **1** | Ridurre il blocco iniziale: «Riprendi da dove avevi lasciato» + i tre percorsi (AI / template / progetto vuoto) | ✅ **fatto** (release 26) |
+| **2** | Template **sopra** Quest, e gamification compressa in una scheda | ✅ **fatto** (release 26) |
+| **3** | Card, filtri, azioni rapide, sidebar espandibile | 🟡 **quasi**: filtri, anteprime e barra laterale (release 30); barra rapida, stato «Bozza» e «+ Crea» (release 33). **Restano le sezioni dell'elenco e la riga Tutti/Recenti/Preferiti/Condivisi/Pubblicati** |
+| **4** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | 🟡 **iniziato**: «Da completare» fatto (release 31). Restano campagne, controllo qualità e Ctrl+K |
 
 ### 1 · La testata
 

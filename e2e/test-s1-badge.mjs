@@ -29,7 +29,7 @@ check((await priv.locator('[data-testid="public-badge"]').count()) === 0, "card 
 
 // 3) menu della card pubblicata → mostra 'Ritira', non 'Pubblica'
 await pub.hover();
-await pub.locator('button[aria-label="menu"]').click({ force: true });
+await pub.locator('[data-testid="card-menu"]').click({ force: true });
 await page.waitForTimeout(300);
 check((await page.locator('[data-testid="unpublish-design"]').count()) === 1, "card pubblica: menu mostra 'Ritira'");
 check((await page.locator('[data-testid="publish-design"]').count()) === 0, "card pubblica: menu NON mostra 'Pubblica'");
@@ -38,7 +38,7 @@ await page.waitForTimeout(200);
 
 // 4) menu della card privata → mostra 'Pubblica', non 'Ritira'
 await priv.hover();
-await priv.locator('button[aria-label="menu"]').click({ force: true });
+await priv.locator('[data-testid="card-menu"]').click({ force: true });
 await page.locator('[data-testid="publish-design"]').waitFor({ state: "visible", timeout: 5000 });
 check((await page.locator('[data-testid="publish-design"]').count()) === 1, "card privata: menu mostra 'Pubblica'");
 check((await page.locator('[data-testid="unpublish-design"]').count()) === 0, "card privata: menu NON mostra 'Ritira'");

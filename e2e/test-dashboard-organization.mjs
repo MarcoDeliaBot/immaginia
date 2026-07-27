@@ -113,12 +113,12 @@ console.log("— cestino recuperabile —");
 await reset();
 const trashCard = card("Post saldi estate");
 await trashCard.hover();
-await trashCard.locator('button[aria-label="menu"]').click();
+await trashCard.locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="move-to-trash"]').click();
 await page.locator('[data-testid="tab-trash"]').click();
 check((await card("Post saldi estate").count()) === 1, "elimina sposta nel cestino");
 await card("Post saldi estate").hover();
-await card("Post saldi estate").locator('button[aria-label="menu"]').click();
+await card("Post saldi estate").locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="trash-restore"]').click();
 check(
   (await page.locator('[data-testid="project-card"]').count()) === 0,

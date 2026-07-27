@@ -257,6 +257,10 @@ export const ProjectsView = (props: ProjectsViewProps) => {
           // Era `aria-label="menu"`: inglese fisso su trentadue lingue, e
           // «menu» da solo non dice menu di che cosa. (27/7)
           aria-label={t("dash.quick.more")}
+          // E un identificatore stabile per le prove: agganciarle al TESTO
+          // significa che tradurre una parola rompe quattro file di test senza
+          // dare nessun errore — e' successo esattamente cosi' il 27/7.
+          data-testid="card-menu"
           className="size-8 rounded-full bg-white/90 shadow-sm hover:bg-white"
           onClick={(e) => e.stopPropagation()}
         >
@@ -802,25 +806,32 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                   ✓
                 </span>
               )}
-              <Thumb p={p} />
               {/* Barra rapida (27/7, Cockpit 3 — seguito). Prima qui c'era il
                   solo `•••`: tutto stava dietro due clic e la lettura di un
                   menu, e «le azioni importanti non emergono» era la
                   segnalazione esatta di Marco. In modalità selezione sparisce:
-                  lì il clic serve a spuntare, non ad agire su un progetto. */}
-              {selecting ? (
-                <div className="absolute top-2 right-2 hidden">
-                  <Menu p={p} />
-                </div>
-              ) : (
-                <CardQuickActions
-                  projectId={p.id}
-                  isPublic={p.isPublic}
-                  onDuplicate={props.onDuplicate}
-                  onPublish={props.onPublish}
-                  menu={<Menu p={p} />}
-                />
-              )}
+                  lì il clic serve a spuntare, non ad agire su un progetto.
+
+                  Questo `relative` NON è decorativo: senza, la barra si ancora
+                  al fondo della CARD e finisce sopra titolo e metadati —
+                  misurato, non immaginato. Deve stare in fondo all'ANTEPRIMA,
+                  che è la parte che si può coprire senza perdere niente. */}
+              <div className="relative">
+                <Thumb p={p} />
+                {selecting ? (
+                  <div className="absolute top-2 right-2 hidden">
+                    <Menu p={p} />
+                  </div>
+                ) : (
+                  <CardQuickActions
+                    projectId={p.id}
+                    isPublic={p.isPublic}
+                    onDuplicate={props.onDuplicate}
+                    onPublish={props.onPublish}
+                    menu={<Menu p={p} />}
+                  />
+                )}
+              </div>
               {/* stella preferiti: sempre visibile se attiva, al hover se no */}
               <button
                 type="button"

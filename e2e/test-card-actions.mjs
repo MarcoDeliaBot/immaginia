@@ -83,6 +83,26 @@ try {
   );
   check(true, "al passaggio del mouse diventa visibile");
 
+  // DOVE compare, non solo se compare. Alla prima scrittura la barra era
+  // `absolute` dentro la card intera invece che dentro l'anteprima: compariva
+  // **sopra titolo e metadati**, cioè copriva proprio le informazioni che
+  // servono per scegliere su quale progetto agire. Nessun test lo avrebbe
+  // notato — «esiste», «è visibile» e «si clicca» erano tutti verdi.
+  const geometry = await first.evaluate((card) => {
+    const box = (node) => {
+      const rect = node.getBoundingClientRect();
+      return { top: Math.round(rect.top), bottom: Math.round(rect.bottom) };
+    };
+    return {
+      bar: box(card.querySelector('[data-testid="card-quick-actions"]')),
+      meta: box(card.querySelector('[data-testid="card-meta"]')),
+    };
+  });
+  check(
+    geometry.bar.bottom <= geometry.meta.top,
+    `la barra sta SOPRA i metadati e non li copre (barra fino a ${geometry.bar.bottom}, metadati da ${geometry.meta.top})`,
+  );
+
   // ── 2. Le azioni chieste ci sono ─────────────────────────────────────────
   console.log("\n── le azioni che Marco ha elencato");
   for (const action of ["quick-edit", "quick-resize", "quick-duplicate", "quick-share"]) {

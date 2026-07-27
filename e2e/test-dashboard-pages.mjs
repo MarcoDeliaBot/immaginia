@@ -148,7 +148,7 @@ const ordinaryCard = page.locator('[data-testid="project-card"]', {
   hasText: "Post saldi estate",
 });
 await ordinaryCard.hover();
-await ordinaryCard.locator('button[aria-label="menu"]').click();
+await ordinaryCard.locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="make-template"]').click();
 await ordinaryCard.locator('[data-testid="template-badge"]').waitFor({
   state: "visible",
@@ -159,7 +159,7 @@ check(
   "il progetto pubblicato mostra il badge Template",
 );
 await ordinaryCard.hover();
-await ordinaryCard.locator('button[aria-label="menu"]').click();
+await ordinaryCard.locator('[data-testid="card-menu"]').click();
 await page.locator('[data-testid="remove-template"]').click();
 check(templateCalls.at(-1) === "DELETE", "Togli dai template usa DELETE");
 check(

@@ -90,7 +90,7 @@ console.log("— Dashboard preview: Pubblica nel profilo —");
   await page.waitForTimeout(500);
   const card = page.locator('[data-testid="project-card"]').first();
   await card.hover();
-  await card.locator('button[aria-label="menu"]').click();
+  await card.locator('[data-testid="card-menu"]').click();
   await page.waitForSelector('[data-testid="publish-design"]', { timeout: 5000 });
   check(await page.locator('[data-testid="unpublish-design"]').count() === 1, "menu card ha 'Pubblica' e 'Ritira'");
   await page.click('[data-testid="publish-design"]');
