@@ -1708,4 +1708,13 @@ export const es: Record<TranslationKey, string> = {
   "stats.ring": "Anillo",
   "stats.bar": "Barra",
   "stats.pictogram": "Siete de cada diez",
+  "blocks.title": "Bloques de contenido",
+  "blocks.hint": "Piezas medio diseñadas para soltar en la hoja. Una plantilla es una página entera: o te vale o no te sirve.",
+  "blocks.mine": "Mis bloques",
+  "blocks.mine.hint": "Guarda tu propia cabecera con el logo y la encuentras en cada proyecto. Se quedan en este ordenador: en otro navegador no estarán.",
+  "blocks.save": "Guardar lo seleccionado",
+  "blocks.save.name": "Ponle un nombre",
+  "blocks.save.empty": "Selecciona antes algo en la hoja.",
+  "blocks.mine.none": "Todavía no has guardado ninguno.",
+  "blocks.mine.remove": "Quitar",
 };

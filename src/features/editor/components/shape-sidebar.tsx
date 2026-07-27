@@ -121,6 +121,7 @@ import {
 } from "@/features/editor/utils/frame-shapes";
 import { ShapeTool } from "@/features/editor/components/shape-tool";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
+import { BlocksSection } from "@/features/editor/components/blocks-section";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
 import { ElementActionMenu } from "@/features/editor/components/element-action-menu";
 
@@ -1219,6 +1220,10 @@ export const ShapeSidebar = ({
             </button>
           </div>
         )}
+
+        {/* Blocchi di contenuto e «i miei blocchi» (27/7, C2 e C3): sta qui
+            perche' e' dove si va a cercare «una cosa da mettere nel foglio». */}
+        <BlocksSection editor={editor} />
 
         {/* ── NUMERI E STATISTICHE (27/7, voce C4) ──
             Un grafico confronta, una statistica dichiara. Sta qui perche' una

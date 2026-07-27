@@ -1705,4 +1705,13 @@ export const fr: Record<TranslationKey, string> = {
   "stats.ring": "Anneau",
   "stats.bar": "Barre",
   "stats.pictogram": "Sept sur dix",
+  "blocks.title": "Blocs de contenu",
+  "blocks.hint": "Des morceaux à moitié dessinés à déposer. Un modèle est une page entière : soit il convient, soit il ne sert à rien.",
+  "blocks.mine": "Mes blocs",
+  "blocks.mine.hint": "Enregistrez votre en-tête avec le logo et retrouvez-le dans chaque projet. Ils restent sur cet ordinateur : sur un autre navigateur ils n'y seront pas.",
+  "blocks.save": "Enregistrer la sélection",
+  "blocks.save.name": "Donnez-lui un nom",
+  "blocks.save.empty": "Sélectionnez d'abord quelque chose sur la feuille.",
+  "blocks.mine.none": "Vous n'en avez encore enregistré aucun.",
+  "blocks.mine.remove": "Retirer",
 };

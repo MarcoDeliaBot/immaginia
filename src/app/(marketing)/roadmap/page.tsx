@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-28";
+const ROADMAP_VERSION = "2026.07.27-29";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-29
+  "Blocchi di contenuto: intestazione, invito all\u2019azione, citazione, pi\u00e8 di pagina. Pezzi mezzi disegnati da lasciar cadere nel foglio",
+  "\u00abI miei blocchi\u00bb: salvi la tua intestazione col logo e la ritrovi in ogni progetto. Restano su questo computer, e il pannello te lo dice",
   // Release 2026.07.27-28
   "Maschere pronte: undici sagome — cerchio, cuore, anello, croce, arco, stella e altre — da applicare a un livello con un clic, senza doverti disegnare la forma",
   "Ricolora tutto il disegno in un clic: scegli una tavolozza e l’intero documento la segue. Puoi anche cambiare un colore solo, ovunque compaia",
@@ -199,8 +202,6 @@ const autonomous = [
   "Filtri raccolti in due menu — filtra e ordina — al posto di dieci pulsanti in fila",
   // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
   // quali e' open source: si guardano, non si copiano).
-  "Blocchi di contenuto: intestazione, invito all’azione, statistica. Pezzi mezzi disegnati da lasciar cadere nel foglio",
-  "«I miei blocchi»: salvi la tua intestazione col logo e la ritrovi in ogni progetto",
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
   // prima le tre che costano poco e si vedono, poi le animazioni.
   "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",

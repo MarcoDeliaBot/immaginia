@@ -1708,4 +1708,13 @@ export const pt: Record<TranslationKey, string> = {
   "stats.ring": "Anel",
   "stats.bar": "Barra",
   "stats.pictogram": "Sete em dez",
+  "blocks.title": "Blocos de conteúdo",
+  "blocks.hint": "Peças meio desenhadas para largar na folha. Um modelo é uma página inteira: ou serve ou não serve.",
+  "blocks.mine": "Os meus blocos",
+  "blocks.mine.hint": "Guarda o teu cabeçalho com o logótipo e encontra-o em cada projeto. Ficam neste computador: noutro navegador não estarão lá.",
+  "blocks.save": "Guardar o que está selecionado",
+  "blocks.save.name": "Dá-lhe um nome",
+  "blocks.save.empty": "Seleciona primeiro algo na folha.",
+  "blocks.mine.none": "Ainda não guardaste nenhum.",
+  "blocks.mine.remove": "Remover",
 };

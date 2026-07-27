@@ -1,5 +1,7 @@
 import { fabric } from "fabric";
 
+import { JSON_KEYS } from "@/features/editor/types";
+import { getContentBlock } from "@/features/editor/utils/content-blocks";
 import {
   barGeometry,
   clampPercent,
@@ -649,6 +651,62 @@ export const createShapeFactories = ({
   getActiveFrame: (): fabric.Object | null => {
     const active = canvas.getActiveObject();
     return isPictureFrame(active) ? active : null;
+  },
+
+  // ── BLOCCHI DI CONTENUTO E «I MIEI BLOCCHI» (27/7, voci C2 e C3) ──────
+  // Un modello e' una pagina intera: o ti va bene o non ti serve. Un blocco
+  // e' un PEZZO mezzo disegnato da lasciar cadere dove serve.
+  //
+  // Arriva come gruppo, per la stessa ragione delle statistiche: si sposta
+  // come un oggetto solo, e chi vuole cambiarne una parte lo separa.
+  addContentBlock: (blockId: string) => {
+    const def = getContentBlock(blockId);
+    if (!def) return;
+    fabric.util.enlivenObjects(
+      def.objects as unknown as Record<string, unknown>[],
+      (oggetti: fabric.Object[]) => {
+        if (!oggetti.length) return;
+        const gruppo = new fabric.Group(oggetti, { left: 120, top: 120 });
+        Object.assign(gruppo, { label: def.label });
+        addToCanvas(gruppo);
+      },
+      "fabric",
+    );
+  },
+
+  /** Rimette sul foglio un blocco salvato dall'utente. */
+  addSavedBlock: (json: string) => {
+    let oggetti: Record<string, unknown>[];
+    try {
+      const letto = JSON.parse(json);
+      if (!Array.isArray(letto) || !letto.length) return;
+      oggetti = letto;
+    } catch {
+      // Blocco illeggibile: si lascia perdere in silenzio invece di far
+      // saltare l'editor. Uno salvato male non deve rompere la sessione.
+      return;
+    }
+    fabric.util.enlivenObjects(
+      oggetti,
+      (vivi: fabric.Object[]) => {
+        if (!vivi.length) return;
+        const gruppo = new fabric.Group(vivi, { left: 140, top: 140 });
+        addToCanvas(gruppo);
+      },
+      "fabric",
+    );
+  },
+
+  /**
+   * Il JSON degli oggetti selezionati, per salvarli come blocco.
+   *
+   * Torna stringa vuota se non c'e' selezione: chi chiama deve poterlo dire
+   * invece di salvare un blocco vuoto che poi non fa niente.
+   */
+  getSelectionJson: (): string => {
+    const scelti = canvas.getActiveObjects();
+    if (!scelti.length) return "";
+    return JSON.stringify(scelti.map((o) => o.toObject(JSON_KEYS)));
   },
 
   // ── NUMERI E STATISTICHE (27/7, voce C4) ──────────────────────────────

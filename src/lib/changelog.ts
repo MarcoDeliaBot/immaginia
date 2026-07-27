@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-29",
+    date: "2026-07-27",
+    title: "Blocchi di contenuto, e i tuoi da riusare",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Blocchi di contenuto: intestazione, invito all'azione, citazione, pie' di pagina. Pezzi mezzi disegnati da lasciar cadere nel foglio — un modello e' una pagina intera, un blocco e' un pezzo.",
+      },
+      {
+        kind: "nuovo",
+        text: "«I miei blocchi»: salvi la tua intestazione col logo e la ritrovi in ogni progetto. Restano su questo computer: su un altro browser non ci sono, e il pannello te lo dice.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-28",
     date: "2026-07-27",
     title: "Maschere pronte, ricolorazione in un clic e statistiche",

@@ -622,6 +622,12 @@ export interface Editor {
     nome: (row: readonly string[], index: number) => string,
     onProgress?: (fatte: number, totale: number) => void,
   ) => Promise<Blob | null>;
+  /** Blocchi di contenuto (27/7, C2): pezzi mezzi disegnati da lasciar cadere. */
+  addContentBlock: (blockId: string) => void;
+  /** Rimette sul foglio un blocco salvato dall'utente (27/7, C3). */
+  addSavedBlock: (json: string) => void;
+  /** Il JSON della selezione, per salvarla come blocco. Vuoto se non c'è. */
+  getSelectionJson: () => string;
   /** Numeri e statistiche (27/7, C4): anello, barra, pittogramma. */
   addStatWidget: (opts: {
     kind: "ring" | "bar" | "pictogram";

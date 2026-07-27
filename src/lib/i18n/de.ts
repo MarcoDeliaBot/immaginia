@@ -1708,4 +1708,13 @@ export const de: Record<TranslationKey, string> = {
   "stats.ring": "Ring",
   "stats.bar": "Balken",
   "stats.pictogram": "Sieben von zehn",
+  "blocks.title": "Inhaltsblöcke",
+  "blocks.hint": "Halbfertige Teile zum Einsetzen. Eine Vorlage ist eine ganze Seite: Entweder sie passt oder sie nützt nichts.",
+  "blocks.mine": "Meine Blöcke",
+  "blocks.mine.hint": "Speichere deinen Kopfbereich mit dem Logo und finde ihn in jedem Projekt wieder. Sie bleiben auf diesem Rechner: in einem anderen Browser sind sie nicht da.",
+  "blocks.save": "Auswahl speichern",
+  "blocks.save.name": "Gib ihm einen Namen",
+  "blocks.save.empty": "Wähle zuerst etwas auf dem Blatt aus.",
+  "blocks.mine.none": "Du hast noch keinen gespeichert.",
+  "blocks.mine.remove": "Entfernen",
 };

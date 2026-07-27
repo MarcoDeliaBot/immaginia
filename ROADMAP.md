@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-28`, maschere pronte, ricolorazione globale, statistiche, e il traffico del database messo in ordine) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-29`, blocchi di contenuto e «i miei blocchi»: sei voci su nove della richiesta di Marco) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,54 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-29 — blocchi di contenuto e «i miei blocchi»
+
+Voce 5 della richiesta di Marco, C2 e C3 del confronto. **Sei su nove.**
+
+Un modello è una pagina intera: o ti va bene o non ti serve. Un **blocco** è un
+pezzo mezzo disegnato — intestazione, invito all'azione, citazione, piè di
+pagina — da lasciar cadere dove serve. È il modo in cui Visme fa comporre una
+pagina a chi non sa comporre: non gli chiede di disegnare, gli chiede di
+scegliere.
+
+«I miei blocchi» è la stessa idea rovesciata: si salva un pezzo proprio — la
+propria intestazione col logo — e lo si ritrova in ogni progetto. Per chi lavora
+tutti i giorni vale più di mille modelli, e nessun catalogo può indovinarlo al
+posto suo.
+
+### Perché stanno nel browser e non nel database
+
+Un blocco salvato è il JSON di qualche oggetto: pochi kilobyte, ma letti e
+riletti. Nel database vorrebbe dire una tabella da migrare, una rotta da
+proteggere, e — proprio adesso che la quota Neon è esaurita — altro traffico per
+un dato che riguarda **una persona sola**.
+
+Il limite è dichiarato **dentro il pannello**: cambiando browser non ci sono.
+È un compromesso vero, e va detto dove si usa, non nascosto in una nota di
+rilascio che nessuno legge.
+
+### Quello che arriva dal browser non è dato nostro
+
+Una stringa in `localStorage` può essere stata modificata, può venire da una
+versione vecchia, può essere mezza scritta perché il browser si è chiuso durante
+il salvataggio. Ogni voce si valida, e quelle rotte si **scartano in silenzio**:
+chi ha salvato dieci pezzi in sei mesi non deve perderli perché uno si è scritto
+male. Sedici test, fra cui proprio questo.
+
+E un nome già usato **sostituisce** invece di aggiungere: chi salva due volte
+«Intestazione» sta correggendo la prima, non creandone una seconda identica da
+distinguere a occhio.
+
+### Restano due
+
+**Cockpit interventi 3 e 4** (voci 1 e 2): giornate di lavoro sull'interfaccia
+della Dashboard, non ore.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **639/639** (16 nuovi) · coerenza roadmap ·
+budget rispettati · `npm run staging` verde su tutte e otto le suite.
 
 ## ✅ RELEASE 2026.07.27-28 — cinque voci su nove: traffico, maschere pronte, ricolorazione, statistiche
 
@@ -389,7 +437,7 @@ più nemmeno delle righe giuste.
 | 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 | 14 | Animazioni (entrata/uscita/ciclo, export GIF e video), mockup di prodotto, strumento penna con curve | Nessuno |
-| **15** | **Dal confronto con Visme**: restano **C2 e C3** — blocchi di contenuto e «i miei blocchi». C1, C4 e C5 chiusi il 27/7 | Nessuno. Dettaglio nella tabella C |
+| **15** | ~~**Dal confronto con Visme (C1–C5)**~~ **chiuso il 27/7**: maschere pronte, blocchi, «i miei blocchi», statistiche, ricolorazione | — |
 | **16** | ~~**Traffico del database, seguito**~~ **fatto il 27/7**. Resta **D4**: gli avatar salvati come data URL nella colonna `image`, letti a ogni accesso | Nessuno |
 | **17** | **Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica | Nessuno |
 
@@ -2009,8 +2057,8 @@ erano diversi.
 | # | Voce | Costo | Confine |
 |---|---|---|---|
 | **C1** | ~~Libreria di maschere pronte~~ ✅ **fatto (27/7)** | — | Nessuno. Abbiamo il meccanismo, manca il catalogo: si appoggia a maschere e cornici gia' fatte |
-| **C2** | Blocchi di contenuto (intestazione, invito all'azione, statistica) | 1–2 gg | Nessuno |
-| **C3** | «I miei blocchi»: salvare un pezzo e ritrovarlo in ogni progetto | 1 gg | Nessuno |
+| **C2** | ~~Blocchi di contenuto~~ ✅ **fatto (27/7)**: intestazione, invito all'azione, citazione, piè di pagina | — |
+| **C3** | ~~«I miei blocchi»~~ ✅ **fatto (27/7)**: nel browser, con il limite dichiarato nel pannello | — |
 | **C4** | ~~Numeri e statistiche animati~~ ✅ **fatto (27/7)** | — | Nessuno |
 | **C5** | ~~Ricolorare tutto il disegno in un clic~~ ✅ **fatto (27/7)** | — | Nessuno |
 

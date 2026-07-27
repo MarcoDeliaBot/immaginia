@@ -1708,4 +1708,13 @@ export const nl: Record<TranslationKey, string> = {
   "stats.ring": "Ring",
   "stats.bar": "Balk",
   "stats.pictogram": "Zeven op tien",
+  "blocks.title": "Inhoudsblokken",
+  "blocks.hint": "Half ontworpen stukken om neer te zetten. Een sjabloon is een hele pagina: het past of het is nutteloos.",
+  "blocks.mine": "Mijn blokken",
+  "blocks.mine.hint": "Bewaar je eigen kop met logo en vind hem terug in elk project. Ze blijven op deze computer: in een andere browser staan ze er niet.",
+  "blocks.save": "Bewaar wat je hebt geselecteerd",
+  "blocks.save.name": "Geef het een naam",
+  "blocks.save.empty": "Selecteer eerst iets op het vel.",
+  "blocks.mine.none": "Je hebt er nog geen bewaard.",
+  "blocks.mine.remove": "Verwijderen",
 };

@@ -1708,4 +1708,13 @@ export const is: Record<TranslationKey, string> = {
   "stats.ring": "Ring",
   "stats.bar": "Bar",
   "stats.pictogram": "Seven out of ten",
+  "blocks.title": "Content blocks",
+  "blocks.hint": "Half-designed pieces to drop in. A template is a whole page: either it fits or it's no use.",
+  "blocks.mine": "My blocks",
+  "blocks.mine.hint": "Save your own header with the logo and find it in every project. They stay on this computer: on another browser they won't be there.",
+  "blocks.save": "Save what's selected",
+  "blocks.save.name": "Give it a name",
+  "blocks.save.empty": "Select something on the sheet first.",
+  "blocks.mine.none": "You haven't saved any yet.",
+  "blocks.mine.remove": "Remove",
 };
