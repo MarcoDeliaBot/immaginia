@@ -74,6 +74,10 @@ export const JSON_KEYS = [
   // il progetto il ritocco non saprebbe più a quale foto appartiene e
   // smetterebbe di seguirla.
   "retouchOf",
+  // Animazioni (27/7, A1): senza questa chiave, riaperto il progetto ogni
+  // entrata e ogni uscita sarebbero perse — e non ci sarebbe nessun errore a
+  // dirlo, solo un filmato tornato immobile.
+  "anim",
   // Maschere sui livelli (26/7, B1). `clipPath` lo serializza Fabric da solo,
   // ma NON `absolutePositioned`: senza, alla riapertura la maschera tornerebbe
   // relativa al centro del livello e si ritroverebbe da tutt'altra parte.
@@ -637,6 +641,22 @@ export interface Editor {
    * secondo si stamperebbe il mockup dentro se stesso.
    */
   applyMockup: (id: string) => Promise<boolean>;
+  // ── Animazioni ed export animato (27/7, A1) ──
+  getAnimation: (objectId: string) => import("@/features/editor/utils/animation").ObjectAnimation;
+  /** Cambia l'animazione dell'oggetto selezionato. Falso se non ce n'e' uno. */
+  setAnimation: (
+    patch: Partial<Omit<import("@/features/editor/utils/animation").ObjectAnimation, "objectId">>,
+  ) => Promise<boolean>;
+  animatedCount: () => number;
+  /** Anteprima sul foglio. Alla fine rimette tutto com'era. */
+  animPlay: (durata: number) => Promise<void>;
+  animStop: () => void;
+  animPlaying: () => boolean;
+  /** Registra e torna un file scaricabile, o `null` se il browser non sa filmare. */
+  animExport: (
+    durata: number,
+    preferisci?: "mp4" | "webm",
+  ) => Promise<{ url: string; ext: string; bytes: number } | null>;
   // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──
   /** I segnaposto `{{nome}}` scritti nel disegno corrente. */
   getBulkPlaceholders: () => string[];

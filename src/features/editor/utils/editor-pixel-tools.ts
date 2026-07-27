@@ -35,6 +35,7 @@
 import type { fabric } from "fabric";
 
 import { createMaskTools } from "@/features/editor/utils/editor-mask";
+import { createAnimationBridge } from "@/features/editor/utils/editor-animation-bridge";
 import { createMockupBridge } from "@/features/editor/utils/editor-mockup-bridge";
 import { createPenBridge } from "@/features/editor/utils/editor-pen-bridge";
 import { createStampTools } from "@/features/editor/utils/editor-stamp";
@@ -113,5 +114,7 @@ export const createPixelTools = (opts: {
     // catalogo e' fatto di sagome vettoriali scritte a mano, e non deve pesare
     // su chi apre l'editor per scrivere un titolo.
     ...createMockupBridge(opts),
+    // Le animazioni (27/7, A1): stessa porta, stesso caricamento differito.
+    ...createAnimationBridge(opts),
   };
 };

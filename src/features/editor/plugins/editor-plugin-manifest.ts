@@ -1,4 +1,5 @@
 import {
+  Clapperboard,
   Frame,
   ImageIcon,
   Layers,
@@ -253,6 +254,21 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-mockup",
     },
   },
+  // Animazioni ed export animato (27/7, A1). Non dipende dalla selezione: la
+  // durata e l'anteprima valgono per la pagina intera, e il pannello chiede di
+  // selezionare un elemento SOLO per la parte che riguarda quell'elemento.
+  {
+    id: "animate",
+    panel: true,
+    rail: {
+      key: "animate",
+      labelKey: "rail.animate",
+      icon: Clapperboard,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-animate",
+    },
+  },
   // Creazione in blocco (26/7, B2): non dipende dalla selezione — lavora sulla
   // pagina intera — quindi sta nella barra laterale come Modelli o Livelli.
   {
@@ -311,6 +327,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "bulk",
   "pen",
   "mockup",
+  "animate",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(
