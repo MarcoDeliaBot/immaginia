@@ -51,10 +51,12 @@ export const AdminOffloadPanel = ({ adminKey }: { adminKey: string }) => {
       setBusy(scrivi ? "scrivi" : "conta");
       setResult(null);
       try {
-        const res = await fetch(
-          `/api/maintenance/offload-sweep${scrivi ? "?scrivi=1" : ""}`,
-          { headers: adminHeaders(adminKey) },
-        );
+        // La scrittura e' una POST: una GET deve poter essere ripetuta e messa
+        // in cache senza che succeda niente, e questa cambia i dati.
+        const res = await fetch("/api/maintenance/offload-sweep", {
+          method: scrivi ? "POST" : "GET",
+          headers: adminHeaders(adminKey),
+        });
         setResult((await res.json()) as SweepResult);
       } catch (e) {
         setResult({ ok: false, error: e instanceof Error ? e.message : String(e) });
