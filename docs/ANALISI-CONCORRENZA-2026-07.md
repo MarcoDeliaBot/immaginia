@@ -344,11 +344,11 @@ non rifare un lavoro fatto:
 
 | # | Cosa | Perché conta | Costo |
 |---|---|---|---|
-| **C1** | **Libreria di maschere pronte** | Abbiamo il *meccanismo* delle maschere, ma per usarlo bisogna disegnarsi la forma. Visme e Design Wizard offrono una griglia di sagome pronte — croce, anello, arco, cuore, ellisse — e si clicca. È la differenza fra una funzione che esiste e una che si usa. Le nostre nove cornici sono già metà del lavoro | **basso**, mezza giornata |
+| ~~**C1**~~ ✅ 27/7 | ~~**Libreria di maschere pronte**~~ | Abbiamo il *meccanismo* delle maschere, ma per usarlo bisogna disegnarsi la forma. Visme e Design Wizard offrono una griglia di sagome pronte — croce, anello, arco, cuore, ellisse — e si clicca. È la differenza fra una funzione che esiste e una che si usa. Le nostre nove cornici sono già metà del lavoro | **basso**, mezza giornata |
 | **C2** | **Blocchi di contenuto** | «Intestazione + testo», «Invito all'azione», «Statistica». Non modelli di pagina intera: **pezzi** mezzi disegnati da lasciar cadere nel foglio. È il modo in cui Visme fa comporre una pagina a chi non sa comporre | **medio**, 1–2 giornate |
 | **C3** | **I miei blocchi** | Salvare un pezzo proprio — l'intestazione con il logo, il piè di pagina coi contatti — e ritrovarlo in ogni progetto. Per chi lavora tutti i giorni vale più di mille modelli | **medio**, 1 giornata |
-| **C4** | **Numeri e statistiche animati** | Contatori, anelli di percentuale, pittogrammi. Abbiamo i grafici, che sono un'altra cosa: un grafico confronta, una statistica **dichiara**. Sono l'elemento più copiato dalle infografiche | **medio**, 1 giornata |
-| **C5** | **Ricolorare tutto il disegno in un clic** | Visme lo chiama «Theme Colors»: si cambia la tavolozza e l'intero documento la segue. Da noi si ricolora un oggetto per volta. Su un disegno da venti elementi è la differenza fra un minuto e un quarto d'ora | **medio**, 1 giornata |
+| ~~**C4**~~ ✅ 27/7 | ~~**Numeri e statistiche animati**~~ | Contatori, anelli di percentuale, pittogrammi. Abbiamo i grafici, che sono un'altra cosa: un grafico confronta, una statistica **dichiara**. Sono l'elemento più copiato dalle infografiche | **medio**, 1 giornata |
+| ~~**C5**~~ ✅ 27/7 | ~~**Ricolorare tutto il disegno in un clic**~~ | Visme lo chiama «Theme Colors»: si cambia la tavolozza e l'intero documento la segue. Da noi si ricolora un oggetto per volta. Su un disegno da venti elementi è la differenza fra un minuto e un quarto d'ora | **medio**, 1 giornata |
 
 ### Il consiglio
 

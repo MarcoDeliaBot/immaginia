@@ -1701,4 +1701,11 @@ export const nl: Record<TranslationKey, string> = {
   "palette.themes.hint": "Je meest gebruikte kleur krijgt de eerste van het nieuwe palet, enzovoort.",
   "palette.done": "Herkleurd: {n} wijzigingen. Eén Ctrl+Z zet alles terug.",
   "palette.empty": "Dit ontwerp heeft nog geen kleuren om te wijzigen.",
+  "stats.title": "Cijfers en statistieken",
+  "stats.hint": "Een grafiek vergelijkt, een statistiek stelt. Kies het percentage en plaats hem.",
+  "stats.percent": "Percentage",
+  "stats.label": "Bijschrift (optioneel)",
+  "stats.ring": "Ring",
+  "stats.bar": "Balk",
+  "stats.pictogram": "Zeven op tien",
 };

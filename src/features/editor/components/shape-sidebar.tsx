@@ -409,6 +409,11 @@ export const ShapeSidebar = ({
   };
 
   // Tabelle (#73)
+  // Statistiche (27/7, C4): percentuale e didascalia si scelgono PRIMA di
+  // mettere la forma nel foglio, cosi' nasce gia' giusta invece di doverla
+  // aprire e correggere.
+  const [statPercent, setStatPercent] = useState(75);
+  const [statLabel, setStatLabel] = useState("");
   const [tRows, setTRows] = useState(3);
   const [tCols, setTCols] = useState(3);
   // Ricerca (richiesta Marco 18/7)
@@ -1214,6 +1219,60 @@ export const ShapeSidebar = ({
             </button>
           </div>
         )}
+
+        {/* ── NUMERI E STATISTICHE (27/7, voce C4) ──
+            Un grafico confronta, una statistica dichiara. Sta qui perche' una
+            statistica E' una forma composta, e perche' una funzione senza un
+            pulsante che la apra non esiste — lezione pagata con la bacchetta
+            magica, consegnata una volta e irraggiungibile. */}
+        <section className="border-t px-4 py-4" data-testid="stats-section">
+          <h3 className="text-[14.5px] font-semibold text-slate-800">{t("stats.title")}</h3>
+          <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("stats.hint")}</p>
+
+          <label className="mt-3 block text-[13px] font-medium text-slate-600">
+            {t("stats.percent")}: {statPercent}%
+          </label>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={statPercent}
+            data-testid="stat-percent"
+            onChange={(e) => setStatPercent(Number(e.target.value))}
+            className="mt-1 w-full accent-primary"
+          />
+
+          <label className="mt-2 block text-[13px] font-medium text-slate-600">
+            {t("stats.label")}
+          </label>
+          <input
+            type="text"
+            value={statLabel}
+            data-testid="stat-label"
+            onChange={(e) => setStatLabel(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-[14px]"
+          />
+
+          <div className="mt-3 grid grid-cols-3 gap-2">
+            {([
+              ["ring", "stats.ring"],
+              ["bar", "stats.bar"],
+              ["pictogram", "stats.pictogram"],
+            ] as const).map(([kind, chiave]) => (
+              <button
+                key={kind}
+                type="button"
+                data-testid={`stat-${kind}`}
+                onClick={() =>
+                  editor?.addStatWidget({ kind, percent: statPercent, label: statLabel })
+                }
+                className="rounded-lg border border-slate-200 px-2 py-2.5 text-[13px] transition hover:border-primary/60 hover:bg-primary/5"
+              >
+                {t(chiave)}
+              </button>
+            ))}
+          </div>
+        </section>
       </ScrollArea>
       <ToolSidebarClose onClick={onClose} />
     </aside>

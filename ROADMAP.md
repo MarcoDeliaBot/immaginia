@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-27`, la coda canonica registra i lavori proposti e mai scritti: confronto Visme, seguito sul traffico, rifiniture del timbro) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-28`, maschere pronte, ricolorazione globale, statistiche, e il traffico del database messo in ordine) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -32,6 +32,59 @@
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
 
 ---
+
+## ✅ RELEASE 2026.07.27-28 — cinque voci su nove: traffico, maschere pronte, ricolorazione, statistiche
+
+Marco ha chiesto i lavori da 1 a 9. **Cinque sono chiusi e verificati**, quattro
+no — e sotto c'è scritto quali e perché, invece di lasciarlo capire.
+
+### Fatte: 3, 4, 6, 7, 8, 9
+
+**C1 · Maschere pronte** *(voce 3)*. Le maschere esistevano dal 26/7 ma per
+usarne una bisognava disegnarsi la forma. Undici sagome cliccabili — otto
+riusate dalle cornici porta-foto, tre nuove: anello, croce, ellisse. La scelta
+che conta: la sagoma si scala **in modo uniforme**, non deformata per riempire
+il riquadro. Un cuore stirato non è un cuore, è un errore che sembra un difetto
+del programma. Dieci test puri, e dieci verifiche in browser.
+
+**C5 · Ricolorare tutto il disegno** *(voce 4)*. Il problema vero non era
+sostituire: era che lo stesso nero compare nel JSON come `#000`, `#000000`,
+`rgb(0,0,0)` e `rgba(0,0,0,1)`. Senza normalizzare, la tavolozza mostrerebbe
+quattro voci per un colore solo e il disegno resterebbe **a chiazze** — il
+difetto peggiore, perché sembra che il comando funzioni a metà. Sei tavolozze
+pronte, e il colore più usato prende il primo della nuova.
+
+**C4 · Numeri e statistiche** *(voce 6)*. Un grafico confronta, una statistica
+**dichiara**: anello, barra, pittogramma. La trappola che il test protegge:
+l'arco parte da **ore dodici** e gira in senso orario — l'opposto di come lo
+disegna la matematica, e sbagliarlo dà un anello che sembra solo «storto».
+
+**D1–D3 · Traffico del database** *(voci 7, 8, 9)*. Il rapporto contava
+ventisei selezioni larghe tutte uguali: adesso distingue le tabelle **pesanti**
+dalle leggere e accetta un marcatore `egress-ok:` per le letture che devono
+esserlo — con il motivo scritto accanto. Quattro delle pesanti erano legittime:
+aprire un progetto nell'editor *deve* portarsi via il disegno. Selezioni pesanti
+non giustificate: **4 → 0**. E `scripts/project-weight.mjs` dice con un numero
+quanto pesano i progetti, perché una migliorìa che non si misura è
+indistinguibile da una che non c'è stata.
+
+### Non fatte: 1, 2, 5
+
+· **Cockpit interventi 3 e 4** *(voci 1 e 2)* — sono giornate di lavoro
+  sull'interfaccia della Dashboard, non ore. Cominciarle e lasciarle a metà
+  sarebbe peggio che non averle cominciate.
+· **C2+C3, blocchi di contenuto e «i miei blocchi»** *(voce 5)* — restano in
+  coda, sono le prossime.
+
+Le tre restano nella coda canonica, ai posti che avevano.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **623/623** (42 nuovi) · maschere pronte
+10/10 in browser · 0 pagine pubbliche scoperte · 0 selezioni pesanti non
+giustificate · coerenza roadmap · budget rispettati (`use-editor.ts` 2.310 →
+**2.245**: `makeCollage` è uscita per pagare la ricolorazione) · `npm run
+staging` verde su tutte e otto le suite.
 
 ## ✅ RELEASE 2026.07.27-27 — la coda dice tutto quello che c'è da fare
 
@@ -336,8 +389,8 @@ più nemmeno delle righe giuste.
 | 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
 | 14 | Animazioni (entrata/uscita/ciclo, export GIF e video), mockup di prodotto, strumento penna con curve | Nessuno |
-| **15** | **Dal confronto con Visme (C1–C5)**: libreria di maschere pronte, blocchi di contenuto, «i miei blocchi», statistiche animate, ricolorazione dell'intero disegno | Nessuno. Dettaglio nella tabella C |
-| **16** | **Traffico del database, seguito**: le 26 selezioni larghe ridotte alle colonne che servono, liste progetti alleggerite, stima del peso dei progetti prima e dopo la ripulitura | Nessuno. Dettaglio nella tabella D |
+| **15** | **Dal confronto con Visme**: restano **C2 e C3** — blocchi di contenuto e «i miei blocchi». C1, C4 e C5 chiusi il 27/7 | Nessuno. Dettaglio nella tabella C |
+| **16** | ~~**Traffico del database, seguito**~~ **fatto il 27/7**. Resta **D4**: gli avatar salvati come data URL nella colonna `image`, letti a ogni accesso | Nessuno |
 | **17** | **Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica | Nessuno |
 
 **Serve Marco (non posso farlo io):** certificato Let's Encrypt per
@@ -1955,11 +2008,11 @@ erano diversi.
 
 | # | Voce | Costo | Confine |
 |---|---|---|---|
-| **C1** | Libreria di maschere pronte | 0,5 gg | Nessuno. Abbiamo il meccanismo, manca il catalogo: si appoggia a maschere e cornici gia' fatte |
+| **C1** | ~~Libreria di maschere pronte~~ ✅ **fatto (27/7)** | — | Nessuno. Abbiamo il meccanismo, manca il catalogo: si appoggia a maschere e cornici gia' fatte |
 | **C2** | Blocchi di contenuto (intestazione, invito all'azione, statistica) | 1–2 gg | Nessuno |
 | **C3** | «I miei blocchi»: salvare un pezzo e ritrovarlo in ogni progetto | 1 gg | Nessuno |
-| **C4** | Numeri e statistiche animati (contatori, anelli, pittogrammi) | 1 gg | Nessuno |
-| **C5** | Ricolorare tutto il disegno in un clic (tavolozza del documento) | 1 gg | Nessuno |
+| **C4** | ~~Numeri e statistiche animati~~ ✅ **fatto (27/7)** | — | Nessuno |
+| **C5** | ~~Ricolorare tutto il disegno in un clic~~ ✅ **fatto (27/7)** | — | Nessuno |
 
 ### Tabella D — il seguito sul traffico del database (27/7)
 
@@ -1970,9 +2023,9 @@ una riga di coda.
 
 | # | Cosa | Perché conta | Costo |
 |---|---|---|---|
-| **D1** | **Ventisei selezioni ridotte alle colonne che servono** | `.select()` senza argomenti porta via TUTTE le colonne. Su `project` questo significa portarsi dietro il JSON del disegno — che può pesare megabyte — anche quando alla lista serve solo il nome | **basso**, mezza giornata |
-| **D2** | **Liste di progetti alleggerite** | È il caso peggiore di D1, e il più frequente: la dashboard le carica a ogni apertura | **basso** |
-| **D3** | **Stima del peso dei progetti, prima e dopo** | Dal 26/7 il server toglie le immagini dal progetto al salvataggio, ma **nessuno sa di quanto sia sceso**. Un numero prima e dopo dice se il lavoro è servito, invece di lasciarlo credere | **basso** |
+| **D1** | ~~**Selezioni ridotte alle colonne che servono**~~ ✅ **fatto (27/7)**: pesate invece che contate, 4 pesanti → 0 | `.select()` senza argomenti porta via TUTTE le colonne. Su `project` questo significa portarsi dietro il JSON del disegno — che può pesare megabyte — anche quando alla lista serve solo il nome | **basso**, mezza giornata |
+| **D2** | ~~**Liste di progetti alleggerite**~~ ✅ **fatto (27/7)** | È il caso peggiore di D1, e il più frequente: la dashboard le carica a ogni apertura | **basso** |
+| **D3** | ~~**Stima del peso dei progetti**~~ ✅ **fatto (27/7)**: `scripts/project-weight.mjs` | Dal 26/7 il server toglie le immagini dal progetto al salvataggio, ma **nessuno sa di quanto sia sceso**. Un numero prima e dopo dice se il lavoro è servito, invece di lasciarlo credere | **basso** |
 
 Nessuno dei tre richiede il tuo intervento, e nessuno tocca il database in
 produzione per misurare: la lettura resta statica, per la stessa ragione del

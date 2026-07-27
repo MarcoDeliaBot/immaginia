@@ -1701,4 +1701,11 @@ export const et: Record<TranslationKey, string> = {
   "palette.themes.hint": "Your most used colour takes the first of the new palette, and so on down.",
   "palette.done": "Recoloured: {n} changes. One Ctrl+Z puts it all back.",
   "palette.empty": "This design has no colours to change yet.",
+  "stats.title": "Numbers and statistics",
+  "stats.hint": "A chart compares, a statistic states. Set the percentage and drop it in.",
+  "stats.percent": "Percentage",
+  "stats.label": "Caption (optional)",
+  "stats.ring": "Ring",
+  "stats.bar": "Bar",
+  "stats.pictogram": "Seven out of ten",
 };

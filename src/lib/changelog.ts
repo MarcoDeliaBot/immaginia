@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.27-28",
+    date: "2026-07-27",
+    title: "Maschere pronte, ricolorazione in un clic e statistiche",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Maschere pronte: undici sagome — cerchio, cuore, anello, croce, arco, stella e altre — da applicare a un livello con un clic, senza doverti disegnare la forma.",
+      },
+      {
+        kind: "nuovo",
+        text: "Ricolora tutto il disegno in un clic: scegli una tavolozza e l'intero documento la segue. Il tuo colore piu' usato prende il primo della tavolozza nuova. Puoi anche cambiarne uno solo, ovunque compaia.",
+      },
+      {
+        kind: "nuovo",
+        text: "Numeri e statistiche: anello di percentuale, barra e «sette su dieci». Un grafico confronta, una statistica dichiara — e finora per scriverne una dovevi comporla a mano.",
+      },
+      {
+        kind: "migliorato",
+        text: "Progetti e pagine piu' leggeri: le letture del database portano via solo le colonne che servono davvero.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-27",
     date: "2026-07-27",
     title: "La roadmap dice tutto quello che c'e' da fare",

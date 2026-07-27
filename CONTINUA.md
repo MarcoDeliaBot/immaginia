@@ -8,6 +8,59 @@
 
 ---
 
+## ✅ RELEASE 2026.07.27-28 — cinque voci su nove: traffico, maschere pronte, ricolorazione, statistiche
+
+Marco ha chiesto i lavori da 1 a 9. **Cinque sono chiusi e verificati**, quattro
+no — e sotto c'è scritto quali e perché, invece di lasciarlo capire.
+
+### Fatte: 3, 4, 6, 7, 8, 9
+
+**C1 · Maschere pronte** *(voce 3)*. Le maschere esistevano dal 26/7 ma per
+usarne una bisognava disegnarsi la forma. Undici sagome cliccabili — otto
+riusate dalle cornici porta-foto, tre nuove: anello, croce, ellisse. La scelta
+che conta: la sagoma si scala **in modo uniforme**, non deformata per riempire
+il riquadro. Un cuore stirato non è un cuore, è un errore che sembra un difetto
+del programma. Dieci test puri, e dieci verifiche in browser.
+
+**C5 · Ricolorare tutto il disegno** *(voce 4)*. Il problema vero non era
+sostituire: era che lo stesso nero compare nel JSON come `#000`, `#000000`,
+`rgb(0,0,0)` e `rgba(0,0,0,1)`. Senza normalizzare, la tavolozza mostrerebbe
+quattro voci per un colore solo e il disegno resterebbe **a chiazze** — il
+difetto peggiore, perché sembra che il comando funzioni a metà. Sei tavolozze
+pronte, e il colore più usato prende il primo della nuova.
+
+**C4 · Numeri e statistiche** *(voce 6)*. Un grafico confronta, una statistica
+**dichiara**: anello, barra, pittogramma. La trappola che il test protegge:
+l'arco parte da **ore dodici** e gira in senso orario — l'opposto di come lo
+disegna la matematica, e sbagliarlo dà un anello che sembra solo «storto».
+
+**D1–D3 · Traffico del database** *(voci 7, 8, 9)*. Il rapporto contava
+ventisei selezioni larghe tutte uguali: adesso distingue le tabelle **pesanti**
+dalle leggere e accetta un marcatore `egress-ok:` per le letture che devono
+esserlo — con il motivo scritto accanto. Quattro delle pesanti erano legittime:
+aprire un progetto nell'editor *deve* portarsi via il disegno. Selezioni pesanti
+non giustificate: **4 → 0**. E `scripts/project-weight.mjs` dice con un numero
+quanto pesano i progetti, perché una migliorìa che non si misura è
+indistinguibile da una che non c'è stata.
+
+### Non fatte: 1, 2, 5
+
+· **Cockpit interventi 3 e 4** *(voci 1 e 2)* — sono giornate di lavoro
+  sull'interfaccia della Dashboard, non ore. Cominciarle e lasciarle a metà
+  sarebbe peggio che non averle cominciate.
+· **C2+C3, blocchi di contenuto e «i miei blocchi»** *(voce 5)* — restano in
+  coda, sono le prossime.
+
+Le tre restano nella coda canonica, ai posti che avevano.
+
+### Verifica
+
+`tsc` pulito · eslint pulito · unit **623/623** (42 nuovi) · maschere pronte
+10/10 in browser · 0 pagine pubbliche scoperte · 0 selezioni pesanti non
+giustificate · coerenza roadmap · budget rispettati (`use-editor.ts` 2.310 →
+**2.245**: `makeCollage` è uscita per pagare la ricolorazione) · `npm run
+staging` verde su tutte e otto le suite.
+
 ## ✅ RELEASE 2026.07.27-27 — la coda dice tutto quello che c'è da fare
 
 Nessuna funzione nuova: una messa in ordine. Marco ha chiesto di aggiornare la

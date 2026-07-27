@@ -411,7 +411,7 @@ check(
   "Quest è compressa e i suoi test seguono il flusso nuovo, in entrambi i versi",
 );
 check(
-  roadmap.includes("RELEASE 2026.07.27-27") &&
+  roadmap.includes("RELEASE 2026.07.27-28") &&
     continua.includes("Creative Cockpit, interventi 1 e 2") &&
     stato.includes("La Dashboard suggerisce, non elenca") &&
     publicPage.includes("riprendere l'ultimo progetto") &&

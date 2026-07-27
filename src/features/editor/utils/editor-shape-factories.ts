@@ -1,5 +1,13 @@
 import { fabric } from "fabric";
 
+import {
+  barGeometry,
+  clampPercent,
+  formatPercent,
+  pictogramFilled,
+  ringPath,
+} from "@/features/editor/utils/stat-widgets";
+
 import { DIAGRAM_SHAPES } from "@/features/editor/utils/connectors";
 import {
   COLLAGE_RATIOS,
@@ -641,5 +649,131 @@ export const createShapeFactories = ({
   getActiveFrame: (): fabric.Object | null => {
     const active = canvas.getActiveObject();
     return isPictureFrame(active) ? active : null;
+  },
+
+  // ── NUMERI E STATISTICHE (27/7, voce C4) ──────────────────────────────
+  // Un grafico confronta, una statistica dichiara. Sono qui e non fra i
+  // grafici perche' una statistica E' una forma composta — un anello, un
+  // numero, un'etichetta — e questa e' la fabbrica delle forme.
+  //
+  // Nasce come GRUPPO: si sposta e si ridimensiona come un oggetto solo,
+  // che e' come uno se lo aspetta. Chi vuole cambiare solo il numero
+  // separa il gruppo, esattamente come per gli altri.
+  addStatWidget: ({
+    kind,
+    percent,
+    label,
+  }: {
+    kind: "ring" | "bar" | "pictogram";
+    percent: number;
+    label?: string;
+  }) => {
+    const valore = clampPercent(percent);
+    const parti: fabric.Object[] = [];
+    const colore = fillColor;
+
+    if (kind === "ring") {
+      const { path, track, size } = ringPath(valore, { size: 220, thickness: 26 });
+      parti.push(
+        new fabric.Path(track, {
+          fill: "",
+          stroke: "#e2e8f0",
+          strokeWidth: 26,
+          strokeLineCap: "round",
+        }),
+      );
+      if (path) {
+        parti.push(
+          new fabric.Path(path, {
+            fill: "",
+            stroke: colore,
+            strokeWidth: 26,
+            strokeLineCap: "round",
+          }),
+        );
+      }
+      parti.push(
+        new fabric.Textbox(formatPercent(valore), {
+          width: size,
+          left: 0,
+          top: size / 2 - 28,
+          fontSize: 46,
+          fontWeight: 700,
+          textAlign: "center",
+          fill: "#0f172a",
+          styles: {},
+        }),
+      );
+    } else if (kind === "bar") {
+      const { width, height, filled } = barGeometry(valore, { width: 420, height: 34 });
+      parti.push(
+        new fabric.Rect({ width, height, rx: height / 2, ry: height / 2, fill: "#e2e8f0" }),
+      );
+      if (filled > 0) {
+        parti.push(
+          new fabric.Rect({
+            width: filled,
+            height,
+            rx: height / 2,
+            ry: height / 2,
+            fill: colore,
+          }),
+        );
+      }
+      parti.push(
+        new fabric.Textbox(formatPercent(valore), {
+          width,
+          top: height + 10,
+          fontSize: 30,
+          fontWeight: 700,
+          textAlign: "left",
+          fill: "#0f172a",
+          styles: {},
+        }),
+      );
+    } else {
+      const accese = pictogramFilled(valore, 10);
+      const lato = 40;
+      const passo = 48;
+      for (let i = 0; i < 10; i++) {
+        parti.push(
+          new fabric.Circle({
+            radius: lato / 2,
+            left: (i % 5) * passo,
+            top: Math.floor(i / 5) * passo,
+            fill: i < accese ? colore : "#e2e8f0",
+          }),
+        );
+      }
+      parti.push(
+        new fabric.Textbox(`${accese}/10`, {
+          width: passo * 5,
+          top: passo * 2 + 8,
+          fontSize: 30,
+          fontWeight: 700,
+          textAlign: "left",
+          fill: "#0f172a",
+          styles: {},
+        }),
+      );
+    }
+
+    if (label?.trim()) {
+      const larghezza = kind === "ring" ? 220 : 420;
+      parti.push(
+        new fabric.Textbox(label.trim(), {
+          width: larghezza,
+          top: kind === "ring" ? 232 : 92,
+          fontSize: 22,
+          textAlign: kind === "ring" ? "center" : "left",
+          fill: "#475569",
+          styles: {},
+        }),
+      );
+    }
+
+    const gruppo = new fabric.Group(parti, { left: 120, top: 120 });
+    Object.assign(gruppo, { label: `Statistica ${formatPercent(valore)}` });
+    addToCanvas(gruppo);
   },
 });

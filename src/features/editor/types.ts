@@ -622,6 +622,12 @@ export interface Editor {
     nome: (row: readonly string[], index: number) => string,
     onProgress?: (fatte: number, totale: number) => void,
   ) => Promise<Blob | null>;
+  /** Numeri e statistiche (27/7, C4): anello, barra, pittogramma. */
+  addStatWidget: (opts: {
+    kind: "ring" | "bar" | "pictogram";
+    percent: number;
+    label?: string;
+  }) => void;
   // ── Ricolorare tutto il disegno (27/7, C5) ──
   /** I colori del disegno, dal più usato al meno usato. */
   getDesignPalette: () => { color: string; count: number }[];

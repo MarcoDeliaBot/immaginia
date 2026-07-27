@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-27";
+const ROADMAP_VERSION = "2026.07.27-28";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.27-28
+  "Maschere pronte: undici sagome — cerchio, cuore, anello, croce, arco, stella e altre — da applicare a un livello con un clic, senza doverti disegnare la forma",
+  "Ricolora tutto il disegno in un clic: scegli una tavolozza e l’intero documento la segue. Puoi anche cambiare un colore solo, ovunque compaia",
+  "Numeri e statistiche: anello di percentuale, barra e «sette su dieci». Un grafico confronta, una statistica dichiara",
+  "Progetti e pagine piu' leggeri: le letture del database portano via solo le colonne che servono davvero",
   // Release 2026.07.27-26
   "La schermata iniziale adesso ti propone di riprendere l'ultimo progetto, con l'anteprima e un pulsante solo: prima ti chiedeva «che cosa vuoi creare oggi?» e ti lasciava scegliere una misura in pixel per scoprirlo",
   "Tre percorsi chiari per cominciare — con l'AI, da un template, da un foglio vuoto — messi PRIMA dei formati. I formati rapidi ci sono ancora, sotto",
@@ -179,10 +184,10 @@ const delivered = [
 ];
 
 const autonomous = [
+  // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
+  "Spostare le immagini del profilo in archivio: oggi vivono nel database e vengono lette a ogni accesso",
   // Registrate il 27/7: erano state proposte e mai scritte. Una proposta che
   // vive solo in una conversazione sparisce alla conversazione dopo.
-  "Alleggerire le liste di progetti: oggi si portano dietro il disegno intero anche quando serve solo il nome",
-  "Dire con un numero quanto sono dimagriti i progetti dopo lo spostamento delle immagini in archivio, invece di lasciarlo credere",
   "Timbro clone: scorciatoie da tastiera per la dimensione del pennello, una gomma sul livello di ritocco, e la pressione della penna grafica",
   // In cima dal 27/7: la Dashboard riprogettata chiesta da Marco. Sta qui e non
   // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
@@ -194,11 +199,8 @@ const autonomous = [
   "Filtri raccolti in due menu — filtra e ordina — al posto di dieci pulsanti in fila",
   // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
   // quali e' open source: si guardano, non si copiano).
-  "Libreria di maschere pronte: croce, anello, arco, cuore — si clicca invece di disegnarle",
   "Blocchi di contenuto: intestazione, invito all’azione, statistica. Pezzi mezzi disegnati da lasciar cadere nel foglio",
   "«I miei blocchi»: salvi la tua intestazione col logo e la ritrovi in ogni progetto",
-  "Numeri e statistiche animati: contatori, anelli di percentuale, pittogrammi",
-  "Ricolorare tutto il disegno in un clic cambiando la tavolozza",
   // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
   // prima le tre che costano poco e si vedono, poi le animazioni.
   "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",
