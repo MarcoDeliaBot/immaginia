@@ -35,9 +35,15 @@ import { resolve } from "node:path";
 const leggiEnvLocale = () => {
   const file = resolve(process.cwd(), ".env.local");
   if (!existsSync(file)) return null;
-  for (const riga of readFileSync(file, "utf8").split("\n")) {
-    const m = riga.match(/^\s*DATABASE_URL\s*=\s*(.*)\s*$/);
-    if (m) return m[1].replace(/^["']|["']$/g, "").trim();
+  for (const riga of readFileSync(file, "utf8").split(/\r?\n/)) {
+    const m = riga.match(/^\s*(?:export\s+)?DATABASE_URL\s*=\s*(.*)$/);
+    if (!m) continue;
+    const grezzo = m[1].trim();
+    // Le virgolette si tolgono solo se APRONO E CHIUDONO. Una sola, in fondo,
+    // significa riga malformata: mangiarla nasconderebbe il guaio invece di
+    // farlo vedere.
+    const virgolettato = /^(["'])([\s\S]*)\1$/.exec(grezzo);
+    return (virgolettato ? virgolettato[2] : grezzo).trim();
   }
   return null;
 };
@@ -53,13 +59,34 @@ if (!url) {
 }
 
 // Non stampare MAI l'indirizzo intero: contiene utente e password.
-const host = (() => {
-  try {
-    return new URL(url).host;
-  } catch {
-    return "?";
-  }
-})();
+//
+// ── E FERMARSI SE NON SI LEGGE (27/7) ──
+// La prima versione, se `new URL()` falliva, stampava «?» come host e
+// PROSEGUIVA. Il driver riceveva un indirizzo rotto, provava a interpretarlo
+// come una vecchia stringa `chiave=valore`, e ne usciva un `ENOTFOUND base`
+// incomprensibile che mandava a cercare un guasto di rete inesistente.
+//
+// Sapere di aver fallito e andare avanti lo stesso e' la stessa cecita' del
+// `catch {}` nel controllo di salute. Qui ci si ferma, e si dice quel poco che
+// serve a capire — lunghezza e primi caratteri, mai il valore.
+let host = null;
+try {
+  host = new URL(url).host || null;
+} catch {
+  host = null;
+}
+if (!host) {
+  console.error(
+    "DATABASE_URL non e' un indirizzo valido: non provo nemmeno a connettermi.\n" +
+      `  lunghezza: ${url.length} caratteri\n` +
+      `  comincia con: ${JSON.stringify(url.slice(0, 14))}\n` +
+      `  finisce con:  ${JSON.stringify(url.slice(-6))}\n\n` +
+      "Deve cominciare con postgres:// oppure postgresql://.\n" +
+      "Se l'hai scaricato con `vercel env pull`, apri .env.local e controlla che\n" +
+      "la riga DATABASE_URL sia una sola riga e non sia spezzata.",
+  );
+  process.exit(2);
+}
 console.log(`Provo una connessione Postgres diretta a ${host}\n`);
 
 const { default: pg } = await import("pg");
