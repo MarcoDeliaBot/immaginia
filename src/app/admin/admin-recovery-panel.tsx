@@ -50,6 +50,25 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
     elenco: { id: string; nome: string; quante: number }[];
   } | null>(null);
   const [contando, setContando] = useState(false);
+  // Diagnosi di UN progetto: dice che forma hanno gli indirizzi delle sue
+  // immagini. Serve quando i conteggi dicono zero e l'occhio dice il contrario.
+  const [forme, setForme] = useState<Record<string, number> | null>(null);
+
+  const diagnostica = async () => {
+    const id = progetto.trim();
+    if (!id) return;
+    setForme(null);
+    try {
+      const risposta = await fetch(
+        `/api/maintenance/project-objects?projectId=${encodeURIComponent(id)}`,
+        { headers: adminKey ? { "x-admin-key": adminKey } : undefined },
+      );
+      const corpo = await risposta.json().catch(() => null);
+      setForme(corpo?.forme ?? {});
+    } catch {
+      setForme({});
+    }
+  };
 
   const contaVuote = async () => {
     setContando(true);
@@ -171,6 +190,15 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           )}
           Cerca le immagini
         </button>
+        <button
+          type="button"
+          data-testid="admin-diagnose"
+          onClick={() => void diagnostica()}
+          disabled={!progetto.trim()}
+          className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+        >
+          Che forma hanno i suoi indirizzi
+        </button>
       </div>
 
       {/* ── I LINK VECCHI ──────────────────────────────────────────────────
@@ -269,6 +297,28 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           </div>
         )}
       </div>
+
+      {forme && (
+        <div
+          data-testid="admin-diagnose-result"
+          className="mt-3 rounded-lg bg-white px-3 py-2 text-[13px] ring-1 ring-slate-200"
+        >
+          {Object.keys(forme).length === 0 ? (
+            <span className="text-slate-600">Nessuna forma riconosciuta.</span>
+          ) : (
+            <ul className="space-y-0.5">
+              {Object.entries(forme).map(([nome, quante]) => (
+                <li key={nome} className="flex justify-between gap-4">
+                  <span className="text-slate-700">{nome}</span>
+                  <span className="font-semibold tabular-nums text-slate-900">
+                    {quante}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {errore && (
         <p

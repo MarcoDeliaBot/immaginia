@@ -17,6 +17,10 @@ import { Hono, type Context } from "hono";
 
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
+import { sql } from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage, readStorageEnv } from "@/lib/storage";
 import { riparaIndirizzi } from "@/lib/server/asset-url-rewrite";
 import { contaImmaginiAzzerate } from "@/lib/server/empty-images-report";
@@ -80,6 +84,48 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // Quelle che la riparazione dei link NON puo' toccare: nel progetto non e'
   // rimasto niente da riscrivere. Solo LETTURA e nessun pulsante che scrive:
   // rimettere l'immagine giusta nel livello giusto e' una scelta di chi guarda.
+  // ── COSA C'E' DAVVERO IN UN PROGETTO (28/7) ───────────────────────────────
+  // Il conteggio delle immagini azzerate ha detto ZERO su un progetto in cui
+  // manca una foto: vuol dire che cerca una scritta che Fabric non usa. Invece
+  // di tirare a indovinare una terza volta, questa rotta apre UN progetto e
+  // dice, per ogni oggetto, che tipo e' e che forma ha il suo indirizzo.
+  // Esce pochissimo: nessun disegno, nessuna immagine — solo etichette.
+  .get("/project-objects", async (c) => {
+    if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+    c.header("Cache-Control", "no-store");
+    const projectId = (c.req.query("projectId") ?? "").trim();
+    if (!/^[A-Za-z0-9-]{6,64}$/.test(projectId)) {
+      return c.json({ error: "projectId non valido" }, 400);
+    }
+    try {
+      const righe = rowsOf(
+        await db.execute(
+          sql`SELECT "json" FROM "project" WHERE "id" = ${projectId} LIMIT 1`,
+        ),
+      ) as { json?: string }[];
+      const testo = righe[0]?.json ?? "";
+      if (!testo) return c.json({ ok: true, oggetti: [] });
+
+      // Si guarda il TESTO: le pagine annidate sono JSON dentro JSON, e
+      // aprirle a mano servirebbe solo a sbagliare. Qui interessa la FORMA
+      // degli indirizzi, non la struttura.
+      const forme: Record<string, number> = {};
+      const conta = (etichetta: string, espressione: RegExp) => {
+        const trovate = testo.match(espressione);
+        if (trovate?.length) forme[etichetta] = trovate.length;
+      };
+      conta("oggetti immagine", /\?"type\?"\s*:\s*\?"image\?"/g);
+      conta("src vuoto", /\?"src\?"\s*:\s*\?"\?"/g);
+      conta("src assente (immagine senza src)", /\?"type\?"\s*:\s*\?"image\?"(?![^}]*src)/g);
+      conta("src data:", /\?"src\?"\s*:\s*\?"data:/g);
+      conta("src r2.dev", /r2\.dev/g);
+      conta("src cloudflarestorage", /r2\.cloudflarestorage\.com/g);
+      conta("src http", /\?"src\?"\s*:\s*\?"https?:/g);
+      return c.json({ ok: true, pesoJson: testo.length, forme });
+    } catch {
+      return c.json({ ok: false, motivo: "lettura-fallita" });
+    }
+  })
   .get("/empty-images", async (c) => {
     if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
     c.header("Cache-Control", "no-store");
