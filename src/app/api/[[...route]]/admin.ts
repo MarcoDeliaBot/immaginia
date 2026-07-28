@@ -222,12 +222,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     const base = {
       present,
       required: REQUIRED,
-      // `publicUrl` NON e' piu' opzionale (28/7): senza, le immagini vengono
-      // spostate su R2 e nel progetto finisce l'endpoint API, che risponde 401
-      // a chi non firma la richiesta — cioe' il browser. Il pannello deve
-      // mostrarla fra le OBBLIGATORIE, altrimenti dice che va tutto bene
-      // mentre le immagini dei progetti non si aprono.
-      optional: ["region"],
+      optional: ["region"], // `publicUrl` obbligatoria dal 28/7 (link 401)
       missingRequired,
       endpointHost,
       bucket: env.bucket ?? null,

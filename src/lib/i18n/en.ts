@@ -1961,6 +1961,7 @@ export const en = {
   "video.shareDone": "Shared",
   "video.shareFailed": "Sharing failed. You can still download the file.",
   "video.shareOnlyMobile": "Direct sharing works on phones and tablets: the system sheet opens with Instagram, TikTok and the rest. On a computer, download the file.",
+  "editor.saveGuardImages": "Not saved: this change would have removed an image that failed to load. Reload the page so the image can load again.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

@@ -20,9 +20,27 @@ async function main() {
   check(s.name === "null", `provider senza env è "null" (è "${s.name}")`);
   check(s.isConfigured() === false, "isConfigured() === false senza env");
   check(isStorageConfigured({}) === false, "isStorageConfigured({}) false");
+  // `publicUrl` E' OBBLIGATORIA dal 28/7: senza, `publicUrl()` ripiega
+  // sull'endpoint API di R2, che risponde 401 al browser — le immagini
+  // finirebbero fuori dal database a un indirizzo che nessuno puo' aprire.
   check(
-    isStorageConfigured({ endpoint: "https://x", bucket: "b", accessKeyId: "k", secretAccessKey: "s" }) === true,
+    isStorageConfigured({
+      endpoint: "https://x",
+      bucket: "b",
+      accessKeyId: "k",
+      secretAccessKey: "s",
+      publicUrl: "https://cdn.esempio",
+    }) === true,
     "isStorageConfigured(env completa) true",
+  );
+  check(
+    isStorageConfigured({
+      endpoint: "https://x",
+      bucket: "b",
+      accessKeyId: "k",
+      secretAccessKey: "s",
+    }) === false,
+    "senza indirizzo pubblico lo storage NON e' configurato: meglio pesante che mancante",
   );
   check(
     isStorageConfigured({ endpoint: "https://x", bucket: "b" }) === false,
@@ -42,10 +60,12 @@ async function main() {
   process.env.STORAGE_BUCKET = "immaginia";
   process.env.STORAGE_ACCESS_KEY = "k";
   process.env.STORAGE_SECRET_KEY = "s";
+  // Indispensabile dal 28/7: senza, il provider resta "null" apposta.
+  process.env.STORAGE_PUBLIC_URL = "https://cdn.esempio";
   __resetStorageCache();
   const s3 = getStorage();
   check(s3.name === "s3", `con env completa il provider è "s3" (è "${s3.name}")`);
-  check(s3.publicUrl("thumbs/x.jpg").includes("immaginia/thumbs/x.jpg"), "publicUrl compone la chiave");
+  check(s3.publicUrl("thumbs/x.jpg").includes("thumbs/x.jpg"), "publicUrl compone la chiave");
   // Con l'SDK installato e un endpoint fittizio, put() deve comunque FALLIRE
   // (tenta davvero la connessione) — non deve andare a buon fine con dati falsi.
   let threw2 = false;

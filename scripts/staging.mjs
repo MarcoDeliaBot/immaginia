@@ -21,6 +21,25 @@ import { setTimeout as delay } from "node:timers/promises";
 const PORT = Number(process.env.PORT || 3000);
 const BASE_URL = `http://localhost:${PORT}`;
 
+// ── PERCHE' `PORT` NON BASTA ANCORA (28/7) ──────────────────────────────────
+// Passare l'indirizzo alle suite era necessario ma NON sufficiente: **104
+// prove su 130 hanno `http://localhost:3000` scritto dentro**, quindi su
+// un'altra porta interrogano un server che non e' il nostro — quello di
+// un'altra sessione, o niente. Il risultato non e' un rosso onesto: e' un
+// rosso falso, e nel caso peggiore un VERDE falso.
+// Finche' quelle 104 non leggono `BASE_URL`, cambiare porta si rifiuta invece
+// di mentire. Togliere questa barriera senza aver sistemato le prove
+// significherebbe riavere esattamente il problema che ha fatto perdere
+// un'ora il 28/7.
+if (PORT !== 3000) {
+  console.error(
+    `
+✗ PORT=${PORT} non e' ancora utilizzabile: 104 prove hanno l'indirizzo http://localhost:3000 scritto dentro e interrogherebbero un altro server. Sistemare prima quelle prove (voce 2h della coda), poi togliere la barriera.
+`,
+  );
+  process.exit(1);
+}
+
 // Stesse variabili del workflow .github/workflows/quality.yml
 const env = {
   ...process.env,

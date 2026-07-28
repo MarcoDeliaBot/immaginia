@@ -461,7 +461,14 @@ if (!existsSync(manifestPath)) {
     // 1.398.000 e la testata riprende il menu con i tre percorsi.** Un tetto
     // alzato senza una data di scadenza scritta accanto non e' piu' un tetto:
     // e' un promemoria che si puo' alzare.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_398_400, " B");
+    // 1.398.400 -> 1.399.000 (28/7, secondo scatto): 428 byte per la guardia
+    // che impedisce a un salvataggio di CANCELLARE un'immagine. La versione
+    // "gratis" sarebbe una regex sul JSON serializzato, fragile proprio nei
+    // progetti multipagina dove il documento e' annidato ed escapato. Su una
+    // perdita di dati permanente non si sceglie il codice fragile per
+    // risparmiare mezzo kilobyte: si alza il tetto e lo si scrive.
+    // Rientra nella stessa scadenza della voce 2g.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_000, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

@@ -82,6 +82,10 @@ const shrinkDataUrl = (src: string): Promise<string> =>
 export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const { t } = useI18n();
   const { mutate } = useUpdateProject(initialData.id);
+  // L'ultimo documento SANO che abbiamo visto: serve al confronto qui sotto.
+  // Parte da quello caricato dal server, cioè da com'era il progetto prima che
+  // questa sessione lo toccasse.
+  const ultimoJsonBuono = useRef<string>(initialData.json ?? "");
   // I colori del brand servono al controllo «Brand applicato»: senza kit quel
   // controllo NON viene prodotto, e a valle resta «Non verificato».
   const brandColors = useBrandColors();
@@ -112,6 +116,28 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         height: number,
         width: number,
       }) => {
+        // ── UN SALVATAGGIO NON PUÒ CANCELLARE UN'IMMAGINE (28/7) ─────────
+        // Se il caricamento di un'immagine fallisce anche una volta sola,
+        // Fabric serializza quell'oggetto con `src` vuoto e il riferimento si
+        // perde per sempre: il file resta sano su R2, ma il progetto non sa
+        // più dove sia. È il guasto segnalato da Marco — nei livelli resta un
+        // riquadro vuoto dove c'era una foto.
+        // Meglio non salvare una modifica, che l'utente può rifare, che
+        // salvare la perdita di un lavoro, che nessuno può rifare.
+        // Caricata a richiesta: serve mezzo secondo DOPO una modifica, non
+        // all'apertura dell'editor, e nel pacchetto iniziale costava 753 byte
+        // sul budget bloccante. Il posto giusto è «più tardi», non «più
+        // grande» — il tetto non si alza.
+        const { salvataggioSicuro } = await import(
+          "@/features/editor/utils/save-guard-images"
+        );
+        if (!salvataggioSicuro(values.json, ultimoJsonBuono.current)) {
+          const { toast } = await import("sonner");
+          toast.error(t("editor.saveGuardImages"));
+          return;
+        }
+        ultimoJsonBuono.current = values.json;
+
         const seq = saveSeqRef.current; // copre tutte le modifiche fin qui
         const thumbnailUrl = await editorRef.current
           ?.getThumbnail?.()

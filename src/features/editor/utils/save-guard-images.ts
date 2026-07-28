@@ -1,0 +1,95 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IL SALVATAGGIO NON PUÒ CANCELLARE UN'IMMAGINE (28/7 — segnalazione di Marco:
+// «quando apro qualunque progetto le immagini inserite spariscono»).
+//
+// ── COME SI PERDE UNA FOTO, PASSO PER PASSO ──
+// 1. L'immagine sta nel disegno come indirizzo (dopo la bonifica che le ha
+//    spostate fuori dal database).
+// 2. All'apertura quel caricamento **fallisce una volta**: rete lenta, CORS,
+//    401, un file non ancora propagato. Fabric tiene l'oggetto — posizione,
+//    misure, rotazione — ma senza elemento immagine dentro.
+// 3. Basta un tocco qualsiasi e parte il salvataggio automatico. Fabric
+//    serializza quell'oggetto e, non avendo un elemento da cui leggere
+//    l'indirizzo, scrive **`src: ""`**.
+// 4. Da quel momento il riferimento **non esiste più**: il file su R2 può
+//    essere perfettamente sano, ma il progetto non sa più dove sia. Nei livelli
+//    resta un riquadro vuoto, che è esattamente quello che Marco ha visto.
+//
+// Il punto grave è il passo 3: **un errore temporaneo di lettura diventa una
+// perdita definitiva**, e la causa e l'effetto sono separati da giorni. Chi
+// apre un progetto e non tocca niente non perde nulla; chi lo apre e sposta un
+// testo distrugge la foto senza saperlo.
+//
+// ── LA REGOLA ──
+// Un salvataggio che porta via un'immagine **non si fa**. Meglio non salvare
+// una modifica — che l'utente può rifare — che salvare la perdita di un lavoro,
+// che nessuno può rifare. È lo stesso principio del «meglio pesante che
+// mancante» della bonifica, applicato al momento in cui il danno diventa
+// permanente.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const TIPI_IMMAGINE = new Set(["image"]);
+
+const analizza = (json: unknown): unknown => {
+  if (typeof json !== "string" || !json.trim()) return null;
+  try {
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+};
+
+/** Un oggetto immagine senza indirizzo: è il danno che stiamo cercando. */
+const senzaSorgente = (nodo: Record<string, unknown>): boolean =>
+  TIPI_IMMAGINE.has(String(nodo.type ?? "")) &&
+  (typeof nodo.src !== "string" || !nodo.src.trim());
+
+/**
+ * Quante immagini **hanno perso l'indirizzo** in questo documento.
+ *
+ * Guarda anche dentro le pagine dei progetti multipagina, che sono documenti
+ * JSON annidati come stringhe: fermarsi al primo livello vorrebbe dire
+ * proteggere solo la prima pagina, cioè quasi niente su un deck.
+ */
+export const immaginiSenzaSorgente = (json: unknown): number => {
+  let rotte = 0;
+  const visita = (nodo: unknown, profondita: number) => {
+    if (profondita > 8) return;
+    if (Array.isArray(nodo)) {
+      for (const figlio of nodo) visita(figlio, profondita + 1);
+      return;
+    }
+    if (!nodo || typeof nodo !== "object") return;
+    const record = nodo as Record<string, unknown>;
+    if (senzaSorgente(record)) rotte += 1;
+    for (const valore of Object.values(record)) {
+      if (valore && typeof valore === "object") {
+        visita(valore, profondita + 1);
+      } else if (
+        typeof valore === "string" &&
+        valore.length > 20 &&
+        valore.trimStart().startsWith("{")
+      ) {
+        // Una pagina annidata: si apre e si guarda dentro.
+        const dentro = analizza(valore);
+        if (dentro) visita(dentro, profondita + 1);
+      }
+    }
+  };
+  visita(analizza(json), 0);
+  return rotte;
+};
+
+/**
+ * Il salvataggio è sicuro? Lo è quando **non toglie** immagini rispetto a ciò
+ * che c'era prima.
+ *
+ * Il confronto è col documento precedente e non con lo zero assoluto: un
+ * progetto che conteneva già un'immagine rotta deve restare salvabile,
+ * altrimenti chi ha subito il danno ieri non può più lavorare. Si blocca solo
+ * il **peggioramento**, che è il momento in cui la perdita avviene.
+ */
+export const salvataggioSicuro = (
+  jsonNuovo: unknown,
+  jsonPrecedente: unknown,
+): boolean => immaginiSenzaSorgente(jsonNuovo) <= immaginiSenzaSorgente(jsonPrecedente);

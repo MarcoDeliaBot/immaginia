@@ -1962,4 +1962,5 @@ export const de: Record<TranslationKey, string> = {
   "video.shareDone": "Geteilt",
   "video.shareFailed": "Das Teilen ist fehlgeschlagen. Du kannst die Datei trotzdem herunterladen.",
   "video.shareOnlyMobile": "Direktes Teilen funktioniert auf Handy und Tablet: Das System-Menü öffnet sich mit Instagram, TikTok und den anderen. Am Computer lädst du die Datei herunter.",
+  "editor.saveGuardImages": "Nicht gespeichert: diese Änderung hätte ein nicht geladenes Bild entfernt. Lade die Seite neu.",
 };
