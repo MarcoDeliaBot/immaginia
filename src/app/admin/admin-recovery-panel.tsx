@@ -53,6 +53,48 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
   // Diagnosi di UN progetto: dice che forma hanno gli indirizzi delle sue
   // immagini. Serve quando i conteggi dicono zero e l'occhio dice il contrario.
   const [forme, setForme] = useState<Record<string, number> | null>(null);
+  // Il rimessaggio automatico: trova i livelli vuoti, prende i file liberi dal
+  // bucket e li ricollega — ma solo se l'abbinamento e' obbligato.
+  const [rimesse, setRimesse] = useState<string | null>(null);
+  const [rimettendo, setRimettendo] = useState(false);
+
+  const rimettiTutto = async (scrivi: boolean) => {
+    const id = progetto.trim();
+    if (!id) return;
+    setRimettendo(true);
+    setRimesse(null);
+    try {
+      const risposta = await fetch(
+        `/api/maintenance/relink-images?projectId=${encodeURIComponent(id)}`,
+        {
+          method: scrivi ? "POST" : "GET",
+          headers: adminKey ? { "x-admin-key": adminKey } : undefined,
+        },
+      );
+      const r = await risposta.json().catch(() => null);
+      if (r?.motivo === "ambiguo") {
+        setRimesse(
+          `${r.buchi} livelli vuoti ma ${r.liberi} file disponibili: non e' chiaro quale foto vada dove, e non voglio indovinare. Scaricale qui sotto e rimettile guardandole.`,
+        );
+      } else if (r?.motivo === "niente-da-fare") {
+        setRimesse(
+          `Niente da rimettere: ${r.buchi} livelli vuoti, ${r.liberi} file liberi nel bucket.`,
+        );
+      } else if (r?.ok) {
+        setRimesse(
+          scrivi
+            ? `Rimesse ${r.ricollegate} immagini. Riapri il progetto.`
+            : `${r.ricollegate} immagini verrebbero rimesse. Nessuna modifica fatta.`,
+        );
+      } else {
+        setRimesse("Non ci sono riuscito: progetto non trovato o storage assente.");
+      }
+    } catch {
+      setRimesse("Non sono riuscito a interrogare il servizio.");
+    } finally {
+      setRimettendo(false);
+    }
+  };
 
   const diagnostica = async () => {
     const id = progetto.trim();
@@ -192,6 +234,16 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
         </button>
         <button
           type="button"
+          data-testid="admin-relink-run"
+          onClick={() => void rimettiTutto(true)}
+          disabled={rimettendo || !progetto.trim()}
+          className="flex h-10 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-[14px] font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+        >
+          {rimettendo ? <Loader2 className="size-4 animate-spin" /> : null}
+          Rimetti le immagini da solo
+        </button>
+        <button
+          type="button"
           data-testid="admin-diagnose"
           onClick={() => void diagnostica()}
           disabled={!progetto.trim()}
@@ -297,6 +349,15 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           </div>
         )}
       </div>
+
+      {rimesse && (
+        <p
+          data-testid="admin-relink-result"
+          className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-[13.5px] text-emerald-900"
+        >
+          {rimesse}
+        </p>
+      )}
 
       {forme && (
         <div

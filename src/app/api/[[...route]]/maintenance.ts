@@ -24,8 +24,26 @@ import { rowsOf } from "@/lib/server/sql-rows";
 import { getStorage, readStorageEnv } from "@/lib/storage";
 import { riparaIndirizzi } from "@/lib/server/asset-url-rewrite";
 import { contaImmaginiAzzerate } from "@/lib/server/empty-images-report";
+import { rimettiImmagini } from "@/lib/server/relink-images";
 
 type Ctx = Context<{ Variables: AdminVariables }>;
+
+const rimetti = async (c: Ctx, scrivi: boolean) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+  c.header("Cache-Control", "no-store");
+  const projectId = (c.req.query("projectId") ?? "").trim();
+  if (!/^[A-Za-z0-9-]{6,64}$/.test(projectId)) {
+    return c.json({ error: "projectId non valido" }, 400);
+  }
+  const storage = getStorage();
+  if (!storage.isConfigured() || !storage.list) {
+    return c.json({ ok: false, motivo: "storage-assente" });
+  }
+  const chiavi = await storage.list(`assets/${projectId}/`, 200);
+  return c.json(
+    await rimettiImmagini(projectId, chiavi, (k) => storage.publicUrl(k), scrivi),
+  );
+};
 
 const riparaUrl = async (c: Ctx, scrivi: boolean) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
@@ -90,6 +108,12 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // di tirare a indovinare una terza volta, questa rotta apre UN progetto e
   // dice, per ogni oggetto, che tipo e' e che forma ha il suo indirizzo.
   // Esce pochissimo: nessun disegno, nessuna immagine — solo etichette.
+  // ── RIMETTE LE IMMAGINI DA SOLO (28/7) ────────────────────────────────────
+  // Solo quando l'abbinamento e' OBBLIGATO: tanti livelli vuoti quanti file
+  // liberi nel bucket. Se ci fosse da scegliere si rifiuta e lo dice: un
+  // ripristino sbagliato sembra un lavoro finito, ed e' peggio di un buco.
+  .get("/relink-images", (c) => rimetti(c, false))
+  .post("/relink-images", (c) => rimetti(c, true))
   .get("/project-objects", async (c) => {
     if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
     c.header("Cache-Control", "no-store");
