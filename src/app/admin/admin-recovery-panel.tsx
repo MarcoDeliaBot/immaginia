@@ -41,6 +41,30 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
   // gesti diversi non devono stare dietro lo stesso pulsante.
   const [riparo, setRiparo] = useState<string | null>(null);
   const [riparando, setRiparando] = useState(false);
+  // ── Le immagini gia' azzerate ──────────────────────────────────────────────
+  // Sola lettura: dice QUANTE e DOVE, e si fermano li'. Rimettere l'immagine
+  // giusta nel livello giusto e' una scelta di chi guarda, non di un pulsante.
+  const [vuote, setVuote] = useState<{
+    progetti: number;
+    immagini: number;
+    elenco: { id: string; nome: string; quante: number }[];
+  } | null>(null);
+  const [contando, setContando] = useState(false);
+
+  const contaVuote = async () => {
+    setContando(true);
+    try {
+      const risposta = await fetch("/api/maintenance/empty-images", {
+        headers: adminKey ? { "x-admin-key": adminKey } : undefined,
+      });
+      const corpo = await risposta.json().catch(() => null);
+      if (corpo?.ok) setVuote(corpo);
+    } catch {
+      setVuote(null);
+    } finally {
+      setContando(false);
+    }
+  };
 
   const ripara = async (scrivi: boolean) => {
     setRiparando(true);
@@ -194,6 +218,55 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           >
             {riparo}
           </p>
+        )}
+      </div>
+
+      {/* ── LE IMMAGINI GIA' PERSE ──────────────────────────────────────── */}
+      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <p className="text-[14.5px] font-semibold text-slate-800">
+          Immagini azzerate
+        </p>
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-slate-600">
+          Quelle che la riparazione dei link <b>non</b> può recuperare: nel
+          progetto non è rimasto nessun indirizzo da correggere. Il file è nel
+          bucket, ma va rimesso a mano nel disegno.
+        </p>
+        <button
+          type="button"
+          data-testid="admin-empty-images"
+          onClick={() => void contaVuote()}
+          disabled={contando}
+          className="mt-3 flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+        >
+          {contando ? <Loader2 className="size-4 animate-spin" /> : null}
+          Conta le immagini azzerate
+        </button>
+        {vuote && (
+          <div data-testid="admin-empty-result" className="mt-3">
+            <p className="text-[13.5px] font-semibold text-slate-800">
+              {vuote.immagini} immagini da rimettere, in {vuote.progetti} progetti
+            </p>
+            <ul className="mt-2 space-y-1">
+              {vuote.elenco.map((p) => (
+                <li
+                  key={p.id}
+                  className="flex flex-wrap items-center gap-2 rounded-lg bg-white px-3 py-1.5 text-[13px] ring-1 ring-slate-200"
+                >
+                  <span className="font-medium text-slate-800">{p.nome}</span>
+                  <span className="text-slate-500">
+                    {p.quante} {p.quante === 1 ? "immagine" : "immagini"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setProgetto(p.id)}
+                    className="ml-auto rounded-md px-2 py-0.5 text-[12.5px] font-semibold text-violet-700 transition hover:bg-violet-50"
+                  >
+                    Cerca le sue immagini
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
 

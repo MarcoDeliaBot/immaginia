@@ -19,6 +19,7 @@ import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
 import { getStorage, readStorageEnv } from "@/lib/storage";
 import { riparaIndirizzi } from "@/lib/server/asset-url-rewrite";
+import { contaImmaginiAzzerate } from "@/lib/server/empty-images-report";
 
 type Ctx = Context<{ Variables: AdminVariables }>;
 
@@ -75,6 +76,15 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // Impostare STORAGE_PUBLIC_URL non basta: i progetti gia' scritti puntano
   // all'endpoint API, che al browser risponde 401. Qui si sostituisce il
   // prefisso. GET conta e non tocca niente; POST riscrive.
+  // ── LE IMMAGINI AZZERATE (28/7) ───────────────────────────────────────────
+  // Quelle che la riparazione dei link NON puo' toccare: nel progetto non e'
+  // rimasto niente da riscrivere. Solo LETTURA e nessun pulsante che scrive:
+  // rimettere l'immagine giusta nel livello giusto e' una scelta di chi guarda.
+  .get("/empty-images", async (c) => {
+    if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+    c.header("Cache-Control", "no-store");
+    return c.json({ ok: true, ...(await contaImmaginiAzzerate()) });
+  })
   .get("/fix-asset-urls", (c) => riparaUrl(c, false))
   .post("/fix-asset-urls", (c) => riparaUrl(c, true))
   .get("/project-assets", async (c) => {
