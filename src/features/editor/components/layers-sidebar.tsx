@@ -169,7 +169,6 @@ export const LayersSidebar = ({
   // · `touch-action: none` si mette solo mentre si trascina — metterlo sempre
   //   impedirebbe di scorrere l'elenco dei livelli con il dito.
   const tocco = useRef<{ da: number; y0: number; attivo: boolean } | null>(null);
-  const [trascinoTocco, setTrascinoTocco] = useState(false);
 
   const rigaSottoIlDito = (x: number, y: number): number | null => {
     const elemento = document
@@ -305,44 +304,6 @@ export const LayersSidebar = ({
           draggable={draggable}
           data-testid="layer-row"
           data-index={index ?? undefined}
-          style={trascinoTocco ? { touchAction: "none" } : undefined}
-          onPointerDown={(e) => {
-            // Il mouse ha gia' il trascinamento HTML5: qui si copre cio' che
-            // quello non raggiunge — dito e penna.
-            if (!draggable || e.pointerType === "mouse" || index === null) return;
-            tocco.current = { da: index, y0: e.clientY, attivo: false };
-          }}
-          onPointerMove={(e) => {
-            const stato = tocco.current;
-            if (!stato) return;
-            if (!stato.attivo) {
-              if (Math.abs(e.clientY - stato.y0) < 8) return;
-              stato.attivo = true;
-              setTrascinoTocco(true);
-              setDragIdx(stato.da);
-              e.currentTarget.setPointerCapture(e.pointerId);
-            }
-            const sopra = rigaSottoIlDito(e.clientX, e.clientY);
-            if (sopra !== null && sopra !== overIdx) setOverIdx(sopra);
-          }}
-          onPointerUp={(e) => {
-            const stato = tocco.current;
-            tocco.current = null;
-            if (!stato?.attivo) return;
-            const arrivo = rigaSottoIlDito(e.clientX, e.clientY) ?? overIdx;
-            setTrascinoTocco(false);
-            if (arrivo !== null && arrivo !== stato.da) onDropRow(stato.da, arrivo);
-            setDragIdx(null);
-            setOverIdx(null);
-          }}
-          onPointerCancel={() => {
-            // Una telefonata, un cambio di app: il trascinamento si annulla e
-            // l'elenco resta com'era. Non si riordina per sbaglio.
-            tocco.current = null;
-            setTrascinoTocco(false);
-            setDragIdx(null);
-            setOverIdx(null);
-          }}
           data-depth={depth}
           data-kind={o.type}
           onDragStart={(e) => {
@@ -378,8 +339,56 @@ export const LayersSidebar = ({
               "ring-2 ring-primary/50 ring-inset",
           )}
         >
-          {/* maniglia di trascinamento (come Canva) */}
-          <span className="shrink-0 text-slate-400 group-hover:text-slate-500">
+          {/* ── LA MANIGLIA, E PERCHE' IL TRASCINAMENTO STA QUI (29/7) ──
+              Prima i gestori stavano sulla RIGA intera e il blocco dello
+              scorrimento si accendeva dopo 8px di movimento. Non funzionava, e
+              la prova col dito lo ha mostrato: arrivava `pointercancel`, mai
+              `pointerup`. Il browser decide al PRIMO CONTATTO se il gesto e'
+              suo (scorrere) o della pagina; deciderlo dopo e' sempre tardi.
+              Quindi la maniglia dichiara `touch-action: none` DA SUBITO e
+              sempre — e' l'unico punto in cui si trascina, il resto della riga
+              resta libero di scorrere l'elenco. E' la stessa scelta di Canva e
+              delle liste iOS: una presa esplicita invece di un gesto che
+              indovina. */}
+          <span
+            data-testid="layer-grip"
+            style={{ touchAction: "none" }}
+            className="-my-1 shrink-0 cursor-grab px-1 py-2 text-slate-400 group-hover:text-slate-500 active:cursor-grabbing"
+          onPointerDown={(e) => {
+            // Il mouse ha gia' il trascinamento HTML5: qui si copre cio' che
+            // quello non raggiunge — dito e penna.
+            if (!draggable || e.pointerType === "mouse" || index === null) return;
+            tocco.current = { da: index, y0: e.clientY, attivo: false };
+          }}
+          onPointerMove={(e) => {
+            const stato = tocco.current;
+            if (!stato) return;
+            if (!stato.attivo) {
+              if (Math.abs(e.clientY - stato.y0) < 8) return;
+              stato.attivo = true;
+              setDragIdx(stato.da);
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+            const sopra = rigaSottoIlDito(e.clientX, e.clientY);
+            if (sopra !== null && sopra !== overIdx) setOverIdx(sopra);
+          }}
+          onPointerUp={(e) => {
+            const stato = tocco.current;
+            tocco.current = null;
+            if (!stato?.attivo) return;
+            const arrivo = rigaSottoIlDito(e.clientX, e.clientY) ?? overIdx;
+            if (arrivo !== null && arrivo !== stato.da) onDropRow(stato.da, arrivo);
+            setDragIdx(null);
+            setOverIdx(null);
+          }}
+          onPointerCancel={() => {
+            // Una telefonata, un cambio di app: il trascinamento si annulla e
+            // l'elenco resta com'era. Non si riordina per sbaglio.
+            tocco.current = null;
+            setDragIdx(null);
+            setOverIdx(null);
+          }}
+          >
             <GripVertical className="size-4" />
           </span>
 
