@@ -3,6 +3,8 @@
 // pannello e che cosa manda al server.
 import { chromium } from "playwright";
 
+import { apriBlocco } from "./admin-blocchi.mjs";
+
 const ok = [];
 const ko = [];
 const pass = (m) => { ok.push(m); console.log("  ✅", m); };
@@ -75,7 +77,7 @@ try {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await page.waitForSelector('[data-testid="admin-pages-editor"]', { timeout: 20_000 });
+  await apriBlocco(page, "admin-pages-editor");
   pass("l'editor delle pagine compare nel pannello");
 
   // ── 1. Senza contenuto salvato lo dice, invece di mostrare il vuoto ──
@@ -193,7 +195,7 @@ try {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await oddPage.waitForSelector('[data-testid="admin-pages-editor"]', { timeout: 20_000 });
+  await apriBlocco(oddPage, "admin-pages-editor");
   pass("con una risposta di forma inattesa l'editor compare lo stesso");
   check(
     (await oddPage.locator('[data-testid="admin-migrate"]').count()) === 1 &&

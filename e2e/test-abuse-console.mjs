@@ -3,6 +3,8 @@
 // verifica il comportamento del pannello, non il database.
 import { chromium } from "playwright";
 
+import { apriBlocco } from "./admin-blocchi.mjs";
+
 const ok = [];
 const ko = [];
 const pass = (m) => { ok.push(m); console.log("  ✅", m); };
@@ -176,7 +178,7 @@ try {
   await page.waitForSelector('[data-testid="abuse-empty"]', { timeout: 10_000 });
   pass("con zero segnali mostra un messaggio chiaro invece del vuoto");
   // ── Migrazione database: la chiave viaggia SOLO nell'header ──
-  await page.waitForSelector('[data-testid="admin-migrate"]', { timeout: 10_000 });
+  await apriBlocco(page, "admin-migrate", 10_000);
   await page.click('[data-testid="migrate-run"]');
   await page.waitForSelector('[data-testid="migrate-result"]', { timeout: 10_000 });
   check(
@@ -218,7 +220,7 @@ try {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await sessionPage.waitForSelector('[data-testid="admin-migrate"]', { timeout: 20_000 });
+  await apriBlocco(sessionPage, "admin-migrate");
   await sessionPage.click('[data-testid="migrate-run"]');
   await sessionPage.waitForSelector('[data-testid="migrate-table-abuse_review"]', { timeout: 10_000 });
   check(
@@ -258,7 +260,7 @@ try {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await bootPage.waitForSelector('[data-testid="admin-migrate"]', { timeout: 20_000 });
+  await apriBlocco(bootPage, "admin-migrate");
   await bootPage.click('[data-testid="migrate-run"]');
   await bootPage.waitForSelector('[data-testid="migrate-key-input"]', { timeout: 10_000 });
   const bootText = await bootPage.textContent('[data-testid="migrate-result"]');

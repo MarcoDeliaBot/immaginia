@@ -13,6 +13,8 @@
 // scenario che era sfuggito.
 import { chromium } from "playwright";
 
+import { apriBlocco } from "./admin-blocchi.mjs";
+
 const ok = [];
 const ko = [];
 const check = (cond, m) => {
@@ -176,7 +178,7 @@ try {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await page.waitForSelector('[data-testid="admin-smtp"]', { timeout: 20_000 });
+  await apriBlocco(page, "admin-smtp");
   check(true, "il pannello SMTP è presente in /admin");
 
   // ── 1. Da dove arriva la configurazione attiva ──

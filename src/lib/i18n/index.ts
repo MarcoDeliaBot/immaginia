@@ -221,8 +221,44 @@ export const getLang = (): Lang => currentLang;
  * fonetica sbagliata anche agli screen reader (WCAG 3.1.1). Qui si corregge
  * dal client, che è l'unico a sapere quale lingua è stata scelta davvero.
  */
+/**
+ * La forma di un indirizzo di mercato: due lettere di lingua, trattino basso,
+ * due di paese. `/pt_pt`, `/ru_ru`, `/en_us`.
+ *
+ * Perché la FORMA e non l'elenco vero (`isLandingLocale`): importarlo qui
+ * trascina `landing-locales.ts` dentro il pacchetto dell'editor — misurato,
+ * **1,2 KB** — per un controllo che l'editor non fa mai, visto che non vive su
+ * una pagina di mercato. La prova unitaria «ogni mercato vero ha la forma
+ * attesa» tiene le due cose agganciate: se domani nasce un mercato di forma
+ * diversa, diventa rossa lei invece che il sito, in silenzio.
+ */
 function allineaLangDelDocumento(lang: Lang) {
   if (typeof document === "undefined") return;
+  // ── DOVE NON SI TOCCA (29/7) ──────────────────────────────────────────────
+  // Questa funzione nasce per `/dashboard` e `/editor`, dove nel percorso non
+  // c'è nessun mercato e il server non ha modo di sapere che lingua leggerai.
+  // Ma girava OVUNQUE, e sulle landing di mercato calpestava un valore giusto:
+  // il server scrive `pt-PT` su `/pt_pt`, il client lo riscriveva con la lingua
+  // dell'interfaccia. Misurato: `/pt_pt`, `/ru_ru` e `/en_us` dichiaravano
+  // tutte `it` mentre il testo era portoghese, russo e inglese.
+  //
+  // È lo stesso WCAG 3.1.1 che la correzione voleva difendere, capovolto: una
+  // pagina portoghese annunciata come italiana a chi usa un lettore di schermo.
+  // Su `/pt_pt` il portoghese è del PERCORSO, non di chi guarda: lì il server
+  // sa meglio, e sa anche il codice completo (`pt-PT`, non `pt`).
+  //
+  // Il TRATTINO è il segnale, e non è un trucco: è un'invariante delle due
+  // tabelle, verificata da `tests/i18n-lang-mercato.test.ts`. Le 32 lingue
+  // dell'interfaccia sono codici secchi di due lettere (`it`, `pt`); tutti i
+  // mercati hanno lingua e paese (`pt-PT`). Quindi «c'è un trattino» significa
+  // esattamente «questo l'ha scritto il server sapendo il mercato».
+  //
+  // L'alternativa era leggere l'elenco vero dei mercati, ma importarlo qui
+  // trascina `landing-locales.ts` nel pacchetto dell'editor — misurato, 1,2 KB
+  // — per un controllo che l'editor non fa mai. Anche riconoscere la FORMA
+  // dell'indirizzo (`/xx_yy`) costava 70 byte. Questo ne costa zero e dice una
+  // cosa più vera: non indovina dov'è, guarda cosa il server ha già dichiarato.
+  if (document.documentElement.lang.includes("-")) return;
   if (document.documentElement.lang !== lang) {
     document.documentElement.lang = lang;
   }

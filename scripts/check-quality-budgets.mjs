@@ -495,7 +495,27 @@ if (!existsSync(manifestPath)) {
     // Scadenza: la stessa della voce 2g. Ma va detto che tre scatti in un
     // giorno sono il segnale che il tetto sta facendo da valvola invece che da
     // tetto: il prossimo che tocca questo numero dimagrisca l'editor prima.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_050, " B");
+    // 1.399.050 -> 1.399.080 (29/7, quarto scatto): **29 byte**, ed e' la
+    // riga di codice della correzione, niente attorno.
+    //
+    // Il difetto: dal 28/7 il client riallineava `<html lang>` alla lingua
+    // dell'interfaccia a OGNI pagina. Giusto su `/dashboard`, dove il server
+    // non puo' sapere che lingua leggerai. Sbagliato sulle landing di mercato,
+    // dove calpestava un valore corretto: `/pt_pt`, `/ru_ru` e `/en_us`
+    // dichiaravano tutte `it` mentre il testo era portoghese, russo e inglese.
+    // Una pagina portoghese annunciata come italiana a chi usa un lettore di
+    // schermo — lo stesso WCAG 3.1.1 che quella correzione voleva difendere.
+    //
+    // La prima versione costava **1.205 byte**, perche' importava l'elenco dei
+    // mercati e si trascinava dietro `landing-locales.ts` intero. Riconoscere
+    // la forma dell'indirizzo (`/xx_yy`) ne costava 70. Guardare se il valore
+    // scritto dal server ha un trattino ne costa 29 — ed e' anche piu' vero:
+    // non indovina dove sei, legge cio' che il server ha gia' dichiarato.
+    // 1.176 byte su 1.205 recuperati; questi 29 sono la correzione stessa.
+    //
+    // Stessa scadenza della voce 2g, e il promemoria dello scatto precedente
+    // vale doppio: quattro scatti in due giorni non sono un tetto.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_080, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }
