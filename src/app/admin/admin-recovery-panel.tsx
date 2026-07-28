@@ -22,7 +22,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
-import { Download, ImageOff, Loader2, Search } from "lucide-react";
+import { Download, ImageOff, Link2, Loader2, Play, Search } from "lucide-react";
 
 import { ThumbImg } from "@/app/(dashboard)/thumb-img";
 
@@ -36,6 +36,38 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
   const [file, setFile] = useState<FileRecuperato[] | null>(null);
   const [caricando, setCaricando] = useState(false);
   const [errore, setErrore] = useState<string | null>(null);
+  // ── Riparazione dei link vecchi ────────────────────────────────────────────
+  // Separata dalla ricerca: la prima GUARDA, questa SCRIVE nei progetti. Due
+  // gesti diversi non devono stare dietro lo stesso pulsante.
+  const [riparo, setRiparo] = useState<string | null>(null);
+  const [riparando, setRiparando] = useState(false);
+
+  const ripara = async (scrivi: boolean) => {
+    setRiparando(true);
+    setRiparo(null);
+    try {
+      const risposta = await fetch("/api/maintenance/fix-asset-urls", {
+        method: scrivi ? "POST" : "GET",
+        headers: adminKey ? { "x-admin-key": adminKey } : undefined,
+      });
+      const corpo = await risposta.json().catch(() => null);
+      if (corpo?.ok === false) {
+        setRiparo(
+          "Manca ancora STORAGE_PUBLIC_URL: senza, non si sa con quale indirizzo sostituire quello vecchio.",
+        );
+        return;
+      }
+      setRiparo(
+        scrivi
+          ? `Riparati ${corpo?.riscritti ?? 0} progetti, ${corpo?.link ?? 0} link corretti.`
+          : `${corpo?.trovati ?? 0} progetti da riparare, ${corpo?.link ?? 0} link da correggere. Nessuna modifica fatta.`,
+      );
+    } catch {
+      setRiparo("Non sono riuscito a interrogare il servizio.");
+    } finally {
+      setRiparando(false);
+    }
+  };
 
   const cerca = async () => {
     const id = progetto.trim();
@@ -115,6 +147,54 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           )}
           Cerca le immagini
         </button>
+      </div>
+
+      {/* ── I LINK VECCHI ──────────────────────────────────────────────────
+          Le immagini spostate quando mancava l'indirizzo pubblico puntano
+          all'endpoint API, che al browser risponde 401. Qui si correggono.
+          «Conta soltanto» prima, sempre: una riscrittura che parte senza che
+          nessuno l'abbia guardata e' esattamente il guasto del 28/7. */}
+      <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+        <p className="flex items-center gap-2 text-[14.5px] font-semibold text-slate-800">
+          <Link2 className="size-4 text-violet-600" />
+          Link vecchi delle immagini
+        </p>
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-6 text-slate-600">
+          Le immagini spostate nel bucket <b>prima</b> che l&apos;indirizzo
+          pubblico fosse impostato puntano a un indirizzo che il browser non può
+          aprire. Qui si sostituisce con quello giusto. Guarda sempre prima con
+          «Conta soltanto».
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-testid="admin-fix-urls-count"
+            onClick={() => void ripara(false)}
+            disabled={riparando}
+            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+          >
+            {riparando ? <Loader2 className="size-4 animate-spin" /> : null}
+            Conta soltanto
+          </button>
+          <button
+            type="button"
+            data-testid="admin-fix-urls-run"
+            onClick={() => void ripara(true)}
+            disabled={riparando}
+            className="flex h-9 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 text-[13.5px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+          >
+            <Play className="size-4" />
+            Ripara i link
+          </button>
+        </div>
+        {riparo && (
+          <p
+            data-testid="admin-fix-urls-result"
+            className="mt-3 rounded-lg bg-white px-3 py-2 text-[13.5px] text-slate-800 ring-1 ring-slate-200"
+          >
+            {riparo}
+          </p>
+        )}
       </div>
 
       {errore && (

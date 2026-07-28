@@ -18,8 +18,24 @@ import { Hono, type Context } from "hono";
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
 import { getStorage, readStorageEnv } from "@/lib/storage";
+import { riparaIndirizzi } from "@/lib/server/asset-url-rewrite";
 
 type Ctx = Context<{ Variables: AdminVariables }>;
+
+const riparaUrl = async (c: Ctx, scrivi: boolean) => {
+  if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+  c.header("Cache-Control", "no-store");
+  const env = readStorageEnv();
+  if (!env.endpoint || !env.bucket || !env.publicUrl?.trim()) {
+    // Senza l'indirizzo pubblico non si sa CON COSA sostituire: meglio dirlo
+    // che riscrivere i progetti con un valore inventato.
+    return c.json({ ok: false, motivo: "manca-public-url" });
+  }
+  return c.json({
+    ok: true,
+    ...(await riparaIndirizzi(env.endpoint, env.bucket, env.publicUrl, scrivi)),
+  });
+};
 
 const esegui = async (c: Ctx, scrivi: boolean) => {
   if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
@@ -55,6 +71,12 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // Senza questa rotta l'unico modo di ritrovarle era aprire la console di
   // Cloudflare e cercare a mano fra le cartelle — che non si puo' chiedere a
   // chi ha appena perso una foto. Qui si elencano, e si riprendono con un clic.
+  // ── RIPARA I LINK DELLE IMMAGINI GIA' SPOSTATE (28/7) ─────────────────────
+  // Impostare STORAGE_PUBLIC_URL non basta: i progetti gia' scritti puntano
+  // all'endpoint API, che al browser risponde 401. Qui si sostituisce il
+  // prefisso. GET conta e non tocca niente; POST riscrive.
+  .get("/fix-asset-urls", (c) => riparaUrl(c, false))
+  .post("/fix-asset-urls", (c) => riparaUrl(c, true))
   .get("/project-assets", async (c) => {
     if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
     c.header("Cache-Control", "no-store");
