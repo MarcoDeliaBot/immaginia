@@ -9,6 +9,8 @@ import { Loader2, TriangleAlert } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { useI18n } from "@/lib/i18n";
+
+import { AuthError } from "./auth-error";
 import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
 import { Input } from "@/components/ui/input";
@@ -57,10 +59,7 @@ export const SignInCard = () => {
         <CardDescription>{t("auth.signin.desc")}</CardDescription>
       </CardHeader>
       {!!error && (
-        <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
-          <TriangleAlert className="size-4" />
-          <p>{t("auth.error.invalid")}</p>
-        </div>
+        <AuthError className="mb-6">{t("auth.error.invalid")}</AuthError>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
         <form onSubmit={onCredentialSignIn} className="space-y-2.5">

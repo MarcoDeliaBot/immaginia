@@ -6,6 +6,8 @@ import { Loader2, MailCheck, TriangleAlert } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 
+import { AuthError } from "./auth-error";
+
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,10 +63,7 @@ export const ForgotPasswordCard = () => {
           </div>
         )}
         {state === "error" && (
-          <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive">
-            <TriangleAlert className="size-4" />
-            <p>{t("auth.error.generic")}</p>
-          </div>
+          <AuthError>{t("auth.error.generic")}</AuthError>
         )}
 
         {state !== "sent" && (

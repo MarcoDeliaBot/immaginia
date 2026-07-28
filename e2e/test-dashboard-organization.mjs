@@ -14,7 +14,36 @@ const browser = await chromium.launch({
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const url = "http://localhost:3000/dev/dashboard-preview";
-const reset = async () => {
+// ─────────────────────────────────────────────────────────────────────────────
+// RIPORTARE LA PAGINA ALLO STATO INIZIALE (28/7, punto 1j della coda).
+//
+// Il 27/7 questa suite e' caduta UNA volta in parallelo — `projects-view` non
+// visibile entro 30s dopo un `reload` — e ha fatto 21/21 al ritentativo
+// seriale. L'ipotesi ovvia era la contesa di CPU. **L'ho misurata, e non e'
+// quella**: con otto browser in parallelo sulla stessa build, 64 reload di fila
+// danno mediana 310ms e massimo 455ms, zero fallimenti. Da sola: 98ms.
+//
+// Con un'occorrenza sola e nessuna riproduzione, alzare il timeout sarebbe
+// stato mettere un cerotto su una diagnosi che non ho. E un timeout piu' alto
+// non risolve un blocco: lo fa aspettare di piu'.
+//
+// Quello che si puo' fare onestamente e' **rendere la prossima occorrenza
+// leggibile**: qui il caricamento si ritenta UNA volta e, se il primo giro
+// fallisce, si stampa cosa c'era davvero nella pagina — indirizzo, presenza
+// della radice, stato di idratazione, errori di console. Cosi' la volta
+// successiva il registro dice *perche'*, invece di ripetere «timeout».
+//
+// Il ritentativo non nasconde niente: la riga «RESET LENTO» resta nel log
+// anche quando il secondo giro riesce. Un caricamento che non arriva non e' il
+// comportamento sotto esame — qui si provano cartelle, filtri e cestino — ma
+// non deve nemmeno sparire in silenzio.
+// ─────────────────────────────────────────────────────────────────────────────
+const erroriConsole = [];
+page.on("console", (m) => {
+  if (m.type() === "error") erroriConsole.push(m.text().slice(0, 120));
+});
+
+const caricaPagina = async () => {
   if (page.url() === url) {
     await page.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   } else {
@@ -28,6 +57,45 @@ const reset = async () => {
     state: "attached",
     timeout: 30_000,
   });
+};
+
+const reset = async () => {
+  erroriConsole.length = 0;
+  const inizio = Date.now();
+  try {
+    await caricaPagina();
+  } catch (primoErrore) {
+    // Le prove raccolte SUL POSTO: dopo un secondo tentativo la pagina e'
+    // un'altra, e queste informazioni non esistono piu'.
+    let stato = {};
+    try {
+      stato = await page.evaluate(() => ({
+        indirizzo: location.pathname,
+        radice: !!document.querySelector('[data-testid="dashboard-preview-root"]'),
+        idratata: document
+          .querySelector('[data-testid="dashboard-preview-root"]')
+          ?.getAttribute("data-hydrated"),
+        elenco: !!document.querySelector('[data-testid="projects-view"]'),
+        titolo: document.title,
+        corpo: (document.body.innerText || "").trim().slice(0, 120),
+      }));
+    } catch {
+      stato = { nonInterrogabile: true };
+    }
+    console.log(
+      `  RESET LENTO dopo ${Date.now() - inizio}ms — ${String(primoErrore).slice(0, 90)}`,
+    );
+    console.log(`  stato pagina: ${JSON.stringify(stato)}`);
+    if (erroriConsole.length) {
+      console.log(`  errori di console: ${erroriConsole.slice(0, 3).join(" | ")}`);
+    }
+    // Secondo tentativo con un caricamento pulito, non un `reload`: se la
+    // pagina era rimasta in uno stato strano, ricominciare da capo e' piu'
+    // affidabile che ricaricare quello stato.
+    await page.goto("about:blank", { timeout: 30_000 });
+    await caricaPagina();
+    console.log("  (il secondo tentativo e' riuscito: annotato, non nascosto)");
+  }
 };
 const card = (name) =>
   page.locator('[data-testid="project-card"]', { hasText: name });

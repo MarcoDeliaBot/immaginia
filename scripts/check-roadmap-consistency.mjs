@@ -687,6 +687,39 @@ check(
   "l'anteprima monta i template e ha la struttura del layout vero",
 );
 
+// Release 39 (28/7) — due gate che mentivano.
+check(
+  roadmap.includes("RELEASE 2026.07.28-39") &&
+    continua.includes("era una diagnosi sbagliata") &&
+    stato.includes("PASS su una pagina mai vista") &&
+    publicPage.includes("contrasto sotto la norma") &&
+    changelog.includes("2026.07.28-39"),
+  "la release 39 e' registrata ovunque, gate bugiardo compreso",
+);
+// L'audit di accessibilita' deve accorgersi se la pagina rimanda altrove: e'
+// cio' che ha permesso a «PASS · /support» di coprire per mesi una schermata
+// mai vista. E `/support` non deve tornare nell'elenco degli ospiti.
+check(
+  read("e2e/test-accessibility.mjs").includes("l'audit stava guardando un'altra pagina") &&
+    !read("e2e/test-accessibility.mjs").includes('"/support"'),
+  "l'audit fallisce sui rimandi, e /support non e' piu' spacciata per pagina da ospite",
+);
+// Il contrasto del messaggio d'errore: 41% non e' un numero a caso, e il
+// motivo per cui non e' 44% deve restare accanto al valore.
+check(
+  read("src/features/auth/components/auth-error.tsx").includes("337_74%_41%") &&
+    read("src/features/auth/components/auth-error.tsx").includes("PERCHÉ 41% E NON 44%") &&
+    read("src/features/auth/components/auth-error.tsx").includes('role="alert"'),
+  "il rosso del messaggio d'errore resta sopra soglia, col perche' scritto",
+);
+// 1j: la misura che smentisce la contesa di CPU deve restare, altrimenti fra
+// un mese qualcuno «risolve» alzando il timeout.
+check(
+  read("e2e/test-dashboard-organization.mjs").includes("L'ho misurata, e non e'") &&
+    read("e2e/test-dashboard-organization.mjs").includes("RESET LENTO"),
+  "resta scritto che la contesa di CPU e' stata misurata ed esclusa",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-38";
+const ROADMAP_VERSION = "2026.07.28-39";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-39
+  "Corretto: il messaggio d'errore dell'accesso aveva un contrasto sotto la norma (4,32 contro 4,5) in tutte e cinque le schermate di autenticazione — ed è il testo che si legge proprio quando si è bloccati fuori",
+  "Lo stesso messaggio viene ora annunciato dai lettori di schermo: prima compariva dopo l'invio e non veniva letto",
+  "Il nostro controllo di accessibilità diceva di verificare una pagina che in realtà non guardava mai: ora se una pagina rimanda altrove lo dichiara, invece di dare per buono ciò che non ha visto",
   // Release 2026.07.28-38
   "Corretto: bastava UN template senza anteprima perché l'intera sezione «Template» sparisse dalla schermata iniziale — nessun errore, solo una riga che non c'era. L'anteprima si genera al salvataggio, quindi capitava con ogni template appena pubblicato",
   "Corretto: le anteprime dei template venivano tagliate ai fianchi — un post quadrato e una presentazione orizzontale prendevano la forma di una storia verticale. Ora ogni formato si vede intero",

@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { BadgeCheck, Loader2, TriangleAlert } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
+import { AuthError } from "./auth-error";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -74,13 +75,9 @@ export const VerifyEmailCard = () => {
           </div>
         )}
         {state === "error" && (
-          <div
-            data-testid="verify-error"
-            className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive"
-          >
-            <TriangleAlert className="size-4" />
-            <p>{t("auth.verify.errMsg")}</p>
-          </div>
+          /* `verify-error` resta: e' contratto di prova, e il testo e' tradotto
+             in trentadue lingue — a quello non ci si aggancia. */
+          <AuthError testId="verify-error">{t("auth.verify.errMsg")}</AuthError>
         )}
         {state !== "loading" && (
           <Link href={state === "ok" ? "/dashboard" : "/account"}>

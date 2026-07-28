@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.28-38</title>
+  <title>Immaginia · Stato 2026.07.28-39</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,17 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.28-38 · aggiornata 28 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.28-39 · aggiornata 28 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — la sezione template, guardata</h2>
+  <h2>Ultima consegna — due gate che mentivano</h2>
   <div class="grid">
+    <article class="card warn"><span class="tag warn">39 · GATE BUGIARDO</span><h3>L&apos;audit stampava PASS su una pagina mai vista</h3><p>Diceva di controllare <code>/support</code>, che pero&apos; sta dentro <code>(dashboard)</code> e da ospite rimanda al login: misurava la schermata d&apos;accesso. E siccome il rimando a volte portava <code>?error=</code>, la stessa build dava esiti diversi. I «tre risultati» del punto 1i erano questo, non un test ballerino. Gemello del gate SEO che leggeva la sitemap invece delle rotte.</p></article>
+    <article class="card warn"><span class="tag warn">39 · ACCESSIBILITÀ</span><h3>Contrasto 4,32 sul messaggio d&apos;errore, in cinque schermate</h3><p>E&apos; l&apos;unico testo che si legge <b>quando si e&apos; bloccati fuori</b>. Ora un componente solo: luminosita&apos; 45%→41%, contrasto 5,02. Scartato il 44% che dava 4,50 esatti — margine zero torna sotto al primo ritocco. Aggiunto <code>role="alert"</code>: prima i lettori di schermo non lo annunciavano.</p></article>
+    <article class="card ok"><span class="tag ok">39 · MISURATO</span><h3>1j: la mia ipotesi era falsa</h3><p>Avevo scritto «cede sotto carico». Otto browser in parallelo, <b>64 reload, zero fallimenti</b>, mediana 310ms. Con un&apos;occorrenza sola e nessuna riproduzione non ho alzato il timeout: il caricamento si ritenta una volta e <b>stampa le prove</b>, cosi&apos; la prossima volta il registro dice perche&apos;.</p></article>
+    <article class="card key"><span class="tag key">39 · LEZIONE</span><h3>«È flaky» è il nome che diamo a ciò che non abbiamo guardato</h3><p>Due voci di coda scritte come instabilita&apos;: una era un difetto di accessibilita&apos; vero sotto un gate bugiardo, l&apos;altra un&apos;ipotesi mai verificata.</p></article>
     <article class="card warn"><span class="tag warn">38 · GUASTO</span><h3>Un template senza anteprima faceva sparire tutta la sezione</h3><p>Non la sua card: <b>tutto</b> — titolo, sei card, «Vedi tutti». La stringa vuota in <code>next/image</code> rompeva l&apos;idratazione. E l&apos;anteprima si genera al salvataggio, quindi bastava un template appena pubblicato. Senza errori a schermo: chi lo subiva pensava che i template non ci fossero.</p></article>
     <article class="card warn"><span class="tag warn">38 · DIFETTO MIO</span><h3>Le anteprime dei template venivano tagliate</h3><p><code>aspectRatio</code> e <code>h-full</code> insieme: in griglia vince <code>h-full</code>, e ogni formato prendeva la forma della storia 9:16 — misurato 191×342 anche per un 1080×1080. Terzo caso in due giorni dello stesso tipo.</p></article>
     <article class="card ok"><span class="tag ok">38 · NOMI</span><h3>«Parti da un template» c&apos;era due volte</h3><p>Pulsante nella scheda «Crea» e titolo della sezione, in trentadue lingue. Ora le sezioni si chiamano come le voci di menu; i pulsanti dicono che cosa fanno.</p></article>

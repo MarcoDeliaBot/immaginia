@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-39",
+    date: "2026-07-28",
+    title: "I messaggi d'errore dell'accesso, leggibili davvero",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il messaggio rosso che compare quando l'accesso non va — «Email o password non validi» e simili — aveva un contrasto sotto la norma: 4,32 invece di 4,5. E' l'unico testo che si legge proprio quando si e' bloccati fuori, quindi e' quello che deve costare meno fatica. Corretto in tutte e cinque le schermate: accesso, registrazione, password dimenticata, reimpostazione e verifica dell'email.",
+      },
+      {
+        kind: "migliorato",
+        text: "Lo stesso messaggio adesso viene ANNUNCIATO da chi usa un lettore di schermo: prima compariva dopo l'invio del modulo e non veniva letto, quindi si restava sul pulsante senza sapere perche' non si entrava.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-38",
     date: "2026-07-28",
     title: "La sezione «Template», guardata per la prima volta",

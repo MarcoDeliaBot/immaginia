@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-38`, la sezione template guardata per la prima volta: una miniatura mancante la faceva sparire tutta) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-39`, due gate che mentivano: l'audit di accessibilità controllava una pagina diversa da quella che dichiarava, e sotto c'era un contrasto fuori norma in cinque schermate) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,55 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-39 — due gate che mentivano, e un difetto vero sotto
+
+I punti **1i** e **1j** erano scritti come «suite instabili». Uno dei due non lo
+era affatto.
+
+### 1i — non era instabilità: l'audit guardava un'altra pagina
+
+`test:e2e:a11y` dichiarava di controllare `/support`. Ma `/support` sta dentro
+`(dashboard)` e chiama `protectServer()`: **da ospite rimanda al login**. La
+suite stampava «PASS · /support» senza aver mai visto `/support` — misurava la
+schermata d'accesso. E siccome il rimando a volte portava con sé `?error=` e a
+volte no, la stessa build dava esiti diversi. I «tre risultati» erano questo.
+
+È lo stesso difetto del gate SEO che leggeva la sitemap invece delle rotte
+(27/7): **un controllo vede solo dove lo si punta**. Due volte in due giorni.
+
+**E sotto c'era un difetto reale.** Il riquadro d'errore dell'autenticazione ha
+contrasto **4,32** contro i 4,5 di WCAG AA — misurato dal browser, `#c81e5f` su
+`#f7dde7` — ed era ripetuto in **cinque** schermate. È l'unico testo che si legge
+proprio quando si è bloccati fuori: chi ha vista ridotta o lo schermo al sole è
+esattamente chi in quel momento non deve faticare. Ora c'è **un** componente
+(`AuthError`), luminosità 45% → 41%, contrasto **5,02**. Non 44%, che darebbe
+esattamente 4,50: margine zero significa tornare sotto al primo ritocco del
+colore senza che nessuno lo veda. Aggiunto anche `role="alert"`, che mancava: il
+messaggio compare dopo l'invio, quindi un lettore di schermo non lo annunciava.
+
+La suite ora **fallisce se una pagina rimanda altrove**, e distingue i due casi:
+`/` → `/en_us` è voluto (riconoscimento della lingua) e viene dichiarato col
+nome della pagina di arrivo; `/support` era un errore. Trattarli uguali avrebbe
+prodotto un rosso permanente, cioè un altro gate che nessuno legge.
+Cinque corse di fila: **5/5 verdi, deterministiche**.
+
+### 1j — misurato, e l'ipotesi ovvia era sbagliata
+
+`test-dashboard-organization` era caduta **una** volta in parallelo e aveva
+fatto 21/21 al ritentativo seriale. L'ipotesi era la contesa di CPU. Misurata:
+con otto browser in parallelo sulla stessa build, **64 reload di fila, zero
+fallimenti** — mediana 310ms, massimo 455ms. Da sola: 98ms.
+
+Con un'occorrenza sola e nessuna riproduzione, alzare il timeout sarebbe stato
+un cerotto su una diagnosi che non ho, e un timeout più alto non risolve un
+blocco: lo fa aspettare di più. Quello che ho fatto è rendere **leggibile la
+prossima occorrenza**: il caricamento si ritenta una volta e, se il primo giro
+cade, il registro stampa indirizzo, presenza della radice, stato di idratazione
+ed errori di console. La riga «RESET LENTO» resta anche quando il secondo giro
+riesce, quindi non sparisce in silenzio.
+
+---
 
 ## ✅ RELEASE 2026.07.28-38 — la sezione template, guardata per la prima volta
 
@@ -1174,8 +1223,8 @@ più nemmeno delle righe giuste.
 | ~~**1f**~~ | ✅ **CHIUSA il 28/7**: montata nell'anteprima e guardata. Ha reso tre difetti — una miniatura mancante faceva sparire tutta la sezione, le anteprime venivano tagliate, e il titolo ripeteva il pulsante sopra di sé. Più un quarto: l'anteprima riproduceva la struttura vecchia della testata, quindi ci si verificava contro una pagina che in produzione non esiste più. Dieci prove nuove nella suite del Cockpit | — |
 | **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
 | **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2) e col **Brand Kit** (blocco 1c) — non prima, e non mettendoci una spunta | Nessuno, ma dipende da 1c e 2 |
-| **1i** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |
-| **1j** | **`test-dashboard-organization` è instabile** (visto il 27/7): rossa al primo tentativo — `projects-view` non compare entro 30s dopo un `reload` — e verde 21/21 al ritentativo seriale. Fallisce solo sotto carico, cioè **in CI più che in locale**. Come 1i: un rosso a caso insegna a non leggere il rosso | Nessuno |
+| ~~**1i**~~ | ✅ **CHIUSA il 28/7**: non era instabilità. L'audit dichiarava `/support` ma quella pagina rimanda al login: stampava PASS su una schermata mai vista, e l'esito cambiava a seconda che il rimando portasse `?error=`. Sotto c'era un contrasto **4,32 contro 4,5** nel riquadro d'errore, ripetuto in cinque schermate. Corretto, e la suite ora fallisce se una pagina rimanda altrove. 5 corse su 5 deterministiche | — |
+| ~~**1j**~~ | ✅ **CHIUSA il 28/7 con una misura, non con un cerotto**: l'ipotesi era la contesa di CPU, ed è falsa — 64 reload con otto browser in parallelo, zero fallimenti (mediana 310ms). Non riproducibile con un'occorrenza sola: al posto di alzare il timeout, il caricamento si ritenta una volta e stampa **le prove** (indirizzo, radice, idratazione, errori di console) perché la prossima volta il registro dica *perché* | — |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
 | **1c** | **Brand Kit** — logo, colori, caratteri, contatti riusabili. È il prerequisito di tre cose già chieste: la voce di menu del riferimento, «Per il tuo brand» nei template, e la spunta «Brand applicato» del Controllo qualità, che oggi è dichiarata non misurabile proprio per questo | Nessuno |
 | **1d** | **Analytics** per chi crea (l'altra voce del riferimento che non esiste): quali progetti vengono aperti, riusati, pubblicati | I dati ci sono già nella telemetria; serve la pagina |

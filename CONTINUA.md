@@ -317,6 +317,70 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-39 — «suite instabile» era una diagnosi sbagliata
+
+Marco: «vai avanti con 1i e 1j». Erano scritti tutti e due come test ballerini.
+Uno non lo era, e l'altro non lo e' nel modo in cui pensavo.
+
+### 1i · L'audit stampava PASS su una pagina che non ha mai visto
+
+`test:e2e:a11y` elencava `/support` fra le «pagine che un ospite raggiunge senza
+account». Non lo e': sta dentro `(dashboard)` e chiama `protectServer()`, quindi
+da ospite rimanda al login. La suite misurava la schermata d'accesso e stampava
+il nome di `/support`. Quando il rimando portava `?error=`, il riquadro rosso
+c'era e la violazione compariva; quando non lo portava, spariva. Ecco i «tre
+esiti sulla stessa build»: non un test ballerino, **un test che guardava
+un'altra pagina**.
+
+E' il gemello del gate SEO che leggeva la sitemap invece delle rotte. Due volte
+in due giorni la stessa forma di bugia: un controllo vede solo dove lo si punta,
+e il nome che stampa non e' una prova di cosa ha guardato.
+
+### Il difetto vero che ci stava sotto
+
+Contrasto **4,32** contro i 4,5 di WCAG AA sul riquadro d'errore
+dell'autenticazione: `#c81e5f` su `#f7dde7`, misurato dal browser, non stimato.
+Ripetuto **cinque volte** — accesso, registrazione, password dimenticata,
+reimpostazione, verifica email.
+
+Non e' una spunta da soddisfare. E' l'unico testo che una persona legge **nel
+momento in cui e' bloccata fuori dal proprio account**, e chi ha una vista
+ridotta o lo schermo al sole e' esattamente chi in quel momento non deve
+faticare. Adesso e' un componente solo, `AuthError`: luminosita' 45% -> 41%,
+contrasto 5,02. Ho scartato il 44% che dava 4,50 esatti — un margine di zero
+torna sotto al primo ritocco del colore del marchio, e nessuno se ne accorge.
+
+Aggiunto `role="alert"`, che non c'era: il messaggio compare DOPO l'invio del
+modulo, quindi chi usa un lettore di schermo restava sul pulsante senza sapere
+perche' non era entrato.
+
+### 1j · Ho misurato, e la mia ipotesi era falsa
+
+Avevo scritto che cedeva sotto carico. Misurato: otto browser in parallelo sulla
+stessa build, **64 reload, zero fallimenti**, mediana 310ms, massimo 455ms. Da
+sola 98ms. La contesa di CPU non c'entra.
+
+Con **una** occorrenza e nessuna riproduzione non ho una diagnosi, e alzare il
+timeout sarebbe stato fingere di averla — oltre a non risolvere niente, perche'
+un blocco con piu' timeout aspetta soltanto di piu'. Quindi il caricamento si
+ritenta una volta e, se il primo giro cade, stampa **le prove sul posto**:
+indirizzo, presenza della radice, stato di idratazione, errori di console. La
+riga «RESET LENTO» resta nel registro anche quando il secondo giro riesce.
+
+### Da ricordare
+
+Due voci di coda scritte come «instabilita'» erano: una un difetto di
+accessibilita' vero piu' un gate bugiardo, l'altra un'ipotesi mia mai
+verificata. **«E' flaky» e' quasi sempre il nome che diamo a una cosa che non
+abbiamo ancora guardato.**
+
+### Verifica
+
+`tsc` pulito · a11y **5 corse su 5** verdi e deterministiche ·
+`test-dashboard-organization` 21/21.
+
+---
+
 ## ✅ RELEASE 2026.07.28-38 — guardare una sezione basta a trovare tre difetti
 
 Marco: «vai avanti con 1f». Il punto diceva che la sezione template non era mai

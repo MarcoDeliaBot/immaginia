@@ -10,6 +10,8 @@ import { Loader2, TriangleAlert } from "lucide-react";
 import { useSignUp } from "@/features/auth/hooks/use-sign-up";
 
 import { useI18n } from "@/lib/i18n";
+
+import { AuthError } from "./auth-error";
 import { useOAuthProviders } from "@/features/auth/hooks/use-oauth-providers";
 
 import { Input } from "@/components/ui/input";
@@ -73,10 +75,7 @@ export const SignUpCard = () => {
         <CardDescription>{t("auth.signup.desc")}</CardDescription>
       </CardHeader>
       {!!mutation.error && (
-        <div className="bg-destructive/15 p-3 rounded-md flex items-center gap-x-2 text-sm text-destructive mb-6">
-          <TriangleAlert className="size-4" />
-          <p>{t("auth.error.generic")}</p>
-        </div>
+        <AuthError className="mb-6">{t("auth.error.generic")}</AuthError>
       )}
       <CardContent className="space-y-5 px-0 pb-0">
         <form onSubmit={onCredentialSignUp} className="space-y-2.5">
