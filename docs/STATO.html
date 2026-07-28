@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.28-43</title>
+  <title>Immaginia · Stato 2026.07.28-44</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.28-43 · aggiornata 28 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.28-44 · aggiornata 28 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — il motore del Controllo qualità</h2>
+  <h2>Ultima consegna — le immagini che sparivano</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">44 · INCIDENTE</span><h3>Un errore temporaneo diventava una perdita definitiva</h3><p>L&apos;immagine non si caricava, Fabric <b>scartava l&apos;oggetto</b>, e il salvataggio automatico scriveva un disegno senza quella foto. Chi apriva e non toccava niente non perdeva nulla; chi apriva e spostava un testo distruggeva la foto senza saperlo.</p></article>
+    <article class="card ok"><span class="tag ok">44 · CHIUSO</span><h3>Un salvataggio non può portare via un&apos;immagine</h3><p>Al primo salvataggio dopo l&apos;apertura si confronta il numero di immagini col documento caricato: se ne mancano non le ha tolte l&apos;utente, che non ha ancora fatto niente.</p></article>
+    <article class="card ok"><span class="tag ok">44 · RIPARATI</span><h3>13 progetti, 30 link</h3><p>E un pannello che ritrova le immagini nel bucket e le ricollega da solo quando l&apos;abbinamento e&apos; obbligato. Si rifiuta quando ci sarebbe da scegliere: un ripristino sbagliato sembra un lavoro finito.</p></article>
+    <article class="card key"><span class="tag key">44 · LA LEZIONE</span><h3>Tre diagnosi, due sbagliate</h3><p>La prima era giusta e l&apos;ho scartata per un controesempio che non era tale. La seconda ha prodotto un conteggio che diceva zero mentre una foto mancava. La terza l&apos;ha risolta uno screenshot in dieci secondi: <b>continuo a pensare invece di guardare</b>.</p></article>
+    <article class="card ok"><span class="tag ok">44 · ADMIN</span><h3>La pagina è diventata un indice</h3><p>Dodici sezioni tutte aperte: il pulsante che serviva <b>c&apos;era</b> e non si trovava. Le cose rare adesso sono chiuse, con una riga che dice a cosa servono. Chiuse, non eliminate.</p></article>
+  </div>
+
+  <h2>Consegne precedenti — il motore del Controllo qualità</h2>
   <div class="grid">
     <article class="card ok"><span class="tag ok">42 · MOTORE</span><h3>Il Controllo qualità apre il disegno</h3><p>Non piu' solo i dati del progetto: corpo del testo <b>relativo al foglio</b>, contrasto WCAG contro lo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel.</p></article>
     <article class="card key"><span class="tag key">42 · DOVE GIRA</span><h3>Nell&apos;editor, non sul server</h3><p>Il disegno pesa, il verdetto meno di duecento byte. Calcolarlo sul server vorrebbe dire caricare il JSON di ogni progetto a ogni apertura della Dashboard: il modo esatto in cui il 26/7 la quota Neon e&apos; finita.</p></article>

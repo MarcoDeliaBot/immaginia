@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-44",
+    date: "2026-07-28",
+    title: "Le immagini che sparivano dai progetti",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Un'immagine che non riusciva a caricarsi — anche per un solo istante — poteva sparire dal progetto al salvataggio successivo. Il file non era perso, ma il disegno non sapeva piu' dove fosse. Adesso un salvataggio che porta via un'immagine non si fa: il programma si ferma e chiede di ricaricare la pagina.",
+      },
+      {
+        kind: "corretto",
+        text: "Le immagini spostate sullo spazio di archiviazione puntavano a un indirizzo che il browser non poteva aprire. Corretto, e i progetti gia' colpiti sono stati riparati.",
+      },
+      {
+        kind: "nuovo",
+        text: "Se in un progetto e' rimasto un buco dove c'era una foto, il file si ritrova e si rimette: c'e' un pannello che lo cerca e, quando l'abbinamento e' l'unico possibile, lo ricollega da solo.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-43",
     date: "2026-07-28",
     title: "Il «+» in alto adesso crea davvero",

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-43";
+const ROADMAP_VERSION = "2026.07.28-44";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-44
+  "Corretto: un'immagine che non riusciva a caricarsi poteva sparire dal progetto al salvataggio successivo. Adesso un salvataggio che porta via un'immagine non si fa: il programma si ferma e chiede di ricaricare",
+  "Le immagini archiviate puntavano a un indirizzo che il browser non poteva aprire: corretto, e i progetti già colpiti sono stati riparati",
+  "Se in un progetto è rimasto un buco dove c'era una foto, ora il file si ritrova e si rimette",
   // Release 2026.07.28-42
   "Il Controllo qualità apre il disegno invece di leggerne solo i dati: testo troppo piccolo per quel foglio, testo poco staccato dallo sfondo, immagini ingrandite oltre i loro pixel, elementi fuori dal foglio",
   "«Brand applicato» diventa un controllo vero se hai un Brand Kit: basta che un tuo colore compaia nel disegno",

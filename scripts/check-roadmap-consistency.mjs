@@ -831,6 +831,36 @@ check(
   "la release 42 e' registrata ovunque",
 );
 
+// Release 44 (28/7) — l'incidente delle immagini sparite. Tre cose che, se
+// sparissero, riaprirebbero esattamente lo stesso guasto:
+// · la guardia deve contare le IMMAGINI, non gli indirizzi vuoti: Fabric
+//   SCARTA l'oggetto che non riesce a caricare, non lo azzera. Contare gli
+//   indirizzi vuoti dava zero mentre una foto mancava davvero;
+// · `STORAGE_PUBLIC_URL` deve restare obbligatoria: senza, le immagini
+//   finiscono a un indirizzo che il browser non puo' aprire;
+// · il recupero deve RIFIUTARSI quando l'abbinamento non e' obbligato.
+check(
+  read("src/features/editor/utils/save-guard-images.ts").includes("caricamentoHaPersoImmagini") &&
+    read("src/features/editor/components/editor.tsx").includes("caricamentoHaPersoImmagini"),
+  "il salvataggio si ferma se il caricamento ha PERSO immagini, non solo se le ha azzerate",
+);
+check(
+  read("src/lib/storage/index.ts").includes("env.publicUrl?.trim()"),
+  "STORAGE_PUBLIC_URL resta obbligatoria: meglio pesante che mancante",
+);
+check(
+  read("src/lib/server/relink-images.ts").includes('motivo: "ambiguo"'),
+  "il recupero si rifiuta quando ci sarebbe da scegliere, invece di indovinare",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.28-44") &&
+    continua.includes("l'incidente della giornata") &&
+    stato.includes("Un errore temporaneo diventava una perdita definitiva") &&
+    publicPage.includes("poteva sparire dal progetto") &&
+    changelog.includes("2026.07.28-44"),
+  "la release 44 e' registrata ovunque, incidente compreso",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

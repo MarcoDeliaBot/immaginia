@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-43`, **il «+» della testata crea davvero**: era un collegamento alla Dashboard, quindi da lì non faceva niente — prima segnalazione dal telefono, chiusa come ponte) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-44`, **le immagini che sparivano**: un errore temporaneo di caricamento diventava una perdita definitiva. Guasto chiuso, 13 progetti riparati, recupero automatico in Admin) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,56 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-44 — le immagini che sparivano (incidente, e cosa ha insegnato)
+
+Segnalazione di Marco: «quando apro qualunque progetto, le immagini inserite
+spariscono». Era vero, ed era grave: **perdita di dati permanente**.
+
+### La catena, per intero
+
+1. `isStorageConfigured()` **non pretendeva** `STORAGE_PUBLIC_URL`. Senza,
+   `publicUrl()` ripiegava sull'**endpoint API** di R2, che al browser risponde
+   401.
+2. La bonifica ha caricato le immagini su R2 — riuscendo — e nel progetto ha
+   scritto quell'indirizzo. Le immagini rimaste **inline** continuavano a
+   vedersi: per questo nel progetto di Marco la montagna c'era e la donna no.
+3. All'apertura il caricamento falliva. **Fabric non tiene l'oggetto: lo
+   scarta.** Il salvataggio automatico dopo scriveva un disegno che non la
+   conteneva più.
+4. Da lì il file era sano su R2 e il progetto non sapeva più dove fosse.
+
+**Il punto grave è il passo 3**: un errore *temporaneo* di lettura diventava una
+perdita *definitiva*, e causa ed effetto erano separati da giorni. Chi apriva e
+non toccava niente non perdeva nulla; chi apriva e spostava un testo distruggeva
+la foto senza saperlo.
+
+### Che cosa è stato fatto
+
+| | |
+|---|---|
+| **La falla** | Un salvataggio che porta via un'immagine **non si fa**: al primo salvataggio dopo l'apertura si confronta il numero di immagini col documento caricato, e se ne mancano ci si ferma |
+| **La causa a monte** | `STORAGE_PUBLIC_URL` è **obbligatoria**: senza, lo storage risulta non configurato e le immagini restano nel progetto — pesanti ma visibili |
+| **I danni** | **13 progetti riparati, 30 link corretti** con un pulsante che prima conta e poi scrive |
+| **Il recupero** | Pannello Admin: elenca le immagini del progetto nel bucket e, quando l'abbinamento è **obbligato**, le ricollega da solo |
+| **La pagina Admin** | Era una colonna di dodici sezioni tutte aperte: il pulsante che serviva **c'era** e non si trovava. Ora è un indice, con le cose rare chiuse |
+
+### Tre diagnosi, e due sbagliate
+
+**La prima** — «manca `STORAGE_PUBLIC_URL`» — l'ho scartata perché la montagna
+si vedeva. Era giusta: la montagna si vedeva *perché non era mai passata da R2*.
+
+**La seconda** — «il `src` viene azzerato» — ha prodotto una guardia che non
+copriva il caso vero, e un conteggio che diceva **zero** mentre una foto
+mancava. Lo zero era corretto: era la domanda a essere sbagliata.
+
+**La terza**, quella giusta, l'ha risolta uno screenshot di Marco in dieci
+secondi: nei livelli non c'era un riquadro vuoto — non c'era *nessun* livello.
+
+La lezione, la stessa di 1e e 1j: **una misura vale più di un ragionamento**, e
+oggi il ragionamento ha sbagliato tre volte su tre.
+
+---
 
 ## ✅ RELEASE 2026.07.28-43 — il «+» della testata (voce 2b), come ponte
 

@@ -317,6 +317,57 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-44 — le immagini sparite: l'incidente della giornata
+
+«Quando apro qualunque progetto le immagini inserite spariscono. Non va bene,
+risolvi ora.» Aveva ragione su tutto: era una perdita di dati permanente, e
+l'ho trattata come tale — tutto il resto e' stato messo da parte.
+
+### La catena
+
+`isStorageConfigured()` non pretendeva `STORAGE_PUBLIC_URL`. Senza,
+`publicUrl()` ripiegava sull'endpoint API di R2, che al browser risponde 401.
+La bonifica ha caricato le immagini — riuscendo — e ha scritto QUELL'indirizzo.
+All'apertura il caricamento falliva, Fabric SCARTAVA l'oggetto, e il
+salvataggio automatico scriveva un disegno senza quella foto.
+
+Un errore temporaneo di lettura diventava una perdita definitiva, con causa ed
+effetto separati da giorni.
+
+### Ho sbagliato due diagnosi su tre
+
+**Prima**: «manca STORAGE_PUBLIC_URL». L'ho scartata perche' la montagna si
+vedeva. Era GIUSTA — la montagna si vedeva perche' non era mai passata da R2.
+Ho buttato via la risposta corretta per un controesempio che non era tale.
+
+**Seconda**: «il src viene azzerato». Ci ho costruito sopra una guardia e un
+conteggio. Il conteggio diceva ZERO mentre una foto mancava davvero: lo zero era
+corretto, era la domanda a essere sbagliata.
+
+**Terza**, quella vera: lo screenshot dei livelli. Non c'era un riquadro vuoto —
+non c'era NESSUN livello. Fabric scarta l'oggetto, non lo azzera.
+
+Tre volte oggi (1e, 1j, e questa) un ragionamento solido si e' rivelato falso
+appena misurato. **Non e' sfortuna: e' che continuo a pensare invece di
+guardare.** Quando Marco mi ha mandato lo screenshot la diagnosi ha richiesto
+dieci secondi.
+
+### Quello che resta scritto
+
+· la guardia al primo salvataggio (numero di immagini, non indirizzi vuoti);
+· `STORAGE_PUBLIC_URL` obbligatoria — meglio pesante che mancante;
+· il recupero in Admin, che ricollega da solo quando l'abbinamento e' obbligato
+  e si RIFIUTA quando ci sarebbe da scegliere;
+· la pagina Admin diventata un indice: il pulsante che serviva c'era, ed era
+  introvabile. Una cosa che esiste ma non si trova, per chi la cerca non esiste.
+
+### Verifica
+
+13 prove unitarie sulla guardia, 7 sul ricollegamento, 5 sulla riscrittura dei
+link. npm run check verde.
+
+---
+
 ## ✅ RELEASE 2026.07.28-43 — il «+» che prometteva e non manteneva
 
 Marco: «si' committa e vai avanti con 2b», e poi «fai B, e intanto A come
