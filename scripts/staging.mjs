@@ -30,6 +30,17 @@ const env = {
     "immaginia-staging-local-only-not-for-production-2026",
   AUTH_URL: BASE_URL,
   PORT: String(PORT),
+  // L'INDIRIZZO VA PASSATO ALLE SUITE (28/7). `PORT` era già configurabile, ma
+  // le prove leggono `BASE_URL`/`E2E_BASE_URL` e senza queste due righe
+  // ripiegavano su `http://localhost:3000` — cioè, lanciando lo staging su
+  // un'altra porta, avrebbero interrogato **il server di qualcun altro**
+  // credendo di interrogare il proprio. Peggio di un rosso: un verde falso.
+  // Serve perché due sessioni sulla stessa macchina non possono condividere la
+  // 3000: `npm run staging` uccide chi la occupa, quindi si ammazzano a vicenda
+  // (successo cinque volte il 28/7). Con `PORT=3100 npm run staging` ognuno sta
+  // a casa propria.
+  BASE_URL,
+  E2E_BASE_URL: BASE_URL,
 };
 
 const SUITES = [
