@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-44";
+const ROADMAP_VERSION = "2026.07.29-45";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-45
+  "Da telefono i livelli si riordinano col dito: si trascinano dalla maniglia a puntini, e l'elenco resta scorrevole come prima",
+  "«Specchia» ora c'è anche per i testi, non solo per foto e forme: serve per riflessi e scritte rovesciate",
+  "L'editor si apre più leggero: il codice che produce i file da scaricare (PNG, PDF, PowerPoint…) arriva solo quando serve, non a ogni apertura",
+  "Il menu «Scarica» prepara il necessario mentre scegli il formato: il primo clic non aspetta",
   // Release 2026.07.28-44
   "Corretto: un'immagine che non riusciva a caricarsi poteva sparire dal progetto al salvataggio successivo. Adesso un salvataggio che porta via un'immagine non si fa: il programma si ferma e chiede di ricaricare",
   "Le immagini archiviate puntavano a un indirizzo che il browser non poteva aprire: corretto, e i progetti già colpiti sono stati riparati",

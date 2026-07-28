@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-44`, **le immagini che sparivano**: un errore temporaneo di caricamento diventava una perdita definitiva. Guasto chiuso, 13 progetti riparati, recupero automatico in Admin) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-45`, **il telefono e le prove che mentivano**: i livelli si trascinano col dito da una maniglia, «specchia» c'e' anche per i testi, l'editor si apre piu' leggero e il tetto SCENDE, e due sessioni possono lavorare insieme) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,42 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.29-45 — il telefono, gli export e le prove che mentivano
+
+**2c — trascinare i livelli col dito.** Era committato ieri come «scritto, non
+verificato». Verificato oggi col dito vero (eventi touch, non un mouse
+travestito): **non funzionava**. Arrivava `pointercancel`, mai `pointerup`.
+Causa: mettevo `touch-action: none` DOPO 8px di movimento, ma il browser decide
+al primo contatto se il gesto e' suo. Rifatto con una **maniglia** dedicata, che
+lo dichiara da subito — il resto della riga resta scorrevole. Prova nuova:
+`e2e/smoke-touch-layers.mjs`, 4/4.
+
+**2e — «specchia».** Riprodotto dai pulsanti, non dall'API. Sulle immagini
+funzionava; sui **testi il pulsante non c'era** (`!isText`). Non rotto: assente
+— che per chi lo cerca e' lo stesso. Ora c'e', piu' i `data-testid` che
+mancavano. `e2e/smoke-flip.mjs`, 6/6.
+
+**2g — l'editor dimagrisce e il tetto SCENDE.** Misurato prima di agire: dei
+1366 KB iniziali, 676 sono Fabric (non rimandabile) e 87 il dizionario inglese
+(non rimandabile: e' anche quello del render sul server, l'HTML dei motori di
+ricerca resterebbe vuoto). Spostati gli **export** a caricamento differito:
+−3246 byte per tutti. Tetto da 1 399 200 a **1 396 000**, sotto l'obiettivo di
+1 398 000 promesso il 28/7.
+
+**2h — due sessioni insieme.** 106 prove avevano `localhost:3000` scritto
+dentro: l'indirizzo ora nasce in `e2e/e2e-base.mjs`. Provato per davvero con un
+server sulla 3100 mentre un altro occupava la 3000.
+
+**2a — la lingua del documento.** `<html lang>` dice la lingua scelta: Chrome
+smette di proporre la traduzione e i lettori di schermo leggono giusto.
+
+**Budget.** Un rosso in CI da 35 byte: NON era mio codice. Misurato togliendo il
+mio e ricostruendo — stesso numero al byte. Era una chiave di traduzione, e la
+causa vera e' strutturale: `en.ts` viaggia nel caricamento iniziale di ogni
+pagina, quindi ogni chiave nuova tassa anche l'editor.
+
+---
 
 ## ✅ RELEASE 2026.07.28-44 — le immagini che sparivano (incidente, e cosa ha insegnato)
 

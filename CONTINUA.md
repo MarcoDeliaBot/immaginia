@@ -8,6 +8,38 @@
 
 ---
 
+## 29 luglio 2026 — RELEASE 2026.07.29-45: il telefono, gli export, e tre prove che mentivano
+
+**La lezione della giornata: una prova puo' fallire per un difetto del codice o
+per un difetto della prova, e confonderle costa piu' di entrambi.**
+
+· **2c (dito sui livelli)** — committato ieri come «scritto, non verificato».
+  Verificato oggi: NON funzionava. Il browser mandava `pointercancel` invece di
+  `pointerup` perche' `touch-action: none` arrivava dopo l'inizio del gesto.
+  Rifatto con una maniglia dedicata. Ma la PRIMA versione del test cercava una
+  classe `touch-none` che nel codice non c'e' (il blocco e' inline): chiedeva la
+  cosa sbagliata e sarebbe fallita anche a codice perfetto. Corretta prima di
+  fidarsi del rosso.
+· **2e (specchia)** — funzionava sulle immagini; sui testi il pulsante era
+  nascosto. La prima prova l'ho scritta su un TESTO e diceva «manca il
+  pulsante»: diagnosi giusta per caso, su un difetto inventato. Rifatta su
+  un'immagine (il caso di Marco), poi abilitato anche per i testi.
+· **2g (dimagrire)** — misurato prima di agire: Fabric 676 KB non e'
+  rimandabile, il dizionario `en` (87 KB) nemmeno (e' anche quello del render
+  sul SERVER). Spostati gli export: −3246 byte, tetto sceso a 1 396 000.
+· **2h (due sessioni)** — l'indirizzo del server ora nasce in un posto solo.
+  Provato con due server vivi, sulla 3000 e sulla 3100.
+· **Budget rosso da 35 byte** — non era mio: misurato togliendo il mio codice e
+  ricostruendo. E il primo tetto che avevo messo (valore esatto, zero margine)
+  era sbagliato: la stessa build misurata due volte da' 1399085 e 1399079.
+
+**Non fatto:** 2d (messaggio d'errore sul caricamento) e 1b (campagne
+multi-formato, Ctrl+K che esegue). Restano in coda: la giornata e' finita sulle
+prove, e consegnare 2d senza provarlo sarebbe ripetere l'errore che 2c ha appena
+mostrato.
+
+---
+
 ## 🟡 STUDIO VIDEO 28/7 — le fondamenta rifatte, e cosa resta da fare
 
 Richiesta di Marco: rifacimento sostanziale di `/video`, che «sembra

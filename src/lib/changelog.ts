@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-45",
+    date: "2026-07-29",
+    title: "Il telefono, gli export e le prove che mentivano",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Da telefono i livelli si riordinano col dito: si trascinano dalla maniglia a puntini, e l'elenco resta scorrevole come prima. Prima il trascinamento funzionava solo col mouse — sul tocco non esisteva proprio.",
+      },
+      {
+        kind: "nuovo",
+        text: "«Specchia» ora c'e' anche per i testi, non solo per foto e forme: serve per riflessi, scritte rovesciate e stampe su vetro. Funzionava gia', ma il pulsante era nascosto proprio dove serviva.",
+      },
+      {
+        kind: "migliorato",
+        text: "L'editor si apre piu' leggero: il codice che produce i file da scaricare (PNG, JPG, PDF, PowerPoint...) arriva solo quando serve. E il menu «Scarica» lo prepara mentre scegli il formato, cosi' il primo clic non aspetta.",
+      },
+      {
+        kind: "migliorato",
+        text: "La pagina dichiara la lingua che stai leggendo: il browser smette di proporti la traduzione di una pagina gia' nella tua lingua, e i lettori di schermo la pronunciano correttamente.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-44",
     date: "2026-07-28",
     title: "Le immagini che sparivano dai progetti",
