@@ -725,11 +725,20 @@ export default function VideoStudioPage() {
   // Il fotogramma si ridisegna quando cambiano i testi o la selezione: senza,
   // spostare uno slider aggiornerebbe il modello e non l'immagine, che e'
   // esattamente il tipo di controllo «decorativo» da evitare.
+  // `drawFrame` viene ricostruita a ogni render, quindi metterla fra le
+  // dipendenze farebbe ridisegnare a ogni render, e ometterla richiederebbe di
+  // zittire il controllo. Nessuna delle due va bene: il budget di qualita' del
+  // progetto conta le soppressioni ESLint e le blocca — «una funzione nuova non
+  // alza il limite, paga il suo posto». Un riferimento e' STABILE, quindi
+  // l'effetto dipende solo da cio' che deve davvero farlo ripartire, e non c'e'
+  // niente da sopprimere.
+  const drawRef = useRef<(time: number) => void>(() => {});
+  drawRef.current = drawFrame;
+
   useEffect(() => {
     if (!canvasRef.current) return;
     if (playingRef.current) return; // in riproduzione ci pensa il rAF
-    drawFrame(curRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    drawRef.current(curRef.current);
   }, [overlays, selTextId, resId]);
 
   useEffect(() => {
