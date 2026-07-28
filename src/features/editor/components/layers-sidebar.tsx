@@ -156,6 +156,28 @@ export const LayersSidebar = ({
   // TRASCINAMENTO (solo vista "Tutti", solo top-level)
   const [dragIdx, setDragIdx] = useState<number | null>(null);
   const [overIdx, setOverIdx] = useState<number | null>(null);
+  // ── TRASCINARE CON IL DITO (28/7, voce 2c) ────────────────────────────────
+  // Marco: «da mobile puoi attivare il trascinamento delle schede?».
+  // Il riordino usava il trascinamento HTML5 (`draggable` + `onDragStart`),
+  // che sui dispositivi a tocco **non esiste**: non e' un difetto nostro, e'
+  // una lacuna dello standard, e nessun `preventDefault` la aggira.
+  // Gli eventi puntatore invece funzionano con dito, penna e mouse insieme.
+  //
+  // Due dettagli che fanno la differenza fra «si trascina» e «e' inutilizzabile»:
+  // · si parte solo dopo 8px di movimento, altrimenti ogni tocco per
+  //   SELEZIONARE un livello diventerebbe un trascinamento involontario;
+  // · `touch-action: none` si mette solo mentre si trascina — metterlo sempre
+  //   impedirebbe di scorrere l'elenco dei livelli con il dito.
+  const tocco = useRef<{ da: number; y0: number; attivo: boolean } | null>(null);
+  const [trascinoTocco, setTrascinoTocco] = useState(false);
+
+  const rigaSottoIlDito = (x: number, y: number): number | null => {
+    const elemento = document
+      .elementFromPoint(x, y)
+      ?.closest('[data-testid="layer-row"]') as HTMLElement | null;
+    const valore = elemento?.dataset.index;
+    return valore === undefined || valore === "" ? null : Number(valore);
+  };
   const onDropRow = (from: number, to: number) => {
     setDragIdx(null);
     setOverIdx(null);
@@ -282,6 +304,45 @@ export const LayersSidebar = ({
           onClick={() => select(o)}
           draggable={draggable}
           data-testid="layer-row"
+          data-index={index ?? undefined}
+          style={trascinoTocco ? { touchAction: "none" } : undefined}
+          onPointerDown={(e) => {
+            // Il mouse ha gia' il trascinamento HTML5: qui si copre cio' che
+            // quello non raggiunge — dito e penna.
+            if (!draggable || e.pointerType === "mouse" || index === null) return;
+            tocco.current = { da: index, y0: e.clientY, attivo: false };
+          }}
+          onPointerMove={(e) => {
+            const stato = tocco.current;
+            if (!stato) return;
+            if (!stato.attivo) {
+              if (Math.abs(e.clientY - stato.y0) < 8) return;
+              stato.attivo = true;
+              setTrascinoTocco(true);
+              setDragIdx(stato.da);
+              e.currentTarget.setPointerCapture(e.pointerId);
+            }
+            const sopra = rigaSottoIlDito(e.clientX, e.clientY);
+            if (sopra !== null && sopra !== overIdx) setOverIdx(sopra);
+          }}
+          onPointerUp={(e) => {
+            const stato = tocco.current;
+            tocco.current = null;
+            if (!stato?.attivo) return;
+            const arrivo = rigaSottoIlDito(e.clientX, e.clientY) ?? overIdx;
+            setTrascinoTocco(false);
+            if (arrivo !== null && arrivo !== stato.da) onDropRow(stato.da, arrivo);
+            setDragIdx(null);
+            setOverIdx(null);
+          }}
+          onPointerCancel={() => {
+            // Una telefonata, un cambio di app: il trascinamento si annulla e
+            // l'elenco resta com'era. Non si riordina per sbaglio.
+            tocco.current = null;
+            setTrascinoTocco(false);
+            setDragIdx(null);
+            setOverIdx(null);
+          }}
           data-depth={depth}
           data-kind={o.type}
           onDragStart={(e) => {
