@@ -1,4 +1,5 @@
 import path from "node:path";
+import { BASE_URL } from "./e2e-base.mjs";
 import { chromium } from "playwright";
 
 const failures = [];
@@ -52,7 +53,7 @@ await page.route("**/api/admin/templates/*", async (route) => {
     body: JSON.stringify({ data: { id: "3" } }),
   });
 });
-await page.goto("http://localhost:3000/dev/dashboard-preview", {
+await page.goto(`${BASE_URL}/dev/dashboard-preview`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
@@ -175,7 +176,7 @@ check(
 );
 
 const unauthorized = await page.request.post(
-  "http://localhost:3000/api/admin/templates/not-mine",
+  `${BASE_URL}/api/admin/templates/not-mine`,
 );
 check(unauthorized.status() === 401, "l'endpoint template rifiuta utenti non admin");
 

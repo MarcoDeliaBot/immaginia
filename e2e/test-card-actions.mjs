@@ -20,8 +20,9 @@
 // Uso: app in ascolto su :3000, poi `node e2e/test-card-actions.mjs`.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
-const BASE = process.env.BASE_URL || "http://localhost:3000";
+const BASE = process.env.BASE_URL || `${BASE_URL}`;
 const url = `${BASE}/dev/dashboard-preview`;
 
 const failures = [];

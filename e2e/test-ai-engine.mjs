@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // MOTORE AI SELF-HOSTED (transformers.js bundlato + WASM da /ort/) — il fix
 // del bug live "Couldn't split the image" (Marco 21/7, CDN jsdelivr fragile).
@@ -44,7 +45,7 @@ const newEditorPage = async ({ blockHub }) => {
     await pg.route("https://cas-bridge.xethub.hf.co/**", (r) => r.abort());
     await pg.route("**/models/studioludens/**", (r) => r.abort());
   }
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
   return { ctx, pg };
 };

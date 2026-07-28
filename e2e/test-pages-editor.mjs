@@ -2,6 +2,7 @@
 // tema, mai markup libero. API mockate: si verifica il comportamento del
 // pannello e che cosa manda al server.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 import { apriBlocco } from "./admin-blocchi.mjs";
 
@@ -73,7 +74,7 @@ await page.route("**/api/admin/**", async (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/admin", {
+  await page.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -191,7 +192,7 @@ try {
     // forma inattesa proprio per le pagine: nessun `history`, nessun `path`
     return json({ ok: true, data: [] });
   });
-  await oddPage.goto("http://localhost:3000/admin", {
+  await oddPage.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

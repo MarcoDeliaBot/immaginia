@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // PANNELLO SCORCIATOIE "?" (notte 22/7): elenca tutte le scorciatoie
 // dell'editor. Isolato, apribile col bottoncino o col tasto "?", chiuso con Esc.
@@ -21,7 +22,7 @@ await pg.route("**/api/subscriptions/**", (r) => r.fulfill({ status: 200, conten
 await pg.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }));
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   // l'editor monta il bottoncino "?" quando è pronto (niente dipendenza da __ed)
   await pg.waitForSelector('[data-testid="shortcuts-open"]', { timeout: 45_000 });
   check(true, "l'editor demo si carica e mostra il bottoncino scorciatoie");

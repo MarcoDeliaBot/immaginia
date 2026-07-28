@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -128,7 +129,7 @@ await page.route("**/api/projects/mcp-bridge", async (route) => {
   });
 });
 
-await page.goto("http://localhost:3000/editor/mcp-bridge", {
+await page.goto(`${BASE_URL}/editor/mcp-bridge`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });

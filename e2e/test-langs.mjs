@@ -1,5 +1,6 @@
 // Test 10 nuove lingue europee: selettore, bandiere, lazy-load, traduzione UI.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -21,7 +22,7 @@ page.on("pageerror", (e) => console.log("  [pageerror]", String(e).slice(0, 160)
 // parti deterministico in inglese
 await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "en"); } catch {} });
 
-await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
 await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
 await page.waitForTimeout(1000);
 
@@ -110,7 +111,7 @@ if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; 
   await pagina.addInitScript(() => {
     try { localStorage.setItem("immaginia.lang", "it"); } catch {}
   });
-  await pagina.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await pagina.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   await pagina.waitForFunction(
     () => document.documentElement.lang === "it",
     null,

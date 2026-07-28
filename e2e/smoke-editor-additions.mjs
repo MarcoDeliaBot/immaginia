@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // LE AGGIUNTE DEL 27/7 FANNO DAVVERO QUALCOSA (prova in browser).
@@ -59,7 +60,7 @@ const quantiOggetti = () =>
   pg.evaluate(() => window.__ed.canvas.getObjects().length);
 
 try {
-  await pg.goto("http://localhost:3000/demo", {
+  await pg.goto(`${BASE_URL}/demo`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

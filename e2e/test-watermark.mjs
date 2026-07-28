@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { BASE_URL } from "./e2e-base.mjs";
 import { chromium } from "playwright";
 
 const failures = [];
@@ -53,7 +54,7 @@ await page.route("**/api/admin/me**", (route) =>
   }),
 );
 
-await page.goto("http://localhost:3000/demo", {
+await page.goto(`${BASE_URL}/demo`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });

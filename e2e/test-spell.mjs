@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // CONTROLLO ORTOGRAFICO (bug Marco 22/7): le parole italiane accentate corrette
 // ("qualità", "perché") venivano segnalate come errori perché il dizionario è
@@ -18,7 +19,7 @@ const pg = await b.newPage({ viewport: { width: 1500, height: 950 } });
 await pg.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
   await pg.evaluate(() => {
@@ -53,7 +54,7 @@ try {
     } catch {}
   });
   await pg2.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
-  await pg2.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg2.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg2.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
   await pg2.evaluate(() => {
     const ed = window.__ed, f = window.__fabric, c = ed.canvas;

@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import path from "node:path";
 
 // LIBRERIA FORME V2 (21/7): le nuove forme parametriche entrano sul foglio,
@@ -20,7 +21,7 @@ const pg = await browser.newPage({ viewport: { width: 1500, height: 950 } });
 await pg.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
 await pg.route("**/api/subscriptions/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { active: true } }) }));
 await pg.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }));
-await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 // 1) tutte le NUOVE forme entrano sul foglio (polygon o path, col fill attivo)

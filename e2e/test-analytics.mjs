@@ -1,5 +1,6 @@
 // Analitica /admin (#182-184): card cliccabili → sezioni con grafici e dati.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -127,7 +128,7 @@ await page.route("**/api/admin/**", (route) => {
 });
 
 await page.addInitScript(() => { try { localStorage.setItem("immaginia.adminKey", "imm-setup-2026"); } catch {} });
-await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
 await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 20000 });
 pass("pannello aperto con chiave ricordata");
 

@@ -1,5 +1,6 @@
 // SOCIAL S3b — commenti su /d/<id> + coda moderazione in /admin.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -39,7 +40,7 @@ console.log("— /d/<id>: commenti —");
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, reported: true }) });
   });
 
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="comments-section"]', { timeout: 30000 });
   await page.waitForTimeout(500);
 
@@ -79,7 +80,7 @@ console.log("— /d/<id>: nessun commento —");
   const page = await ctx.newPage();
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design }) }));
   await page.route("**/api/social/comments/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ comments: [] }) }));
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="comments-empty"]', { timeout: 30000 });
   check(true, "lista vuota → messaggio 'scrivi il primo'");
   await page.close();
@@ -92,7 +93,7 @@ console.log("— segnala sloggato → accedi —");
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design }) }));
   await page.route("**/api/social/comments/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ comments: [{ id: "c9", text: "ciao", createdAt: "2026-07-20T09:00:00Z", userId: "x", authorName: "X", authorHandle: "x", authorImage: null, mine: false }] }) }));
   await page.route("**/api/social/comment/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="comment-report"]', { timeout: 30000 });
   await page.click('[data-testid="comment-report"]', { force: true });
   await page.waitForTimeout(900);
@@ -120,7 +121,7 @@ console.log("— /admin: coda segnalazioni —");
     ] }) });
   });
 
-  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="admin-reports-list"]', { timeout: 30000 });
   check((await page.locator('[data-testid="admin-report-item"]').count()) === 2, "coda mostra 2 commenti segnalati");
   check(/3 segnalazioni/.test(await page.textContent('[data-testid="admin-reports-list"]')), "mostra il conteggio segnalazioni");

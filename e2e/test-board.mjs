@@ -4,6 +4,7 @@
 // (tests/project-workflow.test.ts): qui conta che l'interfaccia NON offra
 // scorciatoie che il server rifiuterebbe.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -110,7 +111,7 @@ await page.route("**/api/team/**", async (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/dev/board-preview", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.goto(`${BASE_URL}/dev/board-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForSelector('[data-testid="board"]', { timeout: 20_000 });
   // La bacheca compare subito, le colonne dopo la risposta: si aspetta il
   // contenuto caricato, altrimenti su una macchina lenta si misura il momento
@@ -250,7 +251,7 @@ try {
   await oddPage.route("**/api/team/**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) }),
   );
-  await oddPage.goto("http://localhost:3000/dev/board-preview", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await oddPage.goto(`${BASE_URL}/dev/board-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await oddPage.waitForSelector('[data-testid="board"]', { timeout: 20_000 });
   await oddPage.waitForSelector('[data-testid="board-empty-all"]', { timeout: 20_000 });
   pass("con una risposta senza colonne la bacheca resta in piedi e lo dice");

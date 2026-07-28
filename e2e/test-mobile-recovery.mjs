@@ -1,8 +1,8 @@
 // Mobile Recovery P0: blocca il ritorno degli overflow globali e verifica che
 // le azioni primarie restino raggiungibili da 320 px fino al tablet.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
-const BASE_URL = process.env.E2E_BASE_URL || "http://localhost:3000";
 const failures = [];
 let total = 0;
 

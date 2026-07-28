@@ -2,6 +2,7 @@
 // perché il dialog era intrappolato nello stacking context della sidebar
 // (position: fixed). Fix = portal su document.body.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -16,7 +17,7 @@ console.log("— A) dialog reale (/demo): portal + Send hittable —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 900 } });
   await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "en"); } catch {} });
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1000);
 

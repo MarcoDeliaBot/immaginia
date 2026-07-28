@@ -1,6 +1,7 @@
 // Tranche 1 profilo social (Marco): handle+check, bio, nascita, gender,
 // email pubblica, paese, sito, link. Salvataggio PATCH col payload completo.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -40,7 +41,7 @@ await page.route("**/api/users/me**", (r) => {
 });
 
 console.log("— Tranche 1 su /account —");
-await page.goto("http://localhost:3000/account", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/account`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector('[data-testid="profile-handle"]', { timeout: 30000 });
 await page.waitForTimeout(600);
 

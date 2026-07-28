@@ -5,6 +5,7 @@
 // modulo sia dove serve — sotto il lavoro, dove lo si guarda — e che si
 // comporti diversamente con l'autore, con un visitatore e con chi è entrato.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -106,7 +107,7 @@ try {
       }),
     );
 
-    await page.goto("http://localhost:3000/d/d1", {
+    await page.goto(`${BASE_URL}/d/d1`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -146,7 +147,7 @@ try {
       }),
     );
 
-    await page.goto("http://localhost:3000/d/d1", {
+    await page.goto(`${BASE_URL}/d/d1`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -196,7 +197,7 @@ try {
       });
     });
 
-    await page.goto("http://localhost:3000/d/d1", {
+    await page.goto(`${BASE_URL}/d/d1`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });

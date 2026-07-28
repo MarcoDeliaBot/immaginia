@@ -1,5 +1,6 @@
 // SOCIAL S4 — ricerca + categorie in /gallery (tab Esplora).
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -15,7 +16,7 @@ await page.route("**/api/social/explore**", (r) => {
   return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [mk("d1", "Locandina jazz")], nextPage: null }) });
 });
 
-await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector('[data-testid="gallery-search"]', { timeout: 30000 });
 await page.waitForTimeout(400);
 

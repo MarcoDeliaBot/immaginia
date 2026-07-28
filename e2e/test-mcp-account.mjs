@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -97,7 +98,7 @@ const initialTokenLoad = page.waitForResponse(
     new URL(response.url()).pathname === "/api/mcp/tokens" &&
     response.request().method() === "GET",
 );
-await page.goto("http://localhost:3000/account", {
+await page.goto(`${BASE_URL}/account`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });

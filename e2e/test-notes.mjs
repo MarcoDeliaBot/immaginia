@@ -1,6 +1,7 @@
 // NOTE DI PROGETTO (Marco): taccuino richieste cliente nel dock.
 // CRUD completo con mock API + demo hint + badge + post-it secondario.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -15,7 +16,7 @@ console.log("— A) /demo: hint e post-it —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
   await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1000);
 
@@ -101,7 +102,7 @@ console.log("— B) CRUD del pannello vero su /editor/proj-9 (progetto mockato) 
     return route.continue();
   });
 
-  await page.goto("http://localhost:3000/editor/proj-9", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/editor/proj-9`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1200);
   pass("editor montato su progetto mockato (pagina client)");

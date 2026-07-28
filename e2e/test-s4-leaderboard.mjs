@@ -1,6 +1,7 @@
 // SOCIAL S4 — Classifica settimanale: tab /gallery "Classifica" con ordine per
 // like degli ultimi 7 giorni, medaglie di posizione e chip 🔥 N.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -18,7 +19,7 @@ await page.route("**/api/social/leaderboard**", (r) => r.fulfill({ status: 200, 
 const initialExplore = page.waitForResponse((response) =>
   response.url().includes("/api/social/explore"),
 );
-await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await initialExplore;
 await page.waitForSelector('[data-testid="tab-classifica"]', { timeout: 30000 });
 

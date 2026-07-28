@@ -1,5 +1,6 @@
 // SOCIAL S2 — "Segui": bottone + contatori, ottimista, revert su 401, nascosto sul proprio profilo.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -23,7 +24,7 @@ console.log("— segui / smetti —");
     const following = method === "POST";
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, following, followerCount: following ? 11 : 10 }) });
   });
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="follow-btn"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check(/10/.test(await page.textContent('[data-testid="follower-count"]')), "mostra 10 follower");
@@ -47,7 +48,7 @@ console.log("— 401 —");
   const page = await ctx.newPage();
   await page.route("**/api/social/profile/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: profileBody() }));
   await page.route("**/api/social/follow/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="follow-btn"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   await page.locator('[data-testid="follow-btn"]').click();
@@ -62,7 +63,7 @@ console.log("— proprio profilo —");
 {
   const page = await ctx.newPage();
   await page.route("**/api/social/profile/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: profileBody({ isSelf: true }) }));
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="profile-header"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check(await page.locator('[data-testid="follow-btn"]').count() === 0, "sul proprio profilo il bottone Segui è nascosto");

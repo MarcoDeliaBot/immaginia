@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -55,7 +56,7 @@ await context.addInitScript(() => {
       }),
     });
   });
-  await page.goto("http://localhost:3000/review/a-valid-private-token-with-more-than-twenty-chars", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.goto(`${BASE_URL}/review/a-valid-private-token-with-more-than-twenty-chars`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForSelector('[data-testid="review-canvas"]', { timeout: 30_000 });
   check(/Campagna estate/.test(await page.locator("body").innerText()), "il cliente vede il progetto privato");
   await page.fill('[data-testid="review-name"]', "Cliente Demo");
@@ -104,7 +105,7 @@ await context.addInitScript(() => {
     }
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, data: [ticket] }) });
   });
-  await page.goto("http://localhost:3000/admin/tickets", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.goto(`${BASE_URL}/admin/tickets`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForSelector('[data-testid="admin-ticket-row"]', { timeout: 30_000 });
   check(/Esportazione PDF/.test(await page.locator('[data-testid="admin-ticket-row"]').innerText()), "la coda mostra il ticket con priorità");
   await page.click('[data-testid="admin-ticket-row"]');
@@ -146,7 +147,7 @@ await context.addInitScript(() => {
     return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, reported: true }) });
   });
 
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForSelector('[data-testid="profile-safety-menu"]', { timeout: 30_000 });
   await page.click('[data-testid="profile-safety-menu"]');
   await page.getByRole("menuitem", { name: /Blocca profilo/i }).click();
@@ -164,7 +165,7 @@ await context.addInitScript(() => {
   await page.close();
 }
 
-const unauthorized = await fetch("http://localhost:3000/api/tickets");
+const unauthorized = await fetch(`${BASE_URL}/api/tickets`);
 check(unauthorized.status === 401, "i ticket personali richiedono autenticazione");
 
 await browser.close();

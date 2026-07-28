@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // PAGINE LEGALI — /privacy e /termini: rendering IT/EN, link incrociati,
 // riga di consenso sul sign-up, link nel footer della landing.
@@ -22,7 +23,7 @@ const browser = await chromium.launch({
     locale: "en-US",
   });
   const page = await ctx.newPage();
-  const resp = await page.goto("http://localhost:3000/privacy", {
+  const resp = await page.goto(`${BASE_URL}/privacy`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -57,7 +58,7 @@ const browser = await chromium.launch({
     } catch {}
   });
   const page = await ctx.newPage();
-  const resp = await page.goto("http://localhost:3000/termini", {
+  const resp = await page.goto(`${BASE_URL}/termini`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -87,7 +88,7 @@ const browser = await chromium.launch({
     locale: "en-US",
   });
   const page = await ctx.newPage();
-  await page.goto("http://localhost:3000/sign-up", {
+  await page.goto(`${BASE_URL}/sign-up`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -106,7 +107,7 @@ const browser = await chromium.launch({
 // ── 4) Landing: footer con i link legali ──────────────────────────────────
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
-  await page.goto("http://localhost:3000/", {
+  await page.goto(`${BASE_URL}/`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

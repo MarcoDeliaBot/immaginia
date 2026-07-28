@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // "CREA QUALSIASI DESIGN" ([A6], 22/7): cercando un formato nella dashboard
 // (biglietto da visita, CV, YouTube…) compaiono i formati pronti da creare;
@@ -28,7 +29,7 @@ await pg.route("**/api/projects", async (route) => {
 await pg.route("**/editor/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<html><body>editor</body></html>" }));
 
 try {
-  await pg.goto("http://localhost:3000/dev/dashboard-preview", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForSelector('[data-testid="dash-search"]', { timeout: 30_000 });
 
   // a ricerca vuota: nessun risultato-formato, restano le scorciatoie

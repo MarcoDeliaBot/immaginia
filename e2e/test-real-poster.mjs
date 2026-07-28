@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import fs from "fs";
 
 // ═══ PROVA CON POSTER REALISTICO (21/7, richiesta esplicita di Marco:
@@ -40,7 +41,7 @@ await pg.route("**/api/admin/me**", (r) =>
 await pg.route("https://huggingface.co/**", (r) => r.abort());
 await pg.route("https://*.huggingface.co/**", (r) => r.abort());
 
-await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 await pg.waitForFunction(() => Boolean(window.__ed && window.__decompose && window.__inpaint), undefined, { timeout: 45_000 });
 
 // ── genera la replica del poster (fotografica: gradienti + rumore) ─────────
@@ -258,7 +259,7 @@ await pg.evaluate(() => {
   // hub bloccato: DEVE bastare la copia self-hostata in /models
   await pg2.route("https://huggingface.co/**", (r) => r.abort());
   await pg2.route("https://*.huggingface.co/**", (r) => r.abort());
-  await pg2.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg2.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg2.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
   const modelOk = await pg2.evaluate(async () => {

@@ -1,3 +1,4 @@
+import { BASE_URL } from "./e2e-base.mjs";
 // Hardening HTTP e abuso account: non richiede browser né database.
 const failures = [];
 let total = 0;
@@ -7,7 +8,7 @@ const check = (condition, message) => {
   if (!condition) failures.push(message);
 };
 
-const page = await fetch("http://localhost:3000/privacy");
+const page = await fetch(`${BASE_URL}/privacy`);
 check(page.ok, "la pagina pubblica risponde");
 check(
   page.headers.get("x-content-type-options") === "nosniff",
@@ -30,7 +31,7 @@ check(
   "HSTS presente in produzione",
 );
 
-const health = await fetch("http://localhost:3000/api/health");
+const health = await fetch(`${BASE_URL}/api/health`);
 const healthJson = await health.json();
 check(
   health.ok && healthJson.service === "immaginia" &&
@@ -42,7 +43,7 @@ check(
   "lo stato operativo non viene messo in cache",
 );
 
-const weakPassword = await fetch("http://localhost:3000/api/users", {
+const weakPassword = await fetch(`${BASE_URL}/api/users`, {
   method: "POST",
   headers: { "content-type": "application/json" },
   body: JSON.stringify({
@@ -56,7 +57,7 @@ check(weakPassword.status === 400, "la registrazione rifiuta password sotto 8 ca
 const resetStatuses = [];
 let lastResponse;
 for (let attempt = 0; attempt < 6; attempt++) {
-  lastResponse = await fetch("http://localhost:3000/api/users/forgot-password", {
+  lastResponse = await fetch(`${BASE_URL}/api/users/forgot-password`, {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({ email: "rate-limit@example.test" }),
@@ -76,9 +77,9 @@ check(
 // mai rispondere a un anonimo (21/7). E un progetto template non deve poterlo
 // creare un utente qualsiasi dal PATCH generico → vedi la blindatura dello
 // schema in projects.ts (test dedicato: e2e/test-patch-guard.ts).
-const makeTemplateAnon = await fetch("http://localhost:3000/api/admin/templates/x", { method: "POST" });
+const makeTemplateAnon = await fetch(`${BASE_URL}/api/admin/templates/x`, { method: "POST" });
 check(makeTemplateAnon.status === 401, "pubblicare un template richiede autenticazione");
-const removeTemplateAnon = await fetch("http://localhost:3000/api/admin/templates/x", { method: "DELETE" });
+const removeTemplateAnon = await fetch(`${BASE_URL}/api/admin/templates/x`, { method: "DELETE" });
 check(removeTemplateAnon.status === 401, "ritirare un template richiede autenticazione");
 
 if (failures.length) {

@@ -2,6 +2,7 @@
 // (export + template), note persistenti. DB simulato con page.route
 // (Neon è irraggiungibile dalla sandbox — i mock verificano il CONTRATTO).
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -40,7 +41,7 @@ console.log("— A) pannello /admin —");
     return route.continue();
   });
 
-  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-testid="admin-login"]', { timeout: 20000 });
   pass("form d'ingresso visibile");
 
@@ -98,7 +99,7 @@ await page.route("**/api/projects/templates**", (route) =>
 );
 page.on("download", () => {}); // gli export scaricano davvero: ignora
 
-await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
 await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
 await page.waitForTimeout(1000);
 
@@ -183,7 +184,7 @@ await shot.route("**/api/admin/**", (route) => {
   ] }) });
 });
 await shot.addInitScript(() => { try { localStorage.setItem("immaginia.adminKey", "imm-setup-2026"); } catch {} });
-await shot.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+await shot.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
 await shot.waitForSelector('[data-testid="admin-stats"]', { timeout: 10000 });
 await shot.waitForTimeout(500);
 await shot.screenshot({ path: "e2e/out-admin-final.png", fullPage: true });

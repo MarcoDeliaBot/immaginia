@@ -1,6 +1,7 @@
 // Quest V2 (blocco 5, 24/7): challenge settimanali nella Dashboard, attestati
 // verificabili e pagina pubblica di verifica. API mockate.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -96,7 +97,7 @@ try {
       body: JSON.stringify({ data: [], nextPage: null }),
     }),
   );
-  await page.goto("http://localhost:3000/dev/dashboard-preview", {
+  await page.goto(`${BASE_URL}/dev/dashboard-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -161,7 +162,7 @@ try {
 
   // ── 3. Pagina pubblica: un token falso NON deve sembrare valido ──
   const publicPage = await context.newPage();
-  await publicPage.goto("http://localhost:3000/attestato/TOKEN-INVENTATO", {
+  await publicPage.goto(`${BASE_URL}/attestato/TOKEN-INVENTATO`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

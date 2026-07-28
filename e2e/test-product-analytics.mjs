@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
-const BASE_URL = process.env.E2E_BASE_URL || "http://localhost:3000";
 const failures = [];
 const analyticsBatches = [];
 const exploreCalls = [];

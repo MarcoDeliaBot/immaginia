@@ -1,5 +1,6 @@
 // Dock del progetto (Marco): Note (post-it esempio) + Cronologia in basso a sx.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -14,7 +15,7 @@ console.log("— A) dock reale su /demo —");
 {
   const page = await browser.newPage({ viewport: { width: 1500, height: 950 } });
   await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); localStorage.setItem("immaginia.onboarding.v1", "1"); } catch {} });
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1000);
 
@@ -93,7 +94,7 @@ console.log("— B) rotta /api/activity?projectId: forma della query —");
   });
   // uso una pagina qualunque con fetch diretto per validare che la rotta
   // accetti il parametro e risponda (contratto), poi rendering via componente
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   const resp = await page.evaluate(async () => {
     const r = await fetch("/api/activity?projectId=proj-123");
     return { status: r.status, body: await r.json() };

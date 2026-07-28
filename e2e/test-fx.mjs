@@ -1,6 +1,7 @@
 // Test Effetti immagine V2 (#170): 10 effetti artistici + nessuno,
 // anteprime live, intensità, persistenza, regolazioni e visibilità export.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import { readFile } from "node:fs/promises";
 
 const ok = [];
@@ -16,7 +17,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1600, height: 950 } });
 page.on("pageerror", (e) => console.log("  [pageerror]", String(e).slice(0, 200)));
 
-await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
 await page.waitForFunction(() => (window).__ed && (window).__ed.canvas, null, { timeout: 60000 });
 await page.waitForTimeout(1200);
 

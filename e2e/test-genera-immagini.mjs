@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // GENERATORE DI IMMAGINI, PAGINA DEDICATA (26/7, punto 8 della coda).
 //
@@ -40,7 +41,7 @@ await anon.route("**/api/auth/session**", (r) =>
 );
 
 try {
-  await anon.goto("http://localhost:3000/genera-immagini", {
+  await anon.goto(`${BASE_URL}/genera-immagini`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -102,7 +103,7 @@ await pg.route("**/api/ai/generate-image", async (route) => {
 });
 
 try {
-  await pg.goto("http://localhost:3000/dev/genera-preview", {
+  await pg.goto(`${BASE_URL}/dev/genera-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

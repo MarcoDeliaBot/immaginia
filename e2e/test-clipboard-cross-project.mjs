@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // Regressione della clipboard persistente: due editor distinti, nella stessa
 // origine ma in schede diverse, simulano due progetti. La seconda istanza non
@@ -48,7 +49,7 @@ const newEditor = async (label) => {
       body: JSON.stringify({ role: "user" }),
     }),
   );
-  await page.goto(`http://localhost:3000/demo?clipboard-project=${label}`, {
+  await page.goto(`${BASE_URL}/demo?clipboard-project=${label}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

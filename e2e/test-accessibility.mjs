@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import { chromium } from "playwright";
 
-const BASE_URL = process.env.E2E_BASE_URL || "http://localhost:3000";
 // Blocco 2 (24/7): l'audit copriva quattro pagine su un solo viewport; ora
 // copre tutte quelle che un ospite raggiunge senza account — più la nuova
 // pagina degli attestati di Quest V2 — su desktop E su telefono.

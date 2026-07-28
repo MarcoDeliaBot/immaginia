@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // IMPORT SVG COME LIVELLI — le IMMAGINI incorporate non devono perdersi.
 // Bug: fabric.loadSVGFromString legge <image> via xlink:href (SVG 1.1); l'SVG 2
@@ -38,7 +39,7 @@ const newEditorPage = async () => {
   await pg.route("**/api/admin/me**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
   return { ctx, pg };
 };

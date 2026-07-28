@@ -1,4 +1,4 @@
-export const BASE_URL = process.env.E2E_BASE_URL || "http://localhost:3000";
+export { BASE_URL } from "./e2e-base.mjs";
 
 export const launchOptions = {
   ...(process.env.CHROMIUM_PATH

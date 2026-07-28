@@ -1,6 +1,7 @@
 // Notifica ticket nel pannello /admin (richiesta Marco 24/7): il link "Ticket"
 // porta il numero di ticket aperti e si aggiorna da solo. API mockate.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -38,7 +39,7 @@ const openAdmin = async (counts) => {
     }
     return json({ ok: true, data: [] });
   });
-  await page.goto("http://localhost:3000/admin", {
+  await page.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

@@ -1,5 +1,6 @@
 // SOCIAL S2 — "mi piace": cuore interattivo, ottimista, con revert su 401.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -27,7 +28,7 @@ console.log("— like / unlike —");
     const likeCount = isP1 ? (liked ? 6 : 5) : (liked ? 10 : 9);
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, liked, likeCount }) });
   });
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="like-btn"]', { timeout: 30000 });
   await page.waitForTimeout(400);
 
@@ -54,7 +55,7 @@ console.log("— 401: revert + invito ad accedere —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: mkDesigns(), nextPage: null }) }));
   await page.route("**/api/social/like/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="like-btn"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   const like1 = page.locator('[data-testid="like-btn"]').nth(0);

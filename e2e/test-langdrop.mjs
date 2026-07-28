@@ -1,5 +1,6 @@
 // /account: lingua ora è un MENU A TENDINA (Marco).
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -11,7 +12,7 @@ await page.route("**/api/subscriptions/**", (r) => r.fulfill({ status: 200, cont
 await page.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }));
 await page.route("**/api/users/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { name: "Marco Delia", email: "marco.delia@gmail.com", links: [] } }) }));
 
-await page.goto("http://localhost:3000/account", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/account`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector('[data-testid="lang-dropdown"]', { timeout: 30000 });
 await page.waitForTimeout(500);
 

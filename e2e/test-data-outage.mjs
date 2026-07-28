@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // QUANDO IL SERVIZIO DATI NON C'È — la prova che la Dashboard lo dice bene.
@@ -65,7 +66,7 @@ try {
     await page.route("**/api/folders**", (r) =>
       r.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "db-unavailable" }) }),
     );
-    await page.goto("http://localhost:3000/dev/data-outage-preview", {
+    await page.goto(`${BASE_URL}/dev/data-outage-preview`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -99,7 +100,7 @@ try {
     await page.route("**/api/projects**", (r) =>
       r.fulfill({ status: 500, contentType: "application/json", body: JSON.stringify({ error: "internal" }) }),
     );
-    await page.goto("http://localhost:3000/dev/data-outage-preview", {
+    await page.goto(`${BASE_URL}/dev/data-outage-preview`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -128,7 +129,7 @@ try {
       chiamate += 1;
       return r.fulfill({ status: 500, contentType: "application/json", body: "{}" });
     });
-    await page.goto("http://localhost:3000/dev/data-outage-preview", {
+    await page.goto(`${BASE_URL}/dev/data-outage-preview`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });

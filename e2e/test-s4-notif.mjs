@@ -1,6 +1,7 @@
 // SOCIAL S4 — campanella notifiche. Testata sull'anteprima isolata
 // /dev/notif-preview (server DEV) con endpoint notifiche mockati.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -28,7 +29,7 @@ console.log("— campanella: badge, pannello, letto, click —");
   });
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design: { id: "d1", projectId: "p1", title: "Locandina concerto", thumbnailUrl: null, width: 800, height: 1000, likeCount: 3, liked: false, useCount: 0, authorName: "Ada", authorHandle: "ada", authorImage: null } }) }));
 
-  await page.goto("http://localhost:3000/dev/notif-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/dev/notif-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="notif-bell"]', { timeout: 30000 });
   await page.waitForTimeout(500);
 
@@ -70,7 +71,7 @@ console.log("— campanella: vuota —");
     if (url.includes("/notifications/count")) return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ unread: 0 }) });
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ notifications: [], unread: 0 }) });
   });
-  await page.goto("http://localhost:3000/dev/notif-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/dev/notif-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="notif-bell"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check((await page.locator('[data-testid="notif-badge"]').count()) === 0, "nessun badge quando 0 non lette");

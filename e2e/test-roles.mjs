@@ -1,6 +1,7 @@
 // Ruoli (#186-189): ingresso /admin via sessione, cambio ruolo, voce menu,
 // superuser intoccabile. Sessione e API simulate con page.route.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -55,7 +56,7 @@ console.log("— A) SUPERUSER loggato: entra in /admin SENZA chiave —");
   const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
   const setRoleCalls = [];
   await mockAdminApi(page, { meRole: "superuser", sessionOk: true, capture: setRoleCalls });
-  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 20000 });
   pass("dentro senza chiave e senza form (sessione superuser)");
 
@@ -77,7 +78,7 @@ console.log("— B) UTENTE normale loggato: NON entra (form + messaggio) —");
 {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await mockAdminApi(page, { meRole: "user", sessionOk: false });
-  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-testid="admin-login"]', { timeout: 20000 });
   pass("utente normale → form chiave (nessun accesso automatico)");
   // e con la chiave entra comunque (passe-partout)
@@ -96,7 +97,7 @@ console.log("— C) ADMIN semplice: entra ma NON cambia i ruoli —");
 {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await mockAdminApi(page, { meRole: "admin", sessionOk: true });
-  await page.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 20000 });
   pass("admin semplice entra via sessione");
   await page.click('[data-testid="stat-users"]');
@@ -136,7 +137,7 @@ console.log("— D) voce 'Pannello di controllo' nel menu utente —");
   // regola, e vale di più: **chi non ha fatto l'accesso non deve vedere la
   // porta dell'amministrazione**. Se un giorno la voce comparisse a un anonimo,
   // questo controllo diventerebbe rosso — ed è il verso che conta.
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => window.__ed && window.__ed.canvas, null, { timeout: 60000 });
   await page.waitForTimeout(1200);
   check(

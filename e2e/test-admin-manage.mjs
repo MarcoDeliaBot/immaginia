@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // PANNELLO ADMIN (richiesta Marco 22/7): il super-admin deve poter CREARE
 // utenti e GESTIRE i template (verifica, rinomina, assegna owner, togli,
@@ -63,7 +64,7 @@ await pg.route("**/api/admin/**", async (route) => {
 });
 
 try {
-  await pg.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 
   // entriamo da superuser (sessione) → le due nuove sezioni compaiono
   await pg.waitForSelector('[data-testid="admin-create-user"]', { timeout: 20_000 });
@@ -164,7 +165,7 @@ try {
     if (url.includes("/api/admin/users-list")) return json({ ok: true, list: [] });
     return json({ ok: true });
   });
-  await pg2.goto("http://localhost:3000/admin", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg2.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg2.waitForSelector('[data-testid="claim-super-banner"]', { timeout: 20_000 });
   check(true, "un admin non-superuser vede il banner di attivazione");
   await pg2.locator('[data-testid="claim-super"]').click();

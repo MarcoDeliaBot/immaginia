@@ -3,6 +3,7 @@
 // unitari (tests/portfolio-reputation.test.ts): qui conta che la pagina mostri
 // la spiegazione e non inventi giudizi quando i dati mancano.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -135,7 +136,7 @@ await page.route("**/api/**", async (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/dev/reputazione-preview", {
+  await page.goto(`${BASE_URL}/dev/reputazione-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -243,7 +244,7 @@ try {
   await oddPage.route("**/api/**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({}) }),
   );
-  await oddPage.goto("http://localhost:3000/dev/reputazione-preview", {
+  await oddPage.goto(`${BASE_URL}/dev/reputazione-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

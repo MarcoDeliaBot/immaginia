@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // LIVELLI MAGICI — verifica offline del cuore dell'operazione: editor.replaceWithLayers.
 // removeBackground gira via CDN (bloccata in sandbox/CI), quindi qui NON premiamo
@@ -48,7 +49,7 @@ const newEditorPage = async (seenCoachKeys = []) => {
   await pg.route("**/api/admin/me**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
   return { ctx, pg };
 };
@@ -79,7 +80,7 @@ await page.route("**/api/admin/me**", (route) =>
   }),
 );
 
-await page.goto("http://localhost:3000/demo", {
+await page.goto(`${BASE_URL}/demo`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });

@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -15,7 +16,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 
 try {
-  const response = await page.goto("http://localhost:3000/roadmap", {
+  const response = await page.goto(`${BASE_URL}/roadmap`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -85,7 +86,7 @@ try {
     "i nuovi requisiti sono presenti",
   );
 
-  const sitemap = await page.goto("http://localhost:3000/sitemap.xml", {
+  const sitemap = await page.goto(`${BASE_URL}/sitemap.xml`, {
     waitUntil: "domcontentloaded",
   });
   check(

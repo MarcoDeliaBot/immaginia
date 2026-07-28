@@ -3,6 +3,7 @@
 // raggruppamento hanno i test unitari (tests/activity-view.test.ts): qui conta
 // che la pagina mostri i gruppi giusti e regga una risposta vuota.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -49,7 +50,7 @@ await page.route("**/api/activity**", (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/dev/attivita-preview", {
+  await page.goto(`${BASE_URL}/dev/attivita-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -117,7 +118,7 @@ try {
       body: JSON.stringify({ data: [] }),
     }),
   );
-  await vuota.goto("http://localhost:3000/dev/attivita-preview", {
+  await vuota.goto(`${BASE_URL}/dev/attivita-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -130,7 +131,7 @@ try {
   await rotta.route("**/api/activity**", (route) =>
     route.fulfill({ status: 500, contentType: "application/json", body: "{}" }),
   );
-  await rotta.goto("http://localhost:3000/dev/attivita-preview", {
+  await rotta.goto(`${BASE_URL}/dev/attivita-preview`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

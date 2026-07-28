@@ -3,6 +3,7 @@
 // (tests/connectors.test.ts): qui si verifica sul canvas VERO che il
 // connettore segua le forme quando si spostano.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -62,7 +63,7 @@ const canvasState = () =>
   });
 
 try {
-  await pg.goto("http://localhost:3000/demo", {
+  await pg.goto(`${BASE_URL}/demo`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // LINK + TESTO ALTERNATIVO su elemento (recupero ROADMAP: linkData c'era nel
 // formato, mancava la UI). Verifichiamo che i due campi del pannello proprietà
@@ -19,7 +20,7 @@ await pg.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"
 await pg.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: "{}" }));
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
   await pg.evaluate(() => {

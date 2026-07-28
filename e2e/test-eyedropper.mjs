@@ -1,6 +1,7 @@
 // PIPETTA — EyeDropper nativa + FALLBACK "pesca dal canvas" (Safari/Firefox).
 // Testato su /dev/color-preview (che passa un onPickFromCanvas mock = #3b82f6).
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -16,7 +17,7 @@ console.log("— EyeDropper nativa —");
     window.EyeDropper = class { open() { return Promise.resolve({ sRGBHex: "#22c55e" }); } };
   });
   const page = await ctx.newPage();
-  await page.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/dev/color-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="eyedropper-btn"]', { timeout: 30000 });
   await page.waitForFunction(() => /Preleva colore/.test(document.querySelector('[data-testid="eyedropper-btn"]')?.textContent || ""), { timeout: 8000 }).catch(() => {});
   check(true, "bottone pipetta presente (nativa)");
@@ -36,7 +37,7 @@ console.log("— senza nativa: fallback canvas —");
     try { Object.defineProperty(window, "EyeDropper", { get: () => undefined, configurable: true }); } catch {}
   });
   const page = await ctx.newPage();
-  await page.goto("http://localhost:3000/dev/color-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/dev/color-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="eyedropper-btn"]', { timeout: 30000 });
   await page.waitForFunction(() => /Preleva colore/.test(document.querySelector('[data-testid="eyedropper-btn"]')?.textContent || ""), { timeout: 8000 }).catch(() => {});
   check(true, "bottone pipetta presente ANCHE senza nativa (c'è il fallback)");

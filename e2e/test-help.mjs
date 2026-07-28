@@ -1,9 +1,10 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok=[],ko=[]; const check=(c,m)=>{(c?ok:ko).push(m);console.log(c?"  ✅":"  ❌",m);};
 const b = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, args: ["--no-sandbox"] });
 const p = await b.newPage({ viewport: { width: 1400, height: 950 } });
 await p.addInitScript(() => { try { localStorage.setItem("immaginia.lang","it"); } catch {} });
-await p.goto("http://localhost:3000/demo", { waitUntil:"domcontentloaded", timeout:60000 });
+await p.goto(`${BASE_URL}/demo`, { waitUntil:"domcontentloaded", timeout:60000 });
 await p.waitForSelector('[data-testid="help-fab"]', { timeout:45000 });
 check(((await p.getAttribute('[data-testid="help-fab"]', "aria-label")) || "").includes("Come funziona"), "FAB 'Come funziona' presente (icona con tooltip)");
 await p.click('[data-testid="help-fab"]');

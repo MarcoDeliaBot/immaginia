@@ -11,6 +11,7 @@
 // nell'elenco, quello che c'e' ma non gira da' la sensazione che una superficie
 // sia coperta mentre non lo e'. Da oggi gira dentro `test:e2e:social`.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -30,7 +31,7 @@ const DESIGNS = [
 console.log("— /esplora → /gallery (301) —");
 {
   const page = await ctx.newPage();
-  await page.goto("http://localhost:3000/esplora", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/esplora`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForURL(/\/gallery/, { timeout: 30000 });
   check(true, "il vecchio /esplora reindirizza alla galleria");
   await page.close();
@@ -42,7 +43,7 @@ console.log("— /gallery (con design) —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: DESIGNS, nextPage: null }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="design-grid"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check(await page.locator('[data-testid="public-design"]').count() === 3, "3 design nella galleria");
@@ -57,7 +58,7 @@ console.log("— /gallery (vuota) —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [], nextPage: null }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="feed-empty"]', { timeout: 30000 });
   check(true, "stato vuoto mostrato quando non ci sono design");
   await page.close();
@@ -72,7 +73,7 @@ console.log("— /u/marco (profilo) —");
       profile: { name: "Marco Delia", image: null, handle: "marco", bio: "Designer e founder di Immaginia.", country: "IT", website: "https://immaginia.com", publicEmail: "ciao@immaginia.com", links: ["https://instagram.com/immaginia"] },
       designs: DESIGNS.filter((d) => d.authorHandle === "marco"),
     }) }));
-  await page.goto("http://localhost:3000/u/marco", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/marco`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="profile-header"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   check((await page.textContent('[data-testid="profile-handle"]')).includes("@marco"), "mostra @marco");
@@ -91,7 +92,7 @@ console.log("— /u/ghost (404) —");
   const page = await ctx.newPage();
   await page.route("**/api/social/profile/**", (r) =>
     r.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ error: "not-found" }) }));
-  await page.goto("http://localhost:3000/u/ghost", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ghost`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="profile-notfound"]', { timeout: 30000 });
   check(true, "profilo inesistente → stato 'non trovato'");
   await page.close();
@@ -107,7 +108,7 @@ console.log("— Dashboard preview: Pubblica nel profilo —");
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, published: true, handle: "marco" }) });
   });
 
-  await page.goto("http://localhost:3000/dev/dashboard-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="project-card"]', { timeout: 30000 });
   await page.waitForTimeout(500);
 

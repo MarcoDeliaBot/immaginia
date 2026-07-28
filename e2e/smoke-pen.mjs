@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PENNA BÉZIER (A4) — la prova che lo strumento FA qualcosa.
@@ -67,7 +68,7 @@ const cliccaSulFoglio = async (x, y) => {
 };
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
   // ── 1 · lo strumento dev'essere RAGGIUNGIBILE ──

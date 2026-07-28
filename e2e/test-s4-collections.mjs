@@ -1,5 +1,6 @@
 // SOCIAL S4 — raccolte: Salva su /d/<id> + tab Salvati in /gallery.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -43,7 +44,7 @@ console.log("— /d/<id>: salva nelle raccolte —");
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ collections: cols }) });
   });
 
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="save-btn"]', { timeout: 30000 });
   await page.waitForTimeout(500);
 
@@ -102,7 +103,7 @@ console.log("— /gallery: tab Salvati —");
   const exploreReady = page.waitForResponse((response) =>
     new URL(response.url()).pathname === "/api/social/explore",
   );
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tab-salvati"]', { timeout: 30000 });
   await exploreReady;
   await page.click('[data-testid="tab-salvati"]');
@@ -131,7 +132,7 @@ console.log("— Salvati sloggato —");
   const exploreReady = page.waitForResponse((response) =>
     new URL(response.url()).pathname === "/api/social/explore",
   );
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tab-salvati"]', { timeout: 30000 });
   await exploreReady;
   await page.click('[data-testid="tab-salvati"]');

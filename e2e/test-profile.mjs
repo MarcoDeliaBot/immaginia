@@ -1,5 +1,6 @@
 // Profilo account (Marco): nome+cognome, "per cosa usi Immaginia", avatar.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import { writeFileSync } from "node:fs";
 
 const ok = [];
@@ -45,7 +46,7 @@ await page.route("**/api/users/me**", (r) => {
 });
 
 console.log("— profilo /account —");
-await page.goto("http://localhost:3000/account", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/account`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector('[data-testid="profile-first"]', { timeout: 30000 });
 await page.waitForFunction(() => (document.querySelector('[data-testid="profile-first"]')).value.length > 0, null, { timeout: 15000 }).catch(() => {});
 

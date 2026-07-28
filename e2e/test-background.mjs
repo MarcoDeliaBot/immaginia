@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // Pannello SFONDI ([A5], 22/7): dalla barra «Sfondi» si dà alla pagina un
 // colore, un gradiente o una FOTO come sfondo. Scheda Colori (tinta + gradienti
@@ -43,7 +44,7 @@ await pg.route("**/api/images**", (route) => {
 });
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
   check(await pg.evaluate(() => Boolean(window.__ed.getWorkspace())), "la pagina (workspace) esiste");
 

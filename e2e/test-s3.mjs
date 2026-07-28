@@ -1,5 +1,6 @@
 // SOCIAL S3 — /d/<id> dettaglio + "Usa come modello" + card cliccabili.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -21,7 +22,7 @@ console.log("— /d/<id>: dettaglio, like, usa come modello —");
   await page.route("**/api/projects/newproj**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: { id: "newproj", name: "Locandina concerto", json: "", width: 800, height: 1000, userId: "u1", thumbnailUrl: null, isTemplate: null, createdAt: "2026-07-20T10:00:00Z", updatedAt: "2026-07-20T10:00:00Z" } }) }));
   await page.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ user: { id: "u1", name: "Marco", email: "m@x.com" }, expires: "2027-01-01T00:00:00Z" }) }));
 
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="use-template"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check(/Locandina concerto/.test(await page.textContent('[data-testid="design-title"]')), "mostra il titolo");
@@ -47,7 +48,7 @@ console.log("— usa come modello sloggato → accedi —");
   const page = await ctx.newPage();
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design }) }));
   await page.route("**/api/social/use/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="use-template"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   await page.click('[data-testid="use-template"]');
@@ -62,7 +63,7 @@ console.log("— card galleria → /d/<id> —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [design], nextPage: null }) }));
   await page.route("**/api/social/feed/following**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "x" }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="design-open"]', { timeout: 30000 });
   const href = await page.locator('[data-testid="design-open"]').first().getAttribute("href");
   check(href === "/d/d1", `la card apre il dettaglio (${href})`);
@@ -74,7 +75,7 @@ console.log("— design 404 —");
 {
   const page = await ctx.newPage();
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 404, contentType: "application/json", body: JSON.stringify({ error: "not-found" }) }));
-  await page.goto("http://localhost:3000/d/ghost", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/ghost`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="design-notfound"]', { timeout: 30000 });
   check(true, "design inesistente → 'Design non trovato'");
   await page.close();

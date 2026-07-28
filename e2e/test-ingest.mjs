@@ -1,3 +1,4 @@
+import { BASE_URL } from "./e2e-base.mjs";
 // FABBRICA TEMPLATE — POST /api/templates/ingest (A11 della lista).
 // Qui verifichiamo i percorsi PRE-DB (autenticazione + validazione), che sono
 // la superficie esposta a n8n. Il percorso di successo scrive nel database:
@@ -14,7 +15,7 @@ const check = (c, m) => {
   if (!c) failures.push(m);
 };
 
-const BASE = "http://localhost:3000/api/templates/ingest";
+const BASE = `${BASE_URL}/api/templates/ingest`;
 const KEY = "chiave-test-ingest";
 const good = {
   name: "Template di prova",

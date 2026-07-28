@@ -1,5 +1,6 @@
 // SOCIAL S2 — AMICIZIA: bottone 4 stati, contatore amici, inbox richieste.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -22,7 +23,7 @@ console.log("— invia richiesta —");
     calls.push(r.request().method());
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, friendStatus: "pending_out" }) });
   });
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="friend-btn"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   check(/7/.test(await page.textContent('[data-testid="friend-count"]')), "mostra 7 amici");
@@ -42,7 +43,7 @@ console.log("— accetta (pending_in) —");
   const calls = [];
   await page.route("**/api/social/profile/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: prof({ friendStatus: "pending_in" }) }));
   await page.route("**/api/social/friend/**", (r) => { calls.push(r.request().method()); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, friendStatus: "friends" }) }); });
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="friend-btn"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   const fb = page.locator('[data-testid="friend-btn"]');
@@ -61,7 +62,7 @@ console.log("— rimuovi amico —");
   const calls = [];
   await page.route("**/api/social/profile/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: prof({ friendStatus: "friends" }) }));
   await page.route("**/api/social/friend/**", (r) => { calls.push(r.request().method()); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, friendStatus: "none" }) }); });
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="friend-btn"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   const fb = page.locator('[data-testid="friend-btn"]');
@@ -81,7 +82,7 @@ console.log("— inbox richieste (proprio profilo) —");
   // registrare il generico PRIMA e lo specifico DOPO (in Playwright vince l'ultimo)
   await page.route("**/api/social/friend/**", (r) => { calls.push(r.request().url() + ":" + r.request().method()); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, friendStatus: "friends" }) }); });
   await page.route("**/api/social/friend/requests**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ requests: [{ id: "f1", name: "Bea", handle: "bea", image: null }, { id: "f2", name: "Cip", handle: "cip", image: null }] }) }));
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="friend-requests"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   check(await page.locator('[data-testid="friend-btn"]').count() === 0, "sul proprio profilo il bottone amicizia è nascosto");

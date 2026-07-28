@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // SOTTOTITOLI TEMPORIZZATI (25/7): traccia sul montaggio intero, import/export
 // SRT e VTT, controlli di leggibilità, burn-in. Le regole di lettura/scrittura
@@ -59,7 +60,7 @@ const downloads = [];
 pg.on("download", (d) => downloads.push(d));
 
 try {
-  await pg.goto("http://localhost:3000/video", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/video`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForSelector('[data-testid="video-root"][data-hydrated="true"]', { timeout: 30_000 });
   await pg.waitForSelector('[data-testid="subs-panel"]', { timeout: 20_000 });
   check(true, "il pannello sottotitoli è presente nello Studio Video");

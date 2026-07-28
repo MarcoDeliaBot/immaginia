@@ -1,5 +1,6 @@
 // SOCIAL S4 — hashtag: chip su /d/<id>, editor dell'autore, ricerca per tag in /gallery.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -25,7 +26,7 @@ console.log("— /d/<id>: editor tag (autore) —");
   await page.route("**/api/social/comments/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ comments: [] }) }));
   await page.route("**/api/social/collections**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ collections: [] }) }));
 
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tags-section"]', { timeout: 30000 });
   await page.waitForTimeout(400);
 
@@ -56,7 +57,7 @@ console.log("— /d/<id>: tag di altri (sola lettura) —");
   await page.route("**/api/social/design/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ design }) }));
   await page.route("**/api/social/comments/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ comments: [] }) }));
   await page.route("**/api/social/collections**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "x" }) }));
-  await page.goto("http://localhost:3000/d/d1", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/d/d1`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tags-section"]', { timeout: 30000 });
   await page.waitForTimeout(300);
   check((await page.locator('[data-testid="tag-chip"]').count()) === 2, "2 chip mostrati");
@@ -72,7 +73,7 @@ console.log("— /gallery?tag= —");
   const page = await ctx.newPage();
   const calls = [];
   await page.route("**/api/social/explore**", (r) => { calls.push(r.request().url()); return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [{ ...base }], nextPage: null }) }); });
-  await page.goto("http://localhost:3000/gallery?tag=concerto", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery?tag=concerto`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="tag-filter"]', { timeout: 30000 });
   await page.waitForTimeout(500);
   check(/#concerto/.test(await page.textContent('[data-testid="tag-filter"]')), "pill '#concerto' presente");

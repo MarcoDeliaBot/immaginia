@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TIMBRO CLONE — la prova che nessun test faceva, e che sarebbe servita.
@@ -64,7 +65,7 @@ await pg.route("**/api/admin/me**", (r) =>
 );
 
 try {
-  await pg.goto("http://localhost:3000/demo", {
+  await pg.goto(`${BASE_URL}/demo`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

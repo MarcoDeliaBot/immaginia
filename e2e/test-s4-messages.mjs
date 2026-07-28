@@ -1,6 +1,7 @@
 // SOCIAL S4 — messaggi privati tra amici: /messages (thread, chat, invio,
 // non-amici, sloggato) + bottone Messaggio sul profilo amico.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -37,7 +38,7 @@ console.log("— /messages: thread + chat + invio —");
   });
   await page.route("**/api/social/messages/threads**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ threads }) }));
 
-  await page.goto("http://localhost:3000/messages", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/messages`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="thread-item"]', { timeout: 30000 });
 
   check((await page.locator('[data-testid="thread-item"]').count()) === 2, "2 conversazioni in lista");
@@ -67,7 +68,7 @@ console.log("— ?to= e non-amici —");
   const page = await ctx.newPage();
   await page.route("**/api/social/messages/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ friend: false, other: { name: "Tizio", handle: "tizio", image: null }, messages: [] }) }));
   await page.route("**/api/social/messages/threads**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ threads: [] }) }));
-  await page.goto("http://localhost:3000/messages?to=tizio", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/messages?to=tizio`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="msg-notfriends"]', { timeout: 30000 });
   check(/solo tra amici/.test(await page.textContent('[data-testid="msg-notfriends"]')), "non-amici → avviso 'solo tra amici'");
   check(await page.locator('[data-testid="msg-send"]').isDisabled(), "composer disabilitato coi non-amici");
@@ -79,7 +80,7 @@ console.log("— sloggato —");
 {
   const page = await ctx.newPage();
   await page.route("**/api/social/messages/**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
-  await page.goto("http://localhost:3000/messages", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/messages`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="msg-needlogin"]', { timeout: 30000 });
   check(true, "401 → invito ad accedere");
   await page.close();
@@ -97,7 +98,7 @@ console.log("— profilo amico → Messaggio —");
   await page.route("**/api/social/messages/**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(adaThread) }));
   await page.route("**/api/social/messages/threads**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ threads: [] }) }));
 
-  await page.goto("http://localhost:3000/u/ada", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/u/ada`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="msg-btn"]', { timeout: 30000 });
   check(/Messaggio/.test(await page.textContent('[data-testid="msg-btn"]')), "sul profilo amico c'è 'Messaggio'");
   await page.click('[data-testid="msg-btn"]');

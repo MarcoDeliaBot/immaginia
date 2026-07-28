@@ -2,6 +2,7 @@
 // decisione umana e diagnostica del limitatore. Le API sono mockate: il test
 // verifica il comportamento del pannello, non il database.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 import { apriBlocco } from "./admin-blocchi.mjs";
 
@@ -107,7 +108,7 @@ await page.route("**/api/admin/**", async (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/admin", {
+  await page.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -216,7 +217,7 @@ try {
     if (url.pathname.endsWith("/stats")) return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
     return json({ ok: true, data: [] });
   });
-  await sessionPage.goto("http://localhost:3000/admin", {
+  await sessionPage.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -256,7 +257,7 @@ try {
     if (url.pathname.endsWith("/stats")) return json({ ok: true, users: 1, projects: 1, feedback: 0, activity: 0 });
     return json({ ok: true, data: [] });
   });
-  await bootPage.goto("http://localhost:3000/admin", {
+  await bootPage.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

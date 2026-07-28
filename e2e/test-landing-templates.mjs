@@ -1,4 +1,5 @@
 import path from "node:path";
+import { BASE_URL } from "./e2e-base.mjs";
 import { chromium } from "playwright";
 
 const failures = [];
@@ -14,7 +15,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-const response = await page.goto("http://localhost:3000/it_it", {
+const response = await page.goto(`${BASE_URL}/it_it`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
@@ -90,7 +91,7 @@ for (const locale of [
   ["pt_pt", "pt-PT", "Cria designs"],
   ["ru_ru", "ru-RU", "Создавайте"],
 ]) {
-  await page.goto(`http://localhost:3000/${locale[0]}`, {
+  await page.goto(`${BASE_URL}/${locale[0]}`, {
     waitUntil: "domcontentloaded",
   });
   // 25/7: la lingua ora è dichiarata anche su <html> (prima era solo
@@ -108,7 +109,7 @@ for (const locale of [
 const localePage = await browser.newPage({
   extraHTTPHeaders: { "Accept-Language": "pt-PT,pt;q=0.9,en;q=0.8" },
 });
-await localePage.goto("http://localhost:3000/", {
+await localePage.goto(`${BASE_URL}/`, {
   waitUntil: "domcontentloaded",
 });
 check(

@@ -5,6 +5,7 @@
 // 3) menu tasto destro con 4 opzioni ordine livelli + "Mostra livelli"
 // 4) scorciatoie: Ctrl+[ (indietro), Alt+1 (livelli)
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
@@ -14,7 +15,7 @@ const page = await browser.newPage({ viewport: { width: 1500, height: 1000 } });
 page.on("console", (m) => { if (m.type() === "error") console.log("   [console.error]", m.text().slice(0, 160)); });
 await page.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
 
-await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForFunction(() => !!window.__ed, { timeout: 45000 });
 await page.waitForTimeout(900);
 

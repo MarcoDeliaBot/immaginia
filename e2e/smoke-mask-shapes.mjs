@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MASCHERE PRONTE (voce C1) — la prova che lo strumento FA qualcosa.
@@ -49,7 +50,7 @@ await pg.route("**/api/admin/me**", (r) =>
 );
 
 try {
-  await pg.goto("http://localhost:3000/demo", {
+  await pg.goto(`${BASE_URL}/demo`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

@@ -22,8 +22,9 @@
 //    trascina. Si verifica che a riposo la classe NON ci sia.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
-const BASE = process.env.BASE_URL || process.env.E2E_BASE_URL || "http://localhost:3000";
+const BASE = process.env.BASE_URL || process.env.E2E_BASE_URL || `${BASE_URL}`;
 const fallite = [];
 const check = (c, m) => {
   console.log(c ? "  OK" : "  FAIL", m);

@@ -2,6 +2,7 @@
 // Qui si verifica che esista, che racconti la versione corrente, e che sia
 // raggiungibile da chi naviga il sito senza sapere l'indirizzo a memoria.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -16,7 +17,7 @@ const browser = await chromium.launch({
 const page = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
 
 try {
-  await page.goto("http://localhost:3000/changelog", {
+  await page.goto(`${BASE_URL}/changelog`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -54,7 +55,7 @@ try {
   );
 
   // ── 6. Ci si arriva senza sapere l'indirizzo ──
-  await page.goto("http://localhost:3000/roadmap", {
+  await page.goto(`${BASE_URL}/roadmap`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -63,7 +64,7 @@ try {
     "dalla roadmap si arriva al changelog",
   );
 
-  await page.goto("http://localhost:3000/it_it", {
+  await page.goto(`${BASE_URL}/it_it`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -73,7 +74,7 @@ try {
   );
 
   // ── 7. Testi leggibili ──
-  await page.goto("http://localhost:3000/changelog", {
+  await page.goto(`${BASE_URL}/changelog`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });

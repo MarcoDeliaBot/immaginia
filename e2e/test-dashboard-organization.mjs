@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -13,7 +14,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-const url = "http://localhost:3000/dev/dashboard-preview";
+const url = `${BASE_URL}/dev/dashboard-preview`;
 // ─────────────────────────────────────────────────────────────────────────────
 // RIPORTARE LA PAGINA ALLO STATO INIZIALE (28/7, punto 1j della coda).
 //

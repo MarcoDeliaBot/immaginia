@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const failures = [];
 let total = 0;
@@ -32,7 +33,7 @@ await page.route("**/api/feedback", async (route) => {
   });
 });
 
-await page.goto("http://localhost:3000/dev/error-preview", {
+await page.goto(`${BASE_URL}/dev/error-preview`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
@@ -64,7 +65,7 @@ await page.click('[data-testid="app-error-retry"]');
 await page.waitForSelector('[data-testid="trigger-app-error"]');
 check(true, "Riprova rimonta correttamente la pagina senza reload forzato");
 
-await page.goto("http://localhost:3000/dev/error-preview?chunk=1", {
+await page.goto(`${BASE_URL}/dev/error-preview?chunk=1`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });

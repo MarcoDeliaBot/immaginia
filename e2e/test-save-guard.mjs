@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // AVVISO DI USCITA INTELLIGENTE (21/7, segnalazione Marco): il browser
 // mostrava "le modifiche potrebbero non essere salvate" a OGNI ricarica,
@@ -44,7 +45,7 @@ await page.route("**/api/projects/**", (r) => {
   return r.fallback();
 });
 
-await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 await page.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
 const probe = () =>

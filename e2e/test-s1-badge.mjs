@@ -1,6 +1,7 @@
 // SOCIAL S1 (rifinitura) — badge "Pubblico" sulle card + menu contestuale
 // (Pubblica se privato, Ritira se pubblico). Testato su /dev/dashboard-preview.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -9,7 +10,7 @@ const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 } }
 await ctx.addInitScript(() => { try { localStorage.setItem("immaginia.lang", "it"); } catch {} });
 const page = await ctx.newPage();
 
-await page.goto("http://localhost:3000/dev/dashboard-preview", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector('[data-testid="project-card"]', { timeout: 30000 });
 // attende che il dizionario italiano sia caricato (il badge passa da
 // "Public" fallback → "Pubblico"): così i controlli sul testo sono stabili.

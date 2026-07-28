@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // LEVA 1 SEO — pagine /modelli: indice (categorie + ricerca), pagina categoria,
 // pagina template (con CTA "Modifica gratis") + sitemap/robots + JSON-LD.
@@ -17,7 +18,7 @@ await pg.route("**/api/auth/session**", (r) => r.fulfill({ status: 200, contentT
 
 try {
   // ── INDICE /modelli ──
-  await pg.goto("http://localhost:3000/modelli", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/modelli`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForSelector('[data-testid="cat-grid"]', { timeout: 30_000 });
   check(true, "l'indice /modelli si apre");
   check((await pg.locator('[data-testid="cat-grid"] a').count()) >= 2, "mostra almeno 2 categorie");
@@ -62,12 +63,12 @@ try {
   check(true, "da ospite «Modifica gratis» porta alla registrazione");
 
   // ── SITEMAP + ROBOTS ──
-  const sm = await pg.goto("http://localhost:3000/sitemap.xml", { waitUntil: "domcontentloaded" });
+  const sm = await pg.goto(`${BASE_URL}/sitemap.xml`, { waitUntil: "domcontentloaded" });
   const smText = await sm.text();
   check(sm.status() === 200 && smText.includes("/modelli"), "sitemap.xml include le pagine /modelli");
   check(smText.includes("<urlset"), "sitemap.xml è un urlset XML valido");
 
-  const rb = await pg.goto("http://localhost:3000/robots.txt", { waitUntil: "domcontentloaded" });
+  const rb = await pg.goto(`${BASE_URL}/robots.txt`, { waitUntil: "domcontentloaded" });
   const rbText = await rb.text();
   check(rb.status() === 200 && /Sitemap:/i.test(rbText), "robots.txt indica la Sitemap");
   check(/Disallow:\s*\/admin/i.test(rbText), "robots.txt esclude /admin");

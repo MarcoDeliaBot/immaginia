@@ -9,6 +9,7 @@
 // invece di rifarne la firma a mano: un test che reimplementa la firma
 // verificherebbe la propria copia, non il codice vero.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -35,7 +36,7 @@ const sessione = (page, user) =>
 // Token veri, firmati dal server.
 const tokenPage = await ctx.newPage();
 const tokenDi = async (query) => {
-  const res = await tokenPage.goto(`http://localhost:3000/dev/invito-token?${query}`, {
+  const res = await tokenPage.goto(`${BASE_URL}/dev/invito-token?${query}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
@@ -52,7 +53,7 @@ try {
   {
     const page = await ctx.newPage();
     await sessione(page, null);
-    await page.goto(`http://localhost:3000/invito/${encodeURIComponent(scaduto)}`, {
+    await page.goto(`${BASE_URL}/invito/${encodeURIComponent(scaduto)}`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -73,7 +74,7 @@ try {
     await sessione(page, null);
     // Si cambia una lettera del payload: la firma non torna più.
     const rotto = `${valido.slice(0, 10)}X${valido.slice(11)}`;
-    await page.goto(`http://localhost:3000/invito/${encodeURIComponent(rotto)}`, {
+    await page.goto(`${BASE_URL}/invito/${encodeURIComponent(rotto)}`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -94,7 +95,7 @@ try {
   {
     const page = await ctx.newPage();
     await sessione(page, null);
-    await page.goto(`http://localhost:3000/invito/${encodeURIComponent(valido)}`, {
+    await page.goto(`${BASE_URL}/invito/${encodeURIComponent(valido)}`, {
       waitUntil: "domcontentloaded",
       timeout: 60_000,
     });
@@ -129,7 +130,7 @@ try {
   {
     const page = await ctx.newPage();
     await page.goto(
-      "http://localhost:3000/dev/invito-preview?sessionEmail=altro%40example.com&invitoEmail=bea%40example.com",
+      `${BASE_URL}/dev/invito-preview?sessionEmail=altro%40example.com&invitoEmail=bea%40example.com`,
       { waitUntil: "domcontentloaded", timeout: 60_000 },
     );
     await page.waitForSelector('[data-testid="invito-altra-email"]', { timeout: 30_000 });
@@ -161,7 +162,7 @@ try {
       r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [] }) }),
     );
     await page.goto(
-      `http://localhost:3000/dev/invito-preview?sessionEmail=bea%40example.com&invitoEmail=bea%40example.com&token=${encodeURIComponent(valido)}`,
+      `${BASE_URL}/dev/invito-preview?sessionEmail=bea%40example.com&invitoEmail=bea%40example.com&token=${encodeURIComponent(valido)}`,
       { waitUntil: "domcontentloaded", timeout: 60_000 },
     );
     await page.waitForSelector('[data-testid="invito-accetta"]', { timeout: 30_000 });

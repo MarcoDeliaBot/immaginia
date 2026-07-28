@@ -6,6 +6,7 @@
 // lo vedesse: era fuori da ogni suite. Ora ci sta dentro, e chiede il valore
 // vero.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -26,7 +27,7 @@ console.log("— tab, sort, seguiti(401) —");
   });
   await page.route("**/api/social/feed/following**", (r) => r.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ error: "Unauthorized" }) }));
 
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="gallery-tabs"]', { timeout: 30000 });
   await page.waitForTimeout(500);
   check(await page.locator('[data-testid="tab-esplora"]').count() === 1 && await page.locator('[data-testid="tab-seguiti"]').count() === 1 && await page.locator('[data-testid="tab-scopri"]').count() === 1, "3 tab: Esplora, Seguiti, Scopri");
@@ -51,7 +52,7 @@ console.log("— seguiti con design —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [design("x", 1)], nextPage: null }) }));
   await page.route("**/api/social/feed/following**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [design("f1", 2), design("f2", 4), design("f3", 6)], nextPage: null }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="gallery-tabs"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   await page.click('[data-testid="tab-seguiti"]');
@@ -66,7 +67,7 @@ console.log("— seguiti vuoto —");
   const page = await ctx.newPage();
   await page.route("**/api/social/explore**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [design("x", 1)], nextPage: null }) }));
   await page.route("**/api/social/feed/following**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ data: [], nextPage: null }) }));
-  await page.goto("http://localhost:3000/gallery", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/gallery`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="gallery-tabs"]', { timeout: 30000 });
   await page.waitForTimeout(400);
   await page.click('[data-testid="tab-seguiti"]');

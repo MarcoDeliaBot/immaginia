@@ -1,5 +1,6 @@
 // Social S1b: menu "Condividi" nell'editor con Pubblica/Ritira.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -26,7 +27,7 @@ console.log("— /editor/<id>: Condividi → Pubblica —");
     return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, published: true, handle: "marco" }) });
   });
 
-  await page.goto("http://localhost:3000/editor/test123", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/editor/test123`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="navbar-share"]', { timeout: 45000 });
   await page.waitForTimeout(600);
   await page.click('[data-testid="navbar-share"]');
@@ -44,7 +45,7 @@ console.log("— /editor/<id>: Condividi → Pubblica —");
 console.log("— /demo: solo Copia link (no Pubblica) —");
 {
   const page = await ctx.newPage();
-  await page.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60000 });
+  await page.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60000 });
   await page.waitForSelector('[data-testid="navbar-share"]', { timeout: 45000 });
   await page.waitForTimeout(600);
   await page.click('[data-testid="navbar-share"]');

@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 import { jsPDF } from "jspdf";
 
 const failures = [];
@@ -59,7 +60,7 @@ await page.route("**/api/admin/me**", (route) =>
   }),
 );
 
-await page.goto("http://localhost:3000/demo", {
+await page.goto(`${BASE_URL}/demo`, {
   waitUntil: "domcontentloaded",
   timeout: 60_000,
 });
@@ -68,10 +69,10 @@ await page.waitForFunction(() => Boolean(window.__ed), undefined, {
 });
 
 const worker = await page.request.get(
-  "http://localhost:3000/pdfjs/pdf.worker.min.mjs",
+  `${BASE_URL}/pdfjs/pdf.worker.min.mjs`,
 );
 const library = await page.request.get(
-  "http://localhost:3000/pdfjs/pdf.min.mjs",
+  `${BASE_URL}/pdfjs/pdf.min.mjs`,
 );
 check(library.ok(), "la libreria PDF è servita dal dominio Immaginia");
 check(

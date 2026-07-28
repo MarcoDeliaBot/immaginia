@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 // PANNELLO POSIZIONE/LIVELLI migliorato (richiesta Marco 22/7, screenshot Canva):
 // anteprime del contenuto, gruppi con sottogruppi espandibili, tab
@@ -22,7 +23,7 @@ await pg.route("**/api/subscriptions/**", (r) => r.fulfill({ status: 200, conten
 await pg.route("**/api/admin/me**", (r) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }));
 
 try {
-  await pg.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed && window.__fabric), undefined, { timeout: 45_000 });
 
   // aggiungi: un testo + un rettangolo che lo tocca + un gruppo lontano

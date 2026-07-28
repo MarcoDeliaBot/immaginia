@@ -13,6 +13,7 @@
 // distinguono un editor da una demo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -20,7 +21,7 @@ const pass = (m) => { ok.push(m); console.log("  ✅", m); };
 const fail = (m) => { ko.push(m); console.log("  ❌", m); };
 const check = (c, m) => (c ? pass(m) : fail(m));
 
-const BASE = process.env.E2E_BASE_URL || "http://localhost:3000";
+const BASE = process.env.E2E_BASE_URL || `${BASE_URL}`;
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox"],

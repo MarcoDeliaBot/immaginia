@@ -1,6 +1,7 @@
 // Sidebar dashboard (Marco): barra APRIBILE con scelta ricordata, niente
 // Billing, supporto in fondo, voce Impostazioni account + pagina /account.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
 const ko = [];
@@ -42,7 +43,7 @@ await page.route("**/api/images**", (r) =>
 // laterale non c'è. È la stessa anteprima che usano test-cockpit e
 // test-card-actions, e monta la `<Sidebar />` vera, non una copia.
 console.log("— A) sidebar dashboard: apribile, e la scelta si ricorda —");
-await page.goto("http://localhost:3000/dev/dashboard-preview", { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE_URL}/dev/dashboard-preview`, { waitUntil: "domcontentloaded" });
 await page.waitForSelector("aside[data-expanded]", { timeout: 30000 });
 await page.waitForFunction(
   () => document.querySelector('aside[data-expanded="1"]'),
@@ -143,7 +144,7 @@ await page.screenshot({ path: "e2e/out-sidebar-final.png" });
 
 console.log("— B) pagina /account —");
 // vado diretto su /account (prima compilazione dev può essere lenta)
-await page.goto("http://localhost:3000/account", { waitUntil: "domcontentloaded", timeout: 60000 });
+await page.goto(`${BASE_URL}/account`, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForSelector("main h1", { timeout: 30000 });
 await page.waitForFunction(() => document.querySelector("main")?.textContent?.includes("@"), null, { timeout: 20000 }).catch(() => {});
 await page.waitForTimeout(500);

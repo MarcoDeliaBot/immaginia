@@ -12,6 +12,7 @@
 // anche il caso in cui la SCRITTURA riesce ma la RILETTURA no — il vero
 // scenario che era sfuggito.
 import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
 
 import { apriBlocco } from "./admin-blocchi.mjs";
 
@@ -174,7 +175,7 @@ await page.route("**/api/admin/**", async (route) => {
 });
 
 try {
-  await page.goto("http://localhost:3000/admin", {
+  await page.goto(`${BASE_URL}/admin`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
