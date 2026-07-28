@@ -362,6 +362,35 @@ qui**. Non l'ho nascosta sotto il verde del ritentativo: è in coda come 1j,
 accanto a 1i. Un gate che diventa rosso a caso insegna a non leggere il rosso,
 ed è esattamente il modo in cui un difetto vero passa inosservato.
 
+### 3-ter · 28/7 — ho misurato l'hero, e la mia diagnosi era sbagliata
+
+Marco ha chiesto esempi grafici di cosa comportano le sue due decisioni. Invece
+di disegnarli ho applicato i tagli alla pagina vera e ho misurato dove finisce
+l'altezza (`e2e/` temporaneo, a 1440px):
+
+| variante | hero | card di creazione | anteprima |
+|---|---|---|---|
+| com'e' adesso | **405px** | 164px | 182px |
+| senza i suggerimenti sotto i tre percorsi | **391px** | 123px | 182px |
+| senza i sette formati rapidi | **391px** | 164px | 182px |
+| «riprendi» da sola, anteprima a 97px | **336px** | — | 97px |
+
+Avevo scritto che 320px e card a 100px erano incompatibili fra loro. **Non e'
+quello il conflitto.** Schiacciare le tre card di creazione fa scendere l'hero
+di **quattordici pixel**: la riga e' alta quanto la scheda «riprendi», che non
+si accorcia insieme a loro — infatti nella variante senza suggerimenti resta
+solo spazio bianco in fondo alla colonna destra.
+
+Il pavimento vero e' 336px, e ci si arriva rimpicciolendo **l'anteprima del
+progetto che stai riprendendo** da 182 a 127px. Sotto, comanda la colonna del
+testo accanto. Quindi lo scambio da mettergli davanti e' un altro: hero piu'
+bassa contro anteprima piu' piccola — cioe' contro la cosa che quella scheda
+esiste per mostrare.
+
+Vale come promemoria: una misura presa vale piu' di un ragionamento
+sull'architettura, anche quando il ragionamento sembra solido. Era solido, ed
+era sbagliato.
+
 ### 4 · Una decisione mia ribaltata, e va scritto
 
 «Progetti non completati» compare **anche quando è tutto sano**. L'avevo

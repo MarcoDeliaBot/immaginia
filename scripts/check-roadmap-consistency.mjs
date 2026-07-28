@@ -631,7 +631,7 @@ check(
 // genere di riga che si perde fra una release e l'altra, lasciando credere che
 // il lavoro sia chiuso quando non lo e'.
 check(
-  roadmap.includes("Altezza della hero: 419px contro i 320 chiesti") &&
+  roadmap.includes("Altezza della hero: 405px misurati contro i 320 chiesti") &&
     roadmap.includes("Diff pixel automatico") &&
     roadmap.includes("mai stata verificata con gli occhi") &&
     roadmap.includes("Le tre spunte"),
