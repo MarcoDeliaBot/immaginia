@@ -538,7 +538,14 @@ if (!existsSync(manifestPath)) {
     //
     // 1_399_200 lascia ~120 byte: assorbe il rumore e sta sotto le quattro
     // chiavi di traduzione. La quinta si ferma qui, ed e' voluto.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_200, " B");
+    // 29/7 — SCENDE, e per la ragione giusta (voce 2g). Gli export (PNG, JPG,
+    // WebP, SVG, PDF, PPTX) sono passati a caricamento differito
+    // (`editor-export-bridge.ts`): sette modi di produrre un FILE, nessuno dei
+    // quali serve per aprire un progetto e spostare un testo. Misurato:
+    // 1 399 079 -> 1 395 833 B, cioe' 3246 byte tolti a TUTTI per darli solo a
+    // chi esporta davvero. Il tetto scende con loro, altrimenti lo spazio
+    // liberato verrebbe riempito in silenzio dalla prossima cosa.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_396_000, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

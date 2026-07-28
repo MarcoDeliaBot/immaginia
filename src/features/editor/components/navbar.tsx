@@ -649,7 +649,15 @@ export const Navbar = ({
               )}
             </DropdownMenuContent>
           </DropdownMenu>
-          <DropdownMenu modal={false}>
+          {/* Il modulo di export si carica APRENDO il menu, non cliccando il
+              formato (29/7, voce 2g): mentre l'utente legge le sei voci il
+              codice arriva, e il clic resta immediato come prima. */}
+          <DropdownMenu
+            modal={false}
+            onOpenChange={(aperto) => {
+              if (aperto) editor?.preparaExport?.();
+            }}
+          >
             <DropdownMenuTrigger asChild>
               <Button
                 data-onboarding="export"
@@ -699,8 +707,13 @@ export const Navbar = ({
                 title={t("navbar.download.webp")}
                 badge={{ label: t("navbar.download.freeHere"), tone: "free" }}
                 description={t("navbar.download.webp.desc")}
-                onClick={() => {
-                  if (!editor?.saveWebp(name)) {
+                onClick={async () => {
+                  // `await` anche quando la risposta e' gia' pronta: al primo
+                  // clic il modulo di export deve ancora arrivare (voce 2g).
+                  // Senza, si leggerebbe una Promise — sempre vera — e il
+                  // messaggio «il tuo browser non sa fare WebP» non uscirebbe
+                  // mai. Il difetto silenzioso, non quello che si vede.
+                  if (!(await editor?.saveWebp(name))) {
                     toast.error(t("navbar.download.webp.unsupported"));
                   }
                 }}

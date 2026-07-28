@@ -93,7 +93,7 @@ import {
   distributeObjects as distributeObjectsUtil,
   type AlignDir,
 } from "@/features/editor/utils/align-distribute";
-import { createExporters } from "@/features/editor/utils/editor-exporters";
+import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
 import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
 import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
@@ -382,7 +382,7 @@ const buildEditor = ({
   // elencare ogni funzione due volte (qui e nell'Editor). Aggiungere un formato
   // — il WebP del 26/7 — costava due righe di sola impalcatura in un file col
   // tetto: così ne costa zero, e il tetto scende invece di salire.
-  const exporters = createExporters({
+  const exporters = createExportBridge({
     canvas,
     getWorkspace,
     autoZoom,

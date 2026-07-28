@@ -1,0 +1,90 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// GLI EXPORT, CARICATI A RICHIESTA (29/7 — voce 2g).
+//
+// ── PERCHÉ ──
+// PNG, JPG, WebP, SVG, PDF e PPTX sono sette modi di produrre un FILE. Nessuno
+// serve per aprire un progetto, spostare un testo, cambiare un colore. Eppure
+// il loro codice — compresa la costruzione del PDF e del PPTX — viaggiava nel
+// caricamento iniziale dell'editor, cioè lo scaricava anche chi non esporta
+// mai. È lo stesso caso della penna Bézier, e la stessa risposta: **estrarre**,
+// non alzare il tetto.
+//
+// ── PERCHÉ QUI IL PONTE È SEMPLICE (a differenza della penna) ──
+// Le sette funzioni sono tutte «fai un file e scaricalo»: nessuno legge un
+// valore di ritorno, nessun pannello si iscrive a uno stato. Quindi non serve
+// il meccanismo delle iscrizioni pendenti che la penna ha dovuto costruire —
+// basta caricare il modulo e girare la chiamata.
+//
+// ── LA TRAPPOLA CHE ERA GIÀ COSTATA QUATTRO VOLTE ──
+// `buildEditor` viene RICOSTRUITA da React a ogni cambio di cronologia, cioè a
+// ogni salvataggio. Tenere il modulo caricato in una variabile di questa
+// funzione vorrebbe dire ricaricarlo dopo ogni salvataggio: non un errore
+// visibile, solo un `import()` di troppo ogni volta. Ciò che deve sopravvivere
+// sta nella `WeakMap` legata al **canvas**, che invece resta lo stesso.
+//
+// ── E IL RITARDO DEL PRIMO CLIC ──
+// La prima esportazione paga il caricamento del modulo (pochi millisecondi da
+// rete veloce, di più da telefono). Per non farlo pagare al momento del clic
+// c'è `preparaExport()`: chi apre il menu «Scarica» può chiamarla e il modulo
+// arriva mentre l'utente sta ancora scegliendo il formato.
+// ─────────────────────────────────────────────────────────────────────────────
+import type { fabric } from "fabric";
+
+type ModuloExport = typeof import("@/features/editor/utils/editor-exporters");
+type Exporters = ReturnType<ModuloExport["createExporters"]>;
+type OpzioniExport = Parameters<ModuloExport["createExporters"]>[0];
+
+/** Il modulo caricato, legato al canvas: sopravvive alla ricostruzione di `buildEditor`. */
+const PONTI = new WeakMap<
+  fabric.Canvas,
+  { strumenti: Exporters | null; caricamento: Promise<Exporters> | null }
+>();
+
+export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas }) => {
+  const cassetto = PONTI.get(opts.canvas) ?? { strumenti: null, caricamento: null };
+  PONTI.set(opts.canvas, cassetto);
+
+  // Una sola volta anche se l'utente clicca due formati di fila: due `import()`
+  // darebbero due insiemi di funzioni sullo stesso canvas.
+  const carica = (): Promise<Exporters> => {
+    cassetto.caricamento ??= import("@/features/editor/utils/editor-exporters").then(
+      (modulo) => {
+        // Le opzioni si rileggono qui e non alla creazione del ponte: `opts`
+        // porta riferimenti (`pagesRef`, `activePageIdRef`) che devono essere
+        // quelli di ADESSO, non quelli di quando l'editor è stato costruito.
+        cassetto.strumenti = modulo.createExporters(opts);
+        return cassetto.strumenti;
+      },
+    );
+    return cassetto.caricamento;
+  };
+
+  // Il ritorno e' «il valore, o la promessa del valore»: dopo il primo uso il
+  // modulo e' in mano e la chiamata e' sincrona come prima. Chi legge un
+  // risultato (`saveWebp` torna `false` se il browser non sa fare WebP) deve
+  // quindi aspettarlo — ed e' l'unico punto in cui questo cambio si vede.
+  // UN SOLO CAST, E DICHIARATO. Le sette funzioni hanno firme diverse (chi
+  // torna `void`, chi `boolean`, chi una promessa): descrivere il giro con i
+  // generici costava tre righe di acrobazie che nessuno avrebbe piu' letto.
+  // Meglio una conversione sola, qui, con il tipo vero scritto accanto.
+  const giro = <K extends keyof Exporters>(nome: K) =>
+    ((...argomenti: unknown[]) => {
+      const chiama = (t: Exporters) =>
+        (t[nome] as (...a: unknown[]) => unknown)(...argomenti);
+      return cassetto.strumenti ? chiama(cassetto.strumenti) : carica().then(chiama);
+    }) as (
+      ...a: Parameters<Exporters[K]>
+    ) => ReturnType<Exporters[K]> | Promise<Awaited<ReturnType<Exporters[K]>>>;
+
+  return {
+    /** Da chiamare all'apertura del menu «Scarica»: toglie l'attesa dal clic. */
+    preparaExport: () => void carica(),
+    savePng: giro("savePng"),
+    saveSvg: giro("saveSvg"),
+    savePngTransparent: giro("savePngTransparent"),
+    saveJpg: giro("saveJpg"),
+    saveWebp: giro("saveWebp"),
+    savePdf: giro("savePdf"),
+    savePptx: giro("savePptx"),
+  };
+};

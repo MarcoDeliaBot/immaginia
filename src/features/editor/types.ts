@@ -402,7 +402,15 @@ export interface Editor {
   savePng: (filename?: string) => void;
   saveJpg: (filename?: string) => void;
   /** WebP: ~30% di peso in meno. `false` se il browser non lo produce. */
-  saveWebp: (filename?: string) => boolean;
+  /**
+   * Torna `false` se il browser non sa produrre WebP — e dal 29/7 puo' tornare
+   * la PROMESSA di quel `false`: il modulo di export si carica a richiesta
+   * (voce 2g), quindi al primo clic la risposta arriva un attimo dopo. Chi la
+   * legge deve attenderla.
+   */
+  /** Scalda il modulo di export: si chiama aprendo il menu «Scarica». */
+  preparaExport?: () => void;
+  saveWebp: (filename?: string) => boolean | Promise<boolean>;
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;

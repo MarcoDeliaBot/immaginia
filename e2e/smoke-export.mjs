@@ -34,6 +34,18 @@ try {
     ed.addRectangle?.();
   });
   await p.waitForTimeout(400);
+  // WEBP PER PRIMO, E NON E' UN CAPRICCIO D'ORDINE (29/7, voce 2g).
+  // Dal ponte pigro il modulo di export arriva al PRIMO uso: quindi la prima
+  // chiamata della sessione e' l'unica che attraversa il caricamento. E webp
+  // e' anche l'unica che RESTITUISCE un valore — `false` se il browser non sa
+  // produrlo — letto dalla barra per mostrare l'avviso. Se il ponte tornasse
+  // una promessa non attesa, quel controllo leggerebbe sempre "vero" e
+  // l'avviso non uscirebbe mai: un difetto che nessun errore segnala.
+  await expectDownload("saveWebp (primo uso: carica il modulo)", () =>
+    window.__ed.saveWebp("test"),
+  );
+  const esitoWebp = await p.evaluate(async () => await window.__ed.saveWebp("test2"));
+  check(esitoWebp === true, `saveWebp torna un valore vero e proprio (${esitoWebp})`);
   await expectDownload("savePng", () => window.__ed.savePng("test"));
   await expectDownload("saveJpg", () => window.__ed.saveJpg("test"));
   await expectDownload("saveSvg", () => window.__ed.saveSvg("test"));
