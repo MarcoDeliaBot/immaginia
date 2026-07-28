@@ -55,7 +55,9 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
       }
       if (corpo?.ok === false) {
         setErrore(
-          "Lo storage non è configurato: senza, le immagini non sono mai state spostate nel bucket e vanno cercate altrove.",
+          corpo?.motivo === "manca-public-url"
+            ? "Manca STORAGE_PUBLIC_URL. I file SONO nel bucket, ma senza un indirizzo pubblico nessuno può leggerli — né questo pannello né il browser di chi apre un progetto. È anche la ragione per cui le immagini spostate su R2 sono sparite. Imposta quella variabile su Vercel (il dominio pubblico del bucket) e riprova."
+            : "Storage non configurato: mancano endpoint, bucket o chiavi. Le immagini non sono mai state spostate nel bucket e vanno cercate nell'originale.",
         );
         return;
       }

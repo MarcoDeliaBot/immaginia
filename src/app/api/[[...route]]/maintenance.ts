@@ -17,7 +17,7 @@ import { Hono, type Context } from "hono";
 
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
-import { getStorage } from "@/lib/storage";
+import { getStorage, readStorageEnv } from "@/lib/storage";
 
 type Ctx = Context<{ Variables: AdminVariables }>;
 
@@ -67,7 +67,19 @@ const app = new Hono<{ Variables: AdminVariables }>()
     }
     const storage = getStorage();
     if (!storage.isConfigured() || !storage.list) {
-      return c.json({ ok: false, motivo: "storage-non-configurato", file: [] });
+      // DUE SITUAZIONI DIVERSE, e confonderle manda a cercare nel posto
+      // sbagliato: se mancano endpoint/bucket/chiavi le immagini non sono MAI
+      // state spostate; se manca soltanto l'indirizzo pubblico i file sono nel
+      // bucket eccome — è solo che nessuno può leggerli, browser compreso.
+      const env = readStorageEnv();
+      const soloIndirizzo = Boolean(
+        env.endpoint && env.bucket && env.accessKeyId && env.secretAccessKey,
+      );
+      return c.json({
+        ok: false,
+        motivo: soloIndirizzo ? "manca-public-url" : "storage-non-configurato",
+        file: [],
+      });
     }
     const chiavi = await storage.list(`assets/${projectId}/`, 200);
     return c.json({
