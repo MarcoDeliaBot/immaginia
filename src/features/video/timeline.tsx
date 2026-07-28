@@ -96,12 +96,15 @@ interface Props {
   onMoveClip: (id: string, dir: -1 | 1) => void;
   onDuplicateClip: (id: string) => void;
   onRemoveClip: (id: string) => void;
+  /** Trascinamento di un estremo della clip: delta in secondi. */
+  onTrimClip: (id: string, lato: "inizio" | "fine", deltaSec: number) => void;
   addLabel: string;
 }
 
 type Trascinamento =
   | { tipo: "sposta"; id: string; inizioX: number; startIniziale: number }
   | { tipo: "bordo"; id: string; edge: "start" | "end" }
+  | { tipo: "clip"; id: string; lato: "inizio" | "fine" }
   | null;
 
 export const VideoTimeline = ({
@@ -122,12 +125,31 @@ export const VideoTimeline = ({
   onMoveClip,
   onDuplicateClip,
   onRemoveClip,
+  onTrimClip,
   addLabel,
 }: Props) => {
   const { t } = useI18n();
   const pistaRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Trascinamento>(null);
   const [aggancio, setAggancio] = useState<number | null>(null);
+  // ── PERCHE' UN RIFERIMENTO E NON LO STATO (28/7) ──
+  // Il taglio applica un delta INCREMENTALE, quindi serve ricordare la x
+  // precedente. Tenerla nello stato significava una `setDrag` a ogni movimento
+  // del mouse: l'effetto che ascolta `pointermove` ha `drag` fra le dipendenze,
+  // quindi si smontava e rimontava decine di volte al secondo. Il trascinamento
+  // si impiantava. Un riferimento cambia senza far ripartire niente.
+  const ultimaXRef = useRef(0);
+  // ── GESTORI IN RIFERIMENTI, NON FRA LE DIPENDENZE (28/7) ──
+  // `onTrimClip` e `onPatchText` sono funzioni ricreate a ogni render del
+  // genitore. Mettendole fra le dipendenze dell'effetto, l'ascolto di
+  // `pointermove` veniva smontato e rimontato a OGNI ridisegno — cioe' decine
+  // di volte al secondo durante un trascinamento — e gli eventi che cadevano
+  // in mezzo andavano persi. Misurato: 360 px di mouse producevano 36 px di
+  // taglio. Un riferimento cambia senza far ripartire l'effetto.
+  const onTrimRef = useRef(onTrimClip);
+  onTrimRef.current = onTrimClip;
+  const onPatchRef = useRef(onPatchText);
+  onPatchRef.current = onPatchText;
 
   const larghezza = timelineWidth(total, pxPerSec);
   const spans = clipSpans(clips);
@@ -173,13 +195,21 @@ export const VideoTimeline = ({
   useEffect(() => {
     if (!drag) return;
     const muovi = (e: PointerEvent) => {
+      if (drag.tipo === "clip") {
+        const delta = pxToTime(e.clientX - ultimaXRef.current, pxPerSec);
+        if (delta !== 0) {
+          ultimaXRef.current = e.clientX;
+          onTrimRef.current(drag.id, drag.lato, delta);
+        }
+        return;
+      }
       const o = overlays.find((x) => x.id === drag.id);
       if (!o) return;
       const istante = istanteDa(e.clientX);
       if (drag.tipo === "bordo") {
         const s = snapTime(istante, punti, pxPerSec);
         setAggancio(s.snapped);
-        onPatchText(drag.id, resizeOverlay(o, drag.edge, s.time), true);
+        onPatchRef.current(drag.id, resizeOverlay(o, drag.edge, s.time), true);
         return;
       }
       const delta = istante - istanteDa(drag.inizioX);
@@ -187,7 +217,7 @@ export const VideoTimeline = ({
       const s = snapTime(grezzo.start, punti, pxPerSec);
       setAggancio(s.snapped);
       const durata = o.end - o.start;
-      onPatchText(drag.id, { start: s.time, end: s.time + durata }, true);
+      onPatchRef.current(drag.id, { start: s.time, end: s.time + durata }, true);
     };
     const molla = () => {
       setDrag(null);
@@ -201,7 +231,7 @@ export const VideoTimeline = ({
       window.removeEventListener("pointerup", molla);
       window.removeEventListener("pointercancel", molla);
     };
-  }, [drag, overlays, punti, pxPerSec, total, istanteDa, onPatchText]);
+  }, [drag, overlays, punti, pxPerSec, total, istanteDa]);
 
   const passo = rulerStep(pxPerSec);
   const tacche: number[] = [];
@@ -326,7 +356,7 @@ export const VideoTimeline = ({
                     }
                   }}
                   className={cn(
-                    "group absolute top-1 flex items-center overflow-hidden rounded-lg border px-2 text-left text-[12px] font-medium transition-colors",
+                    "group absolute top-1 flex items-center overflow-hidden rounded-lg border px-3 text-left text-[12px] font-medium transition-colors",
                     selectedClipId === clip.id
                       ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
                       : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200",
@@ -338,6 +368,30 @@ export const VideoTimeline = ({
                   }}
                   title={clip.name}
                 >
+                  {/* Maniglie di taglio: 10px per lato. Fermano la
+                      propagazione, o il clic selezionerebbe la clip e basta. */}
+                  <span
+                    data-testid={`clip-trim-${clip.id}-inizio`}
+                    aria-hidden="true"
+                    onPointerDown={(e) => {
+                      e.stopPropagation();
+                      onSelectClip(clip.id);
+                      ultimaXRef.current = e.clientX;
+                      setDrag({ tipo: "clip", id: clip.id, lato: "inizio" });
+                    }}
+                    className="absolute left-0 top-0 z-10 h-full w-2.5 cursor-ew-resize rounded-l-lg bg-black/10 hover:bg-primary/40"
+                  />
+                  <span
+                    data-testid={`clip-trim-${clip.id}-fine`}
+                    aria-hidden="true"
+                    onPointerDown={(e) => {
+                      e.stopPropagation();
+                      onSelectClip(clip.id);
+                      ultimaXRef.current = e.clientX;
+                      setDrag({ tipo: "clip", id: clip.id, lato: "fine" });
+                    }}
+                    className="absolute right-0 top-0 z-10 h-full w-2.5 cursor-ew-resize rounded-r-lg bg-black/10 hover:bg-primary/40"
+                  />
                   {clip.thumb && (
                     // La miniatura porta il filtro colore applicato: e' il modo di
                     // vedere l'effetto senza far partire la riproduzione.

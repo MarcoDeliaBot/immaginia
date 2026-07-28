@@ -67,6 +67,7 @@ import {
 import { VideoTextPanel } from "@/features/video/text-panel";
 import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
+import { ridimensionaClip } from "@/features/video/clip-edit";
 import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
@@ -789,6 +790,23 @@ export default function VideoStudioPage() {
     else if (esito === "errore") setEsitoShare(t("video.shareFailed"));
     else setEsitoShare(null);
     if (esito === "condiviso") window.setTimeout(() => setEsitoShare(null), 2500);
+  };
+
+  // ── TAGLIO DELLA CLIP COL MOUSE (28/7) ──
+  // La matematica sta in `clip-edit.ts`, pura e misurata: qui resta solo il
+  // montaggio. L'invariante che conta e' che la durata piu' i due tagli
+  // ricomponga sempre la sorgente, e si ottiene arrotondando il delta al
+  // fotogramma UNA VOLTA SOLA — non i due estremi separatamente.
+  const tagliaClip = (id: string, lato: "inizio" | "fine", deltaSec: number) => {
+    const c = clipsRef.current.find((x) => x.id === id);
+    if (!c) return;
+    const r = ridimensionaClip({
+      clip: { kind: c.kind, mediaDur: c.mediaDur, start: c.start, end: c.end, imgDur: c.imgDur },
+      lato,
+      deltaSec,
+      fps: 30,
+    });
+    updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur });
   };
 
   const doUndo = () => {
@@ -1599,6 +1617,7 @@ export default function VideoStudioPage() {
               onMoveClip={moveClip}
               onDuplicateClip={duplicateClip}
               onRemoveClip={removeClip}
+              onTrimClip={tagliaClip}
               addLabel={t("video.addMedia")}
             />
           </div>

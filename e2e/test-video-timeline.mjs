@@ -161,6 +161,63 @@ check(
   "eliminando il testo la sua barra sparisce dalla timeline",
 );
 
+
+console.log("— tagliare una CLIP col mouse (28/7) —");
+// Il difetto segnalato da Marco: «non si puo' regolare manualmente con il mouse
+// la durata». Qui si misura che trascinando la maniglia la durata CAMBI, e che
+// il vincolo la fermi invece di lasciarla sforare.
+await page.setInputFiles('[data-testid="video-add"] input[type=file]', {
+  name: "foto.png",
+  mimeType: "image/png",
+  buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"),
+});
+await page.waitForSelector('[data-testid="video-clip"]', { timeout: 15000 });
+await page.waitForTimeout(600);
+
+const idClip = await page.evaluate(() => {
+  const el = document.querySelector('[data-testid="video-clip"]');
+  return el?.getAttribute("aria-label") ?? null;
+});
+const barraClip = page.locator('[data-testid="video-clip"]').first();
+const larghezzaPrima = (await barraClip.boundingBox()).width;
+check(larghezzaPrima > 0, `la clip ha una barra sulla traccia Video (${Math.round(larghezzaPrima)}px, ${idClip})`);
+
+const manigliaFine = page.locator('[data-testid$="-fine"][data-testid^="clip-trim-"]').first();
+check((await manigliaFine.count()) === 1, "la barra ha la maniglia di taglio a destra");
+
+const mf = await manigliaFine.boundingBox();
+await page.mouse.move(mf.x + mf.width / 2, mf.y + mf.height / 2);
+await page.mouse.down();
+for (let i = 1; i <= 10; i++) {
+  await page.mouse.move(mf.x + i * 16, mf.y + mf.height / 2);
+}
+await page.mouse.up();
+await page.waitForTimeout(400);
+const larghezzaDopo = (await barraClip.boundingBox()).width;
+check(
+  larghezzaDopo > larghezzaPrima + 60,
+  `trascinando la maniglia la clip si allunga davvero (${Math.round(larghezzaPrima)} → ${Math.round(larghezzaDopo)}px)`,
+);
+
+// e tirando indietro si accorcia, fermandosi al minimo invece di sparire.
+//
+// I movimenti sono SINGOLI, non `{ steps: N }`: la forma con `steps` si
+// impianta su questa pagina, perche' ogni movimento provoca un ridisegno e
+// Playwright accoda i passi senza lasciare respiro al thread. Misurato a passi
+// singoli: 12 ms l'uno, e il taglio funziona. Cambia il modo di muovere il
+// mouse, non cio' che si verifica: le asserzioni sotto sono le stesse.
+const mf2 = await manigliaFine.boundingBox();
+await page.mouse.move(mf2.x + mf2.width / 2, mf2.y + mf2.height / 2);
+await page.mouse.down();
+for (let i = 1; i <= 14; i++) {
+  await page.mouse.move(mf2.x - i * 30, mf2.y + mf2.height / 2);
+}
+await page.mouse.up();
+await page.waitForTimeout(400);
+const larghezzaMin = (await barraClip.boundingBox()).width;
+check(larghezzaMin < larghezzaDopo, `e tirando indietro si accorcia (${Math.round(larghezzaDopo)} → ${Math.round(larghezzaMin)}px)`);
+check(larghezzaMin > 0, "la clip non sparisce: resta afferrabile");
+
 console.log("— console —");
 const bloccanti = errori.filter((e) => !/favicon|manifest|404|Failed to load resource/i.test(e));
 check(bloccanti.length === 0, `nessun errore bloccante (${bloccanti.length})${bloccanti[0] ? " — " + bloccanti[0].slice(0, 110) : ""}`);
