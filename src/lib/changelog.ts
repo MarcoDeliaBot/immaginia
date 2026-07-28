@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-40",
+    date: "2026-07-28",
+    title: "Brand Kit: i tuoi colori, pronti mentre disegni",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' il Brand Kit: logo, colori, caratteri e contatti salvati in un posto solo. Serve a smettere di ricercare «che rosso avevo usato?» a ogni volantino.",
+      },
+      {
+        kind: "nuovo",
+        text: "I colori del kit compaiono nel selettore colore dell'editor, sopra i colori del progetto: quelli del progetto dicono che cosa hai usato, quelli del brand che cosa dovresti usare — e quando apri il selettore la seconda domanda viene prima.",
+      },
+      {
+        kind: "migliorato",
+        text: "La voce «Brand Kit» nel menu non e' piu' spenta con l'etichetta «Presto»: adesso porta a una pagina vera.",
+      },
+      {
+        kind: "corretto",
+        text: "Un colore incollato in qualunque forma — #FFF, #ffffff, rgb(255,255,255) — entra una volta sola e sempre nella stessa forma, invece di comparire tre volte nella tua tavolozza.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-39",
     date: "2026-07-28",
     title: "I messaggi d'errore dell'accesso, leggibili davvero",

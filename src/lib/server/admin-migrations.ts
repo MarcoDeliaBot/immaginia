@@ -55,6 +55,7 @@ export const MIGRATED_TABLES = [
   "critique",
   "creator_profile",
   "brief",
+  "brand_kit",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -596,6 +597,25 @@ export const runAdminMigrations = async (): Promise<void> => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "brief_open_idx" ON "brief" ("open", "createdAt")
+  `);
+
+  // ── v24 (28/7): Brand Kit — logo, colori, caratteri, contatti riusabili ──
+  // Tabella a parte e non colonne su "user": il login non deve mai dipendere
+  // da una colonna appena aggiunta. `colors` e' JSON in una colonna testo
+  // perche' sono al massimo otto e non si interrogano mai singolarmente.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "brand_kit" (
+      "userId" text PRIMARY KEY,
+      "name" text NOT NULL DEFAULT '',
+      "logoUrl" text,
+      "colors" text NOT NULL DEFAULT '[]',
+      "fontHeading" text,
+      "fontBody" text,
+      "contactEmail" text,
+      "contactPhone" text,
+      "contactSite" text,
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
   `);
 
   // ── v24 (26/7): impostazioni modificabili senza deploy ──

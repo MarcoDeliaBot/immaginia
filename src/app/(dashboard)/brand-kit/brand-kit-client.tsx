@@ -1,0 +1,344 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BRAND KIT — la pagina (28/7, blocco 1c).
+//
+// Marco ha chiesto questa voce di menu tre volte. Le prime due ho risposto di
+// no e l'ho lasciata spenta con l'etichetta «PRESTO», perché una voce che porta
+// a una pagina vuota insegna a diffidare di tutto il menu. Questa è la pagina
+// che rende quella voce accendibile.
+//
+// ── L'ORDINE DEI CAMPI NON È CASUALE ──
+// Colori per primi. Non il nome, non il logo: **i colori sono la cosa che si
+// ricerca ogni volta** — «che rosso avevo usato?» è la domanda che fa perdere
+// dieci minuti a ogni volantino. Il resto viene dopo, e la barra di completezza
+// dice cosa manca invece di lasciare indovinare.
+//
+// ── PERCHÉ SI SALVA A MANO E NON DA SOLO ──
+// Il salvataggio automatico è comodo su un disegno, dove ogni gesto è
+// reversibile con Ctrl+Z. Qui no: togliere un colore per sbaglio e vederlo
+// sparire ovunque, senza un momento in cui dire «no, aspetta», sarebbe peggio
+// di un pulsante in più. Il pulsante dice anche quando NON c'è niente da
+// salvare, così non si preme a vuoto.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useEffect, useMemo, useState } from "react";
+import { Loader2, Palette, Plus, Trash2, X } from "lucide-react";
+import { toast } from "sonner";
+
+import { UploadButton } from "@/lib/uploadthing";
+import { useI18n } from "@/lib/i18n";
+import { fonts } from "@/features/editor/types";
+import {
+  MAX_COLORI,
+  completezza,
+  kitVuoto,
+  normalizzaColore,
+  type BrandKit,
+} from "@/features/brand/brand-kit";
+import { useBrandKit, useSaveBrandKit } from "@/features/brand/api/use-brand-kit";
+import { ThumbImg } from "../thumb-img";
+
+export const BrandKitClient = () => {
+  const { t } = useI18n();
+  const { data, isLoading } = useBrandKit();
+  const salva = useSaveBrandKit();
+
+  const [bozza, setBozza] = useState<BrandKit | null>(null);
+  const [nuovoColore, setNuovoColore] = useState("");
+
+  // La bozza nasce dal kit salvato e poi vive da sola: senza questa copia,
+  // ogni riscrittura della cache cancellerebbe quello che si sta scrivendo.
+  useEffect(() => {
+    if (data && !bozza) setBozza(data);
+  }, [data, bozza]);
+
+  const kit = bozza ?? data ?? null;
+  const modificato = useMemo(
+    () => !!kit && !!data && JSON.stringify(kit) !== JSON.stringify(data),
+    [kit, data],
+  );
+
+  if (isLoading || !kit) {
+    return (
+      <div
+        data-testid="brand-skeleton"
+        className="mx-auto max-w-[1000px] animate-pulse space-y-4"
+      >
+        <div className="h-8 w-64 rounded bg-slate-100" />
+        <div className="h-44 rounded-2xl bg-slate-100" />
+        <div className="h-44 rounded-2xl bg-slate-100" />
+      </div>
+    );
+  }
+
+  const aggiorna = (patch: Partial<BrandKit>) =>
+    setBozza({ ...(kit as BrandKit), ...patch });
+
+  const aggiungiColore = () => {
+    const colore = normalizzaColore(nuovoColore);
+    if (!colore) {
+      toast.error(t("brand.colorInvalid"));
+      return;
+    }
+    if (kit.colori.includes(colore)) {
+      toast.info(t("brand.colorDuplicate"));
+      return;
+    }
+    if (kit.colori.length >= MAX_COLORI) {
+      toast.info(t("brand.colorsFull"));
+      return;
+    }
+    aggiorna({ colori: [...kit.colori, colore] });
+    setNuovoColore("");
+  };
+
+  const salvaKit = () => {
+    salva.mutate(kit, {
+      onSuccess: (salvato) => {
+        setBozza(salvato);
+        toast.success(t("brand.saved"));
+      },
+      onError: () => toast.error(t("brand.saveFailed")),
+    });
+  };
+
+  const percentuale = completezza(kit);
+
+  return (
+    <div data-testid="brand-kit" className="mx-auto max-w-[1000px] space-y-6 pb-10">
+      <header className="space-y-1.5">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex size-11 items-center justify-center rounded-2xl bg-violet-100 text-violet-600">
+            <Palette className="size-5" />
+          </span>
+          <h1 className="text-[26px] font-bold leading-tight text-slate-900">
+            {t("brand.title")}
+          </h1>
+          <span
+            data-testid="brand-completeness"
+            className="rounded-full bg-slate-100 px-3 py-1 text-[13px] font-semibold text-slate-600"
+          >
+            {t("brand.completeness", { n: String(percentuale) })}
+          </span>
+        </div>
+        <p className="max-w-2xl text-[15px] leading-7 text-slate-600">
+          {t("brand.subtitle")}
+        </p>
+      </header>
+
+      {/* L'invito iniziale: chi arriva a kit vuoto non deve dedurre da dove si
+          comincia. Sparisce al primo dato inserito. */}
+      {kitVuoto(kit) && (
+        <div
+          data-testid="brand-empty"
+          className="rounded-2xl border border-violet-200 bg-violet-50/60 p-5"
+        >
+          <h2 className="text-[17px] font-bold text-slate-900">
+            {t("brand.empty.title")}
+          </h2>
+          <p className="mt-1 text-[14px] text-slate-600">{t("brand.empty.body")}</p>
+        </div>
+      )}
+
+      {/* ── COLORI ─────────────────────────────────────────────────────────── */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="text-[18px] font-bold text-slate-900">{t("brand.colors")}</h2>
+        <p className="mt-1 text-[13.5px] text-slate-600">
+          {t("brand.colorsHint", { n: String(MAX_COLORI) })}
+        </p>
+
+        <div data-testid="brand-colors" className="mt-4 flex flex-wrap gap-2.5">
+          {kit.colori.map((colore) => (
+            <div
+              key={colore}
+              data-brand-color={colore}
+              className="group relative flex items-center gap-2 rounded-xl border border-slate-200 py-1.5 pl-1.5 pr-2"
+            >
+              <span
+                className="size-8 rounded-lg border border-black/10"
+                style={{ background: colore }}
+              />
+              <code className="text-[13px] tabular-nums text-slate-700">{colore}</code>
+              <button
+                type="button"
+                aria-label={t("brand.colorRemove", { c: colore })}
+                title={t("brand.colorRemove", { c: colore })}
+                onClick={() =>
+                  aggiorna({ colori: kit.colori.filter((c) => c !== colore) })
+                }
+                className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {/* Due modi di dare un colore, perché le persone ne usano due: il
+              selettore di sistema per sceglierlo a occhio, il campo di testo
+              per incollare un codice che si ha già scritto da qualche parte. */}
+          <input
+            type="color"
+            aria-label={t("brand.colorAdd")}
+            data-testid="brand-color-picker"
+            value={normalizzaColore(nuovoColore) ?? "#7c3aed"}
+            onChange={(e) => setNuovoColore(e.target.value)}
+            className="h-10 w-12 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
+          />
+          <input
+            type="text"
+            data-testid="brand-color-input"
+            value={nuovoColore}
+            onChange={(e) => setNuovoColore(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                aggiungiColore();
+              }
+            }}
+            placeholder="#7c3aed"
+            className="h-10 w-40 rounded-lg border border-slate-200 px-3 text-[14px] outline-none focus:border-violet-400"
+          />
+          <button
+            type="button"
+            data-testid="brand-color-add"
+            onClick={aggiungiColore}
+            disabled={kit.colori.length >= MAX_COLORI}
+            className="flex h-10 items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 text-[14px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+          >
+            <Plus className="size-4" />
+            {t("brand.colorAdd")}
+          </button>
+        </div>
+      </section>
+
+      {/* ── LOGO + NOME ────────────────────────────────────────────────────── */}
+      <section className="grid gap-5 lg:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="text-[18px] font-bold text-slate-900">{t("brand.logo")}</h2>
+          <p className="mt-1 text-[13.5px] text-slate-600">{t("brand.logoHint")}</p>
+          <div className="mt-4 flex items-center gap-4">
+            <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-[#f5f6fa]">
+              {kit.logoUrl ? (
+                <ThumbImg
+                  src={kit.logoUrl}
+                  alt={kit.nome || t("brand.logo")}
+                  className="max-h-[86%] max-w-[86%] object-contain"
+                />
+              ) : (
+                <Palette className="size-6 text-slate-300" />
+              )}
+            </div>
+            <div className="min-w-0 flex-1 space-y-2">
+              <UploadButton
+                appearance={{ button: "text-sm font-medium", allowedContent: "hidden" }}
+                content={{ button: t("brand.logo") }}
+                endpoint="imageUploader"
+                onClientUploadComplete={(res) => {
+                  if (res?.[0]?.url) aggiorna({ logoUrl: res[0].url });
+                }}
+              />
+              {kit.logoUrl && (
+                <button
+                  type="button"
+                  data-testid="brand-logo-remove"
+                  onClick={() => aggiorna({ logoUrl: null })}
+                  className="flex items-center gap-1.5 text-[13.5px] font-medium text-slate-500 transition hover:text-slate-800"
+                >
+                  <Trash2 className="size-4" />
+                  {t("brand.logoRemove")}
+                </button>
+              )}
+            </div>
+          </div>
+
+          <label className="mt-5 block text-[13.5px] font-semibold text-slate-700">
+            {t("brand.name")}
+            <input
+              type="text"
+              data-testid="brand-name"
+              value={kit.nome}
+              onChange={(e) => aggiorna({ nome: e.target.value })}
+              placeholder={t("brand.namePlaceholder")}
+              className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-[14px] font-normal outline-none focus:border-violet-400"
+            />
+          </label>
+        </div>
+
+        {/* ── CARATTERI ───────────────────────────────────────────────────── */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-5">
+          <h2 className="text-[18px] font-bold text-slate-900">{t("brand.fonts")}</h2>
+          <div className="mt-4 space-y-4">
+            {(
+              [
+                ["fontTitoli", "brand.fontHeading", "brand-font-heading"],
+                ["fontTesto", "brand.fontBody", "brand-font-body"],
+              ] as const
+            ).map(([campo, etichetta, testId]) => (
+              <label key={campo} className="block text-[13.5px] font-semibold text-slate-700">
+                {t(etichetta)}
+                <select
+                  data-testid={testId}
+                  value={kit[campo] ?? ""}
+                  onChange={(e) => aggiorna({ [campo]: e.target.value || null })}
+                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-[14px] font-normal outline-none focus:border-violet-400"
+                  style={kit[campo] ? { fontFamily: kit[campo] as string } : undefined}
+                >
+                  <option value="">{t("brand.fontNone")}</option>
+                  {fonts.map((f) => (
+                    <option key={f} value={f} style={{ fontFamily: f }}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── CONTATTI ───────────────────────────────────────────────────────── */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5">
+        <h2 className="text-[18px] font-bold text-slate-900">{t("brand.contacts")}</h2>
+        <p className="mt-1 text-[13.5px] text-slate-600">{t("brand.contactsHint")}</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {(
+            [
+              ["email", "brand.email", "brand-email", "email"],
+              ["telefono", "brand.phone", "brand-phone", "tel"],
+              ["sito", "brand.site", "brand-site", "text"],
+            ] as const
+          ).map(([campo, etichetta, testId, tipo]) => (
+            <label key={campo} className="block text-[13.5px] font-semibold text-slate-700">
+              {t(etichetta)}
+              <input
+                type={tipo}
+                data-testid={testId}
+                value={(kit[campo] as string | null) ?? ""}
+                onChange={(e) => aggiorna({ [campo]: e.target.value || null })}
+                className="mt-1.5 h-10 w-full rounded-lg border border-slate-200 px-3 text-[14px] font-normal outline-none focus:border-violet-400"
+              />
+            </label>
+          ))}
+        </div>
+      </section>
+
+      {/* Sticky: con cinque riquadri, il pulsante in fondo alla pagina si perde
+          — e un salvataggio che non si vede è un salvataggio che non si fa. */}
+      <div className="sticky bottom-0 flex justify-end border-t border-slate-200 bg-white/95 py-3 backdrop-blur">
+        <button
+          type="button"
+          data-testid="brand-save"
+          onClick={salvaKit}
+          disabled={salva.isPending || !modificato}
+          className="flex h-11 items-center gap-2 rounded-xl bg-violet-600 px-5 text-[15px] font-semibold text-white transition hover:bg-violet-700 disabled:opacity-50"
+        >
+          {salva.isPending && <Loader2 className="size-4 animate-spin" />}
+          {t("brand.save")}
+        </button>
+      </div>
+    </div>
+  );
+};

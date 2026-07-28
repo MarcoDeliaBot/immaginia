@@ -4,6 +4,7 @@ import { Pipette } from "lucide-react";
 
 import { colors } from "@/features/editor/types";
 import { rgbaObjectToString } from "@/features/editor/utils";
+import { useBrandKit } from "@/features/brand/api/use-brand-kit";
 import { useI18n } from "@/lib/i18n";
 
 interface ColorPickerProps {
@@ -22,6 +23,12 @@ export const ColorPicker = ({
   projectColors,
 }: ColorPickerProps) => {
   const { t } = useI18n();
+  // Il kit si legge qui e non dai chiamanti: i selettori colore sono cinque
+  // (riempimento, contorno, sfondo, testo, ombra) e passarlo a mano da ognuno
+  // avrebbe voluto dire cinque occasioni di dimenticarlo. La chiave della
+  // richiesta è condivisa, quindi la lettura del database è **una** per
+  // sessione, non una per apertura del pannello.
+  const brandColors = useBrandKit().data?.colori ?? [];
   // PIPETTA: l'EyeDropper API nativa (Chromium) preleva un colore da QUALSIASI
   // punto dello schermo. Feature-detect dopo il mount (niente mismatch di
   // idratazione). Dove manca (Safari/Firefox) usiamo il FALLBACK "pesca dal
@@ -66,6 +73,35 @@ export const ColorPicker = ({
           <Pipette className="size-4" />
           {t("editor.eyedropper")}
         </button>
+      )}
+      {/* I COLORI DEL BRAND (28/7, blocco 1c). Stanno SOPRA quelli del
+          progetto, ed è l'unico ordine che ha senso: i colori del progetto
+          dicono «che cosa ho usato qui», quelli del brand «che cosa devo
+          usare». Quando si apre il selettore per scegliere un colore, la
+          seconda domanda viene prima.
+          Senza questa fila il Brand Kit sarebbe un modulo che si compila e non
+          si rilegge mai: la pagina lo raccoglie, questo lo restituisce nel
+          punto in cui serve. */}
+      {brandColors.length > 0 && (
+        <div data-testid="brand-colors-picker">
+          <p className="mb-1.5 text-[13px] font-medium text-slate-600">
+            {t("color.brandColors")}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {brandColors.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => onChange(c)}
+                title={c}
+                aria-label={c}
+                data-brand-color={c}
+                className="size-6 rounded-full border border-black/10 shadow-sm transition hover:scale-110"
+                style={{ background: c }}
+              />
+            ))}
+          </div>
+        </div>
       )}
       {/* Colori del progetto (Marco 23/7): lo "stile" del disegno — i colori
           già usati, proposti in cima per riusarli con un clic. */}

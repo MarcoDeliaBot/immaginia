@@ -611,10 +611,19 @@ check(
     read("src/app/(dashboard)/quality-panel.tsx").includes("quality.ndNote"),
   "il controllo qualita' dichiara cio' che NON puo' misurare invece di darlo per buono",
 );
+// La regola non e' «queste due voci non esistono»: e' **una voce di menu punta
+// a una pagina che esiste**. Il 27/7 significava tenerle spente; dal 28/7 il
+// Brand Kit ha la sua pagina, quindi per lui la regola si verifica al
+// contrario — il collegamento c'e' E la pagina dietro c'e'. Analytics resta
+// fuori finche' non esiste.
 check(
-  !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/brand-kit"') &&
-    !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"'),
-  "Brand Kit e Analytics restano fuori dal menu finche' non esistono",
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/brand-kit"') &&
+    existsSync(resolve(root, "src/app/(dashboard)/brand-kit/page.tsx")),
+  "la voce Brand Kit punta a una pagina che esiste davvero",
+);
+check(
+  !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"'),
+  "Analytics resta fuori dal menu finche' non esiste",
 );
 check(
   roadmap.includes("RELEASE 2026.07.27-36") &&
@@ -718,6 +727,33 @@ check(
   read("e2e/test-dashboard-organization.mjs").includes("L'ho misurata, e non e'") &&
     read("e2e/test-dashboard-organization.mjs").includes("RESET LENTO"),
   "resta scritto che la contesa di CPU e' stata misurata ed esclusa",
+);
+
+// Release 40 (28/7) — Brand Kit. Il punto della funzione NON e' la pagina: e'
+// che il kit si rilegga mentre si disegna. Se la fila «Il tuo brand» sparisse
+// dal selettore colore, resterebbe un modulo che si compila una volta e non
+// serve piu' a niente — e nessun test di pagina se ne accorgerebbe.
+check(
+  read("src/features/editor/components/color-picker.tsx").includes("brand-colors-picker") &&
+    read("src/features/editor/components/color-picker.tsx").includes("useBrandKit"),
+  "i colori del Brand Kit arrivano nel selettore dell'editor",
+);
+// La spunta «Brand applicato» resta dichiarata non verificata: ora il motivo e'
+// che manca chi guarda il disegno, non il termine di paragone. Se qualcuno la
+// accendesse perche' «il Brand Kit ormai c'e'», direbbe a chi ha riempito un
+// modulo che il suo brand e' applicato.
+check(
+  read("src/features/dashboard/quality-score.ts").includes("manca chi guarda il disegno") &&
+    read("src/features/dashboard/quality-score.ts").includes('{ id: "brand", state: "nd" }'),
+  "«Brand applicato» resta non verificata, col motivo aggiornato",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.28-40") &&
+    continua.includes("la voce di menu chiesta tre volte") &&
+    stato.includes("I colori vengono prima del nome e del logo") &&
+    publicPage.includes("che rosso avevo usato") &&
+    changelog.includes("2026.07.28-40"),
+  "la release 40 e' registrata ovunque",
 );
 
 console.log(

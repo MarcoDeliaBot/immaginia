@@ -56,6 +56,11 @@ const SUITES = [
   // si risolve montando pulsanti invisibili — e che Modifica e Ridimensiona
   // portino a due posti diversi.
   "test:e2e:card-actions",
+  // Brand Kit (28/7, blocco 1c): oltre alla pagina, verifica il punto della
+  // funzione — che i colori salvati arrivino nel selettore dell'editor e che
+  // premerli cambi davvero il colore. Un Brand Kit che non si rilegge mentre
+  // si disegna e' un modulo, non uno strumento.
+  "test:e2e:brand-kit",
   // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
   // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
   "test:seo",

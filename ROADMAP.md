@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-39`, due gate che mentivano: l'audit di accessibilità controllava una pagina diversa da quella che dichiarava, e sotto c'era un contrasto fuori norma in cinque schermate) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-40`, **Brand Kit**: la voce di menu chiesta tre volte adesso ha una pagina dietro, e i colori salvati arrivano nel selettore mentre disegni) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,57 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-40 — Brand Kit (blocco 1c)
+
+Marco aveva chiesto questa voce di menu **tre volte**. Le prime due ho risposto
+di no e l'ho lasciata spenta con «PRESTO», perché una voce che porta a una
+pagina vuota insegna a diffidare di tutto il menu. Questa release è il «dietro».
+
+| | Che cosa c'è |
+|---|---|
+| **Dove si tiene** | Tabella `brand_kit`, una riga per persona (migrazione **v24**). Il multi-brand resta possibile: `(userId, kitId)` sarebbe una migrazione, non una riscrittura |
+| **Che cosa contiene** | Nome, logo, fino a **otto** colori, carattere dei titoli e del testo, contatti (email, telefono, sito) |
+| **Dove si rilegge** | **Nel selettore colore dell'editor**, sopra i colori del progetto |
+| **Che cosa NON è** | Un sistema di identità visiva con regole, varianti e approvazioni. Quello serve a chi ha un ufficio marketing; qui c'è una persona che rifà lo stesso volantino ogni mese |
+
+### La decisione che regge tutto
+
+**I colori vengono per primi**, prima del nome e prima del logo. Non è ordine
+estetico: «che rosso avevo usato?» è la domanda che fa perdere dieci minuti a
+ogni volantino, ed è l'unica ragione per cui questa pagina esiste. Il resto è
+comodo; i colori sono il motivo.
+
+E per la stessa ragione **il kit finisce nel selettore dell'editor**: una pagina
+che raccoglie dati e non li restituisce dove servono è un modulo, non uno
+strumento. La fila «Il tuo brand» sta **sopra** quella dei colori del progetto —
+i colori del progetto dicono «che cosa ho usato qui», quelli del brand «che cosa
+devo usare», e aprendo il selettore la seconda domanda viene prima.
+
+### Le regole sui colori, e perché
+
+· **Massimo otto**: una fila di venti non è una tavolozza, è la cronologia dei
+tentativi · **normalizzati** a `#rrggbb` (si accetta `#FFF`, `rgb(...)`, con o
+senza cancelletto: è ciò che una persona incolla davvero) · **niente doppioni**,
+perché due pallini identici affiancati sembrano un errore di disegno e chi li
+vede prova a capire una differenza che non c'è.
+
+### Che cosa NON si chiude con questo
+
+La spunta **«Brand applicato»** del Controllo qualità resta «Non verificato», e
+il motivo è **cambiato**: prima mancava il termine di paragone, adesso manca chi
+guarda il disegno. «Brand applicato» non chiede se il kit esiste — chiede se il
+foglio lo rispetta, e per saperlo serve il motore del blocco 2. Metterci una
+spunta adesso vorrebbe dire dire «il tuo brand è applicato» a chi ha appena
+riempito un modulo.
+
+### Verifica
+
+12 prove unitarie sulla logica dei colori · **17/17** nel browser
+(`e2e/test-brand-kit.mjs`), fra cui quella che conta: i colori salvati compaiono
+nel selettore dell'editor e **premendoli il colore cambia davvero**.
+
+---
 
 ## ✅ RELEASE 2026.07.28-39 — due gate che mentivano, e un difetto vero sotto
 
@@ -1222,11 +1273,11 @@ più nemmeno delle righe giuste.
 | ~~**1e**~~ | ✅ **CHIUSA il 28/7 da Marco: «tieni A, lascia l'hero com'è».** L'hero resta a **405px** e il bersaglio dei 320 è **ritirato**. Misurando si era visto che non erano le card di creazione a tenere alta la riga — schiacciarle vale 14px — ma la scheda «riprendi», il cui minimo senza perdere contenuto è 336px con l'anteprima del progetto ridotta da 182 a 127px. Lo scambio vero era **hero più bassa ⇄ anteprima più piccola del progetto che stai riprendendo**, e Marco ha scelto l'anteprima. Non è un lavoro rimandato: è una misura che non si insegue più | — |
 | ~~**1f**~~ | ✅ **CHIUSA il 28/7**: montata nell'anteprima e guardata. Ha reso tre difetti — una miniatura mancante faceva sparire tutta la sezione, le anteprime venivano tagliate, e il titolo ripeteva il pulsante sopra di sé. Più un quarto: l'anteprima riproduceva la struttura vecchia della testata, quindi ci si verificava contro una pagina che in produzione non esiste più. Dieci prove nuove nella suite del Cockpit | — |
 | **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
-| **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2) e col **Brand Kit** (blocco 1c) — non prima, e non mettendoci una spunta | Nessuno, ma dipende da 1c e 2 |
+| **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2). ~~E col Brand Kit~~: il Brand Kit c'è dal 28/7, quindi il motivo è cambiato — non manca più il termine di paragone, manca **chi guarda il disegno**. «Brand applicato» non chiede se il kit esiste, chiede se il foglio lo rispetta | Nessuno, ma dipende dal blocco 2 |
 | ~~**1i**~~ | ✅ **CHIUSA il 28/7**: non era instabilità. L'audit dichiarava `/support` ma quella pagina rimanda al login: stampava PASS su una schermata mai vista, e l'esito cambiava a seconda che il rimando portasse `?error=`. Sotto c'era un contrasto **4,32 contro 4,5** nel riquadro d'errore, ripetuto in cinque schermate. Corretto, e la suite ora fallisce se una pagina rimanda altrove. 5 corse su 5 deterministiche | — |
 | ~~**1j**~~ | ✅ **CHIUSA il 28/7 con una misura, non con un cerotto**: l'ipotesi era la contesa di CPU, ed è falsa — 64 reload con otto browser in parallelo, zero fallimenti (mediana 310ms). Non riproducibile con un'occorrenza sola: al posto di alzare il timeout, il caricamento si ritenta una volta e stampa **le prove** (indirizzo, radice, idratazione, errori di console) perché la prossima volta il registro dica *perché* | — |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
-| **1c** | **Brand Kit** — logo, colori, caratteri, contatti riusabili. È il prerequisito di tre cose già chieste: la voce di menu del riferimento, «Per il tuo brand» nei template, e la spunta «Brand applicato» del Controllo qualità, che oggi è dichiarata non misurabile proprio per questo | Nessuno |
+| ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | **1d** | **Analytics** per chi crea (l'altra voce del riferimento che non esiste): quali progetti vengono aperti, riusati, pubblicati | I dati ci sono già nella telemetria; serve la pagina |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
 | 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |

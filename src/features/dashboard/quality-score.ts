@@ -104,9 +104,15 @@ export const qualityReport = (
     { id: "nome", state: "nd" },
     stato("formato", formatoStrano),
     { id: "verticale", state: "nd" },
-    // Brand Kit non esiste: nessun logo, nessuna tavolozza, nessun carattere
-    // salvato con cui confrontare. Resta dichiarato non valutabile finché non
-    // c'è qualcosa da valutare.
+    // Il Brand Kit ORA ESISTE (28/7, blocco 1c): logo, colori e caratteri
+    // salvati ci sono. Ma «Brand applicato» non chiede se il kit esiste —
+    // chiede se il DISEGNO lo rispetta, e per saperlo bisogna aprire il foglio
+    // e guardare i colori usati. Quello è il motore del blocco 2.
+    // Quindi resta "nd", e il motivo è cambiato: non manca più il termine di
+    // paragone, manca chi guarda il disegno. Metterci una spunta adesso
+    // vorrebbe dire dire «il tuo brand è applicato» a chi ha appena riempito
+    // un modulo — la bugia più facile da raccontare e più difficile da
+    // smascherare.
     { id: "brand", state: "nd" },
   ];
 

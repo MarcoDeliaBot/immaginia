@@ -101,13 +101,16 @@ export const SidebarRoutes = ({
         badgeText={t("dash.nav.new")}
         isActive={pathname === "/genera-immagini"}
       />
+      {/* ACCESA il 28/7 (blocco 1c). Era spenta con «PRESTO» perche' dietro
+          non c'era niente, e Marco l'aveva chiesta tre volte: una voce che
+          porta a una pagina vuota insegna a diffidare di tutto il menu.
+          Adesso la pagina c'e', quindi la voce e' un collegamento vero. */}
       <SidebarItem
         expanded={expanded}
-        href="/dashboard"
+        href="/brand-kit"
         icon={Palette}
         label={t("dash.nav.brandKit")}
-        badgeText={t("dash.nav.soon")}
-        disabled
+        isActive={pathname.startsWith("/brand-kit")}
       />
       <SidebarItem
         expanded={expanded}

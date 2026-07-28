@@ -569,3 +569,25 @@ export const productEvents = pgTable("product_event", {
     table.occurredAt,
   ),
 ]);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// BRAND KIT (28/7, blocco 1c): logo, colori, caratteri e contatti riusabili.
+// Una riga per persona — `userId` e' la chiave. Il multi-brand (un'agenzia con
+// dieci clienti) resta possibile: diventare `(userId, kitId)` e' una
+// migrazione, non una riscrittura.
+// I colori stanno come JSON in una colonna testo: sono al massimo otto, non si
+// interrogano mai singolarmente, e una tabella figlia per otto stringhe
+// sarebbe una join in piu' a ogni apertura dell'editor.
+// ─────────────────────────────────────────────────────────────────────────────
+export const brandKit = pgTable("brand_kit", {
+  userId: text("userId").primaryKey(),
+  name: text("name").notNull().default(""),
+  logoUrl: text("logoUrl"),
+  colors: text("colors").notNull().default("[]"),
+  fontHeading: text("fontHeading"),
+  fontBody: text("fontBody"),
+  contactEmail: text("contactEmail"),
+  contactPhone: text("contactPhone"),
+  contactSite: text("contactSite"),
+  updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
+});

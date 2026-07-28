@@ -8,7 +8,15 @@ import { useState } from "react";
 import { ColorPicker } from "@/features/editor/components/color-picker";
 
 export default function ColorPreview() {
-  if (process.env.NODE_ENV !== "development") notFound();
+  // Anche nelle build E2E (28/7): è la sola superficie in cui il selettore
+  // colore si apre da solo, e serve a verificare che i colori del Brand Kit ci
+  // arrivino davvero. Senza, quella verifica sarebbe una spunta compiacente.
+  if (
+    process.env.NODE_ENV !== "development" &&
+    process.env.NEXT_PUBLIC_E2E !== "true"
+  ) {
+    notFound();
+  }
   const [value, setValue] = useState("rgba(0,0,0,1)");
   return (
     <div className="min-h-screen bg-slate-50 p-8">

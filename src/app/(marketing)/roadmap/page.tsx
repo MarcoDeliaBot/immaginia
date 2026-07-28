@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-39";
+const ROADMAP_VERSION = "2026.07.28-40";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-40
+  "Brand Kit: logo, colori, caratteri e contatti in un posto solo — per smettere di ricercare «che rosso avevo usato?» a ogni volantino",
+  "I colori del kit compaiono nel selettore dell'editor, sopra quelli del progetto: aprendo il selettore, «che cosa dovrei usare» viene prima di «che cosa ho usato»",
+  "La voce «Brand Kit» nel menu non è più spenta con «Presto»: adesso porta a una pagina vera",
   // Release 2026.07.28-39
   "Corretto: il messaggio d'errore dell'accesso aveva un contrasto sotto la norma (4,32 contro 4,5) in tutte e cinque le schermate di autenticazione — ed è il testo che si legge proprio quando si è bloccati fuori",
   "Lo stesso messaggio viene ora annunciato dai lettori di schermo: prima compariva dopo l'invio e non veniva letto",

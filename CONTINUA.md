@@ -317,6 +317,79 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-40 — il Brand Kit, cioe' la voce di menu chiesta tre volte
+
+Marco: «vai avanti con 1c». Era il blocco che ho tenuto chiuso piu' a lungo:
+tre volte mi ha chiesto la voce «Brand Kit» nel menu, e tre volte ho risposto
+che dietro non c'era niente e che una voce che porta a una pagina vuota insegna
+a diffidare di tutto il menu. Oggi c'e' il dietro.
+
+### La decisione che regge la pagina
+
+**I colori vengono per primi**, prima del nome e prima del logo. Non e' ordine
+estetico: «che rosso avevo usato?» e' la domanda che fa perdere dieci minuti a
+ogni volantino, ed e' l'unica ragione per cui questa pagina esiste. Il nome e i
+contatti sono comodi; i colori sono il motivo.
+
+### E per la stessa ragione, il kit finisce nell'editor
+
+Una pagina che raccoglie dati e non li restituisce dove servono e' un modulo.
+La fila «Il tuo brand» compare nel selettore colore, **sopra** i colori del
+progetto: quelli del progetto dicono «che cosa ho usato qui», quelli del brand
+«che cosa devo usare» — e quando si apre il selettore per scegliere, la seconda
+domanda viene prima.
+
+Il kit si legge dal componente, non dai cinque chiamanti: i selettori colore
+sono cinque (riempimento, contorno, sfondo, testo, ombra) e passarlo a mano da
+ognuno sarebbe stato cinque occasioni di dimenticarlo. La chiave della richiesta
+e' condivisa, quindi la lettura del database e' **una per sessione** — la quota
+Neon e' finita davvero il 26/7 e da allora ogni lettura nuova si giustifica.
+
+### Le regole sui colori
+
+Massimo **otto** (una fila di venti non e' una tavolozza: e' la cronologia dei
+tentativi, ed e' anche quanto ne sta in una riga del selettore) · normalizzati a
+`#rrggbb` accettando `#FFF`, `rgb(...)`, con o senza cancelletto, perche' e' cio'
+che una persona incolla davvero · niente doppioni, perche' due pallini identici
+affiancati sembrano un errore di disegno e chi li vede prova a capire una
+differenza che non c'e'.
+
+### Un kit solo per persona, e perche'
+
+Il multi-brand (l'agenzia con dieci clienti) e' una richiesta vera, ma e' anche
+il modo piu' rapido per trasformare questa pagina in un gestionale: selettore di
+contesto, kit attivo, cosa succede ai progetti quando cambi kit. `brand_kit` ha
+`userId` come chiave: diventare `(userId, kitId)` sara' una migrazione, non una
+riscrittura.
+
+### Quello che NON si chiude
+
+La spunta «Brand applicato» del Controllo qualita' resta «Non verificato», e il
+motivo e' **cambiato**: prima mancava il termine di paragone, adesso manca chi
+guarda il disegno. «Brand applicato» non chiede se il kit esiste, chiede se il
+foglio lo rispetta — e per quello serve il motore del blocco 2. Metterci una
+spunta adesso vorrebbe dire dire «il tuo brand e' applicato» a chi ha appena
+riempito un modulo.
+
+### Verifica
+
+12 prove unitarie sulla logica dei colori · **17/17** nel browser, fra cui
+quella che conta davvero: i colori salvati compaiono nel selettore dell'editor
+e **premendoli il colore cambia**. Per averla vera ho dovuto aprire
+`dev/color-preview` anche nelle build E2E: la prima versione di quella verifica
+passava comunque, ed era esattamente l'antipattern che ho passato la giornata a
+smontare.
+
+### Da fare dopo il deploy
+
+**Chiamare la migrazione**: `/admin` → «Esegui la migrazione», e controllare che
+`tables` contenga `brand_kit`. Finche' non passa, la pagina mostra il modulo
+vuoto (GET risponde 200 con un kit vuoto) ma il salvataggio risponde 503 con un
+messaggio leggibile — perche' li' la differenza conta: dire «salvato» senza aver
+salvato e' la bugia peggiore che possa fare un modulo.
+
+---
+
 ## ✅ RELEASE 2026.07.28-39 — «suite instabile» era una diagnosi sbagliata
 
 Marco: «vai avanti con 1i e 1j». Erano scritti tutti e due come test ballerini.

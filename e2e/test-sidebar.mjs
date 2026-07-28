@@ -115,9 +115,19 @@ check(voci.length > 0 && voci.every((i) => i.hasIcon), "ogni voce di navigazione
 check(!!perHref("/account"), "voce Impostazioni account → /account");
 check(!!perHref("/video") && !!perHref("/gallery") && !!perHref("/modelli"), "Video Studio, Community e Template presenti");
 check(!perHref("/billing"), "Billing NON è nella sidebar");
+// La regola non è mai stata «queste due voci non ci sono»: è **una voce di
+// menu porta a una pagina che esiste**. Fino al 27/7 significava tenerle
+// spente, perché dietro non c'era niente e una voce che apre il vuoto insegna
+// a diffidare di tutto il menu. Dal 28/7 il Brand Kit ha la sua pagina, quindi
+// per lui la stessa regola si verifica al contrario: il collegamento DEVE
+// esserci. Analytics resta fuori finché non esiste.
 check(
-  !hrefs.some((i) => i.href === "/brand-kit" || i.href === "/analytics"),
-  "Brand Kit e Analytics restano fuori finché non esistono",
+  hrefs.some((i) => i.href === "/brand-kit"),
+  "Brand Kit è nel menu, adesso che dietro c'è una pagina",
+);
+check(
+  !hrefs.some((i) => i.href === "/analytics"),
+  "Analytics resta fuori dal menu finché non esiste",
 );
 
 // il supporto sta in fondo, sotto l'account
