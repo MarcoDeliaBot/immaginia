@@ -333,9 +333,17 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
             </Btn>
           )}
 
-          {!isText && (
+          {/* SPECCHIA VALE ANCHE PER I TESTI (29/7, voce 2e). Marco l'aveva
+              segnalato come «non funziona»: funzionava, ma il pulsante era
+              nascosto proprio per i testi — e per chi lo cerca e non lo trova
+              la differenza fra «assente» e «rotto» non esiste. Un testo
+              rovesciato e' un effetto vero (riflessi, stampa su vetro,
+              specchiature grafiche) e Canva lo permette: toglierlo era una
+              decisione presa al posto di chi disegna. */}
+          {(
             <div className="relative">
               <Btn
+                testid="ft-flip"
                 label={t("props.flip")}
                 onClick={() => togglePopover("flip")}
                 active={openPopover === "flip"}
@@ -347,6 +355,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                   <Hint label={t("props.flipH")} side="bottom" sideOffset={4}>
                     <button
                       type="button"
+                      data-testid="ft-flip-h"
                       aria-label={t("props.flipH")}
                       onClick={() => {
                         editor?.flipHorizontal();
@@ -360,6 +369,7 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                   <Hint label={t("props.flipV")} side="bottom" sideOffset={4}>
                     <button
                       type="button"
+                      data-testid="ft-flip-v"
                       aria-label={t("props.flipV")}
                       onClick={() => {
                         editor?.flipVertical();
