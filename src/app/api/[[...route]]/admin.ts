@@ -217,12 +217,17 @@ const app = new Hono<{ Variables: AdminVariables }>()
     // Senza questa distinzione il pannello mostrava STORAGE_PUBLIC_URL con la
     // croce accanto a "chiavi indispensabili", facendo sembrare bloccante una
     // variabile facoltativa (segnalato da Marco il 24/7).
-    const REQUIRED = ["endpoint", "bucket", "accessKey", "secret"] as const;
+    const REQUIRED = ["endpoint", "bucket", "accessKey", "secret", "publicUrl"] as const;
     const missingRequired = REQUIRED.filter((name) => !present[name]);
     const base = {
       present,
       required: REQUIRED,
-      optional: ["region", "publicUrl"],
+      // `publicUrl` NON e' piu' opzionale (28/7): senza, le immagini vengono
+      // spostate su R2 e nel progetto finisce l'endpoint API, che risponde 401
+      // a chi non firma la richiesta — cioe' il browser. Il pannello deve
+      // mostrarla fra le OBBLIGATORIE, altrimenti dice che va tutto bene
+      // mentre le immagini dei progetti non si aprono.
+      optional: ["region"],
       missingRequired,
       endpointHost,
       bucket: env.bucket ?? null,

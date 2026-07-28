@@ -86,8 +86,31 @@ export const readStorageEnv = (): StorageEnv => ({
   publicUrl: process.env.STORAGE_PUBLIC_URL,
 });
 
+// ─────────────────────────────────────────────────────────────────────────────
+// `STORAGE_PUBLIC_URL` È OBBLIGATORIA (28/7 — segnalazione di Marco: «quando
+// apro qualunque progetto le immagini spariscono»).
+//
+// Prima non lo era, e questo era il difetto: senza di lei `publicUrl()` ripiega
+// sull'**endpoint API** di R2 (`…r2.cloudflarestorage.com/<bucket>/…`), che a
+// una richiesta non firmata risponde 401. Il sistema si considerava
+// configurato, spostava le immagini fuori dal database e scriveva nel progetto
+// un indirizzo **che nessun browser può aprire**. Il disegno restava intatto,
+// le immagini sparivano — e non c'era nessun avviso, perché il caricamento su
+// R2 riusciva benissimo: a fallire era la lettura, altrove, dopo.
+//
+// La regola che ne esce, ed è la stessa già scritta nella bonifica: **meglio
+// pesante che mancante**. Senza un indirizzo pubblico verificato le immagini
+// restano in linea nel progetto — costa egress, ma si vedono. Un'immagine che
+// non si apre non è un risparmio: è un lavoro perso.
+// ─────────────────────────────────────────────────────────────────────────────
 export const isStorageConfigured = (env: StorageEnv = readStorageEnv()): boolean =>
-  Boolean(env.endpoint && env.bucket && env.accessKeyId && env.secretAccessKey);
+  Boolean(
+    env.endpoint &&
+      env.bucket &&
+      env.accessKeyId &&
+      env.secretAccessKey &&
+      env.publicUrl?.trim(),
+  );
 
 let cached: StorageProvider | null = null;
 
