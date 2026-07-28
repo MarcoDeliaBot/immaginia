@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-42`, **il motore del Controllo qualità**: il pannello smette di leggere i metadati e apre il disegno — testo troppo piccolo, contrasto sotto norma, immagini sgranate, elementi fuori foglio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-43`, **il «+» della testata crea davvero**: era un collegamento alla Dashboard, quindi da lì non faceva niente — prima segnalazione dal telefono, chiusa come ponte) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,35 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-43 — il «+» della testata (voce 2b), come ponte
+
+Prima segnalazione di Marco dal telefono. **Non era rotto**: era un
+`<Link href="/dashboard">`, quindi premuto DALLA Dashboard portava dove sei già.
+
+### Perché è un ponte e non la versione finale
+
+Volevo un **menu con i tre percorsi** del Cockpit. Costava ~3KB sul budget
+bloccante del pacchetto iniziale dell'editor. Ho pagato tre volte prima di
+chiedere: file separato con `next/dynamic` (**peggio** — l'infrastruttura pesa
+più di ciò che risparmia), `fetch` grezza al posto della mutazione react-query
+(3.087 → 2.899), niente menu e creazione diretta (2.899 → **305**).
+
+A 305 byte mi sono fermato e ho chiesto invece di alzare il tetto da solo.
+Marco: «fai B, e intanto A come ponte». Il tetto sale **una volta, con la
+scadenza scritta accanto** (voce **2g**): quando il pacchetto sarà dimagrito,
+torna a 1.398.000 e qui torna il menu.
+
+### Una diagnosi che avevo dato sbagliata
+
+Avevo scritto che «`/editor` vive dentro `(dashboard)`». **È falso**: sta in
+`src/app/editor/[projectId]`. Il costo passa dai **chunk condivisi** — il budget
+somma tutti i moduli client del manifesto dell'editor, e il codice della testata
+finisce in un pacchetto che l'editor scarica pur non mostrandola mai. Corretto
+nei due commenti in cui l'avevo scritto: una spiegazione falsa nel codice è
+peggio di nessuna spiegazione.
+
+---
 
 ## ✅ RELEASE 2026.07.28-42 — il motore del Controllo qualità (blocco 1b, prima parte)
 
@@ -1390,6 +1419,7 @@ più nemmeno delle righe giuste.
 | **2d** | **Le immagini non si importano** (segnalato da Marco, 28/7). **Non ancora riprodotto**, ma due cose sono certe leggendo il codice: il limite è **4MB** (una foto di telefono spesso lo supera) e **non c'è nessun `onUploadError`** — quindi un caricamento fallito non dice niente e sembra che il pulsante sia morto. Da verificare anche che le chiavi di UploadThing siano configurate in produzione | Nessuno per il messaggio d'errore e il limite; **le chiavi in produzione le vede solo Marco** |
 | **2e** | **«Specchia» non funziona sulle immagini** (segnalato da Marco, 28/7). **Non riprodotto**: `flipHorizontal`/`flipVertical` esistono, cambiano `flipX`/`flipY`, ridisegnano e salvano, e sono cablati sia nella barra fluttuante sia nel pannello. Serve una prova nel browser su un'immagine vera prima di dire qualunque cosa — è esattamente il tipo di segnalazione in cui oggi ho sbagliato due diagnosi su due (1e, 1j) fidandomi del ragionamento invece di misurare | Nessuno |
 | **2f** | **Generare musica con l'AI**: chiesto da Marco, e **non è mai entrato in roadmap**. Esiste solo la musica di **sottofondo** nello Studio Video (carichi un audio, si mixa in export) e una riga in `docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna. Serve che Marco riporti le repository che aveva indicato | **Le repository le ha Marco** |
+| **2g** | **Dimagrire il pacchetto iniziale dell'editor** (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. Restano **campagne multi-formato** e **Ctrl+K che esegue** | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |

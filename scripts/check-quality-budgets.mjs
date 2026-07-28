@@ -442,7 +442,26 @@ if (!existsSync(manifestPath)) {
     // non ha ragione di scaricare la geometria delle curve. L'estrazione ha
     // tolto più di quanto la penna aggiungesse — quindi il tetto scende, che è
     // l'altra metà della stessa regola.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_398_000, " B");
+    // ── TETTO ALZATO UNA VOLTA, CON SCADENZA (28/7) ────────────────────────
+    // 1.398.000 -> 1.398.400: **305 byte** per il «+» della testata che adesso
+    // crea invece di collegare alla Dashboard (voce 2b). Attenzione al perche',
+    // perche' la prima spiegazione che mi ero dato era SBAGLIATA: `/editor` non
+    // sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`. Il costo
+    // passa dai CHUNK CONDIVISI: questo budget somma tutti i moduli client del
+    // manifesto dell'editor, e il codice della testata finisce in un pacchetto
+    // condiviso che l'editor scarica pur non mostrandola mai.
+    //
+    // Ho pagato tre volte prima di chiedere: menu in un file suo con
+    // `next/dynamic` (peggio, l'infrastruttura pesa piu' di cio' che
+    // risparmia), `fetch` grezza al posto della mutazione react-query
+    // (3.087 -> 2.899), niente menu e creazione diretta (2.899 -> 305).
+    //
+    // Marco ha deciso: alzarlo come PONTE, e dimagrire l'editor come lavoro a
+    // se' (voce 2g della coda). **Quando 2g e' fatta, questo torna a
+    // 1.398.000 e la testata riprende il menu con i tre percorsi.** Un tetto
+    // alzato senza una data di scadenza scritta accanto non e' piu' un tetto:
+    // e' un promemoria che si puo' alzare.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_398_400, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

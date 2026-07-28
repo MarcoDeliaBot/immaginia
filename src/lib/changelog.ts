@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-43",
+    date: "2026-07-28",
+    title: "Il «+» in alto adesso crea davvero",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il pulsante «+» della barra in alto era un collegamento alla schermata iniziale: se eri gia' li' — cioe' quasi sempre — premerlo non faceva niente, e su telefono, dove accanto non compare la parola «Crea», sembrava semplicemente rotto. Adesso crea un progetto e lo apre.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-42",
     date: "2026-07-28",
     title: "Il Controllo qualita' guarda davvero il disegno",

@@ -317,6 +317,41 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-43 — il «+» che prometteva e non manteneva
+
+Marco: «si' committa e vai avanti con 2b», e poi «fai B, e intanto A come
+ponte». Il «+» in alto era un `<Link href="/dashboard">`: premuto DALLA
+Dashboard portava dove sei gia', cioe' non faceva niente. Su schermo largo la
+parola «Crea» accanto lo fa leggere come navigazione e nessuno se ne accorge;
+su telefono resta solo il simbolo, che promette di creare.
+
+### Il menu che volevo, e perche' non c'e' (ancora)
+
+Tre percorsi come nel Cockpit. Costavano ~3KB sul budget bloccante del
+pacchetto iniziale dell'editor. Ho provato a pagarli tre volte: file separato
+con `next/dynamic` — **peggio**, l'infrastruttura pesa piu' di cio' che
+risparmia; `fetch` grezza al posto della mutazione react-query, 3.087 -> 2.899;
+niente menu e creazione diretta, 2.899 -> **305 byte**.
+
+A 305 byte mi sono fermato e **ho chiesto**, invece di alzare il tetto da solo.
+E' una regola che ho scritto io, e il valore di una regola sta nel non
+rinegoziarla ogni volta che costa. Marco ha scelto: ponte adesso, dimagrimento
+come lavoro a se' (voce 2g). Il tetto sale di 305 byte **con la scadenza scritta
+accanto**, nel commento del budget: quando 2g e' fatta, torna giu' e qui torna
+il menu.
+
+### Una diagnosi che avevo dato sbagliata, e corretta
+
+Avevo scritto — a Marco e in due commenti — che «`/editor` vive dentro
+`(dashboard)`». **E' falso**: sta in `src/app/editor/[projectId]`. Il costo
+passa dai CHUNK CONDIVISI: il budget somma tutti i moduli client del manifesto
+dell'editor, e il codice della testata finisce in un pacchetto che l'editor
+scarica pur non mostrandola mai. L'ho corretto prima di committare, perche' una
+spiegazione falsa lasciata nel codice e' peggio di nessuna spiegazione: la
+prossima persona ci costruisce sopra.
+
+---
+
 ## ✅ RELEASE 2026.07.28-42 — il motore del Controllo qualita', e sei segnalazioni
 
 Marco: «poi lavora su 1b», piu' un elenco di bug da mettere in coda e due

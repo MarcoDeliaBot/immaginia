@@ -47,6 +47,7 @@ import { useDashboardSearch } from "./dashboard-search";
 export const DashboardHeader = () => {
   const { t } = useI18n();
   const router = useRouter();
+  const creando = useRef(false);
   const pathname = usePathname();
   const { search, setSearch } = useDashboardSearch();
   const input = useRef<HTMLInputElement>(null);
@@ -132,15 +133,58 @@ export const DashboardHeader = () => {
       </div>
 
       <div className="order-2 ml-auto flex shrink-0 items-center gap-1.5 lg:order-3 lg:gap-2">
-        {/* Azione principale della testata. */}
-        <Link
-          href="/dashboard"
+        {/* ── IL «+» ADESSO CREA (28/7, voce 2b) — PONTE, non destinazione ──
+            Segnalazione di Marco: «da mobile il pulsante + non funziona». Non
+            era rotto: era un `<Link href="/dashboard">`, quindi premuto DALLA
+            Dashboard portava dove sei già — cioè non succedeva niente. Su
+            schermo largo la parola «Crea» accanto lo fa leggere come
+            navigazione; su telefono resta solo il simbolo, che promette.
+
+            Volevo un MENU con i tre percorsi del Cockpit, e non ci sta.
+            `/editor` NON sta dentro `(dashboard)` — verificato: vive in
+            `src/app/editor/[projectId]`. Il costo passa dai CHUNK CONDIVISI:
+            il budget somma tutti i moduli client del manifesto dell'editor, e
+            il codice della testata finisce in un pacchetto condiviso che
+            l'editor scarica pur non mostrandola mai. Menu, icone e mutazione
+            costavano ~3KB sul budget bloccante; provato anche con
+            `next/dynamic` — peggio, l'infrastruttura pesa più di ciò che
+            risparmia. Questa versione sfora di 305 byte, ed è il motivo per
+            cui il tetto è stato alzato **una volta, con scadenza**: quando il
+            pacchetto dell'editor sarà dimagrito (voce 2g), qui torna il menu e
+            il tetto torna giù. */}
+        <button
+          type="button"
           data-testid="header-create"
+          aria-label={t("dash.header.create")}
+          onClick={async () => {
+            // `useRef` e non uno stato: serve solo contro il doppio tocco, e
+            // uno stato costringerebbe a ridisegnare la testata.
+            if (creando.current) return;
+            creando.current = true;
+            try {
+              const risposta = await fetch("/api/projects", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  name: t("dash.untitled"),
+                  json: "",
+                  width: 1080,
+                  height: 1080,
+                }),
+              });
+              const corpo = await risposta.json().catch(() => null);
+              const id = corpo?.data?.id;
+              if (id) router.push(`/editor/${id}`);
+              else creando.current = false;
+            } catch {
+              creando.current = false;
+            }
+          }}
           className="inline-flex h-10 items-center gap-1.5 rounded-[10px] bg-violet-600 px-3.5 text-[14.5px] font-semibold text-white transition hover:bg-violet-500 lg:h-[42px] lg:px-5"
         >
           <Plus className="size-[18px]" />
           <span className="hidden sm:inline">{t("dash.header.create")}</span>
-        </Link>
+        </button>
 
         <MessagesIcon />
         <NotificationBell />
