@@ -270,6 +270,24 @@ check(
   (await page.locator('[data-testid="clip-drop-indicator"]').isVisible()) === false,
   "al rilascio l'indicatore sparisce",
 );
+check(
+  await page.evaluate(() => document.body.style.userSelect === ""),
+  "e la pagina torna selezionabile: il blocco dura solo il gesto",
+);
+
+// Il menu si apre DENTRO lo schermo. La timeline sta in fondo alla pagina:
+// aprendolo sempre verso il basso, i comandi finivano oltre il bordo.
+await page.locator('[data-testid="video-clip"]').first().hover();
+await page.locator('[data-testid="clip-menu"]').first().click();
+await page.waitForTimeout(300);
+const box = await page.locator('[data-testid="clip-menu-panel"]').boundingBox();
+const alto = await page.evaluate(() => window.innerHeight);
+check(
+  box !== null && box.y >= 0 && box.y + box.height <= alto,
+  `il menu sta tutto dentro lo schermo (${Math.round(box?.y ?? -1)}–${Math.round((box?.y ?? 0) + (box?.height ?? 0))} su ${alto})`,
+);
+await page.keyboard.press("Escape");
+await page.waitForTimeout(200);
 
 console.log("— console —");
 const bloccanti = errori.filter((e) => !/favicon|manifest|404|Failed to load resource/i.test(e));

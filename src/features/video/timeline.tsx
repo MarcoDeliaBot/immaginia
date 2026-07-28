@@ -68,6 +68,9 @@ const ALTEZZA_TRACCIA = 46;
  * la barra smette di essere proporzionale quando diventare piu' stretta
  * significherebbe diventare inutilizzabile.
  */
+/** Quattro voci da 40 px piu' il bordo del pannello: serve PRIMA di aprirlo,
+ *  per sapere da che parte aprirlo. */
+const ALTEZZA_MENU = 168;
 const LARGHEZZA_MIN_CLIP = 96;
 
 /** La clip vista dalla timeline: il minimo che serve per disegnarla. */
@@ -300,7 +303,15 @@ export const VideoTimeline = ({
       // SOGLIA ANTI-CLIC: sotto i 5 px non e' un trascinamento, e' una mano che
       // trema mentre clicca. Senza, selezionare una clip la riordinerebbe.
       if (!r.iniziato && Math.abs(e.clientX - r.partenzaX) < 5) return;
-      r.iniziato = true;
+      if (!r.iniziato) {
+        r.iniziato = true;
+        // Trascinare col tasto premuto fa SELEZIONARE il testo della pagina:
+        // nello screenshot si vedeva l'azzurro colare dalla clip fino alla
+        // traccia dei testi. Si spegne per la durata del gesto e si rimette
+        // com'era al rilascio — non con `preventDefault` sul `pointerdown`,
+        // che toglierebbe anche il fuoco da tastiera alla barra.
+        document.body.style.userSelect = "none";
+      }
       const el = pistaRef.current;
       const ind = indicatoreRef.current;
       if (!el || !ind) return;
@@ -327,6 +338,7 @@ export const VideoTimeline = ({
       }
       riordinoRef.current = null;
       destinazioneRef.current = null;
+      document.body.style.userSelect = "";
       if (indicatoreRef.current) indicatoreRef.current.style.display = "none";
     };
     window.addEventListener("pointermove", muovi);
@@ -536,10 +548,20 @@ export const VideoTimeline = ({
                     onClick={(e) => {
                       e.stopPropagation();
                       const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                      // La timeline sta IN FONDO alla pagina: un pannello che si
+                      // apre sempre verso il basso finisce fuori dallo schermo e
+                      // i comandi non si vedono. Se sotto non ci sta, si ribalta
+                      // sopra il pulsante.
+                      const ci_sta_sotto =
+                        r.bottom + 4 + ALTEZZA_MENU <= window.innerHeight;
                       setMenuClip(
                         menuClip?.id === clip.id
                           ? null
-                          : { id: clip.id, x: r.left, y: r.bottom + 4 },
+                          : {
+                              id: clip.id,
+                              x: r.left,
+                              y: ci_sta_sotto ? r.bottom + 4 : r.top - ALTEZZA_MENU - 4,
+                            },
                       );
                       onSelectClip(clip.id);
                     }}

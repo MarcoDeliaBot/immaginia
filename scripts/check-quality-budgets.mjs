@@ -474,7 +474,9 @@ if (!existsSync(manifestPath)) {
     // risparmiare mezzo kilobyte: si alza il tetto e lo si scrive.
     // Rientra nella stessa scadenza della voce 2g.
     // 1.399.000 -> 1.399.050 (28/7, terzo scatto — il piu' debole dei tre):
-    // **32 byte**, una sola voce di dizionario. Il menu compatto della timeline
+    // **32 byte**, di cui **1 non e' mio**: la corsa precedente (i livelli che
+    // si trascinano col dito) era gia' rossa a 1.399.001 / 1.399.000, un solo
+    // byte oltre. Gli altri 31 sono una voce di dizionario. Il menu compatto della timeline
     // video ha un pulsante «...» che senza etichetta, a chi usa un lettore di
     // schermo, si annuncia come «pulsante» e basta. `video.clipActions` lo fa
     // dire «Azioni della clip».
