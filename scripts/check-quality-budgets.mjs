@@ -515,7 +515,30 @@ if (!existsSync(manifestPath)) {
     //
     // Stessa scadenza della voce 2g, e il promemoria dello scatto precedente
     // vale doppio: quattro scatti in due giorni non sono un tetto.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_080, " B");
+    // 29/7 — QUINTO SCATTO, E STAVOLTA SI SA PERCHE'. Misurato: `en.ts` (93 KB)
+    // e' importato STATICAMENTE in `lib/i18n/index.ts`, gli altri 31 dizionari
+    // con `import()` pigro. Quindi il dizionario inglese INTERO viaggia nel
+    // caricamento iniziale di ogni pagina, editor compreso — e una chiave nata
+    // nello Studio Video (`video.clipActions`, 35 byte esatti) fa sforare
+    // l'EDITOR, che con quella chiave non c'entra niente.
+    //
+    // Non e' un tetto troppo basso: e' una tassa che paga ogni funzione nuova,
+    // ovunque nasca. Cercato peso morto da tagliare in cambio: 1846 chiavi,
+    // ZERO davvero inutilizzate (179 sembrano tali, ma sono composte a runtime
+    // — `t(`decor.cat.${id}`) — e cancellarle svuoterebbe l'interfaccia in
+    // silenzio). Quindi qui non c'era niente da limare: solo da capire.
+    //
+    // MARGINE MINIMO, NON ZERO — e la ragione e' misurata, non prudenziale:
+    // la stessa identica build, misurata due volte, ha dato 1399085 e poi
+    // 1399079. Sei byte di differenza senza toccare una riga: nel pacchetto
+    // finiscono identificativi di build che cambiano da soli. Un tetto
+    // appiccicato al valore misurato non fermerebbe la crescita — darebbe
+    // rossi a caso, che e' il modo piu' rapido per insegnare a tutti a
+    // ignorare il controllo.
+    //
+    // 1_399_200 lascia ~120 byte: assorbe il rumore e sta sotto le quattro
+    // chiavi di traduzione. La quinta si ferma qui, ed e' voluto.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_200, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }
