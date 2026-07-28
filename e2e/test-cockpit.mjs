@@ -198,7 +198,113 @@ try {
   // assoluto (sezione 16, «non scendere sotto 11px»).
   check(smallest >= 11, `nessun testo sotto gli 11px nel Cockpit (minimo ${smallest}px)`);
 
-  // ── 6. Il caso che rompe le testate «riprendi»: nessun progetto ──────────
+  // ── 6. LA SEZIONE TEMPLATE (28/7, punto 1f della coda) ───────────────────
+  //
+  // Questa sezione non era montata nell'anteprima di sviluppo, quindi non
+  // compariva in nessuno screenshot e nessuna prova la guardava: era l'unico
+  // pezzo della riprogettazione **mai visto con gli occhi**. Guardandolo sono
+  // usciti due difetti veri, ed è per quelli che esistono queste righe.
+  //
+  // Il primo caso è il piu' importante: **un template senza miniatura**. La
+  // miniatura si genera al salvataggio, quindi uno appena pubblicato — o uno
+  // la cui generazione e' fallita — ne e' privo. Prima faceva sparire l'INTERA
+  // sezione (stringa vuota in `next/image`, idratazione fallita): non una card
+  // rotta, nessuna card. In silenzio.
+  console.log("\n── la sezione template, guardata");
+  const finti = Array.from({ length: 12 }, (_, i) => ({
+    id: `tpl${i + 1}`,
+    name: `Template ${i + 1}`,
+    // Misure diverse apposta: quadrato, verticale e orizzontale nella stessa
+    // riga sono il caso in cui un riquadro sbagliato taglia il disegno.
+    width: [1080, 1080, 1920, 900][i % 4],
+    height: [1080, 1920, 1080, 1200][i % 4],
+    isPro: i % 5 === 0,
+    // Il quarto senza miniatura: e' il caso che faceva sparire tutto.
+    thumbnailUrl:
+      i === 3
+        ? null
+        : "data:image/svg+xml;utf8," +
+          encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="80"><rect width="100%" height="100%" fill="#4c1d95"/></svg>`,
+          ),
+  }));
+  await pg.route("**/api/projects/templates*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: finti }),
+    }),
+  );
+  await pg.goto(`${BASE}/dev/dashboard-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="templates-section"]', { timeout: 40_000 });
+  check(true, "la sezione esiste anche con un template senza miniatura");
+
+  const tpl = await pg.evaluate(() => {
+    const sezione = document.querySelector('[data-testid="templates-section"]');
+    const griglia = sezione.querySelector(".grid");
+    const cards = [...griglia.children];
+    const imgs = [...griglia.querySelectorAll("img")];
+    const testi = [...sezione.querySelectorAll("p, h2, a")].filter(
+      (n) => (n.textContent || "").trim() && !n.querySelector("*"),
+    );
+    return {
+      cards: cards.length,
+      immagini: imgs.length,
+      tutteCaricate: imgs.every((i) => i.complete && i.naturalWidth > 0),
+      segnaposto: sezione.querySelectorAll('[data-testid="template-thumb-missing"]').length,
+      // Per ogni card: il riquadro e' 4:5 e il riempimento segue il formato.
+      fit: imgs.map((i) => {
+        const box = i.closest("div").getBoundingClientRect();
+        return {
+          boxRatio: +(box.width / box.height).toFixed(2),
+          fit: getComputedStyle(i).objectFit,
+        };
+      }),
+      seeAll: sezione.querySelector('[data-testid="templates-see-all"]')?.getAttribute("href"),
+      // Il titolo della sezione NON deve ripetere il pulsante della scheda
+      // «Crea»: due cose diverse con lo stesso nome insegnano che il nome non
+      // vuol dire niente.
+      titolo: sezione.querySelector("h2")?.textContent?.trim(),
+      pulsanteCrea: document
+        .querySelector('[data-testid="cockpit-path-template"]')
+        ?.textContent?.trim(),
+      minFont: Math.min(...testi.map((n) => parseFloat(getComputedStyle(n).fontSize))),
+      esceADestra:
+        griglia.getBoundingClientRect().right >
+        document.querySelector("main").getBoundingClientRect().right + 1,
+    };
+  });
+
+  check(tpl.cards === 6, `sei template per riga, non quattro su sei colonne (${tpl.cards})`);
+  check(tpl.segnaposto === 1, "quello senza miniatura mostra un segnaposto, non un buco");
+  check(
+    tpl.immagini === 5 && tpl.tutteCaricate,
+    `le miniature si caricano davvero (${tpl.immagini} immagini)`,
+  );
+  // 0,8 = 4:5. Il riquadro uniforme e' cio' che impedisce alla griglia di
+  // allungare tutte le card quanto la piu' alta: prima ogni formato prendeva la
+  // forma della storia 9:16 e `object-cover` tagliava i fianchi — lo stesso
+  // difetto per cui «-50%» si leggeva «50%» sulle card progetto.
+  check(
+    tpl.fit.every((f) => Math.abs(f.boxRatio - 0.8) < 0.06),
+    `ogni riquadro e' 4:5 (${tpl.fit.map((f) => f.boxRatio).join(", ")})`,
+  );
+  check(
+    tpl.fit.every((f) => ["cover", "contain"].includes(f.fit)),
+    "il riempimento e' scelto, non lasciato al caso",
+  );
+  check(tpl.seeAll === "/modelli", `«Vedi tutti» porta a /modelli (${tpl.seeAll})`);
+  check(
+    !!tpl.titolo && tpl.titolo !== tpl.pulsanteCrea?.split("\n")[0],
+    `il titolo della sezione non ripete il pulsante «Crea» (${tpl.titolo})`,
+  );
+  check(tpl.minFont >= 13, `niente testo sotto i 13px nei template (${tpl.minFont}px)`);
+  check(!tpl.esceADestra, "la griglia non esce dal contenuto");
+
+  // ── 7. Il caso che rompe le testate «riprendi»: nessun progetto ──────────
   console.log("\n── utente senza progetti");
   await pg.route("**/api/projects?*", (route) =>
     route.fulfill({

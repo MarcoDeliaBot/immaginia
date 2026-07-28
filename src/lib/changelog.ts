@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-38",
+    date: "2026-07-28",
+    title: "La sezione «Template», guardata per la prima volta",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Bastava UN template senza anteprima perche' l'INTERA sezione «Template» sparisse dalla schermata iniziale: niente titolo, nessuna card, nessun errore. L'anteprima si genera al salvataggio, quindi succedeva con ogni template appena pubblicato.",
+      },
+      {
+        kind: "corretto",
+        text: "Le anteprime dei template venivano tagliate ai fianchi: un post quadrato e una presentazione orizzontale prendevano la forma di una storia verticale. Adesso ogni formato si vede intero, come gia' accade per i progetti.",
+      },
+      {
+        kind: "migliorato",
+        text: "La sezione si chiama «Template» e non piu' «Parti da un template», che era gia' il nome del pulsante appena sopra: due cose diverse non portano piu' lo stesso nome.",
+      },
+    ],
+  },
+  {
     version: "2026.07.27-37",
     date: "2026-07-27",
     title: "La schermata iniziale, allineata al disegno approvato",

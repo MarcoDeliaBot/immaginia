@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **27 luglio 2026** (roadmap `2026.07.27-37`, Dashboard allineata al mockup: logo unico, icone colorate, cinque colonne — e quello che resta fuori) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-38`, la sezione template guardata per la prima volta: una miniatura mancante la faceva sparire tutta) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,31 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-38 — la sezione template, guardata per la prima volta
+
+Il punto **1f** della coda diceva: «la sezione template non è mai stata
+verificata con gli occhi». Il motivo era strutturale — `dev/dashboard-preview`
+**non la montava**, e quella pagina è la superficie su cui girano nove suite e
+si fanno gli screenshot. Montata e guardata, sono usciti tre difetti veri.
+
+| | Che cosa succedeva | Perché contava |
+|---|---|---|
+| **1** | **Un solo template senza miniatura faceva sparire l'INTERA sezione.** `thumbnailUrl \|\| ""` finiva in `next/image`; il browser tratta `src=""` come «ricarica la pagina», React fallisce l'idratazione di quel sottoalbero e non resta nulla: né titolo, né card, né «Vedi tutti» | La miniatura si genera al salvataggio: **ogni template appena pubblicato** ne era privo. In silenzio, senza errori a schermo |
+| **2** | **Le anteprime venivano tagliate ai fianchi.** Il riquadro aveva `aspectRatio: w/h` e insieme `h-full`, e `h-full` vince: in griglia tutte le card si allungano quanto la più alta, quindi ogni formato prendeva la forma della storia 9:16 — misurato, 191×342 anche per le miniature 1080×1080 e 1920×1080 | È lo stesso difetto per cui «-50%» si leggeva «50%» sulle card progetto, chiuso con la stessa regola: riquadro 4:5, i verticali riempiono, gli altri si vedono interi |
+| **3** | **«Parti da un template» compariva due volte nella stessa schermata**: pulsante nella scheda «Crea» e titolo della sezione, in tutte e trentadue le lingue | Due cose diverse con lo stesso nome insegnano che il nome non vuol dire niente. Ora le sezioni si chiamano come le voci di menu (nomi), i pulsanti dicono cosa fanno |
+
+**E un quarto, che riguarda la fiducia nell'anteprima**: `dev/dashboard-preview`
+riproduceva ancora la struttura **vecchia** — testata dentro la colonna del
+contenuto, barra laterale sopra — cioè esattamente quella che il 27/7 aveva
+prodotto il «logo duplicato» e che in produzione era già corretta. Verificare lì
+dentro voleva dire verificare il passato. Ora la struttura è quella del layout
+vero.
+
+Dieci verifiche nuove in `e2e/test-cockpit.mjs` (29/29), la prima delle quali è
+il template senza miniatura.
+
+---
 
 ## ✅ RELEASE 2026.07.27-37 — la Dashboard allineata al mockup, e i tre punti che restano fuori
 
@@ -1146,7 +1171,7 @@ più nemmeno delle righe giuste.
 |---:|---|---|
 | **1** | **Sezioni dell'elenco progetti**: «Continua a lavorare», «Condivisi con te», «Pubblicati» come **raggruppamenti** e non come filtri. È l'ultima cosa del punto 3 di Marco ancora aperta — la toolbar a una riga con le cinque viste è ✅ fatta nella rel. 37 | Nessuno: interamente nel repository |
 | ~~**1e**~~ | ✅ **CHIUSA il 28/7 da Marco: «tieni A, lascia l'hero com'è».** L'hero resta a **405px** e il bersaglio dei 320 è **ritirato**. Misurando si era visto che non erano le card di creazione a tenere alta la riga — schiacciarle vale 14px — ma la scheda «riprendi», il cui minimo senza perdere contenuto è 336px con l'anteprima del progetto ridotta da 182 a 127px. Lo scambio vero era **hero più bassa ⇄ anteprima più piccola del progetto che stai riprendendo**, e Marco ha scelto l'anteprima. Non è un lavoro rimandato: è una misura che non si insegue più | — |
-| **1f** | **La sezione template non è mai stata verificata con gli occhi**: non compare nell'anteprima di sviluppo, quindi negli screenshot non c'è. Il `limit` è a 12 con 6 mostrati e il link «Vedi tutti i template» c'è, ma **frecce laterali e caricamento delle immagini non li ho visti**. Va messa nell'anteprima e guardata | Nessuno |
+| ~~**1f**~~ | ✅ **CHIUSA il 28/7**: montata nell'anteprima e guardata. Ha reso tre difetti — una miniatura mancante faceva sparire tutta la sezione, le anteprime venivano tagliate, e il titolo ripeteva il pulsante sopra di sé. Più un quarto: l'anteprima riproduceva la struttura vecchia della testata, quindi ci si verificava contro una pagina che in produzione non esiste più. Dieci prove nuove nella suite del Cockpit | — |
 | **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
 | **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2) e col **Brand Kit** (blocco 1c) — non prima, e non mettendoci una spunta | Nessuno, ma dipende da 1c e 2 |
 | **1i** | **La suite `test:e2e:a11y` non è deterministica** (trovato il 27/7): stesso codice e stesso build danno tre esiti diversi. Un gate ballerino smette di essere letto | Nessuno |

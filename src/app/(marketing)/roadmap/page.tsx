@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.27-37";
+const ROADMAP_VERSION = "2026.07.28-38";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-38
+  "Corretto: bastava UN template senza anteprima perché l'intera sezione «Template» sparisse dalla schermata iniziale — nessun errore, solo una riga che non c'era. L'anteprima si genera al salvataggio, quindi capitava con ogni template appena pubblicato",
+  "Corretto: le anteprime dei template venivano tagliate ai fianchi — un post quadrato e una presentazione orizzontale prendevano la forma di una storia verticale. Ora ogni formato si vede intero",
+  "La sezione «Template» non si chiama più come il pulsante «Parti da un template» che le sta sopra: due cose diverse non portano più lo stesso nome",
   // Release 2026.07.27-37
   "Corretto: il marchio compariva due volte in alto a sinistra. Ora la barra in alto attraversa tutta la larghezza e il logo e' uno solo",
   "Ogni formato ha il suo colore — rosa per il post social, viola per la storia, arancione per la presentazione — invece di sette icone grigie uguali: si riconoscono senza leggerle",

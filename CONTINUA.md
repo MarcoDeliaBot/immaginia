@@ -317,6 +317,60 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-38 — guardare una sezione basta a trovare tre difetti
+
+Marco: «vai avanti con 1f». Il punto diceva che la sezione template non era mai
+stata verificata con gli occhi. La causa non era pigrizia: **non era montata**
+in `dev/dashboard-preview`, che è la pagina su cui girano nove suite e su cui
+faccio gli screenshot. Una sezione che non compare da nessuna parte non viene
+guardata da nessuno.
+
+### Il difetto che conta
+
+Un template **senza miniatura** faceva sparire l'intera sezione. Non la sua
+card: tutto — titolo, sei card, «Vedi tutti i template». `thumbnailUrl || ""`
+arrivava a `next/image`, il browser tratta `src=""` come «riscarica la pagina»,
+React fallisce l'idratazione di quel sottoalbero e non resta niente.
+
+Non è un caso di laboratorio: **la miniatura si genera al salvataggio**, quindi
+ogni template appena pubblicato ne era privo, e uno solo bastava a togliere la
+sezione a tutti. Senza errori a schermo. Il tipo di guasto che non arriva mai
+come segnalazione, perché chi lo subisce non sa di subirlo: vede una Dashboard
+senza template e pensa che i template non ci siano.
+
+### Gli altri due, e uno in più
+
+**a)** Le anteprime venivano **tagliate**: il riquadro aveva `aspectRatio: w/h`
+e insieme `h-full`, e in griglia `h-full` vince — tutte le card si allungano
+quanto la più alta, quindi ogni formato prendeva la forma della storia 9:16.
+Misurato: 191×342 anche per le miniature 1080×1080 e 1920×1080. Stesso difetto
+di «-50%» letto «50%», stessa cura: riquadro 4:5, verticali che riempiono,
+tutto il resto intero.
+
+**b)** «Parti da un template» compariva **due volte** nella stessa schermata:
+pulsante nella scheda «Crea» e titolo della sezione, in tutte e trentadue le
+lingue. Ora la sezione si chiama «Template», come la voce di menu. Regola che
+ne esce: le sezioni sono nomi, i pulsanti sono azioni.
+
+**c)** E l'anteprima riproduceva ancora la struttura **vecchia** della testata —
+dentro la colonna, con la barra sopra — cioè quella che aveva prodotto il logo
+duplicato e che in produzione era già corretta da un giorno. Verificare lì
+dentro era verificare il passato: la cosa peggiore che possa fare una prova.
+
+### Verifica
+
+Dieci verifiche nuove in `e2e/test-cockpit.mjs`, **29/29**. La prima è il
+template senza miniatura, perché è quella che oggi sarebbe rossa.
+
+### Da ricordare
+
+Il difetto (a) è il terzo dello stesso tipo in due giorni: un riquadro che
+impone una forma e un `object-cover` che taglia. Quando una griglia mostra
+formati diversi, la domanda da farsi è sempre **«che cosa perde chi non ha la
+forma del riquadro?»**.
+
+---
+
 ## ✅ RELEASE 2026.07.27-37 — allineata al mockup, e i quattro punti che restano fuori
 
 Terzo giro. Marco ha indicato due segnali — logo duplicato, icone dei formati

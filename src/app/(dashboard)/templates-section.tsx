@@ -73,7 +73,7 @@ export const TemplatesSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          {t("dash.templates")}
+          {t("templates.title")}
         </h3>
         <div className="flex items-center justify-center h-32">
           <Loader className="size-6 text-muted-foreground animate-spin" />
@@ -86,7 +86,7 @@ export const TemplatesSection = () => {
     return (
       <div className="space-y-4">
         <h3 className="font-semibold text-lg">
-          {t("dash.templates")}
+          {t("templates.title")}
         </h3>
         <DataUnavailable error={error} onRetry={() => void refetch()} />
       </div>
@@ -98,9 +98,19 @@ export const TemplatesSection = () => {
   }
 
   return (
-    <div>
+    // `data-testid` sulla sezione: un ancoraggio che non dipende da una parola
+    // tradotta. Il titolo cambia in trentadue lingue, questo no.
+    <div data-testid="templates-section">
+      {/* «Template», non «Parti da un template» (28/7, visto guardando la
+          pagina intera): la stessa identica frase compariva DUE VOLTE nella
+          stessa schermata — come pulsante nella scheda «Crea» e come titolo di
+          questa sezione, in tutte e trentadue le lingue. Due cose diverse con
+          lo stesso nome insegnano che il nome non vuol dire niente.
+          La regola che ne esce: le sezioni si chiamano come le voci di menu
+          (nomi), i pulsanti dicono che cosa fanno (azioni). `templates.title`
+          esiste già tradotta ovunque: nessuna chiave nuova. */}
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="text-[19px] font-bold text-slate-900">{t("dash.templates")}</h2>
+        <h2 className="text-[19px] font-bold text-slate-900">{t("templates.title")}</h2>
         <Link
           href="/modelli"
           data-testid="templates-see-all"
@@ -124,7 +134,9 @@ export const TemplatesSection = () => {
           <TemplateCard
             key={template.id}
             title={template.name}
-            imageSrc={template.thumbnailUrl || ""}
+            // NON `|| ""`: la stringa vuota in `next/image` faceva sparire
+            // tutta la sezione (28/7). `null` disegna il segnaposto.
+            imageSrc={template.thumbnailUrl}
             onClick={() => onClick(template)}
             disabled={mutation.isPending || busyId !== null}
             description={`${template.width} x ${template.height} px`}

@@ -1,13 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { Crown } from "lucide-react";
+import { Crown, Sparkles } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+// ─────────────────────────────────────────────────────────────────────────────
+// UN TEMPLATE SENZA MINIATURA FACEVA SPARIRE TUTTA LA RIGA (28/7, punto 1f).
+//
+// `imageSrc` arrivava come `template.thumbnailUrl || ""`, e la stringa vuota
+// finiva dentro `next/image`. Il browser tratta `src=""` come «ricarica la
+// pagina intera», React fallisce l'idratazione di quel sottoalbero e **l'intera
+// sezione template scompare**: non una card rotta — nessuna card, nessun
+// titolo, nessun «Vedi tutti i template».
+//
+// Non era un caso di laboratorio: la miniatura si genera al salvataggio, quindi
+// un template appena pubblicato, o uno la cui generazione è fallita, bastava a
+// togliere la sezione a **tutti**. In silenzio: nessun errore a schermo, solo
+// una riga che non c'è.
+//
+// Trovato guardando, non da un test: la sezione non era montata nell'anteprima
+// di sviluppo, ed è esattamente il motivo per cui il punto 1f esisteva.
+// ─────────────────────────────────────────────────────────────────────────────
+
 interface TemplateCardProps {
-  imageSrc: string;
+  /** `null` quando la miniatura non c'è ancora: si disegna un segnaposto. */
+  imageSrc: string | null;
   title: string;
   onClick: () => void;
   disabled?: boolean;
@@ -38,16 +57,43 @@ export const TemplateCard = ({
         disabled ? "cursor-not-allowed opacity-75" : "cursor-pointer"
       )}
     >
-      <div
-      style={{ aspectRatio: `${width}/${height}` }}
-      className="relative rounded-xl h-full w-full overflow-hidden border">
-        <Image
-          unoptimized
-          fill
-          src={imageSrc}
-          alt={title}
-          className=" object-cover transition transform group-hover:scale-105"
-        />
+      {/* RIQUADRO UNIFORME, RIEMPIMENTO ADATTIVO (28/7, punto 1f).
+          Qui c'era `aspectRatio: w/h` insieme a `h-full`, e `h-full` vinceva:
+          in una griglia le card si allungano tutte quanto la più alta, quindi
+          il riquadro prendeva la forma della storia 9:16 **per ogni formato**.
+          Con `object-cover` sopra, un post quadrato e una presentazione
+          orizzontale venivano tagliati ai fianchi — misurato: 191×342 per
+          tutti e sei, comprese le miniature 1080×1080 e 1920×1080.
+          È lo stesso difetto delle anteprime dei progetti («-50%» che si
+          leggeva «50%»), e si chiude con la stessa regola già approvata:
+          riquadro 4:5 per tutti, i verticali veri riempiono, gli altri si
+          vedono interi. */}
+      <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-xl border bg-[#f5f6fa]">
+        {imageSrc ? (
+          <Image
+            unoptimized
+            fill
+            src={imageSrc}
+            alt={title}
+            className={cn(
+              "transition transform group-hover:scale-105",
+              // 0,85 è la stessa soglia delle card progetto: dentro un 4:5
+              // riempie senza tagliare soltanto ciò che gli somiglia.
+              width / height <= 0.85 ? "object-cover" : "object-contain p-2",
+            )}
+          />
+        ) : (
+          // Stesso segnaposto delle card progetto: il template resta
+          // apribile, che è ciò che conta. Una card senza immagine è un
+          // inconveniente; una sezione che sparisce è un pezzo di prodotto
+          // che smette di esistere.
+          <div
+            data-testid="template-thumb-missing"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet-50 to-fuchsia-50"
+          >
+            <Sparkles className="size-6 text-violet-300" />
+          </div>
+        )}
         {isPro && (
           <div className="absolute top-2 right-2 h-10 w-10 flex items-center justify-center bg-black/50 rounded-full -z[10]">
             <Crown className="size-5 fill-yellow-500 text-yellow-500" />
@@ -60,10 +106,13 @@ export const TemplateCard = ({
         </div>
       </div>
       <div className="space-y-1">
-        <p className="text-sm font-medium">
+        <p className="text-[14.5px] font-semibold leading-tight text-slate-900">
           {title}
         </p>
-        <p className="text-xs text-muted-foreground opacity-0 group-hover:opacity-75 transition">
+        {/* 13px, non 12: è il minimo della regola permanente sui testi. La
+            misura sotto il nome era l'unica riga della Dashboard rimasta
+            sotto la soglia — trovata misurando, non guardando. */}
+        <p className="text-[13px] text-slate-500 opacity-0 transition group-hover:opacity-100">
           {description}
         </p>
       </div>

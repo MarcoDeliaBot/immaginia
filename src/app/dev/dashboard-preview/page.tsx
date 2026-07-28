@@ -14,6 +14,7 @@ import {
 } from "@/app/(dashboard)/dashboard-search";
 import { QuestPanel } from "@/app/(dashboard)/quest-panel";
 import { QualityPanel } from "@/app/(dashboard)/quality-panel";
+import { TemplatesSection } from "@/app/(dashboard)/templates-section";
 import { TodoSection } from "@/app/(dashboard)/todo-section";
 import { Sidebar } from "@/app/(dashboard)/sidebar";
 import {
@@ -182,17 +183,26 @@ function PreviewBody() {
     );
 
   return (
+    // STESSA STRUTTURA DEL LAYOUT VERO (28/7, punto 1f della coda).
+    //
+    // Fino a ieri qui la testata stava **dentro** la colonna del contenuto, con
+    // la barra laterale sopra di essa: cioè esattamente la struttura che il 27/7
+    // ha prodotto il «logo duplicato» e che in produzione è stata corretta. Il
+    // risultato è che l'anteprima — la superficie su cui girano nove suite e su
+    // cui faccio gli screenshot — mostrava una pagina **che in produzione non
+    // esiste più**. Verificare lì dentro sarebbe stato verificare il passato.
+    //
+    // L'ordine ora è quello di `(dashboard)/layout.tsx`: testata a tutta
+    // larghezza, poi barra e contenuto affiancati sotto di essa.
     <div
       data-testid="dashboard-preview-root"
       data-hydrated={hydrated ? "true" : "false"}
-      className="min-h-[100dvh] overflow-x-clip bg-muted"
+      className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted"
     >
-      <Sidebar />
-      {/* Stesse misure del layout vero (27/7): rientro dalla variabile della
-          barra e contenuto a 1440. Con i numeri fissi di prima l'anteprima
-          avrebbe mostrato una pagina che in produzione non esiste. */}
-      <div className="flex min-h-[100dvh] min-w-0 flex-col lg:pl-[var(--sidebar-w,196px)]">
-        <DashboardHeader />
+      <DashboardHeader />
+      <div className="flex min-h-0 flex-1">
+        <Sidebar />
+        <div className="flex min-w-0 flex-1 flex-col lg:pl-[var(--sidebar-w,196px)]">
         <main className="min-w-0 flex-1 overflow-x-clip bg-white px-3 pb-[calc(88px+env(safe-area-inset-bottom))] pt-4 sm:px-5 sm:pt-5 lg:rounded-tl-2xl lg:px-7 lg:pb-12 lg:pt-6">
           <div className="mx-auto flex w-full min-w-0 max-w-[1440px] flex-col space-y-5 sm:space-y-7 lg:space-y-8">
             {/* Cockpit (27/7): l'anteprima deve mostrare il prodotto VERO.
@@ -302,6 +312,14 @@ function PreviewBody() {
           );
         }}
             />
+            {/* I TEMPLATE, che qui non c'erano (28/7, punto 1f).
+                La Dashboard vera li monta fra i progetti e la riga finale; qui
+                erano l'unica sezione assente, e siccome gli screenshot e le
+                prove passano da questa pagina, era anche l'unica sezione della
+                riprogettazione **mai guardata con gli occhi**. Chiama l'API
+                vera: con un database raggiungibile mostra i template veri, e
+                nelle prove si intercetta con `page.route` come le altre. */}
+            <TemplatesSection />
             {/* Stesso ordine e stessa riga finale della Dashboard vera:
                 Quest e Controllo qualita' affiancati. */}
             <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
@@ -310,6 +328,7 @@ function PreviewBody() {
             </div>
           </div>
         </main>
+        </div>
       </div>
     </div>
   );

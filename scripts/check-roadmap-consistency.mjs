@@ -631,10 +631,8 @@ check(
 // genere di riga che si perde fra una release e l'altra, lasciando credere che
 // il lavoro sia chiuso quando non lo e'.
 check(
-  roadmap.includes("Diff pixel automatico") &&
-    roadmap.includes("mai stata verificata con gli occhi") &&
-    roadmap.includes("Le tre spunte"),
-  "i tre scarti dal mockup ancora aperti restano scritti in coda, non spariti",
+  roadmap.includes("Diff pixel automatico") && roadmap.includes("Le tre spunte"),
+  "i due scarti dal mockup ancora aperti restano scritti in coda, non spariti",
 );
 // Il diff pixel non e' rimandato per pigrizia: senza il PNG del mockup su disco
 // non c'e' un originale da confrontare. Se il motivo sparisse, la voce
@@ -642,6 +640,21 @@ check(
 check(
   roadmap.includes("L'hero resta a **405px** e il bersaglio dei 320 è **ritirato**"),
   "la decisione di Marco sull'altezza dell'hero resta scritta, non solo eseguita",
+);
+// 1f (28/7): la sezione template e' stata guardata e ha reso tre difetti. Il
+// piu' grave — una miniatura mancante che faceva sparire l'INTERA sezione — e'
+// una regressione facile da reintrodurre: `|| ""` su una src e' un gesto che
+// si rifa' senza pensarci. Il codice e' protetto dalla suite del Cockpit; qui
+// si protegge il RACCONTO, perche' e' cio' che spiega perche' quel test esiste.
+check(
+  roadmap.includes("faceva sparire l'INTERA sezione") &&
+    continua.includes("faceva sparire l'intera sezione"),
+  "resta scritto che una miniatura mancante faceva sparire tutta la sezione",
+);
+check(
+  read("src/app/(dashboard)/template-card.tsx").includes("UN TEMPLATE SENZA MINIATURA") &&
+    !read("src/app/(dashboard)/templates-section.tsx").includes('thumbnailUrl || ""'),
+  "la miniatura mancante disegna un segnaposto, non una stringa vuota",
 );
 check(
   roadmap.includes("Serve il PNG del mockup su disco"),
@@ -654,6 +667,24 @@ check(
     publicPage.includes("il marchio compariva due volte") &&
     changelog.includes("2026.07.27-37"),
   "la release 37 e' registrata ovunque, scarti dal mockup compresi",
+);
+
+// Release 38 (28/7) — la sezione template, guardata per la prima volta.
+check(
+  roadmap.includes("RELEASE 2026.07.28-38") &&
+    continua.includes("guardare una sezione basta a trovare tre difetti") &&
+    stato.includes("faceva sparire tutta la sezione") &&
+    publicPage.includes("sparisse dalla schermata iniziale") &&
+    changelog.includes("2026.07.28-38"),
+  "la release 38 e' registrata ovunque, guasto compreso",
+);
+// L'anteprima di sviluppo deve avere la STESSA struttura del layout vero: e'
+// la superficie su cui girano nove suite. Quando le due divergono, si verifica
+// una pagina che in produzione non esiste — successo con la testata del 27/7.
+check(
+  read("src/app/dev/dashboard-preview/page.tsx").includes("<TemplatesSection />") &&
+    read("src/app/dev/dashboard-preview/page.tsx").includes("STESSA STRUTTURA DEL LAYOUT VERO"),
+  "l'anteprima monta i template e ha la struttura del layout vero",
 );
 
 console.log(
