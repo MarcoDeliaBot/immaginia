@@ -40,10 +40,8 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
 import { AdminTicketBadge } from "./admin-ticket-badge";
-import { AdminSmtpPanel } from "./admin-smtp-panel";
-import { AdminStoragePanel } from "./admin-storage-panel";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
-import { AdminPagesEditor } from "./admin-pages-editor";
+import { AdminSystemSection } from "./admin-system-section";
 import { AdminProjectList } from "./admin-project-list";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
 import { AdminAnalyticsSections } from "./admin-sections";
@@ -660,15 +658,11 @@ const AdminPage = () => {
         )}
 
         {/* Pagine del sito (25/7): contenuti a blocchi + tema, mai markup. */}
-        <AdminPagesEditor adminKey={key} />
+        <AdminSystemSection adminKey={key} />
 
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
         <AdminMaintenanceSection adminKey={key} />
-
-        <AdminSmtpPanel adminKey={key} />
-
-        <AdminStoragePanel adminKey={key} />
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
         {canEditRoles && (

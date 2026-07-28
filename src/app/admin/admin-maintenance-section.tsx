@@ -14,14 +14,29 @@
 // due le cose — quel tetto esiste proprio per provocare questa scelta invece
 // di far crescere il file un'altra volta.
 // ─────────────────────────────────────────────────────────────────────────────
+import { AdminBlocco } from "./admin-blocco";
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminOffloadPanel } from "./admin-offload-panel";
 import { AdminRecoveryPanel } from "./admin-recovery-panel";
 
+// L'ORDINE E' CAMBIATO (28/7): il recupero delle immagini sta in cima ed e'
+// l'unico aperto. E' quello che serve adesso — un guasto che ha toccato tredici
+// progetti — mentre migrazione e bonifica si lanciano una volta e si
+// dimenticano. Chi apre questa pagina oggi cerca le sue foto, non la migrazione.
 export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
-  <div className="space-y-4">
-    <AdminMigratePanel adminKey={adminKey} />
-    <AdminOffloadPanel adminKey={adminKey} />
+  <div className="space-y-3">
     <AdminRecoveryPanel adminKey={adminKey} />
+    <AdminBlocco
+      titolo="Migrazione database"
+      sottotitolo="Dopo un rilascio: crea tabelle e colonne nuove. Sicura e ripetibile."
+    >
+      <AdminMigratePanel adminKey={adminKey} />
+    </AdminBlocco>
+    <AdminBlocco
+      titolo="Immagini ancora dentro il database"
+      sottotitolo="Bonifica una-tantum: sposta su storage le immagini dei progetti vecchi."
+    >
+      <AdminOffloadPanel adminKey={adminKey} />
+    </AdminBlocco>
   </div>
 );

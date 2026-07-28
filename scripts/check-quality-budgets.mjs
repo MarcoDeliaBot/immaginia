@@ -282,22 +282,27 @@ const splitModules = [
     consumer: "src/app/admin/page.tsx",
     marker: "AdminTicketBadge",
   },
+  // Il MONTAGGIO si e' spostato (28/7): questi tre pannelli stanno dentro
+  // `admin-system-section.tsx`, chiusi per difetto, perche' la pagina era una
+  // colonna di dodici sezioni tutte aperte e il pulsante che serviva non si
+  // trovava. La regola non cambia — «il pannello vive in un file suo ed e'
+  // montato» — cambia da dove.
   {
     label: "impostazioni SMTP fuori dal pannello Admin",
     module: "src/app/admin/admin-smtp-panel.tsx",
-    consumer: "src/app/admin/page.tsx",
+    consumer: "src/app/admin/admin-system-section.tsx",
     marker: "AdminSmtpPanel",
   },
   {
     label: "diagnostica storage fuori dal pannello Admin",
     module: "src/app/admin/admin-storage-panel.tsx",
-    consumer: "src/app/admin/page.tsx",
+    consumer: "src/app/admin/admin-system-section.tsx",
     marker: "AdminStoragePanel",
   },
   {
     label: "editor pagine fuori dal pannello Admin",
     module: "src/app/admin/admin-pages-editor.tsx",
-    consumer: "src/app/admin/page.tsx",
+    consumer: "src/app/admin/admin-system-section.tsx",
     marker: "AdminPagesEditor",
   },
   {
