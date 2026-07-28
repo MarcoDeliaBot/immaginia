@@ -622,8 +622,9 @@ check(
   "la voce Brand Kit punta a una pagina che esiste davvero",
 );
 check(
-  !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"'),
-  "Analytics resta fuori dal menu finche' non esiste",
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"') &&
+    existsSync(resolve(root, "src/app/(dashboard)/analytics/page.tsx")),
+  "la voce Analytics punta a una pagina che esiste davvero",
 );
 check(
   roadmap.includes("RELEASE 2026.07.27-36") &&
@@ -733,10 +734,15 @@ check(
 // che il kit si rilegga mentre si disegna. Se la fila «Il tuo brand» sparisse
 // dal selettore colore, resterebbe un modulo che si compila una volta e non
 // serve piu' a niente — e nessun test di pagina se ne accorgerebbe.
+// `useBrandColors` e non `useBrandKit`: l'editor deve portarsi dietro SOLO i
+// colori. Con il kit intero il pacchetto iniziale superava il budget bloccante
+// di 115 byte, e la regola del progetto e' che una funzione paga il suo posto
+// invece di far alzare il tetto.
 check(
   read("src/features/editor/components/color-picker.tsx").includes("brand-colors-picker") &&
-    read("src/features/editor/components/color-picker.tsx").includes("useBrandKit"),
-  "i colori del Brand Kit arrivano nel selettore dell'editor",
+    read("src/features/editor/components/color-picker.tsx").includes("useBrandColors") &&
+    !read("src/features/editor/components/color-picker.tsx").includes("useBrandKit"),
+  "i colori del Brand Kit arrivano nel selettore, senza trascinarci il kit intero",
 );
 // La spunta «Brand applicato» resta dichiarata non verificata: ora il motivo e'
 // che manca chi guarda il disegno, non il termine di paragone. Se qualcuno la
@@ -754,6 +760,39 @@ check(
     publicPage.includes("che rosso avevo usato") &&
     changelog.includes("2026.07.28-40"),
   "la release 40 e' registrata ovunque",
+);
+
+// Release 41 (28/7) — Analytics per chi crea. Le due cose che, se sparissero,
+// trasformerebbero questa pagina in un pannello di vanita':
+// · i lavori che nessuno ha aperto (un cruscotto che mostra solo le buone
+//   notizie e' pubblicita', e dopo due visite non lo si apre piu');
+// · la distinzione fra «zero» e «non lo sappiamo» — una fila di zeri davanti a
+//   chi ha pubblicato dieci lavori si legge «nessuno ti guarda», ed e' falso.
+check(
+  read("src/app/(dashboard)/analytics/analytics-client.tsx").includes("analytics-mai-aperti") &&
+    read("src/app/(dashboard)/analytics/analytics-client.tsx").includes("analytics-unavailable"),
+  "Analytics mostra i lavori mai aperti e distingue «zero» da «non lo sappiamo»",
+);
+// L'egress: `public_design` ha la colonna `json` col disegno intero. Se un
+// giorno qualcuno scrivesse `SELECT *` qui, ogni apertura della pagina
+// spedirebbe megabyte per mostrare cinque numeri.
+// Si guardano le righe di CODICE, non i commenti: la prima versione di questo
+// controllo pescava il commento che spiega perche' quel `select *` non c'e' —
+// esattamente la trappola gia' pagata il 27/7 con `aria-label="menu"`.
+check(
+  !read("src/lib/server/creator-analytics.ts")
+    .split(/\r?\n/)
+    .filter((riga) => !riga.trim().startsWith("//"))
+    .some((riga) => /select\s+\*/i.test(riga)),
+  "le interrogazioni di Analytics non prendono mai tutte le colonne",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.28-41") &&
+    continua.includes("i dati c'erano, li vedeva solo Marco") &&
+    stato.includes("Si mostra anche quello che NON ha funzionato") &&
+    publicPage.includes("i lavori che nessuno ha aperto") &&
+    changelog.includes("2026.07.28-41"),
+  "la release 41 e' registrata ovunque",
 );
 
 console.log(

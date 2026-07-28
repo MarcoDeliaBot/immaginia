@@ -120,14 +120,17 @@ check(!perHref("/billing"), "Billing NON è nella sidebar");
 // spente, perché dietro non c'era niente e una voce che apre il vuoto insegna
 // a diffidare di tutto il menu. Dal 28/7 il Brand Kit ha la sua pagina, quindi
 // per lui la stessa regola si verifica al contrario: il collegamento DEVE
-// esserci. Analytics resta fuori finché non esiste.
+// esserci — e dal 28/7 vale anche per Analytics.
 check(
   hrefs.some((i) => i.href === "/brand-kit"),
   "Brand Kit è nel menu, adesso che dietro c'è una pagina",
 );
+// Dal 28/7 anche Analytics ha la sua pagina: la regola — «una voce di menu
+// porta a una pagina che esiste» — si verifica ora al contrario per entrambe.
+// Resta scritta cosi' perche' la prossima voce spenta dovra' passare di qui.
 check(
-  !hrefs.some((i) => i.href === "/analytics"),
-  "Analytics resta fuori dal menu finché non esiste",
+  hrefs.some((i) => i.href === "/analytics"),
+  "Analytics è nel menu, adesso che dietro c'è una pagina",
 );
 
 // il supporto sta in fondo, sotto l'account

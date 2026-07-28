@@ -119,13 +119,16 @@ export const SidebarRoutes = ({
         label={t("dash.nav.publish")}
         isActive={pathname.startsWith("/gallery")}
       />
+      {/* ACCESA il 28/7 (blocco 1d). Come il Brand Kit: era spenta perche'
+          dietro non c'era niente. I dati c'erano da mesi nella telemetria, ma
+          li guardava solo il pannello Admin — cioe' Marco, in forma aggregata
+          su tutto il prodotto. Chi pubblica non ha mai visto i propri. */}
       <SidebarItem
         expanded={expanded}
-        href="/dashboard"
+        href="/analytics"
         icon={BarChart3}
         label={t("dash.nav.analytics")}
-        badgeText={t("dash.nav.soon")}
-        disabled
+        isActive={pathname.startsWith("/analytics")}
       />
       <SidebarItem
         expanded={expanded}

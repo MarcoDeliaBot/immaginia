@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-40";
+const ROADMAP_VERSION = "2026.07.28-41";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-41
+  "«I tuoi numeri»: quante volte i tuoi lavori pubblicati compaiono in galleria, quante vengono aperti, riusati e messi fra i preferiti — su 7 o 30 giorni",
+  "Compare anche quello che non ha funzionato: i lavori che nessuno ha aperto hanno un riquadro dedicato, sopra l'elenco",
+  "Se i numeri non sono disponibili la pagina lo dice, invece di mostrare una fila di zeri che si leggerebbe come «nessuno ti guarda»",
   // Release 2026.07.28-40
   "Brand Kit: logo, colori, caratteri e contatti in un posto solo — per smettere di ricercare «che rosso avevo usato?» a ogni volantino",
   "I colori del kit compaiono nel selettore dell'editor, sopra quelli del progetto: aprendo il selettore, «che cosa dovrei usare» viene prima di «che cosa ho usato»",

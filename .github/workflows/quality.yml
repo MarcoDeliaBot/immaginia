@@ -56,6 +56,7 @@ jobs:
           npm run test:e2e:cockpit
           npm run test:e2e:card-actions
           npm run test:e2e:brand-kit
+          npm run test:e2e:analytics-mie
           # L'audit SEO girava solo in `npm run staging`, cioè solo su richiesta.
           # È il controllo che ha trovato i canonical verso la home e gli H1
           # mancanti il 25/7: qui dentro impedisce che tornino con un push.

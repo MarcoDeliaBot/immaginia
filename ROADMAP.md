@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-40`, **Brand Kit**: la voce di menu chiesta tre volte adesso ha una pagina dietro, e i colori salvati arrivano nel selettore mentre disegni) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-41`, **Analytics per chi crea**: i dati c'erano da mesi ma li guardava solo il pannello Admin — adesso chi pubblica vede i propri, compresi i lavori che nessuno ha aperto) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,63 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-41 — Analytics per chi crea (blocco 1d)
+
+L'ultima voce del riferimento che non esisteva. La coda diceva «i dati ci sono
+già nella telemetria, serve la pagina»: **verificato prima di crederci**, ed è
+vero — impressioni in galleria, aperture, riusi e cuori vengono registrati da
+mesi. Solo che li guardava soltanto il pannello Admin, cioè Marco, in forma
+aggregata su tutto il prodotto. **Chi pubblica non ha mai visto i propri.**
+
+### La domanda a cui risponde
+
+Non «quanto traffico fa Immaginia» — quello resta l'Admin. Qui: **quali dei miei
+lavori vengono guardati, riusati e apprezzati, e quali no.**
+
+### Le tre decisioni che la distinguono da un pannello di vanità
+
+**1 · Si mostra anche ciò che non ha funzionato.** I lavori pubblicati che
+nessuno ha aperto hanno un riquadro proprio, **sopra** l'elenco, non una nota in
+fondo. Un cruscotto che mostra solo le buone notizie è pubblicità del proprio
+lavoro, e dopo due visite non lo si apre più. Con una spiegazione, perché il
+dato da solo scoraggia: di solito «mai aperto» vuol dire *non trovato*, non
+*non piaciuto*.
+
+**2 · «Zero» e «non lo sappiamo» sono schermate diverse.** Se la telemetria non
+risponde non si disegna una pagina di zeri: si dichiara che i numeri mancano.
+Una fila di zeri, davanti a chi ha pubblicato dieci lavori, si legge come
+«nessuno ti guarda» — falso, e la lettura più scoraggiante possibile. È lo
+stesso principio delle spunte «Non verificato» del Controllo qualità.
+
+**3 · Si dice subito che i progetti privati non hanno numeri.** Non è un limite
+da nascondere: è la definizione del dato. Chi non lo sa conclude che i suoi
+progetti non funzionano, quando semplicemente non sono pubblicati.
+
+### Due dettagli che sembrano piccoli
+
+Il **tasso di apertura senza impressioni non è 0%**, è «nessuno l'ha ancora
+visto passare»: *non farsi trovare* e *non farsi scegliere* sono due problemi
+con due rimedi diversi, e uno 0% li confonderebbe.
+
+Nell'elenco i design **senza un solo evento compaiono lo stesso** (`LEFT JOIN`
+voluto): «pubblicato e mai aperto» è l'informazione che serve di più, e una
+`JOIN` normale l'avrebbe fatta sparire proprio nei casi che contano.
+
+### Egress
+
+Nessuna riga grezza esce dal database: solo conteggi aggregati e venti righe con
+quattro colonne leggere. `public_design` ha una colonna `json` col disegno
+intero — portarsela dietro per mostrare cinque numeri è **esattamente** il modo
+in cui il 26/7 la quota Neon è finita.
+
+### Verifica
+
+10 prove unitarie · **14/14** nel browser, fra cui: il riquadro «mai aperti» sta
+davvero **sopra** l'elenco (misurato in pixel), «non disponibile» non disegna
+zeri, e senza impressioni il tasso non è 0%.
+
+---
 
 ## ✅ RELEASE 2026.07.28-40 — Brand Kit (blocco 1c)
 
@@ -1278,7 +1335,7 @@ più nemmeno delle righe giuste.
 | ~~**1j**~~ | ✅ **CHIUSA il 28/7 con una misura, non con un cerotto**: l'ipotesi era la contesa di CPU, ed è falsa — 64 reload con otto browser in parallelo, zero fallimenti (mediana 310ms). Non riproducibile con un'occorrenza sola: al posto di alzare il timeout, il caricamento si ritenta una volta e stampa **le prove** (indirizzo, radice, idratazione, errori di console) perché la prossima volta il registro dica *perché* | — |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
-| **1d** | **Analytics** per chi crea (l'altra voce del riferimento che non esiste): quali progetti vengono aperti, riusati, pubblicati | I dati ci sono già nella telemetria; serve la pagina |
+| ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
 | 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |
 | 4 | **Pacchetti campagna** multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |

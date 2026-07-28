@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { KIT_VUOTO, normalizzaKit, type BrandKit } from "@/features/brand/brand-kit";
+import { normalizzaKit, type BrandKit } from "@/features/brand/brand-kit";
+import { CHIAVE_BRAND_KIT, leggiBrandKit } from "./brand-query";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // IL KIT, LATO CLIENTE (28/7, blocco 1c).
@@ -15,22 +16,14 @@ import { KIT_VUOTO, normalizzaKit, type BrandKit } from "@/features/brand/brand-
 // immediato senza rileggere.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const CHIAVE_BRAND_KIT = ["brand-kit"] as const;
-
 export const useBrandKit = () =>
-  useQuery<BrandKit>({
+  useQuery({
     queryKey: CHIAVE_BRAND_KIT,
     staleTime: 10 * 60 * 1000,
-    queryFn: async () => {
-      const risposta = await fetch("/api/brand");
-      if (!risposta.ok) {
-        // Non lancia: senza sessione o senza tabella, il kit vuoto è la
-        // risposta giusta — l'editor non deve rompersi per un brand che manca.
-        return { ...KIT_VUOTO };
-      }
-      const corpo = await risposta.json();
-      return normalizzaKit(corpo?.data);
-    },
+    // `normalizzaKit` non lancia mai: `null` diventa un kit vuoto, e la pagina
+    // mostra il modulo da riempire invece di una schermata di guasto.
+    queryFn: leggiBrandKit,
+    select: normalizzaKit,
   });
 
 export const useSaveBrandKit = () => {

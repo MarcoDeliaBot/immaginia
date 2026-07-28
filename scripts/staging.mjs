@@ -61,6 +61,11 @@ const SUITES = [
   // premerli cambi davvero il colore. Un Brand Kit che non si rilegge mentre
   // si disegna e' un modulo, non uno strumento.
   "test:e2e:brand-kit",
+  // Analytics per chi crea (28/7, blocco 1d): verifica le tre decisioni che
+  // distinguono un cruscotto da un pannello di vanita' — «non lo sappiamo» non
+  // diventa una pagina di zeri, i lavori mai aperti hanno un riquadro proprio
+  // SOPRA l'elenco, e senza impressioni il tasso non e' 0%.
+  "test:e2e:analytics-mie",
   // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
   // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
   "test:seo",

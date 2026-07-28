@@ -4,7 +4,7 @@ import { Pipette } from "lucide-react";
 
 import { colors } from "@/features/editor/types";
 import { rgbaObjectToString } from "@/features/editor/utils";
-import { useBrandKit } from "@/features/brand/api/use-brand-kit";
+import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 import { useI18n } from "@/lib/i18n";
 
 interface ColorPickerProps {
@@ -28,7 +28,7 @@ export const ColorPicker = ({
   // avrebbe voluto dire cinque occasioni di dimenticarlo. La chiave della
   // richiesta è condivisa, quindi la lettura del database è **una** per
   // sessione, non una per apertura del pannello.
-  const brandColors = useBrandKit().data?.colori ?? [];
+  const brandColors = useBrandColors();
   // PIPETTA: l'EyeDropper API nativa (Chromium) preleva un colore da QUALSIASI
   // punto dello schermo. Feature-detect dopo il mount (niente mismatch di
   // idratazione). Dove manca (Safari/Firefox) usiamo il FALLBACK "pesca dal

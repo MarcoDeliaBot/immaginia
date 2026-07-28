@@ -317,6 +317,67 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-41 — Analytics: i dati c'erano, li vedeva solo Marco
+
+Marco: «vai avanti con 1d fino al completamento». La coda diceva «i dati ci sono
+gia' nella telemetria, serve la pagina». **L'ho verificato prima di crederci**,
+perche' e' una frase che avevo scritto io e le mie ipotesi non verificate oggi
+sono state smentite due volte (1e e 1j). Stavolta era vera: `gallery_impression`,
+`design_open`, `design_remix`, `design_like` e `project_export` vengono emessi
+da mesi, con l'id del design dentro — quindi si possono attribuire all'autore.
+
+Il punto e' che li guardava **solo il pannello Admin**, in forma aggregata su
+tutto il prodotto. Chi pubblica non ha mai visto i propri numeri.
+
+### Le tre decisioni che distinguono questa pagina da un pannello di vanita'
+
+**1 · Si mostra anche cio' che non ha funzionato.** I lavori pubblicati che
+nessuno ha aperto hanno un riquadro proprio SOPRA l'elenco — e la prova nel
+browser lo verifica misurando i pixel, non fidandosi. Un cruscotto che mostra
+solo le buone notizie e' pubblicita' del proprio lavoro, e dopo due visite non
+lo si apre piu'. Con una spiegazione accanto, perche' il numero da solo
+scoraggia: «mai aperto» di solito vuol dire *non trovato*, non *non piaciuto*.
+
+**2 · «Zero» e «non lo sappiamo» sono schermate diverse.** Se la telemetria non
+risponde, niente pagina di zeri: si dichiara che i numeri mancano. Una fila di
+zeri davanti a chi ha pubblicato dieci lavori si legge «nessuno ti guarda» —
+falso, e la lettura piu' scoraggiante possibile. E' lo stesso principio delle
+spunte «Non verificato» del Controllo qualita', applicato a un altro pannello.
+
+**3 · I progetti privati non hanno numeri, e va detto in pagina.** Non e' un
+limite da nascondere: e' la definizione del dato. Chi non lo sa conclude che i
+suoi progetti non funzionano, quando semplicemente non sono pubblicati.
+
+### Due dettagli che sembrano piccoli e non lo sono
+
+Il tasso di apertura senza impressioni **non e' 0%**, e' «nessuno l'ha ancora
+visto passare»: non farsi trovare e non farsi scegliere sono due problemi con
+due rimedi diversi, e uno 0% li confonderebbe in uno solo.
+
+Nell'elenco i design senza un solo evento **compaiono lo stesso** (`LEFT JOIN`
+voluto): «pubblicato e mai aperto» e' l'informazione che serve di piu', e una
+JOIN normale l'avrebbe fatta sparire proprio nei casi che contano.
+
+### Egress
+
+Nessuna riga grezza esce: solo conteggi aggregati e venti righe con quattro
+colonne leggere. `public_design` ha la colonna `json` col disegno intero —
+portarsela dietro per mostrare cinque numeri e' esattamente il modo in cui il
+26/7 la quota Neon e' finita davvero.
+
+### E il solito rosso, che stavolta aspettavo
+
+`test-sidebar` verificava «Analytics resta fuori dal menu finche' non esiste».
+Come ieri col Brand Kit: la regola vera — una voce di menu porta a una pagina
+che esiste — non cambia, cambia da che parte si verifica. Stavolta l'ho
+aggiornata nello stesso commit invece di scoprirlo dallo staging.
+
+### Verifica
+
+10 prove unitarie · 14/14 nel browser.
+
+---
+
 ## ✅ RELEASE 2026.07.28-40 — il Brand Kit, cioe' la voce di menu chiesta tre volte
 
 Marco: «vai avanti con 1c». Era il blocco che ho tenuto chiuso piu' a lungo:

@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-41",
+    date: "2026-07-28",
+    title: "I tuoi numeri: chi guarda, apre e riusa i tuoi lavori",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' una pagina «I tuoi numeri»: quante volte i tuoi lavori pubblicati sono comparsi in galleria, quante sono stati aperti, riusati e messi fra i preferiti. Su 7 o 30 giorni.",
+      },
+      {
+        kind: "nuovo",
+        text: "Compare anche quello che NON ha funzionato: i lavori pubblicati che nessuno ha aperto hanno un riquadro dedicato, sopra l'elenco. Di solito non vuol dire che non piacciono — vuol dire che non vengono trovati.",
+      },
+      {
+        kind: "nuovo",
+        text: "Il conto delle tue esportazioni: e' l'unico numero della pagina che vale anche se non pubblichi niente in galleria.",
+      },
+      {
+        kind: "migliorato",
+        text: "Se i numeri non sono disponibili la pagina lo DICE, invece di mostrarti una fila di zeri: uno zero vero significa «nessuno l'ha aperto», un dato mancante significa «non lo sappiamo», e confonderli sarebbe scoraggiante e falso.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-40",
     date: "2026-07-28",
     title: "Brand Kit: i tuoi colori, pronti mentre disegni",

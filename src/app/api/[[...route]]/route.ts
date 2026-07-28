@@ -15,6 +15,7 @@ import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
 import templates from "./templates";
+import analyticsCreator from "./analytics";
 import brand from "./brand";
 import notes from "./notes";
 import social from "./social";
@@ -65,6 +66,7 @@ const routes = app
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)
+  .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/tickets", tickets)
   .route("/collaboration", collaboration)
