@@ -16,10 +16,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { AdminMigratePanel } from "./admin-migrate-panel";
 import { AdminOffloadPanel } from "./admin-offload-panel";
+import { AdminRecoveryPanel } from "./admin-recovery-panel";
 
 export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
   <div className="space-y-4">
     <AdminMigratePanel adminKey={adminKey} />
     <AdminOffloadPanel adminKey={adminKey} />
+    <AdminRecoveryPanel adminKey={adminKey} />
   </div>
 );

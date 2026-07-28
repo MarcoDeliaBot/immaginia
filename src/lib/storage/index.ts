@@ -43,6 +43,16 @@ export interface StorageProvider {
   delete(key: string): Promise<void>;
   /** URL pubblica dell'oggetto (non garantisce che esista) */
   publicUrl(key: string): string;
+  /**
+   * Elenca le chiavi che iniziano per `prefisso` (28/7).
+   *
+   * Serve al recupero: quando un progetto perde il riferimento a un'immagine,
+   * il FILE resta nel bucket sotto `assets/<idProgetto>/`. Senza un elenco,
+   * l'unico modo di ritrovarlo è aprire la console di Cloudflare e cercare a
+   * mano fra le cartelle — che è esattamente ciò che non si può chiedere a
+   * qualcuno a cui è appena sparita una foto.
+   */
+  list?(prefisso: string, max?: number): Promise<string[]>;
 }
 
 // Provider "non configurato": nessun bucket. Consente ai chiamanti di rilevare

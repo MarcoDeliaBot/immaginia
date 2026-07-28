@@ -17,6 +17,7 @@ import { Hono, type Context } from "hono";
 
 import { allowAdminSuper, type AdminVariables } from "@/lib/server/admin-auth";
 import { runOffloadSweep } from "@/lib/server/offload-sweep";
+import { getStorage } from "@/lib/storage";
 
 type Ctx = Context<{ Variables: AdminVariables }>;
 
@@ -45,6 +46,35 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // Una GET deve poter essere ripetuta, messa in cache e precaricata senza che
   // succeda niente. Questa cambiava i dati. Che sia idempotente non basta:
   // significa solo che il danno era limitato, non che fosse giusta.
+  // ── RECUPERO DELLE IMMAGINI DI UN PROGETTO (28/7) ─────────────────────────
+  // Quando un salvataggio perdeva il riferimento a un'immagine (il difetto
+  // corretto oggi), il FILE restava nel bucket: e' il progetto che non sapeva
+  // piu' dove fosse. Le immagini di un progetto stanno tutte sotto
+  // `assets/<idProgetto>/`, perche' e' cosi' che le ha scritte la bonifica.
+  //
+  // Senza questa rotta l'unico modo di ritrovarle era aprire la console di
+  // Cloudflare e cercare a mano fra le cartelle — che non si puo' chiedere a
+  // chi ha appena perso una foto. Qui si elencano, e si riprendono con un clic.
+  .get("/project-assets", async (c) => {
+    if (!(await allowAdminSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+    c.header("Cache-Control", "no-store");
+    const projectId = (c.req.query("projectId") ?? "").trim();
+    // Solo la forma di un identificativo: questo valore finisce in un prefisso
+    // di ricerca, e un percorso arbitrario permetterebbe di curiosare nel
+    // bucket di chiunque.
+    if (!/^[A-Za-z0-9-]{6,64}$/.test(projectId)) {
+      return c.json({ error: "projectId non valido" }, 400);
+    }
+    const storage = getStorage();
+    if (!storage.isConfigured() || !storage.list) {
+      return c.json({ ok: false, motivo: "storage-non-configurato", file: [] });
+    }
+    const chiavi = await storage.list(`assets/${projectId}/`, 200);
+    return c.json({
+      ok: true,
+      file: chiavi.map((key) => ({ key, url: storage.publicUrl(key) })),
+    });
+  })
   .get("/offload-sweep", (c) => esegui(c, false))
   .post("/offload-sweep", (c) => esegui(c, true));
 

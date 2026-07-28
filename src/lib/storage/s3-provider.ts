@@ -132,6 +132,29 @@ export class S3StorageProvider implements StorageProvider {
     );
   }
 
+  /** Le chiavi sotto un prefisso. Torna elenco vuoto se il bucket non risponde. */
+  async list(prefisso: string, max = 100): Promise<string[]> {
+    try {
+      const { ListObjectsV2Command } = await loadS3Sdk();
+      const client = await this.client();
+      const res = await client.send(
+        new ListObjectsV2Command({
+          Bucket: this.env.bucket,
+          Prefix: prefisso,
+          MaxKeys: Math.min(1000, Math.max(1, max)),
+        }),
+      );
+      const contenuti = (res?.Contents ?? []) as { Key?: string }[];
+      return contenuti
+        .map((o) => String(o.Key ?? ""))
+        .filter((k) => k && !k.endsWith("/"));
+    } catch {
+      // Un recupero che fallisce deve dire «non trovo niente», non esplodere
+      // in faccia a chi sta gia' cercando di rimettere insieme un lavoro.
+      return [];
+    }
+  }
+
   publicUrl(key: string): string {
     const base = (this.env.publicUrl ?? `${this.env.endpoint}/${this.env.bucket}`).replace(
       /\/+$/,

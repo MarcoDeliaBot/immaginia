@@ -1,0 +1,179 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RECUPERO DELLE IMMAGINI DI UN PROGETTO (28/7).
+//
+// Nasce da un guasto vero: un salvataggio poteva perdere il riferimento a
+// un'immagine e nel progetto restava un livello vuoto. Il difetto è chiuso, ma
+// i progetti già colpiti hanno bisogno di riavere le loro foto — e **i file non
+// sono mai stati persi**: stanno nel bucket sotto `assets/<idProgetto>/`.
+//
+// Senza questo pannello l'unica strada era aprire la console di Cloudflare e
+// cercare a mano fra le cartelle. Non si può chiedere a qualcuno a cui è appena
+// sparita una foto di imparare a navigare in un archivio a oggetti.
+//
+// ── PERCHÉ NON RIMETTE LE IMMAGINI DA SOLO ──
+// Ho scelto di **mostrare e non riparare**: rimettere automaticamente
+// un'immagine in un livello vuoto vuol dire indovinare QUALE immagine andava
+// in QUALE livello, e su un progetto con quattro foto la probabilità di
+// sbagliare è alta. Un ripristino sbagliato è più difficile da smontare di un
+// buco: chi guarda vede un lavoro plausibile e non si accorge che è il lavoro
+// sbagliato. Qui si scaricano e si rimettono a mano, guardandole.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useState } from "react";
+import { Download, ImageOff, Loader2, Search } from "lucide-react";
+
+import { ThumbImg } from "@/app/(dashboard)/thumb-img";
+
+interface FileRecuperato {
+  key: string;
+  url: string;
+}
+
+export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
+  const [progetto, setProgetto] = useState("");
+  const [file, setFile] = useState<FileRecuperato[] | null>(null);
+  const [caricando, setCaricando] = useState(false);
+  const [errore, setErrore] = useState<string | null>(null);
+
+  const cerca = async () => {
+    const id = progetto.trim();
+    if (!id) return;
+    setCaricando(true);
+    setErrore(null);
+    setFile(null);
+    try {
+      const risposta = await fetch(
+        `/api/maintenance/project-assets?projectId=${encodeURIComponent(id)}`,
+        { headers: adminKey ? { "x-admin-key": adminKey } : undefined },
+      );
+      const corpo = await risposta.json().catch(() => null);
+      if (!risposta.ok) {
+        setErrore(corpo?.error ?? `Risposta ${risposta.status}`);
+        return;
+      }
+      if (corpo?.ok === false) {
+        setErrore(
+          "Lo storage non è configurato: senza, le immagini non sono mai state spostate nel bucket e vanno cercate altrove.",
+        );
+        return;
+      }
+      setFile(Array.isArray(corpo?.file) ? corpo.file : []);
+    } catch {
+      setErrore("Non sono riuscito a interrogare il bucket.");
+    } finally {
+      setCaricando(false);
+    }
+  };
+
+  return (
+    <section
+      data-testid="admin-recovery"
+      className="rounded-2xl border border-slate-200 bg-white p-5"
+    >
+      <h3 className="flex items-center gap-2 text-[18px] font-bold text-slate-900">
+        <ImageOff className="size-5 text-violet-600" />
+        Immagini di un progetto
+      </h3>
+      <p className="mt-1.5 max-w-3xl text-[14px] leading-6 text-slate-600">
+        Se in un progetto è rimasto un livello vuoto dove c&apos;era una foto, il
+        file <b>non è perso</b>: è nel bucket. Incolla l&apos;indirizzo del
+        progetto — è la parte finale del link dell&apos;editor, dopo{" "}
+        <code className="rounded bg-slate-100 px-1">/editor/</code> — e qui sotto
+        compaiono tutte le sue immagini, da scaricare e rimettere nel disegno.
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <input
+          type="text"
+          data-testid="admin-recovery-input"
+          value={progetto}
+          onChange={(e) => setProgetto(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              void cerca();
+            }
+          }}
+          placeholder="65e87b0d-a0f3-41fa-a984-1f752af3cde6"
+          className="h-10 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[13.5px] outline-none focus:border-violet-400"
+        />
+        <button
+          type="button"
+          data-testid="admin-recovery-search"
+          onClick={() => void cerca()}
+          disabled={caricando || !progetto.trim()}
+          className="flex h-10 items-center gap-1.5 rounded-lg bg-violet-600 px-4 text-[14px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+        >
+          {caricando ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <Search className="size-4" />
+          )}
+          Cerca le immagini
+        </button>
+      </div>
+
+      {errore && (
+        <p
+          data-testid="admin-recovery-error"
+          className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[13.5px] text-amber-900"
+        >
+          {errore}
+        </p>
+      )}
+
+      {file && file.length === 0 && (
+        <p
+          data-testid="admin-recovery-empty"
+          className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[13.5px] text-slate-700"
+        >
+          Nessuna immagine nel bucket per questo progetto. Vuol dire che le sue
+          foto non erano mai state spostate fuori dal database: in quel caso il
+          file va ripreso dall&apos;originale sul tuo computer.
+        </p>
+      )}
+
+      {file && file.length > 0 && (
+        <>
+          <p className="mt-4 text-[13.5px] font-semibold text-slate-700">
+            {file.length} immagini trovate
+          </p>
+          <div
+            data-testid="admin-recovery-list"
+            className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
+          >
+            {file.map((f) => (
+              <a
+                key={f.key}
+                href={f.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                data-testid="admin-recovery-file"
+                className="group flex flex-col gap-1.5 rounded-xl border border-slate-200 p-1.5 transition hover:border-violet-300 hover:shadow-sm"
+              >
+                <span className="flex aspect-square items-center justify-center overflow-hidden rounded-lg bg-[#f5f6fa]">
+                  {/* `ThumbImg` e non un `<img>` nuovo: la soppressione della
+                      regola ESLint vive in UN posto solo, e il budget bloccante
+                      conta quante ce ne sono. Aggiungerne una seconda per la
+                      stessa ragione sarebbe il modo di farle diventare venti. */}
+                  <ThumbImg
+                    src={f.url}
+                    alt=""
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </span>
+                <span className="flex items-center gap-1 truncate text-[12.5px] text-slate-600">
+                  <Download className="size-3.5 shrink-0" />
+                  Scarica
+                </span>
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+};
