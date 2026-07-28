@@ -391,6 +391,12 @@ Vale come promemoria: una misura presa vale piu' di un ragionamento
 sull'architettura, anche quando il ragionamento sembra solido. Era solido, ed
 era sbagliato.
 
+**Esito**: Marco ha scelto A — l'hero resta a 405px. Non e' una rinuncia
+mascherata da decisione: messo davanti al costo vero, ha tenuto l'anteprima del
+progetto, che e' la ragione per cui quella scheda esiste. I 320px escono dagli
+obiettivi, e il gate di coerenza ora protegge la decisione (79 controlli), non
+l'attesa — cosi' fra un mese non tornano fuori come se non se ne fosse parlato.
+
 ### 4 · Una decisione mia ribaltata, e va scritto
 
 «Progetti non completati» compare **anche quando è tutto sano**. L'avevo
@@ -410,8 +416,13 @@ logo, nessun saluto, 5 colonne, 3 schede, nessun overflow.
 
 ### Quello che NON è allineato — blocchi 1e-1h della coda
 
-· **hero 419px contro 320**: incompatibile con le card di creazione a 100px,
-  che ha fissato lui. Serve una sua parola su quale misura cede;
+· ~~**hero contro 320**~~ → **chiusa il 28/7**: «tieni A, lascia l'hero com'è».
+  Resta a 405px, il bersaglio dei 320 è ritirato. La diagnosi che avevo scritto
+  qui era sbagliata e l'ha smontata una misura: non erano le card di creazione a
+  tenere alta la riga (schiacciarle vale 14px), era la scheda «riprendi», il cui
+  minimo è 336px con l'anteprima del progetto ridotta da 182 a 127px. Messo così
+  lo scambio — hero più bassa contro anteprima più piccola del progetto che stai
+  riprendendo — Marco ha tenuto l'anteprima;
 · **diff pixel automatico**: chiesto e non consegnato. Il mockup è un'immagine
   in conversazione, non un file: senza PNG su disco non c'è un originale da dare
   a `pixelmatch`. Non è rimandato, è impossibile finché non arriva il file;
