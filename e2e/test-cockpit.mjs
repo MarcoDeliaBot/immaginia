@@ -304,6 +304,74 @@ try {
   check(tpl.minFont >= 13, `niente testo sotto i 13px nei template (${tpl.minFont}px)`);
   check(!tpl.esceADestra, "la griglia non esce dal contenuto");
 
+  // ── 7. IL MOTORE DEL CONTROLLO QUALITÀ (28/7, blocco 1b) ────────────────
+  //
+  // Fino a oggi tre voci su cinque dicevano «Non verificato» perché il pannello
+  // leggeva i METADATI dei progetti. Adesso l'editor calcola un verdetto sul
+  // disegno vero e lo deposita; qui si verifica che il pannello lo usi, e
+  // soprattutto che **senza verdetti torni a dire «non verificato»** invece di
+  // dare per buono ciò che non ha guardato.
+  console.log("\n── il motore del Controllo qualità");
+  const conVerdetti = {
+    // Un progetto con tutto a posto e uno con il testo illeggibile.
+    1: JSON.stringify({ v: 1, c: [["testo", 1, 0], ["colori", 1, 3], ["brand", 1, 1]] }),
+    2: JSON.stringify({ v: 1, c: [["testo", 0, 2], ["colori", 1, 4], ["brand", 0, 0]] }),
+  };
+  await pg.route("**/api/quality", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: conVerdetti }),
+    }),
+  );
+  await pg.goto(`${BASE}/dev/dashboard-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="quality-panel"]', { timeout: 40_000 });
+  await pg.waitForFunction(
+    () =>
+      !document
+        .querySelector('[data-testid="quality-check-nome"]')
+        ?.textContent?.toLowerCase()
+        .includes("non verificato"),
+    { timeout: 15_000 },
+  );
+  const voceTesto = await pg.textContent('[data-testid="quality-check-nome"]');
+  check(
+    !(voceTesto || "").toLowerCase().includes("non verificato"),
+    `«Testo leggibile» non dice più «non verificato» (${(voceTesto || "").trim().slice(0, 40)})`,
+  );
+  const voceBrand = await pg.textContent('[data-testid="quality-check-brand"]');
+  check(
+    !(voceBrand || "").toLowerCase().includes("non verificato"),
+    "«Brand applicato» viene misurato quando c'è un verdetto",
+  );
+
+  // E il caso che conta: NESSUN verdetto. Un progetto mai riaperto dopo
+  // l'arrivo del motore non è «a posto», è non misurato.
+  const senza = await context.newPage();
+  await senza.route("**/api/quality", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: {} }),
+    }),
+  );
+  await senza.goto(`${BASE}/dev/dashboard-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await senza.waitForSelector('[data-testid="quality-check-nome"]', { timeout: 40_000 });
+  await senza.waitForTimeout(800);
+  const senzaVerdetto = await senza.textContent('[data-testid="quality-check-nome"]');
+  check(
+    (senzaVerdetto || "").toLowerCase().includes("non verificato"),
+    "senza verdetti torna a dire «non verificato», invece di dare per buono",
+  );
+  await senza.close();
+
+
   // ── 7. Il caso che rompe le testate «riprendi»: nessun progetto ──────────
   console.log("\n── utente senza progetti");
   await pg.route("**/api/projects?*", (route) =>

@@ -19,6 +19,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { ArrowRight, Check, Clock3, TriangleAlert } from "lucide-react";
 
@@ -35,9 +36,24 @@ import type { TranslationKey } from "@/lib/i18n";
 export const QualityPanel = ({ progetti }: { progetti: ProjectLike[] }) => {
   const { t } = useI18n();
   const untitled = t("dash.untitled");
+  // I VERDETTI DEL MOTORE (28/7, blocco 1b). Poche decine di byte per
+  // progetto: il disegno non passa mai di qui. Se la rotta non risponde si
+  // resta senza verdetti, e le voci tornano a dire «Non verificato» — che è
+  // vero, non un ripiego.
+  const { data: audits } = useQuery<Record<string, string>>({
+    queryKey: ["quality-audits"],
+    staleTime: 60_000,
+    queryFn: async () => {
+      const risposta = await fetch("/api/quality");
+      if (!risposta.ok) return {};
+      const corpo = await risposta.json().catch(() => null);
+      return (corpo?.data as Record<string, string>) ?? {};
+    },
+  });
+
   const report = useMemo(
-    () => qualityReport(progetti, [untitled]),
-    [progetti, untitled],
+    () => qualityReport(progetti, [untitled], audits),
+    [progetti, untitled, audits],
   );
 
   const nd = report.checks.filter((check) => check.state === "nd").length;

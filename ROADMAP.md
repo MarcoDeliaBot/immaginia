@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-41`, **Analytics per chi crea**: i dati c'erano da mesi ma li guardava solo il pannello Admin — adesso chi pubblica vede i propri, compresi i lavori che nessuno ha aperto) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **28 luglio 2026** (roadmap `2026.07.28-42`, **il motore del Controllo qualità**: il pannello smette di leggere i metadati e apre il disegno — testo troppo piccolo, contrasto sotto norma, immagini sgranate, elementi fuori foglio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,57 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.28-42 — il motore del Controllo qualità (blocco 1b, prima parte)
+
+Il widget esisteva dalla release 36, ma leggeva i **metadati** dei progetti —
+nome, misure, anteprima — e per tre voci su cinque diceva onestamente «Non
+verificato». Adesso apre il disegno.
+
+| Controllo | Che cosa misura, e con quale soglia |
+|---|---|
+| **Testo leggibile** | corpo **relativo al foglio** (1,2% dell'altezza) e contrasto WCAG ≥ 4,5 contro **lo sfondo vero** |
+| **Colori equilibrati** | tinte distinte: oltre **sei** non è più una tavolozza |
+| **Brand applicato** | almeno **un** colore del Brand Kit presente nel disegno |
+| **Margini** | elementi che escono o sfiorano il bordo (2%), **esclusi** gli sfondi a pagina piena |
+| **Risoluzione** | immagini ingrandite oltre **1,3×** i loro pixel |
+
+### Le tre decisioni che lo rendono credibile
+
+**1 · Ogni verdetto è spiegabile in una frase e riproducibile.** Niente modelli,
+niente punteggio estetico: «bello» non è misurabile e chi lo pretende mente. Si
+misura solo ciò che ha una soglia oggettiva **e un rimedio evidente**.
+
+**2 · Le soglie sono relative al foglio.** 8pt su un biglietto da visita si
+leggono, su un manifesto 1000×1400 sono un capello — e il corpo si conta dopo la
+scala, perché un 8pt ingrandito quattro volte si vede benissimo.
+
+**3 · Ciò che non si può giudicare non si giudica.** Un testo appoggiato su una
+foto non riceve un numero di contrasto inventato: quel controllo non si esprime.
+E un progetto **senza verdetto non è «a posto»**, è non misurato — appiattire le
+due cose darebbe una spunta verde a chi non l'ha guadagnata.
+
+### Dove gira, e perché non altrove
+
+Nell'**editor**, dove il canvas è già in memoria. Il disegno pesa; il verdetto
+pesa meno di duecento byte. Calcolarlo sul server vorrebbe dire caricare il JSON
+di ogni progetto a ogni apertura della Dashboard — il modo esatto in cui il 26/7
+la quota Neon è finita. Il verdetto si scrive in `project.qualityJson`
+(migrazione **v25**), fuori dallo schema drizzle perché è una colonna su tabella
+esistente, e con una rotta dedicata: **il salvataggio del disegno non deve
+fallire perché un controllo di qualità non è andato a buon fine.**
+
+### Che cosa resta del blocco 1b
+
+**Campagne multi-formato** e **Ctrl+K che esegue** non sono in questa release.
+
+### Verifica
+
+19 prove unitarie sul motore · 889/889 sull'intera suite unitaria · **32/32**
+nel browser, fra cui il caso che conta: **senza verdetti il pannello torna a
+dire «Non verificato»** invece di dare per buono ciò che non ha guardato.
+
+---
 
 ## ✅ RELEASE 2026.07.28-41 — Analytics per chi crea (blocco 1d)
 
@@ -1330,10 +1381,16 @@ più nemmeno delle righe giuste.
 | ~~**1e**~~ | ✅ **CHIUSA il 28/7 da Marco: «tieni A, lascia l'hero com'è».** L'hero resta a **405px** e il bersaglio dei 320 è **ritirato**. Misurando si era visto che non erano le card di creazione a tenere alta la riga — schiacciarle vale 14px — ma la scheda «riprendi», il cui minimo senza perdere contenuto è 336px con l'anteprima del progetto ridotta da 182 a 127px. Lo scambio vero era **hero più bassa ⇄ anteprima più piccola del progetto che stai riprendendo**, e Marco ha scelto l'anteprima. Non è un lavoro rimandato: è una misura che non si insegue più | — |
 | ~~**1f**~~ | ✅ **CHIUSA il 28/7**: montata nell'anteprima e guardata. Ha reso tre difetti — una miniatura mancante faceva sparire tutta la sezione, le anteprime venivano tagliate, e il titolo ripeteva il pulsante sopra di sé. Più un quarto: l'anteprima riproduceva la struttura vecchia della testata, quindi ci si verificava contro una pagina che in produzione non esiste più. Dieci prove nuove nella suite del Cockpit | — |
 | **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
-| **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** Nel mockup sono verdi; da noi «Testo leggibile», «Colori equilibrati» e «Brand applicato» dicono che non sono state misurate. Si chiudono col **motore vero** (blocco 2). ~~E col Brand Kit~~: il Brand Kit c'è dal 28/7, quindi il motivo è cambiato — non manca più il termine di paragone, manca **chi guarda il disegno**. «Brand applicato» non chiede se il kit esiste, chiede se il foglio lo rispetta | Nessuno, ma dipende dal blocco 2 |
+| **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** ✅ **Il motore c'è dal 28/7**: «Testo leggibile», «Colori equilibrati» e «Brand applicato» si misurano davvero. Resta un dettaglio onesto: **un progetto mostra il verdetto solo dopo essere stato riaperto**, perché si calcola mentre si disegna. Finché non lo riapri, dice «Non verificato» — ed è vero | Nessuno: si chiude da sé man mano che i progetti vengono aperti |
 | ~~**1i**~~ | ✅ **CHIUSA il 28/7**: non era instabilità. L'audit dichiarava `/support` ma quella pagina rimanda al login: stampava PASS su una schermata mai vista, e l'esito cambiava a seconda che il rimando portasse `?error=`. Sotto c'era un contrasto **4,32 contro 4,5** nel riquadro d'errore, ripetuto in cinque schermate. Corretto, e la suite ora fallisce se una pagina rimanda altrove. 5 corse su 5 deterministiche | — |
 | ~~**1j**~~ | ✅ **CHIUSA il 28/7 con una misura, non con un cerotto**: l'ipotesi era la contesa di CPU, ed è falsa — 64 reload con otto browser in parallelo, zero fallimenti (mediana 310ms). Non riproducibile con un'occorrenza sola: al posto di alzare il timeout, il caricamento si ritenta una volta e stampa **le prove** (indirizzo, radice, idratazione, errori di console) perché la prossima volta il registro dica *perché* | — |
-| **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità~~ ✅ **come widget** (rel. 36), ma il **motore vero** resta da fare — oggi legge i metadati dei progetti, non il contenuto del disegno: margini, contrasto, risoluzione e refusi richiedono di aprire il canvas. Restano campagne multi-formato e Ctrl+K che **esegue** | Nessuno |
+| **2a** | **Chrome traduce la pagina anche con l'italiano impostato** (segnalato da Marco, 28/7). **Causa trovata**: `htmlLangFromPath` deriva la lingua dall'INDIRIZZO, e fuori dalle pagine di mercato (`/it_it`…) torna `DEFAULT_HTML_LANG = "en"`. Quindi su `/dashboard` e `/editor` il documento dichiara `lang="en"` mentre il testo è italiano, perché la lingua dell'interfaccia sta in `localStorage` — e Chrome mobile, che vede inglese dichiarato e italiano scritto, offre di tradurre. Va sincronizzato `document.documentElement.lang` con la lingua scelta | Nessuno |
+| **2b** | **Il «+» in alto non fa niente su telefono** (segnalato da Marco, 28/7). **Causa trovata**: è un `<Link href="/dashboard">`. Se sei GIÀ sulla Dashboard, porta dove sei — cioè non succede niente. Su schermo largo la parola «Crea» accanto lo fa leggere come «vai alla Dashboard»; su telefono resta solo il «+», che promette di creare. Deve creare, non navigare | Nessuno |
+| **2c** | **Le schede non si trascinano su telefono** (chiesto da Marco, 28/7). **Causa trovata**: il riordino dei livelli usa il trascinamento HTML5 (`draggable` + `onDragStart`), che sui dispositivi a tocco **non esiste** — non è un difetto nostro, è una lacuna dello standard. Serve riscriverlo con gli eventi puntatore | Nessuno |
+| **2d** | **Le immagini non si importano** (segnalato da Marco, 28/7). **Non ancora riprodotto**, ma due cose sono certe leggendo il codice: il limite è **4MB** (una foto di telefono spesso lo supera) e **non c'è nessun `onUploadError`** — quindi un caricamento fallito non dice niente e sembra che il pulsante sia morto. Da verificare anche che le chiavi di UploadThing siano configurate in produzione | Nessuno per il messaggio d'errore e il limite; **le chiavi in produzione le vede solo Marco** |
+| **2e** | **«Specchia» non funziona sulle immagini** (segnalato da Marco, 28/7). **Non riprodotto**: `flipHorizontal`/`flipVertical` esistono, cambiano `flipX`/`flipY`, ridisegnano e salvano, e sono cablati sia nella barra fluttuante sia nel pannello. Serve una prova nel browser su un'immagine vera prima di dire qualunque cosa — è esattamente il tipo di segnalazione in cui oggi ho sbagliato due diagnosi su due (1e, 1j) fidandomi del ragionamento invece di misurare | Nessuno |
+| **2f** | **Generare musica con l'AI**: chiesto da Marco, e **non è mai entrato in roadmap**. Esiste solo la musica di **sottofondo** nello Studio Video (carichi un audio, si mixa in export) e una riga in `docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna. Serve che Marco riporti le repository che aveva indicato | **Le repository le ha Marco** |
+| **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. Restano **campagne multi-formato** e **Ctrl+K che esegue** | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |

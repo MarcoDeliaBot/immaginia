@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.28-42",
+    date: "2026-07-28",
+    title: "Il Controllo qualita' guarda davvero il disegno",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Il Controllo qualita' non legge piu' soltanto i dati del progetto: apre il disegno. Segnala il testo troppo piccolo PER QUEL FOGLIO, il testo poco staccato dallo sfondo, le immagini ingrandite oltre i loro pixel (che si sgranano solo in stampa, cioe' quando e' tardi) e gli elementi che escono dal foglio.",
+      },
+      {
+        kind: "nuovo",
+        text: "Se hai un Brand Kit con dei colori, il controllo «Brand applicato» diventa reale: basta che UN colore del kit compaia nel disegno — pretendere che tutto sia di marca sarebbe un divieto di usare altri colori.",
+      },
+      {
+        kind: "migliorato",
+        text: "Un progetto che non hai ancora riaperto NON viene dato per buono: resta «Non verificato» finche' non lo si guarda. Il verdetto si calcola mentre disegni, quindi basta aprire un progetto perche' compaia.",
+      },
+      {
+        kind: "migliorato",
+        text: "Un testo appoggiato su una foto non riceve un giudizio di contrasto inventato: quel controllo semplicemente non si esprime.",
+      },
+    ],
+  },
+  {
     version: "2026.07.28-41",
     date: "2026-07-28",
     title: "I tuoi numeri: chi guarda, apre e riusa i tuoi lavori",

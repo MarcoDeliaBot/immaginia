@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.28-41";
+const ROADMAP_VERSION = "2026.07.28-42";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.28-42
+  "Il Controllo qualità apre il disegno invece di leggerne solo i dati: testo troppo piccolo per quel foglio, testo poco staccato dallo sfondo, immagini ingrandite oltre i loro pixel, elementi fuori dal foglio",
+  "«Brand applicato» diventa un controllo vero se hai un Brand Kit: basta che un tuo colore compaia nel disegno",
+  "Un progetto che non hai ancora riaperto non viene dato per buono: resta «Non verificato» finché non lo si guarda",
   // Release 2026.07.28-41
   "«I tuoi numeri»: quante volte i tuoi lavori pubblicati compaiono in galleria, quante vengono aperti, riusati e messi fra i preferiti — su 7 o 30 giorni",
   "Compare anche quello che non ha funzionato: i lavori che nessuno ha aperto hanno un riquadro dedicato, sopra l'elenco",
@@ -288,6 +292,14 @@ const active = [
 // è già consegnato è il modo più veloce per far sembrare finta tutta la pagina.
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
 const planned = [
+  {
+    title: "Il telefono: tre cose che non vanno, e sappiamo perche'",
+    text: "Il tasto «+» in alto porta alla schermata iniziale invece di creare, quindi se sei gia' li' non succede niente. Le schede dei livelli non si trascinano, perche' il trascinamento che usiamo non esiste sui dispositivi a tocco. E il browser propone di tradurre la pagina anche quando hai scelto l'italiano, perche' il documento dichiara l'inglese mentre il testo e' nella tua lingua. Tutte e tre hanno una causa trovata e un rimedio, non sono misteri.",
+  },
+  {
+    title: "Caricare un'immagine: quando non riesce, deve dirlo",
+    text: "Oggi un caricamento che fallisce non mostra nessun messaggio, e sembra che il pulsante sia rotto. Il limite e' di 4MB, che una foto scattata col telefono supera spesso. In arrivo: un messaggio che dice cosa e' andato storto, e un limite adatto alle foto vere.",
+  },
   {
     title: "Livelli magici: lo sfondo ricostruito senza fantasmi",
     text: "Quando separi un soggetto dal suo sfondo, lo sfondo ricostruito puo' ancora conservare la sagoma di cio' che hai tolto \u2014 un\u2019ombra della forma, al posto del fondo pulito. Uno sfondo non sa cosa gli sta davanti, e deve essere continuo come se il soggetto non ci fosse mai stato. In arrivo: ricostruzione che parte dal vuoto invece che dal soggetto, e che sa attraversare anche i buchi grandi.",

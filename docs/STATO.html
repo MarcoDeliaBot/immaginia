@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.28-41</title>
+  <title>Immaginia · Stato 2026.07.28-42</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,13 +34,18 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.28-41 · aggiornata 28 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.28-42 · aggiornata 28 luglio 2026</p>
     <h1>La Dashboard suggerisce, non elenca</h1>
     <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
   </header>
 
-  <h2>Ultima consegna — Analytics per chi crea</h2>
+  <h2>Ultima consegna — il motore del Controllo qualità</h2>
   <div class="grid">
+    <article class="card ok"><span class="tag ok">42 · MOTORE</span><h3>Il Controllo qualità apre il disegno</h3><p>Non piu' solo i dati del progetto: corpo del testo <b>relativo al foglio</b>, contrasto WCAG contro lo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel.</p></article>
+    <article class="card key"><span class="tag key">42 · DOVE GIRA</span><h3>Nell&apos;editor, non sul server</h3><p>Il disegno pesa, il verdetto meno di duecento byte. Calcolarlo sul server vorrebbe dire caricare il JSON di ogni progetto a ogni apertura della Dashboard: il modo esatto in cui il 26/7 la quota Neon e&apos; finita.</p></article>
+    <article class="card key"><span class="tag key">42 · ONESTÀ</span><h3>Ciò che non si può giudicare non si giudica</h3><p>Un testo appoggiato su una foto non riceve un contrasto inventato. E un progetto senza verdetto non e&apos; «a posto»: e&apos; non misurato, e resta «Non verificato» finche&apos; non lo si riapre.</p></article>
+    <article class="card warn"><span class="tag warn">42 · SEGNALAZIONI</span><h3>Sei voci nuove in coda, tre con la causa trovata</h3><p>Chrome traduce perche&apos; il documento dichiara inglese mentre il testo e&apos; italiano · il «+» e&apos; un collegamento alla Dashboard, quindi da li&apos; non fa niente · le schede non si trascinano perche&apos; il trascinamento HTML5 non esiste sul tocco. Le altre tre sono scritte come <b>non riprodotte</b>.</p></article>
+    <article class="card warn"><span class="tag warn">42 · ERRORE MIO</span><h3>Cablato nel ramo sbagliato</h3><p>Le tre voci finivano nel caso «nessun progetto» invece che nei controlli veri: <code>tsc</code> pulito, unitari verdi, pannello che continuava a dire «Non verificato». L&apos;ha trovato la prova nel browser. Terza volta oggi che la verifica batte il ragionamento.</p></article>
     <article class="card ok"><span class="tag ok">41 · NUOVO</span><h3>I dati c&apos;erano da mesi, li vedeva solo l&apos;Admin</h3><p>Impressioni, aperture, riusi e cuori vengono registrati da mesi, ma li guardava soltanto il pannello Admin in forma aggregata. Chi pubblica non ha mai visto i propri. Adesso c&apos;e&apos; <code>/analytics</code>, su 7 o 30 giorni.</p></article>
     <article class="card key"><span class="tag key">41 · LA DECISIONE</span><h3>Si mostra anche quello che NON ha funzionato</h3><p>I lavori che nessuno ha aperto hanno un riquadro proprio <b>sopra</b> l&apos;elenco — la prova lo verifica misurando i pixel. Un cruscotto che mostra solo le buone notizie e&apos; pubblicita&apos;, e dopo due visite non lo si apre piu&apos;.</p></article>
     <article class="card key"><span class="tag key">41 · ONESTÀ</span><h3>«Zero» e «non lo sappiamo» sono schermate diverse</h3><p>Se la telemetria non risponde si dichiara che i numeri mancano. Una fila di zeri davanti a chi ha pubblicato dieci lavori si legge «nessuno ti guarda»: falso, e la lettura piu&apos; scoraggiante possibile.</p></article>

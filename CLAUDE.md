@@ -167,6 +167,14 @@ Environment Variables**, non su GitHub.
   descrizione, senza canonical e fuori dai motori. Quando aggiungi una rotta
   pubblica, **aggiungila alla sitemap nello stesso commit**; quando ti fidi di un
   gate, rileggi l'elenco a cui è puntato. Averne uno non basta.
+- **Due sessioni non possono fare staging insieme** (28/7, quinta collisione):
+  `npm run staging` **uccide chi occupa la porta 3000 prima di partire** — regola
+  scritta per un solo lavoratore. Con due sessioni sulla stessa macchina ognuna
+  ammazza il server dell'altra, e la vittima vede nove suite cadere di fila con
+  `ERR_CONNECTION_REFUSED`: rossi che non c'entrano col codice. Prima di
+  lanciarlo guarda chi c'è sulla 3000 (`Get-NetTCPConnection -LocalPort 3000`) e
+  **aspetta**, non uccidere. Se i rossi arrivano tutti insieme dopo una suite
+  verde, la prima cosa da controllare non è il codice: è se il server è vivo.
 - **Non toccare i file mentre `npm run staging` gira** (sbagliato due volte il
   27/7): la build viene fatta all'inizio, le suite girano contro quella. Se nel
   frattempo cambi la versione in `e2e/test-roadmap.mjs` o in

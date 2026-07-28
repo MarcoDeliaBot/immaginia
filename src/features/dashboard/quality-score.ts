@@ -29,6 +29,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { ProjectLike } from "@/features/dashboard/project-health";
+import { leggiAudit, type IdControllo } from "@/features/quality/design-audit";
 
 export type CheckState = "ok" | "warn" | "nd";
 
@@ -71,9 +72,48 @@ export const formatoRiconosciuto = (width: number, height: number) => {
  * «Progetto senza titolo» risulterebbero nominati in trentuno lingue su
  * trentadue. È lo stesso difetto già pagato in `resumeStateKey`.
  */
+/**
+ * I VERDETTI DEI DISEGNI (28/7, blocco 1b): `id progetto → audit serializzato`.
+ * Arrivano da `/api/quality`, li calcola l'editor dove il canvas è in memoria.
+ *
+ * Un progetto SENZA verdetto non conta come «va bene»: conta come non
+ * misurato. È la differenza fra «l'ho guardato e va» e «non l'ho ancora
+ * aperto», e appiattirle darebbe una spunta verde a chi non l'ha guadagnata.
+ */
+export type AuditsPerProgetto = Record<string, string>;
+
+/** Controllo del disegno → voce del pannello. */
+const VOCE_DA_CONTROLLO: Record<string, IdControllo> = {
+  nome: "testo",
+  verticale: "colori",
+  brand: "brand",
+};
+
+/**
+ * Conta i progetti bocciati da un controllo del motore, e quanti sono stati
+ * davvero misurati. Zero misurati ⇒ la voce resta "nd".
+ */
+const daiVerdetti = (
+  progetti: ProjectLike[],
+  audits: AuditsPerProgetto,
+  controllo: IdControllo,
+): { misurati: number; bocciati: number } => {
+  let misurati = 0;
+  let bocciati = 0;
+  for (const progetto of progetti) {
+    const audit = leggiAudit(audits[String((progetto as { id?: string }).id ?? "")]);
+    const voce = audit?.controlli.find((c) => c.id === controllo);
+    if (!voce) continue;
+    misurati += 1;
+    if (voce.esito === "warn") bocciati += 1;
+  }
+  return { misurati, bocciati };
+};
+
 export const qualityReport = (
   progetti: ProjectLike[],
   untitled: string[] = [],
+  audits: AuditsPerProgetto = {},
 ): QualityReport => {
   if (!progetti.length) {
     return {
@@ -101,9 +141,9 @@ export const qualityReport = (
     stato("anteprima", senzaAnteprima),
     // «Testo leggibile» e «Colori equilibrati» hanno bisogno del contenuto del
     // disegno, che qui non c'e': restano dichiarati non verificati.
-    { id: "nome", state: "nd" },
+    daVerdetto("nome", "testo"),
     stato("formato", formatoStrano),
-    { id: "verticale", state: "nd" },
+    daVerdetto("verticale", "colori"),
     // Il Brand Kit ORA ESISTE (28/7, blocco 1c): logo, colori e caratteri
     // salvati ci sono. Ma «Brand applicato» non chiede se il kit esiste —
     // chiede se il DISEGNO lo rispetta, e per saperlo bisogna aprire il foglio
@@ -113,7 +153,7 @@ export const qualityReport = (
     // vorrebbe dire dire «il tuo brand è applicato» a chi ha appena riempito
     // un modulo — la bugia più facile da raccontare e più difficile da
     // smascherare.
-    { id: "brand", state: "nd" },
+    daVerdetto("brand", "brand"),
   ];
 
   const misurati = checks.filter((check) => check.state !== "nd");
@@ -129,6 +169,18 @@ export const qualityReport = (
     : null;
 
   return { score, checks, measured: misurati.length };
+
+  /**
+   * La voce che ORA sa misurarsi, quando ci sono verdetti; "nd" quando nessun
+   * progetto è ancora stato aperto dopo l'arrivo del motore. Il verdetto si
+   * scrive al salvataggio: finché non si riapre un progetto, non esiste — e
+   * dirlo è più onesto che dare per buono ciò che non si è guardato.
+   */
+  function daVerdetto(id: QualityCheckId, controllo: IdControllo): QualityCheck {
+    const { misurati, bocciati } = daiVerdetti(progetti, audits, controllo);
+    if (!misurati) return { id, state: "nd" };
+    return { id, state: bocciati ? "warn" : "ok", failing: bocciati };
+  }
 
   function stato(id: QualityCheckId, mancanti: number): QualityCheck {
     return {

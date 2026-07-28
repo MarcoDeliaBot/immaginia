@@ -56,6 +56,7 @@ export const MIGRATED_TABLES = [
   "creator_profile",
   "brief",
   "brand_kit",
+  "project.quality",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -598,6 +599,18 @@ export const runAdminMigrations = async (): Promise<void> => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "brief_open_idx" ON "brief" ("open", "createdAt")
   `);
+
+  // ── v25 (28/7): il verdetto del Controllo qualita', accanto al progetto ──
+  // Poche decine di byte: il DISEGNO resta dov'e', qui c'e' solo l'esito dei
+  // controlli. Il motore gira nell'editor, dove il canvas e' gia' in memoria;
+  // calcolarlo sul server vorrebbe dire caricare il JSON di ogni progetto a
+  // ogni apertura della Dashboard — il modo esatto in cui il 26/7 la quota
+  // Neon e' finita. Colonna su tabella esistente: fuori dallo schema drizzle.
+  await db.execute(sql`
+    ALTER TABLE "project"
+    ADD COLUMN IF NOT EXISTS "qualityJson" text
+  `);
+
 
   // ── v24 (28/7): Brand Kit — logo, colori, caratteri, contatti riusabili ──
   // Tabella a parte e non colonne su "user": il login non deve mai dipendere

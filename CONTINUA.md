@@ -317,6 +317,75 @@ soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
 
+## ✅ RELEASE 2026.07.28-42 — il motore del Controllo qualita', e sei segnalazioni
+
+Marco: «poi lavora su 1b», piu' un elenco di bug da mettere in coda e due
+domande dirette.
+
+### Le due domande, risposte prima di tutto
+
+**Musica: no.** Non c'e' nessun ramo in roadmap per GENERARE musica. Esiste la
+musica di **sottofondo** nello Studio Video (voce A3, fatta) e una riga in
+`docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna.
+Le repository che Marco ricorda non sono mai diventate una voce.
+
+**Archify: si', ed e' stato SCARTATO con motivazione** il 19/7 (CONTINUA 68ª):
+«architecture-software-specific, produce HTML standalone, motore diverso dal
+nostro canvas». Al suo posto la roadmap propone connettori intelligenti +
+Mermaid + Excalidraw. Non e' una dimenticanza: e' una decisione presa.
+
+### Le sei segnalazioni: tre diagnosticate leggendo il codice
+
+· **Chrome traduce la pagina** (2a): `htmlLangFromPath` deriva la lingua
+  dall'INDIRIZZO e fuori dalle pagine di mercato torna `"en"`. Su `/dashboard`
+  il documento dichiara inglese mentre il testo e' italiano — e Chrome mobile,
+  che vede la contraddizione, offre di tradurre. Causa certa.
+· **Il «+» non fa niente** (2b): e' un `<Link href="/dashboard">`. Se sei gia'
+  li', porta dove sei. Su schermo largo la parola «Crea» accanto lo fa leggere
+  come navigazione; su telefono resta solo il «+», che promette di creare.
+· **Le schede non si trascinano** (2c): il riordino usa il trascinamento HTML5,
+  che sui dispositivi a tocco **non esiste**. Non e' un difetto nostro, e' una
+  lacuna dello standard: va riscritto con gli eventi puntatore.
+
+E tre che **non ho riprodotto**, scritte come tali: l'import immagini (limite
+4MB e nessun `onUploadError`, quindi un fallimento non dice niente), «specchia»
+(il codice sembra corretto — e oggi mi sono gia' sbagliato due volte fidandomi
+del ragionamento invece di misurare) e la musica.
+
+### Il motore del Controllo qualita'
+
+Il widget leggeva i metadati. Adesso apre il disegno: corpo del testo relativo
+al foglio, contrasto WCAG contro lo sfondo VERO, tinte distinte, elementi fuori
+foglio, immagini ingrandite oltre i loro pixel.
+
+**Dove gira**: nell'editor, dove il canvas e' gia' in memoria. Il disegno pesa,
+il verdetto meno di duecento byte. Sul server avrebbe voluto dire caricare il
+JSON di ogni progetto a ogni apertura della Dashboard — il modo esatto in cui il
+26/7 la quota Neon e' finita. Rotta dedicata e non dentro il PATCH: **il
+salvataggio del disegno non deve fallire perche' un giudizio non e' riuscito.**
+
+**Quello che non si giudica**: un testo su una foto non riceve un contrasto
+inventato. E un progetto senza verdetto non e' «a posto», e' non misurato.
+
+### Un errore mio, trovato dalla prova
+
+Le tre voci le avevo cablate nel ramo sbagliato — quello del caso «nessun
+progetto» — invece che nei controlli veri. `tsc` pulito, unitari verdi, e il
+pannello continuava a dire «Non verificato». L'ha trovato la prova nel browser
+in trenta secondi. E' la terza volta oggi che la verifica batte il ragionamento.
+
+### Da fare dopo il deploy
+
+**Migrazione v25**: `/admin` → «Esegui la migrazione», e verificare che
+`tables` contenga `project.quality`. Prima di allora i verdetti non si salvano
+e il pannello dice «Non verificato», che resta vero.
+
+### Verifica
+
+19 prove unitarie sul motore · 889/889 unitarie · 32/32 nel browser.
+
+---
+
 ## ✅ RELEASE 2026.07.28-41 — Analytics: i dati c'erano, li vedeva solo Marco
 
 Marco: «vai avanti con 1d fino al completamento». La coda diceva «i dati ci sono

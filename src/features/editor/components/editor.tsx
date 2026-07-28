@@ -7,6 +7,7 @@ import { SlidersHorizontal } from "lucide-react";
 
 import { ResponseType } from "@/features/projects/api/use-get-project";
 import { useUpdateProject } from "@/features/projects/api/use-update-project";
+import { useBrandColors } from "@/features/brand/api/use-brand-colors";
 
 import { ActiveTool } from "@/features/editor/types";
 import { useWindowEvents } from "@/features/editor/hooks/use-window-events";
@@ -81,6 +82,15 @@ const shrinkDataUrl = (src: string): Promise<string> =>
 export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   const { t } = useI18n();
   const { mutate } = useUpdateProject(initialData.id);
+  // I colori del brand servono al controllo «Brand applicato»: senza kit quel
+  // controllo NON viene prodotto, e a valle resta «Non verificato».
+  const brandColors = useBrandColors();
+  const brandColorsRef = useRef<string[]>([]);
+  brandColorsRef.current = brandColors;
+  // L'ultimo verdetto spedito: si riscrive solo quando CAMBIA. Un disegno si
+  // salva ogni mezzo secondo mentre si lavora, e mandare lo stesso verdetto
+  // duecento volte sarebbe duecento scritture inutili sul database.
+  const ultimoAudit = useRef<string>("");
 
   // Dashboard V2: a ogni salvataggio va anche l'ANTEPRIMA (pagina 1) del
   // progetto. editorRef evita la closure stantia dentro il debounce.
@@ -117,9 +127,47 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
             },
           },
         );
+
+        // ── IL CONTROLLO QUALITÀ, CALCOLATO QUI (28/7, blocco 1b) ──────────
+        // Gira dove il canvas è già in memoria e spedisce solo il VERDETTO:
+        // poche decine di byte. Farlo sul server vorrebbe dire caricare il
+        // disegno di ogni progetto a ogni apertura della Dashboard, che è il
+        // modo in cui il 26/7 la quota del database è finita davvero.
+        // È volutamente fuori dalla `mutate`: se il controllo fallisce, il
+        // disegno resta salvato lo stesso. Un giudizio non vale un lavoro.
+        if (!demo) {
+          try {
+            // CARICATO A RICHIESTA (28/7): il motore pesa ~3KB e serve mezzo
+            // secondo DOPO una modifica, non all'apertura dell'editor. Messo
+            // fra gli import statici faceva superare il budget bloccante del
+            // pacchetto iniziale — e la regola del progetto è che una funzione
+            // paga il suo posto invece di far alzare il tetto. Qui il posto
+            // giusto è «più tardi», non «più grande».
+            const { auditDisegno, serializzaAudit } = await import(
+              "@/features/quality/design-audit"
+            );
+            const audit = serializzaAudit(
+              auditDisegno(values.json, {
+                larghezza: values.width,
+                altezza: values.height,
+                coloriBrand: brandColorsRef.current,
+              }),
+            );
+            if (audit !== ultimoAudit.current) {
+              ultimoAudit.current = audit;
+              void fetch(`/api/quality/${initialData.id}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ audit }),
+              }).catch(() => {});
+            }
+          } catch {
+            /* un verdetto mancato non deve mai disturbare chi sta disegnando */
+          }
+        }
     },
     500
-  ), [mutate]);
+  ), [mutate, demo, initialData.id]);
 
   // marca la modifica PRIMA del debounce: così l'avviso di uscita è vero
   // anche nella finestra dei 500ms in cui il salvataggio è solo in coda

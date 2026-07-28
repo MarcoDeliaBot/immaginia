@@ -17,6 +17,7 @@ import admin from "./admin";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
+import quality from "./quality";
 import notes from "./notes";
 import social from "./social";
 import tickets from "./tickets";
@@ -66,6 +67,7 @@ const routes = app
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)
+  .route("/quality", quality)
   .route("/analytics/mine", analyticsCreator)
   .route("/social", social)
   .route("/tickets", tickets)

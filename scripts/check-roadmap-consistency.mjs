@@ -795,6 +795,42 @@ check(
   "la release 41 e' registrata ovunque",
 );
 
+// Release 42 (28/7) — il motore del Controllo qualita'. Le due cose che, se
+// sparissero, lo trasformerebbero in una macchina che dice sempre di si':
+// · un progetto SENZA verdetto non e' «a posto», e' non misurato;
+// · un testo su una foto non riceve un contrasto inventato.
+check(
+  read("src/features/quality/design-audit.ts").includes("Se un controllo non si può calcolare") &&
+    read("src/features/dashboard/quality-score.ts").includes("if (!misurati) return { id, state: \"nd\" };"),
+  "senza verdetto il Controllo qualita' dice «non misurato», non «va bene»",
+);
+// Il motore gira dove il canvas c'e' gia'. Se qualcuno lo spostasse sul server,
+// ogni apertura della Dashboard caricherebbe il disegno di ogni progetto.
+check(
+  read("src/features/editor/components/editor.tsx").includes("auditDisegno") &&
+    read("src/lib/server/quality-store.ts").includes("qualityJson"),
+  "il verdetto si calcola nell'editor e si salva come poche decine di byte",
+);
+// Le sei segnalazioni del 28/7 restano in coda con la loro diagnosi: senza,
+// fra un mese tornano come richieste nuove e si ripaga l'indagine.
+check(
+  roadmap.includes("Chrome traduce la pagina anche con l'italiano impostato") &&
+    roadmap.includes("Il «+» in alto non fa niente su telefono") &&
+    roadmap.includes("Le schede non si trascinano su telefono") &&
+    roadmap.includes("Le immagini non si importano") &&
+    roadmap.includes("«Specchia» non funziona sulle immagini") &&
+    roadmap.includes("Generare musica con l'AI"),
+  "le sei segnalazioni del 28/7 restano in coda con la diagnosi",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.28-42") &&
+    continua.includes("il motore del Controllo qualita', e sei segnalazioni") &&
+    stato.includes("Il Controllo qualità apre il disegno") &&
+    publicPage.includes("apre il disegno invece di leggerne solo i dati") &&
+    changelog.includes("2026.07.28-42"),
+  "la release 42 e' registrata ovunque",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
