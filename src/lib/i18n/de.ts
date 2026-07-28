@@ -1897,4 +1897,13 @@ export const de: Record<TranslationKey, string> = {
   "video.saveProject": "Projekt speichern",
   "video.saved": "Gespeichert",
   "video.saveFailed": "Speichern nicht möglich: Der Browserspeicher ist voll oder nicht verfügbar.",
+  "video.trackVideo": "Video",
+  "video.trackText": "Texte",
+  "video.trackAudio": "Audio",
+  "video.trackVideoEmpty": "Importiere ein Video oder ein Bild, um zu beginnen",
+  "video.trackTextEmpty": "Füge einen Text hinzu: Er erscheint hier und lässt sich zeitlich verschieben",
+  "video.trackAudioEmpty": "Keine Hintergrundmusik",
+  "video.zoomIn": "Vergrößern",
+  "video.zoomOut": "Verkleinern",
+  "video.timelineHint": "Ziehe einen Text, um ihn zeitlich zu verschieben, seine Ränder für die Dauer. Er rastet an den Schnitten ein. Mindestens {min}s.",
 };

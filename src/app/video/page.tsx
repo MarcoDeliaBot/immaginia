@@ -64,6 +64,8 @@ import {
   type HistoryState,
 } from "@/features/video/history";
 import { VideoTextPanel } from "@/features/video/text-panel";
+import { VideoTimeline } from "@/features/video/timeline";
+import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
 type FF = any;
@@ -235,6 +237,7 @@ export default function VideoStudioPage() {
   const [selTextId, setSelTextId] = useState<string | null>(null);
   const [history, setHistory] = useState<HistoryState | null>(null);
   const [saveState, setSaveState] = useState<"idle" | "saved" | "error">("idle");
+  const [pxPerSec, setPxPerSec] = useState(PX_PER_SEC_DEFAULT);
   const overlaysRef = useRef<TextOverlay[]>([]);
   overlaysRef.current = overlays;
   const selTextRef = useRef<string | null>(null);
@@ -256,9 +259,22 @@ export default function VideoStudioPage() {
   subsRef.current = subs;
 
   const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
+  // ── FIN DOVE ARRIVA LA TIMELINE (28/7) ──
+  // Non piu' solo la somma delle clip: i testi hanno un tempo PROPRIO e possono
+  // esistere senza alcun filmato. Con il vecchio limite, un progetto fatto di
+  // soli testi aveva durata zero e la testina non si poteva muovere — si
+  // aggiungeva un titolo, lo si vedeva sulla traccia, e non c'era modo di
+  // scorrere per vederlo comparire. Trovato dalla prova in browser.
+  const timelineEnd = Math.max(
+    totalDur,
+    ...overlays.map((o) => o.end),
+    0,
+  );
   const res = RES.find((r) => r.id === resId) ?? RES[0];
   const sel = clips.find((c) => c.id === selId) ?? null;
   const selText = overlays.find((o) => o.id === selTextId) ?? null;
+  const timelineEndRef = useRef(0);
+  timelineEndRef.current = timelineEnd;
 
   useEffect(() => {
     setHydrated(true);
@@ -558,7 +574,7 @@ export default function VideoStudioPage() {
 
   const seek = (time: number) => {
     stop();
-    curRef.current = Math.max(0, Math.min(totalDur, time));
+    curRef.current = Math.max(0, Math.min(timelineEndRef.current, time));
     setCurTime(curRef.current);
     drawFrame(curRef.current);
     const m = musicRef.current;
@@ -1480,15 +1496,15 @@ export default function VideoStudioPage() {
               <input
                 type="range"
                 min={0}
-                max={Math.max(0.1, totalDur)}
+                max={Math.max(0.1, timelineEnd)}
                 step={0.05}
-                value={Math.min(curTime, totalDur)}
+                value={Math.min(curTime, timelineEnd)}
                 data-testid="video-scrub"
                 onChange={(e) => seek(parseFloat(e.target.value))}
                 className="order-last h-11 w-full flex-none accent-[#7C3AED] sm:order-none sm:w-auto sm:min-w-0 sm:flex-1"
               />
               <span className="ml-auto shrink-0 text-right text-[12.5px] tabular-nums text-slate-600 sm:ml-0 sm:w-28 sm:text-[13.5px]">
-                {fmtT(curTime)} / {fmtT(totalDur)}
+                {fmtT(curTime)} / {fmtT(timelineEnd)}
               </span>
               <Button
                 size="icon"
@@ -1504,6 +1520,48 @@ export default function VideoStudioPage() {
                 <Camera className="size-4" />
               </Button>
             </div>
+
+            {/* ── TIMELINE MULTI-TRACCIA (28/7) ──
+                Il tempo diventa spazio: si vede quale titolo sta sopra quale
+                clip. Prima i testi avevano un tempo che si poteva solo
+                digitare in due caselle, senza vedere dove cadesse. */}
+            <VideoTimeline
+              clips={clips.map((c) => ({
+                id: c.id,
+                kind: c.kind,
+                assetId: c.id,
+                name: c.file?.name ?? c.kind,
+                mediaDur: c.mediaDur,
+                start: c.start,
+                end: c.end,
+                imgDur: c.imgDur,
+                filter: c.filter,
+                muted: c.muted,
+                fade: c.fade,
+                rotate: c.rotate,
+                volume: 1,
+              }))}
+              overlays={overlays}
+              music={music ? { name: music.name } : null}
+              total={timelineEnd}
+              playhead={curTime}
+              pxPerSec={pxPerSec}
+              selectedClipId={selId}
+              selectedTextId={selTextId}
+              onSeek={seek}
+              onZoom={setPxPerSec}
+              onSelectClip={(id) => {
+                setSelId(id);
+                setSelTextId(null);
+                selTextRef.current = null;
+              }}
+              onSelectText={(id) => {
+                setSelTextId(id);
+                selTextRef.current = id;
+                setSelId(null);
+              }}
+              onPatchText={patchText}
+            />
           </div>
 
           {/* ── pannello clip selezionata + export ── */}

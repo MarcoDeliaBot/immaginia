@@ -1897,4 +1897,13 @@ export const nl: Record<TranslationKey, string> = {
   "video.saveProject": "Project opslaan",
   "video.saved": "Opgeslagen",
   "video.saveFailed": "Opslaan mislukt: de browseropslag is vol of niet beschikbaar.",
+  "video.trackVideo": "Video",
+  "video.trackText": "Teksten",
+  "video.trackAudio": "Audio",
+  "video.trackVideoEmpty": "Importeer een video of afbeelding om te beginnen",
+  "video.trackTextEmpty": "Voeg tekst toe: die verschijnt hier en je sleept hem in de tijd",
+  "video.trackAudioEmpty": "Geen achtergrondmuziek",
+  "video.zoomIn": "Inzoomen",
+  "video.zoomOut": "Uitzoomen",
+  "video.timelineHint": "Sleep tekst om die in de tijd te verplaatsen, de randen voor de duur. Hij klikt vast op de sneden. Minimaal {min}s.",
 };

@@ -1897,4 +1897,13 @@ export const es: Record<TranslationKey, string> = {
   "video.saveProject": "Guardar proyecto",
   "video.saved": "Guardado",
   "video.saveFailed": "No se ha podido guardar: la memoria del navegador está llena o no disponible.",
+  "video.trackVideo": "Vídeo",
+  "video.trackText": "Textos",
+  "video.trackAudio": "Audio",
+  "video.trackVideoEmpty": "Importa un vídeo o una imagen para empezar",
+  "video.trackTextEmpty": "Añade un texto: aparece aquí y lo arrastras en el tiempo",
+  "video.trackAudioEmpty": "Sin música de fondo",
+  "video.zoomIn": "Ampliar",
+  "video.zoomOut": "Reducir",
+  "video.timelineHint": "Arrastra un texto para moverlo en el tiempo, sus bordes para cambiar su duración. Se ajusta a los cortes. Mínimo {min}s.",
 };

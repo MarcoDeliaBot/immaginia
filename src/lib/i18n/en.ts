@@ -1896,6 +1896,15 @@ export const en = {
   "video.saveProject": "Save project",
   "video.saved": "Saved",
   "video.saveFailed": "Could not save: browser storage is full or unavailable.",
+  "video.trackVideo": "Video",
+  "video.trackText": "Text",
+  "video.trackAudio": "Audio",
+  "video.trackVideoEmpty": "Import a video or an image to start",
+  "video.trackTextEmpty": "Add a text: it appears here and you can drag it in time",
+  "video.trackAudioEmpty": "No background music",
+  "video.zoomIn": "Zoom in",
+  "video.zoomOut": "Zoom out",
+  "video.timelineHint": "Drag a text to move it in time, its edges to change how long it lasts. It snaps to the cuts. Minimum {min}s.",
 } as const;
 
 export type TranslationKey = keyof typeof en;

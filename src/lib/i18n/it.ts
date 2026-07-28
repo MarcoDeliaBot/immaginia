@@ -1897,4 +1897,13 @@ export const it: Record<TranslationKey, string> = {
   "video.saveProject": "Salva progetto",
   "video.saved": "Salvato",
   "video.saveFailed": "Non è stato possibile salvare: la memoria del browser è piena o non disponibile.",
+  "video.trackVideo": "Video",
+  "video.trackText": "Testi",
+  "video.trackAudio": "Audio",
+  "video.trackVideoEmpty": "Importa un video o un'immagine per cominciare",
+  "video.trackTextEmpty": "Aggiungi un testo: compare qui e lo trascini nel tempo",
+  "video.trackAudioEmpty": "Nessuna musica di sottofondo",
+  "video.zoomIn": "Ingrandisci",
+  "video.zoomOut": "Riduci",
+  "video.timelineHint": "Trascina un testo per spostarlo nel tempo, i bordi per cambiarne la durata. Si aggancia agli stacchi. Minimo {min}s.",
 };
