@@ -209,8 +209,13 @@ try {
 
   // 12) DUPLICA clip: il totale aumenta di uno
   const beforeCount = await pg.locator('[data-testid="video-clip"]').count();
+  // I comandi della clip stanno in un MENU COMPATTO dal 28/7: i quattro
+  // pulsanti in fila coprivano il centro della barra, e cliccare in mezzo a una
+  // clip per selezionarla la spostava. Ora si apre il menu e si sceglie.
   await vClip.hover();
-  await vClip.locator('[data-testid="clip-duplicate"]').click();
+  await vClip.locator('[data-testid="clip-menu"]').click();
+  await pg.waitForSelector('[data-testid="clip-menu-panel"]', { timeout: 5_000 });
+  await pg.locator('[data-testid="clip-menu-panel"] [data-testid="clip-duplicate"]').click();
   await pg.waitForFunction(
     (n) => document.querySelectorAll('[data-testid="video-clip"]').length === n + 1,
     beforeCount,

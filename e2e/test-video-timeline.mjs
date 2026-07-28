@@ -218,6 +218,59 @@ const larghezzaMin = (await barraClip.boundingBox()).width;
 check(larghezzaMin < larghezzaDopo, `e tirando indietro si accorcia (${Math.round(larghezzaDopo)} → ${Math.round(larghezzaMin)}px)`);
 check(larghezzaMin > 0, "la clip non sparisce: resta afferrabile");
 
+
+console.log("— riordinare le clip trascinandole (28/7) —");
+await page.setInputFiles('[data-testid="video-add"] input[type=file]', {
+  name: "seconda.png",
+  mimeType: "image/png",
+  buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64"),
+});
+await page.waitForFunction(() => document.querySelectorAll('[data-testid="video-clip"]').length === 2, null, { timeout: 15000 });
+await page.waitForTimeout(500);
+
+const ordine = () =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('[data-testid="video-clip"]')].map((e) => e.getAttribute("aria-label")),
+  );
+const prima = await ordine();
+check(prima.length === 2, `due clip sulla traccia (${prima.join(" , ")})`);
+
+// Un CLIC SECCO AL CENTRO deve selezionare e basta. E' il difetto che il menu
+// compatto ha risolto: prima al centro c'erano i quattro comandi, e cliccare in
+// mezzo a una clip la spostava.
+const seconda = page.locator('[data-testid="video-clip"]').nth(1);
+await seconda.click();
+await page.waitForTimeout(350);
+check(
+  JSON.stringify(await ordine()) === JSON.stringify(prima),
+  "un clic al centro seleziona e basta: non riordina",
+);
+
+// il trascinamento vero
+const b2 = await seconda.boundingBox();
+await page.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2);
+await page.mouse.down();
+for (let i = 1; i <= 12; i++) {
+  await page.mouse.move(b2.x + b2.width / 2 - i * 20, b2.y + b2.height / 2);
+}
+check(
+  await page.locator('[data-testid="clip-drop-indicator"]').isVisible(),
+  "durante il trascinamento si vede DOVE cadra'",
+);
+await page.mouse.up();
+await page.waitForTimeout(500);
+
+const dopo = await ordine();
+check(
+  JSON.stringify(dopo) !== JSON.stringify(prima),
+  `l'ordine e' cambiato (${prima.join(" , ")} → ${dopo.join(" , ")})`,
+);
+check(dopo.length === 2, "e nessuna clip si e' persa per strada");
+check(
+  (await page.locator('[data-testid="clip-drop-indicator"]').isVisible()) === false,
+  "al rilascio l'indicatore sparisce",
+);
+
 console.log("— console —");
 const bloccanti = errori.filter((e) => !/favicon|manifest|404|Failed to load resource/i.test(e));
 check(bloccanti.length === 0, `nessun errore bloccante (${bloccanti.length})${bloccanti[0] ? " — " + bloccanti[0].slice(0, 110) : ""}`);

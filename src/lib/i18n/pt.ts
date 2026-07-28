@@ -1963,4 +1963,5 @@ export const pt: Record<TranslationKey, string> = {
   "video.shareFailed": "A partilha falhou. Podes na mesma transferir o ficheiro.",
   "video.shareOnlyMobile": "A partilha direta funciona em telemóvel e tablet: abre-se a folha do sistema com Instagram, TikTok e os restantes. No computador, transfere o ficheiro.",
   "editor.saveGuardImages": "Não guardado: esta alteração teria removido uma imagem que não carregou. Recarrega a página.",
+  "video.clipActions": "Ações do clipe",
 };

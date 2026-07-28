@@ -67,7 +67,7 @@ import {
 import { VideoTextPanel } from "@/features/video/text-panel";
 import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
-import { ridimensionaClip } from "@/features/video/clip-edit";
+import { ridimensionaClip, spostaNellaSequenza } from "@/features/video/clip-edit";
 import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
@@ -807,6 +807,24 @@ export default function VideoStudioPage() {
       fps: 30,
     });
     updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur });
+  };
+
+  /** Riordino per trascinamento: la clip va nella posizione indicata. */
+  const riordinaClip = (id: string, indice: number) => {
+    setClips((prev) => {
+      // L'elenco degli id in UNA variabile: `spostaNellaSequenza` restituisce
+      // l'array ricevuto quando non c'e' niente da spostare, e il confronto per
+      // riferimento funziona solo se e' lo stesso oggetto.
+      const ids = prev.map((c) => c.id);
+      const ordine = spostaNellaSequenza(ids, id, indice);
+      if (ordine === ids) return prev;
+      const perId = new Map(prev.map((c) => [c.id, c]));
+      const next = ordine.map((k) => perId.get(k)).filter(Boolean) as Clip[];
+      // Se per qualunque ragione il riordino perdesse una clip, si tiene
+      // l'elenco vecchio: meglio un riordino che non avviene di un montaggio
+      // che perde un pezzo senza dirlo.
+      return next.length === prev.length ? next : prev;
+    });
   };
 
   const doUndo = () => {
@@ -1618,6 +1636,7 @@ export default function VideoStudioPage() {
               onDuplicateClip={duplicateClip}
               onRemoveClip={removeClip}
               onTrimClip={tagliaClip}
+              onReorderClip={riordinaClip}
               addLabel={t("video.addMedia")}
             />
           </div>

@@ -1963,4 +1963,5 @@ export const it: Record<TranslationKey, string> = {
   "video.shareFailed": "La condivisione non è riuscita. Puoi comunque scaricare il file.",
   "video.shareOnlyMobile": "La condivisione diretta funziona su telefono e tablet: si apre il foglio di sistema con Instagram, TikTok e gli altri. Da computer, scarica il file.",
   "editor.saveGuardImages": "Non salvato: questa modifica avrebbe tolto un'immagine che non si è caricata. Ricarica la pagina, così l'immagine può tornare.",
+  "video.clipActions": "Azioni della clip",
 };

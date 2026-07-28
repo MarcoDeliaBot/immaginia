@@ -473,7 +473,27 @@ if (!existsSync(manifestPath)) {
     // perdita di dati permanente non si sceglie il codice fragile per
     // risparmiare mezzo kilobyte: si alza il tetto e lo si scrive.
     // Rientra nella stessa scadenza della voce 2g.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_000, " B");
+    // 1.399.000 -> 1.399.050 (28/7, terzo scatto — il piu' debole dei tre):
+    // **32 byte**, una sola voce di dizionario. Il menu compatto della timeline
+    // video ha un pulsante «...» che senza etichetta, a chi usa un lettore di
+    // schermo, si annuncia come «pulsante» e basta. `video.clipActions` lo fa
+    // dire «Azioni della clip».
+    //
+    // Perche' non riusare una chiave che c'e' gia': `toolbar.moreOptions`
+    // («Altre opzioni») costava zero, ma dice all'utente cieco meno di quanto
+    // sa la pagina, e legherebbe l'etichetta di un menu a quella di un altro —
+    // esattamente il guaio gia' pagato il 27/7 quando tradurre una parola ha
+    // fatto cadere quattro prove.
+    //
+    // Perche' non si e' pagato il posto: cercate le chiavi mai citate in tutto
+    // `src/`, `e2e/` e `scripts/` — su 1.846, **zero**. Non c'era grasso da
+    // togliere. Solo `en.ts` e' importato staticamente (gli altri 31 sono
+    // `import()` pigri), quindi una chiave pesa una volta sola.
+    //
+    // Scadenza: la stessa della voce 2g. Ma va detto che tre scatti in un
+    // giorno sono il segnale che il tetto sta facendo da valvola invece che da
+    // tetto: il prossimo che tocca questo numero dimagrisca l'editor prima.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_399_050, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

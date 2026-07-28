@@ -1960,4 +1960,5 @@ export const fr: Record<TranslationKey, string> = {
   "video.shareFailed": "Le partage a échoué. Vous pouvez tout de même télécharger le fichier.",
   "video.shareOnlyMobile": "Le partage direct fonctionne sur téléphone et tablette : la feuille du système s'ouvre avec Instagram, TikTok et les autres. Sur ordinateur, téléchargez le fichier.",
   "editor.saveGuardImages": "Non enregistré : cette modification aurait supprimé une image qui ne s'est pas chargée. Rechargez la page.",
+  "video.clipActions": "Actions du plan",
 };

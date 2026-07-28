@@ -26,6 +26,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  MoreHorizontal,
   Music2,
   Plus,
   Trash2,
@@ -55,6 +56,7 @@ import {
   timeToPx,
   timelineWidth,
 } from "./timeline-model";
+import { indiceAllIstante } from "./clip-edit";
 import type { TextOverlay, VideoClip } from "./types";
 
 const ALTEZZA_TRACCIA = 46;
@@ -98,6 +100,8 @@ interface Props {
   onRemoveClip: (id: string) => void;
   /** Trascinamento di un estremo della clip: delta in secondi. */
   onTrimClip: (id: string, lato: "inizio" | "fine", deltaSec: number) => void;
+  /** Riordino: la clip va nella posizione `indice` della sequenza. */
+  onReorderClip: (id: string, indice: number) => void;
   addLabel: string;
 }
 
@@ -126,12 +130,27 @@ export const VideoTimeline = ({
   onDuplicateClip,
   onRemoveClip,
   onTrimClip,
+  onReorderClip,
   addLabel,
 }: Props) => {
   const { t } = useI18n();
   const pistaRef = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<Trascinamento>(null);
   const [aggancio, setAggancio] = useState<number | null>(null);
+  // ── MENU COMPATTO DEI COMANDI (28/7) ──
+  // I quattro pulsanti in fila occupavano quasi tutta una barra stretta: il
+  // CENTRO cadeva su un pulsante, e cliccare in mezzo a una clip per
+  // selezionarla la SPOSTAVA. Misurato: l'ordine A,B diventava B,A al primo
+  // clic secco. Un solo bottone da 24 px lascia libera la barra.
+  //
+  // Il pannello e' `position: fixed`, calcolato dal rettangolo del bottone:
+  // la pista scorre in orizzontale, quindi un pannello in flusso normale
+  // verrebbe tagliato dal contenitore.
+  //
+  // Niente DropdownMenu di Radix: CLAUDE.md registra che le sue voci spesso
+  // non si attivano coi clic sintetici delle prove, e questi comandi hanno
+  // gia' una prova in CI che li usa.
+  const [menuClip, setMenuClip] = useState<{ id: string; x: number; y: number } | null>(null);
   // ── PERCHE' UN RIFERIMENTO E NON LO STATO (28/7) ──
   // Il taglio applica un delta INCREMENTALE, quindi serve ricordare la x
   // precedente. Tenerla nello stato significava una `setDrag` a ogni movimento
@@ -139,6 +158,29 @@ export const VideoTimeline = ({
   // quindi si smontava e rimontava decine di volte al secondo. Il trascinamento
   // si impiantava. Un riferimento cambia senza far ripartire niente.
   const ultimaXRef = useRef(0);
+  // ── IL RIORDINO VIVE IN RIFERIMENTI, NON NELLO STATO (28/7) ──
+  // Due ragioni, entrambe misurate.
+  //
+  // 1. Fra il `pointerdown` e il `pointerup` di un CLIC non c'e' il tempo che
+  //    React ridisegni: un ascoltatore registrato da un effetto che dipende
+  //    dallo stato non esiste ancora al rilascio, e il trascinamento restava
+  //    appeso — il clic successivo lo concludeva, riordinando una clip che
+  //    l'utente aveva solo selezionato.
+  // 2. Aggiornare uno stato a ogni movimento fa ridisegnare la timeline a ogni
+  //    movimento, e col thread occupato il browser ACCORPA i `pointermove`:
+  //    misurato, il gestore entrava UNA volta su dieci.
+  //
+  // Con i riferimenti l'ascolto si registra una volta sola e l'indicatore si
+  // accende toccando il nodo: zero ridisegni durante il gesto.
+  const riordinoRef = useRef<{ id: string; partenzaX: number; iniziato: boolean } | null>(null);
+  const destinazioneRef = useRef<number | null>(null);
+  const indicatoreRef = useRef<HTMLDivElement>(null);
+  const clipsRef = useRef(clips);
+  clipsRef.current = clips;
+  const pxRef = useRef(pxPerSec);
+  pxRef.current = pxPerSec;
+  const onReorderRef = useRef(onReorderClip);
+  onReorderRef.current = onReorderClip;
   // ── GESTORI IN RIFERIMENTI, NON FRA LE DIPENDENZE (28/7) ──
   // `onTrimClip` e `onPatchText` sono funzioni ricreate a ogni render del
   // genitore. Mettendole fra le dipendenze dell'effetto, l'ascolto di
@@ -232,6 +274,70 @@ export const VideoTimeline = ({
       window.removeEventListener("pointercancel", molla);
     };
   }, [drag, overlays, punti, pxPerSec, total, istanteDa]);
+
+  useEffect(() => {
+    if (!menuClip) return;
+    const chiudi = () => setMenuClip(null);
+    const tasto = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuClip(null);
+    };
+    // `pointerdown` e non `click`: chiudere al click lascerebbe il menu aperto
+    // per tutta la durata di un trascinamento iniziato altrove.
+    window.addEventListener("pointerdown", chiudi);
+    window.addEventListener("keydown", tasto);
+    window.addEventListener("scroll", chiudi, true);
+    return () => {
+      window.removeEventListener("pointerdown", chiudi);
+      window.removeEventListener("keydown", tasto);
+      window.removeEventListener("scroll", chiudi, true);
+    };
+  }, [menuClip]);
+
+  useEffect(() => {
+    const muovi = (e: PointerEvent) => {
+      const r = riordinoRef.current;
+      if (!r) return;
+      // SOGLIA ANTI-CLIC: sotto i 5 px non e' un trascinamento, e' una mano che
+      // trema mentre clicca. Senza, selezionare una clip la riordinerebbe.
+      if (!r.iniziato && Math.abs(e.clientX - r.partenzaX) < 5) return;
+      r.iniziato = true;
+      const el = pistaRef.current;
+      const ind = indicatoreRef.current;
+      if (!el || !ind) return;
+      const rect = el.getBoundingClientRect();
+      const istante = Math.max(
+        0,
+        pxToTime(e.clientX - rect.left + el.scrollLeft, pxRef.current),
+      );
+      const durate = clipsRef.current.map((c) =>
+        c.kind === "image" ? c.imgDur : Math.max(0, c.end - c.start),
+      );
+      const indice = indiceAllIstante(durate, istante);
+      destinazioneRef.current = indice;
+      const inizio = durate.slice(0, indice).reduce((a, d) => a + d, 0);
+      ind.style.left = `${timeToPx(inizio, pxRef.current)}px`;
+      ind.style.display = "block";
+    };
+    const molla = () => {
+      const r = riordinoRef.current;
+      // Si applica al RILASCIO, non durante: riordinare a ogni movimento
+      // farebbe saltare le clip sotto il puntatore mentre lo si muove.
+      if (r?.iniziato && destinazioneRef.current !== null) {
+        onReorderRef.current(r.id, destinazioneRef.current);
+      }
+      riordinoRef.current = null;
+      destinazioneRef.current = null;
+      if (indicatoreRef.current) indicatoreRef.current.style.display = "none";
+    };
+    window.addEventListener("pointermove", muovi);
+    window.addEventListener("pointerup", molla);
+    window.addEventListener("pointercancel", molla);
+    return () => {
+      window.removeEventListener("pointermove", muovi);
+      window.removeEventListener("pointerup", molla);
+      window.removeEventListener("pointercancel", molla);
+    };
+  }, []);
 
   const passo = rulerStep(pxPerSec);
   const tacche: number[] = [];
@@ -349,6 +455,16 @@ export const VideoTimeline = ({
                   tabIndex={0}
                   aria-label={clip.name}
                   onClick={() => onSelectClip(clip.id)}
+                  onPointerDown={(e) => {
+                    // Le maniglie e i comandi fermano gia' la propagazione:
+                    // qui arriva solo il corpo della barra.
+                    onSelectClip(clip.id);
+                    riordinoRef.current = {
+                      id: clip.id,
+                      partenzaX: e.clientX,
+                      iniziato: false,
+                    };
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
@@ -360,6 +476,7 @@ export const VideoTimeline = ({
                     selectedClipId === clip.id
                       ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
                       : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200",
+                    "cursor-grab active:cursor-grabbing",
                   )}
                   style={{
                     left: timeToPx(start, pxPerSec),
@@ -408,50 +525,40 @@ export const VideoTimeline = ({
                   </span>
                   {/* I comandi compaiono al passaggio del mouse e restano
                       raggiungibili col Tab. */}
-                  <span className="ml-auto flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
-                    <button
-                      type="button"
-                      aria-label={t("pages.moveLeft")}
-                      title={t("pages.moveLeft")}
-                      disabled={i === 0}
-                      onClick={(e) => { e.stopPropagation(); onMoveClip(clip.id, -1); }}
-                      className="rounded p-0.5 hover:bg-white/70 disabled:opacity-30"
-                    >
-                      <ChevronLeft className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={t("pages.moveRight")}
-                      title={t("pages.moveRight")}
-                      disabled={i === spans.length - 1}
-                      onClick={(e) => { e.stopPropagation(); onMoveClip(clip.id, 1); }}
-                      className="rounded p-0.5 hover:bg-white/70 disabled:opacity-30"
-                    >
-                      <ChevronRight className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="clip-duplicate"
-                      aria-label={t("video.duplicate")}
-                      title={t("video.duplicate")}
-                      onClick={(e) => { e.stopPropagation(); onDuplicateClip(clip.id); }}
-                      className="rounded p-0.5 hover:bg-white/70"
-                    >
-                      <Copy className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="clip-remove"
-                      aria-label={t("pages.delete")}
-                      title={t("pages.delete")}
-                      onClick={(e) => { e.stopPropagation(); onRemoveClip(clip.id); }}
-                      className="rounded p-0.5 text-destructive hover:bg-white/70"
-                    >
-                      <Trash2 className="size-3.5" />
-                    </button>
-                  </span>
+                  <button
+                    type="button"
+                    data-testid="clip-menu"
+                    aria-label={t("video.clipActions")}
+                    title={t("video.clipActions")}
+                    aria-haspopup="menu"
+                    aria-expanded={menuClip?.id === clip.id}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+                      setMenuClip(
+                        menuClip?.id === clip.id
+                          ? null
+                          : { id: clip.id, x: r.left, y: r.bottom + 4 },
+                      );
+                      onSelectClip(clip.id);
+                    }}
+                    className="ml-auto flex size-6 shrink-0 items-center justify-center rounded-md text-slate-500 opacity-0 transition-opacity hover:bg-white/70 hover:text-slate-800 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
+                  >
+                    <MoreHorizontal className="size-4" />
+                  </button>
                 </div>
               ))}
+              {/* Dove cadra' la clip. E' SEMPRE nel DOM e si accende toccando
+                  il nodo: montarlo e smontarlo significherebbe ridisegnare a
+                  ogni movimento, ed e' proprio cio' che faceva perdere gli
+                  eventi. */}
+              <div
+                ref={indicatoreRef}
+                data-testid="clip-drop-indicator"
+                className="pointer-events-none absolute top-0 z-20 h-full w-1 rounded bg-primary"
+                style={{ display: "none", left: 0 }}
+              />
               {/* Aggiunta dei file IN FONDO alla traccia: e' il punto in cui si
                   guarda per allungare il montaggio. */}
               <label
@@ -625,6 +732,69 @@ export const VideoTimeline = ({
           </div>
         </div>
       </div>
+
+      {menuClip && (
+        <div
+          data-testid="clip-menu-panel"
+          role="menu"
+          onPointerDown={(e) => e.stopPropagation()}
+          className="fixed z-50 min-w-44 overflow-hidden rounded-xl border bg-white py-1 shadow-xl"
+          style={{ left: Math.min(menuClip.x, (typeof window !== "undefined" ? window.innerWidth : 1200) - 190), top: menuClip.y }}
+        >
+          {[
+            {
+              testid: "clip-move-left",
+              icona: ChevronLeft,
+              testo: t("pages.moveLeft"),
+              spento: clips.findIndex((c) => c.id === menuClip.id) === 0,
+              azione: () => onMoveClip(menuClip.id, -1),
+            },
+            {
+              testid: "clip-move-right",
+              icona: ChevronRight,
+              testo: t("pages.moveRight"),
+              spento: clips.findIndex((c) => c.id === menuClip.id) === clips.length - 1,
+              azione: () => onMoveClip(menuClip.id, 1),
+            },
+            {
+              testid: "clip-duplicate",
+              icona: Copy,
+              testo: t("video.duplicate"),
+              spento: false,
+              azione: () => onDuplicateClip(menuClip.id),
+            },
+            {
+              testid: "clip-remove",
+              icona: Trash2,
+              testo: t("pages.delete"),
+              spento: false,
+              azione: () => onRemoveClip(menuClip.id),
+            },
+          ].map((voce) => (
+            <button
+              key={voce.testid}
+              type="button"
+              role="menuitem"
+              data-testid={voce.testid}
+              disabled={voce.spento}
+              onClick={() => {
+                voce.azione();
+                setMenuClip(null);
+              }}
+              className={cn(
+                "flex h-10 w-full items-center gap-2.5 px-3 text-left text-[13.5px] transition-colors",
+                voce.testid === "clip-remove"
+                  ? "text-destructive hover:bg-destructive/5"
+                  : "text-slate-700 hover:bg-slate-100",
+                voce.spento && "cursor-not-allowed opacity-40 hover:bg-transparent",
+              )}
+            >
+              <voce.icona className="size-4" />
+              {voce.testo}
+            </button>
+          ))}
+        </div>
+      )}
 
       <p className="border-t px-3 py-2 text-[12.5px] text-slate-500">
         {t("video.timelineHint", { min: String(MIN_ELEMENT_DUR) })}

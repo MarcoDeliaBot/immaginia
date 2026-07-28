@@ -1963,4 +1963,5 @@ export const nl: Record<TranslationKey, string> = {
   "video.shareFailed": "Delen is mislukt. Je kunt het bestand nog steeds downloaden.",
   "video.shareOnlyMobile": "Direct delen werkt op telefoon en tablet: het systeemmenu opent met Instagram, TikTok en de rest. Op een computer download je het bestand.",
   "editor.saveGuardImages": "Niet opgeslagen: deze wijziging zou een niet-geladen afbeelding verwijderen. Herlaad de pagina.",
+  "video.clipActions": "Clipacties",
 };
