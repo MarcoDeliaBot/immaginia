@@ -1958,4 +1958,8 @@ export const pt: Record<TranslationKey, string> = {
   "an.unavailableTitle": "Os números não estão disponíveis neste momento",
   "an.unavailableBody": "Não é um zero: preferimos não mostrar nada a uma página de zeros, que se leria como um fracasso do teu trabalho.",
   "an.privateNote": "Os projetos privados não têm números: só o que publicas na galeria.",
+  "video.share": "Partilhar",
+  "video.shareDone": "Partilhado",
+  "video.shareFailed": "A partilha falhou. Podes na mesma transferir o ficheiro.",
+  "video.shareOnlyMobile": "A partilha direta funciona em telemóvel e tablet: abre-se a folha do sistema com Instagram, TikTok e os restantes. No computador, transfere o ficheiro.",
 };

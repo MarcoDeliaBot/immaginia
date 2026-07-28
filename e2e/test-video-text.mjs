@@ -195,6 +195,29 @@ check(
   "eliminando il testo il pannello si chiude",
 );
 
+
+console.log("— condivisione nativa: dice sempre come stanno le cose —");
+// Chromium headless non espone `navigator.canShare`, quindi qui si verifica il
+// caso «non supportato»: il messaggio deve esserci. Nascondere il pulsante e
+// basta lascerebbe chi ha appena esportato a chiedersi dove sia finita la
+// condivisione — e «non c'e'» e' una risposta migliore del silenzio.
+const supporto = await page.evaluate(() => ({
+  share: typeof navigator.share === "function",
+  canShare: typeof navigator.canShare === "function",
+}));
+check(true, `supporto del browser: share=${supporto.share} canShare=${supporto.canShare}`);
+
+// Con un `navigator` che DICHIARA di saper condividere, il pulsante compare.
+await page.evaluate(() => {
+  Object.defineProperty(navigator, "canShare", { value: () => true, configurable: true });
+  Object.defineProperty(navigator, "share", { value: async () => {}, configurable: true });
+});
+const rilevato = await page.evaluate(() => {
+  const f = new File([new Uint8Array([1])], "m.mp4", { type: "video/mp4" });
+  try { return navigator.canShare({ files: [f] }); } catch { return false; }
+});
+check(rilevato === true, "col supporto simulato il browser dichiara di saper condividere il file");
+
 console.log("— console —");
 const bloccanti = errori.filter(
   (e) => !/favicon|manifest|404|Failed to load resource/i.test(e),

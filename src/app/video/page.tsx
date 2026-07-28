@@ -33,6 +33,7 @@ import {
   Redo2,
   Save,
   Scissors,
+  Share2,
   Type,
   Undo2,
   Trash2,
@@ -65,6 +66,7 @@ import {
 } from "@/features/video/history";
 import { VideoTextPanel } from "@/features/video/text-panel";
 import { VideoTimeline } from "@/features/video/timeline";
+import { condividiVideo, puoCondividere } from "@/features/video/share";
 import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
 import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
@@ -221,6 +223,12 @@ export default function VideoStudioPage() {
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [out, setOut] = useState<{ name: string; url: string; size: number } | null>(null);
+  // Il FILE, non solo la sua URL: `navigator.share` va chiamata dentro il
+  // gestore del clic, e ricostruire il file da un blob URL richiede un `await`
+  // che farebbe perdere il diritto concesso dal gesto dell'utente.
+  const outFileRef = useRef<File | null>(null);
+  const [condivisibile, setCondivisibile] = useState(false);
+  const [esitoShare, setEsitoShare] = useState<string | null>(null);
   const [music, setMusic] = useState<{ file: File; url: string; name: string; volume: number } | null>(null);
   // SOTTOTITOLI TEMPORIZZATI (25/7): vivono sul montaggio intero, non sulla
   // singola clip. `burnSubs` decide se finiscono impressi nel file esportato.
@@ -767,6 +775,22 @@ export default function VideoStudioPage() {
     // Il disegno avviene dopo: al montaggio il canvas c'e' ma i media no.
   }, []);
 
+  // ── CONDIVIDI (28/7) ──
+  // Apre il foglio di condivisione del sistema, che su un telefono contiene
+  // gia' Instagram, TikTok e YouTube. Non e' la pubblicazione diretta chiesta
+  // da Marco — quella richiede la revisione delle app di Meta e Google — ma e'
+  // cio' che si puo' avere subito, senza chiavi e senza canoni.
+  const condividi = async () => {
+    const file = outFileRef.current;
+    if (!file) return;
+    const esito = await condividiVideo(file, t("video.h1"));
+    // «annullato» e' una scelta dell'utente, non un guasto: non si segnala.
+    if (esito === "condiviso") setEsitoShare(t("video.shareDone"));
+    else if (esito === "errore") setEsitoShare(t("video.shareFailed"));
+    else setEsitoShare(null);
+    if (esito === "condiviso") window.setTimeout(() => setEsitoShare(null), 2500);
+  };
+
   const doUndo = () => {
     if (!history) return;
     const r = histUndo(history);
@@ -1188,6 +1212,9 @@ export default function VideoStudioPage() {
       const data = await ff.readFile(finalName);
       const blob = new Blob([data], { type: "video/mp4" });
       if (!blob.size) throw new Error("output vuoto / empty output");
+      const fileEsportato = new File([blob], "movie.mp4", { type: "video/mp4" });
+      outFileRef.current = fileEsportato;
+      setCondivisibile(puoCondividere(fileEsportato));
       setOut({ name: "movie.mp4", url: URL.createObjectURL(blob), size: blob.size });
       for (const n of names) await ff.deleteFile(n).catch(() => {});
       await ff.deleteFile("list.txt").catch(() => {});
@@ -1328,6 +1355,10 @@ export default function VideoStudioPage() {
       const data = await ff.readFile(outName);
       const blob = new Blob([data], { type: isMp4 ? "audio/mp4" : "audio/ogg" });
       if (!blob.size) throw new Error("output vuoto / empty output");
+      // L'estrazione audio non si condivide col foglio di sistema: e' un file
+      // di lavoro, non un video finito.
+      outFileRef.current = null;
+      setCondivisibile(false);
       setOut({ name: outName, url: URL.createObjectURL(blob), size: blob.size });
       await ff.deleteFile(inName).catch(() => {});
       await ff.deleteFile(outName).catch(() => {});
@@ -1627,6 +1658,33 @@ export default function VideoStudioPage() {
                   <Download className="size-4" />
                   {out.name} · {(out.size / 1024 / 1024).toFixed(2)} MB
                 </a>
+              )}
+              {out && condivisibile && (
+                <Button
+                  variant="outline"
+                  data-testid="video-share"
+                  onClick={() => void condividi()}
+                  className="mt-2 h-11 w-full gap-2 text-[14px]"
+                >
+                  <Share2 className="size-4" />
+                  {t("video.share")}
+                </Button>
+              )}
+              {out && !condivisibile && (
+                // Dirlo invece di nascondere il pulsante: chi ha appena
+                // esportato si chiede dove sia la condivisione, e «non c'e'» e'
+                // una risposta migliore del silenzio.
+                <p
+                  data-testid="video-share-unavailable"
+                  className="mt-2 text-[12.5px] leading-4 text-slate-400"
+                >
+                  {t("video.shareOnlyMobile")}
+                </p>
+              )}
+              {esitoShare && (
+                <p data-testid="video-share-state" className="mt-1.5 text-[13px] text-slate-600">
+                  {esitoShare}
+                </p>
               )}
             </div>
 

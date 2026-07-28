@@ -1958,4 +1958,8 @@ export const is: Record<TranslationKey, string> = {
   "an.unavailableTitle": "The numbers are not available right now",
   "an.unavailableBody": "This is not a zero: we are showing nothing rather than showing you a page of zeroes that would read as a failure of your work.",
   "an.privateNote": "Private projects have no numbers: only what you publish in the gallery does.",
+  "video.share": "Share",
+  "video.shareDone": "Shared",
+  "video.shareFailed": "Sharing failed. You can still download the file.",
+  "video.shareOnlyMobile": "Direct sharing works on phones and tablets: the system sheet opens with Instagram, TikTok and the rest. On a computer, download the file.",
 };

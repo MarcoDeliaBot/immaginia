@@ -62,3 +62,91 @@ strumenti.
 
 Il PAT Immaginia non viene gestito dall’SDK: resta una credenziale applicativa
 locale usata dal bridge soltanto verso l’API HTTPS di Immaginia.
+
+---
+
+# Studio Video — inventario delle fonti (28/7/2026)
+
+Questa sezione esiste **prima** che venga copiata la prima riga di codice
+esterno nello Studio Video, non dopo. È la Fase 7 della richiesta di Marco del
+28/7: «Crea un inventario delle parti eventualmente riutilizzate».
+
+Ogni voce è verificata leggendo il file `LICENSE` del repository di origine
+tramite l'API di GitHub, non il README: la riga di copyright riportata è quella
+letterale. Per i due progetti Apache-2.0 è stato verificato che **non
+esistano file `NOTICE`** da propagare — se un giorno comparissero, andrebbero
+inclusi qui.
+
+**Regola di ingaggio.** Immaginia è Apache-2.0. Sono riusabili MIT, Apache-2.0,
+BSD e ISC citando l'attribuzione. GPL e AGPL sono ammesse **soltanto come
+studio del comportamento**: nessuna riga copiata, nessuna dipendenza.
+
+## Stato: nessun codice ancora importato
+
+Alla data di questa voce **nessuna riga di questi progetti è dentro
+Immaginia**. La tabella elenca ciò che è stato analizzato e ciò che è stato
+autorizzato a essere copiato, con il file di destinazione previsto. Ogni volta
+che una porzione entra davvero, la sua riga passa da «previsto» a «importato»
+e il file di destinazione riceve un'intestazione di provenienza.
+
+| Origine | Licenza | Copyright letterale | Cosa | Destinazione prevista | Stato |
+|---|---|---|---|---|---|
+| [OpenCut-AI](https://github.com/Ekaanth/OpenCut-AI) | MIT | `Copyright 2025 OpenCut-AI` | 20 shader di transizione WebGL (`apps/web/src/lib/transitions/shaders/*.frag.glsl`) | `src/features/video/transitions/` | previsto |
+| [OpenCut-AI](https://github.com/Ekaanth/OpenCut-AI) | MIT | `Copyright 2025 OpenCut-AI` | 15 effetti WebGL, chroma key incluso (`apps/web/src/lib/effects/definitions/`) | `src/features/video/effects/` | previsto |
+| [OpenCut-AI](https://github.com/Ekaanth/OpenCut-AI) | MIT | `Copyright 2025 OpenCut-AI` | Scene detection per istogramma (`apps/web/src/lib/scene-detection/frame-differ.ts`, 63 righe) | `src/features/video/scene-detect.ts` | previsto |
+| [OpenCut-AI](https://github.com/Ekaanth/OpenCut-AI) | MIT | `Copyright 2025 OpenCut-AI` | Dati puri: template social, preset di export, stili sottotitolo | `src/features/video/presets/` | previsto |
+| [OpenCut Classic](https://github.com/opencut-app/opencut-classic) | MIT | `Copyright 2025-2026 OpenCut` | Motore di snapping a sorgenti pluggabili (`apps/web/src/timeline/snapping/`) | `src/features/video/timeline-model.ts` | previsto |
+| [OpenCut Classic](https://github.com/opencut-app/opencut-classic) | MIT | `Copyright 2025-2026 OpenCut` | Risoluzione del posizionamento delle clip (`apps/web/src/timeline/placement/`) | `src/features/video/placement.ts` | previsto |
+| [manim](https://github.com/3b1b/manim) | MIT | `Copyright (c) 2020-2023 3Blue1Brown LLC` | Funzioni di easing, `squish_rate_func`, `lag_ratio` (`manimlib/utils/rate_functions.py`) — portate da Python a TypeScript | `src/features/video/easing.ts` | previsto |
+| [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo) | MIT | `Copyright (c) 2024 Harry` | Limiti di titolo/descrizione/hashtag per piattaforma (`app/services/llm.py:698-703`) | `src/features/video/presets/social.ts` | previsto |
+| [VideoLingo](https://github.com/Huanshere/VideoLingo) | Apache-2.0 | (testo Apache standard, nessun copyright personalizzato, nessun `NOTICE`) | Prompt per sottotitoli e traduzione (`core/prompts.py`) | rimandato: serve prima la trascrizione | previsto |
+
+## Studiati e SCARTATI, con il motivo
+
+Elencati perché la prossima analisi non li riproponga.
+
+- **[OpenCut](https://github.com/opencut-app/opencut) (MIT)** — la riscrittura.
+  7.027 righe, **zero file contenenti «timeline» o «renderer»**: è boilerplate
+  shadcn/ui più uno stub di API. Nulla da riusare oggi. Vale come riferimento
+  di architettura futura (Editor API, plugin, headless).
+- **`opencut-wasm`** — il compositor di OpenCut Classic è Rust/wgpu compilato
+  in WebAssembly: 3,15 MB non compressi, **nessun fallback canvas-2D**, da un
+  repository archiviato. E degrada in silenzio: senza GPU gli effetti non
+  applicano nulla e non lo dicono. Scartato come dipendenza.
+- **[video.js](https://github.com/videojs/video.js) (Apache-2.0)** —
+  intersezione vuota con ciò che manca allo Studio Video: nessun canvas,
+  nessun WebCodecs, nessuna codifica. Il codice che sembrava fornire il
+  trascinamento (`slider.js`) contiene un `handleMouseMove(event) {}` **vuoto**.
+  Per mostrare l'MP4 esportato basta `<video controls>`.
+- **[yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense)** — la licenza è
+  permissiva, il problema è l'**uso**: incorporare il download da YouTube o
+  Instagram in un prodotto commerciale espone a una responsabilità che un
+  programma anonimo da riga di comando non ha. Richiede inoltre un processo
+  Python persistente, incompatibile con i tempi di esecuzione di Vercel.
+- **[Immich](https://github.com/immich-app/immich) (AGPL-3.0)** — la
+  **clausola 13** dell'AGPL fa scattare l'obbligo di rilasciare il derivato
+  sotto AGPL per il solo fatto di esporre il servizio in rete. Incompatibile
+  con Immaginia. Studio del comportamento consentito, codice no.
+- **[VideoCaptioner](https://github.com/WEIFENG2333/VideoCaptioner)** e
+  **[VideoLingo](https://github.com/Huanshere/VideoLingo)** come sistemi —
+  applicazioni Python con GPU. Si prendono i prompt, non l'architettura.
+- **Lo strato AI di [OpenCut-AI](https://github.com/Ekaanth/OpenCut-AI)** —
+  otto container Python, Ollama, Postgres, Redis; il loro README stima
+  150-250 $/mese. Incompatibile con il vincolo di costo zero. Nel merito, la
+  verifica ha trovato che diverse funzioni dichiarate non esistono.
+- **L'architettura di [manim](https://github.com/3b1b/manim)** — `.animate`
+  intercetta chiamate a metodi su una copia profonda: non è serializzabile e
+  **non consente il seek**, perché lo stato all'istante `t` si ottiene solo
+  rieseguendo tutto da capo. Immaginia ha una testina che l'utente trascina e
+  le serve una funzione pura `tempo → fotogramma`: copiare quel modello
+  romperebbe la timeline. Si prende soltanto la matematica del tempo.
+
+## Asset che NON vanno copiati, anche da progetti MIT
+
+La licenza MIT di un repository copre il **codice**, non necessariamente ciò
+che il repository contiene.
+
+- `MoneyPrinterTurbo/resource/songs/*.mp3` — il README dichiara che provengono
+  da video YouTube. La licenza MIT non le copre.
+- `MoneyPrinterTurbo/resource/fonts/` — Microsoft YaHei e Apple STHeiti: font
+  proprietari, redistribuzione a rischio.

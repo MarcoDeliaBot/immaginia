@@ -1958,4 +1958,8 @@ export const nl: Record<TranslationKey, string> = {
   "an.unavailableTitle": "De cijfers zijn nu niet beschikbaar",
   "an.unavailableBody": "Dit is geen nul: liever niets tonen dan een pagina met nullen die als falen zou lezen.",
   "an.privateNote": "Privéprojecten hebben geen cijfers: alleen wat je in de galerij publiceert.",
+  "video.share": "Delen",
+  "video.shareDone": "Gedeeld",
+  "video.shareFailed": "Delen is mislukt. Je kunt het bestand nog steeds downloaden.",
+  "video.shareOnlyMobile": "Direct delen werkt op telefoon en tablet: het systeemmenu opent met Instagram, TikTok en de rest. Op een computer download je het bestand.",
 };

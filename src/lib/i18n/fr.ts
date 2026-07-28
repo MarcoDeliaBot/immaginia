@@ -1955,4 +1955,8 @@ export const fr: Record<TranslationKey, string> = {
   "an.unavailableTitle": "Les chiffres ne sont pas disponibles pour le moment",
   "an.unavailableBody": "Ce n'est pas un zéro : mieux vaut ne rien montrer qu'une page de zéros, qui se lirait comme un échec de votre travail.",
   "an.privateNote": "Les projets privés n'ont pas de chiffres : seulement ce que vous publiez dans la galerie.",
+  "video.share": "Partager",
+  "video.shareDone": "Partagé",
+  "video.shareFailed": "Le partage a échoué. Vous pouvez tout de même télécharger le fichier.",
+  "video.shareOnlyMobile": "Le partage direct fonctionne sur téléphone et tablette : la feuille du système s'ouvre avec Instagram, TikTok et les autres. Sur ordinateur, téléchargez le fichier.",
 };
