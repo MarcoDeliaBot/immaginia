@@ -22,7 +22,18 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Music2, Type as TypeIcon, Video as VideoIcon, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Music2,
+  Plus,
+  Trash2,
+  Type as TypeIcon,
+  Video as VideoIcon,
+  ZoomIn,
+  ZoomOut,
+} from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -47,9 +58,28 @@ import {
 import type { TextOverlay, VideoClip } from "./types";
 
 const ALTEZZA_TRACCIA = 46;
+/**
+ * Larghezza minima di una barra di clip.
+ *
+ * Non e' estetica: sotto questa misura i comandi (sposta, duplica, elimina)
+ * non ci stanno e diventano irraggiungibili. Gli editor veri fanno lo stesso —
+ * la barra smette di essere proporzionale quando diventare piu' stretta
+ * significherebbe diventare inutilizzabile.
+ */
+const LARGHEZZA_MIN_CLIP = 96;
+
+/** La clip vista dalla timeline: il minimo che serve per disegnarla. */
+export interface TimelineClip extends VideoClip {
+  /** Attributi che le prove esistenti leggono dalla barra. */
+  hasCaption?: boolean;
+  /** Miniatura (data URL). */
+  thumb?: string | null;
+  /** Il filtro colore in CSS: si vede SULLA miniatura, senza riprodurre. */
+  cssFilter?: string;
+}
 
 interface Props {
-  clips: VideoClip[];
+  clips: TimelineClip[];
   overlays: TextOverlay[];
   music: { name: string } | null;
   total: number;
@@ -62,6 +92,11 @@ interface Props {
   onSelectClip: (id: string) => void;
   onSelectText: (id: string) => void;
   onPatchText: (id: string, patch: Partial<TextOverlay>, coalesce?: boolean) => void;
+  onAddFiles: (files: FileList | null) => void;
+  onMoveClip: (id: string, dir: -1 | 1) => void;
+  onDuplicateClip: (id: string) => void;
+  onRemoveClip: (id: string) => void;
+  addLabel: string;
 }
 
 type Trascinamento =
@@ -83,6 +118,11 @@ export const VideoTimeline = ({
   onSelectClip,
   onSelectText,
   onPatchText,
+  onAddFiles,
+  onMoveClip,
+  onDuplicateClip,
+  onRemoveClip,
+  addLabel,
 }: Props) => {
   const { t } = useI18n();
   const pistaRef = useRef<HTMLDivElement>(null);
@@ -95,6 +135,24 @@ export const VideoTimeline = ({
   // Corsie: due testi che si sovrappongono nel tempo non stanno sulla stessa
   // riga, o si coprono a vicenda e non si capisce quale si sta afferrando.
   const corsie = assignLanes(overlays);
+  // ── DOVE FINISCONO DAVVERO LE BARRE (28/7) ──
+  // Non dove finisce il TEMPO: una clip cortissima viene disegnata alla
+  // larghezza minima, quindi sporge oltre il proprio tempo. Mettendo il
+  // pulsante "aggiungi" alla fine del tempo, quello finiva SOPRA l'ultima
+  // clip e le rubava i clic — misurato: clip 468-564, pulsante 480-680, e al
+  // centro della clip il browser trovava il pulsante. Playwright rifiutava il
+  // clic, giustamente, e il test andava in timeout senza dire perche'.
+  const fineVisiva = clipSpans(clips).reduce(
+    (max, { start, end }) =>
+      Math.max(
+        max,
+        timeToPx(start, pxPerSec) +
+          Math.max(LARGHEZZA_MIN_CLIP, timeToPx(end - start, pxPerSec) - 2),
+      ),
+    0,
+  );
+  // La pista deve estendersi oltre il pulsante, o resta tagliato fuori.
+  const larghezzaPista = Math.max(larghezza, fineVisiva + 260);
   const nCorsie = laneCount(corsie);
   const altezzaTesti = ALTEZZA_TRACCIA * nCorsie;
 
@@ -219,7 +277,7 @@ export const VideoTimeline = ({
         </div>
 
         <div ref={pistaRef} className="relative min-w-0 flex-1 overflow-x-auto">
-          <div style={{ width: larghezza }}>
+          <div style={{ width: larghezzaPista }}>
             {/* righello: cliccarlo sposta la testina */}
             <div
               data-testid="timeline-ruler"
@@ -247,33 +305,124 @@ export const VideoTimeline = ({
                 if (e.target === e.currentTarget) onSeek(istanteDa(e.clientX));
               }}
             >
-              {spans.map(({ clip, start, end }) => (
-                <button
+              {spans.map(({ clip, start, end }, i) => (
+                <div
                   key={clip.id}
-                  type="button"
-                  data-testid={`tl-clip-${clip.id}`}
+                  data-testid="video-clip"
+                  data-kind={clip.kind}
+                  data-filter={clip.filter}
+                  data-muted={clip.muted ? "1" : "0"}
+                  data-fade={clip.fade ? "1" : "0"}
+                  data-caption={clip.hasCaption ? "1" : "0"}
+                  data-rotate={String(clip.rotate ?? 0)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={clip.name}
                   onClick={() => onSelectClip(clip.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      onSelectClip(clip.id);
+                    }
+                  }}
                   className={cn(
-                    "absolute top-1 truncate rounded-lg border px-2 text-left text-[12px] font-medium transition",
+                    "group absolute top-1 flex items-center overflow-hidden rounded-lg border px-2 text-left text-[12px] font-medium transition-colors",
                     selectedClipId === clip.id
                       ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
                       : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200",
                   )}
                   style={{
                     left: timeToPx(start, pxPerSec),
-                    width: Math.max(14, timeToPx(end - start, pxPerSec) - 2),
+                    width: Math.max(LARGHEZZA_MIN_CLIP, timeToPx(end - start, pxPerSec) - 2),
                     height: ALTEZZA_TRACCIA - 8,
                   }}
                   title={clip.name}
                 >
-                  {clip.name}
-                </button>
+                  {clip.thumb && (
+                    // La miniatura porta il filtro colore applicato: e' il modo di
+                    // vedere l'effetto senza far partire la riproduzione.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={clip.thumb}
+                      alt=""
+                      className="mr-1.5 h-full w-8 shrink-0 rounded object-cover"
+                      style={{ filter: clip.cssFilter ?? "none" }}
+                    />
+                  )}
+                  <span className="truncate">
+                    {clip.name} · {(end - start).toFixed(1)}s
+                  </span>
+                  {/* I comandi compaiono al passaggio del mouse e restano
+                      raggiungibili col Tab. */}
+                  <span className="ml-auto flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+                    <button
+                      type="button"
+                      aria-label={t("pages.moveLeft")}
+                      title={t("pages.moveLeft")}
+                      disabled={i === 0}
+                      onClick={(e) => { e.stopPropagation(); onMoveClip(clip.id, -1); }}
+                      className="rounded p-0.5 hover:bg-white/70 disabled:opacity-30"
+                    >
+                      <ChevronLeft className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t("pages.moveRight")}
+                      title={t("pages.moveRight")}
+                      disabled={i === spans.length - 1}
+                      onClick={(e) => { e.stopPropagation(); onMoveClip(clip.id, 1); }}
+                      className="rounded p-0.5 hover:bg-white/70 disabled:opacity-30"
+                    >
+                      <ChevronRight className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="clip-duplicate"
+                      aria-label={t("video.duplicate")}
+                      title={t("video.duplicate")}
+                      onClick={(e) => { e.stopPropagation(); onDuplicateClip(clip.id); }}
+                      className="rounded p-0.5 hover:bg-white/70"
+                    >
+                      <Copy className="size-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="clip-remove"
+                      aria-label={t("pages.delete")}
+                      title={t("pages.delete")}
+                      onClick={(e) => { e.stopPropagation(); onRemoveClip(clip.id); }}
+                      className="rounded p-0.5 text-destructive hover:bg-white/70"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  </span>
+                </div>
               ))}
-              {!clips.length && (
-                <p className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[12.5px] text-slate-400">
-                  {t("video.trackVideoEmpty")}
-                </p>
-              )}
+              {/* Aggiunta dei file IN FONDO alla traccia: e' il punto in cui si
+                  guarda per allungare il montaggio. */}
+              <label
+                data-testid="video-add"
+                className="absolute top-1 flex cursor-pointer items-center gap-1.5 rounded-lg border border-dashed border-slate-300 px-2.5 text-[12px] font-medium text-slate-500 transition-colors hover:border-primary hover:text-primary"
+                style={{
+                  left: fineVisiva + 6,
+                  height: ALTEZZA_TRACCIA - 8,
+                }}
+                title={addLabel}
+              >
+                <Plus className="size-3.5" />
+                <span className="whitespace-nowrap">{addLabel}</span>
+                <input
+                  type="file"
+                  accept="video/*,image/*"
+                  multiple
+                  className="hidden"
+                  onChange={(e) => {
+                    onAddFiles(e.target.files);
+                    e.currentTarget.value = "";
+                  }}
+                />
+              </label>
+
             </div>
 
             {/* ── traccia TESTI ── */}
@@ -322,7 +471,7 @@ export const VideoTimeline = ({
                       });
                     }}
                     className={cn(
-                      "absolute flex cursor-grab items-center overflow-hidden rounded-lg border text-[12px] font-medium transition select-none",
+                      "absolute flex cursor-grab items-center overflow-hidden rounded-lg border text-[12px] font-medium transition-colors select-none",
                       scelto
                         ? "border-primary bg-primary/15 text-primary ring-2 ring-primary/25"
                         : "border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100",

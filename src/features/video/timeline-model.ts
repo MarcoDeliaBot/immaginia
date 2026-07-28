@@ -37,14 +37,14 @@ export const pxToTime = (px: number, pxPerSec: number): number =>
   pxPerSec > 0 ? px / pxPerSec : 0;
 
 /** Dove comincia e dove finisce ogni clip sul montaggio. */
-export interface ClipSpan {
-  clip: VideoClip;
+export interface ClipSpan<T extends VideoClip = VideoClip> {
+  clip: T;
   start: number;
   end: number;
 }
 
-export const clipSpans = (clips: VideoClip[]): ClipSpan[] => {
-  const out: ClipSpan[] = [];
+export const clipSpans = <T extends VideoClip>(clips: T[]): ClipSpan<T>[] => {
+  const out: ClipSpan<T>[] = [];
   let acc = 0;
   for (const clip of clips) {
     const d = clipDuration(clip);

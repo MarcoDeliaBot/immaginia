@@ -1540,6 +1540,9 @@ export default function VideoStudioPage() {
                 fade: c.fade,
                 rotate: c.rotate,
                 volume: 1,
+                hasCaption: Boolean(c.caption.trim()),
+                thumb: c.thumb,
+                cssFilter: cssFilter(c.filter),
               }))}
               overlays={overlays}
               music={music ? { name: music.name } : null}
@@ -1561,6 +1564,11 @@ export default function VideoStudioPage() {
                 setSelId(null);
               }}
               onPatchText={patchText}
+              onAddFiles={(files) => void addFiles(files)}
+              onMoveClip={moveClip}
+              onDuplicateClip={duplicateClip}
+              onRemoveClip={removeClip}
+              addLabel={t("video.addMedia")}
             />
           </div>
 
@@ -1898,115 +1906,17 @@ export default function VideoStudioPage() {
           </div>
         </div>
 
-        {/* ── TIMELINE ── */}
-        <div className="mt-6 min-w-0 rounded-2xl border bg-white p-3 sm:p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-[15px] font-semibold text-slate-700">{t("video.timeline")}</p>
-            <span className="text-[13.5px] tabular-nums text-slate-500">
-              {t("video.total")}: {fmtT(totalDur)}
-            </span>
-          </div>
-          <div className="mt-3 flex items-stretch gap-2 overflow-x-auto pb-2" data-testid="video-timeline">
-            {clips.map((c, i) => (
-              <div
-                key={c.id}
-                className={cn(
-                  "group relative shrink-0 cursor-pointer rounded-xl border-2 bg-slate-50 p-1.5 transition",
-                  selId === c.id ? "border-primary" : "border-transparent hover:border-primary/40",
-                )}
-                data-testid="video-clip"
-                data-kind={c.kind}
-                data-filter={c.filter}
-                data-muted={c.muted ? "1" : "0"}
-                data-fade={c.fade ? "1" : "0"}
-                data-caption={c.caption.trim() ? "1" : "0"}
-                data-rotate={c.rotate}
-                onClick={() => setSelId(c.id)}
-              >
-                <div className="flex h-16 w-28 items-center justify-center overflow-hidden rounded-lg bg-slate-200">
-                  {c.thumb ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={c.thumb}
-                      alt=""
-                      className="h-full w-full object-cover"
-                      style={{ filter: cssFilter(c.filter) }}
-                    />
-                  ) : c.kind === "image" ? (
-                    <ImagePlus className="size-6 text-slate-400" />
-                  ) : (
-                    <Clapperboard className="size-6 text-slate-400" />
-                  )}
-                </div>
-                <div className="mt-1 flex items-center justify-between px-0.5">
-                  <span className="text-[12px] font-medium text-slate-500">
-                    {i + 1} · {c.kind === "image" ? "IMG" : "VID"}
-                  </span>
-                  <span className="text-[12px] tabular-nums text-slate-500">
-                    {clipDur(c).toFixed(1)}s
-                  </span>
-                </div>
-                {/* azioni rapide */}
-                <div className="absolute -top-3 right-1 flex gap-1 sm:hidden sm:group-hover:flex">
-                  <button
-                    type="button"
-                    title={t("pages.moveLeft")}
-                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
-                    onClick={(e) => { e.stopPropagation(); moveClip(c.id, -1); }}
-                  >
-                    <ChevronLeft className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title={t("pages.moveRight")}
-                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
-                    onClick={(e) => { e.stopPropagation(); moveClip(c.id, 1); }}
-                  >
-                    <ChevronRight className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title={t("video.duplicate")}
-                    className="grid size-9 place-items-center rounded-full border bg-white text-slate-500 shadow-sm hover:text-primary sm:size-7"
-                    data-testid="clip-duplicate"
-                    onClick={(e) => { e.stopPropagation(); duplicateClip(c.id); }}
-                  >
-                    <Copy className="size-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    title={t("pages.delete")}
-                    className="grid size-9 place-items-center rounded-full border bg-white text-rose-500 shadow-sm hover:bg-rose-50 sm:size-7"
-                    data-testid="clip-remove"
-                    onClick={(e) => { e.stopPropagation(); removeClip(c.id); }}
-                  >
-                    <Trash2 className="size-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+        {/* ── LA STRISCIA DELLE CLIP E' STATA RIMOSSA (28/7) ──
+            C'erano DUE sezioni chiamate «Timeline» sulla stessa pagina: la
+            traccia multi-traccia e questa striscia di schede. Due cose diverse
+            con lo stesso nome, una sopra l'altra — proprio il difetto «sembra
+            un prototipo con pezzi appiccicati» da cui era partito il
+            rifacimento.
 
-            {/* aggiungi */}
-            <label
-              className="flex h-[92px] w-28 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed text-slate-400 transition hover:border-primary/60 hover:text-primary"
-              data-testid="video-add"
-            >
-              <Plus className="size-6" />
-              <span className="px-1 text-center text-[12px] leading-tight">{t("video.addMedia")}</span>
-              <input
-                type="file"
-                accept="video/*,image/*"
-                multiple
-                className="hidden"
-                onChange={(e) => {
-                  addFiles(e.target.files);
-                  e.currentTarget.value = "";
-                }}
-              />
-            </label>
-          </div>
-          <p className="mt-1 text-[12.5px] text-slate-400">{t("video.addHint")}</p>
-        </div>
+            Tutto quello che faceva vive ora NELLA traccia Video: importare
+            (in fondo alla traccia), spostare, duplicare, eliminare, e la
+            miniatura col filtro colore applicato. Con gli STESSI data-testid,
+            cosi' le prove che le usavano continuano a valere. */}
 
         {/* elemento audio nascosto per la musica di sottofondo (anteprima) */}
         {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
