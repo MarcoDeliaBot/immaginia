@@ -2,7 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  caricamentoHaPersoImmagini,
   immaginiSenzaSorgente,
+  immaginiTotali,
   salvataggioSicuro,
 } from "../src/features/editor/utils/save-guard-images";
 
@@ -75,5 +77,31 @@ describe("Salvataggio: si blocca il peggioramento, non lo stato", () => {
     // impedire di lavorare a chi non ha nessun problema.
     assert.equal(salvataggioSicuro(doc([img("")]), null), false);
     assert.equal(salvataggioSicuro(doc([img("ok")]), null), true);
+  });
+});
+
+describe("Salvataggio: l'immagine SPARITA, non azzerata", () => {
+  it("conta le immagini, rotte comprese", () => {
+    assert.equal(immaginiTotali(doc([img("a"), img(""), { type: "textbox" }])), 2);
+  });
+
+  it("riconosce il caricamento che ha perso un'immagine", () => {
+    // È il caso vero: Fabric non riesce a caricare la foto e l'oggetto sparisce
+    // dal foglio. Contare gli indirizzi vuoti dava zero, e lo zero era giusto:
+    // era la domanda a essere sbagliata.
+    const salvato = doc([img("https://x/donna.jpg"), img("https://x/monte.jpg")]);
+    const caricato = doc([img("https://x/monte.jpg")]);
+    assert.equal(caricamentoHaPersoImmagini(salvato, caricato), true);
+  });
+
+  it("non si allarma per un'apertura sana", () => {
+    const salvato = doc([img("https://x/a.jpg")]);
+    assert.equal(caricamentoHaPersoImmagini(salvato, salvato), false);
+  });
+
+  it("e nemmeno se l'utente ne AGGIUNGE una", () => {
+    const salvato = doc([img("https://x/a.jpg")]);
+    const dopo = doc([img("https://x/a.jpg"), img("https://x/b.jpg")]);
+    assert.equal(caricamentoHaPersoImmagini(salvato, dopo), false);
   });
 });

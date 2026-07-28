@@ -86,6 +86,10 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   // Parte da quello caricato dal server, cioè da com'era il progetto prima che
   // questa sessione lo toccasse.
   const ultimoJsonBuono = useRef<string>(initialData.json ?? "");
+  // Il PRIMO salvataggio dopo l'apertura e' l'unico momento in cui una
+  // differenza si puo' attribuire con certezza: l'utente non ha ancora fatto
+  // niente. Dopo, un'immagine in meno puo' essere una cancellazione voluta.
+  const primoSalvataggio = useRef(true);
   // I colori del brand servono al controllo «Brand applicato»: senza kit quel
   // controllo NON viene prodotto, e a valle resta «Non verificato».
   const brandColors = useBrandColors();
@@ -128,9 +132,25 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         // all'apertura dell'editor, e nel pacchetto iniziale costava 753 byte
         // sul budget bloccante. Il posto giusto è «più tardi», non «più
         // grande» — il tetto non si alza.
-        const { salvataggioSicuro } = await import(
+        const { caricamentoHaPersoImmagini, salvataggioSicuro } = await import(
           "@/features/editor/utils/save-guard-images"
         );
+        // IL CASO CHE LA PRIMA VERSIONE NON COPRIVA (28/7): quando Fabric non
+        // riesce a caricare un'immagine, l'oggetto puo' SPARIRE dal foglio
+        // invece di restare con l'indirizzo vuoto. Contare gli indirizzi vuoti
+        // dava zero, e lo zero era giusto: era la domanda a essere sbagliata.
+        // Qui si confronta il NUMERO di immagini col documento aperto — e solo
+        // al primo salvataggio, quando la differenza non puo' essere colpa di
+        // chi disegna.
+        if (
+          primoSalvataggio.current &&
+          caricamentoHaPersoImmagini(ultimoJsonBuono.current, values.json)
+        ) {
+          const { toast } = await import("sonner");
+          toast.error(t("editor.saveGuardImages"));
+          return;
+        }
+        primoSalvataggio.current = false;
         if (!salvataggioSicuro(values.json, ultimoJsonBuono.current)) {
           const { toast } = await import("sonner");
           toast.error(t("editor.saveGuardImages"));

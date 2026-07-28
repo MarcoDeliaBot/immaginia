@@ -89,6 +89,59 @@ export const immaginiSenzaSorgente = (json: unknown): number => {
  * altrimenti chi ha subito il danno ieri non può più lavorare. Si blocca solo
  * il **peggioramento**, che è il momento in cui la perdita avviene.
  */
+/**
+ * Quante immagini contiene il documento, rotte comprese.
+ *
+ * Serve al caso che la prima versione di questa guardia NON copriva, ed è
+ * quello che ha fatto perdere la foto a Marco: quando Fabric non riesce a
+ * caricare un'immagine, l'oggetto può **sparire del tutto** dal foglio invece
+ * di restare con l'indirizzo vuoto. Contare gli indirizzi vuoti dava zero — e
+ * lo zero era giusto: era la domanda a essere sbagliata.
+ */
+export const immaginiTotali = (json: unknown): number => {
+  let quante = 0;
+  const visita = (nodo: unknown, profondita: number) => {
+    if (profondita > 8) return;
+    if (Array.isArray(nodo)) {
+      for (const figlio of nodo) visita(figlio, profondita + 1);
+      return;
+    }
+    if (!nodo || typeof nodo !== "object") return;
+    const record = nodo as Record<string, unknown>;
+    if (TIPI_IMMAGINE.has(String(record.type ?? ""))) quante += 1;
+    for (const valore of Object.values(record)) {
+      if (valore && typeof valore === "object") visita(valore, profondita + 1);
+      else if (
+        typeof valore === "string" &&
+        valore.length > 20 &&
+        valore.trimStart().startsWith("{")
+      ) {
+        const dentro = analizza(valore);
+        if (dentro) visita(dentro, profondita + 1);
+      }
+    }
+  };
+  visita(analizza(json), 0);
+  return quante;
+};
+
+/**
+ * Il caricamento ha perso delle immagini?
+ *
+ * Si guarda **subito dopo l'apertura**, prima che l'utente tocchi qualcosa: se
+ * il foglio contiene meno immagini del documento salvato, non le ha tolte lui
+ * — non ha ancora fatto niente. Le ha perse il caricamento, e salvare adesso
+ * renderebbe definitiva quella perdita.
+ *
+ * È l'unico momento in cui la differenza si può attribuire con certezza: dopo,
+ * un'immagine in meno può benissimo essere una cancellazione voluta, e
+ * impedirla sarebbe peggio del problema.
+ */
+export const caricamentoHaPersoImmagini = (
+  jsonCaricato: unknown,
+  jsonAttuale: unknown,
+): boolean => immaginiTotali(jsonAttuale) < immaginiTotali(jsonCaricato);
+
 export const salvataggioSicuro = (
   jsonNuovo: unknown,
   jsonPrecedente: unknown,
