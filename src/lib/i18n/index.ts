@@ -178,6 +178,12 @@ const ensureLoaded = (lang: Lang): void => {
 if (typeof window !== "undefined") {
   currentLang = detectInitial();
   persistLang(currentLang);
+  // Il caso principale della voce 2a: al PRIMO caricamento nessuno chiama
+  // `setLang`, quindi senza questa riga il documento resterebbe con il `lang`
+  // scritto dal server — `en` ovunque fuori dalle pagine di mercato — mentre
+  // il testo e' nella lingua scelta. E' esattamente quella contraddizione che
+  // fa comparire la barra «Traduci questa pagina» a ogni apertura.
+  allineaLangDelDocumento(currentLang);
   ensureLoaded(currentLang);
 }
 
@@ -198,10 +204,35 @@ const translate = (
 
 export const getLang = (): Lang => currentLang;
 
+/**
+ * `<html lang>` deve dire la LINGUA CHE SI LEGGE (28/7, voce 2a — segnalazione
+ * di Marco: «da mobile il browser si ostina a voler tradurre la pagina»).
+ *
+ * ── PERCHÉ SUCCEDEVA ──
+ * L'attributo lo scrive il server, e lo ricava dall'INDIRIZZO: `/it_it` è
+ * italiano, `/fr_fr` francese. Ma dentro l'applicazione — `/dashboard`,
+ * `/editor` — non c'è nessun mercato nel percorso, quindi ripiegava su `en`.
+ * La lingua dell'interfaccia però sta in `localStorage`, e può benissimo essere
+ * l'italiano: il documento dichiarava inglese mentre il testo era italiano, e
+ * Chrome — che confronta le due cose — offriva di tradurre. Su telefono lo fa
+ * con una barra in mezzo allo schermo, ogni volta.
+ *
+ * Non è un dettaglio di forma: `lang` sbagliato fa leggere il testo con la
+ * fonetica sbagliata anche agli screen reader (WCAG 3.1.1). Qui si corregge
+ * dal client, che è l'unico a sapere quale lingua è stata scelta davvero.
+ */
+function allineaLangDelDocumento(lang: Lang) {
+  if (typeof document === "undefined") return;
+  if (document.documentElement.lang !== lang) {
+    document.documentElement.lang = lang;
+  }
+}
+
 export const setLang = (lang: Lang) => {
   const changed = lang !== currentLang;
   currentLang = lang;
   persistLang(lang);
+  allineaLangDelDocumento(lang);
   if (!changed) return;
   // aggiorna subito lo stato (evidenzia la scelta), poi carica il dizionario
   // se non c'è ancora — a fine caricamento un secondo bump porta i testi.

@@ -98,4 +98,28 @@ await page.screenshot({ path: "e2e/out-langs-final.png" });
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);
 if (ko.length) { console.log("FALLITI:", ko.join(" | ")); process.exitCode = 1; }
+// ── `<html lang>` DICE LA LINGUA CHE SI LEGGE (28/7, voce 2a) ──────────────
+// Segnalazione di Marco: «da mobile il browser si ostina a voler tradurre la
+// pagina anche con l'italiano impostato». Il documento dichiarava `en` fuori
+// dalle pagine di mercato — l'attributo lo scrive il server dall'INDIRIZZO —
+// mentre il testo era italiano, e Chrome offriva di tradurre.
+// Qui si verifica l'attributo, non una parola tradotta: e' il contratto vero,
+// e vale anche per i lettori di schermo (WCAG 3.1.1).
+{
+  const pagina = await browser.newPage();
+  await pagina.addInitScript(() => {
+    try { localStorage.setItem("immaginia.lang", "it"); } catch {}
+  });
+  await pagina.goto("http://localhost:3000/demo", { waitUntil: "domcontentloaded" });
+  await pagina.waitForFunction(
+    () => document.documentElement.lang === "it",
+    null,
+    { timeout: 15000 },
+  ).catch(() => {});
+  const lang = await pagina.evaluate(() => document.documentElement.lang);
+  check(lang === "it", `<html lang> dice la lingua scelta, non quella del percorso (${lang})`);
+  await pagina.close();
+}
+
+
 await browser.close();
