@@ -37,6 +37,33 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-47",
+    date: "2026-07-29",
+    title: "Un megabyte in meno, e le foto che tornano a caricarsi",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "L'editor si apre molto prima: barra, strumenti e pannelli compaiono subito, e il foglio si riempie un attimo dopo. Prima si aspettava davanti al vuoto per qualche secondo, soprattutto da telefono.",
+      },
+      {
+        kind: "corretto",
+        text: "Le foto tornano a caricarsi. Non era la dimensione: era il servizio esterno che le riceveva. Ora restano sul nostro spazio, e se qualcosa va storto compare un messaggio invece del silenzio.",
+      },
+      {
+        kind: "nuovo",
+        text: "Dopo «Rimuovi sfondo», un pulsante stringe il riquadro sul soggetto: niente piu' rettangoli pieni d'aria quando allinei o sposti. Il disegno non si muove di un pixel.",
+      },
+      {
+        kind: "nuovo",
+        text: "Scegliendo il formato, i social sono separati: Instagram, Facebook, TikTok, LinkedIn, YouTube, X, Pinterest e WhatsApp, ognuno con le sue misure gia' pronte.",
+      },
+      {
+        kind: "corretto",
+        text: "«Specchia» ora si apre: il menu c'era ma restava nascosto sotto il foglio. E la rotazione non e' piu' coperta dalla barra dei comandi.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-46",
     date: "2026-07-29",
     title: "Ctrl+K che esegue, campagne, e le foto dal telefono",

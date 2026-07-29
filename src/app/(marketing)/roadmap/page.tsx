@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-46";
+const ROADMAP_VERSION = "2026.07.29-47";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,7 +45,15 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
-  // Release 2026.07.29-46
+  // Release 2026.07.29-47
+  "L'editor si apre molto prima: gli strumenti compaiono subito e il foglio si riempie un attimo dopo, invece di far aspettare davanti al vuoto",
+  "Le foto tornano a caricarsi, e ora restano sul nostro spazio: niente più immagini che non compaiono senza spiegazione",
+  "Dopo «Rimuovi sfondo» un pulsante stringe il riquadro sul soggetto — il tuo disegno non si sposta di un pixel",
+  "Scegliendo il formato, i social sono separati: Instagram, Facebook, TikTok, LinkedIn, YouTube, X, Pinterest, WhatsApp, ognuno con le sue misure",
+  "«Specchia» si apre davvero: il menu c'era ma restava nascosto sotto il foglio",
+  "La rotazione non è più coperta dalla barra dei comandi",
+  "Da telefono il browser non ti propone più di tradurre una pagina che è già nella tua lingua",
+  // Release 2026.07.29-47
   "Ctrl+K apre l'elenco dei comandi e li ESEGUE: scrivi tre lettere, premi Invio, fatto — senza cercare il pulsante nei pannelli",
   "Campagne: lo stesso disegno esce in quattro misure insieme (post quadrato, storia verticale, copertina, A4), e il tuo progetto torna esattamente com'era",
   "Le foto dal telefono si caricano: il limite passa da 4 a 16 MB, e se qualcosa va storto ora te lo dice invece di non fare niente",

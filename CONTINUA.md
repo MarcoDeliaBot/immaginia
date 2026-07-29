@@ -8,6 +8,35 @@
 
 ---
 
+## 29 luglio 2026 (sera tardi) — RELEASE 2026.07.29-47: un megabyte, e tre difetti che vedevo solo io
+
+**La lezione della giornata, di nuovo: una prova verde non dimostra che una
+persona ci arrivi.**
+
+· **«Specchia»** — segnalato TRE volte da Marco, e tre volte avevo risposto
+  «funziona» portando prove verdi. Il menu si apriva davvero, ma la barra aveva
+  `overflow-x-auto`, che RITAGLIA i discendenti: invisibile e non cliccabile.
+  Playwright ci arrivava perche' SCORRE il contenitore — un dito no. Ora la
+  prova chiede al browser chi c'e' in quel punto, e la controprova (difetto
+  rimesso a runtime) risponde «coperto da CANVAS».
+· **Il caricamento foto** — 476 KB contro 16 MB: era UploadThing. Spostato sul
+  nostro spazio. Poi non compariva ancora niente, «neanche nei livelli»: quel
+  dettaglio E' la diagnosi — se l'oggetto non nasce, il file non e' stato
+  LETTO. `crossOrigin` + dominio senza CORS = fallimento silenzioso. Ora i file
+  si servono dal nostro dominio.
+· **La guardia anti-perdita** che avevo scritto il 28/7 bloccava OGNI
+  salvataggio successivo al primo errore: il progetto diventava di sola
+  lettura. Ora rimette l'immagine persa invece di rifiutare.
+· **Scelta B di Marco**: Fabric dopo l'interfaccia. 1 391 328 -> 395 300 byte.
+· **«Adatta il riquadro»** e **2k** (formati per social).
+
+**Da ricordare:** ho consegnato due volte dicendo «fatto» cose fatte a meta' —
+la voce nel menu Importa (funzione scritta, pulsante mai aggiunto) e il pulsante
+che taceva quando non aveva niente da stringere. Verificare nel browser cio' che
+si dichiara, non il fatto che il codice esista.
+
+---
+
 ## 29 luglio 2026 (sera) — RELEASE 2026.07.29-46: il blocco 1b e' chiuso
 
 · **Ctrl+K che esegue**: 13 comandi, ZERO chiavi di traduzione nuove (si riusano

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-46`, **il blocco 1b chiuso**: Ctrl+K che esegue, campagne multi-formato, e il caricamento delle foto che dice cosa succede) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-47`, **un megabyte in meno**: Fabric arriva dopo l'interfaccia, le foto si caricano sul nostro spazio, «Adatta il riquadro» e i formati per social) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,42 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.29-47 — un megabyte in meno, e i difetti che Marco vedeva ogni giorno
+
+**Fabric caricato dopo l'interfaccia (scelta B).** Misurato: **1 391 328 → 395 300
+byte** all'apertura dell'editor (compresso: 424 787 → 135 469). Barra, strumenti
+e pannelli compaiono subito; il foglio si riempie quando il motore è pronto.
+Il prezzo è dichiarato: per un istante si vede la struttura col foglio vuoto,
+e lo scheletro dice che sta aprendo — un foglio muto, a chi ha un progetto
+pieno, si legge come «non c'è più niente».
+
+**Le foto si caricano di nuovo.** Non era il limite (476 KB contro 16 MB): era
+UploadThing. Ora il caricamento passa dal nostro spazio e i file si servono dal
+NOSTRO dominio — l'editor legge le immagini con `crossOrigin`, e un dominio
+senza intestazione CORS le fa fallire **in silenzio**: niente sul foglio,
+niente nei livelli, nessun errore. Bonus: l'indirizzo dentro i progetti è
+nostro, quindi cambiare fornitore non sarà più una migrazione di dati.
+
+**«Specchia» era ritagliato via.** Il menu si apriva davvero, ma la barra aveva
+`overflow-x-auto` e tagliava i discendenti: invisibile e non cliccabile. La mia
+prova ci passava sopra perché Playwright SCORRE i contenitori — cosa che un
+dito non può fare. Ora la prova chiede al browser chi c'è in quel punto.
+
+**La rotazione non è più coperta**, la lingua è giusta **nell'HTML servito**
+(Chrome smette di proporre la traduzione), «Importa» accetta anche le foto e le
+voci si chiamano SVG/PSD/PDF/JSON.
+
+**Nuove:** «Adatta il riquadro» (dopo «Rimuovi sfondo» il riquadro si stringe
+sul soggetto, senza spostarlo di un pixel) e i **formati raggruppati per
+social** (voce 2k): Instagram, Facebook, YouTube, X, LinkedIn, Pinterest,
+TikTok, WhatsApp.
+
+### Verifica
+`smoke-fit-box` 4/4 · `smoke-flip` 7/7 · `test-layers` 12/12 · unitari 944/944.
+Tetti abbassati con la misura: raw 420 000, gzip 150 000.
+
+---
 
 ## ✅ RELEASE 2026.07.29-46 — il blocco 1b chiuso (Ctrl+K, campagne) e le foto del telefono
 
@@ -1532,7 +1568,7 @@ più nemmeno delle righe giuste.
 | **2f** | **Generare musica con l'AI**: chiesto da Marco, e **non è mai entrato in roadmap**. Esiste solo la musica di **sottofondo** nello Studio Video (carichi un audio, si mixa in export) e una riga in `docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna. Serve che Marco riporti le repository che aveva indicato | **Le repository le ha Marco** |
 | **2h** | **104 prove hanno `http://localhost:3000` scritto dentro** (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
 | **2g** | **Dimagrire il pacchetto iniziale dell'editor** (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
-| **2k** | **I formati vanno raggruppati per social** (29/7, Marco): oggi «Post social» è una misura sola (1080×1080). Ma un post per Facebook, uno per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse proporzioni, e chi pubblica non deve saperlo a memoria. Serve un elenco per rete — Instagram quadrato e verticale, Facebook quadrato e orizzontale, TikTok verticale, LinkedIn — con le misure giuste già dentro. **Fattibile subito**: la scelta formato esiste già (`NewDesignDialog`) e la campagna multi-formato (rel. 46) ha già la struttura dei formati; qui si tratta di raggrupparli per destinazione invece che per forma. Attenzione alle misure: vanno verificate, non ricordate — cambiano, e una misura sbagliata si scopre a pubblicazione fatta | Nessuno |
+| **2k** ✅ | ~~**I formati raggruppati per social**~~ **fatto il 29/7** (rel. 47) — (29/7, Marco): oggi «Post social» è una misura sola (1080×1080). Ma un post per Facebook, uno per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse proporzioni, e chi pubblica non deve saperlo a memoria. Serve un elenco per rete — Instagram quadrato e verticale, Facebook quadrato e orizzontale, TikTok verticale, LinkedIn — con le misure giuste già dentro. **Fattibile subito**: la scelta formato esiste già (`NewDesignDialog`) e la campagna multi-formato (rel. 46) ha già la struttura dei formati; qui si tratta di raggrupparli per destinazione invece che per forma. Attenzione alle misure: vanno verificate, non ricordate — cambiano, e una misura sbagliata si scopre a pubblicazione fatta | Nessuno |
 | **2i** | **Livelli Magici trova solo scritte e UN soggetto** (29/7, Marco: «non deve trovare solo i testi ma anche gli oggetti»). Su una foto di paesaggio — l'isola col monastero — risponde «nessuna scritta trovata e nessun soggetto da staccare»: tecnicamente vero, praticamente inutile. Il motore oggi è OCR (`lib/magic-layers.ts`) + scontorno di **un** soggetto. Servono più oggetti: o segmentazione a punti (tocchi l'edificio, si stacca quello), o un modello di segmentazione libero che giri nel browser. **Da valutare prima il costo in byte**: un modello nel pacchetto sarebbe pesante quanto mezzo editor | Nessuno |
 | **2j** | **Il «+» da mobile**: nel demo, su schermo da telefono, sia «Nuovo» sia «Aggiungi pagina» sono presenti, visibili e raggiungibili col dito (verificato col controllo `elementFromPoint`, non col clic automatico). **Non riprodotto** nell'editor vero, che ha molti più pulsanti in testata e sotto `lg` li mette in una **striscia con `overflow-x-auto`** — lo stesso contenitore che tagliava i menu della barra flottante. I menu a tendina lì dentro sono portali e scappano al ritaglio, ma la striscia può comunque **portare il pulsante fuori vista**. Serve sapere da Marco cosa succede quando lo preme | **Serve un dettaglio da Marco** |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
