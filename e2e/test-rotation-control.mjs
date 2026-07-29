@@ -46,9 +46,22 @@ check(mtr0.y === -0.5, "prima: mtr.y = -0.5 (bordo superiore, default Fabric)");
 setupRotationControl();
 
 const mtr = fabric.Object.prototype.controls.mtr;
-check(mtr.y === 0.5, `dopo: mtr.y = 0.5 (bordo INFERIORE) — è ${mtr.y}`);
-check(mtr.offsetY === 32, `dopo: mtr.offsetY = 32 (32px sotto) — è ${mtr.offsetY}`);
-check(mtr.offsetY > 0, "offsetY POSITIVO → la maniglia sta sotto, non sopra");
+// ── LA REGOLA E' CAMBIATA IL 29/7, E IL MOTIVO VA SCRITTO QUI ──
+// Fino a ieri questa prova pretendeva la rotellina SOTTO l'oggetto (y = 0.5,
+// offsetY = 32). Era giusta rispetto a una barra dei comandi che stava sempre
+// sopra. Poi la barra ha imparato a scendere quando sopra non c'e' spazio, e si
+// sono ritrovate nello stesso punto: Marco non riusciva piu' a ruotare col
+// mouse perche' la maniglia era coperta.
+//
+// Ora sta all'angolo in alto a destra, che e' libero per costruzione — la barra
+// e' centrata sull'oggetto e agli angoli non arriva mai — ed e' dove la cercano
+// quelli che vengono da Figma o da PowerPoint.
+check(mtr.y === -0.5, `dopo: mtr.y = -0.5 (bordo superiore) — è ${mtr.y}`);
+check(mtr.x === 0.5, `dopo: mtr.x = 0.5 (lato destro) — è ${mtr.x}`);
+check(
+  mtr.offsetX > 0 && mtr.offsetY < 0,
+  `la maniglia esce dall'angolo in alto a DESTRA (offsetX ${mtr.offsetX}, offsetY ${mtr.offsetY})`,
+);
 check(typeof mtr.render === "function", "il disegno personalizzato è ancora attivo");
 check(fabric.Object.prototype.snapAngle === 15, "snap di rotazione a 15° attivo");
 
