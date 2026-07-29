@@ -117,10 +117,17 @@ try {
 
   // ── IL CESTINO PORTA DAVVERO AL CESTINO ──
   // Era `href="/dashboard"`: dalla Dashboard portava dove si era gia'.
-  const cestino = await pg.evaluate(() => {
-    const a = [...document.querySelectorAll("a")].find((x) => /cestino/i.test(x.textContent || ""));
-    return a ? a.getAttribute("href") : null;
-  });
+  //
+  // Questa riga cercava un `<a>` col testo /cestino/i, ed e' stata verde qui e
+  // ROSSA IN CI (29/7): il dizionario si carica dopo il mount, quindi sul
+  // runner la voce diceva ancora «Trash» e il selettore non trovava niente —
+  // href `null`, e un fallimento che sembrava un difetto del prodotto.
+  // Stessa trappola del 27/7 col menu delle schede: il testo e' fatto per
+  // cambiare, un `data-testid` no.
+  await pg.waitForSelector('[data-testid="sidebar-trash"]', { timeout: 15_000 });
+  const cestino = await pg.evaluate(
+    () => document.querySelector('[data-testid="sidebar-trash"]')?.getAttribute("href") ?? null,
+  );
   check(
     Boolean(cestino && cestino !== "/dashboard"),
     `la voce Cestino non punta alla pagina su cui si e' gia' (${cestino})`,

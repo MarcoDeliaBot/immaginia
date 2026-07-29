@@ -160,6 +160,13 @@ export const SidebarRoutes = ({
         href="/dashboard?cestino=1"
         icon={Trash2}
         label={t("dash.nav.trash")}
+        // La prova cerca QUESTO, non la parola «Cestino» (29/7, rel. 53). La
+        // prima versione cercava un `<a>` col testo /cestino/i: verde qui,
+        // rossa in CI, perche' il dizionario si carica DOPO il mount e li' la
+        // voce diceva ancora «Trash». E' la stessa trappola gia' pagata il
+        // 27/7 col menu delle schede: il testo e' fatto per cambiare, un
+        // `data-testid` no.
+        testId="sidebar-trash"
         isActive={pathname === "/dashboard" && cestinoAperto}
       />
 

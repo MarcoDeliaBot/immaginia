@@ -1193,6 +1193,17 @@ check(
     read("src/app/(dashboard)/projects-section.tsx").includes('has("cestino")'),
   "la voce Cestino porta al cestino, e la Dashboard legge quel parametro",
 );
+// E la prova che lo verifica NON si aggancia alla parola tradotta. Cercava un
+// `<a>` col testo /cestino/i: verde in locale, rossa in CI, perche' il
+// dizionario si carica dopo il mount e li' la voce diceva ancora «Trash».
+// Secondo caso identico dopo quello del menu delle schede (27/7): questa volta
+// il controllo entra insieme alla correzione, non dopo il prossimo ramo rosso.
+check(
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes('testId="sidebar-trash"') &&
+    read("e2e/smoke-project-views.mjs").includes('[data-testid="sidebar-trash"]') &&
+    !read("e2e/smoke-project-views.mjs").includes("/cestino/i.test"),
+  "la prova del Cestino si aggancia a un id stabile, non alla parola tradotta",
+);
 // Il Wordmark contiene gia' la sua stella: accanto non ce ne va un'altra.
 // Si controlla che i due si ESCLUDANO per larghezza, non che esistano.
 check(
