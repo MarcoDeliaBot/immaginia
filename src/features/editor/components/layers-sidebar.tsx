@@ -120,7 +120,18 @@ export const LayersSidebar = ({
       const mult = Math.min(2, Math.max(0.05, 220 / Math.max(w, h)));
       url = o.toDataURL({ format: "png", multiplier: mult, enableRetinaScaling: false });
     } catch {
-      url = null;
+      // ── IL FOGLIO "SPORCO" (29/7, Marco: «non vedo le anteprime nei livelli») ──
+      // `toDataURL` legge i pixel, e il browser lo vieta quando sul foglio c'e'
+      // anche UNA sola immagine venuta da un altro dominio senza permesso: da
+      // quel momento fallisce per TUTTI gli oggetti, anche quelli che col
+      // problema non c'entrano. Le anteprime sparivano tutte insieme.
+      //
+      // Per un'immagine, pero', l'anteprima non ha bisogno di leggere niente:
+      // l'immagine E' gia' l'anteprima. Si mostra il suo indirizzo e la
+      // questione non si pone. Restano senza miniatura solo forme e gruppi —
+      // che hanno comunque icona ed etichetta.
+      const sorgente = (o as { getSrc?: () => string }).getSrc?.();
+      url = o.type === "image" && sorgente ? sorgente : null;
     }
     thumbCache.current.set(o, { sig, url });
     return url;
