@@ -287,10 +287,21 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
         // così la barra vince sempre su footer/toolbar/sidebar dell'editor
         // (z-[40]..z-[49]) — quegli overlay restano comunque sopra perché
         // montati via portal dopo di lei nel DOM, a parità di z-index.
-        "absolute z-[50] flex max-w-[calc(100%-16px)] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-lg border bg-white p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        // 29/7 — QUI STAVA IL DIFETTO CHE MARCO SEGNALAVA DA GIORNI.
+        // `overflow-x-auto` stava su QUESTO div, e serve: su schermo stretto i
+        // pulsanti devono poter scorrere. Ma `overflow` diverso da `visible`
+        // RITAGLIA i discendenti che escono dal riquadro — e i menu (Specchia,
+        // Opacita', Posizione) si aprono per definizione FUORI dalla barra.
+        // Il menu si apriva davvero, esisteva nel DOM, aveva perfino una
+        // posizione: era solo invisibile e non cliccabile. Per chi guarda, un
+        // pulsante che non fa niente.
+        // Ora lo scorrimento sta sulla STRISCIA interna, e i menu stanno qui
+        // fuori dove nessuno li taglia.
+        "absolute z-[50] max-w-[calc(100%-16px)] -translate-x-1/2",
         pos.placement === "above" && "-translate-y-full",
       )}
     >
+      <div className="flex items-center gap-0.5 overflow-x-auto rounded-lg border bg-white p-1 shadow-[0_4px_14px_rgba(26,21,51,0.12)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {pos.locked ? (
         <Btn label={t("toolbar.unlock")} onClick={() => editor?.toggleLock()} active>
           <Lock className="size-3.5" />
@@ -350,7 +361,59 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
               >
                 <FlipHorizontal2 className="size-3.5" />
               </Btn>
-              {openPopover === "flip" && (
+              
+            </div>
+          )}
+
+          <div className="relative">
+            <Btn
+              label={t("toolbar.opacity")}
+              onClick={() => togglePopover("opacity")}
+              active={openPopover === "opacity"}
+            >
+              <RxTransparencyGrid className="size-3.5" />
+            </Btn>
+            
+          </div>
+
+          {isImage && (
+            <Btn label={t("toolbar.crop")} onClick={() => editor?.startCrop()}>
+              <Crop className="size-3.5" />
+            </Btn>
+          )}
+
+          <div className="relative">
+            <Btn
+              label={t("props.arrange")}
+              testid="ft-position"
+              onClick={() => togglePopover("position")}
+              active={openPopover === "position"}
+            >
+              <Layers className="size-3.5" />
+            </Btn>
+            
+          </div>
+
+          <div className="w-px h-5 bg-border mx-0.5" />
+
+          <Btn label={t("toolbar.duplicate")} onClick={() => editor?.duplicate()}>
+            <Copy className="size-3.5" />
+          </Btn>
+          <Btn label={t("toolbar.lock")} onClick={() => editor?.toggleLock()}>
+            <LockOpen className="size-3.5" />
+          </Btn>
+          <Btn label={t("toolbar.delete")} onClick={() => editor?.delete()} danger>
+            <Trash2 className="size-3.5" />
+          </Btn>
+        </>
+      )}
+      </div>
+      {/* I MENU STANNO FUORI DALLA STRISCIA che scorre: dentro verrebbero
+          ritagliati (vedi la nota sul contenitore sopra). Sono centrati sulla
+          barra invece che sul singolo pulsante: con una barra larga poche
+          decine di pixel la differenza non si vede, e in cambio il menu si
+          apre sempre per intero. */}
+{openPopover === "flip" && (
                 <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex gap-0.5 z-[51]", popSide)}>
                   <Hint label={t("props.flipH")} side="bottom" sideOffset={4}>
                     <button
@@ -382,18 +445,8 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                   </Hint>
                 </div>
               )}
-            </div>
-          )}
 
-          <div className="relative">
-            <Btn
-              label={t("toolbar.opacity")}
-              onClick={() => togglePopover("opacity")}
-              active={openPopover === "opacity"}
-            >
-              <RxTransparencyGrid className="size-3.5" />
-            </Btn>
-            {openPopover === "opacity" && (
+{openPopover === "opacity" && (
               <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-3 w-48 z-[51]", popSide)}>
                 {/* percentuale digitabile anche qui (Marco 19/7) */}
                 <SliderField
@@ -409,24 +462,8 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                 />
               </div>
             )}
-          </div>
 
-          {isImage && (
-            <Btn label={t("toolbar.crop")} onClick={() => editor?.startCrop()}>
-              <Crop className="size-3.5" />
-            </Btn>
-          )}
-
-          <div className="relative">
-            <Btn
-              label={t("props.arrange")}
-              testid="ft-position"
-              onClick={() => togglePopover("position")}
-              active={openPopover === "position"}
-            >
-              <Layers className="size-3.5" />
-            </Btn>
-            {openPopover === "position" && (
+{openPopover === "position" && (
               <div className={cn("absolute left-1/2 -translate-x-1/2 bg-white border rounded-lg shadow-[0_4px_14px_rgba(26,21,51,0.12)] p-1 flex flex-col gap-0.5 z-[51] w-max", popSide)}>
                 <button
                   type="button"
@@ -467,21 +504,6 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                 </button>
               </div>
             )}
-          </div>
-
-          <div className="w-px h-5 bg-border mx-0.5" />
-
-          <Btn label={t("toolbar.duplicate")} onClick={() => editor?.duplicate()}>
-            <Copy className="size-3.5" />
-          </Btn>
-          <Btn label={t("toolbar.lock")} onClick={() => editor?.toggleLock()}>
-            <LockOpen className="size-3.5" />
-          </Btn>
-          <Btn label={t("toolbar.delete")} onClick={() => editor?.delete()} danger>
-            <Trash2 className="size-3.5" />
-          </Btn>
-        </>
-      )}
     </div>
   );
 };

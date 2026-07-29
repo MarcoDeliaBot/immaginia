@@ -71,6 +71,24 @@ try {
 
   await pg.locator('[data-testid="ft-flip"]').click();
   await pg.waitForSelector('[data-testid="ft-flip-h"]', { timeout: 8_000 });
+
+  // ── IL CONTROLLO CHE MANCAVA, ED E' QUELLO CHE CONTA (29/7) ──
+  // La versione precedente di questa prova cliccava e basta, ed era VERDE
+  // mentre il menu era invisibile: la barra aveva `overflow-x-auto`, che
+  // ritaglia i discendenti, e il menu finiva tagliato via. Playwright ci
+  // arrivava lo stesso perche' SCORRE il contenitore per raggiungere
+  // l'elemento — cosa che un dito su uno schermo non puo' fare.
+  // Quindi qui non si clicca: si chiede al browser CHI C'E' in quel punto.
+  const raggiungibile = await pg.evaluate(() => {
+    const v = document.querySelector('[data-testid="ft-flip-h"]');
+    if (!v) return "assente";
+    const r = v.getBoundingClientRect();
+    const sopra = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    if (!sopra) return "fuori dallo schermo";
+    return sopra.closest('[data-testid="ft-flip-h"]') ? "ok" : "coperto da " + sopra.tagName;
+  });
+  check(raggiungibile === "ok", `il menu si vede e si puo' toccare (${raggiungibile})`);
+
   await pg.locator('[data-testid="ft-flip-h"]').click();
   await pg.waitForTimeout(300);
   const dopoH = await stato();
