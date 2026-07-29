@@ -146,3 +146,44 @@ export const salvataggioSicuro = (
   jsonNuovo: unknown,
   jsonPrecedente: unknown,
 ): boolean => immaginiSenzaSorgente(jsonNuovo) <= immaginiSenzaSorgente(jsonPrecedente);
+
+/**
+ * Rimette nel documento le immagini che il caricamento ha perso.
+ *
+ * ── PERCHÉ QUESTA FUNZIONE SOSTITUISCE IL RIFIUTO (29/7) ──
+ * La prima versione della guardia si limitava a NON salvare, e Marco ci è
+ * finito dentro: un'immagine che non si carica bloccava ogni salvataggio
+ * successivo — non solo quello — perché il blocco scattava prima di
+ * disarmarsi. Risultato: il progetto diventava di sola lettura, con un avviso
+ * che invitava a ricaricare la pagina. Proteggere il lavoro impedendo di
+ * lavorare non è protezione: è lo stesso danno con un'altra faccia.
+ *
+ * Qui invece non si rifiuta niente: si RIMETTE l'oggetto sparito dentro al
+ * documento che si sta per salvare. L'immagine resta nel progetto (con il suo
+ * indirizzo, la sua posizione e le sue misure), l'utente continua a lavorare,
+ * e al prossimo caricamento riuscito ricompare da sola.
+ *
+ * Si guardano solo gli oggetti di PRIMO livello: un'immagine dentro un gruppo
+ * andrebbe rimessa nel gruppo giusto, e sbagliare gruppo sposterebbe la foto
+ * altrove nel foglio — meglio non toccarla che spostarla senza saperlo.
+ */
+export const rimettiImmaginiPerse = (
+  jsonCaricato: unknown,
+  jsonAttuale: unknown,
+): string | null => {
+  const prima = analizza(jsonCaricato) as { objects?: Record<string, unknown>[] } | null;
+  const dopo = analizza(jsonAttuale) as { objects?: Record<string, unknown>[] } | null;
+  if (!prima?.objects || !dopo?.objects) return null;
+
+  const chiave = (o: Record<string, unknown>) =>
+    `${String(o.type ?? "")}|${String(o.src ?? "")}|${Math.round(Number(o.left ?? 0))}|${Math.round(Number(o.top ?? 0))}`;
+  const presenti = new Set(dopo.objects.map(chiave));
+  const perse = prima.objects.filter(
+    (o) => TIPI_IMMAGINE.has(String(o.type ?? "")) && !presenti.has(chiave(o)),
+  );
+  if (!perse.length) return null;
+
+  // In coda: l'ordine dei livelli cambia il meno possibile, e comunque meno di
+  // quanto cambierebbe perdendo l'oggetto.
+  return JSON.stringify({ ...dopo, objects: [...dopo.objects, ...perse] });
+};

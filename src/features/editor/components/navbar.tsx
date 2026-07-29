@@ -13,6 +13,7 @@ import {
   FileImage,
   FileJson,
   FilePlus2,
+  Image as ImageIcon,
   FileText,
   Globe,
   Link2,
@@ -547,6 +548,19 @@ export const Navbar = ({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" className="min-w-72 p-1.5">
+            {/* LE FOTO ANCHE QUI (29/7, Marco: «aggiungi al pulsante import
+                l'inserimento immagine»). Stavano solo nel pannello Immagini:
+                due porte diverse per la stessa intenzione — prendi questo file
+                e mettilo nel foglio. Stesso caricamento del pannello, quindi
+                stessi limiti e stessi messaggi d'errore. */}
+            <MenuRow
+              icon={ImageIcon}
+              bg="bg-emerald-100"
+              fg="text-emerald-600"
+              title={t("images.upload")}
+              description={t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })}
+              onClick={() => openImagePicker()}
+            />
             <MenuRow
               icon={PenTool}
               bg="bg-violet-100"

@@ -133,7 +133,7 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         // all'apertura dell'editor, e nel pacchetto iniziale costava 753 byte
         // sul budget bloccante. Il posto giusto è «più tardi», non «più
         // grande» — il tetto non si alza.
-        const { caricamentoHaPersoImmagini, salvataggioSicuro } = await import(
+        const { caricamentoHaPersoImmagini, rimettiImmaginiPerse, salvataggioSicuro } = await import(
           "@/features/editor/utils/save-guard-images"
         );
         // IL CASO CHE LA PRIMA VERSIONE NON COPRIVA (28/7): quando Fabric non
@@ -147,9 +147,13 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           primoSalvataggio.current &&
           caricamentoHaPersoImmagini(ultimoJsonBuono.current, values.json)
         ) {
-          const { toast } = await import("sonner");
-          toast.error(t("editor.saveGuardImages"));
-          return;
+          // NON si rifiuta piu' il salvataggio (29/7): si rimette l'immagine
+          // persa dentro al documento e si salva. Rifiutare bloccava OGNI
+          // salvataggio successivo, non solo quello — Marco si e' ritrovato il
+          // progetto di sola lettura. Proteggere il lavoro impedendo di
+          // lavorare non e' protezione.
+          const riparato = rimettiImmaginiPerse(ultimoJsonBuono.current, values.json);
+          if (riparato) values = { ...values, json: riparato };
         }
         primoSalvataggio.current = false;
         if (!salvataggioSicuro(values.json, ultimoJsonBuono.current)) {
