@@ -80,6 +80,16 @@ verifica locale su Windows **non riproduce il checkout di Linux**: fine riga
 diverse, lingua diversa. Sono due differenze note, e mi hanno fregato tutte e
 due nello stesso giorno.
 
+**ESITO: CI verde per intero** (corsa `30453728125`, 16m28s, dodici suite piu'
+l'audit SEO, zero rossi). `main` era rosso dalle 11:30.
+
+**E una terza stima mia, corretta dalla misura:** avevo scritto che al job
+servivano «~22 minuti». Ne servono **16 e 28 secondi**. Le ultime sei suite
+costano **novanta secondi in tutto**, non sei minuti. Quindi il tetto dei 15 non
+era largamente insufficiente: era mancato **per un minuto e mezzo** — ed e'
+esattamente il motivo per cui nessuno se n'era accorto, fino a ieri ci stava
+dentro.
+
 **Due cose imparate scrivendo la correzione**, entrambe per misura:
 · la controprova in `en-US`, `it-IT` e `de-DE` è l'unica che dimostra qualcosa —
   in italiano sarebbe stata verde anche la logica vecchia;

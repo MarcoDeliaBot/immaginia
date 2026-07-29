@@ -27,10 +27,17 @@ jobs:
     # senza che nessuno rimisurasse il budget. Corretto il difetto della prova,
     # il tetto e' saltato fuori come blocco successivo.
     #
-    # Misurato su questa corsa: build+check ~6 min, poi social 2:00, core 1:30,
-    # editor-color 3:20, smoke 1:25, product 4s — cioe' ~15 minuti per arrivare
-    # dove si e' fermata, con sei suite ancora da fare. Servono ~22 minuti; 30
-    # lascia margine senza diventare una rete che non prende piu' niente.
+    # MISURATO A COSE FATTE, non stimato: la prima corsa intera ha impiegato
+    # **16 minuti e 28 secondi**. Avevo scritto «servono ~22 minuti» — sbagliato
+    # di cinque, e in eccesso: le ultime sei suite (a11y, tool-pages, cockpit,
+    # card-actions, brand-kit, analytics-mie, seo) costano **novanta secondi in
+    # tutto**, non i sei minuti che avevo supposto.
+    #
+    # Il che rende il difetto piu' interessante di come sembrava: il tetto dei 15
+    # non era largamente insufficiente, era mancato **per un minuto e mezzo**.
+    # Ecco perche' nessuno se n'e' accorto prima — fino a ieri ci stava dentro.
+    # Trenta lascia margine per una giornata lenta dei runner senza diventare
+    # una rete che non prende piu' niente.
     #
     # ⚠️ Alzare il tetto NON e' la soluzione giusta, e' quella onesta subito:
     # un tetto piu' alto fa aspettare di piu' prima di sapere se il ramo e'

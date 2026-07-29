@@ -88,6 +88,14 @@ fatturati, un terzo dell'attesa. Tocca anche `scripts/staging.mjs`, che
 riproduce quest'ordine, quindi va fatto insieme e con la sua verifica. **In coda,
 scritto.**
 
+**E la misura a cose fatte corregge la mia stima.** Avevo scritto «servono ~22
+minuti»: la prima corsa intera ne ha impiegati **16 e 28 secondi**. Sbagliato di
+cinque, in eccesso — le ultime sei suite costano **novanta secondi in tutto**,
+non i sei minuti che avevo supposto. Il che rende il difetto più interessante di
+come sembrava: il tetto dei 15 non era largamente insufficiente, era mancato
+**per un minuto e mezzo**. Ecco perché nessuno se n'era accorto prima: fino a
+ieri ci stava dentro.
+
 > #### ⚠️ E qui ho corretto una cosa che questo documento diceva, e che è FALSA
 >
 > Stavo per scrivere — e per un'ora l'ho scritto — che «finché la CI è rossa
@@ -208,8 +216,13 @@ SSH del VPS, licenza dei contenuti.
 
 `npm run check` completo **EXIT=0** — typecheck, lint, audit runtime 0
 vulnerabilità, unitari, coverage, resilienza, build e budget. Coerenza roadmap
-**124/124** (erano 102). Suite del browser: **`npm run staging` verde su tutte e
-dodici le suite**, audit SEO su 32 pagine compreso.
+**124/124** (erano 102), e verificato **nelle due convenzioni di fine riga** —
+CRLF come qui, LF come il checkout di CI. Suite del browser: **`npm run staging`
+verde su tutte e dodici le suite**, audit SEO su 32 pagine compreso.
+
+**E infine in CI, che è l'unica verifica che conta**: corsa `30453728125`
+**verde per intero** in 16m28s — dodici suite più l'audit SEO, zero rossi.
+`main` era rosso dalle 11:30; adesso non lo è.
 
 **Controprova dei controlli nuovi**, perché un controllo che non è mai stato
 visto fallire non si sa se guarda davvero: rimettendo nella coda pubblica una
