@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 import {
   DEFAULT_HTML_LANG,
   htmlLangFromPath,
+  htmlLangDaCookie,
 } from "../src/lib/request-locale";
 import { LANDING_LOCALES } from "../src/lib/landing-locales";
 
@@ -41,5 +42,31 @@ describe("lingua del documento", () => {
     for (const bad of [null, undefined, "", "   ", "//", "/xx_yy", "/it"]) {
       assert.equal(htmlLangFromPath(bad), DEFAULT_HTML_LANG);
     }
+  });
+});
+
+describe("La lingua nell'HTML servito (29/7, voce 2a-bis)", () => {
+  it("sulle pagine pubbliche localizzate vince il PERCORSO, non la preferenza", () => {
+    // Dichiarare italiano su /en_us sarebbe una bugia: il contenuto è inglese.
+    assert.equal(htmlLangDaCookie("/en_us/prezzi", "it"), "en-US");
+    assert.equal(htmlLangDaCookie("/it_it", "en"), "it-IT");
+  });
+
+  it("dove il percorso tace decide la lingua scelta", () => {
+    // Dashboard ed editor parlano la lingua dell'interfaccia: è qui che Chrome
+    // proponeva di tradurre una pagina già italiana.
+    assert.equal(htmlLangDaCookie("/dashboard", "it"), "it");
+    assert.equal(htmlLangDaCookie("/editor/abc", "fr"), "fr");
+  });
+
+  it("senza cookie resta il valore di prima", () => {
+    assert.equal(htmlLangDaCookie("/dashboard", undefined), "en");
+    assert.equal(htmlLangDaCookie("/dashboard", ""), "en");
+  });
+
+  it("un cookie manomesso non entra nel documento", () => {
+    // Finirebbe dentro un attributo: qui si accetta solo una sigla di lingua.
+    assert.equal(htmlLangDaCookie("/dashboard", '"><script>x</script>'), "en");
+    assert.equal(htmlLangDaCookie("/dashboard", "it-IT-x-hack"), "en");
   });
 });
