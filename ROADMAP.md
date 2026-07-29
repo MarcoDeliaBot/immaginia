@@ -252,7 +252,12 @@ che nel payload vada **un indirizzo sotto i 512 caratteri**.
 Dodici suite in fila dentro un job solo: **sedici minuti e mezzo** prima di
 sapere se il ramo è sano, con un tetto a 30 minuti che questa stessa roadmap
 chiamava «un cerotto». Adesso `static-checks` e **quattro job `browser`** girano
-insieme: stessi minuti fatturati, **circa metà del tempo d'attesa**.
+insieme.
+
+**MISURATO A COSE FATTE, non stimato** — che in questo progetto è una regola,
+e il 29/7 una stima sbagliata di cinque minuti è finita in roadmap: la prima
+corsa parallela ha impiegato **8 minuti** contro i **16** della precedente.
+Esattamente la metà, e il tetto del job `static-checks` è sceso da 30 a 15.
 
 **Il pezzo che vale più della parallelizzazione** è quello che l'ha resa sicura.
 L'elenco delle suite stava scritto **due volte** — nel workflow e in

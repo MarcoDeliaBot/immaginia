@@ -98,7 +98,9 @@ Seconda volta in due giorni che la CSP mi smentisce un commento (la prima fu il
 `blob:` della GIF).
 
 **3 · CI IN JOB PARALLELI.** Dodici suite in fila: sedici minuti e mezzo. Adesso
-`static-checks` e quattro job `browser` insieme, circa meta' del tempo.
+`static-checks` e quattro job `browser` insieme. MISURATO a cose fatte: la prima
+corsa parallela ha impiegato **8 minuti** contro i **16** della precedente —
+esattamente la meta'. Tetto di `static-checks` sceso da 30 a 15.
 
 Il pezzo che vale piu' della parallelizzazione e' quello che l'ha resa sicura:
 l'elenco delle suite stava scritto DUE VOLTE (workflow + `staging.mjs`), e
