@@ -995,7 +995,7 @@ check(
   `la roadmap pubblica dichiara la stessa data di ROADMAP.md (${DATA_ROADMAP})`,
 );
 // ── LA PROVA DEL CARICAMENTO NON PUO' TORNARE AD ASPETTARE UNA PAROLA ───────
-// Il 29/7 il ramo principale era rosso e Vercel non pubblicava: la prova
+// Il 29/7 il ramo principale era rosso per un'ora intera: la prova
 // cercava «riprova» per dieci secondi e «again» solo dopo. Su CI, che parla
 // inglese, i primi dieci secondi finivano a vuoto e l'avviso — che vive 4,2
 // secondi, misurati — era gia' sparito. Passava sulla macchina di chi l'aveva
@@ -1017,11 +1017,29 @@ check(
     publicPage.includes("Questa pagina è stata riallineata"),
   "la release 49 e' registrata ovunque, roadmap pubblica compresa",
 );
-// Il motivo per cui il ramo rosso conta va ricordato accanto al fatto: non e'
-// «un test che fallisce», e' che il prodotto corretto resta fuori produzione.
+// ── UNA CORREZIONE CHE NON DEVE POTER TORNARE INDIETRO ─────────────────────
+// `CONTINUA.md` dichiarava, nella voce della release 48, che «finche' e' rossa
+// Vercel non pubblica». E' FALSO, misurato il 29/7:
+//   gh api repos/MarcoDeliaBot/immaginia/commits/2e95898/status -> Vercel=success
+// su un commit il cui Quality e' fallito; e la release 49 e' andata live in due
+// minuti con Quality ancora in corso. Vercel costruisce a ogni push,
+// indipendentemente da GitHub Actions.
+//
+// La riga sbagliata era rimasta un giorno intero ed e' stata ripetuta da chi
+// l'ha letta (io). Questo controllo pretende che la smentita resti scritta:
+// senza, la prossima rilettura ripesca la frase vecchia — sta ancora li',
+// barrata, ed e' giusto che ci resti perche' spiega da dove nasceva l'errore.
 check(
-  roadmap.includes("Vercel non pubblica") && continua.includes("Vercel non pubblicava"),
-  "resta scritto che con la CI rossa le correzioni non arrivano agli utenti",
+  continua.includes("Vercel costruisce a ogni push") &&
+    roadmap.includes("Vercel costruisce a ogni push") &&
+    !continua.includes("Finche' e' rossa Vercel non pubblica — quindi «continua a non\nfunzionare» era vero due volte."),
+  "resta scritto che Vercel pubblica anche con la CI rossa (la frase opposta era falsa)",
+);
+// E il motivo per cui il rosso conta lo stesso, che e' un altro: si pubblica
+// senza rete. Se sparisse, «la CI e' rossa» tornerebbe a sembrare un dettaglio.
+check(
+  roadmap.includes("si sta pubblicando senza rete") && stato.includes("si pubblica senza rete"),
+  "resta scritto perche' un ramo rosso conta anche se il deploy parte lo stesso",
 );
 
 console.log(

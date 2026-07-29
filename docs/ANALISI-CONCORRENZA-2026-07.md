@@ -108,8 +108,8 @@ Dodici voci, verificate nel codice. Ordinate per **quanto servono a noi**.
 > testo qui sotto è quello originale del 26/7 e **resta com'era**, perché
 > l'analisi vale anche a lavoro fatto: dice *perché* una cosa serviva e quanto
 > si pensava costasse, che è l'unico modo per capire dopo se la stima era buona.
-> Ma ogni voce adesso porta il suo stato in cima, e questa tabella è la lettura
-> veloce:
+> **Lo stato vero è questa tabella, non il testo sotto:** se le due cose si
+> contraddicono, vale la tabella.
 >
 > | | Voce | Stato |
 > |---|---|---|

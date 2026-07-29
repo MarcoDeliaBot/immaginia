@@ -35,15 +35,58 @@
 
 ## ✅ RELEASE 2026.07.29-49 — il ramo era rosso, e le code dicevano il passato
 
-### Prima cosa, perché blocca tutto: **`main` era ROSSO da un'ora**
-
-La release 48 era stata spinta, ma il controllo di GitHub falliva — e finché
-fallisce **Vercel non pubblica**. Quindi le correzioni della 48 (anteprime,
-«adatta il riquadro», caricamento foto) **non erano online**: chi le provava
-vedeva ancora i difetti di prima, e aveva ragione.
+### Prima cosa: **`main` era ROSSO da un'ora**
 
 **Falliva `smoke-upload-guard`**, il controllo «un caricamento fallito non resta
 muto». Due tentativi su due, quindi non instabilità.
+
+**E sotto ce n'era un secondo, che si vedeva solo togliendo il primo.** Corretta
+la prova, la corsa è arrivata più in là — e lì è stata **annullata dal
+`timeout-minutes: 15`** del job, dentro `test:e2e:a11y`. Non fallita: **tagliata**,
+con tutte le suite fino a quel punto verdi.
+
+Non è una regressione: il tetto era stato scelto quando le suite erano meno, e
+da allora ne sono state aggiunte **sei** (tool-pages, cockpit, card-actions,
+brand-kit, analytics-mie, seo) senza che nessuno rimisurasse il budget. Il
+difetto della prova lo teneva nascosto — la corsa moriva prima di arrivare al
+tetto. Misurato su questa corsa: build e `check` ~6 minuti, poi social 2:00,
+core 1:30, editor-color 3:20, smoke 1:25, product 4s. Quindici minuti per
+arrivare dove si è fermata, con sei suite ancora da fare.
+
+Tetto portato a **30 minuti**, e nel workflow è scritto perché non è la
+soluzione giusta: un tetto più alto fa solo aspettare di più prima di sapere se
+il ramo è sano. **La correzione vera è spezzare il job in job paralleli** — le
+suite sono indipendenti e girano già contro lo stesso server: stessi minuti
+fatturati, un terzo dell'attesa. Tocca anche `scripts/staging.mjs`, che
+riproduce quest'ordine, quindi va fatto insieme e con la sua verifica. **In coda,
+scritto.**
+
+> #### ⚠️ E qui ho corretto una cosa che questo documento diceva, e che è FALSA
+>
+> Stavo per scrivere — e per un'ora l'ho scritto — che «finché la CI è rossa
+> Vercel non pubblica», quindi che le correzioni della 48 non erano online. Lo
+> avevo preso da `CONTINUA.md`, che lo dichiara nella voce della release 48. **Non
+> l'avevo verificato**, e verificandolo è risultato falso:
+>
+> · `gh api repos/.../commits/2e95898/status` → **`Vercel=success`**, sul commit
+>   il cui controllo di qualità è **fallito**;
+> · lo stesso su `ac3a0c1`, `357c3ff`, `f96fbff` — tutti con Quality rosso o
+>   annullato;
+> · e il commit di questa release è andato **live in circa due minuti**, mentre
+>   Quality era ancora in corso: `www.immaginia.com/roadmap` serviva già
+>   `2026.07.29-49` e la revisione del commit.
+>
+> **Vercel costruisce a ogni push, indipendentemente da GitHub Actions.** Le
+> correzioni della 48 erano online. La riga in `CONTINUA.md` era sbagliata, ed
+> è stata corretta lì dove è nata.
+>
+> **Il rosso resta un problema serio, per un'altra ragione.** Il controllo esiste
+> per fermare un difetto **prima** della produzione; se è rosso e si pubblica lo
+> stesso, si sta pubblicando senza rete. E un rosso che resta insegna a non
+> guardarlo: il guasto vero dopo ha lo stesso aspetto di quello che c'è già.
+>
+> Lezione, la stessa di sempre e stavolta pagata da me: **una riga che si legge in
+> un documento del progetto non è una misura.** Bastava un comando.
 
 **E il prodotto non c'entrava niente.** L'errore lo dice, correttamente, in
 tutte e trentadue le lingue. Era la **prova** a essere sbagliata: cercava la
@@ -86,6 +129,7 @@ misurato contando le voci:
 | **Roadmap pubblica**, «Cosa posso fare autonomamente» | **4 su 11** |
 | **ROADMAP.md**, tabella canonica della coda | **10 su 37** interamente chiuse, più **3** aperte per intero quando ne restava un pezzo |
 | **docs/STATO.html**, «Cosa posso fare autonomamente» | **5 su 12** |
+| **docs/ANALISI-CONCORRENZA-2026-07.md**, «Quello che manca davvero» | **9 su 12** |
 | **docs/CONDIVIDERE-CON-CHATGPT.md**, «Cosa manca DAVVERO» | **5 su 6** |
 
 La pubblica è la peggiore, perché la legge chi non ha modo di smentirla:
@@ -111,8 +155,8 @@ gate scritto una riga per volta protegge il passato, non il presente.
 
 **Che cosa è stato fatto.** Le cinque code riallineate ai fatti; le voci chiuse
 marcate con la release che le ha chiuse invece di essere cancellate (chi legge
-deve poter vedere **quando**); e **venti controlli nuovi** nel gate (102 →
-**122**) — le chiusure delle release 45-49 e, soprattutto, **otto controlli al
+deve poter vedere **quando**); e **ventuno controlli nuovi** nel gate (102 →
+**123**) — le chiusure delle release 45-49 e, soprattutto, **otto controlli al
 contrario**: la coda pubblica non può contenere le frasi delle cose appena
 consegnate. Più uno che confronta la **data** stampata sulla roadmap pubblica
 con quella dichiarata qui: era ferma di due giorni, perché la versione è una
@@ -122,7 +166,8 @@ costante controllata e la data accanto era testo libero che nessuno guardava.
 
 Aperti **e miei**: sezioni dell'elenco progetti (voce 1) · Livelli Magici su più
 oggetti (2i) · export GIF · multi-brand e «Per il tuo brand» nei template ·
-avatar fuori dal database (D4) · calibrazione MUSA V2 · moderazione collegata
+avatar fuori dal database (D4) · **CI in job paralleli** (vedi sopra: il tetto a
+30 minuti è un cerotto) · calibrazione MUSA V2 · moderazione collegata
 all'antifrode · adapter Redis del rate-limit · editoriale e RTL/CJK · voto sulla
 roadmap · SDK plugin · workflow n8n.
 
@@ -136,7 +181,8 @@ SSH del VPS, licenza dei contenuti.
 
 `npm run check` completo **EXIT=0** — typecheck, lint, audit runtime 0
 vulnerabilità, unitari, coverage, resilienza, build e budget. Coerenza roadmap
-**122/122** (erano 102). Suite del browser: `npm run staging`.
+**123/123** (erano 102). Suite del browser: **`npm run staging` verde su tutte e
+dodici le suite**, audit SEO su 32 pagine compreso.
 
 **Controprova dei controlli nuovi**, perché un controllo che non è mai stato
 visto fallire non si sa se guarda davvero: rimettendo nella coda pubblica una
@@ -267,8 +313,12 @@ nel giro dal server un segno invertito faceva **spostare** l'immagine invece di
 lasciarla ferma.
 
 **E la CI era rossa per un motivo giusto:** sei prove scritte ieri non erano
-citate in nessuna suite — esistevano e non le eseguiva nessuno. Finché è rossa,
-Vercel non pubblica: le correzioni non arrivavano.
+citate in nessuna suite — esistevano e non le eseguiva nessuno. ~~Finché è rossa,
+Vercel non pubblica: le correzioni non arrivavano.~~ ⚠️ **CORRETTO il 29/7
+(rel. 49): quest'ultima frase è FALSA**, ed era scritta anche in `CONTINUA.md`.
+Misurato: `Vercel=success` sui commit con Quality rosso. **Vercel costruisce a
+ogni push, indipendentemente da GitHub Actions** — le correzioni arrivavano. Il
+rosso resta grave perché si pubblica senza rete, non perché fermi il deploy.
 
 ### Verifica
 `npm run check` completo EXIT=0 · unitari 952/952 · `smoke-filter-preview` 3/3 e

@@ -11,9 +11,23 @@
 
 ## 29 luglio 2026 — RELEASE 2026.07.29-49: il ramo rosso, e le code che raccontavano il passato
 
-**Prima di tutto il resto: `main` era ROSSO, quindi Vercel non pubblicava e le
-correzioni della 48 non erano online.** Chi diceva «continua a non funzionare»
-aveva ragione, e non per un difetto del prodotto.
+**Prima di tutto il resto: `main` era ROSSO.**
+
+> ⚠️ **E qui ho corretto una riga di questo diario che è FALSA.** La voce della
+> release 48, qui sotto, dice «finché è rossa Vercel non pubblica». L'ho
+> ripetuta per un'ora senza verificarla. **È sbagliata:**
+> `gh api repos/.../commits/2e95898/status` risponde `Vercel=success` sul commit
+> il cui Quality è **fallito**, e lo stesso vale per `ac3a0c1`, `357c3ff` e
+> `f96fbff`. Il commit di oggi è andato live in **due minuti**, con Quality
+> ancora in corso. **Vercel costruisce a ogni push, indipendentemente da GitHub
+> Actions.**
+>
+> Quindi le correzioni della 48 **erano online**. Il rosso resta grave per
+> un'altra ragione — si pubblica senza rete, e un rosso che resta insegna a non
+> guardarlo — ma non per quella scritta.
+>
+> Da ricordare: **una riga letta in un documento del progetto non è una
+> misura.** Bastava un comando, e non l'ho dato prima di riscriverla.
 
 Falliva `smoke-upload-guard` («un caricamento fallito non resta muto»), due
 tentativi su due. Il prodotto l'errore lo dice in tutte e 32 le lingue: era la
@@ -27,6 +41,16 @@ rosso ovunque altro.
 CLAUDE.md e l'ho ripagata lo stesso: lì l'aggancio era a un attributo, qui al
 contenuto, e non l'ho riconosciuta come la stessa famiglia. Ora si aspetta
 l'avviso per **tipo** (`data-type="error"`), che non si traduce.
+
+**Sotto il primo difetto ce n'era un secondo, che si vedeva solo togliendo il
+primo.** Corretta la prova, la corsa e' arrivata piu' in la' ed e' stata
+**ANNULLATA dal `timeout-minutes: 15`** dentro `test:e2e:a11y` — non fallita:
+tagliata, con tutto verde fino a li'. Il tetto era stato scelto quando le suite
+erano meno; da allora ne sono state aggiunte sei e nessuno ha rimisurato il
+budget. Il difetto della prova lo teneva nascosto, perche' la corsa moriva
+prima. Portato a 30 minuti, con scritto nel workflow che **non e' la soluzione
+giusta**: quella e' spezzare il job in job paralleli (stessi minuti fatturati,
+un terzo dell'attesa), e tocca anche `scripts/staging.mjs`. In coda.
 
 **Due cose imparate scrivendo la correzione**, entrambe per misura:
 · la controprova in `en-US`, `it-IT` e `de-DE` è l'unica che dimostra qualcosa —
@@ -50,6 +74,8 @@ per decidere cosa fare dopo.
 registrati» promettevano lavoro già consegnato, più **4 su 11** nella coda
 autonoma; ROADMAP.md **10 righe su 37** nella tabella canonica (più 3 date per
 aperte quando ne restava solo un pezzo); STATO.html **5 su 12**;
+`ANALISI-CONCORRENZA-2026-07.md` **9 voci su 12** (dove la riga sul Brand Kit
+ha fatto ✅ → ⬜ → ✅ in tre giorni, e la terza volta è quella vera);
 `CONDIVIDERE-CON-CHATGPT.md` **5 su 6** sotto il titolo «Cosa manca
 DAVVERO». Fra le sei della pubblica: il limite a 16 MB sulle foto, il messaggio
 d'errore del caricamento, le tre correzioni del telefono, lo sfondo senza
@@ -63,8 +89,8 @@ volta, e le release 45-48 non ne avevano nessuna: le loro chiusure non potevano
 contraddire niente. Un gate costruito così protegge il passato, non il presente
 — stessa famiglia dell'audit SEO che leggeva la sitemap invece delle rotte.
 
-**Il rimedio, oltre a riscrivere le code:** venti controlli nuovi (102 →
-**122**), di cui **otto al contrario** — la coda pubblica non può contenere le
+**Il rimedio, oltre a riscrivere le code:** ventuno controlli nuovi (102 →
+**123**), di cui **otto al contrario** — la coda pubblica non può contenere le
 frasi delle cose appena consegnate. Un controllo che dice «questa riga NON deve
 esserci» è l'unico che si accorge di una promessa diventata bugia. Più uno che
 confronta la **data** stampata sulla roadmap pubblica con quella di ROADMAP.md:
@@ -114,8 +140,13 @@ servono (ritaglio) si passa dal server, che quella regola non ce l'ha.
   non alzando il tetto.
 
 **E la CI rossa non era rumore:** sei prove del giorno prima non erano citate in
-nessuna suite. Finche' e' rossa Vercel non pubblica — quindi «continua a non
-funzionare» era vero due volte.
+nessuna suite. ~~Finche' e' rossa Vercel non pubblica — quindi «continua a non
+funzionare» era vero due volte.~~ ⚠️ **CORRETTO il 29/7 (rel. 49): questa frase
+e' FALSA.** Misurato con `gh api repos/.../commits/<sha>/status`: Vercel
+risponde `success` anche sui commit con Quality rosso. **Vercel costruisce a
+ogni push, indipendentemente da GitHub Actions.** Il rosso resta grave perche'
+si pubblica senza rete, non perche' fermi la pubblicazione — e «continua a non
+funzionare», se e' stato detto, va spiegato con altro.
 
 ---
 

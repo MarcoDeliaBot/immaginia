@@ -293,6 +293,8 @@ const autonomous = [
   "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
   "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",
   "Più di un Brand Kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand»",
+  // Non si vede da fuori, ma decide quanto in fretta arriva tutto il resto.
+  "Controlli automatici in parallelo: oggi girano uno dietro l’altro e ci mettono più di venti minuti, quindi ogni correzione aspetta prima di poter essere pubblicata con sicurezza",
   // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
   "Spostare le immagini del profilo in archivio: oggi vivono nel database e vengono lette a ogni accesso",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",

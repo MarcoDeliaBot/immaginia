@@ -15,7 +15,31 @@ concurrency:
 jobs:
   static-checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # ── DA 15 A 30 (29/7, rel. 49) ──────────────────────────────────────────
+    # Il 29/7 la corsa e' stata ANNULLATA dal tetto — non fallita: tutte le
+    # suite fino a `test:e2e:smoke` erano verdi, e la mannaia e' scesa dentro
+    # `test:e2e:a11y`, al quattordicesimo minuto.
+    #
+    # Non e' una regressione di oggi: la corsa precedente non arrivava nemmeno
+    # li' perche' `smoke-upload-guard` la interrompeva prima. Il tetto copriva
+    # dodici suite quando ne coprivano meno, e da allora ne sono state aggiunte
+    # sei (tool-pages, cockpit, card-actions, brand-kit, analytics-mie, seo)
+    # senza che nessuno rimisurasse il budget. Corretto il difetto della prova,
+    # il tetto e' saltato fuori come blocco successivo.
+    #
+    # Misurato su questa corsa: build+check ~6 min, poi social 2:00, core 1:30,
+    # editor-color 3:20, smoke 1:25, product 4s — cioe' ~15 minuti per arrivare
+    # dove si e' fermata, con sei suite ancora da fare. Servono ~22 minuti; 30
+    # lascia margine senza diventare una rete che non prende piu' niente.
+    #
+    # ⚠️ Alzare il tetto NON e' la soluzione giusta, e' quella onesta subito:
+    # un tetto piu' alto fa aspettare di piu' prima di sapere se il ramo e'
+    # sano. La correzione vera e' spezzare questo job in piu' job PARALLELI
+    # (le suite sono indipendenti e girano gia' contro lo stesso server): stesso
+    # numero di minuti fatturati, un terzo del tempo d'attesa. E' un lavoro che
+    # tocca anche `scripts/staging.mjs`, che riproduce quest'ordine, quindi va
+    # fatto insieme e con la sua verifica — resta in coda, scritto.
+    timeout-minutes: 30
     env:
       # Abilita window.__ed soltanto nel build E2E della CI, mai su Vercel.
       NEXT_PUBLIC_E2E: "true"

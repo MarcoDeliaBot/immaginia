@@ -92,10 +92,13 @@ try {
   // Cercava la parola «riprova» per 10 secondi e SOLO DOPO la parola «again»
   // per 2. Su una macchina italiana passava; su CI, che parla inglese, i primi
   // 10 secondi finivano a vuoto e quando finalmente cercava «again» il
-  // messaggio era **già sparito**: misurato, l'avviso vive 4,2 secondi. Ramo
-  // principale rosso, e Vercel che non pubblica — quindi «continua a non
-  // funzionare» era vero due volte, e non per colpa del prodotto: il prodotto
-  // l'errore lo dice in tutte e trentadue le lingue.
+  // messaggio era **già sparito**: misurato, l'avviso vive 4,2 secondi.
+  //
+  // Il prodotto non c'entrava: l'errore lo dice in tutte e trentadue le lingue.
+  // A essere rotta era la prova, e teneva rosso il ramo principale — cosa che
+  // NON ferma la pubblicazione (Vercel costruisce a ogni push,
+  // indipendentemente da GitHub Actions: verificato il 29/7), ma toglie la rete
+  // sotto a ogni deploy successivo.
   //
   // È la regola di CLAUDE.md pagata una terza volta: una prova non si aggancia
   // a una parola tradotta. Ci si aggancia all'avviso, che ha un tipo stabile.
