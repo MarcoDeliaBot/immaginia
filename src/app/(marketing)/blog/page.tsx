@@ -1,0 +1,107 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { Wordmark } from "@/components/brand/wordmark";
+import { articoliOrdinati } from "@/lib/blog";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'INDICE DEL BLOG (29/7 — richiesta di Marco).
+//
+// `lang` sull'elemento e non solo nei metadati: il 29/7 abbiamo scoperto che
+// dichiarare la lingua sbagliata fa proporre la traduzione a chi non ne ha
+// bisogno, e fa leggere male ai lettori di schermo. Qui gli articoli portano
+// ognuno la propria — vedi `lang` sul link.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const metadata: Metadata = {
+  title: "Blog · Immaginia",
+  description:
+    "Come si fa una grafica che funziona: misure dei social, sfondi, testi leggibili. Guide pratiche da chi costruisce un editor grafico gratuito.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog · Immaginia",
+    description: "Guide pratiche su grafica, social e immagini. Gratis, senza account.",
+    url: "/blog",
+    // Next NON eredita le immagini del layout radice quando la pagina definisce
+    // il proprio `openGraph`: senza questa riga la condivisione resta senza
+    // anteprima. Difetto trovato dall'audit SEO il 25/7, e non si ripaga.
+    images: ["/og.png"],
+  },
+};
+
+const dataItaliana = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString("it-IT", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+export default function BlogIndexPage() {
+  const articoli = articoliOrdinati();
+
+  return (
+    <main lang="it" data-testid="blog-index" className="min-h-screen bg-white">
+      <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <Wordmark href="/" className="text-2xl" />
+          <nav className="flex flex-wrap items-center gap-3 text-[15px] font-semibold">
+            <Link href="/changelog" className="text-slate-600 hover:text-slate-900">
+              Novità
+            </Link>
+            <Link href="/roadmap" className="text-slate-600 hover:text-slate-900">
+              Roadmap
+            </Link>
+            <Link
+              href="/sign-up"
+              className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-white transition hover:brightness-110"
+            >
+              Prova gratis
+            </Link>
+          </nav>
+        </header>
+
+        <h1 className="mt-10 text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+          Guide pratiche, scritte mentre costruiamo
+        </h1>
+        <p className="mt-5 text-[18px] leading-8 text-slate-600">
+          Le misure giuste, gli errori che facciamo e come li correggiamo. Niente
+          annunci: cose che servono a chi deve consegnare una grafica.
+        </p>
+
+        {/* Un blog vuoto e' peggio di un blog assente: dice che il progetto e'
+            fermo. Se non ci sono articoli si scrive perche', invece di lasciare
+            una pagina bianca. */}
+        {articoli.length === 0 ? (
+          <p
+            data-testid="blog-empty"
+            className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-[17px] leading-7 text-slate-600"
+          >
+            Il primo articolo sta arrivando. Nel frattempo, le novita&apos; del
+            prodotto sono su <Link href="/changelog" className="font-semibold text-violet-700 underline">Novita&apos;</Link>.
+          </p>
+        ) : (
+          <ul className="mt-10 space-y-5">
+            {articoli.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={`/blog/${a.slug}`}
+                  lang={a.lang}
+                  data-testid="blog-card"
+                  className="block rounded-2xl border border-slate-200 p-6 transition hover:border-violet-300 hover:shadow-[0_8px_24px_rgba(33,37,52,0.06)]"
+                >
+                  <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
+                    {dataItaliana(a.data)}
+                  </p>
+                  <h2 className="mt-2 text-[24px] font-bold leading-tight text-slate-900">
+                    {a.titolo}
+                  </h2>
+                  <p className="mt-2 text-[17px] leading-7 text-slate-600">{a.descrizione}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </main>
+  );
+}

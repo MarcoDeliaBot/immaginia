@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { Wordmark } from "@/components/brand/wordmark";
+import { ARTICOLI, articoloDaSlug } from "@/lib/blog";
+import { BloccoArticolo } from "../blog-blocks";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UN ARTICOLO.
+//
+// Statico: `generateStaticParams` costruisce le pagine al build, quindi una
+// visita non tocca il database. Non e' un'ottimizzazione — e' la regola nata il
+// 26/7, quando le pagine pubbliche che leggevano a ogni visita hanno esaurito
+// la quota di Neon. Un articolo che diventa virale non deve poter far cadere il
+// prodotto.
+//
+// `lang` sull'elemento: gli articoli possono essere in lingue che l'interfaccia
+// non parla (oggi 32, tutte europee). Dichiarare la lingua sbagliata fa
+// proporre la traduzione a chi non ne ha bisogno e fa leggere male ai lettori
+// di schermo — difetto gia' pagato il 29/7.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const generateStaticParams = () => ARTICOLI.map((a) => ({ slug: a.slug }));
+
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> => {
+  const { slug } = await params;
+  const a = articoloDaSlug(slug);
+  if (!a) return { title: "Articolo non trovato · Immaginia" };
+  return {
+    title: `${a.titolo} · Immaginia`,
+    description: a.descrizione,
+    alternates: { canonical: `/blog/${a.slug}` },
+    openGraph: {
+      title: a.titolo,
+      description: a.descrizione,
+      url: `/blog/${a.slug}`,
+      type: "article",
+      publishedTime: a.data,
+      images: ["/og.png"],
+    },
+  };
+};
+
+const dataLeggibile = (iso: string, lang: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+export default async function ArticoloPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const a = articoloDaSlug(slug);
+  if (!a) notFound();
+
+  return (
+    <main lang={a.lang} data-testid="blog-article" className="min-h-screen bg-white">
+      <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
+          <Wordmark href="/" className="text-2xl" />
+          <Link
+            href="/blog"
+            className="text-[15px] font-semibold text-slate-600 hover:text-slate-900"
+          >
+            ← Tutti gli articoli
+          </Link>
+        </header>
+
+        <article className="mt-10">
+          <p className="text-[13.5px] font-semibold uppercase tracking-wide text-slate-500">
+            {dataLeggibile(a.data, a.lang)}
+          </p>
+          <h1 className="mt-3 text-4xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl">
+            {a.titolo}
+          </h1>
+          <p className="mt-5 text-[19px] leading-8 text-slate-600">{a.descrizione}</p>
+
+          <div className="mt-8">
+            {a.corpo.map((blocco, i) => (
+              <BloccoArticolo key={`${blocco.tipo}-${i}`} blocco={blocco} />
+            ))}
+          </div>
+        </article>
+
+        {/* L'invito sta in FONDO, dopo la risposta. In cima sarebbe una
+            richiesta prima di aver dato niente — e chi arriva da una ricerca e'
+            venuto per la misura, non per iscriversi. */}
+        <aside className="mt-12 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 p-7 text-white">
+          <p className="text-[21px] font-bold leading-tight">
+            Queste misure sono gia&apos; dentro Immaginia
+          </p>
+          <p className="mt-2 text-[16px] leading-7 text-white/90">
+            Scegli il social, non i pixel. Gratis, nel browser, senza installare
+            niente.
+          </p>
+          <Link
+            href="/demo"
+            className="mt-5 inline-block rounded-xl bg-white px-6 py-3 text-[16px] font-bold text-violet-700 transition hover:bg-white/90"
+          >
+            Provalo adesso
+          </Link>
+        </aside>
+      </div>
+    </main>
+  );
+}

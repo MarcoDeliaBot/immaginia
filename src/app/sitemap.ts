@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 
+import { ARTICOLI } from "@/lib/blog";
+
 import {
   CATEGORIES,
   getAllTemplates,
@@ -36,6 +38,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/gallery`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },
+    // ── IL BLOG (29/7) ──
+    // L indice E ogni articolo. L audit SEO LEGGE QUESTA LISTA: una pagina che
+    // non compare qui non viene mai controllata — e il 27/7 e costato una
+    // superficie intera (lo Studio Video, senza titolo ne canonical, con
+    // l audit che riportava 26/26 verdi). Gli articoli si aggiungono da soli
+    // perche l elenco si deriva dai dati, non si scrive a mano.
+    { url: `${SITE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    ...ARTICOLI.map((a) => ({
+      url: `${SITE}/blog/${a.slug}`,
+      lastModified: new Date(`${a.data}T12:00:00Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     // Pagine-strumento: una porta d'ingresso per strumento, perché «collage
     // online» e «diagramma di flusso» sono ricerche diverse fra loro e diverse
     // da «programma di grafica». `/video` era assente da questo elenco fino al
