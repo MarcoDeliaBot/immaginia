@@ -33,6 +33,34 @@ export const dynamic = "force-dynamic";
 const SOGLIA = 10;
 const PESO_MASSIMO = 20 * 1024 * 1024;
 
+/**
+ * Gli host che servono immagini NOSTRE.
+ *
+ * ── PERCHÉ NON BASTAVA LA LISTA DEL PROXY (29/7) ──
+ * Quella lista contiene le CDN di foto libere — Pexels, Unsplash, Pixabay — ed
+ * è nata per impedire che il nostro server vada a bussare a un indirizzo
+ * qualsiasi. Giusta per il suo scopo, cieca per questo: le immagini dei
+ * progetti stanno sul NOSTRO spazio (o, quelle vecchie, sul servizio di
+ * caricamento che usavamo prima), e nessuno dei due era nell'elenco. Risultato:
+ * il server rifiutava proprio i file dei nostri utenti, e Marco leggeva
+ * «controlla la connessione» mentre la connessione non c'entrava niente.
+ *
+ * Qui si aprono solo i domini da cui arrivano cose nostre: restano fuori tutti
+ * gli altri, quindi la protezione contro le richieste pilotate resta intera.
+ */
+const hostNostro = (host: string): boolean => {
+  if (/^pub-[a-z0-9]+\.r2\.dev$/i.test(host)) return true;
+  if (host === "utfs.io" || host.endsWith(".utfs.io")) return true;
+  if (host.endsWith(".ufs.sh")) return true;
+  try {
+    const pubblico = process.env.STORAGE_PUBLIC_URL;
+    if (pubblico && new URL(pubblico).hostname === host) return true;
+  } catch {
+    /* variabile assente o malformata: si resta col resto dell'elenco */
+  }
+  return false;
+};
+
 export async function POST(request: Request) {
   const session = await auth();
   if (!session?.user?.id) {
@@ -62,7 +90,7 @@ export async function POST(request: Request) {
       .get(chiave)
       .catch(() => null);
     originale = dati ? Buffer.from(dati) : null;
-  } else if (PROXY_ALLOWED_HOSTS.has(assoluto.hostname)) {
+  } else if (hostNostro(assoluto.hostname) || PROXY_ALLOWED_HOSTS.has(assoluto.hostname)) {
     const risposta = await fetch(assoluto.toString(), { redirect: "error" }).catch(() => null);
     if (risposta?.ok) {
       const bytes = await risposta.arrayBuffer();
