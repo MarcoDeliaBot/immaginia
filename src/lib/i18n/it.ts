@@ -1969,4 +1969,6 @@ export const it: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG o WebP · fino a {max} MB",
   "editor.campaign": "Campagna: tutti i formati in un colpo",
   "props.fitBox": "Adatta il riquadro",
+  "props.fitBox.none": "Il riquadro è già aderente: non c'è margine trasparente da togliere.",
+  "props.fitBox.done": "Riquadro adattato: {n}% di spazio vuoto in meno.",
 };

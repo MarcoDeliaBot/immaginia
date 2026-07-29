@@ -1,12 +1,31 @@
 "use client";
 
+import dynamic from "next/dynamic";
+import EditorLoading from "./loading";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { Loader, TriangleAlert } from "lucide-react";
 
 import { useGetProject } from "@/features/projects/api/use-get-project";
 
-import { Editor } from "@/features/editor/components/editor";
+// ── L'INTERFACCIA PRIMA, FABRIC DOPO (29/7 — scelta B di Marco) ──
+// Fabric.js pesa 676 KB: meta' del pacchetto dell'editor. Finche' stava nel
+// caricamento iniziale, per ~4 secondi su rete da telefono non c'era NIENTE da
+// toccare. Ora arriva a parte, e nel frattempo si vede la sagoma vera
+// dell'editor invece di un vuoto.
+//
+// `ssr: false` non e' pigrizia: il foglio si disegna su un `<canvas>`, che sul
+// server non esiste. Renderizzarlo li' produrrebbe markup da buttare e un
+// disallineamento all'idratazione.
+//
+// Il prezzo, dichiarato: per un istante si vede la struttura con il foglio
+// ancora vuoto. Per questo lo scheletro dice che sta aprendo — un foglio vuoto
+// e muto, a chi ha un progetto pieno di lavoro, si legge come «non c'e' piu'
+// niente». E' la paura che il 28/7 e' costata una serata.
+const Editor = dynamic(
+  () => import("@/features/editor/components/editor").then((m) => m.Editor),
+  { ssr: false, loading: () => <EditorLoading /> },
+);
 import { readToolFromParams } from "@/features/editor/plugins/editor-tool-link";
 import { Button } from "@/components/ui/button";
 

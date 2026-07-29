@@ -570,8 +570,16 @@ if (!existsSync(manifestPath)) {
     // mandando a caricamento differito la finestra «Crea nuovo», che porta con
     // se' la tabella di tutti i formati e serve solo a chi la apre. Misurato:
     // 1 391 328 B — piu' leggero di prima delle due funzioni nuove.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_391_500, " B");
-    check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
+    // 29/7 — IL SALTO: da 1 391 328 a 395 300 B. Marco ha scelto B davanti
+    // all'esempio misurato: Fabric (676 KB, meta' del pacchetto) arriva DOPO la
+    // struttura dell'editor, non prima. Un megabyte in meno all'apertura.
+    //
+    // Il tetto scende con la misura, e non a 400 000 tondi: a 420 000, che
+    // lascia spazio a due-tre funzioni prima di fermare di nuovo. Un tetto
+    // appiccicato al valore darebbe rossi al primo ritocco (il numero oscilla
+    // di qualche byte da build a build, misurato il 29/7).
+    check("JavaScript iniziale editor (raw)", rawBytes, 420_000, " B");
+    check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
   }
 }
 

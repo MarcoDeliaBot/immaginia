@@ -1969,4 +1969,6 @@ export const es: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG o WebP · hasta {max} MB",
   "editor.campaign": "Campaña: todos los formatos de una vez",
   "props.fitBox": "Ajustar el marco",
+  "props.fitBox.none": "El marco ya se ajusta: no hay margen transparente que quitar.",
+  "props.fitBox.done": "Marco ajustado: {n}% menos de espacio vacío.",
 };

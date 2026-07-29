@@ -342,10 +342,22 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                     "@/features/editor/utils/fit-image-box"
                   );
                   const esito = await adattaRiquadro(c, c.getActiveObject() ?? undefined);
-                  // Il salvataggio parte da solo: `object:modified` e' la strada che
-                  // usa tutto il resto dell'editor, e passarci dentro tiene anche
-                  // la cronologia allineata (Annulla rimette l'immagine intera).
-                  if (esito.ok) c.fire("object:modified", {});
+                  // OGNI ESITO DICE QUALCOSA (29/7). La prima versione taceva
+                  // quando non c'era niente da stringere: Marco ha cliccato e
+                  // non e' successo nulla, e un pulsante che tace e' un pulsante
+                  // rotto — chi lo preme non puo' distinguere «non serviva» da
+                  // «non funziona».
+                  if (esito.ok) {
+                    // `object:modified` e' la strada che usa tutto il resto
+                    // dell'editor: salva E tiene allineata la cronologia, cosi'
+                    // Annulla rimette l'immagine intera.
+                    c.fire("object:modified", {});
+                    toast.success(t("props.fitBox.done", { n: String(esito.guadagno ?? 0) }));
+                  } else if (esito.motivo === "non-leggibile") {
+                    toast.error(t("images.uploadFailed"));
+                  } else {
+                    toast.message(t("props.fitBox.none"));
+                  }
                 }}
               >
                 <Shrink className="size-3.5" />

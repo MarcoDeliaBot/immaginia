@@ -1969,4 +1969,6 @@ export const pt: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG ou WebP · até {max} MB",
   "editor.campaign": "Campanha: todos os formatos de uma vez",
   "props.fitBox": "Ajustar a moldura",
+  "props.fitBox.none": "A moldura já está ajustada: não há margem transparente a remover.",
+  "props.fitBox.done": "Moldura ajustada: {n}% menos espaço vazio.",
 };

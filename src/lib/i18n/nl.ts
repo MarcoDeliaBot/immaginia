@@ -1969,4 +1969,6 @@ export const nl: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG of WebP · tot {max} MB",
   "editor.campaign": "Campagne: alle formaten in één keer",
   "props.fitBox": "Kader aanpassen",
+  "props.fitBox.none": "Het kader sluit al aan: geen transparante rand om weg te halen.",
+  "props.fitBox.done": "Kader aangepast: {n}% minder lege ruimte.",
 };

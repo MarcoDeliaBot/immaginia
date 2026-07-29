@@ -1966,4 +1966,6 @@ export const fr: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG ou WebP · jusqu'à {max} Mo",
   "editor.campaign": "Campagne : tous les formats d'un coup",
   "props.fitBox": "Ajuster le cadre",
+  "props.fitBox.none": "Le cadre est déjà ajusté : aucune marge transparente à retirer.",
+  "props.fitBox.done": "Cadre ajusté : {n} % d'espace vide en moins.",
 };

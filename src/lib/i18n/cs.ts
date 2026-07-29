@@ -1969,4 +1969,6 @@ export const cs: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG or WebP · up to {max} MB",
   "editor.campaign": "Campaign: all formats at once",
   "props.fitBox": "Fit the box",
+  "props.fitBox.none": "The box already fits: there is nothing transparent to trim.",
+  "props.fitBox.done": "Box fitted: {n}% less empty space.",
 };

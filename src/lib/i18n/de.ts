@@ -1969,4 +1969,6 @@ export const de: Record<TranslationKey, string> = {
   "images.uploadLimit": "JPG, PNG oder WebP · bis {max} MB",
   "editor.campaign": "Kampagne: alle Formate auf einmal",
   "props.fitBox": "Rahmen anpassen",
+  "props.fitBox.none": "Der Rahmen sitzt bereits eng: kein transparenter Rand zum Entfernen.",
+  "props.fitBox.done": "Rahmen angepasst: {n}% weniger leerer Raum.",
 };
