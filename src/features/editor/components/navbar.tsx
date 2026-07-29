@@ -50,6 +50,7 @@ import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
 import { NewDesignDialog } from "@/components/new-design-dialog";
+import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 import { FeedbackDialog } from "@/components/feedback-dialog";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -276,6 +277,47 @@ export const Navbar = ({
   const isPending = currentStatus === "pending";
 
   // Apri PDF (#28): input nativo (niente librerie), prima pagina sul foglio
+  // ── INSERIRE UNA FOTO DA «IMPORTA» (29/7, richiesta di Marco) ──
+  // Le foto stavano solo nel pannello Immagini, gli altri formati solo qui:
+  // due porte diverse per la stessa intenzione — «prendi questo file e mettilo
+  // nel foglio». Chi cerca «importa» cerca importa, qualunque cosa abbia in
+  // mano. Il caricamento e' lo stesso del pannello (il nostro spazio, non piu'
+  // un servizio esterno), quindi limiti e messaggi d'errore restano uno solo.
+  const openImagePicker = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/jpeg,image/png,image/webp,image/gif";
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+        toast.error(
+          t("images.uploadTooBig", {
+            mb: String(Math.round(file.size / 1024 / 1024)),
+            max: String(MAX_UPLOAD_MB),
+          }),
+        );
+        return;
+      }
+      const idAvviso = toast.loading(t("images.upload"));
+      try {
+        const corpo = new FormData();
+        corpo.append("file", file);
+        const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+        const esito = await risposta.json().catch(() => null);
+        if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
+        editor?.addImage(esito.url);
+        toast.dismiss(idAvviso);
+      } catch (errore) {
+        console.error("upload", errore);
+        toast.dismiss(idAvviso);
+        toast.error(t("images.uploadFailed"));
+      }
+    };
+    input.click();
+  };
+
+
   const openPdfPicker = () => {
     const input = document.createElement("input");
     input.type = "file";

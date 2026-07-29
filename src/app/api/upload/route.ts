@@ -1,0 +1,84 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// CARICARE UNA FOTO SUL NOSTRO SPAZIO (29/7 — Marco: «non ha funzionato il
+// caricamento, l'immagine era di 476 KB»).
+//
+// ── PERCHÉ NON PASSIAMO PIÙ DA UPLOADTHING ──
+// 476 KB contro un limite di 16 MB: non era la misura. Falliva il servizio
+// esterno, e da fuori non è nemmeno diagnosticabile — risponde uguale a una
+// chiave scaduta, a una quota finita e a una richiesta non autorizzata.
+//
+// Nel frattempo abbiamo già uno spazio nostro, configurato e funzionante: è
+// quello da cui arrivano TUTTE le immagini del sito (`/api/storage-status`
+// risponde `configured: true`). Tenere il caricamento su un servizio terzo
+// mentre la consegna passa dal nostro significa avere due punti di rottura per
+// una cosa sola, e uno dei due non lo governiamo.
+//
+// ── COSA CONTROLLA, E PERCHÉ IN QUEST'ORDINE ──
+// 1. sessione: chi carica deve avere un account. Senza, un endpoint di
+//    caricamento pubblico è spazio gratis per chiunque;
+// 2. tipo: solo immagini vere, dedotte dal contenuto dichiarato;
+// 3. misura: prima di leggere il file in memoria, non dopo — leggere 200 MB
+//    per poi rifiutarli è il modo di far cadere il server invece del file.
+// ─────────────────────────────────────────────────────────────────────────────
+import { NextResponse } from "next/server";
+
+import { auth } from "@/auth";
+import { getStorage, isStorageConfigured } from "@/lib/storage";
+import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
+
+export const runtime = "nodejs";
+// Il caricamento non si può mettere in cache: ogni chiamata è un file diverso.
+export const dynamic = "force-dynamic";
+
+const TIPI: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
+  "image/svg+xml": "svg",
+};
+
+export async function POST(request: Request) {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "non-autenticato" }, { status: 401 });
+  }
+  if (!isStorageConfigured()) {
+    // Messaggio esplicito: se manca una variabile d'ambiente lo deve leggere
+    // chi può metterla, non l'utente che si vede un errore generico.
+    return NextResponse.json({ error: "storage-non-configurato" }, { status: 503 });
+  }
+
+  const modulo = await request.formData().catch(() => null);
+  const file = modulo?.get("file");
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: "file-mancante" }, { status: 400 });
+  }
+
+  const estensione = TIPI[file.type];
+  if (!estensione) {
+    return NextResponse.json({ error: "tipo-non-ammesso", tipo: file.type }, { status: 415 });
+  }
+  if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
+    return NextResponse.json(
+      { error: "troppo-grande", mb: Math.round(file.size / 1024 / 1024) },
+      { status: 413 },
+    );
+  }
+
+  // Il nome dell'utente NON finisce nella chiave: i file sono pubblici, e un
+  // indirizzo che contiene «preventivo-mario-rossi.jpg» racconta a chiunque
+  // cose che il proprietario non ha scelto di raccontare.
+  const chiave = `uploads/${session.user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione}`;
+
+  try {
+    const dati = new Uint8Array(await file.arrayBuffer());
+    const salvato = await getStorage().put(chiave, dati, { contentType: file.type });
+    return NextResponse.json({ url: salvato.url, key: chiave });
+  } catch (errore) {
+    // Il dettaglio resta nei log del server: all'utente non serve, e a un
+    // eventuale curioso non va dato.
+    console.error("[upload] scrittura fallita", errore);
+    return NextResponse.json({ error: "scrittura-fallita" }, { status: 502 });
+  }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AlertTriangle, Loader, Search, X } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
@@ -41,6 +41,8 @@ interface ImageSidebarProps {
 }
 
 export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSidebarProps) => {
+  const campoFile = useRef<HTMLInputElement>(null);
+  const [caricando, setCaricando] = useState(false);
   const { t, lang } = useI18n();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
@@ -122,50 +124,60 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             </button>
           )}
         </form>
-        <UploadButton
-          appearance={{
-            button: "w-full text-sm font-medium",
-            allowedContent: "hidden",
-          }}
-          content={{
-            button: t("images.upload"),
-          }}
-          endpoint="imageUploader"
-          onClientUploadComplete={(res) => {
-            placeImage(res[0].url);
-          }}
-          // ── QUANDO VA MALE, DIRLO (29/7, voce 2d) ──
-          // Marco: «l'importazione delle immagini non funziona». Il caricamento
-          // rifiutava le foto oltre il limite e qui NON c'era `onUploadError`:
-          // il pulsante non faceva niente e non diceva niente. Un errore muto
-          // non e' meno grave di un errore: e' piu' grave, perche' chi lo
-          // subisce riprova la stessa cosa convinto di aver sbagliato lui.
-          onBeforeUploadBegin={(files) => {
-            // Il controllo si fa PRIMA di partire: dire «troppo pesante» dopo
-            // aver caricato 20 MB da telefono vuol dire far aspettare l'utente
-            // per poi dirgli di no. E qui si sa anche QUANTO pesa: un limite
-            // senza il peso reale non aiuta a capire cosa fare.
-            const troppo = files.find((f) => f.size > MAX_UPLOAD_MB * 1024 * 1024);
-            if (troppo) {
+        {/* ── IL CARICAMENTO PASSA DAL NOSTRO SPAZIO (29/7) ──
+            Prima era UploadThing. Marco ha visto fallire una foto da 476 KB
+            contro un limite di 16 MB: non era la misura, era il servizio
+            esterno — e da fuori non e' nemmeno diagnosticabile, perche'
+            risponde uguale a una chiave scaduta e a una quota finita.
+            Lo spazio nostro serve gia' tutte le immagini del sito: tenere il
+            caricamento altrove voleva dire due punti di rottura per una cosa
+            sola, e uno dei due non lo governiamo. */}
+        <input
+          ref={campoFile}
+          type="file"
+          accept="image/jpeg,image/png,image/webp,image/gif"
+          className="hidden"
+          data-testid="image-upload-input"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = ""; // così ricaricare LO STESSO file riparte
+            if (!file) return;
+            // Il controllo del peso si fa prima di spedire: dire «troppo
+            // pesante» dopo aver caricato 20 MB da telefono e' far aspettare
+            // l'utente per poi dirgli di no.
+            if (file.size > MAX_UPLOAD_MB * 1024 * 1024) {
               toast.error(
                 t("images.uploadTooBig", {
-                  mb: String(Math.round(troppo.size / 1024 / 1024)),
+                  mb: String(Math.round(file.size / 1024 / 1024)),
                   max: String(MAX_UPLOAD_MB),
                 }),
               );
-              return [];
+              return;
             }
-            return files;
-          }}
-          onUploadError={(errore) => {
-            // Rete caduta, sessione scaduta, server che rifiuta: qualunque sia
-            // la causa, chi guarda deve vedere qualcosa.
-            console.error("upload", errore);
-            toast.error(t("images.uploadFailed"));
+            setCaricando(true);
+            try {
+              const corpo = new FormData();
+              corpo.append("file", file);
+              const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
+              const esito = await risposta.json().catch(() => null);
+              if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
+              placeImage(esito.url);
+            } catch (errore) {
+              console.error("upload", errore);
+              toast.error(t("images.uploadFailed"));
+            } finally {
+              setCaricando(false);
+            }
           }}
         />
-        {/* Il limite si SCRIVE: prima era nascosto (`allowedContent: hidden`),
-            e un limite che non si conosce si scopre solo sbagliando. */}
+        <Button
+          className="w-full"
+          disabled={caricando}
+          data-testid="image-upload-button"
+          onClick={() => campoFile.current?.click()}
+        >
+          {t("images.upload")}
+        </Button>
         <p className="text-[13px] text-muted-foreground">
           {t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })}
         </p>

@@ -22,12 +22,26 @@ export function setupRotationControl() {
   const mtr = (fabric.Object.prototype.controls as any)?.mtr;
   if (!mtr) return;
 
-  // Rotellina SOTTO l'oggetto, come Canva (Marco 23/7). Prima stava sopra
-  // (offsetY negativo di Fabric) e si accavallava con la barra d'azione
-  // fluttuante. y = 0.5 → lato inferiore del riquadro; offsetY positivo → la
-  // stacca 32px più giù, così è isolata e chiara.
-  mtr.y = 0.5;
-  mtr.offsetY = 32;
+  // ── ROTELLINA ALL'ANGOLO IN ALTO A DESTRA (29/7, Marco: «non posso ruotare
+  // con il mouse, è coperta dalla barretta») ──
+  //
+  // Il 23/7 l'avevo messa SOTTO l'oggetto, «come Canva», proprio per non
+  // accavallarla con la barra fluttuante. Poi la barra ha imparato a mettersi
+  // sotto quando sopra non c'è spazio — e si sono ritrovate nello stesso
+  // punto. La posizione era giusta rispetto a una barra che stava sempre
+  // sopra: sbagliata rispetto a una che si sposta.
+  //
+  // In Canva la rotazione sta sotto perché lì la barra dei comandi è FISSA in
+  // cima allo schermo: non può mai finire lì. Con una barra che segue
+  // l'oggetto, il lato inferiore è l'unico posto che non si può usare.
+  //
+  // L'angolo in alto a destra è libero per costruzione: la barra è centrata
+  // sull'oggetto, quindi non arriva mai a un angolo — e l'angolo è anche dove
+  // la rotazione la cercano quelli che vengono da Figma o da PowerPoint.
+  mtr.x = 0.5;
+  mtr.y = -0.5;
+  mtr.offsetX = 20;
+  mtr.offsetY = -20;
 
   mtr.render = function (
     ctx: CanvasRenderingContext2D,
