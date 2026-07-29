@@ -167,3 +167,69 @@ export const adattaRiquadro = async (
   );
   return { ok: true, guadagno };
 };
+
+/**
+ * Come sopra, ma quando il browser non può leggere i pixel chiede al server.
+ *
+ * ── PERCHÉ SERVE UNA SECONDA STRADA ──
+ * Un'immagine arrivata da un altro dominio non si può leggere nel browser:
+ * disegnarla su una tela la "sporca" e ogni lettura fallisce. È la stessa regola
+ * che nascondeva le anteprime dei livelli — lì bastava MOSTRARE l'immagine
+ * senza leggerla, qui invece i pixel servono davvero.
+ *
+ * Sul server quella regola non esiste. Costa un viaggio in rete, quindi si
+ * tenta prima in locale: quando l'immagine è già nostra — cioè da oggi in poi —
+ * il ritaglio resta istantaneo.
+ *
+ * In più il risultato torna come immagine NOSTRA: da quel momento il livello è
+ * same-origin, e tutto il resto (anteprime comprese) smette di essere in salita.
+ */
+export const adattaRiquadroAncheDalServer = async (
+  canvas: fabric.Canvas,
+  oggetto: fabric.Object | undefined,
+): Promise<EsitoAdatta> => {
+  const locale = await adattaRiquadro(canvas, oggetto);
+  if (locale.ok || locale.motivo !== "non-leggibile") return locale;
+
+  const immagine = oggetto as fabric.Image | undefined;
+  const sorgente = immagine?.getSrc?.();
+  if (!sorgente) return locale;
+
+  const risposta = await fetch("/api/fit-box", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ url: sorgente }),
+  }).catch(() => null);
+  const esito = await risposta?.json().catch(() => null);
+  if (!risposta?.ok || !esito?.ok || !esito.url) {
+    return esito?.motivo === "niente-da-stringere"
+      ? { ok: false, motivo: "niente-da-stringere" }
+      : locale;
+  }
+
+  const scalaX = immagine!.scaleX ?? 1;
+  const scalaY = immagine!.scaleY ?? 1;
+  const radianti = ((immagine!.angle ?? 0) * Math.PI) / 180;
+  // `dx`/`dy` arrivano dal server in pixel dell'immagine: qui diventano
+  // spostamento sul foglio, ruotato come l'oggetto — se no, un'immagine
+  // inclinata scivolerebbe di lato.
+  const dx = (esito.dx ?? 0) * -1 * scalaX;
+  const dy = (esito.dy ?? 0) * -1 * scalaY;
+  const nuovoLeft = (immagine!.left ?? 0) + dx * Math.cos(radianti) - dy * Math.sin(radianti);
+  const nuovoTop = (immagine!.top ?? 0) + dx * Math.sin(radianti) + dy * Math.cos(radianti);
+
+  await new Promise<void>((risolvi) => {
+    immagine!.setSrc(
+      esito.url,
+      () => {
+        immagine!.set({ left: nuovoLeft, top: nuovoTop, scaleX: scalaX, scaleY: scalaY });
+        immagine!.setCoords();
+        canvas.requestRenderAll();
+        risolvi();
+      },
+      { crossOrigin: "anonymous" },
+    );
+  });
+
+  return { ok: true, guadagno: esito.guadagno };
+};

@@ -338,10 +338,10 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
                 onClick={async () => {
                   const c = editor?.canvas;
                   if (!c) return;
-                  const { adattaRiquadro } = await import(
+                  const { adattaRiquadroAncheDalServer } = await import(
                     "@/features/editor/utils/fit-image-box"
                   );
-                  const esito = await adattaRiquadro(c, c.getActiveObject() ?? undefined);
+                  const esito = await adattaRiquadroAncheDalServer(c, c.getActiveObject() ?? undefined);
                   // OGNI ESITO DICE QUALCOSA (29/7). La prima versione taceva
                   // quando non c'era niente da stringere: Marco ha cliccato e
                   // non e' successo nulla, e un pulsante che tace e' un pulsante
