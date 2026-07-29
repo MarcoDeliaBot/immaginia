@@ -33,6 +33,7 @@ import { FloatingToolbar } from "@/features/editor/components/floating-toolbar";
 import { Rulers } from "@/features/editor/components/rulers";
 import { EditorContextMenu } from "@/features/editor/components/editor-context-menu";
 import { INTERNAL_CLIP_MARKER } from "@/features/editor/hooks/use-clipboard";
+import { CommandPaletteHost } from "@/features/editor/components/command-palette-host";
 import { useI18n } from "@/lib/i18n";
 
 interface EditorProps {
@@ -597,6 +598,8 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           if (!demo && name.trim()) mutate({ name: name.trim() });
         }}
       />
+      {/* Ctrl+K: la finestra vera arriva a richiesta (voce 1b). */}
+      <CommandPaletteHost editor={editor} onChangeActiveTool={onChangeActiveTool} />
       <div className="absolute top-[104px] flex h-[calc(100dvh-104px)] w-full min-w-0 overflow-hidden lg:top-[68px] lg:h-[calc(100dvh-68px)] [@media(max-height:500px)]:top-[56px] [@media(max-height:500px)]:h-[calc(100dvh-56px)]">
         <Sidebar
           activeTool={activeTool}

@@ -555,7 +555,17 @@ if (!existsSync(manifestPath)) {
     // e' ottimizzare la cosa sbagliata. Il tetto oggi e' comunque sceso di 3 KB
     // (era 1 399 200 stamattina): il bilancio della giornata resta negativo, ed
     // e' quello che conta.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_396_200, " B");
+    // 29/7, terzo movimento della giornata e SCENDE ancora. Ctrl+K (voce 1b)
+    // costava 477 B: invece del quinto scatto del tetto, e' stata estratta
+    // l'importazione SVG/PSD (`editor-import-bridge.ts`), che serve a chi
+    // importa e non a chi apre un progetto. Risultato misurato: 1 394 916 B,
+    // cioe' PIU' LEGGERO di prima della funzione nuova.
+    //
+    // E' la regola che vale la pena scrivere: una funzione nuova si paga
+    // estraendo qualcosa di equivalente, non alzando il numero. Il tetto scende
+    // con la misura, altrimenti lo spazio guadagnato lo riempie in silenzio la
+    // prossima cosa.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_395_100, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

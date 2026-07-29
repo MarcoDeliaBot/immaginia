@@ -94,7 +94,7 @@ import {
   type AlignDir,
 } from "@/features/editor/utils/align-distribute";
 import { createExportBridge } from "@/features/editor/utils/editor-export-bridge";
-import { createLayerImporters } from "@/features/editor/utils/editor-layer-importers";
+import { createImportBridge } from "@/features/editor/utils/editor-import-bridge";
 import { createAllFrameTools } from "@/features/editor/utils/editor-frames";
 import { createShapeImageTools } from "@/features/editor/utils/editor-shape-image";
 import { createDecomposeTools } from "@/features/editor/utils/editor-decompose";
@@ -368,7 +368,7 @@ const buildEditor = ({
     .find((object) => object.name === "clip");
   };
 
-  const { importSvgAsLayers, importPsdAsLayers } = createLayerImporters({
+  const { importSvgAsLayers, importPsdAsLayers } = createImportBridge({
     canvas,
     getWorkspace,
     save,
