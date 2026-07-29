@@ -1995,4 +1995,8 @@ export const es: Record<TranslationKey, string> = {
   "magicLayers.tolerance": "Tolerancia",
   "animate.exportGif": "Descargar el GIF animado",
   "animate.gifDone": "GIF listo: {n} fotogramas, {mb} MB",
+  "account.avatarUploadFailed": "No se ha podido subir la foto. Inténtalo de nuevo en un momento.",
+  "brand.addKit": "Añadir una marca",
+  "brand.untitled": "Marca sin nombre",
+  "brand.saveError": "No se ha podido guardar. Inténtalo de nuevo en un momento.",
 };

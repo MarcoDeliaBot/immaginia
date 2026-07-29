@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.30-55 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.30-56 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -90,15 +90,15 @@ pagina pubblica.
 
 Fatti il 30/7 e da NON riproporre: il Controllo qualita' che CORREGGE (margini
 e risoluzione; testo, colori e brand restano esclusi di proposito), i Livelli
-Magici in cui indichi l'oggetto col dito, e l'export animato in GIF (LZW e 256
-colori scritti nel repo, zero dipendenze).
+Magici in cui indichi l'oggetto col dito, l'export animato in GIF (LZW e 256
+colori scritti nel repo, zero dipendenze), il MULTI-BRAND (piu' kit a testa,
+migrazione v26), l'AVATAR fuori dal database (D4) e la CI in job PARALLELI.
 
 Cosa manca DAVVERO (riverificato il 30/7 contro il repository — la versione
 precedente di questa riga era gia' vecchia di due release, e prometteva le
 sezioni nell'elenco progetti che erano state consegnate il giorno dopo):
-piu' di un Brand Kit per persona, avatar fuori dal database, modifica simultanea
-in tempo reale, blog scrivibile dal pannello e sidebar dell'admin, controlli
-automatici in parallelo, calibrazione MUSA V2, moderazione collegata
+i template filtrati «per il tuo brand» (i kit multipli ci sono, il filtro no),
+modifica simultanea in tempo reale, blog scrivibile dal pannello e sidebar dell'admin, calibrazione MUSA V2, moderazione collegata
 all'antifrode, rate-limit distribuito, editoriale completo e arabo/RTL/CJK,
 voto sulla roadmap, SDK plugin, workflow n8n esportabili.
 

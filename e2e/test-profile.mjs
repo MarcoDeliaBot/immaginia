@@ -65,15 +65,48 @@ check(opts.includes("Piccola azienda") && opts.includes("Studente/Studentessa") 
 await page.fill('[data-testid="profile-first"]', "Marco");
 await page.fill('[data-testid="profile-last"]', "D'Elia");
 await page.selectOption('[data-testid="profile-usage"]', "small-business");
-await page.setInputFiles('[data-testid="avatar-input"]', "/tmp/test-avatar.png");
-await page.waitForTimeout(800);
-
-// l'avatar in pagina ora è un'immagine dataURL (resize fatto)
-const avatarShown = await page.evaluate(() => {
-  const img = document.querySelector('[data-testid="avatar-button"] img');
-  return img?.getAttribute("src")?.startsWith("data:image/jpeg") ?? false;
+// ── L'AVATAR SI CARICA, NON SI INCOLLA (aggiornata il 30/7, voce D4) ────────
+// Questa prova pretendeva un'anteprima `data:image/jpeg`, ed era giusta: fino a
+// ieri il ritaglio finiva nel database come data URL. Adesso passa da
+// `/api/upload` e nel database va solo l'indirizzo — 15-25 kB letti a ogni
+// accesso in meno, e la causa dell'incidente 494 del 22/7 togliera di mezzo.
+// Il caricamento si intercetta: la prova non ha uno storage vero.
+let caricamenti = 0;
+let tipoCaricato = null;
+await page.route("**/api/upload", async (r) => {
+  caricamenti += 1;
+  // Si guarda COSA e' stato spedito: un `multipart` che non contiene un JPEG
+  // vorrebbe dire che il ritaglio non e' avvenuto.
+  tipoCaricato = /image\/jpeg/.test(r.request().postData() ?? "") ? "image/jpeg" : "?";
+  return r.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ url: "/api/files/uploads/u1/1234-abcd.jpg", key: "uploads/u1/1234-abcd.jpg" }),
+  });
 });
-check(avatarShown, "avatar caricato e ridimensionato (anteprima dataURL jpeg)");
+await page.setInputFiles('[data-testid="avatar-input"]', "/tmp/test-avatar.png");
+await page.waitForFunction(
+  () => {
+    const img = document.querySelector('[data-testid="avatar-button"] img');
+    return (img?.getAttribute("src") ?? "").startsWith("/api/files/");
+  },
+  null,
+  { timeout: 15000 },
+).catch(() => {});
+
+const avatarSrc = await page.evaluate(
+  () => document.querySelector('[data-testid="avatar-button"] img')?.getAttribute("src") ?? "",
+);
+check(caricamenti === 1, `il ritaglio viene CARICATO, una volta sola (${caricamenti})`);
+check(tipoCaricato === "image/jpeg", `e quello che si carica e' il ritaglio JPEG (${tipoCaricato})`);
+check(
+  avatarSrc.startsWith("/api/files/"),
+  `l'anteprima e' un indirizzo, non un'immagine incollata (${avatarSrc.slice(0, 40)})`,
+);
+check(
+  !avatarSrc.startsWith("data:"),
+  "e NON e' un data URL: e' la voce D4, ed e' la causa dell'incidente 494",
+);
 
 // 4) salva → PATCH con payload giusto
 await page.click('[data-testid="profile-save"]');
@@ -83,8 +116,22 @@ check(patchCalls.length === 1, "una PATCH /api/users/me");
 const body = patchCalls[0] ?? {};
 check(body.name === "Marco D'Elia", `nome completo nel payload ("${body.name}")`);
 check(body.usage === "small-business", `uso nel payload ("${body.usage}")`);
-check(typeof body.image === "string" && body.image.startsWith("data:image/jpeg;base64,"), "avatar dataURL jpeg nel payload");
-check((body.image?.length ?? 0) < 160000, `avatar sotto il limite (${Math.round((body.image?.length ?? 0)/1024)}KB)`);
+// IL CONTROLLO CHE VALE LA VOCE D4: nel payload va un INDIRIZZO, e non un'
+// immagine. Prima qui si pretendeva un data URL da decine di kilobyte, e quel
+// campo viene letto a ogni accesso — piu' l'incidente 494 del 22/7, quando
+// finiva anche nel token e quindi nei cookie.
+check(
+  typeof body.image === "string" && body.image.startsWith("/api/files/"),
+  `nel payload va l'indirizzo dell'avatar ("${String(body.image).slice(0, 40)}")`,
+);
+check(
+  !String(body.image).startsWith("data:"),
+  "e NON un data URL: e' esattamente cio' che la voce D4 doveva togliere",
+);
+check(
+  (body.image?.length ?? 0) < 512,
+  `l'avatar nel database sta in poche decine di byte (${body.image?.length} caratteri)`,
+);
 
 // 5) toast di conferma + (best effort) refresh sessione richiesto
 const toastTxt = await page.textContent("body");

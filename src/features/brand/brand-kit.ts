@@ -144,3 +144,50 @@ export const daRiga = (riga: Record<string, unknown> | null | undefined): BrandK
     sito: riga.contactSite,
   });
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PIÙ DI UN KIT A TESTA (30/7 — voce «multi-brand» della coda)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Quanti kit può avere una persona.
+ *
+ * Un tetto serve, e questo è alto abbastanza da non dare fastidio a nessuno:
+ * chi lavora su marchi diversi ne ha tre o quattro, non venti. Senza limite,
+ * l'elenco diventa un modo per riempire la tabella.
+ */
+export const MAX_KIT = 12;
+
+/**
+ * Quale kit vince quando l'editor chiede «i colori del brand».
+ *
+ * ── PERCHÉ NON BASTA «IL PRIMO» ──
+ * Con più kit, prendere il primo che torna dal database vuol dire prendere
+ * quello che Postgres restituisce per primo — cioè uno a caso, che cambia. I
+ * colori del selettore cambierebbero da soli fra una sessione e l'altra, e
+ * nessuno capirebbe perché.
+ *
+ * L'ordine è dichiarato: il kit marcato **attivo**; se nessuno lo è (può
+ * succedere solo cancellando l'attivo), il più recente; se non c'è nemmeno una
+ * data, il primo. Torna `null` su un elenco vuoto — «non lo so» è una risposta.
+ */
+export const scegliAttivo = <T extends Record<string, unknown>>(
+  righe: T[] | null | undefined,
+): T | null => {
+  if (!Array.isArray(righe) || !righe.length) return null;
+  const marcato = righe.find((r) => r?.attivo === true);
+  if (marcato) return marcato;
+  const conData = righe
+    .filter((r) => r?.updatedAt)
+    .sort((a, b) => +new Date(String(b.updatedAt)) - +new Date(String(a.updatedAt)));
+  return conData[0] ?? righe[0];
+};
+
+/**
+ * Si può aggiungerne un altro?
+ *
+ * Separata perché la risposta va data **prima** di aprire un modulo: far
+ * riempire un kit e poi rifiutarlo al salvataggio è il modo più fastidioso di
+ * comunicare un limite.
+ */
+export const puoAggiungere = (quanti: number): boolean => quanti < MAX_KIT;

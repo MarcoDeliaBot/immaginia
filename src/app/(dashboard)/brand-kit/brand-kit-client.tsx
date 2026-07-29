@@ -23,6 +23,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Loader2, Palette, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,15 +35,35 @@ import {
   completezza,
   kitVuoto,
   normalizzaColore,
+  puoAggiungere,
   type BrandKit,
 } from "@/features/brand/brand-kit";
-import { useBrandKit, useSaveBrandKit } from "@/features/brand/api/use-brand-kit";
+import {
+  useBrandKit,
+  useBrandKitList,
+  useSaveBrandKit,
+} from "@/features/brand/api/use-brand-kit";
+import { CHIAVE_BRAND_KIT } from "@/features/brand/api/brand-query";
+import { cn } from "@/lib/utils";
 import { ThumbImg } from "../thumb-img";
+
+// ── PIÙ DI UN BRAND (30/7) ──
+// Chi lavora su marchi diversi ne vuole uno per cliente. Il selettore sta in
+// cima e NON compare quando il kit è uno solo: chi ha un brand solo non deve
+// imparare un concetto che non gli serve — è la stessa regola per cui il menu
+// dei livelli chiama «Soggetto» l'oggetto quando è uno.
+const cambia = async (url: string, metodo = "POST") => {
+  const r = await fetch(url, { method: metodo });
+  return r.ok;
+};
 
 export const BrandKitClient = () => {
   const { t } = useI18n();
   const { data, isLoading } = useBrandKit();
+  const { data: elenco } = useBrandKitList();
   const salva = useSaveBrandKit();
+  const queryClient = useQueryClient();
+  const [inCorso, setInCorso] = useState(false);
 
   const [bozza, setBozza] = useState<BrandKit | null>(null);
   const [nuovoColore, setNuovoColore] = useState("");
@@ -126,6 +147,61 @@ export const BrandKitClient = () => {
           {t("brand.subtitle")}
         </p>
       </header>
+
+      {/* Il selettore compare da DUE kit in su, più il pulsante per crearne uno.
+          Con un brand solo la pagina resta identica a com'era. */}
+      <div data-testid="brand-switcher" className="flex flex-wrap items-center gap-2">
+        {(elenco ?? []).length > 1 &&
+          (elenco ?? []).map((k) => (
+            <button
+              key={k.id}
+              type="button"
+              data-testid={`brand-tab-${k.id}`}
+              data-attivo={k.attivo ? "1" : "0"}
+              disabled={inCorso}
+              onClick={async () => {
+                setInCorso(true);
+                const fatto = await cambia(`/api/brand/attivo/${k.id}`);
+                setInCorso(false);
+                if (!fatto) return toast.error(t("brand.saveError"));
+                // La bozza si azzera: altrimenti il modulo continuerebbe a
+                // mostrare i campi del brand precedente sopra i dati del nuovo.
+                setBozza(null);
+                void queryClient.invalidateQueries({ queryKey: CHIAVE_BRAND_KIT });
+              }}
+              className={cn(
+                "flex items-center gap-2 rounded-full border px-4 py-2 text-[14px] font-medium transition",
+                k.attivo
+                  ? "border-violet-300 bg-violet-50 text-violet-800"
+                  : "border-slate-200 text-slate-600 hover:bg-slate-50",
+              )}
+            >
+              <span
+                className="size-3 rounded-full border"
+                style={{ background: k.colori?.[0] ?? "#e2e8f0" }}
+              />
+              {k.nome || t("brand.untitled")}
+            </button>
+          ))}
+        {puoAggiungere((elenco ?? []).length) && (
+          <button
+            type="button"
+            data-testid="brand-new"
+            disabled={inCorso}
+            onClick={async () => {
+              setInCorso(true);
+              const fatto = await cambia("/api/brand/nuovo");
+              setInCorso(false);
+              if (!fatto) return toast.error(t("brand.saveError"));
+              setBozza(null);
+              void queryClient.invalidateQueries({ queryKey: CHIAVE_BRAND_KIT });
+            }}
+            className="flex items-center gap-1.5 rounded-full border border-dashed border-slate-300 px-4 py-2 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
+          >
+            <Plus className="size-4" /> {t("brand.addKit")}
+          </button>
+        )}
+      </div>
 
       {/* L'invito iniziale: chi arriva a kit vuoto non deve dedurre da dove si
           comincia. Sparisce al primo dato inserito. */}

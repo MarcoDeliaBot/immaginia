@@ -1995,4 +1995,8 @@ export const nl: Record<TranslationKey, string> = {
   "magicLayers.tolerance": "Tolerantie",
   "animate.exportGif": "Geanimeerde GIF downloaden",
   "animate.gifDone": "GIF klaar: {n} frames, {mb} MB",
+  "account.avatarUploadFailed": "De foto kon niet worden geüpload. Probeer het straks opnieuw.",
+  "brand.addKit": "Merk toevoegen",
+  "brand.untitled": "Merk zonder naam",
+  "brand.saveError": "Opslaan is niet gelukt. Probeer het straks opnieuw.",
 };

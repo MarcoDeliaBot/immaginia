@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-55</title>
+  <title>Immaginia · Stato 2026.07.30-56</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,7 +34,7 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-55 · aggiornata 30 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.30-56 · aggiornata 30 luglio 2026</p>
     <h1>Il ramo era rosso, e il blog non aveva una porta</h1>
     <p class="lead">Nessuna funzione nuova mia: <b>un ramo rotto da cinque commit</b> senza che nessuno lo sapesse, una <b>superficie pubblica irraggiungibile</b>, e una prova che diceva di confrontare le misure col prodotto e non le confrontava. Più la richiesta di Marco sull&apos;<b>ultimo accesso</b> degli utenti, chiusa. E due controlli nuovi che si <b>derivano dai file</b> invece di essere frasi scritte a mano una release per volta — perché è la terza volta che le frasi scritte a mano arrivano tardi.</p>
   </header>
@@ -312,13 +312,14 @@
 <p class="note"><b>Le prime tre voci sono state chiuse il 30/7 (rel. 55)</b>, su richiesta di Marco: il <b>pulsante che corregge</b> nel Controllo qualità (margini e risoluzione; testo, colori e brand restano esclusi di proposito, ed è una prova a fissarlo), <b>indicare l&apos;oggetto col dito</b> nei Livelli Magici — il caso del paesaggio, dove BiRefNet non produce nessuna matte — e l&apos;<b>export animato in GIF</b>, con codificatore LZW scritto da zero e una prova che <b>rilegge</b> il file invece di fidarsi. Sono cancellate da qui: la data di chiusura sta nella release.</p>
   <div class="card">
     <ol class="queue">
+      <li><b>Template filtrati «per il tuo brand»</b>: da oggi si possono tenere piu' Brand Kit e scegliere quale e&apos; attivo (rel. 56); manca l&apos;altra meta&apos; — i template gia&apos; filtrati sul brand scelto, coi tuoi colori dentro.</li>
       
       
       
       <li><b>Il blog scrivibile dal pannello</b> e la <b>sidebar dell&apos;admin</b> (Marco, 29/7): ricerca fatta e decisioni prese, non costruiti. Un articolo è una riga <code>page_content</code> con chiave <code>blog:&lt;slug&gt;</code>, quindi <b>nessuna migrazione</b>; il pannello admin è a 1055 righe su un tetto di 1056, quindi prima si estrae e poi si aggiunge la barra laterale.</li>
-      <li><b>Controlli automatici in parallelo</b>: oggi le suite girano una dietro l&apos;altra e superano i venti minuti, quindi ogni correzione aspetta prima di poter essere pubblicata con sicurezza. Il tetto a 30 minuti è un cerotto, non la correzione.</li>
-      <li><b>Multi-brand</b>: oggi il Brand Kit è uno per persona. Più kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand».</li>
-      <li>Avatar fuori dal database (D4): oggi sono data URL nella colonna <code>image</code>, letti a ogni accesso.</li>
+      
+      
+      
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>
       <li>Collegamento dell’adapter Redis/VPS del rate-limit (codice già pronto).</li>

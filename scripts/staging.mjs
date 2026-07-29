@@ -1,4 +1,6 @@
 import { spawn, spawnSync } from "node:child_process";
+
+import { TUTTE_LE_SUITE } from "../e2e/suite-groups.mjs";
 import { setTimeout as delay } from "node:timers/promises";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -54,44 +56,17 @@ const env = {
   E2E_BASE_URL: BASE_URL,
 };
 
-const SUITES = [
-  "test:e2e:social",
-  // Prove recuperate (27/7): diciannove file che stavano in `e2e/` senza essere
-  // citati da nessuno script. Non erano rottami — dodici passavano al primo
-  // colpo — ma un test che non gira è copertura che tutti credono di avere.
-  // `scripts/check-e2e-orphans.mjs` impedisce che tornino a marcire.
-  "test:e2e:core",
-  "test:e2e:editor-color",
-  "test:e2e:smoke",
-  "test:e2e:product",
-  "test:e2e:a11y",
-  // Pagine-strumento (27/7): non basta che rispondano. Il test segue il
-  // pulsante fino dentro l'editor e guarda che il pannello richiesto sia
-  // davvero aperto — un link che porta a un editor vuoto risponderebbe 200.
-  "test:e2e:tool-pages",
-  // Creative Cockpit (27/7): la testata riprogettata. Verifica che il pulsante
-  // primario apra QUEL progetto, che i tre percorsi esistano, e il caso che
-  // rompe ogni testata «riprendi» — un utente che non ha ancora progetti.
-  "test:e2e:cockpit",
-  // Barra rapida sulle card (27/7): verifica che sia nascosta a riposo e
-  // visibile al passaggio del mouse — «le azioni importanti non emergono» non
-  // si risolve montando pulsanti invisibili — e che Modifica e Ridimensiona
-  // portino a due posti diversi.
-  "test:e2e:card-actions",
-  // Brand Kit (28/7, blocco 1c): oltre alla pagina, verifica il punto della
-  // funzione — che i colori salvati arrivino nel selettore dell'editor e che
-  // premerli cambi davvero il colore. Un Brand Kit che non si rilegge mentre
-  // si disegna e' un modulo, non uno strumento.
-  "test:e2e:brand-kit",
-  // Analytics per chi crea (28/7, blocco 1d): verifica le tre decisioni che
-  // distinguono un cruscotto da un pannello di vanita' — «non lo sappiamo» non
-  // diventa una pagina di zeri, i lavori mai aperti hanno un riquadro proprio
-  // SOPRA l'elenco, e senza impressioni il tasso non e' 0%.
-  "test:e2e:analytics-mie",
-  // Audit SEO sul build vero: titoli e descrizioni entro le soglie in cui
-  // Google tronca, canonical coerenti, og:image presenti, un solo H1 (25/7).
-  "test:seo",
-];
+// ── L'ELENCO NON STA PIU' QUI (30/7) ────────────────────────────────────────
+// Stava scritto in due posti: qui e dentro il workflow della CI. Finche' erano
+// due liste sequenziali identiche il rischio era sopportabile; spezzando la CI
+// in job paralleli diventerebbe una macchina per perdere pezzi — una suite
+// aggiunta in una sola delle due copie **non fallisce, sparisce**.
+//
+// Adesso l'unica definizione e' `e2e/suite-groups.mjs`. Lo staging le esegue
+// tutte in fila come ha sempre fatto: qui serve la corsa completa su una
+// macchina sola, non la velocita'. `scripts/check-suite-groups.mjs` verifica che
+// i gruppi coprano tutte le suite e che ognuno sia nella matrice della CI.
+const SUITES = TUTTE_LE_SUITE;
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 

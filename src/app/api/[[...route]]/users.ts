@@ -14,6 +14,7 @@ import {
   verifyResetToken,
 } from "@/lib/reset-token";
 import { createVerifyToken, verifyVerifyToken } from "@/lib/verify-token";
+import { controllaAvatar, valoreAvatar } from "@/lib/avatar-source";
 import {
   consumeRateLimit,
   getClientIp,
@@ -411,6 +412,20 @@ const meApp = new Hono()
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const v = c.req.valid("json");
 
+      // ── L'AVATAR SI RIFIUTA PRIMA DI TOCCARE IL DATABASE (30/7, voce D4) ──
+      // Non e' una convalida di forma: e' il cancello che impedisce a
+      // un'immagine intera di rientrare nella colonna `image`. Il motivo viaggia
+      // nella risposta perche' «non valido» non dice a nessuno cosa cambiare.
+      if (v.image !== undefined) {
+        const esito = controllaAvatar(v.image);
+        if (!esito.ok) {
+          return c.json(
+            { error: "avatar-invalido", motivo: esito.motivo, lunghezza: esito.lunghezza },
+            400,
+          );
+        }
+      }
+
       // handle: formato + riservati + UNICITÀ (case-insensitive) prima di salvare
       let handleNorm: string | null | undefined;
       if (v.handle !== undefined) {
@@ -444,7 +459,13 @@ const meApp = new Hono()
         // campi su schema (drizzle)
         const patch: Record<string, unknown> = {};
         if (v.name !== undefined) patch.name = v.name.trim();
-        if (v.image !== undefined) patch.image = v.image || null;
+        // ── L'AVATAR E' UN INDIRIZZO, NON UN'IMMAGINE (30/7, voce D4) ──
+        // Il controllo sta in `lib/avatar-source.ts`, col perche' per esteso: un
+        // data URL qui dentro e' l'incidente 494 del 22/7 (cookie oltre il
+        // limite degli header, sito a 494 per quell'utente) e la voce D4
+        // dell'audit sul traffico. Chi carica passa da `/api/upload` e salva
+        // l'indirizzo che quello restituisce.
+        if (v.image !== undefined) patch.image = valoreAvatar(v.image);
         if (Object.keys(patch).length)
           await db.update(users).set(patch).where(eq(users.id, id));
 

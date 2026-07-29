@@ -28,6 +28,14 @@ const check = (condition, message) => {
   if (!condition) failures.push(message);
 };
 
+// ── DOVE SI GUARDA CHE UNA SUITE GIRI (30/7) ────────────────────────────────
+// Questi controlli cercavano `npm run test:e2e:...` dentro il workflow. Dal 30/7
+// il workflow non nomina piu' le suite: nomina i GRUPPI, e l'elenco vive in
+// `e2e/suite-groups.mjs` — unica definizione letta sia dalla CI sia dallo
+// staging. Puntarli li' li rende anche piu' forti: seguono i gruppi ovunque
+// vadano, invece di dipendere da come e' scritto il file della CI.
+const gruppiSuite = read("e2e/suite-groups.mjs");
+
 const version = roadmap.match(/roadmap `([^`]+)`/)?.[1];
 check(Boolean(version), "ROADMAP.md espone una versione canonica");
 
@@ -333,13 +341,13 @@ check(
 check(
   read("src/app/sitemap.ts").includes("/video") &&
     existsSync(resolve(root, "src/app/video/layout.tsx")) &&
-    read(".github/workflows/quality.yml").includes("npm run test:seo"),
+    gruppiSuite.includes("test:seo"),
   "lo Studio Video è in sitemap, ha i suoi metadati, e l'audit SEO gira in CI",
 );
 check(
   existsSync(resolve(root, "e2e/test-tool-pages.mjs")) &&
     read("package.json").includes("e2e/test-tool-pages.mjs") &&
-    read("scripts/staging.mjs").includes("test:e2e:tool-pages") &&
+    gruppiSuite.includes("test:e2e:tool-pages") &&
     ["/collage", "/diagrammi", "/sottotitoli"].every((path) =>
       read("src/app/sitemap.ts").includes(path),
     ) &&
@@ -412,8 +420,8 @@ check(
 check(
   existsSync(resolve(root, "e2e/test-cockpit.mjs")) &&
     read("package.json").includes("e2e/test-cockpit.mjs") &&
-    read("scripts/staging.mjs").includes("test:e2e:cockpit") &&
-    read(".github/workflows/quality.yml").includes("npm run test:e2e:cockpit") &&
+    gruppiSuite.includes("test:e2e:cockpit") &&
+    gruppiSuite.includes("test:e2e:cockpit") &&
     existsSync(resolve(root, "tests/cockpit.test.ts")),
   "il Cockpit ha la sua prova in browser, in CI e in staging",
 );
@@ -499,8 +507,8 @@ check(
   existsSync(resolve(root, "src/app/(dashboard)/card-quick-actions.tsx")) &&
     existsSync(resolve(root, "e2e/test-card-actions.mjs")) &&
     read("package.json").includes("e2e/test-card-actions.mjs") &&
-    read("scripts/staging.mjs").includes("test:e2e:card-actions") &&
-    read(".github/workflows/quality.yml").includes("npm run test:e2e:card-actions"),
+    gruppiSuite.includes("test:e2e:card-actions") &&
+    gruppiSuite.includes("test:e2e:card-actions"),
   "la barra rapida ha la sua prova in browser, in CI e in staging",
 );
 // La misura è la parte che conta: «esiste» e «è visibile» erano verdi mentre la
@@ -1420,6 +1428,58 @@ check(
 check(
   seoAudit.includes('GATE ? "http://localhost:3000"'),
   "col cancello acceso l'audit SEO non ripiega sul sito live",
+);
+
+// ── Release 56 (30/7) — multi-brand, avatar fuori dal DB, CI parallela ──────
+check(
+  read("src/lib/server/admin-migrations.ts").includes("brand_kit.multi") &&
+    read("src/features/brand/brand-kit.ts").includes("scegliAttivo") &&
+    read("src/app/(dashboard)/brand-kit/brand-kit-client.tsx").includes(
+      'data-testid="brand-switcher"',
+    ),
+  "il multi-brand ha migrazione, regola dell'attivo e selettore nel pannello",
+);
+// La regola dell'attivo e' la decisione di prodotto della voce: con piu' kit,
+// «il primo che torna dal database» vuol dire «uno a caso, che cambia».
+check(
+  read("tests/brand-multi.test.ts").includes("l'attivo vince anche sul piu' recente"),
+  "quale kit vince ha una prova, e non e' l'ordine del database",
+);
+// Si guarda che il pannello USI `toBlob` e chiami `/api/upload`, non che la
+// parola `toDataURL` sia sparita dal file: la prima versione di questo controllo
+// cercava proprio quella, e pescava il commento che spiega perche' e' stata
+// tolta. E' la trappola scritta in CLAUDE.md, ed e' la TERZA volta che ci cado
+// scrivendo un controllo — vale la pena che resti annotata qui.
+const paginaAccount = read("src/app/(dashboard)/account/page.tsx");
+check(
+  read("src/lib/avatar-source.ts").includes("controllaAvatar") &&
+    read("src/app/api/[[...route]]/users.ts").includes("avatar-invalido") &&
+    paginaAccount.includes("cv.toBlob(") &&
+    paginaAccount.includes('fetch("/api/upload"'),
+  "l'avatar e' un indirizzo: rifiutato in API, e il pannello lo CARICA",
+);
+// I gruppi delle suite: qui si controlla che la fonte unica esista e che il
+// workflow non sia tornato a elencarle. Il resto lo fa `test:suite-groups`.
+check(
+  read("e2e/suite-groups.mjs").includes("GRUPPI_SUITE") &&
+    read("scripts/staging.mjs").includes("TUTTE_LE_SUITE") &&
+    read(".github/workflows/quality.yml").includes("run-suite-group.mjs") &&
+    !/npm run test:e2e:/.test(read(".github/workflows/quality.yml")),
+  "l'elenco delle suite e' in un posto solo, e la CI chiama i gruppi",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.30-56") &&
+    changelog.includes("2026.07.30-56") &&
+    continua.includes("2026.07.30-56") &&
+    publicPage.includes("piu' di un Brand Kit"),
+  "la release 56 e' registrata ovunque, roadmap pubblica compresa",
+);
+// Al contrario: le tre voci chiuse fuori dalle code.
+check(
+  !stato.includes("<b>Multi-brand</b>") &&
+    !stato.includes("Avatar fuori dal database (D4)") &&
+    !stato.includes("<b>Controlli automatici in parallelo</b>"),
+  "le tre voci chiuse dalla rel. 56 non sono piu' nella coda di STATO.html",
 );
 
 console.log(

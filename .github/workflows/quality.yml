@@ -15,38 +15,18 @@ concurrency:
 jobs:
   static-checks:
     runs-on: ubuntu-latest
-    # ── DA 15 A 30 (29/7, rel. 49) ──────────────────────────────────────────
-    # Il 29/7 la corsa e' stata ANNULLATA dal tetto — non fallita: tutte le
-    # suite fino a `test:e2e:smoke` erano verdi, e la mannaia e' scesa dentro
-    # `test:e2e:a11y`, al quattordicesimo minuto.
+    # ── I CONTROLLI STATICI, DA SOLI (30/7) ─────────────────────────────────
+    # Questo job faceva anche le dodici suite del browser, in fila: sedici
+    # minuti e mezzo prima di sapere se il ramo e' sano, con un tetto a 30
+    # minuti che la roadmap stessa chiamava «un cerotto». Le suite adesso stanno
+    # nei job `browser`, che girano in parallelo a questo.
     #
-    # Non e' una regressione di oggi: la corsa precedente non arrivava nemmeno
-    # li' perche' `smoke-upload-guard` la interrompeva prima. Il tetto copriva
-    # dodici suite quando ne coprivano meno, e da allora ne sono state aggiunte
-    # sei (tool-pages, cockpit, card-actions, brand-kit, analytics-mie, seo)
-    # senza che nessuno rimisurasse il budget. Corretto il difetto della prova,
-    # il tetto e' saltato fuori come blocco successivo.
-    #
-    # MISURATO A COSE FATTE, non stimato: la prima corsa intera ha impiegato
-    # **16 minuti e 28 secondi**. Avevo scritto «servono ~22 minuti» — sbagliato
-    # di cinque, e in eccesso: le ultime sei suite (a11y, tool-pages, cockpit,
-    # card-actions, brand-kit, analytics-mie, seo) costano **novanta secondi in
-    # tutto**, non i sei minuti che avevo supposto.
-    #
-    # Il che rende il difetto piu' interessante di come sembrava: il tetto dei 15
-    # non era largamente insufficiente, era mancato **per un minuto e mezzo**.
-    # Ecco perche' nessuno se n'e' accorto prima — fino a ieri ci stava dentro.
-    # Trenta lascia margine per una giornata lenta dei runner senza diventare
-    # una rete che non prende piu' niente.
-    #
-    # ⚠️ Alzare il tetto NON e' la soluzione giusta, e' quella onesta subito:
-    # un tetto piu' alto fa aspettare di piu' prima di sapere se il ramo e'
-    # sano. La correzione vera e' spezzare questo job in piu' job PARALLELI
-    # (le suite sono indipendenti e girano gia' contro lo stesso server): stesso
-    # numero di minuti fatturati, un terzo del tempo d'attesa. E' un lavoro che
-    # tocca anche `scripts/staging.mjs`, che riproduce quest'ordine, quindi va
-    # fatto insieme e con la sua verifica — resta in coda, scritto.
-    timeout-minutes: 30
+    # Qui resta `npm run check`: typecheck, lint, audit, unitari, coverage,
+    # resilienza, build e budget. Sui runner costa circa otto minuti, quindi
+    # quindici e' un margine vero senza essere una rete che non prende piu'
+    # niente — il difetto opposto, gia' pagato il 29/7 quando il tetto ha
+    # ANNULLATO una corsa che stava andando bene.
+    timeout-minutes: 15
     env:
       # Abilita window.__ed soltanto nel build E2E della CI, mai su Vercel.
       NEXT_PUBLIC_E2E: "true"
@@ -67,9 +47,58 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      # Typecheck, lint, audit, unitari, coverage, resilienza, build e budget.
+      # Nessuna suite del browser: quelle stanno nei job `browser`, in parallelo.
       - run: npm run check
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # LE SUITE DEL BROWSER, IN PARALLELO (30/7)
+  # ═══════════════════════════════════════════════════════════════════════════
+  #
+  # ── PERCHE' ──
+  # Erano dodici suite in fila dentro un solo job: sedici minuti e mezzo di
+  # attesa prima di sapere se il ramo e' sano, e il tetto a 30 minuti era un
+  # cerotto scritto come tale nella roadmap. Le suite sono indipendenti — ognuna
+  # monta il proprio server e mocka le API con `page.route` — quindi si possono
+  # dividere. Stessi minuti fatturati, un terzo del tempo d'attesa.
+  #
+  # ── I GRUPPI NON SONO SCRITTI QUI ──
+  # Stanno in `e2e/suite-groups.mjs`, che e' l'unica definizione: la legge anche
+  # `npm run staging`. Scriverli qui sarebbe la seconda copia dell'elenco, e una
+  # suite dimenticata in una delle due copie NON fallisce — sparisce. Il
+  # controllo `test:suite-groups` (dentro `npm run check`) verifica che i gruppi
+  # coprano tutte le suite e che ogni gruppo sia nella matrice qui sotto.
+  #
+  # ── PERCHE' OGNI JOB RICOSTRUISCE ──
+  # Passarsi `.next` come artefatto costerebbe caricamento piu' scaricamento su
+  # ogni job: su una cartella da centinaia di megabyte non e' piu' veloce di un
+  # build, e aggiunge un modo di fallire. Il build sta nella cache di npm e dura
+  # quattro minuti; il guadagno vero e' che le suite non aspettano piu' in fila.
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      # `fail-fast: false`: se cade il gruppo «social» voglio sapere lo stesso
+      # come sono andati gli altri tre. Fermarli tutti farebbe risparmiare
+      # minuti e costerebbe un secondo giro per scoprire il resto.
+      fail-fast: false
+      matrix:
+        gruppo: [social, core, editor, smoke]
+    env:
+      NEXT_PUBLIC_E2E: "true"
+      AUTH_SECRET: "immaginia-ci-e2e-only-not-for-production-2026"
+      AUTH_URL: "http://localhost:3000"
+      BASE_URL: "http://localhost:3000"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Product, social, accessibility and editor end-to-end
+      - name: "Suite del browser: ${{ matrix.gruppo }}"
         run: |
           npm run start > /tmp/immaginia-next.log 2>&1 &
           for attempt in {1..60}; do
@@ -79,22 +108,4 @@ jobs:
             sleep 1
           done
           curl --fail http://localhost:3000/gallery > /dev/null
-          npm run test:e2e:social
-          # Le diciannove prove recuperate (27/7): esistevano in `e2e/` ma non
-          # erano citate da nessuno script, quindi non le aveva mai eseguite
-          # nessuno — 156 controlli su like, follow, amicizie, profilo, lingue,
-          # moderazione, dock, account e ruoli che tutti credevano di avere.
-          npm run test:e2e:core
-          npm run test:e2e:editor-color
-          npm run test:e2e:smoke
-          npm run test:e2e:product
-          npm run test:e2e:a11y
-          npm run test:e2e:tool-pages
-          npm run test:e2e:cockpit
-          npm run test:e2e:card-actions
-          npm run test:e2e:brand-kit
-          npm run test:e2e:analytics-mie
-          # L'audit SEO girava solo in `npm run staging`, cioè solo su richiesta.
-          # È il controllo che ha trovato i canonical verso la home e gli H1
-          # mancanti il 25/7: qui dentro impedisce che tornino con un push.
-          npm run test:seo
+          node scripts/run-suite-group.mjs ${{ matrix.gruppo }}

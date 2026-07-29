@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-55). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-56). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,68 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-56: multi-brand, avatar, CI parallela
+
+**Marco: «fai anche i prossimi tre».**
+
+**1 · MULTI-BRAND.** Il kit era uno per persona PER COSTRUZIONE: `userId` era la
+chiave primaria. Non mancava il pulsante, mancava il posto dove mettere il
+secondo. La **v26** e' l'operazione piu' delicata di tutto il file delle
+migrazioni — se si applica a meta', la tabella resta senza chiave — quindi ogni
+passo guarda il catalogo di Postgres prima di agire: si aggiunge `id` riempito
+con lo `userId` (il kit di oggi resta lo STESSO oggetto, non un duplicato), si
+sposta la chiave solo se non e' gia' spostata, si aggiunge l'indice su `userId`.
+
+La decisione che conta e' `attivo`: con piu' kit, «i colori del brand» diventa
+una domanda ambigua e «il primo che torna dal database» significa «uno a caso,
+che cambia». Ordine dichiarato e provato: attivo → piu' recente → primo. E
+cancellando l'attivo, il piu' recente viene PROMOSSO.
+
+Chi ha un brand solo non si accorge di niente: il selettore compare da due kit
+in su, `GET` torna in `data` il kit attivo, `PUT` senza `id` salva quello.
+Controllo che non si vede ma serve: `PUT` con un `id` non tuo → **404**
+(`userId` viene dalla sessione, `id` no).
+
+**Confine dichiarato:** la voce diceva «piu' kit E i template filtrati per il tuo
+brand». I kit ci sono, **il filtro sui template no** e non e' cominciato.
+
+**2 · AVATAR FUORI DAL DATABASE (D4).** Era un data URL in `user.image`: 15-25 kB
+letti a ogni accesso. E il 22/7 questo ha gia' rotto il sito — l'incidente 494
+nasce da qui: immagine nel token, token nei cookie, cookie oltre il limite degli
+header, TUTTO il sito a 494 per quell'utente. Allora si tolse l'immagine dal
+token; la causa e' rimasta fino a oggi. Adesso il ritaglio passa da
+`/api/upload` e nel database va solo l'indirizzo. Nessuna migrazione di dati.
+
+Il rifiuto e' un rifiuto: niente ripiego sul data URL se il caricamento fallisce,
+altrimenti il problema tornerebbe SOLO quando lo storage ha un guasto, cioe'
+quando nessuno guarda.
+
+**Un difetto mio trovato dalla prova in dieci secondi:** la prima versione faceva
+`toDataURL()` + `fetch(dataUrl)`, e nel commento avevo scritto che «un data: non
+tocca la CSP». FALSO — `connect-src` non ammette `data:`. Adesso `toBlob`.
+Seconda volta in due giorni che la CSP mi smentisce un commento (la prima fu il
+`blob:` della GIF).
+
+**3 · CI IN JOB PARALLELI.** Dodici suite in fila: sedici minuti e mezzo. Adesso
+`static-checks` e quattro job `browser` insieme, circa meta' del tempo.
+
+Il pezzo che vale piu' della parallelizzazione e' quello che l'ha resa sicura:
+l'elenco delle suite stava scritto DUE VOLTE (workflow + `staging.mjs`), e
+spezzarlo in gruppi avrebbe trasformato la duplicazione in una macchina per
+perdere pezzi — **una suite che non sta in nessun gruppo non gira, e non girando
+non fallisce**. Stessa famiglia dei diciannove file del 27/7. Unica definizione:
+`e2e/suite-groups.mjs`, letta da staging e CI. `test:suite-groups` (dentro
+`npm run check`) verifica sei cose; controprova fatta togliendo `test:seo` da un
+gruppo: rosso, e lo nomina.
+
+Gruppi divisi per DURATA MISURATA, non alfabeticamente: il tempo della CI e'
+quello del gruppo piu' lento.
+
+`npm run check` EXIT=0, staging verde su dodici suite (che continua a eseguirle
+in fila: li' serve la corsa completa, non la velocita').
 
 ---
 

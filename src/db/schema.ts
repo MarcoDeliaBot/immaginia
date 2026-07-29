@@ -579,8 +579,15 @@ export const productEvents = pgTable("product_event", {
 // interrogano mai singolarmente, e una tabella figlia per otto stringhe
 // sarebbe una join in piu' a ogni apertura dell'editor.
 // ─────────────────────────────────────────────────────────────────────────────
+// ── PIÙ DI UN KIT A TESTA (v26, 30/7) ──
+// Nasceva con `userId` come chiave primaria: una riga per persona, per
+// costruzione. Adesso la chiave è `id` e `userId` è un campo di ricerca con il
+// suo indice; `attivo` dice quale vince quando l'editor chiede «i colori del
+// brand» — senza, con più kit la risposta sarebbe «uno a caso».
 export const brandKit = pgTable("brand_kit", {
-  userId: text("userId").primaryKey(),
+  id: text("id").primaryKey(),
+  userId: text("userId").notNull(),
+  attivo: boolean("attivo").notNull().default(false),
   name: text("name").notNull().default(""),
   logoUrl: text("logoUrl"),
   colors: text("colors").notNull().default("[]"),

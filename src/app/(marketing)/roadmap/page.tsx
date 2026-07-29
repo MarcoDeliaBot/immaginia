@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-55";
+const ROADMAP_VERSION = "2026.07.30-56";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-56
+  "Puoi avere piu' di un Brand Kit, uno per ogni marchio su cui lavori: scegli quale e' attivo e i suoi colori sono quelli che trovi nel selettore dell'editor. Con un brand solo la pagina resta identica a prima",
+  "La foto del profilo non sta piu' dentro il database ma nello spazio dei file: il tuo profilo, la galleria e la comunita' si aprono piu' leggeri. La tua foto attuale continua a funzionare e si aggiorna da sola la prima volta che la cambi",
+  "I controlli automatici girano in parallelo invece che in fila: una correzione arriva online in circa meta' del tempo",
   // Release 2026.07.30-55 — i primi tre della coda autonoma
   "Il Controllo qualita' adesso CORREGGE, non solo avvisa: rimette nel foglio gli elementi che ne uscivano e riporta le immagini ingrandite alla loro misura vera. Ctrl+K → «Correggi i problemi del foglio», e un solo annulla riporta tutto indietro",
   "Nei Livelli Magici puoi indicare TU l'oggetto da staccare: serve per le foto dove non c'e' un soggetto evidente — un paesaggio, il mare — dove prima la risposta era «non ho trovato niente». Lo sfondo dietro viene ricostruito",
@@ -315,11 +319,8 @@ const autonomous = [
   // consegnata — la matte si separa in più oggetti. Resta il caso che Marco
   // aveva segnalato, ed è un caso diverso: sul paesaggio il modello non trova
   // NIENTE, quindi non basta separare meglio, deve indicarlo la persona.
-  "Più di un Brand Kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand»",
   // Non si vede da fuori, ma decide quanto in fretta arriva tutto il resto.
-  "Controlli automatici in parallelo: oggi girano uno dietro l’altro e ci mettono più di venti minuti, quindi ogni correzione aspetta prima di poter essere pubblicata con sicurezza",
   // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
-  "Spostare le immagini del profilo in archivio: oggi vivono nel database e vengono lette a ogni accesso",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
@@ -364,8 +365,8 @@ const active = [
 const planned = [
 
   {
-    title: "Piu' di un Brand Kit",
-    text: "Oggi il kit e' uno per persona: logo, colori, caratteri e contatti. Chi lavora su marchi diversi ne vuole uno per cliente, e vuole vedere i template gia' filtrati \u00abper il tuo brand\u00bb. Il kit c'e' e si rilegge mentre disegni; quello che manca e' poterne tenere piu' d'uno.",
+    title: "Template filtrati \u00abper il tuo brand\u00bb",
+    text: "Da oggi puoi tenere piu' di un Brand Kit e scegliere quale e' attivo: i suoi colori sono quelli che trovi nel selettore dell'editor. Quello che ancora manca e' l'altra meta' della cosa \u2014 aprire i template e vederli gia' filtrati sul brand che hai scelto, coi tuoi colori e i tuoi caratteri dentro, invece di applicarli a mano ogni volta.",
   },
   {
     title: "App negli store (iOS/Android)",

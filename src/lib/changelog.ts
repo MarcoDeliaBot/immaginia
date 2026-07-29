@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-56",
+    date: "2026-07-30",
+    title: "Piu' di un brand, e foto del profilo piu' leggere",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Puoi avere piu' di un Brand Kit: uno per ogni marchio su cui lavori. In cima alla pagina Brand Kit scegli quale e' attivo, e i suoi colori sono quelli che trovi nel selettore dell'editor. Con un brand solo la pagina resta identica a prima.",
+      },
+      {
+        kind: "migliorato",
+        text: "La foto del profilo non viene piu' salvata dentro il database ma nello spazio dei file: le pagine che la mostrano — il tuo profilo, la galleria, la comunita' — si aprono piu' leggere. La tua foto attuale continua a funzionare, e si aggiorna da sola la prima volta che la cambi.",
+      },
+      {
+        kind: "migliorato",
+        text: "I nostri controlli automatici girano in parallelo invece che in fila: una correzione arriva online in circa meta' del tempo di prima.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-55",
     date: "2026-07-30",
     title: "Tre cose chieste da tempo",

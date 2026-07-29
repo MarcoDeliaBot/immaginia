@@ -58,6 +58,7 @@ export const MIGRATED_TABLES = [
   "brand_kit",
   "project.quality",
   "user.lastSeenAt",
+  "brand_kit.multi",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -664,5 +665,62 @@ export const runAdminMigrations = async (): Promise<void> => {
   await db.execute(sql`
     ALTER TABLE "user"
     ADD COLUMN IF NOT EXISTS "lastSeenAt" timestamp
+  `);
+
+  // ── v26 (30/7): PIÙ DI UN BRAND KIT A TESTA ──
+  // La tabella nasceva con `userId` come CHIAVE PRIMARIA: una riga per persona,
+  // per costruzione. Chi lavora su marchi diversi ne vuole uno per cliente, e la
+  // roadmap lo tiene in coda dal 28/7.
+  //
+  // ── PERCHÉ NON BASTA «AGGIUNGO UNA COLONNA» ──
+  // Va spostata la chiave primaria, ed è l'operazione più delicata di tutto
+  // questo file: se si applica a metà, la tabella resta senza chiave. Quindi:
+  // (1) si aggiunge `id` e lo si riempie **con lo userId** per le righe che ci
+  //     sono — così il kit di oggi resta lo stesso oggetto, non un duplicato;
+  // (2) si sposta la chiave solo se non è già stata spostata;
+  // (3) si aggiunge un indice su `userId`, che da chiave primaria diventa un
+  //     campo di ricerca — senza, elencare i kit di una persona sarebbe una
+  //     scansione della tabella.
+  //
+  // Ogni passo guarda il catalogo di Postgres prima di agire: rilanciare la
+  // migrazione dieci volte deve fare esattamente quello che fa la prima.
+  await db.execute(sql`
+    ALTER TABLE "brand_kit" ADD COLUMN IF NOT EXISTS "id" text
+  `);
+  await db.execute(sql`
+    UPDATE "brand_kit" SET "id" = "userId" WHERE "id" IS NULL
+  `);
+  // `attivo`: quale kit vince quando l'editor chiede «i colori del brand». Senza,
+  // con più kit la risposta sarebbe «uno a caso», che è peggio di non averli.
+  await db.execute(sql`
+    ALTER TABLE "brand_kit" ADD COLUMN IF NOT EXISTS "attivo" boolean NOT NULL DEFAULT false
+  `);
+  // Il kit che c'era diventa quello attivo: chi aveva un solo brand non deve
+  // accorgersi di niente.
+  await db.execute(sql`
+    UPDATE "brand_kit" b SET "attivo" = true
+    WHERE NOT EXISTS (
+      SELECT 1 FROM "brand_kit" x WHERE x."userId" = b."userId" AND x."attivo"
+    )
+  `);
+  await db.execute(sql`
+    DO $$
+    BEGIN
+      IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'brand_kit_pkey' AND conrelid = '"brand_kit"'::regclass
+      ) AND EXISTS (
+        SELECT 1 FROM pg_index i
+        JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+        WHERE i.indrelid = '"brand_kit"'::regclass AND i.indisprimary AND a.attname = 'userId'
+      ) THEN
+        ALTER TABLE "brand_kit" DROP CONSTRAINT "brand_kit_pkey";
+        ALTER TABLE "brand_kit" ALTER COLUMN "id" SET NOT NULL;
+        ALTER TABLE "brand_kit" ADD CONSTRAINT "brand_kit_pkey" PRIMARY KEY ("id");
+      END IF;
+    END $$;
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "brand_kit_user_idx" ON "brand_kit" ("userId")
   `);
 };

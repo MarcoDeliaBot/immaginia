@@ -23,7 +23,19 @@ export const useBrandKit = () =>
     // `normalizzaKit` non lancia mai: `null` diventa un kit vuoto, e la pagina
     // mostra il modulo da riempire invece di una schermata di guasto.
     queryFn: leggiBrandKit,
-    select: normalizzaKit,
+    select: (corpo) => normalizzaKit(corpo?.data),
+  });
+
+/**
+ * L'elenco dei kit (v26). Stessa chiave, stessa richiesta: nessuna lettura in
+ * piu' del database, solo una fetta diversa dello stesso corpo.
+ */
+export const useBrandKitList = () =>
+  useQuery({
+    queryKey: CHIAVE_BRAND_KIT,
+    staleTime: 10 * 60 * 1000,
+    queryFn: leggiBrandKit,
+    select: (corpo) => corpo?.kit ?? [],
   });
 
 export const useSaveBrandKit = () => {
@@ -41,6 +53,12 @@ export const useSaveBrandKit = () => {
       // riscritto o scartato, chi ha premuto «salva» lo vede subito.
       return normalizzaKit(corpo?.data);
     },
-    onSuccess: (kit) => queryClient.setQueryData(CHIAVE_BRAND_KIT, kit),
+    // Si INVALIDA invece di riscrivere la cache a mano: dal 30/7 il corpo
+    // contiene anche l'elenco dei kit, e scriverci dentro solo il kit attivo
+    // lascerebbe l'elenco fermo al nome vecchio — un pannello che mostra
+    // «Senza nome» dopo che l'hai appena rinominato.
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: CHIAVE_BRAND_KIT });
+    },
   });
 };

@@ -1,0 +1,59 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE SUITE DEL BROWSER, IN UN POSTO SOLO (30/7 — «CI in job paralleli»).
+//
+// ── PERCHÉ ESISTE QUESTO FILE ──
+// Fino a ieri l'elenco delle suite stava scritto **due volte**: dentro
+// `.github/workflows/quality.yml` e dentro `scripts/staging.mjs`. Finché erano
+// due liste sequenziali identiche il rischio era sopportabile; spezzando la CI
+// in job paralleli diventerebbe una macchina per perdere pezzi — basta
+// aggiungere una suite a una delle due e nessuno se ne accorge, perché una
+// suite che non gira non fallisce.
+//
+// Qui c'è **l'unica** definizione. `staging.mjs` la legge e le esegue tutte in
+// fila (come sempre); la CI legge i nomi dei gruppi e ne dà uno per job. E un
+// controllo automatico verifica che i gruppi coprano esattamente le suite che
+// esistono: vedi `scripts/check-suite-groups.mjs`.
+//
+// ── COME SONO STATI DIVISI I GRUPPI ──
+// Non a caso e non in ordine alfabetico: **per durata misurata**, dai tempi di
+// una corsa vera di `npm run staging`. `social`, `core`, `editor-color` e
+// `smoke` sono le quattro grosse e stanno in gruppi diversi; le piccole si
+// distribuiscono intorno per pareggiare. Il tempo della CI è quello del gruppo
+// più lento, quindi un gruppo sbilanciato annulla metà del guadagno.
+//
+// ── QUELLO CHE NON CAMBIA ──
+// Ogni job monta il proprio server sulla porta 3000: le suite non condividono
+// stato fra loro (mockano le API con `page.route`), quindi separarle è sicuro.
+// Ciò che NON si può separare è una suite in due: `e2e/run.mjs` gestisce già
+// il parallelismo interno e i ritentativi.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Un gruppo = un job della CI. Le suite dentro girano in fila. */
+export const GRUPPI_SUITE = {
+  // La più lunga da sola: trenta file, fra cui mobile-recovery (100 controlli).
+  social: ["test:e2e:social"],
+
+  // `core` sono le diciannove prove recuperate il 27/7 più i video; `product` e
+  // `a11y` sono corte e le stanno dietro senza allungare il gruppo.
+  core: ["test:e2e:core", "test:e2e:product", "test:e2e:a11y"],
+
+  // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
+  // un minuto). Con le due pagine che gli stanno vicine.
+  editor: ["test:e2e:editor-color", "test:e2e:tool-pages", "test:e2e:cockpit"],
+
+  // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
+  // del pannello e **l'audit SEO**, che vuole il build vero e sta bene in fondo.
+  smoke: [
+    "test:e2e:smoke",
+    "test:e2e:card-actions",
+    "test:e2e:brand-kit",
+    "test:e2e:analytics-mie",
+    "test:seo",
+  ],
+};
+
+/** Tutte le suite, nell'ordine di sempre: è quello che esegue lo staging. */
+export const TUTTE_LE_SUITE = Object.values(GRUPPI_SUITE).flat();
+
+/** I nomi dei gruppi, per la matrice della CI. */
+export const NOMI_GRUPPI = Object.keys(GRUPPI_SUITE);

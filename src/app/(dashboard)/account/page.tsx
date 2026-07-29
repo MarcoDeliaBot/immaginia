@@ -69,8 +69,32 @@ const countryName = (code: string, lang: string): string => {
   }
 };
 
-// resize client-side: l'avatar entra nel DB come dataURL piccolo (~20-40KB)
-const resizeAvatar = (file: File): Promise<string> =>
+// ── IL RITAGLIO SI CARICA, NON SI INCOLLA (30/7, voce D4) ───────────────────
+// Il ritaglio a 256×256 finiva nel database come data URL: 15-25 kB **letti a
+// ogni accesso** (sessione, profilo pubblico, galleria per ogni autore) e, il
+// 22/7, l'incidente 494 — l'immagine nel token, il token nei cookie, i cookie
+// oltre il limite degli header, il sito a 494 per quell'utente.
+//
+// Adesso il ritaglio passa da `/api/upload` (che pretende una sessione,
+// controlla il peso e dal 29/7 rifiuta gli SVG) e nel database va solo
+// l'indirizzo. La conversione avviene da sé: chi cambia la propria immagine
+// smette di avere un data URL, e chi non la cambia non perde niente.
+//
+// Il ritaglio resta a 256×256: e' la misura giusta per un avatar, e ridurlo qui
+// evita di spedire otto megabyte di foto per farne venti kilobyte.
+//
+// ── E TORNA UN BLOB, NON UN DATA URL ──
+// La prima versione faceva `toDataURL()` e poi `fetch(dataUrl)` per ottenere i
+// byte da caricare. Non funziona, e la prova nel browser l'ha smascherata
+// subito: la nostra Content-Security-Policy ha `connect-src 'self' https: wss:`
+// e **`data:` non c'e'** — quindi quel `fetch` viene bloccato, l'eccezione
+// finisce nel `catch` e l'utente vede un errore generico. E' la stessa trappola
+// del `blob:` incontrata il 30/7 sulla GIF: avevo perfino scritto in un commento
+// che «un data: non tocca la CSP», ed era falso.
+//
+// `toBlob` da' i byte direttamente: niente base64 (un terzo di memoria in meno),
+// niente rete, niente CSP di mezzo.
+const resizeAvatar = (file: File): Promise<Blob> =>
   new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file);
     const img = new Image();
@@ -86,7 +110,11 @@ const resizeAvatar = (file: File): Promise<string> =>
       if (!ctx) return reject(new Error("no ctx"));
       ctx.drawImage(img, sx, sy, side, side, 0, 0, S, S); // crop quadrato centrale
       URL.revokeObjectURL(url);
-      resolve(cv.toDataURL("image/jpeg", 0.85));
+      cv.toBlob(
+        (blob) => (blob ? resolve(blob) : reject(new Error("no blob"))),
+        "image/jpeg",
+        0.85,
+      );
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
@@ -109,8 +137,12 @@ const AccountPage = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [usage, setUsage] = useState("");
-  const [avatar, setAvatar] = useState<string>(""); // dataURL o URL esistente
+  // Dal 30/7 (voce D4) `avatar` e' SEMPRE un indirizzo: quello nuovo arriva da
+  // `/api/upload`, quello vecchio puo' ancora essere un data URL letto dal
+  // database — si vede, ma non se ne scrivono piu'.
+  const [avatar, setAvatar] = useState<string>("");
   const [avatarChanged, setAvatarChanged] = useState(false);
+  const [caricandoAvatar, setCaricandoAvatar] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -186,12 +218,27 @@ const AccountPage = () => {
 
   const onPickAvatar = async (f: File | undefined) => {
     if (!f) return;
+    setCaricandoAvatar(true);
     try {
-      const dataUrl = await resizeAvatar(f);
-      setAvatar(dataUrl);
+      const blob = await resizeAvatar(f);
+      const modulo = new FormData();
+      modulo.append("file", new File([blob], "avatar.jpg", { type: "image/jpeg" }));
+      const risposta = await fetch("/api/upload", { method: "POST", body: modulo });
+      const esito = await risposta.json().catch(() => null);
+      if (!risposta.ok || !esito?.url) {
+        // NIENTE RIPIEGO SUL DATA URL. Salvarlo «tanto per non far fallire il
+        // salvataggio» rimetterebbe il problema esattamente nei casi in cui lo
+        // storage ha un guasto, cioe' quando nessuno sta guardando. Meglio un
+        // errore che si vede.
+        toast.error(t("account.avatarUploadFailed"));
+        return;
+      }
+      setAvatar(esito.url);
       setAvatarChanged(true);
     } catch {
       toast.error(t("feedback.error"));
+    } finally {
+      setCaricandoAvatar(false);
     }
   };
 
@@ -297,8 +344,22 @@ const AccountPage = () => {
                 initial
               )}
             </span>
-            <span className="absolute inset-0 flex items-center justify-center rounded-full bg-black/45 opacity-0 transition group-hover:opacity-100">
-              <Camera className="size-7 text-white" />
+            {/* Mentre il ritaglio si carica si vede che sta succedendo qualcosa
+                (30/7): prima l'immagine compariva subito perche' era un data URL
+                gia' in memoria; adesso c'e' una richiesta di mezzo, e un
+                pulsante che non risponde per un secondo si legge come rotto. */}
+            <span
+              data-testid="avatar-busy"
+              className={cn(
+                "absolute inset-0 flex items-center justify-center rounded-full bg-black/45 transition",
+                caricandoAvatar ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+              )}
+            >
+              {caricandoAvatar ? (
+                <Loader2 className="size-7 animate-spin text-white" />
+              ) : (
+                <Camera className="size-7 text-white" />
+              )}
             </span>
             <input
               ref={fileRef}

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -162,6 +162,128 @@ essendoci un primo piano saliente. Lì serve che sia la persona a indicare
 l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
 il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
 foto.
+
+---
+
+## ✅ RELEASE 2026.07.30-56 — altri tre della coda: multi-brand, avatar, CI parallela
+
+**Marco: «fai anche i prossimi tre».** Erano le tre voci successive, e ognuna
+aveva un pezzo scomodo che valeva più del resto.
+
+### 1 · Multi-brand — e la chiave primaria che andava spostata
+
+Il Brand Kit era **uno per persona per costruzione**: `userId` era la CHIAVE
+PRIMARIA della tabella. Non «non c'era il pulsante»: non c'era il posto dove
+mettere il secondo.
+
+**La migrazione v26 è l'operazione più delicata di tutto il file**, perché se si
+applica a metà la tabella resta senza chiave. Quindi ogni passo guarda il
+catalogo di Postgres prima di agire: si aggiunge `id` e lo si riempie **con lo
+userId** delle righe che ci sono — così il kit di oggi resta lo stesso oggetto e
+non un duplicato — poi si sposta la chiave solo se non è già stata spostata, poi
+l'indice su `userId`, che da chiave primaria diventa un campo di ricerca.
+Rilanciarla dieci volte fa quello che fa la prima.
+
+**`attivo`, e perché è la decisione che conta.** Con più kit, «i colori del
+brand» nel selettore dell'editor diventa una domanda ambigua, e rispondere «il
+primo che torna dal database» vuol dire rispondere **uno a caso, che cambia**:
+i colori cambierebbero da soli fra una sessione e l'altra e nessuno capirebbe
+perché. L'ordine è dichiarato e provato: il kit marcato attivo → il più recente
+→ il primo. E cancellando l'attivo, il più recente viene **promosso**, invece di
+lasciare l'editor senza colori senza che nessuno l'abbia scelto.
+
+**Chi ha un brand solo non si accorge di niente:** il selettore compare da due
+kit in su, `GET /api/brand` continua a tornare in `data` il kit attivo, e `PUT`
+senza `id` salva quello. È la stessa regola dei Livelli Magici, dove con un
+oggetto solo il livello si chiama ancora «Soggetto».
+
+**Il controllo che non si vede ma serve:** `PUT` con un `id` che non è tuo
+risponde **404**. `userId` viene dalla sessione, ma `id` arriva dal corpo — senza
+quel confronto si riscriverebbe il brand di un'altra persona.
+
+**Confine dichiarato, non nascosto:** la voce di roadmap diceva «più kit **e i
+template filtrati "per il tuo brand"»**. I kit ci sono; **il filtro sui template
+no**, e non è cominciato. Resta in coda scritto così invece di sparire dentro una
+spunta.
+
+**Verifica:** unitari **7/7** sulla regola dell'attivo, compresi i casi che
+contano — l'attivo vince anche sul più recente (altrimenti modificare un kit lo
+renderebbe attivo per effetto collaterale) e una data illeggibile non fa sparire
+il kit.
+
+### 2 · L'avatar esce dal database (voce D4)
+
+L'immagine del profilo era un **data URL dentro `user.image`**: 15-25 kB che il
+base64 gonfia di un terzo, **letti a ogni accesso** — la sessione li porta, il
+profilo pubblico li porta, la galleria li porta per ogni autore mostrato.
+
+**E il 22 luglio questo ha già rotto il sito**, il che spiega perché non basta
+dire «è pesante»: l'incidente 494 nasce da qui. L'avatar finiva nel token JWT, il
+token viaggia nei **cookie a ogni richiesta**, il cookie sfondava il limite degli
+header di Vercel e **tutto il sito** rispondeva `494` per quell'utente, a ogni
+login. Allora si tolse l'immagine dal token. La causa — un'immagine intera in un
+campo di testo — è rimasta fino a oggi.
+
+Adesso il ritaglio a 256×256 passa da `/api/upload` (che pretende una sessione,
+controlla il peso e dal 29/7 rifiuta gli SVG) e nel database va **solo
+l'indirizzo**. Nessuna migrazione di dati: chi ha un data URL lo vede ancora, e
+si converte da sé la prima volta che cambia la propria immagine.
+
+**Il rifiuto è un rifiuto.** La tentazione era «se il caricamento non riesce,
+salva il data URL come prima»: sarebbe la scelta peggiore possibile, perché il
+problema tornerebbe **solo** quando lo storage ha un guasto, cioè quando nessuno
+sta guardando. Meglio un errore che si vede. E l'API rifiuta un `data:` con un
+motivo nominato, così il cancello vale anche per chi chiamasse l'endpoint a mano.
+
+**Un difetto mio, trovato dalla prova in dieci secondi.** La prima versione
+faceva `toDataURL()` e poi `fetch(dataUrl)` per ottenere i byte da caricare —
+e nel commento avevo perfino scritto che «un `data:` non tocca la CSP». **Falso:**
+`connect-src 'self' https: wss:` non ammette `data:`, quindi quel `fetch` viene
+bloccato. Adesso si usa `toBlob`, che dà i byte direttamente: niente base64,
+niente rete, niente CSP di mezzo. È la seconda volta in due giorni che la CSP mi
+smentisce un commento — la prima fu il `blob:` della GIF.
+
+**Verifica:** unitari **11/11**, e `test-profile` riscritta sulla regola nuova —
+prima pretendeva un data URL nel payload, ed era giusta *allora*. Adesso conta
+che nel payload vada **un indirizzo sotto i 512 caratteri**.
+
+### 3 · CI in job paralleli — e l'elenco che stava scritto due volte
+
+Dodici suite in fila dentro un job solo: **sedici minuti e mezzo** prima di
+sapere se il ramo è sano, con un tetto a 30 minuti che questa stessa roadmap
+chiamava «un cerotto». Adesso `static-checks` e **quattro job `browser`** girano
+insieme: stessi minuti fatturati, **circa metà del tempo d'attesa**.
+
+**Il pezzo che vale più della parallelizzazione** è quello che l'ha resa sicura.
+L'elenco delle suite stava scritto **due volte** — nel workflow e in
+`staging.mjs` — e spezzarlo in quattro gruppi avrebbe trasformato quella
+duplicazione in una macchina per perdere pezzi: **una suite che non sta in
+nessun gruppo non gira, e non girando non fallisce.** È la stessa famiglia dei
+diciannove file trovati il 27/7 in `e2e/` senza essere citati da nessuno script:
+156 controlli che tutti credevano di avere.
+
+Adesso l'unica definizione è **`e2e/suite-groups.mjs`**: la legge lo staging e la
+legge la CI (che nomina *gruppi*, non suite). E `test:suite-groups`, dentro
+`npm run check`, verifica **sei cose**: che ogni suite della corsa stia in un
+gruppo, che nessun gruppo nomini una suite inesistente, che nessuna stia in due
+gruppi, che ogni gruppo sia nella matrice, che il workflow non torni a elencare
+suite a mano, e che nessun gruppo sia vuoto. Controprova fatta: togliendo
+`test:seo` da un gruppo, il controllo diventa rosso **e la nomina**.
+
+I gruppi sono divisi **per durata misurata**, non alfabeticamente: le quattro
+suite grosse in quattro gruppi diversi, le piccole intorno a pareggiare. Un
+gruppo sbilanciato annullerebbe metà del guadagno, perché il tempo della CI è
+quello del gruppo più lento.
+
+`fail-fast: false`: se cade un gruppo voglio sapere lo stesso come sono andati
+gli altri tre.
+
+### Verifica
+
+`npm run check` **EXIT=0**, e adesso contiene anche `test:suite-groups`.
+Unitari, coerenza roadmap e budget verdi. `npm run staging` verde su tutte e
+dodici le suite — che continua a eseguirle **in fila**, perché lì serve la corsa
+completa su una macchina sola, non la velocità.
 
 ---
 
@@ -983,8 +1105,8 @@ costante controllata e la data accanto era testo libero che nessuno guardava.
 
 Aperti **e miei**: ~~il pulsante che corregge~~ ✅ rel. 55 · ~~2i, ultimo
 passo~~ ✅ rel. 55 · ~~export GIF~~ ✅ rel. 55 ·
-multi-brand e «Per il tuo brand» nei template · avatar fuori dal database (D4) ·
-**CI in job paralleli** (vedi sopra: il tetto a 30 minuti è un cerotto) ·
+~~multi-brand~~ ✅ rel. 56 (resta «Per il tuo brand» nei template) · ~~avatar fuori dal database (D4)~~ ✅ rel. 56 ·
+~~**CI in job paralleli**~~ ✅ rel. 56 (sedici minuti di attesa diventano otto) ·
 **blog scrivibile dal pannello** e **sidebar dell'admin** (ricerca fatta, in
 cima a questo file) · calibrazione MUSA V2 · moderazione collegata
 all'antifrode · adapter Redis del rate-limit · editoriale e RTL/CJK · voto sulla
@@ -1442,7 +1564,7 @@ pagina vuota insegna a diffidare di tutto il menu. Questa release è il «dietro
 
 | | Che cosa c'è |
 |---|---|
-| **Dove si tiene** | Tabella `brand_kit`, una riga per persona (migrazione **v24**). Il multi-brand resta possibile: `(userId, kitId)` sarebbe una migrazione, non una riscrittura |
+| **Dove si tiene** | Tabella `brand_kit` (migrazione **v24**). Era una riga per persona; dal 30/7 (**v26**) la chiave primaria è `id`, `userId` è un campo di ricerca e `attivo` dice quale kit vince. La previsione era giusta: **è stata una migrazione, non una riscrittura** |
 | **Che cosa contiene** | Nome, logo, fino a **otto** colori, carattere dei titoli e del testo, contatti (email, telefono, sito) |
 | **Dove si rilegge** | **Nel selettore colore dell'editor**, sopra i colori del progetto |
 | **Che cosa NON è** | Un sistema di identità visiva con regole, varianti e approvazioni. Quello serve a chi ha un ufficio marketing; qui c'è una persona che rifà lo stesso volantino ogni mese |
@@ -2609,7 +2731,7 @@ più nemmeno delle righe giuste.
 | ~~**2i**~~ ✅ | ✅ **CHIUSA il 30/7** (rel. 55), in tre passi tutti a costo zero byte: la **misura** (MobileSAM in ONNX pesa 25-40 MB contro i 395 kB dell'intero editor: fuori discussione) · la **separazione** delle macchie della matte in più livelli · e **indicare l'oggetto col dito**, che è il caso di Marco — sul paesaggio con l'isola BiRefNet non produce nessuna matte, quindi non c'era niente da separare meglio: doveva scegliere la persona. Due guardie dichiarate (sotto lo 0,3% è rumore, sopra il 90% si è toccato lo sfondo). Unitari 13/13, browser 11/11 sui **pixel** | — |
 | **2j** | **Il «+» da mobile**: nel demo, su schermo da telefono, sia «Nuovo» sia «Aggiungi pagina» sono presenti, visibili e raggiungibili col dito (verificato col controllo `elementFromPoint`, non col clic automatico). **Non riprodotto** nell'editor vero, che ha molti più pulsanti in testata e sotto `lg` li mette in una **striscia con `overflow-x-auto`** — lo stesso contenitore che tagliava i menu della barra flottante. I menu a tendina lì dentro sono portali e scappano al ritaglio, ma la striscia può comunque **portare il pulsante fuori vista**. Serve sapere da Marco cosa succede quando lo preme | **Serve un dettaglio da Marco** |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
-| ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
+| ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. ~~Resta fuori il **multi-brand**~~ ✅ **fatto il 30/7** (rel. 56, migrazione v26: chiave primaria spostata da `userId` a `id`, campo `attivo` per decidere quale kit vince). **Resta «Per il tuo brand» nei template**, e non è cominciato | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
 | ~~2~~ ✅ | ~~**Controllo qualità del progetto** con punteggio e correzione automatica~~ **motore fatto il 28/7** (rel. 42): apre il disegno e misura testo, contrasto WCAG sullo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel. ~~**Resta la correzione automatica**~~ ✅ **fatta il 30/7** (rel. 55), col confine dichiarato invece che scoperto provando: si correggono **margini** e **risoluzione** (geometrici e reversibili), NON testo, colori e brand — e c'è una prova che lo fissa, così se un giorno qualcuno li «correggesse» diventa rossa. Un solo passo di annulla per tutta la correzione | — |
 | ~~3~~ ✅ | ~~**Barra comandi Ctrl+K** che cerca **ed esegue**~~ **fatto il 29/7** (rel. 46): tredici comandi, zero chiavi di traduzione nuove (si riusano quelle dei pulsanti, così il comando si chiama qui come nella barra), tutto a caricamento differito. `smoke-command-palette` 7/7 | — |

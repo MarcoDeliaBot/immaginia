@@ -20,8 +20,10 @@ export const useBrandColors = (): string[] => {
     queryKey: CHIAVE_BRAND_KIT,
     queryFn: leggiBrandKit,
     staleTime: 10 * 60 * 1000,
-    select: (grezzo) =>
-      normalizzaTavolozza((grezzo as { colori?: unknown } | null)?.colori),
+    // `data` = il kit ATTIVO (v26): con piu' kit, i colori del selettore sono
+    // quelli del brand scelto, non di uno a caso.
+    select: (corpo) =>
+      normalizzaTavolozza((corpo?.data as { colori?: unknown } | null)?.colori),
   });
   return data ?? [];
 };
