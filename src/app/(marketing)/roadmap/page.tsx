@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-45";
+const ROADMAP_VERSION = "2026.07.29-46";
 const UPDATED_AT = "27 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
@@ -45,6 +45,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-46
+  "Ctrl+K apre l'elenco dei comandi e li ESEGUE: scrivi tre lettere, premi Invio, fatto — senza cercare il pulsante nei pannelli",
+  "Campagne: lo stesso disegno esce in quattro misure insieme (post quadrato, storia verticale, copertina, A4), e il tuo progetto torna esattamente com'era",
+  "Le foto dal telefono si caricano: il limite passa da 4 a 16 MB, e se qualcosa va storto ora te lo dice invece di non fare niente",
   // Release 2026.07.29-45
   "Da telefono i livelli si riordinano col dito: si trascinano dalla maniglia a puntini, e l'elenco resta scorrevole come prima",
   "«Specchia» ora c'è anche per i testi, non solo per foto e forme: serve per riflessi e scritte rovesciate",

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-45`, **il telefono e le prove che mentivano**: i livelli si trascinano col dito da una maniglia, «specchia» c'e' anche per i testi, l'editor si apre piu' leggero e il tetto SCENDE, e due sessioni possono lavorare insieme) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-46`, **il blocco 1b chiuso**: Ctrl+K che esegue, campagne multi-formato, e il caricamento delle foto che dice cosa succede) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,31 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.29-46 — il blocco 1b chiuso (Ctrl+K, campagne) e le foto del telefono
+
+**1b — Ctrl+K che ESEGUE.** Una ricerca dice dove si trova il comando; questa lo
+fa. Tredici comandi (annulla, testo, elementi, livelli, duplica, elimina,
+specchia, PNG/JPG/PDF, campagna). **Zero chiavi di traduzione nuove**: si
+riusano quelle dei pulsanti, così il comando si chiama qui come nella barra.
+Tutto a caricamento differito — e i 477 byte che restavano sono stati **pagati
+estraendo l'importazione SVG/PSD**, non alzando il tetto: 1 394 916 B, più
+leggero di prima della funzione nuova.
+
+**1b — campagne multi-formato.** Lo stesso disegno in post, storia, card e A4,
+scaricati insieme. La cosa che non può andare storta è il ritorno alla misura di
+partenza: sta in un `finally`, e il test lo verifica come controllo principale.
+
+**2d — caricare una foto.** «L'importazione non funziona» non era rotta:
+RIFIUTAVA in silenzio. Tre difetti: limite a 4 MB (una foto da telefono ne pesa
+3-12), **nessun gestore d'errore** (falliva e non succedeva niente) e limite
+nascosto. Ora 16 MB, messaggio col peso reale, controllo prima di spedire.
+
+### Verifica
+`smoke-command-palette` 7/7 · `smoke-campaign` 5/5 · `smoke-upload-guard` 4/4 ·
+`test-svg-import` 10/10 (l'estrazione non deve rompere chi paga il conto).
+
+---
 
 ## ✅ RELEASE 2026.07.29-45 — il telefono, gli export e le prove che mentivano
 
@@ -279,7 +304,7 @@ fallire perché un controllo di qualità non è andato a buon fine.**
 
 ### Che cosa resta del blocco 1b
 
-**Campagne multi-formato** e **Ctrl+K che esegue** non sono in questa release.
+**Campagne multi-formato** e **Ctrl+K che esegue** sono arrivati il 29/7 (release 46).
 
 ### Verifica
 
@@ -1507,7 +1532,7 @@ più nemmeno delle righe giuste.
 | **2f** | **Generare musica con l'AI**: chiesto da Marco, e **non è mai entrato in roadmap**. Esiste solo la musica di **sottofondo** nello Studio Video (carichi un audio, si mixa in export) e una riga in `docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna. Serve che Marco riporti le repository che aveva indicato | **Le repository le ha Marco** |
 | **2h** | **104 prove hanno `http://localhost:3000` scritto dentro** (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
 | **2g** | **Dimagrire il pacchetto iniziale dell'editor** (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
-| **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. Restano **campagne multi-formato** e **Ctrl+K che esegue** | Nessuno |
+| **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
 | 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |

@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-46",
+    date: "2026-07-29",
+    title: "Ctrl+K che esegue, campagne, e le foto dal telefono",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Ctrl+K apre l'elenco dei comandi e li esegue: scrivi tre lettere, premi Invio e la cosa e' fatta. Annulla, testo, elementi, livelli, duplica, specchia, i tre formati di scarico e la campagna.",
+      },
+      {
+        kind: "nuovo",
+        text: "Campagne multi-formato: lo stesso disegno esce in quattro misure insieme — post quadrato, storia verticale, copertina larga e A4 da stampare. Alla fine il tuo progetto torna esattamente com'era.",
+      },
+      {
+        kind: "corretto",
+        text: "Le foto scattate col telefono si caricano: il limite passa da 4 a 16 MB. E se il caricamento non riesce ora compare un messaggio, con il peso reale della foto, invece di non succedere niente.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-45",
     date: "2026-07-29",
     title: "Il telefono, gli export e le prove che mentivano",

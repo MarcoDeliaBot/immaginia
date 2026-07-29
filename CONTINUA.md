@@ -8,6 +8,32 @@
 
 ---
 
+## 29 luglio 2026 (sera) — RELEASE 2026.07.29-46: il blocco 1b e' chiuso
+
+· **Ctrl+K che esegue**: 13 comandi, ZERO chiavi di traduzione nuove (si riusano
+  quelle dei pulsanti). Prima versione: elenco e finestra montati sempre, +1465
+  byte per chi non lo usa. Rifatto: nel pacchetto iniziale resta solo l'ascolto
+  del tasto.
+· **I 477 byte residui sono stati PAGATI**, non condonati: estratta
+  l'importazione SVG/PSD a caricamento differito. Risultato 1 394 916 B, piu'
+  leggero di prima della funzione nuova. Tetto sceso a 1 395 100.
+· **Campagne multi-formato**: quattro file da un disegno. Il ripristino della
+  misura sta in un `finally` — se restasse in formato storia, l'utente si
+  ritroverebbe il lavoro deformato, cioe' un danno peggiore del non avere la
+  funzione. Il test lo verifica come controllo principale.
+· **2d**: il caricamento foto non era rotto, RIFIUTAVA in silenzio. Limite a 16
+  MB, messaggio col peso reale, controllo prima di spedire. Nel test il
+  controllo «non l'ha spedita» conta i BYTE, non le richieste: UploadThing
+  chiama il proprio endpoint anche solo per configurarsi, e contare le richieste
+  dava un rosso per il motivo sbagliato.
+
+**Resta aperto:** 1g (serve il PNG del mockup da Marco), 2f (servono le
+repository della musica), gli ambienti separati stage/produzione (decisione sua)
+e l'alleggerimento di Fabric (676 KB: cambia la prima cosa che si vede aprendo
+un progetto, quindi non lo decido io).
+
+---
+
 ## 29 luglio 2026 — RELEASE 2026.07.29-45: il telefono, gli export, e tre prove che mentivano
 
 **La lezione della giornata: una prova puo' fallire per un difetto del codice o
