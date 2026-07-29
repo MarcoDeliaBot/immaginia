@@ -14,6 +14,7 @@ import { useI18n } from "@/lib/i18n";
 import { removeBackground } from "@/lib/remove-bg";
 import { aiErrorDetail } from "@/lib/transformers-runtime";
 import { dilateMask, inpaintMasked, matteDilationRadius } from "@/lib/inpaint";
+import { separaOggetti, valeLaPenaSeparare } from "@/lib/separa-oggetti";
 import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -88,6 +89,66 @@ async function subjectMask(
   }
   mctx.putImageData(out, 0, 0);
   return mask;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DALLO SCONTORNO UNICO A PIÙ OGGETTI (29/7, voce 2i — Marco: «non deve trovare
+// solo i testi ma anche gli oggetti»).
+//
+// BiRefNet non restituisce «un soggetto»: restituisce un PNG con trasparenza,
+// cioè una matte. Dentro possono esserci **macchie separate** — due persone, un
+// cane e una bicicletta. Fino a ieri finivano tutte in un livello solo, non
+// perché fosse giusto ma perché nessuno le aveva mai divise.
+//
+// Qui si divide. `separaOggetti` fa il lavoro puro (ed è provato a parte); qui
+// resta solo la parte che tocca i pixel: da ogni maschera si ritaglia il
+// ritratto di QUEL solo oggetto, a piena dimensione, così tutti i livelli
+// condividono la stessa griglia e si sovrappongono perfetti — la stessa idea
+// per cui i livelli magici funzionano anche su un'immagine ritagliata.
+//
+// La soglia sull'alfa è **40 senza allargamento**, diversa da quella di
+// `subjectMask`: lì la maschera si allarga apposta per far partire il
+// riempimento dello sfondo da pixel puliti, ma allargarla QUI farebbe toccare
+// due macchie vicine e le rifonderebbe in una — cioè rimetterebbe il difetto.
+// ─────────────────────────────────────────────────────────────────────────────
+async function ritagliaOggetti(
+  cutoutUrl: string,
+  w: number,
+  h: number,
+): Promise<string[]> {
+  const img = new window.Image();
+  img.src = cutoutUrl;
+  await img.decode();
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  const ctx = c.getContext("2d");
+  if (!ctx) return [];
+  ctx.drawImage(img, 0, 0, w, h);
+  const sorgente = ctx.getImageData(0, 0, w, h);
+
+  const binaria = new Uint8Array(w * h);
+  for (let i = 0; i < w * h; i++) binaria[i] = sorgente.data[i * 4 + 3] > 40 ? 255 : 0;
+
+  const oggetti = separaOggetti(binaria, { width: w, height: h });
+  if (!valeLaPenaSeparare(oggetti)) return [];
+
+  return oggetti.map((oggetto) => {
+    const tela = document.createElement("canvas");
+    tela.width = w;
+    tela.height = h;
+    const tctx = tela.getContext("2d")!;
+    const fuori = tctx.createImageData(w, h);
+    for (let i = 0; i < w * h; i++) {
+      if (!oggetto.mask[i]) continue;
+      fuori.data[i * 4] = sorgente.data[i * 4];
+      fuori.data[i * 4 + 1] = sorgente.data[i * 4 + 1];
+      fuori.data[i * 4 + 2] = sorgente.data[i * 4 + 2];
+      fuori.data[i * 4 + 3] = sorgente.data[i * 4 + 3];
+    }
+    tctx.putImageData(fuori, 0, 0);
+    return tela.toDataURL("image/png");
+  });
 }
 
 // LIVELLI MAGICI (auto): un clic → l'immagine si scompone in Soggetto + Sfondo.
@@ -178,6 +239,28 @@ export const MagicLayersSidebar = ({
         }
       }
 
+      // ── PIÙ OGGETTI DALLA STESSA MATTE (29/7, voce 2i) ──
+      // Si prova SOLO se c'è un ritaglio valido: la separazione non salva un
+      // risultato che non c'è. E se la matte è una macchia sola, `ritagliaOggetti`
+      // torna un elenco vuoto e si resta esattamente sulla strada di prima —
+      // nessun costo, nessun comportamento nuovo per il caso normale.
+      let oggetti: string[] = [];
+      if (cutoutUrl) {
+        try {
+          oggetti = await ritagliaOggetti(
+            cutoutUrl,
+            originalEl.naturalWidth || originalEl.width,
+            originalEl.naturalHeight || originalEl.height,
+          );
+        } catch (err) {
+          // Un errore qui non deve far perdere il soggetto che ABBIAMO: si
+          // consegna quello unico, come prima. Consegnare meno di ciò che si è
+          // ottenuto sarebbe il difetto peggiore dei due.
+          console.error("[livelli-magici] separazione:", err);
+          oggetti = [];
+        }
+      }
+
       const nTexts = textResult?.blocks.length ?? 0;
       if (!nTexts && !cutoutUrl) {
         // nessuna scritta e nessun soggetto: onestà, niente finto successo
@@ -195,6 +278,7 @@ export const MagicLayersSidebar = ({
         {
           backgroundUrl,
           subjectUrl: cutoutUrl,
+          subjectUrls: oggetti,
           blocks: textResult?.blocks ?? [],
           naturalWidth: originalEl.naturalWidth || originalEl.width,
           naturalHeight: originalEl.naturalHeight || originalEl.height,

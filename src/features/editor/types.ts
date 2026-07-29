@@ -552,6 +552,8 @@ export interface Editor {
     payload: {
       backgroundUrl: string;
       subjectUrl?: string | null;
+      /** Piu oggetti separati dalla stessa matte (voce 2i, 29/7). Vince su `subjectUrl`. */
+      subjectUrls?: string[];
       blocks: import("@/lib/magic-layers").MagicLayerBlock[];
       naturalWidth: number;
       naturalHeight: number;

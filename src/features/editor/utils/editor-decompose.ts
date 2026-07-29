@@ -262,6 +262,8 @@ export const createDecomposeTools = ({
       payload: {
         backgroundUrl: string;
         subjectUrl?: string | null;
+        /** Piu oggetti separati dalla stessa matte (voce 2i). Vince su `subjectUrl`. */
+        subjectUrls?: string[];
         blocks: MagicLayerBlock[];
         naturalWidth: number;
         naturalHeight: number;
@@ -283,7 +285,7 @@ export const createDecomposeTools = ({
           matrix,
         );
 
-      const finish = (bg: fabric.Image, subject: fabric.Image | null) => {
+      const finish = (bg: fabric.Image, subjects: fabric.Image[]) => {
         const created: fabric.Object[] = [];
 
         transaction(() => {
@@ -293,12 +295,24 @@ export const createDecomposeTools = ({
           canvas.add(bg);
           created.push(bg);
 
-          if (subject) {
+          // ── PIÙ OGGETTI, NON UN SOGGETTO SOLO (29/7, voce 2i) ──
+          // La matte di BiRefNet può contenere macchie separate — due persone,
+          // un cane e una bici. Fino a ieri finivano tutte in UN livello, non
+          // perché fosse giusto ma perché nessuno le aveva mai divise.
+          //
+          // Il nome cambia col numero, ed è deliberato: con un oggetto solo
+          // resta «Soggetto», che è come si è sempre chiamato e come lo cerca
+          // chi lo conosce; da due in su diventano «Oggetto 1, 2, 3…», perché
+          // tre livelli chiamati tutti «Soggetto» sono tre righe che non si
+          // distinguono nel pannello Livelli — cioè il difetto delle sette
+          // icone grigie, in un altro posto.
+          subjects.forEach((subject, i) => {
             applyGeometry(subject, geom);
-            (subject as Labelled).label = "Soggetto";
+            (subject as Labelled).label =
+              subjects.length > 1 ? `Oggetto ${i + 1}` : "Soggetto";
             canvas.add(subject);
             created.push(subject);
-          }
+          });
 
           payload.blocks.forEach((block, i) => {
             // Fuori dalla finestra di ritaglio non è visibile: creare una
@@ -316,10 +330,10 @@ export const createDecomposeTools = ({
             created.push(textbox);
           });
 
-          // Sfondo e soggetto dov'era l'originale; i testi, aggiunti dopo,
+          // Sfondo e oggetti dov'era l'originale; i testi, aggiunti dopo,
           // restano sopra — che è l'unico ordine sensato.
           canvas.moveTo(bg, index);
-          if (subject) canvas.moveTo(subject, index + 1);
+          subjects.forEach((subject, i) => canvas.moveTo(subject, index + 1 + i));
         });
 
         canvas.discardActiveObject();
@@ -332,18 +346,44 @@ export const createDecomposeTools = ({
         save();
       };
 
+      // `subjectUrls` (elenco) oppure `subjectUrl` (uno solo, come prima): i
+      // chiamanti che non separano non devono cambiare.
+      const urls = payload.subjectUrls?.length
+        ? payload.subjectUrls
+        : payload.subjectUrl
+          ? [payload.subjectUrl]
+          : [];
+
       fabric.Image.fromURL(
         payload.backgroundUrl,
         (bg) => {
-          if (payload.subjectUrl) {
+          if (!urls.length) {
+            finish(bg, []);
+            return;
+          }
+          // Si aspettano TUTTI prima di toccare il foglio: aggiungerli via via
+          // significherebbe un salvataggio per oggetto — e quindi un passo di
+          // annulla per oggetto, mentre scomporre una foto deve restare un
+          // gesto solo. È la stessa ragione per cui esiste `transaction`.
+          //
+          // E l'ordine si conserva riempiendo per INDICE invece di accodare:
+          // i caricamenti finiscono quando vogliono, e «Oggetto 1» deve restare
+          // il più grande, non il primo che è arrivato.
+          const caricate: (fabric.Image | null)[] = urls.map(() => null);
+          let mancanti = urls.length;
+          urls.forEach((url, i) => {
             fabric.Image.fromURL(
-              payload.subjectUrl,
-              (subject) => finish(bg, subject),
+              url,
+              (img) => {
+                caricate[i] = img;
+                mancanti -= 1;
+                if (mancanti === 0) {
+                  finish(bg, caricate.filter((x): x is fabric.Image => Boolean(x)));
+                }
+              },
               IMAGE_OPTS,
             );
-          } else {
-            finish(bg, null);
-          }
+          });
         },
         IMAGE_OPTS,
       );

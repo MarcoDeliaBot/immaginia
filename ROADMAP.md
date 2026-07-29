@@ -67,12 +67,25 @@ Quattro decisioni scritte dentro, tutte con la loro prova:
 
 Unitari **11/11**.
 
-### ⚠️ Che cosa NON è ancora, detto prima che sembri fatto
+### ✅ Collegato al foglio (secondo passo, stesso giorno)
 
-**Non si vede nel prodotto.** Il modulo esiste e funziona, ma
-`replaceWithDecomposition` accetta ancora **un** soggetto: finché non prende un
-elenco, la separazione non arriva sul foglio. È il pezzo successivo, ed è
-piccolo ma vero.
+`replaceWithDecomposition` accetta adesso **`subjectUrls`**, un elenco. Due
+oggetti nella matte diventano **due livelli**, che nel pannello si chiamano
+«Oggetto 1» e «Oggetto 2» — con **uno solo** resta «Soggetto», come si e sempre
+chiamato: una funzione nuova non deve cambiare il comportamento di chi non la
+usa.
+
+Tre dettagli che valgono piu del codice: si aspettano **tutti** i ritagli prima
+di toccare il foglio (aggiungerli via via darebbe un passo di annulla per
+oggetto, mentre scomporre una foto deve restare un gesto solo); si riempie per
+**indice** e non accodando, perche i caricamenti finiscono quando vogliono e
+«Oggetto 1» deve restare il piu grande; e la separazione **non allarga** la
+maschera come fa `subjectMask` — li serve per riempire lo sfondo, qui
+rifonderebbe due macchie vicine, cioe rimetterebbe il difetto.
+
+Prova in browser `e2e/smoke-piu-oggetti.mjs` **5/5**, e verifica anche il caso
+normale: con un oggetto solo il livello si chiama ancora «Soggetto».
+`test-magic-layers` 46/46, nessuna regressione.
 
 **E non risolve il caso di Marco.** Il paesaggio con l'isola non fallisce perché
 la matte ha più macchie: fallisce perché BiRefNet **non trova niente**, non
