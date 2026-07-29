@@ -33,6 +33,56 @@
 
 ---
 
+## 🟡 2i — LIVELLI MAGICI SU PIÙ OGGETTI: la misura, e il primo pezzo
+
+**La roadmap chiedeva di misurare prima il costo in byte. Misurato, e la
+risposta cambia la strada.**
+
+| Strada | Costo in byte | Verdetto |
+|---|---:|---|
+| **MobileSAM / SAM in ONNX** (segmentazione a punti con modello) | **25-40 MB** | **Fuori discussione.** Il pacchetto iniziale *dell'intero editor* è **395 kB**: sarebbero **cento volte** l'editor per una funzione sola |
+| **Separare la matte che BiRefNet produce già** | **0** | ✅ **Fatto** — vedi sotto |
+| **Indicare l'oggetto col dito/mouse** (`magicWandSelect`, che c'è già) | **0** | Il passo successivo |
+
+**La scoperta che conta.** BiRefNet non produce «un soggetto»: produce una
+**matte**, cioè quanto ogni pixel appartiene al primo piano. Quella mappa può
+contenere **macchie separate** — due persone, un cane e una bici, tre barche. Le
+incollavamo tutte in un livello solo **non perché fosse giusto, ma perché
+nessuno le aveva mai separate**. È la terza volta in tre giorni che il lavoro si
+rivela «collegare» e non «costruire».
+
+**Consegnato: `src/lib/separa-oggetti.ts`**, modulo puro, zero byte nuovi.
+Quattro decisioni scritte dentro, tutte con la loro prova:
+· collegamento a **4 direzioni e non 8** — in diagonale due persone che si
+  sfiorano per un pixel tornerebbero un blocco solo, cioè il difetto che stiamo
+  togliendo;
+· esplorazione **iterativa con una pila**, non ricorsiva — su un'immagine da 12
+  megapixel la ricorsione esaurisce lo stack, e lo fa chiudendo la scheda senza
+  dire niente (provato su 2000×2000);
+· le **briciole non diventano livelli**: sotto lo 0,4% è sporcizia della matte,
+  non un oggetto;
+· sopra **otto** macchie si torna a un oggetto solo — una foto che ne produce
+  quaranta non ha quaranta oggetti, ha una matte rumorosa, e quaranta livelli
+  sarebbero peggio di uno.
+
+Unitari **11/11**.
+
+### ⚠️ Che cosa NON è ancora, detto prima che sembri fatto
+
+**Non si vede nel prodotto.** Il modulo esiste e funziona, ma
+`replaceWithDecomposition` accetta ancora **un** soggetto: finché non prende un
+elenco, la separazione non arriva sul foglio. È il pezzo successivo, ed è
+piccolo ma vero.
+
+**E non risolve il caso di Marco.** Il paesaggio con l'isola non fallisce perché
+la matte ha più macchie: fallisce perché BiRefNet **non trova niente**, non
+essendoci un primo piano saliente. Lì serve che sia la persona a indicare
+l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
+il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
+foto.
+
+---
+
 ## ✅ RELEASE 2026.07.29-52 — il Cestino non ci portava, e il logo era doppio
 
 **Due segnalazioni di Marco, due difetti gia visti in questo progetto.**

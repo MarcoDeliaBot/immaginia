@@ -9,6 +9,39 @@
 
 ---
 
+## 29 luglio 2026 — VOCE 2i: la misura prima del codice, e il pezzo che ne esce
+
+**La roadmap chiedeva di misurare il costo in byte prima di scegliere. Fatto, e
+la risposta cambia la strada.**
+
+MobileSAM/SAM in ONNX stanno fra 25 e 40 MB. Il pacchetto iniziale DELL INTERO
+EDITOR e 395 kB: sarebbero cento volte l editor per una funzione sola. Fuori
+discussione, non «pesante».
+
+**E non serve.** BiRefNet non produce «un soggetto»: produce una MATTE. Quella
+mappa puo contenere macchie separate — due persone, un cane e una bici — e noi
+le incollavamo tutte in un livello solo NON perche fosse giusto, ma perche
+nessuno le aveva mai separate. Terza volta in tre giorni che il lavoro e
+«collegare» e non «costruire».
+
+Consegnato `src/lib/separa-oggetti.ts`, puro, zero byte nuovi. Quattro
+decisioni con la loro prova: collegamento a 4 direzioni e non 8 (in diagonale
+due persone che si sfiorano tornerebbero un blocco solo); esplorazione
+iterativa e non ricorsiva (su 12 megapixel la ricorsione chiude la scheda —
+provato su 2000x2000); le briciole sotto lo 0,4% non diventano livelli; sopra
+otto macchie si torna a uno, perche una matte rumorosa non e una foto con
+quaranta oggetti. Unitari 11/11.
+
+**QUELLO CHE NON E ANCORA, scritto prima che sembri fatto:**
+· non si vede nel prodotto — `replaceWithDecomposition` accetta ancora UN
+  soggetto, e finche non prende un elenco la separazione non arriva sul foglio;
+· e non risolve il caso di Marco. Il paesaggio con l isola non fallisce perche
+  la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
+  essendoci un primo piano saliente. Li serve che sia la persona a indicare l
+  oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
 ## 29 luglio 2026 — RELEASE 2026.07.29-52: «Post social» chiede dove pubblichi
 
 **Richiesta di Marco, chiusa. E il lavoro era COLLEGARE, non costruire.**
