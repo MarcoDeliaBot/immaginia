@@ -21,20 +21,21 @@
 // l'indirizzo dentro i progetti è NOSTRO — cambiare fornitore diventa una
 // modifica di questo file, non una migrazione di dati.
 // ─────────────────────────────────────────────────────────────────────────────
+// ── E LA CONSEGUENZA CHE NON ERA SCRITTA (29/7, rel. 54) ──
+// Servire dal nostro dominio vuol dire che **un file caricato da un utente e'
+// una pagina di www.immaginia.com**. Con `image/svg+xml` fra i tipi accettati,
+// chiunque avesse un account poteva pubblicare una finta pagina di accesso al
+// nostro indirizzo: un SVG e' XML, puo' contenere `<script>` e `<foreignObject>`,
+// e la CSP globale ha `script-src 'self' 'unsafe-inline'` — quello script viene
+// dalla nostra origine, quindi e' autorizzato.
+// Le intestazioni che neutralizzano la cosa stanno in `lib/server/file-headers.ts`,
+// col perche' scritto per esteso.
 import { NextResponse } from "next/server";
 
+import { intestazioniFile } from "@/lib/server/file-headers";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 
 export const runtime = "nodejs";
-
-const TIPI: Record<string, string> = {
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  png: "image/png",
-  webp: "image/webp",
-  gif: "image/gif",
-  svg: "image/svg+xml",
-};
 
 export async function GET(
   _request: Request,
@@ -62,15 +63,5 @@ export async function GET(
     .catch(() => null);
   if (!dati) return NextResponse.json({ error: "non-trovato" }, { status: 404 });
 
-  const estensione = chiave.split(".").pop()?.toLowerCase() ?? "";
-  return new NextResponse(Buffer.from(dati), {
-    headers: {
-      "content-type": TIPI[estensione] ?? "application/octet-stream",
-      // La chiave contiene già un identificativo irripetibile: il contenuto di
-      // un indirizzo non cambia mai, quindi si può tenere per sempre.
-      "cache-control": "public, max-age=31536000, immutable",
-      // Utile a chi incorpora un disegno pubblico da un altro sito.
-      "access-control-allow-origin": "*",
-    },
-  });
+  return new NextResponse(Buffer.from(dati), { headers: intestazioniFile(chiave) });
 }

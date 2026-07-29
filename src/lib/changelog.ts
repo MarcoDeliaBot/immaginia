@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-54",
+    date: "2026-07-29",
+    title: "Una stretta sui file caricati",
+    changes: [
+      {
+        kind: "corretto",
+        text: "I file che carichi vengono ora serviti con restrizioni molto piu' strette: restano immagini e non possono comportarsi come pagine. Era possibile caricare un disegno vettoriale che, aperto al suo indirizzo, eseguiva codice sul nostro dominio.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il caricamento non accetta piu' i file SVG. Non perdi niente: per usare un SVG lo apri dall'editor con «Importa», che lo legge direttamente dal tuo computer.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-53",
     date: "2026-07-29",
     title: "Il blog, e qualche conto in sospeso",

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -162,6 +162,81 @@ essendoci un primo piano saliente. Lì serve che sia la persona a indicare
 l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
 il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
 foto.
+
+---
+
+## 🔴 RELEASE 2026.07.29-54 — «pagine ingannevoli»: un file dell'utente era una pagina nostra
+
+**Segnalato da Marco con lo screenshot di Search Console: «1 problema
+rilevato — Pagine ingannevoli». Non è SEO, è sicurezza: finché è attivo,
+Chrome mostra l'interstiziale rosso a chi apre immaginia.com.**
+
+### La causa più probabile, e perché è probabile
+
+Il 29/7 (release 47) i file caricati hanno smesso di essere serviti da
+UploadThing e hanno iniziato a essere serviti **dal nostro dominio**
+(`/api/files/…`). Era la scelta giusta e necessaria — l'editor legge le
+immagini con `crossOrigin` e da un dominio senza CORS fallivano in silenzio.
+
+Ha però una conseguenza che non era scritta da nessuna parte: **da quel momento
+un file caricato da un utente è una pagina di `www.immaginia.com`.** E fra i
+tipi accettati in caricamento c'era **`image/svg+xml`**.
+
+Un SVG non è un'immagine come le altre: è un documento XML che può contenere
+`<script>` e `<foreignObject>` con dentro HTML. Aperto direttamente il browser
+lo **esegue** — e la nostra CSP globale ha `script-src 'self' 'unsafe-inline'`,
+che quello script lo **autorizza**, perché arriva dalla nostra origine.
+
+Quindi chiunque avesse un account (la registrazione è libera e gratuita)
+poteva pubblicare una finta pagina di accesso all'indirizzo
+`www.immaginia.com/api/files/…`. È la definizione di «pagina ingannevole» per
+Google Safe Browsing, e la data combacia: la rotta è nata oggi.
+
+**Detto con onestà: non posso *dimostrare* che sia questa la pagina che Google
+ha visto.** Il rapporto dice «URL di esempio: N/D» e io non ho accesso né a
+Search Console né al database di produzione. Quello che posso dire è che questo
+è un buco vero, aperto oggi, che produce esattamente il tipo di pagina
+segnalata — e che adesso è chiuso.
+
+### Chiuso su due strati, perché uno solo non basta
+
+**1 · `image/svg+xml` esce dai tipi accettati** in `api/upload`. E non è una
+funzione tolta: l'editor importa gli SVG **leggendoli sul computer**
+(`navbar.tsx` → `input.accept=".svg"` → `loadSVGFromString`) e non passa mai da
+quell'endpoint. Verificato prima di toglierlo, non dopo.
+
+**2 · Ogni risposta di `/api/files` porta una CSP propria**, `default-src
+'none'; sandbox`. Serve perché il primo strato non tocca ciò che è **già** nel
+bucket. Quando un browser riceve due CSP le applica **entrambe** e vince la più
+restrittiva; `sandbox` senza `allow-same-origin` mette il documento in
+un'origine opaca: niente script, niente invio di moduli, niente nostri cookie.
+Un SVG torna a essere un'immagine e smette di poter essere una pagina.
+
+Più `nosniff` esplicito, e `Content-Disposition: attachment` **solo** per ciò
+che non sappiamo mostrare. Non sulle immagini: un `attachment` su un PNG
+farebbe sparire le foto dai disegni, e una difesa non deve costare la funzione.
+
+### Verifica
+
+`tests/file-headers.test.ts` **7/7**, e prova le due direzioni: che la CSP ci
+sia su ogni file, e che le immagini **non** si scarichino. Tre controlli nuovi
+nel gate di coerenza (**148**), fra cui uno che vieta il ritorno di
+`"image/svg+xml"` nell'elenco dei caricamenti.
+
+### 🔑 Cosa devi fare tu, e in quest'ordine
+
+1. **aspetta che Vercel finisca il deploy** di questo commit;
+2. in Search Console → **Problemi di sicurezza** → **RICHIEDI ESAME**. Nella
+   descrizione scrivi che il sito accettava caricamenti SVG serviti dal proprio
+   dominio, che il tipo è stato rimosso e che i file esistenti sono ora serviti
+   con `Content-Security-Policy: default-src 'none'; sandbox`;
+3. se Google rifiuta l'esame ti darà **un URL di esempio**: mandamelo, perché è
+   l'unica cosa che trasforma questa diagnosi in una certezza.
+
+**E una cosa che posso fare solo con te:** se mi dai un accesso in sola lettura
+al database (o esegui tu una query che ti scrivo io) posso **cercare i file
+`.svg` già caricati** e dirti quanti sono e di chi — così si toglie il dubbio
+invece di aspettare il verdetto di Google.
 
 ---
 

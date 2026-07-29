@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-53). Questo file È la memoria
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-54). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,53 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-54: «pagine ingannevoli» (SICUREZZA)
+
+**Marco ha mandato lo screenshot di Search Console: «1 problema rilevato —
+Pagine ingannevoli». Non e' SEO: finche' e' attivo, Chrome mostra
+l'interstiziale rosso a chi apre il sito.**
+
+**La causa piu' probabile, trovata leggendo il codice.** Il 29/7 (rel. 47) i
+file caricati hanno smesso di passare da UploadThing e hanno iniziato a essere
+serviti DAL NOSTRO DOMINIO (`/api/files/...`). Scelta giusta e necessaria —
+l'editor legge le immagini con `crossOrigin` e da un dominio senza CORS
+fallivano in silenzio — con una conseguenza che non era scritta da nessuna
+parte: **da quel momento un file caricato da un utente e' una pagina di
+www.immaginia.com**. E fra i tipi accettati c'era `image/svg+xml`.
+
+Un SVG e' XML: puo' contenere `<script>` e `<foreignObject>` con dentro HTML.
+Aperto direttamente il browser lo ESEGUE, e la CSP globale del sito ha
+`script-src 'self' 'unsafe-inline'` — quello script viene dalla nostra origine,
+quindi e' autorizzato. Chiunque avesse un account poteva pubblicare una finta
+pagina di accesso col nostro dominio nella barra.
+
+**Onesta': non posso dimostrare che sia questa la pagina che Google ha visto.**
+Il rapporto dice «URL di esempio: N/D» e non ho accesso ne' a Search Console
+ne' al database di produzione. E' un buco vero, aperto oggi, che produce
+esattamente quel tipo di pagina — e adesso e' chiuso.
+
+**Due strati, perche' uno solo non basta:**
+1. `image/svg+xml` esce dai tipi accettati in `api/upload`. Non e' una funzione
+   tolta: l'editor importa gli SVG LEGGENDOLI SUL COMPUTER
+   (`input.accept=".svg"` → `loadSVGFromString`), e non passa mai da li'.
+   Verificato prima di toglierlo;
+2. ogni risposta di `/api/files` porta una CSP propria — `default-src 'none';
+   sandbox` — perche' il primo strato non tocca cio' che e' GIA' nel bucket.
+   Due CSP si applicano entrambe e vince la piu' restrittiva; `sandbox` senza
+   `allow-same-origin` mette il documento in un'origine opaca.
+Piu' `nosniff` esplicito e `Content-Disposition: attachment` SOLO per cio' che
+non sappiamo mostrare: un `attachment` su un PNG farebbe sparire le foto dai
+disegni, e una difesa non deve costare la funzione.
+
+`tests/file-headers.test.ts` 7/7, e prova le due direzioni. Tre controlli nuovi
+nel gate (148).
+
+**Serve Marco:** dopo il deploy, «RICHIEDI ESAME» in Search Console. E se
+Google rifiuta, l'URL di esempio che dara' e' l'unica cosa che trasforma questa
+diagnosi in una certezza.
 
 ---
 

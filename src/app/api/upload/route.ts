@@ -30,12 +30,25 @@ export const runtime = "nodejs";
 // Il caricamento non si può mettere in cache: ogni chiamata è un file diverso.
 export const dynamic = "force-dynamic";
 
+// ── NIENTE SVG, E NON E' UNA FUNZIONE TOLTA (29/7, rel. 54) ──
+// Un SVG non e' un'immagine come le altre: e' un documento XML che puo'
+// contenere `<script>` e `<foreignObject>` con dentro HTML. Dal 29/7 i file si
+// servono dal NOSTRO dominio, quindi accettarlo qui significava permettere a
+// chiunque avesse un account di pubblicare una pagina eseguibile su
+// www.immaginia.com — cioe' esattamente cio' che Google Safe Browsing chiama
+// «pagina ingannevole».
+//
+// Non si perde niente: l'editor importa gli SVG **leggendoli sul computer**
+// (`navbar.tsx` → `input.accept = ".svg"` → `loadSVGFromString`), e non passa
+// mai da questo endpoint. Verificato prima di toglierlo, non dopo.
+//
+// I file gia' nel bucket non li tocca questa riga: quelli sono neutralizzati
+// dalla CSP per-risposta in `lib/server/file-headers.ts`.
 const TIPI: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
   "image/gif": "gif",
-  "image/svg+xml": "svg",
 };
 
 export async function POST(request: Request) {

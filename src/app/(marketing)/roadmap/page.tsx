@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-53";
+const ROADMAP_VERSION = "2026.07.29-54";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-54 — sicurezza. Si scrive qui perché tocca chi carica
+  // file, e chi carica file ha diritto di sapere cosa è cambiato.
+  "I file che carichi vengono ora serviti con restrizioni molto piu' strette: restano immagini e non possono comportarsi come pagine",
+  "Il caricamento non accetta piu' i file SVG. Non perdi niente: per usarne uno lo apri dall'editor con «Importa», che lo legge direttamente dal tuo computer",
   // Release 2026.07.29-53
   "C'e' un blog: guide pratiche su grafica, social e immagini. Il primo articolo raccoglie le misure giuste per ogni social nel 2026 — post, storie, copertine e foto profilo — e lo trovi in fondo alla home, sotto «Azienda»",
   "Corretto: il blog era online e non lo collegava nessuna pagina del sito. Si poteva raggiungere solo scrivendo l'indirizzo a mano",

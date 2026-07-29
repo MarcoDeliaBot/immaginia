@@ -1313,6 +1313,36 @@ check(
   "la release 53 e' registrata ovunque, roadmap pubblica compresa",
 );
 
+// ── Release 54 (29/7) — un file dell'utente non e' una pagina nostra ────────
+// Segnalazione di Google Search Console: «pagine ingannevoli». Dal 29/7 i file
+// caricati si servono da www.immaginia.com, e fra i tipi accettati c'era
+// `image/svg+xml`: un SVG e' XML, puo' contenere `<script>`, e la CSP globale
+// del sito autorizza l'inline dalla nostra origine. Chiunque avesse un account
+// poteva pubblicare una finta pagina di accesso col nostro dominio nella barra.
+check(
+  !read("src/app/api/upload/route.ts").includes('"image/svg+xml": "svg"'),
+  "il caricamento non accetta piu' SVG (l'editor li importa dal computer)",
+);
+// Si guarda il VALORE della costante, non il testo del file: la prima versione
+// di questo controllo cercava «allow-same-origin» in tutto il sorgente e
+// pescava il commento che spiega perche' e' stata esclusa. E' la trappola gia'
+// scritta in CLAUDE.md — «cercare la stringa nel sorgente pesca il commento che
+// spiega perche' e' stata tolta» — e ci sono cascato scrivendola.
+check(
+  read("src/lib/server/file-headers.ts").includes(
+    `CSP_FILE_UTENTE = "default-src 'none'; sandbox"`,
+  ) &&
+    read("src/app/api/files/[...chiave]/route.ts").includes("intestazioniFile") &&
+    read("tests/file-headers.test.ts").includes("sandbox non deve concedere l'origine"),
+  "ogni file dell'utente porta una CSP propria, con sandbox e senza origine",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-54") &&
+    changelog.includes("2026.07.29-54") &&
+    continua.includes("pagine ingannevoli"),
+  "la release 54 e' registrata ovunque",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
