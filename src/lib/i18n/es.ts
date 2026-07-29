@@ -1974,4 +1974,11 @@ export const es: Record<TranslationKey, string> = {
   "dash.viewEmpty": "Aquí todavía no hay nada, pero tus proyectos están a salvo. Vuelve a «Todos» para verlos.",
   "social.picker.title": "¿Dónde lo publicas?",
   "social.picker.subtitle": "Elige primero la red: el tamaño correcto lo sabemos nosotros.",
+  "social.f.profilo": "Foto de perfil",
+  "social.f.copertina": "Foto de portada",
+  "social.f.copertinaPagina": "Portada de página",
+  "social.f.quadrato": "Post cuadrado",
+  "social.f.verticale": "Post vertical",
+  "social.f.orizzontale": "Post horizontal",
+  "social.f.storia": "Historia / Reel",
 };

@@ -37,7 +37,7 @@
 import { Loader2, X } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
-import { RETI_SOCIAL, formaDi, type FormatoSocial } from "@/lib/social-formats";
+import { RETI_SOCIAL, formaDi, idFormato, type FormatoSocial } from "@/lib/social-formats";
 
 interface SocialPickerProps {
   open: boolean;
@@ -54,7 +54,16 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
   return (
     <div
       data-testid="social-picker"
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6"
+      // ── z-[80] E NON z-[60] (trovato guardando uno screenshot, 29/7) ──
+      // La barra di navigazione in basso (`sidebar.tsx`) e' `z-[70]`: con 60 il
+      // menu ci finiva SOTTO, e su telefono l'ultima riga di formati si vedeva
+      // tagliata a meta' — «Miniatura» e «Banner» coperte da Home/Progetti.
+      // La mia prova non se n'era accorta: verificava che il menu ci fosse e
+      // che scorresse, non CHI OCCUPA quel punto dello schermo. E' la stessa
+      // famiglia del difetto di «Specchia» (rel. 47), dove Playwright passava
+      // sopra un menu che un dito non poteva raggiungere.
+      // 80 sta sotto il selettore completo (`z-[90]`), che resta il piu' alto.
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-6"
       onClick={onClose}
       role="presentation"
     >
@@ -101,7 +110,8 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
               <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
                 {rete.formati.map((f) => (
                   <FormatoBottone
-                    key={f.key}
+                    key={idFormato(rete, f)}
+                    id={idFormato(rete, f)}
                     f={f}
                     creating={creating}
                     onCreate={onCreate}
@@ -119,18 +129,21 @@ export const SocialPicker = ({ open, onClose, onCreate, creating }: SocialPicker
 
 const FormatoBottone = ({
   f,
+  id,
   creating,
   onCreate,
   etichetta,
 }: {
   f: FormatoSocial;
+  /** Unico DENTRO la rete: la sola chiave non basta piu (vedi idFormato). */
+  id: string;
   creating?: boolean;
   onCreate: (w: number, h: number) => void;
   etichetta: string;
 }) => (
   <button
     type="button"
-    data-testid={`social-formato-${f.key}`}
+    data-testid={`social-formato-${id}`}
     data-forma={formaDi(f)}
     disabled={creating}
     onClick={() => onCreate(f.w, f.h)}

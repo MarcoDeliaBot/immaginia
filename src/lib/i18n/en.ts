@@ -1973,6 +1973,13 @@ export const en = {
   "dash.viewEmpty": "Nothing here yet — but your projects are safe. Go back to All to see them.",
   "social.picker.title": "Where are you posting it?",
   "social.picker.subtitle": "Pick the network first — we already know the right size.",
+  "social.f.profilo": "Profile photo",
+  "social.f.copertina": "Cover photo",
+  "social.f.copertinaPagina": "Page cover",
+  "social.f.quadrato": "Square post",
+  "social.f.verticale": "Vertical post",
+  "social.f.orizzontale": "Horizontal post",
+  "social.f.storia": "Story / Reel",
 } as const;
 
 export type TranslationKey = keyof typeof en;

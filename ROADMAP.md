@@ -69,9 +69,58 @@ cima perché sono le due che un ragazzino apre per prime, LinkedIn in fondo.
 Alfabetico metterebbe Facebook davanti a Instagram — corretto per un computer,
 sbagliato per la mano che scorre.
 
+### Le misure NON erano complete — segnalato da Marco, con la tabella alla mano
+
+Avevo scritto in questa stessa pagina che «le misure vanno verificate, non
+ricordate», e poi ho **spostato l'elenco che c'era senza controllarlo**.
+Confrontandolo con la tabella 2026 mandata da Marco mancavano **tredici
+formati**, e uno era **sbagliato**:
+
+· **foto profilo** delle quattro reti che ne hanno una — Instagram 320×320,
+  Facebook 170×170, X 400×400, LinkedIn 400×400;
+· **copertine** di X (1500×500) e LinkedIn, che ne ha **due diverse**: profilo
+  1584×396 e pagina 1128×191. Metterne una sola vuol dire sbagliarne metà;
+· **post quadrato** di Facebook, X e LinkedIn · **post verticale** di Facebook,
+  X e LinkedIn (627×1200, che è verticale davvero) · **post orizzontale**
+  Instagram (1080×566) · **storia** Facebook (1080×1920);
+· e la **copertina Facebook era 820×312**, vecchia di anni: quella giusta è
+  **851×315**. Non dava errore da nessuna parte — un JPEG della misura vecchia si
+  carica benissimo, viene solo sgranato e ritagliato al momento di pubblicare.
+
+Da **12 formati a 27**. E adesso c'è la protezione che mancava:
+`tests/social-formats.test.ts` tiene una **tabella delle misure attese**, rete
+per rete, e la confronta con quella del prodotto. Se una misura cambia si cambia
+lì e si vede subito, invece di scoprirlo a pubblicazione fatta.
+
+Le etichette generiche («Foto profilo», «Post quadrato», «Storia / Reel») sono
+**sette chiavi riusate su quattro reti**: il nome del social lo dà il titolo del
+gruppo, quindi non serviva una chiave per ogni combinazione. Conseguenza da non
+dimenticare: la chiave di traduzione **non identifica più** un formato, e due
+elementi React con la stessa chiave si sovrascrivono in silenzio — per questo
+c'è `idFormato(rete, formato)`, con una prova che lo verifica.
+
+### Un difetto trovato da uno SCREENSHOT, non dalla prova
+
+Guardando la foto del menu su telefono: **la barra di navigazione in basso
+copriva l'ultima riga** — «Miniatura» e «Banner» tagliate a metà. Il menu era
+`z-[60]`, la barra `z-[70]`. **La prova era verde**, e non mentiva: verificava
+che il menu ci fosse, che le reti ci fossero e che scorresse. Nessuna delle tre
+è falsa con mezza riga coperta.
+
+Portato a `z-[80]`, e aggiunto alla prova il controllo che mancava — **chi
+occupa quel punto dello schermo** (`elementFromPoint`), la tecnica imparata su
+«Specchia» nella release 47.
+
+**E la prima versione del controllo nuovo era cieca.** Guardava il *centro* del
+bottone, e la barra ne copre il **fondo**: l'etichetta e la misura. La
+controprova l'ha smascherata — zero coperti anche col difetto rimesso. Adesso
+guarda tre punti, e col difetto rimesso trova esattamente i due bottoni della
+foto (`ytthumb` e `ytbanner`). Un formato di cui non si legge il nome è
+inservibile quanto uno che non si può premere.
+
 ### Verifica
 
-`e2e/smoke-social-picker.mjs` **12/12 a 390px**, nella suite smoke che gira in
+`e2e/smoke-social-picker.mjs` **13/13 a 390px**, nella suite smoke che gira in
 CI e in staging. Non controlla che il menu «esista»: **segue il pulsante**, e
 verifica che prima del clic il menu non ci sia e dopo sì — un controllo
 sull'esistenza del componente sarebbe stato verde anche quando il menu era

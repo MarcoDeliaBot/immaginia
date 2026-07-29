@@ -78,6 +78,46 @@ try {
   });
   check(scorre, "il menu scorre davvero (il contenuto supera l'altezza visibile)");
 
+  // ── CHI C'E' IN QUEL PUNTO (aggiunto il 29/7 dopo uno screenshot) ──
+  // La prova diceva verde mentre la barra di navigazione in basso (`z-[70]`)
+  // copriva l'ultima riga di formati: il menu era `z-[60]`. «Esiste», «e'
+  // visibile» e «scorre» erano tutti veri, e meta' di una riga era comunque
+  // irraggiungibile col dito. Stessa famiglia di «Specchia» (rel. 47).
+  //
+  // Quindi non si chiede se il formato c'e': si chiede al browser CHI OCCUPA
+  // il centro di quel bottone. Se non e' il bottone (o un suo discendente),
+  // qualcosa gli sta davanti.
+  // ⚠️ E si guardano PIU' PUNTI, non il centro. La prima versione di questo
+  // controllo guardava solo il centro del bottone ed e' risultata cieca alla
+  // controprova: la barra in basso ne copriva il FONDO — l'etichetta e la
+  // misura — lasciando il centro libero. Un formato di cui non si legge il nome
+  // e' inservibile quanto uno non cliccabile.
+  const coperti = await pg.evaluate(() => {
+    const fuori = [];
+    for (const b of document.querySelectorAll("[data-forma]")) {
+      const r = b.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= innerHeight) continue; // fuori schermo: si scorre
+      const punti = [
+        ["centro", r.left + r.width / 2, r.top + r.height / 2],
+        ["fondo", r.left + r.width / 2, r.bottom - 4],
+        ["cima", r.left + r.width / 2, r.top + 4],
+      ];
+      for (const [dove, x, y] of punti) {
+        if (y <= 0 || y >= innerHeight) continue;
+        const sopra = document.elementFromPoint(x, y);
+        if (!sopra || !b.contains(sopra)) {
+          fuori.push(`${b.getAttribute("data-testid")} (${dove}) coperto da ${sopra?.tagName ?? "niente"}`);
+          break;
+        }
+      }
+    }
+    return fuori;
+  });
+  check(
+    coperti.length === 0,
+    `nessun formato visibile e' coperto da altro${coperti.length ? ": " + coperti.join(" · ") : ""}`,
+  );
+
   // E si chiude senza creare niente: un menu che non si chiude e' una trappola.
   await pg.locator('[data-testid="social-picker-close"]').click();
   await pg.waitForTimeout(200);

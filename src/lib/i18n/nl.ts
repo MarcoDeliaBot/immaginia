@@ -1974,4 +1974,11 @@ export const nl: Record<TranslationKey, string> = {
   "dash.viewEmpty": "Hier staat nog niets — maar al je projecten zijn er nog. Ga terug naar «Alle» om ze te zien.",
   "social.picker.title": "Waar plaats je het?",
   "social.picker.subtitle": "Kies eerst het netwerk — de juiste maat kennen wij al.",
+  "social.f.profilo": "Profielfoto",
+  "social.f.copertina": "Omslagfoto",
+  "social.f.copertinaPagina": "Paginaomslag",
+  "social.f.quadrato": "Vierkante post",
+  "social.f.verticale": "Verticale post",
+  "social.f.orizzontale": "Horizontale post",
+  "social.f.storia": "Story / Reel",
 };

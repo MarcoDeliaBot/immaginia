@@ -13,10 +13,15 @@
 // sbagliata non dà errore, si scopre a pubblicazione fatta. Quindi l'elenco sta
 // qui, e il dialogo lo importa.
 //
-// ── LE MISURE NON SONO STATE REINVENTATE ──
-// Sono le stesse consegnate il 29/7 con la voce 2k e già in produzione: questo
-// blocco le SPOSTA, non le cambia. Toccarle avrebbe voluto dire introdurre un
-// rischio nuovo dentro un lavoro che è di collegamento.
+// ── LE MISURE SONO STATE VERIFICATE, E NON ERANO COMPLETE (29/7, Marco) ──
+// La prima versione di questo file spostava l elenco che c era senza
+// controllarlo — e io avevo scritto, due paragrafi piu su, che le misure «vanno
+// verificate, non ricordate». Marco ha mandato una tabella 2026 e mancavano
+// TREDICI formati: foto profilo di tutte e quattro le reti che ne hanno una,
+// copertine di X e LinkedIn, post quadrati e verticali di Facebook, X e
+// LinkedIn, orizzontale Instagram, storia Facebook. E la copertina Facebook era
+// SBAGLIATA: 820x312 invece di 851x315, vecchia di anni.
+// Fonte: apconsulting.net, «Dimensioni delle immagini per i social» (2026).
 //
 // ── L'ORDINE DELLE RETI NON È ALFABETICO ──
 // È l'ordine in cui pubblica chi userà questa schermata. Instagram e TikTok in
@@ -52,7 +57,9 @@ export const RETI_SOCIAL: ReteSocial[] = [
     formati: [
       { key: "np.f.igpost", w: 1080, h: 1080 },
       { key: "np.f.igvert", w: 1080, h: 1350 },
+      { key: "social.f.orizzontale", w: 1080, h: 566 },
       { key: "np.f.igstory", w: 1080, h: 1920 },
+      { key: "social.f.profilo", w: 320, h: 320 },
     ],
   },
   {
@@ -75,8 +82,13 @@ export const RETI_SOCIAL: ReteSocial[] = [
     nome: "Facebook",
     tinta: "bg-[#e8f0ff] text-[#1877f2]",
     formati: [
+      { key: "social.f.quadrato", w: 1200, h: 1200 },
       { key: "np.f.fbpost", w: 1200, h: 630 },
-      { key: "np.f.fbcover", w: 820, h: 312 },
+      { key: "social.f.verticale", w: 1080, h: 1350 },
+      { key: "social.f.storia", w: 1080, h: 1920 },
+      // 851x315, non 820x312: la misura che avevamo era vecchia di anni.
+      { key: "np.f.fbcover", w: 851, h: 315 },
+      { key: "social.f.profilo", w: 170, h: 170 },
     ],
   },
   {
@@ -95,18 +107,46 @@ export const RETI_SOCIAL: ReteSocial[] = [
     id: "x",
     nome: "X",
     tinta: "bg-[#eeeeee] text-[#0f1419]",
-    formati: [{ key: "np.f.xpost", w: 1600, h: 900 }],
+    formati: [
+      { key: "social.f.quadrato", w: 1080, h: 1080 },
+      { key: "np.f.xpost", w: 1600, h: 900 },
+      { key: "social.f.verticale", w: 1080, h: 1350 },
+      { key: "social.f.copertina", w: 1500, h: 500 },
+      { key: "social.f.profilo", w: 400, h: 400 },
+    ],
   },
   {
     id: "li",
     nome: "LinkedIn",
     tinta: "bg-[#e6f2fa] text-[#0a66c2]",
-    formati: [{ key: "np.f.lipost", w: 1200, h: 627 }],
+    formati: [
+      { key: "social.f.quadrato", w: 1200, h: 1200 },
+      { key: "np.f.lipost", w: 1200, h: 627 },
+      { key: "social.f.verticale", w: 627, h: 1200 },
+      // Due copertine diverse, ed e' una differenza vera di LinkedIn: il
+      // profilo di una persona e la pagina di un'azienda non hanno la stessa
+      // fascia. Metterne una sola vorrebbe dire sbagliarne meta'.
+      { key: "social.f.copertina", w: 1584, h: 396 },
+      { key: "social.f.copertinaPagina", w: 1128, h: 191 },
+      { key: "social.f.profilo", w: 400, h: 400 },
+    ],
   },
 ];
 
 /** Tutti i formati social in fila, per chi li vuole senza raggruppamento. */
 export const FORMATI_SOCIAL: FormatoSocial[] = RETI_SOCIAL.flatMap((r) => r.formati);
+
+/**
+ * Identificatore unico di un formato DENTRO una rete.
+ *
+ * Serve perche' dal 29/7 la stessa chiave di traduzione compare su piu' reti —
+ * `social.f.profilo` e' «Foto profilo» per Instagram, Facebook, X e LinkedIn,
+ * con quattro misure diverse. Il nome del formato lo da' il gruppo in cui sta;
+ * la chiave da sola non basta piu' a distinguerli, e due elementi React con la
+ * stessa chiave si sovrascrivono in silenzio.
+ */
+export const idFormato = (rete: ReteSocial, f: FormatoSocial): string =>
+  `${rete.id}-${f.key}-${f.w}x${f.h}`;
 
 /**
  * La forma di un formato, dedotta dalle misure.

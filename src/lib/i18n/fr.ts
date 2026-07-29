@@ -1971,4 +1971,11 @@ export const fr: Record<TranslationKey, string> = {
   "dash.viewEmpty": "Rien ici pour l'instant — mais tous vos projets sont là. Revenez à « Tous » pour les revoir.",
   "social.picker.title": "Où le publiez-vous ?",
   "social.picker.subtitle": "Choisissez d'abord le réseau : la bonne taille, on la connaît.",
+  "social.f.profilo": "Photo de profil",
+  "social.f.copertina": "Photo de couverture",
+  "social.f.copertinaPagina": "Couverture de page",
+  "social.f.quadrato": "Post carré",
+  "social.f.verticale": "Post vertical",
+  "social.f.orizzontale": "Post horizontal",
+  "social.f.storia": "Story / Reel",
 };

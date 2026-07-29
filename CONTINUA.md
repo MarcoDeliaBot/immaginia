@@ -35,6 +35,19 @@ si scorre cercando «TikTok»; bersagli grandi, e la prova gira a **390px**.
 cima, LinkedIn in fondo. Alfabetico metterebbe Facebook davanti a Instagram:
 corretto per un computer, sbagliato per la mano che scorre.
 
+**Un difetto l'ha trovato uno SCREENSHOT, non la prova.** La barra di
+navigazione in basso era `z-[70]`, il menu `z-[60]`: copriva l'ultima riga —
+«Miniatura» e «Banner» tagliate a meta'. La prova era verde e non mentiva: il
+menu c'era, le reti c'erano, scorreva. Nessuna delle tre e' falsa con mezza riga
+coperta. Portato a `z-[80]` e aggiunto `elementFromPoint`, la tecnica di
+«Specchia» (rel. 47).
+
+**E la prima versione di quel controllo era cieca:** guardava il CENTRO del
+bottone, mentre la barra ne copre il FONDO — l'etichetta e la misura. L'ha
+smascherata la controprova (zero coperti anche col difetto rimesso). Adesso
+guarda tre punti e trova esattamente i due bottoni della foto. Da ricordare:
+**una controprova che non fallisce non ha ancora provato niente.**
+
 **La prova segue il PULSANTE**, non l'esistenza del componente: verifica che
 prima del clic il menu non ci sia e dopo si'. Un controllo sull'esistenza
 sarebbe stato verde anche quando il menu era irraggiungibile — cioe' per tutto
