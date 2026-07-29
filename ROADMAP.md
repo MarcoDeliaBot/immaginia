@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-47`, **un megabyte in meno**: Fabric arriva dopo l'interfaccia, le foto si caricano sul nostro spazio, «Adatta il riquadro» e i formati per social) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-48`, **tutte le anteprime tornano**: livelli, effetti e miniature delle pagine; «Adatta il riquadro» funziona anche sulle foto esterne e non sposta piu' il soggetto) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -122,6 +122,45 @@ Non «l'immagine sembra meglio». La prova deve **misurare i pixel**: preso un
 soggetto su fondo uniforme, dentro l'area che occupava il colore ricostruito
 deve stare vicino a quello del bordo, e la **varianza** dentro il buco deve
 essere bassa — un fantasma è esattamente una varianza che non dovrebbe esserci.
+
+## ✅ RELEASE 2026.07.29-48 — le anteprime, e una causa sola dietro a quattro guasti
+
+**Quattro segnalazioni diverse, un solo meccanismo.** Anteprime dei livelli
+mancanti, «Adatta il riquadro» muto, miniature delle pagine vuote: tutte e tre
+LEGGONO I PIXEL, e il browser lo vieta quando sul foglio c'è anche una sola
+immagine di un altro dominio senza permesso. Da quel momento fallisce per
+tutti gli oggetti, anche quelli che col problema non c'entrano.
+
+· **Livelli**: per un'immagine l'anteprima non ha bisogno di leggere niente —
+  l'immagine È l'anteprima. Ora si mostra lei.
+· **Adatta il riquadro**: qui i pixel servono davvero, quindi quando il browser
+  non può leggere il lavoro passa al **server** (`/api/fit-box`, sharp), che
+  rifila il file e lo restituisce come immagine NOSTRA — quindi da lì in poi
+  quel livello non sporca più niente.
+· **Miniature delle pagine**: indirizzi riscritti prima del disegno, e se la
+  lettura fallisce lo stesso si resta senza miniatura invece di far cadere la
+  pagina.
+
+**Effetti: le anteprime non c'erano proprio.** Il pannello era un elenco di
+nomi, e «kodachrome» o «brownie» non dicono niente a chi non li ha mai visti.
+Ora ogni voce mostra la TUA foto con l'effetto applicato, usando i filtri del
+browser: approssimato ma istantaneo su 26 voci, e funziona anche sulle immagini
+che non ci è permesso leggere.
+
+**Due errori miei, corretti:** il server rifiutava le immagini *dei nostri
+utenti* (la lista dei domini consentiti conosceva solo le CDN di foto libere), e
+nel giro dal server un segno invertito faceva **spostare** l'immagine invece di
+lasciarla ferma.
+
+**E la CI era rossa per un motivo giusto:** sei prove scritte ieri non erano
+citate in nessuna suite — esistevano e non le eseguiva nessuno. Finché è rossa,
+Vercel non pubblica: le correzioni non arrivavano.
+
+### Verifica
+`npm run check` completo EXIT=0 · unitari 952/952 · `smoke-filter-preview` 3/3 e
+`smoke-thumbs-tainted` 2/2, entrambi con **controprova** sul codice vecchio.
+
+---
 
 ## ✅ RELEASE 2026.07.29-47 — un megabyte in meno, e i difetti che Marco vedeva ogni giorno
 

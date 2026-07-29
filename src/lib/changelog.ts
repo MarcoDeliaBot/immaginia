@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-48",
+    date: "2026-07-29",
+    title: "Le anteprime tornano, ovunque",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Ogni effetto mostra un'anteprima con la TUA foto gia' applicata: prima c'era solo il nome, e per capire cosa faceva «kodachrome» bisognava provarlo sul disegno vero.",
+      },
+      {
+        kind: "corretto",
+        text: "Le anteprime dei livelli e le miniature delle pagine tornano anche nei progetti con foto caricate tempo fa. Sparivano tutte insieme, per colpa di una sola immagine.",
+      },
+      {
+        kind: "corretto",
+        text: "«Adatta il riquadro» funziona anche sulle foto piu' vecchie, e il disegno resta esattamente dov'era: prima si spostava.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-47",
     date: "2026-07-29",
     title: "Un megabyte in meno, e le foto che tornano a caricarsi",

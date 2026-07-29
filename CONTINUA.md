@@ -8,6 +8,34 @@
 
 ---
 
+## 29 luglio 2026 (notte) — RELEASE 2026.07.29-48: quattro guasti, una causa sola
+
+**La lezione: quando tre segnalazioni diverse arrivano nello stesso giorno,
+conviene chiedersi se non siano la stessa.**
+
+Anteprime dei livelli, «Adatta il riquadro», miniature delle pagine: tutte e tre
+leggono i pixel, e il browser lo vieta se sul foglio c'e' UNA sola immagine di
+un altro dominio senza permesso. Ho inseguito i tre sintomi separatamente per
+mezza giornata prima di vedere il meccanismo.
+
+Dove i pixel non servono davvero (livelli, effetti) si evita di leggerli; dove
+servono (ritaglio) si passa dal server, che quella regola non ce l'ha.
+
+**Tre errori miei in questo blocco**, tutti annotati perche' si ripetono:
+· il server rifiutava le immagini DEI NOSTRI UTENTI — la lista dei domini
+  consentiti conosceva solo le CDN di foto libere, e il messaggio diceva
+  «controlla la connessione» mentre la connessione stava benissimo;
+· un segno invertito nel giro dal server faceva SPOSTARE l'immagine: la stessa
+  formula scritta due volte, e la seconda scritta male;
+· una deroga ESLint di troppo (47/46): pareggiata togliendo una ripetizione,
+  non alzando il tetto.
+
+**E la CI rossa non era rumore:** sei prove del giorno prima non erano citate in
+nessuna suite. Finche' e' rossa Vercel non pubblica — quindi «continua a non
+funzionare» era vero due volte.
+
+---
+
 ## 29 luglio 2026 (sera tardi) — RELEASE 2026.07.29-47: un megabyte, e tre difetti che vedevo solo io
 
 **La lezione della giornata, di nuovo: una prova verde non dimostra che una
