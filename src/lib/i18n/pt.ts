@@ -1971,4 +1971,5 @@ export const pt: Record<TranslationKey, string> = {
   "props.fitBox": "Ajustar a moldura",
   "props.fitBox.none": "A moldura já está ajustada: não há margem transparente a remover.",
   "props.fitBox.done": "Moldura ajustada: {n}% menos espaço vazio.",
+  "dash.viewEmpty": "Ainda não há nada aqui — mas os teus projetos estão todos lá. Volta a «Todos» para os veres.",
 };

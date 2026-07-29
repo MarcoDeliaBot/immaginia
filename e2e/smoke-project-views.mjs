@@ -1,0 +1,111 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE CINQUE VISTE FILTRANO, E LE SEZIONI RAGGRUPPANO (voce 1, 29/7).
+//
+// Perche' questa prova esiste. Le linguette «Tutti · Recenti · Preferiti ·
+// Condivisi · Pubblicati» sono nate il 27/7 e la roadmap le dava per fatte. Non
+// lo erano: `view2` serviva SOLO a colorare la linguetta attiva e nessun filtro
+// lo leggeva. Premendo «Pubblicati» il bottone si accendeva e l'elenco restava
+// identico.
+//
+// E' peggio di una funzione mancante: il comando c'e', si vede, si preme e
+// RISPONDE — cambia colore. Chi lo usa non ha modo di capire che non e'
+// successo niente, perche' qualcosa e' successo.
+//
+// Quindi questa prova NON guarda se la linguetta si illumina. Guarda **quali
+// schede restano**, che e' l'unica cosa che l'utente vede. Un controllo sullo
+// stato attivo sarebbe stato verde per tutto il tempo in cui il difetto c'era.
+// ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+
+import { BASE_URL } from "./e2e-base.mjs";
+
+const fallite = [];
+const check = (c, m) => {
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) fallite.push(m);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const ctx = await browser.newContext({ viewport: { width: 1500, height: 950 } });
+const pg = await ctx.newPage();
+
+try {
+  await pg.goto(`${BASE_URL}/dev/dashboard-preview`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="project-card"]', { timeout: 30_000 });
+
+  const schede = () => pg.locator('[data-testid="project-card"]').count();
+  const vaiA = async (vista) => {
+    await pg.locator(`[data-testid="tab-${vista}"]`).click();
+    // L'elenco si ridisegna nello stesso fotogramma: si aspetta che il numero
+    // si stabilizzi invece di dormire un tempo fisso.
+    await pg.waitForFunction(() => true);
+    await pg.waitForTimeout(250);
+    return schede();
+  };
+
+  const tutti = await vaiA("all");
+  check(tutti > 0, `«Tutti» mostra i progetti (${tutti})`);
+
+  // ── IL CONTROLLO CHE IL DIFETTO NON PASSAVA ──
+  // Cinque viste devono dare almeno tre numeri DIVERSI. Con il difetto ne
+  // davano uno solo, cinque volte.
+  const conteggi = {
+    all: tutti,
+    recent: await vaiA("recent"),
+    starred: await vaiA("starred"),
+    shared: await vaiA("shared"),
+    published: await vaiA("published"),
+  };
+  console.log("     conteggi:", JSON.stringify(conteggi));
+  check(
+    new Set(Object.values(conteggi)).size >= 3,
+    `le viste mostrano elenchi diversi, non lo stesso cinque volte (${JSON.stringify(conteggi)})`,
+  );
+  check(conteggi.starred > 0 && conteggi.starred < tutti, "«Preferiti» restringe davvero");
+  check(conteggi.shared > 0 && conteggi.shared < tutti, "«Condivisi» restringe davvero");
+  check(
+    conteggi.published > 0 && conteggi.published < tutti,
+    "«Pubblicati» restringe davvero",
+  );
+  check(conteggi.recent < tutti, "«Recenti» esclude i progetti vecchi");
+
+  // ── LE SEZIONI, SOLO IN «TUTTI» ──
+  await vaiA("all");
+  const titoli = await pg.locator('[data-testid^="section-"]').allInnerTexts();
+  check(titoli.length > 0, `in «Tutti» compaiono i titoli di sezione (${titoli.join(" · ")})`);
+
+  // Nessun progetto compare due volte: una scheda ripetuta si legge come un
+  // duplicato, cioe' come un difetto.
+  const nomi = await pg.locator('[data-testid="project-card"]').allInnerTexts();
+  const primi = nomi.map((n) => n.split("\n").find((r) => r.trim()) ?? "");
+  check(new Set(primi).size === primi.length, "nessuna scheda compare due volte");
+
+  // E il totale non cala: raggruppare non deve nascondere niente.
+  check(
+    (await schede()) === tutti,
+    `raggruppare non fa sparire progetti (${await schede()} contro ${tutti})`,
+  );
+
+  // In una vista ristretta le sezioni NON compaiono: raggrupperebbero un
+  // elenco che l'utente ha appena finito di restringere.
+  await vaiA("starred");
+  check(
+    (await pg.locator('[data-testid^="section-"]').count()) === 0,
+    "dentro una vista ristretta non si raggruppa",
+  );
+
+  await vaiA("all");
+} catch (e) {
+  check(false, "eccezione: " + String(e).slice(0, 200));
+} finally {
+  await browser.close();
+}
+
+console.log(fallite.length ? `\n❌ ${fallite.length} controlli falliti` : "\n✅ VISTE E SEZIONI OK");
+process.exit(fallite.length ? 1 : 0);

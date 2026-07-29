@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 
 import { useI18n, TranslationKey } from "@/lib/i18n";
+import { filtraPerVista, sezioniDi } from "@/features/dashboard/project-views";
 import { FilterBar } from "@/app/(dashboard)/filter-bar";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -71,6 +72,13 @@ export interface ProjectItem {
   starred?: boolean | null;
   /** Social S1: il progetto ha uno snapshot pubblico attivo (badge "Pubblico") */
   isPublic?: boolean;
+  /**
+   * Il progetto è di qualcun ALTRO ed è stato condiviso con me (29/7, voce 1).
+   * Facoltativo perché arriva da una chiamata a parte (`useSharedWithMe`) che
+   * può non aver ancora risposto: assente significa «non ancora saputo», e la
+   * vista «Condivisi» semplicemente non lo mostra finché non si sa.
+   */
+  sharedWithMe?: boolean;
   /** Pubblicazione come template dinamico, gestibile soltanto dagli admin. */
   isTemplate?: boolean | null;
   updatedAt: string | Date;
@@ -234,6 +242,36 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     setSelecting(false);
     setSel(new Set());
   };
+
+  // ── LE CINQUE VISTE ADESSO FILTRANO DAVVERO (29/7, voce 1) ────────────────
+  // Fino a ieri `props.view2` serviva SOLO a colorare la linguetta attiva:
+  // premere «Pubblicati» accendeva il bottone e lasciava l'elenco identico.
+  // Il comando c'era, si vedeva, rispondeva — e non faceva niente. Regola e
+  // prove stanno in `features/dashboard/project-views.ts`, fuori di qui,
+  // perché una regola di selezione si verifica con una tabella di casi.
+  //
+  // `Date.now()` una volta sola per render: chiamarlo dentro il filtro
+  // significherebbe che due progetti sullo stesso schermo vengono giudicati
+  // rispetto a due istanti diversi.
+  const adesso = Date.now();
+  const items = filtraPerVista(props.items, props.view2, adesso);
+  // Le sezioni valgono solo in «Tutti»: dentro una vista già ristretta
+  // raggrupperebbero un elenco che l'utente ha appena finito di restringere.
+  const { sezioni, avanzano } =
+    props.view2 === "all" ? sezioniDi(items, adesso) : { sezioni: [], avanzano: items };
+  // Una riga della griglia è un titolo di sezione oppure un progetto. Titoli e
+  // schede stanno nella STESSA griglia: vedi il commento sopra la mappa.
+  const righeGriglia: (
+    | { titolo: TranslationKey; id: string }
+    | { p: ProjectItem }
+  )[] = [
+    ...sezioni.flatMap((s) => [
+      { titolo: s.titolo, id: s.id },
+      ...s.progetti.map((p) => ({ p })),
+    ]),
+    ...avanzano.map((p) => ({ p })),
+  ];
+
   // Se una ricerca o un filtro nasconde una card, non lasciare selezioni
   // invisibili che potrebbero ricevere un'azione in blocco per errore.
   useEffect(() => {
@@ -770,6 +808,38 @@ export const ProjectsView = (props: ProjectsViewProps) => {
         </div>
       )}
 
+      {/* ── LA VISTA È VUOTA MA I PROGETTI CI SONO (29/7, voce 1) ──
+          È il caso che rompe ogni raggruppamento, ed è nuovo da oggi: prima le
+          viste non filtravano, quindi non potevano svuotarsi. Adesso «Condivisi»
+          senza niente di condiviso lascerebbe una pagina bianca sotto una
+          linguetta accesa — e una pagina bianca, dove un attimo prima c'erano
+          dieci lavori, si legge «li ho persi», non «qui non ce n'è».
+          Si dice quale vista è vuota e si offre la via d'uscita: tornare a
+          «Tutti». Non è lo stato vuoto della Dashboard, che parla a chi non ha
+          ancora creato niente. */}
+      {!props.loading && props.items.length > 0 && items.length === 0 && (
+        <div
+          className="flex flex-col items-center justify-center gap-3 py-14 text-center"
+          data-testid="dash-view-empty"
+        >
+          <span className="text-4xl">🗂️</span>
+          <p className="text-[15px] font-semibold text-slate-800">
+            {t(VISTE.find((v) => v.id === props.view2)?.key ?? "dash.tab.all")}
+          </p>
+          <p className="max-w-sm text-[13.5px] leading-relaxed text-muted-foreground">
+            {t("dash.viewEmpty")}
+          </p>
+          <button
+            type="button"
+            data-testid="dash-view-empty-all"
+            onClick={() => props.onView2Change("all")}
+            className="mt-1 h-10 rounded-xl border border-slate-300 px-5 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50"
+          >
+            {t("dash.tab.all")}
+          </button>
+        </div>
+      )}
+
       {/* VUOTO DISEGNATO (Fase 3): una scena per ogni contesto + azione */}
       {!props.loading && props.items.length === 0 && (
         <div
@@ -832,13 +902,31 @@ export const ProjectsView = (props: ProjectsViewProps) => {
       )}
 
       {/* GRIGLIA */}
-      {!props.loading && props.items.length > 0 && props.view === "grid" && (
+      {!props.loading && items.length > 0 && props.view === "grid" && (
         <div // CINQUE COLONNE quando lo spazio lo consente (27/7, correttivo): il
         // mockup ne mostra cinque, e a quattro le card erano larghe e poche.
         // La barra prende 196px e i margini 56, quindi l'area utile e'
         // `finestra - 252`: a 1440 fa 1188, a 1600 fa 1348.
         className="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 min-[1052px]:grid-cols-3 min-[1240px]:grid-cols-4 min-[1400px]:grid-cols-5">
-          {props.items.map((p) => (
+          {/* SEZIONI (29/7, voce 1): i titoli sono righe della STESSA griglia
+              (`col-span-full`), non griglie annidate. Con griglie separate ogni
+              gruppo ripartirebbe con le sue colonne e le schede non sarebbero
+              piu' allineate fra una sezione e l'altra — si vedrebbe come un
+              disallineamento, non come un raggruppamento. */}
+          {righeGriglia.map((riga) => {
+            if ("titolo" in riga) {
+              return (
+                <h4
+                  key={`sezione-${riga.id}`}
+                  data-testid={`section-${riga.id}`}
+                  className="col-span-full mt-1 text-[13px] font-bold uppercase tracking-[0.05em] text-[#667085] first:mt-0"
+                >
+                  {t(riga.titolo)}
+                </h4>
+              );
+            }
+            const p = riga.p;
+            return (
             <div
               key={p.id}
               role="button"
@@ -971,14 +1059,15 @@ export const ProjectsView = (props: ProjectsViewProps) => {
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
       {/* LISTA */}
-      {!props.loading && props.items.length > 0 && props.view === "list" && (
+      {!props.loading && items.length > 0 && props.view === "list" && (
         <div className="rounded-xl border divide-y bg-white overflow-hidden">
-          {props.items.map((p) => (
+          {items.map((p) => (
             <div
               key={p.id}
               role="button"

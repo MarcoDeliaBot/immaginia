@@ -1971,4 +1971,5 @@ export const nl: Record<TranslationKey, string> = {
   "props.fitBox": "Kader aanpassen",
   "props.fitBox.none": "Het kader sluit al aan: geen transparante rand om weg te halen.",
   "props.fitBox.done": "Kader aangepast: {n}% minder lege ruimte.",
+  "dash.viewEmpty": "Hier staat nog niets — maar al je projecten zijn er nog. Ga terug naar «Alle» om ze te zien.",
 };

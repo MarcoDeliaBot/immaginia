@@ -114,11 +114,20 @@ const mk = (
 const FAKE: ProjectItem[] = [
   { ...mk("1", "Locandina concerto", 900, 1200, 1, svgThumb("#4C1D95", "#F472B6", "LIVE")), folderId: null, folderName: null, isPublic: true },
   { ...mk("2", "Deck lavoro ibrido", 1920, 1080, 3, svgThumb("#0E1533", "#6C8CFF", "DECK", 400, 225)), pagesCount: 8, json: deckJson, folderId: "f1", folderName: "Clienti" },
-  mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)),
-  mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)),
+  // Preferito e condiviso: due casi che prima NON erano rappresentati qui, e
+  // infatti le viste «Preferiti» e «Condivisi» sono rimaste finte per giorni
+  // senza che nessuna prova potesse accorgersene. Un'anteprima che contiene
+  // solo il caso facile rende verdi delle prove che non provano niente.
+  { ...mk("3", "Post saldi estate", 1080, 1080, 8, svgThumb("#B45309", "#FCD34D", "-50%", 300, 300)), starred: true },
+  { ...mk("4", "Storia prodotto", 1080, 1920, 26, svgThumb("#065F46", "#34D399", "NEW", 225, 400)), sharedWithMe: true },
   mk("5", "Progetto senza titolo", 900, 1200, 30, null),
   mk("6", "Menu ristorante", 794, 1123, 50, svgThumb("#7F1D1D", "#FCA5A5", "MENU")),
-  mk("7", "Biglietto auguri", 1200, 628, 90, null),
+  // 400 ore = 16 giorni: l'unico progetto ATTIVO fuori dalla finestra dei sette
+  // giorni. Prima il piu' vecchio non archiviato ne aveva 90, quindi «Recenti»
+  // conteneva esattamente quanto «Tutti» — e una prova su dati cosi' sarebbe
+  // stata verde anche con la vista rotta. Resta comunque l'ultimo in ordine di
+  // modifica, quindi nessun altro test cambia esito.
+  mk("7", "Biglietto auguri", 1200, 628, 400, null),
   mk("8", "Vecchio volantino", 900, 1200, 200, svgThumb("#1E3A5F", "#93C5FD", "OLD"), true),
 ];
 

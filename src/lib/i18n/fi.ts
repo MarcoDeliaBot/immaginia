@@ -1971,4 +1971,5 @@ export const fi: Record<TranslationKey, string> = {
   "props.fitBox": "Fit the box",
   "props.fitBox.none": "The box already fits: there is nothing transparent to trim.",
   "props.fitBox.done": "Box fitted: {n}% less empty space.",
+  "dash.viewEmpty": "Nothing here yet — but your projects are safe. Go back to All to see them.",
 };

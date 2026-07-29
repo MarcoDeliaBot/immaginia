@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-49";
+const ROADMAP_VERSION = "2026.07.29-50";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-50
+  "Le schede in alto all’elenco dei progetti — Tutti, Recenti, Preferiti, Condivisi, Pubblicati — adesso filtrano davvero: prima si accendevano e l’elenco restava lo stesso",
+  "I tuoi progetti si raggruppano da soli in Recenti, Condivisi con te e Pubblicati: non serve piu’ scegliere un filtro per ritrovare qualcosa",
+  "Se una scheda non ha niente da mostrare adesso te lo dice, invece di lasciare una pagina bianca che sembra aver perso i tuoi lavori",
   // Release 2026.07.29-49 — nessuna funzione nuova: questa pagina è stata
   // riallineata ai fatti. Sei riquadri di «Nuovi requisiti registrati»
   // promettevano come futuro cose consegnate fra il 27 e il 29 luglio.
@@ -288,7 +292,10 @@ const autonomous = [
   // Le prime cinque sono i lavori davvero aperti dopo le release 43-48, in
   // ordine di quanto si vedono: le prime due le nota chi usa il prodotto ogni
   // giorno, le altre tre sono limiti dichiarati e non ancora tolti.
-  "Sezioni nell’elenco dei progetti: «Continua a lavorare», «Condivisi con te» e «Pubblicati» come raggruppamenti veri, non come filtri da scegliere ogni volta",
+  // Scegliere dove pubblichi PRIMA della misura in pixel (Marco, 29/7). In cima
+  // perche' e' la richiesta piu' recente e non aspetta niente: i formati per
+  // rete esistono gia' dal 29/7, manca il collegamento dal pulsante giusto.
+  "Premendo «Post social» si sceglie il social — Instagram, TikTok, Facebook, LinkedIn, YouTube — e poi la forma (quadrato, verticale, storia): oggi quel pulsante crea direttamente un quadrato senza chiedere niente",
   "Livelli Magici su più oggetti: oggi separa le scritte e un solo soggetto, quindi su una fotografia di paesaggio risponde che non ha trovato niente. L’obiettivo è toccare un edificio e staccare quello",
   "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
   "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",
@@ -347,10 +354,7 @@ const planned = [
     title: "Il pulsante che corregge, non solo quello che avvisa",
     text: "Il Controllo qualita' apre il disegno e misura sul serio: testo troppo piccolo per quel foglio, contrasto contro lo sfondo vero, immagini ingrandite oltre i loro pixel, elementi fuori dal foglio. Quello che ancora non fa e' sistemarli. In arrivo un pulsante che corregge — ma solo dove correggere e' innocuo: spostare un testo dentro il margine si', riscrivere una frase no.",
   },
-  {
-    title: "Sezioni nell'elenco dei progetti",
-    text: "«Continua a lavorare», «Condivisi con te», «Pubblicati»: raggruppamenti che trovi gia' fatti, invece di filtri da scegliere ogni volta. E' l'ultima parte della Dashboard riprogettata ancora aperta — la testata «riprendi da dove avevi lasciato», i tre percorsi per cominciare, «da completare» e il Ctrl+K che esegue sono gia' attivi.",
-  },
+
   {
     title: "Esportazione animata in GIF",
     text: "Le animazioni ci sono \u2014 entrata, uscita, movimento continuo \u2014 e il filmato si scarica gia' in MP4 e WebM. La GIF no: vuole un codificatore suo e una tavolozza ridotta a 256 colori, e farla a meta' produrrebbe file che certi programmi non aprono. Preferiamo dirlo invece di consegnarla rotta.",

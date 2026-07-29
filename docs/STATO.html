@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.29-49</title>
+  <title>Immaginia · Stato 2026.07.29-50</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.29-49 · aggiornata 29 luglio 2026</p>
-    <h1>Il ramo era rosso, e le code dicevano il passato</h1>
+    <p class="meta">ROADMAP 2026.07.29-50 · aggiornata 29 luglio 2026</p>
+    <h1>Le cinque viste non filtravano niente</h1>
     <p class="lead">Due cose. <b>Il ramo principale falliva da un&apos;ora</b>: il controllo di qualità esiste per fermare un difetto prima della produzione, e con lui rosso si pubblica senza rete. E le <b>code</b> — in fondo ai documenti, dove nessuno rilegge — erano ferme al 27 luglio, mentre le release 43-48 consegnavano quattordici lavori. La roadmap pubblica prometteva come «in arrivo» <b>sei cose</b> che chiunque poteva già usare.</p>
   </header>
 
-  <h2>Ultima consegna — il ramo rosso, e le code riallineate</h2>
+  <h2>Ultima consegna — le viste della Dashboard erano decorative</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">50 · TROVATO</span><h3>Undici occorrenze, nessuna e&apos; un filtro</h3><p>Doveva essere «aggiungere le sezioni». <code>view2</code> era dichiarato, messo in stato, passato al componente, usato UNA volta per colorare la linguetta attiva e riscritto al clic. Premendo «Pubblicati» il bottone si accendeva e l&apos;elenco restava <b>identico</b>. Dichiarate fatte il 27/7.</p></article>
+    <article class="card warn"><span class="tag warn">50 · PEGGIO DI UNA MANCANZA</span><h3>Il comando risponde, e non fa niente</h3><p>Una funzione assente si nota. Qui il pulsante c&apos;e&apos;, si vede, si preme e <b>cambia colore</b>: chi lo usa non ha modo di capire che non e&apos; successo niente, perche&apos; qualcosa e&apos; successo.</p></article>
+    <article class="card ok"><span class="tag ok">50 · IL DATO CHE MANCAVA</span><h3>«Condivisi» aveva la linguetta, non il dato</h3><p><code>project_member</code> esiste dal 25/7 e nessuno lo chiedeva. Nuova rotta e nuovo hook, gemelli identici di quelli dei pubblicati: tornano <b>solo gli id</b>, non le righe — rispedire il progetto intero e&apos; il traffico che il 26/7 ha esaurito Neon. E «condiviso con me» significa <b>di un altro</b>.</p></article>
+    <article class="card ok"><span class="tag ok">50 · SEZIONI</span><h3>Raggruppamenti, non filtri</h3><p>Un filtro pretende che tu sappia gia&apos; cosa cerchi; una sezione ti fa <b>trovare</b> senza chiedere niente. Un progetto sta in una sezione sola, le sezioni vuote non si disegnano, e quello che non entra da nessuna parte <b>non viene buttato</b>. Zero chiavi di traduzione nuove: i titoli sono quelli delle linguette.</p></article>
+    <article class="card warn"><span class="tag warn">50 · LO TROVA LA PROVA</span><h3>L&apos;anteprima non conteneva il caso difficile</h3><p>Nei dati di <code>/dev/dashboard-preview</code> non c&apos;era <b>nessun</b> progetto attivo piu&apos; vecchio di sette giorni, ne&apos; preferiti, ne&apos; condivisi: la prova sarebbe stata verde <b>anche con la vista rotta</b>. Aggiunti i tre casi.</p></article>
+    <article class="card ok"><span class="tag ok">50 · LA PROVA CONTA, NON GUARDA</span><h3>Non la linguetta accesa: le schede</h3><p><code>{all:7, recent:6, starred:1, shared:1, published:1}</code> — prima era <b>7 cinque volte</b>. Un controllo sullo stato attivo sarebbe stato verde per tutti i due giorni del difetto. Controprova: rimettendo il filtro che non filtra, la prova diventa rossa.</p></article>
+  </div>
+
+  <h2>Consegna precedente — il ramo rosso, e le code dicevano il passato</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">49 · IL RAMO ROSSO</span><h3>Due tentativi su due, quindi non instabilità</h3><p>Falliva <code>smoke-upload-guard</code>. Il controllo esiste per fermare un difetto <b>prima</b> della produzione: con lui rosso si pubblica senza rete, e un rosso che resta insegna a non guardarlo — il guasto vero dopo ha lo stesso aspetto di quello che c&apos;è già.</p></article>
     <article class="card warn"><span class="tag warn">49 · ERRORE MIO</span><h3>Avevo scritto che Vercel non pubblicava. È falso</h3><p>L&apos;avevo letto in <code>CONTINUA.md</code> e ripetuto senza verificarlo. Misurato: <code>gh api .../commits/2e95898/status</code> risponde <b><code>Vercel=success</code></b> sul commit con Quality <b>fallito</b>, e questa release è andata live in <b>due minuti</b> con Quality ancora in corso. Vercel costruisce a ogni push, indipendentemente da GitHub Actions. Le correzioni della 48 <b>erano online</b>. Una riga letta in un documento non è una misura: bastava un comando.</p></article>

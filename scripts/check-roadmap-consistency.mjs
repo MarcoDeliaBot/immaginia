@@ -1091,6 +1091,64 @@ check(
   );
 }
 
+// ── Release 50 (29/7) — le cinque viste filtrano DAVVERO ────────────────────
+// La cosa che non deve poter tornare: `view2` letto solo per colorare la
+// linguetta. Il controllo non guarda il componente (dove la stringa
+// comparirebbe comunque nel commento che spiega il difetto): guarda che il
+// filtro ESISTA come modulo, che abbia le sue prove, e che il componente lo
+// CHIAMI davvero.
+check(
+  existsSync(resolve(root, "src/features/dashboard/project-views.ts")) &&
+    existsSync(resolve(root, "tests/project-views.test.ts")) &&
+    read("src/app/(dashboard)/projects-view.tsx").includes("filtraPerVista(props.items, props.view2"),
+  "le cinque viste passano da un filtro vero, non solo dal colore della linguetta",
+);
+// La prova in browser conta le SCHEDE. Una che guardasse lo stato attivo
+// sarebbe stata verde per tutti i due giorni in cui il difetto c'era.
+check(
+  existsSync(resolve(root, "e2e/smoke-project-views.mjs")) &&
+    pkg.includes("e2e/smoke-project-views.mjs") &&
+    read("e2e/smoke-project-views.mjs").includes("non lo stesso cinque volte"),
+  "la prova in browser delle viste esiste, gira in CI e conta le schede",
+);
+// I dati dell'anteprima devono contenere il caso DIFFICILE: senza un progetto
+// vecchio, uno preferito e uno condiviso, la prova sarebbe verde anche con la
+// vista rotta. E' il difetto che l'ha resa inutile fino al 29/7.
+check(
+  (() => {
+    const preview = read("src/app/dev/dashboard-preview/page.tsx");
+    return (
+      preview.includes("starred: true") &&
+      preview.includes("sharedWithMe: true") &&
+      preview.includes("isPublic: true")
+    );
+  })(),
+  "l'anteprima di sviluppo contiene i casi che rendono la prova capace di fallire",
+);
+// «Condivisi con te» significa DI UN ALTRO: senza quel confronto la sezione
+// direbbe il falso su chi ha fatto il lavoro.
+check(
+  read("src/app/api/[[...route]]/team.ts").includes('p."userId" <> ${me}') &&
+    existsSync(resolve(root, "src/features/projects/api/use-shared-with-me.ts")),
+  "«condiviso con me» esclude i progetti miei, e ha la sua chiamata dedicata",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-50") &&
+    continua.includes("le cinque viste non filtravano niente") &&
+    stato.includes("Le cinque viste non filtravano niente") &&
+    changelog.includes("2026.07.29-50") &&
+    publicPage.includes("adesso filtrano davvero"),
+  "la release 50 e' registrata ovunque, roadmap pubblica compresa",
+);
+// La richiesta del 29/7 di Marco: se sparisse, resterebbe un titolo senza la
+// diagnosi che dice che il lavoro e' «collegare», non «costruire».
+check(
+  roadmap.includes("scegliere il SOCIAL, non i pixel") &&
+    roadmap.includes("non è montato in nessuna pagina") &&
+    publicPage.includes("Premendo «Post social» si sceglie il social"),
+  "la richiesta «scegli il social» del 29/7 e' registrata con la sua diagnosi",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

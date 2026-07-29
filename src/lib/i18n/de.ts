@@ -1971,4 +1971,5 @@ export const de: Record<TranslationKey, string> = {
   "props.fitBox": "Rahmen anpassen",
   "props.fitBox.none": "Der Rahmen sitzt bereits eng: kein transparenter Rand zum Entfernen.",
   "props.fitBox.done": "Rahmen angepasst: {n}% weniger leerer Raum.",
+  "dash.viewEmpty": "Hier ist noch nichts — deine Projekte sind aber alle da. Zurück zu «Alle», um sie zu sehen.",
 };

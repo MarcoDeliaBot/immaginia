@@ -25,6 +25,7 @@ import {
   useUnpublishDesign,
 } from "@/features/projects/api/use-publish-design";
 import { useMyPublished } from "@/features/projects/api/use-my-published";
+import { useSharedWithMe } from "@/features/projects/api/use-shared-with-me";
 import { toast } from "sonner";
 
 import { useI18n } from "@/lib/i18n";
@@ -91,6 +92,7 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   const publishMutation = usePublishDesign();
   const unpublishMutation = useUnpublishDesign();
   const publishedQuery = useMyPublished();
+  const sharedQuery = useSharedWithMe();
   const adminQuery = useQuery<{ role: string | null }>({
     queryKey: ["admin-me"],
     queryFn: async () => {
@@ -156,12 +158,18 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
     (foldersQuery.data?.data ?? []).map((f) => [f.id, f.name]),
   );
   const publishedSet = publishedQuery.data ?? new Set<string>();
+  // «Condivisi con te» (29/7, voce 1): stessa forma di `isPublic` — un insieme
+  // di id, non una colonna in piu' nella lista. Il progetto e' gia' qui: farsi
+  // rispedire la riga intera per sapere una cosa sola e' il tipo di traffico
+  // che il 26/7 ha esaurito la quota del database.
+  const sharedSet = sharedQuery.data ?? new Set<string>();
   const enriched = all.map((p) => {
     return {
       ...p,
       pagesCount: p.pageCount,
       folderName: p.folderId ? folderName.get(p.folderId) ?? null : null,
       isPublic: publishedSet.has(p.id),
+      sharedWithMe: sharedSet.has(p.id),
     };
   });
   const byKind = kindFilter

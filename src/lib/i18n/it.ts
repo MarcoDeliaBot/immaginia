@@ -1971,4 +1971,5 @@ export const it: Record<TranslationKey, string> = {
   "props.fitBox": "Adatta il riquadro",
   "props.fitBox.none": "Il riquadro è già aderente: non c'è margine trasparente da togliere.",
   "props.fitBox.done": "Riquadro adattato: {n}% di spazio vuoto in meno.",
+  "dash.viewEmpty": "Qui non c'è ancora niente — ma i tuoi progetti ci sono tutti. Torna su «Tutti» per rivederli.",
 };

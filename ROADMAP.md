@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -30,6 +30,114 @@
 > file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
 > momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
+
+---
+
+## 📌 RICHIESTA NUOVA DI MARCO (29/7) — scegliere il SOCIAL, non i pixel
+
+> «Spingendo il pulsante "Post social", sarebbe opportuno che si aprisse un menu
+> a scorrimento dove si può scegliere il tipo di social dove andremo a
+> pubblicare il post. LinkedIn, Instagram, Facebook, TikTok, YouTube… quindi
+> quadrato, verticale. Questa è una funzione molto importante, perché il
+> prodotto sarà usato soprattutto da **ragazzini** che vogliono giocare
+> costruendo immagini, facendo fotomontaggi, facendo piccoli video.»
+
+**Stato reale, verificato nel codice prima di rispondere: esiste per tre quarti,
+e non ha una porta.**
+
+· I formati **raggruppati per rete** ci sono dal 29/7 (voce 2k, rel. 47) dentro
+  `NewDesignDialog`: Instagram quadrato/verticale/storia, Facebook post e
+  copertina, YouTube miniatura e banner, X, LinkedIn, Pinterest, TikTok,
+  WhatsApp. Dodici formati, con la proporzione **disegnata** e le misure scritte,
+  e il contenitore scorre già.
+· **Ma dalla Dashboard non ci si arriva.** Quel selettore si apriva dal
+  componente `Banner`, che **non è montato in nessuna pagina** — codice morto
+  dopo la riprogettazione della Dashboard. Oggi «Post social» chiama
+  `onCreate(preset)` e crea **direttamente 1080×1080**, senza chiedere niente.
+  Il menu per rete si apre **solo da dentro l'editor**, cioè solo dopo che una
+  misura è già stata scelta.
+
+**Terza volta**: bacchetta magica (rel. 19), pagine-strumento (rel. 25), e ora
+questa. Il lavoro non è «costruirla»: è **collegarla al pulsante che la gente
+preme**, e togliere `banner.tsx` invece di lasciarlo lì a far credere che una
+porta esista.
+
+**Che cosa cambia per via del pubblico dichiarato** (ragazzini, telefono):
+si sceglie **dove pubblichi**, non quanti pixel — prima la riga delle reti, poi
+le forme disegnate a proporzione, e `1080 × 1350` scritto sotto in piccolo per
+chi lo cerca; bersagli grandi e scorrimento col dito, perché la Dashboard su
+telefono sarà la superficie più usata; **zero chiavi di traduzione nuove**
+(Instagram e TikTok non si traducono); e le misure **verificate una a una**, non
+ricordate — una misura sbagliata si scopre a pubblicazione fatta.
+
+**Confine da non fingere completato:** nessuno. È interamente nel repository.
+
+---
+
+## ✅ RELEASE 2026.07.29-50 — le cinque viste non filtravano niente (voce 1)
+
+**Doveva essere «aggiungere le sezioni all'elenco progetti». Guardando il codice
+per farlo è saltato fuori che le VISTE, dichiarate fatte il 27/7, erano
+decorative.**
+
+`view2` veniva dichiarato come tipo, messo in stato, passato al componente,
+usato **una volta** per colorare la linguetta attiva e riscritto al clic. E mai
+letto da nessun filtro: la lista arriva da `useGetProjects({sort, archived,
+folder, starred, trash})`, dove nessun parametro dipende dalla vista. Verificato
+per esaurimento — `view2` compare **undici volte in tutto il repository**, e
+nessuna è un filtro.
+
+Quindi premendo «Pubblicati» la linguetta si accendeva e l'elenco restava
+identico. **È peggio di una funzione mancante:** il comando c'è, si vede, si
+preme e *risponde* — cambia colore. Chi lo usa non ha modo di capire che non è
+successo niente, perché qualcosa è successo. È la famiglia della bacchetta
+magica (rel. 19), ma quella almeno non aveva un pulsante.
+
+### Che cosa c'è adesso
+
+· **Le cinque viste filtrano davvero.** «Recenti» è una finestra di **sette
+  giorni** — non trenta: se «Recenti» contiene quasi tutto non è una vista, è
+  un sinonimo di «Tutti», e due linguette che mostrano la stessa cosa insegnano
+  che le linguette non servono.
+· **«Condivisi» aveva la linguetta e non aveva il dato.** `project_member`
+  esiste dal 25/7 ma nessuno lo chiedeva: nuova rotta `/api/team/shared-with-me`
+  e hook `useSharedWithMe`, gemelli identici di `my-published`/`useMyPublished`.
+  Tornano **solo gli id**, non le righe: il progetto è già nella lista, e
+  rispedirlo intero è il traffico che il 26/7 ha esaurito la quota di Neon.
+  `p."userId" <> me` è il punto — «condiviso con me» significa **di un altro**.
+· **Le sezioni** «Recenti · Condivisi · Pubblicati» in «Tutti»: raggruppamenti,
+  non filtri. Un filtro pretende che tu sappia già cosa cerchi; una sezione ti
+  fa trovare senza chiedere niente. **Zero chiavi di traduzione nuove** per i
+  titoli: riusano quelle delle linguette, così la sezione si chiama come la
+  vista.
+· **Tre decisioni scritte nel modulo**: un progetto sta in **una sola** sezione
+  (due schede uguali si leggono come un duplicato, cioè come un difetto); una
+  sezione vuota non si disegna; e ciò che non entra in nessuna sezione **non
+  viene buttato** — torna in fondo, perché un raggruppamento che nasconde in
+  silenzio quello che non sa classificare fa credere che un lavoro sia perso.
+· **Il caso nuovo che rompe ogni raggruppamento**: una vista vuota mentre i
+  progetti ci sono. Prima non poteva succedere — le viste non filtravano. Adesso
+  «Condivisi» senza niente di condiviso lascerebbe una pagina bianca sotto una
+  linguetta accesa, e una pagina bianca dove un attimo prima c'erano dieci
+  lavori si legge «li ho persi». Si dice quale vista è vuota e si offre la via
+  d'uscita.
+
+### Verifica
+
+Unitari **10/10** in `tests/project-views.test.ts` — compresi i confini dei
+sette giorni, la data illeggibile (che non deve far sparire il progetto) e
+l'elenco vuoto. Prova in browser **10/10** (`e2e/smoke-project-views.mjs`, nella
+suite smoke che gira in CI e in staging): **non guarda se la linguetta si
+illumina — conta le schede**, perché un controllo sullo stato attivo sarebbe
+stato verde per tutto il tempo in cui il difetto c'era. Misurato:
+`{all:7, recent:6, starred:1, shared:1, published:1}`; prima era `7` cinque
+volte. Controprova: rimettendo il filtro che non filtra, la prova diventa rossa.
+
+**Un difetto trovato dalla prova, non da me:** i dati dell'anteprima di sviluppo
+non contenevano **nessun** progetto attivo più vecchio di sette giorni, e
+nessuno preferito o condiviso. Su quei dati la prova sarebbe stata verde **anche
+con la vista rotta**. Aggiunti i tre casi: un'anteprima che contiene solo il
+caso facile rende verdi delle prove che non provano niente.
 
 ---
 

@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-50",
+    date: "2026-07-29",
+    title: "Le schede dei progetti adesso filtrano",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Le schede in alto all'elenco — Tutti, Recenti, Preferiti, Condivisi, Pubblicati — si accendevano ma non cambiavano niente: l'elenco restava sempre lo stesso. Adesso filtrano davvero.",
+      },
+      {
+        kind: "nuovo",
+        text: "I progetti si raggruppano da soli in «Recenti», «Condivisi con te» e «Pubblicati»: non serve piu' scegliere un filtro per ritrovare qualcosa. Nessun progetto compare due volte e niente resta fuori.",
+      },
+      {
+        kind: "nuovo",
+        text: "Se una scheda non ha niente da mostrare adesso te lo dice, con un pulsante per tornare a «Tutti»: prima avresti visto una pagina bianca dove un attimo prima c'erano i tuoi lavori.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-49",
     date: "2026-07-29",
     title: "La roadmap pubblica dice la verita'",

@@ -359,4 +359,36 @@ const app = new Hono()
     return c.json({ ok: true, members: await getProjectMembers(projectId) });
   });
 
+// ── QUALI PROGETTI MI SONO STATI CONDIVISI (29/7, voce 1) ───────────────────
+// La vista «Condivisi» della Dashboard esisteva come linguetta e non filtrava
+// niente, perche' il dato non arrivava mai alla lista: `project_member` c'e' dal
+// 25/7, ma nessuno lo chiedeva. Qui si torna solo l'ELENCO DEGLI ID, come fa
+// gia' `/social/my-published` per il badge «Pubblico» — la scheda del progetto
+// ce l'ha gia', e rispedirla intera vorrebbe dire pagare due volte lo stesso
+// traffico (il modo esatto in cui il 26/7 e' finita la quota di Neon).
+//
+// `!=` sul proprietario e' il punto: «condiviso con me» significa **di un
+// altro**. Senza quella riga ogni progetto in cui sono membro — cioe' anche i
+// miei — finirebbe nella sezione, e la sezione direbbe il falso su chi l'ha
+// fatto.
+//
+// Resiliente come le sorelle: tabella non ancora migrata o database muto →
+// elenco vuoto. Una vista senza risultati e' spiacevole; una Dashboard che non
+// si apre e' un guasto.
+app.get("/shared-with-me", verifyAuth(), async (c) => {
+  const me = c.get("authUser").token?.id;
+  if (!me) return c.json({ projectIds: [] });
+  try {
+    const r: unknown = await db.execute(sql`
+      SELECT m."projectId"
+      FROM "project_member" m
+      JOIN "project" p ON p."id" = m."projectId"
+      WHERE m."userId" = ${me} AND p."userId" <> ${me}
+    `);
+    return c.json({ projectIds: rowsOf(r).map((x) => x.projectId as string) });
+  } catch {
+    return c.json({ projectIds: [] });
+  }
+});
+
 export default app;

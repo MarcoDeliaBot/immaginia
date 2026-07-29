@@ -1,11 +1,48 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-49). Questo file È la memoria
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-50). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-50: le cinque viste non filtravano niente
+
+**Doveva essere «aggiungere le sezioni». Guardando il codice per farlo, le VISTE
+— dichiarate fatte il 27/7 — erano decorative.**
+
+`view2` dichiarato, messo in stato, passato al componente, usato UNA volta per
+colorare la linguetta attiva, riscritto al clic. Mai letto da un filtro.
+Verificato per esaurimento: undici occorrenze in tutto il repository, nessuna e'
+un filtro. Premendo «Pubblicati» il bottone si accendeva e l'elenco restava
+identico.
+
+**Peggio di una funzione mancante:** il comando c'e', si vede, si preme e
+RISPONDE. Chi lo usa non puo' accorgersi che non e' successo niente, perche'
+qualcosa e' successo. Famiglia della bacchetta magica, ma quella non aveva
+nemmeno il pulsante.
+
+**Fatto:** le cinque viste filtrano (finestra «Recenti» a **sette** giorni, non
+trenta — altrimenti e' un sinonimo di «Tutti»); rotta `/api/team/shared-with-me`
++ `useSharedWithMe` per il dato che mancava a «Condivisi» (`project_member`
+c'era dal 25/7 e nessuno lo chiedeva); le **sezioni** in «Tutti», coi titoli che
+riusano le chiavi delle linguette — zero traduzioni nuove; e lo stato «vista
+vuota ma i progetti ci sono», che prima non poteva esistere.
+
+**Da ricordare — il difetto l'ha trovato la prova, non io:** i dati di
+`/dev/dashboard-preview` non avevano NESSUN progetto attivo piu' vecchio di
+sette giorni, ne' preferiti, ne' condivisi. Su quei dati la prova sarebbe stata
+verde **anche con la vista rotta**. Un'anteprima che contiene solo il caso
+facile rende verdi delle prove che non provano niente — ed e' la stessa lezione
+del 28/7 sulla sezione template, ripagata su un'altra superficie.
+
+**E la prova non guarda la linguetta accesa: conta le schede.** Un controllo
+sullo stato attivo sarebbe stato verde per tutti i due giorni in cui il difetto
+c'era. `{all:7, recent:6, starred:1, shared:1, published:1}`; prima 7 cinque
+volte.
 
 ---
 
