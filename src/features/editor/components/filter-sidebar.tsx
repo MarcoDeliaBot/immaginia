@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
+import { ImgSemplice } from "@/components/img-semplice";
 
 interface FilterSidebarProps {
   editor: Editor | undefined;
@@ -101,11 +102,9 @@ export const FilterSidebar = ({
                   ci lascia leggere — le stesse che avevano fatto sparire le
                   anteprime dei livelli. Il risultato vero lo dà il clic. */}
               {sorgente ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <ImgSemplice
                   src={sorgente}
-                  alt=""
-                  data-testid="filter-preview"
+                  testid="filter-preview"
                   style={{ filter: CSS_EFFETTI[filter] ?? "none" }}
                   className="size-12 shrink-0 rounded-md object-cover"
                 />

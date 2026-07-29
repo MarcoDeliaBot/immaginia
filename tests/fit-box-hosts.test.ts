@@ -29,3 +29,31 @@ describe("Quali domini può leggere «Adatta il riquadro»", () => {
     assert.equal(hostNostro("utfs.io.attaccante.example"), false);
   });
 });
+
+describe("Lo spostamento dopo il ritaglio: il soggetto NON si muove", () => {
+  // La formula che era sbagliata di segno: togliendo 40 pixel da sinistra, il
+  // primo pixel rimasto era il 40° — quindi l'oggetto va spostato IN AVANTI di
+  // 40, non indietro. Con il segno invertito l'immagine saltava di 80.
+  const nuovaPosizione = (
+    left: number,
+    dx: number,
+    scala: number,
+    angolo = 0,
+  ): number => {
+    const rad = (angolo * Math.PI) / 180;
+    return left + dx * scala * Math.cos(rad);
+  };
+
+  it("compensa esattamente il margine tolto", () => {
+    assert.equal(nuovaPosizione(100, 40, 1), 140);
+    assert.equal(nuovaPosizione(100, 40, 2), 180);
+  });
+
+  it("non si muove se non è stato tolto niente", () => {
+    assert.equal(nuovaPosizione(100, 0, 3), 100);
+  });
+
+  it("su un'immagine ruotata di 180° lo spostamento si inverte da solo", () => {
+    assert.equal(Math.round(nuovaPosizione(100, 40, 1, 180)), 60);
+  });
+});

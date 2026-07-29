@@ -27,6 +27,7 @@ import {
 import { cn } from "@/lib/utils";
 import { t, useI18n } from "@/lib/i18n";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { ImgSemplice } from "@/components/img-semplice";
 
 interface LayersSidebarProps {
   editor: Editor | undefined;
@@ -449,8 +450,7 @@ export const LayersSidebar = ({
                   {layerPreviewText((o as { text?: string }).text ?? "")}
                 </span>
               ) : thumb ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={thumb} alt="" className="max-h-[38px] max-w-[88%] object-contain" />
+                <ImgSemplice src={thumb} className="max-h-[38px] max-w-[88%] object-contain" />
               ) : (
                 <span className="flex items-center gap-1.5 text-slate-700">
                   <Icon className="size-4" />

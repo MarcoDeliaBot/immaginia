@@ -210,11 +210,17 @@ export const adattaRiquadroAncheDalServer = async (
   const scalaX = immagine!.scaleX ?? 1;
   const scalaY = immagine!.scaleY ?? 1;
   const radianti = ((immagine!.angle ?? 0) * Math.PI) / 180;
-  // `dx`/`dy` arrivano dal server in pixel dell'immagine: qui diventano
-  // spostamento sul foglio, ruotato come l'oggetto — se no, un'immagine
-  // inclinata scivolerebbe di lato.
-  const dx = (esito.dx ?? 0) * -1 * scalaX;
-  const dy = (esito.dy ?? 0) * -1 * scalaY;
+  // `dx`/`dy` arrivano dal server come ORIGINE del ritaglio in pixel
+  // dell'immagine: quanti pixel sono stati tolti da sinistra e dall'alto.
+  //
+  // ── IL SEGNO (29/7, Marco: «l'immagine si e' spostata») ──
+  // Qui c'era un `* -1` di troppo e l'immagine si muoveva al CONTRARIO. Il
+  // ragionamento e' questo: togliendo 40 pixel a sinistra, il primo pixel
+  // rimasto era il 40° — quindi per lasciare il soggetto dov'era, l'oggetto
+  // va spostato in avanti di 40, non indietro. E' la stessa formula del giro
+  // in locale, che infatti non sbagliava.
+  const dx = (esito.dx ?? 0) * scalaX;
+  const dy = (esito.dy ?? 0) * scalaY;
   const nuovoLeft = (immagine!.left ?? 0) + dx * Math.cos(radianti) - dy * Math.sin(radianti);
   const nuovoTop = (immagine!.top ?? 0) + dx * Math.sin(radianti) + dy * Math.cos(radianti);
 
