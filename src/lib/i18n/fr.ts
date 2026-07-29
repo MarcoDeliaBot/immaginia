@@ -1964,4 +1964,5 @@ export const fr: Record<TranslationKey, string> = {
   "images.uploadTooBig": "Cette photo pèse {mb} Mo : la limite est de {max} Mo. Choisissez-en une plus légère ou réduisez-la.",
   "images.uploadFailed": "Impossible d'envoyer la photo. Vérifiez votre connexion et réessayez.",
   "images.uploadLimit": "JPG, PNG ou WebP · jusqu'à {max} Mo",
+  "editor.campaign": "Campagne : tous les formats d'un coup",
 };

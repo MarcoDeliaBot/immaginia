@@ -1967,4 +1967,5 @@ export const nl: Record<TranslationKey, string> = {
   "images.uploadTooBig": "Deze foto is {mb} MB — de limiet is {max} MB. Kies een kleinere of verklein hem eerst.",
   "images.uploadFailed": "De foto kon niet worden geüpload. Controleer je verbinding en probeer opnieuw.",
   "images.uploadLimit": "JPG, PNG of WebP · tot {max} MB",
+  "editor.campaign": "Campagne: alle formaten in één keer",
 };

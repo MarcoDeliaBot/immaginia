@@ -1967,4 +1967,5 @@ export const de: Record<TranslationKey, string> = {
   "images.uploadTooBig": "Dieses Foto ist {mb} MB groß — das Limit liegt bei {max} MB. Bitte ein kleineres wählen oder vorher verkleinern.",
   "images.uploadFailed": "Das Foto konnte nicht hochgeladen werden. Verbindung prüfen und erneut versuchen.",
   "images.uploadLimit": "JPG, PNG oder WebP · bis {max} MB",
+  "editor.campaign": "Kampagne: alle Formate auf einmal",
 };

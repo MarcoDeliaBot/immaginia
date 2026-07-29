@@ -48,6 +48,21 @@ export const CommandPaletteShell = ({ editor, onChangeActiveTool, onClose }: Pro
       { id: "flip-h", etichetta: t("props.flipH"), esegui: () => editor.flipHorizontal() },
       { id: "flip-v", etichetta: t("props.flipV"), esegui: () => editor.flipVertical() },
       {
+        // CAMPAGNE MULTI-FORMATO: lo stesso disegno in post, storia, card e A4,
+        // scaricati insieme. Il motore arriva a richiesta — chi non lo usa non
+        // lo scarica — e rimette la misura di partenza anche se qualcosa va
+        // storto (dettagli in `campaign-export.ts`).
+        id: "campaign",
+        etichetta: t("editor.campaign"),
+        nota: "1080×1080 · 1080×1920 · 1200×628 · A4",
+        esegui: async () => {
+          const { esportaCampagna } = await import(
+            "@/features/editor/utils/campaign-export"
+          );
+          await esportaCampagna(editor);
+        },
+      },
+      {
         id: "png",
         etichetta: t("navbar.download.png"),
         nota: t("navbar.export"),

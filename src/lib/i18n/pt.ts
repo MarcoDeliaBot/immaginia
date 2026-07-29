@@ -1967,4 +1967,5 @@ export const pt: Record<TranslationKey, string> = {
   "images.uploadTooBig": "Esta foto tem {mb} MB: o limite é {max} MB. Escolha uma mais leve ou reduza-a antes.",
   "images.uploadFailed": "Não foi possível carregar a foto. Verifique a ligação e tente novamente.",
   "images.uploadLimit": "JPG, PNG ou WebP · até {max} MB",
+  "editor.campaign": "Campanha: todos os formatos de uma vez",
 };
