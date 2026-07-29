@@ -1964,4 +1964,7 @@ export const hu: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "Direct sharing works on phones and tablets: the system sheet opens with Instagram, TikTok and the rest. On a computer, download the file.",
   "editor.saveGuardImages": "Not saved: this change would have removed an image that failed to load. Reload the page so the image can load again.",
   "video.clipActions": "Clip actions",
+  "images.uploadTooBig": "This photo is {mb} MB — the limit is {max} MB. Try a smaller one, or reduce it first.",
+  "images.uploadFailed": "The photo could not be uploaded. Check your connection and try again.",
+  "images.uploadLimit": "JPG, PNG or WebP · up to {max} MB",
 };

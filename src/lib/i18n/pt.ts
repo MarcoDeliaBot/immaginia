@@ -1964,4 +1964,7 @@ export const pt: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "A partilha direta funciona em telemóvel e tablet: abre-se a folha do sistema com Instagram, TikTok e os restantes. No computador, transfere o ficheiro.",
   "editor.saveGuardImages": "Não guardado: esta alteração teria removido uma imagem que não carregou. Recarrega a página.",
   "video.clipActions": "Ações do clipe",
+  "images.uploadTooBig": "Esta foto tem {mb} MB: o limite é {max} MB. Escolha uma mais leve ou reduza-a antes.",
+  "images.uploadFailed": "Não foi possível carregar a foto. Verifique a ligação e tente novamente.",
+  "images.uploadLimit": "JPG, PNG ou WebP · até {max} MB",
 };

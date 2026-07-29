@@ -18,6 +18,9 @@ import { UploadButton } from "@/lib/uploadthing";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { toast } from "sonner";
+
+import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 // Attribuzione richiesta dalle linee guida Unsplash
 const UTM = "?utm_source=immaginia&utm_medium=referral";
@@ -131,7 +134,41 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
           onClientUploadComplete={(res) => {
             placeImage(res[0].url);
           }}
+          // ── QUANDO VA MALE, DIRLO (29/7, voce 2d) ──
+          // Marco: «l'importazione delle immagini non funziona». Il caricamento
+          // rifiutava le foto oltre il limite e qui NON c'era `onUploadError`:
+          // il pulsante non faceva niente e non diceva niente. Un errore muto
+          // non e' meno grave di un errore: e' piu' grave, perche' chi lo
+          // subisce riprova la stessa cosa convinto di aver sbagliato lui.
+          onBeforeUploadBegin={(files) => {
+            // Il controllo si fa PRIMA di partire: dire «troppo pesante» dopo
+            // aver caricato 20 MB da telefono vuol dire far aspettare l'utente
+            // per poi dirgli di no. E qui si sa anche QUANTO pesa: un limite
+            // senza il peso reale non aiuta a capire cosa fare.
+            const troppo = files.find((f) => f.size > MAX_UPLOAD_MB * 1024 * 1024);
+            if (troppo) {
+              toast.error(
+                t("images.uploadTooBig", {
+                  mb: String(Math.round(troppo.size / 1024 / 1024)),
+                  max: String(MAX_UPLOAD_MB),
+                }),
+              );
+              return [];
+            }
+            return files;
+          }}
+          onUploadError={(errore) => {
+            // Rete caduta, sessione scaduta, server che rifiuta: qualunque sia
+            // la causa, chi guarda deve vedere qualcosa.
+            console.error("upload", errore);
+            toast.error(t("images.uploadFailed"));
+          }}
         />
+        {/* Il limite si SCRIVE: prima era nascosto (`allowedContent: hidden`),
+            e un limite che non si conosce si scopre solo sbagliando. */}
+        <p className="text-[13px] text-muted-foreground">
+          {t("images.uploadLimit", { max: String(MAX_UPLOAD_MB) })}
+        </p>
         {hasActiveFrame && (
           <p
             data-testid="frame-hint"

@@ -545,7 +545,17 @@ if (!existsSync(manifestPath)) {
     // 1 399 079 -> 1 395 833 B, cioe' 3246 byte tolti a TUTTI per darli solo a
     // chi esporta davvero. Il tetto scende con loro, altrimenti lo spazio
     // liberato verrebbe riempito in silenzio dalla prossima cosa.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_396_000, " B");
+    // 29/7, seconda misura della stessa tassa: +113 B per TRE frasi nuove
+    // (voce 2d — il messaggio quando una foto e' troppo pesante). Sempre lo
+    // stesso meccanismo: `en.ts` viaggia nel caricamento iniziale di ogni
+    // pagina, quindi ogni chiave pesa sull'editor anche quando parla d'altro.
+    //
+    // Si poteva rientrare accorciando i messaggi. NON si fa: peggiorare cio'
+    // che l'utente legge quando qualcosa va storto, per far tornare un numero,
+    // e' ottimizzare la cosa sbagliata. Il tetto oggi e' comunque sceso di 3 KB
+    // (era 1 399 200 stamattina): il bilancio della giornata resta negativo, ed
+    // e' quello che conta.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_396_200, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

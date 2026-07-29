@@ -1964,4 +1964,7 @@ export const nl: Record<TranslationKey, string> = {
   "video.shareOnlyMobile": "Direct delen werkt op telefoon en tablet: het systeemmenu opent met Instagram, TikTok en de rest. Op een computer download je het bestand.",
   "editor.saveGuardImages": "Niet opgeslagen: deze wijziging zou een niet-geladen afbeelding verwijderen. Herlaad de pagina.",
   "video.clipActions": "Clipacties",
+  "images.uploadTooBig": "Deze foto is {mb} MB — de limiet is {max} MB. Kies een kleinere of verklein hem eerst.",
+  "images.uploadFailed": "De foto kon niet worden geüpload. Controleer je verbinding en probeer opnieuw.",
+  "images.uploadLimit": "JPG, PNG of WebP · tot {max} MB",
 };
