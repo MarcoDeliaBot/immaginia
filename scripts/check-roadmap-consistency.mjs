@@ -1029,11 +1029,31 @@ check(
 // l'ha letta (io). Questo controllo pretende che la smentita resti scritta:
 // senza, la prossima rilettura ripesca la frase vecchia — sta ancora li',
 // barrata, ed e' giusto che ci resti perche' spiega da dove nasceva l'errore.
+//
+// ⚠️ RISCRITTO SUBITO, PERCHE' LA PRIMA VERSIONE ERA ROSSA SOLO IN CI.
+// Cercava una frase che ATTRAVERSA un a capo («...continua a non\nfunzionare»).
+// Su Windows i file hanno CRLF, quindi la ricerca non trovava niente e il
+// controllo passava; su Linux hanno LF, la trovava, e il controllo falliva.
+// Verde sulla macchina di chi l'ha scritto, rosso in CI: **la stessa famiglia
+// del difetto che questa release e' nata per correggere**, ripetuta nello
+// stesso commit che la raccontava.
+//   Regola, adesso scritta: **un controllo non cerca mai attraverso un a
+//   capo.** Un a capo non e' un carattere, e' una convenzione di sistema
+//   operativo — e nel testo, dove va a capo una frase, e' un caso.
+//
+// E la regola vera non era «la frase non deve esserci»: la frase sbagliata
+// RESTA, barrata, perche' spiega da dove nasceva l'errore. Deve solo non
+// comparire mai SENZA la barratura — che si verifica contando, su una riga
+// sola, quindi indipendentemente da come il sistema va a capo.
+const FRASE_SBAGLIATA = "Finche' e' rossa Vercel non pubblica";
+const volteScritta = continua.split(FRASE_SBAGLIATA).length - 1;
+const volteBarrata = continua.split("~~" + FRASE_SBAGLIATA).length - 1;
 check(
   continua.includes("Vercel costruisce a ogni push") &&
     roadmap.includes("Vercel costruisce a ogni push") &&
-    !continua.includes("Finche' e' rossa Vercel non pubblica — quindi «continua a non\nfunzionare» era vero due volte."),
-  "resta scritto che Vercel pubblica anche con la CI rossa (la frase opposta era falsa)",
+    volteScritta > 0 &&
+    volteScritta === volteBarrata,
+  `la frase sbagliata su Vercel compare solo barrata, con la smentita accanto (${volteBarrata}/${volteScritta})`,
 );
 // E il motivo per cui il rosso conta lo stesso, che e' un altro: si pubblica
 // senza rete. Se sparisse, «la CI e' rossa» tornerebbe a sembrare un dettaglio.
@@ -1041,6 +1061,35 @@ check(
   roadmap.includes("si sta pubblicando senza rete") && stato.includes("si pubblica senza rete"),
   "resta scritto perche' un ramo rosso conta anche se il deploy parte lo stesso",
 );
+
+// ── NESSUN CONTROLLO PUO' CERCARE ATTRAVERSO UN A CAPO ──────────────────────
+// Regola nata il 29/7 da un difetto vero, e resa automatica perche' ricordarsela
+// non è bastato: la prima versione del controllo qui sopra cercava una frase che
+// attraversava un a capo. Su Windows i file hanno CRLF, quindi non la trovava e
+// il controllo passava; su Linux hanno LF, la trovava, e il ramo diventava
+// rosso. Un a capo non e' un carattere del testo: e' una convenzione del sistema
+// operativo, e per di piu' dove va a capo una frase in un documento e' un caso —
+// basta riscrivere un paragrafo e un controllo del genere cambia esito da solo.
+//
+// Questo guarda il PROPRIO sorgente. Non e' ricorsione: e' l'unico punto in cui
+// il difetto puo' rientrare, perche' e' qui che si scrivono le stringhe cercate.
+{
+  const sorgente = read("scripts/check-roadmap-consistency.mjs");
+  // Righe di CODICE, non commenti: la spiegazione qui sopra nomina `\n` apposta
+  // e cancellarla per far passare il controllo sarebbe la trappola gia' pagata
+  // due volte (cercare nel sorgente e pescare il commento che spiega perche').
+  const colpevoli = sorgente
+    .split(/\r?\n/)
+    .map((riga, i) => [i + 1, riga])
+    .filter(([, riga]) => !riga.trim().startsWith("//"))
+    .filter(([, riga]) => /\.includes\((["'])(?:(?!\1)[^\\]|\\.)*\\n/.test(riga));
+  check(
+    colpevoli.length === 0,
+    `nessun controllo cerca attraverso un a capo${
+      colpevoli.length ? ` (righe: ${colpevoli.map(([n]) => n).join(", ")})` : ""
+    }`,
+  );
+}
 
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${

@@ -45,6 +45,33 @@ la prova, la corsa è arrivata più in là — e lì è stata **annullata dal
 `timeout-minutes: 15`** del job, dentro `test:e2e:a11y`. Non fallita: **tagliata**,
 con tutte le suite fino a quel punto verdi.
 
+> #### ⚠️ E un terzo, che ho introdotto io — nello stesso commit in cui scrivevo la lezione
+>
+> Il controllo nuovo che doveva impedire il ritorno della frase falsa su Vercel
+> **era rosso solo in CI**. Cercava una frase che **attraversa un a capo**
+> (`…continua a non\nfunzionare…`): su Windows i file hanno **CRLF**, quindi non
+> la trovava e il controllo passava; su Linux hanno **LF**, la trovava, e il
+> ramo diventava rosso. `npm run check` in locale: EXIT=0. In CI: 122/123.
+>
+> **Verde sulla macchina di chi l'ha scritto, rosso ovunque altro** — cioè
+> esattamente la frase con cui ho descritto il difetto della prova del
+> caricamento, due paragrafi più sopra, nello stesso commit.
+>
+> **Un a capo non è un carattere del testo**: è una convenzione di sistema
+> operativo, e per di più *dove* va a capo una frase in un documento è un caso —
+> basta riscrivere un paragrafo e un controllo così cambia esito da solo.
+>
+> Due correzioni. La prima: la regola era sbagliata in partenza. Non volevo
+> vietare la frase — la frase sbagliata **resta**, barrata, perché spiega da dove
+> nasceva l'errore; deve solo non comparire mai *senza* la barratura. Adesso si
+> verifica **contando** le occorrenze e le barrature, su una riga sola.
+> La seconda: la regola «un controllo non cerca mai attraverso un a capo» è
+> diventata **automatica**, non ricordata — il gate legge il proprio sorgente e
+> boccia qualunque `.includes()` con un `\n` dentro, guardando le righe di
+> codice e non i commenti (la trappola del commento che spiega il difetto è già
+> stata pagata due volte). Controprova su sei casi: pesca i due difetti veri,
+> compresa la riga esatta che ha fatto rossa la CI, e non tocca i quattro sani.
+
 Non è una regressione: il tetto era stato scelto quando le suite erano meno, e
 da allora ne sono state aggiunte **sei** (tool-pages, cockpit, card-actions,
 brand-kit, analytics-mie, seo) senza che nessuno rimisurasse il budget. Il
@@ -155,8 +182,8 @@ gate scritto una riga per volta protegge il passato, non il presente.
 
 **Che cosa è stato fatto.** Le cinque code riallineate ai fatti; le voci chiuse
 marcate con la release che le ha chiuse invece di essere cancellate (chi legge
-deve poter vedere **quando**); e **ventuno controlli nuovi** nel gate (102 →
-**123**) — le chiusure delle release 45-49 e, soprattutto, **otto controlli al
+deve poter vedere **quando**); e **ventidue controlli nuovi** nel gate (102 →
+**124**) — le chiusure delle release 45-49 e, soprattutto, **otto controlli al
 contrario**: la coda pubblica non può contenere le frasi delle cose appena
 consegnate. Più uno che confronta la **data** stampata sulla roadmap pubblica
 con quella dichiarata qui: era ferma di due giorni, perché la versione è una
@@ -181,7 +208,7 @@ SSH del VPS, licenza dei contenuti.
 
 `npm run check` completo **EXIT=0** — typecheck, lint, audit runtime 0
 vulnerabilità, unitari, coverage, resilienza, build e budget. Coerenza roadmap
-**123/123** (erano 102). Suite del browser: **`npm run staging` verde su tutte e
+**124/124** (erano 102). Suite del browser: **`npm run staging` verde su tutte e
 dodici le suite**, audit SEO su 32 pagine compreso.
 
 **Controprova dei controlli nuovi**, perché un controllo che non è mai stato

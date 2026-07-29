@@ -52,6 +52,34 @@ prima. Portato a 30 minuti, con scritto nel workflow che **non e' la soluzione
 giusta**: quella e' spezzare il job in job paralleli (stessi minuti fatturati,
 un terzo dell'attesa), e tocca anche `scripts/staging.mjs`. In coda.
 
+**E un terzo difetto l'ho introdotto io, nello stesso commit in cui scrivevo la
+lezione.** Il controllo nuovo che doveva impedire il ritorno della frase falsa
+su Vercel **era rosso solo in CI**: cercava una frase che ATTRAVERSA un a capo
+(`…continua a non\nfunzionare…`). Su Windows i file hanno CRLF, quindi non la
+trovava e passava; su Linux hanno LF, la trovava, e falliva. `npm run check` in
+locale EXIT=0, in CI 122/123. **Verde sulla macchina di chi l'ha scritto, rosso
+ovunque altro** — la stessa identica frase con cui avevo descritto il difetto
+della prova del caricamento, due paragrafi sopra.
+
+**Un a capo non e' un carattere del testo**: e' una convenzione di sistema
+operativo, e dove va a capo una frase in un documento e' un caso — basta
+riscrivere un paragrafo e un controllo cosi' cambia esito da solo.
+
+Corretto due volte. La regola era sbagliata in partenza: non volevo vietare la
+frase, che **resta barrata** perche' spiega da dove nasceva l'errore; deve solo
+non comparire mai SENZA barratura. Ora si **conta**, su una riga sola. E la
+regola «un controllo non cerca mai attraverso un a capo» e' diventata
+automatica: il gate legge il proprio sorgente e boccia ogni `.includes()` con un
+`\n` dentro, guardando le righe di codice e non i commenti. Controprova su sei
+casi — pesca i due difetti veri (compresa la riga esatta che ha fatto rossa la
+CI) e non tocca i quattro sani.
+
+**Da ricordare, perche' e' il vero costo della giornata:** ho dichiarato
+verificato un lavoro con `npm run check` verde in locale, e non lo era. La
+verifica locale su Windows **non riproduce il checkout di Linux**: fine riga
+diverse, lingua diversa. Sono due differenze note, e mi hanno fregato tutte e
+due nello stesso giorno.
+
 **Due cose imparate scrivendo la correzione**, entrambe per misura:
 · la controprova in `en-US`, `it-IT` e `de-DE` è l'unica che dimostra qualcosa —
   in italiano sarebbe stata verde anche la logica vecchia;
@@ -89,8 +117,8 @@ volta, e le release 45-48 non ne avevano nessuna: le loro chiusure non potevano
 contraddire niente. Un gate costruito così protegge il passato, non il presente
 — stessa famiglia dell'audit SEO che leggeva la sitemap invece delle rotte.
 
-**Il rimedio, oltre a riscrivere le code:** ventuno controlli nuovi (102 →
-**123**), di cui **otto al contrario** — la coda pubblica non può contenere le
+**Il rimedio, oltre a riscrivere le code:** ventidue controlli nuovi (102 →
+**124**), di cui **otto al contrario** — la coda pubblica non può contenere le
 frasi delle cose appena consegnate. Un controllo che dice «questa riga NON deve
 esserci» è l'unico che si accorge di una promessa diventata bugia. Più uno che
 confronta la **data** stampata sulla roadmap pubblica con quella di ROADMAP.md:
