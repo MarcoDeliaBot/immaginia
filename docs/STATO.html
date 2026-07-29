@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.29-48</title>
+  <title>Immaginia · Stato 2026.07.29-49</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,29 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.29-48 · aggiornata 29 luglio 2026</p>
-    <h1>La Dashboard suggerisce, non elenca</h1>
-    <p class="lead">Marco: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Primi due interventi dei quattro: il blocco viola è stato <b>cancellato</b> e al suo posto ci sono l&apos;ultimo progetto con la sua azione e i tre percorsi di creazione; i template sono saliti sopra Quest, e Quest è scesa da mezza pagina a <b>111 pixel</b> senza perdere niente.</p>
+    <p class="meta">ROADMAP 2026.07.29-49 · aggiornata 29 luglio 2026</p>
+    <h1>Il ramo era rosso, e le code dicevano il passato</h1>
+    <p class="lead">Due cose. <b>Il ramo principale falliva da un&apos;ora</b>, quindi Vercel non pubblicava e le correzioni della 48 non erano online: chi diceva «continua a non funzionare» aveva ragione. E le <b>code</b> — in fondo ai documenti, dove nessuno rilegge — erano ferme al 27 luglio, mentre le release 43-48 consegnavano quattordici lavori. La roadmap pubblica prometteva come «in arrivo» <b>sei cose</b> che chiunque poteva già usare.</p>
   </header>
 
-  <h2>Ultima consegna — le immagini che sparivano</h2>
+  <h2>Ultima consegna — il ramo rosso, e le code riallineate</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">49 · BLOCCANTE</span><h3>Rosso il ramo, ferma la pubblicazione</h3><p>Finché il controllo di GitHub fallisce, <b>Vercel non pubblica</b>. Le correzioni della 48 — anteprime, «adatta il riquadro», caricamento foto — erano scritte e <b>non erano online</b>. Due tentativi su due, quindi non instabilità.</p></article>
+    <article class="card warn"><span class="tag warn">49 · E IL PRODOTTO NON C&apos;ENTRAVA</span><h3>Una parola tradotta, la terza volta</h3><p>L&apos;errore di caricamento il prodotto lo dice in tutte e 32 le lingue. Era la <b>prova</b> a cercare «riprova» per dieci secondi e «again» solo dopo: su CI, che parla inglese, quando finalmente guardava la parola giusta l&apos;avviso era sparito — <b>misurato: vive 4,2 secondi</b>. Verde sulla macchina di chi l&apos;ha scritta, rosso ovunque altro.</p></article>
+    <article class="card ok"><span class="tag ok">49 · CONTROPROVA</span><h3>Tre lingue, non una</h3><p>La stessa sequenza in <code>en-US</code>, <code>it-IT</code> e <code>de-DE</code>. Con la logica vecchia sarebbe stata verde <b>solo in italiano</b>. Adesso l&apos;attesa si aggancia al <b>tipo</b> dell&apos;avviso, che non si traduce, e verifica che dica una frase e non un codice.</p></article>
+    <article class="card warn"><span class="tag warn">49 · TROVATO SCRIVENDOLA</span><h3>Un verde per il motivo sbagliato, evitato</h3><p>Anche l&apos;avviso del controllo precedente (la foto da 17 MB) è <code>data-type=&quot;error&quot;</code>: cercarlo subito avrebbe detto OK <b>anche se il caricamento fosse tornato muto</b>. Ora si aspetta che sparisca prima di provocare il nuovo.</p></article>
+    <article class="card warn"><span class="tag warn">49 · CONTATO</span><h3>Sei riquadri su quattordici promettevano il passato</h3><p>Sulla roadmap <b>pubblica</b>: il limite di 16 MB sulle foto, il messaggio d&apos;errore del caricamento, le tre correzioni del telefono, lo sfondo senza fantasmi, Ctrl+K e le campagne. Più <b>4 su 11</b> nella coda autonoma. Tutte consegnate fra il 27 e il 29 luglio.</p></article>
+    <article class="card warn"><span class="tag warn">49 · PEGGIO</span><h3>«Cosa manca DAVVERO»: cinque su sei erano fatte</h3><p><code>CONDIVIDERE-CON-CHATGPT.md</code> esiste perché un assistente esterno non riproponga il fatto. Sotto quel titolo elencava animazioni, penna Bézier, maschere, CSV e mockup: <b>tutte consegnate</b>. Diceva l&apos;esatto contrario del suo scopo.</p></article>
+    <article class="card key"><span class="tag key">49 · PERCHÉ È PASSATA</span><h3>Il gate era verde, 102 su 102</h3><p>Controlla che la <b>versione</b> sia identica in otto documenti e che certe stringhe <b>congelate</b> ci siano o non ci siano — scritte a mano, una release per volta. Le release 45-48 non ne avevano nessuna: le loro chiusure non potevano contraddire niente. Un gate costruito così protegge il passato, non il presente.</p></article>
+    <article class="card ok"><span class="tag ok">49 · RIMEDIO</span><h3>Quattro controlli al contrario</h3><p>Oltre alle chiusure delle release 45-49, il gate adesso pretende che la coda pubblica <b>non contenga</b> le frasi delle cose appena consegnate. Un controllo che dice «questa riga NON deve esserci» è l&apos;unico che si accorge di una promessa diventata bugia. Coerenza da <b>102 a 122</b>.</p></article>
+    <article class="card ok"><span class="tag ok">49 · SCELTA</span><h3>Le voci chiuse non sono state cancellate</h3><p>Portano la <b>release che le ha chiuse</b>. Cancellarle avrebbe tolto la data, e senza data una chiusura non si verifica: si crede. Chi rilegge deve poter risalire a quando.</p></article>
+    <article class="card warn"><span class="tag warn">49 · DATA FERMA</span><h3>«Aggiornata 27 luglio» su una pagina del 29</h3><p>La roadmap pubblica stampa la versione (una costante, controllata) e accanto una <b>data scritta a mano</b>, che nessun controllo guardava. Due giorni indietro sulla pagina che serve a dire quanto siamo aggiornati.</p></article>
+  </div>
+
+  <h2>La specifica che regge la Dashboard — La Dashboard suggerisce, non elenca</h2>
+  <p class="note">Marco, 27/7: «<b>La dashboard non deve mostrare tutto ciò che l&apos;utente ha fatto. Deve suggerirgli la cosa migliore da fare adesso.</b>» Resta scritta qui perché è la specifica di tutto il Creative Cockpit, e i quattro interventi che ne discendono sono chiusi (rel. 26, 33, 31, 42, 46). L&apos;unico pezzo ancora aperto sono le <b>sezioni dell&apos;elenco progetti</b>.</p>
+
+  <h2>Consegne precedenti — le immagini che sparivano</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">44 · INCIDENTE</span><h3>Un errore temporaneo diventava una perdita definitiva</h3><p>L&apos;immagine non si caricava, Fabric <b>scartava l&apos;oggetto</b>, e il salvataggio automatico scriveva un disegno senza quella foto. Chi apriva e non toccava niente non perdeva nulla; chi apriva e spostava un testo distruggeva la foto senza saperlo.</p></article>
     <article class="card ok"><span class="tag ok">44 · CHIUSO</span><h3>Un salvataggio non può portare via un&apos;immagine</h3><p>Al primo salvataggio dopo l&apos;apertura si confronta il numero di immagini col documento caricato: se ne mancano non le ha tolte l&apos;utente, che non ha ancora fatto niente.</p></article>
@@ -256,22 +273,30 @@
   </div>
 
   <h2>Cosa posso fare autonomamente</h2>
-  <p class="note"><b>Coda riscritta il 27/7.</b> La precedente elencava dodici voci di cui <b>sette erano già consegnate</b> (quinto split, team/Kanban, sottotitoli, Capacitor, diagrammi, attestati, generatore): una coda che ripropone il lavoro fatto non è una coda, è rumore. In cima adesso c&apos;è il <b>Creative Cockpit</b> chiesto da Marco il 27/7.</p>
+  <p class="note"><b>Coda riallineata il 29/7 (rel. 49) — e la stessa cosa era già successa il 27/7.</b> Quella riscritta il 27/7 aveva dodici voci; il 29 luglio <b>cinque erano state consegnate</b> e stavano ancora lì: gli interventi 3 e 4 del Creative Cockpit (rel. 33 e 31), il motore del Controllo qualità (rel. 42), il Ctrl+K che esegue e le campagne multi-formato (rel. 46). Una coda che ripropone il lavoro fatto non è una coda, è rumore — e chi la legge smette di fidarsi anche delle righe giuste. Questa è verificata <b>contro il repository</b>, non contro la coda precedente: è così che l&apos;errore si riproduceva.</p>
   <div class="card">
     <ol class="queue">
-      <li><b>Creative Cockpit, intervento 3</b> (Marco, 27/7): schede con anteprima più grande, titolo modificabile sul posto e azioni rapide al passaggio del mouse; i <b>dieci filtri</b> raccolti in due menu (Filtra / Ordina) con barra sticky; <b>sidebar espandibile</b> con le parole accanto alle icone e badge numerici. <i>Interventi 1 e 2 chiusi nella release 26.</i></li>
-      <li><b>Creative Cockpit, intervento 4</b>: «Da completare» — i suggerimenti che dicono cosa manca (un pubblico senza versione Storia, tre progetti senza titolo, un numero di telefono al bordo).</li>
-      <li>Controllo qualità del progetto (margini, contrasto, font piccoli, risoluzione, CTA) con correzione automatica — il pezzo del Cockpit con più valore e più lavoro.</li>
-      <li>Barra comandi universale Ctrl+K: cerca ed <b>esegue</b> («crea una storia Instagram», «duplica Verde piante»).</li>
-      <li>Pacchetti campagna: un contenitore che genera post, storia, locandina, copertina e carosello coordinati.</li>
+      <li><b>Sezioni dell&apos;elenco progetti</b>: «Continua a lavorare», «Condivisi con te», «Pubblicati» come <b>raggruppamenti</b>, non come filtri. È l&apos;ultimo pezzo del punto 3 di Marco ancora aperto — la toolbar a una riga con le cinque viste è chiusa dalla rel. 37.</li>
+      <li><b>Livelli Magici su più oggetti</b> (Marco, 29/7): oggi trova le scritte e <b>un</b> soggetto, quindi su un paesaggio risponde «non ho trovato niente». Serve segmentazione a punti o un modello libero nel browser — <i>da misurare prima il costo in byte: un modello nel pacchetto peserebbe quanto mezzo editor</i>.</li>
+      <li><b>Il pulsante che corregge</b> nel Controllo qualità: il motore che trova margini, contrasti, testi piccoli e immagini ingrandite c&apos;è dalla rel. 42; sistemarli è ancora a mano. Il «correggi da solo» va deciso caso per caso — spostare un testo è innocuo, riscrivere un refuso no.</li>
+      <li><b>Export animato in GIF</b>: il video MP4/WebM c&apos;è dalla rel. 35. La GIF vuole un codificatore LZW e 256 colori, e a metà darebbe file che certi programmi non aprono.</li>
+      <li><b>Multi-brand</b>: oggi il Brand Kit è uno per persona. Più kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand».</li>
+      <li>Avatar fuori dal database (D4): oggi sono data URL nella colonna <code>image</code>, letti a ogni accesso.</li>
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>
       <li>Collegamento dell’adapter Redis/VPS del rate-limit (codice già pronto).</li>
       <li>Editoriale completo en/it/pt/ru, arabo/RTL e lingue CJK.</li>
       <li>Voto e moderazione della roadmap, ciclo ticket→rilascio.</li>
-      <li>SDK plugin interno, permessi e sandbox preparatoria.</li>
-      <li>Workflow n8n esportabili e monitoraggio delle release.</li>
+      <li>SDK plugin interno, permessi e sandbox preparatoria; workflow n8n esportabili e monitoraggio delle release.</li>
     </ol>
+  </div>
+
+  <h2>Aperto, ma non mio</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">1g · IMPOSSIBILE</span><h3>Diff pixel contro il mockup</h3><p>Serve il <b>PNG del mockup su disco</b>. Ce l&apos;ho come immagine in conversazione, non come file: senza un originale da dare allo strumento non è un lavoro rimandato, è un lavoro che non si può fare.</p></article>
+    <article class="card key"><span class="tag key">2f · SERVE MARCO</span><h3>Generare musica con l&apos;AI</h3><p>Chiesto e mai entrato in roadmap. Esiste solo la musica di <b>sottofondo</b> nello Studio Video. Servono le repository che Marco aveva indicato.</p></article>
+    <article class="card key"><span class="tag key">2j · SERVE UN DETTAGLIO</span><h3>Il «+» da telefono nell&apos;editor vero</h3><p>Nel demo è presente, visibile e raggiungibile col dito (verificato con <code>elementFromPoint</code>, non col clic automatico). Nell&apos;editor vero la testata sotto <code>lg</code> è una striscia con <code>overflow-x-auto</code>, che può portare il pulsante fuori vista. Serve sapere cosa succede quando lo si preme.</p></article>
+    <article class="card key"><span class="tag key">COLORE</span><h3><code>--destructive</code> dal 45% al 40%</h3><p>Misurato e pronto da una riga: contrasto da 4,32 a 5,22, stessa tinta, e i pulsanti rossi migliorano. Non l&apos;ho toccato perché è un colore del <b>marchio</b>. Il messaggio d&apos;errore dell&apos;accesso è già a norma per conto suo (rel. 39).</p></article>
   </div>
 
   <h2>Infrastruttura a zero costi aggiuntivi</h2>

@@ -74,7 +74,7 @@ Metà del lavoro è già fatta, e nessuna analisi di mercato te lo dice.
 | Ridimensiona in un altro formato | ✅ |
 | Import PSD / SVG / PDF | ✅ |
 | Cronologia versioni | ✅ |
-| **Brand kit** (logo, colori, caratteri, contatti riusabili) | ⬜ **NO — spunta sbagliata, corretta il 27/7** |
+| **Brand kit** (logo, colori, caratteri, contatti riusabili) | ✅ **SÌ, dal 28/7** (rel. 40) — pagina `/brand-kit` e colori nel selettore dell'editor. *Storia della riga: il 26/7 era ✅ per errore, il 27/7 corretta in ⬜ perché non esisteva davvero, il 28/7 tornata ✅ perché è stata costruita. Resta fuori il multi-brand* |
 | Revisione e approvazioni con ruoli | ✅ bacheca Kanban |
 | QR e codici a barre · Collage · Diagrammi | ✅ |
 | Export PNG / JPG / PDF / **SVG** | ✅ |
@@ -101,6 +101,36 @@ modello di business, non una scelta tecnica.
 ## Parte 2 — Quello che manca davvero
 
 Dodici voci, verificate nel codice. Ordinate per **quanto servono a noi**.
+
+> ### ⚠️ STATO AGGIORNATO AL 29/7 (release 49) — leggere questo prima dell'elenco
+>
+> **Nove voci su dodici sono state consegnate** fra il 26 e il 28 luglio. Il
+> testo qui sotto è quello originale del 26/7 e **resta com'era**, perché
+> l'analisi vale anche a lavoro fatto: dice *perché* una cosa serviva e quanto
+> si pensava costasse, che è l'unico modo per capire dopo se la stima era buona.
+> Ma ogni voce adesso porta il suo stato in cima, e questa tabella è la lettura
+> veloce:
+>
+> | | Voce | Stato |
+> |---|---|---|
+> | **A1** | Animazioni ed export animato | ✅ **fatto 27/7** (rel. 35) — video MP4/WebM. **Resta la GIF** |
+> | **A2** | Modifica simultanea in tempo reale | ⬜ **aperta.** Confine confermato: richiede il VPS |
+> | **A3** | Modalità fusione (blend mode) | ✅ **fatto 26/7** (rel. 18) — otto modalità su ventisei, ognuna col nome italiano e la riga che dice a cosa serve |
+> | **A4** | Penna / curve di Bézier | ✅ **fatto 27/7** (rel. 35) |
+> | **B1** | Maschere vere sui livelli | ✅ **fatto 26/7** (rel. 18-19) |
+> | **B2** | Creazione in blocco da CSV | ✅ **fatto 26/7** — pagine o zip di PNG, e il punto e virgola di Excel italiano |
+> | **B3** | Export WebP | ✅ **fatto 26/7** — e nel farlo è saltato fuori che «Salva JPG» scaricava un PNG rinominato |
+> | **B4** | Mockup di prodotto | ✅ **fatto 27/7** (rel. 35) — i prodotti li disegniamo noi in vettoriale, così il problema della licenza sparisce invece di essere gestito |
+> | **B5** | Verifica accessibilità del **design** | ✅ **fatto** — leggibilità WCAG dal 26/7, motore completo dal 28/7 (rel. 42): testo relativo al foglio, contrasto sullo sfondo vero, risoluzione, elementi fuori foglio |
+> | **B6** | Lavagna collaborativa | ⬜ **aperta**, e resta legata ad A2 |
+> | **B7** | Calendario editoriale | ⬜ **aperta**, col confine dichiarato (la pubblicazione automatica non è codice) |
+> | **C** | Export video con WebCodecs | 🟡 **deciso diversamente** (rel. 35): né WebCodecs né ffmpeg.wasm, ma `MediaRecorder` sul flusso del canvas — zero dipendenze nuove, stessa accelerazione hardware |
+>
+> **Perché questo riquadro esiste.** Questo documento «dice al futuro quali
+> funzioni esistono già»: è scritto qui sotto, alla riga sulla spunta sbagliata
+> del Brand Kit. Lasciarlo fermo al 26/7 vuol dire che la prossima analisi
+> riparte da nove lavori fatti e li ripropone come mancanti — che è esattamente
+> l'errore contro cui il documento mette in guardia, al contrario.
 
 ### 🔴 A · Si nota subito
 

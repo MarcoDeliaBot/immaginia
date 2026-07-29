@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-49",
+    date: "2026-07-29",
+    title: "La roadmap pubblica dice la verita'",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Sulla roadmap pubblica sei cose erano promesse come «in arrivo» ed erano gia' disponibili da giorni: il limite di 16 MB sulle foto, il messaggio quando un caricamento non riesce, le tre correzioni del telefono, lo sfondo ricostruito senza fantasmi, Ctrl+K e le campagne multi-formato. Adesso stanno fra le cose fatte, dove dovevano stare.",
+      },
+      {
+        kind: "corretto",
+        text: "Anche l'elenco «cosa posso fare autonomamente» prometteva quattro lavori gia' consegnati (rifiniture del timbro clone, animazioni, mockup di prodotto, penna con curve). Al loro posto ci sono i lavori davvero aperti.",
+      },
+      {
+        kind: "migliorato",
+        text: "Un controllo automatico impedisce che ricapiti: adesso la coda pubblica non puo' contenere le frasi delle cose appena consegnate, e il controllo fallisce se ci tornano.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-48",
     date: "2026-07-29",
     title: "Le anteprime tornano, ovunque",

@@ -84,8 +84,29 @@ try {
   check(bytesSpediti === 0, `e il file non parte nemmeno: nessuna attesa inutile (${bytesSpediti} byte)`);
 
   // ── 3. UN CARICAMENTO CHE FALLISCE LO DICE ──
-  // Un PNG minuscolo, quindi sotto il limite: qui a fallire è il server (qui
-  // finto, in produzione una rete caduta o una sessione scaduta).
+  // Un PNG minuscolo, quindi sotto il limite: qui a fallire è il server (in
+  // produzione una rete caduta, una sessione scaduta, lo spazio non
+  // configurato).
+  //
+  // ── PERCHÉ QUESTO CONTROLLO È STATO RISCRITTO (29/7) ──
+  // Cercava la parola «riprova» per 10 secondi e SOLO DOPO la parola «again»
+  // per 2. Su una macchina italiana passava; su CI, che parla inglese, i primi
+  // 10 secondi finivano a vuoto e quando finalmente cercava «again» il
+  // messaggio era **già sparito**: misurato, l'avviso vive 4,2 secondi. Ramo
+  // principale rosso, e Vercel che non pubblica — quindi «continua a non
+  // funzionare» era vero due volte, e non per colpa del prodotto: il prodotto
+  // l'errore lo dice in tutte e trentadue le lingue.
+  //
+  // È la regola di CLAUDE.md pagata una terza volta: una prova non si aggancia
+  // a una parola tradotta. Ci si aggancia all'avviso, che ha un tipo stabile.
+  const AVVISO_ERRORE = '[data-sonner-toast][data-type="error"]';
+
+  // Prima di provocare il nuovo errore bisogna aspettare che sparisca quello
+  // del punto 2: è anche lui `data-type="error"`, quindi trovarlo qui darebbe
+  // un verde per il motivo sbagliato — la prova direbbe OK anche se il
+  // caricamento tornasse muto.
+  await pg.waitForSelector(AVVISO_ERRORE, { state: "detached", timeout: 15_000 });
+
   const png = Buffer.from(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
     "base64",
@@ -95,10 +116,23 @@ try {
     mimeType: "image/png",
     buffer: png,
   });
-  const dettoAllUtente = await aspettaTesto("riprova", 10_000).then(
-    (v) => v || aspettaTesto("again", 2000) || aspettaTesto("Riprova", 2000),
+
+  let messaggio = "";
+  try {
+    await pg.waitForSelector(AVVISO_ERRORE, { timeout: 10_000 });
+    messaggio = (await pg.locator(AVVISO_ERRORE).first().innerText()).trim();
+  } catch {
+    /* resta vuoto: sotto diventa un FAIL che dice cosa è comparso */
+  }
+  check(messaggio.length > 0, `un caricamento fallito non resta muto (visto: "${messaggio}")`);
+  // E deve dire qualcosa: un codice d'errore o una sigla non aiutano nessuno.
+  // La soglia è bassa apposta — serve a escludere «ko» o «500», non a
+  // giudicare la prosa. La frase più corta fra le 32 lingue supera i 30
+  // caratteri.
+  check(
+    messaggio.length > 20,
+    `e dice una frase, non un codice (${messaggio.length} caratteri)`,
   );
-  check(dettoAllUtente, "un caricamento fallito non resta muto");
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 200));
 } finally {

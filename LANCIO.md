@@ -93,6 +93,22 @@ di consenso Google (§2).
 
 Servono per “Password dimenticata” e per ricevere i feedback su
 `info@immaginia.com`. Senza, l’app funziona ma quelle email non partono.
+
+> **Aggiornamento 26/7 — la via consigliata non è più Vercel.** Su Vercel
+> `SMTP_PASS` è marcata «Sensitive» e **dopo il salvataggio non è più
+> rileggibile nemmeno dal proprietario**: se un giorno non sai più che password
+> avevi messo, non puoi controllarla, puoi solo riscriverla. Dal 26/7 il server
+> di posta si configura da **`/admin` → Impostazioni email**: la password si
+> salva cifrata, non torna mai indietro, e c’è una **prova di invio vera** che
+> riporta la risposta del server invece di dire «salvato» e basta. Le variabili
+> qui sotto continuano a funzionare e restano valide come alternativa.
+>
+> ⚠️ Resta una cosa **tua** perché tocca il server, non il codice: oggi
+> `mail.immaginia.com` risponde sulla 465 ma il certificato TLS è quello
+> **autofirmato di Plesk**, quindi l’invio viene rifiutato. Serve un Let’s
+> Encrypt e «proteggi il server di posta» in Plesk. Non ho disattivato la
+> verifica del certificato: è una scelta di sicurezza, e non è mia.
+
 Variabili su Vercel (`send-email.ts`):
 - `SMTP_HOST`, `SMTP_PORT` (465 = SSL, 587 = STARTTLS), `SMTP_USER`, `SMTP_PASS`
 - `EMAIL_FROM` (es. `Immaginia <info@immaginia.com>`)

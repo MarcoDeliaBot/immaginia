@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-48`, **tutte le anteprime tornano**: livelli, effetti e miniature delle pagine; «Adatta il riquadro» funziona anche sulle foto esterne e non sposta piu' il soggetto) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -30,6 +30,120 @@
 > file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
 > momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
+
+---
+
+## ✅ RELEASE 2026.07.29-49 — il ramo era rosso, e le code dicevano il passato
+
+### Prima cosa, perché blocca tutto: **`main` era ROSSO da un'ora**
+
+La release 48 era stata spinta, ma il controllo di GitHub falliva — e finché
+fallisce **Vercel non pubblica**. Quindi le correzioni della 48 (anteprime,
+«adatta il riquadro», caricamento foto) **non erano online**: chi le provava
+vedeva ancora i difetti di prima, e aveva ragione.
+
+**Falliva `smoke-upload-guard`**, il controllo «un caricamento fallito non resta
+muto». Due tentativi su due, quindi non instabilità.
+
+**E il prodotto non c'entrava niente.** L'errore lo dice, correttamente, in
+tutte e trentadue le lingue. Era la **prova** a essere sbagliata: cercava la
+parola «riprova» per **dieci secondi**, e la parola inglese «again» solo dopo.
+Su CI, che parla inglese, i primi dieci secondi finivano a vuoto — e quando
+finalmente guardava la parola giusta l'avviso **era già sparito**: misurato,
+vive **4,2 secondi**. Passava sulla macchina di chi l'aveva scritta (italiana),
+falliva su qualunque altra.
+
+È la **terza volta** che una parola tradotta rende rosso un ramo verde, dopo
+`aria-label="menu"` (27/7) e «senza titolo» (27/7). La regola sta già in
+CLAUDE.md; il difetto è stato reintrodotto lo stesso, perché lì l'aggancio era
+al *contenuto* e non a un attributo. Ora la prova aspetta l'avviso per **tipo**
+(`data-type="error"`), che non si traduce, e verifica anche che dica una
+**frase** e non un codice.
+
+**Controprova, non ragionamento:** la stessa sequenza eseguita in `en-US`,
+`it-IT` e `de-DE`. Con la logica vecchia sarebbe stata verde solo in italiano;
+con quella nuova è verde in tutte e tre, e il messaggio letto è quello giusto in
+ognuna. Trovato un secondo difetto latente nello scriverla: l'avviso del
+controllo precedente (foto da 17 MB) è **anch'esso** `data-type="error"`, quindi
+cercarlo subito avrebbe dato un verde per il motivo sbagliato — la prova adesso
+aspetta che quello sparisca prima di provocare il nuovo.
+
+### Seconda cosa: le code raccontavano il passato
+
+**Nessuna funzione nuova. Un difetto di onestà**, che in questo progetto è già
+stato pagato tre volte (26/7 sulla coda autonoma, 27/7 sulla roadmap pubblica,
+27/7 sulla spunta del Brand Kit) e che era **tornato**.
+
+Le release 43-48 hanno consegnato quattordici lavori in due giorni. Le **note**
+di release sono state aggiornate ogni volta — sono quelle che si scrivono per
+ultime, quando il lavoro è fresco. Le **code** no: sono in fondo ai documenti,
+nessun gate le guardava riga per riga, e sono rimaste ferme al 27/7. Risultato,
+misurato contando le voci:
+
+| Dove | Voci che promettevano lavoro già consegnato |
+|---|---|
+| **Roadmap pubblica**, riquadro «Nuovi requisiti registrati» | **6 su 14** |
+| **Roadmap pubblica**, «Cosa posso fare autonomamente» | **4 su 11** |
+| **ROADMAP.md**, tabella canonica della coda | **10 su 37** interamente chiuse, più **3** aperte per intero quando ne restava un pezzo |
+| **docs/STATO.html**, «Cosa posso fare autonomamente» | **5 su 12** |
+| **docs/CONDIVIDERE-CON-CHATGPT.md**, «Cosa manca DAVVERO» | **5 su 6** |
+
+La pubblica è la peggiore, perché la legge chi non ha modo di smentirla:
+prometteva come «in arrivo» il limite di 16 MB sulle foto (fatto il 29/7), il
+messaggio d'errore del caricamento (fatto il 29/7), le tre correzioni del
+telefono (fatte il 28 e 29/7), lo sfondo ricostruito senza fantasmi (fatto il
+27/7), il Ctrl+K che esegue e i pacchetti campagna (fatti il 29/7), e il motore
+del Controllo qualità (fatto il 28/7). Chi apriva quella pagina leggeva che
+Immaginia stava per fare cose che Immaginia **faceva già**.
+
+E il documento per gli assistenti esterni era il caso più dannoso in proporzione:
+sotto il titolo «Cosa manca DAVVERO» elencava animazioni, penna Bézier, maschere
+sui livelli, creazione in blocco da CSV e mockup di prodotto — **cinque su sei
+consegnate**, e la sesta (modifica simultanea) è l'unica vera. Quel documento
+esiste apposta perché un assistente non riproponga il fatto: diceva l'opposto.
+
+**Perché il gate non l'ha vista.** `check-roadmap-consistency` era a 102/102
+verde per tutto il tempo. Controlla che la **versione** sia la stessa in otto
+documenti e che certe stringhe **congelate** esistano o non esistano — una per
+release, scritte a mano. Non conosce le voci nuove: le release 45-48 non avevano
+nessun controllo, quindi le loro chiusure non potevano contraddire niente. Un
+gate scritto una riga per volta protegge il passato, non il presente.
+
+**Che cosa è stato fatto.** Le cinque code riallineate ai fatti; le voci chiuse
+marcate con la release che le ha chiuse invece di essere cancellate (chi legge
+deve poter vedere **quando**); e **venti controlli nuovi** nel gate (102 →
+**122**) — le chiusure delle release 45-49 e, soprattutto, **otto controlli al
+contrario**: la coda pubblica non può contenere le frasi delle cose appena
+consegnate. Più uno che confronta la **data** stampata sulla roadmap pubblica
+con quella dichiarata qui: era ferma di due giorni, perché la versione è una
+costante controllata e la data accanto era testo libero che nessuno guardava.
+
+### La coda vera, dopo il riallineamento
+
+Aperti **e miei**: sezioni dell'elenco progetti (voce 1) · Livelli Magici su più
+oggetti (2i) · export GIF · multi-brand e «Per il tuo brand» nei template ·
+avatar fuori dal database (D4) · calibrazione MUSA V2 · moderazione collegata
+all'antifrode · adapter Redis del rate-limit · editoriale e RTL/CJK · voto sulla
+roadmap · SDK plugin · workflow n8n.
+
+Aperti **e non miei**: diff pixel col mockup (serve il PNG su disco, 1g) ·
+musica con l'AI (servono le repository che aveva indicato Marco, 2f) · il «+» da
+telefono nell'editor vero (serve sapere cosa succede quando lo si preme, 2j) ·
+`--destructive` dal 45% al 40% (è un colore del marchio) · certificato di posta,
+SSH del VPS, licenza dei contenuti.
+
+### Verifica
+
+`npm run check` completo **EXIT=0** — typecheck, lint, audit runtime 0
+vulnerabilità, unitari, coverage, resilienza, build e budget. Coerenza roadmap
+**122/122** (erano 102). Suite del browser: `npm run staging`.
+
+**Controprova dei controlli nuovi**, perché un controllo che non è mai stato
+visto fallire non si sa se guarda davvero: rimettendo nella coda pubblica una
+qualunque delle otto frasi consegnate, il gate diventa rosso e nomina la voce.
+Le due volte in cui è diventato rosso durante questo lavoro l'ha fatto per
+motivi giusti — la specifica del Cockpit tolta da STATO.html e la riga vecchia
+di `CONDIVIDERE-CON-CHATGPT.md` — e in entrambi i casi il difetto era mio.
 
 ---
 
@@ -1578,7 +1692,7 @@ aperto sul foglio vivo. Controllare che la pagina risponda 200 avrebbe dato
 verde anche con un pulsante che non apre niente: è precisamente l'errore del
 timbro clone, e non si ripaga due volte.
 
-### Cosa posso fare autonomamente adesso (coda aggiornata al 27/7)
+### Cosa posso fare autonomamente adesso (coda riallineata il 29/7, rel. 49)
 
 **La coda precedente è stata riscritta, non allungata.** Elencava quattordici
 voci di cui **sei erano già consegnate** dalle release 18-25: cronologia del
@@ -1587,6 +1701,16 @@ notifica in-app di invito e passaggio di stato, pagine-strumento. Una coda che
 ripropone il lavoro fatto non è una coda, è rumore — e chi la legge non si fida
 più nemmeno delle righe giuste.
 
+> **Riallineata dalla release 49 (29/7), e la stessa cosa era tornata.** Otto
+> voci su trentadue erano rimaste aperte dopo essere state consegnate dalle
+> release 43-48: **2a** (lingua del documento), **2b** (il «+» che crea),
+> **2c** (livelli col dito), **2d** (caricare una foto), **2e** («specchia»),
+> **2g** (pacchetto dell'editor), **2h** (due sessioni), più le voci **2, 3, 4,
+> 5** della numerazione vecchia (controllo qualità, Ctrl+K, campagne, Brand
+> Kit), **14** (penna/mockup/animazioni) e **17** (rifiniture del timbro). Ora
+> ognuna porta la release che l'ha chiusa: cancellarle avrebbe tolto la data,
+> e la data è l'unica cosa che rende verificabile una chiusura.
+>
 > **Aggiornata dalla release 26:** gli interventi **1 e 2** del Cockpit sono
 > chiusi. La voce 1 qui sotto è ora il resto — interventi 3 e 4.
 
@@ -1599,24 +1723,24 @@ più nemmeno delle righe giuste.
 | **1h** | **Le tre spunte «Non verificato» del Controllo qualità.** ✅ **Il motore c'è dal 28/7**: «Testo leggibile», «Colori equilibrati» e «Brand applicato» si misurano davvero. Resta un dettaglio onesto: **un progetto mostra il verdetto solo dopo essere stato riaperto**, perché si calcola mentre si disegna. Finché non lo riapri, dice «Non verificato» — ed è vero | Nessuno: si chiude da sé man mano che i progetti vengono aperti |
 | ~~**1i**~~ | ✅ **CHIUSA il 28/7**: non era instabilità. L'audit dichiarava `/support` ma quella pagina rimanda al login: stampava PASS su una schermata mai vista, e l'esito cambiava a seconda che il rimando portasse `?error=`. Sotto c'era un contrasto **4,32 contro 4,5** nel riquadro d'errore, ripetuto in cinque schermate. Corretto, e la suite ora fallisce se una pagina rimanda altrove. 5 corse su 5 deterministiche | — |
 | ~~**1j**~~ | ✅ **CHIUSA il 28/7 con una misura, non con un cerotto**: l'ipotesi era la contesa di CPU, ed è falsa — 64 reload con otto browser in parallelo, zero fallimenti (mediana 310ms). Non riproducibile con un'occorrenza sola: al posto di alzare il timeout, il caricamento si ritenta una volta e stampa **le prove** (indirizzo, radice, idratazione, errori di console) perché la prossima volta il registro dica *perché* | — |
-| **2a** | **Chrome traduce la pagina anche con l'italiano impostato** (segnalato da Marco, 28/7). **Causa trovata**: `htmlLangFromPath` deriva la lingua dall'INDIRIZZO, e fuori dalle pagine di mercato (`/it_it`…) torna `DEFAULT_HTML_LANG = "en"`. Quindi su `/dashboard` e `/editor` il documento dichiara `lang="en"` mentre il testo è italiano, perché la lingua dell'interfaccia sta in `localStorage` — e Chrome mobile, che vede inglese dichiarato e italiano scritto, offre di tradurre. Va sincronizzato `document.documentElement.lang` con la lingua scelta | Nessuno |
-| **2b** | **Il «+» in alto non fa niente su telefono** (segnalato da Marco, 28/7). **Causa trovata**: è un `<Link href="/dashboard">`. Se sei GIÀ sulla Dashboard, porta dove sei — cioè non succede niente. Su schermo largo la parola «Crea» accanto lo fa leggere come «vai alla Dashboard»; su telefono resta solo il «+», che promette di creare. Deve creare, non navigare | Nessuno |
-| **2c** | **Le schede non si trascinano su telefono** (chiesto da Marco, 28/7). **Causa trovata**: il riordino dei livelli usa il trascinamento HTML5 (`draggable` + `onDragStart`), che sui dispositivi a tocco **non esiste** — non è un difetto nostro, è una lacuna dello standard. Serve riscriverlo con gli eventi puntatore | Nessuno |
-| **2d** | **Le immagini non si importano** (segnalato da Marco, 28/7). **Non ancora riprodotto**, ma due cose sono certe leggendo il codice: il limite è **4MB** (una foto di telefono spesso lo supera) e **non c'è nessun `onUploadError`** — quindi un caricamento fallito non dice niente e sembra che il pulsante sia morto. Da verificare anche che le chiavi di UploadThing siano configurate in produzione | Nessuno per il messaggio d'errore e il limite; **le chiavi in produzione le vede solo Marco** |
-| **2e** | **«Specchia» non funziona sulle immagini** (segnalato da Marco, 28/7). **Non riprodotto**: `flipHorizontal`/`flipVertical` esistono, cambiano `flipX`/`flipY`, ridisegnano e salvano, e sono cablati sia nella barra fluttuante sia nel pannello. Serve una prova nel browser su un'immagine vera prima di dire qualunque cosa — è esattamente il tipo di segnalazione in cui oggi ho sbagliato due diagnosi su due (1e, 1j) fidandomi del ragionamento invece di misurare | Nessuno |
+| ~~**2a**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45/47): la lingua scelta finisce in `<html lang>` **dell'HTML servito**, non solo dopo l'idratazione — ed è quella la differenza, perché Chrome decide se offrire la traduzione prima che il nostro codice giri. ~~**Chrome traduce la pagina anche con l'italiano impostato**~~ (segnalato da Marco, 28/7). **Causa trovata**: `htmlLangFromPath` deriva la lingua dall'INDIRIZZO, e fuori dalle pagine di mercato (`/it_it`…) torna `DEFAULT_HTML_LANG = "en"`. Quindi su `/dashboard` e `/editor` il documento dichiara `lang="en"` mentre il testo è italiano, perché la lingua dell'interfaccia sta in `localStorage` — e Chrome mobile, che vede inglese dichiarato e italiano scritto, offre di tradurre. Va sincronizzato `document.documentElement.lang` con la lingua scelta | Nessuno |
+| ~~**2b**~~ ✅ | ✅ **CHIUSA il 28/7** (rel. 43) **come ponte dichiarato**: il «+» adesso crea invece di navigare. Resta scritto che è un ponte — la testata definitiva col menu a tre percorsi torna quando la voce 2g libera il budget, e 2g è chiusa dal 29/7. ~~**Il «+» in alto non fa niente su telefono**~~ (segnalato da Marco, 28/7). **Causa trovata**: è un `<Link href="/dashboard">`. Se sei GIÀ sulla Dashboard, porta dove sei — cioè non succede niente. Su schermo largo la parola «Crea» accanto lo fa leggere come «vai alla Dashboard»; su telefono resta solo il «+», che promette di creare. Deve creare, non navigare | Nessuno |
+| ~~**2c**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45), e la prima consegna era falsa: committata il 28/7 come «scritta, non verificata», provata col dito vero il giorno dopo **non funzionava** (arrivava `pointercancel`, mai `pointerup`). Rifatta con una maniglia che dichiara `touch-action: none` dal primo contatto. `smoke-touch-layers` 4/4. ~~**Le schede non si trascinano su telefono**~~ (chiesto da Marco, 28/7). **Causa trovata**: il riordino dei livelli usa il trascinamento HTML5 (`draggable` + `onDragStart`), che sui dispositivi a tocco **non esiste** — non è un difetto nostro, è una lacuna dello standard. Serve riscriverlo con gli eventi puntatore | Nessuno |
+| ~~**2d**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 46/47). Non era rotta: **rifiutava in silenzio**. Limite da 4 a **16 MB** (`MAX_UPLOAD_MB`), messaggio col peso reale, controllo prima di spedire. E la causa residua era un'altra ancora: le foto passavano da UploadThing, servite da un dominio senza CORS, e l'editor le legge con `crossOrigin` — fallimento muto. Ora si servono dal NOSTRO dominio. `smoke-upload-guard` 4/4. ~~**Le immagini non si importano**~~ (segnalato da Marco, 28/7). **Non ancora riprodotto**, ma due cose sono certe leggendo il codice: il limite è **4MB** (una foto di telefono spesso lo supera) e **non c'è nessun `onUploadError`** — quindi un caricamento fallito non dice niente e sembra che il pulsante sia morto. Da verificare anche che le chiavi di UploadThing siano configurate in produzione | Nessuno per il messaggio d'errore e il limite; **le chiavi in produzione le vede solo Marco** |
+| ~~**2e**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45/47), dopo che avevo risposto «funziona» **tre volte** portando prove verdi. Due difetti diversi: sui testi il pulsante non c'era proprio (`!isText`), e sulla barra flottante il menu era **ritagliato via** da `overflow-x-auto` — invisibile e non cliccabile. La prova ci passava sopra perché Playwright SCORRE i contenitori, cosa che un dito non fa. Ora chiede al browser chi c'è in quel punto. `smoke-flip` 7/7. ~~**«Specchia» non funziona sulle immagini**~~ (segnalato da Marco, 28/7). **Non riprodotto**: `flipHorizontal`/`flipVertical` esistono, cambiano `flipX`/`flipY`, ridisegnano e salvano, e sono cablati sia nella barra fluttuante sia nel pannello. Serve una prova nel browser su un'immagine vera prima di dire qualunque cosa — è esattamente il tipo di segnalazione in cui oggi ho sbagliato due diagnosi su due (1e, 1j) fidandomi del ragionamento invece di misurare | Nessuno |
 | **2f** | **Generare musica con l'AI**: chiesto da Marco, e **non è mai entrato in roadmap**. Esiste solo la musica di **sottofondo** nello Studio Video (carichi un audio, si mixa in export) e una riga in `docs/immaginia-audit-canva.html` che segna «Genera audio con AI» come lacuna. Serve che Marco riporti le repository che aveva indicato | **Le repository le ha Marco** |
-| **2h** | **104 prove hanno `http://localhost:3000` scritto dentro** (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
-| **2g** | **Dimagrire il pacchetto iniziale dell'editor** (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
+| ~~**2h**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45): l'indirizzo nasce in `e2e/e2e-base.mjs` e viene passato alle suite da `staging.mjs`. Provata sul serio, con un server sulla 3100 mentre un altro occupava la 3000. Da qui `PORT=3100 npm run staging` è legittimo, e due sessioni sulla stessa macchina smettono di ammazzarsi a vicenda. ~~**104 prove hanno `http://localhost:3000` scritto dentro**~~ (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
+| ~~**2g**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45/47) con la **scelta B di Marco**: Fabric si carica dopo l'interfaccia. Misurato all'apertura dell'editor: **1 391 328 → 395 300 byte** (gzip 424 787 → 135 469), e i tetti sono **scesi** con la misura (raw 420 000, gzip 150 000) invece di restare dov'erano. Il prezzo è dichiarato: per un istante si vede la struttura col foglio vuoto. ~~**Dimagrire il pacchetto iniziale dell'editor**~~ (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
 | **2k** ✅ | ~~**I formati raggruppati per social**~~ **fatto il 29/7** (rel. 47) — (29/7, Marco): oggi «Post social» è una misura sola (1080×1080). Ma un post per Facebook, uno per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse proporzioni, e chi pubblica non deve saperlo a memoria. Serve un elenco per rete — Instagram quadrato e verticale, Facebook quadrato e orizzontale, TikTok verticale, LinkedIn — con le misure giuste già dentro. **Fattibile subito**: la scelta formato esiste già (`NewDesignDialog`) e la campagna multi-formato (rel. 46) ha già la struttura dei formati; qui si tratta di raggrupparli per destinazione invece che per forma. Attenzione alle misure: vanno verificate, non ricordate — cambiano, e una misura sbagliata si scopre a pubblicazione fatta | Nessuno |
 | **2i** | **Livelli Magici trova solo scritte e UN soggetto** (29/7, Marco: «non deve trovare solo i testi ma anche gli oggetti»). Su una foto di paesaggio — l'isola col monastero — risponde «nessuna scritta trovata e nessun soggetto da staccare»: tecnicamente vero, praticamente inutile. Il motore oggi è OCR (`lib/magic-layers.ts`) + scontorno di **un** soggetto. Servono più oggetti: o segmentazione a punti (tocchi l'edificio, si stacca quello), o un modello di segmentazione libero che giri nel browser. **Da valutare prima il costo in byte**: un modello nel pacchetto sarebbe pesante quanto mezzo editor | Nessuno |
 | **2j** | **Il «+» da mobile**: nel demo, su schermo da telefono, sia «Nuovo» sia «Aggiungi pagina» sono presenti, visibili e raggiungibili col dito (verificato col controllo `elementFromPoint`, non col clic automatico). **Non riprodotto** nell'editor vero, che ha molti più pulsanti in testata e sotto `lg` li mette in una **striscia con `overflow-x-auto`** — lo stesso contenitore che tagliava i menu della barra flottante. I menu a tendina lì dentro sono portali e scappano al ritaglio, ma la striscia può comunque **portare il pulsante fuori vista**. Serve sapere da Marco cosa succede quando lo preme | **Serve un dettaglio da Marco** |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
-| 2 | **Controllo qualità del progetto** con punteggio e correzione automatica | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
-| 3 | **Barra comandi Ctrl+K** che cerca **ed esegue** | Nessuno: il command-layer serializzabile esiste già ([P2], 22/7) |
-| 4 | **Pacchetti campagna** multi-formato in una card sola | Nessuno per la V1 senza generazione cloud |
-| 5 | **Brand Kit** (logo, colori, caratteri, contatti riusabili) — prerequisito del «Per il tuo brand» chiesto da Marco | Nessuno |
+| ~~2~~ 🟡 | ~~**Controllo qualità del progetto** con punteggio e correzione automatica~~ **motore fatto il 28/7** (rel. 42): apre il disegno e misura testo, contrasto WCAG sullo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel. **Resta la correzione automatica**, ed è la metà con più valore | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
+| ~~3~~ ✅ | ~~**Barra comandi Ctrl+K** che cerca **ed esegue**~~ **fatto il 29/7** (rel. 46): tredici comandi, zero chiavi di traduzione nuove (si riusano quelle dei pulsanti, così il comando si chiama qui come nella barra), tutto a caricamento differito. `smoke-command-palette` 7/7 | — |
+| ~~4~~ ✅ | ~~**Pacchetti campagna** multi-formato in una card sola~~ **fatto il 29/7** (rel. 46): un disegno, quattro file scaricati insieme. Il ritorno alla misura di partenza sta in un `finally` ed è il controllo principale della prova — restare in formato storia sarebbe un danno peggiore del non avere la funzione. `smoke-campaign` 5/5 | — |
+| ~~5~~ 🟡 | ~~**Brand Kit** (logo, colori, caratteri, contatti riusabili)~~ **fatto il 28/7** (rel. 40): tabella `brand_kit`, pagina `/brand-kit`, e i colori nel selettore dell'editor — che è il punto, un kit che non si rilegge mentre disegni è un modulo. **Restano fuori** il multi-brand (oggi un kit per persona) e «Per il tuo brand» nei template | Nessuno |
 | 6 | Ricompense concrete per Quest: pacchetti template, elementi, badge verificato | Crediti AI e premi esterni sono una decisione commerciale tua |
 | 7 | Calibrazione MUSA V2 su dati simulati, replay storico e confronto | La calibrazione **vincente** richiede dati beta reali nel tempo |
 | 8 | Azioni di moderazione vere collegate alla coda antifrode | Le regole definitive sono una scelta di prodotto tua |
@@ -1625,10 +1749,10 @@ più nemmeno delle righe giuste.
 | 11 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
 | 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
-| 14 | Animazioni (entrata/uscita/ciclo, export GIF e video), mockup di prodotto, strumento penna con curve | Nessuno |
+| ~~14~~ 🟡 | ~~Animazioni (entrata/uscita/ciclo, export **video**), mockup di prodotto, strumento penna con curve~~ **fatti il 27/7** (rel. 35). **Resta l'export GIF**, e il motivo è scritto invece che nascosto sotto un verde: la GIF vuole un codificatore LZW e la riduzione a 256 colori, e a metà darebbe file che certi programmi non aprono. Resta fuori anche la prova automatica della registrazione — manda in crash il guscio senza interfaccia con cui gira la CI, su un browser vero funziona | Nessuno |
 | **15** | ~~**Dal confronto con Visme (C1–C5)**~~ **chiuso il 27/7**: maschere pronte, blocchi, «i miei blocchi», statistiche, ricolorazione | — |
 | **16** | ~~**Traffico del database, seguito**~~ **fatto il 27/7**. Resta **D4**: gli avatar salvati come data URL nella colonna `image`, letti a ogni accesso | Nessuno |
-| **17** | **Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica | Nessuno |
+| ~~**17**~~ ✅ | ~~**Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica~~ **fatte il 27/7** (rel. 34). Il passo è **un ottavo del pennello che hai in mano**: due pixel su un pennello da 6 sono un terzo della misura, gli stessi due su uno da 120 sono impercettibili | — |
 
 **Decisione di Marco, misurata e pronta (27/7):** nel riquadro d'errore
 dell'accesso il testo su sfondo rosso chiaro ha un contrasto di **4,32** contro i

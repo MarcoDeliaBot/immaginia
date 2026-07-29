@@ -861,6 +861,169 @@ check(
   "la release 44 e' registrata ovunque, incidente compreso",
 );
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Release 45-49 (29/7) — E IL BUCO CHE LE HA LASCIATE PASSARE
+//
+// Il 29/7 questo file era verde 102/102 mentre la roadmap PUBBLICA prometteva
+// come «in arrivo» sei cose consegnate fra il 27 e il 29 luglio, e la coda
+// autonoma pubblica ne riproponeva altre quattro.
+//
+// Il motivo e' strutturale, non una svista: i controlli qui sopra sono stringhe
+// CONGELATE, scritte a mano una release per volta. Le release 45, 46, 47 e 48
+// non ne avevano nessuna — quindi le loro chiusure non potevano contraddire
+// niente, e la coda poteva restare ferma senza che si accendesse un rosso. Un
+// gate costruito cosi' protegge il passato; il presente lo guarda solo se
+// qualcuno si ricorda di aggiungere la riga.
+//
+// Sotto ci sono due famiglie di controlli, e la seconda e' quella che conta.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── 1. LE CHIUSURE DELLE RELEASE 45-48, CON LA PROVA CHE LE COPRE ───────────
+check(
+  roadmap.includes("RELEASE 2026.07.29-45") &&
+    continua.includes("il telefono, gli export, e tre prove che mentivano") &&
+    changelog.includes("2026.07.29-45") &&
+    existsSync(resolve(root, "e2e/smoke-touch-layers.mjs")) &&
+    pkg.includes("e2e/smoke-touch-layers.mjs"),
+  "la release 45 e' registrata ovunque e i livelli col dito hanno la loro prova",
+);
+// 2h: l'indirizzo delle suite nasce in UN posto solo. Se tornasse scritto a
+// mano nelle prove, due sessioni sulla stessa macchina tornerebbero a
+// interrogare il server l'una dell'altra — e il caso peggiore non e' un rosso,
+// e' un VERDE per il motivo sbagliato.
+check(
+  existsSync(resolve(root, "e2e/e2e-base.mjs")) &&
+    read("scripts/staging.mjs").includes("E2E_BASE_URL: BASE_URL") &&
+    read("e2e/test-roadmap.mjs").includes('from "./e2e-base.mjs"'),
+  "l'indirizzo delle suite nasce in e2e-base.mjs e viene passato dallo staging",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-46") &&
+    continua.includes("RELEASE 2026.07.29-46") &&
+    changelog.includes("2026.07.29-46") &&
+    ["e2e/smoke-command-palette.mjs", "e2e/smoke-campaign.mjs", "e2e/smoke-upload-guard.mjs"].every(
+      (file) => existsSync(resolve(root, file)) && pkg.includes(file),
+    ),
+  "la release 46 e' registrata ovunque: Ctrl+K, campagne e guardia sul caricamento",
+);
+// 2d: il limite delle foto. Una foto di telefono pesa 3-12 MB; a 4 MB il
+// caricamento RIFIUTAVA in silenzio, che non e' «rotto» ma per chi preme il
+// pulsante e' peggio. Se il numero tornasse indietro, tornerebbe il difetto.
+check(
+  read("src/lib/upload-limits.ts").includes("MAX_UPLOAD_MB = 16") &&
+    read("src/features/editor/components/image-sidebar.tsx").includes("MAX_UPLOAD_MB"),
+  "il limite di caricamento resta adatto alle foto del telefono (16 MB), e si vede",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-47") &&
+    continua.includes("un megabyte, e tre difetti che vedevo solo io") &&
+    changelog.includes("2026.07.29-47") &&
+    ["e2e/smoke-fit-box.mjs", "e2e/smoke-flip.mjs"].every(
+      (file) => existsSync(resolve(root, file)) && pkg.includes(file),
+    ),
+  "la release 47 e' registrata ovunque: «adatta il riquadro» e «specchia» hanno la prova",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-48") &&
+    continua.includes("quattro guasti, una causa sola") &&
+    changelog.includes("2026.07.29-48") &&
+    ["e2e/smoke-filter-preview.mjs", "e2e/smoke-thumbs-tainted.mjs"].every(
+      (file) => existsSync(resolve(root, file)) && pkg.includes(file),
+    ),
+  "la release 48 e' registrata ovunque: anteprime degli effetti e miniature col foglio sporco",
+);
+// Lo sfondo ricostruito senza fantasmi era una voce della coda PUBBLICA. E'
+// chiusa dal 27/7 allargando la maschera oltre l'alone della matte: se
+// `dilateMask` sparisse, la voce andrebbe riaperta — e finche' il codice c'e',
+// la coda non deve prometterla.
+check(
+  read("src/lib/inpaint.ts").includes("export function dilateMask") &&
+    existsSync(resolve(root, "tests/inpaint-ghost.test.ts")),
+  "lo sfondo senza fantasmi ha il codice che lo chiude e la prova che misura i pixel",
+);
+
+// ── 2. I CONTROLLI AL CONTRARIO: LA CODA NON PUO' PROMETTERE IL PASSATO ─────
+// Questi sono i controlli che il 29/7 mancavano. Un controllo che pretende una
+// riga protegge una consegna; solo un controllo che VIETA una riga si accorge
+// che una promessa e' diventata una bugia.
+//
+// Regola per il futuro: quando una voce della coda pubblica viene consegnata,
+// la si sposta in `delivered` E si aggiunge qui la sua frase. Costa dieci
+// secondi e impedisce che quella riga torni indietro fra due release.
+const PROMESSE_GIA_CONSEGNATE = [
+  // Rel. 43 + 45 + 47 — le tre segnalazioni del telefono (2b, 2c, 2a).
+  ["il «+» che non crea", "Il tasto «+» in alto porta alla schermata iniziale invece di creare"],
+  // Rel. 46 — limite a 16 MB e messaggio d'errore (2d).
+  ["il caricamento muto", "Oggi un caricamento che fallisce non mostra nessun messaggio"],
+  // Chiusa il 27/7 — la ricostruzione parte da pixel di solo sfondo.
+  ["lo sfondo coi fantasmi", "In arrivo: ricostruzione che parte dal vuoto invece che dal soggetto"],
+  // Rel. 26 + 43 + 46 — testata, tre percorsi, «da completare», Ctrl+K.
+  ["il Creative Cockpit da costruire", "una barra comandi con Ctrl+K che non cerca soltanto ma esegue"],
+  // Rel. 46 — quattro formati da un disegno solo.
+  ["i pacchetti campagna", "descrivi l'iniziativa una volta e ottieni post, storia, locandina"],
+  // Rel. 34 — scorciatoie, gomma, pressione della penna.
+  ["le rifiniture del timbro", "Timbro clone: scorciatoie da tastiera per la dimensione del pennello"],
+  // Rel. 35 — le tre voci piu' vecchie del blocco B, chiuse insieme.
+  ["il mockup di prodotto", "Mockup di prodotto: il tuo disegno su una maglietta, una confezione, uno schermo"],
+  ["la penna con curve", "Strumento penna con curve, per chi disegna un logo da zero"],
+];
+for (const [nome, frase] of PROMESSE_GIA_CONSEGNATE) {
+  check(
+    !publicPage.includes(frase),
+    `la coda pubblica non ripropone ${nome} (consegnato: la frase deve stare in delivered)`,
+  );
+}
+// Il documento per gli assistenti esterni: sotto «Cosa manca DAVVERO» elencava
+// cinque cose su sei gia' fatte. E' il danno peggiore in proporzione, perche'
+// quel file esiste APPOSTA perche' un assistente non riproponga il fatto.
+// Si vieta la RIGA D'APERTURA dell'elenco vecchio, non i nomi delle funzioni:
+// quei nomi devono poter restare nel riquadro che spiega l'errore, altrimenti
+// la spiegazione andrebbe cancellata insieme al difetto. E' la stessa trappola
+// gia' pagata due volte cercando una stringa nel sorgente e pescando il
+// commento che spiega perche' e' stata tolta.
+check(
+  !chatgpt.includes("Cosa manca DAVVERO (analisi del 26/7 su fonti primarie") &&
+    chatgpt.includes("riverificato il 29/7 contro il repository"),
+  "«Cosa manca DAVVERO» non elenca piu' lavori consegnati",
+);
+// La data stampata accanto alla versione era ferma di due giorni: la versione e'
+// una costante controllata, la data era testo libero che nessuno guardava. Ora
+// deve coincidere con quella dichiarata in cima a ROADMAP.md.
+const DATA_ROADMAP = roadmap.match(/> Aggiornata: \*\*([^*]+)\*\*/)?.[1]?.trim();
+check(
+  Boolean(DATA_ROADMAP) && publicPage.includes(`const UPDATED_AT = "${DATA_ROADMAP}"`),
+  `la roadmap pubblica dichiara la stessa data di ROADMAP.md (${DATA_ROADMAP})`,
+);
+// ── LA PROVA DEL CARICAMENTO NON PUO' TORNARE AD ASPETTARE UNA PAROLA ───────
+// Il 29/7 il ramo principale era rosso e Vercel non pubblicava: la prova
+// cercava «riprova» per dieci secondi e «again» solo dopo. Su CI, che parla
+// inglese, i primi dieci secondi finivano a vuoto e l'avviso — che vive 4,2
+// secondi, misurati — era gia' sparito. Passava sulla macchina di chi l'aveva
+// scritta, falliva ovunque altro. Terza volta che una parola tradotta rende
+// rosso un ramo verde (dopo `aria-label="menu"` e «senza titolo»).
+check(
+  read("e2e/smoke-upload-guard.mjs").includes('[data-sonner-toast][data-type="error"]') &&
+    !read("e2e/smoke-upload-guard.mjs").includes('aspettaTesto("riprova"'),
+  "la prova del caricamento si aggancia al tipo dell'avviso, non a una parola tradotta",
+);
+
+// E la release che ha riallineato tutto va registrata come le altre, altrimenti
+// fra un mese sembra che le code si siano sistemate da sole.
+check(
+  roadmap.includes("RELEASE 2026.07.29-49") &&
+    continua.includes("il ramo rosso, e le code") &&
+    stato.includes("code dicevano il passato") &&
+    changelog.includes("2026.07.29-49") &&
+    publicPage.includes("Questa pagina è stata riallineata"),
+  "la release 49 e' registrata ovunque, roadmap pubblica compresa",
+);
+// Il motivo per cui il ramo rosso conta va ricordato accanto al fatto: non e'
+// «un test che fallisce», e' che il prodotto corretto resta fuori produzione.
+check(
+  roadmap.includes("Vercel non pubblica") && continua.includes("Vercel non pubblicava"),
+  "resta scritto che con la CI rossa le correzioni non arrivano agli utenti",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

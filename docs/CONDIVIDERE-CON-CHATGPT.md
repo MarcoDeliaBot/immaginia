@@ -9,6 +9,16 @@
 > Era scritto il 19/7 e non è mai stato ricontrollato. Cambia la risposta:
 > senza un permesso esplicito nessun assistente può leggere il codice.
 
+> ⚠️ **Correzione del 29/7 (release 49).** Sotto «Cosa manca DAVVERO» questo
+> documento elencava sei cose, e **cinque erano già state consegnate**:
+> animazioni ed export video, penna Bézier, maschere sui livelli, creazione in
+> blocco da CSV e mockup di prodotto (tutte fra il 26 e il 27 luglio). Restava
+> vera solo la modifica simultanea. È il danno preciso che questo file esiste
+> per evitare: un assistente che legge quella riga propone come lavoro nuovo
+> ciò che è già in produzione. L'elenco ora è stato riverificato **contro il
+> repository**, non contro un altro elenco — che è il modo in cui l'errore era
+> nato.
+
 ## In breve
 Il repository è **privato**. Nessun assistente esterno può leggerlo da solo:
 o gli incolli tu i pezzi che servono, o gli concedi un accesso **in sola
@@ -53,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.29-48 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.29-49 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -74,10 +84,14 @@ pagine dedicate a collage/diagrammi/sottotitoli con deep-link, Dashboard
 ricolorazione globale del disegno, numeri e statistiche, export
 PNG/JPG/WebP/SVG/PDF/PPTX, controllo della leggibilità.
 
-Cosa manca DAVVERO (analisi del 26/7 su fonti primarie, in
-docs/ANALISI-CONCORRENZA-2026-07.md): animazioni ed export animato, modifica
-simultanea in tempo reale, penna Bézier, maschere sui livelli, creazione in
-blocco da CSV, mockup di prodotto.
+Cosa manca DAVVERO (riverificato il 29/7 contro il repository, non contro un
+elenco): sezioni nell'elenco progetti, Livelli Magici su piu' di un oggetto,
+il pulsante che CORREGGE nel Controllo qualita' (quello che avvisa c'e' gia'),
+export animato in GIF (il video c'e'), piu' di un Brand Kit per persona,
+avatar fuori dal database, modifica simultanea in tempo reale, calibrazione
+MUSA V2, moderazione collegata all'antifrode, rate-limit distribuito,
+editoriale completo e arabo/RTL/CJK, voto sulla roadmap, SDK plugin, workflow
+n8n esportabili.
 
 Regole del progetto (non negoziabili):
 - Solo AI e strumenti gratuiti; modelli che girano nel browser quando si può

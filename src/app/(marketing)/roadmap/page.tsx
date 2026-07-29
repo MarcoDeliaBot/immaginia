@@ -7,8 +7,12 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-48";
-const UPDATED_AT = "27 luglio 2026";
+const ROADMAP_VERSION = "2026.07.29-49";
+// ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
+// Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
+// una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
+// pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
+const UPDATED_AT = "29 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -45,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-49 — nessuna funzione nuova: questa pagina è stata
+  // riallineata ai fatti. Sei riquadri di «Nuovi requisiti registrati»
+  // promettevano come futuro cose consegnate fra il 27 e il 29 luglio.
+  "Questa pagina è stata riallineata: sei cose che qui sotto erano promesse come «in arrivo» erano già disponibili da giorni — il limite di 16 MB sulle foto, il messaggio quando un caricamento non riesce, le tre correzioni del telefono, lo sfondo ricostruito senza fantasmi, Ctrl+K e le campagne. Sono state spostate qui, dove stanno le cose che puoi usare adesso",
   // Release 2026.07.29-48
   "Le anteprime tornano dappertutto: nei livelli, nelle miniature delle pagine e — per la prima volta — accanto a ogni effetto, con la tua foto già applicata",
   "«Adatta il riquadro» funziona anche sulle foto caricate tempo fa, e il tuo disegno resta esattamente dov'era",
@@ -270,23 +278,23 @@ const delivered = [
   "Diagnostica dello storage nel pannello admin: prova reale (scrive, rilegge e cancella) per capire subito perché una miniatura non arriva nel bucket — vale per qualsiasi storage compatibile S3, quindi anche per quello che ospiteremo sul nostro server",
 ];
 
+// ⚠️ RIALLINEATA IL 29/7 (rel. 49). Quattro voci su undici erano GIÀ CONSEGNATE
+// e comparivano anche fra le cose fatte, poche righe sopra: le rifiniture del
+// timbro clone (27/7), le animazioni con export video, il mockup di prodotto e
+// la penna con curve (tutte e tre il 27/7). Restavano qui perché questa lista
+// sta in fondo al file e le note di release si scrivono in cima.
+// Prima di aggiungere una voce qui, cercarla in `delivered`.
 const autonomous = [
+  // Le prime cinque sono i lavori davvero aperti dopo le release 43-48, in
+  // ordine di quanto si vedono: le prime due le nota chi usa il prodotto ogni
+  // giorno, le altre tre sono limiti dichiarati e non ancora tolti.
+  "Sezioni nell’elenco dei progetti: «Continua a lavorare», «Condivisi con te» e «Pubblicati» come raggruppamenti veri, non come filtri da scegliere ogni volta",
+  "Livelli Magici su più oggetti: oggi separa le scritte e un solo soggetto, quindi su una fotografia di paesaggio risponde che non ha trovato niente. L’obiettivo è toccare un edificio e staccare quello",
+  "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
+  "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",
+  "Più di un Brand Kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand»",
   // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
   "Spostare le immagini del profilo in archivio: oggi vivono nel database e vengono lette a ogni accesso",
-  // Registrate il 27/7: erano state proposte e mai scritte. Una proposta che
-  // vive solo in una conversazione sparisce alla conversazione dopo.
-  "Timbro clone: scorciatoie da tastiera per la dimensione del pennello, una gomma sul livello di ritocco, e la pressione della penna grafica",
-  // In cima dal 27/7: la Dashboard riprogettata chiesta da Marco. Sta qui e non
-  // in `planned` perché non aspetta niente e nessuno — né chiavi, né accordi,
-  // né dati maturati nel tempo. Le prime due voci sono state consegnate nella
-  // release 26 e sono passate in `delivered`: quello che resta è il seguito.
-  // Dal confronto del 26/7 con Visme e le altre otto alternative (nessuna delle
-  // quali e' open source: si guardano, non si copiano).
-  // Dall'analisi della concorrenza del 26/7, approvata da Marco. In ordine:
-  // prima le tre che costano poco e si vedono, poi le animazioni.
-  "Animazioni: entrata, uscita e ciclo per ogni elemento, durata per pagina, ed esportazione in GIF e video",
-  "Mockup di prodotto: il tuo disegno su una maglietta, una confezione, uno schermo",
-  "Strumento penna con curve, per chi disegna un logo da zero",
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
   "Attestati condivisibili come immagine e pagina profilo dei traguardi",
@@ -315,30 +323,39 @@ const active = [
 // strumenti pro in stile Adobe e Quest V2. Promettere come futuro quello che si
 // è già consegnato è il modo più veloce per far sembrare finta tutta la pagina.
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
+//
+// ⚠️ RIPULITA DI NUOVO IL 29/7 (rel. 49), e stavolta erano SEI su quattordici:
+// le tre correzioni del telefono (chiuse il 28 e 29/7), il messaggio d'errore
+// del caricamento e il limite a 16 MB (29/7), lo sfondo ricostruito senza
+// fantasmi (27/7), il Creative Cockpit (26, 43 e 46), il motore del Controllo
+// qualità (28/7) e i pacchetti campagna (29/7).
+//
+// Perché è ricapitato dopo appena due giorni: le note di release si scrivono in
+// cima ai documenti quando il lavoro è fresco, questa lista sta in fondo a un
+// file di codice, e il gate di coerenza confrontava solo stringhe congelate
+// scritte a mano una release per volta — quindi per le release 45-48 non
+// controllava NIENTE. Dal 29/7 ci sono quattro controlli al contrario in
+// `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
   {
-    title: "Il telefono: tre cose che non vanno, e sappiamo perche'",
-    text: "Il tasto «+» in alto porta alla schermata iniziale invece di creare, quindi se sei gia' li' non succede niente. Le schede dei livelli non si trascinano, perche' il trascinamento che usiamo non esiste sui dispositivi a tocco. E il browser propone di tradurre la pagina anche quando hai scelto l'italiano, perche' il documento dichiara l'inglese mentre il testo e' nella tua lingua. Tutte e tre hanno una causa trovata e un rimedio, non sono misteri.",
+    title: "Livelli Magici: riconoscere piu' di un oggetto",
+    text: "Oggi separa le scritte e un solo soggetto in primo piano. Su una fotografia di paesaggio — un'isola, un monastero, il mare — risponde che non ha trovato niente da staccare: tecnicamente vero, praticamente inutile. In arrivo: tocchi l'edificio e si stacca quello, poi la barca, poi il cielo.",
   },
   {
-    title: "Caricare un'immagine: quando non riesce, deve dirlo",
-    text: "Oggi un caricamento che fallisce non mostra nessun messaggio, e sembra che il pulsante sia rotto. Il limite e' di 4MB, che una foto scattata col telefono supera spesso. In arrivo: un messaggio che dice cosa e' andato storto, e un limite adatto alle foto vere.",
+    title: "Il pulsante che corregge, non solo quello che avvisa",
+    text: "Il Controllo qualita' apre il disegno e misura sul serio: testo troppo piccolo per quel foglio, contrasto contro lo sfondo vero, immagini ingrandite oltre i loro pixel, elementi fuori dal foglio. Quello che ancora non fa e' sistemarli. In arrivo un pulsante che corregge — ma solo dove correggere e' innocuo: spostare un testo dentro il margine si', riscrivere una frase no.",
   },
   {
-    title: "Livelli magici: lo sfondo ricostruito senza fantasmi",
-    text: "Quando separi un soggetto dal suo sfondo, lo sfondo ricostruito puo' ancora conservare la sagoma di cio' che hai tolto \u2014 un\u2019ombra della forma, al posto del fondo pulito. Uno sfondo non sa cosa gli sta davanti, e deve essere continuo come se il soggetto non ci fosse mai stato. In arrivo: ricostruzione che parte dal vuoto invece che dal soggetto, e che sa attraversare anche i buchi grandi.",
+    title: "Sezioni nell'elenco dei progetti",
+    text: "«Continua a lavorare», «Condivisi con te», «Pubblicati»: raggruppamenti che trovi gia' fatti, invece di filtri da scegliere ogni volta. E' l'ultima parte della Dashboard riprogettata ancora aperta — la testata «riprendi da dove avevi lasciato», i tre percorsi per cominciare, «da completare» e il Ctrl+K che esegue sono gia' attivi.",
   },
   {
-    title: "Creative Cockpit: la Dashboard riprogettata",
-    text: "La schermata iniziale non deve mostrare tutto quello che hai fatto: deve suggerirti la cosa migliore da fare adesso. In arrivo: «riprendi da dove avevi lasciato» con l'ultimo progetto in evidenza, tre percorsi chiari per cominciare (AI, template, foglio vuoto), una sezione «da completare» che ti dice cosa manca, e una barra comandi con Ctrl+K che non cerca soltanto ma esegue.",
+    title: "Esportazione animata in GIF",
+    text: "Le animazioni ci sono \u2014 entrata, uscita, movimento continuo \u2014 e il filmato si scarica gia' in MP4 e WebM. La GIF no: vuole un codificatore suo e una tavolozza ridotta a 256 colori, e farla a meta' produrrebbe file che certi programmi non aprono. Preferiamo dirlo invece di consegnarla rotta.",
   },
   {
-    title: "Controllo qualità del progetto",
-    text: "Prima di esportare: testo troppo vicino al margine, contrasto insufficiente, caratteri troppo piccoli, immagini a bassa risoluzione, formato non adatto al canale scelto. Con un pulsante che corregge quello che si può correggere da solo.",
-  },
-  {
-    title: "Pacchetti campagna",
-    text: "Invece di creare sei file separati e scollegati: descrivi l'iniziativa una volta e ottieni post, storia, locandina, copertina e carosello coordinati, raccolti in una scheda sola nella Dashboard.",
+    title: "Piu' di un Brand Kit",
+    text: "Oggi il kit e' uno per persona: logo, colori, caratteri e contatti. Chi lavora su marchi diversi ne vuole uno per cliente, e vuole vedere i template gia' filtrati \u00abper il tuo brand\u00bb. Il kit c'e' e si rilegge mentre disegni; quello che manca e' poterne tenere piu' d'uno.",
   },
   {
     title: "App negli store (iOS/Android)",
@@ -369,8 +386,8 @@ const planned = [
     text: "Aprendo lo stesso progetto in due, vedrai chi è collegato e cosa sta facendo, con presenza e cursori dal vivo come su Google Docs. La collaborazione asincrona (link, ruoli, commenti, versioni) è già attiva; questo è il passo del co-editing in tempo reale.",
   },
   {
-    title: "Portfolio, critica e opportunità",
-    text: "Portfolio professionali, richieste di critica strutturata, disponibilità al lavoro e contatti protetti tra creator e possibili clienti.",
+    title: "Contatti fra chi crea e chi cerca",
+    text: "Il portfolio, la reputazione costruita su fatti verificati e la critica strutturata (cinque assi, con l'obbligo di spiegare il voto) sono già attivi. Quello che manca è il passo dopo: dichiararsi disponibile al lavoro e ricevere contatti protetti da chi cerca. Non ci sono prezzi né pagamenti finché non sarà una decisione presa, e preferiamo dirlo.",
   },
 ];
 

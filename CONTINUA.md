@@ -1,10 +1,93 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 27 luglio 2026. Questo file È la memoria del progetto.
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-49). Questo file È la memoria
+> del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-49: il ramo rosso, e le code che raccontavano il passato
+
+**Prima di tutto il resto: `main` era ROSSO, quindi Vercel non pubblicava e le
+correzioni della 48 non erano online.** Chi diceva «continua a non funzionare»
+aveva ragione, e non per un difetto del prodotto.
+
+Falliva `smoke-upload-guard` («un caricamento fallito non resta muto»), due
+tentativi su due. Il prodotto l'errore lo dice in tutte e 32 le lingue: era la
+**prova** a cercare «riprova» per dieci secondi e «again» solo dopo. Su CI, che
+parla inglese, i dieci secondi finivano a vuoto e l'avviso — misurato: **4,2
+secondi di vita** — era già sparito. Verde sulla macchina di chi l'ha scritta,
+rosso ovunque altro.
+
+**Terza volta** che una parola tradotta rende rosso un ramo verde
+(`aria-label="menu"`, «senza titolo», e adesso questa). La regola è già in
+CLAUDE.md e l'ho ripagata lo stesso: lì l'aggancio era a un attributo, qui al
+contenuto, e non l'ho riconosciuta come la stessa famiglia. Ora si aspetta
+l'avviso per **tipo** (`data-type="error"`), che non si traduce.
+
+**Due cose imparate scrivendo la correzione**, entrambe per misura:
+· la controprova in `en-US`, `it-IT` e `de-DE` è l'unica che dimostra qualcosa —
+  in italiano sarebbe stata verde anche la logica vecchia;
+· l'avviso del controllo precedente (foto da 17 MB) è **anche lui**
+  `data-type="error"`: cercarlo subito avrebbe dato un verde per il motivo
+  sbagliato. Adesso si aspetta che sparisca prima di provocare il nuovo.
+
+---
+
+**La seconda lezione: le note di release si aggiornano da sole, perché si
+scrivono quando il lavoro è fresco. Le code no — stanno in fondo, e nessuno le
+rilegge.**
+
+Rilettura integrale di ROADMAP.md, CONTINUA.md, STATO.html e roadmap pubblica.
+Il codice è sano (`npm run check` EXIT=0, coerenza 102/102 prima delle
+aggiunte). Il difetto era nei **documenti**, e proprio nella parte che si legge
+per decidere cosa fare dopo.
+
+**Contato, non stimato:** roadmap pubblica **6 voci su 14** in «Nuovi requisiti
+registrati» promettevano lavoro già consegnato, più **4 su 11** nella coda
+autonoma; ROADMAP.md **10 righe su 37** nella tabella canonica (più 3 date per
+aperte quando ne restava solo un pezzo); STATO.html **5 su 12**;
+`CONDIVIDERE-CON-CHATGPT.md` **5 su 6** sotto il titolo «Cosa manca
+DAVVERO». Fra le sei della pubblica: il limite a 16 MB sulle foto, il messaggio
+d'errore del caricamento, le tre correzioni del telefono, lo sfondo senza
+fantasmi, Ctrl+K e le campagne, il motore del Controllo qualità. Tutte
+consegnate fra il 27 e il 29 luglio.
+
+**Perché nessun gate se n'è accorto.** `check-roadmap-consistency` controlla che
+la versione sia identica in otto documenti e che certe stringhe **congelate**
+esistano (o non esistano). Le stringhe si scrivono a mano, una release per
+volta, e le release 45-48 non ne avevano nessuna: le loro chiusure non potevano
+contraddire niente. Un gate costruito così protegge il passato, non il presente
+— stessa famiglia dell'audit SEO che leggeva la sitemap invece delle rotte.
+
+**Il rimedio, oltre a riscrivere le code:** venti controlli nuovi (102 →
+**122**), di cui **otto al contrario** — la coda pubblica non può contenere le
+frasi delle cose appena consegnate. Un controllo che dice «questa riga NON deve
+esserci» è l'unico che si accorge di una promessa diventata bugia. Più uno che
+confronta la **data** stampata sulla roadmap pubblica con quella di ROADMAP.md:
+era ferma di due giorni, perché la versione è una costante controllata e la
+data scritta accanto era testo libero.
+
+**Un dettaglio da ricordare sui controlli al contrario:** la prima versione
+vietava i *nomi delle funzioni* («penna Bézier, maschere sui livelli…») e
+diventava rossa sul riquadro che **spiega l'errore** — per farla passare avrei
+dovuto cancellare la spiegazione insieme al difetto. Si vieta la riga
+d'apertura dell'elenco vecchio, non le parole che servono a raccontarlo. Stessa
+trappola già pagata due volte con `aria-label="menu"`.
+
+**Le voci chiuse non sono state cancellate**: portano la release che le ha
+chiuse. Cancellarle avrebbe tolto la data, e senza data una chiusura non si
+verifica — si crede.
+
+**Quello che resta aperto davvero** (e non era ovvio prima di contarlo): le
+sezioni dell'elenco progetti, i Livelli Magici su più oggetti, l'export GIF, il
+multi-brand, gli avatar fuori dal database, la correzione automatica del
+Controllo qualità, MUSA V2, moderazione, rate-limit distribuito, editoriale e
+RTL/CJK, voto sulla roadmap, SDK plugin, workflow n8n. Dodici blocchi miei, e
+cinque cose che dipendono da Marco.
 
 ---
 
