@@ -86,7 +86,17 @@ export const DashboardHeader = () => {
         aria-label="Immaginia"
         className="order-1 flex shrink-0 items-center gap-2 transition hover:opacity-80"
       >
-        <Spark className="size-7 text-primary" />
+        {/* ── LA STELLA UNA VOLTA SOLA (29/7, segnalato da Marco) ──
+            Qui c'erano `Spark` E `Wordmark` uno accanto all'altro, ma il
+            Wordmark **contiene gia'** la sua stella: su desktop se ne vedevano
+            **due**, una grande e una dentro la scritta. E' lo stesso difetto
+            della release 37 — «il logo era duplicato perche' la struttura era
+            sbagliata» — rientrato da un'altra porta: allora erano due loghi in
+            due contenitori, adesso e' un logo dentro un logo.
+            Adesso si escludono: sotto `lg` la sola stella (non c'e' spazio per
+            la scritta), da `lg` in su il marchio intero, che la stella ce
+            l'ha. */}
+        <Spark className="size-7 text-primary lg:hidden" />
         <Wordmark className="hidden h-5 w-auto text-foreground lg:block" />
       </Link>
 

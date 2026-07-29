@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-51). Questo file È la memoria
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-52). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -9,7 +9,7 @@
 
 ---
 
-## 29 luglio 2026 — RELEASE 2026.07.29-51: «Post social» chiede dove pubblichi
+## 29 luglio 2026 — RELEASE 2026.07.29-52: «Post social» chiede dove pubblichi
 
 **Richiesta di Marco, chiusa. E il lavoro era COLLEGARE, non costruire.**
 

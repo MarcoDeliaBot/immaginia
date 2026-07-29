@@ -1184,6 +1184,29 @@ check(
   "la release 51 e' registrata ovunque, roadmap pubblica compresa",
 );
 
+// ── Release 52 (29/7) — Cestino raggiungibile, e un logo solo ──────────────
+// Due difetti gia' visti in questo progetto, segnalati da Marco guardando la
+// Dashboard: un `<Link>` alla pagina su cui si e' gia' (identico al «+» della
+// voce 2b) e un logo dentro un logo (identico alla release 37).
+check(
+  read("src/app/(dashboard)/sidebar-routes.tsx").includes("cestino=1") &&
+    read("src/app/(dashboard)/projects-section.tsx").includes('has("cestino")'),
+  "la voce Cestino porta al cestino, e la Dashboard legge quel parametro",
+);
+// Il Wordmark contiene gia' la sua stella: accanto non ce ne va un'altra.
+// Si controlla che i due si ESCLUDANO per larghezza, non che esistano.
+check(
+  read("src/app/(dashboard)/dashboard-header.tsx").includes('<Spark className="size-7 text-primary lg:hidden" />') &&
+    read("e2e/smoke-project-views.mjs").includes("il marchio in testata compare una volta sola"),
+  "il marchio in testata non e' piu' doppio, e una prova lo CONTA",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-52") &&
+    changelog.includes("2026.07.29-52") &&
+    publicPage.includes("compariva due volte"),
+  "la release 52 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

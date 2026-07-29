@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -30,6 +30,33 @@
 > file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
 > momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
 > automatico `test:roadmap-consistency` verifica versione e task canonici.
+
+---
+
+## ✅ RELEASE 2026.07.29-52 — il Cestino non ci portava, e il logo era doppio
+
+**Due segnalazioni di Marco, due difetti gia visti in questo progetto.**
+
+**1 · Il Cestino non faceva niente.** La voce di menu era `href="/dashboard"`:
+dalla Dashboard — e ci si e sempre, perche e da li che si preme — portava dove si
+era gia. **Identico al «+» della testata** (voce 2b, 28/7). Il cestino ESISTE ed
+e pieno: e il filtro `tab: "trash"`, che pero si raggiungeva solo aprendo il
+menu «Filtra». Ora la voce porta a `?cestino=1`, che `projects-section` legge
+allapertura. Il parametro si legge in un EFFETTO e non durante il render: sul
+server `window` non esiste, e leggerlo li darebbe due HTML diversi.
+
+**2 · Il logo era doppio, su desktop.** La testata disegnava `Spark` **e**
+`Wordmark`, ma il Wordmark **contiene gia** la sua stella: se ne vedevano
+**due**, una grande e una dentro la scritta. E lo stesso difetto della release
+37 — «il logo era duplicato perche la struttura era sbagliata» — **rientrato da
+unaltra porta**: allora erano due loghi in due contenitori, adesso e un logo
+dentro un logo. Ora si escludono: sotto `lg` la sola stella, da `lg` in su il
+marchio intero.
+
+**Le due prove nuove CONTANO invece di verificare che ci sia:** «il logo c e» era
+vero anche con due stelle, e «la voce Cestino esiste» era vero anche quando non
+portava da nessuna parte. Si conta il numero di marchi visibili nel collegamento
+della testata, e si guarda **dove punta** la voce di menu.
 
 ---
 

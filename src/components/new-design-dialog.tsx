@@ -232,7 +232,7 @@ export const NewDesignDialog = ({
                   {list
                     .filter((f) => reteDi(f.key) === rete)
                     .map((f) => (
-                      <FormatoBottone key={f.key} f={f} creating={creating} onCreate={onCreate} t={t} />
+                      <FormatoBottone key={`${f.key}-${f.w}x${f.h}`} f={f} creating={creating} onCreate={onCreate} t={t} />
                     ))}
                 </div>
               </section>
@@ -240,7 +240,7 @@ export const NewDesignDialog = ({
           <div className={cat === "social" ? "hidden" : "grid grid-cols-2 gap-2 sm:grid-cols-3"}>
             {list.map((f) => (
               <button
-                key={f.key}
+                key={`${f.key}-${f.w}x${f.h}`}
                 type="button"
                 data-format={f.key}
                 disabled={creating}

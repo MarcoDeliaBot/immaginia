@@ -37,6 +37,15 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-52",
+    date: "2026-07-29",
+    title: "Il Cestino si apre, e il logo e uno solo",
+    changes: [
+      { kind: "corretto", text: "La voce «Cestino» nel menu non faceva niente: portava alla pagina su cui eri gia. Adesso apre davvero il cestino, che c era ma si raggiungeva solo dal menu «Filtra»." },
+      { kind: "corretto", text: "Su computer il simbolo di Immaginia compariva due volte in alto a sinistra: una grande e una dentro la scritta. Adesso e uno solo." },
+    ],
+  },
+  {
     version: "2026.07.29-51",
     date: "2026-07-29",
     title: "Scegli dove pubblichi, non quanti pixel",

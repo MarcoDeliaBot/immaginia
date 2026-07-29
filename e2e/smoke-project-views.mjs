@@ -101,6 +101,30 @@ try {
   );
 
   await vaiA("all");
+
+  // ── IL LOGO UNA VOLTA SOLA (29/7, segnalato da Marco) ──
+  // In testata c'erano `Spark` E `Wordmark`, ma il Wordmark contiene gia' la
+  // sua stella: su desktop se ne vedevano DUE. Stesso difetto della release 37
+  // («il logo era duplicato»), rientrato da un'altra porta — allora due loghi
+  // in due contenitori, adesso un logo dentro un logo. Si CONTA, perche
+  // «il logo c'e'» era vero anche con due.
+  const stelle = await pg.evaluate(() => {
+    const link = document.querySelector('header a[aria-label="Immaginia"]');
+    if (!link) return -1;
+    return [...link.querySelectorAll("svg")].filter((s) => s.getBoundingClientRect().width > 0).length;
+  });
+  check(stelle === 1, `il marchio in testata compare una volta sola (viste: ${stelle})`);
+
+  // ── IL CESTINO PORTA DAVVERO AL CESTINO ──
+  // Era `href="/dashboard"`: dalla Dashboard portava dove si era gia'.
+  const cestino = await pg.evaluate(() => {
+    const a = [...document.querySelectorAll("a")].find((x) => /cestino/i.test(x.textContent || ""));
+    return a ? a.getAttribute("href") : null;
+  });
+  check(
+    Boolean(cestino && cestino !== "/dashboard"),
+    `la voce Cestino non punta alla pagina su cui si e' gia' (${cestino})`,
+  );
 } catch (e) {
   check(false, "eccezione: " + String(e).slice(0, 200));
 } finally {

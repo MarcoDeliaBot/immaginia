@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   BarChart3,
   Clapperboard,
@@ -46,6 +46,16 @@ export const SidebarRoutes = ({
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const pathname = usePathname();
+  // Il cestino e evidenziato solo quando ci si e davvero. Si legge da
+  // window.location invece che da useSearchParams: quello obbliga a un confine
+  // Suspense su tutto il ramo, e qui serve una sola informazione booleana.
+  const [cestinoAperto, setCestinoAperto] = useState(false);
+  useEffect(() => {
+    const leggi = () => setCestinoAperto(new URLSearchParams(window.location.search).has("cestino"));
+    leggi();
+    window.addEventListener("popstate", leggi);
+    return () => window.removeEventListener("popstate", leggi);
+  }, [pathname]);
 
   return (
     <div className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-visible lg:px-3 lg:py-4">
@@ -137,12 +147,20 @@ export const SidebarRoutes = ({
         label={t("dash.nav.community")}
         isActive={pathname === "/reputazione"}
       />
+      {/* ── IL CESTINO ADESSO CI PORTA DAVVERO (29/7, segnalato da Marco) ──
+          Era `href="/dashboard"`: se sei gia' sulla Dashboard — e ci sei
+          sempre, perche' e' da li' che si preme — il collegamento porta dove
+          sei, cioe' **non succede niente**. Identico al «+» della testata
+          (voce 2b, 28/7): un `<Link>` alla pagina su cui si e' gia'.
+          Il cestino ESISTE ed e' pieno: e' il filtro `tab: "trash"`, che pero'
+          si raggiungeva solo aprendo il menu «Filtra». La voce di menu ci va
+          adesso con `?cestino=1`, letto da `projects-section`. */}
       <SidebarItem
         expanded={expanded}
-        href="/dashboard"
+        href="/dashboard?cestino=1"
         icon={Trash2}
         label={t("dash.nav.trash")}
-        isActive={false}
+        isActive={pathname === "/dashboard" && cestinoAperto}
       />
 
       {/* Feedback + Support IN BASSO */}

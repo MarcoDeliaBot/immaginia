@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-51";
+const ROADMAP_VERSION = "2026.07.29-52";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-52
+  "Corretto: la voce «Cestino» nel menu non faceva niente — portava alla pagina su cui eri gia. Adesso apre davvero il cestino",
+  "Corretto: su computer il simbolo di Immaginia compariva due volte in alto a sinistra",
   // Release 2026.07.29-51
   "Premendo «Post social» adesso scegli DOVE pubblichi — Instagram, TikTok, YouTube, Facebook, WhatsApp, Pinterest, X, LinkedIn — e poi la forma: quadrato, verticale o storia. Prima creava sempre un quadrato senza chiedere niente",
   "Ogni formato mostra la sua proporzione disegnata, non un’icona uguale per tutti: si riconosce «verticale» senza sapere cosa voglia dire 1080×1920",

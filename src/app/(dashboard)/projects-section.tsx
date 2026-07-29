@@ -2,7 +2,7 @@
 
 // Dashboard V2 — cablaggio dati per ProjectsView (query, mutazioni, stato
 // di ricerca/ordinamento/tab/vista). La UI vive in projects-view.tsx.
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
@@ -64,6 +64,24 @@ export const ProjectsSection = ({ search }: ProjectsSectionProps) => {
   // e React vieta di chiamare un hook in modo condizionato — il build si rompe.
   const [soloIds, setSoloIds] = useState<string[] | null>(null);
   const [tab, setTab] = useState<TabMode>("active");
+  // ── ARRIVARCI DAL MENU (29/7, segnalato da Marco) ──
+  // La voce «Cestino» della barra laterale portava a `/dashboard`, cioè dove si
+  // era già: non succedeva niente. Il cestino esisteva — è questo `tab` — ma si
+  // raggiungeva solo aprendo il menu «Filtra».
+  //
+  // Si legge da `window.location` e non da `useSearchParams` perché quello
+  // obbliga a un confine Suspense su tutto il ramo per una sola informazione
+  // booleana. E in un EFFETTO, non durante il render: sul server `window` non
+  // esiste, e leggerlo lì darebbe due HTML diversi — idratazione rotta, la
+  // stessa famiglia del difetto pagato il 28/7 con la miniatura mancante.
+  useEffect(() => {
+    if (
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).has("cestino")
+    ) {
+      setTab("trash");
+    }
+  }, []);
   const [view2, setView2] = useState<ViewTab>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [folder, setFolder] = useState<string | null>(null);
