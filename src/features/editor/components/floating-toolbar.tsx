@@ -365,7 +365,11 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
             </Hint>
           )}
           {isImage && (
-            <Btn label={t("toolbar.filters")} onClick={() => onChangeActiveTool("filter")}>
+            <Btn
+              testid="ft-filters"
+              label={t("toolbar.filters")}
+              onClick={() => onChangeActiveTool("filter")}
+            >
               <TbColorFilter className="size-3.5" />
             </Btn>
           )}

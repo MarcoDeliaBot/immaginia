@@ -3,6 +3,7 @@
 // schermo intero). Un solo posto per la logica StaticCanvas + crop workspace.
 import { fabric } from "fabric";
 import { normalizeWatermarkStack } from "@/features/editor/utils/watermark";
+import { jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
 export const loadStaticPage = (
   json: string,
@@ -41,7 +42,7 @@ export const renderPageToPng = async (
   } = {},
 ): Promise<string> => {
   const { sc, ws } = await loadStaticPage(
-    json,
+    jsonConIndirizziInterni(json),
     opts.fallbackW ?? 1920,
     opts.fallbackH ?? 1080,
   );
@@ -53,15 +54,22 @@ export const renderPageToPng = async (
     sc.setBackgroundColor(opts.background, () => {});
     sc.renderAll();
   }
-  const dataUrl = sc.toDataURL({
-    left: ws.left ?? 0,
-    top: ws.top ?? 0,
-    width: ws.getScaledWidth(),
-    height: ws.getScaledHeight(),
-    format: opts.format ?? "png",
-    quality: opts.quality ?? 1,
-    multiplier: opts.multiplier ?? 1,
-  });
+  // Se il foglio resta "sporco" (un'immagine esterna senza permesso), leggere i
+  // pixel e' vietato: meglio restare senza miniatura che far cadere la pagina.
+  let dataUrl = "";
+  try {
+    dataUrl = sc.toDataURL({
+      left: ws.left ?? 0,
+      top: ws.top ?? 0,
+      width: ws.getScaledWidth(),
+      height: ws.getScaledHeight(),
+      format: opts.format ?? "png",
+      quality: opts.quality ?? 1,
+      multiplier: opts.multiplier ?? 1,
+    });
+  } catch {
+    dataUrl = "";
+  }
   sc.dispose();
   return dataUrl;
 };
