@@ -1969,4 +1969,6 @@ export const fr: Record<TranslationKey, string> = {
   "props.fitBox.none": "Le cadre est déjà ajusté : aucune marge transparente à retirer.",
   "props.fitBox.done": "Cadre ajusté : {n} % d'espace vide en moins.",
   "dash.viewEmpty": "Rien ici pour l'instant — mais tous vos projets sont là. Revenez à « Tous » pour les revoir.",
+  "social.picker.title": "Où le publiez-vous ?",
+  "social.picker.subtitle": "Choisissez d'abord le réseau : la bonne taille, on la connaît.",
 };

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.29-50</title>
+  <title>Immaginia · Stato 2026.07.29-51</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.29-50 · aggiornata 29 luglio 2026</p>
-    <h1>Le cinque viste non filtravano niente</h1>
+    <p class="meta">ROADMAP 2026.07.29-51 · aggiornata 29 luglio 2026</p>
+    <h1>«Post social» chiede dove pubblichi</h1>
     <p class="lead">Due cose. <b>Il ramo principale falliva da un&apos;ora</b>: il controllo di qualità esiste per fermare un difetto prima della produzione, e con lui rosso si pubblica senza rete. E le <b>code</b> — in fondo ai documenti, dove nessuno rilegge — erano ferme al 27 luglio, mentre le release 43-48 consegnavano quattordici lavori. La roadmap pubblica prometteva come «in arrivo» <b>sei cose</b> che chiunque poteva già usare.</p>
   </header>
 
-  <h2>Ultima consegna — le viste della Dashboard erano decorative</h2>
+  <h2>Ultima consegna — il menu dei social</h2>
+  <div class="grid">
+    <article class="card ok"><span class="tag ok">51 · CHIESTO DA MARCO</span><h3>Prima la rete, poi la forma</h3><p>Instagram (quadrato, verticale, storia), TikTok, YouTube, Facebook, WhatsApp, Pinterest, X, LinkedIn. Prima «Post social» creava sempre un <b>1080×1080</b> e non chiedeva niente: chi pubblicava su TikTok si ritrovava un quadrato, e lo scopriva a lavoro finito.</p></article>
+    <article class="card key"><span class="tag key">51 · IL LAVORO ERA COLLEGARE</span><h3>Le misure c&apos;erano, mancava la porta</h3><p>I formati per rete esistono dal 29/7, ma si aprivano da <code>banner.tsx</code> — <b>non montato in nessuna pagina</b>. Il menu era raggiungibile solo da dentro l&apos;editor, cioe&apos; dopo aver gia&apos; scelto una misura. Terza volta. Il file e&apos; stato <b>cancellato</b>: sembrava una porta e non lo era.</p></article>
+    <article class="card ok"><span class="tag ok">51 · UNA SORGENTE SOLA</span><h3>Le misure non si scrivono due volte</h3><p>L&apos;elenco vive in <code>lib/social-formats.ts</code> e il dialogo completo lo importa. Due elenchi delle stesse proporzioni vorrebbero dire aggiornarne uno solo il giorno che Instagram cambia una misura — e una misura sbagliata <b>non da&apos; errore</b>: si scopre a pubblicazione fatta.</p></article>
+    <article class="card ok"><span class="tag ok">51 · PER CHI HA UNDICI ANNI</span><h3>La forma disegnata, non un&apos;icona</h3><p>Un rettangolo alto dice «verticale» a chi non sa cosa voglia dire 1080×1920; il numero resta sotto, piccolo, per chi lo cerca. E il nome della rete e&apos; il <b>titolo del gruppo</b>: si scorre cercando «TikTok».</p></article>
+    <article class="card ok"><span class="tag ok">51 · PROVA A 390px</span><h3>Segue il pulsante, non il componente</h3><p>Verifica che <b>prima</b> del clic il menu non ci sia e <b>dopo</b> si&apos;. Un controllo sull&apos;esistenza sarebbe stato verde anche quando il menu era irraggiungibile. Piu&apos; le cinque reti per nome, tre forme diverse, e lo <b>scorrimento misurato</b>. 12/12, sul telefono.</p></article>
+  </div>
+
+  <h2>Consegna precedente — Le cinque viste non filtravano niente</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">50 · TROVATO</span><h3>Undici occorrenze, nessuna e&apos; un filtro</h3><p>Doveva essere «aggiungere le sezioni». <code>view2</code> era dichiarato, messo in stato, passato al componente, usato UNA volta per colorare la linguetta attiva e riscritto al clic. Premendo «Pubblicati» il bottone si accendeva e l&apos;elenco restava <b>identico</b>. Dichiarate fatte il 27/7.</p></article>
     <article class="card warn"><span class="tag warn">50 · PEGGIO DI UNA MANCANZA</span><h3>Il comando risponde, e non fa niente</h3><p>Una funzione assente si nota. Qui il pulsante c&apos;e&apos;, si vede, si preme e <b>cambia colore</b>: chi lo usa non ha modo di capire che non e&apos; successo niente, perche&apos; qualcosa e&apos; successo.</p></article>

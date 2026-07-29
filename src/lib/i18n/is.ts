@@ -1972,4 +1972,6 @@ export const is: Record<TranslationKey, string> = {
   "props.fitBox.none": "The box already fits: there is nothing transparent to trim.",
   "props.fitBox.done": "Box fitted: {n}% less empty space.",
   "dash.viewEmpty": "Nothing here yet — but your projects are safe. Go back to All to see them.",
+  "social.picker.title": "Where are you posting it?",
+  "social.picker.subtitle": "Pick the network first — we already know the right size.",
 };

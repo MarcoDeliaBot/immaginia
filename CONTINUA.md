@@ -1,11 +1,44 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-50). Questo file È la memoria
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-51). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-51: «Post social» chiede dove pubblichi
+
+**Richiesta di Marco, chiusa. E il lavoro era COLLEGARE, non costruire.**
+
+Le misure per rete c'erano dal 29/7 (voce 2k), ma vivevano dentro
+`NewDesignDialog`, che si apriva da `banner.tsx` — **un componente non montato
+in nessuna pagina**. Il menu si poteva aprire solo da DENTRO l'editor, cioe' solo
+dopo aver gia' scelto una misura. Terza volta in questo progetto (bacchetta
+magica rel. 19, pagine-strumento rel. 25). `banner.tsx` **cancellato**: un file
+che sembra una porta e non lo e' fa credere che la funzione sia raggiungibile.
+
+**Una sorgente sola:** l'elenco e' passato in `src/lib/social-formats.ts` e il
+dialogo completo lo importa. Due elenchi delle stesse proporzioni vorrebbero
+dire aggiornarne uno solo il giorno che Instagram cambia una misura — e una
+misura sbagliata NON da' errore: si scopre a pubblicazione fatta. Le misure non
+sono state reinventate, sono state spostate.
+
+**Tre scelte per il pubblico dichiarato** (ragazzini, telefono): la forma
+disegnata a proporzione vera (un rettangolo alto dice «verticale» a chi non sa
+cosa voglia dire 1080×1920); il nome della rete come titolo del gruppo, perche'
+si scorre cercando «TikTok»; bersagli grandi, e la prova gira a **390px**.
+
+**L'ordine delle reti non e' alfabetico** ed e' deliberato: Instagram e TikTok in
+cima, LinkedIn in fondo. Alfabetico metterebbe Facebook davanti a Instagram:
+corretto per un computer, sbagliato per la mano che scorre.
+
+**La prova segue il PULSANTE**, non l'esistenza del componente: verifica che
+prima del clic il menu non ci sia e dopo si'. Un controllo sull'esistenza
+sarebbe stato verde anche quando il menu era irraggiungibile — cioe' per tutto
+il tempo in cui il difetto c'era. 12/12 a 390px.
 
 ---
 

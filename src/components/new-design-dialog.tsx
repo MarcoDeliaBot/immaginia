@@ -13,6 +13,7 @@ import { Link2, Link2Off, Loader2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useI18n, TranslationKey } from "@/lib/i18n";
+import { FORMATI_SOCIAL } from "@/lib/social-formats";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -92,18 +93,12 @@ const FormatoBottone = ({
 
 const FORMATS: Fmt[] = [
   // ── Social ──
-  { key: "np.f.igpost", w: 1080, h: 1080, cat: "social" },
-  { key: "np.f.igvert", w: 1080, h: 1350, cat: "social" },
-  { key: "np.f.igstory", w: 1080, h: 1920, cat: "social" },
-  { key: "np.f.fbpost", w: 1200, h: 630, cat: "social" },
-  { key: "np.f.fbcover", w: 820, h: 312, cat: "social" },
-  { key: "np.f.ytthumb", w: 1280, h: 720, cat: "social" },
-  { key: "np.f.ytbanner", w: 2560, h: 1440, cat: "social" },
-  { key: "np.f.xpost", w: 1600, h: 900, cat: "social" },
-  { key: "np.f.lipost", w: 1200, h: 627, cat: "social" },
-  { key: "np.f.pin", w: 1000, h: 1500, cat: "social" },
-  { key: "np.f.tiktok", w: 1080, h: 1920, cat: "social" },
-  { key: "np.f.wastatus", w: 1080, h: 1920, cat: "social" },
+  // UNA SOLA SORGENTE (29/7): le misure vivono in `lib/social-formats.ts`,
+  // condivise col menu che si apre da «Post social» sulla Dashboard. Due
+  // elenchi delle stesse proporzioni vorrebbero dire aggiornarne uno solo il
+  // giorno che Instagram cambia una misura — e una misura sbagliata non da'
+  // errore: si scopre a pubblicazione fatta.
+  ...FORMATI_SOCIAL.map((f) => ({ ...f, cat: "social" as Cat })),
   // ── Stampa ──
   { key: "np.f.bizcard", w: 1050, h: 600, cat: "print" },
   { key: "np.f.flyer", w: 1748, h: 2480, cat: "print" },

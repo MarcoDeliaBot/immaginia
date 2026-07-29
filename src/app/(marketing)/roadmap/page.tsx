@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-50";
+const ROADMAP_VERSION = "2026.07.29-51";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-51
+  "Premendo «Post social» adesso scegli DOVE pubblichi — Instagram, TikTok, YouTube, Facebook, WhatsApp, Pinterest, X, LinkedIn — e poi la forma: quadrato, verticale o storia. Prima creava sempre un quadrato senza chiedere niente",
+  "Ogni formato mostra la sua proporzione disegnata, non un’icona uguale per tutti: si riconosce «verticale» senza sapere cosa voglia dire 1080×1920",
   // Release 2026.07.29-50
   "Le schede in alto all’elenco dei progetti — Tutti, Recenti, Preferiti, Condivisi, Pubblicati — adesso filtrano davvero: prima si accendevano e l’elenco restava lo stesso",
   "I tuoi progetti si raggruppano da soli in Recenti, Condivisi con te e Pubblicati: non serve piu’ scegliere un filtro per ritrovare qualcosa",
@@ -289,13 +292,6 @@ const delivered = [
 // sta in fondo al file e le note di release si scrivono in cima.
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
 const autonomous = [
-  // Le prime cinque sono i lavori davvero aperti dopo le release 43-48, in
-  // ordine di quanto si vedono: le prime due le nota chi usa il prodotto ogni
-  // giorno, le altre tre sono limiti dichiarati e non ancora tolti.
-  // Scegliere dove pubblichi PRIMA della misura in pixel (Marco, 29/7). In cima
-  // perche' e' la richiesta piu' recente e non aspetta niente: i formati per
-  // rete esistono gia' dal 29/7, manca il collegamento dal pulsante giusto.
-  "Premendo «Post social» si sceglie il social — Instagram, TikTok, Facebook, LinkedIn, YouTube — e poi la forma (quadrato, verticale, storia): oggi quel pulsante crea direttamente un quadrato senza chiedere niente",
   "Livelli Magici su più oggetti: oggi separa le scritte e un solo soggetto, quindi su una fotografia di paesaggio risponde che non ha trovato niente. L’obiettivo è toccare un edificio e staccare quello",
   "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
   "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",

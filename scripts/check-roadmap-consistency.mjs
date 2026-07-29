@@ -1144,9 +1144,44 @@ check(
 // diagnosi che dice che il lavoro e' «collegare», non «costruire».
 check(
   roadmap.includes("scegliere il SOCIAL, non i pixel") &&
-    roadmap.includes("non è montato in nessuna pagina") &&
-    publicPage.includes("Premendo «Post social» si sceglie il social"),
+    roadmap.includes("non è montato in nessuna pagina"),
   "la richiesta «scegli il social» del 29/7 e' registrata con la sua diagnosi",
+);
+
+// ── Release 51 (29/7) — «Post social» CHIEDE dove pubblichi ─────────────────
+// Le tre cose che, se sparissero, riporterebbero il difetto:
+// · il pulsante deve chiamare il menu, non creare direttamente;
+// · le misure devono restare in UN posto solo (due elenchi = uno resta
+//   indietro, e una misura sbagliata non da' errore: si scopre a
+//   pubblicazione fatta);
+// · `banner.tsx` non deve tornare: era un file che sembrava una porta e non lo
+//   era, e per giorni ha fatto credere che il menu fosse raggiungibile.
+check(
+  existsSync(resolve(root, "src/lib/social-formats.ts")) &&
+    read("src/components/new-design-dialog.tsx").includes("FORMATI_SOCIAL") &&
+    !existsSync(resolve(root, "src/app/(dashboard)/banner.tsx")),
+  "le misure dei social stanno in un posto solo, e la porta finta e' stata tolta",
+);
+check(
+  read("src/app/(dashboard)/cockpit/create-card.tsx").includes("onPickSocial") &&
+    read("src/app/(dashboard)/cockpit/cockpit-header.tsx").includes("<SocialPicker"),
+  "«Post social» apre il menu delle reti, ed e' montato dove il pulsante vive",
+);
+// La prova segue il PULSANTE: un controllo sull'esistenza del componente
+// sarebbe stato verde anche quando il menu era irraggiungibile.
+check(
+  existsSync(resolve(root, "e2e/smoke-social-picker.mjs")) &&
+    pkg.includes("e2e/smoke-social-picker.mjs") &&
+    read("e2e/smoke-social-picker.mjs").includes("prima del clic il menu non c'e'"),
+  "la prova del menu social esiste, gira in CI e segue il pulsante",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-51") &&
+    continua.includes("chiede dove pubblichi") &&
+    stato.includes("chiede dove pubblichi") &&
+    changelog.includes("2026.07.29-51") &&
+    publicPage.includes("adesso scegli DOVE pubblichi"),
+  "la release 51 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 console.log(

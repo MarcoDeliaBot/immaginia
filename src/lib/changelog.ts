@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-51",
+    date: "2026-07-29",
+    title: "Scegli dove pubblichi, non quanti pixel",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Premendo «Post social» adesso si apre un menu con i social — Instagram, TikTok, YouTube, Facebook, WhatsApp, Pinterest, X, LinkedIn — e per ognuno le sue forme: quadrato, verticale, storia. Prima creava sempre un quadrato senza chiedere niente.",
+      },
+      {
+        kind: "migliorato",
+        text: "Ogni formato mostra la sua proporzione disegnata invece di un'icona uguale per tutti: si riconosce «verticale» senza sapere cosa voglia dire 1080x1920. La misura resta scritta sotto per chi la cerca.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-50",
     date: "2026-07-29",
     title: "Le schede dei progetti adesso filtrano",

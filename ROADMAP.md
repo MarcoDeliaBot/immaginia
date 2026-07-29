@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -33,7 +33,59 @@
 
 ---
 
-## 📌 RICHIESTA NUOVA DI MARCO (29/7) — scegliere il SOCIAL, non i pixel
+## ✅ RELEASE 2026.07.29-51 — «Post social» chiede dove pubblichi (richiesta di Marco, chiusa)
+
+**Premendo «Post social» si apre un menu che scorre: prima la rete, poi la
+forma.** Instagram (quadrato, verticale, storia), TikTok, YouTube (miniatura e
+banner), Facebook (post e copertina), WhatsApp, Pinterest, X, LinkedIn.
+
+**Il lavoro era collegare, non costruire** — ed è la parte che conta di questa
+consegna. Le misure c'erano dal 29/7 (voce 2k), ma vivevano dentro
+`NewDesignDialog`, che si apriva da `banner.tsx`: **un componente non montato in
+nessuna pagina**. Il menu esisteva e si poteva raggiungere solo da *dentro*
+l'editor, cioè solo dopo aver già scelto una misura. `banner.tsx` è stato
+**cancellato**, non lasciato lì: un file che sembra una porta e non lo è fa
+credere che la funzione sia raggiungibile.
+
+**Una sorgente sola per le misure.** L'elenco è passato in
+`src/lib/social-formats.ts` e il dialogo completo ora lo importa. Due elenchi
+delle stesse proporzioni vorrebbero dire aggiornarne uno solo il giorno che
+Instagram cambia una misura — e una misura sbagliata **non dà errore**: si
+scopre a pubblicazione fatta. Le misure non sono state reinventate: sono le
+stesse già in produzione, spostate.
+
+**Tre scelte fatte per il pubblico dichiarato** («ragazzini che vogliono
+giocare», telefono):
+· la **forma disegnata a proporzione vera** — un rettangolo alto dice
+  «verticale» a chi non sa cosa voglia dire 1080×1920; il numero resta sotto,
+  piccolo, per chi lo cerca;
+· il **nome della rete è il titolo del gruppo**: si scorre cercando «TikTok»,
+  non «1080×1920»;
+· **bersagli grandi e scorrimento verticale**, e la prova gira a **390px** —
+  sul telefono, che è dove questa schermata sarà toccata di più.
+
+**L'ordine delle reti non è alfabetico**, ed è deliberato: Instagram e TikTok in
+cima perché sono le due che un ragazzino apre per prime, LinkedIn in fondo.
+Alfabetico metterebbe Facebook davanti a Instagram — corretto per un computer,
+sbagliato per la mano che scorre.
+
+### Verifica
+
+`e2e/smoke-social-picker.mjs` **12/12 a 390px**, nella suite smoke che gira in
+CI e in staging. Non controlla che il menu «esista»: **segue il pulsante**, e
+verifica che prima del clic il menu non ci sia e dopo sì — un controllo
+sull'esistenza del componente sarebbe stato verde anche quando il menu era
+irraggiungibile, che è com'era fino a oggi. Poi: le cinque reti chieste da Marco
+per nome, **tre forme diverse** (se fossero tutte quadrate il menu sarebbe una
+decorazione sopra un formato solo), lo **scorrimento misurato** (`scrollHeight >
+clientHeight`, perché «menu a scorrimento» è testuale nella richiesta), e che
+chiudere non crei niente né apra l'editor.
+
+Suite vicine rieseguite: `smoke-project-views` 10/10, `test:e2e:cockpit` 32/32.
+
+---
+
+## 📌 RICHIESTA DI MARCO (29/7) — scegliere il SOCIAL, non i pixel · ✅ CHIUSA dalla release 51
 
 > «Spingendo il pulsante "Post social", sarebbe opportuno che si aprisse un menu
 > a scorrimento dove si può scegliere il tipo di social dove andremo a

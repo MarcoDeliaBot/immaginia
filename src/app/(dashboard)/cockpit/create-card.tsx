@@ -63,7 +63,25 @@ interface CreateCardProps {
   /** Crea un progetto vuoto (misura predefinita) e apre l'editor. */
   onCreateBlank: () => void;
   creating: string | null;
+  /**
+   * «Post social» CHIEDE dove pubblichi, invece di creare (29/7, Marco).
+   *
+   * È l'unico formato per cui una misura sola è una scelta sbagliata: un post
+   * per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse
+   * proporzioni, e chi pubblica non deve saperlo a memoria. Prima questo
+   * pulsante creava direttamente 1080×1080 — il quadrato di Instagram — e lo
+   * scoprivi a lavoro finito.
+   *
+   * Facoltativo perché l'anteprima di sviluppo monta questa scheda senza il
+   * menu: se manca, il pulsante torna a creare come prima invece di non fare
+   * niente. Un pulsante che tace è il difetto che stiamo togliendo, non uno da
+   * introdurre altrove.
+   */
+  onPickSocial?: () => void;
 }
+
+/** Il formato che apre il menu delle reti invece di creare direttamente. */
+export const PRESET_SOCIAL: TranslationKey = "dash.preset.post";
 
 const PATHS = [
   {
@@ -84,7 +102,7 @@ const PATHS = [
   },
 ] as const;
 
-export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProps) => {
+export const CreateCard = ({ onCreate, onCreateBlank, creating, onPickSocial }: CreateCardProps) => {
   const { t } = useI18n();
   const router = useRouter();
 
@@ -172,7 +190,12 @@ export const CreateCard = ({ onCreate, onCreateBlank, creating }: CreateCardProp
           <button
             key={preset.key}
             type="button"
-            onClick={() => onCreate(preset)}
+            data-testid={`dash-preset-${preset.key}`}
+            onClick={() =>
+              preset.key === PRESET_SOCIAL && onPickSocial
+                ? onPickSocial()
+                : onCreate(preset)
+            }
             className="group flex min-w-0 flex-col items-center gap-1.5 rounded-xl py-1"
           >
             <span className={`flex size-[42px] items-center justify-center rounded-[10px] transition group-hover:scale-105 ${preset.tone}`}>

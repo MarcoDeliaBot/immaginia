@@ -39,6 +39,7 @@ import { Input } from "@/components/ui/input";
 
 import type { ProjectItem } from "../projects-view";
 import { CreateCard, type Preset } from "./create-card";
+import { SocialPicker } from "../social-picker";
 import { ResumeCard, greetingKey } from "./resume-card";
 
 interface CockpitHeaderProps {
@@ -71,6 +72,8 @@ export const CockpitHeader = ({
   const duplicateMutation = useDuplicateProject();
   const publishMutation = usePublishDesign();
   const [creating, setCreating] = useState<string | null>(null);
+  // «Post social» apre il menu delle reti invece di creare un quadrato (29/7).
+  const [socialAperto, setSocialAperto] = useState(false);
 
   // L'ora si legge nel browser, non sul server: renderizzando lato server
   // «buongiorno» a chi ha le 22 sarebbe sbagliato per definizione, e il fuso
@@ -97,6 +100,13 @@ export const CockpitHeader = ({
     createDesign(t("dash.untitled"), preset.w, preset.h, preset.key);
   const onCreateFormat = (format: DesignFormat) =>
     createDesign(t(format.key), format.w, format.h, format.key);
+  // Dal menu dei social: il nome del progetto resta quello predefinito, la
+  // misura arriva dalla rete scelta. Il menu si chiude PRIMA di creare, così
+  // non resta aperto sopra l'editor che si sta aprendo.
+  const onCreateSocial = (w: number, h: number) => {
+    setSocialAperto(false);
+    createDesign(t("dash.untitled"), w, h, "social");
+  };
   // Progetto vuoto: il formato predefinito è il post quadrato, il più usato.
   const onCreateBlank = () => createDesign(t("dash.untitled"), 1080, 1080, "blank");
 
@@ -182,6 +192,13 @@ export const CockpitHeader = ({
           onCreate={onCreate}
           onCreateBlank={onCreateBlank}
           creating={creating}
+          onPickSocial={() => setSocialAperto(true)}
+        />
+        <SocialPicker
+          open={socialAperto}
+          onClose={() => setSocialAperto(false)}
+          onCreate={onCreateSocial}
+          creating={creating === "social"}
         />
       </div>
     </div>

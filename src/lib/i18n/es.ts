@@ -1972,4 +1972,6 @@ export const es: Record<TranslationKey, string> = {
   "props.fitBox.none": "El marco ya se ajusta: no hay margen transparente que quitar.",
   "props.fitBox.done": "Marco ajustado: {n}% menos de espacio vacío.",
   "dash.viewEmpty": "Aquí todavía no hay nada, pero tus proyectos están a salvo. Vuelve a «Todos» para verlos.",
+  "social.picker.title": "¿Dónde lo publicas?",
+  "social.picker.subtitle": "Elige primero la red: el tamaño correcto lo sabemos nosotros.",
 };

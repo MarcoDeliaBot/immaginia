@@ -1972,4 +1972,6 @@ export const pt: Record<TranslationKey, string> = {
   "props.fitBox.none": "A moldura já está ajustada: não há margem transparente a remover.",
   "props.fitBox.done": "Moldura ajustada: {n}% menos espaço vazio.",
   "dash.viewEmpty": "Ainda não há nada aqui — mas os teus projetos estão todos lá. Volta a «Todos» para os veres.",
+  "social.picker.title": "Onde vais publicar?",
+  "social.picker.subtitle": "Escolhe primeiro a rede: o tamanho certo já o sabemos.",
 };

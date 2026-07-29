@@ -1972,4 +1972,6 @@ export const de: Record<TranslationKey, string> = {
   "props.fitBox.none": "Der Rahmen sitzt bereits eng: kein transparenter Rand zum Entfernen.",
   "props.fitBox.done": "Rahmen angepasst: {n}% weniger leerer Raum.",
   "dash.viewEmpty": "Hier ist noch nichts — deine Projekte sind aber alle da. Zurück zu «Alle», um sie zu sehen.",
+  "social.picker.title": "Wo veröffentlichst du es?",
+  "social.picker.subtitle": "Wähl zuerst das Netzwerk — die richtige Größe kennen wir schon.",
 };
