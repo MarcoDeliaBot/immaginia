@@ -33,6 +33,59 @@
 
 ---
 
+## 📌 RICHIESTA DI MARCO (29/7) — blog scrivibile dal pannello + pannello admin riorganizzato con sidebar
+
+**Due lavori chiesti insieme. Qui c'è la ricerca già fatta e le decisioni già
+prese, così chi riprende non ricomincia da zero — ma non sono costruiti.**
+
+### 1 · Scrivere il blog dal pannello — **e NON serve una migrazione**
+
+La scoperta che cambia il costo: **esiste già `page_content`**, la tabella
+versionata dell'editor delle pagine (migrazione del 25/7), con la rotta
+`/api/admin/pages/[key]` che salva contenuti **strutturati** — non HTML.
+
+Quindi un articolo è una riga `page_content` con chiave **`blog:<slug>`**.
+Conseguenze, tutte buone:
+· **nessuna tabella nuova**, quindi **nessun pulsante «Esegui la migrazione»**
+  da premere in produzione — che è la cosa che di solito blocca una consegna;
+· il **versionamento c'è già** (`page`, `createdAt`): un articolo modificato
+  conserva le versioni precedenti senza scrivere una riga;
+· il contenuto resta **strutturato**, quindi vale ancora la regola del progetto:
+  niente markup libero salvato nel database.
+
+**La decisione che resta da prendere, ed è di prodotto:** che cosa vince fra un
+articolo scritto dal pannello e uno che sta in `src/lib/blog.ts`. Proposta: il
+pannello vince, e il modulo dati resta come **seme** — così le pagine
+funzionano anche a database muto, che è la regola di resilienza già applicata
+alla roadmap pubblica e ad `/attestato`.
+
+**Confine da non fingere completato:** il blog pubblico oggi legge SOLO il
+modulo dati. Finché non legge anche il database, scrivere dal pannello non
+pubblica niente — e sarebbe la classica funzione senza porta, per la quarta
+volta.
+
+### 2 · Il pannello admin: sidebar e riorganizzazione
+
+**Misurato prima di promettere:** `src/app/admin/page.tsx` è a **1055 righe
+contro un tetto di 1056**. Non c'è spazio per aggiungere una barra laterale:
+va **estratta** roba prima, esattamente come impone il budget bloccante. Non è
+un dettaglio di stile, è il primo passo obbligato.
+
+Lo stato di oggi: cinque sezioni analitiche hanno già un dispatcher
+(`admin-sections.tsx`, `openSection`), ma le altre dodici — migrazione,
+storage, SMTP, editor pagine, antifrode, recupero, manutenzione, sistema,
+ticket… — sono riquadri impilati, resi richiudibili il 28/7 perché «il pulsante
+che serviva c'era e non si trovava».
+
+**Il lavoro vero, in ordine:** (a) enumerare **tutte** le aree come dati, non
+solo le cinque analitiche; (b) estrarre da `page.tsx` finché il tetto lo
+consente, e **abbassarlo** con l'estrazione come si è sempre fatto; (c) la
+barra laterale che mostra **un'area per volta**, con l'indirizzo che la ricorda
+(`?area=`) — così una sezione si può mandare per link, che è la ragione
+principale per cui una sidebar è meglio di dodici riquadri.
+
+---
+
 ## 🟡 2i — LIVELLI MAGICI SU PIÙ OGGETTI: la misura, e il primo pezzo
 
 **La roadmap chiedeva di misurare prima il costo in byte. Misurato, e la
