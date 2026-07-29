@@ -46,9 +46,14 @@ export async function GET(
   const { chiave: parti } = await params;
   const chiave = (parti ?? []).join("/");
 
-  // Nessuna risalita: `..` uscirebbe dal prefisso e permetterebbe di chiedere
-  // oggetti che non sono file caricati dagli utenti.
-  if (!chiave || chiave.includes("..") || !chiave.startsWith("uploads/")) {
+  // Nessuna risalita: `..` porterebbe fuori dal bucket.
+  //
+  // Il vincolo «solo uploads/» e' caduto il 29/7: le immagini gia' dentro ai
+  // progetti — comprese le 30 riparate il 28/7 — stanno sotto altri prefissi, e
+  // devono poter passare da qui, altrimenti restano su un dominio esterno e
+  // continuano a "sporcare" il foglio (niente anteprime nei livelli, niente
+  // lettura dei pixel). Il bucket contiene solo file nostri, gia' pubblici.
+  if (!chiave || chiave.includes("..") || chiave.startsWith("/")) {
     return NextResponse.json({ error: "chiave-non-valida" }, { status: 400 });
   }
 

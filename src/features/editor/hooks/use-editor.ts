@@ -106,6 +106,7 @@ import { createPaletteTools } from "@/features/editor/utils/editor-palette";
 import { createCollageTools } from "@/features/editor/utils/editor-collage";
 import { createStyleCropTools } from "@/features/editor/utils/editor-style-crop";
 import { createShapeFactories } from "@/features/editor/utils/editor-shape-factories";
+import { indirizzoInterno, jsonConIndirizziInterni } from "@/lib/storage/indirizzo-interno";
 
 // I control di rotazione, gli helper del colore delle linee stilizzate e la
 // ricostruzione della catena filtri immagine vivono ora in
@@ -261,8 +262,7 @@ const buildEditor = ({
   const setBackgroundImage = (url: string) => {
     const ws = getWorkspace() as fabric.Rect | undefined;
     if (!ws) return;
-    fabric.Image.fromURL(
-      url,
+    fabric.Image.fromURL(indirizzoInterno(url),
       (image) => {
         const wsW = ws.width ?? 0;
         const wsH = ws.height ?? 0;
@@ -348,7 +348,8 @@ const buildEditor = ({
   };
 
   const loadJson = (json: string) => {
-    const data = JSON.parse(json);
+    // Indirizzi del bucket -> nostri (vedi lib/storage/indirizzo-interno.ts).
+    const data = JSON.parse(jsonConIndirizziInterni(json));
     const previousSkip = skipSave.current;
     skipSave.current = true;
 
@@ -1444,8 +1445,7 @@ const buildEditor = ({
       firePagesChanged();
     },
     addImage: (value: string) => {
-      fabric.Image.fromURL(
-        value,
+      fabric.Image.fromURL(indirizzoInterno(value),
         (image) => {
           const workspace = getWorkspace();
 
