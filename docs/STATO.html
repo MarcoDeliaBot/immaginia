@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.29-54</title>
+  <title>Immaginia · Stato 2026.07.30-55</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,7 +34,7 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.29-54 · aggiornata 29 luglio 2026</p>
+    <p class="meta">ROADMAP 2026.07.30-55 · aggiornata 30 luglio 2026</p>
     <h1>Il ramo era rosso, e il blog non aveva una porta</h1>
     <p class="lead">Nessuna funzione nuova mia: <b>un ramo rotto da cinque commit</b> senza che nessuno lo sapesse, una <b>superficie pubblica irraggiungibile</b>, e una prova che diceva di confrontare le misure col prodotto e non le confrontava. Più la richiesta di Marco sull&apos;<b>ultimo accesso</b> degli utenti, chiusa. E due controlli nuovi che si <b>derivano dai file</b> invece di essere frasi scritte a mano una release per volta — perché è la terza volta che le frasi scritte a mano arrivano tardi.</p>
   </header>
@@ -309,11 +309,12 @@
 
   <h2>Cosa posso fare autonomamente</h2>
   <p class="note"><b>Riallineata il 29/7 dalla release 53, e per la terza volta.</b> La coda precedente era stata riscritta il 29/7 (rel. 49) verificandola contro il repository — ed è invecchiata <b>il giorno dopo</b>: la release 50 ha chiuso le sezioni dell&apos;elenco progetti, e questa lista ha continuato a prometterle per tre release. La voce 2i era ferma a «da misurare il costo in byte» quando il costo è stato misurato, scritto e la separazione consegnata.<br><br><b>Perché continua a succedere, e cosa cambia adesso.</b> Le note di release si scrivono in cima quando il lavoro è fresco; le code stanno in fondo, e finora a guardarle erano solo frasi congelate scritte a mano <i>una release per volta</i> — quindi una release nuova non poteva contraddire niente. Dalla rel. 53 ci sono <b>controlli derivati dai file</b>, che valgono anche per il lavoro che verrà consegnato domani.</p>
+<p class="note"><b>Le prime tre voci sono state chiuse il 30/7 (rel. 55)</b>, su richiesta di Marco: il <b>pulsante che corregge</b> nel Controllo qualità (margini e risoluzione; testo, colori e brand restano esclusi di proposito, ed è una prova a fissarlo), <b>indicare l&apos;oggetto col dito</b> nei Livelli Magici — il caso del paesaggio, dove BiRefNet non produce nessuna matte — e l&apos;<b>export animato in GIF</b>, con codificatore LZW scritto da zero e una prova che <b>rilegge</b> il file invece di fidarsi. Sono cancellate da qui: la data di chiusura sta nella release.</p>
   <div class="card">
     <ol class="queue">
-      <li><b>Il pulsante che corregge</b> nel Controllo qualità: il motore che trova margini, contrasti, testi piccoli e immagini ingrandite c&apos;è dalla rel. 42; sistemarli è ancora a mano. Il «correggi da solo» va deciso caso per caso — spostare un testo è innocuo, riscrivere un refuso no. <i>È la metà con più valore di tutto l&apos;elenco.</i></li>
-      <li><b>Livelli Magici, ultimo passo</b> (Marco, 29/7): la matte adesso si separa in <b>più oggetti</b> — «Oggetto 1», «Oggetto 2» — e il costo in byte è stato misurato (un modello ONNX sarebbe 25-40 MB contro i 395 kB dell&apos;intero editor: fuori discussione). Resta il caso di Marco, che è diverso: sul paesaggio senza primo piano il modello <b>non trova niente</b>, quindi deve indicare la persona — con <code>magicWandSelect</code>, che c&apos;è già.</li>
-      <li><b>Export animato in GIF</b>: il video MP4/WebM c&apos;è dalla rel. 35. La GIF vuole un codificatore LZW e 256 colori, e a metà darebbe file che certi programmi non aprono.</li>
+      
+      
+      
       <li><b>Il blog scrivibile dal pannello</b> e la <b>sidebar dell&apos;admin</b> (Marco, 29/7): ricerca fatta e decisioni prese, non costruiti. Un articolo è una riga <code>page_content</code> con chiave <code>blog:&lt;slug&gt;</code>, quindi <b>nessuna migrazione</b>; il pannello admin è a 1055 righe su un tetto di 1056, quindi prima si estrae e poi si aggiunge la barra laterale.</li>
       <li><b>Controlli automatici in parallelo</b>: oggi le suite girano una dietro l&apos;altra e superano i venti minuti, quindi ogni correzione aspetta prima di poter essere pubblicata con sicurezza. Il tetto a 30 minuti è un cerotto, non la correzione.</li>
       <li><b>Multi-brand</b>: oggi il Brand Kit è uno per persona. Più kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand».</li>

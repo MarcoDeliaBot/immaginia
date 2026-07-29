@@ -73,11 +73,18 @@ try {
   check(fuoco, "il fuoco è già nel campo: si scrive senza cliccare");
 
   // ── 3. LA RICERCA FILTRA ──
+  // Il totale si CONTA, non si scrive a mano: era `const totale = 13`, e il
+  // giorno che ne e' arrivato un quattordicesimo (il «correggi» della voce 1)
+  // il messaggio avrebbe detto «su 13» restando verde. Un numero scritto a
+  // mano in una prova invecchia in silenzio.
+  const totale = await pg.locator('[data-testid="command-palette-item"]').count();
   await pg.keyboard.type("dup");
   await pg.waitForTimeout(200);
   const rimasti = await pg.locator('[data-testid="command-palette-item"]').count();
-  const totale = 13;
-  check(rimasti > 0 && rimasti < totale, `scrivendo si filtra (${rimasti} comandi su ${totale})`);
+  check(
+    totale > 1 && rimasti > 0 && rimasti < totale,
+    `scrivendo si filtra (${rimasti} comandi su ${totale})`,
+  );
 
   // ── 4. INVIO ESEGUE DAVVERO ──
   await pg.keyboard.press("Enter");

@@ -49,5 +49,13 @@ export const createAnimationBridge = (opts: {
       preferisci?: "mp4" | "webm",
     ): Promise<{ url: string; ext: string; bytes: number } | null> =>
       (await carica()).animExport(durata, preferisci),
+    // La GIF passa dallo stesso cassetto a caricamento differito: il
+    // codificatore LZW e la riduzione a 256 colori non stanno nel pacchetto
+    // iniziale dell'editor, che e' a 396 kB su un tetto di 420.
+    animGifExport: async (
+      durata: number,
+      opzioni?: { fps?: number; latoMax?: number },
+    ): Promise<{ url: string; bytes: number; fotogrammi: number } | null> =>
+      (await carica()).animGifExport(durata, opzioni),
   };
 };

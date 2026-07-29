@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-55",
+    date: "2026-07-30",
+    title: "Tre cose chieste da tempo",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Il Controllo qualita' adesso CORREGGE, non solo avvisa: rimette nel foglio gli elementi che ne uscivano e riporta le immagini ingrandite alla loro misura vera, nitide. Lo trovi in Ctrl+K → «Correggi i problemi del foglio», e un solo annulla riporta tutto indietro.",
+      },
+      {
+        kind: "nuovo",
+        text: "Nei Livelli Magici puoi indicare tu l'oggetto: premi «Indica l'oggetto» e tocca quello che vuoi staccare. Serve per le foto dove non c'e' un soggetto evidente — un paesaggio, un monastero, il mare — dove prima la risposta era «non ho trovato niente». Lo sfondo dietro viene ricostruito.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le animazioni si scaricano anche in GIF, non solo in video: e' il formato che si incolla dappertutto. La trovi nel pannello Animazione, sotto il filmato.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il Controllo qualita' dice anche cosa NON puo' correggere da solo: un testo troppo piccolo o poco leggibile resta una scelta tua, perche' ingrandirlo o cambiargli colore cambierebbe il tuo disegno.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-54",
     date: "2026-07-29",
     title: "Una stretta sui file caricati",

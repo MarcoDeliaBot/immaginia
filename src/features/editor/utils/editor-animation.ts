@@ -287,6 +287,101 @@ export const createAnimationTools = ({
       // poterlo distinguere da un successo.
       return { url: URL.createObjectURL(file), ext: formato.ext, bytes: file.size };
     },
+
+    // ═══════════════════════════════════════════════════════════════════════
+    // LA GIF ANIMATA (29/7, voce 3 della coda)
+    // ═══════════════════════════════════════════════════════════════════════
+    //
+    // ── PERCHÉ QUI E NON IN UN FILE SUO ──
+    // Il codificatore (LZW + 256 colori) è un modulo puro a parte
+    // (`lib/gif-encoder.ts`), e arriva a richiesta. Ma la CATTURA dei fotogrammi
+    // deve usare `animabili`, `memorizza`, `applica` e `ripristina` che vivono
+    // qui dentro: rifarli fuori vorrebbe dire due animazioni diverse fra il
+    // filmato e la GIF, cioè un file che non somiglia all'anteprima.
+    //
+    // ── LA DIFFERENZA CHE CONTA RISPETTO AL VIDEO ──
+    // `MediaRecorder` registra in TEMPO REALE: su una macchina lenta perde
+    // fotogrammi e il filmato dura quanto è durata la registrazione. Qui invece
+    // si chiede lo stato a **istanti calcolati** e si leggono i pixel: la GIF
+    // esce identica su qualunque macchina, e i ritardi scritti dentro sono
+    // quelli veri. È la ragione per cui il modello chiede i fotogrammi a un
+    // istante e non a un indice.
+    //
+    // ── LE TRE MISURE, TUTTE DICHIARATE ──
+    // · **10 fotogrammi al secondo**: una GIF a 30 sarebbe tre volte più pesante
+    //   e nessuno vedrebbe la differenza in un formato senza compressione fra
+    //   fotogrammi;
+    // · **480 px di lato lungo**: una GIF a piena risoluzione arriva a decine di
+    //   megabyte, e una GIF che non si può mandare non serve a niente. Chi vuole
+    //   la qualità scarica l'MP4, che esiste dal 27/7;
+    // · **cento fotogrammi al massimo**: dieci secondi. Oltre, il peso cresce e
+    //   il browser resta bloccato a comprimere — meglio dirlo che consegnarlo.
+    animGifExport: async (
+      durata: number,
+      opzioni?: { fps?: number; latoMax?: number },
+    ): Promise<{ url: string; bytes: number; fotogrammi: number } | null> => {
+      const el = (canvas as unknown as { lowerCanvasEl?: HTMLCanvasElement }).lowerCanvasEl;
+      if (!el) return null;
+      const fps = Math.max(2, Math.min(25, opzioni?.fps ?? 10));
+      const latoMax = Math.max(64, Math.min(1080, opzioni?.latoMax ?? 480));
+      const quanti = Math.max(2, Math.min(100, Math.round(durata * fps)));
+
+      const { codificaGif, quantizza } = await import("@/lib/gif-encoder");
+
+      // Si ridisegna in un canvas nostro, alla misura ridotta: leggere dal
+      // canvas dell'editor darebbe la risoluzione dello schermo e lo zoom
+      // corrente, cioè una GIF diversa a seconda di come si stava guardando.
+      const scala = Math.min(1, latoMax / Math.max(el.width, el.height));
+      const larghezza = Math.max(1, Math.round(el.width * scala));
+      const altezza = Math.max(1, Math.round(el.height * scala));
+      const ridotto = document.createElement("canvas");
+      ridotto.width = larghezza;
+      ridotto.height = altezza;
+      const ctx = ridotto.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return null;
+
+      const oggetti = animabili();
+      for (const o of oggetti) memorizza(o);
+      canvas.discardActiveObject();
+
+      const fotogrammi: Parameters<typeof codificaGif>[0]["fotogrammi"] = [];
+      const ritardoMs = Math.round(1000 / fps);
+      try {
+        for (let i = 0; i < quanti; i += 1) {
+          const t = (i / quanti) * durata;
+          for (const o of oggetti) applica(o, t, durata);
+          canvas.renderAll();
+          ctx.clearRect(0, 0, larghezza, altezza);
+          ctx.drawImage(el, 0, 0, larghezza, altezza);
+          const dati = ctx.getImageData(0, 0, larghezza, altezza);
+          const q = quantizza(dati.data);
+          fotogrammi.push({
+            indici: q.indici,
+            tavolozza: q.tavolozza,
+            ritardoMs,
+            indiceTrasparente: q.indiceTrasparente,
+          });
+        }
+      } catch {
+        // Foglio «sporcato» da un'immagine di un altro dominio: il browser
+        // vieta di leggerne i pixel. Si rimette tutto com'era e si dice no.
+        return null;
+      } finally {
+        // Nel `finally` per lo stesso motivo delle campagne: se qualcosa va
+        // storto a metà, il disegno dell'utente NON deve restare nello stato
+        // intermedio dell'animazione.
+        for (const o of oggetti) ripristina(o);
+        canvas.requestRenderAll();
+      }
+
+      if (!fotogrammi.length) return null;
+      const byte = codificaGif({ larghezza, altezza, fotogrammi });
+      const file = new Blob([byte], { type: "image/gif" });
+      // La misura torna insieme al file, come per il video: una GIF da zero byte
+      // è il modo tipico in cui questa strada fallisce, e chi chiama deve
+      // poterlo distinguere da un successo.
+      return { url: URL.createObjectURL(file), bytes: file.size, fotogrammi: fotogrammi.length };
+    },
   };
 };
 

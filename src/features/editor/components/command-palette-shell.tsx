@@ -63,6 +63,37 @@ export const CommandPaletteShell = ({ editor, onChangeActiveTool, onClose }: Pro
         },
       },
       {
+        // ── IL PULSANTE CHE CORREGGE (29/7, voce 1 della coda) ──
+        // Il Controllo qualita' misura dal 28/7 e taceva: sistemare restava a
+        // mano. Il comando sta QUI e non in un pannello nuovo per due ragioni:
+        // la tavolozza e' la superficie fatta esattamente per le azioni che non
+        // meritano un pulsante fisso, e il pacchetto iniziale dell'editor e' a
+        // 396 kB su un tetto di 420 — un pannello lo pagherebbe anche chi non
+        // corregge mai. Il motore arriva a richiesta, come le campagne.
+        //
+        // Corregge SOLO cio' che e' geometrico e reversibile — elementi fuori
+        // dal foglio, immagini oltre i loro pixel — e lascia stare testo,
+        // colori e brand: il confine, col perche', e' scritto in
+        // `features/quality/design-fix.ts`.
+        id: "quality-fix",
+        etichetta: t("quality.fix.action"),
+        nota: t("quality.title"),
+        esegui: async () => {
+          const [{ correggiFoglio, messaggioCorrezione }, { toast }] = await Promise.all([
+            import("@/features/editor/utils/editor-quality-fix"),
+            import("sonner"),
+          ]);
+          const esito = correggiFoglio(editor);
+          // Si dice SEMPRE cosa e' successo, anche quando non e' successo
+          // niente: un pulsante premuto che non risponde fa dubitare di aver
+          // capito, ed e' il difetto della release 50 (il filtro che non
+          // filtrava ma cambiava colore).
+          const messaggio = messaggioCorrezione(esito, t);
+          if (esito.totale) toast.success(messaggio);
+          else toast.info(messaggio);
+        },
+      },
+      {
         id: "png",
         etichetta: t("navbar.download.png"),
         nota: t("navbar.export"),

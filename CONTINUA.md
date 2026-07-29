@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-54). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-55). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,97 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-55: i primi tre della coda, chiusi
+
+**Marco: «fai i punti 1, 2 e 3 della lista autonoma».**
+
+**1 · IL PULSANTE CHE CORREGGE.** Il Controllo qualita' misura dal 28/7 e
+taceva. La parte difficile non e' correggere: e' decidere cosa NON correggere.
+Si correggono **margini** (c'e' una posizione giusta sola: dentro) e
+**risoluzione** (l'immagine torna alla sua misura vera, col centro fermo). NON
+si toccano testo (ingrandirlo cambia gli andare a capo e puo' far uscire il
+blocco: si correggerebbe un difetto creandone un altro), contrasto (scegliere un
+colore al posto di chi disegna e' gusto travestito da correzione), tavolozza
+(quale tinta si toglie?) e brand (ricolorare il disegno di qualcun altro). Le
+quattro esclusioni NON sono lavoro rimandato: sono il confine, scritto in
+`features/quality/design-fix.ts`, e c'e' una prova che lo fissa.
+
+Tre dettagli che valgono piu' del codice: **prima la scala, poi la posizione**
+(un'immagine riportata alla sua misura e' piu' piccola e potrebbe essere gia'
+rientrata); il **centro resta fermo** (una che si rimpicciolisce saltando in alto
+a sinistra sembra un guasto); cio' che e' **piu' largo del foglio** si conta e si
+dice, non si finge risolto.
+
+**Un solo passo di annulla**, e non passa da `editor.save()` — che `Editor` non
+espone: si emette UNA volta `object:modified`, che la cronologia gia' ascolta.
+Sta nella barra Ctrl+K e non in un pannello nuovo: il pacchetto iniziale
+dell'editor e' a 396 kB su 420. Unitari 19/19, browser 11/11 — e il controllo che
+vale piu' degli altri e' «quello che era a posto non si e' mosso di un pixel».
+
+**2 · INDICARE L'OGGETTO COL DITO (2i, ultimo passo).** Il caso di Marco non si
+risolveva coi due passi del 29/7, e il motivo va ricordato: quelli separano una
+matte, e su un paesaggio senza primo piano saliente **BiRefNet non produce
+nessuna matte**. Non c'era niente da separare meglio: doveva scegliere la
+persona. Costo zero byte, e i pezzi c'erano tutti — `magicWandSelect` per la
+maschera, `sheetPointToSourcePixel` per il punto, `inpaintMasked` per lo sfondo,
+`replaceWithDecomposition` per i livelli. **Quarta volta in tre giorni che il
+lavoro e' collegare.**
+
+Due guardie: sotto lo 0,3% e' rumore, sopra il 90% si e' toccato lo sfondo e
+«staccare l'oggetto» svuoterebbe la foto. Si rifiuta dicendo QUALE dei due.
+
+**Un difetto vero trovato dalla prova:** la prima versione ritagliava il PNG sul
+riquadro della selezione, e a valle `replaceWithDecomposition` gli applicava la
+geometria dell'immagine intera — quindi un 60x60 veniva STIRATO a 200x200 e
+l'oggetto compariva tre volte piu' grande. Restando a piena misura combacia. La
+prova lo ha visto perche' misura i PIXEL, non i livelli.
+
+**3 · EXPORT GIF.** `src/lib/gif-encoder.ts`, LZW e 256 colori scritti da zero,
+**zero dipendenze**: `gif.js` e' MIT ma porta un worker e decine di kB. Tre
+decisioni per l'apribilita': tavolozza LOCALE per fotogramma (una globale sola
+darebbe bandeggio), **anche** una globale che a noi e' inutile (alcuni lettori
+vecchi rifiutano un GIF senza), ritardo MAI zero (0 = «il piu' veloce possibile»,
+e i browser lo reinterpretano a 10).
+
+La cattura NON registra in tempo reale: lo stato si chiede a istanti calcolati,
+quindi la GIF esce identica su qualunque macchina. Misure dichiarate: 10 fps,
+lato lungo 480, cento fotogrammi.
+
+**La verifica e' la parte migliore:** le prove unitarie contengono un
+DECODIFICATORE LZW scritto per l'occasione, e il giro completo torna anche su
+20.000 byte casuali (dizionario a 4096 che si azzera). Nel browser: **Chrome
+decodifica** il file — 4113 byte, 8 fotogrammi, 200x118.
+
+**E un budget ha fatto il suo lavoro:** la disabilitazione ESLint che avevo
+aggiunto ha sforato il tetto (47 su 46). Tolta spostando una costante fuori dal
+componente, non alzando il tetto.
+
+`tsc` pulito, lint pulito, unitari 1060/1060.
+
+**E LA COSA PIU' GRAVE L'HA TROVATA LO STAGING, NON IO: l'audit SEO mentiva.**
+Lo staging e' finito con una suite rossa — `test:seo`, ECONNREFUSED sulla 3000 —
+e la causa e' la **voce 2h rimasta aperta sull'ultima suite**. La 2h (rel. 45) ha
+fatto leggere `BASE_URL` a 106 prove; `test:seo` e' rimasta fuori perche' il suo
+indirizzo stava scritto DENTRO LO SCRIPT NPM (`seo-audit.mjs
+http://localhost:3000 --gate`). Su `PORT=3100` interrogava la 3000.
+
+E per due giorni ha risposto «34 pagine, zero problemi» perche' sulla 3000 c'era
+un `next start` AVANZATO da una corsa precedente: undici suite provavano la build
+nuova sulla 3100 e l'audit ne provava un'altra altrove. E' il «verde falso» che
+la 2h temeva, dall'unica porta rimasta aperta. Oggi la 3000 era libera, quindi ha
+smesso di mentire.
+
+**Cosa fa alle affermazioni delle rel. 53 e 54:** «audit SEO su 34 pagine, /blog
+dentro» aveva il numero giusto ma la macchina sbagliata. Rifatto sulla porta
+giusta: 34/34, zero problemi. La sostanza tiene, la verifica no.
+
+Chiuso da due lati: l'indirizzo arriva da `BASE_URL` (che `staging.mjs` gia'
+passava e che ora la CI dichiara), e col cancello acceso il ripiego e'
+`localhost:3000` e NON il sito live — togliendo l'URL dallo script avevo creato
+il rischio opposto. Due controlli nuovi nel gate (157).
 
 ---
 

@@ -106,6 +106,37 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
     }
   };
 
+  const scaricaGif = async () => {
+    if (!editor || inCorso) return;
+    setInCorso(true);
+    setNota(null);
+    try {
+      const esito = await editor.animGifExport(durata);
+      // Stesso controllo del filmato, e per lo stesso motivo: una GIF da pochi
+      // byte non e' una GIF, e scaricarla darebbe un file che non si apre con la
+      // colpa apparente al computer di chi l'ha chiesta.
+      if (!esito || esito.bytes < 200) {
+        setNota(t("animate.err.norecord"));
+        return;
+      }
+      const a = document.createElement("a");
+      a.href = esito.url;
+      a.download = "immaginia-animazione.gif";
+      a.click();
+      URL.revokeObjectURL(esito.url);
+      // Il peso si dice: una GIF di dieci secondi puo' arrivare a qualche
+      // megabyte, e saperlo prima di mandarla evita di scoprirlo dopo.
+      setNota(
+        t("animate.gifDone", {
+          mb: (esito.bytes / 1_048_576).toFixed(1),
+          n: esito.fotogrammi,
+        }),
+      );
+    } finally {
+      setInCorso(false);
+    }
+  };
+
   return (
     <aside
       data-testid="animate-sidebar"
@@ -232,6 +263,30 @@ export const AnimateSidebar = ({ editor, activeTool, onChangeActiveTool }: Props
             <Download className="size-4" aria-hidden="true" />
           )}
           {inCorso ? t("animate.exporting") : t("animate.export")}
+        </button>
+
+        {/* ── LA GIF (29/7, voce 3 della coda) ──
+            Stava in coda con una ragione scritta: «vuole un codificatore LZW e
+            256 colori, e a metà darebbe file che certi programmi non aprono».
+            Adesso il codificatore c'è (`lib/gif-encoder.ts`), e la prova che lo
+            accompagna RILEGGE il file invece di fidarsi.
+
+            Sta sotto e non al posto del filmato: la GIF è più pesante e più
+            grossolana di un MP4 a parità di durata, quindi è la seconda scelta —
+            si offre perché è l'unico formato che si incolla dappertutto. */}
+        <button
+          type="button"
+          data-testid="animate-export-gif"
+          disabled={inCorso}
+          onClick={() => void scaricaGif()}
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 p-3 text-[14.5px] font-medium transition enabled:hover:bg-slate-50 disabled:opacity-50"
+        >
+          {inCorso ? (
+            <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Download className="size-4" aria-hidden="true" />
+          )}
+          {t("animate.exportGif")}
         </button>
 
         {nota && (

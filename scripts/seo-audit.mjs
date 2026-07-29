@@ -17,8 +17,36 @@
 // ─────────────────────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
 const GATE = args.includes("--gate");
+// ── L'INDIRIZZO ARRIVA DALL'AMBIENTE, NON DALLA RIGA DI COMANDO (30/7) ───────
+// La voce 2h (29/7) ha reso configurabile la porta di `npm run staging`, e ha
+// fatto leggere `BASE_URL` a 106 prove. Questa e' rimasta fuori, perche' l'URL
+// non lo prendeva dall'ambiente: stava scritto **dentro lo script npm**
+// (`seo-audit.mjs http://localhost:3000 --gate`). Su `PORT=3100 npm run
+// staging` l'audit interrogava quindi la porta 3000.
+//
+// E il modo in cui e' venuto fuori merita di essere scritto: per due giorni ha
+// risposto «34 pagine, zero problemi» perche' sulla 3000 c'era un `next start`
+// AVANZATO da una corsa precedente. Undici suite provavano la build nuova sulla
+// 3100 e l'audit ne provava una vecchia sulla 3100+? no: su un'altra porta. E'
+// esattamente il «verde falso» che la voce 2h temeva — la stessa causa, l'ultima
+// suite che ne era rimasta scoperta. Oggi la 3000 era libera, quindi ha smesso
+// di mentire ed e' diventato rosso: un rosso onesto vale piu' di due giorni di
+// verde.
+//
+// Ordine: argomento esplicito (per chi lo lancia a mano) → ambiente (staging e
+// CI) → e come ultimo ripiego DUE indirizzi diversi, che e' il punto delicato:
+//
+// · **con `--gate`** si ripiega su `http://localhost:3000`, non sul sito live.
+//   Un cancello puntato sulla produzione non misura il commit che si sta
+//   provando: diventerebbe rosso per un guasto del sito e verde per un difetto
+//   appena introdotto. E' il rischio che ho creato togliendo l'URL dallo script
+//   npm, prima di accorgermi che la CI non passa `BASE_URL`;
+// · **senza `--gate`** resta il sito live, che e' l'uso previsto a mano.
 const BASE =
-  args.find((value) => value.startsWith("http")) ?? "https://www.immaginia.com";
+  args.find((value) => value.startsWith("http")) ??
+  process.env.BASE_URL ??
+  process.env.E2E_BASE_URL ??
+  (GATE ? "http://localhost:3000" : "https://www.immaginia.com");
 
 const LIMITS = {
   titleMin: 15,

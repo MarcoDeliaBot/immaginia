@@ -7,12 +7,12 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-54";
+const ROADMAP_VERSION = "2026.07.30-55";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "29 luglio 2026";
+const UPDATED_AT = "30 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -49,6 +49,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-55 — i primi tre della coda autonoma
+  "Il Controllo qualita' adesso CORREGGE, non solo avvisa: rimette nel foglio gli elementi che ne uscivano e riporta le immagini ingrandite alla loro misura vera. Ctrl+K → «Correggi i problemi del foglio», e un solo annulla riporta tutto indietro",
+  "Nei Livelli Magici puoi indicare TU l'oggetto da staccare: serve per le foto dove non c'e' un soggetto evidente — un paesaggio, il mare — dove prima la risposta era «non ho trovato niente». Lo sfondo dietro viene ricostruito",
+  "Le animazioni si scaricano anche in GIF, non solo in video: e' il formato che si incolla dappertutto",
+  "Il Controllo qualita' dice anche cosa NON corregge da solo: un testo troppo piccolo o poco leggibile resta una scelta tua, perche' ingrandirlo o cambiargli colore cambierebbe il tuo disegno",
   // Release 2026.07.29-54 — sicurezza. Si scrive qui perché tocca chi carica
   // file, e chi carica file ha diritto di sapere cosa è cambiato.
   "I file che carichi vengono ora serviti con restrizioni molto piu' strette: restano immagini e non possono comportarsi come pagine",
@@ -310,9 +315,6 @@ const autonomous = [
   // consegnata — la matte si separa in più oggetti. Resta il caso che Marco
   // aveva segnalato, ed è un caso diverso: sul paesaggio il modello non trova
   // NIENTE, quindi non basta separare meglio, deve indicarlo la persona.
-  "Livelli Magici, ultimo passo: oggi una foto con più soggetti si scompone in più livelli separati, ma su un paesaggio senza un primo piano evidente il riconoscimento non trova niente. L’obiettivo è toccare un edificio col dito e staccare quello",
-  "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
-  "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",
   "Più di un Brand Kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand»",
   // Non si vede da fuori, ma decide quanto in fretta arriva tutto il resto.
   "Controlli automatici in parallelo: oggi girano uno dietro l’altro e ci mettono più di venti minuti, quindi ogni correzione aspetta prima di poter essere pubblicata con sicurezza",
@@ -360,19 +362,7 @@ const active = [
 // controllava NIENTE. Dal 29/7 ci sono quattro controlli al contrario in
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
-  {
-    title: "Livelli Magici: indicare l'oggetto col dito",
-    text: "Da oggi una foto con piu' soggetti si scompone in piu' livelli separati, non piu' in uno solo. Quello che ancora manca e' il caso opposto: una fotografia di paesaggio — un'isola, un monastero, il mare — dove non c'e' un primo piano evidente e il riconoscimento risponde che non ha trovato niente. Li' non serve separare meglio: serve che sia tu a indicare. In arrivo: tocchi l'edificio e si stacca quello, poi la barca, poi il cielo.",
-  },
-  {
-    title: "Il pulsante che corregge, non solo quello che avvisa",
-    text: "Il Controllo qualita' apre il disegno e misura sul serio: testo troppo piccolo per quel foglio, contrasto contro lo sfondo vero, immagini ingrandite oltre i loro pixel, elementi fuori dal foglio. Quello che ancora non fa e' sistemarli. In arrivo un pulsante che corregge — ma solo dove correggere e' innocuo: spostare un testo dentro il margine si', riscrivere una frase no.",
-  },
 
-  {
-    title: "Esportazione animata in GIF",
-    text: "Le animazioni ci sono \u2014 entrata, uscita, movimento continuo \u2014 e il filmato si scarica gia' in MP4 e WebM. La GIF no: vuole un codificatore suo e una tavolozza ridotta a 256 colori, e farla a meta' produrrebbe file che certi programmi non aprono. Preferiamo dirlo invece di consegnarla rotta.",
-  },
   {
     title: "Piu' di un Brand Kit",
     text: "Oggi il kit e' uno per persona: logo, colori, caratteri e contatti. Chi lavora su marchi diversi ne vuole uno per cliente, e vuole vedere i template gia' filtrati \u00abper il tuo brand\u00bb. Il kit c'e' e si rilegge mentre disegni; quello che manca e' poterne tenere piu' d'uno.",

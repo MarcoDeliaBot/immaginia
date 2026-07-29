@@ -554,6 +554,8 @@ export interface Editor {
       subjectUrl?: string | null;
       /** Piu oggetti separati dalla stessa matte (voce 2i, 29/7). Vince su `subjectUrl`. */
       subjectUrls?: string[];
+      /** Nome del livello: chi estrae un oggetto alla volta sa contare meglio. */
+      etichettaSoggetto?: string;
       blocks: import("@/lib/magic-layers").MagicLayerBlock[];
       naturalWidth: number;
       naturalHeight: number;
@@ -667,6 +669,16 @@ export interface Editor {
     durata: number,
     preferisci?: "mp4" | "webm",
   ) => Promise<{ url: string; ext: string; bytes: number } | null>;
+  /**
+   * La GIF animata (29/7, voce 3). `null` se non si è potuta leggere.
+   *
+   * A differenza del filmato NON registra in tempo reale: chiede lo stato a
+   * istanti calcolati, quindi esce identica su qualunque macchina.
+   */
+  animGifExport: (
+    durata: number,
+    opzioni?: { fps?: number; latoMax?: number },
+  ) => Promise<{ url: string; bytes: number; fotogrammi: number } | null>;
   // ── Creazione in blocco da un foglio di calcolo (26/7, B2) ──
   /** I segnaposto `{{nome}}` scritti nel disegno corrente. */
   getBulkPlaceholders: () => string[];

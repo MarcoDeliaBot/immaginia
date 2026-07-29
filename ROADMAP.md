@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -162,6 +162,177 @@ essendoci un primo piano saliente. Lì serve che sia la persona a indicare
 l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
 il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
 foto.
+
+---
+
+## ✅ RELEASE 2026.07.30-55 — i primi tre della coda autonoma, chiusi
+
+**Chiesti da Marco: «fai i punti 1, 2 e 3 della lista autonoma».** Erano i tre
+in cima, e nessuno dei tre era un lavoro da poco: uno perché la decisione
+difficile è *cosa non correggere*, uno perché il caso che restava non era quello
+che sembrava, uno perché voleva un codificatore scritto da zero.
+
+### 1 · Il pulsante che CORREGGE (voce 1)
+
+Il Controllo qualità **misura** dal 28/7 (rel. 42) e taceva: sistemare restava a
+mano, ed era «la metà con più valore».
+
+**La parte difficile non è correggere: è decidere cosa NON correggere.** La
+roadmap lo diceva in una riga — «spostare un testo è innocuo, riscrivere un
+refuso no» — e qui è diventata un criterio scritto: **si corregge solo ciò che è
+geometrico e reversibile**, cioè dove esiste una risposta giusta sola.
+
+| Controllo | Si corregge? | Perché |
+|---|---|---|
+| **margini** — elemento fuori dal foglio | ✅ | c'è una posizione giusta sola: dentro |
+| **risoluzione** — immagine oltre i suoi pixel | ✅ | torna alla sua misura vera, col centro fermo |
+| **testo** troppo piccolo | ❌ | ingrandirlo cambia gli andare a capo e può far uscire il blocco: si correggerebbe un difetto creandone un altro |
+| **testo** con poco contrasto | ❌ | scegliere un colore al posto di chi disegna è gusto travestito da correzione |
+| **colori** oltre sei tinte | ❌ | quale tinta si toglie? Non esiste una risposta giusta |
+| **brand** non applicato | ❌ | ricolorare il disegno di qualcun altro |
+
+Le quattro righe con ❌ **non sono lavoro rimandato**: sono il confine, scritto
+in `features/quality/design-fix.ts` perché la prossima persona non lo scopra
+provando.
+
+**Tre dettagli che valgono più del codice.** L'ordine è *prima la scala, poi la
+posizione* — un'immagine riportata alla sua misura è più piccola e potrebbe già
+essere rientrata, e calcolare la posizione sulla misura vecchia la sposterebbe
+più del necessario. Il **centro resta fermo**: un'immagine che si rimpicciolisce
+saltando in alto a sinistra sembra un guasto, non una correzione. E ciò che è
+**più largo del foglio** non si finge risolto: si conta e si dice, perché
+spostarlo non basta e rimpicciolirlo sarebbe una scelta di composizione.
+
+**Un solo passo di annulla** per tutta la correzione, e non è un dettaglio: chi
+non si fida di un pulsante «correggi» deve poter tornare indietro con un gesto,
+altrimenti non lo premerà una seconda volta. Non passa da `editor.save()`, che
+`Editor` non espone: si emette **una volta** l'evento `object:modified`, che la
+cronologia già ascolta.
+
+Sta nella barra **Ctrl+K** e non in un pannello nuovo: il pacchetto iniziale
+dell'editor è a 396 kB su un tetto di 420, e un pannello lo pagherebbe anche chi
+non corregge mai.
+
+**Verifica**: unitari **19/19** — compresa la prova che conta, *dopo la
+correzione l'audit non segnala più quei due controlli*, e quella che fissa il
+confine (testo, colori e brand non si toccano: se un giorno qualcuno li
+«correggesse», diventa rossa). Browser **11/11**, e il controllo che vale più
+degli altri è *quello che era a posto non si è mosso di un pixel*.
+
+### 2 · Indicare l'oggetto col dito (voce 2i, ultimo passo)
+
+Il caso di Marco — il paesaggio con l'isola — non si risolveva con i due passi
+del 29/7, e il motivo va detto: **quelli separano una matte, e su un paesaggio
+senza primo piano saliente BiRefNet non produce nessuna matte**. Non c'era niente
+da separare meglio: doveva scegliere la persona.
+
+**Costa zero byte, e i pezzi c'erano tutti.** Un modello di segmentazione a punti
+(MobileSAM in ONNX) sta fra 25 e 40 MB contro i 395 kB dell'intero editor:
+misurato, fuori discussione. Invece: `magicWandSelect` (26/7) dà la maschera dal
+clic, `sheetPointToSourcePixel` traduce il punto, `inpaintMasked` (27/7)
+ricostruisce lo sfondo dietro, `replaceWithDecomposition` mette i livelli sul
+foglio. **Quarta volta in tre giorni che il lavoro è collegare, non costruire.**
+
+**Due guardie, e senza sarebbe peggio del niente**: una selezione sotto lo 0,3%
+è rumore e diventerebbe un livello da tre pixel che nel pannello sembra un
+guasto; una sopra il 90% vuol dire che si è toccato lo sfondo, e «staccare
+l'oggetto» svuoterebbe la foto. Si rifiuta **dicendo quale dei due**, perché
+«non riuscito» non insegna dove ritoccare la tolleranza.
+
+**Un difetto vero trovato dalla prova, non da me.** La prima versione ritagliava
+il PNG sul riquadro della selezione — idea sensata, per non lasciare un livello
+quasi tutto trasparente con un riquadro di selezione enorme. Sbagliata:
+`replaceWithDecomposition` applica al livello la geometria dell'immagine di
+partenza, perché nasce per le matte a piena misura. Un PNG da 60×60 veniva
+**stirato a 200×200**, e l'oggetto compariva tre volte più grande e nel posto
+sbagliato. La prova lo ha visto perché misura i pixel, non i livelli.
+
+**Verifica**: unitari **13/13** sulle due guardie e sul nome del livello (si
+conta il **massimo** e non quanti sono: cancellandone uno, contare gli elementi
+creerebbe un doppione). Browser **11/11**, e i due controlli che contano sono
+sui **pixel** — dentro la sagoma opaco e rosso, in un angolo trasparente: un PNG
+stirato o pieno fallirebbe il secondo.
+
+### 3 · Export animato in GIF (voce 3)
+
+Stava in coda con una ragione scritta invece che nascosta sotto un verde: «vuole
+un codificatore LZW e la riduzione a 256 colori, e a metà darebbe file che certi
+programmi aprono e altri no». **Quella frase è stata la specifica.**
+
+`src/lib/gif-encoder.ts`, **zero dipendenze**: `gif.js` è MIT e si potrebbe
+usare, ma porta un worker e decine di kB in un editor che è a 396 kB su 420. Un
+formato di trent'anni non cambierà: è codice che si scrive una volta.
+
+**Le tre decisioni che rendono il file apribile da tutti:** tavolozza **locale**
+su ogni fotogramma (una globale sola darebbe bandeggio sulle transizioni, e costa
+768 byte per fotogramma, cioè niente); **c'è anche una tavolozza globale** che a
+noi è inutile, perché alcuni lettori vecchi rifiutano un GIF senza; e il
+**ritardo mai zero**, perché 0 significa «il più veloce possibile» e i browser lo
+reinterpretano a 10 — cioè un'animazione diversa da quella vista nell'anteprima.
+
+**La cattura non registra in tempo reale**, e questa è la differenza col
+filmato: `MediaRecorder` su una macchina lenta perde fotogrammi e il file dura
+quanto è durata la registrazione. Qui lo stato si chiede a **istanti calcolati**,
+quindi la GIF esce identica su qualunque macchina. È la ragione per cui il
+modello delle animazioni chiede i fotogrammi a un istante e non a un indice.
+
+**Tre misure dichiarate**: 10 fotogrammi al secondo, lato lungo 480 px, cento
+fotogrammi al massimo. Una GIF a piena risoluzione arriva a decine di megabyte, e
+una GIF che non si può mandare non serve a niente — chi vuole la qualità scarica
+l'MP4, che c'è dal 27/7.
+
+**Verifica — ed è la parte di cui vado più tranquillo.** Le prove unitarie
+contengono un **decodificatore LZW scritto per l'occasione**: **17/17**, col giro
+completo (indici → compressi → riletti) anche su 20.000 byte casuali, cioè il
+caso in cui il dizionario arriva a 4096 e si azzera. Più la rilettura del flusso
+**dentro al file prodotto**. E nel browser, la prova che chiude la questione:
+**Chrome la decodifica** — 4113 byte, 8 fotogrammi, 200×118. Se il flusso fosse
+sfasato di un bit, `naturalWidth` resterebbe 0.
+
+### Verifica complessiva
+
+`npx tsc --noEmit` pulito · `npm run lint` pulito · unitari **1060/1060** ·
+budget rispettati, **e uno ha fatto il suo lavoro**: la disabilitazione ESLint
+che avevo aggiunto ha sforato il tetto (47 su 46) e l'ho **tolta** spostando
+una costante fuori dal componente, invece di alzare il tetto. Sei suite del
+browser verdi, comprese le tre nuove e le due che avevo toccato.
+
+**Un numero scritto a mano, corretto.** `smoke-command-palette` aveva `const
+totale = 13`: col quattordicesimo comando il messaggio avrebbe detto «su 13»
+restando verde. Adesso si conta.
+
+### E la cosa più grave l'ha trovata lo staging, non io: l'audit SEO mentiva
+
+Lo staging è finito con **una suite rossa** — `test:seo`, `ECONNREFUSED` sulla
+porta 3000 — e la causa è **la voce 2h rimasta aperta sull'ultima suite**.
+
+La voce 2h (29/7, rel. 45) ha reso configurabile la porta di `npm run staging` e
+ha fatto leggere `BASE_URL` a 106 prove. `test:seo` è rimasta fuori, perché il
+suo indirizzo non veniva dall'ambiente: stava scritto **dentro lo script npm**
+(`seo-audit.mjs http://localhost:3000 --gate`). Su `PORT=3100` interrogava
+quindi la 3000.
+
+**E per due giorni ha risposto «34 pagine, zero problemi».** Non perché
+funzionasse: perché sulla 3000 c'era un `next start` **avanzato da una corsa
+precedente**. Undici suite provavano la build nuova sulla 3100 e l'audit ne
+provava un'altra su un'altra porta. È **esattamente il «verde falso» che la voce
+2h temeva** — «peggio di un rosso: può essere verde per il motivo sbagliato» —
+arrivato dall'unica porta che era rimasta aperta. Oggi la 3000 era libera, quindi
+l'audit ha smesso di mentire ed è diventato rosso: **un rosso onesto vale più di
+due giorni di verde**.
+
+**Va detto anche cosa questo fa alle mie affermazioni delle release 53 e 54:**
+quando ho scritto «audit SEO su 34 pagine, `/blog` dentro», il numero era giusto
+ma **la macchina che rispondeva non era quella che stavo provando**. Rifatto
+adesso puntato sulla porta giusta: **34 URL, 34 analizzate, zero problemi** — la
+sostanza tiene, la verifica no. La differenza conta e non la nascondo.
+
+**Chiuso da due lati**, perché i modi di sbagliare erano due: l'indirizzo arriva
+da `BASE_URL` (che `staging.mjs` già passava, e che ora la CI dichiara
+esplicitamente); e **col cancello acceso il ripiego è `localhost:3000`, non il
+sito live** — togliendo l'URL dallo script avevo creato il rischio opposto, un
+audit di produzione che sarebbe rosso per un guasto del sito e verde per un
+difetto appena introdotto. Due controlli nuovi nel gate (**157**).
 
 ---
 
@@ -805,8 +976,13 @@ costante controllata e la data accanto era testo libero che nessuno guardava.
 > dalla release 50 il giorno dopo, e dava la voce 2i come intera quando ne
 > restava un pezzo solo. L'elenco corrente è quello qui sotto.
 
-Aperti **e miei**: il pulsante che **corregge** nel Controllo qualità · **2i,
-ultimo passo** (indicare l'oggetto col dito, `magicWandSelect`) · export GIF ·
+> ⚠️ **Le prime tre voci sono state chiuse dalla release 55 (30/7)**, su
+> richiesta di Marco: il pulsante che corregge, l'ultimo passo della 2i e
+> l'export GIF. Sono cancellate da qui e hanno la loro sezione sopra — la data
+> di chiusura è l'unica cosa che rende verificabile una chiusura.
+
+Aperti **e miei**: ~~il pulsante che corregge~~ ✅ rel. 55 · ~~2i, ultimo
+passo~~ ✅ rel. 55 · ~~export GIF~~ ✅ rel. 55 ·
 multi-brand e «Per il tuo brand» nei template · avatar fuori dal database (D4) ·
 **CI in job paralleli** (vedi sopra: il tetto a 30 minuti è un cerotto) ·
 **blog scrivibile dal pannello** e **sidebar dell'admin** (ricerca fatta, in
@@ -2430,12 +2606,12 @@ più nemmeno delle righe giuste.
 | ~~**2h**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45): l'indirizzo nasce in `e2e/e2e-base.mjs` e viene passato alle suite da `staging.mjs`. Provata sul serio, con un server sulla 3100 mentre un altro occupava la 3000. Da qui `PORT=3100 npm run staging` è legittimo, e due sessioni sulla stessa macchina smettono di ammazzarsi a vicenda. ~~**104 prove hanno `http://localhost:3000` scritto dentro**~~ (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
 | ~~**2g**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45/47) con la **scelta B di Marco**: Fabric si carica dopo l'interfaccia. Misurato all'apertura dell'editor: **1 391 328 → 395 300 byte** (gzip 424 787 → 135 469), e i tetti sono **scesi** con la misura (raw 420 000, gzip 150 000) invece di restare dov'erano. Il prezzo è dichiarato: per un istante si vede la struttura col foglio vuoto. ~~**Dimagrire il pacchetto iniziale dell'editor**~~ (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
 | **2k** ✅ | ~~**I formati raggruppati per social**~~ **fatto il 29/7** (rel. 47) — (29/7, Marco): oggi «Post social» è una misura sola (1080×1080). Ma un post per Facebook, uno per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse proporzioni, e chi pubblica non deve saperlo a memoria. Serve un elenco per rete — Instagram quadrato e verticale, Facebook quadrato e orizzontale, TikTok verticale, LinkedIn — con le misure giuste già dentro. **Fattibile subito**: la scelta formato esiste già (`NewDesignDialog`) e la campagna multi-formato (rel. 46) ha già la struttura dei formati; qui si tratta di raggrupparli per destinazione invece che per forma. Attenzione alle misure: vanno verificate, non ricordate — cambiano, e una misura sbagliata si scopre a pubblicazione fatta | Nessuno |
-| **2i** 🟡 | **Livelli Magici su più oggetti** (29/7, Marco: «non deve trovare solo i testi ma anche gli oggetti»). ✅ **Misurato**: MobileSAM/SAM in ONNX pesano 25-40 MB contro i **395 kB** dell'intero editor — fuori discussione, e la misura è scritta invece che ricordata. ✅ **Consegnato** `src/lib/separa-oggetti.ts` (unitari 11/11, zero byte nuovi) e **collegato al foglio**: due macchie nella matte diventano «Oggetto 1» e «Oggetto 2», con uno solo resta «Soggetto». `smoke-piu-oggetti` 5/5. **Resta il caso di Marco**, ed è un caso diverso: sul paesaggio con l'isola BiRefNet **non trova niente**, non essendoci un primo piano saliente. Lì serve che sia la persona a indicare l'oggetto, con `magicWandSelect` che c'è già — sempre a costo zero | Nessuno |
+| ~~**2i**~~ ✅ | ✅ **CHIUSA il 30/7** (rel. 55), in tre passi tutti a costo zero byte: la **misura** (MobileSAM in ONNX pesa 25-40 MB contro i 395 kB dell'intero editor: fuori discussione) · la **separazione** delle macchie della matte in più livelli · e **indicare l'oggetto col dito**, che è il caso di Marco — sul paesaggio con l'isola BiRefNet non produce nessuna matte, quindi non c'era niente da separare meglio: doveva scegliere la persona. Due guardie dichiarate (sotto lo 0,3% è rumore, sopra il 90% si è toccato lo sfondo). Unitari 13/13, browser 11/11 sui **pixel** | — |
 | **2j** | **Il «+» da mobile**: nel demo, su schermo da telefono, sia «Nuovo» sia «Aggiungi pagina» sono presenti, visibili e raggiungibili col dito (verificato col controllo `elementFromPoint`, non col clic automatico). **Non riprodotto** nell'editor vero, che ha molti più pulsanti in testata e sotto `lg` li mette in una **striscia con `overflow-x-auto`** — lo stesso contenitore che tagliava i menu della barra flottante. I menu a tendina lì dentro sono portali e scappano al ritaglio, ma la striscia può comunque **portare il pulsante fuori vista**. Serve sapere da Marco cosa succede quando lo preme | **Serve un dettaglio da Marco** |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
 | ~~**1d**~~ | ✅ **CHIUSA il 28/7**: pagina `/analytics`, voce di menu accesa, periodo 7/30 giorni. Impressioni, aperture, riusi, cuori per ogni lavoro pubblicato — **compresi quelli che nessuno ha aperto**, che hanno un riquadro proprio sopra l'elenco. «Non disponibile» non diventa una pagina di zeri | — |
-| ~~2~~ 🟡 | ~~**Controllo qualità del progetto** con punteggio e correzione automatica~~ **motore fatto il 28/7** (rel. 42): apre il disegno e misura testo, contrasto WCAG sullo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel. **Resta la correzione automatica**, ed è la metà con più valore | Il «correggi da solo» va deciso caso per caso: spostare un testo è innocuo, riscrivere un refuso no |
+| ~~2~~ ✅ | ~~**Controllo qualità del progetto** con punteggio e correzione automatica~~ **motore fatto il 28/7** (rel. 42): apre il disegno e misura testo, contrasto WCAG sullo sfondo vero, tinte distinte, elementi fuori foglio, immagini ingrandite oltre i loro pixel. ~~**Resta la correzione automatica**~~ ✅ **fatta il 30/7** (rel. 55), col confine dichiarato invece che scoperto provando: si correggono **margini** e **risoluzione** (geometrici e reversibili), NON testo, colori e brand — e c'è una prova che lo fissa, così se un giorno qualcuno li «correggesse» diventa rossa. Un solo passo di annulla per tutta la correzione | — |
 | ~~3~~ ✅ | ~~**Barra comandi Ctrl+K** che cerca **ed esegue**~~ **fatto il 29/7** (rel. 46): tredici comandi, zero chiavi di traduzione nuove (si riusano quelle dei pulsanti, così il comando si chiama qui come nella barra), tutto a caricamento differito. `smoke-command-palette` 7/7 | — |
 | ~~4~~ ✅ | ~~**Pacchetti campagna** multi-formato in una card sola~~ **fatto il 29/7** (rel. 46): un disegno, quattro file scaricati insieme. Il ritorno alla misura di partenza sta in un `finally` ed è il controllo principale della prova — restare in formato storia sarebbe un danno peggiore del non avere la funzione. `smoke-campaign` 5/5 | — |
 | ~~5~~ 🟡 | ~~**Brand Kit** (logo, colori, caratteri, contatti riusabili)~~ **fatto il 28/7** (rel. 40): tabella `brand_kit`, pagina `/brand-kit`, e i colori nel selettore dell'editor — che è il punto, un kit che non si rilegge mentre disegni è un modulo. **Restano fuori** il multi-brand (oggi un kit per persona) e «Per il tuo brand» nei template | Nessuno |
@@ -2447,7 +2623,7 @@ più nemmeno delle righe giuste.
 | 11 | SDK plugin interno, permessi e sandbox preparatoria | Marketplace pubblico e firma terzi sono una fase successiva |
 | 12 | Workflow n8n esportabili, SEO tecnico e monitoraggio release | Installazione remota/Search Console richiedono accessi proprietari |
 | 13 | Adapter Redis/VPS del rate-limit già scritto: manca solo il collegamento | L'attivazione richiede l'infrastruttura, non altro sviluppo |
-| ~~14~~ 🟡 | ~~Animazioni (entrata/uscita/ciclo, export **video**), mockup di prodotto, strumento penna con curve~~ **fatti il 27/7** (rel. 35). **Resta l'export GIF**, e il motivo è scritto invece che nascosto sotto un verde: la GIF vuole un codificatore LZW e la riduzione a 256 colori, e a metà darebbe file che certi programmi non aprono. Resta fuori anche la prova automatica della registrazione — manda in crash il guscio senza interfaccia con cui gira la CI, su un browser vero funziona | Nessuno |
+| ~~14~~ 🟡 | ~~Animazioni (entrata/uscita/ciclo, export **video**), mockup di prodotto, strumento penna con curve~~ **fatti il 27/7** (rel. 35). ~~**Resta l'export GIF**~~ ✅ **fatto il 30/7** (rel. 55): codificatore LZW e riduzione a 256 colori scritti da zero, zero dipendenze. La prova unitaria contiene un **decodificatore** e verifica il giro completo su 20.000 byte casuali; nel browser è **Chrome a decodificare** il file prodotto. Resta fuori anche la prova automatica della registrazione — manda in crash il guscio senza interfaccia con cui gira la CI, su un browser vero funziona | Nessuno |
 | **15** | ~~**Dal confronto con Visme (C1–C5)**~~ **chiuso il 27/7**: maschere pronte, blocchi, «i miei blocchi», statistiche, ricolorazione | — |
 | **16** | ~~**Traffico del database, seguito**~~ **fatto il 27/7**. Resta **D4**: gli avatar salvati come data URL nella colonna `image`, letti a ogni accesso | Nessuno |
 | ~~**17**~~ ✅ | ~~**Timbro clone, rifiniture**: scorciatoie `[` e `]` per raggio e durezza, gomma sul livello di ritocco, pressione della penna grafica~~ **fatte il 27/7** (rel. 34). Il passo è **un ottavo del pennello che hai in mano**: due pixel su un pennello da 6 sono un terzo della misura, gli stessi due su uno da 120 sono impercettibili | — |

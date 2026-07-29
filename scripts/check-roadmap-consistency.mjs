@@ -981,9 +981,14 @@ for (const [nome, frase] of PROMESSE_GIA_CONSEGNATE) {
 // la spiegazione andrebbe cancellata insieme al difetto. E' la stessa trappola
 // gia' pagata due volte cercando una stringa nel sorgente e pescando il
 // commento che spiega perche' e' stata tolta.
+// La DATA non si scrive a mano nel controllo (corretto il 30/7): pretendeva
+// «riverificato il 29/7» e alla prima riverifica successiva e' diventato rosso
+// per il motivo sbagliato — la riga era stata aggiornata proprio come si deve.
+// Si chiede che ci SIA una riverifica contro il repository, con qualunque data:
+// un numero scritto a mano in un controllo invecchia in silenzio.
 check(
   !chatgpt.includes("Cosa manca DAVVERO (analisi del 26/7 su fonti primarie") &&
-    chatgpt.includes("riverificato il 29/7 contro il repository"),
+    /riverificato il \d{1,2}\/\d{1,2} contro il repository/.test(chatgpt),
   "«Cosa manca DAVVERO» non elenca piu' lavori consegnati",
 );
 // La data stampata accanto alla versione era ferma di due giorni: la versione e'
@@ -1341,6 +1346,80 @@ check(
     changelog.includes("2026.07.29-54") &&
     continua.includes("pagine ingannevoli"),
   "la release 54 e' registrata ovunque",
+);
+
+// ── Release 55 (30/7) — i primi tre della coda autonoma ─────────────────────
+// Chiesti da Marco. Tre controlli di presenza e, soprattutto, TRE AL CONTRARIO:
+// le voci chiuse non possono restare nelle code. E' la deriva che ho corretto
+// il 29/7 e che era tornata due release dopo — stavolta il controllo entra
+// insieme alla chiusura, non dopo il prossimo riallineamento.
+check(
+  read("src/features/quality/design-fix.ts").includes("correzioniDisegno") &&
+    read("src/features/editor/utils/editor-quality-fix.ts").includes("correggiFoglio") &&
+    read("src/features/editor/components/command-palette-shell.tsx").includes("quality-fix"),
+  "il pulsante che corregge esiste, ed e' raggiungibile dalla tavolozza",
+);
+// Il confine (testo, colori e brand NON si toccano) e' la decisione di prodotto
+// piu' importante della voce: si controlla che la prova che lo fissa esista.
+check(
+  read("tests/design-fix.test.ts").includes(
+    "il correttore NON tocca testo, colori e brand",
+  ) && read("tests/design-fix.test.ts").includes("dopo la correzione l'audit non segnala"),
+  "il confine del correttore e il suo effetto hanno una prova ciascuno",
+);
+check(
+  read("src/features/editor/utils/editor-touch-object.ts").includes("estraiOggettoToccato") &&
+    read("src/features/editor/components/magic-layers-sidebar.tsx").includes(
+      'data-testid="magic-layers-touch"',
+    ),
+  "si puo' indicare l'oggetto col dito, dal pannello Livelli Magici",
+);
+check(
+  read("src/lib/gif-encoder.ts").includes("codificaGif") &&
+    read("src/features/editor/types.ts").includes("animGifExport") &&
+    read("e2e/smoke-gif.mjs").includes("il browser la DECODIFICA"),
+  "la GIF si codifica, si scarica, e una prova la fa decodificare al browser",
+);
+// I tre al contrario: le voci chiuse fuori dalle code.
+check(
+  !stato.includes("<b>Il pulsante che corregge</b>") &&
+    !stato.includes("<b>Export animato in GIF</b>") &&
+    !stato.includes("<b>Livelli Magici, ultimo passo</b>"),
+  "le tre voci chiuse dalla rel. 55 non sono piu' nella coda di STATO.html",
+);
+check(
+  !chatgpt.includes("il pulsante che CORREGGE nel Controllo qualita'") &&
+    !chatgpt.includes("export animato in GIF (il video c'e')"),
+  "la guida esterna non ripropone le tre voci chiuse dalla rel. 55",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.30-55") &&
+    changelog.includes("2026.07.30-55") &&
+    continua.includes("2026.07.30-55") &&
+    publicPage.includes("adesso CORREGGE"),
+  "la release 55 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── L'AUDIT SEO SEGUE LA PORTA (30/7) ───────────────────────────────────────
+// Era l'ultima suite rimasta scoperta dalla voce 2h: l'indirizzo stava scritto
+// dentro lo script npm, quindi su `PORT=3100 npm run staging` interrogava la
+// 3000. Per due giorni ha risposto «34 pagine, zero problemi» perche' su quella
+// porta c'era un `next start` avanzato da una corsa precedente — il «verde
+// falso» che la 2h temeva, arrivato dall'unica porta che era rimasta aperta.
+//
+// Due controlli, perche' i modi di sbagliare sono due: rimettere l'indirizzo
+// nello script, o lasciare che il cancello ripieghi sulla PRODUZIONE (che
+// misurerebbe il sito live invece del commit in prova).
+const seoAudit = read("scripts/seo-audit.mjs");
+check(
+  !/seo-audit\.mjs http:\/\/localhost/.test(pkg) &&
+    seoAudit.includes("process.env.BASE_URL") &&
+    read(".github/workflows/quality.yml").includes('BASE_URL: "http://localhost:3000"'),
+  "l'audit SEO prende l'indirizzo dall'ambiente, non dallo script npm",
+);
+check(
+  seoAudit.includes('GATE ? "http://localhost:3000"'),
+  "col cancello acceso l'audit SEO non ripiega sul sito live",
 );
 
 console.log(

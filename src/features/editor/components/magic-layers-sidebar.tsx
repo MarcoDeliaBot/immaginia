@@ -2,8 +2,8 @@
 
 import { fabric } from "fabric";
 import { toast } from "sonner";
-import { useState } from "react";
-import { AlertTriangle, Layers, Loader } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AlertTriangle, Crosshair, Layers, Loader } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -18,6 +18,19 @@ import { separaOggetti, valeLaPenaSeparare } from "@/lib/separa-oggetti";
 import { decomposeFlatImage, type MagicLayersResult } from "@/lib/magic-layers";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+
+// Ogni rifiuto del modo tocco ha la sua frase: «non riuscito» non insegna dove
+// ritoccare la tolleranza. Sta FUORI dal componente perche' e' una costante — e
+// perche' dentro obbligherebbe a una disabilitazione ESLint sulle dipendenze
+// dell'effetto, e le disabilitazioni hanno un tetto bloccante in CI.
+const MOTIVI_TOCCO = {
+  "nessuna-immagine": "magicLayers.selectImage",
+  "fuori-immagine": "wand.outside",
+  "non-leggibile": "wand.foreign",
+  "niente-da-fare": "wand.empty",
+  "troppo-piccolo": "magicLayers.touchTooSmall",
+  "quasi-tutto": "magicLayers.touchTooBig",
+} as const;
 
 interface MagicLayersSidebarProps {
   editor: Editor | undefined;
@@ -171,6 +184,67 @@ export const MagicLayersSidebar = ({
   const imageSrc: string | undefined = originalEl?.currentSrc || originalEl?.src;
 
   const onClose = () => onChangeActiveTool("select");
+
+  // ── INDICARE L'OGGETTO COL DITO (29/7, ultimo passo della voce 2i) ──────────
+  // Il pulsante grande sopra parte da una matte prodotta da BiRefNet, e su un
+  // paesaggio senza primo piano saliente quella matte non esiste: la risposta
+  // era «nessun soggetto da staccare», tecnicamente vera e praticamente
+  // inutile. Qui la scelta la fa la persona, con un clic, a costo zero byte —
+  // la regola sta in `utils/editor-touch-object.ts`.
+  const [tocco, setTocco] = useState(false);
+  const [tolleranza, setTolleranza] = useState(20);
+  const attivo = activeTool === "magic-layers";
+
+  const suClic = useCallback(
+    async (event: fabric.IEvent) => {
+      if (!editor) return;
+      const punto = editor.canvas.getPointer(event.e as MouseEvent);
+      // A richiesta: chi non indica mai niente non paga il modulo, come per le
+      // campagne e per il motore dell'audit.
+      const { estraiOggettoToccato } = await import(
+        "@/features/editor/utils/editor-touch-object"
+      );
+      const esito = estraiOggettoToccato(editor, { point: punto, tolerance: tolleranza });
+      if (esito.ok) {
+        toast.success(t("magicLayers.touchDone"));
+        // Si spegne dopo un oggetto: lasciarlo armato trasformerebbe il clic
+        // successivo — magari solo per spostare qualcosa — in un'estrazione a
+        // sorpresa. Chi ne vuole un altro lo riaccende, ed è un clic.
+        setTocco(false);
+      } else {
+        const chiave = MOTIVI_TOCCO[esito.motivo as keyof typeof MOTIVI_TOCCO];
+        toast.error(t(chiave ?? "wand.empty"));
+      }
+    },
+    [editor, tolleranza, t],
+  );
+
+  // Stessa trappola della bacchetta e del timbro (26/7): `editor` è un oggetto
+  // NUOVO a ogni cambio di cronologia, quindi un effetto che dipende da lui si
+  // smonta a ogni salvataggio — e spegnerebbe il modo tocco da solo. Ci si
+  // aggancia al canvas, che è stabile, e il gestore vive in un ref.
+  const azione = useRef(suClic);
+  azione.current = suClic;
+  const editorRef = useRef(editor);
+  editorRef.current = editor;
+  const canvas = editor?.canvas;
+
+  useEffect(() => {
+    if (!canvas || !attivo || !tocco) return;
+    const clic = (event: fabric.IEvent) => void azione.current(event);
+    editorRef.current?.setPixelToolActive(true);
+    canvas.on("mouse:down", clic);
+    return () => {
+      editorRef.current?.setPixelToolActive(false);
+      canvas.off("mouse:down", clic);
+    };
+  }, [canvas, attivo, tocco]);
+
+  // Chiudendo il pannello il modo si spegne: un ascoltatore rimasto acceso
+  // renderebbe ogni clic successivo un'estrazione che nessuno ha chiesto.
+  useEffect(() => {
+    if (!attivo) setTocco(false);
+  }, [attivo]);
 
   // SCOMPOSIZIONE COMPLETA (alla Canva, 21/7): le SCRITTE diventano testo
   // modificabile (OCR self-hostato), il SOGGETTO viene scontornato (BiRefNet)
@@ -364,6 +438,40 @@ export const MagicLayersSidebar = ({
             <p className="text-[13px] leading-snug text-muted-foreground">
               {t("magicLayers.hint")}
             </p>
+
+            {/* ── LA SECONDA STRADA, per le foto senza un soggetto evidente ── */}
+            <div className="space-y-3 rounded-md border p-3">
+              <Button
+                data-testid="magic-layers-touch"
+                variant={tocco ? "default" : "outline"}
+                disabled={loading}
+                onClick={() => setTocco((v) => !v)}
+                className="w-full"
+              >
+                <Crosshair className="mr-2 size-4" />
+                {tocco ? t("magicLayers.touchOn") : t("magicLayers.touch")}
+              </Button>
+              {/* La tolleranza e' la stessa scala 0-100 della bacchetta magica:
+                  chi la conosce da li' non deve reimpararla. Sta VISIBILE e non
+                  dietro un menu perche' e' il primo rimedio ai due rifiuti
+                  possibili — «troppo piccolo» e «quasi tutta la foto». */}
+              <label className="flex items-center gap-3 text-[13px] text-muted-foreground">
+                <span className="shrink-0">{t("magicLayers.tolerance")}</span>
+                <input
+                  data-testid="magic-layers-tolerance"
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={tolleranza}
+                  onChange={(e) => setTolleranza(Number(e.target.value))}
+                  className="w-full"
+                />
+                <span className="w-8 shrink-0 text-right tabular-nums">{tolleranza}</span>
+              </label>
+              <p className="text-[13px] leading-snug text-muted-foreground">
+                {t("magicLayers.touchHint")}
+              </p>
+            </div>
           </div>
         </ScrollArea>
       )}

@@ -264,6 +264,8 @@ export const createDecomposeTools = ({
         subjectUrl?: string | null;
         /** Piu oggetti separati dalla stessa matte (voce 2i). Vince su `subjectUrl`. */
         subjectUrls?: string[];
+        /** Nome del livello, quando chi chiama sa contare meglio di noi. */
+        etichettaSoggetto?: string;
         blocks: MagicLayerBlock[];
         naturalWidth: number;
         naturalHeight: number;
@@ -306,10 +308,16 @@ export const createDecomposeTools = ({
           // tre livelli chiamati tutti «Soggetto» sono tre righe che non si
           // distinguono nel pannello Livelli — cioè il difetto delle sette
           // icone grigie, in un altro posto.
+          // `etichettaSoggetto` (29/7, ultimo passo della 2i): chi estrae un
+          // oggetto ALLA VOLTA indicandolo col dito passa da qui una volta per
+          // oggetto, quindi `subjects.length` è sempre 1 e tutti i livelli si
+          // chiamerebbero «Soggetto». Il nome arriva da fuori proprio per
+          // evitare tre righe indistinguibili nel pannello Livelli.
           subjects.forEach((subject, i) => {
             applyGeometry(subject, geom);
             (subject as Labelled).label =
-              subjects.length > 1 ? `Oggetto ${i + 1}` : "Soggetto";
+              payload.etichettaSoggetto ??
+              (subjects.length > 1 ? `Oggetto ${i + 1}` : "Soggetto");
             canvas.add(subject);
             created.push(subject);
           });

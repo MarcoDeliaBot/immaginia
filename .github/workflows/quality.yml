@@ -54,6 +54,12 @@ jobs:
       # È un valore esclusivamente CI, non è una credenziale di produzione.
       AUTH_SECRET: "immaginia-ci-e2e-only-not-for-production-2026"
       AUTH_URL: "http://localhost:3000"
+      # L'audit SEO prende l'indirizzo da qui (30/7): prima stava scritto dentro
+      # lo script npm, e su una porta diversa dalla 3000 interrogava un server
+      # che non era il nostro — per due giorni ha risposto verde perche' sulla
+      # 3000 c'era un `next start` avanzato da una corsa precedente. Dichiararlo
+      # qui rende esplicito CHE COSA si sta misurando.
+      BASE_URL: "http://localhost:3000"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
