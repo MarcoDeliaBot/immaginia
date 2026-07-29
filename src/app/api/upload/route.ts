@@ -73,8 +73,15 @@ export async function POST(request: Request) {
 
   try {
     const dati = new Uint8Array(await file.arrayBuffer());
-    const salvato = await getStorage().put(chiave, dati, { contentType: file.type });
-    return NextResponse.json({ url: salvato.url, key: chiave });
+    await getStorage().put(chiave, dati, { contentType: file.type });
+    // SI TORNA UN INDIRIZZO NOSTRO, non quello del bucket (29/7): l'editor
+    // carica con `crossOrigin: "anonymous"` e un dominio esterno senza
+    // intestazione CORS fa fallire l'immagine IN SILENZIO — niente sul foglio,
+    // niente nei livelli, nessun errore. Dalla stessa origine il problema non
+    // esiste, e l'indirizzo scritto dentro i progetti resta nostro: cambiare
+    // fornitore domani sara' una modifica di codice, non una migrazione di
+    // tutti i disegni (gia' pagata il 28/7).
+    return NextResponse.json({ url: `/api/files/${chiave}`, key: chiave });
   } catch (errore) {
     // Il dettaglio resta nei log del server: all'utente non serve, e a un
     // eventuale curioso non va dato.
