@@ -141,6 +141,13 @@ export const ToolLanding = ({
           <Link href="/roadmap" className="transition hover:text-white">
             Roadmap
           </Link>
+          {/* Vedi il commento nel footer della home: il blog era raggiungibile
+              solo conoscendone l'indirizzo. Le pagine-strumento sono la porta
+              d'ingresso dai motori di ricerca, quindi e' proprio da qui che ha
+              senso poter passare a una guida. */}
+          <Link href="/blog" className="transition hover:text-white">
+            Blog
+          </Link>
           <Link href="/changelog" className="transition hover:text-white">
             Novità
           </Link>

@@ -136,21 +136,49 @@ check(
 
 console.log("— preferiti e filtro formato —");
 await reset();
-const saleCard = card("Post saldi estate");
-await saleCard.hover();
-await saleCard.locator('[data-testid="star-toggle"]').click();
+// ── NON SI DA' PER SCONTATO CHI E' GIA' PREFERITO (29/7) ────────────────────
+// Questa prova dava per scontato che «Post saldi estate» partisse SENZA stella:
+// la premeva e si aspettava un preferito. Il 29/7 la release 50 ha messo
+// `starred: true` proprio su quel progetto — serviva alla vista «Preferiti»,
+// che fino a quel giorno era finta — e da quel momento il clic **toglieva** la
+// stella invece di metterla. Risultato: filtro Preferiti vuoto, e `main` rosso
+// per cinque commit senza che la release 50 se ne accorgesse, perche' la sua
+// suite nuova era verde.
+//
+// La lezione e' la stessa gia' pagata sull'anteprima: una prova che dipende da
+// uno stato iniziale NON dichiarato e' verde per un dato, non per un
+// comportamento. Adesso lo stato di partenza si **legge**, si sceglie una
+// scheda che NON e' preferita, e si verifica la TRANSIZIONE: uno in piu', ed e'
+// quello giusto.
+const stellata = async (nome) =>
+  (await card(nome).locator('[data-testid="star-toggle"] svg.fill-amber-400').count()) > 0;
+const daStellare = (await stellata("Menu ristorante")) ? "Biglietto auguri" : "Menu ristorante";
 // Dal 27/7 i filtri stanno in un menu solo: si apre, si sceglie, si chiude.
 // Il comportamento verificato e' lo stesso — cambia solo come ci si arriva.
 const apriFiltri = async () => {
   await page.locator('[data-testid="filter-menu"]').click();
   await page.locator('[data-testid="filter-panel"]').waitFor({ state: "visible" });
 };
+const conFiltroPreferiti = async () => {
+  await apriFiltri();
+  await page.locator('[data-testid="filter-starred"]').click();
+  await page.keyboard.press("Escape");
+  const n = await page.locator('[data-testid="project-card"]').count();
+  await apriFiltri();
+  await page.locator('[data-testid="filter-starred"]').click();
+  await page.keyboard.press("Escape");
+  return n;
+};
+const preferitiPrima = await conFiltroPreferiti();
+const nuovaCard = card(daStellare);
+await nuovaCard.hover();
+await nuovaCard.locator('[data-testid="star-toggle"]').click();
 await apriFiltri();
 await page.locator('[data-testid="filter-starred"]').click();
 await page.keyboard.press("Escape");
 check(
-  (await page.locator('[data-testid="project-card"]').count()) === 1 &&
-    (await card("Post saldi estate").count()) === 1,
+  (await page.locator('[data-testid="project-card"]').count()) === preferitiPrima + 1 &&
+    (await card(daStellare).count()) === 1,
   "la stella aggiorna la vista Preferiti",
 );
 check(

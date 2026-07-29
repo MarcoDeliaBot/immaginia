@@ -57,6 +57,7 @@ export const MIGRATED_TABLES = [
   "brief",
   "brand_kit",
   "project.quality",
+  "user.lastSeenAt",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -644,5 +645,24 @@ export const runAdminMigrations = async (): Promise<void> => {
       "updatedBy" text,
       "updatedAt" timestamp NOT NULL DEFAULT now()
     )
+  `);
+
+  // ── v25 (29/7): ultimo accesso (richiesta di Marco) ──
+  // Il pannello diceva da quando una persona e' iscritta, e non se sia mai
+  // tornata: due colonne che sembrano simili e rispondono a domande opposte —
+  // «quanti se ne sono iscritti» contro «quanti la usano ancora».
+  //
+  // Colonna su "user", quindi **fuori dallo schema drizzle**: le colonne
+  // aggiunte a una tabella esistente restano fuori di li' perche' il login non
+  // deve mai dipendere da una colonna appena aggiunta (regola gia' pagata).
+  // Chi scrive usa SQL grezzo e ingoia l'errore finche' la migrazione non e'
+  // stata eseguita: vedi `lib/server/last-seen.ts`.
+  //
+  // NULL di proposito per le righe esistenti: `now()` come default direbbe che
+  // tutti sono passati oggi — un numero inventato al posto di «non lo
+  // sappiamo», che e' la cosa che il pannello non deve mai fare.
+  await db.execute(sql`
+    ALTER TABLE "user"
+    ADD COLUMN IF NOT EXISTS "lastSeenAt" timestamp
   `);
 };

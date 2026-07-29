@@ -348,12 +348,27 @@ await pg.evaluate(() => {
     /editable layers|livelli modificabili/i.test(r.toasts),
     "flusso REALE: la scomposizione completa RIESCE (toast di successo)",
   );
-  // Non giudichiamo semanticamente il modello sul singolo poster sintetico:
-  // qui verifichiamo la filiera. La guardia qualità può comunque scartare una
-  // matte quasi vuota o quasi totale. Risultato valido: 1 o 2 immagini, mai zero.
+  // ── IL TETTO A DUE IMMAGINI ERA LA REGOLA DI IERI (29/7, dopo la voce 2i) ──
+  // Fin qui il limite era «1 o 2 immagini»: sfondo ricostruito piu', al
+  // massimo, UN soggetto — perche' la matte di BiRefNet veniva incollata
+  // sempre in un livello solo. Dal 29/7 non e' piu' vero: le macchie separate
+  // della matte diventano livelli distinti («Oggetto 1», «Oggetto 2»…), ed e'
+  // esattamente la funzione che la voce 2i ha consegnato. Su questo poster ne
+  // escono quattro, e il tetto vecchio le dichiarava un difetto.
+  //
+  // Il messaggio era anche PEGGIO del controllo: diceva «soggetto scartato
+  // dalla guardia» — una diagnosi inventata, che con cinque livelli non
+  // c'entrava niente. Un test che fallisce dando la causa sbagliata fa cercare
+  // il difetto dove non e'.
+  //
+  // La regola nuova segue il fatto: mai zero, lo sfondo ricostruito c'e'
+  // sempre, gli altri livelli si chiamano come impone la voce 2i, e sopra otto
+  // oggetti il modulo torna a uno solo — quindi nove e' il massimo possibile.
+  const sfondi = r.labels.filter((l) => /sfondo/i.test(l)).length;
+  const nominatiBene = r.labels.every((l) => /sfondo|soggetto|oggetto \d+/i.test(l));
   check(
-    r.images >= 1 && r.images <= 2,
-    `flusso REALE: sfondo ricostruito presente (immagini=${r.images}${r.images === 2 ? ", col Soggetto" : ", soggetto scartato dalla guardia: donna disegnata"})`,
+    r.images >= 1 && r.images <= 9 && sfondi === 1 && nominatiBene,
+    `flusso REALE: sfondo ricostruito + oggetti separati (immagini=${r.images}, livelli=${JSON.stringify(r.labels)})`,
   );
   check(
     r.texts.some((t) => /IMMAGINIA/i.test(t)),

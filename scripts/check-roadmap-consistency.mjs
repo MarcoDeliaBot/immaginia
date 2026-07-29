@@ -1207,6 +1207,101 @@ check(
   "la release 52 e' registrata ovunque, roadmap pubblica compresa",
 );
 
+// ═══════════════════════════════════════════════════════════════════════════
+// CONTROLLI STRUTTURALI — quelli che NON vanno riscritti a ogni release
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// Tutto quello che sta sopra e' una stringa congelata scritta a mano, una per
+// release. Il 29/7 (release 49) avevo gia' scritto perche' non basta: «un gate
+// scritto una riga per volta protegge il passato, non il presente» — le
+// release nuove non hanno controlli finche' qualcuno non li scrive, quindi le
+// loro dimenticanze non possono contraddire niente.
+//
+// La prova che avevo ragione e' arrivata due release dopo: il **blog** e'
+// andato in produzione il 29/7 — due pagine pubbliche, in sitemap, con un
+// articolo vero — e questo gate era verde 124/124 mentre nessuna roadmap lo
+// nominava e **nessuna pagina del sito lo collegava**.
+//
+// Questi due controlli si derivano dai file invece di elencare frasi: valgono
+// per la superficie che verra' aggiunta domani, senza che nessuno se ne ricordi.
+const sitemap = read("src/app/sitemap.ts");
+const rottePubbliche = [
+  ...new Set(
+    [...sitemap.matchAll(/url: `\$\{SITE\}(\/[a-z0-9-]+)`/g)].map((m) => m[1]),
+  ),
+].sort();
+
+// 1 · OGNI ROTTA PUBBLICA HA UNA PORTA.
+// Una pagina che sta solo nella sitemap e' raggiungibile da Google e da chi ne
+// conosce l'indirizzo: per tutti gli altri non esiste. E' successo quattro
+// volte (bacchetta magica rel. 19, pagine-strumento rel. 25, menu dei social
+// rel. 51, blog 29/7), e ogni volta il codice era giusto e finito.
+// Le fonti sono le tre superfici che portano la navigazione pubblica: la home,
+// la home localizzata e il guscio delle pagine-strumento.
+const collegamenti = [
+  "src/app/(marketing)/_landing.html",
+  "src/app/(marketing)/localized-landing.tsx",
+  "src/features/marketing/tool-landing.tsx",
+]
+  .map((path) => read(path))
+  .join("\n");
+const orfane = rottePubbliche.filter((r) => !collegamenti.includes(`href="${r}"`));
+check(
+  rottePubbliche.length >= 15 && orfane.length === 0,
+  `ogni rotta pubblica della sitemap e' collegata da una pagina (${rottePubbliche.length} rotte, orfane: ${orfane.join(", ") || "nessuna"})`,
+);
+
+// 2 · IL BLOG E' UNA SUPERFICIE PUBBLICA, QUINDI STA NELLE CODE.
+// Il controllo speculare di quello sopra: esistere e non essere scritto da
+// nessuna parte e' come non esistere per chi riprende il lavoro. CONTINUA.md e'
+// «la memoria del progetto»: se non lo nomina, la prossima sessione non sa che
+// c'e' e rischia di riscriverlo.
+check(
+  roadmap.includes("/blog") &&
+    continua.includes("/blog") &&
+    changelog.includes("blog") &&
+    stato.includes("/blog") &&
+    chatgpt.includes("blog"),
+  "il blog e' registrato in ROADMAP, CONTINUA, changelog pubblico, STATO e guida esterna",
+);
+
+// 3 · LE VOCI CHIUSE NON RESTANO APERTE NELLE CODE (controlli al contrario).
+// Stessa famiglia degli otto aggiunti dalla release 49, e purtroppo per lo
+// stesso motivo: la release 50 ha CHIUSO le sezioni dell'elenco progetti (voce
+// 1) e tre code hanno continuato a prometterle. Chi legge una coda che
+// ripropone il fatto smette di fidarsi anche delle righe giuste.
+check(
+  !stato.includes("<b>Sezioni dell&apos;elenco progetti</b>") &&
+    !chatgpt.includes("sezioni nell'elenco progetti,"),
+  "le sezioni dell'elenco progetti (chiuse dalla rel. 50) non sono piu' in coda",
+);
+// La voce 2i ha consegnato la misura e la separazione: la coda non puo' piu'
+// dire «da valutare il costo in byte», perche' e' stato valutato e scritto.
+check(
+  !stato.includes("da misurare prima il costo in byte") &&
+    roadmap.includes("separa-oggetti"),
+  "la voce 2i porta la misura fatta, non la misura da fare",
+);
+
+// ── Release 53 (29/7) — il ramo rosso, il blog senza porta, l'ultimo accesso ──
+check(
+  read("src/lib/server/admin-migrations.ts").includes("user.lastSeenAt") &&
+    read("src/auth.ts").includes("registraAccesso") &&
+    read("src/app/admin/admin-sections.tsx").includes("Ultimo accesso"),
+  "l'ultimo accesso si migra, si scrive e si vede nel pannello",
+);
+check(
+  read("tests/blog.test.ts").includes("social-formats") &&
+    read("e2e/smoke-blog.mjs").includes('footer a[href="/blog"]'),
+  "la prova delle misure guarda il prodotto, e quella del blog parte dalla home",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.29-53") &&
+    changelog.includes("2026.07.29-53") &&
+    publicPage.includes("ultimo accesso"),
+  "la release 53 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

@@ -118,10 +118,15 @@ check(
 // invece che come un guasto. Sono due commenti che spiegano decisioni di
 // sicurezza dove stanno le decisioni, non righe di logica. Nello stesso giro
 // il pannello Admin è sceso di 131 righe: il bilancio complessivo è in attivo.
+// 1.191 dal 29/7 (−26): l'ultimo accesso (v25) ha fatto sforare il tetto di
+// cinque righe, e il tetto e' li' proprio per questo — la risposta prevista e'
+// estrarre, non alzarlo. Le due query della sezione «utenti» sono passate in
+// `lib/server/admin-users.ts`, e la soglia SCENDE con la misura invece di
+// restare dov'era: un tetto che non si abbassa mai diventa un permesso.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_217,
+  1_191,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
@@ -224,6 +229,15 @@ const splitModules = [
     module: "src/lib/server/admin-migrations.ts",
     consumer: "src/app/api/[[...route]]/admin.ts",
     marker: "runAdminMigrations",
+  },
+  {
+    // 29/7: le query della sezione «utenti» (elenco con ultimo accesso e
+    // iscrizioni per giorno). Estratte quando l'aggiunta di `lastSeenAt` ha
+    // sforato il tetto della rotta.
+    label: "query degli utenti fuori dalla rotta admin",
+    module: "src/lib/server/admin-users.ts",
+    consumer: "src/app/api/[[...route]]/admin.ts",
+    marker: "getAdminUserList",
   },
   {
     label: "tipi e grafici fuori dal pannello Admin",

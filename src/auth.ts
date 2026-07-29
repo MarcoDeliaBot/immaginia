@@ -15,6 +15,7 @@ import {
   consumeRateLimit,
   getClientIp,
 } from "@/lib/rate-limit";
+import { registraAccesso } from "@/lib/server/last-seen";
 
 const CredentialsSchema = z.object({
   email: z.string().email(),
@@ -79,6 +80,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     },
     async jwt({ token, user, trigger }) {
       if (user) token.id = user.id;
+      // ── ULTIMO ACCESSO (29/7, richiesta di Marco) ──
+      // Qui e non in `events.signIn`: chi resta collegato per giorni non fa
+      // piu' un login, quindi «ultimo accesso» diventerebbe «ultima volta che
+      // ha digitato la password» — un dato che invecchia mentre la persona sta
+      // usando il prodotto in quel momento. La diga che impedisce a questa riga
+      // di diventare una UPDATE per richiesta sta dentro `registraAccesso`
+      // (una scrittura ogni sei ore per persona), e un errore li' non deve mai
+      // impedire l'accesso: vedi la testa di `lib/server/last-seen.ts`.
+      if (token.id) await registraAccesso(token.id);
       if (trigger === "update" && token.id) {
         try {
           const rows = await db

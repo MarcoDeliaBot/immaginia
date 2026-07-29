@@ -108,6 +108,13 @@ export interface UsersDetail {
     role: string;
     usage?: string | null;
     projects: number;
+    /**
+     * Ultimo accesso (v25, 29/7). Facoltativo, e per due motivi diversi:
+     * **manca** nelle risposte pre-migrazione, ed e' **null** per chi non e'
+     * mai tornato dopo l'iscrizione. La tabella li mostra allo stesso modo —
+     * «—» — perche' in entrambi i casi la risposta onesta e' «non lo sappiamo».
+     */
+    lastSeenAt?: string | null;
     projectList: AdminProject[];
   }[];
   perDay: DayPoint[];

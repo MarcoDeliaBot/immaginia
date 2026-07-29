@@ -75,7 +75,12 @@ export const AdminUsersSection = ({
                 <th className="py-2 pr-4 font-medium">Ruolo</th>
                 <th className="py-2 pr-4 font-medium">Uso</th>
                 <th className="py-2 pr-4 font-medium">Progetti</th>
-                <th className="py-2 font-medium">Iscritto il</th>
+                <th className="py-2 pr-4 font-medium">Iscritto il</th>
+                {/* Ultimo accesso (29/7, richiesta di Marco). Accanto a
+                    «Iscritto il» perche' le due colonne si leggono INSIEME: la
+                    prima da sola dice quanti si sono registrati, le due
+                    affiancate dicono quanti sono rimasti. */}
+                <th className="py-2 font-medium">Ultimo accesso</th>
               </tr>
             </thead>
             <tbody>
@@ -134,8 +139,27 @@ export const AdminUsersSection = ({
                           )}
                         </button>
                       </td>
-                      <td className="py-2 tabular-nums text-muted-foreground">
+                      <td className="py-2 pr-4 tabular-nums text-muted-foreground">
                         {u.createdAt ? fmtDate(u.createdAt) : "—"}
+                      </td>
+                      {/* Tre stati, non due, e la differenza e' vera:
+                          · una data  → e' tornato, ed ecco quando;
+                          · «Mai»     → migrato, ma da quel momento non si e'
+                                        piu' visto — e' un FATTO, non un vuoto;
+                          · «—»       → il campo non c'e' proprio nella
+                                        risposta, cioe' la migrazione v25 non e'
+                                        stata ancora eseguita: qui non sappiamo,
+                                        e scrivere «Mai» sarebbe un'accusa
+                                        inventata a chi magari entra ogni ora. */}
+                      <td
+                        data-testid={`admin-user-last-seen-${u.id}`}
+                        className="py-2 tabular-nums text-muted-foreground"
+                      >
+                        {u.lastSeenAt === undefined
+                          ? "—"
+                          : u.lastSeenAt === null
+                            ? "Mai"
+                            : fmtDate(u.lastSeenAt)}
                       </td>
                     </tr>
                     {expanded && (
@@ -144,7 +168,10 @@ export const AdminUsersSection = ({
                         data-testid={`admin-user-projects-${u.id}`}
                         className="border-b bg-slate-50/80"
                       >
-                        <td colSpan={6} className="p-4">
+                        {/* Sette colonne dal 29/7 («Ultimo accesso»): con sei
+                            la riga espansa dei progetti si fermava prima della
+                            fine della tabella e la griglia si vedeva storta. */}
+                        <td colSpan={7} className="p-4">
                           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                             <h4 className="font-semibold text-slate-900">
                               Progetti di {u.name ?? u.email}

@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.29-52 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.29-53 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -84,14 +84,21 @@ pagine dedicate a collage/diagrammi/sottotitoli con deep-link, Dashboard
 ricolorazione globale del disegno, numeri e statistiche, export
 PNG/JPG/WebP/SVG/PDF/PPTX, controllo della leggibilità.
 
-Cosa manca DAVVERO (riverificato il 29/7 contro il repository, non contro un
-elenco): sezioni nell'elenco progetti, Livelli Magici su piu' di un oggetto,
+C'e' anche un blog pubblico (`/blog`) con articoli a contenuto STRUTTURATO in
+`src/lib/blog.ts` — non HTML nel database, e nessuna lettura del DB per una
+pagina pubblica.
+
+Cosa manca DAVVERO (riverificato il 29/7 contro il repository — la versione
+precedente di questa riga era gia' vecchia di due release, e prometteva le
+sezioni nell'elenco progetti che erano state consegnate il giorno dopo):
 il pulsante che CORREGGE nel Controllo qualita' (quello che avvisa c'e' gia'),
-export animato in GIF (il video c'e'), piu' di un Brand Kit per persona,
-avatar fuori dal database, modifica simultanea in tempo reale, calibrazione
-MUSA V2, moderazione collegata all'antifrode, rate-limit distribuito,
-editoriale completo e arabo/RTL/CJK, voto sulla roadmap, SDK plugin, workflow
-n8n esportabili.
+l'ultimo passo dei Livelli Magici (indicare l'oggetto col dito: la separazione
+in piu' oggetti c'e' dal 29/7), export animato in GIF (il video c'e'), piu' di
+un Brand Kit per persona, avatar fuori dal database, modifica simultanea in
+tempo reale, blog scrivibile dal pannello e sidebar dell'admin, controlli
+automatici in parallelo, calibrazione MUSA V2, moderazione collegata
+all'antifrode, rate-limit distribuito, editoriale completo e arabo/RTL/CJK,
+voto sulla roadmap, SDK plugin, workflow n8n esportabili.
 
 Regole del progetto (non negoziabili):
 - Solo AI e strumenti gratuiti; modelli che girano nel browser quando si può

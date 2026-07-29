@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.29-52";
+const ROADMAP_VERSION = "2026.07.29-53";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,13 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.29-53
+  "C'e' un blog: guide pratiche su grafica, social e immagini. Il primo articolo raccoglie le misure giuste per ogni social nel 2026 — post, storie, copertine e foto profilo — e lo trovi in fondo alla home, sotto «Azienda»",
+  "Corretto: il blog era online e non lo collegava nessuna pagina del sito. Si poteva raggiungere solo scrivendo l'indirizzo a mano",
+  "Le misure scritte nel blog vengono confrontate in automatico con quelle che il prodotto usa davvero: se una cambia e la pagina resta indietro lo scopriamo noi, non tu a pubblicazione fatta",
+  // Non e' una funzione per chi crea, ma si vede da fuori: e' il pannello del
+  // proprietario. Sta qui perche' e' una richiesta esplicita di Marco.
+  "Nel pannello di controllo, accanto alla data d'iscrizione c'e' l'ultimo accesso di ogni persona: «Iscritto il» da solo dice quanti si sono registrati, le due colonne insieme dicono quanti restano",
   // Release 2026.07.29-52
   "Corretto: la voce «Cestino» nel menu non faceva niente — portava alla pagina su cui eri gia. Adesso apre davvero il cestino",
   "Corretto: su computer il simbolo di Immaginia compariva due volte in alto a sinistra",
@@ -295,7 +302,11 @@ const delivered = [
 // sta in fondo al file e le note di release si scrivono in cima.
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
 const autonomous = [
-  "Livelli Magici su più oggetti: oggi separa le scritte e un solo soggetto, quindi su una fotografia di paesaggio risponde che non ha trovato niente. L’obiettivo è toccare un edificio e staccare quello",
+  // Aggiornata il 29/7 (rel. 53): la prima metà di questa voce è stata
+  // consegnata — la matte si separa in più oggetti. Resta il caso che Marco
+  // aveva segnalato, ed è un caso diverso: sul paesaggio il modello non trova
+  // NIENTE, quindi non basta separare meglio, deve indicarlo la persona.
+  "Livelli Magici, ultimo passo: oggi una foto con più soggetti si scompone in più livelli separati, ma su un paesaggio senza un primo piano evidente il riconoscimento non trova niente. L’obiettivo è toccare un edificio col dito e staccare quello",
   "Il pulsante che corregge: il Controllo qualità trova già margini, contrasti, testi troppo piccoli e immagini ingrandite oltre i loro pixel, ma sistemarli resta a mano",
   "Esportazione animata in GIF: il filmato in MP4 e WebM c’è già, la GIF no — vuole un codificatore suo e una tavolozza di 256 colori, e a metà darebbe file che certi programmi non aprono",
   "Più di un Brand Kit per chi lavora su marchi diversi, e i template filtrati «per il tuo brand»",
@@ -346,8 +357,8 @@ const active = [
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
   {
-    title: "Livelli Magici: riconoscere piu' di un oggetto",
-    text: "Oggi separa le scritte e un solo soggetto in primo piano. Su una fotografia di paesaggio — un'isola, un monastero, il mare — risponde che non ha trovato niente da staccare: tecnicamente vero, praticamente inutile. In arrivo: tocchi l'edificio e si stacca quello, poi la barca, poi il cielo.",
+    title: "Livelli Magici: indicare l'oggetto col dito",
+    text: "Da oggi una foto con piu' soggetti si scompone in piu' livelli separati, non piu' in uno solo. Quello che ancora manca e' il caso opposto: una fotografia di paesaggio — un'isola, un monastero, il mare — dove non c'e' un primo piano evidente e il riconoscimento risponde che non ha trovato niente. Li' non serve separare meglio: serve che sia tu a indicare. In arrivo: tocchi l'edificio e si stacca quello, poi la barca, poi il cielo.",
   },
   {
     title: "Il pulsante che corregge, non solo quello che avvisa",

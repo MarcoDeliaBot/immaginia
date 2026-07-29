@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { ARTICOLI, articoliOrdinati, articoloDaSlug, testoSemplice } from "../src/lib/blog";
+import { RETI_SOCIAL } from "../src/lib/social-formats";
 
 test("ogni articolo ha uno slug utilizzabile in un indirizzo", () => {
   for (const a of ARTICOLI) {
@@ -93,14 +94,64 @@ test("le tabelle hanno righe coerenti con le intestazioni", () => {
 });
 
 test("le misure dei social nell'articolo coincidono con quelle del prodotto", () => {
-  // E' il controllo che conta davvero. Un articolo che dice 820x312 mentre il
-  // prodotto usa 851x315 e' peggio di nessun articolo: manda la gente a
-  // pubblicare con la misura sbagliata, e con la nostra firma sopra.
+  // ── QUESTA PROVA SI CHIAMAVA GIA' COSI', E NON GUARDAVA IL PRODOTTO (29/7) ──
+  // Cercava sei stringhe scritte a mano dentro il testo dell'articolo. Cambiando
+  // una misura in `social-formats.ts` restava VERDE, e l'articolo — pubblico,
+  // indicizzato, con la nostra firma sopra — avrebbe continuato a mandare la
+  // gente a pubblicare con la misura sbagliata. Esattamente il difetto pagato il
+  // 27/7 sul proxy immagini: «una verifica che passa per il motivo sbagliato e'
+  // peggio di una che manca», perche' quella che manca si vede e quella che
+  // mente no.
+  //
+  // Adesso i numeri stanno in UN posto solo — `RETI_SOCIAL` — e questa prova
+  // legge quelli scritti nell'articolo e li cerca li'. Non nasce una terza
+  // copia da tenere allineata: se il prodotto cambia una misura, l'articolo
+  // diventa rosso finche' non lo si aggiorna, ed e' cio' che deve succedere.
   const a = articoloDaSlug("misure-immagini-social-2026");
   assert.ok(a, "l'articolo delle misure esiste");
-  const testo = testoSemplice(a);
-  for (const misura of ["1080 × 1080", "1080 × 1350", "1080 × 1920", "851 × 315", "1584 × 396", "1128 × 191"]) {
-    assert.ok(testo.includes(misura), `manca ${misura}`);
+
+  const rete = (nome: string) =>
+    RETI_SOCIAL.find((r) => r.nome.toLowerCase() === nome.trim().toLowerCase());
+
+  // «1080 × 1350»: il separatore e' il segno di moltiplicazione, non una x.
+  const misura = (cella: string) => {
+    const m = cella.match(/(\d+)\s*[×x]\s*(\d+)/);
+    return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
+  };
+
+  let confrontate = 0;
+  let sezione = "";
+  for (const b of a.corpo) {
+    if (b.tipo === "titolo") sezione = b.testo;
+    if (b.tipo !== "tabella") continue;
+    for (const riga of b.righe) {
+      const etichetta = riga[0] ?? "";
+      const dim = misura(riga[1] ?? "");
+      if (!dim) continue;
+      // Il nome della rete sta nel titolo della sezione, oppure davanti alla
+      // riga («X · copertina») quando una tabella ne raccoglie piu' d'una.
+      const nome = etichetta.includes("·") ? etichetta.split("·")[0] : sezione;
+      const r = rete(nome);
+      assert.ok(r, `«${etichetta}»: nessuna rete chiamata «${nome.trim()}» nel prodotto`);
+      assert.ok(
+        r.formati.some((f) => f.w === dim.w && f.h === dim.h),
+        `«${r.nome} — ${etichetta.trim()}»: l'articolo dice ${dim.w}×${dim.h}, il prodotto no`,
+      );
+      confrontate += 1;
+    }
   }
+
+  // Senza questa riga la prova sarebbe verde anche se le tabelle sparissero:
+  // zero righe confrontate significa zero asserzioni fallite.
+  assert.ok(confrontate >= 20, `confrontate solo ${confrontate} misure: l'articolo si e' svuotato?`);
+
+  // L'altra direzione: una rete aggiunta al prodotto e dimenticata
+  // nell'articolo. Il titolo promette «ogni social», quindi lasciarne fuori una
+  // e' un difetto, non una scelta editoriale.
+  const testo = testoSemplice(a);
+  for (const r of RETI_SOCIAL) {
+    assert.ok(testo.includes(r.nome), `l'articolo non nomina ${r.nome}`);
+  }
+
   assert.ok(!testo.includes("820 × 312"), "la copertina Facebook vecchia non deve comparire");
 });

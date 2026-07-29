@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.29-53",
+    date: "2026-07-29",
+    title: "Il blog, e qualche conto in sospeso",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' un blog: guide pratiche su grafica, social e immagini. Il primo articolo raccoglie le misure giuste per ogni social nel 2026 — post, storie, copertine e foto profilo, rete per rete. Lo trovi in fondo alla home, sotto «Azienda».",
+      },
+      {
+        kind: "corretto",
+        text: "Il blog era online da un giorno e non lo collegava nessuna pagina: si poteva raggiungere solo scrivendo l'indirizzo a mano.",
+      },
+      {
+        kind: "migliorato",
+        text: "Le misure scritte nell'articolo adesso sono controllate in automatico contro quelle che il prodotto usa davvero: se una cambia e la pagina resta indietro, ce ne accorgiamo noi invece che tu a pubblicazione fatta.",
+      },
+    ],
+  },
+  {
     version: "2026.07.29-52",
     date: "2026-07-29",
     title: "Il Cestino si apre, e il logo e uno solo",

@@ -61,6 +61,7 @@ import {
   getAdminProjectPreview,
   getAdminProjectThumbnail,
 } from "@/lib/server/admin-project-catalog";
+import { getAdminUserList, getAdminUsersPerDay } from "@/lib/server/admin-users";
 import {
   adminAuthUserId as authUserId,
   allowAdminRead as allow,
@@ -555,44 +556,17 @@ const app = new Hono<{ Variables: AdminVariables }>()
     };
 
     if (section === "users") {
+      // Le due query stanno in `lib/server/admin-users.ts` (29/7): aggiungendo
+      // l'ultimo accesso questo file ha superato il suo tetto di righe, e la
+      // risposta prevista dal budget e' estrarre, non alzare il tetto.
       const [list, perDay, projectList] = await Promise.all([
-        rows<{ id: string }>(sql`
-          SELECT u."id", u."name", u."email",
-                 to_char(u."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
-                 COALESCE(u."role", 'user') AS "role",
-                 u."usage" AS "usage",
-                 count(p."id")::int AS "projects"
-          FROM "user" u
-          LEFT JOIN "project" p ON p."userId" = u."id"
-          GROUP BY u."id", u."name", u."email", u."createdAt", u."role", u."usage"
-          ORDER BY "projects" DESC, u."email" ASC
-          LIMIT 200
-        `),
-        rows(sql`
-          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
-                 count(*)::int AS "n"
-          FROM "user"
-          WHERE "createdAt" > now() - interval '30 days'
-          GROUP BY 1 ORDER BY 1
-        `),
+        getAdminUserList<{ id: string }>(),
+        getAdminUsersPerDay(),
         getAdminProjectCatalog(),
       ]);
-      // fallback pre-migrazione (senza createdAt/role)
-      const listSafe = list.length
-        ? list
-        : await rows<{ id: string }>(sql`
-            SELECT u."id", u."name", u."email", NULL AS "createdAt",
-                   'user' AS "role",
-                   count(p."id")::int AS "projects"
-            FROM "user" u
-            LEFT JOIN "project" p ON p."userId" = u."id"
-            GROUP BY u."id", u."name", u."email"
-            ORDER BY "projects" DESC
-            LIMIT 200
-          `);
       return c.json({
         ok: true,
-        list: attachProjectsToUsers(listSafe, projectList),
+        list: attachProjectsToUsers(list, projectList),
         perDay,
       });
     }

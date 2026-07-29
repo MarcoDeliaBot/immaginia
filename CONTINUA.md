@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-52). Questo file È la memoria
+> Aggiornato: 29 luglio 2026 (roadmap 2026.07.29-53). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -32,9 +32,22 @@ provato su 2000x2000); le briciole sotto lo 0,4% non diventano livelli; sopra
 otto macchie si torna a uno, perche una matte rumorosa non e una foto con
 quaranta oggetti. Unitari 11/11.
 
-**QUELLO CHE NON E ANCORA, scritto prima che sembri fatto:**
-· non si vede nel prodotto — `replaceWithDecomposition` accetta ancora UN
-  soggetto, e finche non prende un elenco la separazione non arriva sul foglio;
+**QUELLO CHE NON ERA ANCORA quando ho scritto questa voce** — e che e' stato
+fatto lo stesso giorno, poche ore dopo. La riga qui sotto e' rimasta a dire il
+falso fino alla release 53, e vale la pena lasciarla visibile: il commit che ha
+collegato la separazione al foglio (`8411473`) ha aggiornato ROADMAP.md e NON
+questo file, cioe' la memoria del progetto. Chi avesse ripreso il lavoro
+leggendo qui avrebbe rifatto una cosa gia' fatta.
+
+· ~~non si vede nel prodotto — `replaceWithDecomposition` accetta ancora UN
+  soggetto, e finche non prende un elenco la separazione non arriva sul
+  foglio~~ → ✅ **COLLEGATO lo stesso giorno**: `replaceWithDecomposition`
+  accetta `subjectUrls`, due macchie diventano «Oggetto 1» e «Oggetto 2», con
+  una sola resta «Soggetto» (una funzione nuova non cambia il comportamento di
+  chi non la usa). Si aspettano TUTTI i ritagli prima di toccare il foglio —
+  aggiungerli via via darebbe un passo di annulla per oggetto — e si riempie
+  per indice, non accodando, perche' i caricamenti finiscono quando vogliono e
+  «Oggetto 1» deve restare il piu' grande. `smoke-piu-oggetti` 5/5;
 · e non risolve il caso di Marco. Il paesaggio con l isola non fallisce perche
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
@@ -42,7 +55,125 @@ quaranta oggetti. Unitari 11/11.
 
 ---
 
-## 29 luglio 2026 — RELEASE 2026.07.29-52: «Post social» chiede dove pubblichi
+## 29 luglio 2026 — RELEASE 2026.07.29-53: il ramo rosso, il blog senza porta, l'ultimo accesso
+
+**Quattro cose, e tre erano difetti di ONESTA' del progetto, non del prodotto.**
+
+**1 · `main` era ROSSO da CINQUE COMMIT.** Dalle 13:47 in poi ogni push
+falliva: release 50, 51, 52, e i due commit della voce 2i. Ognuna aveva
+scritto «verifica» sotto di se', e ognuna diceva il vero — aveva eseguito **la
+propria suite nuova**. Il ramo intero non lo guardava nessuno. E' lo stesso
+problema che la release 49 aveva chiuso due giorni prima («main era rosso da
+un'ora»): la lezione era scritta, e una lezione scritta non e' un controllo.
+
+Tre prove rotte, **nessuna per un difetto del prodotto**, tutte per lo stesso
+motivo — dipendevano da dati che qualcun altro ha cambiato:
+· `test-dashboard-organization` dava per scontato che «Post saldi estate»
+  partisse SENZA stella. La release 50 gli ha messo `starred: true` (serviva
+  alla vista «Preferiti», fino ad allora finta): il clic TOGLIEVA la stella;
+· `test-social` usava `.first()` e `.nth(1)` con accanto il commento che
+  diceva quali progetti fossero. La release 50 ha introdotto le SEZIONI: le
+  schede si raggruppano, la prima del DOM non e' piu' la piu' recente. Un
+  commento che dice quale scheda si sta usando non e' un controllo;
+· `test-real-poster` pretendeva al massimo DUE immagini (sfondo + un
+  soggetto). La voce 2i separa le macchie in livelli distinti: su quel poster
+  ne escono quattro. E il messaggio d'errore diceva «soggetto scartato dalla
+  guardia» — una diagnosi inventata che con cinque livelli non c'entrava
+  niente. Una prova che fallisce dando la causa sbagliata costa piu' di una
+  che tace.
+
+Le correzioni tolgono le ipotesi invece di alzare i limiti: si chiama il
+progetto **per nome**, si **legge** lo stato iniziale e si verifica la
+transizione, e il poster controlla la regola nuova (mai zero, uno solo sfondo,
+i livelli nominati come impone la 2i, nove come massimo).
+
+**2 · Il blog era in produzione e non lo sapeva nessuno.** `/blog` e
+`/blog/[slug]` consegnati il 29/7 — 633 righe, un articolo vero, canonical e
+OpenGraph giusti, in sitemap (e l'audit SEO infatti li promuove, 34/34). E
+poi: **nessuna pagina del sito li collegava** (quarta volta in questo progetto,
+dopo bacchetta magica, pagine-strumento e menu dei social), **nessuna roadmap
+li nominava** — il commit del blog e' l'unico degli ultimi venticinque a non
+aver toccato NESSUN documento — e **nessuna prova nel browser**. Adesso: link
+nel footer della home e delle pagine-strumento, `e2e/smoke-blog.mjs` che
+**parte dalla home e cerca la porta**, e il blog scritto in tutte e cinque le
+code.
+
+**3 · Una prova che diceva di confrontare, e non confrontava.**
+`tests/blog.test.ts` aveva un controllo chiamato «le misure dei social
+nell'articolo coincidono con quelle del prodotto» che non importava nemmeno
+`social-formats.ts`: cercava sei stringhe scritte a mano. Cambiando una misura
+nel prodotto restava verde. Adesso legge le misure dell'articolo e le cerca in
+`RETI_SOCIAL`, senza creare una terza copia dei numeri. Controprova fatta:
+rimettendo 820x312 diventa rossa e nomina la riga.
+
+**4 · Ultimo accesso (richiesta di Marco).** Migrazione v25: `lastSeenAt` su
+`"user"`, FUORI dallo schema drizzle come impone la regola. NULL per le righe
+esistenti — `now()` come default direbbe che sono passati tutti oggi, cioe' un
+numero inventato al posto di «non lo sappiamo». Si scrive **una volta ogni sei
+ore per persona** (`lib/server/last-seen.ts`): a ogni richiesta sarebbe la
+forma esatta che il 26/7 ha esaurito Neon. Nel callback della sessione e non al
+login, perche' chi resta collegato per giorni non fa piu' un accesso. Colonna
+«Ultimo accesso» nel pannello con TRE stati: una data, «Mai» (migrato e mai
+tornato: e' un fatto), «—» (migrazione non eseguita: non sappiamo).
+🔑 **Serve un clic di Marco**: «Esegui la migrazione» in /admin.
+
+**5 · Due controlli che non vanno riscritti a ogni release.** Il gate era
+124/124 verde mentre succedeva tutto quanto sopra. I nuovi si DERIVANO dai
+file: ogni rotta pubblica della sitemap dev'essere collegata da una pagina del
+sito (15 su 15 oggi; col blog orfano sarebbe stato rosso), e il blog dev'essere
+nominato nelle cinque code. Piu' tre al contrario per le voci chiuse rimaste
+aperte. Coerenza 144/144.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-52: il Cestino non ci portava, e il logo era doppio
+
+**Due segnalazioni di Marco, due difetti gia' visti in questo progetto.**
+
+Il **Cestino** era `href="/dashboard"`: dalla Dashboard — e ci si e' sempre,
+perche' e' da li' che si preme — portava dove si era gia'. Identico al «+»
+della testata (voce 2b). Il cestino ESISTE ed e' pieno: e' il filtro
+`tab: "trash"`, raggiungibile solo aprendo il menu «Filtra». Ora la voce porta
+a `?cestino=1`, letto in un EFFETTO e non durante il render (sul server
+`window` non esiste, e leggerlo li' darebbe due HTML diversi).
+
+Il **logo era doppio** su desktop: la testata disegnava `Spark` E `Wordmark`,
+ma il Wordmark contiene gia' la sua stella. Stesso difetto della release 37
+rientrato da un'altra porta: allora erano due loghi in due contenitori, adesso
+un logo dentro un logo. Ora si escludono per larghezza.
+
+Le due prove nuove CONTANO invece di verificare che ci sia: «il logo c'e'» era
+vero anche con due stelle, e «la voce Cestino esiste» era vero anche quando non
+portava da nessuna parte.
+
+---
+
+## 29 luglio 2026 — IL BLOG: /blog con contenuti strutturati e il primo articolo
+
+**Consegnato il 29/7 e rimasto fuori da ogni documento fino alla release 53:
+questa voce e' scritta dopo, ed e' bene che si veda.**
+
+Il changelog racconta le FUNZIONI, e nessuno cerca su Google «anteprime dei
+livelli corrette». Cercano «che misura ha una storia Instagram». Il blog
+risponde a quelle domande, e chi arriva per la risposta resta per l'editor.
+
+**Gli articoli NON stanno nel database**, e le tre ragioni sono scritte in
+`src/lib/blog.ts`: niente markup libero salvato nel DB (regola del progetto),
+un articolo e' contenuto STRUTTURATO e non un blocco di testo (quindi uno
+sbagliato non compila), e zero letture del database per una pagina pubblica —
+che e' il modo esatto in cui il 26/7 e' finita la quota Neon.
+
+**La lingua sta sull'articolo, non nel sistema**: `lang` e' una stringa BCP-47
+qualunque, perche' l'interfaccia parla 32 lingue tutte europee e il blog dovra'
+andare oltre.
+
+Primo articolo: le misure dei social 2026, con le tabelle rete per rete. In
+sitemap dal primo giorno — la lezione del 27/7 (l'audit SEO legge quella lista)
+applicata bene.
+
+---
+
+## 29 luglio 2026 — RELEASE 2026.07.29-51: «Post social» chiede dove pubblichi
 
 **Richiesta di Marco, chiusa. E il lavoro era COLLEGARE, non costruire.**
 

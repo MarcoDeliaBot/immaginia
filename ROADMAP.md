@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **29 luglio 2026** (roadmap `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -86,6 +86,22 @@ principale per cui una sidebar è meglio di dodici riquadri.
 
 ---
 
+## 📌 RICHIESTA DI MARCO (29/7) — l'ultima data di accesso · ✅ CHIUSA dalla release 53
+
+> «Se puoi registra anche l'ultima data di accesso (aggiungi alla roadmap).»
+
+**Fatta**, e il dettaglio sta nella release 53 qui sotto: migrazione **v25**
+(`lastSeenAt` su `"user"`, fuori dallo schema drizzle), scrittura **al massimo
+una volta ogni sei ore per persona** — perché una UPDATE a ogni richiesta è la
+forma esatta che il 26/7 ha esaurito la quota di Neon — e colonna **«Ultimo
+accesso»** accanto a «Iscritto il» nel pannello, con tre stati distinti: una
+data, «Mai», oppure «—» finché la migrazione non è stata eseguita.
+
+🔑 **L'unica cosa che serve da te:** aprire `/admin` e premere **«Esegui la
+migrazione»**. Finché non lo fai la colonna dice «—» e non si rompe niente.
+
+---
+
 ## 🟡 2i — LIVELLI MAGICI SU PIÙ OGGETTI: la misura, e il primo pezzo
 
 **La roadmap chiedeva di misurare prima il costo in byte. Misurato, e la
@@ -146,6 +162,164 @@ essendoci un primo piano saliente. Lì serve che sia la persona a indicare
 l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
 il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
 foto.
+
+---
+
+## ✅ RELEASE 2026.07.29-53 — il ramo era rosso da cinque commit, e il blog non aveva una porta
+
+**Nessuna funzione nuova chiesta da me. Un ramo rotto, una superficie pubblica
+irraggiungibile, una prova che mentiva — più la richiesta di Marco
+sull'ultimo accesso.**
+
+### 1 · `main` era ROSSO da cinque commit, e nessuno lo sapeva
+
+Le release 50, 51 e 52 sono state consegnate scrivendo «verifica» sotto
+ognuna, e la verifica c'era davvero: ogni release ha eseguito **la propria
+suite nuova** e l'ha vista verde. Nel frattempo GitHub falliva a ogni push
+dalle 13:47 in poi — **cinque corse consecutive**, sette ore.
+
+Perché la release 49 aveva chiuso lo stesso problema («`main` era ROSSO da
+un'ora») e due giorni dopo era tornato: la lezione scritta allora era *guarda
+la CI*, e una lezione scritta non è un controllo. Chi consegna guarda ciò che
+ha appena costruito; il ramo intero non lo guarda nessuno, a meno che non ci
+sia un momento in cui è obbligatorio.
+
+**Tre prove rotte, e nessuna delle tre per un difetto del prodotto** — tutte
+per lo stesso motivo: **dipendevano da dati che qualcun altro ha cambiato.**
+
+| Prova | Che cosa dava per scontato | Chi gliel'ha tolto |
+|---|---|---|
+| `test-dashboard-organization` | che «Post saldi estate» partisse **senza** stella: la premeva per aggiungere ai preferiti | la **release 50** ha messo `starred: true` proprio su quel progetto (serviva alla vista «Preferiti», che fino ad allora era finta). Il clic **toglieva** la stella: filtro vuoto |
+| `test-social` (due punti) | che `.first()` fosse «Locandina concerto» e `.nth(1)` «Deck lavoro ibrido» | la **release 50** ha introdotto le **sezioni**: le schede si raggruppano, quindi la prima del DOM non è più la più recente. La prova apriva il menu del progetto sbagliato, e la POST partiva per un altro id |
+| `test-real-poster` | che la scomposizione producesse **al massimo due** immagini: sfondo + un soggetto | la **voce 2i** (29/7) separa le macchie della matte in livelli distinti. Su quel poster ne escono quattro, e il tetto vecchio le dichiarava un difetto |
+
+**Le correzioni non alzano i limiti: tolgono le ipotesi.** Chi ha bisogno del
+progetto pubblicato adesso lo **chiama per nome** invece di contare le
+posizioni; chi verifica la stella **legge** lo stato iniziale e controlla la
+*transizione* (uno in più, ed è quello giusto) invece di pretendere un numero;
+e il poster verifica la regola nuova — mai zero, uno solo sfondo ricostruito,
+gli altri livelli nominati come impone la voce 2i, e nove come massimo perché
+sopra otto macchie il modulo torna a un oggetto solo.
+
+**Un dettaglio che vale più della correzione:** il messaggio di `test-real-poster`
+diceva «soggetto scartato dalla guardia» — una diagnosi **inventata**, che con
+cinque livelli non c'entrava niente. Una prova che fallisce dando la causa
+sbagliata fa cercare il difetto dove non è, e costa più di una che tace.
+
+### 2 · Il blog era in produzione e non lo sapeva nessuno
+
+`/blog` e `/blog/[slug]` sono stati consegnati il 29/7: 633 righe, un articolo
+vero sulle misure dei social, canonical e OpenGraph corretti, **in sitemap** —
+la lezione del 27/7 applicata bene, tant'è che l'audit SEO li controlla e li
+promuove (34 pagine su 34, zero problemi).
+
+E poi:
+
+· **nessuna pagina del sito li collegava.** Raggiungibili solo digitando
+  l'indirizzo o arrivando da Google. È la **quarta volta** in questo progetto
+  — bacchetta magica (rel. 19), pagine-strumento (rel. 25), menu dei social
+  (rel. 51) — e ogni volta il codice era giusto e finito. Adesso il blog sta
+  nel footer della home (colonna «Azienda») e in quello delle pagine-strumento,
+  che sono la porta d'ingresso dai motori;
+· **nessuna roadmap lo nominava**: non ROADMAP.md, non CONTINUA.md, non il
+  changelog pubblico, non la roadmap pubblica, non STATO.html. Il commit del
+  blog è l'unico degli ultimi venticinque a non aver toccato **nessun**
+  documento;
+· **nessuna prova nel browser.** Solo unitari sul modulo dati — che non è la
+  pagina. Adesso c'è `e2e/smoke-blog.mjs`, e **parte dalla home**: cerca la
+  porta, la preme, e solo dopo guarda l'articolo. Una prova che aprisse
+  `/blog` direttamente sarebbe stata verde per tutto il tempo in cui il blog
+  era irraggiungibile.
+
+### 3 · Una prova che diceva di confrontare, e non confrontava
+
+`tests/blog.test.ts` conteneva un controllo chiamato **«le misure dei social
+nell'articolo coincidono con quelle del prodotto»**. Non importava
+`social-formats.ts` e non lo guardava: cercava **sei stringhe** scritte a mano
+dentro il testo. Cambiando una misura nel prodotto restava **verde**, e
+l'articolo — pubblico, indicizzato, con la nostra firma sopra — avrebbe
+continuato a mandare la gente a pubblicare con la misura sbagliata.
+
+È il difetto del 27/7 sul proxy immagini, con un nome diverso: *una verifica
+che passa per il motivo sbagliato è peggio di una che manca*. Adesso legge le
+misure scritte nell'articolo e le cerca in `RETI_SOCIAL`, rete per rete —
+**senza creare una terza copia dei numeri**. Controprova fatta: rimettendo
+820×312 la prova diventa rossa e **nomina la riga** («Facebook — Copertina»).
+
+### 4 · Ultimo accesso degli utenti (richiesta di Marco, 29/7)
+
+> «Se puoi registra anche l'ultima data di accesso.»
+
+Il pannello diceva **da quando** una persona è iscritta, e non **se sia mai
+tornata**: due colonne che si somigliano e rispondono a domande opposte —
+«quanti si sono iscritti» contro «quanti la usano ancora».
+
+**Migrazione v25**, colonna `lastSeenAt` su `"user"` e quindi **fuori dallo
+schema drizzle**, come impone la regola: il login non deve mai dipendere da una
+colonna appena aggiunta. **NULL di proposito** per le righe esistenti — un
+`now()` come valore predefinito direbbe che sono passati tutti oggi, cioè un
+numero inventato al posto di «non lo sappiamo».
+
+**Non si scrive a ogni richiesta**, e questa è la decisione che conta: sarebbe
+stato il modo più veloce per rifare il **26 luglio**, il giorno in cui la quota
+di Neon è finita perché delle pagine leggevano il database a ogni visita. Si
+scrive **al massimo una volta ogni sei ore per persona** (`lib/server/last-seen.ts`),
+con la finestra tenuta in processo come fa già il rate-limit. Sei ore e non
+ventiquattro: con una finestra da un giorno chi entra ogni mattina risulterebbe
+visto «ieri» per tutta la giornata di oggi.
+
+E si scrive nel callback della sessione, **non al login**: chi resta collegato
+per giorni non fa più un accesso, quindi «ultimo accesso» sarebbe diventato
+«ultima volta che ha digitato la password» — un dato che invecchia mentre la
+persona sta usando il prodotto in quel momento.
+
+**Tre stati nella colonna, non due**, e la differenza è vera: una **data** (è
+tornato, ed ecco quando) · **«Mai»** (migrato, ma da allora non si è più visto:
+è un fatto) · **«—»** (la migrazione non è ancora stata eseguita: qui non
+sappiamo, e scrivere «Mai» sarebbe un'accusa inventata a chi magari entra ogni
+ora).
+
+🔑 **Serve un gesto di Marco**: aprire `/admin` e premere **«Esegui la
+migrazione»**. Finché non lo si fa, la colonna dice «—» e il pannello resta
+identico a prima — la rotta ha già il ripiego che evita il 500.
+
+**E il budget ha fatto il suo lavoro davanti a me.** Aggiungendo la colonna,
+`api/[[...route]]/admin.ts` è passato da 1217 righe a **1222 su un tetto di
+1217**: rosso. La risposta prevista non è alzare il tetto — è **estrarre**, e
+infatti le due query della sezione «utenti» ora vivono in
+`lib/server/admin-users.ts`. La rotta è scesa a **1191**, e **il tetto è sceso
+con lei** (1217 → 1191) invece di restare dov'era: un tetto che non si abbassa
+mai diventa un permesso.
+
+### 5 · Due controlli che non vanno riscritti a ogni release
+
+Il gate di coerenza era a **124/124 verde** mentre succedeva tutto quello che
+c'è scritto qui sopra. Il motivo l'avevo già scritto nella release 49 — «un
+gate scritto una riga per volta protegge il passato, non il presente» — e
+questa volta la prova è arrivata due release dopo. I due nuovi si **derivano
+dai file** invece di elencare frasi congelate:
+
+· **ogni rotta pubblica della sitemap è collegata da una pagina del sito**
+  (home, home localizzata, guscio delle pagine-strumento). Oggi sono **15 su
+  15**; con il blog orfano sarebbe stato rosso. Vale per la superficie che
+  verrà aggiunta domani, senza che nessuno se ne ricordi;
+· **il blog è nominato nelle cinque code** (ROADMAP, CONTINUA, changelog
+  pubblico, STATO, guida per gli assistenti esterni).
+
+Più tre controlli al contrario per le voci chiuse che erano rimaste aperte —
+le sezioni dell'elenco progetti (chiuse dalla **release 50** e ancora promesse
+in tre code) e la voce 2i, che diceva «da valutare il costo in byte» quando il
+costo è stato misurato e scritto.
+
+### Verifica
+
+`npm run check` completo **EXIT=0**. Unitari del blog **11/11** con la
+controprova, `tests/last-seen.test.ts` **7/7** (compreso l'orologio che torna
+indietro). Suite riparate contro un server di produzione vero:
+`test-dashboard-organization` **21/21**, `test-social` **14/14**,
+`test-real-poster` **10/10**. Coerenza roadmap **144/144** (erano 124).
+`npm run staging` verde su tutte e dodici le suite, audit SEO su 34 pagine
+compreso — `/blog` e l'articolo dentro.
 
 ---
 
@@ -551,10 +725,17 @@ costante controllata e la data accanto era testo libero che nessuno guardava.
 
 ### La coda vera, dopo il riallineamento
 
-Aperti **e miei**: sezioni dell'elenco progetti (voce 1) · Livelli Magici su più
-oggetti (2i) · export GIF · multi-brand e «Per il tuo brand» nei template ·
-avatar fuori dal database (D4) · **CI in job paralleli** (vedi sopra: il tetto a
-30 minuti è un cerotto) · calibrazione MUSA V2 · moderazione collegata
+> ⚠️ **Questo elenco era già invecchiato quando è stato scritto: rifatto il
+> 29/7 dalla release 53.** Conteneva le sezioni dell'elenco progetti, chiuse
+> dalla release 50 il giorno dopo, e dava la voce 2i come intera quando ne
+> restava un pezzo solo. L'elenco corrente è quello qui sotto.
+
+Aperti **e miei**: il pulsante che **corregge** nel Controllo qualità · **2i,
+ultimo passo** (indicare l'oggetto col dito, `magicWandSelect`) · export GIF ·
+multi-brand e «Per il tuo brand» nei template · avatar fuori dal database (D4) ·
+**CI in job paralleli** (vedi sopra: il tetto a 30 minuti è un cerotto) ·
+**blog scrivibile dal pannello** e **sidebar dell'admin** (ricerca fatta, in
+cima a questo file) · calibrazione MUSA V2 · moderazione collegata
 all'antifrode · adapter Redis del rate-limit · editoriale e RTL/CJK · voto sulla
 roadmap · SDK plugin · workflow n8n.
 
@@ -2158,7 +2339,7 @@ più nemmeno delle righe giuste.
 
 | # | Blocco autonomo | Confine da non fingere completato |
 |---:|---|---|
-| **1** | **Sezioni dell'elenco progetti**: «Continua a lavorare», «Condivisi con te», «Pubblicati» come **raggruppamenti** e non come filtri. È l'ultima cosa del punto 3 di Marco ancora aperta — la toolbar a una riga con le cinque viste è ✅ fatta nella rel. 37 | Nessuno: interamente nel repository |
+| ~~**1**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 50): le sezioni «Recenti · Condivisi · Pubblicati» raggruppano dentro «Tutti», un progetto sta in **una sola** sezione, le sezioni vuote non si disegnano e ciò che non entra da nessuna parte non viene buttato. Nel farlo è saltato fuori che le **cinque viste erano decorative** dal 27/7 — `view2` colorava la linguetta e nessun filtro lo leggeva. ~~**Sezioni dell'elenco progetti** come raggruppamenti e non come filtri~~. **Era rimasta aperta qui, in STATO.html e nella guida esterna per tre release**: è la stessa deriva che la rel. 49 aveva corretto, e il controllo al contrario che ora la impedisce è arrivato con la rel. 53 | — |
 | ~~**1e**~~ | ✅ **CHIUSA il 28/7 da Marco: «tieni A, lascia l'hero com'è».** L'hero resta a **405px** e il bersaglio dei 320 è **ritirato**. Misurando si era visto che non erano le card di creazione a tenere alta la riga — schiacciarle vale 14px — ma la scheda «riprendi», il cui minimo senza perdere contenuto è 336px con l'anteprima del progetto ridotta da 182 a 127px. Lo scambio vero era **hero più bassa ⇄ anteprima più piccola del progetto che stai riprendendo**, e Marco ha scelto l'anteprima. Non è un lavoro rimandato: è una misura che non si insegue più | — |
 | ~~**1f**~~ | ✅ **CHIUSA il 28/7**: montata nell'anteprima e guardata. Ha reso tre difetti — una miniatura mancante faceva sparire tutta la sezione, le anteprime venivano tagliate, e il titolo ripeteva il pulsante sopra di sé. Più un quarto: l'anteprima riproduceva la struttura vecchia della testata, quindi ci si verificava contro una pagina che in produzione non esiste più. Dieci prove nuove nella suite del Cockpit | — |
 | **1g** | **Diff pixel automatico** contro il mockup (`pixelmatch`/`odiff`): chiesto e non consegnato. Il mockup l'ho come immagine in conversazione, non come file su disco, quindi non ho un originale da dare allo strumento | **Serve il PNG del mockup su disco.** Senza, non è un lavoro rimandato: è impossibile |
@@ -2174,7 +2355,7 @@ più nemmeno delle righe giuste.
 | ~~**2h**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45): l'indirizzo nasce in `e2e/e2e-base.mjs` e viene passato alle suite da `staging.mjs`. Provata sul serio, con un server sulla 3100 mentre un altro occupava la 3000. Da qui `PORT=3100 npm run staging` è legittimo, e due sessioni sulla stessa macchina smettono di ammazzarsi a vicenda. ~~**104 prove hanno `http://localhost:3000` scritto dentro**~~ (28/7). Passare l'indirizzo alle suite era necessario ma non basta: su un'altra porta interrogano un server che non è il nostro, e il risultato non è un rosso onesto — nel caso peggiore è un **verde falso**. Finché non leggono `BASE_URL`, `npm run staging` **si rifiuta** di partire su una porta diversa dalla 3000. Sostituzione meccanica, ma va fatta con una prova che la copra | Nessuno |
 | ~~**2g**~~ ✅ | ✅ **CHIUSA il 29/7** (rel. 45/47) con la **scelta B di Marco**: Fabric si carica dopo l'interfaccia. Misurato all'apertura dell'editor: **1 391 328 → 395 300 byte** (gzip 424 787 → 135 469), e i tetti sono **scesi** con la misura (raw 420 000, gzip 150 000) invece di restare dov'erano. Il prezzo è dichiarato: per un istante si vede la struttura col foglio vuoto. ~~**Dimagrire il pacchetto iniziale dell'editor**~~ (28/7, deciso da Marco: «fai B, e intanto A come ponte»). Il tetto è stato alzato di **305 byte** per far entrare il «+» che crea: è un **ponte con scadenza**, e quando questa voce è fatta il tetto torna a 1.398.000 e la testata riprende il menu con i tre percorsi. **Diagnosi già fatta**: `/editor` NON sta dentro `(dashboard)` — vive in `src/app/editor/[projectId]`; il budget somma **tutti i moduli client del manifesto dell'editor**, quindi il codice della testata lo paga l'editor attraverso i **chunk condivisi**, pur non mostrandola mai. Da capire: quali chunk condivisi pesano, e se il conteggio stia addebitando all'editor codice che non esegue | Nessuno |
 | **2k** ✅ | ~~**I formati raggruppati per social**~~ **fatto il 29/7** (rel. 47) — (29/7, Marco): oggi «Post social» è una misura sola (1080×1080). Ma un post per Facebook, uno per TikTok, uno per Instagram e uno per LinkedIn non hanno le stesse proporzioni, e chi pubblica non deve saperlo a memoria. Serve un elenco per rete — Instagram quadrato e verticale, Facebook quadrato e orizzontale, TikTok verticale, LinkedIn — con le misure giuste già dentro. **Fattibile subito**: la scelta formato esiste già (`NewDesignDialog`) e la campagna multi-formato (rel. 46) ha già la struttura dei formati; qui si tratta di raggrupparli per destinazione invece che per forma. Attenzione alle misure: vanno verificate, non ricordate — cambiano, e una misura sbagliata si scopre a pubblicazione fatta | Nessuno |
-| **2i** | **Livelli Magici trova solo scritte e UN soggetto** (29/7, Marco: «non deve trovare solo i testi ma anche gli oggetti»). Su una foto di paesaggio — l'isola col monastero — risponde «nessuna scritta trovata e nessun soggetto da staccare»: tecnicamente vero, praticamente inutile. Il motore oggi è OCR (`lib/magic-layers.ts`) + scontorno di **un** soggetto. Servono più oggetti: o segmentazione a punti (tocchi l'edificio, si stacca quello), o un modello di segmentazione libero che giri nel browser. **Da valutare prima il costo in byte**: un modello nel pacchetto sarebbe pesante quanto mezzo editor | Nessuno |
+| **2i** 🟡 | **Livelli Magici su più oggetti** (29/7, Marco: «non deve trovare solo i testi ma anche gli oggetti»). ✅ **Misurato**: MobileSAM/SAM in ONNX pesano 25-40 MB contro i **395 kB** dell'intero editor — fuori discussione, e la misura è scritta invece che ricordata. ✅ **Consegnato** `src/lib/separa-oggetti.ts` (unitari 11/11, zero byte nuovi) e **collegato al foglio**: due macchie nella matte diventano «Oggetto 1» e «Oggetto 2», con uno solo resta «Soggetto». `smoke-piu-oggetti` 5/5. **Resta il caso di Marco**, ed è un caso diverso: sul paesaggio con l'isola BiRefNet **non trova niente**, non essendoci un primo piano saliente. Lì serve che sia la persona a indicare l'oggetto, con `magicWandSelect` che c'è già — sempre a costo zero | Nessuno |
 | **2j** | **Il «+» da mobile**: nel demo, su schermo da telefono, sia «Nuovo» sia «Aggiungi pagina» sono presenti, visibili e raggiungibili col dito (verificato col controllo `elementFromPoint`, non col clic automatico). **Non riprodotto** nell'editor vero, che ha molti più pulsanti in testata e sotto `lg` li mette in una **striscia con `overflow-x-auto`** — lo stesso contenitore che tagliava i menu della barra flottante. I menu a tendina lì dentro sono portali e scappano al ritaglio, ma la striscia può comunque **portare il pulsante fuori vista**. Serve sapere da Marco cosa succede quando lo preme | **Serve un dettaglio da Marco** |
 | **1b** | **Cockpit, intervento 4**: ~~«Da completare»~~ ✅ · ~~controllo qualità come widget~~ ✅ · ~~**il motore vero**~~ ✅ **fatto il 28/7** (rel. 42): apre il disegno, misura testo, colori, brand, margini e risoluzione. ~~campagne multi-formato~~ ✅ · ~~**Ctrl+K che esegue**~~ ✅ **chiuso il 29/7** (rel. 46) | Nessuno |
 | ~~**1c**~~ | ✅ **CHIUSA il 28/7**: tabella `brand_kit` (migrazione v24), pagina `/brand-kit`, voce di menu accesa, e i colori nel selettore dell'editor — che è il punto: un kit che non si rilegge mentre si disegna sarebbe un modulo. Restano fuori il **multi-brand** (un kit per persona) e «Per il tuo brand» nei template | — |
@@ -2204,7 +2385,10 @@ luminosità (contrasto **5,22**, stessa tinta, e i pulsanti rossi con testo
 bianco migliorano invece di peggiorare). Non l'ho toccato da solo perché è un
 colore del marchio.
 
-**Serve Marco (non posso farlo io):** certificato Let's Encrypt per
+**Serve Marco (non posso farlo io):** **premere «Esegui la migrazione» in
+`/admin`** per accendere la colonna «Ultimo accesso» (migrazione v25, rel. 53 —
+è un clic, e finché non lo fai la colonna dice «—» senza rompere niente) ·
+certificato Let's Encrypt per
 `mail.immaginia.com` in Plesk + «proteggi il server di posta» (oggi il TLS è
 autofirmato e l'invio viene rifiutato) · DKIM nel «Pannello DNS» di ServerPlan ·
 accesso SSH al VPS e autorizzazione Cloudflare per il cutover (guida in
@@ -2238,8 +2422,8 @@ maturati nel tempo né hardware. È il **blocco 1 della coda**.
 |---:|---|---|
 | **1** | Ridurre il blocco iniziale: «Riprendi da dove avevi lasciato» + i tre percorsi (AI / template / progetto vuoto) | ✅ **fatto** (release 26) |
 | **2** | Template **sopra** Quest, e gamification compressa in una scheda | ✅ **fatto** (release 26) |
-| **3** | Card, filtri, azioni rapide, sidebar espandibile | 🟡 **quasi**: filtri, anteprime e barra laterale (release 30); barra rapida, stato «Bozza» e «+ Crea» (release 33). **Restano le sezioni dell'elenco e la riga Tutti/Recenti/Preferiti/Condivisi/Pubblicati** |
-| **4** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | 🟡 **iniziato**: «Da completare» fatto (release 31). Restano campagne, controllo qualità e Ctrl+K |
+| **3** | Card, filtri, azioni rapide, sidebar espandibile | ✅ **fatto**: filtri, anteprime e barra laterale (release 30); barra rapida, stato «Bozza» e «+ Crea» (release 33); la riga Tutti/Recenti/Preferiti/Condivisi/Pubblicati (release 37) e **le sezioni dell'elenco** (release 50, che ha anche scoperto che le cinque viste non filtravano niente) |
+| **4** | «Da completare», campagne multi-formato, controllo qualità, barra Ctrl+K | 🟡 **quasi**: «Da completare» (release 31), campagne multi-formato e Ctrl+K che esegue (release 46), motore del Controllo qualità (release 42). **Resta il pulsante che CORREGGE**, ed è la metà con più valore |
 
 ### 1 · La testata
 

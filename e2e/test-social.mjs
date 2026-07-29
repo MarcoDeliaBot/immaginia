@@ -116,7 +116,21 @@ console.log("— Dashboard preview: Pubblica nel profilo —");
   // progetto. Prima le mostrava entrambe, e offrire «Pubblica» su una cosa gia'
   // pubblica e' un modo di far dubitare l'utente di aver capito lo stato.
   // Questo test pretendeva le due voci insieme: era fermo alla versione vecchia.
-  const pubblica = page.locator('[data-testid="project-card"]').first(); // «Locandina concerto», gia' pubblica
+  // ── SI CHIAMA PER NOME, NON PER POSIZIONE (29/7) ─────────────────────────
+  // Qui c'era `.first()` con accanto il commento «Locandina concerto, gia'
+  // pubblica». Era vero finche' l'elenco era piatto e ordinato per data. La
+  // release 50 ha introdotto le SEZIONI: le schede si raggruppano, quindi la
+  // prima del DOM non e' piu' la piu' recente — e questa prova ha iniziato ad
+  // aprire il menu di un progetto NON pubblicato, aspettando «Ritira» per
+  // cinque secondi su una voce che non poteva esserci. `main` e' rimasto rosso
+  // cinque commit.
+  //
+  // Un commento che dice quale scheda si sta usando non e' un controllo: il
+  // commento resta giusto mentre il codice smette di esserlo. Se il test ha
+  // bisogno del progetto pubblicato, lo nomina.
+  const pubblica = page
+    .locator('[data-testid="project-card"]', { hasText: "Locandina concerto" })
+    .first();
   await pubblica.hover();
   await pubblica.locator('[data-testid="card-menu"]').click();
   await page.waitForSelector('[data-testid="unpublish-design"]', { timeout: 5000 });
@@ -133,7 +147,14 @@ console.log("— Dashboard preview: Pubblica nel profilo —");
   await page.waitForTimeout(500);
 
   // E su uno privato, l'opposto — piu' la chiamata vera.
-  const privata = page.locator('[data-testid="project-card"]').nth(1); // «Deck lavoro ibrido»
+  // Stesso motivo del `.first()` qui sopra: `.nth(1)` non e' «il deck», e' «la
+  // seconda scheda del DOM». Con le sezioni della release 50 le due cose hanno
+  // smesso di coincidere, e la POST partiva per un altro progetto — il
+  // controllo sull'id 2 era l'unico che se ne accorgeva. Serve proprio quella
+  // scheda, perche' e' la multipagina: la si chiama per nome.
+  const privata = page
+    .locator('[data-testid="project-card"]', { hasText: "Deck lavoro ibrido" })
+    .first();
   await privata.hover();
   await page.waitForTimeout(400);
 
