@@ -565,7 +565,12 @@ if (!existsSync(manifestPath)) {
     // estraendo qualcosa di equivalente, non alzando il numero. Il tetto scende
     // con la misura, altrimenti lo spazio guadagnato lo riempie in silenzio la
     // prossima cosa.
-    check("JavaScript iniziale editor (raw)", rawBytes, 1_395_100, " B");
+    // 29/7, quarto movimento della giornata e SCENDE ancora. «Adatta il
+    // riquadro» e i formati per social (voce 2k) costavano 3127 B: pagati
+    // mandando a caricamento differito la finestra «Crea nuovo», che porta con
+    // se' la tabella di tutti i formati e serve solo a chi la apre. Misurato:
+    // 1 391 328 B — piu' leggero di prima delle due funzioni nuove.
+    check("JavaScript iniziale editor (raw)", rawBytes, 1_391_500, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 430_000, " B");
   }
 }

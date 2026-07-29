@@ -1968,4 +1968,5 @@ export const es: Record<TranslationKey, string> = {
   "images.uploadFailed": "No se ha podido subir la foto. Comprueba la conexión e inténtalo de nuevo.",
   "images.uploadLimit": "JPG, PNG o WebP · hasta {max} MB",
   "editor.campaign": "Campaña: todos los formatos de una vez",
+  "props.fitBox": "Ajustar el marco",
 };

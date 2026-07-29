@@ -50,7 +50,16 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { Hint } from "@/components/hint";
 import { Button } from "@/components/ui/button";
-import { NewDesignDialog } from "@/components/new-design-dialog";
+// A CARICAMENTO DIFFERITO (29/7): la finestra «Crea nuovo» porta con se' la
+// tabella di tutti i formati, e serve solo a chi la apre. Tenerla nel pacchetto
+// iniziale voleva dire farla scaricare a chiunque apra un progetto per spostare
+// un testo — ed e' cosi' che ho pagato i 3127 byte della voce 2k invece di
+// alzare il tetto per la sesta volta.
+const NewDesignDialog = dynamic(
+  () => import("@/components/new-design-dialog").then((m) => m.NewDesignDialog),
+  { ssr: false },
+);
+import dynamic from "next/dynamic";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 import { FeedbackDialog } from "@/components/feedback-dialog";
 import { Separator } from "@/components/ui/separator";

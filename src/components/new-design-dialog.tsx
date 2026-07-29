@@ -25,6 +25,71 @@ interface Fmt {
   cat: Cat;
 }
 
+// ── I FORMATI RAGGRUPPATI PER SOCIAL (29/7, voce 2k — Marco: «deve presentare
+// i formati giusti per il social giusto») ──
+// Le misure c'erano gia' tutte; erano ammucchiate sotto un unico «Social»,
+// quindi per trovare la storia di TikTok bisognava sapere a memoria che e'
+// 1080x1920 come quella di Instagram. Raggruppando per destinazione la scelta
+// diventa «dove lo pubblico», che e' la domanda che si fa chi pubblica.
+//
+// La rete si deduce dalla chiave: nessun campo nuovo da tenere allineato a
+// mano, e nessuna chiave di traduzione — Instagram e TikTok si chiamano cosi'
+// in tutte le lingue.
+const RETE: Record<string, string> = {
+  ig: "Instagram",
+  fb: "Facebook",
+  yt: "YouTube",
+  x: "X",
+  li: "LinkedIn",
+  pin: "Pinterest",
+  tiktok: "TikTok",
+  wa: "WhatsApp",
+};
+const reteDi = (chiave: string): string => {
+  const nome = chiave.replace("np.f.", "");
+  for (const [prefisso, rete] of Object.entries(RETE)) {
+    if (nome === prefisso || nome.startsWith(prefisso)) return rete;
+  }
+  return "";
+};
+
+// Il bottone di un formato, estratto perche' ora serve in due posti: nei gruppi
+// per social e nella griglia semplice delle altre categorie. Duplicarlo
+// avrebbe voluto dire due punti da tenere allineati a ogni ritocco.
+const FormatoBottone = ({
+  f,
+  creating,
+  onCreate,
+  t,
+}: {
+  f: Fmt;
+  creating?: boolean;
+  onCreate: (w: number, h: number) => void;
+  t: (k: Fmt["key"]) => string;
+}) => (
+  <button
+    type="button"
+    data-format={f.key}
+    disabled={creating}
+    onClick={() => onCreate(f.w, f.h)}
+    className="group flex flex-col items-center gap-2 rounded-xl border p-3 transition hover:border-primary/60 hover:bg-primary/5 disabled:opacity-60"
+  >
+    <div className="flex h-16 items-center justify-center">
+      <div
+        className="rounded-[4px] border-2 border-slate-300 bg-slate-50 transition group-hover:border-primary/70"
+        style={{
+          aspectRatio: `${f.w} / ${f.h}`,
+          ...(f.w >= f.h ? { width: 58 } : { height: 58 }),
+        }}
+      />
+    </div>
+    <span className="text-[13px] font-medium leading-tight text-slate-700">{t(f.key)}</span>
+    <span className="text-[13.5px] tabular-nums text-muted-foreground">
+      {f.w} × {f.h} px
+    </span>
+  </button>
+);
+
 const FORMATS: Fmt[] = [
   // ── Social ──
   { key: "np.f.igpost", w: 1080, h: 1080, cat: "social" },
@@ -162,7 +227,22 @@ export const NewDesignDialog = ({
 
         {/* griglia formati */}
         <div className="min-h-0 flex-1 overflow-y-auto p-5 pt-4">
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {cat === "social" &&
+            [...new Set(list.map((f) => reteDi(f.key)))].filter(Boolean).map((rete) => (
+              <section key={rete} className="mb-5">
+                <h3 className="mb-2 text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  {rete}
+                </h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {list
+                    .filter((f) => reteDi(f.key) === rete)
+                    .map((f) => (
+                      <FormatoBottone key={f.key} f={f} creating={creating} onCreate={onCreate} t={t} />
+                    ))}
+                </div>
+              </section>
+            ))}
+          <div className={cat === "social" ? "hidden" : "grid grid-cols-2 gap-2 sm:grid-cols-3"}>
             {list.map((f) => (
               <button
                 key={f.key}

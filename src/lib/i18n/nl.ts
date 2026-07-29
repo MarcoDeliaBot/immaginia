@@ -1968,4 +1968,5 @@ export const nl: Record<TranslationKey, string> = {
   "images.uploadFailed": "De foto kon niet worden geüpload. Controleer je verbinding en probeer opnieuw.",
   "images.uploadLimit": "JPG, PNG of WebP · tot {max} MB",
   "editor.campaign": "Campagne: alle formaten in één keer",
+  "props.fitBox": "Kader aanpassen",
 };

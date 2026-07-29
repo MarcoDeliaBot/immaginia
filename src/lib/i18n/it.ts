@@ -1968,4 +1968,5 @@ export const it: Record<TranslationKey, string> = {
   "images.uploadFailed": "Non è stato possibile caricare la foto. Controlla la connessione e riprova.",
   "images.uploadLimit": "JPG, PNG o WebP · fino a {max} MB",
   "editor.campaign": "Campagna: tutti i formati in un colpo",
+  "props.fitBox": "Adatta il riquadro",
 };

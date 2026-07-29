@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
+  Shrink,
   ArrowDown,
   ArrowUp,
   Check,
@@ -325,6 +326,32 @@ export const FloatingToolbar = ({ editor, onChangeActiveTool }: FloatingToolbarP
         </>
       ) : (
         <>
+          {/* ADATTA IL RIQUADRO (29/7). Dopo «Rimuovi sfondo» il file mantiene
+              le misure di prima e il riquadro abbraccia anche l'aria: gli
+              allineamenti centrano il vuoto invece del soggetto. Sta qui,
+              accanto al ritaglio, perche' serve un secondo dopo. */}
+          {isImage && (
+            <Hint label={t("props.fitBox")} side="bottom" sideOffset={10}>
+              <Btn
+                testid="ft-fit-box"
+                label={t("props.fitBox")}
+                onClick={async () => {
+                  const c = editor?.canvas;
+                  if (!c) return;
+                  const { adattaRiquadro } = await import(
+                    "@/features/editor/utils/fit-image-box"
+                  );
+                  const esito = await adattaRiquadro(c, c.getActiveObject() ?? undefined);
+                  // Il salvataggio parte da solo: `object:modified` e' la strada che
+                  // usa tutto il resto dell'editor, e passarci dentro tiene anche
+                  // la cronologia allineata (Annulla rimette l'immagine intera).
+                  if (esito.ok) c.fire("object:modified", {});
+                }}
+              >
+                <Shrink className="size-3.5" />
+              </Btn>
+            </Hint>
+          )}
           {isImage && (
             <Btn label={t("toolbar.filters")} onClick={() => onChangeActiveTool("filter")}>
               <TbColorFilter className="size-3.5" />

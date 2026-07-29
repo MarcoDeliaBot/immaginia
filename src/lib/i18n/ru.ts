@@ -1965,4 +1965,5 @@ export const ru: Record<TranslationKey, string> = {
   "images.uploadFailed": "The photo could not be uploaded. Check your connection and try again.",
   "images.uploadLimit": "JPG, PNG or WebP · up to {max} MB",
   "editor.campaign": "Campaign: all formats at once",
+  "props.fitBox": "Fit the box",
 };
