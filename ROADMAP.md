@@ -82,6 +82,101 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## 💶 CORREZIONE (30/7) — il prezzo del Pro era sbagliato, e il numero da battere e' 110 EUR
+
+**Marco ha mandato il listino italiano di Canva.** Il piano che avevo scritto
+poche ore prima diceva che a 9,90 EUR/mese saremmo stati «meta' di Canva»:
+**falso**, perche' avevo usato il listino AMERICANO ($15/mese). Il listino
+italiano dice **110 EUR all'anno**, cioe' **9,17 EUR al mese**.
+
+**A 9,90 EUR saremmo costati 118,80 EUR l'anno: piu' cari di Canva.** La sua
+sensazione che il prezzo andasse rivisto era giusta.
+
+| | All'anno | Al mese |
+|---|---|---|
+| Canva Pro | 110 EUR | 9,17 EUR |
+| Canva Business | 170 EUR | 14,17 EUR |
+| **Immaginia Pro (proposta)** | **69 EUR** | **6,90 EUR** |
+
+**Perche' 6,90 e non 6,50 o 7,00.** Fra i tre ballano quaranta centesimi di
+margine: conta poco. Contano l'annuale — *69 contro 110* si legge in un secondo
+— e il fatto che un prezzo **si puo' alzare e non abbassare**: alzarlo domani si
+fa tenendo il vecchio a chi c'era gia', abbassarlo brucia chi ha appena pagato.
+
+### Il conto per utente, al netto di TUTTO
+
+A 6,90 EUR IVA inclusa: meno IVA (1,24) meno Stripe (0,35) meno AI del Pro per
+un utente generoso (2,20) = **3,11 EUR**. Tolto il costo degli utenti gratuiti
+(1,5 centesimi al mese, cinquanta gratuiti per ogni pagante) restano
+**2,35 EUR** — il 34% del prezzo.
+
+**L'IVA e' la voce piu' dimenticata**, ed e' la piu' grossa dopo l'AI: vendere
+abbonamenti a privati in Europa vuol dire regime OSS e aliquota del paese del
+cliente. Va sistemata **prima** del primo incasso.
+
+### Il punto di pareggio
+
+| Situazione | Abbonati |
+|---|---|
+| Solo noi due, a 6,90 | **47** |
+| Solo noi due, a 9,90 | 24 |
+| **+ una persona a partita IVA (2.000 EUR), a 6,90** | **898** |
+| + una persona a partita IVA, a 9,90 | 443 |
+| + un dipendente da 2.000 EUR **netti** (~4.000 costo azienda), a 6,90 | 1.748 |
+
+**Una sola persona dietro fa passare il pareggio da 47 a 898: diciannove
+volte.** E un dipendente non costa quello che gli dai — 2.000 netti in busta
+costano circa 4.000 all'azienda, mentre un collaboratore a partita IVA che
+fattura 2.000 costa 2.000. La differenza raddoppia gli abbonati che servono.
+
+### Quante persone servono (risposta alla domanda «si puo' automatizzare il 100%?»)
+
+**Quasi tutto il lavoro si', la responsabilita' no.** Codice, prove,
+documentazione, pagine SEO, blog, montaggio e doppiaggio dei video, supporto di
+primo livello, controlli e rapporti: li faccio io. Servono una persona:
+decidere, firmare e pagare, il cliente arrabbiato al secondo messaggio, e
+rispondere davanti alla legge.
+
+**Al lancio: zero assunzioni.** La prima persona si assume su un numero, non su
+una data — il supporto oltre due ore al giorno, oppure gli abbonati sopra i 900.
+E non e' un programmatore: e' qualcuno che parla con le persone.
+
+### Il vantaggio strutturale, in numeri
+
+Con trentamila utenti gratuiti, il modello di Canva (AI sul server) costerebbe
+~3.000 EUR/mese di gente che non paga. Il nostro (AI nel browser) ne costa
+300-600. **E' quello che ci permette di stare a 69 contro 110 e guadagnarci.**
+
+I conti per esteso, con un calcolatore da muovere, stanno nella pagina dei conti
+condivisa con Marco il 30/7.
+
+---
+
+## 🗂 BACHECA (30/7) — la libreria si prende da Trello, legalmente
+
+Marco: «quello che hai fatto e' improponibile, volevo qualcosa con i trascina e
+la possibilita' di mettere dei nomi. Se vuoi ti cerco una repo che cloni Trello».
+
+**Ho cercato, e c'e' di meglio di un clone:
+[`@atlaskit/pragmatic-drag-and-drop`](https://github.com/atlassian/pragmatic-drag-and-drop)
+di Atlassian, licenza Apache 2.0** — verificata leggendo il file LICENSE, non il
+badge. E' la libreria che fa girare **Trello, Jira e Confluence**: non un clone
+di Trello, il motore di Trello. Sotto i 4 KB, nessuna opinione sulle animazioni.
+
+L'alternativa e' `@dnd-kit` (MIT, 17k stelle): piu' comoda, con preset di
+ordinamento e rilevamento delle collisioni. Per una bacheca vanno bene
+entrambe; prenderei **pragmatic** perche' e' Apache 2.0, e' quello che usa il
+prodotto che vogliamo eguagliare, e non impone uno stile alle animazioni.
+
+**Google non c'entra**, come ha detto Marco: da Task Cloud si prende solo
+l'anatomia della scheda e della colonna, non le integrazioni.
+
+**Confermato che la prima cosa non e' il trascinamento**, ma il perimetro: con
+44 bozze in una colonna sola, il trascinamento sposta schede dentro un muro.
+Vedi `docs/BACHECA-DA-TASKCLOUD.md`.
+
+---
+
 ## 💰 RICHIESTA DI MARCO (30/7) — prezzi, costo dell'AI del Pro, e la pubblicita'
 
 Marco: «nel piano di marketing non si parla di **quanto dovra' costare il PRO**,
@@ -98,7 +193,7 @@ arrivati nel piano di marketing. La pubblicita' invece non c'era proprio.
 |---|---|---|
 | **Canva Pro** | $15 | $120 (~$10/mese) |
 | **Adobe Express Premium** | $9,99 | $99,99 |
-| **Immaginia Pro** | **9,90€** (4,90€ i primi) | **da decidere — proposta: 99€** |
+| **Immaginia Pro** | ~~9,90€~~ → **6,90€** (4,90€ i primi) | ~~99€~~ → **69€** — vedi la correzione qui sopra |
 
 **Il numero che vende non e' 9,90: e' il confronto.** Sfondo, ridimensiona e
 brand kit sono le tre cose per cui si paga il Pro di Canva, e da noi stanno nel
