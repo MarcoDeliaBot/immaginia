@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-60). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-61). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,33 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-61: la bacheca completata
+
+**Marco: «fai il punto 1 e il 2 fino al completamento».**
+
+**1 · SI AGGIUNGE UN PROGETTO, non solo un appunto.** Fino a ieri una scheda si
+creava scrivendo un titolo: su un prodotto di grafica e' il modo sbagliato, e
+finche' non si poteva scegliere da un elenco le copertine non avevano niente da
+mostrare. Il selettore SPEGNE i progetti gia' dentro — un doppione non da'
+errore, da' due schede identiche — e ha la ricerca. L'elenco arriva dalla lista
+leggera (22/7), che non porta disegno ne' miniatura: per una tendina servono
+nomi e misure.
+
+**2 · LE COLONNE SI SPOSTANO E SI RINOMINANO.** Si trascinano dalla MANIGLIA e
+non dall'intestazione intera: due gesti diversi sullo stesso pixel si annullano
+a vicenda, e ogni clic per rinominare diventerebbe un trascinamento
+accidentale. Escape annulla la rinomina.
+
+**IL PEZZO CHE MANCAVA AL TRASCINAMENTO.** Ieri una scheda trascinata finiva
+SEMPRE in fondo: si cambiava colonna, non si riordinava. Adesso ogni scheda e'
+anche un posto dove lasciarne un'altra, e l'ordinamento a numeri decimali serve
+finalmente a quello per cui era stato scritto.
+
+**Verifica:** check EXIT=0 · prova in browser a VENTI verifiche, nessuna sulla
+sola esistenza di un pulsante · coerenza 190/190 (erano 187).
 
 ---
 

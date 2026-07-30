@@ -225,6 +225,27 @@ export const rinominaColonna = async (boardId: string, columnId: string, nome: s
 };
 
 /** Toglie una colonna e le sue schede. */
+/**
+ * Sposta una colonna. Stessa idea delle schede: si scrive **una riga**, perche'
+ * la posizione e' un numero con la virgola e le vicine non si toccano.
+ */
+export const spostaColonna = async (
+  boardId: string,
+  columnId: string,
+  posizione: number,
+) => {
+  try {
+    await db.execute(sql`
+      UPDATE "board_column" SET "posizione" = ${posizione}
+      WHERE "id" = ${columnId} AND "boardId" = ${boardId}
+    `);
+    await tocca(boardId);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export const cancellaColonna = async (boardId: string, columnId: string) => {
   try {
     await db.execute(sql`

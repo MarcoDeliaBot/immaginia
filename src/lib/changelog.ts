@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-61",
+    date: "2026-07-30",
+    title: "Le bacheche, finite",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Nelle bacheche adesso aggiungi le schede scegliendo un progetto da un elenco, invece di scrivere il titolo a mano: cosi' la scheda mostra l'anteprima del disegno. I progetti gia' presenti sono spenti, per non metterli due volte.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le colonne si spostano trascinandole e si rinominano cliccando sul titolo. E una scheda si puo' lasciar cadere anche IN MEZZO a due altre, non solo in fondo alla colonna.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-60",
     date: "2026-07-30",
     title: "Le bacheche adesso le crei tu",

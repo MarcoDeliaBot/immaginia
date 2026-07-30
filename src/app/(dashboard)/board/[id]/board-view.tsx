@@ -28,11 +28,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { GripVertical, Loader2, Plus, Trash2, X } from "lucide-react";
+import { GripVertical, Layers, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { draggable, dropTargetForElements, monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
+import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 
 import { inOrdine, posizionePerIndice } from "@/features/board/board-order";
+import { ProjectPicker } from "./project-picker";
 
 interface Colonna {
   id: string;
@@ -57,11 +59,13 @@ interface Bacheca {
 /** Una scheda: si trascina, e mostra il disegno se ne rappresenta uno. */
 const Scheda = ({
   carta,
+  indice,
   colonne,
   onSposta,
   onElimina,
 }: {
   carta: Carta;
+  indice: number;
   colonne: Colonna[];
   onSposta: (cartaId: string, colonnaId: string, indice: number) => void;
   onElimina: (cartaId: string) => void;
@@ -72,13 +76,24 @@ const Scheda = ({
   useEffect(() => {
     const el = nodo.current;
     if (!el) return;
-    return draggable({
-      element: el,
-      getInitialData: () => ({ tipo: "carta", cartaId: carta.id, daColonna: carta.columnId }),
-      onDragStart: () => setPresa(true),
-      onDrop: () => setPresa(false),
-    });
-  }, [carta.id, carta.columnId]);
+    // Una scheda e' due cose insieme: qualcosa che si prende, e un POSTO dove
+    // lasciarne un'altra. Senza la seconda, il trascinamento saprebbe solo
+    // «metti in fondo alla colonna» — cioe' mezza funzione: si potrebbe
+    // cambiare colonna ma non riordinare.
+    return combine(
+      draggable({
+        element: el,
+        getInitialData: () => ({ tipo: "carta", cartaId: carta.id, daColonna: carta.columnId }),
+        onDragStart: () => setPresa(true),
+        onDrop: () => setPresa(false),
+      }),
+      dropTargetForElements({
+        element: el,
+        getData: () => ({ tipo: "posto", colonnaId: carta.columnId, indice }),
+        canDrop: ({ source }) => source.data.tipo === "carta",
+      }),
+    );
+  }, [carta.id, carta.columnId, indice]);
 
   const altre = colonne.filter((c) => c.id !== carta.columnId);
 
@@ -200,6 +215,38 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
     [boardId, dati],
   );
 
+  /** La colonna trascinata prende il posto di quella su cui la lasci. */
+  const spostaColonna = useCallback(
+    async (daId: string, suId: string) => {
+      const prima = dati;
+      if (!prima) return;
+      const ordinate = inOrdine(prima.colonne);
+      const indiceBersaglio = ordinate.findIndex((c) => c.id === suId);
+      if (indiceBersaglio < 0) return;
+      const posizione = posizionePerIndice(
+        ordinate.filter((c) => c.id !== daId),
+        indiceBersaglio,
+      );
+
+      setDati({
+        ...prima,
+        colonne: prima.colonne.map((c) => (c.id === daId ? { ...c, posizione } : c)),
+      });
+
+      const r = await fetch(`/api/boards/${boardId}/colonne/${daId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ posizione }),
+      }).catch(() => null);
+
+      if (!r?.ok) {
+        setDati(prima);
+        toast.error("Non è stato possibile spostare la colonna. È tornata dov'era.");
+      }
+    },
+    [boardId, dati],
+  );
+
   // ── IL PONTE FRA LA LIBRERIA E LO STATO ──
   // `monitorForElements` ascolta TUTTI i rilasci della pagina in un punto solo:
   // meglio di un gestore per colonna, che moltiplicherebbe gli ascoltatori e
@@ -209,13 +256,70 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
       onDrop: ({ source, location }) => {
         const bersaglio = location.current.dropTargets[0];
         if (!bersaglio) return;
+
+        // Si trascina una COLONNA: la si lascia al posto di un'altra.
+        if (source.data.tipo === "colonna") {
+          const daId = source.data.colonnaSorgente as string | undefined;
+          const suId = bersaglio.data.colonnaId as string | undefined;
+          if (daId && suId && daId !== suId) void spostaColonna(daId, suId);
+          return;
+        }
+
         const cartaId = source.data.cartaId as string | undefined;
         const colonnaId = bersaglio.data.colonnaId as string | undefined;
         if (!cartaId || !colonnaId) return;
-        void sposta(cartaId, colonnaId, 9999);
+        // Lasciata SOPRA una scheda prende il suo posto; lasciata nel vuoto
+        // della colonna va in fondo.
+        const indice =
+          bersaglio.data.tipo === "posto"
+            ? (bersaglio.data.indice as number)
+            : 9999;
+        void sposta(cartaId, colonnaId, indice);
       },
     });
-  }, [sposta]);
+  }, [sposta, spostaColonna]);
+
+  /** Rinomina dal titolo, in un colpo solo. */
+  const rinominaColonna = useCallback(
+    async (colonnaId: string, nome: string) => {
+      const pulito = nome.trim();
+      const prima = dati;
+      if (!prima || !pulito) return;
+      setDati({
+        ...prima,
+        colonne: prima.colonne.map((c) => (c.id === colonnaId ? { ...c, nome: pulito } : c)),
+      });
+      const r = await fetch(`/api/boards/${boardId}/colonne/${colonnaId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome: pulito }),
+      }).catch(() => null);
+      if (!r?.ok) {
+        setDati(prima);
+        toast.error("Il nome non è stato salvato.");
+      }
+    },
+    [boardId, dati],
+  );
+
+  /** Aggiunge un progetto esistente: e' il modo naturale di riempire una bacheca. */
+  const aggiungiProgetto = async (
+    colonnaId: string,
+    progetto: { id: string; name: string },
+  ) => {
+    const dentro = (dati?.carte ?? []).filter((c) => c.columnId === colonnaId);
+    await fetch(`/api/boards/${boardId}/carte`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        columnId: colonnaId,
+        projectId: progetto.id,
+        titolo: progetto.name,
+        posizione: posizionePerIndice(dentro, dentro.length),
+      }),
+    });
+    await ricarica();
+  };
 
   const aggiungiColonna = async () => {
     const nome = nuovaColonna.trim();
@@ -303,10 +407,13 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             colonna={colonna}
             colonne={dati.colonne}
             carte={inOrdine(dati.carte.filter((c) => c.columnId === colonna.id))}
+            progettiDentro={dati.carte.map((c) => c.projectId).filter(Boolean) as string[]}
             testoNuova={nuovaCarta[colonna.id] ?? ""}
             onTesto={(v) => setNuovaCarta((s) => ({ ...s, [colonna.id]: v }))}
             onAggiungi={() => void aggiungiCarta(colonna.id)}
             onElimina={() => void eliminaColonna(colonna.id, colonna.nome)}
+            onRinomina={(nome) => void rinominaColonna(colonna.id, nome)}
+            onProgetto={(pr) => void aggiungiProgetto(colonna.id, pr)}
             onSpostaCarta={(id, col, i) => void sposta(id, col, i)}
             onEliminaCarta={(id) => void eliminaCarta(id)}
           />
@@ -344,37 +451,66 @@ const ColonnaVista = ({
   colonna,
   colonne,
   carte,
+  progettiDentro,
   testoNuova,
   onTesto,
   onAggiungi,
   onElimina,
+  onRinomina,
+  onProgetto,
   onSpostaCarta,
   onEliminaCarta,
 }: {
   colonna: Colonna;
   colonne: Colonna[];
   carte: Carta[];
+  progettiDentro: string[];
   testoNuova: string;
   onTesto: (v: string) => void;
   onAggiungi: () => void;
   onElimina: () => void;
+  onRinomina: (nome: string) => void;
+  onProgetto: (progetto: { id: string; name: string }) => void;
   onSpostaCarta: (id: string, col: string, i: number) => void;
   onEliminaCarta: (id: string) => void;
 }) => {
   const nodo = useRef<HTMLDivElement>(null);
+  const maniglia = useRef<HTMLButtonElement>(null);
   const [sopra, setSopra] = useState(false);
+  const [rinominando, setRinominando] = useState(false);
+  const [bozzaNome, setBozzaNome] = useState(colonna.nome);
+  const [picker, setPicker] = useState(false);
 
   useEffect(() => {
     const el = nodo.current;
     if (!el) return;
     return dropTargetForElements({
       element: el,
-      getData: () => ({ colonnaId: colonna.id }),
+      getData: () => ({ tipo: "colonna", colonnaId: colonna.id }),
       onDragEnter: () => setSopra(true),
       onDragLeave: () => setSopra(false),
       onDrop: () => setSopra(false),
     });
   }, [colonna.id]);
+
+  // ── LA COLONNA SI PRENDE DALLA MANIGLIA, NON DA TUTTA LA TESTATA ──
+  // Se fosse trascinabile l'intestazione intera, ogni clic per rinominarla
+  // rischierebbe di diventare un trascinamento accidentale: due gesti diversi
+  // sullo stesso pixel. La maniglia separa l'intenzione.
+  useEffect(() => {
+    const el = maniglia.current;
+    if (!el) return;
+    return draggable({
+      element: el,
+      getInitialData: () => ({ tipo: "colonna", colonnaSorgente: colonna.id }),
+    });
+  }, [colonna.id]);
+
+  const salvaNome = () => {
+    setRinominando(false);
+    if (bozzaNome.trim() && bozzaNome.trim() !== colonna.nome) onRinomina(bozzaNome);
+    else setBozzaNome(colonna.nome);
+  };
 
   return (
     <div
@@ -386,7 +522,53 @@ const ColonnaVista = ({
       }`}
     >
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="truncate text-[15px] font-bold text-slate-900">{colonna.nome}</p>
+        <button
+          ref={maniglia}
+          type="button"
+          data-testid={`colonna-maniglia-${colonna.id}`}
+          aria-label={`Sposta la colonna «${colonna.nome}»`}
+          className="shrink-0 cursor-grab rounded p-0.5 text-slate-300 transition hover:text-slate-500"
+        >
+          <GripVertical className="size-4" />
+        </button>
+
+        {rinominando ? (
+          <input
+            autoFocus
+            data-testid={`colonna-nome-${colonna.id}`}
+            value={bozzaNome}
+            maxLength={40}
+            onChange={(e) => setBozzaNome(e.target.value)}
+            onBlur={salvaNome}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") salvaNome();
+              // Con Escape si annulla: rinominare per sbaglio una colonna piena
+              // di schede e non poter tornare indietro sarebbe irritante.
+              if (e.key === "Escape") {
+                setBozzaNome(colonna.nome);
+                setRinominando(false);
+              }
+            }}
+            className="min-w-0 flex-1 rounded border px-2 py-0.5 text-[15px] font-bold outline-none focus:border-primary"
+          />
+        ) : (
+          <button
+            type="button"
+            data-testid={`colonna-rinomina-${colonna.id}`}
+            onClick={() => {
+              setBozzaNome(colonna.nome);
+              setRinominando(true);
+            }}
+            title="Rinomina la colonna"
+            className="group/nome flex min-w-0 flex-1 items-center gap-1.5 rounded px-1 py-0.5 text-left transition hover:bg-white"
+          >
+            <span className="truncate text-[15px] font-bold text-slate-900">
+              {colonna.nome}
+            </span>
+            <Pencil className="size-3 shrink-0 text-slate-300 opacity-0 transition group-hover/nome:opacity-100" />
+          </button>
+        )}
+
         <div className="flex shrink-0 items-center gap-1">
           <span
             data-testid={`colonna-${colonna.id}-conta`}
@@ -407,16 +589,37 @@ const ColonnaVista = ({
       </div>
 
       <div className="flex min-h-[60px] flex-col gap-2">
-        {carte.map((carta) => (
+        {carte.map((carta, i) => (
           <Scheda
             key={carta.id}
             carta={carta}
+            indice={i}
             colonne={colonne}
             onSposta={onSpostaCarta}
             onElimina={onEliminaCarta}
           />
         ))}
       </div>
+
+      <button
+        type="button"
+        data-testid={`carta-da-progetto-${colonna.id}`}
+        onClick={() => setPicker((v) => !v)}
+        className="mt-2 flex h-9 w-full items-center justify-center gap-1.5 rounded-lg bg-white/70 text-[13.5px] font-semibold text-slate-600 transition hover:bg-white"
+      >
+        <Layers className="size-3.5" /> Aggiungi un progetto
+      </button>
+
+      {picker && (
+        <ProjectPicker
+          giaDentro={progettiDentro}
+          onChiudi={() => setPicker(false)}
+          onScegli={(pr) => {
+            setPicker(false);
+            onProgetto(pr);
+          }}
+        />
+      )}
 
       <input
         data-testid={`carta-nuova-${colonna.id}`}

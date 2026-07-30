@@ -1711,6 +1711,31 @@ check(
   "le bacheche hanno la prova in browser e la migrazione dichiarata",
 );
 
+// ── Release 61 (30/7) — la bacheca completata ───────────────────────────────
+// Una scheda si aggiunge SCEGLIENDO UN PROGETTO, che e' il modo naturale di
+// riempire una bacheca: senza, le copertine non hanno niente da mostrare.
+const vistaB = read("src/app/(dashboard)/board/[id]/board-view.tsx");
+check(
+  read("src/app/(dashboard)/board/[id]/project-picker.tsx").includes("giaDentro") &&
+    vistaB.includes("aggiungiProgetto"),
+  "una scheda si aggiunge scegliendo un progetto, e i doppioni sono spenti",
+);
+// LE COLONNE SI SPOSTANO E SI RINOMINANO. La maniglia e' separata dal titolo
+// apposta: due gesti diversi sullo stesso pixel si annullano a vicenda.
+check(
+  vistaB.includes('colonnaSorgente: colonna.id') &&
+    vistaB.includes("colonna-maniglia-") &&
+    vistaB.includes("colonna-rinomina-"),
+  "le colonne si trascinano dalla maniglia e si rinominano dal titolo",
+);
+// La scheda e' anche un BERSAGLIO: senza, il trascinamento saprebbe solo
+// «metti in fondo» — cioe' cambiare colonna ma non riordinare.
+check(
+  /getData: \(\) => \(\{ tipo: "posto"/.test(vistaB) &&
+    read("src/lib/server/boards.ts").includes("spostaColonna"),
+  "una scheda si lascia cadere FRA due schede, e il server sa spostare le colonne",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

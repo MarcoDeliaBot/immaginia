@@ -30,6 +30,7 @@ import {
   nomeValido,
   rinominaBacheca,
   rinominaColonna,
+  spostaColonna,
   spostaCarta,
 } from "@/lib/server/boards";
 
@@ -109,14 +110,36 @@ const app = new Hono()
   .patch(
     "/:id/colonne/:colonna",
     verifyAuth(),
-    zValidator("json", z.object({ nome: z.string() })),
+    // Una sola rotta per le due cose che si fanno a una colonna: rinominarla e
+    // spostarla. Entrambe facoltative, cosi' il client manda solo cio' che
+    // cambia — e non c'e' modo di rinominare per sbaglio spostando.
+    zValidator(
+      "json",
+      z.object({ nome: z.string().optional(), posizione: z.number().optional() }),
+    ),
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
       if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
-      const nome = nomeValido(c.req.valid("json").nome, 40);
-      if (!nome) return c.json({ error: "nome-mancante" }, 400);
-      await rinominaColonna(id, c.req.param("colonna"), nome);
+      const corpo = c.req.valid("json");
+      const colonna = c.req.param("colonna");
+
+      if (corpo.nome !== undefined) {
+        const nome = nomeValido(corpo.nome, 40);
+        if (!nome) return c.json({ error: "nome-mancante" }, 400);
+        await rinominaColonna(id, colonna, nome);
+      }
+      if (corpo.posizione !== undefined) {
+        // Arriva dal browser: se non e' un numero vero la colonna finirebbe in
+        // un ordine indefinito, che e' peggio di un rifiuto.
+        if (!Number.isFinite(corpo.posizione)) {
+          return c.json({ error: "posizione-non-valida" }, 400);
+        }
+        await spostaColonna(id, colonna, corpo.posizione);
+      }
+      if (corpo.nome === undefined && corpo.posizione === undefined) {
+        return c.json({ error: "niente-da-cambiare" }, 400);
+      }
       return c.json({ ok: true });
     },
   )

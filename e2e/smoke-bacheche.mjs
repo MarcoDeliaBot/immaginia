@@ -51,14 +51,36 @@ const CARTE = [
 ];
 
 let spostamento = null;
+let colonnaMossa = null;
+let colonnaRinominata = null;
+let cartaCreata = null;
 
 await pg.route("**/api/auth/session**", json({
   user: { id: "u1", name: "Marco", email: "marco.delia@gmail.com" },
   expires: "2027-01-01T00:00:00Z",
 }));
+// I progetti fra cui scegliere: e' l'elenco che il selettore mostra.
+await pg.route("**/api/projects?**", json({
+  data: [
+    { id: "p1", name: "Locandina concerto", width: 900, height: 1200 },
+    { id: "p7", name: "Menu del ristorante", width: 794, height: 1123 },
+  ],
+  nextPage: null,
+}));
 await pg.route("**/api/boards**", (r) => {
   const url = r.request().url();
   const metodo = r.request().method();
+  if (metodo === "POST" && url.includes("/carte")) {
+    cartaCreata = r.request().postDataJSON() ?? null;
+    return json({ ok: true, id: "c-nuova" })(r);
+  }
+  if (metodo === "PATCH" && url.includes("/colonne/")) {
+    const corpo = r.request().postDataJSON() ?? {};
+    const quale = url.split("/colonne/")[1];
+    if (corpo.nome !== undefined) colonnaRinominata = { quale, nome: corpo.nome };
+    if (corpo.posizione !== undefined) colonnaMossa = { quale, posizione: corpo.posizione };
+    return json({ ok: true })(r);
+  }
   if (metodo === "PATCH" && url.includes("/carte/")) {
     const corpo = r.request().postDataJSON() ?? {};
     spostamento = { carta: url.split("/carte/")[1], ...corpo };
@@ -156,6 +178,69 @@ try {
   check(
     Boolean(await pg.$('[data-testid="carta-nuova-col-a"]')),
     "e schede, con un nome scritto da te",
+  );
+
+  // ══ PUNTO 1 — SI AGGIUNGE UN PROGETTO, NON SOLO UN APPUNTO ════════════════
+  await pg.click('[data-testid="carta-da-progetto-col-a"]');
+  await pg.waitForSelector('[data-testid="picker-progetti"]', { timeout: 10_000 });
+  check(true, "dalla colonna si apre l'elenco dei progetti");
+
+  // Quello gia' nella bacheca non si puo' riaggiungere: un duplicato non da'
+  // errore, da' due schede identiche — cioe' qualcosa che sembra un difetto.
+  const gia = await pg.getAttribute('[data-testid="picker-progetto-p1"]', "disabled");
+  check(gia !== null, "il progetto gia' presente e' spento, non si aggiunge due volte");
+
+  // E la ricerca serve: con cinquanta progetti scorrere non e' un'opzione.
+  await pg.fill('[data-testid="picker-cerca"]', "menu");
+  await pg.waitForTimeout(250);
+  const rimasti = await pg.evaluate(
+    () => document.querySelectorAll('[data-testid^="picker-progetto-"]').length,
+  );
+  check(rimasti === 1, `cercando si restringe l'elenco (${rimasti} su 2)`);
+
+  await pg.click('[data-testid="picker-progetto-p7"]');
+  await pg.waitForTimeout(700);
+  check(
+    cartaCreata?.projectId === "p7" && cartaCreata?.columnId === "col-a",
+    `e sceglierlo crea la scheda con dentro il PROGETTO (${cartaCreata?.projectId})`,
+  );
+  check(
+    Number.isFinite(cartaCreata?.posizione),
+    `con una posizione calcolata (${cartaCreata?.posizione})`,
+  );
+
+  // ══ PUNTO 2 — LA COLONNA SI RINOMINA DAL TITOLO ═══════════════════════════
+  await pg.click('[data-testid="colonna-rinomina-col-a"]');
+  await pg.waitForSelector('[data-testid="colonna-nome-col-a"]', { timeout: 10_000 });
+  await pg.fill('[data-testid="colonna-nome-col-a"]', "Da rivedere");
+  await pg.press('[data-testid="colonna-nome-col-a"]', "Enter");
+  await pg.waitForTimeout(600);
+  check(
+    colonnaRinominata?.quale === "col-a" && colonnaRinominata?.nome === "Da rivedere",
+    `la colonna si rinomina dal titolo (${colonnaRinominata?.nome})`,
+  );
+  // E il nome nuovo si vede SUBITO, senza ricaricare: e' la differenza fra
+  // «salvato» e «salvato e me ne accorgo».
+  const titoloOra = await pg.textContent('[data-testid="colonna-rinomina-col-a"]');
+  check(
+    (titoloOra ?? "").includes("Da rivedere"),
+    `e il nome nuovo si vede subito (${(titoloOra ?? "").trim()})`,
+  );
+
+  // ══ PUNTO 2 — LA COLONNA SI PRENDE PER LA MANIGLIA ════════════════════════
+  const maniglia = await pg.evaluate(
+    () => document.querySelector('[data-testid="colonna-maniglia-col-a"]')?.getAttribute("draggable"),
+  );
+  check(maniglia === "true", `la colonna e' agganciata al trascinamento (${maniglia})`);
+  // La maniglia e' separata dal titolo apposta: se fosse trascinabile tutta
+  // l'intestazione, ogni clic per rinominare rischierebbe di diventare un
+  // trascinamento.
+  const titoloTrascinabile = await pg.evaluate(
+    () => document.querySelector('[data-testid="colonna-rinomina-col-a"]')?.getAttribute("draggable"),
+  );
+  check(
+    titoloTrascinabile !== "true",
+    "e il titolo NO: due gesti diversi non stanno sullo stesso pixel",
   );
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
