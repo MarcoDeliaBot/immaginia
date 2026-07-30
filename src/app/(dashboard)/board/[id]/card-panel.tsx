@@ -21,7 +21,7 @@
 // il server rifiuta si **ricarica** la bacheca invece di lasciare la bugia a
 // schermo: uno stato locale che diverge dal database è peggio di un ritardo.
 // ─────────────────────────────────────────────────────────────────────────────
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, MessageSquare, Tag, Trash2, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -76,6 +76,7 @@ interface Props {
 const api = (boardId: string, coda: string) => `/api/boards/${boardId}${coda}`;
 
 export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }: Props) => {
+  const cartaId = carta.id;
   const [titolo, setTitolo] = useState(carta.titolo);
   const [descrizione, setDescrizione] = useState(carta.descrizione);
   const [completata, setCompletata] = useState(carta.completata);
@@ -102,20 +103,25 @@ export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }:
     return () => window.removeEventListener("keydown", tasto);
   }, []);
 
-  const carica = async () => {
+  // `useCallback` non e' un vezzo: senza, `carica` sarebbe una funzione nuova a
+  // ogni render, l'effetto ripartirebbe sempre, e l'unico modo di fermarlo
+  // sarebbe zittire il controllo delle dipendenze. Il budget di qualita' del
+  // progetto conta le soppressioni ESLint e le blocca — «una funzione nuova non
+  // alza il limite, paga il suo posto». Legata a `boardId` e alla scheda, il
+  // riferimento e' stabile e non c'e' niente da sopprimere.
+  const carica = useCallback(async () => {
     try {
-      const r = await fetch(api(boardId, `/carte/${carta.id}/dettaglio`));
+      const r = await fetch(api(boardId, `/carte/${cartaId}/dettaglio`));
       if (!r.ok) return;
       const corpo = await r.json();
       setVoci(corpo?.data?.voci ?? []);
       setCommenti(corpo?.data?.commenti ?? []);
     } catch {}
-  };
+  }, [boardId, cartaId]);
+
   useEffect(() => {
     void carica();
-    // Si ricarica quando cambia la SCHEDA, non a ogni render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [carta.id]);
+  }, [carica]);
 
   /** Scrive un pezzo di corpo. Se il server rifiuta, la bacheca si ricarica. */
   const salva = async (patch: Record<string, unknown>) => {
