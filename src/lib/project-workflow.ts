@@ -15,6 +15,12 @@ export const PROJECT_STAGES = [
   "lavorazione",
   "revisione",
   "approvato",
+  // ── «PUBBLICATO» (30/7, richiesta di Marco) ──
+  // «Approvato» dice che il lavoro va bene; NON dice che e' uscito. Fra le due
+  // cose passano giorni, ed e' esattamente li' che un lavoro finito si perde:
+  // approvato il lunedi', nessuno sa se il venerdi' e' andato online. Sono due
+  // domande diverse e meritano due colonne.
+  "pubblicato",
 ] as const;
 
 export type ProjectStage = (typeof PROJECT_STAGES)[number];
@@ -24,6 +30,7 @@ export const STAGE_LABELS: Record<ProjectStage, string> = {
   lavorazione: "In lavorazione",
   revisione: "In revisione",
   approvato: "Approvato",
+  pubblicato: "Pubblicato",
 };
 
 export const isProjectStage = (value: unknown): value is ProjectStage =>
@@ -74,13 +81,20 @@ export const can = (role: ProjectRole | null, action: ProjectAction): boolean =>
  * · da `bozza` non si salta in `approvato` — se si potesse, la revisione
  *   sarebbe facoltativa e quindi inutile;
  * · da `approvato` si torna indietro solo in `lavorazione`: riaprire un
- *   lavoro approvato significa rimetterci le mani, non rimetterlo in coda.
+ *   lavoro approvato significa rimetterci le mani, non rimetterlo in coda;
+ * · in `pubblicato` si entra SOLO da `approvato` (30/7): pubblicare qualcosa
+ *   che nessuno ha approvato e' esattamente il difetto che questo flusso
+ *   esiste per impedire, e permetterlo renderebbe facoltativa l'approvazione
+ *   come saltare la revisione renderebbe facoltativa la revisione;
+ * · da `pubblicato` si torna in `lavorazione`: ritirare una cosa pubblicata
+ *   vuol dire rimetterci le mani, non rimetterla in coda di approvazione.
  */
 const TRANSITIONS: Record<ProjectStage, ProjectStage[]> = {
   bozza: ["lavorazione"],
   lavorazione: ["bozza", "revisione"],
   revisione: ["lavorazione", "approvato"],
-  approvato: ["lavorazione"],
+  approvato: ["lavorazione", "pubblicato"],
+  pubblicato: ["lavorazione"],
 };
 
 /** L'azione necessaria per compiere un dato passaggio. */
@@ -89,7 +103,12 @@ export const actionForTransition = (
   to: ProjectStage,
 ): ProjectAction =>
   // Entrare in "approvato" o uscirne è approvazione; tutto il resto è lavoro.
-  to === "approvato" || from === "approvato" ? "approve" : "submit";
+  // Anche PUBBLICARE pretende `approve`: mettere una cosa davanti ai clienti
+  // e' l'atto piu' irreversibile del flusso, e non puo' pesare meno che dire
+  // «va bene». Chi puo' approvare puo' pubblicare; chi esegue, no.
+  to === "approvato" || from === "approvato" || to === "pubblicato" || from === "pubblicato"
+    ? "approve"
+    : "submit";
 
 export interface TransitionCheck {
   allowed: boolean;

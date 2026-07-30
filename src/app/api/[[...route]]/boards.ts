@@ -29,6 +29,7 @@ import {
   scriviEtichette,
   testoValido,
 } from "@/features/board/board-card";
+import { costruisciIcs } from "@/features/board/board-ics";
 import { sendCardEmail } from "@/lib/send-email";
 import {
   cartaDaAvvisare,
@@ -512,6 +513,45 @@ const app = new Hono()
       return c.json({ ok: true, mandate });
     },
   )
+  // ── LE SCADENZE NEL CALENDARIO (30/7, punto 1) ────────────────────────────
+  // Un file `.ics`: lo aprono Google Calendar, Apple Calendar e Outlook senza
+  // chiedere niente a nessuno. Collegarsi a Google vorrebbe dire OAuth e i
+  // permessi di scrittura sul calendario di qualcun altro — una superficie di
+  // fiducia enorme per una funzione che serve a ricordarsi una data.
+  .get("/:id/calendario.ics", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "lettore"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    const dati = await bacheca(me, id);
+    if (!dati) return c.json({ error: "non-trovata" }, 404);
+    const base = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com";
+    const ics = costruisciIcs(
+      dati.carte
+        .filter((x) => x.scadenza)
+        .map((x) => ({
+          id: x.id,
+          titolo: x.titolo,
+          giorno: String(x.scadenza).slice(0, 10),
+          bacheca: dati.nome,
+          descrizione: x.descrizione,
+          completata: x.completata,
+          link: `${base}/board/${id}`,
+        })),
+      Date.now(),
+      `Immaginia — ${dati.nome}`,
+    );
+    return new Response(ics, {
+      headers: {
+        "Content-Type": "text/calendar; charset=utf-8",
+        // `attachment` e non `inline`: aperto nel browser sarebbe un muro di
+        // testo, scaricato lo prende il programma di calendario.
+        "Content-Disposition": `attachment; filename="immaginia-${id}.ics"`,
+        "Cache-Control": "private, no-store",
+      },
+    });
+  })
   .delete("/:id/carte/:carta", verifyAuth(), async (c) => {
     const me = chi(c);
     const id = c.req.param("id");

@@ -2006,6 +2006,8 @@ export const en = {
   "billing.late.action": "Update payment method",
   "ai.deck.brand": "Deck built with your brand: {n} changes",
   "video.speed": "Speed",
+  "board.stagePubblicato": "Published",
+  "premi.title": "Rewards",
 } as const;
 
 export type TranslationKey = keyof typeof en;

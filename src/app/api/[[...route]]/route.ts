@@ -16,6 +16,7 @@ import activity from "./activity";
 import admin from "./admin";
 import blogAdmin from "./blog-admin";
 import boards from "./boards";
+import premi from "./premi";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -72,6 +73,7 @@ const routes = app
   // Le bacheche personali (30/7). Modulo a parte da `team.ts`: quello parla del
   // flusso di revisione, questo di bacheche che crei tu.
   .route("/boards", boards)
+  .route("/premi", premi)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)

@@ -42,6 +42,15 @@ import {
   sfondoPerId,
   statoScadenza,
 } from "@/features/board/board-card";
+import {
+  FILTRO_VUOTO,
+  commutaVoce,
+  filtroSpento,
+  passaFiltro,
+  quanteNascoste,
+  type FiltroBacheca,
+} from "@/features/board/board-filtri";
+import { ETICHETTE } from "@/features/board/board-card";
 import { inOrdine, posizionePerIndice } from "@/features/board/board-order";
 import { CardPanel } from "./card-panel";
 import { ProjectPicker } from "./project-picker";
@@ -300,6 +309,12 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
   // farebbe un HTML diverso fra server e browser — il #418, pagato tre volte.
   const [adesso, setAdesso] = useState<number | null>(null);
   useEffect(() => setAdesso(Date.now()), []);
+
+  // ── I FILTRI (30/7, punto 4) ──
+  // NON si salvano. Un filtro che sopravvive alla chiusura fa riaprire la
+  // bacheca il giorno dopo con tre schede su venti, e pensare che le altre
+  // siano sparite. Vive finche' sei li', e la barra dice quante ne nasconde.
+  const [filtro, setFiltro] = useState<FiltroBacheca>(FILTRO_VUOTO);
 
   const ricarica = useCallback(async () => {
     try {
@@ -589,13 +604,125 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
         </div>
       </div>
 
+      {/* ── LA BARRA DEI FILTRI ── */}
+      <div
+        data-testid="board-filtri"
+        className="flex flex-wrap items-center gap-2 rounded-xl bg-white/80 p-2.5 backdrop-blur"
+      >
+        <input
+          data-testid="filtro-testo"
+          value={filtro.testo}
+          onChange={(e) => setFiltro((f) => ({ ...f, testo: e.target.value }))}
+          placeholder="Cerca nelle schede…"
+          className="h-9 min-w-[10rem] flex-1 rounded-lg border px-3 text-[14px] outline-none focus:border-primary"
+        />
+        <div className="flex flex-wrap gap-1" data-testid="filtro-etichette">
+          {ETICHETTE.map((e) => {
+            const attiva = filtro.etichette.includes(e.id);
+            return (
+              <button
+                key={e.id}
+                type="button"
+                data-testid={`filtro-etichetta-${e.id}`}
+                aria-pressed={attiva}
+                title={e.nome}
+                onClick={() =>
+                  setFiltro((f) => ({ ...f, etichette: commutaVoce(f.etichette, e.id) }))
+                }
+                className={`size-7 rounded-lg border-2 transition ${
+                  attiva ? "border-slate-900" : "border-transparent opacity-50 hover:opacity-100"
+                }`}
+                style={{ background: e.bg }}
+              />
+            );
+          })}
+        </div>
+        {(dati.membri ?? []).length > 0 && (
+          <div className="flex flex-wrap gap-1" data-testid="filtro-persone">
+            {(dati.membri ?? []).map((m) => {
+              const attivo = filtro.persone.includes(m.userId);
+              return (
+                <button
+                  key={m.userId}
+                  type="button"
+                  data-testid={`filtro-persona-${m.userId}`}
+                  aria-pressed={attivo}
+                  title={m.nome || m.email || "Senza nome"}
+                  onClick={() =>
+                    setFiltro((f) => ({ ...f, persone: commutaVoce(f.persone, m.userId) }))
+                  }
+                  className={`grid size-7 place-items-center rounded-full text-[10.5px] font-bold text-white transition ${
+                    attivo ? "bg-violet-600 ring-2 ring-slate-900" : "bg-violet-400 hover:bg-violet-600"
+                  }`}
+                >
+                  {iniziali(m.nome ?? "", m.email ?? "")}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        <button
+          type="button"
+          data-testid="filtro-scadenza"
+          aria-pressed={filtro.soloScadenza}
+          onClick={() => setFiltro((f) => ({ ...f, soloScadenza: !f.soloScadenza }))}
+          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
+            filtro.soloScadenza ? "border-primary bg-primary text-white" : "text-slate-600"
+          }`}
+        >
+          In scadenza
+        </button>
+        <button
+          type="button"
+          data-testid="filtro-fatte"
+          aria-pressed={filtro.nascondiFatte}
+          onClick={() => setFiltro((f) => ({ ...f, nascondiFatte: !f.nascondiFatte }))}
+          className={`rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold transition ${
+            filtro.nascondiFatte ? "border-primary bg-primary text-white" : "text-slate-600"
+          }`}
+        >
+          Nascondi fatte
+        </button>
+        <a
+          href={`/api/boards/${boardId}/calendario.ics`}
+          data-testid="board-calendario"
+          className="rounded-lg border px-2.5 py-1.5 text-[13.5px] font-semibold text-slate-600 transition hover:border-primary/50"
+        >
+          Calendario
+        </a>
+        {!filtroSpento(filtro) && (
+          <>
+            {/* Il numero si vede SEMPRE: e' cio' che impedisce di dimenticarsi
+                il filtro acceso e concludere che il lavoro e' sparito. */}
+            <span
+              data-testid="filtro-nascoste"
+              className="rounded-lg bg-amber-100 px-2.5 py-1.5 text-[13.5px] font-semibold text-amber-800"
+            >
+              {quanteNascoste(dati.carte, filtro, adesso ?? 0)} nascoste
+            </span>
+            <button
+              type="button"
+              data-testid="filtro-azzera"
+              onClick={() => setFiltro(FILTRO_VUOTO)}
+              className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-semibold text-primary"
+            >
+              Togli i filtri
+            </button>
+          </>
+        )}
+      </div>
+
       <div className="flex items-start gap-4 overflow-x-auto pb-4">
         {inOrdine(dati.colonne).map((colonna) => (
           <ColonnaVista
             key={colonna.id}
             colonna={colonna}
             colonne={dati.colonne}
-            carte={inOrdine(dati.carte.filter((c) => c.columnId === colonna.id))}
+            carte={inOrdine(
+              dati.carte.filter(
+                (c) => c.columnId === colonna.id && passaFiltro(c, filtro, adesso ?? 0),
+              ),
+            )}
             progettiDentro={dati.carte.map((c) => c.projectId).filter(Boolean) as string[]}
             testoNuova={nuovaCarta[colonna.id] ?? ""}
             onTesto={(v) => setNuovaCarta((s) => ({ ...s, [colonna.id]: v }))}

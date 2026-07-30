@@ -2004,4 +2004,6 @@ export const fr: Record<TranslationKey, string> = {
   "billing.late.action": "Mettre à jour le paiement",
   "ai.deck.brand": "Présentation à ta marque : {n} modifications",
   "video.speed": "Vitesse",
+  "board.stagePubblicato": "Publié",
+  "premi.title": "Récompenses",
 };

@@ -53,7 +53,36 @@ describe("ruoli di progetto", () => {
     assert.equal(isProjectRole("owner"), true);
     assert.equal(isProjectRole("admin"), false);
     assert.equal(isProjectStage("revisione"), true);
-    assert.equal(isProjectStage("pubblicato"), false);
+    // «pubblicato» e' diventato uno stato VERO il 30/7: qui serviva un esempio
+    // di stato inesistente, e questo non lo e' piu'.
+    assert.equal(isProjectStage("pubblicato"), true);
+    assert.equal(isProjectStage("archiviato"), false);
+  });
+});
+
+describe("pubblicato (30/7)", () => {
+  it("SI PUBBLICA SOLO CIO' CHE E' STATO APPROVATO", () => {
+    // Pubblicare qualcosa che nessuno ha approvato e' esattamente il difetto
+    // che questo flusso esiste per impedire.
+    assert.equal(canMoveStage({ from: "revisione", to: "pubblicato", role: "owner" }).allowed, false);
+    assert.equal(canMoveStage({ from: "bozza", to: "pubblicato", role: "owner" }).allowed, false);
+    assert.equal(canMoveStage({ from: "approvato", to: "pubblicato", role: "owner" }).allowed, true);
+  });
+
+  it("pubblicare pretende `approve`, non `submit`", () => {
+    // Mettere una cosa davanti ai clienti e' l'atto piu' irreversibile del
+    // flusso: non puo' pesare meno che dire «va bene».
+    assert.equal(actionForTransition("approvato", "pubblicato"), "approve");
+    assert.equal(actionForTransition("pubblicato", "lavorazione"), "approve");
+    assert.equal(
+      canMoveStage({ from: "approvato", to: "pubblicato", role: "editor" }).allowed,
+      false,
+    );
+  });
+
+  it("da pubblicato si torna a lavorazione, non in coda di approvazione", () => {
+    assert.equal(canMoveStage({ from: "pubblicato", to: "lavorazione", role: "owner" }).allowed, true);
+    assert.equal(canMoveStage({ from: "pubblicato", to: "revisione", role: "owner" }).allowed, false);
   });
 });
 

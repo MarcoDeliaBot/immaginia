@@ -2007,4 +2007,6 @@ export const es: Record<TranslationKey, string> = {
   "billing.late.action": "Actualizar método de pago",
   "ai.deck.brand": "Presentación con tu marca: {n} cambios",
   "video.speed": "Velocidad",
+  "board.stagePubblicato": "Publicado",
+  "premi.title": "Premios",
 };

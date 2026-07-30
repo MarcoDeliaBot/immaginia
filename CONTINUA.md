@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-65). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-66). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,43 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-66: calendario, «Pubblicato», filtri, premi
+
+**Marco: «fai i punti 1, 2, 4 e 5».**
+
+**1 · CALENDARIO (.ics).** Non un'integrazione: collegarsi a Google vorrebbe
+dire OAuth e i permessi di SCRITTURA sul calendario di qualcun altro. Tre regole
+del formato si sbagliano in silenzio: righe oltre 75 OTTETTI da spezzare («à» ne
+occupa due, un file italiano sfora sembrando corto), virgole da proteggere, a
+capo che diventano `\n`. `DTEND` e' ESCLUSIVA, e l'UID deve restare STABILE o
+chi si abbona vede l'evento cancellato e ricreato ogni ora. Le completate non
+entrano. DETTO SUBITO: oggi si SCARICA; l'abbonamento webcal richiede un token
+firmato, il formato e' gia' pronto.
+
+**2 · «PUBBLICATO».** «Approvato» dice che va bene, non che e' USCITO: fra le due
+cose passano giorni ed e' li' che un lavoro finito si perde. Si pubblica SOLO
+cio' che e' approvato, e pubblicare pretende `approve`: e' l'atto piu'
+irreversibile del flusso.
+
+**4 · FILTRI.** Testo (anche nella descrizione), etichette, persone, in scadenza,
+nascondi fatte. Etichette in OR, criteri diversi in AND — in AND anche le
+etichette darebbero quasi sempre zero. Le colonne restano TUTTE. Il filtro NON
+si salva: sopravvivendo alla chiusura farebbe riaprire la bacheca con tre schede
+su venti e pensare che le altre siano sparite. Il numero nascoste si vede
+sempre.
+
+**5 · PREMI (v31).** Porta un amico: un mese per amico che PAGA, tetto dodici.
+Il premio scatta al PAGAMENTO — premiare le iscrizioni e' un invito a creare
+account finti. Tre rifiuti: non ci si invita da soli, un codice per persona, chi
+ha gia' un abbonamento non e' un invito. Beta tester, scala decisa da Marco: 2
+accettate → 3 mesi, 5 → 12. A SCALINI, non cumulativa. Il codice non ha O/0/I/1/L:
+si detta al telefono. Il totale si RICALCOLA dalle righe, non si accumula.
+
+PROVE: 47 unitarie nuove, 12 in browser che contano le schede prima e dopo ogni
+filtro — non che i pulsanti si accendano.
 
 ---
 

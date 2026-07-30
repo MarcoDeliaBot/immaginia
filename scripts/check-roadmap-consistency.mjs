@@ -1911,6 +1911,62 @@ check(
   "prezzo deciso e programma «porta un amico» scritti in roadmap",
 );
 
+// ── Release 66 (30/7) — calendario, «Pubblicato», filtri, premi ───────────
+// LE RIGHE DEL .ics SI CONTANO IN OTTETTI. «à» ne occupa due: contando i
+// caratteri, un file italiano sfora il limite sembrando corto, e Google lo
+// rifiuta senza dire quale riga.
+const ics = read("src/features/board/board-ics.ts");
+check(
+  /Buffer\.from\(riga, "utf8"\)/.test(ics) &&
+    read("tests/board-ics-filtri.test.ts").includes("SI CONTANO GLI OTTETTI"),
+  "le righe del calendario si spezzano contando gli ottetti, non i caratteri",
+);
+// `DTEND` e' ESCLUSIVA: con la stessa data l'evento dura zero e certi
+// calendari non lo disegnano affatto.
+check(
+  /DTEND;VALUE=DATE:\$\{fine\}/.test(ics) && /giornoDopo\(s\.giorno\)/.test(ics),
+  "la fine dell'evento e' il giorno dopo, come pretende iCalendar",
+);
+// SI PUBBLICA SOLO CIO' CHE E' APPROVATO, e pubblicare pesa quanto approvare.
+const flusso = read("src/lib/project-workflow.ts");
+check(
+  /approvato: \["lavorazione", "pubblicato"\]/.test(flusso) &&
+    /to === "pubblicato" \|\| from === "pubblicato"/.test(flusso) &&
+    read("tests/project-workflow.test.ts").includes("SI PUBBLICA SOLO CIO' CHE E' STATO APPROVATO"),
+  "in «pubblicato» si entra solo da «approvato», e pretende il permesso di approvare",
+);
+// I FILTRI NASCONDONO DAVVERO: la prova conta le schede prima e dopo, non
+// guarda se i pulsanti si accendono (lezione della release 50).
+check(
+  read("e2e/smoke-filtri-premi.mjs").includes("IL TESTO FILTRA DAVVERO") &&
+    read("package.json").includes("e2e/smoke-filtri-premi.mjs"),
+  "una prova conta le schede prima e dopo ogni filtro",
+);
+// IL PREMIO SCATTA AL PAGAMENTO. E' l'intera differenza fra un programma che
+// funziona e una stampante di abbonamenti gratis.
+const premi = read("src/features/premi/premi.ts");
+check(
+  /if \(opts\.proprietarioCodice === opts\.chiLoUsa\) return "codice-tuo";/.test(premi) &&
+    /if \(!opts\.eNuovo\) return "non-nuovo";/.test(premi) &&
+    read("src/lib/server/premi.ts").includes("export const segnaPagato") &&
+    read("tests/premi.test.ts").includes("NON CI SI INVITA DA SOLI"),
+  "non ci si invita da soli, e il premio matura solo su chi paga",
+);
+// La scala dei beta tester e' quella decisa da Marco, e non e' cumulativa.
+check(
+  /\{ segnalazioni: 2, mesi: 3 \}/.test(premi) &&
+    /\{ segnalazioni: 5, mesi: 12 \}/.test(premi) &&
+    read("tests/premi.test.ts").includes("NON CUMULATIVA"),
+  "la scala dei beta tester e' 2→3 e 5→12, a scalini",
+);
+// Il tetto degli inviti si applica davvero: senza, un solo canale grosso
+// azzera l'incasso di un anno.
+check(
+  /Math\.min\(TETTO_MESI_INVITI/.test(premi) &&
+    read("tests/premi.test.ts").includes("IL TETTO SI APPLICA DAVVERO"),
+  "il tetto dei mesi da inviti si applica, e una prova lo verifica",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

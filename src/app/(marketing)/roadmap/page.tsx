@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-65";
+const ROADMAP_VERSION = "2026.07.30-66";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-66
+  "Le scadenze delle schede si scaricano come file di calendario: lo apri con Google Calendar, Apple Calendar o Outlook \u2014 le schede gi\u00e0 fatte non entrano",
+  "La bacheca si filtra per testo, etichetta, persona, «in scadenza» o «nascondi fatte»: le colonne restano tutte al loro posto e c'\u00e8 sempre scritto quante schede stai nascondendo",
+  "Nel flusso di revisione c'\u00e8 «Pubblicato» dopo «Approvato»: approvato vuol dire che il lavoro va bene, pubblicato che \u00e8 uscito davvero",
+  "C'\u00e8 la pagina Premi: un tuo codice invito, un mese di Pro gratis per ogni amico che si abbona (fino a dodici l'anno), e 1 \u20ac il primo mese per chi entra col tuo codice. Chi ci segnala problemi veri guadagna 3 mesi con 2 segnalazioni accettate, 12 con 5",
   // Release 2026.07.30-65
   "Su una scheda della bacheca scegli chi se ne occupa: i cerchietti con le iniziali si vedono anche dall'esterno, senza aprirla",
   "Il pulsante «Avvisa per email» manda a chi \u00e8 assegnato una mail con la bacheca, la scadenza e il link per aprire \u2014 e se premi due volte non parte due volte",

@@ -7,6 +7,7 @@ import {
   Crown,
   FolderKanban,
   Home,
+  Gift,
   KanbanSquare,
   LayoutTemplate,
   MessageCircleQuestion,
@@ -58,7 +59,13 @@ export const SidebarRoutes = ({
   }, [pathname]);
 
   return (
-    <div className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-visible lg:px-3 lg:py-4">
+    // ── LA BARRA SCORRE, INVECE DI SPINGERE FUORI L'ULTIMA VOCE (30/7) ──
+    // Aggiungendo «Premi» il pulsante «Riduci» in fondo e' finito sotto il
+    // bordo dello schermo su finestre basse: visibile per il DOM, irraggiungibile
+    // per chi lo usa. Una prova l'ha trovato subito («element is outside of the
+    // viewport»), ed e' un difetto vero — non un test da allargare. In verticale
+    // l'elenco scorre da solo; la barra orizzontale del telefono resta com'era.
+    <div className="flex min-w-0 flex-1 items-stretch gap-0.5 overflow-x-auto px-1.5 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-y-auto lg:px-3 lg:py-4">
       {/* Passa a Pro: in icon-only diventa una corona (solo se free) */}
       {shouldBlock && !isLoading && (
         <SidebarItem
@@ -189,6 +196,15 @@ export const SidebarRoutes = ({
           icon={KanbanSquare}
           label={t("board.title")}
           isActive={pathname === "/board"}
+        />
+        {/* I premi stanno accanto alla Bacheca e non dentro l'account: sono
+            una cosa che si GUADAGNA, non un'impostazione da cambiare. */}
+        <SidebarItem
+          expanded={expanded}
+          href="/premi"
+          icon={Gift}
+          label={t("premi.title")}
+          isActive={pathname === "/premi"}
         />
         <SidebarItem
           expanded={expanded}

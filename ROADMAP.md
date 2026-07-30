@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -82,7 +82,94 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
-## OK RELEASE 2026.07.30-65 — chi se ne occupa, l'avviso, e la porta giusta
+## ✅ RELEASE 2026.07.30-66 — calendario, «Pubblicato», filtri e premi
+
+**Marco: «fai i punti 1, 2, 4 e 5».**
+
+### 1 · Le scadenze nel tuo calendario
+
+Un file `.ics`, non un'integrazione. Collegarsi a Google vorrebbe dire OAuth, un
+consenso da rinnovare e i **permessi di scrittura sul calendario di qualcun
+altro**: una superficie di fiducia enorme per una funzione che serve a
+ricordarsi una data. Il `.ics` lo aprono Google, Apple, Outlook e Thunderbird
+senza chiedere niente a nessuno.
+
+**Tre regole del formato che si sbagliano in silenzio** — e nessuna dà errore,
+danno un calendario che «non si importa»: righe oltre 75 **ottetti** da spezzare
+(«à» ne occupa due, quindi un file italiano sfora sembrando corto), virgole e
+punti e virgola da proteggere, e gli a capo che diventano `\n` letterale. In
+più: `DTEND` è **esclusiva** (il giorno dopo, o l'evento dura zero) e l'UID deve
+restare **stabile**, o chi si abbona vedrebbe l'evento cancellato e ricreato a
+ogni aggiornamento, notifiche comprese.
+
+Le schede **completate non entrano**: un calendario pieno di cose già fatte è un
+calendario che si smette di guardare.
+
+*Detto subito*: oggi il file si **scarica**. L'abbonamento `webcal://` che si
+aggiorna da solo richiede un indirizzo raggiungibile senza cookie — un token
+firmato come quello degli attestati. Il formato è già pronto; manca la porta.
+
+### 2 · «Pubblicato», dopo «Approvato»
+
+«Approvato» dice che il lavoro **va bene**; non dice che è **uscito**. Fra le due
+cose passano giorni, ed è esattamente lì che un lavoro finito si perde:
+approvato lunedì, e venerdì nessuno sa se è andato online.
+
+**Si pubblica solo ciò che è stato approvato.** Pubblicare qualcosa che nessuno
+ha approvato è il difetto che questo flusso esiste per impedire. E pubblicare
+pretende `approve`, non `submit`: mettere una cosa davanti ai clienti è l'atto
+più irreversibile del flusso, non può pesare meno che dire «va bene».
+
+### 4 · I filtri della bacheca
+
+Testo (anche nella descrizione: il titolo di una scheda-progetto è il nome del
+file, e quello che uno ricorda è spesso quello che ha scritto dentro),
+etichette, persone, «in scadenza», «nascondi fatte».
+
+**Etichette in OR fra loro, criteri diversi in AND**: è l'unica combinazione che
+si comporta come la gente si aspetta — in AND anche le etichette darebbero quasi
+sempre zero risultati.
+
+**Le colonne restano tutte**, anche quelle diventate vuote: nascondere una
+colonna sembra ordinato e non lo è, la bacheca cambia forma sotto le mani.
+
+**Il filtro non si salva.** Se sopravvivesse alla chiusura, il giorno dopo si
+riaprirebbe la bacheca con tre schede su venti, e si penserebbe che le altre
+sono sparite. E il numero di schede nascoste si vede **sempre**.
+
+### 5 · Codici invito e premi
+
+Due programmi, una meccanica sola: si guadagnano **mesi di Pro**.
+
+**Porta un amico** — un mese per ogni amico che *paga*, tetto a dodici l'anno;
+chi entra paga 1 € il primo mese. **Il premio scatta al pagamento**: premiare le
+iscrizioni è un invito a creare account finti, premiare gli abbonamenti no
+perché un abbonamento finto costa più del premio. Tre rifiuti chiudono tre porte
+diverse: non ci si invita da soli, un codice per persona, e chi ha già un
+abbonamento non è un invito.
+
+**Beta tester** — la scala decisa da Marco: **2 segnalazioni accettate → 3 mesi,
+5 → 12 mesi**. È a **scalini, non cumulativa**: cinque danno dodici, non quindici.
+«Accettata» ha un significato verificabile — ha prodotto una correzione o è
+entrata in roadmap — e lascia una traccia nel database, perché «feedback vero»
+senza criterio è una promessa che qualcuno si sentirà tradire.
+
+**Il codice non ha O, 0, I, 1 né L**: si detta al telefono e si riscrive a mano, e
+un codice che non si riesce a ridigitare è un invito che non arriva.
+
+**Il totale si ricalcola dalle righe, non si accumula in un contatore**: un
+contatore che si incrementa prima o poi diverge, e quando diverge non c'è modo
+di sapere di quanto.
+
+### Prove
+
+47 prove unitarie nuove (26 su calendario e filtri, 21 sui premi), 12 verifiche
+in browser che contano le schede **prima e dopo** ogni filtro — non che i
+pulsanti si accendano.
+
+---
+
+## ✅ RELEASE 2026.07.30-65 — chi se ne occupa, l'avviso, e la porta giusta
 
 **Marco: «fai i punti 1, 2 e 5».**
 

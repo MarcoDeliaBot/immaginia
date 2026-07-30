@@ -2007,4 +2007,6 @@ export const nl: Record<TranslationKey, string> = {
   "billing.late.action": "Betaalmethode bijwerken",
   "ai.deck.brand": "Presentatie met jouw merk: {n} wijzigingen",
   "video.speed": "Snelheid",
+  "board.stagePubblicato": "Gepubliceerd",
+  "premi.title": "Beloningen",
 };

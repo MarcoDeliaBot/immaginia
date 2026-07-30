@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-66",
+    date: "2026-07-30",
+    title: "Calendario, filtri e premi",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Le scadenze delle schede si scaricano come file di calendario: lo apri con Google Calendar, Apple Calendar o Outlook e te le ritrovi li'. Le schede gia' fatte non entrano.",
+      },
+      {
+        kind: "nuovo",
+        text: "La bacheca si filtra: cerchi nel testo, per etichetta, per persona, «in scadenza» o «nascondi fatte». Le colonne restano tutte al loro posto e c'e' sempre scritto quante schede stai nascondendo, cosi' non ti dimentichi il filtro acceso.",
+      },
+      {
+        kind: "nuovo",
+        text: "Nel flusso di revisione c'e' «Pubblicato» dopo «Approvato»: approvato vuol dire che il lavoro va bene, pubblicato vuol dire che e' uscito davvero. Ci si arriva solo dall'approvazione.",
+      },
+      {
+        kind: "nuovo",
+        text: "C'e' la pagina Premi: hai un tuo codice invito, e per ogni amico che si abbona ricevi un mese di Pro gratis (fino a dodici l'anno). Chi entra col tuo codice paga 1 euro il primo mese. E chi ci segnala problemi veri guadagna 3 mesi con 2 segnalazioni accettate, 12 con 5.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-65",
     date: "2026-07-30",
     title: "Chi se ne occupa, e l'avviso per email",

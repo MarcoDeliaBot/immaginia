@@ -63,6 +63,7 @@ export const MIGRATED_TABLES = [
   "bacheche.condivise",
   "bacheche.schede",
   "bacheche.assegnate",
+  "premi",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -735,6 +736,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v28();
   await v29();
   await v30();
+  await v31();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -906,4 +908,47 @@ const v29 = async () => {
 const v30 = async () => {
   await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "assegnati" text NOT NULL DEFAULT ''`);
   await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "avvisatoIl" timestamp`);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v31 — CODICI INVITO E PREMI (30/7 — decisioni di Marco).
+//
+// ── PERCHE' L'USO E' UNA RIGA E NON UN CONTATORE ──
+// Un contatore «inviti: 7» non si puo' controllare: se sbaglia, non c'e' modo
+// di sapere dove. Una riga per uso dice CHI ha usato CHE codice e QUANDO ha
+// pagato — quindi il totale si ricalcola sempre, e un errore si trova.
+//
+// ── `pagato` E' UNA COLONNA, NON UNA TABELLA A PARTE ──
+// Il premio scatta al PAGAMENTO e non all'iscrizione: premiare le iscrizioni
+// e' un invito a creare account finti. La riga nasce quando qualcuno usa il
+// codice e diventa premiante quando paga; due tabelle vorrebbero dire due
+// verita' sulla stessa persona.
+//
+// ── `accettato` SUL FEEDBACK ──
+// La scala dei beta tester (2 → 3 mesi, 5 → 12) conta le segnalazioni
+// ACCETTATE, non quelle mandate. «Accettata» e' una decisione di chi legge, e
+// deve lasciare una traccia: senza, «feedback vero» resta una promessa che
+// qualcuno si sentira' tradire.
+// ─────────────────────────────────────────────────────────────────────────────
+const v31 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_codice" (
+      "userId" text PRIMARY KEY,
+      "codice" text NOT NULL UNIQUE,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "premio_uso" (
+      "id" text PRIMARY KEY,
+      "codice" text NOT NULL,
+      "userId" text NOT NULL UNIQUE,
+      "pagato" boolean NOT NULL DEFAULT false,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "premio_uso_codice_idx" ON "premio_uso" ("codice")
+  `);
+  await db.execute(sql`ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "accettato" boolean NOT NULL DEFAULT false`);
 };

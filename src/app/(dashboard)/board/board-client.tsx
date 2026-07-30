@@ -97,6 +97,7 @@ export const BoardClient = () => {
       lavorazione: t("board.stageLavorazione"),
       revisione: t("board.stageRevisione"),
       approvato: t("board.stageApprovato"),
+      pubblicato: t("board.stagePubblicato"),
     })[stage];
 
   const roleLabel = (role: ProjectRole) =>
