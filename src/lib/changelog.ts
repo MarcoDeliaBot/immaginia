@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-59",
+    date: "2026-07-30",
+    title: "Se un pagamento non riesce, te lo diciamo",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Se l'addebito del tuo abbonamento non va a buon fine, adesso ti avvisiamo subito per email e dentro l'app, invece di lasciartelo scoprire. Hai tre giorni per sistemare la carta e nel frattempo i tuoi progetti restano aperti, modificabili e scaricabili: si fermano solo le funzioni Pro.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-58",
     date: "2026-07-30",
     title: "Gli attestati si condividono davvero",

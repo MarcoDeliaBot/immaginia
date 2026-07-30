@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -79,6 +79,69 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ RELEASE 2026.07.30-59 — l'accesso segue il pagamento (il buco chiuso)
+
+**Marco: «3 giorni di tolleranza e blocco morbido, procedi».** Le due decisioni
+che mancavano, e il buco di ricavo trovato stamattina e' chiuso.
+
+### Il difetto, e perche' non si vedeva
+
+`checkIsActive` guardava **una cosa sola**: la data di fine periodo. Lo `status`
+che arriva da Stripe lo salvavamo e non lo leggevamo mai. Ma quando un rinnovo
+fallisce Stripe **avanza comunque il periodo** e mette `past_due`: ricevevamo una
+data spostata in avanti, la scrivevamo, e rispondevamo «attivo». **Chi non pagava
+teneva il Pro per tutto il periodo non pagato.**
+
+Non si vedeva perche' `BETA_OPEN_ACCESS` da' accesso a tutti: il paywall non
+decide ancora niente in produzione. Si sarebbe visto **il giorno della chiusura
+della beta**, cioe' il giorno in cui contava.
+
+### Tre stati, non due
+
+· **attivo** — ha pagato, tutto acceso.
+· **in ritardo** — addebito fallito da meno di tre giorni. Apre, modifica e
+  **scarica quello che ha gia' fatto**; niente funzioni Pro, niente progetti
+  nuovi.
+· **scaduto** — oltre i tre giorni, o cancellato.
+
+**I tre giorni si contano da `updatedAt`, che il webhook scrive SOLO quando lo
+stato cambia davvero.** Non e' un dettaglio: Stripe ritenta per settimane e a
+ogni tentativo rimanda `invoice.payment_failed`. Rinfrescare la data a ogni giro
+avrebbe reso la tolleranza **infinita, in silenzio** — un difetto che nessun
+errore avrebbe segnalato.
+
+### La tolleranza serve solo se la persona lo sa
+
+`invoice.payment_failed` **non era ascoltato da nessuna parte**: non lo sapeva
+chi paga, non lo sapevamo noi. Adesso parte una mail — che dice cosa CONTINUA a
+funzionare, non solo cosa si spegne, e porta al posto dove si cambia la carta,
+non alla pagina dei prezzi — e compare un avviso in cima alla Dashboard.
+
+### Due difetti miei, trovati dalle prove
+
+**Un componente client che tirava dentro il database.** `lib.ts` importava
+`@/db/schema` e da oggi lo legge anche il browser: bastava quella riga per
+trascinare drizzle nel pacchetto del client e mandare **la Dashboard intera** nel
+riquadro d'errore. La forma dell'abbonamento adesso e' descritta per struttura.
+
+**E la prova aveva dato due verdi su quella pagina rotta**, perche' «non si vede
+l'avviso» e' vero anche quando non si vede niente. Adesso conta gli appigli:
+una Dashboard viva ne ha 162, una rotta quattro. Il finto era anche troppo
+largo — rispondeva `{data: []}` a tutto, compreso `/api/quest`, che si aspetta
+un oggetto: rompeva quello che non stava provando.
+
+### Verifica
+
+`npm run check` **EXIT=0**. Unitari **1124/1124**, dodici nuovi sulla regola —
+compreso il caso che il difetto rappresentava (data nel futuro + `past_due` non
+da' accesso) e il confine esatto dei tre giorni. Prova in browser verde: chi ha
+pagato non vede l'avviso, chi e' scaduto da tempo nemmeno (gli direbbe una cosa
+falsa), chi e' in ritardo si'. Coerenza roadmap **181/181** (erano 177), con
+quattro controlli nuovi e due controprovati — uno dei quali pescava il commento
+invece del codice, **quarta volta**, e adesso guarda l'`import` a inizio riga.
 
 ---
 
@@ -342,7 +405,7 @@ se il volto e' un avatar in licenza o una persona vera.
 
 ---
 
-## 🔴 RICHIESTA DI MARCO (30/7) — abbonamenti: incassare, e cosa succede quando NON si incassa
+## 🔴 RICHIESTA DI MARCO (30/7) — abbonamenti · ✅ CHIUSA dalla release 59
 
 **Marco, parole sue:** «facciamo gli abbonamenti… mensile o abbonamento
 automatico… **se i soldi non li prendiamo, si blocca il servizio**… se ha la

@@ -2002,4 +2002,7 @@ export const nl: Record<TranslationKey, string> = {
   "dash.forYourBrand": "Voor jouw merk",
   "dash.brandApplied": "Geopend met jouw merk: {n} wijzigingen",
   "dash.brandNothing": "In dit sjabloon is niets wat jouw merk kan veranderen",
+  "billing.late.title": "We konden je abonnement niet verlengen",
+  "billing.late.body": "Je projecten blijven nog {n} dagen open en te downloaden. Pro-functies staan op pauze tot de betaling lukt — meestal is het een verlopen kaart.",
+  "billing.late.action": "Betaalmethode bijwerken",
 };

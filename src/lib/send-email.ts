@@ -241,3 +241,49 @@ export async function sendStageEmail(opts: {
     (await sendViaResend(opts.to, sender, subject, html))
   );
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'ADDEBITO NON È RIUSCITO (30/7)
+//
+// Fino a oggi nessuno avvisava nessuno: l'evento di Stripe non era ascoltato,
+// e chi aveva semplicemente cambiato carta se ne accorgeva quando il Pro si
+// spegneva. Questa mail è la metà gentile della decisione di Marco («tre giorni
+// di tolleranza e blocco morbido»): la tolleranza serve a poco se in quei tre
+// giorni la persona non sa che deve fare qualcosa.
+//
+// ── COME È SCRITTA, E PERCHÉ ──
+// Non accusa e non minaccia. Nove volte su dieci è una carta scaduta, non
+// qualcuno che se ne va: il tono è quello di un promemoria, il verbo è
+// «aggiorna», e il pulsante porta dritto al posto dove si cambia la carta —
+// non alla pagina dei prezzi, che sarebbe chiedere di ricomprare una cosa che
+// ha già.
+//
+// Dice anche **cosa continua a funzionare**, perché è la domanda che si fa
+// chiunque legga una mail così: i progetti restano aperti e scaricabili.
+// ─────────────────────────────────────────────────────────────────────────────
+export async function sendPaymentFailedEmail(opts: {
+  to: string;
+  nome: string | null;
+  giorni: number;
+}): Promise<boolean> {
+  const from = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const app = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com";
+  const saluto = opts.nome ? `Ciao ${opts.nome}, ` : "Ciao, ";
+  const html = shell(
+    "Non siamo riusciti a rinnovare il tuo abbonamento",
+    `${saluto}l'addebito di questo mese non è andato a buon fine — di solito è una
+     carta scaduta o un massimale, e si risolve in un minuto.
+     <br><br>
+     <b>Per ${opts.giorni} giorni non cambia quasi niente:</b> i tuoi progetti restano
+     aperti, li puoi modificare e scaricare come sempre. Restano sospese le funzioni
+     Pro e la creazione di progetti nuovi, finché il pagamento non va a buon fine.
+     <br><br>
+     Se aggiorni il metodo di pagamento, tutto torna acceso da solo.`,
+    { label: "Aggiorna il metodo di pagamento", href: `${app}/account` },
+  );
+  const subject = "Il pagamento non è riuscito — Immaginia";
+  return (
+    (await sendViaSmtp(opts.to, from, subject, html)) ||
+    (await sendViaResend(opts.to, from, subject, html))
+  );
+}

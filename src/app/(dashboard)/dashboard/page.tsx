@@ -1,5 +1,7 @@
 import { protectServer } from "@/features/auth/utils";
 
+import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
+
 import { DashboardClient } from "../dashboard-client";
 import { TemplatesSection } from "../templates-section";
 import { DashboardFooterRow } from "../dashboard-footer-row";
@@ -18,6 +20,10 @@ export default async function Home() {
           progetti, poi i TEMPLATE, e la gamification per ultima e compressa.
           Prima i template arrivavano dopo un blocco viola enorme, cioè quando
           chi cercava un punto di partenza aveva già smesso di cercarlo. */}
+      {/* In cima a tutto, e solo quando serve: un pagamento non riuscito e' la
+          cosa piu' urgente che possa esserci su questa pagina, e ha tre giorni
+          di tempo. Sotto il Cockpit non lo vedrebbe nessuno. */}
+      <LatePaymentBanner />
       <DashboardClient />
       <TemplatesSection />
       {/* Riga finale del riferimento: Quest e Controllo qualità affiancati. */}

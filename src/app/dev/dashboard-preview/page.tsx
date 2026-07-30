@@ -12,6 +12,7 @@ import {
   DashboardSearchProvider,
   useDashboardSearch,
 } from "@/app/(dashboard)/dashboard-search";
+import { LatePaymentBanner } from "@/features/subscriptions/components/late-payment-banner";
 import { QuestPanel } from "@/app/(dashboard)/quest-panel";
 import { QualityPanel } from "@/app/(dashboard)/quality-panel";
 import { TemplatesSection } from "@/app/(dashboard)/templates-section";
@@ -219,6 +220,10 @@ function PreviewBody() {
                 continuato a verificare una schermata che non esiste più —
                 verdi su una cosa che nessuno vede. Il progetto "da riprendere"
                 è il primo dell'elenco finto, come in produzione. */}
+            {/* L'avviso del pagamento in ritardo (30/7): sta qui perche'
+                l'anteprima deve mostrare il prodotto VERO, ed e' l'unico posto
+                dove una prova puo' vederlo senza chiudere la beta aperta. */}
+            <LatePaymentBanner />
             <CockpitHeader
               search={search}
               onSearch={setSearch}

@@ -3,7 +3,14 @@ import { Hono } from "hono";
 import { eq } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
 
-import { checkIsActive, DAY_IN_MS } from "@/features/subscriptions/lib";
+import {
+  DAY_IN_MS,
+  GIORNI_TOLLERANZA,
+  eNonPagato,
+  permessiAbbonamento,
+  statoAbbonamento,
+} from "@/features/subscriptions/lib";
+import { sendPaymentFailedEmail } from "@/lib/send-email";
 
 import { stripe } from "@/lib/stripe";
 import { db } from "@/db/drizzle";
@@ -48,7 +55,7 @@ const app = new Hono()
     // provare ogni funzione e far emergere bug. Per chiuderla in futuro basta
     // BETA_OPEN_ACCESS=false, senza modificare il codice o perdere Stripe.
     if (process.env.BETA_OPEN_ACCESS !== "false") {
-      return c.json({ data: { active: true, beta: true } });
+      return c.json({ data: { ...permessiAbbonamento("attivo"), beta: true } });
     }
 
     // Eventuale allowlist proprietario / early-adopter, solo da ambiente.
@@ -67,7 +74,7 @@ const app = new Hono()
     }
 
     if (email && ownerEmails.includes(email)) {
-      return c.json({ data: { active: true } });
+      return c.json({ data: permessiAbbonamento("attivo") });
     }
 
     const [subscription] = await db
@@ -75,12 +82,15 @@ const app = new Hono()
       .from(subscriptions)
       .where(eq(subscriptions.userId, auth.token.id));
 
-    const active = checkIsActive(subscription);
+    // I permessi li decide il SERVER e il client li applica, non li ricalcola:
+    // due regole nello stesso prodotto prima o poi dicono cose diverse. E' la
+    // lezione di `canMoveTo` sulla Bacheca (25/7), scritta li' e valida qui.
+    const stato = statoAbbonamento(subscription);
 
     return c.json({
       data: {
         ...subscription,
-        active,
+        ...permessiAbbonamento(stato),
       },
     });
   })
@@ -199,8 +209,73 @@ const app = new Hono()
       // dal Billing Portal (o un pagamento che fallisce in modo definitivo)
       // avrebbe mantenuto l'accesso Pro per sempre, perché currentPeriodEnd
       // restava fermo all'ultimo rinnovo pagato.
+      // ───────────────────────────────────────────────────────────────────
+      // L'ADDEBITO FALLITO: l'evento che non ascoltava nessuno (30/7)
+      //
+      // Prima di oggi non era gestito da nessuna parte: non lo sapeva chi paga,
+      // non lo sapevamo noi. Il primo segnale sarebbe stato l'abbonamento che
+      // sparisce settimane dopo — se Stripe e' configurato per cancellare;
+      // altrimenti nemmeno quello.
+      //
+      // LA GUARDIA SUL `WHERE` NON E' UN DETTAGLIO. Stripe ritenta per
+      // settimane e a ogni tentativo rimanda questo evento. Siccome i tre
+      // giorni di tolleranza si contano da `updatedAt`, riscriverlo a ogni
+      // tentativo renderebbe la tolleranza **infinita**, in silenzio. Quindi si
+      // scrive SOLO se lo stato non era gia' uno di quelli non pagati: la data
+      // resta quella del primo guasto, che e' l'unica che significhi qualcosa.
+      // ───────────────────────────────────────────────────────────────────
+      if (event.type === "invoice.payment_failed") {
+        const invoice = event.data.object as Stripe.Invoice;
+        if (!invoice.subscription) return c.json(null, 200);
+
+        const [prima] = await db
+          .select()
+          .from(subscriptions)
+          .where(eq(subscriptions.subscriptionId, invoice.subscription as string));
+
+        if (prima && !eNonPagato(prima.status)) {
+          await db
+            .update(subscriptions)
+            .set({ status: "past_due", updatedAt: new Date() })
+            .where(eq(subscriptions.subscriptionId, invoice.subscription as string));
+
+          // Si avvisa SUBITO, ed e' il motivo per cui la tolleranza serve: nove
+          // volte su dieci e' una carta scaduta, non una persona che se ne va.
+          // Se la mail non parte non si annulla niente: l'accesso e' gia' stato
+          // aggiornato, e un errore di posta non deve diventare un errore di
+          // fatturazione.
+          try {
+            const [utente] = await db
+              .select({ email: users.email, name: users.name })
+              .from(users)
+              .where(eq(users.id, prima.userId));
+            if (utente?.email) {
+              await sendPaymentFailedEmail({
+                to: utente.email,
+                nome: utente.name ?? null,
+                giorni: GIORNI_TOLLERANZA,
+              });
+            }
+          } catch (errore) {
+            console.error("[stripe] avviso di pagamento fallito non spedito", errore);
+          }
+        }
+      }
+
       if (event.type === "customer.subscription.updated") {
         const subscription = event.data.object as Stripe.Subscription;
+
+        const [prima] = await db
+          .select()
+          .from(subscriptions)
+          .where(eq(subscriptions.subscriptionId, subscription.id));
+
+        // `updatedAt` e' l'ancora dei tre giorni di tolleranza: si tocca solo
+        // se lo stato CAMBIA davvero. Stripe manda questo evento anche mentre
+        // ritenta l'addebito, e rinfrescare la data ad ogni giro allungherebbe
+        // la tolleranza all'infinito senza che nessuno se ne accorga.
+        const statoCambiato = prima?.status !== subscription.status;
+        const restaNonPagato = eNonPagato(prima?.status) && eNonPagato(subscription.status);
 
         await db
           .update(subscriptions)
@@ -212,7 +287,7 @@ const app = new Hono()
             currentPeriodEnd: new Date(
               subscription.current_period_end * 1000,
             ),
-            updatedAt: new Date(),
+            ...(statoCambiato && !restaNonPagato ? { updatedAt: new Date() } : {}),
           })
           .where(eq(subscriptions.subscriptionId, subscription.id));
       }

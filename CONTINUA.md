@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-58). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-59). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,43 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-59: l'accesso segue il pagamento
+
+**Marco: «3 giorni di tolleranza e blocco morbido, procedi».** Il buco di ricavo
+trovato stamattina e' chiuso.
+
+**IL DIFETTO.** `checkIsActive` guardava solo la data di fine periodo; lo `status`
+di Stripe lo salvavamo e non lo leggevamo mai. Ma su un rinnovo fallito Stripe
+AVANZA comunque il periodo e mette `past_due`: ricevevamo la data nuova e
+rispondevamo «attivo». Chi non pagava teneva il Pro per un periodo intero. Non si
+vedeva perche' `BETA_OPEN_ACCESS` da' accesso a tutti — si sarebbe visto il
+giorno della chiusura della beta, cioe' quando contava.
+
+**TRE STATI.** attivo · in ritardo (apre, modifica e SCARICA quello che ha gia'
+fatto, niente Pro ne' progetti nuovi) · scaduto. I tre giorni si contano da
+`updatedAt`, che il webhook scrive SOLO quando lo stato cambia davvero: Stripe
+ritenta per settimane e rinfrescare la data a ogni tentativo avrebbe reso la
+tolleranza INFINITA, in silenzio.
+
+**L'AVVISO.** `invoice.payment_failed` non era ascoltato da nessuna parte. Adesso
+parte una mail che dice cosa CONTINUA a funzionare e porta dove si cambia la
+carta (non ai prezzi), e c'e' un avviso in cima alla Dashboard.
+
+**DUE DIFETTI MIEI, TROVATI DALLE PROVE.** `lib.ts` importava `@/db/schema` e da
+oggi la legge anche il browser: quella riga trascinava drizzle nel pacchetto del
+client e mandava la Dashboard intera nel riquadro d'errore. E la prova aveva dato
+DUE VERDI su quella pagina rotta, perche' «non si vede l'avviso» e' vero anche
+quando non si vede niente: adesso conta gli appigli (162 viva, 4 rotta). Il finto
+era pure troppo largo — rispondeva `{data: []}` anche a `/api/quest`, che si
+aspetta un oggetto, e rompeva quello che non stava provando.
+
+**Verifica:** check EXIT=0 · unitari 1124/1124 (dodici nuovi) · prova in browser
+verde · coerenza 181/181 (erano 177), quattro controlli nuovi e due controprovati.
+Uno pescava il commento invece del codice — QUARTA volta — e adesso guarda
+l'`import` a inizio riga.
 
 ---
 

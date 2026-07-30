@@ -1999,4 +1999,7 @@ export const fr: Record<TranslationKey, string> = {
   "dash.forYourBrand": "Pour ta marque",
   "dash.brandApplied": "Ouvert avec ta marque : {n} modifications",
   "dash.brandNothing": "Dans ce modèle, il n'y a rien que ta marque puisse changer",
+  "billing.late.title": "Nous n'avons pas pu renouveler votre abonnement",
+  "billing.late.body": "Vos projets restent ouverts et téléchargeables pendant encore {n} jours. Les fonctions Pro sont suspendues jusqu'au paiement — le plus souvent, c'est une carte expirée.",
+  "billing.late.action": "Mettre à jour le paiement",
 };

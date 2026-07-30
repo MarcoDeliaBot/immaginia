@@ -2001,6 +2001,9 @@ export const en = {
   "dash.forYourBrand": "For your brand",
   "dash.brandApplied": "Opened with your brand: {n} changes",
   "dash.brandNothing": "This template has nothing your brand can change",
+  "billing.late.title": "We couldn't renew your subscription",
+  "billing.late.body": "Your projects stay open and downloadable for {n} more days. Pro features are paused until the payment goes through — usually it's just an expired card.",
+  "billing.late.action": "Update payment method",
 } as const;
 
 export type TranslationKey = keyof typeof en;

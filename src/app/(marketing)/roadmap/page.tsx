@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-58";
+const ROADMAP_VERSION = "2026.07.30-59";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-59
+  "Se l'addebito del tuo abbonamento non riesce te lo diciamo subito, per email e dentro l'app: hai tre giorni per sistemare la carta, e intanto i tuoi progetti restano aperti, modificabili e scaricabili \u2014 si fermano solo le funzioni Pro",
   // Release 2026.07.30-58
   "Quando mandi il link di un tuo attestato — su LinkedIn, in chat, in una storia — compare un'immagine col traguardo, il tuo @nome e i tuoi XP, invece di un rettangolo vuoto. Un link ricopiato male non da' una pagina d'errore: mostra un'immagine che dice che quella firma non corrisponde",
   "Corretto: nella scheda «Riprendi da dove avevi lasciato» la data dell'ultima modifica faceva ridisegnare la Dashboard quando il sito e' carico — cioe' proprio nei momenti in cui si nota di piu'",

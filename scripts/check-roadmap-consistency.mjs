@@ -1624,6 +1624,47 @@ check(
   "la release 58 e' registrata ovunque, roadmap pubblica compresa",
 );
 
+// ── Release 59 (30/7) — l'accesso segue il pagamento ────────────────────────
+// IL BUCO CHE QUESTO CONTROLLO TIENE CHIUSO. Stripe, su un rinnovo fallito,
+// AVANZA la data di fine periodo e mette `past_due`. Se la regola tornasse a
+// guardare solo la data, chi non paga riprenderebbe il Pro per un periodo
+// intero — e non lo direbbe nessuno, perche' non e' un errore: e' un «si».
+const regolaAbbonamento = read("src/features/subscriptions/lib.ts");
+check(
+  regolaAbbonamento.includes("eNonPagato(abbonamento.status)") &&
+    /past_due/.test(regolaAbbonamento) &&
+    regolaAbbonamento.includes("GIORNI_TOLLERANZA = 3"),
+  "l'accesso guarda lo STATO del pagamento, non solo la data",
+);
+// La riga che rende la tolleranza finita. Senza la guardia, ogni tentativo di
+// Stripe rinfresca l'ancora dei tre giorni e la tolleranza diventa infinita.
+check(
+  read("src/app/api/[[...route]]/subscriptions.ts").includes("invoice.payment_failed") &&
+    /!eNonPagato\(prima\.status\)/.test(read("src/app/api/[[...route]]/subscriptions.ts")),
+  "l'addebito fallito e' ascoltato, e non allunga la tolleranza a ogni tentativo",
+);
+// Il blocco morbido esiste solo se la persona lo sa: mail piu' avviso in app.
+check(
+  read("src/lib/send-email.ts").includes("sendPaymentFailedEmail") &&
+    read("src/features/subscriptions/components/late-payment-banner.tsx").includes(
+      'data-testid="late-payment-banner"',
+    ) &&
+    read("package.json").includes("e2e/smoke-pagamento-in-ritardo.mjs"),
+  "chi e' in ritardo viene avvisato: per mail e dentro l'app, con la prova",
+);
+// La regola la legge anche il BROWSER: una riga di troppo qui dentro trascina
+// drizzle nel pacchetto del client e manda la Dashboard nel riquadro d'errore.
+// E' successo il 30/7, e la prova lo ha mostrato solo dopo che le si e' insegnato
+// a contare gli appigli invece di fidarsi di «l'avviso non c'e'».
+// Si guarda l'IMPORT a inizio riga, non la stringa: la prima versione di questo
+// controllo cercava `from "@/db/schema"` ovunque e pescava il COMMENTO che
+// spiega perche' quell'import non ci deve stare. E' la quarta volta che ci
+// cado scrivendo un controllo — vale la pena che resti scritto qui.
+check(
+  !/^\s*import .*from "@\/db\/schema"/m.test(regolaAbbonamento),
+  "la regola dell'abbonamento non tira il database dentro al browser",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
