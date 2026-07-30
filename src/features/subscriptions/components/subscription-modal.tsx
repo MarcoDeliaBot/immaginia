@@ -18,6 +18,13 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import {
+  PREZZO_ANNO,
+  PREZZO_MESE,
+  PREZZO_PROMO,
+  euro,
+  mesiRegalati,
+} from "@/features/prezzi/prezzi";
 
 export const SubscriptionModal = () => {
   const { t } = useI18n();
@@ -41,6 +48,23 @@ export const SubscriptionModal = () => {
             {t("pro.desc")}
           </DialogDescription>
         </DialogHeader>
+        {/* ── IL PREZZO, NEL PAYWALL (30/7, punto 7) ──
+            Fin qui la finestra elencava cosa si ottiene e non diceva quanto
+            costa: chiedere di premere «Passa a Pro» senza dire il prezzo e'
+            chiedere di firmare in bianco, ed e' il momento in cui la gente
+            chiude. Il numero si legge da `features/prezzi`, l'unico posto dove
+            e' scritto: qui una copia diventerebbe un secondo prezzo. */}
+        <div className="rounded-xl bg-violet-50 p-4 text-center">
+          <p className="text-[30px] font-bold leading-none text-slate-900">
+            <span data-testid="paywall-prezzo">{euro(PREZZO_PROMO)} €</span>
+            <span className="text-[15px] font-medium text-slate-500"> al mese</span>
+          </p>
+          <p className="mt-1 text-[13.5px] text-slate-600">
+            Prezzo di lancio invece di {euro(PREZZO_MESE)} € — e chi entra adesso
+            lo tiene per sempre. Con l&apos;annuale ({PREZZO_ANNO} €){" "}
+            {mesiRegalati()} mesi sono in regalo.
+          </p>
+        </div>
         <Separator />
         <ul className="space-y-2">
           <li className="flex items-center">

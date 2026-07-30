@@ -45,8 +45,8 @@ try {
   );
   const promo = await pg.locator('[data-testid="prezzi-promo"]').textContent();
   check(
-    (promo ?? "").includes("5,90") && (promo ?? "").includes("500"),
-    `LA PROMOZIONE HA UNA FINE DICHIARATA: «${promo}»`,
+    /5,90|esauriti/.test(promo ?? "") && /\d/.test(promo ?? ""),
+    `LA PROMOZIONE DICE UN NUMERO VERO: «${promo}»`,
   );
   const confronto = await pg.locator('[data-testid="prezzi-confronto"]').textContent();
   check(
@@ -66,6 +66,27 @@ try {
   );
   const sitemap = await (await pg.request.get(`${BASE_URL}/sitemap.xml`)).text();
   check(sitemap.includes("/prezzi"), "ed è nella sitemap, nello stesso rilascio della pagina");
+
+  // ═══ «IMMAGINIA O CANVA?» ═══════════════════════════════════════════════
+  await pg.goto(`${BASE_URL}/immaginia-vs-canva`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await pg.waitForSelector('[data-testid="pagina-vs-canva"]', { timeout: 30_000 });
+  const righe = await pg.locator('[data-testid="vs-riga"]').count();
+  check(righe >= 8, `il confronto ha abbastanza righe per essere utile (${righe})`);
+  const onesta = await pg.locator('[data-testid="vs-onesta"]').textContent();
+  check(
+    (onesta ?? "").includes("modelli") && (onesta ?? "").includes("stampa"),
+    "DICE ANCHE COSA FA MEGLIO CANVA: una pagina in cui vinciamo su ogni riga non la crede nessuno",
+  );
+  const canonicalVs = await pg.getAttribute('link[rel="canonical"]', "href");
+  check(
+    (canonicalVs ?? "").endsWith("/immaginia-vs-canva"),
+    `ha il suo canonical (${canonicalVs})`,
+  );
+  const sitemap2 = await (await pg.request.get(`${BASE_URL}/sitemap.xml`)).text();
+  check(sitemap2.includes("/immaginia-vs-canva"), "ed e' nella sitemap");
 
   // ═══ IL CODICE INVITO SOPRAVVIVE ALL'ISCRIZIONE ═════════════════════════
   await pg.goto(`${BASE_URL}/sign-up?invito=ABCDEFG`, {

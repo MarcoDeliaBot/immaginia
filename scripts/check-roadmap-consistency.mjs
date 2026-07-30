@@ -2016,6 +2016,52 @@ check(
   "il codice invito ricordato scade, e ha la sua prova in browser",
 );
 
+// ── Release 68 (30/7) — i premi in cassa, e il confronto ───────────────────
+// IL COUPON VALE UNA VOLTA SOLA. Uno riutilizzabile e' un codice che gira, e un
+// codice che gira non e' piu' un premio: e' uno sconto per chiunque lo trovi.
+const abbonamenti = read("src/app/api/[[...route]]/subscriptions.ts");
+check(
+  (abbonamenti.match(/max_redemptions: 1/g) ?? []).length >= 2 &&
+    /duration_in_months: mesi/.test(abbonamenti),
+  "i coupon dei premi valgono una volta sola e per i mesi guadagnati",
+);
+// SE IL COUPON NON NASCE, SI PAGA LO STESSO. Bloccare un pagamento per non
+// essere riusciti a fare un regalo e' il baratto sbagliato.
+check(
+  /\.\.\.\(sconto \? \{ discounts: sconto \} : \{\}\)/.test(abbonamenti),
+  "senza sconto il checkout parte comunque",
+);
+// I due sconti si ESCLUDONO, con precedenza ai mesi guadagnati: il contrario
+// brucerebbe un premio da dodici mesi per risparmiarne sei euro.
+check(
+  /if \(mesi > 0 && !sconto\)/.test(abbonamenti) &&
+    abbonamenti.indexOf('motivo: "invito"') < abbonamenti.indexOf("duration_in_months: mesi"),
+  "primo mese a 1 € e mesi guadagnati non si sommano",
+);
+// IL CONTATORE DEI POSTI E' VERO E IN CACHE: un numero inventato e' una bugia a
+// scoppio ritardato, e una lettura per visitatore e' la quota Neon del 26/7.
+const promoSrv = read("src/lib/server/promo.ts");
+check(
+  /cachedPublicRead\(/.test(promoSrv) && /COUNT\(\*\)::int AS "tot" FROM "subscription"/.test(promoSrv),
+  "i posti in promozione si contano davvero, e in cache",
+);
+// IL PAYWALL DICE IL PREZZO, e lo LEGGE invece di ricopiarlo.
+const modale = read("src/features/subscriptions/components/subscription-modal.tsx");
+check(
+  /data-testid="paywall-prezzo"/.test(modale) &&
+    /from "@\/features\/prezzi\/prezzi"/.test(modale) &&
+    !/7,90|5,90/.test(modale.replace(/^\s*\/\/.*$/gm, "")),
+  "il paywall dice il prezzo, e lo legge dall'unico posto dove e' scritto",
+);
+// LA PAGINA DI CONFRONTO DICE ANCHE COSA FA MEGLIO CANVA: una in cui vinciamo
+// su ogni riga non la crede nessuno.
+check(
+  read("src/app/(marketing)/immaginia-vs-canva/page.tsx").includes(
+    "Cosa fa meglio Canva",
+  ) && read("src/app/sitemap.ts").includes("/immaginia-vs-canva"),
+  "il confronto con Canva e' onesto ed e' nella sitemap",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

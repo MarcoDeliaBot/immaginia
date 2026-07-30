@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { postiPromo } from "@/lib/server/promo";
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
@@ -43,7 +44,12 @@ const Spunta = () => (
   </span>
 );
 
-export default function PrezziPage() {
+export default async function PrezziPage() {
+  // Il numero dei posti e' VERO e in cache: un contatore inventato e' la cosa
+  // che, scoperta, costa piu' di quanto la fretta faccia guadagnare — basta
+  // una persona che torna dopo un mese e vede lo stesso numero.
+  const promo = await postiPromo();
+
   return (
     <main className="mx-auto max-w-5xl px-5 py-14" data-testid="pagina-prezzi">
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
@@ -87,7 +93,9 @@ export default function PrezziPage() {
               data-testid="prezzi-promo"
               className="rounded-full bg-violet-100 px-2.5 py-1 text-[13px] font-bold text-violet-800"
             >
-              {euro(PREZZO_PROMO)} € per i primi {POSTI_PROMO}
+              {promo.attiva
+                ? `${euro(PREZZO_PROMO)} € — restano ${promo.rimasti} posti`
+                : `Promozione finita: ${POSTI_PROMO} posti esauriti`}
             </span>
           </div>
           <p className="mt-1 text-[38px] font-bold leading-none text-slate-900">
@@ -100,10 +108,12 @@ export default function PrezziPage() {
           </p>
           {/* La promozione ha una FINE dichiarata: senza, il prezzo di lancio
               diventa il prezzo, e alzarlo dopo sembra un rincaro. */}
-          <p className="mt-1 text-[14.5px] text-violet-800">
-            Chi entra a {euro(PREZZO_PROMO)} € lo tiene per sempre. Dopo i primi{" "}
-            {POSTI_PROMO} il prezzo è {euro(PREZZO_MESE)} €.
-          </p>
+          {promo.attiva && (
+            <p className="mt-1 text-[14.5px] text-violet-800">
+              Chi entra a {euro(PREZZO_PROMO)} € lo tiene per sempre. Dopo i
+              primi {POSTI_PROMO} il prezzo è {euro(PREZZO_MESE)} €.
+            </p>
+          )}
           <ul className="mt-5 space-y-2.5">
             {COSA_C_E_NEL_PRO.map((r) => (
               <li key={r} className="flex gap-2 text-[15.5px] leading-6 text-slate-700">

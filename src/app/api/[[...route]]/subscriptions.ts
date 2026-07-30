@@ -101,6 +101,71 @@ const app = new Hono()
       return c.json({ error: "Unauthorized" }, 401);
     }
 
+    // ── I MESI GUADAGNATI DIVENTANO SCONTO (30/7, punto 1) ────────────────
+    // Chi ha portato amici o mandato segnalazioni accettate ha maturato dei
+    // MESI. Qui diventano un coupon Stripe al 100% per quel numero di mesi:
+    // e' l'unico modo di regalare un mese senza toccare i soldi veri, e senza
+    // la contabilita' che un premio in denaro porterebbe con se'.
+    //
+    // Il coupon si crea AL MOMENTO e vale una volta sola: un coupon
+    // riutilizzabile e' un codice che gira, e un codice che gira non e' piu'
+    // un premio — e' uno sconto per chiunque lo trovi.
+    //
+    // Tutto in un `try`: se la creazione fallisce si va al checkout SENZA
+    // sconto. Bloccare un pagamento per non essere riusciti a fare un regalo
+    // sarebbe il baratto sbagliato — i mesi restano contati e si applicano al
+    // rinnovo dopo.
+    let sconto: { coupon: string }[] | undefined;
+
+    // ── 1 EURO IL PRIMO MESE PER CHI E' ENTRATO CON UN CODICE ──
+    // Confermato da Marco il 30/7. Vale UNA volta e solo per chi non ha ancora
+    // pagato: e' il suo primo mese, non uno sconto ricorrente.
+    //
+    // Viene PRIMA dei mesi guadagnati e li esclude a vicenda — Stripe applica
+    // un coupon solo per sessione, e sommarli non avrebbe senso: chi ha mesi
+    // guadagnati li usa interi, chi entra su invito paga un euro. Dare la
+    // precedenza al primo mese sarebbe peggio: brucerebbe un premio da dodici
+    // mesi per risparmiarne sei euro.
+    try {
+      const { statoPremi } = await import("@/lib/server/premi");
+      const { mesiTotali } = await import("@/features/premi/premi");
+      const { PREZZO_MESE } = await import("@/features/prezzi/prezzi");
+      const stato = await statoPremi(auth.token.id);
+      const conMesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate) > 0;
+      if (stato.haUsatoUnCodice && !conMesi) {
+        const coupon = await stripe.coupons.create({
+          // In centesimi, e mai negativo: se un giorno il prezzo scendesse
+          // sotto l'euro, uno sconto piu' grande del prezzo e' un errore di
+          // Stripe — meglio nessuno sconto che una sessione che non si apre.
+          amount_off: Math.max(1, Math.round((PREZZO_MESE - 1) * 100)),
+          currency: "eur",
+          duration: "once",
+          max_redemptions: 1,
+          name: "Primo mese a 1 € — invito",
+          metadata: { userId: auth.token.id, motivo: "invito" },
+        });
+        sconto = [{ coupon: coupon.id }];
+      }
+    } catch {}
+
+    try {
+      const { statoPremi } = await import("@/lib/server/premi");
+      const { mesiTotali } = await import("@/features/premi/premi");
+      const stato = await statoPremi(auth.token.id);
+      const mesi = mesiTotali(stato.invitatiPaganti, stato.segnalazioniAccettate);
+      if (mesi > 0 && !sconto) {
+        const coupon = await stripe.coupons.create({
+          percent_off: 100,
+          duration: "repeating",
+          duration_in_months: mesi,
+          max_redemptions: 1,
+          name: `Premi Immaginia — ${mesi} mesi`,
+          metadata: { userId: auth.token.id, mesi: String(mesi) },
+        });
+        sconto = [{ coupon: coupon.id }];
+      }
+    } catch {}
+
     const session = await stripe.checkout.sessions.create({
       success_url: `${process.env.NEXT_PUBLIC_APP_URL}?success=1`,
       cancel_url: `${process.env.NEXT_PUBLIC_APP_URL}?canceled=1`,
@@ -114,6 +179,7 @@ const app = new Hono()
           quantity: 1,
         },
       ],
+      ...(sconto ? { discounts: sconto } : {}),
       metadata: {
         userId: auth.token.id,
       },

@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-68",
+    date: "2026-07-30",
+    title: "I premi arrivano in cassa",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "I mesi di Pro che hai guadagnato portando amici o mandando segnalazioni accettate si applicano da soli quando ti abboni: li trovi gia' scontati alla cassa.",
+      },
+      {
+        kind: "nuovo",
+        text: "Chi entra con un codice invito paga 1 euro il primo mese.",
+      },
+      {
+        kind: "migliorato",
+        text: "La finestra «Passa a Pro» adesso dice quanto costa, invece di elencare solo cosa ottieni. E sulla pagina dei prezzi il numero di posti rimasti in promozione e' quello vero.",
+      },
+      {
+        kind: "nuovo",
+        text: "C'e' una pagina «Immaginia o Canva?» col confronto onesto \u2014 comprese le tre cose che Canva fa meglio di noi.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-67",
     date: "2026-07-30",
     title: "I prezzi, e il codice invito che non si perde",

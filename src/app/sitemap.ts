@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Nella sitemap NELLO STESSO COMMIT della pagina: il 27/7 lo Studio Video
     // e' rimasto fuori dai motori per giorni perche' l'audit SEO legge questo
     // elenco, e cio' che non c'e' qui non viene mai controllato.
+    { url: `${SITE}/immaginia-vs-canva`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE}/prezzi`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE}/roadmap`, lastModified: now, changeFrequency: "weekly", priority: 0.5 },
     { url: `${SITE}/changelog`, lastModified: now, changeFrequency: "weekly", priority: 0.4 },

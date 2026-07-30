@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-67";
+const ROADMAP_VERSION = "2026.07.30-68";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-68
+  "I mesi di Pro guadagnati portando amici o mandando segnalazioni accettate si applicano da soli alla cassa, gi\u00e0 scontati",
+  "Chi entra con un codice invito paga 1 \u20ac il primo mese",
+  "La finestra «Passa a Pro» dice quanto costa invece di elencare solo cosa ottieni, e sulla pagina dei prezzi il numero di posti rimasti \u00e8 quello vero",
+  "C'\u00e8 una pagina «Immaginia o Canva?» col confronto onesto \u2014 comprese le tre cose che Canva fa meglio di noi",
   // Release 2026.07.30-67
   "C'\u00e8 finalmente una pagina che dice quanto costa Immaginia: 7,90 \u20ac al mese o 79 \u20ac all'anno, con 5,90 \u20ac per i primi 500 che si abbonano \u2014 e chi entra a quel prezzo lo tiene per sempre",
   "Il codice invito non si perde pi\u00f9: se arrivi da un link con un codice resta in attesa fino a quando ti iscrivi e ti abboni, anche se ci metti giorni",

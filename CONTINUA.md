@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-67). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-68). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,41 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-68: i premi in cassa, e «Immaginia o Canva?»
+
+**Marco: «fai i punti 1, 2, 7 e 8».**
+
+**1 · I MESI DIVENTANO SCONTO.** Coupon Stripe al 100% per i mesi guadagnati,
+creato AL MOMENTO e valido una volta sola: uno riutilizzabile e' un codice che
+gira, e un codice che gira non e' piu' un premio. Se la creazione fallisce si va
+al checkout SENZA sconto — bloccare un pagamento per non essere riusciti a fare
+un regalo e' il baratto sbagliato. E 1 EURO IL PRIMO MESE per chi entra con un
+codice (confermato da Marco): i due sconti si escludono, precedenza ai mesi
+guadagnati — il contrario brucerebbe un premio da dodici mesi per sei euro.
+
+**2 · IL CONTATORE E' VERO.** «5,90 per i primi 500» con un numero inventato e'
+la cosa che, scoperta, costa piu' di quanto la fretta faccia guadagnare. Si
+contano gli abbonamenti ESISTITI (non gli attivi: contare solo quelli farebbe
+RISALIRE il numero a ogni disdetta), in cache perche' la pagina e' pubblica.
+
+**7 · IL PAYWALL DICE IL PREZZO.** Elencava cosa si ottiene e non diceva quanto
+costa: chiedere di premere senza dire il prezzo e' chiedere di firmare in bianco.
+
+**8 · «IMMAGINIA O CANVA?».** «alternativa a Canva» e' fra le ricerche piu' fatte
+della categoria: chi la scrive sta gia' decidendo. E la pagina DICE ANCHE COSA
+FA MEGLIO CANVA — una in cui vinciamo su ogni riga non la crede nessuno, e chi
+la legge smette di credere anche alle righe vere.
+
+**PUBBLICITA', deciso da Marco:** Facebook e Instagram, 5-10 EUR al giorno = 225
+al mese, 2.700 l'anno. A 15-25 EUR per abbonato sono 9-15 al mese. Si ripaga
+lentamente: il punto e' imparare quale messaggio funziona spendendo poco. PRIMA
+di accendere serve il pixel Meta su `/prezzi` e `/immaginia-vs-canva` con le
+conversioni «iscritto» e «abbonato», o si spende alla cieca.
+
+PROVE: 14 in browser (era 10).
 
 ---
 
