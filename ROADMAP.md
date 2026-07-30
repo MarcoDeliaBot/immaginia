@@ -82,6 +82,100 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## 💰 RICHIESTA DI MARCO (30/7) — prezzi, costo dell'AI del Pro, e la pubblicita'
+
+Marco: «nel piano di marketing non si parla di **quanto dovra' costare il PRO**,
+di **quanto ci costera' l'intelligenza artificiale per il PRO**, e di **quanto
+costa la concorrenza**. E dobbiamo pensare alla **pubblicita'**».
+
+Aveva ragione su tutti e tre. I numeri **esistevano** — in
+`docs/COSTI-MODELLI-AI-PRO.md`, scritto su sua richiesta — e non erano mai
+arrivati nel piano di marketing. La pubblicita' invece non c'era proprio.
+
+### I prezzi, verificati il 30/7
+
+| | Al mese | All'anno |
+|---|---|---|
+| **Canva Pro** | $15 | $120 (~$10/mese) |
+| **Adobe Express Premium** | $9,99 | $99,99 |
+| **Immaginia Pro** | **9,90€** (4,90€ i primi) | **da decidere — proposta: 99€** |
+
+**Il numero che vende non e' 9,90: e' il confronto.** Sfondo, ridimensiona e
+brand kit sono le tre cose per cui si paga il Pro di Canva, e da noi stanno nel
+piano libero. Il nostro Pro non vende *funzioni sbloccate*, vende **modelli AI
+migliori** — che e' una promessa piu' onesta e molto piu' difficile da copiare.
+
+**E i crediti.** Adobe da' 250 crediti al mese e te li fa contare. Contare i
+crediti e' la cosa che la gente odia di piu' nei prodotti AI, e noi possiamo
+permetterci di non farlo: il conto qui sotto spiega perche'.
+
+### Quanto ci costa l'AI del Pro
+
+Dal documento dei costi, invariato: **il piano gratuito resta a costo zero** per
+noi (gira nel browser o su modelli nostri). Il Pro accende i commerciali.
+
+Default **FLUX.2 pro** ($0,015/immagine), **Ideogram v3** ($0,030) quando serve
+testo leggibile dentro l'immagine, **Recraft v3** ($0,040) per loghi e
+vettoriale, **PhotoRoom** ($0,020) per lo scontorno premium.
+
+Un Pro generoso — 80 immagini + 20 poster + 30 scontorni al mese — costa
+**~$2,40** contro **~$10,70** di ricavo: **78% di margine lordo** prima di
+Stripe e infrastruttura.
+
+**Il rischio non e' il costo medio, e' il singolo che macina.** Dieci utenti su
+mille che generano diecimila immagini si mangiano il margine di tutti. Il tetto
+di uso equo non e' una furbizia: e' la condizione perche' «senza contare i
+crediti» resti vero per i normali. Va scritto nella pagina dei prezzi in chiaro.
+
+### La pubblicita', e cosa serve PRIMA di farla
+
+Tre cose, e nessuna e' facoltativa:
+
+1. **Il buco degli abbonamenti chiuso** (voce qui sopra). Portare mille persone
+   su un prodotto dove chi non paga tiene il Pro vuol dire crescere e perdere
+   soldi insieme.
+2. **Sapere da dove arrivano.** Link tracciati e pagina d'atterraggio per
+   campagna. Senza, dopo un mese sappiamo quanto abbiamo speso e non quanto ha
+   reso.
+3. **Gli account social**, che oggi non esistono. Mezza giornata, ma senza non
+   parte niente.
+
+**L'idea dei video con l'AI e' giusta, con tre correzioni.**
+
+**Il protagonista e' lo schermo, non la persona.** Per un prodotto visivo il
+formato «guarda cosa faccio in venti secondi» batte la persona che parla in
+camera: il volto serve nei primi due secondi per fermare lo scorrimento, il
+resto dev'essere il prodotto che fa una cosa che sembra magia. E li montiamo
+**dentro Immaginia** — l'annuncio fatto con la cosa che vende.
+
+**I volti si prendono in licenza, e si dichiarano.** TikTok e Meta obbligano a
+etichettare i contenuti generati con l'AI, e un volto che somiglia a una persona
+vera e' un problema legale, non di immagine. Per noi l'etichetta non e' una
+scomodita': e' il messaggio — *questo annuncio e' fatto con l'AI, come tutto
+quello che puoi fare tu*.
+
+**Le lingue sono il nostro vantaggio e costano quasi niente**: gli stessi venti
+secondi doppiati con voce sincronizzata in dieci lingue moltiplicano per dieci
+il pubblico a parita' di girato. Trentadue lingue nel prodotto, e l'annuncio in
+swahili che porta su un'app in swahili e' una cosa che Canva non fa.
+
+**Il conto:** ~$24-29/mese per gli avatar, ~$3/minuto via API (trenta video da
+venti secondi = ~$30), doppiaggio incluso, montaggio zero perche' e' nostro.
+**Circa 60€/mese** per la macchina. Il budget pubblicitario vero e' a parte, e
+si mette **solo dietro ai video che hanno gia' funzionato gratis**.
+
+### Cosa entra in coda da questa voce
+
+Da me: la pagina pubblica «noi contro Canva», le pagine d'atterraggio e i link
+tracciati, il pannello che dice quanti arrivano/creano/tornano, i modelli di
+annuncio dentro Immaginia, e i modelli AI commerciali del Pro col tetto di uso
+equo.
+
+Da Marco: aprire gli account social, il prezzo annuale su Stripe, il budget, e
+se il volto e' un avatar in licenza o una persona vera.
+
+---
+
 ## 🔴 RICHIESTA DI MARCO (30/7) — abbonamenti: incassare, e cosa succede quando NON si incassa
 
 **Marco, parole sue:** «facciamo gli abbonamenti… mensile o abbonamento
