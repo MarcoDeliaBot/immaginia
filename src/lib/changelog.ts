@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-71",
+    date: "2026-07-31",
+    title: "Il flusso di revisione compare quando serve",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Il riquadro «Flusso di revisione» adesso si vede solo se lavori con qualcuno: se hai invitato una persona su una bacheca o su un progetto. Chi lavora da solo trova la pagina delle bacheche pulita, e la funzione ricompare da sola quando invita qualcuno.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-70",
     date: "2026-07-31",
     title: "La bacheca: allegati, copertina e nome",

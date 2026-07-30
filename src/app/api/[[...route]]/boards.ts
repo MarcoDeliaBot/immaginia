@@ -30,6 +30,7 @@ import {
   testoValido,
 } from "@/features/board/board-card";
 import { costruisciIcs } from "@/features/board/board-ics";
+import { lavoraConQualcuno } from "@/lib/server/collaborazione";
 import { sendCardEmail } from "@/lib/send-email";
 import {
   aggiungiAllegato,
@@ -97,7 +98,10 @@ const app = new Hono()
   .get("/", verifyAuth(), async (c) => {
     const me = chi(c);
     if (!me) return c.json({ error: "Unauthorized" }, 401);
-    return c.json({ data: await bacheche(me) });
+    // `collabora` decide se proporre il flusso di revisione: e' una funzione
+    // che serve quando c'e' qualcuno che approva, e a chi lavora da solo e'
+    // solo un riquadro grande in mezzo ai piedi.
+    return c.json({ data: await bacheche(me), collabora: await lavoraConQualcuno(me) });
   })
   .post(
     "/",

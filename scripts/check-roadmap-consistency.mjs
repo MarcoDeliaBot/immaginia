@@ -1901,7 +1901,7 @@ check(
 // LA PORTA: il flusso di revisione non deve tornare in cima. La prova misura le
 // posizioni in PIXEL — l'esistenza del riquadro non direbbe niente sull'ordine.
 check(
-  read("e2e/smoke-bacheche.mjs").includes("le TUE bacheche vengono prima del flusso"),
+  read("e2e/smoke-bacheche.mjs").includes("le TUE bacheche restano sopra"),
   "una prova misura che le tue bacheche stiano sopra il flusso di revisione",
 );
 // Le decisioni di Marco del 30/7 stanno scritte dove si cercano.
@@ -2148,6 +2148,42 @@ check(
     'data-testid="scheda-progetto"',
   ) && /if \(patch\.projectId !== undefined\)/.test(read("src/lib/server/boards.ts")),
   "un progetto si collega a una scheda gia' scritta",
+);
+
+// ── Release 71 (31/7) — il flusso di revisione compare quando serve ────────
+// NASCONDERE NON E' CANCELLARE: la rotta resta, e il riquadro dipende da un
+// segnale del server. Se qualcuno un giorno togliesse la pagina «per pulizia»,
+// sparirebbe l'unica cosa che le bacheche non fanno.
+check(
+  existsSync(resolve(root, "src/app/(dashboard)/board/revisione/page.tsx")) &&
+    read("src/app/(dashboard)/board/boards-list.tsx").includes("{collabora && ("),
+  "il flusso di revisione si nasconde ma resta raggiungibile al suo indirizzo",
+);
+// NEL DUBBIO SI NASCONDE: una lettura fallita non deve riportare il riquadro.
+check(
+  /catch \{[\s\S]{0,400}return false;/.test(read("src/lib/server/collaborazione.ts")),
+  "se il segnale non si legge, il flusso di revisione resta nascosto",
+);
+// LA PROVA GUARDA LE DUE DIREZIONI: una che vedesse solo l'assenza sarebbe
+// verde anche se la funzione fosse sparita per sempre.
+const provaBacheche = read("e2e/smoke-bacheche.mjs");
+check(
+  provaBacheche.includes("chi lavora da solo non vede il flusso") &&
+    provaBacheche.includes("chi lavora con qualcuno lo rivede"),
+  "la prova verifica sia che sparisca sia che ricompaia",
+);
+// I TIPI DI FILE SI ELENCANO, su ENTRAMBE le porte: due porte che accettano
+// cose diverse sono due porte di cui una prima o poi si dimentica.
+// Solo le righe di CODICE: il commento qui accanto SPIEGA che `image/svg+xml`
+// non va accettato, e cercarlo nel file intero pescava quello. E' la stessa
+// trappola gia' vista cinque volte — un controllo che legge la spiegazione
+// invece del fatto e' un controllo che mente.
+const uploadThing = read("src/app/api/uploadthing/core.ts").replace(/^\s*\/\/.*$/gm, "");
+check(
+  !/f\(\{\s*image:/.test(uploadThing) &&
+    /"image\/png"/.test(uploadThing) &&
+    !/svg/i.test(uploadThing),
+  "anche UploadThing elenca i tipi, e l'SVG non c'e'",
 );
 
 console.log(

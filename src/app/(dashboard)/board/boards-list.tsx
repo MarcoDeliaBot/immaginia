@@ -33,6 +33,10 @@ interface BachecaSintesi {
 
 export const BoardsList = () => {
   const [elenco, setElenco] = useState<BachecaSintesi[]>([]);
+  // Falso finche' il server non dice il contrario: nel dubbio si nasconde.
+  // Mostrarlo per un istante e poi farlo sparire sarebbe peggio che non
+  // mostrarlo affatto.
+  const [collabora, setCollabora] = useState(false);
   const [caricando, setCaricando] = useState(true);
   const [creando, setCreando] = useState(false);
   const [nome, setNome] = useState("");
@@ -42,6 +46,7 @@ export const BoardsList = () => {
       const r = await fetch("/api/boards");
       const b = r.ok ? await r.json() : null;
       setElenco(Array.isArray(b?.data) ? b.data : []);
+      setCollabora(Boolean(b?.collabora));
     } catch {
       setElenco([]);
     } finally {
@@ -174,6 +179,15 @@ export const BoardsList = () => {
           ))}
         </div>
       )}
+      {/* ── SI MOSTRA SOLO A CHI LAVORA CON QUALCUNO (31/7) ──
+          Il 30/7 era in cima e Marco ci e' finito dentro convinto che fosse la
+          Bacheca; spostarlo in fondo non e' bastato, perche' il problema non
+          era la posizione — era che a chi lavora da solo quel riquadro non
+          serve e basta. La funzione NON si tocca: resta intera al suo
+          indirizzo, e ricompare da sola il giorno in cui inviti qualcuno.
+          Nascondere non e' cancellare. */}
+      {collabora && (
+      <>
       {/* ── LA BACHECA CHE NON SI CREA (spostata in FONDO il 30/7) ──
           Stava in cima, in un riquadro viola grande. Marco ha cliccato la cosa
           più evidente ed è finito nel vecchio flusso a quattro colonne — quello
@@ -199,6 +213,8 @@ export const BoardsList = () => {
           </span>
         </span>
       </Link>
+      </>
+      )}
     </div>
   );
 };

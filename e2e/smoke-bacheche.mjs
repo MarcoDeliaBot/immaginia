@@ -55,6 +55,8 @@ let colonnaMossa = null;
 let colonnaRinominata = null;
 let cartaCreata = null;
 let invitato = null;
+// Lo dice il SERVER, come nella vita vera: la prova lo cambia e ricarica.
+let collabora = false;
 
 await pg.route("**/api/auth/session**", json({
   user: { id: "u1", name: "Marco", email: "marco.delia@gmail.com" },
@@ -104,7 +106,10 @@ await pg.route("**/api/boards**", (r) => {
     })(r);
   }
   if (metodo === "POST") return json({ ok: true, id: "b-nuova" })(r);
-  return json({ data: [{ id: "b1", nome: "Campagna di settembre", carte: 2 }] })(r);
+  return json({
+    data: [{ id: "b1", nome: "Campagna di settembre", carte: 2 }],
+    collabora,
+  })(r);
 });
 
 /** Quante schede si vedono in una colonna, contate nel DOM. */
@@ -120,14 +125,21 @@ try {
   await pg.waitForSelector('[data-testid="boards-list"]', { timeout: 30_000 });
   check(true, "/board mostra l'elenco delle bacheche, non piu' quattro colonne fisse");
 
-  const revisione = await pg.getAttribute('[data-testid="board-revisione"]', "href");
-  check(revisione === "/board/revisione", `il flusso di revisione non e' sparito (${revisione})`);
+  // ── SI MOSTRA SOLO A CHI LAVORA CON QUALCUNO (31/7) ──
+  // A chi lavora da solo il riquadro non serve: spostarlo in fondo non era
+  // bastato, perche' il problema non era la posizione.
+  check(
+    (await pg.locator('[data-testid="board-revisione"]').count()) === 0,
+    "chi lavora da solo non vede il flusso di revisione",
+  );
 
-  // ── E STA SOTTO LE TUE (30/7) ──
-  // Stava in cima, in un riquadro viola grande: Marco ha cliccato la cosa piu'
-  // evidente ed e' finito nel vecchio flusso a quattro colonne, convinto che
-  // fosse «la bacheca». Un riquadro piu' vistoso di quello che stai cercando E'
-  // una porta sbagliata, anche se dietro c'e' una funzione che serve.
+  // ── MA RICOMPARE QUANDO SERVE, E STA SOTTO LE TUE ──
+  // Nascondere non e' cancellare: il giorno in cui inviti qualcuno la funzione
+  // deve tornare da sola, o si e' persa per sempre.
+  collabora = true;
+  await pg.reload({ waitUntil: "domcontentloaded" });
+  await pg.waitForSelector('[data-testid="boards-list"]', { timeout: 30_000 });
+  await pg.waitForTimeout(500);
   const posizioni = await pg.evaluate(() => {
     const rev = document.querySelector('[data-testid="board-revisione"]');
     const mie = [...document.querySelectorAll('a[href^="/board/"]')].filter(
@@ -138,9 +150,10 @@ try {
       prima: mie.length ? mie[0].getBoundingClientRect().top : -1,
     };
   });
+  check(posizioni.rev > 0, "chi lavora con qualcuno lo rivede");
   check(
     posizioni.prima > 0 && posizioni.rev > posizioni.prima,
-    `le TUE bacheche vengono prima del flusso di revisione (${Math.round(posizioni.prima)}px contro ${Math.round(posizioni.rev)}px)`,
+    `e le TUE bacheche restano sopra (${Math.round(posizioni.prima)}px contro ${Math.round(posizioni.rev)}px)`,
   );
   check(
     Boolean(await pg.$('[data-testid="board-riga-b1"]')),

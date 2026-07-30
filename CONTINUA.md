@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-70). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-71). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,47 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-71: il flusso di revisione compare quando serve
+
+**Marco: «ok nascondilo».**
+
+**NASCONDERE NON E' CANCELLARE.** Il riquadro era in cima a `/board` e Marco ci
+e' finito dentro convinto che fosse la Bacheca. Il 30/7 l'ho spostato in fondo e
+NON E' BASTATO: il problema non era la posizione, era che a chi lavora da solo
+quel riquadro non serve — parla di «avvisi a chi deve muoversi» quando non c'e'
+nessuno da avvisare.
+
+Ora si mostra SOLO a chi lavora con qualcuno (ha invitato una persona su una
+bacheca, o ha un compagno su un progetto), e ricompare DA SOLO il giorno in cui
+inviti qualcuno. La funzione non e' toccata: resta intera a `/board/revisione`.
+Cancellarla avrebbe buttato via l'unica cosa che le bacheche non fanno — stati
+che non si saltano, il ruolo che impedisce di approvare il proprio lavoro, le
+mail automatiche.
+
+NEL DUBBIO SI NASCONDE: se la lettura fallisce il riquadro non compare.
+Mostrarlo per errore riporta la confusione che questa modifica toglie;
+nasconderlo per errore lascia una funzione raggiungibile dal suo indirizzo.
+
+**BUCO SVG CHIUSO ANCHE SULL'ALTRA PORTA.** Il caricamento degli allegati usava
+la CATEGORIA `image` di UploadThing, che comprende `image/svg+xml`. Quei file
+stanno su utfs.io e non sul nostro dominio — quindi non c'entrano con «pagine
+ingannevoli» — ma il tipo non ha ragione di essere accettato da nessuna delle
+due porte. Ora i tipi si ELENCANO, e l'elenco e' lo stesso di `/api/upload`: due
+porte che accettano cose diverse sono due porte di cui una si dimentica.
+
+**SU «PAGINE INGANNEVOLI».** Causa chiusa dal 29/7, riverificata oggi: niente
+SVG nei caricamenti, file serviti con `default-src 'none'; sandbox`. Il flag NON
+si spegne da solo — serve «Richiedi esame» in Search Console. Gliel'avevo
+scritto il 29/7 e NON GLIELO HO PIU' RICORDATO IN SEI GIORNI. Una cosa che tiene
+l'interstiziale rosso di Chrome sul sito va ripetuta a ogni consegna finche' non
+e' chiusa, non sepolta in un documento.
+
+PROVE: la prova verifica LE DUE DIREZIONI — che chi lavora da solo non lo veda,
+e che ricompaia sotto le proprie bacheche quando serve. Una che guardasse solo
+l'assenza sarebbe verde anche se la funzione fosse sparita per sempre.
 
 ---
 
