@@ -35,7 +35,24 @@ export interface ColonnaLetta {
   posizione: number;
 }
 
-export interface CartaLetta {
+interface RigaCorpo {
+  descrizione: string;
+  completata: boolean;
+  scadenza: string | null;
+  etichette: string;
+  colore: string | null;
+}
+
+/** Cosa vale una scheda finche' la migrazione v29 non e' passata. */
+const CORPO_VUOTO: RigaCorpo = {
+  descrizione: "",
+  completata: false,
+  scadenza: null,
+  etichette: "",
+  colore: null,
+};
+
+export interface CartaLetta extends RigaCorpo {
   id: string;
   columnId: string;
   projectId: string | null;
@@ -44,6 +61,10 @@ export interface CartaLetta {
   copertina: string | null;
   larghezza: number | null;
   altezza: number | null;
+  /** Quante voci da spuntare, quante fatte, quanti commenti. */
+  check: number;
+  fatte: number;
+  commenti: number;
 }
 
 const nuovoId = () => crypto.randomUUID();
@@ -280,9 +301,76 @@ export const bacheca = async (userId: string, boardId: string) => {
       LIMIT 500
     `);
 
+    // ── IL CORPO DELLE SCHEDE, IN UNA QUERY A PARTE (v29, 30/7) ──
+    // Non nella `SELECT` qui sopra: se la migrazione v29 non e' ancora stata
+    // eseguita, quelle colonne non esistono e la query FALLIREBBE INTERA —
+    // cioe' la bacheca si aprirebbe vuota, come se le schede fossero sparite.
+    // Separata, il peggio che succede e' una bacheca senza etichette finche'
+    // qualcuno non preme il pulsante in produzione.
+    const corpi = new Map<string, RigaCorpo>();
+    try {
+      const extra = await db.execute(sql`
+        SELECT "id", "descrizione", "completata", "scadenza", "etichette", "colore"
+        FROM "board_card" WHERE "boardId" = ${boardId} LIMIT 500
+      `);
+      for (const x of rowsOf(extra)) {
+        corpi.set(String(x.id), {
+          descrizione: String(x.descrizione ?? ""),
+          completata: Boolean(x.completata),
+          scadenza: x.scadenza ? new Date(String(x.scadenza)).toISOString() : null,
+          etichette: String(x.etichette ?? ""),
+          colore: x.colore ? String(x.colore) : null,
+        });
+      }
+    } catch {}
+
+    // Anche lo sfondo: stessa ragione, stessa cautela.
+    let sfondo: string | null = null;
+    try {
+      const r = await db.execute(sql`SELECT "sfondo" FROM "board" WHERE "id" = ${boardId} LIMIT 1`);
+      const v = rowsOf(r)[0]?.sfondo;
+      sfondo = v ? String(v) : null;
+    } catch {}
+
+    // Quante voci da spuntare e quanti commenti ha ogni scheda: si mostrano
+    // SULLA scheda, come su Trello, perche' e' l'informazione che dice «qui
+    // dentro c'e' del lavoro» senza doverla aprire.
+    const conteggi = new Map<string, { check: number; fatte: number; commenti: number }>();
+    const conta = (id: string) => {
+      const c = conteggi.get(id) ?? { check: 0, fatte: 0, commenti: 0 };
+      conteggi.set(id, c);
+      return c;
+    };
+    try {
+      const r = await db.execute(sql`
+        SELECT k."cardId", COUNT(*)::int AS "tot",
+               COUNT(*) FILTER (WHERE k."fatta")::int AS "fatte"
+        FROM "board_check" k
+        JOIN "board_card" c ON c."id" = k."cardId"
+        WHERE c."boardId" = ${boardId}
+        GROUP BY k."cardId"
+      `);
+      for (const x of rowsOf(r)) {
+        const c = conta(String(x.cardId));
+        c.check = Number(x.tot ?? 0);
+        c.fatte = Number(x.fatte ?? 0);
+      }
+    } catch {}
+    try {
+      const r = await db.execute(sql`
+        SELECT m."cardId", COUNT(*)::int AS "tot"
+        FROM "board_comment" m
+        JOIN "board_card" c ON c."id" = m."cardId"
+        WHERE c."boardId" = ${boardId}
+        GROUP BY m."cardId"
+      `);
+      for (const x of rowsOf(r)) conta(String(x.cardId)).commenti = Number(x.tot ?? 0);
+    } catch {}
+
     return {
       id: String(riga.id),
       nome: String(riga.nome ?? ""),
+      sfondo,
       // Il ruolo torna insieme ai dati: il client non lo ricalcola, lo applica.
       ruolo,
       membri: await membriBacheca(boardId),
@@ -303,6 +391,8 @@ export const bacheca = async (userId: string, boardId: string) => {
         copertina: x.copertina ? String(x.copertina) : null,
         larghezza: x.larghezza ? Number(x.larghezza) : null,
         altezza: x.altezza ? Number(x.altezza) : null,
+        ...(corpi.get(String(x.id)) ?? CORPO_VUOTO),
+        ...(conteggi.get(String(x.id)) ?? { check: 0, fatte: 0, commenti: 0 }),
       })) as CartaLetta[],
     };
   } catch {
@@ -448,6 +538,269 @@ export const cancellaCarta = async (boardId: string, cardId: string) => {
       DELETE FROM "board_card" WHERE "id" = ${cardId} AND "boardId" = ${boardId}
     `);
     await tocca(boardId);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CORPO DELLA SCHEDA (v29, 30/7).
+//
+// Tutto quello che sta sotto ha la stessa forma: `permesso` decide, la query
+// porta sempre il `boardId`, e il `catch` torna `false` invece di far cadere la
+// pagina. La ragione del `boardId` in ogni `WHERE` non e' la prudenza generica:
+// senza, chi ha una bacheca sua potrebbe indovinare l'id di una scheda altrui e
+// scriverci sopra — l'id non e' un segreto, il permesso si'.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** La scheda esiste ed e' su QUESTA bacheca? */
+const cartaDiBacheca = async (boardId: string, cardId: string): Promise<boolean> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT 1 FROM "board_card" WHERE "id" = ${cardId} AND "boardId" = ${boardId} LIMIT 1
+    `);
+    return rowsOf(r).length > 0;
+  } catch {
+    return false;
+  }
+};
+
+export interface PatchCarta {
+  titolo?: string;
+  descrizione?: string;
+  completata?: boolean;
+  scadenza?: string | null;
+  etichette?: string;
+  colore?: string | null;
+}
+
+/**
+ * Cambia una scheda. Ogni campo e' facoltativo e si scrive solo se e' arrivato:
+ * mandare l'oggetto intero vorrebbe dire che due persone che modificano campi
+ * diversi si cancellano a vicenda.
+ */
+export const aggiornaCarta = async (
+  boardId: string,
+  cardId: string,
+  patch: PatchCarta,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    if (patch.titolo !== undefined) {
+      await db.execute(sql`
+        UPDATE "board_card" SET "titolo" = ${patch.titolo}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.descrizione !== undefined) {
+      await db.execute(sql`
+        UPDATE "board_card" SET "descrizione" = ${patch.descrizione}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.completata !== undefined) {
+      await db.execute(sql`
+        UPDATE "board_card" SET "completata" = ${patch.completata}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.scadenza !== undefined) {
+      // `null` cancella la scadenza. Una stringa vuota sarebbe una data non
+      // valida: si normalizza qui, non nel client.
+      const quando = patch.scadenza ? new Date(patch.scadenza) : null;
+      const valida = quando && Number.isFinite(quando.getTime()) ? quando : null;
+      await db.execute(sql`
+        UPDATE "board_card" SET "scadenza" = ${valida}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.etichette !== undefined) {
+      await db.execute(sql`
+        UPDATE "board_card" SET "etichette" = ${patch.etichette}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.colore !== undefined) {
+      await db.execute(sql`
+        UPDATE "board_card" SET "colore" = ${patch.colore}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    await db.execute(sql`UPDATE "board" SET "updatedAt" = now() WHERE "id" = ${boardId}`);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/** Lo sfondo della bacheca. */
+export const cambiaSfondo = async (boardId: string, sfondo: string): Promise<boolean> => {
+  try {
+    await db.execute(sql`UPDATE "board" SET "sfondo" = ${sfondo} WHERE "id" = ${boardId}`);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// ── LE COSE DA SPUNTARE ────────────────────────────────────────────────────
+
+export interface VoceLetta {
+  id: string;
+  testo: string;
+  fatta: boolean;
+  posizione: number;
+}
+
+export const vociCarta = async (boardId: string, cardId: string): Promise<VoceLetta[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT k."id", k."testo", k."fatta", k."posizione"
+      FROM "board_check" k
+      JOIN "board_card" c ON c."id" = k."cardId"
+      WHERE k."cardId" = ${cardId} AND c."boardId" = ${boardId}
+      ORDER BY k."posizione" ASC LIMIT 200
+    `);
+    return rowsOf(r).map((x) => ({
+      id: String(x.id),
+      testo: String(x.testo ?? ""),
+      fatta: Boolean(x.fatta),
+      posizione: Number(x.posizione ?? 0),
+    }));
+  } catch {
+    return [];
+  }
+};
+
+export const aggiungiVoce = async (
+  boardId: string,
+  cardId: string,
+  testo: string,
+): Promise<string | null> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return null;
+  try {
+    const esistenti = await vociCarta(boardId, cardId);
+    const id = nuovoId();
+    const posizione = (esistenti.at(-1)?.posizione ?? 0) + PASSO;
+    await db.execute(sql`
+      INSERT INTO "board_check" ("id", "cardId", "testo", "posizione")
+      VALUES (${id}, ${cardId}, ${testo}, ${posizione})
+    `);
+    return id;
+  } catch {
+    return null;
+  }
+};
+
+export const spuntaVoce = async (
+  boardId: string,
+  cardId: string,
+  voceId: string,
+  fatta: boolean,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    await db.execute(sql`
+      UPDATE "board_check" SET "fatta" = ${fatta}
+      WHERE "id" = ${voceId} AND "cardId" = ${cardId}
+    `);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+export const cancellaVoce = async (
+  boardId: string,
+  cardId: string,
+  voceId: string,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    await db.execute(sql`
+      DELETE FROM "board_check" WHERE "id" = ${voceId} AND "cardId" = ${cardId}
+    `);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+// ── I COMMENTI ─────────────────────────────────────────────────────────────
+
+export interface CommentoLetto {
+  id: string;
+  autore: string;
+  autoreId: string;
+  testo: string;
+  quando: string;
+}
+
+export const commentiCarta = async (
+  boardId: string,
+  cardId: string,
+): Promise<CommentoLetto[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT m."id", m."userId", m."autoreNome", m."testo", m."createdAt"
+      FROM "board_comment" m
+      JOIN "board_card" c ON c."id" = m."cardId"
+      WHERE m."cardId" = ${cardId} AND c."boardId" = ${boardId}
+      ORDER BY m."createdAt" DESC LIMIT 200
+    `);
+    return rowsOf(r).map((x) => ({
+      id: String(x.id),
+      autoreId: String(x.userId ?? ""),
+      autore: String(x.autoreNome ?? ""),
+      testo: String(x.testo ?? ""),
+      quando: new Date(String(x.createdAt)).toISOString(),
+    }));
+  } catch {
+    return [];
+  }
+};
+
+export const aggiungiCommento = async (
+  boardId: string,
+  cardId: string,
+  userId: string,
+  autore: string,
+  testo: string,
+): Promise<string | null> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return null;
+  try {
+    const id = nuovoId();
+    await db.execute(sql`
+      INSERT INTO "board_comment" ("id", "cardId", "userId", "autoreNome", "testo")
+      VALUES (${id}, ${cardId}, ${userId}, ${autore}, ${testo})
+    `);
+    return id;
+  } catch {
+    return null;
+  }
+};
+
+/** Un commento lo cancella chi l'ha scritto, o il proprietario della bacheca. */
+export const cancellaCommento = async (
+  boardId: string,
+  cardId: string,
+  commentoId: string,
+  userId: string,
+  proprietario: boolean,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    if (proprietario) {
+      await db.execute(sql`
+        DELETE FROM "board_comment" WHERE "id" = ${commentoId} AND "cardId" = ${cardId}
+      `);
+    } else {
+      await db.execute(sql`
+        DELETE FROM "board_comment"
+        WHERE "id" = ${commentoId} AND "cardId" = ${cardId} AND "userId" = ${userId}
+      `);
+    }
     return true;
   } catch {
     return false;

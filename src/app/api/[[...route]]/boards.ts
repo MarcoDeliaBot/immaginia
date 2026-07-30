@@ -18,6 +18,24 @@ import { zValidator } from "@hono/zod-validator";
 
 import { PASSO } from "@/features/board/board-order";
 import {
+  MAX_COMMENTO,
+  MAX_DESCRIZIONE,
+  MAX_VOCE,
+  copertinaValida,
+  leggiEtichette,
+  scriviEtichette,
+  testoValido,
+} from "@/features/board/board-card";
+import {
+  aggiornaCarta,
+  aggiungiCommento,
+  aggiungiVoce,
+  cambiaSfondo,
+  cancellaCommento,
+  cancellaVoce,
+  commentiCarta,
+  spuntaVoce,
+  vociCarta,
   aggiungiCarta,
   aggiungiColonna,
   bacheca,
@@ -256,6 +274,168 @@ const app = new Hono()
       return c.json({ error: "non-trovata" }, 404);
     }
     await togliMembro(id, c.req.param("chi"));
+    return c.json({ ok: true });
+  })
+  // ── IL CORPO DELLA SCHEDA (v29, 30/7) ─────────────────────────────────────
+  // Una rotta sola per tutti i campi, ognuno facoltativo: mandare l'oggetto
+  // intero vorrebbe dire che due persone che cambiano campi diversi si
+  // cancellano a vicenda.
+  .patch(
+    "/:id/carte/:carta/corpo",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({
+        titolo: z.string().optional(),
+        descrizione: z.string().optional(),
+        completata: z.boolean().optional(),
+        scadenza: z.string().nullable().optional(),
+        etichette: z.array(z.string()).optional(),
+        colore: z.string().nullable().optional(),
+      }),
+    ),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const b = c.req.valid("json");
+      const ok = await aggiornaCarta(id, c.req.param("carta"), {
+        ...(b.titolo !== undefined ? { titolo: nomeValido(b.titolo, 140) ?? "" } : {}),
+        ...(b.descrizione !== undefined
+          ? { descrizione: testoValido(b.descrizione, MAX_DESCRIZIONE) }
+          : {}),
+        ...(b.completata !== undefined ? { completata: b.completata } : {}),
+        ...(b.scadenza !== undefined ? { scadenza: b.scadenza } : {}),
+        // Le etichette passano SEMPRE dal filtro: quello che arriva dal browser
+        // non decide cosa finisce nel database.
+        ...(b.etichette !== undefined
+          ? { etichette: scriviEtichette(leggiEtichette(b.etichette.join(","))) }
+          : {}),
+        ...(b.colore !== undefined ? { colore: copertinaValida(b.colore) } : {}),
+      });
+      if (!ok) return c.json({ error: "non-trovata" }, 404);
+      return c.json({ ok: true });
+    },
+  )
+  .patch(
+    "/:id/sfondo",
+    verifyAuth(),
+    zValidator("json", z.object({ sfondo: z.string() })),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      // Lo sfondo lo cambia il PROPRIETARIO: e' l'aspetto della bacheca di
+      // qualcun altro, non il proprio lavoro dentro.
+      if (!me || !(await permesso(me, id, "proprietario"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      await cambiaSfondo(id, c.req.valid("json").sfondo);
+      return c.json({ ok: true });
+    },
+  )
+  // ── LE COSE DA SPUNTARE ───────────────────────────────────────────────────
+  .get("/:id/carte/:carta/dettaglio", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "lettore"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    const carta = c.req.param("carta");
+    return c.json({
+      data: {
+        voci: await vociCarta(id, carta),
+        commenti: await commentiCarta(id, carta),
+      },
+    });
+  })
+  .post(
+    "/:id/carte/:carta/voci",
+    verifyAuth(),
+    zValidator("json", z.object({ testo: z.string() })),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const testo = testoValido(c.req.valid("json").testo, MAX_VOCE);
+      if (!testo) return c.json({ error: "voce-vuota" }, 400);
+      const voce = await aggiungiVoce(id, c.req.param("carta"), testo);
+      if (!voce) return c.json({ error: "non-trovata" }, 404);
+      return c.json({ ok: true, id: voce });
+    },
+  )
+  .patch(
+    "/:id/carte/:carta/voci/:voce",
+    verifyAuth(),
+    zValidator("json", z.object({ fatta: z.boolean() })),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const ok = await spuntaVoce(
+        id,
+        c.req.param("carta"),
+        c.req.param("voce"),
+        c.req.valid("json").fatta,
+      );
+      if (!ok) return c.json({ error: "non-trovata" }, 404);
+      return c.json({ ok: true });
+    },
+  )
+  .delete("/:id/carte/:carta/voci/:voce", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "editor"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    await cancellaVoce(id, c.req.param("carta"), c.req.param("voce"));
+    return c.json({ ok: true });
+  })
+  // ── I COMMENTI ────────────────────────────────────────────────────────────
+  // Commenta anche il LETTORE: e' il senso di invitare qualcuno a guardare —
+  // che possa dire la sua senza poter spostare il lavoro.
+  .post(
+    "/:id/carte/:carta/commenti",
+    verifyAuth(),
+    zValidator("json", z.object({ testo: z.string() })),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "lettore"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const testo = testoValido(c.req.valid("json").testo, MAX_COMMENTO);
+      if (!testo) return c.json({ error: "commento-vuoto" }, 400);
+      const nome = c.get("authUser").token?.name;
+      const commento = await aggiungiCommento(
+        id,
+        c.req.param("carta"),
+        me,
+        typeof nome === "string" ? nome.slice(0, 80) : "",
+        testo,
+      );
+      if (!commento) return c.json({ error: "non-trovata" }, 404);
+      return c.json({ ok: true, id: commento });
+    },
+  )
+  .delete("/:id/carte/:carta/commenti/:commento", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "lettore"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    await cancellaCommento(
+      id,
+      c.req.param("carta"),
+      c.req.param("commento"),
+      me,
+      await permesso(me, id, "proprietario"),
+    );
     return c.json({ ok: true });
   })
   .delete("/:id/carte/:carta", verifyAuth(), async (c) => {

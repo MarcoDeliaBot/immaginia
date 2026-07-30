@@ -61,6 +61,7 @@ export const MIGRATED_TABLES = [
   "brand_kit.multi",
   "bacheche",
   "bacheche.condivise",
+  "bacheche.schede",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -731,6 +732,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v27();
   // v28 (30/7): le bacheche si condividono.
   await v28();
+  await v29();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -814,5 +816,72 @@ const v28 = async () => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "board_member_user_idx" ON "board_member" ("userId")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v29 — LA SCHEDA HA UN CORPO (30/7 — segnalazione di Marco: «nella bacheca
+// manca praticamente tutto»).
+//
+// Una scheda era un titolo, una posizione e un progetto. Su Trello una scheda
+// e' il posto dove il lavoro VIVE: descrizione, etichette, scadenza, cose da
+// spuntare, e la conversazione di chi ci lavora. Senza quelle, una bacheca e'
+// un elenco spostabile — che e' esattamente l'impressione che ha avuto Marco.
+//
+// ── COLONNE SU UNA TABELLA CHE ESISTE GIA' ──
+// Sono aggiunte con `ADD COLUMN IF NOT EXISTS`, e — importante — la lettura
+// delle nuove colonne sta in una query SEPARATA da quella di base. Cosi' una
+// bacheca continua ad aprirsi anche PRIMA che questa migrazione sia stata
+// eseguita: si vedono le schede come ieri, senza il corpo. Metterle nella
+// stessa `SELECT` avrebbe fatto sparire tutte le schede fino al momento in cui
+// qualcuno preme il pulsante in produzione.
+//
+// ── LE ETICHETTE SONO UNA STRINGA, NON UNA TABELLA ──
+// Sono al massimo sei, prese da un elenco fisso, e servono SEMPRE tutte insieme
+// alla scheda. Una tabella di appoggio vorrebbe dire una join in piu' a ogni
+// apertura della bacheca per un dato che sta in venti caratteri.
+// ─────────────────────────────────────────────────────────────────────────────
+const v29 = async () => {
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "descrizione" text NOT NULL DEFAULT ''`);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "completata" boolean NOT NULL DEFAULT false`);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "scadenza" timestamp`);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "etichette" text NOT NULL DEFAULT ''`);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "colore" text`);
+  // Lo sfondo della bacheca: e' la prima cosa che si vede, ed e' la ragione per
+  // cui una bacheca di Trello si riconosce a colpo d'occhio fra le altre.
+  await db.execute(sql`ALTER TABLE "board" ADD COLUMN IF NOT EXISTS "sfondo" text`);
+
+  // Le voci da spuntare: queste SI' una tabella, perche' sono tante, si
+  // riordinano, e non servono quando si guarda la bacheca — solo quando si
+  // apre la scheda.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_check" (
+      "id" text PRIMARY KEY,
+      "cardId" text NOT NULL,
+      "testo" text NOT NULL,
+      "fatta" boolean NOT NULL DEFAULT false,
+      "posizione" double precision NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_check_card_idx" ON "board_check" ("cardId", "posizione")
+  `);
+
+  // I commenti. `autoreNome` si scrive QUI invece di leggerlo con una join a
+  // ogni apertura: e' il nome al momento del commento, ed e' anche quello che
+  // resta giusto se la persona cambia nome o esce dalla bacheca.
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_comment" (
+      "id" text PRIMARY KEY,
+      "cardId" text NOT NULL,
+      "userId" text NOT NULL,
+      "autoreNome" text NOT NULL DEFAULT '',
+      "testo" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_comment_card_idx" ON "board_comment" ("cardId", "createdAt")
   `);
 };

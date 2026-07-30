@@ -33,7 +33,16 @@ import { toast } from "sonner";
 import { draggable, dropTargetForElements, monitorForElements } from "@atlaskit/pragmatic-drag-and-drop/element/adapter";
 import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 
+import {
+  COLORE_SCADENZA,
+  SFONDI,
+  etichettaPerId,
+  leggiEtichette,
+  sfondoPerId,
+  statoScadenza,
+} from "@/features/board/board-card";
 import { inOrdine, posizionePerIndice } from "@/features/board/board-order";
+import { CardPanel } from "./card-panel";
 import { ProjectPicker } from "./project-picker";
 import { ShareBoard, type Membro } from "./share-board";
 
@@ -49,6 +58,19 @@ interface Carta {
   titolo: string;
   posizione: number;
   copertina: string | null;
+  // ── IL CORPO (v29, 30/7) ──
+  // Arrivano insieme alla bacheca perche' si mostrano SULLA scheda: e' quello
+  // che rende una bacheca leggibile a colpo d'occhio. Facoltativi: finche' la
+  // migrazione v29 non e' passata il server non li manda, e la bacheca deve
+  // aprirsi lo stesso.
+  descrizione?: string;
+  completata?: boolean;
+  scadenza?: string | null;
+  etichette?: string;
+  colore?: string | null;
+  check?: number;
+  fatte?: number;
+  commenti?: number;
 }
 interface Bacheca {
   id: string;
@@ -56,6 +78,7 @@ interface Bacheca {
   /** «proprietario» | «editor» | «lettore» — deciso dal server, qui si applica. */
   ruolo?: string;
   membri?: Membro[];
+  sfondo?: string | null;
   colonne: Colonna[];
   carte: Carta[];
 }
@@ -65,14 +88,19 @@ const Scheda = ({
   carta,
   indice,
   colonne,
+  adesso,
   onSposta,
   onElimina,
+  onApri,
 }: {
   carta: Carta;
   indice: number;
   colonne: Colonna[];
+  /** L'istante arriva da FUORI: leggere l'orologio nel render e' il #418. */
+  adesso: number | null;
   onSposta: (cartaId: string, colonnaId: string, indice: number) => void;
   onElimina: (cartaId: string) => void;
+  onApri: (carta: Carta) => void;
 }) => {
   const nodo = useRef<HTMLDivElement>(null);
   const [presa, setPresa] = useState(false);
@@ -106,10 +134,45 @@ const Scheda = ({
       ref={nodo}
       data-testid={`carta-${carta.id}`}
       data-colonna={carta.columnId}
-      className={`group rounded-xl border bg-white p-2.5 shadow-sm transition ${
+      data-completata={carta.completata ? "1" : "0"}
+      data-colore={carta.colore ?? ""}
+      onClick={(e) => {
+        // Il clic apre la scheda, tranne sui comandi che hanno gia' il loro
+        // gesto: aprire il pannello mentre si preme «togli» sarebbe un pannello
+        // che si apre su una scheda che sta sparendo.
+        if ((e.target as HTMLElement).closest("button,a,input")) return;
+        onApri(carta);
+      }}
+      className={`group cursor-pointer rounded-xl border bg-white p-2.5 shadow-sm transition ${
         presa ? "opacity-40" : "hover:shadow-md"
       }`}
     >
+      {/* La striscia di colore: si trova con l'occhio, senza leggere. */}
+      {carta.colore && (
+        <div
+          data-testid={`carta-colore-${carta.id}`}
+          className="mb-2 h-2 w-full rounded"
+          style={{ background: etichettaPerId(carta.colore)?.bg }}
+        />
+      )}
+      {leggiEtichette(carta.etichette).length > 0 && (
+        <div className="mb-1.5 flex flex-wrap gap-1">
+          {leggiEtichette(carta.etichette).map((id) => {
+            const e = etichettaPerId(id);
+            if (!e) return null;
+            return (
+              <span
+                key={id}
+                data-testid={`carta-${carta.id}-etichetta-${id}`}
+                className="rounded px-1.5 py-0.5 text-[11.5px] font-bold"
+                style={{ background: e.bg, color: e.fg }}
+              >
+                {e.nome}
+              </span>
+            );
+          })}
+        </div>
+      )}
       {carta.copertina && (
         <div className="relative mb-2 flex h-24 w-full items-center justify-center overflow-hidden rounded-lg bg-[#f5f6fa]">
           <Image
@@ -143,6 +206,40 @@ const Scheda = ({
         </button>
       </div>
 
+      {/* I SEGNALI: dicono «qui dentro c'e' del lavoro» senza dover aprire. */}
+      {(carta.scadenza || (carta.check ?? 0) > 0 || (carta.commenti ?? 0) > 0) && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 pl-5">
+          {carta.scadenza && (
+            <span
+              data-testid={`carta-${carta.id}-scadenza`}
+              className={`rounded px-1.5 py-0.5 text-[11.5px] font-semibold ${
+                COLORE_SCADENZA[
+                  statoScadenza(new Date(carta.scadenza), !!carta.completata, adesso ?? 0)
+                ]
+              }`}
+            >
+              {carta.scadenza.slice(0, 10)}
+            </span>
+          )}
+          {(carta.check ?? 0) > 0 && (
+            <span
+              data-testid={`carta-${carta.id}-check`}
+              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+            >
+              &#9745; {carta.fatte ?? 0}/{carta.check}
+            </span>
+          )}
+          {(carta.commenti ?? 0) > 0 && (
+            <span
+              data-testid={`carta-${carta.id}-commenti`}
+              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+            >
+              &#128172; {carta.commenti}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* La via da tastiera e da telefono. Resta anche col trascinamento. */}
       {altre.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-1">
@@ -168,6 +265,12 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
   const [caricando, setCaricando] = useState(true);
   const [nuovaColonna, setNuovaColonna] = useState("");
   const [nuovaCarta, setNuovaCarta] = useState<Record<string, string>>({});
+  // ── LA SCHEDA APERTA (30/7) ──
+  const [aperta, setAperta] = useState<Carta | null>(null);
+  // L'orologio si accende DOPO il montaggio: leggerlo durante il disegno
+  // farebbe un HTML diverso fra server e browser — il #418, pagato tre volte.
+  const [adesso, setAdesso] = useState<number | null>(null);
+  useEffect(() => setAdesso(Date.now()), []);
 
   const ricarica = useCallback(async () => {
     try {
@@ -372,6 +475,17 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
     await ricarica();
   };
 
+  const cambiaSfondo = async (id: string) => {
+    // Ottimistico: lo sfondo si vede subito. Se il server rifiuta, la ricarica
+    // successiva rimette quello vero.
+    setDati((s) => (s ? { ...s, sfondo: id } : s));
+    await fetch(`/api/boards/${boardId}/sfondo`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sfondo: id }),
+    });
+  };
+
   if (caricando) {
     return (
       <p className="p-6 text-[15px] text-muted-foreground">
@@ -395,11 +509,45 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
     );
   }
 
+  const sfondo = sfondoPerId(dati.sfondo);
+
   return (
-    <div data-testid="board-view" data-board={dati.id} className="space-y-5">
+    <div
+      data-testid="board-view"
+      data-board={dati.id}
+      data-sfondo={sfondo.id}
+      // Lo sfondo esce dal contenitore della pagina: una bacheca con la cornice
+      // bianca intorno sembra un documento, non uno spazio di lavoro.
+      className="-mx-4 -mt-4 space-y-5 p-4 sm:mx-0 sm:rounded-2xl sm:p-5"
+      style={{ background: sfondo.css }}
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-[26px] font-bold tracking-tight text-slate-900">{dati.nome}</h1>
+        <h1
+          className={`text-[26px] font-bold tracking-tight ${
+            sfondo.scuro ? "text-white" : "text-slate-900"
+          }`}
+        >
+          {dati.nome}
+        </h1>
         <div className="flex items-center gap-3">
+          {dati.ruolo === "proprietario" && (
+            <div className="flex items-center gap-1" data-testid="board-sfondi">
+              {SFONDI.map((sf) => (
+                <button
+                  key={sf.id}
+                  type="button"
+                  data-testid={`board-sfondo-${sf.id}`}
+                  aria-pressed={sfondo.id === sf.id}
+                  title={sf.nome}
+                  onClick={() => void cambiaSfondo(sf.id)}
+                  className={`size-6 rounded-lg border-2 transition ${
+                    sfondo.id === sf.id ? "border-white ring-2 ring-slate-900/30" : "border-white/40"
+                  }`}
+                  style={{ background: sf.css }}
+                />
+              ))}
+            </div>
+          )}
           <ShareBoard
             boardId={dati.id}
             membri={dati.membri ?? []}
@@ -428,6 +576,8 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             onProgetto={(pr) => void aggiungiProgetto(colonna.id, pr)}
             onSpostaCarta={(id, col, i) => void sposta(id, col, i)}
             onEliminaCarta={(id) => void eliminaCarta(id)}
+            onApri={setAperta}
+            adesso={adesso}
           />
         ))}
 
@@ -454,6 +604,34 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
           </button>
         </div>
       </div>
+
+      {/* ── LA SCHEDA APERTA ──
+          Si rilegge da `dati` invece di usare la copia catturata al clic: dopo
+          una scrittura la bacheca si ricarica, e un pannello fermo alla
+          versione vecchia mostrerebbe l'etichetta appena tolta. */}
+      {aperta &&
+        (() => {
+          const viva = dati.carte.find((c) => c.id === aperta.id) ?? aperta;
+          return (
+            <CardPanel
+              boardId={boardId}
+              carta={{
+                id: viva.id,
+                titolo: viva.titolo,
+                projectId: viva.projectId,
+                copertina: viva.copertina,
+                descrizione: viva.descrizione ?? "",
+                completata: viva.completata ?? false,
+                scadenza: viva.scadenza ?? null,
+                etichette: viva.etichette ?? "",
+                colore: viva.colore ?? null,
+              }}
+              puoScrivere={dati.ruolo !== "lettore"}
+              onChiudi={() => setAperta(null)}
+              onCambiato={() => void ricarica()}
+            />
+          );
+        })()}
     </div>
   );
 };
@@ -472,6 +650,8 @@ const ColonnaVista = ({
   onProgetto,
   onSpostaCarta,
   onEliminaCarta,
+  onApri,
+  adesso,
 }: {
   colonna: Colonna;
   colonne: Colonna[];
@@ -485,6 +665,8 @@ const ColonnaVista = ({
   onProgetto: (progetto: { id: string; name: string }) => void;
   onSpostaCarta: (id: string, col: string, i: number) => void;
   onEliminaCarta: (id: string) => void;
+  onApri: (carta: Carta) => void;
+  adesso: number | null;
 }) => {
   const nodo = useRef<HTMLDivElement>(null);
   const maniglia = useRef<HTMLButtonElement>(null);
@@ -607,8 +789,10 @@ const ColonnaVista = ({
             carta={carta}
             indice={i}
             colonne={colonne}
+            adesso={adesso}
             onSposta={onSpostaCarta}
             onElimina={onEliminaCarta}
+            onApri={onApri}
           />
         ))}
       </div>
