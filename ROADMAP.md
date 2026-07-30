@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -79,6 +79,98 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ RELEASE 2026.07.30-63 — le presentazioni col tuo brand, le clip a velocità variabile
+
+**Marco: «fai il punto 1, 2 e il 3 fino al completamento».** I tre punti della
+lista di stamattina.
+
+### 0 · Una correzione, prima di tutto
+
+Nella lista avevo scritto che delle presentazioni AI «manca il passo dalla
+scaletta alle diapositive impaginate». **Non era vero**: `buildDeck` le impagina
+dal 17/7 — formato, colonne, grafici, copertina. Ho riletto il codice invece di
+fidarmi della mia nota, e quello che mancava è più preciso: il deck nasceva con
+una **tavolozza inventata dall'AI**, bella e di nessuno. Chi ha un Brand Kit si
+ritrovava una presentazione coi colori di un altro.
+
+Stesso controllo sul video: i **sottotitoli automatici** non sono da fare — ci
+sono dal 26/7, con Whisper che gira nel browser e l'audio che non esce dal
+computer. Restano davvero da fare le **transizioni** e i **titoli animati**.
+
+### 1 · La casella «per il tuo brand» si ricorda
+
+Chi ha un Brand Kit lo vuole *sempre*. Rimetterlo a ogni apertura era un dazio
+su una preferenza che non cambia mai. Ora la scelta vive in `localStorage`
+(`immaginia.templates.conBrand`), **letta in un effetto e mai durante il
+disegno** — leggere `localStorage` mentre React rende è il difetto #418, pagato
+tre volte in un giorno.
+
+### 2 · Le clip video vanno al rallentatore, o veloci
+
+Sei velocità (0.25× → 4×), solo per i video: **un'immagine ferma non ha una
+velocità, ha una durata**, ed è già la casella accanto.
+
+**L'aritmetica sta fuori dalla pagina** (`features/video/clip-speed.ts`), perché
+tocca quattro cose che devono restare d'accordo: quanto dura la clip sul
+montaggio, dove guardare dentro il file sorgente, cosa fa l'anteprima, cosa si
+scrive nella riga di ffmpeg. Se una sola sbaglia il difetto non è un errore: è
+un audio che scivola di mezzo secondo — la cosa che si nota per ultima e che
+rovina il filmato intero. 22 prove unitarie la misurano.
+
+**La trappola vera era `atempo`.** Il filtro audio di ffmpeg accetta un fattore
+fra 0.5 e 2.0: a 4× la riga non dà un errore leggibile, semplicemente il
+segmento non nasce e l'esportazione muore su «conversione fallita». Si
+incatenano: 4× = `atempo=2,atempo=2`.
+
+**E anche il ripiego tiene la velocità.** Quando un filtro colore non è
+supportato, l'export riprova con una riga «sicura». Se lì la velocità sparisse,
+il segmento durerebbe quanto il taglio intero mentre il montaggio lo conta
+accorciato: da lì in poi **ogni clip successiva scivolerebbe**, e il ripiego
+passerebbe per un successo.
+
+**Tre punti che si spostavano insieme**, trovati leggendo il codice e non
+dall'interfaccia: il **taglio** (`Forbici`) usava un istante del montaggio come
+se fosse un istante del file; il **trascinamento dei bordi** muoveva la sorgente
+alla velocità del mouse invece che a quella della clip; la **trascrizione
+automatica** estraeva l'audio a velocità naturale, e da lì tutti i sottotitoli
+successivi si sarebbero spostati in avanti.
+
+**Un difetto trovato per strada, che non c'entrava con la velocità.** I filmati
+**registrati** — MediaRecorder, OBS, quasi ogni `.webm` da uno screen recorder —
+dichiarano durata `Infinity` finché non si cerca oltre la fine. Era una
+particolarità nota di Chromium che qui diventava una clip con `end = Infinity`:
+barra larga `NaN`, impossibile da tagliare. Ora si cerca oltre la fine e la
+durata vera si trova.
+
+### 3 · Le presentazioni AI nascono col tuo brand
+
+**Il brand entra prima che le diapositive esistano.** Non si riusa `applicaBrand`
+— quello lavora sul JSON a disegno già fatto, cerca i colori usati e li
+sostituisce. Qui si arriva prima: la tavolozza è ancora un oggetto di sei valori,
+e sostituirla alla fonte è più preciso e più economico. Il deck **nasce** giusto
+invece di nascere sbagliato e venire corretto.
+
+**Fondo e testo non si toccano mai.** Sono la leggibilità, non l'identità: un kit
+con due colori scuri sul fondo renderebbe illeggibili tutte le diapositive in
+blocco. Dal kit si prende il colore principale e l'accento — la stessa scelta
+della ricolorazione dei template.
+
+**Con un colore solo, l'accento resta quello del deck.** Due elementi dello
+stesso identico colore smettono di distinguersi: la diapositiva perderebbe
+gerarchia invece di guadagnare identità.
+
+**Mezzo kit cambia mezza tipografia.** Chi ha dichiarato solo il carattere dei
+titoli non ha scelto di usarlo anche nel corpo.
+
+### Prove
+
+`tests/clip-speed.test.ts` (22) · `tests/brand-deck.test.ts` (14) ·
+`e2e/smoke-video-velocita.mjs` — che **registra un filmato vero nel browser**,
+perché un mp4 finto di quattro byte dura zero secondi e una barra lunga zero
+resta lunga zero a qualunque velocità: sarebbe stata verde senza misurare niente.
 
 ---
 

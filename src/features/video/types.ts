@@ -35,6 +35,8 @@
 // posizione sopravvive.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { durataConVelocita } from "./clip-speed";
+
 /** Formati supportati. Le proporzioni sono quelle richieste dalle piattaforme. */
 export type VideoFormatId = "16:9" | "9:16" | "1:1" | "4:5";
 
@@ -118,6 +120,12 @@ export interface VideoClip {
   rotate: number;
   /** Volume della clip, 0..1. */
   volume: number;
+  /**
+   * Velocita' di riproduzione (30/7): 0.25 = rallentatore, 4 = accelerato.
+   * Facoltativa perche' i progetti salvati prima non ce l'hanno — e un
+   * progetto vecchio deve riaprirsi, non rifiutarsi.
+   */
+  speed?: number;
 }
 
 /** Il documento del progetto: tutto ciò che serve per ricostruirlo. */
@@ -134,7 +142,9 @@ export interface VideoProject {
 }
 
 export const clipDuration = (c: VideoClip): number =>
-  c.kind === "image" ? c.imgDur : Math.max(0.05, c.end - c.start);
+  c.kind === "image"
+    ? c.imgDur
+    : durataConVelocita(Math.max(0.05, c.end - c.start), c.speed);
 
 export const projectDuration = (p: VideoProject): number =>
   p.clips.reduce((s, c) => s + clipDuration(c), 0);

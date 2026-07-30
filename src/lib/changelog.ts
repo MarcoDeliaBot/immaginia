@@ -37,6 +37,29 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-63",
+    date: "2026-07-30",
+    title: "Le presentazioni col tuo brand, le clip al rallentatore",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Le presentazioni che scrive l'AI nascono coi colori e i caratteri del tuo Brand Kit: c'e' una casella «per il tuo brand» accanto al testo, e si ricorda. Il fondo e il colore del testo restano quelli scelti dal modello, cosi' le diapositive restano leggibili — dal tuo brand si prendono il colore principale e l'accento.",
+      },
+      {
+        kind: "nuovo",
+        text: "Nello Studio Video ogni clip ha la sua velocita': dal rallentatore a quattro volte piu' veloce. La barra sulla timeline si accorcia o si allunga di conseguenza, l'audio segue senza diventare stridulo, e sulla clip resta scritto «2×» cosi' lo vedi senza doverla selezionare. Le immagini non ce l'hanno: una foto ferma ha una durata, non una velocita'.",
+      },
+      {
+        kind: "corretto",
+        text: "I filmati registrati con uno screen recorder (i .webm) entravano nel montaggio con una durata sbagliata e non si potevano tagliare. Adesso la loro durata vera viene trovata.",
+      },
+      {
+        kind: "migliorato",
+        text: "La casella «per il tuo brand» accanto ai template si ricorda della tua scelta: se lavori sempre col tuo marchio non devi piu' riaccenderla ogni volta.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-62",
     date: "2026-07-30",
     title: "Bacheche condivise, e i tuoi traguardi sul profilo",

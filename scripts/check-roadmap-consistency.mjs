@@ -1772,6 +1772,57 @@ check(
   "gli attestati sul profilo si leggono in cache, e hanno la prova in browser",
 );
 
+// ── Release 63 (30/7) — presentazioni col brand, clip a velocita' variabile ──
+// FONDO E TESTO NON SI TOCCANO. E' il confine che tiene leggibili le
+// diapositive: un kit con due colori scuri sul fondo le renderebbe illeggibili
+// tutte insieme. Si controlla che dal kit escano SOLO `primary` e `accent`.
+const brandDeck = read("src/features/brand/brand-deck.ts");
+check(
+  /primary: colori\[0\]/.test(brandDeck) &&
+    /accent: colori\[1\] \?\? tavolozza\.accent/.test(brandDeck) &&
+    !/\bbg: colori\[/.test(brandDeck) &&
+    !/\btext: colori\[/.test(brandDeck),
+  "nel deck il brand cambia colore principale e accento, mai fondo e testo",
+);
+// Il brand entra PRIMA che le diapositive esistano: `buildDeck` deve ricevere
+// la tavolozza gia' sostituita, non un disegno da ricolorare dopo.
+const barraAi = read("src/features/editor/components/ai-sidebar.tsx");
+check(
+  barraAi.includes("tavolozzaColBrand(grezzo.palette, kit)") &&
+    barraAi.indexOf("tavolozzaColBrand") < barraAi.indexOf("buildDeck(editor, spec, cover)") &&
+    read("src/features/editor/utils/deck.ts").includes("spec.fonts ?? fontForStyle"),
+  "la presentazione nasce col brand dentro, invece di essere ricolorata dopo",
+);
+// `atempo` fuori da 0.5–2.0 non da' un errore leggibile: il segmento non nasce
+// e l'export muore su «conversione fallita». La catena deve restare.
+const velocita = read("src/features/video/clip-speed.ts");
+check(
+  /const ATEMPO_MAX = 2/.test(velocita) &&
+    /while \(n > ATEMPO_MAX\)/.test(velocita) &&
+    read("tests/clip-speed.test.ts").includes("ATEMPO NON SUPERA MAI 2"),
+  "la velocita' audio si spezza in piu' `atempo`, e una prova lo verifica",
+);
+// Il ripiego «sicuro» dell'export DEVE tenere la velocita': senza, il segmento
+// durerebbe quanto il taglio intero mentre il montaggio lo conta accorciato, e
+// da li' in poi ogni clip successiva scivolerebbe — col ripiego che passa per
+// un successo. Si guarda dentro il corpo di `vfPlainFor`, non nel file intero.
+const paginaVideo = read("src/app/video/page.tsx");
+const corpoRipiego = paginaVideo.slice(
+  paginaVideo.indexOf("const vfPlainFor"),
+  paginaVideo.indexOf("const names: string[]"),
+);
+check(
+  corpoRipiego.includes("sptsFor(c)") && paginaVideo.includes("sorgenteDaLocale(at.clip.start"),
+  "anche il ripiego dell'export tiene la velocita', e l'anteprima guarda nel punto giusto",
+);
+// La prova in browser REGISTRA un filmato: un mp4 finto dura zero secondi, e
+// una barra lunga zero resta lunga zero a qualunque velocita'.
+check(
+  read("e2e/smoke-video-velocita.mjs").includes("MediaRecorder") &&
+    read("package.json").includes("e2e/smoke-video-velocita.mjs"),
+  "la velocita' ha una prova in browser che misura una durata vera",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

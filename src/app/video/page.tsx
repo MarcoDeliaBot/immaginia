@@ -69,6 +69,16 @@ import { VideoTimeline } from "@/features/video/timeline";
 import { condividiVideo, puoCondividere } from "@/features/video/share";
 import { ridimensionaClip, spostaNellaSequenza } from "@/features/video/clip-edit";
 import { PX_PER_SEC_DEFAULT } from "@/features/video/timeline-model";
+import {
+  VELOCITA,
+  durataConVelocita,
+  espressioneAtempo,
+  etichettaVelocita,
+  filtroSetpts,
+  normalizzaVelocita,
+  sorgenteDaLocale,
+  velocitaAlterata,
+} from "@/features/video/clip-speed";
 import { loadProjectDoc, saveProjectDoc } from "@/features/video/project-storage";
 
 type FF = any;
@@ -89,6 +99,7 @@ interface Clip {
   caption: string; // testo/titolo sovrimpresso (vuoto = nessuno)
   captionPos: CaptionPos; // posizione verticale del testo
   rotate: number; // rotazione in gradi: 0 / 90 / 180 / 270
+  speed: number; // velocita' di riproduzione: 0.25 = rallentatore, 4 = veloce
 }
 type CaptionPos = "top" | "center" | "bottom";
 // espressione ffmpeg per la rotazione (transpose è nel core)
@@ -202,8 +213,11 @@ const FILTERS: { id: string; key: TranslationKey; css: string; ff: string }[] = 
 const cssFilter = (id: string) => FILTERS.find((f) => f.id === id)?.css ?? "none";
 
 const uid = () => "c" + Math.random().toString(36).slice(2, 9);
+// La velocita' entra QUI, e da qui si propaga a tutto: righello, testina,
+// posizione dei sottotitoli, durata totale. E' il punto in cui una clip a 2×
+// smette di occupare dieci secondi di montaggio e ne occupa cinque.
 const clipDur = (c: Clip) =>
-  c.kind === "image" ? c.imgDur : Math.max(0.1, c.end - c.start);
+  c.kind === "image" ? c.imgDur : durataConVelocita(Math.max(0.1, c.end - c.start), c.speed);
 
 const RES: { id: string; w: number; h: number; label: string }[] = [
   { id: "landscape", w: 1280, h: 720, label: "720p · 16:9" },
@@ -497,7 +511,9 @@ export default function VideoStudioPage() {
       else img.onload = () => draw(img.naturalWidth, img.naturalHeight);
     } else {
       const v = el as HTMLVideoElement;
-      const want = at.clip.start + at.local;
+      // Al secondo 3 di una clip a 2× si deve vedere il secondo 6 del file: il
+      // tempo locale sul montaggio NON e' il tempo nella sorgente.
+      const want = sorgenteDaLocale(at.clip.start, at.local, at.clip.speed);
       if (!playingRef.current && Math.abs(v.currentTime - want) > 0.08) {
         v.currentTime = want;
         v.onseeked = () => {
@@ -530,6 +546,9 @@ export default function VideoStudioPage() {
         const v = getMedia(after.clip) as HTMLVideoElement;
         v.currentTime = after.clip.start;
         v.muted = after.clip.muted;
+        // `playbackRate` si rimette a ogni cambio: e' una proprieta'
+        // dell'ELEMENTO, e l'elemento sopravvive alla clip che l'ha creato.
+        v.playbackRate = normalizzaVelocita(after.clip.speed);
         v.play().catch(() => {});
       }
     }
@@ -555,8 +574,9 @@ export default function VideoStudioPage() {
     const at = locate(curRef.current);
     if (at?.clip.kind === "video") {
       const v = getMedia(at.clip) as HTMLVideoElement;
-      v.currentTime = at.clip.start + at.local;
+      v.currentTime = sorgenteDaLocale(at.clip.start, at.local, at.clip.speed);
       v.muted = at.clip.muted;
+      v.playbackRate = normalizzaVelocita(at.clip.speed);
       v.play().catch(() => {});
     }
     const m = musicRef.current;
@@ -626,18 +646,42 @@ export default function VideoStudioPage() {
         caption: "",
         captionPos: "bottom",
         rotate: 0,
+        speed: 1,
       };
       if (isVideo) {
         await new Promise<void>((resolve) => {
           const v = document.createElement("video");
           v.preload = "metadata";
           v.src = url;
-          v.onloadedmetadata = () => {
-            clip.mediaDur = v.duration || 0;
-            clip.end = v.duration || 0;
+          // ── DURATA «INFINITY» (30/7) ──
+          // I filmati REGISTRATI — MediaRecorder, OBS, la maggior parte dei
+          // .webm che escono da uno screen recorder — dichiarano durata
+          // infinita finche' non si cerca oltre la fine: e' una particolarita'
+          // nota di Chromium, non un file rotto. Senza questo controllo `end`
+          // diventava `Infinity`, la barra sulla timeline larga `NaN`, e la
+          // clip non si poteva ne' tagliare ne' accelerare. Cercare oltre la
+          // fine costringe il browser a calcolare la durata vera.
+          const conDurata = (durata: number) => {
+            clip.mediaDur = durata;
+            clip.end = durata;
             // miniatura dal primo frame (se il codec è decodificabile)
-            v.currentTime = Math.min(0.1, (v.duration || 0) / 2);
+            v.currentTime = Math.min(0.1, durata / 2);
+          };
+          const durataValida = () => Number.isFinite(v.duration) && v.duration > 0;
+          v.onloadedmetadata = () => {
+            if (durataValida()) conDurata(v.duration);
+            else {
+              v.ondurationchange = () => {
+                if (!durataValida()) return;
+                v.ondurationchange = null;
+                conDurata(v.duration);
+              };
+              v.currentTime = 1e6;
+            }
             v.onseeked = () => {
+              // La cerca «oltre la fine» non e' quella della miniatura: si
+              // aspetta che la durata sia nota prima di disegnare.
+              if (!durataValida() || v.currentTime > clip.mediaDur) return;
               try {
                 const cv = document.createElement("canvas");
                 cv.width = 120;
@@ -648,7 +692,11 @@ export default function VideoStudioPage() {
               resolve();
             };
             v.onerror = () => resolve();
-            setTimeout(() => resolve(), 1500); // codec non decodificabile: avanti
+            // Piu' tempo quando la durata va cercata: la ricerca oltre la fine
+            // di un file lungo prende qualche secondo, e arrendersi a un secondo
+            // e mezzo vorrebbe dire aggiungere una clip di durata zero — che poi
+            // sembra un difetto del montaggio, non dell'attesa.
+            setTimeout(() => resolve(), durataValida() ? 1500 : 6000);
           };
           v.onerror = () => resolve();
         });
@@ -803,7 +851,11 @@ export default function VideoStudioPage() {
     const r = ridimensionaClip({
       clip: { kind: c.kind, mediaDur: c.mediaDur, start: c.start, end: c.end, imgDur: c.imgDur },
       lato,
-      deltaSec,
+      // Il mouse si muove sul MONTAGGIO, i tagli vivono nella SORGENTE: su una
+      // clip a 2× un centimetro di trascinamento vale due secondi di filmato.
+      // Senza questa conversione il bordo seguirebbe il puntatore a meta'
+      // velocita' e sembrerebbe che la timeline sia impastata.
+      deltaSec: c.kind === "video" ? deltaSec * normalizzaVelocita(c.speed) : deltaSec,
       fps: 30,
     });
     updateClip(id, { start: r.start, end: r.end, imgDur: r.imgDur });
@@ -930,8 +982,13 @@ export default function VideoStudioPage() {
       left.imgDur = local;
       right.imgDur = c.imgDur - local;
     } else {
-      left.end = c.start + local;
-      right.start = c.start + local;
+      // `local` e' un istante sul MONTAGGIO, `start`/`end` sono istanti nel
+      // FILE: a velocita' diversa da 1 sono due scale diverse, e tagliare col
+      // numero sbagliato dividerebbe la clip in un punto che non e' quello
+      // dove sta la testina.
+      const taglio = sorgenteDaLocale(c.start, local, c.speed);
+      left.end = taglio;
+      right.start = taglio;
     }
     setClips((prev) => {
       const next = [...prev];
@@ -986,10 +1043,18 @@ export default function VideoStudioPage() {
       const H = res.h;
       const vfBase = `scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=black`;
       const vfTail = `fps=30,format=yuv420p`;
+      // La velocita' entra nella riga di ffmpeg subito dopo la rotazione e
+      // PRIMA della dissolvenza: `fade` conta gli istanti sui tempi in USCITA,
+      // e su una clip a 2× una dissolvenza calcolata prima di `setpts`
+      // durerebbe il doppio di quella che si vede nell'anteprima.
+      const sptsFor = (c: Clip) => (c.kind === "video" ? filtroSetpts(c.speed) : null);
+      const afFor = (c: Clip) => (c.kind === "video" ? espressioneAtempo(c.speed) : null);
       const vfFor = (c: Clip) => {
         const parts: string[] = [];
         const rp = rotFF(c.rotate);
         if (rp) parts.push(rp); // ruota PRIMA di scalare così la cornice combacia
+        const sp = sptsFor(c);
+        if (sp) parts.push(sp);
         parts.push(vfBase);
         const fx = FILTERS.find((f) => f.id === c.filter)?.ff;
         if (fx) parts.push(fx);
@@ -1007,6 +1072,12 @@ export default function VideoStudioPage() {
         const parts: string[] = [];
         const rp = rotFF(c.rotate);
         if (rp) parts.push(rp);
+        // La velocita' resta anche qui. Toglierla renderebbe il segmento lungo
+        // quanto il taglio intero mentre il montaggio lo conta accorciato: da
+        // li' in poi ogni clip successiva scivolerebbe, e il ripiego passerebbe
+        // per un successo.
+        const sp = sptsFor(c);
+        if (sp) parts.push(sp);
         parts.push(vfBase, vfTail);
         return parts.join(",");
       };
@@ -1038,9 +1109,13 @@ export default function VideoStudioPage() {
           } else {
             // 1° tentativo: con l'audio della sorgente (saltato se la clip è mutata)
             if (!c.muted) {
+              const af = afFor(c);
               await ff.exec([
                 "-ss", String(c.start), "-to", String(c.end), "-i", inName,
                 "-vf", vfStr, "-r", "30",
+                // Senza `atempo` la traccia audio resterebbe lunga quanto il
+                // taglio originale: la voce continuerebbe sopra la clip dopo.
+                ...(af ? ["-filter:a", af] : []),
                 "-c:v", "libx264", "-preset", "ultrafast",
                 "-c:a", "aac", "-ar", "44100", "-ac", "2",
                 seg,
@@ -1303,9 +1378,14 @@ export default function VideoStudioPage() {
           const ext = c.file.name.match(/\.\w+$/)?.[0] ?? ".mp4";
           const src = `asrin${i}${ext}`;
           await ff.writeFile(src, await fetchFile(c.file));
+          // Anche qui la velocita' conta: i tempi dei sottotitoli si riferiscono
+          // al montaggio finale, e un'estrazione a velocita' naturale li
+          // sposterebbe tutti in avanti a partire dalla prima clip accelerata.
+          const af = c.kind === "video" ? espressioneAtempo(c.speed) : null;
           await ff.exec([
             "-ss", String(c.start), "-to", String(c.end), "-i", src,
-            "-vn", "-ar", "16000", "-ac", "1", name,
+            "-vn", ...(af ? ["-filter:a", af] : []),
+            "-ar", "16000", "-ac", "1", name,
           ]).catch(() => {});
           await ff.deleteFile(src).catch(() => {});
         }
@@ -1607,6 +1687,10 @@ export default function VideoStudioPage() {
                 fade: c.fade,
                 rotate: c.rotate,
                 volume: 1,
+                // Senza questo la barra resterebbe lunga quanto il taglio
+                // intero mentre il righello conta la clip accorciata: la
+                // timeline direbbe una cosa e il filmato ne farebbe un'altra.
+                speed: c.speed,
                 hasCaption: Boolean(c.caption.trim()),
                 thumb: c.thumb,
                 cssFilter: cssFilter(c.filter),
@@ -1972,6 +2056,41 @@ export default function VideoStudioPage() {
                         className="w-24 text-[14px]"
                       />
                       <span className="text-[13.5px] text-slate-500">s</span>
+                    </div>
+                    {/* ── VELOCITÀ (30/7) ──
+                        Solo per i video: un'immagine ferma non ha una velocità,
+                        ha una durata — ed è già la casella qui sopra. Bottoni e
+                        non uno slider perché i valori che servono davvero sono
+                        sei, e centrarne uno preciso trascinando è una lotta. */}
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13.5px] text-slate-600">{t("video.speed")}</span>
+                      <div className="flex flex-wrap gap-1.5" data-testid="clip-speed">
+                        {VELOCITA.map((v) => (
+                          <button
+                            key={v}
+                            type="button"
+                            data-testid={`clip-speed-${v}`}
+                            aria-pressed={normalizzaVelocita(sel.speed) === v}
+                            onClick={() => updateClip(sel.id, { speed: v })}
+                            className={cn(
+                              "rounded-lg border px-2.5 py-1.5 text-[13px] font-medium tabular-nums transition",
+                              normalizzaVelocita(sel.speed) === v
+                                ? "border-primary bg-primary text-white"
+                                : "text-slate-600 hover:border-primary/50",
+                            )}
+                          >
+                            {etichettaVelocita(v)}
+                          </button>
+                        ))}
+                      </div>
+                      {velocitaAlterata(sel.speed) && (
+                        <span
+                          data-testid="clip-speed-durata"
+                          className="text-[13px] tabular-nums text-slate-500"
+                        >
+                          {fmtT(clipDur(sel))}
+                        </span>
+                      )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Button size="sm" variant="outline" onClick={extractAudio} disabled={!!busy}>

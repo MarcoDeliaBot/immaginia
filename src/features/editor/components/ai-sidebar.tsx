@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fabric } from "fabric";
 import { toast } from "sonner";
 import {
@@ -31,7 +31,14 @@ import {
   buildMagicDesign,
   sanitizeSpec,
 } from "@/features/editor/utils/magic-design";
-import { buildDeck, sanitizeDeck } from "@/features/editor/utils/deck";
+import { buildDeck, fontForStyle, sanitizeDeck } from "@/features/editor/utils/deck";
+import { useBrandKit } from "@/features/brand/api/use-brand-kit";
+import {
+  brandDeckApplicabile,
+  caratteriColBrand,
+  quantoCambia,
+  tavolozzaColBrand,
+} from "@/features/brand/brand-deck";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -44,6 +51,9 @@ interface AiSidebarProps {
   activeTool: ActiveTool;
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
+
+/** Dove si ricorda che le presentazioni vanno fatte col Brand Kit. */
+const CHIAVE_BRAND_DECK = "immaginia.deck.conBrand";
 
 type Mode = "menu" | "genera" | "scrivi" | "magic" | "presentazione" | "switch";
 
@@ -91,6 +101,26 @@ export const AiSidebar = ({
   const [txtPrompt, setTxtPrompt] = useState("");
   const [magicPrompt, setMagicPrompt] = useState("");
   const [deckPrompt, setDeckPrompt] = useState("");
+
+  // ── LA PRESENTAZIONE COL TUO BRAND (30/7) ──
+  // La scelta si ricorda, come per i modelli in Dashboard: chi ha un Brand Kit
+  // lo vuole *sempre*, e rimetterlo a ogni presentazione e' un dazio che si
+  // paga per una preferenza che non cambia mai. Si legge nell'effetto e mai
+  // durante il render: `localStorage` non esiste sul server, e leggerlo mentre
+  // si disegna e' il difetto #418 — gia' pagato tre volte in un giorno.
+  const { data: kit } = useBrandKit();
+  const [deckBrand, setDeckBrand] = useState(false);
+  useEffect(() => {
+    try {
+      setDeckBrand(localStorage.getItem(CHIAVE_BRAND_DECK) === "1");
+    } catch {}
+  }, []);
+  const cambiaDeckBrand = (acceso: boolean) => {
+    setDeckBrand(acceso);
+    try {
+      localStorage.setItem(CHIAVE_BRAND_DECK, acceso ? "1" : "0");
+    } catch {}
+  };
 
   // ── MAGIC SWITCH (#47+#29, Fase 4): nuovo formato + nuova lingua in un
   // gesto — resize magico della pagina corrente e poi ogni testo tradotto
@@ -204,10 +234,29 @@ export const AiSidebar = ({
 
   const applyDeck = async (raw: unknown) => {
     if (!editor) return;
-    const spec = sanitizeDeck(raw, deckPrompt);
+    const grezzo = sanitizeDeck(raw, deckPrompt);
+    // ── IL BRAND ENTRA PRIMA CHE LE SLIDE ESISTANO (30/7) ──
+    // La tavolozza e' ancora un oggetto di sei valori: sostituirla qui e' piu'
+    // preciso ed economico che ricolorare un disegno gia' fatto. Fondo e testo
+    // NON si toccano: sono la leggibilita', non l'identita'.
+    const conBrand = deckBrand && brandDeckApplicabile(kit);
+    const spec = conBrand
+      ? {
+          ...grezzo,
+          palette: tavolozzaColBrand(grezzo.palette, kit),
+          fonts: caratteriColBrand(fontForStyle(grezzo.style), kit),
+        }
+      : grezzo;
     const cover = await fetchCover(spec.title);
     buildDeck(editor, spec, cover);
     toast.success(t("ai.deck.success", { n: spec.slides.length }));
+    if (conBrand) {
+      const n = quantoCambia(kit);
+      // Si dice anche quando il kit ha cambiato POCO: un kit con un colore solo
+      // sposta una cosa sola, e senza il numero sembrerebbe non aver fatto
+      // niente.
+      toast.success(t("ai.deck.brand", { n: String(n) }));
+    }
     onChangeActiveTool("select");
   };
 
@@ -488,6 +537,25 @@ export const AiSidebar = ({
               <p className="text-[13px] text-muted-foreground -mt-1">
                 {t("ai.deck.hint")}
               </p>
+              {/* La casella si vede SOLO a chi un Brand Kit ce l'ha davvero:
+                  a chi non l'ha compilato prometterebbe una cosa che non
+                  succede, ed e' peggio del non offrirla. Stessa etichetta gia'
+                  tradotta della Dashboard: nessuna chiave nuova. */}
+              {brandDeckApplicabile(kit) && (
+                <label
+                  data-testid="deck-brand-toggle"
+                  className="flex cursor-pointer items-center gap-2 text-[14px] font-medium text-muted-foreground"
+                >
+                  <input
+                    type="checkbox"
+                    data-testid="deck-brand-check"
+                    checked={deckBrand}
+                    onChange={(e) => cambiaDeckBrand(e.target.checked)}
+                    className="size-4 accent-violet-600"
+                  />
+                  {t("dash.forYourBrand")}
+                </label>
+              )}
               <Button
                 disabled={deck.isPending}
                 type="submit"

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Loader } from "lucide-react";
 import Link from "next/link";
@@ -17,6 +17,9 @@ import { brandApplicabile } from "@/features/brand/brand-apply";
 
 import { TemplateCard } from "./template-card";
 import { DataUnavailable } from "./data-unavailable";
+
+/** Dove si ricorda la scelta. Lo stesso nome che usa la barra laterale. */
+const CHIAVE_BRAND_TEMPLATE = "immaginia.templates.conBrand";
 
 export const TemplatesSection = () => {
   const { t } = useI18n();
@@ -36,7 +39,29 @@ export const TemplatesSection = () => {
   // release 50.
   const { data: kit } = useBrandKit();
   const conBrandPossibile = brandApplicabile(kit);
+  // ── LA CASELLA SI RICORDA (30/7) ──
+  // Si riazzerava a ogni apertura della Dashboard: chi lavora sempre col
+  // proprio marchio doveva riaccenderla ogni volta, e una preferenza che si
+  // dimentica insegna a non usarla.
+  //
+  // Si legge in un EFFETTO e non durante il render: `localStorage` non esiste
+  // sul server, e leggerlo li' darebbe due HTML diversi fra server e browser.
+  // Oggi ci sono cascato tre volte in un giorno — «2 ore fa», la data della
+  // scheda «riprendi», e l'anteprima delle bacheche — quindi vale la pena che
+  // la regola resti scritta accanto al codice che la rispetta.
   const [conBrand, setConBrand] = useState(false);
+  useEffect(() => {
+    try {
+      setConBrand(localStorage.getItem(CHIAVE_BRAND_TEMPLATE) === "1");
+    } catch {}
+  }, []);
+
+  const cambiaConBrand = (acceso: boolean) => {
+    setConBrand(acceso);
+    try {
+      localStorage.setItem(CHIAVE_BRAND_TEMPLATE, acceso ? "1" : "0");
+    } catch {}
+  };
 
   const {
     data,
@@ -156,7 +181,7 @@ export const TemplatesSection = () => {
               type="checkbox"
               data-testid="templates-brand-check"
               checked={conBrand}
-              onChange={(e) => setConBrand(e.target.checked)}
+              onChange={(e) => cambiaConBrand(e.target.checked)}
               className="size-4 accent-violet-600"
             />
             {t("dash.forYourBrand")}

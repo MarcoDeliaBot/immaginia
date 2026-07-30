@@ -2005,4 +2005,6 @@ export const pt: Record<TranslationKey, string> = {
   "billing.late.title": "Não conseguimos renovar a tua subscrição",
   "billing.late.body": "Os teus projetos ficam abertos e transferíveis por mais {n} dias. As funções Pro estão suspensas até o pagamento ser concluído — normalmente é só um cartão expirado.",
   "billing.late.action": "Atualizar método de pagamento",
+  "ai.deck.brand": "Apresentação com a tua marca: {n} alterações",
+  "video.speed": "Velocidade",
 };

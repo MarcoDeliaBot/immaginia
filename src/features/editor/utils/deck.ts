@@ -39,6 +39,11 @@ export interface DeckSpec {
   slides: DeckSlide[];
   palette: { bg: string; surface: string; primary: string; accent: string; text: string; muted: string };
   style: "corporate" | "vibrant" | "editorial";
+  /**
+   * Caratteri imposti da fuori (30/7): servono al Brand Kit, che ha i suoi e
+   * non quelli dello stile. Assenti, valgono quelli dello stile come prima.
+   */
+  fonts?: { head: string; body: string };
 }
 
 const PALETTES: DeckSpec["palette"][] = [
@@ -59,7 +64,7 @@ const hash = (s: string) => {
 const cap = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
 // Font per stile
-const fontFor = (style: DeckSpec["style"]) =>
+export const fontForStyle = (style: DeckSpec["style"]) =>
   style === "editorial"
     ? { head: "Playfair Display", body: "Inter" }
     : style === "vibrant"
@@ -205,7 +210,8 @@ const buildSlide = (
   const W = ws.width ?? DECK_W;
   const H = ws.height ?? DECK_H;
   const p = spec.palette;
-  const f = fontFor(spec.style);
+  // I caratteri del Brand Kit, se ci sono, vincono su quelli dello stile.
+  const f = spec.fonts ?? fontForStyle(spec.style);
 
   // sfondo pieno per tutte le slide (coerenza visiva del deck)
   editor.changeBackground(p.bg);

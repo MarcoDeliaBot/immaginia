@@ -2005,4 +2005,6 @@ export const sk: Record<TranslationKey, string> = {
   "billing.late.title": "We couldn't renew your subscription",
   "billing.late.body": "Your projects stay open and downloadable for {n} more days. Pro features are paused until the payment goes through — usually it's just an expired card.",
   "billing.late.action": "Update payment method",
+  "ai.deck.brand": "Deck built with your brand: {n} changes",
+  "video.speed": "Speed",
 };

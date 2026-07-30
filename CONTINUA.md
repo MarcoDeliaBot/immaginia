@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-62). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-63). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,64 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-63: presentazioni col brand, clip a velocita' variabile
+
+**Marco: «fai il punto 1, 2 e il 3 fino al completamento».**
+
+**0 · UNA CORREZIONE.** Avevo scritto che alle presentazioni AI «mancano le
+diapositive impaginate». NON ERA VERO: `buildDeck` le impagina dal 17/7. Ho
+riletto il codice invece di fidarmi della mia nota. Quello che mancava e' piu'
+preciso: il deck nasceva con una tavolozza inventata dall'AI, e chi ha un Brand
+Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i sottotitoli
+automatici NON sono da fare, ci sono dal 26/7 (Whisper nel browser). Restano le
+transizioni e i titoli animati.
+
+**1 · LA CASELLA «PER IL TUO BRAND» SI RICORDA** (`immaginia.templates.conBrand`).
+Letta in un effetto e MAI durante il disegno: `localStorage` durante il render e'
+il #418, pagato tre volte in un giorno.
+
+**2 · VELOCITA' DELLE CLIP.** Sei valori 0.25×→4×, solo per i video: un'immagine
+ferma ha una durata, non una velocita'. L'aritmetica sta in
+`features/video/clip-speed.ts` perche' tocca QUATTRO cose che devono restare
+d'accordo — durata sul montaggio, punto nella sorgente, anteprima, riga ffmpeg —
+e se una sbaglia il difetto non e' un errore: e' un audio che scivola.
+
+LA TRAPPOLA: `atempo` accetta solo 0.5–2.0. A 4× la riga non da' errore
+leggibile, il segmento non nasce, l'export muore su «conversione fallita». Si
+incatena: `atempo=2,atempo=2`.
+
+ANCHE IL RIPIEGO TIENE LA VELOCITA'. Se il ripiego «sicuro» la perdesse, il
+segmento durerebbe quanto il taglio intero mentre il montaggio lo conta
+accorciato: da li' in poi OGNI clip successiva scivolerebbe, e il ripiego
+passerebbe per un successo.
+
+TRE PUNTI CHE SI SPOSTAVANO INSIEME, trovati leggendo il codice e non
+dall'interfaccia: il taglio col Forbici usava un istante del MONTAGGIO come se
+fosse un istante del FILE; il trascinamento dei bordi muoveva la sorgente alla
+velocita' del mouse invece che a quella della clip; la trascrizione automatica
+estraeva l'audio a velocita' naturale, e da li' tutti i sottotitoli successivi si
+sarebbero spostati.
+
+DIFETTO TROVATO PER STRADA: i filmati REGISTRATI (MediaRecorder, OBS, quasi ogni
+.webm) dichiarano durata `Infinity` finche' non si cerca oltre la fine.
+Diventava `end = Infinity`, barra larga `NaN`, clip non tagliabile. Ora si cerca
+oltre la fine.
+
+**3 · LE PRESENTAZIONI AI NASCONO COL BRAND.** Non si riusa `applicaBrand`:
+quello lavora sul JSON a disegno gia' fatto. Qui si arriva PRIMA — la tavolozza
+e' ancora un oggetto di sei valori — e sostituirla alla fonte e' piu' preciso e
+piu' economico: il deck NASCE giusto invece di nascere sbagliato e venire
+corretto. Fondo e testo non si toccano MAI: sono la leggibilita', non
+l'identita'. Con un colore solo l'accento resta quello del deck, o due elementi
+dello stesso colore smettono di distinguersi.
+
+PROVE: `tests/clip-speed.test.ts` (22), `tests/brand-deck.test.ts` (14),
+`e2e/smoke-video-velocita.mjs` — che REGISTRA un filmato vero nel browser, perche'
+un mp4 finto di quattro byte dura zero e una barra lunga zero resta lunga zero a
+qualunque velocita': sarebbe stata verde senza misurare niente.
 
 ---
 

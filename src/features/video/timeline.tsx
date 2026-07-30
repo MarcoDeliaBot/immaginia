@@ -21,6 +21,11 @@
 // (`test:e2e:a11y`) gira su questa pagina.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import {
+  etichettaVelocita,
+  normalizzaVelocita,
+  velocitaAlterata,
+} from "./clip-speed";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -463,6 +468,7 @@ export const VideoTimeline = ({
                   data-fade={clip.fade ? "1" : "0"}
                   data-caption={clip.hasCaption ? "1" : "0"}
                   data-rotate={String(clip.rotate ?? 0)}
+                  data-speed={String(normalizzaVelocita(clip.speed))}
                   role="button"
                   tabIndex={0}
                   aria-label={clip.name}
@@ -535,6 +541,18 @@ export const VideoTimeline = ({
                   <span className="truncate">
                     {clip.name} · {(end - start).toFixed(1)}s
                   </span>
+                  {/* La velocita' si vede SULLA barra, non solo nel pannello:
+                      il pannello mostra la clip selezionata, e su un montaggio
+                      di dieci clip bisognerebbe cliccarle una a una per sapere
+                      quali sono al rallentatore. */}
+                  {velocitaAlterata(clip.speed) && (
+                    <span
+                      data-testid="clip-speed-badge"
+                      className="ml-1 shrink-0 rounded bg-black/15 px-1 text-[11px] font-semibold tabular-nums"
+                    >
+                      {etichettaVelocita(clip.speed)}
+                    </span>
+                  )}
                   {/* I comandi compaiono al passaggio del mouse e restano
                       raggiungibili col Tab. */}
                   <button
