@@ -22,7 +22,23 @@
 // schermo: uno stato locale che diverge dal database è peggio di un ritardo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, MessageSquare, Send, Tag, Trash2, UserPlus, X } from "lucide-react";
+import Image from "next/image";
+import {
+  CalendarDays,
+  Check,
+  ImageIcon,
+  Layers,
+  MessageSquare,
+  Paperclip,
+  Send,
+  Tag,
+  Trash2,
+  UserPlus,
+  X,
+} from "lucide-react";
+
+import { UploadButton } from "@/lib/uploadthing";
+import { ProjectPicker } from "./project-picker";
 
 import { cn } from "@/lib/utils";
 import {
@@ -55,7 +71,26 @@ export interface CartaAperta {
   projectId: string | null;
   assegnati: string;
   avvisatoIl: string | null;
+  copertinaFile: string | null;
+  columnId: string;
 }
+
+interface Allegato {
+  id: string;
+  nome: string;
+  url: string;
+  peso: number;
+  quando: string;
+}
+
+/** `1,2 MB`. Un numero di byte non dice niente a nessuno. */
+const peso = (byte: number): string =>
+  byte >= 1_048_576
+    ? `${(byte / 1_048_576).toFixed(1).replace(".", ",")} MB`
+    : `${Math.max(1, Math.round(byte / 1024))} kB`;
+
+/** `true` se l'allegato si puo' usare come copertina. */
+const eImmagine = (nome: string): boolean => /\.(png|jpe?g|gif|webp|avif)$/i.test(nome);
 
 /** Chi puo' essere assegnato: i membri della bacheca, proprietario incluso. */
 export interface MembroScheda {
@@ -119,6 +154,10 @@ export const CardPanel = ({
   const [avvisatoIl, setAvvisatoIl] = useState(carta.avvisatoIl);
   const [esitoAvviso, setEsitoAvviso] = useState<string | null>(null);
   const [mandando, setMandando] = useState(false);
+  // ── ALLEGATI, COPERTINA, PROGETTO (v32, 31/7) ──
+  const [allegati, setAllegati] = useState<Allegato[]>([]);
+  const [copertina, setCopertina] = useState(carta.copertinaFile ?? "");
+  const [apreProgetti, setApreProgetti] = useState(false);
   // L'orologio non si legge durante il disegno: sul server non esiste, e una
   // data calcolata mentre React rende e' il difetto #418. Si accende dopo.
   const [adesso, setAdesso] = useState<number | null>(null);
@@ -147,6 +186,7 @@ export const CardPanel = ({
       const corpo = await r.json();
       setVoci(corpo?.data?.voci ?? []);
       setCommenti(corpo?.data?.commenti ?? []);
+      setAllegati(corpo?.data?.allegati ?? []);
     } catch {}
   }, [boardId, cartaId]);
 
@@ -244,6 +284,25 @@ export const CardPanel = ({
     setMandando(false);
   };
 
+  const togliAllegato = async (a: Allegato) => {
+    if (!puoScrivere) return;
+    setAllegati((prev) => prev.filter((x) => x.id !== a.id));
+    // Se era la copertina sparisce anche quella: lasciare puntato un file
+    // cancellato darebbe un rettangolo rotto in cima alla scheda.
+    if (copertina === a.url) setCopertina("");
+    try {
+      await fetch(api(boardId, `/carte/${carta.id}/allegati/${a.id}`), { method: "DELETE" });
+    } catch {}
+    onCambiato();
+  };
+
+  const scegliCopertina = async (url: string) => {
+    if (!puoScrivere) return;
+    const nuova = copertina === url ? "" : url;
+    setCopertina(nuova);
+    await salva({ copertinaFile: nuova || null });
+  };
+
   const commenta = async () => {
     const testo = nuovoCommento.trim();
     if (!testo) return;
@@ -271,12 +330,18 @@ export const CardPanel = ({
     >
       <div className="w-full max-w-3xl rounded-2xl bg-white shadow-2xl">
         {/* ── la copertina colorata, se c'è ── */}
-        {colore && (
-          <div
-            data-testid="scheda-copertina"
-            className="h-12 rounded-t-2xl"
-            style={{ background: etichettaPerId(colore)?.bg }}
-          />
+        {copertina ? (
+          <div className="relative h-40 overflow-hidden rounded-t-2xl bg-slate-100">
+            <Image unoptimized fill src={copertina} alt="" className="object-cover" />
+          </div>
+        ) : (
+          colore && (
+            <div
+              data-testid="scheda-copertina"
+              className="h-12 rounded-t-2xl"
+              style={{ background: etichettaPerId(colore)?.bg }}
+            />
+          )
         )}
 
         <div className="flex items-start gap-3 border-b p-5">
@@ -431,6 +496,105 @@ export const CardPanel = ({
               )}
             </div>
 
+            {/* ── ALLEGATI (v32, 31/7) ── */}
+            <div>
+              <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-slate-900">
+                <Paperclip className="size-4" /> Allegati
+              </h3>
+              <ul className="space-y-1.5" data-testid="scheda-allegati">
+                {allegati.map((a) => (
+                  <li
+                    key={a.id}
+                    data-testid={`scheda-allegato-${a.id}`}
+                    className="group flex items-center gap-2 rounded-lg border p-1.5"
+                  >
+                    {eImmagine(a.nome) ? (
+                      <span className="relative size-10 shrink-0 overflow-hidden rounded bg-slate-100">
+                        <Image unoptimized fill src={a.url} alt="" className="object-cover" />
+                      </span>
+                    ) : (
+                      <span className="grid size-10 shrink-0 place-items-center rounded bg-slate-100 text-slate-500">
+                        <Paperclip className="size-4" />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <a
+                        href={a.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block truncate text-[14.5px] font-medium text-slate-800 hover:underline"
+                      >
+                        {a.nome}
+                      </a>
+                      <span className="block text-[12.5px] text-slate-500">{peso(a.peso)}</span>
+                    </span>
+                    {/* La copertina si SCEGLIE fra gli allegati, come su Trello:
+                        e' una cosa diversa da «quali file ci sono». */}
+                    {eImmagine(a.nome) && puoScrivere && (
+                      <button
+                        type="button"
+                        data-testid={`scheda-copertina-${a.id}`}
+                        aria-pressed={copertina === a.url}
+                        title={copertina === a.url ? "Togli dalla copertina" : "Usa come copertina"}
+                        onClick={() => void scegliCopertina(a.url)}
+                        className={`rounded-lg p-1.5 transition ${
+                          copertina === a.url
+                            ? "bg-violet-100 text-violet-700"
+                            : "text-slate-400 hover:bg-slate-100"
+                        }`}
+                      >
+                        <ImageIcon className="size-4" />
+                      </button>
+                    )}
+                    {puoScrivere && (
+                      <button
+                        type="button"
+                        aria-label="Togli l'allegato"
+                        data-testid={`scheda-allegato-togli-${a.id}`}
+                        onClick={() => void togliAllegato(a)}
+                        className="rounded-lg p-1.5 text-slate-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+              {puoScrivere && (
+                <div className="mt-2" data-testid="scheda-allegato-nuovo">
+                  <UploadButton
+                    endpoint="imageUploader"
+                    appearance={{
+                      button:
+                        "h-9 w-full rounded-lg border bg-white text-[14px] font-semibold text-slate-700 hover:border-primary/50",
+                      allowedContent: "text-[12.5px] text-slate-500",
+                    }}
+                    content={{ button: "Allega un file" }}
+                    onClientUploadComplete={async (res) => {
+                      // Il file non passa da noi: UploadThing lo carica dal
+                      // browser e qui arriva solo il suo indirizzo.
+                      for (const f of res ?? []) {
+                        try {
+                          await fetch(api(boardId, `/carte/${carta.id}/allegati`), {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              nome: f.name,
+                              url: f.url,
+                              peso: f.size ?? 0,
+                            }),
+                          });
+                        } catch {}
+                      }
+                      await carica();
+                      onCambiato();
+                    }}
+                    onUploadError={() => setEsitoAvviso("Il file non e' stato caricato")}
+                  />
+                </div>
+              )}
+            </div>
+
             <div>
               <h3 className="mb-1.5 flex items-center gap-1.5 text-[15px] font-bold text-slate-900">
                 <MessageSquare className="size-4" /> Commenti
@@ -514,6 +678,43 @@ export const CardPanel = ({
                     );
                   })}
                 </div>
+              )}
+            </div>
+
+            {/* ── COLLEGA UN PROGETTO (31/7) ──
+                Una scheda-appunto diventa una scheda-progetto senza rifarla:
+                chi ha gia' scritto descrizione, spunte e commenti non deve
+                ricominciare da capo per aggiungerci il disegno. */}
+            <div>
+              <button
+                type="button"
+                data-testid="scheda-progetto"
+                disabled={!puoScrivere}
+                onClick={() => setApreProgetti((v) => !v)}
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              >
+                <Layers className="size-4" />
+                {carta.projectId ? "Cambia progetto" : "Collega un progetto"}
+              </button>
+              {apreProgetti && (
+                <ProjectPicker
+                  giaDentro={[]}
+                  onChiudi={() => setApreProgetti(false)}
+                  onScegli={(pr) => {
+                    setApreProgetti(false);
+                    void salva({ projectId: pr.id });
+                  }}
+                />
+              )}
+              {carta.projectId && puoScrivere && (
+                <button
+                  type="button"
+                  data-testid="scheda-scollega"
+                  onClick={() => void salva({ projectId: null })}
+                  className="mt-1.5 text-[13px] font-semibold text-slate-500 hover:text-rose-600"
+                >
+                  Scollega il progetto
+                </button>
               )}
             </div>
 

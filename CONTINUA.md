@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-69). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-70). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,44 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-70: la bacheca, le cinque cose che mancavano
+
+**Marco, con gli screenshot alla mano.** Cinque segnalazioni, tutte giuste.
+
+**1 · IL NOME NON SI CAMBIAVA.** La rotta c'era dal 30/7 e non c'era nessun modo
+di chiamarla: una funzione senza porta, per l'ennesima volta. Si clicca il
+titolo e si scrive; Escape annulla.
+
+**2 · LE SCRITTE INVISIBILI.** «Condividi» e «Tutte le bacheche» erano
+`text-slate-700` e `text-primary` su viola. Il colore segue lo sfondo, come gia'
+faceva il titolo. LA PROVA LEGGE IL COLORE CALCOLATO dal browser, non la classe:
+una classe giusta con un fondo diverso resterebbe invisibile lo stesso.
+
+**3 · COLLEGARE UN PROGETTO A UNA SCHEDA ESISTENTE.** Prima si poteva solo
+CREARE una scheda da un progetto: chi aveva gia' scritto descrizione, spunte e
+commenti su un appunto doveva rifare tutto.
+
+**4 · ALLEGATI.** Il file NON passa dal nostro server: UploadThing lo carica dal
+browser e qui arriva solo l'indirizzo — farlo transitare sarebbe pagarne la
+banda due volte per non aggiungere niente. E si accettano SOLO indirizzi nostri:
+un URL qualsiasi dal browser sarebbe un'immagine caricata da un sito che non
+controlliamo, e un allegato che sparisce quando quel sito lo toglie.
+
+**5 · LA COPERTINA SI SCEGLIE FRA GLI ALLEGATI**, come su Trello. NON e' «il
+primo allegato»: cambiare copertina non deve voler dire riordinare i file. Se si
+cancella l'allegato che era copertina, la copertina va via con lui — un file
+cancellato ancora puntato sarebbe un rettangolo rotto in cima alla scheda.
+
+**NOTA:** scadenza, checklist e membri Marco li ha chiesti e C'ERANO GIA' (rel.
+64-65), dentro il pannello che si apre cliccando una scheda. Che non li abbia
+trovati dice comunque qualcosa: erano dietro un clic che nessuno ha mai
+suggerito. Con la copertina in cima e gli allegati sotto, ora la scheda SEMBRA
+apribile.
+
+PROVE: 24 verifiche in browser su questa superficie.
 
 ---
 

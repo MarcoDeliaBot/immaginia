@@ -64,6 +64,7 @@ export const MIGRATED_TABLES = [
   "bacheche.schede",
   "bacheche.assegnate",
   "premi",
+  "bacheche.allegati",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -737,6 +738,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v29();
   await v30();
   await v31();
+  await v32();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -951,4 +953,38 @@ const v31 = async () => {
     CREATE INDEX IF NOT EXISTS "premio_uso_codice_idx" ON "premio_uso" ("codice")
   `);
   await db.execute(sql`ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "accettato" boolean NOT NULL DEFAULT false`);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v32 — ALLEGATI E COPERTINA SULLA SCHEDA (31/7 — segnalazione di Marco).
+//
+// ── PERCHE' GLI ALLEGATI SONO UNA TABELLA E LE ETICHETTE NO ──
+// Un allegato ha un nome, un indirizzo, un peso e una data: quattro campi che
+// non stanno in una stringa. E ce ne possono essere dieci. Le etichette sono
+// sei valori da un elenco chiuso; qui il numero non ha un tetto naturale.
+//
+// ── `copertina` E' UNA COLONNA E NON «IL PRIMO ALLEGATO» ──
+// Su Trello la copertina si SCEGLIE fra gli allegati, e cambiarla non deve
+// voler dire riordinare i file. Sono due cose diverse: quale immagine
+// rappresenta la scheda, e quali file ci sono attaccati.
+//
+// Il nome del campo e' `copertinaFile` perche' `copertina` sulla scheda letta
+// e' gia' l'anteprima del PROGETTO collegato: due significati sullo stesso
+// nome sono il modo di ritrovarsi l'anteprima sbagliata senza capire perche'.
+// ─────────────────────────────────────────────────────────────────────────────
+const v32 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_allegato" (
+      "id" text PRIMARY KEY,
+      "cardId" text NOT NULL,
+      "nome" text NOT NULL,
+      "url" text NOT NULL,
+      "peso" integer NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_allegato_card_idx" ON "board_allegato" ("cardId", "createdAt")
+  `);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "copertinaFile" text`);
 };

@@ -58,10 +58,14 @@ const stato = {
     commenti: 0,
     assegnati: "",
     avvisatoIl: null,
+    copertinaFile: null,
+    allegati: 0,
   },
   voci: [],
   commenti: [],
   avvisi: 0,
+  allegati: [],
+  nome: "Campagna estate",
 };
 
 const MEMBRI = [
@@ -72,7 +76,7 @@ const MEMBRI = [
 const bacheca = () => ({
   data: {
     id: "b1",
-    nome: "Campagna estate",
+    nome: stato.nome,
     sfondo: stato.sfondo,
     ruolo: "proprietario",
     membri: MEMBRI,
@@ -83,6 +87,7 @@ const bacheca = () => ({
         check: stato.voci.length,
         fatte: stato.voci.filter((v) => v.fatta).length,
         commenti: stato.commenti.length,
+        allegati: stato.allegati.length,
       },
     ],
   },
@@ -100,6 +105,20 @@ await pg.route("**/api/boards**", (r) => {
   const m = r.request().method();
   const corpo = r.request().postDataJSON() ?? {};
 
+  if (m === "PATCH" && /\/api\/boards\/b1$/.test(url.split("?")[0])) {
+    stato.nome = corpo.nome;
+    return json({ ok: true })(r);
+  }
+  if (m === "POST" && url.includes("/allegati")) {
+    stato.allegati.push({
+      id: `a${stato.allegati.length + 1}`,
+      nome: corpo.nome,
+      url: corpo.url,
+      peso: corpo.peso ?? 0,
+      quando: "2026-07-31T10:00:00.000Z",
+    });
+    return json({ ok: true })(r);
+  }
   if (m === "PATCH" && url.includes("/sfondo")) {
     stato.sfondo = corpo.sfondo;
     return json({ ok: true })(r);
@@ -116,6 +135,8 @@ await pg.route("**/api/boards**", (r) => {
       stato.carta.assegnati = corpo.assegnati.filter((x) => validi.includes(x)).join(",");
     }
     if (corpo.titolo !== undefined) stato.carta.titolo = corpo.titolo;
+    if (corpo.projectId !== undefined) stato.carta.projectId = corpo.projectId;
+    if (corpo.copertinaFile !== undefined) stato.carta.copertinaFile = corpo.copertinaFile;
     return json({ ok: true })(r);
   }
   if (m === "POST" && url.includes("/avvisa")) {
@@ -126,7 +147,9 @@ await pg.route("**/api/boards**", (r) => {
     return json({ ok: true, mandate: stato.carta.assegnati.split(",").length })(r);
   }
   if (m === "GET" && url.includes("/dettaglio")) {
-    return json({ data: { voci: stato.voci, commenti: stato.commenti } })(r);
+    return json({
+      data: { voci: stato.voci, commenti: stato.commenti, allegati: stato.allegati },
+    })(r);
   }
   if (m === "POST" && url.includes("/voci")) {
     stato.voci.push({
@@ -304,6 +327,31 @@ try {
     (await pg.locator('[data-testid="board-view"]').getAttribute("data-sfondo")) === "viola" &&
       primaSfondo !== "viola",
     `e la bacheca cambia davvero (${primaSfondo} → viola)`,
+  );
+
+  // ═══ IL NOME DELLA BACHECA SI CAMBIA (31/7) ══════════════════════════════
+  // La rotta c'era dal 30/7 e non c'era nessun modo di chiamarla: una funzione
+  // senza porta, per l'ennesima volta.
+  await pg.locator('[data-testid="board-nome"]').click();
+  await pg.locator('[data-testid="board-rinomina"]').fill("Campagna autunno");
+  await pg.locator('[data-testid="board-rinomina"]').press("Enter");
+  await pg.waitForTimeout(600);
+  check(stato.nome === "Campagna autunno", `il nome nuovo arriva al server (${stato.nome})`);
+  check(
+    (await pg.locator('[data-testid="board-nome"]').textContent()) === "Campagna autunno",
+    "e si vede subito",
+  );
+
+  // ═══ IL CONTRASTO SUL FONDO SCURO ════════════════════════════════════════
+  // Marco: «le scritte condividi e tutte le bacheche non si vedono». Su viola
+  // `text-primary` e `text-slate-700` sono invisibili.
+  const colore = await pg.evaluate(() => {
+    const l = document.querySelector('[data-testid="board-tutte"]');
+    return l ? getComputedStyle(l).color : "";
+  });
+  check(
+    /255,\s*255,\s*255/.test(colore),
+    `su sfondo scuro «Tutte le bacheche» e' bianco, non viola su viola (${colore})`,
   );
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);

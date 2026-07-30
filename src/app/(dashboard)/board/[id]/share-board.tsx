@@ -38,11 +38,14 @@ export const ShareBoard = ({
   membri,
   sonoProprietario,
   onCambiato,
+  suFondoScuro = false,
 }: {
   boardId: string;
   membri: Membro[];
   sonoProprietario: boolean;
   onCambiato: () => void;
+  /** Il pulsante vive dentro la bacheca: su viola il grigio non si vede. */
+  suFondoScuro?: boolean;
 }) => {
   const [aperto, setAperto] = useState(false);
   const [email, setEmail] = useState("");
@@ -91,7 +94,11 @@ export const ShareBoard = ({
         type="button"
         data-testid="board-condividi"
         onClick={() => setAperto((v) => !v)}
-        className="flex h-10 items-center gap-2 rounded-xl border px-3.5 text-[14.5px] font-semibold text-slate-700 transition hover:bg-slate-50"
+        className={`flex h-10 items-center gap-2 rounded-xl border px-3.5 text-[14.5px] font-semibold transition ${
+          suFondoScuro
+            ? "border-white/50 text-white hover:bg-white/15"
+            : "border-slate-200 text-slate-700 hover:bg-slate-50"
+        }`}
       >
         <UserPlus className="size-4" />
         {membri.length > 1 ? `In ${membri.length}` : "Condividi"}

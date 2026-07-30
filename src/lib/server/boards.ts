@@ -44,6 +44,10 @@ interface RigaCorpo {
   /** Id delle persone assegnate, separati da virgola (v30). */
   assegnati: string;
   avvisatoIl: string | null;
+  /** L'immagine scelta come copertina fra gli allegati (v32). */
+  copertinaFile: string | null;
+  /** Quanti file ci sono attaccati: si mostra SULLA scheda. */
+  allegati: number;
 }
 
 /** Cosa vale una scheda finche' la migrazione v29 non e' passata. */
@@ -55,6 +59,8 @@ const CORPO_VUOTO: RigaCorpo = {
   colore: null,
   assegnati: "",
   avvisatoIl: null,
+  copertinaFile: null,
+  allegati: 0,
 };
 
 export interface CartaLetta extends RigaCorpo {
@@ -327,6 +333,8 @@ export const bacheca = async (userId: string, boardId: string) => {
           colore: x.colore ? String(x.colore) : null,
           assegnati: "",
           avvisatoIl: null,
+          copertinaFile: null,
+          allegati: 0,
         });
       }
     } catch {}
@@ -346,6 +354,26 @@ export const bacheca = async (userId: string, boardId: string) => {
         if (!corpo) continue;
         corpo.assegnati = String(x.assegnati ?? "");
         corpo.avvisatoIl = x.avvisatoIl ? new Date(String(x.avvisatoIl)).toISOString() : null;
+      }
+    } catch {}
+
+    // La v32 in una query a parte: chi ha premuto per la v29 ma non ancora per
+    // la v32 deve vedere le schede col loro corpo, solo senza copertina e
+    // allegati. Insieme, si perderebbe ANCHE il corpo.
+    try {
+      const cop = await db.execute(sql`
+        SELECT c."id", c."copertinaFile", COUNT(a."id")::int AS "allegati"
+        FROM "board_card" c
+        LEFT JOIN "board_allegato" a ON a."cardId" = c."id"
+        WHERE c."boardId" = ${boardId}
+        GROUP BY c."id", c."copertinaFile"
+        LIMIT 500
+      `);
+      for (const x of rowsOf(cop)) {
+        const corpo = corpi.get(String(x.id));
+        if (!corpo) continue;
+        corpo.copertinaFile = x.copertinaFile ? String(x.copertinaFile) : null;
+        corpo.allegati = Number(x.allegati ?? 0);
       }
     } catch {}
 
@@ -592,6 +620,9 @@ const cartaDiBacheca = async (boardId: string, cardId: string): Promise<boolean>
 };
 
 export interface PatchCarta {
+  /** Collegare (o scollegare) un progetto a una scheda gia' esistente. */
+  projectId?: string | null;
+  copertinaFile?: string | null;
   assegnati?: string;
   titolo?: string;
   descrizione?: string;
@@ -652,6 +683,22 @@ export const aggiornaCarta = async (
         UPDATE "board_card" SET "colore" = ${patch.colore}
         WHERE "id" = ${cardId} AND "boardId" = ${boardId}
       `);
+    }
+    if (patch.projectId !== undefined) {
+      // Una scheda-appunto diventa una scheda-progetto senza rifarla: chi ha
+      // gia' scritto descrizione, spunte e commenti non deve ricominciare.
+      await db.execute(sql`
+        UPDATE "board_card" SET "projectId" = ${patch.projectId}
+        WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+      `);
+    }
+    if (patch.copertinaFile !== undefined) {
+      try {
+        await db.execute(sql`
+          UPDATE "board_card" SET "copertinaFile" = ${patch.copertinaFile}
+          WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+        `);
+      } catch {}
     }
     if (patch.assegnati !== undefined) {
       // In un `try` suo: se la v30 non e' ancora passata, questa colonna non
@@ -915,4 +962,86 @@ export const segnaAvvisata = async (boardId: string, cardId: string): Promise<vo
       WHERE "id" = ${cardId} AND "boardId" = ${boardId}
     `);
   } catch {}
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GLI ALLEGATI (v32, 31/7).
+//
+// Il file NON passa da noi: lo carica UploadThing dal browser e qui arriva solo
+// il suo indirizzo. Farlo transitare dal server vorrebbe dire pagarne la banda
+// due volte — in entrata e in uscita — per non aggiungere niente.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface AllegatoLetto {
+  id: string;
+  nome: string;
+  url: string;
+  peso: number;
+  quando: string;
+}
+
+export const allegatiCarta = async (
+  boardId: string,
+  cardId: string,
+): Promise<AllegatoLetto[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT a."id", a."nome", a."url", a."peso", a."createdAt"
+      FROM "board_allegato" a
+      JOIN "board_card" c ON c."id" = a."cardId"
+      WHERE a."cardId" = ${cardId} AND c."boardId" = ${boardId}
+      ORDER BY a."createdAt" ASC LIMIT 50
+    `);
+    return rowsOf(r).map((x) => ({
+      id: String(x.id),
+      nome: String(x.nome ?? ""),
+      url: String(x.url ?? ""),
+      peso: Number(x.peso ?? 0),
+      quando: new Date(String(x.createdAt)).toISOString(),
+    }));
+  } catch {
+    return [];
+  }
+};
+
+export const aggiungiAllegato = async (
+  boardId: string,
+  cardId: string,
+  file: { nome: string; url: string; peso: number },
+): Promise<string | null> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return null;
+  try {
+    const id = nuovoId();
+    await db.execute(sql`
+      INSERT INTO "board_allegato" ("id", "cardId", "nome", "url", "peso")
+      VALUES (${id}, ${cardId}, ${file.nome}, ${file.url}, ${file.peso})
+    `);
+    return id;
+  } catch {
+    return null;
+  }
+};
+
+export const togliAllegato = async (
+  boardId: string,
+  cardId: string,
+  allegatoId: string,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    // Se era la copertina, la scheda torna senza copertina: lasciare puntato un
+    // file cancellato darebbe un rettangolo rotto in cima alla scheda.
+    await db.execute(sql`
+      UPDATE "board_card" SET "copertinaFile" = NULL
+      WHERE "id" = ${cardId} AND "copertinaFile" = (
+        SELECT "url" FROM "board_allegato" WHERE "id" = ${allegatoId}
+      )
+    `);
+    await db.execute(sql`
+      DELETE FROM "board_allegato" WHERE "id" = ${allegatoId} AND "cardId" = ${cardId}
+    `);
+    return true;
+  } catch {
+    return false;
+  }
 };

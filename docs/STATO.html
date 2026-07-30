@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-69</title>
+  <title>Immaginia · Stato 2026.07.31-70</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,11 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-69 · aggiornata 30 luglio 2026</p>
-    <h1>Pronti ad accendere gli annunci</h1>
+    <p class="meta">ROADMAP 2026.07.31-70 · aggiornata 30 luglio 2026</p>
+    <h1>La bacheca, le cinque cose che mancavano</h1>
     <p class="lead">Tre voci chiuse — e una <b>correzione mia</b> prima di tutto: avevo scritto che alle presentazioni AI &#171;mancano le diapositive impaginate&#187;. <b>Non era vero</b>, le impagina dal 17 luglio. Ho riletto il codice invece di fidarmi della mia nota, e quello che mancava e&apos; piu&apos; preciso: il deck nasceva con una tavolozza <b>inventata dall&apos;AI</b>, e chi ha un Brand Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i <b>sottotitoli automatici non sono da fare</b>, ci sono dal 26 luglio.</p>
 
-  <h2>Ultima consegna &mdash; consenso, pixel, landing, beta tester</h2>
+  <h2>Ultima consegna &mdash; la bacheca, cinque segnalazioni</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">70 &middot; ANCORA UNA</span><h3>Il nome della bacheca non si poteva cambiare</h3><p>La rotta per rinominare c&apos;era <b>dal 30/7</b>, e non c&apos;era nessun modo di chiamarla: <b>una funzione senza porta</b>, per l&apos;ennesima volta. Adesso si clicca il titolo e si scrive.</p></article>
+    <article class="card key"><span class="tag key">70 &middot; IL CONTRASTO</span><h3>Le scritte invisibili sul viola</h3><p>&#171;Condividi&#187; e &#171;Tutte le bacheche&#187; erano grigio e viola <b>su fondo viola</b>. La prova legge il colore <b>calcolato dal browser</b>, non la classe CSS: una classe giusta con un fondo diverso resterebbe invisibile lo stesso.</p></article>
+    <article class="card ok"><span class="tag ok">70 &middot; IL PROGETTO</span><h3>Si collega a una scheda che esiste gi&agrave;</h3><p>Prima si poteva solo <b>creare</b> una scheda da un progetto: chi aveva gi&agrave; scritto descrizione, spunte e commenti su un appunto doveva <b>rifare tutto</b> per aggiungerci il disegno.</p></article>
+    <article class="card ok"><span class="tag ok">70 &middot; ALLEGATI</span><h3>Il file non passa dal nostro server</h3><p>Farlo transitare vorrebbe dire <b>pagarne la banda due volte</b> &mdash; in entrata e in uscita &mdash; per non aggiungere niente. E si accettano <b>solo indirizzi nostri</b>: un URL qualsiasi dal browser sarebbe un&apos;immagine caricata da un sito che non controlliamo, e un allegato che sparisce quando quel sito lo toglie.</p></article>
+    <article class="card key"><span class="tag key">70 &middot; LA COPERTINA</span><h3>Si sceglie, non &egrave; &#171;il primo allegato&#187;</h3><p>Cambiare copertina non deve voler dire <b>riordinare i file</b>: sono due domande diverse. E cancellando l&apos;allegato che era copertina va via anche quella &mdash; un file cancellato ancora puntato sarebbe un rettangolo rotto in cima alla scheda.</p></article>
+    <article class="card warn"><span class="tag warn">70 &middot; C&apos;ERANO GI&Agrave;</span><h3>Scadenza, checklist e membri erano dietro un clic</h3><p>Marco li ha chiesti e ci sono dalle release 64-65, dentro il pannello che si apre cliccando una scheda. Che non li abbia trovati <b>dice comunque qualcosa</b>: erano dietro un gesto che nessuno ha mai suggerito di fare.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; consenso, pixel, landing, beta tester</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">69 &middot; NON ERA NELLA LISTA</span><h3>Il consenso viene prima del pixel</h3><p>Il pixel di Meta &egrave; <b>profilazione</b>: in Europa non si carica prima di un s&igrave;. Non c&apos;era nessun meccanismo di consenso sul sito, quindi fa parte di questa consegna &mdash; &egrave; la differenza fra una campagna e una sanzione, e i clienti sono italiani.</p></article>
     <article class="card ok"><span class="tag ok">69 &middot; NON &#171;PARTE E SI SPEGNE&#187;</span><h3>Lo script non viene proprio caricato</h3><p>Uno script di Meta caricato <b>ha gi&agrave; fatto la sua richiesta</b> ai loro server, e a quel punto il consenso &egrave; arrivato tardi. La prova in browser guarda le <b>richieste di rete vere</b>: &egrave; quello che vedrebbe un&apos;autorit&agrave;, ed &egrave; l&apos;unica prova che vale.</p></article>

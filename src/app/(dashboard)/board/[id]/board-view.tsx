@@ -83,6 +83,8 @@ interface Carta {
   commenti?: number;
   assegnati?: string;
   avvisatoIl?: string | null;
+  copertinaFile?: string | null;
+  allegati?: number;
 }
 interface Bacheca {
   id: string;
@@ -187,14 +189,16 @@ const Scheda = ({
           })}
         </div>
       )}
-      {carta.copertina && (
+      {/* La copertina SCELTA vince sull'anteprima del progetto: se qualcuno ha
+          detto «questa immagine rappresenta la scheda», e' quella. */}
+      {(carta.copertinaFile || carta.copertina) && (
         <div className="relative mb-2 flex h-24 w-full items-center justify-center overflow-hidden rounded-lg bg-[#f5f6fa]">
           <Image
             unoptimized
             fill
-            src={carta.copertina}
+            src={(carta.copertinaFile || carta.copertina) as string}
             alt=""
-            className="object-contain p-1"
+            className={carta.copertinaFile ? "object-cover" : "object-contain p-1"}
           />
         </div>
       )}
@@ -245,7 +249,10 @@ const Scheda = ({
       )}
 
       {/* I SEGNALI: dicono «qui dentro c'e' del lavoro» senza dover aprire. */}
-      {(carta.scadenza || (carta.check ?? 0) > 0 || (carta.commenti ?? 0) > 0) && (
+      {(carta.scadenza ||
+        (carta.check ?? 0) > 0 ||
+        (carta.commenti ?? 0) > 0 ||
+        (carta.allegati ?? 0) > 0) && (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 pl-5">
           {carta.scadenza && (
             <span
@@ -265,6 +272,14 @@ const Scheda = ({
               className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
             >
               &#9745; {carta.fatte ?? 0}/{carta.check}
+            </span>
+          )}
+          {(carta.allegati ?? 0) > 0 && (
+            <span
+              data-testid={`carta-${carta.id}-allegati`}
+              className="rounded bg-slate-100 px-1.5 py-0.5 text-[11.5px] font-semibold text-slate-600"
+            >
+              &#128206; {carta.allegati}
             </span>
           )}
           {(carta.commenti ?? 0) > 0 && (
@@ -315,6 +330,9 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
   // bacheca il giorno dopo con tre schede su venti, e pensare che le altre
   // siano sparite. Vive finche' sei li', e la barra dice quante ne nasconde.
   const [filtro, setFiltro] = useState<FiltroBacheca>(FILTRO_VUOTO);
+  // ── IL NOME DELLA BACHECA (31/7) ──
+  const [rinominando, setRinominando] = useState(false);
+  const [bozzaNome, setBozzaNome] = useState("");
 
   const ricarica = useCallback(async () => {
     try {
@@ -519,6 +537,27 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
     await ricarica();
   };
 
+  /** Salva il nome nuovo. Vuoto o invariato: non si scrive niente. */
+  const confermaNome = async () => {
+    setRinominando(false);
+    const nome = bozzaNome.trim();
+    if (!nome || nome === dati?.nome) return;
+    setDati((s) => (s ? { ...s, nome } : s));
+    try {
+      const r = await fetch(`/api/boards/${boardId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome }),
+      });
+      if (!r.ok) throw new Error("rifiutato");
+    } catch {
+      // Se il server rifiuta si ricarica: un nome cambiato solo a schermo e'
+      // peggio di un nome non cambiato — al giro dopo torna, e non si capisce.
+      toast.error("Non sono riuscito a rinominare la bacheca");
+      await ricarica();
+    }
+  };
+
   const cambiaSfondo = async (id: string) => {
     // Ottimistico: lo sfondo si vede subito. Se il server rifiuta, la ricarica
     // successiva rimette quello vero.
@@ -566,13 +605,54 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
       style={{ background: sfondo.css }}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1
-          className={`text-[26px] font-bold tracking-tight ${
-            sfondo.scuro ? "text-white" : "text-slate-900"
-          }`}
-        >
-          {dati.nome}
-        </h1>
+        {/* ── IL NOME SI CAMBIA CLICCANDOLO (31/7) ──
+            La rotta per rinominare c'era dal 30/7 e non c'era nessun modo di
+            chiamarla: una funzione senza porta, per l'ennesima volta. Si
+            modifica sul posto come le colonne — un pannello «impostazioni
+            bacheca» per un campo solo sarebbe un giro in piu' per una cosa
+            che si fa in mezzo secondo. */}
+        {rinominando ? (
+          <input
+            data-testid="board-rinomina"
+            autoFocus
+            value={bozzaNome}
+            maxLength={60}
+            onChange={(e) => setBozzaNome(e.target.value)}
+            onBlur={() => void confermaNome()}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") void confermaNome();
+              // Escape ANNULLA: chi ha cominciato a scrivere e ci ripensa non
+              // deve ritrovarsi il nome a meta'.
+              if (e.key === "Escape") {
+                setBozzaNome(dati.nome);
+                setRinominando(false);
+              }
+            }}
+            className="min-w-0 flex-1 rounded-lg border-2 border-white/60 bg-white/95 px-3 py-1 text-[26px] font-bold tracking-tight text-slate-900 outline-none"
+          />
+        ) : (
+          <button
+            type="button"
+            data-testid="board-nome"
+            disabled={dati.ruolo !== "proprietario"}
+            onClick={() => {
+              setBozzaNome(dati.nome);
+              setRinominando(true);
+            }}
+            title={dati.ruolo === "proprietario" ? "Clicca per rinominare" : undefined}
+            className={`rounded-lg px-2 py-1 text-left text-[26px] font-bold tracking-tight transition ${
+              sfondo.scuro ? "text-white" : "text-slate-900"
+            } ${
+              dati.ruolo === "proprietario"
+                ? sfondo.scuro
+                  ? "hover:bg-white/15"
+                  : "hover:bg-black/5"
+                : "cursor-default"
+            }`}
+          >
+            {dati.nome}
+          </button>
+        )}
         <div className="flex items-center gap-3">
           {dati.ruolo === "proprietario" && (
             <div className="flex items-center gap-1" data-testid="board-sfondi">
@@ -593,12 +673,22 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             </div>
           )}
           <ShareBoard
+            suFondoScuro={sfondo.scuro}
             boardId={dati.id}
             membri={dati.membri ?? []}
             sonoProprietario={dati.ruolo === "proprietario"}
             onCambiato={() => void ricarica()}
           />
-          <Link href="/board" className="text-[14.5px] font-semibold text-primary">
+          {/* Su uno sfondo scuro `text-primary` e' invisibile: il colore del
+              testo segue il fondo, come il titolo. Segnalato da Marco il 31/7
+              con lo screenshot — si vedeva il vuoto dove c'erano due comandi. */}
+          <Link
+            href="/board"
+            data-testid="board-tutte"
+            className={`text-[14.5px] font-semibold underline-offset-2 hover:underline ${
+              sfondo.scuro ? "text-white" : "text-primary"
+            }`}
+          >
             Tutte le bacheche
           </Link>
         </div>
@@ -784,6 +874,8 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 colore: viva.colore ?? null,
                 assegnati: viva.assegnati ?? "",
                 avvisatoIl: viva.avvisatoIl ?? null,
+                copertinaFile: viva.copertinaFile ?? null,
+                columnId: viva.columnId,
               }}
               membri={dati.membri ?? []}
               puoScrivere={dati.ruolo !== "lettore"}

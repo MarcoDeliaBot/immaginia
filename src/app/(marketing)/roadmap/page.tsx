@@ -7,12 +7,12 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-69";
+const ROADMAP_VERSION = "2026.07.31-70";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "30 luglio 2026";
+const UPDATED_AT = "31 luglio 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -49,6 +49,11 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-70
+  "Alle schede della bacheca si allegano file, e da un'immagine allegata scegli la copertina",
+  "Un progetto si collega a una scheda che hai gi\u00e0 scritto, senza rifarla da capo",
+  "Corretto: il nome della bacheca adesso si cambia cliccando il titolo \u2014 prima non c'era modo",
+  "Corretto: sui fondi scuri «Condividi» e «Tutte le bacheche» non si vedevano",
   // Release 2026.07.30-69
   "Prima di attivare qualunque misurazione ti chiediamo il permesso, con «Accetta» e «Rifiuta» che hanno lo stesso peso \u2014 e se rifiuti non te lo richiediamo pi\u00f9",
   "C'\u00e8 una pagina per i beta tester che spiega esattamente cosa vuol dire «segnalazione accettata»: due valgono 3 mesi di Pro, cinque ne valgono 12",

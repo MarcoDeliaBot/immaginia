@@ -32,6 +32,9 @@ import {
 import { costruisciIcs } from "@/features/board/board-ics";
 import { sendCardEmail } from "@/lib/send-email";
 import {
+  aggiungiAllegato,
+  allegatiCarta,
+  togliAllegato,
   cartaDaAvvisare,
   emailAssegnati,
   membriBacheca,
@@ -65,6 +68,30 @@ import {
 
 const chi = (c: { get: (k: "authUser") => { token?: { id?: string } } }) =>
   c.get("authUser").token?.id ?? null;
+
+/**
+ * L'indirizzo di un file NOSTRO, o `null`.
+ *
+ * Accettare un URL qualsiasi dal browser vorrebbe dire due cose sbagliate
+ * insieme: un'immagine che la nostra pagina carica da un sito che non
+ * controlliamo, e un allegato che sparisce quando quel sito decide di
+ * toglierlo. I file veri passano da UploadThing, e i suoi indirizzi si
+ * riconoscono.
+ */
+const HOST_FILE = ["utfs.io", "uploadthing.com", "ufs.sh"];
+
+const indirizzoNostro = (v: unknown): string | null => {
+  if (typeof v !== "string" || !v.trim()) return null;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== "https:") return null;
+    return HOST_FILE.some((h) => u.hostname === h || u.hostname.endsWith("." + h))
+      ? u.toString()
+      : null;
+  } catch {
+    return null;
+  }
+};
 
 const app = new Hono()
   .get("/", verifyAuth(), async (c) => {
@@ -302,6 +329,8 @@ const app = new Hono()
         etichette: z.array(z.string()).optional(),
         colore: z.string().nullable().optional(),
         assegnati: z.array(z.string()).optional(),
+        projectId: z.string().nullable().optional(),
+        copertinaFile: z.string().nullable().optional(),
       }),
     ),
     async (c) => {
@@ -324,6 +353,14 @@ const app = new Hono()
           ? { etichette: scriviEtichette(leggiEtichette(b.etichette.join(","))) }
           : {}),
         ...(b.colore !== undefined ? { colore: copertinaValida(b.colore) } : {}),
+        ...(b.projectId !== undefined ? { projectId: b.projectId } : {}),
+        // La copertina deve essere un indirizzo NOSTRO: accettare un URL
+        // qualsiasi dal browser vorrebbe dire mettere l'immagine di un altro
+        // sito dentro la nostra pagina, e farla sparire quando quel sito
+        // decide di toglierla.
+        ...(b.copertinaFile !== undefined
+          ? { copertinaFile: indirizzoNostro(b.copertinaFile) }
+          : {}),
         // Gli assegnati passano dal filtro dei MEMBRI VERI: un id qualsiasi
         // mandato dal browser diventerebbe un destinatario di mail che non ha
         // accesso a questa bacheca.
@@ -368,6 +405,7 @@ const app = new Hono()
       data: {
         voci: await vociCarta(id, carta),
         commenti: await commentiCarta(id, carta),
+        allegati: await allegatiCarta(id, carta),
       },
     });
   })
@@ -551,6 +589,47 @@ const app = new Hono()
         "Cache-Control": "private, no-store",
       },
     });
+  })
+  // ── GLI ALLEGATI (v32, 31/7) ──────────────────────────────────────────────
+  // Il file lo carica UploadThing dal browser: qui arriva solo il suo
+  // indirizzo. Farlo transitare dal server sarebbe pagarne la banda due volte.
+  .post(
+    "/:id/carte/:carta/allegati",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({ nome: z.string(), url: z.string(), peso: z.number().optional() }),
+    ),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const b = c.req.valid("json");
+      const url = indirizzoNostro(b.url);
+      // Un indirizzo che non e' nostro non si salva: sarebbe un allegato che
+      // sparisce quando il sito di qualcun altro decide di toglierlo, e un
+      // modo di far caricare alla nostra pagina roba che non controlliamo.
+      if (!url) return c.json({ error: "indirizzo-non-valido" }, 400);
+      const nome = testoValido(b.nome, 200) || "file";
+      const allegato = await aggiungiAllegato(id, c.req.param("carta"), {
+        nome,
+        url,
+        peso: Math.max(0, Math.floor(b.peso ?? 0)),
+      });
+      if (!allegato) return c.json({ error: "non-trovata" }, 404);
+      return c.json({ ok: true, id: allegato });
+    },
+  )
+  .delete("/:id/carte/:carta/allegati/:allegato", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "editor"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    await togliAllegato(id, c.req.param("carta"), c.req.param("allegato"));
+    return c.json({ ok: true });
   })
   .delete("/:id/carte/:carta", verifyAuth(), async (c) => {
     const me = chi(c);

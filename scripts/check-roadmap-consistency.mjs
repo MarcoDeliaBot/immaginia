@@ -2112,6 +2112,44 @@ check(
   "la landing `noindex` non e' anche in sitemap",
 );
 
+// ── Release 70 (31/7) — le cinque segnalazioni di Marco ────────────────────
+// LA ROTTA PER RINOMINARE HA UNA PORTA. C'era dal 30/7 senza nessun modo di
+// chiamarla: e' la classe di difetto che questo gate esiste per impedire.
+const vista = read("src/app/(dashboard)/board/[id]/board-view.tsx");
+check(
+  vista.includes('data-testid="board-rinomina"') &&
+    /method: "PATCH"[\s\S]{0,200}JSON\.stringify\(\{ nome \}\)/.test(vista),
+  "il nome della bacheca si cambia dall'interfaccia, non solo dall'API",
+);
+// IL COLORE DELLE SCRITTE SEGUE LO SFONDO, e la prova legge il colore
+// CALCOLATO: una classe giusta con un fondo diverso resterebbe invisibile.
+check(
+  /sfondo\.scuro \? "text-white" : "text-primary"/.test(vista) &&
+    read("src/app/(dashboard)/board/[id]/share-board.tsx").includes("suFondoScuro") &&
+    read("e2e/smoke-scheda-bacheca.mjs").includes("getComputedStyle(l).color"),
+  "sui fondi scuri le scritte restano leggibili, misurato sul colore calcolato",
+);
+// UN ALLEGATO DEVE ESSERE UN INDIRIZZO NOSTRO. Un URL qualsiasi dal browser
+// sarebbe un'immagine caricata da un sito che non controlliamo.
+const apiBac = read("src/app/api/[[...route]]/boards.ts");
+check(
+  /const indirizzoNostro = /.test(apiBac) &&
+    /if \(!url\) return c\.json\(\{ error: "indirizzo-non-valido" \}, 400\)/.test(apiBac),
+  "gli allegati accettano solo indirizzi dei nostri file",
+);
+// LA COPERTINA CANCELLATA NON LASCIA UN RETTANGOLO ROTTO.
+check(
+  /UPDATE "board_card" SET "copertinaFile" = NULL/.test(read("src/lib/server/boards.ts")),
+  "togliendo l'allegato che era copertina, la copertina va via con lui",
+);
+// Un progetto si collega a una scheda ESISTENTE, non solo creandone una nuova.
+check(
+  read("src/app/(dashboard)/board/[id]/card-panel.tsx").includes(
+    'data-testid="scheda-progetto"',
+  ) && /if \(patch\.projectId !== undefined\)/.test(read("src/lib/server/boards.ts")),
+  "un progetto si collega a una scheda gia' scritta",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
