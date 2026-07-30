@@ -26,11 +26,13 @@ import {
   cancellaCarta,
   cancellaColonna,
   creaBacheca,
-  eMia,
   nomeValido,
   rinominaBacheca,
+  aggiungiMembro,
+  permesso,
   rinominaColonna,
   spostaColonna,
+  togliMembro,
   spostaCarta,
 } from "@/lib/server/boards";
 
@@ -71,7 +73,9 @@ const app = new Hono()
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
-      if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+      if (!me || !(await permesso(me, id, "proprietario"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
       const nome = nomeValido(c.req.valid("json").nome);
       if (!nome) return c.json({ error: "nome-mancante" }, 400);
       await rinominaBacheca(id, nome);
@@ -81,7 +85,9 @@ const app = new Hono()
   .delete("/:id", verifyAuth(), async (c) => {
     const me = chi(c);
     const id = c.req.param("id");
-    if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+    if (!me || !(await permesso(me, id, "proprietario"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
     await cancellaBacheca(id);
     return c.json({ ok: true });
   })
@@ -93,7 +99,9 @@ const app = new Hono()
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
-      if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
       const nome = nomeValido(c.req.valid("json").nome, 40);
       if (!nome) return c.json({ error: "nome-mancante" }, 400);
       const dati = await bacheca(me, id);
@@ -120,7 +128,9 @@ const app = new Hono()
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
-      if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
       const corpo = c.req.valid("json");
       const colonna = c.req.param("colonna");
 
@@ -146,7 +156,9 @@ const app = new Hono()
   .delete("/:id/colonne/:colonna", verifyAuth(), async (c) => {
     const me = chi(c);
     const id = c.req.param("id");
-    if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+    if (!me || !(await permesso(me, id, "editor"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
     await cancellaColonna(id, c.req.param("colonna"));
     return c.json({ ok: true });
   })
@@ -166,7 +178,9 @@ const app = new Hono()
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
-      if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
       const corpo = c.req.valid("json");
       const titolo = nomeValido(corpo.titolo, 140) ?? "";
       // O e' un progetto, o e' un appunto con un titolo. Una scheda senza
@@ -190,7 +204,9 @@ const app = new Hono()
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
-      if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
       const corpo = c.req.valid("json");
       // `posizione` arriva dal browser: se non e' un numero vero la scheda
       // finirebbe in un ordine indefinito, che e' peggio di un rifiuto.
@@ -204,10 +220,50 @@ const app = new Hono()
       return c.json({ ok: true });
     },
   )
+  // ── CHI HA ACCESSO ─────────────────────────────────────────────────────────
+  // Solo il PROPRIETARIO invita e revoca. Un editor che potesse invitare
+  // potrebbe far entrare qualcuno nella bacheca di un altro, e chi l'ha creata
+  // lo scoprirebbe guardando l'elenco dei membri — cioe' mai.
+  .post(
+    "/:id/membri",
+    verifyAuth(),
+    zValidator(
+      "json",
+      z.object({ email: z.string().email(), ruolo: z.enum(["editor", "lettore"]).optional() }),
+    ),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "proprietario"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const { email, ruolo } = c.req.valid("json");
+      const esito = await aggiungiMembro(id, email, ruolo ?? "editor");
+      if (esito === "non-registrato") {
+        // Si dice, invece di far finta di aver invitato qualcuno che non
+        // ricevera' niente: e' una bugia che si scopre solo quando la persona
+        // non arriva.
+        return c.json({ error: "non-registrato" }, 404);
+      }
+      if (esito === "errore") return c.json({ error: "bacheche-non-disponibili" }, 503);
+      return c.json({ ok: true });
+    },
+  )
+  .delete("/:id/membri/:chi", verifyAuth(), async (c) => {
+    const me = chi(c);
+    const id = c.req.param("id");
+    if (!me || !(await permesso(me, id, "proprietario"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
+    await togliMembro(id, c.req.param("chi"));
+    return c.json({ ok: true });
+  })
   .delete("/:id/carte/:carta", verifyAuth(), async (c) => {
     const me = chi(c);
     const id = c.req.param("id");
-    if (!me || !(await eMia(me, id))) return c.json({ error: "non-trovata" }, 404);
+    if (!me || !(await permesso(me, id, "editor"))) {
+      return c.json({ error: "non-trovata" }, 404);
+    }
     await cancellaCarta(id, c.req.param("carta"));
     return c.json({ ok: true });
   });

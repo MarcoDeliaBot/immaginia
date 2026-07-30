@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { profiloPerHandle } from "@/lib/server/social-profile";
 import { Hono } from "hono";
 import { and, eq, sql } from "drizzle-orm";
 import { verifyAuth } from "@hono/auth-js";
@@ -265,35 +266,20 @@ const app = new Hono()
     async (c) => {
       const handle = c.req.valid("param").handle.toLowerCase().trim();
       try {
-        const ur: any = await db.execute(sql`
-          SELECT "id", "name", "image", "handle", "bio",
-                 "country", "website", "links", "publicEmail"
-          FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
-        `);
-        const user = rowsOf(ur)[0];
-        if (!user) return c.json({ error: "not-found" }, 404);
-
-        let links: string[] = [];
-        try {
-          links = user.links ? JSON.parse(user.links) : [];
-        } catch {}
-
-        const dr: any = await db.execute(sql`
-          SELECT "id", "projectId", "title", "thumbnailUrl",
-                 "width", "height", "likeCount"
-          FROM "public_design"
-          WHERE "userId" = ${user.id}
-          ORDER BY "publishedAt" DESC LIMIT 60
-        `);
+        // La raccolta dei dati sta in `lib/server/social-profile.ts`: qui la
+        // rotta decide solo CHI sta chiedendo e cosa puo' vedere.
+        const letto = await profiloPerHandle(handle);
+        if (!letto) return c.json({ error: "not-found" }, 404);
+        const { utente: user, links, attestati } = letto;
 
         const meId = await optionalUserId(c);
-        const safety = await safetyBetween(meId, user.id);
+        const safety = await safetyBetween(meId, String(user.id));
         if (safety.blockedMe) return c.json({ error: "not-found" }, 404);
         const designs = safety.blockedByMe || safety.mutedByMe
           ? []
-          : lightThumbs(await markLiked(rowsOf(dr), meId));
-        const follow = await followStats(user.id, meId);
-        const friend = await friendInfo(user.id, meId);
+          : lightThumbs(await markLiked(letto.design, meId));
+        const follow = await followStats(String(user.id), meId);
+        const friend = await friendInfo(String(user.id), meId);
         return c.json({
           profile: {
             name: user.name,
@@ -310,6 +296,7 @@ const app = new Hono()
             ...friend,
           },
           designs,
+          attestati,
         });
       } catch {
         return c.json({ error: "unavailable" }, 503);

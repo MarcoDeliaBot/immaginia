@@ -35,6 +35,7 @@ import { combine } from "@atlaskit/pragmatic-drag-and-drop/combine";
 
 import { inOrdine, posizionePerIndice } from "@/features/board/board-order";
 import { ProjectPicker } from "./project-picker";
+import { ShareBoard, type Membro } from "./share-board";
 
 interface Colonna {
   id: string;
@@ -52,6 +53,9 @@ interface Carta {
 interface Bacheca {
   id: string;
   nome: string;
+  /** «proprietario» | «editor» | «lettore» — deciso dal server, qui si applica. */
+  ruolo?: string;
+  membri?: Membro[];
   colonne: Colonna[];
   carte: Carta[];
 }
@@ -393,11 +397,19 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
 
   return (
     <div data-testid="board-view" data-board={dati.id} className="space-y-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[26px] font-bold tracking-tight text-slate-900">{dati.nome}</h1>
-        <Link href="/board" className="text-[14.5px] font-semibold text-primary">
-          Tutte le bacheche
-        </Link>
+        <div className="flex items-center gap-3">
+          <ShareBoard
+            boardId={dati.id}
+            membri={dati.membri ?? []}
+            sonoProprietario={dati.ruolo === "proprietario"}
+            onCambiato={() => void ricarica()}
+          />
+          <Link href="/board" className="text-[14.5px] font-semibold text-primary">
+            Tutte le bacheche
+          </Link>
+        </div>
       </div>
 
       <div className="flex items-start gap-4 overflow-x-auto pb-4">

@@ -1736,6 +1736,42 @@ check(
   "una scheda si lascia cadere FRA due schede, e il server sa spostare le colonne",
 );
 
+// ── Release 62 (30/7) — bacheche condivise e attestati sul profilo ──────────
+// UN SOLO POSTO DECIDE CHI PUO' FARE COSA. Se tornassero i controlli sparsi,
+// prima o poi una rotta ne dimenticherebbe uno — e su una bacheca condivisa
+// vorrebbe dire qualcuno che modifica quello che non e' suo.
+const apiBacheche = read("src/app/api/[[...route]]/boards.ts");
+check(
+  read("src/lib/server/boards.ts").includes("export const permesso") &&
+    !/await eMia\(/.test(apiBacheche) &&
+    apiBacheche.includes('permesso(me, id, "proprietario")') &&
+    apiBacheche.includes('permesso(me, id, "editor")'),
+  "sulle bacheche i permessi passano da un punto solo, e ogni rotta dice il minimo",
+);
+// Invitare e revocare e' del PROPRIETARIO: un editor che potesse invitare
+// farebbe entrare gente nella bacheca di un altro, e lo si scoprirebbe mai.
+check(
+  /\.post\(\s*"\/:id\/membri"/.test(apiBacheche) &&
+    apiBacheche.includes('"non-registrato"'),
+  "solo il proprietario invita, e se l'indirizzo non ha un account lo si dice",
+);
+// La regola degli attestati vive in UN posto: la rotta quest e il profilo
+// pubblico la leggono, non la ricopiano.
+check(
+  read("src/app/api/[[...route]]/quest.ts").includes("attestatiDaQuest") &&
+    read("src/lib/server/public-certificates.ts").includes("attestatiDaQuest") &&
+    read("tests/quest-certificates-build.test.ts").includes("per vacuita'"),
+  "gli attestati hanno una regola sola, usata da entrambe le superfici",
+);
+// E il profilo pubblico li legge IN CACHE: su una pagina pubblica una manciata
+// di `count(*)` per visitatore e' la forma con cui il 26/7 e' finita la quota.
+check(
+  read("src/lib/server/public-certificates.ts").includes("cachedPublicRead") &&
+    read("src/app/u/[handle]/profile-client.tsx").includes('data-testid="profile-attestati"') &&
+    read("package.json").includes("e2e/smoke-attestati-profilo.mjs"),
+  "gli attestati sul profilo si leggono in cache, e hanno la prova in browser",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

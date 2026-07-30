@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-61";
+const ROADMAP_VERSION = "2026.07.30-62";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-62
+  "Una bacheca si condivide: aggiungi qualcuno con la sua email e scegli se pu\u00f2 modificare o solo guardare \u2014 comodo per far vedere l'avanzamento a un cliente senza che sposti le schede. Il lavoro nello stesso momento in due non c'\u00e8 ancora, e il pannello lo dice invece di lasciartelo scoprire",
+  "I tuoi traguardi verificabili compaiono sul tuo profilo pubblico: chi arriva dal link di un attestato vede anche gli altri, e ognuno porta alla sua pagina di verifica",
   // Release 2026.07.30-61
   "Nelle bacheche le schede si aggiungono scegliendo un progetto da un elenco, con la ricerca e coi progetti gia' presenti spenti \u2014 cosi' la scheda mostra l'anteprima del disegno invece di un titolo scritto a mano",
   "Le colonne si spostano trascinandole e si rinominano cliccando sul titolo, e una scheda si lascia cadere anche in mezzo a due altre",

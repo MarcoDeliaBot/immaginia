@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-61). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-62). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,43 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-62: bacheche condivise, attestati sul profilo
+
+**Marco: «fai il punto 1 e il 2 fino al completamento».**
+
+**1 · LE BACHECHE SI CONDIVIDONO.** Due ruoli: editor sposta e aggiunge, lettore
+guarda — e il lettore serve a far vedere l'avanzamento a un cliente senza che
+possa spostare le schede. Nessun «amministratore»: il proprietario e' gia'
+registrato sulla bacheca, duplicarlo sarebbe un posto in piu' dove le due verita'
+divergono.
+
+UN SOLO PUNTO DECIDE: non `eMia` piu' controlli sparsi, ma `permesso` che dice
+QUALE ruolo hai, e ogni rotta dichiara il minimo che pretende. Invita e revoca
+solo il PROPRIETARIO: un editor che potesse invitare farebbe entrare gente nella
+bacheca di un altro. E se l'indirizzo non ha un account lo diciamo, invece di far
+finta di aver invitato qualcuno che non ricevera' niente.
+
+IL CONFINE E' SCRITTO NEL PANNELLO: non c'e' lavoro simultaneo, l'ultima
+scrittura vince, ci si accorge ricaricando. Una condivisione che sembra Google
+Docs e non lo e' fa perdere lavoro alla seconda persona.
+
+**2 · GLI ATTESTATI SUL PROFILO.** Chi riceveva il link di un traguardo non aveva
+modo di vedere gli altri. La regola («uno per il livello, uno per ogni percorso
+completato, nessuno senza @handle») stava DENTRO la rotta quest: estratta, cosi'
+le due superfici non possono divergere. Si leggono IN CACHE — su una pagina
+pubblica una manciata di `count(*)` per visitatore e' la forma con cui il 26/7 e'
+finita la quota. E la sezione non si disegna per chi non ne ha.
+
+**UN TETTO CHE E' SCESO.** `social.ts` ha sforato (1.129 su 1.118): estratta la
+raccolta dati in `lib/server/social-profile.ts`, tetto SCESO a 1.105. E' l'unico
+modo in cui un budget resta un budget.
+
+**Verifica:** check EXIT=0 · unitari 1140/1140 (sei nuovi, compreso il percorso
+VUOTO che non deve risultare completato per vacuita') · due prove in browser
+verdi · coerenza 194/194 (erano 190) · migrazione v28.
 
 ---
 

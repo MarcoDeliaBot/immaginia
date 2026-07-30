@@ -108,6 +108,11 @@ export function ProfileClient({
   const [state, setState] = useState<"loading" | "ok" | "notfound">("loading");
   const [profile, setProfile] = useState<Profile | null>(null);
   const [designs, setDesigns] = useState<PublicDesign[]>([]);
+  // Gli attestati arrivano dalla stessa risposta del profilo: una lettura, non
+  // due. Sono in cache lato server (30/7), quindi non costano per visitatore.
+  const [attestati, setAttestati] = useState<
+    { kind: string; subject: string; token: string; xp: number }[]
+  >([]);
   const [requests, setRequests] = useState<FriendRequest[]>([]);
   const [reportOpen, setReportOpen] = useState(false);
 
@@ -130,6 +135,7 @@ export function ProfileClient({
         }
         setProfile(json.profile);
         setDesigns(json.designs ?? []);
+        setAttestati(Array.isArray(json.attestati) ? json.attestati : []);
         setState("ok");
         // sul PROPRIO profilo carico le richieste di amicizia in arrivo
         if (json.profile.isSelf) {
@@ -504,6 +510,41 @@ export function ProfileClient({
                   ))}
                 </div>
               </div>
+            )}
+
+            {/* ── GLI ATTESTATI (30/7) ──
+                Stanno PRIMA dei design, e non e' un vezzo: chi arriva qui dal
+                link di un attestato ha in mano un traguardo e sta cercando gli
+                altri. Se la persona non ne ha, la sezione non si disegna: un
+                titolo con niente sotto sembra che il contenuto sia sparito. */}
+            {attestati.length > 0 && (
+              <section data-testid="profile-attestati" className="mb-8">
+                <h2 className="mb-3 text-[16px] font-semibold text-slate-800">
+                  Traguardi verificabili
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {attestati.map((a) => (
+                    <a
+                      key={a.token}
+                      href={`/attestato/${encodeURIComponent(a.token)}`}
+                      data-testid={`profile-attestato-${a.kind}`}
+                      className="group flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 transition hover:border-emerald-300 hover:bg-emerald-100"
+                    >
+                      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-600 text-[15px] text-white">
+                        {a.kind === "level" ? "\u2605" : "\u2713"}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[14.5px] font-bold leading-tight text-emerald-900">
+                          {a.subject}
+                        </span>
+                        <span className="block text-[12.5px] text-emerald-700">
+                          {a.xp} XP &middot; verifica
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </section>
             )}
 
             {/* design pubblicati */}

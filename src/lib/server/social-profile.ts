@@ -1,0 +1,76 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IL PROFILO PUBBLICO, FUORI DALLA ROTTA (30/7).
+//
+// ── PERCHÉ È STATO ESTRATTO ──
+// Aggiungendo gli attestati al profilo, `social.ts` ha superato il suo tetto di
+// righe: 1129 su 1118. La risposta prevista dal budget è **estrarre, non alzare
+// il tetto** — e qui è anche la scelta giusta di suo, perché quello che segue
+// non è «una rotta»: è la raccolta dei dati di una persona, e la rotta doveva
+// solo dire chi la sta chiedendo.
+//
+// ── LE DUE LETTURE CHE NON SI POSSONO UNIRE ──
+// L'utente e i suoi design sono due query e restano due: unirle con una `JOIN`
+// darebbe la riga dell'utente ripetuta sessanta volte, cioè sessanta copie di
+// bio, sito e collegamenti per una pagina che ne mostra una.
+// ─────────────────────────────────────────────────────────────────────────────
+import { sql } from "drizzle-orm";
+
+import { db } from "@/db/drizzle";
+import { rowsOf } from "@/lib/server/sql-rows";
+import { attestatiPubblici } from "@/lib/server/public-certificates";
+
+export interface ProfiloGrezzo {
+  utente: Record<string, unknown>;
+  design: Record<string, unknown>[];
+  links: string[];
+  attestati: Awaited<ReturnType<typeof attestatiPubblici>>;
+}
+
+/**
+ * Tutto quello che serve per disegnare un profilo pubblico, o `null` se
+ * l'@handle non esiste.
+ *
+ * Gli attestati arrivano da una lettura **in cache**: calcolarli vuol dire una
+ * manciata di `count(*)`, e su una pagina pubblica moltiplicati per ogni
+ * visitatore e per ogni crawler sono esattamente la forma con cui il 26/7 è
+ * finita la quota di Neon.
+ */
+export const profiloPerHandle = async (
+  handle: string,
+): Promise<ProfiloGrezzo | null> => {
+  const ur = await db.execute(sql`
+    SELECT "id", "name", "image", "handle", "bio",
+           "country", "website", "links", "publicEmail"
+    FROM "user" WHERE lower("handle") = ${handle} LIMIT 1
+  `);
+  const utente = rowsOf(ur)[0] as Record<string, unknown> | undefined;
+  if (!utente) return null;
+
+  const dr = await db.execute(sql`
+    SELECT "id", "projectId", "title", "thumbnailUrl",
+           "width", "height", "likeCount"
+    FROM "public_design"
+    WHERE "userId" = ${utente.id}
+    ORDER BY "publishedAt" DESC LIMIT 60
+  `);
+
+  // I collegamenti sono JSON in una colonna di testo: se qualcuno li ha
+  // scritti storti, il profilo si apre comunque senza collegamenti. Perdere la
+  // pagina intera per una parentesi sbagliata sarebbe sproporzionato.
+  let links: string[] = [];
+  try {
+    links = utente.links ? JSON.parse(String(utente.links)) : [];
+  } catch {}
+
+  const attestati = await attestatiPubblici(
+    String(utente.id),
+    typeof utente.handle === "string" ? utente.handle : "",
+  );
+
+  return {
+    utente,
+    design: rowsOf(dr) as Record<string, unknown>[],
+    links,
+    attestati,
+  };
+};

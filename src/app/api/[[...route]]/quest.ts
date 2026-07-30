@@ -11,7 +11,7 @@ import {
   evaluateWeeklyChallenges,
   isoWeekKey,
 } from "@/lib/quest-challenges";
-import { createQuestCertificate } from "@/lib/quest-certificate";
+import { attestatiDaQuest } from "@/lib/quest-certificates-build";
 import { announceQuestMilestones } from "@/lib/server/quest-notices";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
@@ -43,38 +43,11 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
     // portare l'email) e un risultato vero: senza handle niente attestati.
     const handle = typeof row.handle === "string" ? row.handle : "";
     const issuedAt = Date.now();
-    const certificates = handle
-      ? [
-          ...(quest.xp > 0
-            ? [
-                {
-                  kind: "level" as const,
-                  subject: quest.level.name,
-                  token: createQuestCertificate({
-                    kind: "level",
-                    subject: quest.level.name,
-                    handle,
-                    xp: quest.xp,
-                    issuedAt,
-                  }),
-                },
-              ]
-            : []),
-          ...quest.paths
-            .filter((path) => path.total > 0 && path.achieved === path.total)
-            .map((path) => ({
-              kind: "path" as const,
-              subject: path.path,
-              token: createQuestCertificate({
-                kind: "path",
-                subject: path.path,
-                handle,
-                xp: path.xp,
-                issuedAt,
-              }),
-            })),
-        ]
-      : [];
+    // La regola («uno per il livello, uno per ogni percorso completato, nessuno
+    // senza @handle») sta in `quest-certificates-build.ts`: dal 30/7 la usa
+    // anche il profilo pubblico, e due copie della stessa regola vogliono dire
+    // che una delle due resta indietro.
+    const certificates = attestatiDaQuest(quest, handle, issuedAt);
 
     // Notifiche sobrie: una sola volta per traguardo, mai promemoria.
     // Non blocca la risposta se la tabella non è ancora migrata.

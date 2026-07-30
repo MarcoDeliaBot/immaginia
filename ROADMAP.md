@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -79,6 +79,78 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ RELEASE 2026.07.30-62 — bacheche condivise, attestati sul profilo
+
+**Marco: «fai il punto 1 e il 2 fino al completamento».** Le prime due voci
+della lista di ieri sera.
+
+### 1 · Le bacheche si condividono
+
+**Due ruoli, non quattro.** *Editor* sposta e aggiunge; *lettore* guarda. Il
+lettore non è una casella da spuntare: serve a far vedere l'avanzamento a un
+cliente senza che possa spostargli le schede sotto le mani. Un terzo ruolo
+«amministratore» non esiste perché il proprietario è già registrato sulla
+bacheca — duplicarlo sarebbe un posto in più dove le due verità divergono.
+
+**Un solo punto decide chi può cosa.** Non c'è un `eMia` che risponde sì/no più
+controlli sparsi: c'è `permesso`, che dice **quale** ruolo hai, e **ogni rotta
+dichiara il minimo che pretende**. Così «chi può cancellare una bacheca?» ha una
+risposta che si legge nella rotta, non sparsa fra tre file.
+
+**Invita e revoca solo il proprietario.** Un editor che potesse invitare farebbe
+entrare qualcuno nella bacheca di un altro, e chi l'ha creata lo scoprirebbe
+guardando l'elenco dei membri — cioè mai.
+
+**E se l'indirizzo non ha un account, lo diciamo.** Non partono mail con un link
+d'invito: il server risponde «non registrato» e il pannello lo scrive. Far finta
+di aver invitato qualcuno che non riceverà niente è una bugia che si scopre solo
+quando la persona non arriva.
+
+**Il confine dichiarato, dentro il pannello.** Non c'è il lavoro simultaneo: due
+persone sulla stessa bacheca non si vedono muovere le schede, l'ultima scrittura
+vince, e ci si accorge ricaricando. **Sta scritto lì**, perché una condivisione
+che sembra Google Docs e non lo è fa perdere lavoro alla seconda persona.
+
+### 2 · Gli attestati sul profilo pubblico
+
+Dal 24/7 un attestato si verifica, dal 30/7 si manda con la sua immagine. Ma chi
+riceveva il link di un traguardo non aveva modo di vedere gli altri. Un attestato
+solo racconta un momento; tutti insieme raccontano una persona.
+
+**La regola era scritta dentro una rotta, e adesso vive in un posto solo.**
+«Uno per il livello, uno per ogni percorso completato, nessuno senza @handle»
+stava dentro `/api/quest`: due copie vogliono dire che il giorno che si aggiunge
+un tipo di attestato una delle due resta indietro, e le due superfici cominciano
+a dire cose diverse dello stesso traguardo.
+
+**Si leggono in cache, e non è un'ottimizzazione: è la condizione.** Calcolare i
+traguardi vuol dire una manciata di `count(*)`; su una pagina **pubblica**,
+moltiplicati per ogni visitatore e per ogni crawler, sono esattamente la forma
+con cui il 26/7 è finita la quota di Neon.
+
+**La sezione non si disegna per chi non ne ha.** Un titolo con niente sotto
+sembra che il contenuto sia sparito.
+
+### E un tetto che è SCESO
+
+Aggiungendo gli attestati, `social.ts` ha sforato: **1.129 righe su 1.118**. La
+risposta prevista dal budget è estrarre, non alzare il tetto — la raccolta dei
+dati del profilo è andata in `lib/server/social-profile.ts`, e il tetto è scESO
+a **1.105**. È l'unico modo in cui un budget resta un budget invece di diventare
+un promemoria.
+
+### Verifica
+
+`npm run check` **EXIT=0**. Unitari **1140/1140**, sei nuovi sulla regola degli
+attestati — compreso il caso che nessuno prova: un percorso **vuoto** non risulta
+completato per vacuità (`0 su 0` è vero). Due prove in browser verdi: la
+bacheca dice **cosa può fare** ogni persona invece del nome interno del ruolo e
+avverte del lavoro non simultaneo; il profilo mostra ogni attestato col **suo**
+indirizzo di verifica, e **niente** a chi non ne ha. Coerenza roadmap
+**194/194** (erano 190). Migrazione **v28**: una tabella nuova.
 
 ---
 

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-62",
+    date: "2026-07-30",
+    title: "Bacheche condivise, e i tuoi traguardi sul profilo",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Una bacheca si puo' condividere: aggiungi qualcuno con la sua email e scegli se puo' modificare o solo guardare — utile per far vedere l'avanzamento a un cliente. Non si lavora ancora nello stesso momento in due: se siete entrambi sulla stessa scheda vince l'ultima modifica, e il pannello te lo dice.",
+      },
+      {
+        kind: "nuovo",
+        text: "I tuoi traguardi verificabili compaiono sul tuo profilo pubblico: chi arriva dal link di un attestato vede anche gli altri, e ognuno porta alla sua pagina di verifica.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-61",
     date: "2026-07-30",
     title: "Le bacheche, finite",

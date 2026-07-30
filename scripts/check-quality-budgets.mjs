@@ -107,10 +107,15 @@ check(
   1_108,
   " righe",
 );
+// 1.105 dal 30/7: aggiungendo gli attestati al profilo il file aveva sforato
+// (1.129 su 1.118), e la risposta prevista e' ESTRARRE, non alzare il tetto. La
+// raccolta dei dati del profilo e' andata in `lib/server/social-profile.ts`, e
+// il tetto e' scESO con lei — che e' l'unico modo in cui un budget resta un
+// budget invece di diventare un promemoria.
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_118,
+  1_105,
   " righe",
 );
 // 1.217 dal 26/7 (+6 sul tetto storico di 1.211): la /migrate accetta anche

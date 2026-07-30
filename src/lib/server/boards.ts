@@ -25,6 +25,8 @@ export interface BachecaSintesi {
   nome: string;
   carte: number;
   aggiornata: string;
+  /** «proprietario» distingue le tue da quelle in cui ti hanno invitato. */
+  ruolo: string;
 }
 
 export interface ColonnaLetta {
@@ -58,9 +60,12 @@ export const bacheche = async (userId: string): Promise<BachecaSintesi[]> => {
     const r = await db.execute(sql`
       SELECT b."id", b."nome",
              to_char(b."updatedAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "aggiornata",
-             (SELECT COUNT(*) FROM "board_card" c WHERE c."boardId" = b."id") AS "carte"
+             (SELECT COUNT(*) FROM "board_card" c WHERE c."boardId" = b."id") AS "carte",
+             CASE WHEN b."userId" = ${userId} THEN 'proprietario'
+                  ELSE COALESCE(m."ruolo", 'editor') END AS "ruolo"
       FROM "board" b
-      WHERE b."userId" = ${userId}
+      LEFT JOIN "board_member" m ON m."boardId" = b."id" AND m."userId" = ${userId}
+      WHERE b."userId" = ${userId} OR m."userId" IS NOT NULL
       ORDER BY b."updatedAt" DESC
       LIMIT 100
     `);
@@ -69,6 +74,7 @@ export const bacheche = async (userId: string): Promise<BachecaSintesi[]> => {
       nome: String(x.nome ?? ""),
       carte: Number(x.carte ?? 0),
       aggiornata: String(x.aggiornata ?? ""),
+      ruolo: String(x.ruolo ?? "editor"),
     }));
   } catch {
     return [];
@@ -99,13 +105,141 @@ export const creaBacheca = async (
   }
 };
 
-/** `true` se la bacheca è di questa persona. Ogni scrittura passa di qui. */
-export const eMia = async (userId: string, boardId: string): Promise<boolean> => {
+// ─────────────────────────────────────────────────────────────────────────────
+// CHI PUÒ FARE COSA (30/7 — le bacheche condivise)
+//
+// Tre livelli, e la scala è quella: **proprietario** > **editor** > **lettore**.
+// Il proprietario è registrato sulla bacheca stessa (`board.userId`); gli altri
+// due stanno in `board_member`.
+//
+// ── UNA FUNZIONE SOLA, E OGNI ROTTA DICE COSA LE SERVE ──
+// Non c'è un `eMia` che risponde sì/no e poi controlli sparsi: c'è `permesso`,
+// che dice **quale** ruolo hai, e ogni rotta dichiara il minimo che pretende.
+// Così la domanda «chi può cancellare una bacheca?» ha una risposta che si legge
+// nella rotta, invece di essere sparsa fra tre file.
+// ─────────────────────────────────────────────────────────────────────────────
+export type RuoloBacheca = "proprietario" | "editor" | "lettore";
+
+const FORZA: Record<RuoloBacheca, number> = {
+  lettore: 1,
+  editor: 2,
+  proprietario: 3,
+};
+
+/** Il ruolo di una persona su una bacheca, o `null` se non ne ha nessuno. */
+export const ruoloSuBacheca = async (
+  userId: string,
+  boardId: string,
+): Promise<RuoloBacheca | null> => {
   try {
-    const r = await db.execute(sql`
+    const mio = await db.execute(sql`
       SELECT 1 FROM "board" WHERE "id" = ${boardId} AND "userId" = ${userId} LIMIT 1
     `);
-    return rowsOf(r).length > 0;
+    if (rowsOf(mio).length > 0) return "proprietario";
+    const membro = await db.execute(sql`
+      SELECT "ruolo" FROM "board_member"
+      WHERE "boardId" = ${boardId} AND "userId" = ${userId} LIMIT 1
+    `);
+    const riga = rowsOf(membro)[0];
+    if (!riga) return null;
+    return riga.ruolo === "lettore" ? "lettore" : "editor";
+  } catch {
+    // Prima della migrazione v28 la tabella dei membri non c'è: la bacheca
+    // resta personale, e il proprietario continua a lavorarci. Una condivisione
+    // che non esiste ancora non deve rompere quello che funzionava.
+    return null;
+  }
+};
+
+/** `true` se il ruolo di questa persona arriva almeno a `minimo`. */
+export const permesso = async (
+  userId: string,
+  boardId: string,
+  minimo: RuoloBacheca,
+): Promise<boolean> => {
+  const ruolo = await ruoloSuBacheca(userId, boardId);
+  return ruolo !== null && FORZA[ruolo] >= FORZA[minimo];
+};
+
+/** Compatibilità: «è la mia bacheca» ora vuol dire «ne sono il proprietario». */
+export const eMia = async (userId: string, boardId: string): Promise<boolean> =>
+  (await ruoloSuBacheca(userId, boardId)) === "proprietario";
+
+export interface MembroBacheca {
+  userId: string;
+  nome: string | null;
+  email: string | null;
+  handle: string | null;
+  ruolo: RuoloBacheca;
+}
+
+/** Chi ha accesso a una bacheca, proprietario compreso e in cima. */
+export const membriBacheca = async (boardId: string): Promise<MembroBacheca[]> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT u."id", u."name", u."email", u."handle", 'proprietario' AS "ruolo"
+      FROM "board" b JOIN "user" u ON u."id" = b."userId"
+      WHERE b."id" = ${boardId}
+      UNION ALL
+      SELECT u."id", u."name", u."email", u."handle", m."ruolo"
+      FROM "board_member" m JOIN "user" u ON u."id" = m."userId"
+      WHERE m."boardId" = ${boardId}
+      LIMIT 50
+    `);
+    return rowsOf(r).map((x) => ({
+      userId: String(x.id),
+      nome: x.name ? String(x.name) : null,
+      email: x.email ? String(x.email) : null,
+      handle: x.handle ? String(x.handle) : null,
+      ruolo: (x.ruolo === "proprietario"
+        ? "proprietario"
+        : x.ruolo === "lettore"
+          ? "lettore"
+          : "editor") as RuoloBacheca,
+    }));
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Aggiunge qualcuno a una bacheca, cercandolo per email.
+ *
+ * Torna `"non-registrato"` se quell'indirizzo non ha un account: si dice, invece
+ * di far finta di aver invitato qualcuno che non ricevera' niente. È la
+ * differenza fra «fatto» e «fatto per finta», ed è il tipo di bugia che si
+ * scopre solo quando la persona non arriva.
+ */
+export const aggiungiMembro = async (
+  boardId: string,
+  email: string,
+  ruolo: "editor" | "lettore",
+): Promise<"aggiunto" | "non-registrato" | "errore"> => {
+  try {
+    const u = await db.execute(sql`
+      SELECT "id" FROM "user" WHERE lower("email") = ${email.toLowerCase().trim()} LIMIT 1
+    `);
+    const riga = rowsOf(u)[0];
+    if (!riga) return "non-registrato";
+    await db.execute(sql`
+      INSERT INTO "board_member" ("boardId", "userId", "ruolo")
+      VALUES (${boardId}, ${String(riga.id)}, ${ruolo})
+      ON CONFLICT ("boardId", "userId") DO UPDATE SET "ruolo" = ${ruolo}
+    `);
+    await tocca(boardId);
+    return "aggiunto";
+  } catch {
+    return "errore";
+  }
+};
+
+export const togliMembro = async (boardId: string, userId: string) => {
+  try {
+    await db.execute(sql`
+      DELETE FROM "board_member" WHERE "boardId" = ${boardId} AND "userId" = ${userId}
+    `);
+    await tocca(boardId);
+    return true;
   } catch {
     return false;
   }
@@ -121,9 +255,12 @@ export const eMia = async (userId: string, boardId: string): Promise<boolean> =>
  */
 export const bacheca = async (userId: string, boardId: string) => {
   try {
+    // Chi legge puo' essere il proprietario O un invitato: il controllo passa da
+    // `ruoloSuBacheca`, cosi' esiste UN SOLO posto che decide chi entra.
+    const ruolo = await ruoloSuBacheca(userId, boardId);
+    if (!ruolo) return null;
     const testa = await db.execute(sql`
-      SELECT "id", "nome" FROM "board"
-      WHERE "id" = ${boardId} AND "userId" = ${userId} LIMIT 1
+      SELECT "id", "nome" FROM "board" WHERE "id" = ${boardId} LIMIT 1
     `);
     const riga = rowsOf(testa)[0];
     if (!riga) return null;
@@ -146,6 +283,9 @@ export const bacheca = async (userId: string, boardId: string) => {
     return {
       id: String(riga.id),
       nome: String(riga.nome ?? ""),
+      // Il ruolo torna insieme ai dati: il client non lo ricalcola, lo applica.
+      ruolo,
+      membri: await membriBacheca(boardId),
       colonne: rowsOf(col).map((x) => ({
         id: String(x.id),
         nome: String(x.nome ?? ""),

@@ -60,6 +60,7 @@ export const MIGRATED_TABLES = [
   "user.lastSeenAt",
   "brand_kit.multi",
   "bacheche",
+  "bacheche.condivise",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -728,6 +729,8 @@ export const runAdminMigrations = async (): Promise<void> => {
   // chiama una funzione dichiarata sotto: al momento della chiamata il
   // modulo e' gia' stato valutato per intero.
   await v27();
+  // v28 (30/7): le bacheche si condividono.
+  await v28();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -784,5 +787,32 @@ const v27 = async () => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "board_card_col_idx" ON "board_card" ("columnId", "posizione")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v28 — LE BACHECHE CONDIVISE (30/7)
+//
+// Una tabella nuova, quindi innocua: finche' non gira, le bacheche restano
+// personali e non cambia niente.
+//
+// ── DUE RUOLI, NON QUATTRO ──
+// `editor` sposta, aggiunge e toglie schede; `lettore` guarda. Non c'e' un
+// «amministratore» perche' il proprietario e' gia' registrato sulla bacheca
+// (`board.userId`): un terzo ruolo che duplica quell'informazione e' un posto in
+// piu' dove le due verita' possono divergere.
+// ─────────────────────────────────────────────────────────────────────────────
+const v28 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_member" (
+      "boardId" text NOT NULL,
+      "userId" text NOT NULL,
+      "ruolo" text NOT NULL DEFAULT 'editor',
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      PRIMARY KEY ("boardId", "userId")
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_member_user_idx" ON "board_member" ("userId")
   `);
 };

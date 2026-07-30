@@ -54,6 +54,7 @@ let spostamento = null;
 let colonnaMossa = null;
 let colonnaRinominata = null;
 let cartaCreata = null;
+let invitato = null;
 
 await pg.route("**/api/auth/session**", json({
   user: { id: "u1", name: "Marco", email: "marco.delia@gmail.com" },
@@ -86,8 +87,21 @@ await pg.route("**/api/boards**", (r) => {
     spostamento = { carta: url.split("/carte/")[1], ...corpo };
     return json({ ok: true })(r);
   }
+  if (metodo === "POST" && url.includes("/membri")) {
+    invitato = r.request().postDataJSON() ?? null;
+    return json({ ok: true })(r);
+  }
   if (url.includes("/api/boards/b1")) {
-    return json({ data: { id: "b1", nome: "Campagna di settembre", colonne: COLONNE, carte: CARTE } })(r);
+    return json({
+      data: {
+        id: "b1", nome: "Campagna di settembre", colonne: COLONNE, carte: CARTE,
+        ruolo: "proprietario",
+        membri: [
+          { userId: "u1", nome: "Marco", email: "marco@x.it", handle: "marco", ruolo: "proprietario" },
+          { userId: "u9", nome: "Anna", email: "anna@x.it", handle: "anna", ruolo: "lettore" },
+        ],
+      },
+    })(r);
   }
   if (metodo === "POST") return json({ ok: true, id: "b-nuova" })(r);
   return json({ data: [{ id: "b1", nome: "Campagna di settembre", carte: 2 }] })(r);
@@ -241,6 +255,37 @@ try {
   check(
     titoloTrascinabile !== "true",
     "e il titolo NO: due gesti diversi non stanno sullo stesso pixel",
+  );
+
+  // ══ LA CONDIVISIONE (30/7) ════════════════════════════════════════════════
+  await pg.click('[data-testid="board-condividi"]');
+  await pg.waitForSelector('[data-testid="board-condivisione"]', { timeout: 10_000 });
+  check(
+    Boolean(await pg.$('[data-testid="membro-u9"]')),
+    "il pannello mostra chi ha accesso alla bacheca",
+  );
+  // Il ruolo si scrive a parole: «lettore» non dice niente a chi lo legge.
+  const ruoloAnna = await pg.textContent('[data-testid="membro-u9"]');
+  check(
+    /guardare/i.test(ruoloAnna ?? ""),
+    `e dice cosa puo' fare, non il nome interno del ruolo (${(ruoloAnna ?? "").replace(/\s+/g, " ").trim()})`,
+  );
+
+  await pg.fill('[data-testid="condividi-email"]', "nuovo@esempio.it");
+  await pg.selectOption('[data-testid="condividi-ruolo"]', "lettore");
+  await pg.click('[data-testid="condividi-aggiungi"]');
+  await pg.waitForTimeout(700);
+  check(
+    invitato?.email === "nuovo@esempio.it" && invitato?.ruolo === "lettore",
+    `si aggiunge una persona col ruolo scelto (${invitato?.email} / ${invitato?.ruolo})`,
+  );
+
+  // E si dice che NON si lavora contemporaneamente: una condivisione che
+  // sembra Google Docs e non lo e' fa perdere lavoro alla seconda persona.
+  const avviso = await pg.textContent('[data-testid="board-condivisione"]');
+  check(
+    /contemporaneamente/i.test(avviso ?? ""),
+    "e il pannello avverte che non si lavora contemporaneamente",
   );
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
