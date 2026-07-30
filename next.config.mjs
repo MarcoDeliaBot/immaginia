@@ -58,6 +58,17 @@ const securityHeaders = [
 const nextConfig = {
   // Evita che un lockfile estraneo nella home allarghi il tracing del build.
   outputFileTracingRoot: projectDir,
+  // ── I DUE FILE DI FONT DELL'ATTESTATO (30/7) ──
+  // La rotta che disegna l'immagine dell'attestato li legge dal disco. Cosa
+  // finisce nel pacchetto serverless lo decide un'analisi statica, e un
+  // `readFileSync` con un percorso composto a runtime non la supera: in locale
+  // funziona, in produzione il file non c'e'. Qui si dice esplicitamente di
+  // portarseli dietro. Senza, la rotta ripiega sul carattere predefinito —
+  // quindi il difetto non si vedrebbe come un errore, ma come un'immagine
+  // stampata male: il tipo di guasto peggiore, quello silenzioso.
+  outputFileTracingIncludes: {
+    "/attestato/[token]/og-image": ["./public/font/*.woff"],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

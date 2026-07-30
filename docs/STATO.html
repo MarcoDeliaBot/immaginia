@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-57</title>
+  <title>Immaginia · Stato 2026.07.30-58</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-57 · aggiornata 30 luglio 2026</p>
-    <h1>I template col tuo brand, e un errore che nessuno guardava</h1>
-    <p class="lead">Tre voci della coda, chiuse: i <b>template che si aprono coi tuoi colori</b>, il <b>blog scrivibile dal pannello</b> — con la porta prima della funzione, che era il difetto ripetuto quattro volte — e la <b>barra delle aree</b> nell&apos;admin, preceduta dall&apos;estrazione che le faceva spazio. Per strada, una prova nuova che conta gli errori JS ne ha trovato uno che c&apos;era da prima e <b>riguarda la Dashboard di tutti</b>.</p>
+    <p class="meta">ROADMAP 2026.07.30-58 · aggiornata 30 luglio 2026</p>
+    <h1>Il difetto che si vedeva solo sotto carico, e l&apos;attestato che si manda</h1>
+    <p class="lead">Tre voci chiuse. Un articolo del blog adesso si <b>toglie</b> dal sito senza cancellare niente — era il buco piu&apos; stretto della consegna precedente. Il <b>#418 sotto carico</b> che avevo lasciato aperto e dichiarato e&apos; stato trovato: una <b>data assoluta scritta dal server</b>, che a macchina libera combaciava per caso. E l&apos;<b>attestato si condivide come immagine</b>, che era la meta&apos; mancante di una funzione che esiste dal 24 luglio.</p>
   </header>
 
-  <h2>Ultima consegna — tre voci della coda</h2>
+  <h2>Ultima consegna — tre voci chiuse</h2>
+  <div class="grid">
+    <article class="card ok"><span class="tag ok">58 · IL BUCO PIU&apos; STRETTO</span><h3>Un articolo si toglie, e non si cancella niente</h3><p>La tabella e&apos; <b>versionata</b>: una <code>DELETE</code> butterebbe via la cronologia. Quindi si inserisce una <b>lapide</b> — una riga che dice &#171;da qui in poi questo indirizzo non c&apos;e&apos; piu&apos;&#187; — e ripubblicare lo stesso indirizzo lo riporta in vita da se&apos;. Un articolo che sta nel codice non si archivia <b>e il pulsante non c&apos;e&apos;</b>: sparirebbe finche&apos; il database risponde e tornerebbe quando non risponde.</p></article>
+    <article class="card warn"><span class="tag warn">58 · LA MIA STRADA ERA SBAGLIATA</span><h3>Il #418 non si riproduceva in sviluppo</h3><p>Avevo scritto io il prossimo passo: &#171;riprodurlo in sviluppo sotto carico&#187;. <b>Non funziona</b> — li&apos; il difetto non esiste, sei prove in parallelo e zero errori. Ha funzionato misurare <b>in produzione</b>: intercettare l&apos;HTML che il browser riceve davvero e confrontarlo parola per parola col DOM idratato, con otto prove in parallelo. Otto su otto.</p></article>
+    <article class="card ok"><span class="tag ok">58 · TROVATO</span><h3><code>Jul 30, 06:59 AM</code> contro <code>30 lug, 07:00</code></h3><p>Una <b>data assoluta</b> disegnata dal server nella scheda &#171;riprendi&#187;: dipende dal <b>fuso</b> di chi guarda e dalla sua <b>lingua</b>, due cose che il server non conosce. A macchina libera le due stringhe combaciano <b>per caso</b>; con otto browser il minuto cambia. Curato, e il filtro messo per non avere rossi intermittenti e&apos; stato <b>tolto</b>: una prova che ignora una famiglia di errori e&apos; una guardia in meno.</p></article>
+    <article class="card ok"><span class="tag ok">58 · LA META&apos; CHE MANCAVA</span><h3>L&apos;attestato si manda, e adesso si vede</h3><p>Gli attestati sono verificabili dal 24 luglio, ma condividerli mostrava un rettangolo vuoto. Adesso c&apos;e&apos; un&apos;immagine col traguardo, l&apos;@nome e gli XP. <b>Zero letture del database</b>: l&apos;attestato e&apos; firmato dentro il token. E un link ricopiato male non da&apos; un 404 — darebbe l&apos;idea che sia rotto il nostro sito — ma un&apos;immagine che dice che la firma non corrisponde.</p></article>
+    <article class="card warn"><span class="tag warn">58 · DUE STRADE SBAGLIATE</span><h3>Una non dava errore, l&apos;altra era una piccola falla</h3><p>Leggere i font accanto al sorgente <b>non funziona dopo la compilazione e non lo dice</b>: scatta il ripiego e l&apos;immagine esce col carattere di prima. Me ne sono accorto perche&apos; il PNG pesava <b>esattamente</b> gli stessi 32.750 byte. Scaricarli dall&apos;origine della richiesta funzionava, ed era una <b>SSRF</b>: quell&apos;origine la manda il client. Adesso si legge dal disco, dichiarato nel <code>next.config</code>.</p></article>
+    <article class="card key"><span class="tag key">58 · IL RIPIEGO SILENZIOSO</span><h3>Diventa una cosa che si puo&apos; chiedere</h3><p>Il ripiego sul carattere predefinito e&apos; muto per costruzione, ed e&apos; il suo mestiere. Siccome ha gia&apos; ingannato una volta, la rotta <b>dichiara in un&apos;intestazione</b> quale carattere ha usato e la prova lo verifica. Un difetto che si trova solo confrontando il peso di due file non e&apos; un difetto che si trova.</p></article>
+  </div>
+
+  <h2>Consegna precedente — tre voci della coda</h2>
   <div class="grid">
     <article class="card ok"><span class="tag ok">57 · LA PAROLA ERA SBAGLIATA</span><h3>«Filtrati» non si poteva fare; «coi colori dentro» sì</h3><p>Filtrare vuol dire mostrare solo i modelli che <b>per caso</b> usano già i tuoi colori: su poche decine di template il risultato sarebbe quasi sempre <b>nessuno</b>, e una sezione vuota è peggio di una assente. Quindi non si sceglie fra i template: si <b>applica</b> il brand a quello che scegli. Quarta volta in una settimana che il lavoro è <b>collegare</b> — le tre funzioni della ricolorazione esistono dal 27/7 con quindici prove.</p></article>
     <article class="card ok"><span class="tag ok">57 · LA PORTA PRIMA DELLA FUNZIONE</span><h3>Il blog dal pannello, e il sito che lo legge</h3><p>«Scrivere dal pannello senza che il sito legga» era la funzione senza porta <b>per la quarta volta</b>, e stavolta la porta è venuta prima: <code>/blog</code>, <code>/blog/[slug]</code> <b>e la sitemap</b> leggono il seme più gli articoli salvati. Nessuna tabella nuova, quindi <b>niente da premere in produzione</b>: un articolo è una riga <code>page_content</code>, e in regalo arriva il versionamento.</p></article>
@@ -320,7 +330,7 @@
 
   <h2>Cosa posso fare autonomamente</h2>
   <p class="note"><b>Riallineata il 29/7 dalla release 53, e per la terza volta.</b> La coda precedente era stata riscritta il 29/7 (rel. 49) verificandola contro il repository — ed è invecchiata <b>il giorno dopo</b>: la release 50 ha chiuso le sezioni dell&apos;elenco progetti, e questa lista ha continuato a prometterle per tre release. La voce 2i era ferma a «da misurare il costo in byte» quando il costo è stato misurato, scritto e la separazione consegnata.<br><br><b>Perché continua a succedere, e cosa cambia adesso.</b> Le note di release si scrivono in cima quando il lavoro è fresco; le code stanno in fondo, e finora a guardarle erano solo frasi congelate scritte a mano <i>una release per volta</i> — quindi una release nuova non poteva contraddire niente. Dalla rel. 53 ci sono <b>controlli derivati dai file</b>, che valgono anche per il lavoro che verrà consegnato domani.</p>
-<p class="note"><b>Aggiornata il 30/7 (rel. 57).</b> Sei voci chiuse in tre release, tutte su richiesta di Marco: le prime tre con la <b>rel. 55</b> (il pulsante che corregge nel Controllo qualità, l&apos;oggetto indicato a mano nei Livelli Magici, l&apos;esportazione GIF), tre con la <b>rel. 56</b> (più Brand Kit, avatar fuori dal database, controlli in parallelo) e tre con la <b>rel. 57</b> (template coi tuoi colori, blog scrivibile dal pannello con la pagina pubblica che lo legge, barra delle aree nell&apos;admin). Quello che resta qui sotto è quello che <b>non</b> è ancora cominciato.</p>
+<p class="note"><b>Aggiornata il 30/7 (rel. 57).</b> Sei voci chiuse in tre release, tutte su richiesta di Marco: le prime tre con la <b>rel. 55</b> (il pulsante che corregge nel Controllo qualità, l&apos;oggetto indicato a mano nei Livelli Magici, l&apos;esportazione GIF), tre con la <b>rel. 56</b> (più Brand Kit, avatar fuori dal database, controlli in parallelo) e tre con la <b>rel. 57</b> (template coi tuoi colori, blog scrivibile dal pannello con la pagina pubblica che lo legge, barra delle aree nell&apos;admin) e tre con la <b>rel. 58</b> (un articolo si toglie dal sito, il difetto sotto carico chiuso, l&apos;attestato condivisibile come immagine). Quello che resta qui sotto è quello che <b>non</b> è ancora cominciato.</p>
   <div class="card">
     <ol class="queue">
       
@@ -331,7 +341,9 @@
       
       <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
       <li>Azioni di moderazione vere collegate alla coda antifrode.</li>
-      <li>Collegamento dell’adapter Redis/VPS del rate-limit (codice già pronto).</li>
+      <li>Adapter distribuito del rate-limit: pronta è la <b>giuntura</b> (<code>setRateLimitStore</code>), l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
+      <li>Pagina profilo dei traguardi: l’immagine dell’attestato condivisibile è arrivata il 30/7 (rel. 58), manca la pagina che li raccoglie tutti.</li>
+      <li>La casella «per il tuo brand» accanto ai template non si ricorda: si riazzera a ogni apertura della Dashboard.</li>
       <li>Editoriale completo en/it/pt/ru, arabo/RTL e lingue CJK.</li>
       <li>Voto e moderazione della roadmap, ciclo ticket→rilascio.</li>
       <li>SDK plugin interno, permessi e sandbox preparatoria; workflow n8n esportabili e monitoraggio delle release.</li>

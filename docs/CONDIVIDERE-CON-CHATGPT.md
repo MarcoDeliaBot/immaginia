@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.30-57 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.30-58 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -99,7 +99,11 @@ E con la rel. 57: i TEMPLATE COL TUO BRAND (una casella accanto ai template: il
 modello si apre coi colori e i caratteri del kit attivo — il logo NO, di
 proposito), il BLOG SCRIVIBILE DAL PANNELLO con la pagina pubblica e la sitemap
 che lo leggono, e la BARRA DELLE AREE nell'admin (`?area=contenuti` apre il
-pannello li').
+pannello li'). E con la rel. 58: un articolo del blog si TOGLIE dal pannello
+(non si cancella: la tabella e' versionata, si inserisce una lapide e
+ripubblicare lo stesso indirizzo lo riporta in vita) e l'ATTESTATO si condivide
+come IMMAGINE (`/attestato/<token>/og-image`, disegnata dal token firmato, zero
+letture del database).
 
 Cosa manca DAVVERO (riverificato il 30/7 contro il repository — la versione
 precedente di questa riga era gia' vecchia di due release, e prometteva le

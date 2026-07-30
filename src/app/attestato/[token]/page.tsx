@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 import { verifyQuestCertificate } from "@/lib/quest-certificate";
+import { descriviAttestato } from "@/lib/quest-certificate-labels";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ATTESTATO PUBBLICO (Quest V2 — blocco 5, 24/7).
@@ -15,28 +16,6 @@ import { verifyQuestCertificate } from "@/lib/quest-certificate";
 // ─────────────────────────────────────────────────────────────────────────────
 export const dynamic = "force-dynamic";
 
-const PATH_LABELS: Record<string, string> = {
-  create: "Crea",
-  explore: "Esplora",
-  contribute: "Contribuisci",
-  work: "Lavora",
-};
-
-const LEVEL_LABELS: Record<string, string> = {
-  "quest.level.spark": "Scintilla",
-  "quest.level.explorer": "Esploratore",
-  "quest.level.creator": "Creatore",
-  "quest.level.artisan": "Artigiano",
-  "quest.level.author": "Autore",
-  "quest.level.master": "Maestro",
-  "quest.level.icon": "Icona",
-};
-
-const describe = (kind: "level" | "path", subject: string) =>
-  kind === "level"
-    ? `Livello ${LEVEL_LABELS[subject] ?? subject}`
-    : `Percorso ${PATH_LABELS[subject] ?? subject} completato`;
-
 export async function generateMetadata({
   params,
 }: {
@@ -47,12 +26,31 @@ export async function generateMetadata({
   const title = certificate
     ? `Attestato di @${certificate.handle} · Immaginia`
     : "Attestato non valido · Immaginia";
+  const description = certificate
+    ? `${descriviAttestato(certificate.kind, certificate.subject)} — verificato da Immaginia.`
+    : "Questo attestato non è verificabile.";
+  // ── L'IMMAGINE DELL'ANTEPRIMA (30/7) ──
+  // Un attestato si manda: su LinkedIn, in chat, in una storia. Senza immagine
+  // il link di un traguardo ha lo stesso aspetto di un link qualunque, e non lo
+  // apre nessuno. L'indirizzo è RELATIVO di proposito: Next lo risolve col
+  // `metadataBase` del layout, quindi funziona uguale in locale, in anteprima e
+  // in produzione — un dominio scritto a mano qui sarebbe sbagliato in due casi
+  // su tre.
+  const immagine = `/attestato/${encodeURIComponent(token)}/og-image`;
   return {
     title,
-    description: certificate
-      ? `${describe(certificate.kind, certificate.subject)} — verificato da Immaginia.`
-      : "Questo attestato non è verificabile.",
+    description,
+    // `index: false` resta: la pagina non va nei motori. L'anteprima social è
+    // un'altra cosa — la costruisce chi riceve il link, non il crawler di
+    // ricerca — e per questo servono `openGraph` e `twitter` espliciti.
     robots: { index: false },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [{ url: immagine, width: 1200, height: 630, alt: title }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [immagine] },
   };
 }
 
@@ -79,7 +77,7 @@ export default async function CertificatePage({
               Attestato verificato
             </p>
             <h1 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">
-              {describe(certificate.kind, certificate.subject)}
+              {descriviAttestato(certificate.kind, certificate.subject)}
             </h1>
             <p className="mt-5 text-lg leading-8 text-slate-300">
               Rilasciato a{" "}

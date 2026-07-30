@@ -20,7 +20,7 @@ import { z } from "zod";
 import { Hono } from "hono";
 import { zValidator } from "@hono/zod-validator";
 
-import { sanificaArticolo } from "@/lib/blog-sanitize";
+import { sanificaArticolo, slugValido } from "@/lib/blog-sanitize";
 import { ARTICOLI } from "@/lib/blog";
 import {
   type AdminVariables,
@@ -29,7 +29,7 @@ import {
   getAdminAuth as authOf,
 } from "@/lib/server/admin-auth";
 import { logActivity } from "@/lib/activity";
-import { salvaArticolo, tuttiGliArticoli } from "@/lib/server/blog-store";
+import { archiviaArticolo, salvaArticolo, tuttiGliArticoli } from "@/lib/server/blog-store";
 
 const app = new Hono<{ Variables: AdminVariables }>()
   // L'elenco per il pannello: gli articoli veri, quelli che il sito mostra —
@@ -76,6 +76,34 @@ const app = new Hono<{ Variables: AdminVariables }>()
       // scoprirlo aprendo la pagina.
       return c.json({ ok: true, data: articolo });
     },
-  );
+  )
+  // ───────────────────────────────────────────────────────────────────────────
+  // ARCHIVIARE, CIOÈ TOGLIERE DAL SITO (30/7)
+  //
+  // Il buco più stretto della release 57: si poteva pubblicare e riscrivere,
+  // non togliere. Uno slug sbagliato restava online per sempre, e l'unico modo
+  // di rimediare era una riga scritta a mano nel database.
+  //
+  // ── PERCHÉ UN ARTICOLO DEL CODICE NON SI ARCHIVIA ──
+  // Il seme di `lib/blog.ts` è quello che il sito mostra **anche a database
+  // muto**. Se lo si potesse archiviare, l'articolo sparirebbe finché il
+  // database risponde e **ricomparirebbe** quando non risponde: un pulsante che
+  // funziona solo quando tutto va bene è peggio di un pulsante assente. Quindi
+  // si rifiuta, e si dice dove sta la cosa da cambiare — nel codice.
+  // ───────────────────────────────────────────────────────────────────────────
+  .delete("/:slug", async (c) => {
+    if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+    const slug = slugValido(c.req.param("slug"));
+    if (!slug) return c.json({ error: "slug-non-valido" }, 400);
+    if (ARTICOLI.some((a) => a.slug === slug)) {
+      return c.json({ error: "articolo-nel-codice" }, 409);
+    }
+    const autore = authUserId(await authOf(c)) ?? null;
+    if (!(await archiviaArticolo(slug, autore))) {
+      return c.json({ error: "blog-non-disponibile" }, 503);
+    }
+    await logActivity(autore ?? "admin", "blog_archive", slug);
+    return c.json({ ok: true, slug });
+  });
 
 export default app;

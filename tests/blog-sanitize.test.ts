@@ -11,6 +11,8 @@ import { test } from "node:test";
 import {
   chiaveArticolo,
   dataValida,
+  eArchiviato,
+  MARCATORE_ARCHIVIATO,
   sanificaArticolo,
   sanificaBlocco,
   slugDaChiave,
@@ -184,4 +186,38 @@ test("le chiavi che NON sono articoli non diventano articoli", () => {
   for (const altra of ["home", "modelli", "gallery", "blog:", "blog:non valido", ""]) {
     assert.equal(slugDaChiave(altra), null, altra);
   }
+});
+
+// ═══ ARCHIVIARE, CIOE' TOGLIERE DAL SITO (30/7) ═══════════════════════════════
+//
+// `page_content` e' versionata e la lettura prende la riga PIU' RECENTE per
+// chiave. Archiviare quindi non cancella: inserisce una lapide. Queste prove
+// guardano la parte pura — riconoscere una lapide — perche' e' quella che
+// decide se un articolo compare o no sul sito.
+
+test("una lapide si riconosce, e un articolo vero non lo e'", () => {
+  assert.equal(eArchiviato(MARCATORE_ARCHIVIATO), true);
+  assert.equal(eArchiviato({ archiviato: true }), true);
+  assert.equal(eArchiviato(buono), false);
+});
+
+test("solo il `true` vero archivia: le mezze verita' no", () => {
+  // Un `"true"` stringa o un `1` verrebbero da una riga scritta a mano nel
+  // database. Trattarli come lapidi vorrebbe dire far sparire un articolo
+  // pubblicato per un refuso di battitura di qualcun altro.
+  for (const finto of [{ archiviato: "true" }, { archiviato: 1 }, { archiviato: "si" }]) {
+    assert.equal(eArchiviato(finto), false, JSON.stringify(finto));
+  }
+});
+
+test("niente in ingresso non archivia niente", () => {
+  for (const brutto of [null, undefined, "", 0, [], "archiviato"]) {
+    assert.equal(eArchiviato(brutto), false, JSON.stringify(brutto));
+  }
+});
+
+test("una lapide NON e' un articolo valido", () => {
+  // Se lo fosse, la pagina pubblica mostrerebbe un articolo vuoto invece di
+  // non mostrare niente: e' la differenza fra «tolto» e «rotto».
+  assert.equal(sanificaArticolo(MARCATORE_ARCHIVIATO), null);
 });

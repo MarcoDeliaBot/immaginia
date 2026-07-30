@@ -43,6 +43,7 @@ await pg.route("**/api/subscriptions/**", json({ data: null }));
 // finiva nella risposta vuota. Chi legge una prova non deve tenere a mente le
 // regole di precedenza di Playwright: qui c'e' un `if`, e si vede.
 let articoloInviato = null;
+let slugArchiviato = null;
 await pg.route("**/api/admin/**", (r) => {
   const url = r.request().url();
   const post = r.request().method() === "POST";
@@ -54,7 +55,20 @@ await pg.route("**/api/admin/**", (r) => {
   if (url.includes("/api/admin/stats"))
     return json({ users: 3, projects: 5, feedback: 0, activity: 0 })(r);
   if (url.includes("/api/admin/blog")) {
-    if (!post) return json({ data: [] })(r);
+    if (r.request().method() === "DELETE") {
+      slugArchiviato = url.split("/api/admin/blog/")[1] ?? null;
+      return json({ ok: true, slug: slugArchiviato })(r);
+    }
+    if (!post) {
+      // Due articoli: uno del SEME (non si archivia, sta nel codice) e uno
+      // scritto dal pannello. La prova guarda proprio la differenza.
+      return json({
+        data: [
+          { slug: "misure-social", titolo: "Misure social", descrizione: "d", corpo: [], data: "2026-07-29", lang: "it", domanda: "d", seme: true },
+          { slug: "scritto-dal-pannello", titolo: "Scritto dal pannello", descrizione: "d", corpo: [], data: "2026-07-30", lang: "it", domanda: "d", seme: false },
+        ],
+      })(r);
+    }
     articoloInviato = r.request().postDataJSON()?.articolo ?? null;
     return json({ ok: true, data: { ...(articoloInviato ?? {}), corpo: articoloInviato?.corpo ?? [] } })(r);
   }
@@ -151,6 +165,30 @@ try {
       Array.isArray(inviato?.corpo) && inviato.corpo[0]?.testo === "Il primo paragrafo.",
       "compreso il corpo, come STRUTTURA e non come HTML",
     );
+
+    // ── TOGLIERE UN ARTICOLO DAL SITO (30/7) ──
+    // Il buco piu' stretto della release 57: si poteva pubblicare e riscrivere,
+    // non togliere. Qui si guarda la differenza fra i due articoli: quello del
+    // SEME non ha il pulsante (il server lo rifiuterebbe, e un'azione che verra'
+    // rifiutata non si mostra), quello scritto dal pannello si'.
+    await pg.click('[data-testid="admin-blog-close"]').catch(() => {});
+    const suSeme = await pg.$('[data-testid="admin-blog-archivia-misure-social"]');
+    check(!suSeme, "un articolo che sta nel codice non offre di toglierlo dal sito");
+    const suScritto = await pg.$('[data-testid="admin-blog-archivia-scritto-dal-pannello"]');
+    check(Boolean(suScritto), "un articolo scritto dal pannello si puo' togliere");
+
+    if (suScritto) {
+      // La conferma esiste apposta: togliere una pagina pubblica non e' un
+      // clic da sbaglio. Qui la si accetta, altrimenti Playwright la rifiuta
+      // da sola e la richiesta non partirebbe mai.
+      pg.once("dialog", (d) => d.accept());
+      await suScritto.click();
+      await pg.waitForTimeout(1_000);
+      check(
+        slugArchiviato === "scritto-dal-pannello",
+        `e premendolo parte l'archiviazione di quello giusto (${slugArchiviato})`,
+      );
+    }
   }
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);

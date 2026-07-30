@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-58",
+    date: "2026-07-30",
+    title: "Gli attestati si condividono davvero",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Quando mandi il link di un tuo attestato — su LinkedIn, in chat, in una storia — adesso compare un'immagine con il traguardo, il tuo @nome e i tuoi XP, invece di un rettangolo vuoto.",
+      },
+      {
+        kind: "migliorato",
+        text: "Nella scheda «Riprendi da dove avevi lasciato» la data dell'ultima modifica non fa piu' ridisegnare la Dashboard quando il sito e' carico: era un lampo breve, e capitava proprio nei momenti di traffico, cioe' quando si nota di piu'.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-57",
     date: "2026-07-30",
     title: "I template coi tuoi colori, e un blog che si aggiorna",

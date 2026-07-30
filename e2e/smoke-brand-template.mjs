@@ -55,31 +55,28 @@ const browser = await chromium.launch({
 });
 const pg = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 // ─────────────────────────────────────────────────────────────────────────────
-// QUALI ERRORI SI CONTANO, E PERCHE' NON TUTTI (30/7)
+// SI CONTANO **TUTTI** GLI ERRORI, COMPRESI I #418 (30/7)
 //
-// Contare gli errori JS di questa pagina ha gia' pagato: la prima versione ne
-// trovava DUE, e uno era vero — `formatDistanceToNow` calcolava «2 ore fa» a
-// cavallo di due orologi (server e browser), e React buttava via l'HTML del
-// server per ridisegnare. Corretto, e da sola la pagina adesso e' pulita.
+// Questa riga ha gia' pagato due volte. La prima versione della prova trovava
+// due errori di idratazione su una pagina che nessuno sospettava: uno era
+// `formatDistanceToNow` in `projects-view`, l'altro `toLocaleString` nella
+// scheda «riprendi» — una data assoluta scritta dal server, che dipende dal
+// FUSO e dalla LINGUA di chi guarda e che il server non conosce.
 //
-// Resta pero' un #418 che compare **solo sotto carico**, mai a macchina ferma:
-// misurato cinque volte su cinque con la macchina occupata, zero volte su nove
-// con la macchina libera. Non l'ho identificato — quindi non lo dichiaro
-// risolto, e non lo nascondo: sta scritto in ROADMAP.md come aperto.
+// Il secondo e' rimasto aperto un giro, perche' compariva **solo sotto carico**:
+// a macchina libera server e browser rendono nello stesso minuto e le due
+// stringhe combaciano per caso. Si e' fatto vedere con otto prove in parallelo,
+// otto volte su otto, e li' il confronto fra l'HTML del server e il DOM ha
+// detto tutto: «Jul 30, 06:59 AM» contro «30 lug, 07:00».
 //
-// #418 non e' un guasto: e' React che dice «l'HTML del server non combaciava,
-// ridisegno». La pagina resta viva. Farne dipendere questa prova vorrebbe dire
-// un rosso intermittente che parla d'altro, e un rosso che si impara a
-// ignorare e' peggio di un controllo che manca. Quindi si contano gli errori
-// VERI — un `TypeError`, un `undefined is not a function` — che sono la cosa
-// per cui questa riga esiste.
+// Per un giro questa prova ha IGNORATO i #418, per non avere un rosso
+// intermittente su un difetto che non sapevo nominare. Adesso e' nominato e
+// chiuso — verificato con lo stesso carico che lo faceva uscire — quindi il
+// filtro e' stato tolto: una prova che ignora una famiglia di errori e' una
+// guardia in meno, e va tenuta solo finche' serve davvero.
 // ─────────────────────────────────────────────────────────────────────────────
-const eIdratazione = (t) => /Minified React error #4(18|23|25)/.test(t);
 const errori = [];
-pg.on("pageerror", (e) => {
-  const t = String(e);
-  if (!eIdratazione(t)) errori.push(t.slice(0, 160));
-});
+pg.on("pageerror", (e) => errori.push(String(e).slice(0, 160)));
 
 const json = (body) => (r) =>
   r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });

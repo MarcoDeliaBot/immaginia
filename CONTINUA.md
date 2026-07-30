@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-57). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-58). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,55 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-58: togliere un articolo, il #418 chiuso, l'attestato che si manda
+
+**Marco: «fai i prossimi 3».** Le prime tre voci della coda appena riscritta.
+
+**1 · UN ARTICOLO SI TOGLIE, SENZA CANCELLARE NIENTE.** Era il buco piu' stretto
+della release 57: si pubblicava e si riscriveva, non si toglieva. `page_content`
+e' versionata e la lettura prende la riga PIU' RECENTE per chiave, quindi una
+DELETE butterebbe via la cronologia: si inserisce una LAPIDE, cioe' una riga che
+dice «da qui in poi questo indirizzo non c'e' piu'». Ripubblicare lo stesso slug
+lo riporta in vita da se'. Un articolo del SEME non si archivia e il pulsante
+non c'e': sparirebbe finche' il database risponde e tornerebbe quando non
+risponde — un pulsante che funziona solo quando tutto va bene e' peggio di un
+pulsante assente.
+
+**2 · IL #418 SOTTO CARICO: TROVATO, E LA MIA STRADA ERA SBAGLIATA.** Nella 57
+avevo lasciato la voce aperta e scritto il prossimo passo: «riprodurlo in
+sviluppo sotto carico artificiale». NON funziona — in sviluppo il difetto non
+esiste (sei prove in parallelo, zero errori). Ha funzionato misurare in
+PRODUZIONE: intercettare il documento HTML che il browser riceve, tenerlo da
+parte e confrontarlo parola per parola col DOM idratato, su otto prove in
+parallelo. Otto su otto, e la riga era `Jul 30, 06:59 AM` contro
+`30 lug, 07:00`: `toLocaleString` nella scheda «riprendi» del Cockpit, che
+dipende dal FUSO e dalla LINGUA — due cose che il server non conosce. A macchina
+libera le due stringhe combaciano per caso; sotto carico il minuto cambia.
+
+Curato come «2 ore fa» della 57, e il FILTRO E' STATO TOLTO: la prova torna a
+contare tutti gli errori. Verificato con lo stesso carico che lo faceva uscire —
+otto su otto puliti dove prima erano otto su otto rossi.
+
+**3 · L'ATTESTATO SI MANDA: ADESSO HA UN'IMMAGINE.** Zero letture del database
+(l'attestato e' firmato dentro il token). Un token manomesso non da' 404: da'
+un'immagine che dice «non valido», perche' un 404 farebbe sembrare rotto il
+nostro sito invece del link ricopiato male.
+
+DUE STRADE SBAGLIATE, E LA SECONDA ERA UNA FALLA. Leggere i font con
+`import.meta.url` non funziona dopo la compilazione, e NON da' errore: scatta il
+ripiego e l'immagine esce col carattere predefinito. Me ne sono accorto solo
+perche' il PNG pesava ESATTAMENTE gli stessi 32.750 byte. Il secondo tentativo
+li scaricava dall'origine della richiesta: era una SSRF, perche' l'origine viene
+dall'intestazione `Host` che la manda il client. Adesso si legge dal disco con
+`outputFileTracingIncludes` in `next.config.mjs`. E il ripiego silenzioso e'
+diventato controllabile: la rotta dichiara in un'intestazione quale carattere ha
+usato, e la prova lo verifica.
+
+**Verifica:** `npm run check` EXIT=0 · unitari 1112/1112 (otto nuovi) · tre prove
+in browser verdi · coerenza roadmap 176/176 · staging 12/12.
 
 ---
 

@@ -29,6 +29,7 @@ import {
   Pencil,
   Sparkles,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { useI18n } from "@/lib/i18n";
 import { projectKind, type ProjectItem } from "../projects-view";
@@ -83,6 +84,29 @@ export const ResumeCard = ({
   const { t, lang } = useI18n();
   const router = useRouter();
 
+  // ───────────────────────────────────────────────────────────────────────────
+  // NEMMENO UNA DATA ASSOLUTA SI PUÒ SCRIVERE SUL SERVER (30/7)
+  //
+  // Qui sotto c'è `toLocaleString`, e dipende da DUE cose che il server non
+  // conosce: il **fuso** di chi guarda (il server sta su UTC) e la sua
+  // **lingua** (il server parte in inglese, il browser passa all'italiano dopo
+  // aver caricato il dizionario). Il server scriveva «Jul 30, 06:59 AM» e il
+  // browser «30 lug, 07:00»: per React è una pagina diversa, quindi butta via
+  // l'HTML arrivato e ridisegna — errore #418.
+  //
+  // Non è teoria: è la misura che ha chiuso l'indagine aperta dalla release 57.
+  // Il difetto compariva **solo sotto carico** perché con la macchina libera
+  // server e browser rendono nello stesso minuto e le due stringhe combaciano
+  // per caso; con otto browser in parallelo il minuto cambia, e salta fuori.
+  // Un difetto che si vede solo quando c'è traffico è il peggiore da trovare.
+  //
+  // Stessa cura di `when()` in `projects-view` (rel. 57): al primo giro il
+  // browser disegna ESATTAMENTE quello che ha disegnato il server — niente — e
+  // la data compare subito dopo, quando a rispondere è un orologio solo.
+  // ───────────────────────────────────────────────────────────────────────────
+  const [orologio, setOrologio] = useState(false);
+  useEffect(() => setOrologio(true), []);
+
   if (loading) {
     return (
       <div
@@ -122,12 +146,14 @@ export const ResumeCard = ({
   }
 
   const kind = projectKind(project.width, project.height);
-  const edited = new Date(project.updatedAt).toLocaleString(lang || "it", {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const edited = orologio
+    ? new Date(project.updatedAt).toLocaleString(lang || "it", {
+        day: "numeric",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : "";
 
   return (
     <section

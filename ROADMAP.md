@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -168,6 +168,133 @@ foto.
 
 ---
 
+## ✅ RELEASE 2026.07.30-58 — togliere un articolo, il difetto sotto carico, l'attestato che si manda
+
+**Marco: «fai i prossimi 3».** Le prime tre voci della coda che avevo appena
+riscritto. Una era il buco più stretto della release precedente, una era un
+difetto che avevo lasciato **aperto e dichiarato**, e la terza è la metà che
+mancava a una funzione che esiste dal 24 luglio.
+
+### 1 · Un articolo si toglie dal sito — senza cancellare niente
+
+La release 57 sapeva pubblicare e riscrivere, non **togliere**: uno slug
+sbagliato restava online per sempre, e l'unico rimedio era una riga scritta a
+mano nel database. L'avevo scritto io stesso in cima alla coda, ed è il primo
+punto chiuso.
+
+**«Archivia» non cancella.** `page_content` è **versionata**: ogni salvataggio
+inserisce, e la lettura prende la riga più recente per chiave — è la proprietà
+che il 30/7 ci ha regalato la cronologia degli articoli senza scrivere una riga
+di codice. Una `DELETE` la butterebbe via. Quindi si inserisce una **lapide**:
+una riga che dice «da qui in poi questo indirizzo non c'è più». La versione
+precedente resta nella tabella, e **ripubblicare lo stesso slug lo riporta in
+vita** — perché la riga nuova torna a essere la più recente. È anche l'unica
+forma sicura: quasi sempre quello che serve è «toglilo adesso», non «distruggi
+il testo».
+
+**Un articolo del codice NON si archivia, e il pulsante non c'è.** Il seme di
+`lib/blog.ts` è quello che il sito mostra anche a database muto. Se lo si
+potesse archiviare, sparirebbe finché il database risponde e **ricomparirebbe**
+quando non risponde: un pulsante che funziona solo quando tutto va bene è peggio
+di un pulsante assente. Il server risponde 409 e dice dove sta la cosa da
+cambiare — nel codice — e il pannello, coerentemente, non mostra un'azione che
+sa già di veder rifiutata.
+
+**Verifica:** unitari **4** sul riconoscimento della lapide, compreso il caso
+che conta: un `"true"` stringa o un `1` — cioè una riga toccata a mano — **non**
+archiviano. Trattarli come lapidi vorrebbe dire far sparire un articolo per il
+refuso di qualcun altro. E la prova in browser guarda la differenza fra i due
+articoli: sul seme il pulsante non c'è, sull'altro sì, e premendolo parte
+l'archiviazione **di quello giusto**.
+
+### 2 · Il #418 sotto carico: trovato, e la strada che avevo scritto era sbagliata
+
+Nella release 57 avevo lasciato una voce aperta: un errore di idratazione che
+compariva **solo sotto carico**, causa non identificata. Avevo anche scritto il
+prossimo passo: «riprodurlo in sviluppo sotto carico artificiale». **Non
+funziona**, e vale la pena dirlo: in sviluppo il difetto **non esiste** — sei
+prove in parallelo, zero errori. La build di sviluppo riporta solo il `lang`
+dell'`<html>`, che è un disallineamento voluto per il WCAG.
+
+Quello che ha funzionato è stato **misurare in produzione**: intercettare il
+documento HTML che il browser riceve davvero, tenerlo da parte, e confrontarlo
+parola per parola col DOM dopo l'idratazione — su otto prove in parallelo, che
+è il carico che lo fa uscire. Otto volte su otto, e la riga era questa:
+
+```
+server: Jul 30, 06:59 AM
+browser: 30 lug, 07:00
+```
+
+**Una data assoluta scritta dal server.** `toLocaleString` nella scheda
+«riprendi» del Cockpit dipende da due cose che il server non conosce: il **fuso**
+di chi guarda (il server sta su UTC) e la sua **lingua** (parte in inglese, il
+browser passa all'italiano dopo aver caricato il dizionario). Con la macchina
+libera server e browser rendono nello stesso minuto e le due stringhe combaciano
+**per caso**; con otto browser in parallelo il minuto cambia, e salta fuori.
+
+Stessa cura già usata per «2 ore fa» nella release 57: al primo giro il browser
+disegna esattamente quello che ha disegnato il server — niente — e la data
+compare subito dopo, quando a rispondere è un orologio solo.
+
+**E il filtro è stato tolto.** Per un giro la prova ignorava i #418 per non
+avere un rosso intermittente su un difetto che non sapevo nominare. Adesso è
+nominato e chiuso — verificato **con lo stesso carico che lo faceva uscire**,
+otto su otto puliti dove prima erano otto su otto rossi — quindi la prova torna
+a contare tutto. Una prova che ignora una famiglia di errori è una guardia in
+meno, e va tenuta solo finché serve davvero.
+
+### 3 · L'attestato si manda: adesso ha un'immagine
+
+Quest V2 rilascia attestati verificabili dal 24 luglio, e da allora si possono
+mandare. Ma un attestato si condivide su LinkedIn, in chat, in una storia — e lì
+non si apriva niente: si vedeva un rettangolo. Il link di un traguardo aveva lo
+stesso aspetto di un link qualunque.
+
+**Zero letture del database**, ed è il pezzo che rende questa voce economica:
+l'attestato è **firmato dentro il token**, quindi handle, livello e data si
+leggono dalla firma. Una rotta pubblica che i crawler chiamano a ogni
+condivisione non tocca Neon nemmeno una volta.
+
+**Un token manomesso non dà un 404**, dà un'immagine che dice «attestato non
+valido». Un 404 farebbe sembrare rotto il nostro sito invece del link ricopiato
+male da qualcuno.
+
+**Due strade sbagliate, e la seconda era una piccola falla.** Il primo tentativo
+leggeva i font accanto al sorgente con `import.meta.url`: dopo la compilazione
+quell'indirizzo punta al pacchetto generato, la lettura fallisce, scatta il
+ripiego e l'immagine esce col carattere predefinito — **senza errori**. Me ne
+sono accorto solo perché il PNG pesava *esattamente* gli stessi 32.750 byte di
+prima. Il secondo tentativo li scaricava dall'origine della richiesta:
+funzionava, ed era una **SSRF** — l'origine si ricava dall'intestazione `Host`,
+che la manda il client, quindi bastava falsificarla per farci scaricare un file
+da un indirizzo scelto da altri. Scartato. Adesso si legge dal disco e
+`next.config.mjs` dichiara i due file fra quelli da portare nel pacchetto
+serverless: nessuna rete, niente che dipenda da cosa il client racconta di sé.
+
+**Il ripiego silenzioso è diventato controllabile.** Siccome mi ha già
+ingannato una volta, la rotta dichiara in un'intestazione quale carattere ha
+usato, e la prova lo verifica. Un difetto che si vede solo confrontando il peso
+di due file non è un difetto che si trova.
+
+### Verifica
+
+`npm run check` **EXIT=0**. Unitari **1112/1112** (otto nuovi: quattro sulla
+lapide, quattro sulle etichette dell'attestato — che erano nate **duplicate** fra
+la pagina e l'immagine, e sono state unite in un posto solo). Tre prove in
+browser verdi, compresa quella nuova che **scarica** l'immagine e ne guarda i
+byte: un `og:image` che punta a un indirizzo rotto è peggio di un `og:image`
+assente, perché l'anteprima la vede chi riceve, non chi condivide.
+
+Coerenza roadmap **177/177** (erano 170), con sette controlli nuovi derivati dai
+file. Due li ho **controprovati**: togliendo il salto della lapide in lettura la
+verifica diventa rossa e lo dice, e rimettendo l'origine della richiesta nella
+rotta dell'immagine — la SSRF scartata — anche. Uno di questi guarda una cosa
+che di solito non si controlla: che il **filtro sui #418 non torni** nella prova
+del brand. `PORT=3100 npm run staging` verde su dodici suite.
+
+---
+
 ## ✅ RELEASE 2026.07.30-57 — template col tuo brand, blog dal pannello, aree nell'admin
 
 **Marco: «fai i prossimi 3».** Tre voci che erano in coda da giorni, e due
@@ -326,14 +453,12 @@ Il terzo errore, quello che si vedeva prima, veniva dall'editor in cui la prova
 finiva dopo la creazione: lì ora si ferma sulla soglia, perché contare gli
 errori di un'altra pagina sarebbe un rosso che parla d'altro.
 
-### Aperto e dichiarato
+### Aperto e dichiarato · ✅ CHIUSO dalla release 58
 
-**Un #418 sotto carico su `/dev/dashboard-preview`**, causa non identificata
-(vedi sopra). Non blocca niente e non si vede da fuori — React ridisegna e la
-pagina resta viva — ma un'idratazione che fallisce butta via il lavoro del
-server, quindi va chiuso. Prossimo passo quando ci torno: riprodurlo **in
-sviluppo sotto carico artificiale**, che è l'unico modo per avere il diff con i
-nomi dei componenti.
+**Un #418 sotto carico su `/dev/dashboard-preview`**, causa non identificata.
+Era `toLocaleString` nella scheda «riprendi». Il dettaglio sta nella release 58
+qui sopra, compreso il motivo per cui la strada scritta qui — «riprodurlo in
+sviluppo» — **non poteva funzionare**: in sviluppo il difetto non esiste.
 
 **La trappola costata tre giri**, che ora sta nei gotcha: per leggere il
 messaggio esteso di React ho avviato `next dev` su un'altra porta mentre

@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-57";
+const ROADMAP_VERSION = "2026.07.30-58";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-58
+  "Quando mandi il link di un tuo attestato — su LinkedIn, in chat, in una storia — compare un'immagine col traguardo, il tuo @nome e i tuoi XP, invece di un rettangolo vuoto. Un link ricopiato male non da' una pagina d'errore: mostra un'immagine che dice che quella firma non corrisponde",
+  "Corretto: nella scheda «Riprendi da dove avevi lasciato» la data dell'ultima modifica faceva ridisegnare la Dashboard quando il sito e' carico — cioe' proprio nei momenti in cui si nota di piu'",
   // Release 2026.07.30-57
   "Accanto ai template c'e' una casella «per il tuo brand»: accendila e il modello si apre gia' coi tuoi colori e i tuoi caratteri. Il colore piu' usato del template prende il primo colore del tuo brand, cosi' la gerarchia resta quella che il grafico aveva pensato — e se un modello e' fatto di sole foto te lo diciamo, invece di lasciarti pensare che l'interruttore sia rotto",
   "Il blog si aggiorna davvero: gli articoli nuovi compaiono nell'elenco, hanno la loro pagina e finiscono nella mappa del sito, quindi i motori di ricerca li trovano",
@@ -327,8 +330,8 @@ const autonomous = [
   // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
-  "Attestati condivisibili come immagine e pagina profilo dei traguardi",
-  "Collegamento dell’adapter distribuito per i limiti di frequenza: il codice è già pronto",
+  "Pagina profilo dei traguardi (l'immagine dell'attestato condivisibile e' arrivata il 30/7: manca la pagina che li raccoglie tutti)",
+  "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
 ];

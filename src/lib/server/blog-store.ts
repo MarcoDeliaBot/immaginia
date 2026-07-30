@@ -31,7 +31,13 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db/drizzle";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { ARTICOLI, type Articolo } from "@/lib/blog";
-import { chiaveArticolo, sanificaArticolo, slugDaChiave } from "@/lib/blog-sanitize";
+import {
+  chiaveArticolo,
+  eArchiviato,
+  MARCATORE_ARCHIVIATO,
+  sanificaArticolo,
+  slugDaChiave,
+} from "@/lib/blog-sanitize";
 
 /** L'etichetta della cache: il salvataggio la invalida, e basta quella. */
 export const TAG_BLOG = "blog-articoli";
@@ -68,6 +74,10 @@ const leggiSalvati = async (): Promise<Articolo[]> => {
           continue;
         }
       }
+      // La lapide di un articolo archiviato: la riga più recente per questo
+      // indirizzo dice «non c'è più», quindi non si aggiunge. E siccome è la
+      // più recente, ripubblicare lo stesso slug lo riporta in vita da sé.
+      if (eArchiviato(grezzo)) continue;
       // Si risanifica in LETTURA e non solo in scrittura: una riga scritta da
       // una versione precedente del codice, o toccata a mano nel database, non
       // deve poter arrivare alla pagina pubblica.
@@ -108,14 +118,30 @@ export const articoloPubblico = async (slug: string): Promise<Articolo | undefin
 export const salvaArticolo = async (
   articolo: Articolo,
   autore: string | null,
+): Promise<boolean> => scriviRiga(articolo.slug, JSON.stringify(articolo), autore);
+
+/**
+ * Toglie un articolo dal sito senza cancellare niente: vedi la nota su
+ * `MARCATORE_ARCHIVIATO`. Ripubblicare lo stesso slug lo riporta in vita.
+ */
+export const archiviaArticolo = async (
+  slug: string,
+  autore: string | null,
+): Promise<boolean> => scriviRiga(slug, JSON.stringify(MARCATORE_ARCHIVIATO), autore);
+
+/** L'unico punto che scrive in `page_content` per il blog, e che invalida. */
+const scriviRiga = async (
+  slug: string,
+  contenuto: string,
+  autore: string | null,
 ): Promise<boolean> => {
   try {
     await db.execute(sql`
       INSERT INTO "page_content" ("id", "page", "content", "authorId")
       VALUES (
         ${crypto.randomUUID()},
-        ${chiaveArticolo(articolo.slug)},
-        ${JSON.stringify(articolo)},
+        ${chiaveArticolo(slug)},
+        ${contenuto},
         ${autore}
       )
     `);

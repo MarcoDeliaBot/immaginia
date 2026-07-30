@@ -108,6 +108,41 @@ export const AdminBlogEditor = () => {
     }
   };
 
+  // ── ARCHIVIARE, CIOÈ TOGLIERE DAL SITO (30/7) ──
+  // Non cancella niente: `page_content` è versionata, e archiviare inserisce
+  // una riga che dice «da qui in poi questo indirizzo non c'è più». La versione
+  // precedente resta, e ripubblicare lo stesso indirizzo lo riporta in vita.
+  // Il messaggio lo dice, perché «archivia» senza spiegazione si legge come
+  // «cancella per sempre» e nessuno lo preme.
+  const archivia = async (a: ArticoloConSeme) => {
+    if (salvando) return;
+    if (
+      !window.confirm(
+        `Togliere «${a.titolo}» dal sito?\n\nL'indirizzo /blog/${a.slug} smette di esistere. Il testo resta nello storico e ripubblicando lo stesso indirizzo torna online.`,
+      )
+    ) {
+      return;
+    }
+    setSalvando(true);
+    try {
+      const r = await fetch(`/api/admin/blog/${a.slug}`, { method: "DELETE" });
+      const b = await r.json().catch(() => null);
+      if (!r.ok) {
+        toast.error(
+          b?.error === "articolo-nel-codice"
+            ? "Questo articolo sta nel codice, non nel database: si toglie da lì."
+            : "Non è stato possibile toglierlo. Riprova tra un momento.",
+        );
+        return;
+      }
+      if (bozza?.slug === a.slug) setBozza(null);
+      toast.success("Articolo tolto dal sito. Lo storico resta.");
+      await ricarica();
+    } finally {
+      setSalvando(false);
+    }
+  };
+
   const aggiorna = (patch: Partial<Articolo>) =>
     setBozza((b) => (b ? { ...b, ...patch } : b));
 
@@ -135,19 +170,39 @@ export const AdminBlogEditor = () => {
       ) : (
         <div className="flex flex-wrap gap-2">
           {elenco.map((a) => (
-            <button
+            <span
               key={a.slug}
-              type="button"
-              data-testid={`admin-blog-open-${a.slug}`}
-              onClick={() => setBozza({ ...a })}
-              className="rounded-full border px-4 py-2 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center rounded-full border text-[14px] font-medium text-slate-700"
             >
-              {a.titolo}
-              {/* Un articolo del SEME si può sovrascrivere, ma il modulo dati
-                  resta: a database muto tornerebbe quello. Dirlo evita la
-                  sorpresa. */}
-              {a.seme && <span className="ml-2 text-[12px] text-muted-foreground">nel codice</span>}
-            </button>
+              <button
+                type="button"
+                data-testid={`admin-blog-open-${a.slug}`}
+                onClick={() => setBozza({ ...a })}
+                className="rounded-l-full px-4 py-2 transition hover:bg-slate-50"
+              >
+                {a.titolo}
+                {/* Un articolo del SEME si può sovrascrivere, ma il modulo dati
+                    resta: a database muto tornerebbe quello. Dirlo evita la
+                    sorpresa. */}
+                {a.seme && (
+                  <span className="ml-2 text-[12px] text-muted-foreground">nel codice</span>
+                )}
+              </button>
+              {/* Il pulsante NON c'è sui semi: un'azione che il server
+                  rifiuterebbe non si mostra. Vedi la nota nella rotta DELETE. */}
+              {!a.seme && (
+                <button
+                  type="button"
+                  data-testid={`admin-blog-archivia-${a.slug}`}
+                  onClick={() => void archivia(a)}
+                  title={`Togli «${a.titolo}» dal sito`}
+                  aria-label={`Togli «${a.titolo}» dal sito`}
+                  className="rounded-r-full border-l px-3 py-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
+                >
+                  <Trash2 className="size-4" />
+                </button>
+              )}
+            </span>
           ))}
           <button
             type="button"

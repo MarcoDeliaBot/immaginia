@@ -146,6 +146,30 @@ export const sanificaArticolo = (grezzo: unknown): Articolo | null => {
   };
 };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// TOGLIERE UN ARTICOLO, SENZA CANCELLARE UNA RIGA (30/7)
+//
+// `page_content` è **versionata**: ogni salvataggio INSERISCE, non sovrascrive,
+// e la lettura prende la riga più recente per chiave. È la stessa proprietà che
+// ci ha regalato la cronologia degli articoli senza scrivere una riga di codice.
+//
+// Una `DELETE` la butterebbe via. Quindi «archivia» non cancella niente:
+// inserisce una riga che dice «da qui in poi questo indirizzo non c'è più». La
+// versione precedente resta nella tabella, e ripubblicare lo stesso slug lo
+// riporta in vita — perché la riga nuova è di nuovo la più recente.
+//
+// È anche l'unica forma sicura: cancellare per davvero un articolo pubblicato
+// vuol dire perdere il testo e basta, mentre quasi sempre quello che serve è
+// «toglilo dal sito adesso», non «distruggilo».
+// ─────────────────────────────────────────────────────────────────────────────
+export const MARCATORE_ARCHIVIATO = { archiviato: true } as const;
+
+/** `true` se questa riga è una lapide, non un articolo. */
+export const eArchiviato = (contenuto: unknown): boolean =>
+  !!contenuto &&
+  typeof contenuto === "object" &&
+  (contenuto as Record<string, unknown>).archiviato === true;
+
 /** La chiave con cui l'articolo vive in `page_content`. Nessuna tabella nuova. */
 export const chiaveArticolo = (slug: string): string => `blog:${slug}`;
 

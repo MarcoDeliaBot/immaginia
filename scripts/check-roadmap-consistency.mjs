@@ -1561,6 +1561,69 @@ check(
   "le voci chiuse dalla rel. 57 non sono piu' promesse come future",
 );
 
+// ── Release 58 (30/7) — archiviare, il #418 chiuso, l'attestato come immagine ─
+// LA LAPIDE DEVE ESSERE LETTA. Se un domani sparisse il controllo in lettura,
+// gli articoli archiviati tornerebbero online **in silenzio**: nessun errore,
+// nessuna prova rossa, solo una pagina pubblica che ricompare.
+check(
+  read("src/lib/blog-sanitize.ts").includes("MARCATORE_ARCHIVIATO") &&
+    /if \(eArchiviato\(grezzo\)\) continue;/.test(read("src/lib/server/blog-store.ts")),
+  "un articolo archiviato viene saltato in lettura, non solo scritto",
+);
+// UN ARTICOLO DEL CODICE NON SI ARCHIVIA, e non si offre nemmeno di farlo: il
+// server risponde 409 e il pannello non mostra il pulsante. Le due cose devono
+// restare d'accordo, altrimenti si propone un'azione che verra' rifiutata.
+check(
+  read("src/app/api/[[...route]]/blog-admin.ts").includes("articolo-nel-codice") &&
+    read("src/app/admin/admin-blog-editor.tsx").includes("{!a.seme && ("),
+  "il seme non si archivia: rifiutato in API, e il pulsante non compare",
+);
+// NIENTE DATE CALCOLATE A CAVALLO DI DUE OROLOGI. Sono i due punti che hanno
+// prodotto i #418 delle release 57 e 58: uno relativo, uno assoluto.
+const dateNelRender = [
+  ["src/app/(dashboard)/projects-view.tsx", /orologio\s*\?\s*formatDistanceToNow/],
+  ["src/app/(dashboard)/cockpit/resume-card.tsx", /const edited = orologio/],
+];
+const senzaOrologio = dateNelRender.filter(([f, re]) => !re.test(read(f)));
+check(
+  senzaOrologio.length === 0,
+  `le date si calcolano nel browser, non fra i due orologi (scoperte: ${
+    senzaOrologio.map(([f]) => f.split("/").pop()).join(", ") || "nessuna"
+  })`,
+);
+// L'IMMAGINE DELL'ATTESTATO: i font si leggono dal disco, con il percorso
+// dichiarato nel `next.config`. NON dall'origine della richiesta — quella la
+// manda il client, ed e' la piccola SSRF scartata mentre si scriveva la voce.
+const rottaAttestato = read("src/app/attestato/[token]/og-image/route.tsx");
+check(
+  rottaAttestato.includes("join(process.cwd()") &&
+    !/new URL\(req\.url\)/.test(rottaAttestato) &&
+    read("next.config.mjs").includes("outputFileTracingIncludes"),
+  "i font dell'attestato si leggono dal disco, e il pacchetto se li porta dietro",
+);
+// E il ripiego silenzioso resta controllabile da fuori: e' l'unico motivo per
+// cui la prova puo' accorgersi che l'immagine e' stata disegnata male.
+check(
+  rottaAttestato.includes('"x-immaginia-font"') &&
+    read("e2e/smoke-attestato-immagine.mjs").includes("x-immaginia-font") &&
+    read("src/app/attestato/[token]/page.tsx").includes("og-image"),
+  "l'attestato dichiara la sua immagine, e l'immagine dichiara il suo carattere",
+);
+check(
+  read("package.json").includes("e2e/smoke-attestato-immagine.mjs") &&
+    // Il filtro sui #418 e' stato TOLTO quando la causa e' stata trovata: se
+    // tornasse, la prova smetterebbe di guardare una famiglia di errori.
+    !read("e2e/smoke-brand-template.mjs").includes("const eIdratazione"),
+  "la prova dell'attestato gira, e quella del brand conta di nuovo tutti gli errori",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.30-58") &&
+    changelog.includes("2026.07.30-58") &&
+    continua.includes("2026.07.30-58") &&
+    publicPage.includes("un'immagine col traguardo"),
+  "la release 58 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length
