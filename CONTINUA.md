@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-63). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-64). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,53 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-64: la scheda della bacheca si apre
+
+**Marco: «nella bacheca manca praticamente tutto».** Aveva ragione.
+
+**0 · DUE COSE CHE C'ERANO, E UNA PORTA SBAGLIATA.** Lo schermo fotografato e'
+`/board/revisione` — il vecchio flusso a quattro colonne con TUTTI i progetti.
+Le bacheche nuove (su `/board`) avevano gia' colonne che crei tu, trascinamento
+col mouse, anteprima del progetto e condivisione con ruoli. Ci e' finito perche'
+IO avevo messo il flusso di revisione in cima all'elenco in un riquadro viola
+grande: ha cliccato la cosa piu' evidente. E in produzione LE TABELLE NON
+ESISTONO ANCORA — il pannello lo dice, ma finche' nessuno preme «Esegui la
+migrazione» l'unica Bacheca raggiungibile E' quella vecchia.
+
+**1 · v29: LA SCHEDA HA UN CORPO.** Descrizione, completata, scadenza,
+etichette, colore su `board_card`; `sfondo` su `board`; tabelle `board_check` e
+`board_comment`.
+
+LE NUOVE COLONNE SI LEGGONO IN UNA QUERY SEPARATA. Nella stessa `SELECT`, prima
+della migrazione, la query fallirebbe INTERA: bacheca VUOTA, come se le schede
+fossero sparite. Separata, il peggio e' una bacheca senza etichette.
+
+LE ETICHETTE SONO UNA STRINGA: sei, da un elenco chiuso, sempre tutte insieme
+alla scheda. Una tabella vorrebbe dire una join in piu' a ogni apertura per
+venti caratteri.
+
+**2 · SI SALVA A OGNI GESTO.** Nessun «salva»: una bacheca si usa mentre si
+parla al telefono, e un pulsante in fondo al pannello e' quello che non si
+preme. La descrizione scrive all'uscita dal campo, non a ogni tasto.
+
+**3 · SULLA SCHEDA PICCOLA** si vedono etichette, striscia di colore, scadenza
+colorata per urgenza, «1/2» delle spunte e il numero di commenti: su venti
+schede, aprirle una a una per sapere cosa c'e' dentro rende inutile la bacheca.
+
+**4 · LE REGOLE CHE SI SBAGLIANO IN SILENZIO.** Lista vuota = 0%, non 100%
+(«0/0 · 100%» direbbe che una cosa mai iniziata e' finita). «Completata» vince
+su «scaduta»: lasciare rossa una cosa finita in ritardo insegna a ignorare il
+rosso. Il colore del testo delle etichette e' SCRITTO, non calcolato: su giallo
+il bianco non si legge. L'orologio arriva da fuori (#418).
+
+RESTA DELLA LISTA DI MARCO: mail dal task, calendario, membri sulla singola
+scheda, stato «Pubblicato».
+
+PROVE: `tests/board-card.test.ts` (20), `e2e/smoke-scheda-bacheca.mjs` (22) —
+che verifica che i campi CAMBINO qualcosa, non che esistano.
 
 ---
 

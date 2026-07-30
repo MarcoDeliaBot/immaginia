@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-64",
+    date: "2026-07-30",
+    title: "La scheda della bacheca si apre",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Le schede delle bacheche si aprono: dentro ci metti una descrizione, le etichette colorate, una scadenza, le cose da spuntare con la barra di avanzamento, e i commenti di chi ci lavora. Si salva da solo a ogni gesto, non c'e' nessun «salva» da premere.",
+      },
+      {
+        kind: "nuovo",
+        text: "Sulla scheda, senza aprirla, vedi le etichette, la scadenza colorata in base a quanto manca, a che punto sono le cose da spuntare e quanti commenti ci sono: capisci cosa c'e' dentro con un colpo d'occhio.",
+      },
+      {
+        kind: "nuovo",
+        text: "La bacheca ha uno sfondo che scegli tu, e ogni scheda puo' avere il suo colore: cosi' due bacheche diverse si riconoscono al volo.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-63",
     date: "2026-07-30",
     title: "Le presentazioni col tuo brand, le clip al rallentatore",

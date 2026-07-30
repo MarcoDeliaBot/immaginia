@@ -1823,6 +1823,58 @@ check(
   "la velocita' ha una prova in browser che misura una durata vera",
 );
 
+// ── Release 64 (30/7) — la scheda della bacheca si apre ────────────────────
+// LE COLONNE NUOVE SI LEGGONO A PARTE. Se qualcuno le riportasse nella SELECT
+// di base, una produzione senza la migrazione v29 aprirebbe le bacheche VUOTE:
+// non un errore, ma «le mie schede sono sparite». Si controlla che la query
+// principale NON le nomini.
+const datiBacheche = read("src/lib/server/boards.ts");
+const selectBase = datiBacheche.slice(
+  datiBacheche.indexOf('SELECT c."id", c."columnId"'),
+  datiBacheche.indexOf("LIMIT 500"),
+);
+check(
+  !/"etichette"|"completata"|"descrizione"/.test(selectBase) &&
+    datiBacheche.includes("const corpi = new Map<string, RigaCorpo>()"),
+  "il corpo delle schede si legge in una query a parte: senza migrazione la bacheca non si svuota",
+);
+// UNA LISTA VUOTA NON E' AL 100%. «0/0 · 100%» direbbe che una cosa mai
+// iniziata e' finita, e si chiuderebbe un lavoro che nessuno ha fatto.
+const regoleScheda = read("src/features/board/board-card.ts");
+check(
+  /perc: totale \? Math\.round/.test(regoleScheda) &&
+    read("tests/board-card.test.ts").includes("UNA LISTA VUOTA E' A ZERO"),
+  "una lista di spunte vuota resta a zero, e una prova lo verifica",
+);
+// «COMPLETATA» VINCE SU «SCADUTA»: lasciare rossa una cosa finita in ritardo
+// insegna a ignorare il rosso.
+check(
+  /if \(completata\) return "completata";/.test(regoleScheda) &&
+    regoleScheda.indexOf('if (completata)') < regoleScheda.indexOf('return "scaduta"'),
+  "una scheda completata non resta rossa perche' era in ritardo",
+);
+// L'orologio NON si legge dentro la regola: e' il #418, ed e' anche cio' che
+// rende la regola misurabile.
+// Si guardano solo le righe di CODICE: il commento che spiega la regola dice
+// «mai `Date.now()` qui dentro», e cercarlo nel file intero pescava quello.
+// Quinta volta che un mio controllo legge la spiegazione invece del fatto.
+const codiceScheda = regoleScheda
+  .split("\n")
+  .filter((r) => !/^\s*(\/\/|\*|\/\*)/.test(r))
+  .join("\n");
+check(
+  !/Date\.now\(\)/.test(codiceScheda) && /adesso: number/.test(codiceScheda),
+  "le regole della scheda non guardano l'orologio: l'istante arriva da fuori",
+);
+// Le etichette che arrivano dal browser NON decidono cosa finisce nel
+// database: un id inventato diventerebbe una pastiglia senza colore ne' nome.
+check(
+  read("src/app/api/[[...route]]/boards.ts").includes(
+    "scriviEtichette(leggiEtichette(b.etichette.join(\",\")))",
+  ) && read("package.json").includes("e2e/smoke-scheda-bacheca.mjs"),
+  "le etichette passano dal filtro del server, e la scheda ha la sua prova in browser",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

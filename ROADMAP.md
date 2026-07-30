@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -79,6 +79,82 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ RELEASE 2026.07.30-64 — la scheda della bacheca si apre
+
+**Marco: «nella bacheca manca praticamente tutto».** Aveva ragione, e la lista
+era precisa: colonne, anteprima, trascinamento, commenti, etichette, checklist,
+descrizione, mail, completati, calendario, condivisione, sfondo, schede colorate.
+
+### 0 · Prima di tutto: due cose che c'erano già, e una porta sbagliata
+
+Lo schermo che Marco ha fotografato è **`/board/revisione`** — il vecchio flusso
+a quattro colonne fisse con dentro *tutti* i progetti. Le bacheche nuove sono su
+`/board` e dal 30/7 hanno già: colonne che crei tu, **trascinamento col mouse**,
+anteprima del progetto sulla scheda, e **condivisione con ruoli**.
+
+Ci è finito perché **il flusso di revisione stava in cima all'elenco, in un
+riquadro viola grande**: ha cliccato la cosa più evidente ed è tornato nella
+bacheca che aveva già chiamato deludente. È un difetto di disposizione, non di
+funzione — e conta uguale, perché il risultato per chi guarda è identico.
+
+E soprattutto: in produzione **le tabelle non esistono ancora**. Il pannello lo
+dice («Le bacheche non sono ancora attive: serve la migrazione»), ma finché
+nessuno preme il pulsante, l'unica Bacheca raggiungibile *è* quella vecchia.
+
+### 1 · La scheda ha un corpo (migrazione v29)
+
+Colonne su `board_card` — descrizione, completata, scadenza, etichette, colore —
+`sfondo` su `board`, e due tabelle nuove: `board_check` e `board_comment`.
+
+**Le nuove colonne si leggono in una query SEPARATA da quella di base.** Nella
+stessa `SELECT`, finché la migrazione non è passata quelle colonne non esistono
+e la query fallirebbe **intera**: la bacheca si aprirebbe **vuota**, come se le
+schede fossero sparite. Separata, il peggio è una bacheca senza etichette.
+
+**Le etichette sono una stringa, non una tabella.** Sono sei, da un elenco
+chiuso, e servono *sempre tutte insieme* alla scheda: una tabella d'appoggio
+vorrebbe dire una join in più a ogni apertura per un dato da venti caratteri.
+
+### 2 · Si salva a ogni gesto, e non c'è un «salva»
+
+Una bacheca si usa mentre si parla al telefono. Un pulsante «salva» in fondo a
+un pannello è la cosa che non si preme, e il lavoro scritto sparisce chiudendo.
+Ogni interruttore scrive subito; la descrizione scrive **all'uscita dal campo**,
+non a ogni tasto — che sarebbe una richiesta per lettera.
+
+### 3 · Quello che si vede senza aprire
+
+Sulla scheda piccola: etichette, striscia di colore, **scadenza colorata per
+urgenza**, «1/2» delle cose da spuntare, il numero di commenti. È l'informazione
+che dice «qui dentro c'è del lavoro» — su venti schede, aprirle una a una per
+scoprirlo è esattamente ciò che rende inutile una bacheca.
+
+### 4 · Le regole che si sbagliano in silenzio
+
+- **Una lista vuota è allo 0%, non al 100%.** «0/0 · 100%» direbbe che una cosa
+  mai iniziata è finita.
+- **«Completata» vince su «scaduta».** Una cosa finita in ritardo è *finita*:
+  lasciarla rossa in eterno insegna a ignorare il rosso.
+- **Il colore del testo delle etichette è scritto, non calcolato.** Su giallo il
+  bianco non si legge, e una regola automatica sbaglia proprio lì.
+- **L'orologio non si legge mai durante il disegno** (#418, pagato tre volte in
+  un giorno): l'istante arriva da fuori — ed è anche il motivo per cui queste
+  regole si possono misurare invece che guardare.
+
+### Cosa resta della lista di Marco
+
+Mail dal task («devi approvare questo progetto»), calendario, membri assegnati
+alla singola scheda, e lo stato «Pubblicato». Sono la prossima consegna.
+
+### Prove
+
+`tests/board-card.test.ts` (20) · `e2e/smoke-scheda-bacheca.mjs` (22), che
+verifica che i campi **cambino qualcosa** — un'etichetta scelta nel pannello
+compare sulla scheda piccola, una voce spuntata muove la barra — non che
+esistano. È la lezione della release 50.
 
 ---
 

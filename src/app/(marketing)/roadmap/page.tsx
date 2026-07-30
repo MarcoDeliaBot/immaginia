@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-63";
+const ROADMAP_VERSION = "2026.07.30-64";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-64
+  "Le schede delle bacheche si aprono: dentro ci metti una descrizione, le etichette colorate, una scadenza, le cose da spuntare con la barra di avanzamento e i commenti di chi ci lavora \u2014 e si salva da solo a ogni gesto, senza nessun «salva» da premere",
+  "Sulla scheda, senza aprirla, vedi le etichette, la scadenza colorata in base a quanto manca, a che punto sono le cose da spuntare e quanti commenti ci sono",
+  "La bacheca ha uno sfondo che scegli tu e ogni scheda pu\u00f2 avere il suo colore: due bacheche diverse si riconoscono al volo",
   // Release 2026.07.30-63
   "Le presentazioni che scrive l'AI nascono coi colori e i caratteri del tuo Brand Kit: accanto al testo c'\u00e8 una casella «per il tuo brand», e si ricorda. Fondo e colore del testo restano quelli scelti dal modello, cos\u00ec le diapositive restano leggibili",
   "Nello Studio Video ogni clip ha la sua velocit\u00e0, dal rallentatore a quattro volte pi\u00f9 veloce: la barra sulla timeline si accorcia o si allunga di conseguenza, l'audio segue senza diventare stridulo, e sulla clip resta scritto «2\u00d7» cos\u00ec lo vedi senza selezionarla",

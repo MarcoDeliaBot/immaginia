@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-63</title>
+  <title>Immaginia · Stato 2026.07.30-64</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,11 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-63 · aggiornata 30 luglio 2026</p>
-    <h1>Le presentazioni col tuo brand, e le clip che vanno al rallentatore</h1>
+    <p class="meta">ROADMAP 2026.07.30-64 · aggiornata 30 luglio 2026</p>
+    <h1>La scheda della bacheca si apre</h1>
     <p class="lead">Tre voci chiuse — e una <b>correzione mia</b> prima di tutto: avevo scritto che alle presentazioni AI &#171;mancano le diapositive impaginate&#187;. <b>Non era vero</b>, le impagina dal 17 luglio. Ho riletto il codice invece di fidarmi della mia nota, e quello che mancava e&apos; piu&apos; preciso: il deck nasceva con una tavolozza <b>inventata dall&apos;AI</b>, e chi ha un Brand Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i <b>sottotitoli automatici non sono da fare</b>, ci sono dal 26 luglio.</p>
 
-  <h2>Ultima consegna — presentazioni col brand, clip a velocit&agrave; variabile</h2>
+  <h2>Ultima consegna &mdash; la scheda della bacheca</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">64 &middot; AVEVA RAGIONE</span><h3>&#171;Nella bacheca manca praticamente tutto&#187;</h3><p>Una scheda era un titolo con un&apos;anteprima, e una bacheca fatta di titoli e&apos; <b>un elenco che si sposta</b>, non un posto dove si lavora. Adesso la scheda si apre: descrizione, etichette, scadenza, cose da spuntare con la barra, commenti.</p></article>
+    <article class="card key"><span class="tag key">64 &middot; LA PORTA SBAGLIATA</span><h3>Lo schermo fotografato non era la bacheca nuova</h3><p>Era <code>/board/revisione</code>, il vecchio flusso a quattro colonne con dentro TUTTI i progetti. Le bacheche nuove avevano gia&apos; colonne, trascinamento col mouse, anteprima e condivisione. Ci e&apos; finito perche&apos; <b>avevo messo il flusso di revisione in cima all&apos;elenco, in un riquadro viola grande</b>: ha cliccato la cosa piu&apos; evidente. Difetto di disposizione, non di funzione &mdash; e conta uguale.</p></article>
+    <article class="card warn"><span class="tag warn">64 &middot; E IN PRODUZIONE</span><h3>Le tabelle non esistevano ancora</h3><p>Il pannello lo dice &#8212; &#171;le bacheche non sono ancora attive: serve la migrazione&#187; &#8212; ma finche&apos; nessuno preme il pulsante, l&apos;unica Bacheca raggiungibile <b>e&apos; quella vecchia</b>. Servono v27, v28 e ora v29.</p></article>
+    <article class="card ok"><span class="tag ok">64 &middot; LA CAUTELA CHE CONTA</span><h3>Le colonne nuove si leggono in una query separata</h3><p>Nella stessa <code>SELECT</code> di quella di base, prima che la migrazione sia passata, la query fallirebbe <b>intera</b>: la bacheca si aprirebbe <b>vuota</b>, come se le schede fossero sparite. Separata, il peggio e&apos; una bacheca senza etichette.</p></article>
+    <article class="card ok"><span class="tag ok">64 &middot; NESSUN &#171;SALVA&#187;</span><h3>Si scrive a ogni gesto</h3><p>Una bacheca si usa <b>mentre si parla al telefono</b>. Un pulsante &#171;salva&#187; in fondo a un pannello e&apos; la cosa che non si preme, e il lavoro scritto sparisce chiudendo. La descrizione scrive all&apos;uscita dal campo, non a ogni tasto.</p></article>
+    <article class="card key"><span class="tag key">64 &middot; LE BUGIE POSSIBILI</span><h3>Una lista vuota e&apos; allo 0%%, non al 100%%</h3><p>&#171;0/0 &middot; 100%&#187; direbbe che una cosa mai iniziata e&apos; <b>finita</b>. E &#171;completata&#187; vince su &#171;scaduta&#187;: una cosa finita in ritardo e&apos; finita, e lasciarla rossa in eterno <b>insegna a ignorare il rosso</b>. Il colore del testo delle etichette e&apos; SCRITTO e non calcolato: su giallo il bianco non si legge.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; presentazioni col brand, clip a velocit&agrave; variabile</h2>
   <div class="grid">
     <article class="card ok"><span class="tag ok">63 · IL BRAND ARRIVA PRIMA</span><h3>Il deck nasce giusto, invece di nascere sbagliato e venire corretto</h3><p>Non si riusa la ricolorazione dei template: quella lavora sul JSON <b>a disegno gia&apos; fatto</b>, cerca i colori usati e li sostituisce. Qui si arriva prima — la tavolozza e&apos; ancora un oggetto di <b>sei valori</b> — e sostituirla alla fonte e&apos; piu&apos; preciso e piu&apos; economico.</p></article>
     <article class="card key"><span class="tag key">63 · IL CONFINE</span><h3>Fondo e testo non si toccano mai</h3><p>Sono la <b>leggibilita&apos;</b>, non l&apos;identita&apos;. Un kit con due colori scuri sul fondo renderebbe illeggibili <b>tutte</b> le diapositive in blocco. Dal kit si prendono il colore principale e l&apos;accento. E con un colore solo l&apos;accento resta quello del deck: due elementi dello <b>stesso identico</b> colore smettono di distinguersi, e la diapositiva perde gerarchia invece di guadagnare identita&apos;.</p></article>
