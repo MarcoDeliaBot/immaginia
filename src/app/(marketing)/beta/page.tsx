@@ -1,0 +1,153 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { SCALA_BETA } from "@/features/premi/premi";
+import { PREZZO_ANNO, euro } from "@/features/prezzi/prezzi";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I BETA TESTER (30/7 — punto 3, decisione di Marco).
+//
+// ── LA COSA PIÙ IMPORTANTE DI QUESTA PAGINA È IL CRITERIO ──
+// «Feedback veri» senza una definizione è una promessa che qualcuno si sentirà
+// tradire: manda tre messaggi, non riceve niente, e ha ragione lui a
+// arrabbiarsi. Qui **accettata** ha un significato verificabile — ha prodotto
+// una correzione o è entrata nella roadmap — e la scala è scritta col numero:
+// due accettate valgono tre mesi, cinque ne valgono dodici.
+//
+// Il criterio si conta da solo, e chi legge sa esattamente cosa deve fare.
+//
+// ── E DICE ANCHE COSA NON VALE ──
+// «Bello» non è una segnalazione. Dirlo prima costa una riga e risparmia una
+// delusione a entrambe le parti — a chi scrive sperando in un premio, e a noi
+// che dovremmo spiegare di no una volta per ognuno.
+//
+// ── PERCHÉ NON C'È UN MODULO D'ISCRIZIONE ──
+// Non serve iscriversi per essere un beta tester: serve **segnalare**. Un
+// modulo in più sarebbe una porta chiusa davanti a una porta aperta — chi ha
+// un account e usa «Invia feedback» sta già facendo la cosa giusta.
+// ─────────────────────────────────────────────────────────────────────────────
+export const metadata: Metadata = {
+  title: "Diventa beta tester — Immaginia",
+  description: `Segnalaci quello che non funziona e guadagni mesi di Pro: ${SCALA_BETA[0].segnalazioni} segnalazioni accettate valgono ${SCALA_BETA[0].mesi} mesi, ${SCALA_BETA[1].segnalazioni} ne valgono ${SCALA_BETA[1].mesi}.`,
+  alternates: { canonical: "https://www.immaginia.com/beta" },
+};
+
+export default function BetaPage() {
+  return (
+    <main className="mx-auto max-w-3xl px-5 py-14" data-testid="pagina-beta">
+      <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
+        Diventa beta tester
+      </h1>
+      <p className="mt-3 text-[17px] leading-7 text-slate-600">
+        Immaginia è nuovo, e le cose che non funzionano le trova chi lo usa —
+        non chi lo scrive. Se ce le dici, ti paghiamo in mesi di Pro.
+      </p>
+
+      {/* ── LA SCALA, COL NUMERO ── */}
+      <div className="mt-8 grid gap-4 sm:grid-cols-2" data-testid="beta-scala">
+        {SCALA_BETA.map((s) => (
+          <div
+            key={s.segnalazioni}
+            data-testid={`beta-scalino-${s.segnalazioni}`}
+            className="rounded-2xl border-2 border-violet-200 bg-violet-50 p-6"
+          >
+            <p className="text-[40px] font-bold leading-none text-violet-700">
+              {s.mesi}
+            </p>
+            <p className="mt-1 text-[16px] font-semibold text-slate-900">
+              mesi di Pro gratis
+            </p>
+            <p className="mt-2 text-[15px] text-slate-600">
+              con <strong>{s.segnalazioni} segnalazioni accettate</strong>
+            </p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-[15px] text-slate-600">
+        Dodici mesi di Pro valgono {PREZZO_ANNO} €. Non è un buono sconto: è
+        l&apos;abbonamento intero.
+      </p>
+
+      {/* ── IL CRITERIO. È la parte che conta di tutta la pagina. ── */}
+      <section className="mt-10 rounded-2xl border bg-white p-6" data-testid="beta-criterio">
+        <h2 className="text-[22px] font-bold text-slate-900">
+          Cosa vuol dire «accettata»
+        </h2>
+        <p className="mt-2 text-[16px] leading-7 text-slate-700">
+          Una segnalazione è accettata quando ha prodotto <strong>una
+          correzione</strong> o è <strong>entrata nella roadmap</strong>. Non è
+          un giudizio a sentimento: o è cambiato qualcosa nel prodotto, o no.
+        </p>
+
+        <div className="mt-5 grid gap-5 sm:grid-cols-2">
+          <div>
+            <h3 className="text-[15.5px] font-bold text-emerald-700">Conta</h3>
+            <ul className="mt-2 space-y-2 text-[15.5px] leading-6 text-slate-700">
+              <li>«Il pulsante X non fa niente se prima faccio Y»</li>
+              <li>«Su telefono questo testo esce dallo schermo»</li>
+              <li>«Mi aspettavo che salvasse, e invece ho perso il lavoro»</li>
+              <li>«Manca una cosa che uso ogni giorno: ecco quale e perché»</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-[15.5px] font-bold text-slate-500">Non conta</h3>
+            <ul className="mt-2 space-y-2 text-[15.5px] leading-6 text-slate-600">
+              <li>«Bello», «Bravi», «Continuate così»</li>
+              <li>«Non mi piace il viola»</li>
+              <li>La stessa cosa segnalata due volte</li>
+              <li>Cose che dipendono dal tuo computer o dalla tua rete</li>
+            </ul>
+          </div>
+        </div>
+
+        <p className="mt-5 text-[15.5px] leading-7 text-slate-700">
+          Lo diciamo prima perché è giusto: senza un criterio scritto, «feedback
+          vero» diventa una promessa che qualcuno si sente tradire — e avrebbe
+          ragione.
+        </p>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-[22px] font-bold text-slate-900">Come si fa</h2>
+        <ol className="mt-3 space-y-2.5 text-[16px] leading-7 text-slate-700">
+          <li>
+            <strong>1.</strong> Crea un account (è gratis) e usa Immaginia per
+            quello che ti serve davvero — i difetti veri escono dall&apos;uso
+            vero, non dalle prove.
+          </li>
+          <li>
+            <strong>2.</strong> Quando qualcosa non va, mandalo da{" "}
+            <strong>Invia feedback</strong>, nella barra laterale. Scrivi cosa
+            stavi facendo e cosa ti aspettavi.
+          </li>
+          <li>
+            <strong>3.</strong> Le segnalazioni accettate le trovi contate nella
+            pagina <strong>Premi</strong>, insieme ai mesi che hai guadagnato.
+          </li>
+        </ol>
+      </section>
+
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link
+          href="/sign-up"
+          data-testid="beta-cta"
+          className="rounded-xl bg-violet-600 px-5 py-3 text-[15.5px] font-semibold text-white transition hover:brightness-110"
+        >
+          Crea un account gratis
+        </Link>
+        <Link
+          href="/roadmap"
+          className="rounded-xl border px-5 py-3 text-[15.5px] font-semibold text-slate-800 transition hover:border-primary/50"
+        >
+          Guarda cosa stiamo costruendo
+        </Link>
+      </div>
+
+      <p className="mt-8 text-[14.5px] leading-6 text-slate-500">
+        I mesi guadagnati si applicano da soli quando ti abboni: li trovi già
+        scontati alla cassa. Se ne guadagni {euro(SCALA_BETA[1].mesi)} usi
+        Immaginia Pro per un anno senza pagare niente.
+      </p>
+    </main>
+  );
+}

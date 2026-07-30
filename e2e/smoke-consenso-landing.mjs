@@ -1,0 +1,117 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// IL CONSENSO, IL PIXEL, E LE DUE PAGINE NUOVE (30/7).
+//
+// ── LA VERIFICA CHE CONTA PIÙ DI TUTTE ──
+// Che il pixel **non parta** senza un sì. Non «parta e si spenga»: non deve
+// esistere nessuna richiesta verso Facebook finché qualcuno non ha acconsentito.
+// Qui si guardano le richieste di rete vere, non lo stato di una variabile —
+// perché è quello che vedrebbe un'autorità, ed è l'unica prova che vale.
+//
+// ── E CHE IL «NO» SIA UN NO ──
+// Un banner che ripresenta la domanda a chi ha rifiutato è consenso per
+// sfinimento. Si ricarica la pagina e si controlla che non torni.
+// ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+
+import { BASE_URL } from "./e2e-base.mjs";
+
+const fallite = [];
+const check = (c, m) => {
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) fallite.push(m);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const pg = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
+const errori = [];
+pg.on("pageerror", (e) => errori.push(String(e).slice(0, 140)));
+
+/** Ogni richiesta verso Facebook/Meta: è questo che non deve succedere. */
+const versoMeta = [];
+pg.on("request", (r) => {
+  const u = r.url();
+  if (/facebook\.(net|com)|fbevents/.test(u)) versoMeta.push(u);
+});
+
+try {
+  // ═══ LE DUE PAGINE NUOVE ════════════════════════════════════════════════
+  await pg.goto(`${BASE_URL}/prova`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="pagina-prova"]', { timeout: 30_000 });
+  check(true, "la landing degli annunci si apre");
+  const cta = await pg.locator('[data-testid="prova-cta"]').count();
+  const link = await pg.locator("a").count();
+  check(cta === 1, "ha il suo pulsante");
+  check(
+    link <= 2,
+    `UNA COSA SOLA DA FARE: ${link} collegamenti in tutto — ogni altro è un modo di non iscriversi`,
+  );
+  const robots = await pg.getAttribute('meta[name="robots"]', "content");
+  check(
+    (robots ?? "").includes("noindex"),
+    `la landing pubblicitaria non compete nei risultati con la home e /prezzi (${robots})`,
+  );
+
+  await pg.goto(`${BASE_URL}/beta`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForSelector('[data-testid="pagina-beta"]', { timeout: 30_000 });
+  const scala = await pg.locator('[data-testid="beta-scala"]').textContent();
+  check(
+    (scala ?? "").includes("3") && (scala ?? "").includes("12"),
+    `la scala dice i numeri decisi da Marco (${(scala ?? "").replace(/\s+/g, " ").slice(0, 60)})`,
+  );
+  const criterio = await pg.locator('[data-testid="beta-criterio"]').textContent();
+  check(
+    (criterio ?? "").includes("correzione") && (criterio ?? "").includes("roadmap"),
+    "IL CRITERIO È SCRITTO: senza, «feedback vero» è una promessa che qualcuno si sente tradire",
+  );
+  check(
+    (criterio ?? "").includes("Bello"),
+    "e si dice anche cosa NON conta, prima invece che dopo",
+  );
+
+  // ═══ IL PIXEL NON PARTE SENZA UN SÌ ═════════════════════════════════════
+  // Questa è la verifica che conta: nessuna richiesta verso Meta.
+  check(
+    versoMeta.length === 0,
+    `NESSUNA RICHIESTA A META prima del consenso (${versoMeta.length}${versoMeta.length ? ": " + versoMeta[0] : ""})`,
+  );
+
+  // Senza `NEXT_PUBLIC_META_PIXEL_ID` configurato il banner NON si mostra: un
+  // banner che chiede il permesso per una cosa che non esiste è un fastidio
+  // gratuito, e fa perdere fiducia in quelli veri.
+  const banner = await pg.locator('[data-testid="consenso-banner"]').count();
+  check(
+    banner === 0,
+    "senza pixel configurato non si disturba nessuno con un banner inutile",
+  );
+
+  // ═══ IL «NO» RESTA UN NO ════════════════════════════════════════════════
+  await pg.evaluate(() => localStorage.setItem("immaginia.consenso", "no"));
+  await pg.reload({ waitUntil: "domcontentloaded" });
+  await pg.waitForTimeout(700);
+  check(
+    (await pg.locator('[data-testid="consenso-banner"]').count()) === 0,
+    "chi ha rifiutato non se lo vede richiedere: il consenso per sfinimento non è consenso",
+  );
+  check(
+    versoMeta.length === 0,
+    `e continua a non partire niente verso Meta (${versoMeta.length})`,
+  );
+  await pg.evaluate(() => localStorage.removeItem("immaginia.consenso"));
+
+  check(
+    errori.length === 0,
+    `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`,
+  );
+} finally {
+  await browser.close();
+}
+
+console.log(
+  fallite.length
+    ? `\nConsenso e landing: ${fallite.length} FALLITE → ${fallite.join(" | ")}`
+    : "\nConsenso e landing: tutte le verifiche superate",
+);
+process.exit(fallite.length ? 1 : 0);

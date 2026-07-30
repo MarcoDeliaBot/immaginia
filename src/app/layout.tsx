@@ -1,3 +1,4 @@
+import { ConsensoEPixel } from "@/features/marketing/consenso";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { SessionProvider } from "next-auth/react";
@@ -93,7 +94,11 @@ export default async function RootLayout({
           <ServiceWorkerRegister />
           <ProductAnalytics />
           {process.env.VERCEL ? <Analytics /> : null}
-        </body>
+          {/* Il consenso e il pixel stanno nel layout RADICE: il pixel deve poter
+            vedere ogni pagina pubblica, e il banner deve poter comparire ovunque
+            si atterri da un annuncio — non solo sulla home. */}
+        <ConsensoEPixel />
+      </body>
       </html>
     </SessionProvider>
   );

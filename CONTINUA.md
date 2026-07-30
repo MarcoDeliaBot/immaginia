@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-68). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-69). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,43 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-69: pronti ad accendere gli annunci
+
+**Marco: «fai i punti 1, 2 e 3».**
+
+**0 · IL CONSENSO, CHE NON ERA NELLA LISTA.** Il pixel Meta e' profilazione: in
+Europa non si carica prima di un si'. Non c'era NESSUN meccanismo di consenso,
+quindi fa parte di questa consegna — e' la differenza fra una campagna e una
+sanzione, e i clienti sono italiani. Il pixel NON viene caricato finche' non c'e'
+un si': non «parte e si spegne», perche' uno script di Meta caricato ha gia'
+fatto la sua richiesta. La prova guarda le RICHIESTE DI RETE VERE. I due
+pulsanti hanno lo STESSO PESO. Chi dice no non se lo vede richiedere. Senza
+pixel configurato il banner non compare affatto.
+
+**1 · TRE CONVERSIONI, non venti**: prezzi, iscritto, cassa. Nomi STANDARD di
+Meta — quelli personalizzati non si possono usare per ottimizzare, che e'
+l'unica ragione per cui un pixel esiste.
+DIFETTO TROVATO MENTRE LO SCRIVEVO: «si e' iscritto» sarebbe partito a OGNI
+apertura della Dashboard, cioe' cento conversioni per una persona. Un numero
+gonfiato e' quello su cui Meta decide a chi mostrare gli annunci: lo manderebbe
+a cercare gente che si iscrive e non torna. Ora parte una volta per browser.
+Manca solo `NEXT_PUBLIC_META_PIXEL_ID`.
+
+**2 · `/prova`.** Chi arriva da un annuncio ha visto UNA frase e cerca quella.
+Una promessa e un pulsante: la prova conta i collegamenti e sono UNO. `noindex`,
+perche' non deve competere nei risultati con la home e con `/prezzi`.
+
+**3 · `/beta`.** Scala 2→3 mesi, 5→12. La parte che conta e' la definizione di
+ACCETTATA: ha prodotto una correzione o e' entrata in roadmap. Senza criterio
+scritto, «feedback vero» e' una promessa che qualcuno si sente tradire — manda
+tre messaggi, non riceve niente, e ha ragione lui. C'e' anche cosa NON conta.
+Nessun modulo: per essere beta tester serve SEGNALARE, non iscriversi.
+
+PROVE: 10 unitarie (fra cui che «SI», «true» e 1 NON siano un si') e 12 in
+browser, di cui una guarda il traffico di rete verso Meta.
 
 ---
 

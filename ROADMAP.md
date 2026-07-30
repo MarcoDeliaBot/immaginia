@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-69`, **pronti ad accendere gli annunci**: consenso, pixel, landing e beta tester) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -85,6 +85,87 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+---
+
+## ✅ RELEASE 2026.07.30-69 — pronti ad accendere gli annunci
+
+**Marco: «fai i punti 1, 2 e 3».**
+
+### 0 · Una cosa che non era nella lista, e viene prima di tutto
+
+Il pixel di Meta è uno strumento di **profilazione**: in Europa non si può
+caricare prima che qualcuno abbia detto di sì. Non c'era nessun meccanismo di
+consenso sul sito, quindi il consenso **fa parte di questa consegna** — non è un
+extra da fare dopo. È la differenza fra una campagna e una sanzione, e i clienti
+sono italiani.
+
+Il pixel **non viene caricato** finché non c'è un sì. Non «parte e si spegne»:
+uno script di Meta caricato ha già fatto la sua richiesta ai loro server, e a
+quel punto il consenso è arrivato tardi. La prova in browser guarda le
+**richieste di rete vere** — è quello che vedrebbe un'autorità.
+
+**I due pulsanti hanno lo stesso peso.** Un banner in cui il «no» è grigio e
+piccolo è un no che si spera nessuno prema. E chi ha detto no **non se lo vede
+richiedere**: ottenere il consenso per sfinimento non è ottenerlo.
+
+**Senza pixel configurato il banner non compare affatto**: chiedere il permesso
+per una cosa che non esiste è un fastidio gratuito, e fa perdere fiducia in
+quelli veri.
+
+### 1 · Il pixel e le tre conversioni
+
+Tre eventi, non venti: **ha guardato i prezzi**, **si è iscritto**, **ha
+cominciato il pagamento**. Con questi tre si sa quale annuncio funziona; con
+venti si hanno venti numeri che nessuno guarda. Sono i nomi *standard* di Meta,
+perché gli eventi personalizzati non si possono usare per ottimizzare le
+campagne — che è l'unica ragione per cui un pixel esiste.
+
+**Un difetto trovato e chiuso mentre lo scrivevo**: l'evento «si è iscritto»
+sarebbe partito a **ogni apertura della Dashboard** — cento conversioni per una
+persona sola. Un numero gonfiato non è un numero ottimista: è quello su cui Meta
+decide a chi mostrare gli annunci, e lo manderebbe a cercare gente che si
+iscrive e non torna più. Adesso parte una volta per browser.
+
+Manca solo l'identificativo: appena crei l'account business, `NEXT_PUBLIC_META_PIXEL_ID`
+su Vercel e tutto si accende da solo.
+
+### 2 · `/prova` — dove atterrano gli annunci
+
+Non si mandano gli annunci sulla home: chi arriva ha visto **una** frase e cerca
+quella; su una pagina piena di sezioni la ritrova al terzo scorrimento, o non la
+ritrova. Con 5-10 € al giorno ogni clic si paga.
+
+**Una promessa e un pulsante.** Niente navigazione, niente sezioni: la prova
+conta i collegamenti della pagina e sono **uno**. Ogni altra cosa cliccabile è
+un modo di non iscriversi, e su una pagina pagata quello è l'unico esito che
+conta.
+
+È `noindex`: una landing pubblicitaria non deve competere nei risultati con la
+home e con `/prezzi` — sono la stessa offerta detta in tre modi, e Google
+sceglierebbe lui quale mostrare.
+
+### 3 · `/beta` — e il criterio, che è la parte che conta
+
+La scala è quella decisa da Marco: **2 segnalazioni accettate → 3 mesi, 5 → 12**.
+
+Ma la cosa importante della pagina è la definizione di **«accettata»**: ha
+prodotto una correzione, o è entrata nella roadmap. Non è un giudizio a
+sentimento — o è cambiato qualcosa nel prodotto, o no. Senza un criterio
+scritto, «feedback vero» è una promessa che qualcuno si sentirà tradire: manda
+tre messaggi, non riceve niente, e ha ragione lui.
+
+E c'è anche **cosa non conta** («bello», «non mi piace il viola», la stessa cosa
+due volte). Dirlo prima costa una riga e risparmia una delusione a entrambe le
+parti.
+
+Nessun modulo d'iscrizione: per essere beta tester non serve iscriversi, serve
+**segnalare**. Un modulo in più sarebbe una porta chiusa davanti a una aperta.
+
+### Prove
+
+10 unitarie sul consenso — fra cui che «SI», «true» e `1` **non** siano un sì —
+e 12 in browser, di cui una guarda il traffico di rete verso Meta.
 
 ## ✅ RELEASE 2026.07.30-68 — i premi arrivano in cassa, e la pagina che intercetta chi sta decidendo
 

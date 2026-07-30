@@ -18,6 +18,8 @@ import {
 } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { eventoPixel } from "@/features/marketing/consenso";
+import { EVENTI } from "@/features/marketing/pixel";
 import {
   PREZZO_ANNO,
   PREZZO_MESE,
@@ -101,7 +103,12 @@ export const SubscriptionModal = () => {
         <DialogFooter className="pt-2 mt-4 gap-y-2">
           <Button
             className="w-full grad-magia text-white hover:brightness-105"
-            onClick={() => mutation.mutate()}
+            onClick={() => {
+              // «Ha cominciato il pagamento»: qui, non dopo — dopo si e' gia'
+              // su Stripe, che e' un altro dominio e il pixel non lo vede.
+              eventoPixel(EVENTI.cassa);
+              mutation.mutate();
+            }}
             disabled={mutation.isPending}
           >
             {t("pro.cta")}

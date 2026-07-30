@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { EventoPagina } from "@/features/marketing/evento-pagina";
+import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
 import { postiPromo } from "@/lib/server/promo";
@@ -52,6 +55,7 @@ export default async function PrezziPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-14" data-testid="pagina-prezzi">
+      <EventoPagina evento={EVENTI.prezzi} />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
         Quanto costa Immaginia
       </h1>

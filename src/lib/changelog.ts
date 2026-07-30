@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-69",
+    date: "2026-07-30",
+    title: "Il consenso, e la pagina per i beta tester",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Prima di attivare qualunque misurazione ti chiediamo il permesso, con «Accetta» e «Rifiuta» che hanno lo stesso peso. Se rifiuti non te lo richiediamo piu', e niente parte verso l'esterno.",
+      },
+      {
+        kind: "nuovo",
+        text: "C'e' una pagina per i beta tester che spiega esattamente cosa vuol dire «segnalazione accettata»: ha prodotto una correzione o e' entrata nella roadmap. Due accettate valgono 3 mesi di Pro, cinque ne valgono 12.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-68",
     date: "2026-07-30",
     title: "I premi arrivano in cassa",

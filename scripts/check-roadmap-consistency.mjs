@@ -2062,6 +2062,56 @@ check(
   "il confronto con Canva e' onesto ed e' nella sitemap",
 );
 
+// ── Release 69 (30/7) — consenso, pixel, landing, beta tester ──────────────
+// IL PIXEL NON SI CARICA SENZA UN SI'. E' la riga che separa una campagna da
+// una sanzione: lo script deve stare DENTRO la condizione, non partire e
+// spegnersi — uno script di Meta caricato ha gia' chiamato i loro server.
+const consenso = read("src/features/marketing/consenso.tsx");
+check(
+  /\{attivo && \(\s*<Script/.test(consenso) &&
+    /puoTracciare\(consenso, PIXEL_ID\)/.test(consenso),
+  "il pixel di Meta non viene caricato senza consenso esplicito",
+);
+// CHI NON HA SCELTO NON HA ACCONSENTITO, e «SI»/«true»/1 non sono un si'.
+const regolePixel = read("src/features/marketing/pixel.ts");
+check(
+  /consenso === "si" && !!pixelId/.test(regolePixel) &&
+    read("tests/pixel.test.ts").includes("CHI NON HA SCELTO NON HA ACCONSENTITO"),
+  "il silenzio non vale come consenso, e una prova lo verifica",
+);
+// «Si e' iscritto» UNA VOLTA SOLA: a ogni apertura della Dashboard sarebbero
+// cento conversioni per una persona, e Meta ottimizzerebbe sul numero sbagliato.
+check(
+  /if \(!localStorage\.getItem\(SEGNO_ISCRITTO\)\)/.test(
+    read("src/features/premi/ricorda-invito.tsx"),
+  ),
+  "l'evento «iscritto» non si ripete a ogni apertura della Dashboard",
+);
+// LA LANDING HA UNA COSA SOLA DA FARE, ed e' `noindex` per non competere con
+// la home e con /prezzi sulla stessa offerta.
+const prova = read("src/app/(marketing)/prova/page.tsx");
+check(
+  /robots: \{ index: false/.test(prova) &&
+    (prova.match(/<Link/g) ?? []).length === 1 &&
+    read("e2e/smoke-consenso-landing.mjs").includes("UNA COSA SOLA DA FARE"),
+  "la landing degli annunci ha un solo collegamento ed e' fuori dall'indice",
+);
+// IL CRITERIO DEI BETA TESTER E' SCRITTO: senza, «feedback vero» e' una
+// promessa che qualcuno si sentira' tradire.
+const beta = read("src/app/(marketing)/beta/page.tsx");
+check(
+  beta.includes("Cosa vuol dire «accettata»") &&
+    beta.includes("Non conta") &&
+    read("src/app/sitemap.ts").includes("/beta"),
+  "la pagina beta dice cosa vale e cosa no, ed e' nella sitemap",
+);
+// E `/prova` NON sta in sitemap: chiedere di indicizzare cio' che si e'
+// marcato `noindex` sono due istruzioni contrarie sulla stessa pagina.
+check(
+  !read("src/app/sitemap.ts").includes("/prova"),
+  "la landing `noindex` non e' anche in sitemap",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

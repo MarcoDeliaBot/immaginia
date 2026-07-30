@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+
+import { EventoPagina } from "@/features/marketing/evento-pagina";
+import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
 import {
@@ -76,6 +79,7 @@ const RIGHE: { cosa: string; nostro: string; loro: string; nostroMeglio: boolean
 export default function VsCanvaPage() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-14" data-testid="pagina-vs-canva">
+      <EventoPagina evento={EVENTI.prezzi} />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
         Immaginia o Canva?
       </h1>

@@ -21,12 +21,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect } from "react";
 
+import { eventoPixel } from "@/features/marketing/consenso";
+import { EVENTI } from "@/features/marketing/pixel";
 import {
   CHIAVE_INVITO,
   daRicordare,
   invitoDaQuery,
   invitoValido,
 } from "./invito-ricordato";
+
+/** Il segno che l'iscrizione e' gia' stata contata su questo browser. */
+const SEGNO_ISCRITTO = "immaginia.iscritto.contato";
 
 export const RicordaInvito = ({ loggato }: { loggato: boolean }) => {
   useEffect(() => {
@@ -38,6 +43,19 @@ export const RicordaInvito = ({ loggato }: { loggato: boolean }) => {
         localStorage.setItem(CHIAVE_INVITO, daRicordare(dallaQuery, Date.now()));
       }
       if (!loggato) return;
+
+      // ── «SI E' ISCRITTO», UNA VOLTA SOLA ──
+      // Questo componente sta in Dashboard, cioe' nel primo posto dove esiste
+      // una sessione: mandarlo da `/sign-up` sarebbe sbagliato, li'
+      // l'iscrizione non e' ancora avvenuta. Ma senza il segno qui sotto
+      // partirebbe a OGNI apertura della Dashboard — cioe' cento conversioni
+      // per una persona sola. Un numero gonfiato non e' un numero ottimista:
+      // e' quello su cui Meta decide a chi mostrare gli annunci, e lo
+      // manderebbe a cercare gente che si iscrive e non torna piu'.
+      if (!localStorage.getItem(SEGNO_ISCRITTO)) {
+        localStorage.setItem(SEGNO_ISCRITTO, "1");
+        eventoPixel(EVENTI.iscritto);
+      }
 
       const codice = invitoValido(localStorage.getItem(CHIAVE_INVITO), Date.now());
       if (!codice) return;

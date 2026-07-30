@@ -1,0 +1,96 @@
+import type { Metadata } from "next";
+
+import { EventoPagina } from "@/features/marketing/evento-pagina";
+import { EVENTI } from "@/features/marketing/pixel";
+import Link from "next/link";
+
+import { CANVA_PRO_ANNO, PREZZO_MESE, euro, scontoSuCanva } from "@/features/prezzi/prezzi";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LA PAGINA DOVE ATTERRANO GLI ANNUNCI (30/7 — punto 2).
+//
+// ── PERCHÉ NON SI MANDANO GLI ANNUNCI SULLA HOME ──
+// La home deve dire tutto a chiunque: chi arriva da un annuncio ha visto **una**
+// frase e cerca quella. Su una pagina piena di sezioni la ritrova al terzo
+// scorrimento, o non la ritrova, e se ne va. Con 5-10 € al giorno ogni clic si
+// paga: mandarli su una pagina che parla d'altro è spendere per far scappare
+// qualcuno.
+//
+// ── UN MESSAGGIO SOLO, E UNA COSA SOLA DA FARE ──
+// Niente barra di navigazione, niente sezioni, niente scelte. **Una promessa e
+// un pulsante.** Ogni altra cosa cliccabile è un modo di non iscriversi, e su
+// una pagina pagata quello è l'unico esito che conta.
+//
+// ── PERCHÉ È MISURABILE ──
+// Questa pagina esiste per rispondere a «quale annuncio funziona?». È statica e
+// non legge il database: chi arriva da una campagna arriva a ondate, e una
+// lettura per visitatore è esattamente il modo in cui il 26/7 è finita la quota.
+// ─────────────────────────────────────────────────────────────────────────────
+export const metadata: Metadata = {
+  title: "L'editor grafico che non ti fa pagare per togliere uno sfondo",
+  description: `Immaginia è gratis: editor completo, template, font, rimozione sfondo e Brand Kit. Il Pro costa ${euro(PREZZO_MESE)} € al mese, il ${scontoSuCanva()}% meno di Canva.`,
+  alternates: { canonical: "https://www.immaginia.com/prova" },
+  // Una landing pubblicitaria non deve competere nei risultati di ricerca con
+  // la home e con /prezzi: sono la stessa offerta detta in tre modi, e Google
+  // sceglierebbe lui quale mostrare. Qui si dichiara che questa è per gli
+  // annunci, non per l'indice.
+  robots: { index: false, follow: true },
+};
+
+export default function ProvaPage() {
+  return (
+    <main
+      className="mx-auto flex min-h-[100dvh] max-w-3xl flex-col justify-center px-5 py-16"
+      data-testid="pagina-prova"
+    >
+      <EventoPagina evento={EVENTI.prezzi} />
+      <p className="text-[15px] font-semibold uppercase tracking-wide text-violet-700">
+        Gratis, senza carta di credito
+      </p>
+
+      {/* UNA PROMESSA. È la frase dell'annuncio, ripetuta identica: chi arriva
+          deve riconoscere subito di essere nel posto giusto. */}
+      <h1 className="mt-3 text-[42px] font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-[52px]">
+        Togliere lo sfondo a una foto non dovrebbe costare un abbonamento.
+      </h1>
+
+      <p className="mt-5 max-w-2xl text-[19px] leading-8 text-slate-600">
+        Su Immaginia lo fai gratis. Come ridimensionare un disegno, tenere il tuo
+        Brand Kit e generare immagini con l&apos;AI — le funzioni per cui altrove
+        si paga.
+      </p>
+
+      {/* UNA COSA SOLA DA FARE. */}
+      <div className="mt-9">
+        <Link
+          href="/sign-up"
+          data-testid="prova-cta"
+          className="inline-block rounded-2xl bg-violet-600 px-8 py-4 text-[18px] font-bold text-white shadow-lg transition hover:brightness-110"
+        >
+          Comincia gratis
+        </Link>
+        <p className="mt-3 text-[14.5px] text-slate-500">
+          Nessuna carta, nessuna prova a tempo. Se poi ti serve il Pro costa{" "}
+          {euro(PREZZO_MESE)} € al mese — contro i {CANVA_PRO_ANNO} € l&apos;anno
+          di Canva Pro.
+        </p>
+      </div>
+
+      <ul className="mt-12 grid gap-3 sm:grid-cols-2">
+        {[
+          "Rimuovi lo sfondo in un clic",
+          "Centinaia di template pronti",
+          "Genera immagini con l'AI",
+          "Esporta senza filigrana",
+        ].map((r) => (
+          <li key={r} className="flex gap-2 text-[16.5px] leading-7 text-slate-700">
+            <span aria-hidden="true" className="mt-0.5 text-emerald-600">
+              ✓
+            </span>
+            {r}
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
