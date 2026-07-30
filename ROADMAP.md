@@ -33,10 +33,13 @@
 
 ---
 
-## 📌 RICHIESTA DI MARCO (29/7) — blog scrivibile dal pannello + pannello admin riorganizzato con sidebar
+## 📌 RICHIESTA DI MARCO (29/7) — blog scrivibile dal pannello + pannello admin riorganizzato con sidebar · ✅ CHIUSA dalla release 57
 
-**Due lavori chiesti insieme. Qui c'è la ricerca già fatta e le decisioni già
-prese, così chi riprende non ricomincia da zero — ma non sono costruiti.**
+**Costruiti tutti e due il 30/7** (rel. 57): il blog si scrive da `/admin`, e la
+pagina pubblica **lo legge** — sitemap compresa; il pannello ha la barra delle
+aree, e l'indirizzo la ricorda. Quello che segue è la ricerca che li ha
+preceduti: resta qui perché le decisioni prese allora sono le stesse che sono
+finite nel codice, e leggerle spiega **perché** è fatto così.
 
 ### 1 · Scrivere il blog dal pannello — **e NON serve una migrazione**
 
