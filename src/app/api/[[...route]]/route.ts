@@ -14,6 +14,7 @@ import subscriptions from "./subscriptions";
 import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
+import blogAdmin from "./blog-admin";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -64,6 +65,9 @@ const routes = app
   .route("/feedback", feedbackRoute)
   .route("/activity", activity)
   .route("/admin", admin)
+  // Il blog scrivibile dal pannello (30/7): modulo a parte perche' `admin.ts`
+  // e' al suo tetto di righe, e perche' parla di articoli, non di sistema.
+  .route("/admin/blog", blogAdmin)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)

@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-57",
+    date: "2026-07-30",
+    title: "I template coi tuoi colori, e un blog che si aggiorna",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Accanto ai template c'e' una casella «per il tuo brand»: accendila e il modello si apre gia' coi colori e i caratteri del tuo Brand Kit, senza doverli rimettere a mano. Il colore piu' usato del template prende il primo colore del tuo brand, cosi' la gerarchia resta quella che il grafico aveva pensato. Se un template e' fatto di sole foto te lo diciamo, invece di lasciarti pensare che l'interruttore sia rotto.",
+      },
+      {
+        kind: "nuovo",
+        text: "Il blog di Immaginia adesso si aggiorna davvero: gli articoli nuovi compaiono nell'elenco, hanno la loro pagina e finiscono nella mappa del sito, quindi i motori di ricerca li trovano.",
+      },
+      {
+        kind: "migliorato",
+        text: "Nella Dashboard la data «modificato 2 ore fa» non fa piu' ridisegnare la pagina appena si apre: era un lampo breve, ma c'era.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-56",
     date: "2026-07-30",
     title: "Piu' di un brand, e foto del profilo piu' leggere",

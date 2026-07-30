@@ -1,0 +1,319 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SCRIVERE UN ARTICOLO DAL PANNELLO (30/7 — richiesta di Marco del 29/7).
+//
+// ── PERCHÉ È UN FILE A PARTE ──
+// `src/app/admin/page.tsx` è a **1056 righe su un tetto di 1062**: sei righe di
+// margine. Un editor di articoli lì dentro non ci sta, e il budget è bloccante
+// apposta — la risposta prevista è estrarre, non alzare il tetto. Qui il
+// pannello monta un componente e paga tre righe.
+//
+// ── L'ARTICOLO È STRUTTURA, NON TESTO ──
+// Non c'è una casella di HTML e non ci sarà: la regola del progetto è che dai
+// contenuti si genera l'HTML nel codice, sempre. Si aggiungono **blocchi** —
+// paragrafo, titolo, elenco, citazione — e ognuno è un campo suo. È più noioso
+// da usare di un editor libero, e in cambio un articolo sbagliato non può
+// rompere una pagina pubblica.
+//
+// Le tabelle si possono modificare ma non creare da qui: costruire una griglia
+// a mano in un pannello è un lavoro di interfaccia a sé, e farlo a metà darebbe
+// tabelle storte su una pagina pubblica. Gli articoli con tabelle restano nel
+// modulo dati, dove sono nati.
+//
+// ── IL FILTRO STA SUL SERVER, NON QUI ──
+// Questo modulo compone; a decidere che cosa è un articolo valido è
+// `lib/blog-sanitize.ts`, che gira nell'API. La risposta torna **ripulita**,
+// quindi se un blocco è stato scartato lo si vede subito invece di scoprirlo
+// aprendo la pagina.
+// ─────────────────────────────────────────────────────────────────────────────
+import { useEffect, useState } from "react";
+import { Loader2, Newspaper, Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+
+import type { Articolo, BlocoArticolo } from "@/lib/blog";
+
+type ArticoloConSeme = Articolo & { seme?: boolean };
+
+/** I tipi che si possono AGGIUNGERE da qui. Le tabelle si modificano, non si creano. */
+const TIPI_NUOVI = [
+  { tipo: "paragrafo", etichetta: "Paragrafo" },
+  { tipo: "titolo", etichetta: "Titolo" },
+  { tipo: "elenco", etichetta: "Elenco" },
+  { tipo: "citazione", etichetta: "Citazione" },
+] as const;
+
+const bloccoNuovo = (tipo: (typeof TIPI_NUOVI)[number]["tipo"]): BlocoArticolo =>
+  tipo === "elenco" ? { tipo: "elenco", voci: [""] } : ({ tipo, testo: "" } as BlocoArticolo);
+
+const VUOTO: Articolo = {
+  slug: "",
+  lang: "it",
+  data: new Date().toISOString().slice(0, 10),
+  titolo: "",
+  descrizione: "",
+  domanda: "",
+  corpo: [{ tipo: "paragrafo", testo: "" }],
+};
+
+export const AdminBlogEditor = () => {
+  const [elenco, setElenco] = useState<ArticoloConSeme[]>([]);
+  const [bozza, setBozza] = useState<Articolo | null>(null);
+  const [caricando, setCaricando] = useState(true);
+  const [salvando, setSalvando] = useState(false);
+
+  const ricarica = async () => {
+    try {
+      const r = await fetch("/api/admin/blog");
+      const b = r.ok ? await r.json() : null;
+      setElenco(Array.isArray(b?.data) ? b.data : []);
+    } catch {
+      setElenco([]);
+    } finally {
+      setCaricando(false);
+    }
+  };
+
+  useEffect(() => {
+    void ricarica();
+  }, []);
+
+  const pubblica = async () => {
+    if (!bozza || salvando) return;
+    setSalvando(true);
+    try {
+      const r = await fetch("/api/admin/blog", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ articolo: bozza }),
+      });
+      const b = await r.json().catch(() => null);
+      if (!r.ok) {
+        // Il motivo arriva dal server ed è nominato: «articolo-incompleto»
+        // vuol dire che manca una delle quattro cose obbligatorie.
+        toast.error(
+          b?.error === "articolo-incompleto"
+            ? "Servono indirizzo, titolo, descrizione e almeno un blocco con del testo."
+            : "Non è stato possibile pubblicare. Riprova tra un momento.",
+        );
+        return;
+      }
+      // Si mostra quello RIPULITO dal server: se un blocco vuoto è stato tolto,
+      // lo si vede adesso e non aprendo la pagina pubblica.
+      if (b?.data) setBozza(b.data as Articolo);
+      toast.success("Articolo pubblicato. È già online su /blog.");
+      await ricarica();
+    } finally {
+      setSalvando(false);
+    }
+  };
+
+  const aggiorna = (patch: Partial<Articolo>) =>
+    setBozza((b) => (b ? { ...b, ...patch } : b));
+
+  const aggiornaBlocco = (i: number, blocco: BlocoArticolo) =>
+    setBozza((b) => (b ? { ...b, corpo: b.corpo.map((x, k) => (k === i ? blocco : x)) } : b));
+
+  const togliBlocco = (i: number) =>
+    setBozza((b) => (b ? { ...b, corpo: b.corpo.filter((_, k) => k !== i) } : b));
+
+  return (
+    <section className="space-y-3" data-testid="admin-blog">
+      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
+        <Newspaper className="size-5 text-primary" />
+        Blog
+        <span className="ml-1 inline-flex h-6 items-center rounded-full bg-primary/10 px-2.5 text-[13px] font-semibold tabular-nums text-primary">
+          {elenco.length}
+        </span>
+      </h2>
+
+      {caricando ? (
+        <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
+          <Loader2 className="mr-2 inline size-4 animate-spin" />
+          Carico gli articoli…
+        </p>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {elenco.map((a) => (
+            <button
+              key={a.slug}
+              type="button"
+              data-testid={`admin-blog-open-${a.slug}`}
+              onClick={() => setBozza({ ...a })}
+              className="rounded-full border px-4 py-2 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50"
+            >
+              {a.titolo}
+              {/* Un articolo del SEME si può sovrascrivere, ma il modulo dati
+                  resta: a database muto tornerebbe quello. Dirlo evita la
+                  sorpresa. */}
+              {a.seme && <span className="ml-2 text-[12px] text-muted-foreground">nel codice</span>}
+            </button>
+          ))}
+          <button
+            type="button"
+            data-testid="admin-blog-new"
+            onClick={() => setBozza({ ...VUOTO, corpo: [{ tipo: "paragrafo", testo: "" }] })}
+            className="flex items-center gap-1.5 rounded-full border border-dashed px-4 py-2 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
+          >
+            <Plus className="size-4" /> Articolo nuovo
+          </button>
+        </div>
+      )}
+
+      {bozza && (
+        <div className="space-y-3 rounded-2xl border bg-white p-5" data-testid="admin-blog-form">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="mb-1 block text-[13.5px] font-medium text-slate-600">
+                Indirizzo (finisce in /blog/…)
+              </span>
+              <input
+                data-testid="admin-blog-slug"
+                value={bozza.slug}
+                onChange={(e) => aggiorna({ slug: e.target.value })}
+                placeholder="misure-immagini-social-2026"
+                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+              />
+            </label>
+            <label className="block">
+              <span className="mb-1 block text-[13.5px] font-medium text-slate-600">Data</span>
+              <input
+                type="date"
+                data-testid="admin-blog-data"
+                value={bozza.data}
+                onChange={(e) => aggiorna({ data: e.target.value })}
+                className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+              />
+            </label>
+          </div>
+
+          <label className="block">
+            <span className="mb-1 block text-[13.5px] font-medium text-slate-600">Titolo</span>
+            <input
+              data-testid="admin-blog-titolo"
+              value={bozza.titolo}
+              onChange={(e) => aggiorna({ titolo: e.target.value })}
+              className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+            />
+          </label>
+
+          <label className="block">
+            <span className="mb-1 block text-[13.5px] font-medium text-slate-600">
+              Descrizione — è la riga che compare su Google, sotto i 160 caratteri
+            </span>
+            <textarea
+              data-testid="admin-blog-descrizione"
+              value={bozza.descrizione}
+              onChange={(e) => aggiorna({ descrizione: e.target.value })}
+              rows={2}
+              className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+            />
+            <span
+              className={`mt-1 block text-[13px] ${bozza.descrizione.length > 160 ? "text-amber-700" : "text-muted-foreground"}`}
+            >
+              {bozza.descrizione.length} caratteri
+              {bozza.descrizione.length > 160 && " — oltre i 160 Google la tronca"}
+            </span>
+          </label>
+
+          <div className="space-y-2">
+            {bozza.corpo.map((b, i) => (
+              <div key={i} className="rounded-xl border p-3">
+                <div className="mb-1.5 flex items-center justify-between">
+                  <span className="text-[13px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    {b.tipo}
+                  </span>
+                  <button
+                    type="button"
+                    data-testid={`admin-blog-del-${i}`}
+                    onClick={() => togliBlocco(i)}
+                    className="text-slate-400 transition hover:text-red-600"
+                    title="Togli questo blocco"
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+                </div>
+                {b.tipo === "elenco" ? (
+                  <textarea
+                    data-testid={`admin-blog-blocco-${i}`}
+                    value={b.voci.join("\n")}
+                    onChange={(e) =>
+                      aggiornaBlocco(i, { tipo: "elenco", voci: e.target.value.split("\n") })
+                    }
+                    rows={4}
+                    placeholder="Una voce per riga"
+                    className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                  />
+                ) : b.tipo === "tabella" ? (
+                  // Si mostra, non si modifica: costruire una griglia a mano è
+                  // un lavoro di interfaccia a sé, e farlo a metà darebbe
+                  // tabelle storte su una pagina pubblica.
+                  <p className="text-[14px] text-muted-foreground">
+                    Tabella con {b.righe.length} righe — si modifica nel codice.
+                  </p>
+                ) : (
+                  <textarea
+                    data-testid={`admin-blog-blocco-${i}`}
+                    value={b.testo}
+                    onChange={(e) =>
+                      aggiornaBlocco(i, { ...b, testo: e.target.value } as BlocoArticolo)
+                    }
+                    rows={b.tipo === "titolo" ? 1 : 4}
+                    className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {TIPI_NUOVI.map((t) => (
+              <button
+                key={t.tipo}
+                type="button"
+                data-testid={`admin-blog-add-${t.tipo}`}
+                onClick={() =>
+                  setBozza((b) => (b ? { ...b, corpo: [...b.corpo, bloccoNuovo(t.tipo)] } : b))
+                }
+                className="rounded-lg border border-dashed px-3 py-1.5 text-[14px] text-slate-600 transition hover:bg-slate-50"
+              >
+                + {t.etichetta}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3 pt-1">
+            <button
+              type="button"
+              data-testid="admin-blog-publish"
+              disabled={salvando}
+              onClick={() => void pubblica()}
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+            >
+              {salvando && <Loader2 className="size-4 animate-spin" />}
+              Pubblica
+            </button>
+            <button
+              type="button"
+              data-testid="admin-blog-close"
+              onClick={() => setBozza(null)}
+              className="text-[15px] text-slate-600 underline"
+            >
+              Chiudi
+            </button>
+            {bozza.slug && (
+              <a
+                href={`/blog/${bozza.slug}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[15px] font-medium text-primary underline"
+              >
+                Vedi la pagina
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};

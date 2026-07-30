@@ -1996,4 +1996,7 @@ export const ru: Record<TranslationKey, string> = {
   "brand.addKit": "Add a brand",
   "brand.untitled": "Brand with no name",
   "brand.saveError": "It could not be saved. Try again in a moment.",
+  "dash.forYourBrand": "For your brand",
+  "dash.brandApplied": "Opened with your brand: {n} changes",
+  "dash.brandNothing": "This template has nothing your brand can change",
 };

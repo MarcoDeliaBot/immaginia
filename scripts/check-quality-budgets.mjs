@@ -132,6 +132,15 @@ check(
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
 // del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
 // ora vivono a parte; questa soglia impedisce che ci rientrino.
+// 918 dal 30/7 (−144). Due movimenti nello stesso giro, e il netto conta piu'
+// dei due numeri: sono uscite 164 righe (le tre sezioni-elenco, in
+// `admin-lists.tsx`) e ne sono entrate 19 fra la barra laterale e le condizioni
+// che mostrano un'area per volta. La barra NON ci sarebbe stata senza
+// l'estrazione: era la prima riga della voce di roadmap, ed era una misura: la barra laterale non ci stava, e la prima riga di
+// quella voce di roadmap era una misura — «non c'e' spazio: va ESTRATTA roba
+// prima». Le tre sezioni-elenco (segnalazioni, feedback, attivita') sono uscite
+// in `admin-lists.tsx` senza cambiare una riga di JSX, e il tetto scende con
+// loro: un tetto che non si abbassa mai diventa un permesso.
 // 1.062 dal 26/7 (+3 su 1.059): tre righe per montare il pannello SMTP, che
 // nasce già in un file suo (`admin-smtp-panel.tsx`). È il modo giusto di
 // crescere: la funzione nuova non entra nel file grande, ci entra solo la
@@ -139,9 +148,9 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  1_062,
+  918,
   " righe",
-);
+)
 
 // Il terzo refactoring non deve poter essere annullato in silenzio: ogni
 // modulo estratto deve esistere E restare quello che il file grande usa.

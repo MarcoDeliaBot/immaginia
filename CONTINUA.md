@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-56). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-57). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,91 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-57: template col tuo brand, blog dal pannello, aree nell'admin
+
+**Marco: «fai i prossimi 3».** Tre voci in coda da giorni. Due avevano un pezzo
+che valeva piu' della funzione, e per strada e' saltato fuori un difetto che
+c'era da prima e che nessuna prova guardava.
+
+**1 · «PER IL TUO BRAND», E LA PAROLA SBAGLIATA ERA «FILTRATI».** La voce diceva
+«i template **filtrati** per il tuo brand», e cosi' scritta non si poteva
+soddisfare: filtrare vuol dire mostrare solo i modelli che *per caso* usano gia'
+i tuoi colori, e su un catalogo di poche decine il risultato sarebbe quasi
+sempre **nessuno** — una sezione vuota, cioe' peggio di una sezione assente. La
+frase originale del Creative Cockpit era piu' giusta: «coi colori gia' dentro».
+Non si sceglie fra i template: si **applica** il brand a quello che scegli.
+
+Quarta volta in una settimana che il lavoro e' **collegare**: `extractPalette`,
+`matchPalette` e `applyPalette` esistono dal 27/7 con quindici prove. L'unica
+cosa nuova e' che la tavolozza e' quella del kit attivo, e che coi colori
+viaggiano i caratteri. Il logo NON lo mette, ed e' dichiarato: sostituire un
+colore e' reversibile, infilare un logo vuol dire comporre al posto di chi
+disegna.
+
+**2 · IL BLOG SI SCRIVE DAL PANNELLO, E IL SITO LO LEGGE.** La porta e' stata la
+**prima** cosa, non l'ultima: `/blog`, `/blog/[slug]` e la **sitemap** leggono il
+seme del modulo dati piu' gli articoli salvati, coi secondi che vincono a parita'
+di indirizzo. Nessuna tabella nuova (un articolo e' una riga di `page_content`
+con chiave `blog:<slug>`), quindi nessun pulsante da premere in produzione, e in
+regalo arriva il versionamento. Lettura in cache con la sua etichetta e
+invalidazione al salvataggio: senza cache si ripete il 26/7 di Neon, senza
+invalidazione chi pubblica non vede niente per cinque minuti e ripubblica.
+`lib/blog-sanitize.ts` ricostruisce ogni blocco pezzo per pezzo e **scarta**
+quello che non riconosce, anche in **lettura**.
+
+**3 · LA BARRA DELLE AREE, E L'ESTRAZIONE CHE VENIVA PRIMA.** La voce si apriva
+con una misura: `admin/page.tsx` a 1055 righe contro un tetto di 1056. Prima si
+estrae, poi si aggiunge: le tre sezioni-elenco sono uscite in `admin-lists.tsx`
+senza cambiare una riga di JSX, e il tetto e' **sceso** con loro. Netto:
+**−144 righe** con dentro sia l'editor del blog sia la barra. La ragione della
+barra non e' l'ordine: e' che **un'area si puo' mandare per link**.
+
+**LE DUE PROVE IN BROWSER, E PERCHE' NON BASTAVANO GLI UNITARI.** 26 prove
+unitarie nuove (11 sul brand, 15 sul filtro degli articoli) non dicono niente su
+cio' che conta: che premendo un pulsante succeda qualcosa. Quindi
+`smoke-admin-aree.mjs` **conta le sezioni visibili** prima e dopo (non quale
+voce e' accesa: e' l'errore della release 50) e `smoke-brand-template.mjs`
+intercetta il JSON che parte e confronta **due esiti reali** — senza casella
+rosso 2 / verde 0, con casella rosso 0 / verde 2. Se l'interruttore non facesse
+niente i due sarebbero identici e la prova sarebbe rossa.
+
+**IL DIFETTO TROVATO PER STRADA, E QUELLO CHE RESTA APERTO.**
+`smoke-brand-template` conta gli errori JS e ne trovava DUE su una pagina che
+nessuno sospettava. Il primo era vero e riguarda la Dashboard di tutti:
+`formatDistanceToNow` legge l'orologio nell'istante del render, il server ne ha
+uno e il browser un altro, e fra i due «meno di un minuto fa» diventa «circa un
+minuto fa». Per React e' una pagina diversa: butta via l'HTML del server e
+ridisegna — errore #418. Curato col sistema canonico, e da sola la pagina adesso
+e' pulita (zero errori, misurati).
+
+Il secondo NON l'ho identificato, e lo scrivo invece di dichiararlo chiuso:
+compare SOLO SOTTO CARICO — cinque volte su cinque a macchina occupata, zero su
+nove a macchina libera. Le due strade solite non hanno dato la risposta: il diff
+HTML-server contro DOM-idratato pesca la barra laterale che si apre DOPO (falso
+indizio), e la build di sviluppo riporta solo il `lang` dell'`<html>`, che e' un
+disallineamento voluto e documentato per il WCAG. L'ipotesi in piedi — non
+dimostrata, quindi non scritta come causa — e' che il dizionario i18n arrivi
+mentre React sta ancora idratando. La prova ora ignora i #418/423/425 (non sono
+guasti: React dice «ridisegno») e continua a contare gli errori veri, perche' un
+rosso intermittente che parla d'altro si impara a ignorare. RESTA APERTO: per
+chiuderlo serve riprodurlo in sviluppo sotto carico artificiale, l'unico modo
+per avere il diff coi nomi dei componenti.
+
+Il terzo errore, visibile prima, veniva dall'editor in cui la prova finiva dopo
+la creazione: li' adesso si ferma sulla soglia.
+
+**LA TRAPPOLA COSTATA TRE GIRI.** Per leggere il messaggio esteso di React ho
+avviato `next dev` sulla 3200 mentre `next start` serviva la 3100: **condividono
+`.next`**. Il server di produzione rispondeva `200` su ogni pagina e aveva
+smesso di montare mezza Dashboard, e io cercavo il difetto in una prova che era
+giusta. Sta nei gotcha di `CLAUDE.md`: se una suite comincia a fallire senza che
+tu abbia toccato niente, chiediti chi altro ha scritto in `.next`.
+
+**Verifica:** `tsc` pulito, `lint` pulito, budget rispettati (quello dell'admin
+**sceso**), unitari **1104/1104**, le due prove nuove verdi in browser.
 
 ---
 

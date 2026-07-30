@@ -50,6 +50,9 @@ export const TemplateCard = ({
 
   return (
     <button
+      // Un appiglio che non dipende da una parola tradotta: il nome del
+      // template cambia, questo no (regola del 27/7, ramo rosso).
+      data-testid="template-card"
       onClick={onClick}
       disabled={disabled}
       className={cn(

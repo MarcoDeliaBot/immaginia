@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-56";
+const ROADMAP_VERSION = "2026.07.30-57";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-57
+  "Accanto ai template c'e' una casella «per il tuo brand»: accendila e il modello si apre gia' coi tuoi colori e i tuoi caratteri. Il colore piu' usato del template prende il primo colore del tuo brand, cosi' la gerarchia resta quella che il grafico aveva pensato — e se un modello e' fatto di sole foto te lo diciamo, invece di lasciarti pensare che l'interruttore sia rotto",
+  "Il blog si aggiorna davvero: gli articoli nuovi compaiono nell'elenco, hanno la loro pagina e finiscono nella mappa del sito, quindi i motori di ricerca li trovano",
+  "Corretto: nella Dashboard la data «modificato 2 ore fa» faceva ridisegnare la pagina appena si apriva. Un lampo breve, ma c'era",
   // Release 2026.07.30-56
   "Puoi avere piu' di un Brand Kit, uno per ogni marchio su cui lavori: scegli quale e' attivo e i suoi colori sono quelli che trovi nel selettore dell'editor. Con un brand solo la pagina resta identica a prima",
   "La foto del profilo non sta piu' dentro il database ma nello spazio dei file: il tuo profilo, la galleria e la comunita' si aprono piu' leggeri. La tua foto attuale continua a funzionare e si aggiorna da sola la prima volta che la cambi",
@@ -364,10 +368,6 @@ const active = [
 // `scripts/check-roadmap-consistency.mjs`: queste frasi non possono ricomparire.
 const planned = [
 
-  {
-    title: "Template filtrati \u00abper il tuo brand\u00bb",
-    text: "Da oggi puoi tenere piu' di un Brand Kit e scegliere quale e' attivo: i suoi colori sono quelli che trovi nel selettore dell'editor. Quello che ancora manca e' l'altra meta' della cosa \u2014 aprire i template e vederli gia' filtrati sul brand che hai scelto, coi tuoi colori e i tuoi caratteri dentro, invece di applicarli a mano ogni volta.",
-  },
   {
     title: "App negli store (iOS/Android)",
     text: "La PWA con service worker e apertura offline è già attiva e resta la distribuzione gratuita della beta. Prepariamo Capacitor, ma rinviamo gli store e i loro costi obbligatori finché il vantaggio non sarà misurabile.",

@@ -300,11 +300,34 @@ export const ProjectsView = (props: ProjectsViewProps) => {
     if (name) props.onCreateFolder(name);
   };
 
+  // ───────────────────────────────────────────────────────────────────────────
+  // «2 ORE FA» NON SI PUO' SCRIVERE SUL SERVER (30/7).
+  //
+  // `formatDistanceToNow` legge l'orologio nell'istante del render. Il server ne
+  // ha uno, il browser ne ha un altro, e fra i due passa abbastanza tempo perche'
+  // «meno di un minuto fa» diventi «circa un minuto fa». Per React quella e' una
+  // pagina diversa: butta via l'HTML arrivato dal server e ridisegna tutto —
+  // errore #418, che in produzione si vede solo come un lampo.
+  //
+  // L'ho trovato mentre aggiungevo una prova che contava gli errori JS su
+  // `/dev/dashboard-preview`: li' la pagina e' prerenderizzata, quindi l'ora del
+  // server e' quella della BUILD e lo scarto e' garantito. Un errore che c'era
+  // gia' e che nessuna prova guardava.
+  //
+  // La cura e' quella canonica: al primo giro il browser disegna ESATTAMENTE
+  // quello che ha disegnato il server (niente), e la data compare subito dopo,
+  // quando un orologio solo — il suo — puo' rispondere.
+  // ───────────────────────────────────────────────────────────────────────────
+  const [orologio, setOrologio] = useState(false);
+  useEffect(() => setOrologio(true), []);
+
   const when = (d: string | Date) =>
-    formatDistanceToNow(new Date(d), {
-      addSuffix: true,
-      ...(lang === "it" ? { locale: itLocale } : {}),
-    });
+    orologio
+      ? formatDistanceToNow(new Date(d), {
+          addSuffix: true,
+          ...(lang === "it" ? { locale: itLocale } : {}),
+        })
+      : "";
 
   const commitRename = (id: string) => {
     const name = draft.trim();

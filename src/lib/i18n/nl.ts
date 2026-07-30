@@ -1999,4 +1999,7 @@ export const nl: Record<TranslationKey, string> = {
   "brand.addKit": "Merk toevoegen",
   "brand.untitled": "Merk zonder naam",
   "brand.saveError": "Opslaan is niet gelukt. Probeer het straks opnieuw.",
+  "dash.forYourBrand": "Voor jouw merk",
+  "dash.brandApplied": "Geopend met jouw merk: {n} wijzigingen",
+  "dash.brandNothing": "In dit sjabloon is niets wat jouw merk kan veranderen",
 };

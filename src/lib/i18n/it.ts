@@ -1999,4 +1999,7 @@ export const it: Record<TranslationKey, string> = {
   "brand.addKit": "Aggiungi un brand",
   "brand.untitled": "Brand senza nome",
   "brand.saveError": "Non è stato possibile salvare. Riprova tra un momento.",
+  "dash.forYourBrand": "Per il tuo brand",
+  "dash.brandApplied": "Aperto col tuo brand: {n} modifiche",
+  "dash.brandNothing": "In questo modello non c'è niente che il tuo brand possa cambiare",
 };

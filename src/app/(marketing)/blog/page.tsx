@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
-import { articoliOrdinati } from "@/lib/blog";
+import { tuttiGliArticoli } from "@/lib/server/blog-store";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // L'INDICE DEL BLOG (29/7 — richiesta di Marco).
@@ -36,8 +36,17 @@ const dataItaliana = (iso: string) =>
     year: "numeric",
   });
 
-export default function BlogIndexPage() {
-  const articoli = articoliOrdinati();
+// ── LA PORTA DEL PANNELLO (30/7) ──
+// Fino a ieri questa pagina leggeva SOLO il modulo dati, e la roadmap lo
+// scriveva chiaro: «finche' non legge anche il database, scrivere dal pannello
+// non pubblica niente — la classica funzione senza porta, per la quarta volta».
+// Adesso legge tutti e due, col modulo come seme (le pagine funzionano anche a
+// database muto) e il pannello che vince a parita' di slug.
+//
+// La lettura e' in cache con la sua etichetta: una lettura per visitatore,
+// moltiplicata per ogni crawler, e' come e' finita la quota Neon il 26/7.
+export default async function BlogIndexPage() {
+  const articoli = await tuttiGliArticoli();
 
   return (
     <main lang="it" data-testid="blog-index" className="min-h-screen bg-white">

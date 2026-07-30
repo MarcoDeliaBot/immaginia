@@ -1482,6 +1482,85 @@ check(
   "le tre voci chiuse dalla rel. 56 non sono piu' nella coda di STATO.html",
 );
 
+// ── Release 57 (30/7) — template col brand, blog dal pannello, aree admin ───
+// La PORTA, e stavolta il controllo la guarda da sola. «Scrivere dal pannello
+// senza che il sito legga» e' il difetto ripetuto quattro volte: qui si verifica
+// che tutte e tre le superfici pubbliche passino dal modulo che UNISCE seme e
+// database. Se una tornasse a leggere solo il seme, un articolo pubblicato
+// smetterebbe di esistere per il sito — in silenzio, e verde.
+const SUPERFICI_BLOG = [
+  "src/app/(marketing)/blog/page.tsx",
+  "src/app/(marketing)/blog/[slug]/page.tsx",
+  "src/app/sitemap.ts",
+];
+// Si cerca la FUNZIONE chiamata, non il nome del file: `includes("blog-store")`
+// sarebbe passato anche con un `blog-storeX` inesistente — provato, ed era
+// verde. Un controllo troppo largo e' una verifica che passa per il motivo
+// sbagliato, cioe' peggio di una che manca (regola del 27/7).
+const senzaPorta = SUPERFICI_BLOG.filter(
+  (f) =>
+    !/import \{[^}]*(tuttiGliArticoli|articoloPubblico)[^}]*\} from "@\/lib\/server\/blog-store"/.test(
+      read(f),
+    ),
+);
+check(
+  senzaPorta.length === 0,
+  `ogni superficie pubblica del blog legge anche gli articoli salvati (senza porta: ${
+    senzaPorta.join(", ") || "nessuna"
+  })`,
+);
+// Si scarta, non si corregge: un blocco che non riconosciamo non deve arrivare
+// a una pagina pubblica, e nemmeno essere «aggiustato» a meta'.
+check(
+  read("src/lib/blog-sanitize.ts").includes("sanificaArticolo") &&
+    read("src/lib/server/blog-store.ts").includes("revalidateTag") &&
+    read("src/app/api/[[...route]]/blog-admin.ts").includes("sanificaArticolo"),
+  "gli articoli passano dal filtro in scrittura, e la cache si invalida",
+);
+// Le aree sono DATI: ogni `mostra("x")` del pannello deve esistere nell'elenco,
+// altrimenti quella sezione non si vedrebbe mai — e un refuso non da' errore.
+const paginaAdmin = read("src/app/admin/page.tsx");
+const barraAdmin = read("src/app/admin/admin-sidebar.tsx");
+const areeUsate = [...paginaAdmin.matchAll(/mostra\("([^"]+)"\)/g)].map((m) => m[1]);
+const areeNote = [...barraAdmin.matchAll(/\{ id: "([^"]+)"/g)].map((m) => m[1]);
+const inventate = [...new Set(areeUsate)].filter((a) => !areeNote.includes(a));
+check(
+  areeUsate.length > 0 && inventate.length === 0,
+  `ogni area usata dal pannello esiste nell'elenco (${areeUsate.length} usi, inventate: ${
+    inventate.join(", ") || "nessuna"
+  })`,
+);
+// Le due prove in browser esistono e girano: unitari verdi non dicono niente su
+// cio' che conta, cioe' che premendo un pulsante succeda qualcosa.
+const corsa = read("package.json");
+check(
+  corsa.includes("e2e/smoke-admin-aree.mjs") &&
+    corsa.includes("e2e/smoke-brand-template.mjs") &&
+    read("e2e/smoke-brand-template.mjs").includes("e quello del template se ne va"),
+  "le due prove in browser della rel. 57 esistono e sono nella corsa",
+);
+// La data relativa non si calcola sul server: e' l'errore #418 che la prova
+// nuova ha trovato, e la cura e' che il primo giro del browser disegni quello
+// che ha disegnato il server.
+check(
+  /orologio\s*\?\s*formatDistanceToNow/.test(read("src/app/(dashboard)/projects-view.tsx")),
+  "«2 ore fa» si calcola nel browser, non a cavallo dei due orologi",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.30-57") &&
+    changelog.includes("2026.07.30-57") &&
+    continua.includes("2026.07.30-57") &&
+    publicPage.includes("per il tuo brand"),
+  "la release 57 e' registrata ovunque, roadmap pubblica compresa",
+);
+// Al contrario: le voci chiuse fuori dalle code, in tutte e due le liste.
+check(
+  !stato.includes("<b>Template filtrati") &&
+    !stato.includes("<b>Il blog scrivibile dal pannello</b>") &&
+    !publicPage.includes("Template filtrati"),
+  "le voci chiuse dalla rel. 57 non sono piu' promesse come future",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

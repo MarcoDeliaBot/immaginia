@@ -35,6 +35,13 @@ import {
   X,
 } from "lucide-react";
 
+import { AdminBlogEditor } from "./admin-blog-editor";
+import { AdminSidebar, useAreaAdmin } from "./admin-sidebar";
+import {
+  AdminActivityList,
+  AdminFeedbackList,
+  AdminReportsSection,
+} from "./admin-lists";
 import { AdminProjectPreview } from "./admin-project-preview";
 // Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
@@ -74,6 +81,10 @@ const AdminPage = () => {
   const [reports, setReports] = useState<ReportRow[]>([]);
   // analitica al click sulle card (19/7)
   const [openSection, setOpenSection] = useState<Section | null>(null);
+  // Le aree: una per volta, e l'indirizzo la ricorda (`?area=`). Vedi
+  // `admin-sidebar.tsx` — la ragione principale e' poter mandare una sezione
+  // per link, non l'ordine.
+  const { area, cambia: cambiaArea, mostra } = useAreaAdmin();
   const [detail, setDetail] = useState<Partial<Record<Section, unknown>>>({});
   const [detailLoading, setDetailLoading] = useState(false);
   const [expandedUserId, setExpandedUserId] = useState<string | null>(null);
@@ -547,6 +558,9 @@ const AdminPage = () => {
         </header>
 
         {/* contatori — CLICCABILI: aprono l'analitica (19/7) */}
+        <AdminSidebar area={area} onChange={cambiaArea} />
+
+        {mostra("numeri") && (
         <section
           data-testid="admin-stats"
           className="grid grid-cols-2 md:grid-cols-5 gap-3"
@@ -574,6 +588,7 @@ const AdminPage = () => {
             </button>
           ))}
         </section>
+        )}
 
         {/* dettaglio analitico della card scelta */}
         {openSection && (
@@ -658,14 +673,14 @@ const AdminPage = () => {
         )}
 
         {/* Pagine del sito (25/7): contenuti a blocchi + tema, mai markup. */}
-        <AdminSystemSection adminKey={key} />
+        {mostra("sistema") && <AdminSystemSection adminKey={key} />}
 
         {/* Migrazione database (24/7): la chiave viaggia solo nell'header,
             quindi il pulsante è l'unico modo comodo di lanciarla. */}
-        <AdminMaintenanceSection adminKey={key} />
+        {mostra("sistema") && <AdminMaintenanceSection adminKey={key} />}
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
-        {canEditRoles && (
+        {canEditRoles && mostra("persone") && (
           <section className="space-y-3" data-testid="admin-create-user">
             <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
               <UserPlus className="size-5 text-primary" />
@@ -733,7 +748,7 @@ const AdminPage = () => {
           </section>
         )}
 
-        {/* ── GESTIONE TEMPLATE (Marco 22/7): verifica, rinomina, assegna, cancella ── */}
+        {mostra("contenuti") && (
         <section className="space-y-3" data-testid="admin-templates">
           <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
             <LayoutTemplate className="size-5 text-primary" />
@@ -877,176 +892,23 @@ const AdminPage = () => {
             </ul>
           )}
         </section>
+        )}
 
         {/* console antifrode (blocco 3, 24/7): segnali, soglie e falsi positivi */}
-        <AdminAbuseConsole adminKey={key} />
+        {mostra("moderazione") && <AdminAbuseConsole adminKey={key} />}
 
         {/* coda moderazione: commenti segnalati (Fase S3) */}
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <ShieldAlert className="size-5 text-amber-600" />
-            Commenti segnalati
-            {reports.length > 0 && (
-              <span className="ml-1 inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-amber-100 text-amber-800 text-[13px] font-semibold tabular-nums">
-                {reports.length}
-              </span>
-            )}
-          </h2>
-          {reports.length === 0 ? (
-            <p data-testid="admin-no-reports" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
-              Nessun commento segnalato. Quando qualcuno segnala un commento
-              nella galleria, lo trovi qui per decidere se rimuoverlo.
-            </p>
-          ) : (
-            <ul data-testid="admin-reports-list" className="space-y-2">
-              {reports.map((r) => (
-                <li
-                  key={r.id}
-                  data-testid="admin-report-item"
-                  className="rounded-xl border border-amber-200 bg-amber-50/40 p-4"
-                >
-                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
-                    <span className="inline-flex items-center gap-1 font-semibold text-amber-700">
-                      <ShieldAlert className="size-3.5" />
-                      {r.reportCount} {r.reportCount === 1 ? "segnalazione" : "segnalazioni"}
-                    </span>
-                    <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
-                    {r.authorHandle ? (
-                      <a href={`/u/${r.authorHandle}`} target="_blank" rel="noreferrer" className="font-medium text-slate-700 hover:text-primary">
-                        {r.authorName ?? `@${r.authorHandle}`}
-                      </a>
-                    ) : (
-                      <span>utente {r.userId.slice(0, 8)}…</span>
-                    )}
-                    <a href={`/d/${r.designId}`} target="_blank" rel="noreferrer" className="hover:text-primary">
-                      su &laquo;{r.designTitle ?? "design"}&raquo;
-                    </a>
-                  </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
-                    {r.text}
-                  </p>
-                  <div className="mt-3 flex items-center gap-2">
-                    <button
-                      type="button"
-                      data-testid="report-delete"
-                      onClick={() => resolveReport(r.id, "delete")}
-                      className="h-9 px-3.5 rounded-lg bg-red-600 text-white text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-red-700 transition"
-                    >
-                      <Trash2 className="size-4" /> Rimuovi commento
-                    </button>
-                    <button
-                      type="button"
-                      data-testid="report-dismiss"
-                      onClick={() => resolveReport(r.id, "dismiss")}
-                      className="h-9 px-3.5 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-slate-300 transition"
-                    >
-                      <Check className="size-4" /> Ignora (falso allarme)
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {mostra("contenuti") && <AdminBlogEditor />}
 
-        {/* feedback */}
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <MessageSquareText className="size-5 text-primary" />
-            Ultimi feedback
-            {rows.some((r) => !r.readAt) && (
-              <span
-                data-testid="feedback-unread-badge"
-                className="ml-1 inline-flex items-center justify-center h-6 px-2.5 rounded-full bg-primary/10 text-primary text-[13px] font-semibold tabular-nums"
-              >
-                {rows.filter((r) => !r.readAt).length} da leggere
-              </span>
-            )}
-          </h2>
-          {rows.length === 0 ? (
-            <p data-testid="admin-no-feedback" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
-              Ancora nessun feedback. Quando qualcuno scrive dal sito
-              (File → Invia un suggerimento), lo trovi qui.
-            </p>
-          ) : (
-            <ul data-testid="admin-feedback-list" className="space-y-2">
-              {rows.map((r) => (
-                <li
-                  key={r.id}
-                  data-testid="feedback-item"
-                  data-read={r.readAt ? "true" : "false"}
-                  className={
-                    r.readAt
-                      ? "rounded-xl border bg-white p-4 opacity-70"
-                      : "rounded-xl border border-primary/40 bg-violet-50/40 p-4"
-                  }
-                >
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
-                    {!r.readAt && (
-                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
-                        Nuovo
-                      </span>
-                    )}
-                    <span className="tabular-nums">{fmtDate(r.createdAt)}</span>
-                    {r.email && <span className="font-medium text-slate-700">{r.email}</span>}
-                    {r.userId && <span>utente {r.userId.slice(0, 8)}…</span>}
-                    {r.page && <span>da {r.page}</span>}
-                    <button
-                      type="button"
-                      data-testid="feedback-toggle-read"
-                      onClick={() => void toggleFeedbackRead(r.id, !r.readAt)}
-                      className="ml-auto h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-primary/50 transition inline-flex items-center gap-1"
-                    >
-                      {r.readAt ? (
-                        <>
-                          <RotateCcw className="size-3.5" /> Da leggere
-                        </>
-                      ) : (
-                        <>
-                          <Check className="size-3.5" /> Segna come letto
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
-                    {r.message}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {mostra("moderazione") && (
+          <AdminReportsSection reports={reports} resolveReport={resolveReport} />
+        )}
 
-        {/* attività globale */}
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <Activity className="size-5 text-primary" />
-            Attività recente (tutti gli utenti)
-          </h2>
-          {acts.length === 0 ? (
-            <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
-              Nessuna azione registrata per ora.
-            </p>
-          ) : (
-            <ul data-testid="admin-activity-list" className="space-y-1.5">
-              {acts.map((a) => (
-                <li
-                  key={a.id}
-                  className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg border bg-white px-3 py-2 text-[14px]"
-                >
-                  <span className="tabular-nums text-[13px] text-muted-foreground">
-                    {fmtDate(a.createdAt)}
-                  </span>
-                  <span className="font-medium text-slate-800">{a.action}</span>
-                  {a.meta && <span className="text-muted-foreground">{a.meta}</span>}
-                  <span className="text-[13px] text-muted-foreground">
-                    utente {a.userId.slice(0, 8)}…
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        {mostra("persone") && (
+          <AdminFeedbackList rows={rows} toggleFeedbackRead={toggleFeedbackRead} />
+        )}
+
+        {mostra("numeri") && <AdminActivityList acts={acts} />}
       </div>
     </main>
   );

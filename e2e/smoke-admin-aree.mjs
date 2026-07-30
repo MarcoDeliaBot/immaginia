@@ -1,0 +1,166 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LA BARRA LATERALE DEL PANNELLO, E IL BLOG SCRITTO DA LI' (30/7).
+//
+// ── PERCHE' QUESTA PROVA CONTA PIU' DI QUANTO SEMBRI ──
+// La release 50 ha insegnato la lezione nel modo caro: le cinque viste della
+// Dashboard si accendevano, cambiavano colore e **non filtravano niente** — e
+// nessuna prova se n'era accorta, perche' tutte guardavano la linguetta attiva
+// invece dell'elenco. Un pulsante che risponde senza fare niente e' peggio di un
+// pulsante che manca.
+//
+// Quindi qui NON si guarda quale voce e' evidenziata: si **contano le sezioni
+// visibili** prima e dopo. E si verifica il motivo per cui una barra laterale e'
+// meglio di dodici riquadri: che un'area si possa **mandare per link**.
+// ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+
+import { BASE_URL } from "./e2e-base.mjs";
+
+const fallite = [];
+const check = (c, m) => {
+  console.log(c ? "  OK" : "  FAIL", m);
+  if (!c) fallite.push(m);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const pg = await browser.newPage({ viewport: { width: 1500, height: 950 } });
+const errori = [];
+pg.on("pageerror", (e) => errori.push(String(e).slice(0, 160)));
+
+const json = (body) => (r) =>
+  r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+
+await pg.route("**/api/auth/session**", json({ user: { id: "u1", name: "Marco", email: "marco.delia@gmail.com" }, expires: "2027-01-01T00:00:00Z" }));
+await pg.route("**/api/subscriptions/**", json({ data: null }));
+
+// ── UN SOLO GESTORE, NON SEI GLOB SOVRAPPOSTI ──
+// Il primo tentativo usava una rotta per endpoint piu' un `**/api/admin/**` di
+// riserva, e il pannello rispondeva con la schermata della chiave: fra glob che
+// si sovrappongono la precedenza non e' quella che sembra, e `/api/admin/me`
+// finiva nella risposta vuota. Chi legge una prova non deve tenere a mente le
+// regole di precedenza di Playwright: qui c'e' un `if`, e si vede.
+let articoloInviato = null;
+await pg.route("**/api/admin/**", (r) => {
+  const url = r.request().url();
+  const post = r.request().method() === "POST";
+
+  if (url.includes("/api/admin/whoami"))
+    return json({ ok: true, loggedIn: true, email: "marco.delia@gmail.com", role: "superuser", hasValidKey: false })(r);
+  if (url.includes("/api/admin/me"))
+    return json({ ok: true, role: "superuser", email: "marco.delia@gmail.com" })(r);
+  if (url.includes("/api/admin/stats"))
+    return json({ users: 3, projects: 5, feedback: 0, activity: 0 })(r);
+  if (url.includes("/api/admin/blog")) {
+    if (!post) return json({ data: [] })(r);
+    articoloInviato = r.request().postDataJSON()?.articolo ?? null;
+    return json({ ok: true, data: { ...(articoloInviato ?? {}), corpo: articoloInviato?.corpo ?? [] } })(r);
+  }
+  // Tutto il resto del pannello: vuoto ma valido, cosi' le sezioni si disegnano.
+  return json({ ok: true, data: [], list: [], perDay: [] })(r);
+});
+
+/** Quante sezioni del pannello si vedono davvero (non solo esistono). */
+const visibili = () =>
+  pg.evaluate(() =>
+    [
+      "admin-stats",
+      "admin-templates",
+      "admin-blog",
+      "admin-create-user",
+    ].filter((id) => {
+      const el = document.querySelector(`[data-testid="${id}"]`);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }),
+  );
+
+try {
+  await pg.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  const barra = await pg
+    .waitForSelector('[data-testid="admin-sidebar"]', { timeout: 30_000 })
+    .then(() => true)
+    .catch(() => false);
+  check(barra, "il pannello ha una barra delle aree");
+
+  if (barra) {
+    const tutte = await visibili();
+    check(tutte.length >= 3, `in «Tutto» si vedono le sezioni (${tutte.join(", ")})`);
+
+    // ── IL CONTROLLO CHE LA RELEASE 50 AVEVA MANCATO ──
+    // Non «la voce si accende»: «le altre sezioni SPARISCONO».
+    await pg.click('[data-testid="admin-area-contenuti"]');
+    await pg.waitForTimeout(300);
+    const contenuti = await visibili();
+    check(
+      contenuti.includes("admin-blog") && contenuti.includes("admin-templates"),
+      `«Contenuti» mostra blog e template (${contenuti.join(", ")})`,
+    );
+    check(
+      !contenuti.includes("admin-stats") && !contenuti.includes("admin-create-user"),
+      "e NASCONDE le altre: non si limita ad accendere la voce",
+    );
+    check(
+      contenuti.length < tutte.length,
+      `si vede meno di prima (${tutte.length} → ${contenuti.length})`,
+    );
+
+    // ── LA RAGIONE PRINCIPALE DI UNA BARRA: il link ──
+    const indirizzo = pg.url();
+    check(indirizzo.includes("area=contenuti"), `l'indirizzo ricorda l'area (${indirizzo.split("/admin")[1]})`);
+
+    await pg.goto(`${BASE_URL}/admin?area=persone`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await pg.waitForSelector('[data-testid="admin-sidebar"]', { timeout: 30_000 });
+    await pg.waitForTimeout(400);
+    const persone = await visibili();
+    check(
+      !persone.includes("admin-blog") && !persone.includes("admin-templates"),
+      `aprendo il link si arriva gia' nell'area giusta (${persone.join(", ") || "nessuna sezione di contenuti"})`,
+    );
+    const attiva = await pg.getAttribute('[data-testid="admin-area-persone"]', "data-attiva");
+    check(attiva === "1", "e la voce corrispondente risulta scelta");
+
+    // ── IL BLOG SI SCRIVE DA QUI ──
+    await pg.goto(`${BASE_URL}/admin?area=contenuti`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await pg.waitForSelector('[data-testid="admin-blog-new"]', { timeout: 30_000 });
+    await pg.click('[data-testid="admin-blog-new"]');
+    await pg.waitForSelector('[data-testid="admin-blog-form"]', { timeout: 10_000 });
+    await pg.fill('[data-testid="admin-blog-slug"]', "prova-dal-pannello");
+    await pg.fill('[data-testid="admin-blog-titolo"]', "Una prova dal pannello");
+    await pg.fill('[data-testid="admin-blog-descrizione"]', "Descrizione di prova, abbastanza lunga da somigliare a una vera.");
+    await pg.fill('[data-testid="admin-blog-blocco-0"]', "Il primo paragrafo.");
+
+    // Il collegamento alla pagina pubblica compare col solo slug: e' la PORTA,
+    // ed e' il difetto che questa voce doveva evitare — scrivere dal pannello
+    // senza che il sito legga niente.
+    const link = await pg.getAttribute('a[href="/blog/prova-dal-pannello"]', "href").catch(() => null);
+    check(link === "/blog/prova-dal-pannello", `dal modulo si arriva alla pagina pubblica (${link})`);
+
+    await pg.click('[data-testid="admin-blog-publish"]');
+    await pg.waitForTimeout(1_200);
+    const inviato = articoloInviato;
+    check(Boolean(inviato), "premendo «Pubblica» parte davvero una richiesta");
+    check(
+      inviato?.slug === "prova-dal-pannello" && inviato?.titolo === "Una prova dal pannello",
+      `e porta quello che si e' scritto (${inviato?.slug})`,
+    );
+    check(
+      Array.isArray(inviato?.corpo) && inviato.corpo[0]?.testo === "Il primo paragrafo.",
+      "compreso il corpo, come STRUTTURA e non come HTML",
+    );
+  }
+
+  check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
+} finally {
+  await browser.close();
+}
+
+console.log(
+  fallite.length
+    ? `\nAree admin: ${fallite.length} FALLITE → ${fallite.join(" | ")}`
+    : "\nAree admin: tutte le verifiche superate",
+);
+process.exit(fallite.length ? 1 : 0);

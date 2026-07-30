@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.30-56 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.30-57 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -84,21 +84,27 @@ pagine dedicate a collage/diagrammi/sottotitoli con deep-link, Dashboard
 ricolorazione globale del disegno, numeri e statistiche, export
 PNG/JPG/WebP/SVG/PDF/PPTX, controllo della leggibilità.
 
-C'e' anche un blog pubblico (`/blog`) con articoli a contenuto STRUTTURATO in
-`src/lib/blog.ts` — non HTML nel database, e nessuna lettura del DB per una
-pagina pubblica.
+C'e' anche un blog pubblico (`/blog`) con articoli a contenuto STRUTTURATO —
+mai HTML nel database. Dal 30/7 si scrivono anche dal pannello: la pagina legge
+il seme di `src/lib/blog.ts` piu' le righe salvate, in cache con la sua etichetta
+e invalidazione al salvataggio, cosi' una pagina pubblica non fa una lettura del
+database per visitatore.
 
 Fatti il 30/7 e da NON riproporre: il Controllo qualita' che CORREGGE (margini
 e risoluzione; testo, colori e brand restano esclusi di proposito), i Livelli
 Magici in cui indichi l'oggetto col dito, l'export animato in GIF (LZW e 256
 colori scritti nel repo, zero dipendenze), il MULTI-BRAND (piu' kit a testa,
 migrazione v26), l'AVATAR fuori dal database (D4) e la CI in job PARALLELI.
+E con la rel. 57: i TEMPLATE COL TUO BRAND (una casella accanto ai template: il
+modello si apre coi colori e i caratteri del kit attivo — il logo NO, di
+proposito), il BLOG SCRIVIBILE DAL PANNELLO con la pagina pubblica e la sitemap
+che lo leggono, e la BARRA DELLE AREE nell'admin (`?area=contenuti` apre il
+pannello li').
 
 Cosa manca DAVVERO (riverificato il 30/7 contro il repository — la versione
 precedente di questa riga era gia' vecchia di due release, e prometteva le
 sezioni nell'elenco progetti che erano state consegnate il giorno dopo):
-i template filtrati «per il tuo brand» (i kit multipli ci sono, il filtro no),
-modifica simultanea in tempo reale, blog scrivibile dal pannello e sidebar dell'admin, calibrazione MUSA V2, moderazione collegata
+modifica simultanea in tempo reale, calibrazione MUSA V2, moderazione collegata
 all'antifrode, rate-limit distribuito, editoriale completo e arabo/RTL/CJK,
 voto sulla roadmap, SDK plugin, workflow n8n esportabili.
 

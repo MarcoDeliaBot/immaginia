@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { ARTICOLI } from "@/lib/blog";
+import { tuttiGliArticoli } from "@/lib/server/blog-store";
 
 import {
   CATEGORIES,
@@ -18,6 +18,12 @@ const SITE = process.env.NEXT_PUBLIC_APP_URL || "https://www.immaginia.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  // Gli articoli comprendono quelli scritti dal pannello (30/7): senza questa
+  // riga un articolo pubblicato non finirebbe in sitemap, quindi l'audit SEO
+  // non lo guarderebbe mai e i motori non lo troverebbero. E' esattamente il
+  // difetto che il 27/7 e' costato una superficie intera (lo Studio Video).
+  // La lettura e' quella IN CACHE dello store, non una per richiesta.
+  const articoli = await tuttiGliArticoli();
 
   const staticPages: MetadataRoute.Sitemap = [
     ...LANDING_LOCALE_CODES.map((locale) => ({
@@ -45,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // l audit che riportava 26/26 verdi). Gli articoli si aggiungono da soli
     // perche l elenco si deriva dai dati, non si scrive a mano.
     { url: `${SITE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
-    ...ARTICOLI.map((a) => ({
+    ...articoli.map((a) => ({
       url: `${SITE}/blog/${a.slug}`,
       lastModified: new Date(`${a.data}T12:00:00Z`),
       changeFrequency: "monthly" as const,

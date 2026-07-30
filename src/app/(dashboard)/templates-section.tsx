@@ -11,6 +11,9 @@ import { ResponseType, useGetTemplates } from "@/features/projects/api/use-get-t
 import { useCreateProject } from "@/features/projects/api/use-create-project";
 
 import { useI18n } from "@/lib/i18n";
+import { toast } from "sonner";
+import { useBrandKit } from "@/features/brand/api/use-brand-kit";
+import { brandApplicabile } from "@/features/brand/brand-apply";
 
 import { TemplateCard } from "./template-card";
 import { DataUnavailable } from "./data-unavailable";
@@ -21,6 +24,19 @@ export const TemplatesSection = () => {
   const router = useRouter();
   const mutation = useCreateProject();
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  // ── «PER IL TUO BRAND» (30/7) ──
+  // Il Creative Cockpit chiedeva template «coi colori e i caratteri gia'
+  // dentro». Non un filtro: su un catalogo di poche decine di modelli, mostrare
+  // solo quelli che PER CASO usano i tuoi colori darebbe quasi sempre una
+  // sezione vuota — peggio di una sezione assente.
+  //
+  // L'interruttore compare solo se il kit attivo cambierebbe davvero qualcosa:
+  // un pulsante che si preme, risponde e non fa niente e' il difetto della
+  // release 50.
+  const { data: kit } = useBrandKit();
+  const conBrandPossibile = brandApplicabile(kit);
+  const [conBrand, setConBrand] = useState(false);
 
   const {
     data,
@@ -53,6 +69,24 @@ export const TemplatesSection = () => {
       return;
     }
 
+    // Il brand si applica al JSON PRIMA che il progetto esista: cosi' nasce gia'
+    // giusto. Applicarlo dopo, nell'editor, vorrebbe dire un passo di annulla
+    // che riporta a un disegno mai visto — e la prima cosa che si vedrebbe
+    // sarebbe il template coi colori di qualcun altro.
+    let nota: string | null = null;
+    if (conBrand && conBrandPossibile) {
+      const { applicaBrand } = await import("@/features/brand/brand-apply");
+      const esito = applicaBrand(json, kit ?? null);
+      json = esito.json;
+      // Si dice quanto e' cambiato, e si dice anche quando NON e' cambiato
+      // niente: un template fatto di sole foto non ha colori da sostituire, e
+      // senza messaggio sembrerebbe che l'interruttore sia rotto.
+      nota =
+        esito.colori || esito.caratteri
+          ? t("dash.brandApplied", { n: esito.colori + esito.caratteri })
+          : t("dash.brandNothing");
+    }
+
     mutation.mutate(
       {
         name: t("dash.templateProjectName", { name: template.name }),
@@ -62,6 +96,7 @@ export const TemplatesSection = () => {
       },
       {
         onSuccess: ({ data }) => {
+          if (nota) toast.success(nota);
           router.push(`/editor/${data.id}`);
         },
         onSettled: () => setBusyId(null),
@@ -111,6 +146,22 @@ export const TemplatesSection = () => {
           esiste già tradotta ovunque: nessuna chiave nuova. */}
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-[19px] font-bold text-slate-900">{t("templates.title")}</h2>
+        <div className="flex items-center gap-4">
+        {conBrandPossibile && (
+          <label
+            data-testid="templates-brand-toggle"
+            className="flex cursor-pointer items-center gap-2 text-[14px] font-medium text-slate-600"
+          >
+            <input
+              type="checkbox"
+              data-testid="templates-brand-check"
+              checked={conBrand}
+              onChange={(e) => setConBrand(e.target.checked)}
+              className="size-4 accent-violet-600"
+            />
+            {t("dash.forYourBrand")}
+          </label>
+        )}
         <Link
           href="/modelli"
           data-testid="templates-see-all"
@@ -119,6 +170,7 @@ export const TemplatesSection = () => {
           {t("dash.templates.seeAll")}
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
+        </div>
       </div>
       {/* Card più piccole delle card progetto (27/7, riferimento approvato):
           quattro su schermo largo erano quasi mezzo schermo l'una, e i template

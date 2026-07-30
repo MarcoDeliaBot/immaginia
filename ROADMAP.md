@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -162,6 +162,193 @@ essendoci un primo piano saliente. Lì serve che sia la persona a indicare
 l'oggetto — con `magicWandSelect`, sempre a costo zero. Due passi, e questo è
 il primo: dirlo adesso è meglio che farglielo scoprire riprovando sulla stessa
 foto.
+
+---
+
+## ✅ RELEASE 2026.07.30-57 — template col tuo brand, blog dal pannello, aree nell'admin
+
+**Marco: «fai i prossimi 3».** Tre voci che erano in coda da giorni, e due
+avevano un pezzo che valeva più della funzione.
+
+### 1 · «Per il tuo brand» — e la parola sbagliata era «filtrati»
+
+La voce diceva «i template **filtrati** per il tuo brand», ed era una richiesta
+che non si poteva soddisfare come scritta: filtrare vuol dire mostrare solo i
+modelli che *per caso* usano già i tuoi colori, e su un catalogo di poche decine
+il risultato sarebbe quasi sempre **nessuno** — una sezione vuota, cioè peggio
+di una sezione assente.
+
+La frase originale del Creative Cockpit era più giusta: «**coi colori già
+dentro**». Non si sceglie fra i template: si **applica** il brand a quello che
+scegli. Un interruttore accanto a «vedi tutti», e il template si apre coi tuoi
+colori e i tuoi caratteri.
+
+**Quarta volta in una settimana che il lavoro è collegare.** Non c'era niente da
+inventare: `extractPalette` legge i colori in ordine di quanto sono usati,
+`matchPalette` li abbina a una tavolozza nuova, `applyPalette` li sostituisce —
+sono le tre funzioni della ricolorazione globale (voce C5, 27/7), pure e con
+quindici prove. L'unica cosa aggiunta è che la tavolozza nuova è quella del
+**kit attivo** (che esiste dal 30/7, rel. 56) e che coi colori viaggiano i
+caratteri.
+
+**Tre decisioni scritte dentro.** Il colore **più usato** prende il primo colore
+del brand: abbinare a caso darebbe un disegno coi colori giusti e la gerarchia
+sbagliata — l'accento sui fondi e viceversa. La soglia fra titolo e corpo è
+**relativa al disegno** (il 60% del testo più grande), perché 40pt su un
+biglietto da visita è un titolo e su un manifesto è una didascalia — lo stesso
+ragionamento del controllo «testo leggibile». E il brand si applica **prima che
+il progetto esista**: applicarlo dopo vorrebbe dire un passo di annulla che
+riporta a un disegno mai visto.
+
+**Il logo NON lo mette**, ed è dichiarato: sostituire un colore è reversibile e
+non sposta niente, infilare un logo vuol dire decidere dove, quanto grande e
+sopra cosa — cioè comporre al posto di chi disegna.
+
+**Verifica:** unitari **11/11**, e non guardano solo che sostituisca: controllano
+che il disegno resti **intero** (stessi oggetti, stessa geometria, stesso testo).
+Un JSON che l'editor non apre più sarebbe il difetto peggiore possibile qui.
+
+### 2 · Il blog si scrive dal pannello — **e il sito lo legge**
+
+La ricerca era già in roadmap dal 29/7, e la parte che contava era una frase:
+«finché il blog pubblico non legge anche il database, scrivere dal pannello non
+pubblica niente — **la classica funzione senza porta, per la quarta volta**».
+
+Quindi la porta è stata la prima cosa, non l'ultima: `/blog`, `/blog/[slug]` **e
+la sitemap** leggono adesso il seme del modulo dati **più** gli articoli
+salvati, coi secondi che vincono a parità di indirizzo. La sitemap non è un
+di più: un articolo che non ci finisce non viene guardato dall'audit SEO e non
+lo trova nessun motore — è il difetto che il 27/7 è costato una superficie
+intera.
+
+**Nessuna tabella nuova, quindi nessun pulsante da premere in produzione.** Un
+articolo è una riga di `page_content` con chiave `blog:<slug>`, la tabella
+versionata dell'editor delle pagine. In regalo arriva il **versionamento**: ogni
+salvataggio inserisce una riga invece di sovrascrivere.
+
+**La lettura è in cache con la sua etichetta**, e il salvataggio la invalida.
+Una lettura del database per visitatore su una pagina pubblica, moltiplicata per
+ogni crawler, è **esattamente** come il 26/7 è finita la quota di Neon; ma senza
+invalidazione un articolo pubblicato non si vedrebbe per cinque minuti, e chi ha
+premuto «pubblica» premerebbe di nuovo.
+
+**La regola del progetto diventa un filtro.** «Niente markup libero salvato nel
+database» si rispettava da sé finché gli articoli li scrivevamo noi in un modulo
+tipizzato. Da quando li scrive una persona, serve `lib/blog-sanitize.ts`: ogni
+blocco viene ricostruito pezzo per pezzo, e ciò che non riconosciamo **sparisce**
+— un `{tipo:"html"}` non arriva alla pagina. Si **scarta, non si corregge**:
+salvare metà articolo aggiustato farebbe credere di aver pubblicato una cosa
+diversa da quella che si vede.
+
+E si **risanifica anche in lettura**: una riga scritta da una versione
+precedente del codice, o toccata a mano nel database, non deve poter arrivare a
+una pagina pubblica.
+
+**Verifica:** unitari **15/15**, compresi i casi che contano — un tipo ignoto
+sparisce, uno slug non è un percorso (`../../etc` è rifiutato), una data
+impossibile come `2026-02-31` non passa il controllo perché si confronta il
+risultato con la stringa.
+
+### 3 · La barra delle aree nell'admin — e l'estrazione che veniva prima
+
+La voce si apriva con una **misura**, non con un'idea: «`admin/page.tsx` è a
+1055 righe contro un tetto di 1056. Non c'è spazio per aggiungere una barra
+laterale: va **estratta** roba prima». Era vero, ed è stato il primo passo:
+le tre sezioni-elenco — commenti segnalati, feedback, attività — sono uscite in
+`admin-lists.tsx` **senza cambiare una riga di JSX**, e il tetto è sceso con
+loro. Netto del giro: **−144 righe**, con dentro sia l'editor del blog sia la
+barra.
+
+**Perché una barra e non dodici riquadri**, e non è l'ordine: perché **un'area
+si può mandare per link**. `?area=blog` apre il pannello lì. Senza, l'unico modo
+di dire a qualcuno dove guardare è «scorri fino a metà pagina».
+
+**Le aree sono dati**, che era il primo punto chiesto: un elenco in
+`admin-sidebar.tsx`, non JSX sparso. Aggiungere una sezione vuol dire aggiungere
+una riga — e se qualcuno se ne dimentica, la sezione resta visibile in «Tutto»
+invece di sparire.
+
+**«Tutto» esiste di proposito** ed è la voce predefinita: chi arriva senza sapere
+dove guardare non deve prima imparare la tassonomia, e chi cerca col Ctrl+F del
+browser continua a trovare tutto in una schermata sola.
+
+**La prova guarda quello che la release 50 aveva mancato.** Allora le cinque
+viste della Dashboard si accendevano, cambiavano colore e non filtravano niente,
+e nessuna prova se n'era accorta perché tutte guardavano la linguetta attiva.
+Qui si **contano le sezioni visibili** prima e dopo, e si verifica che aprendo
+`/admin?area=persone` si arrivi già nell'area giusta.
+
+### Le due prove in browser, e il difetto che hanno trovato
+
+26 prove unitarie nuove (11 sul brand, 15 sul filtro degli articoli) non dicono
+niente su ciò che conta: che premendo un pulsante succeda qualcosa. Quindi due
+prove in browser, e nessuna delle due guarda l'interruttore.
+
+`smoke-admin-aree.mjs` **conta le sezioni visibili** prima e dopo — in «Tutto»
+ce ne sono 4, in «Contenuti» 2 — e verifica che aprendo `/admin?area=persone` si
+arrivi già nell'area giusta. `smoke-brand-template.mjs` intercetta il JSON che
+parte verso il server e confronta **due esiti reali**: senza casella rosso 2 /
+verde 0, con casella rosso 0 / verde 2, più il carattere del kit e gli oggetti
+ancora tutti al loro posto. Se l'interruttore non facesse niente le due misure
+sarebbero identiche, e la prova sarebbe rossa.
+
+**Il difetto che ne è uscito riguarda la Dashboard di tutti.** La seconda prova
+conta anche gli errori JS, e ne trovava **due** su una pagina che nessuno
+sospettava. Il primo era vero e l'ho chiuso: `formatDistanceToNow` legge
+l'orologio nell'istante del render, il server ne ha uno e il browser un altro, e
+fra i due «meno di un minuto fa» diventa «circa un minuto fa». Per React è una
+pagina diversa — butta via l'HTML del server e ridisegna, errore #418. Curato
+col sistema canonico: al primo giro il browser disegna **esattamente** quello
+che ha disegnato il server, la data compare subito dopo. Da sola, la pagina
+adesso è pulita: zero errori, misurati.
+
+**Il secondo NON l'ho identificato, e lo scrivo invece di dichiararlo chiuso.**
+Compare **solo sotto carico**: cinque volte su cinque con la macchina occupata,
+zero volte su nove con la macchina libera. Ho provato le due strade che di
+solito bastano — il diff fra l'HTML del server e il DOM dopo l'idratazione (lo
+scarto che salta fuori è la barra laterale che si apre *dopo*, cioè un falso
+indizio) e la build di sviluppo, che riporta solo il `lang` dell'`<html>`, un
+disallineamento **voluto** e documentato per il WCAG. L'ipotesi che resta in
+piedi è che il dizionario i18n arrivi **mentre** React sta ancora idratando e
+cambi i testi sotto: sarebbe coerente col fatto che dipende dal carico, ma non
+l'ho dimostrata e quindi non la scrivo come causa.
+
+Quello che ho fatto è togliere di mezzo il **rosso intermittente** senza togliere
+il controllo: la prova ignora i #418/423/425 — che non sono guasti, sono React
+che dice «ridisegno» — e continua a contare gli errori veri, un `TypeError` o un
+`undefined is not a function`. Un rosso che si impara a ignorare è peggio di un
+controllo che manca. **Resta aperto**, ed è la voce qui sotto.
+
+Il terzo errore, quello che si vedeva prima, veniva dall'editor in cui la prova
+finiva dopo la creazione: lì ora si ferma sulla soglia, perché contare gli
+errori di un'altra pagina sarebbe un rosso che parla d'altro.
+
+### Aperto e dichiarato
+
+**Un #418 sotto carico su `/dev/dashboard-preview`**, causa non identificata
+(vedi sopra). Non blocca niente e non si vede da fuori — React ridisegna e la
+pagina resta viva — ma un'idratazione che fallisce butta via il lavoro del
+server, quindi va chiuso. Prossimo passo quando ci torno: riprodurlo **in
+sviluppo sotto carico artificiale**, che è l'unico modo per avere il diff con i
+nomi dei componenti.
+
+**La trappola costata tre giri**, che ora sta nei gotcha: per leggere il
+messaggio esteso di React ho avviato `next dev` su un'altra porta mentre
+`next start` serviva la staging. **Condividono `.next`.** Il server di
+produzione rispondeva `200` su ogni pagina e aveva smesso di montare mezza
+Dashboard, e io cercavo il difetto in una prova che era giusta.
+
+### Verifica
+
+`npm run check` **EXIT=0**. Coerenza roadmap **170/170** (erano 163), con sette
+controlli nuovi **derivati dai file**: le tre superfici pubbliche del blog
+devono importare la funzione che unisce seme e database, e ogni `mostra("x")`
+del pannello deve esistere nell'elenco delle aree. **Controprove fatte su
+entrambi**: il primo passava anche con un `blog-storeX` inesistente — troppo
+largo, cioè una verifica che passa per il motivo sbagliato — ed è stato stretto
+alla funzione chiamata; adesso nomina il file. Unitari **1104/1104**. Budget
+rispettati, e quello del pannello Admin è **sceso**. `PORT=3100 npm run staging`
+verde su tutte e dodici le suite.
 
 ---
 

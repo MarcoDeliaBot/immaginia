@@ -167,6 +167,15 @@ Environment Variables**, non su GitHub.
   descrizione, senza canonical e fuori dai motori. Quando aggiungi una rotta
   pubblica, **aggiungila alla sitemap nello stesso commit**; quando ti fidi di un
   gate, rileggi l'elenco a cui è puntato. Averne uno non basta.
+- **`next dev` cancella la build di `next start`** (30/7): condividono la stessa
+  cartella `.next`. Ho avviato un server di sviluppo sulla 3200 per leggere il
+  messaggio esteso di un errore di idratazione, e il server di produzione sulla
+  3100 — vivo, `200` su ogni pagina — ha smesso di montare mezza Dashboard. Tre
+  giri persi a cercare il difetto in una prova che era giusta. Se una suite
+  comincia a fallire **senza che tu abbia toccato niente**, e il server risponde
+  lo stesso, la prima cosa da chiedersi è chi altro ha scritto in `.next`:
+  ricostruisci prima di indagare. Per i messaggi di React in chiaro, spegni la
+  produzione, usa lo sviluppo, poi **ricostruisci**.
 - **Due sessioni non possono fare staging insieme** (28/7, quinta collisione):
   `npm run staging` **uccide chi occupa la porta 3000 prima di partire** — regola
   scritta per un solo lavoratore. Con due sessioni sulla stessa macchina ognuna

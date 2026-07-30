@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Wordmark } from "@/components/brand/wordmark";
-import { ARTICOLI, articoloDaSlug } from "@/lib/blog";
+import { ARTICOLI } from "@/lib/blog";
+import { articoloPubblico } from "@/lib/server/blog-store";
 import { BloccoArticolo } from "../blog-blocks";
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -21,6 +22,10 @@ import { BloccoArticolo } from "../blog-blocks";
 // di schermo — difetto gia' pagato il 29/7.
 // ─────────────────────────────────────────────────────────────────────────────
 
+// I soli articoli del SEME si costruiscono al build; quelli scritti dal
+// pannello nascono dopo, quindi arrivano su richiesta e restano in cache. Non e'
+// una rinuncia: `dynamicParams` (predefinito) li serve lo stesso, e la lettura
+// e' quella in cache dello store — non una per visitatore.
 export const generateStaticParams = () => ARTICOLI.map((a) => ({ slug: a.slug }));
 
 export const generateMetadata = async ({
@@ -29,7 +34,7 @@ export const generateMetadata = async ({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> => {
   const { slug } = await params;
-  const a = articoloDaSlug(slug);
+  const a = await articoloPubblico(slug);
   if (!a) return { title: "Articolo non trovato · Immaginia" };
   return {
     title: `${a.titolo} · Immaginia`,
@@ -59,7 +64,7 @@ export default async function ArticoloPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const a = articoloDaSlug(slug);
+  const a = await articoloPubblico(slug);
   if (!a) notFound();
 
   return (
