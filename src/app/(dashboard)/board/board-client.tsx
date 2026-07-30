@@ -1,15 +1,18 @@
 "use client";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// BACHECA DI PROGETTO (25/7) — Kanban con revisione e approvazioni.
+// FLUSSO DI REVISIONE (25/7, spostato in /board/revisione il 30/7).
 //
 // Due scelte che vale la pena ricordare:
 // · le colonne raggiungibili le decide il **server** (`canMoveTo`): qui non si
 //   ricalcolano i permessi, così non può succedere che un pulsante prometta
 //   qualcosa che poi verrà rifiutato;
-// · niente trascinamento come unica via. Il drag c'è, ma ogni spostamento ha
-//   anche un pulsante: col trascinamento da solo la bacheca sarebbe inagibile
-//   da tastiera e da telefono.
+// · **niente trascinamento, e adesso è scritto giusto.** Fino al 30/7 qui
+//   c'era «il drag c'è»: era FALSO — zero gestori, zero libreria, solo
+//   pulsanti — e nessuna prova se n'era accorta. Il trascinamento vero sta
+//   nelle bacheche nuove (`/board/[id]`), col motore di Trello; questa vista
+//   è il flusso di revisione e si muove coi pulsanti, che vanno benissimo per
+//   quattro colonne fisse e restano usabili da tastiera e da telefono.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useState } from "react";

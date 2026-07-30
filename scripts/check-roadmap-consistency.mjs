@@ -1665,6 +1665,52 @@ check(
   "la regola dell'abbonamento non tira il database dentro al browser",
 );
 
+// ── Release 60 (30/7) — le bacheche che crei tu ─────────────────────────────
+// IL PERIMETRO. Il difetto della Bacheca vecchia non era l'aspetto: prendeva
+// TUTTI i progetti e li metteva in quattro colonne fisse. Se `/board` tornasse
+// a montare la vista a stati, il muro di 44 bozze tornerebbe con lui.
+check(
+  read("src/app/(dashboard)/board/page.tsx").includes("BoardsList") &&
+    read("src/app/(dashboard)/board/revisione/page.tsx").includes("BoardClient"),
+  "/board e' l'elenco delle bacheche, e il flusso di revisione ha il suo indirizzo",
+);
+// IL TRASCINAMENTO ESISTE DAVVERO. La vista vecchia aveva un commento che
+// diceva «il drag c'e'» e il drag non c'era: e' il difetto che questa riga
+// impedisce di ripetere, perche' guarda la LIBRERIA, non una frase.
+const vistaBacheca = read("src/app/(dashboard)/board/[id]/board-view.tsx");
+check(
+  /from "@atlaskit\/pragmatic-drag-and-drop/.test(vistaBacheca) &&
+    vistaBacheca.includes("draggable({") &&
+    vistaBacheca.includes("dropTargetForElements({"),
+  "le schede si trascinano davvero, col motore di Trello (Apache 2.0)",
+);
+// E i pulsanti restano: col solo trascinamento la bacheca e' inagibile da
+// tastiera e scomoda dal telefono.
+check(
+  /carta-\$\{carta\.id\}-verso-\$\{c\.id\}/.test(vistaBacheca) ||
+    vistaBacheca.includes("-verso-"),
+  "e restano i pulsanti, per la tastiera e per il telefono",
+);
+// La scheda mostra il DISEGNO: la copertina arriva con una JOIN, non con una
+// chiamata per scheda — su cinquanta schede e' una lettura invece di 51.
+check(
+  read("src/lib/server/boards.ts").includes('p."thumbnailUrl" AS "copertina"') &&
+    vistaBacheca.includes("carta.copertina"),
+  "la scheda mostra la copertina del progetto, presa in una lettura sola",
+);
+// L'ordine non puo' collassare in silenzio: c'e' la difesa E la prova che il
+// pericolo esiste davvero.
+check(
+  read("src/features/board/board-order.ts").includes("serveRinumerare") &&
+    read("tests/board-order.test.ts").includes("esauriscono lo spazio"),
+  "l'ordinamento ha la difesa contro il collasso, e la prova che serve",
+);
+check(
+  read("package.json").includes("e2e/smoke-bacheche.mjs") &&
+    read("src/lib/server/admin-migrations.ts").includes('"bacheche"'),
+  "le bacheche hanno la prova in browser e la migrazione dichiarata",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

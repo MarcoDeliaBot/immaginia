@@ -15,6 +15,7 @@ import feedbackRoute from "./feedback";
 import activity from "./activity";
 import admin from "./admin";
 import blogAdmin from "./blog-admin";
+import boards from "./boards";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -68,6 +69,9 @@ const routes = app
   // Il blog scrivibile dal pannello (30/7): modulo a parte perche' `admin.ts`
   // e' al suo tetto di righe, e perche' parla di articoli, non di sistema.
   .route("/admin/blog", blogAdmin)
+  // Le bacheche personali (30/7). Modulo a parte da `team.ts`: quello parla del
+  // flusso di revisione, questo di bacheche che crei tu.
+  .route("/boards", boards)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)

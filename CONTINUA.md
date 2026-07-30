@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-59). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-60). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,44 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-60: le bacheche che crei tu
+
+**Marco: «bacheche che crei tu, come Trello» e poi «procedi».**
+
+**IL DIFETTO ERA IL MODELLO, non l'aspetto.** La Bacheca vecchia prendeva TUTTI
+i progetti (fino a 200) e li metteva in quattro colonne fisse: con 44 bozze,
+«Bozza» era un muro e le altre tre vuote. Aggiungere trascinamento e copertine
+li' dentro sarebbe stato decorare un muro. Adesso `/board` e' l'elenco delle tue
+bacheche e `/board/[id]` e' una bacheca vera.
+
+**IL FLUSSO DI REVISIONE NON SI E' PERSO**, ed era il rischio: quella vista era
+l'UNICO posto dove si cambia lo stato di un progetto, coi permessi e le mail.
+Sta in `/board/revisione`, prima voce dell'elenco, e non si crea ne' si cancella.
+
+**IL TRASCINAMENTO C'E' DAVVERO.** `@atlaskit/pragmatic-drag-and-drop`, Apache
+2.0 letta nel LICENSE: e' il motore di Trello, Jira e Confluence. I pulsanti
+restano (tastiera e telefono). E il commento che diceva «il drag c'e'» — falso —
+e' stato cancellato.
+
+**DUE DECISIONI DI COSTRUZIONE.** La posizione e' un numero con la virgola: una
+scheda fra due altre prende il valore a meta', UNA riga scritta invece di
+cinquanta. Il limite e' reale — dopo ~50 spostamenti nello stesso punto i numeri
+finiscono e due schede collidono, cioe' ordine casuale — e c'e' una prova che lo
+DIMOSTRA, piu' `serveRinumerare` che lo vede prima. E si sposta subito, si scrive
+dopo: se la scrittura fallisce la scheda torna dov'era e lo si dice.
+
+**LA SCHEDA MOSTRA IL DISEGNO**, con una JOIN e non una chiamata per scheda: su
+cinquanta schede e' una lettura invece di cinquantuno.
+
+**IL TERZO #418 DELLA GIORNATA, FATTO DA ME.** L'anteprima leggeva `?board=` con
+`typeof window !== "undefined"` dentro il render. Stessa famiglia degli altri
+due, trovato dalla prova in un minuto perche' conta gli errori JS.
+
+**Verifica:** check EXIT=0 · unitari 1134/1134 (dieci nuovi) · prova in browser
+verde, coi contatori che vanno 2→1 e 0→1 · migrazione v27 (tre tabelle nuove).
 
 ---
 

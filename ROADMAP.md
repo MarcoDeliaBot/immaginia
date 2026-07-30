@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -82,6 +82,84 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## ✅ RELEASE 2026.07.30-60 — le bacheche che crei tu
+
+**Marco: «bacheche che crei tu, come Trello», e poi «procedi».** La Bacheca che
+aveva definito «estremamente deludente» non esiste più nella forma di prima.
+
+### Il difetto non era l'aspetto, era il modello
+
+La vecchia Bacheca prendeva **tutti** i progetti — fino a duecento — e li metteva
+in quattro colonne fisse. Con 44 bozze, «Bozza» era un muro e le altre tre erano
+vuote: è esattamente la schermata che Marco ha mandato. Aggiungere trascinamento
+e copertine lì dentro sarebbe stato decorare un muro.
+
+Una bacheca Trello funziona perché è **un perimetro che scegli tu**. Adesso è
+così: `/board` è l'elenco delle tue bacheche, `/board/[id]` è una bacheca vera.
+
+### Il flusso di revisione non si è perso, ed era il rischio
+
+Quella vista era l'**unico** posto dove si cambia lo stato di un progetto —
+bozza, lavorazione, revisione, approvato — coi permessi e le mail a chi deve
+muoversi. Cancellarla per fare spazio avrebbe scambiato una funzione con
+un'altra. Sta in `/board/revisione`, ed è la prima voce dell'elenco: una bacheca
+che non si crea e non si cancella, perché non è tua — è del lavoro.
+
+### Il trascinamento, e stavolta c'è davvero
+
+`@atlaskit/pragmatic-drag-and-drop`, **Apache 2.0** — verificata leggendo il file
+LICENSE, non il badge. È il motore che fa girare **Trello, Jira e Confluence**:
+Marco si era offerto di cercare un clone di Trello, e questo è meglio di un
+clone perché è l'originale ed è permesso usarlo.
+
+**I pulsanti restano.** Ogni scheda ha anche «→ In corso»: col trascinamento da
+solo la bacheca è inagibile da tastiera e scomoda dal telefono.
+
+**E il commento che mentiva è stato cancellato.** In testa alla vista vecchia
+c'era scritto «il drag c'è», e il drag non c'era: zero gestori, zero libreria.
+Adesso quella riga dice la verità, e il trascinamento vero sta dove serve.
+
+### Due decisioni di costruzione che vale la pena ricordare
+
+**La posizione è un numero con la virgola.** Una scheda lasciata fra due altre
+prende il valore a metà fra le loro: **una riga scritta**, non cinquanta. Con le
+posizioni intere ogni trascinamento riscriverebbe tutta la colonna sotto.
+
+Ha un limite, e non è teorico: dimezzando, dopo **una cinquantina** di
+spostamenti nello stesso punto i numeri finiscono e due schede collidono — cioè
+un ordine casuale, che è il difetto peggiore perché non somiglia a un guasto.
+`serveRinumerare` lo vede prima, e c'è una prova che **dimostra** che il limite
+esiste invece di dichiararlo.
+
+**Si sposta subito, si scrive dopo.** La scheda si muove quando la lasci; se la
+scrittura fallisce **torna dov'era** e lo si dice. Fingere che sia andata è il
+modo per far perdere lavoro a qualcuno senza che se ne accorga.
+
+### La scheda mostra il disegno
+
+La query di prima selezionava cinque campi e nessuna miniatura, su un prodotto
+di grafica. La copertina arriva con una `JOIN`, non con una chiamata per scheda:
+su una bacheca da cinquanta la differenza è fra **una lettura e cinquantuno** —
+la moltiplicazione che il 26/7 ha esaurito la quota di Neon.
+
+### Il terzo #418 della giornata, fatto da me
+
+L'anteprima di prova leggeva `?board=` con `typeof window !== "undefined"`
+**dentro il render**: il server disegnava l'elenco, il browser la bacheca. Stessa
+famiglia di «2 ore fa» e della data nella scheda «riprendi», e la prova l'ha
+trovato in un minuto perché conta gli errori JS.
+
+### Verifica
+
+`npm run check` **EXIT=0**. Unitari **1134/1134**, dieci nuovi sull'ordinamento —
+compreso quello che dimostra che lo spazio fra due posizioni si esaurisce. Prova
+in browser verde su tutto: si crea una bacheca, la scheda **si sposta davvero**
+(i contatori vanno 2→1 e 0→1, non «il pulsante c'è»), la richiesta parte con la
+posizione calcolata, e il flusso di revisione è ancora lì. Migrazione **v27**:
+tre tabelle nuove, quindi da premere in produzione ma innocua.
+
+---
+
 ## ✅ RELEASE 2026.07.30-59 — l'accesso segue il pagamento (il buco chiuso)
 
 **Marco: «3 giorni di tolleranza e blocco morbido, procedi».** Le due decisioni
@@ -145,7 +223,7 @@ invece del codice, **quarta volta**, e adesso guarda l'`import` a inizio riga.
 
 ---
 
-## ✅ DECISIONE DI MARCO (30/7) — la Bacheca: bacheche che crei tu, come Trello
+## ✅ DECISIONE DI MARCO (30/7) — la Bacheca · ✅ COSTRUITA dalla release 60
 
 **Parole sue: «bacheche che crei tu, come Trello».** Era l'unica decisione che
 bloccava il rifacimento della Bacheca, ed e' presa. Quindi il modello e':

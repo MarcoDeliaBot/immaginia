@@ -59,6 +59,7 @@ export const MIGRATED_TABLES = [
   "project.quality",
   "user.lastSeenAt",
   "brand_kit.multi",
+  "bacheche",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -722,5 +723,66 @@ export const runAdminMigrations = async (): Promise<void> => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "brand_kit_user_idx" ON "brand_kit" ("userId")
+  `);
+  // v27 (30/7): le bacheche. Sta in fondo perche' e' l'ultima arrivata, e
+  // chiama una funzione dichiarata sotto: al momento della chiamata il
+  // modulo e' gia' stato valutato per intero.
+  await v27();
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v27 — LE BACHECHE (30/7, decisione di Marco: «bacheche che crei tu, come Trello»)
+//
+// Tre tabelle NUOVE, quindi la migrazione e' la piu' innocua che ci sia: non
+// tocca una riga di quelle esistenti, e finche' non gira la Bacheca vecchia
+// continua a funzionare com'era.
+//
+// ── PERCHE' LA POSIZIONE E' UN NUMERO CON LA VIRGOLA ──
+// Una scheda spostata fra due altre prende la posizione a META' fra le loro:
+// nessuna delle altre righe va riscritta. Con i numeri interi ogni spostamento
+// vorrebbe dire aggiornare tutte le schede sotto — su una colonna da cinquanta,
+// cinquanta scritture per un trascinamento.
+// ─────────────────────────────────────────────────────────────────────────────
+const v27 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "nome" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now(),
+      "updatedAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_user_idx" ON "board" ("userId")
+  `);
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_column" (
+      "id" text PRIMARY KEY,
+      "boardId" text NOT NULL,
+      "nome" text NOT NULL,
+      "posizione" double precision NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_column_board_idx" ON "board_column" ("boardId")
+  `);
+  // `projectId` puo' essere nullo: una scheda e' o un progetto (e allora ha la
+  // copertina) o un appunto col solo titolo. Marco: «con la possibilita' di
+  // mettere dei nomi».
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "board_card" (
+      "id" text PRIMARY KEY,
+      "boardId" text NOT NULL,
+      "columnId" text NOT NULL,
+      "projectId" text,
+      "titolo" text NOT NULL DEFAULT '',
+      "posizione" double precision NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "board_card_col_idx" ON "board_card" ("columnId", "posizione")
   `);
 };

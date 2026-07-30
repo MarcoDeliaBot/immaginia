@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-59";
+const ROADMAP_VERSION = "2026.07.30-60";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-60
+  "Le bacheche adesso le crei tu: gli dai un nome e ci metti dentro solo i progetti che stai seguendo, con le colonne che servono a te. Le schede si trascinano da una colonna all'altra e mostrano l'anteprima del progetto, non il solo titolo \u2014 prima c'era una bacheca sola con dentro TUTTI i progetti, e con quaranta bozze la prima colonna era un muro",
+  "Il flusso di revisione \u2014 bozza, lavorazione, revisione, approvato \u2014 resta dov'era: lo trovi come prima voce nell'elenco delle bacheche",
   // Release 2026.07.30-59
   "Se l'addebito del tuo abbonamento non riesce te lo diciamo subito, per email e dentro l'app: hai tre giorni per sistemare la carta, e intanto i tuoi progetti restano aperti, modificabili e scaricabili \u2014 si fermano solo le funzioni Pro",
   // Release 2026.07.30-58

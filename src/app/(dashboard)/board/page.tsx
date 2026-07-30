@@ -1,13 +1,15 @@
 import { protectServer } from "@/features/auth/utils";
 
-import { BoardClient } from "./board-client";
+import { BoardsList } from "./boards-list";
 
+// `/board` non e' piu' le quattro colonne fisse con dentro tutti i progetti:
+// e' l'elenco delle bacheche. Il flusso di revisione sta in `/board/revisione`.
 export default async function BoardPage() {
   await protectServer();
 
   return (
     <div className="mx-auto flex max-w-screen-xl flex-col pb-10">
-      <BoardClient />
+      <BoardsList />
     </div>
   );
 }

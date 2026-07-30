@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-60",
+    date: "2026-07-30",
+    title: "Le bacheche adesso le crei tu",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "La Bacheca non e' piu' una sola con tutti i tuoi progetti dentro: adesso crei le bacheche che vuoi, gli dai un nome, e ci metti dentro solo quello che stai seguendo. Le colonne le decidi tu, le schede si trascinano da una all'altra, e ogni scheda mostra l'anteprima del progetto invece del solo titolo.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il flusso di revisione — bozza, lavorazione, revisione, approvato — resta dov'era e lo trovi come prima voce nell'elenco delle bacheche.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-59",
     date: "2026-07-30",
     title: "Se un pagamento non riesce, te lo diciamo",
