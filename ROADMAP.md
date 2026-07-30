@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -81,6 +81,86 @@ contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
+
+---
+
+## ✅ RELEASE 2026.07.30-67 — il giro dei premi si chiude, e il prezzo esiste
+
+**Marco: «fai i punti 1, 2, 3 e 7».**
+
+### 1 · Il premio matura al pagamento
+
+Il webhook di Stripe, su `checkout.session.completed`, segna che chi ha usato un
+codice invito **ha pagato**. È l'unico momento che non si può simulare creando
+account, ed è l'intera differenza fra un programma che funziona e una stampante
+di abbonamenti gratis.
+
+Sta in un `try` suo: se la tabella dei premi non esistesse, il pagamento deve
+registrarsi lo stesso. **Perdere un abbonamento per un premio è il baratto
+sbagliato.**
+
+### 2 · Le segnalazioni si accettano dal pannello
+
+La scala (2 accettate → 3 mesi, 5 → 12) contava le segnalazioni **accettate**, e
+non c'era nessun posto dove accettarle: quel numero restava zero per tutti, e la
+scala era una promessa che non paga mai — peggio che non averla.
+
+**«Accettata» non è «letta».** Leggere è archiviare; accettare è un giudizio che
+vale dei soldi. Due pulsanti diversi, apposta: tenerli sulla stessa colonna
+avrebbe voluto dire che archiviare un messaggio regala un abbonamento.
+
+### 3 · Il codice invito sopravvive all'iscrizione
+
+Chi arriva da `/sign-up?invito=ABCDEFG` **non ha ancora un account**: non c'è
+nessuno a cui attribuire il codice. Fra il clic e l'esistenza di un utente
+passano un'iscrizione, magari un giro su Google e una conferma via email — e
+senza un posto dove tenerlo, il codice si perde. Il programma funzionava solo
+per chi si iscriveva nello stesso istante, cioè quasi nessuno.
+
+Adesso si ricorda per **trenta giorni**: oltre, un clic non è più un invito, è
+un residuo. Si usa da solo appena c'è una sessione, **senza chiedere niente**:
+chi ha cliccato ha già scelto, e una finestra di conferma è il passo dove ci si
+ferma. E si prova **una volta sola** — un rifiuto non cambia idea.
+
+### 7 · Il prezzo, che non era scritto da nessuna parte
+
+Fino a oggi il prezzo di Immaginia viveva **solo dentro il checkout di Stripe**:
+chi arrivava sul sito non poteva saperlo senza cominciare a pagare, che è il
+modo più efficace di non vendere niente.
+
+C'è `/prezzi`: **7,90 € al mese, 79 € all'anno** (due mesi in regalo), con la
+promozione **5,90 € per i primi 500 e poi 7,90**, scritta con la sua fine. Senza
+una fine dichiarata il prezzo di lancio *diventa* il prezzo, e alzarlo dopo
+sembra un rincaro; con la fine scritta, chi entra a 5,90 sa di aver preso
+qualcosa — e lo tiene per sempre.
+
+Il confronto usa il **listino italiano** di Canva (110 € l'anno): siamo il 28% in
+meno. E la pagina dice anche **cosa resta gratis**, che è la differenza vera —
+sfondo, ridimensiona e Brand Kit da loro sono a pagamento. Una pagina che elenca
+solo il Pro fa pensare che senza non si faccia niente, e chi lo pensa non prova.
+
+Nella **sitemap nello stesso rilascio**: il 27/7 lo Studio Video è rimasto fuori
+dai motori per giorni perché l'audit SEO legge quell'elenco.
+
+### Le due estrazioni che il budget ha imposto
+
+Aggiungere «accetta» portava `admin.ts` a 1225 righe contro un tetto di 1191, e
+`admin/page.tsx` a 942 contro 918. La regola del progetto è che **una funzione
+nuova non alza il limite: paga il suo posto.** L'SQL dei feedback è uscito in
+`lib/server/admin-feedback.ts`, i due gesti in `admin/use-feedback-actions.ts`, e
+i tetti sono **scesi** con la misura — 1190 e 911.
+
+### Una correzione mia, trovata da una prova
+
+Avevo scritto nel test che l'annuale regala **un** mese. Sono **due**: 7,90 × 12
+fa 94,80, meno 79 fa 15,80, cioè due mesi esatti. Il codice era giusto, il mio
+conto no — ed è una notizia migliore di quella che avevo scritto.
+
+### Prove
+
+23 unitarie nuove, 10 in browser che verificano i numeri **decisi** (non «un
+prezzo qualsiasi») e che il codice sopravviva davvero al giro sign-up →
+dashboard.
 
 ## ✅ RELEASE 2026.07.30-66 — calendario, «Pubblicato», filtri e premi
 

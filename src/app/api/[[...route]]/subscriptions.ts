@@ -170,6 +170,20 @@ const app = new Hono()
             createdAt: new Date(),
             updatedAt: new Date(),
           });
+
+        // ── IL PREMIO MATURA QUI (30/7, punto 1) ──
+        // E' l'unico momento che non si puo' simulare creando account: chi ha
+        // usato un codice invito diventa premiante quando PAGA, non quando si
+        // iscrive. Premiare le iscrizioni sarebbe un invito a creare account
+        // finti; un abbonamento finto costa piu' del premio.
+        //
+        // In un `try` suo: se la tabella dei premi non esiste ancora (v31 non
+        // eseguita), il pagamento deve registrarsi lo stesso. Perdere un
+        // abbonamento per un premio e' il baratto sbagliato.
+        try {
+          const { segnaPagato } = await import("@/lib/server/premi");
+          await segnaPagato(session.metadata.userId);
+        } catch {}
       }
 
       // BUG CORRETTO (16/7): filtrava su subscriptions.id (chiave primaria

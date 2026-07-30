@@ -131,13 +131,13 @@ check(
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_191,
+  1_190,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
 // del repository e non aveva ancora un tetto. Tipi, grafici e lista progetti
 // ora vivono a parte; questa soglia impedisce che ci rientrino.
-// 918 dal 30/7 (−144). Due movimenti nello stesso giro, e il netto conta piu'
+// 911 dal 30/7 (−144). Due movimenti nello stesso giro, e il netto conta piu'
 // dei due numeri: sono uscite 164 righe (le tre sezioni-elenco, in
 // `admin-lists.tsx`) e ne sono entrate 19 fra la barra laterale e le condizioni
 // che mostrano un'area per volta. La barra NON ci sarebbe stata senza
@@ -153,7 +153,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  918,
+  911,
   " righe",
 )
 

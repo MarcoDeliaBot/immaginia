@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 
 import { AdminBlogEditor } from "./admin-blog-editor";
+import { useFeedbackActions } from "./use-feedback-actions";
 import { AdminSidebar, useAreaAdmin } from "./admin-sidebar";
 import {
   AdminActivityList,
@@ -264,24 +265,12 @@ const AdminPage = () => {
   );
 
   // ── FEEDBACK LETTI (22/7): toggle ottimistico con ripristino in errore ──
-  const toggleFeedbackRead = useCallback(
-    async (id: string, on: boolean) => {
-      const stamp = on ? new Date().toISOString() : null;
-      setRows((rs) => rs.map((r) => (r.id === id ? { ...r, readAt: stamp } : r)));
-      try {
-        const r = await fetch(
-          `/api/admin/feedback/${encodeURIComponent(id)}/read?on=${on ? 1 : 0}`,
-          { method: "POST", headers: adminHeaders(key) },
-        );
-        if (!r.ok) throw new Error("failed");
-      } catch {
-        setRows((rs) =>
-          rs.map((r) => (r.id === id ? { ...r, readAt: on ? null : new Date().toISOString() } : r)),
-        );
-      }
-    },
-    [key],
-  );
+  // I due gesti sui feedback stanno in `use-feedback-actions`: aggiungendo
+  // «accetta» questo file superava il suo tetto (942 contro 918), e la regola
+  // del progetto e' che una funzione nuova non alza il limite — paga il suo
+  // posto. Estratti insieme perche' condividono lo stesso ripristino
+  // ottimistico: uno solo avrebbe lasciato meta' logica di qua.
+  const { toggleFeedbackRead, toggleFeedbackAccetta } = useFeedbackActions(key, setRows);
 
   // ── CREA UTENTE: replica il sign-up ma lato admin (bcrypt lato server) ──
   const createUser = useCallback(async () => {
@@ -905,7 +894,11 @@ const AdminPage = () => {
         )}
 
         {mostra("persone") && (
-          <AdminFeedbackList rows={rows} toggleFeedbackRead={toggleFeedbackRead} />
+          <AdminFeedbackList
+            rows={rows}
+            toggleFeedbackRead={toggleFeedbackRead}
+            toggleFeedbackAccetta={toggleFeedbackAccetta}
+          />
         )}
 
         {mostra("numeri") && <AdminActivityList acts={acts} />}

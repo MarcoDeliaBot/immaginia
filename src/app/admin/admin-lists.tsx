@@ -103,9 +103,11 @@ export const AdminReportsSection = ({
 export const AdminFeedbackList = ({
   rows,
   toggleFeedbackRead,
+  toggleFeedbackAccetta,
 }: {
   rows: FeedbackRow[];
   toggleFeedbackRead: (id: string, letto: boolean) => void | Promise<void>;
+  toggleFeedbackAccetta: (id: string, accettata: boolean) => void | Promise<void>;
 }) => (
   <>
 
@@ -136,6 +138,7 @@ export const AdminFeedbackList = ({
                   key={r.id}
                   data-testid="feedback-item"
                   data-read={r.readAt ? "true" : "false"}
+                  data-accettato={r.accettato ? "1" : "0"}
                   className={
                     r.readAt
                       ? "rounded-xl border bg-white p-4 opacity-70"
@@ -152,11 +155,29 @@ export const AdminFeedbackList = ({
                     {r.email && <span className="font-medium text-slate-700">{r.email}</span>}
                     {r.userId && <span>utente {r.userId.slice(0, 8)}…</span>}
                     {r.page && <span>da {r.page}</span>}
+                    {/* ── ACCETTA (30/7) ──
+                        Non e' «letto»: leggere e' archiviare, accettare e' un
+                        giudizio che vale dei soldi — 2 accettate valgono 3 mesi
+                        di Pro, 5 ne valgono 12. Due pulsanti diversi, apposta. */}
+                    <button
+                      type="button"
+                      data-testid="feedback-toggle-accetta"
+                      onClick={() => void toggleFeedbackAccetta(r.id, !r.accettato)}
+                      className={
+                        r.accettato
+                          ? "ml-auto h-7 px-2.5 rounded-lg border border-emerald-500 bg-emerald-50 text-[12px] font-semibold text-emerald-700 transition inline-flex items-center gap-1"
+                          : "ml-auto h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-emerald-500 transition inline-flex items-center gap-1"
+                      }
+                      title="Vale per la scala dei beta tester: 2 accettate = 3 mesi, 5 = 12 mesi"
+                    >
+                      <Check className="size-3.5" />
+                      {r.accettato ? "Accettata" : "Accetta"}
+                    </button>
                     <button
                       type="button"
                       data-testid="feedback-toggle-read"
                       onClick={() => void toggleFeedbackRead(r.id, !r.readAt)}
-                      className="ml-auto h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-primary/50 transition inline-flex items-center gap-1"
+                      className="h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-primary/50 transition inline-flex items-center gap-1"
                     >
                       {r.readAt ? (
                         <>

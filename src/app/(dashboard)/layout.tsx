@@ -1,3 +1,4 @@
+import { RicordaInvito } from "@/features/premi/ricorda-invito";
 import { DashboardHeader } from "./dashboard-header";
 import { DashboardSearchProvider } from "./dashboard-search";
 import { Sidebar } from "./sidebar";
@@ -28,6 +29,11 @@ interface DashboardLayoutProps {
 const DashboardLayout = ({ children }: DashboardLayoutProps) => {
   return (
     <DashboardSearchProvider>
+      {/* Qui la sessione c'e': se un codice era stato ricordato prima
+          dell'iscrizione, adesso si usa — senza chiedere niente a nessuno.
+          Chi arriva da un link di invito ha gia' fatto la sua scelta
+          cliccando, e una finestra di conferma e' il passo dove ci si ferma. */}
+      <RicordaInvito loggato />
       <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted">
         <DashboardHeader />
         <div className="flex min-h-0 flex-1">

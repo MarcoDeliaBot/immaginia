@@ -1967,6 +1967,55 @@ check(
   "il tetto dei mesi da inviti si applica, e una prova lo verifica",
 );
 
+// ── Release 67 (30/7) — premi chiusi, e il prezzo ──────────────────────────
+// IL PREZZO STA IN UN POSTO SOLO. Scritto in tre punti diventa tre prezzi
+// diversi al primo cambio, e il terzo lo si scopre da un cliente arrabbiato.
+const prezzi = read("src/features/prezzi/prezzi.ts");
+const paginaPrezzi = read("src/app/(marketing)/prezzi/page.tsx");
+check(
+  /export const PREZZO_MESE = 7\.9;/.test(prezzi) &&
+    /export const PREZZO_ANNO = 79;/.test(prezzi) &&
+    !/7,90|5,90/.test(paginaPrezzi.replace(/^\s*\/\/.*$/gm, "")),
+  "il prezzo si scrive una volta sola: la pagina lo legge, non lo ricopia",
+);
+// LA PROMOZIONE HA UNA FINE. Senza, il prezzo di lancio diventa il prezzo.
+check(
+  /export const POSTI_PROMO = 500;/.test(prezzi) &&
+    /rimasti > 0 \? PREZZO_PROMO : PREZZO_MESE/.test(prezzi) &&
+    read("tests/prezzi-invito.test.ts").includes("LA PROMOZIONE FINISCE DAVVERO"),
+  "la promozione ha un numero di posti e finisce davvero",
+);
+// La pagina pubblica NUOVA sta nella sitemap: il 27/7 lo Studio Video e'
+// rimasto fuori dai motori per giorni perche' l'audit legge quell'elenco.
+check(
+  read("src/app/sitemap.ts").includes("/prezzi"),
+  "la pagina dei prezzi e' nella sitemap",
+);
+// IL PREMIO MATURA AL PAGAMENTO, non all'iscrizione.
+check(
+  /segnaPagato\(session\.metadata\.userId\)/.test(
+    read("src/app/api/[[...route]]/subscriptions.ts"),
+  ),
+  "il webhook di Stripe segna il premio solo su un pagamento vero",
+);
+// «ACCETTATA» NON E' «LETTA»: sono due colonne e due gesti. Fonderli vorrebbe
+// dire che archiviare un messaggio regala tre mesi di Pro.
+const datiFeedback = read("src/lib/server/admin-feedback.ts");
+check(
+  /export const segnaAccettata/.test(datiFeedback) &&
+    /export const segnaLetto/.test(datiFeedback) &&
+    read("src/app/admin/admin-lists.tsx").includes('data-testid="feedback-toggle-accetta"'),
+  "accettare e leggere una segnalazione restano due gesti distinti",
+);
+// IL CODICE INVITO SCADE: uno trovato sei mesi dopo non e' un invito.
+const invito = read("src/features/premi/invito-ricordato.ts");
+check(
+  /VALIDITA_INVITO_MS = 30 \* 24 \* 60 \* 60 \* 1000/.test(invito) &&
+    read("tests/prezzi-invito.test.ts").includes("NON E' UN INVITO: E' UN RESIDUO") &&
+    read("package.json").includes("e2e/smoke-prezzi-invito.mjs"),
+  "il codice invito ricordato scade, e ha la sua prova in browser",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

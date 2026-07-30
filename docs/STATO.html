@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-66</title>
+  <title>Immaginia · Stato 2026.07.30-67</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,11 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-66 · aggiornata 30 luglio 2026</p>
-    <h1>Calendario, filtri, e i premi per chi ci porta qualcuno</h1>
+    <p class="meta">ROADMAP 2026.07.30-67 · aggiornata 30 luglio 2026</p>
+    <h1>Il giro dei premi si chiude, e il prezzo finalmente esiste</h1>
     <p class="lead">Tre voci chiuse — e una <b>correzione mia</b> prima di tutto: avevo scritto che alle presentazioni AI &#171;mancano le diapositive impaginate&#187;. <b>Non era vero</b>, le impagina dal 17 luglio. Ho riletto il codice invece di fidarmi della mia nota, e quello che mancava e&apos; piu&apos; preciso: il deck nasceva con una tavolozza <b>inventata dall&apos;AI</b>, e chi ha un Brand Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i <b>sottotitoli automatici non sono da fare</b>, ci sono dal 26 luglio.</p>
 
-  <h2>Ultima consegna &mdash; calendario, «Pubblicato», filtri e premi</h2>
+  <h2>Ultima consegna &mdash; premi chiusi, e il prezzo</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">67 &middot; PUNTO 7</span><h3>Il prezzo non era scritto da nessuna parte</h3><p>Viveva <b>solo dentro il checkout di Stripe</b>: chi arrivava sul sito non poteva saperlo senza cominciare a pagare, che &egrave; il modo pi&ugrave; efficace di non vendere niente. Adesso c'&egrave; <code>/prezzi</code>: 7,90 al mese, 79 all'anno.</p></article>
+    <article class="card ok"><span class="tag ok">67 &middot; LA PROMOZIONE HA UNA FINE</span><h3>5,90 per i primi 500, poi 7,90</h3><p>Senza una fine dichiarata il prezzo di lancio <b>diventa</b> il prezzo, e alzarlo dopo sembra un rincaro. Con la fine scritta, chi entra a 5,90 sa di aver preso qualcosa &mdash; e lo tiene per sempre, che &egrave; ci&ograve; che rende sensato entrare subito invece che &#171;pi&ugrave; avanti&#187;.</p></article>
+    <article class="card key"><span class="tag key">67 &middot; E COSA RESTA GRATIS</span><h3>La differenza vera da Canva</h3><p>Sfondo, ridimensiona e Brand Kit da loro sono a pagamento. Una pagina che elenca <b>solo</b> il Pro fa pensare che senza non si faccia niente &mdash; e chi lo pensa non prova nemmeno. Confronto col listino <b>italiano</b>: 79 contro 110, il 28% in meno.</p></article>
+    <article class="card ok"><span class="tag ok">67 &middot; PUNTO 1</span><h3>Il premio matura al pagamento</h3><p>&Egrave; l'unico momento che non si pu&ograve; simulare creando account. Sta in un <code>try</code> suo: se la tabella dei premi non esistesse, il pagamento deve registrarsi lo stesso &mdash; <b>perdere un abbonamento per un premio &egrave; il baratto sbagliato</b>.</p></article>
+    <article class="card ok"><span class="tag ok">67 &middot; PUNTO 3</span><h3>Il codice invito sopravvive all'iscrizione</h3><p>Chi arriva da un link <b>non ha ancora un account</b>: fra il clic e l'esistenza di un utente passano un'iscrizione, un giro su Google e una conferma via email. Prima il programma funzionava solo per chi si iscriveva nello stesso istante, cio&egrave; quasi nessuno. Adesso si ricorda trenta giorni &mdash; oltre non &egrave; pi&ugrave; un invito, &egrave; un residuo.</p></article>
+    <article class="card warn"><span class="tag warn">67 &middot; DUE ESTRAZIONI</span><h3>Una funzione nuova non alza il limite: paga il suo posto</h3><p>&#171;Accetta&#187; portava <code>admin.ts</code> a 1225 righe contro un tetto di 1191. L'SQL dei feedback &egrave; uscito in un modulo suo, i due gesti in un altro, e i tetti sono <b>scesi</b> con la misura &mdash; 1190 e 911.</p></article>
+    <article class="card warn"><span class="tag warn">67 &middot; UNA CORREZIONE MIA</span><h3>L'annuale regala <b>due</b> mesi, non uno</h3><p>L'avevo scritto io nel test: 7,90 &times; 12 fa 94,80, meno 79 fa 15,80 &mdash; due mesi esatti. Il codice era giusto, il mio conto no. &Egrave; anche una notizia migliore di quella che avevo scritto.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; calendario, &#171;Pubblicato&#187;, filtri e premi</h2>
   <div class="grid">
     <article class="card ok"><span class="tag ok">66 &middot; PUNTO 1</span><h3>Le scadenze nel calendario, senza dare accesso a nessuno</h3><p>Un file <code>.ics</code> e non un'integrazione: collegarsi a Google vorrebbe dire OAuth e i <b>permessi di scrittura sul calendario di qualcun altro</b>, per una funzione che serve a ricordarsi una data.</p></article>
     <article class="card warn"><span class="tag warn">66 &middot; TRE TRAPPOLE</span><h3>Il formato si sbaglia in silenzio</h3><p>Righe oltre <b>75 ottetti</b> da spezzare (&#171;&agrave;&#187; ne occupa due: un file italiano sfora sembrando corto), virgole da proteggere, a capo che diventano <code>\n</code>. Nessuna d&agrave; errore: danno un calendario che &#171;non si importa&#187;. E <code>DTEND</code> &egrave; <b>esclusiva</b>, o l'evento dura zero.</p></article>

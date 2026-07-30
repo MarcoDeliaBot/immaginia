@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { SignUpCard } from "@/features/auth/components/sign-up-card";
+import { RicordaInvito } from "@/features/premi/ricorda-invito";
 
 import { auth } from "@/auth";
 
@@ -32,7 +33,14 @@ const SignUpPage = async () => {
     redirect("/");
   }
 
-  return <SignUpCard />;
+  return (
+    <>
+      {/* Ricorda `?invito=CODICE`: qui non esiste ancora un account a cui
+          attribuirlo, e fra il clic e l'iscrizione si perderebbe. */}
+      <RicordaInvito loggato={false} />
+      <SignUpCard />
+    </>
+  );
 };
 
 export default SignUpPage;

@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-66). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-67). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,47 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-67: il giro dei premi si chiude, e il prezzo esiste
+
+**Marco: «fai i punti 1, 2, 3 e 7».**
+
+**1 · IL PREMIO MATURA AL PAGAMENTO.** Il webhook Stripe segna «ha pagato» su
+`checkout.session.completed`: e' l'unico momento che non si puo' simulare
+creando account. In un `try` suo — perdere un abbonamento per un premio e' il
+baratto sbagliato.
+
+**2 · LE SEGNALAZIONI SI ACCETTANO.** La scala contava le ACCETTATE e non c'era
+nessun posto dove accettarle: quel numero restava zero per tutti. «Accettata»
+non e' «letta»: leggere e' archiviare, accettare e' un giudizio che vale dei
+soldi. Due pulsanti diversi, apposta.
+
+**3 · IL CODICE INVITO SOPRAVVIVE.** Chi arriva da `?invito=` non ha ancora un
+account: fra il clic e l'esistenza di un utente passano iscrizione, giro su
+Google e conferma via email. Si ricorda 30 giorni (oltre e' un residuo), si usa
+da solo appena c'e' una sessione, e si prova UNA VOLTA SOLA — un rifiuto non
+cambia idea.
+
+**7 · IL PREZZO ESISTE.** Viveva solo dentro il checkout di Stripe: chi arrivava
+sul sito non poteva saperlo senza cominciare a pagare. `/prezzi`: 7,90 al mese,
+79 all'anno (DUE mesi in regalo), promozione 5,90 per i primi 500 CON LA SUA
+FINE — senza, il prezzo di lancio diventa il prezzo e alzarlo sembra un rincaro.
+Confronto col listino ITALIANO di Canva (110). E si dice cosa resta GRATIS: una
+pagina che elenca solo il Pro fa pensare che senza non si faccia niente. Nella
+sitemap nello stesso rilascio (gotcha del 27/7).
+
+**DUE ESTRAZIONI IMPOSTE DAL BUDGET:** `admin.ts` 1225→ tetto 1191 e `page.tsx`
+942→918. Una funzione nuova non alza il limite, paga il suo posto: SQL dei
+feedback in `lib/server/admin-feedback.ts`, i due gesti in
+`admin/use-feedback-actions.ts`, tetti SCESI a 1190 e 911.
+
+**CORREZIONE MIA:** avevo scritto nel test che l'annuale regala UN mese. Sono
+DUE (94,80 − 79 = 15,80). Il codice era giusto, il mio conto no.
+
+PROVE: 23 unitarie nuove, 10 in browser sui numeri DECISI e sul giro sign-up →
+dashboard.
 
 ---
 

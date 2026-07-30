@@ -21,6 +21,7 @@ export const SiteHeader = () => (
       </Link>
       <nav>
         <Link href="/modelli">Modelli</Link>
+        <Link href="/prezzi">Prezzi</Link>
         <Link href="/gallery">Community</Link>
         <Link href="/demo">Editor</Link>
       </nav>
@@ -43,6 +44,7 @@ export const SiteFooter = () => (
         </Link>
         <nav className="row" style={{ flexWrap: "wrap", gap: 24, fontSize: 14 }}>
           <Link href="/modelli">Modelli</Link>
+          <Link href="/prezzi">Prezzi</Link>
           <Link href="/gallery">Community</Link>
           <Link href="/demo">Editor</Link>
           <Link href="/privacy">Privacy</Link>

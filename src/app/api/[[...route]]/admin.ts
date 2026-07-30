@@ -23,6 +23,11 @@ import bcrypt from "bcryptjs";
 
 import { db } from "@/db/drizzle";
 import {
+  leggiFeedback,
+  segnaAccettata,
+  segnaLetto,
+} from "@/lib/server/admin-feedback";
+import {
   activityLog,
   feedback,
   productEvents,
@@ -74,20 +79,6 @@ import {
 
 // Identità dalla cache del middleware (catturata a body intatto). Il
 // fallback diretto resta per sicurezza, ma senza mai propagare l'eccezione.
-// Colonna "readAt" dei feedback (letti/da leggere) — assicurata LAZY perché
-// la /migrate richiede la chiave, che in produzione può non essere
-// configurata. Idempotente, una volta per processo.
-let feedbackReadReady = false;
-const ensureFeedbackRead = async () => {
-  if (feedbackReadReady) return;
-  try {
-    await db.execute(
-      sql`ALTER TABLE "feedback" ADD COLUMN IF NOT EXISTS "readAt" timestamp`,
-    );
-    feedbackReadReady = true;
-  } catch {}
-};
-
 // ruolo dell'utente in sessione (null se non loggato / colonna assente)
 const app = new Hono<{ Variables: AdminVariables }>()
   // ── IDENTITÀ CATTURATA SUBITO, a body ancora intatto (fix 22/7).
@@ -449,16 +440,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/feedback", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
-      await ensureFeedbackRead();
-      const r: any = await db.execute(sql`
-        SELECT "id", "userId", "email", "message", "page",
-               to_char("createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
-               to_char("readAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "readAt"
-        FROM "feedback" ORDER BY "createdAt" DESC LIMIT 200
-      `);
-      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as unknown[] });
+      return c.json({ ok: true, data: await leggiFeedback() });
     } catch {
-      // fallback pre-migrazione: stessa risposta di prima, senza readAt
+      // fallback pre-migrazione: stessa risposta di prima, senza le colonne
       try {
         const data = await db
           .select()
@@ -482,16 +466,31 @@ const app = new Hono<{ Variables: AdminVariables }>()
       const { id } = c.req.valid("param");
       const on = c.req.query("on") !== "0";
       try {
-        await ensureFeedbackRead();
-        const r: any = await db.execute(
-          on
-            ? sql`UPDATE "feedback" SET "readAt" = now() WHERE "id" = ${id} RETURNING "id"`
-            : sql`UPDATE "feedback" SET "readAt" = NULL WHERE "id" = ${id} RETURNING "id"`,
-        );
-        if (!((r?.rows ?? r ?? []) as unknown[]).length) {
-          return c.json({ error: "not-found" }, 404);
-        }
+        if (!(await segnaLetto(id, on))) return c.json({ error: "not-found" }, 404);
         return c.json({ ok: true, id, read: on });
+      } catch (e) {
+        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      }
+    },
+  )
+  // ── ACCETTARE UNA SEGNALAZIONE (30/7, punto 2) ────────────────────────────
+  // La scala dei beta tester (2 accettate → 3 mesi, 5 → 12) conta le
+  // segnalazioni ACCETTATE, non quelle mandate. Senza un posto dove accettarle,
+  // quel numero resta zero per tutti e la scala e' una promessa che non paga
+  // mai — cioe' peggio che non averla.
+  //
+  // «Accettata» non e' «letta»: leggere e' un gesto di archiviazione, accettare
+  // e' un giudizio che vale dei soldi. Due pulsanti diversi, apposta.
+  .post(
+    "/feedback/:id/accetta",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const on = c.req.query("on") !== "0";
+      try {
+        if (!(await segnaAccettata(id, on))) return c.json({ error: "not-found" }, 404);
+        return c.json({ ok: true, id, accettato: on });
       } catch (e) {
         return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
       }

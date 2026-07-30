@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import {
+  CANVA_BUSINESS_ANNO,
+  CANVA_PRO_ANNO,
+  COSA_C_E_NEL_PRO,
+  COSA_RESTA_GRATIS,
+  POSTI_PROMO,
+  PREZZO_ANNO,
+  PREZZO_MESE,
+  PREZZO_PROMO,
+  euro,
+  mesiRegalati,
+  scontoSuCanva,
+} from "@/features/prezzi/prezzi";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// QUANTO COSTA (30/7 — punto 7).
+//
+// Fino a oggi il prezzo non era scritto da nessuna parte: viveva dentro il
+// checkout di Stripe. Chi arrivava sul sito non poteva saperlo senza cominciare
+// a pagare, che è il modo più efficace di non vendere niente.
+//
+// ── LA PAGINA DICE ANCHE COSA RESTA GRATIS ──
+// È la cosa che ci distingue davvero da Canva: sfondo, ridimensiona e brand kit
+// da loro sono premium, da noi no. Una pagina che elenca solo il Pro fa pensare
+// che senza non si faccia niente — e chi lo pensa non prova nemmeno.
+//
+// ── STATICA ──
+// Nessuna lettura del database: è una pagina pubblica, e ogni visitatore
+// sarebbe una lettura. Il 26/7 la quota Neon è finita davvero per meno di così.
+// ─────────────────────────────────────────────────────────────────────────────
+export const metadata: Metadata = {
+  title: "Prezzi — Immaginia",
+  description: `Immaginia Pro costa ${euro(PREZZO_MESE)} € al mese o ${PREZZO_ANNO} € all'anno, il ${scontoSuCanva()}% meno di Canva. L'editor, i template e i font restano gratis.`,
+  alternates: { canonical: "https://www.immaginia.com/prezzi" },
+};
+
+const Spunta = () => (
+  <span aria-hidden="true" className="mt-1 shrink-0 text-emerald-600">
+    ✓
+  </span>
+);
+
+export default function PrezziPage() {
+  return (
+    <main className="mx-auto max-w-5xl px-5 py-14" data-testid="pagina-prezzi">
+      <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
+        Quanto costa Immaginia
+      </h1>
+      <p className="mt-3 max-w-2xl text-[17px] leading-7 text-slate-600">
+        L&apos;editor è gratis e resta gratis. Il Pro serve a chi usa l&apos;AI
+        tutti i giorni e lavora in due o più persone.
+      </p>
+
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        {/* ── GRATIS ── */}
+        <section className="rounded-2xl border bg-white p-6" data-testid="piano-gratis">
+          <h2 className="text-[22px] font-bold text-slate-900">Gratis</h2>
+          <p className="mt-1 text-[38px] font-bold leading-none text-slate-900">0 €</p>
+          <p className="mt-2 text-[15px] text-slate-600">Per sempre, senza carta.</p>
+          <ul className="mt-5 space-y-2.5">
+            {COSA_RESTA_GRATIS.map((r) => (
+              <li key={r} className="flex gap-2 text-[15.5px] leading-6 text-slate-700">
+                <Spunta />
+                {r}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/sign-up"
+            className="mt-6 block rounded-xl border px-4 py-3 text-center text-[15.5px] font-semibold text-slate-800 transition hover:border-primary/50"
+          >
+            Comincia gratis
+          </Link>
+        </section>
+
+        {/* ── PRO ── */}
+        <section
+          className="rounded-2xl border-2 border-violet-600 bg-white p-6"
+          data-testid="piano-pro"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-[22px] font-bold text-slate-900">Pro</h2>
+            <span
+              data-testid="prezzi-promo"
+              className="rounded-full bg-violet-100 px-2.5 py-1 text-[13px] font-bold text-violet-800"
+            >
+              {euro(PREZZO_PROMO)} € per i primi {POSTI_PROMO}
+            </span>
+          </div>
+          <p className="mt-1 text-[38px] font-bold leading-none text-slate-900">
+            <span data-testid="prezzi-mese">{euro(PREZZO_MESE)} €</span>
+            <span className="text-[17px] font-medium text-slate-500"> al mese</span>
+          </p>
+          <p className="mt-2 text-[15px] text-slate-600">
+            Oppure <strong data-testid="prezzi-anno">{PREZZO_ANNO} € all&apos;anno</strong>:{" "}
+            {mesiRegalati()} mesi in regalo.
+          </p>
+          {/* La promozione ha una FINE dichiarata: senza, il prezzo di lancio
+              diventa il prezzo, e alzarlo dopo sembra un rincaro. */}
+          <p className="mt-1 text-[14.5px] text-violet-800">
+            Chi entra a {euro(PREZZO_PROMO)} € lo tiene per sempre. Dopo i primi{" "}
+            {POSTI_PROMO} il prezzo è {euro(PREZZO_MESE)} €.
+          </p>
+          <ul className="mt-5 space-y-2.5">
+            {COSA_C_E_NEL_PRO.map((r) => (
+              <li key={r} className="flex gap-2 text-[15.5px] leading-6 text-slate-700">
+                <Spunta />
+                {r}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/sign-up"
+            className="mt-6 block rounded-xl bg-violet-600 px-4 py-3 text-center text-[15.5px] font-semibold text-white transition hover:brightness-110"
+          >
+            Passa a Pro
+          </Link>
+        </section>
+      </div>
+
+      {/* ── IL CONFRONTO, COI NUMERI ITALIANI ── */}
+      <section className="mt-12" data-testid="prezzi-confronto">
+        <h2 className="text-[24px] font-bold text-slate-900">A confronto</h2>
+        <p className="mt-1 text-[15.5px] text-slate-600">
+          Prezzi di listino italiani, all&apos;anno.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[30rem] border-collapse text-[15.5px]">
+            <tbody>
+              <tr className="border-b">
+                <td className="py-3 font-semibold text-slate-900">Immaginia Pro</td>
+                <td className="py-3 text-right font-bold text-violet-700">{PREZZO_ANNO} €</td>
+              </tr>
+              <tr className="border-b">
+                <td className="py-3 text-slate-700">Canva Pro</td>
+                <td className="py-3 text-right text-slate-700">{CANVA_PRO_ANNO} €</td>
+              </tr>
+              <tr>
+                <td className="py-3 text-slate-700">Canva Business</td>
+                <td className="py-3 text-right text-slate-700">{CANVA_BUSINESS_ANNO} €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-[15.5px] leading-6 text-slate-700">
+          Siamo il <strong>{scontoSuCanva()}% in meno</strong> di Canva Pro. E la
+          differenza vera non è il prezzo: rimuovere lo sfondo, ridimensionare un
+          disegno e tenere un Brand Kit da loro sono funzioni a pagamento — da noi
+          l&apos;editor completo è gratis.
+        </p>
+      </section>
+
+      <p className="mt-10 text-[14.5px] text-slate-500">
+        Prezzi IVA inclusa. Si disdice quando vuoi, e i progetti restano tuoi:
+        anche senza Pro puoi aprirli, modificarli e scaricarli.
+      </p>
+    </main>
+  );
+}

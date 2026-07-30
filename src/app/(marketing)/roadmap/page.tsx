@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-66";
+const ROADMAP_VERSION = "2026.07.30-67";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-67
+  "C'\u00e8 finalmente una pagina che dice quanto costa Immaginia: 7,90 \u20ac al mese o 79 \u20ac all'anno, con 5,90 \u20ac per i primi 500 che si abbonano \u2014 e chi entra a quel prezzo lo tiene per sempre",
+  "Il codice invito non si perde pi\u00f9: se arrivi da un link con un codice resta in attesa fino a quando ti iscrivi e ti abboni, anche se ci metti giorni",
+  "Le segnalazioni accettate contano davvero: due valgono 3 mesi di Pro, cinque ne valgono 12",
   // Release 2026.07.30-66
   "Le scadenze delle schede si scaricano come file di calendario: lo apri con Google Calendar, Apple Calendar o Outlook \u2014 le schede gi\u00e0 fatte non entrano",
   "La bacheca si filtra per testo, etichetta, persona, «in scadenza» o «nascondi fatte»: le colonne restano tutte al loro posto e c'\u00e8 sempre scritto quante schede stai nascondendo",

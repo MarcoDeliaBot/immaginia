@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-67",
+    date: "2026-07-30",
+    title: "I prezzi, e il codice invito che non si perde",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' una pagina che dice quanto costa Immaginia: 7,90 euro al mese o 79 all'anno, con 5,90 per i primi 500 che si abbonano. Prima il prezzo si scopriva solo cominciando a pagare.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il codice invito adesso non si perde: se arrivi da un link con un codice, resta in attesa fino a quando ti iscrivi e ti abboni \u2014 anche se ci metti giorni.",
+      },
+      {
+        kind: "nuovo",
+        text: "Le segnalazioni che accettiamo contano davvero: due accettate valgono 3 mesi di Pro, cinque ne valgono 12. Ora c'e' il posto dove segnarle.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-66",
     date: "2026-07-30",
     title: "Calendario, filtri e premi",

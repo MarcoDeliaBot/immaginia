@@ -33,6 +33,8 @@ export interface FeedbackRow {
   createdAt: string;
   // letti/da leggere (22/7) — assente nelle risposte pre-migrazione
   readAt?: string | null;
+  /** «Accettata» vale dei soldi: e' la scala dei beta tester (v31). */
+  accettato?: boolean;
 }
 
 export interface ActivityRow {
