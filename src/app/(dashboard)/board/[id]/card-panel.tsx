@@ -22,7 +22,7 @@
 // schermo: uno stato locale che diverge dal database è peggio di un ritardo.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CalendarDays, Check, MessageSquare, Tag, Trash2, X } from "lucide-react";
+import { CalendarDays, Check, MessageSquare, Send, Tag, Trash2, UserPlus, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -31,8 +31,13 @@ import {
   MAX_COMMENTO,
   MAX_DESCRIZIONE,
   MAX_VOCE,
+  MAX_ASSEGNATI,
   avanzamento,
+  commutaAssegnato,
   commutaEtichetta,
+  iniziali,
+  leggiAssegnati,
+  puoAvvisare,
   etichettaPerId,
   leggiEtichette,
   statoScadenza,
@@ -48,6 +53,17 @@ export interface CartaAperta {
   colore: string | null;
   copertina: string | null;
   projectId: string | null;
+  assegnati: string;
+  avvisatoIl: string | null;
+}
+
+/** Chi puo' essere assegnato: i membri della bacheca, proprietario incluso. */
+export interface MembroScheda {
+  userId: string;
+  nome: string | null;
+  // Puo' mancare: `membriBacheca` legge la colonna `email` dell'utente, e
+  // dichiararla obbligatoria qui sarebbe una bugia sul dato vero.
+  email: string | null;
 }
 
 interface Voce {
@@ -67,6 +83,7 @@ interface Commento {
 interface Props {
   boardId: string;
   carta: CartaAperta;
+  membri: MembroScheda[];
   puoScrivere: boolean;
   onChiudi: () => void;
   /** Chiamata dopo ogni scrittura andata a buon fine: la bacheca si riallinea. */
@@ -75,7 +92,14 @@ interface Props {
 
 const api = (boardId: string, coda: string) => `/api/boards/${boardId}${coda}`;
 
-export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }: Props) => {
+export const CardPanel = ({
+  boardId,
+  carta,
+  membri,
+  puoScrivere,
+  onChiudi,
+  onCambiato,
+}: Props) => {
   const cartaId = carta.id;
   const [titolo, setTitolo] = useState(carta.titolo);
   const [descrizione, setDescrizione] = useState(carta.descrizione);
@@ -88,6 +112,13 @@ export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }:
   const [nuovaVoce, setNuovaVoce] = useState("");
   const [nuovoCommento, setNuovoCommento] = useState("");
   const [apreEtichette, setApreEtichette] = useState(false);
+  const [apreMembri, setApreMembri] = useState(false);
+  const [assegnati, setAssegnati] = useState<string[]>(
+    leggiAssegnati(carta.assegnati, membri.map((m) => m.userId)),
+  );
+  const [avvisatoIl, setAvvisatoIl] = useState(carta.avvisatoIl);
+  const [esitoAvviso, setEsitoAvviso] = useState<string | null>(null);
+  const [mandando, setMandando] = useState(false);
   // L'orologio non si legge durante il disegno: sul server non esiste, e una
   // data calcolata mentre React rende e' il difetto #418. Si accende dopo.
   const [adesso, setAdesso] = useState<number | null>(null);
@@ -181,6 +212,36 @@ export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }:
       await fetch(api(boardId, `/carte/${carta.id}/voci/${voce.id}`), { method: "DELETE" });
     } catch {}
     onCambiato();
+  };
+
+  /** Manda l'avviso a chi e' assegnato. */
+  const avvisa = async () => {
+    if (mandando || !puoScrivere) return;
+    setMandando(true);
+    setEsitoAvviso(null);
+    try {
+      const r = await fetch(api(boardId, `/carte/${carta.id}/avvisa`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nota: descrizione.slice(0, 300) }),
+      });
+      const corpo = await r.json().catch(() => null);
+      if (r.ok) {
+        setAvvisatoIl(new Date().toISOString());
+        setEsitoAvviso(`Avviso mandato a ${corpo?.mandate ?? 1}`);
+      } else if (corpo?.error === "gia-avvisato") {
+        // Si dice PERCHE' non e' partita: «non ha funzionato» farebbe premere
+        // di nuovo, che e' esattamente cio' che il limite serve a evitare.
+        setEsitoAvviso("Avviso gia' mandato da poco: riprova fra un'ora");
+      } else if (corpo?.error === "nessun-assegnato") {
+        setEsitoAvviso("Prima scegli chi se ne occupa");
+      } else {
+        setEsitoAvviso("La mail non e' partita");
+      }
+    } catch {
+      setEsitoAvviso("La mail non e' partita");
+    }
+    setMandando(false);
   };
 
   const commenta = async () => {
@@ -453,6 +514,91 @@ export const CardPanel = ({ boardId, carta, puoScrivere, onChiudi, onCambiato }:
                     );
                   })}
                 </div>
+              )}
+            </div>
+
+            {/* ── CHI SE NE OCCUPA (v30) ── */}
+            <div>
+              <button
+                type="button"
+                data-testid="scheda-membri"
+                disabled={!puoScrivere || membri.length === 0}
+                onClick={() => setApreMembri((v) => !v)}
+                className="flex w-full items-center gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              >
+                <UserPlus className="size-4" /> Chi se ne occupa
+              </button>
+              {apreMembri && (
+                <div className="mt-2 space-y-1 rounded-lg border p-2">
+                  {membri.map((m) => {
+                    const attivo = assegnati.includes(m.userId);
+                    return (
+                      <button
+                        key={m.userId}
+                        type="button"
+                        data-testid={`scheda-membro-scegli-${m.userId}`}
+                        aria-pressed={attivo}
+                        onClick={() => {
+                          const next = commutaAssegnato(assegnati, m.userId);
+                          // Se il massimo e' raggiunto la lista non cambia: si
+                          // dice, invece di non far succedere niente.
+                          if (next === assegnati) {
+                            setEsitoAvviso(`Al massimo ${MAX_ASSEGNATI} persone`);
+                            return;
+                          }
+                          setAssegnati(next);
+                          void salva({ assegnati: next });
+                        }}
+                        className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-[14px] hover:bg-slate-50"
+                      >
+                        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-violet-600 text-[11px] font-bold text-white">
+                          {iniziali(m.nome ?? "", m.email ?? "")}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate font-medium text-slate-700">
+                          {m.nome || m.email || "Senza nome"}
+                        </span>
+                        {attivo && <Check className="size-4 text-emerald-600" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {assegnati.length > 0 && (
+                <>
+                  <div className="mt-2 flex flex-wrap gap-1" data-testid="scheda-assegnati">
+                    {assegnati.map((idp) => {
+                      const m = membri.find((x) => x.userId === idp);
+                      if (!m) return null;
+                      return (
+                        <span
+                          key={idp}
+                          data-testid={`scheda-assegnato-${idp}`}
+                          title={m.nome || m.email || "Senza nome"}
+                          className="grid size-7 place-items-center rounded-full bg-violet-600 text-[11.5px] font-bold text-white"
+                        >
+                          {iniziali(m.nome ?? "", m.email ?? "")}
+                        </span>
+                      );
+                    })}
+                  </div>
+                  {puoScrivere && (
+                    <button
+                      type="button"
+                      data-testid="scheda-avvisa"
+                      disabled={mandando || !puoAvvisare(assegnati, avvisatoIl ? new Date(avvisatoIl) : null, adesso ?? 0)}
+                      onClick={() => void avvisa()}
+                      className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-[14px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+                    >
+                      <Send className="size-4" />
+                      {mandando ? "Mando…" : "Avvisa per email"}
+                    </button>
+                  )}
+                </>
+              )}
+              {esitoAvviso && (
+                <p data-testid="scheda-avviso-esito" className="mt-1.5 text-[13px] text-slate-600">
+                  {esitoAvviso}
+                </p>
               )}
             </div>
 

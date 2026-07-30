@@ -103,27 +103,6 @@ export const BoardsList = () => {
         </p>
       </div>
 
-      {/* ── LA BACHECA CHE NON SI CREA ──
-          Sta in cima e ha un aspetto diverso apposta: non è una delle tue, è il
-          flusso di revisione del lavoro condiviso. */}
-      <Link
-        href="/board/revisione"
-        data-testid="board-revisione"
-        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 transition hover:bg-violet-100"
-      >
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
-          <Workflow className="size-5" />
-        </span>
-        <span className="min-w-0">
-          <span className="block text-[16.5px] font-bold text-slate-900">
-            Flusso di revisione
-          </span>
-          <span className="block text-[14.5px] text-slate-600">
-            Bozza, lavorazione, revisione, approvato — con i permessi e gli avvisi
-            a chi deve muoversi. Questa non si crea e non si cancella.
-          </span>
-        </span>
-      </Link>
 
       <div className="flex flex-wrap items-center gap-2">
         <input
@@ -195,6 +174,31 @@ export const BoardsList = () => {
           ))}
         </div>
       )}
+      {/* ── LA BACHECA CHE NON SI CREA (spostata in FONDO il 30/7) ──
+          Stava in cima, in un riquadro viola grande. Marco ha cliccato la cosa
+          più evidente ed è finito nel vecchio flusso a quattro colonne — quello
+          che aveva già chiamato deludente — convinto che fosse «la bacheca».
+          Un riquadro più vistoso di quello che stai cercando È una porta
+          sbagliata, anche se dietro c'è una funzione che serve. Adesso sta
+          sotto le tue, e ha l'aspetto di quello che è: uno strumento a parte. */}
+      <Link
+        href="/board/revisione"
+        data-testid="board-revisione"
+        className="flex items-center gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5 transition hover:bg-violet-100"
+      >
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
+          <Workflow className="size-5" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[16.5px] font-bold text-slate-900">
+            Flusso di revisione
+          </span>
+          <span className="block text-[14.5px] text-slate-600">
+            Bozza, lavorazione, revisione, approvato — con i permessi e gli avvisi
+            a chi deve muoversi. Questa non si crea e non si cancella.
+          </span>
+        </span>
+      </Link>
     </div>
   );
 };

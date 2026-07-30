@@ -19,6 +19,9 @@ import { zValidator } from "@hono/zod-validator";
 import { PASSO } from "@/features/board/board-order";
 import {
   MAX_COMMENTO,
+  leggiAssegnati,
+  puoAvvisare,
+  scriviAssegnati,
   MAX_DESCRIZIONE,
   MAX_VOCE,
   copertinaValida,
@@ -26,7 +29,12 @@ import {
   scriviEtichette,
   testoValido,
 } from "@/features/board/board-card";
+import { sendCardEmail } from "@/lib/send-email";
 import {
+  cartaDaAvvisare,
+  emailAssegnati,
+  membriBacheca,
+  segnaAvvisata,
   aggiornaCarta,
   aggiungiCommento,
   aggiungiVoce,
@@ -292,6 +300,7 @@ const app = new Hono()
         scadenza: z.string().nullable().optional(),
         etichette: z.array(z.string()).optional(),
         colore: z.string().nullable().optional(),
+        assegnati: z.array(z.string()).optional(),
       }),
     ),
     async (c) => {
@@ -314,6 +323,17 @@ const app = new Hono()
           ? { etichette: scriviEtichette(leggiEtichette(b.etichette.join(","))) }
           : {}),
         ...(b.colore !== undefined ? { colore: copertinaValida(b.colore) } : {}),
+        // Gli assegnati passano dal filtro dei MEMBRI VERI: un id qualsiasi
+        // mandato dal browser diventerebbe un destinatario di mail che non ha
+        // accesso a questa bacheca.
+        ...(b.assegnati !== undefined
+          ? {
+              assegnati: scriviAssegnati(
+                b.assegnati,
+                (await membriBacheca(id)).map((m) => m.userId),
+              ),
+            }
+          : {}),
       });
       if (!ok) return c.json({ error: "non-trovata" }, 404);
       return c.json({ ok: true });
@@ -438,6 +458,60 @@ const app = new Hono()
     );
     return c.json({ ok: true });
   })
+  // ── «GUARDA, DOVRESTI APPROVARE QUESTO» (v30, 30/7) ───────────────────────
+  // Il pulsante manda la mail a chi e' assegnato. Serve il permesso di EDITOR:
+  // un lettore che potesse far partire mail a nome della bacheca avrebbe in
+  // mano un modo di scrivere a persone che non conosce.
+  .post(
+    "/:id/carte/:carta/avvisa",
+    verifyAuth(),
+    zValidator("json", z.object({ nota: z.string().optional() })),
+    async (c) => {
+      const me = chi(c);
+      const id = c.req.param("id");
+      if (!me || !(await permesso(me, id, "editor"))) {
+        return c.json({ error: "non-trovata" }, 404);
+      }
+      const carta = c.req.param("carta");
+      const dati = await cartaDaAvvisare(id, carta);
+      if (!dati) return c.json({ error: "non-trovata" }, 404);
+
+      const membri = (await membriBacheca(id)).map((m) => m.userId);
+      const assegnati = leggiAssegnati(dati.assegnati, membri);
+      if (!assegnati.length) return c.json({ error: "nessun-assegnato" }, 400);
+      // La stessa mail dieci volte e' il modo piu' rapido di finire fra lo
+      // spam: si dice di NO, e si dice perche'.
+      if (!puoAvvisare(assegnati, dati.avvisatoIl, Date.now())) {
+        return c.json({ error: "gia-avvisato" }, 429);
+      }
+
+      const destinatari = await emailAssegnati(id, assegnati);
+      if (!destinatari.length) return c.json({ error: "nessun-assegnato" }, 400);
+
+      const mittente = c.get("authUser").token?.name;
+      const base = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.immaginia.com";
+      const nota = testoValido(c.req.valid("json").nota, 300);
+      let mandate = 0;
+      for (const d of destinatari) {
+        // Chi manda non riceve la propria mail: e' rumore, e fa pensare che
+        // l'avviso sia partito a tutti quando magari e' fallito per gli altri.
+        if (d.id === me) continue;
+        const ok = await sendCardEmail({
+          to: d.email,
+          bacheca: dati.nomeBacheca,
+          scheda: dati.titolo,
+          mittente: typeof mittente === "string" && mittente ? mittente : "Qualcuno",
+          nota,
+          scadenza: dati.scadenza ? dati.scadenza.toISOString().slice(0, 10) : null,
+          link: `${base}/board/${id}`,
+        });
+        if (ok) mandate++;
+      }
+      if (!mandate) return c.json({ error: "mail-non-partita" }, 502);
+      await segnaAvvisata(id, carta);
+      return c.json({ ok: true, mandate });
+    },
+  )
   .delete("/:id/carte/:carta", verifyAuth(), async (c) => {
     const me = chi(c);
     const id = c.req.param("id");

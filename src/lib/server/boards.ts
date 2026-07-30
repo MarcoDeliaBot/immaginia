@@ -41,6 +41,9 @@ interface RigaCorpo {
   scadenza: string | null;
   etichette: string;
   colore: string | null;
+  /** Id delle persone assegnate, separati da virgola (v30). */
+  assegnati: string;
+  avvisatoIl: string | null;
 }
 
 /** Cosa vale una scheda finche' la migrazione v29 non e' passata. */
@@ -50,6 +53,8 @@ const CORPO_VUOTO: RigaCorpo = {
   scadenza: null,
   etichette: "",
   colore: null,
+  assegnati: "",
+  avvisatoIl: null,
 };
 
 export interface CartaLetta extends RigaCorpo {
@@ -320,7 +325,27 @@ export const bacheca = async (userId: string, boardId: string) => {
           scadenza: x.scadenza ? new Date(String(x.scadenza)).toISOString() : null,
           etichette: String(x.etichette ?? ""),
           colore: x.colore ? String(x.colore) : null,
+          assegnati: "",
+          avvisatoIl: null,
         });
+      }
+    } catch {}
+
+    // ── LA v30 IN UNA QUERY ANCORA A PARTE ──
+    // Stessa cautela della v29, e per lo stesso motivo: chi ha gia' premuto il
+    // pulsante per la v29 ma non ancora per la v30 deve vedere le schede col
+    // loro corpo, solo senza gli assegnati. Metterle insieme vorrebbe dire
+    // perdere ANCHE il corpo per un campo aggiunto dopo.
+    try {
+      const chi = await db.execute(sql`
+        SELECT "id", "assegnati", "avvisatoIl"
+        FROM "board_card" WHERE "boardId" = ${boardId} LIMIT 500
+      `);
+      for (const x of rowsOf(chi)) {
+        const corpo = corpi.get(String(x.id));
+        if (!corpo) continue;
+        corpo.assegnati = String(x.assegnati ?? "");
+        corpo.avvisatoIl = x.avvisatoIl ? new Date(String(x.avvisatoIl)).toISOString() : null;
       }
     } catch {}
 
@@ -567,6 +592,7 @@ const cartaDiBacheca = async (boardId: string, cardId: string): Promise<boolean>
 };
 
 export interface PatchCarta {
+  assegnati?: string;
   titolo?: string;
   descrizione?: string;
   completata?: boolean;
@@ -626,6 +652,16 @@ export const aggiornaCarta = async (
         UPDATE "board_card" SET "colore" = ${patch.colore}
         WHERE "id" = ${cardId} AND "boardId" = ${boardId}
       `);
+    }
+    if (patch.assegnati !== undefined) {
+      // In un `try` suo: se la v30 non e' ancora passata, questa colonna non
+      // esiste e la sua assenza non deve far fallire il resto della modifica.
+      try {
+        await db.execute(sql`
+          UPDATE "board_card" SET "assegnati" = ${patch.assegnati}
+          WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+        `);
+      } catch {}
     }
     await db.execute(sql`UPDATE "board" SET "updatedAt" = now() WHERE "id" = ${boardId}`);
     return true;
@@ -805,4 +841,78 @@ export const cancellaCommento = async (
   } catch {
     return false;
   }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// L'AVVISO A CHI DEVE MUOVERSI (v30, 30/7 — richiesta di Marco).
+//
+// La scheda sa a chi mandarlo (gli assegnati) e quando l'ha gia' mandato. Il
+// secondo dato non e' un dettaglio: senza, dieci clic sul pulsante sono dieci
+// mail identiche, ed e' cosi' che un avviso utile diventa una ragione per
+// mettere il mittente fra lo spam.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface CartaDaAvvisare {
+  titolo: string;
+  assegnati: string;
+  scadenza: Date | null;
+  avvisatoIl: Date | null;
+  nomeBacheca: string;
+}
+
+export const cartaDaAvvisare = async (
+  boardId: string,
+  cardId: string,
+): Promise<CartaDaAvvisare | null> => {
+  try {
+    const r = await db.execute(sql`
+      SELECT c."titolo", c."assegnati", c."scadenza", c."avvisatoIl",
+             b."nome" AS "nomeBacheca", p."name" AS "nomeProgetto"
+      FROM "board_card" c
+      JOIN "board" b ON b."id" = c."boardId"
+      LEFT JOIN "project" p ON p."id" = c."projectId" AND p."deletedAt" IS NULL
+      WHERE c."id" = ${cardId} AND c."boardId" = ${boardId} LIMIT 1
+    `);
+    const x = rowsOf(r)[0];
+    if (!x) return null;
+    return {
+      // Il titolo mostrato e' quello del progetto quando c'e': e' il nome che
+      // chi riceve la mail riconosce.
+      titolo: String(x.nomeProgetto ?? x.titolo ?? ""),
+      assegnati: String(x.assegnati ?? ""),
+      scadenza: x.scadenza ? new Date(String(x.scadenza)) : null,
+      avvisatoIl: x.avvisatoIl ? new Date(String(x.avvisatoIl)) : null,
+      nomeBacheca: String(x.nomeBacheca ?? ""),
+    };
+  } catch {
+    return null;
+  }
+};
+
+/** Le email di chi e' assegnato. Solo membri veri della bacheca. */
+export const emailAssegnati = async (
+  boardId: string,
+  ids: string[],
+): Promise<{ id: string; email: string; nome: string }[]> => {
+  if (!ids.length) return [];
+  try {
+    // `membriBacheca` contiene GIA' il proprietario (e' una `UNION` con la
+    // riga di `board.userId`): rileggerlo a parte sarebbe una query in piu' e
+    // un secondo posto dove sbagliarsi su chi fa parte della bacheca.
+    const membri = await membriBacheca(boardId);
+    return membri
+      .filter((m) => ids.includes(m.userId) && m.email)
+      .map((m) => ({ id: m.userId, email: String(m.email), nome: m.nome ?? "" }));
+  } catch {
+    return [];
+  }
+};
+
+export const segnaAvvisata = async (boardId: string, cardId: string): Promise<void> => {
+  try {
+    await db.execute(sql`
+      UPDATE "board_card" SET "avvisatoIl" = now()
+      WHERE "id" = ${cardId} AND "boardId" = ${boardId}
+    `);
+  } catch {}
 };

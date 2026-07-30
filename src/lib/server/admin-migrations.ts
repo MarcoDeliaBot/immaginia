@@ -62,6 +62,7 @@ export const MIGRATED_TABLES = [
   "bacheche",
   "bacheche.condivise",
   "bacheche.schede",
+  "bacheche.assegnate",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -733,6 +734,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   // v28 (30/7): le bacheche si condividono.
   await v28();
   await v29();
+  await v30();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -884,4 +886,24 @@ const v29 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "board_comment_card_idx" ON "board_comment" ("cardId", "createdAt")
   `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v30 — CHI SI OCCUPA DI QUESTA SCHEDA (30/7 — lista di Marco, punti 1 e 2)
+//
+// ── PERCHE' UNA STRINGA E NON UNA TABELLA ──
+// Stessa ragione delle etichette: gli assegnati sono pochi (una scheda con
+// otto responsabili non ha nessun responsabile), servono SEMPRE insieme alla
+// scheda, e i nomi si risolvono lato client dall'elenco dei membri che la
+// bacheca gia' manda. Una tabella vorrebbe dire una join in piu' a ogni
+// apertura per un dato che sta in cento caratteri.
+//
+// ── E `avvisatoIl` ──
+// Serve a non rimandare la stessa mail dieci volte se qualcuno preme il
+// pulsante dieci volte: e' il tipo di cosa che trasforma un avviso utile in
+// una ragione per mettere il mittente fra lo spam.
+// ─────────────────────────────────────────────────────────────────────────────
+const v30 = async () => {
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "assegnati" text NOT NULL DEFAULT ''`);
+  await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "avvisatoIl" timestamp`);
 };

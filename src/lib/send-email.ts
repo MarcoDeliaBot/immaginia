@@ -287,3 +287,44 @@ export async function sendPaymentFailedEmail(opts: {
     (await sendViaResend(opts.to, from, subject, html))
   );
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// «GUARDA, DOVRESTI APPROVARE QUESTO» (30/7 — richiesta esplicita di Marco).
+//
+// ── PERCHE' NON RIUSA `sendStageEmail` ──
+// Quella parla del FLUSSO DI REVISIONE: ha un «da» e un «a», e il testo dice
+// che un progetto e' passato da uno stato all'altro. Qui non c'e' nessuno
+// stato: c'e' una scheda su una bacheca, con un titolo scritto da una persona
+// e magari una scadenza. Piegare l'altra funzione avrebbe voluto dire un «da»
+// e un «a» finti in ogni chiamata.
+//
+// ── COSA CI STA DENTRO, E PERCHE' ──
+// Il nome della bacheca e chi manda: una mail che dice solo «hai una scheda»
+// obbliga ad aprire il link per capire di che lavoro si tratta, e chi la
+// riceve al telefono in mezzo a un'altra cosa la rimanda a dopo — cioe' a mai.
+// La scadenza, se c'e', sta nel testo: e' l'unica informazione che cambia
+// l'ordine in cui si fanno le cose.
+// ─────────────────────────────────────────────────────────────────────────────
+export async function sendCardEmail(opts: {
+  to: string;
+  bacheca: string;
+  scheda: string;
+  mittente: string;
+  nota: string;
+  scadenza: string | null;
+  link: string;
+}): Promise<boolean> {
+  const sender = process.env.EMAIL_FROM ?? "Immaginia <info@immaginia.com>";
+  const quando = opts.scadenza ? ` Scadenza: <b>${opts.scadenza}</b>.` : "";
+  const nota = opts.nota ? `<br><br>«${opts.nota}»` : "";
+  const html = shell(
+    `${opts.mittente} ti ha assegnato «${opts.scheda}»`,
+    `Sulla bacheca <b>${opts.bacheca}</b>.${quando}${nota}`,
+    { label: "Apri la scheda", href: opts.link },
+  );
+  const subject = `Da fare: «${opts.scheda}» — Immaginia`;
+  return (
+    (await sendViaSmtp(opts.to, sender, subject, html)) ||
+    (await sendViaResend(opts.to, sender, subject, html))
+  );
+}

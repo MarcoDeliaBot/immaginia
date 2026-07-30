@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.30-64</title>
+  <title>Immaginia · Stato 2026.07.30-65</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,11 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.30-64 · aggiornata 30 luglio 2026</p>
-    <h1>La scheda della bacheca si apre</h1>
+    <p class="meta">ROADMAP 2026.07.30-65 · aggiornata 30 luglio 2026</p>
+    <h1>Chi se ne occupa, l&apos;avviso per email, e la porta giusta</h1>
     <p class="lead">Tre voci chiuse — e una <b>correzione mia</b> prima di tutto: avevo scritto che alle presentazioni AI &#171;mancano le diapositive impaginate&#187;. <b>Non era vero</b>, le impagina dal 17 luglio. Ho riletto il codice invece di fidarmi della mia nota, e quello che mancava e&apos; piu&apos; preciso: il deck nasceva con una tavolozza <b>inventata dall&apos;AI</b>, e chi ha un Brand Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i <b>sottotitoli automatici non sono da fare</b>, ci sono dal 26 luglio.</p>
 
-  <h2>Ultima consegna &mdash; la scheda della bacheca</h2>
+  <h2>Ultima consegna &mdash; chi se ne occupa, e l&apos;avviso</h2>
+  <div class="grid">
+    <article class="card ok"><span class="tag ok">65 &middot; PUNTI 1 e 2</span><h3>Le persone sulla scheda, e la mail che le avvisa</h3><p>Fino a cinque assegnati, coi cerchietti visibili <b>senza aprire la scheda</b> &mdash; perche&apos; &#171;di chi e&apos; questa roba?&#187; e&apos; la domanda che ci si fa guardando una colonna piena. E il pulsante manda una mail con la bacheca, la scadenza e il link.</p></article>
+    <article class="card key"><span class="tag key">65 &middot; IL FILTRO STA SUL SERVER</span><h3>Si assegna solo chi e&apos; davvero membro</h3><p>Un id qualsiasi mandato dal browser diventerebbe <b>un destinatario di mail che non ha accesso a quella bacheca</b>. E chi viene tolto sparisce anche dalle schede, invece di restare scritto e continuare a ricevere avvisi.</p></article>
+    <article class="card warn"><span class="tag warn">65 &middot; DIECI CLIC</span><h3>Non sono dieci mail</h3><p>La scheda ricorda quando l&apos;avviso e&apos; partito e per un&apos;ora rifiuta di rimandarlo &mdash; e <b>lo dice</b>: &#171;non ha funzionato&#187; farebbe premere di nuovo, che e&apos; esattamente cio&apos; che il limite serve a evitare. E&apos; cosi&apos; che un avviso utile diventa una ragione per mettere il mittente fra lo spam.</p></article>
+    <article class="card key"><span class="tag key">65 &middot; PUNTO 5</span><h3>Un riquadro piu&apos; vistoso di quello che cerchi <b>e&apos;</b> una porta sbagliata</h3><p>Il flusso di revisione stava in cima a <code>/board</code> in viola grande: Marco ha cliccato la cosa piu&apos; evidente ed e&apos; finito nel vecchio flusso a quattro colonne, convinto che fosse &#171;la Bacheca&#187;. Adesso sta sotto le sue, e la prova misura le <b>posizioni in pixel</b>: se tornasse in cima diventerebbe rossa.</p></article>
+    <article class="card ok"><span class="tag ok">65 &middot; DECISIONI</span><h3>7,90 al mese, 79 all&apos;anno, 5,90 in promozione</h3><p>Deciso da Marco. A 7,90 restano <b>3,17 EUR netti</b> per utente (il 40%, contro il 34% a 6,90) e il pareggio con due persone senza stipendio e&apos; a <b>35 abbonati annuali</b>. Irlanda <b>no per ora</b>: 4.800 EUR l&apos;anno di domiciliazione sono 51 abbonati che lavorano solo per pagare la casella postale.</p></article>
+    <article class="card key"><span class="tag key">65 &middot; L&apos;IDEA DI MARCO</span><h3>&#171;Porta un amico&#187;, sviluppata</h3><p>Un <b>mese gratis</b> per ogni amico che paga, tetto a dodici mesi l&apos;anno. Mesi e non soldi: un premio in denaro va dichiarato, tassato e bonificato &mdash; contabilita&apos; vera per pochi euro &mdash; mentre un mese costa a noi <b>2,20 EUR</b> e ne vale 7,90 per chi lo riceve. E scatta al <b>pagamento</b>, non all&apos;iscrizione: premiare le iscrizioni e&apos; un invito a creare account finti.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; la scheda della bacheca</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">64 &middot; AVEVA RAGIONE</span><h3>&#171;Nella bacheca manca praticamente tutto&#187;</h3><p>Una scheda era un titolo con un&apos;anteprima, e una bacheca fatta di titoli e&apos; <b>un elenco che si sposta</b>, non un posto dove si lavora. Adesso la scheda si apre: descrizione, etichette, scadenza, cose da spuntare con la barra, commenti.</p></article>
     <article class="card key"><span class="tag key">64 &middot; LA PORTA SBAGLIATA</span><h3>Lo schermo fotografato non era la bacheca nuova</h3><p>Era <code>/board/revisione</code>, il vecchio flusso a quattro colonne con dentro TUTTI i progetti. Le bacheche nuove avevano gia&apos; colonne, trascinamento col mouse, anteprima e condivisione. Ci e&apos; finito perche&apos; <b>avevo messo il flusso di revisione in cima all&apos;elenco, in un riquadro viola grande</b>: ha cliccato la cosa piu&apos; evidente. Difetto di disposizione, non di funzione &mdash; e conta uguale.</p></article>

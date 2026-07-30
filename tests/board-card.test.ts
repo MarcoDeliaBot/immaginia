@@ -21,6 +21,13 @@ import {
   sfondoPerId,
   statoScadenza,
   testoValido,
+  ATTESA_AVVISO_MS,
+  MAX_ASSEGNATI,
+  commutaAssegnato,
+  iniziali,
+  leggiAssegnati,
+  puoAvvisare,
+  scriviAssegnati,
 } from "../src/features/board/board-card";
 
 // ═══ ETICHETTE ════════════════════════════════════════════════════════════
@@ -173,4 +180,73 @@ test("i testi si tagliano alla misura e si ripuliscono", () => {
   assert.equal(testoValido("a".repeat(50), 10), "a".repeat(10));
   assert.equal(testoValido(null, 10), "");
   assert.equal(testoValido(12, 10), "");
+});
+
+// ═══ CHI SI OCCUPA DELLA SCHEDA (v30) ═════════════════════════════════════
+
+const MEMBRI = ["u1", "u2", "u3"];
+
+test("SI ASSEGNA SOLO CHI E' DAVVERO MEMBRO DELLA BACHECA", () => {
+  // Qualcuno tolto dalla bacheca resterebbe scritto sulla scheda, e
+  // continueremmo a mandargli le mail di un lavoro a cui non ha piu' accesso.
+  assert.deepEqual(leggiAssegnati("u1,u9,u2", MEMBRI), ["u1", "u2"]);
+  assert.deepEqual(leggiAssegnati("u9", MEMBRI), []);
+});
+
+test("niente doppioni fra gli assegnati", () => {
+  assert.deepEqual(leggiAssegnati("u1,u1,u2", MEMBRI), ["u1", "u2"]);
+});
+
+test("oltre il massimo si taglia in lettura", () => {
+  const tanti = ["a", "b", "c", "d", "e", "f", "g"];
+  assert.equal(leggiAssegnati(tanti.join(","), tanti).length, MAX_ASSEGNATI);
+});
+
+test("commutare aggiunge e toglie, e si ferma al massimo", () => {
+  assert.deepEqual(commutaAssegnato([], "u1"), ["u1"]);
+  assert.deepEqual(commutaAssegnato(["u1"], "u1"), []);
+  const pieno = ["a", "b", "c", "d", "e"];
+  // Torna LO STESSO array: chi chiama se ne accorge e lo dice, invece di far
+  // sparire un clic in silenzio.
+  assert.equal(commutaAssegnato(pieno, "f"), pieno);
+  assert.deepEqual(commutaAssegnato(pieno, "a"), ["b", "c", "d", "e"]);
+});
+
+test("scrivere filtra come leggere", () => {
+  assert.equal(scriviAssegnati(["u1", "u9"], MEMBRI), "u1");
+  assert.equal(scriviAssegnati("u1", MEMBRI), "");
+  assert.equal(scriviAssegnati(null, MEMBRI), "");
+});
+
+test("le iniziali non sono mai vuote", () => {
+  assert.equal(iniziali("Marco D'Elia", "m@x.it"), "MD");
+  assert.equal(iniziali("", "marco.delia@gmail.com"), "MD");
+  assert.equal(iniziali("Marco", ""), "MA");
+  assert.equal(iniziali("", ""), "?");
+});
+
+// ═══ L'AVVISO NON SI RIPETE ═══════════════════════════════════════════════
+
+test("senza nessun assegnato non si avvisa nessuno", () => {
+  assert.equal(puoAvvisare([], null, ORA), false);
+});
+
+test("la prima volta si manda", () => {
+  assert.equal(puoAvvisare(["u1"], null, ORA), true);
+});
+
+test("DIECI CLIC NON SONO DIECI MAIL", () => {
+  // E' cosi' che un avviso utile diventa una ragione per mettere il mittente
+  // fra lo spam.
+  const appena = new Date(ORA - 60 * 1000);
+  assert.equal(puoAvvisare(["u1"], appena, ORA), false);
+});
+
+test("dopo un'ora si puo' rimandare", () => {
+  const vecchio = new Date(ORA - ATTESA_AVVISO_MS - 1);
+  assert.equal(puoAvvisare(["u1"], vecchio, ORA), true);
+});
+
+test("una data d'invio non valida non blocca per sempre", () => {
+  assert.equal(puoAvvisare(["u1"], new Date("boh"), ORA), true);
 });

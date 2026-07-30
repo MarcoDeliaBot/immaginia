@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.30-64";
+const ROADMAP_VERSION = "2026.07.30-65";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.30-65
+  "Su una scheda della bacheca scegli chi se ne occupa: i cerchietti con le iniziali si vedono anche dall'esterno, senza aprirla",
+  "Il pulsante «Avvisa per email» manda a chi \u00e8 assegnato una mail con la bacheca, la scadenza e il link per aprire \u2014 e se premi due volte non parte due volte",
+  "Nell'elenco delle bacheche vengono prima le tue: il «Flusso di revisione» \u00e8 sceso in fondo, prima era il riquadro pi\u00f9 vistoso della pagina e ci si finiva dentro per sbaglio",
   // Release 2026.07.30-64
   "Le schede delle bacheche si aprono: dentro ci metti una descrizione, le etichette colorate, una scadenza, le cose da spuntare con la barra di avanzamento e i commenti di chi ci lavora \u2014 e si salva da solo a ogni gesto, senza nessun «salva» da premere",
   "Sulla scheda, senza aprirla, vedi le etichette, la scadenza colorata in base a quanto manca, a che punto sono le cose da spuntare e quanti commenti ci sono",

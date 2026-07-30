@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-64). Questo file È la memoria
+> Aggiornato: 30 luglio 2026 (roadmap 2026.07.30-65). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,42 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 30 luglio 2026 — RELEASE 2026.07.30-65: chi se ne occupa, l'avviso, la porta giusta
+
+**Marco: «fai i punti 1, 2 e 5».**
+
+**1-2 · PERSONE SULLA SCHEDA + MAIL.** Fino a cinque assegnati, coi cerchietti
+visibili sulla bacheca senza aprire la scheda. Pulsante «Avvisa per email»:
+manda a chi e' assegnato una mail con chi l'ha assegnato, la bacheca, la
+scadenza se c'e' e le prime righe della descrizione.
+
+SI ASSEGNA SOLO CHI E' DAVVERO MEMBRO, e il filtro sta sul SERVER: un id
+qualsiasi mandato dal browser diventerebbe un destinatario di mail senza accesso
+alla bacheca. Chi viene tolto sparisce anche dalle schede.
+
+DIECI CLIC NON SONO DIECI MAIL: la scheda ricorda quando l'avviso e' partito e
+per un'ora rifiuta — e LO DICE, perche' «non ha funzionato» farebbe premere di
+nuovo. Chi manda non riceve la propria mail.
+
+NON SI RIUSA `sendStageEmail`: quella ha un «da» e un «a», parla di un progetto
+che cambia stato. Qui non c'e' nessuno stato.
+
+**5 · LA PORTA SBAGLIATA.** Il flusso di revisione stava in cima a `/board` in
+un riquadro viola grande: Marco ha cliccato la cosa piu' evidente ed e' finito
+nel vecchio flusso a quattro colonne. Un riquadro piu' vistoso di quello che
+stai cercando E' una porta sbagliata. Adesso sta sotto, e la prova misura le
+POSIZIONI IN PIXEL: se tornasse in cima diventerebbe rossa.
+
+**PREZZI (decisi da Marco):** 7,90/mese, 79/anno, 5,90 in promozione. Irlanda no
+per ora. Beta tester: un anno di Pro gratis, due + bonus per feedback veri.
+«Porta un amico»: un mese gratis per amico che PAGA, tetto dodici mesi. Conti
+rifatti in ROADMAP.md: a 7,90 restano 3,17 EUR netti (40%), pareggio a 35
+abbonati con due persone senza stipendio.
+
+PROVE: 11 unitarie nuove (31 in tutto), 6 in browser nuove (28 in tutto).
 
 ---
 

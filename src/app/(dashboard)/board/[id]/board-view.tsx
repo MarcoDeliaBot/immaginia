@@ -37,6 +37,7 @@ import {
   COLORE_SCADENZA,
   SFONDI,
   etichettaPerId,
+  iniziali,
   leggiEtichette,
   sfondoPerId,
   statoScadenza,
@@ -71,6 +72,8 @@ interface Carta {
   check?: number;
   fatte?: number;
   commenti?: number;
+  assegnati?: string;
+  avvisatoIl?: string | null;
 }
 interface Bacheca {
   id: string;
@@ -89,6 +92,7 @@ const Scheda = ({
   indice,
   colonne,
   adesso,
+  membri,
   onSposta,
   onElimina,
   onApri,
@@ -98,6 +102,7 @@ const Scheda = ({
   colonne: Colonna[];
   /** L'istante arriva da FUORI: leggere l'orologio nel render e' il #418. */
   adesso: number | null;
+  membri: Membro[];
   onSposta: (cartaId: string, colonnaId: string, indice: number) => void;
   onElimina: (cartaId: string) => void;
   onApri: (carta: Carta) => void;
@@ -205,6 +210,30 @@ const Scheda = ({
           <X className="size-3.5" />
         </button>
       </div>
+
+      {/* Chi se ne occupa, sulla scheda: e' la domanda che ci si fa guardando
+          una colonna piena — «di chi e' questa roba?». */}
+      {membri.length > 0 && (carta.assegnati ?? "").trim() && (
+        <div className="mt-1.5 flex flex-wrap gap-1 pl-5" data-testid={`carta-${carta.id}-chi`}>
+          {(carta.assegnati ?? "")
+            .split(",")
+            .map((x) => x.trim())
+            .filter(Boolean)
+            .map((idp) => {
+              const m = membri.find((x) => x.userId === idp);
+              if (!m) return null;
+              return (
+                <span
+                  key={idp}
+                  title={m.nome || m.email || "Senza nome"}
+                  className="grid size-6 place-items-center rounded-full bg-violet-600 text-[10.5px] font-bold text-white"
+                >
+                  {iniziali(m.nome ?? "", m.email ?? "")}
+                </span>
+              );
+            })}
+        </div>
+      )}
 
       {/* I SEGNALI: dicono «qui dentro c'e' del lavoro» senza dover aprire. */}
       {(carta.scadenza || (carta.check ?? 0) > 0 || (carta.commenti ?? 0) > 0) && (
@@ -578,6 +607,7 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
             onEliminaCarta={(id) => void eliminaCarta(id)}
             onApri={setAperta}
             adesso={adesso}
+            membri={dati.membri ?? []}
           />
         ))}
 
@@ -625,7 +655,10 @@ export const BoardView = ({ boardId }: { boardId: string }) => {
                 scadenza: viva.scadenza ?? null,
                 etichette: viva.etichette ?? "",
                 colore: viva.colore ?? null,
+                assegnati: viva.assegnati ?? "",
+                avvisatoIl: viva.avvisatoIl ?? null,
               }}
+              membri={dati.membri ?? []}
               puoScrivere={dati.ruolo !== "lettore"}
               onChiudi={() => setAperta(null)}
               onCambiato={() => void ricarica()}
@@ -652,6 +685,7 @@ const ColonnaVista = ({
   onEliminaCarta,
   onApri,
   adesso,
+  membri,
 }: {
   colonna: Colonna;
   colonne: Colonna[];
@@ -667,6 +701,7 @@ const ColonnaVista = ({
   onEliminaCarta: (id: string) => void;
   onApri: (carta: Carta) => void;
   adesso: number | null;
+  membri: Membro[];
 }) => {
   const nodo = useRef<HTMLDivElement>(null);
   const maniglia = useRef<HTMLButtonElement>(null);
@@ -790,6 +825,7 @@ const ColonnaVista = ({
             indice={i}
             colonne={colonne}
             adesso={adesso}
+            membri={membri}
             onSposta={onSpostaCarta}
             onElimina={onEliminaCarta}
             onApri={onApri}

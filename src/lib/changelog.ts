@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.30-65",
+    date: "2026-07-30",
+    title: "Chi se ne occupa, e l'avviso per email",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Su una scheda scegli chi se ne occupa: i cerchietti con le iniziali si vedono anche sulla bacheca, senza aprirla. Puoi assegnare fino a cinque persone fra i membri della bacheca.",
+      },
+      {
+        kind: "nuovo",
+        text: "C'e' il pulsante «Avvisa per email»: chi e' assegnato riceve una mail che dice chi gliel'ha assegnata, su quale bacheca, con la scadenza se c'e' e il link per aprirla. Se premi due volte non parte due volte: per un'ora l'avviso non si ripete, cosi' non riempiamo la casella di nessuno.",
+      },
+      {
+        kind: "migliorato",
+        text: "Nell'elenco delle bacheche adesso vengono prima le tue: il «Flusso di revisione» e' sceso in fondo. Prima era il riquadro piu' vistoso della pagina e ci si finiva dentro per sbaglio.",
+      },
+    ],
+  },
+  {
     version: "2026.07.30-64",
     date: "2026-07-30",
     title: "La scheda della bacheca si apre",

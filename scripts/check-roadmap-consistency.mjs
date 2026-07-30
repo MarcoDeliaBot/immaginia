@@ -1875,6 +1875,42 @@ check(
   "le etichette passano dal filtro del server, e la scheda ha la sua prova in browser",
 );
 
+// ── Release 65 (30/7) — chi se ne occupa, l'avviso, la porta giusta ────────
+// IL FILTRO DEGLI ASSEGNATI STA SUL SERVER. Se scomparisse, un id qualsiasi
+// mandato dal browser diventerebbe un destinatario di mail che non ha accesso
+// a quella bacheca — cioe' un modo di scrivere a sconosciuti a nostro nome.
+const apiB = read("src/app/api/[[...route]]/boards.ts");
+check(
+  /scriviAssegnati\(\s*b\.assegnati,\s*\(await membriBacheca\(id\)\)/.test(apiB),
+  "si assegna solo chi e' davvero membro, e a deciderlo e' il server",
+);
+// DIECI CLIC NON SONO DIECI MAIL: senza il freno, un avviso utile diventa una
+// ragione per mettere il mittente fra lo spam.
+check(
+  apiB.includes('return c.json({ error: "gia-avvisato" }, 429)') &&
+    /puoAvvisare\(assegnati, dati\.avvisatoIl, Date\.now\(\)\)/.test(apiB) &&
+    read("tests/board-card.test.ts").includes("DIECI CLIC NON SONO DIECI MAIL"),
+  "l'avviso non si ripete entro l'ora, e una prova lo verifica",
+);
+// Chi manda NON riceve la propria mail: e' rumore, e fa credere che sia partita
+// a tutti quando magari e' fallita per gli altri.
+check(
+  /if \(d\.id === me\) continue;/.test(apiB),
+  "chi manda l'avviso non lo riceve",
+);
+// LA PORTA: il flusso di revisione non deve tornare in cima. La prova misura le
+// posizioni in PIXEL — l'esistenza del riquadro non direbbe niente sull'ordine.
+check(
+  read("e2e/smoke-bacheche.mjs").includes("le TUE bacheche vengono prima del flusso"),
+  "una prova misura che le tue bacheche stiano sopra il flusso di revisione",
+);
+// Le decisioni di Marco del 30/7 stanno scritte dove si cercano.
+check(
+  read("ROADMAP.md").includes("7,90 EUR/mese, 79 EUR/anno, 5,90 in promozione") &&
+    read("ROADMAP.md").includes("porta un amico"),
+  "prezzo deciso e programma «porta un amico» scritti in roadmap",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

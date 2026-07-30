@@ -56,10 +56,18 @@ const stato = {
     check: 0,
     fatte: 0,
     commenti: 0,
+    assegnati: "",
+    avvisatoIl: null,
   },
   voci: [],
   commenti: [],
+  avvisi: 0,
 };
+
+const MEMBRI = [
+  { userId: "u1", nome: "Marco", email: "marco.delia@gmail.com", ruolo: "proprietario" },
+  { userId: "u2", nome: "Anna Rossi", email: "anna@esempio.it", ruolo: "editor" },
+];
 
 const bacheca = () => ({
   data: {
@@ -67,7 +75,7 @@ const bacheca = () => ({
     nome: "Campagna estate",
     sfondo: stato.sfondo,
     ruolo: "proprietario",
-    membri: [],
+    membri: MEMBRI,
     colonne: [{ id: "col-a", nome: "Da fare", posizione: 1024 }],
     carte: [
       {
@@ -102,8 +110,20 @@ await pg.route("**/api/boards**", (r) => {
     if (corpo.scadenza !== undefined) stato.carta.scadenza = corpo.scadenza;
     if (corpo.etichette !== undefined) stato.carta.etichette = corpo.etichette.join(",");
     if (corpo.colore !== undefined) stato.carta.colore = corpo.colore;
+    if (corpo.assegnati !== undefined) {
+      // Come il server vero: solo chi e' membro davvero.
+      const validi = MEMBRI.map((m) => m.userId);
+      stato.carta.assegnati = corpo.assegnati.filter((x) => validi.includes(x)).join(",");
+    }
     if (corpo.titolo !== undefined) stato.carta.titolo = corpo.titolo;
     return json({ ok: true })(r);
+  }
+  if (m === "POST" && url.includes("/avvisa")) {
+    if (!stato.carta.assegnati) return r.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "nessun-assegnato" }) });
+    if (stato.carta.avvisatoIl) return r.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "gia-avvisato" }) });
+    stato.avvisi++;
+    stato.carta.avvisatoIl = "2026-07-30T12:00:00.000Z";
+    return json({ ok: true, mandate: stato.carta.assegnati.split(",").length })(r);
   }
   if (m === "GET" && url.includes("/dettaglio")) {
     return json({ data: { voci: stato.voci, commenti: stato.commenti } })(r);
@@ -218,6 +238,29 @@ try {
     "e compare nell'elenco senza ricaricare la pagina",
   );
 
+  // ── CHI SE NE OCCUPA (v30) ───────────────────────────────────────────────
+  await pg.locator('[data-testid="scheda-membri"]').click();
+  await pg.locator('[data-testid="scheda-membro-scegli-u2"]').click();
+  await pg.waitForTimeout(600);
+  check(stato.carta.assegnati === "u2", `l'assegnazione arriva al server (${stato.carta.assegnati})`);
+  check(
+    (await pg.locator('[data-testid="scheda-assegnato-u2"]').textContent()) === "AR",
+    "e compare il cerchietto con le iniziali giuste",
+  );
+
+  // ── L'AVVISO PER EMAIL ───────────────────────────────────────────────────
+  await pg.locator('[data-testid="scheda-avvisa"]').click();
+  await pg.waitForTimeout(700);
+  check(stato.avvisi === 1, `il pulsante fa partire l'avviso (${stato.avvisi})`);
+  check(
+    (await pg.locator('[data-testid="scheda-avviso-esito"]').textContent())?.includes("mandato"),
+    "e lo dice",
+  );
+  check(
+    await pg.locator('[data-testid="scheda-avvisa"]').isDisabled(),
+    "DIECI CLIC NON SONO DIECI MAIL: il pulsante si spegne subito dopo",
+  );
+
   // ── COLORE DELLA SCHEDA ──────────────────────────────────────────────────
   await pg.locator('[data-testid="scheda-colore-blu"]').click();
   await pg.waitForTimeout(500);
@@ -245,6 +288,11 @@ try {
   check(
     (await pg.locator('[data-testid="carta-c1"]').getAttribute("data-completata")) === "1",
     "la scheda risulta completata",
+  );
+
+  check(
+    (await pg.locator(`[data-testid="carta-c1-chi"]`).textContent())?.includes("AR"),
+    "e chi se ne occupa si vede SULLA scheda, senza aprirla",
   );
 
   // ── LO SFONDO DELLA BACHECA ──────────────────────────────────────────────

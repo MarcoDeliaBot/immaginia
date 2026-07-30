@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **30 luglio 2026** (roadmap `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -79,6 +79,66 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## OK RELEASE 2026.07.30-65 — chi se ne occupa, l'avviso, e la porta giusta
+
+**Marco: «fai i punti 1, 2 e 5».**
+
+### 1 e 2 · Le persone sulla scheda, e la mail che le avvisa
+
+Una scheda dice **chi se ne occupa** (fino a cinque), coi cerchietti visibili
+anche sulla bacheca senza aprirla — perche' «di chi e' questa roba?» e' la
+domanda che ci si fa guardando una colonna piena.
+
+E c'e' il pulsante **«Avvisa per email»**: manda a chi e' assegnato una mail che
+dice chi l'ha assegnato, su quale bacheca, con la scadenza se c'e' e le prime
+righe della descrizione. Il link porta dritto alla bacheca.
+
+**Si assegna solo chi e' DAVVERO membro.** Il filtro sta sul **server**, non
+nel browser: un id qualsiasi mandato da fuori diventerebbe un destinatario di
+mail che non ha accesso a quella bacheca. E chi viene tolto dalla bacheca sparisce
+anche dalle schede, invece di restare scritto e continuare a ricevere avvisi.
+
+**Dieci clic non sono dieci mail.** La scheda ricorda quando l'avviso e' partito
+e per un'ora rifiuta di rimandarlo — e **lo dice**, invece di far finta di
+niente: «non ha funzionato» farebbe premere di nuovo, che e' esattamente cio'
+che il limite serve a evitare. E' cosi' che un avviso utile diventa una ragione
+per mettere il mittente fra lo spam.
+
+**Non si riusa la mail del flusso di revisione.** Quella ha un «da» e un «a» —
+parla di un progetto che cambia stato. Qui non c'e' nessuno stato: c'e' una
+scheda su una bacheca. Piegarla avrebbe voluto dire un «da» e un «a» finti in
+ogni chiamata.
+
+**Chi manda non riceve la propria mail**: e' rumore, e fa credere che l'avviso
+sia partito a tutti quando magari e' fallito per gli altri.
+
+### 5 · La porta sbagliata
+
+Il flusso di revisione stava **in cima** a `/board`, in un riquadro viola
+grande. Marco ha cliccato la cosa piu' evidente ed e' finito nel vecchio flusso
+a quattro colonne — quello che aveva gia' chiamato deludente — convinto che
+fosse «la Bacheca». **Un riquadro piu' vistoso di quello che stai cercando E'
+una porta sbagliata**, anche se dietro c'e' una funzione che serve. Adesso sta
+sotto le tue bacheche, e la prova misura le **posizioni in pixel**: se tornasse
+in cima diventerebbe rossa.
+
+### Prezzi e crescita — decisioni di Marco (in fondo al file)
+
+**7,90 EUR/mese, 79 EUR/anno, 5,90 in promozione.** Irlanda **no per ora**.
+Beta tester: **un anno di Pro gratis**, due anni + bonus per chi manda feedback
+veri. E il **«porta un amico»** che aveva proposto, sviluppato: un mese gratis
+per ogni amico che paga, tetto a dodici mesi — premio al **pagamento**, non
+all'iscrizione, perche' premiare le iscrizioni e' un invito a creare account
+finti.
+
+### Prove
+
+11 prove unitarie nuove (31 in tutto su `board-card`), 6 verifiche in browser
+nuove (28 in tutto), fra cui che il pulsante si spenga dopo il primo invio e che
+le tue bacheche stiano **sopra** il flusso di revisione.
 
 ---
 
@@ -595,19 +655,30 @@ sensazione che il prezzo andasse rivisto era giusta.
 |---|---|---|
 | Canva Pro | 110 EUR | 9,17 EUR |
 | Canva Business | 170 EUR | 14,17 EUR |
-| **Immaginia Pro (proposta)** | **69 EUR** | **6,90 EUR** |
+| **Immaginia Pro (DECISO da Marco, 30/7)** | **79 EUR** | **7,90 EUR** (5,90 in promozione) |
 
-**Perche' 6,90 e non 6,50 o 7,00.** Fra i tre ballano quaranta centesimi di
-margine: conta poco. Contano l'annuale — *69 contro 110* si legge in un secondo
-— e il fatto che un prezzo **si puo' alzare e non abbassare**: alzarlo domani si
-fa tenendo il vecchio a chi c'era gia', abbassarlo brucia chi ha appena pagato.
+**Marco ha deciso 7,90 / 79, con 5,90 di promozione** (30/7). E' un euro sopra
+la mia proposta, e la direzione e' quella giusta per la ragione detta sotto: un
+prezzo **si puo' alzare e non abbassare**, quindi partire un po' piu' alti costa
+meno che doverlo alzare dopo. *79 contro 110* si legge comunque in un secondo, e
+resta **il 28% meno di Canva** sull'annuale.
+
+**Il prezzo di lancio a 5,90 non e' uno sconto: e' una leva.** Va dichiarato
+come temporaneo e con una scadenza vera — «5,90 per i primi 500, poi 7,90» — o
+diventa il prezzo vero e alzarlo a 7,90 sembrera' un rincaro. Chi entra a 5,90
+lo tiene per sempre: e' quello che rende sensato entrare subito.
 
 ### Il conto per utente, al netto di TUTTO
 
-A 6,90 EUR IVA inclusa: meno IVA (1,24) meno Stripe (0,35) meno AI del Pro per
-un utente generoso (2,20) = **3,11 EUR**. Tolto il costo degli utenti gratuiti
-(1,5 centesimi al mese, cinquanta gratuiti per ogni pagante) restano
-**2,35 EUR** — il 34% del prezzo.
+A **7,90 EUR** IVA inclusa: meno IVA (1,42) meno Stripe (0,36) meno AI del Pro
+per un utente generoso (2,20) = **3,92 EUR**. Tolto il costo degli utenti
+gratuiti (1,5 centesimi al mese, cinquanta gratuiti per ogni pagante) restano
+**3,17 EUR** — il **40%** del prezzo, contro il 34% a 6,90.
+
+A **5,90** (promozione): meno IVA (1,06) meno Stripe (0,34) meno AI (2,20) =
+**2,30 EUR**, meno i gratuiti **1,55 EUR** — il 26%. **Regge**, ma un euro di
+margine in meno vuol dire che al pareggio servono quasi il doppio di abbonati:
+e' il motivo per cui la promozione deve avere una fine.
 
 **L'IVA e' la voce piu' dimenticata**, ed e' la piu' grossa dopo l'AI: vendere
 abbonamenti a privati in Europa vuol dire regime OSS e aliquota del paese del
@@ -617,11 +688,11 @@ cliente. Va sistemata **prima** del primo incasso.
 
 | Situazione | Abbonati |
 |---|---|
-| Solo noi due, a 6,90 | **47** |
-| Solo noi due, a 9,90 | 24 |
-| **+ una persona a partita IVA (2.000 EUR), a 6,90** | **898** |
-| + una persona a partita IVA, a 9,90 | 443 |
-| + un dipendente da 2.000 EUR **netti** (~4.000 costo azienda), a 6,90 | 1.748 |
+| Solo noi due, a **7,90** | **35** |
+| Solo noi due, a 5,90 (promozione) | 71 |
+| **+ una persona a partita IVA (2.000 EUR), a 7,90** | **666** |
+| + una persona a partita IVA, a 5,90 | 1.362 |
+| + un dipendente da 2.000 EUR **netti** (~4.000 costo azienda), a 7,90 | 1.297 |
 
 **Una sola persona dietro fa passare il pareggio da 47 a 898: diciannove
 volte.** E un dipendente non costa quello che gli dai — 2.000 netti in busta
@@ -692,7 +763,7 @@ arrivati nel piano di marketing. La pubblicita' invece non c'era proprio.
 |---|---|---|
 | **Canva Pro** | $15 | $120 (~$10/mese) |
 | **Adobe Express Premium** | $9,99 | $99,99 |
-| **Immaginia Pro** | ~~9,90€~~ → **6,90€** (4,90€ i primi) | ~~99€~~ → **69€** — vedi la correzione qui sopra |
+| **Immaginia Pro** | **7,90€** (5,90€ in promozione) | **79€** — deciso da Marco il 30/7 |
 
 **Il numero che vende non e' 9,90: e' il confronto.** Sfondo, ridimensiona e
 brand kit sono le tre cose per cui si paga il Pro di Canva, e da noi stanno nel
@@ -7852,3 +7923,52 @@ Code: widget e mini-app generati da prompt; fonte open-design Apache-2.0)
 · fotoritocco PRO (maschere di livello, pennelli, timeline — fonti MIT:
 miniPaint, BitMappery) · **OCR V2** (PaddleOCR Apache-2.0) · collaborazione
 in tempo reale. Fonti verificate in CONTINUA → "Bottino di ricerca".
+
+
+---
+
+## 💶 Prezzi e crescita — le decisioni di Marco del 30/7
+
+**Prezzo: 7,90 EUR/mese, 79 EUR/anno, 5,90 in promozione.** Conti rifatti qui
+sopra: a 7,90 restano 3,17 EUR netti per utente (il 40%), e il pareggio con due
+persone senza stipendio e' a **35 abbonati annuali**.
+
+**Irlanda: no per ora**, non ci sono i numeri. Giusto: 350-400 EUR al mese di
+domiciliazione sono 4.800 l'anno, che a 7,90 vogliono dire **51 abbonati che
+lavorano solo per pagare la casella postale**. Si riapre quando il fatturato la
+rende una scelta fiscale invece che una scommessa.
+
+### Beta tester — deciso
+
+**Un anno di Pro gratis.** Chi manda feedback **veri** (non «bello», ma «questo
+non funziona, ecco come»): **due anni + bonus**.
+
+Il punto da decidere e' *chi giudica* cosa e' un feedback vero, perche' se non
+si dichiara prima diventa una promessa che qualcuno si sentira' tradita.
+Proposta: **tre segnalazioni accettate** — dove «accettata» vuol dire che ha
+prodotto una correzione o una voce di roadmap — valgono il secondo anno. E' un
+criterio verificabile, si conta da solo, e chi lo legge sa cosa deve fare.
+
+**Un anno gratis costa poco e vale molto**: costo vero ~2,20 EUR/mese di AI, cioe'
+**26 EUR l'anno**, contro un feedback che a pagamento non compreresti.
+
+### Programma «porta un amico» — l'idea di Marco, sviluppata
+
+Codice personale per ognuno. Chi porta un abbonato **paganti**:
+
+| | Chi invita | Chi entra |
+|---|---|---|
+| Proposta | **1 mese gratis** per ogni amico che paga | **il primo mese a 1 EUR** |
+| Tetto | massimo **12 mesi** l'anno | — |
+
+**Perche' mesi e non soldi.** Un premio in denaro va dichiarato, tassato, e
+pagato con un bonifico: e' contabilita' vera per pochi euro. Un mese di
+abbonamento costa a noi **2,20 EUR** di AI e vale **7,90** a chi lo riceve —
+il premio piu' generoso che si possa dare al costo piu' basso.
+
+**Perche' il premio scatta al PAGAMENTO e non all'iscrizione.** Premiare le
+iscrizioni e' un invito a creare account finti; premiare gli abbonamenti no,
+perche' un abbonamento finto costa piu' del premio.
+
+**Il tetto serve.** Senza, un solo canale grosso puo' azzerare l'incasso di un
+anno intero. Dodici mesi e' generoso e resta un costo che si sa in anticipo.

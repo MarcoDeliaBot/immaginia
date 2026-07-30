@@ -121,9 +121,26 @@ try {
   check(true, "/board mostra l'elenco delle bacheche, non piu' quattro colonne fisse");
 
   const revisione = await pg.getAttribute('[data-testid="board-revisione"]', "href");
+  check(revisione === "/board/revisione", `il flusso di revisione non e' sparito (${revisione})`);
+
+  // ── E STA SOTTO LE TUE (30/7) ──
+  // Stava in cima, in un riquadro viola grande: Marco ha cliccato la cosa piu'
+  // evidente ed e' finito nel vecchio flusso a quattro colonne, convinto che
+  // fosse «la bacheca». Un riquadro piu' vistoso di quello che stai cercando E'
+  // una porta sbagliata, anche se dietro c'e' una funzione che serve.
+  const posizioni = await pg.evaluate(() => {
+    const rev = document.querySelector('[data-testid="board-revisione"]');
+    const mie = [...document.querySelectorAll('a[href^="/board/"]')].filter(
+      (a) => a.getAttribute("href") !== "/board/revisione",
+    );
+    return {
+      rev: rev ? rev.getBoundingClientRect().top : -1,
+      prima: mie.length ? mie[0].getBoundingClientRect().top : -1,
+    };
+  });
   check(
-    revisione === "/board/revisione",
-    `il flusso di revisione non e' sparito: e' la prima voce (${revisione})`,
+    posizioni.prima > 0 && posizioni.rev > posizioni.prima,
+    `le TUE bacheche vengono prima del flusso di revisione (${Math.round(posizioni.prima)}px contro ${Math.round(posizioni.rev)}px)`,
   );
   check(
     Boolean(await pg.$('[data-testid="board-riga-b1"]')),

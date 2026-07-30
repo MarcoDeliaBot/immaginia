@@ -176,3 +176,73 @@ export const testoValido = (v: unknown, max: number): string =>
 export const MAX_DESCRIZIONE = 4000;
 export const MAX_COMMENTO = 2000;
 export const MAX_VOCE = 200;
+
+// ═══ CHI SI OCCUPA DELLA SCHEDA (v30, 30/7) ═══════════════════════════════
+// Stessa forma delle etichette: una stringa di id separati da virgola. I nomi
+// non si salvano qui — si risolvono dall'elenco dei membri che la bacheca
+// manda gia'. Copiarli vorrebbe dire un nome vecchio dopo che la persona l'ha
+// cambiato.
+
+/** Il massimo di persone su una scheda. Otto responsabili = nessuno. */
+export const MAX_ASSEGNATI = 5;
+
+/**
+ * Da stringa salvata a elenco di id.
+ *
+ * Filtra su chi e' DAVVERO membro della bacheca: qualcuno che e' stato tolto
+ * resterebbe scritto sulla scheda, e continueremmo a mandargli le mail di un
+ * lavoro a cui non ha piu' accesso.
+ */
+export const leggiAssegnati = (grezzo: unknown, membri: string[]): string[] => {
+  if (typeof grezzo !== "string" || !grezzo.trim()) return [];
+  const validi = new Set(membri);
+  const viste = new Set<string>();
+  return grezzo
+    .split(",")
+    .map((s) => s.trim())
+    .filter((s) => {
+      if (!s || !validi.has(s) || viste.has(s)) return false;
+      viste.add(s);
+      return true;
+    })
+    .slice(0, MAX_ASSEGNATI);
+};
+
+export const scriviAssegnati = (ids: unknown, membri: string[]): string =>
+  Array.isArray(ids) ? leggiAssegnati(ids.join(","), membri).join(",") : "";
+
+/** Accende o spegne una persona sulla scheda. */
+export const commutaAssegnato = (attuali: string[], id: string): string[] => {
+  if (attuali.includes(id)) return attuali.filter((x) => x !== id);
+  // Oltre il massimo NON si aggiunge in silenzio: sparire senza spiegazione
+  // sembra un difetto. Chi chiama vede che la lista non e' cambiata e lo dice.
+  return attuali.length >= MAX_ASSEGNATI ? attuali : [...attuali, id];
+};
+
+/** Le iniziali per il cerchietto. Mai vuote: un cerchio vuoto non dice chi e'. */
+export const iniziali = (nome: string, email: string): string => {
+  const base = (nome || email || "?").trim();
+  const pezzi = base.split(/[\s@.]+/).filter(Boolean);
+  if (pezzi.length >= 2) return (pezzi[0][0] + pezzi[1][0]).toUpperCase();
+  return base.slice(0, 2).toUpperCase();
+};
+
+/**
+ * Si puo' mandare l'avviso?
+ *
+ * No se non c'e' nessuno a cui mandarlo, e no se l'ultimo e' partito da meno
+ * di un'ora: dieci clic sul pulsante sono dieci mail identiche, ed e' cosi'
+ * che un avviso utile diventa una ragione per mettere il mittente fra lo spam.
+ */
+export const ATTESA_AVVISO_MS = 60 * 60 * 1000;
+
+export const puoAvvisare = (
+  assegnati: string[],
+  avvisatoIl: Date | null | undefined,
+  adesso: number,
+): boolean => {
+  if (!assegnati.length) return false;
+  if (!avvisatoIl) return true;
+  const t = avvisatoIl.getTime();
+  return !Number.isFinite(t) || adesso - t >= ATTESA_AVVISO_MS;
+};
