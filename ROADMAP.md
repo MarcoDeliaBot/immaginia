@@ -82,6 +82,77 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## ✅ DECISIONE DI MARCO (30/7) — la Bacheca: bacheche che crei tu, come Trello
+
+**Parole sue: «bacheche che crei tu, come Trello».** Era l'unica decisione che
+bloccava il rifacimento della Bacheca, ed e' presa. Quindi il modello e':
+
+- **piu' bacheche**, create dall'utente, ognuna col suo nome;
+- dentro una bacheca ci va **quello che l'utente ci mette**, non tutti i suoi
+  progetti (e' il difetto del muro di 44 bozze, vedi
+  `docs/BACHECA-DA-TASKCLOUD.md`);
+- **colonne rinominabili** e trascinamento vero con
+  `@atlaskit/pragmatic-drag-and-drop` (Apache 2.0 — il motore di Trello, Jira e
+  Confluence), coi pulsanti che restano per tastiera e telefono;
+- schede con **copertina** (la miniatura esiste gia'), contatore per colonna,
+  scadenza colorata, e l'anatomia studiata in Task Cloud;
+- niente integrazioni Google: da Task Cloud si prende il pensiero, non la
+  piattaforma.
+
+Il lavoro e' costruibile senza altre domande. In coda sta DOPO il buco degli
+abbonamenti (che perde soldi), salvo diversa indicazione di Marco.
+
+---
+
+## 📊 I NUMERI CHIESTI TRE VOLTE (30/7) — pareggio e 20.000 EUR/mese, in ABBONATI ANNUALI
+
+Marco: «qual e' il break-even? quanti paganti annuali per lo zero e per 20.000
+EUR al mese di guadagno? ricordati che in Italia le tasse sono ~51% per lo
+Stato». Risposta secca, ad abbonamento annuale da 69 EUR (margine per abbonato:
+35,47 EUR/anno con uso AI normale, 18,67 con uso vorace, tolto TUTTO — IVA,
+Stripe, AI, coda di gratuiti, infrastruttura):
+
+| Obiettivo | Uso normale | Tutti voraci |
+|---|---|---|
+| Zero, solo noi due | **38** | 71 |
+| Zero con 1 persona (2.000 EUR/mese) | 714 | 1.357 |
+| Zero con 3 persone | 2.067 | 3.927 |
+| 20.000 EUR/mese di utile alla societa' | 6.804 | 12.924 |
+| **20.000 EUR/mese NETTI in tasca (Italia)** | **13.846** | 26.302 |
+
+**Le tasse:** il «51%» di Marco e' quasi esatto — IRES+IRAP ~27,9% piu' 26% sui
+dividendi fa **~47% allo Stato**. L'**Irlanda** non porta al 12,5%: quello e'
+solo il primo strato; i dividendi a un residente italiano pagano comunque il
+26% qui, il risparmio reale e' dal ~47% al ~35%, e le regole CFC pretendono
+sostanza vera (ufficio, persone, decisioni prese li'). Ha senso ragionarci
+sopra i 100-150k di utile, con un commercialista. Meccanica, non consiglio
+fiscale.
+
+**La via corta sono le aziende:** un piano team a 129 EUR/posto (5 posti) rende
+~465 EUR/anno ad azienda — per i 20.000 netti servono **~1.057 aziende** invece
+di ~13.800 privati. Le «funzioni da azienda» che avevo declassato a «non e' il
+nostro cliente» vanno riviste: e' il cliente **piu' conveniente**.
+
+**Il tetto pubblicitario:** un abbonato vale ~71 EUR di margine in due anni →
+si puo' pagare al massimo **~23 EUR** per acquisirne uno. La pubblicita' sociale
+tipica ne costa 100-150: quindi **zero euro di ads finche' un canale non porta
+abbonati sotto i 23 EUR, misurato coi link tracciati**. La crescita viene da
+SEO, passaparola e piano gratuito; gli ads amplificano solo cio' che ha gia'
+funzionato gratis.
+
+**Le persone (la domanda «cosa faranno?»):** sviluppo, contenuti/SEO, video
+pubblicitari e controlli **li faccio io** (sono ~10-12k EUR/mese di mercato che
+spariscono). Supporto: 80% automatizzato, la prima mezza persona serve verso i
+5.000 abbonati. Commercialista: esterno, 200-400 EUR/mese, non un dipendente.
+Vendita alle aziende: la seconda persona, e si ripaga (un'azienda chiusa a
+settimana ≈ 23.000 EUR/anno di margine). **Massimo due assunzioni per arrivare
+ai 20.000 netti, non tre-quattro**: gli «84.000 EUR» di persone non esistono in
+questo piano.
+
+I conti completi, con un calcolatore, nella pagina condivisa con Marco il 30/7.
+
+---
+
 ## 💶 CORREZIONE (30/7) — il prezzo del Pro era sbagliato, e il numero da battere e' 110 EUR
 
 **Marco ha mandato il listino italiano di Canva.** Il piano che avevo scritto
