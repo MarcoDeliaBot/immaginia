@@ -33,6 +33,124 @@
 
 ---
 
+## 📌 RICHIESTA DI MARCO (30/7) — cinque cose che non trovava, e tre non c'erano davvero
+
+Marco ha elencato cinque lavori che non vedeva in roadmap. **Le ho cercate una
+per una nel repository prima di rispondere**, perché la risposta comoda («c'è
+tutto») è quella che ha già fatto ricomparire lavoro finito come da fare, e
+sparire lavoro mai fatto.
+
+| Cosa | Dov'era davvero |
+|---|---|
+| **Studio Video** | ✅ **In roadmap, e in dettaglio.** Blocco «Studio Video V2 → clone di CapCut», con l'elenco dei fatti e dei mancanti. Il problema non è la roadmap: è che sta a tremila righe da qui, quindi da fuori non esiste. Fatti: filtri per clip, split al playhead, musica, dissolvenza, testi, duplicazione, rotazione. **Restano**: sottotitoli automatici (Whisper), transizioni, velocità/rallentatore, titoli animati. **In pausa**, come dice Marco. |
+| **Musica con l'AI** | ✅ **In roadmap dal 26/7**, voce **2f**, e ferma su di lui: servono le repository che aveva indicato. Oggi c'è solo la musica di sottofondo caricata a mano. |
+| **Reel automatici** | ❌ **NON c'era.** Esistono il formato 1080×1920 e il montaggio a mano; non esiste il montaggio automatico. **Aggiunta il 30/7.** |
+| **Diagrammi di flusso con l'AI** | ❌ **NON c'era.** Lo strumento diagrammi esiste con connettori e riordino automatico delle caselle. Manca il pezzo davanti: dal testo al diagramma. **Aggiunta il 30/7.** |
+| **Presentazioni con l'AI** | 🟡 **A metà.** `/api/ai/deck-outline` scrive già la scaletta da un prompt, e l'export PowerPoint esiste. Manca il passo di mezzo: dalla scaletta alle diapositive impaginate. **La metà mancante aggiunta il 30/7.** |
+
+### Le tre voci nuove, scritte per bene
+
+**Reel automatici.** Da un testo o da un gruppo di foto a un verticale montato:
+ritmo, testi a tempo, musica. Il pezzo difficile non è il montaggio — è
+**decidere il ritmo**: quanto dura ogni scena, dove cade il testo. Il motore
+video c'è (`ffmpeg.wasm`, timeline, baking), quindi il lavoro è di nuovo
+**collegare**, non inventare.
+
+**Diagrammi di flusso scritti dall'AI.** `connector-links.ts` sa già disporre le
+caselle a livelli seguendo le frecce: è la parte che di solito costa. Manca il
+davanti — una descrizione a parole che diventa caselle e collegamenti. Il
+formato intermedio va scelto con cura: qualcosa di **strutturato e verificabile**
+(nodi e archi), non testo libero da interpretare.
+
+**Presentazioni complete.** Oggi l'AI dà la scaletta e la persona impagina. Il
+passo mancante è generare le diapositive vere: titolo, corpo, immagine,
+**col brand applicato** — e quello sappiamo già farlo, da `brand-apply.ts` (rel.
+57). Anche questa è una giunzione fra tre pezzi che esistono.
+
+### E due cose che Marco ha chiesto e non erano da nessuna parte
+
+**Un sito di prova, gemello di quello vero.** Oggi `npm run staging` riproduce la
+CI **sul mio computer**: è un'altra cosa. Un ambiente vero costa **zero** — un
+ramo `staging` su Vercel (le anteprime sono incluse nel piano gratuito) più un
+ramo del database su Neon, che è isolato e si butta via. Va fatto **prima** dei
+beta tester: dal momento in cui qualcuno usa il sito davvero, provare in
+produzione smette di essere accettabile.
+
+**Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
+contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
+scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## 🔴 RICHIESTA DI MARCO (30/7) — abbonamenti: incassare, e cosa succede quando NON si incassa
+
+**Marco, parole sue:** «facciamo gli abbonamenti… mensile o abbonamento
+automatico… **se i soldi non li prendiamo, si blocca il servizio**… se ha la
+carta di credito in scadenza bisogna avvisarlo».
+
+**Ho guardato il codice prima di rispondere, e il buco è reale.** Non è una
+funzione mancante: è che oggi **l'accesso Pro non guarda i pagamenti**.
+
+### Cosa c'è già (e funziona)
+
+Checkout Stripe in modalità abbonamento, portale di fatturazione per l'utente, e
+quattro eventi ascoltati: primo pagamento, rinnovo riuscito, abbonamento
+modificato, abbonamento cancellato. La release del 16/7 ha già chiuso due difetti
+seri qui dentro (una `WHERE` che non trovava mai la riga, e la cancellazione che
+non revocava niente).
+
+### Il difetto, detto con precisione
+
+`checkIsActive` decide l'accesso **guardando una sola cosa**: la data di fine
+periodo, più un giorno di tolleranza. Lo `status` che arriva da Stripe lo
+**salviamo** e non lo **leggiamo** mai.
+
+Il punto è cosa fa Stripe quando un rinnovo non va a buon fine: **avanza comunque
+il periodo** e mette l'abbonamento in `past_due`. Quindi noi riceviamo una data
+di fine spostata in avanti, la scriviamo, e `checkIsActive` risponde «attivo».
+
+**Conseguenza pratica: chi non paga tiene il Pro per tutto il periodo non
+pagato.** Non è una svista di poco: è esattamente il caso che Marco descrive, ed
+è quello che oggi non succede.
+
+E `invoice.payment_failed` **non è ascoltato da nessuna parte**: non lo sa
+l'utente, non lo sappiamo noi. Il primo segnale è l'abbonamento che sparisce
+settimane dopo, se Stripe è configurato per cancellare — altrimenti nemmeno
+quello.
+
+### Le altre due cose che mancano
+
+**Mensile o annuale: oggi non si sceglie.** C'è **un solo** `STRIPE_PRICE_ID`. Un
+piano annuale non è codice complicato, ma il prezzo va creato su Stripe: quello
+è l'unico pezzo che non posso fare io.
+
+**La carta in scadenza non avvisa nessuno.** Stripe manda l'evento un mese prima
+(`customer.source.expiring`), e noi non lo ascoltiamo. L'impianto per mandare la
+mail c'è già — le impostazioni SMTP nel pannello sono del 28/7.
+
+### Cosa costruirei
+
+1. **L'accesso segue il pagamento, non il calendario.** `past_due`, `unpaid` e
+   `canceled` non danno accesso Pro, con una tolleranza breve dichiarata perché
+   una carta che rimbalza una volta non deve buttare fuori qualcuno a metà
+   lavoro.
+2. **`invoice.payment_failed` ascoltato**, con una mail che dice cosa è
+   successo e il collegamento diretto al portale per aggiornare la carta.
+3. **Carta in scadenza**: avviso un mese prima, stessa strada.
+4. **Mensile o annuale** alla cassa, col piano annuale che compare solo se il
+   prezzo esiste su Stripe — così non si offre un piano che non si può comprare.
+5. **Nel pannello**: chi è in ritardo, da quanto, e quanto vale. Oggi non si
+   vede da nessuna parte.
+
+### Le decisioni che non sono mie
+
+Quanti giorni di tolleranza dopo un addebito fallito, e se il blocco è **netto**
+(le funzioni Pro si spengono) o **morbido** (si può ancora aprire e scaricare
+quello che si è già fatto, ma non crearne di nuovi). La seconda cambia quanto
+ruvido è il prodotto con chi ha semplicemente cambiato carta.
+
+---
+
 ## 📌 RICHIESTA DI MARCO (29/7) — blog scrivibile dal pannello + pannello admin riorganizzato con sidebar · ✅ CHIUSA dalla release 57
 
 **Costruiti tutti e due il 30/7** (rel. 57): il blog si scrive da `/admin`, e la
