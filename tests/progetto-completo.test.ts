@@ -20,11 +20,14 @@ import {
   type ProgettoCompleto,
 } from "@/features/mcp/progetto-completo";
 
+// Un livello c'e' sempre: dal 31/7 lo schema rifiuta un progetto vuoto, perche'
+// «un progetto senza contenuto non e' un progetto» — creare un foglio bianco e
+// chiamarlo fatto e' esattamente il buco che questa rotta esiste per chiudere.
 const base: ProgettoCompleto = {
   nome: "Post estate",
   larghezza: 1080,
   altezza: 1350,
-  livelli: [],
+  livelli: [{ tipo: "forma", forma: "rettangolo", x: 0, y: 0, larghezza: 10, altezza: 10 }],
 };
 
 /** Il canvas compilato, gia' riaperto: si guarda il documento, non la stringa. */
@@ -296,6 +299,200 @@ describe("lo schema rifiuta prima che il documento esista", () => {
     assert.equal(esito.saltati.length, 0, "nessun livello saltato in una grafica normale");
     assert.equal(esito.oggetti, 7);
     assert.equal(canvas.objects.length, 8, "sette livelli piu' il foglio");
+  });
+});
+
+describe("i bottoni si scelgono dal catalogo vero, non si inventano", () => {
+  const bottone = (extra: Record<string, unknown> = {}) =>
+    canvasDi({
+      ...base,
+      livelli: [{ tipo: "bottone", stile: "solid-blue", x: 100, y: 200, ...extra } as never],
+    }).canvas.objects[1];
+
+  it("nasce come gruppo, con la misura vera del catalogo (280×88)", () => {
+    const b = bottone();
+    assert.equal(b.type, "group");
+    assert.equal(b.width, 280);
+    assert.equal(b.height, 88);
+    assert.equal(b.left, 100);
+    assert.equal(b.top, 200);
+  });
+
+  it("i figli sono relativi al CENTRO del gruppo, non all'angolo", () => {
+    // La trappola vera: Fabric serializza i figli relativi al centro. Con le
+    // coordinate assolute il gruppo si apre SCOMPOSTO — e non da' errori.
+    const b = bottone();
+    assert.equal(b.objects[0].left, -140, "il rettangolo deve partire da -w/2");
+    assert.equal(b.objects[0].top, -44, "e da -h/2");
+  });
+
+  it("il gradiente si serializza nella forma che Fabric rilegge", () => {
+    // Un gradiente scritto male non da' errore: da' un pulsante nero.
+    const g = canvasDi({
+      ...base,
+      livelli: [{ tipo: "bottone", stile: "gradient-purple", x: 0, y: 0 } as never],
+    }).canvas.objects[1];
+    assert.equal(g.objects[0].fill.type, "linear");
+    assert.equal(g.objects[0].fill.colorStops.length, 2);
+    assert.equal(g.objects[0].fill.colorStops[0].color, "#7c3aed");
+  });
+
+  it("il testo dentro il pulsante e' centrato, o esce dal bordo", () => {
+    const b = bottone({ testo: "Scopri ora" });
+    const t = b.objects.find((o: any) => o.type === "textbox");
+    assert.ok(t, "manca il testo");
+    assert.equal(t.textAlign, "center");
+    assert.equal(t.width, 280, "il testo deve essere largo quanto il pulsante");
+    assert.deepEqual(t.styles, {});
+  });
+
+  it("senza testo resta il pulsante nudo, non un testo vuoto", () => {
+    assert.equal(bottone().objects.length, 1);
+  });
+
+  it("uno stile inventato si salta e si DICE", () => {
+    const { esito, canvas } = canvasDi({
+      ...base,
+      livelli: [{ tipo: "bottone", stile: "solid-fucsia-arcobaleno", x: 0, y: 0 } as never],
+    });
+    assert.equal(canvas.objects.length, 1, "solo il foglio");
+    assert.equal(esito.saltati.length, 1);
+    assert.match(esito.saltati[0].motivo, /sconosciuto/);
+  });
+
+  it("lo schema rifiuta uno stile che non esiste, prima di compilare", () => {
+    const r = progettoCompletoSchema.safeParse({
+      ...base,
+      livelli: [{ tipo: "bottone", stile: "inventato", x: 0, y: 0 }],
+    });
+    assert.equal(r.success, false);
+  });
+});
+
+describe("le tabelle rispecchiano quelle dell'editor", () => {
+  const tab = () =>
+    canvasDi({
+      ...base,
+      livelli: [
+        {
+          tipo: "tabella",
+          x: 40,
+          y: 60,
+          righe: [
+            ["Prodotto", "Prezzo"],
+            ["Caffè", "1,20 €"],
+            ["Cornetto", "1,50 €"],
+          ],
+        } as never,
+      ],
+    }).canvas.objects[1];
+
+  it("porta `name: \"table\"`, o l'editor non la riconosce piu'", () => {
+    // Senza quel marchio il doppio clic non la separa in celle: resta un
+    // gruppo qualsiasi, e la tabella smette di essere una tabella.
+    assert.equal(tab().name, "table");
+  });
+
+  it("ha un rettangolo e un testo per cella", () => {
+    // 3 righe × 2 colonne = 6 celle = 12 oggetti.
+    assert.equal(tab().objects.length, 12);
+  });
+
+  it("l'altezza segue il numero di righe (58 px l'una, come nell'editor)", () => {
+    assert.equal(tab().height, 3 * 58);
+  });
+
+  it("il contenuto finisce nelle celle giuste, nell'ordine giusto", () => {
+    const testi = tab()
+      .objects.filter((o: any) => o.type === "textbox")
+      .map((o: any) => o.text);
+    assert.deepEqual(testi, ["Prodotto", "Prezzo", "Caffè", "1,20 €", "Cornetto", "1,50 €"]);
+  });
+
+  it("la prima riga e' l'intestazione: viola e in grassetto", () => {
+    const t = tab();
+    const primaCella = t.objects[0];
+    const primoTesto = t.objects[1];
+    assert.equal(primaCella.fill, "#7C3AED");
+    assert.equal(primoTesto.fontWeight, 700);
+    assert.equal(primoTesto.fill, "#FFFFFF");
+  });
+
+  it("una riga piu' corta non lascia una cella senza rettangolo", () => {
+    // Righe di lunghezza diversa capitano: la tabella deve restare una griglia,
+    // non diventare una scala.
+    const t = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "tabella", x: 0, y: 0, righe: [["A", "B", "C"], ["1"]] } as never,
+      ],
+    }).canvas.objects[1];
+    assert.equal(t.objects.length, 12, "2 righe × 3 colonne × 2 oggetti");
+  });
+});
+
+describe("le pagine multiple", () => {
+  it("tre pagine diventano tre fogli, ognuno col suo id", () => {
+    const { busta } = canvasDi(
+      {
+        ...base,
+        livelli: undefined,
+        pagine: [
+          { livelli: [{ tipo: "testo", testo: "Uno", x: 0, y: 0, larghezza: 100, dimensione: 40 }] },
+          { livelli: [{ tipo: "testo", testo: "Due", x: 0, y: 0, larghezza: 100, dimensione: 40 }] },
+          { nome: "Finale", livelli: [{ tipo: "testo", testo: "Tre", x: 0, y: 0, larghezza: 100, dimensione: 40 }] },
+        ],
+      } as never,
+      [],
+    );
+    assert.equal(busta.pages.length, 3);
+    assert.equal(new Set(busta.pages.map((p: any) => p.id)).size, 3, "id tutti diversi");
+    assert.equal(busta.activePageId, busta.pages[0].id);
+    assert.equal(busta.pages[2].name, "Finale");
+    assert.equal(busta.pages[0].name, "", "senza nome resta automatico e localizzato");
+  });
+
+  it("ogni pagina ha il suo foglio `clip`, della misura del progetto", () => {
+    const { busta } = canvasDi({
+      ...base,
+      livelli: undefined,
+      pagine: [{ livelli: [] }, { livelli: [] }],
+    } as never);
+    for (const p of busta.pages) {
+      const canvas = JSON.parse(p.json);
+      assert.equal(canvas.objects[0].name, "clip");
+      assert.equal(canvas.objects[0].width, 1080);
+    }
+  });
+
+  it("il conteggio degli oggetti somma tutte le pagine", () => {
+    const { esito } = canvasDi({
+      ...base,
+      livelli: undefined,
+      pagine: [
+        { livelli: [{ tipo: "forma", forma: "rettangolo", x: 0, y: 0, larghezza: 5, altezza: 5 }] },
+        {
+          livelli: [
+            { tipo: "forma", forma: "rettangolo", x: 0, y: 0, larghezza: 5, altezza: 5 },
+            { tipo: "forma", forma: "ellisse", x: 0, y: 0, larghezza: 5, altezza: 5 },
+          ],
+        },
+      ],
+    } as never);
+    assert.equal(esito.oggetti, 3);
+  });
+
+  it("un progetto vuoto si rifiuta: un foglio bianco non e' un progetto", () => {
+    const r = progettoCompletoSchema.safeParse({ ...base, livelli: [] });
+    assert.equal(r.success, false);
+  });
+
+  it("`livelli` e `pagine` insieme si rifiutano: sarebbe ambiguo", () => {
+    const r = progettoCompletoSchema.safeParse({
+      ...base,
+      pagine: [{ livelli: [{ tipo: "testo", testo: "x", x: 0, y: 0, larghezza: 10, dimensione: 12 }] }],
+    });
+    assert.equal(r.success, false);
   });
 });
 

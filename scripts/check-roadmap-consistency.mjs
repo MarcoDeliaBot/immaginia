@@ -2282,7 +2282,7 @@ const CODA_CANONICA = [
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
-  { nome: "MCP elementi", stato: "gli elementi ricchi e le pagine multiple", pubblica: "elementi composti dell'editor" },
+  { nome: "MCP elementi", stato: "icone, adesivi, cornici, grafici e QR", pubblica: "icone, adesivi, cornici porta-foto, grafici e codici QR" },
   { nome: "MCP ticket", stato: "rispondere ai ticket", pubblica: "risposte ai ticket" },
   { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
   { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
@@ -2360,6 +2360,44 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 81 (31/7) — bottoni, tabelle, pagine multiple ──────────────────
+// I FIGLI DI UN GRUPPO SONO RELATIVI AL CENTRO. Con le coordinate assolute il
+// gruppo si apre SCOMPOSTO, e non da' nessun errore. La traduzione sta in una
+// funzione sola: se qualcuno la aggira, questa riga diventa rossa.
+const compilatore81 = read("src/features/mcp/progetto-completo.ts");
+check(
+  /left: \(f\.left as number\) - larghezza \/ 2/.test(compilatore81) &&
+    read("tests/progetto-completo.test.ts").includes("relativi al CENTRO del gruppo"),
+  "i figli dei gruppi si traducono al centro, in un posto solo",
+);
+// I BOTTONI SI PRENDONO DAL CATALOGO VERO, non si ridisegnano: uno inventato
+// somiglia al nostro senza esserlo, e nessun controllo lo vede.
+check(
+  compilatore81.includes("BUTTON_CATALOG") && compilatore81.includes("ID_BOTTONI"),
+  "i bottoni si scelgono dal catalogo del prodotto, non si descrivono",
+);
+// `name: "table"` E' IL MARCHIO che l'editor usa per riconoscerla: senza, il
+// doppio clic non la separa in celle e smette di essere una tabella.
+check(
+  compilatore81.includes('name: "table"') &&
+    read("tests/progetto-completo.test.ts").includes("l'editor non la riconosce"),
+  "la tabella compilata porta il marchio che l'editor riconosce",
+);
+// UN PROGETTO VUOTO NON SI CREA: un foglio bianco chiamato «fatto» e' il buco
+// che questa rotta esiste per chiudere.
+check(
+  compilatore81.includes("un progetto senza contenuto non e' un progetto") &&
+    compilatore81.includes("non tutti e due"),
+  "un progetto vuoto, o ambiguo fra `livelli` e `pagine`, viene rifiutato",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-81") &&
+    changelog.includes("2026.07.31-81") &&
+    continua.includes("2026.07.31-81") &&
+    publicPage.includes("pulsanti veri di Immaginia"),
+  "la release 81 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 80 (31/7) — un post completo in una chiamata sola ──────────────

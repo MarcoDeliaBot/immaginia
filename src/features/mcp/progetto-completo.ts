@@ -27,12 +27,23 @@
 
 import { z } from "zod";
 
+import { BUTTON_CATALOG } from "@/features/editor/utils/buttons";
+
+/** Gli id dei bottoni veri del prodotto: si scelgono, non si inventano. */
+export const ID_BOTTONI = BUTTON_CATALOG.map((b) => b.id) as unknown as [
+  string,
+  ...string[],
+];
+
 // ── LIMITI ───────────────────────────────────────────────────────────────────
 // Scelti per non impedire una grafica professionale vera: una locandina con
 // sessanta elementi esiste, una con seicento è un errore di ciclo. I file: 8 MB
 // l'uno perché una foto da telefono ci sta, 24 MB in tutto perché oltre non è
 // più un post, è un archivio.
 export const MAX_LIVELLI = 120;
+/** Lo stesso tetto dell'editor (`pages.ts`): due limiti diversi per la stessa
+ *  cosa sono due limiti di cui uno prima o poi si dimentica. */
+export const MAX_PAGINE = 30;
 export const MAX_ASSET = 24;
 export const MAX_ASSET_BYTE = 8 * 1024 * 1024;
 export const MAX_ASSET_TOTALE_BYTE = 24 * 1024 * 1024;
@@ -129,10 +140,39 @@ const livelloImmagine = z.object({
   descrizione: z.string().trim().max(300).optional(),
 });
 
+// ── BOTTONI (31/7, voce 18) ──────────────────────────────────────────────────
+// Si scelgono **per nome dal catalogo vero** (`utils/buttons.ts`), non si
+// descrivono: sono sedici stili disegnati apposta — pillole, gradienti, bordi,
+// frecce, ombre — e lasciarli reinventare a un assistente darebbe pulsanti che
+// somigliano a quelli di Immaginia senza esserlo. Il testo sopra è un normale
+// livello di testo, esattamente come fa una persona nell'editor.
+const livelloBottone = z.object({
+  tipo: z.literal("bottone"),
+  ...comune,
+  stile: z.enum(ID_BOTTONI),
+  /** Scritta dentro il pulsante. Senza, resta il pulsante nudo. */
+  testo: z.string().trim().max(120).optional(),
+  coloreTesto: colore.optional(),
+  /** Il pulsante ha una misura sua (280×88): questa la scala, non la deforma. */
+  scala: numeroFinito(0.2, 6).optional(),
+});
+
+// ── TABELLE ──────────────────────────────────────────────────────────────────
+const livelloTabella = z.object({
+  tipo: z.literal("tabella"),
+  ...comune,
+  /** Prima riga = intestazione, come nell'editor. */
+  righe: z.array(z.array(z.string().max(200)).min(1).max(8)).min(1).max(30),
+  larghezza: misura.optional(),
+  coloreIntestazione: colore.optional(),
+});
+
 export const livelloSchema = z.discriminatedUnion("tipo", [
   livelloTesto,
   livelloForma,
   livelloImmagine,
+  livelloBottone,
+  livelloTabella,
 ]);
 
 export const assetSchema = z.object({
@@ -151,9 +191,31 @@ export const progettoCompletoSchema = z
     template: z.boolean().optional(),
     sfondo: colore.optional(),
     asset: z.array(assetSchema).max(MAX_ASSET).optional(),
-    livelli: z.array(livelloSchema).max(MAX_LIVELLI),
+    /** I livelli della prima pagina. Resta il modo più semplice di dire
+     *  «una pagina sola», che è il caso comune. */
+    livelli: z.array(livelloSchema).max(MAX_LIVELLI).optional(),
+    // ── PAGINE MULTIPLE (31/7, voce 18) ──
+    // Un carosello o una presentazione sono più fogli della stessa misura:
+    // `projects` ha UNA coppia `width`/`height`, quindi le pagine condividono
+    // le misure del progetto — non è una semplificazione, è come è fatto il
+    // modello dati, e dirlo qui evita che qualcuno provi a mandarne di diverse.
+    pagine: z
+      .array(
+        z.object({
+          nome: z.string().trim().max(120).optional(),
+          livelli: z.array(livelloSchema).max(MAX_LIVELLI),
+        }),
+      )
+      .max(MAX_PAGINE)
+      .optional(),
   })
-  .strict();
+  .strict()
+  .refine((v) => Boolean(v.livelli?.length) || Boolean(v.pagine?.length), {
+    message: "serve almeno `livelli` o `pagine`: un progetto senza contenuto non e' un progetto",
+  })
+  .refine((v) => !(v.livelli?.length && v.pagine?.length), {
+    message: "usa `livelli` (una pagina) OPPURE `pagine` (piu' pagine), non tutti e due",
+  });
 
 export type ProgettoCompleto = z.infer<typeof progettoCompletoSchema>;
 export type LivelloSpec = z.infer<typeof livelloSchema>;
@@ -288,6 +350,149 @@ const compilaImmagine = (
   ...(l.descrizione ? { altText: l.descrizione } : {}),
 });
 
+// ── I GRUPPI, E LA TRAPPOLA DELLE COORDINATE ─────────────────────────────────
+// Fabric serializza i figli di un gruppo **relativi al CENTRO del gruppo**, non
+// al suo angolo. Costruire un gruppo a mano con coordinate assolute dà un
+// oggetto che si apre **scomposto**, con le celle sparpagliate — e non dà
+// nessun errore. Questa funzione fa la traduzione in un posto solo, così non
+// c'è un secondo posto dove sbagliarla.
+const gruppo = (
+  figli: OggettoFabric[],
+  larghezza: number,
+  altezza: number,
+  fuori: Record<string, unknown>,
+): OggettoFabric => ({
+  type: "group",
+  width: larghezza,
+  height: altezza,
+  ...fuori,
+  objects: figli.map((f) => ({
+    ...f,
+    left: (f.left as number) - larghezza / 2,
+    top: (f.top as number) - altezza / 2,
+  })),
+});
+
+const compilaBottone = (l: z.infer<typeof livelloBottone>): OggettoFabric | null => {
+  const def = BUTTON_CATALOG.find((b) => b.id === l.stile);
+  if (!def) return null;
+  const { w, h, r } = def;
+  const figli: OggettoFabric[] = [
+    {
+      type: "rect",
+      left: 0,
+      top: 0,
+      width: w,
+      height: h,
+      rx: r,
+      ry: r,
+      // Il gradiente si serializza nella forma che Fabric rilegge: `type`,
+      // `coords` e `colorStops`. Un gradiente scritto male non dà errore —
+      // dà un pulsante nero.
+      fill: def.gradient
+        ? {
+            type: "linear",
+            gradientUnits: "pixels",
+            coords: { x1: 0, y1: 0, x2: w, y2: h },
+            colorStops: [
+              { offset: 0, color: def.gradient[0] },
+              { offset: 1, color: def.gradient[1] },
+            ],
+          }
+        : (def.fill ?? ""),
+      stroke: def.stroke ?? null,
+      strokeWidth: def.strokeWidth ?? 0,
+      originX: "left",
+      originY: "top",
+      ...(def.shadow
+        ? { shadow: { color: "rgba(26,21,51,0.28)", blur: 16, offsetX: 0, offsetY: 8 } }
+        : {}),
+    },
+  ];
+  if (l.testo) {
+    // Il testo si centra sul pulsante: un testo con `originX: left` messo a
+    // metà larghezza uscirebbe dal bordo destro.
+    figli.push({
+      type: "textbox",
+      left: 0,
+      top: h / 2 - 16,
+      width: w,
+      text: l.testo,
+      fontSize: 28,
+      fontFamily: "Inter",
+      fontWeight: "bold",
+      fill: l.coloreTesto ?? (def.fill || def.gradient ? "#ffffff" : "#1a1533"),
+      textAlign: "center",
+      styles: {},
+      originX: "left",
+      originY: "top",
+    });
+  }
+  const scala = l.scala ?? 1;
+  return gruppo(figli, w, h, {
+    ...base(l),
+    scaleX: scala,
+    scaleY: scala,
+    ...(l.etichetta ? {} : { label: "Pulsante" }),
+  });
+};
+
+// La tabella rispecchia `utils/tables.ts`: stessa altezza di riga, stessa
+// intestazione viola, stesse righe alternate. Se le due divergessero, una
+// tabella creata dall'assistente sarebbe riconoscibile a occhio da una fatta a
+// mano — e sarebbe un difetto che nessun controllo vede.
+const ALT_RIGA = 58;
+
+const compilaTabella = (l: z.infer<typeof livelloTabella>): OggettoFabric => {
+  const colonne = Math.max(...l.righe.map((r) => r.length));
+  const larghezza = l.larghezza ?? 680;
+  const largCol = larghezza / colonne;
+  const altezza = l.righe.length * ALT_RIGA;
+  const figli: OggettoFabric[] = [];
+  l.righe.forEach((riga, r) => {
+    for (let c = 0; c < colonne; c += 1) {
+      const intestazione = r === 0;
+      figli.push({
+        type: "rect",
+        left: c * largCol,
+        top: r * ALT_RIGA,
+        width: largCol,
+        height: ALT_RIGA,
+        fill: intestazione
+          ? (l.coloreIntestazione ?? "#7C3AED")
+          : r % 2
+            ? "#F6F4FB"
+            : "#FFFFFF",
+        stroke: "#E7E2F3",
+        strokeWidth: 1,
+        originX: "left",
+        originY: "top",
+      });
+      figli.push({
+        type: "textbox",
+        left: c * largCol + 12,
+        top: r * ALT_RIGA + ALT_RIGA / 2 - (intestazione ? 11 : 10),
+        width: largCol - 24,
+        text: riga[c] ?? "",
+        fontSize: intestazione ? 18 : 16,
+        fontFamily: "Inter",
+        fontWeight: intestazione ? 700 : 400,
+        fill: intestazione ? "#FFFFFF" : "#1A1533",
+        styles: {},
+        originX: "left",
+        originY: "top",
+      });
+    }
+  });
+  return gruppo(figli, larghezza, altezza, {
+    ...base(l),
+    // `name: "table"` è il marchio che l'editor usa per riconoscerla: senza,
+    // il doppio clic non la separa in celle e resta un gruppo qualsiasi.
+    name: "table",
+    ...(l.etichetta ? {} : { label: "Tabella" }),
+  });
+};
+
 export interface EsitoCompilazione {
   /** Il JSON pronto per la colonna `json` del progetto. */
   json: string;
@@ -316,10 +521,22 @@ export interface EsitoCompilazione {
 export const compilaProgetto = (
   spec: ProgettoCompleto,
   asset: AssetRisolto[],
-  idPagina: string,
+  idPagina: string | string[],
 ): EsitoCompilazione => {
   const perId = new Map(asset.map((a) => [a.id, a.url]));
-  const saltati: { indice: number; motivo: string }[] = [];
+  const saltati: { indice: number; pagina?: number; motivo: string }[] = [];
+
+  // Una pagina sola (`livelli`) o piu' (`pagine`): lo schema garantisce che ne
+  // arrivi esattamente uno dei due.
+  const fogli = spec.pagine?.length
+    ? spec.pagine.map((p) => ({ nome: p.nome ?? "", livelli: p.livelli }))
+    : [{ nome: "", livelli: spec.livelli ?? [] }];
+  const idPagine = Array.isArray(idPagina) ? idPagina : [idPagina];
+
+  const compilaFoglio = (
+    livelli: LivelloSpec[],
+    numeroPagina: number,
+  ): OggettoFabric[] => {
   const oggetti: OggettoFabric[] = [
     {
       type: "rect",
@@ -336,13 +553,26 @@ export const compilaProgetto = (
     },
   ];
 
-  spec.livelli.forEach((l, indice) => {
+  livelli.forEach((l, indice) => {
     if (l.tipo === "testo") {
       oggetti.push(compilaTesto(l));
       return;
     }
     if (l.tipo === "forma") {
       oggetti.push(compilaForma(l));
+      return;
+    }
+    if (l.tipo === "bottone") {
+      const b = compilaBottone(l);
+      if (!b) {
+        saltati.push({ indice, motivo: `stile di bottone «${l.stile}» sconosciuto` });
+        return;
+      }
+      oggetti.push(b);
+      return;
+    }
+    if (l.tipo === "tabella") {
+      oggetti.push(compilaTabella(l));
       return;
     }
     // Immagine: serve un indirizzo vero. Un livello che punta a un asset che
@@ -352,6 +582,7 @@ export const compilaProgetto = (
     if (!url) {
       saltati.push({
         indice,
+        ...(fogli.length > 1 ? { pagina: numeroPagina } : {}),
         motivo: l.asset
           ? `asset «${l.asset}» non trovato fra quelli inviati`
           : "immagine senza `asset` né `url`",
@@ -360,18 +591,28 @@ export const compilaProgetto = (
     }
     oggetti.push(compilaImmagine(l, url));
   });
-
-  const canvas = JSON.stringify({
-    version: "5.3.0",
-    objects: oggetti,
-    background: spec.sfondo ?? "white",
-  });
-  const busta = {
-    v: 2 as const,
-    activePageId: idPagina,
-    pages: [{ id: idPagina, name: "", json: canvas }],
+    return oggetti;
   };
-  return { json: JSON.stringify(busta), oggetti: oggetti.length - 1, saltati };
+
+  let totale = 0;
+  const pages = fogli.map((foglio, i) => {
+    const oggetti = compilaFoglio(foglio.livelli, i);
+    totale += oggetti.length - 1;
+    return {
+      id: idPagine[i] ?? `pagina-${i + 1}`,
+      // Nome vuoto = automatico e localizzato al render: una stringa tradotta
+      // cotta nel JSON tornerebbe in italiano anche a chi usa l'inglese.
+      name: foglio.nome,
+      json: JSON.stringify({
+        version: "5.3.0",
+        objects: oggetti,
+        background: spec.sfondo ?? "white",
+      }),
+    };
+  });
+
+  const busta = { v: 2 as const, activePageId: pages[0].id, pages };
+  return { json: JSON.stringify(busta), oggetti: totale, saltati };
 };
 
 // ── GLI ASSET ────────────────────────────────────────────────────────────────

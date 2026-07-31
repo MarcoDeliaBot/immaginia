@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-80). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-81). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,55 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-81: bottoni veri, tabelle e caroselli
+
+**Voce 18.** La rel. 80 dava testi, sei forme e immagini. Qui arrivano
+**bottoni**, **tabelle** e **pagine multiple**.
+
+### I bottoni si scelgono, non si descrivono
+
+`utils/buttons.ts` ha sedici stili disegnati apposta ed e' un modulo **puro**,
+zero Fabric: l'assistente indica `stile: "gradient-purple"` e ottiene **il**
+pulsante di Immaginia. Lasciarglielo descrivere avrebbe dato pulsanti che
+*somigliano* ai nostri — raggio sbagliato di due pixel, ombra assente,
+gradiente al contrario: cose che nessun controllo vede.
+
+### La trappola dei gruppi
+
+**Fabric serializza i figli di un gruppo relativi al CENTRO, non all'angolo.**
+Con le coordinate assolute il gruppo si apre **scomposto**, e non da' nessun
+errore. La traduzione sta in **una funzione sola**, e la prova la misura: il
+rettangolo di un pulsante 280×88 deve stare a `-140, -44`.
+
+### Le tabelle rispecchiano l'originale
+
+Stessa altezza di riga, stessa intestazione viola, e soprattutto
+**`name: "table"`** — il marchio con cui l'editor la riconosce: senza, il doppio
+clic non la separa in celle. *Un elemento che somiglia a quello dell'editor
+senza esserlo e' peggio di uno che manca.*
+
+### Le pagine multiple, e il limite che non e' una scelta
+
+Ogni pagina riceve **il suo id** (due uguali si confondono nella striscia). E
+**tutte condividono le misure del progetto**, perche' `projects` ha una sola
+coppia `width`/`height` — scritto nello schema perche' nessuno ci sbatta contro.
+E' la stessa ragione per cui la coppia hero desktop+mobile resta la voce 11.
+
+### Due rifiuti nuovi
+
+**Un progetto vuoto non si crea** — un foglio bianco chiamato «fatto» e' il buco
+che questa rotta esiste per chiudere. E **`livelli` e `pagine` insieme** si
+rifiutano: un'ambiguita' risolta in silenzio e' una grafica consegnata a meta'.
+
+### Prove
+
+Da 29 a **47 unitarie**, che guardano il documento **riaperto**: figli relativi
+al centro, gradiente nella forma che Fabric rilegge (uno scritto male non da'
+errore — da' un pulsante nero), `name: "table"`, contenuto nelle celle giuste,
+tre pagine con tre id diversi.
 
 ---
 

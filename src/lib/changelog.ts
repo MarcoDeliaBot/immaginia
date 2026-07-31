@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-81",
+    date: "2026-07-31",
+    title: "L'assistente sa fare pulsanti, tabelle e caroselli",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia adesso puo' mettere nei progetti i PULSANTI veri del prodotto (sceglie fra i sedici stili, non li ridisegna), le TABELLE con intestazione e righe alternate, e creare progetti su PIU' PAGINE — caroselli e presentazioni.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-80",
     date: "2026-07-31",
     title: "Un assistente AI crea un post finito, non un foglio vuoto",

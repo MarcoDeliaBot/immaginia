@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-80`, **un post completo in una chiamata sola: l'agente non aspetta piu' nessuno**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-81`, **bottoni veri, tabelle e caroselli: l'assistente sceglie invece di inventare**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -74,7 +74,7 @@
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
 | 17 | **Briciole di pane su tutte le pagine, non su due** — *trovata il 31/7 negli screenshot di Search Console* | Search Console conta **3-4 elementi validi**, e il motivo è che `BreadcrumbList` esiste **solo** su `/modelli/[slug]` e `/modelli/[slug]/[template]`: le altre **35** URL della sitemap non ne hanno nessuna. Non è un difetto — non è mai stata scritta. Il confine: la scala di briciole deve rispecchiare la **navigazione vera**, non inventare livelli che nel sito non esistono, o Google la segnala come non valida |
-| 18 | **MCP: gli elementi ricchi e le pagine multiple** — *chiesta da Marco il 31/7* | La rel. 80 ha chiuso testi, sei forme e immagini in una chiamata. Restano i tipi **composti** dell'editor — bottoni, icone, adesivi, cornici porta-foto, grafici, tabelle, QR — e le **pagine multiple** (oggi il progetto nasce con una). Il confine invariato: ogni tipo nuovo va **validato nello schema**, o un campo sbagliato produce un foglio storto **senza errori** |
+| 18 | **MCP: icone, adesivi, cornici, grafici e QR** — *chiesta da Marco il 31/7* | Chiusi dalla rel. 81: **bottoni** (dal catalogo vero), **tabelle** e **pagine multiple**. Restano i cinque che hanno una dipendenza propria: **icone** (48 componenti `react-icons`, vanno resi in path), **adesivi** (file SVG serviti da `/stickers`), **cornici porta-foto**, **grafici** (`charts.ts` costruisce barre e torte da dati) e **QR** (serve il generatore). Il confine invariato: ogni tipo va **validato nello schema** e **rispecchiare l'originale** — un elemento che somiglia a quello dell'editor senza esserlo è peggio di uno che manca |
 | 19 | **MCP: rispondere ai ticket — prepara, Marco conferma** — *chiesta da Marco il 31/7* | Deciso da lui: l'assistente **scrive la bozza**, non la manda. Il confine: la bozza dev'essere visibilmente una bozza fino al clic, e chi la approva dev'essere registrato — un messaggio partito a nome nostro non si richiama |
 | 20 | **MCP: moderare i contenuti — prepara, Marco conferma** — *chiesta da Marco il 31/7* | Stessa forma dei ticket: l'assistente **propone**, l'azione parte dopo. Si appoggia alla voce 2 (azioni di moderazione vere), che va fatta prima: senza, non c'è niente da proporre |
 | 21 | **MCP: leggere gli utenti, modificarne i dati, mandare avvisi** — *chiesta da Marco il 31/7* | Tre cose di rischio molto diverso, e **solo la prima è innocua**. Leggere: ambito nuovo, sola lettura, niente email in chiaro. Modificare piano/ruolo/quota e mandare avvisi: **stessa regola dei ticket** — si preparano, li conferma Marco. Un avviso è una mail a persone vere: parte una volta sola |
@@ -226,6 +226,77 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+## ✅ RELEASE 2026.07.31-81 — bottoni veri, tabelle e caroselli
+
+**Voce 18.** La release 80 dava testi, sei forme e immagini. Qui arrivano i
+**bottoni**, le **tabelle** e le **pagine multiple**.
+
+### I bottoni si scelgono, non si descrivono
+
+`utils/buttons.ts` contiene **sedici stili disegnati apposta** — pillole,
+gradienti, contorni, frecce, ombre — ed è un modulo **puro**, zero Fabric.
+Quindi l'assistente indica `stile: "gradient-purple"` e ottiene **il pulsante di
+Immaginia**, non una sua approssimazione.
+
+Lasciarglielo descrivere avrebbe dato pulsanti che *somigliano* ai nostri:
+raggio sbagliato di due pixel, ombra assente, gradiente al contrario. Una cosa
+che nessun controllo vede e che si nota solo mettendo due grafiche vicine.
+
+Il testo dentro è un normale livello di testo **centrato sul pulsante**, come fa
+una persona nell'editor: con l'allineamento a sinistra uscirebbe dal bordo.
+
+### La trappola dei gruppi, che non dà errori
+
+**Fabric serializza i figli di un gruppo relativi al CENTRO, non all'angolo.**
+Costruire un gruppo con coordinate assolute produce un oggetto che si apre
+**scomposto** — le celle sparpagliate, il pulsante col testo altrove — e non
+dà nessun errore.
+
+La traduzione sta in **una funzione sola** (`gruppo`), così non c'è un secondo
+posto dove sbagliarla. La prova la misura: il rettangolo di un pulsante 280×88
+deve stare a `-140, -44`.
+
+### Le tabelle rispecchiano quelle dell'editor
+
+Stessa altezza di riga (58 px), stessa intestazione viola, stesse righe
+alternate di `utils/tables.ts` — e soprattutto **`name: "table"`**, che è il
+marchio con cui l'editor la riconosce: senza, il doppio clic non la separa in
+celle e la tabella smette di essere una tabella.
+
+Se le due divergessero, una tabella creata dall'assistente sarebbe riconoscibile
+a occhio da una fatta a mano. **Un elemento che somiglia a quello dell'editor
+senza esserlo è peggio di uno che manca.**
+
+E una riga più corta delle altre non lascia buchi: la griglia resta una griglia,
+non diventa una scala.
+
+### Le pagine multiple, e il limite che non è una scelta
+
+Un carosello o una presentazione sono più fogli. Si mandano con `pagine`, e
+ognuno riceve **il suo id** — due pagine con lo stesso id si confondono nella
+striscia dell'editor.
+
+**Tutte le pagine condividono le misure del progetto**, e non è una
+semplificazione: `projects` ha **una sola** coppia `width`/`height`. È scritto
+nello schema perché nessuno provi a mandarne di diverse e si chieda perché non
+funziona. (È anche la ragione per cui la coppia hero desktop+mobile resta la
+voce 11.)
+
+### Due rifiuti nuovi
+
+**Un progetto vuoto non si crea**: creare un foglio bianco e chiamarlo fatto è
+esattamente il buco che questa rotta esiste per chiudere. E **`livelli` e
+`pagine` insieme si rifiutano**: sarebbe ambiguo quale vince, e un'ambiguità
+risolta in silenzio è una grafica consegnata a metà.
+
+### Prove
+
+Da 29 a **47 unitarie**. Quelle che contano guardano il **documento riaperto**:
+i figli del gruppo sono relativi al centro, il gradiente si serializza nella
+forma che Fabric rilegge (uno scritto male non dà errore — dà un pulsante nero),
+la tabella porta `name: "table"`, il contenuto finisce nelle celle nell'ordine
+giusto, e tre pagine hanno tre id diversi.
 
 ## ✅ RELEASE 2026.07.31-80 — un post completo in una chiamata sola
 

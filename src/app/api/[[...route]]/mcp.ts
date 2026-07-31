@@ -358,8 +358,11 @@ const app = new Hono()
         }
       }
 
-      const idPagina = crypto.randomUUID();
-      const compilato = compilaProgetto(spec, caricati, idPagina);
+      // Un id per pagina: le pagine multiple (voce 18) ne vogliono uno ciascuna,
+      // e due pagine con lo stesso id si confondono nella striscia dell'editor.
+      const quantePagine = spec.pagine?.length ?? 1;
+      const idPagine = Array.from({ length: quantePagine }, () => crypto.randomUUID());
+      const compilato = compilaProgetto(spec, caricati, idPagine);
       const adesso = new Date();
       const [creato] = await db
         .insert(projects)
