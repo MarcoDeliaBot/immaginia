@@ -1,9 +1,6 @@
 // ── Template built-in (#79, parità LidoJS) ───────────────────────────────
 // Design professionali versionati nel repo: niente DB, disponibili anche
-// in demo e offline. Costruiti nell'editor reale con i font bundled
-// (scripts: /tmp/build_templates.js → JSON fabric + thumbnail PNG in
-// public/templates/). Il formato json è il fabric JSON "piatto" che
-// editor.loadJson() normalizza da sé (normalizeProjectJson).
+// in demo e offline. Costruiti nell'editor reale con i font bundled.
 
 import megaSale from "./templates/mega-sale.json";
 import coffeeMenu from "./templates/coffee-menu.json";
@@ -11,10 +8,7 @@ import growBusiness from "./templates/grow-business.json";
 import modernLiving from "./templates/modern-living.json";
 import summerFest from "./templates/summer-fest.json";
 import quotePost from "./templates/quote-post.json";
-// I 4 seguenti derivano da Davronov-Alimardon/canva-clone (Apache-2.0,
-// vedi THIRD-PARTY-NOTICES.md). Adattamenti: l'immagine di car-sale
-// (hostata sull'account UploadThing dell'autore, non affidabile) è stata
-// sostituita con una nostra cornice porta-foto full-page.
+import pomeraniaShampoo from "./templates/pomerania-shampoo";
 import dvCarSale from "./templates/davronov-car-sale.json";
 import dvComingSoon from "./templates/davronov-coming-soon.json";
 import dvFlashSale from "./templates/davronov-flash-sale.json";
@@ -33,6 +27,15 @@ export type BuiltinTemplate = {
 const asJson = (o: unknown) => JSON.stringify(o);
 
 export const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
+  {
+    id: "builtin-pomerania-shampoo",
+    name: "Shampoo per Pomerania — Instagram post",
+    json: asJson(pomeraniaShampoo),
+    width: 1080,
+    height: 1350,
+    isPro: false,
+    thumbnailUrl: "/templates/pomerania-shampoo.svg",
+  },
   {
     id: "builtin-mega-sale",
     name: "Mega Sale — Instagram post",
