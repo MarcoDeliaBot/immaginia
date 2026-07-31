@@ -2279,6 +2279,9 @@ const CODA_CANONICA = [
   { nome: "hero: export SEO", stato: "esportazione WebP/ZIP con i campi SEO", pubblica: "sportazione delle hero in WebP" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   { nome: "matitina checklist", stato: "matitina per correggere una riga", pubblica: "correggere il testo di una riga da spuntare" },
+  // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
+  // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
+  { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'

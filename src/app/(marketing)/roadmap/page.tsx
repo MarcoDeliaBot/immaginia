@@ -417,6 +417,8 @@ const autonomous = [
   "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
   // Chiesta da Marco il 31/7, con lo screenshot.
   "Nella bacheca, correggere il testo di una riga da spuntare senza cancellarla e riscriverla: oggi si può solo spuntare o togliere",
+  // Trovata il 31/7 negli screenshot di Search Console.
+  "Le briciole di pane in cima alle pagine — quelle che su Google mostrano il percorso invece dell'indirizzo — oggi ci sono solo sui modelli: vanno messe ovunque abbiano un senso",
 ];
 
 const active = [
