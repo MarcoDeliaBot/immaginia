@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-77",
+    date: "2026-07-31",
+    title: "Un controllo automatico instabile, reso diagnosticabile",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Uno dei controlli automatici falliva ogni tanto senza dire perche'. Non sono riuscito a farlo fallire di nuovo per capirlo, quindi invece di indovinare una correzione l'ho reso capace di raccontare cosa ha visto: la prossima volta che succede, sapremo dove guardare. Non cambia niente per chi usa Immaginia.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-76",
     date: "2026-07-31",
     title: "Il formato hero per articoli, blog e negozi",

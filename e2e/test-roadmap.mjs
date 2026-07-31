@@ -32,7 +32,7 @@ try {
   // Una sola fonte per la versione attesa: l'etichetta stampata era rimasta a
   // «-14» mentre il controllo verificava «-16», e un log che dice il falso è
   // peggio di un log assente — sembra che il test controlli un'altra cosa.
-  const ROADMAP_VERSION = "2026.07.31-76";
+  const ROADMAP_VERSION = "2026.07.31-77";
   check(
     (await page
       .locator('[data-testid="public-roadmap"]')

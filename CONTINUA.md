@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-76). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-77). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,44 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-77: una prova instabile che NON sono riuscito a riprodurre
+
+**Marco ha mandato lo screenshot di una CI rossa.** Questa voce non chiude
+niente: dice cosa ho trovato, cosa ho misurato, e cosa **non so ancora**.
+
+**Il rosso non era su `main`.** Le release 73, 74 e 75 sono passate tutte. Era su
+**PR #7**, che tocca **un solo markdown** — zero codice. Ed è proprio questo che
+lo rende un problema nostro: una prova che fallisce su un ramo che non tocca il
+codice è **instabile di suo**, e su `main` era stata solo fortunata.
+
+**L'ipotesi comoda è falsa, e l'ho misurata.** «La lista cresce ancora e il nodo
+si stacca»: no — dopo il primo risultato il conteggio resta **16 per due
+secondi**. Vero e misurato è invece che il grilletto ha `opacity: 0` senza hover
+e `1` con hover.
+
+**🔴 Non l'ho riprodotto.** 12 giri della versione vecchia con CPU rallentata
+**8×**, quattro in parallelo: zero fallimenti. Quindi **non ho una cura
+dimostrata**.
+
+**Un errore mio nel mezzo.** Il primo confronto diceva «0 fallimenti su 14», ed
+era **falso**: gli script giravano da una cartella senza `node_modules`,
+morivano su `ERR_MODULE_NOT_FOUND`, e io contavo cercando la stringa `FALLITO` —
+che uno script morto non stampa. **Quattordici crash contati come successi.** È
+la regola del 27/7 commessa da chi l'aveva scritta. Rifatto sui codici d'uscita.
+
+**Cosa ho cambiato.** Tolto `click({ force: true })` — non come cura, ma perché
+`force` salta i controlli di azionabilità e non riprova: toglierlo toglie
+l'unica cosa che impediva a Playwright di **accorgersene**. E aggiunta la
+**diagnostica al fallimento**: risultati, grilletti, opacità calcolata, popover
+nel DOM, e chi c'è davvero sotto al puntatore (`elementFromPoint`) — la domanda
+che oggi non ha risposta. Finché non si riproduce, la cosa utile è che il
+prossimo rosso arrivi **con i dati addosso**.
+
+Resta **🟡**: 12 giri verdi dimostrano che non ho rotto niente, non che il
+difetto sia chiuso.
 
 ---
 

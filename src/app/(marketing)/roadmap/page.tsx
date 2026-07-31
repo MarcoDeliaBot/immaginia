@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-76";
+const ROADMAP_VERSION = "2026.07.31-77";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-77 — non si vede da fuori, e si scrive lo stesso: la
+  // roadmap dice anche quello che NON siamo riusciti a chiudere.
+  "Uno dei nostri controlli automatici falliva ogni tanto senza dire perché. Non siamo riusciti a farlo fallire di nuovo per capirlo: invece di indovinare una correzione, l'abbiamo reso capace di raccontare cosa ha visto",
   // Release 2026.07.31-76
   "Fra i formati c'è «Hero e banner web»: l'immagine di testata di un articolo, l'anteprima che compare quando incolli il link, e i due banner per Shopify — quello largo del computer e quello verticale del telefono",
   // Release 2026.07.31-75 — non si vede da fuori, ma decide quanto in fretta

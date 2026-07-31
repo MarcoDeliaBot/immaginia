@@ -2353,6 +2353,39 @@ check(
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
 );
 
+// ── Release 77 (31/7) — la prova instabile, non riprodotta ──────────────────
+// `force: true` SALTA i controlli di azionabilita' di Playwright. Se qualcuno lo
+// rimette, il prossimo rosso torna a essere un timeout nudo — e questa volta
+// sappiamo quanto costa: due fallimenti in CI senza una sola informazione utile.
+// ⚠️ Si guardano le righe di CODICE, non il file intero: la spiegazione qui
+// dentro CITA `click({ force: true })` per dire perche' e' stato tolto, e un
+// controllo sul testo pescherebbe il commento — errore gia' fatto due volte
+// oggi, la prima con `CONDIVIDERE-CON-CHATGPT.md`.
+const righeCodice = (path) =>
+  read(path)
+    .split("\n")
+    .filter((r) => !r.trim().startsWith("//"))
+    .join("\n");
+const codiceElemMenu = righeCodice("e2e/smoke-elem-menu.mjs");
+const provaElemMenu = read("e2e/smoke-elem-menu.mjs");
+check(
+  !/force:\s*true/.test(codiceElemMenu) && codiceElemMenu.includes("elementFromPoint"),
+  "la prova del menu elementi non usa piu' `force`, e dice cosa ha visto se fallisce",
+);
+// LA MISURA CHE SMENTISCE L'IPOTESI resta scritta: senza, la prossima persona
+// rifa' la stessa indagine e riscopre lo stesso «no».
+check(
+  provaElemMenu.includes("NON SO ANCORA PERCHE'") && provaElemMenu.includes("e' FALSA"),
+  "la prova dichiara cio' che e' stato misurato e cio' che resta ignoto",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-77") &&
+    changelog.includes("2026.07.31-77") &&
+    continua.includes("2026.07.31-77") &&
+    publicPage.includes("senza dire perché"),
+  "la release 77 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 // ── Release 76 (31/7) — il formato HERO ─────────────────────────────────────
 // UN ELENCO SOLO. Il dialogo «Crea nuovo» e la ricerca del Cockpit devono
 // IMPORTARE le misure hero, non ricopiarle: e' la situazione esatta in cui il

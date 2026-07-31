@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-76</title>
+  <title>Immaginia · Stato 2026.07.31-77</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-76 · aggiornata 31 luglio 2026</p>
-    <h1>Il formato HERO c&apos;&egrave;, e la coppia responsive ha un ostacolo con un nome</h1>
+    <p class="meta">ROADMAP 2026.07.31-77 · aggiornata 31 luglio 2026</p>
+    <h1>Una prova instabile che non sono riuscito a riprodurre</h1>
     <p class="lead"><b>Nessuna funzione nuova: una rilettura integrale del repository, con la verifica prima di toccare qualsiasi documento.</b> Il prodotto sta bene &mdash; typecheck e lint puliti, <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b>, resilienza <b>41/41</b>, budget verdi, <b>12 suite su 12</b> in browser e audit SEO senza problemi su 37 pagine. A stare male erano <b>i documenti</b>: la coda non era dove il file dichiarava che fosse, questa pagina prometteva come da fare una cosa consegnata <b>nove release fa</b>, e tre lavori scritti il 30/7 non erano entrati in <b>nessun</b> elenco. E i controlli automatici erano verdi per tutto il tempo, perch&eacute; guardavano se la <b>funzione</b> fosse arrivata &mdash; mai se la <b>coda</b> avesse smesso di prometterla.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; il formato HERO</h2>
+  <h2>Ultima consegna &mdash; una prova instabile, e cosa ho fatto invece di fingere</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">77 &middot; IL ROSSO NON ERA NOSTRO</span><h3>Ma il problema s&igrave;</h3><p><code>main</code> era <b>verde</b>: le release 73, 74 e 75 sono passate tutte. Il rosso era su una <b>pull request che tocca un solo markdown</b> &mdash; zero codice. Ed &egrave; proprio questo a renderlo un problema nostro: <b>una prova che fallisce su un ramo che non tocca il codice &egrave; instabile di suo</b>, e su <code>main</code> era stata solo fortunata.</p></article>
+    <article class="card warn"><span class="tag warn">77 &middot; L&apos;IPOTESI COMODA ERA FALSA</span><h3>E l&apos;ho misurata</h3><p>&#171;La lista dei risultati cresce ancora e il nodo si stacca&#187;: <b>no</b>. Dopo il primo risultato il conteggio resta <b>16 per due secondi</b>, senza muoversi. Scritto nel file, perch&eacute; la prossima persona non la ricontrolli. Vero e misurato &egrave; invece che il grilletto ha opacit&agrave; <b>0</b> senza il mouse sopra e <b>1</b> con il mouse sopra.</p></article>
+    <article class="card warn"><span class="tag warn">77 &middot; NON L&apos;HO RIPRODOTTO</span><h3>E non spaccio una cura che non ho</h3><p><b>12 giri</b> della versione vecchia con la CPU rallentata <b>8&times;</b>, quattro in parallelo: <b>zero fallimenti</b>. Quindi non ho una cura dimostrata. La voce resta <b>gialla</b>: dodici giri verdi dimostrano che non ho rotto niente, <b>non</b> che il difetto sia chiuso.</p></article>
+    <article class="card warn"><span class="tag warn">77 &middot; UN ERRORE MIO</span><h3>Quattordici crash contati come successi</h3><p>Il primo confronto diceva &#171;0 fallimenti su 14&#187;. <b>Era falso</b>: gli script giravano da una cartella senza <code>node_modules</code>, morivano prima di partire, e io contavo cercando la stringa <code>FALLITO</code> &mdash; che uno script morto non stampa mai. &Egrave; la regola del 27/7 (<i>una verifica che passa per il motivo sbagliato &egrave; peggio di una che manca</i>) commessa da chi l&apos;aveva scritta. Rifatto sui <b>codici d&apos;uscita</b>.</p></article>
+    <article class="card ok"><span class="tag ok">77 &middot; COSA HO CAMBIATO</span><h3>Tolto quello che impediva di accorgersene</h3><p><code>click({ force: true })</code> <b>salta i controlli di azionabilit&agrave;</b> &mdash; compreso &#171;l&apos;elemento riceve davvero l&apos;evento&#187; &mdash; e non riprova. Toglierlo non guarisce il difetto: toglie l&apos;unica cosa che impediva a Playwright di <b>accorgersene</b>.</p></article>
+    <article class="card ok"><span class="tag ok">77 &middot; IL PROSSIMO ROSSO</span><h3>Arriver&agrave; coi dati addosso</h3><p>Prima usciva un timeout nudo: dopo due rossi in CI l&apos;unica informazione era &#171;non &egrave; comparso&#187;. Adesso il fallimento porta quanti risultati c&apos;erano, quanti grilletti, l&apos;opacit&agrave; calcolata, se il men&ugrave; &egrave; nel documento, e <b>chi c&apos;&egrave; davvero sotto al puntatore</b> &mdash; la domanda che oggi non ha risposta.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; il formato HERO</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">76 &middot; ONEST&Agrave; SULLA MISURA</span><h3>La specifica non era una release</h3><p>Marco ha allegato una specifica in <b>venticinque sezioni</b>: generazione AI, zone sicure, punto focale, ricomposizione mobile, quattordici modelli, esportazione ZIP, venti prove. &Egrave; un cantiere di settimane. Questa consegna porta <b>la cosa chiesta per prima</b> &mdash; il formato che mancava &mdash; per intero e verificata. Il resto &egrave; in coda, voce per voce, col confine scritto.</p></article>
     <article class="card ok"><span class="tag ok">76 &middot; CINQUE PRESET</span><h3>Hero e banner web</h3><p>Hero articolo <b>1600&times;900</b>, Full HD <b>1920&times;1080</b>, anteprima social e Open Graph <b>1200&times;630</b>, Shopify desktop <b>1600&times;500</b>, Shopify telefono <b>800&times;1200</b>. Pi&ugrave; il formato personalizzato, che valeva gi&agrave;. La categoria sta <b>prima</b> dei social: chi apre quel dialogo per un articolo cerca la testata, e finora non la trovava.</p></article>

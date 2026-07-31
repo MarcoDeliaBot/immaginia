@@ -18,12 +18,58 @@ try {
   await search.fill("button");
   await p.waitForSelector('[data-button-id]', { timeout: 10000 });
   check(true, "sezione Bottoni visibile dopo ricerca button");
-  // apri il menu del primo button
+  // ── QUESTA PROVA E' FALLITA IN CI, E NON SO ANCORA PERCHE' (31/7, rel. 77) ──
+  //
+  // Due tentativi su due, su un ramo che tocca UN SOLO markdown: nessuno aveva
+  // toccato il codice, quindi l'instabilita' e' sua e su `main` era solo stata
+  // fortunata. In locale NON si riproduce: 12 giri per versione, CPU rallentata
+  // 8x, quattro in parallelo — zero fallimenti.
+  //
+  // Ho anche misurato l'ipotesi che sembrava ovvia — «la lista cresce ancora e
+  // il nodo si stacca» — ed e' FALSA: dopo il primo risultato il conteggio
+  // resta 16 per due secondi buoni, senza muoversi. Scritto qui perche' la
+  // prossima persona non la ricontrolli.
+  //
+  // Quello che resta vero e verificato: il grilletto e' `opacity: 0` senza
+  // hover e `1` con hover (misurato), e la riga di prima usava
+  // `click({ force: true })` — che SALTA i controlli di azionabilita', compreso
+  // «l'elemento riceve davvero l'evento», e non riprova se qualcosa e' fuori
+  // posto. Toglierlo non e' una cura dimostrata: e' togliere l'unica cosa che
+  // impediva a Playwright di accorgersi del problema.
   const card = p.locator('[data-button-id]').first().locator("xpath=..");
   await card.hover();
-  await card.locator('[data-testid="element-menu-trigger"]').click({ force: true });
-  await p.waitForSelector('[data-testid="element-menu-popover"]', { timeout: 8000 });
-  check(true, "menu '...' aperto");
+  const trigger = card.locator('[data-testid="element-menu-trigger"]');
+  await trigger.click();
+  // ── SE FALLISCE, DEVE DIRE COSA HA VISTO ──
+  // Prima usciva un `TimeoutError` nudo: in CI non si poteva capire NIENTE, e
+  // infatti dopo due fallimenti l'unica informazione era «non e' comparso».
+  // Finche' non si riproduce, la cosa piu' utile e' che il prossimo rosso
+  // arrivi con i dati addosso.
+  try {
+    await p.waitForSelector('[data-testid="element-menu-popover"]', { timeout: 8000 });
+    check(true, "menu '...' aperto");
+  } catch (e) {
+    const diag = await p.evaluate(() => {
+      const t = document.querySelector('[data-testid="element-menu-trigger"]');
+      return {
+        risultati: document.querySelectorAll("[data-button-id]").length,
+        grilletti: document.querySelectorAll('[data-testid="element-menu-trigger"]').length,
+        opacita: t ? getComputedStyle(t).opacity : "assente",
+        popoverNelDom: document.querySelectorAll('[data-testid="element-menu-popover"]').length,
+        // Chi sta davvero sotto al puntatore, al centro del grilletto: se non e'
+        // il grilletto, il clic e' finito su qualcos'altro — ed e' la risposta
+        // che oggi non abbiamo.
+        sottoAlPunto: (() => {
+          if (!t) return "nessun grilletto";
+          const r = t.getBoundingClientRect();
+          const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+          return el ? `${el.tagName}${el.getAttribute("data-testid") ? `[${el.getAttribute("data-testid")}]` : ""}` : "niente";
+        })(),
+      };
+    }).catch((x) => ({ errore: String(x).slice(0, 80) }));
+    check(false, `menu '...' NON aperto — ${JSON.stringify(diag)} · ${String(e).slice(0, 80)}`);
+    throw e;
+  }
   // tag mostrati
   const tagCount = await p.locator('[data-testid="element-menu-popover"] span').count();
   check(tagCount > 0, `tag mostrati nel menu (${tagCount})`);
