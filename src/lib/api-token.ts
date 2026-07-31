@@ -8,7 +8,22 @@ import { apiTokens } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const API_TOKEN_PREFIX = "img_pat_";
-export const API_TOKEN_SCOPES = ["projects:read", "commands:write"] as const;
+// ── GLI AMBITI DI UN TOKEN ───────────────────────────────────────────────────
+// `projects:write` (31/7) permette di CREARE progetti e template. Aggiungerlo
+// qui **non lo regala ai token già emessi**, ed è voluto: gli ambiti si
+// salvano dentro la riga del token al momento della creazione, e
+// `parseApiTokenScopes` filtra ciò che trova contro questo elenco. Un token
+// vecchio continua a portare i suoi due ambiti e basta.
+//
+// La conseguenza va detta perché sembra un difetto e non lo è: per far creare
+// progetti a un'automazione serve **un token nuovo**. Il contrario — allargare
+// i poteri di una chiave già in giro senza che nessuno l'abbia deciso — è il
+// modo in cui si scopre troppo tardi chi ce l'aveva.
+export const API_TOKEN_SCOPES = [
+  "projects:read",
+  "projects:write",
+  "commands:write",
+] as const;
 export type ApiTokenScope = (typeof API_TOKEN_SCOPES)[number];
 
 export const hashApiToken = (token: string) =>

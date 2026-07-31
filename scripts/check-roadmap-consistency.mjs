@@ -2281,6 +2281,12 @@ const CODA_CANONICA = [
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
+  // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
+  { nome: "MCP elementi", stato: "creare pagine, immagini ed elementi", pubblica: "elementi dell'editor" },
+  { nome: "MCP ticket", stato: "rispondere ai ticket", pubblica: "risposte ai ticket" },
+  { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
+  { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
+  { nome: "ChatGPT PR", stato: "una PR, non un push", pubblica: "proposte di codice dell'assistente arrivano come pull request" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2354,6 +2360,55 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 79 (31/7) — l'MCP sa creare ────────────────────────────────────
+// L'AMBITO NUOVO NON DEVE RAGGIUNGERE I TOKEN VECCHI. Se `parseApiTokenScopes`
+// tornasse l'elenco completo invece di filtrare, ogni chiave gia' in giro
+// guadagnerebbe il permesso di scrivere — in silenzio, senza errori, senza log.
+const tokenLib = read("src/lib/api-token.ts");
+check(
+  tokenLib.includes('"projects:write"') &&
+    tokenLib.includes("parsed.filter") &&
+    read("tests/mcp-crea-progetto.test.ts").includes("non guadagna il potere di creare"),
+  "l'ambito `projects:write` esiste e NON si applica ai token gia' emessi",
+);
+// IL TETTO. Dietro la rotta c'e' un'AI, cioe' qualcosa che sbaglia dentro un
+// ciclo: senza limite un `for` storto riempie il database, e nessuna quota lo
+// ferma (quella del 31/7 conta i file, non le righe).
+const rottaMcp = read("src/app/api/[[...route]]/mcp.ts");
+check(
+  rottaMcp.includes("consumeRateLimit(`mcp:create:") && rottaMcp.includes('"Retry-After"'),
+  "creare progetti col token ha un tetto orario, e dice quando riprovare",
+);
+// IL PROPRIETARIO NON SI SCEGLIE: niente `ownerEmail` nel corpo. Chi crea per
+// conto di altri riempie la dashboard di chiunque, e nessuno sa da dove arrivi.
+const corpoCrea = rottaMcp.slice(
+  rottaMcp.indexOf("CREARE UN PROGETTO CON UN TOKEN"),
+  rottaMcp.indexOf("API privata consumata dal server MCP"),
+);
+check(
+  corpoCrea.length > 200 &&
+    // Solo le righe di CODICE: la spiegazione qui sopra cita `ownerEmail` per
+    // dire perche' NON si accetta, e un controllo sul testo pescherebbe il
+    // commento. Terza volta oggi che questa trappola scatta.
+    !corpoCrea.replace(/^\s*\/\/.*$/gm, "").includes("ownerEmail") &&
+    corpoCrea.includes("userId: identity.userId"),
+  "il progetto creato appartiene sempre al padrone del token",
+);
+// L'ELENCO DEGLI STRUMENTI si controlla PER NOME, non contando: un numero dice
+// che sono sei, un elenco dice quali.
+check(
+  read("e2e/test-mcp-server.mjs").includes('"immaginia_create_project"') &&
+    read("e2e/test-mcp-server.mjs").includes("i sei strumenti previsti"),
+  "la prova MCP elenca gli strumenti per nome, non li conta",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-79") &&
+    changelog.includes("2026.07.31-79") &&
+    continua.includes("2026.07.31-79") &&
+    publicPage.includes("creare progetti"),
+  "la release 79 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 78 (31/7) — la matitina di «Da spuntare» ────────────────────────

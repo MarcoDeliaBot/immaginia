@@ -31,6 +31,16 @@ const mockApi = createServer(async (request, response) => {
     return;
   }
   if (request.url === "/api/mcp/projects") {
+    // Dallo stesso indirizzo passano due cose diverse: GET elenca, POST crea
+    // (31/7). Si distingue sul METODO, come fa la rotta vera.
+    if (request.method === "POST") {
+      response.end(
+        JSON.stringify({
+          data: { id: "project-2", name: "Volantino", width: 1080, height: 1350, url: "/editor/project-2" },
+        }),
+      );
+      return;
+    }
     response.end(JSON.stringify({ data: [{ id: "project-1", name: "Poster" }] }));
     return;
   }
@@ -80,7 +90,22 @@ try {
 
   const listed = await client.listTools();
   const names = listed.tools.map((tool) => tool.name);
-  check(names.length === 5, "il server espone soltanto i cinque strumenti previsti");
+  // L'elenco e' scritto per intero, non contato: un numero dice che sono sei,
+  // un elenco dice QUALI. Il giorno in cui qualcuno ne aggiunge uno che legge
+  // gli utenti o cancella progetti, questa riga diventa rossa e lo nomina —
+  // che e' l'unica cosa che conta su una superficie esposta a un assistente.
+  const ATTESI = [
+    "immaginia_apply_commands",
+    "immaginia_command_reference",
+    "immaginia_command_status",
+    "immaginia_create_project",
+    "immaginia_inspect_project",
+    "immaginia_list_projects",
+  ];
+  check(
+    JSON.stringify([...names].sort()) === JSON.stringify(ATTESI),
+    `il server espone esattamente i sei strumenti previsti (${[...names].sort().join(", ")})`,
+  );
   check(names.includes("immaginia_apply_commands"), "lo strumento per i comandi è disponibile");
   check(
     listed.tools.every((tool) => tool.inputSchema?.additionalProperties === false),
@@ -137,6 +162,26 @@ try {
   });
   check(reference.structuredContent?.atomic === true, "documenta esplicitamente l’atomicità");
   check(reference.structuredContent?.commandTypes?.length === 9, "documenta tutti i nove comandi supportati");
+
+  // ── CREARE UN PROGETTO (31/7) ──
+  // Si guarda il CORPO che parte, non solo che lo strumento risponda: uno
+  // strumento che accetta le misure e poi manda altro passerebbe qualunque
+  // controllo sulla risposta.
+  const creato = await client.callTool({
+    name: "immaginia_create_project",
+    arguments: { name: "Volantino", width: 1080, height: 1350 },
+  });
+  check(creato.structuredContent?.data?.id === "project-2", "crea un progetto e ne torna l’id");
+  const creazione = requests.find((r) => r.method === "POST" && r.url === "/api/mcp/projects");
+  check(Boolean(creazione), "usa POST /projects, non la rotta dei comandi");
+  check(
+    creazione?.body?.width === 1080 && creazione?.body?.height === 1350,
+    `manda le misure chieste (${creazione?.body?.width}×${creazione?.body?.height})`,
+  );
+  check(
+    creazione?.body?.json === undefined,
+    "non inventa il JSON del documento: il foglio nasce vuoto e si compone coi comandi",
+  );
 
   check(requests.every((request) => request.authorization === `Bearer ${token}`), "autentica ogni richiesta HTTP col PAT");
   check(!stderr.includes(token), "non scrive mai il token nei log del protocollo");

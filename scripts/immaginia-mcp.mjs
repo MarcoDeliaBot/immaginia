@@ -112,6 +112,40 @@ server.registerTool(
   safeTool(async () => toolResult(await apiRequest("/projects"))),
 );
 
+// ── CREARE UN PROGETTO (31/7, richiesta di Marco) ───────────────────────────
+// Fino a oggi questo server sapeva leggere e mettere in coda modifiche, ma non
+// creare: «costruisci un progetto nuovo» non era rimandato, era impossibile.
+//
+// Serve un token con l'ambito `projects:write`, che i token emessi PRIMA del
+// 31/7 non hanno: e' voluto, e la descrizione lo dice — altrimenti l'assistente
+// legge un 403 e non capisce che deve solo rifare il token.
+server.registerTool(
+  "immaginia_create_project",
+  {
+    title: "Create an Immaginia project",
+    description:
+      "Create a new empty project (or template) owned by the authenticated user, then edit it with immaginia_apply_commands. " +
+      "Requires a token with the projects:write scope: tokens issued before 31 July 2026 do not have it — create a new one in Account → MCP access. " +
+      "Rate limited to 50 creations per hour per token.",
+    inputSchema: z.object({
+      name: z.string().trim().min(1).max(200).describe("Project name shown in the dashboard"),
+      width: z.number().int().min(50).max(8000).describe("Canvas width in pixels"),
+      height: z.number().int().min(50).max(8000).describe("Canvas height in pixels"),
+      template: z
+        .boolean()
+        .optional()
+        .describe("Create it as a reusable template instead of a normal project"),
+    }).strict(),
+    // Il `json` del documento NON e' un parametro: un assistente che scrive a
+    // mano il JSON di Fabric produce fogli storti senza nessun errore. Si crea
+    // vuoto e si compone con i comandi, che sono validati uno per uno.
+  },
+  safeTool(async (input) =>
+    toolResult(
+      await apiRequest("/projects", { method: "POST", body: JSON.stringify(input) }),
+    )),
+);
+
 server.registerTool(
   "immaginia_inspect_project",
   {

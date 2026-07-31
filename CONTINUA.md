@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-78). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-79). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,74 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-79: l'MCP sa creare
+
+**Marco: «modifica l'MCP in modo che possa creare template, pagine, immagini,
+elementi e progetti; scrivere codice; rispondere ai ticket; moderare i
+contenuti; aggiornare gli utenti»**, poi precisato: *«l'obiettivo è permettere a
+ChatGPT di creare in autonomia dei template e dei progetti»*.
+
+### Non era rimandato: era impossibile
+
+L'MCP sapeva elencare, ispezionare e mettere in coda. In
+`api/[[...route]]/mcp.ts` non esisteva **una sola scrittura** sulla tabella
+`project`, e `/api/projects` pretende il cookie di sessione.
+
+### Perché non ho riusato `/api/templates/ingest`
+
+Crea progetti e funziona dal 22/7, ma si apre con `ADMIN_SETUP_KEY` — **la
+chiave che apre anche le migrazioni**. Un PAT invece si revoca da solo,
+appartiene a una persona e porta scritto cosa può fare.
+
+### Tre scelte, e la ragione di ognuna
+
+**L'ambito `projects:write` non raggiunge i token vecchi.** Gli ambiti si
+salvano nella riga del token quando nasce; `parseApiTokenScopes` filtra contro
+l'elenco corrente. Serve un token nuovo — e va detto nella descrizione dello
+strumento, o l'assistente legge un 403 e non capisce.
+
+**Cinquanta creazioni all'ora per token.** Dietro c'è un'AI, cioè qualcosa che
+sbaglia **dentro un ciclo**; nessuna quota lo fermerebbe (quella del 31/7 conta
+i file, non le righe).
+
+**Il `json` non è un parametro dello strumento.** Un assistente che scrive a
+mano il JSON di Fabric produce fogli storti **senza errori**: il foglio nasce
+vuoto e si compone coi comandi, validati uno per uno.
+
+### 🔴 Dove l'obiettivo di Marco si ferma, e va detto
+
+**Creare il foglio sì, riempirlo no.** `executeEditorCommands` pretende un
+`fabric.Canvas`: i comandi restano in coda finché **Marco apre il progetto nel
+browser**. Quindi «ChatGPT crea in autonomia» oggi arriva a metà.
+
+Tre strade, proposte a Marco:
+- **A** canvas headless sul server (`node-canvas`): dipendenza binaria da
+  compilare in CI;
+- **B** una pagina «operaia» che svuota la coda: zero dipendenze, serve una
+  scheda aperta;
+- **C** *(consigliata)* l'AI manda una **descrizione validata** e il **server la
+  compila** in JSON Fabric. Costruire quel JSON **non richiede un canvas** —
+  serve solo per disegnarlo — e la strada è già provata: `/api/templates/ingest`
+  riceve JSON Fabric da n8n e funziona dal 22/7.
+
+### Le decisioni prese con Marco sulle altre quattro richieste
+
+**Codice → pull request**, fuori dal token Immaginia: un PAT che scrive nel
+repository è un PAT che, se esce, manda in produzione qualunque cosa.
+**Ticket e moderazione → prepara, conferma lui.** **Utenti**: leggere, ma
+modificare dati e mandare avvisi seguono la stessa regola dei ticket — un avviso
+è una mail a persone vere e parte una volta sola. Tutte in coda, voci 18-22.
+
+### Prove
+
+7 unitarie sugli ambiti, e quella che conta è al contrario: *un token emesso
+prima non guadagna il potere di creare*. MCP end-to-end **23/23**, che guarda il
+**corpo che parte** (`POST /projects` con le misure, senza `json`). E il
+controllo sul numero di strumenti è diventato un **elenco per nome**: un numero
+dice che sono sei, un elenco dice **quali**.
 
 ---
 

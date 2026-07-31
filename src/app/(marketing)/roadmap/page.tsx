@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-78";
+const ROADMAP_VERSION = "2026.07.31-79";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-79
+  "Un assistente AI collegato a Immaginia adesso può creare progetti e modelli da solo, con un permesso che tu gli dai e che puoi ritirare quando vuoi — prima poteva solo guardare e proporre modifiche",
   // Release 2026.07.31-78
   "Nella bacheca puoi correggere il testo di una riga da spuntare: premi la matitina, scrivi e vai. Prima si poteva solo spuntarla o cancellarla, e chi sbagliava una parola doveva rifarla perdendo la spunta",
   // Release 2026.07.31-77 — non si vede da fuori, e si scrive lo stesso: la
@@ -420,6 +422,12 @@ const autonomous = [
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   "Le briciole di pane in cima alle pagine — quelle che su Google mostrano il percorso invece dell'indirizzo — oggi ci sono solo sui modelli: vanno messe ovunque abbiano un senso",
+  // Le quattro richieste MCP del 31/7 rimaste aperte dopo la rel. 79.
+  "Far creare all'assistente anche gli elementi dell'editor: bottoni, icone, adesivi, frecce, cornici, grafici e tabelle",
+  "Far preparare all'assistente le risposte ai ticket: le scrive lui, le mandi tu",
+  "Far proporre le azioni di moderazione all'assistente, con la conferma che resta tua",
+  "Avvisi e dati degli account gestibili dall'assistente, sempre con la tua conferma prima che partano",
+  "Le proposte di codice dell'assistente arrivano come pull request da approvare, mai scritte direttamente sul sito",
 ];
 
 const active = [

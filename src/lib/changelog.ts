@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-79",
+    date: "2026-07-31",
+    title: "Un assistente AI puo' creare progetti per te",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Se colleghi un assistente AI a Immaginia (da Account -> Accesso MCP), adesso puo' creare progetti e modelli da solo: prima poteva soltanto guardare quelli che avevi gia' e proporti delle modifiche. Il permesso di creare glielo dai tu, e puoi ritirarlo quando vuoi.",
+      },
+      {
+        kind: "migliorato",
+        text: "I permessi che avevi dato prima restano quelli di prima: per far creare progetti a un assistente devi creare un permesso nuovo. Serve perche' nessuno debba scoprire dopo che una vecchia chiave aveva poteri che non gli aveva mai dato.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-78",
     date: "2026-07-31",
     title: "Le righe da spuntare si correggono",

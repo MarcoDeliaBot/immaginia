@@ -29,6 +29,7 @@ import {
   parseApiTokenScopes,
 } from "@/lib/api-token";
 import { logActivity } from "@/lib/activity";
+import { consumeRateLimit } from "@/lib/rate-limit";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 
 const idSchema = z.string().min(1).max(128);
@@ -40,7 +41,7 @@ const clientIdSchema = z
 
 const bearerError = async (
   c: any,
-  scope: "projects:read" | "commands:write",
+  scope: "projects:read" | "projects:write" | "commands:write",
 ) => {
   const auth = await authenticateApiToken(c.req.raw.headers, scope);
   if (auth.ok) return auth.identity;
@@ -207,6 +208,90 @@ const app = new Hono()
         );
       logActivity(auth.token.id, "mcp.token.revoke", id);
       return c.json({ data: { id } });
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // CREARE UN PROGETTO CON UN TOKEN (31/7, richiesta di Marco)
+  // ═══════════════════════════════════════════════════════════════════════════
+  //
+  // ── PERCHE' NON BASTAVA QUELLO CHE C'ERA ──
+  // L'MCP sapeva elencare, ispezionare e METTERE IN CODA modifiche, ma non
+  // creare: nel file non esisteva una sola scrittura sulla tabella `project`.
+  // Quindi «ChatGPT costruisce un progetto nuovo» non era rimandato — era
+  // impossibile. E `/api/projects` vuole il cookie di sessione, che
+  // un'automazione non ha.
+  //
+  // ── PERCHE' NON RIUSO `/api/templates/ingest` ──
+  // Quella rotta esiste dal 22/7 per n8n, ma si apre con `ADMIN_SETUP_KEY`:
+  // **la chiave che apre anche le migrazioni del database**. Darla a un
+  // assistente esterno per fargli creare un volantino e' sproporzionato, e in
+  // caso di fuga non si puo' revocare senza rompere tutto il resto. Un PAT si
+  // revoca da solo, appartiene a UNA persona, e porta scritto cosa puo' fare.
+  //
+  // ── IL TETTO, CHE NON E' UNA FORMALITA' ──
+  // Dietro a questa rotta c'e' un'AI, cioe' qualcosa che puo' sbagliare in un
+  // ciclo. Senza limite, un `for` andato storto riempie il database di
+  // migliaia di progetti in un minuto — e non c'e' nessuna quota che lo fermi:
+  // quella del 31/7 conta i FILE caricati, non le righe. Cinquanta all'ora per
+  // token: abbastanza per una fabbrica di template, poco per un disastro.
+  .post(
+    "/projects",
+    bodyLimit({ maxSize: 3_500_000 }),
+    zValidator(
+      "json",
+      z.object({
+        name: z.string().trim().min(1).max(200),
+        // Stessi limiti di `/api/templates/ingest`: due limiti diversi per la
+        // stessa domanda sono due limiti di cui uno prima o poi si dimentica.
+        width: z.number().int().min(50).max(8000),
+        height: z.number().int().min(50).max(8000),
+        // Senza `json` nasce un progetto VUOTO, che e' il caso piu' comune:
+        // l'assistente crea il foglio e poi ci lavora con i comandi.
+        json: z.string().min(2).max(3_000_000).optional(),
+        template: z.boolean().optional(),
+      }),
+    ),
+    async (c) => {
+      const identity = await bearerError(c, "projects:write");
+      if (identity instanceof Response) return identity;
+      const limite = consumeRateLimit(`mcp:create:${identity.tokenId}`, 50, 3_600_000);
+      if (!limite.allowed) {
+        // Il `Retry-After` non e' cortesia: senza, un'automazione riprova
+        // subito e resta bloccata a girare a vuoto.
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      const corpo = c.req.valid("json");
+      const adesso = new Date();
+      const [creato] = await db
+        .insert(projects)
+        .values({
+          // Il proprietario e' SEMPRE il padrone del token: non si accetta un
+          // `ownerEmail` dal corpo. Chi puo' creare per conto di altri puo'
+          // riempire la dashboard di chiunque, e nessuno sa da dove arrivi.
+          userId: identity.userId,
+          name: corpo.name,
+          width: corpo.width,
+          height: corpo.height,
+          json: corpo.json ?? "",
+          isTemplate: corpo.template ? true : null,
+          createdAt: adesso,
+          updatedAt: adesso,
+        })
+        .returning({ id: projects.id });
+      if (!creato) return c.json({ error: "not-created" }, 500);
+      logActivity(identity.userId, "mcp.project.create", creato.id);
+      return c.json({
+        data: {
+          id: creato.id,
+          name: corpo.name,
+          width: corpo.width,
+          height: corpo.height,
+          template: Boolean(corpo.template),
+          url: `/editor/${creato.id}`,
+        },
+      });
     },
   )
 
