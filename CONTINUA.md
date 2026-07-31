@@ -55,6 +55,52 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
 
 ---
 
+## 31 luglio 2026 — RICHIESTA DI MARCO: la selezione a rettangolo come nei CAD
+
+**Marco, subito dopo la release 73:** *«la convenzione di AutoCAD, ereditata da
+mezzo mondo CAD: da sinistra a destra («finestra») seleziona solo ciò che sta
+interamente dentro il rettangolo; da destra a sinistra («intersezione»)
+seleziona tutto ciò che il rettangolo tocca, anche solo sfiorato.»*
+
+**Messa in coda, non costruita** — è quello che ha chiesto.
+
+**Cosa fa oggi Immaginia**, letto nel codice prima di scrivere la voce: il
+canvas nasce in `features/editor/components/editor.tsx:519` **senza**
+`selectionFullyContained`, quindi vale il predefinito di Fabric —
+**`false` = intersezione**. Una regola sola, in tutte e due le direzioni: il
+rettangolo prende tutto quello che sfiora, e non c'è modo di chiedere l'altro
+comportamento.
+
+**Perché la convenzione CAD è quella giusta.** Non è gusto: è l'unico modo di
+avere due regole **senza aggiungere né un tasto né un menu**. Il verso del
+trascinamento è un'informazione che la persona sta già producendo e che oggi
+buttiamo via. E chi non la conosce non se ne accorge, perché il caso comune —
+trascinare verso destra — continua a comportarsi come prima.
+
+**Il pezzo difficile non è la regola.** Impostare `selectionFullyContained` dal
+segno di `Δx` è una riga. Fermarsi lì vorrebbe dire costruire una funzione che
+si comporta in due modi **senza dirlo**: chi oggi si lamenta di prendere
+troppo, domani si lamenterebbe che «a volte prende e a volte no». Vanno
+insieme, nello stesso lavoro: il rettangolo **continuo o tratteggiato**, il
+verso **deciso al primo movimento e mai più cambiato** (se cambiasse a metà la
+selezione si ribalterebbe sotto le dita), una **soglia morta** di pochi pixel
+perché un trascinamento quasi verticale ha un `Δx` che oscilla di segno, e da
+**telefono resta l'intersezione** — col dito il verso non è un gesto
+deliberato.
+
+**La prova dovrà contare gli oggetti**, non leggere la proprietà: due oggetti,
+uno dentro e uno a cavallo; verso destra ne seleziona **uno**, verso sinistra
+**due**. Un test che guardasse `selectionFullyContained` resterebbe verde anche
+se Fabric smettesse di applicarlo.
+
+**Registrata dove serve** — ed è la prima voce entrata in coda *dopo* che
+l'elenco canonico esiste: è bastato aggiungere una riga a `CODA_CANONICA`
+perché il gate pretendesse `docs/STATO.html` e la roadmap pubblica. Controprova
+fatta: togliendola da una delle due, rosso e nominata. Da 280 a **282**
+controlli.
+
+---
+
 ## 31 luglio 2026 — RELEASE 2026.07.31-73: la coda torna in cima, e smette di promettere il fatto
 
 **Marco: «rileggi attentamente tutto, fai un'analisi approfondita, verifica che

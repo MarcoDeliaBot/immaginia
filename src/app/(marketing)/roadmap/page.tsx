@@ -397,6 +397,8 @@ const autonomous = [
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
+  // Chiesta da Marco il 31/7.
+  "Selezione a rettangolo con la convenzione dei CAD: trascinando verso destra prendi solo ciò che sta tutto dentro, verso sinistra anche ciò che il rettangolo sfiora appena — e il rettangolo cambia aspetto per dirti quale delle due sta facendo",
 ];
 
 const active = [

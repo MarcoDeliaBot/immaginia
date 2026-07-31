@@ -67,6 +67,7 @@
 | 8 | **Voto e moderazione della roadmap**, ciclo ticket→rilascio | `tickets` ha già `roadmapPublic` e `roadmapStatus`; accanto, nel codice, c'è scritto «regole di voto/moderazione: da definire». Definirle è il lavoro |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
+| 11 | **Selezione a rettangolo con la convenzione CAD** — *chiesta da Marco il 31/7* | Il verso del trascinamento **cambia la regola**: da sinistra a destra prende solo ciò che è **interamente dentro**, da destra a sinistra prende **tutto ciò che tocca**. Il confine: non basta impostare l'opzione di Fabric — va **detto a chi trascina** quale delle due regole è attiva, mentre la sta usando (vedi sotto) |
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -79,6 +80,72 @@
 | **Sito di prova gemello** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Costa **zero** (ramo `staging` su Vercel + ramo del database su Neon), ma tocca due account che sono suoi. Va fatto **prima** dei beta tester: da quando qualcuno usa il sito davvero, provare in produzione smette di essere accettabile |
 | **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
+
+---
+
+## 📌 RICHIESTA DI MARCO (31/7) — la selezione a rettangolo come nei CAD
+
+**Marco:** *«la convenzione di AutoCAD, ereditata da mezzo mondo CAD: da
+sinistra a destra («finestra») seleziona solo ciò che sta interamente dentro il
+rettangolo; da destra a sinistra («intersezione») seleziona tutto ciò che il
+rettangolo tocca, anche solo sfiorato.»*
+
+### Cosa fa Immaginia oggi
+
+**Una regola sola, e non è quella che uno si aspetta.** Il canvas si costruisce
+in `features/editor/components/editor.tsx` senza impostare
+`selectionFullyContained`: vale quindi il valore predefinito di Fabric, cioè
+**`false` = intersezione**. Tirando un rettangolo si prende tutto quello che
+viene **sfiorato**, in tutte e due le direzioni — e chi voleva prendere solo il
+gruppo interno si ritrova dentro anche lo sfondo.
+
+Non c'è nessun modo, oggi, di chiedere l'altro comportamento.
+
+### Perché la convenzione CAD è quella giusta
+
+Non è una preferenza estetica: è **l'unico modo di avere due regole senza
+aggiungere né un tasto né un menu**. Il verso del trascinamento è
+un'informazione che la persona sta già producendo, e che oggi buttiamo via.
+
+| Verso | Nome CAD | Regola | Quando serve |
+|---|---|---|---|
+| **→** sinistra→destra | **finestra** | solo ciò che è **interamente** dentro | prendere un gruppo **senza** lo sfondo che ci sta sotto |
+| **←** destra→sinistra | **intersezione** | tutto ciò che il rettangolo **tocca** | prendere una fila lunga sfiorandola, senza racchiuderla tutta |
+
+E la conoscono già in tanti: AutoCAD, Fusion, SolidWorks, Inkscape, QGIS,
+Blender. Chi disegna per lavoro la cerca; chi non la conosce **non se ne
+accorge**, perché il caso comune — trascinare verso destra intorno a delle
+cose — continua a funzionare.
+
+### Il pezzo difficile non è la regola: è dirla mentre succede
+
+Impostare `selectionFullyContained` in base al segno di `Δx` è **una riga**.
+Se ci si ferma lì, però, si è costruita una funzione che si comporta in due
+modi diversi **senza dirlo**: la stessa gente che oggi si lamenta di prendere
+troppo, domani si lamenterà che «a volte prende e a volte no». Un
+comportamento che cambia in silenzio è peggio di un comportamento sbagliato ma
+costante.
+
+Quindi vanno insieme, nello stesso lavoro:
+- il **rettangolo cambia aspetto** — continuo per la finestra, tratteggiato per
+  l'intersezione — come fanno i CAD da trent'anni;
+- **il verso si decide alla prima frazione di movimento e non cambia più**
+  durante il trascinamento: se cambiasse a metà, chi torna indietro col mouse
+  vedrebbe la selezione ribaltarsi sotto le dita;
+- **una soglia morta di pochi pixel**, perché un trascinamento quasi verticale
+  ha un `Δx` che oscilla fra positivo e negativo, e senza soglia il rettangolo
+  sfarfallerebbe fra le due modalità;
+- **da telefono resta l'intersezione**: col dito il verso non è un gesto
+  deliberato, e regalare una regola invisibile a chi non può vederla è peggio
+  del non averla.
+
+### La prova che serve
+
+Non «l'opzione è impostata», ma **l'effetto**: due oggetti, uno dentro e uno a
+cavallo del rettangolo; trascinando verso destra si seleziona **uno**, verso
+sinistra **due**. Contare gli oggetti selezionati, non leggere una proprietà —
+un test che guardasse `selectionFullyContained` resterebbe verde anche se
+Fabric smettesse di applicarlo.
 
 ---
 

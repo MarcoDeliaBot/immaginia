@@ -2268,6 +2268,11 @@ const CODA_CANONICA = [
   { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
+  // Chiesta da Marco il 31/7: la convenzione di AutoCAD sul verso del
+  // trascinamento. Prima voce entrata nella coda DOPO che l'elenco canonico
+  // esiste — e infatti e' bastato aggiungere questa riga perche' il gate
+  // pretendesse le altre due superfici.
+  { nome: "selezione CAD", stato: "convenzione dei CAD", pubblica: "convenzione dei CAD" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
