@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-83";
+const ROADMAP_VERSION = "2026.07.31-84";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-84
+  "L'assistente AI adesso sa mettere nei progetti i codici QR e i grafici a torta e a linea. Il QR è fatto di rettangoli veri, non è un'immagine: lo ricolori con un clic e lo stampi grande senza sgranare — e se i colori scelti lo renderebbero illeggibile da un telefono, non viene disegnato e ti viene detto perché",
   // Release 2026.07.31-83
   "Un assistente AI può leggere le richieste di assistenza e preparare una risposta, ma non mandarla: compare come bozza nel pannello e parte solo quando una persona la conferma",
   // Release 2026.07.31-82
@@ -430,12 +432,12 @@ const autonomous = [
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   "Le briciole di pane in cima alle pagine — quelle che su Google mostrano il percorso invece dell'indirizzo — oggi ci sono solo sui modelli: vanno messe ovunque abbiano un senso",
-  // Le quattro richieste MCP del 31/7 rimaste aperte dopo la rel. 79.
-  "Far creare all'assistente anche i codici QR e i grafici a torta: icone, adesivi, cornici e grafici a barre ci sono già",
-  "Far preparare all'assistente le risposte ai ticket: le scrive lui, le mandi tu",
+  // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici
+  // (rel. 84), risposte ai ticket e codice via pull request (rel. 83) — sono
+  // state tolte da qui il giorno stesso: una coda che promette il fatto è il
+  // difetto che la release 73 esiste per aver chiuso.
   "Far proporre le azioni di moderazione all'assistente, con la conferma che resta tua",
   "Avvisi e dati degli account gestibili dall'assistente, sempre con la tua conferma prima che partano",
-  "Le proposte di codice dell'assistente arrivano come pull request da approvare, mai scritte direttamente sul sito",
 ];
 
 const active = [

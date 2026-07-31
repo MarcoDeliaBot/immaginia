@@ -2282,7 +2282,6 @@ const CODA_CANONICA = [
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
-  { nome: "MCP elementi", stato: "il QR, e i grafici a torta e a linea", pubblica: "codici QR e i grafici a torta" },
   { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
   { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
 ];
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "selezione CAD (rel. 74)", frase: "convenzione dei CAD" },
   { nome: "matitina di «Da spuntare» (rel. 78)", frase: "matitina per correggere una riga" },
   { nome: "tetto sul peso dell'editor (rel. 75)", frase: "tetto sul peso dell'editor" },
+  { nome: "QR e grafici torta/linea (rel. 84)", frase: "il QR, e i grafici a torta" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2412,6 +2412,87 @@ check(
     continua.includes("2026.07.31-83") &&
     publicPage.includes("preparare una risposta, ma non mandarla"),
   "la release 83 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 84 (31/7) — torta, linea e QR: la voce 18 chiusa ───────────────
+// ⚠️ IL DIFETTO CHE NESSUNO VEDE: un QR che non si legge.
+// Il quadrato c'e', sta nel posto giusto, e il telefono non lo prende. Non da'
+// nessun errore, e chi l'ha stampato lo scopre dai clienti. Due regole dello
+// standard, e tutte e due si controllano qui perche' togliere il controllo
+// costerebbe una riga e non romperebbe niente.
+const qrMcp = read("src/features/mcp/qr-mcp.ts");
+const schemaMcpQr = read("src/features/mcp/progetto-completo.ts");
+const strumentoMcpQr = read("scripts/immaginia-mcp.mjs");
+check(
+  qrMcp.includes("MARGINE_QR = 4"),
+  "il QR porta la zona di silenzio di 4 moduli dello standard",
+);
+check(
+  qrMcp.includes("CONTRASTO_QR_MINIMO = 3") &&
+    schemaMcpQr.includes("motivoQrIllegibile"),
+  "un QR chiaro su scuro, o con poco contrasto, viene SALTATO col motivo",
+);
+// LA PROVA IN BROWSER esiste ed e' in package.json. Le prove pure verificano la
+// geometria che ho calcolato io; `left`/`top` dentro un gruppo li decide Fabric,
+// e li' si puo' avere ragione a tavolino e torto sullo schermo.
+check(
+  existsSync(resolve(root, "e2e/smoke-mcp-grafici.ts")) &&
+    pkg.includes("test:mcp-grafici") &&
+    pkg.includes("npm run test:mcp-grafici"),
+  "la prova in browser di torta, linea e QR esiste ed e' nel «check»",
+);
+// La prova RILEGGE il QR disegnato invece di guardare che ci sia: contare i
+// rettangoli sarebbe verde anche con le corse unite male.
+check(
+  read("e2e/smoke-mcp-grafici.ts").includes("rilegge esattamente la matrice attesa"),
+  "la prova del QR ricostruisce la matrice dai pixel, non conta gli oggetti",
+);
+// I TRE STILI dichiarati dallo strumento E dal server: e' l'errore della rel. 81
+// (strumento non aggiornato, funzione irraggiungibile) che non deve tornare.
+for (const stile of ["barre", "torta", "linea"]) {
+  check(
+    schemaMcpQr.includes(`"${stile}"`) && strumentoMcpQr.includes(`'${stile}'`),
+    `lo stile di grafico «${stile}» e' dichiarato SIA nel server SIA nello strumento MCP`,
+  );
+}
+check(
+  schemaMcpQr.includes('stile: z.enum(["barre", "torta", "linea"]).default("barre")'),
+  "chi non dice `stile` ha ancora le barre della rel. 82",
+);
+// La dipendenza e' DIRETTA: usarla di rimbalzo da `qr-code-styling` funziona
+// finche' quella non cambia idea, e quel giorno si romperebbe una cosa nostra.
+check(
+  pkg.includes('"qrcode-generator"'),
+  "`qrcode-generator` e' una dipendenza dichiarata, non presa di rimbalzo",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-84") &&
+    changelog.includes("2026.07.31-84") &&
+    continua.includes("2026.07.31-84") &&
+    publicPage.includes("QR e i grafici a torta"),
+  "la release 84 e' registrata ovunque, roadmap pubblica compresa",
+);
+// ⚠️ STATO.html ERA RIMASTA ALLA 77 mentre uscivano la 78, 79, 80, 81, 82 e 83.
+// Sei release senza una riga di cronaca, e il gate verde per tutto il tempo:
+// controllava la VERSIONE scritta in cima e la CODA, mai se la pagina
+// raccontasse la consegna corrente. Quel titolo si aggiorna in una riga, quindi
+// dimenticarlo costa zero — ed e' esattamente il tipo di cosa che si dimentica.
+// Questo non recupera le sei mancanti: impedisce la settima.
+const titoloStato = stato.match(/<h1>([^<]+)<\/h1>/)?.[1];
+const titoloRelease = roadmap.match(/## ✅ RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1];
+// Confronto senza maiuscole: un titolo comincia con la maiuscola e nel testo
+// corrente della roadmap no. Distinguere le due cose renderebbe il controllo
+// rosso per una differenza che non e' un difetto — e un gate che urla per
+// niente e' un gate che si impara a ignorare.
+check(
+  Boolean(titoloStato) &&
+    Boolean(titoloRelease) &&
+    titoloStato.toLowerCase() === titoloRelease.toLowerCase(),
+  `docs/STATO.html racconta la consegna corrente («${titoloStato}» vs «${titoloRelease}»)`,
+);
+check(
+  stato.includes("Ultima consegna &mdash; il QR e i grafici a torta e a linea"),
+  "docs/STATO.html ha le schede della release 84 in cima",
 );
 
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────

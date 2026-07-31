@@ -35,6 +35,13 @@ import {
 } from "@/features/editor/utils/frame-shapes";
 import { CHART_PALETTE } from "@/features/editor/utils/charts";
 import { NOMI_ICONE, type IconaRisolta } from "@/features/mcp/icone-mcp";
+import {
+  corseScure,
+  MARGINE_QR,
+  matriceQr,
+  MAX_QR_TESTO,
+  motivoQrIllegibile,
+} from "@/features/mcp/qr-mcp";
 
 /** Le cornici porta-foto vere del prodotto. */
 export const ID_CORNICI = FRAME_CATALOG.map((f) => f.id) as unknown as [
@@ -219,12 +226,16 @@ const livelloCornice = z.object({
   colore: colore.optional(),
 });
 
-// ── GRAFICI A BARRE ──────────────────────────────────────────────────────────
-// Solo le barre, e si dice: torta e linea vogliono archi e polilinee, cioè
-// un'altra geometria — prometterle qui e darle a metà sarebbe peggio.
+// ── GRAFICI: BARRE, TORTA E LINEA ────────────────────────────────────────────
+// Le barre sono della rel. 82; torta e linea arrivano con la rel. 84 e chiudono
+// il pezzo che mancava. `stile` ha un valore di riposo: le chiamate scritte
+// prima della rel. 84 non nominano il campo e devono continuare a dare la
+// stessa identica grafica di allora — un valore predefinito diverso avrebbe
+// cambiato in silenzio il risultato di chi non ha cambiato niente.
 const livelloGrafico = z.object({
   tipo: z.literal("grafico"),
   ...comune,
+  stile: z.enum(["barre", "torta", "linea"]).default("barre"),
   dati: z
     .array(z.object({ etichetta: z.string().trim().min(1).max(40), valore: numeroFinito(0, 1e9) }))
     .min(1)
@@ -232,6 +243,21 @@ const livelloGrafico = z.object({
   larghezza: misura,
   altezza: misura,
   colori: z.array(colore).max(12).optional(),
+});
+
+// ── QR ───────────────────────────────────────────────────────────────────────
+// Quadrato per costruzione: un QR schiacciato non si legge, quindi si chiede UN
+// lato e non due. I colori si possono cambiare, ma non fino a rovinarlo — il
+// controllo sta in `qr-mcp.ts` e il livello viene **saltato con un motivo**,
+// non consegnato illeggibile.
+const livelloQr = z.object({
+  tipo: z.literal("qr"),
+  ...comune,
+  testo: z.string().trim().min(1).max(MAX_QR_TESTO),
+  lato: misura,
+  colore: colore.optional(),
+  sfondo: colore.optional(),
+  correzione: z.enum(["L", "M", "Q", "H"]).default("M"),
 });
 
 export const livelloSchema = z.discriminatedUnion("tipo", [
@@ -244,6 +270,7 @@ export const livelloSchema = z.discriminatedUnion("tipo", [
   livelloAdesivo,
   livelloCornice,
   livelloGrafico,
+  livelloQr,
 ]);
 
 export const assetSchema = z.object({
@@ -613,9 +640,7 @@ const compilaCornice = (l: z.infer<typeof livelloCornice>): OggettoFabric | null
   };
 };
 
-// Solo barre verticali: torta e linea vogliono archi e polilinee, cioe'
-// un'altra geometria. Prometterle e darle a meta' sarebbe peggio.
-const compilaGrafico = (l: z.infer<typeof livelloGrafico>): OggettoFabric => {
+const compilaGraficoBarre = (l: z.infer<typeof livelloGrafico>): OggettoFabric[] => {
   const ALT_ETICHETTA = 28;
   const SPAZIO = 10;
   const massimo = Math.max(...l.dati.map((d) => d.valore), 1);
@@ -654,6 +679,281 @@ const compilaGrafico = (l: z.infer<typeof livelloGrafico>): OggettoFabric => {
       originY: "top",
     });
   });
+  return figli;
+};
+
+// ── TORTA ────────────────────────────────────────────────────────────────────
+// ⚠️ PERCHÉ POLIGONI E NON ARCHI, che sarebbero la scelta ovvia.
+// `charts.ts` usa `fabric.Path` con un comando `A` (arco). Qui non si può: un
+// figlio di gruppo dev'essere scritto con `left`/`top` GIÀ CALCOLATI, e il
+// riquadro di un tracciato con arco Fabric lo ricava **dopo** aver convertito
+// l'arco in curve di Bézier. Il mio riquadro e il suo non coinciderebbero al
+// pixel, e il difetto sarebbe del tipo peggiore: nessun errore, spicchi
+// spostati di un capello, e uno se ne accorge guardando la torta stampata.
+//
+// Un poligono invece ha il riquadro esatto — è il minimo e il massimo dei suoi
+// punti, la stessa cosa che calcola Fabric. Campionando l'arco ogni 2° lo
+// scostamento dalla curva vera è **R·(1−cos 1°)**: su un raggio di 170 px fa
+// 0,026 px. Sotto il pixel, e soprattutto **calcolabile** invece che sperato.
+const PASSO_ARCO = (Math.PI / 180) * 2;
+
+const puntiSpicchio = (
+  cx: number,
+  cy: number,
+  raggio: number,
+  da: number,
+  a: number,
+): { x: number; y: number }[] => {
+  const punti = [{ x: cx, y: cy }];
+  const passi = Math.max(1, Math.ceil((a - da) / PASSO_ARCO));
+  for (let i = 0; i <= passi; i++) {
+    const ang = da + ((a - da) * i) / passi;
+    punti.push({ x: cx + Math.cos(ang) * raggio, y: cy + Math.sin(ang) * raggio });
+  }
+  return punti;
+};
+
+/** Un poligono figlio di gruppo: `left`/`top` sono il minimo dei suoi punti —
+ *  è esattamente ciò che Fabric calcolerebbe da sé, quindi si sovrappongono. */
+const poligono = (
+  punti: { x: number; y: number }[],
+  fuori: Record<string, unknown>,
+): OggettoFabric => ({
+  type: "polygon",
+  points: punti,
+  left: Math.min(...punti.map((p) => p.x)),
+  top: Math.min(...punti.map((p) => p.y)),
+  originX: "left",
+  originY: "top",
+  ...fuori,
+});
+
+const testoGrafico = (
+  testo: string,
+  x: number,
+  y: number,
+  larghezza: number,
+  dimensione: number,
+  fuori: Record<string, unknown> = {},
+): OggettoFabric => ({
+  type: "textbox",
+  left: x,
+  top: y,
+  width: larghezza,
+  text: testo,
+  fontSize: dimensione,
+  fontFamily: "Inter",
+  fill: "#1A1533",
+  textAlign: "center",
+  styles: {},
+  originX: "left",
+  originY: "top",
+  ...fuori,
+});
+
+const compilaGraficoTorta = (l: z.infer<typeof livelloGrafico>): OggettoFabric[] => {
+  const RIGA = 30;
+  const figli: OggettoFabric[] = [];
+  // La legenda non è un ornamento: senza, uno spicchio da 3% è un colore senza
+  // nome. Si prende il 42% della larghezza, la torta il resto.
+  const largLegenda = Math.min(l.larghezza * 0.42, 240);
+  const largTorta = l.larghezza - largLegenda;
+  const raggio = Math.max(6, Math.min(largTorta, l.altezza) / 2 - 6);
+  const cx = largTorta / 2;
+  const cy = l.altezza / 2;
+  const totale = l.dati.reduce((s, d) => s + d.valore, 0);
+
+  // Tutti i valori a zero: nessuno spicchio, e va bene così. La legenda resta e
+  // dice «0%» per ognuno — l'informazione c'è, la torta non la inventa.
+  let angolo = -Math.PI / 2;
+  l.dati.forEach((d, i) => {
+    if (totale <= 0) return;
+    const giro = (d.valore / totale) * Math.PI * 2;
+    // Uno spicchio da zero non si disegna: un poligono largo zero non è una
+    // fetta sottile, è un oggetto degenere che nel pannello Livelli non si
+    // riesce nemmeno a prendere. Il dato resta nella legenda.
+    if (giro <= 0) return;
+    figli.push(
+      poligono(puntiSpicchio(cx, cy, raggio, angolo, angolo + giro), {
+        fill: l.colori?.[i] ?? CHART_PALETTE[i % CHART_PALETTE.length],
+        stroke: "#FFFFFF",
+        strokeWidth: 3,
+      }),
+    );
+    angolo += giro;
+  });
+
+  const altLegenda = l.dati.length * RIGA;
+  const yLegenda = Math.max(0, (l.altezza - altLegenda) / 2);
+  l.dati.forEach((d, i) => {
+    const y = yLegenda + i * RIGA;
+    const x = largTorta + 8;
+    figli.push({
+      type: "rect",
+      left: x,
+      top: y,
+      width: 16,
+      height: 16,
+      rx: 5,
+      ry: 5,
+      fill: l.colori?.[i] ?? CHART_PALETTE[i % CHART_PALETTE.length],
+      originX: "left",
+      originY: "top",
+    });
+    const pct = totale > 0 ? Math.round((d.valore / totale) * 100) : 0;
+    figli.push(
+      testoGrafico(`${d.etichetta} · ${pct}%`, x + 24, y, largLegenda - 32, 14, {
+        textAlign: "left",
+      }),
+    );
+  });
+  return figli;
+};
+
+// ── LINEA ────────────────────────────────────────────────────────────────────
+// Griglia con dei rettangoli sottili e non con `fabric.Line`: sta scritto in
+// CLAUDE.md fra i difetti già pagati — dentro un gruppo la Line non compensa
+// lo `strokeWidth` e la riga si sposta.
+const compilaGraficoLinea = (l: z.infer<typeof livelloGrafico>): OggettoFabric[] => {
+  const figli: OggettoFabric[] = [];
+  const padT = Math.min(24, l.altezza * 0.14);
+  const padB = Math.min(30, l.altezza * 0.18);
+  const altUtile = Math.max(1, l.altezza - padT - padB);
+  const massimo = Math.max(...l.dati.map((d) => d.valore));
+  const minimo = Math.min(...l.dati.map((d) => d.valore), 0);
+  const scala = massimo - minimo || 1;
+  const n = l.dati.length;
+  const passoX = n > 1 ? l.larghezza / (n - 1) : 0;
+  const colore1 = l.colori?.[0] ?? CHART_PALETTE[0];
+  const punto = (i: number) => ({
+    // Con un dato solo il punto sta in mezzo, non incollato al bordo sinistro.
+    x: n > 1 ? i * passoX : l.larghezza / 2,
+    y: padT + altUtile * (1 - (l.dati[i].valore - minimo) / scala),
+  });
+
+  for (let g = 0; g <= 3; g++) {
+    figli.push({
+      type: "rect",
+      left: 0,
+      top: padT + (altUtile * g) / 3,
+      width: l.larghezza,
+      height: 1,
+      fill: "#EBE6F5",
+      originX: "left",
+      originY: "top",
+    });
+  }
+
+  const punti = l.dati.map((_, i) => punto(i));
+  if (punti.length > 1) {
+    figli.push(
+      poligono(
+        [
+          ...punti,
+          { x: punti[punti.length - 1].x, y: l.altezza - padB },
+          { x: punti[0].x, y: l.altezza - padB },
+        ],
+        { fill: "rgba(124,58,237,0.10)" },
+      ),
+    );
+    figli.push({
+      type: "polyline",
+      points: punti,
+      left: Math.min(...punti.map((p) => p.x)),
+      top: Math.min(...punti.map((p) => p.y)),
+      stroke: colore1,
+      strokeWidth: 4,
+      // Una polilinea con `fill` pieno si chiude da sola e diventa una macchia:
+      // qui il riempimento dev'essere vuoto.
+      fill: "",
+      strokeLineJoin: "round",
+      strokeLineCap: "round",
+      originX: "left",
+      originY: "top",
+    });
+  }
+
+  punti.forEach((p, i) => {
+    figli.push({
+      type: "circle",
+      left: p.x - 6,
+      top: p.y - 6,
+      radius: 6,
+      fill: "#FFFFFF",
+      stroke: colore1,
+      strokeWidth: 3,
+      originX: "left",
+      originY: "top",
+    });
+    figli.push(testoGrafico(String(l.dati[i].valore), p.x - 24, p.y - 30, 48, 13));
+    figli.push(
+      testoGrafico(l.dati[i].etichetta, p.x - 34, l.altezza - padB + 8, 68, 13, {
+        fill: "#8B85A0",
+      }),
+    );
+  });
+  return figli;
+};
+
+/**
+ * Il QR come rettangoli veri. `null` quando i colori lo renderebbero
+ * illeggibile: il motivo torna a chi l'ha chiesto, invece di consegnare un
+ * quadrato che il telefono non prende.
+ */
+const compilaQr = (
+  l: z.infer<typeof livelloQr>,
+): { oggetto: OggettoFabric } | { motivo: string } => {
+  const coloreModuli = l.colore ?? "#1A1533";
+  const coloreSfondo = l.sfondo ?? "#FFFFFF";
+  const motivo = motivoQrIllegibile(coloreModuli, coloreSfondo);
+  if (motivo) return { motivo };
+
+  const m = matriceQr(l.testo, l.correzione);
+  // La zona di silenzio fa parte del codice, non è un margine estetico: senza,
+  // lo scanner non trova i bordi. Sta DENTRO il lato chiesto, così il livello
+  // occupa esattamente lo spazio che l'assistente aveva previsto.
+  const passo = l.lato / (m.lato + MARGINE_QR * 2);
+  const off = passo * MARGINE_QR;
+  const figli: OggettoFabric[] = [
+    {
+      type: "rect",
+      left: 0,
+      top: 0,
+      width: l.lato,
+      height: l.lato,
+      fill: coloreSfondo,
+      originX: "left",
+      originY: "top",
+    },
+    ...corseScure(m).map((c) => ({
+      type: "rect",
+      left: off + c.colonna * passo,
+      top: off + c.riga * passo,
+      // Mezzo pixel in più: due rettangoli adiacenti lasciano altrimenti una
+      // riga chiara di antialiasing fra un modulo e l'altro, e su una stampa
+      // piccola quella riga basta a far fallire la lettura.
+      width: c.lunghezza * passo + 0.5,
+      height: passo + 0.5,
+      fill: coloreModuli,
+      originX: "left",
+      originY: "top",
+    })),
+  ];
+  return {
+    oggetto: gruppo(figli, l.lato, l.lato, {
+      ...base(l),
+      ...(l.etichetta ? {} : { label: "QR" }),
+    }),
+  };
+};
+
+const compilaGrafico = (l: z.infer<typeof livelloGrafico>): OggettoFabric => {
+  const figli =
+    l.stile === "torta"
+      ? compilaGraficoTorta(l)
+      : l.stile === "linea"
+        ? compilaGraficoLinea(l)
+        : compilaGraficoBarre(l);
   return gruppo(figli, l.larghezza, l.altezza, {
     ...base(l),
     // Lo stesso marchio di `charts.ts`, o l'editor non lo riconosce.
@@ -779,6 +1079,19 @@ export const compilaProgetto = (
     }
     if (l.tipo === "grafico") {
       oggetti.push(compilaGrafico(l));
+      return;
+    }
+    if (l.tipo === "qr") {
+      const esito = compilaQr(l);
+      if ("motivo" in esito) {
+        saltati.push({
+          indice,
+          ...(fogli.length > 1 ? { pagina: numeroPagina } : {}),
+          motivo: esito.motivo,
+        });
+        return;
+      }
+      oggetti.push(esito.oggetto);
       return;
     }
     // Immagine: serve un indirizzo vero. Un livello che punta a un asset che

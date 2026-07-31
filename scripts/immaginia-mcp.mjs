@@ -202,8 +202,13 @@ server.registerTool(
             "(e.g. day1-ipod.svg); placed as an image, so it is NOT recolourable · " +
             "{tipo:'cornice', x, y, larghezza, altezza, forma, colore?} — photo frame: circle, rounded, blob, brush, arch, " +
             "star, heart, hexagon or a letter. Shows the grey placeholder until a photo is dropped in · " +
-            "{tipo:'grafico', x, y, larghezza, altezza, dati:[{etichetta,valore},…], colori?} — vertical bar chart. " +
-            "Pie and line charts are not available yet. " +
+            "{tipo:'grafico', x, y, larghezza, altezza, stile?:'barre'|'torta'|'linea', dati:[{etichetta,valore},…], colori?} — " +
+            "chart; `stile` defaults to 'barre'. Pie slices carry a legend with the percentages; " +
+            "the line chart draws the grid, the filled area, the line and one dot per value · " +
+            "{tipo:'qr', x, y, lato, testo, colore?, sfondo?, correzione?:'L'|'M'|'Q'|'H'} — QR code as REAL " +
+            "vector rectangles, not a picture: recolourable and sharp at any print size. It must stay dark-on-light " +
+            "with at least 3:1 contrast or a phone will not read it — a pair of colours that breaks this is refused " +
+            "with the reason, never delivered unreadable. Max 300 characters · " +
             "All accept angolo?, opacita?, etichetta?. Max 120 layers per page. " +
             "Use `livelli` for one page OR `pagine` for several — never both.",
         ),

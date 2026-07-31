@@ -55,6 +55,83 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
 
 ---
 
+## 31 luglio 2026 — RELEASE 2026.07.31-84: il QR e i grafici a torta e a linea
+
+**Voce 18 chiusa**, e si chiude correggendo prima una cosa che avevo scritto io.
+
+### La ragione che teneva fermo il QR era sbagliata
+
+In coda avevo scritto: «`qr-code-styling` non parte fuori dal browser
+(`window is not defined`), quindi il QR vuole o un DOM finto — una dipendenza
+pesante per un elemento solo — oppure un codificatore scritto da noi, come fu
+per la GIF».
+
+**La misura era esatta, la conclusione no.** Quella libreria *disegna*, e per
+disegnare le serve il DOM; ma il pezzo che **calcola** il codice e' un'altra
+libreria — `qrcode-generator` — pura, MIT, e **gia' nell'albero delle
+dipendenze**: ci arriva proprio da `qr-code-styling`. Verificata lanciandola in
+Node: 25×25 moduli, nessun errore. Non serviva scrivere niente di nuovo:
+serviva **guardare di cosa era fatta** la libreria che avevo dichiarato
+inutilizzabile. E' entrata fra le dipendenze **dirette** — prenderla di rimbalzo
+funziona finche' `qr-code-styling` non cambia idea.
+
+### Il QR esce vettoriale, e ha due controlli che potrebbe non avere
+
+Rettangoli veri, non un PNG: si ricolora con un clic e si stampa grande senza
+sgranare. *Un QR sgranato non e' brutto: e' un QR che il telefono non legge.* I
+moduli scuri si uniscono in orizzontale — su `www.immaginia.com` sono **310
+moduli e 166 rettangoli**, stessa grafica con meta' livelli.
+
+I due controlli esistono perche' **il difetto non da' nessun errore**: il
+quadrato c'e', sta nel posto giusto, e la fotocamera non lo prende. **Scuro su
+chiaro** (gli scanner cercano il contrasto in quel verso) e **contrasto almeno
+3:1**. Una coppia che rompe una delle due **non viene disegnata**: il livello e'
+saltato e torna il motivo con la misura. Consegnarlo lo stesso sarebbe peggio,
+perche' un QR che non funziona nessuno lo riprova. La **zona di silenzio** di 4
+moduli sta dentro il lato chiesto: fa parte del codice, non e' un margine.
+
+### Torta e linea: poligoni, e il motivo e' una trappola di Fabric
+
+Un figlio di gruppo va scritto con `left`/`top` **gia' calcolati**, e il riquadro
+di un tracciato con arco Fabric lo ricava **dopo** aver convertito l'arco in
+curve di Bezier: il mio e il suo non coinciderebbero al pixel — nessun errore,
+spicchi spostati di un capello, e ci si accorge dalla stampa. Un poligono ha il
+riquadro **esatto** (minimo e massimo dei punti, la stessa cosa che calcola
+Fabric); campionando ogni 2° lo scostamento e' **0,026 px** su raggio 170.
+Griglia a rettangoli e non `fabric.Line`: e' in CLAUDE.md fra i difetti pagati.
+
+Chi non dice `stile` ha ancora **le barre della rel. 82**: il valore di riposo e'
+l'unica cosa che protegge chi non ha cambiato niente.
+
+### La prova che serviva era in browser, e l'ho vista diventare rossa
+
+Le 28 prove pure verificano la geometria che ho calcolato **io**; `left` e `top`
+dentro un gruppo li decide **Fabric**. `e2e/smoke-mcp-grafici.ts` da' il JSON del
+compilatore vero a un Fabric vero in un browser vero e guarda i **pixel**: torta
+— 360 campioni, **zero** pixel di sfondo fra gli spicchi; QR — si legge il centro
+di ogni modulo e si **ricostruisce la matrice**, **625 su 625**; linea — la
+polilinea resta un tratto (24 pixel su 2301), non la macchia che darebbe un
+`fill` pieno. **Controprova**: rompendo l'unione delle corse la prova e' andata a
+**149 moduli sbagliati su 625**.
+
+### Trovate strada facendo, e sistemate
+
+- La roadmap **pubblica** prometteva ancora come da fare le risposte ai ticket e
+  il codice via pull request: consegnati dalla **rel. 83**, cioe' poche ore
+  prima. Tolte.
+- `docs/STATO.html` era **ferma alla rel. 77**: sei release senza una riga di
+  cronaca, col gate verde perche' guardava la versione in cima e la coda, mai se
+  la pagina raccontasse la consegna. Ora c'e' un controllo che pretende che il
+  titolo di STATO sia quello della release corrente. Non recupera le sei
+  mancanti — **impedisce la settima**, e le sei sono dichiarate nella pagina.
+
+### Prove
+
+Unitarie **1443** (28 nuove), gate **373**, prova in browser dei grafici e del
+QR **17/17**, MCP 33/33 + contratto 15/15, staging 12/12.
+
+---
+
 ## 31 luglio 2026 — RELEASE 2026.07.31-83: le bozze ai ticket, e il codice via PR
 
 **Voci 19 e 22**, decise da Marco: «prepara, io confermo» per i ticket, «una PR,

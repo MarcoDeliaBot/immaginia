@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-84",
+    date: "2026-07-31",
+    title: "Codici QR e grafici a torta e a linea, chiesti a parole",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia sa mettere nel progetto un codice QR e i grafici a torta e a linea, oltre a quelli a barre. Il QR non e' un'immagine: e' fatto di rettangoli veri, quindi si ricolora con un clic e si stampa grande senza sgranare.",
+      },
+      {
+        kind: "migliorato",
+        text: "Un QR con colori che il telefono non riuscirebbe a leggere — chiaro su scuro, o troppo tenue — non viene disegnato: torna il motivo scritto, con la misura del contrasto. Un codice che non funziona nessuno lo riprova, e cosi' si scopre subito invece che dai clienti.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-83",
     date: "2026-07-31",
     title: "Un assistente puo' preparare le risposte, non mandarle",
