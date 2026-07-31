@@ -56,6 +56,37 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
 
 ---
 
+## 1 agosto 2026 — NOTA (subito dopo la 87): la card dei numeri adesso dice su cosa ha misurato
+
+**Non è una release: è la chiusura di un difetto preso due volte in tre ore.**
+
+La release 86 aveva corretto tre numeri fermi a una corsa vecchia in
+`docs/STATO.html` («unitari 1296/1296 su 223 suite», «12 suite su 12»,
+«resilienza 41/41»). La release 87 è uscita poche ore dopo e li ha lasciati
+indietro **di nuovo**: 1462 invece di 1486, coerenza 390 invece di 396,
+resilienza 48 invece di 50 — con sopra scritta la frase *«rimisurato l'1/8»*,
+che nel frattempo era diventata falsa anche lei. Un numero sbagliato con
+accanto la parola «rimisurato» è peggio di un numero sbagliato e basta.
+
+**Non è distrazione: è che niente derivava quei numeri.** L'unico che ha tenuto
+è il conteggio delle suite (13/13), perché la rel. 86 gli aveva messo accanto un
+controllo che lo confronta con `suite-groups.mjs`. Gli altri tre erano testo
+libero, e il testo libero invecchia da solo — stessa lezione della coda
+(rel. 73) e della motivazione dell'MCP di moderazione (rel. 86).
+
+**Cosa può promettere onestamente un gate qui.** Quanti siano i test unitari,
+un controllo statico non lo sa senza eseguirli. Ma può pretendere che la card
+**nomini la release corrente**: la versione cambia a ogni consegna, quindi una
+card rimasta indietro diventa **rossa** invece di restare plausibile. Non
+garantisce che i numeri siano giusti; garantisce che qualcuno li abbia
+guardati. Controprova fatta: rimessa la versione a `-86`, il gate va a
+**396/397**; rimessa a posto, **397/397**.
+
+Numeri della 87, rimisurati: unitari **1486/1486** su **266** suite · coerenza
+**397/397** · resilienza **50/50** · budget EXIT=0.
+
+---
+
 ## 1 agosto 2026 — RELEASE 2026.08.01-87: l'assistente propone, Marco conferma
 
 **Voci 20 e 21 chiuse.** Con loro finiscono le **cinque richieste MCP** scritte

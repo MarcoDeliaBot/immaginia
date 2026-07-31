@@ -2720,6 +2720,35 @@ check(
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
   "docs/STATO.html ha le schede della release 87 in cima, e sotto la 86 e la 85",
 );
+// ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
+//
+// Il difetto, preso due volte in tre ore. La release 86 ha corretto tre numeri
+// fermi a una corsa vecchia («unitari 1296/1296», «12 suite su 12»). La
+// release 87 e' uscita poche ore dopo e li ha lasciati indietro di nuovo:
+// 1462 invece di 1486, 390 invece di 396, resilienza 48 invece di 50 — con
+// sopra scritta la frase «rimisurato l'1/8», che nel frattempo era diventata
+// falsa anche lei.
+//
+// Non e' distrazione: e' che NIENTE derivava quei numeri. L'unico che ha
+// tenuto e' il conteggio delle suite, perche' un controllo lo confronta con
+// `suite-groups.mjs`. Gli altri tre erano testo libero, e il testo libero
+// invecchia da solo — e' la stessa lezione della coda (rel. 73) e della
+// motivazione dell'MCP di moderazione (rel. 86).
+//
+// Quanti siano i test unitari, un controllo statico non puo' saperlo senza
+// eseguirli. Ma puo' pretendere che la card **nomini la release corrente**:
+// la versione cambia a ogni consegna, quindi una card rimasta indietro
+// diventa ROSSA invece di restare plausibile. Non garantisce che i numeri
+// siano giusti; garantisce che qualcuno li abbia guardati, che e' l'unica
+// cosa che un gate puo' onestamente promettere qui.
+const cardVerifiche = stato.slice(
+  stato.indexOf("Verifiche dell"),
+  stato.indexOf("<h3>Browser reale</h3>"),
+);
+check(
+  cardVerifiche.includes(`Misurato sulla release <code>${version}</code>`),
+  `docs/STATO.html dice su quale release ha misurato il quality gate (${version})`,
+);
 
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────
 // ⚠️ LO STRUMENTO E IL SERVER DEVONO DICHIARARE GLI STESSI TIPI.
