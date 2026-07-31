@@ -2281,8 +2281,6 @@ const CODA_CANONICA = [
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
-  { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
-  { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2323,6 +2321,8 @@ const CHIUSE = [
   { nome: "tetto sul peso dell'editor (rel. 75)", frase: "tetto sul peso dell'editor" },
   { nome: "QR e grafici torta/linea (rel. 84)", frase: "il QR, e i grafici a torta" },
   { nome: "azioni di moderazione vere (rel. 85)", frase: "Azioni di moderazione vere" },
+  { nome: "MCP moderazione (rel. 87)", frase: "moderare i contenuti" },
+  { nome: "MCP utenti (rel. 87)", frase: "modificarne i dati, mandare avvisi" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2412,6 +2412,158 @@ check(
     continua.includes("2026.07.31-83") &&
     publicPage.includes("preparare una risposta, ma non mandarla"),
   "la release 83 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 86 (1/8) — un account limitato sa di esserlo ───────────────────
+// ⚠️ IL DIFETTO CHE QUESTO BLOCCO TIENE CHIUSO. La rel. 85 ha fatto la parte
+// difficile — 403 `account-limitato` PRIMA della scrittura, su due rotte — e
+// nessuno dei due chiamanti lo leggeva: chi era stato limitato riceveva il
+// messaggio di un GUASTO («non e' stato possibile»), quindi concludeva che il
+// sito fosse rotto e riprovava, invece di scrivere a Supporto. Un blocco che
+// non si spiega manda al supporto la segnalazione sbagliata.
+const usePublish = read("src/features/projects/api/use-publish-design.ts");
+const commentiApi = read("src/features/social/comments.ts");
+const commentiUi = read("src/features/social/comments-section.tsx");
+check(
+  /account-limitato[\s\S]{0,80}social\.limited/.test(usePublish),
+  "pubblicare da limitato mostra il messaggio giusto, non «Pubblicazione non riuscita»",
+);
+// ⚠️ SI GUARDA IL CORPO, NON SOLO IL NUMERO: su questa rotta 403 vuol dire
+// ANCHE «bloccato dall'autore del design». Leggere lo stato e concludere il
+// motivo sbagliato e' l'errore del proxy immagini (27/7), che era diventato
+// verde controllando un rifiuto per un altro.
+check(
+  commentiApi.includes('body?.error === "account-limitato"') &&
+    /status = 403/.test(commentiApi),
+  "commentare da limitato distingue il 403 della moderazione dagli altri 403",
+);
+// ⚠️ SOLO LE RIGHE DI CODICE. Scritta ingenuamente, questa verifica bocciava il
+// COMMENTO che spiega perche' non si manda a `/sign-in` — cioe' esattamente la
+// spiegazione giusta accanto alla soluzione giusta. E' il sesto controllo di
+// questo progetto che pesca i propri commenti, e il rimedio e' sempre lo stesso.
+const soloCodiceJs = (testo) =>
+  testo.replace(/^\s*\/\/.*$/gm, "").replace(/^\s*\*.*$/gm, "");
+const ramoLimitato = soloCodiceJs(commentiUi).match(
+  /status === 403\)\s*\{[\s\S]{0,300}?\n\s*\}/,
+)?.[0];
+check(
+  Boolean(ramoLimitato) &&
+    ramoLimitato.includes("social.limited") &&
+    !ramoLimitato.includes("sign-in"),
+  "chi e' limitato NON viene mandato alla pagina di accesso: e' gia' dentro",
+);
+// LA FRASE ESISTE IN TUTTI E 32 I DIZIONARI, o `tsc` si rompe — ma qui si
+// verifica anche che ITALIANO e INGLESE abbiano un testo PROPRIO e non il
+// fallback: e' il messaggio che leggera' chi viene moderato.
+check(
+  read("src/lib/i18n/it.ts").includes('"social.limited": "Il tuo account'),
+  "il messaggio esiste in italiano, non come fallback inglese",
+);
+check(
+  read("src/lib/i18n/en.ts").includes('"social.limited": "Your account'),
+  "e in inglese, che e' la fonte dei 32 dizionari",
+);
+// LA PROVA IN BROWSER, con la sua controprova. Senza il caso 500 la prova
+// sarebbe verde anche se il messaggio «sei limitato» comparisse SEMPRE — cioe'
+// accusando chi non lo e' ogni volta che il server cade.
+const provaLimitato = read("e2e/smoke-account-limitato.mjs");
+check(
+  existsSync(resolve(root, "e2e/smoke-account-limitato.mjs")) &&
+    pkg.includes("e2e/smoke-account-limitato.mjs"),
+  "la prova dell'account limitato esiste ed e' in una suite che gira",
+);
+check(
+  provaLimitato.includes("status: 500") && provaLimitato.includes("i due casi si distinguono"),
+  "la prova ha la controprova: un guasto vero resta un guasto",
+);
+// IL MOTIVO E' UNA NOTA INTERNA. «like comprati» detto in faccia a qualcuno e'
+// un'accusa: la nota serve allo storico e a chi rivedra' il caso.
+check(
+  provaLimitato.includes("resta interno: non finisce sullo schermo"),
+  "una riga verifica che il motivo del moderatore NON compaia a chi e' stato limitato",
+);
+check(
+  provaLimitato.includes("/editor/test123") && provaLimitato.includes("/d/d1"),
+  "la prova apre tutte e due le superfici bloccate, non una sola",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-86") &&
+    changelog.includes("2026.08.01-86") &&
+    continua.includes("2026.08.01-86") &&
+    publicPage.includes("adesso te lo diciamo"),
+  "la release 86 e' registrata ovunque, roadmap pubblica compresa",
+);
+// ⚠️ I NUMERI DICHIARATI SONO NUMERI, NON ATMOSFERA. `docs/STATO.html` diceva
+// «12 suite su 12» quando erano tredici — e le tredici sono diventate tali
+// nella rel. 85 stessa, spostando `test:mcp-grafici` nel gruppo `editor`. Un
+// conteggio sbagliato e' l'unico modo che ha chi legge per credere che una
+// corsa abbia guardato tutto quando non l'ha fatto. Qui il numero si DERIVA.
+const quanteSuite = (gruppiSuite.match(/"test:[^"]+"/g) ?? []).length;
+check(
+  stato.includes(`<b>${quanteSuite} suite su ${quanteSuite} verdi</b>`),
+  `docs/STATO.html dichiara le suite che esistono davvero (${quanteSuite})`,
+);
+
+// ── Release 87 (1/8) — l'assistente propone, Marco conferma (voci 20 e 21) ─
+// ⚠️ IL CONFINE: non esiste nessuna via per cui un token applichi da solo.
+// Gli ambiti si chiamano `propose` e non `write`, ed e' una promessa che deve
+// restare vera nelle rotte: se un giorno comparisse `applicaModerazione` dentro
+// `mcp.ts`, il nome direbbe una cosa e il codice un'altra.
+const mcpProposte = read("src/app/api/[[...route]]/mcp.ts");
+check(
+  read("src/lib/api-token.ts").includes('"moderation:propose"') &&
+    read("src/lib/api-token.ts").includes('"users:propose"') &&
+    !/["'](users|moderation):(write|apply)["']/.test(read("src/lib/api-token.ts")),
+  "gli ambiti nuovi dicono `propose`, e non esiste un `write` sugli utenti",
+);
+check(
+  !/applicaModerazione|applicaProposta/.test(
+    mcpProposte.replace(/^\s*\/\/.*$/gm, ""),
+  ),
+  "nessuna rotta MCP applica: le proposte le esegue solo il pannello",
+);
+// GLI INDIRIZZI NON ESCONO. Per decidere cosa proporre non serve una mail, e
+// una mail che esce di li' e' uscita per sempre.
+const elencoUtenti = mcpProposte.slice(
+  mcpProposte.indexOf('.get("/users"'),
+  mcpProposte.indexOf('"/moderazione/proposte"'),
+);
+check(
+  elencoUtenti.length > 200 && !/"email"|birthdate/.test(elencoUtenti),
+  "l'elenco MCP degli utenti non porta fuori gli indirizzi",
+);
+// ⚠️ IL LUCCHETTO. Senza, due clic mandano due volte la stessa mail — e nessuno
+// dei due produce un errore.
+const proposte = read("src/lib/server/proposte.ts");
+check(
+  proposte.includes(`WHERE "id" = \${id} AND "stato" = 'in_attesa'`) &&
+    proposte.includes('RETURNING "id"'),
+  "l'approvazione passa dallo stato: un avviso parte una volta sola",
+);
+check(
+  !proposte.replace(/^\s*[/*].*$/gm, "").includes('"superuser"') &&
+    proposte.includes(`COALESCE("role", '') <> 'superuser'`),
+  "`superuser` non e' proponibile, e resta intoccabile anche in applicazione",
+);
+// LA PORTA, e la prova che la preme davvero.
+check(
+  read("src/app/api/[[...route]]/admin.ts").includes(
+    "decidiProposta(id, decisione, chi, applicaProposta)",
+  ),
+  "il pannello e' l'unico posto da cui una proposta diventa vera",
+);
+check(
+  existsSync(resolve(root, "e2e/smoke-proposte.mjs")) &&
+    pkg.includes("smoke-proposte.mjs") &&
+    read("e2e/smoke-proposte.mjs").includes("gia-decisa"),
+  "la prova in browser preme i pulsanti e verifica anche il lucchetto",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-87") &&
+    changelog.includes("2026.08.01-87") &&
+    continua.includes("2026.08.01-87") &&
+    publicPage.includes("non succede niente finché non le confermi tu"),
+  "la release 87 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 85 (31/7) — le azioni di moderazione vere (voce 2) ─────────────
@@ -2538,10 +2690,20 @@ const titoloRelease = roadmap.match(/## ✅ RELEASE 2026\.\d\d\.\d\d-\d+ — (.+
 // corrente della roadmap no. Distinguere le due cose renderebbe il controllo
 // rosso per una differenza che non e' un difetto — e un gate che urla per
 // niente e' un gate che si impara a ignorare.
+// `docs/STATO.html` scrive le apostrofi come `&apos;` e le vocali accentate
+// come entita': si decodificano prima di confrontare, o il controllo bocciava
+// due titoli identici per come sono SCRITTI e non per cosa DICONO.
+const senzaEntita = (t) =>
+  (t ?? "")
+    .replace(/&apos;/g, "'")
+    .replace(/&egrave;/g, "e")
+    .replace(/&agrave;/g, "a")
+    .replace(/&mdash;/g, "-")
+    .toLowerCase();
 check(
   Boolean(titoloStato) &&
     Boolean(titoloRelease) &&
-    titoloStato.toLowerCase() === titoloRelease.toLowerCase(),
+    senzaEntita(titoloStato) === senzaEntita(titoloRelease),
   `docs/STATO.html racconta la consegna corrente («${titoloStato}» vs «${titoloRelease}»)`,
 );
 // Le schede della consegna corrente stanno in cima, e quella prima subito
@@ -2553,9 +2715,10 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; le azioni di moderazione vere") &&
-    stato.includes("Consegna precedente &mdash; il QR e i grafici a torta e a linea"),
-  "docs/STATO.html ha le schede della release 85 in cima e la 84 sotto",
+  stato.includes("Ultima consegna &mdash; l&apos;assistente propone, Marco conferma") &&
+    stato.includes("Consegna precedente &mdash; un account limitato adesso sa di esserlo") &&
+    stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
+  "docs/STATO.html ha le schede della release 87 in cima, e sotto la 86 e la 85",
 );
 
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────

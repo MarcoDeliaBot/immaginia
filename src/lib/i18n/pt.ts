@@ -2017,4 +2017,5 @@ export const pt: Record<TranslationKey, string> = {
   "np.f.heroShopifyDesktop": "Shopify hero, computador",
   "np.f.heroShopifyMobile": "Shopify hero, telemóvel",
   "np.hero.shopifyNote": "O resultado pode mudar consoante o tema Shopify: os temas cortam os banners de largura total de forma diferente em cada ecrã. Mantém o importante ao centro.",
+  "social.limited": "A tua conta está limitada: por agora não podes publicar nem comentar. Se achas que é um erro, escreve-nos pelo Suporte.",
 };

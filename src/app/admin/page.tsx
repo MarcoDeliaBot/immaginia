@@ -47,6 +47,8 @@ import { AdminProjectPreview } from "./admin-project-preview";
 // Terzo refactoring (24/7): tipi/formattatori, grafici e lista progetti vivono
 // in moduli dedicati; qui resta l'orchestrazione del pannello.
 import { AdminAbuseConsole } from "./admin-abuse-console";
+import { AdminProposte } from "./admin-proposte";
+import { useReportActions } from "./use-report-actions";
 import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminSystemSection } from "./admin-system-section";
@@ -246,23 +248,9 @@ const AdminPage = () => {
 
   // modera un commento segnalato: "delete" lo cancella, "dismiss" archivia la
   // segnalazione (falso allarme). In entrambi i casi sparisce dalla coda.
-  const resolveReport = useCallback(
-    async (commentId: string, action: "delete" | "dismiss") => {
-      // ottimistico: via dalla coda subito
-      const prev = reports;
-      setReports((rs) => rs.filter((r) => r.id !== commentId));
-      try {
-        const r = await fetch(
-          `/api/admin/reports/${encodeURIComponent(commentId)}/resolve?action=${action}`,
-          { method: "POST", headers: adminHeaders(key) },
-        );
-        if (!r.ok) throw new Error("failed");
-      } catch {
-        setReports(prev); // ripristina se fallisce
-      }
-    },
-    [key, reports],
-  );
+  // Sta in `use-report-actions` (1/8): la scheda delle proposte ha portato
+  // questo file oltre il tetto, e una funzione nuova paga il suo posto.
+  const resolveReport = useReportActions(key, reports, setReports);
 
   // ── FEEDBACK LETTI (22/7): toggle ottimistico con ripristino in errore ──
   // I due gesti sui feedback stanno in `use-feedback-actions`: aggiungendo
@@ -882,6 +870,12 @@ const AdminPage = () => {
           )}
         </section>
         )}
+
+        {/* proposte dell'assistente (1/8, voci 20 e 21): stanno SOPRA la coda
+            antifrode perché aspettano una persona, mentre la coda è una
+            lettura. Una cosa in attesa che sta sotto a una cosa che si guarda
+            e basta finisce per non essere guardata. */}
+        {mostra("moderazione") && <AdminProposte adminKey={key} />}
 
         {/* console antifrode (blocco 3, 24/7): segnali, soglie e falsi positivi */}
         {mostra("moderazione") && <AdminAbuseConsole adminKey={key} />}

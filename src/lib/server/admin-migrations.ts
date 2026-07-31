@@ -68,6 +68,7 @@ export const MIGRATED_TABLES = [
   "spazio",
   "ticket_message.bozza",
   "moderation_action",
+  "proposta",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -745,6 +746,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v33();
   await v34();
   await v35();
+  await v36();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1084,5 +1086,42 @@ const v35 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "moderation_action_user_idx"
     ON "moderation_action" ("userId", "createdAt" DESC)
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v36 - LE PROPOSTE DELL'ASSISTENTE (1/8, voci 20 e 21 - decisione di Marco:
+// «prepara, io confermo», la stessa delle bozze ai ticket).
+//
+// UNA TABELLA SOLA per tre cose diverse - moderare un account, cambiargli il
+// ruolo, mandargli un avviso - perche' la parte che conta e' identica: una
+// riga che NON ha ancora fatto niente e che aspetta una persona. Tre tabelle
+// vorrebbero dire tre posti dove dimenticarsi di controllare lo stato.
+//
+// `stato` NOT NULL con valore di riposo `in_attesa`: una proposta che nascesse
+// senza stato sarebbe una proposta che nessun elenco mostra e che nessuno
+// decidera' mai. E la colonna e' quella su cui si fa il lucchetto contro la
+// doppia approvazione - un avviso e' una mail a persone vere, e parte una
+// volta sola.
+// ─────────────────────────────────────────────────────────────────────────────
+const v36 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "proposta" (
+      "id" text PRIMARY KEY,
+      "tipo" text NOT NULL,
+      "bersaglioId" text NOT NULL,
+      "azione" text NOT NULL,
+      "dati" text,
+      "motivo" text,
+      "propostaDa" text NOT NULL,
+      "stato" text NOT NULL DEFAULT 'in_attesa',
+      "decisaDa" text,
+      "decisaIl" timestamp,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "proposta_stato_idx"
+    ON "proposta" ("stato", "createdAt" DESC)
   `);
 };

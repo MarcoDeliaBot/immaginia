@@ -96,6 +96,11 @@ export function CommentsSection({ designId }: { designId: string }) {
         if (err?.status === 401) {
           toast.error(t("social.comment.login"));
           router.push("/sign-in");
+        } else if (err?.status === 403) {
+          // Limitato. Il testo è già tornato nella casella qui sopra, quindi non
+          // perde quello che aveva scritto — e NON si manda a /sign-in: è dentro,
+          // la pagina di accesso direbbe la cosa sbagliata.
+          toast.error(t("social.limited"));
         } else {
           toast.error(t("social.comment.failed"));
         }

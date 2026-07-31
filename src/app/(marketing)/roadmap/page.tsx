@@ -7,12 +7,12 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-85";
+const ROADMAP_VERSION = "2026.08.01-87";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "31 luglio 2026";
+const UPDATED_AT = "1 agosto 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.01-87
+  "L'assistente AI può proporre di limitare un account che abusa del sito, di cambiargli il ruolo o di mandargli un avviso: le proposte compaiono nel pannello e non succede niente finché non le confermi tu. Non può applicarle da solo, e la stessa mail non parte mai due volte",
+  // Release 2026.08.01-86
+  "Se il tuo account è stato limitato, adesso te lo diciamo: prima, provando a pubblicare o a commentare, leggevi «non è stato possibile» — cioè il messaggio di un guasto, e riprovavi. Adesso sai cos'è successo e dove scrivere se pensi che sia un errore",
   // Release 2026.07.31-85
   "Dal pannello si può limitare davvero un account che sta abusando del sito: non pubblica e non commenta più, e c'è anche la sospensione a tempo che scade da sola. Ogni azione si annulla con un clic e resta scritto chi l'ha presa e perché",
   // Release 2026.07.31-84
@@ -437,8 +441,6 @@ const autonomous = [
   // (rel. 84), risposte ai ticket e codice via pull request (rel. 83) — sono
   // state tolte da qui il giorno stesso: una coda che promette il fatto è il
   // difetto che la release 73 esiste per aver chiuso.
-  "Far proporre le azioni di moderazione all'assistente, con la conferma che resta tua",
-  "Avvisi e dati degli account gestibili dall'assistente, sempre con la tua conferma prima che partano",
 ];
 
 const active = [

@@ -65,6 +65,10 @@ import {
   analiticaFeedback,
   analiticaProgetti,
 } from "@/lib/server/admin-analytics";
+import {
+  chiudiSegnalazioni,
+  commentiSegnalati,
+} from "@/lib/server/admin-segnalazioni";
 import { contaTicket, elencoTicket } from "@/lib/server/admin-ticket-letture";
 import {
   applicaModerazione,
@@ -72,6 +76,11 @@ import {
   statiModerazione,
   storicoModerazione,
 } from "@/lib/server/moderazione";
+import {
+  applicaProposta,
+  decidiProposta,
+  proposteConNomi,
+} from "@/lib/server/proposte";
 import { decidiBozza, messaggiConBozze } from "@/lib/server/ticket-bozze";
 import {
   attachProjectsToUsers,
@@ -593,29 +602,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // Resiliente: se le tabelle non sono migrate torna lista vuota, mai 500.
   .get("/reports", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    try {
-      const r: any = await db.execute(sql`
-        SELECT c."id", c."text", c."designId",
-               to_char(c."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
-               c."userId",
-               u."name" AS "authorName", u."handle" AS "authorHandle",
-               d."title" AS "designTitle",
-               count(r."id")::int AS "reportCount",
-               to_char(max(r."createdAt"), 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "lastReportAt"
-        FROM "comment_report" r
-        JOIN "design_comment" c ON c."id" = r."commentId"
-        LEFT JOIN "user" u ON u."id" = c."userId"
-        LEFT JOIN "public_design" d ON d."id" = c."designId"
-        GROUP BY c."id", c."text", c."designId", c."createdAt", c."userId",
-                 u."name", u."handle", d."title"
-        ORDER BY "reportCount" DESC, "lastReportAt" DESC
-        LIMIT 200
-      `);
-      const data = (r?.rows ?? r ?? []) as unknown[];
-      return c.json({ ok: true, data });
-    } catch (e) {
-      return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
-    }
+    return c.json({ ok: true, data: await commentiSegnalati() });
   })
   .post(
     "/reports/:commentId/resolve",
@@ -624,20 +611,10 @@ const app = new Hono<{ Variables: AdminVariables }>()
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { commentId } = c.req.valid("param");
       const action = c.req.query("action") === "delete" ? "delete" : "dismiss";
-      try {
-        // in entrambi i casi le segnalazioni vengono chiuse
-        await db.execute(
-          sql`DELETE FROM "comment_report" WHERE "commentId" = ${commentId}`,
-        );
-        if (action === "delete") {
-          await db.execute(
-            sql`DELETE FROM "design_comment" WHERE "id" = ${commentId}`,
-          );
-        }
-        return c.json({ ok: true, action });
-      } catch (e) {
-        return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
+      if (!(await chiudiSegnalazioni(commentId, action === "delete"))) {
+        return c.json({ ok: false, error: "unavailable" }, 500);
       }
+      return c.json({ ok: true, action });
     },
   )
   // ── CAMBIO RUOLO (19/7): user ↔ admin. Il superuser è INTOCCABILE via
@@ -1084,9 +1061,32 @@ const app = new Hono<{ Variables: AdminVariables }>()
   )
   .get("/abuse/moderazione/:userId", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    const userId = c.req.param("userId");
-    return c.json({ storico: await storicoModerazione(userId) });
+    return c.json({ storico: await storicoModerazione(c.req.param("userId")) });
   })
+  // ── LE PROPOSTE DELL'ASSISTENTE (1/8, voci 20 e 21) ────────────────────────
+  // La porta che le rende vere; il lucchetto contro la doppia approvazione e il
+  // resto stanno in `lib/server/proposte.ts`.
+  .get("/proposte", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    return c.json({ data: await proposteConNomi() });
+  })
+  .post(
+    "/proposte/:id",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ decisione: z.enum(["approva", "scarta"]) })),
+    async (c) => {
+      // Solo il superuser: approvare vuol dire limitare qualcuno, cambiargli il
+      // ruolo o mandargli una mail — le stesse azioni a mano, stessi permessi.
+      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const { decisione } = c.req.valid("json");
+      const chi = authUserId(await authOf(c)) ?? null;
+      const esito = await decidiProposta(id, decisione, chi, applicaProposta);
+      if (!esito.ok) return c.json({ ok: false, error: esito.motivo }, 409);
+      await logActivity(chi ?? "admin", "proposta", id, decisione);
+      return c.json({ ok: true, proposta: esito.proposta });
+    },
+  )
   // ── PAGINE DEL SITO (25/7): contenuti a blocchi + tema, MAI markup libero.
   // Il perché della scelta è in lib/page-content.ts. Sola lettura per admin,
   // scrittura solo superuser. ──

@@ -132,11 +132,14 @@ try {
     "immaginia_inspect_project",
     "immaginia_list_projects",
     "immaginia_list_tickets",
+    "immaginia_list_users",
+    "immaginia_propose_moderation",
+    "immaginia_propose_user_change",
     "immaginia_read_ticket",
   ];
   check(
     JSON.stringify([...names].sort()) === JSON.stringify(ATTESI),
-    `il server espone esattamente i dieci strumenti previsti (${[...names].sort().join(", ")})`,
+    `il server espone esattamente i tredici strumenti previsti (${[...names].sort().join(", ")})`,
   );
   check(names.includes("immaginia_apply_commands"), "lo strumento per i comandi è disponibile");
   check(

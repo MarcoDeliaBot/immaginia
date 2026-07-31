@@ -2014,4 +2014,5 @@ export const fr: Record<TranslationKey, string> = {
   "np.f.heroShopifyDesktop": "Shopify hero, ordinateur",
   "np.f.heroShopifyMobile": "Shopify hero, téléphone",
   "np.hero.shopifyNote": "Le rendu peut changer selon votre thème Shopify : les thèmes recadrent les bannières pleine largeur différemment sur chaque écran. Gardez l'essentiel au centre.",
+  "social.limited": "Votre compte est limité : pour le moment vous ne pouvez ni publier ni commenter. Si vous pensez que c'est une erreur, écrivez-nous depuis l'Assistance.",
 };

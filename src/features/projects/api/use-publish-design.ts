@@ -25,6 +25,12 @@ export const usePublishDesign = () => {
     onError: (e: Error) => {
       // deve prima scegliere l'@handle (l'URL del profilo)
       if (e.message === "no-handle") toast.error(t("social.publish.noHandle"));
+      // ⚠️ ACCOUNT LIMITATO (31/7, rel. 86). La rel. 85 ha messo il blocco sulla
+      // strada — 403 `account-limitato` — ma qui finiva nel ramo generico, e chi
+      // era stato limitato leggeva «Pubblicazione non riuscita»: cioè un guasto.
+      // Un blocco che non si spiega viene letto come un difetto del sito, e la
+      // persona riprova invece di scrivere a Supporto.
+      else if (e.message === "account-limitato") toast.error(t("social.limited"));
       else toast.error(t("social.publish.failed"));
     },
   });

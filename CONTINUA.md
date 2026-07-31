@@ -1,7 +1,8 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-83). Questo file È la memoria
-> del progetto.
+> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-87). Questo file È la memoria
+> del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
+> un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
@@ -52,6 +53,144 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 1 agosto 2026 — RELEASE 2026.08.01-87: l'assistente propone, Marco conferma
+
+**Voci 20 e 21 chiuse.** Con loro finiscono le **cinque richieste MCP** scritte
+da Marco il 31/7.
+
+### Un meccanismo solo per tre cose
+
+Moderare un account, cambiargli il ruolo, mandargli un avviso: la parte che
+conta e' identica — **una riga che non ha ancora fatto niente**. Tre tabelle
+sarebbero tre posti dove dimenticarsi di controllare lo stato, e basta
+dimenticarlo una volta perche' un'automazione agisca da sola.
+
+### ⚠️ Il lucchetto: un avviso parte una volta sola
+
+Due clic ravvicinati, due schede aperte, un ritentativo della rete: sono modi
+**normali** di mandare la stessa mail due volte, e nessuno produce un errore.
+L'approvazione passa dallo stato — `UPDATE ... WHERE "stato" = 'in_attesa'
+RETURNING "id"` — e l'azione parte **solo se quella UPDATE ha morso**. Chi
+arriva secondo si sente dire «qualcun altro l'ha gia' decisa: niente e' stato
+rifatto», con parole sue: raccontarlo come un guasto farebbe **riprovare**, cioe'
+esattamente quello che il lucchetto esiste per impedire.
+
+Nella mail: la notifica nell'app si scrive **prima** dell'invio e il risultato
+dipende solo dalla mail. Se la notifica fallisse dopo un invio riuscito, tornare
+`false` rimetterebbe la proposta in coda — cioe' una **seconda mail** alla stessa
+persona. Fra una notifica mancante e una mail doppia non c'e' partita.
+
+### Cosa non si puo' proporre
+
+- **`superuser`**: si assegna solo dalla migrazione, e resta intoccabile anche
+  in applicazione — il controllo sta nella `WHERE` della UPDATE, non in un `if`.
+- **Piano e quota**: si *derivano* dall'abbonamento. Un secondo posto dove
+  scriverli sarebbe un secondo posto dove sbagliarsi su chi ha pagato.
+- **Cancellare un account**: non e' reversibile, quindi non esiste.
+
+### Gli indirizzi non escono, e gli ambiti dicono `propose`
+
+`immaginia_list_users` da' id, nome, handle, ruolo, date e numero di progetti:
+niente email, telefono o data di nascita. E gli ambiti si chiamano `users:read`,
+`users:propose`, `moderation:propose` — un `users:write` avrebbe fatto credere
+il contrario a chi lo legge fra sei mesi, ed e' su quella lettura che si fanno i
+danni.
+
+### Due difetti trovati, non ragionati
+
+1. **La prova in browser**: decidendo l'ULTIMA proposta la scheda spariva, e con
+   lei l'unica frase che diceva se l'azione era partita. Adesso resta finche'
+   c'e' un esito da raccontare.
+2. **Lo strumento MCP**: `immaginia_propose_user_change` era una `z.union`, che
+   produce `anyOf` e **non** porta `additionalProperties: false` in cima — e una
+   prova pretende quella riga su ogni strumento. Diventato un oggetto solo con
+   `tipo`; la coppia giusta di campi la controlla il server dicendo quale manca.
+
+### Quinta e sesta estrazione
+
+`admin.ts` a 1.177/1.146 e il pannello a 918/911 → `lib/server/admin-segnalazioni.ts`
+e `admin/use-report-actions.ts`.
+
+### Prove
+
+Unitarie **1486** (24 nuove), gate **396**, prova in browser delle proposte
+**14/14**, MCP **33/33**, staging verde.
+
+---
+
+## 1 agosto 2026 — RELEASE 2026.08.01-86: un account limitato sa di esserlo
+
+**Nessuna voce della coda si chiude qui.** Questa consegna nasce da una verifica
+della release 85 rifatta da capo, e porta un difetto vero più tre numeri
+dichiarati che non erano quelli veri.
+
+### Il blocco c'era, il messaggio no
+
+La rel. 85 ha fatto la parte difficile: **403 `account-limitato`** su `publish` e
+su `comments`, prima della scrittura, valido anche per chi apre le API a mano. Ho
+seguito quel 403 fino allo schermo e non ci arrivava.
+
+`use-publish-design.ts` aveva un ramo per `no-handle` e tutto il resto in un
+`else` → *«Pubblicazione non riuscita.»* · `comments.ts` faceva
+`throw new Error("failed")` per qualunque risposta non ok → *«Non è stato
+possibile pubblicare il commento»*.
+
+Sono i messaggi di un **guasto**: chi li legge conclude che il sito è rotto e
+**riprova**, invece di scrivere a Supporto. Una moderazione che non si spiega è
+un difetto travestito. Adesso tutte e due dicono la stessa frase, in 32 lingue.
+
+### ⚠️ Il `motivo` non arriva a chi è stato limitato
+
+L'API lo restituisce; non si mostra. È la nota interna del moderatore, scritta
+per lo storico: «like comprati» detto in faccia è un'accusa. Una riga della prova
+verifica che quella stringa **non compaia** sullo schermo.
+
+### La controprova, sullo stesso gesto
+
+Verificare solo «compare il messaggio giusto» sarebbe verde anche se comparisse
+**sempre** — cioè accusando di essere limitato chi non lo è, a server caduto.
+Stessa pagina, stesso clic, risposta **500**: si pretende il messaggio generico.
+E la prova apre **due** superfici, perché le rotte bloccate sono due.
+
+### I tre numeri rimisurati
+
+gate `378` → **379** · staging `12/12` → **13/13** · unitari `1296/1296` su 223
+suite → **1462/1462** su 260. Più `resilienza 41/41` → **48** e il peso
+dell'editor, fermi a una misura vecchia in `docs/STATO.html`. Il 12/12 spiega
+gli altri: le suite erano dodici finché `test:mcp-grafici` non è entrata nel
+gruppo `editor`, nella rel. 85 stessa.
+
+### E due cose viste per strada
+
+- La coda di `docs/STATO.html` prometteva ancora che l'MCP di moderazione
+  aspettasse «le azioni vere», consegnate tre ore prima. Il gate non se n'era
+  accorto perché guarda la **frase canonica** della voce; la motivazione accanto
+  è testo libero, e il testo libero invecchia da solo.
+- `main` era **rossa** dalla release 84: `test:mcp-grafici` stava in
+  `npm run check`, cioè nel job che non installa i browser
+  (`browserType.launch: Executable doesn't exist`). La rel. 85 l'ha spostata nel
+  gruppo `editor` e il ramo è tornato verde.
+
+### Prove
+
+Unitarie **1462/1462** su 260 suite, gate di coerenza **390/390**, resilienza
+**48/48**, budget EXIT=0, `smoke-account-limitato` in browser **9/9** (nuova),
+staging **13/13** — tutte e tredici, contate.
+
+**Controprova fatta, e vista diventare rossa.** Tolta la correzione dai due
+file, ricostruito e rilanciata la prova: **4 rossi su 9**, due per superficie —
+e i due controlli del caso 500 **restano verdi**. È la prova che i due casi si
+distinguono davvero e che non sto guardando un verde che vale sempre. Poi
+ripristinata, ricostruita, riverificata.
+
+*(E anche qui il fine riga ha morso: lo script che toglieva la correzione non
+trovava niente, perché `comments.ts` sta su disco con CRLF. Stavolta non ha
+stampato «ok»: si è fermato con un errore, perché l'avevo scritto con
+`assert`. È lo stesso inciampo delle release 81 e 85 — la differenza è solo se
+lo strumento fallisce a voce alta.)*
 
 ---
 
@@ -120,8 +259,15 @@ guarda le righe di codice.
 
 ### Prove
 
-Unitarie **1462** (19 nuove), gate **378**, console antifrode in browser
-**33/33** (10 nuove), staging 12/12.
+Unitarie **1462** (19 nuove), gate ~~378~~ → **379**, console antifrode in
+browser **33/33** (10 nuove), staging ~~12/12~~ → **13/13**.
+
+> **Corretto il 1/8 (rel. 86), rimisurando.** I due numeri barrati erano
+> sbagliati, e il secondo si spiega da solo: le suite dello staging erano dodici
+> **finché `test:mcp-grafici` non è entrata nel gruppo `editor`** — cioè in
+> questo stesso commit, poche righe più in là. Il conteggio è l'unico modo che
+> ha chi legge per sapere se una corsa ha guardato tutto: «12/12» accanto a
+> tredici suite dice che una non è girata.
 
 ---
 

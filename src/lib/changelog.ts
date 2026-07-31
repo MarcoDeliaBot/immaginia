@@ -37,6 +37,40 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-87",
+    date: "2026-08-01",
+    title: "L'assistente propone, il proprietario conferma",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia puo' PROPORRE di limitare un account che abusa del sito, di cambiargli il ruolo o di mandargli un avviso. Non applica niente: le proposte compaiono nel pannello, gialle e con scritto «non applicata», e partono solo quando una persona le conferma.",
+      },
+      {
+        kind: "migliorato",
+        text: "La stessa proposta non puo' partire due volte, nemmeno con due clic ravvicinati o due schede aperte: chi arriva secondo si sente dire che era gia' stata decisa. Un avviso e' una mail a una persona vera, e non si richiama.",
+      },
+      {
+        kind: "migliorato",
+        text: "L'assistente puo' leggere l'elenco degli account, ma senza indirizzi email, numeri di telefono o date di nascita: per decidere cosa proporre non servono, e un indirizzo che esce non rientra piu'.",
+      },
+    ],
+  },
+  {
+    version: "2026.08.01-86",
+    date: "2026-08-01",
+    title: "Se il tuo account e' limitato adesso te lo diciamo",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Chi era stato limitato, provando a pubblicare o a commentare, leggeva «non e' stato possibile»: il messaggio di un guasto. Adesso legge che il suo account e' limitato e dove scrivere se pensa che sia un errore.",
+      },
+      {
+        kind: "migliorato",
+        text: "La nota che scrive chi modera resta interna: serve allo storico, non finisce sullo schermo di chi e' stato limitato.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-85",
     date: "2026-07-31",
     title: "Chi abusa del sito adesso si puo' fermare davvero",

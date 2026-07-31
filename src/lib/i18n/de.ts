@@ -2017,4 +2017,5 @@ export const de: Record<TranslationKey, string> = {
   "np.f.heroShopifyDesktop": "Shopify-Hero, Desktop",
   "np.f.heroShopifyMobile": "Shopify-Hero, Handy",
   "np.hero.shopifyNote": "Das Ergebnis kann je nach Shopify-Theme anders aussehen: Themes schneiden Banner in voller Breite auf jedem Bildschirm anders zu. Halte das Wichtige in der Mitte.",
+  "social.limited": "Dein Konto ist eingeschränkt: Du kannst derzeit nicht veröffentlichen oder kommentieren. Wenn du glaubst, dass das ein Fehler ist, schreib uns über den Support.",
 };

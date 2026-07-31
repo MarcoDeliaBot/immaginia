@@ -39,6 +39,16 @@ import {
 import { risolviIcona } from "@/features/mcp/icone-mcp";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 import { rowsOf } from "@/lib/server/sql-rows";
+import { creaProposta } from "@/lib/server/proposte";
+
+/**
+ * La frase che accompagna ogni proposta. Sta scritta in una costante e non
+ * ripetuta a mano: e' l'unica cosa che impedisce a un assistente di concludere
+ * di aver fatto una cosa che non ha fatto, e tre copie diverse sarebbero tre
+ * promesse leggermente diverse.
+ */
+const NOTA_PROPOSTA =
+  "NON e' stata applicata: e' una proposta in attesa, e la conferma una persona dal pannello";
 
 const idSchema = z.string().min(1).max(128);
 const clientIdSchema = z
@@ -54,7 +64,10 @@ const bearerError = async (
     | "projects:write"
     | "commands:write"
     | "tickets:read"
-    | "tickets:draft",
+    | "tickets:draft"
+    | "users:read"
+    | "users:propose"
+    | "moderation:propose",
 ) => {
   const auth = await authenticateApiToken(c.req.raw.headers, scope);
   if (auth.ok) return auth.identity;
@@ -512,6 +525,127 @@ const app = new Hono()
           nota: "non e' stata inviata: comparira' nel pannello, e la manda una persona",
         },
       });
+    },
+  )
+
+  // ── GLI UTENTI, IN SOLA LETTURA (1/8, voce 21) ─────────────────────────────
+  // ⚠️ SENZA GLI INDIRIZZI EMAIL, e non è una svista.
+  // Per capire chi è un account e decidere cosa proporre non serve la mail, e
+  // un indirizzo che esce di qui è uscito per sempre: finisce nella cronologia
+  // di una chat, in un log, in un contesto che nessuno ripulirà. La stessa
+  // regola dell'elenco dei ticket (rel. 83).
+  //
+  // Non c'è nemmeno il numero di telefono, la data di nascita o la biografia:
+  // esce l'indispensabile per riconoscere un account, e basta.
+  .get("/users", async (c) => {
+    const identity = await bearerError(c, "users:read");
+    if (identity instanceof Response) return identity;
+    const data = rowsOf(
+      await db.execute(sql`
+        SELECT u."id", u."name", u."handle", u."role",
+               to_char(u."createdAt", 'YYYY-MM-DD') AS "iscrittoIl",
+               to_char(u."lastSeenAt", 'YYYY-MM-DD') AS "vistoIl",
+               (SELECT count(*)::int FROM "project" p WHERE p."userId" = u."id") AS "progetti"
+        FROM "user" u
+        ORDER BY u."createdAt" DESC NULLS LAST
+        LIMIT 200
+      `),
+    );
+    return c.json({ data });
+  })
+  // ── LE PROPOSTE (1/8, voci 20 e 21) ────────────────────────────────────────
+  // Qui non succede NIENTE. Si scrive una riga che aspetta una persona, e la
+  // risposta lo dice a chiare lettere: un assistente che legge `ok` può
+  // concludere di aver limitato un account, e dirlo a chi lo usa.
+  //
+  // Le tre azioni di moderazione sono quelle vere della rel. 85 — `limita`,
+  // `sospendi`, `riabilita` — e nessuna cancella un account.
+  .post(
+    "/moderazione/proposte",
+    zValidator(
+      "json",
+      z.object({
+        utente: idSchema,
+        azione: z.enum(["limita", "sospendi", "riabilita"]),
+        giorni: z.number().int().min(1).max(365).optional(),
+        motivo: z.string().trim().min(1).max(500),
+      }),
+    ),
+    async (c) => {
+      const identity = await bearerError(c, "moderation:propose");
+      if (identity instanceof Response) return identity;
+      const { utente, azione, giorni, motivo } = c.req.valid("json");
+      const limite = consumeRateLimit(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000);
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      const p = await creaProposta({
+        tipo: "moderazione",
+        bersaglioId: utente,
+        azione,
+        dati: giorni ? { giorni } : null,
+        motivo,
+        propostaDa: `mcp:${identity.tokenId}`,
+      });
+      if (!p) return c.json({ error: "proposta-rifiutata" }, 400);
+      logActivity(identity.userId, "mcp.proposta.moderazione", utente, azione);
+      return c.json({ data: { ...p, nota: NOTA_PROPOSTA } });
+    },
+  )
+  .post(
+    "/utenti/proposte",
+    zValidator(
+      "json",
+      z
+        .object({
+          utente: idSchema,
+          tipo: z.enum(["ruolo", "avviso"]),
+          // `superuser` non c'è, e non è una dimenticanza: quel ruolo si
+          // assegna solo dalla migrazione. Un'automazione che potesse
+          // proporlo sarebbe una scala verso il pannello.
+          ruolo: z.enum(["user", "admin"]).optional(),
+          oggetto: z.string().trim().min(1).max(120).optional(),
+          testo: z.string().trim().min(1).max(4_000).optional(),
+          motivo: z.string().trim().min(1).max(500),
+        })
+        .strict()
+        // La coppia giusta di campi si controlla QUI e si dice quale manca: un
+        // avviso senza testo diventerebbe una proposta che, approvata, non fa
+        // niente — e chi l'ha approvata crederebbe di aver scritto a qualcuno.
+        .superRefine((v, ctx) => {
+          if (v.tipo === "ruolo" && !v.ruolo) {
+            ctx.addIssue({ code: "custom", message: "con `tipo: ruolo` serve `ruolo`" });
+          }
+          if (v.tipo === "avviso" && (!v.oggetto || !v.testo)) {
+            ctx.addIssue({
+              code: "custom",
+              message: "con `tipo: avviso` servono `oggetto` e `testo`",
+            });
+          }
+        }),
+    ),
+    async (c) => {
+      const identity = await bearerError(c, "users:propose");
+      if (identity instanceof Response) return identity;
+      const corpo = c.req.valid("json");
+      const limite = consumeRateLimit(`mcp:proposta:${identity.tokenId}`, 30, 3_600_000);
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      const p = await creaProposta({
+        tipo: corpo.tipo,
+        bersaglioId: corpo.utente,
+        azione: corpo.tipo === "ruolo" ? (corpo.ruolo as string) : "invia",
+        dati:
+          corpo.tipo === "avviso" ? { oggetto: corpo.oggetto, testo: corpo.testo } : null,
+        motivo: corpo.motivo,
+        propostaDa: `mcp:${identity.tokenId}`,
+      });
+      if (!p) return c.json({ error: "proposta-rifiutata" }, 400);
+      logActivity(identity.userId, `mcp.proposta.${corpo.tipo}`, corpo.utente);
+      return c.json({ data: { ...p, nota: NOTA_PROPOSTA } });
     },
   )
 

@@ -31,6 +31,19 @@ export const API_TOKEN_SCOPES = [
   // e' l'unico che non si puo' usare per sbaglio.
   "tickets:read",
   "tickets:draft",
+  // ── GLI UTENTI E LA MODERAZIONE (1/8, voci 21 e 20) ──
+  // Stessa forma dei ticket, e per lo stesso motivo. `users:read` e' l'unico
+  // innocuo: legge gli account SENZA gli indirizzi email, perche' un indirizzo
+  // che esce di li' e' uscito per sempre.
+  //
+  // Gli altri due dicono `propose` e non `write`, ed e' una promessa
+  // mantenuta dalle rotte: non esiste nessuna via per cui un token applichi da
+  // solo una limitazione, un cambio di ruolo o una mail. Scrivono una riga «in
+  // attesa» e si fermano li'. Un ambito chiamato `users:write` avrebbe fatto
+  // credere il contrario a chiunque lo legga fra sei mesi.
+  "users:read",
+  "users:propose",
+  "moderation:propose",
 ] as const;
 export type ApiTokenScope = (typeof API_TOKEN_SCOPES)[number];
 

@@ -282,6 +282,82 @@ server.registerTool(
     )),
 );
 
+// ── GLI UTENTI E LA MODERAZIONE (1/8, voci 21 e 20) ────────────────────────
+// Stessa forma dei ticket: si legge e si PROPONE, non si applica. I nomi degli
+// strumenti lo dicono (`propose`), e le descrizioni lo ripetono, perche' un
+// assistente che concludesse di aver limitato un account lo direbbe a chi lo
+// usa — e quella e' la bugia che fa il danno, non la riga nel database.
+server.registerTool(
+  "immaginia_list_users",
+  {
+    title: "List Immaginia accounts (read-only)",
+    description:
+      "List up to 200 accounts: id, display name, @handle, role, sign-up date, last seen and project count. " +
+      "Email addresses, phone numbers and dates of birth are NEVER returned — you do not need an address to " +
+      "decide what to propose, and an address that leaves here has left for good. Requires the users:read scope.",
+    inputSchema: z.object({}).strict(),
+  },
+  safeTool(async () => toolResult(await apiRequest("/users"))),
+);
+
+server.registerTool(
+  "immaginia_propose_moderation",
+  {
+    title: "Propose a moderation action (NOT applied)",
+    description:
+      "Propose limiting, suspending or re-enabling an account. NOTHING HAPPENS when you call this: it writes a " +
+      "pending proposal that appears in the owner's admin panel, and only a person can approve it. Never tell the " +
+      "user the account has been limited. `limita` = cannot publish or comment, no expiry; `sospendi` = the same " +
+      "but expires on its own after `giorni` days; `riabilita` = undo. No action deletes an account: deleting is " +
+      "not reversible, so it does not exist. Requires the moderation:propose scope.",
+    inputSchema: z.object({
+      utente: z.string().min(1).max(128).describe("The account id, from immaginia_list_users"),
+      azione: z.enum(["limita", "sospendi", "riabilita"]),
+      giorni: z.number().int().min(1).max(365).optional().describe("Only for `sospendi`"),
+      motivo: z.string().min(1).max(500).describe("Why. It is stored and read by whoever approves"),
+    }).strict(),
+  },
+  safeTool(async (input) =>
+    toolResult(
+      await apiRequest("/moderazione/proposte", {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    )),
+);
+
+server.registerTool(
+  "immaginia_propose_user_change",
+  {
+    title: "Propose a role change or a notice to a user (NOT applied)",
+    description:
+      "Propose either a role change (`user` or `admin` — `superuser` does not exist here and cannot be proposed) " +
+      "or a NOTICE to be emailed to the person. Nothing is sent or changed by this call: it writes a pending " +
+      "proposal for a human to approve. A notice is an email to a real person and goes out exactly once, so write " +
+      "it as if it were already final. The plan and the storage quota are NOT changeable: they are derived from " +
+      "the subscription, and a second place to set them would be a second place to be wrong. Requires users:propose.",
+    // Un oggetto solo e `.strict()`, non una `z.union`: un'unione produce
+    // `anyOf`, che NON porta `additionalProperties: false` in cima — e c'e' una
+    // prova che pretende quella riga su ogni strumento, giustamente. La coppia
+    // giusta di campi la controlla il server, che risponde dicendo quale manca.
+    inputSchema: z.object({
+      utente: z.string().min(1).max(128),
+      tipo: z.enum(["ruolo", "avviso"]),
+      ruolo: z.enum(["user", "admin"]).optional().describe("Only when tipo = ruolo"),
+      oggetto: z.string().min(1).max(120).optional().describe("Only when tipo = avviso"),
+      testo: z.string().min(1).max(4000).optional().describe("Only when tipo = avviso"),
+      motivo: z.string().min(1).max(500).describe("Why you are proposing it"),
+    }).strict(),
+  },
+  safeTool(async (input) =>
+    toolResult(
+      await apiRequest("/utenti/proposte", {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    )),
+);
+
 server.registerTool(
   "immaginia_inspect_project",
   {

@@ -2014,4 +2014,5 @@ export const ru: Record<TranslationKey, string> = {
   "np.f.heroShopifyDesktop": "Shopify hero, desktop",
   "np.f.heroShopifyMobile": "Shopify hero, phone",
   "np.hero.shopifyNote": "What you see can change with your Shopify theme: themes crop full-width banners differently on each screen. Keep the important part in the middle.",
+  "social.limited": "Your account is limited: you can't publish or comment right now. Write to us from Support if you think this is a mistake.",
 };

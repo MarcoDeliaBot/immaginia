@@ -2017,4 +2017,5 @@ export const nl: Record<TranslationKey, string> = {
   "np.f.heroShopifyDesktop": "Shopify-hero, desktop",
   "np.f.heroShopifyMobile": "Shopify-hero, telefoon",
   "np.hero.shopifyNote": "Het resultaat kan per Shopify-thema verschillen: thema's snijden banners op volle breedte op elk scherm anders bij. Houd het belangrijke deel in het midden.",
+  "social.limited": "Je account is beperkt: je kunt nu niet publiceren of reageren. Denk je dat dit een fout is? Schrijf ons via Support.",
 };

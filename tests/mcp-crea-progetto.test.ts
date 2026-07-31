@@ -22,10 +22,13 @@ describe("gli ambiti di un token", () => {
     // aggiungendo i due dei ticket — ed e' esattamente il suo mestiere.
     assert.deepEqual([...API_TOKEN_SCOPES].sort(), [
       "commands:write",
+      "moderation:propose",
       "projects:read",
       "projects:write",
       "tickets:draft",
       "tickets:read",
+      "users:propose",
+      "users:read",
     ]);
   });
 
