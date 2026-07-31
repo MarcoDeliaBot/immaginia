@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-73";
+const ROADMAP_VERSION = "2026.07.31-74";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-74
+  "Il verso con cui tiri il rettangolo di selezione decide che cosa prende: trascinando verso destra prendi solo gli elementi che stanno tutti dentro, verso sinistra anche quelli che il rettangolo sfiora appena — e il rettangolo cambia aspetto per dirti quale delle due sta facendo. È la convenzione di AutoCAD",
   // Release 2026.07.31-73 — nessuna funzione nuova: i documenti riallineati ai
   // fatti. Si scrive qui lo stesso, perché chi legge questa pagina ha il diritto
   // di sapere che l'elenco qui sotto era rimasto indietro, e da quando.
@@ -397,8 +399,9 @@ const autonomous = [
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
-  // Chiesta da Marco il 31/7.
-  "Selezione a rettangolo con la convenzione dei CAD: trascinando verso destra prendi solo ciò che sta tutto dentro, verso sinistra anche ciò che il rettangolo sfiora appena — e il rettangolo cambia aspetto per dirti quale delle due sta facendo",
+  // Trovato il 31/7 costruendo la selezione a rettangolo: il tetto che tiene
+  // leggero l'editor non guarda dove il peso cresce davvero.
+  "Rendere onesto il tetto sul peso dell'editor: oggi non misura la parte in cui il codice dell'editor finisce per davvero, quindi una funzione può appesantirlo senza che nessun controllo se ne accorga",
 ];
 
 const active = [

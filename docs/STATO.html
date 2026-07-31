@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-73</title>
+  <title>Immaginia · Stato 2026.07.31-74</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,23 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-73 · aggiornata 31 luglio 2026</p>
-    <h1>La coda torna in cima, e smette di promettere il fatto</h1>
+    <p class="meta">ROADMAP 2026.07.31-74 · aggiornata 31 luglio 2026</p>
+    <h1>La selezione a rettangolo come nei CAD</h1>
     <p class="lead"><b>Nessuna funzione nuova: una rilettura integrale del repository, con la verifica prima di toccare qualsiasi documento.</b> Il prodotto sta bene &mdash; typecheck e lint puliti, <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b>, resilienza <b>41/41</b>, budget verdi, <b>12 suite su 12</b> in browser e audit SEO senza problemi su 37 pagine. A stare male erano <b>i documenti</b>: la coda non era dove il file dichiarava che fosse, questa pagina prometteva come da fare una cosa consegnata <b>nove release fa</b>, e tre lavori scritti il 30/7 non erano entrati in <b>nessun</b> elenco. E i controlli automatici erano verdi per tutto il tempo, perch&eacute; guardavano se la <b>funzione</b> fosse arrivata &mdash; mai se la <b>coda</b> avesse smesso di prometterla.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; i documenti riallineati, e il gate che si deriva da un elenco solo</h2>
+  <h2>Ultima consegna &mdash; la selezione a rettangolo con la convenzione CAD</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">74 &middot; DA DOVE SI PARTIVA</span><h3>C&apos;era una regola sola, e non si poteva scegliere</h3><p>Il canvas nasceva senza <code>selectionFullyContained</code>, quindi valeva il predefinito di Fabric: <b>intersezione</b>. Il rettangolo prendeva tutto quello che sfiorava, in tutte e due le direzioni. Chi voleva un gruppo <b>senza</b> lo sfondo che ci stava sotto non poteva averlo. La convenzione CAD non aggiunge una modalit&agrave;: <b>rende raggiungibile quella che mancava</b>.</p></article>
+    <article class="card ok"><span class="tag ok">74 &middot; LA REGOLA</span><h3>Il verso decide</h3><p>Da <b>sinistra a destra</b> («finestra») prende solo ci&ograve; che &egrave; <b>interamente dentro</b>. Da <b>destra a sinistra</b> («intersezione») prende <b>tutto ci&ograve; che tocca</b>, anche solo sfiorato. &Egrave; l&apos;unico modo di avere due regole <b>senza aggiungere n&eacute; un tasto n&eacute; un menu</b>: il verso &egrave; un&apos;informazione che chi trascina sta gi&agrave; producendo.</p></article>
+    <article class="card warn"><span class="tag warn">74 &middot; SAREBBE STATA MORTA</span><h3>La condizione «ovvia» era sbagliata</h3><p>La prima versione usciva quando c&apos;era un bersaglio sotto al puntatore. Ma <code>_checkTarget</code> di Fabric richiede <code>evented</code>, <b>non</b> <code>selectable</code>: il <b>piano di lavoro</b> viene restituito come bersaglio. Ogni trascinamento sul foglio sarebbe uscito di l&igrave;, e la funzione non si sarebbe accesa <b>mai</b> &mdash; mentre Fabric disegnava il rettangolo lo stesso: <b>nessun errore, nessun sintomo</b>. Trovato leggendo il sorgente di Fabric, non l&apos;interfaccia.</p></article>
+    <article class="card key"><span class="tag key">74 &middot; DECISO UNA VOLTA</span><h3>Tornando indietro col mouse non si ribalta</h3><p>Se il verso seguisse il mouse, chi allarga a destra e poi torna indietro vedrebbe la selezione <b>ribaltarsi a met&agrave; gesto</b>. E una <b>soglia di 4 px</b>: un trascinamento quasi verticale ha uno spostamento che oscilla di segno, e senza soglia il rettangolo sfarfallerebbe. La soglia protegge anche il <b>clic</b> &mdash; con «interamente dentro» acceso, un rettangolo di misura zero non selezionerebbe niente.</p></article>
+    <article class="card ok"><span class="tag ok">74 &middot; LO DICE MENTRE SUCCEDE</span><h3>Continuo o tratteggiato</h3><p>Come i CAD da trent&apos;anni. Un comportamento che cambia <b>in silenzio</b> &egrave; peggio di uno sbagliato ma costante: la stessa gente che si lamenta di prendere troppo si lamenterebbe che «a volte prende e a volte no». E <b>col dito resta l&apos;intersezione</b>: il verso non &egrave; un gesto deliberato quando si trascina con la mano.</p></article>
+    <article class="card ok"><span class="tag ok">74 &middot; LA PROVA CONTA</span><h3>Due oggetti, due numeri diversi</h3><p>Uno dentro e uno a cavallo del bordo: col mouse vero, verso destra ne seleziona <b>1</b>, verso sinistra <b>2</b>. Una prova che leggesse la propriet&agrave; sarebbe verde anche se Fabric smettesse di applicarla. Verificato anche che vale <b>nell&apos;editor vero</b> e non solo nella demo: rendono lo stesso componente.</p></article>
+    <article class="card warn"><span class="tag warn">74 &middot; TROVATO PER STRADA</span><h3>Il tetto sul peso non guarda dove cresce</h3><p>Il codice nuovo pesa <b>1.537 B</b> (893 gzip) e il budget &egrave; rimasto <b>identico al byte</b> &mdash; non perch&eacute; sia gratis, ma perch&eacute; <b>non lo misura</b>. Somma 46 chunk, di cui <b>24 non esistono su disco</b> e vengono saltati in silenzio, e quello che contiene davvero il codice dell&apos;editor (373 kB) non &egrave; fra i contati. Stesso difetto della release 73, su un altro controllo. <b>Messo in coda</b>, non sistemato di corsa: allargare la copertura pu&ograve; far diventare rosso un tetto oggi verde.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; i documenti riallineati, e il gate che si deriva da un elenco solo</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">73 &middot; LA REGOLA VUOTA</span><h3>La coda non era dove il file diceva</h3><p>ROADMAP.md dichiara da sempre che <b>la coda corrente sta in cima</b>. In cima non c&apos;era niente: l&apos;unico elenco vivo stava a <b>duemilaottocento righe</b>, dentro le note della release 49, e prometteva ancora il blog dal pannello e la barra dell&apos;admin &mdash; chiusi dalla <b>release 57</b>, sedici release fa.</p></article>
     <article class="card warn"><span class="tag warn">73 &middot; QUESTA PAGINA</span><h3>Prometteva una cosa fatta il 30 luglio</h3><p>In coda c&apos;era ancora la casella <i>per il tuo brand</i> data per non memorizzata. <b>Si ricorda dalla release 63</b>: la scelta si legge in un effetto e si riscrive a ogni cambio. Nove release di ritardo, su una pagina che esiste per dire lo stato vero.</p></article>
@@ -470,7 +481,7 @@
       <li><b>Voto e moderazione della roadmap</b>, ciclo ticket&rarr;rilascio. Le colonne ci sono; accanto, nel codice, c&apos;&egrave; scritto &#171;regole di voto: da definire&#187;.</li>
       <li><b>SDK plugin interno</b> (permessi e sandbox) e <b>workflow n8n esportabili</b>. n8n &egrave; nostro e vivo; nel repository &egrave; solo una parola.</li>
       <li><b>Adapter distribuito del rate-limit</b>: pronta &egrave; la <b>giuntura</b> (<code>setRateLimitStore</code>), l&apos;adapter va scritto &mdash; e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
-      <li><b>Selezione a rettangolo con la convenzione dei CAD</b> <i>(chiesta da Marco il 31/7)</i>. Oggi vale una regola sola, il valore predefinito di Fabric: il rettangolo prende <b>tutto ci&ograve; che sfiora</b>, in tutte e due le direzioni. Con la convenzione di AutoCAD il <b>verso</b> decide: da sinistra a destra solo ci&ograve; che &egrave; <b>interamente dentro</b>, da destra a sinistra anche ci&ograve; che &egrave; <b>toccato</b>. Il difficile non &egrave; la regola (una riga) ma <b>dirla mentre succede</b>: rettangolo continuo o tratteggiato, verso deciso al primo movimento e mai pi&ugrave; cambiato, soglia morta per i trascinamenti quasi verticali.</li>
+      <li><b>Il budget delle prestazioni non misura dove cresce il peso</b> <i>(trovato il 31/7 costruendo la selezione CAD)</i>. Il tetto sul peso dell&apos;editor somma <b>46 chunk</b> presi dal manifesto della rotta, e <b>24 di quei 46 non esistono su disco</b>: li salta in silenzio. Il chunk che contiene davvero il codice dell&apos;editor &mdash; <b>373 kB</b> &mdash; non &egrave; fra quelli contati, e infatti aggiungendo una funzione nuova il numero &egrave; rimasto <b>identico al byte</b>. Il confine: allargare la copertura pu&ograve; far diventare rosso un tetto oggi verde, quindi la misura va fatta <b>prima</b> di scegliere il numero.</li>
     </ol>
   </div>
 

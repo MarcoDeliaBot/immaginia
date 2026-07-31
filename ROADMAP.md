@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -67,7 +67,7 @@
 | 8 | **Voto e moderazione della roadmap**, ciclo ticket→rilascio | `tickets` ha già `roadmapPublic` e `roadmapStatus`; accanto, nel codice, c'è scritto «regole di voto/moderazione: da definire». Definirle è il lavoro |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
-| 11 | **Selezione a rettangolo con la convenzione CAD** — *chiesta da Marco il 31/7* | Il verso del trascinamento **cambia la regola**: da sinistra a destra prende solo ciò che è **interamente dentro**, da destra a sinistra prende **tutto ciò che tocca**. Il confine: non basta impostare l'opzione di Fabric — va **detto a chi trascina** quale delle due regole è attiva, mentre la sta usando (vedi sotto) |
+| 11 | **Il budget delle prestazioni non misura dove cresce il peso** — *trovato il 31/7 costruendo la selezione CAD* | Il tetto sul peso dell'editor conta **46 chunk** presi dal manifesto della rotta, e **24 di quei 46 non esistono nemmeno su disco** (li salta in silenzio). Il chunk che contiene davvero il codice dell'editor — 373 kB — **non è fra quelli contati**: aggiungendo la selezione CAD il numero è rimasto identico al byte. Il confine: alzare la copertura può far diventare rosso un tetto che oggi è verde, quindi la misura va fatta **prima** di decidere il numero |
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -209,6 +209,100 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+## ✅ RELEASE 2026.07.31-74 — la selezione a rettangolo come nei CAD
+
+**Marco: «fai la selezione a rettangolo CAD».** Chiesta la mattina, in coda con
+la release 73, costruita subito dopo.
+
+### Da dove si partiva, ed era peggio di come sembrava
+
+Il canvas nasceva **senza** `selectionFullyContained`, quindi valeva il
+predefinito di Fabric: `false`, cioè **intersezione**. Una regola sola in tutte
+e due le direzioni — il rettangolo prendeva tutto quello che sfiorava, e non
+c'era nessun modo di chiedere l'altra. Chi voleva un gruppo **senza** lo sfondo
+che ci stava sotto non poteva averlo.
+
+Quindi la convenzione CAD non aggiunge una modalità: **rende raggiungibile
+quella che mancava**.
+
+### La regola, e perché il verso invece di un tasto
+
+| Verso | Nome CAD | Regola |
+|---|---|---|
+| **→** sinistra→destra | **finestra** | solo ciò che è **interamente** dentro |
+| **←** destra→sinistra | **intersezione** | tutto ciò che il rettangolo **tocca** |
+
+È l'unico modo di avere due regole **senza aggiungere né un tasto né un menu**:
+il verso è un'informazione che chi trascina sta già producendo, e che fino a
+ieri buttavamo via. Chi non conosce la convenzione non se ne accorge, perché il
+caso comune — trascinare verso destra — resta il gesto di sempre.
+
+### Il difetto che avrebbe reso la funzione morta, e come è saltato fuori
+
+La prima versione dell'aggancio usciva quando `event.target` esisteva. Sembra
+ovvio — *«se hai preso un oggetto non stai selezionando»* — ed **era
+sbagliato**: `_checkTarget` di Fabric richiede `visible && evented`, **non**
+`selectable`, quindi il **piano di lavoro bianco** sotto al disegno viene
+restituito come bersaglio. Ogni trascinamento che comincia sul foglio — cioè
+praticamente tutti — sarebbe uscito di lì, e la convenzione non si sarebbe
+accesa **mai**. Fabric intanto il suo rettangolo lo disegnava lo stesso: nessun
+errore, nessun sintomo, tutto verde.
+
+L'ho trovato **leggendo il sorgente di Fabric prima di scrivere la prova**, non
+dall'interfaccia. Adesso la condizione è **copiata da quella che governa
+`_groupSelector`**, e un controllo automatico impedisce di «semplificarla».
+
+### Le quattro decisioni, tutte con la loro prova
+
+- **Il verso si decide una volta sola.** Se seguisse il mouse, chi allarga a
+  destra e poi torna indietro vedrebbe la selezione **ribaltarsi a metà gesto**,
+  con gli oggetti sfiorati che entrano ed escono mentre li sta inquadrando.
+- **Soglia morta di 4 px.** Un trascinamento quasi verticale ha un `dx` che
+  oscilla di segno a ogni movimento: senza soglia il rettangolo sfarfallerebbe
+  fra continuo e tratteggiato. E protegge il **clic**: con «interamente dentro»
+  acceso, un rettangolo di misura zero in Fabric non seleziona **niente**.
+  Restando indecisi sotto i 4 px, un clic non incontra mai quel caso.
+- **Il rettangolo dice quale regola sta usando**: continuo per la finestra,
+  **tratteggiato** per l'intersezione, come i CAD da trent'anni. Un
+  comportamento che cambia in silenzio è peggio di uno sbagliato ma costante.
+- **Col dito resta l'intersezione.** Il verso non è un gesto deliberato quando
+  si trascina con la mano: regalare una regola invisibile a chi non può vederla
+  è peggio del non averla.
+
+### Le prove
+
+**Unitarie 15/15** sulla logica pura (`selezione-cad.ts`, zero dipendenze),
+compresa quella che conta: *le due regole danno numeri diversi* — se un giorno
+fossero collegate alla stessa strada, diventa rossa mentre le altre restano
+verdi.
+
+**In browser `smoke-selezione-cad.mjs`**, che **conta gli oggetti** invece di
+leggere la proprietà: due oggetti, uno dentro e uno a cavallo del bordo; col
+mouse vero, verso destra ne seleziona **1**, verso sinistra **2**. Una prova che
+guardasse `selectionFullyContained` sarebbe verde anche se Fabric smettesse di
+applicarlo. Verificato anche il tratteggio **a metà trascinamento** — dopo il
+rilascio il rettangolo non c'è più, quindi guardarlo alla fine non direbbe
+niente su ciò che la persona ha visto.
+
+**E vale nell'editor vero, non solo nella demo**: `/demo` e `/editor/[projectId]`
+rendono lo **stesso** componente `Editor`, che passa da `useCanvasEvents`.
+Controllato, perché in questo progetto «funziona nella demo» è già stato
+scambiato per «funziona» una volta (voce 2j).
+
+### Un difetto del gate trovato per strada, e non nascosto
+
+Il codice nuovo pesa **1.537 B raw / 893 B gzip** minificato. Il budget delle
+prestazioni è rimasto **identico al byte** — e non perché il codice sia
+gratuito: perché **non lo misura**.
+
+Il budget somma 46 chunk presi dal manifesto della rotta; **24 di quei 46 non
+esistono su disco** e vengono saltati in silenzio, e il chunk che contiene
+davvero il codice dell'editor (**373 kB**) non è fra quelli contati. È lo stesso
+difetto della release 73, su un altro gate: *un controllo vede solo dove lo si
+punta*. **Messo in coda** (voce 11) invece di essere sistemato di corsa, perché
+allargare la copertura può far diventare rosso un tetto oggi verde — e quel
+numero va scelto dopo aver misurato, non durante una consegna.
 
 ## ✅ RELEASE 2026.07.31-73 — la coda torna in cima, e smette di promettere il fatto
 

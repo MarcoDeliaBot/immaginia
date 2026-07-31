@@ -2268,11 +2268,10 @@ const CODA_CANONICA = [
   { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
-  // Chiesta da Marco il 31/7: la convenzione di AutoCAD sul verso del
-  // trascinamento. Prima voce entrata nella coda DOPO che l'elenco canonico
-  // esiste — e infatti e' bastato aggiungere questa riga perche' il gate
-  // pretendesse le altre due superfici.
-  { nome: "selezione CAD", stato: "convenzione dei CAD", pubblica: "convenzione dei CAD" },
+  // Trovato il 31/7 costruendo la selezione CAD: il budget delle prestazioni
+  // NON misura il chunk dove finisce il codice dell'editor. Entra in coda
+  // perche' un tetto che non guarda dove cresce il peso non e' un tetto.
+  { nome: "budget cieco", stato: "budget delle prestazioni non misura", pubblica: "il tetto sul peso dell'editor" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2308,6 +2307,7 @@ const CHIUSE = [
   { nome: "sottotitoli automatici (26/7)", frase: "sottotitoli automatici (Whisper)" },
   { nome: "velocita' delle clip (rel. 63)", frase: "clip a velocita' variabile da fare" },
   { nome: "export GIF (rel. 55)", frase: "Export animato in GIF" },
+  { nome: "selezione CAD (rel. 74)", frase: "convenzione dei CAD" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2343,6 +2343,50 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 74 (31/7) — la selezione a rettangolo con la convenzione CAD ────
+// LA CONDIZIONE COPIATA DA FABRIC. La prima versione usciva su `event.target`,
+// e sarebbe stata morta: `_checkTarget` richiede `evented`, non `selectable`,
+// quindi il piano di lavoro viene restituito come bersaglio e ogni
+// trascinamento sul foglio sarebbe uscito. Se qualcuno la «semplificasse»,
+// la funzione smetterebbe di accendersi senza nessun sintomo.
+const agganciCad = read("src/features/editor/utils/editor-selezione-cad.ts");
+check(
+  /!t\.selectable && !t\.isEditing && t !== canvas\.getActiveObject\(\)/.test(agganciCad) &&
+    agganciCad.includes("canvas.selection &&"),
+  "l'aggancio CAD usa la stessa condizione con cui Fabric crea il rettangolo",
+);
+// IL VERSO SI DECIDE UNA VOLTA SOLA: se seguisse il mouse, tornando indietro la
+// selezione si ribalterebbe a meta' gesto.
+const regoleCad = read("src/features/editor/utils/selezione-cad.ts");
+check(
+  /if \(stato\.bloccato \|\| stato\.verso\) return stato;/.test(regoleCad) &&
+    read("tests/selezione-cad.test.ts").includes("il verso non si ribalta"),
+  "il verso si decide una volta sola, e una prova lo verifica",
+);
+// LA SOGLIA protegge anche il clic: con `fullyContained` acceso un rettangolo
+// di misura zero non selezionerebbe NIENTE.
+check(
+  /SOGLIA_VERSO_PX = 4/.test(regoleCad) &&
+    read("tests/selezione-cad.test.ts").includes("non accende mai «finestra»"),
+  "la soglia esiste, e copre anche il caso del clic",
+);
+// LA PROVA IN BROWSER CONTA GLI OGGETTI, non legge la proprieta': una che
+// leggesse `selectionFullyContained` resterebbe verde se Fabric smettesse di
+// applicarlo.
+const provaCad = read("e2e/smoke-selezione-cad.mjs");
+check(
+  provaCad.includes("finestra.quanti !== intersezione.quanti") &&
+    read("package.json").includes("e2e/smoke-selezione-cad.mjs"),
+  "la prova CAD conta gli oggetti nelle due direzioni, ed e' in package.json",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-74") &&
+    changelog.includes("2026.07.31-74") &&
+    continua.includes("2026.07.31-74") &&
+    publicPage.includes("trascinando verso destra"),
+  "la release 74 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 73 (31/7) — i documenti riallineati ─────────────────────────────

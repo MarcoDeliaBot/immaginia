@@ -5,6 +5,7 @@ import { ensureAddedObjectId } from "@/features/editor/utils/object-id";
 import { attachConnectorSync } from "@/features/editor/utils/connector-links";
 import { attachFramePan, bakeFrameResize } from "@/features/editor/utils/editor-frames";
 import { attachRetouchSync } from "@/features/editor/utils/editor-stamp";
+import { attachSelezioneCad } from "@/features/editor/utils/editor-selezione-cad";
 
 interface UseCanvasEventsProps {
   save: () => void;
@@ -117,10 +118,18 @@ export const useCanvasEvents = ({
       // galleggia in mezzo al disegno.
       const detachRetouch = attachRetouchSync(canvas);
 
+      // SELEZIONE CAD (31/7): il verso del trascinamento decide la regola —
+      // verso destra prende solo ciò che è interamente dentro, verso sinistra
+      // anche ciò che è sfiorato. Sta qui, come i tre di sopra, perché è il
+      // GESTO: una regola di selezione che si stacca cambiando strumento non è
+      // una regola.
+      const detachSelezioneCad = attachSelezioneCad(canvas);
+
       return () => {
         detachConnectors();
         detachFramePan();
         detachRetouch();
+        detachSelezioneCad();
         canvas.off("object:added", onObjectAdded);
         canvas.off("object:removed", onObjectRemoved);
         canvas.off("object:modified", onObjectModified);

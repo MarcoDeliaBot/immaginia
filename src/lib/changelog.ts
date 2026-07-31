@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-74",
+    date: "2026-07-31",
+    title: "La selezione a rettangolo come nei programmi di disegno tecnico",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Il verso con cui tiri il rettangolo di selezione decide che cosa prende: da sinistra a destra prende solo gli elementi che stanno TUTTI dentro, da destra a sinistra prende anche quelli che il rettangolo sfiora appena. E' la convenzione di AutoCAD, che usano anche Inkscape, Blender e i programmi CAD.",
+      },
+      {
+        kind: "migliorato",
+        text: "Il rettangolo te lo dice mentre lo tiri: continuo quando prende solo cio' che e' tutto dentro, tratteggiato quando prende anche cio' che sfiora. Prima c'era una regola sola — prendeva sempre tutto cio' che sfiorava — e non si poteva scegliere.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-73",
     date: "2026-07-31",
     title: "L'elenco dei lavori dice di nuovo la verita'",

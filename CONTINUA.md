@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-73). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-74). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,64 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-74: la selezione a rettangolo come nei CAD
+
+**Marco: «fai la selezione a rettangolo CAD».** Chiesta la mattina, messa in
+coda con la release 73, costruita subito dopo. Sotto c'è la voce di quando era
+ancora una richiesta: si conserva perché l'analisi fatta *prima* di scrivere il
+codice è quella che ha deciso la forma.
+
+### Il difetto che avrebbe reso la funzione morta
+
+La prima versione dell'aggancio usciva quando `event.target` esisteva. Sembra
+ovvio — *«se hai preso un oggetto non stai selezionando»* — ed **era
+sbagliato**: `_checkTarget` di Fabric richiede `visible && evented`, **non**
+`selectable`. Il **piano di lavoro bianco** sotto al disegno viene restituito
+come bersaglio, quindi ogni trascinamento che comincia sul foglio sarebbe
+uscito di lì e la convenzione non si sarebbe accesa **mai**. Fabric intanto il
+suo rettangolo lo disegnava lo stesso: **nessun errore, nessun sintomo**.
+
+L'ho trovato **leggendo il sorgente di Fabric prima di scrivere la prova**.
+Adesso la condizione è copiata da quella che governa `_groupSelector`, e un
+controllo automatico impedisce di «semplificarla».
+
+### Le quattro decisioni
+
+- **Il verso si decide una volta sola** — altrimenti chi allarga a destra e poi
+  torna indietro vede la selezione ribaltarsi a metà gesto.
+- **Soglia di 4 px** — un trascinamento quasi verticale ha un `dx` che oscilla
+  di segno; e protegge il **clic**, che con «interamente dentro» acceso su un
+  rettangolo di misura zero non selezionerebbe niente.
+- **Continuo o tratteggiato** — un comportamento che cambia in silenzio è
+  peggio di uno sbagliato ma costante.
+- **Col dito resta l'intersezione** — il verso non è un gesto deliberato con la
+  mano.
+
+### Le prove
+
+Unitarie **15/15** su `selezione-cad.ts` (puro, zero dipendenze), compresa
+quella che conta: *le due regole danno numeri diversi*. In browser
+`smoke-selezione-cad.mjs` **conta gli oggetti** invece di leggere la proprietà:
+col mouse vero, verso destra **1**, verso sinistra **2**. E verificato che vale
+nell'**editor vero** e non solo nella demo — rendono lo stesso componente
+`Editor`, controllato, perché qui «funziona nella demo» è già stato scambiato
+per «funziona» una volta.
+
+### Un difetto del gate trovato per strada
+
+Il codice nuovo pesa **1.537 B raw / 893 B gzip**, e il budget delle prestazioni
+è rimasto **identico al byte**. Non perché sia gratis: perché **non lo misura**.
+Somma 46 chunk presi dal manifesto della rotta, **24 dei quali non esistono su
+disco** e vengono saltati in silenzio, e il chunk che contiene davvero il codice
+dell'editor (**373 kB**) non è fra quelli contati.
+
+È lo stesso difetto della release 73 su un altro gate — *un controllo vede solo
+dove lo si punta*. **Messo in coda** (voce 11) invece di essere sistemato di
+corsa: allargare la copertura può far diventare rosso un tetto oggi verde, e
+quel numero si sceglie dopo aver misurato, non durante una consegna.
 
 ---
 
