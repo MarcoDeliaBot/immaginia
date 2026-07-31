@@ -146,6 +146,61 @@ server.registerTool(
     )),
 );
 
+// ── UN PROGETTO COMPLETO IN UNA CHIAMATA (31/7) ─────────────────────────────
+// Marco: «l'agente deve poter creare un post completo in autonomia in una sola
+// chiamata: immagine generata, sfondo, logo, SVG, font, colori, testi,
+// grandezze e posizioni».
+//
+// Lo schema qui e' volutamente descrittivo e non il JSON di Fabric: un campo
+// sbagliato in Fabric non da' errore, salva un foglio storto e si scopre
+// guardando. Qui invece cio' che non passa lo schema non arriva al documento.
+server.registerTool(
+  "immaginia_create_complete_project",
+  {
+    title: "Create a complete Immaginia project in one call",
+    description:
+      "Create a project or template ALREADY FILLED IN: background, texts, shapes and images, in a single atomic call. " +
+      "Images can be sent inline as base64 (png/jpg/webp/svg) or referenced by URL; inline files are stored server-side and the project keeps only the address. " +
+      "The owner is always the token holder. Requires the projects:write scope. Rate limited to 20 calls per hour. " +
+      "Coordinates are pixels from the top-left of the canvas. The thumbnail is generated the first time the project is opened. " +
+      "Skipped layers are reported back in `saltati` — always check it.",
+    inputSchema: z.object({
+      nome: z.string().trim().min(1).max(200).describe("Project name"),
+      larghezza: z.number().int().min(50).max(8000).describe("Canvas width in px"),
+      altezza: z.number().int().min(50).max(8000).describe("Canvas height in px"),
+      template: z.boolean().optional().describe("Create as a reusable template"),
+      sfondo: z.string().optional().describe("Background colour: #rgb, #rrggbb, #rrggbbaa or transparent"),
+      asset: z
+        .array(
+          z.object({
+            id: z.string().describe("Local id referenced by image layers"),
+            nome: z.string().describe("File name"),
+            tipo: z.enum(["png", "jpg", "jpeg", "webp", "svg"]),
+            base64: z.string().describe("File content in base64, without the data: prefix"),
+          }),
+        )
+        .optional()
+        .describe("Files to store server-side, max 24 files / 8 MB each / 24 MB total"),
+      livelli: z
+        .array(z.record(z.any()))
+        .describe(
+          "Layers, drawn bottom to top. Each is one of: " +
+            "{tipo:'testo', x, y, larghezza, dimensione, testo, font?, colore?, allineamento?, grassetto?, corsivo?, interlinea?, spaziatura?} · " +
+            "{tipo:'forma', forma:'rettangolo'|'ellisse'|'triangolo'|'linea'|'freccia'|'stella', x, y, larghezza, altezza, colore?, bordo?, spessoreBordo?, raggio?} · " +
+            "{tipo:'immagine', x, y, larghezza, altezza, asset?|url?, descrizione?}. " +
+            "All accept angolo?, opacita?, etichetta?. Max 120 layers.",
+        ),
+    }).strict(),
+  },
+  safeTool(async (input) =>
+    toolResult(
+      await apiRequest("/projects/completo", {
+        method: "POST",
+        body: JSON.stringify(input),
+      }),
+    )),
+);
+
 server.registerTool(
   "immaginia_inspect_project",
   {

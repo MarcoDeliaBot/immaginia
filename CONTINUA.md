@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-79). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-80). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,50 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-80: un post completo in una chiamata sola
+
+**Marco sceglie la strada C ed estende:** «l'agente deve poter creare un post
+completo in autonomia in una sola chiamata».
+
+### Il fatto che rende possibile tutto il resto
+
+**Costruire il JSON di Fabric non richiede un canvas: il canvas serve per
+disegnarlo.** E' l'intera differenza con la coda dei comandi, che aspettava che
+qualcuno aprisse il progetto perche' `executeEditorCommands` pretende un
+`fabric.Canvas`. Il documento e' una struttura dati: si compone sul server.
+
+### Perche' una descrizione, non il JSON
+
+Un campo sbagliato in Fabric **non da' nessun errore**: il progetto si salva, si
+apre, e il foglio e' storto. Qui l'assistente descrive cosa vuole con parole
+verificabili, e cio' che non passa lo schema non arriva al documento.
+
+### Le quattro decisioni
+
+**Asset prima, progetto dopo** — l'ordine inverso lascia in dashboard un
+progetto con immagini che non esistono. **Il file non finisce nel documento**:
+un `data:` URI viaggia per intero a ogni apertura e a ogni salvataggio (audit
+egress del 26/7). **Il foglio `clip` si costruisce esplicitamente**, o
+`ensureWorkspace` ne ricrea uno di misura predefinita e il progetto nasce
+grande sbagliato. **`styles: {}` su ogni testo**, o Fabric esplode: difetto gia'
+pagato una volta, adesso con la sua prova.
+
+### Quello che NON fa, detto
+
+**La miniatura non si genera qui** (disegnare vuole un canvas): la risposta lo
+scrive. **I livelli saltati si restituiscono**: un'immagine senza asset non
+diventa un rettangolo grigio — un segnaposto silenzioso e' una grafica sbagliata
+che sembra giusta.
+
+### Prove
+
+29 unitarie sul compilatore, che guardano il documento **riaperto**. E l'ultima
+e' quella che Marco ha chiesto esplicitamente: **un post professionale completo
+passa i limiti senza inciampi**. MCP end-to-end **28/28**, con il controllo che
+verifica **una sola chiamata** e asset+livelli nella stessa richiesta.
 
 ---
 

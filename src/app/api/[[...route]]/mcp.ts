@@ -30,6 +30,12 @@ import {
 } from "@/lib/api-token";
 import { logActivity } from "@/lib/activity";
 import { consumeRateLimit } from "@/lib/rate-limit";
+import { caricaAssetProgetto } from "@/lib/server/carica-asset";
+import {
+  compilaProgetto,
+  decodificaAsset,
+  progettoCompletoSchema,
+} from "@/features/mcp/progetto-completo";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 
 const idSchema = z.string().min(1).max(128);
@@ -290,6 +296,106 @@ const app = new Hono()
           height: corpo.height,
           template: Boolean(corpo.template),
           url: `/editor/${creato.id}`,
+        },
+      });
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UN PROGETTO COMPLETO IN UNA CHIAMATA SOLA (31/7, richiesta di Marco)
+  // ═══════════════════════════════════════════════════════════════════════════
+  //
+  //   «Non voglio la necessità di aprire il progetto nel browser per svuotare
+  //    una coda, né una sequenza manuale upload → progetto → comandi.»
+  //
+  // ── PERCHE' SI PUO' FARE SENZA UN CANVAS ──
+  // Costruire il JSON di Fabric non richiede un canvas: il canvas serve per
+  // DISEGNARLO. E' tutta la differenza fra questa rotta e la coda dei comandi,
+  // che aspettava che qualcuno aprisse il progetto.
+  //
+  // ── ATOMICA VUOL DIRE CHE NON RESTA NIENTE A META' ──
+  // Gli asset si caricano PRIMA, e la riga del progetto si scrive DOPO: se il
+  // caricamento fallisce non nasce nessun progetto. L'ordine inverso lascerebbe
+  // in dashboard un progetto con dentro immagini che non esistono — e nessuno
+  // saprebbe che e' rotto finche' non lo apre.
+  .post(
+    "/projects/completo",
+    // 32 MB: 24 di asset piu' il resto della descrizione, in base64 (che gonfia
+    // di un terzo). Sotto, il corpo verrebbe troncato senza spiegazione.
+    bodyLimit({ maxSize: 34_000_000 }),
+    zValidator("json", progettoCompletoSchema),
+    async (c) => {
+      const identity = await bearerError(c, "projects:write");
+      if (identity instanceof Response) return identity;
+      // Piu' basso della creazione semplice: qui ogni chiamata puo' portarsi
+      // dietro ventiquattro file. Venti all'ora restano tante grafiche vere.
+      const limite = consumeRateLimit(`mcp:completo:${identity.tokenId}`, 20, 3_600_000);
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      const spec = c.req.valid("json");
+
+      const decodifica = decodificaAsset(spec.asset);
+      if (!decodifica.ok) {
+        // Si dice QUALE asset e PERCHE': «richiesta non valida» non spiega a un
+        // assistente cosa cambiare, e lo fa riprovare identico.
+        return c.json({ error: "asset-non-valido", dettaglio: decodifica.errore }, 400);
+      }
+
+      let caricati: { id: string; url: string }[] = [];
+      if (decodifica.file.length) {
+        try {
+          caricati = await caricaAssetProgetto(decodifica.file);
+        } catch (e) {
+          return c.json(
+            {
+              error: "upload-fallito",
+              dettaglio: e instanceof Error ? e.message : "caricamento non riuscito",
+            },
+            502,
+          );
+        }
+      }
+
+      const idPagina = crypto.randomUUID();
+      const compilato = compilaProgetto(spec, caricati, idPagina);
+      const adesso = new Date();
+      const [creato] = await db
+        .insert(projects)
+        .values({
+          // Il proprietario si deriva SOLO dal token: nessun campo del corpo
+          // puo' cambiarlo.
+          userId: identity.userId,
+          name: spec.nome,
+          width: spec.larghezza,
+          height: spec.altezza,
+          json: compilato.json,
+          isTemplate: spec.template ? true : null,
+          createdAt: adesso,
+          updatedAt: adesso,
+        })
+        .returning({ id: projects.id });
+      if (!creato) return c.json({ error: "not-created" }, 500);
+      logActivity(identity.userId, "mcp.project.create-complete", creato.id);
+
+      return c.json({
+        data: {
+          id: creato.id,
+          name: spec.nome,
+          width: spec.larghezza,
+          height: spec.altezza,
+          template: Boolean(spec.template),
+          url: `/editor/${creato.id}`,
+          oggetti: compilato.oggetti,
+          asset: caricati.length,
+          // I livelli saltati si RESTITUISCONO. Tacere e consegnare un progetto
+          // con dentro meno di quello che era stato chiesto e' il modo in cui
+          // un assistente crede di aver finito e invece ha lasciato un buco.
+          saltati: compilato.saltati,
+          // La miniatura non si puo' generare qui: disegnare vuole un canvas.
+          // Si dice, invece di lasciar credere che manchi per un difetto.
+          miniatura: "assente: si genera alla prima apertura del progetto",
         },
       });
     },

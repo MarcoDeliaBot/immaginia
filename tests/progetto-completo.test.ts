@@ -1,0 +1,353 @@
+// Prove del PROGETTO COMPLETO IN UNA CHIAMATA (31/7, richiesta di Marco).
+//
+// Il difetto che queste prove esistono per impedire non e' un errore: e' un
+// foglio storto. Un campo sbagliato nel JSON di Fabric non fa fallire niente —
+// il progetto si salva, si apre, e il testo e' fuori pagina o l'immagine e'
+// stirata. Si scopre guardando, cioe' tardi e per caso.
+//
+// Per questo il compilatore e' puro: la geometria di una grafica si verifica
+// contando, non guardando.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+
+import {
+  FONT_AMMESSI,
+  MAX_ASSET_BYTE,
+  MAX_LIVELLI,
+  compilaProgetto,
+  decodificaAsset,
+  progettoCompletoSchema,
+  type ProgettoCompleto,
+} from "@/features/mcp/progetto-completo";
+
+const base: ProgettoCompleto = {
+  nome: "Post estate",
+  larghezza: 1080,
+  altezza: 1350,
+  livelli: [],
+};
+
+/** Il canvas compilato, gia' riaperto: si guarda il documento, non la stringa. */
+const canvasDi = (spec: ProgettoCompleto, asset: { id: string; url: string }[] = []) => {
+  const esito = compilaProgetto(spec, asset, "pagina-1");
+  const busta = JSON.parse(esito.json);
+  return { busta, canvas: JSON.parse(busta.pages[0].json), esito };
+};
+
+describe("la busta del progetto e' quella che l'editor sa rileggere", () => {
+  it("e' multipagina `v: 2`, con una pagina sola e la sua pagina attiva", () => {
+    const { busta } = canvasDi(base);
+    assert.equal(busta.v, 2);
+    assert.equal(busta.pages.length, 1);
+    assert.equal(busta.activePageId, "pagina-1");
+    assert.equal(busta.pages[0].id, "pagina-1");
+    // Nome vuoto = automatico e localizzato al render: una stringa tradotta
+    // cotta nel JSON tornerebbe in italiano anche a chi usa l'inglese.
+    assert.equal(busta.pages[0].name, "");
+  });
+
+  it("il foglio `clip` c'e', ed e' della misura chiesta", () => {
+    // Senza, l'editor apre su una tela infinita e `ensureWorkspace` ricrea un
+    // foglio di misura predefinita: il progetto nasce della grandezza sbagliata.
+    const { canvas } = canvasDi({ ...base, larghezza: 1600, altezza: 500 });
+    const clip = canvas.objects.find((o: any) => o.name === "clip");
+    assert.ok(clip, "manca il rettangolo `clip`");
+    assert.equal(clip.width, 1600);
+    assert.equal(clip.height, 500);
+    assert.equal(clip.selectable, false);
+  });
+
+  it("il foglio e' il PRIMO oggetto: tutto il resto gli sta sopra", () => {
+    const { canvas } = canvasDi({
+      ...base,
+      livelli: [{ tipo: "forma", forma: "rettangolo", x: 0, y: 0, larghezza: 10, altezza: 10 }],
+    });
+    assert.equal(canvas.objects[0].name, "clip");
+  });
+});
+
+describe("i testi", () => {
+  const conTesto = (extra: Record<string, unknown> = {}) =>
+    canvasDi({
+      ...base,
+      livelli: [
+        {
+          tipo: "testo",
+          testo: "Saldi di fine estate",
+          x: 80,
+          y: 120,
+          larghezza: 900,
+          dimensione: 64,
+          ...extra,
+        } as never,
+      ],
+    }).canvas.objects[1];
+
+  it("«styles: {}» c'e' SEMPRE: senza, Fabric esplode al caricamento", () => {
+    // E' un difetto gia' pagato una volta, scritto in CLAUDE.md. Un progetto
+    // che non si apre e' peggio di un progetto brutto.
+    assert.deepEqual(conTesto().styles, {});
+  });
+
+  it("posizione e misura sono quelle chieste, non ricalcolate", () => {
+    const t = conTesto();
+    assert.equal(t.left, 80);
+    assert.equal(t.top, 120);
+    assert.equal(t.width, 900);
+    assert.equal(t.fontSize, 64);
+  });
+
+  it("l'etichetta finisce in `label`, non in `name`", () => {
+    // `name` e' riservato da Fabric (clip/guide/group): scrivendoci il nome
+    // dell'utente, il pannello Livelli e certi strumenti si confondono.
+    const t = conTesto({ etichetta: "Titolo" });
+    assert.equal(t.label, "Titolo");
+    assert.notEqual(t.name, "Titolo");
+  });
+
+  it("i valori di riposo esistono: un testo minimo e' comunque leggibile", () => {
+    const t = conTesto();
+    assert.equal(t.fontFamily, "Inter");
+    assert.equal(t.fill, "#1a1533");
+    assert.equal(t.textAlign, "left");
+    assert.equal(t.opacity, 1);
+  });
+});
+
+describe("le forme", () => {
+  const forma = (f: string, extra: Record<string, unknown> = {}) =>
+    canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "forma", forma: f, x: 10, y: 20, larghezza: 200, altezza: 100, ...extra } as never,
+      ],
+    }).canvas.objects[1];
+
+  it("ogni forma diventa il tipo Fabric giusto", () => {
+    assert.equal(forma("rettangolo").type, "rect");
+    assert.equal(forma("ellisse").type, "ellipse");
+    assert.equal(forma("triangolo").type, "triangle");
+    assert.equal(forma("linea").type, "line");
+    assert.equal(forma("stella").type, "polygon");
+  });
+
+  it("l'ellisse porta i raggi, o Fabric la disegna di misura sbagliata", () => {
+    const e = forma("ellisse");
+    assert.equal(e.rx, 100);
+    assert.equal(e.ry, 50);
+  });
+
+  it("la stella ha dieci punti dentro il riquadro chiesto", () => {
+    const s = forma("stella");
+    assert.equal(s.points.length, 10);
+    for (const p of s.points) {
+      assert.ok(p.x >= 0 && p.x <= 200, `x fuori dal riquadro: ${p.x}`);
+      assert.ok(p.y >= 0 && p.y <= 100, `y fuori dal riquadro: ${p.y}`);
+    }
+  });
+
+  it("una linea senza spessore non nasce invisibile", () => {
+    // `strokeWidth: 0` su una linea vuol dire una linea che non si vede: e'
+    // una grafica consegnata vuota, senza nessun errore.
+    assert.ok(forma("linea").strokeWidth > 0);
+  });
+
+  it("il raggio arrotonda il rettangolo su tutti e due gli assi", () => {
+    const r = forma("rettangolo", { raggio: 24 });
+    assert.equal(r.rx, 24);
+    assert.equal(r.ry, 24);
+  });
+});
+
+describe("le immagini, e cosa succede quando l'asset non c'e'", () => {
+  it("un asset inviato diventa l'indirizzo vero", () => {
+    const { canvas, esito } = canvasDi(
+      {
+        ...base,
+        livelli: [
+          { tipo: "immagine", asset: "logo", x: 0, y: 0, larghezza: 300, altezza: 100 },
+        ],
+      },
+      [{ id: "logo", url: "https://utfs.io/f/abc" }],
+    );
+    assert.equal(canvas.objects[1].src, "https://utfs.io/f/abc");
+    assert.equal(esito.saltati.length, 0);
+  });
+
+  it("`crossOrigin` c'e', o l'esportazione sporca il canvas e il PNG non esce", () => {
+    const { canvas } = canvasDi(
+      { ...base, livelli: [{ tipo: "immagine", url: "https://utfs.io/f/x", x: 0, y: 0, larghezza: 10, altezza: 10 }] },
+    );
+    assert.equal(canvas.objects[1].crossOrigin, "anonymous");
+  });
+
+  it("un asset che non e' stato mandato NON diventa un rettangolo grigio: si salta e si DICE", () => {
+    // Un segnaposto silenzioso e' una grafica sbagliata che sembra giusta:
+    // l'assistente crede di aver finito e ha lasciato un buco.
+    const { canvas, esito } = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "immagine", asset: "mancante", x: 0, y: 0, larghezza: 10, altezza: 10 },
+      ],
+    });
+    assert.equal(canvas.objects.length, 1, "sul foglio deve restare solo il clip");
+    assert.equal(esito.saltati.length, 1);
+    assert.equal(esito.saltati[0].indice, 0);
+    assert.match(esito.saltati[0].motivo, /mancante/);
+  });
+
+  it("gli altri livelli sopravvivono a uno saltato", () => {
+    const { esito, canvas } = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "immagine", asset: "boh", x: 0, y: 0, larghezza: 10, altezza: 10 },
+        { tipo: "testo", testo: "Ciao", x: 0, y: 0, larghezza: 100, dimensione: 20 },
+      ],
+    });
+    assert.equal(esito.saltati.length, 1);
+    assert.equal(esito.oggetti, 1);
+    assert.equal(canvas.objects[1].type, "textbox");
+  });
+});
+
+describe("lo schema rifiuta prima che il documento esista", () => {
+  const rifiuta = (patch: Record<string, unknown>, perche: string) => {
+    const r = progettoCompletoSchema.safeParse({ ...base, ...patch });
+    assert.equal(r.success, false, perche);
+  };
+
+  it("un colore che non e' un colore", () => {
+    // «red» e «rgb(255,0,0)» non danno errore in Fabric: danno un colore
+    // diverso da quello chiesto, oppure nero.
+    rifiuta({ sfondo: "red" }, "«red»");
+    rifiuta({ sfondo: "rgb(255,0,0)" }, "rgb()");
+    rifiuta({ sfondo: "#ggg" }, "esadecimale finto");
+  });
+
+  it("un colore vero passa, in tutte e tre le forme", () => {
+    for (const s of ["#fff", "#7c3aed", "#7c3aed80", "transparent"]) {
+      assert.equal(progettoCompletoSchema.safeParse({ ...base, sfondo: s }).success, true, s);
+    }
+  });
+
+  it("un font inventato: il browser ripiegherebbe in silenzio su un altro", () => {
+    rifiuta(
+      { livelli: [{ tipo: "testo", testo: "x", x: 0, y: 0, larghezza: 10, dimensione: 12, font: "Comic Papyrus" }] },
+      "font inesistente",
+    );
+    assert.equal(
+      progettoCompletoSchema.safeParse({
+        ...base,
+        livelli: [{ tipo: "testo", testo: "x", x: 0, y: 0, larghezza: 10, dimensione: 12, font: FONT_AMMESSI[0] }],
+      }).success,
+      true,
+    );
+  });
+
+  it("misure impossibili: zero, negative, infinite", () => {
+    rifiuta({ larghezza: 0 }, "zero");
+    rifiuta({ larghezza: -1080 }, "negativa");
+    rifiuta({ larghezza: Number.POSITIVE_INFINITY }, "infinita");
+    rifiuta({ larghezza: 12_000 }, "oltre il massimo");
+  });
+
+  it("piu' livelli del tetto", () => {
+    const troppi = Array.from({ length: MAX_LIVELLI + 1 }, () => ({
+      tipo: "forma" as const,
+      forma: "rettangolo" as const,
+      x: 0,
+      y: 0,
+      larghezza: 10,
+      altezza: 10,
+    }));
+    rifiuta({ livelli: troppi }, `oltre ${MAX_LIVELLI} livelli`);
+  });
+
+  it("un campo inventato non passa in silenzio", () => {
+    // `.strict()`: un assistente che inventa `ownerEmail` o `isAdmin` deve
+    // vedere un errore, non vederlo ignorare.
+    const r = progettoCompletoSchema.safeParse({ ...base, ownerEmail: "chiunque@example.com" });
+    assert.equal(r.success, false);
+  });
+
+  it("ma una grafica professionale vera passa senza inciampi", () => {
+    // Il controllo piu' importante di tutti: i limiti non devono impedire il
+    // lavoro normale. Post 1080x1350 con sfondo, foto, logo, titolo,
+    // sottotitolo, pulsante e una riga decorativa.
+    const post: ProgettoCompleto = {
+      nome: "Lancio collezione",
+      larghezza: 1080,
+      altezza: 1350,
+      sfondo: "#0f0a1e",
+      asset: [{ id: "foto", nome: "foto.jpg", tipo: "jpg", base64: "AAAA" }],
+      livelli: [
+        { tipo: "immagine", asset: "foto", x: 0, y: 0, larghezza: 1080, altezza: 700 },
+        { tipo: "forma", forma: "rettangolo", x: 0, y: 640, larghezza: 1080, altezza: 710, colore: "#0f0a1e", opacita: 0.92 },
+        { tipo: "testo", testo: "Nuova collezione", x: 80, y: 760, larghezza: 920, dimensione: 84, font: "Space Grotesk", colore: "#ffffff", grassetto: true, interlinea: 1.05 },
+        { tipo: "testo", testo: "Disponibile da venerdì", x: 80, y: 980, larghezza: 920, dimensione: 36, colore: "#c4b5fd" },
+        { tipo: "forma", forma: "rettangolo", x: 80, y: 1090, larghezza: 340, altezza: 96, colore: "#7c3aed", raggio: 48 },
+        { tipo: "testo", testo: "Scopri ora", x: 80, y: 1118, larghezza: 340, dimensione: 34, colore: "#ffffff", allineamento: "center", grassetto: true },
+        { tipo: "forma", forma: "linea", x: 80, y: 720, larghezza: 160, altezza: 2, bordo: "#7c3aed", spessoreBordo: 6 },
+      ],
+    };
+    const r = progettoCompletoSchema.safeParse(post);
+    assert.equal(r.success, true, JSON.stringify(r.success ? {} : r.error.issues.slice(0, 2)));
+    const { canvas, esito } = canvasDi(post, [{ id: "foto", url: "https://utfs.io/f/foto" }]);
+    assert.equal(esito.saltati.length, 0, "nessun livello saltato in una grafica normale");
+    assert.equal(esito.oggetti, 7);
+    assert.equal(canvas.objects.length, 8, "sette livelli piu' il foglio");
+  });
+});
+
+describe("gli asset in base64", () => {
+  const png = Buffer.from("89504e470d0a1a0a", "hex").toString("base64");
+
+  it("un asset buono si decodifica", () => {
+    const r = decodificaAsset([{ id: "a", nome: "a.png", tipo: "png", base64: png }]);
+    assert.equal(r.ok, true);
+    if (r.ok) {
+      assert.equal(r.file.length, 1);
+      assert.equal(r.file[0].mime, "image/png");
+    }
+  });
+
+  it("il prefisso `data:` si tollera: e' come lo manda mezzo mondo", () => {
+    const r = decodificaAsset([
+      { id: "a", nome: "a.png", tipo: "png", base64: `data:image/png;base64,${png}` },
+    ]);
+    assert.equal(r.ok, true);
+  });
+
+  it("un id ripetuto si rifiuta: due asset con lo stesso nome sono ambigui", () => {
+    const r = decodificaAsset([
+      { id: "x", nome: "1.png", tipo: "png", base64: png },
+      { id: "x", nome: "2.png", tipo: "png", base64: png },
+    ]);
+    assert.equal(r.ok, false);
+    if (!r.ok) assert.match(r.errore, /ripetuto/);
+  });
+
+  it("un file troppo grande si rifiuta DICENDO quanto pesa", () => {
+    // «richiesta non valida» non spiega a un assistente cosa cambiare, e lo fa
+    // riprovare identico.
+    const grosso = Buffer.alloc(MAX_ASSET_BYTE + 1024).toString("base64");
+    const r = decodificaAsset([{ id: "g", nome: "g.png", tipo: "png", base64: grosso }]);
+    assert.equal(r.ok, false);
+    if (!r.ok) {
+      assert.match(r.errore, /«g»/);
+      assert.match(r.errore, /kB/);
+    }
+  });
+
+  it("il tipo decide il mime, anche per l'SVG", () => {
+    const r = decodificaAsset([{ id: "s", nome: "s.svg", tipo: "svg", base64: png }]);
+    assert.equal(r.ok, true);
+    if (r.ok) assert.equal(r.file[0].mime, "image/svg+xml");
+  });
+
+  it("nessun asset: non e' un errore, e' il caso normale", () => {
+    const r = decodificaAsset(undefined);
+    assert.equal(r.ok, true);
+    if (r.ok) assert.equal(r.file.length, 0);
+  });
+});

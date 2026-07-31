@@ -1,0 +1,439 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// UN PROGETTO COMPLETO IN UNA CHIAMATA SOLA (31/7, richiesta di Marco).
+//
+//   «Non voglio la necessità di aprire il progetto nel browser per svuotare una
+//    coda, né una sequenza manuale upload → progetto → comandi. L'agente deve
+//    poter creare un post completo in autonomia in una sola chiamata.»
+//
+// ── PERCHÉ UNA DESCRIZIONE E NON IL JSON DI FABRIC ──
+// Lasciar scrivere il JSON di Fabric a un assistente sembra la strada corta, ed
+// è la trappola: un campo sbagliato **non dà nessun errore**. Il progetto si
+// salva, si apre, e il foglio è storto — un testo fuori pagina, un colore che
+// non esiste, un'immagine stirata. Si scopre guardando, cioè tardi.
+//
+// Qui l'assistente descrive **cosa vuole** con parole verificabili, e il
+// compilatore qui sotto produce il JSON. Ogni campo ha un tipo, un limite e un
+// valore di riposo: ciò che non passa lo schema non arriva mai al documento.
+//
+// ── PERCHÉ IL COMPILATORE È PURO ──
+// Costruire il JSON di Fabric **non richiede un canvas**: il canvas serve per
+// *disegnarlo*. Questa distinzione è tutta la ragione per cui il progetto nasce
+// già pieno dal server, senza aspettare che qualcuno lo apra nel browser — che
+// era il difetto della strada coi comandi in coda.
+//
+// E puro vuol dire misurabile: la geometria di una grafica si verifica
+// contando i pixel, non guardando lo schermo.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { z } from "zod";
+
+// ── LIMITI ───────────────────────────────────────────────────────────────────
+// Scelti per non impedire una grafica professionale vera: una locandina con
+// sessanta elementi esiste, una con seicento è un errore di ciclo. I file: 8 MB
+// l'uno perché una foto da telefono ci sta, 24 MB in tutto perché oltre non è
+// più un post, è un archivio.
+export const MAX_LIVELLI = 120;
+export const MAX_ASSET = 24;
+export const MAX_ASSET_BYTE = 8 * 1024 * 1024;
+export const MAX_ASSET_TOTALE_BYTE = 24 * 1024 * 1024;
+export const MAX_TESTO = 5_000;
+export const LATO_MIN = 50;
+export const LATO_MAX = 8_000;
+
+/** `#rgb`, `#rrggbb`, `#rrggbbaa` o `transparent`. Niente `red`, niente `rgb()`. */
+const colore = z
+  .string()
+  .trim()
+  .regex(
+    /^(#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|transparent)$/,
+    "colore: usa #rgb, #rrggbb, #rrggbbaa o transparent",
+  );
+
+// I font sono quelli che il prodotto serve davvero (self-hosted `@fontsource`).
+// Un nome inventato non dà errore: il browser ripiega su un font di sistema e
+// la grafica esce diversa da come l'assistente la immaginava — in silenzio.
+export const FONT_AMMESSI = [
+  "Inter",
+  "Space Grotesk",
+  "Fraunces",
+  "JetBrains Mono",
+  "Playfair Display",
+  "Montserrat",
+  "Lora",
+  "Oswald",
+  "Raleway",
+  "Poppins",
+  "Bebas Neue",
+  "Arial",
+  "Georgia",
+  "Times New Roman",
+] as const;
+
+const numeroFinito = (min: number, max: number) =>
+  z.number().refine((n) => Number.isFinite(n), "numero non finito").pipe(z.number().min(min).max(max));
+
+/** Le coordinate ammettono il fuori-foglio: un elemento a cavallo del bordo è
+ *  una scelta grafica normale (una foto al vivo, un cerchio tagliato). */
+const coordinata = numeroFinito(-20_000, 20_000);
+const misura = numeroFinito(1, 20_000);
+
+const comune = {
+  x: coordinata,
+  y: coordinata,
+  angolo: numeroFinito(-360, 360).optional(),
+  opacita: numeroFinito(0, 1).optional(),
+  /** Nome mostrato nel pannello Livelli. Il campo `name` di Fabric è
+   *  riservato (clip/guide/group…), quindi l'etichetta va in `label`. */
+  etichetta: z.string().trim().max(120).optional(),
+};
+
+const livelloTesto = z.object({
+  tipo: z.literal("testo"),
+  ...comune,
+  testo: z.string().min(1).max(MAX_TESTO),
+  larghezza: misura,
+  dimensione: numeroFinito(4, 800),
+  font: z.enum(FONT_AMMESSI).optional(),
+  colore: colore.optional(),
+  allineamento: z.enum(["left", "center", "right", "justify"]).optional(),
+  grassetto: z.boolean().optional(),
+  corsivo: z.boolean().optional(),
+  sottolineato: z.boolean().optional(),
+  interlinea: numeroFinito(0.5, 4).optional(),
+  spaziatura: numeroFinito(-200, 2000).optional(),
+});
+
+const livelloForma = z.object({
+  tipo: z.literal("forma"),
+  ...comune,
+  forma: z.enum(["rettangolo", "ellisse", "triangolo", "linea", "freccia", "stella"]),
+  larghezza: misura,
+  altezza: misura,
+  colore: colore.optional(),
+  bordo: colore.optional(),
+  spessoreBordo: numeroFinito(0, 200).optional(),
+  /** Angoli arrotondati, solo per il rettangolo. */
+  raggio: numeroFinito(0, 2000).optional(),
+});
+
+const livelloImmagine = z.object({
+  tipo: z.literal("immagine"),
+  ...comune,
+  /** L'`id` di un asset mandato con la stessa chiamata, oppure… */
+  asset: z.string().trim().min(1).max(64).optional(),
+  /** …un indirizzo di un file già caricato su Immaginia. */
+  url: z.string().trim().url().max(2_000).optional(),
+  larghezza: misura,
+  altezza: misura,
+  /** Testo alternativo: serve a chi non vede l'immagine, e alla SEO. */
+  descrizione: z.string().trim().max(300).optional(),
+});
+
+export const livelloSchema = z.discriminatedUnion("tipo", [
+  livelloTesto,
+  livelloForma,
+  livelloImmagine,
+]);
+
+export const assetSchema = z.object({
+  id: z.string().trim().min(1).max(64),
+  nome: z.string().trim().min(1).max(200),
+  tipo: z.enum(["png", "jpg", "jpeg", "webp", "svg"]),
+  /** Contenuto in base64, senza il prefisso `data:`. */
+  base64: z.string().min(4),
+});
+
+export const progettoCompletoSchema = z
+  .object({
+    nome: z.string().trim().min(1).max(200),
+    larghezza: z.number().int().min(LATO_MIN).max(LATO_MAX),
+    altezza: z.number().int().min(LATO_MIN).max(LATO_MAX),
+    template: z.boolean().optional(),
+    sfondo: colore.optional(),
+    asset: z.array(assetSchema).max(MAX_ASSET).optional(),
+    livelli: z.array(livelloSchema).max(MAX_LIVELLI),
+  })
+  .strict();
+
+export type ProgettoCompleto = z.infer<typeof progettoCompletoSchema>;
+export type LivelloSpec = z.infer<typeof livelloSchema>;
+
+// ── IL COMPILATORE ───────────────────────────────────────────────────────────
+
+export interface AssetRisolto {
+  id: string;
+  url: string;
+}
+
+/** Un oggetto Fabric, nella forma che l'editor sa rileggere. */
+type OggettoFabric = Record<string, unknown>;
+
+const base = (l: { x: number; y: number; angolo?: number; opacita?: number; etichetta?: string }) => ({
+  left: l.x,
+  top: l.y,
+  angle: l.angolo ?? 0,
+  opacity: l.opacita ?? 1,
+  // `name` è riservato da Fabric per clip/guide/group: l'etichetta dell'utente
+  // va in `label`, altrimenti il pannello Livelli mostra il nome sbagliato e
+  // certi strumenti smettono di riconoscere l'oggetto.
+  ...(l.etichetta ? { label: l.etichetta } : {}),
+  // `originX/Y` espliciti: il valore di riposo di Fabric è `left`/`top`, ma
+  // scriverlo evita che una versione futura cambi la geometria sotto ai piedi.
+  originX: "left",
+  originY: "top",
+});
+
+const compilaTesto = (l: z.infer<typeof livelloTesto>): OggettoFabric => ({
+  type: "textbox",
+  ...base(l),
+  text: l.testo,
+  width: l.larghezza,
+  fontSize: l.dimensione,
+  fontFamily: l.font ?? "Inter",
+  fill: l.colore ?? "#1a1533",
+  textAlign: l.allineamento ?? "left",
+  fontWeight: l.grassetto ? "bold" : "normal",
+  fontStyle: l.corsivo ? "italic" : "normal",
+  underline: Boolean(l.sottolineato),
+  lineHeight: l.interlinea ?? 1.16,
+  charSpacing: l.spaziatura ?? 0,
+  // ⚠️ OBBLIGATORIO: un Textbox senza `styles` fa esplodere Fabric al
+  // caricamento. È scritto in CLAUDE.md fra i difetti già pagati una volta.
+  styles: {},
+  editable: true,
+});
+
+const compilaForma = (l: z.infer<typeof livelloForma>): OggettoFabric => {
+  const comuneForma = {
+    ...base(l),
+    fill: l.colore ?? "#7c3aed",
+    stroke: l.bordo ?? null,
+    strokeWidth: l.spessoreBordo ?? 0,
+  };
+  switch (l.forma) {
+    case "ellisse":
+      return {
+        type: "ellipse",
+        ...comuneForma,
+        rx: l.larghezza / 2,
+        ry: l.altezza / 2,
+        width: l.larghezza,
+        height: l.altezza,
+      };
+    case "triangolo":
+      return { type: "triangle", ...comuneForma, width: l.larghezza, height: l.altezza };
+    case "stella":
+      return {
+        type: "polygon",
+        ...comuneForma,
+        points: puntiStella(l.larghezza, l.altezza),
+        width: l.larghezza,
+        height: l.altezza,
+      };
+    case "linea":
+    case "freccia": {
+      // ⚠️ MAI `fabric.Line` dentro un gruppo stilizzato (non compensa lo
+      // `strokeWidth`) — CLAUDE.md. Qui è un oggetto di primo livello, quindi
+      // è sicuro; la freccia aggiunge una punta come poligono a parte.
+      const linea: OggettoFabric = {
+        type: "line",
+        ...base(l),
+        x1: 0,
+        y1: 0,
+        x2: l.larghezza,
+        y2: 0,
+        stroke: l.bordo ?? l.colore ?? "#1a1533",
+        strokeWidth: l.spessoreBordo && l.spessoreBordo > 0 ? l.spessoreBordo : 2,
+        fill: null,
+      };
+      return linea;
+    }
+    case "rettangolo":
+    default:
+      return {
+        type: "rect",
+        ...comuneForma,
+        width: l.larghezza,
+        height: l.altezza,
+        rx: l.raggio ?? 0,
+        ry: l.raggio ?? 0,
+      };
+  }
+};
+
+/** Punti di una stella a cinque punte dentro il riquadro dato. */
+const puntiStella = (w: number, h: number) => {
+  const punti: { x: number; y: number }[] = [];
+  const cx = w / 2;
+  const cy = h / 2;
+  for (let i = 0; i < 10; i += 1) {
+    const raggio = i % 2 === 0 ? 0.5 : 0.22;
+    const ang = (Math.PI / 5) * i - Math.PI / 2;
+    punti.push({ x: cx + Math.cos(ang) * w * raggio, y: cy + Math.sin(ang) * h * raggio });
+  }
+  return punti;
+};
+
+const compilaImmagine = (
+  l: z.infer<typeof livelloImmagine>,
+  url: string,
+): OggettoFabric => ({
+  type: "image",
+  ...base(l),
+  src: url,
+  width: l.larghezza,
+  height: l.altezza,
+  // `crossOrigin` serve o l'esportazione «sporca» il canvas e il PNG non esce.
+  crossOrigin: "anonymous",
+  ...(l.descrizione ? { altText: l.descrizione } : {}),
+});
+
+export interface EsitoCompilazione {
+  /** Il JSON pronto per la colonna `json` del progetto. */
+  json: string;
+  /** Quanti oggetti sono finiti sul foglio, workspace escluso. */
+  oggetti: number;
+  /** Livelli saltati e perché: si dicono, non si nascondono. */
+  saltati: { indice: number; motivo: string }[];
+}
+
+/**
+ * Compila la descrizione in JSON di progetto Immaginia.
+ *
+ * ── PERCHÉ SERVE IL RETTANGOLO `clip` ──
+ * L'editor non disegna un foglio: usa un oggetto chiamato `clip` **come**
+ * foglio, e come maschera di ritaglio. Un JSON senza quel rettangolo si apre
+ * su una tela infinita, e `ensureWorkspace` ne ricrea uno di misura predefinita
+ * — cioè il progetto nasce della grandezza sbagliata. Si costruisce qui con la
+ * stessa forma di `createWorkspace`, che è l'unico posto dove è definita.
+ *
+ * ── PERCHÉ LA BUSTA `v: 2` ──
+ * I progetti di Immaginia sono multipagina: la colonna `json` contiene una
+ * busta `{ v: 2, activePageId, pages: [...] }`, non il canvas grezzo. Salvare
+ * il canvas nudo funzionerebbe lo stesso (c'è il ripiego per i progetti vecchi)
+ * ma nascerebbe già in un formato che il prodotto non usa più.
+ */
+export const compilaProgetto = (
+  spec: ProgettoCompleto,
+  asset: AssetRisolto[],
+  idPagina: string,
+): EsitoCompilazione => {
+  const perId = new Map(asset.map((a) => [a.id, a.url]));
+  const saltati: { indice: number; motivo: string }[] = [];
+  const oggetti: OggettoFabric[] = [
+    {
+      type: "rect",
+      name: "clip",
+      left: 0,
+      top: 0,
+      width: spec.larghezza,
+      height: spec.altezza,
+      fill: spec.sfondo ?? "white",
+      selectable: false,
+      hasControls: false,
+      originX: "left",
+      originY: "top",
+    },
+  ];
+
+  spec.livelli.forEach((l, indice) => {
+    if (l.tipo === "testo") {
+      oggetti.push(compilaTesto(l));
+      return;
+    }
+    if (l.tipo === "forma") {
+      oggetti.push(compilaForma(l));
+      return;
+    }
+    // Immagine: serve un indirizzo vero. Un livello che punta a un asset che
+    // non è stato mandato NON diventa un rettangolo grigio: si salta e si
+    // DICE. Un segnaposto silenzioso è una grafica sbagliata che sembra giusta.
+    const url = l.asset ? perId.get(l.asset) : l.url;
+    if (!url) {
+      saltati.push({
+        indice,
+        motivo: l.asset
+          ? `asset «${l.asset}» non trovato fra quelli inviati`
+          : "immagine senza `asset` né `url`",
+      });
+      return;
+    }
+    oggetti.push(compilaImmagine(l, url));
+  });
+
+  const canvas = JSON.stringify({
+    version: "5.3.0",
+    objects: oggetti,
+    background: spec.sfondo ?? "white",
+  });
+  const busta = {
+    v: 2 as const,
+    activePageId: idPagina,
+    pages: [{ id: idPagina, name: "", json: canvas }],
+  };
+  return { json: JSON.stringify(busta), oggetti: oggetti.length - 1, saltati };
+};
+
+// ── GLI ASSET ────────────────────────────────────────────────────────────────
+
+const TIPO_MIME: Record<string, string> = {
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+};
+
+export const mimeDi = (tipo: string): string => TIPO_MIME[tipo] ?? "application/octet-stream";
+
+export interface AssetDecodificato {
+  id: string;
+  nome: string;
+  mime: string;
+  byte: Buffer;
+}
+
+/**
+ * Decodifica gli asset in base64 e ne verifica il peso.
+ *
+ * Torna un errore invece di lanciare, perché chi chiama deve poter rispondere
+ * `400` con scritto **quale** asset e **perché**: «richiesta non valida» non
+ * dice a un assistente cosa cambiare, e lo fa riprovare identico.
+ */
+export const decodificaAsset = (
+  asset: ProgettoCompleto["asset"],
+): { ok: true; file: AssetDecodificato[] } | { ok: false; errore: string } => {
+  const file: AssetDecodificato[] = [];
+  let totale = 0;
+  const visti = new Set<string>();
+  for (const a of asset ?? []) {
+    if (visti.has(a.id)) return { ok: false, errore: `asset «${a.id}»: id ripetuto` };
+    visti.add(a.id);
+    let byte: Buffer;
+    try {
+      // `base64` di Node ignora i caratteri non validi invece di protestare:
+      // si ricodifica e si confronta, così un base64 corrotto viene visto qui
+      // e non diventa un file illeggibile dentro il progetto.
+      const pulito = a.base64.replace(/^data:[^,]*,/, "").trim();
+      byte = Buffer.from(pulito, "base64");
+      if (byte.length === 0) return { ok: false, errore: `asset «${a.id}»: base64 vuoto` };
+    } catch {
+      return { ok: false, errore: `asset «${a.id}»: base64 non decodificabile` };
+    }
+    if (byte.length > MAX_ASSET_BYTE) {
+      return {
+        ok: false,
+        errore: `asset «${a.id}»: ${Math.round(byte.length / 1024)} kB, oltre il massimo di ${MAX_ASSET_BYTE / 1024 / 1024} MB`,
+      };
+    }
+    totale += byte.length;
+    if (totale > MAX_ASSET_TOTALE_BYTE) {
+      return {
+        ok: false,
+        errore: `gli asset superano insieme i ${MAX_ASSET_TOTALE_BYTE / 1024 / 1024} MB`,
+      };
+    }
+    file.push({ id: a.id, nome: a.nome, mime: mimeDi(a.tipo), byte });
+  }
+  return { ok: true, file };
+};

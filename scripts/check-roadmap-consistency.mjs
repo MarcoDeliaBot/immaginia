@@ -2282,7 +2282,7 @@ const CODA_CANONICA = [
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
-  { nome: "MCP elementi", stato: "creare pagine, immagini ed elementi", pubblica: "elementi dell'editor" },
+  { nome: "MCP elementi", stato: "gli elementi ricchi e le pagine multiple", pubblica: "elementi composti dell'editor" },
   { nome: "MCP ticket", stato: "rispondere ai ticket", pubblica: "risposte ai ticket" },
   { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
   { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
@@ -2362,6 +2362,60 @@ check(
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
 );
 
+// ── Release 80 (31/7) — un post completo in una chiamata sola ──────────────
+// IL FOGLIO `clip` DEVE ESSERCI. Senza, l'editor apre su una tela infinita e
+// `ensureWorkspace` ricrea un foglio di misura predefinita: il progetto nasce
+// della grandezza sbagliata, e non se ne accorge nessuno.
+const compilatore = read("src/features/mcp/progetto-completo.ts");
+check(
+  compilatore.includes('name: "clip"') &&
+    read("tests/progetto-completo.test.ts").includes("e' della misura chiesta"),
+  "il progetto compilato porta il suo foglio, della misura chiesta",
+);
+// `styles: {}` SU OGNI TESTO: senza, Fabric esplode al caricamento. E' scritto
+// in CLAUDE.md fra i difetti gia' pagati una volta.
+check(
+  compilatore.includes("styles: {}") &&
+    read("tests/progetto-completo.test.ts").includes("Fabric esplode al caricamento"),
+  "ogni testo compilato porta `styles: {}`, e una prova lo verifica",
+);
+// L'IMMAGINE NON FINISCE DENTRO IL DOCUMENTO. Un `data:` URI nel JSON viaggia
+// per intero a ogni apertura e a ogni salvataggio: e' l'audit dell'egress del
+// 26/7, quando la quota di Neon e' finita per meno di questo.
+check(
+  read("src/lib/server/carica-asset.ts").includes("UTApi") &&
+    !/src: `data:/.test(compilatore),
+  "gli asset si caricano come file, e nel documento resta l'indirizzo",
+);
+// GLI ASSET PRIMA, IL PROGETTO DOPO: l'ordine inverso lascerebbe in dashboard
+// un progetto con dentro immagini che non esistono.
+const rottaCompleto = read("src/app/api/[[...route]]/mcp.ts");
+check(
+  rottaCompleto.indexOf("caricaAssetProgetto(decodifica.file)") <
+    rottaCompleto.indexOf('logActivity(identity.userId, "mcp.project.create-complete"'),
+  "gli asset si caricano prima che il progetto venga scritto",
+);
+// I LIVELLI SALTATI SI RESTITUISCONO: un segnaposto silenzioso e' una grafica
+// sbagliata che sembra giusta.
+check(
+  compilatore.includes("saltati.push") && rottaCompleto.includes("saltati: compilato.saltati"),
+  "i livelli saltati tornano all'assistente invece di sparire",
+);
+// LA PROVA CHE I LIMITI NON IMPEDISCONO IL LAVORO VERO. Marco l'ha chiesto
+// esplicitamente: «questi controlli non devono impedire la normale creazione
+// di grafiche professionali».
+check(
+  read("tests/progetto-completo.test.ts").includes("una grafica professionale vera passa senza inciampi"),
+  "una prova verifica che un post professionale completo passi i limiti",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-80") &&
+    changelog.includes("2026.07.31-80") &&
+    continua.includes("2026.07.31-80") &&
+    publicPage.includes("crea un progetto già pieno in un colpo solo"),
+  "la release 80 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 // ── Release 79 (31/7) — l'MCP sa creare ────────────────────────────────────
 // L'AMBITO NUOVO NON DEVE RAGGIUNGERE I TOKEN VECCHI. Se `parseApiTokenScopes`
 // tornasse l'elenco completo invece di filtrare, ogni chiave gia' in giro
@@ -2400,7 +2454,7 @@ check(
 // che sono sei, un elenco dice quali.
 check(
   read("e2e/test-mcp-server.mjs").includes('"immaginia_create_project"') &&
-    read("e2e/test-mcp-server.mjs").includes("i sei strumenti previsti"),
+    read("e2e/test-mcp-server.mjs").includes("strumenti previsti"),
   "la prova MCP elenca gli strumenti per nome, non li conta",
 );
 check(

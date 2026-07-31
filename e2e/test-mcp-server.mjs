@@ -30,6 +30,22 @@ const mockApi = createServer(async (request, response) => {
     response.end(JSON.stringify({ error: "Unauthorized" }));
     return;
   }
+  if (request.url === "/api/mcp/projects/completo") {
+    response.end(
+      JSON.stringify({
+        data: {
+          id: "project-3",
+          name: "Post",
+          url: "/editor/project-3",
+          oggetti: 3,
+          asset: 1,
+          saltati: [],
+          miniatura: "assente: si genera alla prima apertura del progetto",
+        },
+      }),
+    );
+    return;
+  }
   if (request.url === "/api/mcp/projects") {
     // Dallo stesso indirizzo passano due cose diverse: GET elenca, POST crea
     // (31/7). Si distingue sul METODO, come fa la rotta vera.
@@ -98,13 +114,14 @@ try {
     "immaginia_apply_commands",
     "immaginia_command_reference",
     "immaginia_command_status",
+    "immaginia_create_complete_project",
     "immaginia_create_project",
     "immaginia_inspect_project",
     "immaginia_list_projects",
   ];
   check(
     JSON.stringify([...names].sort()) === JSON.stringify(ATTESI),
-    `il server espone esattamente i sei strumenti previsti (${[...names].sort().join(", ")})`,
+    `il server espone esattamente i sette strumenti previsti (${[...names].sort().join(", ")})`,
   );
   check(names.includes("immaginia_apply_commands"), "lo strumento per i comandi è disponibile");
   check(
@@ -181,6 +198,41 @@ try {
   check(
     creazione?.body?.json === undefined,
     "non inventa il JSON del documento: il foglio nasce vuoto e si compone coi comandi",
+  );
+
+  // ── UN PROGETTO COMPLETO IN UNA CHIAMATA (31/7) ──
+  // Marco: «l'agente deve poter creare un post completo in autonomia in una
+  // sola chiamata». Si verifica proprio quello: UNA richiesta, con dentro
+  // l'asset e i livelli.
+  const completo = await client.callTool({
+    name: "immaginia_create_complete_project",
+    arguments: {
+      nome: "Post",
+      larghezza: 1080,
+      altezza: 1350,
+      sfondo: "#0f0a1e",
+      asset: [{ id: "foto", nome: "foto.jpg", tipo: "jpg", base64: "AAAA" }],
+      livelli: [
+        { tipo: "immagine", asset: "foto", x: 0, y: 0, larghezza: 1080, altezza: 700 },
+        { tipo: "testo", testo: "Nuova collezione", x: 80, y: 760, larghezza: 920, dimensione: 84 },
+      ],
+    },
+  });
+  check(completo.structuredContent?.data?.id === "project-3", "crea un progetto gia' pieno");
+  const chiamateCompleto = requests.filter((r) => r.url === "/api/mcp/projects/completo");
+  check(chiamateCompleto.length === 1, `UNA sola chiamata, non una sequenza (${chiamateCompleto.length})`);
+  const corpo = chiamateCompleto[0]?.body;
+  check(
+    corpo?.asset?.length === 1 && corpo?.livelli?.length === 2,
+    "asset e livelli viaggiano insieme nella stessa richiesta",
+  );
+  check(
+    !requests.some((r) => r.url?.includes("/uploadthing")),
+    "l'assistente non deve caricare i file per conto suo: li manda e basta",
+  );
+  check(
+    completo.structuredContent?.data?.saltati?.length === 0,
+    "riporta i livelli saltati, cosi' l'assistente sa se e' rimasto un buco",
   );
 
   check(requests.every((request) => request.authorization === `Bearer ${token}`), "autentica ogni richiesta HTTP col PAT");

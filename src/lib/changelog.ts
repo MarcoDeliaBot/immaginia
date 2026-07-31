@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-80",
+    date: "2026-07-31",
+    title: "Un assistente AI crea un post finito, non un foglio vuoto",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia adesso puo' creare un progetto GIA' PIENO in un colpo solo: sfondo, foto, logo, titoli, forme, colori e posizioni. Prima creava un foglio vuoto e le modifiche restavano in attesa finche' non aprivi il progetto nel browser.",
+      },
+      {
+        kind: "migliorato",
+        text: "Le immagini che l'assistente manda vengono salvate come tutti gli altri file, e dentro il progetto resta solo l'indirizzo: cosi' il disegno non si porta dietro le foto a ogni apertura.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-79",
     date: "2026-07-31",
     title: "Un assistente AI puo' creare progetti per te",
