@@ -17,6 +17,7 @@ import admin from "./admin";
 import blogAdmin from "./blog-admin";
 import boards from "./boards";
 import premi from "./premi";
+import spazio from "./spazio";
 import templates from "./templates";
 import analyticsCreator from "./analytics";
 import brand from "./brand";
@@ -74,6 +75,7 @@ const routes = app
   // flusso di revisione, questo di bacheche che crei tu.
   .route("/boards", boards)
   .route("/premi", premi)
+  .route("/spazio", spazio)
   .route("/templates", templates)
   .route("/notes", notes)
   .route("/brand", brand)

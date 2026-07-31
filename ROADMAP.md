@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -91,6 +91,86 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+---
+
+## ✅ RELEASE 2026.07.31-72 — lo spazio ha un limite, e la compressione lo fa bastare
+
+**Marco: «vai con il limite di spazio e la compressione».**
+
+### Il buco che chiude, e quanto costava
+
+Fino a oggi **non c'era nessun limite**. Un account gratuito poteva caricare
+all'infinito: nessuna quota, nessun tetto ai progetti, nessun controllo. Con la
+pubblicità accesa sarebbero stati gigabyte di storage e di traffico pagati da
+noi per gente che non paga niente — e la cosa peggiore è che **non se ne sarebbe
+accorto nessuno finché non arrivava la fattura**.
+
+Limiti: **500 MB gratis, 5 GB Pro**. Sono numeri decisi, non tecnici: si cambiano
+in una riga.
+
+### La compressione viene prima del limite
+
+L'ordine è tutta la sostanza. Un limite da solo dice «non puoi»; la compressione
+fa sì che il limite **non si incontri quasi mai**.
+
+Una foto da telefono di 12 MB ridotta a 2500px in WebP pesa circa **800 kB** —
+quindici volte meno, e in un volantino non si vede la differenza. Con 500 MB
+diventano **seicento foto invece di quaranta**.
+
+**E si fa nel browser.** Comprimere sul server vorrebbe dire pagare il traffico
+in entrata del file grande *e* la CPU per ridurlo. Nel browser il file grande
+non parte nemmeno: parte già piccolo. Costo per noi: **zero** — la stessa scelta
+dello sfondo e dei sottotitoli.
+
+### Le regole che si sbagliano in silenzio
+
+- **Un'immagine più piccola del massimo non si tocca.** Ingrandirla per
+  «uniformità» la peggiorerebbe e la farebbe pesare di più.
+- **Le GIF non si comprimono**: si perderebbe l'animazione, e chi carica una GIF
+  la carica per quella. Una perdita silenziosa di contenuto è peggio di un file
+  grande.
+- **Se il risultato pesa più dell'originale, si tiene l'originale.** Succede con
+  le immagini già ottimizzate.
+- **Se la compressione fallisce si carica l'originale.** Perdere un caricamento
+  per non essere riusciti a fare un'ottimizzazione sarebbe il baratto sbagliato.
+- **Il proporzioni restano**: deformare la foto di qualcuno per far quadrare un
+  numero non è comprimere, è danneggiare.
+
+### Il controllo sta sul server, non nel browser
+
+Il browser controlla per **gentilezza** — per dirlo prima di far aspettare — ma
+un controllo che vive solo nel browser non è un limite: è un suggerimento. Il
+`507` lo decide il server, e dice **quanto** usi e **quanto** hai: «spazio
+esaurito» senza numeri non fa capire se cancellare una foto o cinquanta.
+
+**Un difetto trovato e chiuso mentre lo scrivevo**: la prima versione passava
+`spazioDelPiano(false)` sempre, cioè **500 MB anche a chi paga**. Sarebbe stato
+un abbonato bloccato al limite del gratis.
+
+### Il conto si ricalcola, non si accumula
+
+Una riga per file, non un contatore. Un contatore che si incrementa prima o poi
+diverge, e quando diverge non c'è modo di sapere di quanto né di correggerlo.
+Una riga per file dice **che cosa** occupa lo spazio: il totale si ricalcola
+sempre, e chi vuole fare pulizia sa cosa cancellare.
+
+### L'interruttore, e cosa dice
+
+Chi ha il Pro può **spegnere** la compressione — una stampa grande, un ritocco
+fotografico sono ragioni vere. Accanto all'interruttore c'è scritto che gli
+originali occupano **quindici volte** lo spazio: è la differenza fra una scelta
+e una trappola.
+
+E la barra si vede **anche quando è vuota**: un limite che si scopre il giorno
+in cui lo si incontra è un limite che fa arrabbiare. L'avviso scatta all'**80%**
+e non al 95 — avvisare quando mancano venti megabyte non è avvisare, è
+comunicare un fatto compiuto.
+
+### Prove
+
+17 unitarie e 9 in browser, fra cui che l'interruttore sia **spento per chi non
+paga** — perché è esattamente quella la ragione per cui 500 MB bastano.
 
 ## ✅ RELEASE 2026.07.31-71 — il flusso di revisione compare quando serve
 

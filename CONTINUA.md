@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-71). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-72). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,48 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-72: lo spazio ha un limite, e la compressione lo fa bastare
+
+**Marco: «vai con il limite di spazio e la compressione».**
+
+**IL BUCO.** Fino a oggi NON C'ERA NESSUN LIMITE: nessuna quota, nessun tetto ai
+progetti, nessun controllo. Con la pubblicita' accesa sarebbero stati gigabyte
+pagati da noi per gente che non paga, e nessuno se ne sarebbe accorto fino alla
+fattura. Ora: 500 MB gratis, 5 GB Pro.
+
+**LA COMPRESSIONE VIENE PRIMA DEL LIMITE**, ed e' tutta la sostanza. Un limite
+da solo dice «non puoi»; la compressione fa si' che non si incontri quasi mai.
+12 MB → ~800 kB a 2500px in WebP: quindici volte meno, e in un volantino non si
+vede. Con 500 MB sono seicento foto invece di quaranta. E SI FA NEL BROWSER: il
+file grande non parte nemmeno. Costo per noi zero.
+
+**LE REGOLE CHE SI SBAGLIANO IN SILENZIO:** un'immagine piu' piccola del massimo
+NON si tocca (ingrandirla la peggiora e la fa pesare di piu'); le GIF NON si
+comprimono (si perderebbe l'animazione — una perdita silenziosa di contenuto e'
+peggio di un file grande); se il risultato pesa di piu' si tiene l'originale; se
+la compressione fallisce si carica l'originale.
+
+**IL CONTROLLO STA SUL SERVER.** Il browser lo fa per gentilezza — per dirlo
+prima di far aspettare — ma un controllo che vive solo nel browser non e' un
+limite, e' un suggerimento. Il 507 dice QUANTO usi e QUANTO hai: «spazio
+esaurito» senza numeri non fa capire se cancellare una foto o cinquanta.
+
+DIFETTO TROVATO SCRIVENDOLO: la prima versione passava `spazioDelPiano(false)`
+sempre — 500 MB ANCHE A CHI PAGA.
+
+**IL CONTO SI RICALCOLA**, non si accumula: una riga per file. Un contatore che
+si incrementa prima o poi diverge, e quando diverge non c'e' modo di sapere di
+quanto. Una riga per file dice CHE COSA occupa lo spazio.
+
+**L'INTERRUTTORE** e' solo per il Pro, e accanto c'e' scritto che gli originali
+occupano quindici volte lo spazio: e' la differenza fra una scelta e una
+trappola. La barra si vede anche a zero — un limite che si scopre quando lo si
+incontra fa arrabbiare — e l'avviso scatta all'80%, non al 95.
+
+PROVE: 17 unitarie, 9 in browser.
 
 ---
 

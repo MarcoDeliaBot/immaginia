@@ -23,6 +23,8 @@
 import { NextResponse } from "next/server";
 
 import { auth } from "@/auth";
+import { ciSta, spazioDelPiano } from "@/features/storage/quota";
+import { haPro, registraFile, spazioUsato } from "@/lib/server/spazio";
 import { getStorage, isStorageConfigured } from "@/lib/storage";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
@@ -82,11 +84,33 @@ export async function POST(request: Request) {
   // Il nome dell'utente NON finisce nella chiave: i file sono pubblici, e un
   // indirizzo che contiene «preventivo-mario-rossi.jpg» racconta a chiunque
   // cose che il proprietario non ha scelto di raccontare.
+  // -- LO SPAZIO SI CONTROLLA PRIMA DI SCRIVERE (v33, 31/7) --
+  // Fino a oggi non c'era nessun limite: un account gratuito poteva caricare
+  // all'infinito, e con la pubblicita' accesa sarebbero stati gigabyte pagati
+  // da noi senza che nessuno se ne accorgesse fino alla fattura.
+  //
+  // Il controllo sta QUI e non nel browser: il browser lo fa per gentilezza,
+  // per dirlo prima di far aspettare, ma un controllo che vive solo nel
+  // browser non e' un limite -- e' un suggerimento.
+  const usato = await spazioUsato(session.user.id);
+  const totale = spazioDelPiano(await haPro(session.user.id));
+  if (!ciSta(usato, totale, file.size)) {
+    // Si dice QUANTO: «spazio esaurito» senza numeri non fa capire se serve
+    // cancellare una foto o cinquanta.
+    return NextResponse.json(
+      { error: "spazio-esaurito", usato, totale, serve: file.size },
+      { status: 507 },
+    );
+  }
+
   const chiave = `uploads/${session.user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${estensione}`;
 
   try {
     const dati = new Uint8Array(await file.arrayBuffer());
     await getStorage().put(chiave, dati, { contentType: file.type });
+    // Si registra DOPO la scrittura riuscita: contare un file che non c'e'
+    // toglierebbe spazio a qualcuno per niente.
+    await registraFile(session.user.id, chiave, file.size);
     // SI TORNA UN INDIRIZZO NOSTRO, non quello del bucket (29/7): l'editor
     // carica con `crossOrigin: "anonymous"` e un dominio esterno senza
     // intestazione CORS fa fallire l'immagine IN SILENZIO — niente sul foglio,

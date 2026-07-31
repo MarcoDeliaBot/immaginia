@@ -9,6 +9,7 @@
 // nome e avatar si aggiornano subito anche nella navbar, senza re-login.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { SpazioCard } from "./spazio-card";
 import { useEffect, useRef, useState } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { toast } from "sonner";
@@ -655,6 +656,9 @@ const AccountPage = () => {
           </div>
         </div>
       </section>
+
+      <SpazioCard />
+
 
       {/* ── Abbonamento (ex "Billing" della sidebar) ── */}
       <section className="rounded-2xl border bg-white p-4 sm:p-6">

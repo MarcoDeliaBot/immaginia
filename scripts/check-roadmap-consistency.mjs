@@ -2186,6 +2186,49 @@ check(
   "anche UploadThing elenca i tipi, e l'SVG non c'e'",
 );
 
+// ── Release 72 (31/7) — lo spazio e la compressione ────────────────────────
+// IL LIMITE STA SUL SERVER. Un controllo che vive solo nel browser non e' un
+// limite: e' un suggerimento, e chiunque sappia aprire gli strumenti per
+// sviluppatori lo aggira.
+const rottaUpload = read("src/app/api/upload/route.ts");
+check(
+  /if \(!ciSta\(usato, totale, file\.size\)\)/.test(rottaUpload) &&
+    /status: 507/.test(rottaUpload),
+  "il limite di spazio si applica sul server, prima di scrivere il file",
+);
+// IL PRO HA IL SUO SPAZIO: la prima versione dava 500 MB anche a chi paga.
+check(
+  /spazioDelPiano\(await haPro\(session\.user\.id\)\)/.test(rottaUpload),
+  "chi paga ha il limite del Pro, non quello del gratis",
+);
+// LE GIF NON SI COMPRIMONO: si perderebbe l'animazione, e una perdita
+// silenziosa di contenuto e' peggio di un file grande.
+const regoleSpazio = read("src/features/storage/quota.ts");
+check(
+  /if \(opts\.tipo === "image\/gif"\) return false;/.test(regoleSpazio) &&
+    read("tests/quota.test.ts").includes("LE GIF NON SI COMPRIMONO"),
+  "le GIF restano intere, e una prova lo verifica",
+);
+// CHI NON PAGA NON PUO' SPEGNERE LA COMPRESSIONE: e' la ragione per cui il
+// limite basta. Senza, 500 MB sono quaranta foto da telefono.
+check(
+  /if \(opts\.pro && !opts\.compressioneAttiva\) return false;/.test(regoleSpazio) &&
+    read("tests/quota.test.ts").includes("IL GRATIS NON PUO' SPEGNERLA"),
+  "solo il Pro puo' spegnere la compressione",
+);
+// SE LA COMPRESSIONE FALLISCE SI CARICA L'ORIGINALE: perdere un caricamento
+// per non essere riusciti a ottimizzare sarebbe il baratto sbagliato.
+check(
+  /catch \{\s*return originale;/.test(read("src/features/storage/comprimi.ts")),
+  "se la compressione non riesce, il file si carica lo stesso",
+);
+// IL TOTALE SI RICALCOLA dalle righe: un contatore che si incrementa diverge.
+check(
+  /SUM\("peso"\)/.test(read("src/lib/server/spazio.ts")) &&
+    read("package.json").includes("e2e/smoke-spazio.mjs"),
+  "lo spazio usato si ricalcola dai file, e ha la sua prova in browser",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

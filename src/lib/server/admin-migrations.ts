@@ -65,6 +65,7 @@ export const MIGRATED_TABLES = [
   "bacheche.assegnate",
   "premi",
   "bacheche.allegati",
+  "spazio",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -739,6 +740,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v30();
   await v31();
   await v32();
+  await v33();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -987,4 +989,32 @@ const v32 = async () => {
     CREATE INDEX IF NOT EXISTS "board_allegato_card_idx" ON "board_allegato" ("cardId", "createdAt")
   `);
   await db.execute(sql`ALTER TABLE "board_card" ADD COLUMN IF NOT EXISTS "copertinaFile" text`);
+};
+
+// -----------------------------------------------------------------------------
+// v33 - LO SPAZIO OCCUPATO DA OGNI PERSONA (31/7 - richiesta di Marco).
+//
+// Fino a oggi NON C'ERA NESSUN LIMITE: un account gratuito poteva caricare
+// all'infinito. Con la pubblicita' accesa sarebbero stati gigabyte pagati da
+// noi per gente che non paga, e nessuno se ne sarebbe accorto fino alla
+// fattura.
+//
+// -- UNA RIGA PER FILE, NON UN CONTATORE --
+// Un contatore "spazio usato" che si incrementa prima o poi diverge, e quando
+// diverge non c'e' modo di sapere di quanto ne' di correggerlo. Una riga per
+// file dice CHE COSA occupa lo spazio: il totale si ricalcola sempre, e chi
+// vuole fare pulizia sa cosa cancellare.
+// -----------------------------------------------------------------------------
+const v33 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "user_file" (
+      "chiave" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "peso" integer NOT NULL DEFAULT 0,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "user_file_user_idx" ON "user_file" ("userId")
+  `);
 };

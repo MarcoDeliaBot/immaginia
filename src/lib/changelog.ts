@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-72",
+    date: "2026-07-31",
+    title: "Le immagini si alleggeriscono da sole",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Le foto che carichi vengono alleggerite prima di partire: una foto da telefono passa da circa 12 MB a 800 kB, e in un volantino non si vede la differenza. Il caricamento e' anche molto piu' veloce.",
+      },
+      {
+        kind: "nuovo",
+        text: "Nelle impostazioni trovi quanto spazio stai usando. Il piano gratuito ha 500 MB, il Pro 5 GB \u2014 e con il Pro puoi spegnere l'alleggerimento e caricare gli originali.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-71",
     date: "2026-07-31",
     title: "Il flusso di revisione compare quando serve",

@@ -20,6 +20,8 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { toast } from "sonner";
 
+import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
+import { caricaImmagine } from "@/features/storage/carica";
 import { MAX_UPLOAD_MB } from "@/lib/upload-limits";
 
 // Attribuzione richiesta dalle linee guida Unsplash
@@ -44,6 +46,9 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
   const campoFile = useRef<HTMLInputElement>(null);
   const [caricando, setCaricando] = useState(false);
   const { t, lang } = useI18n();
+  // `shouldBlock` è vero per chi NON ha il Pro: è la stessa fonte che decide il
+  // paywall, quindi non esiste una seconda idea di «chi ha pagato».
+  const { shouldBlock } = usePaywall();
   const [term, setTerm] = useState("");
   const [query, setQuery] = useState("");
 
@@ -156,12 +161,12 @@ export const ImageSidebar = ({ editor, activeTool, onChangeActiveTool }: ImageSi
             }
             setCaricando(true);
             try {
-              const corpo = new FormData();
-              corpo.append("file", file);
-              const risposta = await fetch("/api/upload", { method: "POST", body: corpo });
-              const esito = await risposta.json().catch(() => null);
-              if (!risposta.ok || !esito?.url) throw new Error(esito?.error ?? "ko");
+              // Compressa PRIMA di partire: una foto da telefono di 12 MB
+              // diventa ~800 kB, e il file grande non attraversa mai la rete.
+              const esito = await caricaImmagine(file, !shouldBlock);
+              if (esito.errore || !esito.url) throw new Error(esito.errore ?? "ko");
               placeImage(esito.url);
+              if (esito.nota) toast.success(esito.nota);
             } catch (errore) {
               console.error("upload", errore);
               toast.error(t("images.uploadFailed"));
