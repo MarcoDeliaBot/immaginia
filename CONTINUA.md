@@ -55,6 +55,76 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
 
 ---
 
+## 31 luglio 2026 — RELEASE 2026.07.31-85: le azioni di moderazione vere
+
+**Voce 2 chiusa**, e con lei si **sblocca la voce 20** — che aspettava proprio
+questa: non si puo' *proporre* un'azione che non esiste.
+
+### Il difetto era scritto in chiaro nel codice
+
+`admin-abuse-console.tsx` dichiarava, nel suo stesso commento: «nessun account
+viene bloccato da qui — la console fa vedere e imparare, non punisce». Era
+onesto ed era il difetto: **una coda che segnala e non permette di fare niente
+e' una lista che si guarda**. Un controllo nuovo verifica che quella frase non
+torni: una promessa rimasta indietro e' una bugia scritta in pagina.
+
+### Le due regole di Marco sono la stessa scelta
+
+«Reversibile» e «resta scritto chi l'ha presa» sono due cose sole se **non
+esiste uno stato da aggiornare**: c'e' un registro che si aggiunge e non si
+tocca, e lo stato corrente e' l'**ultima riga**. Annullare = scrivere
+`riabilita`, cioe' una riga in piu' e non una in meno. Una `UPDATE` messa li'
+un giorno per «semplificare» perderebbe tutte e due insieme, in silenzio: il
+gate la vieta.
+
+Tre azioni e nessuna quarta: `limita`, `sospendi` (a scadenza — **passata la
+data torna libero da solo**, altrimenti «sette giorni» diventa «per sempre, se
+nessuno se ne ricorda») e `riabilita`. Nessuna cancella un account: una
+cancellazione non e' reversibile, quindi non esiste.
+
+### Il blocco sta sulla strada, e PRIMA della scrittura
+
+Dentro `POST /publish/:projectId` e `POST /comments/:designId`. Un blocco che
+vale solo per l'interfaccia non e' un blocco; e un controllo messo **dopo** la
+`INSERT` non e' un controllo, e' un messaggio di errore su una cosa gia'
+successa. Una prova verifica l'**ordine**, non la presenza.
+
+**⚠️ Cede APERTO**: se la query fallisce (tabella non migrata, database
+irraggiungibile un istante) cedere chiuso vorrebbe dire **tutti bloccati**, e
+prima della migrazione il blocco totale del prodotto.
+
+### Terza e quarta estrazione in un giorno, due tetti scesi
+
+`admin.ts` a 1.226/1.190 e `social.ts` a 1.121/1.105. Si estrae, non si alza:
+`lib/server/admin-analytics.ts` (tre sezioni dell'analitica) e
+`lib/server/social-notifiche.ts` (tre query della campanella). Tetti a **1.146**
+e **1.094**.
+
+### Tre errori miei, e come li ho visti
+
+1. **Un `replace` che non ha morso**: script Python che stampa `ok` senza
+   cambiare niente — cercavo CRLF in un file LF. E' **lo stesso errore della
+   release 81**, ripetuto da chi l'aveva scritto in roadmap. Rifatto con lo
+   strumento che fallisce a voce alta.
+2. **Una prova che non trovava il testo**: `social.ts` e' CRLF, la ricerca era
+   con `\n`. `indexOf` torna −1, `slice(-1)` non da' errore, e una prova scritta
+   con meno attenzione sarebbe diventata **verde confrontando due −1**.
+3. **Una controprova che non mordeva**: per due giri ha detto verde anche col
+   codice rotto, perche' la mutazione colpiva la rotta sbagliata (`replace` con
+   una stringa cambia la **prima** occorrenza, e `crypto.randomUUID()` compare
+   prima in `publish`). Corretta: l'asserzione passa da `true` a `false`.
+
+E il quinto caso di un controllo che pesca i propri commenti: il budget che
+vieta `= ANY(${array})` bocciava il file che ne spiegava il divieto. Adesso
+guarda le righe di codice.
+
+### Prove
+
+Unitarie **1462** (19 nuove), gate **378**, console antifrode in browser
+**33/33** (10 nuove), staging 12/12.
+
+---
+
 ## 31 luglio 2026 — RELEASE 2026.07.31-84: il QR e i grafici a torta e a linea
 
 **Voce 18 chiusa**, e si chiude correggendo prima una cosa che avevo scritto io.

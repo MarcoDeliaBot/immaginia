@@ -67,6 +67,7 @@ export const MIGRATED_TABLES = [
   "bacheche.allegati",
   "spazio",
   "ticket_message.bozza",
+  "moderation_action",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -743,6 +744,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v32();
   await v33();
   await v34();
+  await v35();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1049,5 +1051,38 @@ const v34 = async () => {
   `);
   await db.execute(sql`
     ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozzaDi" text
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v35 - LE AZIONI DI MODERAZIONE (31/7, voce 2 della coda).
+//
+// UNA TABELLA NUOVA E NESSUNA COLONNA SU `user`. E' la scelta che conta:
+//   1. lo stato corrente di un account si DERIVA dall'ultima riga, quindi
+//      annullare e' scrivere un'altra riga - la reversibilita' non e' una
+//      funzione in piu', e' come e' fatto;
+//   2. resta scritto CHI ha deciso e PERCHE', per sempre, perche' non si
+//      aggiorna niente: si aggiunge;
+//   3. `user` non cambia, e il login non dipende mai da una colonna nuova -
+//      la regola sta in CLAUDE.md ed e' costata una volta.
+//
+// L'indice su ("userId", "createdAt" DESC) serve alla domanda che si fa a ogni
+// pubblicazione: qual e' l'ultima decisione su questo account.
+// ─────────────────────────────────────────────────────────────────────────────
+const v35 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "moderation_action" (
+      "id" text PRIMARY KEY,
+      "userId" text NOT NULL,
+      "azione" text NOT NULL,
+      "motivo" text,
+      "fino" timestamp,
+      "attoreId" text,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE INDEX IF NOT EXISTS "moderation_action_user_idx"
+    ON "moderation_action" ("userId", "createdAt" DESC)
   `);
 };

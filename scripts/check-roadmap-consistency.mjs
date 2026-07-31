@@ -2259,7 +2259,6 @@ check(
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
   { nome: "MUSA V2", stato: "Calibrazione di MUSA V2", pubblica: "Calibrazione di MUSA V2" },
-  { nome: "moderazione", stato: "Azioni di moderazione vere", pubblica: "Azioni di moderazione vere" },
   { nome: "traguardi", stato: "Pagina profilo dei traguardi", pubblica: "Pagina profilo dei traguardi" },
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
   { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "matitina di «Da spuntare» (rel. 78)", frase: "matitina per correggere una riga" },
   { nome: "tetto sul peso dell'editor (rel. 75)", frase: "tetto sul peso dell'editor" },
   { nome: "QR e grafici torta/linea (rel. 84)", frase: "il QR, e i grafici a torta" },
+  { nome: "azioni di moderazione vere (rel. 85)", frase: "Azioni di moderazione vere" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2414,6 +2414,56 @@ check(
   "la release 83 e' registrata ovunque, roadmap pubblica compresa",
 );
 
+// ── Release 85 (31/7) — le azioni di moderazione vere (voce 2) ─────────────
+// ⚠️ IL CONFINE SCRITTO DA MARCO: «ogni azione dev'essere REVERSIBILE e
+// lasciare scritto CHI l'ha presa». Sono la stessa cosa, se il registro si
+// aggiunge invece di aggiornarsi — e se qualcuno un giorno ci mettesse una
+// UPDATE per «semplificare», perderebbe tutte e due insieme, in silenzio.
+const moderazione = read("src/lib/server/moderazione.ts");
+check(
+  !/UPDATE "moderation_action"/.test(moderazione) &&
+    !/DELETE FROM "moderation_action"/.test(moderazione) &&
+    moderazione.includes('INSERT INTO "moderation_action"'),
+  "il registro della moderazione si aggiunge e non si tocca: reversibile e con un padre",
+);
+// IL BLOCCO STA SULLA STRADA, non nei pulsanti: chi apre le API a mano deve
+// trovare la stessa porta chiusa. Due rotte, due controlli.
+const rottaSocial = read("src/app/api/[[...route]]/social.ts");
+check(
+  (rottaSocial.match(/statoModerazione\(/g) ?? []).length === 2 &&
+    rottaSocial.includes("account-limitato"),
+  "pubblicare e commentare passano tutti e due dal controllo di moderazione",
+);
+// LA MIGRAZIONE NON TOCCA `user`. Sta in CLAUDE.md: il login non deve mai
+// dipendere da una colonna appena aggiunta, e una moderazione che rompe
+// l'accesso sarebbe un autogol completo.
+check(
+  read("src/lib/server/admin-migrations.ts").includes(
+    'CREATE TABLE IF NOT EXISTS "moderation_action"',
+  ) && read("src/lib/server/admin-migrations.ts").includes('"moderation_action",'),
+  "la moderazione e' una tabella nuova, verificabile dopo il deploy",
+);
+// LA CONSOLE NON DICE PIU' UNA COSA FALSA. Prima dichiarava, nel prodotto e nel
+// proprio commento, «nessun account viene bloccato da qui»: dal 31/7 non e' piu'
+// vero, e una frase rimasta indietro e' una bugia scritta in pagina.
+check(
+  !read("src/app/admin/admin-abuse-console.tsx").includes(
+    "Nessun account viene bloccato da qui",
+  ),
+  "la console non promette piu' di non poter fare niente",
+);
+check(
+  read("e2e/test-abuse-console.mjs").includes('abuse-riabilita-u-farm'),
+  "la prova in browser preme davvero «Limita» e «Riabilita»",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-85") &&
+    changelog.includes("2026.07.31-85") &&
+    continua.includes("2026.07.31-85") &&
+    publicPage.includes("limitare davvero un account"),
+  "la release 85 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 // ── Release 84 (31/7) — torta, linea e QR: la voce 18 chiusa ───────────────
 // ⚠️ IL DIFETTO CHE NESSUNO VEDE: un QR che non si legge.
 // Il quadrato c'e', sta nel posto giusto, e il telefono non lo prende. Non da'
@@ -2435,11 +2485,15 @@ check(
 // LA PROVA IN BROWSER esiste ed e' in package.json. Le prove pure verificano la
 // geometria che ho calcolato io; `left`/`top` dentro un gruppo li decide Fabric,
 // e li' si puo' avere ragione a tavolino e torto sullo schermo.
+// ⚠️ Sta in un GRUPPO DEL BROWSER, non fra i controlli statici. L'avevo messa
+// in `npm run check` e la CI e' diventata rossa al primo giro: quel job non ha
+// i browser installati e Playwright si e' fermato su `launch`. In locale
+// passava, perche' il browser ce l'ho.
 check(
   existsSync(resolve(root, "e2e/smoke-mcp-grafici.ts")) &&
-    pkg.includes("test:mcp-grafici") &&
-    pkg.includes("npm run test:mcp-grafici"),
-  "la prova in browser di torta, linea e QR esiste ed e' nel «check»",
+    pkg.includes('"test:mcp-grafici"') &&
+    gruppiSuite.includes('"test:mcp-grafici"'),
+  "la prova in browser di torta, linea e QR esiste ed e' in un gruppo del browser",
 );
 // La prova RILEGGE il QR disegnato invece di guardare che ci sia: contare i
 // rettangoli sarebbe verde anche con le corse unite male.
@@ -2490,9 +2544,18 @@ check(
     titoloStato.toLowerCase() === titoloRelease.toLowerCase(),
   `docs/STATO.html racconta la consegna corrente («${titoloStato}» vs «${titoloRelease}»)`,
 );
+// Le schede della consegna corrente stanno in cima, e quella prima subito
+// sotto: il controllo guarda la POSIZIONE, non l'esistenza — una sezione
+// «Ultima consegna» che racconta la penultima e' peggio di una che manca.
 check(
-  stato.includes("Ultima consegna &mdash; il QR e i grafici a torta e a linea"),
-  "docs/STATO.html ha le schede della release 84 in cima",
+  stato.indexOf("<h2>Ultima consegna &mdash;") <
+    stato.indexOf("<h2>Consegna precedente &mdash;"),
+  "docs/STATO.html mette la consegna corrente sopra la precedente",
+);
+check(
+  stato.includes("Ultima consegna &mdash; le azioni di moderazione vere") &&
+    stato.includes("Consegna precedente &mdash; il QR e i grafici a torta e a linea"),
+  "docs/STATO.html ha le schede della release 85 in cima e la 84 sotto",
 );
 
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────

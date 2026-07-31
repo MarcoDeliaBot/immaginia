@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-84 · il QR e i grafici a torta e a linea</title>
+  <title>Immaginia · Stato 2026.07.31-85 · le azioni di moderazione vere</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-84 · aggiornata 31 luglio 2026</p>
-    <h1>Il QR e i grafici a torta e a linea</h1>
-    <p class="lead"><b>La voce 18 &egrave; chiusa, e si chiude correggendo prima una cosa che avevo scritto io.</b> Il QR era fermo da una ragione che avevo <i>misurato bene</i> e <i>concluso male</i>: la libreria che disegna vuole il browser, ma quella che <b>calcola</b> il codice era pura e stava gi&agrave; nell&apos;albero delle dipendenze. Adesso l&apos;assistente sa mettere codici QR (rettangoli veri, non un&apos;immagine) e grafici a torta e a linea, e un QR che i colori renderebbero illeggibile <b>non viene consegnato</b>: torna il motivo, con la misura del contrasto. La verifica che conta non &egrave; unitaria &mdash; il JSON va a un Fabric vero in un browser vero, e il QR disegnato viene <b>riletto modulo per modulo</b>: 625 su 625. Controprova fatta: rompendolo di proposito, la prova diventa rossa.</p>
+    <p class="meta">ROADMAP 2026.07.31-85 · aggiornata 31 luglio 2026</p>
+    <h1>Le azioni di moderazione vere</h1>
+    <p class="lead"><b>La voce 2 &egrave; chiusa, e con lei si sblocca la voce 20.</b> Il difetto stava scritto in chiaro nel codice: la console antifrode dichiarava &#171;nessun account viene bloccato da qui&#187;. Era onesto, ed era il difetto &mdash; <i>una coda che segnala e non permette di fare niente &egrave; una lista che si guarda</i>. Adesso si limita, si sospende a tempo e si riabilita, e le due regole di Marco (reversibile, con scritto chi l&apos;ha deciso) sono la <b>stessa scelta</b>: il registro si aggiunge e non si tocca, quindi annullare &egrave; una riga in pi&ugrave; e non una in meno. Il controllo sta sulla strada &mdash; prima della scrittura, non nei pulsanti &mdash; e una prova ne verifica l&apos;<b>ordine</b>.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; il QR e i grafici a torta e a linea</h2>
+  <h2>Ultima consegna &mdash; le azioni di moderazione vere</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">85 &middot; IL DIFETTO ERA SCRITTO IN CHIARO</span><h3>&#171;La console fa vedere e imparare, non punisce&#187;</h3><p>Lo dichiarava il commento del file, ed era onesto. Ed era il difetto: <b>una coda che segnala e non permette di fare niente &egrave; una lista che si guarda</b>. Adesso la frase non c&apos;&egrave; pi&ugrave; perch&eacute; non &egrave; pi&ugrave; vera &mdash; e un controllo automatico verifica che non torni: una promessa rimasta indietro &egrave; una bugia scritta in pagina.</p></article>
+    <article class="card key"><span class="tag key">85 &middot; DUE REGOLE, UNA SCELTA</span><h3>Il registro si aggiunge e non si tocca</h3><p>Marco aveva scritto: &#171;ogni azione dev&apos;essere <b>reversibile</b> e lasciare scritto <b>chi</b> l&apos;ha presa&#187;. Sono la stessa cosa se non esiste uno stato da aggiornare: lo stato &egrave; <b>l&apos;ultima riga</b>. Annullare &egrave; scrivere <code>riabilita</code>, cio&egrave; una riga in pi&ugrave; e non una in meno; e nessuno perde il padre di una decisione, perch&eacute; niente viene sovrascritto. Una <code>UPDATE</code> messa l&igrave; un giorno per semplificare perderebbe <b>tutte e due</b> insieme, e il gate la vieta.</p></article>
+    <article class="card ok"><span class="tag ok">85 &middot; TRE AZIONI, NESSUNA QUARTA</span><h3>E la sospensione scade da sola</h3><p><code>limita</code> &mdash; resta dentro, non pubblica e non commenta. <code>sospendi</code> &mdash; uguale, ma a scadenza: <b>passata la data torna libero da solo</b>, altrimenti &#171;sette giorni&#187; diventa &#171;per sempre, se nessuno se ne ricorda&#187;. <code>riabilita</code>. Nessuna cancella un account: una cancellazione non &egrave; reversibile, quindi non esiste &mdash; ed &egrave; una riga di prova, non una buona intenzione.</p></article>
+    <article class="card key"><span class="tag key">85 &middot; SULLA STRADA, NON NEI PULSANTI</span><h3>E prima della scrittura, non dopo</h3><p>Il controllo sta dentro <code>publish</code> e <code>comments</code>: chi apre le API a mano deve trovare la stessa porta chiusa. E sta <b>prima</b> della <code>INSERT</code> &mdash; un controllo messo dopo non &egrave; un controllo, &egrave; un messaggio di errore su una cosa gi&agrave; successa. La prova verifica <b>l&apos;ordine</b>, non la presenza.</p></article>
+    <article class="card warn"><span class="tag warn">85 &middot; CEDE APERTO</span><h3>Ed &egrave; una decisione, non una dimenticanza</h3><p>Se la query fallisce &mdash; tabella non migrata, database irraggiungibile per un istante &mdash; cedere <b>chiuso</b> vorrebbe dire <b>tutti bloccati</b>, e prima della migrazione sarebbe il blocco totale del prodotto. Un difetto di moderazione che colpisce chi non ha fatto niente &egrave; peggio del caso che dovrebbe impedire.</p></article>
+    <article class="card warn"><span class="tag warn">85 &middot; TRE ERRORI MIEI</span><h3>Un <code>replace</code> che non ha morso, di nuovo</h3><p>Uno script ha stampato <code>ok</code> senza cambiare niente (cercavo CRLF in un file LF): <b>lo stesso errore della release 81</b>, ripetuto da chi l&apos;aveva scritto in roadmap. Poi una prova che non trovava il testo per la stessa ragione &mdash; e <code>slice(-1)</code> non d&agrave; errore, quindi sarebbe potuta diventare <b>verde confrontando due &minus;1</b>. Infine una controprova che per due giri non mordeva: colpiva la rotta sbagliata. Corretta, l&apos;asserzione passa da <code>true</code> a <code>false</code>.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; il QR e i grafici a torta e a linea</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">84 &middot; UN ERRORE MIO</span><h3>La ragione che teneva fermo il QR era sbagliata</h3><p>In coda avevo scritto: <i>&#171;la libreria del QR non parte fuori dal browser, quindi vuole o un DOM finto o un codificatore scritto da noi&#187;</i>. La <b>misura era esatta, la conclusione no</b>: <code>qr-code-styling</code> <i>disegna</i>, e per disegnare gli serve il DOM &mdash; ma il pezzo che <b>calcola</b> il codice &egrave; un&apos;altra libreria, pura, MIT, e <b>gi&agrave; nell&apos;albero delle dipendenze</b>. Non serviva scrivere niente: serviva guardare di cosa era fatta la libreria che avevo dichiarato inutilizzabile.</p></article>
     <article class="card ok"><span class="tag ok">84 &middot; VETTORIALE</span><h3>Rettangoli veri, non un&apos;immagine</h3><p>L&apos;editor mette il QR come PNG; dall&apos;MCP esce come <b>rettangoli</b>: si ricolora con un clic e si stampa grande senza sgranare. <i>Un QR sgranato non &egrave; brutto: &egrave; un QR che il telefono non legge.</i> I moduli scuri si uniscono in orizzontale &mdash; su <code>www.immaginia.com</code> sono <b>310 moduli e 166 rettangoli</b>, stessa identica grafica con met&agrave; livelli.</p></article>
@@ -49,7 +59,7 @@
     <article class="card ok"><span class="tag ok">84 &middot; CONTROPROVA</span><h3>L&apos;ho vista diventare rossa</h3><p>Rompendo di proposito l&apos;unione delle corse (<code>+1</code> sulla lunghezza), la prova del QR &egrave; passata a <b>149 moduli sbagliati su 625</b>. Una verifica che non sa diventare rossa non &egrave; una verifica &mdash; e in questo progetto &egrave; gi&agrave; costato una volta contare quattordici crash come successi.</p></article>
   </div>
 
-  <h2>Consegna precedente &mdash; una prova instabile, e cosa ho fatto invece di fingere</h2>
+  <h2>Consegne 78&ndash;83 &mdash; la 77, e le sei senza scheda</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">77 &middot; IL ROSSO NON ERA NOSTRO</span><h3>Ma il problema s&igrave;</h3><p><code>main</code> era <b>verde</b>: le release 73, 74 e 75 sono passate tutte. Il rosso era su una <b>pull request che tocca un solo markdown</b> &mdash; zero codice. Ed &egrave; proprio questo a renderlo un problema nostro: <b>una prova che fallisce su un ramo che non tocca il codice &egrave; instabile di suo</b>, e su <code>main</code> era stata solo fortunata.</p></article>
     <article class="card warn"><span class="tag warn">77 &middot; L&apos;IPOTESI COMODA ERA FALSA</span><h3>E l&apos;ho misurata</h3><p>&#171;La lista dei risultati cresce ancora e il nodo si stacca&#187;: <b>no</b>. Dopo il primo risultato il conteggio resta <b>16 per due secondi</b>, senza muoversi. Scritto nel file, perch&eacute; la prossima persona non la ricontrolli. Vero e misurato &egrave; invece che il grilletto ha opacit&agrave; <b>0</b> senza il mouse sopra e <b>1</b> con il mouse sopra.</p></article>
@@ -517,7 +527,6 @@
   <div class="card">
     <ol class="queue">
       <li><b>Calibrazione di MUSA V2</b> su dati simulati, con pannello di confronto storico fra i tre bracci. I numeri devono uscire da una simulazione <b>riproducibile</b>: una soglia scelta a mano e chiamata &#171;calibrata&#187; &egrave; peggio del non averla.</li>
-      <li><b>Azioni di moderazione vere</b> collegate alla coda antifrode. Oggi la console <b>mostra e spiega, non punisce</b>; ogni azione dovr&agrave; essere reversibile e dire <b>chi</b> l&apos;ha presa.</li>
       <li><b>Pagina profilo dei traguardi.</b> Il singolo attestato si condivide dal 30/7 (rel. 58) e il pannello Quest &egrave; nella Dashboard: manca la pagina che li <b>raccoglie</b>.</li>
       <li><b>Reel automatici</b> &mdash; da un testo o da un gruppo di foto a un verticale montato. Il difficile non &egrave; montare, che sappiamo gi&agrave; fare: &egrave; <b>decidere il ritmo</b>.</li>
       <li><b>Diagrammi di flusso dal testo.</b> Le caselle si dispongono gi&agrave; da sole seguendo le frecce; manca il pezzo davanti, e il formato intermedio dev&apos;essere <b>nodi e archi verificabili</b>, non testo libero.</li>

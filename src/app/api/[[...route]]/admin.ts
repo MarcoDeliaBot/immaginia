@@ -60,7 +60,18 @@ import {
 } from "@/lib/server/admin-migrations";
 import { getProductKpis } from "@/lib/server/product-kpis";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
+import {
+  analiticaAttivita,
+  analiticaFeedback,
+  analiticaProgetti,
+} from "@/lib/server/admin-analytics";
 import { contaTicket, elencoTicket } from "@/lib/server/admin-ticket-letture";
+import {
+  applicaModerazione,
+  AZIONI_MODERAZIONE,
+  statiModerazione,
+  storicoModerazione,
+} from "@/lib/server/moderazione";
 import { decidiBozza, messaggiConBozze } from "@/lib/server/ticket-bozze";
 import {
   attachProjectsToUsers,
@@ -545,16 +556,6 @@ const app = new Hono<{ Variables: AdminVariables }>()
   .get("/analytics", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const section = c.req.query("section") ?? "";
-    // Lettura tollerante: se una colonna/tabella manca, la sezione torna
-    // vuota e le altre arrivano lo stesso. Generica, così chi conosce la
-    // forma della propria query non perde il tipo.
-    const rows = async <T = SqlRow>(q: SQL): Promise<T[]> => {
-      try {
-        return rowsOf<T>(await db.execute(q));
-      } catch {
-        return [];
-      }
-    };
 
     if (section === "users") {
       // Le due query stanno in `lib/server/admin-users.ts` (29/7): aggiungendo
@@ -571,92 +572,16 @@ const app = new Hono<{ Variables: AdminVariables }>()
         perDay,
       });
     }
-
     if (section === "projects") {
-      const [perDay, formats, topUsers, latest, catalog] = await Promise.all([
-        rows(sql`
-          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
-                 count(*)::int AS "n"
-          FROM "project"
-          WHERE "createdAt" > now() - interval '30 days'
-          GROUP BY 1 ORDER BY 1
-        `),
-        rows(sql`
-          SELECT "width", "height", count(*)::int AS "n"
-          FROM "project"
-          GROUP BY "width", "height"
-          ORDER BY "n" DESC
-          LIMIT 10
-        `),
-        rows(sql`
-          SELECT COALESCE(u."email", p."userId") AS "who", count(*)::int AS "n"
-          FROM "project" p
-          LEFT JOIN "user" u ON u."id" = p."userId"
-          GROUP BY 1 ORDER BY "n" DESC
-          LIMIT 10
-        `),
-        rows(sql`
-          SELECT p."name", p."width", p."height",
-                 to_char(p."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
-                 COALESCE(u."email", p."userId") AS "who"
-          FROM "project" p
-          LEFT JOIN "user" u ON u."id" = p."userId"
-          ORDER BY p."createdAt" DESC
-          LIMIT 15
-        `),
+      const [dati, catalog] = await Promise.all([
+        analiticaProgetti(),
         getAdminProjectCatalog(),
       ]);
-      return c.json({ ok: true, perDay, formats, topUsers, latest, catalog });
+      return c.json({ ok: true, ...dati, catalog });
     }
-
-    if (section === "feedback") {
-      const [perDay, perPage] = await Promise.all([
-        rows(sql`
-          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
-                 count(*)::int AS "n"
-          FROM "feedback"
-          WHERE "createdAt" > now() - interval '30 days'
-          GROUP BY 1 ORDER BY 1
-        `),
-        rows(sql`
-          SELECT COALESCE("page", '—') AS "page", count(*)::int AS "n"
-          FROM "feedback"
-          GROUP BY 1 ORDER BY "n" DESC
-          LIMIT 10
-        `),
-      ]);
-      return c.json({ ok: true, perDay, perPage });
-    }
-
-    if (section === "activity") {
-      const [perAction, perDay, topUsers] = await Promise.all([
-        rows(sql`
-          SELECT "action", count(*)::int AS "n"
-          FROM "activity_log"
-          GROUP BY "action" ORDER BY "n" DESC
-          LIMIT 20
-        `),
-        rows(sql`
-          SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "day",
-                 count(*)::int AS "n"
-          FROM "activity_log"
-          WHERE "createdAt" > now() - interval '30 days'
-          GROUP BY 1 ORDER BY 1
-        `),
-        rows(sql`
-          SELECT COALESCE(u."email", a."userId") AS "who", count(*)::int AS "n"
-          FROM "activity_log" a
-          LEFT JOIN "user" u ON u."id" = a."userId"
-          GROUP BY 1 ORDER BY "n" DESC
-          LIMIT 10
-        `),
-      ]);
-      return c.json({ ok: true, perAction, perDay, topUsers });
-    }
-
-    if (section === "product") {
-      return c.json(await getProductKpis());
-    }
+    if (section === "feedback") return c.json({ ok: true, ...(await analiticaFeedback()) });
+    if (section === "activity") return c.json({ ok: true, ...(await analiticaAttivita()) });
+    if (section === "product") return c.json(await getProductKpis());
 
     return c.json({ error: "unknown section" }, 400);
   })
@@ -1085,11 +1010,14 @@ const app = new Hono<{ Variables: AdminVariables }>()
     },
   )
   // ── ANTIFRODE (blocco 3, 24/7): coda di revisione + diagnostica del
-  // limitatore. Sola lettura: nessun account viene toccato da qui. ──
+  // limitatore. Dal 31/7 porta anche lo STATO di moderazione di ognuno: senza,
+  // il pannello offrirebbe «limita» a chi è già limitato e non direbbe chi
+  // l'ha deciso. ──
   .get("/abuse", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const queue = await getAbuseQueue();
-    return c.json({ ...queue, rateLimit: describeRateLimitStore() });
+    const moderazione = await statiModerazione(queue.entries.map((e) => e.userId));
+    return c.json({ ...queue, moderazione, rateLimit: describeRateLimitStore() });
   })
   // Decisione umana su un account segnalato. "false-positive" alza l'asticella
   // per quell'account nelle valutazioni successive; "confirmed" la conferma.
@@ -1122,6 +1050,43 @@ const app = new Hono<{ Variables: AdminVariables }>()
       return c.json({ ok: true, outcome });
     },
   )
+  // ── MODERAZIONE VERA (31/7, voce 2) ────────────────────────────────────────
+  // Fino a ieri la console faceva vedere e imparare, e basta. Qui si agisce, e
+  // solo il superuser: limitare un account è la cosa più vicina a cacciare
+  // qualcuno che questo pannello sappia fare. `riabilita` è l'annullamento, ed
+  // è un'azione come le altre — anche riabilitare lascia scritto chi è stato.
+  .post(
+    "/abuse/moderazione",
+    zValidator(
+      "json",
+      z.object({
+        userId: z.string().min(1).max(80),
+        azione: z.enum(AZIONI_MODERAZIONE),
+        motivo: z.string().trim().max(500).optional(),
+        giorni: z.number().int().min(1).max(365).optional(),
+      }),
+    ),
+    async (c) => {
+      if (!(await allowSuper(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { userId, azione, motivo, giorni } = c.req.valid("json");
+      const attoreId = authUserId(await authOf(c)) ?? null;
+      const esito = await applicaModerazione({
+        userId,
+        azione,
+        motivo: motivo ?? null,
+        giorni: giorni ?? null,
+        attoreId,
+      });
+      if (!esito.ok) return c.json({ ok: false, error: "tabella non migrata" }, 503);
+      await logActivity(attoreId ?? "admin", "moderazione", userId, azione);
+      return c.json({ ok: true, stato: esito.stato });
+    },
+  )
+  .get("/abuse/moderazione/:userId", async (c) => {
+    if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+    const userId = c.req.param("userId");
+    return c.json({ storico: await storicoModerazione(userId) });
+  })
   // ── PAGINE DEL SITO (25/7): contenuti a blocchi + tema, MAI markup libero.
   // Il perché della scelta è in lib/page-content.ts. Sola lettura per admin,
   // scrittura solo superuser. ──

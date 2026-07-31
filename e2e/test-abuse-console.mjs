@@ -68,6 +68,8 @@ const page = await browser.newPage({ viewport: { width: 1400, height: 1100 } });
 
 let reviewBody = null;
 let queueRequests = 0;
+let moderazioneBody = null;
+let statiModerazione = {};
 const migrateCalls = [];
 let queueState = queueWith([suspect, watched], {
   suspect: 1,
@@ -91,9 +93,31 @@ await page.route("**/api/admin/**", async (route) => {
     queueState = queueWith([suspect], { suspect: 1, watch: 0, reviewed: 0 });
     return json({ ok: true, outcome: reviewBody.outcome });
   }
+  // ── MODERAZIONE VERA (31/7, voce 2) ──
+  if (p.endsWith("/abuse/moderazione")) {
+    moderazioneBody = JSON.parse(route.request().postData() || "{}");
+    const bloccato = moderazioneBody.azione !== "riabilita";
+    statiModerazione = bloccato
+      ? {
+          [moderazioneBody.userId]: {
+            bloccato: true,
+            azione: moderazioneBody.azione,
+            motivo: moderazioneBody.motivo ?? null,
+            fino:
+              moderazioneBody.azione === "sospendi"
+                ? new Date(Date.now() + 7 * 86_400_000).toISOString()
+                : null,
+            attoreId: "marco",
+            daQuando: new Date().toISOString(),
+          },
+        }
+      : {};
+    queueState = { ...queueState, moderazione: statiModerazione };
+    return json({ ok: true, stato: statiModerazione[moderazioneBody.userId] ?? null });
+  }
   if (p.endsWith("/abuse")) {
     queueRequests += 1;
-    return json(queueState);
+    return json({ ...queueState, moderazione: statiModerazione });
   }
   if (p.endsWith("/migrate")) {
     migrateCalls.push(route.request().headers()["x-admin-key"] ?? null);
@@ -162,6 +186,58 @@ try {
     { timeout: 10_000 },
   );
   pass("dopo la decisione la coda si ricarica e il caso esce");
+
+  // ── MODERAZIONE VERA (31/7, voce 2) ─────────────────────────────────────
+  // La console prima faceva vedere e basta, e lo diceva. Qui si verifica che
+  // adesso AGISCA — e soprattutto che chi è già limitato non si veda offrire
+  // «Limita» un'altra volta: un pulsante che non fa niente è peggio che non
+  // averlo, perché uno lo preme e conclude che il sistema è rotto.
+  page.on("dialog", (d) => void d.accept("like comprati"));
+  check(
+    (await page.locator('[data-testid="abuse-limita-u-farm"]').count()) === 1,
+    "l'account non moderato ha il pulsante «Limita»",
+  );
+  check(
+    (await page.locator('[data-testid="abuse-sospendi-u-farm"]').count()) === 1,
+    "e quello «Sospendi 7 giorni»",
+  );
+  await page.click('[data-testid="abuse-limita-u-farm"]');
+  await page.waitForSelector('[data-testid="abuse-stato-u-farm"]', { timeout: 10_000 });
+  check(
+    moderazioneBody?.userId === "u-farm" && moderazioneBody?.azione === "limita",
+    "il pulsante manda l'azione giusta all'API",
+  );
+  check(
+    moderazioneBody?.motivo === "like comprati",
+    "il motivo scritto nella finestra arriva al server, e resta scritto",
+  );
+  const statoText = await page.textContent('[data-testid="abuse-stato-u-farm"]');
+  check(statoText.includes("Limitato"), "la riga dice che l'account è limitato");
+  check(
+    statoText.includes("like comprati"),
+    "e mostra il perché, invece di un pallino rosso senza spiegazione",
+  );
+  check(
+    (await page.locator('[data-testid="abuse-limita-u-farm"]').count()) === 0,
+    "⚠️ a chi è già limitato NON si ripropone «Limita»",
+  );
+  check(
+    (await page.locator('[data-testid="abuse-riabilita-u-farm"]').count()) === 1,
+    "al suo posto c'è «Riabilita»: ogni azione è reversibile",
+  );
+  await page.click('[data-testid="abuse-riabilita-u-farm"]');
+  await page.waitForFunction(
+    () => !document.querySelector('[data-testid="abuse-stato-u-farm"]'),
+    { timeout: 10_000 },
+  );
+  check(
+    moderazioneBody?.azione === "riabilita",
+    "riabilitare è un'azione registrata come le altre, non una cancellazione",
+  );
+  check(
+    (await page.locator('[data-testid="abuse-limita-u-farm"]').count()) === 1,
+    "e i pulsanti tornano quelli di un account libero",
+  );
 
   const requestsBefore = queueRequests;
   await page.click('[data-testid="abuse-refresh"]');

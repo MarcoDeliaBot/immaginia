@@ -27,6 +27,12 @@ import {
 import { getExploreRows } from "@/lib/server/social-explore";
 import { assignRankingVariantV2 } from "@/lib/social-ranking";
 import { isDuplicateRecentComment } from "@/lib/server/social-integrity";
+import { statoModerazione } from "@/lib/server/moderazione";
+import {
+  notificheDaLeggere,
+  notifichePerUtente,
+  segnaNotificheLette,
+} from "@/lib/server/social-notifiche";
 import {
   decorateRankedRows as decorateRanked,
   optionalSocialUserId as optionalUserId,
@@ -332,6 +338,14 @@ const app = new Hono()
       const id = c.get("authUser").token?.id;
       if (!id) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
+
+      // MODERAZIONE (31/7, voce 2). Prima di tutto il resto: un account
+      // limitato non deve arrivare a scrivere in `public_design`, nemmeno
+      // chiamando l'API direttamente.
+      const moderazione = await statoModerazione(id);
+      if (moderazione.bloccato) {
+        return c.json({ error: "account-limitato", motivo: moderazione.motivo }, 403);
+      }
 
       // deve possedere il progetto · egress-ok: pubblicare significa copiarne il disegno
       const rows = await db
@@ -816,6 +830,13 @@ app.post(
     const { designId } = c.req.valid("param");
     const text = c.req.valid("json").text.trim();
     try {
+      // MODERAZIONE (31/7, voce 2): il controllo sta QUI e non nell'interfaccia.
+      // Un account limitato che apra le API a mano deve trovare la stessa porta
+      // chiusa — un blocco che vale solo per i pulsanti non è un blocco.
+      const moderazione = await statoModerazione(me);
+      if (moderazione.bloccato) {
+        return c.json({ error: "account-limitato", motivo: moderazione.motivo }, 403);
+      }
       const owner = await publicDesignOwner("id", designId);
       if (owner && await isBlocked(me, owner.userId)) {
         return c.json({ error: "blocked" }, 403);
@@ -975,52 +996,20 @@ app.get("/my-published", verifyAuth(), async (c) => {
 app.get("/notifications", verifyAuth(), async (c) => {
   const me = c.get("authUser").token?.id;
   if (!me) return c.json({ error: "Unauthorized" }, 401);
-  try {
-    const r: any = await db.execute(sql`
-      SELECT n."id", n."type", n."targetId", n."meta", n."read",
-             to_char(n."createdAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "createdAt",
-             u."name" AS "actorName", u."handle" AS "actorHandle",
-             u."image" AS "actorImage"
-      FROM "notification" n
-      LEFT JOIN "user" u ON u."id" = n."actorId"
-      WHERE n."userId" = ${me}
-      ORDER BY n."createdAt" DESC
-      LIMIT 50
-    `);
-    const notifications = rowsOf(r).map((x) => ({ ...x, read: !!x.read }));
-    const unread = notifications.filter((x) => !x.read).length;
-    return c.json({ notifications, unread });
-  } catch {
-    return c.json({ notifications: [], unread: 0 });
-  }
+  return c.json(await notifichePerUtente(me));
 });
 
 app.get("/notifications/count", verifyAuth(), async (c) => {
   const me = c.get("authUser").token?.id;
   if (!me) return c.json({ unread: 0 });
-  try {
-    const r: any = await db.execute(sql`
-      SELECT COUNT(*)::int AS "n" FROM "notification"
-      WHERE "userId" = ${me} AND "read" = false
-    `);
-    return c.json({ unread: Number(rowsOf(r)[0]?.n ?? 0) });
-  } catch {
-    return c.json({ unread: 0 });
-  }
+  return c.json({ unread: await notificheDaLeggere(me) });
 });
 
 app.post("/notifications/read", verifyAuth(), async (c) => {
   const me = c.get("authUser").token?.id;
   if (!me) return c.json({ error: "Unauthorized" }, 401);
-  try {
-    await db.execute(sql`
-      UPDATE "notification" SET "read" = true
-      WHERE "userId" = ${me} AND "read" = false
-    `);
-    return c.json({ ok: true });
-  } catch {
-    return c.json({ error: "unavailable" }, 503);
-  }
+  if (!(await segnaNotificheLette(me))) return c.json({ error: "unavailable" }, 503);
+  return c.json({ ok: true });
 });
 
 // Quarto split (24/7): raccolte e messaggi privati vivono in moduli dedicati.

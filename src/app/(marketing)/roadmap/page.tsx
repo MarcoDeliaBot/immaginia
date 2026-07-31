@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-84";
+const ROADMAP_VERSION = "2026.07.31-85";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-85
+  "Dal pannello si può limitare davvero un account che sta abusando del sito: non pubblica e non commenta più, e c'è anche la sospensione a tempo che scade da sola. Ogni azione si annulla con un clic e resta scritto chi l'ha presa e perché",
   // Release 2026.07.31-84
   "L'assistente AI adesso sa mettere nei progetti i codici QR e i grafici a torta e a linea. Il QR è fatto di rettangoli veri, non è un'immagine: lo ricolori con un clic e lo stampi grande senza sgranare — e se i colori scelti lo renderebbero illeggibile da un telefono, non viene disegnato e ti viene detto perché",
   // Release 2026.07.31-83
@@ -411,7 +413,6 @@ const delivered = [
 // si ricorda dalla release 63.
 const autonomous = [
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
-  "Azioni di moderazione vere collegate alla coda antifrode",
   "Pagina profilo dei traguardi (l'immagine dell'attestato condivisibile e' arrivata il 30/7: manca la pagina che li raccoglie tutti)",
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.

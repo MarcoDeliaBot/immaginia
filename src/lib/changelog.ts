@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-85",
+    date: "2026-07-31",
+    title: "Chi abusa del sito adesso si puo' fermare davvero",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Dal pannello si puo' limitare un account che sta abusando del sito: non pubblica e non commenta piu'. C'e' anche la sospensione a tempo, che scade da sola. Prima la lista dei sospetti si poteva solo guardare.",
+      },
+      {
+        kind: "migliorato",
+        text: "Ogni azione si annulla con un clic e resta scritto chi l'ha presa e perche'. Non si cancella niente: si aggiunge, cosi' fra sei mesi si sa ancora cos'e' successo a un account e chi l'aveva deciso.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-84",
     date: "2026-07-31",
     title: "Codici QR e grafici a torta e a linea, chiesti a parole",

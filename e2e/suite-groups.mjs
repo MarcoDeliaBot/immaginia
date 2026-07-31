@@ -39,7 +39,16 @@ export const GRUPPI_SUITE = {
 
   // L'editor: colori, livelli, poster reale (che carica BiRefNet e da solo vale
   // un minuto). Con le due pagine che gli stanno vicine.
-  editor: ["test:e2e:editor-color", "test:e2e:tool-pages", "test:e2e:cockpit"],
+  // `mcp-grafici` sta QUI e non in `npm run check` (31/7): l'avevo messo fra i
+  // controlli statici e la CI e' diventata rossa subito — quel job non ha i
+  // browser installati, e Playwright si e' fermato al primo `launch`. Una prova
+  // che apre un browser va in un gruppo del browser, sempre.
+  editor: [
+    "test:e2e:editor-color",
+    "test:e2e:tool-pages",
+    "test:e2e:cockpit",
+    "test:mcp-grafici",
+  ],
 
   // Le smoke — ventotto file, comprese le tre nuove del 30/7 — più le pagine
   // del pannello e **l'audit SEO**, che vuole il build vero e sta bene in fondo.

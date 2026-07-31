@@ -29,10 +29,20 @@ interface AbuseEntry {
   lastReview: { outcome: string; note: string | null; at: string } | null;
 }
 
+interface StatoModerazione {
+  bloccato: boolean;
+  azione: "limita" | "sospendi" | "riabilita" | null;
+  motivo: string | null;
+  fino: string | null;
+  attoreId: string | null;
+  daQuando: string | null;
+}
+
 interface AbuseResponse {
   available: boolean;
   entries: AbuseEntry[];
   counts: { suspect: number; watch: number; reviewed: number };
+  moderazione?: Record<string, StatoModerazione>;
   rateLimit: { store: string; distributed: boolean; note: string };
 }
 
@@ -103,6 +113,49 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
     }
   };
 
+  // ⚠️ L'AZIONE VERA (31/7, voce 2). Il confine sta nel modulo del server: ogni
+  // azione è reversibile e lascia scritto chi l'ha presa. Qui si chiede
+  // conferma, perché limitare qualcuno è la cosa più vicina a cacciarlo che
+  // questo pannello sappia fare, e un clic per sbaglio esiste.
+  const modera = async (
+    userId: string,
+    azione: "limita" | "sospendi" | "riabilita",
+    giorni?: number,
+  ) => {
+    if (azione !== "riabilita") {
+      const quanto = azione === "sospendi" ? ` per ${giorni} giorni` : "";
+      const conferma = window.confirm(
+        `Limitare questo account${quanto}? Non potrà più pubblicare né commentare finché non lo riabiliti.`,
+      );
+      if (!conferma) return;
+    }
+    const motivo = window.prompt("Perché? (resta scritto, e si legge nello storico)") ?? "";
+    setBusyUser(userId);
+    setMessage("");
+    try {
+      const response = await fetch("/api/admin/abuse/moderazione", {
+        method: "POST",
+        headers: adminHeaders(adminKey, true),
+        body: JSON.stringify({ userId, azione, motivo: motivo.trim() || undefined, giorni }),
+      });
+      const body = await response.json().catch(() => ({ ok: false }));
+      if (body?.ok) {
+        setMessage(
+          azione === "riabilita"
+            ? "Account riabilitato: può di nuovo pubblicare e commentare."
+            : "Account limitato: non può più pubblicare né commentare.",
+        );
+        await load();
+      } else {
+        setMessage(body?.error ?? "Non è stato possibile applicare l'azione.");
+      }
+    } catch {
+      setMessage("Errore di rete: riprova.");
+    } finally {
+      setBusyUser(null);
+    }
+  };
+
   return (
     <section
       data-testid="admin-abuse-console"
@@ -115,8 +168,9 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
             Antifrode e moderazione
           </h2>
           <p className="mt-1 text-[14px] text-muted-foreground">
-            Nessun account viene bloccato da qui: la coda spiega i segnali e
-            registra la tua decisione.
+            La coda spiega i segnali, registra la tua decisione e — dal 31/7 —
+            permette di limitare davvero un account. Ogni azione si annulla e
+            resta scritto chi l&apos;ha presa.
           </p>
         </div>
         <button
@@ -214,6 +268,56 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
                     </button>
                   </div>
                 </div>
+                {(() => {
+                  // Chi è già limitato non si limita di nuovo: si riabilita.
+                  // Offrire l'azione sbagliata è il modo più veloce per far
+                  // premere un pulsante che non fa niente.
+                  const stato = data.moderazione?.[entry.userId];
+                  return stato?.bloccato ? (
+                    <div
+                      data-testid={`abuse-stato-${entry.userId}`}
+                      className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-[14px] text-red-900"
+                    >
+                      <span className="font-semibold">
+                        {stato.azione === "sospendi" ? "Sospeso" : "Limitato"}
+                      </span>
+                      {stato.fino && (
+                        <span>fino al {new Date(stato.fino).toLocaleDateString("it-IT")}</span>
+                      )}
+                      {stato.motivo && <span className="opacity-80">· {stato.motivo}</span>}
+                      <button
+                        type="button"
+                        data-testid={`abuse-riabilita-${entry.userId}`}
+                        disabled={busyUser === entry.userId}
+                        onClick={() => void modera(entry.userId, "riabilita")}
+                        className="ml-auto min-h-10 rounded-xl border border-emerald-300 bg-white px-3 text-[14px] font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50"
+                      >
+                        Riabilita
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        data-testid={`abuse-limita-${entry.userId}`}
+                        disabled={busyUser === entry.userId}
+                        onClick={() => void modera(entry.userId, "limita")}
+                        className="min-h-10 rounded-xl border border-red-300 bg-white px-3 text-[14px] font-semibold text-red-700 transition hover:bg-red-50 disabled:opacity-50"
+                      >
+                        Limita
+                      </button>
+                      <button
+                        type="button"
+                        data-testid={`abuse-sospendi-${entry.userId}`}
+                        disabled={busyUser === entry.userId}
+                        onClick={() => void modera(entry.userId, "sospendi", 7)}
+                        className="min-h-10 rounded-xl border border-amber-300 bg-white px-3 text-[14px] font-semibold text-amber-800 transition hover:bg-amber-50 disabled:opacity-50"
+                      >
+                        Sospendi 7 giorni
+                      </button>
+                    </div>
+                  );
+                })()}
                 <ul className="mt-3 space-y-1 text-[14px]">
                   {entry.verdict.reasons.map((reason) => (
                     <li key={reason} className="flex gap-2">

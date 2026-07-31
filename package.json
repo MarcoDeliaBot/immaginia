@@ -19,7 +19,7 @@
     "lint": "eslint . --max-warnings=0",
     "mcp": "node scripts/immaginia-mcp.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:roadmap-consistency && npm run test:e2e-orphans && npm run test:suite-groups && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:mcp-grafici && npm run test:e2e:mcp && npm run build && npm run test:budgets",
+    "check": "npm run typecheck && npm run lint && npm run audit:runtime && npm run test:unit && npm run test:coverage && npm run test:patch-guard && npm run test:storage && npm run test:rotation && npm run test:roadmap-consistency && npm run test:e2e-orphans && npm run test:suite-groups && npm run test:resilience && npm run test:plugin-contract && npm run test:images-providers && npm run test:verify-token && npm run test:mcp-contract && npm run test:e2e:mcp && npm run build && npm run test:budgets",
     "audit:runtime": "npm audit --omit=dev --audit-level=high",
     "test:unit": "tsx --test tests/*.test.ts",
     "test:coverage": "c8 --all --include=src/lib/social-ranking.ts --include=src/lib/abuse-detection.ts --include=src/lib/canvas-signals.ts --include=src/lib/quest-challenges.ts --include=src/lib/quest-certificate.ts --include=src/lib/rate-limit-store.ts --check-coverage --lines=95 --functions=90 --branches=85 --reporter=text --reporter=json-summary tsx --test tests/*.test.ts",

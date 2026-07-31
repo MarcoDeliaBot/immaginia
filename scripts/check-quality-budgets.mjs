@@ -107,6 +107,9 @@ check(
   1_108,
   " righe",
 );
+// 1.094 dal 31/7 (−11): il controllo di moderazione su «pubblica» e «commenta»
+// (voce 2) l'aveva portato a 1.121. Le tre query della campanella sono uscite
+// in `lib/server/social-notifiche.ts` e il tetto e' sceso con loro.
 // 1.105 dal 30/7: aggiungendo gli attestati al profilo il file aveva sforato
 // (1.129 su 1.118), e la risposta prevista e' ESTRARRE, non alzare il tetto. La
 // raccolta dei dati del profilo e' andata in `lib/server/social-profile.ts`, e
@@ -115,9 +118,14 @@ check(
 check(
   "dimensione API social.ts",
   lines("src/app/api/[[...route]]/social.ts"),
-  1_105,
+  1_094,
   " righe",
 );
+// 1.146 dal 31/7 (−44): le rotte della moderazione (voce 2) l'avevano portato a
+// 1.226. Le tre sezioni dell'analitica — progetti, feedback, attivita' — sono
+// uscite in `lib/server/admin-analytics.ts`. E' la terza volta in un giorno che
+// questo file sfora e la terza volta che si estrae invece di alzare: le
+// estrazioni di oggi sono `ticket-bozze`, `admin-ticket-letture` e questa.
 // 1.217 dal 26/7 (+6 sul tetto storico di 1.211): la /migrate accetta anche
 // la sessione superuser e lo storage non configurato risponde `pending`
 // invece che come un guasto. Sono due commenti che spiegano decisioni di
@@ -131,7 +139,7 @@ check(
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_190,
+  1_146,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande
@@ -357,9 +365,17 @@ for (const { label, module, consumer, marker } of splitModules) {
 // array. La query fallisce sempre. È costato un pannello SMTP che diceva
 // «salvato» e un istante dopo «nessun server configurato», perché l'errore era
 // ingoiato da un catch e travestito da risultato vuoto. Per una manciata di
-// righe si legge la tabella e si filtra in JavaScript.
+// righe si legge la tabella e si filtra in JavaScript, oppure si costruisce la
+// lista con `sql.join(ids.map((x) => sql`${x}`), sql`, `)`.
+//
+// ⚠️ Si guardano le righe di CODICE (31/7): il commento che SPIEGA la forma
+// vietata la contiene per forza, e cercarla nel file intero bocciava chi aveva
+// scritto la spiegazione giusta accanto alla soluzione giusta. È lo stesso
+// difetto preso quattro volte in questo progetto — un controllo che pesca i
+// propri commenti — e il rimedio è sempre questo.
+const soloCodice = (testo) => testo.replace(/^\s*\/\/.*$/gm, "").replace(/^\s*\*.*$/gm, "");
 const anyArray = sourceFiles.filter((file) =>
-  /=\s*ANY\(\$\{/.test(readFileSync(file, "utf8")),
+  /=\s*ANY\(\$\{/.test(soloCodice(readFileSync(file, "utf8"))),
 );
 if (anyArray.length) {
   failures.push("ANY() con array interpolato");
