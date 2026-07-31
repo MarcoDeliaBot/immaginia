@@ -183,12 +183,36 @@ server.registerTool(
         .describe("Files to store server-side, max 24 files / 8 MB each / 24 MB total"),
       livelli: z
         .array(z.record(z.any()))
+        .optional()
         .describe(
-          "Layers, drawn bottom to top. Each is one of: " +
+          "Layers of ONE page, drawn bottom to top. Each is one of: " +
             "{tipo:'testo', x, y, larghezza, dimensione, testo, font?, colore?, allineamento?, grassetto?, corsivo?, interlinea?, spaziatura?} · " +
             "{tipo:'forma', forma:'rettangolo'|'ellisse'|'triangolo'|'linea'|'freccia'|'stella', x, y, larghezza, altezza, colore?, bordo?, spessoreBordo?, raggio?} · " +
-            "{tipo:'immagine', x, y, larghezza, altezza, asset?|url?, descrizione?}. " +
-            "All accept angolo?, opacita?, etichetta?. Max 120 layers.",
+            "{tipo:'immagine', x, y, larghezza, altezza, asset?|url?, descrizione?} · " +
+            "{tipo:'bottone', x, y, stile, testo?, coloreTesto?, scala?} — stile is one of the 16 real Immaginia buttons: " +
+            "solid-red, solid-coral, solid-orange, solid-yellow, solid-green, solid-blue, solid-indigo, solid-dark, " +
+            "gradient-green, gradient-purple, outline-light, outline-ghost, arrow-dark, arrow-circle, round-red, round-black · " +
+            "{tipo:'tabella', x, y, righe:[[cell,…],…], larghezza?, coloreIntestazione?} — first row is the header · " +
+            "{tipo:'icona', x, y, nome, misura, colore?} — a real vector icon, recolourable. nome is one of: " +
+            "instagram, facebook, twitter, youtube, whatsapp, linkedin, fulmine, fuoco, regalo, etichetta, carrello, borsa, " +
+            "negozio, sconto, corona, diamante, trofeo, medaglia, pollice, sorriso, foto, musica, riproduci, posizione, " +
+            "telefono, email, mondo, calendario, orologio, spunta, virgolette, lampadina, foglia, sole, luna, nuvola, " +
+            "ombrello, caffe, pizza, gelato, auto, aereo, casa, zampa, palestra, forbici, chiave, pennello · " +
+            "{tipo:'adesivo', x, y, larghezza, altezza, file} — one of the 101 illustrations in /stickers " +
+            "(e.g. day1-ipod.svg); placed as an image, so it is NOT recolourable · " +
+            "{tipo:'cornice', x, y, larghezza, altezza, forma, colore?} — photo frame: circle, rounded, blob, brush, arch, " +
+            "star, heart, hexagon or a letter. Shows the grey placeholder until a photo is dropped in · " +
+            "{tipo:'grafico', x, y, larghezza, altezza, dati:[{etichetta,valore},…], colori?} — vertical bar chart. " +
+            "Pie and line charts are not available yet. " +
+            "All accept angolo?, opacita?, etichetta?. Max 120 layers per page. " +
+            "Use `livelli` for one page OR `pagine` for several — never both.",
+        ),
+      pagine: z
+        .array(z.object({ nome: z.string().optional(), livelli: z.array(z.record(z.any())) }))
+        .optional()
+        .describe(
+          "Several pages (carousel, presentation), each with its own layers. " +
+            "All pages share the project width/height — that is how the data model works. Max 30 pages.",
         ),
     }).strict(),
   },
@@ -197,6 +221,58 @@ server.registerTool(
       await apiRequest("/projects/completo", {
         method: "POST",
         body: JSON.stringify(input),
+      }),
+    )),
+);
+
+// ── I TICKET: LEGGERE, E PREPARARE UNA BOZZA (31/7, voce 19) ────────────────
+// Marco ha scelto «prepara, io confermo». Non esiste uno strumento che manda
+// una risposta, e non e' una dimenticanza: non esiste nemmeno la rotta.
+server.registerTool(
+  "immaginia_list_tickets",
+  {
+    title: "List open Immaginia support tickets",
+    description:
+      "List up to 50 open support tickets (subject, category, status, priority). " +
+      "Email addresses are never returned. Requires the tickets:read scope.",
+    inputSchema: z.object({}).strict(),
+  },
+  safeTool(async () => toolResult(await apiRequest("/tickets"))),
+);
+
+server.registerTool(
+  "immaginia_read_ticket",
+  {
+    title: "Read one ticket conversation",
+    description:
+      "Read a ticket and its messages, oldest first. Messages flagged `bozza: true` are drafts " +
+      "waiting for a human to approve them — they have NOT been sent. Requires tickets:read.",
+    inputSchema: z.object({
+      ticketId: z.string().min(1).max(128),
+    }).strict(),
+  },
+  safeTool(async ({ ticketId }) =>
+    toolResult(await apiRequest(`/tickets/${encodeURIComponent(ticketId)}`))),
+);
+
+server.registerTool(
+  "immaginia_draft_ticket_reply",
+  {
+    title: "Draft a reply to a ticket (NOT sent)",
+    description:
+      "Write a DRAFT reply. It is never delivered to the customer: it appears in the owner's admin panel, " +
+      "and only a person can send it. Do not tell the user their ticket has been answered. " +
+      "Writing a new draft replaces the previous one for that ticket. Requires the tickets:draft scope.",
+    inputSchema: z.object({
+      ticketId: z.string().min(1).max(128),
+      testo: z.string().min(1).max(8000).describe("The proposed reply, in the customer's language"),
+    }).strict(),
+  },
+  safeTool(async ({ ticketId, testo }) =>
+    toolResult(
+      await apiRequest(`/tickets/${encodeURIComponent(ticketId)}/bozza`, {
+        method: "POST",
+        body: JSON.stringify({ testo }),
       }),
     )),
 );

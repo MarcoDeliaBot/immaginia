@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-81). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-82). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,58 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-82: icone, adesivi, cornici e grafici
+
+**Voce 18, il resto.** Piu' una correzione che va detta per prima.
+
+### 🔴 Ho spedito la rel. 81 con lo strumento MCP non aggiornato
+
+La 81 annunciava i caroselli. Lo **strumento** MCP non e' mai stato aggiornato:
+una sostituzione automatica e' andata a vuoto e ha stampato «ok» lo stesso — e
+io ho letto quell'«ok» e sono andato avanti. Conseguenza: `pagine` non era
+dichiarato nello schema `.strict()` dello strumento, quindi **un assistente che
+chiedeva un carosello se lo vedeva rifiutare dal suo stesso strumento**, mentre
+il server lo accettava. Nessun errore: solo una funzione annunciata e inusabile.
+
+**Terza volta oggi** che una sostituzione cieca produce un no-op silenzioso. Le
+prime due le ha prese il gate; questa no, perche' nessun controllo guardava lo
+strumento. **Adesso lo guarda**: nove controlli verificano che ogni tipo di
+livello sia dichiarato sia nel server sia nello strumento.
+
+### Le icone sono tracciati
+
+Le 48 icone sono componenti React: non esiste un file da leggere. Nel browser
+l'editor fa `renderToStaticMarkup(<Icon/>)`; qui si fa **la stessa cosa**, ed e'
+per questo che l'icona dell'assistente e' LA STESSA del pannello. Incollarla
+come immagine avrebbe dato un'icona morta — non si ricolora, sgrana.
+
+### La scala, il difetto che non si vede
+
+Un tracciato nasce grande quanto il suo `viewBox` (spesso 512): in un riquadro
+da 64 esce **otto volte troppo grande**, senza errori. Idem le cornici (native
+400).
+
+### Adesivi, cornici, grafici
+
+Adesivi = immagine che punta al file nostro (limite dichiarato: non si
+ricolorano). Cornici = tracciato puro da `frame-shapes.ts` + `isFrame`, senza il
+quale trascinarci una foto non fa niente. Grafici = **solo barre**, e si dice:
+torta e linea vogliono archi e polilinee. Una barra a zero resta visibile due
+pixel — invisibile sembrerebbe un dato mancante.
+
+### Il QR resta fuori, con una ragione misurata
+
+`qr-code-styling` non parte fuori dal browser: **«window is not defined»**,
+provato. Serve un DOM finto (dipendenza pesante per un elemento solo) o un
+codificatore scritto da noi, come fu per la GIF.
+
+### Prove
+
+Da 47 a **56 unitarie**. Il compilatore resta **puro**: la funzione che disegna
+le icone e' **iniettata**, cosi' si misura senza React.
 
 ---
 

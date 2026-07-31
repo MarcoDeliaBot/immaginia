@@ -2282,7 +2282,7 @@ const CODA_CANONICA = [
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
-  { nome: "MCP elementi", stato: "icone, adesivi, cornici, grafici e QR", pubblica: "icone, adesivi, cornici porta-foto, grafici e codici QR" },
+  { nome: "MCP elementi", stato: "il QR, e i grafici a torta e a linea", pubblica: "codici QR e i grafici a torta" },
   { nome: "MCP ticket", stato: "rispondere ai ticket", pubblica: "risposte ai ticket" },
   { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
   { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
@@ -2360,6 +2360,47 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────
+// ⚠️ LO STRUMENTO E IL SERVER DEVONO DICHIARARE GLI STESSI TIPI.
+// La rel. 81 e' stata spedita con lo strumento MCP NON aggiornato: una
+// sostituzione automatica era andata a vuoto senza dirlo, e `pagine` non era
+// dichiarato. Con `.strict()` l'assistente si sarebbe visto rifiutare un
+// carosello dal suo stesso strumento, mentre il server lo accettava. Nessun
+// errore da nessuna parte: solo una funzione che non si poteva usare.
+const strumentoMcp = read("scripts/immaginia-mcp.mjs");
+const schemaMcp = read("src/features/mcp/progetto-completo.ts");
+for (const tipo of [
+  "testo", "forma", "immagine", "bottone", "tabella", "icona", "adesivo", "cornice", "grafico",
+]) {
+  check(
+    schemaMcp.includes(`z.literal("${tipo}")`) && strumentoMcp.includes(`tipo:'${tipo}'`),
+    `il tipo «${tipo}» e' dichiarato SIA nel server SIA nello strumento MCP`,
+  );
+}
+check(
+  strumentoMcp.includes("pagine: z") && schemaMcp.includes("pagine: z"),
+  "le pagine multiple sono dichiarate in tutti e due",
+);
+// LE ICONE SONO TRACCIATI, non immagini: incollate come immagine non si
+// ricolorano e sgranano — sarebbero icone morte.
+check(
+  schemaMcp.includes('type: "path"') &&
+    read("tests/progetto-completo.test.ts").includes("TRACCIATO, non un'immagine"),
+  "le icone diventano tracciati veri, e una prova lo verifica",
+);
+// I MARCHI che l'editor usa per riconoscere cornici e grafici.
+check(
+  schemaMcp.includes("isFrame: true") && schemaMcp.includes('name: "chart"'),
+  "cornici e grafici portano i marchi con cui l'editor li riconosce",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-82") &&
+    changelog.includes("2026.07.31-82") &&
+    continua.includes("2026.07.31-82") &&
+    publicPage.includes("icone, adesivi, cornici"),
+  "la release 82 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 81 (31/7) — bottoni, tabelle, pagine multiple ──────────────────

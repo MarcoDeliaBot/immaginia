@@ -496,6 +496,149 @@ describe("le pagine multiple", () => {
   });
 });
 
+describe("icone, adesivi, cornici e grafici (voce 18)", () => {
+  // Un'icona finta: il compilatore resta puro, e la prova non dipende da React.
+  const iconaFinta = { path: "M 0 0 L 512 0 L 512 512 Z", lato: 512 };
+  const conIcona = (spec: ProgettoCompleto) =>
+    compilaProgetto(spec, [], "p1", () => iconaFinta);
+
+  it("un'icona diventa un TRACCIATO, non un'immagine", () => {
+    // Incollata come immagine non si ricolora e sgrana: sarebbe un'icona morta.
+    const c = JSON.parse(
+      JSON.parse(
+        conIcona({
+          ...base,
+          livelli: [{ tipo: "icona", nome: "instagram", x: 40, y: 40, misura: 64 } as never],
+        }).json,
+      ).pages[0].json,
+    );
+    const i = c.objects[1];
+    assert.equal(i.type, "path");
+    assert.equal(i.path, iconaFinta.path);
+  });
+
+  it("l'icona si scala dal suo riquadro nativo alla misura chiesta", () => {
+    // Senza, un tracciato da 512 messo in un riquadro da 64 esce otto volte
+    // troppo grande — e non da' nessun errore.
+    const c = JSON.parse(
+      JSON.parse(
+        conIcona({
+          ...base,
+          livelli: [{ tipo: "icona", nome: "instagram", x: 0, y: 0, misura: 64 } as never],
+        }).json,
+      ).pages[0].json,
+    );
+    assert.equal(c.objects[1].scaleX, 64 / 512);
+    assert.equal(c.objects[1].scaleY, 64 / 512);
+  });
+
+  it("un'icona che non si disegna si salta e si DICE", () => {
+    const esito = compilaProgetto(
+      { ...base, livelli: [{ tipo: "icona", nome: "instagram", x: 0, y: 0, misura: 10 } as never] },
+      [],
+      "p1",
+      () => null,
+    );
+    assert.equal(esito.saltati.length, 1);
+    assert.match(esito.saltati[0].motivo, /non disegnabile/);
+  });
+
+  it("un adesivo punta al file del NOSTRO dominio, non a un sito esterno", () => {
+    const a = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "adesivo", file: "day1-ipod.svg", x: 0, y: 0, larghezza: 200, altezza: 200 } as never,
+      ],
+    }).canvas.objects[1];
+    assert.equal(a.type, "image");
+    assert.equal(a.src, "/stickers/day1-ipod.svg");
+    assert.equal(a.crossOrigin, "anonymous");
+  });
+
+  it("un nome di adesivo malformato non passa lo schema", () => {
+    for (const f of ["../secret", "day1-ipod.png", "http://altro.it/x.svg", "DAY1.svg"]) {
+      const r = progettoCompletoSchema.safeParse({
+        ...base,
+        livelli: [{ tipo: "adesivo", file: f, x: 0, y: 0, larghezza: 10, altezza: 10 }],
+      });
+      assert.equal(r.success, false, f);
+    }
+  });
+
+  it("una cornice porta il tracciato vero e il marchio `isFrame`", () => {
+    // Senza `isFrame` resta un tracciato colorato: trascinarci una foto non fa
+    // niente, e la cornice smette di essere una cornice.
+    const c = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "cornice", forma: "circle", x: 10, y: 10, larghezza: 300, altezza: 300 } as never,
+      ],
+    }).canvas.objects[1];
+    assert.equal(c.type, "path");
+    assert.equal(c.isFrame, true);
+    assert.equal(c.frameId, "circle");
+    assert.ok(String(c.path).startsWith("M "), "manca il tracciato");
+    assert.equal(c.fill, "#dbe1e6", "il grigio segnaposto dell'editor");
+  });
+
+  it("la cornice si scala dalla sua misura nativa a quella chiesta", () => {
+    const c = canvasDi({
+      ...base,
+      livelli: [
+        { tipo: "cornice", forma: "circle", x: 0, y: 0, larghezza: 200, altezza: 200 } as never,
+      ],
+    }).canvas.objects[1];
+    assert.equal(c.scaleX, 0.5, "il cerchio nativo e' 400");
+  });
+
+  it("un grafico a barre porta il marchio `chart` e una barra per dato", () => {
+    const g = canvasDi({
+      ...base,
+      livelli: [
+        {
+          tipo: "grafico",
+          x: 0,
+          y: 0,
+          larghezza: 400,
+          altezza: 200,
+          dati: [
+            { etichetta: "Gen", valore: 10 },
+            { etichetta: "Feb", valore: 20 },
+            { etichetta: "Mar", valore: 0 },
+          ],
+        } as never,
+      ],
+    }).canvas.objects[1];
+    assert.equal(g.name, "chart");
+    // Tre barre + tre etichette.
+    assert.equal(g.objects.length, 6);
+  });
+
+  it("la barra piu' alta usa tutta l'altezza, e quella a zero resta visibile", () => {
+    // Una barra a zero invisibile sembra un dato mancante: e' un'informazione
+    // persa, non un dettaglio grafico.
+    const g = canvasDi({
+      ...base,
+      livelli: [
+        {
+          tipo: "grafico",
+          x: 0,
+          y: 0,
+          larghezza: 400,
+          altezza: 200,
+          dati: [
+            { etichetta: "A", valore: 100 },
+            { etichetta: "B", valore: 0 },
+          ],
+        } as never,
+      ],
+    }).canvas.objects[1];
+    const barre = g.objects.filter((o: any) => o.type === "rect");
+    assert.equal(barre[0].height, 200 - 28, "la massima riempie l'altezza meno le etichette");
+    assert.ok(barre[1].height >= 2, "quella a zero resta visibile");
+  });
+});
+
 describe("gli asset in base64", () => {
   const png = Buffer.from("89504e470d0a1a0a", "hex").toString("base64");
 

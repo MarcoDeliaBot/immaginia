@@ -28,6 +28,19 @@
 import { z } from "zod";
 
 import { BUTTON_CATALOG } from "@/features/editor/utils/buttons";
+import {
+  FRAME_CATALOG,
+  FRAME_PLACEHOLDER_FILL,
+  getFrameDef,
+} from "@/features/editor/utils/frame-shapes";
+import { CHART_PALETTE } from "@/features/editor/utils/charts";
+import { NOMI_ICONE, type IconaRisolta } from "@/features/mcp/icone-mcp";
+
+/** Le cornici porta-foto vere del prodotto. */
+export const ID_CORNICI = FRAME_CATALOG.map((f) => f.id) as unknown as [
+  string,
+  ...string[],
+];
 
 /** Gli id dei bottoni veri del prodotto: si scelgono, non si inventano. */
 export const ID_BOTTONI = BUTTON_CATALOG.map((b) => b.id) as unknown as [
@@ -167,12 +180,70 @@ const livelloTabella = z.object({
   coloreIntestazione: colore.optional(),
 });
 
+// ── ICONE (voce 18) ──────────────────────────────────────────────────────────
+// Si chiedono per NOME e diventano tracciati veri, non immagini: un'icona
+// incollata come immagine non si ricolora, non si ingrandisce senza sgranare e
+// non si modifica.
+const livelloIcona = z.object({
+  tipo: z.literal("icona"),
+  ...comune,
+  nome: z.enum(NOMI_ICONE),
+  /** Il lato del quadrato in cui sta. Le icone sono quadrate. */
+  misura: numeroFinito(8, 4000),
+  colore: colore.optional(),
+});
+
+// ── ADESIVI ──────────────────────────────────────────────────────────────────
+// Le 101 illustrazioni di `public/stickers` (MIT, verificate il 16/7). Sono
+// disegni complessi con decine di tracciati: entrano come **immagine** che
+// punta al file, non ricostruiti a mano. Il limite è dichiarato nella
+// descrizione dello strumento — non si ricolorano.
+const livelloAdesivo = z.object({
+  tipo: z.literal("adesivo"),
+  ...comune,
+  file: z.string().trim().regex(/^[a-z0-9-]+\.svg$/, "nome file dell'adesivo, es. day1-ipod.svg"),
+  larghezza: misura,
+  altezza: misura,
+});
+
+// ── CORNICI PORTA-FOTO ───────────────────────────────────────────────────────
+// `frame-shapes.ts` è **puro** e dà il tracciato di ognuna. Senza foto dentro
+// resta il grigio segnaposto, che è esattamente ciò che si vede nell'editor
+// prima di trascinarci un'immagine.
+const livelloCornice = z.object({
+  tipo: z.literal("cornice"),
+  ...comune,
+  forma: z.enum(ID_CORNICI),
+  larghezza: misura,
+  altezza: misura,
+  colore: colore.optional(),
+});
+
+// ── GRAFICI A BARRE ──────────────────────────────────────────────────────────
+// Solo le barre, e si dice: torta e linea vogliono archi e polilinee, cioè
+// un'altra geometria — prometterle qui e darle a metà sarebbe peggio.
+const livelloGrafico = z.object({
+  tipo: z.literal("grafico"),
+  ...comune,
+  dati: z
+    .array(z.object({ etichetta: z.string().trim().min(1).max(40), valore: numeroFinito(0, 1e9) }))
+    .min(1)
+    .max(12),
+  larghezza: misura,
+  altezza: misura,
+  colori: z.array(colore).max(12).optional(),
+});
+
 export const livelloSchema = z.discriminatedUnion("tipo", [
   livelloTesto,
   livelloForma,
   livelloImmagine,
   livelloBottone,
   livelloTabella,
+  livelloIcona,
+  livelloAdesivo,
+  livelloCornice,
+  livelloGrafico,
 ]);
 
 export const assetSchema = z.object({
@@ -493,6 +564,104 @@ const compilaTabella = (l: z.infer<typeof livelloTabella>): OggettoFabric => {
   });
 };
 
+const compilaIcona = (
+  l: z.infer<typeof livelloIcona>,
+  icona: IconaRisolta,
+): OggettoFabric => ({
+  type: "path",
+  ...base(l),
+  path: icona.path,
+  fill: l.colore ?? "#1a1533",
+  // Il tracciato nasce grande quanto il `viewBox` nativo (spesso 512): si
+  // scala alla misura chiesta. Senza, un'icona da 512 in un riquadro da 64
+  // esce dieci volte troppo grande — e non da' nessun errore.
+  scaleX: l.misura / icona.lato,
+  scaleY: l.misura / icona.lato,
+  ...(l.etichetta ? {} : { label: `Icona ${l.nome}` }),
+});
+
+const compilaAdesivo = (l: z.infer<typeof livelloAdesivo>): OggettoFabric => ({
+  type: "image",
+  ...base(l),
+  // Il file e' servito dal nostro dominio: nessun indirizzo esterno, nessuna
+  // dipendenza da un sito che domani puo' toglierlo.
+  src: `/stickers/${l.file}`,
+  width: l.larghezza,
+  height: l.altezza,
+  crossOrigin: "anonymous",
+  ...(l.etichetta ? {} : { label: "Adesivo" }),
+});
+
+const compilaCornice = (l: z.infer<typeof livelloCornice>): OggettoFabric | null => {
+  const def = getFrameDef(l.forma);
+  if (!def) return null;
+  return {
+    type: "path",
+    ...base(l),
+    path: def.path,
+    // Il grigio segnaposto e' quello dell'editor: e' cosi' che si vede una
+    // cornice prima di trascinarci dentro una foto.
+    fill: l.colore ?? FRAME_PLACEHOLDER_FILL,
+    scaleX: l.larghezza / def.w,
+    scaleY: l.altezza / def.h,
+    // `isFrame` e' il marchio con cui l'editor la riconosce come cornice
+    // porta-foto: senza, resta un tracciato colorato e trascinarci una foto
+    // non fa niente.
+    isFrame: true,
+    frameId: def.id,
+    ...(l.etichetta ? {} : { label: def.label }),
+  };
+};
+
+// Solo barre verticali: torta e linea vogliono archi e polilinee, cioe'
+// un'altra geometria. Prometterle e darle a meta' sarebbe peggio.
+const compilaGrafico = (l: z.infer<typeof livelloGrafico>): OggettoFabric => {
+  const ALT_ETICHETTA = 28;
+  const SPAZIO = 10;
+  const massimo = Math.max(...l.dati.map((d) => d.valore), 1);
+  const largBarra = (l.larghezza - SPAZIO * (l.dati.length - 1)) / l.dati.length;
+  const altGrafico = Math.max(1, l.altezza - ALT_ETICHETTA);
+  const figli: OggettoFabric[] = [];
+  l.dati.forEach((d, i) => {
+    // Una barra a zero resterebbe invisibile: si tiene un filo, cosi' si vede
+    // che quel dato c'e' e vale zero — che e' un'informazione, non un buco.
+    const alt = Math.max(2, (d.valore / massimo) * altGrafico);
+    const x = i * (largBarra + SPAZIO);
+    figli.push({
+      type: "rect",
+      left: x,
+      top: altGrafico - alt,
+      width: largBarra,
+      height: alt,
+      fill: l.colori?.[i] ?? CHART_PALETTE[i % CHART_PALETTE.length],
+      rx: 4,
+      ry: 4,
+      originX: "left",
+      originY: "top",
+    });
+    figli.push({
+      type: "textbox",
+      left: x,
+      top: altGrafico + 6,
+      width: largBarra,
+      text: d.etichetta,
+      fontSize: 14,
+      fontFamily: "Inter",
+      fill: "#1A1533",
+      textAlign: "center",
+      styles: {},
+      originX: "left",
+      originY: "top",
+    });
+  });
+  return gruppo(figli, l.larghezza, l.altezza, {
+    ...base(l),
+    // Lo stesso marchio di `charts.ts`, o l'editor non lo riconosce.
+    name: "chart",
+    ...(l.etichetta ? {} : { label: "Grafico" }),
+  });
+};
+
 export interface EsitoCompilazione {
   /** Il JSON pronto per la colonna `json` del progetto. */
   json: string;
@@ -522,6 +691,9 @@ export const compilaProgetto = (
   spec: ProgettoCompleto,
   asset: AssetRisolto[],
   idPagina: string | string[],
+  // Iniettato invece di importato: rendere un'icona vuole React, e questo
+  // modulo deve restare misurabile senza. Le prove passano una funzione finta.
+  risolviIcona: (nome: string) => IconaRisolta | null = () => null,
 ): EsitoCompilazione => {
   const perId = new Map(asset.map((a) => [a.id, a.url]));
   const saltati: { indice: number; pagina?: number; motivo: string }[] = [];
@@ -573,6 +745,40 @@ export const compilaProgetto = (
     }
     if (l.tipo === "tabella") {
       oggetti.push(compilaTabella(l));
+      return;
+    }
+    if (l.tipo === "icona") {
+      const icona = risolviIcona(l.nome);
+      if (!icona) {
+        saltati.push({
+          indice,
+          ...(fogli.length > 1 ? { pagina: numeroPagina } : {}),
+          motivo: `icona «${l.nome}» non disegnabile`,
+        });
+        return;
+      }
+      oggetti.push(compilaIcona(l, icona));
+      return;
+    }
+    if (l.tipo === "adesivo") {
+      oggetti.push(compilaAdesivo(l));
+      return;
+    }
+    if (l.tipo === "cornice") {
+      const c = compilaCornice(l);
+      if (!c) {
+        saltati.push({
+          indice,
+          ...(fogli.length > 1 ? { pagina: numeroPagina } : {}),
+          motivo: `cornice «${l.forma}» sconosciuta`,
+        });
+        return;
+      }
+      oggetti.push(c);
+      return;
+    }
+    if (l.tipo === "grafico") {
+      oggetti.push(compilaGrafico(l));
       return;
     }
     // Immagine: serve un indirizzo vero. Un livello che punta a un asset che

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-82",
+    date: "2026-07-31",
+    title: "L'assistente sa mettere icone, adesivi, cornici e grafici",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia adesso puo' aggiungere ai progetti anche le icone (48, come disegni veri: le ricolori e le ingrandisci senza sgranare), i 101 adesivi illustrati, le cornici porta-foto e i grafici a barre.",
+      },
+      {
+        kind: "corretto",
+        text: "I caroselli su piu' pagine, annunciati ieri, non si potevano davvero chiedere: lo strumento dell'assistente non li dichiarava e li rifiutava. Adesso funzionano, e un controllo automatico impedisce che strumento e server tornino a dire cose diverse.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-81",
     date: "2026-07-31",
     title: "L'assistente sa fare pulsanti, tabelle e caroselli",
