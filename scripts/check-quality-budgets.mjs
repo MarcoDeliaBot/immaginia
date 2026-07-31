@@ -611,6 +611,102 @@ if (!existsSync(manifestPath)) {
   }
 }
 
+// ═══════════════════════════════════════════════════════════════════════════
+// IL PESO VERO DELL'EDITOR (31/7, rel. 75) — quello che il tetto qui sopra
+// NON vede, e la ragione per cui non lo vedeva.
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── COME È SALTATO FUORI ──
+// Costruendo la selezione CAD (rel. 74) ho aggiunto 1 537 B di codice e il
+// budget qui sopra è rimasto **identico al byte**. Non perché il codice fosse
+// gratis: perché finisce in un chunk che quel tetto non conta.
+//
+// ── PERCHÉ IL TETTO DI SOPRA NON È SBAGLIATO, È PARZIALE ──
+// Misura ciò che arriva **all'apertura**, e quella misura ha un senso preciso:
+// il 29/7 Fabric (676 kB, metà del pacchetto) è stato spostato apposta a
+// caricamento differito, e il tetto è sceso da 1 391 328 a 395 300 B. Quel
+// numero è la ricompensa di quella scelta e va difeso.
+//
+// Il problema è che **la metà differita non aveva nessun tetto**. Un peso che
+// nessuno misura è un peso che cresce: 1 244 931 B raw, cioè tre volte quello
+// sorvegliato, liberi di gonfiarsi senza che un solo controllo diventasse
+// rosso. «Differito» vuol dire *dopo*, non *gratis*: chi apre l'editor lo
+// scarica comunque, e su una connessione lenta lo aspetta.
+//
+// ── DA DOVE SI DERIVA L'ELENCO ──
+// Da due manifesti generati dal build, mai da un elenco scritto a mano:
+// · `app-build-manifest.json` → i chunk **iniziali** della rotta;
+// · `react-loadable-manifest.json` → i chunk che l'import dinamico
+//   dell'Editor si porta dietro (è il manifesto di `next/dynamic`).
+// Se domani qualcuno spostasse altro codice nel differito, questo tetto se ne
+// accorge da solo. Un elenco scritto a mano no — ed è esattamente il difetto
+// che questo blocco esiste per non ripetere.
+//
+// ── UNA CORREZIONE, PERCHÉ ERA SCRITTA SBAGLIATA ──
+// Nella rel. 74 avevo scritto che «24 dei 46 chunk contati non esistono su
+// disco». **Non è vero**, e la correzione va detta: quel manifesto alterna
+// **id numerico e percorso**, quindi i 24 «mancanti» erano id, non file
+// perduti. Il difetto vero era uno solo, ed è questo: il chunk dell'editor non
+// era in elenco.
+const percorsoLoadable = path.join(root, ".next/react-loadable-manifest.json");
+const percorsoApp = path.join(root, ".next/app-build-manifest.json");
+if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
+  failures.push("manifesti peso editor");
+  report.push("FAIL · peso editor: eseguire `npm run build` prima del budget");
+} else {
+  const loadable = JSON.parse(readFileSync(percorsoLoadable, "utf8"));
+  const appManifest = JSON.parse(readFileSync(percorsoApp, "utf8"));
+  // La chiave del caricamento differito dell'Editor. Si cerca invece di
+  // scriverla: contiene separatori di percorso, che cambiano fra Windows e
+  // Linux — e un budget che vale solo sulla macchina di chi lo ha scritto non
+  // vale niente (la CI gira su Linux).
+  const chiaveEditor = Object.keys(loadable).find(
+    (k) =>
+      k.includes("projectId") &&
+      k.includes("editor") &&
+      k.includes("components/editor"),
+  );
+  const inizialiEditor = appManifest.pages?.["/editor/[projectId]/page"];
+  if (!chiaveEditor || !Array.isArray(inizialiEditor)) {
+    // NON si salta in silenzio: se il manifesto cambia forma, questo tetto
+    // smetterebbe di guardare restando verde — cioè il difetto che stiamo
+    // chiudendo, ricreato in versione peggiore.
+    failures.push("peso editor: manifesto non riconosciuto");
+    report.push(
+      "FAIL · peso editor: non trovo la rotta o il caricamento differito nei manifesti",
+    );
+  } else {
+    const differiti = loadable[chiaveEditor].files ?? loadable[chiaveEditor];
+    const file = [...new Set([...inizialiEditor, ...differiti])].filter((f) =>
+      f.endsWith(".js"),
+    );
+    const assenti = file.filter((f) => !existsSync(path.join(root, ".next", f)));
+    if (assenti.length) {
+      // Anche qui: un file che manca si DICE. Sommare quello che resta darebbe
+      // un numero più basso del vero, cioè un tetto che si allarga da solo.
+      failures.push("peso editor: chunk mancanti");
+      report.push(`FAIL · peso editor: ${assenti.length} chunk citati e non trovati`);
+    } else {
+      let rawTot = 0;
+      let gzipTot = 0;
+      for (const f of file) {
+        const bytes = readFileSync(path.join(root, ".next", f));
+        rawTot += bytes.length;
+        gzipTot += gzipSync(bytes).length;
+      }
+      // Misurato il 31/7 sulla build della rel. 75: 1 678 118 B raw e
+      // 504 817 B gzip su 27 file. I tetti stanno **appena sopra**, non
+      // arrotondati per eccesso: 1 690 000 lascia 11 882 B, 510 000 ne lascia
+      // 5 183. Sono margini stretti per scelta — la metà differita è cresciuta
+      // per anni senza che nessuno la guardasse, e un tetto largo sarebbe un
+      // permesso a continuare. Quando servirà spazio si guadagna spostando,
+      // come il 29/7 con Fabric: è la stessa regola dell'altro tetto.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_690_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 510_000, " B");
+    }
+  }
+}
+
 console.log(report.join("\n"));
 if (failures.length) {
   console.error(`\nBudget superati: ${failures.join(", ")}`);

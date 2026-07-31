@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-74";
+const ROADMAP_VERSION = "2026.07.31-75";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-75 — non si vede da fuori, ma decide quanto in fretta
+  // si apre l'editor per chiunque abbia una connessione lenta.
+  "Adesso c'è un tetto automatico su quanto pesa aprire l'editor, e guarda tutto: prima ne controllava un quarto, e la parte più grossa poteva crescere senza che nessuno se ne accorgesse",
   // Release 2026.07.31-74
   "Il verso con cui tiri il rettangolo di selezione decide che cosa prende: trascinando verso destra prendi solo gli elementi che stanno tutti dentro, verso sinistra anche quelli che il rettangolo sfiora appena — e il rettangolo cambia aspetto per dirti quale delle due sta facendo. È la convenzione di AutoCAD",
   // Release 2026.07.31-73 — nessuna funzione nuova: i documenti riallineati ai
@@ -399,9 +402,6 @@ const autonomous = [
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
-  // Trovato il 31/7 costruendo la selezione a rettangolo: il tetto che tiene
-  // leggero l'editor non guarda dove il peso cresce davvero.
-  "Rendere onesto il tetto sul peso dell'editor: oggi non misura la parte in cui il codice dell'editor finisce per davvero, quindi una funzione può appesantirlo senza che nessun controllo se ne accorga",
 ];
 
 const active = [

@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-74). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-75). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -55,6 +55,68 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
 
 ---
 
+## 31 luglio 2026 — RELEASE 2026.07.31-75: il tetto sul peso dell'editor guarda dove il peso cresce
+
+**Marco: «fai anche il tetto sul peso dell'editor».** Era la voce 11, aperta
+poche ore prima dalla release 74.
+
+### Prima una correzione: ieri ho scritto una cosa falsa
+
+Avevo scritto che il budget «conta 46 chunk, e 24 non esistono su disco». **Non
+è vero.** Quel manifesto alterna **id numerico e percorso**: i ventiquattro
+erano id, e il codice li saltava correttamente. Avevo visto dei numeri in un
+elenco e concluso troppo in fretta. Corretto nei tre documenti dove era finito.
+
+**Il difetto vero era uno solo, ed era quello grosso**: il chunk col codice
+dell'editor non era in elenco.
+
+### Quanto pesa davvero aprire l'editor
+
+| | file | raw | gzip |
+|---|---:|---:|---:|
+| Rotta, all'apertura *(quello che il tetto vedeva)* | 11 | 433.187 B | 132.519 B |
+| **Editor, differito** *(nessun tetto)* | 16 | **1.244.931 B** | **372.298 B** |
+| **Totale** | **27** | **1.678.118 B** | **504.817 B** |
+
+Il tetto sorvegliava 416.117 B: **un quarto** del peso vero.
+
+### Il tetto di prima non era sbagliato: era parziale
+
+Distinzione che conta, perché quel numero **va difeso**: misura ciò che arriva
+all'apertura, e il 29/7 Fabric (676 kB) è stato spostato apposta nel differito
+facendolo scendere da 1.391.328 a 395.300 B. Ma **la metà differita non aveva
+nessun tetto**, cioè 1,2 MB liberi di crescere senza un rosso. «Differito» vuol
+dire *dopo*, non *gratis*.
+
+### Come è fatto
+
+L'elenco si **deriva** da due manifesti del build (`app-build-manifest.json` per
+gli iniziali, `react-loadable-manifest.json` per il differito di `next/dynamic`),
+mai scritto a mano: se domani qualcuno sposta altro codice nel differito, il
+tetto se ne accorge da solo.
+
+La chiave del manifesto si **cerca** invece di scriverla, perché contiene
+separatori di percorso — `\` su Windows, `/` in CI. Un budget che vale solo
+sulla macchina di chi l'ha scritto non vale niente.
+
+Tetti a **1.690.000 raw** e **510.000 gzip**: margini stretti per scelta. Quando
+servirà spazio si guadagna **spostando**, come il 29/7 con Fabric.
+
+### Quello che non deve poter succedere: morire in silenzio
+
+Tre casi che altrove sarebbero un `continue` qui sono **rossi dichiarati**:
+manifesto assente, chiave non trovata, chunk citato e non trovato. L'ultimo
+soprattutto — sommare solo i file presenti darebbe un numero più basso del vero,
+cioè un tetto che **si allarga da solo**.
+
+### Le quattro volte che l'ho visto fallire
+
+Rotto il manifesto → rosso. Tolta la chiave → rosso. Aggiunto un chunk
+inesistente → rosso. Abbassato il tetto → rosso. **Tutte e quattro dicono
+perché.** E gira in CI: `npm run check` termina con `build && test:budgets`.
+
+---
+
 ## 31 luglio 2026 — RELEASE 2026.07.31-74: la selezione a rettangolo come nei CAD
 
 **Marco: «fai la selezione a rettangolo CAD».** Chiesta la mattina, messa in
@@ -102,9 +164,12 @@ per «funziona» una volta.
 
 Il codice nuovo pesa **1.537 B raw / 893 B gzip**, e il budget delle prestazioni
 è rimasto **identico al byte**. Non perché sia gratis: perché **non lo misura**.
-Somma 46 chunk presi dal manifesto della rotta, **24 dei quali non esistono su
-disco** e vengono saltati in silenzio, e il chunk che contiene davvero il codice
-dell'editor (**373 kB**) non è fra quelli contati.
+Somma i chunk presi dal manifesto della rotta, e il chunk che contiene davvero
+il codice dell'editor (**373 kB**) non è fra quelli contati.
+
+> 🔧 **Correzione del 31/7 (rel. 75).** Qui avevo scritto anche che «24 dei 46
+> chunk non esistono su disco». **Era falso**: il manifesto alterna id numerico
+> e percorso, quindi erano id. Il difetto vero era uno solo.
 
 È lo stesso difetto della release 73 su un altro gate — *un controllo vede solo
 dove lo si punta*. **Messo in coda** (voce 11) invece di essere sistemato di

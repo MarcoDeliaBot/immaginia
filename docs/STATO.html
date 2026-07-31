@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-74</title>
+  <title>Immaginia · Stato 2026.07.31-75</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,23 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-74 · aggiornata 31 luglio 2026</p>
-    <h1>La selezione a rettangolo come nei CAD</h1>
+    <p class="meta">ROADMAP 2026.07.31-75 · aggiornata 31 luglio 2026</p>
+    <h1>Il tetto sul peso dell&apos;editor guarda dove il peso cresce</h1>
     <p class="lead"><b>Nessuna funzione nuova: una rilettura integrale del repository, con la verifica prima di toccare qualsiasi documento.</b> Il prodotto sta bene &mdash; typecheck e lint puliti, <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b>, resilienza <b>41/41</b>, budget verdi, <b>12 suite su 12</b> in browser e audit SEO senza problemi su 37 pagine. A stare male erano <b>i documenti</b>: la coda non era dove il file dichiarava che fosse, questa pagina prometteva come da fare una cosa consegnata <b>nove release fa</b>, e tre lavori scritti il 30/7 non erano entrati in <b>nessun</b> elenco. E i controlli automatici erano verdi per tutto il tempo, perch&eacute; guardavano se la <b>funzione</b> fosse arrivata &mdash; mai se la <b>coda</b> avesse smesso di prometterla.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; la selezione a rettangolo con la convenzione CAD</h2>
+  <h2>Ultima consegna &mdash; il tetto sul peso dell&apos;editor</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">75 &middot; CORREZIONE</span><h3>Ieri avevo scritto una cosa falsa</h3><p>Avevo scritto che il budget «conta 46 chunk, e 24 non esistono su disco». <b>Non &egrave; vero</b>: quel manifesto alterna <b>id numerico e percorso</b>, quindi i ventiquattro erano id, non file perduti, e il codice li saltava correttamente. Avevo visto dei numeri in un elenco e concluso troppo in fretta. Corretta dove era finita. <b>Il difetto vero era uno solo</b>, ed &egrave; quello qui accanto.</p></article>
+    <article class="card warn"><span class="tag warn">75 &middot; IL PESO VERO</span><h3>Il tetto vedeva un quarto</h3><p>Aprire l&apos;editor scarica <b>1.678.118 B</b> (504.817 gzip) su 27 file. Il tetto ne sorvegliava <b>416.117</b>: gli altri <b>1.244.931 B</b> &mdash; il caricamento differito, dove sta il codice dell&apos;editor e Fabric &mdash; <b>non avevano nessun tetto</b>. Un peso che nessuno misura &egrave; un peso che cresce.</p></article>
+    <article class="card key"><span class="tag key">75 &middot; NON ERA SBAGLIATO</span><h3>Era parziale, e la differenza conta</h3><p>Il tetto di prima misura ci&ograve; che arriva <b>all&apos;apertura</b>, e quel numero <b>va difeso</b>: il 29/7 Fabric (676 kB, met&agrave; del pacchetto) &egrave; stato spostato apposta nel differito, facendolo scendere da 1.391.328 a 395.300 B. Ma <b>&#171;differito&#187; vuol dire dopo, non gratis</b>: chi apre l&apos;editor lo scarica comunque, e su una connessione lenta lo aspetta.</p></article>
+    <article class="card ok"><span class="tag ok">75 &middot; SI DERIVA</span><h3>L&apos;elenco non si scrive a mano</h3><p>Da due manifesti generati dal build: quello della rotta per i chunk iniziali, quello di <code>next/dynamic</code> per il differito. Se domani qualcuno sposta altro codice nel differito, <b>il tetto se ne accorge da solo</b>. Un elenco scritto a mano no &mdash; ed &egrave; il difetto che questo lavoro esiste per non ripetere.</p></article>
+    <article class="card key"><span class="tag key">75 &middot; MARGINI STRETTI</span><h3>1.690.000 e 510.000</h3><p>Undicimila byte di margine sul raw, cinquemila sul gzip. <b>Stretti per scelta</b>: la met&agrave; differita &egrave; cresciuta senza che nessuno la guardasse, e un tetto largo sarebbe il permesso a continuare. Quando servir&agrave; spazio si guadagna <b>spostando</b>, come il 29/7 con Fabric.</p></article>
+    <article class="card ok"><span class="tag ok">75 &middot; NON PU&Ograve; MORIRE ZITTO</span><h3>Tre casi che altrove sarebbero un salto</h3><p>Manifesto assente, chiave non trovata, chunk citato e non trovato: tutti e tre <b>rossi dichiarati</b>. L&apos;ultimo soprattutto &mdash; sommare solo i file presenti darebbe un numero pi&ugrave; basso del vero, cio&egrave; <b>un tetto che si allarga da solo</b>. Un gate che smette di guardare restando verde &egrave; peggio di un gate che non c&apos;&egrave;.</p></article>
+    <article class="card ok"><span class="tag ok">75 &middot; VISTO FALLIRE</span><h3>Quattro volte, e ogni volta dice perch&eacute;</h3><p>Tolto il manifesto, tolta la chiave, aggiunto un chunk inventato, abbassato il tetto: <b>rosso tutte e quattro</b>, con la riga che nomina la causa. Un tetto mai visto diventare rosso non si sa se guarda. E <b>gira in CI</b>: <code>npm run check</code> termina con build e budget.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; la selezione a rettangolo con la convenzione CAD</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">74 &middot; DA DOVE SI PARTIVA</span><h3>C&apos;era una regola sola, e non si poteva scegliere</h3><p>Il canvas nasceva senza <code>selectionFullyContained</code>, quindi valeva il predefinito di Fabric: <b>intersezione</b>. Il rettangolo prendeva tutto quello che sfiorava, in tutte e due le direzioni. Chi voleva un gruppo <b>senza</b> lo sfondo che ci stava sotto non poteva averlo. La convenzione CAD non aggiunge una modalit&agrave;: <b>rende raggiungibile quella che mancava</b>.</p></article>
     <article class="card ok"><span class="tag ok">74 &middot; LA REGOLA</span><h3>Il verso decide</h3><p>Da <b>sinistra a destra</b> («finestra») prende solo ci&ograve; che &egrave; <b>interamente dentro</b>. Da <b>destra a sinistra</b> («intersezione») prende <b>tutto ci&ograve; che tocca</b>, anche solo sfiorato. &Egrave; l&apos;unico modo di avere due regole <b>senza aggiungere n&eacute; un tasto n&eacute; un menu</b>: il verso &egrave; un&apos;informazione che chi trascina sta gi&agrave; producendo.</p></article>
@@ -481,7 +492,6 @@
       <li><b>Voto e moderazione della roadmap</b>, ciclo ticket&rarr;rilascio. Le colonne ci sono; accanto, nel codice, c&apos;&egrave; scritto &#171;regole di voto: da definire&#187;.</li>
       <li><b>SDK plugin interno</b> (permessi e sandbox) e <b>workflow n8n esportabili</b>. n8n &egrave; nostro e vivo; nel repository &egrave; solo una parola.</li>
       <li><b>Adapter distribuito del rate-limit</b>: pronta &egrave; la <b>giuntura</b> (<code>setRateLimitStore</code>), l&apos;adapter va scritto &mdash; e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
-      <li><b>Il budget delle prestazioni non misura dove cresce il peso</b> <i>(trovato il 31/7 costruendo la selezione CAD)</i>. Il tetto sul peso dell&apos;editor somma <b>46 chunk</b> presi dal manifesto della rotta, e <b>24 di quei 46 non esistono su disco</b>: li salta in silenzio. Il chunk che contiene davvero il codice dell&apos;editor &mdash; <b>373 kB</b> &mdash; non &egrave; fra quelli contati, e infatti aggiungendo una funzione nuova il numero &egrave; rimasto <b>identico al byte</b>. Il confine: allargare la copertura pu&ograve; far diventare rosso un tetto oggi verde, quindi la misura va fatta <b>prima</b> di scegliere il numero.</li>
     </ol>
   </div>
 

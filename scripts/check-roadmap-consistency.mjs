@@ -2268,10 +2268,6 @@ const CODA_CANONICA = [
   { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
-  // Trovato il 31/7 costruendo la selezione CAD: il budget delle prestazioni
-  // NON misura il chunk dove finisce il codice dell'editor. Entra in coda
-  // perche' un tetto che non guarda dove cresce il peso non e' un tetto.
-  { nome: "budget cieco", stato: "budget delle prestazioni non misura", pubblica: "il tetto sul peso dell'editor" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2308,6 +2304,7 @@ const CHIUSE = [
   { nome: "velocita' delle clip (rel. 63)", frase: "clip a velocita' variabile da fare" },
   { nome: "export GIF (rel. 55)", frase: "Export animato in GIF" },
   { nome: "selezione CAD (rel. 74)", frase: "convenzione dei CAD" },
+  { nome: "tetto sul peso dell'editor (rel. 75)", frase: "tetto sul peso dell'editor" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2343,6 +2340,50 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 75 (31/7) — il tetto sul peso dell'editor ───────────────────────
+// L'ELENCO SI DERIVA DAI MANIFESTI, mai a mano: e' l'unica ragione per cui il
+// tetto seguira' il codice quando qualcuno spostera' altre cose nel differito.
+const budget = read("scripts/check-quality-budgets.mjs");
+check(
+  budget.includes("react-loadable-manifest.json") &&
+    budget.includes("app-build-manifest.json") &&
+    /Peso totale per aprire l'editor \(raw\)/.test(budget),
+  "il tetto sul peso dell'editor esiste e si deriva dai due manifesti",
+);
+// NON PUO' MORIRE IN SILENZIO. I tre casi che altrove sarebbero un `continue`
+// devono restare rossi dichiarati: un gate che smette di guardare restando
+// verde e' peggio di un gate che non c'e'. Il terzo e' il piu' insidioso —
+// sommare solo i file presenti darebbe un tetto che si allarga da solo.
+check(
+  budget.includes("peso editor: manifesto non riconosciuto") &&
+    budget.includes("peso editor: chunk mancanti") &&
+    budget.includes("manifesti peso editor"),
+  "il tetto sul peso fallisce a voce alta invece di saltare in silenzio",
+);
+// LA CHIAVE SI CERCA, non si scrive: contiene separatori di percorso, che su
+// Windows sono `\` e in CI sono `/`.
+check(
+  /Object\.keys\(loadable\)\.find\(/.test(budget),
+  "la chiave del caricamento differito si cerca, quindi vale anche in CI",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-75") &&
+    changelog.includes("2026.07.31-75") &&
+    continua.includes("2026.07.31-75") &&
+    publicPage.includes("un tetto automatico su quanto pesa aprire l'editor"),
+  "la release 75 e' registrata ovunque, roadmap pubblica compresa",
+);
+// LA CORREZIONE RESTA SCRITTA. Nella rel. 74 avevo dichiarato che «24 dei 46
+// chunk non esistono su disco»: era falso (erano id numerici). Una correzione
+// che sparisce e' una bugia che si dimentica, quindi il gate pretende che resti
+// visibile dove l'errore era finito.
+check(
+  roadmap.includes("Correzione del 31/7 (rel. 75)") &&
+    continua.includes("Correzione del 31/7 (rel. 75)") &&
+    stato.includes("Ieri avevo scritto una cosa falsa"),
+  "la correzione dell'errore della rel. 74 resta scritta dov'era finito",
 );
 
 // ── Release 74 (31/7) — la selezione a rettangolo con la convenzione CAD ────

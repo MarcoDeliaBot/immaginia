@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -67,7 +67,8 @@
 | 8 | **Voto e moderazione della roadmap**, ciclo ticket→rilascio | `tickets` ha già `roadmapPublic` e `roadmapStatus`; accanto, nel codice, c'è scritto «regole di voto/moderazione: da definire». Definirle è il lavoro |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
-| 11 | **Il budget delle prestazioni non misura dove cresce il peso** — *trovato il 31/7 costruendo la selezione CAD* | Il tetto sul peso dell'editor conta **46 chunk** presi dal manifesto della rotta, e **24 di quei 46 non esistono nemmeno su disco** (li salta in silenzio). Il chunk che contiene davvero il codice dell'editor — 373 kB — **non è fra quelli contati**: aggiungendo la selezione CAD il numero è rimasto identico al byte. Il confine: alzare la copertura può far diventare rosso un tetto che oggi è verde, quindi la misura va fatta **prima** di decidere il numero |
+*(La voce 11 — il tetto sul peso dell'editor — è stata **chiusa dalla release
+75**, il 31/7. La sua sezione è più sotto.)*
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -210,6 +211,95 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
+## ✅ RELEASE 2026.07.31-75 — il tetto sul peso dell'editor guarda dove il peso cresce
+
+**Marco: «fai anche il tetto sul peso dell'editor».** Era la voce 11, aperta
+poche ore prima dalla release 74.
+
+### 🔧 Prima una correzione: una cosa che ho scritto ieri era falsa
+
+Nella release 74 ho scritto che il budget «conta 46 chunk, e **24 di quei 46 non
+esistono nemmeno su disco**». **Non è vero, e la correzione va detta prima di
+tutto il resto**, perché è finita in tre documenti e in un commit.
+
+Quel manifesto alterna **id numerico e percorso** (`[4909, "static/chunks/4909-….js", …]`).
+I ventiquattro «mancanti» erano **gli id**, non file perduti: il codice li
+saltava correttamente. Avevo visto un elenco con dei numeri dentro e concluso
+troppo in fretta.
+
+**Il difetto vero era uno solo, ed era quello grosso**: il chunk che contiene il
+codice dell'editor non era in elenco.
+
+### Quanto pesa davvero aprire l'editor
+
+Misurato sui manifesti del build, non a occhio:
+
+| | file | raw | gzip |
+|---|---:|---:|---:|
+| Rotta, all'apertura *(quello che il tetto vedeva)* | 11 | 433.187 B | 132.519 B |
+| **Editor, caricamento differito** *(nessun tetto)* | 16 | **1.244.931 B** | **372.298 B** |
+| **Totale per vedere l'editor** | **27** | **1.678.118 B** | **504.817 B** |
+
+Il tetto sorvegliava **416.117 B**: circa **un quarto** del peso vero.
+
+### Il tetto di prima non era sbagliato: era parziale
+
+E questa distinzione conta, perché quel numero **va difeso**. Misura ciò che
+arriva **all'apertura**, e il 29/7 Fabric — 676 kB, metà del pacchetto — è stato
+spostato apposta a caricamento differito, facendolo scendere da 1.391.328 a
+395.300 B. Quel tetto è la ricompensa di quella scelta.
+
+Il problema è che **la metà differita non aveva nessun tetto**. Un peso che
+nessuno misura è un peso che cresce: 1,2 MB liberi di gonfiarsi senza che un
+solo controllo diventasse rosso. **«Differito» vuol dire *dopo*, non *gratis***:
+chi apre l'editor lo scarica comunque, e su una connessione lenta lo aspetta.
+
+### L'elenco si deriva, non si scrive
+
+Da due manifesti generati dal build:
+- `app-build-manifest.json` → i chunk **iniziali** della rotta;
+- `react-loadable-manifest.json` → i chunk che l'import dinamico dell'Editor si
+  porta dietro (è il manifesto di `next/dynamic`).
+
+Se domani qualcuno spostasse altro codice nel differito, **questo tetto se ne
+accorge da solo**. Un elenco scritto a mano no — ed è esattamente il difetto che
+questo blocco esiste per non ripetere.
+
+La chiave del manifesto si **cerca** invece di scriverla, perché contiene
+separatori di percorso: su Windows sono `\`, in CI sono `/`. Un budget che vale
+solo sulla macchina di chi l'ha scritto non vale niente.
+
+### I numeri, e perché sono stretti
+
+**1.690.000 B raw** (11.882 di margine) e **510.000 B gzip** (5.183). Sono
+margini stretti **per scelta**: la metà differita è cresciuta senza che nessuno
+la guardasse, e un tetto largo sarebbe il permesso a continuare. Quando servirà
+spazio si guadagna **spostando**, come il 29/7 con Fabric — è la stessa regola
+dell'altro tetto.
+
+### Quello che non deve poter succedere: morire in silenzio
+
+Un gate che smette di guardare **restando verde** è peggio di un gate che non
+c'è. Quindi tre casi che altrove sarebbero un `continue` qui sono **rossi
+dichiarati**: manifesto assente, chiave non trovata, chunk citato e non trovato.
+L'ultimo in particolare — sommare solo i file presenti darebbe un numero più
+basso del vero, cioè un tetto che **si allarga da solo**.
+
+### Le prove, cioè le quattro volte che l'ho visto fallire
+
+Un tetto mai visto diventare rosso non si sa se guarda. Tutte e quattro
+diventano rosse **e dicono perché**:
+
+| Cosa ho rotto | Cosa ha detto |
+|---|---|
+| tolto il manifesto | `peso editor: eseguire npm run build prima del budget` |
+| tolta la chiave dell'Editor | `peso editor: non trovo la rotta o il caricamento differito` |
+| aggiunto un chunk inesistente | `peso editor: 1 chunk citati e non trovati` |
+| abbassato il tetto a 1.000.000 | `Peso totale per aprire l'editor (raw): 1678118 / 1000000` |
+
+**E gira in CI**: `npm run check` termina con `build && test:budgets`, quindi il
+tetto nuovo è dentro il controllo che protegge ogni ramo.
+
 ## ✅ RELEASE 2026.07.31-74 — la selezione a rettangolo come nei CAD
 
 **Marco: «fai la selezione a rettangolo CAD».** Chiesta la mattina, in coda con
@@ -296,13 +386,18 @@ Il codice nuovo pesa **1.537 B raw / 893 B gzip** minificato. Il budget delle
 prestazioni è rimasto **identico al byte** — e non perché il codice sia
 gratuito: perché **non lo misura**.
 
-Il budget somma 46 chunk presi dal manifesto della rotta; **24 di quei 46 non
-esistono su disco** e vengono saltati in silenzio, e il chunk che contiene
+Il budget somma i chunk presi dal manifesto della rotta, e il chunk che contiene
 davvero il codice dell'editor (**373 kB**) non è fra quelli contati. È lo stesso
 difetto della release 73, su un altro gate: *un controllo vede solo dove lo si
 punta*. **Messo in coda** (voce 11) invece di essere sistemato di corsa, perché
 allargare la copertura può far diventare rosso un tetto oggi verde — e quel
 numero va scelto dopo aver misurato, non durante una consegna.
+
+> 🔧 **Correzione del 31/7 (rel. 75).** Qui avevo scritto anche che «24 dei 46
+> chunk contati non esistono su disco». **Era falso**: quel manifesto alterna
+> **id numerico e percorso**, quindi i ventiquattro erano id, non file perduti,
+> e il codice li saltava correttamente. Il difetto vero era uno solo — quello
+> qui sopra — ed è stato chiuso dalla release 75.
 
 ## ✅ RELEASE 2026.07.31-73 — la coda torna in cima, e smette di promettere il fatto
 

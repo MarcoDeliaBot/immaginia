@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-75",
+    date: "2026-07-31",
+    title: "Un tetto su quanto pesa aprire l'editor",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Adesso un controllo automatico misura quanto pesa aprire l'editor e impedisce che cresca in silenzio. Prima ne guardava un quarto: la parte piu' grossa — quella che arriva subito dopo l'apertura — poteva gonfiarsi senza che nessuno se ne accorgesse. Non si vede da fuori, ma decide quanto in fretta si apre l'editor su una connessione lenta.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-74",
     date: "2026-07-31",
     title: "La selezione a rettangolo come nei programmi di disegno tecnico",
