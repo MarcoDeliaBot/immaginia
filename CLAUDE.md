@@ -68,7 +68,9 @@ Environment Variables**, non su GitHub.
   bloccanti in `scripts/check-quality-budgets.mjs`): forme dell'editor →
   `features/editor/utils/editor-shape-factories.ts`; export → `editor-exporters.ts`;
   import SVG/PSD → `editor-layer-importers.ts`; grafo social (blocchi, cuori,
-  hashtag, amicizie, notifiche) → `lib/server/social-graph.ts`; righe SQL raw →
+  hashtag, amicizie, notifiche) → `lib/server/social-graph.ts`; bozze di risposta
+  ai ticket → `lib/server/ticket-bozze.ts`, letture dei ticket per il pannello →
+  `lib/server/admin-ticket-letture.ts`; righe SQL raw →
   `lib/server/sql-rows.ts` (`rowsOf`); tipi/grafici/lista del pannello Admin →
   `app/admin/admin-types.ts`, `admin-charts.tsx`, `admin-project-list.tsx`.
 - **i18n (32 lingue)**: file in `src/lib/i18n/`; **`en.ts` è la fonte**

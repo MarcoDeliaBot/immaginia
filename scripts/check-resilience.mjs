@@ -45,6 +45,8 @@ const INTENTIONAL_PROPAGATORS = {
     "è la rotta /explore a decidere che cosa significa una galleria vuota, e la avvolge in try/catch",
   "src/lib/server/social-integrity.ts":
     "un antiduplicato che fallisce non deve far passare il commento: la rotta intercetta e risponde 503",
+  "src/lib/server/admin-ticket-letture.ts":
+    "un elenco vuoto e un elenco irraggiungibile non sono la stessa cosa: decide la rotta admin, che le avvolge entrambe in try/catch",
 };
 
 // Commenti e stringhe possono nominare db.execute senza chiamarlo davvero:
@@ -89,6 +91,17 @@ check(
   insideTry(socialRoute, "isDuplicateRecentComment({"),
   "la rotta dei commenti avvolge il controllo antiduplicato in un try",
 );
+
+// Le letture dei ticket propagano di proposito: qui si verifica che chi le
+// chiama le avvolga davvero, altrimenti il permesso di propagare diventa un
+// 500 in faccia a chi apre il pannello.
+const adminRoute = read("src/app/api/[[...route]]/admin.ts");
+for (const call of ["contaTicket()", "elencoTicket()"]) {
+  check(
+    insideTry(adminRoute, call),
+    `la rotta admin avvolge ${call} in un try`,
+  );
+}
 
 // ── 3. I moduli nuovi mantengono la promessa del valore neutro ───────────────
 const abuseQueue = read("src/lib/server/abuse-queue.ts");

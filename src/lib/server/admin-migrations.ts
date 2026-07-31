@@ -66,6 +66,7 @@ export const MIGRATED_TABLES = [
   "premi",
   "bacheche.allegati",
   "spazio",
+  "ticket_message.bozza",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -741,6 +742,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v31();
   await v32();
   await v33();
+  await v34();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1016,5 +1018,36 @@ const v33 = async () => {
   `);
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "user_file_user_idx" ON "user_file" ("userId")
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v34 - LE BOZZE DI RISPOSTA AI TICKET (31/7, voce 19 - decisione di Marco:
+// «prepara, io confermo»).
+//
+// -- PERCHE' DUE COLONNE E NON UNA TABELLA NUOVA --
+// Una bozza E' un messaggio: stesso ticket, stesso testo, stesso ordine
+// cronologico. Metterla in una tabella a parte vorrebbe dire riunire due
+// elenchi a ogni lettura e tenerli allineati per sempre - e il giorno in cui
+// una bozza viene approvata, spostarla. Una colonna dice la stessa cosa senza
+// nessuna di queste conseguenze.
+//
+// -- IL VALORE DI RIPOSO E' `false`, E NON E' UN DETTAGLIO --
+// I messaggi che esistono gia' sono risposte VERE, gia' lette dalle persone.
+// Se la colonna nascesse `true` sparirebbero tutti dai thread in un colpo. Il
+// default sicuro e' quello che lascia il passato dov'e'.
+//
+// `bozzaDi` dice CHI l'ha scritta (es. "mcp:<id del token>"): una risposta
+// preparata da un'automazione e approvata da una persona deve restare
+// distinguibile da una scritta a mano, o fra sei mesi non si sa piu' chi ha
+// detto cosa a un cliente.
+// ─────────────────────────────────────────────────────────────────────────────
+const v34 = async () => {
+  await db.execute(sql`
+    ALTER TABLE "ticket_message"
+    ADD COLUMN IF NOT EXISTS "bozza" boolean NOT NULL DEFAULT false
+  `);
+  await db.execute(sql`
+    ALTER TABLE "ticket_message" ADD COLUMN IF NOT EXISTS "bozzaDi" text
   `);
 };

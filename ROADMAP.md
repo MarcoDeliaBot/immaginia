@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-82`, **icone, adesivi, cornici e grafici — e un difetto spedito ieri sera**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -75,10 +75,8 @@
 | 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
 | 17 | **Briciole di pane su tutte le pagine, non su due** — *trovata il 31/7 negli screenshot di Search Console* | Search Console conta **3-4 elementi validi**, e il motivo è che `BreadcrumbList` esiste **solo** su `/modelli/[slug]` e `/modelli/[slug]/[template]`: le altre **35** URL della sitemap non ne hanno nessuna. Non è un difetto — non è mai stata scritta. Il confine: la scala di briciole deve rispecchiare la **navigazione vera**, non inventare livelli che nel sito non esistono, o Google la segnala come non valida |
 | 18 | **MCP: il QR, e i grafici a torta e a linea** | Chiusi dalla rel. 82: icone, adesivi, cornici e **grafici a barre**. Restano due cose, e la prima ha una **ragione misurata**: `qr-code-styling` non parte fuori dal browser (`window is not defined`), quindi il QR vuole o un DOM finto — una dipendenza pesante per un elemento solo — oppure un codificatore scritto da noi, come fu per la GIF. Torta e linea vogliono archi e polilinee, cioè un'altra geometria |
-| 19 | **MCP: rispondere ai ticket — prepara, Marco conferma** — *chiesta da Marco il 31/7* | Deciso da lui: l'assistente **scrive la bozza**, non la manda. Il confine: la bozza dev'essere visibilmente una bozza fino al clic, e chi la approva dev'essere registrato — un messaggio partito a nome nostro non si richiama |
 | 20 | **MCP: moderare i contenuti — prepara, Marco conferma** — *chiesta da Marco il 31/7* | Stessa forma dei ticket: l'assistente **propone**, l'azione parte dopo. Si appoggia alla voce 2 (azioni di moderazione vere), che va fatta prima: senza, non c'è niente da proporre |
 | 21 | **MCP: leggere gli utenti, modificarne i dati, mandare avvisi** — *chiesta da Marco il 31/7* | Tre cose di rischio molto diverso, e **solo la prima è innocua**. Leggere: ambito nuovo, sola lettura, niente email in chiaro. Modificare piano/ruolo/quota e mandare avvisi: **stessa regola dei ticket** — si preparano, li conferma Marco. Un avviso è una mail a persone vere: parte una volta sola |
-| 22 | **ChatGPT che scrive codice: una PR, non un push** — *deciso da Marco il 31/7* | **Fuori dal token Immaginia, di proposito**: un PAT che scrive nel repository è un PAT che, se esce, manda in produzione qualunque cosa. Si passa da un token GitHub a permessi ristretti che apre **solo pull request**; su `main` non si scrive, e la CI resta il cancello. Da documentare in `docs/CONDIVIDERE-CON-CHATGPT.md` |
 
 *(La voce che era la 18 — la matitina di «Da spuntare» — e' stata **chiusa dalla
 release 78**, il 31/7.)*
@@ -226,6 +224,100 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+## ✅ RELEASE 2026.07.31-83 — le bozze ai ticket, e il codice che passa da una PR
+
+**Voci 19 e 22**, tutte e due decise da Marco: *«prepara, io confermo»* per i
+ticket, *«una PR, tu approvi»* per il codice.
+
+### Voce 19 · Non esiste un modo di mandare, ed è il punto
+
+Ci sono due ambiti nuovi — `tickets:read` e `tickets:draft` — e **non ce n'è un
+terzo**. Non esiste una rotta che invia, non esiste uno strumento che invia, non
+esiste un permesso che invia. **Un permesso che non c'è è l'unico che non si può
+usare per sbaglio**, e un messaggio partito a nome nostro non si richiama.
+
+### Il confine sta sulla LETTURA, non sulla scrittura
+
+Le bozze si filtrano nella rotta che legge **il cliente**, non fidandosi di chi
+scrive: una riga che nascesse per sbaglio con `bozza = false` sarebbe già
+partita. Nel pannello di chi approva, invece, **si vedono** — una bozza
+invisibile anche lì sarebbe una risposta preparata e persa, cioè peggio del non
+averla.
+
+### La porta per approvare, che è quello che rende vera la decisione
+
+Senza, la bozza si scriverebbe e resterebbe lì per sempre: **una funzione senza
+porta**, difetto che questo progetto ha già pagato tre volte. Nel thread admin
+la bozza è gialla, tratteggiata, con **«NON inviata»** in cima e due pulsanti.
+
+Non somiglia a una risposta **di proposito**: chi scorre di fretta deve
+capirlo senza leggere, o concluderà di aver già risposto.
+
+### Approvare toglie il flag, non copia il testo
+
+Copiandola in una riga nuova si perderebbe `bozzaDi`, e fra sei mesi non si
+saprebbe più che quella risposta l'aveva preparata un'automazione. **La data
+invece si aggiorna**: nel thread del cliente il messaggio deve comparire quando
+è *partito*, non quando un'assistente l'aveva scritto — altrimenti spunta in
+mezzo a una conversazione vecchia e sembra sempre stato lì.
+
+### Due dettagli che sembrano piccoli
+
+**Il default della colonna è `false`.** Se nascesse `true`, ogni risposta già
+letta dai clienti sparirebbe dai thread in un colpo solo.
+
+**L'elenco dei ticket non porta fuori le email.** Per preparare una risposta non
+serve l'indirizzo, e un indirizzo che esce di lì è uscito per sempre.
+
+### La rotta era esattamente al tetto, e la funzione ha pagato il suo posto
+
+`admin.ts` stava a **1190 righe su 1190**: qualunque rotta nuova lo sfondava, e
+infatti l'ha sfondato (1246). Come alla release 67, la risposta non è alzare il
+limite — *un budget che si alza non è un budget* — ma spostare. Sono nati due
+moduli: `lib/server/ticket-bozze.ts` (cosa succede a una bozza, `decidiBozza`
+compreso) e `lib/server/admin-ticket-letture.ts` (il contatore e l'elenco). La
+rotta è tornata a **1180** ed è di nuovo solo controllo d'accesso.
+
+Non è cosmesi: il difetto vero che questo evita è avere **due posti** che
+decidono cosa succede a una bozza, di cui uno aggiornato e uno no. Un controllo
+nuovo lo impedisce — la prova pretende che `admin.ts` chiami `decidiBozza` e che
+non contenga più nessuna SQL sulle bozze.
+
+Le due letture **propagano l'errore di proposito**, ed è dichiarato nell'elenco
+di `check-resilience.mjs`: un elenco vuoto e un elenco irraggiungibile non sono
+la stessa cosa, e a deciderlo è la rotta. Il permesso di propagare non è gratis:
+due controlli nuovi verificano che chi le chiama le avvolga davvero in un `try`.
+
+### Voce 22 · Il codice passa da GitHub, non dal nostro token
+
+Documentato in `docs/CONDIVIDERE-CON-CHATGPT.md`. Il token MCP **non tocca il
+repository, e non deve**: un permesso che scrive nel codice è un permesso che,
+se esce, **manda in produzione qualunque cosa** — e un token dentro una chat
+esce più facilmente di uno in un file di configurazione. Sono due domini di
+fiducia diversi, e tenerli separati vuol dire che la fuga di uno non è la fuga
+dell'altro.
+
+Il token GitHub è a permessi ristretti: `Contents` e `Pull requests`, e
+soprattutto **`Workflows: nessuno`** — senza quel permesso ChatGPT **non può
+disattivare i controlli** che dovrebbero bocciare il suo codice.
+
+**🔑 Una riga resta a Marco**: attivare la protezione di `main` su GitHub.
+Finché non c'è, «su main non si scrive» è una convenzione — e le convenzioni si
+dimenticano.
+
+### Prove
+
+**16 unitarie** sul confine, non sulla funzione: il thread del cliente filtra in
+SQL, il pannello admin invece mostra, la migrazione nasce `false` ed è
+idempotente, approvare aggiorna la data, e — la più importante — **non esiste
+una rotta che invia**, verificato al contrario. Se un giorno qualcuno
+aggiungesse `POST /tickets/:id/invia`, quella riga diventa rossa.
+
+**MCP end-to-end 33/33**, incluso il controllo che **nessuno strumento** abbia
+un nome che parli di inviare, e che la risposta della bozza dica a chiare
+lettere che non è partita: un assistente che legge `ok` può concludere di aver
+risposto, e dirlo a chi lo usa.
 
 ## ✅ RELEASE 2026.07.31-82 — icone, adesivi, cornici e grafici · e un difetto spedito ieri sera
 

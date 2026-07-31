@@ -19,7 +19,7 @@ import {
 } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { ensureMcpTables } from "@/db/ensure-product-tables";
+import { ensureMcpTables, ensureSupportTables } from "@/db/ensure-product-tables";
 import { apiTokens, projectCommandQueue, projects } from "@/db/schema";
 import { editorCommandBatchSchema } from "@/features/editor/utils/editor-command-schema";
 import {
@@ -36,7 +36,9 @@ import {
   decodificaAsset,
   progettoCompletoSchema,
 } from "@/features/mcp/progetto-completo";
+import { risolviIcona } from "@/features/mcp/icone-mcp";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
+import { rowsOf } from "@/lib/server/sql-rows";
 
 const idSchema = z.string().min(1).max(128);
 const clientIdSchema = z
@@ -47,7 +49,12 @@ const clientIdSchema = z
 
 const bearerError = async (
   c: any,
-  scope: "projects:read" | "projects:write" | "commands:write",
+  scope:
+    | "projects:read"
+    | "projects:write"
+    | "commands:write"
+    | "tickets:read"
+    | "tickets:draft",
 ) => {
   const auth = await authenticateApiToken(c.req.raw.headers, scope);
   if (auth.ok) return auth.identity;
@@ -362,7 +369,7 @@ const app = new Hono()
       // e due pagine con lo stesso id si confondono nella striscia dell'editor.
       const quantePagine = spec.pagine?.length ?? 1;
       const idPagine = Array.from({ length: quantePagine }, () => crypto.randomUUID());
-      const compilato = compilaProgetto(spec, caricati, idPagine);
+      const compilato = compilaProgetto(spec, caricati, idPagine, risolviIcona);
       const adesso = new Date();
       const [creato] = await db
         .insert(projects)
@@ -399,6 +406,110 @@ const app = new Hono()
           // La miniatura non si puo' generare qui: disegnare vuole un canvas.
           // Si dice, invece di lasciar credere che manchi per un difetto.
           miniatura: "assente: si genera alla prima apertura del progetto",
+        },
+      });
+    },
+  )
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // I TICKET: LEGGERE, E PREPARARE UNA BOZZA (31/7, voce 19)
+  // ═══════════════════════════════════════════════════════════════════════════
+  //
+  // Marco ha scelto **«prepara, io confermo»**. Quindi qui ci sono due rotte e
+  // NON ce n'e' una terza: non esiste un modo, per un assistente, di mandare
+  // una risposta a una persona. Un permesso che non c'e' e' l'unico che non si
+  // puo' usare per sbaglio.
+  //
+  // ── LE CONVERSAZIONI NON ESCONO INTERE ──
+  // Si mandano soggetto, stato e messaggi, ma **non l'email di chi scrive**:
+  // per preparare una risposta non serve, e un indirizzo che esce da qui e'
+  // uscito per sempre. Solo i ticket APERTI: quelli chiusi non hanno bisogno di
+  // una bozza, e limitarli e' anche un tetto naturale.
+  .get("/tickets", async (c) => {
+    const identity = await bearerError(c, "tickets:read");
+    if (identity instanceof Response) return identity;
+    await ensureSupportTables();
+    const righe = await db.execute(sql`
+      SELECT t."id", t."subject", t."category", t."status", t."priority",
+             t."updatedAt"
+      FROM "ticket" t
+      WHERE t."status" <> 'chiuso'
+      ORDER BY t."updatedAt" DESC
+      LIMIT 50
+    `);
+    return c.json({ data: rowsOf(righe) });
+  })
+  .get(
+    "/tickets/:id",
+    zValidator("param", z.object({ id: idSchema })),
+    async (c) => {
+      const identity = await bearerError(c, "tickets:read");
+      if (identity instanceof Response) return identity;
+      await ensureSupportTables();
+      const { id } = c.req.valid("param");
+      const testa = rowsOf(
+        await db.execute(sql`
+          SELECT "id", "subject", "category", "status", "priority"
+          FROM "ticket" WHERE "id" = ${id} LIMIT 1
+        `),
+      );
+      if (!testa.length) return c.json({ error: "not-found" }, 404);
+      const messaggi = rowsOf(
+        await db.execute(sql`
+          SELECT "id", "fromAdmin", "text", "createdAt",
+                 COALESCE("bozza", false) AS "bozza"
+          FROM "ticket_message"
+          WHERE "ticketId" = ${id}
+          ORDER BY "createdAt" ASC
+        `),
+      );
+      return c.json({ data: { ticket: testa[0], messaggi } });
+    },
+  )
+  .post(
+    "/tickets/:id/bozza",
+    zValidator("param", z.object({ id: idSchema })),
+    zValidator("json", z.object({ testo: z.string().trim().min(1).max(8_000) })),
+    async (c) => {
+      const identity = await bearerError(c, "tickets:draft");
+      if (identity instanceof Response) return identity;
+      // Una bozza per ticket alla volta: se l'assistente ne scrivesse dieci,
+      // chi le approva non saprebbe quale e' quella buona.
+      await ensureSupportTables();
+      const { id } = c.req.valid("param");
+      const esiste = rowsOf(
+        await db.execute(sql`SELECT "id" FROM "ticket" WHERE "id" = ${id} LIMIT 1`),
+      );
+      if (!esiste.length) return c.json({ error: "not-found" }, 404);
+      const limite = consumeRateLimit(`mcp:bozza:${identity.tokenId}`, 60, 3_600_000);
+      if (!limite.allowed) {
+        c.header("Retry-After", String(limite.retryAfter));
+        return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
+      }
+      // Si SOSTITUISCE la bozza precedente invece di accumularne: la coda di
+      // chi approva deve restare corta, o smette di essere guardata.
+      await db.execute(sql`
+        DELETE FROM "ticket_message"
+        WHERE "ticketId" = ${id} AND COALESCE("bozza", false) = true
+      `);
+      const idMessaggio = crypto.randomUUID();
+      await db.execute(sql`
+        INSERT INTO "ticket_message"
+          ("id", "ticketId", "authorId", "fromAdmin", "text", "createdAt",
+           "bozza", "bozzaDi")
+        VALUES (${idMessaggio}, ${id}, ${identity.userId}, true,
+                ${c.req.valid("json").testo}, ${new Date()},
+                true, ${`mcp:${identity.tokenId}`})
+      `);
+      logActivity(identity.userId, "mcp.ticket.bozza", id);
+      return c.json({
+        data: {
+          id: idMessaggio,
+          ticketId: id,
+          stato: "bozza",
+          // Si dice a chiare lettere che NON e' partita: un assistente che
+          // legge `ok` puo' concludere di aver risposto, e dirlo a chi lo usa.
+          nota: "non e' stata inviata: comparira' nel pannello, e la manda una persona",
         },
       });
     },

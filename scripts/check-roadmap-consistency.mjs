@@ -2283,10 +2283,8 @@ const CODA_CANONICA = [
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
   { nome: "MCP elementi", stato: "il QR, e i grafici a torta e a linea", pubblica: "codici QR e i grafici a torta" },
-  { nome: "MCP ticket", stato: "rispondere ai ticket", pubblica: "risposte ai ticket" },
   { nome: "MCP moderazione", stato: "moderare i contenuti", pubblica: "proporre le azioni di moderazione" },
   { nome: "MCP utenti", stato: "modificarne i dati, mandare avvisi", pubblica: "vvisi e dati degli account" },
-  { nome: "ChatGPT PR", stato: "una PR, non un push", pubblica: "proposte di codice dell'assistente arrivano come pull request" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2360,6 +2358,60 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 83 (31/7) — bozze ai ticket (voce 19) e PR (voce 22) ───────────
+// ⚠️ IL CONFINE CHE FA UN DANNO IRREVERSIBILE: una bozza che raggiunge il
+// cliente. Un messaggio partito a nome nostro non si richiama, e il difetto non
+// darebbe nessun errore — la persona lo legge nel suo thread e nessuno sa che
+// non l'aveva approvato nessuno.
+const rottaTicket = read("src/app/api/[[...route]]/tickets.ts");
+check(
+  /COALESCE\("bozza", false\) = false/.test(rottaTicket),
+  "il thread del cliente filtra le bozze, in SQL",
+);
+// IL CONTRARIO: nel pannello di chi approva le bozze SI VEDONO, o sarebbero
+// risposte preparate e perse.
+check(
+  read("src/lib/server/ticket-bozze.ts").includes('COALESCE("bozza", false) AS "bozza"') &&
+    read("src/app/admin/tickets/page.tsx").includes("admin-bozza-approva"),
+  "il pannello mostra le bozze e ha i pulsanti per deciderle",
+);
+// NON ESISTE UN MODO DI MANDARE. Se qualcuno aggiungesse una rotta o un ambito
+// che invia, questa riga diventa rossa.
+check(
+  !/"\/tickets\/:id\/(invia|send|rispondi)"/.test(read("src/app/api/[[...route]]/mcp.ts")) &&
+    !/tickets:(send|reply|invia)/.test(read("src/lib/api-token.ts")),
+  "non esiste ne' una rotta ne' un permesso che invii una risposta",
+);
+// APPROVARE TOGLIE IL FLAG, non copia: copiando si perderebbe chi l'ha
+// preparata, e fra sei mesi non si saprebbe chi ha detto cosa a un cliente.
+// Le query stanno in `lib/server/ticket-bozze.ts`, non nella rotta: `admin.ts`
+// era esattamente al suo tetto di righe e qualunque rotta nuova lo sfondava.
+check(
+  read("src/lib/server/ticket-bozze.ts").includes('SET "bozza" = false, "createdAt" =') &&
+    read("src/app/api/[[...route]]/admin.ts").includes("decidiBozza(id, azione,"),
+  "approvare promuove la riga e ne aggiorna la data, invece di duplicarla",
+);
+// LA COLONNA NASCE `false`: se nascesse `true`, ogni risposta gia' letta dai
+// clienti sparirebbe dai thread in un colpo solo.
+check(
+  read("src/lib/server/admin-migrations.ts").includes('"bozza" boolean NOT NULL DEFAULT false') &&
+    read("src/lib/server/admin-migrations.ts").includes('"ticket_message.bozza"'),
+  "la migrazione delle bozze e' idempotente, sicura e verificabile dopo il deploy",
+);
+// VOCE 22: il permesso sui workflow NON si da', o l'assistente potrebbe
+// disattivare i controlli che dovrebbero bocciarlo.
+check(
+  chatgpt.includes("Workflows`: nessuno") && chatgpt.includes("Su `main` non si scrive mai"),
+  "la via del codice via PR e' documentata, workflow esclusi",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-83") &&
+    changelog.includes("2026.07.31-83") &&
+    continua.includes("2026.07.31-83") &&
+    publicPage.includes("preparare una risposta, ma non mandarla"),
+  "la release 83 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────

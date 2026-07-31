@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-82";
+const ROADMAP_VERSION = "2026.07.31-83";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-83
+  "Un assistente AI può leggere le richieste di assistenza e preparare una risposta, ma non mandarla: compare come bozza nel pannello e parte solo quando una persona la conferma",
   // Release 2026.07.31-82
   "L'assistente AI adesso sa mettere nei progetti anche icone, adesivi, cornici porta-foto e grafici a barre — le icone come disegni veri, che puoi ricolorare e ingrandire senza sgranare",
   // Release 2026.07.31-81

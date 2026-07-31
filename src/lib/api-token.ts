@@ -23,6 +23,14 @@ export const API_TOKEN_SCOPES = [
   "projects:read",
   "projects:write",
   "commands:write",
+  // ── I TICKET (31/7, voce 19) ──
+  // Due ambiti distinti, e la distinzione e' il punto: `tickets:read` fa
+  // leggere le conversazioni, `tickets:draft` fa scrivere BOZZE. Non esiste un
+  // ambito che manda una risposta, perche' non esiste una rotta che lo faccia:
+  // la decisione di Marco e' «prepara, io confermo», e un permesso che non c'e'
+  // e' l'unico che non si puo' usare per sbaglio.
+  "tickets:read",
+  "tickets:draft",
 ] as const;
 export type ApiTokenScope = (typeof API_TOKEN_SCOPES)[number];
 

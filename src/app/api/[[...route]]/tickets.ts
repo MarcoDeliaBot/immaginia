@@ -8,6 +8,7 @@ import { db } from "@/db/drizzle";
 import { ticketMessages, tickets } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
 import { ensureSupportTables } from "@/db/ensure-product-tables";
+import { rowsOf } from "@/lib/server/sql-rows";
 
 const category = z.enum([
   "bug",
@@ -115,11 +116,25 @@ const app = new Hono()
           .where(and(eq(tickets.id, id), eq(tickets.userId, me)))
           .limit(1);
         if (!data[0]) return c.json({ error: "not-found" }, 404);
-        const messages = await db
-          .select()
-          .from(ticketMessages)
-          .where(eq(ticketMessages.ticketId, id))
-          .orderBy(asc(ticketMessages.createdAt));
+        // ⚠️ LE BOZZE NON ESCONO DI QUI (31/7, voce 19).
+        //
+        // Dal 31/7 un assistente puo' PREPARARE una risposta, che resta una
+        // bozza finche' Marco non la approva. Questa e' la rotta che legge la
+        // persona: se una bozza passasse, l'assistente avrebbe risposto a un
+        // cliente **senza che nessuno l'abbia letta** — cioe' esattamente la
+        // cosa che la decisione «prepara, io confermo» esiste per impedire.
+        //
+        // Si filtra QUI, sulla lettura, e non ci si fida di chi scrive: una
+        // riga che nasce per sbaglio con `bozza = false` sarebbe gia' partita.
+        // E la colonna si legge in SQL grezzo perche' sta fuori dallo schema
+        // drizzle, come tutte le colonne aggiunte a tabelle esistenti.
+        const righe = await db.execute(sql`
+          SELECT "id", "ticketId", "authorId", "fromAdmin", "text", "createdAt"
+          FROM "ticket_message"
+          WHERE "ticketId" = ${id} AND COALESCE("bozza", false) = false
+          ORDER BY "createdAt" ASC
+        `);
+        const messages = rowsOf(righe);
         return c.json({ data: data[0], messages });
       } catch {
         return c.json({ error: "unavailable" }, 503);

@@ -53,6 +53,9 @@ type TicketMessage = {
   text: string;
   fromAdmin: boolean;
   createdAt: string;
+  /** Preparata da un assistente e NON inviata (31/7, voce 19). */
+  bozza?: boolean;
+  bozzaDi?: string | null;
 };
 
 const headers = (key: string, json = false): HeadersInit => ({
@@ -161,6 +164,28 @@ export default function AdminTicketsPage() {
       await load(key, true);
     } catch {
       toast.error("Aggiornamento non riuscito");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ── APPROVARE O BUTTARE UNA BOZZA (31/7, voce 19) ────────────────────────
+  // Il messaggio di conferma dice cosa e' successo DAVVERO: «Risposta inviata»
+  // dopo un'approvazione, non «Bozza approvata» — perche' quello che conta per
+  // chi legge e' che adesso il cliente l'ha ricevuta.
+  const decidiBozza = async (azione: "approva" | "scarta") => {
+    if (!current) return;
+    setSaving(true);
+    try {
+      const response = await fetch(
+        `/api/admin/tickets/${encodeURIComponent(current.id)}/bozza`,
+        { method: "POST", headers: headers(key, true), body: JSON.stringify({ azione }) },
+      );
+      if (!response.ok) throw new Error();
+      await Promise.all([openTicket(current.id), load(key, true)]);
+      toast.success(azione === "approva" ? "Risposta inviata" : "Bozza scartata");
+    } catch {
+      toast.error("Non è riuscito. Riprova.");
     } finally {
       setSaving(false);
     }
@@ -336,7 +361,28 @@ export default function AdminTicketsPage() {
                 </div>
                 <div className="flex-1 space-y-4 overflow-auto bg-slate-50/60 p-5">
                   {messages.map((item) => (
+                    item.bozza ? (
+                      // ── UNA BOZZA NON DEVE SOMIGLIARE A UNA RISPOSTA ──
+                      // Colore diverso, bordo tratteggiato e «NON inviata» in
+                      // cima: chi scorre il thread di fretta deve capirlo senza
+                      // leggere. Se sembrasse una risposta, si concluderebbe di
+                      // aver gia' risposto — ed e' esattamente il danno che
+                      // «prepara, io confermo» esiste per evitare.
+                      <div key={item.id} className="flex justify-end">
+                        <div data-testid="admin-bozza" className="max-w-[85%] rounded-2xl border-2 border-dashed border-amber-500 bg-amber-50 px-4 py-3 text-sm">
+                          <p className="mb-1 text-[11px] font-bold uppercase tracking-wide text-amber-700">
+                            Bozza · NON inviata{item.bozzaDi ? " · preparata dall’assistente" : ""}
+                          </p>
+                          <p className="whitespace-pre-wrap text-slate-800">{item.text}</p>
+                          <div className="mt-3 flex gap-2">
+                            <button type="button" data-testid="admin-bozza-approva" disabled={saving} onClick={() => void decidiBozza("approva")} className="rounded-lg bg-primary px-3 py-1.5 text-[13px] font-semibold text-white disabled:opacity-40">Invia al cliente</button>
+                            <button type="button" data-testid="admin-bozza-scarta" disabled={saving} onClick={() => void decidiBozza("scarta")} className="rounded-lg border px-3 py-1.5 text-[13px] font-semibold text-slate-600 disabled:opacity-40">Scarta</button>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
                     <div key={item.id} className={cn("flex", item.fromAdmin ? "justify-end" : "justify-start")}><div className={cn("max-w-[85%] rounded-2xl px-4 py-3 text-sm shadow-sm", item.fromAdmin ? "bg-primary text-white" : "bg-white")}><p className="whitespace-pre-wrap">{item.text}</p><p className={cn("mt-2 text-[11px]", item.fromAdmin ? "text-white/70" : "text-muted-foreground")}>{item.fromAdmin ? "Supporto" : "Utente"} · {date(item.createdAt)}</p></div></div>
+                    )
                   ))}
                 </div>
                 <form onSubmit={sendReply} className="flex gap-2 border-t p-4"><textarea data-testid="admin-ticket-reply" value={reply} onChange={(e) => setReply(e.target.value)} rows={3} maxLength={8000} placeholder="Scrivi la risposta al cliente…" className="flex-1 resize-none rounded-xl border p-3 text-sm" /><button data-testid="admin-ticket-send" disabled={saving || !reply.trim()} className="inline-flex h-12 items-center gap-2 self-end rounded-xl bg-primary px-5 font-semibold text-white disabled:opacity-40">{saving ? <Loader2 className="size-4 animate-spin" /> : <Send className="size-4" />} Rispondi</button></form>

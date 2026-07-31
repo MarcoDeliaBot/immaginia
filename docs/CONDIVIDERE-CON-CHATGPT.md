@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.31-81 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.31-83 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -176,6 +176,58 @@ contano. Regola pratica:
 **Il contesto che vale di più** è `CLAUDE.md`: sta nella radice, è corto, e
 contiene le regole e i tranelli già pagati una volta. Incollalo per primo
 quando apri una conversazione nuova.
+
+## 4. Far scrivere codice a ChatGPT: una PR, mai un push (voce 22, 31/7)
+
+**Decisione di Marco, 31/7.** ChatGPT puo' proporre codice, e il codice arriva
+**come pull request da approvare**. Su `main` non scrive.
+
+### Perche' NON passa dal token di Immaginia
+
+Il token MCP (`img_pat_…`) serve a creare progetti, leggere ticket e preparare
+bozze. Non tocca il repository, **e non deve**: un permesso che scrive nel
+codice e' un permesso che, se esce, **manda in produzione qualunque cosa** — e
+un token in una chat di ChatGPT esce piu' facilmente di uno in un file di
+configurazione.
+
+Sono due domini di fiducia diversi, e tenerli separati vuol dire che la fuga di
+uno non e' la fuga dell'altro.
+
+### Come si accende, quando vorrai
+
+1. **GitHub → Settings → Developer settings → Fine-grained personal access
+   tokens → Generate new token**
+2. **Repository access**: *Only select repositories* → `MarcoDeliaBot/immaginia`
+3. **Permissions**, e solo queste:
+   - `Contents`: **Read and write** — serve per creare il ramo
+   - `Pull requests`: **Read and write** — serve per aprire la PR
+   - `Metadata`: Read (obbligatorio, lo mette da solo)
+   - **`Workflows`: nessuno.** Senza questo permesso ChatGPT non puo' toccare
+     `.github/workflows/`: cioe' **non puo' disattivare i controlli** che
+     dovrebbero bocciare il suo codice.
+4. **Scadenza**: 90 giorni. Un token eterno e' un token che nessuno revoca.
+
+### La regola che rende sicuro il resto
+
+**Su `main` non si scrive mai.** Vale gia' per me e vale per ChatGPT:
+ogni proposta e' un ramo + una PR, e la CI gira su ogni PR — typecheck, lint,
+audit, unitari, coverage, resilienza, build, i due tetti sul peso, la coerenza
+delle roadmap e le dodici suite del browser.
+
+**Il cancello e' quello, non la fiducia in chi ha scritto il codice.** Una PR
+rossa resta rossa anche se l'ha aperta un'AI convinta di aver ragione.
+
+> ⚠️ **Da fare una volta sola, ed e' tua**: su GitHub → Settings → Branches,
+> attiva la protezione di `main` con «Require a pull request before merging» e
+> «Require status checks to pass». Finche' non c'e', la regola qui sopra e' una
+> convenzione, non un vincolo — e le convenzioni si dimenticano.
+
+### Cosa chiedere a ChatGPT, e cosa no
+
+**Si':** «apri una PR che aggiunge X, con le prove». **No:** «pusha su main»,
+«salta i controlli», «disattiva quel test». Se una PR e' rossa, la risposta
+giusta e' capire perche', non aggirare — ed e' scritto in questo file perche'
+un assistente a cui si chiede di fare in fretta prova la seconda strada.
 
 ## Nota
 ChatGPT non può clonare da solo un repository privato. Il metodo "incollo io i

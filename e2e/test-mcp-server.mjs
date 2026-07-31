@@ -30,6 +30,18 @@ const mockApi = createServer(async (request, response) => {
     response.end(JSON.stringify({ error: "Unauthorized" }));
     return;
   }
+  if (request.url === "/api/mcp/tickets") {
+    response.end(JSON.stringify({ data: [{ id: "t1", subject: "Non riesco a esportare", status: "aperto" }] }));
+    return;
+  }
+  if (request.url === "/api/mcp/tickets/t1") {
+    response.end(JSON.stringify({ data: { ticket: { id: "t1" }, messaggi: [{ id: "m1", fromAdmin: false, text: "aiuto", bozza: false }] } }));
+    return;
+  }
+  if (request.url === "/api/mcp/tickets/t1/bozza") {
+    response.end(JSON.stringify({ data: { id: "b1", ticketId: "t1", stato: "bozza", nota: "non e' stata inviata: comparira' nel pannello, e la manda una persona" } }));
+    return;
+  }
   if (request.url === "/api/mcp/projects/completo") {
     response.end(
       JSON.stringify({
@@ -116,12 +128,15 @@ try {
     "immaginia_command_status",
     "immaginia_create_complete_project",
     "immaginia_create_project",
+    "immaginia_draft_ticket_reply",
     "immaginia_inspect_project",
     "immaginia_list_projects",
+    "immaginia_list_tickets",
+    "immaginia_read_ticket",
   ];
   check(
     JSON.stringify([...names].sort()) === JSON.stringify(ATTESI),
-    `il server espone esattamente i sette strumenti previsti (${[...names].sort().join(", ")})`,
+    `il server espone esattamente i dieci strumenti previsti (${[...names].sort().join(", ")})`,
   );
   check(names.includes("immaginia_apply_commands"), "lo strumento per i comandi è disponibile");
   check(
@@ -233,6 +248,35 @@ try {
   check(
     completo.structuredContent?.data?.saltati?.length === 0,
     "riporta i livelli saltati, cosi' l'assistente sa se e' rimasto un buco",
+  );
+
+
+  // ── I TICKET: si preparano, non si mandano (31/7, voce 19) ──
+  // La cosa che conta non e' che lo strumento risponda: e' che NON esista un
+  // modo di mandare. Un assistente che crede di aver risposto lo dice a chi lo
+  // usa, e quella persona smette di guardare il pannello.
+  console.log("\n— i ticket: preparare, non mandare —");
+  const elencoTicket = await client.callTool({ name: "immaginia_list_tickets", arguments: {} });
+  check(
+    elencoTicket.structuredContent?.data?.[0]?.id === "t1",
+    "elenca i ticket aperti",
+  );
+  check(
+    !JSON.stringify(elencoTicket.structuredContent ?? {}).includes("@"),
+    "l'elenco dei ticket non porta fuori nessun indirizzo email",
+  );
+  const bozza = await client.callTool({
+    name: "immaginia_draft_ticket_reply",
+    arguments: { ticketId: "t1", testo: "Ciao, prova a esportare in PNG." },
+  });
+  check(bozza.structuredContent?.data?.stato === "bozza", "la risposta resta una BOZZA");
+  check(
+    /non e' stata inviata/.test(String(bozza.structuredContent?.data?.nota ?? "")),
+    "e la risposta lo dice a chiare lettere, cosi' l'assistente non conclude di aver risposto",
+  );
+  check(
+    !names.some((n) => /send|invia|reply_ticket|answer/.test(n)),
+    "NON esiste nessuno strumento che manda una risposta a una persona",
   );
 
   check(requests.every((request) => request.authorization === `Bearer ${token}`), "autentica ogni richiesta HTTP col PAT");

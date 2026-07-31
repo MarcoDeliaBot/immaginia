@@ -15,11 +15,17 @@ import {
 } from "@/lib/api-token";
 
 describe("gli ambiti di un token", () => {
-  it("«projects:write» esiste, ed e' distinto dagli altri due", () => {
+  it("gli ambiti sono esattamente questi, e si contano a mano", () => {
+    // Scritti per intero apposta: e' l'elenco dei poteri che si possono dare a
+    // un assistente esterno. Aggiungerne uno deve costare una riga QUI, cosi'
+    // nessuno lo fa distrattamente. Il 31/7 questa prova e' diventata rossa
+    // aggiungendo i due dei ticket — ed e' esattamente il suo mestiere.
     assert.deepEqual([...API_TOKEN_SCOPES].sort(), [
       "commands:write",
       "projects:read",
       "projects:write",
+      "tickets:draft",
+      "tickets:read",
     ]);
   });
 

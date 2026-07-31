@@ -60,6 +60,8 @@ import {
 } from "@/lib/server/admin-migrations";
 import { getProductKpis } from "@/lib/server/product-kpis";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
+import { contaTicket, elencoTicket } from "@/lib/server/admin-ticket-letture";
+import { decidiBozza, messaggiConBozze } from "@/lib/server/ticket-bozze";
 import {
   attachProjectsToUsers,
   getAdminProjectCatalog,
@@ -725,22 +727,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
       await ensureSupportTables();
-      const result = await db.execute(sql`
-        SELECT
-          count(*) FILTER (WHERE "status" = 'aperto')::int AS "open",
-          count(*) FILTER (WHERE "status" = 'in_lavorazione')::int AS "working",
-          count(*) FILTER (
-            WHERE "status" = 'aperto' AND "priority" = 'alta'
-          )::int AS "urgent"
-        FROM "ticket"
-      `);
-      const row = rowsOf(result)[0] ?? {};
-      return c.json({
-        ok: true,
-        open: Number(row.open ?? 0),
-        working: Number(row.working ?? 0),
-        urgent: Number(row.urgent ?? 0),
-      });
+      return c.json({ ok: true, ...(await contaTicket()) });
     } catch {
       return c.json({ ok: false, open: 0, working: 0, urgent: 0 });
     }
@@ -749,26 +736,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
       await ensureSupportTables();
-      const r: any = await db.execute(sql`
-        SELECT t.*,
-               u."name" AS "userName", u."email" AS "userEmail",
-               a."name" AS "assigneeName",
-               count(m."id")::int AS "messageCount"
-        FROM "ticket" t
-        LEFT JOIN "user" u ON u."id" = t."userId"
-        LEFT JOIN "user" a ON a."id" = t."assigneeId"
-        LEFT JOIN "ticket_message" m ON m."ticketId" = t."id"
-        GROUP BY t."id", u."name", u."email", a."name"
-        ORDER BY
-          CASE t."status"
-            WHEN 'aperto' THEN 0 WHEN 'in_lavorazione' THEN 1
-            WHEN 'risolto' THEN 2 ELSE 3 END,
-          CASE t."priority"
-            WHEN 'alta' THEN 0 WHEN 'media' THEN 1 ELSE 2 END,
-          t."updatedAt" DESC
-        LIMIT 500
-      `);
-      return c.json({ ok: true, data: (r?.rows ?? r ?? []) as unknown[] });
+      return c.json({ ok: true, data: await elencoTicket() });
     } catch (e) {
       return c.json({ ok: false, data: [], error: String(e).slice(0, 200) });
     }
@@ -783,12 +751,35 @@ const app = new Hono<{ Variables: AdminVariables }>()
         await ensureSupportTables();
         const data = await db.select().from(tickets).where(eq(tickets.id, id)).limit(1);
         if (!data[0]) return c.json({ error: "not-found" }, 404);
-        const messages = await db
-          .select()
-          .from(ticketMessages)
-          .where(eq(ticketMessages.ticketId, id))
-          .orderBy(asc(ticketMessages.createdAt));
+        // Qui le bozze SI VEDONO — è il contrario della rotta del cliente:
+        // questo è il pannello di chi approva, e una bozza invisibile anche qui
+        // sarebbe una risposta preparata e persa.
+        const messages = await messaggiConBozze(id);
         return c.json({ data: data[0], messages });
+      } catch {
+        return c.json({ error: "unavailable" }, 503);
+      }
+    },
+  )
+  // ── APPROVARE O BUTTARE UNA BOZZA (31/7, voce 19) ─────────────────────────
+  // La porta che rende vera la decisione «prepara, io confermo»: senza, una
+  // bozza si scriverebbe e resterebbe li' per sempre. Cosa succede davvero sta
+  // in `lib/server/ticket-bozze.ts`, commenti compresi.
+  .post(
+    "/tickets/:id/bozza",
+    zValidator("param", z.object({ id: z.string().min(1).max(100) })),
+    zValidator("json", z.object({ azione: z.enum(["approva", "scarta"]) })),
+    async (c) => {
+      if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
+      const { id } = c.req.valid("param");
+      const { azione } = c.req.valid("json");
+      try {
+        await ensureSupportTables();
+        const esito = await decidiBozza(id, azione, new Date());
+        // `null` = non c'era niente da approvare: si risponde 404 invece di
+        // dire «fatto» senza aver fatto niente.
+        if (!esito) return c.json({ error: "nessuna-bozza" }, 404);
+        return c.json({ data: esito });
       } catch {
         return c.json({ error: "unavailable" }, 503);
       }

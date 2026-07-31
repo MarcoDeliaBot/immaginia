@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-82). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-83). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,78 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-83: le bozze ai ticket, e il codice via PR
+
+**Voci 19 e 22**, decise da Marco: «prepara, io confermo» per i ticket, «una PR,
+tu approvi» per il codice.
+
+### Voce 19 · Non esiste un modo di mandare, ed e' il punto
+
+Due ambiti nuovi (`tickets:read`, `tickets:draft`) e **non ce n'e' un terzo**:
+nessuna rotta invia, nessuno strumento invia, nessun permesso invia. **Un
+permesso che non c'e' e' l'unico che non si puo' usare per sbaglio**, e un
+messaggio partito a nome nostro non si richiama.
+
+### Il confine sta sulla LETTURA
+
+Le bozze si filtrano nella rotta che legge **il cliente**, non fidandosi di chi
+scrive: una riga nata per sbaglio con `bozza = false` sarebbe gia' partita. Nel
+pannello di chi approva **si vedono** — invisibili anche li' sarebbero risposte
+preparate e perse.
+
+### La porta, che rende vera la decisione
+
+Senza, la bozza si scriverebbe e resterebbe li' per sempre: **funzione senza
+porta**, gia' pagata tre volte. Nel thread admin e' gialla, tratteggiata, con
+«NON inviata» e due pulsanti — e **non somiglia a una risposta di proposito**:
+chi scorre di fretta deve capirlo senza leggere.
+
+### Approvare toglie il flag, non copia
+
+Copiandola si perderebbe `bozzaDi`: fra sei mesi non si saprebbe che l'aveva
+preparata un'automazione. **La data invece si aggiorna**, o il messaggio
+comparirebbe nel thread con la data in cui l'assistente l'aveva scritto —
+spuntando in mezzo a una conversazione vecchia.
+
+### Due dettagli che sembrano piccoli
+
+Il default della colonna e' **`false`**: se nascesse `true`, ogni risposta gia'
+letta sparirebbe dai thread. E l'elenco dei ticket **non porta fuori le email**:
+per preparare una risposta non serve l'indirizzo.
+
+### Voce 22 · Il codice passa da GitHub, non dal nostro token
+
+Il token MCP **non tocca il repository, e non deve**: un permesso che scrive nel
+codice, se esce, manda in produzione qualunque cosa — e un token dentro una chat
+esce piu' facilmente di uno in un file. Token GitHub ristretto: `Contents` +
+`Pull requests`, e **`Workflows: nessuno`** — senza, l'assistente potrebbe
+disattivare i controlli che dovrebbero bocciarlo.
+
+**🔑 Resta a Marco**: attivare la protezione di `main`. Finche' non c'e', «su
+main non si scrive» e' una convenzione, e le convenzioni si dimenticano.
+
+### Due estrazioni: `admin.ts` era ESATTAMENTE al tetto
+
+1190 su 1190 — qualunque rotta nuova lo sfondava, e infatti l'ha sfondato (1246).
+Come alla release 67 non ho alzato il limite: sono usciti
+`lib/server/ticket-bozze.ts` (cosa succede a una bozza, `decidiBozza` compreso) e
+`lib/server/admin-ticket-letture.ts` (contatore + elenco). Rotta a **1180**.
+Il difetto evitato non e' la lunghezza: e' avere **due posti** che decidono di
+una bozza, di cui uno aggiornato e uno no — e una prova nuova pretende che in
+`admin.ts` non resti nessuna SQL sulle bozze. Le due letture propagano di
+proposito (lo dichiara `check-resilience.mjs`), e due controlli nuovi verificano
+che la rotta le avvolga davvero: il permesso di propagare non e' gratis.
+
+### Prove
+
+**18 unitarie sul confine**, non sulla funzione. La piu' importante e' al
+contrario: **non esiste una rotta che invia** — se qualcuno aggiungesse
+`POST /tickets/:id/invia`, diventa rossa. MCP **33/33**, incluso che nessuno
+strumento abbia un nome che parli di inviare e che la risposta dica a chiare
+lettere che la bozza non e' partita. Gate **362/362**, resilienza **45**.
 
 ---
 

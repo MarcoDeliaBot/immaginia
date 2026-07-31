@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-83",
+    date: "2026-07-31",
+    title: "Un assistente puo' preparare le risposte, non mandarle",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un assistente collegato a Immaginia puo' leggere le richieste di assistenza e PREPARARE una risposta. Non la manda: compare nel pannello come bozza, gialla e con scritto «non inviata», e parte solo quando una persona preme «Invia al cliente». Non esiste nessun modo, per l'assistente, di scrivere direttamente a qualcuno.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-82",
     date: "2026-07-31",
     title: "L'assistente sa mettere icone, adesivi, cornici e grafici",
