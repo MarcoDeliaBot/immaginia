@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-72). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-73). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,99 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-73: la coda torna in cima, e smette di promettere il fatto
+
+**Marco: «rileggi attentamente tutto, fai un'analisi approfondita, verifica che
+tutto funzioni, poi aggiorna tutte le roadmap».** Fatto in quest'ordine, che è
+l'unico che regge: senza la verifica non si può scrivere niente su nessun
+documento.
+
+### La verifica, prima di tutto
+
+Typecheck pulito · ESLint `--max-warnings=0` pulito · `npm audit --omit=dev`
+**0 vulnerabilità** · unitari **1296/1296** su 223 suite · resilienza **41/41** ·
+**148** prove e2e citate, nessuna orfana né inventata · budget **EXIT=0**,
+editor a **416.117 B raw** su 420.000 e **143.221 B gzip** su 150.000 ·
+`npm run staging` **12 suite su 12 verdi** compreso l'audit SEO: **37 URL, 37
+titoli distinti, 15 con JSON-LD, 37 con og:image, zero problemi**.
+
+**Il prodotto sta bene. A stare male erano i documenti.**
+
+### Tre cose che ho trovato, e la quarta che le spiega
+
+**1. La coda non era dove il file diceva.** ROADMAP.md dichiara alla riga 29 che
+«la coda corrente sta in cima a questo file». In cima non c'era niente: l'unico
+elenco vivo stava a **duemilaottocento righe**, dentro le note della release 49,
+e prometteva ancora *blog scrivibile dal pannello* e *barra delle aree
+nell'admin* — chiusi dalla **release 57**, sedici release fa.
+
+**2. `docs/STATO.html` prometteva come aperta una cosa consegnata il 30/7.** In
+coda c'era ancora «la casella *per il tuo brand* non si ricorda». Si ricorda
+dalla **release 63**: `templates-section.tsx` legge `immaginia.templates.conBrand`
+in un effetto e lo riscrive a ogni cambio. Nove release di ritardo.
+
+**3. Tre lavori aggiunti il 30/7 non sono mai entrati in nessuna coda**: **reel
+automatici**, **diagrammi di flusso dal testo** e il **sito di prova gemello**.
+Erano stati scritti in cima a ROADMAP.md dentro la risposta a una domanda di
+Marco, e lì sono rimasti. Un lavoro che vive solo dentro la risposta a una
+domanda sparisce quando la domanda invecchia.
+
+**4. E perché i gate non l'hanno vista.** `check-roadmap-consistency` era
+**249/249 verde**, e aveva ragione: nessuno dei suoi controlli guardava queste
+cose. I controlli della release 63 verificano che la presentazione nasca col
+brand e che `atempo` non superi 2 — cioè che la **funzione sia arrivata**.
+Nessuno verifica che la **coda abbia smesso di prometterla**.
+
+È letteralmente la frase scritta il 29/7 in questo file — *«un gate scritto una
+riga per volta protegge il passato, non il presente»* — che si è riavverata,
+perché il rimedio di allora era ancora **una riga per volta**.
+
+### Il rimedio, e perché stavolta è diverso
+
+La coda canonica vive adesso **in un posto solo** dentro il gate
+(`CODA_CANONICA`). Ogni voce porta tre cose: la frase che deve stare in
+`docs/STATO.html`, quella che deve stare sulla **roadmap pubblica**, e le frasi
+che **non devono più comparire** perché quel lavoro è chiuso.
+
+Prima si aggiungeva un controllo *dopo* aver consegnato, ricordandosene. Adesso
+per chiudere una voce si **sposta una riga** in quell'elenco, e le due superfici
+sono obbligate a seguirla **in tutte e due le direzioni**: se una coda dimentica
+una voce diventa rossa, e se ne ripropone una chiusa diventa rossa lo stesso.
+
+Più due controlli che sarebbero bastati a prendere proprio questa deriva: la
+**data** stampata su STATO.html deve coincidere con quella di ROADMAP.md (era
+ferma al 30 luglio mentre la roadmap era al 31), e
+`docs/CONDIVIDERE-CON-CHATGPT.md` deve portare la **versione corrente** — era
+una riga libera che nessun gate guardava, proprio nel documento che esiste
+perché un assistente esterno non riproponga il fatto.
+
+### Due stati sbagliati, corretti
+
+**La voce 2i era ancora 🟡**, cioè rossa per la legenda del file, benché il suo
+ultimo passo sia stato consegnato dalla **release 55** con 13 unitari e 11 prove
+in browser.
+
+**`LANCIO.md` era fermo al 20 luglio**: avvertiva di un segnaposto `P.IVA
+IT0000000000` che **non esiste più** nel codice, e descriveva Stripe come
+«rimandato» quando dalla release 59 l'accesso segue il pagamento e dalla 67 il
+prezzo esiste.
+
+### Una cosa da ripetere finché non è chiusa
+
+🔴 **Search Console, «pagine ingannevoli»: serve premere «Richiedi esame».** La
+causa è chiusa dal 29/7 e riverificata oggi — niente SVG fra i caricamenti, file
+serviti con `default-src 'none'; sandbox`. **Il flag non si spegne da solo.**
+Finché nessuno preme quel pulsante, Chrome può mostrare l'interstiziale rosso sul
+sito. È l'unica voce che va ripetuta a ogni consegna.
+
+### Verifica dopo le modifiche
+
+Coerenza roadmap da **249 a 280** controlli, tutti verdi, nelle due convenzioni
+di fine riga. Controprova: rimettendo in coda una qualunque delle voci chiuse il
+gate diventa rosso e la nomina.
 
 ---
 

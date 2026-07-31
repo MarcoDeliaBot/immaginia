@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-72";
+const ROADMAP_VERSION = "2026.07.31-73";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,10 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-73 — nessuna funzione nuova: i documenti riallineati ai
+  // fatti. Si scrive qui lo stesso, perché chi legge questa pagina ha il diritto
+  // di sapere che l'elenco qui sotto era rimasto indietro, e da quando.
+  "Questa pagina prometteva ancora, dopo nove versioni, una cosa già fatta: la casella «per il tuo brand» accanto ai modelli, che si ricorda dal 30 luglio. Adesso l'elenco dei lavori in corso vive in un posto solo, e un controllo automatico impedisce che torni a raccontare il passato",
   // Release 2026.07.31-72
   "Le foto che carichi vengono alleggerite prima di partire: da circa 12 MB a 800 kB, e in un volantino non si vede la differenza \u2014 il caricamento \u00e8 anche molto pi\u00f9 veloce",
   "Nelle impostazioni trovi quanto spazio stai usando: 500 MB con il piano gratuito, 5 GB con il Pro (che pu\u00f2 anche spegnere l'alleggerimento e caricare gli originali)",
@@ -371,16 +375,25 @@ const delivered = [
 // la penna con curve (tutte e tre il 27/7). Restavano qui perché questa lista
 // sta in fondo al file e le note di release si scrivono in cima.
 // Prima di aggiungere una voce qui, cercarla in `delivered`.
+// ⚠️ QUESTA LISTA NON SI SCRIVE PIÙ A MANO DA SOLA (31/7, rel. 73).
+// Le sue voci sono verificate dal gate contro `CODA_CANONICA` in
+// `scripts/check-roadmap-consistency.mjs`, che è l'UNICO posto dove la coda
+// esiste. Il gate guarda in due direzioni: ogni voce aperta deve comparire qui,
+// e nessuna voce chiusa può restarci. Aggiungere o togliere una riga senza
+// toccare quell'elenco rende il controllo rosso — che è esattamente ciò che
+// mancava, perché fino a ieri i controlli verificavano che una FUNZIONE fosse
+// arrivata, mai che la CODA avesse smesso di prometterla. Costo del silenzio:
+// questa lista ha promesso per nove release la casella «per il tuo brand», che
+// si ricorda dalla release 63.
 const autonomous = [
-  // Aggiornata il 29/7 (rel. 53): la prima metà di questa voce è stata
-  // consegnata — la matte si separa in più oggetti. Resta il caso che Marco
-  // aveva segnalato, ed è un caso diverso: sul paesaggio il modello non trova
-  // NIENTE, quindi non basta separare meglio, deve indicarlo la persona.
-  // Non si vede da fuori, ma decide quanto in fretta arriva tutto il resto.
-  // Restano dal confronto del 26/7: C1, C4 e C5 sono state consegnate il 27/7.
   "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Azioni di moderazione vere collegate alla coda antifrode",
   "Pagina profilo dei traguardi (l'immagine dell'attestato condivisibile e' arrivata il 30/7: manca la pagina che li raccoglie tutti)",
+  // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
+  // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
+  "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
+  "Diagrammi di flusso scritti dall'AI: oggi le caselle si dispongono da sole seguendo le frecce, manca il passaggio da una descrizione a parole",
+  "Studio Video: transizioni e titoli animati, più il ritaglio — i sottotitoli automatici, la velocità delle clip e le tracce separate ci sono già",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",

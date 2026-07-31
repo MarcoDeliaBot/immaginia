@@ -1,5 +1,26 @@
 # 🚀 Blocco Lancio — aprire Immaginia al pubblico
 
+> ⚠️ **Rivisto il 31/7 (rel. 73): questo file era fermo al 20 luglio, e due cose
+> che diceva non erano più vere.**
+>
+> · Il §4 avvertiva che nel piè di pagina c'era ancora il segnaposto
+>   `P.IVA IT0000000000`. **Non c'è più**: cercato nel codice il 31/7, zero
+>   occorrenze — è stato sostituito con ragione sociale e partita IVA vere.
+>   L'avviso resta valido solo per la parte che conta davvero: le pagine legali
+>   sono **una bozza solida da far rivedere a un legale**.
+> · Il §8 diceva «Stripe / pagamenti → RIMANDATO, il codice resta pronto».
+>   Sottostimato: dalla **release 59** l'accesso segue davvero il pagamento (tre
+>   giorni di tolleranza, blocco morbido, avviso per mail e dentro l'app), dalla
+>   **67** il prezzo esiste e ha la sua pagina (7,90 €/mese, 79 €/anno, 5,90 per
+>   i primi 500), e dalla **68** i premi del «porta un amico» arrivano in cassa.
+>   Quello che manca restano **solo le chiavi Stripe**, come dice il §6.
+>
+> Il resto del file regge. **La riga da non dimenticare** non è qui dentro ma va
+> ripetuta a ogni consegna: 🔴 su **Search Console** il flag «pagine ingannevoli»
+> **non si spegne da solo** — la causa è chiusa dal 29/7 e riverificata il 31/7,
+> ma finché nessuno preme «Richiedi esame» Chrome può mostrare l'interstiziale
+> rosso sul sito.
+
 > Verificato sul codice il 20/7. TL;DR: **il codice è già pronto.** Le persone
 > possono **già** registrarsi con email+password e, grazie a `BETA_OPEN_ACCESS`,
 > ricevono **tutto gratis** (nessun paywall). Login Google/GitHub è **scritto e

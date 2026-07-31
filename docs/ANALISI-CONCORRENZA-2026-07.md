@@ -102,7 +102,15 @@ modello di business, non una scelta tecnica.
 
 Dodici voci, verificate nel codice. Ordinate per **quanto servono a noi**.
 
-> ### ⚠️ STATO AGGIORNATO AL 29/7 (release 49) — leggere questo prima dell'elenco
+> ### ⚠️ STATO AGGIORNATO AL 31/7 (release 73) — leggere questo prima dell'elenco
+>
+> **Riverificato il 31/7.** Una riga era ancora falsa: A1 diceva «resta la GIF»,
+> e la GIF è arrivata il 30/7 con la rel. 55 — cioè questo riquadro, che esiste
+> **apposta** per non far riproporre il fatto, lo stava riproponendo. Corretta.
+> Le tre voci ⬜ (A2 tempo reale, B6 lavagna, B7 calendario editoriale) sono
+> ancora aperte davvero: le prime due aspettano il nostro server, la terza ha il
+> confine dichiarato. La coda dei lavori **non** vive qui: vive in
+> `scripts/check-roadmap-consistency.mjs` (`CODA_CANONICA`).
 >
 > **Nove voci su dodici sono state consegnate** fra il 26 e il 28 luglio. Il
 > testo qui sotto è quello originale del 26/7 e **resta com'era**, perché
@@ -113,7 +121,7 @@ Dodici voci, verificate nel codice. Ordinate per **quanto servono a noi**.
 >
 > | | Voce | Stato |
 > |---|---|---|
-> | **A1** | Animazioni ed export animato | ✅ **fatto 27/7** (rel. 35) — video MP4/WebM. **Resta la GIF** |
+> | **A1** | Animazioni ed export animato | ✅ **completo.** Video MP4/WebM dal 27/7 (rel. 35); la **GIF** — che questa riga ha continuato a dare per mancante fino al 31/7 — è arrivata il **30/7 con la rel. 55**, con un codificatore LZW scritto da zero e una prova che fa **ridecodificare il file al browser** |
 > | **A2** | Modifica simultanea in tempo reale | ⬜ **aperta.** Confine confermato: richiede il VPS |
 > | **A3** | Modalità fusione (blend mode) | ✅ **fatto 26/7** (rel. 18) — otto modalità su ventisei, ognuna col nome italiano e la riga che dice a cosa serve |
 > | **A4** | Penna / curve di Bézier | ✅ **fatto 27/7** (rel. 35) |

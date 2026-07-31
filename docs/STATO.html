@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-72</title>
+  <title>Immaginia · Stato 2026.07.31-73</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,11 +34,23 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-72 · aggiornata 30 luglio 2026</p>
-    <h1>Lo spazio ha un limite, e la compressione lo fa bastare</h1>
-    <p class="lead">Tre voci chiuse — e una <b>correzione mia</b> prima di tutto: avevo scritto che alle presentazioni AI &#171;mancano le diapositive impaginate&#187;. <b>Non era vero</b>, le impagina dal 17 luglio. Ho riletto il codice invece di fidarmi della mia nota, e quello che mancava e&apos; piu&apos; preciso: il deck nasceva con una tavolozza <b>inventata dall&apos;AI</b>, e chi ha un Brand Kit si ritrovava i colori di nessuno. Stessa verifica sul video: i <b>sottotitoli automatici non sono da fare</b>, ci sono dal 26 luglio.</p>
+    <p class="meta">ROADMAP 2026.07.31-73 · aggiornata 31 luglio 2026</p>
+    <h1>La coda torna in cima, e smette di promettere il fatto</h1>
+    <p class="lead"><b>Nessuna funzione nuova: una rilettura integrale del repository, con la verifica prima di toccare qualsiasi documento.</b> Il prodotto sta bene &mdash; typecheck e lint puliti, <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b>, resilienza <b>41/41</b>, budget verdi, <b>12 suite su 12</b> in browser e audit SEO senza problemi su 37 pagine. A stare male erano <b>i documenti</b>: la coda non era dove il file dichiarava che fosse, questa pagina prometteva come da fare una cosa consegnata <b>nove release fa</b>, e tre lavori scritti il 30/7 non erano entrati in <b>nessun</b> elenco. E i controlli automatici erano verdi per tutto il tempo, perch&eacute; guardavano se la <b>funzione</b> fosse arrivata &mdash; mai se la <b>coda</b> avesse smesso di prometterla.</p>
+  </header>
 
-  <h2>Ultima consegna &mdash; lo spazio e la compressione</h2>
+  <h2>Ultima consegna &mdash; i documenti riallineati, e il gate che si deriva da un elenco solo</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">73 &middot; LA REGOLA VUOTA</span><h3>La coda non era dove il file diceva</h3><p>ROADMAP.md dichiara da sempre che <b>la coda corrente sta in cima</b>. In cima non c&apos;era niente: l&apos;unico elenco vivo stava a <b>duemilaottocento righe</b>, dentro le note della release 49, e prometteva ancora il blog dal pannello e la barra dell&apos;admin &mdash; chiusi dalla <b>release 57</b>, sedici release fa.</p></article>
+    <article class="card warn"><span class="tag warn">73 &middot; QUESTA PAGINA</span><h3>Prometteva una cosa fatta il 30 luglio</h3><p>In coda c&apos;era ancora la casella <i>per il tuo brand</i> data per non memorizzata. <b>Si ricorda dalla release 63</b>: la scelta si legge in un effetto e si riscrive a ogni cambio. Nove release di ritardo, su una pagina che esiste per dire lo stato vero.</p></article>
+    <article class="card warn"><span class="tag warn">73 &middot; MAI ENTRATI</span><h3>Tre lavori scritti e poi persi</h3><p><b>Reel automatici</b>, <b>diagrammi dal testo</b> e il <b>sito di prova gemello</b> erano stati scritti il 30/7 dentro la risposta a una domanda di Marco, e l&igrave; sono rimasti: in <b>nessuna</b> delle tre code. Un lavoro che vive solo dentro una risposta sparisce quando la domanda invecchia.</p></article>
+    <article class="card key"><span class="tag key">73 &middot; PERCH&Eacute; I GATE TACEVANO</span><h3>Verificavano l&apos;arrivo, non la promessa</h3><p>La coerenza era <b>249/249 verde</b> e aveva ragione: i controlli della release 63 guardano che la presentazione nasca col brand e che <code>atempo</code> non superi 2 &mdash; cio&egrave; che la <b>funzione</b> sia arrivata. Nessuno guardava se la <b>coda</b> avesse smesso di prometterla.</p></article>
+    <article class="card ok"><span class="tag ok">73 &middot; IL RIMEDIO</span><h3>Un elenco solo, e i controlli si derivano da lui</h3><p>La coda canonica vive adesso in <b>un posto solo</b> dentro il gate. Ogni voce porta la frase che deve stare qui e quella che deve stare sulla roadmap pubblica; accanto, le frasi che <b>non devono pi&ugrave; comparire</b>. Per chiudere una voce si sposta <b>una riga</b>, e le due superfici sono obbligate a seguirla <b>in tutte e due le direzioni</b>.</p></article>
+    <article class="card ok"><span class="tag ok">73 &middot; DUE CONTROLLI OVVII</span><h3>La data, e la versione del documento per gli assistenti</h3><p>La data stampata qui deve coincidere con quella di ROADMAP.md &mdash; era <b>ferma al 30 luglio</b>. E <code>CONDIVIDERE-CON-CHATGPT.md</code> deve portare la versione corrente: era una riga libera che nessun gate guardava, proprio nel documento che esiste perch&eacute; un assistente esterno <b>non riproponga il fatto</b>.</p></article>
+    <article class="card warn"><span class="tag warn">73 &middot; DA RIPETERE</span><h3>Search Console: serve premere &#171;Richiedi esame&#187;</h3><p>La causa di &#171;pagine ingannevoli&#187; &egrave; chiusa dal 29/7 e <b>riverificata oggi</b>. Ma il flag <b>non si spegne da solo</b>: finch&eacute; nessuno preme quel pulsante, Chrome pu&ograve; mostrare l&apos;interstiziale rosso sul sito. &Egrave; l&apos;unica voce che va ripetuta a ogni consegna.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; lo spazio e la compressione</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">72 &middot; IL BUCO</span><h3>Non c&apos;era nessun limite</h3><p>Un account gratuito poteva caricare <b>all&apos;infinito</b>: nessuna quota, nessun tetto, nessun controllo. Con la pubblicit&agrave; accesa sarebbero stati gigabyte pagati da noi per gente che non paga &mdash; e nessuno se ne sarebbe accorto <b>fino alla fattura</b>.</p></article>
     <article class="card key"><span class="tag key">72 &middot; L&apos;ORDINE CONTA</span><h3>La compressione viene prima del limite</h3><p>Un limite da solo dice &#171;non puoi&#187;; la compressione fa s&igrave; che <b>non si incontri quasi mai</b>. 12 MB diventano 800 kB, quindici volte meno: con 500 MB sono <b>seicento foto invece di quaranta</b>.</p></article>
@@ -153,7 +165,6 @@
 
   <h2>Consegna 58 — tre voci chiuse</h2>
   <p class="lead">Un articolo del blog adesso si <b>toglie</b> dal sito senza cancellare niente — era il buco piu&apos; stretto della consegna precedente. Il <b>#418 sotto carico</b> che avevo lasciato aperto e dichiarato e&apos; stato trovato: una <b>data assoluta scritta dal server</b>, che a macchina libera combaciava per caso. E l&apos;<b>attestato si condivide come immagine</b>, che era la meta&apos; mancante di una funzione che esiste dal 24 luglio.</p>
-  </header>
 
   <div class="grid">
     <article class="card ok"><span class="tag ok">58 · IL BUCO PIU&apos; STRETTO</span><h3>Un articolo si toglie, e non si cancella niente</h3><p>La tabella e&apos; <b>versionata</b>: una <code>DELETE</code> butterebbe via la cronologia. Quindi si inserisce una <b>lapide</b> — una riga che dice &#171;da qui in poi questo indirizzo non c&apos;e&apos; piu&apos;&#187; — e ripubblicare lo stesso indirizzo lo riporta in vita da se&apos;. Un articolo che sta nel codice non si archivia <b>e il pulsante non c&apos;e&apos;</b>: sparirebbe finche&apos; il database risponde e tornerebbe quando non risponde.</p></article>
@@ -435,38 +446,37 @@
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
-    <article class="card ok"><h3>Quality gate</h3><p>Typecheck, lint, audit runtime, unit 55/55, coverage su 6 moduli, <b>resilienza 20/20</b>, storage, MCP, build e budget tutti verdi.</p></article>
-    <article class="card ok"><h3>Browser reale</h3><p>Social 16/16, editor 29/29 senza flaky, smoke 10/10, telemetria e WCAG superati; più le nuove suite antifrode e Quest V2.</p></article>
-    <article class="card ok"><h3>Mobile</h3><p>Mobile Recovery 100/100 su 11 aree e 6 viewport, incluso landscape e tablet.</p></article>
-    <article class="card ok"><h3>Prestazioni</h3><p>Editor 471 kB First Load; 1.314.339 B raw e 396.800 B gzip sotto budget, invariati dopo il terzo split.</p></article>
+    <article class="card ok"><h3>Quality gate</h3><p>Misurato il <b>31/7</b>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b> su 223 suite, <b>resilienza 41/41</b>, budget <b>EXIT=0</b>.</p></article>
+    <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>12 suite su 12 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, smoke, azioni sulle schede, Brand Kit, analytics.</p></article>
+    <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, 15 con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.</p></article>
+    <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>416.117 B</b> raw su un tetto di 420.000, e <b>143.221 B</b> gzip su 150.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria.</p></article>
+    <article class="card ok"><h3>Prove non dimenticate</h3><p><b>148</b> prove e2e, tutte citate in <code>package.json</code>: nessuna orfana, nessuna inventata, e ogni release ha il suo controllo.</p></article>
     <article class="card"><h3>Produzione</h3><p>La revisione distribuita è esposta dinamicamente sulla roadmap pubblica; health, route locali e roadmap vengono controllati a ogni consegna.</p></article>
     <article class="card ok"><h3>Storage trasparente</h3><p>La diagnostica distingue variabili obbligatorie e facoltative e nomina quella mancante. Vale per qualsiasi endpoint S3: oggi R2, domani SeaweedFS sul VPS.</p></article>
   </div>
 
   <h2>Cosa posso fare autonomamente</h2>
   <p class="note"><b>Riallineata il 29/7 dalla release 53, e per la terza volta.</b> La coda precedente era stata riscritta il 29/7 (rel. 49) verificandola contro il repository — ed è invecchiata <b>il giorno dopo</b>: la release 50 ha chiuso le sezioni dell&apos;elenco progetti, e questa lista ha continuato a prometterle per tre release. La voce 2i era ferma a «da misurare il costo in byte» quando il costo è stato misurato, scritto e la separazione consegnata.<br><br><b>Perché continua a succedere, e cosa cambia adesso.</b> Le note di release si scrivono in cima quando il lavoro è fresco; le code stanno in fondo, e finora a guardarle erano solo frasi congelate scritte a mano <i>una release per volta</i> — quindi una release nuova non poteva contraddire niente. Dalla rel. 53 ci sono <b>controlli derivati dai file</b>, che valgono anche per il lavoro che verrà consegnato domani.</p>
-<p class="note"><b>Aggiornata il 30/7 (rel. 57).</b> Sei voci chiuse in tre release, tutte su richiesta di Marco: le prime tre con la <b>rel. 55</b> (il pulsante che corregge nel Controllo qualità, l&apos;oggetto indicato a mano nei Livelli Magici, l&apos;esportazione GIF), tre con la <b>rel. 56</b> (più Brand Kit, avatar fuori dal database, controlli in parallelo) e tre con la <b>rel. 57</b> (template coi tuoi colori, blog scrivibile dal pannello con la pagina pubblica che lo legge, barra delle aree nell&apos;admin) e tre con la <b>rel. 58</b> (un articolo si toglie dal sito, il difetto sotto carico chiuso, l&apos;attestato condivisibile come immagine). Quello che resta qui sotto è quello che <b>non</b> è ancora cominciato.</p>
+<p class="note"><b>Riscritta il 31/7 (rel. 73), e stavolta non a mano.</b> La versione precedente diceva &#171;aggiornata il 30/7 (rel. 57)&#187; ed era rimasta indietro di quindici release: prometteva ancora la casella <i>per il tuo brand</i>, arrivata con la <b>rel. 63</b>. E le mancavano <b>tre lavori</b> scritti il 30/7 in ROADMAP.md che non erano entrati in nessuna coda: reel automatici, diagrammi dal testo e il sito di prova gemello.<br><br><b>Perch&eacute; stavolta &egrave; diverso.</b> Questo elenco non &egrave; pi&ugrave; scritto qui e ricopiato altrove: esiste in <b>un posto solo</b> dentro il controllo automatico, e sia questa pagina sia la <a href="https://www.immaginia.com/roadmap">roadmap pubblica</a> sono obbligate a seguirlo <b>in tutte e due le direzioni</b> &mdash; chi dimentica una voce diventa rosso, chi ripropone una voce chiusa anche.</p>
   <div class="card">
     <ol class="queue">
-      
-      
-      
-      
-      
-      
-      <li>Calibrazione MUSA V2 su dati simulati e pannello di confronto storico.</li>
-      <li>Azioni di moderazione vere collegate alla coda antifrode.</li>
-      <li>Adapter distribuito del rate-limit: pronta è la <b>giuntura</b> (<code>setRateLimitStore</code>), l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
-      <li>Pagina profilo dei traguardi: l’immagine dell’attestato condivisibile è arrivata il 30/7 (rel. 58), manca la pagina che li raccoglie tutti.</li>
-      <li>La casella «per il tuo brand» accanto ai template non si ricorda: si riazzera a ogni apertura della Dashboard.</li>
-      <li>Editoriale completo en/it/pt/ru, arabo/RTL e lingue CJK.</li>
-      <li>Voto e moderazione della roadmap, ciclo ticket→rilascio.</li>
-      <li>SDK plugin interno, permessi e sandbox preparatoria; workflow n8n esportabili e monitoraggio delle release.</li>
+      <li><b>Calibrazione di MUSA V2</b> su dati simulati, con pannello di confronto storico fra i tre bracci. I numeri devono uscire da una simulazione <b>riproducibile</b>: una soglia scelta a mano e chiamata &#171;calibrata&#187; &egrave; peggio del non averla.</li>
+      <li><b>Azioni di moderazione vere</b> collegate alla coda antifrode. Oggi la console <b>mostra e spiega, non punisce</b>; ogni azione dovr&agrave; essere reversibile e dire <b>chi</b> l&apos;ha presa.</li>
+      <li><b>Pagina profilo dei traguardi.</b> Il singolo attestato si condivide dal 30/7 (rel. 58) e il pannello Quest &egrave; nella Dashboard: manca la pagina che li <b>raccoglie</b>.</li>
+      <li><b>Reel automatici</b> &mdash; da un testo o da un gruppo di foto a un verticale montato. Il difficile non &egrave; montare, che sappiamo gi&agrave; fare: &egrave; <b>decidere il ritmo</b>.</li>
+      <li><b>Diagrammi di flusso dal testo.</b> Le caselle si dispongono gi&agrave; da sole seguendo le frecce; manca il pezzo davanti, e il formato intermedio dev&apos;essere <b>nodi e archi verificabili</b>, non testo libero.</li>
+      <li><b>Studio Video: transizioni e titoli animati</b>, pi&ugrave; ritaglio e keyframe. <b>La rel. 63 diceva &#171;restano solo i primi due&#187;: controllando il codice il 31/7 non &egrave; esatto</b>, sono quattro. Chiuse davvero: multi-traccia, testi trascinabili nel tempo, clip che sopravvivono al ricaricamento, filtri, velocit&agrave;, sottotitoli automatici. L&apos;animazione dei testi oggi <b>si vede in anteprima e non nel file esportato</b>. In pausa per scelta di Marco.</li>
+      <li><b>Editoriale completo</b> en/it/pt/ru, pi&ugrave; <b>arabo/RTL</b> e <b>CJK</b>. I 32 dizionari sono tutti europei: RTL e CJK non sono traduzioni, sono impaginazione.</li>
+      <li><b>Voto e moderazione della roadmap</b>, ciclo ticket&rarr;rilascio. Le colonne ci sono; accanto, nel codice, c&apos;&egrave; scritto &#171;regole di voto: da definire&#187;.</li>
+      <li><b>SDK plugin interno</b> (permessi e sandbox) e <b>workflow n8n esportabili</b>. n8n &egrave; nostro e vivo; nel repository &egrave; solo una parola.</li>
+      <li><b>Adapter distribuito del rate-limit</b>: pronta &egrave; la <b>giuntura</b> (<code>setRateLimitStore</code>), l&apos;adapter va scritto &mdash; e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
     </ol>
   </div>
 
   <h2>Aperto, ma non mio</h2>
   <div class="grid">
+    <article class="card warn"><span class="tag warn">DA RIPETERE OGNI VOLTA</span><h3>Search Console: premere &#171;Richiedi esame&#187;</h3><p>La causa di &#171;pagine ingannevoli&#187; &egrave; chiusa dal 29/7 e <b>riverificata il 31/7</b>: nessun SVG fra i tipi accettati, n&eacute; da <code>/api/upload</code> n&eacute; dagli allegati, e i file serviti dal nostro dominio escono con <code>default-src &apos;none&apos;; sandbox</code>. <b>Ma il flag non si spegne da solo.</b> Finch&eacute; nessuno preme quel pulsante, Chrome pu&ograve; mostrare l&apos;interstiziale rosso sul sito.</p></article>
+    <article class="card key"><span class="tag key">SERVE MARCO · COSTA ZERO</span><h3>Un sito di prova gemello di quello vero</h3><p>Scritto il 30/7 e <b>mai entrato in nessuna coda</b> fino a oggi. <code>npm run staging</code> riproduce la CI <b>sul mio computer</b>: &egrave; un&apos;altra cosa. Un ambiente vero costa <b>zero</b> &mdash; un ramo <code>staging</code> su Vercel (le anteprime sono nel piano gratuito) pi&ugrave; un ramo del database su Neon, isolato e usa-e-getta. Va fatto <b>prima</b> dei beta tester: da quando qualcuno usa il sito davvero, provare in produzione smette di essere accettabile. I due account sono suoi.</p></article>
     <article class="card key"><span class="tag key">1g · IMPOSSIBILE</span><h3>Diff pixel contro il mockup</h3><p>Serve il <b>PNG del mockup su disco</b>. Ce l&apos;ho come immagine in conversazione, non come file: senza un originale da dare allo strumento non è un lavoro rimandato, è un lavoro che non si può fare.</p></article>
     <article class="card key"><span class="tag key">2f · SERVE MARCO</span><h3>Generare musica con l&apos;AI</h3><p>Chiesto e mai entrato in roadmap. Esiste solo la musica di <b>sottofondo</b> nello Studio Video. Servono le repository che Marco aveva indicato.</p></article>
     <article class="card key"><span class="tag key">2j · SERVE UN DETTAGLIO</span><h3>Il «+» da telefono nell&apos;editor vero</h3><p>Nel demo è presente, visibile e raggiungibile col dito (verificato con <code>elementFromPoint</code>, non col clic automatico). Nell&apos;editor vero la testata sotto <code>lg</code> è una striscia con <code>overflow-x-auto</code>, che può portare il pulsante fuori vista. Serve sapere cosa succede quando lo si preme.</p></article>

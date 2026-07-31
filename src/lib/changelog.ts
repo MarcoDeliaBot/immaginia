@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-73",
+    date: "2026-07-31",
+    title: "L'elenco dei lavori dice di nuovo la verita'",
+    changes: [
+      {
+        kind: "corretto",
+        text: "La pagina della roadmap prometteva ancora, dopo nove versioni, una cosa gia' fatta il 30 luglio: la casella «per il tuo brand» accanto ai modelli, che si ricorda da allora. Adesso l'elenco dei lavori in corso vive in un posto solo, e un controllo automatico impedisce che torni a raccontare il passato.",
+      },
+      {
+        kind: "migliorato",
+        text: "Tre lavori che avevamo promesso e poi perso di vista tornano nell'elenco: i reel montati da soli, i diagrammi di flusso scritti dall'AI, e le transizioni dello Studio Video.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-72",
     date: "2026-07-31",
     title: "Le immagini si alleggeriscono da sole",

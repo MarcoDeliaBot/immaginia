@@ -2229,6 +2229,126 @@ check(
   "lo spazio usato si ricalcola dai file, e ha la sua prova in browser",
 );
 
+// ═══════════════════════════════════════════════════════════════════════════
+// LA CODA CANONICA (31/7, rel. 73) — l'UNICO posto dove la coda esiste
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// PERCHE' ESISTE. Il 29/7 (rel. 49) questo file aveva gia' registrato la
+// diagnosi: «un gate scritto una riga per volta protegge il passato, non il
+// presente». Il rimedio di allora e' stato... un'altra manciata di righe
+// scritte a mano, una per release. Due giorni dopo il difetto era tornato,
+// identico e per lo stesso motivo:
+//
+//   · i controlli della rel. 63 verificano che la presentazione nasca col brand
+//     e che `atempo` non superi 2 — cioe' che la FUNZIONE sia arrivata;
+//   · NESSUNO verificava che la CODA avesse smesso di prometterla.
+//
+// Risultato: 249/249 verde mentre `docs/STATO.html` prometteva da NOVE release
+// la casella «per il tuo brand» (chiusa dalla rel. 63), la coda di ROADMAP.md
+// prometteva da SEDICI release il blog dal pannello (chiuso dalla rel. 57), e
+// tre lavori scritti il 30/7 non erano entrati in NESSUN elenco.
+//
+// COME FUNZIONA. Sotto c'e' UN elenco. Ogni voce dice:
+//   `stato`   — la frase che deve comparire in docs/STATO.html
+//   `pubblica`— la frase che deve comparire sulla roadmap pubblica
+// e `CHIUSE` elenca cio' che non puo' piu' comparire da nessuna delle due.
+//
+// Il controllo guarda in DUE direzioni: una voce aperta che manca da una
+// superficie e' rossa, e una voce chiusa che ricompare e' rossa. Per chiudere
+// un lavoro si sposta UNA riga da `CODA_CANONICA` a `CHIUSE`, e le due code
+// sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
+const CODA_CANONICA = [
+  { nome: "MUSA V2", stato: "Calibrazione di MUSA V2", pubblica: "Calibrazione di MUSA V2" },
+  { nome: "moderazione", stato: "Azioni di moderazione vere", pubblica: "Azioni di moderazione vere" },
+  { nome: "traguardi", stato: "Pagina profilo dei traguardi", pubblica: "Pagina profilo dei traguardi" },
+  { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
+  { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
+  { nome: "transizioni video", stato: "transizioni e titoli animati", pubblica: "transizioni e titoli animati" },
+  { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
+  { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
+  { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
+  { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
+];
+// La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
+// frase ovunque pescherebbe le note di release che la nominano per dire che e'
+// CHIUSA — cioe' il gate leggerebbe una chiusura e la scriverebbe come apertura.
+const codaStato = stato.slice(
+  stato.indexOf("Cosa posso fare autonomamente"),
+  stato.indexOf("Aperto, ma non mio"),
+);
+const codaPubblica = publicPage.slice(
+  publicPage.indexOf("const autonomous = ["),
+  publicPage.indexOf("const active = ["),
+);
+check(
+  codaStato.length > 200 && codaPubblica.length > 200,
+  "le due code si trovano ancora al loro posto (sezione isolata, non file intero)",
+);
+for (const voce of CODA_CANONICA) {
+  check(
+    codaStato.includes(voce.stato),
+    `coda: «${voce.nome}» e' in docs/STATO.html`,
+  );
+  check(
+    codaPubblica.includes(voce.pubblica),
+    `coda: «${voce.nome}» e' sulla roadmap pubblica`,
+  );
+}
+// AL CONTRARIO. Ogni riga qui e' un lavoro CONSEGNATO: se ricompare in una coda,
+// quella coda sta promettendo il passato. La frase e' scelta corta e propria
+// della voce — non una parola comune che apparirebbe per caso.
+const CHIUSE = [
+  { nome: "casella «per il tuo brand» (rel. 63)", frase: "non si ricorda" },
+  { nome: "blog scrivibile dal pannello (rel. 57)", frase: "blog scrivibile dal pannello" },
+  { nome: "sottotitoli automatici (26/7)", frase: "sottotitoli automatici (Whisper)" },
+  { nome: "velocita' delle clip (rel. 63)", frase: "clip a velocita' variabile da fare" },
+  { nome: "export GIF (rel. 55)", frase: "Export animato in GIF" },
+];
+for (const voce of CHIUSE) {
+  check(
+    !codaStato.includes(voce.frase) && !codaPubblica.includes(voce.frase),
+    `coda: «${voce.nome}» NON e' piu' promessa da nessuna delle due`,
+  );
+}
+// LA DATA. Era ferma al 30 luglio mentre ROADMAP.md diceva 31: la versione e'
+// una costante controllata, la data accanto era testo libero che nessuno
+// guardava. Si deriva dal file invece di essere ripetuta a mano.
+const dataRoadmap = roadmap.match(/Aggiornata: \*\*(\d+ \w+ \d{4})\*\*/)?.[1];
+check(
+  Boolean(dataRoadmap) && stato.includes(`aggiornata ${dataRoadmap}`),
+  `docs/STATO.html porta la data di ROADMAP.md (${dataRoadmap})`,
+);
+// IL DOCUMENTO PER GLI ASSISTENTI ESTERNI porta la versione corrente. Era una
+// riga libera, proprio nel file che esiste perche' un assistente non riproponga
+// il fatto: se resta indietro fa esattamente il danno che deve impedire.
+check(
+  chatgpt.includes(`Versione corrente della roadmap: ${version}`),
+  `docs/CONDIVIDERE-CON-CHATGPT.md porta la versione ${version}`,
+);
+// LA CODA STA IN CIMA, come il file dichiara alla riga 29. Per sedici release
+// non c'era: l'unico elenco vivo stava dentro le note della release 49, a
+// duemilaottocento righe di distanza. Si controlla la POSIZIONE, non l'esistenza.
+check(
+  roadmap.includes("## 🧭 CODA CORRENTE") &&
+    roadmap.indexOf("## 🧭 CODA CORRENTE") < roadmap.indexOf("## ✅ RELEASE"),
+  "ROADMAP.md ha la coda corrente IN CIMA, prima delle note di release",
+);
+// La voce 2i e' chiusa dalla rel. 55: non puo' restare 🟡, che per la legenda
+// di questo progetto conta come ROSSO.
+check(
+  !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
+  "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 73 (31/7) — i documenti riallineati ─────────────────────────────
+check(
+  roadmap.includes("RELEASE 2026.07.31-73") &&
+    changelog.includes("2026.07.31-73") &&
+    continua.includes("2026.07.31-73") &&
+    publicPage.includes("l'elenco dei lavori in corso vive in un posto solo"),
+  "la release 73 e' registrata ovunque, roadmap pubblica compresa",
+);
+
 console.log(
   `\n${failures.length ? "✗" : "✓"} roadmap consistency: ${
     total - failures.length

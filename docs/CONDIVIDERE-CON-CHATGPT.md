@@ -63,7 +63,7 @@ PRIVATO: non puoi leggerlo: ti incollo io i file che servono.
 Stack: Next.js 15 (App Router) + React 18 + TypeScript · Fabric.js 5.3 per
 il canvas · API con Hono · Drizzle ORM + Neon Postgres · NextAuth v5 ·
 Tailwind/shadcn. Deploy: push su main → Vercel automatico.
-Versione corrente della roadmap: 2026.07.31-72 (aggiorna questa riga quando
+Versione corrente della roadmap: 2026.07.31-73 (aggiorna questa riga quando
 cambia: un assistente che crede di essere a una versione vecchia ti propone
 cose già fatte).
 
@@ -105,12 +105,29 @@ ripubblicare lo stesso indirizzo lo riporta in vita) e l'ATTESTATO si condivide
 come IMMAGINE (`/attestato/<token>/og-image`, disegnata dal token firmato, zero
 letture del database).
 
-Cosa manca DAVVERO (riverificato il 30/7 contro il repository — la versione
-precedente di questa riga era gia' vecchia di due release, e prometteva le
-sezioni nell'elenco progetti che erano state consegnate il giorno dopo):
+Cosa manca DAVVERO (riverificato il 31/7 contro il repository — e stavolta
+l'elenco NON e' scritto a mano qui: e' lo stesso di `CODA_CANONICA` in
+`scripts/check-roadmap-consistency.mjs`, controllato automaticamente, perche'
+la versione del 30/7 aveva gia' dimenticato tre lavori):
 modifica simultanea in tempo reale, calibrazione MUSA V2, moderazione collegata
-all'antifrode, rate-limit distribuito, editoriale completo e arabo/RTL/CJK,
-voto sulla roadmap, SDK plugin, workflow n8n esportabili.
+all'antifrode, pagina profilo dei traguardi, reel automatici, diagrammi di
+flusso dal testo, transizioni e titoli animati dello Studio Video, rate-limit
+distribuito, editoriale completo e arabo/RTL/CJK, voto sulla roadmap, SDK
+plugin, workflow n8n esportabili.
+
+NON riproporre come da fare (sono FATTE, e sono gli errori gia' commessi):
+animazioni ed export video, penna Bezier, maschere sui livelli, creazione in
+blocco da CSV, mockup di prodotto, le sezioni della Dashboard sotto l'elenco
+dei progetti, sottotitoli automatici, velocita' delle clip video, presentazioni
+AI impaginate col brand, export GIF, la casella «per il tuo brand» accanto ai
+template.
+
+(Nota per chi manutiene questo file: la riga sopra e' stata scritta una prima
+volta con le parole esatte che un controllo automatico cerca per verificare che
+quel lavoro NON sia promesso — e il gate e' diventato rosso, giustamente: una
+ricerca di stringa non distingue «elencato come fatto» da «promesso». Quando
+aggiungi una voce a questo elenco, controlla che la frase non sia quella
+sorvegliata, oppure isola la sezione nel gate.)
 
 Regole del progetto (non negoziabili):
 - Solo AI e strumenti gratuiti; modelli che girano nel browser quando si può

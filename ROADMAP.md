@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -27,9 +27,58 @@
 > Non è sul VPS ServerPlan e non consuma le sue risorse.
 >
 > **Fonte di verità degli stati:** release e coda corrente in cima a questo
-> file. Le sezioni chiamate **STORICO** conservano decisioni e fotografie del
-> momento, ma i loro vecchi simboli non riaprono un lavoro chiuso. Il controllo
-> automatico `test:roadmap-consistency` verifica versione e task canonici.
+> file — vedi **🧭 CODA CORRENTE** qui sotto. Le sezioni chiamate **STORICO**
+> conservano decisioni e fotografie del momento, ma i loro vecchi simboli non
+> riaprono un lavoro chiuso. Il controllo automatico `test:roadmap-consistency`
+> verifica versione e task canonici.
+>
+> 🆕 **Dal 31/7 (rel. 73) la coda esiste in UN posto solo**: `CODA_CANONICA` in
+> `scripts/check-roadmap-consistency.mjs`. Le due code visibili — `docs/STATO.html`
+> e la roadmap pubblica — sono **derivate** da lì e controllate nelle due
+> direzioni: una voce aperta che manca è rossa, una voce chiusa che ricompare
+> è rossa. Per chiudere un lavoro si sposta **una riga** in quell'elenco. Il
+> motivo è scritto nella release 73: per sedici release questa regola ha
+> indicato un posto vuoto, e ogni coda ha derivato per conto suo.
+
+---
+
+## 🧭 CODA CORRENTE — 31/7, dopo la release 73 · **l'unico elenco valido**
+
+> **Perché nasce adesso.** La riga 29 di questo file dice da sempre: «Fonte di
+> verità degli stati: release e **coda corrente in cima a questo file**». In
+> cima non c'era nessuna coda. L'unico elenco vivo stava **duemilaottocento
+> righe più in basso**, dentro le note della release 49, e prometteva ancora
+> «blog scrivibile dal pannello» e «barra delle aree nell'admin» — consegnati
+> dalla release 57, **sedici release fa**. Una regola che nessuno può seguire
+> perché il posto che nomina è vuoto non è una regola: è un permesso a
+> improvvisare. Da qui in avanti la coda sta dove il file ha sempre detto.
+
+### Miei — li posso fare da solo, non aspettano nessuno
+
+| # | Voce | Il confine da non fingere completato |
+|---|---|---|
+| 1 | **Calibrazione di MUSA V2** su dati simulati, con pannello di confronto storico fra i tre bracci | I numeri devono uscire da una simulazione **riproducibile**. Una soglia scelta a mano e chiamata «calibrata» è peggio del non averla: non si sa più che cosa si sta misurando |
+| 2 | **Azioni di moderazione vere** collegate alla coda antifrode | Oggi `admin-abuse-console.tsx` dichiara nel codice «nessun account viene bloccato da qui: la coda spiega i segnali». Ogni azione dev'essere **reversibile** e lasciare scritto **chi** l'ha presa |
+| 3 | **Pagina profilo dei traguardi** | Il singolo attestato si condivide dal 30/7 (rel. 58) e il pannello Quest sta nella Dashboard: manca la pagina che li **raccoglie** |
+| 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo |
+| 5 | **Diagrammi di flusso dal testo** — *aggiunta il 30/7 e mai entrata in nessuna coda* | `connector-links.ts` dispone già le caselle seguendo le frecce. Il formato intermedio dev'essere **nodi e archi verificabili**, non testo libero da interpretare |
+| 6 | **Studio Video: transizioni e titoli animati** (più **ritaglio** e **keyframe**) | ⚠️ *La rel. 63 scriveva «restano solo transizioni e titoli animati». **Ho controllato il codice il 31/7 e non è esatto.*** Chiuse davvero: multi-traccia (video/testo/audio con corsie), testi trascinabili sulla timeline, persistenza delle clip in IndexedDB, filtri, velocità, sottotitoli automatici. Restano **quattro**: transizioni · **animazione dei testi nell'export** (oggi si cuociono a regime: l'ingresso/uscita si vede in anteprima e **non nel file**, limite dichiarato in `page.tsx:1252`) · **ritaglio** · **keyframe**. In pausa per decisione di Marco — la pausa è sua, non un blocco tecnico |
+| 7 | **Editoriale completo** en/it/pt/ru, più **arabo/RTL** e **CJK** | I 32 dizionari sono **tutti europei**. RTL e CJK non sono traduzioni: sono impaginazione, e si vedono solo provandole |
+| 8 | **Voto e moderazione della roadmap**, ciclo ticket→rilascio | `tickets` ha già `roadmapPublic` e `roadmapStatus`; accanto, nel codice, c'è scritto «regole di voto/moderazione: da definire». Definirle è il lavoro |
+| 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
+| 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
+
+### Non miei — aspettano qualcosa che non ho
+
+| Voce | Che cosa manca, esattamente |
+|---|---|
+| 🔴 **Search Console: premere «Richiedi esame»** | La causa di «pagine ingannevoli» è chiusa dal 29/7 e riverificata il 31/7 (niente SVG fra i caricamenti, file serviti con `default-src 'none'; sandbox`). **Il flag non si spegne da solo.** Finché nessuno preme quel pulsante, Chrome può mostrare l'interstiziale rosso sul sito |
+| **1g · diff pixel col mockup** | Il PNG del mockup **su disco**. Esiste come immagine in conversazione, non come file |
+| **2f · musica con l'AI** | Le repository che Marco aveva indicato |
+| **2j · il «+» da telefono nell'editor vero** | Sapere **cosa deve succedere** quando lo si preme |
+| **Sito di prova gemello** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Costa **zero** (ramo `staging` su Vercel + ramo del database su Neon), ma tocca due account che sono suoi. Va fatto **prima** dei beta tester: da quando qualcuno usa il sito davvero, provare in produzione smette di essere accettabile |
+| **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
+| **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 ---
 
@@ -93,6 +142,102 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+## ✅ RELEASE 2026.07.31-73 — la coda torna in cima, e smette di promettere il fatto
+
+**Nessuna funzione nuova. Una rilettura integrale del repository su richiesta di
+Marco**, con la verifica completa prima di toccare qualsiasi documento.
+
+### Prima la verifica, perché senza non si può dire niente
+
+`npx tsc --noEmit` pulito · ESLint `--max-warnings=0` pulito · `npm audit
+--omit=dev` **0 vulnerabilità** · unitari **1296/1296** (223 suite) · resilienza
+**41/41** · prove e2e **148 citate, nessuna orfana** · budget **EXIT=0** con
+l'editor a **416.117 B raw** su 420.000 e **143.221 B gzip** su 150.000 ·
+`npm run staging` **12 suite su 12 verdi**, audit SEO compreso: **37 URL, 37
+titoli distinti, 37 con og:image**.
+
+Il prodotto stava bene. **A stare male erano i documenti**, e in un modo che
+questo progetto ha già pagato tre volte.
+
+### 1 · La coda non era dove il file diceva
+
+La riga 29 dichiara da sempre che «la coda corrente sta **in cima a questo
+file**». In cima non c'era niente: l'unico elenco vivo stava a **duemilaottocento
+righe**, dentro le note della release 49, e prometteva ancora **«blog scrivibile
+dal pannello»** e **«barra delle aree nell'admin»** — chiusi dalla **release
+57**, sedici release fa.
+
+Adesso la coda sta in cima, dove il file ha sempre detto che stesse.
+
+### 2 · `docs/STATO.html` prometteva come da fare una cosa consegnata il 30/7
+
+Nella coda di STATO.html c'era ancora: *«La casella "per il tuo brand" accanto ai
+template non si ricorda: si riazzera a ogni apertura della Dashboard.»*
+
+**Si ricorda dalla release 63**, cioè da nove release. Il codice è verificabile
+in tre righe: `templates-section.tsx` legge `immaginia.templates.conBrand` in un
+effetto e lo riscrive a ogni cambio.
+
+### 3 · Tre lavori aggiunti il 30/7 non erano entrati in nessuna coda
+
+**Reel automatici**, **diagrammi di flusso dal testo** e il **sito di prova
+gemello** sono stati scritti il 30/7 in cima a questo file, in un blocco di
+risposta a Marco — e **non sono mai stati riportati in nessuno dei tre elenchi
+di lavoro**. Un lavoro che vive solo dentro la risposta a una domanda è un lavoro
+che sparisce quando la domanda invecchia.
+
+### Perché i gate non l'hanno vista, di nuovo
+
+`check-roadmap-consistency` era a **249/249 verde** per tutto il tempo, e aveva
+ragione: **nessuno dei suoi controlli guardava queste cose.** I controlli della
+release 63 verificano che la presentazione nasca col brand e che `atempo` non
+superi 2 — cioè che **la funzione sia arrivata**. Nessuno verifica che la coda
+**abbia smesso di prometterla**.
+
+È esattamente la frase scritta il 29/7 in questo file: *«un gate scritto una riga
+per volta protegge il passato, non il presente»*. Era stata scritta come diagnosi
+e **si è riavverata**, perché il rimedio di allora era ancora una riga per volta.
+
+### Il rimedio: un elenco solo, e i controlli che si derivano da lui
+
+La coda canonica adesso vive **in un posto solo** dentro il gate
+(`CODA_CANONICA`), e ogni voce porta con sé tre cose: la frase che deve comparire
+in `docs/STATO.html`, quella che deve comparire sulla **roadmap pubblica**, e le
+frasi che **non devono più comparire da nessuna parte** perché quel lavoro è
+chiuso.
+
+La differenza è tutta qui: prima si aggiungeva un controllo *dopo* aver
+consegnato, e ci si ricordava di farlo. Adesso, per chiudere una voce, si
+**sposta una riga** in quell'elenco — e le due superfici sono obbligate a
+seguirla, in tutte e due le direzioni. Chi dimentica una coda diventa **rosso**,
+non silenzioso.
+
+In più due controlli che sarebbero bastati a prendere questa deriva:
+la **data** stampata su STATO.html deve coincidere con quella dichiarata qui (era
+ferma al 30 luglio), e `docs/CONDIVIDERE-CON-CHATGPT.md` deve portare la
+**versione corrente** — era una riga libera che nessuno guardava, nel documento
+che esiste apposta perché un assistente esterno non riproponga il fatto.
+
+### 4 · Due stati sbagliati dentro i documenti
+
+**La voce 2i era ancora 🟡.** Il suo ultimo passo — indicare l'oggetto col dito —
+è stato consegnato dalla **release 55**, con 13 unitari e 11 prove in browser.
+Per la legenda di questo file 🟡 vuol dire «da finire», e conta come **rosso**:
+era un lavoro chiuso che si dichiarava aperto.
+
+**`LANCIO.md` era fermo al 20 luglio.** Avvertiva di un segnaposto `P.IVA
+IT0000000000` nel piè di pagina che **non esiste più** (sostituito con ragione
+sociale e partita IVA vere) e descriveva Stripe come «codice pronto» quando dalla
+release 59 l'accesso segue davvero il pagamento e dalla 67 il prezzo esiste.
+
+### Verifica dopo le modifiche
+
+Coerenza roadmap **249 → 280** controlli, tutti verdi, e verificata **nelle due
+convenzioni di fine riga** (CRLF come qui, LF come il checkout della CI).
+Controprova dei controlli nuovi, perché un controllo mai visto fallire non si sa
+se guarda davvero: **rimettendo in coda una qualunque delle voci chiuse, il gate
+diventa rosso e la nomina**.
 
 ## ✅ RELEASE 2026.07.31-72 — lo spazio ha un limite, e la compressione lo fa bastare
 
@@ -1504,7 +1649,14 @@ migrazione»**. Finché non lo fai la colonna dice «—» e non si rompe niente
 
 ---
 
-## 🟡 2i — LIVELLI MAGICI SU PIÙ OGGETTI: la misura, e il primo pezzo
+## ✅ 2i — LIVELLI MAGICI SU PIÙ OGGETTI: chiusa dalla release 55
+
+> **Stato corretto il 31/7 (rel. 73).** Questo titolo è rimasto 🟡 — cioè, per la
+> legenda di questo file, **rosso** — per nove release dopo che il lavoro era
+> finito. L'ultimo passo, *indicare l'oggetto col dito*, è stato consegnato dalla
+> **release 55** il 30/7 con 13 prove unitarie e 11 in browser: il testo qui sotto
+> è la fotografia del 29/7, quando ne restava uno. Si conserva perché la misura
+> che contiene (25-40 MB contro 395 kB) è la ragione per cui la strada è quella.
 
 **La roadmap chiedeva di misurare prima il costo in byte. Misurato, e la
 risposta cambia la strada.**
@@ -2822,12 +2974,20 @@ costante controllata e la data accanto era testo libero che nessuno guardava.
 > l'export GIF. Sono cancellate da qui e hanno la loro sezione sopra — la data
 > di chiusura è l'unica cosa che rende verificabile una chiusura.
 
+> ⚠️ **SUPERATA il 31/7 dalla release 73. Non è più la coda: è la fotografia del
+> 29/7.** Questo elenco è rimasto l'**unico** vivo per sedici release, a
+> duemilaottocento righe dalla cima, mentre il file dichiarava che la coda
+> stesse in cima — e ha continuato a promettere «blog scrivibile dal pannello» e
+> «sidebar dell'admin» **chiusi dalla release 57**. L'elenco valido è
+> **🧭 CODA CORRENTE**, in cima al file.
+
 Aperti **e miei**: ~~il pulsante che corregge~~ ✅ rel. 55 · ~~2i, ultimo
 passo~~ ✅ rel. 55 · ~~export GIF~~ ✅ rel. 55 ·
 ~~multi-brand~~ ✅ rel. 56 (resta «Per il tuo brand» nei template) · ~~avatar fuori dal database (D4)~~ ✅ rel. 56 ·
 ~~**CI in job paralleli**~~ ✅ rel. 56 (sedici minuti di attesa diventano otto) ·
-**blog scrivibile dal pannello** e **sidebar dell'admin** (ricerca fatta, in
-cima a questo file) · calibrazione MUSA V2 · moderazione collegata
+~~**blog scrivibile dal pannello**~~ ✅ rel. 57 · ~~**sidebar dell'admin**~~ ✅
+rel. 57 (erano le due voci che questo elenco ha continuato a promettere per
+sedici release) · calibrazione MUSA V2 · moderazione collegata
 all'antifrode · adapter Redis del rate-limit · editoriale e RTL/CJK · voto sulla
 roadmap · SDK plugin · workflow n8n.
 
