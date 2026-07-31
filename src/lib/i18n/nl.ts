@@ -2009,4 +2009,12 @@ export const nl: Record<TranslationKey, string> = {
   "video.speed": "Snelheid",
   "board.stagePubblicato": "Gepubliceerd",
   "premi.title": "Beloningen",
+  "np.cat.hero": "Hero en webbanners",
+  "np.hero.desc": "Professionele afbeeldingen voor artikelen, blogs, homepages en Shopify-winkels.",
+  "np.f.heroArticolo": "Artikel-hero",
+  "np.f.heroFullHd": "Full HD-hero",
+  "np.f.heroOpenGraph": "Sociale en Open Graph-preview",
+  "np.f.heroShopifyDesktop": "Shopify-hero, desktop",
+  "np.f.heroShopifyMobile": "Shopify-hero, telefoon",
+  "np.hero.shopifyNote": "Het resultaat kan per Shopify-thema verschillen: thema's snijden banners op volle breedte op elk scherm anders bij. Houd het belangrijke deel in het midden.",
 };

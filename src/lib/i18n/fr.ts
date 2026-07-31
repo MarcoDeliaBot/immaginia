@@ -2006,4 +2006,12 @@ export const fr: Record<TranslationKey, string> = {
   "video.speed": "Vitesse",
   "board.stagePubblicato": "Publié",
   "premi.title": "Récompenses",
+  "np.cat.hero": "Hero et bannières web",
+  "np.hero.desc": "Des images professionnelles pour articles, blogs, pages d'accueil et boutiques Shopify.",
+  "np.f.heroArticolo": "Hero d'article",
+  "np.f.heroFullHd": "Hero Full HD",
+  "np.f.heroOpenGraph": "Aperçu social et Open Graph",
+  "np.f.heroShopifyDesktop": "Shopify hero, ordinateur",
+  "np.f.heroShopifyMobile": "Shopify hero, téléphone",
+  "np.hero.shopifyNote": "Le rendu peut changer selon votre thème Shopify : les thèmes recadrent les bannières pleine largeur différemment sur chaque écran. Gardez l'essentiel au centre.",
 };

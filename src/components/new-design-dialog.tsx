@@ -14,10 +14,11 @@ import { Link2, Link2Off, Loader2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n, TranslationKey } from "@/lib/i18n";
 import { FORMATI_SOCIAL } from "@/lib/social-formats";
+import { FORMATI_HERO } from "@/features/hero/formati-hero";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-type Cat = "social" | "print" | "web" | "business";
+type Cat = "hero" | "social" | "print" | "web" | "business";
 
 interface Fmt {
   key: TranslationKey;
@@ -92,6 +93,11 @@ const FormatoBottone = ({
 );
 
 const FORMATS: Fmt[] = [
+  // ── Hero e banner web (31/7, Marco: «manca il formato HERO») ──
+  // Stessa regola dei social: le misure vivono in UN posto solo
+  // (`features/hero/formati-hero.ts`) e qui si importano. Ricopiarle avrebbe
+  // creato il secondo elenco che il 29/7 è già costato una misura sbagliata.
+  ...FORMATI_HERO.map((f) => ({ key: f.key, w: f.w, h: f.h, cat: "hero" as Cat })),
   // ── Social ──
   // UNA SOLA SORGENTE (29/7): le misure vivono in `lib/social-formats.ts`,
   // condivise col menu che si apre da «Post social» sulla Dashboard. Due
@@ -121,6 +127,9 @@ const FORMATS: Fmt[] = [
 ];
 
 const CATS: { k: Cat; label: TranslationKey }[] = [
+  // «Hero e banner web» sta PRIMA di Social, e non per gerarchia: chi apre
+  // questo dialogo per un articolo cerca la testata, e finora non la trovava.
+  { k: "hero", label: "np.cat.hero" },
   { k: "social", label: "np.cat.social" },
   { k: "print", label: "np.cat.print" },
   { k: "web", label: "np.cat.web" },
@@ -237,6 +246,22 @@ export const NewDesignDialog = ({
                 </div>
               </section>
             ))}
+          {cat === "hero" && (
+            <>
+              <p className="mb-3 text-[13.5px] leading-snug text-muted-foreground">
+                {t("np.hero.desc")}
+              </p>
+              {/* La nota Shopify sta QUI, sopra i formati, e non dentro il
+                  bottone: la si deve leggere PRIMA di scegliere, perché
+                  riguarda come si compone l'immagine, non cosa si clicca. */}
+              <p
+                data-testid="np-hero-shopify-note"
+                className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[13px] leading-snug text-amber-900"
+              >
+                {t("np.hero.shopifyNote")}
+              </p>
+            </>
+          )}
           <div className={cat === "social" ? "hidden" : "grid grid-cols-2 gap-2 sm:grid-cols-3"}>
             {list.map((f) => (
               <button

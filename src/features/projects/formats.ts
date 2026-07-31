@@ -3,6 +3,8 @@
 // (nome tradotto in tutte le lingue) + le dimensioni. Ordine = dal più usato.
 import type { TranslationKey } from "@/lib/i18n";
 
+import { FORMATI_HERO } from "@/features/hero/formati-hero";
+
 export interface DesignFormat {
   key: TranslationKey;
   w: number;
@@ -12,6 +14,12 @@ export interface DesignFormat {
 }
 
 export const DESIGN_FORMATS: DesignFormat[] = [
+  // ── Hero e banner web (31/7) ──
+  // Si IMPORTANO, non si ricopiano: questo file e il dialogo «Crea nuovo» sono
+  // due consumatori della stessa misura, ed è esattamente la situazione in cui
+  // il 29/7 sono nati due elenchi che si sono disallineati. In cima perché chi
+  // cerca «hero» sta cercando questo, e prima non trovava niente.
+  ...FORMATI_HERO.map(({ key, w, h, extra }) => ({ key, w, h, extra })),
   { key: "format.postInstagram", w: 1080, h: 1080, extra: ["ig", "social", "quadrato"] },
   { key: "format.story", w: 1080, h: 1920, extra: ["reel", "instagram", "tiktok", "verticale"] },
   { key: "format.postFacebook", w: 1200, h: 630, extra: ["fb", "social"] },

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-76",
+    date: "2026-07-31",
+    title: "Il formato hero per articoli, blog e negozi",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Fra i formati c'e' una categoria nuova, «Hero e banner web»: l'immagine di testata di un articolo (1600x900 o 1920x1080), l'anteprima che compare quando incolli il link da qualche parte (1200x630) e i due banner per Shopify, quello largo del computer (1600x500) e quello verticale del telefono (800x1200).",
+      },
+      {
+        kind: "migliorato",
+        text: "Sui banner Shopify c'e' scritto, prima di scegliere, che il tuo tema puo' ritagliarli in modo diverso su ogni schermo — e cosa fare: tenere al centro la parte importante.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-75",
     date: "2026-07-31",
     title: "Un tetto su quanto pesa aprire l'editor",

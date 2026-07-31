@@ -2006,4 +2006,12 @@ export const ru: Record<TranslationKey, string> = {
   "video.speed": "Speed",
   "board.stagePubblicato": "Published",
   "premi.title": "Rewards",
+  "np.cat.hero": "Hero & web banners",
+  "np.hero.desc": "Professional images for articles, blogs, homepages and Shopify stores.",
+  "np.f.heroArticolo": "Article hero",
+  "np.f.heroFullHd": "Full HD hero",
+  "np.f.heroOpenGraph": "Social & Open Graph preview",
+  "np.f.heroShopifyDesktop": "Shopify hero, desktop",
+  "np.f.heroShopifyMobile": "Shopify hero, phone",
+  "np.hero.shopifyNote": "What you see can change with your Shopify theme: themes crop full-width banners differently on each screen. Keep the important part in the middle.",
 };

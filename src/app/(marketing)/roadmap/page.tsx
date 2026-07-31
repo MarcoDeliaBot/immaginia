@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-75";
+const ROADMAP_VERSION = "2026.07.31-76";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-76
+  "Fra i formati c'è «Hero e banner web»: l'immagine di testata di un articolo, l'anteprima che compare quando incolli il link, e i due banner per Shopify — quello largo del computer e quello verticale del telefono",
   // Release 2026.07.31-75 — non si vede da fuori, ma decide quanto in fretta
   // si apre l'editor per chiunque abbia una connessione lenta.
   "Adesso c'è un tetto automatico su quanto pesa aprire l'editor, e guarda tutto: prima ne controllava un quarto, e la parte più grossa poteva crescere senza che nessuno se ne accorgesse",
@@ -402,6 +404,16 @@ const autonomous = [
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
+  // ── Hero e banner web (31/7): la categoria e i cinque preset sono arrivati,
+  // queste sei sono il resto della richiesta.
+  "Hero Shopify: una coppia desktop e telefono collegata dentro lo stesso progetto, con la versione per telefono ricomposta e non semplicemente schiacciata",
+  "Una hero generata dall'AI con i testi che restano modificabili: titolo, sottotitolo e pulsante restano livelli veri, non stampati dentro l'immagine",
+  "Zone sicure e punto focale: guide che mostrano dove il tema può tagliare, e un punto dell'immagine che non deve mai uscire dall'inquadratura",
+  "Anteprima della hero dentro uno schermo grande e dentro un telefono, per vedere il ritaglio prima di pubblicare",
+  "Modelli pronti per le hero: editoriale, e-commerce, lancio prodotto, servizi — tutti coi livelli separati e modificabili",
+  "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
+  // Chiesta da Marco il 31/7, con lo screenshot.
+  "Nella bacheca, correggere il testo di una riga da spuntare senza cancellarla e riscriverla: oggi si può solo spuntare o togliere",
 ];
 
 const active = [

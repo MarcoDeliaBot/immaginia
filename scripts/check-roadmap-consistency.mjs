@@ -2268,6 +2268,17 @@ const CODA_CANONICA = [
   { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
+  // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
+  // venticinque sezioni. La categoria e i cinque preset sono consegnati dalla
+  // rel. 76; queste sono il resto, ognuna col suo confine in ROADMAP.md.
+  { nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
+  { nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
+  { nome: "hero: zone sicure", stato: "zone sicure, punto focale", pubblica: "one sicure e punto focale" },
+  { nome: "hero: anteprima responsive", stato: "anteprima responsive e confronto", pubblica: "dentro uno schermo grande e dentro un telefono" },
+  { nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
+  { nome: "hero: export SEO", stato: "esportazione WebP/ZIP con i campi SEO", pubblica: "sportazione delle hero in WebP" },
+  // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
+  { nome: "matitina checklist", stato: "matitina per correggere una riga", pubblica: "correggere il testo di una riga da spuntare" },
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
@@ -2340,6 +2351,56 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 76 (31/7) — il formato HERO ─────────────────────────────────────
+// UN ELENCO SOLO. Il dialogo «Crea nuovo» e la ricerca del Cockpit devono
+// IMPORTARE le misure hero, non ricopiarle: e' la situazione esatta in cui il
+// 29/7 sono nati due elenchi disallineati, con l'aggravante che una misura
+// sbagliata non da' errore — si scopre a pubblicazione fatta.
+const registroHero = read("src/features/hero/formati-hero.ts");
+check(
+  read("src/components/new-design-dialog.tsx").includes(
+    'from "@/features/hero/formati-hero"',
+  ) &&
+    read("src/features/projects/formats.ts").includes(
+      'from "@/features/hero/formati-hero"',
+    ),
+  "le misure hero si importano dal registro, non si ricopiano",
+);
+// LE CINQUE MISURE. Scritte qui perche' un controllo che rileggesse il registro
+// per confrontarlo con se stesso sarebbe verde per costruzione.
+check(
+  /w: 1600,\s*\n\s*h: 900/.test(registroHero) &&
+    /w: 1920,\s*\n\s*h: 1080/.test(registroHero) &&
+    /w: 1200,\s*\n\s*h: 630/.test(registroHero) &&
+    /w: 1600,\s*\n\s*h: 500/.test(registroHero) &&
+    /w: 800,\s*\n\s*h: 1200/.test(registroHero),
+  "i cinque preset hero portano le misure dichiarate",
+);
+// IL PRESET «RESPONSIVE» NON DEVE COMPARIRE finche' `PageState` non ha misure
+// per pagina: sarebbe un pulsante che crea due tavole identiche, cioe' il
+// «pulsante finto» che la richiesta vieta. Il controllo guarda la CAUSA — se un
+// giorno le pagine avranno una misura propria, questa riga va tolta insieme.
+check(
+  !registroHero.includes('key: "np.f.heroShopifyResponsive"') &&
+    !read("src/features/editor/utils/pages.ts").includes("larghezza?: number"),
+  "nessun preset responsive finche' le pagine non hanno misure proprie",
+);
+// LA PROVA GUARDA LA CHIAMATA AL SERVER, non il testo del bottone: un bottone
+// che mostra «1600 x 900» e crea un 1080x1080 passerebbe qualunque controllo
+// sul testo.
+check(
+  read("e2e/smoke-hero-formati.mjs").includes("corpo.width === 1600 && corpo.height === 500") &&
+    read("package.json").includes("e2e/smoke-hero-formati.mjs"),
+  "la prova hero legge il corpo della POST, ed e' in package.json",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-76") &&
+    changelog.includes("2026.07.31-76") &&
+    continua.includes("2026.07.31-76") &&
+    publicPage.includes("Hero e banner web"),
+  "la release 76 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 75 (31/7) — il tetto sul peso dell'editor ───────────────────────

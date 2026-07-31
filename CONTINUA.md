@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-75). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-76). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,71 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-76: il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome
+
+**Marco: «Tra i formati tra cui scegliere, manca il formato HERO»**, con allegata
+una specifica in venticinque sezioni scritta da ChatGPT.
+
+### L'onestà sulla misura, prima di tutto
+
+Quella specifica **non è una release**: è un cantiere di settimane. Questa
+consegna porta la cosa chiesta per prima — il formato che mancava — per intero
+e verificata. Il resto è in coda, sei voci col confine scritto.
+
+### L'architettura trovata
+
+`components/new-design-dialog.tsx` ha quattro categorie in `CATS`, i formati in
+`FORMATS`, e **un solo** aggancio: `onCreate(w, h)`. Le misure dei social
+vivono già in un file solo (`lib/social-formats.ts`) dal 29/7. Le tavole sono le
+**pagine** (`editor/utils/pages.ts`), e le misure stanno su `projects`.
+
+### L'ostacolo, che ha un nome preciso
+
+**La coppia «Shopify Responsive» oggi non è costruibile.** `PageState` è
+`{ id, name, json }` — **nessuna misura per pagina** — e `projects` ha **una
+sola** coppia `width`/`height`. Tutte le pagine di un progetto sono grandi
+uguali, per costruzione. Farlo vuol dire portare le misure dentro la pagina e
+seguirle in tutto ciò che legge `project.width`: editor, miniature, export,
+duplicazione, e i progetti **già esistenti**.
+
+Quindi il preset «Responsive» **non c'è**. Metterlo come pulsante che crea due
+tavole della stessa misura sarebbe il pulsante finto che la specifica vieta.
+
+### Cosa c'è
+
+Cinque preset (1600×900, 1920×1080, 1200×630, 1600×500, 800×1200) più il
+personalizzato, in una categoria che sta **prima** dei social. Le misure in
+**un file solo**, importato sia dal dialogo sia dalla ricerca del Cockpit —
+prima che nasca il secondo elenco, come successe ai social.
+
+La nota Shopify sta **sopra** i formati e dice **due** cose: che il tema
+ritaglia diversamente, **e cosa fare**. Una cautela senza rimedio è un
+disclaimer.
+
+La validazione **rifiuta invece di aggiustare**: `"1600px"` non si legge
+(`parseInt` indovinerebbe), i decimali non si arrotondano, `NaN` e infinito sono
+respinti apposta perché passerebbero un `n > 0`.
+
+### Le prove, e quella che mi ha corretto
+
+23 unitarie con le misure **riscritte a mano** dentro la prova. In browser si
+legge il **corpo della POST**: 1600×500, non il testo del bottone.
+
+**Una prova mi ha corretto**: avevo previsto che 1600×901 non avesse etichetta
+di rapporto. Sbagliavo — dista lo 0,11% da 16:9, cioè **è** 16:9 per qualunque
+occhio, ed è esattamente ciò per cui la tolleranza esiste.
+
+### La richiesta arrivata a metà lavoro
+
+Marco, con lo screenshot: **la matitina per correggere una riga di «Da
+spuntare»** nella scheda della bacheca. Verificato prima di rispondere:
+**manca su due strati** — il testo è uno `<span>` senza modifica, e la rotta
+`PATCH /:id/carte/:carta/voci/:voce` accetta **solo `{ fatta: boolean }`**.
+Non è «una funzione senza porta» come il nome della bacheca (rel. 70): manca
+davvero anche il server. Voce 17 della coda.
 
 ---
 

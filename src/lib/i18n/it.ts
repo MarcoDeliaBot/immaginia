@@ -2009,4 +2009,12 @@ export const it: Record<TranslationKey, string> = {
   "video.speed": "Velocità",
   "board.stagePubblicato": "Pubblicato",
   "premi.title": "Premi",
+  "np.cat.hero": "Hero e banner web",
+  "np.hero.desc": "Immagini professionali per articoli, blog, homepage e negozi Shopify.",
+  "np.f.heroArticolo": "Hero articolo",
+  "np.f.heroFullHd": "Hero Full HD",
+  "np.f.heroOpenGraph": "Anteprima social e Open Graph",
+  "np.f.heroShopifyDesktop": "Shopify hero, desktop",
+  "np.f.heroShopifyMobile": "Shopify hero, telefono",
+  "np.hero.shopifyNote": "Il risultato può cambiare in base al tema Shopify: i temi ritagliano i banner a tutta larghezza in modo diverso su ogni schermo. Tieni al centro la parte importante.",
 };

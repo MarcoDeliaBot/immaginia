@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.07.31-75</title>
+  <title>Immaginia · Stato 2026.07.31-76</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,23 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.07.31-75 · aggiornata 31 luglio 2026</p>
-    <h1>Il tetto sul peso dell&apos;editor guarda dove il peso cresce</h1>
+    <p class="meta">ROADMAP 2026.07.31-76 · aggiornata 31 luglio 2026</p>
+    <h1>Il formato HERO c&apos;&egrave;, e la coppia responsive ha un ostacolo con un nome</h1>
     <p class="lead"><b>Nessuna funzione nuova: una rilettura integrale del repository, con la verifica prima di toccare qualsiasi documento.</b> Il prodotto sta bene &mdash; typecheck e lint puliti, <b>0 vulnerabilit&agrave;</b>, unitari <b>1296/1296</b>, resilienza <b>41/41</b>, budget verdi, <b>12 suite su 12</b> in browser e audit SEO senza problemi su 37 pagine. A stare male erano <b>i documenti</b>: la coda non era dove il file dichiarava che fosse, questa pagina prometteva come da fare una cosa consegnata <b>nove release fa</b>, e tre lavori scritti il 30/7 non erano entrati in <b>nessun</b> elenco. E i controlli automatici erano verdi per tutto il tempo, perch&eacute; guardavano se la <b>funzione</b> fosse arrivata &mdash; mai se la <b>coda</b> avesse smesso di prometterla.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; il tetto sul peso dell&apos;editor</h2>
+  <h2>Ultima consegna &mdash; il formato HERO</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">76 &middot; ONEST&Agrave; SULLA MISURA</span><h3>La specifica non era una release</h3><p>Marco ha allegato una specifica in <b>venticinque sezioni</b>: generazione AI, zone sicure, punto focale, ricomposizione mobile, quattordici modelli, esportazione ZIP, venti prove. &Egrave; un cantiere di settimane. Questa consegna porta <b>la cosa chiesta per prima</b> &mdash; il formato che mancava &mdash; per intero e verificata. Il resto &egrave; in coda, voce per voce, col confine scritto.</p></article>
+    <article class="card ok"><span class="tag ok">76 &middot; CINQUE PRESET</span><h3>Hero e banner web</h3><p>Hero articolo <b>1600&times;900</b>, Full HD <b>1920&times;1080</b>, anteprima social e Open Graph <b>1200&times;630</b>, Shopify desktop <b>1600&times;500</b>, Shopify telefono <b>800&times;1200</b>. Pi&ugrave; il formato personalizzato, che valeva gi&agrave;. La categoria sta <b>prima</b> dei social: chi apre quel dialogo per un articolo cerca la testata, e finora non la trovava.</p></article>
+    <article class="card warn"><span class="tag warn">76 &middot; L&apos;OSTACOLO HA UN NOME</span><h3>La coppia responsive oggi non &egrave; costruibile</h3><p>Non per mancanza di tempo: <code>PageState</code> non ha misure per pagina e <code>projects</code> ne ha <b>una coppia sola</b> per progetto. Tutte le pagine di un progetto sono grandi uguali, <b>per costruzione</b>. Quindi il preset &#171;Responsive&#187; <b>non c&apos;&egrave;</b>: metterlo come pulsante che crea due tavole identiche sarebbe il pulsante finto che la specifica vieta &mdash; e sarebbe passato inosservato fino al primo negozio Shopify.</p></article>
+    <article class="card ok"><span class="tag ok">76 &middot; UN ELENCO SOLO</span><h3>Prima che nasca il secondo</h3><p>Le misure vivono in un file solo, e <b>sia</b> il dialogo <b>sia</b> la ricerca del Cockpit le importano da l&igrave;. Il 29/7 questa lezione &egrave; gi&agrave; stata pagata coi formati social &mdash; con l&apos;aggravante che <b>una misura sbagliata non d&agrave; errore</b>: si scopre a pubblicazione fatta.</p></article>
+    <article class="card key"><span class="tag key">76 &middot; LA NOTA SHOPIFY</span><h3>Sopra i formati, non dentro un bottone</h3><p>Va letta <b>prima</b> di scegliere, perch&eacute; riguarda come si compone l&apos;immagine. E dice due cose: che il tema ritaglia in modo diverso su ogni schermo, <b>e cosa fare</b> &mdash; tenere al centro la parte importante. Una cautela senza rimedio &egrave; solo un disclaimer.</p></article>
+    <article class="card ok"><span class="tag ok">76 &middot; LA VALIDAZIONE RIFIUTA</span><h3>Non aggiusta di nascosto</h3><p><code>&#171;1600px&#187;</code> non si legge: <code>parseInt</code> darebbe 1600, cio&egrave; <b>indovinerebbe</b>, e indovinare qui vuol dire consegnare una misura che nessuno ha scritto. I decimali non si arrotondano. <code>NaN</code> e infinito sono rifiutati apposta, perch&eacute; passerebbero un controllo <code>n &gt; 0</code> &mdash; e un lato infinito chiude la scheda senza dire niente.</p></article>
+    <article class="card ok"><span class="tag ok">76 &middot; LA PROVA GUARDA IL SERVER</span><h3>Non i bottoni</h3><p>Un bottone che mostra &#171;1600 &times; 900 px&#187; e crea un foglio 1080&times;1080 supererebbe qualunque controllo sul testo. Qui si preme il preset e si legge il <b>corpo della POST</b>: 1600&times;500, esattamente quello scritto sopra. <b>E una prova mi ha corretto</b>: avevo previsto che 1600&times;901 non avesse etichetta, e sbagliavo &mdash; dista lo 0,11% da 16:9, cio&egrave; <b>&egrave;</b> 16:9.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; il tetto sul peso dell&apos;editor</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">75 &middot; CORREZIONE</span><h3>Ieri avevo scritto una cosa falsa</h3><p>Avevo scritto che il budget «conta 46 chunk, e 24 non esistono su disco». <b>Non &egrave; vero</b>: quel manifesto alterna <b>id numerico e percorso</b>, quindi i ventiquattro erano id, non file perduti, e il codice li saltava correttamente. Avevo visto dei numeri in un elenco e concluso troppo in fretta. Corretta dove era finita. <b>Il difetto vero era uno solo</b>, ed &egrave; quello qui accanto.</p></article>
     <article class="card warn"><span class="tag warn">75 &middot; IL PESO VERO</span><h3>Il tetto vedeva un quarto</h3><p>Aprire l&apos;editor scarica <b>1.678.118 B</b> (504.817 gzip) su 27 file. Il tetto ne sorvegliava <b>416.117</b>: gli altri <b>1.244.931 B</b> &mdash; il caricamento differito, dove sta il codice dell&apos;editor e Fabric &mdash; <b>non avevano nessun tetto</b>. Un peso che nessuno misura &egrave; un peso che cresce.</p></article>
@@ -492,6 +503,13 @@
       <li><b>Voto e moderazione della roadmap</b>, ciclo ticket&rarr;rilascio. Le colonne ci sono; accanto, nel codice, c&apos;&egrave; scritto &#171;regole di voto: da definire&#187;.</li>
       <li><b>SDK plugin interno</b> (permessi e sandbox) e <b>workflow n8n esportabili</b>. n8n &egrave; nostro e vivo; nel repository &egrave; solo una parola.</li>
       <li><b>Adapter distribuito del rate-limit</b>: pronta &egrave; la <b>giuntura</b> (<code>setRateLimitStore</code>), l&apos;adapter va scritto &mdash; e accenderlo vuol dire scegliere dove tenere il conteggio.</li>
+      <li><b>Hero: la coppia desktop+mobile collegata</b> <i>(bloccata da un fatto, non dal tempo)</i>. <code>PageState</code> non ha misure per pagina e <code>projects</code> ne ha <b>una coppia sola</b> per progetto: due tavole di misure diverse nello stesso progetto vogliono prima quella modifica, e tocca editor, miniature, esportazione e i progetti gi&agrave; esistenti.</li>
+      <li><b>Hero: generazione AI con i livelli separati.</b> Il divieto conta pi&ugrave; della funzione: titolo, sottotitolo, pulsante e logo <b>non si cuociono nell&apos;immagine</b>. Se escono rasterizzati la funzione &egrave; da buttare, non da correggere.</li>
+      <li><b>Hero: zone sicure, punto focale</b> e controllo leggibilit&agrave;. Le guide <b>non devono finire nell&apos;esportazione</b>, e il controllo deve <b>proporre</b>, non correggere da solo.</li>
+      <li><b>Hero: anteprima responsive e confronto</b> desktop/telefono. L&apos;anteprima simula il contenitore e <b>non tocca il progetto</b>; su telefono il confronto va in verticale, o diventa uno scorrimento orizzontale incontrollato.</li>
+      <li><b>Hero: modelli professionali.</b> &#171;Completamente modificabile&#187; vuol dire livelli veri: un modello che &egrave; un&apos;immagine sola &egrave; un placeholder col vestito buono.</li>
+      <li><b>Hero: esportazione WebP/ZIP con i campi SEO.</b> Nome del file e testo alternativo si <b>propongono</b>, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO.</li>
+      <li><b>Bacheca: la matitina per correggere una riga</b> di &#171;Da spuntare&#187; <i>(chiesta da Marco il 31/7)</i>. Oggi una riga si spunta e si cancella, e basta: chi scrive &#171;pasat&#187; deve rifarla, perdendo la spunta. <b>Manca su due strati</b>, verificato: il testo &egrave; uno <code>&lt;span&gt;</code> senza modifica, e la rotta accetta <b>solo</b> <code>{ fatta: boolean }</code>. Escape dovr&agrave; annullare, e una riga svuotata non si salva vuota.</li>
     </ol>
   </div>
 

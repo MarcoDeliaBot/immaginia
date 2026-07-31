@@ -2009,4 +2009,12 @@ export const de: Record<TranslationKey, string> = {
   "video.speed": "Geschwindigkeit",
   "board.stagePubblicato": "Veröffentlicht",
   "premi.title": "Prämien",
+  "np.cat.hero": "Hero & Web-Banner",
+  "np.hero.desc": "Professionelle Bilder für Artikel, Blogs, Startseiten und Shopify-Shops.",
+  "np.f.heroArticolo": "Artikel-Hero",
+  "np.f.heroFullHd": "Full-HD-Hero",
+  "np.f.heroOpenGraph": "Social- und Open-Graph-Vorschau",
+  "np.f.heroShopifyDesktop": "Shopify-Hero, Desktop",
+  "np.f.heroShopifyMobile": "Shopify-Hero, Handy",
+  "np.hero.shopifyNote": "Das Ergebnis kann je nach Shopify-Theme anders aussehen: Themes schneiden Banner in voller Breite auf jedem Bildschirm anders zu. Halte das Wichtige in der Mitte.",
 };

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **31 luglio 2026** (roadmap `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -67,8 +67,16 @@
 | 8 | **Voto e moderazione della roadmap**, ciclo ticket→rilascio | `tickets` ha già `roadmapPublic` e `roadmapStatus`; accanto, nel codice, c'è scritto «regole di voto/moderazione: da definire». Definirle è il lavoro |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
-*(La voce 11 — il tetto sul peso dell'editor — è stata **chiusa dalla release
-75**, il 31/7. La sua sezione è più sotto.)*
+| 11 | **Hero: la coppia desktop+mobile collegata** | ⛔ **Bloccata da un fatto del modello dati, non dal tempo**: `PageState` non ha misure per pagina e `projects` ha UNA sola coppia `width`/`height`. Due tavole di misure diverse nello stesso progetto vogliono prima quella modifica — e tocca l'editor, le miniature, l'export e i progetti già esistenti |
+| 12 | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo **non si cuociono nell'immagine**. Se escono rasterizzati la funzione è da buttare, non da correggere |
+| 13 | **Hero: zone sicure, punto focale e controllo leggibilità** | Le guide **non devono finire nell'esportazione**, e il controllo deve **proporre**, non correggere da solo |
+| 14 | **Hero: anteprima responsive e confronto desktop/mobile** | L'anteprima simula il contenitore e **non tocca il progetto**. Su telefono il confronto va in verticale, o diventa uno scorrimento orizzontale incontrollato |
+| 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
+| 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
+| 17 | **Bacheca: la matitina per correggere una riga di «Da spuntare»** — *chiesta da Marco il 31/7, con lo screenshot* | Oggi una riga si spunta e si **cancella**, e basta: chi scrive «pasat» deve cancellare e riscrivere, perdendo la spunta. **Manca su due strati**, verificato: nell'interfaccia il testo è uno `<span>` senza modifica, e la rotta `PATCH /:id/carte/:carta/voci/:voce` accetta **solo `{ fatta: boolean }`** — il testo non passa nemmeno dal server. Il confine: **Escape annulla** (chi ci ripensa a metà non deve ritrovarsi una riga monca, come per il nome della bacheca nella rel. 70), e una riga svuotata **non si salva vuota** — o si tiene il testo di prima o si chiede se cancellarla, perché una spunta senza testo non si sa più cosa fosse |
+
+*(La voce che era la 11 — il tetto sul peso dell'editor — è stata **chiusa dalla
+release 75**, il 31/7. La sua sezione è più sotto.)*
 
 ### Non miei — aspettano qualcosa che non ho
 
@@ -210,6 +218,125 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+## ✅ RELEASE 2026.07.31-76 — il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome
+
+**Marco: «Tra i formati tra cui scegliere, manca il formato HERO»**, con allegata
+una specifica in venticinque sezioni scritta da ChatGPT.
+
+### Prima l'onestà sulla misura del lavoro
+
+Quella specifica **non è una release**: è un cantiere di settimane — generazione
+AI con livelli separati, zone sicure, punto focale, ricomposizione mobile,
+anteprime responsive, quattordici modelli professionali, esportazione ZIP,
+campi SEO, venti prove. Dichiararla «fatta» oggi sarebbe esattamente la bugia
+che questo progetto ha passato tre giorni a togliere dai documenti.
+
+**Questa release consegna la cosa che Marco ha chiesto per prima** — il formato
+hero che mancava — **per intero e verificata**. Il resto è in coda, voce per
+voce, con il confine scritto. Sotto c'è cosa c'è e cosa no.
+
+### L'architettura che ho trovato, prima di scrivere codice
+
+| Pezzo | Dove | Com'è fatto |
+|---|---|---|
+| Dialogo «Crea nuovo» | `components/new-design-dialog.tsx` | quattro categorie in `CATS`, formati in `FORMATS`, **un solo** aggancio: `onCreate(w, h)` |
+| Misure dei social | `lib/social-formats.ts` | fonte unica, condivisa col menu «Post social» dal 29/7 |
+| Ricerca formati | `features/projects/formats.ts` | alimenta il Cockpit — **un secondo elenco**, che ora attinge alla stessa fonte |
+| Tavole | `features/editor/utils/pages.ts` | `PageState { id, name, json }` |
+| Misure progetto | `db/schema.ts` → `projects.width/height` | **una sola coppia per progetto** |
+| Foglio | `createWorkspace(canvas, w, h)` | il rettangolo `clip` |
+| i18n | 32 dizionari + `scripts/i18n-add.mjs` | lo script c'era già |
+
+### L'ostacolo, che ha un nome preciso
+
+**«Shopify Hero Responsive» — due tavole di misure diverse nello stesso
+progetto — oggi non è costruibile.** Non per mancanza di tempo: `PageState` non
+ha misure per pagina, e `projects` ne ha **una coppia sola** per l'intero
+progetto. Tutte le pagine di un progetto sono grandi uguali, per costruzione.
+
+Farlo vuol dire portare le misure dentro la pagina e poi seguirle in tutto ciò
+che oggi legge `project.width` — editor, miniature, esportazione, duplicazione,
+e i progetti **già esistenti**, che non devono rompersi. È un lavoro suo, ed è
+la voce 11 della coda.
+
+**Quindi il preset "Responsive" non c'è.** Metterlo come pulsante che crea due
+tavole della stessa misura sarebbe il «pulsante finto» che la specifica vieta al
+punto 22 — e che sarebbe passato inosservato fino al primo negozio Shopify.
+
+### Cosa c'è, e funziona
+
+**Cinque preset**, in una categoria nuova che sta **prima** dei social, perché
+chi apre quel dialogo per un articolo cerca la testata:
+
+| Preset | Misura | A cosa serve |
+|---|---:|---|
+| Hero articolo | 1600 × 900 | testata di articoli, blog, magazine |
+| Hero Full HD | 1920 × 1080 | hero a tutta larghezza, schermi ad alta risoluzione |
+| Anteprima social e Open Graph | 1200 × 630 | l'anteprima quando il link viene incollato |
+| Shopify hero, desktop | 1600 × 500 | banner panoramico |
+| Shopify hero, telefono | 800 × 1200 | hero verticale |
+
+Più il **formato personalizzato**, che c'era già e vale anche qui.
+
+**La nota Shopify sta sopra i formati, non dentro un bottone**: va letta *prima*
+di scegliere, perché riguarda come si compone l'immagine. E dice due cose, non
+una: che il tema ritaglia in modo diverso su ogni schermo, **e cosa fare** —
+tenere al centro la parte importante. Una cautela senza rimedio è solo un
+disclaimer.
+
+### Un elenco solo, prima che nasca il secondo
+
+Le misure vivono in `features/hero/formati-hero.ts`, e **sia** il dialogo
+**sia** la ricerca del Cockpit le importano da lì. Il 29/7 questa lezione è
+già stata pagata: le misure dei social stavano dentro il dialogo, ne è servita
+una copia altrove, e due elenchi della stessa cosa si disallineano — con
+l'aggravante che **una misura sbagliata non dà errore**, si scopre a
+pubblicazione fatta.
+
+### Le decisioni della validazione
+
+Il formato personalizzato **rifiuta** invece di aggiustare:
+
+- **`"1600px"` non si legge.** `parseInt` darebbe 1600, cioè indovinerebbe: e
+  indovinare qui vuol dire consegnare una misura che nessuno ha scritto.
+- **I decimali non si arrotondano di nascosto.** Un foglio da 1600,5 px non
+  esiste; chi ha sbagliato a digitare deve vederlo.
+- **`NaN` e infinito sono rifiutati esplicitamente**, perché passerebbero un
+  controllo `n > 0` — e un lato infinito arriva al canvas e chiude la scheda
+  senza dire niente.
+
+E il rapporto si mostra **solo quando qualcuno lo riconosce**: «1600 × 900
+(16:9)» aiuta, «1600 × 500 (16:5)» è rumore che fa sembrare rotta
+l'interfaccia. Con una tolleranza dello 0,5%, perché le misure vere quasi mai
+sono frazioni esatte.
+
+### Le prove
+
+**23 unitarie**, con le misure **riscritte a mano** dentro la prova: una che
+rileggesse il registro per confrontarlo con se stesso sarebbe verde per
+costruzione.
+
+**In browser (`smoke-hero-formati.mjs`) si guarda la chiamata al server.**
+Verificare che i bottoni ci siano non direbbe niente — un bottone che mostra
+«1600 × 900 px» e crea un foglio 1080×1080 supererebbe qualunque controllo sul
+testo. Si preme il preset e si legge il **corpo della POST**: `1600×500`,
+esattamente quello scritto sopra. Più il controllo che le quattro categorie di
+prima siano ancora al loro posto, e che la nota Shopify sparisca cambiando
+categoria.
+
+**Una prova mi ha corretto**, ed è il caso migliore: avevo scritto che 1600×901
+non dovesse avere etichetta. Sbagliavo — dista lo 0,11% da 16:9, cioè **è** 16:9
+per qualunque occhio, ed è precisamente ciò per cui la tolleranza esiste.
+L'asserzione ora documenta quel comportamento invece di negarlo.
+
+### Cosa NON c'è, detto per intero
+
+Della specifica in venticinque sezioni restano fuori: la **coppia responsive**
+(voce 11, bloccata dal modello dati), la **generazione AI della hero** con i
+livelli separati (12), le **zone sicure e il punto focale** (13), le **anteprime
+responsive** (14), i **modelli professionali** (15), l'**esportazione ZIP coi
+campi SEO** (16). Sono sei voci in coda, ognuna col confine scritto.
 
 ## ✅ RELEASE 2026.07.31-75 — il tetto sul peso dell'editor guarda dove il peso cresce
 
