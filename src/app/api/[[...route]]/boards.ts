@@ -47,6 +47,7 @@ import {
   cancellaCommento,
   cancellaVoce,
   commentiCarta,
+  rinominaVoce,
   spuntaVoce,
   vociCarta,
   aggiungiCarta,
@@ -433,20 +434,43 @@ const app = new Hono()
   .patch(
     "/:id/carte/:carta/voci/:voce",
     verifyAuth(),
-    zValidator("json", z.object({ fatta: z.boolean() })),
+    // ── DUE COSE DIVERSE SULLA STESSA RIGA (31/7) ─────────────────────────
+    // `fatta` spunta, `testo` corregge. Sono facoltativi tutti e due ma ne
+    // serve almeno uno: una PATCH vuota non e' una modifica, e rispondere
+    // `ok` a una richiesta che non ha fatto niente e' il tipo di bugia che
+    // poi fa cercare il difetto dalla parte sbagliata.
+    zValidator(
+      "json",
+      z
+        .object({ fatta: z.boolean().optional(), testo: z.string().optional() })
+        .refine((v) => v.fatta !== undefined || v.testo !== undefined, {
+          message: "niente-da-cambiare",
+        }),
+    ),
     async (c) => {
       const me = chi(c);
       const id = c.req.param("id");
       if (!me || !(await permesso(me, id, "editor"))) {
         return c.json({ error: "non-trovata" }, 404);
       }
-      const ok = await spuntaVoce(
-        id,
-        c.req.param("carta"),
-        c.req.param("voce"),
-        c.req.valid("json").fatta,
-      );
-      if (!ok) return c.json({ error: "non-trovata" }, 404);
+      const carta = c.req.param("carta");
+      const voce = c.req.param("voce");
+      const corpo = c.req.valid("json");
+
+      if (corpo.testo !== undefined) {
+        // Il vuoto si RIFIUTA, non si salva: una spunta senza testo non si sa
+        // piu' cosa fosse. Chi vuole toglierla ha il cestino accanto.
+        const testo = testoValido(corpo.testo, MAX_VOCE);
+        if (!testo) return c.json({ error: "voce-vuota" }, 400);
+        if (!(await rinominaVoce(id, carta, voce, testo))) {
+          return c.json({ error: "non-trovata" }, 404);
+        }
+      }
+      if (corpo.fatta !== undefined) {
+        if (!(await spuntaVoce(id, carta, voce, corpo.fatta))) {
+          return c.json({ error: "non-trovata" }, 404);
+        }
+      }
       return c.json({ ok: true });
     },
   )

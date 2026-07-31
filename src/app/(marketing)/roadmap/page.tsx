@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.07.31-77";
+const ROADMAP_VERSION = "2026.07.31-78";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.07.31-78
+  "Nella bacheca puoi correggere il testo di una riga da spuntare: premi la matitina, scrivi e vai. Prima si poteva solo spuntarla o cancellarla, e chi sbagliava una parola doveva rifarla perdendo la spunta",
   // Release 2026.07.31-77 — non si vede da fuori, e si scrive lo stesso: la
   // roadmap dice anche quello che NON siamo riusciti a chiudere.
   "Uno dei nostri controlli automatici falliva ogni tanto senza dire perché. Non siamo riusciti a farlo fallire di nuovo per capirlo: invece di indovinare una correzione, l'abbiamo reso capace di raccontare cosa ha visto",
@@ -416,7 +418,6 @@ const autonomous = [
   "Modelli pronti per le hero: editoriale, e-commerce, lancio prodotto, servizi — tutti coi livelli separati e modificabili",
   "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
   // Chiesta da Marco il 31/7, con lo screenshot.
-  "Nella bacheca, correggere il testo di una riga da spuntare senza cancellarla e riscriverla: oggi si può solo spuntare o togliere",
   // Trovata il 31/7 negli screenshot di Search Console.
   "Le briciole di pane in cima alle pagine — quelle che su Google mostrano il percorso invece dell'indirizzo — oggi ci sono solo sui modelli: vanno messe ovunque abbiano un senso",
 ];

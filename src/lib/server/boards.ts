@@ -794,6 +794,32 @@ export const spuntaVoce = async (
   }
 };
 
+// ── CORREGGERE IL TESTO DI UNA RIGA (31/7, richiesta di Marco) ──────────────
+// Prima una riga si poteva solo spuntare o cancellare: chi scriveva «pasat»
+// doveva rifarla da capo, PERDENDO la spunta. Il testo non passava nemmeno dal
+// server — la rotta accettava solo `{ fatta }`.
+//
+// Il testo arriva gia' ripulito e accorciato dalla rotta (`testoValido`), che
+// rifiuta il vuoto: una spunta senza testo non si sa piu' cosa fosse, e
+// salvarla sarebbe peggio di non salvare niente.
+export const rinominaVoce = async (
+  boardId: string,
+  cardId: string,
+  voceId: string,
+  testo: string,
+): Promise<boolean> => {
+  if (!(await cartaDiBacheca(boardId, cardId))) return false;
+  try {
+    await db.execute(sql`
+      UPDATE "board_check" SET "testo" = ${testo}
+      WHERE "id" = ${voceId} AND "cardId" = ${cardId}
+    `);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
 export const cancellaVoce = async (
   boardId: string,
   cardId: string,

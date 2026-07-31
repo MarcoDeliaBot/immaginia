@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.07.31-78",
+    date: "2026-07-31",
+    title: "Le righe da spuntare si correggono",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Nella bacheca, dentro una scheda, ogni riga di «Da spuntare» ha adesso una matitina: premi, correggi e vai. Prima si poteva solo spuntarla o cancellarla — e chi sbagliava una parola doveva rifare la riga, perdendo la spunta. Esc annulla senza salvare, e una riga svuotata resta com'era.",
+      },
+      {
+        kind: "corretto",
+        text: "La matitina e il cestino delle righe adesso si vedono anche da telefono: prima comparivano solo passandoci sopra col mouse, quindi su uno schermo tattile erano invisibili.",
+      },
+    ],
+  },
+  {
     version: "2026.07.31-77",
     date: "2026-07-31",
     title: "Un controllo automatico instabile, reso diagnosticabile",

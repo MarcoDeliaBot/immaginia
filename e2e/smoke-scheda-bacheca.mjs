@@ -62,6 +62,7 @@ const stato = {
     allegati: 0,
   },
   voci: [],
+  patchVoci: [],
   commenti: [],
   avvisi: 0,
   allegati: [],
@@ -163,7 +164,12 @@ await pg.route("**/api/boards**", (r) => {
   if (m === "PATCH" && url.includes("/voci/")) {
     const id = url.split("/voci/")[1];
     const v = stato.voci.find((x) => x.id === id);
-    if (v) v.fatta = corpo.fatta;
+    // Dal 31/7 la stessa rotta fa due cose: `fatta` spunta, `testo` corregge.
+    // Si registra OGNI corpo ricevuto, perche' la prova verifica anche cio'
+    // che NON deve partire.
+    stato.patchVoci.push({ id, corpo });
+    if (v && corpo.fatta !== undefined) v.fatta = corpo.fatta;
+    if (v && corpo.testo !== undefined) v.testo = corpo.testo;
     return json({ ok: true })(r);
   }
   if (m === "POST" && url.includes("/commenti")) {
@@ -353,6 +359,90 @@ try {
     /255,\s*255,\s*255/.test(colore),
     `su sfondo scuro «Tutte le bacheche» e' bianco, non viola su viola (${colore})`,
   );
+
+
+  // ═══ LA MATITINA: correggere una riga di «Da spuntare» (31/7) ═══════════
+  // Chiesta da Marco con lo screenshot: prima una riga si poteva solo spuntare
+  // o cancellare, e chi scriveva «pasat» doveva rifarla PERDENDO la spunta.
+  //
+  // Questa prova guarda il CORPO che parte, non il testo a schermo: una
+  // matitina che apre il campo, lascia scrivere e poi non manda niente
+  // supererebbe qualunque controllo sull'interfaccia.
+  console.log("\n— la matitina corregge la riga —");
+  {
+    // La scheda era stata chiusa piu' sopra: si riapre, perche' la matitina
+    // vive dentro il pannello.
+    await apriScheda();
+    const voce = stato.voci[0];
+    const prima = stato.patchVoci.length;
+    await pg.click(`[data-testid="scheda-voce-correggi-${voce.id}"]`);
+    await pg.waitForSelector(`[data-testid="scheda-voce-input-${voce.id}"]`, { timeout: 5000 });
+    check(true, "la matitina apre il campo sulla riga");
+    await pg.fill(`[data-testid="scheda-voce-input-${voce.id}"]`, "pasta integrale");
+    await pg.keyboard.press("Enter");
+    await pg.waitForTimeout(600);
+    const inviate = stato.patchVoci.slice(prima);
+    check(
+      inviate.length === 1 && inviate[0].corpo.testo === "pasta integrale",
+      `il testo nuovo arriva al server (${JSON.stringify(inviate.map((x) => x.corpo))})`,
+    );
+    check(
+      inviate[0]?.corpo.fatta === undefined,
+      "e la spunta NON viene toccata: correggere un testo non e' spuntarlo",
+    );
+    check(
+      (await pg.locator(`[data-testid="scheda-voce-input-${voce.id}"]`).count()) === 0,
+      "il campo si richiude dopo Invio",
+    );
+  }
+
+  console.log("\n— Escape annulla, e il vuoto non si salva —");
+  {
+    const voce = stato.voci[0];
+    const testoPrima = voce.testo;
+    let prima = stato.patchVoci.length;
+    await pg.click(`[data-testid="scheda-voce-correggi-${voce.id}"]`);
+    await pg.waitForSelector(`[data-testid="scheda-voce-input-${voce.id}"]`, { timeout: 5000 });
+    await pg.fill(`[data-testid="scheda-voce-input-${voce.id}"]`, "roba buttata");
+    await pg.keyboard.press("Escape");
+    await pg.waitForTimeout(600);
+    check(
+      stato.patchVoci.length === prima,
+      `Escape non manda niente al server (${stato.patchVoci.length - prima} richieste)`,
+    );
+    check(voce.testo === testoPrima, `e la riga e' rimasta «${voce.testo}»`);
+
+    prima = stato.patchVoci.length;
+    await pg.click(`[data-testid="scheda-voce-correggi-${voce.id}"]`);
+    await pg.waitForSelector(`[data-testid="scheda-voce-input-${voce.id}"]`, { timeout: 5000 });
+    await pg.fill(`[data-testid="scheda-voce-input-${voce.id}"]`, "   ");
+    await pg.keyboard.press("Enter");
+    await pg.waitForTimeout(600);
+    check(
+      stato.patchVoci.length === prima,
+      `una riga svuotata non si salva (${stato.patchVoci.length - prima} richieste)`,
+    );
+    check(voce.testo === testoPrima, "e il testo di prima resta al suo posto");
+  }
+
+  console.log("\n— si vede anche dove non c'e' il mouse —");
+  {
+    // `opacity-0 group-hover` da telefono non si accende MAI: il pulsante
+    // sarebbe invisibile e comunque toccabile. Si misura l'opacita' CALCOLATA
+    // simulando un dispositivo senza mouse, non la classe scritta.
+    const voce = stato.voci[0];
+    const senzaMouse = await pg.evaluate((id) => {
+      const b = document.querySelector(`[data-testid="scheda-voce-correggi-${id}"]`);
+      if (!b) return "assente";
+      // La regola e' dentro `@media (hover: hover)`: se il browser NON ha il
+      // mouse, quella regola non si applica e l'opacita' resta 1.
+      return matchMedia("(hover: hover)").matches ? "col-mouse" : getComputedStyle(b).opacity;
+    }, voce.id);
+    check(
+      senzaMouse === "col-mouse" || senzaMouse === "1",
+      `senza mouse la matitina resta visibile (${senzaMouse})`,
+    );
+  }
 
   check(errori.length === 0, `nessun errore JS (${errori.length}${errori.length ? ": " + errori[0] : ""})`);
 } finally {

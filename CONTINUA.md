@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-77). Questo file È la memoria
+> Aggiornato: 31 luglio 2026 (roadmap 2026.07.31-78). Questo file È la memoria
 > del progetto.
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
@@ -52,6 +52,42 @@ leggendo qui avrebbe rifatto una cosa gia' fatta.
   la matte ha piu macchie: fallisce perche BiRefNet non trova NIENTE, non
   essendoci un primo piano saliente. Li serve che sia la persona a indicare l
   oggetto, con `magicWandSelect` che c e gia. Due passi, questo e il primo.
+
+---
+
+## 31 luglio 2026 — RELEASE 2026.07.31-78: la matitina di «Da spuntare»
+
+**Marco, con lo screenshot.** Mancava su **due strati**: il testo era uno
+`<span>` non modificabile *e* la rotta accettava solo `{ fatta }`. Costruiti
+entrambi.
+
+### I due difetti che ha trovato la prova, non io
+
+1. **Escape salvava ciò che stava annullando.** `setInModifica(null)` è
+   **asincrono**, `blur()` è **sincrono**: `onBlur` partiva col testo buttato.
+   Serve un `useRef`, che cambia nello stesso istante in cui lo si scrive.
+2. **Escape chiudeva tutta la scheda.** Il pannello ha un ascoltatore su
+   `window`: annullare una parola faceva sparire descrizione, commenti e tutto.
+   `e.stopPropagation()` — in un campo di testo Escape annulla **il campo**.
+
+Nessuno dei due dà errore: si sarebbero scoperti usando la bacheca, cioè tardi.
+
+### Regole
+
+Il **vuoto non si salva** (su tutti e due gli strati): una spunta senza testo
+non si sa più cosa fosse. **Uscire cliccando altrove salva.** **Correggere non
+spunta**: nel corpo parte `testo` e basta.
+
+### Un difetto di contorno
+
+La matitina era `opacity-0 group-hover`: **da telefono l'hover non esiste**,
+quindi invisibile e comunque toccabile. Ora è nascosta **solo dove c'è un
+mouse**. Stessa correzione al cestino, che aveva il difetto da prima.
+
+### Prova
+
+Guarda il corpo che parte **e quello che non parte**: testo nuovo sì; Escape
+**zero** richieste; riga svuotata **zero** richieste; spunta non toccata.
 
 ---
 

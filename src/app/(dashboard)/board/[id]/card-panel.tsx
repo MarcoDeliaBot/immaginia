@@ -30,6 +30,7 @@ import {
   Layers,
   MessageSquare,
   Paperclip,
+  Pencil,
   Send,
   Tag,
   Trash2,
@@ -145,6 +146,14 @@ export const CardPanel = ({
   const [voci, setVoci] = useState<Voce[]>([]);
   const [commenti, setCommenti] = useState<Commento[]>([]);
   const [nuovaVoce, setNuovaVoce] = useState("");
+  /** Id della riga che si sta correggendo, o `null`: una per volta. */
+  const [inModifica, setInModifica] = useState<string | null>(null);
+  // ⚠️ SERVE UN REF, NON UNO STATO — trovato dalla prova, non da me.
+  // La prima versione faceva `setInModifica(null)` e poi `blur()`. Non
+  // funziona: `setInModifica` e' ASINCRONO, `blur()` e' SINCRONO, quindi
+  // `onBlur` partiva subito e salvava proprio il testo che Escape stava
+  // annullando. Un ref cambia nello stesso istante in cui lo si scrive.
+  const annullaRef = useRef(false);
   const [nuovoCommento, setNuovoCommento] = useState("");
   const [apreEtichette, setApreEtichette] = useState(false);
   const [apreMembri, setApreMembri] = useState(false);
@@ -240,6 +249,30 @@ export const CardPanel = ({
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fatta: !voce.fatta }),
+      });
+    } catch {}
+    onCambiato();
+  };
+
+  // ── CORREGGERE IL TESTO DI UNA RIGA (31/7, richiesta di Marco) ────────────
+  // Prima si poteva solo spuntare o cancellare: chi scriveva «pasat» doveva
+  // rifare la riga da capo, perdendo la spunta.
+  //
+  // Due regole, e sono la parte che conta:
+  // · ESCAPE ANNULLA — chi ci ripensa a meta' non deve ritrovarsi un nome
+  //   monco. Stessa scelta del nome della bacheca (rel. 70).
+  // · IL VUOTO NON SI SALVA — una spunta senza testo non si sa piu' cosa
+  //   fosse. Si torna al testo di prima; per toglierla c'e' il cestino.
+  const rinomina = async (voce: Voce, testo: string) => {
+    const pulito = testo.trim().slice(0, MAX_VOCE);
+    setInModifica(null);
+    if (!puoScrivere || !pulito || pulito === voce.testo) return;
+    setVoci((prev) => prev.map((v) => (v.id === voce.id ? { ...v, testo: pulito } : v)));
+    try {
+      await fetch(api(boardId, `/carte/${carta.id}/voci/${voce.id}`), {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ testo: pulito }),
       });
     } catch {}
     onCambiato();
@@ -461,21 +494,72 @@ export const CardPanel = ({
                       onChange={() => void spunta(v)}
                       className="size-4 accent-emerald-600"
                     />
-                    <span
-                      className={cn(
-                        "min-w-0 flex-1 text-[14.5px]",
-                        v.fatta ? "text-slate-400 line-through" : "text-slate-800",
-                      )}
-                    >
-                      {v.testo}
-                    </span>
-                    {puoScrivere && (
+                    {inModifica === v.id ? (
+                      <input
+                        // `autoFocus` e `defaultValue`: il campo nasce col
+                        // testo dentro e il cursore gia' pronto. Con `value`
+                        // servirebbe uno stato in piu' per ogni riga, e con
+                        // `key` diverso il campo si rimonterebbe a ogni tasto.
+                        autoFocus
+                        defaultValue={v.testo}
+                        maxLength={MAX_VOCE}
+                        data-testid={`scheda-voce-input-${v.id}`}
+                        // Uscire cliccando altrove SALVA, come per il nome
+                        // della bacheca: chi ha finito di scrivere e va via si
+                        // aspetta di aver finito, non di aver buttato.
+                        onBlur={(e) => {
+                          if (annullaRef.current) {
+                            annullaRef.current = false;
+                            return;
+                          }
+                          void rinomina(v, e.target.value);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                          if (e.key === "Escape") {
+                            // ⚠️ SENZA QUESTA RIGA ESCAPE CHIUDE TUTTA LA
+                            // SCHEDA — trovato dalla prova. Il pannello ha un
+                            // ascoltatore su `window` che chiude su Escape:
+                            // premerlo per annullare una parola faceva sparire
+                            // descrizione, commenti e tutto il resto. In un
+                            // campo di testo Escape annulla IL CAMPO, non la
+                            // finestra che lo contiene.
+                            e.stopPropagation();
+                            annullaRef.current = true;
+                            setInModifica(null);
+                            (e.target as HTMLInputElement).blur();
+                          }
+                        }}
+                        className="min-w-0 flex-1 rounded-md border border-primary/60 px-2 py-0.5 text-[14.5px] outline-none"
+                      />
+                    ) : (
+                      <span
+                        className={cn(
+                          "min-w-0 flex-1 text-[14.5px]",
+                          v.fatta ? "text-slate-400 line-through" : "text-slate-800",
+                        )}
+                      >
+                        {v.testo}
+                      </span>
+                    )}
+                    {puoScrivere && inModifica !== v.id && (
+                      <button
+                        type="button"
+                        aria-label="Correggi"
+                        data-testid={`scheda-voce-correggi-${v.id}`}
+                        onClick={() => setInModifica(v.id)}
+                        className="rounded p-1 text-slate-400 opacity-100 transition hover:bg-primary/10 hover:text-primary group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
+                      >
+                        <Pencil className="size-3.5" />
+                      </button>
+                    )}
+                    {puoScrivere && inModifica !== v.id && (
                       <button
                         type="button"
                         aria-label="Togli"
                         data-testid={`scheda-voce-togli-${v.id}`}
                         onClick={() => void togliVoce(v)}
-                        className="rounded p-1 text-slate-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                        className="rounded p-1 text-slate-400 opacity-100 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 [@media(hover:hover)]:opacity-0"
                       >
                         <Trash2 className="size-3.5" />
                       </button>

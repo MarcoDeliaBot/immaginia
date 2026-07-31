@@ -2278,7 +2278,6 @@ const CODA_CANONICA = [
   { nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
   { nome: "hero: export SEO", stato: "esportazione WebP/ZIP con i campi SEO", pubblica: "sportazione delle hero in WebP" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
-  { nome: "matitina checklist", stato: "matitina per correggere una riga", pubblica: "correggere il testo di una riga da spuntare" },
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
@@ -2318,6 +2317,7 @@ const CHIUSE = [
   { nome: "velocita' delle clip (rel. 63)", frase: "clip a velocita' variabile da fare" },
   { nome: "export GIF (rel. 55)", frase: "Export animato in GIF" },
   { nome: "selezione CAD (rel. 74)", frase: "convenzione dei CAD" },
+  { nome: "matitina di «Da spuntare» (rel. 78)", frase: "matitina per correggere una riga" },
   { nome: "tetto sul peso dell'editor (rel. 75)", frase: "tetto sul peso dell'editor" },
 ];
 for (const voce of CHIUSE) {
@@ -2354,6 +2354,41 @@ check(
 check(
   !roadmap.includes("## 🟡 2i") && roadmap.includes("## ✅ 2i"),
   "la voce 2i non si dichiara piu' aperta: l'ha chiusa la release 55",
+);
+
+// ── Release 78 (31/7) — la matitina di «Da spuntare» ────────────────────────
+// I DUE DIFETTI TROVATI DALLA PROVA, e non da me. Se qualcuno li «semplifica»,
+// tornano identici e senza sintomi:
+// 1) il ref: `setInModifica` e' ASINCRONO e `blur()` e' SINCRONO, quindi Escape
+//    salvava proprio il testo che stava annullando;
+// 2) `stopPropagation`: il pannello chiude su Escape con un ascoltatore su
+//    `window`, quindi annullare una parola faceva sparire tutta la scheda.
+const pannelloScheda = read("src/app/(dashboard)/board/[id]/card-panel.tsx");
+check(
+  pannelloScheda.includes("annullaRef.current = true;") &&
+    pannelloScheda.includes("annullaRef.current = false;") &&
+    pannelloScheda.includes("e.stopPropagation();"),
+  "Escape annulla la riga senza salvarla e senza chiudere la scheda",
+);
+// IL VUOTO NON SI SALVA, su tutti e due gli strati: nell'interfaccia e sul
+// server. Una spunta senza testo non si sa piu' cosa fosse.
+check(
+  read("src/app/api/[[...route]]/boards.ts").includes('return c.json({ error: "voce-vuota" }, 400);') &&
+    read("src/lib/server/boards.ts").includes("export const rinominaVoce"),
+  "il testo di una riga passa dal server, e il vuoto viene rifiutato",
+);
+// LA PROVA GUARDA IL CORPO CHE PARTE, e anche quello che NON deve partire.
+check(
+  read("e2e/smoke-scheda-bacheca.mjs").includes("Escape non manda niente al server") &&
+    read("e2e/smoke-scheda-bacheca.mjs").includes("una riga svuotata non si salva"),
+  "la prova verifica anche cio' che NON deve arrivare al server",
+);
+check(
+  roadmap.includes("RELEASE 2026.07.31-78") &&
+    changelog.includes("2026.07.31-78") &&
+    continua.includes("2026.07.31-78") &&
+    publicPage.includes("correggere il testo di una riga"),
+  "la release 78 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 77 (31/7) — la prova instabile, non riprodotta ──────────────────
