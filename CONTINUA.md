@@ -85,6 +85,37 @@ guardati. Controprova fatta: rimessa la versione a `-86`, il gate va a
 Numeri della 87, rimisurati: unitari **1486/1486** su **266** suite · coerenza
 **397/397** · resilienza **50/50** · budget EXIT=0.
 
+### Seguito (1/8, poche ore dopo): il timbro ha funzionato a metà, e i numeri sono usciti dalla card
+
+**Il controllo qui sopra ha fatto meno di quanto pensassi.** Ha costretto la
+release 88 ad aggiornare la release citata — quello sì — ma **non i numeri
+accanto**: coerenza 397 invece di 406, unitari 1486 su 266 invece di 1509 su
+271. Quindi la lezione vera è più stretta di come l'avevo scritta: *un controllo
+che pretende un timbro fa guardare la riga, non fa rimisurare chi guarda.*
+
+**Decisione di Marco: togliere dalla card i numeri che il gate non può
+derivare.** È la scelta giusta e va detta per intero — quei conteggi il gate non
+li sa: quanti test unitari esistano non si scopre senza eseguirli, e un
+controllo statico che finge di saperlo sarebbe la quarta versione dello stesso
+errore. Quindi si toglie la causa invece di rincorrere l'effetto.
+
+Nella card restano gli **esiti** (verde, `EXIT=0`) e il conteggio delle suite,
+che è **derivato** da `suite-groups.mjs` ed è infatti l'unico che non è mai
+andato fuori sincrono in tre giorni. I conteggi esatti vivono nelle note delle
+release: sono la fotografia di **una** corsa, e per definizione non invecchiano.
+
+Un controllo nuovo vieta che i numeri tornino: guarda la card senza gli `<code>`
+e senza le entità HTML, e boccia sia un rapporto `N/N` sia qualunque numero di
+tre cifre. Per questo la card non porta più nemmeno **date con la barra** —
+`31/7` e un conteggio sono la stessa cosa per una regola, e una regola che deve
+distinguerli si sbaglia il giorno che cambia il testo. Controprova nelle due
+forme: rimettendo `407/407` il gate va a **406/407**, rimettendo `1509` idem;
+ripristinato, **407/407**.
+
+*(E il controllo ha pescato sé stesso al primo giro: `&#171;` e `&#187;` — le
+virgolette basse — per una regex sono tre cifre. Sesto caso in questo progetto,
+e stavolta l'ho scoperto dal rosso invece che dopo.)*
+
 ---
 
 ## 1 agosto 2026 — RELEASE 2026.08.01-88: MUSA V2 calibrata

@@ -2800,6 +2800,40 @@ check(
   cardVerifiche.includes(`Misurato sulla release <code>${version}</code>`),
   `docs/STATO.html dice su quale release ha misurato il quality gate (${version})`,
 );
+// ⚠️ NELLA CARD NON SI SCRIVONO PIU' CONTEGGI (1/8, decisione di Marco).
+//
+// Il timbro della release qui sopra ha funzionato a META': ha costretto la
+// rel. 88 ad aggiornare la versione citata, NON i numeri accanto — coerenza
+// 397 invece di 406, unitari 1486 invece di 1509. Un controllo che pretende un
+// timbro fa guardare la riga; non fa rimisurare chi guarda.
+//
+// Quei numeri il gate non li puo' derivare: quanti test unitari esistano non
+// si sa senza eseguirli. Quindi si toglie la causa invece di rincorrere
+// l'effetto — «un numero che nessuno deriva non si scrive» — e i conteggi
+// restano nelle note della release, che sono la fotografia di UNA corsa e per
+// definizione non invecchiano. Qui restano gli esiti (verde/EXIT=0) e il
+// conteggio delle suite, che invece e' derivato da `suite-groups.mjs`.
+//
+// Il controllo guarda la card SENZA gli `<code>` (dentro ci sono la versione,
+// che porta l'anno, e i nomi dei comandi) e boccia due forme: un rapporto
+// `N/N` e qualunque numero di tre cifre o piu'. Per questo la card non porta
+// nemmeno date con la barra: `31/7` e un conteggio sono la stessa cosa per una
+// regola, e una regola che deve distinguerli si sbaglia il giorno che cambia
+// il testo.
+// Si tolgono anche le ENTITA' HTML: `&#171;` e `&#187;` sono le virgolette
+// basse, e per una regex sono tre cifre. Preso da questo stesso controllo al
+// primo giro — che e' il modo giusto di scoprirlo.
+const cardSenzaCodice = cardVerifiche
+  .replace(/<code>[\s\S]*?<\/code>/g, "")
+  .replace(/&#?\w+;/g, " ");
+const conteggi = [
+  ...cardSenzaCodice.matchAll(/\d+\s*\/\s*\d+/g),
+  ...cardSenzaCodice.matchAll(/\d{3,}/g),
+].map((m) => m[0]);
+check(
+  conteggi.length === 0,
+  `la card delle verifiche non porta conteggi scritti a mano (trovati: ${conteggi.join(", ") || "nessuno"})`,
+);
 
 // ⚠️ `docs/MCP.md` NOMINA TUTTI GLI STRUMENTI CHE ESISTONO (1/8).
 //
