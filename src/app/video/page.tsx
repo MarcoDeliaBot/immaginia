@@ -14,6 +14,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useRef, useState } from "react";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -1530,6 +1531,7 @@ export default function VideoStudioPage() {
       </div>
 
       <main className="mx-auto max-w-6xl min-w-0 px-3 py-5 sm:px-4 sm:py-8">
+        <Briciole percorso="/video" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
         <h1 className="text-2xl font-semibold text-slate-800 sm:text-3xl">{t("video.h1")}</h1>
         <p className="mt-2 text-[15px] text-slate-500">{t("video.sub2")}</p>
 

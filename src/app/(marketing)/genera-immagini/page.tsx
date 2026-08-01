@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
 import { auth } from "@/auth";
@@ -66,6 +67,7 @@ export default async function GeneraImmaginiPage() {
             </Link>
           </nav>
         </header>
+        <Briciole percorso="/genera-immagini" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">

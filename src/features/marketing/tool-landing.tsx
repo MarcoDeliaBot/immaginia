@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Briciole } from "@/components/briciole";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
@@ -78,6 +79,12 @@ export const ToolLanding = ({
             ))}
           </nav>
         </header>
+
+        {/* La briciola sta SOTTO l'intestazione e sopra il titolo: e' il posto
+            in cui una persona la cerca, ed e' anche l'ordine di lettura di uno
+            screen reader. Le pagine-strumento stanno a un livello solo perche'
+            `/strumenti` non esiste — il perche' e' in `lib/briciole.ts`. */}
+        <Briciole percorso={current} className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
 
         <section className="py-12 sm:py-14">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">{h1}</h1>

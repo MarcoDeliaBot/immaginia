@@ -1,12 +1,46 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-88). Questo file È la memoria
+> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-92). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+---
+
+## 1 agosto 2026 — Le variabili d'ambiente hanno un elenco solo (audit, punto 4)
+
+Commit `b51a53b`, senza numero di release: la 92 era già presa dalle briciole,
+e questo lavoro non ha bisogno di un numero per esistere.
+
+**Il difetto non era «manca una variabile»**: era che codice, `.env.example` e
+documentazione usavano **nomi diversi per la stessa cosa**, e niente lo rendeva
+rosso. Trovati dal gate al primo giro, tutti veri: `docs/NOTE.md` diceva di
+configurare `GITHUB_CLIENT_ID` e `GOOGLE_CLIENT_ID` — nomi che il codice **non
+ha mai letto**, perché NextAuth v5 legge `AUTH_GITHUB_*`; `.env.example` non
+nominava nessuna delle sei `STORAGE_*`; e chiedeva ancora le chiavi UploadThing
+della v6.
+
+**⚠️ `validaAmbiente` non lancia mai.** Su Vercel ogni rotta è la stessa
+funzione: morire all'avvio per una variabile *facoltativa* abbatterebbe tutto il
+sito. La validazione descrive; si fallisce a voce alta prima, nel gate.
+
+**⚠️ Il confronto è in una direzione sola.** `AUTH_GOOGLE_SECRET` e
+`AUTH_GITHUB_SECRET` non compaiono in nessun `process.env.` nostro: le legge
+NextAuth. Un controllo che cercasse solo quello le direbbe morte, e toglierle
+spegnerebbe l'accesso in silenzio. Il catalogo può dichiarare più di quanto il
+codice nomina, e ogni voce del genere dice **chi la legge**.
+
+**La controprova ha bocciato il controllo stesso.** La prima versione cercava i
+prefissi che usiamo e non avrebbe mai visto `GITHUB_CLIENT_ID`, cioè il caso da
+cui nasce: un nome sbagliato ha un prefisso diverso da quello giusto, altrimenti
+non sarebbe sbagliato. Adesso cerca la **forma**.
+
+**Prove**: gate 5/5 controprovato nelle due direzioni, 13 unitarie nuove. `npm
+run check` completo non su albero pulito — seconda sessione nello stesso clone —
+ma il commit contiene solo i miei sei percorsi, e la CI ha verificato quello.
 
 ---
 
@@ -153,6 +187,71 @@ ripristinato, **407/407**.
 *(E il controllo ha pescato sé stesso al primo giro: `&#171;` e `&#187;` — le
 virgolette basse — per una regex sono tre cifre. Sesto caso in questo progetto,
 e stavolta l'ho scoperto dal rosso invece che dopo.)*
+
+---
+
+## 1 agosto 2026 — RELEASE 2026.08.01-92: le briciole di pane su tutte le pagine
+
+**Voce 17 chiusa.** Search Console contava **3-4 elementi validi**, e non era un
+difetto: `BreadcrumbList` esisteva solo su `/modelli/[slug]` e
+`/modelli/[slug]/[template]` — **2 URL su 37**. Sulle altre non era mai stata
+scritta.
+
+### La parte difficile era il confine
+
+«La scala deve rispecchiare la NAVIGAZIONE VERA, non inventare livelli che nel
+sito non esistono.» La tentazione ovvia era `Home > Strumenti > Collage`:
+**`/strumenti` non esiste**, quindi quell'anello punterebbe a un 404 e Google
+marcherebbe la struttura non valida. Una briciola che promette una pagina
+inesistente e' **peggio** di nessuna briciola. Le cinque pagine-strumento stanno
+a un livello solo; `/modelli` e `/blog`, che una gerarchia ce l'hanno davvero,
+la tengono per intero (categoria compresa).
+
+### Un componente solo per la nav e per la struttura
+
+`<Briciole>` disegna la `<nav>` visibile e il `BreadcrumbList` **dalla stessa
+variabile**: due sorgenti divergono col tempo, e una struttura che non
+corrisponde alla pagina e' proprio cio' che Google boccia. Una prova pretende
+che `briciolePer` sia chiamata **una volta sola** nel componente.
+
+I nomi sono scritti per una persona (`/immaginia-vs-canva` → «Immaginia o
+Canva?»): ricavarli dall'URL sarebbe automatico e sbagliato. Una pagina che
+l'elenco non copre **non prende un nome inventato** — non prende briciole, e il
+controllo automatico e' gia' rosso.
+
+### Due pagine non ne hanno, col motivo scritto
+
+`/demo` e' l'editor a schermo intero (nessuna intestazione visibile per scelta
+dal 25/7) e `/sign-up` e' un modulo da compilare. L'elenco e' corto e va difeso.
+
+### Il controllo nuovo ha bocciato quattro pagine mie
+
+L'audit SEO pretende su **ogni URL della sitemap** sia il `BreadcrumbList` sia
+la briciola **visibile**. Al primo giro:
+
+- `/pt_pt` e `/ru_ru` — avevo scritto **a mano** l'elenco delle home localizzate
+  e ne avevo messe due su quattro. Adesso si deriva da `LANDING_LOCALE_CODES`.
+- `/rimuovi-sfondo` e `/genera-immagini` — credevo che tutte e cinque le
+  pagine-strumento passassero da `ToolLanding`. Due no.
+
+Da **2 URL su 37** a **35 su 37**, con le due mancanti nominate e motivate.
+
+### E un rosso trovato per strada, che non era mio
+
+Staging rosso su `test:e2e:ai-engine`: «config.json non valido: 81 byte, attesi
+82». Ho misurato **tutte e dieci** le righe di `verified-models.ts` contro la
+revisione pinnata: **sette sbagliate**, byte e sha256, e non corrispondevano ne'
+alla revisione pinnata ne' a `main` — numeri **mai presi**. Le tre giuste erano
+i tre `.onnx`, gli unici file che qualcuno aveva davvero scaricato.
+
+«Rimuovi lo sfondo» e i sottotitoli **rifiutavano i propri modelli**: si
+rompevano per colpa del controllo che doveva proteggerli. Corrette con le misure
+vere; `npm run modelli:verifica` le riprende invece di ricopiarle (fuori da
+`npm run check`: vuole la rete e scarica 140 MB).
+
+### Prove
+
+20 unitarie nuove, audit SEO 37/37 verde, manifesto modelli 10/10.
 
 ---
 

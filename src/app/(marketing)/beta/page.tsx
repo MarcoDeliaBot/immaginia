@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { SCALA_BETA } from "@/features/premi/premi";
 import { PREZZO_ANNO, euro } from "@/features/prezzi/prezzi";
+import { Briciole } from "@/components/briciole";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // I BETA TESTER (30/7 — punto 3, decisione di Marco).
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
 export default function BetaPage() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-14" data-testid="pagina-beta">
+      <Briciole percorso="/beta" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
         Diventa beta tester
       </h1>

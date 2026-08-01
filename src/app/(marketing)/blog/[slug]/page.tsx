@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -69,6 +70,7 @@ export default async function ArticoloPage({
 
   return (
     <main lang={a.lang} data-testid="blog-article" className="min-h-screen bg-white">
+      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/blog/${a.slug}`} foglia={a.titolo} className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" /></div>
       <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <Wordmark href="/" className="text-2xl" />

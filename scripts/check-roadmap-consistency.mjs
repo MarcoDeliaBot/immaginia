@@ -2278,7 +2278,6 @@ const CODA_CANONICA = [
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
-  { nome: "briciole di pane", stato: "riciole di pane su tutte le pagine", pubblica: "riciole di pane in cima alle pagine" },
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
 ];
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "MCP moderazione (rel. 87)", frase: "moderare i contenuti" },
   { nome: "MCP utenti (rel. 87)", frase: "modificarne i dati, mandare avvisi" },
   { nome: "calibrazione MUSA V2 (rel. 88)", frase: "Calibrazione di MUSA V2" },
+  { nome: "briciole di pane (rel. 92)", frase: "riciole di pane su tutte le pagine" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2770,11 +2770,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; il caricamento passa alla versione nuova") &&
-    stato.includes("Consegna precedente &mdash; una correzione che non correggeva") &&
+  stato.includes("Ultima consegna &mdash; le briciole di pane su tutte le pagine") &&
+    stato.includes("Consegna precedente &mdash; il caricamento passa alla versione nuova") &&
     stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 91 in cima, e sotto la 90, la 86 e la 85",
+  "docs/STATO.html ha le schede della release 92 in cima, e sotto la 91, la 86 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -2891,6 +2891,49 @@ check(
     continua.includes("2026.08.01-89") &&
     publicPage.includes("adesso ti diciamo perché"),
   "la release 89 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 92 (1/8) — le briciole di pane (voce 17) ───────────────────────
+// ⚠️ IL CONFINE: la scala rispecchia la navigazione VERA. `/strumenti` non
+// esiste, quindi nessun anello deve puntarci — chi lo clicca finisce su un 404
+// e Google marca la struttura non valida.
+const briciole = read("src/lib/briciole.ts");
+check(
+  !briciole.replace(/^\s*[/*].*$/gm, "").includes("/strumenti"),
+  "nessuna briciola punta a `/strumenti`, che non esiste",
+);
+// UNA VARIABILE SOLA per la nav e per il JSON-LD: due sorgenti divergono, e la
+// struttura che non corrisponde alla pagina e' cio' che Google boccia.
+const compBriciole = read("src/components/briciole.tsx");
+check(
+  (compBriciole.match(/briciolePer\(/g) ?? []).length === 1 &&
+    compBriciole.includes("bricioleJsonLd(scala,"),
+  "la briciola visibile e il BreadcrumbList escono dalla stessa scala",
+);
+// LE HOME LOCALIZZATE SI DERIVANO: scrivendole a mano ne avevo dimenticate due.
+check(
+  briciole.includes("LANDING_LOCALE_CODES.map"),
+  "le home localizzate si derivano dall'elenco delle lingue, non a mano",
+);
+// L'AUDIT SEO pretende TUTTE E DUE le meta' su ogni URL della sitemap.
+const auditSeo = read("scripts/seo-audit.mjs");
+check(
+  auditSeo.includes("nessun BreadcrumbList") &&
+    auditSeo.includes("briciola dichiarata ma non visibile"),
+  "l'audit pretende il BreadcrumbList e la briciola visibile, su ogni URL",
+);
+// LE MISURE DEI MODELLI. Il 1/8 sette righe su dieci di `verified-models.ts`
+// erano numeri mai presi, e i due modelli AI rifiutavano se stessi.
+check(
+  pkg.includes('"modelli:verifica"') && existsSync(resolve(root, "scripts/verifica-modelli.mjs")),
+  "le misure dei modelli si possono ri-misurare con un comando",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-92") &&
+    changelog.includes("2026.08.01-92") &&
+    continua.includes("2026.08.01-92") &&
+    publicPage.includes("mostrano ora il percorso in cima"),
+  "la release 92 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 91 (1/8) — il passaggio a uploadthing v7 ───────────────────────

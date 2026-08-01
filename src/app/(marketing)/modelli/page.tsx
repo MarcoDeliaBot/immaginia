@@ -12,6 +12,7 @@ import {
   getNonEmptyCategories,
 } from "@/features/templates/catalog";
 import { SiteHeader, SiteFooter, JsonLd } from "./_chrome";
+import { Briciole } from "@/components/briciole";
 import { TemplateSearch, type SearchItem } from "./_search";
 
 export const revalidate = 300; // ISR: la vetrina si aggiorna coi nuovi template
@@ -76,11 +77,7 @@ export default async function ModelliIndex() {
       <SiteHeader />
       <main className="mod-main">
         <div className="container">
-          <nav className="mod-crumbs" aria-label="Percorso">
-            <Link href="/">Home</Link>
-            <span className="sep">/</span>
-            <span>Modelli</span>
-          </nav>
+          <Briciole percorso="/modelli" className="mod-crumbs" />
 
           <header className="mod-head">
             <span className="eyebrow">Modelli gratis</span>

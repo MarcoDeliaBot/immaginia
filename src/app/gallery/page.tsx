@@ -14,6 +14,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useState, useCallback } from "react";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Bookmark, Compass, Flame, Loader2, Search, Sparkles, Trophy, Users, X } from "lucide-react";
@@ -185,6 +186,7 @@ export default function GalleryPage() {
       </header>
 
       <main className="max-w-6xl mx-auto min-w-0 px-3 py-5 sm:px-4 sm:py-7">
+        <Briciole percorso="/gallery" className="mb-3 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
         {/* Titolo della pagina. Serviva davvero: la galleria non ne aveva
             nessuno, quindi né i motori né chi naviga con uno screen reader
             sapevano di che pagina si trattasse (audit SEO 25/7). Visibile:

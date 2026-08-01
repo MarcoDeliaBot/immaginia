@@ -98,6 +98,13 @@ const audit = async (url) => {
   const ogImage = between(html, /property="og:image[^"]*" content="([^"]*)"/i);
   const lang = between(html, /<html lang="([^"]*)"/i);
   const jsonLd = /application\/ld\+json/i.test(html);
+  // ── BRICIOLE (1/8, voce 17) ──
+  // Search Console contava 3-4 elementi validi perche' `BreadcrumbList` stava
+  // su 2 URL su 37. Qui si guardano tutte e due le meta': la struttura CHE
+  // LEGGE GOOGLE e la briciola CHE SI VEDE. Una senza l'altra e' il difetto
+  // che fa marcare la struttura come non valida.
+  const breadcrumbJsonLd = /"@type"\s*:\s*"BreadcrumbList"/.test(html);
+  const breadcrumbVisibile = /aria-label="Percorso"/.test(html);
   const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) =>
     match[1].replace(/<[^>]*>/g, "").trim(),
   );
@@ -135,7 +142,11 @@ const audit = async (url) => {
   if (h1s.length === 0) warn(url, "nessun H1: la pagina non dichiara il proprio argomento");
   else if (h1s.length > 1) warn(url, `${h1s.length} H1 nella stessa pagina`);
 
-  rows.push({ url, title, description, canonical, lang, jsonLd, h1: h1s[0] ?? null });
+  rows.push({
+    url, title, description, canonical, lang, jsonLd,
+    breadcrumbJsonLd, breadcrumbVisibile,
+    h1: h1s[0] ?? null,
+  });
 };
 
 // ── 1. Sitemap ───────────────────────────────────────────────────────────────
@@ -199,6 +210,36 @@ for (const row of rows) {
   if (!row.canonical) continue;
   if (pathOf(row.canonical) !== pathOf(row.url)) {
     warn(row.url, `canonical punta a un'altra pagina: ${row.canonical}`);
+  }
+}
+
+// ── 5b. Briciole di pane (1/8, voce 17) ─────────────────────────────────────
+// Search Console contava 3-4 elementi validi: `BreadcrumbList` stava su 2 URL
+// su 37. Qui si pretende che ci sia OVUNQUE, tranne dove non averla e' una
+// decisione scritta — e si pretendono TUTTE E DUE le meta': la struttura che
+// legge Google e la briciola che si vede. Una struttura che non corrisponde a
+// cio' che c'e' in pagina e' proprio cio' che Google marca come non valido.
+// Le home localizzate si riconoscono dalla forma (`/xx_yy`) invece di essere
+// ricopiate a mano: scrivendole a mano ne avevo dimenticate due, e il gate le
+// ha trovate subito. Le altre due eccezioni hanno il motivo in `lib/briciole.ts`.
+const eHomeLocalizzata = (percorso) => /^\/[a-z]{2}_[a-z]{2}$/.test(percorso);
+const SENZA_BRICIOLE = ["/", "/demo", "/sign-up"];
+for (const row of rows) {
+  const percorso = pathOf(row.url);
+  if (SENZA_BRICIOLE.includes(percorso) || eHomeLocalizzata(percorso)) {
+    if (row.breadcrumbJsonLd) {
+      warn(row.url, "ha un BreadcrumbList ma e' nell'elenco di chi non deve averlo");
+    }
+    continue;
+  }
+  if (!row.breadcrumbJsonLd) {
+    fail(row.url, "nessun BreadcrumbList: Search Console non vede il percorso");
+  }
+  if (!row.breadcrumbVisibile) {
+    fail(
+      row.url,
+      "briciola dichiarata ma non visibile in pagina: la struttura non corrisponde al contenuto",
+    );
   }
 }
 

@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-91`, **il caricamento passa alla versione nuova**) · precedente `2026.08.01-90`, **una correzione che non correggeva**) · precedente `2026.08.01-89`, **un caricamento che falliva senza spiegare**) · precedente `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-92`, **le briciole di pane su tutte le pagine, non su due**) · precedente `2026.08.01-91`, **il caricamento passa alla versione nuova**) · precedente `2026.08.01-90`, **una correzione che non correggeva**) · precedente `2026.08.01-89`, **un caricamento che falliva senza spiegare**) · precedente `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > **Correzione immagini MCP — 1 agosto 2026.** La prova visiva col gelato ha
 > mostrato il caso che `asset: 1` non copriva: riquadro 900×900, bitmap 256×256
 > fermo nell'angolo. L'upload ora misura i pixel intrinseci e il JSON Fabric
@@ -93,7 +93,10 @@
 | 14 | **Hero: anteprima responsive e confronto desktop/mobile** | L'anteprima simula il contenitore e **non tocca il progetto**. Su telefono il confronto va in verticale, o diventa uno scorrimento orizzontale incontrollato |
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
-| 17 | **Briciole di pane su tutte le pagine, non su due** — *trovata il 31/7 negli screenshot di Search Console* | Search Console conta **3-4 elementi validi**, e il motivo è che `BreadcrumbList` esiste **solo** su `/modelli/[slug]` e `/modelli/[slug]/[template]`: le altre **35** URL della sitemap non ne hanno nessuna. Non è un difetto — non è mai stata scritta. Il confine: la scala di briciole deve rispecchiare la **navigazione vera**, non inventare livelli che nel sito non esistono, o Google la segnala come non valida |
+
+*(La voce 17 — le briciole di pane — è stata **chiusa dalla release 92**, il
+1/8. Erano su **2 URL su 37**; adesso ci sono su tutte, tranne due dove non
+averle è una decisione scritta.)*
 
 *(La voce 1 — la calibrazione di MUSA V2 — è stata **chiusa dalla release
 88**, il 1/8. La calibrazione c'è ed è riproducibile; la conclusione è che
@@ -255,6 +258,148 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+---
+
+## ✅ 1 AGOSTO — le variabili d'ambiente hanno un elenco solo (punto 4 dell'audit)
+
+*Non è una release numerata: è il commit `b51a53b`, consegnato mentre la 92 era
+in scrittura. Il numero appartiene alle briciole di pane; questo lavoro non ne
+ha bisogno per esistere.*
+
+### Il difetto non era «manca una variabile»
+
+Era che **codice, `.env.example` e documentazione usavano nomi diversi per la
+stessa cosa**, e niente lo rendeva rosso. Si scopre in produzione, con una
+funzione spenta e nessun errore da nessuna parte.
+
+Trovati dal gate **al primo giro**, tutti veri:
+
+- `docs/NOTE.md` diceva di configurare `GITHUB_CLIENT_ID` e `GOOGLE_CLIENT_ID`.
+  Il codice **non ha mai letto quei nomi**: NextAuth v5 legge `AUTH_GITHUB_*` e
+  `AUTH_GOOGLE_*`. Chi seguiva la guida impostava due variabili che non facevano
+  niente, e il pulsante di accesso non compariva — con la build verde;
+- `.env.example` non nominava **nessuna** delle sei `STORAGE_*`;
+- e chiedeva ancora le due chiavi UploadThing della v6, mentre `NOTE.md`
+  ripeteva «UploadThing needs 3 keys, missing any one breaks uploads».
+
+### ⚠️ Perché la validazione NON interrompe
+
+Leggendo «validazione con Zod» la strada breve è morire all'avvio se manca
+qualcosa. Su Vercel **ogni rotta è la stessa funzione**: una variabile
+*facoltativa* mancante abbatterebbe tutto il sito. Questo progetto ha già la
+regola scritta al contrario — *«un database muto non deve abbattere la
+dashboard»*. Quindi `validaAmbiente` **descrive**, e non lancia mai; si
+fallisce a voce alta **prima**, nel gate dentro `npm run check`.
+
+### ⚠️ Il confronto è in una direzione sola, e serve
+
+`AUTH_GOOGLE_SECRET` e `AUTH_GITHUB_SECRET` **non compaiono in nessun
+`process.env.` nostro**: le legge NextAuth per convenzione sul nome. Un
+controllo che si limitasse a cercare quello le direbbe morte, e qualcuno le
+toglierebbe spegnendo l'accesso in silenzio. Per questo il catalogo può
+dichiarare **più** di quanto il codice nomina, e ogni voce del genere porta
+scritto **chi la legge**.
+
+### La controprova ha trovato un buco nel controllo stesso
+
+La prima versione cercava i **prefissi** che usiamo (`AUTH_`, `STORAGE_`,
+`SMTP_`…) e non avrebbe mai visto `GITHUB_CLIENT_ID` — cioè **proprio il caso da
+cui nasce**. Ovvio col senno di poi: un nome sbagliato ha un prefisso diverso da
+quello giusto, altrimenti non sarebbe sbagliato. Adesso riconosce la **forma** di
+una variabile e tiene un elenco chiuso di parole che quella forma ce l'hanno
+senza esserlo. Le menzioni **barrate** non contano come promesse: dire «questa
+non vale più» è l'opposto di prometterla.
+
+### Prove
+
+Gate variabili **5/5**, controprovato in due direzioni (una voce tolta da
+`.env.example` → rosso; un nome sbagliato in un documento → rosso). Unitarie
+**13 nuove**. ⚠️ `npm run check` completo **non** è stato eseguito su un albero
+pulito: una seconda sessione stava scrivendo le briciole nello stesso clone. Il
+commit contiene solo i sei percorsi miei, quindi la CI ha verificato un albero
+sano — ed è quello che vale.
+
+---
+
+## ✅ RELEASE 2026.08.01-92 — le briciole di pane su tutte le pagine, non su due
+
+**Voce 17 chiusa.** Search Console contava **3-4 elementi validi**, e il motivo
+non era un difetto: `BreadcrumbList` esisteva solo su `/modelli/[slug]` e
+`/modelli/[slug]/[template]` — **2 URL su 37**. Sulle altre trentacinque non era
+mai stata scritta.
+
+### La parte difficile era il confine, non il codice
+
+Il confine diceva: *«la scala deve rispecchiare la navigazione vera, non
+inventare livelli che nel sito non esistono, o Google la segnala come non
+valida»*.
+
+La tentazione ovvia era mettere le cinque pagine-strumento sotto
+`Home › Strumenti › Collage`. **Non esiste nessuna pagina `/strumenti`**: quel
+livello sarebbe stato un anello verso un indirizzo che non c'è — chi lo clicca
+finisce su un 404 e Google marca la struttura non valida. Una briciola che
+promette una pagina inesistente è **peggio** di nessuna briciola.
+
+Quindi le pagine-strumento stanno a **un livello solo**, come sono davvero. E i
+due rami che una gerarchia ce l'hanno per davvero — `/modelli` e `/blog` — la
+tengono per intero, categoria compresa.
+
+### Un componente solo per la nav e per la struttura
+
+`<Briciole>` disegna la `<nav>` che si vede e il `BreadcrumbList` che legge
+Google **dalla stessa variabile**. Non è una comodità: una struttura che non
+corrisponde a ciò che c'è in pagina è esattamente ciò che Google marca come non
+valido, e scriverle separate vuol dire due posti che col tempo divergono. Una
+prova verifica che `briciolePer` sia chiamata **una volta sola** nel componente.
+
+### I nomi sono scritti per una persona
+
+`/immaginia-vs-canva` → «Immaginia o Canva?», non «Immaginia vs canva». Ricavare
+il nome dall'URL sarebbe automatico e sbagliato: la briciola la legge una
+persona, e quello è il testo che compare su Google. Una pagina che l'elenco non
+copre **non prende un nome inventato**: non prende briciole, e il controllo
+automatico intanto è già rosso.
+
+### Due pagine non ne hanno, e c'è scritto perché
+
+`/demo` è l'editor a schermo intero — la pagina non ha intestazione visibile per
+scelta dal 25/7, e una briciola ruberebbe spazio all'area di lavoro. `/sign-up`
+è un modulo: chi ci arriva deve compilarlo, e un percorso in cima è un invito ad
+andarsene. L'elenco è corto e va difeso, non allungato.
+
+### Il controllo che l'ha trovata, e che ha trovato anche i miei buchi
+
+L'audit SEO adesso pretende, su **ogni URL della sitemap**, sia il
+`BreadcrumbList` sia la briciola **visibile**. Solo il JSON-LD sarebbe una
+struttura che non corrisponde al contenuto.
+
+Al primo giro ha bocciato **quattro pagine**, tutte mie:
+
+- `/pt_pt` e `/ru_ru` — avevo scritto a mano l'elenco delle home localizzate e
+  ne avevo messe due su quattro. Adesso si deriva da `LANDING_LOCALE_CODES`: una
+  lingua nuova domani entra da sola.
+- `/rimuovi-sfondo` e `/genera-immagini` — credevo che tutte e cinque le
+  pagine-strumento passassero da `ToolLanding`. Due no.
+
+Da 2 URL su 37 a **35 su 37**, con le due mancanti nominate e motivate.
+
+### E un rosso trovato per strada, che non era mio
+
+Lo staging è diventato rosso su `test:e2e:ai-engine` con un messaggio preciso:
+*«config.json non valido: 81 byte, attesi 82»*. Ho misurato **tutte e dieci** le
+righe di `verified-models.ts` contro la revisione pinnata: **sette erano
+sbagliate**, byte e sha256, e non corrispondevano né alla revisione pinnata né a
+`main`. Non erano misure vecchie — erano **numeri mai presi**.
+
+Le tre giuste erano i tre `.onnx`: gli unici file che qualcuno aveva davvero
+scaricato.
+
+Il risultato è che «rimuovi lo sfondo» e i sottotitoli automatici **rifiutavano
+i propri modelli**, cioè si rompevano per colpa del controllo che doveva
+proteggerli. Corrette con le misure vere, e c'è `npm run modelli:verifica` che
+le riprende invece di ricopiarle: sta fuori da `npm run check` perché vuole la
+rete e scarica 140 MB, e va lanciato quando un modello si aggiunge o si aggiorna.
 
 ---
 

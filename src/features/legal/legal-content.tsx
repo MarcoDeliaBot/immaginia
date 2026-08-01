@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Briciole } from "@/components/briciole";
 import { ArrowLeft } from "lucide-react";
 
 import { useI18n } from "@/lib/i18n";
@@ -387,6 +388,7 @@ export const LegalPage = ({ doc }: LegalPageProps) => {
 
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso={`/${doc === "privacy" ? "privacy" : "termini"}`} className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" /></div>
       <div className="mx-auto max-w-3xl px-6 py-10 md:py-16">
         <Link
           href="/"

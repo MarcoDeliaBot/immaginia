@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
@@ -50,6 +51,7 @@ export default async function BlogIndexPage() {
 
   return (
     <main lang="it" data-testid="blog-index" className="min-h-screen bg-white">
+      <div className="mx-auto max-w-3xl px-5 pt-6"><Briciole percorso="/blog" className="flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" /></div>
       <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-16">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
           <Wordmark href="/" className="text-2xl" />

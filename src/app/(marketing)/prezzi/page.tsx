@@ -5,6 +5,7 @@ import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
 import { postiPromo } from "@/lib/server/promo";
+import { Briciole } from "@/components/briciole";
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
@@ -55,6 +56,7 @@ export default async function PrezziPage() {
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-14" data-testid="pagina-prezzi">
+      <Briciole percorso="/prezzi" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
       <EventoPagina evento={EVENTI.prezzi} />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
         Quanto costa Immaginia

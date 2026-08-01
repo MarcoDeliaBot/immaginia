@@ -60,10 +60,6 @@ export const SiteFooter = () => (
 );
 
 // Blocco JSON-LD (dati strutturati per Google). Server-only.
-export const JsonLd = ({ data }: { data: Record<string, unknown> }) => (
-  <script
-    type="application/ld+json"
-    // eslint-disable-next-line react/no-danger
-    dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-  />
-);
+// Il blocco JSON-LD sta in `components/json-ld.tsx` dal 1/8: e' l'unico posto
+// che disattiva `react/no-danger`, e c'e' un budget sul loro numero.
+export { JsonLd } from "@/components/json-ld";

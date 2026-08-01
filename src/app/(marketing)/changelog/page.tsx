@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
@@ -79,6 +80,7 @@ export default function ChangelogPage() {
             </Link>
           </nav>
         </header>
+        <Briciole percorso="/changelog" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
 
         <section className="py-12 sm:py-16">
           <h1 className="text-4xl font-extrabold leading-tight sm:text-5xl">

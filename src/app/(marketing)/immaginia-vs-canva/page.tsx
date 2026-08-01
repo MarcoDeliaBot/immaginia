@@ -4,6 +4,7 @@ import { EventoPagina } from "@/features/marketing/evento-pagina";
 import { EVENTI } from "@/features/marketing/pixel";
 import Link from "next/link";
 
+import { Briciole } from "@/components/briciole";
 import {
   CANVA_BUSINESS_ANNO,
   CANVA_PRO_ANNO,
@@ -79,6 +80,7 @@ const RIGHE: { cosa: string; nostro: string; loro: string; nostroMeglio: boolean
 export default function VsCanvaPage() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-14" data-testid="pagina-vs-canva">
+      <Briciole percorso="/immaginia-vs-canva" className="mt-0 mb-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-500" />
       <EventoPagina evento={EVENTI.prezzi} />
       <h1 className="text-[38px] font-bold leading-tight tracking-tight text-slate-900">
         Immaginia o Canva?

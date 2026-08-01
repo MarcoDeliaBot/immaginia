@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-92",
+    date: "2026-08-01",
+    title: "Il percorso in cima alle pagine",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "In cima alle pagine del sito adesso c'e' il percorso (Home / Modelli / …): si vede, e lo legge anche Google, che nei risultati puo' mostrarlo al posto dell'indirizzo. Prima c'era su 2 pagine su 37.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-91",
     date: "2026-08-01",
     title: "I caricamenti passano alla libreria nuova",

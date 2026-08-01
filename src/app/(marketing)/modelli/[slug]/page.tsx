@@ -19,6 +19,7 @@ import {
   getTemplatesByCategory,
 } from "@/features/templates/catalog";
 import { SiteHeader, SiteFooter, JsonLd } from "../_chrome";
+import { Briciole } from "@/components/briciole";
 
 export const revalidate = 300;
 
@@ -71,14 +72,6 @@ export default async function CategoryPage({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-          { "@type": "ListItem", position: 2, name: "Modelli", item: `${SITE}/modelli` },
-          { "@type": "ListItem", position: 3, name: cat.title, item: `${SITE}/modelli/${cat.slug}` },
-        ],
-      },
-      {
         "@type": "FAQPage",
         mainEntity: cat.faq.map((f) => ({
           "@type": "Question",
@@ -95,13 +88,11 @@ export default async function CategoryPage({
       <SiteHeader />
       <main className="mod-main">
         <div className="container">
-          <nav className="mod-crumbs" aria-label="Percorso">
-            <Link href="/">Home</Link>
-            <span className="sep">/</span>
-            <Link href="/modelli">Modelli</Link>
-            <span className="sep">/</span>
-            <span>{cat.title}</span>
-          </nav>
+          <Briciole
+            percorso={`/modelli/${cat.slug}`}
+            foglia={cat.title}
+            className="mod-crumbs"
+          />
 
           <header className="mod-head">
             <span className="eyebrow">{cat.title}</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Briciole } from "@/components/briciole";
 import Link from "next/link";
 import { unstable_cache } from "next/cache";
 import { desc, eq } from "drizzle-orm";
@@ -7,7 +8,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.01-91";
+const ROADMAP_VERSION = "2026.08.01-92";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +50,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.01-92
+  "Le pagine del sito mostrano ora il percorso in cima (Home / Modelli / …), e lo dichiarano anche a Google: prima quel percorso c'era su 2 pagine su 37, e Search Console lo faceva notare. Dove non ha senso averlo — l'editor a schermo intero e il modulo di iscrizione — non c'e', ed e' una scelta scritta",
   // Release 2026.08.01-91 — la strada lato server era stata ritirata dal
   // fornitore; quella del browser usa un altro endpoint e non e' mai stata rotta.
   "L'assistente AI può di nuovo allegare immagini ai progetti che crea: il servizio che le conserva aveva dismesso il collegamento che usavamo, ed è stato portato a quello nuovo. I caricamenti dal sito non sono mai stati toccati",
@@ -447,7 +450,6 @@ const autonomous = [
   "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
-  "Le briciole di pane in cima alle pagine — quelle che su Google mostrano il percorso invece dell'indirizzo — oggi ci sono solo sui modelli: vanno messe ovunque abbiano un senso",
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici
   // (rel. 84), risposte ai ticket e codice via pull request (rel. 83) — sono
   // state tolte da qui il giorno stesso: una coda che promette il fatto è il
@@ -580,6 +582,7 @@ export default async function PublicRoadmapPage() {
             </Link>
           </nav>
         </header>
+        <Briciole percorso="/roadmap" className="mt-6 flex flex-wrap items-center gap-1.5 text-[14px] text-slate-400" />
 
         <section className="py-12 sm:py-16">
           <div className="mb-6 flex flex-wrap gap-2.5 text-[14px] font-bold">
