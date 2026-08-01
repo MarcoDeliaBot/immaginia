@@ -10,6 +10,17 @@
 
 ---
 
+## 1 agosto 2026 — MCP: il riquadro era grande, il bitmap restava piccolo
+
+La prova reale col gelato ha trovato un difetto che la risposta `asset: 1` non
+poteva vedere: il JSON dava all'immagine `width: 900` e `height: 900`, ma Fabric
+aveva ricevuto un bitmap 256×256 senza scala e lo disegnava nell'angolo del
+riquadro. Ora l'upload legge la misura intrinseca con Sharp e il compilatore
+scrive `width`/`height` reali più `scaleX`/`scaleY` verso la misura richiesta.
+Una prova misura entrambe: 1254×1254 deve occupare esattamente 900×900.
+
+---
+
 ## 1 agosto 2026 — Modelli AI fuori dalla build
 
 BiRefNet e Whisper non vengono più scaricati da `npm run build` né copiati

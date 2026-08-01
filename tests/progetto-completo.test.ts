@@ -31,11 +31,42 @@ const base: ProgettoCompleto = {
 };
 
 /** Il canvas compilato, gia' riaperto: si guarda il documento, non la stringa. */
-const canvasDi = (spec: ProgettoCompleto, asset: { id: string; url: string }[] = []) => {
+const canvasDi = (
+  spec: ProgettoCompleto,
+  asset: { id: string; url: string; larghezza?: number; altezza?: number }[] = [],
+) => {
   const esito = compilaProgetto(spec, asset, "pagina-1");
   const busta = JSON.parse(esito.json);
   return { busta, canvas: JSON.parse(busta.pages[0].json), esito };
 };
+
+describe("le immagini caricate", () => {
+  it("usa la misura intrinseca e scala il bitmap fino al riquadro richiesto", () => {
+    const { canvas } = canvasDi(
+      {
+        ...base,
+        livelli: [
+          {
+            tipo: "immagine",
+            asset: "gelato",
+            x: 90,
+            y: 90,
+            larghezza: 900,
+            altezza: 900,
+          },
+        ],
+      },
+      [{ id: "gelato", url: "https://example.test/gelato.png", larghezza: 1254, altezza: 1254 }],
+    );
+    const immagine = canvas.objects[1];
+    assert.equal(immagine.width, 1254);
+    assert.equal(immagine.height, 1254);
+    assert.equal(immagine.scaleX, 900 / 1254);
+    assert.equal(immagine.scaleY, 900 / 1254);
+    assert.equal(immagine.width * immagine.scaleX, 900);
+    assert.equal(immagine.height * immagine.scaleY, 900);
+  });
+});
 
 describe("la busta del progetto e' quella che l'editor sa rileggere", () => {
   it("e' multipagina `v: 2`, con una pagina sola e la sua pagina attiva", () => {
