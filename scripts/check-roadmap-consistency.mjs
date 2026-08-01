@@ -2735,7 +2735,12 @@ check(
 // dimenticarlo costa zero — ed e' esattamente il tipo di cosa che si dimentica.
 // Questo non recupera le sei mancanti: impedisce la settima.
 const titoloStato = stato.match(/<h1>([^<]+)<\/h1>/)?.[1];
-const titoloRelease = roadmap.match(/## ✅ RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1];
+// ⚠️ ANCHE 🔑, NON SOLO ✅ (1/8). La legenda del progetto dice che 🔑 vuol dire
+// «serve Marco»: una release puo' essere finita, verificata e **ferma** in attesa
+// di una chiave o di una variabile d'ambiente. Pretendere la spunta verde
+// costringerebbe a mentire sullo stato per far passare il controllo — che e' il
+// modo esatto in cui un gate smette di dire la verita'.
+const titoloRelease = roadmap.match(/## (?:✅|🔑) RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1];
 // Confronto senza maiuscole: un titolo comincia con la maiuscola e nel testo
 // corrente della roadmap no. Distinguere le due cose renderebbe il controllo
 // rosso per una differenza che non e' un difetto — e un gate che urla per
@@ -2765,11 +2770,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; una correzione che non correggeva") &&
-    stato.includes("Consegna precedente &mdash; un caricamento che falliva senza spiegare") &&
+  stato.includes("Ultima consegna &mdash; il caricamento passa alla versione nuova") &&
+    stato.includes("Consegna precedente &mdash; una correzione che non correggeva") &&
     stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 90 in cima, e sotto la 89, la 86 e la 85",
+  "docs/STATO.html ha le schede della release 91 in cima, e sotto la 90, la 86 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -2856,8 +2861,8 @@ check(
 // controllo a un ambiente configurato alla maniera della v7, che poi falliva
 // piu' avanti — un verde per il motivo sbagliato.
 check(
-  caricaAsset.includes("UPLOADTHING_SECRET") &&
-    /la versione dell'SDK in uso \(v6\) legge solo UPLOADTHING_SECRET/.test(caricaAsset),
+  caricaAsset.includes("UPLOADTHING_TOKEN") &&
+    /dalla v7 l'SDK legge solo UPLOADTHING_TOKEN/.test(caricaAsset),
   "la diagnosi nomina la variabile che l'SDK legge davvero, e spiega l'altra",
 );
 // ⚠️ NIENTE SEGRETI NEL TESTO: il dettaglio arriva all'assistente e finisce
@@ -2886,6 +2891,51 @@ check(
     continua.includes("2026.08.01-89") &&
     publicPage.includes("adesso ti diciamo perché"),
   "la release 89 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 91 (1/8) — il passaggio a uploadthing v7 ───────────────────────
+// ⚠️ LA CAUSA ERA LA STRADA, non la chiave: l'SDK v6 chiamava un endpoint
+// RITIRATO e il servizio rispondeva «Unsupported operation». Qui si verifica
+// che il passaggio sia completo su tutti i fronti che, se dimenticati,
+// falliscono in SILENZIO.
+const pkgJson = JSON.parse(pkg);
+const versioneUt = pkgJson.dependencies?.uploadthing ?? "";
+check(
+  /\^?7\./.test(versioneUt),
+  `uploadthing e' alla v7, che e' l'unica servita dal fornitore (${versioneUt})`,
+);
+// LA FALLA CHE LA v7 SI PORTA DIETRO: `effect` sotto la 3.20 ha una
+// vulnerabilita' high. Senza override sono quattro vulnerabilita' in
+// dipendenze di PRODUZIONE, cioe' `npm run check` e la CI rossi.
+check(
+  /\^?3\.(2[0-9]|[3-9][0-9])/.test(pkgJson.overrides?.effect ?? ""),
+  "l'override su `effect` tiene fuori la vulnerabilita' che la v7 si porta dietro",
+);
+// IL DOMINIO DEI FILE CAMBIA e sarebbe un difetto silenzioso: senza questo
+// host, ogni immagine caricata da oggi verrebbe rifiutata da next/image, e lo
+// si scoprirebbe aprendo una scheda.
+check(
+  read("next.config.mjs").includes("ufs.sh"),
+  "il dominio dei file della v7 e' autorizzato per next/image",
+);
+// IL CAMPO DELL'INDIRIZZO SI DECIDE IN UN POSTO SOLO: `url` e' deprecato e
+// sparira'. Scritto a mano in tre punti, il giorno che sparisce si rompe tre
+// volte. E il ripiego serve ai file caricati PRIMA del passaggio.
+check(
+  read("src/lib/uploadthing.ts").includes("indirizzoDelFile") &&
+    read("src/lib/uploadthing.ts").includes("ufsUrl"),
+  "l'indirizzo di un file caricato si legge da un posto solo, con il ripiego sui vecchi",
+);
+check(
+  !/res\?\.\[0\]\?\.url|f\.url,/.test(read("src/app/(dashboard)/brand-kit/brand-kit-client.tsx")),
+  "nessuno legge piu' `url` a mano nel Brand Kit",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-91") &&
+    changelog.includes("2026.08.01-91") &&
+    continua.includes("2026.08.01-91") &&
+    publicPage.includes("allegare immagini ai progetti"),
+  "la release 91 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 90 (1/8) — una correzione che non correggeva ───────────────────
@@ -2927,7 +2977,7 @@ check(
 // una costante, facile da sostituire — e mai che la frase accanto fosse quella
 // giusta. Un'etichetta scritta a mano che nessuno deriva invecchia da sola.
 // Qui si deriva dal titolo della release corrente in ROADMAP.md.
-const titoloCorrente = roadmap.match(/## ✅ RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1]?.trim();
+const titoloCorrente = roadmap.match(/## (?:✅|🔑) RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1]?.trim();
 const primaParteTitolo = (titoloCorrente ?? "").split(/[,:]/)[0].trim().toLowerCase();
 check(
   Boolean(primaParteTitolo) &&

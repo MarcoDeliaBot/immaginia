@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-91",
+    date: "2026-08-01",
+    title: "I caricamenti passano alla libreria nuova",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Il servizio che conserva le immagini aveva chiuso la strada che usava l'assistente AI per allegare i file ai progetti: era vecchia. Adesso usa quella nuova. I caricamenti dal sito non sono mai stati toccati.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-90",
     date: "2026-08-01",
     title: "La spiegazione dell'errore adesso arriva davvero",

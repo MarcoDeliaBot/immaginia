@@ -25,24 +25,22 @@ const codice = (p: string) =>
 describe("la configurazione si controlla prima di chiamare fuori", () => {
   it("senza niente, nomina la variabile che manca", () => {
     const d = diagnosiConfigurazione({});
-    assert.match(String(d), /manca UPLOADTHING_SECRET/);
+    assert.match(String(d), /manca UPLOADTHING_TOKEN/);
   });
 
-  it("⚠️ con la variabile della v7 dice che l'SDK in uso legge l'altra", () => {
-    // Il difetto vero: questo caso PASSAVA il controllo e falliva piu' avanti,
-    // mandando le indagini su UploadThing invece che sull'ambiente. L'SDK
-    // installato (v6) non nomina `UPLOADTHING_TOKEN` nemmeno una volta.
-    const d = diagnosiConfigurazione({ UPLOADTHING_TOKEN: "ut_qualcosa" });
-    assert.match(String(d), /UPLOADTHING_TOKEN/);
+  it("⚠️ chi arriva dall'ambiente vecchio se lo sente dire, invece di indovinare", () => {
+    // Il caso che capita davvero passando alla v7: su Vercel c'e' ancora la
+    // chiave della v6, che la v7 non guarda proprio. Senza questa riga si
+    // leggerebbe solo «manca il token» e si perderebbe tempo a cercarne uno
+    // credendo che quello vecchio valga ancora.
+    const d = diagnosiConfigurazione({ UPLOADTHING_SECRET: "sk_live_vecchia" });
     assert.match(String(d), /UPLOADTHING_SECRET/);
+    assert.match(String(d), /UPLOADTHING_TOKEN/);
+    assert.match(String(d), /v7/);
   });
 
-  it("una chiave del formato sbagliato si vede subito, non dopo un giro di rete", () => {
-    assert.match(String(diagnosiConfigurazione({ UPLOADTHING_SECRET: "abc" })), /sk_/);
-  });
-
-  it("con la chiave giusta non ha niente da dire", () => {
-    assert.equal(diagnosiConfigurazione({ UPLOADTHING_SECRET: "sk_live_xyz" }), null);
+  it("con il token della v7 non ha niente da dire", () => {
+    assert.equal(diagnosiConfigurazione({ UPLOADTHING_TOKEN: "eyJhcHBJZCI6ICJ4eXoifQ==" }), null);
   });
 });
 
@@ -73,6 +71,20 @@ describe("la causa si distingue, o non serve a niente", () => {
     const d = descriviErroreUpload(errore("failed with status 401", { error: "Invalid API key" }));
     assert.equal(d.causa, "credenziale");
     assert.match(d.dettaglio, /rigenerata/);
+  });
+
+  it("⚠️ «unsupported OPERATION» non e' «unsupported FILE TYPE»", () => {
+    // Successo davvero l'1/8: l'SDK v6 chiamava un endpoint ritirato e il
+    // servizio rispondeva «Unsupported operation». La prima versione lo
+    // classificava `tipo` per via della parola, mandando a cercare un problema
+    // nel file. Il caso specifico deve stare PRIMA di quello generico.
+    const d = descriviErroreUpload(
+      errore("failed with status 400", {
+        error: "Unsupported operation. Contact us if you need help.",
+      }),
+    );
+    assert.equal(d.causa, "provider");
+    assert.match(d.dettaglio, /troppo vecchia|UPLOADTHING_TOKEN/);
   });
 
   it("tipo: il file non e' accettato", () => {

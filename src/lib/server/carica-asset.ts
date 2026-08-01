@@ -61,15 +61,18 @@ const client = (): UTApi => {
 // e il numero non fa fare niente a nessuno — e' un «non ha funzionato» piu'
 // lungo.
 //
-// ── LA VARIABILE GIUSTA E' UNA SOLA ──
-// Il controllo precedente accettava `UPLOADTHING_SECRET` **oppure**
-// `UPLOADTHING_TOKEN`. L'SDK installato (v6.12.0) legge SOLO
-// `UPLOADTHING_SECRET`: `UPLOADTHING_TOKEN` non compare nemmeno una volta nel
-// pacchetto, ed e' il nome della v7. Un ambiente configurato alla maniera nuova
-// passava il nostro controllo e poi falliva piu' avanti — cioe' un controllo
-// verde per il motivo sbagliato, che e' peggio di uno assente perche' sposta
-// le indagini altrove. Adesso si pretende quella giusta e si dice se e' stata
-// impostata l'altra.
+// ── LA VARIABILE GIUSTA E' UNA SOLA, E DALL'1/8 E' CAMBIATA ──
+// Il controllo accettava `UPLOADTHING_SECRET` **oppure** `UPLOADTHING_TOKEN`,
+// mentre l'SDK di allora (v6.12.0) leggeva solo la prima: un ambiente
+// configurato alla maniera nuova passava il controllo e falliva piu' avanti —
+// verde per il motivo sbagliato, peggio di uno assente perche' sposta le
+// indagini altrove.
+//
+// Col passaggio alla **v7** la variabile e' `UPLOADTHING_TOKEN`, e
+// `UPLOADTHING_SECRET` non viene piu' letta affatto. E' la stessa variabile che
+// il controllo rotto accettava per sbaglio: allora non valeva, adesso e'
+// l'unica che conta. Il controllo pretende quella e nomina l'altra se c'e' solo
+// lei, perche' e' il caso in cui si arriva da un ambiente vecchio.
 //
 // ── ⚠️ NIENTE SEGRETI NEL TESTO ──
 // Questo dettaglio viaggia fino all'assistente e finisce nei suoi log. Passa
@@ -114,15 +117,15 @@ export const senzaSegreti = (testo: string): string =>
 export const diagnosiConfigurazione = (
   env: Record<string, string | undefined> = process.env,
 ): string | null => {
-  const secret = env.UPLOADTHING_SECRET?.trim();
-  if (!secret) {
-    return env.UPLOADTHING_TOKEN?.trim()
-      ? "e' impostata UPLOADTHING_TOKEN ma non UPLOADTHING_SECRET: la versione dell'SDK in uso (v6) legge solo UPLOADTHING_SECRET"
-      : "manca UPLOADTHING_SECRET: senza, gli asset non si possono salvare";
-  }
-  if (!secret.startsWith("sk_")) {
-    // Lo direbbe anche l'SDK, ma dopo — e con un messaggio che sembra un guasto.
-    return "UPLOADTHING_SECRET non ha il formato atteso: deve cominciare con «sk_»";
+  // ⚠️ DALL'1/8 LA VARIABILE E' `UPLOADTHING_TOKEN` (passaggio alla v7), e la
+  // simmetria e' quasi comica: e' la stessa che il controllo rotto accettava
+  // per sbaglio quando l'SDK era la v6 e non la leggeva. Adesso e' l'unica che
+  // conta — `UPLOADTHING_SECRET` la v7 non la guarda proprio.
+  const token = env.UPLOADTHING_TOKEN?.trim();
+  if (!token) {
+    return env.UPLOADTHING_SECRET?.trim()
+      ? "e' impostata UPLOADTHING_SECRET ma non UPLOADTHING_TOKEN: dalla v7 l'SDK legge solo UPLOADTHING_TOKEN, e la chiave vecchia non vale piu'. Va creato un token nella dashboard UploadThing e messo su Vercel"
+      : "manca UPLOADTHING_TOKEN: senza, nessun file si puo' salvare — ne' dall'assistente ne' dal browser";
   }
   return null;
 };
@@ -200,10 +203,22 @@ export const descriviErroreUpload = (
     dalProvider ? `${messaggio} — il servizio risponde: ${dalProvider}` : messaggio,
   );
 
-  if (/api key|unauthor|forbidden|invalid key|sk_/i.test(tutto) || stato === 401 || stato === 403) {
+  // ⚠️ «Unsupported OPERATION» non e' «unsupported FILE TYPE», e la differenza
+  // e' tutta: e' il servizio che dice «questa strada non la servo piu'». E'
+  // successo davvero l'1/8 — l'SDK v6 chiamava `/api/uploadFiles`, ritirato — e
+  // la prima versione di questa funzione lo classificava `tipo` per via della
+  // parola «unsupported», mandando a cercare un problema nel file. Il caso
+  // specifico va PRIMA di quello generico, o la regola larga se lo mangia.
+  if (/unsupported operation/i.test(tutto)) {
+    return {
+      causa: "provider",
+      dettaglio: `${dettaglio} · il servizio non serve piu' questa operazione: di solito vuol dire che la libreria in uso e' troppo vecchia per l'API. Verificare la versione di uploadthing e la variabile UPLOADTHING_TOKEN`,
+    };
+  }
+  if (/api key|unauthor|forbidden|invalid key|invalid token|sk_/i.test(tutto) || stato === 401 || stato === 403) {
     return {
       causa: "credenziale",
-      dettaglio: `${dettaglio} · la chiave UPLOADTHING_SECRET esiste ma il servizio la rifiuta: va rigenerata nella dashboard UploadThing e reimpostata su Vercel`,
+      dettaglio: `${dettaglio} · la chiave UPLOADTHING_TOKEN esiste ma il servizio la rifiuta: va rigenerata nella dashboard UploadThing e reimpostata su Vercel`,
     };
   }
   if (/file type|mime|not allowed|unsupported/i.test(tutto)) {
@@ -237,14 +252,17 @@ export const caricaAssetProgetto = async (
 
   const caricati: AssetCaricato[] = [];
   (Array.isArray(esiti) ? esiti : [esiti]).forEach((esito, i) => {
-    if (esito.error || !esito.data?.url) {
+    // `ufsUrl` e' l'indirizzo della v7 (`<app>.ufs.sh`); `url` e' deprecato e
+    // resta solo come rete per i file gia' caricati prima del passaggio.
+    const indirizzo = esito.data?.ufsUrl ?? esito.data?.url;
+    if (esito.error || !indirizzo) {
       const { causa, dettaglio } = descriviErroreUpload(esito.error);
       throw new ErroreUpload(
         causa,
         `asset «${file[i].id}»: ${esito.error ? dettaglio : "il servizio non ha restituito un indirizzo"}`,
       );
     }
-    caricati.push({ id: file[i].id, url: esito.data.url });
+    caricati.push({ id: file[i].id, url: indirizzo });
   });
   return caricati;
 };

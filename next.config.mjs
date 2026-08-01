@@ -190,6 +190,14 @@ const nextConfig = {
         hostname: "utfs.io",
       },
       {
+        // Dominio dei file dalla v7 di uploadthing (1/8): i file NUOVI stanno
+        // qui, i vecchi restano su utfs.io. Senza questa riga next/image
+        // rifiuterebbe ogni immagine caricata da oggi in poi - e il difetto si
+        // vedrebbe solo aprendo una scheda, cioe' tardi.
+        protocol: "https",
+        hostname: "**.ufs.sh",
+      },
+      {
         protocol: "https",
         hostname: "replicate.delivery",
       },

@@ -27,7 +27,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Loader2, Palette, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
-import { UploadButton } from "@/lib/uploadthing";
+import { UploadButton, indirizzoDelFile } from "@/lib/uploadthing";
 import { useI18n } from "@/lib/i18n";
 import { fonts } from "@/features/editor/types";
 import {
@@ -313,7 +313,8 @@ export const BrandKitClient = () => {
                 content={{ button: t("brand.logo") }}
                 endpoint="imageUploader"
                 onClientUploadComplete={(res) => {
-                  if (res?.[0]?.url) aggiorna({ logoUrl: res[0].url });
+                  const url = indirizzoDelFile(res?.[0]);
+                  if (url) aggiorna({ logoUrl: url });
                 }}
               />
               {kit.logoUrl && (

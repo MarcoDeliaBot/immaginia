@@ -38,7 +38,7 @@ import {
   X,
 } from "lucide-react";
 
-import { UploadButton } from "@/lib/uploadthing";
+import { UploadButton, indirizzoDelFile } from "@/lib/uploadthing";
 import { ProjectPicker } from "./project-picker";
 
 import { cn } from "@/lib/utils";
@@ -664,7 +664,7 @@ export const CardPanel = ({
                             headers: { "Content-Type": "application/json" },
                             body: JSON.stringify({
                               nome: f.name,
-                              url: f.url,
+                              url: indirizzoDelFile(f),
                               peso: f.size ?? 0,
                             }),
                           });

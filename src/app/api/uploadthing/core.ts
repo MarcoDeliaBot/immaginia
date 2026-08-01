@@ -32,7 +32,8 @@ export const ourFileRouter = {
       return { userId: session.user?.id };
     })
     .onUploadComplete(async ({ metadata, file }) => {
-      return { url: file.url };
+      // `ufsUrl` e' l'indirizzo della v7; `url` e' deprecato e sparira'.
+      return { url: file.ufsUrl ?? file.url };
     }),
 } satisfies FileRouter;
  

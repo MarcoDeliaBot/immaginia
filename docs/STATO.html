@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.08.01-90 · una correzione che non correggeva</title>
+  <title>Immaginia · Stato 2026.08.01-91 · il caricamento passa alla versione nuova</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,22 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.01-90 · aggiornata 1 agosto 2026</p>
-    <h1>Una correzione che non correggeva</h1>
+    <p class="meta">ROADMAP 2026.08.01-91 · aggiornata 1 agosto 2026</p>
+    <h1>Il caricamento passa alla versione nuova</h1>
     <p class="lead"><b>Voce 1 chiusa, e il risultato non &egrave; un numero nuovo: &egrave; sapere da cosa dipende il numero.</b> La calibrazione dei tetti di MUSA V2 adesso esiste, &egrave; <b>riproducibile</b> (<code>npm run musa:calibra</code>) e la sua conclusione &egrave; <b>non cambiare la costante di produzione</b>. Il tetto scelto a occhio il 24/7 &egrave; giusto se la cura del canvas dice poco del valore, e sbagliato di sette volte se dice parecchio &mdash; e quale delle due sia vera &egrave; <b>misurabile sui dati veri</b> e non &egrave; mai stata misurata. Strada facendo ho trovato quattro errori miei, tre nella simulazione e uno nel criterio del verdetto: il pi&ugrave; grosso &egrave; che <b>con un seme solo il vincitore cambia</b>.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; una correzione che non correggeva</h2>
+  <h2>Ultima consegna &mdash; il caricamento passa alla versione nuova</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">91 &middot; LA CAUSA VERA</span><h3>Non la chiave, non il file: la strada</h3><p>Il servizio rispondeva <i>&#171;Unsupported operation&#187;</i> perch&eacute; la libreria v6 chiamava un endpoint <b>ritirato</b>. Aggiornata alla <b>v7</b>.</p></article>
+    <article class="card ok"><span class="tag ok">91 &middot; LA NOTIZIA BUONA</span><h3>I caricamenti dal sito non sono mai stati rotti</h3><p>I due percorsi usano endpoint <b>diversi</b>: il browser passa da un&apos;altra porta, ed era sana. Era chiusa solo la strada lato server, quella che usa l&apos;assistente.</p></article>
+    <article class="card key"><span class="tag key">91 &middot; SERVE MARCO</span><h3>Una variabile nuova, e senza non parte niente</h3><p>La v7 legge <b>soltanto <code>UPLOADTHING_TOKEN</code></b> &mdash; otto occorrenze nel pacchetto contro <b>zero</b> della vecchia. <b>Rischio misurato, non stimato</b>: senza il token il sito <b>regge</b> (home, galleria, prezzi e demo tutte 200, log pulito) e si fermano solo i caricamenti. Ma quello del browser oggi funziona, quindi questa consegna <b>non si spinge prima</b> che la variabile sia a posto: rompere l&apos;unica strada sana per riparare quella chiusa non &egrave; un affare.</p></article>
+    <article class="card warn"><span class="tag warn">91 &middot; TRAPPOLA DISINNESCATA</span><h3>Quattro vulnerabilit&agrave; in arrivo con la libreria</h3><p>La v7 si porta dietro <code>effect</code> con una falla <b>high</b>: quattro vulnerabilit&agrave; in dipendenze di <b>produzione</b>, cio&egrave; controllo di qualit&agrave; rosso. Risolta con un <code>override</code>, come gi&agrave; si fa qui per altri quattro pacchetti. Audit di produzione: <b>zero</b>.</p></article>
+    <article class="card warn"><span class="tag warn">91 &middot; SAREBBE STATO SILENZIOSO</span><h3>Il dominio dei file cambia</h3><p>La v7 serve i file da un indirizzo nuovo. La configurazione autorizzava solo quello vecchio: <b>ogni immagine caricata da oggi</b> sarebbe stata rifiutata, e il difetto si sarebbe visto aprendo una scheda &mdash; cio&egrave; tardi. Aggiunto. E il campo che porta l&apos;indirizzo si decide adesso in <b>un posto solo</b>, col ripiego per i file gi&agrave; caricati: un logo che sparisce da un Brand Kit perch&eacute; abbiamo cambiato libreria sarebbe un danno fatto a mano.</p></article>
+    <article class="card warn"><span class="tag warn">91 &middot; ONEST&Agrave;</span><h3>Le prove non dicono che un caricamento riesca</h3><p>Controllo completo verde, <b>staging 13/13</b>, budget rispettato. Ma per provare un caricamento vero serve il token vero, e quello &egrave; di Marco: la verifica si chiude con la stessa prova reale della release 89, rifatta dopo il deploy.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; una correzione che non correggeva</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">90 &middot; LA 89 NON MORDEVA</span><h3>Struttura consegnata, informazione no</h3><p>La release precedente e&apos; andata in produzione e ha continuato a rispondere <code>failed with status 400</code>. Il campo <code>causa</code> era nuovo; il <b>dettaglio</b>, cioe&apos; l&apos;unica cosa che spiega, era identico a prima.</p></article>
     <article class="card key"><span class="tag key">90 &middot; PERCHE&apos;</span><h3>Il corpo stava dietro un <i>Symbol</i></h3><p>Cercavo la risposta del servizio seguendo <code>cause</code> <b>per nome</b>. L&apos;SDK gira dentro Effect e l&apos;errore e&apos; un <code>FiberFailureImpl</code>: il corpo sta in <code>e[Symbol.for(&quot;effect/Runtime/FiberFailure/Cause&quot;)].error.json</code>. <b><code>Object.keys</code> non vede i Symbol</b>, quindi la ricerca tornava vuota <i>in silenzio</i> e il dettaglio ripiegava sul messaggio di prima.</p></article>
@@ -562,7 +572,7 @@
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
-    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.01-90</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
+    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.01-91</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
     <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>13 suite su 13 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, <b>grafici MCP</b>, smoke, azioni sulle schede, Brand Kit, analytics e <b>audit SEO</b>. Erano dodici fino alla rel. 85: <code>test:mcp-grafici</code> &egrave; entrata nel gruppo <code>editor</code> e il conteggio non era stato aggiornato.</p></article>
     <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, 15 con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>416.627 B</b> raw su un tetto di 420.000, e <b>143.435 B</b> gzip su 150.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria.</p></article>

@@ -118,6 +118,54 @@ e stavolta l'ho scoperto dal rosso invece che dopo.)*
 
 ---
 
+## 1 agosto 2026 — RELEASE 2026.08.01-91: il caricamento passa alla versione nuova
+
+**La causa trovata dalla 90**: *«Unsupported operation»* perché l'SDK v6 chiamava
+`/api/uploadFiles`, endpoint **ritirato**. Non la chiave, non il file: la strada.
+
+**Prima la notizia buona:** i due percorsi usano endpoint diversi — il browser
+passa da `/api/prepareUpload`, e i caricamenti dal sito **non sono mai stati
+rotti**. Era chiusa solo la strada lato server, quella dell'assistente.
+
+`uploadthing` **6.12.0 → 7.7.4** · `@uploadthing/react` **6.6.0 → 7.3.3**.
+
+### ⚠️ Variabile nuova, e senza non parte niente
+
+La v7 legge **solo `UPLOADTHING_TOKEN`** (otto occorrenze nel pacchetto contro
+zero di `UPLOADTHING_SECRET`). È la stessa variabile che il controllo rotto della
+89 accettava per sbaglio quando non valeva.
+
+**Rischio misurato, non stimato**: senza il token il sito regge (home, galleria,
+prezzi, demo tutte 200, log pulito) e si fermano solo i caricamenti. Ma il
+percorso del browser oggi funziona: questa release **non si spinge prima** che la
+variabile sia su Vercel.
+
+### Trappola disinnescata
+
+La v7 tira dentro `effect < 3.20.0` — vulnerabilità **high**
+(GHSA-38f7-945m-qr2g), quattro in dipendenze di produzione, cioè CI rossa.
+`override` a `effect@^3.20.0`: ora **3.22.1**, audit **zero**.
+
+### Due cose che sarebbero state difetti silenziosi
+
+- **Il dominio cambia**: v7 serve da `<app>.ufs.sh`. `next.config.mjs`
+  autorizzava solo `utfs.io` → ogni immagine nuova rifiutata da `next/image`, e
+  te ne accorgi aprendo una scheda. Aggiunto. (`fit-box` lo accettava già.)
+- **Il campo cambia**: `ufsUrl` invece di `url`, deprecato. `indirizzoDelFile()`
+  in un posto solo, col ripiego su `url` per i file **già caricati** — un logo
+  che sparisce da un Brand Kit sarebbe un danno fatto a mano.
+
+E corretta la classificazione: *«Unsupported operation»* ≠ *«unsupported file
+type»*, il caso specifico ora viene prima di quello generico.
+
+### Prove
+
+`npm run check` exit 0 · gate **420/420** · unitarie **1529/1529** · audit
+produzione **0** · budget rispettato (+140 byte sull'editor) · **staging 13/13**.
+⚠️ Non dicono che un caricamento riesca: serve il token vero, ed è di Marco.
+
+---
+
 ## 1 agosto 2026 — RELEASE 2026.08.01-90: una correzione che non correggeva
 
 **La 89 è andata in produzione e ha continuato a dire la stessa cosa.** `causa`
