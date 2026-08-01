@@ -2801,6 +2801,51 @@ check(
   `docs/STATO.html dice su quale release ha misurato il quality gate (${version})`,
 );
 
+// ⚠️ `docs/MCP.md` NOMINA TUTTI GLI STRUMENTI CHE ESISTONO (1/8).
+//
+// Il difetto: quella pagina ne dichiarava CINQUE su tredici, e fra i mancanti
+// c'era `immaginia_create_complete_project` — cioe' proprio quello che serviva
+// a chi apriva il documento per sapere se esisteva. E' costato una domanda che
+// non andava fatta: lo strumento c'era da otto release.
+//
+// Perche' era rimasta indietro: nessuno la guardava. E' la stessa famiglia
+// della coda (rel. 73), della motivazione dell'MCP di moderazione (rel. 86) e
+// della card dei numeri qui sopra — testo scritto a mano che niente deriva
+// invecchia da solo, sempre, e in silenzio.
+//
+// `docs/MCP.md` non e' una pagina qualsiasi: dice al futuro quali funzioni
+// esistono. Quando resta indietro fa cercare altrove cose che ci sono gia', o
+// fa cancellare dalla coda un lavoro che nessuno ha fatto — lo stesso danno
+// della spunta sbagliata sul Brand Kit, gia' pagato.
+//
+// Qui l'elenco si DERIVA dai `registerTool` del bridge: aggiungere uno
+// strumento senza nominarlo nella pagina rende questo controllo rosso.
+const bridgeMcp = read("scripts/immaginia-mcp.mjs");
+const docMcp = read("docs/MCP.md");
+const strumentiRegistrati = [
+  ...bridgeMcp.matchAll(/server\.registerTool\(\s*"([a-z_]+)"/g),
+].map((m) => m[1]);
+check(
+  strumentiRegistrati.length >= 13,
+  `il bridge MCP registra gli strumenti attesi (${strumentiRegistrati.length})`,
+);
+const nonDocumentati = strumentiRegistrati.filter((nome) => !docMcp.includes(nome));
+check(
+  nonDocumentati.length === 0,
+  `docs/MCP.md nomina ogni strumento del bridge (fuori: ${nonDocumentati.join(", ") || "nessuno"})`,
+);
+// E AL CONTRARIO: la pagina non deve promettere strumenti che non esistono —
+// un assistente che ne chiama uno inventato riceve un errore che sembra un
+// guasto del server invece di una riga sbagliata in un documento.
+const inventati = [...docMcp.matchAll(/`(immaginia_[a-z_]+)`/g)]
+  .map((m) => m[1])
+  .filter((nome, i, tutti) => tutti.indexOf(nome) === i)
+  .filter((nome) => !strumentiRegistrati.includes(nome));
+check(
+  inventati.length === 0,
+  `docs/MCP.md non promette strumenti inesistenti (${inventati.join(", ") || "nessuno"})`,
+);
+
 // ── Release 82 (31/7) — icone, adesivi, cornici, grafici ───────────────────
 // ⚠️ LO STRUMENTO E IL SERVER DEVONO DICHIARARE GLI STESSI TIPI.
 // La rel. 81 e' stata spedita con lo strumento MCP NON aggiornato: una

@@ -5,13 +5,23 @@ compatibile all’account del proprietario senza esporre cookie o password. Il
 server usa un Personal Access Token (PAT) esclusivamente per richieste HTTPS
 all’API Immaginia.
 
+> ⚠️ **Locale, non remoto.** Non esiste nessun endpoint MCP pubblicato: in
+> produzione `/api/mcp`, `/sse` e i documenti di discovery OAuth
+> (`/.well-known/oauth-authorization-server`) rispondono **404**, verificato
+> l’1/8/2026. Un connettore ChatGPT non può quindi collegarsi: quello che vede
+> un client è il **processo che avvia sulla tua macchina**. Il motivo è in
+> fondo a questa pagina, ed è una scelta.
+
 ## Configurazione
 
-1. In Immaginia apri **Account → Accesso MCP**, assegna un nome al token e
-   crealo. Copialo subito: il valore completo viene mostrato una sola volta.
+1. In Immaginia apri **Account → Accesso MCP**, assegna un nome al token,
+   **scegli gli ambiti** (vedi sotto) e crealo. Copialo subito: il valore
+   completo viene mostrato una sola volta.
 2. Clona il repository e installa le dipendenze con `npm ci`.
 3. Aggiungi il server alla configurazione del client MCP, sostituendo percorso e
-   token:
+   token.
+
+**Client con configurazione JSON** (Claude Desktop e simili):
 
 ```json
 {
@@ -27,6 +37,19 @@ all’API Immaginia.
 }
 ```
 
+**Codex** (`~/.codex/config.toml`) — stessa cosa in TOML. Le barre normali vanno
+bene su Windows e risparmiano i backslash raddoppiati, che è facile sbagliare:
+
+```toml
+[mcp_servers.immaginia]
+command = "C:/Program Files/nodejs/node.exe"
+args = ["C:/percorso/immaginia/scripts/immaginia-mcp.mjs"]
+startup_timeout_sec = 60
+
+[mcp_servers.immaginia.env]
+IMMAGINIA_API_TOKEN = "img_pat_INSERISCI_IL_TOKEN"
+```
+
 Per sviluppo locale si può aggiungere
 `"IMMAGINIA_URL": "http://localhost:3000"`. In ogni altro caso il bridge
 accetta soltanto HTTPS e usa `https://www.immaginia.com` come origine.
@@ -35,18 +58,95 @@ In alternativa, dall’interno del repository si può avviare il server con
 `npm run mcp` dopo avere definito `IMMAGINIA_API_TOKEN` nell’ambiente del
 processo. Non inserire il PAT in `.env`, file versionati, prompt o screenshot.
 
+**Il token è controllato all’avvio**: deve essere `img_pat_` seguito da 43
+caratteri. Se manca o è malformato il server **esce subito** stampando
+`IMMAGINIA_API_TOKEN is missing or invalid`, e il client mostra il server come
+non partito. È voluto: un token sbagliato si vede una volta sola all’avvio,
+invece di far fallire ogni singola chiamata più tardi.
+
+**Dopo qualunque modifica alla configurazione, riavvia il client.** L’elenco
+degli strumenti si legge all’avvio del processo: non esiste un aggiornamento a
+caldo. Le release future invece si vedono da sole, perché ogni sessione rilegge
+lo script dal clone.
+
 ## Strumenti
 
-- `immaginia_list_projects`: elenca i progetti posseduti dall’account;
-- `immaginia_inspect_project`: restituisce pagine e oggetti in forma limitata;
-- `immaginia_apply_commands`: accoda un lotto atomico di massimo 50 comandi;
-- `immaginia_command_status`: conferma se il lotto è stato salvato o è fallito;
-- `immaginia_command_reference`: descrive i nove comandi V1 supportati.
+Tredici, tutti con il prefisso `immaginia_`. Accanto c’è l’**ambito** che il
+token deve avere: senza, la rotta risponde `403 insufficient_scope`.
+
+### Progetti
+
+| Strumento | Ambito | Cosa fa |
+|---|---|---|
+| `immaginia_list_projects` | `projects:read` | elenca i progetti posseduti dall’account |
+| `immaginia_create_project` | `projects:write` | crea un progetto vuoto (nome e misure) |
+| `immaginia_create_complete_project` | `projects:write` | **crea un progetto già pieno in una chiamata sola**: sfondo, testi, forme, immagini, bottoni, tabelle, icone, adesivi, cornici, grafici e QR. Gli asset viaggiano inline in base64 (png/jpg/jpeg/webp/svg) oppure per URL; i file inline vengono salvati lato server e nel progetto resta l’indirizzo. Max 24 file / 8 MB l’uno / 24 MB in totale, 120 livelli per pagina, 30 pagine. **20 chiamate all’ora.** Il proprietario è sempre chi possiede il token: nessun campo del corpo può cambiarlo |
+| `immaginia_inspect_project` | `projects:read` | restituisce pagine e oggetti in forma limitata |
+
+⚠️ **`create_complete_project` restituisce `saltati`: va sempre letto.** Se un
+livello non è stato disegnato compare lì. Tacere e consegnare un progetto con
+dentro meno di quello che era stato chiesto è il modo in cui un assistente crede
+di aver finito e invece ha lasciato un buco. La **miniatura** non viene generata
+qui — disegnare richiede un canvas — e nasce alla prima apertura nell’editor.
+
+I **font** sono un elenco chiuso (`FONT_AMMESSI` in
+`src/features/mcp/progetto-completo.ts`), non testo libero: Inter, Space
+Grotesk, Fraunces, JetBrains Mono, Playfair Display, Montserrat, Lora, Oswald,
+Raleway, Poppins, Bebas Neue, Arial, Georgia, Times New Roman. Un nome fuori
+elenco viene **rifiutato dallo schema**, e la ragione è che altrimenti il
+browser ripiegherebbe su un font di sistema *in silenzio* e la grafica uscirebbe
+diversa da come l’assistente l’aveva pensata.
+
+### Command layer
+
+| Strumento | Ambito | Cosa fa |
+|---|---|---|
+| `immaginia_apply_commands` | `commands:write` | accoda un lotto atomico di massimo 50 comandi |
+| `immaginia_command_status` | `projects:read` | conferma se il lotto è stato salvato o è fallito |
+| `immaginia_command_reference` | *nessuno* | descrive i nove comandi V1 supportati; risponde in locale, non chiama l’API |
 
 Per applicare un lotto, il progetto deve essere aperto nell’editor web entro 30
 minuti. L’editor reclama il lavoro con la sessione dell’utente, esegue il command
 layer locale, attende la conferma dell’autosave e solo allora risponde `applied`.
 Se un comando fallisce, l’intero lotto viene ripristinato.
+
+### Ticket di assistenza
+
+| Strumento | Ambito | Cosa fa |
+|---|---|---|
+| `immaginia_list_tickets` | `tickets:read` | elenca i ticket aperti (mai indirizzi email in chiaro) |
+| `immaginia_read_ticket` | `tickets:read` | legge una conversazione |
+| `immaginia_draft_ticket_reply` | `tickets:draft` | **scrive una bozza, non invia**. Riscrivere una bozza sostituisce la precedente |
+
+### Utenti e moderazione
+
+| Strumento | Ambito | Cosa fa |
+|---|---|---|
+| `immaginia_list_users` | `users:read` | elenca gli account **senza gli indirizzi email** |
+| `immaginia_propose_moderation` | `moderation:propose` | **propone** di limitare o sospendere un account: scrive una riga «in attesa» e si ferma |
+| `immaginia_propose_user_change` | `users:propose` | **propone** un cambio di ruolo o un avviso all’utente: idem |
+
+## Ambiti dei token
+
+Otto, definiti in `src/lib/api-token.ts`. Si assegnano al momento della
+creazione e non si possono allargare dopo.
+
+`projects:read` · `projects:write` · `commands:write` · `tickets:read` ·
+`tickets:draft` · `users:read` · `users:propose` · `moderation:propose`
+
+⚠️ **I token emessi prima del 31 luglio 2026 non hanno `projects:write`**: se
+`immaginia_create_project` o `immaginia_create_complete_project` rispondono
+`insufficient_scope`, il token va rifatto — non è un difetto del server.
+
+Tre cose che **nessun ambito permette**, e non è una dimenticanza:
+
+- **inviare** una risposta a un ticket: esiste `tickets:draft`, non esiste la
+  rotta che manda. La decisione è «prepara, io confermo»;
+- **applicare** una moderazione, un cambio di ruolo o un avviso: gli ambiti si
+  chiamano `propose` e non `write` proprio perché il nome è la cosa che qualcuno
+  legge fra sei mesi. Un token scrive una riga in attesa; l’approvazione passa
+  dal pannello;
+- **cancellare** un account o assegnare il ruolo superuser.
 
 ## Sicurezza e privacy
 
@@ -70,11 +170,26 @@ non sostituisce l’autorizzazione richiesta dallo standard.
 ## Sviluppo e verifica
 
 ```bash
-npm run test:mcp-contract
-npm run test:e2e:mcp
+npm run test:mcp-contract   # contratto di sicurezza degli strumenti
+npm run test:e2e:mcp        # il server risponde e dichiara i suoi strumenti
+npm run test:mcp-grafici    # grafici e QR disegnati davvero, riletti dai pixel
 # con il server Next E2E attivo:
 node e2e/test-mcp-bridge.mjs
 ```
 
 La migrazione delle tabelle è `drizzle/0005_messy_salo.sql`; il bootstrap
 idempotente serverless resta disponibile per il rollout automatico.
+
+<!--
+⚠️ QUESTO ELENCO NON SI SCRIVE PIU' A MANO SENZA RETE (1/8/2026).
+Fino a oggi la sezione «Strumenti» ne dichiarava CINQUE su tredici, e fra i
+mancanti c'era `immaginia_create_complete_project` — cioe' proprio quello che
+serviva a chi leggeva questa pagina per sapere se esisteva. Nessun controllo la
+guardava, e un documento che dice al futuro cosa esiste, quando resta indietro,
+fa cancellare dalla coda lavori mai fatti o cercare altrove funzioni che ci sono
+gia'.
+Dall'1/8 `scripts/check-roadmap-consistency.mjs` DERIVA l'elenco dai
+`server.registerTool(...)` di `scripts/immaginia-mcp.mjs` e pretende che ogni
+nome compaia qui. Aggiungere uno strumento senza nominarlo in questa pagina
+rende il gate rosso.
+-->
