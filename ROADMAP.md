@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -57,7 +57,6 @@
 
 | # | Voce | Il confine da non fingere completato |
 |---|---|---|
-| 1 | **Calibrazione di MUSA V2** su dati simulati, con pannello di confronto storico fra i tre bracci | I numeri devono uscire da una simulazione **riproducibile**. Una soglia scelta a mano e chiamata «calibrata» è peggio del non averla: non si sa più che cosa si sta misurando |
 | 3 | **Pagina profilo dei traguardi** | Il singolo attestato si condivide dal 30/7 (rel. 58) e il pannello Quest sta nella Dashboard: manca la pagina che li **raccoglie** |
 | 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo |
 | 5 | **Diagrammi di flusso dal testo** — *aggiunta il 30/7 e mai entrata in nessuna coda* | `connector-links.ts` dispone già le caselle seguendo le frecce. Il formato intermedio dev'essere **nodi e archi verificabili**, non testo libero da interpretare |
@@ -73,6 +72,11 @@
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
 | 17 | **Briciole di pane su tutte le pagine, non su due** — *trovata il 31/7 negli screenshot di Search Console* | Search Console conta **3-4 elementi validi**, e il motivo è che `BreadcrumbList` esiste **solo** su `/modelli/[slug]` e `/modelli/[slug]/[template]`: le altre **35** URL della sitemap non ne hanno nessuna. Non è un difetto — non è mai stata scritta. Il confine: la scala di briciole deve rispecchiare la **navigazione vera**, non inventare livelli che nel sito non esistono, o Google la segnala come non valida |
+
+*(La voce 1 — la calibrazione di MUSA V2 — è stata **chiusa dalla release
+88**, il 1/8. La calibrazione c'è ed è riproducibile; la conclusione è che
+**il tetto non va toccato finché non si misura una cosa sui dati veri**, ed
+è scritta nella sua sezione.)*
 
 *(Le voci 20 e 21 — moderare i contenuti e gli utenti dall'MCP — sono state
 **chiuse dalla release 87**, il 1/8. Con loro finiscono le cinque richieste
@@ -229,6 +233,116 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+---
+
+## ✅ RELEASE 2026.08.01-88 — MUSA V2 calibrata, e la calibrazione dice di non toccare niente
+
+**Voce 1 chiusa.** Il confine diceva: *«i numeri devono uscire da una
+simulazione riproducibile. Una soglia scelta a mano e chiamata "calibrata" è
+peggio del non averla»*. La calibrazione adesso c'è, gira con
+`npm run musa:calibra`, e **la sua conclusione è di non cambiare la costante di
+produzione** — con una ragione precisa.
+
+### Perché una simulazione, e non i dati veri
+
+Sui dati veri manca la cosa che serve: **il valore reale di un progetto**. Si
+osservano i like, non se il progetto meritava quei like. Un feed che mostra
+sempre gli stessi autori produce numeri splendidi — quegli autori vengono
+aperti — e non c'è modo di sapere cosa si è perso.
+
+Qui il valore vero lo decidiamo noi, e i segnali osservabili si **derivano** da
+quel valore con rumore e con un **confondente**: le impression seguono la
+popolarità dell'autore, non il valore. È il difetto vero dei feed — chi è già
+visto viene visto ancora — e senza di lui ogni braccio sembrerebbe bravo.
+
+### Tre errori miei, trovati misurando
+
+1. **La prima simulazione non distingueva niente.** Segnali quasi puliti →
+   tutti e tre i bracci a NDCG **0,94**. Una simulazione che dà lo stesso numero
+   a un braccio buono e a uno cattivo non è una calibrazione, è una decorazione.
+   Il rumore è stato alzato fino a rendere il comportamento osservato quello che
+   è davvero: un proxy **debole** del valore.
+2. **Due metriche erano sature.** «Varietà» contava i formati distinti: con
+   cinque formati e venti posti usciva **1,000 sempre, per tutti**. Ed
+   «esordienti» usava una soglia fissa che nel catalogo generato non prendeva
+   mai nessuno. Adesso sono la quota del formato più presente e il quartile meno
+   visto.
+3. **⚠️ Con un seme solo il verdetto si ribalta.** Misurato:
+
+   | seme | control | musa | musa2 |
+   |---|---|---|---|
+   | 1 | 0,880 | 0,886 | **0,906** |
+   | 7 | 0,810 | 0,877 | 0,871 |
+   | 42 | **0,869** | 0,861 | 0,867 |
+   | 20260801 | **0,891** | 0,847 | 0,850 |
+   | 999983 | 0,838 | 0,889 | **0,894** |
+
+   Su due semi su cinque il controllo batte MUSA V2, su tre perde. Chiunque
+   avesse guardato **una corsa sola** avrebbe scritto una conclusione, e
+   l'avrebbe scritta con la faccia di un dato. Da qui si misura su cinque semi.
+
+### E un quarto errore: la soglia del verdetto era troppo severa
+
+La prima regola pretendeva che il guadagno superasse la **dispersione fra i
+semi**. Con quella regola una configurazione che vince su **tutti e cinque** i
+semi veniva dichiarata «indistinguibile dal rumore»: la variabilità fra cataloghi
+diversi è molto più grande della differenza fra due configurazioni sullo *stesso*
+catalogo. Sarebbe stato uno strumento di calibrazione **incapace di raccomandare
+qualunque cosa** — un falso negativo per costruzione.
+
+Il confronto è **appaiato**, quindi la domanda giusta è il segno seme per seme:
+vincere su cinque semi per caso ha probabilità 1 su 32.
+
+### Cosa dice la calibrazione
+
+Media su cinque semi, catalogo di 400 progetti e 120 spettatori:
+
+| braccio | qualità | dispersione | concentrazione | esordienti | sovrapposizione |
+|---|---|---|---|---|---|
+| control | 0,858 | 0,081 | 0,180 | 0,000 | 1,000 |
+| musa | 0,872 | 0,042 | 0,140 | 0,000 | 1,000 |
+| musa2 | **0,878** | 0,056 | 0,142 | 0,002 | 0,834 |
+
+MUSA V2 è il migliore in media, **ma i tre distano meno della loro dispersione**:
+la risposta onesta è che a questo campione non si distinguono.
+
+La spazzolata dei tetti direbbe di alzare `maxCraftContribution` da 1,1 a 8
+(+0,040, e vince su tutti i semi). **E qui la calibrazione si ferma da sola**,
+perché quel numero dipende quasi tutto da un'assunzione mia:
+
+| quanto `craft` dice del valore | tetto consigliato |
+|---|---|
+| 0,10 | 1,1 (cioè quello di oggi) |
+| 0,25 | 2,2 |
+| 0,55 | 8 |
+| 0,80 | 8 |
+
+Il tetto scelto a occhio il 24/7 è **giusto se la cura del canvas dice poco o
+niente del valore**, e sbagliato di sette volte se dice parecchio. Quale delle
+due sia vera **è misurabile sui dati veri** — correlazione fra `canvasCraftScore`
+e le aperture *a parità di impression* — e nessuno l'ha misurata.
+
+Quindi: **non si tocca niente**. Il risultato di questa voce non è un numero
+nuovo, è sapere **da cosa dipende** il numero e cosa misurare per deciderlo.
+
+### Una cosa che nessuno dei tre bracci fa
+
+Gli **esordienti** — il quarto meno visto del catalogo — non entrano nel feed in
+nessun braccio (0,000 e 0,002). Il termine `fairOpportunity` esiste in MUSA V1
+proprio per questo, e in questa simulazione non basta. Il meccanismo che li fa
+entrare è il peso sulla cura: a `craft = 12` la quota sale a 0,275.
+
+### Il pannello storico
+
+Il funnel per versione c'era già, ma è un **totale su trenta giorni**: dice chi
+ha vinto, non **quando**. Un braccio che peggiora da tre settimane e uno che è
+sempre stato così danno lo stesso numero. Adesso c'è il tasso di apertura
+settimana per settimana, per braccio — e si guarda il **tasso** e non le
+impression perché i tre bracci non ricevono lo stesso traffico. Le settimane
+sotto le 50 impression sono in grigio con scritto «pochi dati»: una percentuale
+che balla su numeri piccoli, letta come tendenza, fa prendere decisioni su
+niente.
 
 ---
 

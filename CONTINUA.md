@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-87). Questo file È la memoria
+> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-88). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -84,6 +84,72 @@ guardati. Controprova fatta: rimessa la versione a `-86`, il gate va a
 
 Numeri della 87, rimisurati: unitari **1486/1486** su **266** suite · coerenza
 **397/397** · resilienza **50/50** · budget EXIT=0.
+
+---
+
+## 1 agosto 2026 — RELEASE 2026.08.01-88: MUSA V2 calibrata
+
+**Voce 1 chiusa.** Il risultato non e' un numero nuovo: e' sapere **da cosa
+dipende** il numero, e cosa misurare per deciderlo. La conclusione della
+calibrazione e' **non toccare la costante di produzione**.
+
+### Perche' una simulazione e non i dati veri
+
+Sui dati veri manca la cosa che serve: il **valore reale** di un progetto. Si
+osservano i like, non se il progetto meritava quei like. Qui il valore vero lo
+decidiamo noi, e i segnali si derivano da quello con rumore e con un
+**confondente**: le impression seguono la popolarita' dell'autore, non il
+valore. Senza confondente ogni braccio sembrerebbe bravo.
+
+Si lancia con `npm run musa:calibra`. Deterministico: niente `Math.random`,
+niente orologio, mulberry32 col seme passato.
+
+### Quattro errori miei, trovati misurando
+
+1. **La prima simulazione non distingueva niente**: segnali quasi puliti, tutti
+   e tre i bracci a NDCG 0,94. Una simulazione che da' lo stesso numero a un
+   braccio buono e a uno cattivo e' una decorazione.
+2. **Due metriche sature**: «varieta'» contava i formati distinti (1,000
+   sempre, per tutti) ed «esordienti» usava una soglia fissa che non prendeva
+   mai nessuno.
+3. **⚠️ Con un seme solo il verdetto si ribalta**: su 2 semi su 5 il controllo
+   batte MUSA V2, su 3 perde. Chi avesse guardato una corsa sola avrebbe
+   scritto una conclusione con la faccia di un dato.
+4. **Il criterio del verdetto era troppo severo**: pretendevo che il guadagno
+   superasse la dispersione fra i semi, e con quella regola una configurazione
+   che vince su TUTTI e cinque veniva dichiarata rumore — uno strumento
+   incapace di raccomandare qualunque cosa. Il confronto e' appaiato: conta il
+   segno seme per seme (5 su 5 per caso = 1 su 32).
+
+### Cosa dice, e perche' si ferma
+
+Media su 5 semi: control 0,858 · musa 0,872 · musa2 **0,878** — ma distano meno
+della loro dispersione (0,042-0,081): **a questo campione non si distinguono**.
+
+La spazzolata direbbe di alzare `maxCraftContribution` da 1,1 a 8 (+0,040 su
+tutti i semi). Ma quel numero dipende quasi tutto da un'assunzione mia — quanto
+la cura del canvas dice del valore:
+
+| correlazione | tetto consigliato |
+|---|---|
+| 0,10 | **1,1** (quello di oggi) |
+| 0,25 | 2,2 |
+| 0,55 | 8 |
+| 0,80 | 8 |
+
+**Il prossimo passo e' una misura, non una modifica**: correlazione fra
+`canvasCraftScore` e le aperture *a parita' di impression*, sui dati veri.
+
+### Il pannello storico
+
+Il funnel per versione e' un totale su 30 giorni: dice CHI ha vinto, non QUANDO.
+Adesso c'e' il tasso di apertura settimana per settimana per braccio — il tasso
+e non le impression, perche' i tre bracci non ricevono lo stesso traffico. Le
+settimane sotto le 50 impression sono in grigio con «pochi dati».
+
+### Prove
+
+Unitarie **1509** (23 nuove), gate **403**.
 
 ---
 

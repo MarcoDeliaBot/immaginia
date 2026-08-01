@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.01-87";
+const ROADMAP_VERSION = "2026.08.01-88";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.01-88 — non si vede da fuori, e si scrive lo stesso: la
+  // roadmap dice anche quando la risposta è «non cambiare niente».
+  "Abbiamo messo alla prova l'algoritmo che decide cosa vedi nella galleria, con una simulazione che si può rifare identica. Il risultato è che per ora non va cambiato: prima serve una misura che nessuno ha ancora fatto, e cambiarlo a occhio sarebbe peggio che lasciarlo com'è",
   // Release 2026.08.01-87
   "L'assistente AI può proporre di limitare un account che abusa del sito, di cambiargli il ruolo o di mandargli un avviso: le proposte compaiono nel pannello e non succede niente finché non le confermi tu. Non può applicarle da solo, e la stessa mail non parte mai due volte",
   // Release 2026.08.01-86
@@ -416,7 +419,6 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
-  "Calibrazione di MUSA V2 su dati simulati e confronto storico fra gli algoritmi",
   "Pagina profilo dei traguardi (l'immagine dell'attestato condivisibile e' arrivata il 30/7: manca la pagina che li raccoglie tutti)",
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.

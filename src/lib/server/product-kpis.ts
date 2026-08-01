@@ -25,7 +25,7 @@ export const getProductKpis = async () => {
   } catch {
     /* tabelle non ancora create: i singoli blocchi torneranno vuoti */
   }
-  const [metrics, daily, events, ranking, replay] = await Promise.all([
+  const [metrics, daily, events, ranking, storico, replay] = await Promise.all([
     rows(sql`
       WITH identities AS (
         SELECT COALESCE("userId", 'anon:' || "anonymousId") AS "who",
@@ -124,6 +124,28 @@ export const getProductKpis = async () => {
         )
       GROUP BY 1 ORDER BY "impressions" DESC
     `),
+    // ── STORICO PER BRACCIO (1/8, voce 1) ──────────────────────────────────
+    // La tabella qui sopra dà un totale su trenta giorni: dice chi ha vinto,
+    // non **quando**. Un braccio che peggiora da tre settimane e un braccio che
+    // è sempre stato così danno lo stesso numero, e sono due situazioni
+    // opposte. Qui si guarda settimana per settimana.
+    //
+    // Il tasso di apertura e non le impression: i tre bracci non ricevono lo
+    // stesso traffico (dipende da come cadono le persone nei bucket), quindi i
+    // conteggi grezzi non si confrontano fra loro. Una frazione sì.
+    rows(sql`
+      SELECT to_char(date_trunc('week', "occurredAt"), 'YYYY-MM-DD') AS "settimana",
+             COALESCE("rankingVersion", 'senza-versione') AS "version",
+             count(*) FILTER (WHERE "name" = 'gallery_impression')::int AS "impressions",
+             count(*) FILTER (WHERE "name" = 'design_open')::int AS "opens"
+      FROM "product_event"
+      WHERE "occurredAt" > now() - interval '84 days'
+        AND "name" IN ('gallery_impression', 'design_open')
+        AND "rankingVersion" LIKE '%v%'
+      GROUP BY 1, 2
+      HAVING count(*) FILTER (WHERE "name" = 'gallery_impression') > 0
+      ORDER BY 1 DESC, 2
+    `),
     getRankingReplay(),
   ]);
   return {
@@ -132,6 +154,7 @@ export const getProductKpis = async () => {
     daily,
     events,
     ranking,
+    storico,
     replay,
   };
 };

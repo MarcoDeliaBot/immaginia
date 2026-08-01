@@ -57,6 +57,7 @@
     "test:e2e:mcp": "node e2e/test-mcp-server.mjs",
     "test:mcp-contract": "tsx e2e/test-mcp-contract.ts",
     "test:mcp-grafici": "tsx e2e/smoke-mcp-grafici.ts",
+    "musa:calibra": "tsx scripts/musa-calibrazione.mjs",
     "test:e2e:save-guard": "node e2e/test-save-guard.mjs",
     "test:e2e:ai-engine": "node e2e/test-ai-engine.mjs",
     "test:e2e:magic-layers": "node e2e/test-magic-layers.mjs",

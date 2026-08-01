@@ -487,6 +487,62 @@ export const AdminProductSection = ({ detail }: { detail: AnalyticsDetail }) => 
           </div>
         </div>
       </div>
+      {/* ── STORICO PER BRACCIO (1/8, voce 1) ──────────────────────────────
+          Il funnel qui sopra e' un totale: dice chi ha vinto, non quando. Qui
+          si vede il tasso di apertura settimana per settimana — e si vede il
+          tasso e non le impression perche' i tre bracci non ricevono lo stesso
+          traffico, quindi i conteggi grezzi non si confrontano fra loro. */}
+      {d.storico && d.storico.length > 0 && (
+        <div data-testid="ranking-storico" className="rounded-2xl border bg-white p-5">
+          <h3 className="text-[17px] font-semibold text-slate-900">
+            Storico per braccio — tasso di apertura, per settimana
+          </h3>
+          <p className="mt-1 text-[14px] text-muted-foreground">
+            Aperture su impression. Le settimane con meno di 50 impression sono
+            mostrate in grigio: su numeri piccoli la percentuale balla, e una
+            percentuale che balla letta come una tendenza fa prendere decisioni
+            su niente.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-[14px]">
+              <caption className="sr-only">
+                Tasso di apertura per versione del ranking, per settimana
+              </caption>
+              <thead>
+                <tr className="border-b text-left text-[13px] text-muted-foreground">
+                  <th scope="col" className="py-2 pr-3">Settimana</th>
+                  <th scope="col" className="py-2 pr-3">Versione</th>
+                  <th scope="col" className="py-2 pr-3">Impr.</th>
+                  <th scope="col" className="py-2">Apre</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.storico.map((r) => {
+                  const scarso = r.impressions < 50;
+                  return (
+                    <tr
+                      key={`${r.settimana}-${r.version}`}
+                      className={`border-b last:border-0 ${scarso ? "text-muted-foreground" : ""}`}
+                    >
+                      <th scope="row" className="py-2 pr-3 font-medium tabular-nums">
+                        {r.settimana}
+                      </th>
+                      <td className="py-2 pr-3">{r.version}</td>
+                      <td className="py-2 pr-3 tabular-nums">{r.impressions}</td>
+                      <td className="py-2 tabular-nums">
+                        {r.impressions
+                          ? `${Math.round((r.opens / r.impressions) * 100)}%`
+                          : "—"}
+                        {scarso && <span className="ml-1 text-[12px]">(pochi dati)</span>}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
       <div data-testid="ranking-replay" className="rounded-2xl border bg-slate-50 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>

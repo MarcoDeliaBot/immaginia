@@ -164,6 +164,17 @@ export interface ProductDetail {
     comments: number;
     remixes: number;
   }[];
+  /**
+   * Storico settimanale per braccio (1/8, voce 1). Il totale su trenta giorni
+   * dice CHI ha vinto, non QUANDO: un braccio che peggiora da tre settimane e
+   * uno che e' sempre stato cosi' danno lo stesso numero.
+   */
+  storico?: {
+    settimana: string;
+    version: string;
+    impressions: number;
+    opens: number;
+  }[];
   replay: {
     generatedAt: string;
     sampleSize: number;

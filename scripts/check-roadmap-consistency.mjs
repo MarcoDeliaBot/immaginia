@@ -2258,7 +2258,6 @@ check(
 // un lavoro si sposta UNA riga da `CODA_CANONICA` a `CHIUSE`, e le due code
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
-  { nome: "MUSA V2", stato: "Calibrazione di MUSA V2", pubblica: "Calibrazione di MUSA V2" },
   { nome: "traguardi", stato: "Pagina profilo dei traguardi", pubblica: "Pagina profilo dei traguardi" },
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
   { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "azioni di moderazione vere (rel. 85)", frase: "Azioni di moderazione vere" },
   { nome: "MCP moderazione (rel. 87)", frase: "moderare i contenuti" },
   { nome: "MCP utenti (rel. 87)", frase: "modificarne i dati, mandare avvisi" },
+  { nome: "calibrazione MUSA V2 (rel. 88)", frase: "Calibrazione di MUSA V2" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2502,6 +2502,56 @@ const quanteSuite = (gruppiSuite.match(/"test:[^"]+"/g) ?? []).length;
 check(
   stato.includes(`<b>${quanteSuite} suite su ${quanteSuite} verdi</b>`),
   `docs/STATO.html dichiara le suite che esistono davvero (${quanteSuite})`,
+);
+
+// ── Release 88 (1/8) — la calibrazione di MUSA V2 (voce 1) ─────────────────
+// ⚠️ RIPRODUCIBILE O NON È UNA CALIBRAZIONE. Con `Math.random` o con l'orologio
+// dentro, «calibrato» tornerebbe a significare «l'ho visto una volta», che è
+// esattamente il difetto che questa voce esisteva per chiudere.
+const musaSim = read("src/lib/musa-simulazione.ts").replace(/^\s*[/*].*$/gm, "");
+// Si cerca la COSTANTE del generatore e non la parola «mulberry»: quella sta
+// solo nei commenti, e i commenti qui sopra vengono tolti apposta. Sesta volta
+// che un controllo di questo progetto rischia di pescare le proprie parole.
+check(
+  !/Math\.random|Date\.now|new Date\(/.test(musaSim) && musaSim.includes("0x6d2b79f5"),
+  "la simulazione di MUSA V2 e' deterministica: nessun caso, nessun orologio",
+);
+// SI MISURA SU PIU' SEMI. Con un seme solo il verdetto si ribalta — misurato.
+check(
+  musaSim.includes("export const SEMI") && musaSim.includes("simulaSuPiuSemi"),
+  "il verdetto non si fida di un seme solo",
+);
+// ⚠️ IL CONFRONTO È APPAIATO: si guarda il segno seme per seme, non la media.
+// Con la regola di prima (guadagno > dispersione) una configurazione che vince
+// su tutti e cinque i semi veniva dichiarata rumore: uno strumento incapace di
+// raccomandare qualunque cosa.
+check(
+  musaSim.includes("qualitaPerSeme") && musaSim.includes("GUADAGNO_MINIMO"),
+  "la calibrazione consiglia solo cio' che vince su OGNI seme, e non per niente",
+);
+// L'ASSUNZIONE SU `craft` È UN PARAMETRO, non una costante nascosta: la
+// risposta della calibrazione dipende quasi tutta da lei.
+check(
+  musaSim.includes("correlazioneCraft") &&
+    read("scripts/musa-calibrazione.mjs").includes("SENSIBILITA'"),
+  "l'assunzione su `craft` e' esposta, e il rapporto ne mostra la sensibilita'",
+);
+check(
+  pkg.includes('"musa:calibra"'),
+  "la calibrazione si rilancia con un comando, non si ricorda a memoria",
+);
+// LO STORICO PER BRACCIO: il totale dice CHI ha vinto, non QUANDO.
+check(
+  read("src/lib/server/product-kpis.ts").includes("date_trunc('week', \"occurredAt\")") &&
+    read("src/app/admin/admin-sections.tsx").includes('data-testid="ranking-storico"'),
+  "il pannello confronta i tre bracci settimana per settimana, non solo in totale",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-88") &&
+    changelog.includes("2026.08.01-88") &&
+    continua.includes("2026.08.01-88") &&
+    publicPage.includes("per ora non va cambiato"),
+  "la release 88 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 87 (1/8) — l'assistente propone, Marco conferma (voci 20 e 21) ─
@@ -2715,10 +2765,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; l&apos;assistente propone, Marco conferma") &&
-    stato.includes("Consegna precedente &mdash; un account limitato adesso sa di esserlo") &&
+  stato.includes("Ultima consegna &mdash; MUSA V2 calibrata") &&
+    stato.includes("Consegna precedente &mdash; l&apos;assistente propone, Marco conferma") &&
+    stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 87 in cima, e sotto la 86 e la 85",
+  "docs/STATO.html ha le schede della release 88 in cima, e sotto la 87, la 86 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //

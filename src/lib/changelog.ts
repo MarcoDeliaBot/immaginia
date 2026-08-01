@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-88",
+    date: "2026-08-01",
+    title: "L'algoritmo della galleria messo alla prova",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Abbiamo costruito una simulazione riproducibile per capire se l'algoritmo che sceglie cosa vedi nella galleria fa emergere davvero le cose migliori. Conclusione: per ora non va cambiato — prima serve una misura che non e' ancora stata fatta, e cambiarlo a occhio sarebbe peggio che lasciarlo com'e'.",
+      },
+      {
+        kind: "nuovo",
+        text: "Nel pannello si vede ora settimana per settimana come si comportano i tre algoritmi in gara, non solo il totale del mese: un algoritmo che peggiora da tre settimane e uno che e' sempre stato cosi' davano lo stesso numero.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-87",
     date: "2026-08-01",
     title: "L'assistente propone, il proprietario conferma",
