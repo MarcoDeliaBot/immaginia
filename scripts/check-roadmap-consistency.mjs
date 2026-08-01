@@ -2765,11 +2765,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; MUSA V2 calibrata") &&
-    stato.includes("Consegna precedente &mdash; l&apos;assistente propone, Marco conferma") &&
+  stato.includes("Ultima consegna &mdash; un caricamento che falliva senza spiegare") &&
+    stato.includes("Consegna precedente &mdash; MUSA V2 calibrata") &&
     stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 88 in cima, e sotto la 87, la 86 e la 85",
+  "docs/STATO.html ha le schede della release 89 in cima, e sotto la 88, la 86 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -2833,6 +2833,87 @@ const conteggi = [
 check(
   conteggi.length === 0,
   `la card delle verifiche non porta conteggi scritti a mano (trovati: ${conteggi.join(", ") || "nessuno"})`,
+);
+
+// ── Release 89 (1/8) — un caricamento che falliva senza spiegare ───────────
+// ⚠️ IL DIFETTO: due strati che perdevano l'informazione, uno sopra l'altro.
+// Il bridge leggeva solo `error` e scartava `dettaglio`; e il dettaglio a sua
+// volta diceva «failed with status 400», cioe' l'URL e il numero. Qui si
+// verifica che tutti e due passino la causa, perche' ripararne uno solo
+// lascerebbe il buco esattamente dov'era.
+const caricaAsset = read("src/lib/server/carica-asset.ts");
+const bridge = read("scripts/immaginia-mcp.mjs");
+check(
+  bridge.includes("payload.dettaglio") && bridge.includes("payload.causa"),
+  "il bridge MCP passa la causa e il dettaglio, non solo il codice d'errore",
+);
+check(
+  /descriviErroreUpload/.test(read("src/app/api/[[...route]]/mcp.ts")),
+  "la rotta classifica l'errore di caricamento invece di rispondere solo «upload-fallito»",
+);
+// ⚠️ LA VARIABILE GIUSTA E' UNA SOLA. L'SDK installato (v6) legge soltanto
+// UPLOADTHING_SECRET: accettare anche UPLOADTHING_TOKEN faceva passare il
+// controllo a un ambiente configurato alla maniera della v7, che poi falliva
+// piu' avanti — un verde per il motivo sbagliato.
+check(
+  caricaAsset.includes("UPLOADTHING_SECRET") &&
+    /la versione dell'SDK in uso \(v6\) legge solo UPLOADTHING_SECRET/.test(caricaAsset),
+  "la diagnosi nomina la variabile che l'SDK legge davvero, e spiega l'altra",
+);
+// ⚠️ NIENTE SEGRETI NEL TESTO: il dettaglio arriva all'assistente e finisce
+// nei suoi log. E' il posto piu' facile da cui far uscire una credenziale.
+check(
+  /sk_\[A-Za-z0-9_-\]\+\/g/.test(caricaAsset) && caricaAsset.includes("senzaSegreti"),
+  "il dettaglio dell'errore passa da un filtro che cancella le chiavi",
+);
+// ATOMICITA': il caricamento PRIMA della scrittura. Non e' un'intenzione, e'
+// un ordine — l'unica cosa che si puo' rompere spostando righe.
+const rottaMcp89 = read("src/app/api/[[...route]]/mcp.ts");
+const pezzoCompleto = rottaMcp89.slice(rottaMcp89.indexOf('"/projects/completo"'));
+check(
+  pezzoCompleto.indexOf("caricaAssetProgetto(") > 0 &&
+    pezzoCompleto.indexOf("caricaAssetProgetto(") < pezzoCompleto.indexOf(".insert(projects)"),
+  "un asset che non sale non lascia un progetto a meta': il caricamento viene prima",
+);
+check(
+  read("tests/carica-asset.test.ts").includes("niente progetto se l'asset non sale") &&
+    pkg.includes("tests/*.test.ts"),
+  "l'atomicita' ha una prova, e quella prova gira",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-89") &&
+    changelog.includes("2026.08.01-89") &&
+    continua.includes("2026.08.01-89") &&
+    publicPage.includes("adesso ti diciamo perché"),
+  "la release 89 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ⚠️ IL `<title>` E L'ARCHIVIO PORTANO IL TITOLO VERO, NON SOLO IL NUMERO (1/8).
+//
+// Preso due volte nello stesso giorno: `docs/STATO.html` aveva
+// `<title>… 2026.08.01-88 · un account limitato adesso sa di esserlo` e
+// `docs/immaginia-roadmap.html` diceva `(versione 2026.08.01-88, un account
+// limitato…)`. Il numero era stato aggiornato, la frase accanto no: e' il
+// titolo della release 86, rimasto per DUE consegne.
+//
+// Perche' succede: il gate controllava che la VERSIONE comparisse ovunque —
+// una costante, facile da sostituire — e mai che la frase accanto fosse quella
+// giusta. Un'etichetta scritta a mano che nessuno deriva invecchia da sola.
+// Qui si deriva dal titolo della release corrente in ROADMAP.md.
+const titoloCorrente = roadmap.match(/## ✅ RELEASE 2026\.\d\d\.\d\d-\d+ — (.+)/)?.[1]?.trim();
+const primaParteTitolo = (titoloCorrente ?? "").split(/[,:]/)[0].trim().toLowerCase();
+check(
+  Boolean(primaParteTitolo) &&
+    (stato.match(/<title>([^<]*)<\/title>/)?.[1] ?? "").toLowerCase().includes(version) &&
+    (stato.match(/<title>([^<]*)<\/title>/)?.[1] ?? "")
+      .toLowerCase()
+      .includes(primaParteTitolo.slice(0, 24)),
+  `il <title> di docs/STATO.html porta versione E titolo correnti («${primaParteTitolo.slice(0, 40)}»)`,
+);
+check(
+  legacy.includes(`(versione ${version},`) &&
+    legacy.toLowerCase().includes(primaParteTitolo.slice(0, 24)),
+  "docs/immaginia-roadmap.html porta versione E titolo correnti",
 );
 
 // ⚠️ `docs/MCP.md` NOMINA TUTTI GLI STRUMENTI CHE ESISTONO (1/8).

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-89",
+    date: "2026-08-01",
+    title: "Quando un caricamento non riesce, adesso ti diciamo perche'",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Creando un progetto con delle immagini tramite l'assistente AI, se il caricamento non riusciva l'unica cosa che si leggeva era «non riuscito». Adesso si legge la causa: configurazione mancante, file troppo grande, tipo non supportato o problema del servizio che conserva le immagini.",
+      },
+      {
+        kind: "migliorato",
+        text: "Se un'immagine non si carica, il progetto non viene creato a meta': non resta in bacheca una grafica rotta che nessuno sa perche' e' rotta.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-88",
     date: "2026-08-01",
     title: "L'algoritmo della galleria messo alla prova",

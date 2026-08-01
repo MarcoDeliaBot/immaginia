@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-89`, **un caricamento che falliva senza spiegare**) · precedente `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > Bussola: `docs/ANALISI-CANVA-2026.md` (studio Canva + princìpi UX).
 > Obiettivo: tutto quello che Canva ti fa pagare, gratis — con un'esperienza
 > utente ALTISSIMA. Regola d'oro: il contenuto È l'interfaccia (anteprime
@@ -233,6 +233,89 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 ---
 
 ---
+
+---
+
+## ✅ RELEASE 2026.08.01-89 — un caricamento che falliva senza spiegare
+
+**Trovato da Marco usando davvero l'MCP**, e questa è la parte che conta: la
+funzione era stata provata e dichiarata verde, ma nessuno l'aveva mai vista
+fallire *da fuori*. `immaginia_create_complete_project` con un PNG in base64
+rispondeva:
+
+```
+Immaginia API error: upload-fallito
+```
+
+Punto. Nessun modo di sapere se riprovare, cambiare file, o fermarsi e chiamare
+una persona.
+
+### Il server lo diceva già, e il ponte lo buttava via
+
+Questa è la riga, nel bridge MCP:
+
+```js
+const detail = typeof payload.error === "string" ? payload.error : `HTTP ${response.status}`;
+```
+
+La rotta rispondeva `{ error: "upload-fallito", dettaglio: "<la causa>" }`. Il
+bridge leggeva **solo `error`**. Il difetto non era il silenzio del server: era
+un traduttore che scartava la metà utile della frase. Adesso passa `causa` e
+`dettaglio`.
+
+### E il dettaglio, a sua volta, non spiegava niente
+
+Diceva *«Request to https://uploadthing.com/api/uploadFiles failed with status
+400»*: nomina l'URL e il numero. È un «non ha funzionato» più lungo. Il motivo
+vero sta nel **corpo** della risposta del servizio, che l'SDK conserva in `json`
+e che noi non guardavamo. Adesso lo leggiamo — anche annidato sotto `cause` — e
+lo classifichiamo in sei famiglie leggibili a macchina: `configurazione`,
+`credenziale`, `tipo`, `limite`, `provider`, `rete`.
+
+### ⚠️ Un controllo che passava per il motivo sbagliato
+
+Il controllo della configurazione accettava `UPLOADTHING_SECRET` **oppure**
+`UPLOADTHING_TOKEN`. L'SDK installato è la **v6.12.0**, e `UPLOADTHING_TOKEN`
+non compare **nemmeno una volta** dentro quel pacchetto: è il nome della v7. Un
+ambiente configurato alla maniera nuova passava il nostro controllo, poi
+falliva più avanti con un errore del provider — cioè mandava le indagini su
+UploadThing invece che sull'ambiente. È la stessa famiglia del test del proxy
+immagini (27/7): *una verifica che passa per il motivo sbagliato è peggio di una
+che manca*.
+
+Adesso si pretende la variabile giusta, si controlla che cominci con `sk_`
+prima di fare un giro di rete inutile, e se è impostata solo l'altra **lo si
+dice**.
+
+### ⚠️ Nessun segreto nel testo dell'errore
+
+Il dettaglio viaggia fino all'assistente e finisce nei suoi log. Passa da
+`senzaSegreti`, che cancella qualunque cosa somigli a una chiave (`sk_…`, token
+lunghi) e taglia a 300 caratteri. Un messaggio d'errore è il posto più facile da
+cui far uscire una credenziale senza accorgersene.
+
+### La colpa non si sposta
+
+`configurazione` e `credenziale` adesso rispondono **500**, non 502. Un 502 dice
+«il servizio a valle ha detto no»: usarlo per una nostra chiave sbagliata manda
+l'assistente a incolpare UploadThing di un errore nostro.
+
+### Atomicità: era già vera, adesso è verificata
+
+Il caricamento sta **prima** della `INSERT`, quindi un asset che non sale non
+lascia un progetto a metà. Era vero per costruzione e non lo verificava nessuno:
+ora una prova guarda l'**ordine** nel sorgente e una seconda pretende che il
+`catch` **risponda** invece di ingoiare — perché un catch che tornasse una lista
+vuota creerebbe il progetto lo stesso, senza immagini e senza dirlo. Controprova
+fatta: mutando il `catch` la prova diventa rossa.
+
+### Quello che questa release NON risolve
+
+Il 400 di UploadThing **resta**. La chiave in produzione c'è ed è nel formato
+giusto — se non lo fosse, `new UTApi()` fallirebbe prima con un altro messaggio
+— quindi è il servizio a rifiutare, e il perché lo dirà il dettaglio adesso che
+esce. Questa release non ripara la causa: **la rende leggibile**. È una
+distinzione onesta, non una scusa.
 
 ---
 

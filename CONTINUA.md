@@ -118,6 +118,61 @@ e stavolta l'ho scoperto dal rosso invece che dopo.)*
 
 ---
 
+## 1 agosto 2026 — RELEASE 2026.08.01-89: un caricamento che falliva senza spiegare
+
+**Trovato da Marco usando davvero l'MCP da Codex**, ed è la parte che conta: la
+funzione era stata provata e dichiarata verde, ma nessuno l'aveva mai vista
+fallire **da fuori**. `immaginia_create_complete_project` con un PNG in base64
+rispondeva `Immaginia API error: upload-fallito`. Punto.
+
+### Due strati che perdevano l'informazione, uno sopra l'altro
+
+1. **Il bridge scartava metà della frase.** La rotta rispondeva già
+   `{error, dettaglio}`; il bridge leggeva **solo `error`**. Non era il server a
+   tacere: era il traduttore a buttare via la parte utile.
+2. **E il `dettaglio` non spiegava niente**: *«Request to …/uploadFiles failed
+   with status 400»* nomina l'URL e il numero. Il motivo sta nel **corpo** della
+   risposta, che l'SDK conserva in `json` e che non guardavamo. Ora lo leggiamo,
+   anche annidato sotto `cause`, e lo classifichiamo in sei famiglie:
+   `configurazione`, `credenziale`, `tipo`, `limite`, `provider`, `rete`.
+
+### ⚠️ Un controllo verde per il motivo sbagliato
+
+Accettava `UPLOADTHING_SECRET` **oppure** `UPLOADTHING_TOKEN`. L'SDK installato
+è la **v6.12.0** e `UPLOADTHING_TOKEN` non compare **nemmeno una volta** in quel
+pacchetto: è il nome della v7. Un ambiente configurato alla maniera nuova
+passava il controllo e falliva dopo, mandando le indagini su UploadThing invece
+che sull'ambiente. Stessa famiglia del test del proxy immagini (27/7).
+
+### Nessun segreto nel testo, e la colpa che non si sposta
+
+Il dettaglio arriva all'assistente e finisce nei suoi log: passa da
+`senzaSegreti` (cancella `sk_…` e i token lunghi, taglia a 300 caratteri).
+E `configurazione`/`credenziale` rispondono **500**, non 502 — un 502 per una
+nostra chiave sbagliata manda a incolpare UploadThing.
+
+### Atomicità: era vera, non era verificata
+
+Il caricamento sta prima della `INSERT`. Ora una prova guarda l'**ordine** nel
+sorgente e una seconda pretende che il `catch` **risponda** invece di ingoiare:
+un catch che tornasse una lista vuota creerebbe il progetto lo stesso, senza
+immagini e senza dirlo. Controprova: mutando il `catch`, **2 rossi su 18**.
+
+### Quello che NON risolve, detto chiaro
+
+Il 400 di UploadThing **resta**. La chiave in produzione c'è ed è nel formato
+giusto — se non lo fosse `new UTApi()` fallirebbe prima, con un altro messaggio
+— quindi è il servizio a rifiutare. Questa release non ripara la causa: la
+rende **leggibile**. Il prossimo tentativo dirà il perché invece del numero.
+
+### Prove
+
+Unitarie **18 nuove** (`tests/carica-asset.test.ts`), typecheck e lint puliti.
+Trovata per strada e corretta: `docs/immaginia-roadmap.html` portava la versione
+88 con **il titolo della 86** — un'altra etichetta che nessuno derivava.
+
+---
+
 ## 1 agosto 2026 — RELEASE 2026.08.01-88: MUSA V2 calibrata
 
 **Voce 1 chiusa.** Il risultato non e' un numero nuovo: e' sapere **da cosa

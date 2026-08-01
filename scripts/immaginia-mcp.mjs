@@ -69,8 +69,15 @@ const apiRequest = async (path, options = {}) => {
       throw new Error(`Immaginia returned an invalid response (HTTP ${response.status}).`);
     }
     if (!response.ok) {
-      const detail = typeof payload.error === "string" ? payload.error : `HTTP ${response.status}`;
-      throw new Error(`Immaginia API error: ${detail}`);
+      // ⚠️ IL SERVER DICEVA GIA' PERCHE', E QUESTA RIGA LO BUTTAVA VIA (1/8).
+      // Leggeva solo `error` — cioe' il codice — e scartava `dettaglio` e
+      // `causa`. Un assistente riceveva «upload-fallito» e non aveva nessun
+      // modo di sapere se doveva riprovare, cambiare file o fermarsi: il
+      // server glielo stava dicendo e il ponte non glielo passava.
+      const codice = typeof payload.error === "string" ? payload.error : `HTTP ${response.status}`;
+      const causa = typeof payload.causa === "string" ? ` [${payload.causa}]` : "";
+      const dettaglio = typeof payload.dettaglio === "string" ? ` — ${payload.dettaglio}` : "";
+      throw new Error(`Immaginia API error: ${codice}${causa}${dettaglio}`);
     }
     return payload;
   } catch (error) {

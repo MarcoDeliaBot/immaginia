@@ -30,7 +30,7 @@ import {
 } from "@/lib/api-token";
 import { logActivity } from "@/lib/activity";
 import { consumeRateLimit } from "@/lib/rate-limit";
-import { caricaAssetProgetto } from "@/lib/server/carica-asset";
+import { caricaAssetProgetto, descriviErroreUpload } from "@/lib/server/carica-asset";
 import {
   compilaProgetto,
   decodificaAsset,
@@ -368,13 +368,19 @@ const app = new Hono()
         try {
           caricati = await caricaAssetProgetto(decodifica.file);
         } catch (e) {
-          return c.json(
-            {
-              error: "upload-fallito",
-              dettaglio: e instanceof Error ? e.message : "caricamento non riuscito",
-            },
-            502,
-          );
+          // ⚠️ LA CAUSA, NON SOLO IL FATTO (1/8). Prima usciva «upload-fallito»
+          // con accanto «failed with status 400»: nomina l'URL e il numero, e
+          // non fa fare niente a nessuno. `causa` e' una famiglia leggibile a
+          // macchina — configurazione, credenziale, tipo, limite, provider,
+          // rete — cosi' un assistente puo' decidere se riprovare, cambiare
+          // file o fermarsi e chiedere a una persona.
+          //
+          // 502 resta per «il servizio a valle ha detto no», ma la
+          // configurazione e la credenziale sono NOSTRE: quelle sono 500, o si
+          // manda l'assistente a incolpare UploadThing di un nostro errore.
+          const { causa, dettaglio } = descriviErroreUpload(e);
+          const nostro = causa === "configurazione" || causa === "credenziale";
+          return c.json({ error: "upload-fallito", causa, dettaglio }, nostro ? 500 : 502);
         }
       }
 
