@@ -1,6 +1,6 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
-> Aggiornata: **1 agosto 2026** (roadmap `2026.08.01-92`, **le briciole di pane su tutte le pagine, non su due**) · precedente `2026.08.01-91`, **il caricamento passa alla versione nuova**) · precedente `2026.08.01-90`, **una correzione che non correggeva**) · precedente `2026.08.01-89`, **un caricamento che falliva senza spiegare**) · precedente `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
+> Aggiornata: **2 agosto 2026** (roadmap `2026.08.02-93`, **la pagina dei traguardi: un registro tenuto e mai aperto**) · precedente `2026.08.01-92`, **le briciole di pane su tutte le pagine, non su due**) · precedente `2026.08.01-91`, **il caricamento passa alla versione nuova**) · precedente `2026.08.01-90`, **una correzione che non correggeva**) · precedente `2026.08.01-89`, **un caricamento che falliva senza spiegare**) · precedente `2026.08.01-88`, **MUSA V2 calibrata: e la calibrazione dice di non toccare niente**) · precedente `2026.08.01-87`, **l'assistente propone, Marco conferma: moderazione e utenti**) · precedente `2026.08.01-86`, **un account limitato adesso sa di esserlo — e tre numeri dichiarati che non erano quelli veri**) · precedente `2026.07.31-85`, **le azioni di moderazione vere: la console smette di guardare**) · precedente `2026.07.31-84`, **il QR e i grafici a torta e a linea: la voce 18 chiusa**) · precedente `2026.07.31-83`, **le bozze ai ticket, e il codice che passa da una PR**) · precedente `2026.07.31-82`, **icone, adesivi, cornici e grafici**) · precedente `2026.07.31-81`, **bottoni veri, tabelle e caroselli**) · precedente `2026.07.31-80`, **un post completo in una chiamata sola**) · precedente `2026.07.31-79`, **l'MCP sa creare**) · precedente `2026.07.31-78`, **la matitina di «Da spuntare»**) · precedente `2026.07.31-77`, **una prova instabile che non sono riuscito a riprodurre**) · precedente `2026.07.31-76`, **il formato HERO c'è, e la coppia responsive ha un ostacolo con un nome**) · precedente `2026.07.31-75`, **il tetto sul peso dell'editor guarda dove il peso cresce**) · precedente `2026.07.31-74`, **la selezione a rettangolo come nei CAD**) · precedente `2026.07.31-73`, **la coda torna in cima, e smette di promettere il fatto**) · precedente `2026.07.31-72`, **lo spazio ha un limite, e la compressione lo fa bastare**) · precedente `2026.07.31-71`, **il flusso di revisione compare quando serve**) · precedente `2026.07.31-70`, **la bacheca: nome, contrasto, progetti, allegati e copertina**) · precedente `2026.07.30-69`, **pronti ad accendere gli annunci**) · precedente `2026.07.30-68`, **i premi arrivano in cassa, e «Immaginia o Canva?»**) · precedente `2026.07.30-67`, **il giro dei premi si chiude, e il prezzo esiste**) · precedente `2026.07.30-66`, **calendario, «Pubblicato», filtri della bacheca e programma premi**) · precedente `2026.07.30-65`, **chi si occupa della scheda e l'avviso per email**) · precedente `2026.07.30-64`, **la scheda della bacheca si apre**: descrizione, etichette, scadenza, checklist, commenti, colori e sfondo) · precedente `2026.07.30-63`, **le presentazioni AI col tuo brand** e **le clip video a velocita' variabile**) · precedente `2026.07.30-62`, **bacheche condivise** e **attestati sul profilo pubblico**) · precedente `2026.07.30-61`, **la bacheca completata**: le schede si aggiungono scegliendo un progetto, le colonne si trascinano e si rinominano, e una scheda si lascia cadere fra due schede) · precedente `2026.07.30-60`, **le bacheche che crei tu**: piu' bacheche col loro nome, colonne rinominabili, trascinamento col motore di Trello e la copertina del progetto sulla scheda — e il flusso di revisione non si perde) · precedente `2026.07.30-59`, **l'accesso segue il pagamento**: chi non paga non tiene piu' il Pro, tre giorni di tolleranza e blocco morbido, con l'avviso per mail e dentro l'app) · precedente `2026.07.30-58`, **altri tre**: un articolo si **toglie** dal sito dal pannello · il **#418 sotto carico** trovato e chiuso — era una data assoluta scritta dal server · l'**attestato si condivide come immagine**) · precedente `2026.07.30-57`, **altri tre**: template aperti **col tuo brand** · **blog scrivibile dal pannello**, con la porta vera — il sito lo legge · **barra delle aree** nell'admin, con l'indirizzo che la ricorda) · precedente `2026.07.30-56`, **altri tre della coda**: multi-brand (più kit a testa, con la chiave primaria spostata) · **avatar fuori dal database** (D4) · **CI in job paralleli** — sedici minuti di attesa diventano otto, e l'elenco delle suite adesso è scritto in UN posto solo) · precedente `2026.07.30-55`, **i primi tre della coda autonoma, chiusi**: il pulsante che CORREGGE nel Controllo qualità · indicare l'oggetto col dito (ultimo passo della 2i) · **export animato in GIF**, con codificatore LZW scritto da zero e una prova che rilegge il file) · precedente `2026.07.29-54`, 🔴 **SICUREZZA — «pagine ingannevoli» in Search Console**: un file caricato da un utente era una pagina del nostro dominio, e fra i tipi accettati c'era l'SVG. Chiuso su due strati) · precedente `2026.07.29-53`, **il ramo era rosso da cinque commit, e il blog non aveva una porta**: tre prove riparate, `/blog` collegato dalla home, ultimo accesso degli utenti nel pannello, e due controlli che si derivano dai file invece di essere frasi scritte a mano) · precedente `2026.07.29-52`, **Cestino raggiungibile e logo singolo**) · precedente `2026.07.29-51`, **«Post social» chiede dove pubblichi**: Instagram, TikTok, YouTube, Facebook… e poi la forma — prima creava sempre un quadrato) · precedente `2026.07.29-50`, **le cinque viste della Dashboard filtravano zero**: erano decorative dal 27/7 e la roadmap le dava per fatte — adesso filtrano, e sotto ci sono le sezioni) · versione precedente `2026.07.29-49`, **le code dicono la verità**: la roadmap pubblica prometteva come future sei cose già consegnate, e la coda locale ne teneva aperte otto; riallineate, con un gate che impedisce alla deriva di tornare in silenzio) · Prodotto: **www.immaginia.com** (revisione esposta nella roadmap pubblica) · anche immaginia.vercel.app
 > **Correzione immagini MCP — 1 agosto 2026.** La prova visiva col gelato ha
 > mostrato il caso che `asset: 1` non copriva: riquadro 900×900, bitmap 256×256
 > fermo nell'angolo. L'upload ora misura i pixel intrinseci e il JSON Fabric
@@ -79,7 +79,6 @@
 
 | # | Voce | Il confine da non fingere completato |
 |---|---|---|
-| 3 | **Pagina profilo dei traguardi** | Il singolo attestato si condivide dal 30/7 (rel. 58) e il pannello Quest sta nella Dashboard: manca la pagina che li **raccoglie** |
 | 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo |
 | 5 | **Diagrammi di flusso dal testo** — *aggiunta il 30/7 e mai entrata in nessuna coda* | `connector-links.ts` dispone già le caselle seguendo le frecce. Il formato intermedio dev'essere **nodi e archi verificabili**, non testo libero da interpretare |
 | 6 | **Studio Video: transizioni e titoli animati** (più **ritaglio** e **keyframe**) | ⚠️ *La rel. 63 scriveva «restano solo transizioni e titoli animati». **Ho controllato il codice il 31/7 e non è esatto.*** Chiuse davvero: multi-traccia (video/testo/audio con corsie), testi trascinabili sulla timeline, persistenza delle clip in IndexedDB, filtri, velocità, sottotitoli automatici. Restano **quattro**: transizioni · **animazione dei testi nell'export** (oggi si cuociono a regime: l'ingresso/uscita si vede in anteprima e **non nel file**, limite dichiarato in `page.tsx:1252`) · **ritaglio** · **keyframe**. In pausa per decisione di Marco — la pausa è sua, non un blocco tecnico |
@@ -93,6 +92,10 @@
 | 14 | **Hero: anteprima responsive e confronto desktop/mobile** | L'anteprima simula il contenitore e **non tocca il progetto**. Su telefono il confronto va in verticale, o diventa uno scorrimento orizzontale incontrollato |
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
+
+*(La voce 3 — la pagina dei traguardi — è stata **chiusa dalla release 93**,
+il 2/8. Non è il pannello Quest in una pagina: è la **cronologia**, che il
+database registrava dal 30/7 e che nessuna superficie aveva mai aperto.)*
 
 *(La voce 17 — le briciole di pane — è stata **chiusa dalla release 92**, il
 1/8. Erano su **2 URL su 37**; adesso ci sono su tutte, tranne due dove non
@@ -319,6 +322,82 @@ Gate variabili **5/5**, controprovato in due direzioni (una voce tolta da
 pulito: una seconda sessione stava scrivendo le briciole nello stesso clone. Il
 commit contiene solo i sei percorsi miei, quindi la CI ha verificato un albero
 sano — ed è quello che vale.
+
+---
+
+## ✅ RELEASE 2026.08.02-93 — la pagina dei traguardi: un registro tenuto e mai aperto
+
+**Voce 3 chiusa.** Il confine diceva: *«il singolo attestato si condivide dal
+30/7 e il pannello Quest sta nella Dashboard: manca la pagina che li
+RACCOGLIE»*.
+
+### Ricopiare il pannello non sarebbe stato raccogliere niente
+
+Sarebbe stata la stessa cosa due volte. Quello che nessuna superficie mostrava è
+**quando** le cose sono successe — e il dato c'era già: `quest_notice`, la
+tabella nata il 30/7 per non ripetere una notifica. Una riga per traguardo, con
+la data. **Un registro tenuto per un anno e mai aperto.**
+
+Adesso `/traguardi` mostra la cronologia in ordine di tempo, gli attestati con
+il collegamento alla loro pagina di verifica, e il conto di livelli, percorsi e
+sfide.
+
+### ⚠️ La parola «registrato», che è tutta la voce
+
+La riga di `quest_notice` si scrive la **prima volta che il sistema vede** il
+traguardo, non quando è stato raggiunto. Chi aveva il livello Artigiano il 25/7
+ha una riga datata **30/7**, il giorno in cui la tabella è nata.
+
+Scrivere «raggiunto il 30 luglio» sarebbe stato falso in un modo che nessuno
+potrebbe correggere: **la data vera non ce l'ha nessuno**. Quindi la pagina dice
+«registrato», spiega da quando si registra, e chi non ha data se la vede
+scritta — *«data non registrata»* — invece di riceverne una inventata. Una data
+approssimata spacciata per esatta è peggio di una assente, perché quella assente
+si vede.
+
+La prova in browser controlla proprio quello: che in pagina **non compaia mai**
+«raggiunto il &lt;data&gt;».
+
+### Il modulo puro non traduce
+
+Le sfide portano la loro **chiave i18n**, e a tradurla è il componente, che ha
+`t`. È una regola già scritta in CLAUDE.md e già pagata una volta: una stringa
+tradotta cotta in un modulo puro torna in italiano a chi usa l'inglese. Livelli
+e percorsi invece **non si traducono**, per la scelta del 30/7: un attestato è
+un documento, e il suo testo non cambia con la lingua di chi lo guarda.
+
+Una chiave che non si riconosce **non sparisce**: si mostra com'è. Un traguardo
+vinto con una sfida che nel frattempo abbiamo tolto dal catalogo resta un
+traguardo vinto, e nasconderlo sarebbe togliere qualcosa a chi l'ha fatto.
+
+### La pagina non è pubblica, e ha una porta
+
+`noindex` in pagina **e** in `robots.txt`: qui dentro ci sono le sfide
+settimanali e i percorsi a metà di una persona. Gli attestati — che sono fatti
+per essere condivisi — hanno già la loro pagina pubblica e stanno sul profilo.
+
+E si arriva dal pannello Quest: senza collegamento sarebbe una pagina che
+nessuno trova, cioè la «funzione senza porta» che in questo progetto è già
+costata tre volte.
+
+### ⚠️ La prima prova in browser era verde senza aver guardato niente
+
+Puntava a `/traguardi`, che sta dietro `protectServer()`. Senza sessione la
+pagina rimandava a `/sign-in`, il ramo `else` non veniva mai eseguito, e la
+prova stampava **«tutte le verifiche superate»** avendo verificato solo il
+redirect.
+
+È esattamente la trappola scritta in CLAUDE.md — *una verifica che passa per il
+motivo sbagliato è peggio di una che manca* — e stavo per consegnarla. Adesso
+sono due cose separate: la **protezione** si prova sulla rotta vera, il
+**contenuto** su `/dev/traguardi-preview`, che è lo stesso schema già usato per
+la Dashboard.
+
+E anche il secondo giro è stato rosso, per una ragione che vale la pena
+scrivere: `NEXT_PUBLIC_E2E` si inlinea **alla build**, non all'avvio. Avevo
+costruito senza la variabile e avviato con la variabile: la rotta `/dev/*`
+rispondeva `404` mentre `curl` trovava lo stesso il selettore nel payload RSC.
+Il selettore c'era, la pagina no.
 
 ---
 

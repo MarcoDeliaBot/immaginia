@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   Award,
   BadgeCheck,
@@ -295,6 +296,22 @@ export const QuestPanel = () => {
             );
           })}
         </div>
+      </div>
+
+      {/* ── LA PORTA VERSO LA PAGINA DEI TRAGUARDI (1/8, voce 3) ──
+          Questo pannello dice come si sta ADESSO; la pagina dice cosa e'
+          successo e quando. Senza un collegamento sarebbe una pagina che
+          nessuno trova, cioe' il difetto della «funzione senza porta» che in
+          questo progetto e' gia' costato tre volte. */}
+      <div className="border-t border-white/15 bg-black/20 px-5 py-3 sm:px-7">
+        <Link
+          href="/traguardi"
+          data-testid="quest-vai-traguardi"
+          className="inline-flex min-h-11 items-center gap-2 text-[14.5px] font-semibold text-violet-100 underline-offset-4 hover:underline"
+        >
+          <Award className="size-4.5 text-amber-300" aria-hidden="true" />
+          Vedi tutti i tuoi traguardi, in ordine di tempo
+        </Link>
       </div>
 
       {weekly && weekly.challenges.length > 0 && (

@@ -13,6 +13,7 @@ import {
 } from "@/lib/quest-challenges";
 import { attestatiDaQuest } from "@/lib/quest-certificates-build";
 import { announceQuestMilestones } from "@/lib/server/quest-notices";
+import { traguardiDi } from "@/lib/server/traguardi-store";
 
 const app = new Hono().get("/", verifyAuth(), async (c) => {
   const userId = c.get("authUser").token?.id;
@@ -70,6 +71,13 @@ const app = new Hono().get("/", verifyAuth(), async (c) => {
       weekly,
       certificates,
       announced,
+      // ── LA CRONOLOGIA (1/8, voce 3) ──
+      // `quest_notice` esisteva dal 30/7 per non ripetere una notifica, e
+      // nessuno l'aveva mai letta per mostrarla: un registro tenuto e mai
+      // aperto. Si legge DOPO `announceQuestMilestones`, cosi' un traguardo
+      // raggiunto adesso compare gia' in questa risposta invece che al
+      // caricamento successivo.
+      traguardi: await traguardiDi(userId),
     });
   } catch {
     return c.json({ error: "unavailable" }, 503);

@@ -8,12 +8,12 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.01-92";
+const ROADMAP_VERSION = "2026.08.02-93";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "1 agosto 2026";
+const UPDATED_AT = "2 agosto 2026";
 
 // ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
 // Un admin promuove un ticket (di norma un "suggerimento") impostando
@@ -50,6 +50,8 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.02-93
+  "C'e' una pagina «I tuoi traguardi» che raccoglie tutto quello che hai raggiunto in ordine di tempo, con gli attestati verificabili. Le date dicono quando il traguardo e' stato registrato, non quando l'hai raggiunto: la registrazione e' iniziata il 30 luglio, e scrivere una data che non abbiamo sarebbe stato peggio",
   // Release 2026.08.01-92
   "Le pagine del sito mostrano ora il percorso in cima (Home / Modelli / …), e lo dichiarano anche a Google: prima quel percorso c'era su 2 pagine su 37, e Search Console lo faceva notare. Dove non ha senso averlo — l'editor a schermo intero e il modulo di iscrizione — non c'e', ed e' una scelta scritta",
   // Release 2026.08.01-91 — la strada lato server era stata ritirata dal
@@ -431,7 +433,6 @@ const delivered = [
 // questa lista ha promesso per nove release la casella «per il tuo brand», che
 // si ricorda dalla release 63.
 const autonomous = [
-  "Pagina profilo dei traguardi (l'immagine dell'attestato condivisibile e' arrivata il 30/7: manca la pagina che li raccoglie tutti)",
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",

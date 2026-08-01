@@ -2258,7 +2258,6 @@ check(
 // un lavoro si sposta UNA riga da `CODA_CANONICA` a `CHIUSE`, e le due code
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
-  { nome: "traguardi", stato: "Pagina profilo dei traguardi", pubblica: "Pagina profilo dei traguardi" },
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
   { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
   { nome: "transizioni video", stato: "transizioni e titoli animati", pubblica: "transizioni e titoli animati" },
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "MCP utenti (rel. 87)", frase: "modificarne i dati, mandare avvisi" },
   { nome: "calibrazione MUSA V2 (rel. 88)", frase: "Calibrazione di MUSA V2" },
   { nome: "briciole di pane (rel. 92)", frase: "riciole di pane su tutte le pagine" },
+  { nome: "pagina dei traguardi (rel. 93)", frase: "Pagina profilo dei traguardi" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2770,11 +2770,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; le briciole di pane su tutte le pagine") &&
-    stato.includes("Consegna precedente &mdash; il caricamento passa alla versione nuova") &&
-    stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
+  stato.includes("Ultima consegna &mdash; la pagina dei traguardi") &&
+    stato.includes("Consegna precedente &mdash; le briciole di pane su tutte le pagine") &&
+    stato.includes("Consegna 91 &mdash; il caricamento passa alla versione nuova") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 92 in cima, e sotto la 91, la 86 e la 85",
+  "docs/STATO.html ha le schede della release 93 in cima, e sotto la 92, la 91 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -2891,6 +2891,51 @@ check(
     continua.includes("2026.08.01-89") &&
     publicPage.includes("adesso ti diciamo perché"),
   "la release 89 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 93 (2/8) — la pagina dei traguardi (voce 3) ────────────────────
+// ⚠️ LA PAROLA, che e' tutta la voce. La data in `quest_notice` dice quando il
+// sistema ha VISTO il traguardo, non quando e' stato raggiunto: chi aveva il
+// livello il 25/7 ha una riga datata 30/7. «Raggiunto il …» sarebbe falso in un
+// modo che nessuno potrebbe correggere, perche' la data vera non ce l'ha
+// nessuno.
+const paginaTraguardi = read("src/app/(dashboard)/traguardi/traguardi-client.tsx");
+check(
+  paginaTraguardi.includes("<b>registrato</b>") &&
+    paginaTraguardi.includes("data non registrata"),
+  "la pagina dei traguardi dice «registrato», e ammette quando la data non c'e'",
+);
+// IL MODULO PURO NON TRADUCE: le sfide portano la chiave i18n, e a tradurla e'
+// il componente che ha `t`. Regola gia' pagata una volta in questo progetto.
+check(
+  read("src/lib/traguardi.ts").includes("chiaveTesto"),
+  "le sfide portano la chiave i18n, non una frase tradotta nel modulo puro",
+);
+// LA PORTA: senza collegamento sarebbe una pagina che nessuno trova.
+check(
+  read("src/app/(dashboard)/quest-panel.tsx").includes('data-testid="quest-vai-traguardi"'),
+  "dal pannello Quest si arriva alla pagina dei traguardi",
+);
+// FUORI DAI MOTORI, con due porte: la pagina e robots.txt.
+check(
+  read("src/app/(dashboard)/traguardi/page.tsx").includes("index: false") &&
+    read("src/app/robots.ts").includes('"/traguardi"'),
+  "la pagina dei traguardi e' fuori dai motori, in pagina e in robots.txt",
+);
+// ⚠️ LA PROVA GUARDA DAVVERO. La prima versione puntava alla rotta protetta:
+// senza sessione rimandava al login, il ramo del contenuto non girava mai, e
+// stampava «tutte le verifiche superate» avendo verificato solo il redirect.
+check(
+  read("e2e/smoke-traguardi.mjs").includes("/dev/traguardi-preview") &&
+    read("e2e/smoke-traguardi.mjs").includes("raggiunto il"),
+  "la prova in browser apre davvero la pagina, e vieta «raggiunto il <data>»",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.02-93") &&
+    changelog.includes("2026.08.02-93") &&
+    continua.includes("2026.08.02-93") &&
+    publicPage.includes("I tuoi traguardi"),
+  "la release 93 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 92 (1/8) — le briciole di pane (voce 17) ───────────────────────

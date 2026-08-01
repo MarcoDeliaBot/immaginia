@@ -26,6 +26,10 @@ export default function robots(): MetadataRoute.Robots {
           // `/invito/` (26/7): pagina personale con un token nell'indirizzo.
           // La pagina dichiara già `noindex`; questa è la seconda porta.
           "/invito/",
+          // `/traguardi` (1/8): le sfide settimanali e i percorsi a metà di una
+          // persona. Gli attestati, che sono fatti per essere condivisi, hanno
+          // già la loro pagina pubblica.
+          "/traguardi",
         ],
       },
     ],

@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-93",
+    date: "2026-08-02",
+    title: "La pagina dei tuoi traguardi",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "C'e' una pagina che raccoglie tutto quello che hai raggiunto in ordine di tempo — livelli, percorsi, sfide della settimana — insieme agli attestati verificabili. Ci si arriva dal pannello dei traguardi nella Dashboard.",
+      },
+      {
+        kind: "migliorato",
+        text: "Le date dicono quando il traguardo e' stato REGISTRATO, non quando l'hai raggiunto: la registrazione e' iniziata il 30 luglio, e quelli presi prima portano quella data. Scrivere una data che non abbiamo sarebbe stato peggio che ammetterlo.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-92",
     date: "2026-08-01",
     title: "Il percorso in cima alle pagine",

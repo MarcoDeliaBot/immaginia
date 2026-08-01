@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 1 agosto 2026 (roadmap 2026.08.01-92). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-93). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -187,6 +187,54 @@ ripristinato, **407/407**.
 *(E il controllo ha pescato sé stesso al primo giro: `&#171;` e `&#187;` — le
 virgolette basse — per una regex sono tre cifre. Sesto caso in questo progetto,
 e stavolta l'ho scoperto dal rosso invece che dopo.)*
+
+---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-93: la pagina dei traguardi
+
+**Voce 3 chiusa.** Ricopiare il pannello Quest in una pagina non sarebbe stato
+«raccogliere»: sarebbe stata la stessa cosa due volte. Quello che nessuna
+superficie mostrava e' **quando** le cose sono successe — e il dato c'era gia',
+in `quest_notice`: una tabella nata il 30/7 per non ripetere una notifica, con
+una riga per traguardo e la sua data. **Un registro tenuto e mai aperto.**
+
+### ⚠️ La parola «registrato», che e' tutta la voce
+
+La riga si scrive la **prima volta che il sistema vede** il traguardo, non
+quando e' stato raggiunto: chi aveva il livello Artigiano il 25/7 ha una riga
+datata 30/7. «Raggiunto il 30 luglio» sarebbe falso in un modo che nessuno
+potrebbe correggere — **la data vera non ce l'ha nessuno**. Quindi la pagina
+dice «registrato», spiega da quando, e chi non ha data se la vede scritta
+(«data non registrata») invece di riceverne una inventata.
+
+### Il modulo puro non traduce
+
+Le sfide portano la **chiave i18n**, e a tradurla e' il componente che ha `t`:
+una stringa tradotta cotta in un modulo puro torna in italiano a chi usa
+l'inglese. Livelli e percorsi invece **non si traducono** (scelta del 30/7: un
+attestato e' un documento). Una chiave non riconosciuta non sparisce.
+
+### Non e' pubblica, e ha una porta
+
+`noindex` in pagina **e** in `robots.txt`: qui ci sono le sfide settimanali e i
+percorsi a meta' di una persona. Si arriva dal pannello Quest — senza
+collegamento sarebbe la «funzione senza porta», gia' costata tre volte.
+
+### ⚠️ La prima prova in browser era verde senza aver guardato niente
+
+Puntava a `/traguardi`, dietro `protectServer()`. Senza sessione la pagina
+rimandava a `/sign-in`, il ramo del contenuto non girava **mai**, e stampava
+«tutte le verifiche superate» avendo verificato solo il redirect. E' la trappola
+scritta in CLAUDE.md, e stavo per consegnarla. Adesso: protezione sulla rotta
+vera, contenuto su `/dev/traguardi-preview`.
+
+E anche il secondo giro era rosso: **`NEXT_PUBLIC_E2E` si inlinea alla BUILD**,
+non all'avvio. Costruito senza e avviato con: la rotta `/dev/*` rispondeva 404
+mentre `curl` trovava lo stesso il selettore nel payload RSC.
+
+### Prove
+
+17 unitarie nuove, prova in browser 15/15.
 
 ---
 
