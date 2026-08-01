@@ -236,7 +236,7 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
-## 🔑 RELEASE 2026.08.01-91 — il caricamento passa alla versione nuova
+## ✅ RELEASE 2026.08.01-91 — il caricamento passa alla versione nuova
 
 **La causa vera, trovata dalla release 90:** UploadThing risponde *«Unsupported
 operation»* perché l'SDK v6 chiamava `/api/uploadFiles`, un endpoint **ritirato**.
@@ -302,9 +302,22 @@ che la libreria è troppo vecchia per l'API.
 produzione **0 vulnerabilità** · budget rispettato (l'editor cresce di **140
 byte**) · **staging 13/13**.
 
-⚠️ **Quello che le prove NON dicono**: che un caricamento riesca davvero. Serve
-il token vero, e quello è di Marco. La verifica si chiude con la stessa prova
-reale della release 89, rifatta dopo il deploy.
+### ✅ CHIUSA — provata in produzione, non solo in laboratorio
+
+`UPLOADTHING_TOKEN` era già in Production. Commit spinto, deploy `success`, e la
+prova reale rifatta **attraverso il tool MCP**, non chiamando l'API a mano:
+
+```
+isError: false
+id: a61960b4-bc3d-4cd3-aaef-e8cda5946203 · url: /editor/a61960b4-…
+oggetti: 2 · asset: 1 · saltati: []
+```
+
+**`saltati` vuoto** è la riga che conta: nessun livello scartato in silenzio.
+Prima dello stesso identico tentativo la risposta era `400 Unsupported
+operation`. E nei tre tentativi falliti **non è rimasto nessun progetto
+parziale** — l'atomicità della release 89 ha retto sul caso vero, non solo nella
+prova.
 
 ---
 

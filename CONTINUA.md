@@ -162,7 +162,14 @@ type»*, il caso specifico ora viene prima di quello generico.
 
 `npm run check` exit 0 · gate **420/420** · unitarie **1529/1529** · audit
 produzione **0** · budget rispettato (+140 byte sull'editor) · **staging 13/13**.
-⚠️ Non dicono che un caricamento riesca: serve il token vero, ed è di Marco.
+
+### ✅ Chiusa: provata in produzione
+
+`UPLOADTHING_TOKEN` era già su Vercel. Deploy `success`, e la prova rifatta
+**attraverso il tool MCP**: progetto `a61960b4-bc3d-4cd3-aaef-e8cda5946203`,
+2 oggetti, 1 asset, **`saltati: []`**. Prima: `400 Unsupported operation`.
+Nei tre tentativi falliti non è rimasto nessun progetto parziale — l'atomicità
+della release 89 ha retto sul caso vero.
 
 ---
 
