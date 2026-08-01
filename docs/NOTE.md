@@ -138,13 +138,18 @@ All guides are located in [`./README/`](./README/) and should be followed in ord
 **Steps covered:**
 1. Create free UploadThing account at [uploadthing.com](https://uploadthing.com)
 2. Create a new app (select Free plan)
-3. Get **3 separate API keys:** `UPLOADTHING_SECRET`, `UPLOADTHING_APP_ID`, `UPLOADTHING_TOKEN`
-4. Add all three to `.env`
+3. Copy the **v7 token** (a long opaque string, not an `sk_…` key)
+4. Add it to `.env` as `UPLOADTHING_TOKEN`
 5. Restart dev server and test the "Upload Image" feature
 
-**Important:** You need all 3 keys (SDK v7+ keys + Legacy Token). Missing any one will cause upload failures.
+**Important (corrected 1 Aug 2026, release 91):** since the upgrade to
+uploadthing **v7**, `UPLOADTHING_TOKEN` is the **only** variable the SDK reads.
+`UPLOADTHING_SECRET` and `UPLOADTHING_APP_ID` belong to v6 and are ignored — the
+lines above used to say all three were required, which sent people looking for
+keys that do nothing. Keeping the old ones set is harmless; missing the token is
+not: nothing uploads, neither from the browser nor from the AI assistant.
 
-**Environment variables set:** `UPLOADTHING_SECRET`, `UPLOADTHING_APP_ID`, `UPLOADTHING_TOKEN`
+**Environment variable set:** `UPLOADTHING_TOKEN`
 
 ---
 
@@ -339,9 +344,9 @@ Complete reference for all 13 environment variables:
 | `AUTH_SECRET` | `openssl rand -base64 32` | Base64 string |
 | `NEXT_PUBLIC_APP_URL` | Manual | `http://localhost:3000` or production URL |
 | `NEXT_PUBLIC_UNSPLASH_ACCESS_KEY` | Unsplash Dashboard | Alphanumeric string |
-| `UPLOADTHING_SECRET` | UploadThing Dashboard | `sk_live_...` |
-| `UPLOADTHING_APP_ID` | UploadThing Dashboard | Alphanumeric string |
-| `UPLOADTHING_TOKEN` | UploadThing Dashboard | Long token string |
+| `UPLOADTHING_TOKEN` | UploadThing Dashboard | Long opaque string — **the only one the v7 SDK reads** |
+| ~~`UPLOADTHING_SECRET`~~ | *v6 only, ignored since release 91* | ~~`sk_live_...`~~ |
+| ~~`UPLOADTHING_APP_ID`~~ | *v6 only, ignored since release 91* | ~~Alphanumeric string~~ |
 | `REPLICATE_API_TOKEN` | Replicate Dashboard | `r8_...` |
 | `STRIPE_SECRET_KEY` | Stripe Dashboard | `sk_test_...` or `sk_live_...` |
 | `STRIPE_PRICE_ID` | Stripe Dashboard | `price_...` |

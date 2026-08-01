@@ -97,6 +97,55 @@ elenco viene **rifiutato dallo schema**, e la ragione è che altrimenti il
 browser ripiegherebbe su un font di sistema *in silenzio* e la grafica uscirebbe
 diversa da come l’assistente l’aveva pensata.
 
+### Dove finiscono i file, e cosa serve perché ci arrivino
+
+Gli asset di `create_complete_project` **non** vengono incollati dentro il
+progetto: il file va su **UploadThing** e nel documento resta un indirizzo. È una
+scelta di costo, non di stile — un `data:` URI dentro il JSON viaggia per intero
+a *ogni* apertura e a *ogni* salvataggio automatico, e il tetto sul `json` è
+3 MB.
+
+Dall'1/8/2026 (release 91) la libreria è **uploadthing v7**, e questo comporta
+due cose che conviene sapere prima di vederle:
+
+- **Serve `UPLOADTHING_TOKEN` nell'ambiente del server.** La v7 legge solo
+  quella: `UPLOADTHING_SECRET`, la variabile della v6, non viene più guardata
+  affatto. Si imposta su Vercel (ambiente *Production*).
+- **I file nuovi stanno su `<app>.ufs.sh`**, quelli caricati prima restano su
+  `utfs.io`. Entrambi i domini sono autorizzati in `next.config.mjs` e nella
+  lista di `fit-box`.
+
+> ⚠️ **Sono due token diversi, e confonderli fa perdere un pomeriggio.**
+> `IMMAGINIA_API_TOKEN` (`img_pat_…`) è **tuo**, lo metti nella configurazione
+> del client MCP e serve a farti riconoscere da Immaginia.
+> `UPLOADTHING_TOKEN` è **del server**, sta su Vercel, e l'assistente non lo
+> vede né lo deve vedere. Se manca, non è un problema del tuo token.
+
+### Quando un caricamento non riesce
+
+`upload-fallito` da solo non fa fare niente a nessuno. La risposta porta anche
+una `causa`, leggibile a macchina, e un `dettaglio` che contiene il messaggio
+vero del servizio — ripulito da qualunque cosa somigli a una chiave e tagliato
+a 300 caratteri.
+
+| `causa` | Cosa vuol dire | Cosa fare |
+|---|---|---|
+| `configurazione` | manca `UPLOADTHING_TOKEN`, o c'è solo quella vecchia | è una cosa da sistemare su Vercel, non nella chiamata |
+| `credenziale` | il token c'è ma il servizio lo rifiuta | rigenerarlo nella dashboard UploadThing e rimetterlo su Vercel |
+| `tipo` | il file non è accettato | cambiare formato: png, jpg, jpeg, webp, svg |
+| `limite` | dimensione o quota superata | file più piccoli, o meno file per chiamata |
+| `provider` | il servizio rifiuta l'operazione | **non riprovare uguale.** Se dice *«Unsupported operation»* la libreria è troppo vecchia per l'API: è successo davvero, ed è la ragione della release 91 |
+| `rete` | non ci siamo arrivati | riprovare ha senso |
+
+`configurazione` e `credenziale` rispondono **500**, le altre **502**: un 502 è
+«il servizio a valle ha detto no», e usarlo per una chiave nostra sbagliata
+manderebbe a incolpare UploadThing di un errore che non è suo.
+
+⚠️ **Se un caricamento fallisce, il progetto non viene creato affatto.** Il file
+sale *prima* della scrittura, apposta: un progetto che punta a un'immagine mai
+caricata lascerebbe in bacheca una grafica rotta che nessuno sa perché è rotta,
+e il difetto si scoprirebbe aprendola — cioè tardi.
+
 ### Command layer
 
 | Strumento | Ambito | Cosa fa |
