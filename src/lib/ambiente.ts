@@ -1,0 +1,342 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE VARIABILI D'AMBIENTE, DICHIARATE IN UN POSTO SOLO (1/8, punto 4 dell'audit).
+//
+// ── IL DIFETTO CHE QUESTO FILE CHIUDE ──
+// Non era «manca una variabile»: era che **codice e documentazione usavano nomi
+// diversi per la stessa cosa**, e nessuno se ne accorgeva finché una funzione
+// non restava spenta in produzione con la build verde. Casi veri trovati il
+// 1/8: la documentazione diceva `GITHUB_CLIENT_ID`, il codice legge
+// `AUTH_GITHUB_ID`; `docs/NOTE.md` pretendeva tre chiavi UploadThing quando ne
+// serve una; `.env.example` non nominava nessuna delle sei `STORAGE_*`.
+//
+// ── ⚠️ PERCHÉ QUESTO FILE NON LANCIA MAI ──
+// La tentazione è validare all'avvio e morire se manca qualcosa. Su Vercel
+// significherebbe che **una variabile facoltativa mancante abbatte tutto il
+// sito**: ogni rotta è la stessa funzione. Questo progetto ha già la regola
+// scritta al contrario — «un database muto non deve abbattere la dashboard» —
+// e vale identica qui.
+//
+// Quindi: la validazione **descrive**, non interrompe. Chi manca lo si dice, e
+// dove serve davvero il chiamante decide (vedi `carica-asset.ts`, che rifiuta
+// il caricamento ma non tocca il resto). Il posto dove invece si fallisce a
+// voce alta è **prima**, nel gate: `scripts/check-env.mjs` gira dentro
+// `npm run check` e confronta questo elenco con quello che il codice legge e
+// con quello che i documenti promettono.
+//
+// ── PERCHÉ OGNI VOCE PORTA `letta` ──
+// `AUTH_GOOGLE_SECRET` e `AUTH_GITHUB_SECRET` **non compaiono in nessun grep**
+// del nostro codice: le legge NextAuth per conto suo. Un controllo che si
+// limitasse a cercare `process.env.` le dichiarerebbe morte e qualcuno le
+// toglierebbe — spegnendo l'accesso con Google in silenzio. Dove il lettore non
+// è ovvio, sta scritto.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { z } from "zod";
+
+/**
+ * `obbligatoria` — senza, il prodotto non sta in piedi.
+ * `funzione`    — senza, si spegne UNA cosa, e il resto continua.
+ * `storica`     — nome vecchio tenuto come ripiego; non si aggiunge, si toglie.
+ */
+export type ClasseVariabile = "obbligatoria" | "funzione" | "storica";
+
+export interface VoceAmbiente {
+  nome: string;
+  classe: ClasseVariabile;
+  /** L'area a cui appartiene: raggruppa la diagnostica. */
+  area: string;
+  /** Cosa smette di funzionare senza. Frase intera: un'etichetta non aiuta nessuno. */
+  senza: string;
+  /** Chi la legge, quando NON è il nostro codice. */
+  letta?: string;
+  schema: z.ZodType<unknown>;
+}
+
+const testo = z.string().trim().min(1);
+const url = z.string().trim().url();
+
+export const AMBIENTE: VoceAmbiente[] = [
+  // ── Il minimo per stare in piedi ────────────────────────────────────────
+  {
+    nome: "DATABASE_URL",
+    classe: "obbligatoria",
+    area: "database",
+    senza: "nessuna pagina che legge dati funziona: progetti, galleria, account",
+    schema: testo,
+  },
+  {
+    nome: "AUTH_SECRET",
+    classe: "obbligatoria",
+    area: "accesso",
+    senza: "nessuno può accedere, e le firme dei link temporanei non valgono",
+    letta: "NextAuth v5, più i nostri link firmati",
+    schema: testo,
+  },
+  {
+    nome: "NEXT_PUBLIC_APP_URL",
+    classe: "obbligatoria",
+    area: "sito",
+    senza: "le anteprime social, la sitemap e i link nelle email puntano al posto sbagliato",
+    schema: url,
+  },
+
+  // ── Accesso con Google e GitHub ─────────────────────────────────────────
+  // ⚠️ I due `_SECRET` non compaiono in nessun `process.env.` nostro: li legge
+  // NextAuth. Toglierli perché «nessuno li usa» spegnerebbe l'accesso.
+  {
+    nome: "AUTH_GOOGLE_ID",
+    classe: "funzione",
+    area: "accesso con Google",
+    senza: "il pulsante «Continua con Google» non compare",
+    schema: testo,
+  },
+  {
+    nome: "AUTH_GOOGLE_SECRET",
+    classe: "funzione",
+    area: "accesso con Google",
+    senza: "il pulsante compare e l'accesso fallisce a metà: peggio che non averlo",
+    letta: "NextAuth v5, per convenzione sul nome — non compare nel nostro codice",
+    schema: testo,
+  },
+  {
+    nome: "AUTH_GITHUB_ID",
+    classe: "funzione",
+    area: "accesso con GitHub",
+    senza: "il pulsante «Continua con GitHub» non compare",
+    schema: testo,
+  },
+  {
+    nome: "AUTH_GITHUB_SECRET",
+    classe: "funzione",
+    area: "accesso con GitHub",
+    senza: "il pulsante compare e l'accesso fallisce a metà: peggio che non averlo",
+    letta: "NextAuth v5, per convenzione sul nome — non compare nel nostro codice",
+    schema: testo,
+  },
+  {
+    nome: "AUTH_URL",
+    classe: "funzione",
+    area: "accesso",
+    senza: "su Vercel si deduce da sola; in locale i reindirizzamenti tornano sulla porta sbagliata",
+    letta: "NextAuth v5",
+    schema: url,
+  },
+
+  // ── I file caricati ─────────────────────────────────────────────────────
+  {
+    nome: "UPLOADTHING_TOKEN",
+    classe: "funzione",
+    area: "caricamento file",
+    senza: "non si carica niente: né dal browser né dall'assistente AI",
+    letta: "uploadthing v7 — dalla v7 è l'UNICA che legge, vedi docs/MCP.md",
+    schema: testo,
+  },
+
+  // ── Lo storage nostro (R2/S3), alternativa a UploadThing ────────────────
+  {
+    nome: "STORAGE_ENDPOINT",
+    classe: "funzione",
+    area: "storage S3",
+    senza: "le miniature e gli avatar restano nel database invece che su disco",
+    schema: url,
+  },
+  { nome: "STORAGE_BUCKET", classe: "funzione", area: "storage S3", senza: "lo storage nostro resta spento: miniature e avatar restano nel database", schema: testo },
+  { nome: "STORAGE_ACCESS_KEY", classe: "funzione", area: "storage S3", senza: "lo storage nostro non si autentica, quindi resta spento", schema: testo },
+  { nome: "STORAGE_SECRET_KEY", classe: "funzione", area: "storage S3", senza: "lo storage nostro non si autentica, quindi resta spento", schema: testo },
+  {
+    nome: "STORAGE_REGION",
+    classe: "funzione",
+    area: "storage S3",
+    senza: "si usa `auto`, che va bene per R2 e non per tutti gli altri",
+    schema: testo,
+  },
+  {
+    nome: "STORAGE_PUBLIC_URL",
+    classe: "funzione",
+    area: "storage S3",
+    senza: "i file si salvano e non si riescono a mostrare: manca l'indirizzo pubblico",
+    schema: url,
+  },
+
+  // ── Posta ───────────────────────────────────────────────────────────────
+  {
+    nome: "EMAIL_FROM",
+    classe: "funzione",
+    area: "email",
+    senza: "le email partono senza mittente riconoscibile e finiscono nello spam",
+    schema: testo,
+  },
+  { nome: "SMTP_HOST", classe: "funzione", area: "email", senza: "«password dimenticata» e gli avvisi non partono", schema: testo },
+  { nome: "SMTP_PORT", classe: "funzione", area: "email", senza: "si prova la 587, che non è sempre quella giusta", schema: z.coerce.number().int().positive() },
+  { nome: "SMTP_USER", classe: "funzione", area: "email", senza: "il server di posta rifiuta l'invio", schema: testo },
+  { nome: "SMTP_PASS", classe: "funzione", area: "email", senza: "il server di posta rifiuta l'invio", schema: testo },
+  {
+    nome: "SMTP_ALLOW_SELF_SIGNED",
+    classe: "funzione",
+    area: "email",
+    senza: "un certificato autofirmato fa fallire l'invio — ed è la scelta giusta, si accende solo sapendo cosa si fa",
+    schema: z.enum(["true", "false"]),
+  },
+  {
+    nome: "RESEND_API_KEY",
+    classe: "funzione",
+    area: "email",
+    senza: "resta solo l'SMTP; se manca anche quello, nessuna email",
+    schema: testo,
+  },
+
+  // ── Pagamenti ───────────────────────────────────────────────────────────
+  { nome: "STRIPE_SECRET_KEY", classe: "funzione", area: "pagamenti", senza: "nessuno può abbonarsi: il checkout non parte", schema: testo },
+  { nome: "STRIPE_PRICE_ID", classe: "funzione", area: "pagamenti", senza: "il checkout parte e non sa cosa far pagare", schema: testo },
+  {
+    nome: "STRIPE_WEBHOOK_SECRET",
+    classe: "funzione",
+    area: "pagamenti",
+    senza: "i pagamenti riescono e l'account NON diventa Pro: il difetto peggiore della lista, perché il soldo entra e il servizio no",
+    schema: testo,
+  },
+  {
+    nome: "BETA_OPEN_ACCESS",
+    classe: "funzione",
+    area: "pagamenti",
+    senza: "vale `true`: durante la beta il Pro è di tutti. Metterla a `false` chiude la beta",
+    schema: z.enum(["true", "false"]),
+  },
+
+  // ── AI e immagini di repertorio ─────────────────────────────────────────
+  { nome: "REPLICATE_API_TOKEN", classe: "funzione", area: "AI", senza: "generazione immagini e rimozione sfondo con i modelli a pagamento", schema: testo },
+  { nome: "OPENROUTER_API_KEY", classe: "funzione", area: "AI", senza: "i testi scritti dall'assistente", schema: testo },
+  { nome: "HUGGINGFACE_API_KEY", classe: "funzione", area: "AI", senza: "i modelli ospitati da Hugging Face", schema: testo },
+  { nome: "HF_TOKEN", classe: "funzione", area: "AI", senza: "lo scaricamento dei modelli con quota più alta", schema: testo },
+  { nome: "HF_INPAINT_URL", classe: "funzione", area: "AI", senza: "il riempimento generativo usa il ripiego locale", schema: url },
+  { nome: "NEXT_PUBLIC_UNSPLASH_ACCESS_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Unsplash", schema: testo },
+  { nome: "PEXELS_API_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Pexels", schema: testo },
+  { nome: "PIXABAY_API_KEY", classe: "funzione", area: "foto di repertorio", senza: "la ricerca foto perde Pixabay", schema: testo },
+
+  // ── Amministrazione ─────────────────────────────────────────────────────
+  {
+    nome: "ADMIN_SETUP_KEY",
+    classe: "funzione",
+    area: "pannello",
+    senza: "a database vuoto non c'è modo di creare il primo superuser: è la chiave di avvio",
+    schema: testo,
+  },
+  { nome: "SUPERUSER_EMAIL", classe: "funzione", area: "pannello", senza: "nessun account viene promosso automaticamente al primo accesso", schema: z.string().trim().email() },
+  { nome: "OWNER_EMAILS", classe: "funzione", area: "pannello", senza: "come sopra, per più di un indirizzo (separati da virgola)", schema: testo },
+
+  // ── App mobile (link universali) ────────────────────────────────────────
+  { nome: "APPLE_TEAM_ID", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app iOS", schema: testo },
+  { nome: "APPLE_BUNDLE_ID", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app iOS", schema: testo },
+  { nome: "ANDROID_PACKAGE", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app Android", schema: testo },
+  { nome: "ANDROID_SHA256", classe: "funzione", area: "app mobile", senza: "i link non si aprono nell'app Android", schema: testo },
+
+  // ── Misura ──────────────────────────────────────────────────────────────
+  { nome: "NEXT_PUBLIC_META_PIXEL_ID", classe: "funzione", area: "annunci", senza: "le campagne non sanno chi si è iscritto", schema: testo },
+
+  // ── Nomi storici ────────────────────────────────────────────────────────
+  // ⚠️ Sono i nomi di NextAuth v4. Il codice li legge ancora COME RIPIEGO in
+  // cinque punti. Non si aggiungono a un ambiente nuovo: stanno qui perché
+  // esistono, e perché toglierli va fatto sapendo dove.
+  {
+    nome: "UPLOADTHING_SECRET",
+    classe: "storica",
+    area: "caricamento file",
+    senza: "niente: e' il nome della v6 e dalla release 91 non viene piu' letto",
+    schema: testo,
+  },
+  {
+    nome: "UPLOADTHING_APP_ID",
+    classe: "storica",
+    area: "caricamento file",
+    senza: "niente: e' il nome della v6 e dalla release 91 non viene piu' letto",
+    schema: testo,
+  },
+  {
+    nome: "NEXTAUTH_SECRET",
+    classe: "storica",
+    area: "accesso",
+    senza: "niente, se c'è `AUTH_SECRET`. È il nome della v4",
+    schema: testo,
+  },
+  {
+    nome: "NEXTAUTH_URL",
+    classe: "storica",
+    area: "accesso",
+    senza: "niente, se c'è `AUTH_URL`. È il nome della v4",
+    schema: url,
+  },
+];
+
+export const NOMI_AMBIENTE: string[] = AMBIENTE.map((v) => v.nome);
+
+export interface EsitoVariabile {
+  nome: string;
+  area: string;
+  classe: ClasseVariabile;
+  stato: "ok" | "assente" | "non valida";
+  /** Perché è un problema. Mai il valore: questo esito si mostra. */
+  nota?: string;
+}
+
+/**
+ * ⚠️ PURA, E NON LANCIA MAI. Torna il quadro completo; decidere cosa farne è
+ * di chi chiama. È anche il motivo per cui si può provare senza un ambiente
+ * vero: si passa un oggetto, non si legge il mondo.
+ */
+export const validaAmbiente = (
+  env: Record<string, string | undefined> = process.env,
+): { ok: boolean; esiti: EsitoVariabile[] } => {
+  const esiti = AMBIENTE.map((voce): EsitoVariabile => {
+    const grezzo = env[voce.nome]?.trim();
+    if (!grezzo) {
+      return {
+        nome: voce.nome,
+        area: voce.area,
+        classe: voce.classe,
+        stato: "assente",
+        nota: voce.senza,
+      };
+    }
+    const esito = voce.schema.safeParse(grezzo);
+    if (!esito.success) {
+      return {
+        nome: voce.nome,
+        area: voce.area,
+        classe: voce.classe,
+        stato: "non valida",
+        // Il messaggio dello schema, MAI il valore: questo testo si mostra.
+        nota: esito.error.issues[0]?.message ?? "formato non valido",
+      };
+    }
+    return { nome: voce.nome, area: voce.area, classe: voce.classe, stato: "ok" };
+  });
+  // «ok» guarda solo le obbligatorie: una funzione spenta non è un guasto.
+  const ok = esiti.every((e) => e.classe !== "obbligatoria" || e.stato === "ok");
+  return { ok, esiti };
+};
+
+/**
+ * Il riassunto per il pannello: cosa è acceso, cosa è spento e perché.
+ * Non contiene nessun valore, quindi si può mostrare senza pensarci.
+ */
+export const statoAmbiente = (
+  env: Record<string, string | undefined> = process.env,
+): {
+  ok: boolean;
+  aree: { area: string; acceso: boolean; mancano: { nome: string; senza: string }[] }[];
+} => {
+  const { ok, esiti } = validaAmbiente(env);
+  const perArea = new Map<string, EsitoVariabile[]>();
+  for (const e of esiti) {
+    if (e.classe === "storica") continue; // un ripiego non è un'area da accendere
+    perArea.set(e.area, [...(perArea.get(e.area) ?? []), e]);
+  }
+  const aree = [...perArea.entries()].map(([area, voci]) => ({
+    area,
+    acceso: voci.every((v) => v.stato === "ok"),
+    mancano: voci
+      .filter((v) => v.stato !== "ok")
+      .map((v) => ({ nome: v.nome, senza: v.nota ?? "" })),
+  }));
+  return { ok, aree };
+};

@@ -241,12 +241,18 @@ This is the most complex setup. It has 5 parts:
 3. Set Homepage URL: `http://localhost:3000`
 4. Set Callback URL: `http://localhost:3000/api/auth/callback/github`
 5. Copy Client ID and generate Client Secret
-6. Add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to `.env`
+6. Add `AUTH_GITHUB_ID` and `AUTH_GITHUB_SECRET` to `.env`
 7. Test "Sign in with GitHub"
 
 **Important:** Callback URL must be exact (no trailing slash). Client Secret is only shown once - copy it immediately. Same email cannot be used across multiple OAuth providers (by design in Auth.js).
 
-**Environment variables set:** `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`
+**Environment variables set:** `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`
+
+> **Corrected 1 Aug 2026 (release 92).** These lines used to say
+> ~~`GITHUB_CLIENT_ID`~~ / ~~`GITHUB_CLIENT_SECRET`~~. The code has never read
+> those names — NextAuth v5 reads `AUTH_GITHUB_*`. Following the old
+> instructions set two variables that did nothing: the sign-in button simply
+> never appeared, with a perfectly green build and no error anywhere.
 
 ---
 
@@ -269,11 +275,14 @@ This is the most complex setup. It has 5 parts:
 1. Create OAuth Client ID (Web application type)
 2. Add redirect URI: `http://localhost:3000/api/auth/callback/google`
 3. Copy Client ID (ends in `.apps.googleusercontent.com`) and Client Secret
-4. Add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to `.env`
+4. Add `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` to `.env`
 
 **Important:** More complex than GitHub due to OAuth consent screen setup. Same email limitation applies across OAuth providers.
 
-**Environment variables set:** `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+**Environment variables set:** `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`
+
+> **Corrected 1 Aug 2026 (release 92):** same as GitHub above — the old names
+> were never read by anything.
 
 ---
 
@@ -351,10 +360,10 @@ Complete reference for all 13 environment variables:
 | `STRIPE_SECRET_KEY` | Stripe Dashboard | `sk_test_...` or `sk_live_...` |
 | `STRIPE_PRICE_ID` | Stripe Dashboard | `price_...` |
 | `STRIPE_WEBHOOK_SECRET` | Stripe CLI / Dashboard | `whsec_...` |
-| `GITHUB_CLIENT_ID` | GitHub Developer Settings | Alphanumeric string |
-| `GITHUB_CLIENT_SECRET` | GitHub Developer Settings | Alphanumeric string |
-| `GOOGLE_CLIENT_ID` | Google Cloud Console | `...apps.googleusercontent.com` |
-| `GOOGLE_CLIENT_SECRET` | Google Cloud Console | `GOCSPX-...` |
+| `AUTH_GITHUB_ID` | GitHub Developer Settings | Alphanumeric string |
+| `AUTH_GITHUB_SECRET` | GitHub Developer Settings | Alphanumeric string |
+| `AUTH_GOOGLE_ID` | Google Cloud Console | `...apps.googleusercontent.com` |
+| `AUTH_GOOGLE_SECRET` | Google Cloud Console | `GOCSPX-...` |
 
 **Common mistakes:** Trailing spaces, quotes around values, using same webhook secret for local and production.
 
@@ -413,7 +422,7 @@ openssl rand -base64 32
 ## Key Notes & Gotchas
 
 1. **Neon connection string:** Always remove `&channel_binding=require` from the URL
-2. **UploadThing needs 3 keys:** `SECRET`, `APP_ID`, and `TOKEN` - missing any one breaks uploads
+2. **UploadThing needs 1 key since v7:** `UPLOADTHING_TOKEN`. The v6 names are ignored
 3. **Replicate is paid:** Minimum $2 billing required, no free API tier
 4. **Stripe needs 3 terminals:** Dev server + Stripe CLI listener + main terminal
 5. **Webhook secrets differ:** Local (from CLI) vs Production (from Stripe Dashboard) are different

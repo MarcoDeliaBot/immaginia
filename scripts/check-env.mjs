@@ -1,0 +1,181 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// LE VARIABILI D'AMBIENTE DICONO TUTTE LA STESSA COSA (1/8, punto 4 dell'audit).
+//
+// ── IL DIFETTO ──
+// Non era «manca una variabile»: era che **codice, `.env.example` e
+// documentazione usavano nomi diversi per la stessa cosa**. Casi veri, tutti
+// trovati l'1/8:
+//   · la guida diceva `GITHUB_CLIENT_ID`, il codice legge `AUTH_GITHUB_ID`;
+//   · `docs/NOTE.md` pretendeva TRE chiavi UploadThing quando ne serve una,
+//     con scritto «Missing any one will cause upload failures»;
+//   · `.env.example` non nominava nessuna delle sei `STORAGE_*`.
+// Nessuno di questi rende la build rossa. Si scoprono in produzione, con una
+// funzione spenta e nessun errore da nessuna parte.
+//
+// ── COSA CONFRONTA ──
+// `src/lib/ambiente.ts` e' l'elenco unico. Qui si verifica che:
+//   1. ogni `process.env.X` letta dal prodotto sia dichiarata la';
+//   2. ogni voce dichiarata compaia in `.env.example`;
+//   3. `.env.example` non nomini variabili che non esistono;
+//   4. i documenti non promettano variabili che il codice non legge.
+//
+// ── ⚠️ PERCHE' IL PUNTO 1 NON BASTA DA SOLO ──
+// `AUTH_GOOGLE_SECRET` e `AUTH_GITHUB_SECRET` NON compaiono in nessun
+// `process.env.` nostro: le legge NextAuth per convenzione sul nome. Un
+// controllo che si limitasse a cercare `process.env.` le direbbe morte, e
+// qualcuno le toglierebbe spegnendo l'accesso in silenzio. Per questo il
+// confronto e' in UNA direzione sola (codice -> elenco), e l'elenco puo'
+// contenere di piu': cio' che dichiara in piu', lo dichiara con scritto CHI lo
+// legge.
+// ─────────────────────────────────────────────────────────────────────────────
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+
+const root = process.cwd();
+const read = (p) => readFileSync(resolve(root, p), "utf8");
+
+const fallite = [];
+let totale = 0;
+const check = (condizione, messaggio) => {
+  totale += 1;
+  console.log(condizione ? "  OK" : "  FAIL", messaggio);
+  if (!condizione) fallite.push(messaggio);
+};
+
+// ── L'elenco, letto dal sorgente senza compilarlo ──
+// Il file e' TypeScript e questo script e' Node puro: invece di trascinarsi
+// dietro un compilatore per leggere un elenco di stringhe, si estraggono i
+// `nome:` con una regex. Se un giorno il formato cambia, il primo controllo
+// qui sotto se ne accorge subito invece di leggere zero voci e dire OK.
+const sorgente = read("src/lib/ambiente.ts");
+const dichiarate = [...sorgente.matchAll(/nome:\s*"([A-Z0-9_]+)"/g)].map((m) => m[1]);
+check(
+  dichiarate.length >= 30,
+  `src/lib/ambiente.ts dichiara le variabili (${dichiarate.length} trovate)`,
+);
+
+// ── 1) Ogni variabile letta dal PRODOTTO e' dichiarata ──
+// Si guarda `src/` e basta: `scripts/` ed `e2e/` sono attrezzi, e le loro
+// variabili (CHROMIUM_PATH, E2E_*) non appartengono all'ambiente del prodotto.
+const NON_DEL_PRODOTTO = new Set([
+  // Le mette la piattaforma, non noi.
+  "NODE_ENV", "VERCEL", "VERCEL_GIT_COMMIT_SHA", "CI", "PORT", "TMP", "TEMP",
+  // Attrezzi di prova e di sviluppo.
+  "NEXT_PUBLIC_E2E", "BASE_URL", "E2E_BASE_URL", "E2E_SCREENSHOT",
+  "E2E_RETRIES", "E2E_TEST_TIMEOUT_MS", "CHROMIUM_PATH",
+  // Il bridge MCP gira sulla macchina di chi lo usa, non sul server.
+  "IMMAGINIA_API_TOKEN", "IMMAGINIA_URL",
+]);
+
+const file = [];
+const cammina = (dir) => {
+  for (const voce of readdirSync(dir)) {
+    const p = join(dir, voce);
+    if (statSync(p).isDirectory()) cammina(p);
+    else if (/\.(ts|tsx|mjs)$/.test(voce)) file.push(p);
+  }
+};
+cammina(resolve(root, "src"));
+
+const lette = new Set();
+for (const p of file) {
+  const testo = readFileSync(p, "utf8");
+  for (const m of testo.matchAll(/process\.env\.([A-Z0-9_]+)/g)) lette.add(m[1]);
+}
+const nonDichiarate = [...lette]
+  .filter((n) => !NON_DEL_PRODOTTO.has(n))
+  .filter((n) => !dichiarate.includes(n))
+  .sort();
+check(
+  nonDichiarate.length === 0,
+  `ogni variabile letta da src/ e' dichiarata (fuori: ${nonDichiarate.join(", ") || "nessuna"})`,
+);
+
+// ── 2) Ogni voce dichiarata compare in `.env.example` ──
+// E' il file che qualcuno copia per far partire il progetto: una variabile che
+// non c'e' e' una funzione che resta spenta senza che nessuno sappia perche'.
+const esempio = read(".env.example");
+const fuoriDaEsempio = dichiarate.filter((n) => !new RegExp(`^${n}=`, "m").test(esempio));
+check(
+  fuoriDaEsempio.length === 0,
+  `.env.example nomina ogni variabile dichiarata (mancano: ${fuoriDaEsempio.join(", ") || "nessuna"})`,
+);
+
+// ── 3) `.env.example` non inventa variabili ──
+// Il difetto speculare: una riga rimasta li' da una libreria che non usiamo
+// piu' fa configurare qualcosa che non serve, e fa credere che serva.
+const inEsempio = [...esempio.matchAll(/^([A-Z0-9_]+)=/gm)].map((m) => m[1]);
+const inventateEsempio = inEsempio.filter((n) => !dichiarate.includes(n) && !NON_DEL_PRODOTTO.has(n));
+check(
+  inventateEsempio.length === 0,
+  `.env.example non chiede variabili che non esistono (${inventateEsempio.join(", ") || "nessuna"})`,
+);
+
+// ── 4) I documenti non promettono variabili che il codice non legge ──
+// E' il caso `GITHUB_CLIENT_ID`: chi segue la guida configura una variabile che
+// nessuno leggera' mai, poi si chiede perche' l'accesso non funziona.
+//
+// ⚠️ Le menzioni BARRATE (`~~NOME~~`) non contano: servono a dire «questa non
+// vale piu'», che e' l'opposto di una promessa. Toglierle del tutto
+// riscriverebbe la storia e farebbe ricomparire la domanda ogni sei mesi.
+const DOCUMENTI = [
+  "docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md",
+  "docs/NOTE.md",
+  "docs/MCP.md",
+  "LANCIO.md",
+  "CLAUDE.md",
+];
+// ⚠️ NON SI CERCANO I PREFISSI GIUSTI, SI CERCA LA FORMA (1/8).
+// La prima versione elencava i prefissi che usiamo — AUTH_, STORAGE_, SMTP_… —
+// e non avrebbe mai visto `GITHUB_CLIENT_ID`, che e' PROPRIO il caso da cui
+// nasce questo controllo. Ovvio col senno di poi: un nome sbagliato ha quasi
+// sempre un prefisso diverso da quello giusto, altrimenti non sarebbe
+// sbagliato. L'ha scoperto la controprova, che con la prima versione restava
+// verde — cioe' il controllo passava per il motivo sbagliato.
+//
+// Quindi si riconosce la FORMA di una variabile d'ambiente (MAIUSCOLE con
+// almeno un underscore) e si elencano invece le parole che hanno quella forma
+// senza esserlo. L'elenco e' chiuso e corto apposta: allungarlo con leggerezza
+// e' il modo in cui questo controllo smetterebbe di servire.
+const PREFISSI = /\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\b/g;
+const NON_SONO_VARIABILI = new Set([
+  // SQL e forme che compaiono nelle spiegazioni.
+  "CREATE_TABLE", "IF_NOT_EXISTS", "ADD_COLUMN", "ORDER_BY", "GROUP_BY",
+  "DISTINCT_ON", "NOT_NULL", "PRIMARY_KEY", "ON_DELETE",
+  // Costanti nostre nominate nei documenti: non sono configurazione.
+  "MAX_UPLOAD_MB", "MAX_ASSET_BYTE", "MAX_ASSET_TOTALE_BYTE", "MAX_COMMENTO",
+  "FONT_AMMESSI", "CODA_CANONICA", "MIGRATED_TABLES", "AZIONI_MODERAZIONE",
+  "API_TOKEN_SCOPES", "GRUPPI_SUITE", "TUTTE_LE_SUITE", "NOMI_GRUPPI",
+  "TOKEN_PATTERN", "DEFAULT_API_URL", "NEXT_PUBLIC",
+  // Codici d'errore citati nelle spiegazioni, non configurazione.
+  "ERR_CONNECTION_REFUSED", "ERR_MODULE_NOT_FOUND",
+]);
+const promesseSbagliate = [];
+for (const doc of DOCUMENTI) {
+  let testo;
+  try {
+    testo = read(doc);
+  } catch {
+    continue; // un documento che non c'e' non promette niente
+  }
+  const senzaBarrate = testo.replace(/~~[\s\S]*?~~/g, " ");
+  for (const m of senzaBarrate.matchAll(PREFISSI)) {
+    const nome = m[0];
+    if (dichiarate.includes(nome) || NON_DEL_PRODOTTO.has(nome)) continue;
+    if (NON_SONO_VARIABILI.has(nome)) continue;
+    promesseSbagliate.push(`${doc}: ${nome}`);
+  }
+}
+const uniche = [...new Set(promesseSbagliate)].sort();
+check(
+  uniche.length === 0,
+  `i documenti non promettono variabili inesistenti (${uniche.join(" · ") || "nessuna"})`,
+);
+
+console.log(
+  `\n${fallite.length ? "✗" : "✓"} variabili d'ambiente: ${totale - fallite.length}/${totale}`,
+);
+if (fallite.length) {
+  console.error(fallite.map((f) => `- ${f}`).join("\n"));
+  process.exit(1);
+}
