@@ -9,12 +9,10 @@
 // Il modello è Whisper tiny via transformers.js, lo stesso runtime già usato da
 // rimuovi-sfondo e OCR: libreria nel nostro bundle, WASM self-hostato.
 //
-// Dal 26/7 anche i **pesi sono self-hostati**: `scripts/fetch-models.mjs` li
-// scarica a build-time in `public/models/Xenova/whisper-tiny/` e il browser li
-// prende dal nostro dominio. Alla prima trascrizione non si aspetta un dominio
-// terzo che l'utente non ha scelto, e non gli si comunica il suo indirizzo IP.
-// Se il download di build fallisse, transformers.js ripiega sull'hub: la
-// funzione resta viva, solo meno self-hostata.
+// Dal 1/8 i pesi non entrano più nel build. Alla prima trascrizione arrivano
+// da una revisione CDN immutabile, sono verificati byte per byte con SHA-256 e
+// poi restano nella cache del browser. Un download incompleto o un'impronta
+// diversa falliscono in chiaro: non esiste più un artefatto verde ma diverso.
 //
 // Onestà sui limiti, scritta qui perché non venga dimenticata nell'interfaccia:
 // · «tiny» è il modello piccolo — capisce bene un parlato pulito, fatica con
@@ -24,6 +22,7 @@
 
 import { transformers } from "@/lib/transformers-runtime";
 import type { SpeechChunk } from "@/lib/subtitles-transcribe";
+import { ensureVerifiedModel, VERIFIED_MODELS } from "@/lib/verified-models";
 
 /** Modello multilingua piccolo: il compromesso giusto per il browser. */
 export const SPEECH_MODEL = "Xenova/whisper-tiny";
@@ -37,8 +36,9 @@ let pipelinePromise: Promise<unknown> | null = null;
 
 const getPipeline = async (onProgress?: Progress) => {
   if (!pipelinePromise) {
-    pipelinePromise = transformers().then((library) =>
-      library.pipeline("automatic-speech-recognition", SPEECH_MODEL, {
+    pipelinePromise = transformers().then(async (library) => {
+      await ensureVerifiedModel(SPEECH_MODEL, library.env.cacheKey);
+      return library.pipeline("automatic-speech-recognition", SPEECH_MODEL, {
         // Il tipo di transformers.js è un'unione di eventi diversi: solo
         // quello di download porta `progress`. Si legge se c'è, senza
         // pretendere una forma sola.
@@ -48,8 +48,9 @@ const getPipeline = async (onProgress?: Progress) => {
             onProgress?.({ stage: "download", ratio: ratio / 100 });
           }
         },
-      }),
-    );
+        revision: VERIFIED_MODELS[SPEECH_MODEL].revision,
+      });
+    });
     // Un errore non deve lasciare la promessa avvelenata per sempre: al
     // tentativo successivo si riparte, invece di fallire per l'eternità.
     pipelinePromise.catch(() => {

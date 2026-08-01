@@ -11,25 +11,29 @@
 //
 // La LIBRERIA è self-hostata nel bundle (vedi transformers-runtime.ts): il
 // vecchio import dal CDN jsdelivr falliva sul live ("Couldn't split the image",
-// Marco 21/7). Il peso ONNX (~98.5MB fp16) è troppo grande per il repo: lo scarica
-// lo script di build scripts/fetch-models.mjs dentro public/models
-// (servito dal nostro dominio); se manca, transformers.js ripiega sull'hub HF
-// (allowRemoteModels) e resta in cache nel browser dopo il primo uso.
+// Marco 21/7). Il peso ONNX (~98.5MB fp16) non entra nel build: alla prima
+// rimozione arriva da una revisione CDN immutabile, viene verificato SHA-256 e
+// soltanto allora entra nella cache del browser. Download o impronta errati
+// fermano la funzione con l'errore vero, senza ripieghi silenziosi.
 
 import { transformers, rawImageFromElement } from "@/lib/transformers-runtime";
+import { ensureVerifiedModel, VERIFIED_MODELS } from "@/lib/verified-models";
 
 const MODEL_ID = "studioludens/birefnet-lite-512";
 
 let cached: Promise<{ model: any; processor: any }> | null = null;
 async function getModel() {
   const { AutoModel, AutoProcessor } = await transformers();
+  const revision = VERIFIED_MODELS[MODEL_ID].revision;
+  await ensureVerifiedModel(MODEL_ID, "transformers-cache");
   // fp16: peso e memoria inferiori all'fp32 a parità di architettura. Gira sul
   // runtime WASM che serviamo da /ort/. dtype esplicito = nessuna sorpresa.
   const model = await AutoModel.from_pretrained(MODEL_ID, {
     device: "wasm",
     dtype: "fp16",
+    revision,
   } as any);
-  const processor = await AutoProcessor.from_pretrained(MODEL_ID, {});
+  const processor = await AutoProcessor.from_pretrained(MODEL_ID, { revision });
   return { model, processor };
 }
 

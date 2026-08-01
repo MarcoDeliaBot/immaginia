@@ -10,6 +10,24 @@
 
 ---
 
+## 1 agosto 2026 — Modelli AI fuori dalla build
+
+BiRefNet e Whisper non vengono più scaricati da `npm run build` né copiati
+nel deploy. Il browser li prende solo al primo uso da URL Hugging Face CDN
+bloccati a commit immutabili, verifica dimensione e SHA-256, quindi li mette
+nella Cache API usata da Transformers.js. Se rete, dimensione o impronta non
+corrispondono, la funzione fallisce in chiaro e non usa un artefatto diverso.
+
+Misura Vercel, entrambe le corse senza cache per il cambio Node: fase da
+`npm run build` a `Build Completed` **190,3 s → 162,8 s** (-27,5 s). Cache
+caricata **664,33 MB → 664,21 MB**: praticamente invariata, perché Vercel
+salva `node_modules` e `.next/cache`, non i file generati in `public`. Il dato
+da 862 MB dell'audit apparteneva alla vecchia chiave Node 24 e non è quindi un
+prima confrontabile. Dal deploy spariscono invece **142.235.304 byte** di
+artefatti modello/configurazione.
+
+---
+
 ## 1 agosto 2026 — Node 22 uguale in CI e produzione
 
 `package.json`, entrambi i job di `.github/workflows/quality.yml` e il progetto

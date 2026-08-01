@@ -388,28 +388,23 @@ if (anyArray.length) {
   report.push("PASS · SQL grezzo: nessun `= ANY(${array})`, che Drizzle rompe");
 }
 
-// ── Modelli AI self-hostati (26/7) ──
-// I **pesi** non sono nel repository (decine di MB, scaricati a build-time),
-// ma i file di configurazione sì, e sono piccoli. Se qualcuno li cancellasse
-// «perché tanto ci sono i pesi», transformers.js tornerebbe silenziosamente
-// all'hub di Hugging Face: la funzione continuerebbe a funzionare e nessuno se
-// ne accorgerebbe, mentre l'IP di ogni utente ricomincerebbe a uscire.
-const modelConfigs = [
-  "public/models/Xenova/whisper-tiny/config.json",
-  "public/models/Xenova/whisper-tiny/preprocessor_config.json",
-  "public/models/Xenova/whisper-tiny/tokenizer.json",
-  "public/models/Xenova/whisper-tiny/generation_config.json",
-];
-const missingConfigs = modelConfigs.filter(
-  (relative) => !existsSync(path.join(root, relative)),
+// ── Modelli AI fuori dal build, versionati e verificati (1/8) ──
+const packageJson = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8"));
+const verifiedModels = readFileSync(
+  path.join(root, "src/lib/verified-models.ts"),
+  "utf8",
 );
-if (missingConfigs.length) {
-  failures.push("configurazioni dei modelli self-hostati");
-  report.push(
-    `FAIL · modelli self-hostati: mancano ${missingConfigs.join(", ")}`,
-  );
+const modelGateOk =
+  packageJson.scripts.build === "next build" &&
+  !existsSync(path.join(root, "scripts/fetch-models.mjs")) &&
+  /revision:\s*"[0-9a-f]{40}"/u.test(verifiedModels) &&
+  (verifiedModels.match(/sha256:\s*"[0-9a-f]{64}"/gu) ?? []).length === 10 &&
+  verifiedModels.includes('crypto.subtle.digest("SHA-256"');
+if (!modelGateOk) {
+  failures.push("modelli AI versionati fuori dal build");
+  report.push("FAIL · modelli AI: build, revisioni o impronte non rispettano il contratto");
 } else {
-  report.push("PASS · modelli self-hostati: configurazioni presenti nel repo");
+  report.push("PASS · modelli AI: fuori dal build, revisioni immutabili e SHA-256 obbligatoria");
 }
 
 const projectsApi = readFileSync(

@@ -6,7 +6,7 @@ import { BASE_URL } from "./e2e-base.mjs";
 // 1) /ort/ serve davvero il runtime WASM (dimenticarlo = motore muto).
 // 2) Percorso d'errore ONESTO e rapido quando il modello non è disponibile.
 // 3) La sorgente già decodificata supera il vecchio errore createImageBitmap.
-// 4) Inferenza REALE con modello locale.
+// 4) Inferenza REALE con modello CDN versionato e verificato.
 
 const failures = [];
 let total = 0;
@@ -38,12 +38,11 @@ const newEditorPage = async ({ blockHub }) => {
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
   if (blockHub) {
-    // modello irraggiungibile, DETERMINISTICO ovunque (sandbox e CI):
-    // si blocca sia l'hub sia la copia SELF-HOSTED in /models
+    // Modello irraggiungibile, deterministico ovunque: la funzione deve
+    // mostrare il guasto del CDN senza nasconderlo dietro un fallback.
     await pg.route("https://huggingface.co/**", (r) => r.abort());
     await pg.route("https://*.huggingface.co/**", (r) => r.abort());
     await pg.route("https://cas-bridge.xethub.hf.co/**", (r) => r.abort());
-    await pg.route("**/models/studioludens/**", (r) => r.abort());
   }
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
@@ -179,12 +178,11 @@ const addImage = (pg) =>
 // ── 4) Inferenza REALE (best-effort: gira dove l'hub è raggiungibile, es. CI) ──
 {
   const { ctx, pg } = await newEditorPage({ blockHub: false });
-  // il modello ora è SELF-HOSTED in /public/models:
-  // l'inferenza reale gira OVUNQUE, sandbox compresa — niente più skip
+  // La revisione è immutabile: il test non interroga mai `main`.
   const modelOk = await pg.evaluate(async () => {
     try {
       const res = await fetch(
-        "/models/studioludens/birefnet-lite-512/onnx/model_fp16.onnx",
+        "https://huggingface.co/studioludens/birefnet-lite-512/resolve/4a3c40c36c94093cc1e724d9ea428b8fa4b57dc7/onnx/model_fp16.onnx",
         { method: "HEAD", signal: AbortSignal.timeout(8000) },
       );
       return res.ok;
@@ -192,11 +190,11 @@ const addImage = (pg) =>
       return false;
     }
   });
-  check(modelOk, "il modello BiRefNet 512 self-hostato è servito da /models");
+  check(modelOk, "la revisione CDN immutabile di BiRefNet 512 è raggiungibile");
   if (!modelOk) {
-    console.log("  · SKIP inferenza reale: modello locale mancante");
+    console.log("  · SKIP inferenza reale: revisione CDN non raggiungibile");
   } else {
-    // livello MOTORE: lib bundlata + WASM da /ort + modello locale +
+    // livello MOTORE: lib bundlata + WASM da /ort + modello verificato +
     // inferenza + composizione RGBA → deve tornare un PNG.
     const r = await pg.evaluate(async () => {
       const v = document.createElement("canvas");
@@ -240,7 +238,7 @@ const addImage = (pg) =>
     console.log(
       `  · cutout: ok=${r.ok} len=${r.len} copertura=${(r.alphaRatio * 100).toFixed(1)}%`,
     );
-    check(r.ok, "INFERENZA REALE: l'intera filiera (lib+wasm+modello locale) produce il PNG");
+    check(r.ok, "INFERENZA REALE: l'intera filiera (lib+wasm+modello verificato) produce il PNG");
     check(r.len >= 100 && r.alphaRatio >= 0, "INFERENZA REALE: il PNG è valido e leggibile");
   }
   await ctx.close();
@@ -252,4 +250,4 @@ if (failures.length) {
   console.error(`Errori: ${failures.join("; ")}`);
   process.exit(1);
 }
-console.log(`Motore AI self-hosted: ${total - failures.length}/${total} verifiche superate`);
+console.log(`Motore AI verificato: ${total - failures.length}/${total} verifiche superate`);

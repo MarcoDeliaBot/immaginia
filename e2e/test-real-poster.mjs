@@ -256,16 +256,14 @@ await pg.evaluate(() => {
   await pg2.route("**/api/admin/me**", (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: "user" }) }),
   );
-  // hub bloccato: DEVE bastare la copia self-hostata in /models
-  await pg2.route("https://huggingface.co/**", (r) => r.abort());
-  await pg2.route("https://*.huggingface.co/**", (r) => r.abort());
+  // Il modello arriva dal CDN soltanto al primo uso e resta nella cache del browser.
   await pg2.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg2.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
 
   const modelOk = await pg2.evaluate(async () => {
     try {
       const r = await fetch(
-        "/models/studioludens/birefnet-lite-512/onnx/model_fp16.onnx",
+        "https://huggingface.co/studioludens/birefnet-lite-512/resolve/4a3c40c36c94093cc1e724d9ea428b8fa4b57dc7/onnx/model_fp16.onnx",
         { method: "HEAD" },
       );
       return r.ok;
@@ -273,7 +271,7 @@ await pg.evaluate(() => {
       return false;
     }
   });
-  check(modelOk, "BiRefNet 512 self-hostato servito da /models");
+  check(modelOk, "BiRefNet 512 versionato raggiungibile dal CDN");
 
   // stesso poster replica (rigenerato in questo contesto)
   await pg2.evaluate(async () => {
