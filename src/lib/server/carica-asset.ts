@@ -22,6 +22,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { UTApi } from "uploadthing/server";
+import sharp from "sharp";
 
 export interface AssetDaCaricare {
   id: string;
@@ -33,6 +34,8 @@ export interface AssetDaCaricare {
 export interface AssetCaricato {
   id: string;
   url: string;
+  larghezza?: number;
+  altezza?: number;
 }
 
 /** Istanza pigra: crearla all'import farebbe fallire il build senza la chiave. */
@@ -250,6 +253,21 @@ export const caricaAssetProgetto = async (
     throw new ErroreUpload(causa, dettaglio);
   }
 
+  // Fabric deve conoscere la misura intrinseca: `width`/`height` descrivono
+  // il bitmap, mentre la misura voluta sul foglio va in `scaleX`/`scaleY`.
+  // Senza questi metadati il riquadro era grande ma il bitmap restava 256×256
+  // nell'angolo in alto a sinistra.
+  const misure = await Promise.all(
+    file.map(async (f) => {
+      try {
+        const meta = await sharp(f.byte).metadata();
+        return { larghezza: meta.width, altezza: meta.height };
+      } catch {
+        return {};
+      }
+    }),
+  );
+
   const caricati: AssetCaricato[] = [];
   (Array.isArray(esiti) ? esiti : [esiti]).forEach((esito, i) => {
     // `ufsUrl` e' l'indirizzo della v7 (`<app>.ufs.sh`); `url` e' deprecato e
@@ -262,7 +280,7 @@ export const caricaAssetProgetto = async (
         `asset «${file[i].id}»: ${esito.error ? dettaglio : "il servizio non ha restituito un indirizzo"}`,
       );
     }
-    caricati.push({ id: file[i].id, url: indirizzo });
+    caricati.push({ id: file[i].id, url: indirizzo, ...misure[i] });
   });
   return caricati;
 };

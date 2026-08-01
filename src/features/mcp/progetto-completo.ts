@@ -323,6 +323,9 @@ export type LivelloSpec = z.infer<typeof livelloSchema>;
 export interface AssetRisolto {
   id: string;
   url: string;
+  /** Misura intrinseca del bitmap, necessaria per calcolare la scala Fabric. */
+  larghezza?: number;
+  altezza?: number;
 }
 
 /** Un oggetto Fabric, nella forma che l'editor sa rileggere. */
@@ -436,13 +439,19 @@ const puntiStella = (w: number, h: number) => {
 
 const compilaImmagine = (
   l: z.infer<typeof livelloImmagine>,
-  url: string,
+  asset: Omit<AssetRisolto, "id">,
 ): OggettoFabric => ({
   type: "image",
   ...base(l),
-  src: url,
-  width: l.larghezza,
-  height: l.altezza,
+  src: asset.url,
+  width: asset.larghezza ?? l.larghezza,
+  height: asset.altezza ?? l.altezza,
+  ...(asset.larghezza && asset.altezza
+    ? {
+        scaleX: l.larghezza / asset.larghezza,
+        scaleY: l.altezza / asset.altezza,
+      }
+    : {}),
   // `crossOrigin` serve o l'esportazione «sporca» il canvas e il PNG non esce.
   crossOrigin: "anonymous",
   ...(l.descrizione ? { altText: l.descrizione } : {}),
@@ -995,7 +1004,7 @@ export const compilaProgetto = (
   // modulo deve restare misurabile senza. Le prove passano una funzione finta.
   risolviIcona: (nome: string) => IconaRisolta | null = () => null,
 ): EsitoCompilazione => {
-  const perId = new Map(asset.map((a) => [a.id, a.url]));
+  const perId = new Map(asset.map((a) => [a.id, a]));
   const saltati: { indice: number; pagina?: number; motivo: string }[] = [];
 
   // Una pagina sola (`livelli`) o piu' (`pagine`): lo schema garantisce che ne
@@ -1097,8 +1106,8 @@ export const compilaProgetto = (
     // Immagine: serve un indirizzo vero. Un livello che punta a un asset che
     // non è stato mandato NON diventa un rettangolo grigio: si salta e si
     // DICE. Un segnaposto silenzioso è una grafica sbagliata che sembra giusta.
-    const url = l.asset ? perId.get(l.asset) : l.url;
-    if (!url) {
+    const risolto = l.asset ? perId.get(l.asset) : l.url ? { url: l.url } : undefined;
+    if (!risolto) {
       saltati.push({
         indice,
         ...(fogli.length > 1 ? { pagina: numeroPagina } : {}),
@@ -1108,7 +1117,7 @@ export const compilaProgetto = (
       });
       return;
     }
-    oggetti.push(compilaImmagine(l, url));
+    oggetti.push(compilaImmagine(l, risolto));
   });
     return oggetti;
   };
