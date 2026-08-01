@@ -7,7 +7,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.01-89";
+const ROADMAP_VERSION = "2026.08.01-90";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -49,6 +49,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.01-90 — la 89 era uscita senza mordere: la struttura c'era,
+  // l'informazione no. Trovato riproducendo l'errore vero, non rileggendo.
+  "La spiegazione degli errori di caricamento adesso arriva davvero: la correzione di poche ore prima cercava il motivo nel posto sbagliato e continuava a mostrare un messaggio tecnico senza senso",
   // Release 2026.08.01-89 — trovata da Marco usando l'MCP per davvero: la
   // funzione era «verde», ma nessuno l'aveva mai vista fallire da fuori.
   "Quando crei un progetto con delle immagini tramite l'assistente AI e il caricamento non riesce, adesso ti diciamo perché invece di un generico «non riuscito» — e se un'immagine non sale, il progetto non viene creato a metà",

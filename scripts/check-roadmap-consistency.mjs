@@ -2765,11 +2765,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; un caricamento che falliva senza spiegare") &&
-    stato.includes("Consegna precedente &mdash; MUSA V2 calibrata") &&
+  stato.includes("Ultima consegna &mdash; una correzione che non correggeva") &&
+    stato.includes("Consegna precedente &mdash; un caricamento che falliva senza spiegare") &&
     stato.includes("Consegna 86 &mdash; un account limitato adesso sa di esserlo") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 89 in cima, e sotto la 88, la 86 e la 85",
+  "docs/STATO.html ha le schede della release 90 in cima, e sotto la 89, la 86 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -2886,6 +2886,33 @@ check(
     continua.includes("2026.08.01-89") &&
     publicPage.includes("adesso ti diciamo perché"),
   "la release 89 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 90 (1/8) — una correzione che non correggeva ───────────────────
+// ⚠️ LA 89 E' USCITA SENZA MORDERE. Cercava il corpo della risposta seguendo
+// `cause` PER NOME; l'SDK gira dentro Effect e il corpo sta dietro una chiave
+// SYMBOL — `Object.keys` non le vede. La ricerca tornava vuota in silenzio e il
+// dettaglio ripiegava sul messaggio di prima. Scoperto riproducendo l'errore
+// vero, non rileggendo: una diagnosi provata solo su un errore inventato da noi
+// non e' una diagnosi.
+check(
+  caricaAsset.includes("getOwnPropertySymbols"),
+  "la ricerca del corpo cammina anche sui Symbol, che e' dove l'SDK lo mette",
+);
+check(
+  read("tests/carica-asset.test.ts").includes('Symbol.for("effect/Runtime/FiberFailure/Cause")'),
+  "una prova ricostruisce la forma MISURATA dell'errore, non una inventata",
+);
+check(
+  read("tests/carica-asset.test.ts").includes("circolari"),
+  "e una verifica che un oggetto circolare non mandi in stallo la diagnosi",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.01-90") &&
+    changelog.includes("2026.08.01-90") &&
+    continua.includes("2026.08.01-90") &&
+    publicPage.includes("arriva davvero"),
+  "la release 90 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ⚠️ IL `<title>` E L'ARCHIVIO PORTANO IL TITOLO VERO, NON SOLO IL NUMERO (1/8).

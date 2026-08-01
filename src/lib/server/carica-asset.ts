@@ -127,13 +127,44 @@ export const diagnosiConfigurazione = (
   return null;
 };
 
-/** Il corpo della risposta del provider, ovunque l'SDK l'abbia messo. */
-const frugaCorpo = (e: unknown, profondita = 0): unknown => {
-  if (!e || typeof e !== "object" || profondita > 3) return undefined;
-  const o = e as Record<string, unknown>;
-  if (o.json !== undefined) return o.json;
-  if (o.data !== undefined && profondita > 0) return o.data;
-  return frugaCorpo(o.cause, profondita + 1);
+/**
+ * Il corpo della risposta del provider, ovunque l'SDK l'abbia messo.
+ *
+ * ⚠️ SI CAMMINA ANCHE SUI SYMBOL, e non e' pedanteria: misurato l'1/8
+ * riproducendo l'errore vero con una chiave finta, il corpo sta in
+ *
+ *   e[Symbol.for("effect/Runtime/FiberFailure/Cause")].error.json
+ *
+ * La prima versione di questa funzione seguiva solo `cause` per nome e non
+ * trovava niente — la correzione e' uscita in produzione dicendo ancora
+ * «failed with status 400», cioe' esattamente il difetto che doveva chiudere.
+ * `Object.keys` non vede i Symbol: serve `getOwnPropertySymbols`.
+ */
+const frugaCorpo = (radice: unknown): unknown => {
+  const visti = new Set<unknown>();
+  const coda: { nodo: unknown; profondita: number }[] = [{ nodo: radice, profondita: 0 }];
+  while (coda.length) {
+    const { nodo, profondita } = coda.shift()!;
+    if (!nodo || typeof nodo !== "object" || profondita > 6 || visti.has(nodo)) continue;
+    visti.add(nodo);
+    const o = nodo as Record<PropertyKey, unknown>;
+    if (o.json !== undefined) return o.json;
+    for (const chiave of [
+      ...Object.getOwnPropertyNames(o),
+      ...Object.getOwnPropertySymbols(o),
+    ]) {
+      let valore: unknown;
+      try {
+        valore = o[chiave];
+      } catch {
+        continue; // un getter che esplode non deve far fallire la diagnosi
+      }
+      if (valore && typeof valore === "object") {
+        coda.push({ nodo: valore, profondita: profondita + 1 });
+      }
+    }
+  }
+  return undefined;
 };
 
 const testoDi = (corpo: unknown): string => {

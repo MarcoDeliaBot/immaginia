@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.08.01-89 · un caricamento che falliva senza spiegare</title>
+  <title>Immaginia · Stato 2026.08.01-90 · una correzione che non correggeva</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,20 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.01-89 · aggiornata 1 agosto 2026</p>
-    <h1>Un caricamento che falliva senza spiegare</h1>
+    <p class="meta">ROADMAP 2026.08.01-90 · aggiornata 1 agosto 2026</p>
+    <h1>Una correzione che non correggeva</h1>
     <p class="lead"><b>Voce 1 chiusa, e il risultato non &egrave; un numero nuovo: &egrave; sapere da cosa dipende il numero.</b> La calibrazione dei tetti di MUSA V2 adesso esiste, &egrave; <b>riproducibile</b> (<code>npm run musa:calibra</code>) e la sua conclusione &egrave; <b>non cambiare la costante di produzione</b>. Il tetto scelto a occhio il 24/7 &egrave; giusto se la cura del canvas dice poco del valore, e sbagliato di sette volte se dice parecchio &mdash; e quale delle due sia vera &egrave; <b>misurabile sui dati veri</b> e non &egrave; mai stata misurata. Strada facendo ho trovato quattro errori miei, tre nella simulazione e uno nel criterio del verdetto: il pi&ugrave; grosso &egrave; che <b>con un seme solo il vincitore cambia</b>.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; un caricamento che falliva senza spiegare</h2>
+  <h2>Ultima consegna &mdash; una correzione che non correggeva</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">90 &middot; LA 89 NON MORDEVA</span><h3>Struttura consegnata, informazione no</h3><p>La release precedente e&apos; andata in produzione e ha continuato a rispondere <code>failed with status 400</code>. Il campo <code>causa</code> era nuovo; il <b>dettaglio</b>, cioe&apos; l&apos;unica cosa che spiega, era identico a prima.</p></article>
+    <article class="card key"><span class="tag key">90 &middot; PERCHE&apos;</span><h3>Il corpo stava dietro un <i>Symbol</i></h3><p>Cercavo la risposta del servizio seguendo <code>cause</code> <b>per nome</b>. L&apos;SDK gira dentro Effect e l&apos;errore e&apos; un <code>FiberFailureImpl</code>: il corpo sta in <code>e[Symbol.for(&quot;effect/Runtime/FiberFailure/Cause&quot;)].error.json</code>. <b><code>Object.keys</code> non vede i Symbol</b>, quindi la ricerca tornava vuota <i>in silenzio</i> e il dettaglio ripiegava sul messaggio di prima.</p></article>
+    <article class="card key"><span class="tag key">90 &middot; COME L&apos;HO TROVATO</span><h3>Riproducendo l&apos;errore vero, non rileggendo il codice</h3><p>Chiave finta mia, chiamata vera all&apos;SDK, e una camminata sull&apos;oggetto lanciato per stampare dove fosse <code>json</code>. Sei righe di output hanno dato la risposta che il ragionamento non dava. <b>La lezione ha gia&apos; un nome qui</b>: <i>una funzione senza prova in browser non e&apos; consegnata</i> (27/7). Stessa cosa in un&apos;altra stanza &mdash; una diagnosi provata solo su un errore <b>inventato da me</b> non e&apos; una diagnosi: le prove sintetiche erano <b>18 su 18 verdi</b> e descrivevano un oggetto che non esiste.</p></article>
+    <article class="card ok"><span class="tag ok">90 &middot; ADESSO</span><h3>Verificata contro l&apos;errore vero</h3><p>Ricerca in ampiezza su nomi <b>e</b> Symbol, con protezione dai cicli e dai getter che esplodono. Sull&apos;errore reale torna <code>causa: credenziale</code> e <i>&#171;il servizio risponde: Invalid API key&#187;</i>. Fra le prove c&apos;e&apos; la forma <b>misurata</b>, Symbol compreso, e un oggetto circolare &mdash; una diagnosi che va in stallo e&apos; peggio di una che non diagnostica.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; un caricamento che falliva senza spiegare</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">89 &middot; TROVATA USANDOLA</span><h3>Era &#171;verde&#187;, e nessuno l&apos;aveva vista fallire da fuori</h3><p>Marco ha usato l&apos;MCP per davvero da Codex e ha ricevuto <code>Immaginia API error: upload-fallito</code>. Punto. Nessun modo di sapere se riprovare, cambiare file, o fermarsi e chiamare una persona. La funzione era stata provata e dichiarata a posto: <b>quello che non era mai stato provato e&apos; il suo fallimento</b>.</p></article>
     <article class="card warn"><span class="tag warn">89 &middot; IL PONTE BUTTAVA VIA META&apos; FRASE</span><h3>Il server lo diceva gi&agrave;</h3><p>La rotta rispondeva <code>{error, dettaglio}</code>; il bridge MCP leggeva <b>solo <code>error</code></b>. Non era il server a tacere: era il traduttore a scartare la parte utile. Adesso passa <code>causa</code> e <code>dettaglio</code>.</p></article>
@@ -554,7 +562,7 @@
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
-    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.01-89</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
+    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.01-90</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
     <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>13 suite su 13 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, <b>grafici MCP</b>, smoke, azioni sulle schede, Brand Kit, analytics e <b>audit SEO</b>. Erano dodici fino alla rel. 85: <code>test:mcp-grafici</code> &egrave; entrata nel gruppo <code>editor</code> e il conteggio non era stato aggiornato.</p></article>
     <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, 15 con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>416.627 B</b> raw su un tetto di 420.000, e <b>143.435 B</b> gzip su 150.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria.</p></article>

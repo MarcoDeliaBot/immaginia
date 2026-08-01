@@ -113,6 +113,29 @@ describe("la causa si distingue, o non serve a niente", () => {
     assert.equal(descriviErroreUpload(fuori).causa, "tipo");
   });
 
+  it("⚠️ legge il corpo anche dietro una chiave SYMBOL, che e' dove sta davvero", () => {
+    // Misurato l'1/8 riproducendo l'errore vero: l'SDK gira dentro Effect, e il
+    // corpo finisce in e[Symbol.for("effect/Runtime/FiberFailure/Cause")].error.json.
+    // La prima versione seguiva solo `cause` per nome, non trovava niente, ed e'
+    // uscita in produzione dicendo ancora «failed with status 400» — cioe' il
+    // difetto che doveva chiudere. `Object.keys` non vede i Symbol.
+    const interno = { message: "Request failed", json: { error: "Invalid API key" } };
+    const causa = { error: interno };
+    const fiber = Object.assign(new Error("Request to ... failed with status 401"), {
+      [Symbol.for("effect/Runtime/FiberFailure/Cause")]: causa,
+    });
+    const d = descriviErroreUpload(fiber);
+    assert.equal(d.causa, "credenziale");
+    assert.match(d.dettaglio, /Invalid API key/);
+  });
+
+  it("un oggetto con riferimenti circolari non manda in stallo la diagnosi", () => {
+    const a: Record<string, unknown> = { nome: "a" };
+    a.se_stesso = a;
+    const e = Object.assign(new Error("failed with status 400"), { cause: a });
+    assert.equal(descriviErroreUpload(e).causa, "provider");
+  });
+
   it("un ErroreUpload gia' classificato non viene riclassificato", () => {
     const d = descriviErroreUpload(new ErroreUpload("configurazione", "manca la chiave"));
     assert.equal(d.causa, "configurazione");

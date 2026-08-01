@@ -118,6 +118,39 @@ e stavolta l'ho scoperto dal rosso invece che dopo.)*
 
 ---
 
+## 1 agosto 2026 — RELEASE 2026.08.01-90: una correzione che non correggeva
+
+**La 89 è andata in produzione e ha continuato a dire la stessa cosa.** `causa`
+era nuova, il `dettaglio` no: ancora «failed with status 400». Avevo consegnato
+la struttura e non l'informazione.
+
+### Perché non mordeva
+
+Cercavo il corpo della risposta seguendo `cause` **per nome**. L'SDK gira dentro
+Effect e l'errore è un `FiberFailureImpl`: il corpo sta in
+`e[Symbol.for("effect/Runtime/FiberFailure/Cause")].error.json`, cioè dietro una
+chiave **Symbol**. `Object.keys` non le vede. La ricerca tornava `undefined` in
+silenzio e il dettaglio ripiegava sul messaggio di prima.
+
+### Come l'ho scoperto
+
+Non rileggendo il codice: **riproducendo l'errore vero** con una chiave finta
+mia, e camminando sull'oggetto lanciato per stampare dove stesse `json`.
+
+⚠️ **La lezione ha già un nome qui**: *una funzione senza prova in browser non è
+consegnata* (27/7). Stessa cosa in un'altra stanza — **una diagnosi provata solo
+su un errore inventato da me non è una diagnosi.** Le prove sintetiche erano
+18/18 verdi e descrivevano un oggetto che non esiste.
+
+### Adesso
+
+Ricerca in ampiezza su nomi **e** Symbol, con protezione da cicli e da getter
+che esplodono. Verificata contro l'errore vero dell'SDK: torna
+`causa: "credenziale"` e `«il servizio risponde: Invalid API key»`. Fra le prove
+c'è la forma **misurata** (Symbol compreso) e un oggetto circolare.
+
+---
+
 ## 1 agosto 2026 — RELEASE 2026.08.01-89: un caricamento che falliva senza spiegare
 
 **Trovato da Marco usando davvero l'MCP da Codex**, ed è la parte che conta: la

@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.01-90",
+    date: "2026-08-01",
+    title: "La spiegazione dell'errore adesso arriva davvero",
+    changes: [
+      {
+        kind: "corretto",
+        text: "La correzione di poche ore fa non arrivava fino in fondo: il motivo per cui un caricamento non riesce veniva cercato nel posto sbagliato, e continuava a comparire un messaggio tecnico senza spiegazione. Adesso la causa vera arriva fino a te.",
+      },
+    ],
+  },
+  {
     version: "2026.08.01-89",
     date: "2026-08-01",
     title: "Quando un caricamento non riesce, adesso ti diciamo perche'",
