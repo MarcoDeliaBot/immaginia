@@ -2,6 +2,9 @@
   "name": "the-canvas",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "bin": {
     "immaginia-mcp": "scripts/immaginia-mcp.mjs"
   },

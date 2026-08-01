@@ -10,6 +10,15 @@
 
 ---
 
+## 1 agosto 2026 — Node 22 uguale in CI e produzione
+
+`package.json`, entrambi i job di `.github/workflows/quality.yml` e il progetto
+Vercel dichiarano ora la stessa major: Node 22. Prima la CI provava Node 20
+mentre Vercel costruiva con Node 24: un controllo verde su una major diversa
+non dimostrava che la build di produzione fosse sana.
+
+---
+
 ## 29 luglio 2026 — VOCE 2i: la misura prima del codice, e il pezzo che ne esce
 
 **La roadmap chiedeva di misurare il costo in byte prima di scegliere. Fatto, e
