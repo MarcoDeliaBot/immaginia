@@ -379,13 +379,16 @@ registra(server,
         ),
     }).strict(),
   },
-  safeTool(async (input) =>
-    toolResult(
+  safeTool(async (input) => {
+    const { brief, ...specifica } = input;
+    const haComposizione = Array.isArray(specifica.livelli) || Array.isArray(specifica.pagine);
+    return toolResult(
       await apiRequest("/projects/completo", {
         method: "POST",
-        body: JSON.stringify({ brief: input.brief }),
+        body: JSON.stringify(haComposizione ? specifica : { brief }),
       }),
-    )),
+    );
+  }),
 );
 
 // ── I TICKET: LEGGERE, E PREPARARE UNA BOZZA (31/7, voce 19) ────────────────

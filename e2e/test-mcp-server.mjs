@@ -255,6 +255,23 @@ try {
     "riporta i livelli saltati, cosi' l'assistente sa se e' rimasto un buco",
   );
 
+  await client.callTool({
+    name: "immaginia_create_complete_project",
+    arguments: {
+      brief: "gelateria a Milano",
+      nome: "Milano si scioglie",
+      larghezza: 1080,
+      altezza: 1350,
+      sfondo: "#fff7e8",
+      livelli: [{ tipo: "testo", testo: "Milano si scioglie", x: 100, y: 100, larghezza: 800, dimensione: 80 }],
+    },
+  });
+  const corpoComposto = requests.filter((r) => r.url === "/api/mcp/projects/completo").at(-1)?.body;
+  check(
+    corpoComposto?.nome === "Milano si scioglie" && corpoComposto?.livelli?.length === 1 && corpoComposto?.brief === undefined,
+    "quando l'assistente compone il layout, il ponte inoltra davvero livelli e misure",
+  );
+
 
   // ── I TICKET: si preparano, non si mandano (31/7, voce 19) ──
   // La cosa che conta non e' che lo strumento risponda: e' che NON esista un
