@@ -10,6 +10,66 @@
 
 ---
 
+## 2 agosto 2026 — QUATTRO VOCI DELLA CODA: diagrammi dal testo e tre hero
+
+Marco, dopo l'audit: «procedi fino al completamento con i punti da 1 a 5».
+Sono i primi cinque della lista «cosa posso fare da solo».
+
+**1 · Gli avvisi SEO diventano bloccanti dove le meta le scrive una persona.**
+Il difetto trovato dall'audit (`/immaginia-vs-canva`, 197 caratteri) era passato
+perché era un *avviso*. Adesso su una pagina scritta a mano è un errore. ⚠️ **Non
+su tutte**: le meta di una scheda modello o di un articolo si derivano dai dati,
+e bloccare quelle vorrebbe dire che un nome lungo battuto nel pannello ferma la
+consegna del sito. Il rapporto **dichiara la divisione** (26 bloccanti, 43 no):
+un cancello che copre meno di quanto sembra deve dirlo. Controprova **su dati
+veri**: puntato sulla produzione, che aveva ancora la descrizione vecchia, esce
+`EXIT=1`; prima usciva 0.
+
+**2 · Diagrammi dal testo (voce 5).** Il confine era «nodi e archi
+**verificabili**». `validaSchemaDiagramma` gira sul server prima di rispondere e
+nel browser prima di disegnare: due controlli, un solo posto dove le regole
+esistono. ⚠️ **Si scarta e si dice** (frecce verso il nulla, su sé stesse,
+ripetute); si **rifiuta** solo ciò che rende il risultato non interpretabile —
+e gli id ripetuti rifiutano, perché lì la freccia finirebbe sulla casella
+sbagliata **in silenzio**. La disposizione tocca solo le caselle nuove: quella
+disegnata a mano resta dov'è, e la prova lo misura.
+
+**3 · Hero: zone sicure, punto focale, leggibilità (voce 13).** ⚠️ **La prova
+che conta non guarda la bandiera**: esporta col foglio pulito, accende le guide,
+esporta di nuovo e pretende due immagini **identiche**. Un controllo su
+`showInExport === false` resterebbe verde il giorno in cui l'esportazione
+smettesse di leggerla. I ritagli sono scritti come **convenzioni, non garanzie**
+— un tema su misura fa come vuole, e dirlo è la stessa scelta della nota Shopify
+del 31/7.
+
+**4 · Hero: anteprima (14) ed esportazione SEO (16).** L'anteprima è una
+fotografia e non tocca il progetto; il ritaglio lo fa `background-size: cover`,
+cioè il browser, quindi il numero e ciò che si vede non possono divergere. I due
+campi SEO si **propongono** dai testi che stanno davvero nel disegno, e il
+controllo prende la **sequenza innaturale di parole chiave** — tre volte la
+stessa parola non capita scrivendo.
+
+**5 · Il tetto sul peso dell'editor si è fermato.** 422 707 su 420 000. ⚠️ **Prima
+di alzarlo, la misura**: i pannelli nuovi non c'entrano — cercati nei 23 chunk
+contati, zero occorrenze, sono `lazy()`. È tutto `en.ts`, +4 907 B per 62 chiavi.
+Alzato a 425 000, che lascia **2 293 B**: più stretto di prima. La pista per
+l'estrazione vera (il dizionario pesa 98 501 B all'apertura) è scritta nel gate,
+così chi arriva dopo trova una pista e non un mistero.
+
+**Un rosso vero, ed è la parte migliore.** La prova dell'hero sosteneva che un
+punto focale a `x=0` fosse fuori dalla zona sicura. Aveva torto **lei**: sul
+foglio del demo (1080×1350) la zona sicura di Shopify è larga quanto tutto il
+foglio e stringe solo in altezza. Corretta muovendo l'angolo, che è fuori per
+qualunque forma di foglio. Se l'avessi «aggiustata» nel codice avrei rotto una
+cosa giusta per far passare una prova sbagliata.
+
+**Verificato**: `tsc` pulito, lint 0, **54 unitarie nuove**, e in browser 13/13
+sui diagrammi e **19/19** sull'hero. Le quattro voci sono uscite da
+`CODA_CANONICA` ed entrate in `CHIUSE`: una riga per ciascuna, e le due code
+derivate hanno dovuto seguirla.
+
+---
+
 ## 2 agosto 2026 — AUDIT INTEGRALE: cinque incoerenze, e una era live
 
 Marco: «rileggi attentamente tutto, fai un'analisi approfondita, verifica che

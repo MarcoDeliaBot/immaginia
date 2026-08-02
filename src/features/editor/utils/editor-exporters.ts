@@ -29,6 +29,28 @@ export interface Exporters {
   saveWebp: (filename?: string) => boolean;
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;
   savePptx: (filename?: string) => Promise<void>;
+  /**
+   * L'immagine del foglio come `data:` URL, **senza scaricarla** (2/8).
+   *
+   * Nasce per la hero, che deve fare due cose che nessun `save*` copre: una
+   * fotografia da mostrare nell'anteprima responsive, e i byte da mettere
+   * dentro uno zip. Prima l'unico modo di ottenere quei pixel era scaricare un
+   * file, cioè far comparire un download all'utente per disegnargli un'anteprima.
+   *
+   * ⚠️ Passa dallo stesso `withExportObjectsHidden` dei salvataggi, e questo è
+   * il punto: guide, note e filigrane spariscono **per lo stesso meccanismo**,
+   * non per una seconda regola scritta accanto. Una guida della hero che
+   * comparisse nell'anteprima ma non nel PNG (o viceversa) sarebbe un'anteprima
+   * che mente.
+   *
+   * Torna `null` se il browser non sa produrre il formato chiesto — succede col
+   * WebP su qualche browser vecchio, e `toDataURL` in quel caso restituisce un
+   * PNG **senza dirlo**.
+   */
+  immagineDataUrl: (
+    kind?: "png" | "jpg" | "webp",
+    multiplier?: number,
+  ) => string | null;
 }
 
 export const createExporters = (ctx: ExporterCtx): Exporters => {
@@ -254,5 +276,35 @@ export const createExporters = (ctx: ExporterCtx): Exporters => {
     trackExport("pptx");
   };
 
-  return { savePng, saveSvg, savePngTransparent, saveJpg, saveWebp, savePdf, savePptx };
+  const immagineDataUrl = (
+    kind: "png" | "jpg" | "webp" = "png",
+    multiplier = 1,
+  ): string | null => {
+    const options = generateSaveOptions(multiplier, kind);
+    const precedente = canvas.viewportTransform;
+    canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+    const dataUrl = withExportObjectsHidden(() => canvas.toDataURL(options));
+    // ⚠️ SI RIMETTE LA VISTA COM'ERA, e non è un dettaglio: gli altri `save*`
+    // possono permettersi `autoZoom()` perché l'utente ha appena chiesto un
+    // file e un riadattamento non stona. Qui l'immagine serve a un'anteprima
+    // laterale: far saltare lo zoom del foglio a ogni anteprima sarebbe un
+    // effetto collaterale che nessuno ha chiesto.
+    if (precedente) canvas.setViewportTransform(precedente);
+    canvas.requestRenderAll();
+    // `toDataURL` con un formato che il browser non conosce non fallisce:
+    // restituisce un PNG. Chi ha chiesto WebP deve poterlo sapere.
+    const atteso = kind === "jpg" ? "image/jpeg" : `image/${kind}`;
+    return dataUrl.startsWith(`data:${atteso}`) ? dataUrl : null;
+  };
+
+  return {
+    savePng,
+    saveSvg,
+    savePngTransparent,
+    saveJpg,
+    saveWebp,
+    savePdf,
+    savePptx,
+    immagineDataUrl,
+  };
 };

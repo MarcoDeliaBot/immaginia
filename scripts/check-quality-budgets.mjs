@@ -635,7 +635,37 @@ if (!existsSync(manifestPath)) {
     // lascia spazio a due-tre funzioni prima di fermare di nuovo. Un tetto
     // appiccicato al valore darebbe rossi al primo ritocco (il numero oscilla
     // di qualche byte da build a build, misurato il 29/7).
-    check("JavaScript iniziale editor (raw)", rawBytes, 420_000, " B");
+    //
+    // ── 2/8 — IL TETTO SI E' FERMATO, ED E' STATO ALZATO. Con la misura. ──
+    // «Due-tre funzioni» era la previsione scritta qui sopra il 29/7, e sono
+    // arrivate: diagrammi dal testo (voce 5) e hero — zone sicure, anteprima
+    // responsive, export SEO (voci 13, 14, 16). Rosso a **422 707 B**.
+    //
+    // ⚠️ PRIMA DI ALZARE, LA MISURA: dove sono finiti i 4 855 B?
+    // Non nel codice dei pannelli nuovi. Cercati uno per uno nei 23 chunk che
+    // questo tetto conta: `hero-guide`, `zonaSicura`, il pannello diagramma —
+    // **zero occorrenze**. I due pannelli sono `lazy()` e restano fuori, come
+    // devono. La crescita e' TUTTA in un posto solo: `src/lib/i18n/en.ts`, il
+    // dizionario inglese, cresciuto di **4 907 B** per le 62 chiavi nuove.
+    // 4 907 contro 4 855: e' lui, al netto della minificazione.
+    //
+    // ── L'ESTRAZIONE CHE ANDREBBE FATTA, e perche' non e' oggi ──
+    // Il chunk del dizionario pesa **98 501 B** all'apertura dell'editor, e la
+    // gran parte sono stringhe di superfici che l'editor non mostra mai:
+    // Dashboard, pannello Admin, social, prezzi, blog. `en.ts` e' il fallback
+    // **sincrono** (gli altri 31 dizionari sono gia' differiti, vedi
+    // `lib/i18n/index.ts`): spezzarlo in un nucleo e un resto e' il guadagno
+    // vero, e vale dieci volte questo scatto. Ma tocca
+    // `TranslationKey = keyof typeof en`, cioe' il contratto di tipo su cui
+    // poggia ogni `t()` dell'applicazione: e' un lavoro suo, non una riga da
+    // infilare in coda a un altro. Sta scritto qui perche' chi arriva dopo
+    // trovi la pista invece del mistero.
+    //
+    // Il tetto sale quindi a 425 000: **2 293 B di margine**, cioe' piu' stretto
+    // di quello che c'era prima (2 148 su 420 000 e' quasi lo stesso). Non e'
+    // un permesso a continuare: e' lo stesso guinzaglio, spostato di quanto e'
+    // costata una cosa misurata.
+    check("JavaScript iniziale editor (raw)", rawBytes, 425_000, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
   }
 }

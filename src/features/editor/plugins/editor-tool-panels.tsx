@@ -71,6 +71,9 @@ const EDITOR_PANEL_COMPONENTS = {
   diagram: lazy(() =>
     import("@/features/editor/components/diagram-sidebar").then((m) => m.DiagramSidebar),
   ),
+  hero: lazy(() =>
+    import("@/features/editor/components/hero-sidebar").then((m) => m.HeroSidebar),
+  ),
   qr: lazy(() =>
     import("@/features/editor/components/qr-sidebar").then((m) => m.QrSidebar),
   ),

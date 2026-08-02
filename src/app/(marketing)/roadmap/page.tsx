@@ -20,6 +20,12 @@ const UPDATED_AT = "2 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // 2 agosto — quattro voci della coda autonoma, chiuse dopo l'audit.
+  "Descrivi un processo a parole e il diagramma di flusso nasce da solo: le caselle col loro testo, le frecce che le collegano, il «sì» e il «no» sulle biforcazioni. Quello che l'assistente sbaglia — una freccia che punta a una casella che non esiste — viene buttato e te lo diciamo, invece di lasciarti un diagramma con un passaggio in meno senza dirlo",
+  "Per le immagini di testata c'è un pannello nuovo che mostra dove il sito le taglierà: una zona sicura disegnata sul foglio, un punto focale che non deve mai uscire dall'inquadratura, e un controllo che ti dice cosa resterebbe fuori o illeggibile. Ti dice e basta: non sposta e non ricolora niente da solo. E le guide non finiscono mai nel file che scarichi",
+  "La stessa immagine di testata si guarda dentro quattro schermi — desktop panoramico, portatile, tablet e telefono — con scritto quanto se ne perde su ognuno. È una fotografia: il tuo progetto non viene toccato",
+  "Un'immagine di testata si esporta in WebP o in uno ZIP che porta con sé il nome del file e il testo alternativo, proposti a partire da quello che hai scritto nel disegno. Sono proposte: le cambi o le cancelli. E se ci infili la stessa parola tre volte, te lo diciamo — una sequenza di parole chiave fa più danno che bene",
+  "Un controllo in più prima di ogni pubblicazione: sulle pagine scritte a mano, un titolo o una descrizione fuori misura adesso ferma la consegna invece di restare un avviso che nessuno legge. È il difetto con cui la pagina «Immaginia o Canva?» era uscita con la descrizione troncata",
   // Release 2026.08.02-95
   "Le richieste che approviamo dai vostri ticket adesso si votano: un account un voto, e si puo' togliere. I voti ordinano la lista e dicono cosa vi interessa di piu', ma non fanno partire il lavoro da soli — nessuna soglia promuove niente in automatico. Quando una richiesta arriva, chi l'aveva votata viene avvisato",
   // Release 2026.08.02-94 — non si vede da fuori: e' una rete sotto gli
@@ -411,7 +417,6 @@ const autonomous = [
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
-  "Diagrammi di flusso scritti dall'AI: oggi le caselle si dispongono da sole seguendo le frecce, manca il passaggio da una descrizione a parole",
   "Studio Video: transizioni e titoli animati, più il ritaglio — i sottotitoli automatici, la velocità delle clip e le tracce separate ci sono già",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
@@ -420,10 +425,7 @@ const autonomous = [
   // queste sei sono il resto della richiesta.
   "Hero Shopify: una coppia desktop e telefono collegata dentro lo stesso progetto, con la versione per telefono ricomposta e non semplicemente schiacciata",
   "Una hero generata dall'AI con i testi che restano modificabili: titolo, sottotitolo e pulsante restano livelli veri, non stampati dentro l'immagine",
-  "Zone sicure e punto focale: guide che mostrano dove il tema può tagliare, e un punto dell'immagine che non deve mai uscire dall'inquadratura",
-  "Anteprima della hero dentro uno schermo grande e dentro un telefono, per vedere il ritaglio prima di pubblicare",
   "Modelli pronti per le hero: editoriale, e-commerce, lancio prodotto, servizi — tutti coi livelli separati e modificabili",
-  "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
   "Animare una foto: da una foto ferma a un breve video. Il modello non si puo' tenere in casa — servirebbe una scheda grafica da datacenter per due minuti a video — quindi passera' da un fornitore esterno, sara' riservato al piano Pro e il costo si vedra' prima di partire",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.

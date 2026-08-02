@@ -2259,7 +2259,6 @@ check(
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
-  { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
   { nome: "transizioni video", stato: "transizioni e titoli animati", pubblica: "transizioni e titoli animati" },
   { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
@@ -2269,10 +2268,7 @@ const CODA_CANONICA = [
   // rel. 76; queste sono il resto, ognuna col suo confine in ROADMAP.md.
   { nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
   { nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
-  { nome: "hero: zone sicure", stato: "zone sicure, punto focale", pubblica: "one sicure e punto focale" },
-  { nome: "hero: anteprima responsive", stato: "anteprima responsive e confronto", pubblica: "dentro uno schermo grande e dentro un telefono" },
   { nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
-  { nome: "hero: export SEO", stato: "esportazione WebP/ZIP con i campi SEO", pubblica: "sportazione delle hero in WebP" },
   // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
   // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
   { nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
@@ -2326,6 +2322,11 @@ const CHIUSE = [
   { nome: "briciole di pane (rel. 92)", frase: "riciole di pane su tutte le pagine" },
   { nome: "pagina dei traguardi (rel. 93)", frase: "Pagina profilo dei traguardi" },
   { nome: "voto sulla roadmap (rel. 95)", frase: "Voto e moderazione della roadmap" },
+  // ── 2/8, le quattro voci chiuse dopo l'audit ──────────────────────────────
+  { nome: "diagrammi dal testo (2/8)", frase: "Diagrammi di flusso dal testo" },
+  { nome: "hero: zone sicure (2/8)", frase: "zone sicure, punto focale" },
+  { nome: "hero: anteprima responsive (2/8)", frase: "anteprima responsive e confronto" },
+  { nome: "hero: export SEO (2/8)", frase: "esportazione WebP/ZIP con i campi SEO" },
 ];
 for (const voce of CHIUSE) {
   check(

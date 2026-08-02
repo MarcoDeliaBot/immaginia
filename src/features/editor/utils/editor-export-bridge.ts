@@ -86,5 +86,9 @@ export const createExportBridge = (opts: OpzioniExport & { canvas: fabric.Canvas
     saveWebp: giro("saveWebp"),
     savePdf: giro("savePdf"),
     savePptx: giro("savePptx"),
+    // L'immagine senza scaricarla (2/8): la vuole la hero, per l'anteprima
+    // responsive e per lo zip. Passa dal giro come le altre, quindi anche lei
+    // aspetta il modulo la prima volta e poi e' sincrona.
+    immagineDataUrl: giro("immagineDataUrl"),
   };
 };

@@ -62,6 +62,44 @@ const rows = [];
 const fail = (url, message) => errors.push(`${url} — ${message}`);
 const warn = (url, message) => warnings.push(`${url} — ${message}`);
 
+// ── ⚠️ SU UNA PAGINA SCRITTA A MANO, UN AVVISO È UN ERRORE (2/8) ─────────────
+//
+// PERCHÉ ESISTE QUESTO CONFINE. Il 2 agosto `/immaginia-vs-canva` è uscita in
+// produzione con la meta description a **197 caratteri** su un massimo di 160.
+// L'audit l'aveva vista e l'aveva scritta — come **avviso**. `--gate` esce ≠0
+// solo sugli errori, quindi la consegna è passata verde e la pagina è andata
+// online troncata. Un controllo che vede il difetto e lascia passare è peggio
+// di uno che non guarda: quello che non guarda almeno non rassicura nessuno.
+//
+// IL CONFINE, E PERCHÉ NON È «TUTTO BLOCCANTE». Le meta di una pagina di
+// marketing le scrive una persona: fuori misura vuol dire **errore di chi ha
+// scritto**, e si corregge in trenta secondi. Le meta di una scheda modello o
+// di un articolo del blog si **derivano dai dati** — dal nome che l'utente ha
+// dato al modello, dal titolo dell'articolo. Bloccare quelle vorrebbe dire che
+// un nome lungo battuto nel pannello **ferma la consegna di tutto il sito**:
+// una persona che non sa cosa sia un gate, davanti a un guasto che non capisce.
+// Lì l'avviso resta un avviso, e sta scritto nel rapporto quante pagine sono
+// nell'una e nell'altra condizione: un cancello che copre meno di quanto sembra
+// deve **dirlo**, o la prossima persona crederà che copra tutto.
+//
+// La forma si deriva dall'URL, come già per le briciole: scrivere a mano
+// l'elenco delle pagine di marketing significherebbe dimenticarne una il giorno
+// in cui ne nasce un'altra — ed è esattamente il difetto che questo controllo
+// esiste per non ripetere.
+const pathOf = (value) => {
+  try {
+    return new URL(value, BASE).pathname.replace(/\/$/, "") || "/";
+  } catch {
+    return value;
+  }
+};
+/** `/modelli/<categoria>/<slug>` e `/blog/<slug>`: le meta vengono dai dati. */
+const eDerivataDaiDati = (percorso) =>
+  /^\/modelli\/[^/]+\/[^/]+$/.test(percorso) || /^\/blog\/.+/.test(percorso);
+/** Errore se la pagina è scritta a mano, avviso se le meta le derivano i dati. */
+const segnala = (url, message) =>
+  eDerivataDaiDati(pathOf(url)) ? warn(url, message) : fail(url, message);
+
 const get = async (url) => {
   const response = await fetch(url, {
     headers: { "user-agent": "immaginia-seo-audit/1.0" },
@@ -112,28 +150,28 @@ const audit = async (url) => {
   // ── Titolo ──
   if (!title) fail(url, "titolo assente");
   else if (title.length > LIMITS.titleMax) {
-    warn(url, `titolo ${title.length} caratteri (Google tronca oltre ${LIMITS.titleMax})`);
+    segnala(url, `titolo ${title.length} caratteri (Google tronca oltre ${LIMITS.titleMax})`);
   } else if (title.length < LIMITS.titleMin) {
-    warn(url, `titolo troppo corto (${title.length} caratteri)`);
+    segnala(url, `titolo troppo corto (${title.length} caratteri)`);
   }
 
   // ── Descrizione ──
   if (!description) fail(url, "meta description assente");
   else if (description.length > LIMITS.descriptionMax) {
-    warn(
+    segnala(
       url,
       `descrizione ${description.length} caratteri (Google tronca oltre ${LIMITS.descriptionMax})`,
     );
   } else if (description.length < LIMITS.descriptionMin) {
-    warn(url, `descrizione troppo corta (${description.length} caratteri)`);
+    segnala(url, `descrizione troppo corta (${description.length} caratteri)`);
   }
 
   // ── Canonical ──
   if (!canonical) fail(url, "canonical assente");
 
   // ── Social ──
-  if (!ogTitle) warn(url, "og:title assente: le condivisioni social restano spoglie");
-  if (!ogImage) warn(url, "og:image assente: la condivisione non ha anteprima");
+  if (!ogTitle) segnala(url, "og:title assente: le condivisioni social restano spoglie");
+  if (!ogImage) segnala(url, "og:image assente: la condivisione non ha anteprima");
 
   // ── Lingua ──
   if (!lang) fail(url, "attributo lang assente sul documento");
@@ -189,7 +227,11 @@ for (const [title, list] of groupBy("title")) {
   );
 }
 for (const [description, list] of groupBy("description")) {
-  warn(
+  // Bloccante solo se TUTTE le pagine coinvolte sono scritte a mano: due
+  // schede modello che condividono una descrizione derivata dai dati non
+  // devono fermare la consegna del sito.
+  const tutteAMano = list.every((url) => !eDerivataDaiDati(pathOf(url)));
+  (tutteAMano ? fail : warn)(
     list.join(" + "),
     `stessa descrizione su ${list.length} pagine (${description.slice(0, 50)}…)`,
   );
@@ -199,17 +241,11 @@ for (const [description, list] of groupBy("description")) {
 // Si confronta il PERCORSO, non l'URL intero: il canonical deve puntare al
 // dominio di produzione anche quando l'audit gira su localhost — è il suo
 // mestiere. Confrontare gli URL completi generava 12 falsi positivi.
-const pathOf = (value) => {
-  try {
-    return new URL(value, BASE).pathname.replace(/\/$/, "") || "/";
-  } catch {
-    return value;
-  }
-};
+// (`pathOf` sta più in alto, vicino a `segnala`, che lo usa.)
 for (const row of rows) {
   if (!row.canonical) continue;
   if (pathOf(row.canonical) !== pathOf(row.url)) {
-    warn(row.url, `canonical punta a un'altra pagina: ${row.canonical}`);
+    segnala(row.url, `canonical punta a un'altra pagina: ${row.canonical}`);
   }
 }
 
@@ -256,7 +292,20 @@ if (withJsonLd === 0) {
 console.log(`\n· pagine analizzate: ${rows.length}`);
 console.log(`· titoli distinti:   ${new Set(rows.map((r) => r.title)).size}`);
 console.log(`· con JSON-LD:       ${withJsonLd}`);
-console.log(`· con og:image:      ${rows.length - warnings.filter((w) => w.includes("og:image")).length}`);
+const senzaOgImage = [...warnings, ...errors].filter((riga) =>
+  riga.includes("og:image"),
+).length;
+console.log(`· con og:image:      ${rows.length - senzaOgImage}`);
+// ── IL CONFINE SI DICHIARA (2/8) ─────────────────────────────────────────────
+// Un cancello che copre meno di quanto sembra deve dirlo. Senza questa riga,
+// chi legge «zero problemi» conclude che nessuna pagina ha meta fuori misura —
+// mentre su una scheda modello resterebbe un avviso e passerebbe lo stesso.
+const aMano = rows.filter((row) => !eDerivataDaiDati(pathOf(row.url)));
+console.log(
+  `· misure bloccanti:  ${aMano.length} pagine scritte a mano (sulle altre ${
+    rows.length - aMano.length
+  }, derivate dai dati, restano avvisi)`,
+);
 
 if (warnings.length) {
   console.log(`\n⚠ ${warnings.length} avvisi:`);

@@ -411,6 +411,15 @@ export interface Editor {
   /** Scalda il modulo di export: si chiama aprendo il menu «Scarica». */
   preparaExport?: () => void;
   saveWebp: (filename?: string) => boolean | Promise<boolean>;
+  /**
+   * L'immagine del foglio come `data:` URL, senza scaricare niente (2/8).
+   * Torna `null` se il browser non sa produrre il formato chiesto. Come gli
+   * altri, la prima volta arriva come promessa: il modulo di export e' pigro.
+   */
+  immagineDataUrl: (
+    kind?: "png" | "jpg" | "webp",
+    multiplier?: number,
+  ) => (string | null) | Promise<string | null>;
   saveSvg: (filename?: string) => void;
   // variant "stampa" = stessa PDF ma a risoluzione tripla, per la stampa
   savePdf: (filename?: string, variant?: "standard" | "stampa") => Promise<void>;

@@ -1,5 +1,6 @@
 import {
   Clapperboard,
+  Crop,
   Frame,
   ImageIcon,
   Layers,
@@ -203,6 +204,30 @@ export const EDITOR_PLUGIN_MANIFEST = [
       testId: "sidebar-diagram",
     },
   },
+  // Hero (2/8): zone sicure e punto focale, anteprima responsive ed
+  // esportazione coi campi SEO — tre voci della coda in un pannello solo,
+  // perche' sono la stessa domanda posta tre volte: «dove viene tagliata
+  // questa immagine?».
+  //
+  // ⚠️ `defaultVisible: true`, e non e' la scelta che avevo fatto per prima.
+  // Il primo istinto era nasconderlo (la barra e' gia' lunga, e questo serve a
+  // chi pubblica su un sito). Ma tre voci piu' sotto, sul mockup, c'e' scritto
+  // il prezzo di quell'istinto: «nascondere una funzione nuova dietro le
+  // preferenze della barra e' il modo piu' rapido perche' nessuno la trovi — la
+  // bacchetta magica irraggiungibile e' costata una consegna intera». Chi non
+  // la vuole la spegne; chi non sa che esiste non la cerchera' mai.
+  {
+    id: "hero",
+    panel: true,
+    rail: {
+      key: "hero",
+      labelKey: "rail.hero",
+      icon: Crop,
+      defaultVisible: true,
+      configurable: true,
+      testId: "sidebar-hero",
+    },
+  },
   { id: "fill", panel: true, requiresSelection: true },
   { id: "stroke-color", panel: true, requiresSelection: true },
   { id: "stroke-width", panel: true, requiresSelection: true },
@@ -328,6 +353,7 @@ export const EDITOR_PANEL_PLUGIN_IDS = [
   "pen",
   "mockup",
   "animate",
+  "hero",
 ] as const satisfies readonly EditorPanelPluginId[];
 
 export const EDITOR_RAIL_PLUGINS = EDITOR_PLUGIN_MANIFEST.filter(

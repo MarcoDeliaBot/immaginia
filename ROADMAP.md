@@ -1,5 +1,16 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **Quattro voci della coda chiuse — 2 agosto 2026.** Dopo l'audit, Marco:
+> «procedi fino al completamento con i punti da 1 a 5». Consegnati: gli avvisi
+> SEO che **fermano** la consegna sulle pagine scritte a mano, i **diagrammi di
+> flusso dal testo** (voce 5) e tre voci **hero** — zone sicure e punto focale
+> (13), anteprima su quattro schermi (14), esportazione WebP/ZIP coi campi SEO
+> (16). 54 prove unitarie nuove, due suite in browser nuove (13/13 e 19/19).
+> **Senza numero di release**, come le due sezioni datate qui sotto: prendere un
+> numero lega nove superfici a una versione, e con due sessioni sullo stesso
+> clone è il modo più rapido per collidere. Le funzioni sono nell'elenco
+> pubblico «Disponibile adesso», che è la superficie che le persone leggono.
+>
 > **Audit integrale — 2 agosto 2026.** Rilettura completa su richiesta di
 > Marco, con verifica eseguita: typecheck pulito, i 21 gate di `npm run check`
 > verdi, **13 suite del browser su 13 verdi**, e OAuth e MCP provati **in
@@ -111,18 +122,21 @@
 | # | Voce | Il confine da non fingere completato |
 |---|---|---|
 | 4 | **Reel automatici** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Il difficile non è montare (`ffmpeg.wasm`, montaggio e cottura ci sono): è **decidere il ritmo** — quanto dura una scena, dove cade il testo |
-| 5 | **Diagrammi di flusso dal testo** — *aggiunta il 30/7 e mai entrata in nessuna coda* | `connector-links.ts` dispone già le caselle seguendo le frecce. Il formato intermedio dev'essere **nodi e archi verificabili**, non testo libero da interpretare |
 | 6 | **Studio Video: transizioni e titoli animati** (più **ritaglio** e **keyframe**) | ⚠️ *La rel. 63 scriveva «restano solo transizioni e titoli animati». **Ho controllato il codice il 31/7 e non è esatto.*** Chiuse davvero: multi-traccia (video/testo/audio con corsie), testi trascinabili sulla timeline, persistenza delle clip in IndexedDB, filtri, velocità, sottotitoli automatici. Restano **quattro**: transizioni · **animazione dei testi nell'export** (oggi si cuociono a regime: l'ingresso/uscita si vede in anteprima e **non nel file**, limite dichiarato in `page.tsx:1252`) · **ritaglio** · **keyframe**. In pausa per decisione di Marco — la pausa è sua, non un blocco tecnico |
 | 7 | **Editoriale completo** en/it/pt/ru, più **arabo/RTL** e **CJK** | I 32 dizionari sono **tutti europei**. RTL e CJK non sono traduzioni: sono impaginazione, e si vedono solo provandole |
 | 9 | **SDK plugin interno** (permessi e sandbox) e **workflow n8n esportabili** | n8n è nostro e vivo su `n8n.primisugoogle.com`; nel repository è **solo una parola** in due file |
 | 10 | **Adapter distribuito del rate-limit** | La giuntura `setRateLimitStore` è pronta dal 24/7 e il controllo di resilienza verifica che il sistema **dichiari** se è condiviso o per istanza. L'adapter lo scrivo io; **accenderlo** vuol dire scegliere dove tenere il conteggio → lì serve Marco |
 | 11 | **Hero: la coppia desktop+mobile collegata** | ⛔ **Bloccata da un fatto del modello dati, non dal tempo**: `PageState` non ha misure per pagina e `projects` ha UNA sola coppia `width`/`height`. Due tavole di misure diverse nello stesso progetto vogliono prima quella modifica — e tocca l'editor, le miniature, l'export e i progetti già esistenti |
 | 12 | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo **non si cuociono nell'immagine**. Se escono rasterizzati la funzione è da buttare, non da correggere |
-| 13 | **Hero: zone sicure, punto focale e controllo leggibilità** | Le guide **non devono finire nell'esportazione**, e il controllo deve **proporre**, non correggere da solo |
-| 14 | **Hero: anteprima responsive e confronto desktop/mobile** | L'anteprima simula il contenitore e **non tocca il progetto**. Su telefono il confronto va in verticale, o diventa uno scorrimento orizzontale incontrollato |
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
-| 16 | **Hero: esportazione WebP/ZIP con i campi SEO** | Il nome del file e il testo alternativo si **propongono**, non si impongono: una sequenza innaturale di parole chiave fa danno, non SEO |
 | 22 | **Anima una foto: da immagine ferma a video** — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)* | ⚠️ **Il modello NON si ospita: si compra a secondi.** LongCat-Video è MIT e fa esattamente questo, ma sono **13,6 miliardi di parametri**: il paper dichiara 116,5 s per 93 fotogrammi 720p **su una singola H800**, e la VRAM non la dichiara nessuno — né il paper né la scheda su Hugging Face. Nel browser non entra per un ordine di grandezza, non per una mancata ottimizzazione (BiRefNet Lite, che gira davvero da noi, pesa 98 MB). Quindi si passa da **Replicate**, che è già collegato per FLUX. Sei confini: **(1)** il modello si sceglie sul **prezzo per secondo di video** e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; **(2)** un video richiede **minuti**, quindi serve una **coda**, non un'attesa: chiudere la scheda non deve perdere il lavoro; **(3)** il costo si vede **prima**, e c'è un tetto per persona — senza, una persona sola brucia il budget di tutti; **(4)** se il fornitore fallisce a metà **non si consuma la quota**: un video che non arriva non si paga; **(5)** solo **Pro**, perché a differenza della rimozione sfondo qui ogni clic costa soldi veri a Marco; **(6)** **nessuna anteprima che poi esce diversa** — o si mostra il risultato vero o non si mostra niente. ⛔ **Accenderla è di Marco**: scegliere il modello e aprire la spesa non sono decisioni mie. Il resto lo scrivo io, spento.
+
+*(Le voci 5, 13, 14 e 16 sono state **chiuse il 2/8**, dopo l'audit: i
+diagrammi dal testo e le tre voci hero — zone sicure e punto focale, anteprima
+su quattro schermi, esportazione coi campi SEO. La sezione è **✅ 2 AGOSTO —
+quattro voci della coda**, più in basso. Restano aperte le due hero che
+aspettano qualcosa di vero: la **11** un cambio al modello dati, la **12** e la
+**15** il lavoro che sono.)*
 
 *(La voce 8 — voto e moderazione della roadmap — è stata **chiusa dalla
 release 95**, il 2/8. Il lavoro erano le regole, non il pulsante: sono
@@ -286,6 +300,107 @@ contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
+
+## ✅ 2 AGOSTO — quattro voci della coda: i diagrammi dal testo e tre hero
+
+Marco, dopo l'audit: *«procedi fino al completamento con i punti da 1 a 5»*.
+Sono i primi cinque della lista «cosa posso fare da solo»: il gate SEO, i
+diagrammi dal testo (voce 5) e tre voci hero (13, 14, 16).
+
+### ⚠️ 1. Un avviso, su una pagina scritta a mano, adesso ferma la consegna
+
+L'audit aveva trovato `/immaginia-vs-canva` con la descrizione a 197 caratteri:
+l'audit SEO **l'aveva vista** e l'aveva scritta come *avviso*, quindi il gate
+era rimasto verde e la pagina era andata online troncata. Un controllo che vede
+il difetto e lascia passare è peggio di uno che non guarda.
+
+**Il confine non è «tutto bloccante», ed è la parte che conta.** Le meta di una
+pagina di marketing le scrive una persona: fuori misura vuol dire errore, e si
+corregge in trenta secondi. Le meta di una scheda modello o di un articolo si
+**derivano dai dati** — dal nome che l'utente ha battuto nel pannello. Bloccare
+quelle vorrebbe dire che un nome lungo ferma la consegna di tutto il sito. Lì
+resta un avviso, e il rapporto **dichiara la divisione**: `26 pagine scritte a
+mano (sulle altre 43, derivate dai dati, restano avvisi)`. Un cancello che
+copre meno di quanto sembra deve dirlo.
+
+**Controprova su dati veri**, non su un caso costruito: l'audit puntato sulla
+**produzione**, che in quel momento aveva ancora la descrizione vecchia, è
+uscito `EXIT=1` con l'errore giusto. Prima della modifica usciva 0.
+
+### ⚠️ 2. Diagrammi dal testo (voce 5): il formato intermedio è il lavoro
+
+Il confine scritto in coda diceva: *«nodi e archi **verificabili**, non testo
+libero da interpretare»*. Il verbo è tutto: la risposta di un modello è testo, e
+finché non passa da `validaSchemaDiagramma` **non è** uno schema — è una
+speranza tipizzata. La stessa funzione gira sul server (prima di rispondere) e
+nel browser (prima di disegnare): due controlli, **un solo posto** dove le
+regole esistono.
+
+**Cosa rifiuta e cosa scarta, che non è la stessa cosa.** Rifiutare tutto per una
+freccia storta butta via un diagramma corretto al 95%; scartare in silenzio è
+peggio — si vede un diagramma plausibile a cui manca un passaggio, e nessuno lo
+saprà mai. Quindi: si **scarta e si dice** (freccia verso il nulla, su sé stessa,
+ripetuta), e si **rifiuta** solo ciò che rende il risultato non interpretabile —
+nessun nodo, una casella senza testo, e gli **id ripetuti**, dove la freccia
+finirebbe sulla casella sbagliata senza che niente lo segnali.
+
+La disposizione riusa `layoutDiagram` (26/7) e tocca **solo le caselle nuove**:
+chi ha già un diagramma a mano non se lo vede spostare da una funzione che non
+ha chiamato. La prova in browser lo verifica misurando la posizione prima e dopo.
+
+### ⚠️ 3. Hero: zone sicure, punto focale, leggibilità (voce 13)
+
+Una hero non si vede come è stata disegnata: il tema la ritaglia, e in modo
+diverso su ogni schermo. La zona sicura è **l'intersezione di tutti i ritagli
+attesi** — e i ritagli sono scritti come *convenzioni*, non come garanzie: un
+tema su misura può fare come vuole, e presentarlo come una certezza sarebbe la
+stessa bugia della nota Shopify che il 31/7 si è scelto di scrivere.
+
+**Il vincolo che veniva prima della funzione**: le guide non devono finire
+nell'esportazione. Non è mantenuto «facendo attenzione» — è mantenuto per
+costruzione, con `showInExport: false`, la bandiera che `withExportObjectsHidden`
+già consulta dal giorno delle note. E la prova non guarda la bandiera: esporta
+col foglio pulito, accende le guide, esporta di nuovo e pretende **due immagini
+identiche**. Un controllo sulla proprietà resterebbe verde il giorno in cui
+l'esportazione smettesse di leggerla.
+
+Il controllo di leggibilità **propone**: una prova unitaria confronta l'oggetto
+prima e dopo e pretende che non sia stato toccato.
+
+### ⚠️ 4. Hero: anteprima su quattro schermi (voce 14) ed esportazione SEO (16)
+
+L'anteprima **non tocca il progetto**: è una fotografia, ritagliata col
+`background-size: cover` del browser — che fa esattamente il calcolo di
+`ritaglioCentrato`, quindi il numero e ciò che si vede non possono divergere.
+Quattro schermi e non dodici: sono i quattro casi che cambiano il verdetto.
+
+Sull'esportazione, i due campi si **propongono** — il nome del file e il testo
+alternativo nascono dai testi che stanno davvero nel disegno, non da una frase
+generica che finirebbe identica su trenta immagini. E il controllo guarda il
+caso che la richiesta nominava per nome: **la sequenza innaturale di parole
+chiave**. Tre volte la stessa parola non capita scrivendo, capita impilando.
+
+### ⚠️ 5. Il tetto sul peso dell'editor si è fermato, ed è stato alzato — con la misura
+
+Rosso a **422 707 B** su 420 000. Prima di alzarlo, la misura: i 4 855 B **non
+sono** codice dei pannelli nuovi — cercati uno per uno nei 23 chunk contati,
+zero occorrenze; sono `lazy()` e restano fuori. La crescita è tutta in
+`src/lib/i18n/en.ts`, il dizionario inglese, **+4 907 B** per le 62 chiavi
+nuove. Il tetto sale a 425 000, cioè **2 293 B di margine**, più stretto di
+quello che c'era prima. La pista per l'estrazione vera sta scritta nel gate: il
+chunk del dizionario pesa 98 501 B all'apertura dell'editor e la gran parte
+sono stringhe di superfici che l'editor non mostra mai.
+
+### Prove
+
+`tsc` pulito · lint 0 · **54 prove unitarie nuove** (17 diagrammi, 20 zone
+sicure e anteprima, 17 SEO) · **due prove in browser nuove**: 13/13 sui
+diagrammi, **19/19** sull'hero. E un rosso vero preso per strada, che è la parte
+migliore: la prova dell'hero sosteneva che un punto focale a `x=0` fosse fuori
+dalla zona sicura, e aveva torto — sul foglio del demo (1080×1350) la zona
+sicura di Shopify è larga **quanto tutto il foglio** e stringe solo in altezza.
+Il difetto era nella prova, non nel codice; corretta muovendo l'angolo, che è
+fuori per qualunque forma di foglio.
 
 ## ✅ 2 AGOSTO — audit integrale: cinque incoerenze, e una promessa già consegnata che era LIVE
 

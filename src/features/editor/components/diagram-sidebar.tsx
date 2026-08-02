@@ -9,7 +9,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
-import { Link2, Waypoints } from "lucide-react";
+import { Link2, Sparkles, Waypoints } from "lucide-react";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
@@ -29,6 +29,13 @@ import {
   setConnectorLabel,
 } from "@/features/editor/utils/connector-links";
 import { ensureEditorObjectId, getEditorObjectId } from "@/features/editor/utils/object-id";
+import { costruisciDiagramma } from "@/features/editor/utils/diagram-build";
+import {
+  MAX_NODI,
+  validaSchemaDiagramma,
+  type MotivoRifiuto,
+} from "@/features/editor/utils/diagramma-da-testo";
+import type { TranslationKey } from "@/lib/i18n";
 
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
@@ -40,6 +47,23 @@ interface DiagramSidebarProps {
   onChangeActiveTool: (tool: ActiveTool) => void;
 }
 
+// ── ⚠️ IL MOTIVO SI TRADUCE QUI, NON SI COSTRUISCE ALTROVE (2/8, voce 5) ─────
+// Le regole (`diagramma-da-testo.ts`) restituiscono un motivo **enumerato**, non
+// una frase. È voluto: quel modulo è puro e gira anche sul server, dove non c'è
+// nessun `t` e non si sa in che lingua parla chi ha scritto la descrizione. Chi
+// conosce la lingua è il componente, ed è lui che mette la frase — la stessa
+// lezione del 27/7 su «Da completare», che cercava a mano un nome tradotto e
+// quindi non scattava mai.
+const CHIAVE_RIFIUTO: Record<MotivoRifiuto, TranslationKey> = {
+  "non-e-un-oggetto": "diagram.rejNotObject",
+  "nessun-nodo": "diagram.rejNoNodes",
+  "troppi-nodi": "diagram.rejTooMany",
+  "id-duplicato": "diagram.rejDupId",
+  "testo-mancante": "diagram.rejNoText",
+};
+const eMotivoNoto = (valore: unknown): valore is MotivoRifiuto =>
+  typeof valore === "string" && valore in CHIAVE_RIFIUTO;
+
 export const DiagramSidebar = ({
   editor,
   activeTool,
@@ -50,8 +74,85 @@ export const DiagramSidebar = ({
   const [arrow, setArrow] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
   const [label, setLabel] = useState("");
+  const [descrizione, setDescrizione] = useState("");
+  const [inCorso, setInCorso] = useState(false);
+  // Il messaggio di questa sezione e' suo: un esito che compare a trecento
+  // pixel dal pulsante che l'ha causato non lo legge nessuno.
+  const [messaggioAi, setMessaggioAi] = useState<string | null>(null);
 
   const canvas = editor?.canvas;
+
+  /**
+   * Dal testo al diagramma (voce 5).
+   *
+   * ⚠️ SI RIVALIDA ANCHE QUI, e non è diffidenza verso il nostro server: è che
+   * `data` arriva **dalla rete**, e fra il server e questo punto ci sono un
+   * proxy, una cache e un `JSON.parse`. La funzione è la stessa che gira di là,
+   * quindi non c'è un secondo elenco di regole da tenere allineato — c'è lo
+   * stesso elenco, chiamato due volte.
+   */
+  const generaDaTesto = async () => {
+    setMessaggioAi(null);
+    const prompt = descrizione.trim();
+    if (prompt.length < 2) {
+      setMessaggioAi(t("diagram.aiNeedText"));
+      return;
+    }
+    if (!canvas) return;
+    setInCorso(true);
+    try {
+      const risposta = await fetch("/api/ai/diagramma", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt }),
+      });
+      const corpo = (await risposta.json().catch(() => null)) as {
+        data?: unknown;
+        motivo?: unknown;
+        scartati?: unknown;
+      } | null;
+      if (!risposta.ok || !corpo) {
+        setMessaggioAi(t("diagram.aiOffline"));
+        return;
+      }
+      if (!corpo.data) {
+        setMessaggioAi(
+          eMotivoNoto(corpo.motivo)
+            ? t(CHIAVE_RIFIUTO[corpo.motivo], { max: String(MAX_NODI) })
+            : t("diagram.aiOffline"),
+        );
+        return;
+      }
+      const esito = validaSchemaDiagramma(corpo.data);
+      if (!esito.ok) {
+        setMessaggioAi(t(CHIAVE_RIFIUTO[esito.motivo], { max: String(MAX_NODI) }));
+        return;
+      }
+      const fatto = costruisciDiagramma({
+        canvas,
+        schema: esito.schema,
+        style,
+        arrow,
+        color: editor?.getActiveStrokeColor?.() ?? "#1A1533",
+      });
+      // Gli scartati del server sono gli unici che contano: quelli di qui
+      // sarebbero zero, perché di là lo schema è già passato dalle regole.
+      const scartati = Array.isArray(corpo.scartati) ? corpo.scartati.length : 0;
+      setMessaggioAi(
+        t("diagram.aiDone", {
+          caselle: String(fatto.caselle),
+          frecce: String(fatto.frecce),
+        }) +
+          (scartati ? ` ${t("diagram.aiDropped", { n: String(scartati) })}` : ""),
+      );
+    } catch {
+      // Il testo NON si cancella: chi ha scritto tre righe di processo non deve
+      // riscriverle perché la rete è caduta.
+      setMessaggioAi(t("diagram.aiOffline"));
+    } finally {
+      setInCorso(false);
+    }
+  };
 
   const addShape = (id: string) => editor?.addDiagramShape(id);
 
@@ -108,6 +209,51 @@ export const DiagramSidebar = ({
         <div className="p-4 space-y-5">
           <h2 className="text-[14px] font-semibold text-slate-800">{t("diagram.hintTitle")}</h2>
           <p className="text-[13.5px] leading-6 text-slate-600">{t("diagram.hintBody")}</p>
+
+          {/* ── Dal testo al diagramma (2/8, voce 5) ──
+              Sta in cima perché è la porta d'ingresso: chi apre questo pannello
+              per un processo che ha in testa non deve prima imparare quale
+              forma vuol dire «decisione». Le forme restano sotto, per chi
+              costruisce a mano — non sono state tolte. */}
+          <section className="rounded-xl border border-primary/25 bg-primary/[0.04] p-3">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+              <Sparkles className="size-4 text-primary" aria-hidden />
+              {t("diagram.aiTitle")}
+            </h3>
+            <p className="mt-1 text-[13.5px] leading-6 text-slate-600">
+              {t("diagram.aiHint")}
+            </p>
+            <textarea
+              value={descrizione}
+              onChange={(event) => setDescrizione(event.target.value)}
+              maxLength={2000}
+              rows={4}
+              data-testid="diagram-ai-input"
+              placeholder={t("diagram.aiPlaceholder")}
+              /* 16px pieni: sotto, i browser dei telefoni ingrandiscono la
+                 pagina appena il campo prende il fuoco. */
+              className="mt-2 w-full resize-y rounded-lg border px-2.5 py-2 text-[16px] leading-6"
+            />
+            <button
+              type="button"
+              disabled={inCorso}
+              data-testid="diagram-ai-run"
+              onClick={generaDaTesto}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-[14px] font-medium text-white transition disabled:opacity-60"
+            >
+              <Sparkles className="size-4" aria-hidden />
+              {inCorso ? t("diagram.aiWorking") : t("diagram.aiButton")}
+            </button>
+            {messaggioAi && (
+              <p
+                data-testid="diagram-ai-message"
+                role="status"
+                className="mt-2 text-[13.5px] leading-6 text-slate-700"
+              >
+                {messaggioAi}
+              </p>
+            )}
+          </section>
 
           {/* ── Forme ── */}
           <section>

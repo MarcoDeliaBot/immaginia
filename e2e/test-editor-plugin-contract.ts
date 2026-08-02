@@ -27,14 +27,15 @@ check(
   validateEditorPluginManifest().length === 0,
   "il manifesto non contiene id, rail o lifecycle incoerenti",
 );
-check(EDITOR_PLUGIN_MANIFEST.length === 31, "tutti i 31 strumenti esistenti sono registrati");
+// 32 dal 2/8: si aggiunge Hero (zone sicure, anteprima responsive, export SEO).
+check(EDITOR_PLUGIN_MANIFEST.length === 32, "tutti i 32 strumenti esistenti sono registrati");
 check(
-  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 30,
+  EDITOR_PLUGIN_MANIFEST.filter(({ panel }) => panel).length === 31,
   "ogni strumento tranne Seleziona possiede un pannello dichiarato",
 );
 check(
-  EDITOR_RAIL_PLUGINS.length === 18 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 17,
-  "la rail conserva 17 voci configurabili più Impostazioni sempre accessibile",
+  EDITOR_RAIL_PLUGINS.length === 19 && EDITOR_CONFIGURABLE_RAIL_PLUGINS.length === 18,
+  "la rail conserva 18 voci configurabili più Impostazioni sempre accessibile",
 );
 check(
   getEditorPlugin("settings")?.rail?.configurable === false &&

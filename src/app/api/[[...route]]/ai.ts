@@ -6,6 +6,15 @@ import { zValidator } from "@hono/zod-validator";
 import { replicate } from "@/lib/replicate";
 import { ratioSize } from "@/lib/image-prompt";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+// Le regole del formato intermedio dei diagrammi: le stesse che gira il
+// browser. Il modulo è puro (nessun fabric, nessun DOM), quindi importarlo
+// lato server non trascina dentro l'editor.
+import {
+  MAX_NODI,
+  MAX_TESTO,
+  TIPI_NODO,
+  validaSchemaDiagramma,
+} from "@/features/editor/utils/diagramma-da-testo";
 
 const HF_ROUTER = "https://router.huggingface.co/hf-inference/models";
 
@@ -348,6 +357,61 @@ const app = new Hono()
       } catch {
         return c.json({ data: null });
       }
+    },
+  )
+  // ── DIAGRAMMA DI FLUSSO DAL TESTO (2/8, voce 5) ───────────────────────────
+  //
+  // ⚠️ IL SERVER VALIDA PRIMA DI RISPONDERE, E NON È RIDONDANTE.
+  // La roadmap chiedeva un formato intermedio «di nodi e archi **verificabili**,
+  // non testo libero da interpretare». Qui il verbo è tutto: la risposta di un
+  // modello è testo, e finché non passa da `validaSchemaDiagramma` **non è** uno
+  // schema — è una speranza tipizzata. La stessa funzione gira anche nel browser
+  // prima di disegnare: due controlli, un solo posto dove le regole esistono.
+  //
+  // Al client non arriva mai qualcosa da interpretare: o uno schema valido, o
+  // `null` col motivo. Il pannello traduce il motivo; non lo indovina.
+  .post(
+    "/diagramma",
+    verifyAuth(),
+    zValidator("json", z.object({ prompt: z.string().trim().min(2).max(2_000) })),
+    async (c) => {
+      const blocked = enforceAiRateLimit(c, "text", 30);
+      if (blocked) return blocked;
+      const { prompt } = c.req.valid("json");
+
+      const system =
+        "Sei un analista di processi. Rispondi SOLO con un oggetto JSON valido, " +
+        "senza markdown né spiegazioni.";
+      const user =
+        `Trasforma questa descrizione in un diagramma di flusso: "${prompt}". ` +
+        `Rispondi con JSON con ESATTAMENTE due chiavi: ` +
+        `nodi (array) e archi (array). ` +
+        `Ogni nodo ha: id (breve, senza spazi, univoco), ` +
+        `testo (l'etichetta dentro la casella, al massimo ${MAX_TESTO} caratteri), ` +
+        `tipo (uno tra ${TIPI_NODO.join(", ")}: "inizio" per il primo e l'ultimo, ` +
+        `"decisione" per una domanda con più uscite, "dati" per qualcosa che ` +
+        `entra o esce, "documento" per un foglio prodotto, "processo" per il resto). ` +
+        `Ogni arco ha: da (id), a (id) e, SOLO se parte da una decisione, ` +
+        `etichetta (breve: "sì", "no", "se fallisce"). ` +
+        `Massimo ${MAX_NODI} nodi. Ogni id usato negli archi deve esistere fra i nodi. ` +
+        `Scrivi i testi nella STESSA LINGUA della descrizione.`;
+
+      const raw = await openrouterChat(user, system);
+      let grezzo: unknown = null;
+      try {
+        const start = raw?.indexOf("{") ?? -1;
+        const end = raw?.lastIndexOf("}") ?? -1;
+        if (start < 0 || end <= start) throw new Error("no json");
+        grezzo = JSON.parse(raw!.slice(start, end + 1));
+      } catch {
+        // Nessuna risposta, o non era JSON: il motivo è lo stesso che vedrebbe
+        // il validatore, e si risponde con quello invece di inventarne un altro.
+        return c.json({ data: null, motivo: "non-e-un-oggetto" as const });
+      }
+
+      const esito = validaSchemaDiagramma(grezzo);
+      if (!esito.ok) return c.json({ data: null, motivo: esito.motivo });
+      return c.json({ data: esito.schema, scartati: esito.scartati });
     },
   )
   // Gomma Magica: rimozione oggetti/difetti/watermark PROPRI via inpainting.

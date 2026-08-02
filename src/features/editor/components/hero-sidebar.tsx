@@ -1,0 +1,532 @@
+"use client";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PANNELLO HERO (2/8) — tre voci della coda in un posto solo: zone sicure e
+// punto focale (13), anteprima responsive (14), esportazione coi campi SEO (16).
+//
+// ── PERCHÉ UN PANNELLO SOLO E NON TRE ──
+// Non per risparmiare codice: perché sono **la stessa domanda** posta tre
+// volte. «Dove viene tagliata questa immagine?» — la zona sicura la disegna
+// sul foglio, l'anteprima la fa vedere, l'esportazione la porta via insieme ai
+// campi che servono a pubblicarla. Tre pannelli avrebbero costretto a
+// ricostruire tre volte lo stesso contesto (misura, piattaforma) e a tenerlo
+// allineato a mano.
+//
+// I calcoli non stanno qui: `zone-sicure.ts`, `anteprima-responsive.ts` e
+// `seo-hero.ts` sono puri e hanno le loro prove. Qui c'è l'interfaccia, e le
+// due o tre decisioni che riguardano solo lei.
+// ─────────────────────────────────────────────────────────────────────────────
+
+import { useMemo, useState } from "react";
+import { Crop, Download, Eye, ScanEye } from "lucide-react";
+
+import { ActiveTool, Editor } from "@/features/editor/types";
+import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
+import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+import {
+  guideHero,
+  mostraGuideHero,
+  nascondiGuideHero,
+} from "@/features/hero/guide-hero";
+import {
+  FOCALE_CENTRO,
+  controllaFocale,
+  osservazioniLeggibilita,
+  zonaSicura,
+  type MotivoOsservazione,
+  type OggettoDaControllare,
+  type PuntoFocale,
+} from "@/features/hero/zone-sicure";
+import {
+  ritagliPerSchermo,
+  ritaglioPeggiore,
+  stileRiquadro,
+} from "@/features/hero/anteprima-responsive";
+import {
+  foglioSeo,
+  osservazioniSeo,
+  proponiNomeFile,
+  proponiTestoAlternativo,
+  type MotivoSeo,
+} from "@/features/hero/seo-hero";
+
+import type { PiattaformaHero } from "@/features/hero/formati-hero";
+import type { TranslationKey } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
+import { ScrollArea } from "@/components/ui/scroll-area";
+
+interface HeroSidebarProps {
+  editor: Editor | undefined;
+  activeTool: ActiveTool;
+  onChangeActiveTool: (tool: ActiveTool) => void;
+}
+
+// I motivi sono enumerati nei moduli puri e tradotti qui: quei moduli girano
+// anche fuori da React, dove `t` non esiste. Stessa regola del pannello
+// diagramma.
+const CHIAVE_OSSERVAZIONE: Record<MotivoOsservazione, TranslationKey> = {
+  "fuori-zona-sicura": "hero.oFuori",
+  "a-cavallo-della-zona-sicura": "hero.oCavallo",
+  "contrasto-basso": "hero.oContrasto",
+  "corpo-piccolo": "hero.oCorpo",
+};
+const CHIAVE_SEO: Record<MotivoSeo, TranslationKey> = {
+  "nome-vuoto": "hero.seoNomeVuoto",
+  "nome-lungo": "hero.seoNomeLungo",
+  "nome-ripetitivo": "hero.seoNomeRipetitivo",
+  "alt-vuoto": "hero.seoAltVuoto",
+  "alt-corto": "hero.seoAltCorto",
+  "alt-lungo": "hero.seoAltLungo",
+  "alt-ripetitivo": "hero.seoAltRipetitivo",
+};
+
+const PIATTAFORME: { id: PiattaformaHero; key: TranslationKey }[] = [
+  { id: "web", key: "hero.piattaformaWeb" },
+  { id: "social", key: "hero.piattaformaSocial" },
+  { id: "shopify", key: "hero.piattaformaShopify" },
+];
+
+export const HeroSidebar = ({
+  editor,
+  activeTool,
+  onChangeActiveTool,
+}: HeroSidebarProps) => {
+  const { t } = useI18n();
+  const [piattaforma, setPiattaforma] = useState<PiattaformaHero>("web");
+  const [focale, setFocale] = useState<PuntoFocale>(FOCALE_CENTRO);
+  const [guideAccese, setGuideAccese] = useState(false);
+  const [osservazioni, setOsservazioni] = useState<string[] | null>(null);
+  const [scatto, setScatto] = useState<string | null>(null);
+  const [nomeFile, setNomeFile] = useState("");
+  const [alt, setAlt] = useState("");
+  const [esitoExport, setEsitoExport] = useState<string | null>(null);
+  const [seoToccato, setSeoToccato] = useState(false);
+
+  const canvas = editor?.canvas;
+
+  /** La misura del foglio, letta dal foglio: non c'è un secondo posto. */
+  const misura = useMemo(() => {
+    const ws = editor?.getWorkspace?.();
+    const w = Math.round((ws?.width ?? 0) * (ws?.scaleX ?? 1));
+    const h = Math.round((ws?.height ?? 0) * (ws?.scaleY ?? 1));
+    return w > 0 && h > 0 ? { w, h } : { w: 1600, h: 900 };
+    // ⚠️ `[editor]` BASTA, e il motivo è una trappola di questo progetto messa
+    // al servizio: l'oggetto `editor` viene **ricostruito a ogni `save()`**
+    // (CLAUDE.md, costato tre consegne col timbro clone). Cambiare la misura
+    // dalle Impostazioni è un salvataggio, quindi qui la misura si rilegge da
+    // sola. Aggiungere `activeTool` non avrebbe aggiunto niente.
+  }, [editor]);
+
+  const zona = useMemo(() => zonaSicura(misura, piattaforma), [misura, piattaforma]);
+  const focaleEsito = useMemo(
+    () => controllaFocale(focale, misura, piattaforma),
+    [focale, misura, piattaforma],
+  );
+  const ritagli = useMemo(() => ritagliPerSchermo(misura), [misura]);
+  const peggiore = useMemo(() => ritaglioPeggiore(misura), [misura]);
+
+  const ridisegnaGuide = (accese: boolean, prossimaFocale = focale, prossimaPiattaforma = piattaforma) => {
+    if (!canvas) return;
+    if (!accese) {
+      nascondiGuideHero(canvas);
+      return;
+    }
+    mostraGuideHero({
+      canvas,
+      misura,
+      piattaforma: prossimaPiattaforma,
+      focale: prossimaFocale,
+    });
+  };
+
+  const alternaGuide = () => {
+    if (!canvas) return;
+    const prossimo = guideHero(canvas).length === 0;
+    ridisegnaGuide(prossimo);
+    setGuideAccese(prossimo);
+  };
+
+  /** I testi del foglio: servono al controllo e alla proposta di alt. */
+  const testiDelFoglio = (): string[] =>
+    (canvas?.getObjects() ?? [])
+      .filter((o) => o.type === "textbox" || o.type === "i-text" || o.type === "text")
+      .map((o) => String((o as unknown as { text?: string }).text ?? "").trim())
+      .filter(Boolean);
+
+  const controlla = () => {
+    if (!canvas) {
+      setOsservazioni([]);
+      return;
+    }
+    const ws = editor?.getWorkspace?.();
+    const origine = ws?.getBoundingRect(true, true) ?? { left: 0, top: 0 };
+    const oggetti: OggettoDaControllare[] = canvas
+      .getObjects()
+      .filter((o) => o.name !== "clip" && o.name !== "hero-guide" && o.name !== "guide")
+      .map((o) => {
+        const r = o.getBoundingRect(true, true);
+        const testo = (o as unknown as { text?: string }).text;
+        const corpo = (o as unknown as { fontSize?: number }).fontSize;
+        return {
+          tipo: typeof testo === "string" ? ("testo" as const) : ("altro" as const),
+          testo: typeof testo === "string" ? testo : undefined,
+          colore: (o as unknown as { fill?: unknown }).fill,
+          // La scala conta: un testo a 16px scalato ×3 si legge come 48.
+          corpo:
+            typeof corpo === "number" ? corpo * (o.scaleY ?? 1) : undefined,
+          // In coordinate del foglio, non dello schermo.
+          riquadro: {
+            left: Math.round(r.left - origine.left),
+            top: Math.round(r.top - origine.top),
+            width: Math.round(r.width),
+            height: Math.round(r.height),
+          },
+        };
+      });
+    const fondo = (editor?.getWorkspace?.() as unknown as { fill?: unknown })?.fill;
+    const trovate = osservazioniLeggibilita(oggetti, misura, piattaforma, fondo);
+    setOsservazioni(
+      trovate.map((o) =>
+        t(CHIAVE_OSSERVAZIONE[o.motivo], {
+          cosa: o.soggetto || "—",
+          valore: String(o.valore ?? ""),
+        }),
+      ),
+    );
+  };
+
+  const scatta = async () => {
+    if (!editor) return;
+    // Le guide vengono nascoste dall'esportazione per costruzione, quindi la
+    // fotografia è del disegno e non delle guide: è lo stesso meccanismo del
+    // PNG, non un secondo accorgimento.
+    const url = await editor.immagineDataUrl("png", 1);
+    setScatto(url ?? null);
+  };
+
+  /** La proposta si scrive UNA volta: dopo, il campo è di chi lo tocca. */
+  const proponi = () => {
+    if (seoToccato) return;
+    const testi = testiDelFoglio();
+    setNomeFile(proponiNomeFile(testi[0] ?? ""));
+    setAlt(proponiTestoAlternativo(testi));
+  };
+
+  const avvisiSeo = useMemo(
+    () => osservazioniSeo(nomeFile, alt),
+    [nomeFile, alt],
+  );
+
+  const scaricaWebp = async () => {
+    if (!editor) return;
+    setEsitoExport(null);
+    const ok = await editor.saveWebp(nomeFile || undefined);
+    setEsitoExport(
+      ok
+        ? t("hero.exportFatto", { nome: `${nomeFile || "hero"}.webp` })
+        : t("hero.exportNoWebp"),
+    );
+  };
+
+  const scaricaZip = async () => {
+    if (!editor) return;
+    setEsitoExport(null);
+    const webp = await editor.immagineDataUrl("webp", 1);
+    const png = await editor.immagineDataUrl("png", 1);
+    if (!webp && !png) {
+      setEsitoExport(t("hero.exportNoWebp"));
+      return;
+    }
+    const base = nomeFile || "hero";
+    // JSZip si carica solo qui: chi non esporta uno zip non ne paga i byte.
+    const { default: JSZip } = await import("jszip");
+    const zip = new JSZip();
+    const formati: string[] = [];
+    const aggiungi = (nome: string, dataUrl: string) => {
+      zip.file(nome, dataUrl.split(",")[1] ?? "", { base64: true });
+      formati.push(nome);
+    };
+    if (webp) aggiungi(`${base}.webp`, webp);
+    if (png) aggiungi(`${base}.png`, png);
+    zip.file(
+      "campi-seo.txt",
+      foglioSeo({ nome: base, alt, misura, formati }),
+    );
+    const blob = await zip.generateAsync({ type: "blob" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${base}.zip`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setEsitoExport(t("hero.exportFatto", { nome: `${base}.zip` }));
+  };
+
+  return (
+    <aside
+      data-testid="hero-sidebar"
+      className={cn(
+        "bg-white relative border-r z-[40] w-[360px] h-full flex flex-col",
+        activeTool === "hero" ? "visible" : "hidden",
+      )}
+    >
+      <ToolSidebarHeader title={t("hero.title")} />
+      <ScrollArea>
+        <div className="p-4 space-y-5">
+          <p className="text-[13.5px] leading-6 text-slate-600">{t("hero.hint")}</p>
+
+          {/* ── Dove verrà pubblicata: cambia i ritagli attesi, non la misura ── */}
+          <section>
+            <h3 className="text-[14px] font-semibold text-slate-800">{t("hero.dove")}</h3>
+            <div className="mt-2 grid gap-2" data-testid="hero-piattaforme">
+              {PIATTAFORME.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  aria-pressed={piattaforma === p.id}
+                  data-testid={`hero-piattaforma-${p.id}`}
+                  onClick={() => {
+                    setPiattaforma(p.id);
+                    if (guideAccese) ridisegnaGuide(true, focale, p.id);
+                  }}
+                  className={cn(
+                    "min-h-11 rounded-lg border px-3 py-2 text-left text-[14px] font-medium transition",
+                    piattaforma === p.id
+                      ? "border-primary bg-primary text-white"
+                      : "text-slate-700 hover:border-primary/50",
+                  )}
+                >
+                  {t(p.key)}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Zona sicura e punto focale (voce 13) ── */}
+          <section className="rounded-xl border p-3">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+              <Crop className="size-4 text-primary" aria-hidden />
+              {t("hero.zoneTitle")}
+            </h3>
+            <p className="mt-1 text-[13.5px] leading-6 text-slate-700" data-testid="hero-zona-misura">
+              {t("hero.zoneMisura", { w: String(zona.width), h: String(zona.height) })}
+            </p>
+            <button
+              type="button"
+              data-testid="hero-guide-toggle"
+              onClick={alternaGuide}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-[14px] font-medium text-white"
+            >
+              <ScanEye className="size-4" aria-hidden />
+              {guideAccese ? t("hero.zoneHide") : t("hero.zoneShow")}
+            </button>
+
+            <h4 className="mt-4 text-[14px] font-semibold text-slate-800">{t("hero.focale")}</h4>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.focaleHint")}</p>
+            {(["x", "y"] as const).map((asse) => (
+              <input
+                key={asse}
+                type="range"
+                min={0}
+                max={100}
+                value={Math.round(focale[asse] * 100)}
+                aria-label={asse}
+                data-testid={`hero-focale-${asse}`}
+                onChange={(event) => {
+                  const prossima = {
+                    ...focale,
+                    [asse]: Number(event.target.value) / 100,
+                  } as PuntoFocale;
+                  setFocale(prossima);
+                  if (guideAccese) ridisegnaGuide(true, prossima);
+                }}
+                className="mt-2 w-full"
+              />
+            ))}
+            <p
+              data-testid="hero-focale-esito"
+              className={cn(
+                "mt-2 text-[13.5px] leading-6",
+                focaleEsito.dentro ? "text-emerald-700" : "text-red-700",
+              )}
+            >
+              {focaleEsito.dentro
+                ? t("hero.focaleDentro")
+                : t("hero.focaleFuori", {
+                    dx: String(Math.abs(focaleEsito.scostamentoX)),
+                    dy: String(Math.abs(focaleEsito.scostamentoY)),
+                  })}
+            </p>
+            <p className="mt-2 text-[13px] leading-5 text-slate-500">{t("hero.zoneAvviso")}</p>
+          </section>
+
+          {/* ── Controllo di leggibilità: PROPONE, non corregge ── */}
+          <section className="rounded-xl border p-3">
+            <h3 className="text-[14px] font-semibold text-slate-800">{t("hero.leggibilita")}</h3>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.leggibilitaHint")}</p>
+            <button
+              type="button"
+              data-testid="hero-controlla"
+              onClick={controlla}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+            >
+              {t("hero.leggibilitaRun")}
+            </button>
+            {osservazioni !== null && (
+              <div data-testid="hero-osservazioni" className="mt-2 space-y-1.5">
+                {osservazioni.length === 0 ? (
+                  <p className="text-[13.5px] leading-6 text-emerald-700">
+                    {t("hero.leggibilitaOk")}
+                  </p>
+                ) : (
+                  osservazioni.map((riga, i) => (
+                    <p key={i} className="text-[13.5px] leading-6 text-slate-700">
+                      · {riga}
+                    </p>
+                  ))
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* ── Anteprima responsive (voce 14) ──
+              La griglia è a UNA colonna sotto i 380px del pannello e a due
+              sopra: su telefono il confronto va in verticale, o diventa uno
+              scorrimento orizzontale incontrollato (era scritto nel confine). */}
+          <section className="rounded-xl border p-3">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+              <Eye className="size-4 text-primary" aria-hidden />
+              {t("hero.anteprimaTitle")}
+            </h3>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.anteprimaHint")}</p>
+            <p className="mt-2 text-[13.5px] leading-6 text-slate-700" data-testid="hero-peggiore">
+              {t("hero.anteprimaPeggiore", {
+                schermo: t(peggiore.schermo.key),
+                n: String(peggiore.persaPercento),
+              })}
+            </p>
+            <button
+              type="button"
+              data-testid="hero-anteprima"
+              onClick={scatta}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+            >
+              {t("hero.anteprimaRun")}
+            </button>
+            {scatto && (
+              <div
+                data-testid="hero-anteprime"
+                className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"
+              >
+                {ritagli.map((r) => (
+                  <figure key={r.schermo.id} data-testid={`hero-schermo-${r.schermo.id}`}>
+                    {/* ⚠️ Uno SFONDO, non un `<img>`. Due motivi, e nessuno dei
+                        due è la regola di lint: (1) questa è un'immagine
+                        **decorativa** — il contenuto vero è il foglio, che sta
+                        lì accanto — e un `<img alt="">` chiede a chi legge con
+                        uno screen reader di ignorare quattro elementi uno per
+                        uno; (2) `background-size: cover` fa esattamente il
+                        ritaglio centrato che calcoliamo in
+                        `ritaglioCentrato`, quindi il numero e ciò che si vede
+                        non possono divergere: è il browser a fare il taglio,
+                        non noi una seconda volta. */}
+                    <div
+                      role="img"
+                      aria-label={t(r.schermo.key)}
+                      style={{
+                        ...stileRiquadro(r.schermo.rapporto),
+                        backgroundImage: `url(${scatto})`,
+                      }}
+                      className="w-full overflow-hidden rounded-md border bg-slate-100 bg-cover bg-center"
+                    />
+                    <figcaption className="mt-1 flex items-baseline justify-between text-[13px] text-slate-600">
+                      <span>{t(r.schermo.key)}</span>
+                      <span className={cn(r.persaPercento >= 40 && "font-semibold text-red-700")}>
+                        {t("hero.persa", { n: String(r.persaPercento) })}
+                      </span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* ── Esportazione coi campi SEO (voce 16) ── */}
+          <section className="rounded-xl border p-3">
+            <h3 className="flex items-center gap-2 text-[14px] font-semibold text-slate-800">
+              <Download className="size-4 text-primary" aria-hidden />
+              {t("hero.exportTitle")}
+            </h3>
+            <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("hero.exportHint")}</p>
+
+            <label className="mt-3 block text-[13.5px] font-medium text-slate-700">
+              {t("hero.nomeFile")}
+              <input
+                type="text"
+                value={nomeFile}
+                data-testid="hero-nome-file"
+                onFocus={proponi}
+                onChange={(event) => {
+                  setSeoToccato(true);
+                  setNomeFile(event.target.value);
+                }}
+                className="mt-1 h-11 w-full rounded-lg border px-2.5 text-[16px]"
+              />
+            </label>
+            <label className="mt-3 block text-[13.5px] font-medium text-slate-700">
+              {t("hero.testoAlt")}
+              <textarea
+                value={alt}
+                rows={2}
+                data-testid="hero-alt"
+                onFocus={proponi}
+                onChange={(event) => {
+                  setSeoToccato(true);
+                  setAlt(event.target.value);
+                }}
+                className="mt-1 w-full resize-y rounded-lg border px-2.5 py-2 text-[16px] leading-6"
+              />
+            </label>
+
+            {avvisiSeo.length > 0 && (
+              <div data-testid="hero-seo-avvisi" className="mt-2 space-y-1.5">
+                {avvisiSeo.map((a, i) => (
+                  <p key={i} className="text-[13.5px] leading-6 text-slate-700">
+                    · {t(CHIAVE_SEO[a.motivo], {
+                      valore: String(a.valore ?? ""),
+                      parola: a.parola ?? "",
+                    })}
+                  </p>
+                ))}
+              </div>
+            )}
+
+            <button
+              type="button"
+              data-testid="hero-export-webp"
+              onClick={scaricaWebp}
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-[14px] font-medium text-white"
+            >
+              {t("hero.exportWebp")}
+            </button>
+            <button
+              type="button"
+              data-testid="hero-export-zip"
+              onClick={scaricaZip}
+              className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2.5 text-[14px] font-medium text-slate-700 transition hover:border-primary/50"
+            >
+              {t("hero.exportZip")}
+            </button>
+            {esitoExport && (
+              <p data-testid="hero-export-esito" role="status" className="mt-2 text-[13.5px] leading-6 text-slate-700">
+                {esitoExport}
+              </p>
+            )}
+          </section>
+        </div>
+      </ScrollArea>
+      <ToolSidebarClose onClick={() => onChangeActiveTool("select")} />
+    </aside>
+  );
+};

@@ -62,9 +62,17 @@ const defaultRail = page.locator('[data-testid^="sidebar-"]');
 // Il numero e' scritto a mano apposta: e' un CONTRATTO, non una misura. La
 // barra e' la prima cosa che si vede aprendo l'editor, e nessuno deve poterci
 // aggiungere una voce senza accorgersene.
+//
+// ── QUINDICI DAL 2/8, e il contratto ha funzionato ──
+// Si aggiunge **Hero** (zone sicure, anteprima responsive, export SEO). Questo
+// controllo e' diventato rosso, che e' esattamente il suo mestiere: la voce
+// nuova non e' entrata di nascosto, e' entrata con qualcuno che ha dovuto
+// scrivere perche'. Il perche' e' quello di sempre — «uno strumento nascosto
+// dietro le preferenze non lo trova nessuno» — e sta anche nel manifesto,
+// accanto a `defaultVisible: true`.
 check(
-  (await defaultRail.count()) === 14,
-  "la rail mantiene le quattordici voci visibili di default (con Penna, Mockup e Anima)",
+  (await defaultRail.count()) === 15,
+  "la rail mantiene le quindici voci visibili di default (con Penna, Mockup, Anima e Hero)",
 );
 check(await page.getByTestId("sidebar-settings").isVisible(), "Impostazioni resta sempre raggiungibile");
 check((await page.getByTestId("sidebar-frames").count()) === 0, "Cornici resta nascosta di default");
