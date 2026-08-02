@@ -1,55 +1,27 @@
+import { RichiesteVotabili } from "./richieste-votabili";
 import type { Metadata } from "next";
 import { Briciole } from "@/components/briciole";
 import Link from "next/link";
-import { unstable_cache } from "next/cache";
-import { desc, eq } from "drizzle-orm";
 
-import { db } from "@/db/drizzle";
-import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.02-94";
+const ROADMAP_VERSION = "2026.08.02-95";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
 const UPDATED_AT = "2 agosto 2026";
 
-// ── PROTOTIPO: roadmap alimentata dai ticket utenti (Marco 23/7) ────────────
-// Un admin promuove un ticket (di norma un "suggerimento") impostando
-// roadmapPublic=true dal pannello admin; qui mostriamo SOLO il subject approvato
-// e lo stato, mai l'utente. Resiliente: DB muto / colonne non ancora migrate →
-// lista vuota (mai crash della pagina). Cache 60s. Regole voto/moderazione: TBD.
-type RoadmapRequest = { subject: string; status: string };
-
-const getRoadmapRequests = unstable_cache(
-  async (): Promise<RoadmapRequest[]> => {
-    try {
-      const rows = await db
-        .select({ subject: tickets.subject, status: tickets.roadmapStatus })
-        .from(tickets)
-        .where(eq(tickets.roadmapPublic, true))
-        .orderBy(desc(tickets.updatedAt))
-        .limit(12);
-      return rows.map((r) => ({
-        subject: r.subject,
-        status: r.status ?? "proposto",
-      }));
-    } catch {
-      return [];
-    }
-  },
-  ["public-roadmap-requests-v1"],
-  { revalidate: 60, tags: ["roadmap-requests"] },
-);
-
-const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
-  proposto: { label: "Proposto", className: "border-violet-700 bg-violet-950 text-violet-200" },
-  "in-arrivo": { label: "In arrivo", className: "border-amber-700 bg-amber-950 text-amber-200" },
-  fatto: { label: "Fatto", className: "border-emerald-700 bg-emerald-950 text-emerald-200" },
-};
+// ── LA ROADMAP ALIMENTATA DAI TICKET (Marco 23/7, votabile dal 2/8) ────────
+// L'elenco NON si legge piu' qui: sta in `richieste-votabili.tsx`, dal client.
+// Il motivo e' che «l'ho votata io» dipende da chi guarda, e questa pagina e'
+// in cache per 60 secondi — servire un voto in cache vorrebbe dire mostrare a
+// una persona il voto di un'altra. Le regole del voto stanno in
+// `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // Release 2026.08.02-95
+  "Le richieste che approviamo dai vostri ticket adesso si votano: un account un voto, e si puo' togliere. I voti ordinano la lista e dicono cosa vi interessa di piu', ma non fanno partire il lavoro da soli — nessuna soglia promuove niente in automatico. Quando una richiesta arriva, chi l'aveva votata viene avvisato",
   // Release 2026.08.02-94 — non si vede da fuori: e' una rete sotto gli
   // aggiornamenti futuri di Next e webpack.
   "Un controllo in più prima di ogni aggiornamento: gli avvisi che il sistema di costruzione già produce sono ora messi per iscritto uno per uno, e se dopo un aggiornamento ne comparisse uno nuovo la consegna si ferma invece di passare inosservata",
@@ -441,9 +413,9 @@ const autonomous = [
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
   "Diagrammi di flusso scritti dall'AI: oggi le caselle si dispongono da sole seguendo le frecce, manca il passaggio da una descrizione a parole",
   "Studio Video: transizioni e titoli animati, più il ritaglio — i sottotitoli automatici, la velocità delle clip e le tracce separate ci sono già",
+  "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
-  "Voto e moderazione della roadmap, SDK plugin preparatorio e workflow n8n esportabili",
   // ── Hero e banner web (31/7): la categoria e i cinque preset sono arrivati,
   // queste sei sono il resto della richiesta.
   "Hero Shopify: una coppia desktop e telefono collegata dentro lo stesso progetto, con la versione per telefono ricomposta e non semplicemente schiacciata",
@@ -547,7 +519,6 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicRoadmapPage() {
-  const requests = await getRoadmapRequests();
   const fullRevision = process.env.VERCEL_GIT_COMMIT_SHA;
   const revision = fullRevision?.slice(0, 7) ?? "sviluppo";
   const revisionUrl = fullRevision
@@ -729,38 +700,12 @@ export default async function PublicRoadmapPage() {
               Richiesto dai nostri utenti
             </h2>
             <p className="mt-4 text-lg leading-8 text-slate-300">
-              Le richieste che approviamo dai vostri ticket entrano qui. È un
-              primo prototipo: presto potrete anche votare le idee.
+              Le richieste che approviamo dai vostri ticket entrano qui, e da
+              oggi <b>si votano</b>: un account, un voto, e si può togliere.
             </p>
           </div>
 
-          {requests.length > 0 ? (
-            <ul className="mt-8 grid gap-3 md:grid-cols-2">
-              {requests.map((req, index) => {
-                const badge = REQUEST_BADGE[req.status] ?? REQUEST_BADGE.proposto;
-                return (
-                  <li
-                    key={`${index}-${req.subject}`}
-                    className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-[#171a21] p-5"
-                  >
-                    <span className="text-[16px] leading-7 text-slate-200">
-                      {req.subject}
-                    </span>
-                    <span
-                      className={`shrink-0 rounded-full border px-3 py-1 text-[13px] font-bold ${badge.className}`}
-                    >
-                      {badge.label}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="mt-8 rounded-2xl border border-dashed border-white/15 bg-white/5 p-6 text-[16px] leading-7 text-slate-400">
-              Ancora nessuna richiesta approvata da mostrare. Inviaci un ticket
-              con il tuo suggerimento: quelli che promuoviamo compariranno qui.
-            </p>
-          )}
+          <RichiesteVotabili />
         </section>
 
         <footer className="border-t border-white/10 py-8 text-[15px] leading-7 text-slate-400">

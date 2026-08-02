@@ -2262,7 +2262,6 @@ const CODA_CANONICA = [
   { nome: "diagrammi dal testo", stato: "Diagrammi di flusso dal testo", pubblica: "Diagrammi di flusso scritti dall'AI" },
   { nome: "transizioni video", stato: "transizioni e titoli animati", pubblica: "transizioni e titoli animati" },
   { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
-  { nome: "voto roadmap", stato: "Voto e moderazione della roadmap", pubblica: "Voto e moderazione della roadmap" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
@@ -2323,6 +2322,7 @@ const CHIUSE = [
   { nome: "calibrazione MUSA V2 (rel. 88)", frase: "Calibrazione di MUSA V2" },
   { nome: "briciole di pane (rel. 92)", frase: "riciole di pane su tutte le pagine" },
   { nome: "pagina dei traguardi (rel. 93)", frase: "Pagina profilo dei traguardi" },
+  { nome: "voto sulla roadmap (rel. 95)", frase: "Voto e moderazione della roadmap" },
 ];
 for (const voce of CHIUSE) {
   check(
@@ -2770,11 +2770,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; i warning del build sono dichiarati") &&
-    stato.includes("Consegna precedente &mdash; la pagina dei traguardi") &&
-    stato.includes("Consegna 91 &mdash; il caricamento passa alla versione nuova") &&
+  stato.includes("Ultima consegna &mdash; il voto sulla roadmap") &&
+    stato.includes("Consegna precedente &mdash; i warning del build sono dichiarati") &&
+    stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 94 in cima, e sotto la 93, la 91 e la 85",
+  "docs/STATO.html ha le schede della release 95 in cima, e sotto la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -3051,6 +3051,61 @@ check(
     continua.includes("2026.08.01-90") &&
     publicPage.includes("arriva davvero"),
   "la release 90 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 95 (2/8) — il voto sulla roadmap (voce 8) ──────────────────────
+// ⚠️ IL VOTO ORDINA, NON PROMUOVE. E' la regola che tutti si aspettano diversa,
+// ed e' la piu' importante: una soglia automatica e' una promessa presa da un
+// contatore. Se un giorno comparisse, queste righe diventano rosse.
+const regoleVoto = read("src/lib/roadmap-voti.ts").replace(/^\s*[/*].*$/gm, "");
+const storeVoto = read("src/lib/server/roadmap-voti-store.ts").replace(/^\s*[/*].*$/gm, "");
+const rottaVoto = read("src/app/api/[[...route]]/roadmap.ts").replace(/^\s*[/*].*$/gm, "");
+check(
+  ![regoleVoto, storeVoto, rottaVoto].some((t) => /soglia|threshold/i.test(t)),
+  "nessuna soglia promuove una richiesta da sola: il voto ordina e basta",
+);
+check(
+  read("src/app/(marketing)/roadmap/richieste-votabili.tsx").includes(
+    "Non fanno partire il lavoro da soli",
+  ),
+  "la pagina dice a chi vota che il voto non fa partire il lavoro",
+);
+// ⚠️ IL TITOLO PUBBLICO. Fino al 2/8 la roadmap mostrava il subject scritto
+// dall'utente: bastava promuovere un ticket con un insulto nell'oggetto.
+check(
+  read("src/app/admin/tickets/page.tsx").includes("!titoloPubblicabile(current.roadmapTitolo)") &&
+    read("src/lib/server/admin-migrations.ts").includes(
+      'ADD COLUMN IF NOT EXISTS "roadmapTitolo"',
+    ),
+  "senza titolo pubblico riscritto non si pubblica sulla roadmap",
+);
+// L'UNICITA' STA NEL DATABASE: un `if` si supera correndo, un indice no.
+check(
+  read("src/lib/server/admin-migrations.ts").includes(
+    'ON "roadmap_vote" ("ticketId", "userId")',
+  ) && storeVoto.includes('ON CONFLICT ("ticketId", "userId") DO NOTHING'),
+  "un account un voto, garantito dall'indice e non da un controllo",
+);
+// LA LETTURA RESTA PUBBLICA: `verifyAuth()` l'avrebbe resa un'area riservata.
+check(
+  !rottaVoto.slice(rottaVoto.indexOf('.get("/"'), rottaVoto.indexOf(".post(")).includes(
+    "verifyAuth()",
+  ),
+  "la roadmap si legge senza account: solo il voto chiede di entrare",
+);
+// LA PROVA IN BROWSER guarda il RITORNO INDIETRO, che e' il difetto silenzioso.
+check(
+  existsSync(resolve(root, "e2e/smoke-roadmap-voti.mjs")) &&
+    pkg.includes("smoke-roadmap-voti.mjs") &&
+    read("e2e/smoke-roadmap-voti.mjs").includes("il numero TORNA com'era"),
+  "la prova in browser verifica che un voto rifiutato non resti sullo schermo",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.02-95") &&
+    changelog.includes("2026.08.02-95") &&
+    continua.includes("2026.08.02-95") &&
+    publicPage.includes("nessuna soglia promuove niente in automatico"),
+  "la release 95 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ── Release 94 (2/8) — i warning del build sono dichiarati ─────────────────

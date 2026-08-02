@@ -192,9 +192,14 @@ export const tickets = pgTable("ticket", {
   refId: text("refId"),
   // Prototipo roadmap-da-ticket (Marco 23/7): un admin può promuovere un ticket
   // (di norma un "suggerimento") sulla roadmap PUBBLICA. Viene mostrato solo il
-  // subject approvato, mai l'utente. Regole di voto/moderazione: da definire.
+  // subject approvato, mai l'utente. Le regole di voto e moderazione stanno in
+  // `lib/roadmap-voti.ts` dal 2/8 (voce 8): un account un voto, il voto ordina e
+  // non promuove, e senza titolo pubblico non si pubblica.
   roadmapPublic: boolean("roadmapPublic").notNull().default(false),
   roadmapStatus: text("roadmapStatus"),
+  // Il titolo PUBBLICO, riscritto dall'admin (2/8, voce 8). Non e' il subject:
+  // quello l'ha scritto un utente e finirebbe sul sito cosi' com'e'.
+  roadmapTitolo: text("roadmapTitolo"),
   createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
   updatedAt: timestamp("updatedAt", { mode: "date" }).notNull().defaultNow(),
 }, (table) => [

@@ -31,6 +31,7 @@ import maintenance from "./maintenance";
 import mcp from "./mcp";
 import productAnalytics from "./product-analytics";
 import quest from "./quest";
+import roadmap from "./roadmap";
 import team from "./team";
 import portfolio from "./portfolio";
 import smtp from "./smtp";
@@ -87,6 +88,7 @@ const routes = app
   .route("/mcp", mcp)
   .route("/analytics", productAnalytics)
   .route("/quest", quest)
+  .route("/roadmap", roadmap)
   .route("/team", team)
   .route("/portfolio", portfolio)
   .route("/admin/smtp", smtp)

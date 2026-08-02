@@ -69,6 +69,9 @@ import {
   chiudiSegnalazioni,
   commentiSegnalati,
 } from "@/lib/server/admin-segnalazioni";
+import { conteggiAdmin } from "@/lib/server/admin-conteggi";
+import { TITOLO_MAX } from "@/lib/roadmap-voti";
+import { avvisaChiHaVotato } from "@/lib/server/roadmap-voti-store";
 import { contaTicket, elencoTicket } from "@/lib/server/admin-ticket-letture";
 import {
   applicaModerazione,
@@ -425,39 +428,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
   )
   .get("/stats", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
-    const one = async (q: Promise<{ n: number }[]>) => {
-      try {
-        const r = await q;
-        return Number(r[0]?.n ?? 0);
-      } catch {
-        return null;
-      }
-    };
-    try {
-      await ensureProductAnalyticsTables();
-    } catch {}
-    const [nUsers, nProjects, nFeedback, nActivity, nProduct] = await Promise.all([
-      one(db.select({ n: sql<number>`count(*)::int` }).from(users)),
-      one(db.select({ n: sql<number>`count(*)::int` }).from(projects)),
-      one(db.select({ n: sql<number>`count(*)::int` }).from(feedback)),
-      one(db.select({ n: sql<number>`count(*)::int` }).from(activityLog)),
-      one(
-        db
-          .select({
-            n: sql<number>`count(DISTINCT COALESCE(${productEvents.userId}, 'anon:' || ${productEvents.anonymousId}))::int`,
-          })
-          .from(productEvents)
-          .where(sql`${productEvents.occurredAt} > now() - interval '7 days'`),
-      ),
-    ]);
-    return c.json({
-      ok: true,
-      users: nUsers,
-      projects: nProjects,
-      feedback: nFeedback,
-      activity: nActivity,
-      product: nProduct,
-    });
+    return c.json({ ok: true, ...(await conteggiAdmin()) });
   })
   .get("/feedback", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
@@ -704,6 +675,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
           .enum(["proposto", "in-arrivo", "fatto"])
           .nullable()
           .optional(),
+        // Il titolo pubblico (2/8): senza, si pubblicherebbe il subject scritto
+        // da un utente. Il perche' e' in `lib/roadmap-voti.ts`.
+        roadmapTitolo: z.string().trim().max(TITOLO_MAX).nullable().optional(),
       }),
     ),
     async (c) => {
@@ -718,6 +692,12 @@ const app = new Hono<{ Variables: AdminVariables }>()
           .where(eq(tickets.id, id))
           .returning();
         if (!data[0]) return c.json({ error: "not-found" }, 404);
+        // Il ciclo ticket -> rilascio si chiude qui: chi aveva votato una
+        // richiesta viene avvisato quando arriva, una volta sola. Non blocca la
+        // risposta — la cosa e' arrivata comunque.
+        if (input.roadmapStatus === "fatto") {
+          await avvisaChiHaVotato(id, data[0].roadmapTitolo ?? data[0].subject);
+        }
         return c.json({ data: data[0] });
       } catch {
         return c.json({ error: "unavailable" }, 503);

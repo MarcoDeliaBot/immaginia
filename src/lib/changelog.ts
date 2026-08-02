@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-95",
+    date: "2026-08-02",
+    title: "Le richieste sulla roadmap adesso si votano",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Le richieste che approviamo dai vostri ticket si votano: serve un account, si vota una volta sola e si puo' togliere il voto. I voti ordinano la lista e dicono cosa vi interessa di piu'.",
+      },
+      {
+        kind: "migliorato",
+        text: "I voti NON fanno partire il lavoro da soli: nessuna soglia promuove niente in automatico. Cosa entra in produzione lo decidiamo noi, e qui trovate scritto quando succede.",
+      },
+      {
+        kind: "nuovo",
+        text: "Quando una richiesta che avevi votato viene consegnata, ricevi un avviso. Una volta sola.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-94",
     date: "2026-08-02",
     title: "Un controllo in piu' prima di ogni aggiornamento",

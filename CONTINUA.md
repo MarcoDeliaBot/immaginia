@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-93). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-95). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -187,6 +187,67 @@ ripristinato, **407/407**.
 *(E il controllo ha pescato sé stesso al primo giro: `&#171;` e `&#187;` — le
 virgolette basse — per una regex sono tre cifre. Sesto caso in questo progetto,
 e stavolta l'ho scoperto dal rosso invece che dopo.)*
+
+---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-95: il voto sulla roadmap
+
+**Voce 8 chiusa.** Il confine: «regole di voto/moderazione: da definire —
+**definirle e' il lavoro**». Il pulsante e' mezz'ora; le regole stanno in
+`lib/roadmap-voti.ts`, che e' il posto dove si va a leggerle.
+
+### ⚠️ Il voto ORDINA, non promuove
+
+Nessuna soglia sposta una richiesta da «proposto» a «in arrivo». Una soglia
+automatica e' **una promessa presa da un contatore**: cento persone votano e
+all'improvviso c'e' un impegno che nessuno ha deciso di prendere, su una cosa
+che magari costa tre mesi o dipende da un fornitore. Il voto dice *cosa
+interessa* e in che ordine. Una prova cerca la parola «soglia» nei tre file.
+
+### ⚠️ Il titolo pubblico non era il titolo pubblico
+
+Buco aperto fino a oggi: la roadmap mostrava il `subject` **cosi' com'e' scritto
+dall'utente**. Bastava promuovere un ticket con un insulto, un nome proprio o un
+indirizzo email nell'oggetto per pubblicarlo sul sito. Adesso c'e'
+`roadmapTitolo`, che l'admin riscrive: senza, il pulsante «Pubblica» resta
+spento. E' la moderazione vera di questa voce.
+
+### Le altre regole
+
+- **Un account, un voto**, revocabile, garantito da `UNIQUE(ticketId, userId)`.
+  Un `if` si supera correndo, un indice no. Il tetto orario per persona e' una
+  difesa **diversa**: l'indice non impedisce a uno script di votarne trecento.
+- **Non si vota cio' che e' fatto**: il voto decide la coda. Resta visibile,
+  perche' sparire toglierebbe la prova che il ciclo funziona.
+- **Esce il titolo, lo stato e un numero.** Mai l'autore, mai i votanti: un
+  elenco di chi ha votato cosa e' un profilo di opinioni.
+- **Il ciclo si chiude**: chi ha votato viene avvisato quando arriva, una volta
+  sola (stesso lucchetto delle notifiche dei traguardi).
+
+### La pagina e' in cache, il voto no
+
+Servire «l'ho votata io» da una pagina in cache vorrebbe dire mostrare a una
+persona il voto di un'altra. L'elenco arriva dal client e la vecchia query lato
+server e' stata **tolta**: due sorgenti per la stessa lista divergono. La
+lettura resta pubblica (`getAuthUser`, non `verifyAuth()`).
+
+### Un difetto trovato dalla prova — nella prova
+
+Il pulsante e' ottimistico; la parte delicata e' il ritorno indietro quando il
+server rifiuta. La prova e' andata rossa proprio li', **ma il difetto era suo**:
+il finto server rispondeva sempre ripartendo dal numero iniziale. Corretto il
+mock, non il componente — un mock che mente fa cercare il difetto nel posto
+sbagliato.
+
+### Settima estrazione
+
+`admin.ts` a 1.157/1.146 → i conteggi in cima al pannello sono usciti in
+`lib/server/admin-conteggi.ts`, tetto a **1.126**. Nel farlo e' rimasto scritto
+che quei conteggi possono valere `null`, e `null` **non e' zero**.
+
+### Prove
+
+25 unitarie nuove, prova in browser 13/13.
 
 ---
 

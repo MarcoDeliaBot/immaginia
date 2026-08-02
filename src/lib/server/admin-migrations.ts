@@ -69,6 +69,8 @@ export const MIGRATED_TABLES = [
   "ticket_message.bozza",
   "moderation_action",
   "proposta",
+  "roadmap_vote",
+  "ticket.roadmapTitolo",
 ] as const;
 
 // Applica tutte le migrazioni, in ordine. Idempotente: rilanciarla non fa
@@ -747,6 +749,7 @@ export const runAdminMigrations = async (): Promise<void> => {
   await v34();
   await v35();
   await v36();
+  await v37();
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1123,5 +1126,40 @@ const v36 = async () => {
   await db.execute(sql`
     CREATE INDEX IF NOT EXISTS "proposta_stato_idx"
     ON "proposta" ("stato", "createdAt" DESC)
+  `);
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// v37 - IL VOTO SULLA ROADMAP (2/8, voce 8 della coda).
+//
+// ── IL VINCOLO STA NEL DATABASE, NON IN UN `if` ──
+// `UNIQUE ("ticketId", "userId")`: un voto per persona per richiesta, garantito
+// dallo schema. Due clic ravvicinati o due schede aperte sono modi NORMALI di
+// mandare due volte la stessa richiesta, e nessuno dei due produce un errore -
+// e' la stessa ragione del lucchetto sulle proposte (rel. 87). Un controllo
+// scritto nel codice si puo' saltare aprendo l'API a mano; un indice no.
+//
+// ── IL TITOLO PUBBLICO E' UNA COLONNA NUOVA, E SERVE ──
+// Fino a oggi la roadmap pubblica mostrava il `subject` del ticket **cosi'
+// com'e' scritto dall'utente**: bastava promuovere un ticket con un insulto o
+// un indirizzo email nell'oggetto per pubblicarlo sul sito. `roadmapTitolo` e'
+// il testo che l'admin riscrive prima di promuovere - la moderazione vera di
+// questa voce, non un vezzo.
+// ─────────────────────────────────────────────────────────────────────────────
+const v37 = async () => {
+  await db.execute(sql`
+    CREATE TABLE IF NOT EXISTS "roadmap_vote" (
+      "id" text PRIMARY KEY,
+      "ticketId" text NOT NULL,
+      "userId" text NOT NULL,
+      "createdAt" timestamp NOT NULL DEFAULT now()
+    )
+  `);
+  await db.execute(sql`
+    CREATE UNIQUE INDEX IF NOT EXISTS "roadmap_vote_unique"
+    ON "roadmap_vote" ("ticketId", "userId")
+  `);
+  await db.execute(sql`
+    ALTER TABLE "ticket" ADD COLUMN IF NOT EXISTS "roadmapTitolo" text
   `);
 };

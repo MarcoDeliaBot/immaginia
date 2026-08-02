@@ -137,8 +137,17 @@ const publicPages = [
 ];
 for (const page of publicPages) {
   const source = read(page);
+  // ⚠️ Dal 2/8 c'è un terzo modo di essere al sicuro, ed è il migliore: **non
+  // toccare il database affatto**. La roadmap pubblica leggeva le richieste
+  // qui; da quando si votano, l'elenco arriva dal client (una pagina in cache
+  // non può servire «l'ho votata io»), e questa pagina non ha più nessuna
+  // query da proteggere. Pretendere un `catch` da un file che non interroga
+  // niente vorrebbe dire chiedere un cerotto su una ferita che non c'è.
+  const interroga = /db\s*$|db\.execute|db\.select|unstable_cache/.test(source);
   const safe =
-    source.includes("catch") || source.includes("verifyQuestCertificate");
+    !interroga ||
+    source.includes("catch") ||
+    source.includes("verifyQuestCertificate");
   check(safe, `${page} regge un database muto`);
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { TITOLO_MAX, titoloPubblicabile } from "@/lib/roadmap-voti";
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -37,6 +38,7 @@ type Ticket = {
   // Prototipo roadmap-da-ticket (Marco 23/7): promozione alla roadmap pubblica.
   roadmapPublic?: boolean;
   roadmapStatus?: string | null;
+  roadmapTitolo?: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -148,7 +150,7 @@ export default function AdminTicketsPage() {
   };
 
   const patchTicket = async (
-    patch: Partial<Pick<Ticket, "status" | "priority" | "category" | "roadmapPublic" | "roadmapStatus">>,
+    patch: Partial<Pick<Ticket, "status" | "priority" | "category" | "roadmapPublic" | "roadmapStatus" | "roadmapTitolo">>,
   ) => {
     if (!current) return;
     setSaving(true);
@@ -308,6 +310,36 @@ export default function AdminTicketsPage() {
                       sulla roadmap pubblica e ne imposta lo stato mostrato.
                       Pubblichiamo SOLO l'oggetto del ticket, mai l'utente. */}
                   <div className={cn("rounded-xl border p-4", current.roadmapPublic ? "border-violet-300 bg-violet-50" : "border-slate-200 bg-slate-50")}>
+                    {/* ⚠️ IL TITOLO PUBBLICO (2/8, voce 8).
+                        Fino a oggi la roadmap mostrava il `subject` COSI' COM'E'
+                        scritto dall'utente: bastava promuovere un ticket con un
+                        insulto o un indirizzo email nell'oggetto per metterlo
+                        sul sito. Qui si riscrive, e senza un titolo riscritto il
+                        pulsante di pubblicazione resta spento. E' la moderazione
+                        vera di questa voce, non un vezzo. */}
+                    <label className="mb-3 block">
+                      <span className="mb-1 block text-xs font-semibold text-slate-700">
+                        Titolo pubblico — quello che si legge su /roadmap
+                      </span>
+                      <input
+                        data-testid="admin-ticket-roadmap-titolo"
+                        defaultValue={current.roadmapTitolo ?? ""}
+                        maxLength={TITOLO_MAX}
+                        placeholder={`Riscrivi l'oggetto per il pubblico (era: «${current.subject.slice(0, 60)}»)`}
+                        onBlur={(e) => {
+                          const v = e.target.value.trim();
+                          if (v !== (current.roadmapTitolo ?? "")) void patchTicket({ roadmapTitolo: v || null });
+                        }}
+                        className="h-10 w-full rounded-xl border bg-white px-3 text-sm text-slate-900"
+                      />
+                      {!titoloPubblicabile(current.roadmapTitolo) && (
+                        <span className="mt-1 block text-xs text-amber-700">
+                          Senza un titolo pubblico non si pubblica: l&apos;oggetto
+                          del ticket l&apos;ha scritto un utente, e finirebbe sul
+                          sito cosi&apos; com&apos;e&apos;.
+                        </span>
+                      )}
+                    </label>
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="mr-auto flex items-center gap-2">
                         <Megaphone className={cn("size-5 shrink-0", current.roadmapPublic ? "text-violet-600" : "text-slate-400")} />
@@ -323,7 +355,7 @@ export default function AdminTicketsPage() {
                       <button
                         type="button"
                         data-testid="admin-ticket-roadmap-toggle"
-                        disabled={saving}
+                        disabled={saving || (!current.roadmapPublic && !titoloPubblicabile(current.roadmapTitolo))}
                         onClick={() => void patchTicket({
                           roadmapPublic: !current.roadmapPublic,
                           ...(!current.roadmapPublic && !current.roadmapStatus ? { roadmapStatus: "proposto" } : {}),

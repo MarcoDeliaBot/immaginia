@@ -136,10 +136,13 @@ check(
 // estrarre, non alzarlo. Le due query della sezione «utenti» sono passate in
 // `lib/server/admin-users.ts`, e la soglia SCENDE con la misura invece di
 // restare dov'era: un tetto che non si abbassa mai diventa un permesso.
+// 1.125 dal 2/8 (-21): le rotte del voto sulla roadmap (voce 8) l'avevano
+// portato a 1.157. Settima estrazione: i conteggi in cima al pannello sono
+// usciti in `lib/server/admin-conteggi.ts`, e il tetto e' sceso con loro.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_146,
+  1_126,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande

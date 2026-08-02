@@ -60,6 +60,26 @@ try {
   const toggleLabel1 = await p.locator('[data-testid="admin-ticket-roadmap-toggle"]').innerText();
   check(/Pubblica sulla roadmap/i.test(toggleLabel1), `pulsante mostra "Pubblica sulla roadmap" (era: ${toggleLabel1})`);
 
+  // ⚠️ SENZA TITOLO PUBBLICO NON SI PUBBLICA (2/8, voce 8).
+  // Fino al 2/8 questa prova premeva il pulsante e basta, e infatti e' andata
+  // rossa appena la regola e' entrata: la roadmap mostrava il `subject` scritto
+  // dall'utente, quindi bastava promuovere un ticket con un insulto nell'oggetto
+  // per metterlo sul sito. Il pulsante ora resta spento finche' l'admin non
+  // riscrive il titolo — e questa e' la verifica che lo prova.
+  check(
+    await p.locator('[data-testid="admin-ticket-roadmap-toggle"]').isDisabled(),
+    "⚠️ senza titolo pubblico il pulsante «Pubblica» e' spento",
+  );
+
+  await p.locator('[data-testid="admin-ticket-roadmap-titolo"]').fill("Esporta in SVG");
+  await p.locator('[data-testid="admin-ticket-roadmap-titolo"]').blur();
+  await p.waitForTimeout(400);
+  const titoloPatch = patches[patches.length - 1];
+  check(
+    titoloPatch?.roadmapTitolo === "Esporta in SVG",
+    `il titolo pubblico arriva al server: ${JSON.stringify(titoloPatch)}`,
+  );
+
   // promuovi
   await p.locator('[data-testid="admin-ticket-roadmap-toggle"]').click();
   await p.waitForSelector('[data-testid="admin-ticket-roadmap-status"]', { timeout: 15000 });
