@@ -128,7 +128,7 @@ export const AdminUsersSection = ({
                           onClick={() =>
                             setExpandedUserId((current) => current === u.id ? null : u.id)
                           }
-                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-2.5 font-semibold text-primary transition hover:bg-primary/5 disabled:cursor-default disabled:border-transparent disabled:text-slate-500"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 font-semibold text-primary transition hover:bg-primary/5 disabled:cursor-default disabled:border-transparent disabled:text-slate-500"
                         >
                           {u.projects}
                           {u.projects > 0 && (

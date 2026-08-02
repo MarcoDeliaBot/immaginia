@@ -18,6 +18,33 @@
 //
 // Chiuse per difetto, con il titolo sempre leggibile: la pagina diventa un
 // indice, e chi cerca qualcosa la trova senza scorrere venti schermate.
+//
+// ── IL CONFINE (2/8, Marco: «la pagina admin è troppo disordinata») ──
+// Estendendo i blocchi a TUTTE le sezioni — template, feedback, segnalazioni,
+// attività — la richiusura smette di essere gratis. Finché a chiudersi erano
+// migrazione e diagnostica, dietro il titolo c'era uno strumento: chiuso o
+// aperto, non cambiava niente finché non lo cercavi. Dietro «Commenti
+// segnalati» c'è invece una **coda**, e tre segnalazioni che aspettano non
+// possono sparire perché ho deciso io che la sezione è rara.
+//
+// Quindi la regola, e vale per ogni blocco nuovo:
+//
+//   **chiudere nasconde il contenuto, mai il numero.**
+//
+// Il conteggio vive nel titolo, cioè nella parte che si vede sempre. Un blocco
+// con una coda dentro e nessun `conteggio` è un difetto, non una scelta di
+// stile: significa che per sapere se c'è del lavoro devi aprire dodici blocchi
+// — esattamente il problema che i blocchi dovevano risolvere.
+//
+// Il corollario è che «aperto o chiuso» si decide sulla **frequenza**, non
+// sulla lunghezza: i cinque contatori restano fuori da qui perché si guardano
+// ogni volta, non perché sono corti.
+//
+// ── E IL TELEFONO ──
+// Il titolo è la cosa che si tocca, quindi è lui a dover essere comodo: 56px
+// di altezza minima, che è sopra i 44 raccomandati e sotto l'ingombro di una
+// riga sprecata. Il numero sta a destra e non va mai a capo (`shrink-0`),
+// perché è la sola informazione che il blocco chiuso deve consegnare.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ChevronRight } from "lucide-react";
@@ -28,6 +55,21 @@ interface BloccoProps {
   sottotitolo?: string;
   /** Aperto di suo: solo per ciò che si guarda ogni volta. */
   apertoDiDefault?: boolean;
+  /**
+   * Quanta roba c'è dentro. Si mostra solo se > 0 — uno zero non è una
+   * notizia, e un pallino «0» su otto blocchi è rumore. `null` = non lo so
+   * ancora (i dati stanno arrivando): anche in quel caso, niente pallino,
+   * perché un numero sbagliato è peggio di nessun numero.
+   */
+  conteggio?: number | null;
+  /** Cosa sono quei tot: «da leggere», «in attesa». Il numero nudo non basta. */
+  suffisso?: string;
+  /** Ambra quando quel numero è gente che aspetta una risposta, non un archivio. */
+  tono?: "neutro" | "attesa";
+  /** Per riagganciare una prova che già esisteva sul conteggio. */
+  testIdConteggio?: string;
+  /** Identità della sezione: resta sul `<details>`, che si vede anche chiuso. */
+  testId?: string;
   children: React.ReactNode;
 }
 
@@ -35,22 +77,48 @@ export const AdminBlocco = ({
   titolo,
   sottotitolo,
   apertoDiDefault = false,
+  conteggio = null,
+  suffisso,
+  tono = "neutro",
+  testIdConteggio,
+  testId,
   children,
 }: BloccoProps) => (
   <details
     open={apertoDiDefault}
-    data-testid="admin-blocco"
+    data-testid={testId ?? "admin-blocco"}
+    data-blocco="1"
     className="group rounded-2xl border border-slate-200 bg-white [&[open]]:pb-4"
   >
-    <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 transition hover:bg-slate-50">
-      <ChevronRight className="size-4 shrink-0 text-slate-400 transition group-open:rotate-90" />
-      <span className="min-w-0">
+    {/* `items-start` e non `items-center`: col sottotitolo il titolo è alto due
+        righe, e centrare freccia e numero li porta accanto alla RIGA SBAGLIATA
+        — sembrano appartenere alla spiegazione invece che al titolo. Allineati
+        in cima stanno dove si guarda. */}
+    <summary className="flex min-h-14 cursor-pointer list-none items-start gap-3 rounded-2xl px-4 py-3.5 transition hover:bg-slate-50 sm:px-5">
+      <ChevronRight className="mt-0.5 size-4 shrink-0 text-slate-400 transition group-open:rotate-90" />
+      <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-bold text-slate-900">{titolo}</span>
         {sottotitolo && (
           <span className="mt-0.5 block text-[13px] text-slate-500">{sottotitolo}</span>
         )}
       </span>
+      {/* Il pallino non si allinea in cima come la freccia: è alto 28px contro
+          i 21 della riga del titolo, e lo farebbe sporgere. Gli basta stare
+          sulla PRIMA riga, ed è dove sta. */}
+      {typeof conteggio === "number" && conteggio > 0 && (
+        <span
+          data-testid={testIdConteggio}
+          className={
+            tono === "attesa"
+              ? "inline-flex h-7 shrink-0 items-center rounded-full bg-amber-100 px-2.5 text-[13px] font-semibold tabular-nums text-amber-800"
+              : "inline-flex h-7 shrink-0 items-center rounded-full bg-primary/10 px-2.5 text-[13px] font-semibold tabular-nums text-primary"
+          }
+        >
+          {conteggio}
+          {suffisso ? ` ${suffisso}` : ""}
+        </span>
+      )}
     </summary>
-    <div className="px-5">{children}</div>
+    <div className="px-4 sm:px-5">{children}</div>
   </details>
 );

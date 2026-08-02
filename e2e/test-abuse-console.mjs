@@ -139,7 +139,9 @@ try {
   await page.fill('input[type="password"]', ADMIN_KEY);
   await page.keyboard.press("Enter");
 
-  await page.waitForSelector('[data-testid="admin-abuse-console"]', { timeout: 15_000 });
+  // La console è un blocco richiudibile dal 2/8: `waitForSelector` la troverebbe
+  // comunque (chiusa, il titolo si vede) e poi ogni click morirebbe in timeout.
+  await apriBlocco(page, "admin-abuse-console", 15_000);
   pass("la console antifrode compare nel pannello");
 
   await page.waitForSelector('[data-testid="abuse-entry-u-farm"]', { timeout: 10_000 });

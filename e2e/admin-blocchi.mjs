@@ -38,7 +38,13 @@ export const apriBlocco = async (page, testid, timeout = 20_000) => {
   // ed è proprio quello lo stato in cui dobbiamo trovarlo per poterlo aprire.
   await pannello.waitFor({ state: "attached", timeout });
 
-  const blocco = pannello.locator("xpath=ancestor::details[1]");
+  // `ancestor-or-self` e non `ancestor` (2/8): dal giro di oggi certe sezioni
+  // NON stanno dentro un blocco, sono diventate il blocco — `admin-templates`
+  // è il `<details>` stesso. Con `ancestor` la ricerca non trovava niente, la
+  // funzione non apriva nulla e l'attesa passava lo stesso, perché un blocco
+  // chiuso il suo titolo lo mostra: verde, col contenuto ancora invisibile.
+  // Esattamente il tipo di verifica che mente invece di mancare.
+  const blocco = pannello.locator("xpath=ancestor-or-self::details[1]");
   if ((await blocco.count()) > 0 && !(await blocco.evaluate((d) => d.open))) {
     await blocco.locator("summary").click();
   }

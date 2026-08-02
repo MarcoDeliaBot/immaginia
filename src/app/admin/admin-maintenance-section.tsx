@@ -23,6 +23,15 @@ import { AdminRecoveryPanel } from "./admin-recovery-panel";
 // l'unico aperto. E' quello che serve adesso — un guasto che ha toccato tredici
 // progetti — mentre migrazione e bonifica si lanciano una volta e si
 // dimenticano. Chi apre questa pagina oggi cerca le sue foto, non la migrazione.
+//
+// ── E ADESSO E' CHIUSO ANCHE LUI (2/8) ──
+// Resta in cima, ma non piu' aperto. La ragione del 28/7 aveva una data
+// dentro: «e' quello che serve ADESSO», per un guasto di quel giorno. Quel
+// guasto e' chiuso da cinque giorni, e intanto il pannello aperto costava 1.259
+// pixel — su un telefono, un'intera schermata e mezza di roba che nessuno sta
+// cercando. Una scelta motivata da un'emergenza va rivista quando l'emergenza
+// finisce, altrimenti non era una scelta: era un residuo. Se il guasto torna,
+// riaprirlo e' un tocco — ed e' il primo titolo che si legge qui dentro.
 export const AdminMaintenanceSection = ({ adminKey }: { adminKey: string }) => (
   <div className="space-y-3">
     <AdminRecoveryPanel adminKey={adminKey} />

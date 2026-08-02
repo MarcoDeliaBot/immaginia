@@ -15,26 +15,18 @@ import Link from "next/link";
 import {
   Activity,
   BarChart3,
-  Check,
   ChevronDown,
-  Database,
   FolderKanban,
   KeyRound,
   LifeBuoy,
   LogOut,
   MessageSquareText,
-  LayoutTemplate,
-  Pencil,
   RefreshCw,
-  RotateCcw,
-  Save,
-  ShieldAlert,
-  Trash2,
   UserPlus,
   Users,
-  X,
 } from "lucide-react";
 
+import { AdminBlocco } from "./admin-blocco";
 import { AdminBlogEditor } from "./admin-blog-editor";
 import { useFeedbackActions } from "./use-feedback-actions";
 import { AdminSidebar, useAreaAdmin } from "./admin-sidebar";
@@ -52,21 +44,18 @@ import { useReportActions } from "./use-report-actions";
 import { AdminTicketBadge } from "./admin-ticket-badge";
 import { AdminMaintenanceSection } from "./admin-maintenance-section";
 import { AdminSystemSection } from "./admin-system-section";
-import { AdminProjectList } from "./admin-project-list";
+import { AdminTemplatesSection } from "./admin-templates-section";
 // Quarto split (24/7): le cinque sezioni analitiche vivono in admin-sections.tsx.
 import { AdminAnalyticsSections } from "./admin-sections";
 import {
   KEY_STORAGE,
   adminHeaders,
-  fmtDate,
   type ActivityRow,
   type AdminProject,
   type FeedbackRow,
   type ReportRow,
   type Section,
   type Stats,
-  type TemplateRow,
-  type UserLite,
   type UsersDetail,
 } from "./admin-types";
 
@@ -103,12 +92,9 @@ const AdminPage = () => {
   });
   const [nuMsg, setNuMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [nuBusy, setNuBusy] = useState(false);
-  // ── GESTIONE TEMPLATE (Marco 22/7) ──
-  const [tpls, setTpls] = useState<TemplateRow[]>([]);
-  const [tplUsers, setTplUsers] = useState<UserLite[]>([]);
-  const [tplLoading, setTplLoading] = useState(false);
-  const [tplEditId, setTplEditId] = useState<string | null>(null);
-  const [tplEditName, setTplEditName] = useState("");
+  // La gestione template vive in `admin-templates-section.tsx` (2/8): è l'unica
+  // sezione con stato tutto suo, quindi se n'è andata con le sue cinque
+  // `useState` e i suoi gestori — vedi il commento in cima a quel file.
   // ── DIAGNOSI / AUTO-PROMOZIONE superuser (Marco 22/7) ──
   const [who, setWho] = useState<{
     loggedIn: boolean;
@@ -292,91 +278,6 @@ const AdminPage = () => {
     }
   }, [key, nu]);
 
-  // ── GESTIONE TEMPLATE: carica l'elenco (cross-owner) + gli utenti ──
-  const loadTemplates = useCallback(async () => {
-    setTplLoading(true);
-    try {
-      const [rt, ru] = await Promise.all([
-        fetch("/api/admin/manage-templates", { headers: adminHeaders(key) }),
-        fetch("/api/admin/users-list", { headers: adminHeaders(key) }),
-      ]);
-      const jt = await rt.json().catch(() => ({ list: [] }));
-      const ju = await ru.json().catch(() => ({ list: [] }));
-      setTpls((jt.list ?? []) as TemplateRow[]);
-      setTplUsers((ju.list ?? []) as UserLite[]);
-    } catch {
-      /* rete: elenco vuoto */
-    } finally {
-      setTplLoading(false);
-    }
-  }, [key]);
-
-  const renameTemplate = useCallback(
-    async (id: string, name: string) => {
-      if (!name.trim()) return false;
-      try {
-        const r = await fetch(`/api/admin/manage-templates/${encodeURIComponent(id)}`, {
-          method: "PATCH",
-          headers: adminHeaders(key, true),
-          body: JSON.stringify({ name: name.trim() }),
-        });
-        if (!r.ok) return false;
-        setTpls((ts) => ts.map((t) => (t.id === id ? { ...t, name: name.trim() } : t)));
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    [key],
-  );
-
-  const reassignTemplate = useCallback(
-    async (id: string, userId: string) => {
-      const owner = tplUsers.find((u) => u.id === userId);
-      const prev = tpls;
-      setTpls((ts) =>
-        ts.map((t) =>
-          t.id === id
-            ? { ...t, userId, ownerEmail: owner?.email ?? t.ownerEmail, ownerName: owner?.name ?? null }
-            : t,
-        ),
-      );
-      try {
-        const r = await fetch(`/api/admin/manage-templates/${encodeURIComponent(id)}`, {
-          method: "PATCH",
-          headers: adminHeaders(key, true),
-          body: JSON.stringify({ userId }),
-        });
-        if (!r.ok) throw new Error();
-      } catch {
-        setTpls(prev);
-      }
-    },
-    [key, tpls, tplUsers],
-  );
-
-  const deleteTemplate = useCallback(
-    async (id: string, mode: "unpublish" | "purge") => {
-      const prev = tpls;
-      setTpls((ts) => ts.filter((t) => t.id !== id)); // ottimistico
-      try {
-        const r = await fetch(
-          `/api/admin/manage-templates/${encodeURIComponent(id)}?mode=${mode}`,
-          { method: "DELETE", headers: adminHeaders(key) },
-        );
-        if (!r.ok) throw new Error();
-      } catch {
-        setTpls(prev);
-      }
-    },
-    [key, tpls],
-  );
-
-  // carica i template appena si è dentro (sessione o chiave)
-  useEffect(() => {
-    if (authed) void loadTemplates();
-  }, [authed, loadTemplates]);
-
   // diagnosi: chi sono e che ruolo ho DAVVERO nel DB (per il banner superuser).
   // Se la diagnosi fallisce NON nascondere il banner (prima ammutoliva
   // proprio quando serviva): mostra lo stato "sessione assente" come guida.
@@ -484,7 +385,7 @@ const AdminPage = () => {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-50 p-6 md:p-10">
+    <main className="min-h-screen bg-slate-50 p-4 sm:p-6 md:p-10">
       {previewProject && (
         <AdminProjectPreview
           target={previewProject}
@@ -492,18 +393,28 @@ const AdminPage = () => {
           onClose={closeProjectPreview}
         />
       )}
-      <div className="mx-auto max-w-5xl space-y-8">
+      <div className="mx-auto max-w-5xl space-y-6 sm:space-y-8">
+        {/* ── L'INTESTAZIONE, RIFATTA PER IL TELEFONO (2/8) ──
+            Misurato prima di toccarla, a 375px: il documento era largo 406px,
+            cioè la pagina scorreva in orizzontale, e il colpevole era proprio
+            questa riga — tre pulsanti da ~110px in un `flex` senza `wrap`, che
+            sbordavano di 31px. Non era un dettaglio estetico: una pagina che
+            scorre di lato su un telefono si trascina quando provi a scorrerla
+            in giù, e ogni tocco cade dove non volevi.
+            La cura è che i tre comandi si spartiscano la larghezza che c'è
+            (`flex-1`) invece di pretendere la loro: da 640px in su tornano
+            larghi quanto il testo (`sm:flex-none`). */}
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-[26px] font-bold text-slate-900">
+          <h1 className="text-[22px] font-bold text-slate-900 sm:text-[26px]">
             Immaginia — pannello di controllo
           </h1>
-          <div className="flex items-center gap-2">
+          <div className="flex w-full items-center gap-2 sm:w-auto">
             <Link
               href="/admin/tickets"
               data-testid="admin-tickets-link"
-              className="flex h-11 items-center gap-2 rounded-xl border bg-white px-4 text-[15px] font-medium hover:border-primary/50"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-primary/50 sm:h-11 sm:flex-none sm:px-4"
             >
-              <LifeBuoy className="size-4" aria-hidden="true" /> Ticket
+              <LifeBuoy className="size-4 shrink-0" aria-hidden="true" /> Ticket
               {/* Notifica (Marco 24/7): quanti aspettano risposta, adesso. */}
               <AdminTicketBadge adminKey={key} />
             </Link>
@@ -512,9 +423,9 @@ const AdminPage = () => {
               onClick={() => void load(key)}
               disabled={loading}
               data-testid="admin-refresh"
-              className="flex items-center gap-2 rounded-xl border bg-white px-4 h-11 text-[15px] font-medium hover:border-primary/50 disabled:opacity-50"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-primary/50 disabled:opacity-50 sm:h-11 sm:flex-none sm:px-4"
             >
-              <RefreshCw className={loading ? "size-4 animate-spin" : "size-4"} />
+              <RefreshCw className={loading ? "size-4 shrink-0 animate-spin" : "size-4 shrink-0"} />
               Aggiorna
             </button>
             <button
@@ -526,9 +437,9 @@ const AdminPage = () => {
                   localStorage.removeItem(KEY_STORAGE);
                 } catch {}
               }}
-              className="flex items-center gap-2 rounded-xl border bg-white px-4 h-11 text-[15px] font-medium hover:border-red-300"
+              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-red-300 sm:h-11 sm:flex-none sm:px-4"
             >
-              <LogOut className="size-4" />
+              <LogOut className="size-4 shrink-0" />
               Esci
             </button>
           </div>
@@ -658,12 +569,12 @@ const AdminPage = () => {
 
         {/* ── CREA UTENTE (Marco 22/7) ── */}
         {canEditRoles && mostra("persone") && (
-          <section className="space-y-3" data-testid="admin-create-user">
-            <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-              <UserPlus className="size-5 text-primary" />
-              Crea utente
-            </h2>
-            <div className="rounded-2xl border bg-white p-6 shadow-sm">
+          <AdminBlocco
+            testId="admin-create-user"
+            titolo="Crea utente"
+            sottotitolo="Un account nuovo con password provvisoria: si fa una volta ogni tanto."
+          >
+            <div className="rounded-2xl border bg-white p-4 shadow-sm sm:p-6">
               <div className="grid gap-3 md:grid-cols-2">
                 <input
                   value={nu.name}
@@ -722,153 +633,13 @@ const AdminPage = () => {
                 cambiarla. L&apos;email dev&apos;essere nuova (non già registrata).
               </p>
             </div>
-          </section>
+          </AdminBlocco>
         )}
 
+        {/* Gestione template (2/8): il codice sta in
+            `admin-templates-section.tsx` — qui resta la riga che lo monta. */}
         {mostra("contenuti") && (
-        <section className="space-y-3" data-testid="admin-templates">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <LayoutTemplate className="size-5 text-primary" />
-            Gestione template
-            {tpls.length > 0 && (
-              <span className="ml-1 inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-primary/10 text-primary text-[13px] font-semibold tabular-nums">
-                {tpls.length}
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={() => void loadTemplates()}
-              data-testid="tpl-refresh"
-              title="Aggiorna elenco"
-              className="ml-auto h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-primary/50 transition"
-            >
-              <RefreshCw className={tplLoading ? "size-4 animate-spin" : "size-4"} /> Aggiorna
-            </button>
-          </h2>
-          {tplLoading && tpls.length === 0 ? (
-            <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">Carico i template…</p>
-          ) : tpls.length === 0 ? (
-            <p data-testid="admin-no-templates" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
-              Nessun template pubblicato. Rendi &laquo;template&raquo; un progetto
-              dalla dashboard e comparirà qui per gestirlo.
-            </p>
-          ) : (
-            <ul data-testid="admin-templates-list" className="space-y-2">
-              {tpls.map((t) => (
-                <li
-                  key={t.id}
-                  data-testid="tpl-item"
-                  className="rounded-xl border bg-white p-4 flex flex-wrap items-center gap-4"
-                >
-                  <div className="h-16 w-16 shrink-0 rounded-lg bg-slate-100 overflow-hidden grid place-items-center">
-                    {t.thumbnailUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={t.thumbnailUrl} alt="" className="max-h-full max-w-full object-contain" />
-                    ) : (
-                      <LayoutTemplate className="size-6 text-slate-300" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    {tplEditId === t.id ? (
-                      <div className="flex items-center gap-2">
-                        <input
-                          value={tplEditName}
-                          onChange={(e) => setTplEditName(e.target.value)}
-                          data-testid="tpl-rename-input"
-                          className="flex-1 rounded-lg border px-3 h-10 text-[15px] outline-none focus:border-primary/60"
-                        />
-                        <button
-                          type="button"
-                          data-testid="tpl-rename-save"
-                          onClick={async () => {
-                            if (await renameTemplate(t.id, tplEditName)) setTplEditId(null);
-                          }}
-                          title="Salva"
-                          className="h-9 w-9 grid place-items-center rounded-lg bg-primary text-white hover:opacity-90 transition"
-                        >
-                          <Save className="size-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setTplEditId(null)}
-                          title="Annulla"
-                          className="h-9 w-9 grid place-items-center rounded-lg border bg-white text-slate-600 hover:border-slate-300 transition"
-                        >
-                          <X className="size-4" />
-                        </button>
-                      </div>
-                    ) : (
-                      <>
-                        <p className="font-medium text-slate-900 text-[16px] truncate">{t.name}</p>
-                        <p className="text-[13px] text-muted-foreground truncate">
-                          {t.width}×{t.height}
-                          {t.isPro ? " · PRO" : ""} · di {t.ownerEmail ?? "sconosciuto"}
-                        </p>
-                      </>
-                    )}
-                  </div>
-                  {canEditRoles && tplEditId !== t.id && tplUsers.length > 0 && (
-                    <label className="flex items-center gap-1.5 text-[12px] text-muted-foreground">
-                      Assegna a
-                      <select
-                        value={t.userId}
-                        onChange={(e) => void reassignTemplate(t.id, e.target.value)}
-                        data-testid="tpl-assign"
-                        className="rounded-lg border px-2 h-9 text-[13px] max-w-[170px] outline-none focus:border-primary/50"
-                      >
-                        {tplUsers.map((u) => (
-                          <option key={u.id} value={u.id}>
-                            {u.email}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  )}
-                  {tplEditId !== t.id && (
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button
-                        type="button"
-                        data-testid="tpl-rename"
-                        onClick={() => {
-                          setTplEditId(t.id);
-                          setTplEditName(t.name);
-                        }}
-                        title="Rinomina"
-                        className="h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-primary/50 transition"
-                      >
-                        <Pencil className="size-4" /> Rinomina
-                      </button>
-                      <button
-                        type="button"
-                        data-testid="tpl-unpublish"
-                        onClick={() => void deleteTemplate(t.id, "unpublish")}
-                        title="Togli dai template (il progetto resta al proprietario)"
-                        className="h-9 px-3 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-slate-300 transition"
-                      >
-                        Togli
-                      </button>
-                      {canEditRoles && (
-                        <button
-                          type="button"
-                          data-testid="tpl-purge"
-                          onClick={() => {
-                            if (window.confirm(`Eliminare definitivamente il template «${t.name}»?`)) {
-                              void deleteTemplate(t.id, "purge");
-                            }
-                          }}
-                          title="Elimina definitivamente"
-                          className="h-9 w-9 grid place-items-center rounded-lg bg-red-600 text-white hover:bg-red-700 transition"
-                        >
-                          <Trash2 className="size-4" />
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+          <AdminTemplatesSection adminKey={key} canEditRoles={canEditRoles} authed={authed} />
         )}
 
         {/* proposte dell'assistente (1/8, voci 20 e 21): stanno SOPRA la coda

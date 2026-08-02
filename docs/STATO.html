@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.08.02-95 · il voto sulla roadmap</title>
+  <title>Immaginia · Stato 2026.08.02-96 · il pannello di controllo diventa un indice, e sul telefono si usa</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.02-95 · aggiornata 2 agosto 2026</p>
-    <h1>Il voto sulla roadmap: le regole, non il pulsante</h1>
-    <p class="lead"><b>Voce 8 chiusa.</b> Il confine diceva &#171;regole di voto/moderazione: da definire &mdash; <b>definirle &egrave; il lavoro</b>&#187;, e infatti il pulsante &egrave; mezz&apos;ora. La regola che regge tutto: <b>il voto ORDINA, non promuove</b> &mdash; nessuna soglia sposta una richiesta da &#171;proposto&#187; a &#171;in arrivo&#187;, perch&eacute; sarebbe una promessa presa da un contatore. E c&apos;era un buco aperto: la roadmap pubblica mostrava il <b>subject scritto dall&apos;utente</b>, quindi bastava promuovere un ticket con un insulto nell&apos;oggetto per metterlo sul sito.</p>
+    <p class="meta">ROADMAP 2026.08.02-96 · aggiornata 2 agosto 2026</p>
+    <h1>Il pannello di controllo diventa un indice, e sul telefono si usa</h1>
+    <p class="lead">Marco: &#171;la pagina admin &egrave; troppo disordinata&#187;. Gli orrori sono stati <b>misurati</b> in un browser a 375px prima di toccare una riga: documento largo <b>406px su 375</b> (la pagina scorreva di lato), altezza <b>5.440px</b>, undici tocchi sotto i 44px. Adesso: 375 netti, <b>2.604px</b>, tredici sezioni chiuse col loro numero scritto accanto. <b>Il confine: chiudere nasconde il contenuto, mai il numero.</b></p>
   </header>
 
-  <h2>Ultima consegna &mdash; il voto sulla roadmap</h2>
+  <h2>Ultima consegna &mdash; il pannello diventa un indice</h2>
+  <div class="grid">
+    <article class="card key"><span class="tag key">96 &middot; IL CONFINE</span><h3>Chiudere nasconde il contenuto, mai il numero</h3><p>Finch&eacute; a richiudersi erano migrazione e diagnostica, dietro il titolo c&apos;era <b>uno strumento</b>: chiuso o aperto non cambiava niente finch&eacute; non lo cercavi. Dietro &#171;Commenti segnalati&#187; c&apos;&egrave; una <b>coda</b>. Quindi il conteggio sta nel titolo &mdash; e in ambra quando quel numero &egrave; gente che aspetta una risposta.</p></article>
+    <article class="card ok"><span class="tag ok">96 &middot; MISURATO, NON IMMAGINATO</span><h3>406px su uno schermo da 375</h3><p>La pagina scorreva <b>di lato</b>: si trascina mentre provi a scorrerla in gi&ugrave;, e ogni tocco cade dove non volevi. Il colpevole aveva un nome &mdash; i tre pulsanti in cima in un <code>flex</code> senza <code>wrap</code>. Altezza da <b>5.440</b> a <b>2.604px</b>, tocchi piccoli da undici a uno.</p></article>
+    <article class="card warn"><span class="tag warn">96 &middot; LA PROVA CHE MENTIVA</span><h3>Verde col contenuto invisibile</h3><p><code>apriBlocco</code> cercava <code>ancestor::details</code>, ma certe sezioni ora <b>sono</b> il blocco invece di starci dentro: non trovava niente, non apriva niente, e passava lo stesso perch&eacute; un blocco chiuso il titolo lo mostra. Corretto in <code>ancestor-or-self</code>.</p></article>
+    <article class="card key"><span class="tag key">96 &middot; IL TETTO HA FATTO IL SUO LAVORO</span><h3>Sette righe libere per otto sezioni</h3><p><code>page.tsx</code> era a <b>904 su 911</b>. Il budget ha bloccato la strada facile: &egrave; uscita la gestione template &mdash; l&apos;unico pezzo con stato tutto suo &mdash; e nove import morti. <b>676 righe, tetto sceso a 676.</b></p></article>
+    <article class="card ok"><span class="tag ok">96 &middot; UNA SCELTA CON UNA DATA DENTRO</span><h3>L&apos;emergenza &egrave; finita, la deroga no</h3><p>Il recupero immagini era l&apos;unico pannello aperto &#171;perch&eacute; &egrave; quello che serve ADESSO&#187;, per un guasto del 28/7. Chiuso da cinque giorni, costava <b>1.259px</b>. Una scelta motivata da un&apos;emergenza va rivista quando l&apos;emergenza finisce, altrimenti era un residuo.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; il voto sulla roadmap</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">95 &middot; ORDINA, NON PROMUOVE</span><h3>La regola che tutti si aspettano diversa</h3><p>Nessuna soglia fa passare una richiesta a &#171;in arrivo&#187;. Una soglia automatica &egrave; <b>una promessa presa da un contatore</b>: cento persone votano e all&apos;improvviso c&apos;&egrave; un impegno che nessuno ha deciso di prendere, su una cosa che magari costa tre mesi. Il voto dice <i>cosa interessa</i> e in che ordine; cosa si fa lo decide chi lo far&agrave;. La pagina lo scrive, e una prova cerca la parola &#171;soglia&#187; nei tre file.</p></article>
     <article class="card warn"><span class="tag warn">95 &middot; UN BUCO APERTO</span><h3>Il titolo pubblico non era il titolo pubblico</h3><p>Fino a oggi si mostrava il <code>subject</code> del ticket <b>cos&igrave; com&apos;&egrave; scritto dall&apos;utente</b>: bastava promuovere un ticket con un insulto, un nome proprio o un indirizzo email nell&apos;oggetto per pubblicarlo. Adesso l&apos;admin <b>riscrive</b> il titolo, e finch&eacute; non l&apos;ha fatto il pulsante &#171;Pubblica&#187; resta spento. &Egrave; la moderazione vera di questa voce.</p></article>
@@ -49,7 +58,7 @@
     <article class="card warn"><span class="tag warn">95 &middot; LA PROVA ERA ROSSA, MA IL DIFETTO ERA SUO</span><h3>Un mock che mente</h3><p>Il pulsante &egrave; ottimistico e la parte delicata &egrave; il <b>ritorno indietro</b> quando il server rifiuta: un voto che si vede sullo schermo e non c&apos;&egrave; nel database non d&agrave; nessun errore. La prova &egrave; andata rossa proprio l&igrave; &mdash; ma il finto server rispondeva sempre ripartendo dal numero iniziale. Corretto il mock, <b>non il componente</b>: un mock che mente fa cercare il difetto nel posto sbagliato.</p></article>
   </div>
 
-  <h2>Consegna precedente &mdash; i warning del build sono dichiarati</h2>
+  <h2>Consegna 94 &mdash; i warning del build sono dichiarati</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">94 &middot; COSA NON SI POTEVA FARE</span><h3>Il warning non &egrave; nostro</h3><p><code>Accessing import.meta directly is unsupported</code> sta dentro <code>@huggingface/transformers</code>, arriva dai sottotitoli automatici, e da questa parte <b>non c&apos;&egrave; niente da correggere</b>. L&apos;audit chiedeva di renderlo bloccante: preso alla lettera vorrebbe dire far fallire il build per una riga che non dipende da noi, cio&egrave; <b>fermare le consegne per protestare contro qualcun altro</b>.</p></article>
     <article class="card key"><span class="tag key">94 &middot; IL RISCHIO VERO</span><h3>Non questo warning: il prossimo</h3><p>Lo dice l&apos;audit stesso nella colonna accanto &mdash; <i>rottura dopo aggiornamenti di Next/Webpack</i>. Il pericolo &egrave; che il prossimo aggiornamento ne aggiunga uno <b>nuovo</b> e nessuno se ne accorga, perch&eacute; &#171;Compiled with warnings&#187; era gi&agrave; l&igrave; ed era diventato paesaggio. Adesso l&apos;insieme &egrave; <b>dichiarato</b>, con il motivo di ognuno.</p></article>
@@ -614,7 +623,7 @@
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
-    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.02-95</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
+    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.02-96</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
     <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>13 suite su 13 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, <b>grafici MCP</b>, smoke, azioni sulle schede, Brand Kit, analytics e <b>audit SEO</b>. Erano dodici fino alla rel. 85: <code>test:mcp-grafici</code> &egrave; entrata nel gruppo <code>editor</code> e il conteggio non era stato aggiornato.</p></article>
     <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, 15 con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>416.627 B</b> raw su un tetto di 420.000, e <b>143.435 B</b> gzip su 150.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria.</p></article>

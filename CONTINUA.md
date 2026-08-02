@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-95). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-96). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -235,6 +235,84 @@ clic costa soldi veri; e nessuna anteprima che poi esce diversa.
 
 ⛔ **Accenderla e' di Marco**: scegliere il modello e aprire la spesa non sono
 decisioni mie. Il resto lo scrivo io, spento.
+
+---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-96: il pannello diventa un indice
+
+Marco: «la pagina admin e' troppo disordinata, collaps le voci gestione
+template e attivita' recenti, poi se riesci anche le altre. Fai in modo che a
+livello mobile l'esperienza sia piacevole e non adattata. ci sono orrori di
+visualizzazione».
+
+### Gli orrori sono stati MISURATI
+
+Aperto `/admin` in un browser vero a 375×812 con le API finte, PRIMA di toccare
+una riga. Documento largo **406px su 375** — cioe' la pagina scorreva di lato —
+altezza **5.440px** (6,7 schermate), **undici** pulsanti sotto i 44px, la barra
+delle aree su **tre righe**.
+
+Dopo: 375px netti, **2.604px** (3,2 schermate), un solo tocco piccolo (una
+casella di spunta dentro un'etichetta larga), barra su una riga che scorre nel
+suo contenitore.
+
+Lo scorrimento orizzontale non e' estetica: una pagina piu' larga del telefono
+si trascina di lato mentre provi a scorrerla in giu'. Il colpevole erano i tre
+pulsanti in cima in un `flex` senza `wrap`.
+
+### ⚠️ IL CONFINE — chiudere nasconde il contenuto, mai il numero
+
+Finche' a richiudersi erano migrazione e diagnostica (28/7), dietro il titolo
+c'era **uno strumento**: chiuso o aperto non cambiava niente finche' non lo
+cercavi. Dietro «Commenti segnalati» c'e' una **coda**, e tre segnalazioni che
+aspettano non possono sparire perche' ho deciso io che la sezione e' rara.
+
+Quindi il conteggio sta nel titolo — la parte che si vede sempre — e in ambra
+quando quel numero e' gente che aspetta una risposta invece di un archivio. Un
+blocco con una coda dentro e nessun conteggio e' un difetto: vorrebbe dire
+aprire tredici blocchi per sapere se c'e' del lavoro, cioe' il problema che i
+blocchi dovevano risolvere.
+
+Aperto o chiuso si decide sulla **frequenza**, non sulla lunghezza: i cinque
+contatori restano fuori dai blocchi perche' si guardano ogni volta.
+
+### Una scelta motivata da un'emergenza va rivista quando finisce
+
+Il recupero immagini era l'unico pannello aperto, e il commento del 28/7 diceva
+perche': «e' quello che serve ADESSO — un guasto che ha toccato tredici
+progetti». Quel guasto e' chiuso da cinque giorni, e il pannello costava
+**1.259px**. Adesso e' chiuso come gli altri e resta il primo titolo della
+manutenzione. Se avessi lasciato la scelta com'era non sarebbe stata una
+scelta: un residuo.
+
+### Il tetto ha fatto il lavoro per cui esiste
+
+`page.tsx` era a **904 righe su un tetto di 911**: sette libere per otto
+sezioni da richiudere, tre righe l'una. Il budget ha bloccato la strada facile
+e provocato l'estrazione: e' uscita `admin-templates-section.tsx` — l'unico
+pezzo del pannello con stato tutto suo, cinque `useState` che nessun altro
+leggeva — piu' nove import morti rimasti dal 30/7. **676 righe, tetto sceso a
+676.**
+
+### ⚠️ La prova che sarebbe passata mentendo
+
+`apriBlocco` cercava il blocco con `ancestor::details`. Ma certe sezioni ora
+non stanno DENTRO un blocco: **sono** il blocco. Con `ancestor` la ricerca non
+trovava niente, la funzione non apriva nulla, e l'attesa passava lo stesso —
+perche' un blocco chiuso il titolo lo mostra. Verde, col contenuto invisibile.
+E' la stessa famiglia del proxy immagini (27/7): una verifica che passa per il
+motivo sbagliato e' peggio di una che manca. Corretto in `ancestor-or-self`;
+cinque suite ora premono il titolo come farebbe una persona.
+
+### Cosa e' stato toccato
+
+`admin-blocco.tsx` (conteggio, tono, `testId`, tocco da 56px) ·
+`admin-templates-section.tsx` (nuovo) · `admin-lists.tsx` (le tre sezioni-elenco
+diventano blocchi) · `admin-sidebar.tsx` (barra che scorre, tocchi da 44) ·
+`admin-abuse-console.tsx`, `admin-blog-editor.tsx`, `admin-recovery-panel.tsx`
+(diventano blocchi) · `page.tsx` (intestazione, crea-utente, −235 righe) ·
+`admin-offload-panel.tsx`, `admin-proposte.tsx`, `admin-sections.tsx` (tocchi) ·
+`e2e/admin-blocchi.mjs` + quattro suite · budget.
 
 ---
 

@@ -28,7 +28,9 @@
 // aprendo la pagina.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useEffect, useState } from "react";
-import { Loader2, Newspaper, Plus, Trash2 } from "lucide-react";
+import { Loader2, Plus, Trash2 } from "lucide-react";
+
+import { AdminBlocco } from "./admin-blocco";
 import { toast } from "sonner";
 
 import type { Articolo, BlocoArticolo } from "@/lib/blog";
@@ -153,14 +155,13 @@ export const AdminBlogEditor = () => {
     setBozza((b) => (b ? { ...b, corpo: b.corpo.filter((_, k) => k !== i) } : b));
 
   return (
-    <section className="space-y-3" data-testid="admin-blog">
-      <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-        <Newspaper className="size-5 text-primary" />
-        Blog
-        <span className="ml-1 inline-flex h-6 items-center rounded-full bg-primary/10 px-2.5 text-[13px] font-semibold tabular-nums text-primary">
-          {elenco.length}
-        </span>
-      </h2>
+    <AdminBlocco
+      testId="admin-blog"
+      titolo="Blog"
+      sottotitolo="Scrivi o togli un articolo. I contenuti, mai il markup."
+      conteggio={elenco.length}
+    >
+      <div className="space-y-3">
 
       {caricando ? (
         <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
@@ -343,7 +344,7 @@ export const AdminBlogEditor = () => {
               data-testid="admin-blog-publish"
               disabled={salvando}
               onClick={() => void pubblica()}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
             >
               {salvando && <Loader2 className="size-4 animate-spin" />}
               Pubblica
@@ -369,6 +370,7 @@ export const AdminBlogEditor = () => {
           </div>
         </div>
       )}
-    </section>
+    </div>
+    </AdminBlocco>
   );
 };

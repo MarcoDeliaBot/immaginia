@@ -37,6 +37,25 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-96",
+    date: "2026-08-02",
+    title: "Il pannello di controllo diventa un indice",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Il pannello di amministrazione non e' piu' una colonna di venti sezioni tutte aperte: ogni sezione e' un titolo che si apre, e il numero di cose che contiene resta scritto accanto anche da chiuso.",
+      },
+      {
+        kind: "corretto",
+        text: "Sul telefono il pannello scorreva di lato di 31 pixel: adesso non scorre piu', i comandi in cima si spartiscono la larghezza e la barra delle aree sta su una riga sola invece di tre.",
+      },
+      {
+        kind: "migliorato",
+        text: "I pulsanti del pannello sono tutti almeno 44 pixel: si toccano senza sbagliare bersaglio.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-95",
     date: "2026-08-02",
     title: "Le richieste sulla roadmap adesso si votano",

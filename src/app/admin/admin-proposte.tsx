@@ -187,7 +187,7 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
                     data-testid={`proposta-approva-${p.id}`}
                     disabled={occupata === p.id}
                     onClick={() => void decidi(p.id, "approva")}
-                    className="min-h-10 rounded-xl bg-slate-900 px-4 text-[14px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+                    className="min-h-11 rounded-xl bg-slate-900 px-4 text-[14px] font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
                   >
                     Approva ed esegui
                   </button>
@@ -196,7 +196,7 @@ export const AdminProposte = ({ adminKey }: { adminKey: string }) => {
                     data-testid={`proposta-scarta-${p.id}`}
                     disabled={occupata === p.id}
                     onClick={() => void decidi(p.id, "scarta")}
-                    className="min-h-10 rounded-xl border px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                    className="min-h-11 rounded-xl border px-4 text-[14px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
                   >
                     Scarta
                   </button>

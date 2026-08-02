@@ -161,10 +161,17 @@ check(
 // nasce già in un file suo (`admin-smtp-panel.tsx`). È il modo giusto di
 // crescere: la funzione nuova non entra nel file grande, ci entra solo la
 // riga che la richiama. Resta comunque 128 righe sotto il tetto storico.
+// 676 dal 2/8 (−235). Marco: «la pagina admin è troppo disordinata, collaps
+// le voci gestione template e attività recenti». Richiudere una sezione costa
+// tre righe nel file che la monta, e ce n'erano SETTE libere: il tetto ha
+// fatto il lavoro per cui esiste — ha provocato l'estrazione invece del
+// permesso. È uscita `admin-templates-section.tsx` (elenco, rinomina,
+// riassegna, togli) con le cinque `useState` che nessun altro leggeva, più
+// nove import morti rimasti dall'estrazione del 30/7.
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  911,
+  676,
   " righe",
 )
 
@@ -276,6 +283,14 @@ const splitModules = [
     module: "src/app/admin/admin-sections.tsx",
     consumer: "src/app/admin/page.tsx",
     marker: "AdminAnalyticsSections",
+  },
+  // ── Sesto split (2/8) ── la gestione template era l'unico pezzo del
+  // pannello con stato tutto suo: se n'e' andata con le sue cinque `useState`.
+  {
+    label: "gestione template fuori dal pannello Admin",
+    module: "src/app/admin/admin-templates-section.tsx",
+    consumer: "src/app/admin/page.tsx",
+    marker: "AdminTemplatesSection",
   },
   {
     label: "raccolte fuori dalla rotta social",

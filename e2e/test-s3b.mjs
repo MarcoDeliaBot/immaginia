@@ -1,6 +1,7 @@
 // SOCIAL S3b — commenti su /d/<id> + coda moderazione in /admin.
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { apriBlocco } from "./admin-blocchi.mjs";
 const ok = [], ko = [];
 const check = (c, m) => { (c ? ok : ko).push(m); console.log(c ? "  ✅" : "  ❌", m); };
 
@@ -122,6 +123,7 @@ console.log("— /admin: coda segnalazioni —");
   });
 
   await page.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  await apriBlocco(page, "admin-reports", 30000);
   await page.waitForSelector('[data-testid="admin-reports-list"]', { timeout: 30000 });
   check((await page.locator('[data-testid="admin-report-item"]').count()) === 2, "coda mostra 2 commenti segnalati");
   check(/3 segnalazioni/.test(await page.textContent('[data-testid="admin-reports-list"]')), "mostra il conteggio segnalazioni");

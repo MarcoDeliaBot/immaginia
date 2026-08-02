@@ -15,6 +15,7 @@
 import { chromium } from "playwright";
 
 import { BASE_URL } from "./e2e-base.mjs";
+import { apriBlocco } from "./admin-blocchi.mjs";
 
 const fallite = [];
 const check = (c, m) => {
@@ -139,6 +140,8 @@ try {
 
     // ── IL BLOG SI SCRIVE DA QUI ──
     await pg.goto(`${BASE_URL}/admin?area=contenuti`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    // Il blog è un blocco richiudibile dal 2/8: prima si apre, poi si scrive.
+    await apriBlocco(pg, "admin-blog", 30_000);
     await pg.waitForSelector('[data-testid="admin-blog-new"]', { timeout: 30_000 });
     await pg.click('[data-testid="admin-blog-new"]');
     await pg.waitForSelector('[data-testid="admin-blog-form"]', { timeout: 10_000 });

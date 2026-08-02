@@ -75,6 +75,19 @@ export const useAreaAdmin = () => {
   return { area, cambia, mostra };
 };
 
+// ── SUL TELEFONO SCORRE, NON VA A CAPO (2/8) ──
+// Misurata a 375px prima di toccarla: sei voci in `flex-wrap` diventavano TRE
+// righe alte 300px in tutto — mezza schermata spesa per un menu, prima ancora
+// di vedere un dato. E ogni pulsante era alto 39px, sotto i 44 sui cui si
+// tocca senza sbagliare.
+// La cura non è rimpicciolire (peggiorerebbe il tocco): è togliere l'andare a
+// capo e lasciar scorrere la barra di lato, dentro il suo contenitore. Una
+// riga sola, alta 52px, con le voci alla loro misura. Da 640px in su non c'è
+// niente da scorrere e la barra torna quella di prima.
+// `snap-x` perché lo scorrimento si fermi su una voce intera e non a metà
+// parola; `[scrollbar-width:none]` perché una barretta grigia sotto sei
+// pulsanti è rumore su un telefono, e il fatto che si scorra si vede
+// dall'ultima voce tagliata a destra.
 export const AdminSidebar = ({
   area,
   onChange,
@@ -85,7 +98,7 @@ export const AdminSidebar = ({
   <nav
     data-testid="admin-sidebar"
     data-area={area}
-    className="flex flex-wrap gap-2 rounded-2xl border bg-white p-2"
+    className="flex snap-x snap-mandatory gap-2 overflow-x-auto rounded-2xl border bg-white p-2 [scrollbar-width:none] sm:flex-wrap sm:overflow-visible [&::-webkit-scrollbar]:hidden"
   >
     {AREE_ADMIN.map((a) => (
       <button
@@ -96,8 +109,8 @@ export const AdminSidebar = ({
         onClick={() => onChange(a.id)}
         className={
           area === a.id
-            ? "rounded-xl bg-primary px-4 py-2 text-[14.5px] font-semibold text-white"
-            : "rounded-xl px-4 py-2 text-[14.5px] font-medium text-slate-600 transition hover:bg-slate-100"
+            ? "inline-flex min-h-11 shrink-0 snap-start items-center rounded-xl bg-primary px-4 text-[15px] font-semibold text-white"
+            : "inline-flex min-h-11 shrink-0 snap-start items-center rounded-xl px-4 text-[15px] font-medium text-slate-600 transition hover:bg-slate-100"
         }
       >
         {a.label}

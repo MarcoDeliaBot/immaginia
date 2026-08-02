@@ -18,9 +18,20 @@
 // Nemmeno una riga di JSX: sono le stesse identiche sezioni, spostate. Le prove
 // del pannello si agganciano ai `data-testid`, che restano quelli — quindi se
 // qualcosa si fosse rotto nello spostamento, lo dicono loro.
+//
+// ── E COSA È CAMBIATO IL 2/8 ──
+// Le tre sezioni sono diventate blocchi richiudibili (`AdminBlocco`), e le tre
+// `<h2>` col conteggio accanto sono sparite: quel conteggio è ora il `conteggio`
+// del blocco, cioè sta nel titolo che si vede anche da chiuso. Non è una
+// semplificazione, è la condizione che rende lecito richiuderle — dietro queste
+// tre non c'è uno strumento che aspetta di essere cercato, c'è del lavoro
+// arrivato. Segnalazioni e feedback non letti hanno il tono «attesa» (ambra),
+// perché lì dentro c'è qualcuno che aspetta una risposta; l'attività no, è un
+// registro che si consulta.
 // ─────────────────────────────────────────────────────────────────────────────
-import { Activity, Check, MessageSquareText, RotateCcw, ShieldAlert, Trash2 } from "lucide-react";
+import { Check, RotateCcw, ShieldAlert, Trash2 } from "lucide-react";
 
+import { AdminBlocco } from "./admin-blocco";
 import { fmtDate, type ActivityRow, type FeedbackRow, type ReportRow } from "./admin-types";
 
 export const AdminReportsSection = ({
@@ -31,16 +42,13 @@ export const AdminReportsSection = ({
   resolveReport: (id: string, azione: "delete" | "dismiss") => void;
 }) => (
   <>
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <ShieldAlert className="size-5 text-amber-600" />
-            Commenti segnalati
-            {reports.length > 0 && (
-              <span className="ml-1 inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-amber-100 text-amber-800 text-[13px] font-semibold tabular-nums">
-                {reports.length}
-              </span>
-            )}
-          </h2>
+        <AdminBlocco
+          testId="admin-reports"
+          titolo="Commenti segnalati"
+          sottotitolo="Chi ha segnalato cosa, e la decisione: rimuovere o archiviare."
+          conteggio={reports.length}
+          tono="attesa"
+        >
           {reports.length === 0 ? (
             <p data-testid="admin-no-reports" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
               Nessun commento segnalato. Quando qualcuno segnala un commento
@@ -74,12 +82,12 @@ export const AdminReportsSection = ({
                   <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
                     {r.text}
                   </p>
-                  <div className="mt-3 flex items-center gap-2">
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       data-testid="report-delete"
                       onClick={() => resolveReport(r.id, "delete")}
-                      className="h-9 px-3.5 rounded-lg bg-red-600 text-white text-[13px] font-medium inline-flex items-center gap-1.5 hover:bg-red-700 transition"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg bg-red-600 px-3.5 text-[14px] font-medium text-white transition hover:bg-red-700"
                     >
                       <Trash2 className="size-4" /> Rimuovi commento
                     </button>
@@ -87,7 +95,7 @@ export const AdminReportsSection = ({
                       type="button"
                       data-testid="report-dismiss"
                       onClick={() => resolveReport(r.id, "dismiss")}
-                      className="h-9 px-3.5 rounded-lg border bg-white text-[13px] font-medium inline-flex items-center gap-1.5 text-slate-700 hover:border-slate-300 transition"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-700 transition hover:border-slate-300"
                     >
                       <Check className="size-4" /> Ignora (falso allarme)
                     </button>
@@ -96,7 +104,7 @@ export const AdminReportsSection = ({
               ))}
             </ul>
           )}
-        </section>
+        </AdminBlocco>
   </>
 );
 
@@ -113,19 +121,15 @@ export const AdminFeedbackList = ({
 
 
         {/* feedback */}
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <MessageSquareText className="size-5 text-primary" />
-            Ultimi feedback
-            {rows.some((r) => !r.readAt) && (
-              <span
-                data-testid="feedback-unread-badge"
-                className="ml-1 inline-flex items-center justify-center h-6 px-2.5 rounded-full bg-primary/10 text-primary text-[13px] font-semibold tabular-nums"
-              >
-                {rows.filter((r) => !r.readAt).length} da leggere
-              </span>
-            )}
-          </h2>
+        <AdminBlocco
+          testId="admin-feedback"
+          titolo="Ultimi feedback"
+          sottotitolo="Chi ha scritto dal sito. Accettare vale dei mesi di Pro, leggere no."
+          conteggio={rows.filter((r) => !r.readAt).length}
+          suffisso="da leggere"
+          tono="attesa"
+          testIdConteggio="feedback-unread-badge"
+        >
           {rows.length === 0 ? (
             <p data-testid="admin-no-feedback" className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
               Ancora nessun feedback. Quando qualcuno scrive dal sito
@@ -145,9 +149,15 @@ export const AdminFeedbackList = ({
                       : "rounded-xl border border-primary/40 bg-violet-50/40 p-4"
                   }
                 >
+                  {/* Le informazioni e i due pulsanti stanno su RIGHE diverse
+                      (2/8). Prima erano nello stesso `flex-wrap` con `ml-auto`:
+                      su un telefono i metadati vanno a capo e «Accetta» finiva
+                      spinto in fondo a una riga a caso, lontano dal feedback a
+                      cui appartiene. Un comando si mette dove si capisce su
+                      cosa agisce. */}
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
                     {!r.readAt && (
-                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-primary">
+                      <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[13px] font-bold uppercase tracking-wide text-primary">
                         Nuovo
                       </span>
                     )}
@@ -155,6 +165,11 @@ export const AdminFeedbackList = ({
                     {r.email && <span className="font-medium text-slate-700">{r.email}</span>}
                     {r.userId && <span>utente {r.userId.slice(0, 8)}…</span>}
                     {r.page && <span>da {r.page}</span>}
+                  </div>
+                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
+                    {r.message}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
                     {/* ── ACCETTA (30/7) ──
                         Non e' «letto»: leggere e' archiviare, accettare e' un
                         giudizio che vale dei soldi — 2 accettate valgono 3 mesi
@@ -165,39 +180,36 @@ export const AdminFeedbackList = ({
                       onClick={() => void toggleFeedbackAccetta(r.id, !r.accettato)}
                       className={
                         r.accettato
-                          ? "ml-auto h-7 px-2.5 rounded-lg border border-emerald-500 bg-emerald-50 text-[12px] font-semibold text-emerald-700 transition inline-flex items-center gap-1"
-                          : "ml-auto h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-emerald-500 transition inline-flex items-center gap-1"
+                          ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-emerald-500 bg-emerald-50 px-3.5 text-[14px] font-semibold text-emerald-700 transition"
+                          : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-emerald-500"
                       }
                       title="Vale per la scala dei beta tester: 2 accettate = 3 mesi, 5 = 12 mesi"
                     >
-                      <Check className="size-3.5" />
+                      <Check className="size-4" />
                       {r.accettato ? "Accettata" : "Accetta"}
                     </button>
                     <button
                       type="button"
                       data-testid="feedback-toggle-read"
                       onClick={() => void toggleFeedbackRead(r.id, !r.readAt)}
-                      className="h-7 px-2.5 rounded-lg border bg-white text-[12px] font-medium text-slate-600 hover:border-primary/50 transition inline-flex items-center gap-1"
+                      className="inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-primary/50"
                     >
                       {r.readAt ? (
                         <>
-                          <RotateCcw className="size-3.5" /> Da leggere
+                          <RotateCcw className="size-4" /> Da leggere
                         </>
                       ) : (
                         <>
-                          <Check className="size-3.5" /> Segna come letto
+                          <Check className="size-4" /> Segna come letto
                         </>
                       )}
                     </button>
                   </div>
-                  <p className="mt-1.5 whitespace-pre-wrap text-[15px] text-slate-800">
-                    {r.message}
-                  </p>
                 </li>
               ))}
             </ul>
           )}
-        </section>
+        </AdminBlocco>
   </>
 );
 
@@ -206,11 +218,12 @@ export const AdminActivityList = ({ acts }: { acts: ActivityRow[] }) => (
 
 
         {/* attività globale */}
-        <section className="space-y-3">
-          <h2 className="flex items-center gap-2 text-[20px] font-semibold text-slate-900">
-            <Activity className="size-5 text-primary" />
-            Attività recente (tutti gli utenti)
-          </h2>
+        <AdminBlocco
+          testId="admin-activity"
+          titolo="Attività recente (tutti gli utenti)"
+          sottotitolo="Il registro delle azioni: si consulta quando qualcosa non torna."
+          conteggio={acts.length}
+        >
           {acts.length === 0 ? (
             <p className="rounded-xl border bg-white p-5 text-[15px] text-muted-foreground">
               Nessuna azione registrata per ora.
@@ -234,6 +247,6 @@ export const AdminActivityList = ({ acts }: { acts: ActivityRow[] }) => (
               ))}
             </ul>
           )}
-        </section>
+        </AdminBlocco>
   </>
 );

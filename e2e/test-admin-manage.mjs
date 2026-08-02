@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { apriBlocco } from "./admin-blocchi.mjs";
 
 // PANNELLO ADMIN (richiesta Marco 22/7): il super-admin deve poter CREARE
 // utenti e GESTIRE i template (verifica, rinomina, assegna owner, togli,
@@ -66,10 +67,13 @@ await pg.route("**/api/admin/**", async (route) => {
 try {
   await pg.goto(`${BASE_URL}/admin`, { waitUntil: "domcontentloaded", timeout: 60_000 });
 
-  // entriamo da superuser (sessione) → le due nuove sezioni compaiono
-  await pg.waitForSelector('[data-testid="admin-create-user"]', { timeout: 20_000 });
+  // entriamo da superuser (sessione) → le due nuove sezioni compaiono.
+  // Dal 2/8 sono blocchi richiudibili: si aprono come farebbe una persona,
+  // premendo il titolo. `apriBlocco` fallisce se il contenuto non si vede,
+  // quindi la prova continua a dire qualcosa di vero sulla presenza.
+  await apriBlocco(pg, "admin-create-user", 20_000);
   check(true, "sezione «Crea utente» presente (entrati da superuser)");
-  await pg.waitForSelector('[data-testid="admin-templates"]', { timeout: 8_000 });
+  await apriBlocco(pg, "admin-templates", 8_000);
   check(true, "sezione «Gestione template» presente");
 
   // il template mockato appare nella lista
@@ -125,6 +129,7 @@ try {
   check((await pg.locator('[data-testid="claim-super-banner"]').count()) === 0, "nessun banner quando sei già superuser");
 
   // ── FEEDBACK LETTI ──
+  await apriBlocco(pg, "admin-feedback", 8_000);
   check(
     (await pg.locator('[data-testid="feedback-unread-badge"]').textContent())?.includes("1"),
     "il titolo mostra il conteggio «da leggere»",

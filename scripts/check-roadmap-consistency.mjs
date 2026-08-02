@@ -2773,11 +2773,12 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; il voto sulla roadmap") &&
-    stato.includes("Consegna precedente &mdash; i warning del build sono dichiarati") &&
+  stato.includes("Ultima consegna &mdash; il pannello diventa un indice") &&
+    stato.includes("Consegna precedente &mdash; il voto sulla roadmap") &&
+    stato.includes("Consegna 94 &mdash; i warning del build sono dichiarati") &&
     stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 95 in cima, e sotto la 94, la 93 e la 85",
+  "docs/STATO.html ha le schede della release 96 in cima, e sotto la 95, la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //

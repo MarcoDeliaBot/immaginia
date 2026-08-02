@@ -22,7 +22,9 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from "react";
-import { Download, ImageOff, Link2, Loader2, Play, Search } from "lucide-react";
+import { Download, Link2, Loader2, Play, Search } from "lucide-react";
+
+import { AdminBlocco } from "./admin-blocco";
 
 import { ThumbImg } from "@/app/(dashboard)/thumb-img";
 
@@ -187,14 +189,11 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
   };
 
   return (
-    <section
-      data-testid="admin-recovery"
-      className="rounded-2xl border border-slate-200 bg-white p-5"
+    <AdminBlocco
+      testId="admin-recovery"
+      titolo="Immagini di un progetto"
+      sottotitolo="Ritrova nel bucket le foto di un livello rimasto vuoto."
     >
-      <h3 className="flex items-center gap-2 text-[18px] font-bold text-slate-900">
-        <ImageOff className="size-5 text-violet-600" />
-        Immagini di un progetto
-      </h3>
       <p className="mt-1.5 max-w-3xl text-[14px] leading-6 text-slate-600">
         Se in un progetto è rimasto un livello vuoto dove c&apos;era una foto, il
         file <b>non è perso</b>: è nel bucket. Incolla l&apos;indirizzo del
@@ -216,14 +215,14 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             }
           }}
           placeholder="65e87b0d-a0f3-41fa-a984-1f752af3cde6"
-          className="h-10 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[13.5px] outline-none focus:border-violet-400"
+          className="h-11 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[13.5px] outline-none focus:border-violet-400"
         />
         <button
           type="button"
           data-testid="admin-recovery-search"
           onClick={() => void cerca()}
           disabled={caricando || !progetto.trim()}
-          className="flex h-10 items-center gap-1.5 rounded-lg bg-violet-600 px-4 text-[14px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg bg-violet-600 px-4 text-[14px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
         >
           {caricando ? (
             <Loader2 className="size-4 animate-spin" />
@@ -237,7 +236,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-relink-run"
           onClick={() => void rimettiTutto(true)}
           disabled={rimettendo || !progetto.trim()}
-          className="flex h-10 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-[14px] font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg bg-emerald-600 px-4 text-[14px] font-semibold text-white transition hover:bg-emerald-500 disabled:opacity-50"
         >
           {rimettendo ? <Loader2 className="size-4 animate-spin" /> : null}
           Rimetti le immagini da solo
@@ -247,7 +246,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-diagnose"
           onClick={() => void diagnostica()}
           disabled={!progetto.trim()}
-          className="flex h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+          className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
         >
           Che forma hanno i suoi indirizzi
         </button>
@@ -275,7 +274,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             data-testid="admin-fix-urls-count"
             onClick={() => void ripara(false)}
             disabled={riparando}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+            className="flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
           >
             {riparando ? <Loader2 className="size-4 animate-spin" /> : null}
             Conta soltanto
@@ -285,7 +284,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             data-testid="admin-fix-urls-run"
             onClick={() => void ripara(true)}
             disabled={riparando}
-            className="flex h-9 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 text-[13.5px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
+            className="flex h-11 items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 text-[13.5px] font-semibold text-white transition hover:bg-violet-500 disabled:opacity-50"
           >
             <Play className="size-4" />
             Ripara i link
@@ -316,7 +315,7 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="admin-empty-images"
           onClick={() => void contaVuote()}
           disabled={contando}
-          className="mt-3 flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+          className="mt-3 flex h-11 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-[13.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
         >
           {contando ? <Loader2 className="size-4 animate-spin" /> : null}
           Conta le immagini azzerate
@@ -440,6 +439,6 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
           </div>
         </>
       )}
-    </section>
+    </AdminBlocco>
   );
 };
