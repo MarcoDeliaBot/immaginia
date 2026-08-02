@@ -33,7 +33,9 @@ import { consumeRateLimit } from "@/lib/rate-limit";
 import { caricaAssetProgetto, descriviErroreUpload } from "@/lib/server/carica-asset";
 import {
   compilaProgetto,
+  creaProgettoDaBrief,
   decodificaAsset,
+  progettoDaBriefSchema,
   progettoCompletoSchema,
 } from "@/features/mcp/progetto-completo";
 import { risolviIcona } from "@/features/mcp/icone-mcp";
@@ -371,7 +373,7 @@ const app = new Hono()
     // 32 MB: 24 di asset piu' il resto della descrizione, in base64 (che gonfia
     // di un terzo). Sotto, il corpo verrebbe troncato senza spiegazione.
     bodyLimit({ maxSize: 34_000_000 }),
-    zValidator("json", progettoCompletoSchema),
+    zValidator("json", z.union([progettoDaBriefSchema, progettoCompletoSchema])),
     async (c) => {
       const identity = await bearerError(c, "projects:write");
       if (identity instanceof Response) return identity;
@@ -382,7 +384,8 @@ const app = new Hono()
         c.header("Retry-After", String(limite.retryAfter));
         return c.json({ error: "rate-limited", retryAfter: limite.retryAfter }, 429);
       }
-      const spec = c.req.valid("json");
+      const richiesta = c.req.valid("json");
+      const spec = "brief" in richiesta ? creaProgettoDaBrief(richiesta.brief) : richiesta;
 
       const decodifica = decodificaAsset(spec.asset);
       if (!decodifica.ok) {

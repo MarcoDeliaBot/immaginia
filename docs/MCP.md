@@ -77,7 +77,7 @@ token deve avere: senza, la rotta risponde `403 insufficient_scope`.
 |---|---|---|
 | `immaginia_list_projects` | `projects:read` | elenca i progetti posseduti dall’account |
 | `immaginia_create_project` | `projects:write` | crea un progetto vuoto (nome e misure) |
-| `immaginia_create_complete_project` | `projects:write` | **crea un progetto già pieno in una chiamata sola**: sfondo, testi, forme, immagini, bottoni, tabelle, icone, adesivi, cornici, grafici e QR. Gli asset viaggiano inline in base64 (png/jpg/jpeg/webp/svg) oppure per URL; i file inline vengono salvati lato server e nel progetto resta l’indirizzo. Max 24 file / 8 MB l’uno / 24 MB in totale, 120 livelli per pagina, 30 pagine. **20 chiamate all’ora.** Il proprietario è sempre chi possiede il token: nessun campo del corpo può cambiarlo |
+| `immaginia_create_complete_project` | `projects:write` | **strumento predefinito per una richiesta creativa, anche quando è soltanto una frase nominale**. Accetta il solo campo `brief`; il server deriva nome, formato 1080×1350, palette, testi e composizione e salva elementi separati e modificabili. **20 chiamate all’ora.** Il proprietario è sempre chi possiede il token |
 | `immaginia_inspect_project` | `projects:read` | restituisce pagine e oggetti in forma limitata |
 
 ⚠️ **`create_complete_project` restituisce `saltati`: va sempre letto.** Se un

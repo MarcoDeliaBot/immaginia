@@ -71,6 +71,11 @@ export const MAX_TESTO = 5_000;
 export const LATO_MIN = 50;
 export const LATO_MAX = 8_000;
 
+/** Richiesta minima dell'app: il server decide tutto il resto. */
+export const progettoDaBriefSchema = z.object({
+  brief: z.string().trim().min(1).max(500),
+}).strict();
+
 /** `#rgb`, `#rrggbb`, `#rrggbbaa` o `transparent`. Niente `red`, niente `rgb()`. */
 const colore = z
   .string()
@@ -316,6 +321,26 @@ export const progettoCompletoSchema = z
   });
 
 export type ProgettoCompleto = z.infer<typeof progettoCompletoSchema>;
+
+/** Trasforma una frase nominale in un progetto vero con livelli separati. */
+export const creaProgettoDaBrief = (briefGrezzo: string): ProgettoCompleto => {
+  const brief = briefGrezzo.trim().replace(/\s+/g, " ");
+  const titolo = brief.charAt(0).toLocaleUpperCase("it") + brief.slice(1);
+  return progettoCompletoSchema.parse({
+    nome: titolo.slice(0, 200),
+    larghezza: 1080,
+    altezza: 1350,
+    sfondo: "#fffaf2",
+    livelli: [
+      { tipo: "forma", forma: "ellisse", x: 710, y: -120, larghezza: 520, altezza: 520, colore: "#f97316", etichetta: "Accento arancione" },
+      { tipo: "forma", forma: "rettangolo", x: 70, y: 110, larghezza: 12, altezza: 170, colore: "#7c3aed", raggio: 6, etichetta: "Segno grafico" },
+      { tipo: "testo", testo: titolo, x: 110, y: 150, larghezza: 820, dimensione: 78, font: "Space Grotesk", colore: "#1a1533", grassetto: true, interlinea: 1.04, etichetta: "Titolo" },
+      { tipo: "testo", testo: "Idee, ispirazione e soluzioni pensate per te.", x: 110, y: 620, larghezza: 760, dimensione: 38, font: "Inter", colore: "#554d70", interlinea: 1.2, etichetta: "Sottotitolo" },
+      { tipo: "forma", forma: "rettangolo", x: 110, y: 850, larghezza: 420, altezza: 112, colore: "#7c3aed", raggio: 56, etichetta: "Pulsante" },
+      { tipo: "testo", testo: "Scopri di più", x: 110, y: 882, larghezza: 420, dimensione: 36, font: "Inter", colore: "#ffffff", allineamento: "center", grassetto: true, etichetta: "Testo pulsante" },
+    ],
+  });
+};
 export type LivelloSpec = z.infer<typeof livelloSchema>;
 
 // ── IL COMPILATORE ───────────────────────────────────────────────────────────

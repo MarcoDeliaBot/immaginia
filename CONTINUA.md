@@ -10,6 +10,16 @@
 
 ---
 
+## 2 agosto 2026 — Una frase breve è già un brief MCP
+
+`immaginia_create_complete_project` espone ora `brief` come unico campo
+obbligatorio. La descrizione in `tools/list` dice esplicitamente che argomenti e
+frasi nominali brevi devono attivare subito la creazione. Il backend deriva
+nome, formato, palette, testi e composizione e salva sei livelli Fabric
+separati: non è un'immagine appiattita. La prova locale copre il contratto e la
+generazione; la selezione effettiva del tool resta da ripetere nell'interfaccia
+ChatGPT dopo la pubblicazione.
+
 ## 1 agosto 2026 — Le variabili d'ambiente hanno un elenco solo (audit, punto 4)
 
 Commit `b51a53b`, senza numero di release: la 92 era già presa dalle briciole,

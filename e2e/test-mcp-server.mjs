@@ -147,6 +147,18 @@ try {
     "gli input MCP rifiutano proprietà non dichiarate",
   );
 
+  const toolCompleto = listed.tools.find((tool) => tool.name === "immaginia_create_complete_project");
+  check(
+    JSON.stringify(toolCompleto?.inputSchema?.required) === JSON.stringify(["brief"]),
+    "create_complete_project richiede soltanto brief",
+  );
+  check(
+    toolCompleto?.description?.includes("corsi di scrap booking online") &&
+      toolCompleto.description.includes("short noun phrase") &&
+      toolCompleto.description.startsWith("DEFAULT TOOL"),
+    "tools/list espone il routing esplicito per una frase nominale breve",
+  );
+
   const projects = await client.callTool({
     name: "immaginia_list_projects",
     arguments: {},
@@ -224,25 +236,15 @@ try {
   // l'asset e i livelli.
   const completo = await client.callTool({
     name: "immaginia_create_complete_project",
-    arguments: {
-      nome: "Post",
-      larghezza: 1080,
-      altezza: 1350,
-      sfondo: "#0f0a1e",
-      asset: [{ id: "foto", nome: "foto.jpg", tipo: "jpg", base64: "AAAA" }],
-      livelli: [
-        { tipo: "immagine", asset: "foto", x: 0, y: 0, larghezza: 1080, altezza: 700 },
-        { tipo: "testo", testo: "Nuova collezione", x: 80, y: 760, larghezza: 920, dimensione: 84 },
-      ],
-    },
+    arguments: { brief: "corsi di scrap booking online" },
   });
   check(completo.structuredContent?.data?.id === "project-3", "crea un progetto gia' pieno");
   const chiamateCompleto = requests.filter((r) => r.url === "/api/mcp/projects/completo");
   check(chiamateCompleto.length === 1, `UNA sola chiamata, non una sequenza (${chiamateCompleto.length})`);
   const corpo = chiamateCompleto[0]?.body;
   check(
-    corpo?.asset?.length === 1 && corpo?.livelli?.length === 2,
-    "asset e livelli viaggiano insieme nella stessa richiesta",
+    corpo?.brief === "corsi di scrap booking online" && Object.keys(corpo).length === 1,
+    "il brief e' l'unico dato necessario nella richiesta",
   );
   check(
     !requests.some((r) => r.url?.includes("/uploadthing")),
