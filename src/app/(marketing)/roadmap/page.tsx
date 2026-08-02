@@ -8,7 +8,7 @@ import { db } from "@/db/drizzle";
 import { tickets } from "@/db/schema";
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.02-93";
+const ROADMAP_VERSION = "2026.08.02-94";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -50,6 +50,9 @@ const REQUEST_BADGE: Record<string, { label: string; className: string }> = {
 };
 
 const delivered = [
+  // Release 2026.08.02-94 — non si vede da fuori: e' una rete sotto gli
+  // aggiornamenti futuri di Next e webpack.
+  "Un controllo in più prima di ogni aggiornamento: gli avvisi che il sistema di costruzione già produce sono ora messi per iscritto uno per uno, e se dopo un aggiornamento ne comparisse uno nuovo la consegna si ferma invece di passare inosservata",
   // Release 2026.08.02-93
   "C'e' una pagina «I tuoi traguardi» che raccoglie tutto quello che hai raggiunto in ordine di tempo, con gli attestati verificabili. Le date dicono quando il traguardo e' stato registrato, non quando l'hai raggiunto: la registrazione e' iniziata il 30 luglio, e scrivere una data che non abbiamo sarebbe stato peggio",
   // Release 2026.08.01-92

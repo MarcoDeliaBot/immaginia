@@ -2770,11 +2770,11 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; la pagina dei traguardi") &&
-    stato.includes("Consegna precedente &mdash; le briciole di pane su tutte le pagine") &&
+  stato.includes("Ultima consegna &mdash; i warning del build sono dichiarati") &&
+    stato.includes("Consegna precedente &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 91 &mdash; il caricamento passa alla versione nuova") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 93 in cima, e sotto la 92, la 91 e la 85",
+  "docs/STATO.html ha le schede della release 94 in cima, e sotto la 93, la 91 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -3051,6 +3051,45 @@ check(
     continua.includes("2026.08.01-90") &&
     publicPage.includes("arriva davvero"),
   "la release 90 e' registrata ovunque, roadmap pubblica compresa",
+);
+
+// ── Release 94 (2/8) — i warning del build sono dichiarati ─────────────────
+// ⚠️ COSA NON SI POTEVA FARE: il warning `import.meta` sta dentro
+// `@huggingface/transformers`, non nel nostro codice. Renderlo «bloccante» alla
+// lettera vorrebbe dire far fallire il build per una riga che non dipende da
+// noi. Il rischio vero — scritto nell'audit stesso — e' che il PROSSIMO
+// aggiornamento ne aggiunga uno nuovo e nessuno se ne accorga, perche'
+// «Compiled with warnings» era gia' li' ed era diventato paesaggio.
+const gateWarning = read("scripts/check-build-warnings.mjs");
+check(
+  gateWarning.includes("Accessing import.meta directly is unsupported") &&
+    /motivo:/.test(gateWarning),
+  "il warning noto e' dichiarato CON il motivo per cui e' accettato",
+);
+// DUE DIREZIONI, come la coda canonica: uno nuovo e' rosso, e uno dichiarato
+// che sparisce e' rosso anche lui, perche' quella riga e' diventata una bugia.
+check(
+  gateWarning.includes("se e' sparito, togli la sua riga da DICHIARATI") &&
+    gateWarning.includes("nessun warning nuovo"),
+  "il controllo guarda in due direzioni, non solo i warning nuovi",
+);
+// ⚠️ NON AVVOLGE `npm run build`: quello e' il comando che esegue Vercel, e
+// mettere uno script nostro fra il deploy e la produzione non vale un log.
+check(
+  JSON.parse(pkg).scripts.build === "next build",
+  "`npm run build` resta quello che esegue Vercel, senza involucri",
+);
+check(
+  JSON.parse(pkg).scripts.check.includes("test:warnings") &&
+    !/npm run test:e2e:mcp && npm run build &&/.test(JSON.parse(pkg).scripts.check),
+  "dentro `check` il gate sostituisce il passo del build: non se ne fanno due",
+);
+check(
+  roadmap.includes("RELEASE 2026.08.02-94") &&
+    changelog.includes("2026.08.02-94") &&
+    continua.includes("2026.08.02-94") &&
+    publicPage.includes("controllo in più prima di ogni aggiornamento"),
+  "la release 94 e' registrata ovunque, roadmap pubblica compresa",
 );
 
 // ⚠️ IL `<title>` E L'ARCHIVIO PORTANO IL TITOLO VERO, NON SOLO IL NUMERO (1/8).

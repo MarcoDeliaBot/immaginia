@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-94",
+    date: "2026-08-02",
+    title: "Un controllo in piu' prima di ogni aggiornamento",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Il programma che costruisce il sito segnalava un avviso proveniente da una libreria esterna. Adesso quell'avviso e' messo per iscritto: se dopo un aggiornamento ne comparisse uno nuovo, la consegna si ferma invece di passare inosservata.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-93",
     date: "2026-08-02",
     title: "La pagina dei tuoi traguardi",

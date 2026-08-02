@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Immaginia · Stato 2026.08.02-93 · la pagina dei traguardi</title>
+  <title>Immaginia · Stato 2026.08.02-94 · i warning del build sono dichiarati</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -34,12 +34,21 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.02-93 · aggiornata 2 agosto 2026</p>
-    <h1>La pagina dei traguardi: un registro tenuto e mai aperto</h1>
+    <p class="meta">ROADMAP 2026.08.02-94 · aggiornata 2 agosto 2026</p>
+    <h1>I warning del build sono dichiarati</h1>
     <p class="lead"><b>Voce 3 chiusa.</b> Ricopiare il pannello Quest in una pagina non sarebbe stato &#171;raccogliere&#187;: sarebbe stata la stessa cosa due volte. Quello che nessuna superficie mostrava &egrave; <b>quando</b> le cose sono successe &mdash; e il dato c&apos;era gi&agrave;, in <code>quest_notice</code>, una tabella nata il 30/7 per non ripetere una notifica e <b>mai letta per mostrarla</b>. La parola che regge tutta la voce &egrave; <b>&#171;registrato&#187;</b>: la riga si scrive la prima volta che il sistema VEDE il traguardo, quindi &#171;raggiunto il 30 luglio&#187; sarebbe falso &mdash; e la data vera non ce l&apos;ha nessuno.</p>
   </header>
 
-  <h2>Ultima consegna &mdash; la pagina dei traguardi</h2>
+  <h2>Ultima consegna &mdash; i warning del build sono dichiarati</h2>
+  <div class="grid">
+    <article class="card warn"><span class="tag warn">94 &middot; COSA NON SI POTEVA FARE</span><h3>Il warning non &egrave; nostro</h3><p><code>Accessing import.meta directly is unsupported</code> sta dentro <code>@huggingface/transformers</code>, arriva dai sottotitoli automatici, e da questa parte <b>non c&apos;&egrave; niente da correggere</b>. L&apos;audit chiedeva di renderlo bloccante: preso alla lettera vorrebbe dire far fallire il build per una riga che non dipende da noi, cio&egrave; <b>fermare le consegne per protestare contro qualcun altro</b>.</p></article>
+    <article class="card key"><span class="tag key">94 &middot; IL RISCHIO VERO</span><h3>Non questo warning: il prossimo</h3><p>Lo dice l&apos;audit stesso nella colonna accanto &mdash; <i>rottura dopo aggiornamenti di Next/Webpack</i>. Il pericolo &egrave; che il prossimo aggiornamento ne aggiunga uno <b>nuovo</b> e nessuno se ne accorga, perch&eacute; &#171;Compiled with warnings&#187; era gi&agrave; l&igrave; ed era diventato paesaggio. Adesso l&apos;insieme &egrave; <b>dichiarato</b>, con il motivo di ognuno.</p></article>
+    <article class="card ok"><span class="tag ok">94 &middot; DUE DIREZIONI</span><h3>Come la coda</h3><p>Un warning <b>nuovo</b> &egrave; rosso &mdash; ed &egrave; la ragione per cui il controllo esiste. Ma anche un warning dichiarato che <b>sparisce</b> &egrave; rosso: vuol dire che qualcuno l&apos;ha risolto e quella riga &egrave; diventata una bugia. Stessa regola della coda canonica: <i>una lista che promette il passato smette di essere una lista</i>.</p></article>
+    <article class="card key"><span class="tag key">94 &middot; NON TOCCA IL BUILD</span><h3>Vercel non deve passare da uno script mio</h3><p>Il gate lancia il build <b>lui</b> e ne cattura l&apos;uscita, invece di avvolgere <code>npm run build</code> &mdash; che &egrave; il comando che esegue <b>Vercel</b>. Mettersi fra il deploy e la produzione non vale un file di log. Dentro <code>npm run check</code> il gate <b>sostituisce</b> il passo del build, quindi la corsa non ne fa uno in pi&ugrave;.</p></article>
+    <article class="card ok"><span class="tag ok">94 &middot; VISTE DIVENTARE ROSSE</span><h3>Tutte e due le controprove</h3><p>Togliendo l&apos;impronta dichiarata, come se il warning fosse sparito: <b>0/2</b>, perch&eacute; cadono sia il controllo che lo pretende sia quello che lo riconosce. Facendo contare come warning una riga prima scartata: <b>1/2</b>, e il messaggio <b>nomina</b> la riga nuova invece di dire solo &#171;rosso&#187;.</p></article>
+  </div>
+
+  <h2>Consegna precedente &mdash; la pagina dei traguardi</h2>
   <div class="grid">
     <article class="card key"><span class="tag key">93 &middot; UN REGISTRO MAI APERTO</span><h3>Il dato c&apos;era dal 30 luglio</h3><p><code>quest_notice</code> esisteva per non ripetere una notifica: una riga per traguardo, con la data. Nessuno l&apos;aveva mai letta per <b>mostrarla</b>. Adesso <code>/traguardi</code> ha la cronologia in ordine di tempo, gli attestati col collegamento alla verifica, e il conto di livelli, percorsi e sfide. Ricopiare il pannello sarebbe stato fare la stessa cosa due volte.</p></article>
     <article class="card key"><span class="tag key">93 &middot; LA PAROLA</span><h3>&#171;Registrato&#187;, non &#171;raggiunto&#187;</h3><p>La riga si scrive la <b>prima volta che il sistema vede</b> il traguardo: chi aveva il livello Artigiano il 25/7 ha una riga datata 30/7, il giorno in cui la tabella &egrave; nata. Scrivere &#171;raggiunto il 30 luglio&#187; sarebbe falso in un modo che <b>nessuno potrebbe correggere</b>. Chi non ha data se la vede scritta &mdash; <i>&#171;data non registrata&#187;</i> &mdash; invece di riceverne una inventata.</p></article>
@@ -594,7 +603,7 @@
 
   <h2>Verifiche dell’ultima release</h2>
   <div class="grid">
-    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.02-93</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
+    <article class="card ok"><h3>Quality gate</h3><p>Misurato sulla release <code>2026.08.02-94</code>: typecheck e lint puliti, <code>npm audit --omit=dev</code> <b>zero vulnerabilit&agrave;</b>, unitarie <b>tutte verdi</b>, coerenza roadmap <b>verde</b>, resilienza <b>verde</b>, budget <b>EXIT=0</b>.<br><br><b>I conteggi esatti non stanno pi&ugrave; qui</b>, e non &egrave; una perdita: stanno nelle note della release in <code>CONTINUA.md</code>, che sono la fotografia di una corsa vera e non invecchiano. Qui erano numeri che <i>nessun controllo poteva derivare</i>, e sono andati fuori sincrono <b>tre volte in due giorni</b> &mdash; una volta con accanto la parola &#171;rimisurato&#187;. Un numero che nessuno deriva non si scrive: mentire con precisione &egrave; peggio che non dire.</p></article>
     <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>13 suite su 13 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, <b>grafici MCP</b>, smoke, azioni sulle schede, Brand Kit, analytics e <b>audit SEO</b>. Erano dodici fino alla rel. 85: <code>test:mcp-grafici</code> &egrave; entrata nel gruppo <code>editor</code> e il conteggio non era stato aggiornato.</p></article>
     <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, 15 con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>416.627 B</b> raw su un tetto di 420.000, e <b>143.435 B</b> gzip su 150.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria.</p></article>

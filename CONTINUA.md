@@ -190,6 +190,37 @@ e stavolta l'ho scoperto dal rosso invece che dopo.)*
 
 ---
 
+## 2 agosto 2026 — RELEASE 2026.08.02-94: i warning del build sono dichiarati
+
+**Punto 7 dell'audit.** Prima cosa: il warning **non è nostro**. Sta in
+`@huggingface/transformers`, arriva da `speech-engine.ts`, e da questa parte non
+c'è niente da correggere. «Trasformarlo in un controllo bloccante» preso alla
+lettera vorrebbe dire far fallire il build per una riga che non dipende da noi.
+
+**Il rischio vero è quello che l'audit scrive nella colonna accanto**: una
+rottura dopo un aggiornamento di Next o webpack. Cioè che il prossimo
+aggiornamento ne aggiunga uno **nuovo** e nessuno se ne accorga, perché
+«Compiled with warnings» era già lì ed era diventato paesaggio.
+
+Adesso l'insieme è **dichiarato**, con il motivo di ognuno, e
+`scripts/check-build-warnings.mjs` gira dentro `npm run check`.
+
+**⚠️ Due direzioni, come la coda.** Un warning nuovo è rosso; un warning
+dichiarato che *sparisce* è rosso anche lui, perché quella riga è diventata una
+bugia. Stessa regola della rel. 73.
+
+**Non tocca `npm run build`**: il gate lancia il build lui e cattura l'uscita.
+`build` è il comando che esegue Vercel, e mettere uno script mio fra il deploy e
+la produzione non vale un file di log. Dentro `check` il gate **sostituisce** il
+passo `build`, quindi la corsa non ne fa uno in più.
+
+**Prove**: `test:warnings` 2/2. Controprove viste diventare rosse: togliendo
+l'impronta dichiarata → **0/2** (cadono tutti e due i controlli); facendo
+contare come warning una riga prima scartata → **1/2**, col messaggio che
+**nomina** la riga nuova.
+
+---
+
 ## 2 agosto 2026 — RELEASE 2026.08.02-93: la pagina dei traguardi
 
 **Voce 3 chiusa.** Ricopiare il pannello Quest in una pagina non sarebbe stato
