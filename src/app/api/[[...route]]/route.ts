@@ -29,6 +29,7 @@ import collaboration from "./collaboration";
 import health from "./health";
 import maintenance from "./maintenance";
 import mcp from "./mcp";
+import oauth from "./oauth";
 import productAnalytics from "./product-analytics";
 import quest from "./quest";
 import roadmap from "./roadmap";
@@ -86,6 +87,10 @@ const routes = app
   .route("/tickets", tickets)
   .route("/collaboration", collaboration)
   .route("/mcp", mcp)
+  // OAuth 2.1 per il server MCP remoto (2/8). Modulo a parte da `mcp.ts`:
+  // quello parla di progetti e comandi, questo di chi ha il diritto di
+  // chiederli — e `mcp.ts` è già al suo tetto di righe.
+  .route("/oauth", oauth)
   .route("/analytics", productAnalytics)
   .route("/quest", quest)
   .route("/roadmap", roadmap)

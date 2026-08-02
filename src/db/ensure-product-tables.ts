@@ -12,6 +12,8 @@ let mcpReady = false;
 let mcpPending: Promise<void> | null = null;
 let productAnalyticsReady = false;
 let productAnalyticsPending: Promise<void> | null = null;
+let oauthReady = false;
+let oauthPending: Promise<void> | null = null;
 
 // Le migrazioni SQL restano la fonte ufficiale. Questi bootstrap idempotenti
 // rendono però il rollout serverless autonomo: la prima richiesta autorizzata
@@ -168,6 +170,62 @@ export const ensureMcpTables = async (): Promise<void> => {
     await mcpPending;
   } finally {
     mcpPending = null;
+  }
+};
+
+/**
+ * Le tre tabelle di OAuth 2.1 (2/8). Separate da `ensureMcpTables` di
+ * proposito: chi usa un PAT non deve pagare la creazione di tabelle che non
+ * userà mai, e soprattutto un guasto qui non deve rendere inutilizzabile il
+ * PAT — che è la via che funziona già.
+ */
+export const ensureOauthTables = async (): Promise<void> => {
+  if (oauthReady) return;
+  if (oauthPending) return oauthPending;
+  oauthPending = (async () => {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "oauth_client" (
+        "id" text PRIMARY KEY, "name" text NOT NULL, "secretHash" text,
+        "redirectUris" text NOT NULL, "scopes" text NOT NULL,
+        "tokenEndpointAuthMethod" text NOT NULL DEFAULT 'none',
+        "createdAt" timestamp NOT NULL DEFAULT now(),
+        "lastUsedAt" timestamp
+      )
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "oauth_client_created_idx" ON "oauth_client" ("createdAt")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "oauth_code" (
+        "id" text PRIMARY KEY, "codeHash" text NOT NULL,
+        "clientId" text NOT NULL, "userId" text NOT NULL,
+        "redirectUri" text NOT NULL, "scopes" text NOT NULL,
+        "codeChallenge" text NOT NULL, "codeChallengeMethod" text NOT NULL,
+        "resource" text, "expiresAt" timestamp NOT NULL,
+        "usedAt" timestamp, "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "oauth_code_hash_unique" ON "oauth_code" ("codeHash")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "oauth_code_expiry_idx" ON "oauth_code" ("expiresAt")`);
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "oauth_token" (
+        "id" text PRIMARY KEY, "kind" text NOT NULL,
+        "tokenHash" text NOT NULL, "clientId" text NOT NULL,
+        "userId" text NOT NULL, "scopes" text NOT NULL, "resource" text,
+        "codeId" text, "replacedBy" text,
+        "expiresAt" timestamp NOT NULL, "revokedAt" timestamp,
+        "lastUsedAt" timestamp,
+        "createdAt" timestamp NOT NULL DEFAULT now()
+      )
+    `);
+    await db.execute(sql`CREATE UNIQUE INDEX IF NOT EXISTS "oauth_token_hash_unique" ON "oauth_token" ("tokenHash")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "oauth_token_owner_idx" ON "oauth_token" ("userId", "clientId", "kind")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "oauth_token_code_idx" ON "oauth_token" ("codeId")`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "oauth_token_expiry_idx" ON "oauth_token" ("expiresAt")`);
+    oauthReady = true;
+  })();
+  try {
+    await oauthPending;
+  } finally {
+    oauthPending = null;
   }
 };
 

@@ -8,11 +8,24 @@ import { z } from "zod";
 const DEFAULT_API_URL = "https://www.immaginia.com";
 const REQUEST_TIMEOUT_MS = 20_000;
 const MAX_RESPONSE_BYTES = 2_000_000;
-const TOKEN_PATTERN = /^img_pat_[A-Za-z0-9_-]{43}$/;
+// ⚠️ DUE FORME, E DUE COSTANTI CHE NON SI CONFONDONO (2/8).
+//
+// `PAT_PATTERN` è il token personale: lo crea una persona dal pannello, ed è
+// l'unico che il server locale può leggere da una variabile d'ambiente.
+// `TOKEN_PATTERN` è più larga e accetta anche l'access token OAuth (`img_oat_`),
+// perché il server remoto lo riceve da ChatGPT — che non ha nessun posto dove
+// incollare un PAT.
+//
+// Sono separate di proposito. Se `readConfiguration` accettasse anche gli
+// `img_oat_`, qualcuno prima o poi metterebbe in `IMMAGINIA_API_TOKEN` un
+// access token che scade in un'ora, e il server locale smetterebbe di
+// funzionare il giorno dopo senza che il messaggio d'errore dica perché.
+const PAT_PATTERN = /^img_pat_[A-Za-z0-9_-]{43}$/;
+const TOKEN_PATTERN = /^img_(?:pat|oat)_[A-Za-z0-9_-]{43}$/;
 
 const readConfiguration = () => {
   const token = process.env.IMMAGINIA_API_TOKEN?.trim();
-  if (!token || !TOKEN_PATTERN.test(token)) {
+  if (!token || !PAT_PATTERN.test(token)) {
     throw new Error(
       "IMMAGINIA_API_TOKEN is missing or invalid. Create one in Immaginia > Account > MCP access.",
     );

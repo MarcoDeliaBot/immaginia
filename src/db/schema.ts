@@ -545,6 +545,126 @@ export const projectCommandQueue = pgTable("project_command_queue", {
   index("project_command_token_idx").on(table.tokenId, table.createdAt),
 ]);
 
+// ═════════════════════════════════════════════════════════════════════════════
+// OAUTH 2.1 PER IL SERVER MCP REMOTO (2/8)
+// ═════════════════════════════════════════════════════════════════════════════
+//
+// Serve perché la schermata «Crea app» di ChatGPT non ha un posto dove
+// incollare un PAT: offre OAuth, «nessuna autenticazione» o mista. Il PAT resta
+// e non cambia — lo usano il server MCP locale e i client già configurati — ma
+// accanto nasce un secondo modo di presentarsi.
+//
+// ⚠️ TRE TABELLE E NON UNA, PERCHÉ TRE COSE DIVERSE.
+// Un client è chi chiede, un codice è un biglietto che vale un minuto, un token
+// è un permesso che dura. Metterli insieme avrebbe voluto dire una tabella con
+// metà colonne nulle e nessun vincolo che significhi qualcosa.
+
+/**
+ * I client registrati. Nascono da soli, via Dynamic Client Registration: è la
+ * ragione per cui esiste questa tabella invece di una costante nel codice.
+ *
+ * ⚠️ `redirectUris` è l'unica difesa contro il furto del codice, e vive QUI.
+ * Non si convalida contro un elenco scritto a mano nel sorgente — la redirect
+ * di ChatGPT non è documentata pubblicamente e indovinarla sarebbe la classica
+ * regola che sembra severa e non protegge niente. Si convalida contro quello
+ * che il client ha dichiarato **quando si è registrato**, carattere per
+ * carattere.
+ */
+export const oauthClients = pgTable("oauth_client", {
+  // È il `client_id` vero, non una chiave interna: esce nel protocollo.
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  // Nullo per i client pubblici (PKCE senza segreto), che è il caso di ChatGPT
+  // e in generale di chiunque giri in un browser. Mai il segreto in chiaro.
+  secretHash: text("secretHash"),
+  // JSON: un array di stringhe. Il confronto è esatto, quindi non serve
+  // nessuna struttura più ricca — e una colonna per URI avrebbe imposto un
+  // tetto arbitrario a quante ne può dichiarare un client.
+  redirectUris: text("redirectUris").notNull(),
+  // Gli ambiti che il client ha dichiarato di volere alla registrazione. Il
+  // tetto vero resta `AMBITI_OAUTH`: questa colonna non può allargarlo.
+  scopes: text("scopes").notNull(),
+  tokenEndpointAuthMethod: text("tokenEndpointAuthMethod").notNull().default("none"),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+  lastUsedAt: timestamp("lastUsedAt", { mode: "date" }),
+}, (table) => [
+  index("oauth_client_created_idx").on(table.createdAt),
+]);
+
+/**
+ * I codici di autorizzazione. Vivono un minuto e si spendono una volta sola.
+ *
+ * ⚠️ `usedAt` NON È UN DETTAGLIO CONTABILE.
+ * Il codice non si cancella quando viene speso: si **marca**. Un codice
+ * cancellato e un codice mai esistito danno lo stesso errore, e quindi un
+ * riuso resta invisibile. Marcandolo, il secondo tentativo si riconosce — e
+ * quando succede l'unica risposta corretta è revocare tutto ciò che è nato da
+ * quel codice, perché delle due copie in giro non si sa quale sia la ladra.
+ */
+export const oauthCodes = pgTable("oauth_code", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  // Solo l'impronta: chi legge il database non ottiene un codice spendibile.
+  codeHash: text("codeHash").notNull(),
+  clientId: text("clientId").notNull(),
+  userId: text("userId").notNull(),
+  // Si memorizza la redirect **usata nella richiesta**, non solo quelle
+  // registrate: RFC 6749 §4.1.3 impone che quella dello scambio sia identica a
+  // quella dell'autorizzazione, e senza questa colonna non ci sarebbe niente
+  // con cui confrontarla.
+  redirectUri: text("redirectUri").notNull(),
+  scopes: text("scopes").notNull(),
+  codeChallenge: text("codeChallenge").notNull(),
+  codeChallengeMethod: text("codeChallengeMethod").notNull(),
+  // Il destinatario dichiarato (RFC 8707), per legare il token a questo server.
+  resource: text("resource"),
+  expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  usedAt: timestamp("usedAt", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("oauth_code_hash_unique").on(table.codeHash),
+  index("oauth_code_expiry_idx").on(table.expiresAt),
+]);
+
+/**
+ * Access token e refresh token, nella stessa tabella e con `kind` a
+ * distinguerli.
+ *
+ * ⚠️ INSIEME PERCHÉ LA REVOCA È UNA SOLA DOMANDA.
+ * «Togli tutto a questo client per questo utente» deve essere una condizione
+ * sola. Con due tabelle sarebbero due, e il giorno in cui qualcuno ne aggiorna
+ * una e dimentica l'altra resta in giro un refresh token che ricrea l'accesso
+ * appena revocato — un difetto che nessun test scrive da solo.
+ *
+ * `codeId` tiene la provenienza: serve esattamente al caso del riuso del
+ * codice, quando bisogna spegnere tutto ciò che è nato da lì.
+ */
+export const oauthTokens = pgTable("oauth_token", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  kind: text("kind").notNull(),
+  tokenHash: text("tokenHash").notNull(),
+  clientId: text("clientId").notNull(),
+  userId: text("userId").notNull(),
+  scopes: text("scopes").notNull(),
+  resource: text("resource"),
+  codeId: text("codeId"),
+  // La catena della rotazione: ogni refresh usato punta a quello che l'ha
+  // sostituito. Serve a riconoscere il riuso di un refresh già ruotato.
+  replacedBy: text("replacedBy"),
+  expiresAt: timestamp("expiresAt", { mode: "date" }).notNull(),
+  revokedAt: timestamp("revokedAt", { mode: "date" }),
+  lastUsedAt: timestamp("lastUsedAt", { mode: "date" }),
+  createdAt: timestamp("createdAt", { mode: "date" }).notNull().defaultNow(),
+}, (table) => [
+  uniqueIndex("oauth_token_hash_unique").on(table.tokenHash),
+  index("oauth_token_owner_idx").on(table.userId, table.clientId, table.kind),
+  index("oauth_token_code_idx").on(table.codeId),
+  index("oauth_token_expiry_idx").on(table.expiresAt),
+]);
+
 // Telemetria prodotto privacy-first (24/7): nessun IP, email o contenuto del
 // canvas. Conserva soltanto eventi allowlist, identità pseudonime/sessione,
 // posizione/versione del ranking e proprietà numeriche o categoriche limitate.

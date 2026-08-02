@@ -1,0 +1,154 @@
+import {
+  AMBITI_OAUTH,
+  AMBITI_RICHIEDIBILI,
+  METODO_PKCE,
+} from "@/lib/oauth/protocollo";
+import { indirizziOauth } from "@/lib/oauth/indirizzi";
+
+// ─────────────────────────────────────────────────────────────────────────────
+// I DUE DOCUMENTI DI SCOPERTA (2/8)
+//
+// Sono costruiti da funzioni pure, e le rotte si limitano a servirli. Il motivo
+// è che un documento di discovery sbagliato non fallisce: risponde 200 con
+// dentro un campo in meno, e il client se ne va senza dire niente. Un test
+// unitario può leggere questi oggetti e pretendere che i campi obbligatori ci
+// siano; una rotta che li costruisce dentro di sé no.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Protected Resource Metadata (RFC 9728).
+ *
+ * ⚠️ `resource` DEVE essere l'identificatore della risorsa, non l'URL del
+ * documento. È la confusione più comune, e ha una conseguenza precisa: il
+ * client mette in `resource=` quello che legge qui, e noi confrontiamo quel
+ * valore col destinatario del token. Se qui ci finisse l'URL del `.well-known`,
+ * ogni token nascerebbe con il destinatario sbagliato e nessun controllo
+ * fallirebbe — combacerebbero fra loro, e sarebbero entrambi sbagliati.
+ */
+export const metadatiRisorsaProtetta = () => {
+  const i = indirizziOauth();
+  return {
+    resource: i.risorsa,
+    // MCP 2026-07-28 lo irrigidisce da OPTIONAL (RFC 9728) a MUST, con almeno
+    // un elemento: senza, un client conforme non sa a chi chiedere il token.
+    authorization_servers: [i.emittente],
+    resource_name: "Immaginia MCP",
+    // ⚠️ QUI `offline_access` NON C'È, E NELL'ALTRO DOCUMENTO SÌ.
+    // Non è una svista, è l'unico modo di rispettare due specifiche che si
+    // contraddicono:
+    //   · MCP 2026-07-28 (security considerations): i server MCP «SHOULD NOT»
+    //     mettere `offline_access` fra gli `scopes_supported` della PRM o nel
+    //     challenge — la PRM descrive che cosa protegge QUESTA risorsa, e la
+    //     durata di una sessione non è un permesso su niente;
+    //   · la documentazione OpenAI: se `offline_access` non compare negli
+    //     `scopes_supported` dei metadata dell'authorization server, ChatGPT
+    //     «may lose access after the original authorization expires».
+    // Sono due documenti diversi che parlano di due cose diverse: dividerli
+    // soddisfa entrambe alla lettera. Finché condividevano una sola costante
+    // sembrava una scelta fra i due — e sarebbe stata una violazione in ogni
+    // caso.
+    scopes_supported: [...AMBITI_OAUTH],
+    // Solo l'header `Authorization`. Gli altri due modi previsti dalla RFC 6750
+    // — il parametro nella query e il campo nel corpo — mettono il token
+    // nell'URL o nel form: finirebbe nei log del proxy e nella cronologia.
+    // Il requisito 12 lo vieta, e il modo di vietarlo è non dichiararli.
+    bearer_methods_supported: ["header"],
+    resource_documentation: i.documentazione,
+  };
+};
+
+/**
+ * Authorization Server Metadata (RFC 8414).
+ *
+ * ⚠️ QUI MANCA `client_id_metadata_document_supported`, ED È UNA SCELTA.
+ *
+ * Nella revisione MCP 2026-07-28 la registrazione dinamica è `MAY` e porta
+ * scritto «deprecated»; il meccanismo raccomandato è CIMD (Client ID Metadata
+ * Documents), dove il `client_id` è l'URL di un documento che il client
+ * pubblica. La documentazione OpenAI dice che ChatGPT **preferisce CIMD quando
+ * l'authorization server dichiara di supportarlo**, e ripiega su DCR altrimenti.
+ *
+ * Abbiamo implementato solo la DCR, quindi questo flag non c'è: dichiararlo
+ * senza saper leggere un documento CIMD manderebbe ChatGPT su una strada che
+ * qui finisce contro un muro — e il ripiego non scatterebbe, perché il flag
+ * dice il contrario. Non dichiarare una cosa che non si sa fare è l'unico modo
+ * di far funzionare il ripiego.
+ *
+ * Resta un debito dichiarato: il giorno in cui la DCR verrà tolta davvero,
+ * questo server va portato su CIMD.
+ */
+export const metadatiServerAutorizzazione = () => {
+  const i = indirizziOauth();
+  return {
+    issuer: i.emittente,
+    authorization_endpoint: i.autorizzazione,
+    token_endpoint: i.token,
+    registration_endpoint: i.registrazione,
+    revocation_endpoint: i.revoca,
+    // Qui `offline_access` c'è: vedi la spiegazione nella PRM, poco sopra.
+    // È l'elenco di ciò che si può CHIEDERE a questo authorization server, e
+    // chiedere di restare collegati è una richiesta legittima.
+    scopes_supported: [...AMBITI_RICHIEDIBILI],
+    response_types_supported: ["code"],
+    response_modes_supported: ["query"],
+    grant_types_supported: ["authorization_code", "refresh_token"],
+    // `none` è il metodo dei client pubblici: nessun segreto, PKCE al suo
+    // posto. È il caso di ChatGPT e di qualunque client che giri in un browser,
+    // dove un `client_secret` sarebbe scritto in chiaro dentro la pagina.
+    token_endpoint_auth_methods_supported: [
+      "none",
+      "client_secret_basic",
+      "client_secret_post",
+    ],
+    revocation_endpoint_auth_methods_supported: ["none", "client_secret_basic"],
+    // ⚠️ Un elenco con un elemento solo, e non è pigrizia: dichiarare anche
+    // `plain` significherebbe permettere al client di scegliere di non essere
+    // protetto. OAuth 2.1 lo ha tolto dalla specifica.
+    code_challenge_methods_supported: [METODO_PKCE],
+    service_documentation: i.documentazione,
+  };
+};
+
+/**
+ * Il `WWW-Authenticate` da mettere sui rifiuti (RFC 9728 §5.1).
+ *
+ * ⚠️ È IL PRIMO ANELLO DELLA CATENA. Un client conforme chiama `/mcp` senza
+ * credenziali apposta, per farsi dire da qui dove trovare l'authorization
+ * server. Senza `resource_metadata` vede «401» e si ferma: non ha nessun modo
+ * di indovinare che questo server parli OAuth.
+ *
+ * `scope` è `SHOULD` nella specifica MCP, e la documentazione OpenAI dice che
+ * ChatGPT lo usa per **spiegare alla persona che cosa sta per concedere**. Senza,
+ * la schermata di collegamento è più povera, oppure il client chiede tutto.
+ *
+ * ⚠️ E `offline_access` NON entra mai in questo elenco: la specifica MCP dice
+ * `SHOULD NOT` per il challenge esattamente come per la PRM.
+ */
+export const sfidaAutenticazione = (
+  ambitiRichiesti: readonly string[] = AMBITI_OAUTH,
+  errore?: { codice: "insufficient_scope" | "invalid_token"; descrizione?: string },
+): string => {
+  const parti = [`Bearer realm="Immaginia MCP"`];
+  if (errore) parti.push(`error="${errore.codice}"`);
+  if (errore?.descrizione) {
+    // Le virgolette dentro un parametro quoted-string romperebbero l'header:
+    // meglio perderle che consegnare un header che nessuno riesce a leggere.
+    parti.push(`error_description="${errore.descrizione.replace(/"/g, "'")}"`);
+  }
+  parti.push(`scope="${ambitiRichiesti.join(" ")}"`);
+  parti.push(`resource_metadata="${indirizziOauth().metadatiRisorsa}"`);
+  return parti.join(", ");
+};
+
+/** Le intestazioni comuni: pubblici, cacheabili per poco, leggibili da browser. */
+export const intestazioniScoperta = (): Record<string, string> => ({
+  "Content-Type": "application/json",
+  // Cinque minuti: abbastanza per non farsi interrogare a ogni chiamata,
+  // abbastanza poco perché una correzione arrivi in giornata.
+  "Cache-Control": "public, max-age=300",
+  // Documenti pubblici per definizione: chiunque deve poterli leggere, anche
+  // da una pagina. Qui `*` non concede niente — non c'è nessun segreto dentro
+  // e nessun cookie viene inviato.
+  "Access-Control-Allow-Origin": "*",
+  "X-Content-Type-Options": "nosniff",
+});

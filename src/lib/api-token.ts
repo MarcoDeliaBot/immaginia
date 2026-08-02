@@ -3,9 +3,12 @@ import { createHash, randomBytes } from "node:crypto";
 import { and, eq, gt, isNull } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
-import { ensureMcpTables } from "@/db/ensure-product-tables";
-import { apiTokens } from "@/db/schema";
+import { ensureMcpTables, ensureOauthTables } from "@/db/ensure-product-tables";
+import { apiTokens, oauthTokens } from "@/db/schema";
 import { consumeRateLimit, getClientIp } from "@/lib/rate-limit";
+import { risorsaMcp } from "@/lib/oauth/indirizzi";
+import { rileggiAmbiti } from "@/lib/oauth/protocollo";
+import { esitoAccesso } from "@/lib/oauth/decisioni";
 
 export const API_TOKEN_PREFIX = "img_pat_";
 // ── GLI AMBITI DI UN TOKEN ───────────────────────────────────────────────────
@@ -64,6 +67,10 @@ export interface ApiTokenIdentity {
   userId: string;
   scopes: ApiTokenScope[];
   expiresAt: Date;
+  /** `pat` per i token personali, `oauth` per un access token OAuth 2.1. */
+  origine: OrigineToken;
+  /** Il client OAuth che ha ottenuto il token. Assente per i PAT. */
+  clientId?: string;
 }
 
 export const parseApiTokenScopes = (raw: string): ApiTokenScope[] => {
@@ -82,10 +89,33 @@ export type ApiTokenAuthResult =
   | { ok: true; identity: ApiTokenIdentity }
   | { ok: false; status: 401 | 403 | 429; error: string; retryAfter?: number };
 
+// ─────────────────────────────────────────────────────────────────────────────
+// DUE MODI DI PRESENTARSI, UNA SOLA PORTA (2/8)
+//
+// Dal 2/8 esiste anche l'access token OAuth (`img_oat_`), perché la schermata
+// «Crea app» di ChatGPT non ha un posto dove incollare un PAT. Le due strade
+// finiscono QUI, nella stessa funzione, e non in due funzioni parallele.
+//
+// ⚠️ IL MOTIVO È IL CONTROLLO DEGLI AMBITI. Ogni rotta di `mcp.ts` chiama
+// `authenticateApiToken(headers, ambito)` e si fida della risposta. Una seconda
+// funzione di autenticazione avrebbe voluto dire ricontrollare gli ambiti in un
+// secondo posto — e il giorno in cui una rotta nuova ne chiama una sola delle
+// due, quella rotta non è protetta e nessun test lo dice. Un solo ingresso
+// significa che aggiungere un modo di autenticarsi non può, per costruzione,
+// creare un buco in una rotta esistente.
+//
+// Il PAT resta INTATTO: stesso formato, stessa tabella, stesso comportamento.
+// Il server MCP locale e i client già configurati non si accorgono di niente.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/** Come si è presentato chi chiama: serve ai log e alle prove, mai alle regole. */
+export type OrigineToken = "pat" | "oauth";
+
+const FORMA_BEARER = /^Bearer\s+(img_(?:pat|oat)_[A-Za-z0-9_-]{43})$/;
+
 const readBearer = (headers: Headers): string | null => {
   const header = headers.get("authorization") ?? "";
-  const match = header.match(/^Bearer\s+(img_pat_[A-Za-z0-9_-]{43})$/);
-  return match?.[1] ?? null;
+  return header.match(FORMA_BEARER)?.[1] ?? null;
 };
 
 export const authenticateApiToken = async (
@@ -109,35 +139,24 @@ export const authenticateApiToken = async (
     };
   }
 
-  await ensureMcpTables();
-  const tokenHash = hashApiToken(raw);
-  const rows = await db
-    .select({
-      id: apiTokens.id,
-      userId: apiTokens.userId,
-      scopes: apiTokens.scopes,
-      expiresAt: apiTokens.expiresAt,
-    })
-    .from(apiTokens)
-    .where(
-      and(
-        eq(apiTokens.tokenHash, tokenHash),
-        isNull(apiTokens.revokedAt),
-        gt(apiTokens.expiresAt, new Date()),
-      ),
-    )
-    .limit(1);
-  const row = rows[0];
-  if (!row) return { ok: false, status: 401, error: "invalid_token" };
+  const risolto = raw.startsWith(API_TOKEN_PREFIX)
+    ? await risolviPat(raw)
+    : await risolviOauth(raw);
+  if (!risolto) return { ok: false, status: 401, error: "invalid_token" };
 
-  const scopes = parseApiTokenScopes(row.scopes);
-  if (!scopes.includes(requiredScope)) {
+  // ⚠️ IL CONTROLLO DEGLI AMBITI STA QUI E IN NESSUN ALTRO POSTO.
+  // Vale identico per le due origini: un access token OAuth porta al massimo
+  // `projects:read` e `projects:write`, quindi una rotta che chiede
+  // `tickets:read` gli risponde 403 senza che nessuno abbia dovuto ricordarsene
+  // scrivendola. Il permesso che non c'è è l'unico che non si può usare per
+  // sbaglio.
+  if (!risolto.scopes.includes(requiredScope)) {
     return { ok: false, status: 403, error: "insufficient_scope" };
   }
 
   const limit = requiredScope === "commands:write" ? 30 : 120;
   const rate = consumeRateLimit(
-    `api-token:${row.id}:${getClientIp(headers)}:${requiredScope}`,
+    `api-token:${risolto.tokenId}:${getClientIp(headers)}:${requiredScope}`,
     limit,
     60_000,
   );
@@ -150,20 +169,123 @@ export const authenticateApiToken = async (
     };
   }
 
-  // Fire-and-forget: l'uso del tool non fallisce se il timestamp non si aggiorna.
-  void db
-    .update(apiTokens)
-    .set({ lastUsedAt: new Date() })
-    .where(eq(apiTokens.id, row.id))
-    .catch(() => {});
+  risolto.tocca();
 
   return {
     ok: true,
     identity: {
-      tokenId: row.id,
-      userId: row.userId,
-      scopes,
-      expiresAt: row.expiresAt,
+      tokenId: risolto.tokenId,
+      userId: risolto.userId,
+      scopes: risolto.scopes,
+      expiresAt: risolto.expiresAt,
+      origine: risolto.origine,
+      ...(risolto.clientId ? { clientId: risolto.clientId } : {}),
+    },
+  };
+};
+
+interface Risoluzione {
+  tokenId: string;
+  userId: string;
+  scopes: ApiTokenScope[];
+  expiresAt: Date;
+  origine: OrigineToken;
+  clientId?: string;
+  /** Aggiorna `lastUsedAt` senza far fallire la chiamata se non ci riesce. */
+  tocca: () => void;
+}
+
+const risolviPat = async (raw: string): Promise<Risoluzione | null> => {
+  await ensureMcpTables();
+  const rows = await db
+    .select({
+      id: apiTokens.id,
+      userId: apiTokens.userId,
+      scopes: apiTokens.scopes,
+      expiresAt: apiTokens.expiresAt,
+    })
+    .from(apiTokens)
+    .where(
+      and(
+        eq(apiTokens.tokenHash, hashApiToken(raw)),
+        isNull(apiTokens.revokedAt),
+        gt(apiTokens.expiresAt, new Date()),
+      ),
+    )
+    .limit(1);
+  const row = rows[0];
+  if (!row) return null;
+  return {
+    tokenId: row.id,
+    userId: row.userId,
+    scopes: parseApiTokenScopes(row.scopes),
+    expiresAt: row.expiresAt,
+    origine: "pat",
+    tocca: () => {
+      void db
+        .update(apiTokens)
+        .set({ lastUsedAt: new Date() })
+        .where(eq(apiTokens.id, row.id))
+        .catch(() => {});
+    },
+  };
+};
+
+const risolviOauth = async (raw: string): Promise<Risoluzione | null> => {
+  await ensureOauthTables();
+  // ⚠️ LA RIGA SI CERCA PER IMPRONTA E BASTA: DECIDE UNA FUNZIONE SOLA.
+  //
+  // La tentazione è filtrare in SQL (`kind = 'access' AND revokedAt IS NULL
+  // AND expiresAt > now()`) e controllare il destinatario dopo. Funziona, e
+  // spezza la decisione in due posti: metà in una query, metà in TypeScript.
+  // Provarla vorrebbe dire un database; e il giorno in cui si aggiunge una
+  // regola, si aggiunge in uno dei due posti.
+  //
+  // Qui la query trova la riga (l'indice sull'impronta è unico: costa uguale)
+  // e `esitoAccesso` decide — quattro regole, tutte eseguite in
+  // `tests/oauth-decisioni.test.ts`, compreso il caso in cui un **refresh
+  // token** si presenta come access token: stessa tabella, stesso formato,
+  // trenta giorni di vita. È il difetto che non si vede perché non rompe
+  // niente.
+  const rows = await db
+    .select({
+      id: oauthTokens.id,
+      userId: oauthTokens.userId,
+      clientId: oauthTokens.clientId,
+      scopes: oauthTokens.scopes,
+      kind: oauthTokens.kind,
+      resource: oauthTokens.resource,
+      expiresAt: oauthTokens.expiresAt,
+      revokedAt: oauthTokens.revokedAt,
+    })
+    .from(oauthTokens)
+    .where(eq(oauthTokens.tokenHash, hashApiToken(raw)))
+    .limit(1);
+  const row = rows[0];
+  if (!row) return null;
+  if (!esitoAccesso(row, risorsaMcp(), new Date()).ok) return null;
+
+  return {
+    tokenId: row.id,
+    userId: row.userId,
+    // ⚠️ IL CAST È SICURO SOLO FINCHÉ VALE UNA COSA, E QUELLA COSA È PROVATA.
+    // `rileggiAmbiti` filtra contro gli ambiti OAuth, che sono un
+    // SOTTOINSIEME di quelli dei PAT. Se un giorno se ne aggiungesse uno che
+    // non esiste fra i secondi, questo cast lo farebbe passare per un permesso
+    // valido senza che il compilatore fiatasse.
+    // Non è un commento che spera: `tests/oauth-ambiti.test.ts` importa i due
+    // elenchi veri e pretende l'inclusione. L'ho vista diventare rossa
+    // aggiungendo un ambito finto.
+    scopes: rileggiAmbiti(row.scopes) as unknown as ApiTokenScope[],
+    expiresAt: row.expiresAt,
+    origine: "oauth",
+    clientId: row.clientId,
+    tocca: () => {
+      void db
+        .update(oauthTokens)
+        .set({ lastUsedAt: new Date() })
+        .where(eq(oauthTokens.id, row.id))
+        .catch(() => {});
     },
   };
 };

@@ -40,6 +40,7 @@ import { risolviIcona } from "@/features/mcp/icone-mcp";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { creaProposta } from "@/lib/server/proposte";
+import { sfidaAutenticazione } from "@/lib/oauth/scoperta";
 
 /**
  * La frase che accompagna ogni proposta. Sta scritta in una costante e non
@@ -72,7 +73,26 @@ const bearerError = async (
   const auth = await authenticateApiToken(c.req.raw.headers, scope);
   if (auth.ok) return auth.identity;
   if (auth.retryAfter) c.header("Retry-After", String(auth.retryAfter));
-  c.header("WWW-Authenticate", `Bearer realm="Immaginia MCP", error="${auth.error}"`);
+  // ⚠️ IL 403 DEVE DIRE QUALE AMBITO MANCAVA (2/8).
+  // La specifica MCP 2026-07-28 lo mostra per esteso: su `insufficient_scope`
+  // il challenge porta `scope` con l'ambito richiesto e `resource_metadata`.
+  // È la differenza fra un client che rifà il consenso chiedendo il permesso
+  // giusto e uno che si ferma davanti a un «403» e basta — e la persona vede
+  // uno strumento che non funziona, senza che nulla spieghi perché.
+  if (auth.error === "insufficient_scope" || auth.error === "invalid_token") {
+    c.header(
+      "WWW-Authenticate",
+      sfidaAutenticazione([scope], {
+        codice: auth.error,
+        descrizione:
+          auth.error === "insufficient_scope"
+            ? `serve l'ambito ${scope}`
+            : "token assente, scaduto o revocato",
+      }),
+    );
+  } else {
+    c.header("WWW-Authenticate", `Bearer realm="Immaginia MCP", error="${auth.error}"`);
+  }
   return c.json({ error: auth.error }, auth.status);
 };
 

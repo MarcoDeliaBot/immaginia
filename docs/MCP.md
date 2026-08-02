@@ -194,6 +194,81 @@ Tre cose che **nessun ambito permette**, e non è una dimenticanza:
   dal pannello;
 - **cancellare** un account o assegnare il ruolo superuser.
 
+## OAuth 2.1 — collegarsi da ChatGPT (2 agosto 2026)
+
+Il PAT resta il modo previsto per il server locale, per Claude, per Cursor e per
+tutto ciò che ha un file di configurazione. Accanto, dal 2/8, c'è OAuth 2.1.
+
+**Perché esiste.** La schermata «Crea app» di ChatGPT non ha un posto dove
+incollare un PAT: offre OAuth, «nessuna autenticazione» o mista. Senza OAuth il
+server remoto non era collegabile, punto — non «scomodo».
+
+### Gli endpoint
+
+| A che serve | Dove |
+|---|---|
+| Metadati della risorsa protetta | `/.well-known/oauth-protected-resource/mcp` (anche senza `/mcp` in coda) |
+| Metadati dell'authorization server | `/.well-known/oauth-authorization-server` |
+| Registrazione dinamica (RFC 7591) | `POST /api/oauth/register` |
+| Pagina di consenso | `GET /oauth/authorize` |
+| Scambio e rinnovo | `POST /api/oauth/token` |
+| Revoca (RFC 7009) | `POST /api/oauth/revoke` |
+
+La scoperta parte da un 401 su `/mcp`, che porta
+`WWW-Authenticate: Bearer …, scope="…", resource_metadata="…"`. È il primo
+anello: senza, un client conforme legge «401» e si ferma, e da fuori sembra un
+server che non parla OAuth.
+
+### Gli ambiti, che qui sono due e non otto
+
+Un client OAuth può ottenere **solo** `projects:read` e `projects:write`. Non
+`tickets:read`, non `users:read`, non `moderation:propose`: quelli restano ai
+PAT, che li crea una persona sapendo cosa sta creando. Un client OAuth invece si
+registra da solo, e quello che può *chiedere* da solo è l'unica cosa che conta.
+
+Si può chiedere anche `offline_access`. **Non concede niente**: è il nome
+convenzionale per «voglio poter continuare quando non sei davanti allo schermo»,
+cioè un refresh token — che qui si emette comunque. Compare nei metadati
+dell'authorization server (senza, la documentazione OpenAI dice che ChatGPT
+perde l'accesso alla scadenza) e **non** in quelli della risorsa protetta (la
+specifica MCP dice di non metterlo lì). I due elenchi sono diversi apposta.
+
+Se un tool risponde `insufficient_scope` da ChatGPT, di solito è corretto: sono
+i tool dei ticket, degli utenti e della moderazione, e via OAuth non si aprono.
+
+### Che cosa protegge il flusso
+
+- codice di autorizzazione monouso, un minuto di vita, consumato con una sola
+  `UPDATE`: se torna una seconda volta, tutto ciò che è nato da quel codice
+  viene revocato;
+- PKCE `S256` obbligatorio — `plain` è rifiutato, non tollerato;
+- redirect URI confrontata **carattere per carattere** con quelle registrate,
+  senza normalizzazioni: nemmeno una barra finale in più;
+- access token e refresh token conservati **solo** come SHA-256, come i PAT;
+- rotazione del refresh token: se ricompare quello vecchio, si spegne tutta la
+  famiglia;
+- nessun token in un URL, in un log o in un messaggio d'errore. L'unico segreto
+  che passa da una query è il codice di autorizzazione, che è dove il protocollo
+  lo mette.
+
+### Limiti dichiarati
+
+- **Il preflight del browser non è servito.** `src/app/api/[[...route]]/route.ts`
+  non esporta `OPTIONS`. Non tocca ChatGPT, che chiama il token endpoint dal
+  proprio server; toccherebbe una registrazione dinamica fatta da dentro una
+  pagina.
+- **Non c'è CIMD** (Client ID Metadata Documents), che la revisione MCP
+  2026-07-28 raccomanda al posto della registrazione dinamica — dichiarata
+  «deprecated». Per questo i metadati **non** annunciano
+  `client_id_metadata_document_supported`: annunciarlo manderebbe ChatGPT su una
+  strada che qui finisce contro un muro, e il ripiego sulla registrazione
+  dinamica non scatterebbe.
+- **La UI di collegamento di ChatGPT vuole due metà.** Oltre ai metadati, la
+  documentazione OpenAI chiede che gli errori dei tool portino
+  `_meta["mcp/www_authenticate"]` e che i tool dichiarino `securitySchemes`.
+  Quella metà **non è ancora fatta**: riguarda i tool nel bridge, non il server
+  di autorizzazione.
+
 ## Sicurezza e privacy
 
 - il database conserva solo SHA-256 del PAT e un prefisso non sensibile;

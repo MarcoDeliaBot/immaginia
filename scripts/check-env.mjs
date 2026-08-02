@@ -173,6 +173,12 @@ const NON_SONO_VARIABILI = new Set([
   "FONT_AMMESSI", "CODA_CANONICA", "MIGRATED_TABLES", "AZIONI_MODERAZIONE",
   "API_TOKEN_SCOPES", "GRUPPI_SUITE", "TUTTE_LE_SUITE", "NOMI_GRUPPI",
   "TOKEN_PATTERN", "DEFAULT_API_URL", "NEXT_PUBLIC",
+  // OAuth 2.1 (2/8): costanti di `src/lib/oauth/`, non configurazione. Vanno
+  // qui perché documentare l'OAuth produce esattamente parole di questa forma
+  // — e il gate, giustamente, non sa distinguere una costante da una variabile
+  // d'ambiente guardando solo la forma del nome.
+  "AMBITI_OAUTH", "AMBITI_RICHIEDIBILI", "AMBITO_PREDEFINITO", "AMBITO_RINNOVO",
+  "ERRORI_OAUTH", "METODO_PKCE", "PAT_PATTERN",
   // Codici d'errore citati nelle spiegazioni, non configurazione.
   "ERR_CONNECTION_REFUSED", "ERR_MODULE_NOT_FOUND",
 ]);
