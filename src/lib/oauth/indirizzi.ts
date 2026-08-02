@@ -44,6 +44,5 @@ export const indirizziOauth = () => {
     token: `${base}/api/oauth/token`,
     revoca: `${base}/api/oauth/revoke`,
     metadatiRisorsa: `${base}/.well-known/oauth-protected-resource/mcp`,
-    documentazione: `${base}/docs/MCP`,
   };
 };

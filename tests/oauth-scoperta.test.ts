@@ -175,6 +175,40 @@ describe("9 · nessun segreto nelle risposte e nei messaggi d'errore", () => {
     }
   });
 
+  it("⚠️ nessun collegamento a `/docs/`: quei file stanno nel repository, non sul sito", () => {
+    // Ci avevo messo `resource_documentation: .../docs/MCP`, che in produzione
+    // risponde **404** — trovato interrogando il sito dopo il deploy, non
+    // rileggendo il codice. Un campo assente è onesto; un collegamento rotto
+    // lo segue qualcuno, perché ChatGPT lo mostra come «saperne di più»
+    // accanto alla richiesta di permesso.
+    const testo = JSON.stringify([
+      metadatiRisorsaProtetta(),
+      metadatiServerAutorizzazione(),
+    ]);
+    assert.ok(!testo.includes("/docs/"), "un documento di scoperta rimanda a /docs/, che sul sito non esiste");
+  });
+
+  it("gli endpoint dichiarati sono solo quelli che esistono davvero", () => {
+    // Derivato, non scritto a mano: ogni URL del sito dichiarato nei due
+    // documenti deve stare in questo elenco, che è l'elenco delle rotte vere.
+    const veri = new Set([
+      "https://www.immaginia.com",
+      "https://www.immaginia.com/mcp",
+      "https://www.immaginia.com/oauth/authorize",
+      "https://www.immaginia.com/api/oauth/token",
+      "https://www.immaginia.com/api/oauth/register",
+      "https://www.immaginia.com/api/oauth/revoke",
+      "https://www.immaginia.com/.well-known/oauth-protected-resource/mcp",
+    ]);
+    const testo = JSON.stringify([
+      metadatiRisorsaProtetta(),
+      metadatiServerAutorizzazione(),
+    ]);
+    for (const url of testo.match(/https:\/\/[^"]+/g) ?? []) {
+      assert.ok(veri.has(url), `il documento dichiara ${url}, che non è una rotta di questo server`);
+    }
+  });
+
   it("le intestazioni non permettono la cache di risposte con credenziali", () => {
     // I documenti di scoperta sono pubblici e si possono cachare; le risposte
     // con i token no — quelle hanno `no-store`, verificato in

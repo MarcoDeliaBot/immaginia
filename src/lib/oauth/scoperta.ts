@@ -53,7 +53,13 @@ export const metadatiRisorsaProtetta = () => {
     // nell'URL o nel form: finirebbe nei log del proxy e nella cronologia.
     // Il requisito 12 lo vieta, e il modo di vietarlo è non dichiararli.
     bearer_methods_supported: ["header"],
-    resource_documentation: i.documentazione,
+    // ⚠️ NESSUN `resource_documentation`, ED È UNA CORREZIONE.
+    // Ci avevo messo `https://www.immaginia.com/docs/MCP`, che risponde 404:
+    // `docs/MCP.md` vive nel repository, non sul sito. Il campo è OPTIONAL in
+    // RFC 9728, e un campo assente è onesto — mentre un collegamento rotto lo
+    // segue qualcuno: ChatGPT lo mostra come «saperne di più» accanto alla
+    // richiesta di permesso. Trovato interrogando la produzione dopo il
+    // deploy, non rileggendo il codice.
   };
 };
 
@@ -105,7 +111,7 @@ export const metadatiServerAutorizzazione = () => {
     // `plain` significherebbe permettere al client di scegliere di non essere
     // protetto. OAuth 2.1 lo ha tolto dalla specifica.
     code_challenge_methods_supported: [METODO_PKCE],
-    service_documentation: i.documentazione,
+    // Niente `service_documentation`, per la stessa ragione della PRM.
   };
 };
 
