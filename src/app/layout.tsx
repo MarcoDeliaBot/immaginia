@@ -8,6 +8,7 @@ import { SubscriptionAlert } from "@/features/subscriptions/components/subscript
 
 import { auth } from "@/auth";
 import { Modals } from "@/components/modals";
+import { CartelloProva } from "@/components/cartello-prova";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
@@ -85,6 +86,10 @@ export default async function RootLayout({
     <SessionProvider session={session}>
       <html lang={documentLang}>
         <body>
+          {/* PRIMA DI TUTTO IL RESTO, e nel layout RADICE: un sito di prova che
+              si riconosce solo in alcune pagine non si riconosce. Rende `null`
+              in produzione, quindi sul sito vero non arriva niente al browser. */}
+          <CartelloProva />
           <Providers>
             <Toaster />
             <Modals />

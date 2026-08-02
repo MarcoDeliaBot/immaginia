@@ -59,7 +59,8 @@ check(
 // variabili (CHROMIUM_PATH, E2E_*) non appartengono all'ambiente del prodotto.
 const NON_DEL_PRODOTTO = new Set([
   // Le mette la piattaforma, non noi.
-  "NODE_ENV", "VERCEL", "VERCEL_GIT_COMMIT_SHA", "CI", "PORT", "TMP", "TEMP",
+  "NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_GIT_COMMIT_SHA", "CI", "PORT",
+  "TMP", "TEMP",
   // Attrezzi di prova e di sviluppo.
   "NEXT_PUBLIC_E2E", "BASE_URL", "E2E_BASE_URL", "E2E_SCREENSHOT",
   "E2E_RETRIES", "E2E_TEST_TIMEOUT_MS", "CHROMIUM_PATH",
@@ -77,10 +78,35 @@ const cammina = (dir) => {
 };
 cammina(resolve(root, "src"));
 
+// ⚠️ SI CERCANO DUE FORME, NON UNA (2/8).
+// La prima versione guardava solo `process.env.X`, e non vedeva il modo in cui
+// mezzo progetto legge davvero l'ambiente:
+//
+//   export const f = (env = process.env) => env.QUALCOSA
+//
+// Scritto cosi', `QUALCOSA` non compare in nessun `process.env.` e il controllo
+// diceva OK senza aver guardato — cioe' passava per il motivo sbagliato, che in
+// questo progetto e' peggio di un controllo assente. Preso con `VERCEL_ENV` il
+// 2/8, dopo averlo notato su `UPLOADTHING_TOKEN` e averlo lasciato aperto: una
+// cosa vista e non chiusa torna, e torna piu' tardi.
+//
+// Il secondo motivo si limita ai file che DICHIARANO quel ripiego, cosi' un
+// `env` qualunque (una variabile locale che si chiama uguale) non viene
+// scambiato per l'ambiente.
 const lette = new Set();
 for (const p of file) {
   const testo = readFileSync(p, "utf8");
   for (const m of testo.matchAll(/process\.env\.([A-Z0-9_]+)/g)) lette.add(m[1]);
+  // ATTENZIONE AL `\b` QUANDO SI SCRIVE QUESTO FILE DA UNO SCRIPT (2/8).
+  // La prima stesura e' passata da un heredoc Python e `\b` e' diventato un
+  // carattere BACKSPACE (0x08): la condizione non poteva combaciare con
+  // niente, e il controllo indiretto non e' MAI partito. Il gate restava verde
+  // perche' non guardava. L'unica cosa che l'ha rivelato e' la controprova che
+  // si RIFIUTAVA di diventare rossa: se avessi solo guardato il verde, avrei
+  // spedito un controllo che non controlla.
+  if (/=\s*process\.env/.test(testo)) {
+    for (const m of testo.matchAll(/\benv\.([A-Z][A-Z0-9_]+)/g)) lette.add(m[1]);
+  }
 }
 const nonDichiarate = [...lette]
   .filter((n) => !NON_DEL_PRODOTTO.has(n))

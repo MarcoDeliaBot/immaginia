@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db/drizzle";
 import { classifyDbError, DB_FAILURE_HINT } from "@/lib/server/db-error";
+import { quadroEsecuzione } from "@/lib/ambiente-esecuzione";
 
 /**
  * ── PERCHE' QUESTA FUNZIONE NON FA PIU' `catch {}` (27/7) ──
@@ -35,13 +36,21 @@ const app = new Hono()
   .get("/", async (c) => {
     c.header("Cache-Control", "no-store");
     const database = await checkDatabase();
+    // ── AMBIENTE E IMPRONTA (2/8, sito di prova gemello) ──
+    // La domanda che serve a chi accende un gemello e' una sola: «questa copia
+    // parla al database vero?». Si risponde confrontando due impronte con due
+    // `curl`, invece di aprire due pannelli e fidarsi. L'impronta e' otto
+    // caratteri di SHA-256 del solo host: dice «uguale» o «diverso» e non
+    // serve a nient'altro.
+    const quadro = quadroEsecuzione();
     return c.json({
       service: "immaginia",
       status: database.status === "ok" ? "ok" : "degraded",
       timestamp: new Date().toISOString(),
       uptimeSeconds: Math.round(process.uptime()),
       revision: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) ?? null,
-      checks: { database },
+      ambiente: quadro.ambiente,
+      checks: { database: { ...database, impronta: quadro.improntaDatabase } },
     });
   })
   .get("/ready", async (c) => {
