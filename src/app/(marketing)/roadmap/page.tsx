@@ -20,6 +20,10 @@ const UPDATED_AT = "2 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // 3 agosto — Studio Video, la seconda delle quattro voci.
+  "Fra una clip e l'altra adesso puoi mettere una transizione: dissolvenza, passaggio dal nero o dal bianco, scorrimento. La vedi subito nell'anteprima, le due barre si accavallano sulla timeline, e il filmato si accorcia di conseguenza — due clip che si dissolvono vivono quel tempo insieme. Se le clip sono corte la durata si stringe da sola, e il numero scritto accanto al cursore è sempre quello vero, non quello chiesto",
+  // 3 agosto — barcode artistico (motore consegnato il 2, interfaccia il 3).
+  "I codici a barre adesso possono avere una forma: ventinove sagome già pronte, oppure il tuo logo — un SVG o un PNG — che diventa il profilo delle barre. Quello che il codice deve avere per essere letto non si tocca mai: larghezze, spazi, margini e cifra di controllo restano quelli dello standard, e la parte bassa delle barre resta sempre dritta. Ti consigliamo lo stesso di provarlo sul supporto su cui stamperai: la carta e il lettore non li possiamo provare noi",
   // 2 agosto — Studio Video, la pausa tolta da Marco.
   "Nello Studio Video l'animazione dei testi adesso esce anche nel file scaricato: prima l'ingresso e l'uscita si vedevano solo in anteprima, e il video finale mostrava il testo fermo. Era il difetto peggiore possibile — l'anteprima prometteva una cosa e il file ne consegnava un'altra",
   // 2 agosto — quattro voci della coda autonoma, chiuse dopo l'audit.
@@ -419,7 +423,7 @@ const autonomous = [
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
-  "Studio Video: transizioni fra una clip e l'altra, ritaglio dell'inquadratura e keyframe — i sottotitoli automatici, la velocità delle clip, le tracce separate e l'animazione dei testi nel file esportato ci sono già",
+  "Studio Video: ritaglio dell'inquadratura e keyframe — i sottotitoli automatici, la velocità delle clip, le tracce separate, l'animazione dei testi nel file esportato e le transizioni fra una clip e l'altra ci sono già",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",

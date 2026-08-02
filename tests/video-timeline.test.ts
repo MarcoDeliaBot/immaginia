@@ -71,6 +71,30 @@ describe("dove cade ogni clip sul montaggio", () => {
   it("un montaggio vuoto non produce campate", () => {
     assert.deepEqual(clipSpans([]), []);
   });
+
+  it("con una transizione le due barre si sovrappongono, ed è voluto", () => {
+    // ⚠️ La sovrapposizione NON è un difetto della timeline: due clip unite da
+    // una dissolvenza da 1 s vivono davvero quel secondo insieme, e vederle
+    // accavallate è l'unico modo di capirlo a occhio. Se un giorno le barre
+    // tornassero a incatenarsi, la timeline mostrerebbe un montaggio più lungo
+    // di quello che esce dal file.
+    const b = { ...clip("b", 3), transition: { tipo: "dissolvenza" as const, durata: 1 } };
+    const spans = clipSpans([clip("a", 2), b, clip("c", 1)]);
+    assert.deepEqual(
+      spans.map((s) => [s.start, s.end]),
+      [
+        [0, 2],
+        [1, 4], // comincia a 1: un secondo prima che «a» finisca
+        [4, 5],
+      ],
+    );
+  });
+
+  it("la durata mostrata dalla timeline è quella del montaggio, non la somma", () => {
+    const b = { ...clip("b", 3), transition: { tipo: "nero" as const, durata: 1 } };
+    const spans = clipSpans([clip("a", 2), b]);
+    assert.equal(spans[spans.length - 1].end, 4); // 2 + 3 − 1, non 5
+  });
 });
 
 describe("aggancio agli stacchi", () => {

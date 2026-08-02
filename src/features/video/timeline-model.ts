@@ -18,6 +18,7 @@
 // sfarfallio. L'aggancio non è un vezzo, è ciò che rende la timeline usabile.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { montaggio } from "./transizioni";
 import { clipDuration, type TextOverlay, type VideoClip } from "./types";
 
 /** Zoom: quanti pixel vale un secondo. */
@@ -43,16 +44,24 @@ export interface ClipSpan<T extends VideoClip = VideoClip> {
   end: number;
 }
 
-export const clipSpans = <T extends VideoClip>(clips: T[]): ClipSpan<T>[] => {
-  const out: ClipSpan<T>[] = [];
-  let acc = 0;
-  for (const clip of clips) {
-    const d = clipDuration(clip);
-    out.push({ clip, start: acc, end: acc + d });
-    acc += d;
-  }
-  return out;
-};
+/**
+ * ⚠️ NON è più la somma delle durate (3/8).
+ *
+ * Con una transizione due clip vivono lo stesso secondo, quindi la seconda
+ * comincia PRIMA che la prima finisca e i due intervalli si sovrappongono. È
+ * voluto, e si vede: sulla timeline le due barre si accavallano esattamente
+ * per la durata della dissolvenza, che è l'unico modo di far capire a occhio
+ * che cosa sta succedendo al montaggio.
+ *
+ * Il calcolo NON è rifatto qui: si delega a `montaggio()`, lo stesso che usano
+ * l'anteprima e l'esportazione. Rifarlo — anche solo la sottrazione, che è una
+ * riga — vorrebbe dire due tempi che il giorno in cui uno dei due cambia
+ * divergono, e a divergere sarebbero la timeline e il filmato.
+ */
+export const clipSpans = <T extends VideoClip>(clips: T[]): ClipSpan<T>[] =>
+  montaggio(clips.map((c) => ({ durata: clipDuration(c), transition: c.transition }))).map(
+    (v, i) => ({ clip: clips[i], start: v.start, end: v.end }),
+  );
 
 /**
  * I punti a cui vale la pena agganciarsi: inizio e fine di ogni clip, la testina

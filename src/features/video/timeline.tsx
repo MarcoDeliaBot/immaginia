@@ -469,6 +469,7 @@ export const VideoTimeline = ({
                   data-caption={clip.hasCaption ? "1" : "0"}
                   data-rotate={String(clip.rotate ?? 0)}
                   data-speed={String(normalizzaVelocita(clip.speed))}
+                  data-trans={clip.transition?.tipo ?? ""}
                   role="button"
                   tabIndex={0}
                   aria-label={clip.name}

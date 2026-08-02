@@ -2200,4 +2200,11 @@ export const de: Record<TranslationKey, string> = {
   "bc.warn.contrasto": "Der Kontrast zwischen Balken und Hintergrund könnte zu gering sein.",
   "bc.svgRemoved": "Aus Sicherheitsgründen aus dem SVG entfernt: {elenco}",
   "bc.logoDrop": "…oder die Datei hierher ziehen",
+  "video.transition": "Übergang vom vorherigen Clip",
+  "video.trans.dissolvenza": "Überblendung",
+  "video.trans.nero": "Über Schwarz",
+  "video.trans.bianco": "Über Weiß",
+  "video.trans.scorri": "Schieben",
+  "video.transHint": "Die beiden Clips teilen sich diese Zeit, der Film wird also kürzer. Zwischen kurzen Clips verkürzt sich die Dauer von selbst.",
+  "video.transJoinFailed": "Die Übergänge wurden nicht auf die Datei angewendet: Die Clips wurden mit harten Schnitten verbunden.",
 };

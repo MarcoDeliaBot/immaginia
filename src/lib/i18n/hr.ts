@@ -2200,4 +2200,11 @@ export const hr: Record<TranslationKey, string> = {
   "bc.warn.contrasto": "The contrast between bars and background may not be enough.",
   "bc.svgRemoved": "Removed from the SVG for safety: {elenco}",
   "bc.logoDrop": "…or drag the file here",
+  "video.transition": "Transition from previous clip",
+  "video.trans.dissolvenza": "Crossfade",
+  "video.trans.nero": "Through black",
+  "video.trans.bianco": "Through white",
+  "video.trans.scorri": "Slide",
+  "video.transHint": "The two clips share this time, so the film gets shorter. Between short clips the duration shrinks by itself.",
+  "video.transJoinFailed": "Transitions were not applied to the file: the clips were joined with hard cuts.",
 };

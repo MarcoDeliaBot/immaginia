@@ -10,6 +10,84 @@
 
 ---
 
+## 3 agosto 2026 — STUDIO VIDEO: le transizioni sono COLLEGATE
+
+Il 2 agosto avevo consegnato `transizioni.ts` — il modello del tempo, puro, con
+le sue prove — e avevo scritto che **non era agganciato a niente**. Era vero: le
+unitarie erano verdi e accendere una transizione non produceva nessun effetto,
+perche' non c'era nessun interruttore da accendere. Adesso c'e', e la funzione
+esiste per chi la usa.
+
+### Che cosa si puo' fare
+
+Selezionando una clip che non sia la prima compare «Transizione dalla clip
+precedente»: quattro tipi (dissolvenza, dal nero, dal bianco, scorrimento), la
+durata con un cursore, e **il numero della durata VERA** accanto — non quella
+chiesta. L'anteprima mostra il passaggio dal vivo, la timeline accavalla le due
+barre, il montaggio si accorcia, e l'esportazione usa `xfade`/`acrossfade`.
+
+### Il collegamento e' in cinque punti, e passano tutti dallo stesso calcolo
+
+`locate` (anteprima) → `posizioneA`; `totalDur` e il motore di riproduzione →
+`durataMontaggio`; `clipSpans` (timeline) → `montaggio`; l'esportazione →
+`passiXfade`. **Nessuno dei cinque rifa' il conto**: e' letteralmente lo stesso
+modulo chiamato da posti diversi, ed e' per questo che anteprima, timeline e
+file non possono divergere. Rifare anche solo la sottrazione — che e' una riga —
+sarebbe stato il modo di vederli divergere il giorno in cui uno cambia.
+
+### ⚠️ L'anteprima disegna DUE clip, non una
+
+`posizioneA` restituisce anche la clip che ESCE, e il fotogramma le compone: la
+uscente sotto, l'entrante sopra. Ogni tipo traduce il `mix` a modo suo, e la
+traduzione corrisponde a quello che fa `xfade` nel file — la dissolvenza le
+sovrappone, «dal nero» le fa passare per il colore (a meta' non si vede nessuna
+delle due), lo scorrimento le trasla. Misurato sul pixel centrale: a meta'
+dissolvenza r=127 b=128, a meta' «dal nero» (0,0,0).
+
+### L'esportazione: il percorso veloce resta quello di prima
+
+Senza transizioni si continua a fare `concat` **senza ricodifica** — secondi
+invece di minuti. Sostituirlo con `xfade` per tutti avrebbe rallentato ogni
+esportazione per una funzione che quasi nessuno accende. Con le transizioni si
+costruisce un solo `filter_complex`: `xfade`+`acrossfade` dove c'e' la
+dissolvenza, `concat` dove non c'e'. **Se l'unione fallisce si dice**, e si
+ripiega sui tagli netti: un file diverso dall'anteprima senza avviso e' il
+difetto peggiore che questo progetto conosca.
+
+### ⚠️ Tre errori miei, tutti nella PROVA e nessuno nel codice
+
+1. **Le due immagini di prova erano rotte**: il «rosso» aveva alpha 127 e il
+   «blu» era interamente trasparente. Il fotogramma leggeva (127,0,0) e
+   (0,0,0), e per mezz'ora il difetto sembrava del montaggio. Adesso le PNG le
+   fabbrica il canvas del browser: il colore e' quello che si chiede.
+2. **`el.value = …` non muove React**: il cursore si spostava sullo schermo e il
+   fotogramma restava fermo. Serve `fill()`.
+3. **La transizione sta all'inizio della SECONDA clip**, non alla fine del
+   montaggio: campionavo `dopo − effettiva` e trovavo blu dove aspettavo rosso.
+   Con due clip da 3 s e mezzo secondo di dissolvenza il passaggio e' a 2,5 s.
+
+### ⚠️ E una trappola gia' scritta, ripresa in pieno
+
+Un `next start` vecchio teneva la 3100 e serviva una build i cui chunk non
+esistevano piu': la pagina non si idratava e la prova andava in timeout senza
+dire perche'. `pkill` non lo chiude, su Windows serve `Stop-Process`. E' la
+stessa cosa gia' costata tempo il 2 agosto: **se una suite fallisce per
+idratazione, la prima domanda e' chi c'e' sulla porta.**
+
+### Verificato
+
+`tsc` pulito, lint 0, budget miei rientrati, **47 unitarie** fra transizioni e
+timeline, **13 in browser** nuove, e le cinque suite video esistenti (32+30+19+
+16+17) tutte verdi: nessuna regressione.
+
+⚠️ **Cosa NON e' coperto**: la prova in browser non esporta un mp4. Che
+`passiXfade` produca gli argomenti giusti lo dicono le unitarie; che ffmpeg.wasm
+li esegua davvero **nessuna prova automatica lo dice** — e' la ragione per cui
+il ripiego avvisa invece di consegnare in silenzio. Restano fuori dalla voce 6
+il **ritaglio della clip** e i **keyframe**.
+
+---
+
 ## 3 agosto 2026 — BARCODE ARTISTICO: la sagoma decide quali barre si vedono
 
 Marco: un capitolato lungo — modalita' artistica, sagome, logo caricato

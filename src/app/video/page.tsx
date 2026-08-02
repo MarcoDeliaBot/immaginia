@@ -54,6 +54,18 @@ import {
   newTextOverlay,
   type TextOverlay,
 } from "@/features/video/types";
+import {
+  durataEffettiva,
+  durataMontaggio,
+  montaggio,
+  passiXfade,
+  posizioneA,
+  TIPI_TRANSIZIONE,
+  TRANSIZIONE_PREDEFINITA,
+  DURATA_MAX,
+  DURATA_MIN,
+  type TipoTransizione,
+} from "@/features/video/transizioni";
 import { bakeOverlaysPng, drawOverlays, measureWith } from "@/features/video/renderer";
 import { segmentiOverlay } from "@/features/video/overlay-segments";
 import { hitTest, layoutText, overlayVisibleAt } from "@/features/video/text-layout";
@@ -102,6 +114,12 @@ interface Clip {
   captionPos: CaptionPos; // posizione verticale del testo
   rotate: number; // rotazione in gradi: 0 / 90 / 180 / 270
   speed: number; // velocita' di riproduzione: 0.25 = rallentatore, 4 = veloce
+  /**
+   * La transizione che ENTRA in questa clip, venendo dalla precedente (3/8).
+   * Sulla prima non ha effetto: non c'e' niente da cui uscire. Il perche' stia
+   * sulla clip e non sulla giunzione e' scritto in `types.ts`.
+   */
+  transition?: import("@/features/video/transizioni").Transizione;
 }
 type CaptionPos = "top" | "center" | "bottom";
 // espressione ffmpeg per la rotazione (transpose è nel core)
@@ -221,6 +239,18 @@ const uid = () => "c" + Math.random().toString(36).slice(2, 9);
 const clipDur = (c: Clip) =>
   c.kind === "image" ? c.imgDur : durataConVelocita(Math.max(0.1, c.end - c.start), c.speed);
 
+/**
+ * Le clip ridotte a cio' che serve al calcolo del tempo.
+ *
+ * ⚠️ Questo adattatore e' il motivo per cui `transizioni.ts` non importa
+ * niente dal progetto: la pagina ha il suo `Clip` (col `File` dentro), il
+ * modello dati ha `VideoClip`, e il modulo del tempo non conosce nessuno dei
+ * due. Senza, sarebbe nato un SECONDO calcolo del montaggio qui dentro — e due
+ * calcoli dello stesso tempo sono due tempi che divergono.
+ */
+const tempiClip = (clips: Clip[]) =>
+  clips.map((c) => ({ durata: clipDur(c), transition: c.transition }));
+
 const RES: { id: string; w: number; h: number; label: string }[] = [
   { id: "landscape", w: 1280, h: 720, label: "720p · 16:9" },
   { id: "fullhd", w: 1920, h: 1080, label: "1080p · 16:9" },
@@ -285,7 +315,11 @@ export default function VideoStudioPage() {
   const subsRef = useRef<SubtitleCue[]>([]);
   subsRef.current = subs;
 
-  const totalDur = clips.reduce((s, c) => s + clipDur(c), 0);
+  // ⚠️ NON è più la somma delle clip (3/8): due clip unite da una dissolvenza
+  // da 1 s vivono quel secondo insieme, quindi il montaggio è più corto della
+  // somma. Il calcolo sta in `transizioni.ts`, dove lo leggono anche la
+  // timeline e l'esportazione.
+  const totalDur = durataMontaggio(tempiClip(clips));
   // ── FIN DOVE ARRIVA LA TIMELINE (28/7) ──
   // Non piu' solo la somma delle clip: i testi hanno un tempo PROPRIO e possono
   // esistere senza alcun filmato. Con il vecchio limite, un progetto fatto di
@@ -328,16 +362,32 @@ export default function VideoStudioPage() {
   };
 
   // tempo globale → clip attiva + tempo locale
-  const locate = (time: number): { clip: Clip; local: number } | null => {
-    let acc = 0;
-    for (const c of clipsRef.current) {
-      const d = clipDur(c);
-      if (time < acc + d || c === clipsRef.current[clipsRef.current.length - 1]) {
-        return { clip: c, local: Math.min(Math.max(0, time - acc), d) };
-      }
-      acc += d;
-    }
-    return null;
+  /**
+   * Che cosa si vede a un dato istante del montaggio.
+   *
+   * ⚠️ Può restituire DUE clip (3/8): dentro una transizione la clip che esce e
+   * quella che entra sono visibili insieme, con `mix` a dire quanto è avanzato
+   * il passaggio. Prima tornava sempre una sola clip — e finché è stato così,
+   * accendere una dissolvenza avrebbe mostrato un taglio netto nell'anteprima e
+   * una dissolvenza nel file.
+   *
+   * Il calcolo non è qui: è `posizioneA` in `transizioni.ts`, lo stesso che
+   * decide gli offset di `xfade` per l'esportazione.
+   */
+  const locate = (time: number) => {
+    const clips = clipsRef.current;
+    const at = posizioneA(
+      clips.map((c) => ({ durata: clipDur(c), transition: c.transition, ref: c })),
+      time,
+    );
+    if (!at) return null;
+    return {
+      clip: at.clip.ref,
+      local: at.local,
+      uscente: at.uscente?.ref,
+      localUscente: at.localUscente ?? 0,
+      mix: at.mix,
+    };
   };
 
   // ── SELEZIONE E TRASCINAMENTO DEI TESTI (28/7) ──────────────────────────────
@@ -455,78 +505,132 @@ export default function VideoStudioPage() {
       drawSelectionBox(ctx, canvas.width, canvas.height, time);
       return;
     }
-    const el = getMedia(at.clip);
-    // dissolvenza dal nero: alpha in entrata/uscita della clip
-    let fadeAlpha = 1;
-    if (at.clip.fade) {
-      const d = clipDur(at.clip);
+    // ── LA DISSOLVENZA DAL NERO, per clip (diversa dalla transizione) ──
+    // Questa vive dentro la singola clip; la transizione vive fra due. Possono
+    // coesistere, e non si annullano: sono due opacità che si moltiplicano.
+    const alphaDalNero = (c: Clip, local: number) => {
+      if (!c.fade) return 1;
+      const d = clipDur(c);
       const fd = Math.min(FADE_DUR, d / 2);
-      if (fd > 0) {
-        if (at.local < fd) fadeAlpha = Math.max(0, at.local / fd);
-        else if (at.local > d - fd) fadeAlpha = Math.max(0, (d - at.local) / fd);
-      }
-    }
-    const draw = (w: number, h: number) => {
-      if (!w || !h) return;
-      const rot = at.clip.rotate || 0;
-      const swap = rot === 90 || rot === 270;
-      const cw = swap ? h : w; // dimensioni "in cornice" dopo la rotazione
-      const ch = swap ? w : h;
-      const s = Math.min(canvas.width / cw, canvas.height / ch);
-      const dw = w * s;
-      const dh = h * s;
-      // filtro colore + dissolvenza + rotazione applicati al disegno (anche async)
-      ctx.save();
-      ctx.filter = cssFilter(at.clip.filter);
-      ctx.globalAlpha = fadeAlpha;
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      if (rot) ctx.rotate((rot * Math.PI) / 180);
-      ctx.drawImage(el as any, -dw / 2, -dh / 2, dw, dh);
-      ctx.restore();
-      // SOTTOTITOLO temporizzato: segue il tempo del montaggio, non la clip.
-      // Sta in basso, dove l'occhio lo cerca; se in quel momento c'è anche un
-      // titolo di clip in basso, il titolo sale — due testi sovrapposti non si
-      // leggono né l'uno né l'altro.
-      const cue = cueAt(subsRef.current, time);
-      const capPos: CaptionPos =
-        cue && at.clip.captionPos === "bottom" ? "top" : at.clip.captionPos;
-      // testo/titolo sovrimpresso: sempre dritto, sopra il frame (dissolve con la clip)
-      if (at.clip.caption.trim()) {
-        ctx.globalAlpha = fadeAlpha;
-        drawCaption(ctx, canvas.width, canvas.height, at.clip.caption, capPos);
-        ctx.globalAlpha = 1;
-      }
-      if (cue) {
-        ctx.globalAlpha = fadeAlpha;
-        drawCaption(ctx, canvas.width, canvas.height, cue.text, "bottom");
-        ctx.globalAlpha = 1;
-      }
-      // TESTI LIBERI: disegnati dal renderer CONDIVISO, lo stesso che
-      // l'esportazione usa per cuocerli nel file. Non sono soggetti alla
-      // dissolvenza della clip: hanno un tempo proprio, che puo' attraversare
-      // piu' clip — e' il senso di averli tolti dalla clip.
-      ctx.globalAlpha = 1;
-      drawOverlays(ctx, overlaysRef.current, canvas.width, canvas.height, time, playingRef.current);
-      drawSelectionBox(ctx, canvas.width, canvas.height, time);
+      if (fd <= 0) return 1;
+      if (local < fd) return Math.max(0, local / fd);
+      if (local > d - fd) return Math.max(0, (d - local) / fd);
+      return 1;
     };
-    if (at.clip.kind === "image") {
-      const img = el as HTMLImageElement;
-      if (img.complete) draw(img.naturalWidth, img.naturalHeight);
-      else img.onload = () => draw(img.naturalWidth, img.naturalHeight);
-    } else {
-      const v = el as HTMLVideoElement;
-      // Al secondo 3 di una clip a 2× si deve vedere il secondo 6 del file: il
-      // tempo locale sul montaggio NON e' il tempo nella sorgente.
-      const want = sorgenteDaLocale(at.clip.start, at.local, at.clip.speed);
-      if (!playingRef.current && Math.abs(v.currentTime - want) > 0.08) {
-        v.currentTime = want;
-        v.onseeked = () => {
-          draw(v.videoWidth, v.videoHeight);
-          v.onseeked = null;
-        };
-      }
-      draw(v.videoWidth, v.videoHeight);
+
+    // ── COME LE DUE CLIP SI DIVIDONO IL FOTOGRAMMA (3/8) ──────────────────────
+    // `mix` va da 0 (si vede solo l'uscente) a 1 (solo l'entrante). Ogni tipo di
+    // transizione lo traduce a modo suo, e la traduzione deve corrispondere a
+    // quello che `xfade` fa nel file — altrimenti torna il difetto che questo
+    // progetto chiama «l'anteprima promette una cosa e il file ne consegna
+    // un'altra».
+    const tipo: TipoTransizione | null = at.uscente
+      ? at.clip.transition?.tipo ?? "dissolvenza"
+      : null;
+    const mix = at.mix;
+    let aUsc = 1;
+    let aEnt = 1;
+    let dxUsc = 0;
+    let dxEnt = 0;
+    if (tipo === "dissolvenza") {
+      // Sovrapposte: l'entrante emerge sopra quella che esce.
+      aEnt = mix;
+    } else if (tipo === "nero" || tipo === "bianco") {
+      // Passaggio PER il colore: nella prima metà sparisce l'uscente, nella
+      // seconda nasce l'entrante. A metà non si vede nessuna delle due — è
+      // esattamente `fadeblack`/`fadewhite`, e per questo il fondo del
+      // fotogramma diventa quel colore per tutta la transizione.
+      aUsc = Math.max(0, 1 - mix * 2);
+      aEnt = Math.max(0, mix * 2 - 1);
+      ctx.fillStyle = tipo === "bianco" ? "#fff" : "#000";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else if (tipo === "scorri") {
+      // `slideleft`: l'entrante entra da destra e spinge fuori l'uscente.
+      dxEnt = (1 - mix) * canvas.width;
+      dxUsc = -mix * canvas.width;
     }
+
+    const cue = cueAt(subsRef.current, time);
+
+    const disegnaClip = (c: Clip, local: number, alpha: number, dx: number) => {
+      if (alpha <= 0.001) return;
+      const el = getMedia(c);
+      const media = (w: number, h: number) => {
+        if (!w || !h) return;
+        const rot = c.rotate || 0;
+        const swap = rot === 90 || rot === 270;
+        const cw = swap ? h : w; // dimensioni "in cornice" dopo la rotazione
+        const ch = swap ? w : h;
+        const s = Math.min(canvas.width / cw, canvas.height / ch);
+        const dw = w * s;
+        const dh = h * s;
+        ctx.save();
+        ctx.filter = cssFilter(c.filter);
+        ctx.globalAlpha = alpha;
+        ctx.translate(canvas.width / 2 + dx, canvas.height / 2);
+        if (rot) ctx.rotate((rot * Math.PI) / 180);
+        ctx.drawImage(el as any, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+        // testo/titolo sovrimpresso: sempre dritto, sopra il frame. Segue la
+        // sua clip anche nella transizione: è un testo DI quella clip.
+        if (c.caption.trim()) {
+          const capPos: CaptionPos = cue && c.captionPos === "bottom" ? "top" : c.captionPos;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(dx, 0);
+          drawCaption(ctx, canvas.width, canvas.height, c.caption, capPos);
+          ctx.restore();
+        }
+      };
+      if (c.kind === "image") {
+        const img = el as HTMLImageElement;
+        if (img.complete) media(img.naturalWidth, img.naturalHeight);
+        // Non ancora caricata: si ridisegna l'INTERO fotogramma quando arriva,
+        // non solo questa clip — durante una transizione le due si sovrappongono
+        // e ridisegnarne una sopra l'altra lascerebbe la vecchia sotto.
+        else img.onload = () => drawRef.current(curRef.current);
+      } else {
+        const v = el as HTMLVideoElement;
+        // Al secondo 3 di una clip a 2× si deve vedere il secondo 6 del file: il
+        // tempo locale sul montaggio NON e' il tempo nella sorgente.
+        const want = sorgenteDaLocale(c.start, local, c.speed);
+        if (!playingRef.current && Math.abs(v.currentTime - want) > 0.08) {
+          v.currentTime = want;
+          v.onseeked = () => {
+            v.onseeked = null;
+            drawRef.current(curRef.current);
+          };
+        }
+        media(v.videoWidth, v.videoHeight);
+      }
+    };
+
+    // ⚠️ L'USCENTE PER PRIMA, e l'ordine non è indifferente: l'entrante deve
+    // finire SOPRA, perché è quella che sta prendendo il posto dell'altra.
+    if (at.uscente) {
+      disegnaClip(
+        at.uscente,
+        at.localUscente,
+        aUsc * alphaDalNero(at.uscente, at.localUscente),
+        dxUsc,
+      );
+    }
+    disegnaClip(at.clip, at.local, aEnt * alphaDalNero(at.clip, at.local), dxEnt);
+
+    // SOTTOTITOLO temporizzato: segue il tempo del montaggio, non la clip, e
+    // quindi NON dissolve con la transizione — sta scritto sul filmato, non
+    // sulla clip. Sta in basso; se lì c'è già un titolo di clip, il titolo sale.
+    if (cue) {
+      ctx.globalAlpha = 1;
+      drawCaption(ctx, canvas.width, canvas.height, cue.text, "bottom");
+    }
+    // TESTI LIBERI: disegnati dal renderer CONDIVISO, lo stesso che
+    // l'esportazione usa per cuocerli nel file. Hanno un tempo proprio, che può
+    // attraversare più clip — è il senso di averli tolti dalla clip.
+    ctx.globalAlpha = 1;
+    drawOverlays(ctx, overlaysRef.current, canvas.width, canvas.height, time, playingRef.current);
+    drawSelectionBox(ctx, canvas.width, canvas.height, time);
+
   };
 
   // ── motore di riproduzione (rAF) ──
@@ -535,7 +639,10 @@ export default function VideoStudioPage() {
     const dt = lastTsRef.current ? (ts - lastTsRef.current) / 1000 : 0;
     lastTsRef.current = ts;
     let next = curRef.current + dt;
-    const total = clipsRef.current.reduce((s, c) => s + clipDur(c), 0);
+    // La riproduzione si ferma alla fine del MONTAGGIO, non della somma: con le
+    // transizioni accese continuerebbe a scorrere su un nero dopo l'ultimo
+    // fotogramma, per tanti secondi quanti ne hanno risparmiati le dissolvenze.
+    const total = durataMontaggio(tempiClip(clipsRef.current));
     if (next >= total) {
       next = total;
       stop(true);
@@ -817,7 +924,11 @@ export default function VideoStudioPage() {
     if (!canvasRef.current) return;
     if (playingRef.current) return; // in riproduzione ci pensa il rAF
     drawRef.current(curRef.current);
-  }, [overlays, selTextId, resId]);
+    // ⚠️ `clips` sta fra le dipendenze dal 3/8: accendere una transizione, o
+    // cambiarne tipo e durata, cambia CHE COSA si vede in quell'istante. Senza,
+    // il cursore si muoveva e l'immagine no — un controllo decorativo, che è
+    // proprio quello che questa lista di dipendenze esiste per impedire.
+  }, [overlays, selTextId, resId, clips]);
 
   useEffect(() => {
     const doc = loadProjectDoc();
@@ -1088,7 +1199,12 @@ export default function VideoStudioPage() {
         return parts.join(",");
       };
       const names: string[] = [];
-      let offset = 0; // istante di inizio della clip sul montaggio intero
+      // ⚠️ DOVE CADE OGNI CLIP LO DECIDE IL MONTAGGIO, non un accumulatore.
+      // Prima qui c'era `offset += dur`: con le transizioni accese ogni clip
+      // dopo la prima risulterebbe più avanti di quanto è davvero, e il
+      // titolo di clip finirebbe a chiedersi se c'è un sottotitolo nel tratto
+      // sbagliato. È lo stesso calcolo dell'anteprima, letto dallo stesso posto.
+      const voci = montaggio(tempiClip(clips));
 
       for (let i = 0; i < clips.length; i++) {
         const c = clips[i];
@@ -1156,9 +1272,10 @@ export default function VideoStudioPage() {
           try {
             // se in questo tratto c'è un sottotitolo, il titolo di clip sale:
             // stessa regola dell'anteprima, così l'export non sorprende
+            const inizio = voci[i]?.start ?? 0;
             const subHere =
               burnSubs &&
-              normalizeCues(subs).some((cue) => cue.start < offset + dur && cue.end > offset);
+              normalizeCues(subs).some((cue) => cue.start < inizio + dur && cue.end > inizio);
             const capPos: CaptionPos =
               subHere && c.captionPos === "bottom" ? "top" : c.captionPos;
             const png = await captionPng(res.w, res.h, c.caption, capPos);
@@ -1186,14 +1303,74 @@ export default function VideoStudioPage() {
 
         await ff.deleteFile(inName).catch(() => {});
         names.push(finalSeg);
-        offset += dur;
       }
 
       setBusy(t("video.joining"));
       setProgress(0);
-      const listTxt = names.map((n) => `file '${n}'`).join("\n");
-      await ff.writeFile("list.txt", new TextEncoder().encode(listTxt));
-      await ff.exec(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "movie.mp4"]);
+
+      // ── L'UNIONE CON LE TRANSIZIONI (3/8) ────────────────────────────────
+      // Senza transizioni resta il `concat` di sempre: **niente ricodifica**,
+      // qualche secondo invece di qualche minuto. Non è un'ottimizzazione da
+      // aggiungere dopo — è il percorso che il 99% dei montaggi continua a
+      // fare, e sostituirlo con `xfade` per tutti avrebbe reso ogni
+      // esportazione più lenta per una funzione che quasi nessuno accende.
+      //
+      // Con le transizioni si costruisce UN solo grafo: le giunzioni con
+      // dissolvenza usano `xfade` (video) e `acrossfade` (audio), le altre
+      // `concat`. Gli offset NON si ricalcolano qui: arrivano da
+      // `passiXfade`, cioè dallo stesso montaggio che disegna l'anteprima.
+      const passi = passiXfade(tempiClip(clips));
+      let unito = false;
+      if (passi.length) {
+        try {
+          const args: string[] = [];
+          for (const n of names) args.push("-i", n);
+          const fc: string[] = [];
+          let vLab = "[0:v]";
+          let aLab = "[0:a]";
+          for (let i = 1; i < names.length; i++) {
+            const passo = passi.find((p) => p.indice === i);
+            const outV = `[v${i}]`;
+            const outA = `[a${i}]`;
+            if (passo) {
+              fc.push(
+                `${vLab}[${i}:v]xfade=transition=${passo.transition}` +
+                  `:duration=${passo.durata}:offset=${passo.offset}${outV}`,
+              );
+              fc.push(`${aLab}[${i}:a]acrossfade=d=${passo.durata}${outA}`);
+            } else {
+              fc.push(`${vLab}[${i}:v]concat=n=2:v=1:a=0${outV}`);
+              fc.push(`${aLab}[${i}:a]concat=n=2:v=0:a=1${outA}`);
+            }
+            vLab = outV;
+            aLab = outA;
+          }
+          await ff
+            .exec([
+              ...args,
+              "-filter_complex", fc.join(";"),
+              "-map", vLab, "-map", aLab,
+              "-c:v", "libx264", "-preset", "ultrafast",
+              "-c:a", "aac", "-ar", "44100", "-ac", "2",
+              "movie.mp4",
+            ])
+            .catch(() => {});
+          unito = await segExists(ff, "movie.mp4");
+        } catch {
+          unito = false;
+        }
+        // ⚠️ SE NON RIESCE SI DICE. Un filmato unito con tagli netti mentre
+        // l'anteprima mostrava le dissolvenze è il difetto che questo progetto
+        // chiama «l'anteprima promette una cosa e il file ne consegna
+        // un'altra»: senza avviso, chi esporta lo scopre guardando il file.
+        if (!unito) setNota(t("video.transJoinFailed"));
+      }
+      if (!unito) {
+        await ff.deleteFile("movie.mp4").catch(() => {});
+        const listTxt = names.map((n) => `file '${n}'`).join("\n");
+        await ff.writeFile("list.txt", new TextEncoder().encode(listTxt));
+        await ff.exec(["-f", "concat", "-safe", "0", "-i", "list.txt", "-c", "copy", "movie.mp4"]);
+      }
 
       // ── SOTTOTITOLI IMPRESSI NELL'IMMAGINE ──
       // Un PNG trasparente per sottotitolo, sovrapposto solo nel suo
@@ -1723,6 +1900,10 @@ export default function VideoStudioPage() {
                 // intero mentre il righello conta la clip accorciata: la
                 // timeline direbbe una cosa e il filmato ne farebbe un'altra.
                 speed: c.speed,
+                // Senza, le barre resterebbero incatenate mentre il montaggio
+                // le sovrappone: la timeline mostrerebbe un filmato più lungo
+                // di quello che esce dall'esportazione.
+                transition: c.transition,
                 hasCaption: Boolean(c.caption.trim()),
                 thumb: c.thumb,
                 cssFilter: cssFilter(c.filter),
@@ -2001,6 +2182,114 @@ export default function VideoStudioPage() {
                     />
                   </button>
                 </label>
+
+                {/* ── TRANSIZIONE DALLA CLIP PRECEDENTE (3/8) ──
+                    ⚠️ Non compare sulla PRIMA clip, e non è una svista: non c'è
+                    niente da cui uscire. Un controllo che non fa niente è
+                    peggio di un controllo assente — chi lo prova pensa che sia
+                    rotto. */}
+                {clips.findIndex((c) => c.id === sel.id) > 0 && (
+                  <div className="mt-3 rounded-lg border p-2.5">
+                    <label className="flex cursor-pointer items-center justify-between">
+                      <span className="text-[13px] font-medium text-slate-600">
+                        {t("video.transition")}
+                      </span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={Boolean(sel.transition)}
+                        data-testid="clip-trans"
+                        onClick={() =>
+                          updateClip(sel.id, {
+                            transition: sel.transition ? undefined : { ...TRANSIZIONE_PREDEFINITA },
+                          })
+                        }
+                        className={cn(
+                          "relative h-6 w-11 shrink-0 rounded-full transition",
+                          sel.transition ? "bg-primary" : "bg-slate-300",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "absolute top-0.5 size-5 rounded-full bg-white shadow transition-all",
+                            sel.transition ? "left-[22px]" : "left-0.5",
+                          )}
+                        />
+                      </button>
+                    </label>
+                    {sel.transition && (
+                      <>
+                        <div className="mt-2 grid grid-cols-2 gap-1.5">
+                          {TIPI_TRANSIZIONE.map((tipo) => (
+                            <button
+                              key={tipo}
+                              type="button"
+                              data-testid={`clip-trans-${tipo}`}
+                              aria-pressed={sel.transition?.tipo === tipo}
+                              onClick={() =>
+                                updateClip(sel.id, {
+                                  transition: {
+                                    ...(sel.transition ?? TRANSIZIONE_PREDEFINITA),
+                                    tipo,
+                                  },
+                                })
+                              }
+                              className={cn(
+                                "rounded-lg border px-2 py-1.5 text-[13px] transition",
+                                sel.transition?.tipo === tipo
+                                  ? "border-primary bg-primary/10 font-bold text-primary"
+                                  : "text-slate-600 hover:border-primary/50",
+                              )}
+                            >
+                              {t(`video.trans.${tipo}` as TranslationKey)}
+                            </button>
+                          ))}
+                        </div>
+                        <div className="mt-2 flex items-center gap-2">
+                          <input
+                            type="range"
+                            data-testid="clip-trans-durata"
+                            min={DURATA_MIN}
+                            max={DURATA_MAX}
+                            step={0.1}
+                            value={sel.transition.durata}
+                            onChange={(e) =>
+                              updateClip(sel.id, {
+                                transition: {
+                                  ...(sel.transition ?? TRANSIZIONE_PREDEFINITA),
+                                  durata: Number(e.target.value),
+                                },
+                              })
+                            }
+                            className="h-2 flex-1 cursor-pointer"
+                          />
+                          {/* ⚠️ IL NUMERO MOSTRATO È QUELLO VERO, non quello
+                              chiesto: fra due clip corte la transizione si
+                              stringe da sola (metà della più corta). Mostrare il
+                              valore del cursore direbbe 2,0 s mentre il filmato
+                              ne fa 0,4 — e nessuno capirebbe perché. */}
+                          <span
+                            data-testid="clip-trans-effettiva"
+                            className="w-16 shrink-0 text-right text-[13px] tabular-nums text-slate-600"
+                          >
+                            {durataEffettiva(
+                              { durata: clipDur(sel), transition: sel.transition },
+                              (() => {
+                                const i = clips.findIndex((c) => c.id === sel.id);
+                                const p = clips[i - 1];
+                                return p ? { durata: clipDur(p) } : undefined;
+                              })(),
+                            ).toFixed(1)}{" "}
+                            s
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[13px] leading-5 text-slate-500">
+                          {t("video.transHint")}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                )}
 
                 {/* ── ROTAZIONE 90° ── */}
                 <button

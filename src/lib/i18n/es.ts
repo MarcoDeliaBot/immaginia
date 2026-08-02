@@ -2200,4 +2200,11 @@ export const es: Record<TranslationKey, string> = {
   "bc.warn.contrasto": "El contraste entre barras y fondo podría ser insuficiente.",
   "bc.svgRemoved": "Eliminados del SVG por seguridad: {elenco}",
   "bc.logoDrop": "…o arrastra aquí el archivo",
+  "video.transition": "Transición desde el clip anterior",
+  "video.trans.dissolvenza": "Fundido",
+  "video.trans.nero": "Por negro",
+  "video.trans.bianco": "Por blanco",
+  "video.trans.scorri": "Deslizar",
+  "video.transHint": "Los dos clips comparten este tiempo, así que el vídeo se acorta. Entre clips cortos la duración se reduce sola.",
+  "video.transJoinFailed": "Las transiciones no se aplicaron al archivo: los clips se unieron con cortes secos.",
 };

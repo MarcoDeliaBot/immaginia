@@ -2197,4 +2197,11 @@ export const fr: Record<TranslationKey, string> = {
   "bc.warn.contrasto": "Le contraste entre les barres et le fond pourrait être insuffisant.",
   "bc.svgRemoved": "Retirés du SVG par sécurité : {elenco}",
   "bc.logoDrop": "…ou faites glisser le fichier ici",
+  "video.transition": "Transition depuis le clip précédent",
+  "video.trans.dissolvenza": "Fondu",
+  "video.trans.nero": "Par le noir",
+  "video.trans.bianco": "Par le blanc",
+  "video.trans.scorri": "Glissement",
+  "video.transHint": "Les deux clips partagent ce temps, donc le film raccourcit. Entre clips courts, la durée se réduit d'elle-même.",
+  "video.transJoinFailed": "Les transitions n'ont pas été appliquées au fichier : les clips ont été joints par coupes franches.",
 };

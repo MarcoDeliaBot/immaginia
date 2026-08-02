@@ -2200,4 +2200,11 @@ export const nl: Record<TranslationKey, string> = {
   "bc.warn.contrasto": "Het contrast tussen balken en achtergrond is mogelijk te laag.",
   "bc.svgRemoved": "Uit de SVG verwijderd voor de veiligheid: {elenco}",
   "bc.logoDrop": "…of sleep het bestand hierheen",
+  "video.transition": "Overgang vanaf vorige clip",
+  "video.trans.dissolvenza": "Overvloeien",
+  "video.trans.nero": "Via zwart",
+  "video.trans.bianco": "Via wit",
+  "video.trans.scorri": "Schuiven",
+  "video.transHint": "De twee clips delen deze tijd, dus de film wordt korter. Tussen korte clips krimpt de duur vanzelf.",
+  "video.transJoinFailed": "De overgangen zijn niet op het bestand toegepast: de clips zijn met harde sneden samengevoegd.",
 };
