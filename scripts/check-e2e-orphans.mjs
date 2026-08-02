@@ -144,6 +144,36 @@ if (ripetute.length) {
   );
 }
 
+// ── 5) IL NUMERO SCRITTO IN STATO.html È QUELLO DERIVATO QUI (2/8) ──────────
+// `docs/STATO.html` vantava «153 prove e2e, tutte citate in package.json»
+// mentre qui ne risultavano **158**. Il fastidioso non è lo scarto: è che il
+// numero era derivabile — lo deriva questo script, riga 48 — e stava scritto a
+// mano cinque righe sotto una card che dice, testualmente, «un numero che
+// nessuno deriva non si scrive». Era vero anche per quello.
+//
+// Si controlla la CIFRA accanto alla parola, non la parola: cercare «prove
+// e2e» direbbe soltanto che la frase c'è ancora.
+const statoHtml = readFileSync(path.join(root, "docs/STATO.html"), "utf8");
+const dichiarate = statoHtml.match(/<b>(\d+)<\/b>\s*prove e2e/);
+if (!dichiarate) {
+  failures.push("conteggio prove assente da STATO.html");
+  report.push(
+    "FAIL · docs/STATO.html non dichiara piu' quante prove e2e ci sono",
+  );
+} else if (Number(dichiarate[1]) !== prove.length) {
+  failures.push("conteggio prove disallineato");
+  report.push(
+    `FAIL · docs/STATO.html dice ${dichiarate[1]} prove e2e, ma ce ne sono ${prove.length}`,
+  );
+  report.push(
+    "         Il numero si deriva da questo script: aggiorna la card, non il gate.",
+  );
+} else {
+  report.push(
+    `PASS · docs/STATO.html porta il conteggio vero delle prove (${prove.length})`,
+  );
+}
+
 console.log(report.join("\n"));
 if (failures.length) {
   console.error(`\n✗ prove e2e: ${failures.join(", ")}`);

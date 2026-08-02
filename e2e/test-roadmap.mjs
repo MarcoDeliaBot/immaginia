@@ -76,7 +76,15 @@ try {
       text.includes("Console antifrode") &&
       text.includes("quanti aspettano una risposta") &&
       text.includes("si modificano dal pannello di controllo") &&
-      text.includes("Roadmap alimentata dalle vostre richieste") &&
+      // ⚠️ «Roadmap alimentata dalle vostre richieste» stava fra i requisiti
+      // registrati e prometteva come passo successivo il voto sulle richieste
+      // — consegnato dalla release 95 lo STESSO giorno, e descritto due
+      // sezioni più in alto fra le cose disponibili. La scheda è stata tolta
+      // il 2/8; qui il controllo segue il fatto, come già fatto per il
+      // «Quinto split» qui sopra: al suo posto verifica che la pagina racconti
+      // la funzione dalla parte giusta. Questa prova è ciò che ha reso ROSSA
+      // la rimozione — cioè ha funzionato.
+      text.includes("adesso si votano") &&
       text.includes("Sottotitoli video") &&
       // Consegnati il 26/7 nella release -17: erano promesse in coda, ora
       // sono fatti, e la pagina deve raccontarlo dalla parte giusta.

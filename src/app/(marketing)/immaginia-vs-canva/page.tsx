@@ -65,9 +65,16 @@ import "./page.css"; // solo ciò che serve al confronto
 // Nessuna lettura del database: pagina pubblica, e ogni visitatore sarebbe una
 // lettura.
 // ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ LA DESCRIZIONE STA SOTTO I 160 CARATTERI, E NON È UN VEZZO (2/8).
+// La prima versione ne aveva 197: `npm run test:seo` l'ha segnalata come
+// **avviso**, non come errore, quindi il gate restava verde e la pagina è
+// uscita così. Oltre i 160 Google tronca — e qui a cadere sarebbe stata
+// proprio la coda col prezzo, cioè l'unica riga per cui una persona clicca su
+// un confronto. È composta da valori variabili: se cambiano i prezzi,
+// **rimisurare**, non fidarsi di com'era.
 export const metadata: Metadata = {
   title: "Immaginia o Canva? Il confronto onesto — Immaginia",
-  description: `Rimuovere lo sfondo, ridimensionare e il Brand Kit su Canva sono a pagamento: su Immaginia sono gratis, e oggi tutto il prodotto è gratuito. Il Pro costerà ${PREZZO_ANNO} € l'anno contro ${CANVA_PRO_ANNO} €, il ${scontoSuCanva()}% in meno.`,
+  description: `Su Canva sfondo, ridimensiona e Brand Kit si pagano: da noi sono gratis. Oggi Immaginia è tutta gratuita; il Pro costerà ${PREZZO_ANNO} € l'anno contro ${CANVA_PRO_ANNO} €.`,
   alternates: { canonical: "https://www.immaginia.com/immaginia-vs-canva" },
 };
 

@@ -1,5 +1,14 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **Audit integrale — 2 agosto 2026.** Rilettura completa su richiesta di
+> Marco, con verifica eseguita: typecheck pulito, i 21 gate di `npm run check`
+> verdi, **13 suite del browser su 13 verdi**, e OAuth e MCP provati **in
+> produzione** con `curl`. Cinque incoerenze trovate e corrette — fra cui una
+> promessa già consegnata che era **viva su www.immaginia.com** e un gate che
+> guardava un terzo della pagina che credeva di sorvegliare. La sezione è
+> **✅ 2 AGOSTO — audit integrale**, più in basso. Nessuna funzione nuova: la
+> versione non cambia.
+
 > **Brief MCP minimo — 2 agosto 2026.** Con Immaginia selezionata, anche una
 > frase nominale è una richiesta creativa: `create_complete_project` richiede
 > soltanto `brief`; formato, nome, palette, testi e sei livelli modificabili
@@ -278,17 +287,155 @@ scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
 
----
+## ✅ 2 AGOSTO — audit integrale: cinque incoerenze, e una promessa già consegnata che era LIVE
 
----
+*Non è una release numerata e non aggiunge funzioni: Marco ha chiesto di
+rileggere tutto, verificare che funzioni e riallineare le roadmap. La versione
+resta `2026.08.02-98`. Quello che segue è cosa ho misurato e cosa ho corretto.*
 
----
+### Su quale macchina è girata la verifica, che è la prima cosa da dire
 
----
+Tutto su **questo computer**, `C:\immaginia` — HEAD `8357472` all'inizio,
+`1fcc903` alla fine, perché un'altra sessione ha committato nel frattempo. Non
+su un CI, non in produzione. Il confine conta: un verde è un'affermazione su
+una macchina.
 
----
+| Verifica | Esito |
+|---|---|
+| `npx tsc --noEmit` | pulito |
+| `npm run check` (21 gate: lint, audit runtime, unitarie, copertura, patch-guard, storage, rotazione, env, coerenza roadmap, orfane, gruppi, resilienza, plugin, immagini, token, MCP ×3, warning, budget) | **verde** |
+| `PORT=3100 npm run staging` (build `NEXT_PUBLIC_E2E`, server di produzione, tutte le suite del browser) | **13 suite su 13 verdi** |
+| OAuth 2.1 e MCP **in produzione**, con `curl` | rispondono come dichiarato |
 
----
+La verifica in produzione non è decorativa: `/.well-known/oauth-protected-resource/mcp`
+espone `["projects:read","projects:write"]` **senza** `offline_access`, mentre
+`/.well-known/oauth-authorization-server` **ce l'ha** — cioè le due specifiche
+che si contraddicono restano soddisfatte tutte e due sul sito vero, non solo
+nel test. E `POST /mcp` senza token risponde `401` con
+`WWW-Authenticate: Bearer realm="Immaginia MCP", scope="projects:read projects:write"`:
+**solo gli ambiti concedibili**, che è la correzione della release 98 vista
+uscire dal filo.
+
+### ⚠️ 1. La roadmap pubblica prometteva come futuro una cosa disponibile — e lo faceva IN PRODUZIONE
+
+Su `www.immaginia.com/roadmap`, nello stesso momento:
+
+- in **«Disponibile adesso»**: *«Le richieste che approviamo dai vostri ticket
+  adesso si votano: un account un voto…»*
+- in **«Nuovi requisiti registrati»**: *«Prossimo passo: voto e regole di
+  moderazione.»*
+
+Il voto è arrivato con la **release 95**, il 2/8. La seconda frase è nata
+vecchia e nessuno l'ha vista, perché **nessun controllo guardava lì**.
+
+**Togliendola una prova è diventata rossa, ed è la notizia buona.**
+`e2e/test-roadmap.mjs` pretendeva il titolo della scheda fra il testo della
+pagina: 7/8, rosso dopo due tentativi. Non un difetto — è il controllo che fa
+il suo mestiere e chiede conto di una superficie sparita. Segue il fatto, come
+già per il «Quinto split» tre righe più su nello stesso file: al suo posto
+verifica che la pagina racconti la funzione **dalla parte giusta**, cioè fra le
+cose disponibili.
+
+### ⚠️ 2. Il gate della coerenza vedeva un terzo della pagina
+
+`check-roadmap-consistency.mjs` isola la coda pubblica così:
+
+```js
+publicPage.slice(indexOf("const autonomous = ["), indexOf("const active = ["))
+```
+
+Si ferma a `const active`. Quindi **`active` e `planned` — due sezioni intere
+della roadmap pubblica — non erano guardate da nessuno**, pur avendo sopra un
+commento che dichiara: *«queste frasi non possono ricomparire»*. Era vero per
+una lista su tre.
+
+È la regola di CLAUDE.md applicata a sé stessa: *«un gate vede solo dove lo si
+punta»*. Averne uno non basta; bisogna rileggere l'elenco a cui è puntato.
+
+**Corretto**: il controllo copre adesso tutte e tre le sezioni, con le stesse
+voci di `CHIUSE` più le parole che usa la pagina pubblica quando differiscono
+(lì il linguaggio è per chi legge, e la frase tecnica non combacia mai).
+**Controprova eseguita**: rimettendo la promessa il gate va **468/469**;
+togliendola torna **469/469**.
+
+E una trappola disinnescata per strada: quelle porzioni comprendono i
+**commenti** del sorgente, quindi il commento che spiega perché la voce è stata
+tolta non deve ripetere la frase — la farebbe risorgere agli occhi del
+controllo. Stesso errore del 27/7 col `data-testid` del menu schede.
+
+### ⚠️ 3. L'audit SEO ha trovato un difetto vero, e passava perché è un «avviso»
+
+`npm run test:seo` su 37 URL: 37 titoli distinti, 31 con JSON-LD, 37 con
+`og:image`, **1 avviso** — `/immaginia-vs-canva`, descrizione di **197
+caratteri** contro un massimo di 160.
+
+La pagina è stata riscritta oggi. Oltre i 160 Google tronca, e a cadere sarebbe
+stata proprio la coda col prezzo: l'unica riga per cui una persona clicca su un
+confronto. **Riscritta a 152 caratteri**, con scritto accanto che è composta da
+valori variabili e che se i prezzi cambiano va **rimisurata**.
+
+### ⚠️ 4. Un numero derivabile, scritto a mano, sbagliato di cinque
+
+`docs/STATO.html` vantava **«153 prove e2e, tutte citate in package.json»**.
+`check-e2e-orphans.mjs` ne conta **158**, e le conta lui, alla riga 48.
+
+Il fastidioso non è lo scarto: è che stava cinque righe sotto la card che dice
+*«un numero che nessuno deriva non si scrive: mentire con precisione è peggio
+che non dire»*. Valeva anche per quello.
+
+**Corretto in due modi**: la cifra è giusta, e da oggi
+`check-e2e-orphans.mjs` **confronta quella scritta in STATO.html con quella che
+deriva**. Se divergono, la consegna si ferma. Controprova: col 153 il gate
+diceva `FAIL · docs/STATO.html dice 153 prove e2e, ma ce ne sono 158`.
+
+E cercandoli, gli altri numeri scritti a mano nella stessa griglia erano
+anch'essi vecchi: il pacchetto dell'editor diceva `416.627` raw e `143.435`
+gzip, misurati oggi **`417.852`** e **`143.856`**. Riscritti, con aggiunto il
+peso totale per aprire l'editor (`1.682.697` raw, `506.848` gzip) che il budget
+misura e la card taceva. E i JSON-LD dell'audit SEO erano fermi a **15** mentre
+sono **31**.
+
+### ⚠️ 5. Due documenti raccontavano un'infrastruttura che non esiste
+
+- La sezione **«Infrastruttura a zero costi aggiuntivi»** di `STATO.html`
+  elencava sei pezzi che si spostano sul VPS e **taceva l'unico che non si
+  sposta**: da fuori si leggeva «va tutto su ServerPlan». Aggiunta la scheda
+  che dice che **il database resta su Neon**, con il perché.
+- La tabella storica del **23/7** afferma che *«serverplan supporta
+  Postgres+MySQL»* e consiglia *«Postgres su VPS»*. **È falso**, verificato il
+  27/7: quel Plesk ha solo MySQL 8 e PostgreSQL non è installabile. Le icone
+  vecchie di una sezione storica non riaprono un lavoro chiuso — quella regola
+  vale — ma un **fatto tecnico falso** si segue, quindi ha adesso la sua
+  correzione sopra. Nella stessa tabella, timbro clone e bacchetta magica erano
+  ⬜ e sono consegnati.
+
+### La coda è stata riverificata contro il codice, voce per voce
+
+Non fidandomi di come è scritta. Tutte e dodici le voci «mie» sono **ancora
+aperte per davvero**: `src/features/hero/` contiene solo `formati-hero.ts`
+(le sei voci hero); in `src/features/video/` non c'è nulla di transizioni,
+keyframe o ritaglio; i 32 dizionari di `src/lib/i18n/` sono **tutti europei**
+(nessun arabo, nessun CJK); `n8n` compare in **tre file** e sempre come parola;
+`rate-limit-store.ts` ha il contratto e lo store in memoria, nessun adapter
+distribuito. Nessuna voce da chiudere, nessuna da riaprire.
+
+### E una cosa che si è risolta da sola mentre l'audit girava
+
+All'inizio della rilettura il commit `8357472` — *«fix(mcp): crea da un brief
+minimo»* — **era solo qui**: `main` era un commit avanti a `origin/main`, e la
+produzione serviva ancora la `-98` mentre il riquadro in cima a questo file
+descriveva già il brief minimo **al presente**. Non l'ho spinto: pubblicare è
+una decisione di Marco.
+
+**Non serve più.** Mentre le suite giravano, un'altra sessione sullo stesso
+clone ha aggiunto `1fcc903` — *«fix(mcp): inoltra i layout completi»* — e ha
+spinto tutti e due. Verificato, non dedotto: `main` e `origin/main` sono
+allineati, e `www.immaginia.com/roadmap` espone `data-revision="1fcc903"`.
+
+Vale la pena lasciarlo scritto perché è il funzionamento normale, non
+l'eccezione: **due sessioni sullo stesso clone** sono la regola qui, e il modo
+in cui questo audit se l'è cavata è quello previsto — non toccare mai l'area di
+lavoro dell'altra, `git add` **con i percorsi espliciti**, mai `-A`.
 
 ## ✅ 1 AGOSTO — le variabili d'ambiente hanno un elenco solo (punto 4 dell'audit)
 
@@ -9508,6 +9655,21 @@ Richiesta Marco "editor & performance": tutti online e verificati.
 > `.select()` e porta in Dashboard anche `projects.json`.
 
 ### Richieste registrate il 23/7 — colori progetto + strumenti pro (Adobe) + DB
+
+> ⚠️ **STORICO, e tre righe qui sotto sono invecchiate — riletto il 2/8.** Le
+> icone vecchie di una sezione storica non riaprono un lavoro chiuso: è la
+> regola scritta in cima a questo file, e vale. Ma una riga che afferma un
+> **fatto tecnico falso** è un'altra cosa: quella si segue.
+> - **Timbro clone** e **Bacchetta magica**, qui ⬜, sono **consegnati**
+>   (`editor-stamp.ts` e `magic-wand-sidebar.tsx`; il timbro il 27/7, con tre
+>   consegne e una lezione in CLAUDE.md).
+> - **«serverplan supporta Postgres+MySQL» è FALSO**, verificato il 27/7: il
+>   Plesk di quel VPS ha **solo MySQL 8** e PostgreSQL non è fra i componenti
+>   installabili. Il consiglio «Postgres su VPS» descrive quindi una strada che
+>   non esiste, e la decisione **non è più di Marco**: è chiusa, il database
+>   **resta su Neon**. Il motivo per cui la quota si esauriva — le miniature in
+>   base64 dentro Postgres — è stato rimosso lo stesso giorno spostandole su R2.
+>   La verità corrente sta in `docs/CUTOVER-SERVERPLAN.md`.
 
 | Richiesta Marco | Stato | Nota |
 |---|---|---|

@@ -2333,6 +2333,50 @@ for (const voce of CHIUSE) {
     `coda: «${voce.nome}» NON e' piu' promessa da nessuna delle due`,
   );
 }
+
+// ── ⚠️ IL GATE GUARDAVA UN TERZO DELLA PAGINA (2/8, audit integrale) ────────
+// `codaPubblica` si ferma a `const active = [`. Quindi «Consolidamento in
+// corso» (`active`) e «Nuovi requisiti registrati» (`planned`) — due sezioni
+// intere della roadmap pubblica — non erano guardate da NESSUN controllo, pur
+// avendo sopra un commento che dice «queste frasi non possono ricomparire».
+//
+// COSTO DEL SILENZIO, misurato: dalla release 95 (2/8) la pagina diceva in
+// cima che le richieste **si votano** e duecento righe piu' sotto che il voto
+// era il passo successivo. Le due frasi erano vive INSIEME su
+// www.immaginia.com. Nessun rosso: il gate non guardava li'.
+//
+// Non e' una lista nuova da tenere allineata: sono le STESSE voci di CHIUSE,
+// con in piu' le parole che usa la pagina pubblica quando differiscono —
+// li' il linguaggio e' per chi legge, non per chi sviluppa, quindi la frase
+// tecnica non combacia mai.
+const attivePubbliche = publicPage.slice(
+  publicPage.indexOf("const active = ["),
+  publicPage.indexOf("const planned = ["),
+);
+const pianificatePubbliche = publicPage.slice(
+  publicPage.indexOf("const planned = ["),
+  publicPage.indexOf("export const metadata"),
+);
+check(
+  attivePubbliche.length > 200 && pianificatePubbliche.length > 200,
+  "le altre due sezioni pubbliche (attive, pianificate) si trovano al loro posto",
+);
+// ⚠️ LA FRASE NON VA RIPETUTA NEL COMMENTO CHE SPIEGA PERCHE' E' STATA TOLTA.
+// Queste porzioni comprendono i commenti del sorgente, quindi un commento che
+// cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
+// controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
+const CHIUSE_PUBBLICHE = [
+  { nome: "voto sulla roadmap (rel. 95)", frase: "voto e regole di moderazione" },
+  { nome: "pagina dei traguardi (rel. 93)", frase: "pagina dei traguardi arriver" },
+  { nome: "briciole di pane (rel. 92)", frase: "percorso in cima alle pagine arriver" },
+];
+for (const voce of [...CHIUSE, ...CHIUSE_PUBBLICHE]) {
+  check(
+    !attivePubbliche.includes(voce.frase) &&
+      !pianificatePubbliche.includes(voce.frase),
+    `pubblica: «${voce.nome}» non torna fra le attive o le pianificate`,
+  );
+}
 // LA DATA. Era ferma al 30 luglio mentre ROADMAP.md diceva 31: la versione e'
 // una costante controllata, la data accanto era testo libero che nessuno
 // guardava. Si deriva dal file invece di essere ripetuta a mano.

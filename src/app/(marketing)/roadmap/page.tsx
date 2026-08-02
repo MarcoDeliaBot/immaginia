@@ -488,10 +488,18 @@ const planned = [
     title: "Font gratuiti in crescita",
     text: "Ricerca, preferiti e recenti tra i font sono già attivi e le famiglie sono salite a 156, con caricamento pigro (si scaricano solo quando servono). Ne aggiungeremo altre open e gratuite a ondate.",
   },
-  {
-    title: "Roadmap alimentata dalle vostre richieste",
-    text: "Primo prototipo già attivo (vedi «Richiesto dai nostri utenti»): promuoviamo i ticket più utili sulla roadmap pubblica. Prossimo passo: voto e regole di moderazione.",
-  },
+  // ⚠️ TOLTA IL 2/8 — «Roadmap alimentata dalle vostre richieste».
+  // Prometteva come passo successivo il voto sulle richieste, consegnato dalla
+  // **release 95** lo stesso giorno e già descritto in cima a questa pagina fra
+  // le cose disponibili. Per due release la stessa pagina ha detto in alto che
+  // la funzione c'è e duecento righe più sotto che deve ancora arrivare —
+  // **in produzione**, dove chiunque poteva leggere le due frasi insieme.
+  //
+  // Perché nessuno se n'è accorto: il gate di coerenza legge la coda pubblica
+  // fermandosi a `const active = [`, quindi `active` e `planned` non li
+  // guardava nessuno. I commenti qui sopra dicevano «queste frasi non possono
+  // ricomparire»: era vero per `autonomous`, non per questa lista. Dal 2/8 il
+  // controllo copre tutte e tre le sezioni — vedi `check-roadmap-consistency`.
   {
     title: "Modifica in tempo reale con più persone",
     text: "Aprendo lo stesso progetto in due, vedrai chi è collegato e cosa sta facendo, con presenza e cursori dal vivo come su Google Docs. La collaborazione asincrona (link, ruoli, commenti, versioni) è già attiva; questo è il passo del co-editing in tempo reale.",

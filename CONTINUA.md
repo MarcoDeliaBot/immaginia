@@ -10,6 +10,115 @@
 
 ---
 
+## 2 agosto 2026 — AUDIT INTEGRALE: cinque incoerenze, e una era live
+
+Marco: «rileggi attentamente tutto, fai un'analisi approfondita, verifica che
+tutto funzioni, poi aggiorna tutte le roadmap». Nessuna funzione nuova, versione
+invariata (2026.08.02-98). Quello che segue è **misurato**, non dedotto.
+
+### Su cosa è girata la verifica — che è la prima cosa da dire
+
+Su **questo computer**, `C:\immaginia` — HEAD `8357472` all'inizio, `1fcc903`
+alla fine (un'altra sessione ha committato nel frattempo). Non su un CI, non in
+produzione: `npx tsc --noEmit` pulito · `npm run check` **verde** (21 gate) ·
+`PORT=3100 npm run staging` **13 suite su 13 verdi** (la porta 3100 e non la
+3000 perché `staging` uccide chi occupa la 3000, e con due sessioni sulla stessa
+macchina è il modo in cui ci si ammazza a vicenda).
+
+E poi **la produzione**, con `curl`, perché il resto è una macchina sola:
+`/.well-known/oauth-protected-resource/mcp` espone due ambiti **senza**
+`offline_access`, `/.well-known/oauth-authorization-server` **con**; e `POST
+/mcp` senza token risponde `401` con `scope="projects:read projects:write"` —
+cioè **solo gli ambiti concedibili**, la correzione della rel. 98, vista uscire
+dal filo e non dedotta dal codice.
+
+### ⚠️ 1. Una promessa già consegnata, viva sul sito
+
+La roadmap pubblica diceva, **nella stessa pagina e nello stesso momento**, che
+le richieste «adesso si votano» (rel. 95, oggi) e che il voto era il «prossimo
+passo». Non in un file di lavoro: su `www.immaginia.com`, verificato con `curl`
+prima di toccare niente.
+
+**Togliendo la scheda, `e2e/test-roadmap.mjs` è diventata rossa** (7/8, dopo due
+tentativi): pretendeva quel titolo fra il testo della pagina. Non è un difetto,
+è il controllo che chiede conto di una superficie sparita — e va detto perché la
+tentazione, davanti a un rosso che *sai* di aver causato tu, è cancellare la
+riga. Invece segue il fatto, come già per il «Quinto split» tre righe sopra
+nello stesso file: adesso verifica che la funzione sia raccontata dalla parte
+giusta, cioè fra le cose disponibili.
+
+### ⚠️ 2. E il motivo: il gate guardava un terzo della pagina
+
+`codaPubblica` si ferma a `const active = [`. Quindi `active` e `planned` — due
+sezioni intere — non erano guardate da **nessun** controllo, sotto un commento
+che dichiara «queste frasi non possono ricomparire». Era vero per una lista su
+tre. *«Un gate vede solo dove lo si punta»* è scritto in CLAUDE.md dal 27/7:
+questa volta lo ha applicato a sé stesso.
+
+Adesso copre tutte e tre le sezioni. **Controprova eseguita**: con la promessa
+rimessa il gate va a 468/469, togliendola torna 469/469.
+
+**La trappola che ho quasi preso**: quelle porzioni comprendono i **commenti**,
+quindi il commento che spiega perché la voce è stata tolta non può ripetere la
+frase — la farebbe risorgere agli occhi del controllo. È lo stesso errore del
+27/7 col `data-testid` del menu schede, e me ne sono accorto **provando le
+frasi con uno script prima di scriverle**, non rileggendo.
+
+### ⚠️ 3. L'audit SEO segnalava un difetto vero, e passava lo stesso
+
+37 URL, 37 titoli distinti, 31 con JSON-LD, 37 con `og:image`, **1 avviso**:
+`/immaginia-vs-canva`, descrizione di **197 caratteri** su un massimo di 160.
+È un *avviso*, quindi il gate resta verde — e la pagina è uscita così stamattina.
+Oltre i 160 Google tronca, e a cadere sarebbe stata la coda **col prezzo**, che
+è l'unica riga per cui si clicca su un confronto. Riscritta a **152**.
+
+### ⚠️ 4. Un numero derivabile, scritto a mano, sbagliato di cinque
+
+`STATO.html`: «**153** prove e2e». `check-e2e-orphans.mjs` ne conta **158**, e
+le conta lui. Stava cinque righe sotto la card che dice «un numero che nessuno
+deriva non si scrive». Corretto, e adesso **quel gate confronta la cifra scritta
+con quella derivata**: col 153 dice `FAIL · docs/STATO.html dice 153 prove e2e,
+ma ce ne sono 158`.
+
+Cercando lì, gli altri numeri a mano della stessa griglia erano vecchi allo
+stesso modo: pacchetto editor `416.627`/`143.435` contro i `417.852`/`143.856`
+misurati oggi, e i JSON-LD fermi a 15 quando sono 31. Riscritti tutti, e
+aggiunto il **peso totale per aprire l'editor** (`1.682.697` raw, `506.848`
+gzip) che il budget misura a ogni corsa e la card non riportava.
+
+### ⚠️ 5. Due documenti descrivevano un'infrastruttura che non esiste
+
+`STATO.html` elencava sei pezzi che si spostano sul VPS e **taceva l'unico che
+non si sposta**: il database. Aggiunta la scheda. E la tabella storica del 23/7
+afferma che «serverplan supporta Postgres+MySQL» — falso dal 27/7, quel Plesk ha
+solo MySQL 8 — consigliando una strada che non esiste: ha adesso la correzione
+sopra. Le icone vecchie di una sezione storica non riaprono un lavoro chiuso,
+ma un **fatto tecnico falso** si segue, ed è diverso.
+
+### La coda è stata riverificata contro il codice
+
+Voce per voce, senza fidarmi di come è scritta: `features/hero/` ha **solo**
+`formati-hero.ts`; in `features/video/` non c'è transizione, keyframe né
+ritaglio; i 32 dizionari sono **tutti europei**; `n8n` è una parola in tre file;
+`rate-limit-store.ts` ha il contratto e lo store in memoria. **Nessuna voce da
+chiudere, nessuna da riaprire** — la coda diceva la verità.
+
+### Una cosa che si è risolta da sola mentre l'audit girava
+
+All'inizio `main` era **un commit avanti** a `origin/main` (`8357472`, il brief
+MCP minimo): la produzione serviva la -98 mentre il riquadro in cima a
+ROADMAP.md descriveva già il brief minimo al presente. Non l'ho spinto —
+pubblicare è una decisione di Marco.
+
+Mentre le suite giravano, **un'altra sessione sullo stesso clone** ha aggiunto
+`1fcc903` («fix(mcp): inoltra i layout completi») e ha spinto tutti e due.
+Verificato: `main` e `origin/main` allineati, e la roadmap pubblica espone
+`data-revision="1fcc903"`. La mia area di lavoro — sette file — è sopravvissuta
+intatta al commit dell'altra sessione, che è esattamente quello che deve
+succedere: percorsi espliciti, mai `git add -A`.
+
+---
+
 ## 2 agosto 2026 — Una frase breve è già un brief MCP
 
 `immaginia_create_complete_project` espone ora `brief` come unico campo
