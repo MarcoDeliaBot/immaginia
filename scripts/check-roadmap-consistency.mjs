@@ -2274,6 +2274,13 @@ const CODA_CANONICA = [
   // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
   // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
   { nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
+  // ── Le sei voci chieste da Marco il 2/8, dopo la release 96 ──────────────
+  { nome: "analytics sotto l'avatar", stato: "Analytics sotto l&apos;avatar", pubblica: "Analytics nel menu del tuo avatar" },
+  { nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
+  { nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
+  { nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
+  { nome: "prompt riservati al Pro", stato: "Prompt riservati al Pro", pubblica: "rompt AI riservati al piano Pro" },
+  { nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.

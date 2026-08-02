@@ -429,6 +429,14 @@ const autonomous = [
   "Una hero generata dall'AI con i testi che restano modificabili: titolo, sottotitolo e pulsante restano livelli veri, non stampati dentro l'immagine",
   "Modelli pronti per le hero: editoriale, e-commerce, lancio prodotto, servizi — tutti coi livelli separati e modificabili",
   "Animare una foto: da una foto ferma a un breve video. Il modello non si puo' tenere in casa — servirebbe una scheda grafica da datacenter per due minuti a video — quindi passera' da un fornitore esterno, sara' riservato al piano Pro e il costo si vedra' prima di partire",
+  // ── Chieste da Marco il 2/8. Verificate sul codice prima di scriverle qui:
+  // ognuna dice cosa c’è già e cosa manca, non solo cosa vorremmo.
+  "Analytics nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale",
+  "Un’immagine di copertina agli articoli del blog: si vede in cima all’articolo, nell’indice e nell’anteprima quando lo condividi",
+  "Home diverse per lingua, non solo tradotte: oggi le quattro home sono un file solo con una quindicina di frasi sostituite, e due sezioni restano in italiano anche in inglese",
+  "Prezzi per mercato: il prezzo giusto per il paese in cui vivi, deciso dal server e non dal browser, con il prezzo mostrato e quello addebitato garantiti uguali",
+  "Prompt AI riservati al piano Pro, con il controllo dentro l’API e non solo nel pannello: un’etichetta PRO su una porta aperta non è una protezione",
+  "Documentare come si aggiunge un elemento o un’icona all’editor: la macchina c’è già, la procedura non è scritta da nessuna parte",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici
