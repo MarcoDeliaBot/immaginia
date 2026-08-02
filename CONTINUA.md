@@ -190,6 +190,54 @@ e stavolta l'ho scoperto dal rosso invece che dopo.)*
 
 ---
 
+## 2 agosto 2026 — VOCE 22 IN CODA: animare una foto (analisi di LongCat-Video)
+
+Marco ha segnalato [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)
+chiedendo se si puo' inserire. **In Immaginia la funzione non c'e'**: lo Studio
+Video monta clip e immagini con `ffmpeg.wasm`, e l'«Anima» dell'editor e' un
+modello temporale sui livelli — cioe' una GIF/MP4 di cio' che hai gia' disegnato.
+Da una foto ferma non nasce niente che si muova.
+
+### Cosa dice la repo, verificato
+
+- **13,6 miliardi di parametri**, denso. Licenza **MIT**, pesi compresi:
+  compatibile con la regola 7 del progetto.
+- Fa testo→video, **immagine→video**, continuazione, avatar audio-driven.
+- 480p/720p a 30 fps, fino a minuti di durata.
+- **116,5 s per 93 fotogrammi 720p** e 142,0 s per 189, *su una singola H800*,
+  con tutte e tre le ottimizzazioni attive (LCM a 16 passi, coarse-to-fine,
+  block sparse attention).
+- ⚠️ **La VRAM non e' dichiarata**: ne' nel paper ne' nella scheda su Hugging
+  Face. Una latenza dichiarata senza la memoria che serve per ottenerla e'
+  meta' informazione.
+
+### Perche' non si ospita
+
+Non e' una questione di ottimizzazione, e' un **ordine di grandezza**. La
+rimozione sfondo gira nel browser perche' BiRefNet Lite pesa 98 MB; qui servono
+decine di gigabyte di pesi e una GPU da datacenter. E il server GPU non e' una
+scelta tecnica ma **di costi**: un'H800 in affitto sta fra i 2 e i 3 dollari
+l'ora, cioe' ~8 centesimi di solo calcolo per video, piu' la macchina accesa.
+
+La strada e' **Replicate**, gia' collegato per FLUX: li' si comprano secondi di
+GPU invece di una macchina. E allora la domanda vera non e' «LongCat si' o no»
+ma **quale modello immagine→video prendere**, e si decide sul prezzo per secondo
+e sulla qualita' — non su questa repo. La repo e' la prova che la cosa si puo'
+fare, non la strada per farla.
+
+### La voce in coda, col confine scritto
+
+E' la **voce 22**. Sei confini, e il piu' importante e' il secondo: un video
+richiede **minuti**, quindi serve una coda e non un'attesa — chiudere la scheda
+non deve perdere il lavoro. Poi: il costo si vede prima con un tetto per
+persona; un video che non arriva non consuma la quota; solo Pro, perche' ogni
+clic costa soldi veri; e nessuna anteprima che poi esce diversa.
+
+⛔ **Accenderla e' di Marco**: scegliere il modello e aprire la spesa non sono
+decisioni mie. Il resto lo scrivo io, spento.
+
+---
+
 ## 2 agosto 2026 — RELEASE 2026.08.02-95: il voto sulla roadmap
 
 **Voce 8 chiusa.** Il confine: «regole di voto/moderazione: da definire —

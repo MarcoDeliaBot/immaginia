@@ -424,6 +424,7 @@ const autonomous = [
   "Anteprima della hero dentro uno schermo grande e dentro un telefono, per vedere il ritaglio prima di pubblicare",
   "Modelli pronti per le hero: editoriale, e-commerce, lancio prodotto, servizi — tutti coi livelli separati e modificabili",
   "Esportazione delle hero in WebP con i campi per il nome del file e il testo alternativo",
+  "Animare una foto: da una foto ferma a un breve video. Il modello non si puo' tenere in casa — servirebbe una scheda grafica da datacenter per due minuti a video — quindi passera' da un fornitore esterno, sara' riservato al piano Pro e il costo si vedra' prima di partire",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici

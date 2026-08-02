@@ -2273,6 +2273,9 @@ const CODA_CANONICA = [
   { nome: "hero: anteprima responsive", stato: "anteprima responsive e confronto", pubblica: "dentro uno schermo grande e dentro un telefono" },
   { nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
   { nome: "hero: export SEO", stato: "esportazione WebP/ZIP con i campi SEO", pubblica: "sportazione delle hero in WebP" },
+  // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
+  // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
+  { nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
