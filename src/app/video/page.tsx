@@ -55,6 +55,7 @@ import {
   type TextOverlay,
 } from "@/features/video/types";
 import { bakeOverlaysPng, drawOverlays, measureWith } from "@/features/video/renderer";
+import { segmentiOverlay } from "@/features/video/overlay-segments";
 import { hitTest, layoutText, overlayVisibleAt } from "@/features/video/text-layout";
 import {
   canRedo as histCanRedo,
@@ -238,6 +239,8 @@ export default function VideoStudioPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  /** Avvisi che NON sono guasti: un tetto che ha morso, una fluidita' ridotta. */
+  const [nota, setNota] = useState<string | null>(null);
   const [out, setOut] = useState<{ name: string; url: string; size: number } | null>(null);
   // Il FILE, non solo la sua URL: `navigator.share` va chiamata dentro il
   // gestore del clic, e ricostruire il file da un blob URL richiede un `await`
@@ -626,6 +629,7 @@ export default function VideoStudioPage() {
   const addFiles = async (files: FileList | File[] | null) => {
     if (!files) return;
     setError(null);
+    setNota(null);
     for (const f of Array.from(files)) {
       const isImage = f.type.startsWith("image/");
       const isVideo = f.type.startsWith("video/");
@@ -1036,6 +1040,7 @@ export default function VideoStudioPage() {
     setBusy(t("video.exporting"));
     setProgress(0);
     setError(null);
+    setNota(null);
     setOut(null);
     try {
       const ff = await getFF();
@@ -1249,26 +1254,51 @@ export default function VideoStudioPage() {
       // l'immagine: a ffmpeg resta un `overlay=0:0`, senza calcoli di
       // coordinate che sarebbero l'occasione per sbagliare.
       //
-      // LIMITE DICHIARATO: la cottura avviene a meta' della vita del testo,
+      // ── ⚠️ IL LIMITE DEL 28/7 E' CHIUSO (2/8) ──
+      // Qui c'era scritto: «la cottura avviene a meta' della vita del testo,
       // cioe' a regime. L'animazione di ingresso/uscita si vede in anteprima ma
-      // NON nel file esportato: servirebbe un fotogramma per ogni istante.
-      // E' scritto qui e nella documentazione invece di essere scoperto
-      // guardando l'export.
+      // NON nel file esportato». Dichiarare un difetto e' meglio che
+      // nasconderlo, ma restava il difetto peggiore possibile: **l'anteprima
+      // prometteva una cosa e il file ne consegnava un'altra**.
+      //
+      // Adesso il tempo si taglia in SEGMENTI (`overlay-segments.ts`, puro e con
+      // 12 prove): dentro le rampe si campiona, fuori si cuoce una volta sola,
+      // e ogni fotogramma porta **tutti** i testi visibili insieme. Il numero di
+      // immagini dipende da quanta animazione c'e', non da quanti testi ci sono
+      // — che e' la ragione per cui la cosa entra in `filter_complex`.
+      //
+      // La parita' resta per costruzione: `bakeOverlaysPng` chiama lo STESSO
+      // `drawOverlays` dell'anteprima, solo a piu' istanti invece che a uno.
       const textPngs: string[] = [];
-      const daCuocere = overlaysRef.current
-        .filter((o) => o.text.trim() && o.end > o.start)
-        .slice(0, 40);
-      if (daCuocere.length) {
+      const piano = segmentiOverlay(overlaysRef.current);
+      // Quello che il tetto ha lasciato fuori si DICE, sempre. Un troncamento
+      // silenzioso si legge come «e' andato tutto bene».
+      if (piano.esclusi > 0) {
+        setNota(t("video.textAnimSkipped", { n: String(piano.esclusi) }));
+      }
+      if (piano.segmenti.length) {
         try {
-          setBusy(t("video.subs"));
+          // Se la cadenza e' stata abbassata per stare sotto il tetto, lo si
+          // DICE: un'esportazione che riduce di nascosto la fluidita' produce
+          // di nuovo un file diverso dall'anteprima, solo piu' difficile da
+          // scoprire.
+          setBusy(
+            piano.ridotto
+              ? t("video.textAnimReduced", { fps: String(piano.fps) })
+              : t("video.textAnim", { n: String(piano.segmenti.length) }),
+          );
           setProgress(0);
           const args: string[] = ["-i", baseName];
           const filters: string[] = [];
           let label = "[0:v]";
-          for (let i = 0; i < daCuocere.length; i++) {
-            const o = daCuocere[i];
-            const istante = (o.start + o.end) / 2;
-            const png = await bakeOverlaysPng([o], res.w, res.h, istante);
+          for (let i = 0; i < piano.segmenti.length; i++) {
+            const s = piano.segmenti[i];
+            const png = await bakeOverlaysPng(
+              overlaysRef.current,
+              res.w,
+              res.h,
+              s.istante,
+            );
             if (!png) continue;
             const pngName = `txt${i}.png`;
             await ff.writeFile(pngName, png);
@@ -1277,7 +1307,7 @@ export default function VideoStudioPage() {
             const out = `[x${i}]`;
             filters.push(
               `${label}[${textPngs.length}:v]overlay=0:0:enable='between(t,` +
-                `${o.start.toFixed(2)},${o.end.toFixed(2)})'${out}`,
+                `${s.start.toFixed(3)},${s.end.toFixed(3)})'${out}`,
             );
             label = out;
           }
@@ -1771,6 +1801,19 @@ export default function VideoStudioPage() {
               <p className="mt-2 text-[12.5px] text-slate-400">{t("video.privacy")}</p>
               {error && (
                 <p className="mt-2 break-all text-[13px] text-rose-600">{error}</p>
+              )}
+              {/* ⚠️ UN CANALE A PARTE, e non e' pignoleria di colori: «ho lasciato
+                  fuori tre testi» NON e' un errore, e scriverlo in rosso
+                  accanto ai guasti veri insegna a ignorare il rosso. Un tetto
+                  che morde va detto — in silenzio sarebbe peggio — ma va detto
+                  per quello che e'. */}
+              {nota && (
+                <p
+                  data-testid="video-nota"
+                  className="mt-2 text-[13px] leading-6 text-amber-700"
+                >
+                  {nota}
+                </p>
               )}
               {out && (
                 <a

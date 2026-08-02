@@ -2096,4 +2096,6 @@ export const hu: Record<TranslationKey, string> = {
   "hero.seoAltCorto": "The alt text is {valore} characters: too short to describe anything.",
   "hero.seoAltLungo": "The alt text is {valore} characters: screen readers cut it past 125.",
   "hero.seoAltRipetitivo": "«{parola}» appears {valore} times in the alt text: it is read aloud, so the repetition is heard.",
+  "video.textAnimReduced": "Baking the animated text at {fps} fps: there was too much animation for full smoothness, so the file will be slightly less fluid than the preview.",
+  "video.textAnimSkipped": "{n} texts were left out: past 40 the export command stops working.",
 };

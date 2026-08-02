@@ -2093,4 +2093,6 @@ export const fr: Record<TranslationKey, string> = {
   "hero.seoAltCorto": "Le texte alternatif fait {valore} caractères : trop court pour décrire quoi que ce soit.",
   "hero.seoAltLungo": "Le texte alternatif fait {valore} caractères : les lecteurs d'écran le coupent au-delà de 125.",
   "hero.seoAltRipetitivo": "« {parola} » apparaît {valore} fois dans le texte alternatif : il est lu à voix haute, la répétition s'entend.",
+  "video.textAnimReduced": "Cuisson des textes animés à {fps} images par seconde : il y avait trop d'animation pour la fluidité complète, le fichier sera donc un peu moins fluide que l'aperçu.",
+  "video.textAnimSkipped": "{n} textes ont été laissés de côté : au-delà de 40, la commande d'export cesse de fonctionner.",
 };

@@ -36,6 +36,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { durataConVelocita } from "./clip-speed";
+import { durataMontaggio, type ClipTempo } from "./transizioni";
 
 /** Formati supportati. Le proporzioni sono quelle richieste dalle piattaforme. */
 export type VideoFormatId = "16:9" | "9:16" | "1:1" | "4:5";
@@ -126,6 +127,21 @@ export interface VideoClip {
    * progetto vecchio deve riaprirsi, non rifiutarsi.
    */
   speed?: number;
+  /**
+   * La transizione che ENTRA in questa clip, venendo dalla precedente (2/8).
+   *
+   * ⚠️ Sta sulla clip che entra, non sulla giunzione, e non e' arbitrario:
+   * spostando una clip la sua transizione la segue, e cancellandola sparisce
+   * con lei. Un oggetto "giunzione" separato avrebbe richiesto di tenerlo in
+   * sincrono a ogni riordino — cioe' un modo in piu' di sbagliare.
+   *
+   * Sulla PRIMA clip non ha effetto: non c'e' niente da cui uscire. Il calcolo
+   * sta in `transizioni.ts`, che e' anche l'unico posto dove si decide quanto
+   * dura davvero.
+   *
+   * Facoltativa: i progetti salvati prima del 2/8 non ce l'hanno.
+   */
+  transition?: import("./transizioni").Transizione;
 }
 
 /** Il documento del progetto: tutto ciò che serve per ricostruirlo. */
@@ -146,8 +162,28 @@ export const clipDuration = (c: VideoClip): number =>
     ? c.imgDur
     : durataConVelocita(Math.max(0.05, c.end - c.start), c.speed);
 
+/**
+ * La durata del montaggio.
+ *
+ * ⚠️ NON è più la somma delle clip (2/8): una transizione fa vivere due clip
+ * nello stesso secondo, quindi lo toglie dal totale. Il calcolo sta in
+ * `transizioni.ts` insieme a quello che decide dove cade ogni clip — sono la
+ * stessa cosa vista da due lati, e tenerli in due posti vorrebbe dire vederli
+ * divergere il giorno in cui uno dei due cambia.
+ */
 export const projectDuration = (p: VideoProject): number =>
-  p.clips.reduce((s, c) => s + clipDuration(c), 0);
+  durataMontaggio(tempiDi(p.clips));
+
+/**
+ * Le clip ridotte a cio' che serve al calcolo del tempo.
+ *
+ * L'adattatore sta qui e non in `transizioni.ts` perche' quel modulo non deve
+ * conoscere `VideoClip`: la pagina dello Studio Video ha un suo tipo di clip e
+ * chiama lo stesso calcolo con il proprio adattatore. Un modulo del tempo che
+ * conosce due tipi di clip diventa il posto dove si aggiunge il terzo.
+ */
+export const tempiDi = (clips: VideoClip[]): ClipTempo[] =>
+  clips.map((c) => ({ durata: clipDuration(c), transition: c.transition }));
 
 /** Il fotogramma del progetto, in pixel. */
 export const projectFrame = (p: VideoProject): VideoFormat =>

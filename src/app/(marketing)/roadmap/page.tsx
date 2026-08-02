@@ -20,6 +20,8 @@ const UPDATED_AT = "2 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // 2 agosto — Studio Video, la pausa tolta da Marco.
+  "Nello Studio Video l'animazione dei testi adesso esce anche nel file scaricato: prima l'ingresso e l'uscita si vedevano solo in anteprima, e il video finale mostrava il testo fermo. Era il difetto peggiore possibile — l'anteprima prometteva una cosa e il file ne consegnava un'altra",
   // 2 agosto — quattro voci della coda autonoma, chiuse dopo l'audit.
   "Descrivi un processo a parole e il diagramma di flusso nasce da solo: le caselle col loro testo, le frecce che le collegano, il «sì» e il «no» sulle biforcazioni. Quello che l'assistente sbaglia — una freccia che punta a una casella che non esiste — viene buttato e te lo diciamo, invece di lasciarti un diagramma con un passaggio in meno senza dirlo",
   "Per le immagini di testata c'è un pannello nuovo che mostra dove il sito le taglierà: una zona sicura disegnata sul foglio, un punto focale che non deve mai uscire dall'inquadratura, e un controllo che ti dice cosa resterebbe fuori o illeggibile. Ti dice e basta: non sposta e non ricolora niente da solo. E le guide non finiscono mai nel file che scarichi",
@@ -417,7 +419,7 @@ const autonomous = [
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
-  "Studio Video: transizioni e titoli animati, più il ritaglio — i sottotitoli automatici, la velocità delle clip e le tracce separate ci sono già",
+  "Studio Video: transizioni fra una clip e l'altra, ritaglio dell'inquadratura e keyframe — i sottotitoli automatici, la velocità delle clip, le tracce separate e l'animazione dei testi nel file esportato ci sono già",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",

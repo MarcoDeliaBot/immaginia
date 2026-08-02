@@ -2096,4 +2096,6 @@ export const de: Record<TranslationKey, string> = {
   "hero.seoAltCorto": "Der Alternativtext hat {valore} Zeichen: zu kurz, um etwas zu beschreiben.",
   "hero.seoAltLungo": "Der Alternativtext hat {valore} Zeichen: Screenreader schneiden über 125 ab.",
   "hero.seoAltRipetitivo": "«{parola}» kommt {valore}-mal im Alternativtext vor: Er wird vorgelesen, die Wiederholung hört man.",
+  "video.textAnimReduced": "Animierte Texte werden mit {fps} Bildern pro Sekunde eingebrannt: Für volle Flüssigkeit war zu viel Animation da, die Datei wird also etwas weniger flüssig als die Vorschau.",
+  "video.textAnimSkipped": "{n} Texte wurden ausgelassen: über 40 funktioniert der Export-Befehl nicht mehr.",
 };

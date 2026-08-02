@@ -2096,4 +2096,6 @@ export const nl: Record<TranslationKey, string> = {
   "hero.seoAltCorto": "De alt-tekst telt {valore} tekens: te kort om iets te beschrijven.",
   "hero.seoAltLungo": "De alt-tekst telt {valore} tekens: schermlezers kappen boven 125 af.",
   "hero.seoAltRipetitivo": "«{parola}» komt {valore} keer voor in de alt-tekst: die wordt voorgelezen, dus je hoort de herhaling.",
+  "video.textAnimReduced": "Geanimeerde teksten inbranden op {fps} beelden per seconde: er was te veel animatie voor volledige vloeiendheid, dus het bestand wordt iets minder vloeiend dan het voorbeeld.",
+  "video.textAnimSkipped": "{n} teksten zijn weggelaten: boven 40 werkt de exportopdracht niet meer.",
 };

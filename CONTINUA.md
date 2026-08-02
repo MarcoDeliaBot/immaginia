@@ -10,6 +10,85 @@
 
 ---
 
+## 2 agosto 2026 — STUDIO VIDEO: l'animazione dei testi esce nel file
+
+Marco: «lo Studio Video non è più in pausa, procedi con quello». Erano quattro
+voci. **Una è chiusa**, e di una seconda c'è il pezzo difficile.
+
+### ⚠️ Il difetto chiuso era il peggiore dei quattro
+
+L'esportazione cuoceva **un PNG per testo, a metà della sua vita**, cioè a
+regime. In `page.tsx` c'era scritto, per onestà: *«l'animazione di
+ingresso/uscita si vede in anteprima ma NON nel file esportato»*. Dichiarare un
+difetto è meglio che nasconderlo, ma resta il difetto peggiore che un editor
+possa avere: **l'anteprima prometteva una cosa e il file ne consegnava
+un'altra**. Chi monta si fida di quello che vede.
+
+**La strada ovvia non regge**: un PNG per fotogramma per ogni testo sono
+trentaseimila immagini per quaranta testi su trenta secondi, e `filter_complex`
+con trentaseimila ingressi non è lento — non parte.
+
+**L'osservazione che rende il problema piccolo**: un testo è animato *soltanto
+nelle rampe*, che durano al massimo 0,35 s per lato; tutto il resto è identico a
+sé stesso, e un'immagine che non cambia si cuoce una volta sola. Quindi il tempo
+si taglia in **segmenti** (`overlay-segments.ts`, puro): dentro le rampe si
+campiona, fuori un segmento solo, e ogni fotogramma porta **tutti** i testi
+visibili insieme. Il conto dipende da quanta animazione c'è, non da quanti testi
+ci sono: cinque testi su trenta secondi fanno ~50 immagini invece di 900.
+
+⚠️ **L'istante cotto sta nel MEZZO del segmento, mai sul bordo.** Sul primo
+bordo di una rampa l'opacità vale zero: cuocere lì darebbe un fotogramma
+trasparente, cioè un testo che sparisce dal file. È la stessa trappola per cui
+l'anteprima a pausa ferma disegna a regime (nota del 28/7 nel renderer), e una
+prova la copre esplicitamente.
+
+**E i tetti si dichiarano**: se c'è troppa animazione la cadenza scende invece
+di troncare, e il pannello lo dice. Un'esportazione che riduce di nascosto la
+fluidità produce di nuovo un file diverso dall'anteprima, solo più difficile da
+scoprire. I testi lasciati fuori dal tetto hanno un canale a parte, **non
+rosso**: «ho lasciato fuori tre testi» non è un guasto, e scriverlo accanto ai
+guasti veri insegna a ignorare il rosso.
+
+### La prova che conta non è quella del piano
+
+`video-overlay-segments.test.ts` (12) prova **quali istanti** si cuociono. Un
+piano giusto non dimostra niente se i fotogrammi a quegli istanti sono poi
+tutti identici — sarebbe il difetto di prima, sopravvissuto dentro una funzione
+nuova. Quindi `video-overlay-bake.test.ts` (7) chiama il renderer **vero** agli
+istanti che il piano produce, con un contesto finto che registra: l'opacità
+deve **crescere** lungo la rampa d'ingresso, calare in uscita, la scala deve
+cambiare con «pop», la y con «rise», e nessun fotogramma può essere trasparente.
+
+### Transizioni: c'è il pezzo difficile, e NON c'è il pulsante
+
+Una transizione non è un filtro: **accorcia il montaggio**. Due clip da 5 s con
+una dissolvenza da 1 s fanno 9 s, non 10 — quel secondo lo vivono insieme. E se
+il tempo totale cambia, cambiano il playhead, le barre della timeline,
+**l'istante in cui compaiono i testi** e la durata dell'audio.
+
+Quindi il tempo si calcola in un posto solo (`transizioni.ts`, puro, 18 prove),
+e `posizioneA` restituisce **due** clip durante la sovrapposizione: se ne
+tornasse una sola, l'anteprima mostrerebbe un taglio netto dove il file ha una
+dissolvenza. Il modulo è **generico** e non importa `VideoClip`: la pagina dello
+Studio Video ha un suo tipo di clip, e un modulo del tempo che ne conosce due
+diventa il posto dove si aggiunge il terzo.
+
+⚠️ **Non è collegato, e non c'è nessun pulsante.** Mancano anteprima, timeline,
+il comando nel pannello e la catena `xfade` nell'esportazione. Collegarne solo
+una parte — per esempio il solo export — ricreerebbe **esattamente** il difetto
+che questa stessa voce ha appena chiuso. Il modello è neutro sul comportamento:
+senza transizioni `durataMontaggio` dà la stessa somma di sempre, e una prova lo
+pretende, così i progetti già salvati non cambiano di un fotogramma.
+
+`xfade` **c'è** nel core ffmpeg.wasm che ospitiamo: verificato sulle stringhe
+che esistono solo nella sua tabella di opzioni (`wipeleft`, `circlecrop`,
+`hlslice`, `fadeblack`), tutte presenti nel binario. `acrossfade` pure.
+
+**Restano tre voci**: collegare le transizioni, il ritaglio dell'inquadratura,
+i keyframe.
+
+---
+
 ## 2 agosto 2026 — QUATTRO VOCI DELLA CODA: diagrammi dal testo e tre hero
 
 Marco, dopo l'audit: «procedi fino al completamento con i punti da 1 a 5».

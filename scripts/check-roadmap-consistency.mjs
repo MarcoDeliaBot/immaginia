@@ -2259,7 +2259,9 @@ check(
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
-  { nome: "transizioni video", stato: "transizioni e titoli animati", pubblica: "transizioni e titoli animati" },
+  // 2/8: l'animazione dei testi nell'export e' USCITA da questa voce (chiusa),
+  // e la voce si e' ristretta alle tre che restano. Il nome cambia, il lavoro no.
+  { nome: "transizioni video", stato: "transizioni, ritaglio e keyframe", pubblica: "transizioni fra una clip e l'altra" },
   { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
