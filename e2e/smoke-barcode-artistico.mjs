@@ -268,7 +268,116 @@ try {
   );
   check(true, "la scala del logo cambia il risultato");
 
-  // ── 13. Rimuovere il logo torna alle sagome ───────────────────────────────
+  // ── 13. Il trascinamento del file ─────────────────────────────────────────
+  // Il gesto che la gente prova per primo. Si simula come lo fa il browser:
+  // un `DataTransfer` vero con dentro un `File` vero, non una scorciatoia sul
+  // gestore React — quella direbbe solo che la funzione esiste.
+  await pg.evaluate(() => {
+    const area = document.querySelector('[data-testid="bc-logo-area"]');
+    const dt = new DataTransfer();
+    dt.items.add(
+      new File(
+        [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80"/></svg>`],
+        "trascinato.svg",
+        { type: "image/svg+xml" },
+      ),
+    );
+    area.dispatchEvent(new DragEvent("dragover", { bubbles: true, dataTransfer: dt }));
+    area.dispatchEvent(new DragEvent("drop", { bubbles: true, dataTransfer: dt }));
+  });
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="bc-logo-nome"]')?.textContent === "trascinato.svg",
+    undefined,
+    { timeout: 20_000 },
+  );
+  check(true, "un file trascinato sull'area diventa la sagoma");
+
+  // ── 14. Un logo PNG: la strada raster, che l'SVG non tocca ────────────────
+  // ⚠️ Il PNG lo produce il browser stesso: un finto file con l'estensione
+  // giusta avrebbe provato il controllo del tipo e non il decodificatore, che
+  // e' proprio il pezzo che qui non era mai stato eseguito.
+  const bytesPng = await pg.evaluate(async () => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 160;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, 160, 160);
+    ctx.fillStyle = "#000000";
+    ctx.beginPath();
+    ctx.arc(80, 80, 62, 0, Math.PI * 2);
+    ctx.fill();
+    const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+    return Array.from(new Uint8Array(await blob.arrayBuffer()));
+  });
+  await pg.locator('[data-testid="bc-logo-input"]').setInputFiles({
+    name: "logo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(bytesPng),
+  });
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="bc-logo-nome"]')?.textContent === "logo.png",
+    undefined,
+    { timeout: 25_000 },
+  );
+  check(true, "un PNG vero viene letto e diventa una maschera");
+  check(
+    (await pg.locator('[data-testid="bc-soglia"]').count()) === 1,
+    "su un raster compare la soglia, che sugli SVG non serviva",
+  );
+  await pg.waitForFunction(
+    () => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "").includes("<rect"),
+    undefined,
+    { timeout: 25_000 },
+  );
+  const conPng = await svgAnteprima();
+  check(
+    !conPng.includes("<image") && !conPng.includes("data:image"),
+    "e nell'anteprima non entra nessun raster",
+  );
+
+  // ── 15. L'ESPORTAZIONE VERA, col logo PNG sul foglio ──────────────────────
+  // ⚠️ Questo e' il buco che avevo dichiarato: l'assenza di raster nel file
+  // esportato era provata sull'ANTEPRIMA e dedotta per il resto. Qui si mette
+  // il barcode col logo PNG sul foglio e si chiama la stessa `toSVG` che usa
+  // `saveSvg`. Se un giorno tornasse un `<image>`, un utente si troverebbe un
+  // SVG da megabyte che perde qualita' ingrandendo — cioe' il contrario del
+  // motivo per cui si esporta in SVG.
+  // ⚠️ IL CONFRONTO È PRIMA/DOPO, e la prima versione non lo faceva.
+  // Cercavo `clipPath` nell'SVG intero e la prova è diventata rossa. Misurando
+  // invece di dedurre: un foglio VUOTO esporta già un `clipPath` — è il
+  // ritaglio del foglio stesso (l'oggetto `clip`), che c'è da sempre e non
+  // c'entra niente col barcode. Era sbagliata l'asserzione, non il codice.
+  // Contando quanti ce n'erano prima e quanti dopo, l'affermazione torna a
+  // riguardare NOI: il barcode non ne aggiunge nessuno.
+  const primaDell = await pg.evaluate(() => {
+    const svg = window.__ed.canvas.toSVG({ width: "1200", height: "1200" });
+    return { clip: (svg.match(/<clipPath/g) ?? []).length, mask: (svg.match(/<mask/g) ?? []).length };
+  });
+  await pg.click('[data-testid="barcode-add"]');
+  await pg.waitForFunction(
+    () => (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.barcodeConfig).length >= 2,
+    undefined,
+    { timeout: 25_000 },
+  );
+  const esportato = await pg.evaluate(() =>
+    window.__ed.canvas.toSVG({ width: "1200", height: "1200" }),
+  );
+  check(
+    esportato.includes("<rect") || esportato.includes("<path"),
+    "l'SVG esportato contiene geometria",
+  );
+  check(
+    !esportato.includes("<image") && !esportato.includes("data:image"),
+    "⚠️ l'SVG esportato NON contiene raster, nemmeno col logo PNG",
+  );
+  check(
+    (esportato.match(/<clipPath/g) ?? []).length === primaDell.clip &&
+      (esportato.match(/<mask/g) ?? []).length === primaDell.mask,
+    "e il barcode non aggiunge nessuna maschera, che Fabric non riporterebbe",
+  );
+
+  // ── 16. Rimuovere il logo torna alle sagome ───────────────────────────────
   await pg.click('[data-testid="bc-logo-rimuovi"]');
   await pg.waitForSelector('[data-testid="bc-galleria"]', { timeout: 10_000 });
   check(true, "rimuovendo il logo si torna alla galleria");

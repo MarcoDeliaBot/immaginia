@@ -160,6 +160,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
   const [caricando, setCaricando] = useState(false);
   const [erroreFile, setErroreFile] = useState<string | null>(null);
   const [rimossi, setRimossi] = useState<string[]>([]);
+  const [sopra, setSopra] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const usaLogo = config.styleId === "custom-logo";
@@ -357,15 +358,42 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
               void onFile(f);
             }}
           />
-          <button
-            type="button"
-            data-testid="bc-logo-carica"
-            onClick={() => fileRef.current?.click()}
-            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-[14px] font-medium text-white"
+          {/* ── Trascinare il file è il gesto che la gente prova per primo ──
+              Il pulsante resta, perché il trascinamento non è raggiungibile da
+              tastiera e non esiste sul telefono: è una scorciatoia in più, mai
+              l'unica strada. `onDragOver` deve chiamare `preventDefault`,
+              altrimenti il browser apre il file al posto nostro e l'editor
+              sparisce con dentro il lavoro non salvato. */}
+          <div
+            data-testid="bc-logo-area"
+            onDragOver={(e) => {
+              e.preventDefault();
+              setSopra(true);
+            }}
+            onDragLeave={() => setSopra(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setSopra(false);
+              void onFile(e.dataTransfer.files?.[0]);
+            }}
+            className={cn(
+              "mt-2 rounded-lg border-2 border-dashed p-2 transition",
+              sopra ? "border-slate-900 bg-slate-50" : "border-transparent",
+            )}
           >
-            {caricando ? <Loader className="size-4 animate-spin" aria-hidden /> : <ImageUp className="size-4" aria-hidden />}
-            {forma?.originalFileName ? t("bc.logoReplace") : t("bc.logoUpload")}
-          </button>
+            <button
+              type="button"
+              data-testid="bc-logo-carica"
+              onClick={() => fileRef.current?.click()}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-2.5 text-[14px] font-medium text-white"
+            >
+              {caricando ? <Loader className="size-4 animate-spin" aria-hidden /> : <ImageUp className="size-4" aria-hidden />}
+              {forma?.originalFileName ? t("bc.logoReplace") : t("bc.logoUpload")}
+            </button>
+            <p className="mt-1 text-center text-[13px] leading-5 text-slate-500">
+              {t("bc.logoDrop")}
+            </p>
+          </div>
           <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("bc.logoHint")}</p>
 
           {erroreFile && (

@@ -2196,4 +2196,5 @@ export const sq: Record<TranslationKey, string> = {
   "bc.warn.frammentata": "The shape breaks into many pieces: «Top profile» reads better here.",
   "bc.warn.contrasto": "The contrast between bars and background may not be enough.",
   "bc.svgRemoved": "Removed from the SVG for safety: {elenco}",
+  "bc.logoDrop": "…or drag the file here",
 };

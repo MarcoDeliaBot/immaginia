@@ -83,9 +83,56 @@ in meno), **51 prove unitarie** e **25 in browser**: fra queste, che lo script
 dentro un SVG caricato NON viene eseguito, che la modalita' standard non ha
 regressioni, e che cambiando intensita' le colonne restano identiche.
 
-⚠️ **Cosa resta**: l'esportazione con logo PNG e' scritta ma provata solo
-indirettamente (la prova in browser carica un SVG); non ci sono prove di
-decodifica vera dei codici artistici; il drag and drop del logo non c'e'.
+⚠️ **Cosa restava**: l'esportazione con logo PNG provata solo indirettamente
+(la prova in browser caricava un SVG); nessuna prova di decodifica vera; il
+drag and drop del logo assente. Chiusi tutti e tre — qui sotto.
+
+### I tre buchi dichiarati sopra: chiusi tutti e tre
+
+**1. La decodifica vera** (`tests/barcode-decodifica.test.ts`, 21 prove). Si
+prende l'SVG che l'utente si porta via — dopo sagoma, intensita', palette e
+logo — si ricostruisce la sequenza di moduli leggendo i rettangoli che abbiamo
+emesso, e la si confronta con la **codifica canonica** che JsBarcode calcola
+dalle tabelle di CODE 128, EAN, UPC, CODE 39 e ITF. Tutti e sei i formati,
+anche con la maschera a righe piu' aggressiva e la zona protetta al minimo:
+identica, bit per bit.
+
+⚠️ Dice questo, e non «un lettore lo legge»: contrasto, inchiostro, supporto e
+ottica non stanno in una prova software. Per questo il pannello continua a
+consigliare di provare sul supporto di stampa.
+
+⚠️ **La prima versione della prova era invariante per traslazione**, e l'ho
+scoperto solo mettendo il guasto apposta: ricavava l'origine dal rettangolo piu'
+a sinistra fra quelli che avevamo emesso noi, quindi spostando OGNI barra della
+stessa quantita' si spostava anche l'origine e la stringa non cambiava. Adesso
+l'origine arriva dalla geometria canonica.
+
+E la coppia di prove e' stata **misurata**, non dichiarata: aggiungendo a ogni
+barra un gemello spostato di un modulo, `barcode-render` diventa rossa 1 volta
+su 28 e `barcode-decodifica` **20 su 21**. Una guarda se le barre attese ci sono
+ancora, l'altra se c'e' qualcosa che non dovrebbe esserci. Nessuna delle due, da
+sola, bastava.
+
+**2. Il logo PNG e l'esportazione vera.** La prova in browser ora fabbrica un
+PNG col canvas del browser (non un finto file con l'estensione giusta: quello
+avrebbe provato il controllo del tipo, non il decodificatore), lo carica, mette
+il barcode sul foglio e chiama la stessa `toSVG` di `saveSvg`. Niente raster nel
+file esportato, col logo PNG dentro.
+
+⚠️ Anche qui era **sbagliata l'asserzione, non il codice**: cercavo `clipPath`
+nell'SVG intero e diventava rossa. Misurando: un foglio **vuoto** ne esporta
+gia' uno — e' il ritaglio del foglio stesso, che c'e' da sempre. Adesso si
+contano prima e dopo, e l'affermazione riguarda noi: il barcode non ne aggiunge
+nessuno.
+
+**3. Il trascinamento del file.** Il gesto che la gente prova per primo. Il
+pulsante resta, perche' il trascinamento non e' raggiungibile da tastiera e sul
+telefono non esiste: e' una scorciatoia in piu', mai l'unica strada. La prova
+usa un `DataTransfer` vero con dentro un `File` vero, non una scorciatoia sul
+gestore React — quella direbbe solo che la funzione esiste.
+
+**Verificato**: 72 prove unitarie, **32 in browser**, 13 suite su 13 verdi
+(`PORT=3100 npm run staging`, con l'altra sessione viva sulla 3000).
 
 ---
 

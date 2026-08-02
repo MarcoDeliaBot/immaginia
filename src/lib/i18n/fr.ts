@@ -2196,4 +2196,5 @@ export const fr: Record<TranslationKey, string> = {
   "bc.warn.frammentata": "La forme se brise en morceaux : ici « Profil supérieur » se lit mieux.",
   "bc.warn.contrasto": "Le contraste entre les barres et le fond pourrait être insuffisant.",
   "bc.svgRemoved": "Retirés du SVG par sécurité : {elenco}",
+  "bc.logoDrop": "…ou faites glisser le fichier ici",
 };

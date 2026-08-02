@@ -2199,4 +2199,5 @@ export const pt: Record<TranslationKey, string> = {
   "bc.warn.frammentata": "A silhueta parte-se em muitos pedaços: aqui «Perfil superior» lê-se melhor.",
   "bc.warn.contrasto": "O contraste entre barras e fundo pode ser insuficiente.",
   "bc.svgRemoved": "Retirados do SVG por segurança: {elenco}",
+  "bc.logoDrop": "…ou arraste o ficheiro para aqui",
 };

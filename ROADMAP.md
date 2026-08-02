@@ -5,7 +5,9 @@
 > originali in sei categorie, e il **caricamento di un logo** SVG o PNG che
 > diventa la sagoma delle barre. La geometria del codice non si tocca — x,
 > larghezza, spazi, quiet zone e checksum restano quelli del generatore — e la
-> fascia inferiore resta sempre regolare. **51 prove unitarie e 25 in browser.**
+> fascia inferiore resta sempre regolare. **72 prove unitarie e 32 in browser**,
+> fra cui la **decodifica**: l'SVG esportato si rilegge e la sequenza di moduli
+> è identica a quella prescritta dallo standard, su tutti e sei i formati.
 >
 > **Quattro voci della coda chiuse — 2 agosto 2026.** Dopo l'audit, Marco:
 > «procedi fino al completamento con i punti da 1 a 5». Consegnati: gli avvisi
@@ -366,20 +368,36 @@ spezzare il dizionario non è più una pista, è il prossimo lavoro.
 
 ### Prove
 
-`tsc` pulito · lint 0 · **51 unitarie** (con JsBarcode vero su tutti e sei i
-formati) · **25 in browser**, fra cui: la modalità standard senza regressioni,
+`tsc` pulito · lint 0 · **72 unitarie** (con JsBarcode vero su tutti e sei i
+formati) · **32 in browser**, fra cui: la modalità standard senza regressioni,
 che cambiando intensità le colonne restano identiche, che la configurazione
 sopravvive alla serializzazione, undo/redo, la modifica di un barcode già
 inserito, e che **lo script dentro un SVG caricato non viene eseguito**.
 
-### Quello che NON è coperto, e va detto
+### I tre buchi dichiarati: chiusi
 
-L'esportazione con un logo **PNG** è scritta ma provata solo indirettamente (la
-prova in browser carica un SVG). Non ci sono **prove di decodifica** vera dei
-codici artistici: nessuno ha verificato con un lettore che si leggano — ed è la
-ragione per cui l'interfaccia dice di provare sempre sul supporto di stampa
-invece di promettere che funzionino. Il drag and drop del logo non c'è: si carica
-col pulsante.
+**Si decodifica** (`tests/barcode-decodifica.test.ts`, 21 prove). L'SVG che
+l'utente si porta via — dopo sagoma, intensità, palette e logo — viene riletto,
+i moduli ricostruiti dai rettangoli che abbiamo emesso, e confrontati con la
+**codifica canonica** che JsBarcode calcola dalle tabelle dello standard. Sei
+formati su sei, anche con la maschera più aggressiva e la zona protetta al
+minimo: identica bit per bit.
+
+⚠️ Continua a **non** dire «un lettore lo legge»: contrasto, inchiostro,
+supporto e ottica non stanno in una prova software, e il pannello continua a
+consigliare di provare sul supporto di stampa. Dice una cosa più debole e vera —
+che la sequenza di barre e spazi è quella prescritta.
+
+E le due prove sono state **misurate** l'una contro l'altra col guasto apposta:
+con una barra in più spostata di un modulo, `barcode-render` diventa rossa 1
+volta su 28, `barcode-decodifica` **20 su 21**. Nessuna delle due bastava.
+
+**Il logo PNG esce senza raster.** La prova in browser fabbrica un PNG vero col
+canvas, lo carica, mette il barcode sul foglio e chiama la stessa `toSVG` di
+`saveSvg`: nel file non entra né raster né maschera.
+
+**Il trascinamento c'è.** Il pulsante resta accanto: trascinare non è
+raggiungibile da tastiera e sul telefono non esiste.
 
 ## ✅ 2 AGOSTO — quattro voci della coda: i diagrammi dal testo e tre hero
 

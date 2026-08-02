@@ -2199,4 +2199,5 @@ export const nl: Record<TranslationKey, string> = {
   "bc.warn.frammentata": "De vorm valt in stukken uiteen: «Bovenprofiel» leest hier beter.",
   "bc.warn.contrasto": "Het contrast tussen balken en achtergrond is mogelijk te laag.",
   "bc.svgRemoved": "Uit de SVG verwijderd voor de veiligheid: {elenco}",
+  "bc.logoDrop": "…of sleep het bestand hierheen",
 };
