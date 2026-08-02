@@ -12525,3 +12525,9 @@ MUSA DB → S5.2 Quest → S5.3 challenge/Sprint → S5.4 Gorse → S5.5 qualit�
 originalità canvas → S5.6 Scelta MUSA → S6 portfolio/critica → S7 gig → S8
 mobile/PWA/app. In questo blocco **solo studio e documentazione, nessun codice
 prodotto o modifica dei Termini live**.
+## 2/8/2026 — MCP remoto per ChatGPT
+
+Implementato `/mcp` come trasporto Streamable HTTP stateless per i 13 strumenti
+Immaginia. Il PAT resta nell'header Bearer, non nell'URL; richieste senza token
+o con token malformato rispondono 401. Il server locale stdio continua a usare
+lo stesso catalogo condiviso. Aggiunto test dell'handshake e di `tools/list`.

@@ -10640,3 +10640,12 @@ perche' un abbonamento finto costa piu' del premio.
 
 **Il tetto serve.** Senza, un solo canale grosso puo' azzerare l'incasso di un
 anno intero. Dodici mesi e' generoso e resta un costo che si sa in anticipo.
+## 2/8/2026 - MCP remoto privato
+
+- FATTO Endpoint `https://www.immaginia.com/mcp` Streamable HTTP stateless.
+- FATTO Catalogo unico: 13 strumenti identici tra client locale e remoto.
+- FATTO Autenticazione PAT Bearer con scadenza, revoca e scope gia' esistenti.
+- FATTO Test automatici per 401, handshake MCP e presenza degli strumenti chiave.
+- DA FARE OAuth 2.1 per distribuzione pubblica; il primo collegamento resta
+  privato e usa il PAT del proprietario.
+

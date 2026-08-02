@@ -2,6 +2,7 @@
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { pathToFileURL } from "node:url";
 import { z } from "zod";
 
 const DEFAULT_API_URL = "https://www.immaginia.com";
@@ -30,17 +31,7 @@ const readConfiguration = () => {
   return { token, baseUrl: url.toString().replace(/\/$/, "") };
 };
 
-let configuration;
-try {
-  configuration = readConfiguration();
-} catch (error) {
-  const message = error instanceof Error ? error.message : "Invalid Immaginia MCP configuration.";
-  console.error(`Immaginia MCP: ${message}`);
-  process.exit(1);
-}
-const { token, baseUrl } = configuration;
-
-const apiRequest = async (path, options = {}) => {
+const createApiRequest = ({ token, baseUrl }) => async (path, options = {}) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
@@ -107,7 +98,7 @@ const safeTool = (handler) => async (...args) => {
   }
 };
 
-const server = new McpServer({ name: "immaginia", version: "1.0.0" });
+const registerTools = (server, apiRequest) => {
 
 server.registerTool(
   "immaginia_list_projects",
@@ -467,5 +458,31 @@ server.registerTool(
     })),
 );
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+};
+
+export const createImmaginiaMcpServer = ({ token, baseUrl = DEFAULT_API_URL }) => {
+  if (!token || !TOKEN_PATTERN.test(token)) {
+    throw new Error("Invalid Immaginia MCP token.");
+  }
+  const normalizedUrl = new URL(baseUrl).toString().replace(/\/$/, "");
+  const apiRequest = createApiRequest({ token, baseUrl: normalizedUrl });
+  const server = new McpServer({ name: "immaginia", version: "1.1.0" });
+  registerTools(server, apiRequest);
+  return server;
+};
+
+const isCli = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+const runCli = async () => {
+  try {
+    const configuration = readConfiguration();
+    const server = createImmaginiaMcpServer(configuration);
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Invalid Immaginia MCP configuration.";
+    console.error(`Immaginia MCP: ${message}`);
+    process.exit(1);
+  }
+};
+
+if (isCli) void runCli();

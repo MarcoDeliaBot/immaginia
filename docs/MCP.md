@@ -1,16 +1,13 @@
 # Immaginia MCP
 
-Immaginia include un server MCP locale (`stdio`) che collega un assistente AI
-compatibile all’account del proprietario senza esporre cookie o password. Il
-server usa un Personal Access Token (PAT) esclusivamente per richieste HTTPS
+Immaginia include un server MCP locale (`stdio`) e un endpoint remoto HTTPS che
+collegano un assistente AI all’account del proprietario senza esporre cookie o
+password. Entrambi usano un Personal Access Token (PAT) per le richieste HTTPS
 all’API Immaginia.
 
-> ⚠️ **Locale, non remoto.** Non esiste nessun endpoint MCP pubblicato: in
-> produzione `/api/mcp`, `/sse` e i documenti di discovery OAuth
-> (`/.well-known/oauth-authorization-server`) rispondono **404**, verificato
-> l’1/8/2026. Un connettore ChatGPT non può quindi collegarsi: quello che vede
-> un client è il **processo che avvia sulla tua macchina**. Il motivo è in
-> fondo a questa pagina, ed è una scelta.
+> **Remoto.** L’endpoint Streamable HTTP è `https://www.immaginia.com/mcp`.
+> È stateless, accetta JSON e usa lo stesso PAT Immaginia nell’header
+> `Authorization: Bearer img_pat_...`. Non inserire mai il PAT nell’URL.
 
 ## Configurazione
 
@@ -212,15 +209,16 @@ Tre cose che **nessun ambito permette**, e non è una dimenticanza:
 - token inattivi e lotti terminali vengono eliminati dopo 30 giorni; gli eventi
   sintetici di attività restano separati per l’audit del prodotto.
 
-Questa prima versione è intenzionalmente locale. Un endpoint MCP remoto sarà
-aggiunto soltanto insieme a OAuth 2.1 completo; un PAT su un trasporto remoto
-non sostituisce l’autorizzazione richiesta dallo standard.
+Il trasporto remoto usa un PAT a scadenza, revocabile e con scope minimi. OAuth
+2.1 resta il passo successivo per distribuzione pubblica e consenso delegato;
+il PAT remoto serve al collegamento privato del proprietario.
 
 ## Sviluppo e verifica
 
 ```bash
 npm run test:mcp-contract   # contratto di sicurezza degli strumenti
 npm run test:e2e:mcp        # il server risponde e dichiara i suoi strumenti
+npx tsx --test e2e/test-mcp-remote.ts # endpoint HTTP, autenticazione e catalogo
 npm run test:mcp-grafici    # grafici e QR disegnati davvero, riletti dai pixel
 # con il server Next E2E attivo:
 node e2e/test-mcp-bridge.mjs
