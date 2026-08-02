@@ -1,22 +1,62 @@
 # Cutover su ServerPlan — guida operativa
 
-> 25 luglio 2026. Preparato in anticipo, da eseguire quando avrò accesso al VPS.
+> Scritto il 25 luglio 2026, **riallineato il 2 agosto**. Preparato in anticipo,
+> da eseguire quando avrò accesso al VPS.
 > Decisione di riferimento: `docs/PIANO-INFRASTRUTTURA-ZERO-COSTI.md`.
-> **Cloudflare R2 non serve**: lo storage di produzione è SeaweedFS sul VPS.
+
+> ### ⚠️ Che cosa è cambiato dal 25 luglio, e perché sta scritto qui
+>
+> Questo documento diceva due cose che il **27 luglio** hanno smesso di essere
+> vere. Sono corrette qui sotto e lasciate visibili, perché un piano che
+> descrive un'infrastruttura che non esiste più è peggio di un piano assente:
+> quello mancante si vede, quello sbagliato si segue.
+>
+> 1. **«Cloudflare R2 non serve»** — falso dal 27/7. Neon aveva superato la
+>    quota di trasferimento (HTTP 402 su ogni query, sito senza dati) perché le
+>    miniature stavano **dentro Postgres** in base64 e viaggiavano a ogni
+>    apertura e a ogni salvataggio. Sono state spostate su **R2** lo stesso
+>    giorno, bucket `immaginia`. R2 non era previsto: è stato la risposta a un
+>    disservizio.
+> 2. **«Storage miniature: dentro il database»** — non più: la migrazione è
+>    già stata fatta, e il passo 2 qui sotto è quindi **già eseguito**.
+>
+> E una terza cosa, che questo documento non diceva: la migrazione del
+> **database** su ServerPlan è stata **scartata** il 27/7. Il Plesk del VPS ha
+> solo **MySQL 8**, e PostgreSQL non è fra i componenti installabili: metterlo
+> vorrebbe dire installarlo a mano fuori dal pannello, esporlo, e
+> amministrarlo da soli. Un progetto, non un pomeriggio. Neon **resta**, e la
+> riga «invariato in questa fase» qui sotto è quindi definitiva, non
+> temporanea.
 
 ## Che cosa cambia e che cosa no
 
-| | Oggi | Dopo il cutover |
+| | Oggi (2 agosto) | Dopo il cutover |
 |---|---|---|
-| Applicazione | Vercel | VPS ServerPlan (Cloudflare Tunnel davanti) |
-| Storage miniature | **dentro il database**, base64 | SeaweedFS (S3) sul VPS |
-| Database | Neon | Neon (invariato in questa fase) |
+| Applicazione | Vercel (piano **Hobby**) | VPS ServerPlan (Cloudflare Tunnel davanti) |
+| Miniature, avatar, `/api/upload` | **Cloudflare R2** (dal 27/7) | SeaweedFS (S3) sul VPS |
+| Caricamenti dal browser e dall'assistente | **UploadThing v7** (dalla rel. 91) | da decidere: vedi sotto |
+| Database | Neon (piano **Launch**, a consumo) | Neon, **invariato** — vedi il riquadro sopra |
 | Posta | ServerPlan | ServerPlan (invariata) |
 | DNS | ServerPlan (`dns4userver`) | ServerPlan, cambiano solo A e CNAME |
 
-**Il codice non cambia.** Il provider storage è già S3-compatibile: cambia solo
-il valore di `STORAGE_ENDPOINT`. È la ragione per cui non abbiamo mai
-configurato R2: le stesse quattro variabili serviranno a SeaweedFS.
+**Il codice non cambia** per il primo deposito: è già S3-compatibile, cambia
+solo `STORAGE_ENDPOINT`. Le stesse sei variabili che oggi puntano a R2
+punteranno a SeaweedFS.
+
+### ⚠️ I depositi in uso sono DUE, e il piano ne prevedeva uno
+
+Verificato in produzione il 2/8 (`/api/storage-status` → tutte e sei le
+`STORAGE_*` impostate, e una creazione via MCP con un PNG andata a buon fine):
+
+- **R2** serve miniature, avatar, `/api/upload`, `fit-box`, il pannello;
+- **UploadThing** serve il pulsante di caricamento del browser e gli asset di
+  `immaginia_create_complete_project`.
+
+Il cutover copre solo il primo. **Il secondo va deciso prima di partire**, e le
+opzioni sono due: lasciare UploadThing dov'è — funziona, è su piano gratuito e
+non dà fastidio — oppure portare anche quel percorso su SeaweedFS, che vuol
+dire riscrivere `carica-asset.ts` e il route handler. Non è un dettaglio da
+scoprire durante il cutover: sono due strade con due costi diversi.
 
 ---
 
@@ -67,7 +107,11 @@ cancellazione vere. Se non è verde, non si prosegue.
 
 ---
 
-## 2 · Migrazione delle miniature
+## 2 · Migrazione delle miniature — ✅ GIÀ FATTA il 27/7 (verso R2)
+
+> Il passo resta scritto perché **andrà rifatto** verso SeaweedFS: lo script è
+> lo stesso e le proprietà qui sotto valgono identiche. Quello che cambia è
+> solo dove puntano le `STORAGE_*`.
 
 ```bash
 node scripts/migrate-thumbnails.mjs            # prova a vuoto: non scrive
