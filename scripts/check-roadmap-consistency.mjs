@@ -2279,7 +2279,10 @@ const CODA_CANONICA = [
   { nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
   { nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
   { nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
-  { nome: "prompt riservati al Pro", stato: "Prompt riservati al Pro", pubblica: "rompt AI riservati al piano Pro" },
+  // 2/8, corretta: Marco intendeva i PROGETTI/MODELLI, non i prompt. E la
+  // metà che manca non è il flag: è il controllo nella rotta.
+  { nome: "modelli per abbonati", stato: "Modelli riservati agli abbonati", pubblica: "odelli riservati agli abbonati" },
+  { nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
   { nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
