@@ -1,0 +1,287 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// BARCODE ARTISTICO — LA PROVA DELL'EFFETTO (2/8, richiesta di Marco).
+//
+// Il motore ha 51 prove unitarie: dicono che la geometria non si muove e che la
+// fascia protetta resta. Non dicono NIENTE su cio' che conta per chi usa
+// Immaginia — che premendo un pulsante compaia un codice col profilo giusto,
+// che finisca sul foglio, che si possa riaprire e modificare.
+//
+// ⚠️ QUESTA PROVA E' ANCHE L'UNICA CHE FA GIRARE `logo-raster.ts` E `genera.ts`:
+// hanno bisogno di un canvas, quindi in unitaria non si eseguono. Finche' non
+// c'era questa prova, quelle 480 righe non erano mai state eseguite nemmeno una
+// volta — e lo avevo scritto invece di far finta di niente.
+// ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+import { BASE_URL } from "./e2e-base.mjs";
+
+const failures = [];
+let total = 0;
+const check = (condition, message) => {
+  total += 1;
+  console.log(condition ? "  OK" : "  FAIL", message);
+  if (!condition) failures.push(message);
+};
+
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || undefined,
+  args: ["--no-sandbox"],
+});
+const context = await browser.newContext({ viewport: { width: 1500, height: 1000 } });
+await context.addInitScript(() => {
+  try {
+    localStorage.setItem("immaginia.lang", "it");
+    // Lo strumento QR è nascosto per difetto nella barra: si accende dalle
+    // preferenze, che è la stessa strada di una persona vera.
+    localStorage.setItem("imm-rail-prefs", JSON.stringify({ qr: true }));
+  } catch {}
+});
+const pg = await context.newPage();
+for (const rotta of ["**/api/auth/session**", "**/api/subscriptions/**", "**/api/admin/me**"]) {
+  await pg.route(rotta, (r) =>
+    r.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: rotta.includes("subscriptions")
+        ? JSON.stringify({ data: { active: true } })
+        : rotta.includes("admin")
+          ? JSON.stringify({ role: "user" })
+          : "{}",
+    }),
+  );
+}
+
+/** Quello che c'è davvero sul foglio, letto da Fabric. */
+const statoFoglio = () =>
+  pg.evaluate(() => {
+    const canvas = window.__ed?.canvas;
+    if (!canvas) return null;
+    const oggetti = canvas.getObjects();
+    const barcode = oggetti.filter((o) => o.barcodeConfig);
+    const ultimo = barcode[barcode.length - 1];
+    return {
+      totale: oggetti.length,
+      barcode: barcode.length,
+      config: ultimo?.barcodeConfig ?? null,
+      nome: ultimo?.name ?? null,
+      // La serializzazione col set di chiavi dell'editor: e' quella che finisce
+      // nel progetto salvato.
+      serializzato: ultimo
+        ? Boolean(ultimo.toObject(["name", "barcodeConfig"]).barcodeConfig)
+        : false,
+    };
+  });
+
+const svgAnteprima = () =>
+  pg.evaluate(
+    () => document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "",
+  );
+
+try {
+  await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
+
+  // ── 1. Si arriva al codice a barre ────────────────────────────────────────
+  await pg.click('[data-testid="sidebar-qr"]');
+  await pg.click('[data-testid="code-mode-barcode"]');
+  await pg.waitForSelector('[data-testid="barcode-mode"]', { timeout: 15_000 });
+  check(true, "il selettore Standard/Artistico c'e', dentro «Codice a barre»");
+
+  // ── 2. ⚠️ LA MODALITA' STANDARD NON HA REGRESSIONI ────────────────────────
+  await pg.fill('[data-testid="barcode-content"]', "IMMAGINIA-2026");
+  await pg.click('[data-testid="barcode-add"]');
+  await pg.waitForFunction(
+    () => window.__ed.canvas.getObjects().length > 0,
+    undefined,
+    { timeout: 15_000 },
+  );
+  const dopoStandard = await statoFoglio();
+  check(dopoStandard.totale > 0, "il barcode standard entra nel foglio come prima");
+  check(
+    dopoStandard.barcode === 0,
+    "e NON porta metadata artistici: la modalità di sempre è rimasta quella di sempre",
+  );
+
+  // ── 3. La galleria ────────────────────────────────────────────────────────
+  await pg.click('[data-testid="barcode-mode-artistic"]');
+  await pg.waitForSelector('[data-testid="bc-galleria"]', { timeout: 10_000 });
+  const sagome = await pg.locator('[data-testid="bc-galleria"] button').count();
+  check(sagome >= 24, `la galleria propone almeno ventiquattro sagome (${sagome})`);
+  await pg.click('[data-testid="bc-cat-animal"]');
+  const animali = await pg.locator('[data-testid="bc-galleria"] button').count();
+  check(animali > 0 && animali < sagome, `le categorie filtrano davvero (${animali} animali)`);
+  await pg.click('[data-testid="bc-cat-all"]');
+
+  // ── 4. ⚠️ UNA SILHOUETTE VERA: e' la prova che il rasterizzatore funziona ──
+  // Il cuore e' un tracciato, quindi passa da `logo-raster.ts` — le righe che
+  // in unitaria non si potevano eseguire.
+  await pg.click('[data-testid="bc-sagoma-cuore"]');
+  await pg.waitForFunction(
+    () => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "").includes("<rect"),
+    undefined,
+    { timeout: 20_000 },
+  );
+  const conCuore = await svgAnteprima();
+  check(conCuore.includes("<rect"), "l'anteprima artistica si disegna");
+  check(
+    !conCuore.includes("<clipPath") && !conCuore.includes("<mask") && !conCuore.includes("<image"),
+    "e non contiene maschere né immagini: solo geometria",
+  );
+
+  // ── 5. L'intensità cambia il disegno, non la larghezza ────────────────────
+  const primaIntensita = conCuore;
+  await pg.locator('[data-testid="bc-intensita"]').fill("30");
+  await pg.waitForFunction(
+    (prec) => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "") !== prec,
+    primaIntensita,
+    { timeout: 20_000 },
+  );
+  const conIntensita = await svgAnteprima();
+  const larghezzeDi = (markup) =>
+    [...markup.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*width="([\d.]+)"/g)]
+      .map((m) => `${m[1]}|${m[2]}`)
+      .sort()
+      .join(",");
+  check(
+    larghezzeDi(primaIntensita) === larghezzeDi(conIntensita),
+    "⚠️ cambiando intensità le colonne restano le stesse: x e larghezza non si muovono",
+  );
+
+  // ── 6. Zona protetta e palette ────────────────────────────────────────────
+  await pg.click('[data-testid="bc-zona-sicura"]');
+  await pg.click('[data-testid="bc-pal-oceano"]');
+  await pg.waitForFunction(
+    () => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "").includes("#0c4a6e"),
+    undefined,
+    { timeout: 20_000 },
+  );
+  check(true, "la palette scelta arriva nell'anteprima, con colori deterministici");
+
+  // ── 7. Il barcode artistico entra nel foglio, coi suoi metadata ───────────
+  await pg.click('[data-testid="barcode-add"]');
+  await pg.waitForFunction(
+    () => window.__ed.canvas.getObjects().some((o) => o.barcodeConfig),
+    undefined,
+    { timeout: 25_000 },
+  );
+  const inserito = await statoFoglio();
+  check(inserito.barcode === 1, "il barcode artistico è sul foglio");
+  check(inserito.nome === "barcode", "porta il nome che lo rende ritrovabile");
+  check(
+    inserito.config?.styleId === "cuore" && inserito.config?.mode === "artistic",
+    `la configurazione è salvata sull'elemento (${inserito.config?.styleId})`,
+  );
+  check(
+    inserito.serializzato,
+    "⚠️ e sopravvive alla serializzazione: senza, alla riapertura sarebbe un disegno morto",
+  );
+
+  // ── 8. È vettoriale, e si ridimensiona ────────────────────────────────────
+  const vettoriale = await pg.evaluate(() => {
+    const o = window.__ed.canvas.getObjects().find((x) => x.barcodeConfig);
+    return { tipo: o?.type, figli: o?._objects?.length ?? 0 };
+  });
+  check(
+    vettoriale.tipo === "group" && vettoriale.figli > 20,
+    `è un gruppo di oggetti vettoriali (${vettoriale.tipo}, ${vettoriale.figli} pezzi)`,
+  );
+
+  // ── 9. Undo lo toglie ─────────────────────────────────────────────────────
+  await pg.evaluate(() => window.__ed.onUndo?.());
+  await pg.waitForFunction(
+    () => !window.__ed.canvas.getObjects().some((o) => o.barcodeConfig),
+    undefined,
+    { timeout: 15_000 },
+  );
+  check(true, "undo toglie il barcode: entra nella cronologia come tutto il resto");
+  await pg.evaluate(() => window.__ed.onRedo?.());
+  await pg.waitForFunction(
+    () => window.__ed.canvas.getObjects().some((o) => o.barcodeConfig),
+    undefined,
+    { timeout: 15_000 },
+  );
+  check(true, "e redo lo rimette");
+
+  // ── 10. ⚠️ MODIFICARE UN BARCODE GIA' INSERITO ────────────────────────────
+  await pg.evaluate(() => {
+    const canvas = window.__ed.canvas;
+    const o = canvas.getObjects().find((x) => x.barcodeConfig);
+    canvas.setActiveObject(o);
+    canvas.requestRenderAll();
+  });
+  // Il pannello e' gia' aperto: la selezione da sola deve bastare, ed e'
+  // esattamente il caso che la prima versione non copriva.
+  await pg.waitForFunction(
+    () => document.querySelector('[data-testid="barcode-add"]')?.textContent?.includes("Aggiorna"),
+    undefined,
+    { timeout: 15_000 },
+  );
+  check(true, "selezionando un barcode il pulsante diventa «Aggiorna il codice a barre»");
+
+  // ── 11. Un logo SVG: sanificazione, sagoma e controlli ────────────────────
+  await pg.click('[data-testid="bc-tipo-logo"]');
+  await pg.waitForSelector('[data-testid="bc-logo-carica"]', { timeout: 10_000 });
+  await pg.locator('[data-testid="bc-logo-input"]').setInputFiles({
+    name: "logo.svg",
+    mimeType: "image/svg+xml",
+    buffer: Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" onload="window.__cattivo=1">` +
+        `<script>window.__cattivo=1</script>` +
+        `<circle cx="50" cy="50" r="42"/></svg>`,
+    ),
+  });
+  await pg.waitForSelector('[data-testid="bc-logo-nome"]', { timeout: 20_000 });
+  check(
+    (await pg.textContent('[data-testid="bc-logo-nome"]')) === "logo.svg",
+    "il logo caricato mostra il suo nome",
+  );
+  check(
+    (await pg.evaluate(() => window.__cattivo)) === undefined,
+    "⚠️ lo script dentro l'SVG NON è stato eseguito",
+  );
+  check(
+    (await pg.locator('[data-testid="bc-logo-rimossi"]').count()) === 1,
+    "e la sanificazione dichiara che cosa ha tolto",
+  );
+  check(
+    (await pg.locator('[data-testid="bc-soglia"]').count()) === 0,
+    "su un SVG la soglia non compare: non c'è nessuna luminosità da tagliare",
+  );
+
+  await pg.waitForFunction(
+    () => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "").includes("<rect"),
+    undefined,
+    { timeout: 25_000 },
+  );
+  const conLogo = await svgAnteprima();
+  check(conLogo.includes("<rect"), "il logo diventa la sagoma delle barre");
+  check(
+    !conLogo.includes("<image") && !conLogo.includes("data:"),
+    "⚠️ il logo NON è sovrapposto: nell'SVG non c'è nessuna immagine",
+  );
+
+  // ── 12. La scala cambia la sagoma ─────────────────────────────────────────
+  await pg.locator('[data-testid="bc-scala"]').fill("140");
+  await pg.waitForFunction(
+    (prec) => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "") !== prec,
+    conLogo,
+    { timeout: 20_000 },
+  );
+  check(true, "la scala del logo cambia il risultato");
+
+  // ── 13. Rimuovere il logo torna alle sagome ───────────────────────────────
+  await pg.click('[data-testid="bc-logo-rimuovi"]');
+  await pg.waitForSelector('[data-testid="bc-galleria"]', { timeout: 10_000 });
+  check(true, "rimuovendo il logo si torna alla galleria");
+} catch (error) {
+  check(false, `eccezione: ${error?.message || error}`);
+} finally {
+  await browser.close();
+}
+
+console.log(
+  `\n${failures.length ? "✗" : "✓"} barcode artistico: ${total - failures.length}/${total}`,
+);
+if (failures.length) {
+  for (const f of failures) console.log(`  · ${f}`);
+  process.exit(1);
+}

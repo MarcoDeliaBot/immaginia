@@ -22,6 +22,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { contrasto } from "@/features/quality/design-audit";
+import type { TranslationKey } from "@/lib/i18n";
 
 import { areaArtistica, centroNormalizzato, type GeometriaBarcode } from "./geometria";
 import { conIntensita, segmentiDiColonna, type SorgenteSagoma } from "./maschera";
@@ -208,7 +209,7 @@ export const contrastoInsufficiente = (
 // ── PALETTE ─────────────────────────────────────────────────────────────────
 export interface PaletteBarcode {
   id: string;
-  labelKey: string;
+  labelKey: TranslationKey;
   colori: string[];
 }
 

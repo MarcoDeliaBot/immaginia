@@ -1,12 +1,34 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Barcode, ImagePlus, Loader, QrCode, X } from "lucide-react";
 import type { DotType } from "qr-code-styling";
+import type { fabric } from "fabric";
 
 import { ActiveTool, Editor } from "@/features/editor/types";
 import { ToolSidebarClose } from "@/features/editor/components/tool-sidebar-close";
 import { ToolSidebarHeader } from "@/features/editor/components/tool-sidebar-header";
+
+// ⚠️ IL MOTORE ARTISTICO SI CARICA A RICHIESTA, e non è un vezzo.
+// Con l'importazione statica il budget del peso dell'editor è andato in rosso
+// di 1.862 B: ventinove sagome, il sanificatore SVG e il rasterizzatore
+// finivano nel pacchetto di CHIUNQUE apra l'editor, anche di chi non tocca mai
+// il codice a barre. La regola del progetto è che una funzione nuova si paga
+// **estraendo**, non alzando il tetto — e qui l'estrazione è ovvia, perché
+// questo codice serve solo dopo aver premuto «Artistico».
+// Stessa strada già usata per `jsbarcode`, `qr-code-styling` e `jszip`.
+const BarcodeArtistico = lazy(() =>
+  import("@/features/editor/components/barcode-artistico").then((m) => ({
+    default: m.BarcodeArtistico,
+  })),
+);
+import {
+  NOME_OGGETTO_BARCODE,
+  SCHEMA_BARCODE,
+  configPredefinita,
+  type ConfigBarcode,
+  type ModoBarcode,
+} from "@/features/barcode/tipi";
 
 import { cn } from "@/lib/utils";
 import { useI18n, type TranslationKey } from "@/lib/i18n";
@@ -114,6 +136,24 @@ export const QrSidebar = ({
   const [barcodeColor, setBarcodeColor] = useState("#1a1533");
   const [barcodeText, setBarcodeText] = useState(true);
   const [barcodeError, setBarcodeError] = useState(false);
+  // ── BARCODE ARTISTICO (2/8) ──
+  // La configurazione vive in un oggetto solo: e' la stessa cosa che finisce
+  // nei metadata dell'elemento, quindi non c'e' un secondo stato da tenere
+  // allineato fra il pannello e il foglio.
+  const [bcMode, setBcMode] = useState<ModoBarcode>("standard");
+  const [bcConfig, setBcConfig] = useState<ConfigBarcode>(() => ({
+    ...configPredefinita("CODE128", BARCODE_EXAMPLES.CODE128),
+    mode: "artistic",
+    styleId: "onda",
+    category: "geometric",
+  }));
+  const [artSvg, setArtSvg] = useState<string | null>(null);
+  const [artAvviso, setArtAvviso] = useState<TranslationKey | null>(null);
+  const [artBloccante, setArtBloccante] = useState(false);
+  const [artCompletato, setArtCompletato] = useState<string | null>(null);
+  const [copiato, setCopiato] = useState(false);
+  /** L'oggetto che stiamo modificando: se c'e', il pulsante dice «Aggiorna». */
+  const [inModifica, setInModifica] = useState<fabric.Object | null>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const barcodePreviewRef = useRef<SVGSVGElement>(null);
 
@@ -154,6 +194,108 @@ export const QrSidebar = ({
       cancelled = true;
     };
   }, [mode, barcodeValue, barcodeFormat, barcodeColor, barcodeText]);
+
+  // ── L'ANTEPRIMA ARTISTICA ──
+  // Passa dalla STESSA funzione che usa l'inserimento (`generaBarcode`): non
+  // esiste un secondo posto dove si disegni un barcode, quindi quello che si
+  // vede e' quello che finisce nel foglio.
+  useEffect(() => {
+    if (mode !== "barcode" || bcMode !== "artistic") return;
+    let annullato = false;
+    const config: ConfigBarcode = {
+      ...bcConfig,
+      value: barcodeValue,
+      format: barcodeFormat,
+      displayValue: barcodeText,
+    };
+    const timer = setTimeout(() => {
+      void import("@/features/barcode/genera")
+        .then(({ generaBarcode }) => generaBarcode(config))
+        .then(async (esito) => {
+        if (annullato) return;
+        const { contrastoInsufficiente } = await import("@/features/barcode/disegna");
+        const contrastoBasso = contrastoInsufficiente(config.colors, config.backgroundColor);
+        if (!esito.ok) {
+          setArtSvg(null);
+          setBarcodeError(true);
+          setArtAvviso(null);
+          return;
+        }
+        setBarcodeError(false);
+        setArtSvg(esito.svg);
+        setArtBloccante(esito.bloccante);
+        setArtCompletato(esito.completato ? esito.normalizzato : null);
+        setArtAvviso(
+          esito.diagnosi === "vuota"
+            ? "bc.warn.vuota"
+            : esito.diagnosi === "piena"
+              ? "bc.warn.piena"
+              : esito.diagnosi === "troppo-sottile"
+                ? "bc.warn.sottile"
+                : esito.diagnosi === "frammentata"
+                  ? "bc.warn.frammentata"
+                  : contrastoBasso
+                    ? "bc.warn.contrasto"
+                    : null,
+        );
+      });
+    }, 120); // respiro leggero: la sagoma si rasterizza a ogni cambio
+    return () => {
+      annullato = true;
+      clearTimeout(timer);
+    };
+  }, [mode, bcMode, bcConfig, barcodeValue, barcodeFormat, barcodeText]);
+
+  // ── MODIFICARE UN BARCODE GIA' INSERITO ──
+  // Aprendo il pannello con un barcode selezionato, la configurazione salvata
+  // torna nei controlli. Senza, l'elemento inserito sarebbe morto: si potrebbe
+  // solo cancellarlo e rifarlo da capo.
+  // ⚠️ LE DIPENDENZE SONO `[canvas, activeTool]`, NON `[editor]`.
+  // L'oggetto `editor` viene ricostruito a ogni salvataggio (CLAUDE.md,
+  // costato tre consegne col timbro clone): agganciarsi a lui rimonterebbe
+  // l'effetto in continuazione, staccando e riattaccando i gestori mentre
+  // qualcuno sta lavorando. Il `canvas` invece è lo stesso oggetto per tutta
+  // la vita dell'editor.
+  //
+  // E si ascoltano gli eventi di SELEZIONE, non solo il cambio di strumento:
+  // la prima versione caricava la configurazione soltanto riaprendo il
+  // pannello, quindi selezionare un barcode con il pannello già aperto non
+  // faceva niente. Trovato dalla prova in browser.
+  const canvasEditor = editor?.canvas;
+  useEffect(() => {
+    if (activeTool !== "qr" || !canvasEditor) {
+      setInModifica(null);
+      return;
+    }
+    const leggi = () => {
+      const attivo = canvasEditor.getActiveObject();
+      const salvata = (attivo as unknown as { barcodeConfig?: ConfigBarcode })?.barcodeConfig;
+      if (!attivo || !salvata) {
+        setInModifica(null);
+        return;
+      }
+      setInModifica(attivo);
+      setMode("barcode");
+      setBarcodeValue(salvata.value ?? "");
+      setBarcodeFormat(salvata.format ?? "CODE128");
+      setBarcodeText(salvata.displayValue ?? true);
+      // ⚠️ RETROCOMPATIBILITA': un barcode salvato prima del 2/8 non ha `mode`.
+      // Si legge come «standard», non si rifiuta e non si migra niente.
+      setBcMode(salvata.mode === "artistic" ? "artistic" : "standard");
+      if (salvata.mode === "artistic") {
+        setBcConfig({ ...configPredefinita(salvata.format, salvata.value), ...salvata });
+      }
+    };
+    leggi();
+    canvasEditor.on("selection:created", leggi);
+    canvasEditor.on("selection:updated", leggi);
+    canvasEditor.on("selection:cleared", leggi);
+    return () => {
+      canvasEditor.off("selection:created", leggi);
+      canvasEditor.off("selection:updated", leggi);
+      canvasEditor.off("selection:cleared", leggi);
+    };
+  }, [activeTool, canvasEditor]);
 
   const onPickLogo = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -215,6 +357,80 @@ export const QrSidebar = ({
     setBarcodeFormat(format);
     setBarcodeValue(BARCODE_EXAMPLES[format]);
     setBarcodeError(false);
+  };
+
+  /**
+   * Inserisce (o aggiorna) il barcode artistico sul foglio.
+   *
+   * ⚠️ Aggiornare NON crea un duplicato e non sposta niente: si legge la
+   * posizione dell'elemento vecchio, si toglie quello e si mette il nuovo dove
+   * stava. Passa dalla cronologia come una modifica sola.
+   */
+  const onArtistico = async () => {
+    const config: ConfigBarcode = {
+      ...bcConfig,
+      schemaVersion: SCHEMA_BARCODE,
+      value: barcodeValue,
+      format: barcodeFormat,
+      displayValue: barcodeText,
+      mode: "artistic",
+    };
+    const { generaBarcode } = await import("@/features/barcode/genera");
+    const esito = await generaBarcode(config);
+    if (!esito.ok || esito.bloccante) {
+      setBarcodeError(!esito.ok);
+      return;
+    }
+    const canvas = editor?.canvas;
+    const vecchio = inModifica;
+    const posa = vecchio
+      ? { left: vecchio.left, top: vecchio.top, angle: vecchio.angle, scaleX: vecchio.scaleX }
+      : null;
+    editor?.addSvg(esito.svg, {
+      width: 360,
+      label: `Barcode ${barcodeFormat}`,
+      meta: {
+        name: NOME_OGGETTO_BARCODE,
+        barcodeConfig: { ...config, normalizedValue: esito.normalizzato },
+      },
+    });
+    if (vecchio && canvas && posa) {
+      // `addSvg` e' asincrona (il parser di Fabric richiama piu' tardi): il
+      // nuovo oggetto e' l'ultimo aggiunto, e si aspetta un fotogramma.
+      setTimeout(() => {
+        const oggetti = canvas.getObjects();
+        const nuovo = oggetti[oggetti.length - 1];
+        if (!nuovo) return;
+        if (posa.scaleX) nuovo.scaleToWidth((vecchio.width ?? 360) * posa.scaleX);
+        nuovo.set({ left: posa.left, top: posa.top, angle: posa.angle });
+        nuovo.setCoords();
+        canvas.remove(vecchio);
+        canvas.setActiveObject(nuovo);
+        canvas.requestRenderAll();
+      }, 80);
+    }
+  };
+
+  const onCopiaSvg = async () => {
+    if (!artSvg) return;
+    try {
+      await navigator.clipboard.writeText(artSvg);
+      setCopiato(true);
+      setTimeout(() => setCopiato(false), 2200);
+    } catch {
+      setCopiato(false);
+    }
+  };
+
+  const onScaricaSvg = () => {
+    if (!artSvg) return;
+    const blob = new Blob([artSvg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `immaginia-barcode-${barcodeFormat.toLowerCase()}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const onGenerateBarcode = async () => {
@@ -486,18 +702,100 @@ export const QrSidebar = ({
                 </div>
               </div>
 
+              {/* ── Standard / Artistico ──
+                  Stesso stile del selettore QR/Codice a barre in cima: e' la
+                  stessa domanda («quale delle due?»), e due aspetti diversi per
+                  la stessa domanda si imparano due volte. */}
+              <div className="grid grid-cols-2 gap-2" data-testid="barcode-mode">
+                {([
+                  ["standard", "bc.mode.standard"],
+                  ["artistic", "bc.mode.artistic"],
+                ] as const).map(([valore, chiave]) => (
+                  <button
+                    key={valore}
+                    type="button"
+                    role="tab"
+                    aria-selected={bcMode === valore}
+                    data-testid={`barcode-mode-${valore}`}
+                    onClick={() => setBcMode(valore)}
+                    className={cn(
+                      "min-h-11 rounded-lg border px-3 text-[14px] font-medium transition",
+                      bcMode === valore
+                        ? "border-primary bg-primary text-white"
+                        : "hover:border-primary/40",
+                    )}
+                  >
+                    {t(chiave)}
+                  </button>
+                ))}
+              </div>
+
+              {bcMode === "artistic" && (
+                <Suspense
+                  fallback={
+                    <div className="grid min-h-24 place-items-center">
+                      <Loader className="size-4 animate-spin text-slate-400" aria-hidden />
+                    </div>
+                  }
+                >
+                  <BarcodeArtistico
+                    config={bcConfig}
+                    onChange={(patch) => setBcConfig((c) => ({ ...c, ...patch }))}
+                  />
+                </Suspense>
+              )}
+
               <div className="space-y-2">
                 <div className="text-[13px] font-medium text-foreground">
                   {t("barcode.preview")}
                 </div>
-                <div className="min-h-28 overflow-hidden rounded-xl border bg-white p-3 grid place-items-center">
-                  <svg
-                    ref={barcodePreviewRef}
-                    data-testid="barcode-preview"
-                    className="max-h-28 max-w-full"
-                    aria-label={t("barcode.preview")}
-                  />
+                <div
+                  className={cn(
+                    "min-h-28 overflow-hidden rounded-xl border p-3 grid place-items-center",
+                    // Lo scacchiere dietro il trasparente: senza, un barcode
+                    // scuro su fondo trasparente sembra su fondo bianco, e la
+                    // differenza si scopre dopo averlo messo su una foto.
+                    bcMode === "artistic" && !bcConfig.backgroundColor
+                      ? "bg-[repeating-conic-gradient(#e5e7eb_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
+                      : "bg-white",
+                  )}
+                >
+                  {bcMode === "artistic" ? (
+                    artSvg ? (
+                      <div
+                        data-testid="barcode-preview-art"
+                        className="[&>svg]:max-h-28 [&>svg]:max-w-full"
+                        role="img"
+                        aria-label={t("barcode.preview")}
+                        // ⚠️ Il markup NON viene da fuori: lo compone
+                        // `disegna.ts`, che emette solo `<rect>`, `<text>` e
+                        // `<g>` con valori gia' passati da `esc`. Nessun input
+                        // dell'utente finisce qui non sfuggito, e un logo
+                        // caricato e' gia' passato dalla sanificazione.
+                        dangerouslySetInnerHTML={{ __html: artSvg }}
+                      />
+                    ) : (
+                      <span className="text-[13px] text-slate-400">{t("barcode.preview")}</span>
+                    )
+                  ) : (
+                    <svg
+                      ref={barcodePreviewRef}
+                      data-testid="barcode-preview"
+                      className="max-h-28 max-w-full"
+                      aria-label={t("barcode.preview")}
+                    />
+                  )}
                 </div>
+                {bcMode === "artistic" && artCompletato && (
+                  <p data-testid="barcode-completato" className="text-[13px] leading-5 text-slate-500">
+                    {t("bc.completed", { valore: artCompletato })}
+                  </p>
+                )}
+                {bcMode === "artistic" && artAvviso && (
+                  <p data-testid="barcode-avviso" className="text-[13px] leading-5 text-amber-700">
+                    {t(artAvviso)}
+                  </p>
+                )}
                 {barcodeError && (
                   <p role="alert" className="text-[13px] text-destructive">
                     {t("barcode.invalid")}
@@ -530,13 +828,42 @@ export const QrSidebar = ({
                 />
               </div>
 
+              {bcMode === "artistic" && (
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    data-testid="barcode-copia-svg"
+                    onClick={onCopiaSvg}
+                    disabled={!artSvg}
+                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-slate-700 transition hover:border-primary/50 disabled:opacity-50"
+                  >
+                    {copiato ? t("bc.copied") : t("bc.copySvg")}
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="barcode-scarica-svg"
+                    onClick={onScaricaSvg}
+                    disabled={!artSvg}
+                    className="min-h-10 rounded-lg border px-2 text-[13px] font-medium text-slate-700 transition hover:border-primary/50 disabled:opacity-50"
+                  >
+                    {t("bc.downloadSvg")}
+                  </button>
+                </div>
+              )}
+
               <Button
                 data-testid="barcode-add"
-                onClick={onGenerateBarcode}
-                disabled={loading || barcodeError}
+                onClick={bcMode === "artistic" ? onArtistico : onGenerateBarcode}
+                disabled={loading || barcodeError || (bcMode === "artistic" && artBloccante)}
                 className="w-full grad-magia text-white hover:brightness-105"
               >
-                {loading ? <Loader className="size-4 animate-spin" /> : t("barcode.add")}
+                {loading ? (
+                  <Loader className="size-4 animate-spin" />
+                ) : inModifica ? (
+                  t("bc.update")
+                ) : (
+                  t("barcode.add")
+                )}
               </Button>
             </div>
           )}

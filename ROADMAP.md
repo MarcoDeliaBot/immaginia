@@ -1,5 +1,12 @@
 # ROADMAP Immaginia — audit integrale e piano di crescita (v18)
 
+> **Barcode artistico — 3 agosto 2026.** Richiesta di Marco, consegnata: dentro
+> «Codice a barre» c'è il selettore **Standard / Artistico**, ventinove sagome
+> originali in sei categorie, e il **caricamento di un logo** SVG o PNG che
+> diventa la sagoma delle barre. La geometria del codice non si tocca — x,
+> larghezza, spazi, quiet zone e checksum restano quelli del generatore — e la
+> fascia inferiore resta sempre regolare. **51 prove unitarie e 25 in browser.**
+>
 > **Quattro voci della coda chiuse — 2 agosto 2026.** Dopo l'audit, Marco:
 > «procedi fino al completamento con i punti da 1 a 5». Consegnati: gli avvisi
 > SEO che **fermano** la consegna sulle pagine scritte a mano, i **diagrammi di
@@ -306,6 +313,73 @@ contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
 
 ---
+
+## ✅ 3 AGOSTO — il barcode artistico: la sagoma decide quali barre si vedono
+
+Richiesta di Marco, con capitolato lungo. Consegnata.
+
+### ⚠️ La decisione che regge tutto: niente `clipPath`
+
+La strada ovvia era una maschera sopra le barre, e qui non funziona: l'inserimento
+passa da `editor.addSvg` → `fabric.loadSVGFromString`, e **Fabric 5.3 non riporta
+le maschere SVG**. Il barcode sarebbe arrivato sul foglio senza sagoma — bello in
+anteprima, sbagliato nel progetto.
+
+E c'è un motivo più profondo: **la risoluzione orizzontale di qualunque sagoma su
+un barcode è il numero di barre**, per costruzione, perché spezzarne una
+cambierebbe la geometria. Campionare una colonna per barra non è
+un'approssimazione: è il massimo esprimibile.
+
+Si calcola l'intersezione e si emettono **rettangoli**. Tre conseguenze: l'SVG
+entra intatto in Fabric; **non esistono `id`**, quindi due barcode sulla stessa
+pagina non *possono* collidere — il problema è tolto, non gestito; e anche con un
+logo PNG l'esportazione non contiene raster.
+
+### ⚠️ Tre difetti veri, trovati da prove su dati reali
+
+Le unitarie fanno girare **JsBarcode vero** dentro jsdom. Costava di più, e ha
+trovato subito due cose che un generatore finto non avrebbe mai avuto: le barre
+stanno dentro un `<g transform="translate(m,m)">` — ignorarlo spostava **tutte**
+le barre del margine, in silenzio; e su EAN-13 il numero è **tre** `<text>`
+separati, quindi leggerne uno mostrava un codice con sotto la sola cifra «5».
+
+Il terzo l'ha trovato la prova in browser: la configurazione si caricava solo
+cambiando strumento, quindi selezionare un barcode col pannello già aperto non
+faceva niente. Adesso si ascoltano gli eventi di selezione, con le dipendenze su
+`[canvas, activeTool]` e non su `editor` — che si ricostruisce a ogni
+salvataggio.
+
+### La fascia protetta non è un ramo del codice
+
+Ogni barra riceve il tratto dalla zona protetta in giù come **prima riga del
+ciclo**, prima di guardare la sagoma. Non c'è nessun `if` in cui possa mancare, e
+il minimo del 40% non si scavalca.
+
+### Il tetto sul peso si è fermato per la seconda volta in due giorni
+
+Rosso a 426 762 B. Prima di alzare, la misura: i moduli nuovi **non sono nel
+pacchetto iniziale** — verificato spostandoli a caricamento differito e
+rimisurando, il numero non si è mosso di un byte. È di nuovo `en.ts`, +4 189 B
+per 101 chiavi. Il tetto sale a 428 000 con **1 238 B di margine**, e nel gate
+c'è scritto che **questo è l'ultimo scatto accettabile per questa causa**:
+spezzare il dizionario non è più una pista, è il prossimo lavoro.
+
+### Prove
+
+`tsc` pulito · lint 0 · **51 unitarie** (con JsBarcode vero su tutti e sei i
+formati) · **25 in browser**, fra cui: la modalità standard senza regressioni,
+che cambiando intensità le colonne restano identiche, che la configurazione
+sopravvive alla serializzazione, undo/redo, la modifica di un barcode già
+inserito, e che **lo script dentro un SVG caricato non viene eseguito**.
+
+### Quello che NON è coperto, e va detto
+
+L'esportazione con un logo **PNG** è scritta ma provata solo indirettamente (la
+prova in browser carica un SVG). Non ci sono **prove di decodifica** vera dei
+codici artistici: nessuno ha verificato con un lettore che si leggano — ed è la
+ragione per cui l'interfaccia dice di provare sempre sul supporto di stampa
+invece di promettere che funzionino. Il drag and drop del logo non c'è: si carica
+col pulsante.
 
 ## ✅ 2 AGOSTO — quattro voci della coda: i diagrammi dal testo e tre hero
 
@@ -634,7 +708,7 @@ esistito è il resto.
 |---|---|---|
 | `GET /api/projects/templates` (elenco) | 401 | 401 |
 | `GET /api/projects/templates/:id` (**il disegno**) | **200 · 22.961 byte** | **401 · 12 byte** |
-| `POST /api/projects/from-template` (**la copia**) | 200 | **401** |
+| `POST /api/projects/from-template` (**la copia**) | **già 401** | 401 + controllo abbonamento |
 
 ### Due cose mancavano, e la seconda era la porta
 
@@ -644,10 +718,15 @@ nel repository l'unico `isPro: true` stava dentro l'`.omit()` che *vieta* di
 impostarlo dal salvataggio automatico. Un flag che nessuno può accendere vale
 sempre falso, e un badge appeso a un flag così è soltanto una scritta.
 
-**(2) Due porte, non una.** Chiudere solo la lettura non sarebbe servito:
-`from-template` non restituisce il disegno, lo **copia** in un progetto nuovo
-dell'utente. Una porta chiusa e una aperta sulla stessa stanza fanno una stanza
-aperta.
+**(2) ⚠️ CORREZIONE — la seconda porta NON era aperta.** La prima stesura di
+questa voce diceva che anche `from-template` rispondeva a chiunque. **Non
+l'avevo misurato**: sono andato a rileggerlo dopo, e `verifyAuth()` c'era già,
+confermato dal git. Il buco era **uno solo**, ed è quello sopra.
+Su `from-template` resta comunque necessario il controllo dell'**abbonamento**,
+che non c'era: senza, un abbonamento scaduto si sarebbe preso un modello
+riservato passando di lì. Ma «una porta chiusa e una aperta sulla stessa
+stanza» era una frase più bella del fatto, e una frase bella che dice una cosa
+falsa vale meno di niente.
 
 ### ⚠️ «Ha il Pro» aveva DUE definizioni, e non lo sapeva nessuno
 

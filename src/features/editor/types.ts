@@ -58,6 +58,11 @@ export const JSON_KEYS = [
   // il legame fra le due caselle si perderebbe e la linea tornerebbe un
   // disegno qualunque, che non segue più nulla.
   "connector",
+  // Barcode artistico (2/8): senza questa chiave, dopo un salvataggio il codice
+  // resterebbe un disegno qualunque — riaprendo il progetto non si potrebbe piu'
+  // modificare il valore, ne' il formato, ne' la sagoma. E' la differenza fra
+  // «un barcode» e «l'immagine di un barcode».
+  "barcodeConfig",
   // Cornici porta-immagine (#76)
   "isFrame",
   "frameId",
@@ -513,7 +518,7 @@ export interface Editor {
   // Elementi (#63) + vignetta (#66)
   addSvg: (
     svg: string,
-    options?: { width?: number; label?: string },
+    options?: { width?: number; label?: string; meta?: Record<string, unknown> },
   ) => void;
   addVignette: () => void;
   // Ridimensiona magico (#47)

@@ -24,12 +24,14 @@
 // Modulo puro. Chi disegna una silhouette la rasterizza altrove.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import type { TranslationKey } from "@/lib/i18n";
+
 import type { CategoriaSagoma, FamigliaSagoma } from "./tipi";
 
 export interface Sagoma {
   id: string;
-  /** Chiave i18n dell'etichetta. */
-  labelKey: string;
+  /** Chiave i18n dell'etichetta: tipizzata, così una chiave assente non compila. */
+  labelKey: TranslationKey;
   categoria: CategoriaSagoma;
   famiglia: FamigliaSagoma;
   /** Solo per `envelope`: x normalizzata 0..1 → altezza 0..1. */

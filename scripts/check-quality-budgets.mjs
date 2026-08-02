@@ -665,7 +665,23 @@ if (!existsSync(manifestPath)) {
     // di quello che c'era prima (2 148 su 420 000 e' quasi lo stesso). Non e'
     // un permesso a continuare: e' lo stesso guinzaglio, spostato di quanto e'
     // costata una cosa misurata.
-    check("JavaScript iniziale editor (raw)", rawBytes, 425_000, " B");
+    //
+    // ── 3/8 — SECONDA VOLTA IN DUE GIORNI, STESSA CAUSA ──
+    // Rosso a **426 762 B** col barcode artistico. Come il 2/8, prima di
+    // alzare: la misura. I moduli nuovi (motore del barcode, ventinove sagome,
+    // sanificatore SVG, rasterizzatore) **non sono nel pacchetto iniziale** —
+    // verificato spostandoli a caricamento differito e rimisurando: il numero
+    // non si è mosso di un byte. È di nuovo `src/lib/i18n/en.ts`, cresciuto di
+    // **4 189 B** per le 101 chiavi nuove.
+    //
+    // ⚠️ QUESTO SCATTO È L'ULTIMO ACCETTABILE PER QUESTA CAUSA. Il 2/8 la
+    // pista era scritta come «il guadagno vero»; oggi che lo stesso tetto si
+    // ferma per la seconda volta in ventiquattro ore, non è più una pista: è il
+    // prossimo lavoro. Il chunk del dizionario pesa **98 KB** all'apertura
+    // dell'editor e la gran parte sono stringhe di superfici che l'editor non
+    // mostra mai. Un terzo scatto senza aver fatto quel lavoro sarebbe
+    // esattamente «il permesso a continuare» che questo commento vieta.
+    check("JavaScript iniziale editor (raw)", rawBytes, 428_000, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
   }
 }
@@ -760,8 +776,11 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // per anni senza che nessuno la guardasse, e un tetto largo sarebbe un
       // permesso a continuare. Quando servirà spazio si guadagna spostando,
       // come il 29/7 con Fabric: è la stessa regola dell'altro tetto.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_690_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 510_000, " B");
+      // 3/8: +4 222 B per il barcode artistico (motore, sagome, pannello). Qui
+      // lo scatto è la funzione vera, non il dizionario — e resta stretto:
+      // 1 094 B di margine, meno di quanto ce n'era prima.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_693_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 511_000, " B");
     }
   }
 }

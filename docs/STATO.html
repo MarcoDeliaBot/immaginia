@@ -2,7 +2,8 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">  <title>Immaginia · Stato 2026.08.02-99 · i modelli per abbonati</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Immaginia · Stato 2026.08.02-99 · i modelli per abbonati</title>
   <style>
     :root{--bg:#f7f5fb;--card:#fff;--ink:#1a1533;--muted:#625d77;--line:#e7e1f0;--violet:#6d28d9;--green:#087a55;--green-bg:#e9f8f1;--amber:#9a5b00;--amber-bg:#fff4df;--red:#b4233f;--red-bg:#fff0f3}
     *{box-sizing:border-box}
@@ -33,9 +34,11 @@
 <body>
 <main>
   <header>
-    <p class="meta">ROADMAP 2026.08.02-99 · aggiornata 2 agosto 2026</p>    <h1>I modelli per abbonati: il cartello c&apos;era, la porta era aperta</h1>
+    <p class="meta">ROADMAP 2026.08.02-99 · aggiornata 2 agosto 2026</p>
+    <h1>I modelli per abbonati: il cartello c&apos;era, la porta era aperta</h1>
     <p class="lead">Marco: &#171;vorrei assegnare i modelli solo agli utenti pro &mdash; l&apos;avevo chiesto e mi avevi detto di averlo fatto&#187;. Aveva ragione: il <b>badge PRO</b> e il blocco nel pannello c&apos;erano dal 21/7. Mancavano le due cose che contano, e sono state <b>misurate con una chiamata</b>, non dedotte: <b>nessuno poteva accendere il flag</b> (le rotte admin scrivevano sempre <code>isPro: false</code>) e il disegno di un modello rispondeva <b>200 con 23 KB senza sessione</b>. Adesso 401, su tutte e due le porte.</p>
-  </header>  <h2>Ultima consegna &mdash; i modelli per abbonati</h2>
+  </header>
+  <h2>Ultima consegna &mdash; i modelli per abbonati</h2>
   <div class="grid">
     <article class="card warn"><span class="tag warn">99 &middot; MISURATO, NON DEDOTTO</span><h3>200 con 23 KB, senza sessione</h3><p>L&apos;elenco dei modelli chiedeva l&apos;accesso; il <b>disegno del singolo modello</b> no. Bastava l&apos;id. E la seconda porta era peggio: <code>from-template</code> non restituisce il disegno, lo <b>copia</b> in un progetto nuovo. Una porta chiusa e una aperta sulla stessa stanza fanno una stanza aperta.</p></article>
     <article class="card key"><span class="tag key">99 &middot; IL FLAG VALEVA SEMPRE FALSO</span><h3>Un badge appeso a un interruttore che non c&apos;era</h3><p>La rotta che pubblica un modello scriveva <code>isPro: false</code>, quella che lo toglie pure, e l&apos;unico <code>isPro: true</code> del repository stava dentro il <b>divieto</b> che ne impedisce la scrittura. Il badge c&apos;era, la colonna c&apos;era, l&apos;accensione no.</p></article>
@@ -654,7 +657,7 @@
     <article class="card ok"><h3>Browser reale</h3><p><code>npm run staging</code>: <b>13 suite su 13 verdi</b> &mdash; social, core, prodotto, accessibilit&agrave;, colori dell&apos;editor, pagine-strumento, cockpit, <b>grafici MCP</b>, smoke, azioni sulle schede, Brand Kit, analytics e <b>audit SEO</b>. Erano dodici fino alla rel. 85: <code>test:mcp-grafici</code> &egrave; entrata nel gruppo <code>editor</code> e il conteggio non era stato aggiornato.</p></article>
     <article class="card ok"><h3>SEO</h3><p>Audit su <b>37 URL</b> della sitemap: <b>37 titoli distinti</b>, <b>31</b> con JSON-LD, <b>37 con og:image</b>, <b>zero problemi</b>. L&apos;audit legge <code>sitemap.ts</code>: una pagina che non c&apos;&egrave; l&igrave; non viene mai controllata.<br><br><b>Zero problemi solo da oggi</b> (2/8). La corsa prima delle correzioni ne dava <b>uno</b>: <code>/immaginia-vs-canva</code>, descrizione di <b>197 caratteri</b> su un massimo di 160. &Egrave; un <i>avviso</i>, non un errore, quindi il gate restava verde e la pagina &egrave; uscita cos&igrave; &mdash; e oltre i 160 Google tronca proprio la coda col prezzo, l&apos;unica riga per cui si clicca su un confronto. Riscritta a <b>152</b>. E i JSON-LD erano scritti qui come <b>15</b> quando erano gi&agrave; 31.</p></article>
     <article class="card ok"><h3>Prestazioni</h3><p>Pacchetto iniziale dell&apos;editor: <b>417.852 B</b> raw su un tetto di 420.000, e <b>143.856 B</b> gzip su 150.000. Per aprire l&apos;editor: <b>1.682.697 B</b> raw su 1.690.000 e <b>506.848 B</b> gzip su 510.000. Il margine &egrave; sottile <b>per scelta</b> &mdash; &egrave; la ragione per cui una funzione nuova si collega invece di portarsi una libreria. <i>(Rimisurati il 2/8: dicevano 416.627 e 143.435.)</i></p></article>
-    <article class="card ok"><h3>Prove non dimenticate</h3><p><b>161</b> prove e2e, tutte citate in <code>package.json</code>: nessuna orfana, nessuna inventata, e ogni release ha il suo controllo.<br><br><b>Diceva 153, ed erano 158</b> (audit del 2/8). Lo scarto non &egrave; il punto: il numero lo <i>deriva</i> <code>check-e2e-orphans.mjs</code>, e stava scritto a mano cinque righe sotto la card che dice &#171;un numero che nessuno deriva non si scrive&#187;. Da oggi quel gate confronta la cifra scritta qui con quella che conta lui: se divergono, la consegna si ferma.</p></article>
+    <article class="card ok"><h3>Prove non dimenticate</h3><p><b>162</b> prove e2e, tutte citate in <code>package.json</code>: nessuna orfana, nessuna inventata, e ogni release ha il suo controllo.<br><br><b>Diceva 153, ed erano 158</b> (audit del 2/8). Lo scarto non &egrave; il punto: il numero lo <i>deriva</i> <code>check-e2e-orphans.mjs</code>, e stava scritto a mano cinque righe sotto la card che dice &#171;un numero che nessuno deriva non si scrive&#187;. Da oggi quel gate confronta la cifra scritta qui con quella che conta lui: se divergono, la consegna si ferma.</p></article>
     <article class="card"><h3>Produzione</h3><p>La revisione distribuita è esposta dinamicamente sulla roadmap pubblica; health, route locali e roadmap vengono controllati a ogni consegna.</p></article>
     <article class="card ok"><h3>Storage trasparente</h3><p>La diagnostica distingue variabili obbligatorie e facoltative e nomina quella mancante. Vale per qualsiasi endpoint S3: oggi R2, domani SeaweedFS sul VPS.</p></article>
   </div>

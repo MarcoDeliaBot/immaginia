@@ -10,6 +10,85 @@
 
 ---
 
+## 3 agosto 2026 — BARCODE ARTISTICO: la sagoma decide quali barre si vedono
+
+Marco: un capitolato lungo — modalita' artistica, sagome, logo caricato
+dall'utente, fascia protetta, persistenza, esportazione.
+
+### ⚠️ LA DECISIONE CHE REGGE TUTTO: niente clipPath
+
+La strada ovvia era una `<mask>` sopra le barre. Non funziona qui, e il motivo
+si scopre solo guardando dove va a finire l'SVG: `editor.addSvg` passa da
+`fabric.loadSVGFromString`, e **Fabric 5.3 non riporta le maschere**. Il barcode
+sarebbe arrivato sul foglio senza sagoma: bello in anteprima, sbagliato nel
+progetto.
+
+E c'e' un secondo motivo, piu' profondo: **la risoluzione orizzontale di
+qualunque sagoma su un barcode e' il numero di barre**, per costruzione —
+spezzare una barra cambierebbe la geometria, che e' il divieto principale.
+Quindi campionare una colonna per barra non e' un'approssimazione, e' il massimo
+esprimibile.
+
+Si calcola l'intersezione e si emettono **rettangoli**. Tre conseguenze:
+l'SVG entra intatto in Fabric; **non esistono `id`**, quindi due barcode sulla
+stessa pagina non POSSONO collidere (il problema e' tolto, non gestito); e anche
+con un logo PNG l'esportazione non contiene raster.
+
+### ⚠️ Tre difetti veri, e tutti trovati da prove su dati reali
+
+Le unitarie fanno girare **JsBarcode vero** dentro jsdom, non un finto. Costava
+di piu' e ha trovato subito due cose:
+1. JsBarcode mette le barre dentro un `<g transform="translate(m,m)">`: le loro
+   `x` sono RELATIVE. Ignorarlo spostava **tutte** le barre del margine — il
+   divieto principale violato in silenzio, senza nessun errore;
+2. su EAN-13 il numero non e' una scritta sola: sono tre `<text>` separati.
+   Leggerne uno mostrava un EAN-13 con sotto la sola cifra «5».
+
+Il terzo l'ha trovato la prova in browser: la configurazione si caricava
+**solo cambiando strumento**, quindi selezionare un barcode col pannello gia'
+aperto non faceva niente. Adesso si ascoltano gli eventi di selezione — con le
+dipendenze su `[canvas, activeTool]` e non su `editor`, che si ricostruisce a
+ogni salvataggio.
+
+### La fascia protetta non e' un ramo del codice
+
+Ogni barra riceve il tratto dalla zona protetta in giu' come **prima riga del
+ciclo**, prima ancora di guardare la sagoma. Non c'e' nessun `if` in cui possa
+mancare, e il minimo del 40% non si scavalca: `zonaProtettaValida` riporta
+dentro i limiti qualunque valore, anche zero.
+
+### Il logo non si sovrappone, e non si salva come object URL
+
+Un logo caricato diventa una **griglia di copertura**, e da li' decide quali
+porzioni superiori delle barre restano visibili. Nell'SVG non c'e' nessuna
+`<image>`, e la prova in browser lo verifica.
+
+Per la persistenza: gli SVG si salvano **sanificati**, i raster come **griglia
+gia' calcolata e ridotta** — qualche kilobyte invece di qualche megabyte. Il
+motivo sta in `db-egress-audit`: un'immagine dentro il progetto viaggia per
+intero a ogni apertura E a ogni salvataggio, ed e' il modo esatto in cui il 26/7
+e' finita la quota del database.
+
+### `use-editor.ts` era al tetto, e i metadata sono passati lo stesso
+
+Il file e' a 2245 righe su 2245. Per far arrivare `barcodeConfig` sull'oggetto
+serviva una riga: e' stata **scambiata**, non aggiunta — `Object.assign` fa il
+lavoro di due assegnazioni in una. Il tetto ha fatto quello per cui esiste:
+costringere a cercare la forma piu' compatta invece di alzare il numero.
+
+### Verificato
+
+`tsc` pulito, lint 0, budget rientrati (46/46 disabilitazioni, e un `as any`
+in meno), **51 prove unitarie** e **25 in browser**: fra queste, che lo script
+dentro un SVG caricato NON viene eseguito, che la modalita' standard non ha
+regressioni, e che cambiando intensita' le colonne restano identiche.
+
+⚠️ **Cosa resta**: l'esportazione con logo PNG e' scritta ma provata solo
+indirettamente (la prova in browser carica un SVG); non ci sono prove di
+decodifica vera dei codici artistici; il drag and drop del logo non c'e'.
+
+---
+
 ## 2 agosto 2026 — STUDIO VIDEO: l'animazione dei testi esce nel file
 
 Marco: «lo Studio Video non è più in pausa, procedi con quello». Erano quattro
