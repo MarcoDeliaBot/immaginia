@@ -27,6 +27,26 @@
 export const PREZZO_MESE = 7.9;
 export const PREZZO_ANNO = 79;
 
+/**
+ * Ultra: il terzo piano (deciso con Marco il 2/8, numeri della sessione del
+ * 31/7 — 100 GB e le canzoni con voce, 4,22 € di margine nel caso peggiore).
+ *
+ * L'annuale segue la stessa regola del Pro: dieci mesi pagati, due in regalo.
+ */
+export const PREZZO_ULTRA_MESE = 14.99;
+export const PREZZO_ULTRA_ANNO = 149;
+
+/**
+ * ⚠️ **Né Pro né Ultra sono aperti.** Le chiavi Stripe non sono nelle variabili
+ * di Vercel: oggi nessuno può pagare, quindi tutto il prodotto è gratuito.
+ *
+ * Questa costante NON è una decorazione: è ciò che impedisce alle pagine
+ * pubbliche di vendere un abbonamento che non si può comprare. Chi mostra un
+ * prezzo deve mostrare anche che è in arrivo — e quando i pagamenti si
+ * accendono si cambia **questa riga**, non sei pagine.
+ */
+export const PIANI_A_PAGAMENTO_ATTIVI = false;
+
 /** Il prezzo di lancio, e quanti posti ha. */
 export const PREZZO_PROMO = 5.9;
 export const POSTI_PROMO = 500;
@@ -87,10 +107,34 @@ export const COSA_C_E_NEL_PRO = [
   "Studio Video completo: sottotitoli automatici, velocità, musica",
 ] as const;
 
-/** Cosa resta gratis. Dirlo è la cosa che ci distingue davvero. */
+/** Cosa aggiunge l'Ultra sopra il Pro. Solo ciò che il Pro non ha. */
+export const COSA_C_E_NELL_ULTRA = [
+  "Tutto quello che c'è nel Pro, senza eccezioni",
+  "Canzoni con voce: 30 al mese, più 10 di bonus se finisci le prime",
+  "100 GB di spazio: circa centomila foto compresse",
+  "Le novità in prova per primo, prima che escano per tutti",
+] as const;
+
+/**
+ * Cosa resta gratis. Dirlo è la cosa che ci distingue davvero.
+ *
+ * ⚠️ Allungata il 2/8, e non per marketing: elencava quattro voci generiche
+ * («l'editor», «i font») mentre **taceva le tre funzioni per cui la gente
+ * compra Canva Pro** — togliere lo sfondo, ridimensionare, il Brand Kit — che
+ * da noi sono gratis. La pagina di confronto le rivendicava riga per riga e
+ * questa lista, due sezioni più sotto, sembrava smentirla.
+ *
+ * Ogni voce qui dentro corrisponde a una riga della tabella in
+ * `/immaginia-vs-canva`: se una delle due cambia, l'altra va guardata.
+ */
 export const COSA_RESTA_GRATIS = [
   "L'editor completo, senza limiti di progetti",
-  "Tutti i template e tutti i font",
-  "Esportazione in PNG e JPG",
-  "Il profilo pubblico e la galleria",
+  "Rimuovere lo sfondo dalle foto, quante volte vuoi",
+  "Ridimensionare un disegno in tutti i formati",
+  "Il Brand Kit: colori, font e logo sempre pronti",
+  "Generare immagini con l'AI, fino a 8 al minuto",
+  "Sottotitoli automatici ai video, con l'audio che non lascia il tuo computer",
+  "Il Controllo qualità, che ti avvisa prima che tu stampi male",
+  "Tutti i modelli e tutti i font, senza filigrana sull'esportazione",
+  "Il profilo pubblico e la galleria della community",
 ] as const;

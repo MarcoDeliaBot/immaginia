@@ -238,6 +238,88 @@ decisioni mie. Il resto lo scrivo io, spento.
 
 ---
 
+## 2 agosto 2026 — «Immaginia o Canva?»: la pagina che sembrava di un altro sito
+
+Senza numero di release: la 97 era già presa dall'OAuth, e questo lavoro non ha
+bisogno di un numero per esistere (stessa scelta del commit `b51a53b`).
+
+Marco, guardando la pagina: **«sembra una grafica fatta da un bambino… è troppo
+lontana dal mokup di Immaginia.com»**.
+
+### Il difetto non era il gusto, era l'appartenenza
+
+La pagina era un `h1`, un riquadro violetto e una `<table>` nuda, **in Tailwind
+grezzo** — mentre la home, `/modelli` e `/rimuovi-sfondo` vivono tutte su
+`immaginia-landing.css`. Non era brutta: **era un altro sito**. Riscritta col
+foglio condiviso non ho inventato un solo colore: `.hero-badge`, `.btn-magia`,
+`.card`, `.eyebrow`, `.close-cta`, `.pill` c'erano già tutti.
+
+⚠️ **`--container` è 1568px**, giusto per una vetrina e troppo largo per una
+pagina che si **legge**: qui il contenuto si stringe a 1180px. Un token si
+rispetta, non si subisce.
+
+Header e footer sono saliti da `modelli/_chrome.tsx` a
+`features/marketing/site-chrome.tsx`: stavano in una cartella che parla di
+modelli, e il confronto era la seconda pagina a chiederli. `_chrome.tsx` resta
+come ri-export, così i percorsi dei modelli non cambiano.
+
+### Il terzo piano esisteva solo nella chat
+
+Marco: «se non ricordo male c'è immaginia pro e immaginia ultra». Aveva ragione
+— sessione «Immaginia Grafica 3» del **31/7**: Ultra a **14,99 €/mese**, 100 GB,
+30 canzoni + 10 di bonus, 4,22 € di margine nel caso peggiore. Non era mai
+arrivato in pagina perché **il via finale non c'era mai stato**. L'annuale a
+**149 €** è dedotto dalla regola del Pro (dieci mesi pagati, due in regalo) e
+confermato da Marco il 2/8.
+
+⚠️ **Né Pro né Ultra si possono comprare**: le chiavi Stripe non sono su Vercel.
+Mostrare i prezzi come attivi sarebbe una promessa che il sito non mantiene al
+primo clic. La fonte è **`PIANI_A_PAGAMENTO_ATTIVI`** in `features/prezzi`: una
+riga, non sei pagine, il giorno che si accende.
+
+### I numeri gonfiati costano più di quanto rendono
+
+La pagina scriveva «Centinaia» di modelli. Ne abbiamo **decine** (22 in
+`templates-seed.json` + 11 predefiniti). Su una pagina il cui unico argomento è
+l'onestà, un numero verificabile in un clic non fa perdere una riga: fa perdere
+**anche quelle vere**. Ora dice «Decine, e ne nascono ogni giorno» — la leva è
+il **ritmo**, non la quantità, che contro 600.000 modelli perdiamo comunque.
+
+Per lo stesso motivo la frase «ne vinciamo sei, ne perdiamo due» **si calcola
+dai dati** invece di essere scritta a mano: una riga aggiunta alla tabella
+l'avrebbe smentita senza far diventare rosso niente.
+
+### `COSA_RESTA_GRATIS` smentiva la tabella due sezioni più sotto
+
+Elencava quattro voci generiche («l'editor», «i font») e **taceva le tre
+funzioni per cui la gente compra Canva Pro** — sfondo, ridimensiona, Brand Kit —
+che da noi sono gratis e che la tabella rivendicava riga per riga. Portata a
+nove voci, ognuna corrispondente a una riga del confronto. Vale anche per
+`/prezzi`, che legge la stessa costante.
+
+### Due incoerenze trovate e lasciate a Marco
+
+- **Nel menu Scarica non c'è nessun paywall**: PDF, PDF da stampa, PPTX e WebP
+  sono liberi. Ma la scheda Pro di `/prezzi` vende «Esportazione senza filigrana,
+  in PNG, JPG, PDF, SVG e video» — promette a pagamento roba già gratis.
+- **Il «limite giornaliero» dell'AI non esiste nel codice**: l'unico limite vero
+  è *8 immagini al minuto* (`IMAGE_LIMITS`), e la pagina scrive quello.
+  `COSA_C_E_NEL_PRO` promette «senza limite giornaliero» su un tetto mai
+  costruito.
+
+### Verificato su cosa
+
+⚠️ Durante il lavoro l'altra sessione ha committato **due volte** (release 96,
+97) toccando anche `check-roadmap-consistency.mjs`. Le verifiche fatte sugli
+alberi precedenti sono state **buttate e rifatte**: un verde vale per l'albero su
+cui è girato, non per il commit che uscirà. Ultima corsa su un **worktree
+isolato** (mai la 3000 né `.next` del repo, perché il loro `npm run staging` era
+in corso): `tsc` 0 · eslint 0 · unitari 12/12 · gate coerenza 449/449 · budget
+qualità passati · `smoke-prezzi-invito.mjs` verde (14 righe) · 21 controlli in
+browser su desktop e telefono, tabella che diventa schede sotto i 900px compresa.
+
+---
+
 ## 2 agosto 2026 — RELEASE 2026.08.02-97: il server MCP si collega a ChatGPT
 
 Marco: «rendere il server MCP remoto di Immaginia collegabile come app
