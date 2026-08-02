@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-96). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-97). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -237,6 +237,95 @@ clic costa soldi veri; e nessuna anteprima che poi esce diversa.
 decisioni mie. Il resto lo scrivo io, spento.
 
 ---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-97: il server MCP si collega a ChatGPT
+
+Marco: «rendere il server MCP remoto di Immaginia collegabile come app
+personalizzata di ChatGPT mediante OAuth 2.1».
+
+### Il motivo non era la comodita'
+
+La schermata «Crea app» di ChatGPT non ha un posto dove incollare un PAT:
+offre OAuth, «nessuna autenticazione» o mista. Quindi `https://www.immaginia.com/mcp`
+non era scomodo da collegare — era **incollegabile**. Il PAT resta intatto per
+il server locale, per Claude e per Cursor; accanto nasce un secondo modo di
+presentarsi.
+
+Endpoint: `/.well-known/oauth-protected-resource/mcp` (e anche senza coda) ·
+`/.well-known/oauth-authorization-server` · `POST /api/oauth/register` ·
+`GET /oauth/authorize` + `POST /api/oauth/consenso` · `POST /api/oauth/token` ·
+`POST /api/oauth/revoke`.
+
+### ⚠️ Le rotte sono state MISURATE, non dedotte
+
+In App Router una cartella che inizia con «.» poteva benissimo essere ignorata
+dal router, e i documenti di scoperta avrebbero risposto **404 senza che niente
+lo segnalasse** — con il PAT che continuava a funzionare, quindi con nessun
+sintomo. Letto alla fonte (`next/dist/build/entries.js`: filtra solo i segmenti
+che iniziano con `_`) e poi verificato nel manifesto della build: le cinque
+rotte ci sono.
+
+### ⚠️ Due specifiche che si contraddicono, e non era una scelta
+
+MCP 2026-07-28 dice **SHOULD NOT** mettere `offline_access` fra gli
+`scopes_supported` della risorsa protetta. La documentazione OpenAI dice che
+senza `offline_access` negli `scopes_supported` ChatGPT «may lose access after
+the original authorization expires».
+
+Nel primo giro i due documenti condividevano una sola costante, quindi sembrava
+una scelta fra chi violare. **Non lo era**: sono due documenti diversi che
+parlano di due cose diverse. Adesso la risorsa protetta non ce l'ha e
+l'authorization server si', e una prova pretende che i due elenchi restino
+diversi esattamente per quello.
+
+E `offline_access` sta FUORI dagli ambiti concedibili: si puo' chiedere, non
+apre niente. Se finisse nell'elenco sbagliato diventerebbe un permesso
+sull'API con un nome che non somiglia a un permesso — invisibile a chi rilegge
+fra sei mesi.
+
+### Perche' la registrazione dinamica non e' un vezzo
+
+La redirect di ChatGPT e' `https://chatgpt.com/connector/oauth/{callback_id}`,
+generata per app e leggibile solo dopo averla creata. Scriverla a mano sarebbe
+stato un controllo severo che non protegge niente. Registrata dal client, si
+confronta **carattere per carattere**: niente prefissi, niente normalizzazioni,
+nemmeno una barra finale in piu'.
+
+### Due errori miei, trovati e corretti
+
+1. **Un commento prometteva un custode che non esisteva**: «il gate
+   `check-oauth-ambiti` verifica che resti vero», scritto accanto a un
+   `as unknown as`. Il gate non c'era. Adesso il custode e'
+   `tests/oauth-ambiti.test.ts`, che importa i due elenchi VERI — vista
+   diventare rossa aggiungendo un ambito finto.
+2. **Un gestore `OPTIONS` che era codice morto**: `route.ts` non esporta
+   `OPTIONS`, quindi a Hono non arriva mai. Sembrava una garanzia. Tolto, con
+   la conseguenza scritta: il preflight del browser non e' servito.
+
+### Le prove: 79 nuove, e quello che NON coprono
+
+Tre delle nove categorie chieste non si eseguono senza database (registrazione
+riuscita, emissione, revoca). Per non fingere copertura, le **regole** stanno
+in funzioni pure (`src/lib/oauth/decisioni.ts`) e si eseguono tutte: codice
+riusato, scaduto al millisecondo esatto, di un altro client, redirect diversa
+di una sola barra, PKCE `plain` che combacerebbe, refresh gia' ruotato, un
+refresh speso come access token. E si asserisce il **motivo**, non solo il
+rifiuto — un test che pretende «rifiutato» passa anche quando la funzione
+rifiuta per la ragione sbagliata.
+
+### ⚠️ Cosa resta, e potrebbe bastare a far fallire tutto
+
+La UI di collegamento di ChatGPT vuole **due meta'**: i metadati (fatti) e
+errori dei tool che portino `_meta["mcp/www_authenticate"]`, con i tool che
+dichiarano `securitySchemes`. La seconda riguarda il bridge, non il server di
+autorizzazione. Senza, non fallisce niente: semplicemente il pulsante non
+compare.
+
+### Nota di cantiere
+
+Codice e documenti sono in **due commit** (`6839a1b` e questo): mentre
+lavoravo, un'altra sessione teneva aperti tutti e sette i file del rituale di
+release per la 96. Marco: «committa il codice adesso, la voce datata dopo».
 
 ## 2 agosto 2026 — RELEASE 2026.08.02-96: il pannello diventa un indice
 
