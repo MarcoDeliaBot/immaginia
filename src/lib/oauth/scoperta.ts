@@ -141,10 +141,30 @@ export const sfidaAutenticazione = (
     // meglio perderle che consegnare un header che nessuno riesce a leggere.
     parti.push(`error_description="${errore.descrizione.replace(/"/g, "'")}"`);
   }
-  parti.push(`scope="${ambitiRichiesti.join(" ")}"`);
+  // ⚠️ SI ANNUNCIANO SOLO GLI AMBITI CHE QUESTO SERVER SA CONCEDERE.
+  //
+  // Difetto trovato il 2/8 lavorando al bridge, e introdotto la mattina stessa:
+  // il 403 di una rotta che vuole `tickets:read` annunciava `scope="tickets:read"`.
+  // Un client conforme fa esattamente quello che gli si dice — rifà il giro
+  // chiedendo quell'ambito — e il nostro authorize risponde `invalid_scope`,
+  // perché via OAuth quell'ambito non si concede. Cioè: l'header mandava il
+  // client in un vicolo cieco, con la voce di chi sa la strada.
+  //
+  // Filtrare non è nascondere: se non resta niente da annunciare, il parametro
+  // sparisce e resta la descrizione, che dice come si fa davvero (un token
+  // personale). Un invito a riprovare una cosa impossibile è peggio del
+  // silenzio.
+  const annunciabili = ambitiRichiesti.filter((a) =>
+    (AMBITI_OAUTH as readonly string[]).includes(a),
+  );
+  if (annunciabili.length) parti.push(`scope="${annunciabili.join(" ")}"`);
   parti.push(`resource_metadata="${indirizziOauth().metadatiRisorsa}"`);
   return parti.join(", ");
 };
+
+/** Se `true`, un giro di OAuth può ottenere questo ambito. */
+export const concedibileViaOauth = (ambito: string): boolean =>
+  (AMBITI_OAUTH as readonly string[]).includes(ambito);
 
 /** Le intestazioni comuni: pubblici, cacheabili per poco, leggibili da browser. */
 export const intestazioniScoperta = (): Record<string, string> => ({

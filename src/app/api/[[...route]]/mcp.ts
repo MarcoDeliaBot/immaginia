@@ -40,7 +40,7 @@ import { risolviIcona } from "@/features/mcp/icone-mcp";
 import { summarizeProjectDocument } from "@/lib/project-command-summary";
 import { rowsOf } from "@/lib/server/sql-rows";
 import { creaProposta } from "@/lib/server/proposte";
-import { sfidaAutenticazione } from "@/lib/oauth/scoperta";
+import { concedibileViaOauth, sfidaAutenticazione } from "@/lib/oauth/scoperta";
 
 /**
  * La frase che accompagna ogni proposta. Sta scritta in una costante e non
@@ -85,9 +85,17 @@ const bearerError = async (
       sfidaAutenticazione([scope], {
         codice: auth.error,
         descrizione:
-          auth.error === "insufficient_scope"
-            ? `serve l'ambito ${scope}`
-            : "token assente, scaduto o revocato",
+          auth.error !== "insufficient_scope"
+            ? "token assente, scaduto o revocato"
+            : concedibileViaOauth(scope)
+              ? `serve l'ambito ${scope}`
+              : // ⚠️ QUESTO STRUMENTO NON SI SBLOCCA RIAUTORIZZANDO, MAI.
+                // `tickets:*`, `users:*`, `moderation:propose` e
+                // `commands:write` non sono concedibili via OAuth. Dire
+                // «serve l'ambito X» manderebbe il client a richiederlo, e a
+                // sbattere contro `invalid_scope`. Qui si dice l'unica cosa
+                // che risolve davvero.
+                `l'ambito ${scope} non si ottiene via OAuth: serve un token personale (Account → accesso MCP)`,
       }),
     );
   } else {

@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-97). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-98). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -319,6 +319,98 @@ qualità passati · `smoke-prezzi-invito.mjs` verde (14 righe) · 21 controlli i
 browser su desktop e telefono, tabella che diventa schede sotto i 900px compresa.
 
 ---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-98: il pulsante «collega», la seconda meta'
+
+Marco: «fai la parte del bridge, securitySchemes e _meta».
+
+La release 97 aveva consegnato l'authorization server e lasciato scritto un
+rischio: *«la UI di collegamento di ChatGPT vuole DUE meta'; senza, non
+fallisce niente — semplicemente il pulsante non compare»*. Questa e' l'altra
+meta'.
+
+### ⚠️ TRE COSE CHE LA DOCUMENTAZIONE NON DICE, E CHE CAMBIANO L'IMPIANTO
+
+**1. `securitySchemes` non e' nella specifica MCP.** Verificato sugli schemi
+ufficiali di TUTTE le revisioni (draft, 2026-07-28, 2025-11-25, 2025-06-18):
+zero occorrenze. Esiste come proposta SEP-1488, non recepita. E'
+un'**estensione proprietaria di ChatGPT**. Sta scritto nel codice perche' fra
+sei mesi qualcuno la cerchera' nella specifica e non la trovera'.
+
+**2. E va in `_meta`, non accanto a `description`.** La documentazione OpenAI la
+mostra come campo di primo livello del tool, e il loro server di riferimento la
+emette in tutti e due i posti — ma quello e' Python, dove Pydantic e'
+configurato con `extra="allow"`. Il nostro SDK e' TypeScript e costruisce la
+risposta a `tools/list` con un elenco **CHIUSO** di campi (`server/mcp.js`:
+name, title, description, inputSchema, outputSchema, annotations, execution,
+_meta). Misurato leggendo il pacchetto: un campo di primo livello sconosciuto
+**sparisce in silenzio**. Copiare l'esempio della documentazione avrebbe
+prodotto codice che sembra fare qualcosa e non fa niente.
+
+**3. Gli apici singoli nell'esempio sono un artefatto.** Nel Markdown di OpenAI
+il valore di `mcp/www_authenticate` e' avvolto in apici singoli. Il loro server
+di riferimento non li produce, e un valore cosi' violerebbe la RFC 9110
+(`'Bearer` non e' un auth-scheme valido). Scritto senza.
+
+### LA TRAPPOLA VERA, che una dichiarazione onesta avrebbe fatto scattare
+
+Sette dei tredici strumenti chiedono ambiti che OAuth non concede — `tickets:*`,
+`users:*`, `moderation:propose`, `commands:write`. Dichiarare
+`{type:"oauth2", scopes:["tickets:read"]}` sarebbe **esatto** e romperebbe
+tutto: ChatGPT chiederebbe quell'ambito, il nostro authorize risponderebbe
+`invalid_scope`, e il giro morirebbe **prima** della pagina di consenso. Per una
+dichiarazione vera.
+
+Quindi si dichiara `oauth2` solo dove OAuth arriva davvero: **cinque**
+strumenti, quelli dei progetti. Gli altri sette non dichiarano niente — meglio
+nessun collegamento che un collegamento che non sblocca.
+
+### ⚠️ E LO STESSO DIFETTO CE L'AVEVO IO, DALLA MATTINA
+
+Il 403 di una rotta che vuole `tickets:read` annunciava `scope="tickets:read"`
+nel `WWW-Authenticate`. Un client conforme fa **esattamente quello che gli si
+dice**: rifa' il giro chiedendo quell'ambito, e sbatte contro `invalid_scope`.
+Cioe' l'header mandava il client in un vicolo cieco, con la voce di chi sa la
+strada. Adesso si annunciano solo gli ambiti concedibili; se non ne resta
+nessuno il parametro sparisce e la descrizione dice come si fa davvero (un token
+personale). Trovato scrivendo il bridge, non rileggendo il codice.
+
+### L'HEADER SI INOLTRA, NON SI RISCRIVE
+
+`createApiRequest` lanciava un `Error` con dentro una frase, buttando via lo
+stato HTTP e il `WWW-Authenticate` che il server aveva appena mandato. Adesso
+c'e' `ErroreApi` che li porta, e `safeTool` mette la sfida in
+`_meta["mcp/www_authenticate"]` — **quella del server**, tale e quale. Una
+seconda copia costruita nel ponte divergerebbe al primo cambiamento, e la copia
+sbagliata sarebbe proprio l'unica che il client legge.
+
+E si mette **solo** su 401 e 403: un 429 o un 500 non si risolvono
+riautorizzando, e far comparire «collega» per un guasto temporaneo fa rifare il
+consenso a vuoto.
+
+### LE REGISTRAZIONI PASSANO DA UN AIUTANTE, E IL GATE L'HA PRESO
+
+I tredici tool non chiamano piu' `server.registerTool` direttamente: passano da
+`registra(...)`, che attacca il `_meta` da solo. Se ognuno se lo scrivesse
+addosso, il quattordicesimo nascerebbe senza — e non lo direbbe nessuno.
+
+`check-roadmap-consistency` deriva l'elenco degli strumenti proprio da quelle
+chiamate: ha trovato **zero** tool e ha concluso che `docs/MCP.md` ne prometteva
+tredici inesistenti. Aveva ragione a diventare rosso — guardava nel posto giusto
+con gli occhi vecchi. Adesso riconosce entrambe le forme.
+
+### VERIFICATO
+
+16 prove nuove in `tests/mcp-securityschemes.test.ts`, **contro-prove eseguite**:
+togliendo il filtro sugli ambiti diventano rosse 3 prove, spegnendo il `_meta`
+ne diventano rosse 2, e al ripristino tornano 16/16.
+
+La catena intera e' misurata sulla rotta vera: `tools/list` chiamato su
+`src/app/mcp/route.ts` restituisce 13 strumenti, cinque con
+`{"type":"oauth2","scopes":[...]}` dentro `_meta`, sette senza, uno `noauth`.
+Non e' un'affermazione sul codice: e' quello che esce dal filo.
+
+tsc pulito, lint 0, coerenza roadmap 449/449, unitarie verdi, MCP 33/33.
 
 ## 2 agosto 2026 — RELEASE 2026.08.02-97: il server MCP si collega a ChatGPT
 

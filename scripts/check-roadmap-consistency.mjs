@@ -2773,13 +2773,14 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; il server MCP si collega a ChatGPT") &&
-    stato.includes("Consegna precedente &mdash; il pannello diventa un indice") &&
+  stato.includes("Ultima consegna &mdash; il pulsante collega, la seconda met&agrave;") &&
+    stato.includes("Consegna precedente &mdash; il server MCP si collega a ChatGPT") &&
+    stato.includes("Consegna 96 &mdash; il pannello diventa un indice") &&
     stato.includes("Consegna 95 &mdash; il voto sulla roadmap") &&
     stato.includes("Consegna 94 &mdash; i warning del build sono dichiarati") &&
     stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 97 in cima, e sotto la 96, la 95, la 94, la 93 e la 85",
+  "docs/STATO.html ha le schede della release 98 in cima, e sotto la 97, la 96, la 95, la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
@@ -3197,12 +3198,22 @@ check(
 // fa cancellare dalla coda un lavoro che nessuno ha fatto — lo stesso danno
 // della spunta sbagliata sul Brand Kit, gia' pagato.
 //
-// Qui l'elenco si DERIVA dai `registerTool` del bridge: aggiungere uno
+// Qui l'elenco si DERIVA dalle registrazioni del bridge: aggiungere uno
 // strumento senza nominarlo nella pagina rende questo controllo rosso.
+//
+// ⚠️ DUE FORME, PERCHE' IL BRIDGE E' CAMBIATO E IL GATE L'HA PRESO (2/8).
+// Dal 2/8 i tool si registrano da un aiutante — `registra(server, "nome", …)` —
+// che attacca da solo il `_meta` con i `securitySchemes`: se ognuno se lo
+// scrivesse addosso, il quattordicesimo nascerebbe senza e non lo direbbe
+// nessuno. Questo controllo cercava solo `server.registerTool(` e di colpo ha
+// trovato ZERO strumenti, concludendo che `docs/MCP.md` ne prometteva tredici
+// inesistenti. Aveva ragione a diventare rosso: guardava nel posto giusto con
+// gli occhi vecchi. Adesso riconosce entrambe le forme — e continuera' a
+// vedere zero, giustamente, se un domani cambiasse di nuovo.
 const bridgeMcp = read("scripts/immaginia-mcp.mjs");
 const docMcp = read("docs/MCP.md");
 const strumentiRegistrati = [
-  ...bridgeMcp.matchAll(/server\.registerTool\(\s*"([a-z_]+)"/g),
+  ...bridgeMcp.matchAll(/(?:server\.registerTool|registra)\(\s*(?:server,\s*)?"([a-z_]+)"/g),
 ].map((m) => m[1]);
 check(
   strumentiRegistrati.length >= 13,

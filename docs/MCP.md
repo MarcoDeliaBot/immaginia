@@ -263,11 +263,35 @@ i tool dei ticket, degli utenti e della moderazione, e via OAuth non si aprono.
   `client_id_metadata_document_supported`: annunciarlo manderebbe ChatGPT su una
   strada che qui finisce contro un muro, e il ripiego sulla registrazione
   dinamica non scatterebbe.
-- **La UI di collegamento di ChatGPT vuole due metà.** Oltre ai metadati, la
-  documentazione OpenAI chiede che gli errori dei tool portino
-  `_meta["mcp/www_authenticate"]` e che i tool dichiarino `securitySchemes`.
-  Quella metà **non è ancora fatta**: riguarda i tool nel bridge, non il server
-  di autorizzazione.
+### La seconda metà: perché il pulsante compaia
+
+La documentazione OpenAI chiede **due metà**, e senza entrambe la schermata di
+collegamento non appare — senza nessun errore, il che la rende difficilissima da
+diagnosticare. La prima sono i metadati di scoperta. La seconda, fatta il 2/8:
+
+- ogni strumento dichiara `securitySchemes` dentro il proprio `_meta`;
+- un errore 401 o 403 di un tool porta `_meta["mcp/www_authenticate"]` con la
+  sfida **inoltrata dal server**, non riscritta nel bridge.
+
+⚠️ **`securitySchemes` non è nella specifica MCP.** Verificato sugli schemi
+ufficiali di tutte le revisioni: zero occorrenze. Esiste come proposta SEP-1488,
+non recepita. È un'estensione proprietaria di ChatGPT — chi la cercherà nella
+specifica fra sei mesi non la troverà.
+
+⚠️ **E va in `_meta`, non accanto a `description`.** La documentazione OpenAI la
+mostra come campo di primo livello, e il loro server di riferimento la emette in
+entrambi i posti — ma quello è Python, dove Pydantic accetta i campi extra.
+L'SDK TypeScript costruisce `tools/list` con un elenco **chiuso** di campi: un
+campo di primo livello sconosciuto sparisce in silenzio. Misurato leggendo il
+pacchetto, e poi misurato di nuovo sulla rotta vera.
+
+**Cinque strumenti si dichiarano OAuth**, quelli che lavorano sui progetti. Gli
+altri sette chiedono ambiti che OAuth non concede e **non dichiarano niente**:
+annunciare `{"type":"oauth2","scopes":["tickets:read"]}` sarebbe onesto e
+romperebbe tutto — ChatGPT chiederebbe quell'ambito e il nostro authorize
+risponderebbe `invalid_scope`, uccidendo il giro prima della pagina di consenso.
+Per la stessa ragione il 403 di quegli strumenti **non annuncia** l'ambito
+mancante: dice che serve un token personale.
 
 ## Sicurezza e privacy
 

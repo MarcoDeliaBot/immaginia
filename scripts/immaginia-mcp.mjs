@@ -44,6 +44,36 @@ const readConfiguration = () => {
   return { token, baseUrl: url.toString().replace(/\/$/, "") };
 };
 
+/**
+ * ⚠️ UN ERRORE CHE NON PERDE LA RISPOSTA (2/8).
+ *
+ * Prima qui si lanciava un `Error` con dentro una stringa, e con quella si
+ * buttavano via due cose che il server aveva appena detto: lo **stato HTTP** e
+ * l'header **`WWW-Authenticate`**. Sembrava innocuo — il messaggio conteneva
+ * gia' il perche' — e invece era la ragione per cui ChatGPT non poteva
+ * mostrare il pulsante «collega»: per accorgersi che serve un'autorizzazione
+ * deve ricevere quell'header dentro il risultato del tool, e chi lo aveva in
+ * mano lo trasformava in prosa.
+ *
+ * L'header si **inoltra**, non si ricostruisce. Il server lo compone gia' con
+ * `sfidaAutenticazione` (src/lib/oauth/scoperta.ts): due costruzioni della
+ * stessa stringa divergono al primo cambiamento, e quella sbagliata sarebbe
+ * proprio questa — quella che il client legge.
+ */
+export class ErroreApi extends Error {
+  constructor(messaggio, { stato, sfida }) {
+    super(messaggio);
+    this.name = "ErroreApi";
+    this.stato = stato;
+    this.sfida = sfida ?? null;
+  }
+
+  /** 401 e 403 sono gli unici che una nuova autorizzazione puo' risolvere. */
+  get riguardaAutorizzazione() {
+    return this.stato === 401 || this.stato === 403;
+  }
+}
+
 const createApiRequest = ({ token, baseUrl }) => async (path, options = {}) => {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
@@ -81,7 +111,11 @@ const createApiRequest = ({ token, baseUrl }) => async (path, options = {}) => {
       const codice = typeof payload.error === "string" ? payload.error : `HTTP ${response.status}`;
       const causa = typeof payload.causa === "string" ? ` [${payload.causa}]` : "";
       const dettaglio = typeof payload.dettaglio === "string" ? ` — ${payload.dettaglio}` : "";
-      throw new Error(`Immaginia API error: ${codice}${causa}${dettaglio}`);
+      throw new ErroreApi(`Immaginia API error: ${codice}${causa}${dettaglio}`, {
+        stato: response.status,
+        // Tale e quale: e' la stringa che il client deve poter leggere.
+        sfida: response.headers.get("www-authenticate"),
+      });
     }
     return payload;
   } catch (error) {
@@ -99,21 +133,135 @@ const toolResult = (payload) => ({
   structuredContent: payload,
 });
 
-const safeTool = (handler) => async (...args) => {
+/**
+ * La chiave con cui il risultato di un tool trasporta la sfida di
+ * autenticazione. Sta in una costante perche' e' un nome che nessuno indovina
+ * e che, sbagliato, non rompe niente: il tool risponde «errore», e il pulsante
+ * di collegamento semplicemente non compare.
+ */
+export const CHIAVE_SFIDA = "mcp/www_authenticate";
+
+/**
+ * ⚠️ UN ERRORE DI AUTORIZZAZIONE DEVE ESSERE RICONOSCIBILE A MACCHINA (2/8).
+ *
+ * Prima ogni errore usciva uguale: `isError: true` e una frase. Per un essere
+ * umano bastava; per ChatGPT no. La documentazione OpenAI e' esplicita —
+ * perche' compaia la schermata di collegamento servono DUE meta': i metadati
+ * (che ci sono dal 2/8) **e** un risultato che porti
+ * `_meta["mcp/www_authenticate"]`. Senza la seconda, non fallisce niente:
+ * semplicemente il pulsante non appare, ed e' il modo peggiore di rompersi,
+ * perche' non lascia traccia da nessuna parte.
+ *
+ * L'header si INOLTRA dal server, non si riscrive: `sfidaAutenticazione` lo
+ * compone gia' con lo `scope` mancante e il `resource_metadata` giusto. Una
+ * seconda copia scritta qui divergerebbe al primo cambiamento — e la copia
+ * sbagliata sarebbe proprio questa, l'unica che il client legge.
+ */
+export const safeTool = (handler) => async (...args) => {
   try {
     return await handler(...args);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown Immaginia MCP error";
-    return {
+    const risultato = {
       isError: true,
       content: [{ type: "text", text: message }],
     };
+    if (error instanceof ErroreApi && error.riguardaAutorizzazione && error.sfida) {
+      // Un array, come nell'esempio della documentazione OpenAI: un server puo'
+      // proporre piu' di un modo di autenticarsi.
+      risultato._meta = { [CHIAVE_SFIDA]: [error.sfida] };
+    }
+    return risultato;
   }
 };
 
+// ═══════════════════════════════════════════════════════════════════════════
+// SECURITYSCHEMES: DIRE A CHATGPT QUALI STRUMENTI SI SBLOCCANO CON OAUTH (2/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ⚠️ NON E' NELLA SPECIFICA MCP. Verificato sugli schemi ufficiali di tutte le
+// revisioni (draft, 2026-07-28, 2025-11-25, 2025-06-18): zero occorrenze di
+// `securitySchemes`. Esiste come proposta SEP-1488, non recepita. E' quindi
+// un'**estensione proprietaria di ChatGPT** — sta scritto qui perche' fra sei
+// mesi qualcuno la cerchera' nella specifica e non la trovera'.
+//
+// ⚠️ E VA IN `_meta`, NON ACCANTO A `description`.
+// La documentazione OpenAI lo mostra come campo di primo livello del tool, e
+// il loro server di riferimento lo emette in tutti e due i posti — ma quello
+// e' Python, dove Pydantic e' configurato con `extra="allow"`. Questo SDK e'
+// TypeScript e costruisce la risposta a `tools/list` con un elenco CHIUSO di
+// campi (`server/mcp.js`: name, title, description, inputSchema, outputSchema,
+// annotations, execution, _meta). Misurato leggendo il pacchetto: un campo di
+// primo livello sconosciuto **sparisce in silenzio**. Scriverlo li' sarebbe
+// codice che sembra fare qualcosa e non fa niente.
+// La chiave dentro `_meta` e' `securitySchemes` **senza prefisso**, come nel
+// server di riferimento di OpenAI (le chiavi vicine hanno `openai/`, questa no).
+//
+// ⚠️ E QUI C'E' LA TRAPPOLA VERA.
+// Dichiarare `{type:"oauth2", scopes:["tickets:read"]}` sembra corretto — e'
+// davvero l'ambito che serve — e romperebbe tutto: ChatGPT chiederebbe
+// quell'ambito, e il nostro authorize risponde `invalid_scope`, perche' via
+// OAuth non si concede. Il giro morirebbe PRIMA della pagina di consenso, per
+// una dichiarazione onesta.
+// Quindi si dichiara `oauth2` solo dove OAuth puo' davvero arrivare. Per gli
+// altri sette strumenti non si dichiara niente: ChatGPT non offre un
+// collegamento che non li sbloccherebbe, e il 403 dice come si fa davvero.
+// Il custode e' `tests/mcp-securityschemes.test.ts`.
+
+/** Nessuna chiamata all'API: non serve nessun permesso. */
+const SENZA_AUTENTICAZIONE = [{ type: "noauth" }];
+
+const conOauth = (ambito) => [{ type: "oauth2", scopes: [ambito] }];
+
+/**
+ * L'ambito che ogni strumento chiede DAVVERO all'API. E' la stessa tabella che
+ * sta in `src/app/api/[[...route]]/mcp.ts` (i `bearerError(c, ...)`), scritta
+ * qui perche' il ponte e' un file a se': il test la confronta con l'elenco dei
+ * tool registrati e boccia sia un tool senza voce sia una voce senza tool.
+ */
+export const AMBITO_DEI_TOOL = {
+  immaginia_list_projects: "projects:read",
+  immaginia_create_project: "projects:write",
+  immaginia_create_complete_project: "projects:write",
+  immaginia_inspect_project: "projects:read",
+  immaginia_command_status: "projects:read",
+  immaginia_apply_commands: "commands:write",
+  immaginia_list_tickets: "tickets:read",
+  immaginia_read_ticket: "tickets:read",
+  immaginia_draft_ticket_reply: "tickets:draft",
+  immaginia_list_users: "users:read",
+  immaginia_propose_moderation: "moderation:propose",
+  immaginia_propose_user_change: "users:propose",
+  immaginia_command_reference: null,
+};
+
+/** Gli unici due che un giro di OAuth puo' concedere. */
+export const AMBITI_OAUTH_BRIDGE = ["projects:read", "projects:write"];
+
+/**
+ * Il `_meta` di un tool. Torna `undefined` quando non c'e' niente da
+ * dichiarare: un `_meta` vuoto e' rumore che finisce in ogni `tools/list`.
+ */
+export const metaDelTool = (nome) => {
+  const ambito = AMBITO_DEI_TOOL[nome];
+  if (ambito === null) return { securitySchemes: SENZA_AUTENTICAZIONE };
+  if (!AMBITI_OAUTH_BRIDGE.includes(ambito)) return undefined;
+  return { securitySchemes: conOauth(ambito) };
+};
+
+/**
+ * ⚠️ SI REGISTRA DA QUI, NON DA `server.registerTool` DIRETTAMENTE.
+ * Cosi' il `_meta` si attacca da solo a ogni strumento, derivato dal nome. Se
+ * ognuno dei tredici se lo scrivesse addosso, il quattordicesimo nascerebbe
+ * senza — e non lo direbbe nessuno, perche' un tool senza `securitySchemes`
+ * funziona: semplicemente ChatGPT non offre il collegamento.
+ */
+const registra = (server, nome, config, handler) =>
+  server.registerTool(nome, { ...config, _meta: metaDelTool(nome) }, handler);
+
 const registerTools = (server, apiRequest) => {
 
-server.registerTool(
+registra(server, 
   "immaginia_list_projects",
   {
     title: "List Immaginia projects",
@@ -130,7 +278,7 @@ server.registerTool(
 // Serve un token con l'ambito `projects:write`, che i token emessi PRIMA del
 // 31/7 non hanno: e' voluto, e la descrizione lo dice — altrimenti l'assistente
 // legge un 403 e non capisce che deve solo rifare il token.
-server.registerTool(
+registra(server, 
   "immaginia_create_project",
   {
     title: "Create an Immaginia project",
@@ -165,7 +313,7 @@ server.registerTool(
 // Lo schema qui e' volutamente descrittivo e non il JSON di Fabric: un campo
 // sbagliato in Fabric non da' errore, salva un foglio storto e si scopre
 // guardando. Qui invece cio' che non passa lo schema non arriva al documento.
-server.registerTool(
+registra(server, 
   "immaginia_create_complete_project",
   {
     title: "Create a complete Immaginia project in one call",
@@ -244,7 +392,7 @@ server.registerTool(
 // ── I TICKET: LEGGERE, E PREPARARE UNA BOZZA (31/7, voce 19) ────────────────
 // Marco ha scelto «prepara, io confermo». Non esiste uno strumento che manda
 // una risposta, e non e' una dimenticanza: non esiste nemmeno la rotta.
-server.registerTool(
+registra(server, 
   "immaginia_list_tickets",
   {
     title: "List open Immaginia support tickets",
@@ -256,7 +404,7 @@ server.registerTool(
   safeTool(async () => toolResult(await apiRequest("/tickets"))),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_read_ticket",
   {
     title: "Read one ticket conversation",
@@ -271,7 +419,7 @@ server.registerTool(
     toolResult(await apiRequest(`/tickets/${encodeURIComponent(ticketId)}`))),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_draft_ticket_reply",
   {
     title: "Draft a reply to a ticket (NOT sent)",
@@ -298,7 +446,7 @@ server.registerTool(
 // strumenti lo dicono (`propose`), e le descrizioni lo ripetono, perche' un
 // assistente che concludesse di aver limitato un account lo direbbe a chi lo
 // usa — e quella e' la bugia che fa il danno, non la riga nel database.
-server.registerTool(
+registra(server, 
   "immaginia_list_users",
   {
     title: "List Immaginia accounts (read-only)",
@@ -311,7 +459,7 @@ server.registerTool(
   safeTool(async () => toolResult(await apiRequest("/users"))),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_propose_moderation",
   {
     title: "Propose a moderation action (NOT applied)",
@@ -337,7 +485,7 @@ server.registerTool(
     )),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_propose_user_change",
   {
     title: "Propose a role change or a notice to a user (NOT applied)",
@@ -369,7 +517,7 @@ server.registerTool(
     )),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_inspect_project",
   {
     title: "Inspect an Immaginia project",
@@ -383,7 +531,7 @@ server.registerTool(
     toolResult(await apiRequest(`/projects/${encodeURIComponent(projectId)}`))),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_apply_commands",
   {
     title: "Apply atomic editor commands",
@@ -410,7 +558,7 @@ server.registerTool(
     )),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_command_status",
   {
     title: "Check command persistence",
@@ -424,7 +572,7 @@ server.registerTool(
     toolResult(await apiRequest(`/commands/${encodeURIComponent(commandId)}`))),
 );
 
-server.registerTool(
+registra(server, 
   "immaginia_command_reference",
   {
     title: "Immaginia editor command reference",

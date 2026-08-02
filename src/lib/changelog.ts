@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-98",
+    date: "2026-08-02",
+    title: "Il collegamento con ChatGPT si completa",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Collegando Immaginia a ChatGPT, adesso compare il pulsante per autorizzare: prima i permessi c'erano ma il pulsante no, e non c'era modo di accorgersene.",
+      },
+      {
+        kind: "corretto",
+        text: "Gli strumenti che il collegamento con ChatGPT non puo' sbloccare — assistenza, utenti, moderazione — smettono di far credere il contrario: dicono che serve una chiave personale, invece di far ripetere l'autorizzazione a vuoto.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-97",
     date: "2026-08-02",
     title: "Immaginia si collega a ChatGPT",
