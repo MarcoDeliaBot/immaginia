@@ -84,6 +84,17 @@ export const TemplatesSection = () => {
     let json: string | null = null;
     try {
       const res = await fetch(`/api/projects/templates/${template.id}`);
+      // 402 = «serve l'abbonamento». Dal 2/8 il controllo sta anche nel
+      // server, e questo ramo esiste perché il rifiuto ARRIVI ALL'UTENTE: la
+      // riga sopra apre il paywall quando il client sa già che il modello è
+      // riservato, ma se il client non lo sapesse — elenco vecchio in cache,
+      // modello diventato Pro un minuto fa — senza questo il clic non
+      // produrrebbe NIENTE. Un rifiuto silenzioso si legge come un guasto.
+      if (res.status === 402) {
+        setBusyId(null);
+        triggerPaywall();
+        return;
+      }
       if (res.ok) {
         const body = await res.json();
         if (typeof body?.data?.json === "string") json = body.data.json;

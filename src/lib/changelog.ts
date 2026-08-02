@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.02-99",
+    date: "2026-08-02",
+    title: "I modelli riservati agli abbonati",
+    changes: [
+      {
+        kind: "nuovo",
+        text: "Un modello puo' essere riservato a chi ha l'abbonamento: dal pannello si accende con un pulsante, e chi non paga non lo apre. I modelli predefiniti restano gratis per tutti.",
+      },
+      {
+        kind: "corretto",
+        text: "Il disegno di un modello si poteva scaricare senza aver fatto accesso: adesso serve l'accesso, sia per aprirlo sia per copiarlo in un progetto nuovo.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-98",
     date: "2026-08-02",
     title: "Il collegamento con ChatGPT si completa",

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.02-98";
+const ROADMAP_VERSION = "2026.08.02-99";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -435,7 +435,6 @@ const autonomous = [
   "Un’immagine di copertina agli articoli del blog: si vede in cima all’articolo, nell’indice e nell’anteprima quando lo condividi",
   "Home diverse per lingua, non solo tradotte: oggi le quattro home sono un file solo con una quindicina di frasi sostituite, e due sezioni restano in italiano anche in inglese",
   "Prezzi per mercato: il prezzo giusto per il paese in cui vivi, deciso dal server e non dal browser, con il prezzo mostrato e quello addebitato garantiti uguali",
-  "Modelli riservati agli abbonati: oggi il badge PRO e il blocco esistono nel pannello, ma nessuno può accendere il flag e il disegno si scarica lo stesso — il controllo va messo dentro l’API, perché un’etichetta su una porta aperta non protegge niente",
   "I testi di un PSD che restano testo: oggi i livelli arrivano separati, con nomi, ordine, trasparenza e fusioni, ma le scritte diventano immagini e non si possono più riscrivere. E per i file CAD la strada onesta è il DXF: il DWG è un formato chiuso e l’unico lettore libero ha una licenza che non possiamo usare",
   "Documentare come si aggiunge un elemento o un’icona all’editor: la macchina c’è già, la procedura non è scritta da nessuna parte",
   // Chiesta da Marco il 31/7, con lo screenshot.

@@ -96,6 +96,14 @@ export const TemplateSidebar = ({
     if (typeof tpl.json === "string" && tpl.json) return tpl.json;
     try {
       const res = await fetch(`/api/projects/templates/${tpl.id}`);
+      // 402 = «serve l'abbonamento» (controllo nel server dal 2/8). Senza
+      // questo ramo il clic non farebbe nulla e sembrerebbe un guasto: il
+      // `if (template.isPro && shouldBlock)` sopra copre solo il caso in cui
+      // il client SA già che è riservato.
+      if (res.status === 402) {
+        triggerPaywall();
+        return null;
+      }
       if (!res.ok) return null;
       const body = await res.json();
       return typeof body?.data?.json === "string" ? body.data.json : null;

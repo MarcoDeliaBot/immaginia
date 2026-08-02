@@ -2281,7 +2281,6 @@ const CODA_CANONICA = [
   { nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
   // 2/8, corretta: Marco intendeva i PROGETTI/MODELLI, non i prompt. E la
   // metà che manca non è il flag: è il controllo nella rotta.
-  { nome: "modelli per abbonati", stato: "Modelli riservati agli abbonati", pubblica: "odelli riservati agli abbonati" },
   { nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
   { nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
@@ -2334,6 +2333,7 @@ const CHIUSE = [
   { nome: "briciole di pane (rel. 92)", frase: "riciole di pane su tutte le pagine" },
   { nome: "pagina dei traguardi (rel. 93)", frase: "Pagina profilo dei traguardi" },
   { nome: "voto sulla roadmap (rel. 95)", frase: "Voto e moderazione della roadmap" },
+  { nome: "modelli per abbonati (2/8)", frase: "odelli riservati agli abbonati" },
   // ── 2/8, le quattro voci chiuse dopo l'audit ──────────────────────────────
   { nome: "diagrammi dal testo (2/8)", frase: "Diagrammi di flusso dal testo" },
   { nome: "hero: zone sicure (2/8)", frase: "zone sicure, punto focale" },
@@ -2830,14 +2830,15 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; il pulsante collega, la seconda met&agrave;") &&
-    stato.includes("Consegna precedente &mdash; il server MCP si collega a ChatGPT") &&
+  stato.includes("Ultima consegna &mdash; i modelli per abbonati") &&
+    stato.includes("Consegna precedente &mdash; il pulsante collega, la seconda met&agrave;") &&
+    stato.includes("Consegna 97 &mdash; il server MCP si collega a ChatGPT") &&
     stato.includes("Consegna 96 &mdash; il pannello diventa un indice") &&
     stato.includes("Consegna 95 &mdash; il voto sulla roadmap") &&
     stato.includes("Consegna 94 &mdash; i warning del build sono dichiarati") &&
     stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 98 in cima, e sotto la 97, la 96, la 95, la 94, la 93 e la 85",
+  "docs/STATO.html ha le schede della release 99 in cima, e sotto la 98, la 97, la 96, la 95, la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //

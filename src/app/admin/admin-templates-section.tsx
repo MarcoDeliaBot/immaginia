@@ -26,7 +26,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useCallback, useEffect, useState } from "react";
-import { LayoutTemplate, Pencil, RefreshCw, Save, Trash2, X } from "lucide-react";
+import { Crown, LayoutTemplate, Pencil, RefreshCw, Save, Trash2, X } from "lucide-react";
 
 import { AdminBlocco } from "./admin-blocco";
 import { adminHeaders, type TemplateRow, type UserLite } from "./admin-types";
@@ -82,6 +82,28 @@ export const AdminTemplatesSection = ({
       }
     },
     [adminKey],
+  );
+
+  // ── L'INTERRUTTORE «SOLO PRO» (2/8, richiesta di Marco) ──
+  // Ottimistico come la riassegnazione, e con lo stesso ripristino: premere e
+  // aspettare mezzo secondo un pallino, per una spunta, e' peggio che vedere
+  // il cambio subito e vederlo tornare indietro se il server dice no.
+  const togglePro = useCallback(
+    async (id: string, pro: boolean) => {
+      const prev = tpls;
+      setTpls((ts) => ts.map((t) => (t.id === id ? { ...t, isPro: pro } : t)));
+      try {
+        const r = await fetch(`/api/admin/manage-templates/${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: adminHeaders(adminKey, true),
+          body: JSON.stringify({ isPro: pro }),
+        });
+        if (!r.ok) throw new Error();
+      } catch {
+        setTpls(prev);
+      }
+    },
+    [adminKey, tpls],
   );
 
   const reassignTemplate = useCallback(
@@ -230,8 +252,35 @@ export const AdminTemplatesSection = ({
                   </select>
                 </label>
               )}
+              {/* `flex-wrap` e non `shrink-0` (2/8): il pulsante «Solo Pro»
+                  aggiunto oggi ha portato la riga dei comandi a 391px su uno
+                  schermo da 320, e la prova mobile l'ha presa subito. Quattro
+                  comandi in fila non ci stanno su un telefono stretto: vanno a
+                  capo, non fuori. */}
               {tplEditId !== t.id && (
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Dice cosa SUCCEDE, non cosa e': «Solo Pro» acceso significa
+                      che chi non paga non lo apre. Il colore da solo non basta —
+                      un pallino giallo lo capisci se sai gia' cosa vuol dire. */}
+                  <button
+                    type="button"
+                    data-testid="tpl-pro"
+                    data-pro={t.isPro ? "1" : "0"}
+                    onClick={() => void togglePro(t.id, !t.isPro)}
+                    title={
+                      t.isPro
+                        ? "Riservato agli abbonati: chi non paga non lo apre. Premi per aprirlo a tutti."
+                        : "Aperto a tutti. Premi per riservarlo agli abbonati."
+                    }
+                    className={
+                      t.isPro
+                        ? "inline-flex h-11 items-center gap-1.5 rounded-lg border border-amber-400 bg-amber-50 px-3.5 text-[14px] font-semibold text-amber-800 transition"
+                        : "inline-flex h-11 items-center gap-1.5 rounded-lg border bg-white px-3.5 text-[14px] font-medium text-slate-600 transition hover:border-amber-400"
+                    }
+                  >
+                    <Crown className="size-4" />
+                    {t.isPro ? "Solo Pro" : "Tutti"}
+                  </button>
                   <button
                     type="button"
                     data-testid="tpl-rename"

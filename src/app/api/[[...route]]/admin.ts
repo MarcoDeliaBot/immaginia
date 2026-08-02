@@ -902,17 +902,34 @@ const app = new Hono<{ Variables: AdminVariables }>()
       z.object({
         name: z.string().trim().min(1).max(200).optional(),
         userId: z.string().min(1).max(100).optional(),
+        // ⚠️ L'INTERRUTTORE CHE MANCAVA (2/8). Il flag `isPro` esisteva sulla
+        // colonna dal 21/7, e il badge PRO pure, ma NESSUNA rotta lo scriveva
+        // mai a `true`: le due qui sotto lo mettono esplicitamente a `false`
+        // quando pubblicano o tolgono un modello, e nel resto del repository
+        // l'unico `isPro: true` sta dentro l'`.omit()` che ne VIETA la
+        // scrittura dal salvataggio automatico. Un flag che nessuno può
+        // accendere vale sempre falso, e un badge appeso a un flag così è
+        // soltanto una scritta.
+        isPro: z.boolean().optional(),
       }),
     ),
     async (c) => {
       if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
       const { projectId } = c.req.valid("param");
-      const { name, userId } = c.req.valid("json");
-      if (!name && !userId) return c.json({ error: "nothing-to-update" }, 400);
+      const { name, userId, isPro } = c.req.valid("json");
+      if (!name && !userId && isPro === undefined) {
+        return c.json({ error: "nothing-to-update" }, 400);
+      }
       try {
         // riassegnare l'owner è azione forte → solo superuser/chiave
         if (userId && !(await allowSuper(c))) {
           return c.json({ error: "reassign-forbidden" }, 403);
+        }
+        // Riservare un modello agli abbonati è una decisione di LISTINO, non
+        // di catalogo: cambia cosa si compra. Sta allo stesso livello del
+        // riassegnare un proprietario, quindi chiede lo stesso permesso.
+        if (isPro !== undefined && !(await allowSuper(c))) {
+          return c.json({ error: "pro-forbidden" }, 403);
         }
         if (userId) {
           const u = await db
@@ -925,11 +942,21 @@ const app = new Hono<{ Variables: AdminVariables }>()
         const patch: Record<string, unknown> = { updatedAt: new Date() };
         if (name) patch.name = name;
         if (userId) patch.userId = userId;
+        // `!== undefined` e non `if (isPro)`: con la seconda forma SPEGNERE
+        // il Pro sarebbe impossibile, perché `false` è falsy e il campo non
+        // entrerebbe mai nella patch. Un interruttore che accende e non spegne
+        // è peggio di nessun interruttore.
+        if (isPro !== undefined) patch.isPro = isPro;
         const data = await db
           .update(projects)
           .set(patch)
           .where(and(eq(projects.id, projectId), eq(projects.isTemplate, true)))
-          .returning({ id: projects.id, name: projects.name, userId: projects.userId });
+          .returning({
+            id: projects.id,
+            name: projects.name,
+            userId: projects.userId,
+            isPro: projects.isPro,
+          });
         if (!data[0]) return c.json({ error: "not-found" }, 404);
         return c.json({ ok: true, data: data[0] });
       } catch (e) {

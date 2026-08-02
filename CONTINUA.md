@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-98). Questo file È la memoria
+> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-99). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -575,6 +575,59 @@ isolato** (mai la 3000 né `.next` del repo, perché il loro `npm run staging` e
 in corso): `tsc` 0 · eslint 0 · unitari 12/12 · gate coerenza 449/449 · budget
 qualità passati · `smoke-prezzi-invito.mjs` verde (14 righe) · 21 controlli in
 browser su desktop e telefono, tabella che diventa schede sotto i 900px compresa.
+
+---
+
+## 2 agosto 2026 — RELEASE 2026.08.02-99: i modelli per abbonati
+
+Marco: «vorrei assegnare i modelli solo agli utenti pro. […] LO avevo chiesto e
+se non ricordo avevi detto di averlo fatto». Aveva ragione — e anch'io, ma su
+meta' diverse. Il badge PRO e il blocco nel pannello c'erano dal 21/7. Il resto
+no.
+
+### ⚠️ Misurato con curl, non dedotto
+
+GET /api/projects/templates → 401 senza sessione (giusto).
+GET /api/projects/templates/:id → **200, 22.961 byte di disegno Fabric**.
+POST /api/projects/from-template → 200, copiava il modello.
+Dopo: 401, 401, 401.
+
+### Mancavano due cose, e la seconda era la porta
+
+1. **Nessuno poteva accendere il flag**: la rotta admin che pubblica un modello
+   scriveva `isPro: false` e quella che lo toglie pure; l'unico `isPro: true`
+   del repository stava dentro l'`.omit()` che ne VIETA la scrittura.
+2. **Due porte**: `from-template` non restituisce il disegno, lo COPIA. Una
+   porta chiusa e una aperta sulla stessa stanza fanno una stanza aperta.
+
+### ⚠️ «Ha il Pro» aveva DUE definizioni
+
+Il client passa da `/api/subscriptions/current`, che PRIMA del database applica
+beta aperta e allowlist; `haPro()` in `spazio.ts` non conosce nessuna delle
+due. Col secondo lettore, oggi: pannello che mostra il modello sbloccato e
+server che risponde «paga», senza un errore nei log. La regola sta ora in
+`lib/server/abbonamento.ts`, una volta.
+⚠️ La differenza con lo SPAZIO e' voluta: i gigabyte costano, un modello no.
+
+### ⚠️ Due trappole prese in faccia
+
+**`verifyAuth()` come middleware ha fatto rosse due suite che avevano la rotta
+MOCKATA** (`smoke-brand-template`, `test-cockpit`): intercettano
+`**/api/projects**`, quindi la mia risposta non la vedevano. Il difetto era il
+MONTAGGIO della catena, non la risposta. Bisecato — verdi senza il mio cambio,
+rosse con — e risolto usando `getAuthUser` DENTRO il gestore.
+
+**Il pulsante «Solo Pro» ha portato la riga a 391px su 320**, e l'ha preso
+`smoke-admin-mobile`, la prova scritta ieri, alla prima occasione utile.
+
+### ⚠️ Cosa non succede ancora
+
+Con la beta aperta tutti sono Pro: marcare un modello «Solo Pro» oggi non blocca
+nessuno. Comincia a mordere a beta chiusa — e la beta si chiude SOLO con la
+stringa esatta `false` (un `=0` la lascia aperta in silenzio: c'e' un test).
+
+Verificato: npm run check exit 0 · 5 unitarie con controprova · 4 sulla porta
+vera senza cookie · quattro suite del browser tornate verdi.
 
 ---
 

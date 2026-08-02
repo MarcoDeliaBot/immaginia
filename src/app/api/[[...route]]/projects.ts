@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { Hono } from "hono";
 import { eq, and, desc, asc, isNull, isNotNull, sql } from "drizzle-orm";
-import { verifyAuth } from "@hono/auth-js";
+import { getAuthUser, verifyAuth } from "@hono/auth-js";
 import { zValidator } from "@hono/zod-validator";
 
 import { db } from "@/db/drizzle";
 import { projects, projectsInsertSchema } from "@/db/schema";
 import { logActivity } from "@/lib/activity";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
+import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
@@ -231,16 +232,44 @@ const app = new Hono()
   // Il JSON di UN solo template, caricato su clic. È l'altra metà del taglio
   // egress: la lista qui sopra non tira più i disegni da Neon; il disegno
   // vero viene letto una sola volta, quando l'utente sceglie quel template.
+  // ⚠️ QUESTA ROTTA ERA APERTA (chiusa il 2/8, su richiesta di Marco «modelli
+  // per abbonati»). Misurata con una chiamata vera, non dedotta: senza alcuna
+  // sessione `GET /templates` rispondeva 401 — giusto — e questa rispondeva
+  // **200 con 23 KB di disegno Fabric**. Il badge PRO sulla scheda e il blocco
+  // nel pannello esistevano dal 21/7, ma erano un cartello su una porta aperta:
+  // bastava l'id per prendersi il modello, abbonato o no.
+  //
+  // Adesso serve la sessione. Non rompe niente di vivo, ed è verificato: i due
+  // soli chiamanti sono la Dashboard e il pannello Modelli dell'editor, tutti
+  // e due dietro il login, e i modelli PREDEFINITI non passano di qui perché
+  // portano il disegno con sé nel pacchetto del browser (`resolveJson` in
+  // `template-sidebar.tsx` usa `tpl.json` quando c'è). Per questo la demo
+  // senza account continua a funzionare.
   .get(
     "/templates/:id",
     zValidator("param", z.object({ id: z.string().min(1).max(100) })),
     async (c) => {
+      // ⚠️ `getAuthUser` e NON `verifyAuth()` come middleware. Provato: col
+      // middleware due suite del browser (`smoke-brand-template`,
+      // `test-cockpit`) diventano rosse pur avendo la rotta MOCKATA — quindi
+      // il difetto non era la risposta, era il montaggio. Qui la sessione si
+      // legge dentro il gestore e il rifiuto lo scriviamo noi: stesso 401,
+      // nessun effetto sul resto della catena.
+      let userId: string | undefined;
+      try {
+        userId = (await getAuthUser(c))?.token?.id as string | undefined;
+      } catch {
+        userId = undefined;
+      }
+      if (!userId) return c.json({ error: "Unauthorized" }, 401);
       const { id } = c.req.valid("param");
+      // I predefiniti restano gratis: sono la libreria di partenza, e il
+      // controllo va sul RECORD, non sulla rotta intera.
       const builtin = BUILTIN_TEMPLATES.find((t) => t.id === id);
       if (builtin) return c.json({ data: { json: builtin.json } });
       try {
         const rows = await db
-          .select({ json: projects.json })
+          .select({ json: projects.json, isPro: projects.isPro })
           .from(projects)
           .where(
             and(
@@ -251,6 +280,13 @@ const app = new Hono()
           )
           .limit(1);
         if (!rows[0]) return c.json({ error: "not-found" }, 404);
+        // 402 e non 403: «ti manca l'abbonamento» è una cosa diversa da «non
+        // sei autorizzato», e il client deve poter aprire il paywall invece
+        // di mostrare un errore. Il corpo lo dice a parole, perché uno stato
+        // numerico da solo non ha mai spiegato niente a nessuno.
+        if (rows[0].isPro === true && !(await puoUsareIlPro(userId))) {
+          return c.json({ error: "pro-required", modello: id }, 402);
+        }
         return c.json({ data: { json: rows[0].json } });
       } catch {
         // Neon irraggiungibile: errore pulito (mai 500 grezzo), il client
@@ -289,6 +325,7 @@ const app = new Hono()
             json: projects.json,
             width: projects.width,
             height: projects.height,
+            isPro: projects.isPro,
           })
           .from(projects)
           .where(
@@ -299,6 +336,16 @@ const app = new Hono()
             ),
           )
           .limit(1);
+        // ⚠️ LA SECONDA PORTA (2/8). Chiudere solo `GET /templates/:id` non
+        // sarebbe servito a niente: questa rotta non restituisce il disegno,
+        // lo COPIA in un progetto nuovo dell'utente — che poi lo apre come
+        // suo. Senza il controllo qui, un modello «riservato agli abbonati»
+        // si prendeva lo stesso, con un passaggio in più e nessun avviso.
+        // Una porta chiusa e una aperta sulla stessa stanza fanno una stanza
+        // aperta.
+        if (rows[0]?.isPro === true && !(await puoUsareIlPro(userId, auth.token?.email))) {
+          return c.json({ error: "pro-required", modello: templateId }, 402);
+        }
         if (rows[0]) src = rows[0];
       }
       if (!src) return c.json({ error: "template-not-found" }, 404);
