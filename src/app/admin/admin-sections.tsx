@@ -106,7 +106,7 @@ export const AdminUsersSection = ({
                             onChange={(e) =>
                               void changeRole(u.id, e.target.value as "user" | "admin")
                             }
-                            className="rounded-lg border px-2 py-1 text-[13px] outline-none focus:border-primary/50"
+                            className="rounded-lg border px-2 py-1 text-[16px] outline-none focus:border-primary/50"
                           >
                             <option value="user">user</option>
                             <option value="admin">admin</option>

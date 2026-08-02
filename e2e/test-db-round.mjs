@@ -3,6 +3,7 @@
 // (Neon è irraggiungibile dalla sandbox — i mock verificano il CONTRATTO).
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
+import { apriBlocco } from "./admin-blocchi.mjs";
 
 const ok = [];
 const ko = [];
@@ -57,10 +58,26 @@ console.log("— A) pannello /admin —");
   await page.waitForSelector('[data-testid="admin-stats"]', { timeout: 8000 });
   const statsTxt = await page.textContent('[data-testid="admin-stats"]');
   check(statsTxt.includes("7") && statsTxt.includes("42") && statsTxt.includes("31"), "contatori renderizzati (7 utenti, 42 progetti, 31 azioni)");
+  // ⚠️ `textContent` LEGGE ANCHE IL NASCOSTO (2/8). Dal giro dei blocchi
+  // feedback e attività vivono dentro un `<details>` chiuso: restano nel DOM,
+  // quindi queste due righe passavano identiche anche se il contenuto non si
+  // fosse visto MAI. Una prova che non sa distinguere «c'è» da «si vede» non
+  // stava più provando quello che dice il suo messaggio.
+  // Quindi: prima si apre il blocco come farebbe una persona, e poi si legge.
+  await apriBlocco(page, "admin-feedback", 8000);
   const fbTxt = await page.textContent('[data-testid="admin-feedback-list"]');
   check(fbTxt.includes("più font") && fbTxt.includes("tizio@example.com"), "lista feedback con messaggio ed email");
+  check(
+    await page.locator('[data-testid="admin-feedback-list"]').isVisible(),
+    "e la lista feedback si VEDE davvero, non è solo nel DOM",
+  );
+  await apriBlocco(page, "admin-activity", 8000);
   const actTxt = await page.textContent('[data-testid="admin-activity-list"]');
   check(actTxt.includes("export.png") && actTxt.includes("project.create"), "attività globale con azioni");
+  check(
+    await page.locator('[data-testid="admin-activity-list"]').isVisible(),
+    "e il registro attività si VEDE davvero",
+  );
 
   // la chiave resta: reload → dentro senza form
   await page.reload({ waitUntil: "domcontentloaded" });

@@ -221,7 +221,12 @@ export const AdminActivityList = ({ acts }: { acts: ActivityRow[] }) => (
         <AdminBlocco
           testId="admin-activity"
           titolo="Attività recente (tutti gli utenti)"
-          sottotitolo="Il registro delle azioni: si consulta quando qualcosa non torna."
+          // «ultime 200» sta scritto perche' il conteggio si ferma li': la
+          // rotta `/api/admin/activity` ha `.limit(200)`. Senza dirlo, il
+          // pallino segnerebbe 200 mentre la card «Azioni loggate» segna 3.100,
+          // e uno dei due numeri sarebbe una bugia. Cosi' sono due misure
+          // diverse di due cose diverse, e si capisce quale e' quale.
+          sottotitolo="Le ultime 200 azioni registrate: si consulta quando qualcosa non torna."
           conteggio={acts.length}
         >
           {acts.length === 0 ? (

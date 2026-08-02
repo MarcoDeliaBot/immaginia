@@ -319,7 +319,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                           },
                         })
                       }
-                      className="mt-1 h-11 w-full rounded-lg border px-3 text-[14.5px]"
+                      className="mt-1 h-11 w-full rounded-lg border px-3 text-[16px]"
                     />
                     <textarea
                       value={sections[section.id]?.body ?? ""}
@@ -335,7 +335,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                           },
                         })
                       }
-                      className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[14.5px] leading-6"
+                      className="mt-1 w-full resize-y rounded-lg border px-3 py-2 text-[16px] leading-6"
                     />
                   </div>
                 ))}
@@ -397,7 +397,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                       });
                       setDirty(true);
                     }}
-                    className="h-11 w-full rounded-lg border px-3 text-[15px]"
+                    className="h-11 w-full rounded-lg border px-3 text-[16px]"
                   >
                     <option value="compatta">Compatta</option>
                     <option value="normale">Normale</option>
@@ -494,7 +494,7 @@ export const AdminPagesEditor = ({ adminKey }: { adminKey: string }) => {
                         }
                         maxLength={600}
                         rows={3}
-                        className="w-full rounded-lg border p-3 text-[15px] leading-6"
+                        className="w-full rounded-lg border p-3 text-[16px] leading-6"
                       />
                     </Field>
                     <div className="grid gap-3 sm:grid-cols-2">

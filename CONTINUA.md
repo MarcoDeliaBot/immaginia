@@ -475,6 +475,61 @@ E' la stessa famiglia del proxy immagini (27/7): una verifica che passa per il
 motivo sbagliato e' peggio di una che manca. Corretto in `ancestor-or-self`;
 cinque suite ora premono il titolo come farebbe una persona.
 
+### ⚠️ La revisione avversariale ha trovato sei difetti VERI, e li ho pagati
+
+Dopo il push ho fatto passare il diff sotto quattro lenti indipendenti, con tre
+scettici per ogni segnalazione. Dodici sospetti, trentaquattro confutazioni su
+trentasei voti. Ma il voto degli scettici non e' la verita': quattro delle sei
+cose che ho poi corretto erano state confutate a maggioranza, e le ho tenute
+perche' le ho MISURATE io.
+
+1. **I titoli non erano piu' titoli.** Le otto sezioni convertite avevano un
+   `<h2>` vero; nel blocco erano diventate `<span>` in grassetto. Grassetto e
+   heading si vedono uguali e si ascoltano diversi: avevo tolto otto voci
+   dall'elenco dei titoli senza accorgermene. Ora `<summary>` contiene un `<h2>`
+   (il suo modello di contenuto lo ammette), con una griglia perche' il
+   sottotitolo stia sotto senza incapsulare l'heading in uno `<span>`.
+2. **Il pallino ambra dell'antifrode non si sarebbe azzerato MAI.** Contava
+   `entries.length`, ma la coda contiene anche i casi gia' decisi — tanto che
+   `counts.reviewed` li conta proprio da li' dentro. Un numero che non torna a
+   zero smette di essere letto, ed e' peggio di nessun numero.
+3. **Zero che non e' una buona notizia.** Se la migrazione `abuse_review` non e'
+   passata la coda non esiste, e da fuori «nessuno da guardare» e «non so
+   guardare» si leggevano uguali. Adesso il sottotitolo lo dice a blocco chiuso.
+4. **Un numero che satura.** `/api/admin/activity` ha `.limit(200)`: il pallino
+   si sarebbe fermato a 200 accanto a una card che dice 3.100. Il titolo adesso
+   dichiara la finestra, cosi' i due numeri misurano due cose diverse e si
+   capisce quale e' quale.
+5. **Campi sotto i 16px.** Safari su iPhone INGRANDISCE la pagina appena tocchi
+   un campo piu' piccolo, e con la pagina ingrandita torna lo scorrimento
+   laterale che questa release aveva appena tolto. Sedici campi portati a 16px.
+6. **La voce attiva della barra restava fuori schermo.** Aprire `?area=sistema`
+   mostrava le sezioni giuste con la barra ferma all'inizio: il link che doveva
+   orientare disorientava.
+
+### ⚠️ Il punto 6 mi e' costato TRE tentativi, e i primi due sembravano giusti
+
+- 1º: `offsetLeft`, che e' relativo all'`offsetParent` — e la barra non e'
+  posizionata, quindi erano numeri di un altro contenitore. In browser:
+  identico a prima.
+- 2º: conti giusti, ma eseguiti UNA VOLTA al montaggio, col carattere di
+  ripiego ancora attivo. Le etichette erano piu' strette, «Sistema» risultava a
+  291px invece che a 536, e la barra si fermava a 275: un numero calcolato
+  benissimo per una pagina che mezzo secondo dopo non esisteva piu'. Un font
+  self-hosted arriva SEMPRE dopo il primo disegno — non e' un caso limite, e'
+  il caso normale. Ora si riallinea su `document.fonts.ready` e su `resize`.
+- 3º: restava un pixel. `snap-mandatory` riagganciava a 284 invece di 295.
+  Tolto: era un abbellimento mio e combatteva una garanzia.
+
+### E la prova che mancava: `e2e/smoke-admin-mobile.mjs`
+
+Tre larghezze (320/375/430) × niente scorrimento orizzontale + nessun comando
+sotto i 44px + nessun campo sotto i 16px + le cinque aree raggiunte per link.
+**Appena scritta ha trovato altri due difetti che la mia misura a mano non
+vedeva**: i campi dell'editor pagine a 14,5px e «Articolo nuovo» a 40px. E'
+esattamente il motivo per cui una misura fatta a mano una volta non e' una
+prova. 27/27 dopo le correzioni.
+
 ### Cosa e' stato toccato
 
 `admin-blocco.tsx` (conteggio, tono, `testId`, tocco da 56px) ·

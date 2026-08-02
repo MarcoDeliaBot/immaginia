@@ -359,7 +359,7 @@ const AdminPage = () => {
             className="w-full rounded-xl border px-4 h-12 text-[16px] outline-none focus:border-primary/60"
           />
           {error && (
-            <p data-testid="admin-error" className="text-[14px] text-red-600">
+            <p data-testid="admin-error" className="text-[16px] text-red-600">
               {error}
             </p>
           )}
@@ -412,9 +412,9 @@ const AdminPage = () => {
             <Link
               href="/admin/tickets"
               data-testid="admin-tickets-link"
-              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-primary/50 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-primary/50 sm:h-11 sm:flex-none sm:px-4"
             >
-              <LifeBuoy className="size-4 shrink-0" aria-hidden="true" /> Ticket
+              <LifeBuoy className="size-4 shrink-0" aria-hidden="true" /> <span className="truncate">Ticket</span>
               {/* Notifica (Marco 24/7): quanti aspettano risposta, adesso. */}
               <AdminTicketBadge adminKey={key} />
             </Link>
@@ -423,10 +423,9 @@ const AdminPage = () => {
               onClick={() => void load(key)}
               disabled={loading}
               data-testid="admin-refresh"
-              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-primary/50 disabled:opacity-50 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-primary/50 disabled:opacity-50 sm:h-11 sm:flex-none sm:px-4"
             >
-              <RefreshCw className={loading ? "size-4 shrink-0 animate-spin" : "size-4 shrink-0"} />
-              Aggiorna
+              <RefreshCw className={loading ? "size-4 shrink-0 animate-spin" : "size-4 shrink-0"} /> <span className="truncate">Aggiorna</span>
             </button>
             <button
               type="button"
@@ -437,10 +436,9 @@ const AdminPage = () => {
                   localStorage.removeItem(KEY_STORAGE);
                 } catch {}
               }}
-              className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-3 text-[15px] font-medium hover:border-red-300 sm:h-11 sm:flex-none sm:px-4"
+              className="flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border bg-white px-2.5 text-[15px] font-medium hover:border-red-300 sm:h-11 sm:flex-none sm:px-4"
             >
-              <LogOut className="size-4 shrink-0" />
-              Esci
+              <LogOut className="size-4 shrink-0" /> <span className="truncate">Esci</span>
             </button>
           </div>
         </header>

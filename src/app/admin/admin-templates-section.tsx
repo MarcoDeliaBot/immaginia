@@ -220,7 +220,7 @@ export const AdminTemplatesSection = ({
                     value={t.userId}
                     onChange={(e) => void reassignTemplate(t.id, e.target.value)}
                     data-testid="tpl-assign"
-                    className="h-11 min-w-0 max-w-[170px] rounded-lg border px-2 text-[14px] outline-none focus:border-primary/50"
+                    className="h-11 min-w-0 max-w-[170px] rounded-lg border px-2 text-[16px] outline-none focus:border-primary/50"
                   >
                     {tplUsers.map((u) => (
                       <option key={u.id} value={u.id}>

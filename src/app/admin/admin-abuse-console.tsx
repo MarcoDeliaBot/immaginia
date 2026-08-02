@@ -162,8 +162,27 @@ export const AdminAbuseConsole = ({ adminKey }: { adminKey: string }) => {
     <AdminBlocco
       testId="admin-abuse-console"
       titolo="Antifrode e moderazione"
-      sottotitolo="La coda spiega i segnali e registra la tua decisione. Tutto si annulla."
-      conteggio={data?.entries?.length ?? null}
+      {...(data && !data.available
+        ? {
+            // ⚠️ ZERO CHE NON E' UNA NOTIZIA BUONA (2/8, secondo giro). Se la
+            // migrazione `abuse_review` non e' passata, la coda non esiste: il
+            // pallino resta spento e da fuori «nessuno da guardare» e «non so
+            // guardare» si leggono uguali. La spiegazione sale nel sottotitolo,
+            // che e' la parte che si vede a blocco chiuso.
+            sottotitolo: "⚠ Coda non disponibile: manca la migrazione (abuse_review).",
+          }
+        : {
+            sottotitolo: "La coda spiega i segnali e registra la tua decisione. Tutto si annulla.",
+          })}
+      // ⚠️ NON `entries.length` (difetto trovato in revisione, 2/8). La coda
+      // contiene ANCHE i casi gia' decisi — `counts.reviewed` li conta proprio
+      // da li' dentro. Un pallino ambra dice «questi aspettano te», e con
+      // `entries.length` non sarebbe mai tornato a zero: avresti deciso tutto e
+      // lui avrebbe continuato a chiamarti. Un numero che non si azzera smette
+      // di essere letto, ed e' peggio di nessun numero.
+      conteggio={
+        data?.available ? data.entries.filter((e) => e.lastReview === null).length : null
+      }
       tono="attesa"
     >
       <div className="space-y-4">

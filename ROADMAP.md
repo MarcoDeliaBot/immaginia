@@ -464,6 +464,37 @@ perché un blocco chiuso il suo titolo lo mostra. Verde, col contenuto ancora
 invisibile. Corretto in `ancestor-or-self`, e cinque suite aggiornate a
 premere il titolo come farebbe una persona.
 
+### ⚠️ La revisione dopo il push ha trovato sei difetti veri
+
+Quattro lenti indipendenti sul diff, tre scettici per segnalazione: dodici
+sospetti, trentaquattro confutazioni su trentasei voti. **Quattro delle sei cose
+che ho poi corretto erano state confutate a maggioranza** — le ho tenute perché
+le ho misurate io, e il voto degli scettici non è la verità.
+
+I due che pesano di più: il pallino ambra dell'antifrode contava anche i casi
+già decisi, quindi **non si sarebbe azzerato mai** (un numero che non torna a
+zero smette di essere letto); e i titoli dei blocchi non erano più `<h2>` ma
+`<span>` in grassetto — grassetto e heading si vedono uguali e si **ascoltano**
+diversi. Poi: «coda non disponibile» nascosta dietro un blocco chiuso, un
+conteggio che satura a 200 accanto a una card che dice 3.100, sedici campi sotto
+i 16px (su iPhone fanno ingrandire la pagina, e la pagina ingrandita si trascina
+di lato: lo scorrimento rientrava dalla finestra), la voce attiva della barra
+fuori schermo arrivando da `?area=sistema`.
+
+Quest'ultimo è costato **tre tentativi**, e i primi due sembravano giusti:
+`offsetLeft` è relativo all'`offsetParent` e non alla barra; poi i conti erano
+esatti ma eseguiti col carattere di ripiego ancora attivo — «Sistema» risultava
+a 291px invece che a 536, un numero calcolato benissimo per una pagina che mezzo
+secondo dopo non esisteva più. Un font self-hosted arriva sempre dopo il primo
+disegno: non è un caso limite, è il caso normale.
+
+### La prova che mancava
+
+`e2e/smoke-admin-mobile.mjs`: tre larghezze (320/375/430) × niente scorrimento
+orizzontale (anche con un blocco aperto) + nessun comando sotto i 44px + nessun
+campo sotto i 16px + le cinque aree raggiunte per link. **Appena scritta ha
+trovato altri due difetti che la misura a mano non vedeva.** 27/27.
+
 **Verificato in browser a 375px**: documento largo quanto lo schermo, tredici
 blocchi chiusi, un blocco aperto che non fa sbordare niente.
 

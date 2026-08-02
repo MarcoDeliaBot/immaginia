@@ -156,7 +156,7 @@ export const AdminMigratePanel = ({ adminKey }: { adminKey: string }) => {
                 }}
                 data-testid="migrate-key-input"
                 placeholder="incolla qui la chiave"
-                className="h-12 min-w-64 flex-1 rounded-xl border px-4 text-[16px] outline-none focus:border-primary"
+                className="h-12 min-w-0 flex-1 basis-64 rounded-xl border px-4 text-[16px] outline-none focus:border-primary"
               />
               <button
                 type="button"

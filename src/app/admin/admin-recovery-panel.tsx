@@ -215,7 +215,11 @@ export const AdminRecoveryPanel = ({ adminKey }: { adminKey: string }) => {
             }
           }}
           placeholder="65e87b0d-a0f3-41fa-a984-1f752af3cde6"
-          className="h-11 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[13.5px] outline-none focus:border-violet-400"
+          // 16px e non 13,5 (2/8): sotto i 16 Safari su iPhone INGRANDISCE la
+          // pagina appena tocchi il campo, e con la pagina ingrandita torna lo
+          // scorrimento laterale che questa release ha appena tolto. Un campo
+          // di testo piccolo si paga sull'intera schermata, non solo sul campo.
+          className="h-11 w-full max-w-[420px] rounded-lg border border-slate-200 px-3 font-mono text-[16px] outline-none focus:border-violet-400"
         />
         <button
           type="button"

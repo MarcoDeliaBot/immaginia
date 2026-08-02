@@ -234,7 +234,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               data-testid="smtp-host"
               placeholder="smtp.tuodominio.it"
               onChange={(event) => setHost(event.target.value)}
-              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[16px]"
             />
           </label>
 
@@ -244,7 +244,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               value={port}
               data-testid="smtp-port"
               onChange={(event) => setPort(Number(event.target.value))}
-              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[16px]"
             >
               {PORTS.map((entry) => (
                 <option key={entry.port} value={entry.port}>
@@ -264,7 +264,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               data-testid="smtp-user"
               placeholder="info@tuodominio.it"
               onChange={(event) => setUser(event.target.value)}
-              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[16px]"
             />
           </label>
 
@@ -281,7 +281,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               data-testid="smtp-pass"
               placeholder={hasPassword ? "••••••••" : "la password della casella"}
               onChange={(event) => setPass(event.target.value)}
-              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[16px]"
             />
           </label>
 
@@ -295,7 +295,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               data-testid="smtp-from"
               placeholder="Immaginia &lt;info@tuodominio.it&gt;"
               onChange={(event) => setFrom(event.target.value)}
-              className="mt-1 h-12 w-full rounded-xl border px-3 text-[15px]"
+              className="mt-1 h-12 w-full rounded-xl border px-3 text-[16px]"
             />
           </label>
         </div>
@@ -399,7 +399,7 @@ export const AdminSmtpPanel = ({ adminKey }: { adminKey: string }) => {
               data-testid="smtp-test-to"
               placeholder="dove mandarla"
               onChange={(event) => setTestTo(event.target.value)}
-              className="h-12 min-w-64 flex-1 rounded-xl border px-3 text-[15px]"
+              className="h-12 min-w-0 flex-1 basis-64 rounded-xl border px-3 text-[16px]"
             />
             <button
               type="button"

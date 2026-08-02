@@ -161,7 +161,7 @@ check(
 // nasce già in un file suo (`admin-smtp-panel.tsx`). È il modo giusto di
 // crescere: la funzione nuova non entra nel file grande, ci entra solo la
 // riga che la richiama. Resta comunque 128 righe sotto il tetto storico.
-// 676 dal 2/8 (−235). Marco: «la pagina admin è troppo disordinata, collaps
+// 674 dal 2/8 (−237). Marco: «la pagina admin è troppo disordinata, collaps
 // le voci gestione template e attività recenti». Richiudere una sezione costa
 // tre righe nel file che la monta, e ce n'erano SETTE libere: il tetto ha
 // fatto il lavoro per cui esiste — ha provocato l'estrazione invece del
@@ -171,7 +171,7 @@ check(
 check(
   "dimensione pannello Admin page.tsx",
   lines("src/app/admin/page.tsx"),
-  676,
+  674,
   " righe",
 )
 

@@ -179,7 +179,7 @@ export const AdminBlogEditor = () => {
                 type="button"
                 data-testid={`admin-blog-open-${a.slug}`}
                 onClick={() => setBozza({ ...a })}
-                className="rounded-l-full px-4 py-2 transition hover:bg-slate-50"
+                className="min-h-11 rounded-l-full px-4 transition hover:bg-slate-50"
               >
                 {a.titolo}
                 {/* Un articolo del SEME si può sovrascrivere, ma il modulo dati
@@ -198,7 +198,7 @@ export const AdminBlogEditor = () => {
                   onClick={() => void archivia(a)}
                   title={`Togli «${a.titolo}» dal sito`}
                   aria-label={`Togli «${a.titolo}» dal sito`}
-                  className="rounded-r-full border-l px-3 py-2 text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
+                  className="min-h-11 rounded-r-full border-l px-3 text-slate-500 transition hover:bg-rose-50 hover:text-rose-700"
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -209,7 +209,7 @@ export const AdminBlogEditor = () => {
             type="button"
             data-testid="admin-blog-new"
             onClick={() => setBozza({ ...VUOTO, corpo: [{ tipo: "paragrafo", testo: "" }] })}
-            className="flex items-center gap-1.5 rounded-full border border-dashed px-4 py-2 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
+            className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed px-4 text-[14px] font-medium text-slate-600 transition hover:bg-slate-50"
           >
             <Plus className="size-4" /> Articolo nuovo
           </button>
@@ -262,7 +262,7 @@ export const AdminBlogEditor = () => {
               value={bozza.descrizione}
               onChange={(e) => aggiorna({ descrizione: e.target.value })}
               rows={2}
-              className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+              className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
             />
             <span
               className={`mt-1 block text-[13px] ${bozza.descrizione.length > 160 ? "text-amber-700" : "text-muted-foreground"}`}
@@ -298,7 +298,7 @@ export const AdminBlogEditor = () => {
                     }
                     rows={4}
                     placeholder="Una voce per riga"
-                    className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
                   />
                 ) : b.tipo === "tabella" ? (
                   // Si mostra, non si modifica: costruire una griglia a mano è
@@ -315,7 +315,7 @@ export const AdminBlogEditor = () => {
                       aggiornaBlocco(i, { ...b, testo: e.target.value } as BlocoArticolo)
                     }
                     rows={b.tipo === "titolo" ? 1 : 4}
-                    className="w-full rounded-lg border px-3 py-2 text-[15px] outline-none focus:border-primary/50"
+                    className="w-full rounded-lg border px-3 py-2 text-[16px] outline-none focus:border-primary/50"
                   />
                 )}
               </div>
