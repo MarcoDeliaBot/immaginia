@@ -22,7 +22,17 @@ const cspDirectives = [
   "object-src 'none'",
   "frame-ancestors 'self'",
   "form-action 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
+  // ── `googletagmanager.com` per Google Analytics (3/8, voce 31) ────────────
+  // Senza questa origine il tag NON PARTE: la CSP lo blocca prima ancora che
+  // il consenso c'entri qualcosa, e in console si legge un errore che sembra
+  // un difetto del codice. Va aperto lo `script-src`; `connect-src` è già
+  // `https:`, quindi le chiamate di misurazione passano senza toccare altro.
+  //
+  // ⚠️ Aprire un'origine nella CSP significa che uno script di terzi PUÒ
+  // essere caricato, non che venga caricato: chi decide resta il consenso, in
+  // `features/marketing/consenso.tsx`. Le due cose sono separate apposta —
+  // qui si dice cosa è permesso, lì cosa succede davvero.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",

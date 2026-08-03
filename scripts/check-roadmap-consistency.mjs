@@ -2459,7 +2459,7 @@ const CODA_CANONICA = [
   { voce: 30, nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // Chiesta da Marco il 3/8 con urgenza, ID G-3MP3BQ7QTF. Il confine non e'
   // lo strumento ma la FORMA: dietro il consenso che esiste gia', non nel <head>.
-  { voce: 31, nome: "Google Analytics", stato: "Google Analytics", pubblica: "Google Analytics" },
+  { voce: 32, nome: "spezzare en.ts", stato: "Spezzare il dizionario", pubblica: "dizionario che rallenta" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
@@ -2631,6 +2631,7 @@ const CHIUSE = [
   // ── 3/8, chiuse in blocco su richiesta di Marco ──────────────────────────
   { nome: "analytics sotto l'avatar (3/8)", frase: "Analytics nel menu del tuo avatar" },
   { nome: "come si aggiungono gli elementi (3/8)", frase: "ocumentare come si aggiunge un elemento" },
+  { nome: "Google Analytics (3/8)", frase: "Google Analytics" },
 ];
 for (const voce of CHIUSE) {
   check(

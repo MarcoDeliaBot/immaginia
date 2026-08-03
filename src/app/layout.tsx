@@ -1,4 +1,6 @@
 import { ConsensoEPixel } from "@/features/marketing/consenso";
+import { idGa } from "@/features/marketing/ga-host";
+import { idGaConfigurato, leggiIdGaSalvato } from "@/lib/server/misura-store";
 import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
 import { SessionProvider } from "next-auth/react";
@@ -81,6 +83,14 @@ export default async function RootLayout({
   // non ti proponga di tradurre una pagina gia' nella tua lingua (29/7).
   const scelta = (await cookies()).get("immaginia.lang")?.value;
   const pathname = requestHeaders.get(PATHNAME_HEADER);
+  // ⚠️ In cache (cinque minuti): siamo nel layout radice, cioe' su ogni pagina.
+  // Senza cache sarebbe una query per ogni visita — il modo esatto in cui il
+  // 26/7 e' finita la quota di Neon. E l'host lo decide il SERVER, che ce l'ha
+  // gia' negli header: farlo nel browser costava 776 byte in piu'.
+  const gaId = idGa(
+    requestHeaders.get("host") ?? undefined,
+    idGaConfigurato(await leggiIdGaSalvato()),
+  );
   const documentLang = htmlLangDaCookie(pathname, scelta);
   const documentDir = htmlDirFromPath(pathname, scelta);
 
@@ -104,7 +114,7 @@ export default async function RootLayout({
           {/* Il consenso e il pixel stanno nel layout RADICE: il pixel deve poter
             vedere ogni pagina pubblica, e il banner deve poter comparire ovunque
             si atterri da un annuncio — non solo sulla home. */}
-        <ConsensoEPixel />
+        <ConsensoEPixel gaId={gaId} />
       </body>
       </html>
     </SessionProvider>

@@ -14,6 +14,7 @@ import {
   puoTracciare,
   vaChiesto,
 } from "../src/features/marketing/pixel";
+import { ID_GA_PREDEFINITO, idGa } from "../src/features/marketing/ga-host";
 
 // ═══ IL CONSENSO SI LEGGE PRUDENTE ════════════════════════════════════════
 
@@ -89,4 +90,50 @@ test("IL CONSENSO SI CONTROLLA A OGNI EVENTO, non una volta all'avvio", () => {
   // subito, non alla prossima visita.
   assert.equal(puoMandare("no", "123", EVENTI.iscritto), false);
   assert.equal(puoMandare("non-scelto", "123", EVENTI.cassa), false);
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GOOGLE ANALYTICS: L'HOST DECIDE (3/8, voce 31)
+//
+// La proprieta' GA e' UNA SOLA. Se staging, le anteprime di Vercel e localhost
+// misurassero sulla stessa, le visite di prova si mescolerebbero a quelle vere
+// **senza modo di separarle dopo**: un numero sporco e' peggio di nessun
+// numero, perche' lo si guarda credendoci.
+// ─────────────────────────────────────────────────────────────────────────────
+
+test("GA si accende SOLO sul dominio vero", () => {
+  assert.equal(idGa("www.immaginia.com", undefined), ID_GA_PREDEFINITO);
+  assert.equal(idGa("immaginia.com", undefined), ID_GA_PREDEFINITO);
+});
+
+test("e NON si accende dove si prova", () => {
+  // Il gemello, l'anteprima di un ramo, il computer di chi sviluppa.
+  assert.equal(idGa("immaginia-git-staging-marcodeliabots-projects.vercel.app", undefined), undefined);
+  assert.equal(idGa("immaginia.vercel.app", undefined), undefined);
+  assert.equal(idGa("localhost", undefined), undefined);
+  assert.equal(idGa("127.0.0.1", undefined), undefined);
+  assert.equal(idGa(undefined, undefined), undefined);
+});
+
+test("un dominio che SOMIGLIA a quello vero non basta", () => {
+  // Senza il confronto esatto, `immaginia.com.altro.it` passerebbe.
+  assert.equal(idGa("immaginia.com.esempio.it", undefined), undefined);
+  assert.equal(idGa("fake-immaginia.com", undefined), undefined);
+});
+
+test("la variabile d'ambiente scavalca l'identificativo, non l'host", () => {
+  // Serve a puntare un'altra proprieta', non ad accendere GA dove non va.
+  assert.equal(idGa("www.immaginia.com", "G-ALTRO"), "G-ALTRO");
+  assert.equal(idGa("localhost", "G-ALTRO"), undefined);
+  // Una variabile vuota o di soli spazi non conta come scavalco.
+  assert.equal(idGa("www.immaginia.com", "   "), ID_GA_PREDEFINITO);
+});
+
+test("SENZA CONSENSO NON SI CARICA, e vale anche per GA", () => {
+  // E' la stessa porta del pixel: `puoTracciare` decide per tutti e due.
+  assert.equal(puoTracciare("non-scelto", ID_GA_PREDEFINITO), false);
+  assert.equal(puoTracciare("no", ID_GA_PREDEFINITO), false);
+  assert.equal(puoTracciare("si", ID_GA_PREDEFINITO), true);
+  // E fuori dal dominio vero non c'e' nemmeno un identificativo da usare.
+  assert.equal(puoTracciare("si", idGa("localhost", undefined)), false);
 });

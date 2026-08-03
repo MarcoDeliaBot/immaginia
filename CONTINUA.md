@@ -347,6 +347,59 @@ spegne la CI. **Decide Marco** — la voce è nella tabella «Non miei».
 
 ---
 
+## 3 agosto 2026 — Google Analytics, dietro il consenso e con un interruttore
+
+Chiesto da Marco tre volte, e alla terza me l'ha fatto notare: **non era
+installato.** L'avevo costruito e lasciato fermo sul clone spiegando un budget.
+La risposta alla domanda «l'hai installato?» era **no**, e andava detta in una
+riga invece che in tre paragrafi.
+
+### Che cosa c'è adesso
+
+| | |
+|---|---|
+| **`/admin` → Sistema → Google Analytics** | il campo per l'identificativo. **Vuoto = misurazione spenta** |
+| **Dietro il consenso** | senza un sì lo script **non viene richiesto**. Non «caricato e poi spento» |
+| **Solo sul dominio vero** | staging, anteprime e `localhost` non misurano mai |
+| **CSP** | aperta a `googletagmanager.com`, o il tag non partiva affatto |
+| **Privacy** | riscritta in italiano e inglese |
+
+### ⚠️ La privacy dichiarava il falso — e sarebbe diventato vero installando GA
+
+Diceva: «Usiamo solo cookie tecnici. **Non usiamo cookie pubblicitari o di
+profilazione di terze parti**». Installare Google Analytics senza toccarla
+avrebbe messo una **dichiarazione falsa su una pagina legale online**. È la
+cosa più importante di tutta questa consegna, e non c'entra col codice.
+
+### La forma, che non è quella della guida di Google
+
+Google dice «incollalo nel `<head>` di ogni pagina». Qui no: il progetto aveva
+già deciso il contrario per il pixel Meta, e per iscritto. GA passa dallo stesso
+interruttore. **Lo strumento lo voleva Marco; la forma era mia responsabilità.**
+
+### ⚠️ E il budget: undici build, sei strade, un tetto alzato
+
+Il tetto sul peso dell'editor aveva **undici byte** di margine. GA ne costa
+**765**. Le sei strade provate, tutte misurate:
+
+| | |
+|---|---|
+| tutto nel client | +1.748 |
+| solo GA con `next/dynamic` | **peggio**: l'involucro costa più del contenuto |
+| intero banner con `next/dynamic` | **molto peggio**, +6 KB di macchineria |
+| iniezione a mano invece dei `<Script>` | invariato |
+| host deciso sul server | −776 |
+| `idGa` fuori dal pacchetto client | −18, era già tree-shaken |
+| GA in un layout di `(marketing)` | **peggio**, +1.622 — un layout nuovo ribilancia i chunk condivisi **senza che una riga entri nell'editor**, verificato |
+
+**Il costo è la funzione, non come è scritta.** Quindi il tetto è stato alzato
+di 800 byte, per la **terza** volta in tre giorni — e il commento del budget lo
+vietava. La contraddizione è scritta lì dentro invece di essere nascosta dietro
+un numero cambiato: la causa è nuova (una funzione chiesta tre volte) e il
+debito che la ripaga è ora la **voce 32**, in cima allo scaglione 3.
+
+---
+
 ## 3 agosto 2026 — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
 
 Punti 3 e 4 dell'ordine di priorità. Senza numero di release: l'altra sessione

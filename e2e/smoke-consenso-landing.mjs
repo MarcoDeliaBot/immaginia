@@ -31,9 +31,12 @@ pg.on("pageerror", (e) => errori.push(String(e).slice(0, 140)));
 
 /** Ogni richiesta verso Facebook/Meta: è questo che non deve succedere. */
 const versoMeta = [];
+/** E lo stesso per Google Analytics (3/8, voce 31). */
+const versoGoogle = [];
 pg.on("request", (r) => {
   const u = r.url();
   if (/facebook\.(net|com)|fbevents/.test(u)) versoMeta.push(u);
+  if (/googletagmanager|google-analytics/.test(u)) versoGoogle.push(u);
 });
 
 try {
@@ -100,6 +103,27 @@ try {
     `e continua a non partire niente verso Meta (${versoMeta.length})`,
   );
   await pg.evaluate(() => localStorage.removeItem("immaginia.consenso"));
+
+
+  // GOOGLE ANALYTICS: LA PROVA E' CHE LA RICHIESTA NON PARTA (3/8, voce 31).
+  //
+  // Non «il tag e' spento» e nemmeno «gtag non e' definito»: uno script di
+  // Google caricato ha GIA' fatto la sua richiesta ai loro server, e a quel
+  // punto il consenso arriverebbe tardi. L'unica prova che vale e' contare le
+  // richieste di rete verso googletagmanager — zero.
+  //
+  // ⚠️ E lo zero ha DUE cause, che vanno dette tutte e due: questa suite gira
+  // su `localhost`, dove `idGa` torna `undefined` per costruzione. Quindi
+  // sarebbe zero anche senza consenso. Che sia il CONSENSO a fermarlo lo
+  // provano le unitarie in `tests/pixel.test.ts`, dove la funzione riceve un
+  // identificativo vero e la risposta resta «no». Le due prove insieme coprono
+  // le due strade; una sola sarebbe un verde che non dimostra quello che dice.
+  await pg.goto(`${BASE_URL}/prezzi`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await pg.waitForTimeout(1500);
+  check(
+    versoGoogle.length === 0,
+    `NESSUNA richiesta a Google senza consenso (${versoGoogle.length})`,
+  );
 
   check(
     errori.length === 0,

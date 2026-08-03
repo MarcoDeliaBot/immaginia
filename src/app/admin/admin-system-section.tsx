@@ -14,6 +14,7 @@
 // estrarre, non alzarlo. E' lo stesso rimedio gia' usato per la manutenzione.
 // ─────────────────────────────────────────────────────────────────────────────
 import { AdminBlocco } from "./admin-blocco";
+import { AdminMisuraPanel } from "./admin-misura-panel";
 import { AdminPagesEditor } from "./admin-pages-editor";
 import { AdminSmtpPanel } from "./admin-smtp-panel";
 import { AdminStoragePanel } from "./admin-storage-panel";
@@ -25,6 +26,12 @@ export const AdminSystemSection = ({ adminKey }: { adminKey: string }) => (
       sottotitolo="Testi e tema delle pagine pubbliche."
     >
       <AdminPagesEditor adminKey={adminKey} />
+    </AdminBlocco>
+    <AdminBlocco
+      titolo="Google Analytics"
+      sottotitolo="Su quale proprieta' finiscono le visite. Vuoto = misurazione spenta."
+    >
+      <AdminMisuraPanel adminKey={adminKey} />
     </AdminBlocco>
     <AdminBlocco
       titolo="Email in uscita (SMTP)"

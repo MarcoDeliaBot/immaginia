@@ -91,7 +91,9 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "10. Cookie",
           p: [
-            "Usiamo solo cookie tecnici necessari all’accesso e alla sessione. Non usiamo cookie pubblicitari o di profilazione di terze parti.",
+            "I cookie tecnici, necessari all’accesso e alla sessione, ci sono sempre: senza, il sito non ti riconosce.",
+            "Oltre a questi usiamo strumenti di misurazione di terze parti — Google Analytics, per capire quali pagine servono davvero, e il pixel di Meta quando facciamo pubblicità. Sono cookie di profilazione, e li trattiamo come tali: non vengono caricati finché non ci dici di sì con il banner, e se non scegli la risposta è no. Non «partono e poi si spengono»: se non hai acconsentito, quegli script non vengono proprio richiesti.",
+            "Puoi cambiare idea quando vuoi cancellando i dati del sito dal tuo browser: al ritorno la domanda ricompare.",
           ],
         },
         {
@@ -177,7 +179,9 @@ const CONTENT: Record<"privacy" | "terms", Record<"it" | "en", Doc>> = {
         {
           h: "10. Cookies",
           p: [
-            "We use only technical cookies necessary for sign-in and sessions. We do not use third-party advertising or profiling cookies.",
+            "Technical cookies, needed for sign-in and sessions, are always there: without them the site cannot recognise you.",
+            "Beyond those we use third-party measurement tools — Google Analytics, to understand which pages are actually useful, and the Meta pixel when we run ads. These are profiling cookies and we treat them as such: they are not loaded until you say yes in the banner, and if you do not choose, the answer is no. They do not “load and then switch off”: without your consent those scripts are never even requested.",
+            "You can change your mind at any time by clearing this site’s data in your browser: the question comes back on your next visit.",
           ],
         },
         {

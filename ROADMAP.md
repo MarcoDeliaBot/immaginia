@@ -266,7 +266,7 @@ blocco»), con la **release 103**.
 | 29 | **PSD: i testi restano testo**, e **DXF invece di DWG** — *verifica chiesta da Marco il 2/8* | **Il PSD funziona già, e bene**: livelli separati, nome col percorso del gruppo, ordine, visibilità, opacità cumulata gruppo×livello, fusioni mappate, tutto **nel browser** senza upload, con un solo Undo per l'intero import e una prova e2e che **scrive un PSD vero** con ag-psd e lo rilegge. Quindi la voce non è «importare i PSD»: è **cosa si perde**. ⚠️ **Le scritte diventano immagini**: `psd-import.ts` non legge mai il testo del livello e non crea nessun `Textbox` — zero occorrenze, verificato. Si spostano e si scalano, non si riscrivono. E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e **modificabile**») è ottimistica: vale come oggetto, non come testo — **quella frase va corretta subito**, indipendentemente dal resto. Si perdono anche maschere, effetti e smart object, questi ultimi scartati di proposito. **DWG e DXF non esistono**: zero righe nel codice, zero dipendenze — la parola «CAD» che si trova in giro è soltanto il verso di trascinamento del rettangolo di selezione (rel. 74), niente a che vedere. Il confine: **il DWG è fuori portata per licenza, non per tempo.** È un binario proprietario e l'unico lettore libero maturo è GPL-3, che la regola 7 vieta anche in WASM; le alternative sono un SDK commerciale o una conversione in cloud, che contraddice il «il file resta nel browser» scritto nell'editor. La strada onesta è il **DXF**, che ha parser MIT e può passare da SVG riusando `importSvgAsLayers`, dicendo all'utente di esportare in DXF da AutoCAD. Un import DXF «leggibile» è medio; uno **fedele** (blocchi, quote, tratteggi, spline, unità) è un progetto a sé, e prometterlo intero sarebbe una bugia. |
 
 | 30 | **Il listino promette due cose che il codice non fa** — *trovate il 2/8 riscrivendo «Immaginia o Canva?»* | Due righe di `src/features/prezzi/prezzi.ts`, entrambe nella scheda Pro di `/prezzi`. **(a)** «Esportazione senza filigrana, in PNG, JPG, PDF, SVG e video»: nel menu Scarica **non c'è nessun paywall** — PDF, PDF da stampa, PPTX e WebP sono già liberi per tutti, quindi il Pro vende come suo qualcosa che è gratis. **(b)** «Generazione di immagini con l'AI, senza limite giornaliero»: **il tetto giornaliero non esiste**, l'unico limite vero è *8 al minuto* (`IMAGE_LIMITS`) — si promette di togliere un vincolo mai costruito. Nessuna delle due fa danno **oggi**, perché senza le chiavi Stripe nessuno può pagare: è proprio per questo che è una voce di coda e non un incendio. ⛔ **La decisione è di Marco**: sono scelte di prodotto (cosa entra nel Pro), non difetti da correggere a testa bassa. Il confine: si chiude **costruendo** il limite e il paywall, oppure **riscrivendo** le due righe — mai lasciandole com'è dopo aver acceso i pagamenti, perché da quel momento diventano pubblicità ingannevole. Chi ci mette mano guardi anche `/immaginia-vs-canva`, che dichiara «Fino a 8 al minuto» e legge le stesse costanti. |
-| 31 | **🔴 Google Analytics** — *chiesto da Marco il 3/8, con urgenza. ID `G-3MP3BQ7QTF`* | ⛔ **Non si incolla nel `<head>`, e non è una sfumatura: il progetto ha già deciso il contrario, per iscritto.** `features/marketing/pixel.ts` dice del pixel Meta: «uno strumento di **profilazione**: in Europa non si può caricare prima che qualcuno abbia detto di sì. Non *parte e poi si spegne*: non viene proprio caricato, perché uno script di Meta caricato ha già fatto la sua richiesta al loro server». Google Analytics è **lo stesso tipo di strumento**, e il banner di consenso esiste già (`features/marketing/consenso.tsx`, con il rifiuto come scelta predefinita). GA va agganciato **lì dentro**, non in testa alla pagina. Quattro cose concrete, tutte verificate il 3/8: **(a)** la **CSP lo blocca oggi** — `script-src` in `next.config.mjs` ammette solo `'self'`, `'unsafe-inline'`, `'wasm-unsafe-eval'` e `va.vercel-scripts.com`: senza aggiungere `https://www.googletagmanager.com` il tag non parte affatto, e `smoke-csp.mjs` è lì per accorgersene; **(b)** l'ID va in una **variabile d'ambiente** come già fa `NEXT_PUBLIC_META_PIXEL_ID`, dichiarata in `lib/ambiente.ts` — altrimenti `test:env` è rosso — e impostata **solo su Production**: il gemello `staging` con lo stesso ID manderebbe i dati di prova nella stessa proprietà, e li mescolerebbe per sempre; **(c)** la **pagina privacy va aggiornata**: nomina Meta tre volte e dovrà nominare anche Google, altrimenti la dichiarazione è incompleta su una pagina legale già online; **(d)** serve la **prova in browser** che senza consenso il tag **non venga caricato** — non che sia spento: che la richiesta a `googletagmanager.com` non parta. ⚠️ **E una tensione da dire ad alta voce, non da nascondere**: la home dichiara Immaginia «privacy-first» e «studio creativo europeo». Aggiungere Google Analytics non è vietato e non è incoerente *se* resta dietro il consenso e sta scritto nella privacy — lo diventa se lo si incolla nel `<head>` come chiede la guida di Google. Marco ha chiesto lo strumento; la forma in cui entra è responsabilità mia. |
+| 32 | **🔴 Spezzare `src/lib/i18n/en.ts`** — *aperta il 3/8, e ha gia' bloccato una consegna* | Il dizionario pesa **98 KB nel pacchetto iniziale dell'editor**, e la gran parte sono stringhe di superfici che l'editor non mostra mai. Non e' un'ottimizzazione: e' **il tappo**. Il 3/8 la misurazione del sito — 765 byte, misurati su undici build — non entrava, e per farlo entrare il tetto e' stato alzato per la **terza** volta in tre giorni. Il commento del budget lo scrive da se': «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». **Il confine**: `TranslationKey = keyof typeof en` lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o `tsc` si rompe — quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non e' «compila»: e' che il numero del budget **scenda**, e che il tetto scenda con lui.
 
 *(Le voci 5, 13, 14 e 16 sono state **chiuse il 2/8**, dopo l'audit: i
 diagrammi dal testo e le tre voci hero — zone sicure e punto focale, anteprima
@@ -502,6 +502,59 @@ contrario del compromesso del 30/7, ed è giusto che lo sia.
 Ne facciamo **venti**. L'ottimizzazione riduce il danno di un terzo; il divario
 è di un ordine di grandezza. Nessuna riscrittura del workflow lo chiude: la
 scelta è di Marco, ed è nella tabella «Non miei».
+
+---
+
+## ✅ 3 AGOSTO — Google Analytics, dietro il consenso e con un interruttore
+
+Chiesto da Marco tre volte, e alla terza me l'ha fatto notare: **non era
+installato.** L'avevo costruito e lasciato fermo sul clone spiegando un budget.
+La risposta alla domanda «l'hai installato?» era **no**, e andava detta in una
+riga invece che in tre paragrafi.
+
+### Che cosa c'è adesso
+
+| | |
+|---|---|
+| **`/admin` → Sistema → Google Analytics** | il campo per l'identificativo. **Vuoto = misurazione spenta** |
+| **Dietro il consenso** | senza un sì lo script **non viene richiesto**. Non «caricato e poi spento» |
+| **Solo sul dominio vero** | staging, anteprime e `localhost` non misurano mai |
+| **CSP** | aperta a `googletagmanager.com`, o il tag non partiva affatto |
+| **Privacy** | riscritta in italiano e inglese |
+
+### ⚠️ La privacy dichiarava il falso — e sarebbe diventato vero installando GA
+
+Diceva: «Usiamo solo cookie tecnici. **Non usiamo cookie pubblicitari o di
+profilazione di terze parti**». Installare Google Analytics senza toccarla
+avrebbe messo una **dichiarazione falsa su una pagina legale online**. È la
+cosa più importante di tutta questa consegna, e non c'entra col codice.
+
+### La forma, che non è quella della guida di Google
+
+Google dice «incollalo nel `<head>` di ogni pagina». Qui no: il progetto aveva
+già deciso il contrario per il pixel Meta, e per iscritto. GA passa dallo stesso
+interruttore. **Lo strumento lo voleva Marco; la forma era mia responsabilità.**
+
+### ⚠️ E il budget: undici build, sei strade, un tetto alzato
+
+Il tetto sul peso dell'editor aveva **undici byte** di margine. GA ne costa
+**765**. Le sei strade provate, tutte misurate:
+
+| | |
+|---|---|
+| tutto nel client | +1.748 |
+| solo GA con `next/dynamic` | **peggio**: l'involucro costa più del contenuto |
+| intero banner con `next/dynamic` | **molto peggio**, +6 KB di macchineria |
+| iniezione a mano invece dei `<Script>` | invariato |
+| host deciso sul server | −776 |
+| `idGa` fuori dal pacchetto client | −18, era già tree-shaken |
+| GA in un layout di `(marketing)` | **peggio**, +1.622 — un layout nuovo ribilancia i chunk condivisi **senza che una riga entri nell'editor**, verificato |
+
+**Il costo è la funzione, non come è scritta.** Quindi il tetto è stato alzato
+di 800 byte, per la **terza** volta in tre giorni — e il commento del budget lo
+vietava. La contraddizione è scritta lì dentro invece di essere nascosta dietro
+un numero cambiato: la causa è nuova (una funzione chiesta tre volte) e il
+debito che la ripaga è ora la **voce 32**, in cima allo scaglione 3.
 
 ---
 

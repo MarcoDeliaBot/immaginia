@@ -35,6 +35,7 @@ import quest from "./quest";
 import roadmap from "./roadmap";
 import team from "./team";
 import portfolio from "./portfolio";
+import misura from "./misura";
 import smtp from "./smtp";
 
 import authConfig from "@/auth.config";
@@ -97,6 +98,7 @@ const routes = app
   .route("/team", team)
   .route("/portfolio", portfolio)
   .route("/admin/smtp", smtp)
+  .route("/admin/misura", misura)
   .route("/health", health)
   .route("/maintenance", maintenance);
 

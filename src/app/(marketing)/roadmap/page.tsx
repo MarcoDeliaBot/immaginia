@@ -20,6 +20,7 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  "Google Analytics: adesso sappiamo quali pagine servono davvero. Come per la pubblicita', non viene caricato finche' non dici di si', e se non scegli la risposta e' no — e si spegne da un campo nel pannello",
   // ── 3 agosto: le due voci chiuse in blocco, chieste da Marco il 2/8.
   "Analytics adesso sta nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale: e' un collegamento vero, quindi puoi anche aprirlo in una scheda nuova",
   "Aggiungere un'icona all'editor adesso ha una guida scritta, e un controllo automatico impedisce ai due cataloghi — quello del pannello e quello per gli assistenti — di divergere in silenzio",
@@ -474,7 +475,7 @@ const autonomous = [
   "Il piano Pro elenca due cose che oggi hanno gia' tutti senza pagare: esportazione senza filigrana e la generazione di immagini senza tetto giornaliero (il limite vero e' 8 al minuto, e vale per chiunque). Prima di accendere i pagamenti o le costruiamo davvero, o le togliamo dall'elenco: venderle come esclusive del Pro sarebbe falso",
   // Chiesta da Marco il 3/8. Detta a chi legge: quello che gli interessa non
   // e' lo strumento, e' che non parta prima del suo consenso.
-  "Google Analytics, per capire quali pagine servono davvero. Come gia' facciamo per la pubblicita': non viene caricato finche' non dici di si', e se non scegli la risposta e' no",
+  "Alleggerire il dizionario delle lingue: oggi ogni pagina scarica tutte le traduzioni del sito, anche quelle che non le servono. E' il dizionario che rallenta l'apertura dell'editor, ed e' il primo lavoro in coda",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici

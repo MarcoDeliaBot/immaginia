@@ -33,7 +33,14 @@ import {
 
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
-export const ConsensoEPixel = () => {
+export const ConsensoEPixel = ({
+  /**
+   * L'identificativo GA, GIA' DECISO DAL SERVER: pannello /admin → variabile
+   * d'ambiente → predefinito, e solo se l'host e' quello vero. `undefined`
+   * vuol dire «qui non si misura», e il client non deve sapere il perche'.
+   */
+  gaId,
+}: { gaId?: string } = {}) => {
   // «non scelto» finché non si legge lo storage: sul server non esiste, e
   // leggerlo durante il disegno è il difetto #418 — pagato tre volte in un
   // giorno. Il valore di partenza è anche quello più prudente.
@@ -56,8 +63,33 @@ export const ConsensoEPixel = () => {
 
   // Il banner non si disegna prima di aver letto: comparire e sparire un
   // istante dopo è peggio che comparire mezzo secondo più tardi.
-  const mostra = letto && vaChiesto(consenso, PIXEL_ID);
+  const mostra = letto && (vaChiesto(consenso, PIXEL_ID) || vaChiesto(consenso, gaId));
   const attivo = letto && puoTracciare(consenso, PIXEL_ID);
+
+  // Un valore solo invece di due booleani: l'identificativo se si puo'
+  // misurare, `undefined` altrimenti. Ogni byte qui dentro lo pagano TUTTE le
+  // pagine del sito, editor compreso, che ha un tetto bloccante.
+  const ga = letto && puoTracciare(consenso, gaId) ? gaId : undefined;
+
+  // ── GOOGLE ANALYTICS (3/8, voce 31 — chiesta da Marco) ────────────────────
+  // Stessa regola del pixel qui sopra: e' uno strumento di profilazione, e non
+  // si carica finche' non c'e' un si'. Non «parte e poi si spegne»: uno script
+  // di Google caricato ha gia' fatto la sua richiesta ai loro server.
+  //
+  // `gaId` arriva gia' deciso dal server (pannello /admin → variabile
+  // d'ambiente → predefinito) ed e' `undefined` fuori dal dominio vero, cosi'
+  // staging, anteprime e localhost non inquinano la proprieta' con visite di
+  // prova che dopo non si separerebbero piu'.
+  useEffect(() => {
+    if (!ga) return;
+    const w = window as unknown as { dataLayer: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    const el = document.createElement("script");
+    el.async = true;
+    el.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
+    document.head.appendChild(el);
+    w.dataLayer.push(["js", new Date()], ["config", ga]);
+  }, [ga]);
 
   return (
     <>

@@ -232,6 +232,9 @@ export const AMBIENTE: VoceAmbiente[] = [
 
   // ── Misura ──────────────────────────────────────────────────────────────
   { nome: "NEXT_PUBLIC_META_PIXEL_ID", classe: "funzione", area: "annunci", senza: "le campagne non sanno chi si è iscritto", schema: testo },
+  // ⚠️ Scavalca il predefinito nel codice, MA NON il pannello: se in /admin
+  // c'e' un valore, vince quello. L'ordine sta in `lib/server/misura-store.ts`.
+  { nome: "NEXT_PUBLIC_GA_ID", classe: "funzione", area: "annunci", senza: "Google Analytics usa la proprieta' predefinita di Immaginia, o quella scelta in /admin", schema: testo },
 
   // ── Nomi storici ────────────────────────────────────────────────────────
   // ⚠️ Sono i nomi di NextAuth v4. Il codice li legge ancora COME RIPIEGO in

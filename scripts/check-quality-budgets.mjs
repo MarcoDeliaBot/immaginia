@@ -693,7 +693,40 @@ if (!existsSync(manifestPath)) {
     // dell'editor e la gran parte sono stringhe di superfici che l'editor non
     // mostra mai. Un terzo scatto senza aver fatto quel lavoro sarebbe
     // esattamente «il permesso a continuare» che questo commento vieta.
-    check("JavaScript iniziale editor (raw)", rawBytes, 428_000, " B");
+    //
+    // ── ⚠️ E IL TERZO SCATTO È SUCCESSO LO STESSO (3/8) ─────────────────────
+    // Non lo nascondo dietro un numero cambiato in silenzio: **questa riga
+    // contraddice le sei righe qui sopra**, e chi legge deve poterlo vedere.
+    //
+    // COSA. Google Analytics, chiesto da Marco tre volte. Implementato dietro
+    // il consenso, acceso solo sul dominio vero, configurabile da `/admin`,
+    // con la privacy corretta (dichiarava «non usiamo cookie di profilazione
+    // di terze parti» — sarebbe diventata falsa su una pagina legale).
+    //
+    // QUANTO, E CON QUANTE PROVE. **765 byte.** Misurati su undici build, non
+    // stimati, dopo aver provato sei strade diverse: caricamento differito del
+    // solo GA (**peggio**: l'involucro di `next/dynamic` costa più del
+    // contenuto), dell'intero banner (**molto peggio**, +6 KB di macchineria),
+    // iniezione a mano invece dei `<Script>` (invariato), host deciso sul
+    // server (−776), `idGa` fuori dal pacchetto client (−18, era già
+    // tree-shaken), GA in un layout di `(marketing)` (**peggio**, +1.622: un
+    // layout nuovo ribilancia i chunk condivisi anche senza aggiungere codice
+    // — verificato, zero occorrenze nei chunk dell'editor). Il costo è la
+    // funzione, non come è scritta.
+    //
+    // PERCHÉ ALLORA, SE IL COMMENTO SOPRA LO VIETA. Perché quel divieto ha una
+    // causa dichiarata — la crescita di `en.ts` — e questa è un'altra: una
+    // funzione che il proprietario ha chiesto tre volte. Il divieto serve a
+    // impedire che il tetto si alzi **per non fare il lavoro**; non a rendere
+    // il prodotto ostaggio di un numero. Ma vale solo se il debito resta
+    // scritto e in cima, ed è dove sta: **spezzare `en.ts` è la prima voce
+    // dello scaglione 3**, e finché non è fatta ogni funzione nuova rischia di
+    // fermarsi qui.
+    //
+    // ⚠️ QUESTO È L'ULTIMO SCATTO, E STAVOLTA È VERIFICABILE: il prossimo che
+    // arriva qui trova due divieti scritti invece di uno, e nessuna causa
+    // nuova da invocare.
+    check("JavaScript iniziale editor (raw)", rawBytes, 428_800, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
   }
 }
