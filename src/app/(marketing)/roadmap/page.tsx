@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.03-100";
+const ROADMAP_VERSION = "2026.08.03-101";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la

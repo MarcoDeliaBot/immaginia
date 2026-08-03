@@ -12,6 +12,7 @@ import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
+import { riferimentoInMillisecondi } from "@/features/editor/utils/salvataggio-concorrente";
 import {
   findInlineImages,
   inlineMime,
@@ -623,11 +624,19 @@ const app = new Hono()
           isPro: true,
         })
         .partial()
+        // ⚠️ IL RIFERIMENTO ALLA VERSIONE CHE IL CLIENT HA IN MANO (2/8).
+        // Facoltativo, e la facolta' e' la parte importante: chi non lo manda
+        // scrive esattamente come prima. Renderlo obbligatorio avrebbe rotto
+        // ogni altro chiamante nell'istante del deploy — e una protezione che
+        // si accende spegnendo il prodotto non e' una protezione.
+        .extend({
+          attesoUpdatedAt: z.union([z.string(), z.number()]).optional(),
+        })
     ),
     async (c) => {
       const auth = c.get("authUser");
       const { id } = c.req.valid("param");
-      const values = c.req.valid("json");
+      const { attesoUpdatedAt, ...values } = c.req.valid("json");
 
       if (!auth.token?.id) {
         return c.json({ error: "Unauthorized" }, 401);
@@ -658,21 +667,60 @@ const app = new Hono()
       // MB) a OGNI salvataggio — un dato che abbiamo appena scritto e già
       // teniamo sul client. Nessun consumer legge la riga di ritorno (gli hook
       // si limitano a invalidare le query), quindi restituiamo solo l'id.
+      // ── LA GUARDIA, IN UNA SOLA ISTRUZIONE ────────────────────────────
+      // «Leggo updatedAt, controllo, poi scrivo» sarebbero tre istruzioni: due
+      // salvataggi che arrivano insieme passerebbero entrambi il controllo
+      // prima che l'altro scriva, ed e' esattamente il caso da impedire. Qui
+      // la condizione sta nella stessa UPDATE, e il database garantisce che
+      // una sola delle due tocchi la riga.
+      //
+      // ⚠️ `date_trunc` NON E' PRUDENZA ECCESSIVA. Postgres tiene i timestamp
+      // al microsecondo; JavaScript arriva al millisecondo. Il client ci
+      // rimanda quello che ha letto — cioe' un valore gia' troncato — e senza
+      // questo confronto alla stessa precisione una riga scritta con i
+      // microsecondi non combacerebbe MAI: il salvataggio andrebbe in
+      // conflitto per sempre, su ogni progetto. E' la modalita' di guasto
+      // peggiore possibile, quindi si toglie alla radice invece di sperare.
+      const riferimento = riferimentoInMillisecondi(attesoUpdatedAt);
+      const condizioni = [eq(projects.id, id), eq(projects.userId, auth.token.id)];
+      if (riferimento !== null) {
+        condizioni.push(
+          sql`date_trunc('milliseconds', ${projects.updatedAt}) = ${new Date(riferimento)}`,
+        );
+      }
+
+      const adesso = new Date();
       const data = await db
         .update(projects)
         .set({
           ...values,
-          updatedAt: new Date(),
+          updatedAt: adesso,
         })
-        .where(
-          and(
-            eq(projects.id, id),
-            eq(projects.userId, auth.token.id),
-          ),
-        )
-        .returning({ id: projects.id });
+        .where(and(...condizioni))
+        // `updatedAt` in uscita e' otto byte, non il disegno: serve al client
+        // per sapere che cosa mandare la volta dopo. Il `json` resta fuori,
+        // per la ragione scritta qui sopra.
+        .returning({ id: projects.id, updatedAt: projects.updatedAt });
 
       if (data.length === 0) {
+        // ⚠️ ZERO RIGHE HA DUE CAUSE, E CONFONDERLE SAREBBE UN DIFETTO.
+        // O la riga non e' tua (401, com'e' sempre stato), oppure e' tua ma
+        // qualcuno l'ha scritta dopo di te (409). Rispondere 401 a un
+        // conflitto manderebbe il client a rifare l'accesso per un problema
+        // che non c'entra niente con l'accesso.
+        const attuale = riferimento === null
+          ? []
+          : await db
+              .select({ updatedAt: projects.updatedAt })
+              .from(projects)
+              .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
+              .limit(1);
+        if (attuale.length) {
+          return c.json(
+            { error: "conflitto", updatedAt: attuale[0].updatedAt },
+            409,
+          );
+        }
         return c.json({ error: "Unauthorized" }, 401);
       }
 

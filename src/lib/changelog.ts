@@ -37,6 +37,17 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.03-101",
+    date: "2026-08-03",
+    title: "Il tuo lavoro non viene piu' sovrascritto",
+    changes: [
+      {
+        kind: "corretto",
+        text: "Se qualcosa modifica un progetto mentre lo stai usando, il tuo disegno non viene piu' cancellato in silenzio: viene tenuto, e te lo diciamo.",
+      },
+    ],
+  },
+  {
     version: "2026.08.03-100",
     date: "2026-08-03",
     title: "Nove home, compresi arabo e alfabeti CJK",

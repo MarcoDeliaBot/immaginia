@@ -2,6 +2,12 @@
 
 import { fabric } from "fabric";
 import debounce from "lodash.debounce";
+
+import {
+  decidiSulConflitto,
+  eConflitto,
+  riferimentoInMillisecondi,
+} from "@/features/editor/utils/salvataggio-concorrente";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 
@@ -87,6 +93,19 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   // Parte da quello caricato dal server, cioè da com'era il progetto prima che
   // questa sessione lo toccasse.
   const ultimoJsonBuono = useRef<string>(initialData.json ?? "");
+
+  // ── IL RIFERIMENTO ALLA VERSIONE CHE ABBIAMO IN MANO (2/8) ──────────────
+  // Parte da quello che il server ci ha consegnato aprendo, e si aggiorna a
+  // ogni salvataggio riuscito. Viaggia con ogni PATCH: e' l'unico modo che ha
+  // il server di accorgersi che stiamo scrivendo sopra a qualcun altro.
+  //
+  // ⚠️ SI AGGIORNA ANCHE DOPO UN CONFLITTO. Se restasse fermo, ogni
+  // salvataggio successivo fallirebbe allo stesso modo e il progetto
+  // diventerebbe di sola lettura — la cicatrice del 29/7, che qui non si
+  // ripete.
+  const riferimentoNoto = useRef<number | null>(
+    riferimentoInMillisecondi((initialData as { updatedAt?: string }).updatedAt),
+  );
   // Il PRIMO salvataggio dopo l'apertura e' l'unico momento in cui una
   // differenza si puo' attribuire con certezza: l'utente non ha ancora fatto
   // niente. Dopo, un'immagine in meno puo' essere una cancellazione voluta.
@@ -155,6 +174,20 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
           const riparato = rimettiImmaginiPerse(ultimoJsonBuono.current, values.json);
           if (riparato) values = { ...values, json: riparato };
         }
+        // ⚠️ «NIENTE DA ANNULLARE» = «L'UTENTE NON HA CAMBIATO NIENTE».
+        //
+        // La prima stesura usava `primoSalvataggio`, cioe' «il primo
+        // salvataggio della sessione». La prova in browser l'ha smentita: se
+        // l'apertura non produce nessun salvataggio — e in demo e' cosi' — il
+        // primo che parte e' gia' il disegno di una persona, e veniva
+        // scambiato per l'eco del caricamento. Il suo conflitto sarebbe stato
+        // abbandonato: la prima modifica di chi disegna, persa.
+        //
+        // `canUndo()` risponde alla domanda giusta: la cronologia nasce con una
+        // sola voce (lo stato caricato), e diventa annullabile solo quando
+        // qualcuno cambia qualcosa. E si pretende un `false` ESPLICITO — se non
+        // riusciamo a saperlo, si assume che ci sia lavoro da difendere.
+        const nienteDaAnnullare = editorRef.current?.canUndo?.() === false;
         primoSalvataggio.current = false;
         if (!salvataggioSicuro(values.json, ultimoJsonBuono.current)) {
           const { toast } = await import("sonner");
@@ -167,17 +200,40 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
         const thumbnailUrl = await editorRef.current
           ?.getThumbnail?.()
           .catch(() => "");
-        mutate(
-          {
-            ...values,
-            ...(thumbnailUrl ? { thumbnailUrl } : {}),
-          },
-          {
-            onSuccess: () => {
-              savedSeqRef.current = Math.max(savedSeqRef.current, seq);
+        const spedisci = (riferimento: number | null, giaRiprovato: boolean) =>
+          mutate(
+            {
+              ...values,
+              ...(thumbnailUrl ? { thumbnailUrl } : {}),
+              ...(riferimento !== null ? { attesoUpdatedAt: riferimento } : {}),
             },
-          },
-        );
+            {
+              onSuccess: (risposta) => {
+                savedSeqRef.current = Math.max(savedSeqRef.current, seq);
+                riferimentoNoto.current = riferimentoInMillisecondi(
+                  (risposta as { data?: { updatedAt?: string } })?.data?.updatedAt,
+                );
+              },
+              onError: async (errore) => {
+                if (!eConflitto(errore)) return;
+                // Il riferimento si aggiorna SEMPRE: e' cio' che impedisce al
+                // conflitto di ripetersi all'infinito.
+                riferimentoNoto.current = errore.updatedAt;
+                const { toast } = await import("sonner");
+                if (giaRiprovato || decidiSulConflitto(nienteDaAnnullare) === "abbandona") {
+                  // Nessun lavoro da difendere (o abbiamo gia' insistito una
+                  // volta): non si sovrascrive, si dice come stanno le cose.
+                  toast.warning(t("editor.saveConflict"));
+                  return;
+                }
+                // C'e' il disegno di una persona: ha la precedenza su
+                // un'automazione, che puo' rifare. Ma lo si dice.
+                toast.warning(t("editor.saveConflictOverwrite"));
+                spedisci(errore.updatedAt, true);
+              },
+            },
+          );
+        spedisci(riferimentoNoto.current, false);
 
         // ── IL CONTROLLO QUALITÀ, CALCOLATO QUI (28/7, blocco 1b) ──────────
         // Gira dove il canvas è già in memoria e spedisce solo il VERDETTO:

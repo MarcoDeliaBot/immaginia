@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-100). Questo file È la memoria
+> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-101). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -9,6 +9,102 @@
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ---
+
+## 3 agosto 2026 — RELEASE 2026.08.03-101: il salvataggio smette di cancellare chi ha scritto prima
+
+Marco: «correggi il controllo di concorrenza sul salvataggio».
+
+### IL DIFETTO
+
+`PATCH /api/projects/:id` non confrontava **niente**: nessun `updatedAt` in
+ingresso, nessuna colonna di versione, nessun `If-Match`. Chi scriveva per
+ultimo vinceva, anche portando un documento letto un'ora prima — e senza
+lasciare traccia. E' emerso indagando il difetto del titolo bianco che torna
+nero: non e' provato che sia quella la causa, ma questa e' la radice che rende
+possibili difetti di quella forma.
+
+### LA CORREZIONE
+
+Il client manda con ogni salvataggio il riferimento alla versione che ha in
+mano; il server lo confronta **dentro la stessa `UPDATE`**. «Leggo, controllo,
+poi scrivo» sarebbero tre istruzioni, e due salvataggi che arrivano insieme le
+passerebbero entrambe prima che l'altro scriva.
+
+`date_trunc('milliseconds', ...)` non e' pignoleria: Postgres tiene i timestamp
+al microsecondo, JavaScript arriva al millisecondo. Senza confrontare alla
+stessa precisione, una riga scritta coi microsecondi non combacerebbe MAI —
+conflitto perpetuo su ogni progetto, cioe' il guasto peggiore possibile.
+Verificata la SQL davvero generata, non dedotta.
+
+### ⚠️ IL VINCOLO CHE VIENE PRIMA DEL DIFETTO
+
+Il repository ha una cicatrice: la prima protezione delle immagini rifiutava il
+salvataggio e Marco «si e' ritrovato il progetto di sola lettura». Qui il costo
+massimo di un difetto e' **un giro di rete in piu'**, mai una modifica persa:
+
+- il controllo e' **facoltativo** — chi non manda il riferimento scrive come
+  prima. Renderlo obbligatorio avrebbe rotto ogni altro chiamante nell'istante
+  del deploy;
+- il riferimento si aggiorna **anche dopo un conflitto**: se restasse fermo,
+  ogni salvataggio successivo fallirebbe uguale e il progetto diventerebbe di
+  sola lettura;
+- davanti a un valore assente o malformato la funzione **si fa da parte**
+  invece di pretendere.
+
+### ⚠️ IL BROWSER HA SMENTITO UNA MIA DEDUZIONE, E LA PRIMA STESURA ERA SBAGLIATA
+
+Avevo concluso dal codice che **aprire un progetto lo riscrive**
+(`loadFromJSON` → `object:added` → `save()`). La catena esiste; la MISURA in
+browser dice **zero** salvataggi all'apertura, perche' dentro `save()` una
+guardia si ferma prima. L'avevo riferito a Marco come verificato: non lo era, e
+i commenti che lo ripetevano sono stati corretti.
+
+Sulla deduzione sbagliata era costruito il pezzo piu' importante: distinguere
+un salvataggio che porta lavoro da uno che e' solo l'eco del caricamento. Usavo
+«il primo salvataggio della sessione» — e dove l'apertura NON salva, il primo
+che parte e' gia' il disegno di una persona: il suo conflitto veniva
+abbandonato, cioe' la prima modifica di chi disegna sarebbe andata persa.
+
+Adesso il segnale e' `canUndo()`: la cronologia nasce con una sola voce e
+diventa annullabile solo quando qualcuno cambia qualcosa. E si pretende un
+`false` esplicito — se non lo sappiamo, si assume che ci sia lavoro da
+difendere.
+
+### CHI VINCE
+
+Niente da annullare → si abbandona (non si perde nulla, e si dice di
+ricaricare). C'e' un disegno → insiste, perche' la persona batte
+un'automazione che puo' rifare — ma lo si dice, invece di dare una precedenza
+silenziosa.
+
+### ⚠️ E UNA PROVA CHE MENTIVA, PRIMA DI ESSERE ESEGUITA
+
+La prima stesura della prova in browser faceva rispondere al conflitto lo
+**stesso** riferimento delle risposte riuscite: sarebbe passata anche se il
+client non avesse aggiornato niente. Adesso il 409 porta un valore che il
+client non puo' avere da nessun'altra parte.
+
+### ⚠️ E UNA TRAPPOLA IN CUI SONO CADUTO DA SOLO
+
+Ho ricostruito mentre il **mio** server serviva `.next` — la trappola scritta
+in `CLAUDE.md`, evitata con l'altra sessione e non con me stesso. Due suite di
+fila rosse per un ambiente rotto, non per un difetto. A salvare la diagnosi e'
+stato eseguire una suite **gia' esistente** contro lo stesso server: fallendo
+allo stesso modo ha spostato la colpa dal test all'ambiente in un colpo solo.
+Da qui in poi: si verifica che la porta sia libera **prima** di costruire, e
+`pkill` su Windows non basta — serve `Stop-Process` e una verifica.
+
+### VERIFICATO
+
+9 prove unitarie nuove, **contro-prove eseguite** (rompendo la funzione
+diventano rosse, ripristinandola tornano verdi). Prova in browser
+`smoke-salvataggio-concorrente.mjs` **verde sul codice finale**, con
+`smoke-buttons` verde accanto come controllo dell'ambiente. La contro-prova
+della prova in browser non e' artificiale: era rossa con la logica difettosa e
+verde con quella corretta.
+
+tsc pulito, lint 0, coerenza roadmap verde, variabili d'ambiente, budget,
+orfani e2e, gruppi delle suite, resilienza, audit produzione.
 
 ## 3 agosto 2026 — RELEASE 2026.08.03-100: EDITORIALE, RTL E CJK
 

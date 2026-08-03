@@ -2859,8 +2859,9 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; editoriale, RTL e CJK") &&
-    stato.includes("Consegna precedente &mdash; i modelli per abbonati") &&
+  stato.includes("Ultima consegna &mdash; il salvataggio non cancella piu&apos; chi ha scritto prima") &&
+    stato.includes("Consegna precedente &mdash; editoriale, RTL e CJK") &&
+    stato.includes("Consegna 99 &mdash; i modelli per abbonati") &&
     stato.includes("Consegna precedente &mdash; il pulsante collega, la seconda met&agrave;") &&
     stato.includes("Consegna 97 &mdash; il server MCP si collega a ChatGPT") &&
     stato.includes("Consegna 96 &mdash; il pannello diventa un indice") &&
@@ -2868,7 +2869,7 @@ check(
     stato.includes("Consegna 94 &mdash; i warning del build sono dichiarati") &&
     stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 100 in cima, e sotto la 99, la 98, la 97, la 96, la 95, la 94, la 93 e la 85",
+  "docs/STATO.html ha le schede della release 101 in cima, e sotto la 100, la 99, la 98, la 97, la 96, la 95, la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //
