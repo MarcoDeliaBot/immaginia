@@ -235,8 +235,17 @@ try {
   // Il menu si apre dal grilletto dell'avatar. Radix monta il contenuto solo
   // dopo l'apertura, quindi prima del clic la voce non esiste — ed è giusto
   // così: si sta verificando che sia RAGGIUNGIBILE, non che sia nel DOM.
-  await menu.waitForSelector('[data-testid="menu-attivita"], .size-10', { timeout: 20_000 }).catch(() => {});
-  await menu.locator("button:has(.size-10), [aria-haspopup='menu']").first().click({ timeout: 20_000 });
+  //
+  // ⚠️ IL GRILLETTO SI CERCA PER `data-testid`, e la prima stesura no. Cercavo
+  // `button:has(.size-10), [aria-haspopup='menu']` e il clic è andato in
+  // timeout in CI: quei selettori descrivono l'ASPETTO (una classe di
+  // dimensione) e un attributo che in quella testata ce l'hanno anche altri
+  // menu. È la stessa famiglia dell'agganciarsi a una parola tradotta, che il
+  // 27/7 aveva reso rosso il ramo principale — il testo cambia, la classe pure,
+  // un `data-testid` no.
+  const grilletto = menu.locator('[data-testid="user-menu-trigger"]');
+  await grilletto.waitFor({ state: "visible", timeout: 30_000 });
+  await grilletto.click({ timeout: 20_000 });
   const voce = menu.locator('[data-testid="menu-analytics"]');
   await voce.waitFor({ state: "visible", timeout: 20_000 });
   check(true, "il menu dell'avatar si apre e contiene la voce Analytics");

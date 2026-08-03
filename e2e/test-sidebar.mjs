@@ -126,12 +126,17 @@ check(
   hrefs.some((i) => i.href === "/brand-kit"),
   "Brand Kit è nel menu, adesso che dietro c'è una pagina",
 );
-// Dal 28/7 anche Analytics ha la sua pagina: la regola — «una voce di menu
-// porta a una pagina che esiste» — si verifica ora al contrario per entrambe.
-// Resta scritta cosi' perche' la prossima voce spenta dovra' passare di qui.
+// ⚠️ ANALYTICS SE N'È ANDATA DA QUESTA BARRA (3/8, richiesta di Marco): vive
+// nel menu dell'avatar, dove si cercano le cose proprie. La regola qui sopra
+// non cambia — «una voce di menu porta a una pagina che esiste» — cambia dove
+// si verifica, ed è `test-analytics-mie` a farlo adesso, aprendo il menu.
+//
+// Qui si controlla il **contrario**, e serve: se restasse anche in questa
+// barra non sarebbe uno spostamento ma una duplicazione, e chi guardasse solo
+// l'altra prova la vedrebbe verde lo stesso.
 check(
-  hrefs.some((i) => i.href === "/analytics"),
-  "Analytics è nel menu, adesso che dietro c'è una pagina",
+  !hrefs.some((i) => i.href === "/analytics"),
+  "Analytics NON e' piu' nella barra laterale: si e' spostata, non duplicata",
 );
 
 // il supporto sta in fondo, sotto l'account

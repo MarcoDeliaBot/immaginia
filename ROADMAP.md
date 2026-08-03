@@ -476,14 +476,28 @@ invece dello spostamento.
 cui qualcuno cambia quel tag, senza che nulla si fosse spostato. Un'asserzione
 che dipende dal nome di un elemento misura l'impaginazione.
 
-#### La decisione dichiarata: compare anche nell'editor
+#### ⚠️ La «decisione» che era una decisione non misurata
 
-`UserButton` è montato in quattro posti, testata dell'editor compresa, dove
-Analytics non c'è mai stata. È una **scelta**: lì quel menu mostra già profilo,
-attività, abbonamento e uscita — cioè le cose tue — e Analytics è dello stesso
-genere. Nasconderla avrebbe voluto dire passare una prop attraverso quattro
-punti di montaggio per rendere il menu diverso da sé stesso a seconda della
-pagina: più codice per un prodotto meno prevedibile.
+La prima consegna metteva la voce dentro `UserButton` e dichiarava, con tanto di
+motivazione scritta, la scelta di lasciarla comparire **anche nella testata
+dell'editor**: «lì il menu mostra già le cose tue, nasconderla costerebbe una
+prop attraverso quattro punti di montaggio».
+
+**Il budget l'ha bocciata: 1.694.191 byte su 1.694.000.** Centonovantuno byte di
+troppo nel pacchetto iniziale dell'editor, per un'icona che nell'editor non
+serve a niente.
+
+Il difetto non era il peso — era **aver chiamato «decisione» una cosa di cui non
+avevo misurato il costo**. Detta com'era scritta sembrava una scelta di prodotto
+fra due opzioni equivalenti; una delle due sforava un tetto bloccante, e questo
+non compariva da nessuna parte nel ragionamento.
+
+La regola esisteva già, ed è la stessa del Brand Kit (rel. 40): sforò di 115
+byte e fu risolta spedendo i soli colori invece del kit intero — **una funzione
+paga il suo posto, non fa alzare il tetto**. Qui il rimedio è simmetrico: la
+voce vive in `(dashboard)/user-menu-analytics.tsx` e arriva a `UserButton` come
+prop `voceExtra`, quindi la montano **solo le due testate della Dashboard** e
+l'editor non importa più niente. Costo per l'editor: zero.
 
 ### I due cataloghi delle icone (voce 28)
 

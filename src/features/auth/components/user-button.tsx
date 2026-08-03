@@ -2,8 +2,7 @@
 
 import { useSession, signOut } from "next-auth/react";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
-import { BarChart3, CreditCard, Crown, History, Loader, LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { CreditCard, Crown, History, Loader, LogOut, ShieldCheck, UserRound } from "lucide-react";
 
 import { 
   Avatar, 
@@ -21,7 +20,16 @@ import { usePaywall } from "@/features/subscriptions/hooks/use-paywall";
 import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useI18n } from "@/lib/i18n";
 
-export const UserButton = () => {
+/**
+ * `voceExtra`: una voce di menu in piu', decisa da CHI MONTA il bottone.
+ *
+ * Esiste per una ragione misurata, non estetica: `UserButton` sta anche nella
+ * testata dell'editor, e ogni import fatto qui dentro finisce nel pacchetto
+ * iniziale dell'editor — che ha un tetto bloccante. Mettere qui la voce
+ * «Analytics» lo ha sforato di 191 byte per un'icona che nell'editor non
+ * serve. Passandola da fuori, la paga solo chi la usa.
+ */
+export const UserButton = ({ voceExtra }: { voceExtra?: React.ReactNode }) => {
   const { t } = useI18n();
   const { shouldBlock, triggerPaywall, isLoading } = usePaywall();
   const mutation = useBilling();
@@ -79,7 +87,7 @@ export const UserButton = () => {
 
   return (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className="outline-none relative">
+      <DropdownMenuTrigger className="outline-none relative" data-testid="user-menu-trigger">
         {!shouldBlock && !isLoading && (
           <div className="absolute -top-1 -left-1 z-10 flex items-center justify-center">
             <div className="rounded-full bg-white flex items-center justify-center p-1 drop-shadow-sm">
@@ -138,20 +146,23 @@ export const UserButton = () => {
             menu non usa link. Un test che diventa rosso mentre il prodotto
             migliora è un test che va capito, non aggirato.
 
-            ⚠️ E SÌ, COMPARE ANCHE NELLA TESTATA DELL'EDITOR. `UserButton` è
-            montato in quattro posti, editor compreso, dove Analytics non c'è
-            mai stata. È una **scelta**, non un effetto subito: nell'editor
-            questo menu mostra già profilo, attività, abbonamento e uscita —
-            cioè le cose tue — e Analytics è dello stesso genere. Nasconderla
-            lì avrebbe voluto dire passare una prop attraverso quattro punti di
-            montaggio per rendere il menu diverso da sé stesso a seconda della
-            pagina: più codice per un prodotto meno prevedibile. */}
-        <DropdownMenuItem className="h-10" data-testid="menu-analytics" asChild>
-          <Link href="/analytics">
-            <BarChart3 className="size-4 mr-2 text-primary" />
-            {t("dash.nav.analytics")}
-          </Link>
-        </DropdownMenuItem>
+            ⚠️⚠️ E NON VIVE QUI DENTRO, MA ARRIVA DA FUORI — perché il budget
+            mi ha corretto. La prima stesura metteva la voce in questo file, e
+            dichiaravo la scelta di lasciarla comparire anche nella testata
+            dell'editor, dove `UserButton` è pure montato. Il tetto sul peso
+            dell'editor è diventato rosso: **1.694.191 byte su 1.694.000**, cioè
+            191 byte di troppo, perché l'icona `BarChart3` entrava nel pacchetto
+            iniziale dell'editor per una voce che nell'editor non serve.
+
+            È la stessa lezione del Brand Kit (rel. 40), che sforò di 115 byte e
+            fu risolta spedendo i soli colori invece del kit intero: **una
+            funzione paga il suo posto, non fa alzare il tetto**. Quindi la voce
+            si passa da fuori con `voceExtra`, e la montano solo le due testate
+            della Dashboard. L'editor non importa più niente di tutto questo.
+
+            Il difetto vero della prima versione non era il peso: era che avevo
+            chiamato «decisione» una cosa di cui non avevo misurato il costo. */}
+        {voceExtra}
         <DropdownMenuSeparator />
         {isAdmin && (
           <>

@@ -767,8 +767,13 @@ check(
 // togliere il controllo: l'invariante che protegge (nessuna voce morta) vale
 // identica, e anzi qui vale di più, perché in un menu a tendina una voce che
 // non porta da nessuna parte non la si vede finché non la si clicca.
+//
+// ⚠️ Il file è `(dashboard)/user-menu-analytics.tsx` e non `user-button.tsx`:
+// tenerla dentro il bottone la faceva entrare nel pacchetto dell'editor e
+// sforare il tetto di 191 byte. La voce la montano solo le testate della
+// Dashboard — vedi il commento in quel file.
 check(
-  read("src/features/auth/components/user-button.tsx").includes('href="/analytics"') &&
+  read("src/app/(dashboard)/user-menu-analytics.tsx").includes('href="/analytics"') &&
     existsSync(resolve(root, "src/app/(dashboard)/analytics/page.tsx")),
   "la voce Analytics punta a una pagina che esiste davvero",
 );

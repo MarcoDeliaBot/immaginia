@@ -263,10 +263,32 @@ due i posti col test verde — misurando l'esistenza invece dello spostamento.
 `<aside>`, quindi avrebbe funzionato — e sarebbe rimasta verde il giorno in cui
 qualcuno cambia quel tag, senza che nulla si fosse spostato.
 
-**Decisione dichiarata**: compare anche nella testata dell'editor, perché
-`UserButton` è montato in quattro posti. Lì il menu mostra già profilo, attività
-e abbonamento: Analytics è dello stesso genere. Nasconderla avrebbe voluto dire
-una prop attraverso quattro punti di montaggio.
+### ⚠️ E la consegna è stata ROSSA in CI, per tre motivi tutti miei
+
+**1. Il budget dell'editor: 1.694.191 su 1.694.000.** Avevo messo la voce dentro
+`UserButton`, che è montato anche nella testata dell'editor, e avevo *dichiarato*
+la scelta di lasciarla comparire lì — con tanto di motivazione scritta. 191 byte
+di troppo per un'icona che nell'editor non serve.
+
+Il difetto non era il peso: era **aver chiamato «decisione» una cosa di cui non
+avevo misurato il costo**. Sembrava una scelta fra due opzioni equivalenti; una
+sforava un tetto bloccante, e questo non compariva nel ragionamento. Stessa
+lezione del Brand Kit (rel. 40), che sforò di 115 byte. Rimedio: la voce vive in
+`(dashboard)/user-menu-analytics.tsx` e arriva come prop `voceExtra`; la montano
+solo le testate della Dashboard, l'editor non importa più niente.
+
+**2. `test-sidebar.mjs` asseriva che Analytics fosse nella barra.** La roadmap
+mi aveva avvisato di `test-analytics-mie`, non di questa: una seconda asserzione
+congelata sullo stesso fatto, che ho trovato solo dalla CI. Adesso verifica il
+**contrario** — che non sia rimasta anche lì — così le due prove insieme
+distinguono uno spostamento da una duplicazione.
+
+**3. Il clic sul grilletto dell'avatar è andato in timeout.** Cercavo
+`button:has(.size-10), [aria-haspopup='menu']`: selettori che descrivono
+l'**aspetto** (una classe di dimensione) e un attributo che in quella testata ce
+l'hanno anche altri menu. È la famiglia dell'agganciarsi a una parola tradotta,
+che il 27/7 aveva reso rosso il ramo principale. Adesso c'è
+`data-testid="user-menu-trigger"`.
 
 ### I due cataloghi delle icone (voce 28)
 

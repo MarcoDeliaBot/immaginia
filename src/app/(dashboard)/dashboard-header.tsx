@@ -38,6 +38,7 @@ import { CircleHelp, Plus, Search } from "lucide-react";
 import { Spark } from "@/components/brand";
 import { Wordmark } from "@/components/brand/wordmark";
 import { UserButton } from "@/features/auth/components/user-button";
+import { VoceMenuAnalytics } from "./user-menu-analytics";
 import { NotificationBell } from "@/features/social/notification-bell";
 import { MessagesIcon } from "@/features/social/messages-icon";
 import { useI18n } from "@/lib/i18n";
@@ -209,7 +210,7 @@ export const DashboardHeader = () => {
           <CircleHelp className="size-[19px]" />
         </Link>
 
-        <UserButton />
+        <UserButton voceExtra={<VoceMenuAnalytics />} />
       </div>
     </header>
   );
