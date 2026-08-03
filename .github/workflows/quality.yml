@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   static-checks:
+    outputs:
+      codice: ${{ steps.cambiamenti.outputs.codice }}
     runs-on: ubuntu-latest
     # ── I CONTROLLI STATICI, DA SOLI (30/7) ─────────────────────────────────
     # Questo job faceva anche le dodici suite del browser, in fila: sedici
@@ -42,6 +44,46 @@ jobs:
       BASE_URL: "http://localhost:3000"
     steps:
       - uses: actions/checkout@v5
+      # ── ⚠️ QUESTO COMMIT TOCCA IL CODICE, O SOLO DOCUMENTI? (3/8) ───────────
+      # I 2.000 minuti mensili si sono esauriti in tre giorni. Una parte se n'e'
+      # andata in corse su commit che cambiavano SOLO `.md` e `.html`: sette su
+      # cinquantaquattro dal 1° agosto, ognuna a ventitre' minuti pieni.
+      #
+      # I controlli statici girano SEMPRE, e non e' prudenza: `roadmap-consistency`
+      # legge ROADMAP.md, CONTINUA.md e docs/STATO.html — un commit di sola
+      # documentazione puo' romperlo davvero, ed e' successo oggi. Sono le
+      # quattro suite del BROWSER a non avere niente da dire su un file di
+      # testo, e sono loro sedici dei ventitre' minuti.
+      #
+      # ⚠️ NEL DUBBIO SI PROVA TUTTO. Se il confronto non si puo' fare — ramo
+      # nuovo, cronologia riscritta, API muta — la risposta e' «codice», non
+      # «documenti»: sbagliare per eccesso costa minuti, sbagliare per difetto
+      # manda in produzione roba non provata.
+      - id: cambiamenti
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIMA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -u
+          if [ -z "${PRIMA}" ] || [ "${PRIMA}" = "0000000000000000000000000000000000000000" ]; then
+            echo "codice=si" >> "$GITHUB_OUTPUT"
+            echo "nessun termine di paragone: si prova tutto"
+            exit 0
+          fi
+          FILE=$(gh api "repos/${GITHUB_REPOSITORY}/compare/${PRIMA}...${GITHUB_SHA}" --jq '.files[].filename' 2>/dev/null || true)
+          if [ -z "${FILE}" ]; then
+            echo "codice=si" >> "$GITHUB_OUTPUT"
+            echo "elenco dei file non leggibile: si prova tutto"
+            exit 0
+          fi
+          if echo "${FILE}" | grep -qvE '\.(md|html)$' || echo "${FILE}" | grep -q '^\.github/'; then
+            echo "codice=si" >> "$GITHUB_OUTPUT"
+            echo "il commit tocca il codice: suite del browser attive"
+          else
+            echo "codice=no" >> "$GITHUB_OUTPUT"
+            echo "solo documentazione: le suite del browser si saltano"
+          fi
+          echo "${FILE}" | sed 's/^/  /'
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -138,6 +180,7 @@ jobs:
   # oggi e' lo scambio giusto.
   browser:
     needs: static-checks
+    if: needs.static-checks.outputs.codice == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:

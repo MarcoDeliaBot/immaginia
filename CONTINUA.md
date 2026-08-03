@@ -231,6 +231,39 @@ unitarie pertinenti verdi e **50/50 in browser** a 390×844 su testo nativo,
 `lang`, `dir`, stile calcolato e overflow. Resta esterna soltanto la revisione
 professionale madrelingua, che una prova software non può certificare.
 
+
+### 3/8 (sera) — le corse su commit di sola documentazione si saltano
+
+Marco ha deciso di **pagare l'eccedenza** dei minuti nel breve periodo, con un
+budget a 30 $. Il che rende la riduzione dei consumi un lavoro con un prezzo
+scritto sopra, non un'igiene astratta.
+
+**Che cosa cambia.** `static-checks` gira **sempre** — e non è prudenza:
+`roadmap-consistency` legge ROADMAP.md, CONTINUA.md e `docs/STATO.html`, quindi
+un commit di sola documentazione può romperlo davvero, ed è successo oggi. Sono
+le **quattro suite del browser** a non avere niente da dire su un file di testo,
+e sono loro **sedici dei ventitré minuti**.
+
+Un passo in cima al job chiede a GitHub quali file sono cambiati e mette il
+verdetto in un output; i job del browser hanno un `if` su quello.
+
+⚠️ **Nel dubbio si prova tutto.** Ramo nuovo, cronologia riscritta, API muta →
+la risposta è «codice». Sbagliare per eccesso costa minuti; sbagliare per
+difetto manda in produzione roba non provata. E `.github/**` conta come codice:
+un cambio al workflow va provato, compreso questo.
+
+**Quanto vale.** Dal 1° agosto, 7 commit su 54 toccavano solo `.md`/`.html`:
+sarebbero stati 7 × 16 = **112 minuti**, cioè il 5% del piano mensile, spesi per
+provare un browser contro del testo.
+
+### ⚠️ E la parte che non è codice: le corse sono troppe perché le faccio io
+
+Ventuno al giorno. La metà sono mie, e diverse erano correzioni di documenti
+spinte una per una. **Il risparmio più grande non è nel workflow: è smettere di
+spingere a ogni riga.** Accorpare i commit e usare `[skip ci]` sui documenti —
+come già fatto due volte oggi — vale più di ogni ottimizzazione fatta finora:
+a dieci corse al giorno il conto passa da 76 a 29 dollari al mese.
+
 ---
 
 ## 3 agosto 2026 — Google Analytics entra in coda (voce 31)
