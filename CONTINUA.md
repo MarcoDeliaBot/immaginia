@@ -769,6 +769,12 @@ nove voci, ognuna corrispondente a una riga del confronto. Vale anche per
   `COSA_C_E_NEL_PRO` promette «senza limite giornaliero» su un tetto mai
   costruito.
 
+⚠️ Scritte anche nella **coda corrente come voce 30** (2/8, su domanda di
+Marco: «hai inserito questa cosa nella roadmap?»). Non bastava averle qui: una
+voce aperta che vive solo in una nota di diario è **persa**, ed è precisamente
+il difetto per cui esiste la coda in cima al file — «le code dicono la verità»,
+release 49. Il diario racconta cosa è successo; la coda dice cosa manca.
+
 ### Verificato su cosa
 
 ⚠️ Durante il lavoro l'altra sessione ha committato **due volte** (release 96,
