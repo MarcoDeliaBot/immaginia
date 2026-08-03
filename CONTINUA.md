@@ -233,6 +233,53 @@ professionale madrelingua, che una prova software non può certificare.
 
 ---
 
+## 3 agosto 2026 — l'elenco che sorvegliava tutti, e che non sorvegliava nessuno
+
+Voce **0a**, chiesta da Marco: «procedi con la 0a».
+
+### Che cosa c'era di rotto
+
+`CODA_CANONICA` controllava le due code derivate, ma **nessuno controllava lei**.
+Una voce scritta nella tabella di ROADMAP.md e dimenticata nell'elenco era
+invisibile: il 3/8 è successo alla voce 30, con il gate a 483/483 verde.
+
+Non era un difetto del controllo, era la sua forma: **un elenco non può
+accorgersi di ciò che non contiene.** E la rel. 73 non era bastata perché aveva
+spostato il punto di dimenticanza di un anello invece di chiuderlo — sopra ogni
+elenco scritto a mano ne serve un altro, finché uno non si aggancia a qualcosa
+che si tiene aggiornato per forza: la tabella che la persona legge.
+
+### La scelta che regge tutto: si deriva il numero, non la frase
+
+Generare `stato` e `pubblica` dal titolo della tabella sarebbe stato più
+«automatico» e sbagliato: STATO.html parla a chi sviluppa, la roadmap pubblica a
+chi usa Immaginia. Derivare le frasi le obbligherebbe a dire la stessa cosa con
+le stesse parole — cioè peggiorerebbe la pagina pubblica per comodità di un
+controllo. Si deriva l'**insieme** delle voci; le frasi restano dichiarate, ma
+la loro **esistenza** diventa obbligatoria. Da qui il campo `voce`.
+
+### ⚠️ Il collaudo, e il difetto che ha trovato NEL CONTROLLO
+
+Quattro guasti introdotti apposta e ripristinati: riga nuova nella tabella
+(`scoperte: 99`), riga tolta dalla tabella (`fantasmi: 4`), `voce` mancante
+(`senza: SDK plugin`), numero doppio (`doppie: 4`). Tutti rossi, tutti per il
+motivo giusto.
+
+E il terzo ha scoperto un difetto **nel controllo appena scritto**: senza `voce`,
+`fantasmi` diventava `[undefined]` — rosso, giusto — ma `[undefined].join(", ")`
+è la stringa vuota, quindi stampava **«fantasmi: nessuno»**. Un rosso che dice
+di non aver trovato niente manda a cercare nel posto sbagliato. È la famiglia
+della «verifica che passa per il motivo sbagliato» in una forma nuova: falliva
+per il motivo giusto e lo **raccontava male**. Nessuno se ne sarebbe accorto
+senza rompere il controllo apposta.
+
+### Verifica
+
+`test:roadmap-consistency` **494/494** (erano 488), typecheck pulito, lint a
+zero warning.
+
+---
+
 ## 3 agosto 2026 — la coda ha un ordine, e tre voci escono dall'ombra
 
 Seguito dell'audit. Marco: «ordina tutto in ordine di priorità, scrivi quello

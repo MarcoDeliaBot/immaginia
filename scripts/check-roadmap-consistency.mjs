@@ -2258,7 +2258,7 @@ check(
 // un lavoro si sposta UNA riga da `CODA_CANONICA` a `CHIUSE`, e le due code
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
-  { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
+  { voce: 4, nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
   // 2/8: l'animazione dei testi nell'export e' USCITA da questa voce (chiusa).
   // 3/8: sono uscite anche le TRANSIZIONI, collegate davvero. Restano due.
   //
@@ -2275,47 +2275,135 @@ const CODA_CANONICA = [
   // «Restano due cose» li faceva leggere come un debito verso qualcuno, e la
   // roadmap pubblica non deve confondere quello che abbiamo promesso con quello
   // che ci piacerebbe fare. Il gate segue il testo, non lo vincola.
-  { nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "il ritaglio dell'inquadratura e i keyframe" },
-  { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
-  { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
+  { voce: 6, nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "il ritaglio dell'inquadratura e i keyframe" },
+  { voce: 9, nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
+  { voce: 10, nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
   // venticinque sezioni. La categoria e i cinque preset sono consegnati dalla
   // rel. 76; queste sono il resto, ognuna col suo confine in ROADMAP.md.
-  { nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
-  { nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
-  { nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
+  { voce: 11, nome: "hero: coppia responsive", stato: "coppia desktop+mobile collegata", pubblica: "coppia desktop e telefono collegata" },
+  { voce: 12, nome: "hero: AI a livelli", stato: "generazione AI con i livelli separati", pubblica: "hero generata dall'AI con i testi che restano modificabili" },
+  { voce: 15, nome: "hero: modelli", stato: "Hero: modelli professionali", pubblica: "odelli pronti per le hero" },
   // Segnalata da Marco il 2/8 con la repo LongCat-Video. Il modello non si
   // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
-  { nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
+  { voce: 22, nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
   // ── Le sei voci chieste da Marco il 2/8, dopo la release 96 ──────────────
-  { nome: "analytics sotto l'avatar", stato: "Analytics sotto l&apos;avatar", pubblica: "Analytics nel menu del tuo avatar" },
-  { nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
-  { nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
-  { nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
+  { voce: 23, nome: "analytics sotto l'avatar", stato: "Analytics sotto l&apos;avatar", pubblica: "Analytics nel menu del tuo avatar" },
+  { voce: 24, nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
+  { voce: 25, nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
+  { voce: 26, nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
   // 2/8, corretta: Marco intendeva i PROGETTI/MODELLI, non i prompt. E la
   // metà che manca non è il flag: è il controllo nella rotta.
-  { nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
-  { nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
+  { voce: 29, nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
+  { voce: 28, nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
   // ── 3/8: LA VOCE CHE HA DIMOSTRATO IL LIMITE DI QUESTO ELENCO ─────────────
   // La voce 30 e' stata scritta in ROADMAP.md e in CONTINUA.md il 3/8 (commit
   // 8802cc6) e in NESSUN'ALTRA superficie. Questo controllo era verde
   // 483 su 483 mentre succedeva, e non per un difetto: **per costruzione**.
-  // Guarda che ogni voce DI QUESTO ELENCO compaia nelle due code; una voce che
-  // a questo elenco non e' stata data non esiste per lui.
+  // Guardava che ogni voce DI QUESTO ELENCO comparisse nelle due code; una voce
+  // che a questo elenco non era stata data non esisteva per lui.
   //
-  // E' esattamente il difetto della rel. 73 spostato di un anello: allora
-  // ogni coda derivava per conto suo, adesso derivano tutte da qui — ma QUI si
-  // scrive a mano, quindi il punto di dimenticanza si e' spostato, non chiuso.
-  // Il rimedio vero e' la voce 0a della coda: **derivare questo elenco dalla
-  // tabella di ROADMAP.md**, cosi' che aggiungere una riga alla tabella sia
-  // l'unico gesto possibile. Finche' non c'e', questa riga la aggiunge a mano
-  // chi legge — ed e' bene che sia scritto perche' non sembri sufficiente.
-  { nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
+  // ✅ CHIUSO IL 3/8 (voce 0a). Il campo `voce` qui sopra e il controllo di
+  // COMPLETEZZA piu' sotto legano ogni riga al suo numero nella tabella di
+  // ROADMAP.md, nelle due direzioni. Adesso una riga aggiunta alla tabella e
+  // dimenticata qui e' ROSSA, e una riga rimasta qui dopo essere sparita dalla
+  // tabella pure. Il gesto minimo torna a essere UNO SOLO.
+  { voce: 30, nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
   // Le quattro richieste MCP di Marco del 31/7 rimaste aperte dopo la rel. 79.
 ];
+// ═══════════════════════════════════════════════════════════════════════════
+// L'ELENCO SI DERIVA DALLA TABELLA (3/8, voce 0a) — il gesto torna a essere UNO
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// `CODA_CANONICA` sorvegliava le due code derivate, ma NESSUNO sorvegliava lei.
+// Quindi una voce scritta nella tabella di ROADMAP.md e non aggiunta qui era
+// **invisibile**: il 3/8 e' successo alla voce 30, con questo file a 483/483
+// verde mentre la coda perdeva un pezzo. Non era un difetto del controllo, era
+// la sua forma — verificava le voci del proprio elenco, e un elenco non puo'
+// accorgersi di cio' che non contiene.
+//
+// La rel. 73 aveva gia' fatto questo ragionamento un anello piu' in la': prima
+// ogni coda derivava per conto suo, e la cura fu farle derivare tutte da qui.
+// Ma «qui» si scriveva a mano, quindi il punto di dimenticanza si era spostato
+// di un passo, non chiuso. Sopra ogni elenco scritto a mano ne serve un altro,
+// finche' uno non si aggancia a una cosa che si tiene aggiornata **per forza**:
+// la tabella che la persona legge.
+//
+// ── PERCHE' SI DERIVA IL NUMERO E NON LA FRASE ──
+// La tentazione era generare `stato` e `pubblica` dal titolo della tabella. E'
+// sbagliato, e per una ragione di prodotto: `docs/STATO.html` parla a chi
+// sviluppa e la roadmap pubblica a chi usa Immaginia — «Home davvero per
+// lingua» diventa «Home diverse per lingua, non solo tradotte». Derivare la
+// frase costringerebbe le tre superfici a dire la stessa cosa con le stesse
+// parole, cioe' peggiorerebbe la pagina pubblica per comodita' di un controllo.
+//
+// Quello che DEVE essere derivato e' l'**insieme** delle voci aperte, non il
+// modo di nominarle. Le frasi restano dichiarate; a essere obbligatoria e' la
+// loro **esistenza**. Da qui il campo `voce`, e i tre controlli qui sotto.
+const inizioMiei = roadmap.indexOf("### Miei — li posso fare da solo");
+const inizioNonMiei = roadmap.indexOf("### Non miei");
+check(
+  inizioMiei > 0 && inizioNonMiei > inizioMiei,
+  "la tabella «Miei» di ROADMAP.md si trova ancora al suo posto",
+);
+// Solo le righe-voce: `| 4 | **Titolo** | confine |`. L'intestazione e il
+// separatore non hanno un numero, quindi cadono da soli.
+const VOCI_TABELLA = [
+  ...roadmap.slice(inizioMiei, inizioNonMiei).matchAll(/^\| (\d+) \| \*\*/gm),
+].map((m) => Number(m[1]));
+const VOCI_ELENCO = CODA_CANONICA.map((v) => v.voce);
+// ⚠️ I NUMERI VALIDI SI SEPARANO SUBITO, e non e' pignoleria: e' un difetto
+// trovato collaudando questo controllo apposta per vederlo fallire (3/8).
+// Togliendo un `voce` a una riga, `fantasmi` diventava `[undefined]` —
+// lunghezza 1, quindi rosso — ma `[undefined].join(", ")` e' la stringa vuota,
+// quindi il messaggio stampava «fantasmi: nessuno». Un rosso che dichiara di
+// non aver trovato niente manda chi legge a cercare nel posto sbagliato, ed e'
+// la stessa famiglia della «verifica che passa per il motivo sbagliato»: qui
+// falliva per quello giusto, ma lo raccontava male. Le righe senza numero le
+// segnala gia' `senzaNumero`; questi due controlli guardano solo i numeri veri.
+const VOCI_VALIDE = VOCI_ELENCO.filter((n) => Number.isInteger(n));
+
+check(
+  VOCI_TABELLA.length > 0,
+  `la tabella «Miei» espone le sue voci (${VOCI_TABELLA.length} trovate)`,
+);
+// ⚠️ OGNI RIGA DELL'ELENCO PORTA UN NUMERO. Senza questo, aggiungere una riga
+// senza `voce` la farebbe sfuggire ai due controlli qui sotto — cioe' si
+// ricostruirebbe il buco appena chiuso, un livello piu' in basso.
+const senzaNumero = CODA_CANONICA.filter((v) => !Number.isInteger(v.voce));
+check(
+  senzaNumero.length === 0,
+  `ogni riga di CODA_CANONICA dichiara la sua voce (senza: ${senzaNumero.map((v) => v.nome).join(", ") || "nessuna"})`,
+);
+// ── DIREZIONE 1: la tabella comanda. Una voce scritta li' e non sorvegliata
+// qui e' esattamente il caso della 30.
+const nonSorvegliate = VOCI_TABELLA.filter((n) => !VOCI_ELENCO.includes(n));
+check(
+  nonSorvegliate.length === 0,
+  `ogni voce della tabella ha la sua riga in CODA_CANONICA (scoperte: ${nonSorvegliate.join(", ") || "nessuna"})`,
+);
+// ── DIREZIONE 2: e al contrario. Una riga che resta qui dopo che la voce e'
+// sparita dalla tabella fa promettere a STATO.html e alla roadmap pubblica un
+// lavoro che non esiste piu' — con il gate che PRETENDE che continuino a
+// prometterlo. E' successo alla voce 7 (editoriale/RTL): chiudendola andavano
+// tolte tre righe da tre file, e nessun controllo lo imponeva.
+const fantasmi = VOCI_VALIDE.filter((n) => !VOCI_TABELLA.includes(n));
+check(
+  fantasmi.length === 0,
+  `nessuna riga di CODA_CANONICA sopravvive alla sua voce (fantasmi: ${fantasmi.join(", ") || "nessuno"})`,
+);
+// Due righe sullo stesso numero significano due frasi da tenere allineate per
+// una voce sola: il modo piu' silenzioso di farne divergere una.
+const doppioni = VOCI_VALIDE.filter((n, i) => VOCI_VALIDE.indexOf(n) !== i);
+check(
+  doppioni.length === 0,
+  `nessuna voce compare due volte in CODA_CANONICA (doppie: ${doppioni.join(", ") || "nessuna"})`,
+);
+
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la
 // frase ovunque pescherebbe le note di release che la nominano per dire che e'
 // CHIUSA — cioe' il gate leggerebbe una chiusura e la scriverebbe come apertura.

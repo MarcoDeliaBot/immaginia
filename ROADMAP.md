@@ -184,7 +184,7 @@ come è sparita la 30.
 
 | | Che cosa | Perché prima |
 |---|---|---|
-| **0a** | **`CODA_CANONICA` va derivata da ROADMAP.md**, non scritta a mano | Il gate verifica che ogni voce **del suo elenco** compaia nelle due code. Una voce che a quell'elenco non è stata data è **invisibile**: è successo il 3/8 alla voce 30, aggiunta a ROADMAP.md e a nessun'altra superficie, con 483/483 verde. È lo stesso difetto della rel. 73 spostato di un anello — prima derivava a mano la coda, adesso deriva a mano l'elenco che controlla la coda |
+| ✅ **0a** | ~~`CODA_CANONICA` va derivata da ROADMAP.md~~ | **Chiusa il 3/8.** Ogni riga porta il numero della sua voce, e sei controlli nuovi legano l'elenco alla tabella **nelle due direzioni**: una voce aggiunta alla tabella e dimenticata nell'elenco è rossa (era il caso della 30), e una riga rimasta nell'elenco dopo che la voce è sparita dalla tabella pure (era il caso della 7). Dettaglio e collaudo nella sezione **«3 AGOSTO — l'elenco che sorvegliava tutti»** più sotto |
 | **0b** | **`PIANI_A_PAGAMENTO_ATTIVI` è codice morto**, e `/prezzi` non dichiara che non si può comprare | Il commento sopra la costante dice che è ciò «che impedisce alle pagine pubbliche di vendere un abbonamento che non si può comprare» e che «si cambia questa riga, non sei pagine». **Nessun file la importa**: cambiarla non cambia niente. La frase «i piani a pagamento sono in arrivo» su `/immaginia-vs-canva` è prosa scritta a mano, e `/prezzi` — la pagina dei prezzi — non la dice affatto: mostra Pro a 7,90 € con un pulsante «Passa a Pro» |
 | **0c** | **La sezione Creators non ha una prova in browser** | Porta un `data-testid="roadmap-creators-program"` che **nessun file usa**. È la superficie che ha tenuto `main` rosso dodici ore: è esattamente il caso per cui esiste la regola «una funzione senza prova in browser non è consegnata» |
 | **0d** | **Il changelog pubblico salta due funzioni del 3/8** | ⚠️ **Corretta**: non è più «fermo al 2/8» — le release 100, 101 e 102 ci sono. Ma **barcode artistico** e **transizioni video**, consegnate il 3/8 senza numero, non sono in nessuna voce: chi legge `/changelog` non sa che esistono. Si chiude infilandole nella prossima release che prende un numero |
@@ -423,6 +423,82 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 3 AGOSTO — l'elenco che sorvegliava tutti, e che non sorvegliava nessuno
+
+Voce **0a**, chiesta da Marco. È la più importante delle sei del suo scaglione
+perché chiude una **categoria** di difetti, non un caso.
+
+### Il difetto
+
+`CODA_CANONICA` sorvegliava le due code derivate — `docs/STATO.html` e la
+roadmap pubblica — ma **nessuno sorvegliava lei**. Quindi una voce scritta nella
+tabella di ROADMAP.md e non aggiunta all'elenco era **invisibile**: il 3/8 è
+successo alla voce 30, con questo controllo a **483/483 verde** mentre la coda
+perdeva un pezzo.
+
+Non era un difetto del controllo: era la sua **forma**. Verificava le voci del
+proprio elenco, e un elenco non può accorgersi di ciò che non contiene.
+
+### Perché la rel. 73 non era bastata
+
+La release 73 aveva già fatto questo ragionamento un anello più in là: prima
+ogni coda derivava per conto suo, e la cura fu farle derivare **tutte da qui**.
+Ma «qui» si scriveva a mano — quindi il punto di dimenticanza si era **spostato
+di un passo, non chiuso**. Sopra ogni elenco scritto a mano ne serve un altro,
+finché uno non si aggancia a qualcosa che si tiene aggiornato **per forza**: la
+tabella che la persona legge.
+
+### ⚠️ Si deriva il NUMERO, non la frase — e la differenza è di prodotto
+
+La strada ovvia era generare `stato` e `pubblica` dal titolo della tabella. È
+sbagliata: `docs/STATO.html` parla a chi sviluppa e la roadmap pubblica a chi
+usa Immaginia — «Home davvero per lingua» diventa «Home diverse per lingua, non
+solo tradotte». Derivare la frase costringerebbe le tre superfici a dire la
+stessa cosa con le **stesse parole**, cioè peggiorerebbe la pagina pubblica per
+comodità di un controllo.
+
+Quello che deve essere derivato è l'**insieme** delle voci aperte, non il modo
+di nominarle. Le frasi restano dichiarate; a diventare obbligatoria è la loro
+**esistenza**.
+
+### I sei controlli
+
+| | Che cosa impedisce |
+|---|---|
+| la tabella «Miei» è al suo posto | che il parser trovi zero righe e i controlli passino a vuoto |
+| espone le sue voci (15 trovate) | lo stesso, detto col numero |
+| ogni riga dichiara la sua voce | una riga senza numero sfuggirebbe ai due seguenti — cioè si ricostruirebbe il buco un livello più in basso |
+| ogni voce della tabella ha la sua riga | **il caso della 30** |
+| nessuna riga sopravvive alla sua voce | **il caso della 7**: chiudendola andavano tolte tre righe da tre file, e nessuno lo imponeva |
+| nessuna voce due volte | due frasi da tenere allineate per una voce sola |
+
+### Il collaudo: quattro rossi, tutti per il motivo giusto
+
+Un verde non dimostra niente finché non lo si è visto diventare rosso. Provati
+uno per uno, guastando apposta e ripristinando:
+
+| Guasto introdotto | Esito |
+|---|---|
+| riga `\| 99 \|` aggiunta alla tabella, non all'elenco | 🔴 `scoperte: 99` |
+| riga della voce 4 tolta dalla tabella | 🔴 `fantasmi: 4` |
+| `voce:` tolto a una riga dell'elenco | 🔴 `senza: SDK plugin` |
+| due righe sullo stesso numero | 🔴 `doppie: 4` |
+
+### ⚠️ E il collaudo ha trovato un difetto NEL CONTROLLO
+
+Togliendo un `voce` a una riga, `fantasmi` diventava `[undefined]` — lunghezza
+1, quindi rosso — ma `[undefined].join(", ")` è la stringa vuota, quindi il
+messaggio stampava **«fantasmi: nessuno»**. Un rosso che dichiara di non aver
+trovato niente manda chi legge a cercare nel posto sbagliato.
+
+È la stessa famiglia della «verifica che passa per il motivo sbagliato», in una
+forma nuova: qui falliva per il motivo **giusto**, ma lo **raccontava male**.
+Corretto separando i numeri validi prima dei due confronti — le righe senza
+numero le segnala già il controllo dedicato. **Nessuno se ne sarebbe accorto
+senza rompere il controllo apposta.**
 
 ---
 
