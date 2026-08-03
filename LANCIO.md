@@ -8,22 +8,45 @@
 
 ---
 
-## 1 · Sito di prova gemello ⭐ la più importante
+## 1 · Sito di prova gemello — ✅ **quasi tutto fatto** *(corretto il 3/8)*
 
-**Perché:** finché non c'è, ogni prova si fa in produzione. Va fatto **prima**
-di far entrare i beta tester.
+> **Questa pagina ti dava per fare una cosa che avevi già fatto.** Te ne sei
+> accorto tu, ed era vero: verificato interrogando Vercel, **l'anteprima del
+> ramo `staging` esiste e risponde**. Anche il codice del gemello è pronto dal
+> 2 agosto — cartello «sito di prova», riconoscimento dell'ambiente, e
+> `/api/health` che pubblica un'impronta del database per confrontare i due.
 
-**Costo:** zero.
+- [x] **Vercel** → ramo `staging` fra i Preview branch — **fatto**, l'anteprima
+      si costruisce
+- [ ] **Neon** → ramo `staging` del database, e la sua connection string come
+      `DATABASE_URL` dell'ambiente **Preview**
 
-- [ ] **Vercel** → progetto Immaginia → Settings → Git → aggiungi il ramo
-      `staging` fra i Preview branch (le anteprime sono incluse nel piano gratuito)
-- [ ] **Neon** → il tuo progetto → *Branches* → **New branch** dal ramo principale,
-      chiamalo `staging`
-- [ ] Copia la connection string del ramo nuovo
-- [ ] **Vercel** → Settings → Environment Variables → ambiente **Preview** →
-      `DATABASE_URL` = quella stringa
+### L'unica cosa che devi fare tu: un controllo da trenta secondi
 
-Poi dimmelo e collego il resto.
+Non posso verificarlo io perché l'anteprima è protetta da Vercel
+Authentication, e da fuori non si legge. Tu sei già collegato.
+
+1. Apri
+   `https://immaginia-git-staging-marcodeliabots-projects.vercel.app/api/health`
+2. Guarda il valore di **`impronta`**
+3. Confrontalo con quello di `https://www.immaginia.com/api/health`, che oggi è
+   **`f00e0e51`**
+
+**Se sono DIVERSE** → il database è separato, il gemello è completo e questa
+voce si chiude.
+**Se sono UGUALI** → ⚠️ l'anteprima sta scrivendo sui **dati di produzione**:
+manca il passo Neon qui sopra, ed è il guasto silenzioso per cui quell'impronta
+è stata costruita.
+
+Dimmi il risultato e chiudo io il resto.
+
+### E una cosa da sapere comunque
+
+Il gemello è **fermo al 2 agosto**, quarantatré commit dietro la produzione:
+nessuno spinge `main` su `staging` e non c'è nessun automatismo che lo faccia.
+Un gemello che non si aggiorna è una fotografia. Posso aggiungerlo io alla CI
+quando vuoi — è una manciata di righe, ma tocca il deploy e preferisco che sia
+una tua decisione.
 
 ---
 

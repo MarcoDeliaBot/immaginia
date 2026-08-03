@@ -38,6 +38,21 @@ const gruppiSuite = read("e2e/suite-groups.mjs");
 
 const version = roadmap.match(/roadmap `([^`]+)`/)?.[1];
 check(Boolean(version), "ROADMAP.md espone una versione canonica");
+// ── ⚠️ UNA SOLA RIGA «AGGIORNATA» (3/8) ────────────────────────────────────
+// Ce n'erano DUE. La seconda era ferma alla release 99 ed è rimasta lì per
+// quattro release: la release 100 (`a95965f`) ne ha scritta una nuova invece di
+// aggiornare quella che c'era, e nessuno se n'è accorto perché **questo file
+// legge la PRIMA occorrenza** — `roadmap.match()` senza `g` si ferma al primo
+// risultato, quindi la copia stantia era invisibile per costruzione.
+//
+// È la stessa forma dei difetti di oggi: un controllo che guarda un punto solo
+// non sa dirti se dietro ce n'è un altro che dice il contrario. Qui il rimedio
+// è banale — si contano.
+const righeAggiornata = (roadmap.match(/^> Aggiornata:/gm) ?? []).length;
+check(
+  righeAggiornata === 1,
+  `ROADMAP.md ha UNA sola riga «Aggiornata» (trovate: ${righeAggiornata})`,
+);
 
 const versioned = [
   ["route pubblica", publicPage],
