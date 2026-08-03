@@ -427,6 +427,28 @@ sezione promette compensi in denaro. Vedi la voce nella tabella «Non miei».
 
 ---
 
+## ✅ 3 AGOSTO — la distanza dal codice, e l'intensità che andava al contrario
+
+Marco: «devo poter gestire la distanza del barcode dall'immagine (dove il valore
+0 si toccano)». Chiesta una cosa, uscite due.
+
+**La distanza c'è**, 0–1,5× l'altezza delle barre, e a zero il cursore scrive
+«si toccano» invece di «0.00×». ⚠️ Lo spazio si toglie al **disegno**, mai al
+codice: una prova lo verifica su tre distanze diverse, perché allontanare il
+disegno accorciando le barre sarebbe invisibile a occhio e fatale per il lettore.
+È sparito anche il margine fisso del 5% che le sagome si portavano dietro: la
+distanza mostrata è quella vera.
+
+⚠️ **E l'intensità andava al contrario.** A zero riempiva l'intera area del
+disegno — più inchiostro invece di meno — perché la formula era giusta per il
+modello vecchio, con la sagoma dentro le barre. Adesso l'intensità è **quanto è
+alto il disegno**: a zero resta il barcode di sempre, e i vuoti della sagoma
+restano a qualunque valore. Il verso vecchio li fondeva, quindi le orecchie di
+un gatto sparivano appena si toccava il cursore.
+
+78 unitarie e **40 in browser**: a distanza zero il vuoto misurato sul disegno è
+**0**, alzando il cursore diventa 120.
+
 ## ✅ 3 AGOSTO — «l'immagine si deve vedere»: quattro difetti in fila
 
 Marco, con una schermata di come lo vuole. Aveva ragione, e il difetto non era

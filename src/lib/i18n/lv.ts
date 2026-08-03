@@ -2212,4 +2212,6 @@ export const lv: Record<TranslationKey, string> = {
   "bc.zone.intera": "Whole",
   "bc.artHeight": "Artwork height",
   "bc.artHeightNote": "The artwork grows above the code: the taller it is, the more the shape reads. At zero it stays inside the bars.",
+  "bc.artGap": "Distance from the code",
+  "bc.artGapZero": "touching",
 };

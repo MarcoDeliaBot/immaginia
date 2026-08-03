@@ -26,7 +26,12 @@ import type { TranslationKey } from "@/lib/i18n";
 
 import { areaArtistica, centroNormalizzato, type GeometriaBarcode } from "./geometria";
 import { conIntensita, segmentiDiColonna, type SorgenteSagoma } from "./maschera";
-import { altezzaArteValida, clamp, type ConfigBarcode } from "./tipi";
+import {
+  altezzaArteValida,
+  clamp,
+  distanzaArteValida,
+  type ConfigBarcode,
+} from "./tipi";
 
 /** Due rettangoli che si toccano lasciano una cucitura visibile ingrandendo. */
 const SALDATURA = 0.35;
@@ -85,6 +90,7 @@ export const disegnaBarcode = ({
     config.protectedZoneRatio,
     // In standard non si estende niente: il percorso di sempre resta identico.
     sorgente ? altezzaArteValida(config.artHeight) : 0,
+    sorgente ? distanzaArteValida(config.artGap) : 0,
   );
   const giu = area.estensione;
   const altezzaTotale = geometria.altezza + giu;

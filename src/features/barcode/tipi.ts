@@ -133,6 +133,16 @@ export interface ConfigBarcode {
    * barcode qualunque.
    */
   artHeight?: number;
+  /**
+   * Quanto spazio resta fra il fondo del disegno e la cima del codice (3/8),
+   * in multipli dell'altezza delle barre. **A zero si toccano.**
+   *
+   * Chiesto da Marco guardando l'anteprima: il vuoto c'era e non si governava.
+   * Nasce da qui e non da `padding`, che è il margine INTERNO della sagoma
+   * dentro la sua area: due cose diverse che sommandosi darebbero un numero
+   * mostrato che non corrisponde alla distanza vera.
+   */
+  artGap?: number;
   colors: string[];
   backgroundColor: string | null;
   displayValue: boolean;
@@ -203,6 +213,24 @@ export const altezzaArteValida = (v: unknown): number =>
     ? clamp(v, ALTEZZA_ARTE_MIN, ALTEZZA_ARTE_MAX)
     : ALTEZZA_ARTE_PREDEFINITA;
 
+// ── LA DISTANZA FRA IL DISEGNO E IL CODICE ─────────────────────────────────
+/**
+ * ⚠️ Il minimo è ZERO, e zero vuol dire **si toccano** — non «quasi».
+ *
+ * È la richiesta di Marco alla lettera. Un minimo di sicurezza qui non
+ * servirebbe a niente: il disegno che sfiora la striscia non toglie un solo
+ * pixel al codice, perché la fascia protetta è calcolata a parte e resta
+ * intera. Quello che si tocca è il bordo, non il contenuto.
+ */
+export const DISTANZA_ARTE_MIN = 0;
+export const DISTANZA_ARTE_MAX = 1.5;
+export const DISTANZA_ARTE_PREDEFINITA = 0.25;
+
+export const distanzaArteValida = (v: unknown): number =>
+  typeof v === "number" && Number.isFinite(v)
+    ? clamp(v, DISTANZA_ARTE_MIN, DISTANZA_ARTE_MAX)
+    : DISTANZA_ARTE_PREDEFINITA;
+
 /** 5 MB: oltre, il tempo di lettura e di elaborazione si sente sul dito. */
 export const LIMITE_FILE_BYTE = 5 * 1024 * 1024;
 /** La griglia della maschera: più fine di così non si vedrebbe. */
@@ -249,6 +277,7 @@ export const configPredefinita = (
   intensity: 100,
   protectedZoneRatio: ZONA_PROTETTA_PREDEFINITA,
   artHeight: ALTEZZA_ARTE_PREDEFINITA,
+  artGap: DISTANZA_ARTE_PREDEFINITA,
   colors: ["#1a1533"],
   backgroundColor: "#ffffff",
   displayValue: true,

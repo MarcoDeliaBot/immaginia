@@ -20,6 +20,8 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // 3 agosto — la distanza dal codice, chiesta da Marco guardando l'anteprima.
+  "Sul codice a barre artistico adesso decidi tu quanto spazio lasciare fra il disegno e il codice: portando il cursore a zero si toccano. E il cursore dell'intensità fa quello che dice — a zero resta il codice normale, alzandolo il disegno cresce, e la forma non perde i suoi vuoti a nessun valore",
   // 3 agosto — il barcode artistico, dopo la segnalazione di Marco: la sagoma
   // non si vedeva.
   "I codici a barre artistici adesso si vedono davvero: il disegno cresce sopra il codice invece di stare schiacciato dentro le barre, e puoi decidere quanto è alto. La striscia del codice resta intera sotto — quindi si legge come prima, non peggio. Nel pannello l'anteprima è salita subito sotto il formato, così vedi l'effetto mentre muovi i comandi, e tutte le voci che non servono a tutti si richiudono: da chiuse l'intestazione ti dice comunque cosa hai scelto",

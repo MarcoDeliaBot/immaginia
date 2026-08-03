@@ -19,6 +19,7 @@ import { sanificaSvg } from "@/features/barcode/svg-sanifica";
 import { sagomaPerId } from "@/features/barcode/sagome";
 import {
   ALTEZZA_ARTE_MAX,
+  DISTANZA_ARTE_MAX,
   configPredefinita,
   type FormatoBarcode,
 } from "@/features/barcode/tipi";
@@ -208,6 +209,75 @@ describe("il disegno artistico", () => {
     }
   });
 
+  it("⚠️ la distanza dal codice si governa, e a ZERO si toccano davvero", () => {
+    // La richiesta di Marco alla lettera: «dove il valore 0 si toccano».
+    // Si misura sul disegno, non sul parametro: si prende una colonna che porta
+    // sagoma e si guarda dove finisce il suo tratto artistico rispetto a dove
+    // comincia la striscia del codice.
+    const g = geometriaDi("IMMAGINIA-2026", "CODE128");
+    const base = {
+      ...configPredefinita("CODE128", "IMMAGINIA-2026"),
+      mode: "artistic" as const,
+      intensity: 100,
+    };
+    /** Il vuoto più piccolo fra un tratto artistico e la cima del codice. */
+    const distanzaVera = (gap: number) => {
+      const svg = disegnaBarcode({
+        geometria: g,
+        config: { ...base, artGap: gap },
+        sorgente: sorgenteOnda,
+      });
+      const altezzaSvg = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)?.[1] ?? 0);
+      const giu = altezzaSvg - g.altezza;
+      const cimaCodice = Math.min(...g.barre.map((b) => b.y)) + giu;
+      const pezzi = rettangoli(svg).filter((r) => r.w < g.larghezza * 0.9);
+      // I tratti che finiscono PRIMA della striscia: sono quelli del disegno.
+      const artistici = pezzi.filter((r) => r.y + r.h < cimaCodice - 0.01);
+      if (!artistici.length) return 0; // tutto saldato: si toccano
+      return Math.min(...artistici.map((r) => cimaCodice - (r.y + r.h)));
+    };
+    const attaccati = distanzaVera(0);
+    const staccati = distanzaVera(1);
+    assert.ok(
+      attaccati < 0.5,
+      `a zero il disegno deve toccare il codice, invece dista ${attaccati.toFixed(2)}`,
+    );
+    assert.ok(
+      staccati > attaccati + 10,
+      `alzando la distanza lo spazio deve crescere (${attaccati.toFixed(1)} → ${staccati.toFixed(1)})`,
+    );
+    // Fuori scala si riporta dentro i limiti.
+    assert.equal(distanzaVera(99), distanzaVera(DISTANZA_ARTE_MAX));
+  });
+
+  it("⚠️ la distanza si toglie al DISEGNO, mai al codice", () => {
+    // Il rischio vero di questa funzione: allontanare il disegno accorciando le
+    // barre. Sarebbe invisibile a occhio e fatale per il lettore.
+    const g = geometriaDi("5901234123457", "EAN13");
+    const base = {
+      ...configPredefinita("EAN13", "5901234123457"),
+      mode: "artistic" as const,
+      intensity: 100,
+    };
+    for (const gap of [0, 0.5, DISTANZA_ARTE_MAX]) {
+      const svg = disegnaBarcode({
+        geometria: g,
+        config: { ...base, artGap: gap },
+        sorgente: sorgenteOnda,
+      });
+      const altezzaSvg = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)?.[1] ?? 0);
+      const giu = altezzaSvg - g.altezza;
+      const usciti = rettangoli(svg).filter((r) => r.w < g.larghezza * 0.9);
+      for (const b of g.barre) {
+        const colonna = usciti.filter((r) => r.x === b.x && r.w === b.larghezza);
+        const copreTutta = colonna.some(
+          (r) => r.y <= b.y + giu + 0.01 && r.y + r.h >= b.y + b.altezza + giu - 0.01,
+        );
+        assert.ok(copreTutta, `distanza ${gap}: la barra x=${b.x} è stata accorciata`);
+      }
+    }
+  });
+
   it("l'altezza del disegno si può cambiare, e si vede nel risultato", () => {
     const g = geometriaDi("IMMAGINIA-2026", "CODE128");
     const base = { ...configPredefinita("CODE128", "IMMAGINIA-2026"), mode: "artistic" as const };
@@ -326,13 +396,33 @@ describe("dalla maschera ai segmenti", () => {
     assert.equal(profilo[0].a, 1);
   });
 
-  it("⚠️ l'intensità muove solo l'altezza, e a 0 la barra è intera", () => {
+  it("⚠️ l'intensità è QUANTO È ALTO IL DISEGNO, e a 0 non c'è disegno", () => {
+    // ⚠️ Verso ribaltato il 3/8. Prima a zero si tornava `[{da:0,a:1}]` — la
+    // colonna piena — perché la sagoma viveva DENTRO le barre e «meno effetto»
+    // voleva dire barra più intera. Da quando il disegno sta sopra il codice
+    // quella stessa formula riempiva l'intera area a intensità zero: più
+    // inchiostro invece di meno, cioè l'opposto di quello che il cursore dice.
     const seg = [{ da: 0.6, a: 1 }];
     assert.deepEqual(conIntensita(seg, 100), seg);
-    assert.deepEqual(conIntensita(seg, 0), [{ da: 0, a: 1 }]);
+    assert.deepEqual(conIntensita(seg, 0), [], "a zero non si disegna niente sopra il codice");
     const meta = conIntensita(seg, 50);
-    assert.ok(meta[0].da > 0 && meta[0].da < 0.6, `atteso fra 0 e 0.6, è ${meta[0].da}`);
-    assert.equal(meta[0].a, 1);
+    assert.ok(meta[0].da > 0.6, `a metà il disegno è più basso: atteso >0.6, è ${meta[0].da}`);
+    assert.equal(meta[0].a, 1, "resta appoggiato al fondo della sua area");
+  });
+
+  it("⚠️ e a QUALUNQUE intensità i vuoti della sagoma restano", () => {
+    // È la ragione per cui il verso vecchio andava cambiato e non aggiustato:
+    // fondeva i tratti in uno solo, quindi una testa staccata dal corpo — o le
+    // orecchie di un gatto — sparivano appena si toccava il cursore.
+    const conBuco = [
+      { da: 0.1, a: 0.3 },
+      { da: 0.6, a: 1 },
+    ];
+    for (const intensita of [30, 50, 80, 99]) {
+      const esito = conIntensita(conBuco, intensita);
+      assert.equal(esito.length, 2, `a ${intensita} i due tratti sono diventati ${esito.length}`);
+      assert.ok(esito[0].a < esito[1].da, `a ${intensita} il vuoto fra i due è sparito`);
+    }
   });
 
   it("la diagnosi riconosce vuoto, pieno e sottile — e solo il vuoto impedisce", () => {

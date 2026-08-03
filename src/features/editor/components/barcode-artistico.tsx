@@ -32,6 +32,9 @@ import {
   ALTEZZA_ARTE_MAX,
   ALTEZZA_ARTE_MIN,
   ALTEZZA_ARTE_PREDEFINITA,
+  DISTANZA_ARTE_MAX,
+  DISTANZA_ARTE_MIN,
+  DISTANZA_ARTE_PREDEFINITA,
   CATEGORIE_SAGOMA,
   FORMA_PREDEFINITA,
   LIMITE_FILE_BYTE,
@@ -594,6 +597,20 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           onChange={(v) => onChange({ artHeight: v / 10 })}
         />
         <p className="text-[13px] leading-5 text-slate-500">{t("bc.artHeightNote")}</p>
+        {/* ⚠️ LA DISTANZA STA QUI, accanto all'altezza, e non fra le
+            «Regolazioni del logo»: sono le due misure che decidono come sta il
+            disegno sopra il codice, e separarle vorrebbe dire cercarle in due
+            posti per fare una cosa sola. A zero il disegno tocca la striscia. */}
+        <Cursore
+          etichetta={t("bc.artGap")}
+          valore={Math.round((config.artGap ?? DISTANZA_ARTE_PREDEFINITA) * 100)}
+          min={DISTANZA_ARTE_MIN * 100}
+          max={DISTANZA_ARTE_MAX * 100}
+          passo={5}
+          testId="bc-distanza-arte"
+          formatta={(v) => (v === 0 ? t("bc.artGapZero") : `${(v / 100).toFixed(2)}×`)}
+          onChange={(v) => onChange({ artGap: v / 100 })}
+        />
       </CollapsibleSection>
 
       {/* ── Intensità ── */}

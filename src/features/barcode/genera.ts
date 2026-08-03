@@ -35,6 +35,7 @@ import {
   MASCHERA_ALTEZZA,
   MASCHERA_LARGHEZZA_MAX,
   altezzaArteValida,
+  distanzaArteValida,
   type ConfigBarcode,
 } from "./tipi";
 
@@ -115,12 +116,19 @@ const costruisciSorgente = async (
   if (!sagoma.path) return null;
   const base = await mascheraDaTracciato(sagoma.path);
   if (!base.ok) return null;
+  // ⚠️ SCALA 1 E MARGINE ZERO (3/8), e non è una svista.
+  // C'erano `scale: 0.95` e `padding: 0.02`: un vuoto fisso del 5% attorno alla
+  // sagoma, che sommato alla distanza dal codice avrebbe reso il numero mostrato
+  // dal cursore diverso dalla distanza vera. Lo spazio sotto il disegno lo
+  // decide `artGap` e nient'altro — a zero si toccano davvero, come chiesto.
+  // La maschera è già ritagliata al contenuto da `stringi`, quindi «riempie
+  // l'area» vuol dire che la sagoma tocca i propri bordi, non la sua cornice.
   const collocata = collocaMaschera(base.maschera, {
     fit: "contain",
-    scale: 0.95,
+    scale: 1,
     offsetX: 0,
     offsetY: 0,
-    padding: 0.02,
+    padding: 0,
     preserveAspectRatio: true,
     proporzioneArea,
   });
@@ -179,6 +187,7 @@ export const generaBarcode = async (
     geometria,
     config.protectedZoneRatio,
     altezzaArteValida(config.artHeight),
+    distanzaArteValida(config.artGap),
   );
   const sorgente = await costruisciSorgente(
     config,

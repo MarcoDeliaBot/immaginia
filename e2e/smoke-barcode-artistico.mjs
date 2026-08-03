@@ -203,14 +203,64 @@ try {
     { timeout: 20_000 },
   );
   const conIntensita = await svgAnteprima();
-  const larghezzeDi = (markup) =>
-    [...markup.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*width="([\d.]+)"/g)]
-      .map((m) => `${m[1]}|${m[2]}`)
+  // ⚠️ SI CONFRONTA L'INSIEME DISTINTO delle colonne, non l'elenco.
+  // Fino al 3/8 questa riga confrontava tutti i rettangoli in fila: funzionava
+  // perché il verso vecchio dell'intensità fondeva sempre ogni colonna in un
+  // tratto solo, quindi il conto non cambiava mai. Col verso nuovo un tratto
+  // artistico può saldarsi alla striscia o sparire, e il NUMERO di rettangoli
+  // cambia legittimamente. Quello che non deve cambiare — ed è ciò che questa
+  // prova esiste per difendere — sono le `x` e le larghezze: l'insieme.
+  const colonneDi = (markup) =>
+    [
+      ...new Set(
+        [...markup.matchAll(/<rect[^>]*x="([\d.]+)"[^>]*width="([\d.]+)"/g)].map(
+          (m) => `${m[1]}|${m[2]}`,
+        ),
+      ),
+    ]
       .sort()
       .join(",");
   check(
-    larghezzeDi(primaIntensita) === larghezzeDi(conIntensita),
+    colonneDi(primaIntensita) === colonneDi(conIntensita),
     "⚠️ cambiando intensità le colonne restano le stesse: x e larghezza non si muovono",
+  );
+
+  // ── 5b. ⚠️ LA DISTANZA DAL CODICE, e a zero si toccano (3/8) ──────────────
+  // Chiesto da Marco guardando l'anteprima. Si misura sul DISEGNO: il vuoto più
+  // piccolo fra un tratto artistico e la cima della striscia. Leggere il valore
+  // del cursore direbbe solo che il cursore si muove.
+  await apriSezione("bc-altezza");
+  const vuotoSopraIlCodice = () =>
+    pg.evaluate(() => {
+      const svg = document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "";
+      const r = [...svg.matchAll(/<rect x="([\d.]+)"[^>]*y="([\d.]+)"[^>]*width="([\d.]+)"[^>]*height="([\d.]+)"/g)]
+        .map((m) => ({ x: +m[1], y: +m[2], w: +m[3], h: +m[4] }));
+      const larg = Number(/viewBox="0 0 ([\d.]+)/.exec(svg)?.[1] ?? 0);
+      const barre = r.filter((b) => b.w < larg * 0.9);
+      if (!barre.length) return -1;
+      const fondo = Math.max(...barre.map((b) => b.y + b.h));
+      // La striscia è il gruppo di tratti che arriva al fondo: la sua cima è il
+      // punto più alto fra quelli che ci arrivano.
+      const cimaStriscia = Math.min(
+        ...barre.filter((b) => Math.abs(b.y + b.h - fondo) < 1).map((b) => b.y),
+      );
+      const sopra = barre.filter((b) => b.y + b.h < cimaStriscia - 0.5);
+      return sopra.length ? Math.min(...sopra.map((b) => cimaStriscia - (b.y + b.h))) : 0;
+    });
+
+  await pg.locator('[data-testid="bc-distanza-arte"]').fill("100");
+  await pg.waitForTimeout(900);
+  const lontano = await vuotoSopraIlCodice();
+  await pg.locator('[data-testid="bc-distanza-arte"]').fill("0");
+  await pg.waitForTimeout(900);
+  const attaccato = await vuotoSopraIlCodice();
+  check(
+    attaccato >= 0 && attaccato < 1,
+    `⚠️ a zero il disegno TOCCA il codice (vuoto ${attaccato})`,
+  );
+  check(
+    lontano > attaccato + 20,
+    `e alzando il cursore lo spazio cresce davvero (${attaccato} → ${lontano})`,
   );
 
   // ── 6. Zona protetta e palette ────────────────────────────────────────────

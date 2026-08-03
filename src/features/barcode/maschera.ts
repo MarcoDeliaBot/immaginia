@@ -130,13 +130,23 @@ export const conIntensita = (
 ): Segmento[] => {
   const k = clamp(intensita, 0, 100) / 100;
   if (k >= 1) return segmenti;
-  if (k <= 0) return [{ da: 0, a: 1 }];
-  // A intensità parziale la barra resta intera, e i tratti tagliati si
-  // avvicinano alla cima: è la lettura naturale di «meno effetto».
-  const uniti: Segmento[] = segmenti.length
-    ? [{ da: segmenti[0].da, a: 1 }]
-    : [{ da: 1, a: 1 }];
-  return uniti.map((s) => ({ da: s.da * k, a: 1 }));
+  // ── ⚠️ RIBALTATA IL 3/8, e il vecchio verso era diventato l'opposto ──
+  // Con la sagoma dentro le barre, «meno effetto» voleva dire barra più intera,
+  // quindi a zero si tornava `[{da:0,a:1}]` — la colonna piena — e i tratti si
+  // fondevano in uno solo ancorato al fondo.
+  //
+  // Da quando il disegno vive SOPRA il codice quella stessa formula fa il
+  // contrario di quel che dice: a intensità zero riempiva l'intera area del
+  // disegno, cioè PIÙ inchiostro invece di meno. Trovato da una prova che
+  // contava i rettangoli, non guardando il codice.
+  //
+  // Adesso l'intensità è **quanto è alto il disegno dentro la sua area**: a
+  // zero non c'è disegno e resta il barcode di sempre, a metà la sagoma è alta
+  // la metà, e i VUOTI restano — la struttura della forma non si perde a
+  // nessun valore. È anche il motivo per cui non serve più partire da 100 per
+  // vedere le orecchie del gatto.
+  if (k <= 0) return [];
+  return segmenti.map((s) => ({ da: 1 - (1 - s.da) * k, a: 1 - (1 - s.a) * k }));
 };
 
 export type DiagnosiSagoma =

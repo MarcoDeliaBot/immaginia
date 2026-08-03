@@ -136,6 +136,58 @@ di una decisione di Marco** — vedi ROADMAP.md, «il programma Creators».
 
 ---
 
+## 3 agosto 2026 — LA DISTANZA DAL CODICE, e l'intensita' che andava al contrario
+
+Marco, guardando l'anteprima: «devo poter gestire la distanza del barcode
+dall'immagine (dove il valore 0 si toccano)». Chiesta una cosa, uscite due.
+
+### La distanza c'e', e a zero si toccano davvero
+
+`artGap`, in multipli dell'altezza delle barre, 0–1,5. A zero il cursore scrive
+**«si toccano»** invece di «0.00×»: e' il valore che Marco ha chiesto per primo,
+e merita un nome invece di un numero.
+
+⚠️ Lo spazio si toglie al DISEGNO, mai al codice — c'e' una prova apposta che lo
+verifica su tre distanze diverse. Allontanare il disegno accorciando le barre
+sarebbe invisibile a occhio e fatale per il lettore.
+
+E il vuoto fisso e' sparito: le sagome della galleria avevano `scale: 0.95` e
+`padding: 0.02`, cioe' un margine del 5% che sommato alla distanza avrebbe reso
+il numero mostrato diverso da quello vero. Adesso lo spazio sotto il disegno lo
+decide `artGap` e nient'altro.
+
+### ⚠️ E L'INTENSITA' ANDAVA AL CONTRARIO
+
+Trovato da una prova che contava i rettangoli, non guardando il codice.
+
+`conIntensita` a zero tornava `[{da:0,a:1}]` — la colonna piena. Giusto col
+modello vecchio, dove la sagoma viveva DENTRO le barre e «meno effetto» voleva
+dire barra piu' intera. Da stamattina il disegno vive SOPRA il codice, e quella
+stessa formula riempiva l'intera area del disegno a intensita' zero: **piu'
+inchiostro invece di meno**, cioe' l'opposto di quello che il cursore dice.
+
+Adesso l'intensita' e' **quanto e' alto il disegno dentro la sua area**: a zero
+non c'e' disegno e resta il barcode di sempre, a meta' la sagoma e' alta la
+meta', e i VUOTI restano a qualunque valore. Il verso vecchio li fondeva in un
+tratto solo, quindi le orecchie di un gatto sparivano appena si toccava il
+cursore — ed e' anche il motivo per cui stamattina avevo dovuto portare la
+partenza a 100 per vederle.
+
+### Verificato
+
+78 unitarie (due nuove sulla distanza, una sui vuoti a qualunque intensita'),
+**40 in browser** — fra cui che a zero il vuoto misurato sul disegno e' **0** e
+che alzando il cursore diventa 120.
+
+⚠️ Una prova in browser e' stata corretta, e va detto perche': confrontava tutti
+i rettangoli in fila per dire «x e larghezza non si muovono». Funzionava solo
+perche' il verso vecchio dell'intensita' fondeva sempre ogni colonna in un
+tratto solo. Col verso nuovo il NUMERO di rettangoli cambia legittimamente:
+adesso confronta l'insieme distinto delle colonne, che e' quello che la prova
+voleva difendere.
+
+---
+
 ## 3 agosto 2026 — «L'IMMAGINE SI DEVE VEDERE»: quattro difetti in fila
 
 Marco, con una schermata in allegato: l'anteprima sotto il formato, le voci

@@ -2212,4 +2212,6 @@ export const nl: Record<TranslationKey, string> = {
   "bc.zone.intera": "Geheel",
   "bc.artHeight": "Hoogte van de tekening",
   "bc.artHeightNote": "De tekening groeit boven de code: hoe hoger, hoe beter het silhouet leesbaar is. Op nul blijft die binnen de balken.",
+  "bc.artGap": "Afstand tot de code",
+  "bc.artGapZero": "rakend",
 };

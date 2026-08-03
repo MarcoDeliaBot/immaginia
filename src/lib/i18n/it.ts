@@ -2212,4 +2212,6 @@ export const it: Record<TranslationKey, string> = {
   "bc.zone.intera": "Intera",
   "bc.artHeight": "Altezza del disegno",
   "bc.artHeightNote": "Il disegno cresce sopra il codice: più è alto, più la sagoma si riconosce. A zero resta dentro le barre.",
+  "bc.artGap": "Distanza dal codice",
+  "bc.artGapZero": "si toccano",
 };

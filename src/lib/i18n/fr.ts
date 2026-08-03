@@ -2209,4 +2209,6 @@ export const fr: Record<TranslationKey, string> = {
   "bc.zone.intera": "Entière",
   "bc.artHeight": "Hauteur du dessin",
   "bc.artHeightNote": "Le dessin s'élève au-dessus du code : plus il est haut, plus la silhouette se lit. À zéro, il reste dans les barres.",
+  "bc.artGap": "Distance au code",
+  "bc.artGapZero": "au contact",
 };

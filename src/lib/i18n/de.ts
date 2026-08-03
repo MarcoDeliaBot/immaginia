@@ -2212,4 +2212,6 @@ export const de: Record<TranslationKey, string> = {
   "bc.zone.intera": "Ganz",
   "bc.artHeight": "Höhe der Zeichnung",
   "bc.artHeightNote": "Die Zeichnung wächst über dem Code: je höher, desto erkennbarer die Silhouette. Bei null bleibt sie in den Balken.",
+  "bc.artGap": "Abstand zum Code",
+  "bc.artGapZero": "berührend",
 };

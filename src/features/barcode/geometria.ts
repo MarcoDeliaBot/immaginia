@@ -204,6 +204,11 @@ export const estraiGeometria = (
 export interface AreaArtistica {
   /** Il bordo superiore dell'AREA DEL DISEGNO: qui comincia la sagoma. */
   yCima: number;
+  /**
+   * Dove FINISCE il disegno. Coincide con `yProtetta` solo a distanza zero:
+   * più in alto, è lo spazio vuoto fra la sagoma e la striscia del codice.
+   */
+  yFine: number;
   /** Dove comincia la fascia protetta. Sotto di qui NON si taglia mai. */
   yProtetta: number;
   /** Il fondo delle barre. */
@@ -247,6 +252,8 @@ export const areaArtistica = (
   geometria: GeometriaBarcode,
   protectedZoneRatio: number,
   moltiplicatoreAltezza = 0,
+  /** Spazio fra il fondo del disegno e la cima del codice. 0 = si toccano. */
+  distanza = 0,
 ): AreaArtistica => {
   const ratio = zonaProtettaValida(protectedZoneRatio);
   let cimaBarre = Number.POSITIVE_INFINITY;
@@ -258,14 +265,20 @@ export const areaArtistica = (
   const altezzaBarre = Math.max(1, yFondo - cimaBarre);
   const yProtetta = yFondo - altezzaBarre * ratio;
   const sopra = altezzaBarre * Math.max(0, moltiplicatoreAltezza);
-  // Il disegno parte da qui e arriva alla fascia protetta. Con moltiplicatore
-  // zero si ricade esattamente sul comportamento vecchio: [cima barre, protetta].
-  const yCima = sopra > 0 ? yProtetta - sopra : cimaBarre;
+  // ── DOVE FINISCE IL DISEGNO ──
+  // Non alla fascia protetta: `distanza` sopra di essa. A zero i due si
+  // toccano, ed è il valore che Marco ha chiesto per primo. Lo spazio si toglie
+  // al DISEGNO, mai al codice: la fascia protetta è già decisa e non si muove.
+  const yFine = yProtetta - altezzaBarre * Math.max(0, distanza);
+  // Con moltiplicatore zero si ricade sul comportamento vecchio: il disegno
+  // vive dentro le barre, [cima barre, protetta].
+  const yCima = sopra > 0 ? yFine - sopra : cimaBarre;
   return {
     yCima,
+    yFine,
     yProtetta,
     yFondo,
-    altezzaArtistica: Math.max(0, yProtetta - yCima),
+    altezzaArtistica: Math.max(0, yFine - yCima),
     // Quanto sporge sopra il bordo delle barre: è di tanto che cresce l'SVG,
     // così sopra il disegno resta lo stesso margine che c'era sopra il codice.
     estensione: Math.max(0, cimaBarre - yCima),
