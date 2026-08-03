@@ -12,7 +12,10 @@ import { puoUsareIlPro } from "@/lib/server/abbonamento";
 import { createHash } from "node:crypto";
 
 import { getStorage } from "@/lib/storage";
-import { riferimentoInMillisecondi } from "@/features/editor/utils/salvataggio-concorrente";
+import {
+  descriviConflitto,
+  riferimentoInMillisecondi,
+} from "@/features/editor/utils/salvataggio-concorrente";
 import {
   findInlineImages,
   inlineMime,
@@ -716,6 +719,22 @@ const app = new Hono()
               .where(and(eq(projects.id, id), eq(projects.userId, auth.token.id)))
               .limit(1);
         if (attuale.length) {
+          // ⚠️ UN CONFLITTO CHE NON LASCIA TRACCIA NON SERVE A NIENTE (3/8).
+          // Il rifiuto protegge il documento, ma se resta invisibile la
+          // domanda «chi ha sovrascritto il mio titolo?» torna a dipendere da
+          // quello che qualcuno si ricorda. Qui finisce in `activity_log`, che
+          // esiste gia' ed e' leggibile dal pannello — con dentro il RITARDO,
+          // che e' il numero che distingue una corsa fra due salvataggi da una
+          // scheda dimenticata aperta un'ora fa.
+          //
+          // `logActivity` inghiotte i propri errori: non puo' far fallire un
+          // salvataggio, nemmeno se la tabella non ci fosse.
+          logActivity(
+            auth.token.id,
+            "project.save.conflitto",
+            id,
+            descriviConflitto(riferimento, attuale[0].updatedAt),
+          );
           return c.json(
             { error: "conflitto", updatedAt: attuale[0].updatedAt },
             409,

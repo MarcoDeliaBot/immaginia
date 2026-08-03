@@ -93,3 +93,27 @@ export class ConflittoDiSalvataggio extends Error {
 
 export const eConflitto = (errore: unknown): errore is ConflittoDiSalvataggio =>
   errore instanceof ConflittoDiSalvataggio;
+
+/**
+ * La riga che descrive un conflitto per chi lo leggerà dopo.
+ *
+ * ⚠️ IL NUMERO CHE CONTA È IL RITARDO, non il fatto.
+ * «C'è stato un conflitto» non fa capire niente. **Quanto era vecchio** il
+ * documento di chi ha perso separa due cause completamente diverse: due
+ * millisecondi sono una corsa fra due salvataggi della stessa persona; tre
+ * quarti d'ora sono una scheda dimenticata aperta, un'automazione in ritardo,
+ * o un lavoro di manutenzione. Senza quel numero si torna a chiedere «ti
+ * ricordi quando è successo?».
+ *
+ * Escono solo due istanti e una sottrazione: niente id, niente contenuto del
+ * disegno, niente che somigli a un segreto.
+ */
+export const descriviConflitto = (
+  riferimentoClient: number | null,
+  updatedAtServer: Date,
+): string => {
+  const adesso = updatedAtServer.toISOString();
+  if (riferimentoClient === null) return `ritardo=? · adesso=${adesso}`;
+  const ritardo = Math.round((updatedAtServer.getTime() - riferimentoClient) / 1000);
+  return `ritardo=${ritardo}s · aveva=${new Date(riferimentoClient).toISOString()} · adesso=${adesso}`;
+};

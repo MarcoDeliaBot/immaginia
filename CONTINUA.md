@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-101). Questo file È la memoria
+> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-102). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -9,6 +9,50 @@
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
 
 ---
+
+## 3 agosto 2026 — RELEASE 2026.08.03-102: un conflitto lascia una traccia, col ritardo dentro
+
+Marco: «fai il log dei conflitti in activity_log».
+
+La 101 aveva insegnato al salvataggio a **rifiutare** chi arriva con un
+documento vecchio. Ma il rifiuto non lasciava traccia da nessuna parte: la
+domanda «chi ha sovrascritto il mio titolo?» tornava a dipendere da quello che
+qualcuno si ricorda.
+
+### ⚠️ IL NUMERO CHE CONTA NON E' IL FATTO, E' IL RITARDO
+
+«C'e' stato un conflitto» non fa capire niente. **Quanto era vecchio** il
+documento di chi ha perso separa due cause completamente diverse:
+
+- **200 ms** → due salvataggi della stessa persona che si accavallano;
+- **quarantacinque minuti** → una scheda dimenticata aperta, un'automazione in
+  ritardo, o un lavoro di manutenzione.
+
+Nella riga finiscono il ritardo in secondi e i due istanti, per poter
+ricostruire. Niente id, niente contenuto del disegno, niente che somigli a un
+segreto — e una prova verifica anche che stia **sotto i 300 caratteri**, che e'
+il taglio di `logActivity`: piu' lunga uscirebbe monca proprio dove sta
+l'informazione utile.
+
+### DOVE FINISCE
+
+`activity_log`, che esisteva gia': nessuna tabella nuova, nessuna migrazione.
+L'azione e' `project.save.conflitto` e si legge dal pannello. E `logActivity`
+inghiotte i propri errori per costruzione — registrare un conflitto non puo'
+far fallire un salvataggio, nemmeno se la tabella non esistesse.
+
+### VERIFICATO
+
+4 prove nuove (13 in tutto nel file), con **controprova eseguita**: togliendo
+il ritardo dalla traccia una prova diventa rossa, rimettendolo torna verde.
+tsc pulito.
+
+⚠️ NOTA SUL BUG APERTO. Il titolo bianco che torna nero **non e' spiegato**.
+Oggi e' stata esclusa l'ultima pista automatica (l'ingest dei modelli: colpisce
+solo `isTemplate = true`, e il progetto di Marco non e' un modello). La scritta
+e' rimasta bianca, ma il deployment della 101 era finito da due secondi: non
+puo' essere merito suo. Questa traccia serve esattamente a quello — la prossima
+volta si guarda un elenco, non un ricordo.
 
 ## 3 agosto 2026 — RELEASE 2026.08.03-101: il salvataggio smette di cancellare chi ha scritto prima
 

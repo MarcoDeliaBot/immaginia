@@ -19,6 +19,7 @@ import { describe, it } from "node:test";
 import {
   ConflittoDiSalvataggio,
   decidiSulConflitto,
+  descriviConflitto,
   eConflitto,
   riferimentoInMillisecondi,
 } from "@/features/editor/utils/salvataggio-concorrente";
@@ -99,5 +100,42 @@ describe("il conflitto è un tipo, non una stringa da cercare", () => {
     // degenere non può bloccare il salvataggio.
     assert.equal(new ConflittoDiSalvataggio(null).updatedAt, null);
     assert.equal(new ConflittoDiSalvataggio(undefined).updatedAt, null);
+  });
+});
+
+describe("⚠️ un conflitto deve lasciare una traccia leggibile", () => {
+  const SERVER = new Date("2026-08-03T12:00:00.000Z");
+
+  it("il ritardo e' il numero che separa due cause diverse", () => {
+    // 200 ms = due salvataggi della stessa persona che si accavallano.
+    // 45 minuti = una scheda dimenticata aperta, o un'automazione in ritardo.
+    // Senza questo numero, «c'e' stato un conflitto» non fa capire niente.
+    const corsa = descriviConflitto(SERVER.getTime() - 200, SERVER);
+    assert.match(corsa, /ritardo=0s/);
+
+    const scheda = descriviConflitto(SERVER.getTime() - 45 * 60_000, SERVER);
+    assert.match(scheda, /ritardo=2700s/);
+  });
+
+  it("porta i due istanti, per poter ricostruire", () => {
+    const r = descriviConflitto(Date.parse("2026-08-03T11:15:00.000Z"), SERVER);
+    assert.match(r, /aveva=2026-08-03T11:15:00\.000Z/);
+    assert.match(r, /adesso=2026-08-03T12:00:00\.000Z/);
+  });
+
+  it("regge anche senza riferimento, senza esplodere", () => {
+    const r = descriviConflitto(null, SERVER);
+    assert.match(r, /ritardo=\?/);
+    assert.match(r, /adesso=2026-08-03T12:00:00\.000Z/);
+  });
+
+  it("⚠️ non contiene niente che somigli a un segreto, e sta nei 300 caratteri", () => {
+    // `logActivity` taglia a 300: una riga piu' lunga uscirebbe monca proprio
+    // dove sta l'informazione utile.
+    const r = descriviConflitto(SERVER.getTime() - 3600_000, SERVER);
+    assert.ok(r.length < 200, `troppo lunga: ${r.length}`);
+    for (const p of ["img_pat_", "img_oat_", "img_ort_", "postgres", "@"]) {
+      assert.ok(!r.includes(p), `«${p}» non deve comparire`);
+    }
   });
 });
