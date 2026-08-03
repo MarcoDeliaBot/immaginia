@@ -36,6 +36,32 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
+  // ⚠️ QUESTA VOCE RECUPERA DUE FUNZIONI MAI ANNUNCIATE (3/8, coda 0d).
+  // Il barcode artistico e le transizioni video sono state consegnate il 3
+  // agosto **senza numero di release** — scelta giusta sul momento (due sessioni
+  // sullo stesso clone, e prendere un numero lega nove superfici), ma il
+  // changelog è la superficie che le persone leggono per sapere che cosa è
+  // cambiato: due funzioni che si vedono, uscite e mai raccontate, per chi legge
+  // non esistono. Entrano qui, con la data vera del giorno in cui sono arrivate.
+  {
+    version: "2026.08.03-103",
+    date: "2026-08-03",
+    title: "Il listino dice che non si può ancora comprare",
+    changes: [
+      {
+        kind: "corretto",
+        text: "La pagina dei prezzi mostrava il piano Pro con un pulsante «Passa a Pro» senza dire da nessuna parte che i pagamenti non sono ancora attivi. Adesso lo dichiara: oggi non si compra nulla, e durante la beta tutto quello che è elencato lì è già incluso, gratis.",
+      },
+      {
+        kind: "nuovo",
+        text: "Il codice a barre ha una modalità artistica: ventinove sagome in sei categorie, e puoi caricare il tuo logo perché diventi la forma delle barre. Il codice resta leggibile — la geometria non si tocca, e una prova rilegge l'SVG esportato per verificare che i lettori lo decodifichino ancora.",
+      },
+      {
+        kind: "nuovo",
+        text: "Fra una clip e l'altra dello Studio Video puoi mettere una transizione: dissolvenza, passaggio dal nero o dal bianco, scorrimento. La vedi nell'anteprima, le barre si accavallano sulla timeline e il filmato si accorcia di conseguenza, perché due clip che si dissolvono vivono quel tempo insieme.",
+      },
+    ],
+  },
   {
     version: "2026.08.03-102",
     date: "2026-08-03",

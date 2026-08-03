@@ -13,6 +13,7 @@ import {
   COSA_C_E_NELL_ULTRA,
   COSA_C_E_NEL_PRO,
   COSA_RESTA_GRATIS,
+  PIANI_A_PAGAMENTO_ATTIVI,
   PREZZO_ANNO,
   PREZZO_MESE,
   PREZZO_ULTRA_ANNO,
@@ -536,10 +537,17 @@ export default function VsCanvaPage() {
                   ))}
                 </table>
               </div>
-              <p className="vs-nota">
+              {/* ⚠️ LA SECONDA FRASE SI DERIVA (3/8). Era prosa scritta a mano,
+                  e sopra la costante c'era scritto che «si cambia questa riga,
+                  non sei pagine» — mentre in realtà nessuno la importava. Il
+                  giorno dell'accensione dei pagamenti questa riga sarebbe
+                  rimasta a dire il contrario del vero, su una pagina il cui
+                  unico argomento è l'onestà. */}
+              <p className="vs-nota" data-testid="vs-nota-prezzi">
                 Prezzi di listino italiani, IVA inclusa, verificati il 30 luglio
-                2026. Su Immaginia oggi non si può pagare: i piani a pagamento
-                sono in arrivo.
+                2026.{" "}
+                {!PIANI_A_PAGAMENTO_ATTIVI &&
+                  "Su Immaginia oggi non si può pagare: i piani a pagamento sono in arrivo."}
               </p>
             </section>
 

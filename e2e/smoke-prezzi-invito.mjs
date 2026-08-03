@@ -43,11 +43,44 @@ try {
     (await pg.locator('[data-testid="prezzi-anno"]').textContent())?.includes("79"),
     "e l'annuale è 79 €",
   );
-  const promo = await pg.locator('[data-testid="prezzi-promo"]').textContent();
+  // ── ⚠️ RISCRITTO IL 3/8, E VALE IN TUTTI E DUE GLI STATI ──────────────────
+  // Prima pretendeva il contrassegno della promozione, punto. Ma finché i piani
+  // non si possono comprare quel contrassegno non c'è — «restano 500 posti» su
+  // una porta chiusa è un conto alla rovescia su niente — e al suo posto sta
+  // «In arrivo, non ancora acquistabile». Un test che ne nomina uno solo
+  // diventa rosso il giorno in cui si gira `PIANI_A_PAGAMENTO_ATTIVI`, cioè nel
+  // momento peggiore: quello in cui si accendono i pagamenti.
+  //
+  // Quindi si verifica l'INVARIANTE, non lo stato di oggi: **esattamente uno
+  // dei due contrassegni**, e quello presente deve dire una cosa vera.
+  const acquistabile =
+    (await pg.locator('[data-testid="prezzi-non-acquistabile"]').count()) === 0;
+  const promo = await pg.locator('[data-testid="prezzi-promo"]').count();
   check(
-    /5,90|esauriti/.test(promo ?? "") && /\d/.test(promo ?? ""),
-    `LA PROMOZIONE DICE UN NUMERO VERO: «${promo}»`,
+    acquistabile ? promo === 1 : promo === 0,
+    `un contrassegno solo: ${acquistabile ? "piani attivi → promozione" : "piani non attivi → «in arrivo»"}`,
   );
+  if (acquistabile) {
+    const testoPromo = await pg.locator('[data-testid="prezzi-promo"]').textContent();
+    check(
+      /5,90|esauriti/.test(testoPromo ?? "") && /\d/.test(testoPromo ?? ""),
+      `LA PROMOZIONE DICE UN NUMERO VERO: «${testoPromo}»`,
+    );
+  } else {
+    // La riga che mancava del tutto fino al 3/8: la pagina mostrava 7,90 € con
+    // un pulsante «Passa a Pro» senza dire da nessuna parte che il pagamento
+    // non esiste. Il pulsante non deve nemmeno promettere un acquisto.
+    const avviso = await pg.locator('[data-testid="prezzi-avviso-beta"]').textContent();
+    check(
+      /non si\s+può comprare nulla/.test(avviso ?? ""),
+      `la pagina DICHIARA che oggi non si può comprare: «${(avviso ?? "").slice(0, 60)}…»`,
+    );
+    const cta = await pg.locator('[data-testid="prezzi-cta-pro"]').textContent();
+    check(
+      !/Passa a Pro/.test(cta ?? ""),
+      `e il pulsante non promette un acquisto che non esiste: «${cta}»`,
+    );
+  }
   const confronto = await pg.locator('[data-testid="prezzi-confronto"]').textContent();
   check(
     (confronto ?? "").includes("110"),

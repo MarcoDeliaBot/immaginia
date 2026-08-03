@@ -14,7 +14,12 @@
    ≥13–15px; mai micro-testo). "Se la vedi, la legge."
 5. **Aggiorna `CONTINUA.md` (nuova voce datata) + `ROADMAP.md` a OGNI blocco.**
 6. **Deploy**: push su `main` → Vercel fa il deploy automatico. Il remoto è la
-   fonte di verità.
+   fonte di verità. ⚠️ **La CI NON è un cancello sul deploy**: è un cancello sul
+   ramo. Vercel pubblica anche quando GitHub Quality è rossa — quindi «main è
+   rosso» non vuol dire «il difetto aspetta di essere corretto», vuol dire **il
+   difetto è ONLINE**. Il 3/8 una violazione di contrasto su `/roadmap` è stata
+   viva su www.immaginia.com per dodici ore mentre la CI la segnalava. Prima di
+   dire «lo sistemo dopo», chiedersi che cosa sta vedendo la gente adesso.
 7. **Solo strumenti/AI gratuiti.** Licenze: MIT/Apache/BSD = codice riusabile;
    GPL/AGPL/CC-NC = solo ispirazione, mai copiare codice.
 
@@ -192,6 +197,15 @@ Environment Variables**, non su GitHub.
   `roadmap/page.tsx`, il test confronta la versione NUOVA con la pagina VECCHIA
   e diventa rosso senza che ci sia alcun difetto. Vale per ogni file che una
   suite legge: scrivi prima, poi lancia.
+- **Il messaggio di un commit non è una misura** (3/8, due volte di fila): due
+  commit consecutivi si chiamavano «fix: main era rosso, e avevo annunciato un
+  verde che non c'era» — e main era **ancora rosso**, per un difetto diverso che
+  cadeva nella stessa corsa. Chi riprende il lavoro non deve fidarsi né del
+  messaggio né del ricordo di ciò che ha appena sistemato: **`gh run list` come
+  prima cosa**, e si legge la conclusione dei job, non il titolo del commit. Un
+  corollario: la notifica di un task in background dichiara l'esito
+  dell'**involucro** — `npm run check > log; echo "exit=$?"` esce sempre 0
+  perché l'`echo` riesce. Si legge il numero, non la scatola.
 - **`waitForSelector` come attesa di navigazione è una trappola**: se il
   selettore esiste già sulla pagina di partenza torna subito, e le asserzioni
   guardano la pagina vecchia (falso rosso preso il 27/7 con `h1`). Per una

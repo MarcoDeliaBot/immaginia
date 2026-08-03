@@ -1,6 +1,6 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-102). Questo file È la memoria
+> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-103). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
@@ -230,6 +230,63 @@ stack tipografici dedicati. Verifica: typecheck, build e budget verdi, prove
 unitarie pertinenti verdi e **50/50 in browser** a 390×844 su testo nativo,
 `lang`, `dir`, stile calcolato e overflow. Resta esterna soltanto la revisione
 professionale madrelingua, che una prova software non può certificare.
+
+---
+
+## 3 agosto 2026 — RELEASE 2026.08.03-103: il listino dice che non si può ancora comprare
+
+Marco: «prendile in blocco». Le cinque voci rimaste dello scaglione 0, chiuse
+insieme. Non sono funzioni: sono i motivi per cui i difetti degli ultimi giorni
+sono passati.
+
+### 0b · `PIANI_A_PAGAMENTO_ATTIVI` era codice morto
+
+La costante aveva sopra un commento che la dichiarava «una riga sola da
+cambiare» per non vendere un abbonamento che non si può comprare. **Non la
+importava nessuno.** Cambiarla non cambiava niente, e `/prezzi` mostrava il
+piano Pro col prezzo e un pulsante «Passa a Pro» senza dire in nessun punto che
+il pagamento non esiste — mentre `/immaginia-vs-canva` lo diceva, in prosa
+scritta a mano. Due pagine sulla stessa offerta, due verità diverse.
+
+Adesso la leggono tutte e due. Su `/prezzi`: contrassegno «in arrivo», avviso
+esplicito, pulsante che cambia parola. E il contrassegno della **promozione
+sparisce** quando i piani non sono attivi — «restano N posti» su una porta
+chiusa è un conto alla rovescia su niente.
+
+⚠️ Il gate «il prezzo si scrive una volta sola» ha bocciato la prima stesura del
+commento che spiega tutto questo, perché citava la cifra. Aveva ragione.
+
+### 0c · `e2e/smoke-creators.mjs`
+
+La direzione che conta è la **negativa**: non che la sezione si veda, ma che non
+torni a promettere denaro. Assenza di quattro formule, assenza di cifre in euro,
+presenza delle due frasi che dichiarano lo stato vero. E il contrasto misurato
+sul **colore calcolato**, non sulla classe.
+
+Collaudata rimettendo nel DOM le frasi vecchie e il colore vecchio: quattro
+asserzioni su sette diventano rosse, e il contrasto torna a misurare 3,97 —
+lo stesso numero del difetto originale.
+
+### 0d, 0e, 0f
+
+Il **changelog** recupera barcode artistico e transizioni video, consegnate il
+3/8 senza numero: due funzioni che si vedono, mai raccontate, per chi legge non
+esistono.
+
+**Un ramo rosso è già in produzione** è scritto nella regola 6 di `CLAUDE.md`,
+accanto alla riga sul deploy, con due controlli che gli impediscono di uscire in
+silenzio. ⚠️ Il primo è nato rosso con la lezione scritta bene: cercava una frase
+che in quel file **va a capo**. Una frase-chiave si sceglie corta e dentro una
+riga sola.
+
+La **voce 25** è riscritta su ciò che resta vero: le home sono nove, il difetto
+delle sezioni italiane è chiuso, e quello che manca è `page_content` senza
+dimensione lingua — cresciuto da quattro superfici a nove.
+
+### Verifica
+
+`roadmap-consistency` **500/500**, e2e-orphans, suite-groups, lint e typecheck
+verdi. `smoke-creators` 9/9 contro il server locale.
 
 ---
 

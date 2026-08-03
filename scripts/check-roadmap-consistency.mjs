@@ -470,6 +470,66 @@ check(
     claudeMd.includes("senza prova in browser non è consegnata"),
   "la lezione sulle prove in browser resta scritta in CLAUDE.md",
 );
+// ── LA COSTANTE CHE NESSUNO IMPORTAVA (3/8, voce 0b) ───────────────────────
+// `PIANI_A_PAGAMENTO_ATTIVI` nasce il 2/8 con sopra un commento che la dichiara
+// «ciò che impedisce alle pagine pubbliche di vendere un abbonamento che non si
+// può comprare», e che «quando i pagamenti si accendono si cambia QUESTA RIGA,
+// non sei pagine». Il 3/8 si è scoperto che **non la importava nessuno**: era
+// codice morto, cambiarla non cambiava niente, e `/prezzi` mostrava 7,90 € con
+// un pulsante «Passa a Pro» senza dire in nessun punto che il pagamento non
+// esiste. Un commento non è un collegamento.
+//
+// ⚠️ SI GUARDANO LE RIGHE DI CODICE, NON I COMMENTI. La prima versione di
+// questo controllo sarebbe stata verde grazie proprio al commento di
+// `/immaginia-vs-canva` che nomina la costante per spiegare da dove viene: la
+// stessa trappola già pagata il 27/7 con `aria-label="menu"` e il 28/7 con
+// `select *`. Le righe che cominciano per `//` si scartano prima di cercare.
+const importaDavvero = (percorso) =>
+  read(percorso)
+    .split(/\r?\n/)
+    .filter((riga) => !riga.trim().startsWith("//") && !riga.trim().startsWith("*"))
+    .some((riga) => riga.includes("PIANI_A_PAGAMENTO_ATTIVI"));
+for (const pagina of [
+  "src/app/(marketing)/prezzi/page.tsx",
+  "src/app/(marketing)/immaginia-vs-canva/page.tsx",
+]) {
+  check(
+    importaDavvero(pagina),
+    `${pagina.split("/").at(-2)} legge davvero PIANI_A_PAGAMENTO_ATTIVI, non solo in un commento`,
+  );
+}
+// E la pagina prezzi deve DIRLO, non solo saperlo: la prova in browser verifica
+// il testo, qui si protegge l'esistenza del posto in cui quel testo vive.
+check(
+  read("src/app/(marketing)/prezzi/page.tsx").includes('data-testid="prezzi-avviso-beta"') &&
+    read("e2e/smoke-prezzi-invito.mjs").includes("prezzi-avviso-beta"),
+  "la pagina prezzi ha l'avviso «non si può comprare» e una prova che lo legge",
+);
+
+// ── UN RAMO ROSSO E' GIA' IN PRODUZIONE (3/8, voce 0e) ──────────────────────
+// Costava dodici ore di violazione di contrasto viva su www.immaginia.com, e
+// non perche' qualcuno l'avesse sottovalutata: perche' **nessun documento
+// diceva che le due cose coincidono**. La CI e' un cancello sul RAMO, Vercel
+// pubblica lo stesso — quindi «lo sistemo dopo» significa «lascio online un
+// difetto», e chi lo scrive non lo sa. La lezione vale solo se sta nel file che
+// si apre per primo, e questo controllo impedisce che ne esca in silenzio.
+// ⚠️ Le due frasi cercate NON attraversano un a capo. La prima stesura cercava
+// «il difetto è ONLINE» e in CLAUDE.md quel pezzo è mandato a capo dopo «il»:
+// il controllo era rosso con la lezione scritta correttamente. Una frase-chiave
+// si sceglie corta, dentro una riga sola, o il gate segue l'impaginazione
+// invece del contenuto.
+check(
+  claudeMd.includes("La CI NON è un cancello sul deploy") &&
+    claudeMd.includes("difetto è ONLINE"),
+  "resta scritto in CLAUDE.md che un ramo rosso è già in produzione",
+);
+// E il corollario: due commit di fila hanno dichiarato verde un ramo rosso. Chi
+// riprende deve guardare la CORSA, non il messaggio dell'ultimo commit.
+check(
+  claudeMd.includes("Il messaggio di un commit non è una misura") &&
+    claudeMd.includes("gh run list"),
+  "resta scritto che l'esito si legge dalla corsa, non dal messaggio di commit",
+);
 
 
 // ── LA VERSIONE DEVE ESSERE LA STESSA IN TUTTI I DOCUMENTI ──

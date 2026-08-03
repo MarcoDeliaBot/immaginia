@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.03-102";
+const ROADMAP_VERSION = "2026.08.03-103";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -456,7 +456,12 @@ const autonomous = [
   // ognuna dice cosa c’è già e cosa manca, non solo cosa vorremmo.
   "Analytics nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale",
   "Un’immagine di copertina agli articoli del blog: si vede in cima all’articolo, nell’indice e nell’anteprima quando lo condividi",
-  "Home diverse per lingua, non solo tradotte: oggi le quattro home sono un file solo con una quindicina di frasi sostituite, e due sezioni restano in italiano anche in inglese",
+  // ⚠️ RISCRITTA IL 3/8. Diceva «le quattro home... due sezioni restano in
+  // italiano anche in inglese»: le home sono nove e quel difetto e' chiuso dalla
+  // release 100. Restava scritto perche' il gate sorveglia che la voce ESISTA
+  // nelle tre code, non che il suo TESTO sia ancora vero — ed e' il motivo per
+  // cui la 0a controlla adesso anche la tabella che genera queste righe.
+  "Home diverse per lingua, non solo tradotte: le nove home hanno gia' testi propri, ma quelli che modifichiamo dal pannello sono ancora gli stessi per tutte — cambiarne uno in italiano lo cambia anche in arabo",
   "Prezzi per mercato: il prezzo giusto per il paese in cui vivi, deciso dal server e non dal browser, con il prezzo mostrato e quello addebitato garantiti uguali",
   "I testi di un PSD che restano testo: oggi i livelli arrivano separati, con nomi, ordine, trasparenza e fusioni, ma le scritte diventano immagini e non si possono più riscrivere. E per i file CAD la strada onesta è il DXF: il DWG è un formato chiuso e l’unico lettore libero ha una licenza che non possiamo usare",
   "Documentare come si aggiunge un elemento o un’icona all’editor: la macchina c’è già, la procedura non è scritta da nessuna parte",

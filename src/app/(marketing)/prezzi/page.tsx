@@ -11,6 +11,7 @@ import {
   CANVA_PRO_ANNO,
   COSA_C_E_NEL_PRO,
   COSA_RESTA_GRATIS,
+  PIANI_A_PAGAMENTO_ATTIVI,
   POSTI_PROMO,
   PREZZO_ANNO,
   PREZZO_MESE,
@@ -95,14 +96,39 @@ export default async function PrezziPage() {
         >
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-[22px] font-bold text-slate-900">Pro</h2>
-            <span
-              data-testid="prezzi-promo"
-              className="rounded-full bg-violet-100 px-2.5 py-1 text-[13px] font-bold text-violet-800"
-            >
-              {promo.attiva
-                ? `${euro(PREZZO_PROMO)} € — restano ${promo.rimasti} posti`
-                : `Promozione finita: ${POSTI_PROMO} posti esauriti`}
-            </span>
+            {/* ⚠️ IL CONTRASSEGNO «IN ARRIVO» SI DERIVA, NON SI SCRIVE (3/8).
+                `PIANI_A_PAGAMENTO_ATTIVI` esisteva dal 2/8 con sopra un
+                commento che la dichiarava «una riga sola da cambiare» per non
+                vendere un abbonamento che non si può comprare — e **non la
+                importava nessuno**. Era codice morto: cambiarla non cambiava
+                niente, e questa pagina mostrava il prezzo pieno con un pulsante
+                «Passa a Pro» senza dire da nessuna parte che il pagamento non
+                esiste. ⚠️ E il prezzo non si scrive nemmeno qui dentro: la
+                prima stesura di questo commento citava la cifra, e il gate
+                «il prezzo si scrive una volta sola» l'ha giustamente bocciata —
+                un commento che invecchia è una bugia come le altre.
+                Adesso la riga è vera: da qui e da `/immaginia-vs-canva`. */}
+            {!PIANI_A_PAGAMENTO_ATTIVI && (
+              <span
+                data-testid="prezzi-non-acquistabile"
+                className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-[13px] font-bold text-amber-900"
+              >
+                In arrivo — non ancora acquistabile
+              </span>
+            )}
+            {/* La promozione ha senso solo se si può pagare: mostrare «restano
+                N posti» su un piano che nessuno può comprare è un conto alla
+                rovescia su una porta chiusa. */}
+            {PIANI_A_PAGAMENTO_ATTIVI && (
+              <span
+                data-testid="prezzi-promo"
+                className="rounded-full bg-violet-100 px-2.5 py-1 text-[13px] font-bold text-violet-800"
+              >
+                {promo.attiva
+                  ? `${euro(PREZZO_PROMO)} € — restano ${promo.rimasti} posti`
+                  : `Promozione finita: ${POSTI_PROMO} posti esauriti`}
+              </span>
+            )}
           </div>
           <p className="mt-1 text-[38px] font-bold leading-none text-slate-900">
             <span data-testid="prezzi-mese">{euro(PREZZO_MESE)} €</span>
@@ -128,12 +154,30 @@ export default async function PrezziPage() {
               </li>
             ))}
           </ul>
+          {/* Il pulsante porta a `/sign-up` sia prima sia dopo l'accensione dei
+              pagamenti — cambia però che cosa PROMETTE. Chiamarlo «Passa a Pro»
+              quando il Pro non si può comprare fa credere che il clic apra un
+              pagamento: porta invece a una registrazione gratuita, che durante
+              la beta dà comunque tutto. Dirlo è più onesto ed è anche più
+              efficace, perché la sorpresa non è una delusione. */}
           <Link
             href="/sign-up"
+            data-testid="prezzi-cta-pro"
             className="mt-6 block rounded-xl bg-violet-600 px-4 py-3 text-center text-[15.5px] font-semibold text-white transition hover:brightness-110"
           >
-            Passa a Pro
+            {PIANI_A_PAGAMENTO_ATTIVI ? "Passa a Pro" : "Entra nella beta — è gratis"}
           </Link>
+          {!PIANI_A_PAGAMENTO_ATTIVI && (
+            <p
+              data-testid="prezzi-avviso-beta"
+              className="mt-3 text-[14.5px] leading-6 text-slate-600"
+            >
+              I piani a pagamento non sono ancora attivi: <strong>oggi non si
+              può comprare nulla</strong>. Durante la beta ogni funzione elencata
+              qui sopra è già inclusa, gratis e senza carta di credito. Questi
+              prezzi dicono quanto costerà, non quanto costa.
+            </p>
+          )}
         </section>
       </div>
 
