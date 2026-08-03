@@ -435,7 +435,15 @@ const autonomous = [
   // aperta, e la trovava — dentro una proposizione che diceva l'opposto: il
   // controllo legge la presenza di una frase, non il suo segno. Una coda di
   // lavori aperti nomina solo lavori aperti; il fatto sta in `delivered`.
-  "Studio Video: restano due cose, il ritaglio dell'inquadratura e i keyframe",
+  //
+  // ⚠️ E DAL 3/8 DICE ANCHE DA DOVE VIENE, su richiesta di Marco.
+  // Ritaglio e keyframe li ha messi in coda una nostra revisione del codice il
+  // 31/7 (`ddca996`), che aveva trovato la lista dei mancanti incompleta.
+  // Nessuno li ha chiesti. Scriverli come «restano due cose» li faceva sembrare
+  // un debito verso qualcuno: sono una proposta nostra, e una proposta si
+  // annuncia per quello che è — chi legge questa pagina deve poter distinguere
+  // ciò che abbiamo promesso da ciò che ci piacerebbe fare.
+  "Studio Video: ci piacerebbe aggiungere il ritaglio dell'inquadratura e i keyframe. Non ce li ha chiesti nessuno: li abbiamo proposti noi rileggendo il codice, perché sono le due cose che separano il montaggio da un editor completo",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   // ── Hero e banner web (31/7): la categoria e i cinque preset sono arrivati,

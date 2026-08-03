@@ -2269,7 +2269,13 @@ const CODA_CANONICA = [
   // della frase, non il suo segno. Il rimedio non e' una frase piu' furba: e'
   // che una coda di lavori APERTI nomini solo lavori aperti. Il fatto vive in
   // `delivered`, che e' la lista fatta per quello.
-  { nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "Studio Video: restano due cose" },
+  // ⚠️ La frase pubblica cambia il 3/8 perche' cambia CHE COSA dichiara.
+  // Marco ha chiesto da dove venissero ritaglio e keyframe: non li ha chiesti
+  // lui, li ha aggiunti una nostra revisione del codice il 31/7 (`ddca996`).
+  // «Restano due cose» li faceva leggere come un debito verso qualcuno, e la
+  // roadmap pubblica non deve confondere quello che abbiamo promesso con quello
+  // che ci piacerebbe fare. Il gate segue il testo, non lo vincola.
+  { nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "il ritaglio dell'inquadratura e i keyframe" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in

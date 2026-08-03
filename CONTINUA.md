@@ -163,7 +163,9 @@ una frase, non il suo segno.**
 
 Il rimedio non è una frase più furba: è che **una coda di lavori aperti nomini
 soltanto lavori aperti**. Il fatto ha già la sua lista, `delivered`. La voce ora
-dice «restano due cose, il ritaglio dell'inquadratura e i keyframe», e
+dice che il ritaglio dell'inquadratura e i keyframe sono una **proposta
+nostra** — non le ha chieste nessuno, le ha aggiunte una nostra revisione del
+codice il 31/7 — e
 «transizioni fra una clip» è entrata in `CHIUSE`, dove ricomparire la rende
 rossa.
 
@@ -432,6 +434,14 @@ li esegua davvero **nessuna prova automatica lo dice** — e' la ragione per cui
 il ripiego avvisa invece di consegnare in silenzio. Restano fuori dalla voce 6
 il **ritaglio della clip** e i **keyframe**.
 
+⚠️ **E quelle due sono una PROPOSTA NOSTRA, non lavoro dovuto** (segnato il 3/8,
+dopo che Marco ha chiesto da dove venissero). Non le ha chieste lui: le ha messe
+in coda una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato
+incompleta la lista dei mancanti. Le altre due voci — animazione dei testi e
+transizioni — erano lavoro dovuto; queste no. **Una cosa scritta in roadmap non
+diventa dovuta perche' e' scritta li'**, e quando la si riporta va detto da dove
+viene.
+
 ---
 
 ## 3 agosto 2026 — BARCODE ARTISTICO: la sagoma decide quali barre si vedono
@@ -634,8 +644,9 @@ pretende, così i progetti già salvati non cambiano di un fotogramma.
 che esistono solo nella sua tabella di opzioni (`wipeleft`, `circlecrop`,
 `hlslice`, `fadeblack`), tutte presenti nel binario. `acrossfade` pure.
 
-**Restano tre voci**: collegare le transizioni, il ritaglio dell'inquadratura,
-i keyframe.
+**Restano tre voci**: collegare le transizioni (lavoro dovuto), e — come
+**proposta nostra**, non chiesta da nessuno — il ritaglio dell'inquadratura e i
+keyframe.
 
 ---
 
