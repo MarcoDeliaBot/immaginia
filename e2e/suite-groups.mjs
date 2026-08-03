@@ -54,6 +54,7 @@ export const GRUPPI_SUITE = {
   // del pannello e **l'audit SEO**, che vuole il build vero e sta bene in fondo.
   smoke: [
     "test:e2e:smoke",
+    "test:e2e:editoriale",
     "test:e2e:card-actions",
     "test:e2e:brand-kit",
     "test:e2e:analytics-mie",
