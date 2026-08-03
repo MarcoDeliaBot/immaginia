@@ -130,7 +130,11 @@ export const AdminMisuraPanel = ({ adminKey }: { adminKey: string }) => {
           data-testid="misura-salva"
           disabled={salvando || !caricato || !formaOk}
           onClick={() => void salva()}
-          className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
+          // ⚠️ `min-h-[44px]` non e' estetica: `smoke-admin-mobile` boccia ogni
+          // comando piu' basso di 44px, perche' sotto quella soglia il dito
+          // sbaglia bersaglio. Con `py-2.5` e testo da 15px il pulsante veniva
+          // 43,x — misurato in CI, non a occhio — e la prova l'ha preso.
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-50"
         >
           {salvando && <RefreshCw className="size-4 animate-spin" aria-hidden="true" />}
           Salva

@@ -556,6 +556,19 @@ vietava. La contraddizione è scritta lì dentro invece di essere nascosta dietr
 un numero cambiato: la causa è nuova (una funzione chiesta tre volte) e il
 debito che la ripaga è ora la **voce 32**, in cima allo scaglione 3.
 
+
+### ⚠️ E la prova del telefono ha preso il pulsante «Salva»
+
+`smoke-admin-mobile` boccia ogni comando più basso di **44px**: sotto quella
+soglia il dito sbaglia bersaglio. Il pulsante del pannello nuovo veniva
+**43,x** — con `py-2.5` e testo da 15px — e la prova l'ha fermato in CI, non a
+occhio. Aggiunto `min-h-[44px]`.
+
+È la seconda volta oggi che un gate scritto per un difetto vecchio prende una
+consegna nuova (la prima era il riconoscitore della tabella, sulla voce 31): è
+esattamente il lavoro che devono fare, e va contato come tale invece che come
+un intoppo.
+
 ---
 
 ## ✅ 3 AGOSTO — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
