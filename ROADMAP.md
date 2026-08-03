@@ -317,6 +317,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **2j · il «+» da telefono nell'editor vero** | Sapere **cosa deve succedere** quando lo si preme |
 | **Sito di prova gemello** — *riverificata il 3/8, e la voce era sbagliata* | ⚠️ **Non era «da fare»: era già in piedi, e me l'ha fatto notare Marco.** Verificato interrogando Vercel: l'anteprima del ramo `staging` **esiste e risponde 200**, e il commit `14856fa` (2/8) è stato scritto per darle uno SHA proprio. Anche il **codice** del gemello è consegnato dal 2/8: cartello «sito di prova» (`components/cartello-prova.tsx`, e una prova che verifica che **non** compaia in produzione), riconoscimento dell'ambiente da `VERCEL_ENV`, e `/api/health` che dichiara `ambiente` più un'**impronta** del database — otto caratteri di SHA-256 del solo host, fatti per rispondere a «è lo stesso database della produzione?» confrontando invece di leggere. **Che cosa resta, per davvero, in tre righe:** **(a)** il gemello è **fermo al 2 agosto**, 43 commit dietro — un gemello che non si aggiorna è una fotografia, e nessuno spinge `main` su `staging`; **(b)** l'anteprima è protetta da **Vercel Authentication**, quindi da fuori non si legge `/api/health`: il confronto delle due impronte — cioè l'unica prova che il database sia separato — **oggi lo può fare solo Marco**, aprendo `…vercel.app/api/health` dal browser dov'è collegato e confrontando l'impronta con quella di `www.immaginia.com/api/health` (produzione: `f00e0e51`). Se coincidono, l'anteprima sta scrivendo sui dati veri; **(c)** se sono diverse, la voce è chiusa e va tolta da qui |
 | **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
+| 🔴🔴 **I minuti di GitHub Actions sono finiti, e da adesso si pagano** — *3/8* | ⛔ **Urgente, e nessuna delle vie d'uscita è mia.** 2.028 minuti su 2.000 in tre giorni: il repository è **privato**, quindi i minuti si fatturano, e una corsa ne costa 31. Ho portato il costo a ~22 facendo il build una volta sola (−30%), ma **al nostro ritmo — venti push al giorno — i 2.000 minuti bastano per tre**. Il divario è di un ordine di grandezza e non si chiude riscrivendo il workflow. Le quattro strade, con il loro prezzo vero: **(a) repository pubblico** → i minuti diventano **gratis e illimitati**, subito e per sempre; il codice diventa visibile, i segreti non sono nel repo (stanno su Vercel) e la licenza è già Apache/MIT — è la via più veloce e la più impegnativa da decidere; **(b) un runner self-hosted sulla macchina Linux di casa**, quella che fa già girare `n8n.primisugoogle.com`: costa **zero minuti**, resta tutto privato, ed è nello spirito della regola 7 «solo strumenti gratuiti» — richiede di tenere accesa quella macchina e di installarci un servizio; **(c) comprare minuti**: a questo ritmo servono ~11.000 minuti al mese oltre gli inclusi, cioè **dell'ordine di 80-90 $ al mese**; **(d) budget a 0 $**: ferma la spesa **e spegne la CI** — non è una soluzione, è un freno d'emergenza. ⚠️ **Finché non decidi, ogni push è a pagamento.** La mia raccomandazione: **(b)**, e (a) solo se ti sta bene che il codice sia pubblico |
 | 🔴 **Quattro rami, due pull request e cinque issue lasciati aperti** — *trovati il 3/8 cercando i lavori in corso* | ⛔ **Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino.** I rami `agent/fix-styled-line-color` e `agent/stabilize-beta-security` sono del **20 luglio** e stanno **426 e 427 commit indietro**: non si uniscono più, l'unica strada onesta è rifare il lavoro se serve ancora — il secondo tocca 21 file e 2.451 righe, quindi vale la pena guardarlo prima di buttarlo. Le PR **#7** (un documento da 462 righe) e **#8** (un template Pomerania) sono bozze ferme dal **31 luglio**, 70-74 commit indietro. Le issue **#3** (MCP remoto), **#4** (Template Factory), **#5** (sorveglianza giornaliera di CI e roadmap), **#6** (otto template pilota) e **#9** (Creators) **non sono citate da nessuna parte in ROADMAP.md**: sono una seconda coda, invisibile a chi legge questo file. ⚠️ Se la **#5** fosse stata viva, `main` non sarebbe rimasto rosso dodici ore. Marco decide, per ognuna: **tenere, rifare o chiudere** |
 | 🔴 **Il programma «Immaginia Creators»** — *comparso il 2/8 sera, mai deciso* | ⛔ **Una decisione di spesa, non un lavoro.** Tre commit (`56bb1e1`, `34e4648`, `bf5746f`) hanno portato `docs/IMMAGINIA-CREATORS.md` (920 righe) e una **sezione live su `/roadmap`** che promette «brief pagati» e «compensi reali, non royalty virtuali». Il documento quantifica: 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — **totale indicativo 14.000–18.000 €**, escluso lo sviluppo. Zero righe in ROADMAP.md, CONTINUA.md, STATO.html, `changelog.ts`, LANCIO.md e nella coda canonica; nessuna prova in browser, benché il componente porti un `data-testid`. È anche ciò che ha tenuto `main` rosso. **Il confine**: oggi l'incasso è **zero** (Stripe non è configurato, la beta è aperta, tutti hanno il Pro gratis), quindi sarebbero 14–18k in uscita contro 0 in entrata. Il documento si difende dicendo «ipotesi di pianificazione, non offerte contrattuali» — ma la **pagina pubblica è più forte del documento**, e «si pagano compensi reali» letta da un creator è un'offerta. Marco decide **tre cose distinte**: se il programma s'ha da fare, se la sezione resta online nel frattempo, e con che budget |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
@@ -435,6 +436,70 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## 🔴 3 AGOSTO — i 2.000 minuti di CI finiti in tre giorni
+
+Marco ha ricevuto da GitHub: **2.028 minuti usati su 2.000 inclusi**. Da adesso
+ogni corsa **si paga**, a meno di un budget a 0 $ che però spegne la CI.
+
+### L'aritmetica, che è tutta la spiegazione
+
+Il repository è **privato**, e i minuti si pagano solo lì. Una corsa costa
+**31 minuti** — non 9: i cinque job si sommano, non si sovrappongono, e la
+fatturazione guarda la somma.
+
+| | |
+|---|---|
+| corse dal 1° agosto | **59** (14 il giorno 1, 22 il 2, 23 il 3) |
+| costo per corsa | 31 min |
+| totale | ≈ **1.830 min**, più le cancellate che pagano il già girato |
+
+### ⚠️ Il primo errore: la parallelizzazione del 30/7 diceva il falso
+
+`quality.yml` scriveva, di suo pugno: «**Stessi minuti fatturati**, un terzo del
+tempo d'attesa». Non era vero. Le *suite* sono le stesse; la **preparazione**
+si è moltiplicata per quattro. Misurato su una corsa vera, ogni job del browser
+spendeva `npm ci` 30 s + **build 163 s** + playwright 24 s prima di provare
+due-tre minuti: **quasi undici minuti di build duplicato a ogni push**.
+
+E la ragione scritta per non passarsi `.next` — «una cartella da centinaia di
+megabyte» — era **un numero mai preso**: `.next` sta a 1,5 GB, ma 1,4 sono
+`.next/cache`, che a `next start` non serve. Da passare ce n'erano **63 MB**.
+
+Sotto c'è una regola generale: **un argomento sul tempo d'attesa non risponde a
+una domanda sui costi.** Il compromesso del 30/7 era ragionevole quando si
+pagava in attesa; nessuno si è accorto che si pagava in soldi.
+
+### ⚠️ Il secondo errore: nessuno guardava il contatore
+
+Non c'era nessun controllo sul consumo, e per tre giorni la spesa è cresciuta
+senza che niente la nominasse. **Esiste già una issue per questo, la #5 —
+«Monitoring: daily repository, CI and roadmap watch»** — aperta il 31 luglio e
+mai eseguita. È la seconda volta oggi che quella issue avrebbe evitato un
+danno: la prima era il ramo rosso rimasto dodici ore in produzione.
+
+### Cosa ho fatto: il build una volta sola
+
+`static-checks` un build lo faceva già (dentro `test:warnings`, e i budget ne
+leggono i manifesti) e lo **buttava via**. Adesso lo carica come artefatto —
+63 MB, `retention-days: 1` perché anche lo spazio si paga — e i quattro job del
+browser lo scaricano invece di rifarlo.
+
+**Da 31 a ~22 minuti a corsa, −30%.** Il prezzo: i job del browser vanno in
+fila dopo i controlli statici, quindi l'attesa passa da ~9 a ~12 minuti. È il
+contrario del compromesso del 30/7, ed è giusto che lo sia.
+
+### ⛔ E non basta, e va detto invece di far finta
+
+| a 31 min/corsa | a 22 min/corsa |
+|---|---|
+| **2 push al giorno** stanno nei 2.000 | **3 push al giorno** |
+
+Ne facciamo **venti**. L'ottimizzazione riduce il danno di un terzo; il divario
+è di un ordine di grandezza. Nessuna riscrittura del workflow lo chiude: la
+scelta è di Marco, ed è nella tabella «Non miei».
 
 ---
 

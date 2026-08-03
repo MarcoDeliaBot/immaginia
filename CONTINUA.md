@@ -233,6 +233,56 @@ professionale madrelingua, che una prova software non può certificare.
 
 ---
 
+## 3 agosto 2026 — i 2.000 minuti di CI finiti in tre giorni
+
+GitHub a Marco: **2.028 minuti usati su 2.000**. Da adesso ogni corsa si paga.
+
+### L'aritmetica
+
+Repository **privato** → i minuti si fatturano. Una corsa costa **31 minuti**:
+i cinque job si **sommano**, non si sovrappongono. **59 corse dal 1° agosto** ×
+31 ≈ 1.830, più le cancellate che pagano il già girato. Fine del mistero.
+
+### ⚠️ Errore 1 — il workflow dichiarava il falso, di suo pugno
+
+`quality.yml` diceva: «**Stessi minuti fatturati**, un terzo del tempo
+d'attesa». Le *suite* sì, la **preparazione** no: si è moltiplicata per quattro.
+Ogni job del browser spendeva `npm ci` 30 s + **build 163 s** + playwright 24 s
+per poi provare due-tre minuti — **quasi undici minuti di build duplicato a
+ogni push**.
+
+E la ragione scritta per non passarsi `.next` («una cartella da centinaia di
+megabyte») era **un numero mai preso**: 1,5 GB in tutto, ma 1,4 sono
+`.next/cache`, che a `next start` non serve. Da passare: **63 MB**.
+
+La regola generale, che vale oltre questo caso: **un argomento sul tempo
+d'attesa non risponde a una domanda sui costi.** Il compromesso del 30/7 era
+sensato quando si pagava in attesa; nessuno ha notato che si pagava in soldi.
+
+### ⚠️ Errore 2 — nessuno guardava il contatore
+
+Nessun controllo sul consumo. Ed esiste già la **issue #5**, «Monitoring: daily
+repository, CI and roadmap watch», aperta il 31/7 e mai eseguita: è la
+**seconda volta oggi** che avrebbe evitato un danno — la prima è il ramo rosso
+rimasto dodici ore in produzione.
+
+### Cosa ho fatto
+
+`static-checks` il build lo faceva già e lo buttava via. Adesso lo carica come
+artefatto (63 MB, `retention-days: 1` perché anche lo spazio si paga) e i
+quattro job del browser lo scaricano. **31 → ~22 minuti, −30%.** Prezzo: i job
+del browser vanno in fila dopo i controlli statici, attesa da ~9 a ~12 minuti.
+
+### ⛔ E non basta
+
+A 22 minuti a corsa, 2.000 al mese bastano per **tre push al giorno**. Ne
+facciamo venti. È un divario di un ordine di grandezza e non si chiude
+riscrivendo il workflow: le vie sono repository pubblico, runner self-hosted
+sulla macchina di casa (quella di n8n), minuti a pagamento, o budget a zero che
+spegne la CI. **Decide Marco** — la voce è nella tabella «Non miei».
+
+---
+
 ## 3 agosto 2026 — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
 
 Punti 3 e 4 dell'ordine di priorità. Senza numero di release: l'altra sessione

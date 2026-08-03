@@ -51,6 +51,29 @@ jobs:
       # Nessuna suite del browser: quelle stanno nei job `browser`, in parallelo.
       - run: npm run check
 
+      # ── IL BUILD SI FA QUI, UNA VOLTA SOLA (3/8) ────────────────────────────
+      # `npm run check` un build lo fa gia' (dentro `test:warnings`, che ne
+      # cattura l'output, e i budget ne leggono i manifesti). Fino a oggi quel
+      # build veniva **buttato via** e i quattro job del browser ne facevano uno
+      # ciascuno: cinque build per ogni push, quattro dei quali identici.
+      #
+      # ⚠️ `.next/cache` NON entra nell'artefatto: e' 1,4 GB su 1,5 GB totali.
+      # Quello che serve a `next start` sono i 63 MB restanti — misurati, ed e'
+      # il numero che ribalta la decisione del 30/7 (vedi il commento del job
+      # `browser` qui sotto).
+      #
+      # `retention-days: 1` perche' gli artefatti consumano lo spazio del piano
+      # come i minuti: serve al giro corrente, non a domani.
+      - name: "Passa il build ai job del browser"
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build
+          path: |
+            .next
+            !.next/cache
+          retention-days: 1
+          compression-level: 1
+
   # ═══════════════════════════════════════════════════════════════════════════
   # LE SUITE DEL BROWSER, IN PARALLELO (30/7)
   # ═══════════════════════════════════════════════════════════════════════════
@@ -69,12 +92,37 @@ jobs:
   # controllo `test:suite-groups` (dentro `npm run check`) verifica che i gruppi
   # coprano tutte le suite e che ogni gruppo sia nella matrice qui sotto.
   #
-  # ── PERCHE' OGNI JOB RICOSTRUISCE ──
-  # Passarsi `.next` come artefatto costerebbe caricamento piu' scaricamento su
-  # ogni job: su una cartella da centinaia di megabyte non e' piu' veloce di un
-  # build, e aggiunge un modo di fallire. Il build sta nella cache di npm e dura
-  # quattro minuti; il guadagno vero e' che le suite non aspettano piu' in fila.
+  # ── ⚠️ CORREZIONE DEL 3/8: NESSUN JOB RICOSTRUISCE PIU' ────────────────────
+  # Qui c'era scritto: «passarsi `.next` come artefatto costerebbe caricamento
+  # piu' scaricamento su ogni job: su una cartella da centinaia di megabyte non
+  # e' piu' veloce di un build». Ed era sbagliato in due modi.
+  #
+  # **Il primo: la cartella non e' da centinaia di megabyte.** Misurata il 3/8:
+  # `.next` sta a 1,5 GB, ma 1,4 GB sono `.next/cache`, che a `next start` non
+  # serve. Quello che va passato e' **63 MB**. Non era una stima prudente: era
+  # un numero mai preso.
+  #
+  # **Il secondo, piu' grave: l'argomento era sul TEMPO D'ATTESA e il costo era
+  # in MINUTI FATTURATI.** La riga sopra diceva «stessi minuti fatturati, un
+  # terzo del tempo d'attesa». Falso: le suite sono le stesse, ma la
+  # PREPARAZIONE si e' moltiplicata per quattro. Misurato su una corsa vera —
+  # ogni job del browser spendeva `npm ci` 30s + **build 163s** + playwright 24s
+  # = 217 secondi per poi provare due-tre minuti. Quattro job = **quasi undici
+  # minuti di build duplicato a ogni push**, su un repository PRIVATO dove i
+  # minuti si pagano.
+  #
+  # Costo del silenzio, misurato: 59 corse dal 1° agosto a 31 minuti l'una
+  # hanno esaurito i 2.000 minuti inclusi in **tre giorni**.
+  #
+  # ── COSA SI PERDE, DETTO CHIARO ──
+  # `needs: static-checks` mette i job del browser IN FILA dopo i controlli
+  # statici: l'attesa passa da ~9 a ~12 minuti. E' il contrario del compromesso
+  # del 30/7, ed e' giusto che lo sia — allora si pagava attesa, adesso si
+  # pagano soldi. In piu' se i controlli statici cadono le suite non partono
+  # affatto: si perde un po' di diagnosi e si risparmiano ventidue minuti, che
+  # oggi e' lo scambio giusto.
   browser:
+    needs: static-checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -96,7 +144,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      # Il build arriva da `static-checks`, non si rifa'. `next start` legge
+      # `.next` e basta: `node_modules` lo mette `npm ci` qui sopra, `public/`
+      # viene dal checkout.
+      - name: "Prendi il build gia' fatto"
+        uses: actions/download-artifact@v4
+        with:
+          name: next-build
+          path: .next
       - run: npx playwright install --with-deps chromium
       - name: "Suite del browser: ${{ matrix.gruppo }}"
         run: |
