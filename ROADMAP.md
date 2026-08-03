@@ -541,6 +541,46 @@ giorno), il programma Creators, né i rami e le issue aperti. ⚠️ Il difetto 
 l'omissione: è la **frase che invita a non leggere altro**, che trasforma
 un'omissione in un'istruzione a non cercare. Corretto il 4/8.
 
+### ⚠️ E il push ha fatto rosso `main`, per una prova che passava per fortuna
+
+Il commit dell'audit ha fatto **fallire `smoke-barcode-artistico`** — 36/37, due
+volte di fila. Non c'entrava con quello che avevo toccato (sei file, quattro dei
+quali documenti), e in locale la stessa suite passava **40/40 tre volte su tre**.
+
+**La causa, riprodotta e non supposta.** Al passo 10 la prova **seleziona
+apposta** un barcode, per verificare che il pulsante diventi «Aggiorna». Poi non
+deselezionava mai. Al passo 15 premeva **lo stesso pulsante** aspettandosi un
+**secondo** barcode — ma con una selezione viva quel pulsante *aggiorna quello
+che c'è* invece di aggiungerne uno: `onClick` è identico, ed è `inModifica`
+(cioè l'oggetto attivo) a decidere cosa fa. I barcode restavano uno e la
+`waitForFunction` scadeva dopo venticinque secondi **senza dire perché**.
+
+⚠️ **Il prodotto non c'entra**: «se ne hai uno selezionato, il pulsante lo
+aggiorna» è il comportamento voluto. Era la prova a dare per scontato uno stato
+che si era creata da sola. In locale qualcosa fra il passo 10 e il 15 perdeva la
+selezione, in CI no: **passava per fortuna**, ed è la stessa famiglia della
+«verifica che passa per il motivo sbagliato» — con l'aggravante che qui il motivo
+sbagliato era il caso.
+
+**Come è stata chiusa**: si deseleziona esplicitamente prima di premere, e si
+**aspetta che la selezione sia davvero caduta** invece di sperarlo. ⚠️ L'attesa
+guarda `getActiveObject()`, **non** il testo del pulsante: l'etichetta è tradotta
+in 32 lingue, e agganciare un'attesa a una parola tradotta è la trappola già
+pagata il 27/7. Il timeout muto è diventato un messaggio che dice quanti barcode
+ci sono e se la selezione è viva — «selezione attiva: sì» è la firma esatta di
+questo difetto.
+
+**Collaudo**: rimettendo la selezione al posto della deselezione la suite torna a
+fare **36/37**, cioè *identico* al rosso della CI. La causa è quella. ⚠️ Il testo
+del messaggio nuovo, invece, **non sono riuscito a esercitarlo**: nei due
+tentativi di forzare lo stato la prova si ferma prima di arrivarci. Per questo le
+due letture che lo compongono stanno in un `try` loro — un errore lì
+seppellirebbe quello vero.
+
+**Nota sull'instabilità, che non era nuova**: la stessa suite era già caduta e
+recuperata dal secondo tentativo nella corsa `30834320121` del 3/8, chiusa
+**verde**. Il meccanismo di ripetizione l'aveva nascosta una volta.
+
 ### E una cosa che non è un difetto, ma va detta
 
 Sul clone c'è **lavoro non committato di un'altra sessione**: i tre livelli di

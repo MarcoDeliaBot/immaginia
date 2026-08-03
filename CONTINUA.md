@@ -104,6 +104,42 @@ le corse successive, perché ogni commit dopo toccava codice e i documenti
 usavano `[skip ci]`. Questo aggiornamento sarà la **prima prova vera** — e non
 porta `[skip ci]`, perché `roadmap-consistency` legge proprio questi file.
 
+### ⚠️ Il push ha fatto rosso `main`, e la colpevole era una prova che passava per fortuna
+
+`smoke-barcode-artistico` è caduta in CI — **36/37, due volte di fila** — su un
+commit che toccava sei file, quattro dei quali documenti. In locale la stessa
+suite faceva **40/40, tre volte su tre**.
+
+**La causa.** Al passo 10 la prova **seleziona apposta** un barcode per
+verificare che il pulsante diventi «Aggiorna», e poi non deselezionava mai. Al
+passo 15 premeva **lo stesso pulsante** aspettandosi un **secondo** barcode: ma
+con una selezione viva quel pulsante *aggiorna quello che c'è*. `onClick` è
+identico, ed è `inModifica` — l'oggetto attivo — a decidere cosa fa. I barcode
+restavano uno, e la `waitForFunction` scadeva dopo 25 secondi **senza dire
+perché**.
+
+⚠️ **Il prodotto non c'entra**: quel comportamento è voluto. Era la prova a dare
+per scontato uno stato che si era creata da sola — in locale qualcosa lo perdeva
+per strada, in CI no. **Passava per fortuna**, che è la variante peggiore della
+«verifica che passa per il motivo sbagliato»: il motivo sbagliato era il caso, e
+il caso non lascia tracce da leggere.
+
+**Chiusa** deselezionando prima di premere e **aspettando che la selezione sia
+davvero caduta** invece di sperarlo. L'attesa guarda `getActiveObject()`, **non**
+il testo del pulsante: l'etichetta è tradotta in 32 lingue, ed è la trappola già
+pagata il 27/7. Il timeout muto è diventato un messaggio con dentro i numeri, e
+«selezione attiva: sì» è la firma di questo difetto.
+
+**Collaudo**: rimettendo la selezione al posto della deselezione la suite torna a
+**36/37**, identico al rosso della CI — quindi la causa è quella e non
+un'ipotesi. ⚠️ Il testo del messaggio nuovo **non sono riuscito a esercitarlo**
+(nei due tentativi lo stato diverge prima), e per questo le letture che lo
+compongono stanno in un `try` loro.
+
+⚠️ **E non era instabilità nuova**: la stessa suite era già caduta e recuperata
+dal secondo tentativo nella corsa `30834320121` del 3/8, **chiusa verde**. La
+ripetizione l'aveva nascosta una volta; stavolta è caduta due volte e si è vista.
+
 ### Il lavoro non committato che ho trovato, e non ho toccato
 
 `src/features/subscriptions/piani.ts` + `tests/piani.test.ts` (16 prove), più

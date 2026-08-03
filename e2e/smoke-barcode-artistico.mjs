@@ -481,12 +481,64 @@ try {
     const svg = window.__ed.canvas.toSVG({ width: "1200", height: "1200" });
     return { clip: (svg.match(/<clipPath/g) ?? []).length, mask: (svg.match(/<mask/g) ?? []).length };
   });
-  await pg.click('[data-testid="barcode-add"]');
-  await pg.waitForFunction(
-    () => (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.barcodeConfig).length >= 2,
-    undefined,
-    { timeout: 25_000 },
+  // ── ⚠️ PRIMA SI DESELEZIONA, E NON È PRUDENZA: È IL DIFETTO CHE HA FATTO
+  // ── ROSSO `main` IL 4/8 ───────────────────────────────────────────────────
+  // Al passo 10 questa prova SELEZIONA apposta un barcode, per verificare che
+  // il pulsante diventi «Aggiorna». Poi non deselezionava mai. Qui sotto
+  // premeva lo stesso pulsante aspettandosi un SECONDO barcode — ma con una
+  // selezione viva quel pulsante **aggiorna quello che c'è** invece di
+  // aggiungerne uno: `onClick` è lo stesso, ed è `inModifica` (cioè l'oggetto
+  // attivo) a decidere cosa fa. I barcode restavano uno, e la `waitForFunction`
+  // scadeva dopo 25 secondi senza dire perché.
+  //
+  // In locale passava — tre volte su tre, misurate — perché qualcosa fra il
+  // passo 10 e qui perdeva la selezione; in CI no. Non era una prova lenta: era
+  // una prova che **dava per scontato uno stato che si era creata da sola**, e
+  // che passava per fortuna. Il prodotto non c'entra: «se ne hai uno
+  // selezionato, il pulsante lo aggiorna» è il comportamento voluto.
+  await pg.evaluate(() => {
+    window.__ed.canvas.discardActiveObject();
+    window.__ed.canvas.requestRenderAll();
+  });
+  // Si aspetta che la selezione sia DAVVERO caduta prima di premere, invece di
+  // sperarlo. ⚠️ E si guarda l'oggetto attivo del canvas, non il testo del
+  // pulsante: l'etichetta è tradotta in 32 lingue, e agganciare un'attesa a una
+  // parola tradotta è la trappola già pagata il 27/7. L'oggetto attivo è il
+  // fatto da cui `inModifica` si deriva — il testo ne è solo il riflesso.
+  await pg.waitForFunction(() => !window.__ed?.canvas?.getActiveObject(), undefined, {
+    timeout: 15_000,
+  });
+  const barcodePrima = await pg.evaluate(
+    () => (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.barcodeConfig).length,
   );
+  await pg.click('[data-testid="barcode-add"]');
+  // ⚠️ Il messaggio dice QUANTI ce ne sono, non solo che il tempo è scaduto: un
+  // timeout muto manda a cercare la lentezza, che qui non c'entrava niente.
+  try {
+    await pg.waitForFunction(
+      () => (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.barcodeConfig).length >= 2,
+      undefined,
+      { timeout: 25_000 },
+    );
+  } catch {
+    // ⚠️ Le due letture stanno in un try loro: se la pagina è in uno stato in
+    // cui `evaluate` non risponde, un errore QUI seppellirebbe quello vero e si
+    // finirebbe a indagare il messaggio invece del difetto. Nel dubbio si
+    // rinuncia al dettaglio, non alla causa.
+    let dettaglio = "";
+    try {
+      const adesso = await pg.evaluate(
+        () => (window.__ed?.canvas?.getObjects() ?? []).filter((o) => o.barcodeConfig).length,
+      );
+      const attivo = await pg.evaluate(() => Boolean(window.__ed?.canvas?.getActiveObject()));
+      dettaglio = `: erano ${barcodePrima}, sono ${adesso}, selezione attiva: ${attivo ? "sì" : "no"}`;
+    } catch {
+      dettaglio = " (e la pagina non ha risposto a una lettura successiva)";
+    }
+    // ⚠️ «selezione attiva: sì» è la firma del difetto del 4/8: vuol dire che il
+    // pulsante ha AGGIORNATO il barcode invece di aggiungerne uno.
+    throw new Error(`il secondo barcode non è stato aggiunto${dettaglio}`);
+  }
   const esportato = await pg.evaluate(() =>
     window.__ed.canvas.toSVG({ width: "1200", height: "1200" }),
   );
