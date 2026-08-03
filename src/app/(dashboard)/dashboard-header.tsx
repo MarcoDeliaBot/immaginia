@@ -210,7 +210,7 @@ export const DashboardHeader = () => {
           <CircleHelp className="size-[19px]" />
         </Link>
 
-        <UserButton voceExtra={<VoceMenuAnalytics />} />
+        <UserButton extra={<VoceMenuAnalytics />} />
       </div>
     </header>
   );

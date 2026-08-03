@@ -283,12 +283,43 @@ congelata sullo stesso fatto, che ho trovato solo dalla CI. Adesso verifica il
 **contrario** — che non sia rimasta anche lì — così le due prove insieme
 distinguono uno spostamento da una duplicazione.
 
-**3. Il clic sul grilletto dell'avatar è andato in timeout.** Cercavo
-`button:has(.size-10), [aria-haspopup='menu']`: selettori che descrivono
-l'**aspetto** (una classe di dimensione) e un attributo che in quella testata ce
-l'hanno anche altri menu. È la famiglia dell'agganciarsi a una parola tradotta,
-che il 27/7 aveva reso rosso il ramo principale. Adesso c'è
-`data-testid="user-menu-trigger"`.
+**3. Il menu dell'avatar non si apriva.** E la causa non era il selettore, come
+credevo al primo giro: era che **`UserButton` non veniva disegnato affatto**.
+
+### ⚠️⚠️ La scoperta che vale oltre questa voce
+
+Avevo simulato `/api/auth/session` con `page.route`, come fanno **una
+quarantina di suite in `e2e/`**. Non funziona, e non è un'opinione: contando le
+richieste con `page.on("request")` ne partono **ZERO**.
+
+Il motivo è nel layout radice — `const session = await auth()` e
+`<SessionProvider session={session}>`: quando la sessione arriva già risolta dal
+server, il client non la chiede mai a nessuno. **Intercettare una richiesta che
+non parte non fallisce: non fa niente**, e lascia credere di aver preparato uno
+stato che non c'è. Le suite che lo scrivono e passano, passano per un altro
+motivo.
+
+Il posto giusto è la pagina `/dev/*`, che esiste apposta: un `SessionProvider`
+**annidato** vince sul suo sottoalbero, e la rotta è 404 in produzione. Scritto
+in `CLAUDE.md` fra le trappole, perché è una riga che una quarantina di file
+contengono già.
+
+*(E il selettore era comunque fragile: `.size-10` sulla pagina corrisponde a tre
+elementi. Adesso c'è `data-testid="menu-avatar"`.)*
+
+### Come sono usciti i venti byte
+
+Il budget vieta esplicitamente un altro scatto («questo scatto è l'ultimo
+accettabile per questa causa»), quindi andavano **restituiti**. Tre tagli, tutti
+onesti: via la classe `hover:opcaity-75` — un **refuso**, quindi una classe che
+non è mai esistita —, il nome della prop accorciato da `voceExtra` a `extra`, e
+un `data-testid` più corto. Misurato dopo il build: **427.989 su 428.000**,
+undici byte di margine.
+
+### E `smoke-piu-oggetti` era un flake
+
+Rossa in CI nello stesso giro, verde in locale sullo stesso codice. Non
+c'entrava con questa consegna.
 
 ### I due cataloghi delle icone (voce 28)
 

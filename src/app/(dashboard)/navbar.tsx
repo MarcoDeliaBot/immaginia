@@ -11,7 +11,7 @@ export const Navbar = () => {
       <div className="ml-auto flex items-center gap-2">
         <MessagesIcon />
         <NotificationBell />
-        <UserButton voceExtra={<VoceMenuAnalytics />} />
+        <UserButton extra={<VoceMenuAnalytics />} />
       </div>
     </nav>
   );

@@ -197,6 +197,17 @@ Environment Variables**, non su GitHub.
   `roadmap/page.tsx`, il test confronta la versione NUOVA con la pagina VECCHIA
   e diventa rosso senza che ci sia alcun difetto. Vale per ogni file che una
   suite legge: scrivi prima, poi lancia.
+- **`page.route("**/api/auth/session**")` NON dà una sessione** (3/8, misurato):
+  una quarantina di suite lo scrivono, e non fa niente. Il layout radice fa
+  `const session = await auth()` e la passa a `<SessionProvider session={…}>`:
+  quando la sessione arriva già risolta dal server, **il client non la chiede
+  mai a nessuno**. Contando le richieste con `page.on("request")` ne partono
+  **zero**. Intercettare una richiesta che non parte non fallisce — non fa
+  niente, e lascia credere di aver preparato uno stato che non c'è; se la suite
+  passa lo stesso, sta passando per un altro motivo. Per provare un'interfaccia
+  che dipende dalla sessione (menu dell'avatar, `UserButton`) la sessione finta
+  va messa in un **`SessionProvider` annidato dentro la pagina `/dev/*`** —
+  vedi `app/dev/analytics-preview/page.tsx`.
 - **Il messaggio di un commit non è una misura** (3/8, due volte di fila): due
   commit consecutivi si chiamavano «fix: main era rosso, e avevo annunciato un
   verde che non c'era» — e main era **ancora rosso**, per un difetto diverso che

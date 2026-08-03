@@ -21,7 +21,7 @@ import { useBilling } from "@/features/subscriptions/api/use-billing";
 import { useI18n } from "@/lib/i18n";
 
 /**
- * `voceExtra`: una voce di menu in piu', decisa da CHI MONTA il bottone.
+ * `extra`: una voce di menu in piu', decisa da CHI MONTA il bottone.
  *
  * Esiste per una ragione misurata, non estetica: `UserButton` sta anche nella
  * testata dell'editor, e ogni import fatto qui dentro finisce nel pacchetto
@@ -29,7 +29,7 @@ import { useI18n } from "@/lib/i18n";
  * «Analytics» lo ha sforato di 191 byte per un'icona che nell'editor non
  * serve. Passandola da fuori, la paga solo chi la usa.
  */
-export const UserButton = ({ voceExtra }: { voceExtra?: React.ReactNode }) => {
+export const UserButton = ({ extra }: { extra?: React.ReactNode }) => {
   const { t } = useI18n();
   const { shouldBlock, triggerPaywall, isLoading } = usePaywall();
   const mutation = useBilling();
@@ -87,7 +87,7 @@ export const UserButton = ({ voceExtra }: { voceExtra?: React.ReactNode }) => {
 
   return (
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className="outline-none relative" data-testid="user-menu-trigger">
+      <DropdownMenuTrigger className="outline-none relative" data-testid="menu-avatar">
         {!shouldBlock && !isLoading && (
           <div className="absolute -top-1 -left-1 z-10 flex items-center justify-center">
             <div className="rounded-full bg-white flex items-center justify-center p-1 drop-shadow-sm">
@@ -95,7 +95,7 @@ export const UserButton = ({ voceExtra }: { voceExtra?: React.ReactNode }) => {
             </div>
           </div>
         )}
-        <Avatar className="size-10 hover:opcaity-75 transition">
+        <Avatar className="size-10 transition">
           <AvatarImage alt={name} src={imageUrl || ""} />
           <AvatarFallback className="bg-blue-500 font-medium text-white flex items-center justify-center">
             {name.charAt(0).toUpperCase()}
@@ -157,12 +157,12 @@ export const UserButton = ({ voceExtra }: { voceExtra?: React.ReactNode }) => {
             È la stessa lezione del Brand Kit (rel. 40), che sforò di 115 byte e
             fu risolta spedendo i soli colori invece del kit intero: **una
             funzione paga il suo posto, non fa alzare il tetto**. Quindi la voce
-            si passa da fuori con `voceExtra`, e la montano solo le due testate
+            si passa da fuori con `extra`, e la montano solo le due testate
             della Dashboard. L'editor non importa più niente di tutto questo.
 
             Il difetto vero della prima versione non era il peso: era che avevo
             chiamato «decisione» una cosa di cui non avevo misurato il costo. */}
-        {voceExtra}
+        {extra}
         <DropdownMenuSeparator />
         {isAdmin && (
           <>

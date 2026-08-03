@@ -182,8 +182,19 @@ try {
   //   1. le voci del menu avatar navigavano con `window.location.href`, quindi
   //      non erano collegamenti (risolto: quella voce ora è un `<a>` vero);
   //   2. `UserButton` non si disegna affatto senza sessione, e questa anteprima
-  //      non ne ha una (risolto: si simula `/api/auth/session`, come fanno già
-  //      una quarantina di suite).
+  //      non ne aveva una.
+  //
+  // ⚠️ E IL SECONDO NON SI RISOLVE DA QUI. La strada ovvia era simulare
+  // `/api/auth/session` con `page.route`, ed è ciò che fanno una quarantina di
+  // suite in questa cartella. **Non funziona, ed è stato misurato**: contando
+  // le richieste con `page.on("request")` ne partono ZERO. Il layout radice fa
+  // `const session = await auth()` e la passa a `<SessionProvider session={…}>`,
+  // quindi il client non chiede mai la sessione a nessuno. Intercettare una
+  // richiesta che non parte non fallisce: non fa niente, e lascia credere di
+  // aver preparato uno stato che non c'è.
+  //
+  // La sessione finta vive quindi nella PAGINA D'ANTEPRIMA — un
+  // `SessionProvider` annidato, in una rotta che in produzione è 404.
   //
   // ⚠️ E si verifica ANCHE che non sia più nella barra laterale: senza, la voce
   // potrebbe restare in tutti e due i posti e il test direbbe comunque sì —
@@ -195,16 +206,6 @@ try {
       status: 200,
       contentType: "application/json",
       body: JSON.stringify({ data: pieno }),
-    }),
-  );
-  await menu.route("**/api/auth/session**", (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({
-        user: { name: "Marco", email: "marco.delia@gmail.com" },
-        expires: "2099-01-01T00:00:00.000Z",
-      }),
     }),
   );
   await menu.route("**/api/users/me**", (route) =>
@@ -243,7 +244,7 @@ try {
   // menu. È la stessa famiglia dell'agganciarsi a una parola tradotta, che il
   // 27/7 aveva reso rosso il ramo principale — il testo cambia, la classe pure,
   // un `data-testid` no.
-  const grilletto = menu.locator('[data-testid="user-menu-trigger"]');
+  const grilletto = menu.locator('[data-testid="menu-avatar"]');
   await grilletto.waitFor({ state: "visible", timeout: 30_000 });
   await grilletto.click({ timeout: 20_000 });
   const voce = menu.locator('[data-testid="menu-analytics"]');
