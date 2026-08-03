@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, test } from "node:test";
 
 import {
   DEFAULT_HTML_LANG,
+  htmlDirFromPath,
   htmlLangFromPath,
   htmlLangDaCookie,
 } from "../src/lib/request-locale";
@@ -43,6 +44,14 @@ describe("lingua del documento", () => {
       assert.equal(htmlLangFromPath(bad), DEFAULT_HTML_LANG);
     }
   });
+});
+
+test("l'arabo è RTL già nel documento, CJK e latino restano LTR", () => {
+  assert.equal(htmlDirFromPath("/ar_sa"), "rtl");
+  assert.equal(htmlDirFromPath("/zh_cn"), "ltr");
+  assert.equal(htmlDirFromPath("/ja_jp"), "ltr");
+  assert.equal(htmlDirFromPath("/dashboard", "ar"), "rtl");
+  assert.equal(htmlDirFromPath("/en_us", "ar"), "ltr");
 });
 
 describe("La lingua nell'HTML servito (29/7, voce 2a-bis)", () => {

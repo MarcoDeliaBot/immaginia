@@ -10,10 +10,12 @@ import {
   injectPageBlocks,
 } from "@/lib/page-content-html";
 import { themeToCssVariables } from "@/lib/page-content";
+import { applicaEditorialeCompleto } from "@/lib/landing-editorial";
 import { db } from "@/db/drizzle";
 import { projects } from "@/db/schema";
 import { BUILTIN_TEMPLATES } from "@/features/editor/data/builtin-templates";
 import {
+  landingDirection,
   landingLocale,
   localizeLandingHtml,
 } from "@/lib/landing-locales";
@@ -156,6 +158,7 @@ export async function LocalizedLandingPage({
   );
   html = html.replaceAll("4.000+ template", `${templates.count} template reali`);
   html = localizeLandingHtml(html, locale, templates.count);
+  html = applicaEditorialeCompleto(html, locale as Parameters<typeof applicaEditorialeCompleto>[1]);
   html = applySectionOverrides(html, published);
   html = injectPageBlocks(html, published);
 
@@ -175,6 +178,14 @@ export async function LocalizedLandingPage({
   return (
     <div
       lang={landingLocale(locale).language}
+      dir={landingDirection(locale)}
+      data-writing-system={
+        landingLocale(locale).language.startsWith("ar-")
+          ? "arabic"
+          : /^(zh|ja|ko)-/.test(landingLocale(locale).language)
+            ? "cjk"
+            : "latin"
+      }
       className={hasCampaign ? "has-campaign" : undefined}
       style={themeVars}
       dangerouslySetInnerHTML={{ __html: html }}

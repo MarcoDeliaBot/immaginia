@@ -37,6 +37,21 @@ export const KIND_LABELS: Record<ChangeKind, string> = {
 /** Dalla più recente. L'ordine è quello dell'elenco: non si riordina a runtime. */
 export const RELEASES: Release[] = [
   {
+    version: "2026.08.03-100",
+    date: "2026-08-03",
+    title: "Nove home, compresi arabo e alfabeti CJK",
+    changes: [
+      {
+        kind: "migliorato",
+        text: "Le home inglese, portoghese e russa non lasciano più intere sezioni in italiano: benefici, strumenti e footer hanno contenuti editoriali propri.",
+      },
+      {
+        kind: "nuovo",
+        text: "Arrivano le home araba, cinese semplificata e tradizionale, giapponese e coreana. L'arabo si dispone da destra a sinistra già al primo caricamento.",
+      },
+    ],
+  },
+  {
     version: "2026.08.02-99",
     date: "2026-08-02",
     title: "I modelli riservati agli abbonati",

@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import { Wordmark } from "@/components/brand/wordmark";
 
-const ROADMAP_VERSION = "2026.08.02-99";
+const ROADMAP_VERSION = "2026.08.03-100";
 // ⚠️ Questa data era ferma al 27 luglio mentre la roadmap era al 29 (rel. 49).
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
@@ -433,7 +433,6 @@ const autonomous = [
   "Studio Video: restano due cose, il ritaglio dell'inquadratura e i keyframe",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
-  "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
   // ── Hero e banner web (31/7): la categoria e i cinque preset sono arrivati,
   // queste sei sono il resto della richiesta.
   "Hero Shopify: una coppia desktop e telefono collegata dentro lo stesso progetto, con la versione per telefono ricomposta e non semplicemente schiacciata",
@@ -508,10 +507,6 @@ const planned = [
   {
     title: "Ricompense che si sentono",
     text: "Quest dà XP, livelli e attestati verificabili, ed è già attivo. Quello che manca è il premio concreto: pacchetti di template sbloccati, elementi nuovi, un badge pubblico verificato. Senza una ricompensa percepibile gli XP restano decorativi, e tanto vale dirlo.",
-  },
-  {
-    title: "Arabo, cinese, giapponese e coreano",
-    text: "Nuovi dizionari, font adatti agli alfabeti, layout RTL per l’arabo e verifica tipografica reale.",
   },
   {
     title: "Font gratuiti in crescita",

@@ -81,3 +81,12 @@ export const htmlLangFromPath = (pathname: string | null | undefined): string =>
   if (!segment || !isLandingLocale(segment)) return DEFAULT_HTML_LANG;
   return LANDING_LOCALES[segment].language;
 };
+
+/** Direzione del documento già nell'HTML iniziale: niente salto LTR→RTL. */
+export const htmlDirFromPath = (
+  pathname: string | null | undefined,
+  cookie?: string | null,
+): "ltr" | "rtl" => {
+  const language = htmlLangDaCookie(pathname, cookie);
+  return language.toLowerCase().startsWith("ar") ? "rtl" : "ltr";
+};

@@ -2270,7 +2270,6 @@ const CODA_CANONICA = [
   // che una coda di lavori APERTI nomini solo lavori aperti. Il fatto vive in
   // `delivered`, che e' la lista fatta per quello.
   { nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "Studio Video: restano due cose" },
-  { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
   // ── HERO E BANNER WEB (31/7) — le sei voci che restano della specifica in
@@ -2340,6 +2339,7 @@ for (const voce of CODA_CANONICA) {
 // quella coda sta promettendo il passato. La frase e' scelta corta e propria
 // della voce — non una parola comune che apparirebbe per caso.
 const CHIUSE = [
+  { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo</b> en/it/pt/ru" },
   { nome: "casella «per il tuo brand» (rel. 63)", frase: "non si ricorda" },
   { nome: "blog scrivibile dal pannello (rel. 57)", frase: "blog scrivibile dal pannello" },
   { nome: "sottotitoli automatici (26/7)", frase: "sottotitoli automatici (Whisper)" },
@@ -2407,6 +2407,7 @@ check(
 // cita la promessa per dire che e' morta la farebbe risorgere agli occhi del
 // controllo. Sbagliato una volta il 27/7 con il `data-testid` del menu schede.
 const CHIUSE_PUBBLICHE = [
+  { nome: "editoriale completo e RTL/CJK (rel. 100)", frase: "Editoriale completo delle quattro homepage" },
   { nome: "voto sulla roadmap (rel. 95)", frase: "voto e regole di moderazione" },
   { nome: "pagina dei traguardi (rel. 93)", frase: "pagina dei traguardi arriver" },
   { nome: "briciole di pane (rel. 92)", frase: "percorso in cima alle pagine arriver" },
@@ -2858,7 +2859,8 @@ check(
   "docs/STATO.html mette la consegna corrente sopra la precedente",
 );
 check(
-  stato.includes("Ultima consegna &mdash; i modelli per abbonati") &&
+  stato.includes("Ultima consegna &mdash; editoriale, RTL e CJK") &&
+    stato.includes("Consegna precedente &mdash; i modelli per abbonati") &&
     stato.includes("Consegna precedente &mdash; il pulsante collega, la seconda met&agrave;") &&
     stato.includes("Consegna 97 &mdash; il server MCP si collega a ChatGPT") &&
     stato.includes("Consegna 96 &mdash; il pannello diventa un indice") &&
@@ -2866,7 +2868,7 @@ check(
     stato.includes("Consegna 94 &mdash; i warning del build sono dichiarati") &&
     stato.includes("Consegna 93 &mdash; la pagina dei traguardi") &&
     stato.includes("Consegna 85 &mdash; le azioni di moderazione vere"),
-  "docs/STATO.html ha le schede della release 99 in cima, e sotto la 98, la 97, la 96, la 95, la 94, la 93 e la 85",
+  "docs/STATO.html ha le schede della release 100 in cima, e sotto la 99, la 98, la 97, la 96, la 95, la 94, la 93 e la 85",
 );
 // ⚠️ LA CARD DEI NUMERI DEVE DIRE SU QUALE RELEASE E' STATA MISURATA (1/8).
 //

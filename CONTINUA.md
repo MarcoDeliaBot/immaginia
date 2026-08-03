@@ -1,12 +1,27 @@
 # CONTINUA.md — Stato del progetto Immaginia (per riprendere il lavoro)
 
-> Aggiornato: 2 agosto 2026 (roadmap 2026.08.02-99). Questo file È la memoria
+> Aggiornato: 3 agosto 2026 (roadmap 2026.08.03-100). Questo file È la memoria
 > del progetto. (La riga era ferma alla `-83` per quattro release: adesso c'è
 > un controllo automatico che la lega alla versione di ROADMAP.md.)
 > Chi riprende (umano o AI) legga questo prima di toccare qualsiasi cosa.
 > NOVITÀ 17/7: l'app è in INGLESE nativo con switch lingua in
 > Impostazioni (motore src/lib/i18n) — le stringhe UI nuove vanno
 > aggiunte in en.ts e in tutti gli altri 31 dizionari, MAI hardcoded.
+
+---
+
+## 3 agosto 2026 — RELEASE 2026.08.03-100: EDITORIALE, RTL E CJK
+
+Chiusa la voce 7. Benefici, strumenti e footer delle home estere non restano
+più in italiano: sono blocchi editoriali per mercato. Il registro passa da
+quattro a nove home con arabo, cinese semplificato e tradizionale, giapponese e
+coreano; metadata, hreflang, lingua e negoziazione derivano dallo stesso dato.
+
+L'arabo riceve `dir="rtl"` nell'HTML iniziale. CJK e arabo hanno metriche e
+stack tipografici dedicati. Verifica: typecheck, build e budget verdi, prove
+unitarie pertinenti verdi e **50/50 in browser** a 390×844 su testo nativo,
+`lang`, `dir`, stile calcolato e overflow. Resta esterna soltanto la revisione
+professionale madrelingua, che una prova software non può certificare.
 
 ---
 

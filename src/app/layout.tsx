@@ -13,7 +13,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { ProductAnalytics } from "@/components/product-analytics";
-import { PATHNAME_HEADER, htmlLangDaCookie } from "@/lib/request-locale";
+import { PATHNAME_HEADER, htmlDirFromPath, htmlLangDaCookie } from "@/lib/request-locale";
 
 import "./fonts.css";
 import "./globals.css";
@@ -80,11 +80,13 @@ export default async function RootLayout({
   // modo perche' il SERVER sappia che lingua leggerai, e quindi perche' Chrome
   // non ti proponga di tradurre una pagina gia' nella tua lingua (29/7).
   const scelta = (await cookies()).get("immaginia.lang")?.value;
-  const documentLang = htmlLangDaCookie(requestHeaders.get(PATHNAME_HEADER), scelta);
+  const pathname = requestHeaders.get(PATHNAME_HEADER);
+  const documentLang = htmlLangDaCookie(pathname, scelta);
+  const documentDir = htmlDirFromPath(pathname, scelta);
 
   return (
     <SessionProvider session={session}>
-      <html lang={documentLang}>
+      <html lang={documentLang} dir={documentDir}>
         <body>
           {/* PRIMA DI TUTTO IL RESTO, e nel layout RADICE: un sito di prova che
               si riconosce solo in alcune pagine non si riconosce. Rende `null`

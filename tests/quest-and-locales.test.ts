@@ -58,7 +58,9 @@ describe("localizzazione landing", () => {
       resolveLandingLocale({ acceptLanguage: "pt-BR,pt;q=0.9,en;q=0.8" }),
       "pt_pt",
     );
-    assert.equal(resolveLandingLocale({ acceptLanguage: "ja-JP" }), "en_us");
+    assert.equal(resolveLandingLocale({ acceptLanguage: "ja-JP" }), "ja_jp");
+    assert.equal(resolveLandingLocale({ acceptLanguage: "ar-EG" }), "ar_sa");
+    assert.equal(resolveLandingLocale({ acceptLanguage: "ko-KR" }), "ko_kr");
     assert.equal(landingLanguageAlternates["x-default"], "/en_us");
   });
 

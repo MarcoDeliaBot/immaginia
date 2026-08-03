@@ -28,6 +28,36 @@ export const LANDING_LOCALES = {
       "Создавайте публикации, презентации и печатные материалы в полном редакторе с ИИ и творческим сообществом.",
     market: "Россия",
   },
+  ar_sa: {
+    language: "ar-SA",
+    title: "Immaginia · تصميم احترافي مجاناً خلال النسخة التجريبية",
+    description: "أنشئ منشورات وعروضاً وتصاميم للطباعة في محرر متكامل مع أدوات الذكاء الاصطناعي ومجتمع إبداعي.",
+    market: "العالم العربي",
+  },
+  zh_cn: {
+    language: "zh-CN",
+    title: "Immaginia · 测试期间免费使用专业设计工具",
+    description: "使用完整的浏览器编辑器、AI 工具和创意社区，制作社交内容、演示文稿和印刷设计。",
+    market: "中国大陆",
+  },
+  zh_tw: {
+    language: "zh-TW",
+    title: "Immaginia · 測試期間免費使用專業設計工具",
+    description: "使用完整的瀏覽器編輯器、AI 工具和創意社群，製作社群內容、簡報和印刷設計。",
+    market: "台灣",
+  },
+  ja_jp: {
+    language: "ja-JP",
+    title: "Immaginia · ベータ期間はプロ向けデザイン機能を無料で",
+    description: "ブラウザで使える本格エディター、AIツール、クリエイティブコミュニティで投稿や資料、印刷物を作成できます。",
+    market: "日本",
+  },
+  ko_kr: {
+    language: "ko-KR",
+    title: "Immaginia · 베타 기간에는 전문 디자인 도구를 무료로",
+    description: "브라우저 기반의 완전한 편집기와 AI 도구, 크리에이티브 커뮤니티로 소셜 콘텐츠와 프레젠테이션, 인쇄물을 만드세요.",
+    market: "대한민국",
+  },
 } as const;
 
 export type LandingLocale = keyof typeof LANDING_LOCALES;
@@ -49,7 +79,16 @@ const LANGUAGE_TO_LOCALE: Record<string, LandingLocale> = {
   it: "it_it",
   pt: "pt_pt",
   ru: "ru_ru",
+  ar: "ar_sa",
+  zh: "zh_cn",
+  ja: "ja_jp",
+  ko: "ko_kr",
 };
+
+export const landingDirection = (value: string): "rtl" | "ltr" =>
+  isLandingLocale(value) && LANDING_LOCALES[value].language.startsWith("ar-")
+    ? "rtl"
+    : "ltr";
 
 export const localeForLanguage = (language: string | null | undefined) =>
   LANGUAGE_TO_LOCALE[language?.trim().toLowerCase().slice(0, 2) ?? ""] ??
@@ -186,6 +225,57 @@ const CORE_COPY: Record<
     betaCta: "Присоединиться к бете",
     closingTitle: "Ваша следующая идея может начаться здесь.",
     closingLead: "Создавайте, публикуйте и развивайте свой творческий путь.",
+  },
+  ar_sa: {
+    nav: ["ما الذي يمكنك فعله", "القوالب", "نسخة تجريبية مجانية", "المصادر", "تسجيل الدخول", "ابدأ مجاناً"],
+    heroBadge: "استوديو إبداعي أوروبي · الذكاء الاصطناعي مضمّن",
+    heroTitle: 'أنشئ تصاميم<br>احترافية.<br><span class="em">مجاناً وبلا قيود</span><br>خلال النسخة التجريبية.',
+    heroLead: "أنشئ واعمل وانشر واجعل الآخرين يكتشفونك في مكان واحد. محرر متكامل ومجتمع إبداعي وأدوات ذكاء اصطناعي عملية.",
+    heroCta: "أنشئ مشروعك الأول مجاناً",
+    note: "لا حاجة إلى بطاقة · جميع مزايا النسخة التجريبية متاحة",
+    templateEyebrow: "ابدأ من قالب حقيقي",
+    templates: (count) => `${count} قالباً حقيقياً مجانياً وقابلاً للتعديل.`,
+    allTemplates: "تصفح كل القوالب",
+    betaEyebrow: "نسخة تجريبية مفتوحة",
+    betaTitle: "كل شيء متاح بلا اشتراك.",
+    betaLead: "نريد استخداماً حقيقياً وملاحظات صادقة: يمكن للجميع الإنشاء والنشر والتعاون واستكشاف المجتمع مجاناً.",
+    betaCta: "انضم إلى النسخة التجريبية",
+    closingTitle: "يمكن أن تبدأ فكرتك التالية هنا.",
+    closingLead: "أنشئ وانشر وابنِ مسارك الإبداعي.",
+  },
+  zh_cn: {
+    nav: ["功能", "模板", "免费测试", "资源", "登录", "免费创建"],
+    heroBadge: "欧洲创意工作室 · 内置 AI",
+    heroTitle: '创作专业<br>设计。<br><span class="em">测试期间</span><br>免费开放。',
+    heroLead: "在一个地方完成创作、协作、发布并被看见。完整编辑器、创意社区和实用 AI 工具。",
+    heroCta: "免费创建第一个项目", note: "无需银行卡 · 所有测试功能均可使用",
+    templateEyebrow: "从真实模板开始", templates: (count) => `${count} 个真实、免费、可编辑的模板。`, allTemplates: "浏览全部模板",
+    betaEyebrow: "公开测试", betaTitle: "无需订阅，全部开放。", betaLead: "我们需要真实使用和坦诚反馈：每个人都可以免费创作、发布、协作和探索社区。", betaCta: "加入测试",
+    closingTitle: "下一个灵感，可以从这里开始。", closingLead: "创作、发布，建立你的创意之路。",
+  },
+  zh_tw: {
+    nav: ["功能", "範本", "免費測試", "資源", "登入", "免費建立"],
+    heroBadge: "歐洲創意工作室 · 內建 AI", heroTitle: '創作專業<br>設計。<br><span class="em">測試期間</span><br>免費開放。',
+    heroLead: "在一個地方完成創作、協作、發布並被看見。完整編輯器、創意社群和實用 AI 工具。", heroCta: "免費建立第一個專案", note: "無需信用卡 · 所有測試功能均可使用",
+    templateEyebrow: "從真實範本開始", templates: (count) => `${count} 個真實、免費、可編輯的範本。`, allTemplates: "瀏覽全部範本",
+    betaEyebrow: "公開測試", betaTitle: "無需訂閱，全部開放。", betaLead: "我們需要真實使用和坦誠回饋：每個人都能免費創作、發布、協作和探索社群。", betaCta: "加入測試",
+    closingTitle: "下一個靈感，可以從這裡開始。", closingLead: "創作、發布，建立你的創意之路。",
+  },
+  ja_jp: {
+    nav: ["できること", "テンプレート", "無料ベータ", "リソース", "ログイン", "無料で作成"],
+    heroBadge: "ヨーロッパ発のクリエイティブスタジオ · AI搭載", heroTitle: 'プロ品質の<br>デザインを。<br><span class="em">ベータ期間は</span><br>無料で開放。',
+    heroLead: "制作、共同作業、公開、発見までを一か所で。本格エディター、クリエイティブコミュニティ、実用的なAIツール。", heroCta: "最初のプロジェクトを無料で作成", note: "カード不要 · すべてのベータ機能が利用可能",
+    templateEyebrow: "実際のテンプレートから始める", templates: (count) => `無料で編集できる実用テンプレート ${count} 点。`, allTemplates: "すべてのテンプレート",
+    betaEyebrow: "オープンベータ", betaTitle: "サブスクリプションなしですべて利用可能。", betaLead: "実際の利用と率直な声を求めています。制作、公開、共同作業、コミュニティの探索を誰でも無料で行えます。", betaCta: "ベータに参加",
+    closingTitle: "次のアイデアを、ここから。", closingLead: "作って、公開して、あなたの創作の道を育てよう。",
+  },
+  ko_kr: {
+    nav: ["주요 기능", "템플릿", "무료 베타", "리소스", "로그인", "무료로 만들기"],
+    heroBadge: "유럽 크리에이티브 스튜디오 · AI 포함", heroTitle: '전문적인<br>디자인을.<br><span class="em">베타 기간에는</span><br>무료로.',
+    heroLead: "제작과 협업, 게시와 발견을 한곳에서. 완전한 편집기와 크리에이티브 커뮤니티, 실용적인 AI 도구를 제공합니다.", heroCta: "첫 프로젝트 무료로 만들기", note: "카드 불필요 · 모든 베타 기능 제공",
+    templateEyebrow: "실제 템플릿으로 시작", templates: (count) => `무료로 편집할 수 있는 실제 템플릿 ${count}개.`, allTemplates: "모든 템플릿 보기",
+    betaEyebrow: "오픈 베타", betaTitle: "구독 없이 모든 기능을 사용하세요.", betaLead: "실제 사용과 솔직한 의견이 필요합니다. 누구나 무료로 만들고, 게시하고, 협업하고, 커뮤니티를 둘러볼 수 있습니다.", betaCta: "베타 참여",
+    closingTitle: "다음 아이디어를 여기서 시작하세요.", closingLead: "만들고 게시하며 나만의 창작 여정을 키워 보세요.",
   },
 };
 

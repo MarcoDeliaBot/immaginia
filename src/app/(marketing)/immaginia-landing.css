@@ -65,6 +65,31 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
+/* Arabo e CJK non sono “altre traduzioni”: cambiano metrica e direzione.
+   I font sono stack di sistema, quindi non aggiungono byte né una richiesta
+   bloccante alla landing. */
+[data-writing-system="arabic"] {
+  --font-display: Tahoma, "Segoe UI", Arial, sans-serif;
+  --font-body: Tahoma, "Segoe UI", Arial, sans-serif;
+  font-kerning: normal;
+}
+[data-writing-system="cjk"] {
+  --font-display: "Noto Sans CJK SC", "Noto Sans CJK JP", "Yu Gothic", Meiryo, "Malgun Gothic", system-ui, sans-serif;
+  --font-body: "Noto Sans CJK SC", "Noto Sans CJK JP", "Yu Gothic", Meiryo, "Malgun Gothic", system-ui, sans-serif;
+  line-break: strict;
+  word-break: normal;
+}
+[dir="rtl"] { text-align: start; }
+[dir="rtl"] .topnav .inner,
+[dir="rtl"] .row,
+[dir="rtl"] .row-between,
+[dir="rtl"] .hero-actions,
+[dir="rtl"] .foot-bottom { flex-direction: row-reverse; }
+[dir="rtl"] .hero-copy,
+[dir="rtl"] .sec-head,
+[dir="rtl"] .pagefoot { text-align: right; }
+[dir="rtl"] .btn-arrow::after { transform: scaleX(-1); }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; color: inherit; background: none; border: none; }
