@@ -472,6 +472,9 @@ const autonomous = [
   // legga. Detta a chi usa il prodotto, non a chi lo sviluppa — il pezzo che
   // lo riguarda e' che quelle due cose oggi ce le ha gia', gratis.
   "Il piano Pro elenca due cose che oggi hanno gia' tutti senza pagare: esportazione senza filigrana e la generazione di immagini senza tetto giornaliero (il limite vero e' 8 al minuto, e vale per chiunque). Prima di accendere i pagamenti o le costruiamo davvero, o le togliamo dall'elenco: venderle come esclusive del Pro sarebbe falso",
+  // Chiesta da Marco il 3/8. Detta a chi legge: quello che gli interessa non
+  // e' lo strumento, e' che non parta prima del suo consenso.
+  "Google Analytics, per capire quali pagine servono davvero. Come gia' facciamo per la pubblicita': non viene caricato finche' non dici di si', e se non scegli la risposta e' no",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici

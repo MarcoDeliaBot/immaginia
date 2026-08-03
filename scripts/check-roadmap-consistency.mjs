@@ -2457,6 +2457,9 @@ const CODA_CANONICA = [
   // dimenticata qui e' ROSSA, e una riga rimasta qui dopo essere sparita dalla
   // tabella pure. Il gesto minimo torna a essere UNO SOLO.
   { voce: 30, nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
+  // Chiesta da Marco il 3/8 con urgenza, ID G-3MP3BQ7QTF. Il confine non e'
+  // lo strumento ma la FORMA: dietro il consenso che esiste gia', non nel <head>.
+  { voce: 31, nome: "Google Analytics", stato: "Google Analytics", pubblica: "Google Analytics" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.

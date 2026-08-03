@@ -233,6 +233,55 @@ professionale madrelingua, che una prova software non può certificare.
 
 ---
 
+## 3 agosto 2026 — Google Analytics entra in coda (voce 31)
+
+Marco, con urgenza: «al sito manca Google Analytics, aggiungilo alla roadmap,
+non dimenticarlo». ID `G-3MP3BQ7QTF`. **Registrata, non ancora costruita.**
+
+### ⛔ Non si incolla nel `<head>`, e non è una sfumatura
+
+La guida di Google dice «copialo e incollalo subito dopo `<head>` di ogni
+pagina». **Questo progetto ha già deciso il contrario, e per iscritto.**
+`features/marketing/pixel.ts`, sul pixel Meta: «uno strumento di
+**profilazione**: in Europa non si può caricare prima che qualcuno abbia detto
+di sì. Non *parte e poi si spegne*: non viene proprio caricato, perché uno
+script di Meta caricato ha già fatto la sua richiesta al loro server».
+
+Google Analytics è lo stesso tipo di strumento, e il banner di consenso esiste
+già (`features/marketing/consenso.tsx`, con il rifiuto come predefinito). GA va
+agganciato lì dentro.
+
+### Le quattro cose concrete, verificate il 3/8
+
+1. **La CSP lo blocca oggi.** `script-src` in `next.config.mjs` ammette solo
+   `'self'`, `'unsafe-inline'`, `'wasm-unsafe-eval'` e `va.vercel-scripts.com`:
+   senza `https://www.googletagmanager.com` il tag non parte affatto.
+2. **L'ID in una variabile d'ambiente**, come `NEXT_PUBLIC_META_PIXEL_ID`,
+   dichiarata in `lib/ambiente.ts` (o `test:env` è rosso) e accesa **solo in
+   Production** — il gemello `staging` con lo stesso ID mescolerebbe i dati di
+   prova nella stessa proprietà, per sempre.
+3. **La pagina privacy** nomina Meta tre volte: dovrà nominare anche Google.
+4. **La prova** non è «il tag c'è»: è che **senza consenso la richiesta a
+   `googletagmanager.com` non parta**.
+
+### La tensione, detta invece che nascosta
+
+La home dichiara Immaginia «privacy-first» e «studio creativo europeo».
+Aggiungere GA non è incoerente **se** resta dietro il consenso e sta scritto
+nella privacy; lo diventa se lo si incolla nel `<head>` come chiede Google.
+Lo strumento lo vuole Marco; **la forma in cui entra è responsabilità mia.**
+
+### ⚠️ E il gate di stamattina ha preso me
+
+La prima stesura della riga era `| 31 | 🔴 **Google Analytics**`: il
+riconoscitore della tabella pretende `| N | **`, e con l'emoji davanti al
+grassetto la riga **non veniva riconosciuta**. Rosso immediato:
+«ogni riga della tabella è stata riconosciuta (13 su 14)». È esattamente il
+caso per cui quel controllo è stato aggiunto oggi (voce 0a) — e ci ha messo
+mezza giornata a servire.
+
+---
+
 ## 3 agosto 2026 — i 2.000 minuti di CI finiti in tre giorni
 
 GitHub a Marco: **2.028 minuti usati su 2.000**. Da adesso ogni corsa si paga.
