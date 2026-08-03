@@ -2207,4 +2207,9 @@ export const es: Record<TranslationKey, string> = {
   "video.trans.scorri": "Deslizar",
   "video.transHint": "Los dos clips comparten este tiempo, así que el vídeo se acorta. Entre clips cortos la duración se reduce sola.",
   "video.transJoinFailed": "Las transiciones no se aplicaron al archivo: los clips se unieron con cortes secos.",
+  "editor.saveConflict": "Este proyecto se ha modificado en otro sitio. Recarga la página para ver la versión actualizada.",
+  "editor.saveConflictOverwrite": "Este proyecto se había modificado en otro sitio: se ha conservado tu diseño.",
+  "bc.zone.intera": "Entera",
+  "bc.artHeight": "Altura del dibujo",
+  "bc.artHeightNote": "El dibujo crece sobre el código: cuanto más alto, más se reconoce la silueta. En cero se queda dentro de las barras.",
 };

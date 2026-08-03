@@ -16,7 +16,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { disegnaBarcode } from "./disegna";
-import { estraiGeometria, type GeometriaBarcode } from "./geometria";
+import { areaArtistica, estraiGeometria, type GeometriaBarcode } from "./geometria";
 import {
   diagnosiSagoma,
   impedisceInserimento,
@@ -34,6 +34,7 @@ import { validaValore, type MotivoNonValido } from "./validazione";
 import {
   MASCHERA_ALTEZZA,
   MASCHERA_LARGHEZZA_MAX,
+  altezzaArteValida,
   type ConfigBarcode,
 } from "./tipi";
 
@@ -51,7 +52,18 @@ export type EsitoGenerazione =
     }
   | { ok: false; motivo: MotivoNonValido | "generazione" };
 
-const proporzioneArea = MASCHERA_LARGHEZZA_MAX / MASCHERA_ALTEZZA;
+/**
+ * ⚠️ LA PROPORZIONE DELL'AREA ERA UNA COSTANTE, E ERA SBAGLIATA (3/8).
+ *
+ * Qui c'era `512 / 160` = 3,2 — le misure della GRIGLIA della maschera, che
+ * non c'entrano niente con la forma dello spazio in cui il disegno finisce.
+ * Con `contain` e le proporzioni conservate la sagoma veniva adattata a un
+ * rettangolo immaginario: un gatto usciva schiacciato in una striscia centrale,
+ * e la colpa sembrava della sagoma. Adesso arriva quella VERA, misurata sul
+ * disegno: larghezza del codice diviso altezza dell'area artistica.
+ */
+const proporzioneDi = (larghezza: number, altezzaArte: number): number =>
+  altezzaArte > 0 ? larghezza / altezzaArte : MASCHERA_LARGHEZZA_MAX / MASCHERA_ALTEZZA;
 
 /**
  * Costruisce la sorgente della sagoma dalla configurazione.
@@ -62,6 +74,7 @@ const proporzioneArea = MASCHERA_LARGHEZZA_MAX / MASCHERA_ALTEZZA;
  */
 const costruisciSorgente = async (
   config: ConfigBarcode,
+  proporzioneArea: number,
 ): Promise<SorgenteSagoma | null> => {
   if (config.mode !== "artistic") return null;
 
@@ -160,7 +173,17 @@ export const generaBarcode = async (
   );
   if (!geometria) return { ok: false, motivo: "generazione" };
 
-  const sorgente = await costruisciSorgente(config);
+  // La proporzione vera dell'area del disegno, non una costante: la sagoma va
+  // adattata allo spazio in cui finisce davvero.
+  const areaDisegno = areaArtistica(
+    geometria,
+    config.protectedZoneRatio,
+    altezzaArteValida(config.artHeight),
+  );
+  const sorgente = await costruisciSorgente(
+    config,
+    proporzioneDi(geometria.larghezza, areaDisegno.altezzaArtistica),
+  );
   const diagnosi = sorgente ? diagnosiSagoma(sorgente) : null;
 
   const svg = disegnaBarcode({

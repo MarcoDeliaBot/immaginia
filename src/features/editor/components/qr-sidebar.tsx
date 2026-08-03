@@ -35,6 +35,7 @@ import { useI18n, type TranslationKey } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
 
 interface QrSidebarProps {
   editor: Editor | undefined;
@@ -702,6 +703,77 @@ export const QrSidebar = ({
                 </div>
               </div>
 
+              {/* ── ⚠️ L'ANTEPRIMA STA QUI, subito sotto il formato (3/8).
+                  Chiesto da Marco, e il motivo si vede appena si prova: era in
+                  fondo al pannello artistico, quindi per guardare l'effetto di
+                  un cursore bisognava scorrere OLTRE tutti gli altri cursori.
+                  Si cambiava un valore e non si vedeva niente — che è il modo
+                  esatto in cui un controllo sembra rotto. Adesso è la prima
+                  cosa sotto le due scelte obbligatorie, e tutto quello che sta
+                  sotto la modifica sotto i tuoi occhi. */}
+              <div className="space-y-2">
+                <div className="text-[13px] font-medium text-foreground">
+                  {t("barcode.preview")}
+                </div>
+                <div
+                  className={cn(
+                    "overflow-hidden rounded-xl border p-3 grid place-items-center",
+                    // ⚠️ In artistico il disegno è ALTO: con l'altezza di prima
+                    // (112px) un gatto veniva rimpicciolito fino a sembrare una
+                    // striscia, e sembrava un difetto del disegno invece che
+                    // della finestrella che lo conteneva.
+                    bcMode === "artistic" ? "min-h-64" : "min-h-28",
+                    // Lo scacchiere dietro il trasparente: senza, un barcode
+                    // scuro su fondo trasparente sembra su fondo bianco, e la
+                    // differenza si scopre dopo averlo messo su una foto.
+                    bcMode === "artistic" && !bcConfig.backgroundColor
+                      ? "bg-[repeating-conic-gradient(#e5e7eb_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
+                      : "bg-white",
+                  )}
+                >
+                  {bcMode === "artistic" ? (
+                    artSvg ? (
+                      <div
+                        data-testid="barcode-preview-art"
+                        className="[&>svg]:max-h-60 [&>svg]:max-w-full"
+                        role="img"
+                        aria-label={t("barcode.preview")}
+                        // ⚠️ Il markup NON viene da fuori: lo compone
+                        // `disegna.ts`, che emette solo `<rect>`, `<text>` e
+                        // `<g>` con valori gia' passati da `esc`. Nessun input
+                        // dell'utente finisce qui non sfuggito, e un logo
+                        // caricato e' gia' passato dalla sanificazione.
+                        dangerouslySetInnerHTML={{ __html: artSvg }}
+                      />
+                    ) : (
+                      <span className="text-[13px] text-slate-400">{t("barcode.preview")}</span>
+                    )
+                  ) : (
+                    <svg
+                      ref={barcodePreviewRef}
+                      data-testid="barcode-preview"
+                      className="max-h-28 max-w-full"
+                      aria-label={t("barcode.preview")}
+                    />
+                  )}
+                </div>
+                {bcMode === "artistic" && artCompletato && (
+                  <p data-testid="barcode-completato" className="text-[13px] leading-5 text-slate-500">
+                    {t("bc.completed", { valore: artCompletato })}
+                  </p>
+                )}
+                {bcMode === "artistic" && artAvviso && (
+                  <p data-testid="barcode-avviso" className="text-[13px] leading-5 text-amber-700">
+                    {t(artAvviso)}
+                  </p>
+                )}
+                {barcodeError && (
+                  <p role="alert" className="text-[13px] text-destructive">
+                    {t("barcode.invalid")}
+                  </p>
+                )}
+              </div>
+
               {/* ── Standard / Artistico ──
                   Stesso stile del selettore QR/Codice a barre in cima: e' la
                   stessa domanda («quale delle due?»), e due aspetti diversi per
@@ -745,88 +817,47 @@ export const QrSidebar = ({
                 </Suspense>
               )}
 
-              <div className="space-y-2">
-                <div className="text-[13px] font-medium text-foreground">
-                  {t("barcode.preview")}
-                </div>
-                <div
-                  className={cn(
-                    "min-h-28 overflow-hidden rounded-xl border p-3 grid place-items-center",
-                    // Lo scacchiere dietro il trasparente: senza, un barcode
-                    // scuro su fondo trasparente sembra su fondo bianco, e la
-                    // differenza si scopre dopo averlo messo su una foto.
-                    bcMode === "artistic" && !bcConfig.backgroundColor
-                      ? "bg-[repeating-conic-gradient(#e5e7eb_0_25%,#fff_0_50%)] bg-[length:16px_16px]"
-                      : "bg-white",
-                  )}
-                >
-                  {bcMode === "artistic" ? (
-                    artSvg ? (
-                      <div
-                        data-testid="barcode-preview-art"
-                        className="[&>svg]:max-h-28 [&>svg]:max-w-full"
-                        role="img"
-                        aria-label={t("barcode.preview")}
-                        // ⚠️ Il markup NON viene da fuori: lo compone
-                        // `disegna.ts`, che emette solo `<rect>`, `<text>` e
-                        // `<g>` con valori gia' passati da `esc`. Nessun input
-                        // dell'utente finisce qui non sfuggito, e un logo
-                        // caricato e' gia' passato dalla sanificazione.
-                        dangerouslySetInnerHTML={{ __html: artSvg }}
+              <CollapsibleSection
+                id="bc-aspetto"
+                testid="bc-sez-aspetto"
+                title={t("barcode.color")}
+                defaultOpen={false}
+                sommario={barcodeText ? t("barcode.showText") : undefined}
+              >
+                <div className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border p-3">
+                  {/* ⚠️ In modalita' artistica il colore lo decide la PALETTE.
+                      Lasciare qui un secondo comando per la stessa cosa —
+                      inerte, per giunta — e' il modo in cui un pannello insegna
+                      che i suoi controlli non contano. Ma «Mostra il valore»
+                      resta: quello agisce in tutte e due le modalita'. */}
+                  {bcMode === "standard" && (
+                    <>
+                      <label htmlFor="barcode-color" className="text-[13px] font-medium">
+                        {t("barcode.color")}
+                      </label>
+                      <input
+                        id="barcode-color"
+                        data-testid="barcode-color"
+                        type="color"
+                        value={barcodeColor}
+                        onChange={(event) => setBarcodeColor(event.target.value)}
+                        className="h-9 w-12 cursor-pointer rounded border bg-white p-1"
                       />
-                    ) : (
-                      <span className="text-[13px] text-slate-400">{t("barcode.preview")}</span>
-                    )
-                  ) : (
-                    <svg
-                      ref={barcodePreviewRef}
-                      data-testid="barcode-preview"
-                      className="max-h-28 max-w-full"
-                      aria-label={t("barcode.preview")}
-                    />
+                    </>
                   )}
+                  <label htmlFor="barcode-text" className="text-[13px] font-medium">
+                    {t("barcode.showText")}
+                  </label>
+                  <input
+                    id="barcode-text"
+                    data-testid="barcode-show-text"
+                    type="checkbox"
+                    checked={barcodeText}
+                    onChange={(event) => setBarcodeText(event.target.checked)}
+                    className="size-4 accent-primary"
+                  />
                 </div>
-                {bcMode === "artistic" && artCompletato && (
-                  <p data-testid="barcode-completato" className="text-[13px] leading-5 text-slate-500">
-                    {t("bc.completed", { valore: artCompletato })}
-                  </p>
-                )}
-                {bcMode === "artistic" && artAvviso && (
-                  <p data-testid="barcode-avviso" className="text-[13px] leading-5 text-amber-700">
-                    {t(artAvviso)}
-                  </p>
-                )}
-                {barcodeError && (
-                  <p role="alert" className="text-[13px] text-destructive">
-                    {t("barcode.invalid")}
-                  </p>
-                )}
-              </div>
-
-              <div className="grid grid-cols-[1fr_auto] items-center gap-3 rounded-xl border p-3">
-                <label htmlFor="barcode-color" className="text-[13px] font-medium">
-                  {t("barcode.color")}
-                </label>
-                <input
-                  id="barcode-color"
-                  data-testid="barcode-color"
-                  type="color"
-                  value={barcodeColor}
-                  onChange={(event) => setBarcodeColor(event.target.value)}
-                  className="h-9 w-12 cursor-pointer rounded border bg-white p-1"
-                />
-                <label htmlFor="barcode-text" className="text-[13px] font-medium">
-                  {t("barcode.showText")}
-                </label>
-                <input
-                  id="barcode-text"
-                  data-testid="barcode-show-text"
-                  type="checkbox"
-                  checked={barcodeText}
-                  onChange={(event) => setBarcodeText(event.target.checked)}
-                  className="size-4 accent-primary"
-                />
-              </div>
+              </CollapsibleSection>
 
               {bcMode === "artistic" && (
                 <div className="grid grid-cols-2 gap-2">

@@ -18,7 +18,16 @@ import {
   contrastoInsufficiente,
   nomeFileSvg,
 } from "@/features/barcode/disegna";
-import { ZONA_PROTETTA_MIN, zonaProtettaValida } from "@/features/barcode/tipi";
+import {
+  ALTEZZA_ARTE_MAX,
+  ALTEZZA_ARTE_MIN,
+  ALTEZZA_ARTE_PREDEFINITA,
+  ZONA_PROTETTA_MAX,
+  ZONA_PROTETTA_MIN,
+  ZONA_PROTETTA_PREDEFINITA,
+  altezzaArteValida,
+  zonaProtettaValida,
+} from "@/features/barcode/tipi";
 
 const ok = (v: string, f: Parameters<typeof validaValore>[1]) => {
   const e = validaValore(v, f);
@@ -201,10 +210,26 @@ describe("i confini", () => {
   it("la zona protetta non scende sotto il minimo, comunque la si chieda", () => {
     assert.equal(zonaProtettaValida(0), ZONA_PROTETTA_MIN);
     assert.equal(zonaProtettaValida(-5), ZONA_PROTETTA_MIN);
-    assert.equal(zonaProtettaValida(0.95), 0.7);
-    assert.equal(zonaProtettaValida(Number.NaN), 0.5);
-    assert.equal(zonaProtettaValida("mezzo" as unknown), 0.5);
+    // ⚠️ Dal 3/8 il tetto è 1: la striscia del codice può restare INTERA.
+    // Prima era 0,7 perché la sagoma viveva dentro le barre e proteggerle tutte
+    // avrebbe voluto dire non disegnare niente. Adesso il disegno sta sopra,
+    // quindi «tutto protetto» è la scelta migliore, non un estremo.
+    assert.equal(zonaProtettaValida(0.95), 0.95);
+    assert.equal(zonaProtettaValida(4), ZONA_PROTETTA_MAX);
+    assert.equal(zonaProtettaValida(Number.NaN), ZONA_PROTETTA_PREDEFINITA);
+    assert.equal(zonaProtettaValida("mezzo" as unknown), ZONA_PROTETTA_PREDEFINITA);
     assert.equal(zonaProtettaValida(0.55), 0.55);
+  });
+
+  it("l'altezza del disegno resta dentro i suoi limiti", () => {
+    assert.equal(altezzaArteValida(-1), ALTEZZA_ARTE_MIN);
+    assert.equal(altezzaArteValida(99), ALTEZZA_ARTE_MAX);
+    assert.equal(altezzaArteValida(Number.NaN), ALTEZZA_ARTE_PREDEFINITA);
+    // ⚠️ Assente vuol dire «predefinito», non «zero»: un progetto salvato prima
+    // del 3/8 non ha il campo, e a zero si rivedrebbe il barcode indistinguibile
+    // che questa modifica è nata per togliere.
+    assert.equal(altezzaArteValida(undefined), ALTEZZA_ARTE_PREDEFINITA);
+    assert.equal(altezzaArteValida(2), 2);
   });
 
   it("il nome del file scaricato è sicuro", () => {

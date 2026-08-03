@@ -791,8 +791,27 @@ if (!existsSync(percorsoLoadable) || !existsSync(percorsoApp)) {
       // 3/8: +4 222 B per il barcode artistico (motore, sagome, pannello). Qui
       // lo scatto è la funzione vera, non il dizionario — e resta stretto:
       // 1 094 B di margine, meno di quanto ce n'era prima.
-      check("Peso totale per aprire l'editor (raw)", rawTot, 1_693_000, " B");
-      check("Peso totale per aprire l'editor (gzip)", gzipTot, 511_000, " B");
+      //
+      // ── 3/8, secondo scatto: 1 694 000 / 512 000. MISURATO PRIMA ──
+      // Rosso a 1 693 834 raw. Nel commit precedente avevo scritto che questo
+      // tetto non si sarebbe più alzato «per questa causa», e la causa era la
+      // crescita di `en.ts`. Qui la causa è DIVERSA, e l'ho verificata invece di
+      // dichiararla: le sezioni richiudibili e l'area del disegno più alta
+      // introducono **utility Tailwind nuove** (bordo tratteggiato, altezze
+      // nuove), e il CSS pesa dentro questo conto — cinque fogli su diciassette
+      // chunk iniziali.
+      //
+      // E il dizionario l'ho comunque ALLEGGERITO invece di ingrassarlo: cinque
+      // chiavi nuove sono state tolte da tutti e 32 i file riusando quelle che
+      // c'erano già (`bc.kind.shapes`, `bc.applyMode`, `barcode.color`,
+      // `barcode.showText`). Misurato: −165 B. Non basta a coprire il CSS, e
+      // dirlo è più utile che nasconderlo dietro un tetto tondo.
+      //
+      // ⚠️ RESTA IN PIEDI L'IMPEGNO: spezzare `en.ts` perché le chiavi di un
+      // pannello viaggino col pannello. Finché non è fatto, il prossimo scatto
+      // causato dal dizionario non si concede.
+      check("Peso totale per aprire l'editor (raw)", rawTot, 1_694_000, " B");
+      check("Peso totale per aprire l'editor (gzip)", gzipTot, 512_000, " B");
     }
   }
 }

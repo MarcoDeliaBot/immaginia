@@ -202,7 +202,7 @@ export const estraiGeometria = (
 };
 
 export interface AreaArtistica {
-  /** Il bordo superiore delle barre: sopra di qui non c'è codice. */
+  /** Il bordo superiore dell'AREA DEL DISEGNO: qui comincia la sagoma. */
   yCima: number;
   /** Dove comincia la fascia protetta. Sotto di qui NON si taglia mai. */
   yProtetta: number;
@@ -210,15 +210,35 @@ export interface AreaArtistica {
   yFondo: number;
   /** Altezza della sola area su cui la sagoma può agire. */
   altezzaArtistica: number;
+  /**
+   * Quanto il disegno cresce VERSO L'ALTO oltre l'SVG canonico.
+   *
+   * Chi disegna deve spostare tutto in giù di questa quantità e allungare il
+   * `viewBox`: così l'origine resta 0 0. Un `viewBox` con origine negativa
+   * sarebbe più elegante e più rischioso — è Fabric a doverlo rileggere, e le
+   * sue sorprese su questo fronte le abbiamo già pagate con le maschere.
+   */
+  estensione: number;
 }
 
 /**
  * Dove può agire la sagoma, e dove non può.
  *
+ * ── ⚠️ IL DISEGNO STA SOPRA IL CODICE, NON DENTRO (3/8) ──
+ * Fino a stamattina la sagoma viveva dentro l'altezza delle barre: con la
+ * fascia protetta al 50% le restavano sessanta pixel su una larghezza di
+ * cinquecento, e il risultato era **un barcode normale**. Marco l'ha detto in
+ * tre parole — «l'immagine si deve vedere» — e aveva ragione: si vede la
+ * fotografia del pannello, un gatto e un cuore producevano lo stesso disegno.
+ *
+ * Adesso l'area del disegno si aggiunge SOPRA, alta quanto si vuole
+ * (`moltiplicatore` × l'altezza delle barre). Due conseguenze, tutte e due
+ * buone: la sagoma ha lo spazio per essere riconoscibile, e la striscia del
+ * codice può restare **intera** — cioè più leggibile di prima, non meno.
+ *
  * ⚠️ Si misura sulle BARRE, non sull'altezza totale del disegno: quando il
  * valore numerico è visibile, sotto le barre c'è il testo, e includerlo
  * sposterebbe la fascia protetta dentro uno spazio dove barre non ce ne sono.
- * La zona protetta va calcolata su ciò che deve restare leggibile.
  *
  * ⚠️ E si prende il fondo PIÙ BASSO fra tutte le barre: negli EAN le guardie
  * scendono sotto le altre, ed è voluto. Usare il fondo medio le accorcerebbe.
@@ -226,21 +246,29 @@ export interface AreaArtistica {
 export const areaArtistica = (
   geometria: GeometriaBarcode,
   protectedZoneRatio: number,
+  moltiplicatoreAltezza = 0,
 ): AreaArtistica => {
   const ratio = zonaProtettaValida(protectedZoneRatio);
-  let yCima = Number.POSITIVE_INFINITY;
+  let cimaBarre = Number.POSITIVE_INFINITY;
   let yFondo = Number.NEGATIVE_INFINITY;
   for (const barra of geometria.barre) {
-    if (barra.y < yCima) yCima = barra.y;
+    if (barra.y < cimaBarre) cimaBarre = barra.y;
     if (barra.y + barra.altezza > yFondo) yFondo = barra.y + barra.altezza;
   }
-  const altezzaBarre = Math.max(1, yFondo - yCima);
+  const altezzaBarre = Math.max(1, yFondo - cimaBarre);
   const yProtetta = yFondo - altezzaBarre * ratio;
+  const sopra = altezzaBarre * Math.max(0, moltiplicatoreAltezza);
+  // Il disegno parte da qui e arriva alla fascia protetta. Con moltiplicatore
+  // zero si ricade esattamente sul comportamento vecchio: [cima barre, protetta].
+  const yCima = sopra > 0 ? yProtetta - sopra : cimaBarre;
   return {
     yCima,
     yProtetta,
     yFondo,
     altezzaArtistica: Math.max(0, yProtetta - yCima),
+    // Quanto sporge sopra il bordo delle barre: è di tanto che cresce l'SVG,
+    // così sopra il disegno resta lo stesso margine che c'era sopra il codice.
+    estensione: Math.max(0, cimaBarre - yCima),
   };
 };
 

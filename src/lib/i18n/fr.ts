@@ -2204,4 +2204,9 @@ export const fr: Record<TranslationKey, string> = {
   "video.trans.scorri": "Glissement",
   "video.transHint": "Les deux clips partagent ce temps, donc le film raccourcit. Entre clips courts, la durée se réduit d'elle-même.",
   "video.transJoinFailed": "Les transitions n'ont pas été appliquées au fichier : les clips ont été joints par coupes franches.",
+  "editor.saveConflict": "Ce projet a été modifié ailleurs. Rechargez la page pour voir la version à jour.",
+  "editor.saveConflictOverwrite": "Ce projet avait été modifié ailleurs : votre création a été conservée.",
+  "bc.zone.intera": "Entière",
+  "bc.artHeight": "Hauteur du dessin",
+  "bc.artHeightNote": "Le dessin s'élève au-dessus du code : plus il est haut, plus la silhouette se lit. À zéro, il reste dans les barres.",
 };

@@ -20,6 +20,9 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // 3 agosto — il barcode artistico, dopo la segnalazione di Marco: la sagoma
+  // non si vedeva.
+  "I codici a barre artistici adesso si vedono davvero: il disegno cresce sopra il codice invece di stare schiacciato dentro le barre, e puoi decidere quanto è alto. La striscia del codice resta intera sotto — quindi si legge come prima, non peggio. Nel pannello l'anteprima è salita subito sotto il formato, così vedi l'effetto mentre muovi i comandi, e tutte le voci che non servono a tutti si richiudono: da chiuse l'intestazione ti dice comunque cosa hai scelto",
   // 3 agosto — Studio Video, la seconda delle quattro voci.
   "Fra una clip e l'altra adesso puoi mettere una transizione: dissolvenza, passaggio dal nero o dal bianco, scorrimento. La vedi subito nell'anteprima, le due barre si accavallano sulla timeline, e il filmato si accorcia di conseguenza — due clip che si dissolvono vivono quel tempo insieme. Se le clip sono corte la durata si stringe da sola, e il numero scritto accanto al cursore è sempre quello vero, non quello chiesto",
   // 3 agosto — barcode artistico (motore consegnato il 2, interfaccia il 3).

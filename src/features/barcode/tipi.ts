@@ -126,13 +126,26 @@ export interface ConfigBarcode {
   intensity: number;
   /** 0.4..0.7 — quota inferiore che resta regolare. */
   protectedZoneRatio: number;
+  /**
+   * Quanto è alta l'area del disegno, in multipli dell'altezza delle barre (3/8).
+   * Facoltativa: i progetti salvati prima non ce l'hanno e prendono il valore
+   * predefinito — che è ciò che li fa somigliare a un disegno invece che a un
+   * barcode qualunque.
+   */
+  artHeight?: number;
   colors: string[];
   backgroundColor: string | null;
   displayValue: boolean;
   customShape?: FormaPersonalizzata;
 }
 
-export const SCHEMA_BARCODE = 2;
+/**
+ * 3 dal 3/8: è cambiato il SIGNIFICATO del disegno, non solo un campo. La
+ * sagoma non vive più dentro le barre ma sopra, quindi un progetto salvato ieri
+ * riaperto oggi si vede diverso — più alto e finalmente riconoscibile. Il
+ * numero serve a saperlo, non a impedirlo.
+ */
+export const SCHEMA_BARCODE = 3;
 
 /** Il nome che identifica un barcode sul foglio, per ritrovarlo e modificarlo. */
 export const NOME_OGGETTO_BARCODE = "barcode";
@@ -145,14 +158,50 @@ export const NOME_OGGETTO_BARCODE = "barcode";
  * lasciare scendere sotto, che è una cosa diversa e vera.
  */
 export const ZONA_PROTETTA_MIN = 0.4;
-export const ZONA_PROTETTA_MAX = 0.7;
-export const ZONA_PROTETTA_PREDEFINITA = 0.5;
+/**
+ * 1 = la striscia del codice resta INTERA (3/8).
+ *
+ * Prima il tetto era 0,7 «perché oltre non è più una transizione». Ragionamento
+ * giusto per il modello vecchio, in cui la sagoma viveva DENTRO le barre: lì
+ * proteggere tutto voleva dire non disegnare niente. Adesso il disegno sta
+ * sopra, quindi proteggere l'intera striscia è la scelta **migliore**, non un
+ * estremo: il codice resta esattamente quello del generatore e l'arte non ci
+ * rinuncia a nulla.
+ */
+export const ZONA_PROTETTA_MAX = 1;
+export const ZONA_PROTETTA_PREDEFINITA = 1;
 
 export const PRESET_ZONA_PROTETTA = [
+  { id: "intera", ratio: 1 },
   { id: "sicura", ratio: 0.6 },
-  { id: "bilanciata", ratio: 0.5 },
   { id: "creativa", ratio: 0.4 },
 ] as const;
+
+// ── QUANTO È ALTO IL DISEGNO ────────────────────────────────────────────────
+/**
+ * L'altezza dell'area artistica, in multipli dell'altezza delle barre.
+ *
+ * ⚠️ 0 NON è «nessun disegno»: è il comportamento di ieri, cioè la sagoma
+ * spremuta dentro le barre. Resta raggiungibile perché su un'etichetta piccola
+ * può servire, ma non è più il valore di partenza — a quel valore un gatto e un
+ * cuore producevano lo stesso identico barcode.
+ */
+export const ALTEZZA_ARTE_MIN = 0;
+/**
+ * 6, non 4. La sagoma si adatta all'area **conservando le proporzioni**, quindi
+ * una forma quadrata dentro un'area larga e bassa si stringe fino a occupare
+ * una colonna centrale: misurato, a 2,5× un gatto copriva metà della larghezza
+ * del codice e sembrava un errore del disegno. Il tetto deve permettere un'area
+ * alta quanto il codice è largo, e su un CODE 128 lungo servono cinque volte
+ * l'altezza delle barre.
+ */
+export const ALTEZZA_ARTE_MAX = 6;
+export const ALTEZZA_ARTE_PREDEFINITA = 3.5;
+
+export const altezzaArteValida = (v: unknown): number =>
+  typeof v === "number" && Number.isFinite(v)
+    ? clamp(v, ALTEZZA_ARTE_MIN, ALTEZZA_ARTE_MAX)
+    : ALTEZZA_ARTE_PREDEFINITA;
 
 /** 5 MB: oltre, il tempo di lettura e di elaborazione si sente sul dito. */
 export const LIMITE_FILE_BYTE = 5 * 1024 * 1024;
@@ -191,8 +240,15 @@ export const configPredefinita = (
   normalizedValue: value,
   format,
   mode: "standard",
-  intensity: 80,
+  // ⚠️ 100, non 80 (3/8). Sotto il 100% `conIntensita` fonde i segmenti di
+  // una colonna in uno solo, ancorato al fondo: i VUOTI della sagoma spariscono
+  // e un gatto diventa un blocco pieno fino alla striscia. Misurato guardando
+  // il disegno, non il codice. Il cursore resta, e serve proprio a tornare
+  // verso il barcode pieno quando lo si vuole — ma il valore di partenza deve
+  // mostrare la sagoma, non nasconderla.
+  intensity: 100,
   protectedZoneRatio: ZONA_PROTETTA_PREDEFINITA,
+  artHeight: ALTEZZA_ARTE_PREDEFINITA,
   colors: ["#1a1533"],
   backgroundColor: "#ffffff",
   displayValue: true,

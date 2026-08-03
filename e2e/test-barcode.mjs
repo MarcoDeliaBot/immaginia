@@ -1,6 +1,20 @@
 import { chromium } from "playwright";
 import { BASE_URL } from "./e2e-base.mjs";
 
+/**
+ * Apre la voce «Colore e valore», che dal 3/8 nasce richiusa.
+ *
+ * ⚠️ Da chiusa il contenuto e' SMONTATO, non nascosto: senza questo passaggio i
+ * due comandi non esistono nel documento e la prova andrebbe in timeout senza
+ * dire il motivo. E' anche il gesto che fa una persona vera.
+ */
+const apriAspetto = async () => {
+  const testa = page.locator('[data-testid="sec-bc-aspetto"]');
+  await testa.waitFor({ timeout: 10_000 });
+  if ((await testa.getAttribute("aria-expanded")) === "false") await testa.click();
+  await page.locator('[data-testid="barcode-color"]').waitFor({ timeout: 8_000 });
+};
+
 const failures = [];
 let total = 0;
 const check = (condition, message) => {
@@ -80,6 +94,7 @@ check(await page.locator('[data-testid="barcode-add"]').isDisabled(), "EAN-13 no
 externalRequests.length = 0;
 await page.locator('[data-testid="barcode-content"]').fill("5901234123457");
 await page.locator('p[role="alert"]').waitFor({ state: "hidden" });
+await apriAspetto();
 await page.locator('[data-testid="barcode-color"]').fill("#ff6600");
 await page.locator('[data-testid="barcode-show-text"]').uncheck();
 const beforeGroups = await page.evaluate(
@@ -125,6 +140,7 @@ check(first.json.includes("Barcode EAN13"), "formato e livello persistono nel JS
 
 await page.locator('[data-testid="barcode-format-CODE128"]').click();
 await page.locator('[data-testid="barcode-content"]').fill("IMMAGINIA-2026");
+await apriAspetto();
 await page.locator('[data-testid="barcode-show-text"]').check();
 await page.locator('[data-testid="barcode-add"]').click();
 await page.waitForFunction(

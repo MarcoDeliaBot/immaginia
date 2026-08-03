@@ -2207,4 +2207,9 @@ export const it: Record<TranslationKey, string> = {
   "video.trans.scorri": "Scorrimento",
   "video.transHint": "Le due clip vivono insieme questo tempo, quindi il filmato si accorcia. Fra clip corte la durata si stringe da sola.",
   "video.transJoinFailed": "Le transizioni non sono state applicate al file: il filmato è stato unito con tagli netti.",
+  "editor.saveConflict": "Questo progetto è stato modificato altrove. Ricarica la pagina per vedere la versione aggiornata.",
+  "editor.saveConflictOverwrite": "Questo progetto era stato modificato altrove: è stato tenuto il tuo disegno.",
+  "bc.zone.intera": "Intera",
+  "bc.artHeight": "Altezza del disegno",
+  "bc.artHeightNote": "Il disegno cresce sopra il codice: più è alto, più la sagoma si riconosce. A zero resta dentro le barre.",
 };

@@ -136,6 +136,78 @@ di una decisione di Marco** — vedi ROADMAP.md, «il programma Creators».
 
 ---
 
+## 3 agosto 2026 — «L'IMMAGINE SI DEVE VEDERE»: quattro difetti in fila
+
+Marco, con una schermata in allegato: l'anteprima sotto il formato, le voci
+opzionali richiudibili, e soprattutto — **l'immagine sul barcode si deve
+vedere**, con un esempio di come la vuole.
+
+Aveva ragione, e il difetto non era uno solo. Le 75 prove unitarie erano verdi
+per tutto il tempo: verificavano che la geometria non si muovesse, non che
+l'immagine si vedesse. **Trovati tutti e quattro GUARDANDO IL RISULTATO.**
+
+### 1. La sagoma viveva DENTRO le barre
+
+Con la fascia protetta al 50% restavano sessanta pixel su cinquecento di
+larghezza: un gatto e un cuore producevano lo stesso identico barcode. Adesso
+l'area del disegno si **aggiunge sopra** il codice (`artHeight`, 0–6× l'altezza
+delle barre) e la striscia in basso resta **intera** — cioè più leggibile di
+prima, non meno. Il tetto della zona protetta sale da 0,7 a 1: nel modello
+vecchio proteggere tutto voleva dire non disegnare niente, adesso è la scelta
+migliore.
+
+### 2. ⚠️ Un parametro accettato e IGNORATO
+
+`collocaMaschera` riceveva `proporzioneArea` e **non la leggeva mai**: adattava
+la sagoma alla griglia interna 512×160 (rapporto 3,2) invece che allo spazio
+vero. Misurato: il gatto occupava il **24%** della larghezza.
+
+È anche il motivo per cui la prima correzione non aveva cambiato niente — avevo
+passato la proporzione giusta a una funzione che la buttava via. Un parametro
+inerte non dà nessun errore e resiste alle correzioni a monte: si trova solo
+misurando il risultato.
+
+### 3. L'intensità distruggeva i vuoti
+
+Sotto il 100% `conIntensita` **fonde i segmenti di una colonna in uno solo**,
+ancorato al fondo. La partenza era 80, quindi la sagoma arrivava sempre piena
+fino alla striscia: niente orecchie staccate, niente buchi. Adesso si parte da
+100, e il cursore serve ancora a tornare verso il barcode pieno.
+
+### 4. La finestrella dell'anteprima
+
+Alta 112 px: un disegno alto ci veniva rimpicciolito fino a sembrare una
+striscia, e il difetto sembrava del disegno.
+
+### E le due cose chieste per prime
+
+**Anteprima subito sotto il formato.** La prova ne verifica l'**ordine nel
+documento**, non le coordinate: quelle cambiano se una sezione è aperta o
+chiusa, l'ordine no.
+
+**Voci opzionali richiudibili** — Sagoma, Altezza del disegno, Intensità, Area
+protetta, Colori e sfondo, Regolazioni del logo, Colore e valore. Si riusa
+`CollapsibleSection`, che esisteva già, con due proprietà nuove: partenza chiusa
+e **sommario nell'intestazione**. Il sommario non è decorazione: senza, chiudere
+NASCONDE lo stato e si riaprono tutte una per una — a quel punto chiuderle non
+serviva.
+
+⚠️ Le sezioni chiuse **smontano** il contenuto, quindi due prove che contavano
+la soglia sarebbero passate per il motivo sbagliato (zero sempre, su SVG e su
+PNG). Adesso la prova apre la sezione prima di contare, ed è anche il gesto che
+fa una persona vera.
+
+### Il tetto del peso: alzato, ma con la misura
+
+Rosso a 1 693 834 B. Nel commit prima avevo scritto che non l'avrei più alzato
+«per questa causa», e la causa era `en.ts`. Qui la causa è **diversa e
+verificata**: le utility Tailwind nuove, e il CSS pesa in quel conto. Il
+dizionario l'ho anzi ALLEGGERITO — cinque chiavi tolte da tutti e 32 i file
+riusando quelle che c'erano già (−165 B). Resta in piedi l'impegno a spezzare
+`en.ts`.
+
+---
+
 ## 3 agosto 2026 — STUDIO VIDEO: le transizioni sono COLLEGATE
 
 Il 2 agosto avevo consegnato `transizioni.ts` — il modello del tempo, puro, con

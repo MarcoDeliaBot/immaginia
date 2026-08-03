@@ -2207,4 +2207,9 @@ export const nl: Record<TranslationKey, string> = {
   "video.trans.scorri": "Schuiven",
   "video.transHint": "De twee clips delen deze tijd, dus de film wordt korter. Tussen korte clips krimpt de duur vanzelf.",
   "video.transJoinFailed": "De overgangen zijn niet op het bestand toegepast: de clips zijn met harde sneden samengevoegd.",
+  "editor.saveConflict": "Dit project is elders gewijzigd. Herlaad de pagina om de nieuwste versie te zien.",
+  "editor.saveConflictOverwrite": "Dit project was elders gewijzigd: jouw ontwerp is behouden.",
+  "bc.zone.intera": "Geheel",
+  "bc.artHeight": "Hoogte van de tekening",
+  "bc.artHeightNote": "De tekening groeit boven de code: hoe hoger, hoe beter het silhouet leesbaar is. Op nul blijft die binnen de balken.",
 };

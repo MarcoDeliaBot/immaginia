@@ -427,6 +427,35 @@ sezione promette compensi in denaro. Vedi la voce nella tabella «Non miei».
 
 ---
 
+## ✅ 3 AGOSTO — «l'immagine si deve vedere»: quattro difetti in fila
+
+Marco, con una schermata di come lo vuole. Aveva ragione, e il difetto non era
+uno solo — e **le 75 prove unitarie erano verdi per tutto il tempo**: dicevano
+che la geometria non si muoveva, non che l'immagine si vedesse. Trovati tutti e
+quattro guardando il risultato.
+
+1. **La sagoma viveva dentro le barre.** Sessanta pixel su cinquecento di
+   larghezza: un gatto e un cuore davano lo stesso barcode. Adesso l'area del
+   disegno si aggiunge **sopra** il codice (0–6× l'altezza delle barre) e la
+   striscia resta **intera** — più leggibile di prima, non meno.
+2. ⚠️ **Un parametro accettato e ignorato.** `collocaMaschera` riceveva la
+   proporzione dell'area e non la leggeva mai: adattava la sagoma alla griglia
+   interna invece che allo spazio vero. Misurato: **24%** della larghezza. È
+   anche il motivo per cui la prima correzione non aveva cambiato niente.
+3. **L'intensità distruggeva i vuoti**: sotto il 100% i segmenti di una colonna
+   venivano fusi in uno solo ancorato al fondo, e si partiva da 80. Niente
+   orecchie staccate, niente buchi.
+4. **L'anteprima era alta 112 px**, quindi rimpiccioliva il disegno fino a farlo
+   sembrare una striscia.
+
+**Anteprima subito sotto il formato** (la prova verifica l'ordine nel documento,
+non le coordinate) e **voci opzionali richiudibili**, con il **sommario**
+nell'intestazione: chiudere non nasconde quello che hai scelto.
+
+⚠️ Le sezioni chiuse smontano il contenuto: due prove che contavano la soglia
+sarebbero passate per il motivo sbagliato, e adesso aprono la sezione prima di
+contare.
+
 ## ✅ 3 AGOSTO — il barcode artistico: la sagoma decide quali barre si vedono
 
 Richiesta di Marco, con capitolato lungo. Consegnata.

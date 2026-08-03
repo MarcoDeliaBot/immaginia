@@ -226,8 +226,23 @@ export const collocaMaschera = (
   const margine = clamp(opzioni.padding, 0, 0.4);
   const areaL = L * (1 - margine * 2);
   const areaA = A * (1 - margine * 2);
-  const rapportoSorgente = sorgente.larghezza / Math.max(1, sorgente.altezza);
   const rapportoArea = areaL / Math.max(1, areaA);
+  // ── ⚠️ LA GRIGLIA NON HA LE PROPORZIONI DEL DISEGNO, e va compensato (3/8) ──
+  // Qui `proporzioneArea` arrivava e **non veniva mai usata**: la sagoma veniva
+  // adattata alla griglia 512×160 (rapporto 3,2) invece che all'area vera, e
+  // quella griglia viene poi stirata sul disegno. Risultato misurato: un gatto
+  // occupava il 24% della larghezza del codice e sembrava un errore del
+  // tracciato. Era un parametro accettato e ignorato — il tipo di difetto che
+  // non dà nessun errore e resiste a una correzione a monte, come infatti è
+  // successo: passare la proporzione giusta non aveva cambiato niente.
+  //
+  // La griglia verrà schiacciata di `rapportoArea / proporzioneArea`, quindi la
+  // forma ci va dentro DEFORMATA della stessa quantità: solo così arriva sul
+  // disegno con le proporzioni che ha davvero.
+  const compensazione =
+    opzioni.proporzioneArea > 0 ? rapportoArea / opzioni.proporzioneArea : 1;
+  const rapportoSorgente =
+    (sorgente.larghezza / Math.max(1, sorgente.altezza)) * compensazione;
 
   let larghezza = areaL;
   let altezza = areaA;

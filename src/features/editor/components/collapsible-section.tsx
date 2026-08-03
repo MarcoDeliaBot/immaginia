@@ -14,18 +14,39 @@ export const CollapsibleSection = ({
   children,
   className,
   testid,
+  defaultOpen = true,
+  sommario,
 }: {
   id: string;
   title: string;
   children: React.ReactNode;
   className?: string;
   testid?: string;
+  /**
+   * Da chiusa, per le voci che non servono a tutti (3/8).
+   *
+   * Vale solo la PRIMA volta: appena qualcuno apre o chiude, la sua scelta è
+   * in localStorage e vince. Un pannello che si richiude ogni volta che lo
+   * riapri fa ripetere lo stesso gesto all'infinito.
+   */
+  defaultOpen?: boolean;
+  /**
+   * Cosa c'è dentro, in due parole, letto dall'intestazione anche da chiusa.
+   *
+   * ⚠️ Non è decorazione: senza, chiudere una sezione NASCONDE lo stato — si
+   * riaprono tutte una per una per ricordarsi quale palette era attiva, e a
+   * quel punto tanto valeva lasciarle aperte. Il sommario è ciò che rende il
+   * richiudere un guadagno invece di uno scambio.
+   */
+  sommario?: string;
 }) => {
   const [open, setOpen] = useState(() => {
     try {
-      return localStorage.getItem(`immaginia.props.collapsed.${id}`) !== "1";
+      const salvato = localStorage.getItem(`immaginia.props.collapsed.${id}`);
+      if (salvato === null) return defaultOpen;
+      return salvato !== "1";
     } catch {
-      return true;
+      return defaultOpen;
     }
   });
   const toggle = () =>
@@ -46,9 +67,22 @@ export const CollapsibleSection = ({
         className="flex w-full items-center justify-between gap-2 text-left"
       >
         <h4 className="text-[15px] font-semibold text-slate-800">{title}</h4>
-        <ChevronDown
-          className={cn("size-4 shrink-0 text-slate-400 transition", !open && "-rotate-90")}
-        />
+        <span className="flex min-w-0 shrink items-center gap-1.5">
+          {/* Il sommario si vede solo da chiusa: da aperta il valore è lì
+              sotto, e ripeterlo due volte a mezzo centimetro di distanza è
+              rumore. */}
+          {!open && sommario && (
+            <span
+              data-testid={`sec-${id}-sommario`}
+              className="truncate text-[13px] text-slate-500"
+            >
+              {sommario}
+            </span>
+          )}
+          <ChevronDown
+            className={cn("size-4 shrink-0 text-slate-400 transition", !open && "-rotate-90")}
+          />
+        </span>
       </button>
       {open && <div className="space-y-3">{children}</div>}
     </div>

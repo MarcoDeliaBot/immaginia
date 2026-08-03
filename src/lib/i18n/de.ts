@@ -2207,4 +2207,9 @@ export const de: Record<TranslationKey, string> = {
   "video.trans.scorri": "Schieben",
   "video.transHint": "Die beiden Clips teilen sich diese Zeit, der Film wird also kürzer. Zwischen kurzen Clips verkürzt sich die Dauer von selbst.",
   "video.transJoinFailed": "Die Übergänge wurden nicht auf die Datei angewendet: Die Clips wurden mit harten Schnitten verbunden.",
+  "editor.saveConflict": "Dieses Projekt wurde anderswo geändert. Lade die Seite neu, um die aktuelle Version zu sehen.",
+  "editor.saveConflictOverwrite": "Dieses Projekt wurde anderswo geändert: dein Entwurf wurde behalten.",
+  "bc.zone.intera": "Ganz",
+  "bc.artHeight": "Höhe der Zeichnung",
+  "bc.artHeightNote": "Die Zeichnung wächst über dem Code: je höher, desto erkennbarer die Silhouette. Bei null bleibt sie in den Balken.",
 };

@@ -18,6 +18,7 @@
 import { useMemo, useRef, useState } from "react";
 import { ImageUp, Loader, Trash2 } from "lucide-react";
 
+import { CollapsibleSection } from "@/features/editor/components/collapsible-section";
 import { PALETTE } from "@/features/barcode/disegna";
 import {
   leggiComeDataUrl,
@@ -28,6 +29,9 @@ import {
 import { SAGOME, sagomaPerId, type Sagoma } from "@/features/barcode/sagome";
 import { sanificaSvg } from "@/features/barcode/svg-sanifica";
 import {
+  ALTEZZA_ARTE_MAX,
+  ALTEZZA_ARTE_MIN,
+  ALTEZZA_ARTE_PREDEFINITA,
   CATEGORIE_SAGOMA,
   FORMA_PREDEFINITA,
   LIMITE_FILE_BYTE,
@@ -169,6 +173,14 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
     () => (categoria === "all" ? SAGOME : SAGOME.filter((s) => s.categoria === categoria)),
     [categoria],
   );
+  // ⚠️ Servono ai SOMMARI delle sezioni chiuse, e non sono un dettaglio:
+  // una sezione che si chiude portandosi via lo stato costringe a riaprirla per
+  // ricordarsi che cosa c'era dentro, e a quel punto chiuderla non serviva.
+  const sagomaAttiva = config.styleId ? sagomaPerId(config.styleId) : undefined;
+  const paletteAttiva = useMemo(
+    () => PALETTE.find((p) => p.colori.join() === config.colors.join()),
+    [config.colors],
+  );
 
   const aggiornaForma = (patch: Partial<FormaPersonalizzata>) => {
     if (!config.customShape) return;
@@ -290,7 +302,12 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
 
       {/* ── Galleria delle sagome ── */}
       {!usaLogo && (
-        <section>
+        <CollapsibleSection
+          id="bc-sagome"
+          testid="bc-sez-sagome"
+          title={t("bc.kind.shapes")}
+          sommario={sagomaAttiva ? t(sagomaAttiva.labelKey) : undefined}
+        >
           <div className="flex flex-wrap gap-1.5" data-testid="bc-categorie">
             {(["all", ...CATEGORIE_SAGOMA.filter((c) => c !== "custom")] as const).map((c) => (
               <button
@@ -339,7 +356,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
               );
             })}
           </div>
-        </section>
+        </CollapsibleSection>
       )}
 
       {/* ── Logo personalizzato ── */}
@@ -425,9 +442,18 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           )}
 
           {forma && (
-            <>
-              <h4 className="mt-4 text-[14px] font-semibold text-slate-800">{t("bc.applyMode")}</h4>
-              <div className="mt-1 grid grid-cols-2 gap-2">
+            <CollapsibleSection
+              id="bc-logo-regolazioni"
+              testid="bc-sez-logo-regolazioni"
+              title={t("bc.applyMode")}
+              defaultOpen={false}
+              sommario={`${Math.round(forma.scale * 100)}% · ${t(
+                `bc.fit.${forma.fit}` as TranslationKey,
+              )}`}
+              className="mt-4"
+            >
+              <h4 className="text-[14px] font-semibold text-slate-800">{t("bc.applyMode")}</h4>
+              <div className="grid grid-cols-2 gap-2">
                 {([
                   ["silhouette", "bc.apply.silhouette"],
                   ["top-profile", "bc.apply.topProfile"],
@@ -450,8 +476,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                 ))}
               </div>
 
-              <h4 className="mt-4 text-[14px] font-semibold text-slate-800">{t("bc.fit")}</h4>
-              <div className="mt-1 grid grid-cols-3 gap-2">
+              <h4 className="pt-2 text-[14px] font-semibold text-slate-800">{t("bc.fit")}</h4>
+              <div className="grid grid-cols-3 gap-2">
                 {([
                   ["contain", "bc.fit.contain"],
                   ["cover", "bc.fit.cover"],
@@ -541,13 +567,43 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
                   />
                 </>
               )}
-            </>
+            </CollapsibleSection>
           )}
         </section>
       )}
 
+      {/* ── ⚠️ ALTEZZA DEL DISEGNO — è la voce che rende la funzione utile ──
+          Sta aperta, e in cima alle regolazioni, perché è quella che decide se
+          la sagoma si vede o no. Con l'area del disegno spremuta dentro le
+          barre — come era fino al 3/8 — un gatto e un cuore producevano lo
+          stesso identico barcode. */}
+      <CollapsibleSection
+        id="bc-altezza"
+        testid="bc-sez-altezza"
+        title={t("bc.artHeight")}
+        sommario={`${(config.artHeight ?? ALTEZZA_ARTE_PREDEFINITA).toFixed(1)}×`}
+      >
+        <Cursore
+          etichetta={t("bc.artHeight")}
+          valore={Math.round((config.artHeight ?? ALTEZZA_ARTE_PREDEFINITA) * 10)}
+          min={ALTEZZA_ARTE_MIN * 10}
+          max={ALTEZZA_ARTE_MAX * 10}
+          passo={5}
+          testId="bc-altezza-arte"
+          formatta={(v) => `${(v / 10).toFixed(1)}×`}
+          onChange={(v) => onChange({ artHeight: v / 10 })}
+        />
+        <p className="text-[13px] leading-5 text-slate-500">{t("bc.artHeightNote")}</p>
+      </CollapsibleSection>
+
       {/* ── Intensità ── */}
-      <section>
+      <CollapsibleSection
+        id="bc-intensita"
+        testid="bc-sez-intensita"
+        title={t("bc.intensity")}
+        defaultOpen={false}
+        sommario={`${config.intensity}%`}
+      >
         <Cursore
           etichetta={t("bc.intensity")}
           valore={config.intensity}
@@ -557,12 +613,17 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           formatta={(v) => `${v}%`}
           onChange={(v) => onChange({ intensity: v })}
         />
-      </section>
+      </CollapsibleSection>
 
       {/* ── Area protetta ── */}
-      <section>
-        <h4 className="text-[14px] font-semibold text-slate-800">{t("bc.protectedZone")}</h4>
-        <div className="mt-2 grid grid-cols-3 gap-2" data-testid="bc-zona">
+      <CollapsibleSection
+        id="bc-zona"
+        testid="bc-sez-zona"
+        title={t("bc.protectedZone")}
+        defaultOpen={false}
+        sommario={`${Math.round(config.protectedZoneRatio * 100)}%`}
+      >
+        <div className="grid grid-cols-3 gap-2" data-testid="bc-zona">
           {PRESET_ZONA_PROTETTA.map((p) => (
             <button
               key={p.id}
@@ -582,14 +643,19 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-[13px] leading-5 text-slate-500">{t("bc.zoneNote")}</p>
-        <p className="mt-1 text-[13px] leading-5 text-slate-500">{t("bc.printNote")}</p>
-      </section>
+        <p className="text-[13px] leading-5 text-slate-500">{t("bc.zoneNote")}</p>
+        <p className="text-[13px] leading-5 text-slate-500">{t("bc.printNote")}</p>
+      </CollapsibleSection>
 
       {/* ── Colori e sfondo ── */}
-      <section>
-        <h4 className="text-[14px] font-semibold text-slate-800">{t("bc.colors")}</h4>
-        <div className="mt-2 grid grid-cols-3 gap-2" data-testid="bc-palette">
+      <CollapsibleSection
+        id="bc-colori"
+        testid="bc-sez-colori"
+        title={t("bc.colors")}
+        defaultOpen={false}
+        sommario={paletteAttiva ? t(paletteAttiva.labelKey) : undefined}
+      >
+        <div className="grid grid-cols-3 gap-2" data-testid="bc-palette">
           {PALETTE.map((p) => {
             const attiva = p.colori.join() === config.colors.join();
             return (
@@ -618,8 +684,8 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
           })}
         </div>
 
-        <h4 className="mt-4 text-[14px] font-semibold text-slate-800">{t("bc.background")}</h4>
-        <div className="mt-2 grid grid-cols-2 gap-2" data-testid="bc-sfondo">
+        <h4 className="pt-2 text-[14px] font-semibold text-slate-800">{t("bc.background")}</h4>
+        <div className="grid grid-cols-2 gap-2" data-testid="bc-sfondo">
           {([
             ["#ffffff", "bc.bgWhite"],
             [null, "bc.bgTransparent"],
@@ -641,7 +707,7 @@ export const BarcodeArtistico = ({ config, onChange }: Props) => {
             </button>
           ))}
         </div>
-      </section>
+      </CollapsibleSection>
     </div>
   );
 };

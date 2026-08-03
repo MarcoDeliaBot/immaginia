@@ -76,6 +76,27 @@ const svgAnteprima = () =>
     () => document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "",
   );
 
+/**
+ * Apre una sezione richiudibile, se non e' gia' aperta (3/8).
+ *
+ * ⚠️ Le sezioni chiuse SMONTANO il contenuto, quindi senza questo passaggio i
+ * comandi dentro non esistono nel DOM. E non e' un fastidio della prova: e'
+ * proprio il gesto che deve fare una persona vera, quindi la prova che lo
+ * salta non sta piu' provando l'interfaccia che spediamo.
+ */
+const apriSezione = async (id) => {
+  const testa = pg.locator(`[data-testid="sec-${id}"]`);
+  await testa.waitFor({ timeout: 10_000 });
+  if ((await testa.getAttribute("aria-expanded")) === "false") {
+    await testa.click();
+    await pg.waitForFunction(
+      (s) => document.querySelector(s)?.getAttribute("aria-expanded") === "true",
+      `[data-testid="sec-${id}"]`,
+      { timeout: 8_000 },
+    );
+  }
+};
+
 try {
   await pg.goto(`${BASE_URL}/demo`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await pg.waitForFunction(() => Boolean(window.__ed), undefined, { timeout: 45_000 });
@@ -85,6 +106,51 @@ try {
   await pg.click('[data-testid="code-mode-barcode"]');
   await pg.waitForSelector('[data-testid="barcode-mode"]', { timeout: 15_000 });
   check(true, "il selettore Standard/Artistico c'e', dentro «Codice a barre»");
+
+  // ── 1b. ⚠️ L'ANTEPRIMA STA SUBITO SOTTO IL FORMATO (3/8, chiesto da Marco) ──
+  // Non «esiste»: sta PRIMA di tutto il resto. Si misura con l'ordine reale nel
+  // documento, non con le coordinate: le coordinate cambiano col fatto che una
+  // sezione sia aperta o chiusa, l'ordine no.
+  const ordine = await pg.evaluate(() => {
+    const posizione = (sel) => {
+      const nodi = [...document.querySelectorAll("[data-testid]")];
+      return nodi.findIndex((n) => n.matches(sel));
+    };
+    return {
+      formato: posizione('[data-testid="barcode-format-CODE128"]'),
+      anteprima: posizione('[data-testid="barcode-preview"]'),
+      modo: posizione('[data-testid="barcode-mode"]'),
+      aggiungi: posizione('[data-testid="barcode-add"]'),
+    };
+  });
+  check(
+    ordine.formato < ordine.anteprima && ordine.anteprima < ordine.modo,
+    `l'anteprima sta fra il formato e il resto dei comandi (${ordine.formato} < ${ordine.anteprima} < ${ordine.modo})`,
+  );
+  check(
+    ordine.anteprima < ordine.aggiungi,
+    "e comunque prima del pulsante che aggiunge al foglio",
+  );
+
+  // ── 1c. Le voci opzionali si richiudono, e da chiuse dicono cosa contengono ──
+  const aspetto = pg.locator('[data-testid="sec-bc-aspetto"]');
+  check(
+    (await aspetto.count()) === 1 && (await aspetto.getAttribute("aria-expanded")) === "false",
+    "«Colore e valore» è una voce richiudibile, e parte chiusa",
+  );
+  check(
+    (await pg.locator('[data-testid="barcode-color"]').count()) === 0,
+    "da chiusa i suoi comandi non sono nel documento: non è solo nascosta",
+  );
+  check(
+    (await pg.locator('[data-testid="sec-bc-aspetto-sommario"]').count()) === 1,
+    "⚠️ ma dall'intestazione si legge lo stato: chiudere non nasconde quello che hai scelto",
+  );
+  await apriSezione("bc-aspetto");
+  check(
+    (await pg.locator('[data-testid="barcode-color"]').count()) === 1,
+    "e riaprendola i comandi tornano",
+  );
 
   // ── 2. ⚠️ LA MODALITA' STANDARD NON HA REGRESSIONI ────────────────────────
   await pg.fill('[data-testid="barcode-content"]', "IMMAGINIA-2026");
@@ -129,6 +195,7 @@ try {
 
   // ── 5. L'intensità cambia il disegno, non la larghezza ────────────────────
   const primaIntensita = conCuore;
+  await apriSezione("bc-intensita");
   await pg.locator('[data-testid="bc-intensita"]').fill("30");
   await pg.waitForFunction(
     (prec) => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "") !== prec,
@@ -147,7 +214,9 @@ try {
   );
 
   // ── 6. Zona protetta e palette ────────────────────────────────────────────
+  await apriSezione("bc-zona");
   await pg.click('[data-testid="bc-zona-sicura"]');
+  await apriSezione("bc-colori");
   await pg.click('[data-testid="bc-pal-oceano"]');
   await pg.waitForFunction(
     () => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "").includes("#0c4a6e"),
@@ -242,6 +311,12 @@ try {
     (await pg.locator('[data-testid="bc-logo-rimossi"]').count()) === 1,
     "e la sanificazione dichiara che cosa ha tolto",
   );
+  // ⚠️ LA SEZIONE VA APERTA PRIMA DI CONTARE, e qui più che altrove.
+  // Da chiusa il contenuto è smontato, quindi la soglia varrebbe zero SEMPRE —
+  // sia su un SVG sia su un PNG. La riga sarebbe rimasta verde raccontando una
+  // cosa che non aveva più verificato: è la «verifica che passa per il motivo
+  // sbagliato» che questo progetto ha già pagato una volta.
+  await apriSezione("bc-logo-regolazioni");
   check(
     (await pg.locator('[data-testid="bc-soglia"]').count()) === 0,
     "su un SVG la soglia non compare: non c'è nessuna luminosità da tagliare",
@@ -260,6 +335,7 @@ try {
   );
 
   // ── 12. La scala cambia la sagoma ─────────────────────────────────────────
+  await apriSezione("bc-logo-regolazioni");
   await pg.locator('[data-testid="bc-scala"]').fill("140");
   await pg.waitForFunction(
     (prec) => (document.querySelector('[data-testid="barcode-preview-art"]')?.innerHTML ?? "") !== prec,
@@ -321,6 +397,7 @@ try {
     { timeout: 25_000 },
   );
   check(true, "un PNG vero viene letto e diventa una maschera");
+  await apriSezione("bc-logo-regolazioni");
   check(
     (await pg.locator('[data-testid="bc-soglia"]').count()) === 1,
     "su un raster compare la soglia, che sugli SVG non serviva",

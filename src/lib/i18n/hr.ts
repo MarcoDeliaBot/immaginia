@@ -2207,4 +2207,9 @@ export const hr: Record<TranslationKey, string> = {
   "video.trans.scorri": "Slide",
   "video.transHint": "The two clips share this time, so the film gets shorter. Between short clips the duration shrinks by itself.",
   "video.transJoinFailed": "Transitions were not applied to the file: the clips were joined with hard cuts.",
+  "editor.saveConflict": "This project was changed somewhere else. Reload the page to see the latest version.",
+  "editor.saveConflictOverwrite": "This project had been changed somewhere else: your drawing was kept.",
+  "bc.zone.intera": "Whole",
+  "bc.artHeight": "Artwork height",
+  "bc.artHeightNote": "The artwork grows above the code: the taller it is, the more the shape reads. At zero it stays inside the bars.",
 };

@@ -26,7 +26,7 @@ import type { TranslationKey } from "@/lib/i18n";
 
 import { areaArtistica, centroNormalizzato, type GeometriaBarcode } from "./geometria";
 import { conIntensita, segmentiDiColonna, type SorgenteSagoma } from "./maschera";
-import { clamp, type ConfigBarcode } from "./tipi";
+import { altezzaArteValida, clamp, type ConfigBarcode } from "./tipi";
 
 /** Due rettangoli che si toccano lasciano una cucitura visibile ingrandendo. */
 const SALDATURA = 0.35;
@@ -73,13 +73,27 @@ export const disegnaBarcode = ({
   sorgente,
   modoApplicazione = "silhouette",
 }: OpzioniDisegno): string => {
-  const area = areaArtistica(geometria, config.protectedZoneRatio);
+  // ── ⚠️ IL DISEGNO CRESCE VERSO L'ALTO (3/8) ──
+  // Con la sagoma spremuta dentro le barre, «l'immagine non si vedeva»: un
+  // gatto e un cuore davano lo stesso barcode. Adesso l'area del disegno si
+  // aggiunge sopra il codice e il foglio si allunga di `estensione`. Tutto
+  // viene spostato in giù di quel tanto invece di usare un `viewBox` con
+  // origine negativa: l'SVG lo rilegge Fabric, e le sue sorprese su quel
+  // fronte le abbiamo già pagate una volta con le maschere.
+  const area = areaArtistica(
+    geometria,
+    config.protectedZoneRatio,
+    // In standard non si estende niente: il percorso di sempre resta identico.
+    sorgente ? altezzaArteValida(config.artHeight) : 0,
+  );
+  const giu = area.estensione;
+  const altezzaTotale = geometria.altezza + giu;
   const pezzi: string[] = [];
 
   if (config.backgroundColor) {
     pezzi.push(
       `<rect x="0" y="0" width="${n(geometria.larghezza)}" height="${n(
-        geometria.altezza,
+        altezzaTotale,
       )}" fill="${esc(config.backgroundColor)}"/>`,
     );
   }
@@ -95,7 +109,7 @@ export const disegnaBarcode = ({
 
     if (!sorgente || area.altezzaArtistica <= 0) {
       // Standard: la barra intera, esattamente com'era.
-      barre.push(rettangolo(barra.x, barra.y, barra.larghezza, fondo - barra.y, colore));
+      barre.push(rettangolo(barra.x, barra.y + giu, barra.larghezza, fondo - barra.y, colore));
       return;
     }
 
@@ -131,7 +145,7 @@ export const disegnaBarcode = ({
     for (const tratto of uniti) {
       const altezza = tratto.a - tratto.da;
       if (altezza <= 0.01) continue;
-      barre.push(rettangolo(barra.x, tratto.da, barra.larghezza, altezza, colore));
+      barre.push(rettangolo(barra.x, tratto.da + giu, barra.larghezza, altezza, colore));
     }
   });
 
@@ -143,7 +157,7 @@ export const disegnaBarcode = ({
     // Sono più d'uno su EAN e UPC: si disegnano tutti.
     for (const t of geometria.testi) {
       pezzi.push(
-        `<text x="${n(t.x)}" y="${n(t.y)}" text-anchor="${esc(t.anchor)}"` +
+        `<text x="${n(t.x)}" y="${n(t.y + giu)}" text-anchor="${esc(t.anchor)}"` +
           ` font-family="${esc(t.fontFamily)}" font-size="${n(t.fontSize)}"` +
           ` fill="${esc(coloreBarra(config.colors, 0))}">${esc(t.contenuto)}</text>`,
       );
@@ -152,8 +166,8 @@ export const disegnaBarcode = ({
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n(geometria.larghezza)} ${n(
-      geometria.altezza,
-    )}" width="${n(geometria.larghezza)}" height="${n(geometria.altezza)}">` +
+      altezzaTotale,
+    )}" width="${n(geometria.larghezza)}" height="${n(altezzaTotale)}">` +
     pezzi.join("") +
     `</svg>`
   );

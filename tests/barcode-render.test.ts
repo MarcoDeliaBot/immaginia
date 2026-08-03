@@ -17,7 +17,11 @@ import {
 import { disegnaBarcode } from "@/features/barcode/disegna";
 import { sanificaSvg } from "@/features/barcode/svg-sanifica";
 import { sagomaPerId } from "@/features/barcode/sagome";
-import { configPredefinita, type FormatoBarcode } from "@/features/barcode/tipi";
+import {
+  ALTEZZA_ARTE_MAX,
+  configPredefinita,
+  type FormatoBarcode,
+} from "@/features/barcode/tipi";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ⚠️ QUI GIRA JsBarcode VERO, dentro jsdom.
@@ -165,14 +169,62 @@ describe("il disegno artistico", () => {
     const config = { ...configPredefinita("EAN13", "5901234123457"), mode: "artistic" as const, intensity: 100 };
     const svg = disegnaBarcode({ geometria: g, config, sorgente: sorgenteOnda });
     const usciti = rettangoli(svg).filter((r) => r.w < g.larghezza * 0.9);
+    // ⚠️ DAL 3/8 IL DISEGNO CRESCE SOPRA IL CODICE, quindi tutto è traslato in
+    // giù: confrontare col fondo canonico direbbe «non arriva più al fondo»
+    // parlando di un'altra origine. Lo scostamento si LEGGE dal risultato —
+    // l'SVG è più alto di tanto — invece di riscriverlo qui: una seconda
+    // copia dello stesso numero è il modo in cui prova e codice divergono.
+    const altezzaSvg = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)?.[1] ?? g.altezza);
+    const giu = altezzaSvg - g.altezza;
+    assert.ok(giu > 0, "l'area del disegno non si è aggiunta sopra il codice");
     for (const b of g.barre) {
       const suQuellaColonna = usciti.filter((r) => r.x === b.x && r.w === b.larghezza);
       const fondo = Math.max(...suQuellaColonna.map((r) => r.y + r.h));
       assert.ok(
-        Math.abs(fondo - (b.y + b.altezza)) < 0.01,
-        `la barra x=${b.x} non arriva più al fondo (${fondo} invece di ${b.y + b.altezza})`,
+        Math.abs(fondo - (b.y + b.altezza + giu)) < 0.01,
+        `la barra x=${b.x} non arriva più al fondo (${fondo} invece di ${b.y + b.altezza + giu})`,
       );
     }
+  });
+
+  it("⚠️ la striscia del codice resta INTERA sotto il disegno (3/8)", () => {
+    // La ragione per cui il modello è cambiato: prima la sagoma mangiava metà
+    // delle barre e non si vedeva lo stesso. Adesso il codice esce identico a
+    // quello del generatore — più leggibile di prima, non meno — e il disegno
+    // vive nello spazio che si è aggiunto sopra.
+    const g = geometriaDi("IMMAGINIA-2026", "CODE128");
+    const config = { ...configPredefinita("CODE128", "IMMAGINIA-2026"), mode: "artistic" as const, intensity: 100 };
+    const svg = disegnaBarcode({ geometria: g, config, sorgente: sorgenteOnda });
+    const altezzaSvg = Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)?.[1] ?? 0);
+    const giu = altezzaSvg - g.altezza;
+    const usciti = rettangoli(svg).filter((r) => r.w < g.larghezza * 0.9);
+    for (const b of g.barre) {
+      const colonna = usciti.filter((r) => r.x === b.x && r.w === b.larghezza);
+      // Un rettangolo che copra tutta la barra canonica, traslata.
+      const copreTutta = colonna.some(
+        (r) => r.y <= b.y + giu + 0.01 && r.y + r.h >= b.y + b.altezza + giu - 0.01,
+      );
+      assert.ok(copreTutta, `la barra x=${b.x} è stata tagliata dalla sagoma`);
+    }
+  });
+
+  it("l'altezza del disegno si può cambiare, e si vede nel risultato", () => {
+    const g = geometriaDi("IMMAGINIA-2026", "CODE128");
+    const base = { ...configPredefinita("CODE128", "IMMAGINIA-2026"), mode: "artistic" as const };
+    const alto = (h: number) => {
+      const svg = disegnaBarcode({
+        geometria: g,
+        config: { ...base, artHeight: h },
+        sorgente: sorgenteOnda,
+      });
+      return Number(/viewBox="0 0 [\d.]+ ([\d.]+)"/.exec(svg)?.[1] ?? 0);
+    };
+    assert.ok(alto(3) > alto(1), "a moltiplicatore più grande il disegno è più alto");
+    assert.equal(alto(0), g.altezza, "a zero si ricade sul comportamento di prima");
+    // ⚠️ La costante, non il numero: scrivendo `4` a mano la prova è diventata
+    // rossa appena il tetto è salito a 6 — e sarebbe stata rossa raccontando
+    // un difetto che non c'era. Un limite ha un solo posto dove vive.
+    assert.equal(alto(99), alto(ALTEZZA_ARTE_MAX));
   });
 
   it("⚠️ nell'SVG non ci sono maschere, script né immagini", () => {
