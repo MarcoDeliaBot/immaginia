@@ -485,6 +485,63 @@ check(
     claudeMd.includes("senza prova in browser non è consegnata"),
   "la lezione sulle prove in browser resta scritta in CLAUDE.md",
 );
+// ═══════════════════════════════════════════════════════════════════════════
+// I DUE CATALOGHI DELLE ICONE DEVONO COMBACIARE (3/8, voce 28)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// Le icone in vista fissa esistono in DUE elenchi scritti a mano:
+//   · `ICONS` in `shape-sidebar.tsx` — quello che vede chi usa l'editor;
+//   · `CATALOGO` in `mcp/icone-mcp.ts` — quello che può chiedere un assistente.
+//
+// Nessuno li teneva allineati. Aggiungerne una sola da una parte è il gesto
+// naturale di chi non sa che l'altra esiste, e il difetto che ne esce non ha
+// sintomi: il pannello mostra un'icona che l'assistente non sa creare, oppure
+// l'assistente ne promette una che nel pannello non c'è. Si scopre mesi dopo,
+// da un utente, e a quel punto nessuno ricorda quale dei due sia quello giusto.
+//
+// ⚠️ SI CONFRONTANO I COMPONENTI, NON I NOMI. Le chiavi del catalogo MCP sono
+// in italiano (`fulmine`, `carrello`) perché le legge un modello linguistico;
+// l'elenco del pannello è di componenti `react-icons`. L'unica cosa che i due
+// hanno davvero in comune — e l'unica che conta — è **quale disegno** offrono.
+const blocco = (testo, inizio, fine) => {
+  const a = testo.indexOf(inizio);
+  if (a < 0) return "";
+  const b = testo.indexOf(fine, a + inizio.length);
+  return b < 0 ? "" : testo.slice(a, b);
+};
+const iconeDi = (testo) => new Set(testo.match(/\bFa[A-Za-z0-9]+/g) ?? []);
+const iconePannello = iconeDi(
+  blocco(read("src/features/editor/components/shape-sidebar.tsx"), "const ICONS = [", "];"),
+);
+const iconeMcp = iconeDi(
+  blocco(read("src/features/mcp/icone-mcp.ts"), "const CATALOGO = {", "} as const;"),
+);
+check(
+  iconePannello.size > 0 && iconeMcp.size > 0,
+  `i due cataloghi delle icone si leggono (pannello: ${iconePannello.size}, MCP: ${iconeMcp.size})`,
+);
+const soloPannello = [...iconePannello].filter((i) => !iconeMcp.has(i));
+const soloMcp = [...iconeMcp].filter((i) => !iconePannello.has(i));
+check(
+  soloPannello.length === 0,
+  `nessuna icona sta nel pannello e non nell'MCP (fuori: ${soloPannello.join(", ") || "nessuna"})`,
+);
+check(
+  soloMcp.length === 0,
+  `nessuna icona sta nell'MCP e non nel pannello (fuori: ${soloMcp.join(", ") || "nessuna"})`,
+);
+// Il documento che spiega come aggiungerne una: senza, la conoscenza resta
+// sparsa nei commenti di un file da milletrecento righe, ed è il motivo per cui
+// Marco ha dovuto chiedere. Il controllo pretende che nomini tutti e due i
+// posti da toccare — un documento che ne cita uno solo ricrea la divergenza.
+check(
+  existsSync(resolve(root, "docs/COME-AGGIUNGERE-ELEMENTI.md")) &&
+    ["shape-sidebar.tsx", "icone-mcp.ts", "ICON_LABELS"].every((p) =>
+      read("docs/COME-AGGIUNGERE-ELEMENTI.md").includes(p),
+    ),
+  "esiste la guida per aggiungere un elemento, e nomina tutti i posti da toccare",
+);
+
 // ── LA COSTANTE CHE NESSUNO IMPORTAVA (3/8, voce 0b) ───────────────────────
 // `PIANI_A_PAGAMENTO_ATTIVI` nasce il 2/8 con sopra un commento che la dichiara
 // «ciò che impedisce alle pagine pubbliche di vendere un abbonamento che non si
@@ -704,10 +761,23 @@ check(
     existsSync(resolve(root, "src/app/(dashboard)/brand-kit/page.tsx")),
   "la voce Brand Kit punta a una pagina che esiste davvero",
 );
+// ⚠️ ANALYTICS SI È SPOSTATA (3/8, richiesta di Marco): dalla barra laterale al
+// menu dell'avatar. La REGOLA non cambia — «una voce di menu punta a una pagina
+// che esiste davvero» — cambia dove guardarla. Aggiornare il posto invece di
+// togliere il controllo: l'invariante che protegge (nessuna voce morta) vale
+// identica, e anzi qui vale di più, perché in un menu a tendina una voce che
+// non porta da nessuna parte non la si vede finché non la si clicca.
 check(
-  read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"') &&
+  read("src/features/auth/components/user-button.tsx").includes('href="/analytics"') &&
     existsSync(resolve(root, "src/app/(dashboard)/analytics/page.tsx")),
   "la voce Analytics punta a una pagina che esiste davvero",
+);
+// E non deve essere rimasta anche nella barra: due voci per la stessa pagina
+// non sono uno spostamento, sono una duplicazione — e la prova in browser lo
+// verifica sul DOM, questo lo verifica sul sorgente.
+check(
+  !read("src/app/(dashboard)/sidebar-routes.tsx").includes('href="/analytics"'),
+  "Analytics non e' rimasta anche nella barra laterale",
 );
 check(
   roadmap.includes("RELEASE 2026.07.27-36") &&
@@ -2363,14 +2433,12 @@ const CODA_CANONICA = [
   // ospita: 13,6 miliardi di parametri e una H800 per due minuti di video.
   { voce: 22, nome: "anima una foto", stato: "Anima una foto: da immagine ferma a video", pubblica: "nimare una foto: da una foto ferma" },
   // ── Le sei voci chieste da Marco il 2/8, dopo la release 96 ──────────────
-  { voce: 23, nome: "analytics sotto l'avatar", stato: "Analytics sotto l&apos;avatar", pubblica: "Analytics nel menu del tuo avatar" },
   { voce: 24, nome: "copertina nel blog", stato: "Copertina dell&apos;articolo", pubblica: "immagine di copertina agli articoli" },
   { voce: 25, nome: "home per lingua", stato: "Home davvero per lingua", pubblica: "ome diverse per lingua, non solo tradotte" },
   { voce: 26, nome: "prezzi per mercato", stato: "Prezzi per mercato", pubblica: "rezzi per mercato" },
   // 2/8, corretta: Marco intendeva i PROGETTI/MODELLI, non i prompt. E la
   // metà che manca non è il flag: è il controllo nella rotta.
   { voce: 29, nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
-  { voce: 28, nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
   // ── 3/8: LA VOCE CHE HA DIMOSTRATO IL LIMITE DI QUESTO ELENCO ─────────────
   // La voce 30 e' stata scritta in ROADMAP.md e in CONTINUA.md il 3/8 (commit
   // 8802cc6) e in NESSUN'ALTRA superficie. Questo controllo era verde
@@ -2552,6 +2620,9 @@ const CHIUSE = [
   // compone due clip, la timeline che accavalla le barre e `xfade` nell'export.
   // Se questa frase ricompare in una coda, quella coda promette il 3 agosto.
   { nome: "transizioni video (3/8)", frase: "transizioni fra una clip" },
+  // ── 3/8, chiuse in blocco su richiesta di Marco ──────────────────────────
+  { nome: "analytics sotto l'avatar (3/8)", frase: "Analytics nel menu del tuo avatar" },
+  { nome: "come si aggiungono gli elementi (3/8)", frase: "ocumentare come si aggiunge un elemento" },
 ];
 for (const voce of CHIUSE) {
   check(

@@ -174,7 +174,21 @@ try {
   );
   await vuoto.close();
 
-  console.log("\n— la voce di menu —");
+  // ── LA VOCE DI MENU, SPOSTATA SOTTO L'AVATAR (3/8) ────────────────────────
+  // Fino a ieri questo blocco contava `a[href="/analytics"]` sulla pagina e lo
+  // trovava nella BARRA LATERALE. Marco l'ha chiesta sotto l'avatar, e da lì
+  // quel selettore sarebbe sparito per due motivi indipendenti — chi ne
+  // aggiusta uno solo resta rosso:
+  //   1. le voci del menu avatar navigavano con `window.location.href`, quindi
+  //      non erano collegamenti (risolto: quella voce ora è un `<a>` vero);
+  //   2. `UserButton` non si disegna affatto senza sessione, e questa anteprima
+  //      non ne ha una (risolto: si simula `/api/auth/session`, come fanno già
+  //      una quarantina di suite).
+  //
+  // ⚠️ E si verifica ANCHE che non sia più nella barra laterale: senza, la voce
+  // potrebbe restare in tutti e due i posti e il test direbbe comunque sì —
+  // cioè non misurerebbe lo spostamento, solo l'esistenza.
+  console.log("\n— la voce di menu, sotto l'avatar —");
   const menu = await context.newPage();
   await menu.route("**/api/analytics/mine*", (route) =>
     route.fulfill({
@@ -183,10 +197,51 @@ try {
       body: JSON.stringify({ data: pieno }),
     }),
   );
+  await menu.route("**/api/auth/session**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        user: { name: "Marco", email: "marco.delia@gmail.com" },
+        expires: "2099-01-01T00:00:00.000Z",
+      }),
+    }),
+  );
+  await menu.route("**/api/users/me**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ data: { image: null, handle: "marco" } }),
+    }),
+  );
+  await menu.route("**/api/admin/me**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ role: null }) }),
+  );
   await menu.goto(URL_ANTEPRIMA, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await menu.waitForSelector('[data-testid="analytics"]', { timeout: 40_000 });
+
+  // ⚠️ SI CONTA SU TUTTA LA PAGINA, NON DENTRO `aside`. La prima stesura
+  // cercava `aside a[href="/analytics"]`: la barra laterale È un `<aside>`
+  // (verificato), quindi avrebbe funzionato — ma sarebbe stata verde anche il
+  // giorno in cui qualcuno cambia quel tag, senza che nulla si fosse spostato.
+  // Un'asserzione che dipende dal nome di un elemento misura l'impaginazione.
+  // A menu CHIUSO, Radix non ha ancora montato il contenuto: quindi qualunque
+  // `a[href="/analytics"]` presente adesso viene da un'altra superficie.
   check(
-    (await menu.locator('a[href="/analytics"]').count()) > 0,
+    (await menu.locator('a[href="/analytics"]').count()) === 0,
+    "a menu chiuso Analytics non compare da nessuna parte: non e' rimasta anche nella barra laterale",
+  );
+
+  // Il menu si apre dal grilletto dell'avatar. Radix monta il contenuto solo
+  // dopo l'apertura, quindi prima del clic la voce non esiste — ed è giusto
+  // così: si sta verificando che sia RAGGIUNGIBILE, non che sia nel DOM.
+  await menu.waitForSelector('[data-testid="menu-attivita"], .size-10', { timeout: 20_000 }).catch(() => {});
+  await menu.locator("button:has(.size-10), [aria-haspopup='menu']").first().click({ timeout: 20_000 });
+  const voce = menu.locator('[data-testid="menu-analytics"]');
+  await voce.waitFor({ state: "visible", timeout: 20_000 });
+  check(true, "il menu dell'avatar si apre e contiene la voce Analytics");
+  check(
+    (await menu.locator('[data-testid="menu-analytics"] a[href="/analytics"], a[data-testid="menu-analytics"][href="/analytics"]').count()) > 0,
     "«Analytics» e' un collegamento vero, non una scritta con «PRESTO»",
   );
   await menu.close();

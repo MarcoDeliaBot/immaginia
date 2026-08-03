@@ -218,8 +218,8 @@ blocco»), con la **release 103**.
 | | Voce | Perché qui |
 |---|---|---|
 | **2** | **24** — copertina dell'articolo del blog | La vuoi per pubblicare, e il blog è il motore SEO che alimenta la sitemap. Attenzione alla trappola già scritta: `sanificaArticolo` ricostruisce il literal campo per campo |
-| **3** | **23** — Analytics sotto l'avatar | Mezz'ora di codice, il confine è la prova (`test-analytics-mie` conta `a[href="/analytics"]`, e quelle voci non sono link) |
-| **4** | **28** — come si aggiunge un elemento | Manca il documento, non la macchina. E porta con sé un **controllo di parità** fra i due cataloghi tenuti a mano, che oggi possono divergere in silenzio |
+| ✅ | ~~**23** — Analytics sotto l'avatar~~ | **Chiusa il 3/8.** Uscita da `sidebar-routes.tsx`, entrata in `user-button.tsx`. È un **link vero** (`asChild` + `<Link>`) e non una voce che naviga con `window.location.href`: si apre in una scheda nuova, il tasto centrale funziona, e un lettore di schermo la annuncia come collegamento. Compare anche nella testata dell'editor, ed è una **scelta** — lì il menu mostra già profilo, attività e abbonamento, cioè le cose tue |
+| ✅ | ~~**28** — come si aggiunge un elemento~~ | **Chiusa il 3/8.** `docs/COME-AGGIUNGERE-ELEMENTI.md`, e con essa il **controllo di parità** fra i due cataloghi di icone — quello del pannello e quello dell'MCP — che nessuno teneva allineati. Oggi combaciano (48 e 48); da oggi non possono divergere in silenzio |
 
 #### 3 · I lavori grossi, in ordine di ritorno
 
@@ -259,12 +259,10 @@ blocco»), con la **release 103**.
 | 12 | **Hero: generazione AI con i livelli separati** | Il divieto è più importante della funzione: titolo, sottotitolo, pulsante e logo **non si cuociono nell'immagine**. Se escono rasterizzati la funzione è da buttare, non da correggere |
 | 15 | **Hero: modelli professionali** | «Completamente modificabile» vuol dire livelli veri: un modello che è un'immagine sola è un placeholder col vestito buono |
 | 22 | **Anima una foto: da immagine ferma a video** — *segnalata da Marco il 2/8 con la repo [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video)* | ⚠️ **Il modello NON si ospita: si compra a secondi.** LongCat-Video è MIT e fa esattamente questo, ma sono **13,6 miliardi di parametri**: il paper dichiara 116,5 s per 93 fotogrammi 720p **su una singola H800**, e la VRAM non la dichiara nessuno — né il paper né la scheda su Hugging Face. Nel browser non entra per un ordine di grandezza, non per una mancata ottimizzazione (BiRefNet Lite, che gira davvero da noi, pesa 98 MB). Quindi si passa da **Replicate**, che è già collegato per FLUX. Sei confini: **(1)** il modello si sceglie sul **prezzo per secondo di video** e sulla qualità, non su questa repo — la repo è la prova che la cosa si può fare, non la strada; **(2)** un video richiede **minuti**, quindi serve una **coda**, non un'attesa: chiudere la scheda non deve perdere il lavoro; **(3)** il costo si vede **prima**, e c'è un tetto per persona — senza, una persona sola brucia il budget di tutti; **(4)** se il fornitore fallisce a metà **non si consuma la quota**: un video che non arriva non si paga; **(5)** solo **Pro**, perché a differenza della rimozione sfondo qui ogni clic costa soldi veri a Marco; **(6)** **nessuna anteprima che poi esce diversa** — o si mostra il risultato vero o non si mostra niente. ⛔ **Accenderla è di Marco**: scegliere il modello e aprire la spesa non sono decisioni mie. Il resto lo scrivo io, spento.
-| 23 | **Analytics sotto l'avatar** — *chiesta da Marco il 2/8* | Il codice è mezz'ora: la voce esce da `sidebar-routes.tsx` ed entra in `user-button.tsx`, e la chiave `dash.nav.analytics` esiste già in tutti e 32 i dizionari. **Il confine è la prova.** `test-analytics-mie` verifica oggi che Analytics sia «un collegamento vero e non una scritta con PRESTO» contando `a[href="/analytics"]`, e quel selettore sparirà per **due** motivi indipendenti — chi ne aggiusta uno solo resta rosso: le voci del menu avatar **non sono link** (navigano con `window.location.href`), e la pagina d'anteprima su cui gira la prova **non ha sessione**, quindi il menu non si disegna affatto. Secondo confine: lo stesso `UserButton` è montato anche nella **testata dell'editor**, dove Analytics non c'è mai stata — spostarla lì dentro è una decisione, non un effetto collaterale da subire. |
 | 24 | **Copertina dell'articolo** del blog — *Marco vuole pubblicarne uno con l'immagine in cima* | ⚠️ **Oggi non esiste**: cercando `immagine|copertina|image` nei sei file del blog si trovano **zero occorrenze**. Non manca il disegno: mancano il campo, la sanificazione, il renderer e il campo nell'editor. Il confine è **campo dell'articolo, non tipo di blocco**: sono due cose che si somigliano e rispondono a domande diverse — un blocco sta *sotto* titolo e descrizione, quindi non è una hero, e soprattutto non può diventare la miniatura dell'indice né l'`og:image`. Un campo `copertina` risponde a tutte e tre con un dato solo. ⚠️ **La trappola**: `sanificaArticolo` **non fa spread, ricostruisce il literal campo per campo**. Un campo aggiunto all'interfaccia e non aggiunto lì **compila** (è opzionale) e viene buttato via due volte, in scrittura e in lettura. Il guasto peggiore possibile per una prova a mano: l'articolo del **seme** mostrerebbe l'immagine — non passa dal database — e quello scritto dal pannello no. Terzo confine: l'`alt` non è opzionale, e l'anteprima social va servita da una rotta `/blog/[slug]/og-image` che garantisce 1200×630, non puntando la foto grezza. |
 | 25 | **Home davvero per lingua** — *Marco: «lo facciamo già?»* · **riscritta il 3/8** | ⚠️ **Questa voce descriveva un mondo che non esiste più, ed è il difetto che ha motivato la 0a.** Diceva «Ci sono **quattro** URL» e «le sezioni `gratis` e `how` **restano in italiano**»: dalla release 100 le home sono **nove** (arabo con RTL al primo caricamento, cinese semplificato e tradizionale, giapponese, coreano) e quel difetto **è corretto** — benefici, strumenti e footer hanno contenuti editoriali propri. Il gate non poteva accorgersene: sorveglia che la voce **esista** nelle tre code, non che il suo **testo** sia ancora vero. **Che cosa resta aperto, verificato il 3/8**: `page_content` **non ha una dimensione lingua** (zero occorrenze di `locale` in `lib/server/page-content-store.ts`), quindi i testi modificabili dal pannello sono **condivisi fra tutte e nove** le home — cambiarli in italiano li cambia anche in arabo. La voce è cresciuta con loro: prima erano quattro superfici a divergere, adesso nove. Il confine **non è tecnico, è editoriale** e resta di Marco: una lingua senza redazione propria **eredita** l'italiano o **non mostra niente**? La mia proposta: ereditare i **blocchi** (una promozione deve raggiungere tutti) e **non** gli **override di sezione** — riscrivere l'`h1` in italiano dentro una pagina dichiarata `lang="ar"` con hreflang è una bugia ai motori e ai lettori di schermo. |
 | 26 | **Prezzi per mercato** — *Marco: «in America 9,99 invece di 7,99»* | ⚠️ **Prima va chiuso un difetto che esiste già oggi, in una valuta sola.** C'è **un solo** `STRIPE_PRICE_ID`, e la pagina prezzi ne promette **quattro**: 7,90 al mese, 5,90 promo per i primi 500 («lo tieni per sempre»), 79 all'anno, e l'Ultra. Gli unici coupon che il checkout crea sono quelli di **invito** e **premi** — della promo di lancio non esiste nessun coupon. Aggiungere i mercati prima di chiudere questo vuol dire moltiplicare per N un problema che c'è già. Il confine vero: **chi decide il paese, e quando.** Le due risposte ovvie sono entrambe sbagliate da sole — se lo decide la **pagina**, il valore attraversa il client ed è manipolabile (chiunque chiede il mercato più economico); se lo decide il **checkout**, il prezzo è sicuro ma la pagina in cache può averne mostrato un altro, e stavolta la colpa è nostra. La sola forma che regge: **il paese è una decisione del server, presa una volta, e la cache è segmentata su quella decisione.** ⛔ **Accenderla è di Marco**: i price id per valuta si creano su Stripe. |
 | 29 | **PSD: i testi restano testo**, e **DXF invece di DWG** — *verifica chiesta da Marco il 2/8* | **Il PSD funziona già, e bene**: livelli separati, nome col percorso del gruppo, ordine, visibilità, opacità cumulata gruppo×livello, fusioni mappate, tutto **nel browser** senza upload, con un solo Undo per l'intero import e una prova e2e che **scrive un PSD vero** con ag-psd e lo rilegge. Quindi la voce non è «importare i PSD»: è **cosa si perde**. ⚠️ **Le scritte diventano immagini**: `psd-import.ts` non legge mai il testo del livello e non crea nessun `Textbox` — zero occorrenze, verificato. Si spostano e si scalano, non si riscrivono. E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e **modificabile**») è ottimistica: vale come oggetto, non come testo — **quella frase va corretta subito**, indipendentemente dal resto. Si perdono anche maschere, effetti e smart object, questi ultimi scartati di proposito. **DWG e DXF non esistono**: zero righe nel codice, zero dipendenze — la parola «CAD» che si trova in giro è soltanto il verso di trascinamento del rettangolo di selezione (rel. 74), niente a che vedere. Il confine: **il DWG è fuori portata per licenza, non per tempo.** È un binario proprietario e l'unico lettore libero maturo è GPL-3, che la regola 7 vieta anche in WASM; le alternative sono un SDK commerciale o una conversione in cloud, che contraddice il «il file resta nel browser» scritto nell'editor. La strada onesta è il **DXF**, che ha parser MIT e può passare da SVG riusando `importSvgAsLayers`, dicendo all'utente di esportare in DXF da AutoCAD. Un import DXF «leggibile» è medio; uno **fedele** (blocchi, quote, tratteggi, spline, unità) è un progetto a sé, e prometterlo intero sarebbe una bugia. |
-| 28 | **Come si aggiunge un elemento** o un'icona all'editor — *domanda di Marco del 2/8* | La macchina **c'è già e funziona**: nove categorie nel pannello Elementi, ognuna con il suo catalogo, e sopra le 48 icone in vista fissa c'è una libreria dinamica da circa diecimila caricata a richiesta — quindi spesso «aggiungere un'icona» vuol dire soltanto **promuoverla** fra quelle in vista. Quello che manca non è codice, è il **documento**: esiste `COME-AGGIUNGERE-TEMPLATE.md`, non l'equivalente per gli elementi, e la conoscenza sta sparsa nei commenti di un file da 1.285 righe. Il confine: insieme al documento serve un **controllo di parità** fra il catalogo del pannello e quello dell'MCP, che oggi sono due array a mano che nessuno tiene allineati — possono divergere in silenzio, ed è il tipo di difetto che si scopre mesi dopo da un utente. |
 
 | 30 | **Il listino promette due cose che il codice non fa** — *trovate il 2/8 riscrivendo «Immaginia o Canva?»* | Due righe di `src/features/prezzi/prezzi.ts`, entrambe nella scheda Pro di `/prezzi`. **(a)** «Esportazione senza filigrana, in PNG, JPG, PDF, SVG e video»: nel menu Scarica **non c'è nessun paywall** — PDF, PDF da stampa, PPTX e WebP sono già liberi per tutti, quindi il Pro vende come suo qualcosa che è gratis. **(b)** «Generazione di immagini con l'AI, senza limite giornaliero»: **il tetto giornaliero non esiste**, l'unico limite vero è *8 al minuto* (`IMAGE_LIMITS`) — si promette di togliere un vincolo mai costruito. Nessuna delle due fa danno **oggi**, perché senza le chiavi Stripe nessuno può pagare: è proprio per questo che è una voce di coda e non un incendio. ⛔ **La decisione è di Marco**: sono scelte di prodotto (cosa entra nel Pro), non difetti da correggere a testa bassa. Il confine: si chiude **costruendo** il limite e il paywall, oppure **riscrivendo** le due righe — mai lasciandole com'è dopo aver acceso i pagamenti, perché da quel momento diventano pubblicità ingannevole. Chi ci mette mano guardi anche `/immaginia-vs-canva`, che dichiara «Fino a 8 al minuto» e legge le stesse costanti. |
 
@@ -437,6 +435,80 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 3 AGOSTO — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
+
+Punti **3** e **4** dell'ordine di priorità, chiusi. Senza numero di release:
+l'altra sessione sta lavorando e prendere un numero lega dieci superfici.
+
+### Analytics esce dalla barra laterale (voce 23)
+
+Chiesta da Marco il 2/8. Il ragionamento è quello che il 26/7 aveva già portato
+lì «La tua attività»: **la barra laterale è per creare, il menu dell'avatar è
+per le cose tue**. I numeri dei tuoi lavori sono le seconde.
+
+#### ⚠️ Il confine era la prova, e sono state due cose insieme
+
+La roadmap lo diceva: `test-analytics-mie` verificava che Analytics fosse «un
+collegamento vero e non una scritta con PRESTO» contando `a[href="/analytics"]`,
+e quel selettore sarebbe sparito per **due motivi indipendenti** — chi ne
+aggiusta uno solo resta rosso.
+
+1. **Le voci di quel menu non erano collegamenti**: navigavano con
+   `window.location.href`. Risolto rendendo la voce un `<Link>` vero con
+   `asChild`, che è anche un miglioramento in sé — si apre in una scheda nuova,
+   il tasto centrale funziona, e un lettore di schermo la annuncia per quello
+   che è. *Un test che diventa rosso mentre il prodotto migliora è un test da
+   capire, non da aggirare.*
+2. **`UserButton` non si disegna senza sessione**, e l'anteprima su cui gira la
+   prova non ne ha una. Risolto simulando `/api/auth/session`, come già fanno
+   una quarantina di suite.
+
+E la prova adesso verifica **anche il contrario**: che a menu chiuso non ci sia
+nessun `a[href="/analytics"]` in pagina. Senza, la voce poteva restare in tutti
+e due i posti e il test sarebbe stato verde lo stesso — misurando l'esistenza
+invece dello spostamento.
+
+⚠️ La prima stesura cercava `aside a[href="/analytics"]`. La barra **è** un
+`<aside>`, quindi avrebbe funzionato — e sarebbe stata verde anche il giorno in
+cui qualcuno cambia quel tag, senza che nulla si fosse spostato. Un'asserzione
+che dipende dal nome di un elemento misura l'impaginazione.
+
+#### La decisione dichiarata: compare anche nell'editor
+
+`UserButton` è montato in quattro posti, testata dell'editor compresa, dove
+Analytics non c'è mai stata. È una **scelta**: lì quel menu mostra già profilo,
+attività, abbonamento e uscita — cioè le cose tue — e Analytics è dello stesso
+genere. Nasconderla avrebbe voluto dire passare una prop attraverso quattro
+punti di montaggio per rendere il menu diverso da sé stesso a seconda della
+pagina: più codice per un prodotto meno prevedibile.
+
+### I due cataloghi delle icone (voce 28)
+
+Mancava il documento, non la macchina: c'era `COME-AGGIUNGERE-TEMPLATE.md` e
+non l'equivalente per gli elementi, quindi la procedura viveva nei commenti di
+un file da milletrecento righe. Adesso c'è
+**`docs/COME-AGGIUNGERE-ELEMENTI.md`**, e comincia dicendo la cosa più utile:
+**quasi sempre non c'è niente da aggiungere**, perché sopra le 48 icone in
+vista fissa c'è una libreria dinamica da circa diecimila.
+
+Ma il pezzo che conta è l'altro. Le icone in vista esistono in **due elenchi
+scritti a mano** — `ICONS` in `shape-sidebar.tsx` e `CATALOGO` in
+`mcp/icone-mcp.ts` — e nessuno li teneva allineati. Aggiungerne una da una parte
+sola è il gesto naturale di chi non sa che l'altra esiste, e il difetto non ha
+sintomi: il pannello mostra un'icona che l'assistente non sa creare, o viceversa.
+
+Adesso un controllo li confronta. **Non per nome** — le chiavi MCP sono in
+italiano perché le legge un modello linguistico — ma per **componente**, cioè
+per quale disegno offrono. Oggi combaciano: 48 e 48. Collaudato togliendo
+`pizza` dal catalogo MCP: 🔴 `fuori: FaPizzaSlice`.
+
+Il documento dichiara anche ciò che il controllo **non** copre: `ICONS` e
+`ICON_LABELS` sono accoppiati per **posizione**, e inserire in mezzo senza
+inserire in tutti e due sposta ogni etichetta successiva di una. Nessun errore,
+nessun test rosso, e ogni icona da lì in poi risponde al nome di quella prima.
 
 ---
 

@@ -233,6 +233,65 @@ professionale madrelingua, che una prova software non può certificare.
 
 ---
 
+## 3 agosto 2026 — Analytics sotto l'avatar, e i due cataloghi che nessuno allineava
+
+Punti 3 e 4 dell'ordine di priorità. Senza numero di release: l'altra sessione
+sta lavorando, e prendere un numero lega dieci superfici.
+
+### Analytics esce dalla barra laterale (voce 23)
+
+Stesso ragionamento che il 26/7 aveva portato lì «La tua attività»: la barra è
+per **creare**, il menu dell'avatar è per le cose **tue**.
+
+⚠️ **Il confine era la prova, e le cose da sistemare erano due insieme.**
+`test-analytics-mie` contava `a[href="/analytics"]`, e quel selettore sarebbe
+sparito per due motivi indipendenti: le voci di quel menu **non erano
+collegamenti** (navigavano con `window.location.href`) e `UserButton` **non si
+disegna senza sessione**, che l'anteprima non ha. Risolti tutti e due — la voce
+è un `<Link>` vero con `asChild`, e la prova simula `/api/auth/session` come
+fanno già una quarantina di suite.
+
+Un test che diventa rosso mentre il prodotto migliora è un test da **capire**,
+non da aggirare: rendere quella voce un link non è stato un espediente per far
+passare l'asserzione, è ciò che le altre voci del menu dovrebbero essere.
+
+E adesso la prova verifica **anche il contrario**: a menu chiuso non deve
+esserci nessun `a[href="/analytics"]`. Senza, la voce poteva restare in tutti e
+due i posti col test verde — misurando l'esistenza invece dello spostamento.
+
+⚠️ La prima stesura cercava `aside a[href="/analytics"]`. La barra **è** un
+`<aside>`, quindi avrebbe funzionato — e sarebbe rimasta verde il giorno in cui
+qualcuno cambia quel tag, senza che nulla si fosse spostato.
+
+**Decisione dichiarata**: compare anche nella testata dell'editor, perché
+`UserButton` è montato in quattro posti. Lì il menu mostra già profilo, attività
+e abbonamento: Analytics è dello stesso genere. Nasconderla avrebbe voluto dire
+una prop attraverso quattro punti di montaggio.
+
+### I due cataloghi delle icone (voce 28)
+
+`docs/COME-AGGIUNGERE-ELEMENTI.md`, che comincia dicendo che **quasi sempre non
+c'è niente da aggiungere** (sopra le 48 in vista c'è una libreria da diecimila).
+
+Il pezzo che conta è il **controllo di parità**: le icone in vista stavano in
+due elenchi scritti a mano — `ICONS` in `shape-sidebar.tsx` e `CATALOGO` in
+`mcp/icone-mcp.ts` — che nessuno teneva allineati. Il confronto è per
+**componente**, non per nome: le chiavi MCP sono italiane perché le legge un
+modello. Oggi combaciano, 48 e 48. Collaudato togliendo `pizza`: 🔴
+`fuori: FaPizzaSlice`.
+
+Il documento dichiara anche ciò che il controllo **non** copre: `ICONS` e
+`ICON_LABELS` sono accoppiati per posizione, e inserire in mezzo in uno solo
+sposta ogni etichetta successiva di una — senza errori e senza rossi.
+
+### Verifica
+
+`roadmap-consistency` **506/506**, typecheck e lint puliti. La prova in browser
+di Analytics la conferma la CI: qui non posso ricostruire `.next`, perché il
+server dell'altra sessione lo sta servendo.
+
+---
+
 ## 3 agosto 2026 — RELEASE 2026.08.03-103: il listino dice che non si può ancora comprare
 
 Marco: «prendile in blocco». Le cinque voci rimaste dello scaglione 0, chiuse

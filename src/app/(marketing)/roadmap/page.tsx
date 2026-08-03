@@ -20,6 +20,9 @@ const UPDATED_AT = "3 agosto 2026";
 // `lib/roadmap-voti.ts`; qui non ne resta nessuna copia.
 
 const delivered = [
+  // ── 3 agosto: le due voci chiuse in blocco, chieste da Marco il 2/8.
+  "Analytics adesso sta nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale: e' un collegamento vero, quindi puoi anche aprirlo in una scheda nuova",
+  "Aggiungere un'icona all'editor adesso ha una guida scritta, e un controllo automatico impedisce ai due cataloghi — quello del pannello e quello per gli assistenti — di divergere in silenzio",
   // 3 agosto — la distanza dal codice, chiesta da Marco guardando l'anteprima.
   "Sul codice a barre artistico adesso decidi tu quanto spazio lasciare fra il disegno e il codice: portando il cursore a zero si toccano. E il cursore dell'intensità fa quello che dice — a zero resta il codice normale, alzandolo il disegno cresce, e la forma non perde i suoi vuoti a nessun valore",
   // 3 agosto — il barcode artistico, dopo la segnalazione di Marco: la sagoma
@@ -454,7 +457,6 @@ const autonomous = [
   "Animare una foto: da una foto ferma a un breve video. Il modello non si puo' tenere in casa — servirebbe una scheda grafica da datacenter per due minuti a video — quindi passera' da un fornitore esterno, sara' riservato al piano Pro e il costo si vedra' prima di partire",
   // ── Chieste da Marco il 2/8. Verificate sul codice prima di scriverle qui:
   // ognuna dice cosa c’è già e cosa manca, non solo cosa vorremmo.
-  "Analytics nel menu del tuo avatar, dove cerchi le cose tue, invece che nella barra laterale",
   "Un’immagine di copertina agli articoli del blog: si vede in cima all’articolo, nell’indice e nell’anteprima quando lo condividi",
   // ⚠️ RISCRITTA IL 3/8. Diceva «le quattro home... due sezioni restano in
   // italiano anche in inglese»: le home sono nove e quel difetto e' chiuso dalla
@@ -464,7 +466,6 @@ const autonomous = [
   "Home diverse per lingua, non solo tradotte: le nove home hanno gia' testi propri, ma quelli che modifichiamo dal pannello sono ancora gli stessi per tutte — cambiarne uno in italiano lo cambia anche in arabo",
   "Prezzi per mercato: il prezzo giusto per il paese in cui vivi, deciso dal server e non dal browser, con il prezzo mostrato e quello addebitato garantiti uguali",
   "I testi di un PSD che restano testo: oggi i livelli arrivano separati, con nomi, ordine, trasparenza e fusioni, ma le scritte diventano immagini e non si possono più riscrivere. E per i file CAD la strada onesta è il DXF: il DWG è un formato chiuso e l’unico lettore libero ha una licenza che non possiamo usare",
-  "Documentare come si aggiunge un elemento o un’icona all’editor: la macchina c’è già, la procedura non è scritta da nessuna parte",
   // ── 3/8 ──────────────────────────────────────────────────────────────────
   // Trovata il 2/8 riscrivendo «Immaginia o Canva?», entrata qui solo il 3/8:
   // per un giorno e' esistita in ROADMAP.md e in nessuna coda che qualcuno

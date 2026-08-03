@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  BarChart3,
   Clapperboard,
   Crown,
   FolderKanban,
@@ -136,17 +135,12 @@ export const SidebarRoutes = ({
         label={t("dash.nav.publish")}
         isActive={pathname.startsWith("/gallery")}
       />
-      {/* ACCESA il 28/7 (blocco 1d). Come il Brand Kit: era spenta perche'
-          dietro non c'era niente. I dati c'erano da mesi nella telemetria, ma
-          li guardava solo il pannello Admin — cioe' Marco, in forma aggregata
-          su tutto il prodotto. Chi pubblica non ha mai visto i propri. */}
-      <SidebarItem
-        expanded={expanded}
-        href="/analytics"
-        icon={BarChart3}
-        label={t("dash.nav.analytics")}
-        isActive={pathname.startsWith("/analytics")}
-      />
+      {/* ── ⚠️ ANALYTICS SE N'È ANDATA DA QUI (3/8, richiesta di Marco) ─────
+          Accesa il 28/7 (blocco 1d), spostata oggi **sotto l'avatar**. La
+          ragione è la stessa che il 26/7 aveva portato lì «La tua attività»:
+          questa barra è per **creare**, il menu dell'avatar è per le cose
+          **tue**. I numeri dei tuoi lavori sono le seconde, non le prime.
+          Vive ora in `features/auth/components/user-button.tsx`. */}
       <SidebarItem
         expanded={expanded}
         href="/reputazione"
