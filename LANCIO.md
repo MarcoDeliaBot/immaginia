@@ -1,10 +1,95 @@
 # LANCIO — solo le cose che devi fare TU
 
-> Qui dentro ci sono **soltanto azioni tue**. Se una cosa non è in questa
-> pagina, è già fatta o la faccio io. Non serve leggere altro.
+> Qui dentro ci sono **soltanto azioni tue**: se una cosa non è in questa
+> pagina, è già fatta o la faccio io.
 >
-> Stato al 31/7/2026 · Il sito è **live** e le persone possono già registrarsi
-> con email e password.
+> Stato al **4/8/2026** · Il sito è **live** e le persone possono già
+> registrarsi con email e password.
+
+> ⚠️ **Corretto il 4 agosto, e vale la pena dire perché.** Qui c'era scritto
+> «non serve leggere altro» — e non era vero: **tre decisioni tue non erano su
+> questa pagina**, fra cui una che costa soldi ogni giorno. Il difetto non era
+> l'omissione, era quella frase: un'omissione da sola si scopre, un'omissione
+> più l'invito a non cercare no. Le tre decisioni sono adesso nella **sezione 0**
+> qui sotto, in cima perché due su tre non aspettano il lancio: sono aperte
+> adesso.
+
+---
+
+## 0 · Le decisioni aperte — non aspettano il lancio
+
+### 0a · 🔴🔴 I minuti di GitHub Actions, e ogni giorno che passa costa
+
+**Questo è l'unico punto della pagina che sta consumando denaro mentre lo
+leggi.** I 2.000 minuti inclusi sono finiti il 3 agosto, e da allora ogni corsa
+si paga. Hai già messo un budget di 30 $, quindi la spesa è **limitata**, non
+ferma.
+
+I numeri, rimisurati il 4/8 dai job veri e non stimati:
+
+| | |
+|---|---|
+| costo di una corsa di codice | **25–28 minuti** (i cinque job si sommano) |
+| corse il 3 agosto | **29** — il picco assoluto del progetto |
+| quindi il 3 agosto è costato | ≈ **725 minuti**, oltre un terzo del piano mensile **in un giorno** |
+
+Ho già fatto quello che si poteva senza decidere niente: il build una volta sola
+(−19%, misurato) e le corse sui commit di sola documentazione che saltano le
+suite del browser. Non basta di un ordine di grandezza. **Le quattro strade
+restano tue**, e le ripeto in due righe:
+
+- [ ] **(b) un runner sulla macchina Linux di casa** — quella che fa già girare
+      `n8n.primisugoogle.com`: **zero minuti fatturati**, tutto resta privato, è
+      nello spirito della regola «solo strumenti gratuiti». **È la mia
+      raccomandazione.** Serve tenerla accesa e installarci un servizio
+- [ ] **(a) rendere pubblico il repository** — minuti gratis e illimitati,
+      subito e per sempre; i segreti non sono nel repo (stanno su Vercel) e la
+      licenza è già Apache/MIT. La più veloce, e la più impegnativa da decidere
+- [ ] **(c) comprare i minuti** — a questo ritmo ~80-90 $/mese
+- [ ] **(d) budget a 0 $** — non è una soluzione, è un freno d'emergenza: spegne
+      la CI
+
+> ⚠️ E una parte non è tecnica: **ventuno corse al giorno sono troppe, e metà
+> sono mie.** Accorpare i commit vale più di ogni ottimizzazione: a dieci corse
+> al giorno il conto passa da ~76 a ~29 $ al mese.
+
+### 0b · Il programma «Immaginia Creators» — una decisione di spesa
+
+Il documento `docs/IMMAGINIA-CREATORS.md` quantifica **14.000–18.000 €** (250 €
+× 12 creator × 3 mesi, più bonus, revisione editoriale e impostazione legale),
+escluso lo sviluppo. Oggi l'incasso è **zero** — Stripe non è configurato, la
+beta è aperta, tutti hanno il Pro gratis. Per riferimento: il pareggio è a **38
+abbonati annuali**.
+
+> ✅ **L'urgenza è rientrata, e non l'ho fatto io.** La sezione su `/roadmap`
+> prometteva «brief pagati» e «compensi reali»: è stata riscritta il 3/8 e oggi
+> dice «nessun compenso oggi, e questa pagina non ne promette nessuno».
+> Verificato sulla pagina vera il 4/8. Quindi **non c'è niente da spegnere in
+> fretta**: resta solo la decisione.
+
+- [ ] Il programma s'ha da fare? E con che budget?
+
+### 0c · Quattro rami, due pull request e cinque issue
+
+Sono sul tuo profilo: chiuderli è un gesto pubblico, non un riordino. Il 4/8 li
+ho aperti e misurati uno per uno, così la decisione non parte da zero.
+
+- [ ] **Issue #3 — si chiude e basta, non è una decisione.** Chiede MCP remoto
+      con OAuth e gli scopes `projects:read`/`projects:write`: **le release
+      97-98 hanno consegnato esattamente quello**, verificato nel codice
+- [ ] **Issue #5** (sorveglianza giornaliera di CI e roadmap) — è la più utile
+      delle quattro rimaste: se fosse stata viva, `main` non sarebbe rimasto
+      rosso dodici ore **e i 2.000 minuti non sarebbero finiti in silenzio**
+- [ ] **Issue #4** (Template Factory) e **#6** (otto template pilota) — aperte
+      davvero: `immaginia_create_template` non esiste, e i modelli sono dieci
+- [ ] **PR #8** (template Pomerania) — la più recuperabile: 88 commit indietro
+      ma tocca solo file di template, e sarebbe l'**undicesimo** modello
+- [ ] **PR #7** (un documento da 462 righe, nessun codice) — unirla non rischia
+      niente; decidere se il documento vale, sì
+- [ ] **Rami `agent/fix-styled-line-color` e `agent/stabilize-beta-security`** —
+      del 20 luglio, **444 e 445 commit indietro**: non si uniscono più. Il
+      secondo è di sicurezza (21 file, 2.451 righe) e quasi certamente superato
+      dalle correzioni del 29/7 e del 3/8, ma vale un'occhiata prima di buttarlo
 
 ---
 
@@ -42,8 +127,9 @@ Dimmi il risultato e chiudo io il resto.
 
 ### E una cosa da sapere comunque
 
-Il gemello è **fermo al 2 agosto**, quarantatré commit dietro la produzione:
-nessuno spinge `main` su `staging` e non c'è nessun automatismo che lo faccia.
+Il gemello è **fermo al 2 agosto**, e il divario cresce da solo: erano
+quarantatré commit il 3/8, sono **cinquantasei** il 4/8 — tredici in un giorno.
+Nessuno spinge `main` su `staging` e non c'è nessun automatismo che lo faccia.
 Un gemello che non si aggiorna è una fotografia. Posso aggiungerlo io alla CI
 quando vuoi — è una manciata di righe, ma tocca il deploy e preferisco che sia
 una tua decisione.

@@ -10,6 +10,113 @@
 
 ---
 
+## 4 agosto 2026 — L'ordine di priorità era la quarta coda, e l'unica non sorvegliata
+
+Marco: «rileggi attentamente tutto, fai un'analisi approfondita; se non capisci
+qualcosa fammelo sapere; solo quando avrai finito verifica che tutto funzioni;
+poi ordina tutto e aggiorna tutte le roadmap». **Senza numero di release**: non
+c'è nessuna funzione nuova.
+
+### Prima le verifiche, perché il resto vale solo se sono vere
+
+⚠️ **Girate sul clone locale**, che in questo momento contiene anche lavoro non
+committato di un'altra sessione: un verde qui è un'affermazione su **questa
+macchina**, non su un commit.
+
+- `npx tsc --noEmit` → **pulito**, uscita 0.
+- `npm run check` → **20 gate su 21**. Il rosso è `test:env`, e non è di `main`:
+  `STRIPE_PRICE_ID_ULTRA` è letta da `src/features/subscriptions/piani.ts`, che
+  **non è committato**, e non è dichiarata in `.env.example`. ⚠️ Siccome `check`
+  incatena con `&&`, quel rosso aveva fermato **dodici gate che non erano mai
+  girati**: lanciati uno per uno, tutti verdi.
+- `npm run staging` → **14 suite del browser su 14 verdi**, `ESITO_STAGING=0`
+  **letto dal log**, non l'esito dell'involucro.
+- Produzione → `/api/health` `ok`, revisione `614f002` (= ultimo commit di
+  `main`: il deploy è allineato), database 99 ms, impronta `f00e0e51`.
+- `gh run list` → CI verde sull'ultimo commit.
+
+### Il difetto principale: un elenco nato ieri che già mentiva
+
+L'**ordine di priorità** l'ha chiesto Marco il 3/8 ed è stato scritto dentro il
+commit `b89cc68`. In meno di un giorno diceva quattro cose false:
+
+| | |
+|---|---|
+| voce **31** (Google Analytics) | data per **aperta** 🔴 in posizione 2 — **consegnata la sera stessa** |
+| voce **32** (spezzare `en.ts`) | **assente dall'ordine**, benché sia nella coda canonica e la sezione di GA scriva che sta «in cima allo scaglione 3» |
+| posizione **4** | saltata: 1, 2, 3, 5, 6… |
+| «diciassette voci aperte» | erano **quattordici** |
+
+⚠️ **La causa non è la distrazione, ed è la stessa della voce 0a un anello più
+in là.** La 0a ha chiuso il buco fra `CODA_CANONICA`, `docs/STATO.html` e la
+roadmap pubblica, legandole nelle due direzioni. L'ordine è nato **lo stesso
+giorno, nello stesso commit**, e nessuno l'ha agganciato: era la **quarta** coda,
+e l'unica non sorvegliata. Un elenco scritto a mano **sopra** tre elenchi
+controllati deriva più in fretta di quelli che sorveglia — chi chiude una voce
+tocca la tabella, dove il gate lo obbliga, e all'indice non ci pensa nessuno.
+
+**Chiuso con quattro controlli, non con una correzione a mano**: le voci
+dell'ordine devono essere esattamente quelle aperte (nelle due direzioni), le
+posizioni consecutive da 1, e il numero scritto in prosa uguale a quello vero.
+**Collaudati facendoli fallire apposta**, uno per uno: rimettendo la 31 →
+`chiuse ma in elenco: 31`; togliendo la 32 → `senza posto: 32`; scrivendo
+«17 voci» → `dice: 17, sono: 16`. I controlli **non** giudicano se l'ordine sia
+giusto: la priorità è un giudizio, e un giudizio non si mette in un gate.
+
+### Le altre cinque cose trovate
+
+**Il changelog non aggancia le consegne senza numero di release** (voce **34**
+nuova). Si ferma alla 103 e non nomina né la misurazione del sito né la voce
+sotto l'avatar. ⚠️ È la **voce 0d, chiusa ieri e tornata lo stesso giorno**: il
+gate verifica solo `changelog.includes(version)`, e una consegna senza numero
+**non cambia la versione**, quindi è invisibile per costruzione. La 0d ha
+rimediato all'istanza, non alla causa.
+
+**Tre righe di `/immaginia-vs-canva` promettono un ritmo che non c'è** (voce
+**33** nuova, ed è la **prima** dell'ordine). «Decine, e ne nascono ogni
+giorno»: i modelli sono **10**, l'ultimo del **17 luglio**. È la stessa riga su
+cui la release 103 corresse «Centinaia» in «Decine» — ha sistemato la quantità e
+ha lasciato il **ritmo**, che è la metà falsificabile.
+
+**La voce «Creators» descriveva un pericolo già disinnescato.** Diceva che la
+sezione live promette «compensi reali»; è stata riscritta il 3/8 — dallo stesso
+commit `b89cc68` — e oggi dice «nessun compenso oggi». **Verificato con `curl`
+sulla pagina vera**, non nel sorgente. La decisione di spesa resta, l'urgenza no.
+
+**La issue #3 è già stata consegnata e nessuno l'ha chiusa.** Chiede MCP remoto
+con OAuth e gli scopes `projects:read`/`projects:write`: sono le release 97-98,
+e il codice lo conferma. Non è una decisione, è una chiusura. Le altre quattro
+issue sono aperte davvero.
+
+**`LANCIO.md` prometteva di contenere tutte le azioni di Marco, e ne ometteva
+tre**: i minuti di CI (che costano ogni giorno), Creators, e i rami/PR/issue.
+⚠️ Il difetto non è l'omissione ma la frase «**non serve leggere altro**», che
+la trasforma in un'istruzione a non cercare.
+
+### E i numeri della CI, rimisurati
+
+Il 3 agosto ha avuto **29 corse**, non 23: il giorno della scoperta è il picco
+assoluto. Costo misurato sulle ultime tre corse di codice: **25, 26 e 28
+minuti**. Il 3 agosto da solo vale ~**725 minuti**, oltre un terzo del piano
+mensile in un giorno. ⚠️ E lo **skip dei commit di sola documentazione**,
+consegnato ieri sera, **non è mai stato esercitato**: zero job saltati in tutte
+le corse successive, perché ogni commit dopo toccava codice e i documenti
+usavano `[skip ci]`. Questo aggiornamento sarà la **prima prova vera** — e non
+porta `[skip ci]`, perché `roadmap-consistency` legge proprio questi file.
+
+### Il lavoro non committato che ho trovato, e non ho toccato
+
+`src/features/subscriptions/piani.ts` + `tests/piani.test.ts` (16 prove), più
+`db/schema.ts`, `abbonamento.ts` e `admin-migrations.ts` modificati: sono i
+**tre livelli di abbonamento**, la richiesta di Marco «la struttura sia fatta
+totalmente». Fermi dal 3/8 alle 16:56. È fatto bene — livello e stato del
+pagamento tenuti come **due assi separati**, così un Ultra che non paga resta
+Ultra invece di retrocedere a Pro. **Non l'ho toccato**: è di un'altra sessione.
+Ma com'è renderebbe `main` rosso per una riga: `STRIPE_PRICE_ID_ULTRA` non è in
+`.env.example`.
+
+---
+
 ## 3 agosto 2026 — Il menu prometteva testi PSD modificabili, e non lo sono
 
 Commit `b4991ff`, **senza numero di release**: e' una correzione di una frase,

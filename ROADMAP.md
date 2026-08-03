@@ -144,10 +144,13 @@
 ### 🔢 L'ORDINE DI PRIORITÀ (3/8, chiesto da Marco)
 
 > **Perché un ordine, e perché adesso.** La coda ha sempre detto *che cosa* c'è
-> da fare, mai *in che ordine*. Con diciassette voci aperte, «scegli tu» vuol
+> da fare, mai *in che ordine*. Con **16 voci aperte**, «scegli tu» vuol
 > dire che l'ordine lo decide l'ultima cosa letta. Qui sotto c'è l'ordine, col
 > criterio scritto accanto — **la tabella qui sotto resta il dettaglio**, questo
 > è l'indice.
+>
+> ⚠️ **Il numero qui sopra è controllato**: dal 4/8 un gate lo confronta con le
+> voci vere della coda canonica. Era «diciassette» quando erano quattordici.
 >
 > Il criterio non è la difficoltà: è **il costo di lasciarla aperta un mese**.
 > Una bugia viva su una pagina pubblica costa più di una funzione che manca,
@@ -158,19 +161,39 @@
 > 102): tre voci di questo elenco erano già chiuse mentre lo scrivevo. Sono
 > segnate ✅ qui sotto invece di essere cancellate — un ordine che nasconde ciò
 > che è stato tolto non si può controllare.
+>
+> **🔄 Riscritto il 4 agosto, e stavolta il motivo è questo elenco stesso.**
+> Marco ha chiesto una rilettura integrale. L'ordine scritto ieri mentiva in
+> **quattro punti** dopo neanche un giorno di vita: dava per aperta la voce 31
+> (Google Analytics), **consegnata ieri sera**; non conteneva affatto la voce
+> 32, benché la sezione di GA scriva che sta «in cima allo scaglione 3» e
+> benché sia nella coda canonica; saltava la posizione 4; e diceva
+> «diciassette voci aperte» quando erano quattordici.
+>
+> ⚠️ **La causa non è la distrazione: è che questo elenco era la QUARTA coda,
+> e l'unica non sorvegliata.** La voce 0a ha legato `CODA_CANONICA`,
+> `docs/STATO.html` e la roadmap pubblica nelle due direzioni — poi l'ordine è
+> nato lo stesso giorno, dentro lo stesso commit, e nessuno l'ha agganciato.
+> Un elenco scritto a mano sopra tre elenchi controllati deriva più in fretta
+> di quelli che sorveglia, perché chi chiude una voce tocca la tabella e non
+> pensa all'indice. **Dal 4/8 non è più a mano**: quattro controlli nuovi in
+> `check-roadmap-consistency.mjs` pretendono che le posizioni contengano
+> esattamente le voci aperte, senza salti di numerazione e senza voci chiuse.
+> Il conteggio scritto in questa riga è controllato anch'esso.
 
 #### ⚠️ Prima di leggere l'ordine: che cosa c'è in corso (verificato il 3/8)
 
 Marco: «verifica che non ci siano altri lavori in corso». Ce n'erano, e non
 tutti erano visibili da qui.
 
-| Dove | Che cosa | Stato reale |
+| Dove | Che cosa | Stato reale (**rimisurato il 4/8**) |
 |---|---|---|
-| `main` | **11 commit** dell'altra sessione fino a `51c7568` | ✅ CI verde. Hanno chiuso editoriale+RTL+CJK (9 home, non più 4), la frase del PSD, e due release sul salvataggio concorrente |
-| Rami `agent/*` | **quattro**, tutti con un commit solo e nessuno mai unito | ⚠️ `fix-styled-line-color` e `stabilize-beta-security` sono di **20 luglio** e stanno **426 e 427 commit indietro**: non si uniscono più, si rifanno. `immaginia-operating-system` e `pomerania-shampoo-template` sono del 31/7, 70-74 indietro |
-| Pull request | **#7** (un documento da 462 righe) e **#8** (un template Pomerania) | ⚠️ Entrambe **bozze ferme dal 31 luglio** |
-| Issue aperte | **#3** MCP remoto · **#4** Template Factory · **#5** sorveglianza giornaliera di CI e roadmap · **#6** otto template pilota · **#9** Creators | ⚠️ Nessuna citata in ROADMAP.md. La **#5** dice che qualcuno dovrebbe guardare la CI ogni giorno: se fosse stata viva, `main` non sarebbe rimasto rosso dodici ore |
-| `origin/staging` | 1 commit avanti, **43 indietro** | ⚠️ **Correzione del 3/8: dicevo «non è collegato a niente» ed era falso.** L'anteprima Vercel del ramo **esiste e si costruisce** — `immaginia-git-staging-marcodeliabots-projects.vercel.app` risponde **200**. Il commit `14856fa` del 2/8 è stato fatto proprio per darle uno SHA suo. Quello che è vero è un'altra cosa, e più utile: **il gemello è fermo al 2 agosto**, quarantatré commit dietro la produzione. Nessuno spinge `main` su `staging`, e non c'è automatismo che lo faccia |
+| `main` | Le consegne di ieri fino a `614f002` | ✅ **CI verde, misurata**: `gh run list` dà `success` sull'ultimo commit, e la produzione serve proprio quella revisione (`/api/health` → `revision: 614f002`). Chiuse editoriale+RTL+CJK, la frase del PSD, il salvataggio concorrente, il listino e **Google Analytics** |
+| Clone locale | ⚠️ **Lavoro non committato di un'altra sessione**: `src/features/subscriptions/piani.ts` + `tests/piani.test.ts` (16 prove) e tre file modificati (`db/schema.ts`, `abbonamento.ts`, `admin-migrations.ts`) | ⚠️ Sono i **tre livelli di abbonamento** (gratis/pro/ultra come asse separato dallo stato del pagamento) — la richiesta di Marco «la struttura sia fatta totalmente». Fermi dal 3/8 alle 16:56. **Così com'è renderebbe `main` rosso**: `STRIPE_PRICE_ID_ULTRA` è letta dal codice e non dichiarata in `.env.example`, e `test:env` la ferma. Non l'ho toccato: è di un'altra sessione |
+| Rami `agent/*` | **quattro**, tutti con un commit solo e nessuno mai unito | ⚠️ `fix-styled-line-color` (7 file, 224 righe) e `stabilize-beta-security` (21 file, 2.451 righe) sono del **20 luglio** e stanno **444 e 445 commit indietro**: non si uniscono più, si rifanno. `immaginia-operating-system` (un solo documento, 462 righe) e `pomerania-shampoo-template` (un template + 117 righe) sono del 31/7, **88-92 indietro** |
+| Pull request | **#7** (il documento) e **#8** (il template Pomerania) | ⚠️ Entrambe **bozze ferme dal 31 luglio**. La #8 è la più recuperabile: tocca solo file di template, e sarebbe l'**undicesimo** modello — vedi la voce 33 |
+| Issue aperte | **#3** MCP remoto · **#4** Template Factory · **#5** sorveglianza giornaliera · **#6** otto template pilota · **#9** Creators | ⚠️ Nessuna citata in ROADMAP.md. **La #3 è già stata consegnata e nessuno l'ha chiusa**: chiede MCP remoto con OAuth e scopes `projects:read`/`projects:write`, e le release 97-98 hanno consegnato esattamente quello — verificato nel codice (`.well-known/oauth-authorization-server`, gli scopes in `mcp.ts`). La **#4** e la **#5** sono invece aperte davvero: `immaginia_create_template` non esiste, e l'unico workflow è `quality.yml`. Se la #5 fosse stata viva, `main` non sarebbe rimasto rosso dodici ore **e i 2.000 minuti non sarebbero finiti senza che nessuno lo nominasse** |
+| `origin/staging` | 1 commit avanti, **56 indietro** *(erano 43 ieri)* | ⚠️ L'anteprima Vercel **esiste e risponde 200**; il codice del gemello è consegnato dal 2/8. Quello che resta vero è che **il gemello è fermo al 2 agosto** e il divario cresce da solo: +13 commit in un giorno. Nessuno spinge `main` su `staging`, e non c'è automatismo che lo faccia |
 
 ⛔ **Rami, PR e issue non li chiudo io**: sono sul profilo di Marco e chiuderli è
 un gesto pubblico. Decidere che farne è nella lista «serve Marco».
@@ -209,7 +232,8 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché qui |
 |---|---|---|
-| **1** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu. **È l'unica rimasta in questo scaglione** |
+| **1** | 🔴 **33** — «e ne nascono ogni giorno», e non ne nasce nessuno *(trovata il 4/8)* | **La più piccola di tutta la coda, e la prima.** Tre righe di `/immaginia-vs-canva` dicono «Decine, e ne **nascono ogni giorno**» e «ne **aggiungiamo ogni giorno**». I modelli incorporati sono **10**, e l'ultimo è entrato il **17 luglio**: sono diciotto giorni che non ne nasce nessuno. È falsa oggi, si verifica in un clic, e sta sulla pagina il cui unico argomento è l'onestà — la stessa dove la release 103 ha corretto «Centinaia» in «Decine» scrivendo che un numero gonfiato «porta giù anche le righe vere». Quella correzione ha sistemato la **quantità** e ha lasciato in piedi il **ritmo**, che è la metà falsificabile. Si chiude in due minuti riscrivendo la coda della frase — oppure facendo davvero nascere un modello: la PR **#8** ne ha uno pronto |
+| **2** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Verificata di nuovo il 4/8, ed è ancora esatta: **(a)** il Pro vende «esportazione senza filigrana» e sugli export gratuiti **non c'è nessuna filigrana** — l'unica nel codice è `watermark-panel.tsx`, cioè lo **strumento** per metterne una tu, non una punizione da togliere; **(b)** promette «senza limite giornaliero» e il tetto giornaliero **non esiste**: `IMAGE_LIMITS` dichiara 8 al minuto e basta. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu |
 | ✅ | ~~**29a** — la frase del PSD «modificabile»~~ | **Chiusa dall'altra sessione il 3/8** (`b4991ff`): il menu prometteva testi modificabili e non lo sono |
 | ✅ | ~~**25a** — le sezioni `gratis` e `how` in italiano sulle home straniere~~ | **Chiusa dalla release 100**: le home inglese, portoghese e russa hanno contenuti editoriali propri. E i locale sono passati da 4 a **9** (arabo con RTL, cinese semplificato e tradizionale, giapponese, coreano) |
 
@@ -217,32 +241,42 @@ blocco»), con la **release 103**.
 
 | | Voce | Perché qui |
 |---|---|---|
-| **2** | 🔴 **31** — Google Analytics *(chiesto con urgenza il 3/8)* | Lo strumento lo vuole Marco; **la forma in cui entra è mia**. Non nel `<head>`: dietro il consenso che esiste già, con la CSP aperta a `googletagmanager.com`, l'ID in una variabile d'ambiente solo di produzione, la privacy aggiornata e una prova che senza consenso la richiesta **non parte** |
 | **3** | **24** — copertina dell'articolo del blog | La vuoi per pubblicare, e il blog è il motore SEO che alimenta la sitemap. Attenzione alla trappola già scritta: `sanificaArticolo` ricostruisce il literal campo per campo |
+| ✅ | ~~**31** — Google Analytics~~ | **Chiusa il 3/8 sera** (`c50bc87`, più il `614f002` che ha corretto un tag che si caricava senza misurare). Dietro il consenso, solo sul dominio vero, CSP aperta a `googletagmanager.com`, privacy riscritta — **e non serve che tu faccia niente**: l'identificativo è nel sorgente, non è una variabile da impostare su Vercel. ⚠️ Questa riga ieri diceva 🔴 **aperta**, ed è il difetto che ha fatto riscrivere l'ordine |
 | ✅ | ~~**23** — Analytics sotto l'avatar~~ | **Chiusa il 3/8.** Uscita da `sidebar-routes.tsx`, entrata in `user-button.tsx`. È un **link vero** (`asChild` + `<Link>`) e non una voce che naviga con `window.location.href`: si apre in una scheda nuova, il tasto centrale funziona, e un lettore di schermo la annuncia come collegamento. Compare anche nella testata dell'editor, ed è una **scelta** — lì il menu mostra già profilo, attività e abbonamento, cioè le cose tue |
 | ✅ | ~~**28** — come si aggiunge un elemento~~ | **Chiusa il 3/8.** `docs/COME-AGGIUNGERE-ELEMENTI.md`, e con essa il **controllo di parità** fra i due cataloghi di icone — quello del pannello e quello dell'MCP — che nessuno teneva allineati. Oggi combaciano (48 e 48); da oggi non possono divergere in silenzio |
 
-#### 3 · I lavori grossi, in ordine di ritorno
+#### 3 · I debiti che rendono più caro tutto il resto
+
+> Non sono funzioni: sono **pedaggi**. Ogni lavoro che passa di lì paga finché
+> restano aperti, e il conto non compare da nessuna parte perché si paga a rate.
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **5** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **6** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
-| **7** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI |
-| **8** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **9** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
-| **10** | **9** — SDK plugin e workflow n8n | n8n è vivo e nostro; nel repository è ancora **solo una parola** |
-| **11** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **12** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
-| **13** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **4** | 🔴 **32** — spezzare `src/lib/i18n/en.ts` | **È il tappo, e il 4/8 l'ho rimisurato: restano 91 byte.** Il budget del JavaScript iniziale dell'editor sta a 428.709 su 428.800; il peso totale a 1.693.844 su 1.694.000, cioè **156 byte**. Il tetto è già stato alzato **tre volte in tre giorni** e il commento del budget lo vietava per iscritto: «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». Con questi margini la **quarta** volta non è un rischio, è la prossima consegna che tocca l'editor — a qualunque cosa lavori. Il confine: i tipi sono legati al file intero e ogni chiave deve esistere in tutti e 32 i dizionari, quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non è «compila»: è che il numero del budget **scenda**, e che il tetto scenda con lui |
+| **5** | 🔴 **34** — il changelog non aggancia le funzioni senza numero di release *(trovata il 4/8)* | ⚠️ **La voce 0d è stata dichiarata chiusa ieri, e il difetto è tornato lo stesso giorno.** Il changelog pubblico si ferma alla release 103 e **non nomina né Google Analytics né «Analytics sotto l'avatar»**, uscite dopo. Non è una dimenticanza: è **strutturale**, e la causa è precisa. Dal 2/8 le consegne si fanno spesso **senza numero di release** — scelta giusta, perché con due sessioni sullo stesso clone prendere un numero lega nove superfici a una versione. Ma il controllo che sorveglia il changelog verifica **una cosa sola**: che arrivi alla versione corrente della roadmap. Una funzione senza release non cambia la versione, quindi è **invisibile per costruzione** — il gate resta verde mentre il changelog perde pezzi. La 0d ha rimediato all'istanza (rimettendo dentro barcode e transizioni), non alla causa. Si chiude dando alle consegne senza numero un posto dove essere annunciate, e un controllo che se ne accorga |
+
+#### 4 · I lavori grossi, in ordine di ritorno
+
+| | Voce | Perché in questa posizione |
+|---|---|---|
+| **6** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **7** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
+| **8** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI. ⚠️ E tocca la voce 33: oggi i modelli sono dieci |
+| **9** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
+| **10** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **11** | **9** — SDK plugin e workflow n8n | n8n è vivo e nostro; nel repository è ancora **solo una parola** |
+| **12** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **13** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **14** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
 | ✅ | ~~**7** — editoriale completo, RTL e CJK~~ | **Chiusa dall'altra sessione il 3/8** (`a95965f`, `228eafd`): nove home, arabo da destra a sinistra al primo caricamento, descrizioni CJK complete |
 
-#### 4 · Le costruisco spente — l'interruttore è tuo
+#### 5 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Che cosa aspetta da te |
 |---|---|---|
-| **14** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro |
-| **15** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **15** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro. ⚠️ **E c'è del lavoro già scritto che aspetta**: i tre livelli di abbonamento sono fermi non committati sul clone — vedi la tabella dei lavori in corso |
+| **16** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
 
 ---
 
@@ -266,7 +300,9 @@ blocco»), con la **release 103**.
 | 29 | **PSD: i testi restano testo**, e **DXF invece di DWG** — *verifica chiesta da Marco il 2/8* | **Il PSD funziona già, e bene**: livelli separati, nome col percorso del gruppo, ordine, visibilità, opacità cumulata gruppo×livello, fusioni mappate, tutto **nel browser** senza upload, con un solo Undo per l'intero import e una prova e2e che **scrive un PSD vero** con ag-psd e lo rilegge. Quindi la voce non è «importare i PSD»: è **cosa si perde**. ⚠️ **Le scritte diventano immagini**: `psd-import.ts` non legge mai il testo del livello e non crea nessun `Textbox` — zero occorrenze, verificato. Si spostano e si scalano, non si riscrivono. E la stringa che l'utente legge oggi («ogni livello diventa un oggetto separato e **modificabile**») è ottimistica: vale come oggetto, non come testo — **quella frase va corretta subito**, indipendentemente dal resto. Si perdono anche maschere, effetti e smart object, questi ultimi scartati di proposito. **DWG e DXF non esistono**: zero righe nel codice, zero dipendenze — la parola «CAD» che si trova in giro è soltanto il verso di trascinamento del rettangolo di selezione (rel. 74), niente a che vedere. Il confine: **il DWG è fuori portata per licenza, non per tempo.** È un binario proprietario e l'unico lettore libero maturo è GPL-3, che la regola 7 vieta anche in WASM; le alternative sono un SDK commerciale o una conversione in cloud, che contraddice il «il file resta nel browser» scritto nell'editor. La strada onesta è il **DXF**, che ha parser MIT e può passare da SVG riusando `importSvgAsLayers`, dicendo all'utente di esportare in DXF da AutoCAD. Un import DXF «leggibile» è medio; uno **fedele** (blocchi, quote, tratteggi, spline, unità) è un progetto a sé, e prometterlo intero sarebbe una bugia. |
 
 | 30 | **Il listino promette due cose che il codice non fa** — *trovate il 2/8 riscrivendo «Immaginia o Canva?»* | Due righe di `src/features/prezzi/prezzi.ts`, entrambe nella scheda Pro di `/prezzi`. **(a)** «Esportazione senza filigrana, in PNG, JPG, PDF, SVG e video»: nel menu Scarica **non c'è nessun paywall** — PDF, PDF da stampa, PPTX e WebP sono già liberi per tutti, quindi il Pro vende come suo qualcosa che è gratis. **(b)** «Generazione di immagini con l'AI, senza limite giornaliero»: **il tetto giornaliero non esiste**, l'unico limite vero è *8 al minuto* (`IMAGE_LIMITS`) — si promette di togliere un vincolo mai costruito. Nessuna delle due fa danno **oggi**, perché senza le chiavi Stripe nessuno può pagare: è proprio per questo che è una voce di coda e non un incendio. ⛔ **La decisione è di Marco**: sono scelte di prodotto (cosa entra nel Pro), non difetti da correggere a testa bassa. Il confine: si chiude **costruendo** il limite e il paywall, oppure **riscrivendo** le due righe — mai lasciandole com'è dopo aver acceso i pagamenti, perché da quel momento diventano pubblicità ingannevole. Chi ci mette mano guardi anche `/immaginia-vs-canva`, che dichiara «Fino a 8 al minuto» e legge le stesse costanti. |
-| 32 | **🔴 Spezzare `src/lib/i18n/en.ts`** — *aperta il 3/8, e ha gia' bloccato una consegna* | Il dizionario pesa **98 KB nel pacchetto iniziale dell'editor**, e la gran parte sono stringhe di superfici che l'editor non mostra mai. Non e' un'ottimizzazione: e' **il tappo**. Il 3/8 la misurazione del sito — 765 byte, misurati su undici build — non entrava, e per farlo entrare il tetto e' stato alzato per la **terza** volta in tre giorni. Il commento del budget lo scrive da se': «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». **Il confine**: `TranslationKey = keyof typeof en` lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o `tsc` si rompe — quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non e' «compila»: e' che il numero del budget **scenda**, e che il tetto scenda con lui.
+| 32 | **🔴 Spezzare `src/lib/i18n/en.ts`** — *aperta il 3/8, e ha gia' bloccato una consegna* | Il dizionario pesa **98 KB nel pacchetto iniziale dell'editor**, e la gran parte sono stringhe di superfici che l'editor non mostra mai. Non e' un'ottimizzazione: e' **il tappo**. Il 3/8 la misurazione del sito — 765 byte, misurati su undici build — non entrava, e per farlo entrare il tetto e' stato alzato per la **terza** volta in tre giorni. Il commento del budget lo scrive da se': «un terzo scatto senza aver fatto quel lavoro sarebbe esattamente il permesso a continuare». **Il confine**: `TranslationKey = keyof typeof en` lega i tipi al file intero, e ogni chiave deve esistere in tutti e 32 i dizionari o `tsc` si rompe — quindi non si tolgono chiavi, si **divide il caricamento** per superficie. La prova non e' «compila»: e' che il numero del budget **scenda**, e che il tetto scenda con lui. ⚠️ **Rimisurato il 4/8**: il margine è di **91 byte** sul JavaScript iniziale (428.709 su 428.800) e **156** sul peso totale (1.693.844 su 1.694.000). Non è più «prima o poi»: è la prossima consegna che tocca l'editor.
+| 33 | **«E ne nascono ogni giorno», e non ne nasce nessuno** — *trovata il 4/8 rileggendo le pagine pubbliche* | Tre righe di `src/app/(marketing)/immaginia-vs-canva/page.tsx` (179, 314, 382) dicono «Decine, e ne **nascono ogni giorno**» e «Decine, e ne **aggiungiamo ogni giorno**». **Misura**: `BUILTIN_TEMPLATES` ne contiene **10**, e l'ultimo commit che ha toccato quel file è del **17 luglio** — diciotto giorni senza che ne nasca uno. La riga ammette lealmente la sconfitta contro Canva («esito: loro»), e proprio per questo la coda della frase fa danno: chi legge una pagina che sta dichiarando una sconfitta si fida del resto. ⚠️ **È la stessa famiglia della correzione della release 103**, che su questa identica riga ha cambiato «Centinaia» in «Decine» scrivendo che «un numero gonfiato si verifica in un clic e porta giù anche le righe vere»: ha corretto la **quantità** e ha lasciato il **ritmo**. Due strade, e sono alternative: **(a)** riscrivere la coda delle tre frasi — due minuti; **(b)** far nascere davvero un modello, e la PR **#8** ne ha uno pronto e mai unito. Il confine: «decine» con dieci modelli è già tirato, quindi la strada (b) da sola non basta se non se ne aggiungono parecchi.
+| 34 | **Il changelog non aggancia le consegne senza numero di release** — *trovata il 4/8* | Il changelog pubblico si ferma alla **103** e non nomina né **Google Analytics** né **«Analytics sotto l'avatar»**, uscite dopo. ⚠️ **Non è una dimenticanza, è la forma del controllo**: `check-roadmap-consistency.mjs` verifica che il changelog `includes(version)`, cioè che arrivi alla versione corrente della roadmap — e una consegna senza numero di release **non cambia la versione**, quindi non c'è niente da cui il gate possa accorgersi. La prassi «senza numero» è nata il 2/8 per una buona ragione (con due sessioni sullo stesso clone un numero lega nove superfici e fa collidere), ma ha lasciato quelle consegne **senza un posto dove essere annunciate**. La voce 0d ha rimesso a mano le due funzioni che mancavano; la causa è rimasta, e il difetto è ricomparso lo stesso giorno. Il confine: **non** si risolve rinunciando alle consegne senza numero — si risolve dando loro una riga nel changelog e un controllo che pretenda che ogni consegna visibile all'utente ne abbia una. ⚠️ E riguarda solo ciò che l'utente **vede**: GA in sé è invisibile, ma la voce nuova sotto l'avatar e la privacy riscritta no.
 
 *(Le voci 5, 13, 14 e 16 sono state **chiuse il 2/8**, dopo l'audit: i
 diagrammi dal testo e le tre voci hero — zone sicure e punto focale, anteprima
@@ -317,11 +353,11 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **1g · diff pixel col mockup** | Il PNG del mockup **su disco**. Esiste come immagine in conversazione, non come file |
 | **2f · musica con l'AI** | Le repository che Marco aveva indicato |
 | **2j · il «+» da telefono nell'editor vero** | Sapere **cosa deve succedere** quando lo si preme |
-| **Sito di prova gemello** — *riverificata il 3/8, e la voce era sbagliata* | ⚠️ **Non era «da fare»: era già in piedi, e me l'ha fatto notare Marco.** Verificato interrogando Vercel: l'anteprima del ramo `staging` **esiste e risponde 200**, e il commit `14856fa` (2/8) è stato scritto per darle uno SHA proprio. Anche il **codice** del gemello è consegnato dal 2/8: cartello «sito di prova» (`components/cartello-prova.tsx`, e una prova che verifica che **non** compaia in produzione), riconoscimento dell'ambiente da `VERCEL_ENV`, e `/api/health` che dichiara `ambiente` più un'**impronta** del database — otto caratteri di SHA-256 del solo host, fatti per rispondere a «è lo stesso database della produzione?» confrontando invece di leggere. **Che cosa resta, per davvero, in tre righe:** **(a)** il gemello è **fermo al 2 agosto**, 43 commit dietro — un gemello che non si aggiorna è una fotografia, e nessuno spinge `main` su `staging`; **(b)** l'anteprima è protetta da **Vercel Authentication**, quindi da fuori non si legge `/api/health`: il confronto delle due impronte — cioè l'unica prova che il database sia separato — **oggi lo può fare solo Marco**, aprendo `…vercel.app/api/health` dal browser dov'è collegato e confrontando l'impronta con quella di `www.immaginia.com/api/health` (produzione: `f00e0e51`). Se coincidono, l'anteprima sta scrivendo sui dati veri; **(c)** se sono diverse, la voce è chiusa e va tolta da qui |
+| **Sito di prova gemello** — *riverificata il 3/8, e la voce era sbagliata* | ⚠️ **Non era «da fare»: era già in piedi, e me l'ha fatto notare Marco.** Verificato interrogando Vercel: l'anteprima del ramo `staging` **esiste e risponde 200**, e il commit `14856fa` (2/8) è stato scritto per darle uno SHA proprio. Anche il **codice** del gemello è consegnato dal 2/8: cartello «sito di prova» (`components/cartello-prova.tsx`, e una prova che verifica che **non** compaia in produzione), riconoscimento dell'ambiente da `VERCEL_ENV`, e `/api/health` che dichiara `ambiente` più un'**impronta** del database — otto caratteri di SHA-256 del solo host, fatti per rispondere a «è lo stesso database della produzione?» confrontando invece di leggere. **Che cosa resta, per davvero, in tre righe:** **(a)** il gemello è **fermo al 2 agosto**, e il divario **cresce da solo**: erano 43 commit il 3/8, sono **56 il 4/8** — tredici in un giorno. Un gemello che non si aggiorna è una fotografia, e nessuno spinge `main` su `staging`; **(b)** l'anteprima è protetta da **Vercel Authentication**, quindi da fuori non si legge `/api/health`: il confronto delle due impronte — cioè l'unica prova che il database sia separato — **oggi lo può fare solo Marco**, aprendo `…vercel.app/api/health` dal browser dov'è collegato e confrontando l'impronta con quella di `www.immaginia.com/api/health` (produzione: `f00e0e51`). Se coincidono, l'anteprima sta scrivendo sui dati veri; **(c)** se sono diverse, la voce è chiusa e va tolta da qui |
 | **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
-| 🔴🔴 **I minuti di GitHub Actions sono finiti, e da adesso si pagano** — *3/8* | ⛔ **Urgente, e nessuna delle vie d'uscita è mia.** 2.028 minuti su 2.000 in tre giorni: il repository è **privato**, quindi i minuti si fatturano, e una corsa ne costa 31. Ho portato il costo a ~22 facendo il build una volta sola (−30%), ma **al nostro ritmo — venti push al giorno — i 2.000 minuti bastano per tre**. Il divario è di un ordine di grandezza e non si chiude riscrivendo il workflow. Le quattro strade, con il loro prezzo vero: **(a) repository pubblico** → i minuti diventano **gratis e illimitati**, subito e per sempre; il codice diventa visibile, i segreti non sono nel repo (stanno su Vercel) e la licenza è già Apache/MIT — è la via più veloce e la più impegnativa da decidere; **(b) un runner self-hosted sulla macchina Linux di casa**, quella che fa già girare `n8n.primisugoogle.com`: costa **zero minuti**, resta tutto privato, ed è nello spirito della regola 7 «solo strumenti gratuiti» — richiede di tenere accesa quella macchina e di installarci un servizio; **(c) comprare minuti**: a questo ritmo servono ~11.000 minuti al mese oltre gli inclusi, cioè **dell'ordine di 80-90 $ al mese**; **(d) budget a 0 $**: ferma la spesa **e spegne la CI** — non è una soluzione, è un freno d'emergenza. ⚠️ **Finché non decidi, ogni push è a pagamento.** La mia raccomandazione: **(b)**, e (a) solo se ti sta bene che il codice sia pubblico |
-| 🔴 **Quattro rami, due pull request e cinque issue lasciati aperti** — *trovati il 3/8 cercando i lavori in corso* | ⛔ **Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino.** I rami `agent/fix-styled-line-color` e `agent/stabilize-beta-security` sono del **20 luglio** e stanno **426 e 427 commit indietro**: non si uniscono più, l'unica strada onesta è rifare il lavoro se serve ancora — il secondo tocca 21 file e 2.451 righe, quindi vale la pena guardarlo prima di buttarlo. Le PR **#7** (un documento da 462 righe) e **#8** (un template Pomerania) sono bozze ferme dal **31 luglio**, 70-74 commit indietro. Le issue **#3** (MCP remoto), **#4** (Template Factory), **#5** (sorveglianza giornaliera di CI e roadmap), **#6** (otto template pilota) e **#9** (Creators) **non sono citate da nessuna parte in ROADMAP.md**: sono una seconda coda, invisibile a chi legge questo file. ⚠️ Se la **#5** fosse stata viva, `main` non sarebbe rimasto rosso dodici ore. Marco decide, per ognuna: **tenere, rifare o chiudere** |
-| 🔴 **Il programma «Immaginia Creators»** — *comparso il 2/8 sera, mai deciso* | ⛔ **Una decisione di spesa, non un lavoro.** Tre commit (`56bb1e1`, `34e4648`, `bf5746f`) hanno portato `docs/IMMAGINIA-CREATORS.md` (920 righe) e una **sezione live su `/roadmap`** che promette «brief pagati» e «compensi reali, non royalty virtuali». Il documento quantifica: 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — **totale indicativo 14.000–18.000 €**, escluso lo sviluppo. Zero righe in ROADMAP.md, CONTINUA.md, STATO.html, `changelog.ts`, LANCIO.md e nella coda canonica; nessuna prova in browser, benché il componente porti un `data-testid`. È anche ciò che ha tenuto `main` rosso. **Il confine**: oggi l'incasso è **zero** (Stripe non è configurato, la beta è aperta, tutti hanno il Pro gratis), quindi sarebbero 14–18k in uscita contro 0 in entrata. Il documento si difende dicendo «ipotesi di pianificazione, non offerte contrattuali» — ma la **pagina pubblica è più forte del documento**, e «si pagano compensi reali» letta da un creator è un'offerta. Marco decide **tre cose distinte**: se il programma s'ha da fare, se la sezione resta online nel frattempo, e con che budget |
+| 🔴🔴 **I minuti di GitHub Actions sono finiti, e da adesso si pagano** — *3/8 · **rimisurato il 4/8**, e il quadro è peggiore di come era scritto* | ⚠️ **I numeri veri, presi il 4/8 dai job di GitHub e non stimati.** Il 3 agosto ha avuto **29 corse**, non 23: il giorno in cui il problema è stato scoperto è anche il **picco assoluto** del progetto. Il costo per corsa misurato sulle ultime tre corse di codice è **25, 26 e 28 minuti** (somma dei cinque job, che si sommano e non si sovrappongono) — quindi il 3 agosto da solo vale **circa 725 minuti**, più di un terzo del piano mensile in ventiquattro ore. ⚠️ **E lo skip delle corse su documentazione, consegnato ieri sera, non è mai stato esercitato**: in tutte le corse successive al commit che l'ha introdotto i job saltati sono **zero**, perché ogni commit dopo di lui toccava codice, e i commit di sola documentazione avevano `[skip ci]`, che salta la corsa intera. I «112 minuti risparmiati» sono una stima retroattiva su commit passati, non una misura su una corsa vera: la prima prova sarà l'aggiornamento delle roadmap del 4/8, che tocca solo testo e **non** porta `[skip ci]` — perché `roadmap-consistency` legge proprio quei file e deve girare. ⛔ **Detto questo, nessuna delle vie d'uscita è mia.** 2.028 minuti su 2.000 in tre giorni: il repository è **privato**, quindi i minuti si fatturano, e una corsa ne costa 31. Ho portato il costo a ~22 facendo il build una volta sola (−30%), ma **al nostro ritmo — venti push al giorno — i 2.000 minuti bastano per tre**. Il divario è di un ordine di grandezza e non si chiude riscrivendo il workflow. Le quattro strade, con il loro prezzo vero: **(a) repository pubblico** → i minuti diventano **gratis e illimitati**, subito e per sempre; il codice diventa visibile, i segreti non sono nel repo (stanno su Vercel) e la licenza è già Apache/MIT — è la via più veloce e la più impegnativa da decidere; **(b) un runner self-hosted sulla macchina Linux di casa**, quella che fa già girare `n8n.primisugoogle.com`: costa **zero minuti**, resta tutto privato, ed è nello spirito della regola 7 «solo strumenti gratuiti» — richiede di tenere accesa quella macchina e di installarci un servizio; **(c) comprare minuti**: a questo ritmo servono ~11.000 minuti al mese oltre gli inclusi, cioè **dell'ordine di 80-90 $ al mese**; **(d) budget a 0 $**: ferma la spesa **e spegne la CI** — non è una soluzione, è un freno d'emergenza. ⚠️ **Finché non decidi, ogni push è a pagamento.** La mia raccomandazione: **(b)**, e (a) solo se ti sta bene che il codice sia pubblico |
+| 🔴 **Quattro rami, due pull request e cinque issue lasciati aperti** — *trovati il 3/8 · **guardati uno per uno il 4/8**, così la decisione non parte da zero* | ⛔ **Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino.** Il 4/8 li ho aperti tutti e misurati, perché «decidi tu» senza dati è un compito, non una domanda. **La più importante: la issue #3 è già stata consegnata e nessuno l'ha chiusa.** Chiede MCP remoto, autorizzazione OAuth e gli scopes `projects:read`/`projects:write`: le release **97 e 98** hanno consegnato esattamente quello, e il codice lo conferma — `.well-known/oauth-authorization-server`, `.well-known/oauth-protected-resource` e i due scopes in `mcp.ts`. **Si chiude, non si decide.** Le altre quattro sono aperte davvero: la **#4** (Template Factory) chiede `immaginia_create_template` e gli stati bozza→pubblicato, che **non esistono**; la **#5** (sorveglianza giornaliera) non ha nessun automatismo dietro — l'unico workflow è `quality.yml`, ed è la issue che avrebbe evitato **due** danni in un giorno solo (il ramo rosso online per dodici ore e i 2.000 minuti finiti in silenzio); la **#6** (otto template pilota) tocca la voce 33, perché i modelli sono dieci e fermi al 17 luglio; la **#9** (Creators) è la decisione di spesa qui sopra. **I rami**: `fix-styled-line-color` (7 file, 224 righe) e `stabilize-beta-security` (21 file, 2.451 righe) sono del **20 luglio** e stanno **444 e 445 commit indietro** — non si uniscono più; il secondo è di sicurezza, ed è quasi certamente superato dalle correzioni del 29/7 e del 3/8, ma prima di buttarlo vale un'occhiata. Le PR **#7** (un solo documento, 462 righe, nessun codice: unirla non rischia niente, decidere se il documento vale sì) e **#8** (un template + 117 righe, **88 commit indietro ma tocca solo file di template**: è la più recuperabile, e sarebbe l'undicesimo modello). Marco decide, per ognuna: **tenere, rifare o chiudere** — tranne la #3, che si chiude e basta |
+| 🔶 **Il programma «Immaginia Creators»** — *comparso il 2/8 sera · **l'urgenza è rientrata il 3/8**, la decisione no* | ⛔ **Una decisione di spesa, non un lavoro.** ⚠️ **Questa voce è stata riscritta il 4/8 perché descriveva un pericolo già disinnescato** — e lo era dallo **stesso commit** (`b89cc68`) che ha scritto l'ordine di priorità: mano destra e mano sinistra, nello stesso gesto. **Che cosa è cambiato**: la sezione live su `/roadmap` prometteva «brief pagati» e «compensi reali, non royalty virtuali»; oggi si intitola «prima la reputazione», porta il cartello «una direzione, non un programma aperto» e dice a chiare lettere «**nessun compenso oggi, e questa pagina non ne promette nessuno**». **Verificato il 4/8 sulla pagina vera**, non nel sorgente: `curl` su `www.immaginia.com/roadmap`. Quindi la domanda «la sezione resta online nel frattempo?» **non è più urgente**: quello che è online adesso non è un'offerta. **Che cosa resta, e resta intero**: `docs/IMMAGINIA-CREATORS.md` quantifica 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — **14.000–18.000 €** indicativi, escluso lo sviluppo, contro un incasso che oggi è **zero** (Stripe non configurato, beta aperta, Pro gratis per tutti). Per riferimento, il pareggio dichiarato in questo file è a **38 abbonati annuali**. Marco decide **due** cose, non più tre: se il programma s'ha da fare, e con che budget |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 ---
@@ -438,6 +474,82 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 4 AGOSTO — audit integrale: l'ordine scritto ieri mentiva in quattro punti
+
+Marco: «rileggi attentamente tutto, fai un'analisi approfondita; poi verifica
+che tutto funzioni; poi ordina tutto e aggiorna tutte le roadmap». Nessuna
+funzione nuova: **la versione non cambia**, come per l'audit del 2 agosto.
+
+### Che cosa è stato verificato, e su che cosa
+
+⚠️ **Ogni verde qui sotto è un'affermazione su QUESTA macchina**, non su un
+commit: sono girate sul clone locale, che in questo momento contiene anche del
+lavoro non committato di un'altra sessione.
+
+| | Esito |
+|---|---|
+| `npx tsc --noEmit` | ✅ **pulito**, uscita 0, zero righe di output |
+| I 21 gate di `npm run check` | ✅ **20 verdi**. Il ventunesimo, `test:env`, è **rosso** — ma non per colpa di `main`: `STRIPE_PRICE_ID_ULTRA` è letta da `src/features/subscriptions/piani.ts`, che **non è committato** (è il lavoro sui tre livelli di abbonamento fermo sul clone), e non è dichiarata in `.env.example`. Poiché `check` incatena i gate con `&&`, quel rosso ne aveva fermati **dodici** che non erano mai girati: li ho lanciati uno per uno, e sono tutti verdi |
+| `npm run staging` | ✅ **tutte e 14 le suite del browser verdi**, `ESITO_STAGING=0` letto dal log — non l'esito dell'involucro |
+| Produzione | ✅ **sana**: `/api/health` risponde `ok`, serve la revisione `614f002` (cioè l'ultimo commit di `main`: il deploy è allineato), database a 99 ms, impronta `f00e0e51` — **la stessa che `LANCIO.md` chiede a Marco di confrontare**, quindi quell'istruzione è ancora valida |
+| CI su `main` | ✅ verde sull'ultimo commit, letta da `gh run list` |
+
+### Le sei cose trovate
+
+**1 · L'ordine di priorità, nato ieri, mentiva in quattro punti.** Dava per
+aperta la voce **31** (Google Analytics), consegnata ieri sera; non conteneva
+affatto la voce **32**, benché la sezione di GA scriva che sta «in cima allo
+scaglione 3» e benché sia nella coda canonica; saltava la posizione **4**; e
+diceva «diciassette voci aperte» quando erano quattordici. ⚠️ **La causa è la
+stessa della voce 0a, un anello più in là**: l'ordine era la **quarta** coda, e
+l'unica non sorvegliata — nata lo stesso giorno in cui si chiudeva il buco sulle
+altre tre, e dentro lo stesso commit. Un elenco scritto a mano sopra tre elenchi
+controllati deriva **più in fretta** di quelli che sorveglia, perché chi chiude
+una voce tocca la tabella e non pensa all'indice. Chiuso con quattro controlli
+nuovi, non con una correzione a mano.
+
+**2 · Il changelog pubblico non aggancia le consegne senza numero di release.**
+Si ferma alla 103 e non nomina né Google Analytics né «Analytics sotto
+l'avatar». È la **voce 0d, dichiarata chiusa ieri e tornata lo stesso giorno**:
+la 0d aveva rimesso a mano le due funzioni che mancavano, ma la causa è che il
+gate verifica soltanto `changelog.includes(version)` — e una consegna senza
+numero **non cambia la versione**, quindi è invisibile per costruzione. Aperta
+come **voce 34**.
+
+**3 · Tre righe di `/immaginia-vs-canva` promettono un ritmo che non c'è.**
+«Decine, e ne nascono ogni giorno»: i modelli sono **10** e l'ultimo è del **17
+luglio**. Aperta come **voce 33**, ed è la prima di tutta la coda perché è la più
+piccola e la più visibile.
+
+**4 · La voce «Creators» descriveva un pericolo già disinnescato.** Diceva che
+la sezione live promette «compensi reali»; la sezione è stata riscritta il 3/8 —
+dallo stesso commit che ha scritto l'ordine — e oggi dice «nessun compenso
+oggi». Verificato sulla pagina vera con `curl`, non nel sorgente. La decisione di
+spesa resta; l'urgenza no.
+
+**5 · La issue #3 è già stata consegnata, e nessuno l'ha chiusa.** Chiede MCP
+remoto con OAuth e i due scopes: le release 97-98 hanno consegnato esattamente
+quello. Non è una decisione, è una chiusura.
+
+**6 · `LANCIO.md` prometteva di contenere tutte le azioni di Marco, e ne ometteva
+tre.** Dice «se una cosa non è in questa pagina, è già fatta o la faccio io. Non
+serve leggere altro» — e non nominava i minuti di CI (che costano soldi ogni
+giorno), il programma Creators, né i rami e le issue aperti. ⚠️ Il difetto non è
+l'omissione: è la **frase che invita a non leggere altro**, che trasforma
+un'omissione in un'istruzione a non cercare. Corretto il 4/8.
+
+### E una cosa che non è un difetto, ma va detta
+
+Sul clone c'è **lavoro non committato di un'altra sessione**: i tre livelli di
+abbonamento (`piani.ts` + 16 prove, più tre file modificati), fermi dal 3/8 alle
+16:56. È la richiesta di Marco «la struttura sia fatta totalmente», ed è fatto
+bene — livello e stato del pagamento tenuti come **due assi separati**, così un
+Ultra che non paga resta Ultra invece di retrocedere. **Non l'ho toccato**: non è
+mio. Ma va detto che com'è renderebbe `main` rosso per una riga sola
+(`STRIPE_PRICE_ID_ULTRA` non dichiarata in `.env.example`).
 
 ---
 

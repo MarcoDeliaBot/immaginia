@@ -2457,9 +2457,20 @@ const CODA_CANONICA = [
   // dimenticata qui e' ROSSA, e una riga rimasta qui dopo essere sparita dalla
   // tabella pure. Il gesto minimo torna a essere UNO SOLO.
   { voce: 30, nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
-  // Chiesta da Marco il 3/8 con urgenza, ID G-3MP3BQ7QTF. Il confine non e'
-  // lo strumento ma la FORMA: dietro il consenso che esiste gia', non nel <head>.
+  // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DELLA VOCE 31 (Google Analytics), che
+  // e' stata CHIUSA il 3/8 sera: la riga e' uscita e il commento e' rimasto
+  // sopra la 32, dove sembrava descrivere lei. Tolto il 4/8. Un commento orfano
+  // e' un piccolo caso della stessa famiglia dei difetti di questo file: il
+  // testo resta indietro rispetto al fatto, e nessun controllo legge i commenti.
   { voce: 32, nome: "spezzare en.ts", stato: "Spezzare il dizionario", pubblica: "dizionario che rallenta" },
+  // ── Le due voci trovate il 4/8, rileggendo tutto su richiesta di Marco ─────
+  // La 33 e' la piu' piccola della coda ed e' la PRIMA dell'ordine: una frase
+  // falsa su una pagina pubblica costa piu' di una funzione che manca.
+  { voce: 33, nome: "modelli che non nascono ogni giorno", stato: "E ne nascono ogni giorno", pubblica: "modelli pronti scriviamo che ne nascono ogni giorno" },
+  // La 34 e' il difetto che ha fatto ricomparire la 0d il giorno dopo averla
+  // chiusa: le consegne senza numero di release non hanno un posto nel
+  // changelog, e il controllo che lo sorveglia guarda solo la VERSIONE.
+  { voce: 34, nome: "changelog senza le consegne senza release", stato: "Il changelog non aggancia le consegne senza numero di release", pubblica: "esce senza un numero di versione" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
@@ -2569,6 +2580,82 @@ const doppioni = VOCI_VALIDE.filter((n, i) => VOCI_VALIDE.indexOf(n) !== i);
 check(
   doppioni.length === 0,
   `nessuna voce compare due volte in CODA_CANONICA (doppie: ${doppioni.join(", ") || "nessuna"})`,
+);
+
+// ═══════════════════════════════════════════════════════════════════════════
+// L'ORDINE DI PRIORITA' ERA LA QUARTA CODA, E L'UNICA NON SORVEGLIATA (4/8)
+// ═══════════════════════════════════════════════════════════════════════════
+//
+// ── IL DIFETTO CHE CHIUDE ──
+// L'indice di priorita' e' nato il 3/8, su richiesta di Marco, DENTRO LO STESSO
+// COMMIT (`b89cc68`) che chiudeva la voce 0a legando fra loro le tre code. In
+// meno di un giorno mentiva in quattro punti: dava per aperta la voce 31
+// (consegnata la sera stessa), non conteneva affatto la 32 — benche' la sezione
+// di GA scriva che sta «in cima allo scaglione 3» —, saltava la posizione 4, e
+// dichiarava diciassette voci aperte quando erano quattordici.
+//
+// Nessuno di questi era invisibile: erano tutti leggibili in questo file. Il
+// punto e' che NESSUNO LI LEGGEVA, perche' l'ordine non era agganciato a
+// niente. E un elenco scritto a mano SOPRA tre elenchi controllati deriva piu'
+// in fretta di quelli che sorveglia: chi chiude una voce tocca la tabella —
+// dove il gate lo obbliga — e l'indice non glielo ricorda nessuno.
+//
+// ── PERCHE' SI CONTROLLA L'INSIEME E NON L'ORDINE ──
+// Questi controlli NON verificano che l'ordine sia GIUSTO: la priorita' e' un
+// giudizio, e un giudizio non si mette in un gate. Verificano che l'indice
+// parli delle voci che esistono davvero — cioe' la stessa cosa che la voce 0a
+// pretende dalle altre tre code, ne' piu' ne' meno.
+const inizioOrdine = roadmap.indexOf("### 🔢 L'ORDINE DI PRIORITÀ");
+check(
+  inizioOrdine > 0 && inizioOrdine < inizioMiei,
+  "l'indice di priorità di ROADMAP.md si trova ancora al suo posto",
+);
+const bloccoOrdine = roadmap.slice(inizioOrdine, inizioMiei);
+// Le righe-posizione hanno la forma `| **N** | ... **M** — ...`, dove N e' il
+// posto nell'ordine e M la voce. Le voci chiuse sono scritte `| ✅ | ~~**M**~~`
+// e cadono da sole: non hanno un numero di posizione, ed e' voluto — restano
+// visibili a chi legge senza entrare nel conteggio.
+const RIGHE_ORDINE = [...bloccoOrdine.matchAll(/^\| \*\*(\d+)\*\* \|([^|]*)\|/gm)];
+const POSIZIONI = RIGHE_ORDINE.map((m) => Number(m[1]));
+// ⚠️ `25b` e `29b` sono META' di una voce: la loro altra meta' e' chiusa. Il
+// numero della voce e' quello che conta, la lettera dice quale pezzo — quindi
+// si cattura la cifra e si ignora la lettera, o le due voci risulterebbero
+// «fantasmi» pur essendo nella tabella.
+const VOCI_ORDINE = RIGHE_ORDINE.map((m) => {
+  const trovata = m[2].match(/\*\*(\d+)[a-z]?\*\*/);
+  return trovata ? Number(trovata[1]) : undefined;
+});
+check(
+  RIGHE_ORDINE.length > 0 && VOCI_ORDINE.every((v) => Number.isInteger(v)),
+  `ogni posizione dell'indice nomina la sua voce (${RIGHE_ORDINE.length} posizioni lette)`,
+);
+// ── DIREZIONE 1: una voce aperta che l'ordine non colloca. Era il caso della 32.
+const nonCollocate = VOCI_VALIDE.filter((n) => !VOCI_ORDINE.includes(n));
+check(
+  nonCollocate.length === 0,
+  `ogni voce aperta ha un posto nell'ordine (senza posto: ${nonCollocate.join(", ") || "nessuna"})`,
+);
+// ── DIREZIONE 2: una voce chiusa che l'ordine continua a dare per aperta. Era
+// il caso della 31, e in una tabella di priorita' e' il difetto piu' caro: manda
+// a lavorare su una cosa gia' fatta.
+const giaChiuse = VOCI_ORDINE.filter((n) => Number.isInteger(n) && !VOCI_VALIDE.includes(n));
+check(
+  giaChiuse.length === 0,
+  `l'ordine non colloca voci già chiuse (chiuse ma in elenco: ${giaChiuse.join(", ") || "nessuna"})`,
+);
+// ── E le posizioni sono 1..N senza salti. Il 4 mancava, e un ordine con un buco
+// fa cercare a chi legge una voce che non c'e'.
+const atteso = POSIZIONI.map((_, i) => i + 1);
+check(
+  POSIZIONI.join(",") === atteso.join(","),
+  `le posizioni dell'ordine sono consecutive da 1 (lette: ${POSIZIONI.join(",") || "nessuna"})`,
+);
+// ── E il numero scritto in prosa e' quello vero. Era «diciassette» con
+// quattordici voci in coda: una frase che nessun controllo leggeva.
+const dichiarate = bloccoOrdine.match(/Con \*\*(\d+) voci aperte\*\*/)?.[1];
+check(
+  Number(dichiarate) === VOCI_VALIDE.length,
+  `l'indice dichiara il numero vero di voci aperte (dice: ${dichiarate ?? "niente"}, sono: ${VOCI_VALIDE.length})`,
 );
 
 // La coda di STATO.html: si isola la SEZIONE, non il file intero. Cercare la

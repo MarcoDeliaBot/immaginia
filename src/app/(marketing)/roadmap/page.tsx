@@ -473,9 +473,18 @@ const autonomous = [
   // legga. Detta a chi usa il prodotto, non a chi lo sviluppa — il pezzo che
   // lo riguarda e' che quelle due cose oggi ce le ha gia', gratis.
   "Il piano Pro elenca due cose che oggi hanno gia' tutti senza pagare: esportazione senza filigrana e la generazione di immagini senza tetto giornaliero (il limite vero e' 8 al minuto, e vale per chiunque). Prima di accendere i pagamenti o le costruiamo davvero, o le togliamo dall'elenco: venderle come esclusive del Pro sarebbe falso",
-  // Chiesta da Marco il 3/8. Detta a chi legge: quello che gli interessa non
-  // e' lo strumento, e' che non parta prima del suo consenso.
+  // ⚠️ IL COMMENTO CHE STAVA QUI PARLAVA DI GOOGLE ANALYTICS, consegnato il 3/8
+  // sera: la voce e' uscita e il commento e' rimasto sopra quella del
+  // dizionario, dove sembrava descrivere lei. Tolto il 4/8.
   "Alleggerire il dizionario delle lingue: oggi ogni pagina scarica tutte le traduzioni del sito, anche quelle che non le servono. E' il dizionario che rallenta l'apertura dell'editor, ed e' il primo lavoro in coda",
+  // ── 4/8: le due voci trovate rileggendo tutto ────────────────────────────
+  // Detta a chi legge, non a chi sviluppa: la prima e' una frase nostra che
+  // oggi non e' vera, e dirlo qui prima che la scopra qualcun altro e' l'unico
+  // modo di tenere in piedi il resto della pagina che la contiene.
+  "Sui modelli pronti scriviamo che ne nascono ogni giorno, e oggi non e' vero: sono dieci, e l'ultimo e' di meta' luglio. O ne aggiungiamo davvero, o cambiamo la frase — su una pagina che confronta noi e Canva ammettendo dove perdiamo, una riga gonfiata porta giu' anche quelle vere",
+  // La seconda riguarda il registro delle novita': una funzione uscita senza
+  // numero di versione oggi non ci finisce, e chi legge non ha modo di saperlo.
+  "Il registro delle novita' non elenca proprio tutto: quando una funzione esce senza un numero di versione — capita, ed e' voluto — il changelog la salta. Sono gia' due (la misurazione del sito e la voce Analytics sotto l'avatar): le rimettiamo, e facciamo in modo che non possa piu' succedere in silenzio",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici
