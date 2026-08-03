@@ -35,12 +35,17 @@ const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID;
 
 export const ConsensoEPixel = ({
   /**
-   * L'identificativo GA, GIA' DECISO DAL SERVER: pannello /admin → variabile
-   * d'ambiente → predefinito, e solo se l'host e' quello vero. `undefined`
-   * vuol dire «qui non si misura», e il client non deve sapere il perche'.
+   * I due pezzi di Google Analytics, **gia' composti dal server**: l'indirizzo
+   * dello script e lo snippet di avvio. `undefined` vuol dire «qui non si
+   * misura» — host di prova, oppure spento dal pannello /admin.
+   *
+   * ⚠️ Arrivano fatti, e non e' un vezzo: composti qui dentro, la stringa
+   * dello snippet finirebbe nel PACCHETTO INIZIALE di ogni pagina, editor
+   * compreso, che ha un tetto bloccante — misurato, 201 byte di troppo. Come
+   * dati di una prop viaggiano nel carico della pagina, non nel codice.
    */
-  gaId,
-}: { gaId?: string } = {}) => {
+  ga,
+}: { ga?: { src: string; init: string } } = {}) => {
   // «non scelto» finché non si legge lo storage: sul server non esiste, e
   // leggerlo durante il disegno è il difetto #418 — pagato tre volte in un
   // giorno. Il valore di partenza è anche quello più prudente.
@@ -63,13 +68,10 @@ export const ConsensoEPixel = ({
 
   // Il banner non si disegna prima di aver letto: comparire e sparire un
   // istante dopo è peggio che comparire mezzo secondo più tardi.
-  const mostra = letto && (vaChiesto(consenso, PIXEL_ID) || vaChiesto(consenso, gaId));
+  const mostra = letto && (vaChiesto(consenso, PIXEL_ID) || vaChiesto(consenso, ga?.src));
   const attivo = letto && puoTracciare(consenso, PIXEL_ID);
 
-  // Un valore solo invece di due booleani: l'identificativo se si puo'
-  // misurare, `undefined` altrimenti. Ogni byte qui dentro lo pagano TUTTE le
-  // pagine del sito, editor compreso, che ha un tetto bloccante.
-  const ga = letto && puoTracciare(consenso, gaId) ? gaId : undefined;
+  const misura = letto && puoTracciare(consenso, ga?.src);
 
   // ── GOOGLE ANALYTICS (3/8, voce 31 — chiesta da Marco) ────────────────────
   // Stessa regola del pixel qui sopra: e' uno strumento di profilazione, e non
@@ -81,15 +83,15 @@ export const ConsensoEPixel = ({
   // staging, anteprime e localhost non inquinano la proprieta' con visite di
   // prova che dopo non si separerebbero piu'.
   useEffect(() => {
-    if (!ga) return;
-    const w = window as unknown as { dataLayer: unknown[] };
-    w.dataLayer = w.dataLayer || [];
-    const el = document.createElement("script");
-    el.async = true;
-    el.src = `https://www.googletagmanager.com/gtag/js?id=${ga}`;
-    document.head.appendChild(el);
-    w.dataLayer.push(["js", new Date()], ["config", ga]);
-  }, [ga]);
+    if (!misura || !ga) return;
+    // Uno script creato cosi' e' gia' asincrono: non serve dirlo.
+    const loader = document.createElement("script");
+    loader.src = ga.src;
+    document.head.appendChild(loader);
+    const init = document.createElement("script");
+    init.textContent = ga.init;
+    document.head.appendChild(init);
+  }, [misura, ga]);
 
   return (
     <>

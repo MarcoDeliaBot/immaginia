@@ -59,5 +59,36 @@ export const idGa = (
     return undefined;
   }
   const scavalco = daAmbiente?.trim();
-  return scavalco && scavalco.length > 0 ? scavalco : ID_GA_PREDEFINITO;
+  const scelto = scavalco && scavalco.length > 0 ? scavalco : ID_GA_PREDEFINITO;
+  // ⚠️ LA FORMA SI CONTROLLA QUI, cioe' sul server, per due motivi.
+  // Il primo e' il peso: nel client ogni byte lo pagano tutte le pagine.
+  // Il secondo conta di piu': questo valore finisce dentro una STRINGA
+  // ESEGUIBILE (lo snippet di Google, iniettato come `<script>`), e arriva dal
+  // pannello /admin — cioe' dal database. La rotta lo valida in scrittura, ma
+  // una riga scritta a mano nel database non passa da li'. Un identificativo
+  // libero sarebbe un'iniezione di codice sul sito, con i permessi del sito.
+  return /^G-[A-Z0-9]{4,}$/.test(scelto) ? scelto : undefined;
 };
+
+/**
+ * I due pezzi pronti da inserire nella pagina, oppure `undefined`.
+ *
+ * ⚠️ **Lo snippet e' quello di Google, parola per parola.** La prima versione
+ * lo aveva riscritto in `dataLayer.push(["config", id])` per risparmiare byte:
+ * provata dal vivo su www.immaginia.com, lo script si caricava, nessun errore
+ * in console, `window.gtag` restava **undefined** e il dato di visita NON
+ * PARTIVA MAI — `gtag.js` riconosce soltanto l'oggetto `arguments`. Sembrava
+ * installato e non misurava niente. Non si tocca.
+ *
+ * Sta sul server perche' la stringa, composta nel client, entrerebbe nel
+ * pacchetto iniziale di ogni pagina: 201 byte su un tetto senza margine.
+ * `id` e' gia' validato da `idGa`, ed e' obbligatorio perche' finisce dentro
+ * codice eseguibile.
+ */
+export const pezziGa = (id: string | undefined) =>
+  id
+    ? {
+        src: `https://www.googletagmanager.com/gtag/js?id=${id}`,
+        init: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}')`,
+      }
+    : undefined;
