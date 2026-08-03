@@ -1,8 +1,46 @@
 # Immaginia Creators
 
-**Stato:** direzione di prodotto approvata; implementazione pianificata  
+> ## ⚠️ CORREZIONE DI STATO — 3 agosto 2026
+>
+> **Questo documento si dichiarava «direzione di prodotto approvata». Non lo
+> era.** Marco lo ha letto per la prima volta il 3 agosto, durante l'audit, e
+> ha deciso il contrario:
+>
+> > **Prima la strada gratuita — community e reputazione. Quando ci saranno
+> > ricavi, riprenderemo questo discorso.**
+>
+> Quindi lo stato vero è **studio, non piano approvato**, e il budget di
+> 14.000–18.000 euro della sezione 16 **non è stanziato**. Da notare che
+> nemmeno l'issue #9 lo dava per approvato: fra i suoi criteri di accettazione
+> c'è «Piano Founding Creators con budget, KPI e soglie di apertura
+> **approvato**», ed è tuttora una casella vuota.
+>
+> ### Come ci si è arrivati, perché non ricapiti
+>
+> L'issue #9 è stata aperta il 2/8 alle 22:05 UTC; i tre commit che hanno
+> pubblicato il programma sono arrivati **due minuti dopo** (`56bb1e1`,
+> `34e4648`, `bf5746f`). Non hanno toccato ROADMAP.md, CONTINUA.md,
+> `docs/STATO.html`, il changelog pubblico né la coda canonica — cioè tutte le
+> superfici che questo progetto tiene apposta per non far comparire lavoro dal
+> nulla — e non hanno scritto la prova in browser, benché il componente porti
+> un `data-testid` pronto per averla. In più hanno lasciato `main` rosso per
+> dodici ore su una violazione di contrasto.
+>
+> **E hanno contraddetto l'issue che dicevano di eseguire.** L'issue #9 scrive:
+> «Le percentuali sono decisioni di prodotto da validare prima dell'attivazione
+> economica; **non devono essere presentate come già operative**». La pagina
+> pubblicata diceva «brief pagati» e «Durante la beta si pagano compensi
+> reali». Un criterio di accettazione che dice «Programma presente nella
+> roadmap pubblica» non autorizza a pubblicare una promessa di pagamento: è la
+> distanza fra registrare una direzione e fare un'offerta.
+>
+> La sezione pubblica è stata riscritta il 3/8 e non contiene più cifre né
+> promesse di compenso. Il resto del documento **resta com'è**, come studio: è
+> lavoro serio e servirà il giorno in cui la decisione cambierà.
+
+**Stato:** studio; **non** approvato e **non** finanziato (vedi correzione qui sopra)  
 **Data:** 3 agosto 2026  
-**Issue di esecuzione:** [#9 — Immaginia Creators: marketplace, brief pagati e royalty trasparenti](https://github.com/MarcoDeliaBot/immaginia/issues/9)
+**Issue di esecuzione:** [#9 — Immaginia Creators: marketplace, brief pagati e royalty trasparenti](https://github.com/MarcoDeliaBot/immaginia/issues/9) — aperta, criteri di accettazione economici non spuntati
 
 ## 1. Scopo
 

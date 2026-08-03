@@ -2259,9 +2259,17 @@ check(
 // sono obbligate a seguirla. Non e' piu' possibile ricordarsene a meta'.
 const CODA_CANONICA = [
   { nome: "reel", stato: "Reel automatici", pubblica: "Reel automatici" },
-  // 2/8: l'animazione dei testi nell'export e' USCITA da questa voce (chiusa),
-  // e la voce si e' ristretta alle tre che restano. Il nome cambia, il lavoro no.
-  { nome: "transizioni video", stato: "transizioni, ritaglio e keyframe", pubblica: "transizioni fra una clip e l'altra" },
+  // 2/8: l'animazione dei testi nell'export e' USCITA da questa voce (chiusa).
+  // 3/8: sono uscite anche le TRANSIZIONI, collegate davvero. Restano due.
+  //
+  // ⚠️ LA FRASE PUBBLICA E' CAMBIATA, E NON PER STILE. Era «transizioni fra una
+  // clip e l'altra», e il gate la trovava — dentro una riga che diceva «…ci
+  // sono gia'». Cioe' il controllo era VERDE su una promessa che affermava il
+  // contrario di quello che l'elenco crede di sorvegliare: legge la presenza
+  // della frase, non il suo segno. Il rimedio non e' una frase piu' furba: e'
+  // che una coda di lavori APERTI nomini solo lavori aperti. Il fatto vive in
+  // `delivered`, che e' la lista fatta per quello.
+  { nome: "ritaglio e keyframe video", stato: "Studio Video: ritaglio e keyframe", pubblica: "Studio Video: restano due cose" },
   { nome: "editoriale/RTL", stato: "Editoriale completo", pubblica: "Editoriale completo" },
   { nome: "SDK plugin", stato: "SDK plugin interno", pubblica: "SDK plugin preparatorio" },
   { nome: "rate-limit", stato: "Adapter distribuito del rate-limit", pubblica: "Adapter distribuito per i limiti di frequenza" },
@@ -2283,6 +2291,21 @@ const CODA_CANONICA = [
   // metà che manca non è il flag: è il controllo nella rotta.
   { nome: "PSD coi testi e DXF", stato: "PSD: i testi restano testo", pubblica: "esti di un PSD che restano testo" },
   { nome: "come si aggiungono gli elementi", stato: "Come si aggiunge un elemento", pubblica: "ocumentare come si aggiunge un elemento" },
+  // ── 3/8: LA VOCE CHE HA DIMOSTRATO IL LIMITE DI QUESTO ELENCO ─────────────
+  // La voce 30 e' stata scritta in ROADMAP.md e in CONTINUA.md il 3/8 (commit
+  // 8802cc6) e in NESSUN'ALTRA superficie. Questo controllo era verde
+  // 483 su 483 mentre succedeva, e non per un difetto: **per costruzione**.
+  // Guarda che ogni voce DI QUESTO ELENCO compaia nelle due code; una voce che
+  // a questo elenco non e' stata data non esiste per lui.
+  //
+  // E' esattamente il difetto della rel. 73 spostato di un anello: allora
+  // ogni coda derivava per conto suo, adesso derivano tutte da qui — ma QUI si
+  // scrive a mano, quindi il punto di dimenticanza si e' spostato, non chiuso.
+  // Il rimedio vero e' la voce 0a della coda: **derivare questo elenco dalla
+  // tabella di ROADMAP.md**, cosi' che aggiungere una riga alla tabella sia
+  // l'unico gesto possibile. Finche' non c'e', questa riga la aggiunge a mano
+  // chi legge — ed e' bene che sia scritto perche' non sembri sufficiente.
+  { nome: "listino Pro che promette il gia' gratis", stato: "Il listino promette due cose che il codice non fa", pubblica: "esportazione senza filigrana e la generazione di immagini senza tetto giornaliero" },
   // Chiesta da Marco il 31/7 con lo screenshot: manca su due strati, verificato.
   // Trovata il 31/7 negli screenshot di Search Console mandati da Marco:
   // `BreadcrumbList` esiste solo su due tipi di pagina su trentasette.
@@ -2339,6 +2362,11 @@ const CHIUSE = [
   { nome: "hero: zone sicure (2/8)", frase: "zone sicure, punto focale" },
   { nome: "hero: anteprima responsive (2/8)", frase: "anteprima responsive e confronto" },
   { nome: "hero: export SEO (2/8)", frase: "esportazione WebP/ZIP con i campi SEO" },
+  // ── 3/8 ──────────────────────────────────────────────────────────────────
+  // Collegate davvero: quattro tipi, la durata col numero vero, l'anteprima che
+  // compone due clip, la timeline che accavalla le barre e `xfade` nell'export.
+  // Se questa frase ricompare in una coda, quella coda promette il 3 agosto.
+  { nome: "transizioni video (3/8)", frase: "transizioni fra una clip" },
 ];
 for (const voce of CHIUSE) {
   check(

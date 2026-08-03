@@ -10,7 +10,7 @@ const ROADMAP_VERSION = "2026.08.02-99";
 // Nessun gate la guardava: la coerenza automatica confronta la VERSIONE, che è
 // una costante qui sopra, e non si accorge di una data scritta accanto. Vale la
 // pena tenerle vicine proprio per questo — si aggiornano insieme o si nota.
-const UPDATED_AT = "2 agosto 2026";
+const UPDATED_AT = "3 agosto 2026";
 
 // ── LA ROADMAP ALIMENTATA DAI TICKET (Marco 23/7, votabile dal 2/8) ────────
 // L'elenco NON si legge piu' qui: sta in `richieste-votabili.tsx`, dal client.
@@ -423,7 +423,14 @@ const autonomous = [
   // Le tre voci qui sotto erano state scritte il 30/7 in ROADMAP.md dentro la
   // risposta a una domanda di Marco, e non erano entrate in NESSUNA coda.
   "Reel automatici: da un testo o da un gruppo di foto a un verticale montato, con i testi a tempo e la musica",
-  "Studio Video: ritaglio dell'inquadratura e keyframe — i sottotitoli automatici, la velocità delle clip, le tracce separate, l'animazione dei testi nel file esportato e le transizioni fra una clip e l'altra ci sono già",
+  // ⚠️ RISCRITTA IL 3/8, e il motivo è un difetto di questa lista, non del testo.
+  // Diceva: «ritaglio e keyframe — i sottotitoli, la velocità, le tracce,
+  // l'animazione dei testi e le transizioni ci sono già». Cioè elencava dentro
+  // una voce APERTA cinque cose CHIUSE. Il gate cerca qui la frase della voce
+  // aperta, e la trovava — dentro una proposizione che diceva l'opposto: il
+  // controllo legge la presenza di una frase, non il suo segno. Una coda di
+  // lavori aperti nomina solo lavori aperti; il fatto sta in `delivered`.
+  "Studio Video: restano due cose, il ritaglio dell'inquadratura e i keyframe",
   "SDK plugin preparatorio e workflow n8n esportabili",
   "Adapter distribuito per i limiti di frequenza: pronta è la giuntura, l’adapter va scritto — e accenderlo vuol dire scegliere dove tenere il conteggio",
   "Editoriale completo delle quattro homepage e infrastruttura arabo/RTL e CJK",
@@ -441,6 +448,12 @@ const autonomous = [
   "Prezzi per mercato: il prezzo giusto per il paese in cui vivi, deciso dal server e non dal browser, con il prezzo mostrato e quello addebitato garantiti uguali",
   "I testi di un PSD che restano testo: oggi i livelli arrivano separati, con nomi, ordine, trasparenza e fusioni, ma le scritte diventano immagini e non si possono più riscrivere. E per i file CAD la strada onesta è il DXF: il DWG è un formato chiuso e l’unico lettore libero ha una licenza che non possiamo usare",
   "Documentare come si aggiunge un elemento o un’icona all’editor: la macchina c’è già, la procedura non è scritta da nessuna parte",
+  // ── 3/8 ──────────────────────────────────────────────────────────────────
+  // Trovata il 2/8 riscrivendo «Immaginia o Canva?», entrata qui solo il 3/8:
+  // per un giorno e' esistita in ROADMAP.md e in nessuna coda che qualcuno
+  // legga. Detta a chi usa il prodotto, non a chi lo sviluppa — il pezzo che
+  // lo riguarda e' che quelle due cose oggi ce le ha gia', gratis.
+  "Il piano Pro elenca due cose che oggi hanno gia' tutti senza pagare: esportazione senza filigrana e la generazione di immagini senza tetto giornaliero (il limite vero e' 8 al minuto, e vale per chiunque). Prima di accendere i pagamenti o le costruiamo davvero, o le togliamo dall'elenco: venderle come esclusive del Pro sarebbe falso",
   // Chiesta da Marco il 31/7, con lo screenshot.
   // Trovata il 31/7 negli screenshot di Search Console.
   // Le richieste MCP del 31/7 ancora aperte. Le altre tre — QR e grafici

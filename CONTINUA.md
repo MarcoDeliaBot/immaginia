@@ -10,6 +10,75 @@
 
 ---
 
+## 3 agosto 2026 — la coda ha un ordine, e tre voci escono dall'ombra
+
+Seguito dell'audit. Marco: «ordina tutto in ordine di priorità, scrivi quello
+che puoi fare da solo e quello che serve me».
+
+### L'ordine di priorità, e il criterio
+
+La coda diceva da sempre **che cosa** c'è da fare, mai **in che ordine**. Con
+diciassette voci aperte, «scegli tu» vuol dire che l'ordine lo decide l'ultima
+cosa letta. Adesso c'è, in cima a ROADMAP.md, e il criterio è scritto accanto:
+**non la difficoltà, ma il costo di lasciare la voce aperta un mese**. Una bugia
+viva su una pagina pubblica costa più di una funzione che manca — la funzione
+che manca non la vede nessuno, la bugia sì.
+
+Il primo scaglione non sono lavori nuovi: sono i **debiti di coerenza**, cioè i
+motivi per cui gli ultimi tre difetti sono passati.
+
+### ⚠️ Il gate era verde mentre la coda perdeva una voce, e non per un difetto
+
+La **voce 30** («il listino promette due cose che il codice non fa») era stata
+scritta il 3/8 in ROADMAP.md e in CONTINUA.md, e **in nessun'altra superficie**:
+non in `CODA_CANONICA`, non in `docs/STATO.html`, non sulla roadmap pubblica.
+Il controllo era **483/483 verde** mentre succedeva.
+
+Non è un difetto del controllo: è **come è fatto**. Verifica che ogni voce **del
+suo elenco** compaia nelle due code — quindi una voce che a quell'elenco non è
+stata data **non esiste per lui**. È il difetto della rel. 73 spostato di un
+anello: allora ogni coda derivava per conto suo, adesso derivano tutte da un
+elenco unico, ma quell'elenco si scrive a mano. Il punto di dimenticanza si è
+spostato, non è stato chiuso. Il rimedio vero è la voce **0a**: derivare
+`CODA_CANONICA` dalla tabella di ROADMAP.md.
+
+### ⚠️ E un controllo verde su una frase che diceva il contrario
+
+La roadmap pubblica elencava, **dentro la voce aperta** dello Studio Video,
+cinque cose già consegnate: «…l'animazione dei testi e **le transizioni fra una
+clip e l'altra ci sono già**». Il gate cerca lì la frase della voce aperta, e la
+trovava — dentro una proposizione che afferma l'opposto. **Legge la presenza di
+una frase, non il suo segno.**
+
+Il rimedio non è una frase più furba: è che **una coda di lavori aperti nomini
+soltanto lavori aperti**. Il fatto ha già la sua lista, `delivered`. La voce ora
+dice «restano due cose, il ritaglio dell'inquadratura e i keyframe», e
+«transizioni fra una clip» è entrata in `CHIUSE`, dove ricomparire la rende
+rossa.
+
+### Le altre due bugie chiuse oggi
+
+**`docs/STATO.html` era indietro di un giorno**: diceva delle transizioni «non è
+collegato e non c'è nessun pulsante» mentre erano consegnate. Il gate non poteva
+vederlo perché controlla che quella pagina porti **la data di ROADMAP.md**, e
+tutte e due dicevano «2 agosto»: due documenti fermi insieme sono coerenti fra
+loro. Ora dicono 3 agosto, e la riga dice il vero.
+
+**Il programma Creators è registrato per quello che è.** Decisione di Marco del
+3/8: *«Prima la strada gratuita, comunità e reputazione; quando ci saranno
+ricavi, riprenderemo questo discorso.»* La sezione pubblica resta, **riscritta
+senza cifre né promesse di compenso**; `docs/IMMAGINIA-CREATORS.md` si dichiarava
+«direzione di prodotto approvata» e adesso dice il vero — studio, non approvato,
+non finanziato.
+
+### Verifica
+
+`test:roadmap-consistency` **487/487** (erano 483: i quattro in più sorvegliano
+proprio le voci che prima non guardava nessuno), typecheck pulito, lint a zero
+warning, `test:e2e-orphans` verde. Le suite del browser le conferma la CI.
+
+---
+
 ## 3 agosto 2026 — il ramo era rosso davvero, e la pagina rotta era ONLINE
 
 Audit integrale chiesto da Marco. La verifica ha trovato una cosa che nessuno
