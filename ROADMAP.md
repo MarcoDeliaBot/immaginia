@@ -489,15 +489,15 @@ leggono i manifesti) e lo **buttava via**. Adesso lo carica come artefatto —
 63 MB, `retention-days: 1` perché anche lo spazio si paga — e i quattro job del
 browser lo scaricano invece di rifarlo.
 
-**Da 31 a ~22 minuti a corsa, −30%.** Il prezzo: i job del browser vanno in
+**Da 31 a 25 minuti a corsa, −19%** — misurato sulla corsa `fb89221`, non stimato: avevo previsto ~22 (−30%) e lo scaricamento dell'artefatto costa circa un minuto a job, più di quanto avessi supposto. Il prezzo: i job del browser vanno in
 fila dopo i controlli statici, quindi l'attesa passa da ~9 a ~12 minuti. È il
 contrario del compromesso del 30/7, ed è giusto che lo sia.
 
 ### ⛔ E non basta, e va detto invece di far finta
 
-| a 31 min/corsa | a 22 min/corsa |
+| a 31 min/corsa | a **25** min/corsa (misurato) |
 |---|---|
-| **2 push al giorno** stanno nei 2.000 | **3 push al giorno** |
+| **2 push al giorno** stanno nei 2.000 | **2,7 push al giorno** |
 
 Ne facciamo **venti**. L'ottimizzazione riduce il danno di un terzo; il divario
 è di un ordine di grandezza. Nessuna riscrittura del workflow lo chiude: la

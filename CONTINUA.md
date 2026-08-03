@@ -319,7 +319,7 @@ rimasto dodici ore in produzione.
 
 `static-checks` il build lo faceva già e lo buttava via. Adesso lo carica come
 artefatto (63 MB, `retention-days: 1` perché anche lo spazio si paga) e i
-quattro job del browser lo scaricano. **31 → ~22 minuti, −30%.** Prezzo: i job
+quattro job del browser lo scaricano. **31 → 25 minuti, −19%** (misurato, non stimato: prevedevo −30%). Prezzo: i job
 del browser vanno in fila dopo i controlli statici, attesa da ~9 a ~12 minuti.
 
 ### ⚠️ E il primo tentativo e' stato rosso, per un difetto che vale la pena
@@ -339,7 +339,7 @@ fallire dove sta**, non lasciare che se ne accorga qualcun altro.
 
 ### ⛔ E non basta
 
-A 22 minuti a corsa, 2.000 al mese bastano per **tre push al giorno**. Ne
+A 25 minuti a corsa — misurati — i 2.000 mensili bastano per **meno di tre push al giorno**. Ne
 facciamo venti. È un divario di un ordine di grandezza e non si chiude
 riscrivendo il workflow: le vie sono repository pubblico, runner self-hosted
 sulla macchina di casa (quella di n8n), minuti a pagamento, o budget a zero che
