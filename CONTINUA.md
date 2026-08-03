@@ -10,6 +10,74 @@
 
 ---
 
+## 3 agosto 2026 — Il menu prometteva testi PSD modificabili, e non lo sono
+
+Commit `b4991ff`, **senza numero di release**: e' una correzione di una frase,
+non una funzione nuova, e non le serve un numero per esistere (stesso caso di
+`b51a53b` dell'1/8).
+
+Marco: «metti quella che a livello utente sia la scelta piu' giusta (non la piu'
+semplice per te)».
+
+### Il difetto
+
+Il menu Importa diceva, in tutte e 32 le lingue: «Ogni livello Photoshop diventa
+un oggetto separato e **MODIFICABILE**». Vera come oggetto, falsa come testo:
+`psd-import.ts` non legge mai il testo del livello e non crea nessun `Textbox`
+— zero occorrenze, verificato. Chi importa un volantino per correggere una
+parola lo scopre DOPO aver caricato il file.
+
+### ⚠️ Perche' NON dice «usa l'SVG»
+
+La prima proposta indirizzava all'SVG, che i testi li tiene davvero. Ma la riga
+dell'SVG **nello stesso menu** dice «perfetto per gli SVG esportati da CANVA»:
+da Photoshop l'export SVG e' un'altra storia e non posso garantire che i testi
+arrivino come testo. Un consiglio che non so mantenere e' peggio del silenzio.
+La frase dice il fatto e basta:
+
+> «Ogni livello diventa un oggetto separato. Le scritte sono immagini, non testo.»
+
+### ⚠️ Ed e' corta per un motivo MISURATO
+
+La versione lunga («si sposta e si ridimensiona…») pesava **+2.177 B** di
+sorgente su 32 dizionari. Il budget «peso totale per aprire l'editor» aveva in
+quel momento **356 B di margine**: l'avrei sfondato io, con una frase piu'
+gentile. Stretta a due fatti e nessun riempitivo: **+759 B**, e i budget passano.
+Una frase mostrata in 32 lingue e' un costo, non solo un testo.
+
+### La prova non guarda la frase, guarda il fatto
+
+Una verifica agganciata alla parola «modificabile» sarebbe agganciata a un testo
+tradotto in 32 lingue — la trappola gia' scritta in CLAUDE.md. Quindi
+`e2e/test-psd-import.mjs` costruisce ora un PSD con un **livello di testo vero**
+(`text` + `imageData` insieme, come li fa Photoshop) e pretende che dal canvas
+non nasca nessun oggetto di testo. **20/20.**
+
+Nel file c'e' scritto cosa fare se un giorno diventasse rossa: NON e' un guasto,
+vuol dire che qualcuno ha reso i testi PSD davvero modificabili — e in quel caso
+va riscritta `navbar.openPsd.desc` in tutti e 32 i file, altrimenti il prodotto
+migliora e il menu continua a scusarsi.
+
+Il livello nuovo sta in CIMA e non in fondo (le verifiche leggono gli oggetti per
+indice). Ha comunque fatto emergere **tre conteggi «3» scritti a mano**, due
+nascosti dentro le attese.
+
+### ⚠️ E un errore mio, disfatto prima che uscisse
+
+Il primo commit ha inghiottito **cinque chiavi dell'altra sessione** negli stessi
+32 file: `git commit -- src/lib/i18n/` prende il file INTERO, e i percorsi
+espliciti non bastano quando l'altro tocca gli stessi file. Me ne sono accorto da
+un numero: **7 righe per dizionario, quando io ne avevo cambiata una**. Disfatto
+con `reset --mixed` — il loro lavoro sul disco non e' mai stato toccato — e
+rifatto mettendo in staging i soli hunk miei (`git diff -U0` +
+`git apply --cached`). Controprova prima di ricommittare: zero loro chiavi nel
+`git diff --cached`.
+
+⚠️ **La voce 29 della coda resta APERTA**: e' stata corretta la frase, non la
+funzione. I testi PSD continuano ad arrivare come immagini.
+
+---
+
 ## 3 agosto 2026 — RELEASE 2026.08.03-102: un conflitto lascia una traccia, col ritardo dentro
 
 Marco: «fai il log dei conflitti in activity_log».

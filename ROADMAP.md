@@ -9,6 +9,20 @@
 > fra cui la **decodifica**: l'SVG esportato si rilegge e la sequenza di moduli
 > è identica a quella prescritta dallo standard, su tutti e sei i formati.
 >
+> **Il menu non promette piu' testi PSD modificabili — 3 agosto 2026.**
+> Commit `b4991ff`, senza numero di release. La descrizione dell'import PSD
+> diceva «oggetto separato e **modificabile**» in tutte e 32 le lingue: vera come
+> oggetto, falsa come testo. Ora dice «Ogni livello diventa un oggetto separato.
+> Le scritte sono immagini, non testo.» ⚠️ **Non** indirizza all'SVG: la riga
+> dell'SVG parla di export da Canva, e da Photoshop non e' garantito — un
+> consiglio che non si sa mantenere e' peggio del silenzio. Tenuta corta per una
+> misura, non per gusto: la versione lunga pesava +2.177 B su 32 dizionari
+> contro **356 B di margine** nel budget del peso editor; stretta, +759 B.
+> La prova non guarda la frase (sarebbe agganciata a un testo tradotto) ma il
+> **fatto**: il PSD di prova ha ora un livello di testo vero e si pretende che
+> arrivi come immagine. **La voce 29 resta aperta**: corretta la frase, non la
+> funzione.
+>
 > **Quattro voci della coda chiuse — 2 agosto 2026.** Dopo l'audit, Marco:
 > «procedi fino al completamento con i punti da 1 a 5». Consegnati: gli avvisi
 > SEO che **fermano** la consegna sulle pagine scritte a mano, i **diagrammi di
