@@ -111,7 +111,15 @@ export function CreatorProgramRoadmap() {
           </ul>
         </div>
 
-        <p className="mt-6 text-[14px] leading-6 text-slate-500">
+        {/* ⚠️ `text-slate-400`, NON `text-slate-500` (3/8). Su questo fondo
+            (#0f1115) lo slate-500 dà un contrasto di **3,97:1** — misurato da
+            axe sulla pagina servita, non calcolato a mano — e la soglia per un
+            testo da 14px è 4,5:1. Ha tenuto `main` rosso per dodici ore e la
+            violazione è stata **viva su www.immaginia.com**, perché Vercel
+            deploya anche quando la CI è rossa. Lo slate-400 misura zero
+            violazioni ed è già il colore usato dalle schede qui sopra: non è
+            una scelta estetica nuova, è quella che il componente aveva già. */}
+        <p className="mt-6 text-[14px] leading-6 text-slate-400">
           Le percentuali economiche, i paesi abilitati e gli accordi fiscali
           saranno pubblicati soltanto dopo la relativa validazione legale e
           commerciale. Questa voce registra la direzione e le condizioni che

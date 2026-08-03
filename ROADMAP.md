@@ -199,6 +199,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **2j · il «+» da telefono nell'editor vero** | Sapere **cosa deve succedere** quando lo si preme |
 | **Sito di prova gemello** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Costa **zero** (ramo `staging` su Vercel + ramo del database su Neon), ma tocca due account che sono suoi. Va fatto **prima** dei beta tester: da quando qualcuno usa il sito davvero, provare in produzione smette di essere accettabile |
 | **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
+| 🔴 **Il programma «Immaginia Creators»** — *comparso il 2/8 sera, mai deciso* | ⛔ **Una decisione di spesa, non un lavoro.** Tre commit (`56bb1e1`, `34e4648`, `bf5746f`) hanno portato `docs/IMMAGINIA-CREATORS.md` (920 righe) e una **sezione live su `/roadmap`** che promette «brief pagati» e «compensi reali, non royalty virtuali». Il documento quantifica: 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — **totale indicativo 14.000–18.000 €**, escluso lo sviluppo. Zero righe in ROADMAP.md, CONTINUA.md, STATO.html, `changelog.ts`, LANCIO.md e nella coda canonica; nessuna prova in browser, benché il componente porti un `data-testid`. È anche ciò che ha tenuto `main` rosso. **Il confine**: oggi l'incasso è **zero** (Stripe non è configurato, la beta è aperta, tutti hanno il Pro gratis), quindi sarebbero 14–18k in uscita contro 0 in entrata. Il documento si difende dicendo «ipotesi di pianificazione, non offerte contrattuali» — ma la **pagina pubblica è più forte del documento**, e «si pagano compensi reali» letta da un creator è un'offerta. Marco decide **tre cose distinte**: se il programma s'ha da fare, se la sezione resta online nel frattempo, e con che budget |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
 ---
@@ -315,6 +316,46 @@ produzione smette di essere accettabile.
 **Beta tester.** Il meccanismo è codice — inviti, canale per i riscontri,
 contrassegno pubblico che li ringrazia, e un pannello che dice chi usa cosa. Le
 scelte no: quante persone, dove cercarle, e **cosa ricevono in cambio**.
+
+---
+
+## ✅ 3 AGOSTO — il ramo era rosso, e la pagina rotta era ONLINE
+
+Audit integrale chiesto da Marco. La verifica ha trovato quello che nessun
+documento diceva: **`main` era rosso da dodici ore**, e la violazione era
+**pubblica su www.immaginia.com**.
+
+### Il difetto, col numero misurato
+
+`creator-program-roadmap.tsx`, ultimo paragrafo: `text-slate-500` (#64748b) su
+fondo `#0f1115`. **Contrasto 3,97:1**, soglia 4,5 per un testo da 14px. Su
+desktop e su telefono.
+
+Il 3,97 non è calcolato a mano: è quello che stampa axe sulla pagina servita
+davvero. E il rimedio è stato **misurato prima di essere scritto** — cambiando
+la classe nel DOM vivo e rifacendo girare axe sullo stesso nodo: `text-slate-400`
+dà **zero violazioni**, ed è già il colore delle schede della stessa sezione.
+
+### ⚠️ Le due lezioni, che valgono più del difetto
+
+**Un ramo rosso non ferma il deploy.** La CI è un cancello sul ramo, non sulla
+produzione: Vercel ha pubblicato lo stesso. Quindi «la CI è rossa» non vuol dire
+«il difetto è in attesa», vuol dire **il difetto è online**. Verificato
+interrogando il sito, non dedotto.
+
+**Il commit precedente si chiamava «fix: main era rosso, e avevo annunciato un
+verde che non c'era» — e main era ancora rosso.** Aveva chiuso il budget di
+`admin.ts` e lasciato aperto questo, che cadeva nella stessa corsa. Due
+dichiarazioni di verde di fila su un ramo rosso. Il rimedio non è ricontrollare
+con più attenzione: è **guardare la corsa** (`gh run list`) invece del ricordo
+di ciò che si è appena sistemato. Ultimo verde vero: `4d22c1d`, 2/8 20:55 UTC.
+
+### 🔑 E la cosa che aspetta Marco
+
+Il difetto è arrivato dai tre commit «Creators» del 2/8 sera, che hanno
+pubblicato una sezione intera su `/roadmap` **senza passare da nessuna coda,
+senza una prova in browser e senza una riga in ROADMAP.md o CONTINUA.md**. La
+sezione promette compensi in denaro. Vedi la voce nella tabella «Non miei».
 
 ---
 

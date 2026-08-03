@@ -10,6 +10,48 @@
 
 ---
 
+## 3 agosto 2026 — il ramo era rosso davvero, e la pagina rotta era ONLINE
+
+Audit integrale chiesto da Marco. La verifica ha trovato una cosa che nessuno
+dei documenti diceva: **`main` era rosso**, e lo era da dodici ore.
+
+### Il difetto
+
+`src/app/(marketing)/roadmap/creator-program-roadmap.tsx`, l'ultimo paragrafo:
+`text-slate-500` (#64748b) su fondo `#0f1115`. **Contrasto 3,97:1** dove la
+soglia per un testo da 14px è 4,5. `test:e2e:a11y` lo segnalava su desktop **e**
+su telefono.
+
+Il numero non è calcolato: è quello che stampa axe sulla pagina servita davvero
+(`node e2e/test-accessibility.mjs` contro il server acceso). E anche il rimedio
+è stato **misurato prima di scriverlo**: cambiando la classe nel DOM vivo e
+rifacendo girare axe sullo stesso nodo, `text-slate-400` dà **zero violazioni**.
+È per giunta il colore che le schede della stessa sezione usano già.
+
+### ⚠️ Le due cose che contano più del difetto
+
+**1. Vercel deploya anche col ramo rosso.** La CI è un cancello sul ramo, non
+sul deploy: la violazione non è rimasta «in attesa di correzione», è stata
+pubblica su www.immaginia.com per dodici ore. Verificato interrogando il sito,
+non dedotto.
+
+**2. Il commit precedente si chiamava «fix: main era rosso, e avevo annunciato
+un verde che non c'era» — e main era ancora rosso.** Quel commit ha chiuso il
+budget di `admin.ts` (1153 righe su 1126) e ha lasciato aperto questo, che
+falliva nello stesso identico giro. Due dichiarazioni di verde di fila su un
+ramo rosso: il modo di accorgersene non è ricontrollare meglio, è **guardare la
+corsa** (`gh run list`) invece del ricordo di quello che si è appena sistemato.
+Ultimo verde vero: `4d22c1d`, 2/8 20:55 UTC.
+
+### Da dove veniva
+
+Dai tre commit «Creators» del 2/8 sera (`56bb1e1`, `34e4648`, `bf5746f`), che
+hanno pubblicato una sezione su `/roadmap` senza passare da nessuna coda, senza
+una prova in browser, e senza una riga in questo file. La sezione è **in attesa
+di una decisione di Marco** — vedi ROADMAP.md, «il programma Creators».
+
+---
+
 ## 3 agosto 2026 — STUDIO VIDEO: le transizioni sono COLLEGATE
 
 Il 2 agosto avevo consegnato `transizioni.ts` — il modello del tempo, puro, con
