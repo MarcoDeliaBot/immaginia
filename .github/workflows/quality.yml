@@ -64,6 +64,19 @@ jobs:
       #
       # `retention-days: 1` perche' gli artefatti consumano lo spazio del piano
       # come i minuti: serve al giro corrente, non a domani.
+      #
+      # ── ⚠️ DUE OPZIONI CHE NON SONO DETTAGLI (3/8, primo tentativo rosso) ──
+      # **`include-hidden-files: true`**: senza, questo passo carica ZERO byte.
+      # `actions/upload-artifact@v4` scarta i file nascosti, e nascosto vuol
+      # dire «il nome comincia con un punto» — cioe' **`.next` stesso**. Il log
+      # diceva «No files were found with the provided path».
+      #
+      # **`if-no-files-found: error`**: e' il valore che rende quel difetto
+      # visibile. Con il predefinito (`warn`) il passo ha solo avvisato,
+      # `static-checks` e' rimasto VERDE senza aver prodotto niente, e il rosso
+      # e' arrivato quattro job piu' in la' sotto forma di «Artifact not found»
+      # — cioe' nel posto sbagliato, con la causa a un altro job di distanza.
+      # Un passo che non fa il suo lavoro deve fallire dove sta.
       - name: "Passa il build ai job del browser"
         uses: actions/upload-artifact@v4
         with:
@@ -73,6 +86,8 @@ jobs:
             !.next/cache
           retention-days: 1
           compression-level: 1
+          include-hidden-files: true
+          if-no-files-found: error
 
   # ═══════════════════════════════════════════════════════════════════════════
   # LE SUITE DEL BROWSER, IN PARALLELO (30/7)

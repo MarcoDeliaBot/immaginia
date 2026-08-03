@@ -273,6 +273,21 @@ artefatto (63 MB, `retention-days: 1` perché anche lo spazio si paga) e i
 quattro job del browser lo scaricano. **31 → ~22 minuti, −30%.** Prezzo: i job
 del browser vanno in fila dopo i controlli statici, attesa da ~9 a ~12 minuti.
 
+### ⚠️ E il primo tentativo e' stato rosso, per un difetto che vale la pena
+
+Il passo di caricamento ha prodotto **zero byte**: `actions/upload-artifact@v4`
+scarta i file nascosti, e nascosto vuol dire «il nome comincia con un punto» —
+cioe' **`.next` stesso**. Serve `include-hidden-files: true`.
+
+Ma la parte che conta e' un'altra: il predefinito `if-no-files-found: warn` ha
+fatto **avvisare** invece di fallire, quindi `static-checks` e' rimasto
+**VERDE senza aver prodotto niente**, e il rosso e' comparso quattro job piu'
+in la' come «Artifact not found» — la causa a un job di distanza dal sintomo.
+Messo `if-no-files-found: error`: **un passo che non fa il suo lavoro deve
+fallire dove sta**, non lasciare che se ne accorga qualcun altro.
+
+(La corsa rossa e' costata 10 minuti invece di 31, che almeno conferma il conto.)
+
 ### ⛔ E non basta
 
 A 22 minuti a corsa, 2.000 al mese bastano per **tre push al giorno**. Ne
