@@ -153,6 +153,28 @@
 > Il criterio non è la difficoltà: è **il costo di lasciarla aperta un mese**.
 > Una bugia viva su una pagina pubblica costa più di una funzione che manca,
 > perché la funzione che manca non la vede nessuno e la bugia sì.
+>
+> **🔄 Rivisto poche ore dopo, e non per ripensamento.** Fra la prima stesura e
+> questa, l'altra sessione ha consegnato **undici commit** (fino alla release
+> 102): tre voci di questo elenco erano già chiuse mentre lo scrivevo. Sono
+> segnate ✅ qui sotto invece di essere cancellate — un ordine che nasconde ciò
+> che è stato tolto non si può controllare.
+
+#### ⚠️ Prima di leggere l'ordine: che cosa c'è in corso (verificato il 3/8)
+
+Marco: «verifica che non ci siano altri lavori in corso». Ce n'erano, e non
+tutti erano visibili da qui.
+
+| Dove | Che cosa | Stato reale |
+|---|---|---|
+| `main` | **11 commit** dell'altra sessione fino a `51c7568` | ✅ CI verde. Hanno chiuso editoriale+RTL+CJK (9 home, non più 4), la frase del PSD, e due release sul salvataggio concorrente |
+| Rami `agent/*` | **quattro**, tutti con un commit solo e nessuno mai unito | ⚠️ `fix-styled-line-color` e `stabilize-beta-security` sono di **20 luglio** e stanno **426 e 427 commit indietro**: non si uniscono più, si rifanno. `immaginia-operating-system` e `pomerania-shampoo-template` sono del 31/7, 70-74 indietro |
+| Pull request | **#7** (un documento da 462 righe) e **#8** (un template Pomerania) | ⚠️ Entrambe **bozze ferme dal 31 luglio** |
+| Issue aperte | **#3** MCP remoto · **#4** Template Factory · **#5** sorveglianza giornaliera di CI e roadmap · **#6** otto template pilota · **#9** Creators | ⚠️ Nessuna citata in ROADMAP.md. La **#5** dice che qualcuno dovrebbe guardare la CI ogni giorno: se fosse stata viva, `main` non sarebbe rimasto rosso dodici ore |
+| `origin/staging` | 1 commit avanti, **38 indietro** | Il ramo esiste ma non è collegato a niente: vedi «sito di prova gemello» |
+
+⛔ **Rami, PR e issue non li chiudo io**: sono sul profilo di Marco e chiuderli è
+un gesto pubblico. Decidere che farne è nella lista «serve Marco».
 
 #### 0 · Debiti di coerenza — vengono prima di tutto, e sono miei
 
@@ -165,45 +187,47 @@ come è sparita la 30.
 | **0a** | **`CODA_CANONICA` va derivata da ROADMAP.md**, non scritta a mano | Il gate verifica che ogni voce **del suo elenco** compaia nelle due code. Una voce che a quell'elenco non è stata data è **invisibile**: è successo il 3/8 alla voce 30, aggiunta a ROADMAP.md e a nessun'altra superficie, con 483/483 verde. È lo stesso difetto della rel. 73 spostato di un anello — prima derivava a mano la coda, adesso deriva a mano l'elenco che controlla la coda |
 | **0b** | **`PIANI_A_PAGAMENTO_ATTIVI` è codice morto**, e `/prezzi` non dichiara che non si può comprare | Il commento sopra la costante dice che è ciò «che impedisce alle pagine pubbliche di vendere un abbonamento che non si può comprare» e che «si cambia questa riga, non sei pagine». **Nessun file la importa**: cambiarla non cambia niente. La frase «i piani a pagamento sono in arrivo» su `/immaginia-vs-canva` è prosa scritta a mano, e `/prezzi` — la pagina dei prezzi — non la dice affatto: mostra Pro a 7,90 € con un pulsante «Passa a Pro» |
 | **0c** | **La sezione Creators non ha una prova in browser** | Porta un `data-testid="roadmap-creators-program"` che **nessun file usa**. È la superficie che ha tenuto `main` rosso dodici ore: è esattamente il caso per cui esiste la regola «una funzione senza prova in browser non è consegnata» |
-| **0d** | **Il changelog pubblico è fermo al 2/8** | Manca il 3 agosto: **barcode artistico** e **transizioni video**, due funzioni che si vedono. Non le ho aggiunte oggi di proposito: `test-changelog.mjs` pretende che la versione in cima corrisponda a `AAAA.MM.GG-N`, quindi scriverle vorrebbe dire **prendere un numero di release** — e il motivo per cui il 2/8 e il 3/8 non l'hanno preso vale ancora oggi (due sessioni sullo stesso clone). Si chiude col primo numero che si prende, non prima |
-| **0e** | **Un ramo rosso non ferma il deploy, e nessuno lo dice** | Scoperto il 3/8: la CI è un cancello sul **ramo**, Vercel pubblica lo stesso. Per dodici ore «main è rosso» ha voluto dire «il difetto è **online**», e nessun documento avvertiva che le due cose coincidono. Il rimedio non è per forza bloccare il deploy — è che **chi legge un rosso sappia che sta guardando la produzione** |
+| **0d** | **Il changelog pubblico salta due funzioni del 3/8** | ⚠️ **Corretta**: non è più «fermo al 2/8» — le release 100, 101 e 102 ci sono. Ma **barcode artistico** e **transizioni video**, consegnate il 3/8 senza numero, non sono in nessuna voce: chi legge `/changelog` non sa che esistono. Si chiude infilandole nella prossima release che prende un numero |
+| **0e** | **Un ramo rosso non ferma il deploy, e nessuno lo dice** | Scoperto il 3/8: la CI è un cancello sul **ramo**, Vercel pubblica lo stesso. Per dodici ore «main è rosso» ha voluto dire «il difetto è **online**», e nessun documento avvertiva che le due cose coincidono. Il rimedio non è per forza bloccare il deploy — è che **chi legge un rosso sappia che sta guardando la produzione**. ⚠️ Esiste già una issue per questo, la **#5** («sorveglianza giornaliera di CI e roadmap»): aperta il 31/7 e mai eseguita |
+| **0f** | **La voce 25 descrive un mondo che non esiste più** | Trovata rileggendo dopo i commit dell'altra sessione. Dice «Ci sono **quattro URL**» e «le sezioni `gratis` e `how` **restano in italiano**»: dalla release 100 i locale sono **nove** e quel difetto è **corretto**. Resta vera solo la seconda metà — `page_content` **non ha una dimensione lingua** (verificato: zero occorrenze di `locale` in `page-content-store.ts`), quindi i testi del pannello sono ancora condivisi fra tutte le home. Il gate non poteva accorgersene: il testo di una voce non è fra le stringhe che sorveglia. **È la terza volta oggi che la coda descrive il passato**, ed è l'argomento più forte per la 0a |
 
 #### 1 · Bugie vive — piccole tutte, e su pagine che la gente legge
 
 | | Voce | Perché qui |
 |---|---|---|
-| **1** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu |
-| **2** | **29a** — la frase del PSD «ogni livello diventa un oggetto separato e **modificabile**» | La roadmap stessa dice «quella frase va corretta subito». Vale come oggetto, non come testo: le scritte diventano immagini. Una riga, e non aspetta il resto della voce 29 |
-| **3** | **25a** — le sezioni `gratis` e `how` **restano in italiano** su `/en_us`, `/pt_pt`, `/ru_ru` | Non è una funzione mancante: è un **difetto vivo** su pagine indicizzate che dichiarano `lang="en-US"` con hreflang. La parte editoriale della voce 25 è tua; questa parte è un guasto |
+| **1** | **30** — il listino promette due cose che il codice non fa | Innocua oggi (nessuno può pagare), **pubblicità ingannevole dal minuto dopo** che accendi Stripe. Si chiude riscrivendo due righe, o costruendo le due funzioni: è una scelta di prodotto, e la fai tu. **È l'unica rimasta in questo scaglione** |
+| ✅ | ~~**29a** — la frase del PSD «modificabile»~~ | **Chiusa dall'altra sessione il 3/8** (`b4991ff`): il menu prometteva testi modificabili e non lo sono |
+| ✅ | ~~**25a** — le sezioni `gratis` e `how` in italiano sulle home straniere~~ | **Chiusa dalla release 100**: le home inglese, portoghese e russa hanno contenuti editoriali propri. E i locale sono passati da 4 a **9** (arabo con RTL, cinese semplificato e tradizionale, giapponese, coreano) |
 
 #### 2 · Le tue richieste, tutte piccole
 
 | | Voce | Perché qui |
 |---|---|---|
-| **4** | **24** — copertina dell'articolo del blog | La vuoi per pubblicare, e il blog è il motore SEO che alimenta la sitemap. Attenzione alla trappola già scritta: `sanificaArticolo` ricostruisce il literal campo per campo |
-| **5** | **23** — Analytics sotto l'avatar | Mezz'ora di codice, il confine è la prova (`test-analytics-mie` conta `a[href="/analytics"]`, e quelle voci non sono link) |
-| **6** | **28** — come si aggiunge un elemento | Manca il documento, non la macchina. E porta con sé un **controllo di parità** fra i due cataloghi tenuti a mano, che oggi possono divergere in silenzio |
+| **2** | **24** — copertina dell'articolo del blog | La vuoi per pubblicare, e il blog è il motore SEO che alimenta la sitemap. Attenzione alla trappola già scritta: `sanificaArticolo` ricostruisce il literal campo per campo |
+| **3** | **23** — Analytics sotto l'avatar | Mezz'ora di codice, il confine è la prova (`test-analytics-mie` conta `a[href="/analytics"]`, e quelle voci non sono link) |
+| **4** | **28** — come si aggiunge un elemento | Manca il documento, non la macchina. E porta con sé un **controllo di parità** fra i due cataloghi tenuti a mano, che oggi possono divergere in silenzio |
 
 #### 3 · I lavori grossi, in ordine di ritorno
 
 | | Voce | Perché in questa posizione |
 |---|---|---|
-| **7** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
-| **8** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
-| **9** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI |
-| **10** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
-| **11** | **7** — editoriale completo, e poi RTL/CJK | Apre mercati, ma dopo che la 25 ha reso vere le quattro home che già esistono |
-| **12** | **9** — SDK plugin e workflow n8n | n8n è vivo e nostro; nel repository è ancora **solo una parola** |
-| **13** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
-| **14** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, dopo che la frase (1·2) è stata corretta |
-| **15** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| **5** | **6** — Studio Video: ritaglio e keyframe *(proposta nostra)* | Erano quattro, ne restano **due**. ⚠️ Ma le due che restano **non le ha chieste Marco**: le ha aggiunte una nostra revisione del codice il 31/7 (`ddca996`), che aveva trovato incompleta la lista dei mancanti. Le altre due — animazione dei testi e transizioni — erano lavoro dovuto, e sono chiuse. Queste due sono una **proposta**, e vanno lette così: restano in coda perché ci sembrano giuste, non perché siano state promesse |
+| **6** | **4** — Reel automatici | Il motore c'è tutto; il lavoro è **decidere il ritmo**. È la funzione con più richiamo per chi arriva dai social |
+| **7** | **15** — Hero: modelli professionali | Viene **prima** della 12: i modelli a livelli veri sono anche il termine di paragone con cui giudicare quello che genererà l'AI |
+| **8** | **12** — Hero: generazione AI con i livelli separati | Dopo la 15, per il motivo qui sopra |
+| **9** | **25b** — `page_content` non ha una dimensione lingua | ⚠️ **È la metà della voce 25 che è rimasta vera** dopo la release 100. I testi modificabili dal pannello sono **condivisi fra tutte e nove le home**: cambiarli in italiano li cambia anche in arabo. Adesso pesa più di prima, perché le home sono passate da quattro a nove. Il confine resta **editoriale e tuo**: una lingua senza redazione propria eredita l'italiano o non mostra niente? |
+| **10** | **9** — SDK plugin e workflow n8n | n8n è vivo e nostro; nel repository è ancora **solo una parola** |
+| **11** | **10** — adapter distribuito del rate-limit | La giuntura è pronta dal 24/7. Diventa urgente solo con più istanze, che oggi non ci sono |
+| **12** | **29b** — PSD coi testi che restano testo, e DXF | Il lavoro vero della voce 29, adesso che la frase è stata corretta |
+| **13** | **11** — Hero: coppia desktop+mobile | Ultima fra le mie **non** per importanza: pretende un cambio al modello dati che tocca editor, miniature, export e i progetti esistenti. Farla prima significa rifarla |
+| ✅ | ~~**7** — editoriale completo, RTL e CJK~~ | **Chiusa dall'altra sessione il 3/8** (`a95965f`, `228eafd`): nove home, arabo da destra a sinistra al primo caricamento, descrizioni CJK complete |
 
 #### 4 · Le costruisco spente — l'interruttore è tuo
 
 | | Voce | Che cosa aspetta da te |
 |---|---|---|
-| **16** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi |
-| **17** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
+| **14** | **26** — prezzi per mercato | I price id per valuta si creano su Stripe. E **prima** va chiuso il difetto che c'è già con una valuta sola: un solo `STRIPE_PRICE_ID` contro quattro prezzi promessi. ⚠️ Con nove home invece di quattro, questa voce è cresciuta insieme a loro |
+| **15** | **22** — anima una foto | Scegliere il modello e **aprire la spesa**: qui ogni clic costa soldi veri |
 
 ---
 
@@ -281,6 +305,7 @@ release 75**, il 31/7. La sua sezione è più sotto.)*
 | **2j · il «+» da telefono nell'editor vero** | Sapere **cosa deve succedere** quando lo si preme |
 | **Sito di prova gemello** — *aggiunta il 30/7 e mai entrata in nessuna coda* | Costa **zero** (ramo `staging` su Vercel + ramo del database su Neon), ma tocca due account che sono suoi. Va fatto **prima** dei beta tester: da quando qualcuno usa il sito davvero, provare in produzione smette di essere accettabile |
 | **`--destructive` dal 45% al 40%** | È un colore del **marchio**: misurato e pronto da una riga (contrasto 4,32 → 5,22), non è mio da decidere |
+| 🔴 **Quattro rami, due pull request e cinque issue lasciati aperti** — *trovati il 3/8 cercando i lavori in corso* | ⛔ **Sono sul profilo di Marco: chiuderli è un gesto pubblico, non un riordino.** I rami `agent/fix-styled-line-color` e `agent/stabilize-beta-security` sono del **20 luglio** e stanno **426 e 427 commit indietro**: non si uniscono più, l'unica strada onesta è rifare il lavoro se serve ancora — il secondo tocca 21 file e 2.451 righe, quindi vale la pena guardarlo prima di buttarlo. Le PR **#7** (un documento da 462 righe) e **#8** (un template Pomerania) sono bozze ferme dal **31 luglio**, 70-74 commit indietro. Le issue **#3** (MCP remoto), **#4** (Template Factory), **#5** (sorveglianza giornaliera di CI e roadmap), **#6** (otto template pilota) e **#9** (Creators) **non sono citate da nessuna parte in ROADMAP.md**: sono una seconda coda, invisibile a chi legge questo file. ⚠️ Se la **#5** fosse stata viva, `main` non sarebbe rimasto rosso dodici ore. Marco decide, per ognuna: **tenere, rifare o chiudere** |
 | 🔴 **Il programma «Immaginia Creators»** — *comparso il 2/8 sera, mai deciso* | ⛔ **Una decisione di spesa, non un lavoro.** Tre commit (`56bb1e1`, `34e4648`, `bf5746f`) hanno portato `docs/IMMAGINIA-CREATORS.md` (920 righe) e una **sezione live su `/roadmap`** che promette «brief pagati» e «compensi reali, non royalty virtuali». Il documento quantifica: 250 €/mese × 12 creator × 3 mesi = 9.000 €, più 1.200 € di bonus, 1.800–2.500 € di revisione editoriale e 2.000–5.000 € di impostazione legale e fiscale — **totale indicativo 14.000–18.000 €**, escluso lo sviluppo. Zero righe in ROADMAP.md, CONTINUA.md, STATO.html, `changelog.ts`, LANCIO.md e nella coda canonica; nessuna prova in browser, benché il componente porti un `data-testid`. È anche ciò che ha tenuto `main` rosso. **Il confine**: oggi l'incasso è **zero** (Stripe non è configurato, la beta è aperta, tutti hanno il Pro gratis), quindi sarebbero 14–18k in uscita contro 0 in entrata. Il documento si difende dicendo «ipotesi di pianificazione, non offerte contrattuali» — ma la **pagina pubblica è più forte del documento**, e «si pagano compensi reali» letta da un creator è un'offerta. Marco decide **tre cose distinte**: se il programma s'ha da fare, se la sezione resta online nel frattempo, e con che budget |
 | **Chiavi OAuth, Stripe, certificato di posta, SSH del VPS, licenza dei contenuti** | Account personali. Guide pronte in `docs/CONFIGURAZIONE-SERVIZI-ESTERNI.md` e `LANCIO.md` |
 
