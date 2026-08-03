@@ -176,20 +176,35 @@ tutti erano visibili da qui.
 ⛔ **Rami, PR e issue non li chiudo io**: sono sul profilo di Marco e chiuderli è
 un gesto pubblico. Decidere che farne è nella lista «serve Marco».
 
-#### 0 · Debiti di coerenza — vengono prima di tutto, e sono miei
+#### 0 · Debiti di coerenza — ✅ **CHIUSI TUTTI E SEI il 3 agosto**
 
-Non sono lavori nuovi: sono i motivi per cui gli ultimi tre difetti sono
-passati. Finché restano, ogni altra voce di questa coda può sparire in silenzio
-come è sparita la 30.
+Non erano lavori nuovi: erano i motivi per cui i difetti degli ultimi giorni
+passavano. Chiusi in due tempi — la **0a** da sola perché chiudeva una
+categoria, le altre cinque in blocco su richiesta di Marco («prendile in
+blocco»), con la **release 103**.
+
+> **Che cosa è cambiato davvero.** Prima, una voce poteva sparire da una coda
+> senza che niente diventasse rosso — è successo alla 30. Adesso l'elenco che
+> sorveglia le code è a sua volta sorvegliato dalla tabella che tu leggi, in
+> tutte e due le direzioni. E le tre lezioni che questi difetti hanno insegnato
+> — un ramo rosso è già in produzione, un commento non è un collegamento, una
+> frase-chiave non attraversa un a capo — non sono in un diario: sono in
+> `CLAUDE.md` e in controlli che diventano rossi se qualcuno le toglie.
+>
+> ⚠️ **Quello che questi controlli NON possono fare**: nessuno di loro verifica
+> che il *testo* di una voce sia ancora vero. La 0f l'ha dimostrato — la voce 25
+> descriveva quattro home quando erano nove, e il gate era verde perché la voce
+> **esisteva**. Contro quello serve rileggere, e non c'è automatismo che
+> sostituisca la rilettura.
 
 | | Che cosa | Perché prima |
 |---|---|---|
 | ✅ **0a** | ~~`CODA_CANONICA` va derivata da ROADMAP.md~~ | **Chiusa il 3/8.** Ogni riga porta il numero della sua voce, e sei controlli nuovi legano l'elenco alla tabella **nelle due direzioni**: una voce aggiunta alla tabella e dimenticata nell'elenco è rossa (era il caso della 30), e una riga rimasta nell'elenco dopo che la voce è sparita dalla tabella pure (era il caso della 7). Dettaglio e collaudo nella sezione **«3 AGOSTO — l'elenco che sorvegliava tutti»** più sotto |
-| **0b** | **`PIANI_A_PAGAMENTO_ATTIVI` è codice morto**, e `/prezzi` non dichiara che non si può comprare | Il commento sopra la costante dice che è ciò «che impedisce alle pagine pubbliche di vendere un abbonamento che non si può comprare» e che «si cambia questa riga, non sei pagine». **Nessun file la importa**: cambiarla non cambia niente. La frase «i piani a pagamento sono in arrivo» su `/immaginia-vs-canva` è prosa scritta a mano, e `/prezzi` — la pagina dei prezzi — non la dice affatto: mostra Pro a 7,90 € con un pulsante «Passa a Pro» |
-| **0c** | **La sezione Creators non ha una prova in browser** | Porta un `data-testid="roadmap-creators-program"` che **nessun file usa**. È la superficie che ha tenuto `main` rosso dodici ore: è esattamente il caso per cui esiste la regola «una funzione senza prova in browser non è consegnata» |
-| **0d** | **Il changelog pubblico salta due funzioni del 3/8** | ⚠️ **Corretta**: non è più «fermo al 2/8» — le release 100, 101 e 102 ci sono. Ma **barcode artistico** e **transizioni video**, consegnate il 3/8 senza numero, non sono in nessuna voce: chi legge `/changelog` non sa che esistono. Si chiude infilandole nella prossima release che prende un numero |
-| **0e** | **Un ramo rosso non ferma il deploy, e nessuno lo dice** | Scoperto il 3/8: la CI è un cancello sul **ramo**, Vercel pubblica lo stesso. Per dodici ore «main è rosso» ha voluto dire «il difetto è **online**», e nessun documento avvertiva che le due cose coincidono. Il rimedio non è per forza bloccare il deploy — è che **chi legge un rosso sappia che sta guardando la produzione**. ⚠️ Esiste già una issue per questo, la **#5** («sorveglianza giornaliera di CI e roadmap»): aperta il 31/7 e mai eseguita |
-| **0f** | **La voce 25 descrive un mondo che non esiste più** | Trovata rileggendo dopo i commit dell'altra sessione. Dice «Ci sono **quattro URL**» e «le sezioni `gratis` e `how` **restano in italiano**»: dalla release 100 i locale sono **nove** e quel difetto è **corretto**. Resta vera solo la seconda metà — `page_content` **non ha una dimensione lingua** (verificato: zero occorrenze di `locale` in `page-content-store.ts`), quindi i testi del pannello sono ancora condivisi fra tutte le home. Il gate non poteva accorgersene: il testo di una voce non è fra le stringhe che sorveglia. **È la terza volta oggi che la coda descrive il passato**, ed è l'argomento più forte per la 0a |
+| ✅ **0b** | ~~`PIANI_A_PAGAMENTO_ATTIVI` è codice morto~~ | **Chiusa dalla release 103.** La leggono davvero `/prezzi` e `/immaginia-vs-canva`; su `/prezzi` compaiono il contrassegno «in arrivo», l'avviso che oggi non si compra nulla e un pulsante che non promette un acquisto. Il contrassegno della promozione sparisce quando i piani non sono attivi. Un controllo verifica che la costante sia letta nel **codice**, non in un commento — che è dove si nascondeva |
+| ✅ **0c** | ~~La sezione Creators non ha una prova in browser~~ | **Chiusa dalla release 103.** `e2e/smoke-creators.mjs`, nove controlli, quasi tutti in direzione **negativa**: che non torni a promettere denaro. Collaudata rimettendo nel DOM le frasi vecchie — quattro asserzioni su sette diventano rosse |
+| ✅ **0d** | ~~Il changelog salta due funzioni del 3/8~~ | **Chiusa dalla release 103**, che le racconta: barcode artistico e transizioni video, uscite senza numero e mai annunciate |
+| ✅ **0e** | ~~Un ramo rosso non ferma il deploy, e nessuno lo dice~~ | **Chiusa dalla release 103.** Scritto nella **regola 6** di `CLAUDE.md`, accanto alla riga sul deploy, con due controlli che gli impediscono di uscire in silenzio |
+| ✅ **0f** | ~~La voce 25 descrive un mondo che non esiste più~~ | **Chiusa dalla release 103.** Riscritta in tutte e tre le code su ciò che resta vero: `page_content` senza dimensione lingua, cresciuto da quattro superfici a nove |
 
 #### 1 · Bugie vive — piccole tutte, e su pagine che la gente legge
 
