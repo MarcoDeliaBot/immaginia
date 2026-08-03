@@ -1196,7 +1196,7 @@ export const nl: Record<TranslationKey, string> = {
   "collab.error": "Samenwerkingsgegevens zijn tijdelijk niet beschikbaar.",
   "collab.manage": "Beoordeling en versies beheren",
   "navbar.openPsd": "PSD met lagen",
-  "navbar.openPsd.desc": "Elke Photoshop-laag wordt een afzonderlijk bewerkbaar object",
+  "navbar.openPsd.desc": "Elke laag wordt een apart object. Tekst komt binnen als afbeelding, niet als tekst.",
   "navbar.openPsd.loading": "PSD-lagen lezen…",
   "navbar.openPsd.done": "{n} lagen uit de PSD geïmporteerd",
   "navbar.openPsd.partial": "{n} lagen geïmporteerd; {skipped} niet-ondersteunde lagen zijn overgeslagen",

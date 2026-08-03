@@ -1196,7 +1196,7 @@ export const sv: Record<TranslationKey, string> = {
   "collab.error": "Samarbetsdata är tillfälligt otillgänglig.",
   "collab.manage": "Hantera granskning och versioner",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Varje Photoshop-lager blir ett separat redigerbart objekt",
+  "navbar.openPsd.desc": "Varje lager blir ett separat objekt. Text kommer in som bilder, inte som text.",
   "navbar.openPsd.loading": "Läser PSD-lager…",
   "navbar.openPsd.done": "{n} lager importerades från PSD-filen",
   "navbar.openPsd.partial": "{n} lager importerades; {skipped} lager som inte stöds hoppades över",

@@ -29,6 +29,23 @@ const psdBuffer = Buffer.from(
     width: 200,
     height: 120,
     children: [
+      // ── UN LIVELLO DI TESTO VERO (3/8) ──
+      // Sta in CIMA e non in fondo di proposito: le verifiche qui sotto
+      // leggono gli oggetti per indice (`visible[2]`, `composites[1]`…), e un
+      // livello aggiunto in fondo li farebbe scorrere tutti. In cima diventa
+      // l'ultimo indice e non sposta niente.
+      //
+      // Porta `text` E `imageData` insieme perché è così che sono fatti i
+      // livelli di testo di Photoshop: il testo per l'editor, i pixel già
+      // disegnati accanto. Il nostro import legge i pixel e ignora il testo —
+      // ed è il fatto che la frase mostrata all'utente descrive.
+      {
+        name: "Titolo Photoshop",
+        left: 10,
+        top: 90,
+        text: { text: "Saldi di primavera" },
+        imageData: solid(80, 20, [15, 23, 42]),
+      },
       {
         name: "Top hidden",
         left: 120,
@@ -127,7 +144,7 @@ await chooser.setFiles({
 await page.waitForFunction(
   (count) =>
     window.__ed.canvas.getObjects().filter((object) => object.type === "image").length >=
-    count + 3,
+    count + 4,
   before,
   { timeout: 45_000 },
 );
@@ -167,11 +184,39 @@ console.log(
   JSON.stringify({ labels: imported.labels, left: imported.left, top: imported.top }),
 );
 
-check(imported.count === 3, "ogni livello bitmap diventa un oggetto Fabric separato");
+check(imported.count === 4, "ogni livello bitmap diventa un oggetto Fabric separato");
 check(
   imported.labels.join("|") ===
-    "Background|Brand group / Middle blue|Top hidden",
+    "Background|Brand group / Middle blue|Top hidden|Titolo Photoshop",
   "ordine e gerarchia dei nomi Photoshop sono conservati",
+);
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ⚠️ LE SCRITTE ARRIVANO COME IMMAGINI, E LA FRASE NEL MENU LO DEVE DIRE (3/8)
+//
+// Fino a oggi il menu prometteva «ogni livello diventa un oggetto separato e
+// MODIFICABILE». È vero come oggetto e falso come testo: chi importa un
+// volantino per correggere una parola scopre che non può, e lo scopre dopo
+// aver caricato il file. La frase è stata corretta in tutti e 32 i dizionari.
+//
+// Questa verifica NON guarda la frase — sarebbe una prova agganciata a una
+// parola tradotta, cioè la trappola già scritta in CLAUDE.md. Guarda il FATTO
+// che la frase descrive: dal PSD non nasce nessun oggetto di testo.
+//
+// Quindi il giorno in cui questa riga diventasse rossa NON è un guasto: vuol
+// dire che qualcuno ha reso i testi PSD davvero modificabili — e in quel caso
+// **va riscritta `navbar.openPsd.desc` in tutti e 32 i file**, altrimenti il
+// prodotto migliora e il menu continua a scusarsi.
+// ─────────────────────────────────────────────────────────────────────────────
+const testuali = await page.evaluate(() =>
+  window.__ed.canvas
+    .getObjects()
+    .filter((o) => ["textbox", "i-text", "text"].includes(o.type))
+    .map((o) => o.type),
+);
+check(
+  testuali.length === 0,
+  `un livello di TESTO Photoshop arriva come immagine, non come testo (${testuali.join(", ") || "nessun oggetto di testo"})`,
 );
 check(imported.visible[2] === false, "un livello PSD nascosto resta nascosto");
 check(
@@ -200,7 +245,7 @@ check(
   imported.sources.every((source) => source.startsWith("data:image/png;base64,")),
   "i bitmap importati vengono incorporati nel JSON del progetto",
 );
-check(/3 layers imported|3 livelli importati/i.test(imported.text), "l'esito dell'import e comunicato all'utente");
+check(/4 layers imported|4 livelli importati/i.test(imported.text), "l'esito dell'import e comunicato all'utente");
 check(
   externalRequests.length === externalRequestsBeforeImport,
   "il PSD viene elaborato localmente senza nuove richieste CDN o upload",
@@ -219,7 +264,7 @@ await page.waitForTimeout(500);
 check(
   (await page.evaluate(
     () => window.__ed.canvas.getObjects().filter((object) => object.type === "image").length,
-  )) === before + 3,
+  )) === before + 4,
   "Ripeti ripristina tutti i livelli PSD",
 );
 
@@ -230,7 +275,7 @@ await page.evaluate((json) => window.__ed.loadJson(json), savedJson);
 await page.waitForFunction(
   (count) =>
     window.__ed.canvas.getObjects().filter((object) => object.type === "image").length ===
-    count + 3,
+    count + 4,
   before,
   { timeout: 20_000 },
 );
@@ -249,7 +294,7 @@ const reloaded = await page.evaluate((previousCount) =>
   before,
 );
 check(
-  reloaded.length === 3 &&
+  reloaded.length === 4 &&
     reloaded[1].label === "Brand group / Middle blue" &&
     reloaded[2].visible === false &&
     Math.abs(reloaded[1].opacity - 0.4) < 0.02 &&

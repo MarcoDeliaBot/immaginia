@@ -1196,7 +1196,7 @@ export const da: Record<TranslationKey, string> = {
   "collab.error": "Samarbejdsdata er midlertidigt utilgængelige.",
   "collab.manage": "Administrer gennemgang og versioner",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Hvert Photoshop-lag bliver et separat redigerbart objekt",
+  "navbar.openPsd.desc": "Hvert lag bliver et separat objekt. Tekst kommer ind som billeder, ikke som tekst.",
   "navbar.openPsd.loading": "Læser PSD-lag…",
   "navbar.openPsd.done": "{n} lag importeret fra PSD-filen",
   "navbar.openPsd.partial": "{n} lag importeret; {skipped} lag, der ikke understøttes, blev sprunget over",

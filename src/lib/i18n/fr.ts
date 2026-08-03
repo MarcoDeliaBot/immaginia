@@ -1193,7 +1193,7 @@ export const fr: Record<TranslationKey, string> = {
   "collab.error": "Les données de collaboration sont momentanément indisponibles.",
   "collab.manage": "Gérer la révision et les versions",
   "navbar.openPsd": "PSD avec calques",
-  "navbar.openPsd.desc": "Chaque calque Photoshop devient un objet séparé et modifiable",
+  "navbar.openPsd.desc": "Chaque calque devient un objet séparé. Les textes arrivent en images, pas en texte.",
   "navbar.openPsd.loading": "Lecture des calques du PSD…",
   "navbar.openPsd.done": "{n} calques importés depuis le PSD",
   "navbar.openPsd.partial": "{n} calques importés ; {skipped} calques non pris en charge ont été ignorés",

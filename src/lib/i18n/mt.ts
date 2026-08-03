@@ -1196,7 +1196,7 @@ export const mt: Record<TranslationKey, string> = {
   "collab.error": "Id-data tal-kollaborazzjoni mhix disponibbli bħalissa.",
   "collab.manage": "Immaniġġja r-reviżjoni u l-verżjonijiet",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Kull saff ta' Photoshop isir oġġett separat li jista' jiġi editjat",
+  "navbar.openPsd.desc": "Kull saff isir oġġett separat. It-testi jaslu bħala stampi, mhux bħala test.",
   "navbar.openPsd.loading": "Qed jinqraw is-saffi tal-PSD…",
   "navbar.openPsd.done": "{n} saffi importati mill-PSD",
   "navbar.openPsd.partial": "Ġew importati {n} saffi; inqabżu {skipped} saffi mhux appoġġjati",

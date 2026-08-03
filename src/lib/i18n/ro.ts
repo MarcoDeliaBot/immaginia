@@ -1196,7 +1196,7 @@ export const ro: Record<TranslationKey, string> = {
   "collab.error": "Datele de colaborare nu sunt disponibile momentan.",
   "collab.manage": "Gestionează revizuirea și versiunile",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Fiecare strat Photoshop devine un obiect separat și editabil",
+  "navbar.openPsd.desc": "Fiecare strat devine un obiect separat. Textele ajung ca imagini, nu ca text.",
   "navbar.openPsd.loading": "Se citesc straturile PSD…",
   "navbar.openPsd.done": "{n} straturi importate din PSD",
   "navbar.openPsd.partial": "S-au importat {n} straturi; {skipped} straturi neacceptate au fost omise",

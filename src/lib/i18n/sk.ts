@@ -1196,7 +1196,7 @@ export const sk: Record<TranslationKey, string> = {
   "collab.error": "Údaje o spolupráci sú dočasne nedostupné.",
   "collab.manage": "Spravovať revíziu a verzie",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Každá vrstva Photoshopu sa stane samostatným upraviteľným objektom",
+  "navbar.openPsd.desc": "Každá vrstva sa stane samostatným objektom. Texty prídu ako obrázky, nie ako text.",
   "navbar.openPsd.loading": "Načítavajú sa vrstvy PSD…",
   "navbar.openPsd.done": "Z PSD importovaných {n} vrstiev",
   "navbar.openPsd.partial": "Importovaných {n} vrstiev; {skipped} nepodporovaných vrstiev bolo vynechaných",

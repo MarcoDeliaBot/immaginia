@@ -1193,7 +1193,7 @@ export const sq: Record<TranslationKey, string> = {
   "collab.error": "Të dhënat e bashkëpunimit janë përkohësisht të padisponueshme.",
   "collab.manage": "Menaxho rishikimin dhe versionet",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Çdo shtresë Photoshop bëhet objekt i veçantë dhe i redaktueshëm",
+  "navbar.openPsd.desc": "Çdo shtresë bëhet objekt i veçantë. Tekstet vijnë si imazhe, jo si tekst.",
   "navbar.openPsd.loading": "Po lexohen shtresat PSD…",
   "navbar.openPsd.done": "{n} shtresa u importuan nga PSD-ja",
   "navbar.openPsd.partial": "U importuan {n} shtresa; u anashkaluan {skipped} shtresa të pambështetura",

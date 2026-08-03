@@ -1196,7 +1196,7 @@ export const eu: Record<TranslationKey, string> = {
   "collab.error": "Lankidetza-datuak ez daude erabilgarri une honetan.",
   "collab.manage": "Kudeatu berrikuspena eta bertsioak",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Photoshopeko geruza bakoitza objektu bereizi eta editagarri bihurtzen da",
+  "navbar.openPsd.desc": "Geruza bakoitza objektu bereizi bihurtzen da. Testuak irudi gisa iristen dira, ez testu gisa.",
   "navbar.openPsd.loading": "PSD geruzak irakurtzen…",
   "navbar.openPsd.done": "{n} geruza inportatu dira PSDtik",
   "navbar.openPsd.partial": "{n} geruza inportatu dira; onartzen ez diren {skipped} geruza baztertu dira",

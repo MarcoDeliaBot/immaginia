@@ -1193,7 +1193,7 @@ export const ru: Record<TranslationKey, string> = {
   "collab.error": "Данные совместной работы временно недоступны.",
   "collab.manage": "Управление проверкой и версиями",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Каждый слой Photoshop становится отдельным редактируемым объектом",
+  "navbar.openPsd.desc": "Каждый слой становится отдельным объектом. Надписи приходят как изображения, а не как текст.",
   "navbar.openPsd.loading": "Чтение слоёв PSD…",
   "navbar.openPsd.done": "Импортировано слоёв из PSD: {n}",
   "navbar.openPsd.partial": "Импортировано {n} слоёв; пропущено неподдерживаемых: {skipped}",

@@ -1196,7 +1196,7 @@ export const sl: Record<TranslationKey, string> = {
   "collab.error": "Podatki o sodelovanju trenutno niso na voljo.",
   "collab.manage": "Upravljaj pregled in različice",
   "navbar.openPsd": "PSD with layers",
-  "navbar.openPsd.desc": "Vsaka plast Photoshop postane ločen predmet, ki ga je mogoče urejati",
+  "navbar.openPsd.desc": "Vsaka plast postane ločen predmet. Besedila pridejo kot slike, ne kot besedilo.",
   "navbar.openPsd.loading": "Branje plasti PSD…",
   "navbar.openPsd.done": "Iz PSD je bilo uvoženih {n} plasti",
   "navbar.openPsd.partial": "Uvoženih je bilo {n} plasti; {skipped} nepodprtih plasti je bilo izpuščenih",
