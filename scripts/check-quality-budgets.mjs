@@ -139,10 +139,22 @@ check(
 // 1.125 dal 2/8 (-21): le rotte del voto sulla roadmap (voce 8) l'avevano
 // portato a 1.157. Settima estrazione: i conteggi in cima al pannello sono
 // usciti in `lib/server/admin-conteggi.ts`, e il tetto e' sceso con loro.
+// 1.108 dal 2/8 (−18, ottava estrazione). ⚠️ E questa volta il tetto non ha
+// solo provocato l'estrazione: ha anche scoperto che stavo riportando un
+// verde falso. L'interruttore «Solo Pro» aveva portato il file a 1.153 su
+// 1.126, il gate lo diceva nel log — «Budget superati» — e io avevo
+// annunciato `npm run check` VERDE due volte, perché il comando finiva con
+// `; echo "exit=$?"`: quell'`echo` riesce sempre, quindi l'involucro
+// riportava zero mentre dentro c'era un rosso. Non ho letto il numero, ho
+// creduto alla scatola che lo conteneva — ed è la stessa famiglia della
+// verifica che passa per il motivo sbagliato, in una forma nuova.
+// Le tre rotte `manage-templates` hanno lasciato il lavoro sui DATI in
+// `lib/server/admin-templates.ts` e si sono tenute il controllo d'accesso,
+// che è l'unica cosa che una rotta deve sapere.
 check(
   "dimensione API admin.ts",
   lines("src/app/api/[[...route]]/admin.ts"),
-  1_126,
+  1_108,
   " righe",
 );
 // Terzo refactoring (24/7): il pannello Admin era il file client più grande

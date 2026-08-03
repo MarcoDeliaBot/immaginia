@@ -36,6 +36,8 @@
 // asserzione scritta due volte con due nomi diversi. Una verifica che ripete
 // un'altra e ne prende il merito è peggio che non averla.
 // ─────────────────────────────────────────────────────────────────────────────
+import { chromium } from "playwright";
+
 import { BASE_URL } from "./e2e-base.mjs";
 
 const ok = [];
@@ -92,6 +94,83 @@ try {
 
 } catch (e) {
   fail(`eccezione: ${e.message}`);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PARTE 2 — LA PARTE CHE SI VEDE (`/dev/modelli-pro-preview`)
+//
+// Marco ha chiesto di vedere la corona e la finestra: la pagina di anteprima
+// esiste per quello, e questa è la sua prova.
+//
+// ⚠️ La verifica che conta NON è «la finestra si apre»: è che **non si apra su
+// un modello libero**. Senza quella, una pagina che apre il paywall a ogni clic
+// passerebbe identica — e sarebbe rotta nel modo peggiore, perché chiederebbe
+// soldi per una cosa gratis.
+//
+// E si CONTA quante finestre si aprono, non se ce n'è almeno una: la prima
+// stesura della pagina montava il modale che il sito monta già per suo conto, e
+// ne comparivano DUE sovrapposte. A schermo erano identiche, quindi invisibile;
+// l'ha trovato Playwright, rifiutandosi di scegliere fra due elementi uguali.
+// Adesso quel numero è un'asserzione.
+// ─────────────────────────────────────────────────────────────────────────────
+{
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROMIUM_PATH || undefined,
+    args: ["--no-sandbox"],
+  });
+  try {
+    console.log("\n— la corona e la finestra, viste da chi non paga —");
+    const page = await browser.newPage({ viewport: { width: 1200, height: 950 } });
+    // L'`alert` del modello libero va chiuso da soli, altrimenti il clic non
+    // torna mai e la prova muore in timeout senza dire perché.
+    page.on("dialog", (d) => void d.dismiss().catch(() => {}));
+
+    await page.goto(`${BASE_URL}/dev/modelli-pro-preview`, {
+      waitUntil: "domcontentloaded",
+      timeout: 60_000,
+    });
+    await page.waitForSelector('[data-testid="pro-preview-griglia"]', { timeout: 30_000 });
+
+    const schede = page.locator('[data-testid="template-card"]');
+    const quante = await schede.count();
+    check(quante === 3, `tre modelli in pagina (${quante})`);
+
+    // La corona segue il DATO, non è decorazione: due su tre.
+    const corone = await page
+      .locator('[data-testid="pro-preview-griglia"] svg')
+      .evaluateAll((n) => n.filter((x) => x.classList.toString().includes("crown")).length);
+    check(corone === 2, `la corona sta sui DUE riservati, non su tutti (${corone})`);
+
+    // ⚠️ LA CONTROPROVA, PER PRIMA: il modello libero non deve chiedere soldi.
+    await schede.nth(1).click();
+    await page.waitForTimeout(900);
+    const dopoLibero = await page.locator('[role="dialog"]').count();
+    check(
+      dopoLibero === 0,
+      `un modello LIBERO non apre la finestra dell'abbonamento (${dopoLibero})`,
+    );
+
+    // E adesso quello riservato.
+    await schede.nth(0).click();
+    await page.waitForSelector('[role="dialog"]', { timeout: 10_000 });
+    const aperte = await page.locator('[role="dialog"]').count();
+    check(aperte === 1, `un modello RISERVATO apre UNA finestra sola (${aperte})`);
+
+    const testo = (await page.locator('[role="dialog"]').first().innerText()).replace(/\s+/g, " ");
+    check(/Pro/i.test(testo), `e la finestra propone l'abbonamento (${testo.slice(0, 44)}…)`);
+
+    // Il riquadro che dichiara i limiti dell'anteprima: se sparisse, la pagina
+    // comincerebbe a sembrare una prova di sicurezza, e non lo è.
+    check(
+      (await page.locator('[data-testid="pro-preview-nota"]').count()) === 1,
+      "la pagina dichiara che NON prova il rifiuto del server",
+    );
+    await page.close();
+  } catch (e) {
+    fail(`eccezione nell'anteprima: ${e.message}`);
+  } finally {
+    await browser.close();
+  }
 }
 
 console.log(`\n═══ RISULTATO: ${ok.length} ok, ${ko.length} falliti ═══`);

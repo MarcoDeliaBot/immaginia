@@ -61,6 +61,11 @@ import {
 import { getProductKpis } from "@/lib/server/product-kpis";
 import { rowsOf, type SqlRow } from "@/lib/server/sql-rows";
 import {
+  elencoTemplateAdmin,
+  modificaTemplate,
+  togliTemplate,
+} from "@/lib/server/admin-templates";
+import {
   analiticaAttivita,
   analiticaFeedback,
   analiticaProgetti,
@@ -860,27 +865,16 @@ const app = new Hono<{ Variables: AdminVariables }>()
   // ── GESTIONE TEMPLATE (Marco 22/7): verifica/rinomina/riassegna/cancella,
   //    su template di QUALUNQUE proprietario (a differenza di /templates/:id,
   //    queste rotte NON filtrano per l'utente in sessione). ──
+  // I dati stanno in `lib/server/admin-templates.ts` (2/8): qui resta il
+  // permesso, che è la sola cosa che una rotta deve sapere.
   .get("/manage-templates", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
-      const r: any = await db.execute(sql`
-        SELECT p."id", p."name", p."thumbnailUrl" AS "thumbnailUrl",
-               p."width", p."height", p."isPro" AS "isPro", p."userId" AS "userId",
-               u."email" AS "ownerEmail", u."name" AS "ownerName",
-               to_char(p."updatedAt", 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "updatedAt"
-        FROM "project" p
-        LEFT JOIN "user" u ON u."id" = p."userId"
-        WHERE p."isTemplate" = true AND p."deletedAt" IS NULL
-        ORDER BY p."updatedAt" DESC
-        LIMIT 300
-      `);
-      const list = rowsOf(r);
-      return c.json({ ok: true, list });
+      return c.json({ ok: true, list: await elencoTemplateAdmin() });
     } catch (e) {
       return c.json({ ok: false, error: String(e).slice(0, 200), list: [] });
     }
   })
-  // elenco compatto (id + email) per la tendina "assegna a"
   .get("/users-list", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     try {
@@ -894,6 +888,7 @@ const app = new Hono<{ Variables: AdminVariables }>()
     }
   })
   // rinomina e/o riassegna il proprietario di un template
+  // rinomina, riassegna il proprietario e/o riserva agli abbonati
   .patch(
     "/manage-templates/:projectId",
     zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
@@ -903,13 +898,9 @@ const app = new Hono<{ Variables: AdminVariables }>()
         name: z.string().trim().min(1).max(200).optional(),
         userId: z.string().min(1).max(100).optional(),
         // ⚠️ L'INTERRUTTORE CHE MANCAVA (2/8). Il flag `isPro` esisteva sulla
-        // colonna dal 21/7, e il badge PRO pure, ma NESSUNA rotta lo scriveva
-        // mai a `true`: le due qui sotto lo mettono esplicitamente a `false`
-        // quando pubblicano o tolgono un modello, e nel resto del repository
-        // l'unico `isPro: true` sta dentro l'`.omit()` che ne VIETA la
-        // scrittura dal salvataggio automatico. Un flag che nessuno può
-        // accendere vale sempre falso, e un badge appeso a un flag così è
-        // soltanto una scritta.
+        // colonna dal 21/7 e il badge PRO pure, ma nessuna rotta lo scriveva
+        // mai a `true`: un flag che nessuno può accendere vale sempre falso, e
+        // un badge appeso a un flag così è soltanto una scritta.
         isPro: z.boolean().optional(),
       }),
     ),
@@ -921,51 +912,27 @@ const app = new Hono<{ Variables: AdminVariables }>()
         return c.json({ error: "nothing-to-update" }, 400);
       }
       try {
-        // riassegnare l'owner è azione forte → solo superuser/chiave
+        // Riassegnare il proprietario e riservare agli abbonati sono le due
+        // azioni forti: la prima sposta la roba di qualcuno, la seconda cambia
+        // il listino. Stesso permesso.
         if (userId && !(await allowSuper(c))) {
           return c.json({ error: "reassign-forbidden" }, 403);
         }
-        // Riservare un modello agli abbonati è una decisione di LISTINO, non
-        // di catalogo: cambia cosa si compra. Sta allo stesso livello del
-        // riassegnare un proprietario, quindi chiede lo stesso permesso.
         if (isPro !== undefined && !(await allowSuper(c))) {
           return c.json({ error: "pro-forbidden" }, 403);
         }
-        if (userId) {
-          const u = await db
-            .select({ id: users.id })
-            .from(users)
-            .where(eq(users.id, userId))
-            .limit(1);
-          if (!u[0]) return c.json({ error: "target-user-not-found" }, 404);
+        const esito = await modificaTemplate(projectId, { name, userId, isPro });
+        if (!esito.ok) {
+          return c.json({ error: esito.errore }, esito.errore === "not-found" ? 404 : 404);
         }
-        const patch: Record<string, unknown> = { updatedAt: new Date() };
-        if (name) patch.name = name;
-        if (userId) patch.userId = userId;
-        // `!== undefined` e non `if (isPro)`: con la seconda forma SPEGNERE
-        // il Pro sarebbe impossibile, perché `false` è falsy e il campo non
-        // entrerebbe mai nella patch. Un interruttore che accende e non spegne
-        // è peggio di nessun interruttore.
-        if (isPro !== undefined) patch.isPro = isPro;
-        const data = await db
-          .update(projects)
-          .set(patch)
-          .where(and(eq(projects.id, projectId), eq(projects.isTemplate, true)))
-          .returning({
-            id: projects.id,
-            name: projects.name,
-            userId: projects.userId,
-            isPro: projects.isPro,
-          });
-        if (!data[0]) return c.json({ error: "not-found" }, 404);
-        return c.json({ ok: true, data: data[0] });
+        return c.json({ ok: true, data: esito.data });
       } catch (e) {
         return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
       }
     },
   )
-  // cancella: ?mode=unpublish (toglie da template, il progetto resta all'owner)
-  // oppure ?mode=purge (soft-delete: sparisce ovunque; solo superuser)
+  // ?mode=unpublish toglie dai template (il progetto resta all'owner);
+  // ?mode=purge lo fa sparire ovunque (soft-delete, solo superuser)
   .delete(
     "/manage-templates/:projectId",
     zValidator("param", z.object({ projectId: z.string().min(1).max(100) })),
@@ -977,26 +944,14 @@ const app = new Hono<{ Variables: AdminVariables }>()
         if (mode === "purge" && !(await allowSuper(c))) {
           return c.json({ error: "purge-forbidden" }, 403);
         }
-        const patch: Record<string, unknown> =
-          mode === "purge"
-            ? { deletedAt: new Date(), isTemplate: false, updatedAt: new Date() }
-            : { isTemplate: false, updatedAt: new Date() };
-        const data = await db
-          .update(projects)
-          .set(patch)
-          .where(eq(projects.id, projectId))
-          .returning({ id: projects.id, name: projects.name });
-        if (!data[0]) return c.json({ error: "not-found" }, 404);
-        return c.json({ ok: true, mode, data: data[0] });
+        const data = await togliTemplate(projectId, mode);
+        if (!data) return c.json({ error: "not-found" }, 404);
+        return c.json({ ok: true, mode, data });
       } catch (e) {
         return c.json({ ok: false, error: String(e).slice(0, 200) }, 500);
       }
     },
   )
-  // ── ANTIFRODE (blocco 3, 24/7): coda di revisione + diagnostica del
-  // limitatore. Dal 31/7 porta anche lo STATO di moderazione di ognuno: senza,
-  // il pannello offrirebbe «limita» a chi è già limitato e non direbbe chi
-  // l'ha deciso. ──
   .get("/abuse", async (c) => {
     if (!(await allow(c))) return c.json({ error: "Unauthorized" }, 401);
     const queue = await getAbuseQueue();

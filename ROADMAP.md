@@ -791,6 +791,39 @@ giusto e in posizione, ma comincia a mordere il giorno in cui la beta si chiude.
 E attenzione: la beta si chiude **solo con la stringa esatta `false`** — un
 `=0` o un `=no` la lasciano aperta in silenzio, e c'è un test che lo dice.
 
+### ⚠️ CORREZIONE — avevo annunciato un verde che non c'era
+
+Dopo il push ho scoperto che `npm run check` **non era mai stato exit 0**. Il
+comando finiva con `; echo "exit=$?"`, e quell'`echo` riesce sempre: la
+notifica riportava zero parlando dell'`echo`, non del controllo. Nel log
+c'era scritto **«Budget superati: dimensione API admin.ts»** — l'interruttore
+«Solo Pro» aveva portato il file a **1.153 righe su un tetto di 1.126**, e
+`main` è rimasto rosso finché non me ne sono accorto.
+
+È la famiglia della *verifica che passa per il motivo sbagliato*, in una forma
+che non avevo ancora visto: non ho letto il numero, **ho creduto alla scatola
+che lo conteneva**. La regola che ne esce è secca — il codice di uscita si
+legge dal comando, mai da un involucro che ne aggiunge un altro dopo.
+
+Pagato come si paga qui: **ottava estrazione**. Le tre rotte
+`manage-templates` hanno lasciato il lavoro sui dati in
+`lib/server/admin-templates.ts` e si sono tenute il controllo d'accesso, che è
+l'unica cosa che una rotta deve sapere. **1.153 → 1.108, e il tetto scende con
+la misura.** Il modulo è dichiarato fra i propagatori voluti: «nessun template»
+e «non riesco a leggerli» sono due risposte diverse, e a distinguerle è la
+rotta.
+
+### E l'anteprima che Marco ha chiesto
+
+`/dev/modelli-pro-preview` mostra la corona e la finestra «Passa a Pro» con i
+componenti veri, forzando il solo stato «non sei abbonato» — che con la beta
+aperta non si otterrebbe. La pagina **dichiara di non provare il rifiuto del
+server**, perché un lucchetto disegnato non dice niente sulla porta.
+⚠️ Scrivendola ho montato il modale che il sito monta già: in pagina ce n'erano
+**due sovrapposte**, invisibili a occhio perché identiche. L'ha trovato
+Playwright, rifiutandosi di scegliere fra due elementi uguali — e adesso quel
+numero è un'asserzione della prova.
+
 **Verificato**: `npm run check` exit 0 · 5 prove unitarie sulla regola, con
 **controprova** (tolta la scorciatoia della beta, 2 diventano rosse) · 4 prove
 sulla porta vera, chiamata senza cookie · e le quattro suite che toccano i

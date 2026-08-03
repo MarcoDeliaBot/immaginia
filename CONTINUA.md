@@ -836,6 +836,29 @@ Con la beta aperta tutti sono Pro: marcare un modello «Solo Pro» oggi non bloc
 nessuno. Comincia a mordere a beta chiusa — e la beta si chiude SOLO con la
 stringa esatta `false` (un `=0` la lascia aperta in silenzio: c'e' un test).
 
+### ⚠️ AVEVO ANNUNCIATO UN VERDE CHE NON C'ERA
+
+`npm run check` non e' mai stato exit 0. Il comando finiva con
+`; echo "exit=$?"` e quell'`echo` riesce SEMPRE: la notifica riportava zero
+parlando dell'echo, non del controllo. Nel log: «Budget superati: dimensione
+API admin.ts» — l'interruttore «Solo Pro» aveva portato il file a 1.153 su
+1.126, e main e' rimasto rosso finche' non me ne sono accorto.
+Non ho letto il numero: ho creduto alla scatola che lo conteneva. Il codice di
+uscita si legge dal comando, mai da un involucro che ne aggiunge un altro dopo.
+
+Pagato con l'OTTAVA ESTRAZIONE: le tre rotte `manage-templates` hanno lasciato
+il lavoro sui dati in `lib/server/admin-templates.ts` e tenuto il controllo
+d'accesso. 1.153 → 1.108, tetto sceso a 1.108. Il modulo e' dichiarato fra i
+propagatori voluti (la rotta distingue «vuoto» da «irraggiungibile»).
+
+### L'anteprima chiesta da Marco
+
+`/dev/modelli-pro-preview`: corona e finestra coi componenti veri, forzando il
+solo stato «non sei abbonato». La pagina dichiara di NON provare il rifiuto del
+server. ⚠️ Scrivendola avevo montato il modale che il sito monta gia': due
+finestre sovrapposte, invisibili perche' identiche. L'ha trovato Playwright, e
+adesso il conteggio e' un'asserzione.
+
 Verificato: npm run check exit 0 · 5 unitarie con controprova · 4 sulla porta
 vera senza cookie · quattro suite del browser tornate verdi.
 
