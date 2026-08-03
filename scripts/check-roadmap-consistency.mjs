@@ -2371,6 +2371,22 @@ check(
   VOCI_TABELLA.length > 0,
   `la tabella «Miei» espone le sue voci (${VOCI_TABELLA.length} trovate)`,
 );
+// ⚠️ E OGNI RIGA DEVE ESSERE STATA CAPITA, non solo qualcuna (3/8).
+// Il buco che restava dopo tutto il resto: il riconoscitore pretende la forma
+// `| N | **Titolo**`, quindi una riga scritta senza numero o senza grassetto
+// verrebbe SALTATA IN SILENZIO — e una voce saltata è di nuovo una voce
+// invisibile, cioè il difetto che questo blocco esiste per chiudere, rientrato
+// dalla finestra. Qui si contano le righe-dati della tabella e si pretende che
+// il numero coincida con quelle riconosciute: se qualcuno scrive una voce in
+// un'altra forma, il gate lo dice invece di ignorarla.
+const righeDati = roadmap
+  .slice(inizioMiei, inizioNonMiei)
+  .split(/\r?\n/)
+  .filter((r) => r.startsWith("|") && !r.startsWith("|---") && !r.startsWith("| # |"));
+check(
+  righeDati.length === VOCI_TABELLA.length,
+  `ogni riga della tabella è stata riconosciuta (${VOCI_TABELLA.length} su ${righeDati.length})`,
+);
 // ⚠️ OGNI RIGA DELL'ELENCO PORTA UN NUMERO. Senza questo, aggiungere una riga
 // senza `voce` la farebbe sfuggire ai due controlli qui sotto — cioe' si
 // ricostruirebbe il buco appena chiuso, un livello piu' in basso.

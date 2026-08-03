@@ -273,10 +273,36 @@ della «verifica che passa per il motivo sbagliato» in una forma nuova: falliva
 per il motivo giusto e lo **raccontava male**. Nessuno se ne sarebbe accorto
 senza rompere il controllo apposta.
 
+### Il buco che restava, e la prova che non provava niente
+
+Il riconoscitore pretende la forma `| N | **Titolo**`: una riga scritta in
+un'altra forma sarebbe stata **saltata in silenzio**, cioè una voce invisibile
+di nuovo. Aggiunto un settimo controllo che conta le righe-dati della tabella e
+pretende che coincidano con quelle riconosciute.
+
+⚠️ **E la sua prova, la prima volta, è passata senza provare niente.** Risultava
+verde, e sembrava dire che il controllo non funzionasse. Il difetto era nella
+prova: dopo `git checkout -- ROADMAP.md` il file torna **CRLF**, e il `perl` che
+inseriva la riga finta si ancorava a `$` senza tenere conto del `\r` — la
+sostituzione non avveniva, e il gate girava su un file intatto.
+
+Qui è andata bene perché ci si aspettava un rosso e non è arrivato. Il caso
+pericoloso è l'inverso: guastare, vedere un rosso, e concludere che il controllo
+funziona mentre falliva per un altro motivo. **La prova di una prova è
+verificare che il guasto sia entrato davvero** — `grep -c "^| 31 |"` doveva dare
+`1` e dava `0`.
+
+⚠️ Nota di metodo: lo script di collaudo faceva `git checkout` anche sul file
+del gate, che era ancora **non committato**. All'ultimo giro ha ripristinato il
+controllo appena scritto e ha cancellato il backup. Riscritto. Chi collauda un
+file non ancora committato non lo mette nella stessa riga di `git checkout` dei
+file che vuole ripristinare.
+
 ### Verifica
 
-`test:roadmap-consistency` **494/494** (erano 488), typecheck pulito, lint a
-zero warning.
+`test:roadmap-consistency` **495/495** (erano 488), typecheck pulito, lint a
+zero warning. Cinque guasti introdotti apposta, cinque rossi per il motivo
+giusto — il quinto solo dopo aver corretto la prova.
 
 ---
 

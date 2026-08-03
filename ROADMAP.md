@@ -470,6 +470,7 @@ di nominarle. Le frasi restano dichiarate; a diventare obbligatoria è la loro
 |---|---|
 | la tabella «Miei» è al suo posto | che il parser trovi zero righe e i controlli passino a vuoto |
 | espone le sue voci (15 trovate) | lo stesso, detto col numero |
+| **ogni riga della tabella è stata riconosciuta** | il riconoscitore pretende la forma `\| N \| **Titolo**`: una riga scritta in un altro modo verrebbe **saltata in silenzio**, e una voce saltata è di nuovo una voce invisibile — il difetto rientrato dalla finestra |
 | ogni riga dichiara la sua voce | una riga senza numero sfuggirebbe ai due seguenti — cioè si ricostruirebbe il buco un livello più in basso |
 | ogni voce della tabella ha la sua riga | **il caso della 30** |
 | nessuna riga sopravvive alla sua voce | **il caso della 7**: chiudendola andavano tolte tre righe da tre file, e nessuno lo imponeva |
@@ -486,6 +487,23 @@ uno per uno, guastando apposta e ripristinando:
 | riga della voce 4 tolta dalla tabella | 🔴 `fantasmi: 4` |
 | `voce:` tolto a una riga dell'elenco | 🔴 `senza: SDK plugin` |
 | due righe sullo stesso numero | 🔴 `doppie: 4` |
+| riga scritta in una forma non riconosciuta | 🔴 `riconosciuta (15 su 16)` |
+
+### ⚠️⚠️ E una prova che è passata senza provare niente
+
+La quinta prova, la prima volta, è risultata **verde** — e sembrava dire che il
+controllo non funzionava. Il difetto era **nella prova**: dopo un
+`git checkout -- ROADMAP.md` il file torna con fine-riga **CRLF**, e il `perl`
+che inseriva la riga finta si ancorava a `$` senza tenere conto del `\r`. La
+sostituzione non è mai avvenuta, quindi il gate girava su un file **intatto** e
+diceva giustamente verde.
+
+Il rischio vero non è quello che è successo — un verde su un guasto mai
+introdotto si nota, perché ci si aspettava un rosso. È il **caso inverso**:
+guastare qualcosa, vedere un rosso, e concludere che il controllo funziona
+mentre stava fallendo per un motivo diverso. **La prova di una prova è
+verificare che il guasto sia entrato davvero**, non che il colore sia cambiato:
+qui `grep -c "^| 31 |"` doveva rispondere `1` e rispondeva `0`.
 
 ### ⚠️ E il collaudo ha trovato un difetto NEL CONTROLLO
 
