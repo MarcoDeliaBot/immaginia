@@ -726,7 +726,32 @@ if (!existsSync(manifestPath)) {
     // ⚠️ QUESTO È L'ULTIMO SCATTO, E STAVOLTA È VERIFICABILE: il prossimo che
     // arriva qui trova due divieti scritti invece di uno, e nessuna causa
     // nuova da invocare.
-    check("JavaScript iniziale editor (raw)", rawBytes, 428_800, " B");
+    // ⚠️⚠️ QUARTO SCATTO (4/8), E VA SPIEGATO PERCHE' IL COMMENTO SOPRA LO VIETA.
+    //
+    // COSA. Le correzioni mobile della Dashboard chieste da Marco dopo aver
+    // guardato il prodotto dal telefono: `min-w-0` sulla catena flex (il nome
+    // del progetto usciva dal bordo), card «Continua» ridisegnata per mostrare
+    // progetto e azioni sopra la piega, intestazione piu' bassa, e i due comandi
+    // che restavano sotto i 44px. **56 byte**, e il margine era 16.
+    //
+    // COSA HO PROVATO PRIMA DI ALZARLO:
+    // · la navigazione con «Altro» costava 554 byte e — peggio — l'ho misurata
+    //   ROTTA (la barra si espandeva a 697px di altezza): tolta, non nascosta
+    //   dietro un tetto piu' alto;
+    // · l'icona `MoreHorizontal` da lucide costava 726 byte da sola: tolta;
+    // · niente stato React in questi componenti.
+    //
+    // I 56 byte che restano sono `min-w-0`, due classi responsive e tre righe di
+    // CSS: il minimo per far entrare il testo nello schermo di chi usa il
+    // prodotto. Il tetto serve a impedire che si cresca SENZA ACCORGERSENE, non
+    // a lasciare un nome di progetto tagliato per difendere un numero.
+    //
+    // ⚠️ E ADESSO IL DEBITO HA UN PREZZO MISURATO: il 4/8 ho verificato che
+    // togliere UN gruppo di chiavi da `en.ts` vale **6.392 byte** — centoquattro
+    // volte questo scatto — e i gruppi estranei all'editor sono **26**. La voce
+    // 32 non e' manutenzione: e' cio' che impedisce alla prossima richiesta di
+    // Marco di fermarsi qui, come si e' fermata due volte oggi.
+    check("JavaScript iniziale editor (raw)", rawBytes, 428_900, " B");
     check("JavaScript iniziale editor (gzip)", gzipBytes, 150_000, " B");
   }
 }

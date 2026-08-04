@@ -79,7 +79,7 @@ export const DashboardHeader = () => {
       // Due campi con lo stesso `data-testid` avrebbero risolto la grafica e
       // rotto i test (e confuso chi usa uno screen reader): meglio uno solo che
       // cambia posto.
-      className="sticky top-0 z-40 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-200 bg-white px-3 py-2 sm:px-4 lg:h-[72px] lg:flex-nowrap lg:gap-4 lg:px-6 lg:py-0"
+      className="sticky top-0 z-40 flex w-full min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white px-3 py-1.5 sm:px-4 sm:py-2 lg:h-[72px] lg:flex-nowrap lg:gap-4 lg:px-6 lg:py-0"
     >
       {/* Identità. Su desktop il logo era sparito del tutto. */}
       <Link
@@ -131,7 +131,7 @@ export const DashboardHeader = () => {
             }}
             placeholder={t("dash.header.search")}
             data-testid="dash-search"
-            className="h-[42px] w-full rounded-[12px] border border-slate-200 bg-white pl-11 pr-4 text-[14.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
+            className="h-[40px] w-full rounded-[12px] border border-slate-200 bg-white pl-11 pr-4 sm:h-[42px] text-[14.5px] text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-2 focus:ring-violet-200 lg:pr-[86px]"
           />
           {/* La scorciatoia si mostra solo dove esiste una tastiera. */}
           <kbd

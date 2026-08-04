@@ -164,13 +164,20 @@ export const ResumeCard = ({
       // quello: «riprendi» è la proposta, «crea» è l'alternativa.
       // È anche il motivo per cui il viola non serve altrove nella pagina —
       // un colore che evidenzia tutto non evidenzia niente.
-      className="flex flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-5 text-white sm:p-6"
+      className="flex min-w-0 flex-col rounded-[20px] bg-[linear-gradient(135deg,#7738f4_0%,#942be7_50%,#c520c5_100%)] p-4 text-white sm:p-6"
     >
-      <h2 className="text-[24px] font-bold leading-[1.2] text-white">
+      <h2 className="text-[15px] font-semibold uppercase tracking-wide text-violet-100 sm:text-[24px] sm:font-bold sm:normal-case sm:tracking-normal sm:text-white">
         {t("cockpit.resume.title")}
       </h2>
 
-      <div className="mt-4 flex flex-col gap-4 sm:flex-row">
+      {/* ⚠️ `min-w-0` NON È COSMETICO (4/8, segnalato da Marco con lo screenshot).
+          Senza, un figlio flex non scende MAI sotto la larghezza del suo
+          contenuto: `truncate` sul titolo diventa una promessa che non si
+          avvera, e il nome del progetto esce dal bordo. Non si vedeva nelle
+          misure perché il layout ha `overflow-x-clip`: il documento non
+          scrolla, il testo viene TAGLIATO — e `scrollWidth - clientWidth`
+          restava 0 mentre il titolo era illeggibile. */}
+        <div className="mt-3 flex min-w-0 flex-col gap-3 sm:mt-4 sm:flex-row sm:gap-4">
         {/* Anteprima. Cliccabile: è la cosa più grande della scheda, e non
             potersi cliccare è la delusione che si prova subito. */}
         <button
@@ -178,7 +185,7 @@ export const ResumeCard = ({
           data-testid="cockpit-resume-thumb"
           onClick={() => router.push(`/editor/${project.id}`)}
           aria-label={t("cockpit.resume.continue")}
-          className="group relative flex h-[182px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 sm:w-[150px]"
+          className="group relative flex h-[104px] w-full shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-white/20 bg-white/10 sm:h-[182px] sm:w-[150px]"
         >
           {project.thumbnailUrl ? (
             <ThumbImg
@@ -205,7 +212,7 @@ export const ResumeCard = ({
         <div className="min-w-0 flex-1">
           <h3
             data-testid="cockpit-resume-name"
-            className="truncate text-[19px] font-bold leading-tight text-white"
+            className="truncate text-[20px] font-bold leading-tight text-white sm:text-[19px]"
           >
             {project.name?.trim() || t("dash.untitled")}
           </h3>

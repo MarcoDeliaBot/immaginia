@@ -204,3 +204,20 @@ html {
     bottom: calc(72px + env(safe-area-inset-bottom));
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   I DUE COMANDI CHE ERANO 43×44 E 30×44 (4/8).
+
+   La regola generale allarga solo i pulsanti a SOLA icona; questi contengono
+   anche il badge del contatore, quindi il selettore li saltava. Qui sono
+   nominati uno per uno, invece di allargare tutto ciò che contiene un elemento
+   non-`svg` — che avrebbe gonfiato anche voci di menu e chip.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  [data-tocco-comodo] [data-testid="msgs-icon"],
+  [data-tocco-comodo] [data-testid="notif-bell"],
+  [data-tocco-comodo] [data-testid="header-create"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
