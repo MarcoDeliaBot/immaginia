@@ -175,3 +175,32 @@ html {
     min-width: 0;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   IL BANNER DEL CONSENSO SOPRA LA BARRA DI NAVIGAZIONE (4/8).
+
+   Da loggati, su telefono, l'«Accetta» finiva SOTTO la barra in basso e non si
+   poteva premere: il banner stava a z-60, le due barre a z-70. Segnalato da
+   Marco, riprodotto e misurato.
+
+   ── ⚠️ PERCHÉ IN CSS E NON IN JAVASCRIPT ──
+   La prima correzione misurava l'altezza della barra con un `useEffect` dentro
+   `consenso.tsx`. Funzionava, ed è costata **1.392 byte** al pacchetto iniziale
+   dell'editor — che ne aveva 48 di margine: `main` è diventato rosso e il
+   difetto era già online. Il motivo era scritto nero su bianco nella sezione di
+   Google Analytics: `consenso.tsx` vive nel **layout radice**, quindi ogni riga
+   che ci si aggiunge la pagano TUTTE le pagine, editor compreso.
+
+   Qui non c'è JavaScript: `:has()` chiede al documento se la barra esiste, e
+   solo allora solleva il banner. Zero byte nel pacchetto.
+
+   La misura è la stessa formula della barra (`72px + safe-area`), scritta una
+   volta sola qui: se un giorno la barra cambia altezza, questo va cambiato con
+   lei — ed è il motivo per cui il numero sta accanto al suo perché.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  body:has([data-testid="dashboard-mobile-nav"]) .consenso-banner,
+  body:has([data-testid="editor-sidebar"]) .consenso-banner {
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
