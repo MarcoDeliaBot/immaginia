@@ -34,7 +34,9 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
           Chi arriva da un link di invito ha gia' fatto la sua scelta
           cliccando, e una finestra di conferma e' il passo dove ci si ferma. */}
       <RicordaInvito loggato />
-      <div className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted">
+      {/* `data-tocco-comodo`: su telefono i comandi qui dentro non scendono
+          sotto i 44px. La regola sta in `globals.css`, col perché. */}
+      <div data-tocco-comodo className="flex min-h-[100dvh] flex-col overflow-x-clip bg-muted">
         <DashboardHeader />
         <div className="flex min-h-0 flex-1">
           <Sidebar />

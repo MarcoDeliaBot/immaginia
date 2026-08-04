@@ -647,7 +647,9 @@ export const Editor = ({ initialData, demo, initialTool }: EditorProps) => {
   }, [editor]);
 
   return (
-    <div className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
+    // `data-tocco-comodo`: su telefono i comandi non scendono sotto i 44px.
+    // La regola e le sue eccezioni stanno in `globals.css`.
+    <div data-tocco-comodo className="flex h-[100dvh] min-w-0 flex-col overflow-hidden">
       <Navbar
         id={initialData.id}
         editor={editor}

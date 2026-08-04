@@ -122,3 +122,56 @@ body {
 html {
   font-size: 17px;
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   BERSAGLI DI TOCCO SU TELEFONO (4/8 — Marco: «le schermate da mobile non sono
+   ottimizzate», e la misura gli dava ragione).
+
+   Misurato a 375×812: nella Dashboard e nell'editor decine di comandi stavano
+   sotto i 44px — fino a 34×34 per i pulsanti a sola icona, e 38px per quelli
+   della barra dell'editor. Quarantaquattro non è un gusto: è la soglia che il
+   progetto applica già al pannello admin (`smoke-admin-mobile` boccia tutto
+   ciò che sta sotto), ed è quella sotto cui il dito sbaglia bersaglio.
+
+   ── ⚠️ PERCHÉ UNA REGOLA E NON OTTANTA MODIFICHE ──
+   Quei comandi usano `size="sm"` del `Button` condiviso da TUTTO il prodotto:
+   cambiarlo lì dentro avrebbe alzato anche il desktop, dove vanno bene. E
+   toccarli uno per uno voleva dire ottanta modifiche a mano, cioè ottanta
+   occasioni di sbagliare e nessun posto dove leggere la regola.
+
+   ── PERCHÉ `min-height` E NON `height` ──
+   Un'altezza fissa taglia il testo quando va a capo — e va a capo, perché
+   l'interfaccia è tradotta in 32 lingue e il tedesco è più lungo dell'italiano.
+   `min-` fa crescere il comando, non lo comprime.
+
+   ── ⚠️ CHE COSA È ESCLUSO, E PERCHÉ ──
+   · `lg:` in su non è toccato: sul desktop si punta col mouse, e comandi alti
+     44px sprecherebbero spazio senza aiutare nessuno.
+   · I comandi **dentro il canvas** dell'editor (`[data-canvas-ui]`) restano
+     come sono: lì la posizione è legata a ciò che stai disegnando, e allargarli
+     sposterebbe le maniglie rispetto all'oggetto.
+   · I collegamenti **dentro un paragrafo** (`p a`) restano inline: alzarli
+     spezzerebbe la riga di testo intorno.
+   ───────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1023px) {
+  [data-tocco-comodo] button,
+  [data-tocco-comodo] a[href],
+  [data-tocco-comodo] [role="button"] {
+    min-height: 44px;
+  }
+
+  /* I pulsanti a sola icona sono quadrati: senza una larghezza minima
+     resterebbero 34px di lato pur essendo alti 44. */
+  [data-tocco-comodo] button:not(:has(> :not(svg))),
+  [data-tocco-comodo] [role="button"]:not(:has(> :not(svg))) {
+    min-width: 44px;
+  }
+
+  [data-tocco-comodo] [data-canvas-ui] button,
+  [data-tocco-comodo] [data-canvas-ui] a[href],
+  [data-tocco-comodo] [data-canvas-ui] [role="button"],
+  [data-tocco-comodo] p a[href] {
+    min-height: 0;
+    min-width: 0;
+  }
+}
